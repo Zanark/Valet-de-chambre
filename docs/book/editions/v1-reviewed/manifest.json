@@ -1,0 +1,107 @@
+{
+  "edition": "v1-reviewed",
+  "cutoff": "2026-12-15T17:51:36.945Z",
+  "sources": [
+    {
+      "file": "src/wardrobe.ts",
+      "sha256": "8470adc4c5e90d27909f8b59c250cae8fb0fc652bc42f43cad59358edf48c060"
+    },
+    {
+      "file": "src/main.ts",
+      "sha256": "1d5530396827892e6654d0f6e888aeff869e1a679c793e2eb9fd0472894c164c"
+    },
+    {
+      "file": "src/studio.ts",
+      "sha256": "3b86036b94e85302886560e2f3ce98110850dcc42374b43a2e350fc87cd90dd3"
+    },
+    {
+      "file": "src/storage.ts",
+      "sha256": "24c929693f5233dbd44ff95e63065fdf256a2d4f7d1905b1fbf0b215a2f0da62"
+    },
+    {
+      "file": "tests/wardrobe.test.ts",
+      "sha256": "970101d04622d840938dc343b74e7c6e664bdd6a4cf0242cfd1a42c268aa98df"
+    },
+    {
+      "file": "tests/browser/studio.spec.ts",
+      "sha256": "21de8c6627282070be50cf875e7ceeb7e7ba9a8d605d38f26bbeeec3ee1aa981"
+    },
+    {
+      "file": "vite.config.ts",
+      "sha256": "7b3bb14e8751805b237e2481a693fc946cb393e0abac60baf81bf15747911df5"
+    },
+    {
+      "file": ".github/workflows/pages.yml",
+      "sha256": "5f12ad0653332ddec10e1377e0bae04131416736cd4baee286a01f66d5ed9556"
+    },
+    {
+      "file": "package-lock.json",
+      "sha256": "d2abf0d8fe2c569e023204c6b7370a7ce7c02b213648203090913ac9f2a2bfcb"
+    },
+    {
+      "file": "docs/book/01-product/chapter.md",
+      "sha256": "6ba1c81fb0146ffd5bc12443bdde79c0c8504a224beee2413f7908b94ea9593c"
+    },
+    {
+      "file": "docs/book/02-algorithms/chapter.md",
+      "sha256": "18aadf28cb72c186fb0d89a6d535922a0cd0d326a2f95a59b5de6617bb7d90f7"
+    },
+    {
+      "file": "docs/book/03-geometry/chapter.md",
+      "sha256": "0c6b0e23b6f6a33c4756aa19d0a7552ce9b10405d80e23c62cda47f3d7423ebb"
+    },
+    {
+      "file": "docs/book/04-state/chapter.md",
+      "sha256": "58446611d42724863a803f72fc85be3807bce0fc9cd8771bf6c8555ee0a19628"
+    },
+    {
+      "file": "docs/book/05-delivery/chapter.md",
+      "sha256": "ee7ea80efe1a8580fbe5f5b2c47f451bb4b16f8e29672bd8a4e3d6ba6aac2f6e"
+    },
+    {
+      "file": "docs/book/SOURCES.md",
+      "sha256": "9cd6584e3eae1cedd14f9a4164dedaf1205d60b9a6b9333ab93c20c37fae2130"
+    }
+  ],
+  "figures": [
+    {
+      "file": "docs/assets/wardrobe-flow.svg",
+      "sha256": "22dee6d4df6a09cc1c2a0506e3397e3aee2a3d6f73247c0666cad698181db7bb"
+    },
+    {
+      "file": "docs/assets/coordinate-frames.svg",
+      "sha256": "b645cab7f787bffb125b1b08267aa0f27806d9368991ae20ce97a63fde328e83"
+    }
+  ],
+  "sourceMap": [
+    {
+      "file": "docs/book/01-product/chapter.md",
+      "anchor": "section-1"
+    },
+    {
+      "file": "docs/book/02-algorithms/chapter.md",
+      "anchor": "section-2"
+    },
+    {
+      "file": "docs/book/03-geometry/chapter.md",
+      "anchor": "section-3"
+    },
+    {
+      "file": "docs/book/04-state/chapter.md",
+      "anchor": "section-4"
+    },
+    {
+      "file": "docs/book/05-delivery/chapter.md",
+      "anchor": "section-5"
+    },
+    {
+      "file": "docs/book/SOURCES.md",
+      "anchor": "section-6"
+    }
+  ],
+  "browser": "159.0.4402.55",
+  "pageSize": "A4",
+  "humanAcceptance": null,
+  "offlineLinksVerified": 18,
+  "pdfSha256": "4b4356dbd83d097b6d1ccb736f3018283a29ff2a9ebc5d803e7689188d909d13"
+}

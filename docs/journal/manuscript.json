@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 1,
+  "title": "A wardrobe, not a shopping list",
+  "subtitle": "The first fitting room for Valet de chambre",
+  "author": "Valet de chambre development notebook",
+  "edition": "v2-launch",
+  "audience": "private-local",
+  "displayOffset": "+05:30",
+  "cutoff": "2026-12-15T23:30:41+05:30",
+  "scopeNote": "This second immutable diary follows the V1 brief, local implementation, failed hosted attempt and verified public launch through 23:30:41 IST on 15 December 2026. The earlier local-only edition is preserved. It is not a raw-chat export. Marketplace images, private cross-project context and credentials are excluded. Deployment is verified; owner aesthetic acceptance and personal fit accuracy remain unclaimed.",
+  "sources": [
+    {"id": "delivery", "path": "docs/DELIVERY.md", "description": "Reviewed first-party V1 evidence, actual correction and remaining limitations."},
+    {"id": "product", "path": "docs/book/01-product/chapter.md", "description": "Public-safe interpretation of the supplied garment scope and static-site brief."},
+    {"id": "geometry", "path": "docs/book/03-geometry/chapter.md", "description": "Authored explanation of the actual procedural garment and coordinate-frame design."}
+  ],
+  "coverage": [
+    {"sourceId": "delivery", "locator": "Local implementation and Publication boundary", "entryIds": ["vdc-public-room", "vdc-first-working-room", "vdc-boundaries"], "note": "Include typecheck and runner failures, their corrections, actual local/public checks and the distinction between deployment and human acceptance. Later edits to the living receipt remain outside this frozen edition."},
+    {"sourceId": "product", "locator": "Start with possession; product promise", "entryIds": ["vdc-brief"], "note": "Include the seven garment interpretation and deliberate exclusion of reference accessories. No private source images or raw messages."},
+    {"sourceId": "geometry", "locator": "Think in rings; coordinate placement; rendering only on changes", "entryIds": ["vdc-boundaries"], "note": "Explain original geometry and its limits rather than implying a scanned garment."}
+  ],
+  "entries": [
+    {
+      "id": "vdc-public-room",
+      "when": "2026-12-15T23:28:05+05:30",
+      "heading": "A public address, after one wrong turn",
+      "paragraphs": [
+        "The first hosted attempt stopped before it could test the browser. The workflow's ubuntu-latest label had selected Ubuntu 26.04, while the pinned Playwright release did not support that system. The site was ready locally, but the delivery path was not. Repeating the same run or dropping the browser checks would not have answered the problem.",
+        "Both workflow jobs were pinned to Ubuntu 24.04. That kept the chosen browser tooling and the qualification steps intact. The corrected run, 49608168962, passed its build, unit cases and Chromium browser cases, then completed Pages deployment at 23:25:48 IST. The wardrobe finally had a public HTTPS address: https://zanark.github.io/Valet-de-chambre/.",
+        "A deployment badge was not the final check. Six disposable Edge browser cases opened that public address and exercised the actual mannequin, every garment, recommendations, saved looks, export, dark theme and a phone-sized viewport. Two newer cases asked what happened when graphics could not start or browser storage refused a write. The outfit controls remained usable and the page explained the limitations instead of promising a save it could not keep. The canvas mock itself first needed a receiver type annotation; strict TypeScript caught that small test defect before publication.",
+        "The public room now did what the first brief asked within the version's declared bounds: it held seven confirmed garments, explained ten pairings and put original three-dimensional variants on a rotatable mannequin. It did not turn the reference pictures into measured clothing or the neutral figure into the owner. Those remain different problems, not unfinished claims hidden by a successful launch.",
+        "The book explains how the room works; this notebook keeps the less tidy route by which it reached its address. The earlier local-only diary stays intact. A successful hosted check is evidence that the site runs, not evidence that the owner likes the styling or that a garment will fit."
+      ],
+      "evidence": [{"sourceId": "delivery", "locator": "Publication boundary and Limits"}],
+      "capabilities": [
+        {"state": "verified", "text": "Public HTTPS deployment and six public-browser cases, including graphics startup and storage write failures."},
+        {"state": "planned", "text": "Personalized body dimensions and physical fit assessment remain outside V1."}
+      ]
+    },
+    {
+      "id": "vdc-first-working-room",
+      "when": "2026-12-15T23:17+05:30",
+      "heading": "The clothes finally had somewhere to go",
+      "paragraphs": [
+        "The first working room opened with sand over black cargos. Seven little garment cards sat beside a neutral mannequin, and selecting a top changed what it wore. The important part was not the showroom language: the shirt and trousers occupied space. Turning the figure around showed a modeled back rather than the edge of a flat photograph.",
+        "It had not arrived without a correction. The first typecheck objected to a saved-look ID being read through a guard that only established an outfit. The fix made the storage boundary check the actual saved record instead of persuading TypeScript to stop complaining. A later check tightened saved IDs to their known garment pair, so persisted text could not become arbitrary markup.",
+        "The first screenshots also made a small but real problem obvious. Some of the quiet labels were too small, and the mobile stylist heading ran two phrases together. Those were visual defects, not failures a passing unit test could explain away. Text was enlarged, the spacing corrected, and rounded shoulders softened the join between torso and sleeves.",
+        "At the 23:17 milestone, the production build, six unit cases and four actual local Edge browser cases passed. The browser selected every garment, used the camera controls, tried suggestions, saved and reloaded a look, exported it, switched theme and checked a phone-sized layout. It also deliberately broke saved data and the graphics context. The surrounding wardrobe stayed useful and the failures were named.",
+        "That was a local result, not a public launch or the owner's approval. Pages had a configured destination, but no successful deployed-build claim belonged in the story yet. The next step was to carry the same reviewed website to its public address without carrying private references along with it."
+      ],
+      "evidence": [{"sourceId": "delivery", "locator": "Local implementation and Publication boundary"}],
+      "capabilities": [
+        {"state": "verified", "text": "Seven garment selections, local pairings, browser saves and a real local WebGL viewer passed the stated checks."},
+        {"state": "planned", "text": "Public deployment remained to be qualified at the source cutoff."}
+      ]
+    },
+    {
+      "id": "vdc-boundaries",
+      "when": "2026-12-15",
+      "heading": "An honest preview",
+      "paragraphs": [
+        "The photos established an inventory, not an exact sewing pattern or measured body. The useful choice was to build original approximations and name them honestly. Elliptical rings formed torso, sleeves and trouser legs; cargo pockets were extra geometry. A locally generated weave added surface detail without a remote asset service.",
+        "A quieter choice sat underneath the clothes. The shirt belonged to a chest-bone frame, but its vertices used figure coordinates. That conversion had to happen once, not twice. Moving the camera would not repair a misplaced shirt. The book keeps the arithmetic so a future contributor can check the same boundary.",
+        "The same restraint shaped recommendations. Five tops and two bottoms produce ten possible pairs. A short authored rule set can explain color contrast and silhouette without claiming to be an AI stylist. It also has permission to find nothing: a red top locked to a minimal-only mood produces an honest empty state rather than a different top slipped into the outfit.",
+        "The preview could compare palettes and save combinations, not predict fit, recover unknown backs, synchronize devices or resemble the owner. Those limits were visible before launch."
+      ],
+      "evidence": [{"sourceId": "geometry", "locator": "Ring meshes, bone frames and render ownership"}, {"sourceId": "delivery", "locator": "Limits"}],
+      "capabilities": [
+        {"state": "implemented", "text": "Original ring-based garment geometry, a named bone hierarchy, deterministic pairing and visible limits."}
+      ]
+    },
+    {
+      "id": "vdc-brief",
+      "when": "2026-12-15T22:55:01+05:30",
+      "heading": "Start with what is already in the wardrobe",
+      "paragraphs": [
+        "The brief was direct: build the first version and deploy it without stopping for questions. The repository itself offered almost no head start, only a name and a short description of a virtual wardrobe. The owner wanted to supply the clothes they owned, receive combinations, and see a central 3D human wear modeled versions of those clothes.",
+        "Seven references gave that ambition a concrete beginning. Charcoal, cloud white, sand, lilac and brick red were the five long-sleeve tops, all L. The two lowers were washed blue wide-leg jeans and black cargo trousers. The owner deliberately deferred garment sizing. That meant no guessed measurements and no fit claims pretending to fill the gap.",
+        "The people in the reference pictures wore more than the nominated items. Their sunglasses, chains, footwear and other clothes did not automatically become possessions in this wardrobe. Keeping that line clear turned a folder of inspiration into a small, reliable inventory. The first product decision was not what to recommend buying; it was to make the clothes already confirmed feel easier to use."
+      ],
+      "evidence": [{"sourceId": "product", "locator": "Start with possession, not possibility"}],
+      "capabilities": [
+        {"state": "planned", "text": "A static wardrobe assistant with seven confirmed garments, explainable pairings and a central 3D preview."}
+      ]
+    }
+  ]
+}

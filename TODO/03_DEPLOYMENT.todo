@@ -1,0 +1,24 @@
+# VDC-03 - Deploy V1 on GitHub Pages
+
+Status: DONE
+Milestone: Public V1
+Dependencies: VDC-01, VDC-02
+Purpose: Make the static wardrobe available at a persistent HTTPS address.
+Tasks:
+- [x] Verify Zanark identity and repository administration.
+- [x] Enable Pages workflow publishing with HTTPS.
+- [x] Define build, unit and real-browser checks before deployment.
+- [x] Publish reviewed intended source and verify the exact deployed commit.
+- [x] Exercise the public website, assets, 3D behavior and mobile layout.
+- [x] Reconcile issue states, Project statuses and local backlinks.
+Acceptance criteria: Successful exact-source Pages deployment and working public
+site at https://zanark.github.io/Valet-de-chambre/; no private photos, secrets,
+context stores, dependencies or test scratch files are deployed.
+Completion evidence: Successful Pages run 49608168962 for fc7c009; all six public
+browser cases passed. Public asset comparison and review scope are recorded in
+docs/DELIVERY.md. Three finite workstreams map to issues and Project 22 items.
+Completion log: 2026-12-15 - Public V1 verified after pinning a supported hosted
+runner. Additional documentation/test commits pass the same deployment gate;
+the first verified launch remains immutable historical evidence.
+
+GitHub issue: https://github.com/Zanark/Valet-de-chambre/issues/3

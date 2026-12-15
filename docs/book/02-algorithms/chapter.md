@@ -1,0 +1,104 @@
+<a id="ch02"></a>
+# 2. Ten possibilities, not a black box
+
+**Question:** How can a tiny wardrobe offer useful suggestions without pretending
+to have an AI stylist?
+
+You will trace a deterministic recommendation, understand its invariant and
+predict what happens when two filters have no common result.
+
+## The Cartesian product is enough
+
+A Cartesian product lists every choice from one collection paired with every
+choice from another. Here there are five tops and two bottoms, so the complete
+candidate set has five times two, or ten, elements. Every candidate contains
+one owned top ID and one owned bottom ID. That is the algorithm's invariant:
+filtering and sorting may remove or reorder candidates, but must never invent
+a garment or exchange the two categories.
+
+`recommendations` first filters the inventory into categories, then uses
+`flatMap` and `map` to construct the pairs. For each pair it looks up a small
+authored rule containing a score, title, explanation and mood. The score is a
+relative editorial ranking. It is not a measured probability, a fit score or an
+objective assessment of beauty; the visitor sees the explanation rather than
+a scientific-looking percentage.
+
+Rules describe visible relationships. White with washed blue is a clean
+light-and-blue contrast. Sand with black is a warm top anchored by a dark
+bottom. Lilac with faded blue is a softer cool palette. These are explicit
+styling judgments, not conclusions produced by a remote model or knowledge of
+the owner's destination.
+
+## Follow an actual recommendation
+
+### Worked example CH02-W01: minimal with sand locked
+
+Start with `sand-tee` selected and the top lock enabled. The generator still
+forms the ten candidate pairs. The lock removes the eight pairs whose top is
+not sand. The `minimal` mood then removes the sand-and-denim pair, which is
+classified as everyday. One result remains: sand with black cargos, titled
+"Grounded in sand."
+
+The explanation names what the pair actually does: black grounds the warm
+sand and adds utility detail. Pressing "Try this pairing" copies the two IDs
+into the current outfit. It does not save the outfit automatically; trying
+and keeping a look are separate choices.
+
+### Changed-condition retry CH02-R01: red instead of sand
+
+Keep the minimal mood but lock the red top. Both red rules are statement
+pairings, so the intersection is empty. A misleading implementation might
+silently unlock the top, change the mood, or fall back to an unrelated pair.
+V1 instead displays "No matching pairings" and disables the two suggestion
+buttons. The current outfit remains available to select and save.
+
+<a id="ch02-q01"></a>
+**CH02-Q01.** Why is an empty result better than a plausible recommendation
+that violates the lock? [See the answer after attempting.](#ch02-a01)
+
+## Data structures and cost
+
+The inventory is a small array because it is read in presentation order and
+contains seven objects. Lookup uses `find`; no index is required to meet this
+bounded workload. Rules are a record keyed by top color family and the two
+known bottom families. This compact record also exposes an extension boundary:
+a third bottom family needs deliberate rules. It must not be silently treated
+as black because the current implementation knows only denim and black.
+
+With T tops, B bottoms and P = T × B pairs, candidate construction takes work
+proportional to P and allocates P results. Filtering is linear in P; sorting
+costs O(P log P) comparisons under the usual comparison-sort model. The current
+array filtering inside each top iteration also scans the seven records.
+For seven pieces this cost is negligible. For thousands, precompute categories
+and consider stable maps before changing the product behavior.
+
+The stopping condition is finite and simple: every top has been paired with
+every bottom, then all admitted results have been sorted. Tied scores use the
+top ID as a deterministic secondary order. No random loop or external service
+can keep the suggestion request running.
+
+<a id="ch02-q02"></a>
+**CH02-Q02.** A contributor adds a green trouser record but no rules. What should
+the contributor change rather than trusting the existing black/denim branch?
+[Attempt, then compare.](#ch02-a02)
+
+## Answers and design principles
+
+<a id="ch02-a01"></a>
+**CH02-A01.** A lock is user-controlled state. Violating it makes an apparently
+successful result contradict the request. An explicit empty intersection
+preserves both constraints and gives the user a meaningful next action.
+The unit test covers red + minimal + locked top; the browser test checks
+the message and disabled action. [Return to Q01.](#ch02-q01)
+
+<a id="ch02-a02"></a>
+**CH02-A02.** Extend the family union and rule shape, define every admitted
+top/green-bottom pairing, and replace the two-family selection with exhaustive
+handling. Add a test that would fail if green were classified as black.
+Unknown inputs should be rejected visibly, not mapped to an attractive default.
+[Return to Q02.](#ch02-q02)
+
+Two principles appear here without needing a framework: deterministic behavior
+is inspectable, and explicit failure is more trustworthy than a success-shaped
+fallback. Their cost is authored rules and honest empty states. Chapter 4
+applies the same principles to saved data. Evidence: S01, S02 and S05.

@@ -1,0 +1,126 @@
+"""Explicit, repository-scoped TODO/issue/Project sync. Run through the credential runner."""
+
+import argparse
+import hashlib
+import json
+from pathlib import Path
+import re
+import subprocess
+
+ROOT = Path(__file__).resolve().parents[1]
+REPO = "Zanark/Valet-de-chambre"
+TITLE = "Valet de chambre"
+STATE = ROOT / "TODO" / "github-sync-state.json"
+FILES = ["01_WARDROBE_STUDIO.todo", "02_DOCUMENTATION.todo", "03_DEPLOYMENT.todo"]
+
+
+def gh(*arguments):
+    result = subprocess.run(["gh", *arguments], cwd=ROOT, capture_output=True, text=True, encoding="utf-8")
+    if result.returncode:
+        raise RuntimeError(result.stderr.strip())
+    return json.loads(result.stdout) if result.stdout.strip() else None
+
+
+def graphql(query, **variables):
+    args = ["api", "graphql", "-f", f"query={query}"]
+    for key, value in variables.items():
+        args += ["-f", f"{key}={value}"]
+    data = gh(*args)
+    if data.get("errors"):
+        raise RuntimeError(json.dumps(data["errors"]))
+    return data["data"]
+
+
+def fingerprint(text):
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--apply", action="store_true", help="Permit documented remote mutations.")
+    apply = parser.parse_args().apply
+    identity = gh("api", "user")
+    if identity["login"] != "Zanark":
+        raise RuntimeError("Credential account must be Zanark. Global login is not changed.")
+    saved = json.loads(STATE.read_text()) if STATE.exists() else {"repository": REPO, "workstreams": {}}
+    if saved["repository"] != REPO:
+        raise RuntimeError("Tracking state belongs to another repository.")
+    info = graphql('query { viewer { id projectsV2(first:100) { nodes { id number title } pageInfo { hasNextPage } } } repository(owner:"Zanark",name:"Valet-de-chambre") { id } }')
+    if info["viewer"]["projectsV2"]["pageInfo"]["hasNextPage"]:
+        raise RuntimeError("Project inventory exceeds bound; add pagination before proceeding.")
+    projects = [p for p in info["viewer"]["projectsV2"]["nodes"] if p["title"] == TITLE]
+    if len(projects) > 1:
+        raise RuntimeError("Multiple matching Projects; refusing ambiguous ownership.")
+    project = projects[0] if projects else None
+    if project is None:
+        if not apply:
+            print("Would create the dedicated private Project and three managed issues.")
+            return
+        project = graphql("mutation($owner:ID!,$title:String!) { createProjectV2(input:{ownerId:$owner,title:$title}) { projectV2 { id number title } } }",
+                          owner=info["viewer"]["id"], title=TITLE)["createProjectV2"]["projectV2"]
+    saved["project"] = project
+    if apply:
+        graphql("mutation($project:ID!,$repo:ID!) { linkProjectV2ToRepository(input:{projectId:$project,repositoryId:$repo}) { repository { id } } }",
+                project=project["id"], repo=info["repository"]["id"])
+    details = graphql("query($id:ID!) { node(id:$id) { ... on ProjectV2 { fields(first:30) { nodes { ... on ProjectV2SingleSelectField { id name options { id name } } } } items(first:100) { nodes { id content { ... on Issue { id } } } pageInfo { hasNextPage } } } } }", id=project["id"])["node"]
+    if details["items"]["pageInfo"]["hasNextPage"]:
+        raise RuntimeError("Project items exceed bound; add pagination before proceeding.")
+    status_field = next(f for f in details["fields"]["nodes"] if f.get("name") == "Status")
+    options = {o["name"]: o["id"] for o in status_field["options"]}
+    required = {"DONE": "Done", "IN_PROGRESS": "In Progress"}
+    if not set(required.values()) <= options.keys():
+        raise RuntimeError("Actual Project Status options do not match the adopted mapping.")
+    issues = gh("api", "--paginate", f"repos/{REPO}/issues?state=all&per_page=100", "--slurp")
+    issues = [i for page in issues for i in page if "pull_request" not in i]
+    for filename in FILES:
+        path = ROOT / "TODO" / filename
+        text = path.read_text(encoding="utf-8")
+        title = text.splitlines()[0].removeprefix("# ")
+        marker = f"<!-- valet-workstream:{filename} -->"
+        matches = [i for i in issues if marker in (i.get("body") or "")]
+        if len(matches) > 1:
+            raise RuntimeError(f"Duplicate stable marker: {filename}")
+        issue = matches[0] if matches else None
+        prior = saved["workstreams"].get(filename, {})
+        if issue and prior.get("bodyHash") and fingerprint(issue.get("body") or "") != prior["bodyHash"]:
+            raise RuntimeError(f"Remote body changed outside sync: {filename}")
+        status = re.search(r"^Status: (\w+)$", text, re.MULTILINE).group(1)
+        if status not in required:
+            raise RuntimeError(f"Unmapped status: {status}")
+        desired_state = "closed" if status == "DONE" else "open"
+        if not apply:
+            print(f"{filename}: issue {'existing' if issue else 'new'}, {desired_state}, Project {required[status]}")
+            continue
+        if not issue:
+            issue = gh("api", "--method", "POST", f"repos/{REPO}/issues", "-f", f"title={title}", "-f", f"body={marker}\n{text}")
+        url = issue["html_url"]
+        backlink = f"GitHub issue: {url}"
+        if re.search(r"^GitHub issue: .*$", text, re.MULTILINE):
+            text = re.sub(r"^GitHub issue: .*$", backlink, text, flags=re.MULTILINE)
+        else:
+            text = text.rstrip() + "\n\n" + backlink + "\n"
+        path.write_text(text, encoding="utf-8")
+        body = f"{marker}\n{text}"
+        if issue.get("body") != body or issue["state"] != desired_state:
+            args = ["api", "--method", "PATCH", f"repos/{REPO}/issues/{issue['number']}", "-f", f"body={body}", "-f", f"state={desired_state}"]
+            if desired_state == "closed":
+                args += ["-f", "state_reason=completed"]
+            issue = gh(*args)
+        item = next((i for i in details["items"]["nodes"] if (i.get("content") or {}).get("id") == issue["node_id"]), None)
+        if not item:
+            item = graphql("mutation($project:ID!,$content:ID!) { addProjectV2ItemById(input:{projectId:$project,contentId:$content}) { item { id } } }",
+                           project=project["id"], content=issue["node_id"])["addProjectV2ItemById"]["item"]
+        graphql("mutation($project:ID!,$item:ID!,$field:ID!,$option:String!) { updateProjectV2ItemFieldValue(input:{projectId:$project,itemId:$item,fieldId:$field,value:{singleSelectOptionId:$option}}) { projectV2Item { id } } }",
+                project=project["id"], item=item["id"], field=status_field["id"], option=options[required[status]])
+        verified = gh("api", f"repos/{REPO}/issues/{issue['number']}")
+        if verified["body"] != body or verified["state"] != desired_state:
+            raise RuntimeError(f"Issue readback mismatch: {filename}")
+        saved["workstreams"][filename] = {"issue": url, "number": issue["number"], "itemId": item["id"], "bodyHash": fingerprint(body), "status": required[status]}
+        STATE.write_text(json.dumps(saved, indent=2) + "\n", encoding="utf-8")
+        print(f"Verified {url}: {desired_state}, Project {required[status]}")
+    if apply:
+        print(f"Project: https://github.com/users/Zanark/projects/{project['number']}")
+
+
+if __name__ == "__main__":
+    main()

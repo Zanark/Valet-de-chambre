@@ -99,3 +99,35 @@ test('reduced motion never starts automatic rotation', async ({ page }) => {
   await expect(page.locator('#spin')).toHaveAttribute('aria-pressed', 'false');
   await expect(page.locator('#toast')).toContainText('reduced motion');
 });
+
+test('WebGL startup failure leaves an honest usable illustrated wardrobe', async ({ page }) => {
+  await page.addInitScript(() => {
+    const getContext = HTMLCanvasElement.prototype.getContext;
+    HTMLCanvasElement.prototype.getContext = function (this: HTMLCanvasElement, ...args: Parameters<typeof getContext>) {
+      if (String(args[0]).startsWith('webgl')) return null;
+      return getContext.apply(this, args);
+    } as typeof getContext;
+  });
+  await page.goto('./');
+  await expect(page.locator('#webgl-fallback')).toBeVisible();
+  await expect(page.locator('.three-badge')).toHaveText('2D PREVIEW');
+  await page.locator('[data-garment="white-tee"]').click();
+  await expect(page.locator('#current-description')).toContainText('Cloud white');
+  await page.locator('#save-look').click();
+  await expect(page.locator('#save-look')).toHaveText('Outfit saved');
+  await expect(page.locator('#front')).toBeDisabled();
+});
+
+test('storage write failure warns that changes are only for this visit', async ({ page }) => {
+  await page.addInitScript(() => {
+    Storage.prototype.setItem = () => { throw new DOMException('Storage blocked', 'QuotaExceededError'); };
+  });
+  await page.goto('./');
+  await page.locator('#save-look').click();
+  await expect(page.locator('#storage-notice')).toContainText('this visit only');
+  await page.locator('.tabs [data-nav="saved"]').click();
+  await expect(page.locator('.saved-card')).toHaveCount(1);
+  const download = page.waitForEvent('download');
+  await page.locator('#export-looks').click();
+  expect((await download).suggestedFilename()).toBe('valet-saved-outfits.json');
+});

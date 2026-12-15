@@ -1,0 +1,35 @@
+# Development ledger
+
+Status: ACTIVE
+Milestone: Perpetual evidence history
+Dependencies: None
+Purpose: Preserve meaningful changes without replacing the technical book or diary.
+Tasks:
+- Record verified outcomes and actual failures at coherent milestones.
+Acceptance criteria: Evidence and human approval stay separate.
+Completion evidence: This ledger is perpetual, excluded from feature issue sync.
+Completion log:
+- 2026-12-15: Empty repository contained only its original README.
+- 2026-12-15: Identified seven explicitly owned pieces; reference accessories excluded.
+- 2026-12-15: Chose original procedural geometry instead of publishing marketplace photos.
+- 2026-12-15: Initial typecheck caught a saved-look type guard error; corrected the guard.
+- 2026-12-15: Six unit and four actual local Edge browser cases passed.
+- 2026-12-15: Inspected desktop/mobile/back captures; enlarged small text and fixed
+  missing visual spacing in the mobile stylist heading.
+- 2026-12-15: Default gh login differed from owner; credential runner verified
+  Zanark without changing global authentication. GraphQL bypassed a gh project
+  owner-resolution error; this was a CLI lookup problem, not absent Project access.
+- 2026-12-15: First hosted run 49607811067 failed at browser installation:
+  ubuntu-latest resolved to Ubuntu 26.04, unsupported by pinned Playwright 1.57.
+  Corrected both jobs to Ubuntu 24.04 rather than weakening checks or blindly retrying.
+- 2026-12-15: Corrected run 49608168962 successfully deployed fc7c009;
+  six browser cases then passed against the public HTTPS address. New startup-
+  WebGL and rejected-storage tests also passed locally after correcting the
+  mock's explicit TypeScript receiver annotation.
+- 2026-12-15: Public CSS/JavaScript chunks matched local production bytes.
+  HTML/favicon differences were diagnosed as checkout line endings/blank lines,
+  not silently reported as exact-byte matches.
+- 2026-12-15: Reviewed nineteen-page book v1-reviewed and eight-page diary
+  v2-launch. Native links, text survival and bounds passed; visual review caught
+  an orphaned diary return link and a new immutable candidate corrected it.
+  Frozen V1 diary and rejected local candidates were preserved.

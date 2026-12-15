@@ -1,0 +1,31 @@
+{
+  "repository": "Zanark/Valet-de-chambre",
+  "workstreams": {
+    "01_WARDROBE_STUDIO.todo": {
+      "issue": "https://github.com/Zanark/Valet-de-chambre/issues/1",
+      "number": 1,
+      "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhRykKY",
+      "bodyHash": "7ddce7bcdba119af600ed70fdba83c030a7ff2dc57ad18830d9abeb359b7a10d",
+      "status": "Done"
+    },
+    "02_DOCUMENTATION.todo": {
+      "issue": "https://github.com/Zanark/Valet-de-chambre/issues/2",
+      "number": 2,
+      "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhRykTQ",
+      "bodyHash": "4aa74b0b9fbff5222f578fee873924841a630b4f6dad78c79b3c1ffe2ef045a7",
+      "status": "Done"
+    },
+    "03_DEPLOYMENT.todo": {
+      "issue": "https://github.com/Zanark/Valet-de-chambre/issues/3",
+      "number": 3,
+      "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhRykac",
+      "bodyHash": "48d0c2061e99d308afbeadb8ba9cf5b952a8f76c712fd0f19353fd84926e9b74",
+      "status": "Done"
+    }
+  },
+  "project": {
+    "id": "PVT_kwHOAe2wCs4Bv-E2",
+    "number": 22,
+    "title": "Valet de chambre"
+  }
+}

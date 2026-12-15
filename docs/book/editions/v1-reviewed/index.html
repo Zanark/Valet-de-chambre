@@ -1,0 +1,453 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Building a Wardrobe with Perspective</title><style>
+*{box-sizing:border-box}html{background:#e8ebe1;color:#293d34}body{font:15px/1.8 Georgia,serif;max-width:820px;margin:auto;background:#fffef9;padding:55px}h1,h2,h3{font-family:Georgia,serif;line-height:1.25;color:#294f40;break-after:avoid}h1{font-size:35px;letter-spacing:-1px;margin:0 0 27px}h2{font-size:23px;margin-top:30px}h3{font-size:18px;margin-top:25px}p{orphans:3;widows:3}a{color:#345c48;text-underline-offset:3px}code{font:11px/1.6 Consolas,monospace;background:#eff1e8;padding:2px 4px;overflow-wrap:anywhere}table{border-collapse:collapse;font:10px/1.6 sans-serif;width:100%;margin:20px 0}td,th{border:1px solid #d5dccd;padding:8px;vertical-align:top;overflow-wrap:anywhere}img{max-width:100%;max-height:430px;display:block;margin:20px auto;object-fit:contain}li{margin:8px 0}.cover{min-height:790px;display:flex;flex-direction:column;justify-content:center;border-top:12px solid #294f40}.cover h1{font-size:62px;line-height:1.06}.cover .subtitle{font-size:23px;font-style:italic}.cover .note{font:11px/1.8 sans-serif;max-width:460px;margin-top:45px;color:#66745e}.cover svg{width:160px;height:110px;margin:25px 0}.chapter{break-before:page}.contents{break-before:page;min-height:500px}.contents a{font-size:18px}.edition{font:11px sans-serif;letter-spacing:2px;margin-top:30px}@page{size:A4;margin:20mm 19mm 22mm}@media print{html,body{background:white}body{max-width:none;padding:0;font-size:11.5pt;line-height:1.65}h1{font-size:30pt}h2{font-size:19pt}h3{font-size:14pt}.cover{min-height:240mm}.cover h1{font-size:48pt}.contents{min-height:240mm}a{color:#294f40}img{max-height:108mm}.chapter table{font-size:8pt}tr{break-inside:avoid}}@media(max-width:600px){body{padding:25px}.cover h1{font-size:44px}.cover{min-height:650px}h1{font-size:30px}}
+</style><body><header class="cover"><p class="edition">VALET DE CHAMBRE · ENGINEERING BOOK · V1-REVIEWED</p><h1>Building a Wardrobe<br>with Perspective</h1><p class="subtitle">Seven garments. Ten possibilities.<br>A genuinely three-dimensional static website.</p><svg viewBox="0 0 160 110" xmlns="http://www.w3.org/2000/svg" aria-label="Original hanger illustration"><path d="M66 25a15 15 0 1 1 24 12L80 49v10l65 32a5 5 0 0 1-3 9H18a5 5 0 0 1-3-9l65-32" fill="none" stroke="#789064" stroke-width="4" stroke-linecap="round"/></svg><p class="note">A first learning edition for contributors. Original procedural models, explainable pairings and honest browser-local state. Not a body scan, cloth simulator or sizing guide.</p></header><nav class="contents" id="contents"><h1>Your reading route</h1><ol><li><a href="#section-1">The wardrobe is the product</a></li><li><a href="#section-2">Ten possibilities, not a black box</a></li><li><a href="#section-3">Clothes that occupy space</a></li><li><a href="#section-4">A browser that remembers honestly</a></li><li><a href="#section-5">From checkout to public fitting room</a></li><li><a href="#section-6">Sources and glossary</a></li></ol><p>Read in order to build the mental model, or use these links as a maintainer's route. Exercises have linked explanations after an attempt boundary. All figures are embedded; this reader needs no network.</p></nav><section class="chapter" id="section-1"><p><a id="ch01"></a></p>
+<h1>1. The wardrobe is the product</h1>
+<p><strong>Question:</strong> What must a wardrobe assistant know before it can suggest anything?</p>
+<p>By the end of this chapter, you should be able to separate an owned garment,
+a product reference and a rendered approximation. That distinction is the
+foundation for every later feature. If it is lost, the website can become an
+attractive catalogue of things its owner never bought.</p>
+<h2>Start with possession, not possibility</h2>
+<p>The initial brief asks for a static website that knows the owner&#39;s clothes,
+recommends combinations and shows those combinations on a central 3D human.
+The owner supplies seven marketplace reference images. The first five identify
+long-sleeve crew-neck tops: charcoal, white, sand, lilac and brick red.
+Only the tops are specified as L. The last two images identify washed blue
+wide-leg jeans and black cargo trousers. Lower sizes are unknown, and sizing
+is explicitly deferred.</p>
+<p>A photograph contains more than the thing being described. Sunglasses,
+necklaces, footwear and other garments on a reference model are not evidence
+of ownership. Therefore <code>wardrobe</code> in <code>src/wardrobe.ts</code> contains exactly seven
+records. The descriptive names are our labels, not verified marketplace titles,
+brands, fiber compositions or exact color measurements.</p>
+<p><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2MDAiIGhlaWdodD0iNDkwIiB2aWV3Qm94PSIwIDAgNjAwIDQ5MCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsbGVkYnk9InRpdGxlIGRlc2MiPjx0aXRsZSBpZD0idGl0bGUiPldhcmRyb2JlIGRhdGEgZmxvdzwvdGl0bGU+PGRlc2MgaWQ9ImRlc2MiPkNvbmZpcm1lZCBnYXJtZW50cyBiZWNvbWUgaW52ZW50b3J5IHJlY29yZHMsIHRoZW4gZmVlZCBzZWxlY3Rpb24sIGRldGVybWluaXN0aWMgcGFpcmluZyBhbmQgdGhlIHRocmVlLWRpbWVuc2lvbmFsIHByZXZpZXcuIEJyb3dzZXIgcHJlZmVyZW5jZXMgc2F2ZSBvdXRmaXQgaWRlbnRpZmllcnMgbG9jYWxseS48L2Rlc2M+PGRlZnM+PG1hcmtlciBpZD0iYXJyb3ciIG1hcmtlcldpZHRoPSI4IiBtYXJrZXJIZWlnaHQ9IjgiIHJlZlg9IjciIHJlZlk9IjQiIG9yaWVudD0iYXV0byI+PHBhdGggZD0iTTAgMCA4IDQgMCA4IiBmaWxsPSIjNjI3YzVhIi8+PC9tYXJrZXI+PC9kZWZzPjxyZWN0IHdpZHRoPSI2MDAiIGhlaWdodD0iNDkwIiByeD0iMTgiIGZpbGw9IiNmM2Y1ZWMiLz48ZyBmaWxsPSIjZmZmIiBzdHJva2U9IiM5YmFiOGIiIHN0cm9rZS13aWR0aD0iMS41Ij48cmVjdCB4PSIxMjUiIHk9IjI1IiB3aWR0aD0iMzUwIiBoZWlnaHQ9IjY1IiByeD0iMTAiLz48cmVjdCB4PSIxMjUiIHk9IjEzNSIgd2lkdGg9IjM1MCIgaGVpZ2h0PSI2NSIgcng9IjEwIi8+PHJlY3QgeD0iMTI1IiB5PSIyNDUiIHdpZHRoPSIzNTAiIGhlaWdodD0iNzUiIHJ4PSIxMCIvPjxyZWN0IHg9IjEyNSIgeT0iMzY1IiB3aWR0aD0iMzUwIiBoZWlnaHQ9IjgwIiByeD0iMTAiLz48L2c+PGcgc3Ryb2tlPSIjNjI3YzVhIiBzdHJva2Utd2lkdGg9IjIiIG1hcmtlci1lbmQ9InVybCgjYXJyb3cpIj48cGF0aCBkPSJNMzAwIDkwdjQyIi8+PHBhdGggZD0iTTMwMCAyMDB2NDIiLz48cGF0aCBkPSJNMzAwIDMyMHY0MiIvPjwvZz48ZyBmaWxsPSIjMjk0ZjQwIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxNyI+PHRleHQgeD0iMzAwIiB5PSI1MiI+Q29uZmlybWVkIGdhcm1lbnQgcmVmZXJlbmNlPC90ZXh0Pjx0ZXh0IHg9IjMwMCIgeT0iNzUiIGZvbnQtc2l6ZT0iMTIiPk93bmVyc2hpcCBmaXJzdDsgYWNjZXNzb3JpZXMgZXhjbHVkZWQ8L3RleHQ+PHRleHQgeD0iMzAwIiB5PSIxNjIiPlR5cGVkIGludmVudG9yeSByZWNvcmQ8L3RleHQ+PHRleHQgeD0iMzAwIiB5PSIxODQiIGZvbnQtc2l6ZT0iMTIiPlN0YWJsZSBJRCArIGNhdGVnb3J5ICsgY29sb3IgKyBzaGFwZTwvdGV4dD48dGV4dCB4PSIzMDAiIHk9IjI3NCI+U2VsZWN0aW9uICsgYXV0aG9yZWQgcGFpcmluZyBydWxlczwvdGV4dD48dGV4dCB4PSIzMDAiIHk9IjI5OCIgZm9udC1zaXplPSIxMiI+T25lIGtub3duIHRvcCArIG9uZSBrbm93biBib3R0b208L3RleHQ+PHRleHQgeD0iMzAwIiB5PSIzOTYiPjNEIG1lc2hlcyArIGlsbHVzdHJhdGVkIGNhcmRzPC90ZXh0Pjx0ZXh0IHg9IjMwMCIgeT0iNDIxIiBmb250LXNpemU9IjEyIj5QcmVmZXJlbmNlcyByZXRhaW4gSURzIGluIHRoaXMgYnJvd3NlcjwvdGV4dD48L2c+PC9zdmc+DQo=" alt="FIG-01: Inventory to preview"></p>
+<p><em>FIG-01. The inventory is the shared source for selection, pairing and rendering.
+Arrows show data flow; none implies that an image becomes a measured 3D scan.</em></p>
+<p>The important boundary in the figure is between a reference and an inventory
+record. A reference helps us author a record; it is not interpreted afresh in
+the visitor&#39;s browser. The public website uses original flat illustrations
+and generated meshes. No marketplace photo is needed for runtime operation.
+This keeps photo rights and retention separate from the website&#39;s ability to
+show clothing.</p>
+<h2>A product promise with a visible limit</h2>
+<p>A 3D model means that the shirt has surfaces around the torso and sleeves,
+not merely a picture facing the camera. It does not mean that those surfaces
+reconstruct the owner&#39;s exact garment. One front photograph does not establish
+the back, thickness, sewing pattern, body proportions or behavior under gravity.
+The fitting room says that its models are stylized and are not a fit simulation.</p>
+<p>This limitation is not a reason to remove the viewer. A rotatable approximation
+can still answer a narrower question: does a pale top over dark utility trousers
+produce the kind of color contrast the owner wants? It cannot answer whether a
+particular sleeve will fit around the owner&#39;s wrist.</p>
+<h3>Worked example CH01-W01: admit one top</h3>
+<p>Suppose a new photo shows the owned lilac long sleeve. First, identify the
+garment category as <code>top</code>. Next, choose a stable ID such as <code>lilac-tee</code>, a display
+name, a representative color and the existing <code>long-sleeve</code> shape. Record size
+L because the owner supplied it. Do not copy the pictured jeans into the inventory:
+the statement concerns the top. Finally, use the same record for the card,
+recommendation pair and mesh material. The visible result should agree across
+all three surfaces.</p>
+<h3>Changed-condition retry CH01-R01</h3>
+<p>The next reference shows two owned garments, and the owner explicitly names both.
+What changes? Two records may now be admitted, one for each confirmed item. The
+rule was never &quot;one image equals one item&quot;; it was &quot;ownership must be explicit.&quot;
+If one item uses a new silhouette, the geometry and pairing rules also need
+extension. Merely changing a thumbnail would leave the 3D claim unsupported.</p>
+<p><a id="ch01-q01"></a>
+<strong>CH01-Q01.</strong> Why not make every object visible in a reference selectable?
+<a href="#ch01-a01">Attempt first, then read the explanation.</a></p>
+<h2>Answers and connections</h2>
+<p><a id="ch01-a01"></a>
+<strong>CH01-A01.</strong> Visibility proves appearance in the photograph, not possession.
+Adding the model&#39;s accessories would let a recommendation depend on items the
+owner cannot wear. Check the actual inventory length and category counts in
+<code>tests/wardrobe.test.ts</code>; then compare the records with the supplied scope.
+<a href="#ch01-q01">Return to CH01-Q01.</a></p>
+<p>Chapter 2 builds combinations only after this ownership boundary is established.
+Evidence: S01, S02 and S05 in the source register. Exact color fidelity,
+body measurements and cloth simulation are outside V1.</p>
+</section><section class="chapter" id="section-2"><p><a id="ch02"></a></p>
+<h1>2. Ten possibilities, not a black box</h1>
+<p><strong>Question:</strong> How can a tiny wardrobe offer useful suggestions without pretending
+to have an AI stylist?</p>
+<p>You will trace a deterministic recommendation, understand its invariant and
+predict what happens when two filters have no common result.</p>
+<h2>The Cartesian product is enough</h2>
+<p>A Cartesian product lists every choice from one collection paired with every
+choice from another. Here there are five tops and two bottoms, so the complete
+candidate set has five times two, or ten, elements. Every candidate contains
+one owned top ID and one owned bottom ID. That is the algorithm&#39;s invariant:
+filtering and sorting may remove or reorder candidates, but must never invent
+a garment or exchange the two categories.</p>
+<p><code>recommendations</code> first filters the inventory into categories, then uses
+<code>flatMap</code> and <code>map</code> to construct the pairs. For each pair it looks up a small
+authored rule containing a score, title, explanation and mood. The score is a
+relative editorial ranking. It is not a measured probability, a fit score or an
+objective assessment of beauty; the visitor sees the explanation rather than
+a scientific-looking percentage.</p>
+<p>Rules describe visible relationships. White with washed blue is a clean
+light-and-blue contrast. Sand with black is a warm top anchored by a dark
+bottom. Lilac with faded blue is a softer cool palette. These are explicit
+styling judgments, not conclusions produced by a remote model or knowledge of
+the owner&#39;s destination.</p>
+<h2>Follow an actual recommendation</h2>
+<h3>Worked example CH02-W01: minimal with sand locked</h3>
+<p>Start with <code>sand-tee</code> selected and the top lock enabled. The generator still
+forms the ten candidate pairs. The lock removes the eight pairs whose top is
+not sand. The <code>minimal</code> mood then removes the sand-and-denim pair, which is
+classified as everyday. One result remains: sand with black cargos, titled
+&quot;Grounded in sand.&quot;</p>
+<p>The explanation names what the pair actually does: black grounds the warm
+sand and adds utility detail. Pressing &quot;Try this pairing&quot; copies the two IDs
+into the current outfit. It does not save the outfit automatically; trying
+and keeping a look are separate choices.</p>
+<h3>Changed-condition retry CH02-R01: red instead of sand</h3>
+<p>Keep the minimal mood but lock the red top. Both red rules are statement
+pairings, so the intersection is empty. A misleading implementation might
+silently unlock the top, change the mood, or fall back to an unrelated pair.
+V1 instead displays &quot;No matching pairings&quot; and disables the two suggestion
+buttons. The current outfit remains available to select and save.</p>
+<p><a id="ch02-q01"></a>
+<strong>CH02-Q01.</strong> Why is an empty result better than a plausible recommendation
+that violates the lock? <a href="#ch02-a01">See the answer after attempting.</a></p>
+<h2>Data structures and cost</h2>
+<p>The inventory is a small array because it is read in presentation order and
+contains seven objects. Lookup uses <code>find</code>; no index is required to meet this
+bounded workload. Rules are a record keyed by top color family and the two
+known bottom families. This compact record also exposes an extension boundary:
+a third bottom family needs deliberate rules. It must not be silently treated
+as black because the current implementation knows only denim and black.</p>
+<p>With T tops, B bottoms and P = T × B pairs, candidate construction takes work
+proportional to P and allocates P results. Filtering is linear in P; sorting
+costs O(P log P) comparisons under the usual comparison-sort model. The current
+array filtering inside each top iteration also scans the seven records.
+For seven pieces this cost is negligible. For thousands, precompute categories
+and consider stable maps before changing the product behavior.</p>
+<p>The stopping condition is finite and simple: every top has been paired with
+every bottom, then all admitted results have been sorted. Tied scores use the
+top ID as a deterministic secondary order. No random loop or external service
+can keep the suggestion request running.</p>
+<p><a id="ch02-q02"></a>
+<strong>CH02-Q02.</strong> A contributor adds a green trouser record but no rules. What should
+the contributor change rather than trusting the existing black/denim branch?
+<a href="#ch02-a02">Attempt, then compare.</a></p>
+<h2>Answers and design principles</h2>
+<p><a id="ch02-a01"></a>
+<strong>CH02-A01.</strong> A lock is user-controlled state. Violating it makes an apparently
+successful result contradict the request. An explicit empty intersection
+preserves both constraints and gives the user a meaningful next action.
+The unit test covers red + minimal + locked top; the browser test checks
+the message and disabled action. <a href="#ch02-q01">Return to Q01.</a></p>
+<p><a id="ch02-a02"></a>
+<strong>CH02-A02.</strong> Extend the family union and rule shape, define every admitted
+top/green-bottom pairing, and replace the two-family selection with exhaustive
+handling. Add a test that would fail if green were classified as black.
+Unknown inputs should be rejected visibly, not mapped to an attractive default.
+<a href="#ch02-q02">Return to Q02.</a></p>
+<p>Two principles appear here without needing a framework: deterministic behavior
+is inspectable, and explicit failure is more trustworthy than a success-shaped
+fallback. Their cost is authored rules and honest empty states. Chapter 4
+applies the same principles to saved data. Evidence: S01, S02 and S05.</p>
+</section><section class="chapter" id="section-3"><p><a id="ch03"></a></p>
+<h1>3. Clothes that occupy space</h1>
+<p><strong>Question:</strong> What turns a garment card into clothing the mannequin can wear?</p>
+<p>This chapter introduces meshes, materials and coordinate frames, then follows
+the same garment through them. You should be able to change a sleeve without
+mistaking a rendering error for a bad recommendation.</p>
+<h2>Think in rings before triangles</h2>
+<p>A mesh is a set of vertices connected into triangles. A material tells the
+renderer how light interacts with those triangles. In <code>clothSurface</code>, the
+garment starts as a sequence of elliptical rings. Each ring defines its height,
+center and two radii. Forty-eight angular segments sample its circumference.
+Adjacent rings are joined by two triangles per segment.</p>
+<p>The torso grows from a hem near the hips through the waist and chest, then
+narrows toward the neck opening. Each sleeve follows a separate sequence of
+rings whose centers travel outward and downward. Trouser legs have their own
+profiles; jeans keep a wider lower-leg radius than cargos. Cargo pockets and
+flaps are additional box meshes. The collar and hems use torus geometry.
+Those are actual surfaces around the figure, including an inferred back.</p>
+<p><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2MDAiIGhlaWdodD0iNDQwIiB2aWV3Qm94PSIwIDAgNjAwIDQ0MCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsbGVkYnk9InRpdGxlIGRlc2MiPjx0aXRsZSBpZD0idGl0bGUiPlNoaXJ0IGNvb3JkaW5hdGUgdHJhbnNmb3JtYXRpb248L3RpdGxlPjxkZXNjIGlkPSJkZXNjIj5BIGNoZXN0IGJvbmUgYXQgaGVpZ2h0IDEuNDcgb3ducyBhIHNoaXJ0IGdyb3VwLiBBIG1lc2ggdHJhbnNsYXRpb24gb2YgbmVnYXRpdmUgMS40NyBjb252ZXJ0cyBmaWd1cmUtc3BhY2UgdmVydGljZXMgYmFjayBpbnRvIHRoZSBjaGVzdC1sb2NhbCBmcmFtZS48L2Rlc2M+PGRlZnM+PG1hcmtlciBpZD0iYSIgbWFya2VyV2lkdGg9IjgiIG1hcmtlckhlaWdodD0iOCIgcmVmWD0iNyIgcmVmWT0iNCIgb3JpZW50PSJhdXRvIj48cGF0aCBkPSJNMCAwIDggNCAwIDgiIGZpbGw9IiM2MjdjNWEiLz48L21hcmtlcj48L2RlZnM+PHJlY3Qgd2lkdGg9IjYwMCIgaGVpZ2h0PSI0NDAiIHJ4PSIxOCIgZmlsbD0iI2YzZjVlYyIvPjxnIGZpbGw9IndoaXRlIiBzdHJva2U9IiM5YmFiOGIiIHN0cm9rZS13aWR0aD0iMS41Ij48cmVjdCB4PSI5NSIgeT0iMjQiIHdpZHRoPSI0MTAiIGhlaWdodD0iNzAiIHJ4PSIxMCIvPjxyZWN0IHg9Ijk1IiB5PSIxNDQiIHdpZHRoPSI0MTAiIGhlaWdodD0iNzAiIHJ4PSIxMCIvPjxyZWN0IHg9Ijk1IiB5PSIyNjQiIHdpZHRoPSI0MTAiIGhlaWdodD0iNzAiIHJ4PSIxMCIvPjwvZz48ZyBmaWxsPSIjMjk0ZjQwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSIxNyI+PHRleHQgeD0iMzAwIiB5PSI1MyI+Q2hlc3QgYm9uZTogZmlndXJlIGhlaWdodCArMS40NzwvdGV4dD48dGV4dCB4PSIzMDAiIHk9Ijc3IiBmb250LXNpemU9IjEyIj5TaGlydCBncm91cCBoYXMgbG9jYWwgcG9zaXRpb24gemVybzwvdGV4dD48dGV4dCB4PSIzMDAiIHk9IjE3MyI+U2hpcnQgbWVzaDogbG9jYWwgdHJhbnNsYXRpb24gLTEuNDc8L3RleHQ+PHRleHQgeD0iMzAwIiB5PSIxOTciIGZvbnQtc2l6ZT0iMTIiPkNvbnZlcnQgYXV0aG9yZWQgZmlndXJlLXNwYWNlIGdlb21ldHJ5IG9uY2U8L3RleHQ+PHRleHQgeD0iMzAwIiB5PSIyOTMiPlZlcnRleCBhdXRob3JlZCBhdCBoZWlnaHQgKzEuNTU8L3RleHQ+PHRleHQgeD0iMzAwIiB5PSIzMTciIGZvbnQtc2l6ZT0iMTIiPldvcmxkIHJlc3VsdCByZW1haW5zIGZpZ3VyZSBoZWlnaHQgMS41NTwvdGV4dD48dGV4dCB4PSIzMDAiIHk9IjM5MCIgZm9udC1zaXplPSIxOSI+MS40NyAtIDEuNDcgKyAxLjU1ID0gMS41NTwvdGV4dD48L2c+PGcgc3Ryb2tlPSIjNjI3YzVhIiBzdHJva2Utd2lkdGg9IjIiIG1hcmtlci1lbmQ9InVybCgjYSkiPjxwYXRoIGQ9Ik0zMDAgOTR2NDciLz48cGF0aCBkPSJNMzAwIDIxNHY0NyIvPjwvZz48L3N2Zz4NCg==" alt="FIG-03: Coordinate ownership"></p>
+<p><em>FIG-03. A chest bone owns the shirt group&#39;s local frame. Figure-space geometry
+is translated into that frame once; adding the same offset twice moves the shirt.</em></p>
+<p>V1&#39;s skeleton is a named hierarchy of <code>THREE.Bone</code> objects: hips, chest, head,
+arms and legs. Body parts and garment groups attach to the relevant bones.
+This is bone-parented rigid geometry, not a continuously weighted skin. Sleeves
+do not bend across elbow bones, and fabric does not collide with the body.
+That is why an articulated hierarchy is not a claim of animation-ready cloth.</p>
+<h3>Worked example CH03-W01: place the shirt</h3>
+<p>The chest bone is 1.47 scene units above the figure origin. Torso vertices are
+authored in figure space, around heights 1.035 through 1.652. After attaching
+the shirt group to the chest, reset the group&#39;s local position to zero. A mesh
+offset of -1.47 then makes a vertex at 1.55 land at:</p>
+<p><code>chest 1.47 + mesh -1.47 + vertex 1.55 = figure height 1.55</code>.</p>
+<p>This arithmetic is worth checking before adjusting the camera. A plausible
+camera change can hide a coordinate error from one angle but not fix it.</p>
+<h3>Changed-condition retry CH03-R01</h3>
+<p>Move the chest attachment to 1.52 while preserving all figure-space vertex
+heights. To keep the garment in its current place, the mesh conversion must
+become -1.52. To deliberately move the garment with the chest, retain a genuine
+chest-local shape instead. The choice depends on what coordinate space the
+geometry promises; do not mix the two conventions.</p>
+<p><a id="ch03-q01"></a>
+<strong>CH03-Q01.</strong> Why can a shirt disappear below the mannequin even though its
+vertex heights look correct? <a href="#ch03-a01">Attempt before continuing.</a></p>
+<h2>Light, texture and an honest approximation</h2>
+<p>A local canvas creates a tiny repeating weave texture. It perturbs the
+material&#39;s surface normal through a bump map; it does not add fabric volume.
+Small sinusoidal ring offsets add irregularity to the silhouette. Neither
+technique simulates gravity, seams under tension or a particular fabric.</p>
+<p>The figure uses a neutral untextured head and body parts. It is deliberately
+not a likeness of the owner or the people in the reference photos. Lighting,
+tone mapping and screen differences also change perceived color. The viewer
+is useful for a directional palette decision, not a calibrated purchase or
+sizing decision.</p>
+<p>Geometry changes must be reviewed from front, back and an oblique angle.
+Typechecking can verify that the radius is numeric, but cannot tell us whether
+the shoulder looks connected or whether a pocket floats away from the leg.
+The tests prove canvas startup and garment-ID propagation; actual screenshots
+provide a separate visual check.</p>
+<h2>Rendering only when something changes</h2>
+<p>Orbit controls fire a change event on interaction, which renders a frame.
+Resizing and changing the outfit also render. When idle there is no application
+animation-frame loop. Explicit auto-rotation starts one loop using elapsed
+seconds; hidden tabs and reduced-motion preferences stop it. Device pixel ratio
+is capped at 1.75 to bound pixel work, not to promise a frame-rate benchmark.</p>
+<p>Replacing an outfit disposes the old garment geometries. Shared materials and
+the weave texture remain until the studio itself is disposed. Resource ownership
+is the design principle: replacement frees what it owns without breaking what
+the next outfit shares. Runtime failures expose the illustrated preview instead
+of pretending the 3D model loaded.</p>
+<h2>Answer and extension boundary</h2>
+<p><a id="ch03-a01"></a>
+<strong>CH03-A01.</strong> Inspect the complete transform chain. A group attached with a
+world-preserving operation may already carry a negative local translation.
+Subtracting the chest height again in the mesh applies the conversion twice.
+Check the arithmetic, reset the group frame deliberately, and inspect multiple
+angles. <a href="#ch03-q01">Return to CH03-Q01.</a></p>
+<p>For a future posed avatar, choose a deformation contract before adding poses:
+either keep rigid segments, introduce properly weighted <code>SkinnedMesh</code> geometry,
+or adopt an authored asset format with a known skeleton. A photo alone supplies
+none of those contracts. Evidence: S03 and S06.</p>
+</section><section class="chapter" id="section-4"><p><a id="ch04"></a></p>
+<h1>4. A browser that remembers honestly</h1>
+<p><strong>Question:</strong> What does &quot;saved&quot; mean when the website has no server?</p>
+<p>You will learn where the state lives, which changes persist and how failures
+remain visible without making the wardrobe unusable.</p>
+<h2>Separate a current choice from a kept outfit</h2>
+<p>The page has one <code>Preferences</code> object containing the current outfit, saved
+looks and light/dark theme. Transient interface state—search text, category,
+mood, recommendation position and top lock—stays separate in <code>main.ts</code>.
+This makes reload semantics intentional: your current outfit and saved looks
+return, but a temporary search does not hide most of the inventory forever.</p>
+<p>The browser&#39;s <code>localStorage</code> stores a JSON representation under
+<code>valet-wardrobe-v1</code>. Local storage is scoped to the website origin and browser
+profile. A different browser, another device, cleared website data or private
+browsing may not share or retain it. There is no account or cross-device sync.
+Export creates a JSON download; V1 deliberately does not claim an import tool.</p>
+<h3>Worked example CH04-W01: save sand with cargos</h3>
+<p>Start with the sand top and black cargos. Press Save. The code checks whether
+the same two IDs already exist in <code>saved</code>; if so it does not create another
+entry. Otherwise it appends a record whose stable ID combines the garment IDs,
+writes preferences, updates the count and changes the button to &quot;Outfit saved.&quot;
+Reload. <code>loadPreferences</code> parses the JSON, validates garment categories and
+saved-look IDs, and returns it. The viewer then reconstructs its meshes from
+the inventory; no rendered image needs to have been stored.</p>
+<p>The invariant is that every stored outfit still refers to a known top and a
+known bottom. A JSON parse alone is insufficient: syntactically valid text
+can name an absent garment or swap categories. The validator checks meaning
+at the boundary where untrusted persisted data becomes application state.</p>
+<h3>Changed-condition retry CH04-R01: the storage quota is exhausted</h3>
+<p>The same save action now throws from <code>setItem</code>. The in-memory outfit remains
+usable, but a visible notice says changes work for this visit only and asks
+the visitor to export before leaving. Console diagnostics retain the actual
+failure. There is no promise that a successful-looking button establishes
+durable storage when that write failed.</p>
+<p><a id="ch04-q01"></a>
+<strong>CH04-Q01.</strong> Why should corrupt saved data show a notice even when the starter
+outfit can be displayed successfully? <a href="#ch04-a01">Read the explanation after trying.</a></p>
+<h2>Isolation without pretending to have a backend</h2>
+<p>The automated browser suite uses disposable profiles, not the owner&#39;s normal
+browser. Each test has its own page context and storage. A separate local port
+helps avoid origin overlap, but the important property is the disposable profile.
+No tests read user history, operate a logged-in wardrobe tab or restart a
+shared browser.</p>
+<p>Two real tabs can still write preferences independently. V1 uses last-write
+behavior and does not implement a storage-event reconciliation protocol.
+This is acceptable only within its explicit single-browser, lightweight scope;
+it is not collaborative editing. A future sync feature needs versioned state,
+conflict handling and clear ownership, not a &quot;cloud&quot; label on local storage.</p>
+<p>The interface also offers accessible alternatives to dragging. Named buttons
+rotate and zoom, a skip link reaches the inventory, a modal can close with
+Escape, and the theme toggle contains both sun and moon icons. Reduced motion
+prevents automatic spinning. These implemented affordances are not a claim
+of exhaustive screen-reader or accessibility certification.</p>
+<h2>Failure is part of the interface</h2>
+<p>If WebGL startup fails, loading the rest of the website still succeeds.
+The fitting room changes its badge to &quot;2D PREVIEW&quot;, explains what happened
+and disables unavailable 3D controls. Outfit selection, recommendations and
+save/export remain available. Context loss after startup takes the same visible
+path and asks for a reload to restore 3D rather than repeatedly restarting it.</p>
+<p>These are narrow, explained recoveries: storage failure concerns persistence;
+WebGL failure concerns rendering. Neither is silently converted into a claim
+that the failed subsystem is healthy.</p>
+<h2>Answer and cumulative exercise</h2>
+<p><a id="ch04-a01"></a>
+<strong>CH04-A01.</strong> Showing a starter outfit hides neither the loss of the visitor&#39;s
+saved choices nor the risk that the next save replaces unreadable data. A
+notice preserves that distinction and gives the person a chance to respond.
+The browser suite deliberately injects corrupt JSON and checks the notice.
+<a href="#ch04-q01">Return to CH04-Q01.</a></p>
+<p><strong>CH04-R02.</strong> Recall chapter 2&#39;s empty filter result. The shared principle is
+the same: preserve useful surrounding behavior while naming the exact failed
+contract. Explain why automatically choosing a different top and silently
+discarding invalid saved data violate that principle in different ways.
+Evidence: S02, S04, S05 and S06.</p>
+</section><section class="chapter" id="section-5"><p><a id="ch05"></a></p>
+<h1>5. From a checkout to a public fitting room</h1>
+<p><strong>Question:</strong> How do we know the visitor received the website we tested?</p>
+<p>This final chapter connects build output, hosting and evidence. You should be
+able to release a small inventory change without publishing private references
+or mistaking a green local build for a public website.</p>
+<h2>Static is an architectural boundary</h2>
+<p>Vite compiles the browser application into <code>dist</code>. GitHub Pages serves those
+files over HTTPS. There is no runtime server that can update inventory, call an
+AI with a hidden API key or persist an account&#39;s clothes. Inventory changes
+therefore mean reviewing source, rebuilding and publishing. This follows the
+owner&#39;s intended workflow: provide new garment references to the development
+partner, then update the site&#39;s reviewed inventory.</p>
+<p>The Vite base path is <code>/Valet-de-chambre/</code>. It matters because this is a project
+site under an account domain, not the domain root. Asset URLs must keep the
+prefix. A development server that accepts any root path can hide broken
+deployment paths, so the browser suite uses the real prefix even locally.</p>
+<h3>Worked example CH05-W01: change a garment safely</h3>
+<p>Add a confirmed garment and its rules, update geometry if its silhouette is
+new, and revise the counts in the interface and relevant tests. Run
+<code>npm run build</code>, <code>npm test</code> and <code>npm run test:e2e</code>. The build includes strict
+typechecking. Unit cases examine inventory, pairing invariants and stored data;
+browser cases exercise a real WebGL canvas and actual user actions.</p>
+<p>Review the changed source, stage only intended files, and commit using the
+verified owner identity. The Pages workflow builds on main, runs the checks,
+then uploads only <code>dist</code>. The deploy job receives Pages and identity-token
+permissions; the build job only reads source. A hosted failure stops deployment
+rather than publishing unverified output.</p>
+<h3>Changed-condition retry CH05-R01: the hosted browser fails</h3>
+<p>A passing local Edge run does not prove a Linux Chromium run. Inspect the
+actual failing step and its logs before changing code or retrying. A missing
+browser installation is different from a broken saved-look assertion. Correct
+the relevant cause, publish the reviewed correction, and bind the result to
+its new commit. Do not describe a previous commit&#39;s successful checks as proof
+that the correction deployed.</p>
+<p><a id="ch05-q01"></a>
+<strong>CH05-Q01.</strong> Why does a successful Pages API setup response not establish that
+the wardrobe is online? <a href="#ch05-a01">Attempt first.</a></p>
+<h2>Observe the target, not a proxy</h2>
+<p>The exact run must finish successfully for the intended source commit.
+Then open the public URL and repeat meaningful browser behavior: inventory
+count, canvas startup, outfit change, saved state and mobile layout. Fetch
+the live HTML and referenced assets, comparing them with the committed build
+when making an exact-byte claim. A status code alone can belong to a cached,
+old or error-shaped page.</p>
+<p>The source repository also holds teaching documents and workstreams, but they
+are not automatically deployed as a file server. Only <code>dist</code> is the Pages
+artifact. Private photos in ignored <code>.local/references</code>, browser profiles,
+venvs and context material must remain outside staging and deployment.
+Original screenshots can be deliberately copied into public documentation
+after review, never through an entire-workspace copy.</p>
+<h2>Keep completion multidimensional</h2>
+<p>Three finite workstreams track application behavior, documentation and
+deployment. Each has a repository issue and one Project item. Descriptions,
+backlinks and states must agree after a meaningful update. The index and
+perpetual development ledger are excluded from feature issues because their
+purpose is navigation and history, not a finite outcome.</p>
+<p>Even when those workstreams are complete, human acceptance is still separate.
+This first version has no owner review yet. It does not guarantee fit,
+photorealistic material, exact garment backs or preference agreement.
+Technical evidence supports a narrower and useful claim: the named version
+can be loaded and used at its public address with the tested behavior.</p>
+<h2>Answer and next-maintainer exercise</h2>
+<p><a id="ch05-a01"></a>
+<strong>CH05-A01.</strong> Setup configures a destination; it does not upload a working
+artifact. The workflow could fail, publish an old commit or produce bad asset
+paths. A successful exact-source deployment and independent public browser
+observations establish delivery. <a href="#ch05-q01">Return to CH05-Q01.</a></p>
+<p><strong>CH05-R02.</strong> A new top appears locally but not on the public page. Work backward
+through live HTML/assets, deployment commit, build output and inventory source.
+Do not start by clearing someone else&#39;s browser data. The first differing
+boundary identifies whether the issue is publication, build or source.
+Evidence: S07 and S08. Current release facts live in <code>docs/DELIVERY.md</code>, not in
+an undated claim inside this chapter.</p>
+</section><section class="chapter" id="section-6"><h1>Source and claim register</h1>
+<p>Reviewed scope: first-party V1, 2026-12-15. The edition manifest records exact
+source hashes; this register explains what those bytes support and do not support.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Source</th>
+<th>Supports</th>
+<th>Limit</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>S01</td>
+<td><code>src/wardrobe.ts</code>: wardrobe, recommendations, validOutfit</td>
+<td>Seven records, category invariant, finite pair generation and authored rules</td>
+<td>No scientific color or fit accuracy</td>
+</tr>
+<tr>
+<td>S02</td>
+<td><code>src/main.ts</code>: wear, renderRecommendation, persist, showFallback</td>
+<td>UI transitions, explicit empty result and visible failures</td>
+<td>A DOM update is not a physical fit check</td>
+</tr>
+<tr>
+<td>S03</td>
+<td><code>src/studio.ts</code>: clothSurface, createFigure, setOutfit</td>
+<td>Ring meshes, named bone hierarchy, garment/material ownership</td>
+<td>Rigid bone parenting, not weighted skin or cloth simulation</td>
+</tr>
+<tr>
+<td>S04</td>
+<td><code>src/storage.ts</code>: loadPreferences, savePreferences</td>
+<td>Validated browser-local preferences and surfaced errors</td>
+<td>No cross-tab reconciliation or cross-device sync</td>
+</tr>
+<tr>
+<td>S05</td>
+<td><code>tests/wardrobe.test.ts</code></td>
+<td>Inventory, all ten pairs, filters and storage failure cases</td>
+<td>Bounded unit evidence</td>
+</tr>
+<tr>
+<td>S06</td>
+<td><code>tests/browser/studio.spec.ts</code></td>
+<td>Actual browser selection, canvas startup, persistence, mobile and failure UI</td>
+<td>Emulated mobile viewport, not a physical phone fleet</td>
+</tr>
+<tr>
+<td>S07</td>
+<td><code>.github/workflows/pages.yml</code>, <code>vite.config.ts</code></td>
+<td>Public base path, predeploy checks, dist-only publication</td>
+<td>Actual run status must be read independently</td>
+</tr>
+<tr>
+<td>S08</td>
+<td><code>TODO/01_WARDROBE_STUDIO.todo</code> through <code>03_DEPLOYMENT.todo</code>, <code>docs/DELIVERY.md</code></td>
+<td>Recorded milestone evidence and remaining limits</td>
+<td>Human acceptance stays distinct</td>
+</tr>
+</tbody></table>
+<p>The initial garment scope comes from the owner&#39;s actual brief and seven supplied
+images. Reference image files and raw chat are deliberately omitted from the
+public corpus; public facts are the garment descriptions and explicit V1 limits.
+No private cross-project architecture or social content is a source.</p>
+<h2>Glossary</h2>
+<p><strong>Mesh:</strong> vertices and triangles forming a surface.</p>
+<p><strong>Material:</strong> parameters describing surface response to light.</p>
+<p><strong>Bone:</strong> a transform node in an articulated hierarchy.</p>
+<p><strong>Local frame:</strong> coordinates relative to a parent transform.</p>
+<p><strong>Cartesian product:</strong> every member of one set paired with every member of another.</p>
+<p><strong>WebGL:</strong> the browser graphics API used by this renderer.</p>
+<p><strong>Fit simulation:</strong> physical/body-aware prediction, not implemented here.</p>
+<p><strong>Static deployment:</strong> serving built files without an application backend.</p>
+</section></body></html>

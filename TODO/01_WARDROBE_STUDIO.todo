@@ -1,0 +1,20 @@
+# VDC-01 - Build the virtual wardrobe studio
+
+Status: DONE
+Milestone: V1
+Dependencies: None
+Purpose: See owned garments together on a rotatable human-shaped 3D mannequin.
+Tasks:
+- [x] Inventory the five long-sleeve tops (L), blue jeans and black cargos.
+- [x] Model sleeves, collars, trouser legs and cargo pockets as real geometry.
+- [x] Offer ten explainable combinations, mood filters and a top lock.
+- [x] Support search, keyboard rotation/zoom, browser-local saved outfits and export.
+- [x] Support mobile, dark/light themes, reduced motion and visible failures.
+Acceptance criteria: Only supplied items are owned; garment selection updates 3D;
+saved looks survive reload; storage/WebGL failures do not disable the wardrobe.
+Completion evidence: npm run build; six unit cases and four local Edge browser
+cases passed 2026-12-15. Actual desktop/mobile/back screenshots inspected.
+Stylized shapes and inferred backs are not fit simulation or a personal likeness.
+Completion log: 2026-12-15 - Initial implementation and local behavior verified.
+
+GitHub issue: https://github.com/Zanark/Valet-de-chambre/issues/1
