@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.local/
+.venv/
+test-results/
+playwright-report/
+.agent-context/
+*.log

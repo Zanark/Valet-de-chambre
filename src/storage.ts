@@ -1,0 +1,28 @@
+import { validOutfit, type Outfit } from './wardrobe';
+
+export type SavedLook = Outfit & { id: string };
+export type Preferences = { outfit: Outfit; saved: SavedLook[]; theme: 'light' | 'dark' };
+const key = 'valet-wardrobe-v1';
+export const initialPreferences = (): Preferences => ({
+  outfit: { topId: 'sand-tee', bottomId: 'black-cargos' },
+  saved: [],
+  theme: 'light',
+});
+
+export function loadPreferences(storage: Pick<Storage, 'getItem'>): Preferences {
+  const raw = storage.getItem(key);
+  if (raw === null) return initialPreferences();
+  const data: unknown = JSON.parse(raw);
+  if (!data || typeof data !== 'object') throw new Error('Saved wardrobe data is invalid.');
+  const value = data as Record<string, unknown>;
+  if (!validOutfit(value.outfit) || !Array.isArray(value.saved)
+    || !value.saved.every((look: unknown) => validOutfit(look) && 'id' in look && look.id === `${look.topId}--${look.bottomId}`)
+    || !['light', 'dark'].includes(String(value.theme))) {
+    throw new Error('Saved wardrobe data is from an unsupported version.');
+  }
+  return data as Preferences;
+}
+
+export function savePreferences(storage: Pick<Storage, 'setItem'>, value: Preferences): void {
+  storage.setItem(key, JSON.stringify(value));
+}
