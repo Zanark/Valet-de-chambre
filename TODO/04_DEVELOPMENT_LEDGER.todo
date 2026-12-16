@@ -9,6 +9,15 @@ Tasks:
 Acceptance criteria: Evidence and human approval stay separate.
 Completion evidence: This ledger is perpetual, excluded from feature issue sync.
 Completion log:
+- 2026-12-17, 00:09 IST: Source 2a39cf61717d149c5a948423edb6e33431e7b425
+  passed hosted build, fifteen units, twenty-six Chromium cases and Pages
+  deployment through run49873165858. All twenty-six independent public Edge
+  cases pass. Sixty-nine public resources match the exact qualified Pages
+  archive. The first comparison retained four local/CI text differences:
+  three CRLF-only files and generated HTML whitespace. Actual artifact bytes,
+  rather than normalized hashes, resolved that baseline. Seven remote README,
+  guide and image blobs match source. Book and seventeen-entry diary sources
+  remain current without restarting deferred page review or claiming acceptance.
 - 2026-12-16, 23:56 IST: Added brown waffle, olive ribbed and grey-white
   ribbed long sleeves with unknown sizes. Ten pieces/sixteen pairs now
   follow tucked-inner/untucked-outer styling without adding reference

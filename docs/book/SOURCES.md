@@ -44,9 +44,12 @@ S18 - Layered collection, 16 December 2026, local cutoff 23:56 IST:
 studies, separate styling ownership, size/capacity preservation, actual source
 failures, bounded local qualification and explicit future casting direction.
 Sources are generated, not actual garments or personal try-on. Four real
-generation calls are not local inference or verified free credits. Public
-deployment must be independently read; no human acceptance or PDF review follows
-from these source claims.
+generation calls are not local inference or verified free credits. The later
+17 December publication receipt pins source
+`2a39cf61717d149c5a948423edb6e33431e7b425`, hosted run `49873165858`,
+twenty-six independent public Edge cases and sixty-nine exact public resources
+against the qualified CI artifact. Windows/CI text differences are recorded,
+not silently normalized away. No human acceptance or PDF review follows.
 
 ## Glossary
 

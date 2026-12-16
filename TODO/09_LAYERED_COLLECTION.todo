@@ -1,6 +1,6 @@
 # The layered collection
 
-Status: IN_PROGRESS
+Status: DONE
 Milestone: Three textured owned tops and sixteen layered outfit studies
 Dependencies: 02_DOCUMENTATION.todo, 03_DEPLOYMENT.todo, 08_PREVIEW_AND_COVER_REPAIR.todo
 Purpose: Reflect the supplied waffle/ribbed tops and the owner's tucked-inner,
@@ -18,7 +18,7 @@ Tasks:
 Acceptance criteria: Ten owned garments, sixteen valid pairs; old saved IDs
 remain valid. No scrolling, privacy regressions, invented sizes, actual-wear
 claims, runtime AI or revived 3D. Required application gates pass.
-Completion evidence: IN PROGRESS. Four actual generation calls produced eight
+Completion evidence: Four actual generation calls produced eight
 model poses and three product studies. No local inference or free-credit claim.
 Initial gradient-background segmentation erased brown sleeves; those original
 backgrounds are retained instead of sacrificing fabric. Initial chroma keying
@@ -26,8 +26,15 @@ also erased dark saturated folds; an explicit brightness/saturation gate fixes
 that failure. Build, fifteen units and twenty-six local Edge cases pass;
 all sixteen previews and three product cards were reviewed on one sheet.
 Five refreshed README pages pass their renderer checks (529312 bytes).
-Exact public deployment/qualification is pending.
+Source 2a39cf61717d149c5a948423edb6e33431e7b425 passed hosted run 49873165858
+and Pages deployment. All twenty-six independent public Edge cases pass;
+sixty-nine public resources exactly match the qualified CI artifact.
+Seven remote README/guide/image blobs match the published source.
 Completion log:
+- 2026-12-17 - Published and independently qualified the exact feature source.
+  Initial Windows/CI text-byte differences were retained and resolved against
+  the actual qualified Pages artifact, not ignored. Owner acceptance remains
+  separate; book/journal page review stays deferred.
 - 2026-12-16 - Owner supplied three textured tops and explained the layered
   silhouette. Later requested dusky-skinned models, preferably Indian, henceforth.
   Earlier generated sheets predate that correction and are not relabelled.

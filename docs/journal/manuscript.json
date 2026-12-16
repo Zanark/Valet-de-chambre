@@ -6,8 +6,8 @@
   "edition": "v8-layered-collection-working",
   "audience": "private-local",
   "displayOffset": "+05:30",
-  "cutoff": "2026-12-16T23:56:22+05:30",
-  "scopeNote": "This working eighth diary preserves prior launches and contemporaneous uncertainty, then adds the three textured tops, layered silhouette, actual generation/masking failures and future casting correction. The image-only README and readable guide stay current. The owner deferred further book/journal page validation: inspecting application/README pictures does not claim a newly reviewed PDF. Earlier reviewed editions remain intact. Private references, raw chats, personal photos, context and credentials are excluded. Photographic realism is not personal likeness, exact garment fidelity, fit prediction or owner acceptance.",
+  "cutoff": "2026-12-17T00:09:08+05:30",
+  "scopeNote": "This working eighth diary preserves prior launches and contemporaneous uncertainty, then adds the three textured tops, layered silhouette, actual generation/masking failures, future casting correction and later exact-source public qualification. The image-only README and readable guide stay current. The owner deferred further book/journal page validation: inspecting application/README pictures does not claim a newly reviewed PDF. Earlier reviewed editions remain intact. Private references, raw chats, personal photos, context and credentials are excluded. Photographic realism is not personal likeness, exact garment fidelity, fit prediction or owner acceptance.",
   "sources": [
     {"id": "delivery", "path": "docs/DELIVERY.md", "description": "Reviewed first-party V1 evidence, actual correction and remaining limitations."},
     {"id": "product", "path": "docs/book/01-product/chapter.md", "description": "Public-safe interpretation of the supplied garment scope and static-site brief."},
@@ -30,9 +30,24 @@
     {"sourceId": "single-view", "locator": "Scope; actual corrections; qualification and publication", "entryIds": ["vdc-one-view-live", "vdc-one-view"], "note": "Include the no-scroll layout, subsequent typography-everywhere correction, over-image pairing titles, local recolouring limitations, original tailoring favicon, real layout defects, local gates, exact-source deployment and independent public checks including the resize-harness correction. No new reviewed PDF or owner acceptance."},
     {"sourceId": "repair", "locator": "Owner rejection; actual corrections; standing valet; qualification; publication", "entryIds": ["vdc-standing-valet", "vdc-standing-valet-live"], "note": "Include face contamination, missing sleeve, disconnected-component and dark-fold failures, final hole ordering, two-pane layout, original/explicitly rejected seated/final standing portrait sequence, real generation-cost limit, foreground-background leakage and joined-word correction. Preserve the local entry's publication uncertainty; the newer entry records exact hosted/public checks. Documentation-page review remains deferred."},
     {"sourceId": "readme", "locator": "The image-only entrance; editable composition and manifest", "entryIds": ["vdc-readme-issue"], "note": "Include the explicit README-only visual contract, reused photography, local pipeline, actual Windows pipe/CRLF and layout/crop corrections, readable companion and separate PDF-review deferral. No new generation or application behavior is claimed."},
-    {"sourceId": "layered", "locator": "What changed; images and actual attempts; state and capacity; qualification; publication", "entryIds": ["vdc-layered-collection"], "note": "Include unknown new sizes, inner/outer ownership distinction, four actual generation calls, lost brown sleeves, dark chroma holes, corrected fixtures, enlarged private capacities, new model preference, local qualification and separate publication/owner acceptance."}
+    {"sourceId": "layered", "locator": "What changed; images and actual attempts; state and capacity; qualification; publication", "entryIds": ["vdc-layered-live", "vdc-layered-collection"], "note": "Include unknown new sizes, inner/outer ownership distinction, four actual generation calls, lost brown sleeves, dark chroma holes, corrected fixtures, enlarged private capacities, new model preference, local qualification and later exact-source publication. Preserve the earlier entry's uncertainty and distinguish owner acceptance."}
   ],
   "entries": [
+    {
+      "id": "vdc-layered-live",
+      "when": "2026-12-17T00:09+05:30",
+      "heading": "The layered collection leaves the workroom",
+      "paragraphs": [
+        "The ten-piece collection reached the public wardrobe from source 2a39cf6. Its own hosted run completed the build, fifteen units, twenty-six Chromium cases and Pages deployment. A separate disposable Edge run then exercised the live address: every new picture decoded, the textured tops kept their unknown-size labels, a new pairing survived reload and the small-screen tools remained reachable without scrolling. All twenty-six public cases passed.",
+        "The first byte comparison still showed four differences. Three text files had Windows line endings; the generated HTML also had different blank-line formatting. The other sixty-five files already matched exactly. Rather than call those failures a pass, the release check downloaded the actual Pages archive from the successful source run and compared its bytes with the public responses. All sixty-nine matched. A terminal display briefly made the title's em dash look changed too; reading its UTF-8 bytes showed the same character on both sides.",
+        "The public room now has sixteen layered outfit studies, but publication does not turn them into exact garments or a fitting result. The request for dusky-skinned models, preferably Indian, governs future casting; the earlier batch keeps its actual provenance. The notebook and engineering sources carry the new story while their next page review stays deliberately postponed. The owner's judgment of the pictures remains open."
+      ],
+      "evidence": [{"sourceId": "layered", "locator": "Publication: exact source/run, independent public cases and actual qualified Pages artifact comparison"}],
+      "capabilities": [
+        {"state": "verified", "text": "Layered collection publicly deployed; twenty-six independent public Edge cases and sixty-nine exact CI-artifact resource comparisons pass."},
+        {"state": "planned", "text": "Future casting follows the new direction. Owner appearance acceptance and further book/journal page review remain separate."}
+      ]
+    },
     {
       "id": "vdc-layered-collection",
       "when": "2026-12-16T23:56+05:30",

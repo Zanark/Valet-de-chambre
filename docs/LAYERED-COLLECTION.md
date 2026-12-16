@@ -99,5 +99,21 @@ Selecting an outfit and processing private photos make no new generation calls.
 
 ## Publication
 
-Local qualification complete; exact-source Pages deployment and independent
-public qualification are pending. Workstream 09 / issue 8 tracks this boundary.
+Source `2a39cf61717d149c5a948423edb6e33431e7b425` is publicly deployed at
+https://zanark.github.io/Valet-de-chambre/. Its exact hosted
+[run 49873165858](https://github.com/Zanark/Valet-de-chambre/actions/runs/49873165858)
+passed the build, fifteen units, twenty-six Chromium cases and Pages deployment.
+All twenty-six independent disposable Edge cases also pass against public HTTPS.
+
+On 17 December 2026, sixty-nine public application, image, mask, provenance and
+font resources (5488184 bytes) exactly matched that run's qualified Pages
+artifact. The initial local-dist comparison retained four text mismatches:
+three CRLF-only differences and generated HTML with line-ending/blank-line
+differences. The other sixty-five local files were already byte-identical.
+Reading the actual CI archive established the correct deployed byte baseline;
+no hash assertion was relaxed. The title's UTF-8 bytes were checked separately
+after a terminal display made the same em dash look different.
+All seven remote README/guide/image Git blobs also match the published source.
+
+Workstream 09 is complete. These technical observations do not establish owner
+appearance acceptance, exact garment fidelity, physical fit or free generation.
