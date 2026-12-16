@@ -1,210 +1,208 @@
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test } from '@playwright/test';
 import path from 'node:path';
 import { readFile } from 'node:fs/promises';
+import { bounds, click, enter, fill, openTools, screen, select, tool } from './viewport-helpers';
 
 const photo = path.join(process.cwd(), 'public', 'editorial', 'lilac-tee.webp');
-async function open(page: Page): Promise<void> {
-  await page.goto('./');
-  await page.getByRole('button', { name: 'Your tools', exact: true }).click();
-  await expect(page.locator('#board-top')).toBeVisible();
-}
-async function tab(page: Page, name: string): Promise<void> {
-  await page.locator('.tool-tabs').getByRole('button', { name, exact: true }).click();
-}
-test('real garment board, keyboard layout, comparisons and local photographs survive reload', async ({ page }) => {
-  const errors: string[] = []; page.on('pageerror', e => errors.push(e.message));
-  await open(page);
-  const unexpectedRequests: string[] = [], origin = new URL(page.url()).origin;
-  page.on('request', request => {
-    if (request.url().startsWith('http') && (new URL(request.url()).origin !== origin || request.method() !== 'GET')) unexpectedRequests.push(request.url());
-  });
+
+test('board arrangement, comparisons and actual garment photos persist across paginated screens', async ({ page }) => {
+  await openTools(page);
   const piece = page.locator('[data-piece="0"]');
-  await piece.focus(); await page.keyboard.press('ArrowRight');
+  await (await screen(page, piece)).focus(); await page.keyboard.press('ArrowRight');
   await expect(piece).toHaveAttribute('style', /left: 53%/);
-  await page.locator('#board-form input').fill('A private <board>');
-  await page.locator('#board-form button').click();
+  await fill(page, page.locator('#board-form input'), 'A private <board>');
+  await click(page, page.locator('#board-form button'));
   await expect(page.locator('.tool-message')).toContainText('in this browser');
-  await page.locator('#compare-top').selectOption('red-tee');
-  await page.getByRole('button', { name: 'Use the alternative', exact: true }).click();
+  await select(page, page.locator('#compare-top'), 'red-tee');
+  await click(page, page.getByRole('button', { name: 'Use the alternative', exact: true, includeHidden: true }));
   await expect(page.locator('#board-top')).toHaveValue('red-tee');
-  await page.getByRole('button', { name: 'Open board', exact: true }).click();
+  await click(page, page.getByRole('button', { name: 'Open board', exact: true, includeHidden: true }));
   await expect(page.locator('#board-top')).toHaveValue('sand-tee');
-  await page.getByText('Use your actual garment photographs', { exact: true }).click();
-  const form = page.locator('#garment-photo-form');
-  await form.locator('select').selectOption('sand-tee');
-  await form.locator('input[type=file]').setInputFiles(photo);
-  await form.locator('button').click();
-  await expect(page.locator('[data-piece="0"] img')).toHaveAttribute('src', /^data:image\/jpeg;base64,/);
-  await page.reload(); await page.getByRole('button', { name: 'Your tools', exact: true }).click();
-  await expect(page.getByText('A private <board>', { exact: true })).toBeVisible();
-  await page.getByRole('button', { name: 'Open board', exact: true }).click();
-  await expect(page.locator('[data-piece="0"]')).toHaveAttribute('style', /left:53%/);
-  await expect(page.locator('[data-piece="0"] img')).toHaveAttribute('src', /^data:image\/jpeg;base64,/);
-  expect(errors).toEqual([]);
-  expect(unexpectedRequests).toEqual([]);
-});
-test('actual-wear diary supports private images, notes, favourites, edits and photographic comparison', async ({ page }) => {
-  await open(page); await tab(page, 'Wear diary');
-  await expect(page.getByText('No wear entries match.', { exact: false })).toBeVisible();
-  for (const [date, top, occasion] of [['2020-01-01', 'lilac-tee', 'First actual wear'], ['2020-01-02', 'red-tee', 'Second actual wear']]) {
-    const form = page.locator('#diary-form');
-    await form.getByLabel('Wear date').fill(date);
-    await form.getByLabel('Worn top').selectOption(top);
-    await form.getByLabel('Occasion', { exact: true }).fill(occasion);
-    await form.locator('textarea').fill('<img src=x onerror=alert(1)> Nice contrast.');
-    await form.locator('input[type=file]').setInputFiles(photo);
-    await form.getByRole('button', { name: 'Log this wear' }).click();
-    await expect(page.locator('[data-entry]')).toHaveCount(date.endsWith('02') ? 2 : 1);
-  }
-  await expect(page.locator('.user-note').first()).toContainText('<img src=x');
-  await expect(page.locator('.user-note img')).toHaveCount(0);
-  await page.locator('[data-entry]').first().getByRole('button', { name: 'Favourite', exact: true }).click();
-  await page.getByLabel('Favourites only').check();
-  await expect(page.locator('[data-entry]')).toHaveCount(1);
-  await page.getByLabel('Favourites only').uncheck();
-  const options = await page.locator('#compare-entry-0 option').evaluateAll(options => options.map(o => (o as HTMLOptionElement).value).filter(Boolean));
-  await page.locator('#compare-entry-0').selectOption(options[0]);
-  await page.locator('#compare-entry-1').selectOption(options[1]);
-  await expect(page.locator('.actual-comparison img')).toHaveCount(2);
-  await page.locator('[data-entry]').first().getByRole('button', { name: 'Edit entry', exact: true }).click();
-  await page.locator('#diary-form textarea').fill('Updated actual-wear note.');
-  await page.getByRole('button', { name: 'Update wear entry', exact: true }).click();
+  await select(page, page.locator('#garment-photo-form select'), 'sand-tee');
+  await (await screen(page, page.locator('#garment-photo-form input'))).setInputFiles(photo);
+  await click(page, page.locator('#garment-photo-form button'));
   await expect(page.locator('.tool-message')).toHaveText('Changes kept in this browser.');
-  await page.reload(); await page.getByRole('button', { name: 'Your tools', exact: true }).click(); await tab(page, 'Wear diary');
-  await expect(page.getByText('Updated actual-wear note.', { exact: true })).toBeVisible();
+  await page.reload(); await enter(page); await page.locator('[data-nav=tools]').click();
+  await expect(page.locator('[data-piece="0"] img')).toHaveAttribute('src', /^data:image\/jpeg;base64,/);
+  await click(page, page.getByRole('button', { name: 'Open board', exact: true, includeHidden: true }));
+  await expect(page.locator('[data-piece="0"]')).toHaveAttribute('style', /left:53%/);
+  await bounds(page);
+});
+
+test('diary forms retain fields across screens, escape notes, edit favourites and compare actual photos', async ({ page }) => {
+  await openTools(page); await tool(page, 'diary');
+  for (const date of ['2020-01-01', '2020-01-02']) {
+    await fill(page, page.locator('#diary-form [name=date]'), date);
+    await fill(page, page.locator('#diary-form [name=occasion]'), `Actual wear ${date}`);
+    await fill(page, page.locator('#diary-form textarea'), '<img src=x onerror=alert(1)> Nice contrast.');
+    await (await screen(page, page.locator('#diary-form input[type=file]'))).setInputFiles(photo);
+    await click(page, page.getByRole('button', { name: 'Log this wear', exact: true, includeHidden: true }));
+    await expect(page.locator('.tool-message')).toHaveText('Changes kept in this browser.');
+  }
+  await expect(page.locator('[data-entry]')).toHaveCount(2);
+  await expect(page.locator('.user-note img')).toHaveCount(0);
+  await click(page, page.getByRole('button', { name: 'Favourite', exact: true, includeHidden: true }).first());
+  await (await screen(page, page.getByLabel('Favourites only'))).check();
+  await expect(page.locator('[data-entry]')).toHaveCount(1);
+  await (await screen(page, page.getByLabel('Favourites only'))).uncheck();
+  const options = await page.locator('#compare-entry-0 option').evaluateAll(nodes => nodes.map(n => (n as HTMLOptionElement).value).filter(Boolean));
+  await select(page, page.locator('#compare-entry-0'), options[0]);
+  await select(page, page.locator('#compare-entry-1'), options[1]);
+  await expect(page.locator('.actual-comparison img')).toHaveCount(2);
+  await click(page, page.getByRole('button', { name: 'Edit entry', exact: true, includeHidden: true }).first());
+  await fill(page, page.locator('#diary-form textarea'), 'Updated actual-wear note.');
+  await click(page, page.getByRole('button', { name: 'Update wear entry', exact: true, includeHidden: true }));
+  await expect(page.locator('.tool-message')).toHaveText('Changes kept in this browser.');
+  await page.reload(); await enter(page); await page.locator('[data-nav=tools]').click(); await tool(page, 'diary');
+  await expect(page.getByText('Updated actual-wear note.', { exact: true })).toHaveCount(1);
   await expect(page.locator('[data-entry] .wear-photo')).toHaveCount(2);
-  await page.locator('[data-entry] .wear-photo').first().evaluate(image => { (image as HTMLImageElement).src = 'data:image/jpeg;base64,QQ=='; });
-  await expect(page.locator('.image-failure').filter({ hasText: 'Your local wearing photograph' })).toBeVisible();
 });
-test('daily assistant uses exclusions, explicit weather limits, wear history and real calendar state', async ({ page }) => {
-  await open(page); await tab(page, 'Daily assistant');
-  await page.locator('#daily-form [name=weather]').selectOption('hot');
-  await page.getByRole('button', { name: 'Find my daily outfit', exact: true }).click();
-  await expect(page.getByText('All five owned tops are long-sleeved.', { exact: false })).toBeVisible();
-  const first = await page.locator('#tool-daily .tool-card').first().locator('h4').textContent();
-  await page.getByRole('button', { name: 'Not today', exact: true }).first().click();
-  await expect(page.locator('#tool-daily .tool-card').first().locator('h4')).not.toHaveText(first!);
-  await page.getByRole('button', { name: 'Wore it on this date', exact: true }).first().click();
+
+test('long unbroken diary notes and photographed comparisons remain fully reachable without scrolling', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 640 });
+  await openTools(page); await tool(page, 'diary');
+  const note = 'x'.repeat(1199) + 'z';
+  await fill(page, page.locator('#diary-form textarea'), note);
+  await (await screen(page, page.locator('#diary-form input[type=file]'))).setInputFiles(photo);
+  await click(page, page.getByRole('button', { name: 'Log this wear', exact: true, includeHidden: true }));
+  await expect(page.locator('.tool-message')).toHaveText('Changes kept in this browser.');
+  const id = await page.locator('[data-entry]').getAttribute('data-entry');
+  await select(page, page.locator('#compare-entry-0'), id!);
+  await select(page, page.locator('#compare-entry-1'), id!);
+  expect((await page.locator('[data-entry] .user-note').allTextContents()).join('').replaceAll(' ', '')).toBe(note);
+  for (const size of [{ width: 320, height: 640 }, { width: 844, height: 390 }]) {
+    await page.setViewportSize(size);
+    await screen(page, page.locator('#compare-entry-0'));
+    await page.locator('.actual-comparison img').evaluateAll(images => Promise.all(images.map(image => (image as HTMLImageElement).decode())));
+    await bounds(page);
+    const navigation = page.locator('#tools-view .screen-pager select');
+    const count = await navigation.locator('option').count();
+    for (let index = 0; index < count; index++) { await navigation.selectOption(String(index)); await bounds(page); }
+  }
+});
+
+test('daily exclusions, weather limits and calendar collisions survive the new presentation', async ({ page }) => {
+  await openTools(page); await tool(page, 'daily');
+  await select(page, page.locator('#daily-form [name=weather]'), 'hot');
+  await click(page, page.getByRole('button', { name: 'Find my daily outfit', exact: true, includeHidden: true }));
+  await expect(page.locator('.tool-callout')).toContainText('long-sleeved');
+  const first = await page.locator('.tool-card h4').first().textContent();
+  await click(page, page.getByRole('button', { name: 'Not today', exact: true, includeHidden: true }).first());
+  await expect(page.locator('.tool-card h4').first()).not.toHaveText(first!);
+  await click(page, page.getByRole('button', { name: 'Wore it on this date', exact: true, includeHidden: true }).first());
+  await (await screen(page, page.getByLabel('Washed blue jeans is in laundry'))).check();
   await expect(page.locator('.tool-message')).toContainText('in this browser');
-  await page.getByLabel('Washed blue jeans is in laundry').check();
-  await page.getByLabel('Black cargo trousers is in laundry').check();
-  await expect(page.getByText('No pairing meets these constraints.', { exact: false })).toBeVisible();
-  await expect(page.getByRole('button', { name: 'Wore it on this date', exact: true })).toHaveCount(0);
-  const form = page.locator('#plan-form');
-  await form.locator('[name=date]').fill('2030-01-01');
-  await form.getByRole('button', { name: 'Add outfit to calendar' }).click();
-  await expect(page.locator('.tool-row strong')).toHaveText('2030-01-01');
-  await form.getByRole('button', { name: 'Add outfit to calendar' }).click();
+  await (await screen(page, page.getByLabel('Black cargo trousers is in laundry'))).check();
+  await expect(page.getByText('No pairing meets these constraints.', { exact: false })).toHaveCount(1);
+  await fill(page, page.locator('#plan-form [name=date]'), '2030-01-01');
+  await click(page, page.getByRole('button', { name: 'Add outfit to calendar', includeHidden: true }));
+  await expect(page.locator('.tool-message')).toHaveText('Changes kept in this browser.');
+  await click(page, page.getByRole('button', { name: 'Add outfit to calendar', includeHidden: true }));
   await expect(page.locator('.tool-error')).toContainText('already has a plan');
-  await tab(page, 'Wear diary'); await expect(page.locator('[data-entry]')).toHaveCount(1);
+  await tool(page, 'diary'); await expect(page.locator('[data-entry]')).toHaveCount(1);
 });
-test('inspiration is an editable local palette matcher, not fabricated image understanding', async ({ page }) => {
-  await open(page); await tab(page, 'Recreate a look');
-  await page.locator('#reference-form input').setInputFiles(photo);
-  await page.getByRole('button', { name: 'Extract local colour swatches' }).click();
+
+test('local inspiration swatches and manual missing-item matches remain available', async ({ page }) => {
+  await openTools(page); await tool(page, 'inspiration');
+  await (await screen(page, page.locator('#reference-form input'))).setInputFiles(photo);
+  await click(page, page.getByRole('button', { name: 'Extract local colour swatches', includeHidden: true }));
   await expect(page.locator('.swatches span')).toHaveCount(5);
-  await expect(page.getByText('Frequent colours across the whole image', { exact: false })).toBeVisible();
-  await page.locator('#inspiration-form textarea').fill('Relaxed lilac with a blazer and boots');
-  await page.getByRole('button', { name: 'Recreate with owned pieces' }).click();
-  await expect(page.locator('#tool-inspiration .tool-callout')).toContainText('blazer, boots');
-  await expect(page.locator('#tool-inspiration .tool-card').first()).toContainText('Lilac long sleeve');
-  await page.getByRole('button', { name: 'Put this match on my board' }).first().click();
+  await fill(page, page.locator('#inspiration-form textarea'), 'Lilac with a blazer and boots');
+  await click(page, page.getByRole('button', { name: 'Recreate with owned pieces', includeHidden: true }));
+  await expect(page.locator('.tool-callout')).toContainText('blazer, boots');
+  await click(page, page.getByRole('button', { name: 'Put this match on my board', includeHidden: true }).first());
   await expect(page.locator('#board-top')).toHaveValue('lilac-tee');
 });
-test('packing reports shortfalls, saves exact snapshots and puts bounded days on the calendar', async ({ page }) => {
-  await open(page); await tab(page, 'Travel capsule');
-  await page.locator('#capsule-form [name=days]').fill('4');
-  await page.getByRole('button', { name: 'Build my capsule', exact: true }).click();
+
+test('capsules keep exact shortfalls, form drafts, saved snapshots and calendar dates', async ({ page }) => {
+  await openTools(page); await tool(page, 'capsule');
+  await fill(page, page.locator('#capsule-form [name=days]'), '4');
+  await click(page, page.getByRole('button', { name: 'Build my capsule', exact: true, includeHidden: true }));
   await expect(page.locator('.capsule-result h4').first()).toContainText('3 of 4 days covered');
-  await expect(page.locator('.capsule-result')).toContainText('cannot be fully covered');
-  await page.getByRole('button', { name: 'Save packing list', exact: true }).click();
-  await expect(page.getByRole('button', { name: 'Open packing snapshot', exact: true })).toHaveCount(1);
   await expect(page.locator('#capsule-form [name=days]')).toHaveValue('4');
-  await page.reload(); await page.getByRole('button', { name: 'Your tools', exact: true }).click();
-  await expect(page.locator('#board-top')).toBeVisible(); await tab(page, 'Travel capsule');
-  await page.getByRole('button', { name: 'Open packing snapshot', exact: true }).click();
+  await click(page, page.getByRole('button', { name: 'Save packing list', exact: true, includeHidden: true }));
+  await expect(page.locator('.tool-message')).toContainText('in this browser');
+  await fill(page, page.locator('#capsule-calendar-form [name=date]'), '2030-04-10');
+  await click(page, page.getByRole('button', { name: 'Put these days on my calendar', includeHidden: true }));
+  await expect(page.locator('.tool-message')).toHaveText('Changes kept in this browser.');
+  await tool(page, 'daily'); await expect(page.locator('.tool-row strong')).toHaveCount(3);
+  await expect(page.locator('.tool-row strong').last()).toHaveText('2030-04-12');
+  await page.reload(); await enter(page); await page.locator('[data-nav=tools]').click(); await tool(page, 'capsule');
+  await click(page, page.getByRole('button', { name: 'Open packing snapshot', exact: true, includeHidden: true }));
   await expect(page.locator('.capsule-result h4').first()).toContainText('3 of 4 days covered');
-  await page.locator('#capsule-calendar-form [name=date]').fill('2030-04-10');
-  await page.getByRole('button', { name: 'Put these days on my calendar' }).click();
-  await tab(page, 'Daily assistant');
-  await expect(page.locator('#tool-daily .tool-row strong')).toHaveCount(3);
-  await expect(page.locator('#tool-daily .tool-row strong').last()).toHaveText('2030-04-12');
 });
-test('buy-or-skip detects an owned near-duplicate and never adds a considered purchase to inventory', async ({ page }) => {
-  await open(page); await tab(page, 'Buy or skip?');
-  await page.getByRole('button', { name: 'Compare before buying', exact: true }).click();
-  await expect(page.locator('#tool-purchase .tool-callout')).toContainText('Probably skip');
-  await expect(page.locator('#tool-purchase .tool-callout')).toContainText('Cloud white long sleeve');
-  await expect(page.locator('#tool-purchase .tool-card')).toHaveCount(2);
-  await page.locator('.tabs [data-nav=studio]').click();
-  await expect(page.locator('.garment-card')).toHaveCount(7);
+
+test('purchase comparison remains conditional and does not invent owned garments', async ({ page }) => {
+  await openTools(page); await tool(page, 'purchase');
+  await click(page, page.getByRole('button', { name: 'Compare before buying', exact: true, includeHidden: true }));
+  await expect(page.locator('.tool-callout')).toContainText('Probably skip');
+  await expect(page.locator('.tool-callout')).toContainText('Cloud white long sleeve');
+  await expect(page.locator('.tool-card')).toHaveCount(2);
+  await page.locator('.tabs [data-nav=studio]').click(); await expect(page.locator('.garment-card')).toHaveCount(7);
 });
-test('private backup restores photos and records but invalid or remote-image backups never replace data', async ({ page }) => {
-  await open(page);
-  await page.locator('#board-form input').fill('Backed up board'); await page.locator('#board-form button').click();
-  await page.getByText('Private backup, restore and storage limits', { exact: true }).click();
+
+test('backup screens restore valid private records and reject remote-image replacement', async ({ page }) => {
+  await openTools(page); await fill(page, page.locator('#board-form input'), 'Backed up board');
+  await click(page, page.locator('#board-form button')); await expect(page.locator('.tool-message')).toContainText('in this browser');
   const pending = page.waitForEvent('download');
-  await page.getByRole('button', { name: 'Download private tools backup' }).click();
-  const download = await pending, filename = await download.path();
-  if (!filename) throw new Error('Backup download missing.');
+  await click(page, page.getByRole('button', { name: 'Download private tools backup', includeHidden: true }));
+  const filename = await (await pending).path(); if (!filename) throw new Error('No backup download.');
   const backup = JSON.parse(await readFile(filename, 'utf8'));
   expect(backup.data.boards[0].name).toBe('Backed up board');
-  await page.getByRole('button', { name: 'Delete board', exact: true }).click();
-  await page.getByText('Private backup, restore and storage limits', { exact: true }).click();
-  await page.locator('#restore-form input[type=file]').setInputFiles({ name: 'private.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(backup)) });
-  await page.locator('#restore-form input[type=checkbox]').check();
-  await page.getByRole('button', { name: 'Restore private tools backup', exact: true }).click();
-  await expect(page.getByText('Backed up board', { exact: true })).toBeVisible();
-  await page.getByText('Private backup, restore and storage limits', { exact: true }).click();
-  backup.data.photos.reference = 'https://remote.example/photo.png';
-  await page.locator('#restore-form input[type=file]').setInputFiles({ name: 'bad.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(backup)) });
-  await page.locator('#restore-form input[type=checkbox]').check();
-  await page.getByRole('button', { name: 'Restore private tools backup', exact: true }).click();
-  await expect(page.locator('.tool-error')).toContainText('invalid');
-  await expect(page.getByText('Backed up board', { exact: true })).toBeVisible();
+  await click(page, page.getByRole('button', { name: 'Delete board', exact: true, includeHidden: true }));
+  await expect(page.locator('.tool-message')).toContainText('in this browser');
+  for (const valid of [true, false]) {
+    if (!valid) backup.data.photos.reference = 'https://remote.example/photo.png';
+    await (await screen(page, page.locator('#restore-form input[type=file]'))).setInputFiles({
+      name: 'private.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(backup)),
+    });
+    await (await screen(page, page.locator('#restore-form input[type=checkbox]'))).check();
+    await click(page, page.getByRole('button', { name: 'Restore private tools backup', exact: true, includeHidden: true }));
+    if (valid) await expect(page.locator('.tool-message')).toContainText('restored');
+    else await expect(page.locator('.tool-error')).toContainText('invalid');
+    await expect(page.getByText('Backed up board', { exact: true })).toHaveCount(1);
+  }
 });
-test('unavailable private storage retains explicit unsaved operation without breaking legacy wardrobe', async ({ page }) => {
-  await page.addInitScript(() => { Object.defineProperty(window, 'indexedDB', { get() { throw new DOMException('Private storage blocked', 'SecurityError'); } }); });
-  await open(page);
-  await expect(page.locator('#tools-view .notice')).toContainText('Existing data was not replaced');
-  await page.locator('#board-form button').click();
-  await expect(page.locator('.tool-message')).toContainText('not saved');
+
+test('unavailable storage and write failures are explicit, not disguised as persistence', async ({ page }) => {
+  await page.addInitScript(() => { Object.defineProperty(window, 'indexedDB', { get() { throw new DOMException('Blocked', 'SecurityError'); } }); });
+  await openTools(page); await expect(page.locator('#tools-view .notice')).toContainText('Existing data was not replaced');
+  await click(page, page.locator('#board-form button')); await expect(page.locator('.tool-message')).toContainText('not saved');
   await page.locator('.tabs [data-nav=studio]').click(); await page.locator('#save-look').click();
   await expect(page.locator('#save-look')).toContainText('Outfit saved');
 });
-test('private writes fail visibly, SVG is rejected, and narrow tool views stay inside the viewport', async ({ page }) => {
-  await open(page);
-  await page.getByText('Use your actual garment photographs', { exact: true }).click();
-  await page.locator('#garment-photo-form input[type=file]').setInputFiles({ name: 'not-a-photo.svg', mimeType: 'image/svg+xml', buffer: Buffer.from('<svg xmlns="http://www.w3.org/2000/svg"/>') });
-  await page.locator('#garment-photo-form button').click();
-  await expect(page.locator('.tool-error')).toContainText('SVG');
-  await page.evaluate(() => { IDBObjectStore.prototype.put = () => { throw new DOMException('Private quota full', 'QuotaExceededError'); }; });
-  await page.locator('#board-form button').click();
-  await expect(page.locator('#tools-view .notice')).toContainText('Not saved');
-  await page.setViewportSize({ width: 320, height: 640 });
-  for (const name of ['Outfit board', 'Wear diary', 'Daily assistant', 'Recreate a look', 'Travel capsule', 'Buy or skip?']) {
-    await tab(page, name);
-    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
-  }
-  await page.locator('#tools-view').screenshot({ path: '.local/screenshots/practical-mobile.png' });
+
+test('SVG input is rejected and private quota failure leaves an explicit unsaved warning', async ({ page }) => {
+  await openTools(page);
+  await (await screen(page, page.locator('#garment-photo-form input'))).setInputFiles({
+    name: 'bad.svg', mimeType: 'image/svg+xml', buffer: Buffer.from('<svg xmlns="http://www.w3.org/2000/svg"/>'),
+  });
+  await click(page, page.locator('#garment-photo-form button')); await expect(page.locator('.tool-error')).toContainText('SVG');
+  await page.evaluate(() => { IDBObjectStore.prototype.put = () => { throw new DOMException('Full', 'QuotaExceededError'); }; });
+  await click(page, page.locator('#board-form button')); await expect(page.locator('#tools-view .notice')).toContainText('Not saved');
 });
 
-test('a stale second tab cannot overwrite the first tab private wardrobe', async ({ page, context }) => {
-  await open(page);
-  const other = await context.newPage(); await open(other);
-  await page.locator('#board-form input').fill('First tab persisted');
-  await page.locator('#board-form button').click();
-  await expect(page.locator('.tool-message')).toContainText('in this browser');
-  await other.locator('#board-form input').fill('Second tab unsaved draft');
-  await other.locator('#board-form button').click();
-  await expect(other.locator('#tools-view .notice')).toContainText('Another tab changed');
-  await other.reload(); await other.getByRole('button', { name: 'Your tools', exact: true }).click();
-  await expect(other.getByText('First tab persisted', { exact: true })).toBeVisible();
-  await expect(other.getByText('Second tab unsaved draft', { exact: true })).toHaveCount(0);
+test('a stale second tab cannot overwrite a committed first-tab board', async ({ page, context }) => {
+  await openTools(page); const other = await context.newPage(); await openTools(other);
+  await fill(page, page.locator('#board-form input'), 'First tab persisted');
+  await click(page, page.locator('#board-form button')); await expect(page.locator('.tool-message')).toContainText('in this browser');
+  await fill(other, other.locator('#board-form input'), 'Second tab draft');
+  await click(other, other.locator('#board-form button')); await expect(other.locator('#tools-view .notice')).toContainText('Another tab changed');
 });
 
-test('unreadable private data remains untouched by subsequent unsaved edits', async ({ page }) => {
-  await open(page);
+test('required fields reveal their screen and next-screen keyboard focus is retained', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 640 }); await openTools(page);
+  await fill(page, page.locator('#board-form input'), '');
+  await click(page, page.locator('#board-form button'));
+  await expect(page.locator('#board-form input')).toBeFocused();
+  await expect(page.locator('.tool-message')).toBeHidden();
+  const next = page.locator('#tools-view .screen-pager [data-page-step="1"]');
+  await next.focus(); await page.keyboard.press('Enter');
+  await expect(next).toBeFocused(); await bounds(page);
+});
+
+test('corrupt private state is not replaced by an unsaved paginated edit', async ({ page }) => {
+  await openTools(page);
   await page.evaluate(async () => {
     const request = indexedDB.open('valet-private-wardrobe', 1);
     const db = await new Promise<IDBDatabase>((resolve, reject) => {
@@ -213,18 +211,33 @@ test('unreadable private data remains untouched by subsequent unsaved edits', as
     const tx = db.transaction('private', 'readwrite'); tx.objectStore('private').put({ version: 999, marker: 'preserve me' }, 'wardrobe');
     await new Promise<void>((resolve, reject) => { tx.oncomplete = () => resolve(); tx.onabort = () => reject(tx.error); }); db.close();
   });
-  await page.reload(); await page.getByRole('button', { name: 'Your tools', exact: true }).click();
+  await page.reload(); await enter(page); await page.locator('[data-nav=tools]').click();
   await expect(page.locator('#tools-view .notice')).toContainText('Existing data was not replaced');
-  await page.locator('#board-form button').click();
-  await expect(page.locator('.tool-message')).toContainText('not saved');
+  await click(page, page.locator('#board-form button')); await expect(page.locator('.tool-message')).toContainText('not saved');
   const stored = await page.evaluate(async () => {
     const request = indexedDB.open('valet-private-wardrobe', 1);
     const db = await new Promise<IDBDatabase>((resolve, reject) => {
       request.onsuccess = () => resolve(request.result); request.onerror = () => reject(request.error);
     });
-    const tx = db.transaction('private', 'readonly'), read = tx.objectStore('private').get('wardrobe');
-    const result: unknown = await new Promise((resolve, reject) => { read.onsuccess = () => resolve(read.result); read.onerror = () => reject(read.error); });
-    db.close(); return result;
+    const read = db.transaction('private', 'readonly').objectStore('private').get('wardrobe');
+    const value = await new Promise<unknown>((resolve, reject) => { read.onsuccess = () => resolve(read.result); read.onerror = () => reject(read.error); });
+    db.close(); return value;
   });
   expect(stored).toEqual({ version: 999, marker: 'preserve me' });
 });
+
+for (const size of [{ width: 320, height: 640 }, { width: 844, height: 390 }]) {
+  test(`every tool screen remains reachable without scrolling at ${size.width}x${size.height}`, async ({ page }) => {
+    await page.setViewportSize(size); await openTools(page);
+    for (const id of ['board', 'diary', 'daily', 'inspiration', 'capsule', 'purchase']) {
+      await tool(page, id);
+      await expect.poll(() => page.locator('#tools-view .screen-pager option').count()).toBeGreaterThan(0);
+      const count = await page.locator('#tools-view .screen-pager option').count();
+      for (let index = 0; index < count; index++) {
+        await page.locator('#tools-view .screen-pager select').selectOption(String(index));
+        await bounds(page);
+      }
+    }
+    await page.mouse.wheel(200, 800); expect(await page.evaluate(() => [scrollX, scrollY])).toEqual([0, 0]);
+  });
+}

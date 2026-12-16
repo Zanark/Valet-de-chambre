@@ -1,20 +1,21 @@
 {
   "schemaVersion": 1,
   "title": "A wardrobe, not a shopping list",
-  "subtitle": "From a fitting room to six private wardrobe tools",
+  "subtitle": "From a fitting room to a single-screen wardrobe",
   "author": "Valet de chambre development notebook",
-  "edition": "v4-practical-reviewed",
+  "edition": "v5-single-view-working",
   "audience": "private-local",
   "displayOffset": "+05:30",
-  "cutoff": "2026-12-16T19:33:12+05:30",
-  "scopeNote": "This working fourth diary preserves the first room and magazine story, adds the explicit selection of proposals 2-7, and follows six private tools through local and independently observed public qualification on 16 December 2026. The owner deferred further document-page validation: this updated source is not a newly reviewed PDF edition. Earlier reviewed editions remain intact. Private references, raw chats, personal photos, context and credentials are excluded. Photographic realism is not personal likeness, exact garment fidelity, fit prediction or owner acceptance.",
+  "cutoff": "2026-12-16T20:24:00+05:30",
+  "scopeNote": "This working fifth diary preserves the first room, magazine and six-tool story, then records the owner's single-view correction, typography-everywhere clarification, butler favicon and local qualification on 16 December 2026. Single-view publication is pending at this cutoff. The owner deferred further document-page validation: this source is not a newly reviewed PDF edition. Earlier reviewed editions remain intact. Private references, raw chats, personal photos, context and credentials are excluded. Photographic realism is not personal likeness, exact garment fidelity, fit prediction or owner acceptance.",
   "sources": [
     {"id": "delivery", "path": "docs/DELIVERY.md", "description": "Reviewed first-party V1 evidence, actual correction and remaining limitations."},
     {"id": "product", "path": "docs/book/01-product/chapter.md", "description": "Public-safe interpretation of the supplied garment scope and static-site brief."},
     {"id": "geometry", "path": "docs/book/03-geometry/chapter.md", "description": "Authored explanation of the historical procedural garment design, now explicitly parked."},
     {"id": "magazine", "path": "docs/MAGAZINE-EDITION.md", "description": "Public-safe record of the explicit magazine request, generated image boundary, actual attempts and local qualification."},
     {"id": "cover", "path": "docs/assets/magazine-cover.jpg", "description": "Actual disposable local Edge capture of Issue 02, 16 December 2026; generated adult editorial, not actual-wear photography."},
-    {"id": "practical", "path": "docs/PRACTICAL-EDITION.md", "description": "Reviewed first-party scope, six-tool behavior, local storage boundaries, actual implementation corrections and local gates."}
+    {"id": "practical", "path": "docs/PRACTICAL-EDITION.md", "description": "Reviewed first-party scope, six-tool behavior, local storage boundaries, actual implementation corrections and local gates."},
+    {"id": "single-view", "path": "docs/SINGLE-VIEW-EDITION.md", "description": "Single-viewport request, typography clarification, local palette processing, original butler icon and actual qualification boundary."}
   ],
   "coverage": [
     {"sourceId": "delivery", "locator": "Local implementation and Publication boundary", "entryIds": ["vdc-public-room", "vdc-first-working-room", "vdc-boundaries"], "note": "Include typecheck and runner failures, their corrections, actual local/public checks and the distinction between deployment and human acceptance. Later edits to the living receipt remain outside this frozen edition."},
@@ -22,9 +23,27 @@
     {"sourceId": "geometry", "locator": "Think in rings; coordinate placement; rendering only on changes", "entryIds": ["vdc-boundaries"], "note": "Explain the original design historically; the new supersession banner does not rewrite the earlier recorded capability."},
     {"sourceId": "magazine", "locator": "Scope; image boundary; local attempts; publication receipt", "entryIds": ["vdc-magazine-live", "vdc-art-direction", "vdc-magazine", "vdc-parked-3d"], "note": "Preserve contemporaneous open decisions, corrections, local qualification and the later independently observed magazine publication; do not relabel earlier uncertainty."},
     {"sourceId": "cover", "locator": "Complete reviewed screenshot", "entryIds": ["vdc-art-direction"], "note": "Show the actual art-directed local entrance after the Vogue refinement, not the earlier 18:13 draft, a historical V1 capture or an owner-approved result."},
-    {"sourceId": "practical", "locator": "Scope; six tools; zero-fee boundary; private recovery; attempts; public release; review deferral", "entryIds": ["vdc-tools-live", "vdc-six-tools"], "note": "Include explicit selection, no additional paid service, limited inference-stack observation, real photographs rather than invented wears, actual corrections, hosted save-test race, independently qualified publication and explicit deferral of further document-page review. Current working source is not relabelled as a reviewed PDF."}
+    {"sourceId": "practical", "locator": "Scope; six tools; zero-fee boundary; private recovery; attempts; public release; review deferral", "entryIds": ["vdc-tools-live", "vdc-six-tools"], "note": "Include explicit selection, no additional paid service, limited inference-stack observation, real photographs rather than invented wears, actual corrections, hosted save-test race, independently qualified publication and explicit deferral of further document-page review. Current working source is not relabelled as a reviewed PDF."},
+    {"sourceId": "single-view", "locator": "Scope; actual corrections; qualification and publication", "entryIds": ["vdc-one-view"], "note": "Include the no-scroll layout, subsequent typography-everywhere correction, over-image pairing titles, local recolouring limitations, original tailoring favicon, real layout defects and final local gates. No new reviewed PDF or owner acceptance."}
   ],
   "entries": [
+    {
+      "id": "vdc-one-view",
+      "when": "2026-12-16T20:23+05:30",
+      "heading": "Bring the wardrobe back into the room",
+      "paragraphs": [
+        "The magazine had become too much of a page and not enough of a wardrobe. The owner wanted one view, no scrolling, and the final outfit back in the center. Tabs were welcome; a long descent through editorial stories was not. Then came the important clarification: keep the Vogue typography everywhere, including the actual wardrobe, and put the pairing's name over the model like a magazine title. The correction concerned the composition, not permission to bring 3D back.",
+        "The collection returned to the left, the photographic look to the middle and the stylist to the right. Phones switched those panels instead of stacking them. Longer forms became explicit screens, but their fields and chosen files stayed attached underneath. A hidden required field had to open its own screen before asking for attention. Otherwise a tidy viewport would merely conceal work the person could no longer reach.",
+        "The model pictures needed a truthful response to selection. Ten colour studies came from two existing editorials through local raster processing, without another image-generation bill. The first automatic masks left holes and barely moved some colours; explicit clothing polygons improved them. The finished previews still preserved the original pose, construction and lighting. They could show the intended palette, not prove how the exact clothes would look or fit.",
+        "The layout also fought back. Old CSS made hidden checkbox labels visible, an inherited header rule created an extra row, and a native disclosure wrapper left overflow even after its summary was replaced. Normalizing the whole wrapper fixed what margin changes had not. A production contact sheet then exposed two absurdly tall styling buttons: the old flex rule was stretching them after their wrapper became layout-transparent. The fix bounded the actions, and a new check guards their actual height.",
+        "The owner described an elegant fashion-stylist butler and asked to replace the favicon. An original black-and-ivory shirt, lapels and bow tie replaced the model headshot, with small browser icons and a touch icon. At the final local milestone the build, fourteen units and twenty-two disposable Edge cases passed, including maximum-length notes, photo comparisons, narrow screens and keyboard paging. Publication remained the next step. The book and this story stayed source-only; the requested pause on document-page validation remained in place."
+      ],
+      "evidence": [{"sourceId": "single-view", "locator": "Scope; local assets; actual corrections; final local qualification"}],
+      "capabilities": [
+        {"state": "verified", "text": "Single-view centered wardrobe, explicit content screens, ten local palette derivatives, original butler icon and all twenty-two local browser cases."},
+        {"state": "planned", "text": "Exact-source public deployment and independent HTTPS qualification; document-page validation remains explicitly deferred."}
+      ]
+    },
     {
       "id": "vdc-tools-live",
       "when": "2026-12-16T19:33+05:30",

@@ -1,0 +1,58 @@
+import { expect, type Locator, type Page } from '@playwright/test';
+
+export async function enter(page: Page): Promise<void> {
+  await page.getByRole('link', { name: 'OPEN THE ISSUE' }).click();
+  await expect(page.locator('#cover')).toBeHidden();
+  await expect(page.locator('#issue')).toBeVisible();
+  await page.evaluate(() => document.fonts.ready);
+}
+
+export async function screen(page: Page, locator: Locator): Promise<Locator> {
+  await locator.waitFor({ state: 'attached' });
+  const place = await locator.evaluate(element => {
+    const unit = element.closest<HTMLElement>('[data-screen]');
+    const host = unit?.closest('#garments,#saved-grid,#stylist-pages,#about-pages,.tool-content');
+    const navigation = host?.id === 'garments' ? '#inventory-pages'
+      : host?.id === 'saved-grid' ? '#saved-pages'
+      : host?.id === 'stylist-pages' ? '#stylist-navigation'
+      : host?.id === 'about-pages' ? '#about-navigation' : '#tools-view .screen-pager';
+    return unit ? { page: unit.dataset.screen!, navigation } : undefined;
+  });
+  if (place) await page.locator(`${place.navigation} select`).selectOption(place.page);
+  await expect(locator).toBeVisible();
+  return locator;
+}
+
+export async function click(page: Page, locator: Locator): Promise<void> {
+  await (await screen(page, locator)).click();
+}
+export async function fill(page: Page, locator: Locator, value: string): Promise<void> {
+  await (await screen(page, locator)).fill(value);
+}
+export async function select(page: Page, locator: Locator, value: string): Promise<void> {
+  await (await screen(page, locator)).selectOption(value);
+}
+export async function tool(page: Page, id: string): Promise<void> {
+  if (await page.locator('#tool-picker').isVisible()) await page.locator('#tool-picker').selectOption(id);
+  else await page.locator(`[data-tool="${id}"]`).click();
+  await expect(page.locator(`#tool-${id}`)).toBeVisible();
+}
+export async function openTools(page: Page): Promise<void> {
+  await page.goto('./'); await enter(page);
+  await page.locator('[data-nav=tools]').click();
+  await expect(page.locator('#board-top')).toHaveCount(1);
+}
+
+export async function bounds(page: Page): Promise<void> {
+  const problem = await page.evaluate(() => {
+    const roots = [...document.querySelectorAll<HTMLElement>('#cover,#issue,dialog[open],.workspace,.tool-content,#garments,#saved-grid,#stylist-pages')];
+    for (const root of roots) {
+      if (!root.checkVisibility()) continue;
+      const box = root.getBoundingClientRect();
+      if (box.left < -1 || box.top < -1 || box.right > innerWidth + 1 || box.bottom > innerHeight + 1) return `${root.id || root.className}: outside viewport`;
+      if (root.scrollHeight > root.clientHeight + 1 || root.scrollWidth > root.clientWidth + 1) return `${root.id || root.className}: ${root.scrollWidth}x${root.scrollHeight} exceeds ${root.clientWidth}x${root.clientHeight}`;
+    }
+    return '';
+  });
+  expect(problem).toBe('');
+}

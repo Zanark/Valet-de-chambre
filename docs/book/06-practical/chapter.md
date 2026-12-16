@@ -11,7 +11,8 @@ and recover a failed save without replacing unreadable history.
 ## Start with the difference between looking real and being real
 
 The magazine's fictional people look photographic. That does not make them
-photographs of the owner, nor does a selected shirt alter their clothes. The
+photographs of the owner. The single-view edition recolours the central preview,
+but does not reconstruct the selected garment's fabric or construction. The
 owner parked the 3D direction, commissioned the magazine, then selected the
 six practical proposals. This sequence changes the product boundary: the
 editorials supply art direction while actual owner-supplied photographs supply
@@ -44,6 +45,28 @@ magazine, legacy saved outfits and theme. Constructor callbacks read or change
 the current pairing and rerender its photo overrides. Instantiate the tools
 once at normal startup. Instantiating them only when a saved outfit is removed
 would leave fresh visits empty: this exact defect was caught and corrected.
+
+### Fit the view without losing the work
+
+The single-view presentation keeps each form in the DOM while `ScreenPager`
+groups measured units into explicit screens. Hiding a page must not destroy
+its selected File or typed draft. A required field on another screen is first
+revealed, then focused and reported by browser validation. Navigation controls
+retain their nodes so pressing Next does not discard keyboard focus.
+
+For example, enter an occasion on one diary screen, choose a photo on another,
+and submit. The same form owns both values. If the date is invalid, its screen
+opens rather than leaving an unreachable invalid control hidden. On resize,
+the focused unit anchors reflow, not the old numeric page.
+
+**Changed-condition retry:** paste a 1,200-character note with no spaces. A
+word-only splitter cannot bound it. Text chunks must also bound long tokens;
+the browser test checks that all note text survives and visits every resulting
+screen at narrow portrait and landscape sizes. Comparison photographs stay
+together, while their complete notes use ordinary paginated paragraphs.
+Native details wrappers must be normalized before flattening; replacing only
+their summaries left an invisible native layout box producing overflow.
+See S14 for implementation and bounded evidence.
 
 The board renders two independently positioned pieces. Its four numbers are
 percentages, not body coordinates. Pointer movement and keyboard arrows change

@@ -39,6 +39,17 @@ show clothing.
 
 ## A product promise with a visible limit
 
+The later single-view edition restores collection / centered look / styling
+without reviving 3D. A dismissible magazine cover leads to one viewport.
+Small screens switch those panels explicitly; longer content uses measured
+screens rather than vertical or nested scrolling. The owner's subsequent
+clarification keeps Vogue-inspired typography everywhere, not only on entry.
+The selected pairing name sits over a fictional human palette study.
+Ten local recolourings reflect the selected top and lower, while deliberately
+retaining the source pose, fabric construction and lighting. That makes them
+palette illustrations, not evidence that these exact clothes fit the owner.
+See S14-S15 and the [single-view receipt](../../SINGLE-VIEW-EDITION.md).
+
 The first release used procedural 3D, but the owner rejected the fabric
 appearance and parked that approach. Issue 02 instead makes the first screen a
 fashion-magazine cover. The distinction matters: passing graphics tests did not
@@ -50,10 +61,10 @@ establish that the preview answered the owner's visual need.
 AI-generated, not a likeness or a personal try-on. The entrance is a real link,
 not a timed loading animation.*
 
-Photographic realism does not establish garment fidelity or fit. The cover and
-lilac-and-denim editorial are fixed illustrations of a style direction; neither
-changes with the selected outfit. A separate outfit desk displays the selected
-garment studies. This keeps the polished picture from making a false promise.
+Photographic realism does not establish garment fidelity or fit. In historical
+Issue 02, the cover and lilac-and-denim editorial stayed fixed while a separate
+desk displayed garment studies. The later single-view edition changes the
+central palette study with the selection, but keeps that limitation explicit.
 No inference service runs in the browser, and generated footwear is not inventory.
 
 The owner subsequently named Vogue as the visual reference and requested

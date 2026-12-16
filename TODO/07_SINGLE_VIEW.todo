@@ -1,0 +1,42 @@
+# One viewport, with the outfit in the center
+
+Status: IN_PROGRESS
+Milestone: Single-view wardrobe edition
+Dependencies: Completed magazine entrance and six private tools.
+Purpose: Restore the centered outfit-preview wardrobe without page/panel
+scrolling. Keep Vogue-inspired typography throughout, including an overlaid
+magazine-style outfit title on the central photographic preview.
+Tasks:
+- Keep the photographic magazine as a dismissible full-viewport entry only.
+- Keep magazine-inspired typography across the actual app, not only its entry.
+- Replace the model-headshot favicon with an original elegant wardrobe-butler
+  tailoring mark, including small browser icons and a touch icon.
+- Restore the earlier three-column wardrobe, central outfit preview and stylist.
+- Fit narrow screens through explicit panel tabs rather than stacked sections.
+- Expose longer inventory, saved looks, tools and information through bounded
+  pagination; no hidden unreachable content or nested scroll areas.
+- Preserve all six tools, actual local photos, backups, saves and visible errors.
+- Keep keyboard controls, reduced motion and a usable 2D graphics fallback.
+- Update documentation sources only; further document-page review stays deferred.
+- Publish and independently verify the actual no-scroll result.
+Acceptance criteria:
+- Wheel, touch and keyboard page navigation do not scroll the document or panels.
+- All controls/data remain reachable through explicit tabs or page navigation.
+- Selecting an owned garment updates the centered outfit preview.
+- Vogue-inspired typography carries into the actual wardrobe; the selected
+  outfit name is composed over its photographic palette-study preview.
+- Build, unit/browser gates and actual public qualification pass.
+Completion evidence: Local build, fourteen units and twenty-two Edge cases pass;
+production UI/palette/icon sheet inspected. Actual public qualification pending.
+No owner acceptance or newly reviewed document edition is claimed.
+Completion log:
+- 2026-12-16 - Owner explicitly requested one view, no scrolling of any kind,
+  permitted tab switching and asked to restore the earlier centered outfit view.
+  Treat this as a project-specific layout correction, not approval of physical
+  fit, exact fabric fidelity or a new personal-image generation service.
+- 2026-12-16 - Owner clarified that Vogue typography and styling should be
+  everywhere, explicitly including the title/loading screen and actual page.
+  The outfit name belongs over the model in magazine fashion. This supersedes
+  the earlier typography-only-on-entry interpretation; no-scroll still applies.
+
+GitHub issue: https://github.com/Zanark/Valet-de-chambre/issues/6

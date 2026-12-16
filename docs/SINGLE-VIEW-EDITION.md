@@ -1,0 +1,66 @@
+# One viewport, with the outfit in the center
+
+## Scope and visual boundary
+
+The owner requested no scrolling of any kind, permitted tabs and asked for the
+earlier centered outfit composition. A subsequent clarification explicitly
+kept Vogue-inspired typography throughout the actual app, with the outfit
+name over the model. The magazine is the dismissible entrance, not a long
+interior page. 3D remains parked.
+
+The desktop arrangement is collection / selected look / styling. Narrow views
+switch those panels. Longer collections, saves, tools and information use
+Previous/Next and a labelled Screen selector. Controls remain attached across
+pages, preserving form drafts and file selections; invalid fields reveal their
+page before browser validation focuses them.
+
+Ten 600-by-800 WebP palette studies are derived locally from two already
+generated editorials using Pillow and explicit garment polygons. No new
+credit-billed generation, weights, inference stack or remote image service was
+used. Source clothes, poses, lighting and details remain approximate. The
+visible disclosure says these are recoloured fictional editorials, not exact
+clothes or fit. The actual-wear diary still requires real photographs.
+
+An original black-and-ivory tailoring mark replaces the face favicon. PNG,
+multi-size ICO and a 180-pixel touch icon have versioned HTML URLs. It is an
+original raster bow tie, shirt and lapels, not a copied fashion-house logo.
+
+## Actual corrections
+
+The first colour masks left holes and barely changed some hues. Explicit
+garment polygons and restricted skin exclusions replaced those masks. Palette
+studies still do not reproduce exact construction or cloth behaviour.
+
+Legacy CSS made hidden checkbox labels visible and moved the header into an
+extra row. Scoped hidden precedence and explicit grid placement corrected the
+real causes. Native details boxes also produced overflow after their summaries
+were replaced; normalizing the entire wrapper to a section removed that layout.
+Pagination now responds to image/font changes, preserves focused content,
+retains navigation button nodes and exposes failed image messages.
+Long unbroken notes are split into bounded text chunks. Actual-photo pairs stay
+together while their complete notes move through ordinary text screens, rather
+than allowing a maximum-length note to overflow a supposedly atomic comparison.
+
+A consolidated production-build visual check on 16 December included desktop,
+phone, landscape, cover, all ten current derivatives and the icon at small
+sizes. It found styling buttons growing to fill the panel because their old
+flex rule survived wrapper flattening. A bounded action rule and regression
+assertion correct that interaction. These are agent checks, not owner approval.
+
+## Qualification and publication
+
+The final local build, fourteen unit tests and twenty-two disposable Edge
+browser cases passed at the 20:23 IST milestone on 16 December 2026, including
+the action-height correction and maximum-length unbroken notes. Cases cover named
+desktop/phone/landscape bounds, all empty-tool pages at 320 by 640 and 844 by
+390, private photo workflows, keyboard paging, required-field reveal and
+visible storage/image failures. This is not a claim about every possible
+browser, zoom setting or user input.
+
+Publication of this edition is pending at this source checkpoint. The prior
+public practical release remains distinct until exact-source deployment and
+independent public qualification are recorded.
+
+Only canonical book and journal sources are maintained here. Further
+document-page validation is explicitly deferred; existing reviewed editions
+are preserved, not silently rebuilt or relabelled.

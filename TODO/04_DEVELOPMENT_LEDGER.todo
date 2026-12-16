@@ -9,6 +9,13 @@ Tasks:
 Acceptance criteria: Evidence and human approval stay separate.
 Completion evidence: This ledger is perpetual, excluded from feature issue sync.
 Completion log:
+- 2026-12-16, 20:23 IST: Single-view edition passed build, fourteen units and
+  twenty-two disposable Edge cases. Explicit content screens preserve drafts,
+  files and validation focus; all six tools remain usable. Fixed native
+  disclosure overflow, hidden-label precedence, header placement and inherited
+  button growth. Reviewed one consolidated UI/palette/icon sheet; generated
+  ten local recolourings and an original tailoring favicon without new AI fees.
+  Book and eleven-entry diary sources updated only. Publication remains pending.
 - 2026-12-16, 19:33 IST: Corrected source fcf502c passed hosted build, fourteen
   units and nineteen Chromium cases; Pages run 49813800717 deployed at
   14:00:37 UTC. Nineteen disposable Edge cases then passed on public HTTPS.

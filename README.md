@@ -4,7 +4,7 @@
 
 A personal wardrobe assistant built around the clothes you already own.
 Open a photographic fashion-magazine cover, explore seven pieces and discover
-ten explained pairings. The former 3D presentation is parked.
+ten explained pairings in one non-scrolling viewport. The former 3D presentation is parked.
 
 **Your tools** adds six browser-local workspaces: a garment-photo board,
 actual-wear diary, daily assistant/calendar, inspiration matcher, travel capsule
@@ -27,16 +27,19 @@ washed blue wide-leg jeans and black cargo trousers. The tops are L; lower
 sizes are unknown. Sizing and fit prediction are deliberately deferred.
 
 - Select photographic-style garment cards and compare the selected top/bottom
-  on a separate outfit desk.
+  in the central photographic palette study, with its name over the model.
 - Explore explained color/silhouette pairings, choose a mood, or keep your top.
 - Save favorite outfits in this browser and export a JSON backup.
 - Use responsive light/dark editorial layouts, keyboard navigation and reduced
   motion; visible image errors never disable outfit selection.
+- Switch panels on smaller screens and use Previous/Next or the Screen picker
+  for longer collections and forms. There are no nested scrolling panels.
 
 **Realistic imagery, honest limits.** Three art-directed human stories, including
 a separately composed mobile cover, establish the magazine's style.
-They stay fixed when selections change: this is not yet a
-generated outfit lookbook or personal try-on. Product images approximate colors
+The cover stays fixed; ten locally recoloured derivatives change the central
+preview to the selected palette. These are fictional editorials, not exact
+garment reconstruction or personal try-on. Product images approximate colors
 and silhouettes, not exact garment details or fit. Recommendations use authored
 rules. No account, analytics, remote photo upload, remote fonts or runtime AI/backend.
 Your optional actual photographs are processed and stored locally, not turned
@@ -44,8 +47,9 @@ into fabricated personal try-on pictures. See [the practical edition guide](docs
 
 ![The lilac-and-denim editorial beside the magazine's wardrobe philosophy](docs/assets/magazine-editorial.jpg)
 
-*The interior spread continues the photographic theme. The generated editorial
-is a style illustration, clearly separated from the visitor's selected outfit.*
+*Historical Issue 02 interior spread, before the single-view redesign.
+The current app puts the selected palette in the center instead of stacking
+editorial sections below it.*
 
 The owner selected **Vogue as the UI reference**: high-contrast Didone
 headlines, upright/italic contrasts, a centered issue masthead, thin rules,
@@ -55,9 +59,12 @@ an independent design, not Vogue's branding or its proprietary type.
 
 ![White fashion typography over a dark studio photograph with an angular model pose](docs/assets/magazine-expression.jpg)
 
-*The expression story layers live text over an original generated fashion
-photograph. All four new human compositions were generated together before
-integration, as requested.*
+*Historical expression story and source for the cargo-trouser palette studies.
+All four original human compositions were generated together before integration;
+the ten newer colour studies use local raster processing, not new AI calls.*
+
+The original black-and-ivory tuxedo-and-bow-tie favicon reflects the wardrobe
+valet identity. See [the single-view source receipt](docs/SINGLE-VIEW-EDITION.md).
 
 ## Run and maintain
 

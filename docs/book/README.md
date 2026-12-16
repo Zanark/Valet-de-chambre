@@ -7,7 +7,8 @@ Read [the last reviewed offline HTML edition](editions/v2-magazine/index.html) o
 [original V1 edition](editions/v1-reviewed/index.html) remains unchanged.
 
 The living manuscript below now includes the six private tools and packing
-algorithm. On 16 December the owner requested documentation data now and
+algorithm, plus the single-view presentation and locally recoloured previews.
+On 16 December the owner requested documentation data now and
 document-page validation later. New render candidates remain private;
 these updated chapters are not claimed to be a newly reviewed PDF edition.
 

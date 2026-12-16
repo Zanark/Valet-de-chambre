@@ -7,11 +7,11 @@ source hashes; this register explains what those bytes support and do not suppor
 | ID | Source | Supports | Limit |
 |---|---|---|---|
 | S01 | `src/wardrobe.ts`: wardrobe, recommendations, validOutfit | Seven records, category invariant, finite pair generation and authored rules | No scientific color or fit accuracy |
-| S02 | `src/main.ts`: wear, renderRecommendation, persist, photograph and image error handler | Magazine navigation, fixed editorials, selected desk and visible failures | A DOM update or realistic picture is not a physical fit check |
+| S02 | `src/main.ts`: wear, renderRecommendation, persist, photograph and image error handler | Magazine entry, centered selection-dependent palette preview, tabs and visible failures | A DOM update or realistic picture is not a physical fit check |
 | S03 | `src/studio.ts`: clothSurface, createFigure, setOutfit | Historical V1 ring meshes, named bones and ownership | Parked; not imported by the current UI |
 | S04 | `src/storage.ts`: loadPreferences, savePreferences | Validated browser-local preferences and surfaced errors | No cross-tab reconciliation or cross-device sync |
 | S05 | `tests/wardrobe.test.ts` | Inventory, all ten pairs, filters and storage failure cases | Bounded unit evidence |
-| S06 | `tests/browser/studio.spec.ts` | Decoded cover, unchanged editorials, selection, persistence, mobile, keyboard and image/storage failures | Emulated mobile viewport, not a physical phone fleet |
+| S06 | `tests/browser/studio.spec.ts` | Cover/favicon responses, changing preview, selection, persistence, bounded viewport, keyboard and image/storage failures | Emulated mobile viewport, not a physical phone fleet |
 | S07 | `.github/workflows/pages.yml`, `vite.config.ts` | Public base path, predeploy checks, dist-only publication | Actual run status must be read independently |
 | S08 | `TODO/01_WARDROBE_STUDIO.todo` through `03_DEPLOYMENT.todo`, `docs/DELIVERY.md` | Recorded milestone evidence and remaining limits | Human acceptance stays distinct |
 | S09 | `public/editorial/PROVENANCE.json`, `TODO/05_MAGAZINE_EDITION.todo`, `docs/MAGAZINE-EDITION.md` | Original image lineage, explicit theme pivot and bounded local/release evidence | Generated image identity does not prove exact garment fidelity or owner acceptance |
@@ -19,6 +19,8 @@ source hashes; this register explains what those bytes support and do not suppor
 | S11 | `src/private-store.ts`: readLife, writeLife, preparePhoto, verifyBackupPhotos | Transaction completion, revision conflict rejection, local raster re-encoding and validated restore | Browser-local, not encrypted, synced or guaranteed against clearing |
 | S12 | `tests/life.test.ts` | Eight new domain cases, residual rerouting, budgets and schema failures | Finite fixtures, not proof of every possible input |
 | S13 | `src/tools.ts`: WardrobeTools; `tests/browser/tools.spec.ts`; `docs/PRACTICAL-EDITION.md` | Six integrated workflows, actual photo paths, save/reload, backup, conflict and corrupt-state checks | Disposable Edge locally, Chromium in CI; human visual acceptance not established |
+| S14 | `src/screen-pager.ts`, `src/viewport.css`, `tests/browser/viewport-helpers.ts`, `docs/SINGLE-VIEW-EDITION.md` | Measured content screens, stable controls, required-field reveal and no-scroll geometry checks | Atomic units must fit; tests cover named viewports, not arbitrary zoom or every possible input |
+| S15 | `scripts/render-look-previews.py`, `scripts/render-brand-icon.py`, `public/editorial/PROVENANCE.json` | Local raster palette derivatives and original tailoring icon | Recolouring preserves source construction, pose and lighting; not accurate clothes or new local AI inference |
 
 The initial garment scope comes from the owner's actual brief and seven supplied
 images. Reference image files and raw chat are deliberately omitted from the

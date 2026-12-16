@@ -2,6 +2,8 @@ import './style.css';
 import { wardrobe, getGarment, recommendations, describeOutfit, type Category, type Mood, type Outfit } from './wardrobe';
 import { initialPreferences, loadPreferences, savePreferences, type Preferences } from './storage';
 import { WardrobeTools } from './tools';
+import { ScreenPager } from './screen-pager';
+import './viewport.css';
 
 const app = document.querySelector<HTMLDivElement>('#app')!;
 let tools: WardrobeTools | undefined;
@@ -27,6 +29,12 @@ let locked: { category: Category; id: string } | undefined;
 let view: 'studio' | 'saved' | 'tools' = 'studio';
 let recommendationIndex = 0;
 let toastTimer: ReturnType<typeof setTimeout>;
+let inventoryPager: ScreenPager | undefined;
+let savedPager: ScreenPager | undefined;
+let inventoryPage = 0;
+let savedPage = 0;
+let stylistPager: ScreenPager | undefined;
+let stylistPage = 0;
 
 app.innerHTML = `
   <a class="skip-link" href="#wardrobe">Skip to wardrobe</a>
@@ -37,9 +45,8 @@ app.innerHTML = `
     <h1 id="cover-title">VALET<span>de chambre</span></h1>
     <div class="cover-lines"><p class="eyebrow">THE EVERYDAY ISSUE</p><h2>The art of<br><em>getting<br>dressed.</em></h2><p class="cover-deck">Not more clothes.<br>More imagination.</p><div class="cover-count"><strong>07</strong><span>PIECES.<br>A DIFFERENT POINT OF VIEW.</span></div><a class="cover-enter" href="#issue">OPEN THE ISSUE <span aria-hidden="true">&rarr;</span></a></div>
     <div class="cover-bottom"><span>A NEW POINT OF VIEW ON WHAT YOU OWN.</span><span>AI-GENERATED EDITORIAL &middot; NOT A PERSONAL TRY-ON</span></div>
-    <a class="cover-scroll" href="#issue" aria-label="Scroll to the magazine contents">&darr;</a>
   </section>
-  <div class="issue-shell" id="issue" tabindex="-1">
+  <div class="issue-shell" id="issue" tabindex="-1" hidden>
     <header class="topbar">
       <a class="wordmark" href="#cover" aria-label="Valet de chambre magazine cover">VALET<span>de chambre</span></a>
       <nav class="tabs" aria-label="Main navigation">
@@ -51,40 +58,30 @@ app.innerHTML = `
     </header>
     <main>
       <div id="storage-notice" class="notice" role="status" hidden></div>
-      <div class="issue-heading"><p class="eyebrow">STYLE IS PERSONAL. START THERE.</p><h2>The everyday <em>edit.</em></h2><p>Seven pieces. Ten pairings. A fresh way to see<br class="desktop-break"> the wardrobe that's already yours.</p><span class="folio" aria-hidden="true">01 / THE EDIT</span></div>
       <div id="studio-view">
-        <section class="editorial-spread" aria-labelledby="editorial-title">
-          <figure class="editorial-photo">${photograph('story-1200', 'AI-generated fashion editorial: an adult model in lilac and washed blue denim, making an angular pose against architectural shadows.', 'srcset="' + asset('story-640') + ' 640w, ' + asset('story-1200') + ' 1200w" sizes="(max-width: 700px) 100vw, 85vw" width="1200" height="800" loading="lazy"')}<figcaption>THE COLOUR STUDY / 01 <span>AI-GENERATED EDITORIAL</span></figcaption></figure>
-          <div class="editorial-copy"><p class="eyebrow">A FRESH PERSPECTIVE</p><h2 id="editorial-title">Wear more.<br><em>Want less.</em></h2><p>Not a new wardrobe. A new way of putting it together. Find the quiet classics, the unexpected contrasts, and the combinations worth repeating.</p><a class="underlined-link" href="#wardrobe">DISCOVER YOUR COLLECTION <span aria-hidden="true">&searr;</span></a><p class="editorial-disclosure">The people and clothing images are AI-generated illustrations of a style direction, not photographs of you or your exact garments. Editorial photographs do not change with your selection.</p></div>
-        </section>
-        <section class="fashion-story" aria-labelledby="fashion-story-title">
-          <div class="fashion-story-photo">${photograph('movement-1600', 'AI-generated editorial: an adult model in brick red and black cargos, holding a dramatic angular dance pose against a charcoal studio.', 'srcset="' + asset('movement-768') + ' 768w, ' + asset('movement-1600') + ' 1600w" sizes="100vw" width="1600" height="900" loading="lazy"')}</div>
-          <div class="fashion-story-copy"><p class="eyebrow">THE EXPRESSION ISSUE / 02</p><h2 id="fashion-story-title">Same pieces.<br><em>Different<br>attitude.</em></h2><p>A familiar colour. An unfamiliar pairing.<br>Make a little room for the unexpected.</p><a class="underlined-link" href="#wardrobe">FIND YOUR NEXT COMBINATION <span aria-hidden="true">&rarr;</span></a></div>
-          <p class="fashion-story-credit">AN ORIGINAL AI-GENERATED FASHION STORY &mdash; NOT A PERSONAL TRY-ON</p>
-        </section>
-        <div class="section-rule"><span>THE WARDROBE</span><span>YOUR COLLECTION, CONSIDERED.</span><span>02</span></div>
+        <nav class="panel-tabs" aria-label="Wardrobe panels"><button data-panel="wardrobe">Collection</button><button data-panel="preview" aria-pressed="true">The look</button><button data-panel="stylist">Styling</button></nav>
         <div class="workspace">
           <section class="wardrobe" id="wardrobe" tabindex="-1" aria-labelledby="wardrobe-title">
-            <div class="section-heading"><div><p class="eyebrow">THE SEVEN-PIECE COLLECTION</p><h2 id="wardrobe-title">Good things,<br><em>already yours.</em></h2></div><span class="section-number">07</span></div>
+            <div class="section-heading"><div><p class="eyebrow">THE SEVEN-PIECE COLLECTION</p><h2 id="wardrobe-title">Your <em>wardrobe.</em></h2></div><span class="section-number">07</span></div>
             <label class="search"><span aria-hidden="true">&rarr;</span><input id="search" type="search" placeholder="Find a piece..." aria-label="Search wardrobe"></label>
             <div class="filters" role="group" aria-label="Filter garments"><button data-category="all" aria-pressed="true">All pieces <span>7</span></button><button data-category="top" aria-pressed="false">Tops <span>5</span></button><button data-category="bottom" aria-pressed="false">Bottoms <span>2</span></button></div>
-            <p class="small-muted inventory-hint">Select a piece to build your pairing. Starter images are generated approximations; your added garment photographs stay local.</p>
             <div class="garment-grid" id="garments"></div>
+            <nav id="inventory-pages" class="screen-pager" aria-label="Collection pages"></nav>
             <p class="inventory-footer">ONLY WHAT YOU OWN. NO SHOPPING REQUIRED.</p>
           </section>
           <div class="outfit-column">
-            <section class="outfit-desk" aria-labelledby="current-title"><div class="desk-heading"><p class="eyebrow">ON YOUR OUTFIT DESK</p><span>THE PAIRING / NOT A FIT PREVIEW</span></div><div class="selected-look" id="selected-look"></div><div class="outfit-caption"><div><h2 id="current-title"></h2><p id="current-description"></p></div><button id="save-look" class="primary-button">Save this outfit <span aria-hidden="true">&hearts;</span></button></div></section>
+            <section class="outfit-desk" aria-labelledby="current-title"><div class="look-photo" id="look-photo"></div><div class="look-shade"></div><div class="desk-heading"><p class="eyebrow">YOUR EVERYDAY EDIT</p><span>07 PIECES / 10 POSSIBILITIES</span></div><div class="outfit-caption"><p class="eyebrow">THE LOOK</p><h2 id="current-title"></h2><p id="current-description"></p></div><div class="look-bottom"><p>RECOLOURED FICTIONAL EDITORIAL<br>PALETTE STUDY, NOT YOUR EXACT CLOTHES OR FIT</p><button id="save-look" class="primary-button">Save this outfit</button></div><div class="selected-look" id="selected-look" aria-label="Selected garment references"></div></section>
             <aside class="stylist" aria-labelledby="stylist-title"><div class="stylist-heading"><p class="eyebrow">THE STYLING NOTES</p><h2 id="stylist-title">A good pairing<br>changes <em>everything.</em></h2></div><div class="stylist-controls"><label class="mood-label" for="mood">DRESSING FOR</label><select id="mood"><option value="all">Any kind of day</option><option value="everyday">Everyday easy</option><option value="minimal">Keep it minimal</option><option value="statement">A little statement</option></select><label class="lock-option"><input id="lock-piece" type="checkbox"> Keep my selected top</label></div><article id="recommendation" aria-live="polite"></article><div class="recommendation-actions"><button id="try-look" class="primary-button">Use this pairing <span aria-hidden="true">&rarr;</span></button><button id="next-look" class="secondary-button">Another idea <span aria-hidden="true">&circlearrowright;</span></button></div><p class="stylist-footnote">Authored colour &amp; silhouette suggestions. No live AI, fit prediction or occasion guarantee.</p></aside>
           </div>
         </div>
       </div>
-      <section id="saved-view" class="saved-view" hidden aria-labelledby="saved-title"><div class="section-heading"><div><p class="eyebrow">THE PERSONAL ARCHIVE</p><h2 id="saved-title">Good looks,<br><em>kept.</em></h2></div><button id="export-looks" class="secondary-button">Export outfits <span aria-hidden="true">&darr;</span></button></div><p class="small-muted">Saved on this browser only. Export a copy to keep a backup.</p><div id="saved-grid"></div></section>
+      <section id="saved-view" class="saved-view" hidden aria-labelledby="saved-title"><div class="section-heading"><div><p class="eyebrow">THE PERSONAL ARCHIVE</p><h2 id="saved-title">Good looks, <em>kept.</em></h2></div><button id="export-looks" class="secondary-button">Export outfits <span aria-hidden="true">&darr;</span></button></div><p class="small-muted">Saved on this browser only. Export a copy to keep a backup.</p><div id="saved-grid"></div><nav id="saved-pages" class="screen-pager" aria-label="Saved outfit pages"></nav></section>
       <section id="tools-view" hidden aria-label="Private wardrobe tools"></section>
       <footer><a class="footer-wordmark" href="#cover">VALET <em>de chambre</em></a><p>A LITTLE PERSPECTIVE. NOTHING NEW TO BUY.</p><button class="text-button" id="how-button">About this edition <span aria-hidden="true">&nearr;</span></button></footer>
     </main>
   </div>
   <div class="toast" id="toast" role="status" hidden></div>
-  <dialog id="about-dialog" aria-labelledby="about-title"><button class="close-dialog" aria-label="Close information">&times;</button><p class="eyebrow">A NOTE FROM THE EDITOR</p><h2 id="about-title">Your wardrobe.<br><em>A new perspective.</em></h2><p>This edition starts with the seven pieces you supplied: five long-sleeve crew-neck tops (L), washed blue jeans and black cargo trousers. Other clothes, shoes and accessories visible in editorial photographs are not inventory.</p><p><strong>AI-generated editorial, not personal try-on.</strong> The realistic people are fictional models. Garment studies approximate the collection; fabric, colour, cut and proportions are not verified reproductions. The editorial images remain fixed when you select clothes. Your selected pairing is shown separately on the outfit desk.</p><p>The 3D clothing direction is parked. This edition does not claim a personal likeness, body scan, size recommendation or accurate fit prediction. Sizing remains deferred.</p><p>Six private tools add a garment-photo board, actual-wear diary, manual daily assistant and calendar, editable palette-and-cut inspiration matching, bounded packing plans and a buy-or-skip comparison. These are transparent local rules, not semantic image understanding, a weather forecast or generated personal try-on.</p><p>Everything runs in your browser: no account, analytics, remote photo uploads or runtime AI service. Your selected photographs are processed locally and kept in this browser's IndexedDB. They do not sync across devices; export the private tools backup and keep it safe. Existing Saved outfits retain their separate export. Clearing browser data can remove both. New owned garments still require a reviewed inventory change; considered purchases are never added automatically.</p><p class="small-muted">Marketplace references remain private. Public images were generated for the earlier magazine edition; no new paid image generation is used by these tools.</p><button class="primary-button close-dialog-button">Back to the issue <span aria-hidden="true">&rarr;</span></button></dialog>`;
+  <dialog id="about-dialog" aria-labelledby="about-title"><button class="close-dialog" aria-label="Close information">&times;</button><div id="about-pages"><p class="eyebrow">A NOTE FROM THE EDITOR</p><h2 id="about-title">Your wardrobe.<br><em>A new perspective.</em></h2><p>Seven owned pieces: five long-sleeve crew-neck tops (L), washed blue jeans and black cargo trousers. Model accessories are not inventory.</p><p>The realistic adults are fictional AI-generated models from the earlier edition. Outfit previews locally recolour those existing photographs to suggest your chosen palette. They are not new generated try-ons, photographs of your actual garments, accurate fabric reproductions or personal likenesses. Pose and source clothing construction stay fixed. No new image-generation service or credits are used.</p><p>3D remains parked. Colours, cut and proportions are approximate; sizing remains deferred. Select Collection to inspect individual garment references or add actual garment photographs in Your tools.</p><p>Six private tools provide a photo board, actual-wear diary, daily planning and calendar, editable palette/cut matching, bounded travel capsules and purchase comparisons. These use local rules, not semantic image understanding or a weather forecast.</p><p>No account, analytics, remote photo uploads or runtime AI service. Photos stay in this browser's IndexedDB; they do not sync across devices. Clearing browser data can remove them. Export private tools and saved outfits separately. New inventory still requires a reviewed change; purchases are never added automatically.</p></div><nav id="about-navigation" class="screen-pager" aria-label="Information pages"></nav><button class="primary-button close-dialog-button">Back to the wardrobe</button></dialog>`;
 
 app.addEventListener('error', (event) => {
   if (!(event.target instanceof HTMLImageElement)) return;
@@ -123,21 +120,27 @@ function persist(): void {
 }
 
 function renderGarments(): void {
+  inventoryPager?.dispose();
   const items = wardrobe.filter((item) => (category === 'all' || item.category === category)
     && `${item.name} ${item.detail}`.toLowerCase().includes(search.toLowerCase()));
   document.querySelector('#garments')!.innerHTML = items.length ? items.map((item, index) => {
     const selected = (item.category === 'top' ? preferences.outfit.topId : preferences.outfit.bottomId) === item.id;
     return `<button class="garment-card ${selected ? 'is-wearing' : ''}" data-garment="${item.id}" aria-pressed="${selected}" aria-label="Select ${item.name}"><span class="garment-art">${garmentPhoto(item.id)}<span class="garment-number">${String(index + 1).padStart(2, '0')}</span>${selected ? '<span class="selected-check">SELECTED</span>' : ''}</span><span class="garment-info"><strong>${item.name}</strong><span>${item.category === 'top' ? 'Long sleeve / L' : item.model === 'jeans' ? 'Wide-leg denim / Size unknown' : 'Utility trouser / Size unknown'}</span></span></button>`;
   }).join('') : '<p class="empty-state">No pieces match. Try another search or filter.</p>';
+  inventoryPager = new ScreenPager(document.querySelector('#garments')!, document.querySelector('#inventory-pages')!,
+    { page: inventoryPage, changed: page => { inventoryPage = page; } });
 }
 
 function renderRecommendation(): void {
+  stylistPager?.dispose();
   const choices = recommendations(mood, locked);
   recommendationIndex = choices.length ? recommendationIndex % choices.length : 0;
   const look = choices[recommendationIndex];
   document.querySelector<HTMLButtonElement>('#try-look')!.disabled = !look;
   document.querySelector<HTMLButtonElement>('#next-look')!.disabled = !look;
   document.querySelector('#recommendation')!.innerHTML = look ? `<p class="pairing-kicker">PAIRING ${String(recommendationIndex + 1).padStart(2, '0')} / ${String(choices.length).padStart(2, '0')} &mdash; CURATED</p><h3>${look.title}</h3><p class="pairing-names">${getGarment(look.topId).name} + ${getGarment(look.bottomId).name}</p><p>${look.reason}</p>` : '<div class="no-pairing"><h3>No matching pairings.</h3><p>Try a different mood or unlock your top to explore more of your wardrobe.</p></div>';
+  stylistPager = new ScreenPager(document.querySelector('#stylist-pages')!, document.querySelector('#stylist-navigation')!,
+    { flatten: true, page: stylistPage, changed: page => { stylistPage = page; } });
 }
 
 function renderOutfit(): void {
@@ -148,6 +151,8 @@ function renderOutfit(): void {
   desk.dataset.top = look.topId;
   desk.dataset.bottom = look.bottomId;
   desk.innerHTML = [look.topId, look.bottomId].map((id) => `<figure>${garmentPhoto(id)}<figcaption>${getGarment(id).name}</figcaption></figure>`).join('');
+  document.querySelector('#look-photo')!.innerHTML = photograph(`looks/${look.topId}--${look.bottomId}`,
+    `Recoloured fictional editorial palette study: ${getGarment(look.topId).name} and ${getGarment(look.bottomId).name}. Not your exact garments or fit.`, 'width="600" height="800"');
   const saved = preferences.saved.some((item) => item.topId === look.topId && item.bottomId === look.bottomId);
   const saveButton = document.querySelector<HTMLButtonElement>('#save-look')!;
   saveButton.innerHTML = `${saved ? 'Outfit saved' : 'Save this outfit'} <span aria-hidden="true">${saved ? '&check;' : '&hearts;'}</span>`;
@@ -165,10 +170,13 @@ function wear(outfit: Outfit): void {
 }
 
 function renderSaved(): void {
+  savedPager?.dispose();
   document.querySelector('#saved-count')!.textContent = String(preferences.saved.length);
   document.querySelector<HTMLButtonElement>('#export-looks')!.disabled = preferences.saved.length === 0;
   document.querySelector('#saved-grid')!.innerHTML = preferences.saved.length ? preferences.saved.map((look) => `<article class="saved-card"><div class="saved-art">${garmentPhoto(look.topId)}${garmentPhoto(look.bottomId)}</div><p class="eyebrow">FROM YOUR COLLECTION</p><h3>${describeOutfit(look).title}</h3><p>${getGarment(look.topId).name}<br>${getGarment(look.bottomId).name}</p><div class="saved-actions"><button class="secondary-button" data-wear-saved="${look.id}">Use this outfit <span aria-hidden="true">&rarr;</span></button><button class="remove-button" data-remove="${look.id}" aria-label="Remove ${describeOutfit(look).title} from saved outfits">&times;</button></div></article>`).join('')
     : '<div class="saved-empty"><p class="eyebrow">AN ARCHIVE OF YOUR OWN</p><h3>A good outfit is<br><em>worth remembering.</em></h3><p>Build a pairing, then save it for another day.</p><button class="primary-button" data-nav="studio">Explore your wardrobe &rarr;</button></div>';
+  savedPager = new ScreenPager(document.querySelector('#saved-grid')!, document.querySelector('#saved-pages')!,
+    { page: savedPage, changed: page => { savedPage = page; } });
 }
 
 function navigate(next: typeof view): void {
@@ -184,14 +192,21 @@ function navigate(next: typeof view): void {
   });
   if (view === 'saved') renderSaved();
   if (view === 'tools') tools?.refresh();
+  if (view === 'studio') { inventoryPager?.refresh(); stylistPager?.refresh(); }
 }
 
 app.addEventListener('click', (event) => {
   const button = (event.target as HTMLElement).closest<HTMLButtonElement>('button');
   if (!button) return;
   if (button.dataset.nav) navigate(button.dataset.nav as typeof view);
+  if (button.dataset.panel) {
+    document.querySelector<HTMLElement>('.workspace')!.dataset.panel = button.dataset.panel;
+    document.querySelectorAll<HTMLButtonElement>('[data-panel]').forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+    inventoryPager?.refresh(); stylistPager?.refresh();
+  }
   if (button.dataset.category) {
     category = button.dataset.category as typeof category;
+    inventoryPage = 0;
     document.querySelectorAll<HTMLButtonElement>('[data-category]').forEach((filter) => filter.setAttribute('aria-pressed', String(filter.dataset.category === category)));
     renderGarments();
   }
@@ -214,6 +229,7 @@ app.addEventListener('click', (event) => {
 
 document.querySelector('#search')!.addEventListener('input', (event) => {
   search = (event.target as HTMLInputElement).value;
+  inventoryPage = 0;
   renderGarments();
 });
 document.querySelector('#mood')!.addEventListener('change', (event) => {
@@ -258,16 +274,28 @@ document.querySelector('#theme')!.addEventListener('click', () => {
   applyTheme();
   persist();
 });
-for (const anchor of app.querySelectorAll<HTMLAnchorElement>('a[href="#issue"], .skip-link, a[href="#wardrobe"]')) {
+for (const anchor of app.querySelectorAll<HTMLAnchorElement>('a[href="#issue"], .skip-link')) {
   anchor.addEventListener('click', (event) => {
     event.preventDefault();
     navigate('studio');
-    document.querySelector<HTMLElement>(anchor.hash)!.focus({ preventScroll: true });
-    document.querySelector(anchor.hash)!.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+    document.querySelector<HTMLElement>('#cover')!.hidden = true;
+    document.querySelector<HTMLElement>('#issue')!.hidden = false;
+    inventoryPager?.refresh(); stylistPager?.refresh();
+    document.querySelector<HTMLElement>('#issue')!.focus({ preventScroll: true });
   });
 }
 const dialog = document.querySelector<HTMLDialogElement>('#about-dialog')!;
-for (const selector of ['#about-button', '#how-button']) document.querySelector(selector)!.addEventListener('click', () => dialog.showModal());
+let aboutPager: ScreenPager | undefined;
+for (const selector of ['#about-button', '#how-button']) document.querySelector(selector)!.addEventListener('click', () => {
+  dialog.showModal(); aboutPager?.dispose();
+  aboutPager = new ScreenPager(document.querySelector('#about-pages')!, document.querySelector('#about-navigation')!, { flatten: true });
+});
+document.querySelector('.wordmark')!.addEventListener('click', event => {
+  event.preventDefault();
+  document.querySelector<HTMLElement>('#issue')!.hidden = true;
+  document.querySelector<HTMLElement>('#cover')!.hidden = false;
+  document.querySelector<HTMLElement>('.cover-enter')!.focus({ preventScroll: true });
+});
 for (const selector of ['.close-dialog', '.close-dialog-button']) document.querySelector(selector)!.addEventListener('click', () => dialog.close());
 dialog.addEventListener('click', (event) => {
   if (event.target !== dialog) return;
@@ -275,6 +303,13 @@ dialog.addEventListener('click', (event) => {
   if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) dialog.close();
 });
 applyTheme();
+document.querySelector<HTMLElement>('.workspace')!.dataset.panel = 'preview';
+const stylist = document.querySelector<HTMLElement>('.stylist')!;
+const stylistBody = document.createElement('div'); stylistBody.id = 'stylist-pages';
+stylistBody.append(...stylist.childNodes);
+const stylistNavigation = document.createElement('nav'); stylistNavigation.id = 'stylist-navigation';
+stylistNavigation.className = 'screen-pager'; stylistNavigation.setAttribute('aria-label', 'Styling pages');
+stylist.append(stylistBody, stylistNavigation);
 renderOutfit();
 renderRecommendation();
 renderSaved();

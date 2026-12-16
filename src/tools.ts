@@ -2,6 +2,7 @@ import { getGarment, wardrobe, type Mood, type Outfit } from './wardrobe';
 import { addWear, assessPurchase, buildCapsule, dailyLooks, initialLife, matchInspiration, outfitKey, today, validDate, validateLife, type LifeState, type WearEntry } from './life';
 import { downloadJson, preparePhoto, readLife, verifyBackupPhotos, writeLife } from './private-store';
 import './tools.css';
+import { ScreenPager } from './screen-pager';
 
 const escape = (v: string): string => v.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
 const tabs = { board: 'Outfit board', diary: 'Wear diary', daily: 'Daily assistant', inspiration: 'Recreate a look', capsule: 'Travel capsule', purchase: 'Buy or skip?' };
@@ -38,24 +39,40 @@ export class WardrobeTools {
   private candidate = { category: 'top' as 'top' | 'bottom', color: '#eeeef0', model: 'long-sleeve' };
   private pointer?: { id: number; piece: number };
   private resetForms = new Set<string>();
+  private pager?: ScreenPager;
+  private screen = 0;
 
   constructor(private root: HTMLElement, private current: () => Outfit,
     private choose: (look: Outfit) => void, private changed: () => void) {
     root.addEventListener('click', event => {
       const target = (event.target as HTMLElement).closest<HTMLButtonElement>('button');
       if (!target || this.busy) return;
-      if (target.dataset.tool && target.dataset.tool in tabs) { this.tab = target.dataset.tool as Tab; this.render(); }
+      if (target.hasAttribute('data-open-backup')) {
+        const heading = this.root.querySelector<HTMLElement>('#backup-heading');
+        if (heading) this.pager?.reveal(heading);
+        return;
+      }
+      if (target.dataset.tool && target.dataset.tool in tabs) { this.tab = target.dataset.tool as Tab; this.screen = 0; this.render(); }
       if (target.dataset.action) void this.run(() => this.act(target.dataset.action!, target.dataset.id ?? ''));
     });
     root.addEventListener('submit', event => {
       const form = event.target as HTMLFormElement;
       if (!(form instanceof HTMLFormElement)) return;
       event.preventDefault();
+      const invalid = [...form.elements].find((element): element is HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement =>
+        (element instanceof HTMLInputElement || element instanceof HTMLSelectElement || element instanceof HTMLTextAreaElement)
+        && element.willValidate && !element.validity.valid);
+      if (invalid) {
+        this.pager?.reveal(invalid); invalid.focus({ preventScroll: true }); invalid.reportValidity(); return;
+      }
       const data = new FormData(form);
       void this.run(() => this.submit(form.id, data));
     });
     root.addEventListener('change', event => {
       const input = event.target as HTMLInputElement;
+      if (input.id === 'tool-picker' && input.value in tabs) {
+        this.tab = input.value as Tab; this.screen = 0; this.render(); return;
+      }
       if (input.dataset.laundry) void this.run(async () => {
         const next = structuredClone(this.state), id = input.dataset.laundry!;
         next.laundry = input.checked ? [...new Set([...next.laundry, id])] : next.laundry.filter(g => g !== id);
@@ -168,8 +185,11 @@ export class WardrobeTools {
     const photographed = this.state.diary.filter(e => e.photo);
     return `<p class="eyebrow">03 / YOUR ACTUAL-WEAR ARCHIVE</p><h3>The proof is personal.</h3><p>Log what you actually wore. Only your own supplied wearing photos appear here; generated models never stand in for you. Photos stay in this browser.</p><form id="diary-form" class="tool-form tool-fields"><label>Wear date<input name="date" type="date" required max="${today()}" value="${entry?.date ?? today()}"></label><label>Occasion<input name="occasion" maxlength="100" value="${escape(entry?.occasion ?? '')}" placeholder="A walk, work, dinner..."></label><label>Worn top${this.select('top', 'topId', look.topId)}</label><label>Worn trousers${this.select('bottom', 'bottomId', look.bottomId)}</label><label class="tool-wide">What worked / what to change<textarea name="note" maxlength="1200">${escape(entry?.note ?? '')}</textarea></label><label>Verdict<select name="verdict">${['again', 'adjust', 'avoid'].map(v => `<option ${v === entry?.verdict ? 'selected' : ''}>${v}</option>`).join('')}</select></label><label>Actual-wear photo (optional)<input name="photo" type="file" accept="image/jpeg,image/png,image/webp"></label><button class="primary-button">${entry ? 'Update wear entry' : 'Log this wear'}</button>${entry ? action('cancel-edit', 'Cancel editing') : ''}</form><label class="tool-check"><input id="diary-favorites" type="checkbox" ${this.favorites ? 'checked' : ''}> Favourites only</label><div class="tool-card-grid">${entries.map(e => `<article class="tool-card" data-entry="${e.id}">${e.photo ? `<img class="wear-photo" src="${this.state.photos[e.photo]}" alt="Your local wearing photograph for ${e.date}">` : '<div class="photo-empty">Logged wear. No actual-wear photo supplied.</div>'}<p class="eyebrow">${e.date} / ${escape(e.occasion || 'Unspecified occasion')}</p><h4>${getGarment(e.topId).name} + ${getGarment(e.bottomId).name}</h4><p class="user-note">${escape(e.note)}</p><p>Verdict: ${e.verdict}${e.favorite ? ' / Favourite' : ''}</p><div class="tool-actions">${action('favorite', e.favorite ? 'Unfavourite' : 'Favourite', e.id)}${action('edit-wear', 'Edit entry', e.id)}${action('avoid-wear', 'Avoid this pairing', e.id)}${action('delete-wear', 'Delete wear entry', e.id)}</div></article>`).join('') || '<p>No wear entries match. Nothing is invented to fill this diary.</p>'}</div><h4>Compare actual photographs</h4><div class="actual-comparison">${[0, 1].map(i => {
       const selected = photographed.find(e => e.id === this.compareEntries[i]);
-      return `<section><label>Comparison ${i + 1}<select id="compare-entry-${i}"><option value="">Choose a photographed entry</option>${photographed.map(e => `<option value="${e.id}" ${selected?.id === e.id ? 'selected' : ''}>${e.date} / ${escape(e.occasion || getGarment(e.topId).name)}</option>`).join('')}</select></label>${selected?.photo ? `<img class="wear-photo" src="${this.state.photos[selected.photo]}" alt="Selected actual-wear photo ${i + 1}"><p>${escape(selected.note)}</p>` : '<p>Choose an entry with a real photograph.</p>'}</section>`;
-    }).join('')}</div>`;
+      return `<section><label>Comparison ${i + 1}<select id="compare-entry-${i}"><option value="">Choose a photographed entry</option>${photographed.map(e => `<option value="${e.id}" ${selected?.id === e.id ? 'selected' : ''}>${e.date} / ${escape(e.occasion || getGarment(e.topId).name)}</option>`).join('')}</select></label>${selected?.photo ? `<img class="wear-photo" src="${this.state.photos[selected.photo]}" alt="Selected actual-wear photo ${i + 1}">` : '<p>Choose an entry with a real photograph.</p>'}</section>`;
+    }).join('')}</div>${this.compareEntries.map((id, i) => {
+      const selected = photographed.find(e => e.id === id);
+      return selected?.note ? `<h4>Comparison ${i + 1} notes</h4><p>${escape(selected.note)}</p>` : '';
+    }).join('')}`;
   }
   private dailyView(): string {
     const choices = dailyLooks(this.state, this.daily.date, this.daily.mood, this.daily.avoid);
@@ -187,6 +207,7 @@ export class WardrobeTools {
     return `<p class="eyebrow">07 / BUY LESS, CONSIDER MORE</p><h3>Does it earn its place?</h3><p>Compare a potential top or trousers before buying. This is a local colour/cut check, not an aesthetic score, shopping advert or financial recommendation. Candidates never enter the owned inventory.</p><form id="purchase-form" class="tool-form tool-fields"><label>Potential category<select name="category"><option value="top" ${this.candidate.category === 'top' ? 'selected' : ''}>Top (not owned)</option><option value="bottom" ${this.candidate.category === 'bottom' ? 'selected' : ''}>Trousers (not owned)</option></select></label><label>Candidate colour<input name="color" type="color" value="${this.candidate.color}"></label><label>Candidate cut<select name="model">${[['long-sleeve', 'Long-sleeve top'], ['jeans', 'Wide-leg denim'], ['cargo', 'Cargo trousers'], ['unknown', 'Other / unverified cut']].map(([v, label]) => `<option value="${v}" ${v === this.candidate.model ? 'selected' : ''}>${label}</option>`).join('')}</select></label><label>Candidate photo (optional, local only)<input name="photo" type="file" accept="image/jpeg,image/png,image/webp"></label><button class="primary-button">Compare before buying</button></form>${this.purchase ? `<div class="tool-callout"><strong>${this.purchase.verdict}</strong><p>${this.purchase.duplicates.length ? `Near-duplicates: ${this.purchase.duplicates.map(g => g.name).join(', ')}.` : 'No near-duplicate colour-and-cut match under this simple rule.'}</p><p>${this.purchase.partners.length} owned opposite-category pieces are possible pairing partners, not ${this.purchase.partners.length} proven new or flattering looks. A new SKU does not automatically create a new styling direction.</p></div>${this.state.photos.candidate ? `<figure class="candidate-photo"><img src="${this.state.photos.candidate}" alt="Your local potential-purchase photograph, not owned"><figcaption>Considered purchase only. Not owned.</figcaption>${action('remove-photo', 'Remove candidate photo', 'candidate')}</figure>` : ''}<h4>Already owned partners to compare</h4><div class="tool-card-grid">${this.purchase.partners.map(g => `<figure class="tool-card">${this.photo(g.id, g.name)}<figcaption>${g.name} / owned</figcaption><p>Check this pairing in person; comfort, construction and fabric are unknown.</p></figure>`).join('')}</div>` : ''}`;
   }
   private render(): void {
+    this.pager?.dispose();
     const active = document.activeElement instanceof HTMLElement && this.root.contains(document.activeElement) ? document.activeElement.id : '';
     const drafts = [...this.root.querySelectorAll<HTMLFormElement>('form')].filter(f => !this.resetForms.has(f.id)).map(form => ({
       id: form.id, fields: [...form.querySelectorAll<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>('[name]')].map(input => ({
@@ -211,7 +232,21 @@ export class WardrobeTools {
       }
     }
     this.resetForms.clear();
+    const toolbar = document.createElement('div'); toolbar.className = 'tool-picker';
+    toolbar.innerHTML = `<select id="tool-picker" aria-label="Wardrobe tool">${Object.entries(tabs).map(([id, label]) => `<option value="${id}" ${id === this.tab ? 'selected' : ''}>${label}</option>`).join('')}</select><button type="button" data-open-backup>Backup &amp; restore</button>`;
+    this.root.querySelector('.tool-tabs')!.after(toolbar);
+    const backupButton = document.createElement('button'); backupButton.type = 'button';
+    backupButton.textContent = 'Backup & restore'; backupButton.setAttribute('data-open-backup', '');
+    this.root.querySelector('.tool-tabs')!.append(backupButton);
+    const contentHost = this.root.querySelector<HTMLElement>('.tool-content')!;
+    const backup = this.root.querySelector<HTMLElement>(':scope > details')!;
+    backup.querySelector('summary')!.id = 'backup-heading';
+    contentHost.append(backup);
+    const navigation = document.createElement('nav'); navigation.className = 'screen-pager';
+    navigation.setAttribute('aria-label', 'Tool screens'); this.root.append(navigation);
+    this.root.querySelectorAll('form').forEach(form => { form.noValidate = true; });
     if (active) this.root.querySelector<HTMLElement>(`#${CSS.escape(active)}`)?.focus({ preventScroll: true });
+    this.pager = new ScreenPager(contentHost, navigation, { flatten: true, page: this.screen, changed: page => { this.screen = page; } });
   }
   private movePiece(piece: number): void {
     for (const axis of [0, 1]) this.positions[piece * 2 + axis] = Math.max(22, Math.min(78, this.positions[piece * 2 + axis]));
