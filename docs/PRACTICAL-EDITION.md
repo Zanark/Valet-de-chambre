@@ -104,5 +104,26 @@ of the reload assertion or the hosted gate.
 
 ## Publication boundary
 
-Pending exact-source Pages deployment and independent public qualification.
-The existing public magazine is not evidence that these newer tools deployed.
+Corrected source `fcf502c2ae9092eec6bde7c860e4ae6b002fa189` passed the
+complete hosted build, fourteen units and nineteen Chromium browser cases.
+Pages run [49813800717](https://github.com/Zanark/Valet-de-chambre/actions/runs/49813800717)
+deployed successfully at **2026-12-16T14:00:37Z**.
+
+All nineteen cases then passed independently in disposable Edge contexts
+against **https://zanark.github.io/Valet-de-chambre/**. Live HTML referenced
+the qualified CSS/JavaScript chunks. Nineteen exact response-byte comparisons
+matched both chunks, both self-hosted fonts and all fifteen editorial WebPs.
+Personal test data used disposable browser storage, never the owner's profile.
+
+The subsequent receipt/tracking commit does not change application assets.
+Its own workflow outcome is verified separately rather than represented by
+the earlier implementation run.
+
+## Documentation review explicitly deferred
+
+The owner subsequently requested documentation data now and document-page
+validation in future. The living seven-chapter engineering manuscript and
+ten-entry story manuscript are maintained; further document-page review stopped.
+New render candidates remain ignored/private with their actual partial/native
+review status. Previously reviewed public editions are preserved. No new fully
+reviewed book/diary, owner visual acceptance or personal try-on is claimed.

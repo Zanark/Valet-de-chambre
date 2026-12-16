@@ -9,6 +9,12 @@ Tasks:
 Acceptance criteria: Evidence and human approval stay separate.
 Completion evidence: This ledger is perpetual, excluded from feature issue sync.
 Completion log:
+- 2026-12-16, 19:33 IST: Corrected source fcf502c passed hosted build, fourteen
+  units and nineteen Chromium cases; Pages run 49813800717 deployed at
+  14:00:37 UTC. Nineteen disposable Edge cases then passed on public HTTPS.
+  Both chunks, both fonts and all fifteen WebPs matched exact qualified bytes.
+  Updated canonical book and ten-entry diary data; no further document-page
+  review or new reviewed-edition claim after the owner's explicit deferral.
 - 2026-12-16: First practical hosted run 49813278587 passed eighteen of
   nineteen Chromium cases. The diary test navigated away before its pending
   save completed. Await the specific committed-save message before reload;

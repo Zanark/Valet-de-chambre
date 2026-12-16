@@ -6,8 +6,8 @@
   "edition": "v4-practical-reviewed",
   "audience": "private-local",
   "displayOffset": "+05:30",
-  "cutoff": "2026-12-16T19:20:13+05:30",
-  "scopeNote": "This fourth diary preserves the first room and magazine story, adds the magazine's observed publication and the owner's explicit selection of proposals 2-7, and follows six private local tools through qualification on 16 December 2026. The practical tools are locally verified, not publicly qualified at this cutoff. Earlier editions remain intact. Private references, raw chats, personal photos, context and credentials are excluded. Photographic realism is not personal likeness, exact garment fidelity, fit prediction or owner acceptance.",
+  "cutoff": "2026-12-16T19:33:12+05:30",
+  "scopeNote": "This working fourth diary preserves the first room and magazine story, adds the explicit selection of proposals 2-7, and follows six private tools through local and independently observed public qualification on 16 December 2026. The owner deferred further document-page validation: this updated source is not a newly reviewed PDF edition. Earlier reviewed editions remain intact. Private references, raw chats, personal photos, context and credentials are excluded. Photographic realism is not personal likeness, exact garment fidelity, fit prediction or owner acceptance.",
   "sources": [
     {"id": "delivery", "path": "docs/DELIVERY.md", "description": "Reviewed first-party V1 evidence, actual correction and remaining limitations."},
     {"id": "product", "path": "docs/book/01-product/chapter.md", "description": "Public-safe interpretation of the supplied garment scope and static-site brief."},
@@ -22,9 +22,25 @@
     {"sourceId": "geometry", "locator": "Think in rings; coordinate placement; rendering only on changes", "entryIds": ["vdc-boundaries"], "note": "Explain the original design historically; the new supersession banner does not rewrite the earlier recorded capability."},
     {"sourceId": "magazine", "locator": "Scope; image boundary; local attempts; publication receipt", "entryIds": ["vdc-magazine-live", "vdc-art-direction", "vdc-magazine", "vdc-parked-3d"], "note": "Preserve contemporaneous open decisions, corrections, local qualification and the later independently observed magazine publication; do not relabel earlier uncertainty."},
     {"sourceId": "cover", "locator": "Complete reviewed screenshot", "entryIds": ["vdc-art-direction"], "note": "Show the actual art-directed local entrance after the Vogue refinement, not the earlier 18:13 draft, a historical V1 capture or an owner-approved result."},
-    {"sourceId": "practical", "locator": "Scope; six tools; zero-fee boundary; private recovery; actual attempts", "entryIds": ["vdc-six-tools"], "note": "Include explicit selection, no additional paid service, the limited inference-stack observation, actual photographs instead of invented wearing history, initialization/form/schema/threshold corrections and nineteen-browser local qualification. Later practical publication is outside this frozen cutoff."}
+    {"sourceId": "practical", "locator": "Scope; six tools; zero-fee boundary; private recovery; attempts; public release; review deferral", "entryIds": ["vdc-tools-live", "vdc-six-tools"], "note": "Include explicit selection, no additional paid service, limited inference-stack observation, real photographs rather than invented wears, actual corrections, hosted save-test race, independently qualified publication and explicit deferral of further document-page review. Current working source is not relabelled as a reviewed PDF."}
   ],
   "entries": [
+    {
+      "id": "vdc-tools-live",
+      "when": "2026-12-16T19:33+05:30",
+      "heading": "Keep the work, postpone the page proof",
+      "paragraphs": [
+        "The owner interrupted the documentation pass with a clear boundary: add documentation data now; validate the pages in the future. Further document-page review stopped. The new chapters and diary stayed current, but the newer render candidates stayed private with their actual review state. The earlier reviewed magazine editions were preserved rather than silently replaced.",
+        "The hosted browser then found a timing mistake the local run had missed. The diary test clicked Update and reloaded immediately, before the asynchronous database save was confirmed. Eighteen cases passed, but that reload did not see the updated note. The correction waited for the exact post-transaction success message and retained the reload assertion; it did not remove the persistence requirement.",
+        "Corrected source fcf502c passed its own complete hosted checks and reached Pages at 19:30:37 IST. Nineteen disposable Edge cases then exercised the actual public website, including the six tools, private-photo reloads and storage failures. Nineteen asset responses matched the qualified runtime chunks, fonts and editorial images. The test contexts were disposable, not the owner's browser.",
+        "The practical edition now lived beneath Your tools in the magazine. No additional paid service had been introduced, and no generated model was presented as an actual wearing photograph. What remained deferred was document-page validation and the owner's assessment, not whether the six browser workflows had reached the public address."
+      ],
+      "evidence": [{"sourceId": "practical", "locator": "Hosted test correction; publication boundary; documentation review explicitly deferred"}],
+      "capabilities": [
+        {"state": "verified", "text": "Six public browser-local tools, hosted checks, nineteen independent public Edge cases and exact runtime/asset observations."},
+        {"state": "planned", "text": "Further document-page validation is deferred at the owner's request; no new reviewed PDF or human acceptance is claimed."}
+      ]
+    },
     {
       "id": "vdc-six-tools",
       "when": "2026-12-16T19:14+05:30",

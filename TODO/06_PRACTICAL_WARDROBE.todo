@@ -1,6 +1,6 @@
 # Six private, zero-service-fee wardrobe tools
 
-Status: IN_PROGRESS
+Status: DONE
 Milestone: Practical wardrobe edition
 Dependencies: Completed magazine, owned inventory and static Pages foundation.
 Purpose: Implement the owner's selected proposals 2-7 without a paid API,
@@ -25,10 +25,16 @@ Acceptance criteria:
 - Infeasible constraints, corrupt/full storage and unsupported images are visible.
 - Required build/unit/browser gates and actual live qualification pass.
 Completion evidence: Build, fourteen unit cases and nineteen disposable local
-Edge cases passed at 19:14 IST. Canonical book chapters and nine-entry story
-manuscript are updated. Public deployment remains pending; no human acceptance
-or new fully reviewed document edition is claimed.
+Edge cases passed at 19:14 IST. Corrected source fcf502c passed all hosted
+gates and deployed in Pages run 49813800717 at 14:00:37 UTC. All nineteen
+public-HTTPS Edge cases passed; nineteen asset responses matched exact
+qualified bytes. Canonical seven-chapter book and ten-entry story sources
+are updated. Further document-page review is explicitly deferred by owner;
+no human acceptance or new fully reviewed document edition is claimed.
 Completion log:
+- 2026-12-16 - All six tools implemented and independently qualified at the
+  actual public address. Private photos remain browser-local; old inventory,
+  magazine, saves and themes are preserved. See docs/PRACTICAL-EDITION.md.
 - 2026-12-16 - Owner requested documentation data now and page validation in
   future. Stopped further document-page review; preserve existing reviewed
   editions and private new candidates without changing their review status.

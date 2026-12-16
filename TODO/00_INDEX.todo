@@ -1,6 +1,6 @@
 # Valet de chambre workstreams
 
-Status: IN_PROGRESS
+Status: DONE
 Milestone: Six practical private wardrobe tools after the published magazine
 Dependencies: None
 Purpose: Keep delivery, evidence and unfinished work visible.
@@ -16,6 +16,9 @@ Completion evidence: See individual workstreams; technical evidence is not human
 Completion log: 2026-12-15 - V1 implemented and publicly deployed; separate
 reviewed engineering book and launch journal produced. User aesthetic and
 physical-fit acceptance are not implied.
+- 2026-12-16 - Six practical wardrobe tools published and independently
+  qualified. Seven-chapter book and ten-entry diary sources updated;
+  document-page validation deferred explicitly by owner. Ledger stays active.
 - 2026-12-16 - Photographic magazine edition published and independently
   qualified on public HTTPS. All finite workstreams complete; the perpetual
   ledger remains active. Owner aesthetic acceptance remains separate.

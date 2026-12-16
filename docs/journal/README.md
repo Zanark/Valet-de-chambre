@@ -5,10 +5,11 @@ It preserves the actual brief, attempts, failures, decisions and limits as a
 readable project story for later video-script research.
 
 Canonical editable input: [manuscript.json](manuscript.json).
-The working manuscript now contains nine entries through the practical tools'
-local qualification, cutoff 2026-12-16T19:20:13+05:30. It includes the magazine
+The working manuscript now contains ten entries through the practical tools'
+public qualification, cutoff 2026-12-16T19:33:12+05:30. It includes the magazine
 publication, selected proposals 2-7, zero-fee/local-photo boundary and real
-implementation corrections. The owner subsequently deferred further
+implementation corrections, hosted save-test race and actual practical release.
+The owner deferred further
 document-page validation; new render candidates stay private and are not
 presented as reviewed deliverables.
 
