@@ -3,7 +3,7 @@
 
 **Question:** How do we know the visitor received the website we tested?
 
-This final chapter connects build output, hosting and evidence. You should be
+This release chapter connects build output, hosting and evidence. You should be
 able to release a small inventory change without publishing private references
 or mistaking a green local build for a public website.
 
@@ -98,6 +98,11 @@ workstream. Each has a repository issue and one Project item. Descriptions,
 backlinks and states must agree after a meaningful update. The index and
 perpetual development ledger are excluded from feature issues because their
 purpose is navigation and history, not a finite outcome.
+
+The subsequent practical edition is another finite workstream, number 06,
+mapped to issue 5. Its new local photo data stays in browser storage, never
+the Pages artifact. `docs/PRACTICAL-EDITION.md` carries its own exact release
+receipt; neither V1 nor magazine publication proves these newer tools shipped.
 
 Even when those workstreams are complete, human acceptance is still separate.
 The owner rejected V1's visual approach and requested the magazine direction.

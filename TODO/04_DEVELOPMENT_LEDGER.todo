@@ -9,6 +9,19 @@ Tasks:
 Acceptance criteria: Evidence and human approval stay separate.
 Completion evidence: This ledger is perpetual, excluded from feature issue sync.
 Completion log:
+- 2026-12-16: Owner explicitly deferred further documentation-page validation.
+  Keep updated seven-chapter book sources and nine-entry journal manuscript;
+  preserve previously reviewed public editions and private new candidates.
+  Rendering/native checks already performed do not imply complete new visual
+  qualification or human acceptance. No further page review is required now.
+- 2026-12-16, 19:14 IST: Six practical tools passed build, fourteen units and
+  nineteen disposable Edge cases. Actual defects included metadata narrowing,
+  an overbroad near-duplicate threshold, constructor placement leaving tools
+  empty, calendar date resets and partial packing snapshots losing their
+  original target. Corrected each without hiding errors or weakening checks.
+  New cases exercise stale-tab conflicts and unreadable-data preservation.
+  No new paid image generation, service account or inference download was used.
+  Local preview desktop/390px visual captures reviewed separately from tests.
 - 2026-12-16: Magazine source 475199c deployed through successful Pages run
   49804296267 at 13:11:02 UTC. Eight disposable Edge cases passed against
   public HTTPS; nineteen exact file comparisons covered both chunks, both

@@ -1,12 +1,16 @@
 import './style.css';
 import { wardrobe, getGarment, recommendations, describeOutfit, type Category, type Mood, type Outfit } from './wardrobe';
 import { initialPreferences, loadPreferences, savePreferences, type Preferences } from './storage';
+import { WardrobeTools } from './tools';
 
 const app = document.querySelector<HTMLDivElement>('#app')!;
+let tools: WardrobeTools | undefined;
 const asset = (name: string): string => `${import.meta.env.BASE_URL}editorial/${name}.webp`;
 const photograph = (name: string, alt: string, options = '', sources = ''): string =>
   `<span class="image-frame"><picture>${sources}<img src="${asset(name)}" alt="${alt}" decoding="async" ${options}></picture><span class="image-failure" hidden>Image unavailable. ${alt || 'The garment name and outfit controls remain available.'}</span></span>`;
-const garmentPhoto = (id: string): string => photograph(id, '', 'loading="lazy" width="341" height="512"');
+const garmentPhoto = (id: string): string => tools?.photoFor(id)
+  ? `<span class="image-frame"><img src="${tools.photoFor(id)}" alt="Your local garment photograph" loading="lazy"><span class="image-failure" hidden>Your local garment photo is unavailable.</span></span>`
+  : photograph(id, '', 'loading="lazy" width="341" height="512"');
 let preferences: Preferences;
 let storageNotice = '';
 try {
@@ -20,7 +24,7 @@ let category: 'all' | Category = 'all';
 let mood: Mood = 'all';
 let search = '';
 let locked: { category: Category; id: string } | undefined;
-let view: 'studio' | 'saved' = 'studio';
+let view: 'studio' | 'saved' | 'tools' = 'studio';
 let recommendationIndex = 0;
 let toastTimer: ReturnType<typeof setTimeout>;
 
@@ -41,6 +45,7 @@ app.innerHTML = `
       <nav class="tabs" aria-label="Main navigation">
         <button data-nav="studio" class="selected" aria-current="page">The wardrobe</button>
         <button data-nav="saved">Saved outfits <span id="saved-count">0</span></button>
+        <button data-nav="tools">Your tools</button>
       </nav>
       <div class="header-tools"><button id="about-button" class="text-button">Editor's note</button><button id="theme" class="theme-button" aria-label="Switch to dark theme"><span aria-hidden="true">&#9728;</span><span aria-hidden="true">&#9790;</span></button></div>
     </header>
@@ -63,7 +68,7 @@ app.innerHTML = `
             <div class="section-heading"><div><p class="eyebrow">THE SEVEN-PIECE COLLECTION</p><h2 id="wardrobe-title">Good things,<br><em>already yours.</em></h2></div><span class="section-number">07</span></div>
             <label class="search"><span aria-hidden="true">&rarr;</span><input id="search" type="search" placeholder="Find a piece..." aria-label="Search wardrobe"></label>
             <div class="filters" role="group" aria-label="Filter garments"><button data-category="all" aria-pressed="true">All pieces <span>7</span></button><button data-category="top" aria-pressed="false">Tops <span>5</span></button><button data-category="bottom" aria-pressed="false">Bottoms <span>2</span></button></div>
-            <p class="small-muted inventory-hint">Select a piece to build your pairing. Images are AI approximations.</p>
+            <p class="small-muted inventory-hint">Select a piece to build your pairing. Starter images are generated approximations; your added garment photographs stay local.</p>
             <div class="garment-grid" id="garments"></div>
             <p class="inventory-footer">ONLY WHAT YOU OWN. NO SHOPPING REQUIRED.</p>
           </section>
@@ -74,15 +79,25 @@ app.innerHTML = `
         </div>
       </div>
       <section id="saved-view" class="saved-view" hidden aria-labelledby="saved-title"><div class="section-heading"><div><p class="eyebrow">THE PERSONAL ARCHIVE</p><h2 id="saved-title">Good looks,<br><em>kept.</em></h2></div><button id="export-looks" class="secondary-button">Export outfits <span aria-hidden="true">&darr;</span></button></div><p class="small-muted">Saved on this browser only. Export a copy to keep a backup.</p><div id="saved-grid"></div></section>
+      <section id="tools-view" hidden aria-label="Private wardrobe tools"></section>
       <footer><a class="footer-wordmark" href="#cover">VALET <em>de chambre</em></a><p>A LITTLE PERSPECTIVE. NOTHING NEW TO BUY.</p><button class="text-button" id="how-button">About this edition <span aria-hidden="true">&nearr;</span></button></footer>
     </main>
   </div>
   <div class="toast" id="toast" role="status" hidden></div>
-  <dialog id="about-dialog" aria-labelledby="about-title"><button class="close-dialog" aria-label="Close information">&times;</button><p class="eyebrow">A NOTE FROM THE EDITOR</p><h2 id="about-title">Your wardrobe.<br><em>A new perspective.</em></h2><p>This edition starts with the seven pieces you supplied: five long-sleeve crew-neck tops (L), washed blue jeans and black cargo trousers. Other clothes, shoes and accessories visible in editorial photographs are not inventory.</p><p><strong>AI-generated editorial, not personal try-on.</strong> The realistic people are fictional models. Garment studies approximate the collection; fabric, colour, cut and proportions are not verified reproductions. The editorial images remain fixed when you select clothes. Your selected pairing is shown separately on the outfit desk.</p><p>The 3D clothing direction is parked. This edition does not claim a personal likeness, body scan, size recommendation or accurate fit prediction. Sizing remains deferred.</p><p>Pairings use an explainable colour-and-silhouette rule set. Everything runs in your browser: no account, analytics, photo uploads or runtime AI service. Saved outfits stay in this browser; clearing its data removes them. New garments are added through the reviewed site inventory.</p><p class="small-muted">Marketplace references remain private. Public images were generated specifically for this edition; they are not the supplied marketplace photographs.</p><button class="primary-button close-dialog-button">Back to the issue <span aria-hidden="true">&rarr;</span></button></dialog>`;
+  <dialog id="about-dialog" aria-labelledby="about-title"><button class="close-dialog" aria-label="Close information">&times;</button><p class="eyebrow">A NOTE FROM THE EDITOR</p><h2 id="about-title">Your wardrobe.<br><em>A new perspective.</em></h2><p>This edition starts with the seven pieces you supplied: five long-sleeve crew-neck tops (L), washed blue jeans and black cargo trousers. Other clothes, shoes and accessories visible in editorial photographs are not inventory.</p><p><strong>AI-generated editorial, not personal try-on.</strong> The realistic people are fictional models. Garment studies approximate the collection; fabric, colour, cut and proportions are not verified reproductions. The editorial images remain fixed when you select clothes. Your selected pairing is shown separately on the outfit desk.</p><p>The 3D clothing direction is parked. This edition does not claim a personal likeness, body scan, size recommendation or accurate fit prediction. Sizing remains deferred.</p><p>Six private tools add a garment-photo board, actual-wear diary, manual daily assistant and calendar, editable palette-and-cut inspiration matching, bounded packing plans and a buy-or-skip comparison. These are transparent local rules, not semantic image understanding, a weather forecast or generated personal try-on.</p><p>Everything runs in your browser: no account, analytics, remote photo uploads or runtime AI service. Your selected photographs are processed locally and kept in this browser's IndexedDB. They do not sync across devices; export the private tools backup and keep it safe. Existing Saved outfits retain their separate export. Clearing browser data can remove both. New owned garments still require a reviewed inventory change; considered purchases are never added automatically.</p><p class="small-muted">Marketplace references remain private. Public images were generated for the earlier magazine edition; no new paid image generation is used by these tools.</p><button class="primary-button close-dialog-button">Back to the issue <span aria-hidden="true">&rarr;</span></button></dialog>`;
 
 app.addEventListener('error', (event) => {
   if (!(event.target instanceof HTMLImageElement)) return;
   const frame = event.target.closest('.image-frame');
+  if (!frame) {
+    const message = document.createElement('p');
+    message.className = 'image-failure';
+    message.setAttribute('role', 'alert');
+    message.textContent = `Photo unavailable. ${event.target.alt}`;
+    event.target.style.display = 'none';
+    event.target.after(message);
+    return;
+  }
   frame?.classList.add('image-failed');
   const message = frame?.querySelector<HTMLElement>('.image-failure');
   if (message) message.hidden = false;
@@ -146,6 +161,7 @@ function wear(outfit: Outfit): void {
   renderOutfit();
   renderRecommendation();
   persist();
+  tools?.refresh();
 }
 
 function renderSaved(): void {
@@ -159,6 +175,7 @@ function navigate(next: typeof view): void {
   view = next;
   document.querySelector<HTMLElement>('#studio-view')!.hidden = view !== 'studio';
   document.querySelector<HTMLElement>('#saved-view')!.hidden = view !== 'saved';
+  document.querySelector<HTMLElement>('#tools-view')!.hidden = view !== 'tools';
   document.querySelectorAll<HTMLButtonElement>('[data-nav]').forEach((button) => {
     const active = button.dataset.nav === view;
     button.classList.toggle('selected', active);
@@ -166,6 +183,7 @@ function navigate(next: typeof view): void {
     else button.removeAttribute('aria-current');
   });
   if (view === 'saved') renderSaved();
+  if (view === 'tools') tools?.refresh();
 }
 
 app.addEventListener('click', (event) => {
@@ -260,6 +278,8 @@ applyTheme();
 renderOutfit();
 renderRecommendation();
 renderSaved();
+tools = new WardrobeTools(document.querySelector<HTMLElement>('#tools-view')!,
+  () => preferences.outfit, wear, () => { renderOutfit(); renderSaved(); });
 if (storageNotice) {
   const notice = document.querySelector<HTMLElement>('#storage-notice')!;
   notice.textContent = storageNotice;

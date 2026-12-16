@@ -1,0 +1,40 @@
+# Six private, zero-service-fee wardrobe tools
+
+Status: IN_PROGRESS
+Milestone: Practical wardrobe edition
+Dependencies: Completed magazine, owned inventory and static Pages foundation.
+Purpose: Implement the owner's selected proposals 2-7 without a paid API,
+new subscription, remote photo processing or fabricated personal appearance.
+Tasks:
+- Interactive garment-photo board, accessible repositioning, comparison and saves.
+- Actual-wear diary with optional local photos, feedback, favourites and comparison.
+- Daily assistant with manual context, calendar, laundry, history and exclusions.
+- Inspiration recreation with editable palette, cut and explicit missing items.
+- Exact small capsule packing under garment and wear budgets, with honest shortfalls.
+- Buy-or-skip colour/cut checks that never turn candidates into owned inventory.
+- Local image processing, private browser persistence, guarded backup and restore.
+- Cover domain logic, full browser flows, storage failures and narrow layouts.
+- Maintain the teaching book and separate story journal sources; further
+  document-page validation is deferred by the owner's subsequent instruction.
+- Publish and independently qualify the actual Pages result.
+Acceptance criteria:
+- All six workflows are operable without credentials or per-use service charges.
+- No invented actual-wear records or personal try-on claims fill missing photos.
+- Original inventory, saved outfits, theme and magazine controls remain usable.
+- User photos stay in browser storage and explicit local downloads, never Git.
+- Infeasible constraints, corrupt/full storage and unsupported images are visible.
+- Required build/unit/browser gates and actual live qualification pass.
+Completion evidence: Build, fourteen unit cases and nineteen disposable local
+Edge cases passed at 19:14 IST. Canonical book chapters and nine-entry story
+manuscript are updated. Public deployment remains pending; no human acceptance
+or new fully reviewed document edition is claimed.
+Completion log:
+- 2026-12-16 - Owner requested documentation data now and page validation in
+  future. Stopped further document-page review; preserve existing reviewed
+  editions and private new candidates without changing their review status.
+- 2026-12-16 - Owner explicitly selected proposals 2-7, prohibited additional
+  costs and requested autonomous execution without questions. Existing realistic
+  editorials are reused; actual garment/wearing photos provide the reliable
+  photographic path. No new credit-billed generation or model download authorized.
+
+GitHub issue: https://github.com/Zanark/Valet-de-chambre/issues/5

@@ -20,6 +20,11 @@ profile. A different browser, another device, cleared website data or private
 browsing may not share or retain it. There is no account or cross-device sync.
 Export creates a JSON download; V1 deliberately does not claim an import tool.
 
+This paragraph describes the preserved legacy preferences, not the later
+private tools. Chapter 6 adds a separate IndexedDB snapshot with photos,
+revision checks and deliberately confirmed private-backup replacement. Its
+restore does not import or replace these legacy Saved outfits.
+
 ### Worked example CH04-W01: save sand with cargos
 
 Start with the sand top and black cargos. Press Save. The code checks whether

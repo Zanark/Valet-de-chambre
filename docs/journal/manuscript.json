@@ -1,28 +1,60 @@
 {
   "schemaVersion": 1,
   "title": "A wardrobe, not a shopping list",
-  "subtitle": "From the first fitting room to a photographic magazine",
+  "subtitle": "From a fitting room to six private wardrobe tools",
   "author": "Valet de chambre development notebook",
-  "edition": "v3-magazine-reviewed",
+  "edition": "v4-practical-reviewed",
   "audience": "private-local",
   "displayOffset": "+05:30",
-  "cutoff": "2026-12-16T18:34:34+05:30",
-  "scopeNote": "This third diary preserves the V1 story and adds the owner's rejection of its visual direction, non-3D research and explicitly requested magazine redesign through the local qualification milestone on 16 December 2026. Earlier editions remain intact. The magazine is locally verified at this cutoff, not yet independently verified as published. Private references, raw chats, context and credentials are excluded. Realistic generated imagery is not a likeness, actual garment photograph, fit prediction or owner acceptance.",
+  "cutoff": "2026-12-16T19:20:13+05:30",
+  "scopeNote": "This fourth diary preserves the first room and magazine story, adds the magazine's observed publication and the owner's explicit selection of proposals 2-7, and follows six private local tools through qualification on 16 December 2026. The practical tools are locally verified, not publicly qualified at this cutoff. Earlier editions remain intact. Private references, raw chats, personal photos, context and credentials are excluded. Photographic realism is not personal likeness, exact garment fidelity, fit prediction or owner acceptance.",
   "sources": [
     {"id": "delivery", "path": "docs/DELIVERY.md", "description": "Reviewed first-party V1 evidence, actual correction and remaining limitations."},
     {"id": "product", "path": "docs/book/01-product/chapter.md", "description": "Public-safe interpretation of the supplied garment scope and static-site brief."},
     {"id": "geometry", "path": "docs/book/03-geometry/chapter.md", "description": "Authored explanation of the historical procedural garment design, now explicitly parked."},
     {"id": "magazine", "path": "docs/MAGAZINE-EDITION.md", "description": "Public-safe record of the explicit magazine request, generated image boundary, actual attempts and local qualification."},
-    {"id": "cover", "path": "docs/assets/magazine-cover.jpg", "description": "Actual disposable local Edge capture of Issue 02, 16 December 2026; generated adult editorial, not actual-wear photography."}
+    {"id": "cover", "path": "docs/assets/magazine-cover.jpg", "description": "Actual disposable local Edge capture of Issue 02, 16 December 2026; generated adult editorial, not actual-wear photography."},
+    {"id": "practical", "path": "docs/PRACTICAL-EDITION.md", "description": "Reviewed first-party scope, six-tool behavior, local storage boundaries, actual implementation corrections and local gates."}
   ],
   "coverage": [
     {"sourceId": "delivery", "locator": "Local implementation and Publication boundary", "entryIds": ["vdc-public-room", "vdc-first-working-room", "vdc-boundaries"], "note": "Include typecheck and runner failures, their corrections, actual local/public checks and the distinction between deployment and human acceptance. Later edits to the living receipt remain outside this frozen edition."},
     {"sourceId": "product", "locator": "Start with possession; product promise", "entryIds": ["vdc-brief"], "note": "Include the seven garment interpretation and deliberate exclusion of reference accessories. No private source images or raw messages."},
     {"sourceId": "geometry", "locator": "Think in rings; coordinate placement; rendering only on changes", "entryIds": ["vdc-boundaries"], "note": "Explain the original design historically; the new supersession banner does not rewrite the earlier recorded capability."},
-    {"sourceId": "magazine", "locator": "Scope; image boundary; local attempts; remaining limits", "entryIds": ["vdc-art-direction", "vdc-magazine", "vdc-parked-3d"], "note": "Include visual rejection, unselected alternatives, explicit image authorization, Vogue refinement, one-batch artistic poses, local font licensing, actual failures and final local qualification. Publication after this cutoff is intentionally omitted."},
-    {"sourceId": "cover", "locator": "Complete reviewed screenshot", "entryIds": ["vdc-art-direction"], "note": "Show the actual art-directed local entrance after the Vogue refinement, not the earlier 18:13 draft, a historical V1 capture or an owner-approved result."}
+    {"sourceId": "magazine", "locator": "Scope; image boundary; local attempts; publication receipt", "entryIds": ["vdc-magazine-live", "vdc-art-direction", "vdc-magazine", "vdc-parked-3d"], "note": "Preserve contemporaneous open decisions, corrections, local qualification and the later independently observed magazine publication; do not relabel earlier uncertainty."},
+    {"sourceId": "cover", "locator": "Complete reviewed screenshot", "entryIds": ["vdc-art-direction"], "note": "Show the actual art-directed local entrance after the Vogue refinement, not the earlier 18:13 draft, a historical V1 capture or an owner-approved result."},
+    {"sourceId": "practical", "locator": "Scope; six tools; zero-fee boundary; private recovery; actual attempts", "entryIds": ["vdc-six-tools"], "note": "Include explicit selection, no additional paid service, the limited inference-stack observation, actual photographs instead of invented wearing history, initialization/form/schema/threshold corrections and nineteen-browser local qualification. Later practical publication is outside this frozen cutoff."}
   ],
   "entries": [
+    {
+      "id": "vdc-six-tools",
+      "when": "2026-12-16T19:14+05:30",
+      "heading": "Six tools, not six bills",
+      "paragraphs": [
+        "Once the magazine had a public address, the owner selected proposals 2 through 7: implement all six, with no additional costs or questions while away. They asked whether realistic pictures could be made locally or through the current model. That called for checking the available path, not describing credit-billed image generation as free.",
+        "The probe found no ready nvidia-smi command, torch or diffusers package. It did not prove that no GPU existed or that local generation was impossible. This edition took a more reliable photographic route: the owner could add actual garment pictures and actual wearing photographs, processed inside the browser. The already generated magazine remained intact. An empty diary would stay empty until a real wear was recorded, rather than borrowing a fictional model to impersonate evidence.",
+        "The six ideas became connected workspaces. A board let two garments move and sit beside an alternative. The diary kept photos, notes and favourites. A daily edit respected laundry, skips and explicit dislikes, while its calendar distinguished plans from actual wears. Inspiration matching offered editable colours and named missing items instead of pretending to understand a whole image. Packing searched the seven pieces under wear budgets, and buy-or-skip compared a candidate without quietly adding it to the owned collection.",
+        "The private part needed more care than another Save button. One local database snapshot held notes and recompressed photographs together. A second tab with an older revision was stopped rather than allowed to overwrite newer records. A corrupt database was left untouched, a failed write was labelled unsaved, and an explicitly confirmed private backup provided a recovery route. None of that created cross-device sync or made clearing browser data safe.",
+        "The implementation made real mistakes on the way. TypeScript rejected a guard that narrowed away record metadata. A unit case found that a generous colour threshold called pale lilac a white near-duplicate. Then the first browser run found every new workspace empty: initialization had landed inside the saved-outfit removal branch instead of normal startup. After that correction, a calendar test exposed a form date resetting after a save. Another review found that reopening a three-of-four-day packing snapshot could rewrite its target to three; the original requested count now travels with the snapshot.",
+        "At the 19:14 milestone the build, fourteen units and nineteen disposable browser cases passed. Photo reloads, diary edits, calendar collisions, packing shortfalls, backup validation, rejected SVG, quota errors, stale tabs and unreadable data had been exercised; the eight magazine cases remained green. The tools worked locally, but had not yet been publicly qualified, turned into personal try-on or accepted by the owner."
+      ],
+      "evidence": [{"sourceId": "practical", "locator": "Six workflows; no new service fee; private storage; actual attempts and local qualification"}],
+      "capabilities": [
+        {"state": "verified", "text": "Six browser-local tools, guarded photo/metadata persistence and all nineteen local browser cases, alongside fourteen units."},
+        {"state": "planned", "text": "Practical-edition exact-source deployment and independent public qualification remain after the cutoff."}
+      ]
+    },
+    {
+      "id": "vdc-magazine-live",
+      "when": "2026-12-16T18:46:41+05:30",
+      "heading": "The cover reached its readers",
+      "paragraphs": [
+        "The photographic edition crossed the publication boundary after its local review. Its exact source run completed, eight disposable Edge cases exercised the public HTTPS address, and nineteen byte comparisons checked the two runtime chunks, two fonts and fifteen WebP derivatives. The later receipt-only head completed its own Pages run at 18:46:41 IST.",
+        "There was one less visible correction on the way: Git had treated a new generated PDF as text. Explicit binary attributes protected the reviewed document, and staged blob hashes were checked against the actual PDF before publication. A beautiful local book would have been poor evidence if transport changed its bytes.",
+        "The magazine now existed at its public address with the intended fonts and artistic poses. Its four finite workstreams had matching closed issues and Done Project fields. That completed the commissioned release, not the owner's aesthetic acceptance and not the larger research ideas that would be selected next."
+      ],
+      "evidence": [{"sourceId": "magazine", "locator": "Actual public publication; independent browser and byte qualification; final receipt-only run"}],
+      "capabilities": [{"state": "verified", "text": "Magazine public deployment, exact asset checks and independently read tracking completion."}]
+    },
     {
       "id": "vdc-art-direction",
       "when": "2026-12-16T18:31+05:30",

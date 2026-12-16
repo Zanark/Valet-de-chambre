@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="510" viewBox="0 0 640 510" role="img" aria-labelledby="title desc">
+  <title id="title">Local photographic wardrobe state</title>
+  <desc id="desc">An owner-selected raster photo is validated and re-encoded locally, then committed with metadata in a revision-checked IndexedDB transaction. A mismatch retains an unsaved draft. An explicit local backup is separate.</desc>
+  <rect width="640" height="510" fill="#fffef9"/>
+  <g fill="#edf1e8" stroke="#294f40" stroke-width="2">
+    <rect x="95" y="15" width="450" height="60" rx="8"/>
+    <rect x="95" y="115" width="450" height="75" rx="8"/>
+    <rect x="95" y="230" width="450" height="75" rx="8"/>
+    <rect x="25" y="355" width="275" height="90" rx="8"/>
+    <rect x="340" y="355" width="275" height="90" rx="8"/>
+  </g>
+  <g font-family="Georgia, serif" font-size="18" text-anchor="middle" fill="#293d34">
+    <text x="320" y="51">Owner-selected JPEG / PNG / WebP</text>
+    <text x="320" y="144">Validate, resize and re-encode locally</text>
+    <text x="320" y="172">No remote processing request</text>
+    <text x="320" y="260">Metadata + photo snapshot</text>
+    <text x="320" y="288">Compare stored revision in transaction</text>
+    <text x="162" y="389">Match: commit atomically</text>
+    <text x="162" y="418">Then report browser save</text>
+    <text x="477" y="389">Mismatch: abort write</text>
+    <text x="477" y="418">Keep explicit unsaved draft</text>
+    <text x="320" y="487">Explicit private backup download; no cross-device sync</text>
+  </g>
+  <g stroke="#294f40" stroke-width="2" fill="none">
+    <path d="M320 75v40m-6-9 6 9 6-9M320 190v40m-6-9 6 9 6-9M320 305v25H162v25m-6-9 6 9 6-9M320 330h157v25m-6-9 6 9 6-9"/>
+  </g>
+</svg>

@@ -1,0 +1,76 @@
+import { describe, expect, it } from 'vitest';
+import { addWear, assessPurchase, buildCapsule, dailyLooks, initialLife, matchInspiration, outfitKey, today, validateLife } from '../src/life';
+
+describe('private daily wardrobe rules', () => {
+  it('excludes laundry, blocked pairs, skipped ideas and the previous recorded top without inventing substitutes', () => {
+    const state = initialLife();
+    addWear(state, { id: 'wear-1', topId: 'white-tee', bottomId: 'blue-jeans', date: '2020-01-01', occasion: '', note: '', verdict: 'again', favorite: false });
+    state.laundry = ['black-cargos'];
+    state.blocked = ['sand-tee--blue-jeans'];
+    state.skipped = [{ date: '2020-01-02', key: 'lilac-tee--blue-jeans' }];
+    const looks = dailyLooks(state, '2020-01-02', 'all', true);
+    expect(looks.map(l => l.topId).sort()).toEqual(['charcoal-tee', 'red-tee']);
+    state.laundry.push('blue-jeans');
+    expect(dailyLooks(state, '2020-01-02', 'all', false)).toEqual([]);
+  });
+  it('keeps future calendar plans out of prior-top exclusion and refuses duplicate/future wear records', () => {
+    const state = initialLife();
+    state.plans = [{ date: '2030-01-01', topId: 'white-tee', bottomId: 'black-cargos', note: '' }];
+    expect(dailyLooks(state, '2020-01-02', 'all', true)[0].topId).toBe('white-tee');
+    const entry = { id: 'e', topId: 'white-tee', bottomId: 'blue-jeans', date: today(), occasion: '', note: '', verdict: 'again' as const, favorite: false };
+    addWear(state, entry);
+    expect(() => addWear(state, { ...entry, id: 'duplicate' })).toThrow('already logged');
+    expect(() => addWear(state, { ...entry, date: '9999-01-01' })).toThrow('earlier date');
+    expect(() => dailyLooks(state, '2026-02-31', 'all', true)).toThrow('valid date');
+  });
+});
+describe('small exact packing problem', () => {
+  it('reports an infeasible day target instead of violating wear or garment budgets', () => {
+    const result = buildCapsule(initialLife(), { days: 4, limit: 4, topWears: 1, bottomWears: 4, repeat: false, mood: 'all' });
+    expect(result.outfits).toHaveLength(3);
+    expect(result.garments).toHaveLength(4);
+    expect(new Set(result.outfits.map(l => l.topId)).size).toBe(3);
+    expect(new Set(result.outfits.map(outfitKey)).size).toBe(3);
+  });
+  it('reroutes an earlier pairing to satisfy both garment capacities under bans', () => {
+    const state = initialLife();
+    state.laundry = ['charcoal-tee', 'lilac-tee', 'red-tee'];
+    state.blocked = ['sand-tee--black-cargos'];
+    const result = buildCapsule(state, { days: 2, limit: 4, topWears: 1, bottomWears: 1, repeat: false, mood: 'all' });
+    expect(result.outfits.map(outfitKey).sort()).toEqual(['sand-tee--blue-jeans', 'white-tee--black-cargos']);
+  });
+  it('only repeats an identical outfit when explicitly allowed and handles no available outfit', () => {
+    const options = { days: 5, limit: 2, topWears: 5, bottomWears: 5, repeat: false, mood: 'all' as const };
+    expect(buildCapsule(initialLife(), options).outfits).toHaveLength(1);
+    expect(buildCapsule(initialLife(), { ...options, repeat: true }).outfits).toHaveLength(5);
+    const state = initialLife(); state.laundry = ['blue-jeans', 'black-cargos'];
+    expect(buildCapsule(state, options).outfits).toEqual([]);
+    expect(() => buildCapsule(state, { ...options, days: 100 })).toThrow('1-14');
+  });
+});
+describe('transparent inspiration and purchase checks', () => {
+  it('matches an editable palette with owned pieces, flags named missing items and respects availability', () => {
+    const state = initialLife();
+    const result = matchInspiration(state, '#d3bfdd', '#7890a8', 'relaxed', 'A blazer with boots');
+    expect(outfitKey(result.matches[0])).toBe('lilac-tee--blue-jeans');
+    expect(result.missing).toEqual(['blazer', 'boots']);
+    state.laundry = ['lilac-tee'];
+    expect(matchInspiration(state, '#d3bfdd', '#7890a8', 'utility', '').matches.every(l => l.topId !== 'lilac-tee')).toBe(true);
+  });
+  it('reports a near-duplicate rather than calling every proposed SKU a new outfit', () => {
+    const result = assessPurchase('top', '#eeeef0', 'long-sleeve');
+    expect(result.duplicates.map(g => g.id)).toEqual(['white-tee']);
+    expect(result.partners).toHaveLength(2);
+    expect(result.verdict).toContain('Probably skip');
+    expect(() => assessPurchase('top', 'url(bad)', 'long-sleeve')).toThrow('six-digit');
+  });
+});
+describe('private backup trust boundary', () => {
+  it('rejects invalid photo URLs, broken garment references and duplicated calendar identities', () => {
+    expect(validateLife(initialLife()).version).toBe(1);
+    expect(() => validateLife({ ...initialLife(), photos: { reference: 'https://remote.example/photo.png' } })).toThrow('invalid');
+    expect(() => validateLife({ ...initialLife(), laundry: ['unowned-coat'] })).toThrow('invalid');
+    expect(() => validateLife({ ...initialLife(), plans: [0, 1].map(() => ({ date: '2020-01-01', topId: 'white-tee', bottomId: 'blue-jeans', note: '' })) })).toThrow('duplicate dates');
+    expect(() => validateLife({ ...initialLife(), boards: [{ id: 'x', topId: 'white-tee', bottomId: 'blue-jeans', name: 'x', positions: [50, 25, Number.NaN, 75] }] })).toThrow('invalid');
+  });
+});

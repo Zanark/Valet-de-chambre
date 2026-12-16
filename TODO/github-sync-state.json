@@ -28,6 +28,13 @@
       "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhSDsj0",
       "bodyHash": "de3c2f466f74d86eb452b9dbf49186614f0445333dc5b231262fdfc5e7d4f549",
       "status": "Done"
+    },
+    "06_PRACTICAL_WARDROBE.todo": {
+      "issue": "https://github.com/Zanark/Valet-de-chambre/issues/5",
+      "number": 5,
+      "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhSEtq0",
+      "bodyHash": "31de4479bebf2997e17376864726e4e209dfe910ed1d503234d814cdd1332325",
+      "status": "In Progress"
     }
   },
   "project": {

@@ -5,6 +5,13 @@ It preserves the actual brief, attempts, failures, decisions and limits as a
 readable project story for later video-script research.
 
 Canonical editable input: [manuscript.json](manuscript.json).
+The working manuscript now contains nine entries through the practical tools'
+local qualification, cutoff 2026-12-16T19:20:13+05:30. It includes the magazine
+publication, selected proposals 2-7, zero-fee/local-photo boundary and real
+implementation corrections. The owner subsequently deferred further
+document-page validation; new render candidates stay private and are not
+presented as reviewed deliverables.
+
 Latest reviewed edition:
 [V3 magazine diary](editions/v3-magazine-reviewed/journal.pdf), cutoff
 2026-12-16T18:34:34+05:30. Seven entries across fourteen pages preserve the

@@ -1,6 +1,6 @@
 # Source and claim register
 
-Reviewed scope: first-party Issue 02, 2026-12-16, with explicitly historical V1
+Reviewed scope: first-party magazine and practical edition, 2026-12-16, with explicitly historical V1
 geometry in chapter 3. The edition manifest records exact
 source hashes; this register explains what those bytes support and do not support.
 
@@ -15,6 +15,10 @@ source hashes; this register explains what those bytes support and do not suppor
 | S07 | `.github/workflows/pages.yml`, `vite.config.ts` | Public base path, predeploy checks, dist-only publication | Actual run status must be read independently |
 | S08 | `TODO/01_WARDROBE_STUDIO.todo` through `03_DEPLOYMENT.todo`, `docs/DELIVERY.md` | Recorded milestone evidence and remaining limits | Human acceptance stays distinct |
 | S09 | `public/editorial/PROVENANCE.json`, `TODO/05_MAGAZINE_EDITION.todo`, `docs/MAGAZINE-EDITION.md` | Original image lineage, explicit theme pivot and bounded local/release evidence | Generated image identity does not prove exact garment fidelity or owner acceptance |
+| S10 | `src/life.ts`: validateLife, dailyLooks, matchInspiration, buildCapsule, assessPurchase | Bounded private schema, recorded-wear ordering, transparent heuristics and exact finite packing | Not semantic image understanding, thermal analysis, fit or a general-size optimizer |
+| S11 | `src/private-store.ts`: readLife, writeLife, preparePhoto, verifyBackupPhotos | Transaction completion, revision conflict rejection, local raster re-encoding and validated restore | Browser-local, not encrypted, synced or guaranteed against clearing |
+| S12 | `tests/life.test.ts` | Eight new domain cases, residual rerouting, budgets and schema failures | Finite fixtures, not proof of every possible input |
+| S13 | `src/tools.ts`: WardrobeTools; `tests/browser/tools.spec.ts`; `docs/PRACTICAL-EDITION.md` | Six integrated workflows, actual photo paths, save/reload, backup, conflict and corrupt-state checks | Disposable Edge locally, Chromium in CI; human visual acceptance not established |
 
 The initial garment scope comes from the owner's actual brief and seven supplied
 images. Reference image files and raw chat are deliberately omitted from the
@@ -38,3 +42,12 @@ No private cross-project architecture or social content is a source.
 **Fit simulation:** physical/body-aware prediction, not implemented here.
 
 **Static deployment:** serving built files without an application backend.
+
+**Residual capacity:** remaining capacity plus reverse edges that can undo an
+earlier flow decision.
+
+**Augmenting path:** a source-to-sink path whose positive residual capacities
+allow another feasible unit of flow.
+
+**Revision check:** comparing expected and stored snapshot versions within the
+same transaction before writing.

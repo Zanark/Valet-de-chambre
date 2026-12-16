@@ -2,13 +2,19 @@
 
 **A small engineering book about a photographic wardrobe on a static foundation.**
 
-Read [the current offline HTML edition](editions/v2-magazine/index.html) or the
+Read [the last reviewed offline HTML edition](editions/v2-magazine/index.html) or the
 [printable PDF](editions/v2-magazine/wardrobe-engineering.pdf). The
 [original V1 edition](editions/v1-reviewed/index.html) remains unchanged.
 
-For a first reading, follow chapters 1 through 5. For maintenance, start with the
+The living manuscript below now includes the six private tools and packing
+algorithm. On 16 December the owner requested documentation data now and
+document-page validation later. New render candidates remain private;
+these updated chapters are not claimed to be a newly reviewed PDF edition.
+
+For a first reading, follow chapters 1 through 7. For maintenance, start with the
 chapter matching the change: inventory and algorithms in 2, historical geometry in 3,
-state/failures in 4, or release operation in 5. Explained answers live after an
+legacy state/failures in 4, release operation in 5, private photo workflows in 6,
+or exact packing in 7. Explained answers live after an
 attempt boundary inside each chapter, with links back to their questions.
 
 1. [The wardrobe is the product](01-product/chapter.md)
@@ -16,6 +22,8 @@ attempt boundary inside each chapter, with links back to their questions.
 3. [Clothes that occupy space](03-geometry/chapter.md)
 4. [A browser that remembers honestly](04-state/chapter.md)
 5. [From a checkout to a public fitting room](05-delivery/chapter.md)
+6. [A photograph is evidence, not a promise](06-practical/chapter.md)
+7. [A small suitcase is a flow problem](07-packing/chapter.md)
 
 [Source and claim register](SOURCES.md) · [Production instructions](PRODUCTION.md)
 

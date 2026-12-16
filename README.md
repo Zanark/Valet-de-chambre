@@ -6,6 +6,10 @@ A personal wardrobe assistant built around the clothes you already own.
 Open a photographic fashion-magazine cover, explore seven pieces and discover
 ten explained pairings. The former 3D presentation is parked.
 
+**Your tools** adds six browser-local workspaces: a garment-photo board,
+actual-wear diary, daily assistant/calendar, inspiration matcher, travel capsule
+and buy-or-skip comparison. No additional paid service or remote AI is used.
+
 **[Open the wardrobe](https://zanark.github.io/Valet-de-chambre/)** ·
 [Engineering book](docs/book/README.md) · [Development diary](docs/journal/README.md) ·
 [Magazine edition evidence](docs/MAGAZINE-EDITION.md)
@@ -34,7 +38,9 @@ a separately composed mobile cover, establish the magazine's style.
 They stay fixed when selections change: this is not yet a
 generated outfit lookbook or personal try-on. Product images approximate colors
 and silhouettes, not exact garment details or fit. Recommendations use authored
-rules. No account, analytics, photo upload, remote fonts or runtime AI/backend.
+rules. No account, analytics, remote photo upload, remote fonts or runtime AI/backend.
+Your optional actual photographs are processed and stored locally, not turned
+into fabricated personal try-on pictures. See [the practical edition guide](docs/PRACTICAL-EDITION.md).
 
 ![The lilac-and-denim editorial beside the magazine's wardrobe philosophy](docs/assets/magazine-editorial.jpg)
 
@@ -75,9 +81,11 @@ references to the development partner; the static page cannot update its own
 repository. Marketplace references remain private. Generated image provenance
 is recorded in [the asset manifest](public/editorial/PROVENANCE.json).
 
-Saved state is browser/profile-local and not synchronized across devices or
-tabs. Clearing website data removes it; export before clearing. V1 exports
-backups but does not yet import them.
+Saved state is browser/profile-local, not synchronized across devices.
+Legacy Saved outfits export separately. The six new tools have a photo-inclusive
+private backup and explicitly confirmed restore, with stale-tab overwrite
+protection. Clearing website data can remove both stores; keep private backups
+outside the repository before clearing.
 
 See [contributor rules](AGENTS.md), [tracking adoption](docs/TRACKING.md) and
 the numbered [workstream index](TODO/00_INDEX.todo).
