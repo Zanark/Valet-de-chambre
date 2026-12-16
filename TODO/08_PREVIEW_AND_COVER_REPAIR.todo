@@ -1,6 +1,6 @@
 # Repair the rejected previews and rebuild the wardrobe composition
 
-Status: DONE
+Status: IN_PROGRESS
 Milestone: Source-aligned garment masks and portrait butler-cover edition
 Dependencies: Historical single-view release 07; existing six private tools.
 Purpose: Correct the owner's explicitly rejected colour boundaries and cramped
@@ -12,6 +12,8 @@ Tasks:
 - Replace three cramped columns with preview plus Collection/Styling workspace.
 - Make the entrance a centered vertical magazine cover with an original
   full-body stylist-butler, matching blurred backdrop and subtle raster grain.
+- Remove the inherited wide-desktop container cap; check both sides of the
+  1600px breakpoint plus 2560px and 3440px viewports.
 - Preserve keyboard use, themes, six tools, private data and visible failures.
 - Maintain book/journal sources only; document-page review remains deferred.
 - Qualify, publish and independently check the actual public edition.
@@ -22,13 +24,20 @@ Acceptance criteria:
 - Cover is portrait and centered on desktop; full-body artwork is not cropped.
 - No document or panel scrolling at desktop, phone and landscape sizes.
 - Required build, units and browser checks pass; exact public assets verified.
-Completion evidence: Final local build, fourteen units and twenty-four Edge
+Completion evidence: Original repair: final local build, fourteen units and twenty-four Edge
 cases pass. Native marked boundaries, all ten palettes and responsive standing
 cover inspected; final masks have zero enclosed holes. Source 21100a8 passed hosted run 49857118867;
 all twenty-four independent public Edge cases and thirty-eight exact public
 resource comparisons pass. Human acceptance is not claimed;
 release 07 was explicitly rejected. See docs/PREVIEW-AND-COVER-REPAIR.md.
+Wide-desktop follow-up: reproduced a 1560px container at a 1600px viewport.
+Explicit max-width reset passes build, fifteen units and twenty-seven local
+Edge cases. Exact-source deployment and independent public follow-up pending.
 Completion log:
+- 2026-12-17, 00:31 IST - Reopened for the owner's wide-desktop screenshot.
+  The old min-width:1600px rule still capped the fixed cover at 1560px;
+  centering within that box was not viewport centering. The new regression
+  fails before the override and passes afterward without altering artwork.
 - 2026-12-16 - Owner rejected visible colour-mask defects and overall layout.
   Their marked review identifies face contamination and a missing sleeve wedge.
   Initial segmentation iterations exposed disconnected sleeve removal, dark-fold

@@ -157,6 +157,27 @@ test('magazine entrance opens a centered photographic outfit with matching title
   expect(errors).toEqual([]); await bounds(page);
 });
 
+test('cover fills the viewport and stays centered across wide desktop breakpoints', async ({ page }) => {
+  await page.goto('./');
+  for (const viewport of [
+    { width: 1599, height: 900 },
+    { width: 1600, height: 900 },
+    { width: 2560, height: 1350 },
+    { width: 3440, height: 1440 },
+  ]) {
+    await page.setViewportSize(viewport);
+    const cover = await page.locator('.cover').boundingBox();
+    const magazine = await page.locator('.cover-issue').boundingBox();
+    expect(cover!.x).toBe(0);
+    expect(cover!.width).toBe(viewport.width);
+    expect(cover!.height).toBe(viewport.height);
+    expect(magazine!.x + magazine!.width / 2).toBeCloseTo(viewport.width / 2, 0);
+    expect(magazine!.y + magazine!.height / 2).toBeCloseTo(viewport.height / 2, 0);
+    expect(magazine!.width / magazine!.height).toBeCloseTo(2 / 3, 2);
+    await bounds(page);
+  }
+});
+
 test('cover foreground retains the face without hiding the surrounding masthead', async ({ page }) => {
   await page.goto('./');
   const opacity = await page.locator('.cover-foreground').evaluate(async (node: HTMLImageElement) => {

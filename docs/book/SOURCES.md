@@ -51,6 +51,15 @@ twenty-six independent public Edge cases and sixty-nine exact public resources
 against the qualified CI artifact. Windows/CI text differences are recorded,
 not silently normalized away. No human acceptance or PDF review follows.
 
+S19 - Wide-desktop cover correction, 17 December 2026, local cutoff 00:31 IST:
+`src/style.css`'s legacy 1600px media rule, `src/viewport.css`'s explicit
+maximum-width reset, the new desktop geometry case in
+`tests/browser/studio.spec.ts` and the repair receipt explain why grid centering
+inside a 1560px container was not viewport centering. The regression fails
+before the fix and passes across the named breakpoint/wide-screen cases.
+Local build, fifteen units and twenty-seven browser cases pass; public
+qualification is separate. This does not claim aesthetic acceptance.
+
 ## Glossary
 
 **Mesh:** vertices and triangles forming a surface.

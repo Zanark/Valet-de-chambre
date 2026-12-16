@@ -105,3 +105,24 @@ was stopped. No owner browser/profile or personal photographs were used.
 The later receipt-only commit changes documentation/tracking, not those
 qualified application, test or asset bytes; its exact hosted run is checked
 separately. This publication does not claim owner aesthetic acceptance.
+
+## Wide-desktop follow-up, 17 December 2026
+
+The owner's next screenshot exposed a missed media-query boundary. The original
+stylesheet still applies `.cover{max-width:1560px}` at widths of at least 1600px.
+The later fixed-position viewport rule reset height and margins but not that
+maximum width. Its grid therefore centered the portrait inside a left-anchored
+1560px box, leaving the rest of a wide window blank. The earlier 1440px test
+never activated the inherited cap.
+
+The viewport layer now explicitly sets `max-width:none`. Its existing `inset:0`
+then spans the whole window, including the blurred background and grain, while
+the inner magazine keeps its 2:3 aspect ratio, fitted height and centered grid
+placement. No artwork, pose, typography, inventory or private-data behavior
+changes.
+
+The new geometry regression first failed at 1600px: the cover was only 1560px
+wide. After the fix it passes at 1599x900, 1600x900, 2560x1350 and 3440x1440,
+checking viewport coverage, both center coordinates, aspect ratio and no
+scrolling. Build, fifteen units and all twenty-seven local Edge cases pass.
+Exact-source public qualification is pending at this local cutoff.

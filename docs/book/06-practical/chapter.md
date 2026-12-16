@@ -80,6 +80,22 @@ surrounding lettering areas. The new cover used image-generation calls;
 that does not change the tools' no-runtime-inference boundary or imply free
 generation.
 
+### Centered in which box?
+
+The later wide-desktop screenshot exposed a different spatial invariant:
+the portrait's center must equal the viewport's center, not just its parent's.
+At 2560px wide, a left-anchored 1560px parent centers its child at 780px instead
+of 1280px. Grid centering can be working correctly while the result is 500px
+left of the intended position.
+
+The fixed cover's `inset:0` did not cancel an older media query's `max-width`.
+Explicitly resetting that maximum lets the background fill the viewport while
+the inner portrait retains its own aspect ratio. Changed-condition retry:
+the original 1440px case passes even with the defect; cross the 1600px media
+boundary and test 1599px/1600px as well as 2560px/3440px. Assert parent coverage
+and child center separately, rather than treating a no-overflow check as proof
+of correct composition. See S19 for the actual failing-then-passing case.
+
 ### A new pose is a new mask, not a new tint
 
 The later layered collection deliberately uses new sources. Six textured
