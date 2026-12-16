@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 REPO = "Zanark/Valet-de-chambre"
 TITLE = "Valet de chambre"
 STATE = ROOT / "TODO" / "github-sync-state.json"
-FILES = ["01_WARDROBE_STUDIO.todo", "02_DOCUMENTATION.todo", "03_DEPLOYMENT.todo", "05_MAGAZINE_EDITION.todo", "06_PRACTICAL_WARDROBE.todo", "07_SINGLE_VIEW.todo"]
+FILES = ["01_WARDROBE_STUDIO.todo", "02_DOCUMENTATION.todo", "03_DEPLOYMENT.todo", "05_MAGAZINE_EDITION.todo", "06_PRACTICAL_WARDROBE.todo", "07_SINGLE_VIEW.todo", "08_PREVIEW_AND_COVER_REPAIR.todo"]
 
 
 def gh(*arguments):

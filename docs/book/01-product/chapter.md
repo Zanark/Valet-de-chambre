@@ -50,6 +50,26 @@ retaining the source pose, fabric construction and lighting. That makes them
 palette illustrations, not evidence that these exact clothes fit the owner.
 See S14-S15 and the [single-view receipt](../../SINGLE-VIEW-EDITION.md).
 
+That release was subsequently rejected for visible mask errors and a cramped
+composition. The repair keeps a larger stage beside Collection **or** Styling
+on desktop; compact screens switch the three panels. A centered portrait
+stylist-butler replaces the entrance, surrounded by its blurred photograph and
+static grain. The owner rejected a seated enlargement and preferred the original
+standing proportions: the final edit tightens the full-figure framing and adds a
+modest forward inclination rather than separately scaling the head.
+
+![FIG-04: Standing valet magazine entrance](../../assets/butler-cover.jpg)
+
+*FIG-04. Actual local Edge capture, 16 December 2026. Equal-size cover words,
+a source-aligned foreground head and an explicitly spaced service headline
+implement the owner's correction. A generated photograph is not a personal
+likeness, proof of anatomical accuracy or a human-approved final design.*
+
+The cover's image-generation calls are separate from the tools' zero-per-use
+AI-service design. Do not extend the earlier no-new-generation claim to this
+later artwork. The ten outfit studies still use local raster processing.
+See S16 and the [repair receipt](../../PREVIEW-AND-COVER-REPAIR.md).
+
 The first release used procedural 3D, but the owner rejected the fabric
 appearance and parked that approach. Issue 02 instead makes the first screen a
 fashion-magazine cover. The distinction matters: passing graphics tests did not

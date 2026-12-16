@@ -9,6 +9,12 @@ export async function enter(page: Page): Promise<void> {
 
 export async function screen(page: Page, locator: Locator): Promise<Locator> {
   await locator.waitFor({ state: 'attached' });
+  const panel = await locator.evaluate(element =>
+    element.closest('.wardrobe') ? 'wardrobe' : element.closest('.stylist') ? 'stylist'
+      : element.closest('.outfit-desk') ? 'preview' : undefined);
+  if (panel && !await locator.evaluate(element => element.closest('section,aside')?.checkVisibility())) {
+    await page.locator(`button[data-panel="${panel}"]`).click();
+  }
   const place = await locator.evaluate(element => {
     const unit = element.closest<HTMLElement>('[data-screen]');
     const host = unit?.closest('#garments,#saved-grid,#stylist-pages,#about-pages,.tool-content');

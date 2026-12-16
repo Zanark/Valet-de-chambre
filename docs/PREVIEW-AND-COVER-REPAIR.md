@@ -1,0 +1,92 @@
+# Repairing the preview and the cover
+
+## What superseded the previous receipt
+
+On 16 December 2026 the owner explicitly rejected the deployed single-view
+edition's colour boundaries and overall layout. The earlier passing browser
+suite and exact-resource checks remain historical facts, not evidence that the
+segmentation was correct or the owner accepted its appearance.
+
+The annotated review marked two real defects: colour on a model's face and
+an unpainted wedge of bent sleeve. The owner requested continued visual
+iteration, not removal of the human previews. 3D remains parked.
+
+## Actual corrections and failed candidates
+
+`scripts/render-look-previews.py` now makes two source-coordinate masks through
+seeded GrabCut, retaining disconnected visible sleeves rather than only the
+torso-connected component. Authored source-aligned constraints include the
+bent-sleeve wedge and exclude the cargo model's face and neck. Enclosed-hole
+filling runs after those constraints. Linear-light, median-normalized shading
+with a soft highlight shoulder avoids flattening white fabric.
+
+The failed candidates matter: the first lost a separate sleeve and left dark
+fold holes; later colour-only skin rules removed dark red cloth while allowing
+face/neck contamination. Native coordinate tracing corrected the wedge and
+neckline. Moving hole filling to the end removed the last seven isolated cargo
+mask pixels. The binary source masks are public regression inputs, not claims
+of universal human segmentation.
+
+A final enlarged collar crop still revealed a thin original-red strip beside
+the neck. Source RGB/HSV samples separated it from adjacent skin; tracing that
+boundary more closely recovered the collar without colouring those protected
+skin pixels. Four positive collar and four adjacent negative skin samples
+were added before the final complete local run.
+
+The desktop now pairs a larger outfit stage with a shared Collection/Styling
+workspace rather than three competing columns. Phones retain three explicit
+panel tabs. The six local tools, saves, photo backups, keyboard behavior and
+visible failure handling remain. Negative backdrop insets initially introduced
+cover overflow; using the actual viewport bounds fixed it. Button-only panel
+selectors avoid confusing the workspace's data attribute with a navigation button.
+
+## The standing valet, not a larger head
+
+The owner requested a centered vertical magazine cover, the same photograph
+blurred behind it, subtle grain, and an elegant full-body stylist-butler.
+They then requested a foreground face, equal VALET/CHAMBRE type sizes and a
+closer-camera pose without losing wardrobe details.
+
+An intermediate seated portrait enlarged the face but changed the desired
+full-body proportions. The owner explicitly rejected it and identified the
+original standing crossed-ankle pose as the reference to preserve. The current
+edit returns to that standing source, uses tighter full-figure framing and a
+modest forward inclination, and retains both shoes, gloves, tailoring, rail
+and presented garment. It is not a stretched or independently enlarged head.
+
+`scripts/render-cover-assets.py` records the local derivative process. A
+rectangle-only first foreground mask retained background and hid too much
+lettering during actual cover inspection; source-aligned head constraints
+corrected it. The transparent head layer sits above the masthead while the two
+cover words use the same font size. An explicit text space replaces the
+hidden-break defect that made "At your service." read as "At yourservice."
+
+The cover involved three actual image-generation calls: original standing
+portrait, rejected seated edit and final standing edit. This was not local
+inference; zero credit consumption is unverified. No runtime generation,
+subscription, download of model weights or new paid backend was introduced.
+Supplied Vogue photographs were not uploaded or republished.
+
+## Qualification and boundaries
+
+The final standing candidate passed `npm run build`, fourteen unit tests and
+all twenty-four disposable local Edge cases. New checks inspect actual
+garment-mask pixels, the entire protected cargo-face rectangle, head-layer
+opacity, equal cover type sizes, foreground stacking and explicit headline
+spacing. Existing no-scroll cases cover 1440-by-900, 390-by-844, 320-by-640 and
+844-by-390 alongside the private workflows.
+
+Visual iteration included all ten colour variants and native collar, cuff,
+hand, sleeve and hem crops. Final desktop/phone/landscape captures inspect the
+standing cover and enlarged wardrobe. These are bounded agent observations,
+not mathematical pixel perfection, exact garment fidelity, correct sizing,
+a personal likeness or owner acceptance. Artwork is fixed; a new source pose
+requires new masks. Image decoding alone cannot establish boundary quality.
+
+Publication and independent public qualification are recorded separately below.
+Book and journal sources are maintained; further document rendering and page
+validation remain explicitly deferred by the owner.
+
+## Publication
+
+Pending exact-source deployment and independent public checks.

@@ -8,17 +8,18 @@ ten explained pairings in one non-scrolling viewport. The former 3D presentation
 
 **Your tools** adds six browser-local workspaces: a garment-photo board,
 actual-wear diary, daily assistant/calendar, inspiration matcher, travel capsule
-and buy-or-skip comparison. No additional paid service or remote AI is used.
+and buy-or-skip comparison. These tools have no per-use AI service.
 
 **[Open the wardrobe](https://zanark.github.io/Valet-de-chambre/)** ·
 [Engineering book](docs/book/README.md) · [Development diary](docs/journal/README.md) ·
 [Magazine edition evidence](docs/MAGAZINE-EDITION.md)
 
-![The photographic magazine cover with the VALET masthead and an original generated adult model](docs/assets/magazine-cover.jpg)
+![A standing stylist-butler in front of the VALET masthead, with equally sized CHAMBRE typography](docs/assets/butler-cover.jpg)
 
-*Issue 02, captured in disposable local Edge on 16 December 2026. A literal
-magazine-cover entrance leads into the collection. The model and clothing are
-AI-generated illustrations, not photographs of the owner or actual garments.*
+*Issue 03, captured in disposable local Edge on 16 December 2026. The full-body
+standing valet sits within a centered portrait cover over its blurred backdrop.
+His face overlaps the masthead; the two cover words share a type size.
+The fictional adult and clothes are generated, not the owner or actual garments.*
 
 ## A small collection, thoughtfully paired
 
@@ -32,18 +33,28 @@ sizes are unknown. Sizing and fit prediction are deliberately deferred.
 - Save favorite outfits in this browser and export a JSON backup.
 - Use responsive light/dark editorial layouts, keyboard navigation and reduced
   motion; visible image errors never disable outfit selection.
-- Switch panels on smaller screens and use Previous/Next or the Screen picker
+- Keep the large preview beside Collection or Styling on desktop; switch all
+  three panels on smaller screens. Use Previous/Next or the Screen picker
   for longer collections and forms. There are no nested scrolling panels.
 
-**Realistic imagery, honest limits.** Three art-directed human stories, including
-a separately composed mobile cover, establish the magazine's style.
+**Realistic imagery, honest limits.** An original full-body stylist-butler
+introduces the wardrobe. Two earlier editorials supply the outfit previews.
 The cover stays fixed; ten locally recoloured derivatives change the central
 preview to the selected palette. These are fictional editorials, not exact
 garment reconstruction or personal try-on. Product images approximate colors
 and silhouettes, not exact garment details or fit. Recommendations use authored
 rules. No account, analytics, remote photo upload, remote fonts or runtime AI/backend.
 Your optional actual photographs are processed and stored locally, not turned
-into fabricated personal try-on pictures. See [the practical edition guide](docs/PRACTICAL-EDITION.md).
+into fabricated personal try-on pictures. The portrait cover and its pose edits
+used an image-generation tool, not local inference; zero generation credits
+are not claimed. See [the practical edition guide](docs/PRACTICAL-EDITION.md).
+
+![A larger outfit preview beside the switchable collection workspace](docs/assets/wardrobe-repair.jpg)
+
+*Actual local desktop view after the rejected three-column composition was
+replaced. Source-aligned masks protect the models' faces and hands while covering
+the reported sleeve wedge. This is a palette study, not an exact garment try-on.
+See [the repair receipt](docs/PREVIEW-AND-COVER-REPAIR.md).*
 
 ![The lilac-and-denim editorial beside the magazine's wardrobe philosophy](docs/assets/magazine-editorial.jpg)
 

@@ -39,12 +39,16 @@ let stylistPage = 0;
 app.innerHTML = `
   <a class="skip-link" href="#wardrobe">Skip to wardrobe</a>
   <section class="cover" id="cover" aria-labelledby="cover-title">
-    <div class="cover-photo">${photograph('cover-wide-1536', 'AI-generated editorial: an adult model in an ivory long sleeve and black cargos, posed sculpturally on a stone plinth.', 'srcset="' + asset('cover-wide-768') + ' 768w, ' + asset('cover-wide-1536') + ' 1536w" sizes="100vw" width="1536" height="1024" fetchpriority="high"', '<source media="(max-width: 700px)" srcset="' + asset('cover-mobile-640') + ' 640w, ' + asset('cover-mobile-960') + ' 960w" sizes="100vw" width="960" height="1440">')}</div>
+    <div class="cover-issue">
+    <div class="cover-photo">${photograph('butler-cover-1024', 'Original AI-generated editorial: a fictional full-body fashion stylist-butler in black tailoring and ivory gloves, presenting a garment in a sage dressing room.', 'srcset="' + asset('butler-cover-640') + ' 640w, ' + asset('butler-cover-1024') + ' 1024w" sizes="(max-aspect-ratio: 2/3) 94vw, 63vh" width="1024" height="1536" fetchpriority="high"')}</div>
+    <img class="cover-foreground" src="${import.meta.env.BASE_URL}editorial/butler-foreground.png" alt="" aria-hidden="true" width="1024" height="1536">
     <div class="cover-shade"></div>
-    <div class="cover-topline"><span>THE PERSONAL WARDROBE JOURNAL</span><span>ISSUE 02 &nbsp; / &nbsp; DECEMBER 2026</span></div>
-    <h1 id="cover-title">VALET<span>de chambre</span></h1>
-    <div class="cover-lines"><p class="eyebrow">THE EVERYDAY ISSUE</p><h2>The art of<br><em>getting<br>dressed.</em></h2><p class="cover-deck">Not more clothes.<br>More imagination.</p><div class="cover-count"><strong>07</strong><span>PIECES.<br>A DIFFERENT POINT OF VIEW.</span></div><a class="cover-enter" href="#issue">OPEN THE ISSUE <span aria-hidden="true">&rarr;</span></a></div>
-    <div class="cover-bottom"><span>A NEW POINT OF VIEW ON WHAT YOU OWN.</span><span>AI-GENERATED EDITORIAL &middot; NOT A PERSONAL TRY-ON</span></div>
+    <div class="cover-topline"><span>THE PERSONAL STYLE ISSUE</span><span>NO. 03 / DECEMBER 2026</span></div>
+    <h1 id="cover-title"><span class="masthead-word">VALET</span> <small>de</small> <span class="masthead-word">CHAMBRE</span></h1>
+    <div class="cover-side"><span>THE GOOD<br>WARDROBE</span><p>Seven pieces.<br>Ten possibilities.<br>Entirely yours.</p></div>
+    <div class="cover-lines"><p class="eyebrow">MEET YOUR PERSONAL STYLIST</p><h2>At your <em>service.</em></h2><p class="cover-deck">The art of getting dressed.<br>Nothing new to buy.</p><a class="cover-enter" href="#issue">OPEN THE ISSUE <span aria-hidden="true">&rarr;</span></a></div>
+    <div class="cover-bottom"><span>STYLE BEGINS WITH WHAT YOU OWN.</span><span>FICTIONAL AI EDITORIAL</span></div>
+    </div>
   </section>
   <div class="issue-shell" id="issue" tabindex="-1" hidden>
     <header class="topbar">
@@ -59,8 +63,8 @@ app.innerHTML = `
     <main>
       <div id="storage-notice" class="notice" role="status" hidden></div>
       <div id="studio-view">
-        <nav class="panel-tabs" aria-label="Wardrobe panels"><button data-panel="wardrobe">Collection</button><button data-panel="preview" aria-pressed="true">The look</button><button data-panel="stylist">Styling</button></nav>
         <div class="workspace">
+          <nav class="panel-tabs" aria-label="Wardrobe panels"><button data-panel="wardrobe">Collection</button><button data-panel="preview">The look</button><button data-panel="stylist">Styling</button></nav>
           <section class="wardrobe" id="wardrobe" tabindex="-1" aria-labelledby="wardrobe-title">
             <div class="section-heading"><div><p class="eyebrow">THE SEVEN-PIECE COLLECTION</p><h2 id="wardrobe-title">Your <em>wardrobe.</em></h2></div><span class="section-number">07</span></div>
             <label class="search"><span aria-hidden="true">&rarr;</span><input id="search" type="search" placeholder="Find a piece..." aria-label="Search wardrobe"></label>
@@ -81,7 +85,7 @@ app.innerHTML = `
     </main>
   </div>
   <div class="toast" id="toast" role="status" hidden></div>
-  <dialog id="about-dialog" aria-labelledby="about-title"><button class="close-dialog" aria-label="Close information">&times;</button><div id="about-pages"><p class="eyebrow">A NOTE FROM THE EDITOR</p><h2 id="about-title">Your wardrobe.<br><em>A new perspective.</em></h2><p>Seven owned pieces: five long-sleeve crew-neck tops (L), washed blue jeans and black cargo trousers. Model accessories are not inventory.</p><p>The realistic adults are fictional AI-generated models from the earlier edition. Outfit previews locally recolour those existing photographs to suggest your chosen palette. They are not new generated try-ons, photographs of your actual garments, accurate fabric reproductions or personal likenesses. Pose and source clothing construction stay fixed. No new image-generation service or credits are used.</p><p>3D remains parked. Colours, cut and proportions are approximate; sizing remains deferred. Select Collection to inspect individual garment references or add actual garment photographs in Your tools.</p><p>Six private tools provide a photo board, actual-wear diary, daily planning and calendar, editable palette/cut matching, bounded travel capsules and purchase comparisons. These use local rules, not semantic image understanding or a weather forecast.</p><p>No account, analytics, remote photo uploads or runtime AI service. Photos stay in this browser's IndexedDB; they do not sync across devices. Clearing browser data can remove them. Export private tools and saved outfits separately. New inventory still requires a reviewed change; purchases are never added automatically.</p></div><nav id="about-navigation" class="screen-pager" aria-label="Information pages"></nav><button class="primary-button close-dialog-button">Back to the wardrobe</button></dialog>`;
+  <dialog id="about-dialog" aria-labelledby="about-title"><button class="close-dialog" aria-label="Close information">&times;</button><div id="about-pages"><p class="eyebrow">A NOTE FROM THE EDITOR</p><h2 id="about-title">Your wardrobe.<br><em>A new perspective.</em></h2><p>Seven owned pieces: five long-sleeve crew-neck tops (L), washed blue jeans and black cargo trousers. Model accessories are not inventory.</p><p>The realistic adults are fictional AI-generated models. Outfit previews locally recolour two earlier editorials to suggest your chosen palette. They are not new generated try-ons, photographs of your actual garments, accurate fabric reproductions or personal likenesses. Pose and source clothing construction stay fixed. Changing an outfit makes no image-generation calls. The butler cover was separately created and re-posed with an image-generation tool, not local inference.</p><p>3D remains parked. Colours, cut and proportions are approximate; sizing remains deferred. Select Collection to inspect individual garment references or add actual garment photographs in Your tools.</p><p>Six private tools provide a photo board, actual-wear diary, daily planning and calendar, editable palette/cut matching, bounded travel capsules and purchase comparisons. These use local rules, not semantic image understanding or a weather forecast.</p><p>No account, analytics, remote photo uploads or runtime AI service. Photos stay in this browser's IndexedDB; they do not sync across devices. Clearing browser data can remove them. Export private tools and saved outfits separately. New inventory still requires a reviewed change; purchases are never added automatically.</p></div><nav id="about-navigation" class="screen-pager" aria-label="Information pages"></nav><button class="primary-button close-dialog-button">Back to the wardrobe</button></dialog>`;
 
 app.addEventListener('error', (event) => {
   if (!(event.target instanceof HTMLImageElement)) return;
@@ -147,6 +151,7 @@ function renderOutfit(): void {
   const look = describeOutfit(preferences.outfit);
   document.querySelector('#current-title')!.textContent = look.title;
   document.querySelector('#current-description')!.textContent = `${getGarment(look.topId).name} + ${getGarment(look.bottomId).name}`;
+  document.querySelector<HTMLElement>('.outfit-desk')!.dataset.bottom = look.bottomId;
   const desk = document.querySelector<HTMLElement>('#selected-look')!;
   desk.dataset.top = look.topId;
   desk.dataset.bottom = look.bottomId;
@@ -195,14 +200,19 @@ function navigate(next: typeof view): void {
   if (view === 'studio') { inventoryPager?.refresh(); stylistPager?.refresh(); }
 }
 
+function showPanel(panel: string): void {
+  document.querySelector<HTMLElement>('.workspace')!.dataset.panel = panel;
+  document.querySelectorAll<HTMLButtonElement>('button[data-panel]').forEach(item =>
+    item.setAttribute('aria-pressed', String(item.dataset.panel === panel)));
+  inventoryPager?.refresh(); stylistPager?.refresh();
+}
+
 app.addEventListener('click', (event) => {
   const button = (event.target as HTMLElement).closest<HTMLButtonElement>('button');
   if (!button) return;
   if (button.dataset.nav) navigate(button.dataset.nav as typeof view);
   if (button.dataset.panel) {
-    document.querySelector<HTMLElement>('.workspace')!.dataset.panel = button.dataset.panel;
-    document.querySelectorAll<HTMLButtonElement>('[data-panel]').forEach(item => item.setAttribute('aria-pressed', String(item === button)));
-    inventoryPager?.refresh(); stylistPager?.refresh();
+    showPanel(button.dataset.panel);
   }
   if (button.dataset.category) {
     category = button.dataset.category as typeof category;
@@ -303,7 +313,11 @@ dialog.addEventListener('click', (event) => {
   if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) dialog.close();
 });
 applyTheme();
-document.querySelector<HTMLElement>('.workspace')!.dataset.panel = 'preview';
+const compactWorkspace = matchMedia('(max-width: 1050px)');
+showPanel(compactWorkspace.matches ? 'preview' : 'wardrobe');
+compactWorkspace.addEventListener('change', () => {
+  if (!compactWorkspace.matches && document.querySelector<HTMLElement>('.workspace')!.dataset.panel === 'preview') showPanel('wardrobe');
+});
 const stylist = document.querySelector<HTMLElement>('.stylist')!;
 const stylistBody = document.createElement('div'); stylistBody.id = 'stylist-pages';
 stylistBody.append(...stylist.childNodes);

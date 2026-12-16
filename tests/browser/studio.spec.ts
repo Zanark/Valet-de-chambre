@@ -1,11 +1,58 @@
 import { expect, test } from '@playwright/test';
 import { bounds, click, enter, screen } from './viewport-helpers';
 
+test('garment masks cover the reported sleeve wedge and protect faces, necks and hands', async ({ page }) => {
+  await page.goto('./');
+  const checks = await page.evaluate(async () => {
+    const cases = [
+      { name: 'blue-jeans', cloth: [[185, 95], [201, 133], [204, 139], [208, 146], [330, 200], [330, 280]],
+        skin: [[225, 170], [300, 100]], background: [[230, 220], [330, 380]] },
+      { name: 'black-cargos', cloth: [[1050, 310], [1100, 370], [1190, 440], [1130, 478], [1250, 190], [1080, 274], [1110, 268],
+        [1134, 244], [1134, 250], [1132, 256], [1128, 260]],
+        skin: [[1080, 250], [1100, 260], [1120, 250], [1200, 310], [1250, 310],
+          [1130, 246], [1128, 254], [1126, 258], [1124, 260]],
+        background: [[1300, 400], [1005, 400]] },
+    ];
+    const failures: string[] = [];
+    for (const item of cases) {
+      const response = await fetch(new URL(`editorial/masks/${item.name}.png`, document.baseURI));
+      if (!response.ok) throw new Error(`Mask unavailable: ${item.name}`);
+      const image = await createImageBitmap(await response.blob());
+      const canvas = new OffscreenCanvas(image.width, image.height);
+      const context = canvas.getContext('2d')!;
+      context.drawImage(image, 0, 0); image.close();
+      const pixels = context.getImageData(0, 0, canvas.width, canvas.height).data;
+      for (const [kind, points] of Object.entries({ cloth: item.cloth, skin: item.skin, background: item.background })) {
+        for (const [x, y] of points) {
+          if (pixels[(y * canvas.width + x) * 4] !== (kind === 'cloth' ? 255 : 0)) failures.push(`${item.name}: ${kind} at ${x},${y}`);
+        }
+      }
+      if (item.name === 'black-cargos') {
+        for (let y = 135; y < 235; y++) for (let x = 1020; x < 1130; x++) {
+          if (pixels[(y * canvas.width + x) * 4] !== 0) failures.push(`Face contamination at ${x},${y}`);
+        }
+      }
+    }
+    return failures;
+  });
+  expect(checks).toEqual([]);
+});
+
 test('magazine entrance opens a centered photographic outfit with matching title and persistent saves', async ({ page }) => {
   const errors: string[] = []; page.on('pageerror', error => errors.push(error.message));
   await page.goto('./');
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('VALETde chambre');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('VALET de CHAMBRE');
+  await expect(page.locator('.cover-lines h2')).toHaveText('At your service.');
+  const masthead = await page.locator('.masthead-word').evaluateAll(words => words.map(word => getComputedStyle(word).fontSize));
+  expect(masthead[0]).toBe(masthead[1]);
+  expect(await page.locator('.cover-foreground').evaluate(node => Number(getComputedStyle(node).zIndex))).toBeGreaterThan(
+    await page.locator('#cover-title').evaluate(node => Number(getComputedStyle(node).zIndex)));
   await expect(page.locator('.cover-photo img')).toBeVisible();
+  const magazine = await page.locator('.cover-issue').boundingBox();
+  expect(magazine!.width / magazine!.height).toBeCloseTo(2 / 3, 2);
+  expect(magazine!.x + magazine!.width / 2).toBeCloseTo(page.viewportSize()!.width / 2, 0);
+  await expect(page.locator('.cover-photo img')).toHaveAttribute('src', /butler-cover/);
+  expect(await page.locator('.cover').evaluate(node => getComputedStyle(node, '::before').filter)).toBe('blur(35px)');
   const iconPath = await page.locator('link[rel=icon]').getAttribute('href');
   const icon = await page.request.get(new URL(iconPath!, page.url()).href);
   expect(icon.ok()).toBe(true);
@@ -21,8 +68,12 @@ test('magazine entrance opens a centered photographic outfit with matching title
   }
   await expect.poll(() => preview.evaluate((image: HTMLImageElement) => image.naturalWidth)).toBe(600);
   const center = await page.locator('.outfit-desk').boundingBox();
-  const left = await page.locator('.wardrobe').boundingBox(), right = await page.locator('.stylist').boundingBox();
-  expect(left!.x + left!.width).toBeLessThan(center!.x); expect(center!.x + center!.width).toBeLessThan(right!.x);
+  const collection = await page.locator('.wardrobe').boundingBox();
+  expect(center!.x + center!.width).toBeLessThan(collection!.x);
+  await page.locator('button[data-panel=stylist]').click();
+  await expect(page.locator('.wardrobe')).toBeHidden();
+  const notes = await page.locator('.stylist').boundingBox();
+  expect(center!.x + center!.width).toBeLessThan(notes!.x);
   const title = await page.locator('#current-title').boundingBox();
   expect(title!.y).toBeGreaterThan(center!.y); expect(title!.y + title!.height).toBeLessThan(center!.y + center!.height);
   for (const action of ['#try-look', '#next-look']) {
@@ -38,12 +89,26 @@ test('magazine entrance opens a centered photographic outfit with matching title
   expect(errors).toEqual([]); await bounds(page);
 });
 
+test('cover foreground retains the face without hiding the surrounding masthead', async ({ page }) => {
+  await page.goto('./');
+  const opacity = await page.locator('.cover-foreground').evaluate(async (node: HTMLImageElement) => {
+    await node.decode();
+    const canvas = new OffscreenCanvas(node.naturalWidth, node.naturalHeight);
+    const context = canvas.getContext('2d')!;
+    context.drawImage(node, 0, 0);
+    const pixels = context.getImageData(0, 0, canvas.width, canvas.height).data;
+    return [[500, 180], [520, 90], [550, 200], [300, 160], [100, 300], [500, 350]]
+      .map(([x, y]) => pixels[(y * canvas.width + x) * 4 + 3]);
+  });
+  expect(opacity).toEqual([255, 255, 255, 0, 0, 0]);
+});
+
 for (const size of [{ width: 1440, height: 900 }, { width: 390, height: 844 }, { width: 320, height: 640 }, { width: 844, height: 390 }]) {
   test(`no document or panel scrolling at ${size.width}x${size.height}`, async ({ page }) => {
     await page.setViewportSize(size); await page.goto('./'); await bounds(page); await enter(page);
-    if (size.width <= 1050) {
-      for (const panel of ['wardrobe', 'stylist', 'preview']) {
-        await page.locator(`[data-panel=${panel}]`).click(); await bounds(page);
+    {
+      for (const panel of size.width <= 1050 ? ['wardrobe', 'stylist', 'preview'] : ['wardrobe', 'stylist']) {
+        await page.locator(`button[data-panel=${panel}]`).click(); await bounds(page);
       }
     }
     await page.locator('#issue').focus(); await page.mouse.wheel(250, 900); await page.keyboard.press('PageDown');

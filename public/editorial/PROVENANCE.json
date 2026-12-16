@@ -1,10 +1,23 @@
 {
-  "edition": "issue-02",
+  "edition": "issue-03-standing-valet",
   "created": "2026-12-16",
-  "method": "Original AI image generation explicitly requested by the project owner; locally cropped and encoded as WebP. After the owner specified Vogue-inspired typography and artistic posing, all four replacement human editorials were generated together in one parallel batch before integration.",
+  "method": "Original AI image generation explicitly requested by the project owner, followed by local raster processing. The historical four human editorials were generated together before integration. The later portrait butler was separately generated, re-posed, rejected as a seated draft, then re-posed again from the original standing source to preserve full-body proportions.",
   "disclosure": "Fictional adult models and approximate garment illustrations. Not photographs of the owner or actual owned garments, a personal try-on, a likeness, or evidence of fit. Original editorials stay fixed. Ten local palette-study derivatives recolour their existing shirts for outfit selection; original clothing construction, pose and lighting remain approximate.",
   "inputs": "Text descriptions of the confirmed wardrobe. Marketplace reference photographs were not uploaded to the image generator or republished.",
   "sources": [
+    {
+      "role": "Current standing stylist-butler portrait",
+      "imageId": "sha256:12da8adbfe792f814191fca4c475d870ea40a869194c315ba49f66fb306b6330",
+      "description": "Original fictional adult in black tailoring, bow tie and ivory gloves, standing with crossed ankles, supported on a wardrobe rail and presenting an ivory garment. Tighter full-body framing and a modest forward inclination replace the rejected seated enlargement.",
+      "derivatives": ["butler-cover-1024.webp", "butler-cover-640.webp", "butler-foreground.png"],
+      "inputs": "The original generated standing-butler source and text instructions; supplied magazine examples were visual direction, not uploaded inputs or republished photographs.",
+      "lineage": [
+        {"imageId": "sha256:a72fadcf8ea888128b820f60878aa6302531a15805f2ae63c4fc72db27cfaffb", "status": "Original standing draft; source for the current edit."},
+        {"imageId": "sha256:b2c265d9a634ae80def79d1922cd4ccd95022dbd9c6f45a546b377cd0f1baddd", "status": "Seated closer-camera draft explicitly rejected by the owner; not a source for the current image and not published."}
+      ],
+      "processing": "scripts/render-cover-assets.py encodes 1024/640 WebPs, uses source-aligned head constraints and seeded GrabCut to retain only the head's connected component, fills interior holes, and exports a transparent same-coordinate foreground. The face is layered over the masthead; both cover words use the same CSS type size.",
+      "costBoundary": "Three actual built-in image-generation calls created the initial portrait and two pose edits. This is not local inference; zero credit consumption is not verified. No runtime image-generation service, model download or subscription was added."
+    },
     {
       "role": "Desktop cover editorial",
       "imageId": "sha256:99fd7464d6fd2abe32b66291f4eb18575deb8ed0929d40b6a6c486d13872690e",
@@ -42,8 +55,13 @@
     "sources": ["story-1200.webp", "movement-1600.webp"],
     "script": "scripts/render-look-previews.py",
     "outputs": "looks/<owned-top-id>--<owned-bottom-id>.webp, five tops by two lower references",
-    "method": "Original local polygon masks, raster luminance-preserving recolouring, aspect-preserving portrait padding and WebP encoding. No new AI call, weight download, upload or paid service.",
+    "method": "Local colour-seeded GrabCut with source-aligned foreground/background constraints, retention of disconnected visible sleeve components, explicit inclusion of the marked sleeve wedge, face/neck/hand exclusions and final enclosed-hole filling. Linear-light luminance-normalized recolouring with a soft highlight shoulder preserves folds before 600-by-800 portrait padding and quality-95 WebP encoding. Full-source binary masks are exported under masks/. No new AI call, weight download or service is used for these ten derivatives.",
     "limits": "Palette illustrations, not accurate fabric reconstruction, personal try-on, actual-wear evidence or guaranteed correspondence with garment colours under other lighting."
+  },
+  "grain": {
+    "script": "scripts/render-cover-assets.py",
+    "output": "grain.png",
+    "method": "128-by-128 locally generated grayscale normal noise, NumPy random seed 7; static CSS background, not animation."
   },
   "brandIcon": {
     "created": "2026-12-16",

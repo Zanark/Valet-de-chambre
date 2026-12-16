@@ -3,11 +3,11 @@
   "title": "A wardrobe, not a shopping list",
   "subtitle": "From a fitting room to a single-screen wardrobe",
   "author": "Valet de chambre development notebook",
-  "edition": "v5-single-view-working",
+  "edition": "v6-standing-valet-working",
   "audience": "private-local",
   "displayOffset": "+05:30",
-  "cutoff": "2026-12-16T20:32:52+05:30",
-  "scopeNote": "This working fifth diary preserves the first room, magazine and six-tool story, then records the owner's single-view correction, typography-everywhere clarification, butler favicon and independent public qualification on 16 December 2026. The owner deferred further document-page validation: this source is not a newly reviewed PDF edition. Earlier reviewed editions remain intact. Private references, raw chats, personal photos, context and credentials are excluded. Photographic realism is not personal likeness, exact garment fidelity, fit prediction or owner acceptance.",
+  "cutoff": "2026-12-16T22:45:49+05:30",
+  "scopeNote": "This working sixth diary preserves the earlier launches and their contemporaneous uncertainty, then records the owner's rejection of the single-view masks/layout, marked face/sleeve defects, iterative corrections and standing-butler cover. A seated pose draft was explicitly rejected. Final local qualification is recorded; exact new publication remains pending at this cutoff. The owner deferred further document-page validation: this is not a newly reviewed PDF. Earlier reviewed editions remain intact. Private references, raw chats, personal photos, context and credentials are excluded. Photographic realism is not personal likeness, exact garment fidelity, fit prediction or owner acceptance.",
   "sources": [
     {"id": "delivery", "path": "docs/DELIVERY.md", "description": "Reviewed first-party V1 evidence, actual correction and remaining limitations."},
     {"id": "product", "path": "docs/book/01-product/chapter.md", "description": "Public-safe interpretation of the supplied garment scope and static-site brief."},
@@ -15,7 +15,8 @@
     {"id": "magazine", "path": "docs/MAGAZINE-EDITION.md", "description": "Public-safe record of the explicit magazine request, generated image boundary, actual attempts and local qualification."},
     {"id": "cover", "path": "docs/assets/magazine-cover.jpg", "description": "Actual disposable local Edge capture of Issue 02, 16 December 2026; generated adult editorial, not actual-wear photography."},
     {"id": "practical", "path": "docs/PRACTICAL-EDITION.md", "description": "Reviewed first-party scope, six-tool behavior, local storage boundaries, actual implementation corrections and local gates."},
-    {"id": "single-view", "path": "docs/SINGLE-VIEW-EDITION.md", "description": "Single-viewport request, typography clarification, local palette processing, original butler icon and actual qualification boundary."}
+    {"id": "single-view", "path": "docs/SINGLE-VIEW-EDITION.md", "description": "Single-viewport request, typography clarification, local palette processing, original butler icon and actual qualification boundary."},
+    {"id": "repair", "path": "docs/PREVIEW-AND-COVER-REPAIR.md", "description": "Owner rejection, actual mask failures, iterative repairs, portrait butler and rejected seated pose, typography correction and bounded qualification."}
   ],
   "coverage": [
     {"sourceId": "delivery", "locator": "Local implementation and Publication boundary", "entryIds": ["vdc-public-room", "vdc-first-working-room", "vdc-boundaries"], "note": "Include typecheck and runner failures, their corrections, actual local/public checks and the distinction between deployment and human acceptance. Later edits to the living receipt remain outside this frozen edition."},
@@ -24,9 +25,28 @@
     {"sourceId": "magazine", "locator": "Scope; image boundary; local attempts; publication receipt", "entryIds": ["vdc-magazine-live", "vdc-art-direction", "vdc-magazine", "vdc-parked-3d"], "note": "Preserve contemporaneous open decisions, corrections, local qualification and the later independently observed magazine publication; do not relabel earlier uncertainty."},
     {"sourceId": "cover", "locator": "Complete reviewed screenshot", "entryIds": ["vdc-art-direction"], "note": "Show the actual art-directed local entrance after the Vogue refinement, not the earlier 18:13 draft, a historical V1 capture or an owner-approved result."},
     {"sourceId": "practical", "locator": "Scope; six tools; zero-fee boundary; private recovery; attempts; public release; review deferral", "entryIds": ["vdc-tools-live", "vdc-six-tools"], "note": "Include explicit selection, no additional paid service, limited inference-stack observation, real photographs rather than invented wears, actual corrections, hosted save-test race, independently qualified publication and explicit deferral of further document-page review. Current working source is not relabelled as a reviewed PDF."},
-    {"sourceId": "single-view", "locator": "Scope; actual corrections; qualification and publication", "entryIds": ["vdc-one-view-live", "vdc-one-view"], "note": "Include the no-scroll layout, subsequent typography-everywhere correction, over-image pairing titles, local recolouring limitations, original tailoring favicon, real layout defects, local gates, exact-source deployment and independent public checks including the resize-harness correction. No new reviewed PDF or owner acceptance."}
+    {"sourceId": "single-view", "locator": "Scope; actual corrections; qualification and publication", "entryIds": ["vdc-one-view-live", "vdc-one-view"], "note": "Include the no-scroll layout, subsequent typography-everywhere correction, over-image pairing titles, local recolouring limitations, original tailoring favicon, real layout defects, local gates, exact-source deployment and independent public checks including the resize-harness correction. No new reviewed PDF or owner acceptance."},
+    {"sourceId": "repair", "locator": "Owner rejection; actual corrections; standing valet; qualification", "entryIds": ["vdc-standing-valet"], "note": "Include face contamination, missing sleeve, disconnected-component and dark-fold failures, final hole ordering, two-pane layout, original/explicitly rejected seated/final standing portrait sequence, real generation-cost limit, foreground-background leakage and joined-word correction. Final local gates are distinct from pending exact-source publication; documentation-page review remains deferred."}
   ],
   "entries": [
+    {
+      "id": "vdc-standing-valet",
+      "when": "2026-12-16T22:45:49+05:30",
+      "heading": "Bring him closer, not out of proportion",
+      "paragraphs": [
+        "The published wardrobe had passed its checks, but the owner could see something the checks had never asked: a shirt colour leaking onto skin, an untouched sleeve edge and a room that felt cramped. The screenshots were not a request for a better disclaimer. The previews had to stay, and their boundaries had to improve. Later red and yellow circles made the disagreement precise: do not paint the face; do not miss the cloth.",
+        "Automatic segmentation did not solve that in one pass. Keeping the main shirt component lost a bent sleeve that was separated from the torso by a visible hand. A broad skin rule erased dark red folds; a looser version painted the neck. Enlarged source-coordinate crops, explicit sleeve and neck constraints, and a final hole-fill pass repaired those observed cases. The last enlarged neckline still showed a thin red collar strip; source-pixel colour samples and a closer boundary recovered it without colouring the neighboring skin. The new tests inspect those actual regions rather than merely waiting for a picture to load. All ten colours still inherit the source pose and construction; none becomes an exact garment photograph.",
+        "The room changed too. A larger model stage now sits beside Collection or Styling, instead of squeezing all three into competing columns. Phones still switch panels without scrolling. The old tools and private photographs remain separate from the fictional editorials. A blurred background initially pushed the cover beyond the viewport, and an overly broad selector confused a panel with its button; both were actual defects to fix, not reasons to remove the no-scroll checks.",
+        "For the entrance, the owner wanted an elegant wardrobe butler on a centered portrait cover with its own blurred background and grain. Then came the magazine detail: face in front, VALET behind, and CHAMBRE in the same type size. Bringing the face closer produced a seated draft with too much changed perspective. The owner rejected it and pointed back to the original standing proportions and crossed legs. The next edit returned to that source, kept both shoes, gloves, rail and garment, and used a more modest inclination and tighter full-body framing instead of a separately enlarged head.",
+        "Even a transparent cutout needed inspection. Its first broad rectangle retained wall pixels and hid chunks of the masthead; source-aligned head constraints restored the letters around the face. The service headline had a simpler error: hiding a line break without leaving a space made two words run together. An explicit space fixed the actual text instead of hoping a new font would disguise it.",
+        "The final standing candidate passed the build, fourteen units and twenty-four local Edge cases. The new artwork had used real image-generation calls, not local inference or a verified free path. Exact public deployment remained the next boundary at this cutoff. The owner had not accepted the new result, and the pause on book and diary page validation still stood. Earlier optimism stays in the notebook as history; it does not overrule the later correction."
+      ],
+      "evidence": [{"sourceId": "repair", "locator": "Actual corrections; standing valet; final local qualification and explicit publication boundary"}],
+      "capabilities": [
+        {"state": "verified", "text": "Source-aligned fixed-photo masks, larger two-pane wardrobe, standing portrait cover, face/masthead depth, equal title type and explicit headline spacing; all twenty-four local browser cases pass."},
+        {"state": "planned", "text": "Exact-source public qualification and owner visual acceptance remain separate; document-page validation is deferred."}
+      ]
+    },
     {
       "id": "vdc-one-view-live",
       "when": "2026-12-16T20:32+05:30",

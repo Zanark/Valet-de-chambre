@@ -31,6 +31,55 @@ is not inventory; an inspiration image is not a confirmed garment; a calendar
 plan is not a diary record. These distinctions also make the implementation
 smaller. There is no account, remote inference, upload server or credential.
 
+### When the mask becomes the bug
+
+The owner later rejected the recoloured previews, identifying colour on a
+face and a missed sleeve wedge. An image loading successfully says nothing
+about which pixels changed. The relevant invariant is spatial: every visible
+shirt component must be covered, while skin, trousers and scenery remain
+outside the mask. This is a fixed-source editing task, not a general garment
+recognition system.
+
+The offline renderer starts with hue/saturation candidates inside a bounded
+source region, authored interior cloth seeds and explicit background seeds.
+Five seeded GrabCut iterations estimate the boundary. Components of at least
+80 pixels are retained: keeping only the torso-connected component had removed
+a real sleeve separated in the photograph by the model's hand. Source-aligned
+inclusion and exclusion polygons then repair the ambiguous sleeve and neck;
+enclosed-hole filling runs last. These coordinates and thresholds belong to
+the two particular source photographs. Moving a pose invalidates them.
+
+Consider the cargo model's dark red fold. A broad warm-colour skin rule treats
+that shadow like a hand and removes it. Adding an exposure condition and
+interior cloth constraints preserves the fold; explicit head/neck exclusions
+prevent red skin shadows from entering the shirt. The changed-condition retry
+is the pale shirt: multiplying display-encoded RGB and clipping highlights
+can flatten its folds. Instead, the script converts to linear light, divides
+luminance by the garment median, raises relative shading to 0.7 and uses a
+soft highlight shoulder before converting back. This preserves a suggestion
+of lighting, not calibrated garment colour.
+
+Only two masks are solved; each is reused for five target colours. Segmentation
+and encoding happen offline, so selecting an outfit only fetches a static
+600-by-800 WebP. Browser regressions inspect positive sleeve/collar/hem pixels,
+negative skin/background pixels and the protected cargo-face rectangle.
+Actual enlarged crops and all ten palettes supply separate visual evidence.
+Neither selected samples nor the owner's request for perfection establish
+universal pixel correctness. See S16 and the repair receipt.
+
+<a id="ch06-q02"></a>
+**CH06-Q02.** Why can a rule that keeps the largest connected shirt component
+still lose valid cloth? What must change if the photograph changes?
+[Attempt before reading.](#ch06-a02)
+
+The separate butler cover uses a source-aligned transparent **head** layer
+above live masthead text. A rectangle-only draft accidentally retained wall
+pixels and hid letters: a correct z-index did not imply a correct silhouette.
+Its pixel regression therefore checks opaque face/hair and transparent
+surrounding lettering areas. The new cover used image-generation calls;
+that does not change the tools' no-runtime-inference boundary or imply free
+generation.
+
 ![A selected photo crosses a local processing boundary before a revision-checked private commit.](../../assets/private-flow.svg)
 
 *The new private state is separate from the magazine's legacy preferences.
@@ -167,6 +216,14 @@ cross-device sync. Other projects on the same GitHub Pages hostname share the
 origin, so a distinct database name is not an origin-security boundary.
 
 ## Answers and transfer
+
+<a id="ch06-a02"></a>
+**CH06-A02.** A visible hand can separate the sleeve from the torso in image
+space even though the physical garment is continuous. Retain the relevant
+disconnected cloth components rather than equating connectivity with ownership.
+A new source pose requires re-authored seeds/constraints, fresh mask inspection
+and new regression evidence; a filename substitution is not enough.
+[Return to CH06-Q02.](#ch06-q02)
 
 <a id="ch06-a01"></a>
 **CH06-A01.** A diary entry that references a missing photo is not the promised

@@ -9,6 +9,21 @@ Tasks:
 Acceptance criteria: Evidence and human approval stay separate.
 Completion evidence: This ledger is perpetual, excluded from feature issue sync.
 Completion log:
+- 2026-12-16, 22:45 IST: Enlarged final collar review exposed a remaining
+  original-red strip. Traced the actual skin/cloth boundary from source RGB/HSV,
+  added four collar and four adjacent protected-skin samples, regenerated all
+  ten variants and reran build, fourteen units and twenty-four Edge cases.
+  All pass; both masks retain zero enclosed holes. Exact publication pending.
+- 2026-12-16, 22:39 IST: Owner rejected the previous masks/layout, then the
+  seated closer-camera draft. Restored standing full-body proportions with
+  modest forward inclination; face-only depth layer, equal cover type and
+  explicit service-headline spacing. Actual foreground review caught wall
+  leakage hiding letters; source constraints corrected it. Fixed disconnected
+  sleeve, dark folds, protected neck/face and final hole-fill ordering; both
+  masks have zero enclosed holes. Larger two-pane layout retains all tools.
+  Final build, fourteen units and twenty-four local Edge cases pass. Three
+  image-generation calls are not described as local or verified free.
+  Updated book and thirteen-entry diary sources only; publication pending.
 - 2026-12-16, 20:32 IST: Source 5ff57ab passed its hosted build, fourteen
   units and twenty-two Chromium cases; Pages run 49826182334 deployed at
   14:58:54 UTC. Thirty-two public resources match exact qualified bytes.

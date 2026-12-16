@@ -1,0 +1,45 @@
+# Repair the rejected previews and rebuild the wardrobe composition
+
+Status: IN_PROGRESS
+Milestone: Source-aligned garment masks and portrait butler-cover edition
+Dependencies: Historical single-view release 07; existing six private tools.
+Purpose: Correct the owner's explicitly rejected colour boundaries and cramped
+layout without discarding photographic previews, restoring 3D or adding scrolling.
+Tasks:
+- Retain both poses; iterate masks across all ten palette derivatives.
+- Include the marked bent-sleeve triangle and exclude face, neck and hands.
+- Preserve fabric luminance without clipping pale colour highlights.
+- Replace three cramped columns with preview plus Collection/Styling workspace.
+- Make the entrance a centered vertical magazine cover with an original
+  full-body stylist-butler, matching blurred backdrop and subtle raster grain.
+- Preserve keyboard use, themes, six tools, private data and visible failures.
+- Maintain book/journal sources only; document-page review remains deferred.
+- Qualify, publish and independently check the actual public edition.
+Acceptance criteria:
+- Native boundary review includes both owner-marked regions, collar, cuffs,
+  torso and hem; all ten colour variants are inspected.
+- Regression checks distinguish garment coverage from successful image loads.
+- Cover is portrait and centered on desktop; full-body artwork is not cropped.
+- No document or panel scrolling at desktop, phone and landscape sizes.
+- Required build, units and browser checks pass; exact public assets verified.
+Completion evidence: Final local build, fourteen units and twenty-four Edge
+cases pass. Native marked boundaries, all ten palettes and responsive standing
+cover inspected; final masks have zero enclosed holes. Exact publication and
+independent public qualification pending. Human acceptance is not claimed;
+release 07 was explicitly rejected. See docs/PREVIEW-AND-COVER-REPAIR.md.
+Completion log:
+- 2026-12-16 - Owner rejected visible colour-mask defects and overall layout.
+  Their marked review identifies face contamination and a missing sleeve wedge.
+  Initial segmentation iterations exposed disconnected sleeve removal, dark-fold
+  holes and skin contamination; these are real failed candidates, not releases.
+- 2026-12-16 - Owner supplied magazine-cover examples and requested a vertical,
+  centered full-body stylist-butler with a blurred matching grain backdrop.
+  An original standing image and two pose edits used the generation tool.
+  The seated edit was rejected; the final standing edit preserves full-body
+  proportions and crossed ankles. These are not local inference and no claim
+  of zero generation-credit consumption is made.
+- 2026-12-16, 22:39 IST - Equal masthead type, foreground face and real headline
+  space implemented. Final candidate passes required application gates;
+  documentation sources maintained without rendering or document-page review.
+
+GitHub issue: https://github.com/Zanark/Valet-de-chambre/issues/7
