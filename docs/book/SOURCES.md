@@ -136,13 +136,18 @@ without failing. Publication does not supply missing half-sleeve facts or
 owner appearance acceptance.
 
 S24 - Explicit short-only unknown identity, 17 December 2026, local cutoff
-03:49 IST: `src/wardrobe.ts`, `src/fashion.ts`, `src/main.ts`, `src/tools.ts`
+03:56 IST: `src/wardrobe.ts`, `src/fashion.ts`, `src/main.ts`, `src/tools.ts`
 and affected domain/gallery tests distinguish new one-top references from
 historical implicit/explicit charcoal keys. Boolean false survives selection
 and form preservation; contradictory owned-top/colour composition is rejected.
 All178 compatible identities reuse160 images. Build,21 units and31 local
 Edge cases pass. Exact-source hosted/public qualification remains pending;
 the preceding S23 publication evidence is not silently renewed.
+Hosted run49919829243 then exposed card focus lost during image-triggered
+pager layout. `src/screen-pager.ts` restores the connected visible focused
+control after layout; a deterministic load-event regression retains keyboard
+activation. The first run failed and did not deploy; corrected qualification
+is a separate result, not a retry described as uninterrupted success.
 
 ## Glossary
 

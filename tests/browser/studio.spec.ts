@@ -117,6 +117,8 @@ test('Combine uses visual style cards, never invents half-sleeve colours and pre
     for (const style of ['minimal', 'normcore', 'utility', 'tonal', 'texture', 'accent', 'grunge', 'skater', 'single-tee']) {
       const card = page.locator(`[data-style="${style}"]`);
       await (await screen(page, card)).focus();
+      if (style === 'texture') await card.locator('img').dispatchEvent('load');
+      await expect(card).toBeFocused();
       await page.keyboard.press('Enter');
       await expect(card).toHaveAttribute('aria-pressed', 'true');
       const reference = ['grunge', 'skater', 'single-tee'].includes(style);

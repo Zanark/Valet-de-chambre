@@ -38,6 +38,11 @@ across the suite and focused bulk-image check; 164 exact public resources
 matched. Actual desktop/phone composition contact inspected. Owner appearance
 acceptance and explicitly deferred PDF review remain separate.
 Completion log:
+- 2026-12-17, 03:55 IST - First follow-up hosted run49919829243 failed
+  keyboard selection after image-driven pagination hid the focused card.
+  Layout now restores the connected visible control without scrolling;
+  deterministic load-between-focus-and-Enter regression preserves the
+  actual keyboard action. Corrected qualification follows independently.
 - 2026-12-17, 03:49 IST - Reopened for a closeout identity collision:
   the new unknown-colour short-only reference shared the historical
   implicit-charcoal key. Explicit layered:false now gives it --reference,

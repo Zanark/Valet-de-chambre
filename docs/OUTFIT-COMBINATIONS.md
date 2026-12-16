@@ -54,9 +54,13 @@ with owned-piece directions and locally re-rendered.
 
 ### Public visual-gallery receipt
 
-The short-only identity follow-up above passes all required local gates;
-its exact-source public qualification is pending. The receipt below describes
-the preceding independently qualified gallery release.
+The short-only identity follow-up first passed all required local gates, but
+hosted run49919829243 exposed a real keyboard-focus loss: image-driven pager
+layout hid the focused card and did not restore focus before Enter. Layout
+now restores the still-connected visible control without scrolling; a
+deterministic load-event case retains actual keyboard activation. Corrected
+exact-source qualification is pending. The receipt below describes the
+preceding independently qualified gallery release.
 
 Source **ed6fe770afdcd2382df96ebf0cfff652db57fd7e** passed hosted
 run **49915452249**: build, twenty units, thirty-one Chromium cases and Pages.

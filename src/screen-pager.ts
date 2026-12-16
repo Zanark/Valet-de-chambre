@@ -88,6 +88,7 @@ export class ScreenPager {
     this.pages.forEach((units, index) => units.forEach(unit => { unit.dataset.screen = String(index); }));
     const focusPage = anchor ? this.pages.findIndex(units => units.includes(anchor)) : -1;
     this.show(focusPage >= 0 ? focusPage : this.page);
+    if (focusedUnit && focused?.isConnected && focused.checkVisibility()) focused.focus({ preventScroll: true });
   }
 
   private show(page: number): void {

@@ -218,6 +218,14 @@ hidden fallback text must not become the page title of a successful gallery
 card. Explicit accessible card names give pagination an honest label, while
 real image failures still surface normally. See S23 for bounded checks.
 
+An image can finish loading while its card has keyboard focus. Pagination
+temporarily hides units to measure them, which causes the browser to drop
+that focus even if the same card becomes visible again. Hosted qualification
+caught Enter then doing nothing. Layout now restores the original connected,
+visible control with `preventScroll`, after revealing its anchored page.
+The regression triggers that layout between focus and Enter; waiting longer
+or replacing the keyboard action with a click would hide the actual defect.
+
 #### Historical experiment: independent colour studies
 
 The first Combine implementation distinguished three cases: owned long sleeve alone, short-sleeve

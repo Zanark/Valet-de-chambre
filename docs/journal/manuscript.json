@@ -6,7 +6,7 @@
   "edition": "v10-visual-fashion-working",
   "audience": "private-local",
   "displayOffset": "+05:30",
-  "cutoff": "2026-12-17T03:49:18+05:30",
+  "cutoff": "2026-12-17T03:56:43+05:30",
   "scopeNote": "This working tenth diary preserves prior launches and contemporaneous uncertainty, then follows portrait showcases, researched visual fashion cards and the owner's correction that half-sleeve colours were never supplied. Earlier colour trials remain historical records, not current availability. The image-only README and readable guide stay current. Further book/journal page validation remains explicitly deferred; existing reviewed editions are preserved. Private references, raw chats, personal photos, context and credentials are excluded. Photographic realism is not personal likeness, exact garment fidelity, fit prediction or owner acceptance.",
   "sources": [
     {"id": "fashion", "path": "docs/STYLE-DIRECTIONS.md", "description": "Source-backed fashion directions, explicit no-assumed-half-sleeve-colours correction and distinctions between owned pairings and reference-only layers."},
@@ -43,7 +43,8 @@
       "heading": "An unknown shirt needs its own name",
       "paragraphs": [
         "The first gallery release had separated the unknown outer layer from the old colour studies, but closeout exposed the same ambiguity in the one-short-sleeve reference. With no colour and no explicit composition flag, its key still defaulted to the historical charcoal key. The label could honestly say unknown while a save treated it as a different, earlier study.",
-        "The correction records an explicit one-top choice as false, keeping the colour absent. That gives the new short-only reference its own identity while leaving both historical charcoal forms readable without rewriting them. Selection and private forms must preserve false rather than discard it as an empty value. A focused domain case checks the two distinct saves, and the gallery regression checks the actual browser's retained composition. Build, twenty-one units and all thirty-one local browser cases pass. At this checkpoint the small follow-up still needs its own hosted and public qualification; no new picture or style direction was required."
+        "The correction records an explicit one-top choice as false, keeping the colour absent. That gives the new short-only reference its own identity while leaving both historical charcoal forms readable without rewriting them. Selection and private forms must preserve false rather than discard it as an empty value. A focused domain case checks the two distinct saves, and the gallery regression checks the actual browser's retained composition. Build, twenty-one units and all thirty-one local browser cases passed; no new picture or style direction was required.",
+        "The first hosted run then caught a different defect. Enter did not select a texture card because the image-driven page measurement had hidden the focused button and lost its focus. This was not repaired by waiting longer or replacing the keyboard with a mouse click. The pager now restores the still-visible control after measuring, and the test deliberately triggers a load between focus and Enter. Corrected hosted and public qualification remain separate outcomes, still pending at this checkpoint."
       ],
       "evidence": [{"sourceId": "combinations", "locator": "Explicit short-only unknown identity follow-up"}],
       "capabilities": [
