@@ -1,5 +1,5 @@
 import './style.css';
-import { wardrobe, getGarment, recommendations, describeOutfit, type Category, type Mood, type Outfit } from './wardrobe';
+import { wardrobe, getGarment, recommendations, describeOutfit, layeredStyling, type Category, type Mood, type Outfit } from './wardrobe';
 import { initialPreferences, loadPreferences, savePreferences, type Preferences } from './storage';
 import { WardrobeTools } from './tools';
 import { ScreenPager } from './screen-pager';
@@ -8,6 +8,9 @@ import './viewport.css';
 const app = document.querySelector<HTMLDivElement>('#app')!;
 let tools: WardrobeTools | undefined;
 const asset = (name: string): string => `${import.meta.env.BASE_URL}editorial/${name}.webp`;
+const topCount = wardrobe.filter(item => item.category === 'top').length;
+const bottomCount = wardrobe.filter(item => item.category === 'bottom').length;
+const pairingCount = recommendations().length;
 const photograph = (name: string, alt: string, options = '', sources = ''): string =>
   `<span class="image-frame"><picture>${sources}<img src="${asset(name)}" alt="${alt}" decoding="async" ${options}></picture><span class="image-failure" hidden>Image unavailable. ${alt || 'The garment name and outfit controls remain available.'}</span></span>`;
 const garmentPhoto = (id: string): string => tools?.photoFor(id)
@@ -45,7 +48,7 @@ app.innerHTML = `
     <div class="cover-shade"></div>
     <div class="cover-topline"><span>THE PERSONAL STYLE ISSUE</span><span>NO. 03 / DECEMBER 2026</span></div>
     <h1 id="cover-title"><span class="masthead-word">VALET</span> <small>de</small> <span class="masthead-word">CHAMBRE</span></h1>
-    <div class="cover-side"><span>THE GOOD<br>WARDROBE</span><p>Seven pieces.<br>Ten possibilities.<br>Entirely yours.</p></div>
+    <div class="cover-side"><span>THE GOOD<br>WARDROBE</span><p>${wardrobe.length} pieces.<br>${pairingCount} possibilities.<br>Your layered edit.</p></div>
     <div class="cover-lines"><p class="eyebrow">MEET YOUR PERSONAL STYLIST</p><h2>At your <em>service.</em></h2><p class="cover-deck">The art of getting dressed.<br>Nothing new to buy.</p><a class="cover-enter" href="#issue">OPEN THE ISSUE <span aria-hidden="true">&rarr;</span></a></div>
     <div class="cover-bottom"><span>STYLE BEGINS WITH WHAT YOU OWN.</span><span>FICTIONAL AI EDITORIAL</span></div>
     </div>
@@ -66,15 +69,15 @@ app.innerHTML = `
         <div class="workspace">
           <nav class="panel-tabs" aria-label="Wardrobe panels"><button data-panel="wardrobe">Collection</button><button data-panel="preview">The look</button><button data-panel="stylist">Styling</button></nav>
           <section class="wardrobe" id="wardrobe" tabindex="-1" aria-labelledby="wardrobe-title">
-            <div class="section-heading"><div><p class="eyebrow">THE SEVEN-PIECE COLLECTION</p><h2 id="wardrobe-title">Your <em>wardrobe.</em></h2></div><span class="section-number">07</span></div>
+            <div class="section-heading"><div><p class="eyebrow">THE ${wardrobe.length}-PIECE COLLECTION</p><h2 id="wardrobe-title">Your <em>wardrobe.</em></h2></div><span class="section-number">${String(wardrobe.length).padStart(2, '0')}</span></div>
             <label class="search"><span aria-hidden="true">&rarr;</span><input id="search" type="search" placeholder="Find a piece..." aria-label="Search wardrobe"></label>
-            <div class="filters" role="group" aria-label="Filter garments"><button data-category="all" aria-pressed="true">All pieces <span>7</span></button><button data-category="top" aria-pressed="false">Tops <span>5</span></button><button data-category="bottom" aria-pressed="false">Bottoms <span>2</span></button></div>
+            <div class="filters" role="group" aria-label="Filter garments"><button data-category="all" aria-pressed="true">All pieces <span>${wardrobe.length}</span></button><button data-category="top" aria-pressed="false">Tops <span>${topCount}</span></button><button data-category="bottom" aria-pressed="false">Bottoms <span>${bottomCount}</span></button></div>
             <div class="garment-grid" id="garments"></div>
             <nav id="inventory-pages" class="screen-pager" aria-label="Collection pages"></nav>
             <p class="inventory-footer">ONLY WHAT YOU OWN. NO SHOPPING REQUIRED.</p>
           </section>
           <div class="outfit-column">
-            <section class="outfit-desk" aria-labelledby="current-title"><div class="look-photo" id="look-photo"></div><div class="look-shade"></div><div class="desk-heading"><p class="eyebrow">YOUR EVERYDAY EDIT</p><span>07 PIECES / 10 POSSIBILITIES</span></div><div class="outfit-caption"><p class="eyebrow">THE LOOK</p><h2 id="current-title"></h2><p id="current-description"></p></div><div class="look-bottom"><p>RECOLOURED FICTIONAL EDITORIAL<br>PALETTE STUDY, NOT YOUR EXACT CLOTHES OR FIT</p><button id="save-look" class="primary-button">Save this outfit</button></div><div class="selected-look" id="selected-look" aria-label="Selected garment references"></div></section>
+            <section class="outfit-desk" aria-labelledby="current-title"><div class="look-photo" id="look-photo"></div><div class="look-shade"></div><div class="desk-heading"><p class="eyebrow">YOUR LAYERED EDIT</p><span>${wardrobe.length} PIECES / ${pairingCount} POSSIBILITIES</span></div><div class="outfit-caption"><p class="eyebrow">THE LOOK</p><h2 id="current-title"></h2><p id="current-description"></p></div><div class="look-bottom"><p>FICTIONAL LAYERED PALETTE STUDY<br>OUTER TEE &amp; SHOES: REFERENCE STYLING, NOT INVENTORY</p><button id="save-look" class="primary-button">Save this outfit</button></div><div class="selected-look" id="selected-look" aria-label="Selected garment references"></div></section>
             <aside class="stylist" aria-labelledby="stylist-title"><div class="stylist-heading"><p class="eyebrow">THE STYLING NOTES</p><h2 id="stylist-title">A good pairing<br>changes <em>everything.</em></h2></div><div class="stylist-controls"><label class="mood-label" for="mood">DRESSING FOR</label><select id="mood"><option value="all">Any kind of day</option><option value="everyday">Everyday easy</option><option value="minimal">Keep it minimal</option><option value="statement">A little statement</option></select><label class="lock-option"><input id="lock-piece" type="checkbox"> Keep my selected top</label></div><article id="recommendation" aria-live="polite"></article><div class="recommendation-actions"><button id="try-look" class="primary-button">Use this pairing <span aria-hidden="true">&rarr;</span></button><button id="next-look" class="secondary-button">Another idea <span aria-hidden="true">&circlearrowright;</span></button></div><p class="stylist-footnote">Authored colour &amp; silhouette suggestions. No live AI, fit prediction or occasion guarantee.</p></aside>
           </div>
         </div>
@@ -85,7 +88,7 @@ app.innerHTML = `
     </main>
   </div>
   <div class="toast" id="toast" role="status" hidden></div>
-  <dialog id="about-dialog" aria-labelledby="about-title"><button class="close-dialog" aria-label="Close information">&times;</button><div id="about-pages"><p class="eyebrow">A NOTE FROM THE EDITOR</p><h2 id="about-title">Your wardrobe.<br><em>A new perspective.</em></h2><p>Seven owned pieces: five long-sleeve crew-neck tops (L), washed blue jeans and black cargo trousers. Model accessories are not inventory.</p><p>The realistic adults are fictional AI-generated models. Outfit previews locally recolour two earlier editorials to suggest your chosen palette. They are not new generated try-ons, photographs of your actual garments, accurate fabric reproductions or personal likenesses. Pose and source clothing construction stay fixed. Changing an outfit makes no image-generation calls. The butler cover was separately created and re-posed with an image-generation tool, not local inference.</p><p>3D remains parked. Colours, cut and proportions are approximate; sizing remains deferred. Select Collection to inspect individual garment references or add actual garment photographs in Your tools.</p><p>Six private tools provide a photo board, actual-wear diary, daily planning and calendar, editable palette/cut matching, bounded travel capsules and purchase comparisons. These use local rules, not semantic image understanding or a weather forecast.</p><p>No account, analytics, remote photo uploads or runtime AI service. Photos stay in this browser's IndexedDB; they do not sync across devices. Clearing browser data can remove them. Export private tools and saved outfits separately. New inventory still requires a reviewed change; purchases are never added automatically.</p></div><nav id="about-navigation" class="screen-pager" aria-label="Information pages"></nav><button class="primary-button close-dialog-button">Back to the wardrobe</button></dialog>`;
+  <dialog id="about-dialog" aria-labelledby="about-title"><button class="close-dialog" aria-label="Close information">&times;</button><div id="about-pages"><p class="eyebrow">A NOTE FROM THE EDITOR</p><h2 id="about-title">Your wardrobe.<br><em>A new perspective.</em></h2><p>${wardrobe.length} owned pieces: eight long sleeves, washed blue jeans and black cargos. The original five tops are L; the three new textured tops and both lower sizes are unknown.</p><p>${layeredStyling.description} ${layeredStyling.ownership}</p><p>The realistic adults are fictional AI-generated models. Six textured studies retain generated waffle or ribbed fabric; ten smooth-inner studies locally recolour two new layered poses. These are approximate illustrations, not photographs of your actual garments, personal likenesses, try-ons or evidence of fit. Changing an outfit makes no generation calls. Source production used an image-generation tool, not local inference or verified free credits.</p><p>3D remains parked. Colours, texture, cut and proportions are approximate; sizing remains deferred. Future imagery will favor dusky/brown-skinned fictional Indian models, following your casting direction. Existing imagery predates that request. Add actual garment photographs in Your tools for faithful references.</p><p>Six private tools provide a photo board, actual-wear diary, daily planning and calendar, editable palette/cut matching, bounded travel capsules and purchase comparisons. These use local rules, not semantic image understanding or a weather forecast.</p><p>No account, analytics, remote photo uploads or runtime AI service. Photos stay in this browser's IndexedDB; they do not sync across devices. Clearing browser data can remove them. Export private tools and saved outfits separately. New inventory still requires a reviewed change; purchases are never added automatically.</p></div><nav id="about-navigation" class="screen-pager" aria-label="Information pages"></nav><button class="primary-button close-dialog-button">Back to the wardrobe</button></dialog>`;
 
 app.addEventListener('error', (event) => {
   if (!(event.target instanceof HTMLImageElement)) return;
@@ -129,7 +132,7 @@ function renderGarments(): void {
     && `${item.name} ${item.detail}`.toLowerCase().includes(search.toLowerCase()));
   document.querySelector('#garments')!.innerHTML = items.length ? items.map((item, index) => {
     const selected = (item.category === 'top' ? preferences.outfit.topId : preferences.outfit.bottomId) === item.id;
-    return `<button class="garment-card ${selected ? 'is-wearing' : ''}" data-garment="${item.id}" aria-pressed="${selected}" aria-label="Select ${item.name}"><span class="garment-art">${garmentPhoto(item.id)}<span class="garment-number">${String(index + 1).padStart(2, '0')}</span>${selected ? '<span class="selected-check">SELECTED</span>' : ''}</span><span class="garment-info"><strong>${item.name}</strong><span>${item.category === 'top' ? 'Long sleeve / L' : item.model === 'jeans' ? 'Wide-leg denim / Size unknown' : 'Utility trouser / Size unknown'}</span></span></button>`;
+    return `<button class="garment-card ${selected ? 'is-wearing' : ''}" data-garment="${item.id}" aria-pressed="${selected}" aria-label="Select ${item.name}"><span class="garment-art">${garmentPhoto(item.id)}<span class="garment-number">${String(index + 1).padStart(2, '0')}</span>${selected ? '<span class="selected-check">SELECTED</span>' : ''}</span><span class="garment-info"><strong>${item.name}</strong><span>${item.category === 'top' ? `${item.texture === 'waffle' ? 'Waffle' : item.texture === 'vertical-rib' ? 'Vertical rib' : 'Long sleeve'} / ${item.size ?? 'Size unknown'}` : item.model === 'jeans' ? 'Wide-leg denim / Size unknown' : 'Utility trouser / Size unknown'}</span></span></button>`;
   }).join('') : '<p class="empty-state">No pieces match. Try another search or filter.</p>';
   inventoryPager = new ScreenPager(document.querySelector('#garments')!, document.querySelector('#inventory-pages')!,
     { page: inventoryPage, changed: page => { inventoryPage = page; } });
@@ -157,7 +160,7 @@ function renderOutfit(): void {
   desk.dataset.bottom = look.bottomId;
   desk.innerHTML = [look.topId, look.bottomId].map((id) => `<figure>${garmentPhoto(id)}<figcaption>${getGarment(id).name}</figcaption></figure>`).join('');
   document.querySelector('#look-photo')!.innerHTML = photograph(`looks/${look.topId}--${look.bottomId}`,
-    `Recoloured fictional editorial palette study: ${getGarment(look.topId).name} and ${getGarment(look.bottomId).name}. Not your exact garments or fit.`, 'width="600" height="800"');
+    `Fictional layered palette study: ${getGarment(look.topId).name} and ${getGarment(look.bottomId).name}. ${layeredStyling.description} Outer tee and footwear are reference styling, not inventory. Not your exact garments or fit.`, 'width="600" height="800"');
   const saved = preferences.saved.some((item) => item.topId === look.topId && item.bottomId === look.bottomId);
   const saveButton = document.querySelector<HTMLButtonElement>('#save-look')!;
   saveButton.innerHTML = `${saved ? 'Outfit saved' : 'Save this outfit'} <span aria-hidden="true">${saved ? '&check;' : '&hearts;'}</span>`;

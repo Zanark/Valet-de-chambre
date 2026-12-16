@@ -1,0 +1,35 @@
+# The layered collection
+
+Status: IN_PROGRESS
+Milestone: Three textured owned tops and sixteen layered outfit studies
+Dependencies: 02_DOCUMENTATION.todo, 03_DEPLOYMENT.todo, 08_PREVIEW_AND_COVER_REPAIR.todo
+Purpose: Reflect the supplied waffle/ribbed tops and the owner's tucked-inner,
+untucked-outer streetwear styling without inventing garment ownership or sizes.
+Tasks:
+- Add brown waffle Henley, olive vertical-rib and grey-white vertical-rib tops.
+- Keep original five tops L; new top sizes and lower sizes remain unknown.
+- Prepare new full-body poses, preserve textured fabric and isolate smooth
+  inner sleeves/collars from the outer tee, skin, trousers and background.
+- Label outer tee, sneakers and reference watch as styling, not inventory.
+- Expand recommendation, private-backup and packing capacities consistently.
+- Maintain image-only magazine README, readable guide, book and diary sources.
+- Record future casting: favor dusky/brown-skinned fictional Indian adults.
+- Qualify, publish, and independently observe the exact hosted deployment.
+Acceptance criteria: Ten owned garments, sixteen valid pairs; old saved IDs
+remain valid. No scrolling, privacy regressions, invented sizes, actual-wear
+claims, runtime AI or revived 3D. Required application gates pass.
+Completion evidence: IN PROGRESS. Four actual generation calls produced eight
+model poses and three product studies. No local inference or free-credit claim.
+Initial gradient-background segmentation erased brown sleeves; those original
+backgrounds are retained instead of sacrificing fabric. Initial chroma keying
+also erased dark saturated folds; an explicit brightness/saturation gate fixes
+that failure. Build, fifteen units and twenty-six local Edge cases pass;
+all sixteen previews and three product cards were reviewed on one sheet.
+Five refreshed README pages pass their renderer checks (529312 bytes).
+Exact public deployment/qualification is pending.
+Completion log:
+- 2026-12-16 - Owner supplied three textured tops and explained the layered
+  silhouette. Later requested dusky-skinned models, preferably Indian, henceforth.
+  Earlier generated sheets predate that correction and are not relabelled.
+
+GitHub issue: https://github.com/Zanark/Valet-de-chambre/issues/8

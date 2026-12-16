@@ -1,10 +1,40 @@
 {
-  "edition": "issue-03-standing-valet",
+  "edition": "issue-04-layered-collection",
   "created": "2026-12-16",
-  "method": "Original AI image generation explicitly requested by the project owner, followed by local raster processing. The historical four human editorials were generated together before integration. The later portrait butler was separately generated, re-posed, rejected as a seated draft, then re-posed again from the original standing source to preserve full-body proportions.",
-  "disclosure": "Fictional adult models and approximate garment illustrations. Not photographs of the owner or actual owned garments, a personal try-on, a likeness, or evidence of fit. Original editorials stay fixed. Ten local palette-study derivatives recolour their existing shirts for outfit selection; original clothing construction, pose and lighting remain approximate.",
-  "inputs": "Text descriptions of the confirmed wardrobe. Marketplace reference photographs were not uploaded to the image generator or republished.",
+  "futureCastingDirection": {
+    "requested": "2026-12-16",
+    "direction": "Favor fictional adult Indian models with dusky/brown skin in future outfit imagery. Preserve natural skin texture and lighting.",
+    "scope": "Creative casting direction for this wardrobe project, not an inference about the owner's identity. Earlier generated models are historical assets, not evidence that this direction was already followed."
+  },
+  "method": "Owner-requested image generation followed by local raster processing. Historical magazine and standing-butler lineage remains below. The layered batch used four actual generation calls: two three-person textured sheets, one two-person smooth-inner sheet and one three-garment product sheet. All were generated before their integration.",
+  "disclosure": "Fictional adult models and approximate garment illustrations, not owner photographs, personal likenesses, try-ons or evidence of fit. Six textured layered previews preserve generated waffle/rib pixels; ten smooth-inner previews recolour only sleeves and collar. Outer tee and footwear are styling references, not extra owned items.",
+  "inputs": "Historical magazine assets used text descriptions without uploading marketplace references. For the later layered batch, the owner explicitly supplied garment/style images as generation references: the first two calls used the three textured tops and layered styling image, the smooth-inner call used styling only, and the product sheet used the three top references. These reference originals are not republished.",
   "sources": [
+    {
+      "role": "Three textured layered cargo poses",
+      "imageId": "sha256:4124174f697153708cb743ed002e00863c24c82d0b90d49af45c50f9b1032ccc",
+      "description": "Brown waffle Henley, olive vertical-rib and grey-white vertical-rib inners under charcoal short-sleeve outers; black cargos, full figures and white sneakers. Cyan background replaced locally with neutral paper.",
+      "derivatives": ["looks/brown-waffle--black-cargos.webp", "looks/olive-ribbed--black-cargos.webp", "looks/grey-ribbed--black-cargos.webp"]
+    },
+    {
+      "role": "Three textured layered denim poses",
+      "imageId": "sha256:502040e5f5b28e79460d81c3b160f4d5aafb0f7f81248367abcec7dc41d6c98c",
+      "description": "Three corresponding textured inners and charcoal outers with washed-blue wide-leg jeans. Requested flat cyan did not materialize: original gradient backgrounds are retained, cyan sheet gutters trimmed, and edge background columns extended without stretching the figures. Experimental cutouts removed brown sleeves and were not used.",
+      "derivatives": ["looks/brown-waffle--blue-jeans.webp", "looks/olive-ribbed--blue-jeans.webp", "looks/grey-ribbed--blue-jeans.webp"]
+    },
+    {
+      "role": "Two smooth-inner layered poses",
+      "imageId": "sha256:07c08276c6c866efd7286191e0f0b3497eb1efe4188ab53b8c39aec0f8e58585",
+      "description": "One denim and one cargo pose with smooth pale inner sleeves/collars beneath charcoal oversized short sleeves. Local inner-only recolouring provides the original five top palettes; separate inner/outer/person masks preserve the source skin and other layers.",
+      "derivatives": ["looks/<original-top-id>--blue-jeans.webp", "looks/<original-top-id>--black-cargos.webp"]
+    },
+    {
+      "role": "Three textured product studies",
+      "imageId": "sha256:deb9866b4d0ea08e91a7bebfc10d78809220d880def6c452288d59ecf1d44346",
+      "description": "Generated brown waffle Henley, olive vertical-rib crew neck and grey-white vertical-rib crew neck, isolated on ivory. Cropped and padded locally; no brand, fabric blend or exact fit is inferred.",
+      "derivatives": ["brown-waffle.webp", "olive-ribbed.webp", "grey-ribbed.webp"],
+      "ownerSuppliedProductReferences": ["https://amzn.in/d/03wYb6eD", "https://amzn.in/d/0awZd5hQ", "https://amzn.in/d/0d5pgA6W"]
+    },
     {
       "role": "Current standing stylist-butler portrait",
       "imageId": "sha256:12da8adbfe792f814191fca4c475d870ea40a869194c315ba49f66fb306b6330",
@@ -49,12 +79,22 @@
       "derivatives": ["charcoal-tee.webp", "white-tee.webp", "sand-tee.webp", "lilac-tee.webp", "red-tee.webp", "blue-jeans.webp", "black-cargos.webp"]
     }
   ],
-  "inventoryBoundary": "Only the five confirmed tops and two confirmed lowers are inventory. Generated models, footwear and any other editorial details add no possessions.",
+  "inventoryBoundary": "Eight confirmed long-sleeve tops and two confirmed lowers: ten owned garments, sixteen pairs. Only the original five tops are known L. New textured top and lower sizes remain unknown. The illustrated charcoal short-sleeve outer, white sneakers and reference watch do not establish additional ownership.",
+  "layeredStudies": {
+    "created": "2026-12-16",
+    "script": "scripts/render-layered-previews.py",
+    "manifest": "layered/manifest.json",
+    "outputs": "looks/<owned-top-id>--<owned-bottom-id>.webp, eight tops by two lowers, 600 by 800 pixels",
+    "styling": "Long-sleeve inner tucked into trousers; oversized short-sleeve charcoal outer left untucked. The inner hem is intentionally hidden.",
+    "maskBoundary": "Only the two smooth-inner sources are recoloured. Six textured studies retain generated fabric. Chroma-key background removal requires bright, highly saturated cyan, not merely a cyan hue, to preserve dark/blue clothing. Binary inner masks are disjoint from outer masks and exclude sampled skin/trousers. This is source-specific processing, not universal segmentation.",
+    "costBoundary": "Four actual built-in image-generation calls, not local inference or verified free credits. No additional subscription, runtime inference, API service, model download or dependency was added. Later selection and recolouring run without new generation calls."
+  },
   "paletteStudies": {
+    "status": "Historical unlayered processing. Its active look filenames were superseded by layeredStudies; the script now targets historical-looks/ to avoid replacing current previews. Historical source images and regression masks remain.",
     "created": "2026-12-16",
     "sources": ["story-1200.webp", "movement-1600.webp"],
     "script": "scripts/render-look-previews.py",
-    "outputs": "looks/<owned-top-id>--<owned-bottom-id>.webp, five tops by two lower references",
+    "outputs": "historical-looks/<owned-top-id>--<owned-bottom-id>.webp when explicitly reproduced; five tops by two lower references",
     "method": "Local colour-seeded GrabCut with source-aligned foreground/background constraints, retention of disconnected visible sleeve components, explicit inclusion of the marked sleeve wedge, face/neck/hand exclusions and final enclosed-hole filling. Linear-light luminance-normalized recolouring with a soft highlight shoulder preserves folds before 600-by-800 portrait padding and quality-95 WebP encoding. Full-source binary masks are exported under masks/. No new AI call, weight download or service is used for these ten derivatives.",
     "limits": "Palette illustrations, not accurate fabric reconstruction, personal try-on, actual-wear evidence or guaranteed correspondence with garment colours under other lighting."
   },

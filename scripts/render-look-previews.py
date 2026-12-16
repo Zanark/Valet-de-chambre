@@ -1,10 +1,11 @@
-"""Recolour the source garment, preserving its folds and excluding skin."""
+"""Reproduce the historical unlayered studies without replacing current looks."""
 
 from pathlib import Path
 
 import cv2
 import numpy as np
 from PIL import Image, ImageOps
+from raster_colour import linear, srgb
 
 ROOT = Path(__file__).resolve().parents[1] / "public" / "editorial"
 COLOURS = {
@@ -89,18 +90,8 @@ def garment_mask(rgb, name, spec):
     return foreground | cv2.bitwise_not(exterior)
 
 
-def linear(rgb):
-    value = rgb / 255.0
-    return np.where(value <= .04045, value / 12.92, ((value + .055) / 1.055) ** 2.4)
-
-
-def srgb(value):
-    value = np.clip(value, 0, 1)
-    return np.uint8(np.round(255 * np.where(value <= .0031308, value * 12.92, 1.055 * value ** (1 / 2.4) - .055)))
-
-
 def render():
-    output = ROOT / "looks"
+    output = ROOT / "historical-looks"
     masks = ROOT / "masks"
     output.mkdir(exist_ok=True)
     masks.mkdir(exist_ok=True)

@@ -20,7 +20,7 @@ is explicitly deferred.
 
 A photograph contains more than the thing being described. Sunglasses,
 necklaces, footwear and other garments on a reference model are not evidence
-of ownership. Therefore `wardrobe` in `src/wardrobe.ts` contains exactly seven
+of ownership. The initial `wardrobe` in `src/wardrobe.ts` therefore contained seven
 records. The descriptive names are our labels, not verified marketplace titles,
 brands, fiber compositions or exact color measurements.
 
@@ -100,7 +100,7 @@ Vogue's protected identity or an exact copy of its typeface.
 
 The owner later requested an image-only root README, with every image composed
 like a fashion-magazine page. Five linked raster pages now introduce the cover,
-seven-piece collection, palette stories, six tools and atelier. Typography is
+collection, palette stories, six tools and atelier. Typography is
 part of the local HTML/CSS composition before capture, not Markdown underneath.
 The existing photographs and licensed fonts are reused; making these pages
 does not generate new humans or alter the application.
@@ -112,6 +112,24 @@ hub and its [readable project guide](../../PROJECT-GUIDE.md), preserving setup
 commands, boundaries and maintenance instructions. The visual entrance and
 the teaching book have different jobs; one should not erase the other.
 See S17 for the editable composition, local renderer and byte manifest.
+
+### A layered silhouette does not add ownership
+
+The later collection adds three explicitly owned long sleeves: a brown waffle
+Henley, an olive vertical-rib crew neck and a grey-white vertical-rib crew neck.
+Their sizes were not supplied. The original five remain L; the collection now
+has eight tops and two lowers, yielding sixteen pairs. A new reference explains
+how every top is worn: inner tucked in, oversized charcoal short-sleeve outer
+untucked. The assistant conservatively treats that outer, sneakers and watch as
+styling references, not extra inventory.
+
+This distinction also changes the imagery. Six new textured studies keep their
+generated waffle/rib pixels; two smooth-inner sources provide five locally
+recoloured palettes each. Stable garment IDs preserve existing saves. New cards
+display unknown sizes instead of inheriting L from unrelated tops. A subsequent
+explicit casting preference favors dusky/brown-skinned fictional Indian adults
+for future images; it does not retroactively describe the earlier source batch.
+See S18 and the [layered collection receipt](../../LAYERED-COLLECTION.md).
 
 ### Worked example CH01-W01: admit one top
 

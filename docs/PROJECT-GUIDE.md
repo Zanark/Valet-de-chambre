@@ -6,8 +6,8 @@ The [documentation hub](README.md) links the engineering book and development di
 ### A new point of view on what you own.
 
 A personal wardrobe assistant built around the clothes you already own.
-Open a photographic fashion-magazine cover, explore seven pieces and discover
-ten explained pairings in one non-scrolling viewport. The former 3D presentation is parked.
+Open a photographic fashion-magazine cover, explore ten pieces and discover
+sixteen explained pairings in one non-scrolling viewport. The former 3D presentation is parked.
 
 **Your tools** adds six browser-local workspaces: a garment-photo board,
 actual-wear diary, daily assistant/calendar, inspiration matcher, travel capsule
@@ -26,9 +26,14 @@ The fictional adult and clothes are generated, not the owner or actual garments.
 
 ## A small collection, thoughtfully paired
 
-Five long-sleeve crew-neck tops—charcoal, white, sand, lilac and brick red—plus
-washed blue wide-leg jeans and black cargo trousers. The tops are L; lower
-sizes are unknown. Sizing and fit prediction are deliberately deferred.
+The original five long sleeves—charcoal, white, sand, lilac and brick red—are L.
+The newer brown waffle Henley, olive vertical-rib and grey-white vertical-rib
+long sleeves have unknown sizes, as do the washed-blue wide-leg jeans and
+black cargo trousers. Sizing and fit prediction remain deferred.
+
+All tops follow the supplied layered direction: inner tucked in, oversized
+charcoal short-sleeve outer untucked. That outer tee, white sneakers and the
+reference watch illustrate styling; they are not extra owned inventory.
 
 - Select photographic-style garment cards and compare the selected top/bottom
   in the central photographic palette study, with its name over the model.
@@ -41,20 +46,24 @@ sizes are unknown. Sizing and fit prediction are deliberately deferred.
   for longer collections and forms. There are no nested scrolling panels.
 
 **Realistic imagery, honest limits.** An original full-body stylist-butler
-introduces the wardrobe. Two earlier editorials supply the outfit previews.
-The cover stays fixed; ten locally recoloured derivatives change the central
-preview to the selected palette. These are fictional editorials, not exact
+introduces the wardrobe. Eight new layered poses supply sixteen previews:
+six textured studies retain generated waffle/ribbed fabric, while two smooth-inner
+poses are recoloured into the original five top palettes. The cover stays fixed.
+Future imagery will favor dusky/brown-skinned fictional Indian adults; this
+generated batch predates that later request. These are fictional editorials, not exact
 garment reconstruction or personal try-on. Product images approximate colors
 and silhouettes, not exact garment details or fit. Recommendations use authored
 rules. No account, analytics, remote photo upload, remote fonts or runtime AI/backend.
 Your optional actual photographs are processed and stored locally, not turned
 into fabricated personal try-on pictures. The portrait cover and its pose edits
-used an image-generation tool, not local inference; zero generation credits
-are not claimed. See [the practical edition guide](PRACTICAL-EDITION.md).
+used an image-generation tool, as did the four-call layered source batch:
+not local inference or verified zero-credit production. See
+[the layered collection receipt](LAYERED-COLLECTION.md) and
+[the practical edition guide](PRACTICAL-EDITION.md).
 
 ![A larger outfit preview beside the switchable collection workspace](assets/wardrobe-repair.jpg)
 
-*Actual local desktop view after the rejected three-column composition was
+*Historical local desktop view after the rejected three-column composition was
 replaced. Source-aligned masks protect the models' faces and hands while covering
 the reported sleeve wedge. This is a palette study, not an exact garment try-on.
 See [the repair receipt](PREVIEW-AND-COVER-REPAIR.md).*
@@ -73,9 +82,9 @@ an independent design, not Vogue's branding or its proprietary type.
 
 ![White fashion typography over a dark studio photograph with an angular model pose](assets/magazine-expression.jpg)
 
-*Historical expression story and source for the cargo-trouser palette studies.
+*Historical expression story and source for the earlier unlayered cargo studies.
 All four original human compositions were generated together before integration;
-the ten newer colour studies use local raster processing, not new AI calls.*
+the current layered images come from a later, separately recorded source batch.*
 
 The original black-and-ivory tuxedo-and-bow-tie favicon reflects the wardrobe
 valet identity. See [the single-view source receipt](SINGLE-VIEW-EDITION.md).

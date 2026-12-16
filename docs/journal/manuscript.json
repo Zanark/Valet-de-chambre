@@ -3,11 +3,11 @@
   "title": "A wardrobe, not a shopping list",
   "subtitle": "From a fitting room to a single-screen wardrobe",
   "author": "Valet de chambre development notebook",
-  "edition": "v7-image-only-readme-working",
+  "edition": "v8-layered-collection-working",
   "audience": "private-local",
   "displayOffset": "+05:30",
-  "cutoff": "2026-12-16T23:13:31+05:30",
-  "scopeNote": "This working seventh diary preserves the earlier launches and their contemporaneous uncertainty, mask/layout rejection and standing-butler correction, then records the explicit image-only fashion-magazine README request. Its five editorial images reuse existing assets; readable setup notes survive in a linked companion. Local renderer failures and visual corrections are included. The owner deferred further book/journal page validation: inspecting the requested README images does not claim a newly reviewed PDF. Earlier reviewed editions remain intact. Private references, raw chats, personal photos, context and credentials are excluded. Photographic realism is not personal likeness, exact garment fidelity, fit prediction or owner acceptance.",
+  "cutoff": "2026-12-16T23:56:22+05:30",
+  "scopeNote": "This working eighth diary preserves prior launches and contemporaneous uncertainty, then adds the three textured tops, layered silhouette, actual generation/masking failures and future casting correction. The image-only README and readable guide stay current. The owner deferred further book/journal page validation: inspecting application/README pictures does not claim a newly reviewed PDF. Earlier reviewed editions remain intact. Private references, raw chats, personal photos, context and credentials are excluded. Photographic realism is not personal likeness, exact garment fidelity, fit prediction or owner acceptance.",
   "sources": [
     {"id": "delivery", "path": "docs/DELIVERY.md", "description": "Reviewed first-party V1 evidence, actual correction and remaining limitations."},
     {"id": "product", "path": "docs/book/01-product/chapter.md", "description": "Public-safe interpretation of the supplied garment scope and static-site brief."},
@@ -17,7 +17,8 @@
     {"id": "practical", "path": "docs/PRACTICAL-EDITION.md", "description": "Reviewed first-party scope, six-tool behavior, local storage boundaries, actual implementation corrections and local gates."},
     {"id": "single-view", "path": "docs/SINGLE-VIEW-EDITION.md", "description": "Single-viewport request, typography clarification, local palette processing, original butler icon and actual qualification boundary."},
     {"id": "repair", "path": "docs/PREVIEW-AND-COVER-REPAIR.md", "description": "Owner rejection, actual mask failures, iterative repairs, portrait butler and rejected seated pose, typography correction and bounded qualification."},
-    {"id": "readme", "path": "docs/README.md", "description": "Image-only magazine entrance, readable companion, local renderer and exact asset-manifest boundary."}
+    {"id": "readme", "path": "docs/README.md", "description": "Image-only magazine entrance, readable companion, local renderer and exact asset-manifest boundary."},
+    {"id": "layered", "path": "docs/LAYERED-COLLECTION.md", "description": "Three owned textured tops, layered styling, actual source/mask attempts, capacity fixes, future casting and bounded qualification."}
   ],
   "coverage": [
     {"sourceId": "delivery", "locator": "Local implementation and Publication boundary", "entryIds": ["vdc-public-room", "vdc-first-working-room", "vdc-boundaries"], "note": "Include typecheck and runner failures, their corrections, actual local/public checks and the distinction between deployment and human acceptance. Later edits to the living receipt remain outside this frozen edition."},
@@ -28,9 +29,27 @@
     {"sourceId": "practical", "locator": "Scope; six tools; zero-fee boundary; private recovery; attempts; public release; review deferral", "entryIds": ["vdc-tools-live", "vdc-six-tools"], "note": "Include explicit selection, no additional paid service, limited inference-stack observation, real photographs rather than invented wears, actual corrections, hosted save-test race, independently qualified publication and explicit deferral of further document-page review. Current working source is not relabelled as a reviewed PDF."},
     {"sourceId": "single-view", "locator": "Scope; actual corrections; qualification and publication", "entryIds": ["vdc-one-view-live", "vdc-one-view"], "note": "Include the no-scroll layout, subsequent typography-everywhere correction, over-image pairing titles, local recolouring limitations, original tailoring favicon, real layout defects, local gates, exact-source deployment and independent public checks including the resize-harness correction. No new reviewed PDF or owner acceptance."},
     {"sourceId": "repair", "locator": "Owner rejection; actual corrections; standing valet; qualification; publication", "entryIds": ["vdc-standing-valet", "vdc-standing-valet-live"], "note": "Include face contamination, missing sleeve, disconnected-component and dark-fold failures, final hole ordering, two-pane layout, original/explicitly rejected seated/final standing portrait sequence, real generation-cost limit, foreground-background leakage and joined-word correction. Preserve the local entry's publication uncertainty; the newer entry records exact hosted/public checks. Documentation-page review remains deferred."},
-    {"sourceId": "readme", "locator": "The image-only entrance; editable composition and manifest", "entryIds": ["vdc-readme-issue"], "note": "Include the explicit README-only visual contract, reused photography, local pipeline, actual Windows pipe/CRLF and layout/crop corrections, readable companion and separate PDF-review deferral. No new generation or application behavior is claimed."}
+    {"sourceId": "readme", "locator": "The image-only entrance; editable composition and manifest", "entryIds": ["vdc-readme-issue"], "note": "Include the explicit README-only visual contract, reused photography, local pipeline, actual Windows pipe/CRLF and layout/crop corrections, readable companion and separate PDF-review deferral. No new generation or application behavior is claimed."},
+    {"sourceId": "layered", "locator": "What changed; images and actual attempts; state and capacity; qualification; publication", "entryIds": ["vdc-layered-collection"], "note": "Include unknown new sizes, inner/outer ownership distinction, four actual generation calls, lost brown sleeves, dark chroma holes, corrected fixtures, enlarged private capacities, new model preference, local qualification and separate publication/owner acceptance."}
   ],
   "entries": [
+    {
+      "id": "vdc-layered-collection",
+      "when": "2026-12-16T23:56+05:30",
+      "heading": "The sleeves tell the story",
+      "paragraphs": [
+        "With the magazine entrance finished, the owner brought three more tops: brown waffle, olive ribs and a greyish white with fine vertical lines. Then came the detail that changed every outfit picture. These were inner layers, tucked into the trousers beneath an oversized charcoal short-sleeve tee left untucked. The contrast belonged at the sleeves and collar, not across the whole torso. A streetwear reference made that silhouette concrete without automatically turning its sneakers, watch or outer tee into confirmed possessions.",
+        "The collection grew to ten pieces and sixteen pairings. The original five tops stayed L; the new sizes remained unknown instead of inheriting a convenient label. Four generation calls supplied new layered poses and product studies before integration. Six textured looks retained generated waffle or ribs, while two smooth-inner sources supplied the older five colours. That kept the older tops from acquiring someone else's fabric pattern. It was generated illustration, not local inference or a verified free-credit process.",
+        "A plain background was supposed to make masking easier. One sheet ignored that instruction and produced soft gradients. A cutout then swallowed the brown sleeves because they resembled the background. Keeping that background was more honest than publishing a missing armful of cloth. The cyan sheets failed differently: a hue rule mistook dark blue and black folds for background, leaving holes through the trousers. Adding a brightness requirement repaired those source-specific holes without pretending to solve segmentation for every photograph.",
+        "The checks needed care too. One new sample called the cyan gap between crossed legs a trouser pixel; reading its actual RGB corrected the fixture, not the image. A packing test expected all ten pieces even though nine already covered its fourteen days. The algorithm's smaller case was right. A separate ten-piece snapshot then checked the real backup-capacity requirement. Laundry, blocked pairings, packing inputs and saved snapshots all had to grow with the collection, or a new garment could appear correctly and still break the next private-data reload.",
+        "While that work was underway, the owner added a casting direction: dusky-skinned models, preferably Indian, henceforth. Future fictional adult imagery follows it. The already generated sheets do not retroactively become Indian models, and darkening their skin would not establish that identity. At the local cutoff, the build, fifteen units and twenty-six disposable Edge cases passed; all sixteen images decoded, new selections survived reload and the non-scrolling room stayed usable. The magazine README was refreshed around the larger collection. Exact public deployment and the owner's appearance judgment remained separate, while book and diary page review stayed deliberately postponed."
+      ],
+      "evidence": [{"sourceId": "layered", "locator": "Ownership; actual failed masks and fixtures; current image/state boundaries and local qualification"}],
+      "capabilities": [
+        {"state": "verified", "text": "Ten owned pieces and sixteen layered studies; unknown new sizes, stable old IDs, expanded private capacities, new-garment persistence and all required local gates."},
+        {"state": "planned", "text": "Exact public deployment/qualification and owner appearance acceptance remain separate; future casting direction is recorded without relabelling existing imagery. PDF review is deferred."}
+      ]
+    },
     {
       "id": "vdc-readme-issue",
       "when": "2026-12-16T23:13+05:30",

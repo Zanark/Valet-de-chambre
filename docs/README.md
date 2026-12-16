@@ -9,6 +9,10 @@ selectable-text overview, limitations, setup commands and maintenance notes.
 The root README is the product showcase. The numbered files under `TODO` are
 delivery tracking, not substitutes for either reading artifact.
 
+The [layered collection receipt](LAYERED-COLLECTION.md) records the current
+ten-piece inventory, sixteen studies, styling-versus-ownership boundary,
+actual masking failures and future casting direction.
+
 ## The image-only entrance
 
 The root README is five linked, original fashion-magazine page images:

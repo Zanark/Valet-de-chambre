@@ -80,6 +80,31 @@ surrounding lettering areas. The new cover used image-generation calls;
 that does not change the tools' no-runtime-inference boundary or imply free
 generation.
 
+### A new pose is a new mask, not a new tint
+
+The later layered collection deliberately uses new sources. Six textured
+studies retain their generated waffle/ribbed fabric; two smooth-inner sources
+provide ten palette derivatives. Only the latter need colour replacement.
+Their inner sleeve/collar masks are separate from the outer-shirt masks.
+The outer tee, white sneakers and reference watch remain styling references,
+not new owned records.
+
+The flat cyan studio background makes separation easier, but hue alone is not
+enough. A dark denim pixel can have a cyan hue and high relative saturation
+while remaining almost black. Requiring high brightness as well as saturation
+prevents those cloth holes in these sheets. Changed-condition retry: the
+textured denim generation ignored the flat-background instruction. A cutout
+then lost brown sleeves into a similarly coloured gradient. Retaining that
+original background preserves more truthful garment pixels than publishing a
+damaged cutout. Source-specific thresholds are not a general recognition model.
+
+Regression checks therefore inspect new inner/outer disjointness, positive
+collar/sleeve pixels, negative skin/outer/trouser pixels and protected pants in
+the person mask. Historical marked-sleeve tests remain historical. A successful
+decode still cannot establish masking quality. See S18 for actual attempts,
+the original generation-input boundary and the casting correction for future
+fictional Indian models with dusky/brown skin; existing people are not relabelled.
+
 ![A selected photo crosses a local processing boundary before a revision-checked private commit.](../../assets/private-flow.svg)
 
 *The new private state is separate from the magazine's legacy preferences.

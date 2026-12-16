@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { bounds, click, enter, screen } from './viewport-helpers';
 
-test('garment masks cover the reported sleeve wedge and protect faces, necks and hands', async ({ page }) => {
+test('historical garment masks retain the reported sleeve and protected-skin regressions', async ({ page }) => {
   await page.goto('./');
   const checks = await page.evaluate(async () => {
     const cases = [
@@ -36,6 +36,74 @@ test('garment masks cover the reported sleeve wedge and protect faces, necks and
     return failures;
   });
   expect(checks).toEqual([]);
+});
+
+test('layered inner masks cover both sleeves without changing skin, outer tee or trousers', async ({ page }) => {
+  await page.goto('./');
+  const failures = await page.evaluate(async () => {
+    const failures: string[] = [];
+    for (const [bottom, cloth, protectedPixels] of [
+      ['blue-jeans', [[263, 390], [525, 385], [370, 179]], [[370, 100], [380, 150], [250, 535], [532, 495], [390, 300], [400, 650], [100, 200]]],
+      ['black-cargos', [[222, 400], [490, 420], [375, 189]], [[365, 100], [360, 165], [225, 520], [500, 530], [360, 300], [380, 650], [100, 200]]],
+    ] as const) {
+      const read = async (role: string) => {
+        const response = await fetch(new URL(`editorial/layered/smooth--${bottom}-${role}.png`, document.baseURI));
+        if (!response.ok) throw new Error(`Missing ${bottom}/${role} mask`);
+        const image = await createImageBitmap(await response.blob());
+        const canvas = new OffscreenCanvas(image.width, image.height);
+        const context = canvas.getContext('2d')!;
+        context.drawImage(image, 0, 0); image.close();
+        return { width: canvas.width, data: context.getImageData(0, 0, canvas.width, canvas.height).data };
+      };
+      const inner = await read('inner'), outer = await read('outer'), person = await read('person');
+      for (const [x, y] of cloth) {
+        if (inner.data[(y * inner.width + x) * 4] !== 255) failures.push(`${bottom}: missed inner at ${x},${y}`);
+      }
+      for (const [x, y] of protectedPixels) {
+        if (inner.data[(y * inner.width + x) * 4] !== 0) failures.push(`${bottom}: painted protected point ${x},${y}`);
+      }
+      for (let i = 0; i < inner.data.length; i += 4) {
+        if (inner.data[i] && outer.data[i]) { failures.push(`${bottom}: overlapping garment masks`); break; }
+      }
+      for (const [x, y] of [[350, 600], [380, 800], [360, 300]]) {
+        if (person.data[(y * person.width + x) * 4] !== 255) failures.push(`${bottom}: chroma key erased cloth ${x},${y}`);
+      }
+    }
+    return failures;
+  });
+  expect(failures).toEqual([]);
+});
+
+test('new textured tops have unknown sizes, layered studies and all sixteen readable previews', async ({ page }) => {
+  await page.goto('./'); await enter(page);
+  for (const id of ['brown-waffle', 'olive-ribbed', 'grey-ribbed']) {
+    await page.locator('#search').fill(id === 'brown-waffle' ? 'waffle' : id === 'olive-ribbed' ? 'olive' : 'grey-white');
+    const card = page.locator(`[data-garment="${id}"]`);
+    await expect(card).toContainText('Size unknown');
+    await click(page, card);
+    await expect(page.locator('#look-photo img')).toHaveAttribute('src', new RegExp(id));
+    await expect(page.locator('#look-photo img')).toHaveAttribute('alt', /inner tucked in.*outer untucked/);
+    await expect(page.locator('.look-bottom')).toContainText('REFERENCE STYLING, NOT INVENTORY');
+  }
+  const decoded = await page.evaluate(async () => {
+    const results: string[] = [];
+    for (const top of ['charcoal-tee', 'white-tee', 'sand-tee', 'lilac-tee', 'red-tee', 'brown-waffle', 'olive-ribbed', 'grey-ribbed']) {
+      for (const bottom of ['blue-jeans', 'black-cargos']) {
+        const path = `editorial/looks/${top}--${bottom}.webp`;
+        const response = await fetch(new URL(path, document.baseURI));
+        if (!response.ok) throw new Error(`Missing ${path}`);
+        const image = await createImageBitmap(await response.blob());
+        if (image.width !== 600 || image.height !== 800) throw new Error(`Wrong dimensions: ${path}`);
+        image.close(); results.push(path);
+      }
+    }
+    return results;
+  });
+  expect(decoded).toHaveLength(16);
+  await page.locator('#save-look').click(); await page.reload(); await enter(page);
+  await expect(page.locator('#selected-look')).toHaveAttribute('data-top', 'grey-ribbed');
+  await expect(page.locator('#save-look')).toContainText('Outfit saved');
+  await bounds(page);
 });
 
 test('magazine entrance opens a centered photographic outfit with matching title and persistent saves', async ({ page }) => {
@@ -127,7 +195,7 @@ for (const size of [{ width: 1440, height: 900 }, { width: 390, height: 844 }, {
 
 test('filters, keyboard selection, locked recommendations and export remain available through screens', async ({ page }) => {
   await page.goto('./'); await enter(page);
-  await page.locator('[data-category=top]').click(); await expect(page.locator('.garment-card')).toHaveCount(5);
+  await page.locator('[data-category=top]').click(); await expect(page.locator('.garment-card')).toHaveCount(8);
   await page.locator('#search').fill('lilac'); await expect(page.locator('.garment-card')).toHaveCount(1);
   await (await screen(page, page.locator('[data-garment=lilac-tee]'))).focus(); await page.keyboard.press('Enter');
   await expect(page.locator('#current-title')).toContainText('Pastel');

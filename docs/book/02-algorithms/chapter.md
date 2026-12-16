@@ -1,5 +1,5 @@
 <a id="ch02"></a>
-# 2. Ten possibilities, not a black box
+# 2. Sixteen possibilities, not a black box
 
 **Question:** How can a tiny wardrobe offer useful suggestions without pretending
 to have an AI stylist?
@@ -10,8 +10,8 @@ predict what happens when two filters have no common result.
 ## The Cartesian product is enough
 
 A Cartesian product lists every choice from one collection paired with every
-choice from another. Here there are five tops and two bottoms, so the complete
-candidate set has five times two, or ten, elements. Every candidate contains
+choice from another. Here there are eight tops and two bottoms, so the complete
+candidate set has eight times two, or sixteen, elements. Every candidate contains
 one owned top ID and one owned bottom ID. That is the algorithm's invariant:
 filtering and sorting may remove or reorder candidates, but must never invent
 a garment or exchange the two categories.
@@ -34,7 +34,7 @@ the owner's destination.
 ### Worked example CH02-W01: minimal with sand locked
 
 Start with `sand-tee` selected and the top lock enabled. The generator still
-forms the ten candidate pairs. The lock removes the eight pairs whose top is
+forms the sixteen candidate pairs. The lock removes the fourteen pairs whose top is
 not sand. The `minimal` mood then removes the sand-and-denim pair, which is
 classified as everyday. One result remains: sand with black cargos, titled
 "Grounded in sand."
@@ -59,7 +59,7 @@ that violates the lock? [See the answer after attempting.](#ch02-a01)
 ## Data structures and cost
 
 The inventory is a small array because it is read in presentation order and
-contains seven objects. Lookup uses `find`; no index is required to meet this
+contains ten objects. Lookup uses `find`; no index is required to meet this
 bounded workload. Rules are a record keyed by top color family and the two
 known bottom families. This compact record also exposes an extension boundary:
 a third bottom family needs deliberate rules. It must not be silently treated
@@ -68,8 +68,8 @@ as black because the current implementation knows only denim and black.
 With T tops, B bottoms and P = T × B pairs, candidate construction takes work
 proportional to P and allocates P results. Filtering is linear in P; sorting
 costs O(P log P) comparisons under the usual comparison-sort model. The current
-array filtering inside each top iteration also scans the seven records.
-For seven pieces this cost is negligible. For thousands, precompute categories
+array filtering inside each top iteration also scans the ten records.
+For ten pieces this cost is negligible. For thousands, precompute categories
 and consider stable maps before changing the product behavior.
 
 The stopping condition is finite and simple: every top has been paired with

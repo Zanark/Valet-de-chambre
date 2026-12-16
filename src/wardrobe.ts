@@ -4,10 +4,11 @@ export type Garment = {
   name: string;
   category: Category;
   color: string;
-  family: 'charcoal' | 'white' | 'sand' | 'lilac' | 'red' | 'denim' | 'black';
+  family: 'charcoal' | 'white' | 'sand' | 'lilac' | 'red' | 'brown' | 'olive' | 'grey' | 'denim' | 'black';
   detail: string;
   size: string | null;
   model: 'long-sleeve' | 'jeans' | 'cargo';
+  texture?: 'waffle' | 'vertical-rib';
 };
 
 // Only the garments identified by the owner are inventory, not the models' accessories.
@@ -17,9 +18,17 @@ export const wardrobe: Garment[] = [
   { id: 'sand-tee', name: 'Sand long sleeve', category: 'top', color: '#c4a16d', family: 'sand', detail: 'Relaxed fit · Crew neck', size: 'L', model: 'long-sleeve' },
   { id: 'lilac-tee', name: 'Lilac long sleeve', category: 'top', color: '#d3bfdd', family: 'lilac', detail: 'Relaxed fit · Crew neck', size: 'L', model: 'long-sleeve' },
   { id: 'red-tee', name: 'Brick red long sleeve', category: 'top', color: '#b73540', family: 'red', detail: 'Relaxed fit · Crew neck', size: 'L', model: 'long-sleeve' },
+  { id: 'brown-waffle', name: 'Brown waffle long sleeve', category: 'top', color: '#65503e', family: 'brown', detail: 'Waffle grid texture · Henley neckline', size: null, model: 'long-sleeve', texture: 'waffle' },
+  { id: 'olive-ribbed', name: 'Olive green ribbed long sleeve', category: 'top', color: '#4d5744', family: 'olive', detail: 'Fine vertical ribs · Crew neck', size: null, model: 'long-sleeve', texture: 'vertical-rib' },
+  { id: 'grey-ribbed', name: 'Grey-white ribbed long sleeve', category: 'top', color: '#c9cbcd', family: 'grey', detail: 'Silver-grey / greyish white · Fine vertical ribs', size: null, model: 'long-sleeve', texture: 'vertical-rib' },
   { id: 'blue-jeans', name: 'Washed blue jeans', category: 'bottom', color: '#7890a8', family: 'denim', detail: 'Washed denim · Wide leg', size: null, model: 'jeans' },
   { id: 'black-cargos', name: 'Black cargo trousers', category: 'bottom', color: '#292b2c', family: 'black', detail: 'Utility pockets · Straight leg', size: null, model: 'cargo' },
 ];
+
+export const layeredStyling = {
+  description: 'Long-sleeve inner tucked in; oversized charcoal short-sleeve outer untucked.',
+  ownership: 'The outer tee and white sneakers illustrate the styling reference; they are not added to owned inventory. The reference watch is not inventoried.',
+};
 
 export type Outfit = { topId: string; bottomId: string };
 export type Recommendation = Outfit & { title: string; mood: string; reason: string; score: number };
@@ -27,24 +36,36 @@ export type Mood = 'all' | 'everyday' | 'minimal' | 'statement';
 
 const pairings: Record<string, { denim: [number, string, string, Mood]; black: [number, string, string, Mood] }> = {
   charcoal: {
-    denim: [94, 'Off-duty, on point', 'Washed blue breaks up the deep charcoal. The relaxed sleeves and wide denim keep the silhouette easy and balanced.', 'everyday'],
-    black: [87, 'After hours', 'Charcoal and black create a quiet tonal look. Cargo pockets add structure without introducing another color.', 'minimal'],
+    denim: [94, 'Off-duty, on point', 'Washed blue breaks up the tonal charcoal layers. Keep the long-sleeve inner tucked and the short-sleeve outer loose over the wide denim.', 'everyday'],
+    black: [87, 'After hours', 'Charcoal sleeves, an oversized charcoal outer and black cargos create a quiet tonal look. Utility pockets add structure without another colour.', 'minimal'],
   },
   white: {
-    denim: [98, 'The everyday classic', 'A clean white crew neck lets washed denim do the talking. The light-and-blue contrast is simple, fresh, and easy to repeat.', 'everyday'],
-    black: [96, 'A little contrast', 'White against black makes a crisp two-tone outfit. Utility pockets give the simplest palette a little more character.', 'minimal'],
+    denim: [98, 'The everyday classic', 'White inner sleeves brighten the charcoal outer tee and washed denim. Tuck the inner, leave the outer untucked, and let the light-and-blue contrast stay easy.', 'everyday'],
+    black: [96, 'A little contrast', 'White sleeves stand out beneath charcoal short sleeves, with black cargos anchoring the contrast. Utility pockets keep the layered palette from feeling too plain.', 'minimal'],
   },
   sand: {
-    denim: [93, 'A warmer kind of blue', 'Warm sand and cool washed blue give each other room. Two relaxed shapes make this a natural everyday pairing.', 'everyday'],
-    black: [97, 'Grounded in sand', 'Black grounds the warm sand tone and brings out its texture. A soft top meets the sharper detail of cargo pockets.', 'minimal'],
+    denim: [93, 'A warmer kind of blue', 'Sand inner sleeves add warmth between the charcoal outer and cool washed denim. Keep the tucked inner hidden beneath the relaxed outer hem.', 'everyday'],
+    black: [97, 'Grounded in sand', 'Black grounds the warm sand sleeves beneath the charcoal outer tee. The untucked outer hem meets the sharper utility detail of cargo pockets.', 'minimal'],
   },
   lilac: {
-    denim: [96, 'Soft spot', 'Lilac and faded blue share a soft, cool palette. The low contrast makes the color feel relaxed rather than loud.', 'everyday'],
-    black: [92, 'Pastel, with an edge', 'Black cargos anchor the pale lilac, so the top becomes the focal point. Soft color, a little utility, no extra noise.', 'statement'],
+    denim: [96, 'Soft spot', 'Lilac sleeves and faded blue share a soft, cool palette, framed by the charcoal outer tee. The colour accents stay relaxed rather than loud.', 'everyday'],
+    black: [92, 'Pastel, with an edge', 'Black cargos and the charcoal outer frame pale lilac inner sleeves. Pastel becomes an accent rather than a full-torso block of colour.', 'statement'],
   },
   red: {
-    denim: [91, 'Take the scenic route', 'Brick red brings warmth to washed blue. Keeping both pieces relaxed makes the stronger color feel casual.', 'statement'],
-    black: [95, 'A good first impression', 'Deep black gives brick red a clear stage. The red is the statement; the rest of the palette stays deliberately quiet.', 'statement'],
+    denim: [91, 'Take the scenic route', 'Brick-red sleeves bring warmth to washed blue beneath the charcoal outer tee. Tuck only the inner to keep the stronger colour casual.', 'statement'],
+    black: [95, 'A good first impression', 'Deep black and the charcoal outer give brick-red sleeves a clear stage. The inner colour is the accent; the outer hem stays loose.', 'statement'],
+  },
+  brown: {
+    denim: [94, 'Coffee, with a little blue', 'Brown waffle sleeves add warmth beneath the charcoal outer tee. Washed blue denim keeps this layered streetwear palette relaxed; tuck the inner, not the outer.', 'everyday'],
+    black: [97, 'Texture after dark', 'Chocolate waffle sleeves soften charcoal and black without a loud colour break. The untucked outer tee and loose cargos retain the layered silhouette.', 'minimal'],
+  },
+  olive: {
+    denim: [95, 'An olive kind of day', 'Fine olive ribs introduce muted colour at the sleeves beneath the charcoal outer tee. Washed blue jeans keep the layers easy and casual.', 'everyday'],
+    black: [96, 'Quiet utility', 'Olive ribbed sleeves and black cargos share an understated utility mood. Keep the inner tucked and the charcoal short-sleeve outer loose.', 'minimal'],
+  },
+  grey: {
+    denim: [96, 'Silver lining', 'Grey-white ribbed sleeves brighten the charcoal outer tee while washed denim adds a soft blue contrast. The visible ribs make the layering intentional.', 'everyday'],
+    black: [97, 'The layered original', 'Silver-grey ribbed sleeves contrast with the oversized charcoal outer and washed-black cargo silhouette in your styling reference. Tuck only the inner layer.', 'minimal'],
   },
 };
 

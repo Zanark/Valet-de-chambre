@@ -1,0 +1,104 @@
+{
+  "method": "Eight generated source crops. Only the two smooth-inner bases are recoloured, using separate person, inner and outer masks. Six textured studies retain generated fabric pixels. Textured denim retains its gradient background because experimental cutouts removed brown sleeves.",
+  "sourceFiles": [
+    {
+      "key": "brown-waffle--black-cargos",
+      "size": [
+        512,
+        1024
+      ],
+      "innerPixels": null,
+      "outerPixels": null,
+      "background": "chroma-keyed to paper",
+      "recoloured": false
+    },
+    {
+      "key": "olive-ribbed--black-cargos",
+      "size": [
+        512,
+        1024
+      ],
+      "innerPixels": null,
+      "outerPixels": null,
+      "background": "chroma-keyed to paper",
+      "recoloured": false
+    },
+    {
+      "key": "grey-ribbed--black-cargos",
+      "size": [
+        512,
+        1024
+      ],
+      "innerPixels": null,
+      "outerPixels": null,
+      "background": "chroma-keyed to paper",
+      "recoloured": false
+    },
+    {
+      "key": "brown-waffle--blue-jeans",
+      "size": [
+        512,
+        1024
+      ],
+      "innerPixels": null,
+      "outerPixels": null,
+      "background": "generated gradient retained; no person cutout",
+      "recoloured": false
+    },
+    {
+      "key": "olive-ribbed--blue-jeans",
+      "size": [
+        512,
+        1024
+      ],
+      "innerPixels": null,
+      "outerPixels": null,
+      "background": "generated gradient retained; no person cutout",
+      "recoloured": false
+    },
+    {
+      "key": "grey-ribbed--blue-jeans",
+      "size": [
+        512,
+        1024
+      ],
+      "innerPixels": null,
+      "outerPixels": null,
+      "background": "generated gradient retained; no person cutout",
+      "recoloured": false
+    },
+    {
+      "key": "smooth--blue-jeans",
+      "size": [
+        768,
+        1024
+      ],
+      "innerPixels": 13184,
+      "outerPixels": 67633,
+      "background": "chroma-keyed to paper",
+      "recoloured": true
+    },
+    {
+      "key": "smooth--black-cargos",
+      "size": [
+        768,
+        1024
+      ],
+      "innerPixels": 12777,
+      "outerPixels": 70346,
+      "background": "chroma-keyed to paper",
+      "recoloured": true
+    }
+  ],
+  "sourceSheetSha256": {
+    "cargo": "4124174f697153708cb743ed002e00863c24c82d0b90d49af45c50f9b1032ccc",
+    "denim": "502040e5f5b28e79460d81c3b160f4d5aafb0f7f81248367abcec7dc41d6c98c",
+    "smooth": "07c08276c6c866efd7286191e0f0b3497eb1efe4188ab53b8c39aec0f8e58585",
+    "products": "deb9866b4d0ea08e91a7bebfc10d78809220d880def6c452288d59ecf1d44346"
+  },
+  "outputSize": [
+    600,
+    800
+  ],
+  "casting": "Historical generated batch predates the subsequent request to favor dusky/brown-skinned fictional Indian models in future images. No skin recolouring."
+}

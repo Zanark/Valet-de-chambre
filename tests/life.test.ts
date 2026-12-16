@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { addWear, assessPurchase, buildCapsule, dailyLooks, initialLife, matchInspiration, outfitKey, today, validateLife } from '../src/life';
+import { recommendations, wardrobe } from '../src/wardrobe';
 
 describe('private daily wardrobe rules', () => {
   it('excludes laundry, blocked pairs, skipped ideas and the previous recorded top without inventing substitutes', () => {
@@ -9,7 +10,7 @@ describe('private daily wardrobe rules', () => {
     state.blocked = ['sand-tee--blue-jeans'];
     state.skipped = [{ date: '2020-01-02', key: 'lilac-tee--blue-jeans' }];
     const looks = dailyLooks(state, '2020-01-02', 'all', true);
-    expect(looks.map(l => l.topId).sort()).toEqual(['charcoal-tee', 'red-tee']);
+    expect(looks.map(l => l.topId).sort()).toEqual(['brown-waffle', 'charcoal-tee', 'grey-ribbed', 'olive-ribbed', 'red-tee']);
     state.laundry.push('blue-jeans');
     expect(dailyLooks(state, '2020-01-02', 'all', false)).toEqual([]);
   });
@@ -34,7 +35,7 @@ describe('small exact packing problem', () => {
   });
   it('reroutes an earlier pairing to satisfy both garment capacities under bans', () => {
     const state = initialLife();
-    state.laundry = ['charcoal-tee', 'lilac-tee', 'red-tee'];
+    state.laundry = wardrobe.filter(g => g.category === 'top' && !['white-tee', 'sand-tee'].includes(g.id)).map(g => g.id);
     state.blocked = ['sand-tee--black-cargos'];
     const result = buildCapsule(state, { days: 2, limit: 4, topWears: 1, bottomWears: 1, repeat: false, mood: 'all' });
     expect(result.outfits.map(outfitKey).sort()).toEqual(['sand-tee--blue-jeans', 'white-tee--black-cargos']);
@@ -66,6 +67,18 @@ describe('transparent inspiration and purchase checks', () => {
   });
 });
 describe('private backup trust boundary', () => {
+  it('round-trips the expanded laundry, blocked pairs and ten-piece packing snapshot', () => {
+    const state = initialLife();
+    const capsule = buildCapsule(state, { days: 14, limit: 10, topWears: 2, bottomWears: 7, repeat: false, mood: 'all' });
+    expect(capsule.outfits).toHaveLength(14);
+    expect(capsule.garments).toHaveLength(9);
+    expect(capsule.outfits.some(g => g.topId === 'olive-ribbed')).toBe(true);
+    state.capsules = [{ ...capsule, id: 'expanded', name: 'Layered trip plus a spare', garments: wardrobe.map(g => g.id) }];
+    state.laundry = wardrobe.map(g => g.id);
+    state.blocked = recommendations().map(outfitKey);
+    expect(validateLife(JSON.parse(JSON.stringify(state)))).toEqual(state);
+    expect(dailyLooks(state, '2020-01-02', 'all', false)).toEqual([]);
+  });
   it('rejects invalid photo URLs, broken garment references and duplicated calendar identities', () => {
     expect(validateLife(initialLife()).version).toBe(1);
     expect(() => validateLife({ ...initialLife(), photos: { reference: 'https://remote.example/photo.png' } })).toThrow('invalid');

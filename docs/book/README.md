@@ -7,7 +7,8 @@ Read [the last reviewed offline HTML edition](editions/v2-magazine/index.html) o
 [original V1 edition](editions/v1-reviewed/index.html) remains unchanged.
 
 The living manuscript below now includes the six private tools and packing
-algorithm, plus the single-view presentation and locally recoloured previews.
+algorithm, plus the single-view presentation, ten-piece layered collection
+and sixteen photographic studies.
 On 16 December the owner requested documentation data now and
 document-page validation later. New render candidates remain private;
 these updated chapters are not claimed to be a newly reviewed PDF edition.
@@ -19,7 +20,7 @@ or exact packing in 7. Explained answers live after an
 attempt boundary inside each chapter, with links back to their questions.
 
 1. [The wardrobe is the product](01-product/chapter.md)
-2. [Ten possibilities, not a black box](02-algorithms/chapter.md)
+2. [Sixteen possibilities, not a black box](02-algorithms/chapter.md)
 3. [Clothes that occupy space](03-geometry/chapter.md)
 4. [A browser that remembers honestly](04-state/chapter.md)
 5. [From a checkout to a public fitting room](05-delivery/chapter.md)

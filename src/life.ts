@@ -40,8 +40,8 @@ export function validateLife(value: unknown): LifeState {
     || !record(value.photos) || Object.keys(value.photos).length > 40
     || !Object.entries(value.photos).every(([key, data]) => id(key) && photoData(data))
     || !list(value.referenceColors, 5, hex)
-    || !list(value.laundry, 7, garmentId)
-    || !list(value.blocked, 10, v => typeof v === 'string' && pairKeys.has(v))
+    || !list(value.laundry, wardrobe.length, garmentId)
+    || !list(value.blocked, pairKeys.size, v => typeof v === 'string' && pairKeys.has(v))
     || !list(value.skipped, 100, v => record(v) && validDate(v.date) && typeof v.key === 'string' && pairKeys.has(v.key))
     || !list(value.boards, 30, v => record(v) && id(v.id) && text(v.name, 100)
       && Array.isArray(v.positions) && v.positions.length === 4 && v.positions.every(n => typeof n === 'number' && Number.isFinite(n) && n >= 0 && n <= 100) && validOutfit(v))
@@ -52,7 +52,7 @@ export function validateLife(value: unknown): LifeState {
     || !list(value.capsules, 15, v => record(v) && id(v.id) && text(v.name, 100)
       && Number.isInteger(v.requested) && Number(v.requested) >= 1 && Number(v.requested) <= 14
       && Number.isInteger(v.possible) && Number(v.possible) >= 1 && Number(v.possible) <= pairKeys.size
-      && list(v.garments, 7, garmentId) && Array.isArray(v.outfits) && v.outfits.length <= 14
+      && list(v.garments, wardrobe.length, garmentId) && Array.isArray(v.outfits) && v.outfits.length <= 14
       && v.outfits.length > 0 && v.outfits.length <= Number(v.requested)
       && new Set(v.outfits.filter(validOutfit).map(outfitKey)).size <= Number(v.possible)
       && v.outfits.every(o => validOutfit(o) && Array.isArray(v.garments) && v.garments.includes(o.topId) && v.garments.includes(o.bottomId)))) {
@@ -108,8 +108,8 @@ type CapsuleOptions = { days: number; limit: number; topWears: number; bottomWea
 export function buildCapsule(state: LifeState, options: CapsuleOptions): { garments: string[]; outfits: Outfit[]; possible: number; requested: number } {
   const { days, limit, topWears, bottomWears, repeat, mood } = options;
   if (![days, limit, topWears, bottomWears].every(Number.isInteger) || days < 1 || days > 14
-    || limit < 2 || limit > 7 || topWears < 1 || topWears > 14 || bottomWears < 1 || bottomWears > 14) {
-    throw new Error('Use 1-14 days/wears and a garment limit of 2-7.');
+    || limit < 2 || limit > wardrobe.length || topWears < 1 || topWears > 14 || bottomWears < 1 || bottomWears > 14) {
+    throw new Error(`Use 1-14 days/wears and a garment limit of 2-${wardrobe.length}.`);
   }
   const looks = available(state, mood);
   let best = { garments: [] as string[], outfits: [] as Outfit[], possible: 0, requested: days };

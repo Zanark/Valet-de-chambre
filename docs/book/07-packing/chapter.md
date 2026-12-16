@@ -1,7 +1,7 @@
 <a id="ch07"></a>
 # 7. A small suitcase is a flow problem
 
-**Question:** Can seven garments really cover the requested trip under the
+**Question:** Can ten garments really cover the requested trip under the
 stated wear limits?
 
 Learn how exhaustive subset search and a small residual network answer that
@@ -10,13 +10,13 @@ an incomplete trip is complete.
 
 ## Separate choosing pieces from assigning days
 
-A capsule has two decisions. First choose a subset of the seven owned pieces
+A capsule has two decisions. First choose a subset of the ten owned pieces
 whose count is within the packing limit. Then assign compatible top-bottom
 pairs, respecting per-top and per-bottom wear budgets. Laundry, blocked pairs
 and style filter the choices before packing. Identical outfits can repeat
 only when explicitly permitted. No automatic laundry cycle is inferred.
 
-There are `2^7 - 1 = 127` nonempty subsets, so enumerating them is a simpler
+There are now `2^10 - 1 = 1023` nonempty subsets (formerly 127), so enumerating them remains a simpler
 choice than a general optimization service. Each subset is evaluated exactly
 within this tiny model. The preferred result maximizes covered days, then
 minimizes packed pieces, then maximizes the number of distinct compatible
@@ -87,9 +87,17 @@ the matrix has `V = G + 2` nodes. Breadth-first search scans at most `V^2`
 matrix entries per unit augmentation, and the requested day bound `D`
 limits the number of augmentations. A useful upper bound under this
 implementation is `O(2^G * D * V^2)` time plus small subset/choice filtering;
-the network uses `O(V^2)` auxiliary space. Here `G=7` and `D<=14`.
+the network uses `O(V^2)` auxiliary space. Here `G=10` and `D<=14`.
 Exponential subset enumeration is justified by that named small bound, not a
 general recommendation for a wardrobe of hundreds of pieces.
+
+The ten-piece input limit, laundry and blocked-pair validation derive from the
+current inventory/pair set, not historical constants seven and ten. This prevents
+a valid all-laundry state or all-sixteen blocked list from failing its next load.
+For fourteen days, two wears per top and seven per bottom, nine packed garments
+already suffice: seven tops and both trousers. A limit of ten is an upper bound,
+not an instruction to pack a needless eighth top. The regression also restores
+an explicit ten-piece snapshot including a spare; old snapshots remain valid.
 
 Extraction subtracts residual capacity from each original top-bottom edge.
 The resulting integer tells how many times that pair is assigned. Assigned
