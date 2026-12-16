@@ -6,7 +6,7 @@
   "edition": "v10-visual-fashion-working",
   "audience": "private-local",
   "displayOffset": "+05:30",
-  "cutoff": "2026-12-17T03:56:43+05:30",
+  "cutoff": "2026-12-17T04:00:38+05:30",
   "scopeNote": "This working tenth diary preserves prior launches and contemporaneous uncertainty, then follows portrait showcases, researched visual fashion cards and the owner's correction that half-sleeve colours were never supplied. Earlier colour trials remain historical records, not current availability. The image-only README and readable guide stay current. Further book/journal page validation remains explicitly deferred; existing reviewed editions are preserved. Private references, raw chats, personal photos, context and credentials are excluded. Photographic realism is not personal likeness, exact garment fidelity, fit prediction or owner acceptance.",
   "sources": [
     {"id": "fashion", "path": "docs/STYLE-DIRECTIONS.md", "description": "Source-backed fashion directions, explicit no-assumed-half-sleeve-colours correction and distinctions between owned pairings and reference-only layers."},
@@ -44,12 +44,13 @@
       "paragraphs": [
         "The first gallery release had separated the unknown outer layer from the old colour studies, but closeout exposed the same ambiguity in the one-short-sleeve reference. With no colour and no explicit composition flag, its key still defaulted to the historical charcoal key. The label could honestly say unknown while a save treated it as a different, earlier study.",
         "The correction records an explicit one-top choice as false, keeping the colour absent. That gives the new short-only reference its own identity while leaving both historical charcoal forms readable without rewriting them. Selection and private forms must preserve false rather than discard it as an empty value. A focused domain case checks the two distinct saves, and the gallery regression checks the actual browser's retained composition. Build, twenty-one units and all thirty-one local browser cases passed; no new picture or style direction was required.",
-        "The first hosted run then caught a different defect. Enter did not select a texture card because the image-driven page measurement had hidden the focused button and lost its focus. This was not repaired by waiting longer or replacing the keyboard with a mouse click. The pager now restores the still-visible control after measuring, and the test deliberately triggers a load between focus and Enter. Corrected hosted and public qualification remain separate outcomes, still pending at this checkpoint."
+        "The first hosted run then caught a different defect. Enter did not select a texture card because the image-driven page measurement had hidden the focused button and lost its focus. This was not repaired by waiting longer or replacing the keyboard with a mouse click. The pager now restores the still-visible control after measuring, and the test deliberately triggers a load between focus and Enter.",
+        "The corrected source completed its own hosted tests and public deployment. Two focused public browser cases then exercised the visual choices, retained one-top state and private layered history; twelve current resources matched exactly. The first failed run remains in the record rather than disappearing into the later success. The pictures and fashion directions did not need another redesign, and these checks do not replace the earlier visual review or supply the owner's missing colours."
       ],
       "evidence": [{"sourceId": "combinations", "locator": "Explicit short-only unknown identity follow-up"}],
       "capabilities": [
-        {"state": "verified", "text": "Distinct short-only unknown reference identity, compatible historical keys, false-preserving selection/forms and all local gates."},
-        {"state": "planned", "text": "Exact-source hosted/public qualification; owner appearance acceptance and document-page review remain separate."}
+        {"state": "verified", "text": "Distinct unknown short-only identity and stable keyboard focus; all local/hosted gates, deployed source, two focused public browser cases and twelve exact resources."},
+        {"state": "planned", "text": "Owner appearance acceptance and document-page review remain separate."}
       ]
     },
     {

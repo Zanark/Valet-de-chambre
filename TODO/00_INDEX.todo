@@ -1,6 +1,6 @@
 # Valet de chambre workstreams
 
-Status: IN_PROGRESS
+Status: DONE
 Milestone: Portrait collection and visual fashion directions
 Dependencies: None
 Purpose: Keep delivery, evidence and unfinished work visible.
@@ -20,6 +20,10 @@ Completion evidence: See individual workstreams; technical evidence is not human
 Completion log: 2026-12-15 - V1 implemented and publicly deployed; separate
 reviewed engineering book and launch journal produced. User aesthetic and
 physical-fit acceptance are not implied.
+- 2026-12-17, 04:00 IST - Short-only unknown identity and keyboard-focus
+  follow-up d0ef666 passed hosted run49920906755 and Pages. Two focused
+  public cases and12 exact resources pass. The first failed hosted attempt
+  and real pager repair remain documented;26-entry journal source current.
 - 2026-12-17, 03:35 IST - Visual fashion/3:4 source ed6fe770afdcd2382df96ebf0cfff652db57fd7e
   passed hosted run49915452249 and deployed. All31 independent public Edge
   cases pass,12 exact resources match and four public gallery views were

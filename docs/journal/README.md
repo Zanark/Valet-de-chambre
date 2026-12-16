@@ -6,9 +6,9 @@ readable project story for later video-script research.
 
 Canonical editable input: [manuscript.json](manuscript.json).
 The working manuscript now contains twenty-six entries, cutoff
-2026-12-17T03:56:43+05:30. The newest scene records the short-only unknown
-reference's historical-key collision and locally verified correction;
-its public follow-up is pending. The preceding scene records exact-source publication
+2026-12-17T04:00:38+05:30. The newest scene records the short-only unknown
+reference's historical-key collision, the real hosted keyboard-focus failure,
+its repair and exact-source public follow-up. The preceding scene records publication
 of the visual gallery,31 independent public cases in one run,12 exact
 resources and four inspected public gallery views. It retains the explicit
 network allowance and still-unsupplied half-sleeve boundary. The preceding scene follows readable 3:4 collection

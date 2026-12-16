@@ -9,6 +9,11 @@ Tasks:
 Acceptance criteria: Evidence and human approval stay separate.
 Completion evidence: This ledger is perpetual, excluded from feature issue sync.
 Completion log:
+- 2026-12-17, 04:00 IST: Corrected d0ef666 passed hosted run49920906755,
+  all21 units/31 Chromium cases and Pages. Two focused public Edge cases
+  pass;12 exact resources match. Historical keys remain compatible and
+  new unknown short-only saves have distinct identities. Book and26-entry
+  story source current; PDF review/owner acceptance remain separate.
 - 2026-12-17, 03:55 IST: Follow-up run49919829243 failed one gallery case:
   a pager image-load layout hid the focused card, so Enter selected nothing.
   Restore visible connected focus after layout; deterministic regression

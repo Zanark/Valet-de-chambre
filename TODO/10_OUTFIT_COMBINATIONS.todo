@@ -1,6 +1,6 @@
 # Explicit outfit combinations
 
-Status: IN_PROGRESS
+Status: DONE
 Milestone: Visual fashion directions without assumed half-sleeve colours
 Dependencies: 02_DOCUMENTATION.todo, 03_DEPLOYMENT.todo, 09_LAYERED_COLLECTION.todo
 Purpose: Correct the earlier over-broad layered interpretation: one selected
@@ -22,7 +22,12 @@ directions and three unconfirmed reference studies use visual buttons, not
 garment/colour dropdowns. Half-sleeve colours are not offered as available;
 legacy saved keys still load. Build, units
 and disposable browser gates pass; no runtime AI, invented inventory or revived 3D.
-Completion evidence: Current visual-gallery source ed6fe770afdcd2382df96ebf0cfff652db57fd7e
+Completion evidence: Follow-up d0ef6661e5780099b61b0e8d50defb765c7b5de2
+passed hosted run49920906755: build,21 units,31 Chromium cases and Pages.
+Two focused independent public Edge cases and12 exact resources pass.
+The first follow-up run49919829243 failed keyboard selection and did not deploy;
+pager focus restoration plus a deterministic load/Enter case fixes the cause.
+Earlier visual-gallery source ed6fe770afdcd2382df96ebf0cfff652db57fd7e
 passed hosted run49915452249 and all31 independent public Edge cases.
 Twelve exact public resources match and four gallery views were inspected.
 Six owned-piece directions and three unconfirmed references replace the
@@ -38,6 +43,10 @@ across the suite and focused bulk-image check; 164 exact public resources
 matched. Actual desktop/phone composition contact inspected. Owner appearance
 acceptance and explicitly deferred PDF review remain separate.
 Completion log:
+- 2026-12-17, 04:00 IST - Corrected source d0ef666 passed its own hosted
+  run49920906755 and deployment. Two focused public cases and12 exact
+  resource comparisons pass. Book and26-entry journal sources are current.
+  Historical keys remain valid; no new art, appearance acceptance or PDF review.
 - 2026-12-17, 03:55 IST - First follow-up hosted run49919829243 failed
   keyboard selection after image-driven pagination hid the focused card.
   Layout now restores the connected visible control without scrolling;

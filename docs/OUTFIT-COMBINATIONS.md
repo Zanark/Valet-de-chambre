@@ -58,9 +58,14 @@ The short-only identity follow-up first passed all required local gates, but
 hosted run49919829243 exposed a real keyboard-focus loss: image-driven pager
 layout hid the focused card and did not restore focus before Enter. Layout
 now restores the still-connected visible control without scrolling; a
-deterministic load-event case retains actual keyboard activation. Corrected
-exact-source qualification is pending. The receipt below describes the
-preceding independently qualified gallery release.
+deterministic load-event case retains actual keyboard activation.
+Corrected source **d0ef6661e5780099b61b0e8d50defb765c7b5de2** passed
+hosted run **49920906755**, including21 units,31 Chromium cases and Pages.
+Two focused independent public Edge cases pass, covering the visual gallery,
+explicit short-only state and layered private history. All12 current runtime/
+foreground/card resources match the qualified bytes. The earlier failed run
+did not deploy. The receipt below describes the preceding full public suite
+and visual review; neither is misrepresented as a new follow-up execution.
 
 Source **ed6fe770afdcd2382df96ebf0cfff652db57fd7e** passed hosted
 run **49915452249**: build, twenty units, thirty-one Chromium cases and Pages.
