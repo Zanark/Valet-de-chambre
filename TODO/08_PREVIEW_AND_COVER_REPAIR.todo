@@ -1,7 +1,7 @@
 # Repair the rejected previews and rebuild the wardrobe composition
 
-Status: IN_PROGRESS
-Milestone: Larger right-aligned VALET, head/bow-tie foreground and quieter cover
+Status: DONE
+Milestone: Raised, optically aligned VALET and head/bow-tie cover publicly qualified
 Dependencies: Historical single-view release 07; existing six private tools.
 Purpose: Correct the owner's explicitly rejected colour boundaries and cramped
 layout without discarding photographic previews, restoring 3D or adding scrolling.
@@ -38,7 +38,15 @@ Edge cases. Source 4f25a039afde173f83ee0d6de484b5456c0652a0 passed hosted
 run 49879742239 and Pages. Six focused independent public cases pass;
 both compiled runtime bundles match the qualified local bytes. A public
 2560x1350 capture was inspected with full-width backdrop and centered cover.
+Masthead follow-up: source fb659d23880048a11c61cfc74c309eac4ea5ddef
+passed hosted run 49889680021 and Pages. Seven focused public Edge cases
+and exact JS/CSS/foreground comparisons pass. Public desktop/phone captures
+were inspected; actual T/E endpoints differ by under 0.008px/0.631px.
 Completion log:
+- 2026-12-17, 01:24 IST - Published and independently qualified the larger,
+  raised VALET, enlarged de, optical right alignment, head/tie-only foreground
+  and removed strips. Final image proportions, full-window centering and
+  private tools remain. Technical delivery is not owner appearance acceptance.
 - 2026-12-17, 01:20 IST - Owner required the visible T to share the E's right
   edge, not just right-aligned text boxes. Measured trailing tracking/glyph
   bounds and added a cover-relative optical correction. A new ink-edge

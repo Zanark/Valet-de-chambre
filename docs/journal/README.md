@@ -6,10 +6,11 @@ readable project story for later video-script research.
 
 Canonical editable input: [manuscript.json](manuscript.json).
 The working manuscript now contains twenty entries, cutoff
-2026-12-17T01:20:40+05:30. The newest scene follows the owner's larger, raised
+2026-12-17T01:24:52+05:30. The newest scene follows the owner's larger, raised
 VALET and enlarged de, superseding equal sizes while preserving right alignment
 and head/tie foreground depth, then distinguishes aligned text boxes from
-the requested matching T/E ink edges.
+the requested matching T/E ink edges. It ends with exact-source deployment,
+seven focused public cases and three exact runtime/depth asset comparisons.
 The preceding scene follows the owner's right-alignment,
 head/bow-tie depth and stripped-back cover direction without regenerating the
 person. Its local qualification and pending publication remain distinct.

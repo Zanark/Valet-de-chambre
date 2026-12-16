@@ -193,3 +193,13 @@ each final glyph's actual bounding box after fonts load and requires their
 endpoints within 1.5px at desktop/phone sizes. All required local gates pass.
 This constant belongs to the current font, sizes and tracking; changing those
 requires remeasuring rather than assuming box alignment proves optical alignment.
+
+Final source `fb659d23880048a11c61cfc74c309eac4ea5ddef` passed hosted
+[run 49889680021](https://github.com/Zanark/Valet-de-chambre/actions/runs/49889680021)
+and Pages. Seven focused independent public Edge cases pass, covering the
+entrance/save flow, four-width centering, depth/type/ink alignment and four
+no-scroll sizes. Both public runtime bundles and the foreground PNG exactly
+match qualified local bytes. Actual public 1440x1100 and 390x844 cover captures
+were inspected: measured T/E endpoints differ by approximately 0.0072px and
+0.6300px, below the 1.5px regression bound. This qualifies the named correction,
+not universal font rendering or owner aesthetic acceptance.

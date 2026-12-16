@@ -78,6 +78,11 @@ and a font-specific 3.225cqw compensation, not merely a text-align assertion.
 No new generated person or portrait change. Source-specific pixel samples
 and named viewport checks are not universal segmentation or human acceptance;
 the repair receipt records later publication separately.
+Final source `fb659d23880048a11c61cfc74c309eac4ea5ddef` passed hosted
+run `49889680021`; seven public cases and three exact runtime/depth asset
+comparisons pass. Public desktop/phone captures were inspected, with actual
+T/E ink differences approximately 0.0072px/0.6300px. This remains bounded
+composition evidence, not owner acceptance.
 
 ## Glossary
 

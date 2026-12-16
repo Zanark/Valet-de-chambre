@@ -6,7 +6,7 @@
   "edition": "v8-layered-collection-working",
   "audience": "private-local",
   "displayOffset": "+05:30",
-  "cutoff": "2026-12-17T01:20:40+05:30",
+  "cutoff": "2026-12-17T01:24:52+05:30",
   "scopeNote": "This working eighth diary preserves prior launches and contemporaneous uncertainty, then adds the three textured tops, layered silhouette, actual generation/masking failures, future casting correction, exact-source public qualification and the later wide-desktop centering repair. The image-only README and readable guide stay current. The owner deferred further book/journal page validation: inspecting application/README pictures does not claim a newly reviewed PDF. Earlier reviewed editions remain intact. Private references, raw chats, personal photos, context and credentials are excluded. Photographic realism is not personal likeness, exact garment fidelity, fit prediction or owner acceptance.",
   "sources": [
     {"id": "delivery", "path": "docs/DELIVERY.md", "description": "Reviewed first-party V1 evidence, actual correction and remaining limitations."},
@@ -41,12 +41,13 @@
         "The right-aligned cover reached Pages, but the owner still found the A too hidden. This time the proposed lever was size: VALET could be bigger than CHAMBRE. The earlier request for matching sizes was no longer the rule to preserve. The head and bow tie still belonged in front, and the stripped-back cover still belonged around them.",
         "Three larger title sizes were compared without changing the portrait or its mask. The final VALET is one fifth larger than CHAMBRE. Its A has more space to the left of the head, while the L continues beyond the head's right edge. The next requests lifted VALET a little without losing its right alignment and enlarged the italic de. Raising only that first line exposed the L's upper serif; CHAMBRE and the person stayed put. The connector grew by half. Desktop and phone captures kept the same full-body composition and the same two protected foreground details. The build, fifteen units and twenty-seven local browser cases passed again with size, position and connector checks following the newer direction.",
         "The next correction was more exacting than text-align: the T had to meet the same right edge as CHAMBRE's E. The boxes already aligned, but their final letters carried different trailing spaces and side bearings. Measuring the visible glyph endpoints exposed the gap. A font-specific optical adjustment closed it, with desktop and phone checks now comparing ink rather than box edges. All required local gates passed again.",
-        "The earlier source had passed its own hosted run and deployed, but its independent public check was stopped when this refinement arrived. That incomplete check is not folded into the new result. At this local cutoff the larger-word edition was ready for its own exact-source publication; owner appearance approval and the deferred page proofs remained separate."
+        "The earlier source had passed its own hosted run and deployed, but its independent public check was stopped when this refinement arrived. That incomplete check is not folded into the new result. At the local cutoff the larger-word edition was ready for its own exact-source publication; owner appearance approval and the deferred page proofs remained separate.",
+        "The final fb659d2 source then completed its own hosted run and Pages deployment. Seven focused public Edge cases passed, and both runtime bundles plus the foreground image matched the qualified bytes exactly. The public desktop and phone covers were inspected separately. Their T and E ink endpoints differed by less than a pixel, while only the head and bow tie stayed above the letters. That closes the engineering slice without claiming the owner has accepted its appearance or restarting the deferred page proofs."
       ],
       "evidence": [{"sourceId": "repair", "locator": "Masthead and depth refinement: larger-VALET follow-up and superseded public-check boundary"}],
       "capabilities": [
-        {"state": "verified", "text": "VALET is 20% larger than CHAMBRE with the head/tie foreground and full local qualification retained."},
-        {"state": "planned", "text": "Exact-source public qualification and owner appearance acceptance remain separate."}
+        {"state": "verified", "text": "Larger/raised VALET, enlarged de and optically matched T/E edges publicly deployed; complete local/hosted gates, seven public cases and three exact runtime/depth comparisons pass."},
+        {"state": "planned", "text": "Owner appearance acceptance and further documentation-page review remain separate."}
       ]
     },
     {
