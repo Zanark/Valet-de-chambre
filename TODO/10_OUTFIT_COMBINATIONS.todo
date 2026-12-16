@@ -1,6 +1,6 @@
 # Explicit outfit combinations
 
-Status: IN_PROGRESS
+Status: DONE
 Milestone: Single long sleeves, single short sleeves and explicitly selected layers
 Dependencies: 02_DOCUMENTATION.todo, 03_DEPLOYMENT.todo, 09_LAYERED_COLLECTION.todo
 Purpose: Correct the earlier over-broad layered interpretation: one selected
@@ -21,8 +21,17 @@ Four real image-generation calls supplied new single-top sources with the
 requested fictional dusky/brown-skinned Indian adult casting. Historical
 layered sources are reused without skin recolouring or relabelling. Full
 local gates pass: build, nineteen units and thirty disposable Edge cases.
-Exact-source public qualification remains pending.
+Source 9754c0682a98085eab8af11f7099e9561021ea1a passed hosted run
+49904799382 and Pages. All thirty independent public browser cases passed
+across the suite and focused bulk-image check; 164 exact public resources
+matched. Actual desktop/phone composition contact inspected. Owner appearance
+acceptance and explicitly deferred PDF review remain separate.
 Completion log:
+- 2026-12-17, 02:44 IST - Published and independently qualified all three
+  compositions and persistent variants. The public 160-image check first
+  timed out, then saw a non-OK response; the file subsequently returned200,
+  all resource hashes matched, and the unchanged focused check passed with
+  a bounded network allowance. No particular CDN cause is claimed.
 - 2026-12-17 - First hosted run49903732242 passed29cases but the new
   calendar test reloaded before its save transaction completed. Added an
   explicit idle/success-message boundary before reload, retaining the

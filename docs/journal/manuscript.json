@@ -6,7 +6,7 @@
   "edition": "v9-explicit-combinations-working",
   "audience": "private-local",
   "displayOffset": "+05:30",
-  "cutoff": "2026-12-17T02:25:36+05:30",
+  "cutoff": "2026-12-17T02:44:52+05:30",
   "scopeNote": "This working ninth diary preserves prior launches and contemporaneous uncertainty, then corrects the over-broad layered interpretation with explicit one/two-top composition, independent colours, generated singles and variant-aware persistence. The image-only README and readable guide stay current. The owner deferred further book/journal page validation: inspecting application/README pictures does not claim a newly reviewed PDF. Earlier reviewed editions remain intact. Private references, raw chats, personal photos, context and credentials are excluded. Photographic realism is not personal likeness, exact garment fidelity, fit prediction or owner acceptance.",
   "sources": [
     {"id": "combinations", "path": "docs/OUTFIT-COMBINATIONS.md", "description": "Explicit one/two-top correction, independent colours, generated singles, persistence and actual qualification boundaries."},
@@ -22,7 +22,7 @@
     {"id": "layered", "path": "docs/LAYERED-COLLECTION.md", "description": "Three owned textured tops, layered styling, actual source/mask attempts, capacity fixes, future casting and bounded qualification."}
   ],
   "coverage": [
-    {"sourceId": "combinations", "locator": "The correction; state and recovery; images and actual production; qualification", "entryIds": ["vdc-one-top-means-one"], "note": "Include the over-broad layered interpretation, all three requested compositions, ownership boundary, four actual generation calls, variant keys/legacy saves, cloth masks and actual local test-integration failures. Local success is not substituted for pending exact-source publication or owner acceptance."},
+    {"sourceId": "combinations", "locator": "The correction; state and recovery; images and actual production; qualification; public release", "entryIds": ["vdc-combinations-live", "vdc-one-top-means-one"], "note": "Include the over-broad layered interpretation, all three requested compositions, ownership boundary, four actual generation calls, variant keys/legacy saves, cloth masks and actual local test-integration failures. Preserve the earlier local checkpoint, then record the hosted save-wait correction, remote bulk-fetch failures and independently verified public release. Owner acceptance remains separate."},
     {"sourceId": "delivery", "locator": "Local implementation and Publication boundary", "entryIds": ["vdc-public-room", "vdc-first-working-room", "vdc-boundaries"], "note": "Include typecheck and runner failures, their corrections, actual local/public checks and the distinction between deployment and human acceptance. Later edits to the living receipt remain outside this frozen edition."},
     {"sourceId": "product", "locator": "Start with possession; product promise", "entryIds": ["vdc-brief"], "note": "Include the seven garment interpretation and deliberate exclusion of reference accessories. No private source images or raw messages."},
     {"sourceId": "geometry", "locator": "Think in rings; coordinate placement; rendering only on changes", "entryIds": ["vdc-boundaries"], "note": "Explain the original design historically; the new supersession banner does not rewrite the earlier recorded capability."},
@@ -35,6 +35,21 @@
     {"sourceId": "layered", "locator": "What changed; images and actual attempts; state and capacity; qualification; publication", "entryIds": ["vdc-layered-live", "vdc-layered-collection"], "note": "Include unknown new sizes, inner/outer ownership distinction, four actual generation calls, lost brown sleeves, dark chroma holes, corrected fixtures, enlarged private capacities, new model preference, local qualification and later exact-source publication. Preserve the earlier entry's uncertainty and distinguish owner acceptance."}
   ],
   "entries": [
+    {
+      "id": "vdc-combinations-live",
+      "when": "2026-12-17T02:44:52+05:30",
+      "heading": "After the click",
+      "paragraphs": [
+        "The three outfit choices worked locally, but the first hosted run lost the new calendar plan after reload. The test clicked Save and immediately left the page. A click starts the work; it does not mean the browser has finished keeping it. Waiting for the tools to return idle and report a completed save preserved the real reload assertion instead of replacing it with a pause or an easier check.",
+        "The corrected source completed its hosted build, nineteen units, thirty Chromium cases and Pages deployment. Independent public checks then met a different boundary: fetching all 160 images from the internet took longer than the ordinary test allowance. With more bounded time, one request still returned a non-success response. The log did not preserve its HTTP status, so the cause stays unknown. The file subsequently returned 200, and a separate verifier matched every preview plus the runtime and reference resources before the unchanged decoding check passed.",
+        "Public desktop captures finally show three different silhouettes: an olive long sleeve alone, a white short sleeve with bare forearms, and the white outer over olive sleeves. The phone selector leads to the same explicitly layered choice. Thirty public browser cases passed across the complete and focused runs, with 164 exact resource comparisons. This closes the deployed behavior, not the owner's judgment of the pictures. Earlier layered people remain historical sources, the short-sleeve trials remain separate from possessions, and the deferred book and journal page proofs stay deferred."
+      ],
+      "evidence": [{"sourceId": "combinations", "locator": "Public release: exact source 9754c06, run 49904799382, save-completion correction, independent public checks and inspected contact"}],
+      "capabilities": [
+        {"state": "verified", "text": "Three explicit compositions and variant persistence publicly deployed; hosted gates, thirty independent public cases across suite/focused runs, 164 exact resources and actual desktop/phone review."},
+        {"state": "planned", "text": "Owner appearance acceptance and further documentation-page review remain separate."}
+      ]
+    },
     {
       "id": "vdc-one-top-means-one",
       "when": "2026-12-17T02:25:36+05:30",

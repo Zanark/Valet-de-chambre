@@ -9,6 +9,15 @@ Tasks:
 Acceptance criteria: Evidence and human approval stay separate.
 Completion evidence: This ledger is perpetual, excluded from feature issue sync.
 Completion log:
+- 2026-12-17, 02:44 IST: Source 9754c0682a98085eab8af11f7099e9561021ea1a
+  passed hosted run 49904799382 and Pages after the first hosted attempt
+  exposed a reload-before-save-completion test race. The explicit idle/save
+  wait retains the persisted-plan assertion. Thirty independent public
+  cases passed across suite/focused runs. The bulk-image case first timed
+  out, then saw a non-OK response; exact-file HTTP200 and all164 public
+  resource hashes were independently verified before its successful bounded
+  check. Actual desktop three-mode/phone contact inspected. Book and
+  twenty-three-entry journal sources current; PDF review remains deferred.
 - 2026-12-17, 02:25 IST: Explicit long-only, short-only and two-top modes
   now use independent short colours and shared variant keys across saved,
   board, diary and calendar records. Four new generated sheets supply single

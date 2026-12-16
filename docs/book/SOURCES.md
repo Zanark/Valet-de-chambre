@@ -109,8 +109,11 @@ sources retain their actual casting provenance. The source renderer asserts
 unchanged pixels outside each cloth mask before lossy encoding; protected
 pixel samples and inspected contacts are bounded evidence, not universal
 segmentation, exact garment/fit fidelity or human acceptance. Final local
-build, nineteen units and thirty Edge cases pass; exact publication is
-recorded separately in the combination receipt. PDF review remains deferred.
+build, nineteen units and thirty Edge cases pass. Source 9754c06 passed hosted
+run 49904799382; thirty independent public cases passed across suite/focused
+runs and 164 exact resources matched. The combination receipt preserves the
+save-completion test correction and remote bulk-fetch failures rather than
+flattening them into one uninterrupted success. PDF review remains deferred.
 
 ## Glossary
 

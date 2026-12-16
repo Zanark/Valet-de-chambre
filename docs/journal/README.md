@@ -5,12 +5,17 @@ It preserves the actual brief, attempts, failures, decisions and limits as a
 readable project story for later video-script research.
 
 Canonical editable input: [manuscript.json](manuscript.json).
-The working manuscript now contains twenty-two entries, cutoff
-2026-12-17T02:25:36+05:30. The newest scene corrects the hidden second top,
+The working manuscript now contains twenty-three entries, cutoff
+2026-12-17T02:44:52+05:30. The newest scene follows the hosted
+reload-before-save-completion race and its explicit completion wait, the
+independent bulk-fetch timeout/non-OK response and the actual public release.
+Thirty public cases passed across suite/focused runs, 164 exact resources
+matched and desktop/phone captures were inspected. The preceding scene
+corrects the hidden second top,
 adds three explicit compositions and independent outer colours, follows the
 new generated singles and variant-aware saves, and records the actual test
-integration failures and complete local gates. Its public qualification is
-pending at this source cutoff. The preceding scene removes the cover-side callout
+integration failures and complete local gates. Its public qualification was
+pending at that earlier checkpoint. The preceding scene removes the cover-side callout
 and moves the stylist label below service, including the failed wider-box
 alignment and the shrink-wrapped correction. Its later exact-source public
 release is supported by seven focused cases, three exact asset comparisons

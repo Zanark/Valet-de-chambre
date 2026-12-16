@@ -284,6 +284,12 @@ photo is already encoded; it is not read again from the owner's original
 filesystem path. Deleted or renamed source files therefore do not break a
 successfully stored copy, but cleared browser data can.
 
+The browser regression must wait for that same completion boundary before
+reloading. Clicking Save only starts asynchronous work. The first hosted
+combination regression navigated away immediately; waiting for idle plus the
+explicit saved message fixed the test without changing storage behavior or
+removing the persisted-plan assertion. A sleep would only guess at completion.
+
 ### Changed-condition retry CH06-R01: two tabs disagree
 
 Tabs A and B both read revision 0. A commits its board, producing revision 1.

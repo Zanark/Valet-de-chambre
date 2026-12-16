@@ -78,9 +78,32 @@ its render checks and visual inspection are separate from application tests.
 Owner appearance acceptance remains separate. Book/journal sources
 are maintained; further PDF rendering and page review remain explicitly deferred.
 
-The first hosted run49903732242 passed29cases but caught a real test race:
+The first hosted run 49903732242 passed 29 cases but caught a real test race:
 the new calendar case reloaded immediately after clicking Save, before waiting
 for IndexedDB transaction completion. Faster CI could navigate away before
 the plan existed. The test now waits for the tools' idle state and explicit
 successful-save message before reload; it retains the exact persisted-plan
 assertion. No application fallback, delay or automatic retry was introduced.
+
+## Public release
+
+Source `9754c0682a98085eab8af11f7099e9561021ea1a` passed hosted run
+`49904799382`: build, nineteen unit cases, thirty Chromium cases and Pages
+deployment. The original implementation is `2e2c399`; the follow-up changes
+only test synchronization and its evidence.
+
+Independent checks against the public HTTPS address passed all thirty browser
+cases across a complete run and the focused bulk-image check. That last check
+first exceeded the default 30-second allowance while fetching 160 images,
+then encountered a non-OK response for one file with a 120-second allowance.
+Its status was not captured; no particular CDN cause is claimed. The exact
+file subsequently returned HTTP 200. A separate bounded verifier matched
+all 160 preview hashes plus both runtime bundles, the reference thumbnail
+and foreground PNG: 164 exact resources. The unchanged bulk-image assertion
+then passed in 16.7 seconds with the explicit network allowance.
+
+Actual public desktop captures show olive long-only, white short-only with
+bare forearms, and white-over-olive layers. Public phone captures show the
+Combine selector and resulting preview. The contact was visually inspected;
+this is agent qualification, not owner appearance acceptance. Private
+qualification evidence remains ignored under `.local`, outside deployment.
