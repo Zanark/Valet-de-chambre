@@ -9,6 +9,14 @@ Tasks:
 Acceptance criteria: Evidence and human approval stay separate.
 Completion evidence: This ledger is perpetual, excluded from feature issue sync.
 Completion log:
+- 2026-12-17, 02:25 IST: Explicit long-only, short-only and two-top modes
+  now use independent short colours and shared variant keys across saved,
+  board, diary and calendar records. Four new generated sheets supply single
+  silhouettes; 160 static previews retain separate cloth/skin boundaries.
+  Final build, nineteen units and thirty local Edge cases pass. New issue9
+  independently reads open / Project In Progress. Five README pages rendered;
+  source book and twenty-two-entry diary maintained, PDF review deferred.
+  Exact-source deployment/public qualification remain pending.
 - 2026-12-17, 01:41 IST: Source 962327ab51a8455aea01ed6602cc030b05876b33
   passed its exact hosted run 49893097118 and Pages. Seven focused independent
   public Edge cases pass; both runtime bundles and foreground PNG match the

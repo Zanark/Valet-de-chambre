@@ -1,0 +1,730 @@
+{
+  "method": "Four new generated sheets supply single-top silhouettes and native waffle/ribbed singles. Eight historical layered crops supply two-top studies. Local linear-light cloth-only recolouring; no runtime generation.",
+  "casting": {
+    "newSingles": "Prompted as fictional adult Indian male models with dusky medium-deep brown skin; no skin recolouring.",
+    "historicalLayers": "Predate that casting direction; not relabelled as compliant."
+  },
+  "ownership": "10 owned garments, 16 owned single-top pairings. Short-sleeve garment/colours and footwear are styling trials, not additional owned inventory.",
+  "outputSize": [
+    600,
+    800
+  ],
+  "outputs": [
+    {
+      "path": "long/charcoal-tee--black-cargos.webp",
+      "sha256": "35f4f9cf5cfc7db88c46775589eccf0cec0eee9e8efbbafef73960d2e3543b28"
+    },
+    {
+      "path": "long/white-tee--black-cargos.webp",
+      "sha256": "bc9e1daa200c65b989dab7cd6ed39395ec8458320e8d5ffa328fef4dc5f19453"
+    },
+    {
+      "path": "long/sand-tee--black-cargos.webp",
+      "sha256": "7009b81db5072ab1bb322d41cadcd77f812f0391a33027e7045748b6bd9c6a84"
+    },
+    {
+      "path": "long/lilac-tee--black-cargos.webp",
+      "sha256": "d682f33ac480d95cf3bd3ca9bbe396a85cf525dbcfb198710ce8d2b29ace6a42"
+    },
+    {
+      "path": "long/red-tee--black-cargos.webp",
+      "sha256": "b2cfe7a7327034f167d1e579b8f7398e754ce4fc18cac265115810b293740fcd"
+    },
+    {
+      "path": "short/charcoal--black-cargos.webp",
+      "sha256": "7981949c37d663608e84ca931d472844215229e9c86ef599159edc2e56d4d29b"
+    },
+    {
+      "path": "short/white--black-cargos.webp",
+      "sha256": "a2c5196293d355df52f1ec389517463792588c2201f26bddea491f0015874fae"
+    },
+    {
+      "path": "short/sand--black-cargos.webp",
+      "sha256": "31af7223e337d9cd62bbe072d01cae3ebb09324db689d9ed761d1bf8a6ccca49"
+    },
+    {
+      "path": "short/lilac--black-cargos.webp",
+      "sha256": "36b85ea00d154982dcaffdc912c73595a738d2e9ef47bfb80fe6989133e67b9d"
+    },
+    {
+      "path": "short/red--black-cargos.webp",
+      "sha256": "e98dfe36e906abe4916a2764fd6e9cd75289d2490d22ba8f4376c588d5b10da1"
+    },
+    {
+      "path": "short/brown--black-cargos.webp",
+      "sha256": "4d51a9c0005506e4682874017d099df62d636284f217a56bee78d83a78f8f0ae"
+    },
+    {
+      "path": "short/olive--black-cargos.webp",
+      "sha256": "205bc07b3e1a82fd0a12d5b3614b889d34f564574c46354e82bdbc560f0265ec"
+    },
+    {
+      "path": "short/grey--black-cargos.webp",
+      "sha256": "ef44389abf855ce457b0ae7636e727b4e1b660f9c4cc896371f8b368e59b6734"
+    },
+    {
+      "path": "long/brown-waffle--black-cargos.webp",
+      "sha256": "58e4fbb37bc247567f821ea360b923e1349b89726bb8a321a3247b44eddb2d6a"
+    },
+    {
+      "path": "long/olive-ribbed--black-cargos.webp",
+      "sha256": "ea77bfb431e5d5cbe2e8357a5603b0ec581226754149e7cafe1358b44eb6ce73"
+    },
+    {
+      "path": "long/grey-ribbed--black-cargos.webp",
+      "sha256": "e1269a58aea65f66fa58647ce1a5548ee14a509d2e181b22013bcf0a163185fb"
+    },
+    {
+      "path": "layered/charcoal-tee--black-cargos--charcoal.webp",
+      "sha256": "db5827bf5efa93b0358f030bdcb7dcd737026580f49f291b24978855a82b6ecc"
+    },
+    {
+      "path": "layered/charcoal-tee--black-cargos--white.webp",
+      "sha256": "e80c4d1eb4d6d6d12c8e2c84bc9d9b60f5ced3edc969247a05fb3fbc8af751e2"
+    },
+    {
+      "path": "layered/charcoal-tee--black-cargos--sand.webp",
+      "sha256": "467213fbd6f0c623770b5c18d8fddaec3636713a3da37f3031f7935e8b95bbdb"
+    },
+    {
+      "path": "layered/charcoal-tee--black-cargos--lilac.webp",
+      "sha256": "a23124aa456f2c85aa595b7febf107a174b45ec3026b57a28f0cfb4ae0ff75a1"
+    },
+    {
+      "path": "layered/charcoal-tee--black-cargos--red.webp",
+      "sha256": "eef72045155edd9f7aef2d6171606a33ade3cf8cc16676dc77b7077bcc18ea56"
+    },
+    {
+      "path": "layered/charcoal-tee--black-cargos--brown.webp",
+      "sha256": "47471012fbd5e7ab0c7a0e55684e11341133907cd6d59936368157f607e85c4b"
+    },
+    {
+      "path": "layered/charcoal-tee--black-cargos--olive.webp",
+      "sha256": "8b0db5b9bc839bbda0a7e75617d48ca6201dc964e45d0b82af441fdf10a994da"
+    },
+    {
+      "path": "layered/charcoal-tee--black-cargos--grey.webp",
+      "sha256": "9a24e5d509d37eab26f106285d1a824d1097d8ad28d114359dbb0f0c4066f7a3"
+    },
+    {
+      "path": "layered/white-tee--black-cargos--charcoal.webp",
+      "sha256": "c3c9406866064662fdf9a23393b9fcb61d7e6a358aca3961c1745ff5193a1aa2"
+    },
+    {
+      "path": "layered/white-tee--black-cargos--white.webp",
+      "sha256": "84fb3d5a1712de29524acd0bdcbd8f556f695e5ce71ae6670ba0d92a3b66d25d"
+    },
+    {
+      "path": "layered/white-tee--black-cargos--sand.webp",
+      "sha256": "06b8097e25a87bf89ea3ccb5982e611e4be835a8cd8bd32547565214b76aa963"
+    },
+    {
+      "path": "layered/white-tee--black-cargos--lilac.webp",
+      "sha256": "f5f08b2355c7fdf95e3ca9eb8ada0941e719e2506e6ed96349f31ceaa7e9c315"
+    },
+    {
+      "path": "layered/white-tee--black-cargos--red.webp",
+      "sha256": "d3020b395596f3c2f16d3037b87e49c2dcc5c08f4839195a266e92482a3a2061"
+    },
+    {
+      "path": "layered/white-tee--black-cargos--brown.webp",
+      "sha256": "5b04cfea9f4e33400caed8cadc649664ea149a266e479f948c352c7ab04714fe"
+    },
+    {
+      "path": "layered/white-tee--black-cargos--olive.webp",
+      "sha256": "0a1acb1421e237a1ba7de8d3ea9c6b8540083d770c2558adeae7bc8c7b23568c"
+    },
+    {
+      "path": "layered/white-tee--black-cargos--grey.webp",
+      "sha256": "c43f7e5552ddda0ee373fccda5e8b123715f04cae594e29a31ef12209f84acdc"
+    },
+    {
+      "path": "layered/sand-tee--black-cargos--charcoal.webp",
+      "sha256": "f593a9f504bea9161f9ed4612b730336ec4c7a11b98575a68ae9b5a2d11900db"
+    },
+    {
+      "path": "layered/sand-tee--black-cargos--white.webp",
+      "sha256": "7e5269c9d22c73813aa3ac3560ad29f8047a100665cc0ccd18ec0adb3caf5f6b"
+    },
+    {
+      "path": "layered/sand-tee--black-cargos--sand.webp",
+      "sha256": "aa0166b58dc1ed4b5499063ac394d8bbb23bea1c9b03db31af4220e563f65a31"
+    },
+    {
+      "path": "layered/sand-tee--black-cargos--lilac.webp",
+      "sha256": "a1f1110e846e196185d5b867c7dad6951b743f757463382f9684167645a06d6e"
+    },
+    {
+      "path": "layered/sand-tee--black-cargos--red.webp",
+      "sha256": "2f4f055efadada4338da0bc8b45c36074170b9a5e852a292648af0da651e848e"
+    },
+    {
+      "path": "layered/sand-tee--black-cargos--brown.webp",
+      "sha256": "8eeb600e670a32865deacfaaf1eff585db9f347a6db983896377bfeb864b4ba8"
+    },
+    {
+      "path": "layered/sand-tee--black-cargos--olive.webp",
+      "sha256": "219af194b3de6be7a22dafc8343cbdb772a9662602bb29978f57dadd2b99cee9"
+    },
+    {
+      "path": "layered/sand-tee--black-cargos--grey.webp",
+      "sha256": "81b512a1327ba3cc18a9d8d3c09ef9d2f28edf06e8415fb3e8872d7adc911cda"
+    },
+    {
+      "path": "layered/lilac-tee--black-cargos--charcoal.webp",
+      "sha256": "21ebc09525e916208d7ab2bf92eb592a3d844de36a041ffdbc63e56f407c2986"
+    },
+    {
+      "path": "layered/lilac-tee--black-cargos--white.webp",
+      "sha256": "886c9ade3ce57376d35a066ceb5ebe45adaaf488631b9c0e49586d79693f4e35"
+    },
+    {
+      "path": "layered/lilac-tee--black-cargos--sand.webp",
+      "sha256": "eabcf6e855e0ed68013751812a59a76cdf227987d40cdb421517000f65ac5931"
+    },
+    {
+      "path": "layered/lilac-tee--black-cargos--lilac.webp",
+      "sha256": "cc7971732e351edbad8bd6ea3dbe7daba9b8fbd892b759fae5e642cbaa17393a"
+    },
+    {
+      "path": "layered/lilac-tee--black-cargos--red.webp",
+      "sha256": "3ebb1857f45e56ae7fcf3a045cfbab552d9cc0dd44fa528b80433447ca82f74b"
+    },
+    {
+      "path": "layered/lilac-tee--black-cargos--brown.webp",
+      "sha256": "730f8590fb59151cd05b78b2e593401696089f83dc3a9747cffcb7617fda6bcf"
+    },
+    {
+      "path": "layered/lilac-tee--black-cargos--olive.webp",
+      "sha256": "f1df5fc2ecf81e17e1206c1e30141ab12588173b09214d4f54204932c634530a"
+    },
+    {
+      "path": "layered/lilac-tee--black-cargos--grey.webp",
+      "sha256": "f92dcb25272fb852f45cd9ce5ad250da78e58c4f1dd41ae2189ed042e6b5c449"
+    },
+    {
+      "path": "layered/red-tee--black-cargos--charcoal.webp",
+      "sha256": "09ac5aa5f5f8d2086265cd19c0a987769cb3821f7133fd7ba73b0a9ef488b3db"
+    },
+    {
+      "path": "layered/red-tee--black-cargos--white.webp",
+      "sha256": "aa297c38f0f6f0bcedcba8d97ccb26970ac5fabd44e151c1635379b512e292bd"
+    },
+    {
+      "path": "layered/red-tee--black-cargos--sand.webp",
+      "sha256": "d31a0948ef5bb1df48df37b38b2b140a81695cb65242aec0b6d965a4921952ca"
+    },
+    {
+      "path": "layered/red-tee--black-cargos--lilac.webp",
+      "sha256": "ddc2f8ddf5d60056344f5fd4ad103d447ae7464f31d07ad64a394011bca59c51"
+    },
+    {
+      "path": "layered/red-tee--black-cargos--red.webp",
+      "sha256": "fe136deb955eb2ab55edc8b6f718ca332e63b0419d9414af6cc8fd5efadb9a8e"
+    },
+    {
+      "path": "layered/red-tee--black-cargos--brown.webp",
+      "sha256": "342a7ac5a6d0752f7eb80cc3cf9ae7d13906aa5cdb2f3f58fc2821c746992295"
+    },
+    {
+      "path": "layered/red-tee--black-cargos--olive.webp",
+      "sha256": "6b25e53a51f09e5d864d43d4131dc9e566654597f2ff41b02dba8b2790799140"
+    },
+    {
+      "path": "layered/red-tee--black-cargos--grey.webp",
+      "sha256": "7ded296412d402a8fa62d9fa0fd417760ebaa3a0379112c9b1daf1391cb8d1e7"
+    },
+    {
+      "path": "layered/brown-waffle--black-cargos--charcoal.webp",
+      "sha256": "f33024c3903ed0228a9bdfba42923b81663ef1f513c8c17378ab01c1381e76ea"
+    },
+    {
+      "path": "layered/brown-waffle--black-cargos--white.webp",
+      "sha256": "dbe4fcc9da73f89c3881d9e3c37f4f3e9b2c8510d45e16070012b1ca6d8c6a61"
+    },
+    {
+      "path": "layered/brown-waffle--black-cargos--sand.webp",
+      "sha256": "213e05b49394c35f2a71786be5879c7bb8994aca215d2302684f7333ce0b9658"
+    },
+    {
+      "path": "layered/brown-waffle--black-cargos--lilac.webp",
+      "sha256": "4a6c34ef7598a43ae3d85d3703c47e8315591e64793e6fa5bc9ba94f7804f932"
+    },
+    {
+      "path": "layered/brown-waffle--black-cargos--red.webp",
+      "sha256": "e302a7c8466dce231c639e28c841d2c28f5c5627e515ba94905ca4e04bad5ba0"
+    },
+    {
+      "path": "layered/brown-waffle--black-cargos--brown.webp",
+      "sha256": "a8ce75739b888741dec78730f26ed48be151070eb5b4ea9864cc3902d74b5a53"
+    },
+    {
+      "path": "layered/brown-waffle--black-cargos--olive.webp",
+      "sha256": "65e5b92a19c3aeaef087f636e731994ce45067671fa3481e2002fa57b5a52fa4"
+    },
+    {
+      "path": "layered/brown-waffle--black-cargos--grey.webp",
+      "sha256": "b5f0f3f4ef7c606b0b6e75ae5c41e7a24f0c160c28c8c67507a1aef69378b7b6"
+    },
+    {
+      "path": "layered/olive-ribbed--black-cargos--charcoal.webp",
+      "sha256": "f421cb62277f44b1f91bff77936ac49e8d2e335cb9857230c38155b2e0ccfa8c"
+    },
+    {
+      "path": "layered/olive-ribbed--black-cargos--white.webp",
+      "sha256": "d1c4cc2e25a31af3452e7bab61c84c4db62edece98d961e21b61c64214c09aff"
+    },
+    {
+      "path": "layered/olive-ribbed--black-cargos--sand.webp",
+      "sha256": "5d37d88153f7f5e7eea5575c74aa092a448544f2a53fbd1be00978f048543718"
+    },
+    {
+      "path": "layered/olive-ribbed--black-cargos--lilac.webp",
+      "sha256": "61529b3e6901e4d324298bab70508087079f91e0703e01b65a597e3a29d34c2a"
+    },
+    {
+      "path": "layered/olive-ribbed--black-cargos--red.webp",
+      "sha256": "3486f74f205a2563305a7ed6ecaaaa46c193851a9373fe1bda9cbd15c9ad4d5f"
+    },
+    {
+      "path": "layered/olive-ribbed--black-cargos--brown.webp",
+      "sha256": "b6ef8659dae9e5eccb213c72fe18048e2f7319bd337909dd8fbe2f5e03aa5b7f"
+    },
+    {
+      "path": "layered/olive-ribbed--black-cargos--olive.webp",
+      "sha256": "a17051dd8e3b55c9cb99859fd0a8f905d08f23b3f401a22787ffa9fa19b408b9"
+    },
+    {
+      "path": "layered/olive-ribbed--black-cargos--grey.webp",
+      "sha256": "442175769a99772f07088dfabb3c077186eca9826ab9ad37e79ffb5624ecb808"
+    },
+    {
+      "path": "layered/grey-ribbed--black-cargos--charcoal.webp",
+      "sha256": "de12fbf927e42788323867f71dc1cd4688731297d5017a0cc376bc4ec36b05f6"
+    },
+    {
+      "path": "layered/grey-ribbed--black-cargos--white.webp",
+      "sha256": "0f05d7805fb0f7f888e0df5b88c71df8de7d2d09145c883203db9984040c10b8"
+    },
+    {
+      "path": "layered/grey-ribbed--black-cargos--sand.webp",
+      "sha256": "bd0bc00d2e840841d37c1e75f2ae0b60d79dc141231914a459b06241df869532"
+    },
+    {
+      "path": "layered/grey-ribbed--black-cargos--lilac.webp",
+      "sha256": "55f87315b17b805e2f6c2e77d1df4c27ad7d53fab1333a4d53333afddbf4a43d"
+    },
+    {
+      "path": "layered/grey-ribbed--black-cargos--red.webp",
+      "sha256": "3eea9f3768e7225266a71299584de4ca0b107dd89aabb7c3b55f2d0d3b845d8f"
+    },
+    {
+      "path": "layered/grey-ribbed--black-cargos--brown.webp",
+      "sha256": "13c3cde8fad4e00ac2de2785ff992ebc97c02fb87ee77b6c01273d65ad05286b"
+    },
+    {
+      "path": "layered/grey-ribbed--black-cargos--olive.webp",
+      "sha256": "cebe4c6ccb6fe25986858a26af93bead2b022489080096a7453149af6fb738ba"
+    },
+    {
+      "path": "layered/grey-ribbed--black-cargos--grey.webp",
+      "sha256": "55f41f73121a59a80d9a8968ba281b5cf8fc70448aa64b5b5f11f77615110937"
+    },
+    {
+      "path": "long/charcoal-tee--blue-jeans.webp",
+      "sha256": "f8a60efb12808dd5130351b86d89ae6d13374f51dd45c1f0dc6a1965f31edb4c"
+    },
+    {
+      "path": "long/white-tee--blue-jeans.webp",
+      "sha256": "7a82181881d3bf04f01c40786479238e221bc19c31596b78fb1470c0627dcf07"
+    },
+    {
+      "path": "long/sand-tee--blue-jeans.webp",
+      "sha256": "2629c0fc1910a7e07dd7070daaa1079cd527c42e8ac5b022cd61ca0566e535cb"
+    },
+    {
+      "path": "long/lilac-tee--blue-jeans.webp",
+      "sha256": "ed576b7e5cd5074b9ace170d0154ec2452921e3a35c28dfc100bb38ece73391a"
+    },
+    {
+      "path": "long/red-tee--blue-jeans.webp",
+      "sha256": "032df299c0d12f9f5aca7bcd83ee4c183e34948b537039e33da28822c8e24963"
+    },
+    {
+      "path": "short/charcoal--blue-jeans.webp",
+      "sha256": "07a599ab7689405999ae4159ae91e8a0e3c1d5a0036ae5780e586add14026eb7"
+    },
+    {
+      "path": "short/white--blue-jeans.webp",
+      "sha256": "0eaefd09bab04d70553e40d55296da61fdd3a8d2c71aee9d73deac20278fb81b"
+    },
+    {
+      "path": "short/sand--blue-jeans.webp",
+      "sha256": "8bf1943032f000907b269f9bd40a82d74ca81812216520cf3ca8adaa6ffa99e9"
+    },
+    {
+      "path": "short/lilac--blue-jeans.webp",
+      "sha256": "5291f75985ac5d73b5b29c8dbc0ab36fef3d9c45f24f347dffc3ec22fd414f7e"
+    },
+    {
+      "path": "short/red--blue-jeans.webp",
+      "sha256": "7b3219fccde0040ea04ca78decefa6a4b8094bcc176a8f33d4e8704ecff98838"
+    },
+    {
+      "path": "short/brown--blue-jeans.webp",
+      "sha256": "9ce8c411fcee59509c23927a640e737aac9c38376756aa99920dea52ab9833ad"
+    },
+    {
+      "path": "short/olive--blue-jeans.webp",
+      "sha256": "142591c7edf870f49e493251e475625e0f5c68f1a540c78f53200503b691ea7d"
+    },
+    {
+      "path": "short/grey--blue-jeans.webp",
+      "sha256": "0acdfbf471d52bae6470a8f38f64eeb84be0c658c4c84238c21f8ea2f6eef0ac"
+    },
+    {
+      "path": "long/brown-waffle--blue-jeans.webp",
+      "sha256": "44562ea68f18a3cfa3fb8e228785f210d435486fe07185917804048f46493cd1"
+    },
+    {
+      "path": "long/olive-ribbed--blue-jeans.webp",
+      "sha256": "222d0ccb4e6ac1b7f188973f2620a7f1c3c749694ebb309fdc8bda2c335678c2"
+    },
+    {
+      "path": "long/grey-ribbed--blue-jeans.webp",
+      "sha256": "fb34d4804552f839e3612e09988fd7ec5dc091dfee9e5c2f7783cc53d0624d4e"
+    },
+    {
+      "path": "layered/charcoal-tee--blue-jeans--charcoal.webp",
+      "sha256": "a6a5ff465577032614ea90dc86f5018bd1cd0bd9146c4829064397ad1fbef3f0"
+    },
+    {
+      "path": "layered/charcoal-tee--blue-jeans--white.webp",
+      "sha256": "d2be26fd865c49a3f442ed7319cfc63cf1c5ed4312f0ce89c9ae8e8b40f36867"
+    },
+    {
+      "path": "layered/charcoal-tee--blue-jeans--sand.webp",
+      "sha256": "e7abb308dba38a24163e8ec256b226072cc7fab5a7e72ea842977f9d3af9a53f"
+    },
+    {
+      "path": "layered/charcoal-tee--blue-jeans--lilac.webp",
+      "sha256": "e2c3e0b68fdbc6f7c2c4f9f3a1e1efb7ec8db839e5bbe4579c23da537c988339"
+    },
+    {
+      "path": "layered/charcoal-tee--blue-jeans--red.webp",
+      "sha256": "5bc4d1fb5fa1b49312ad166f8db0dbbdb220645ad681f539141d5f3640f37f71"
+    },
+    {
+      "path": "layered/charcoal-tee--blue-jeans--brown.webp",
+      "sha256": "749d3b7b9f06afbd8cbcdeaa5a98e9b6d49820f6de91cbf963940cf94c37aece"
+    },
+    {
+      "path": "layered/charcoal-tee--blue-jeans--olive.webp",
+      "sha256": "5c621d7025dc9be993259e1c1c17e6fa15dfe12eb5ed7d0681f5ff749b6e0d67"
+    },
+    {
+      "path": "layered/charcoal-tee--blue-jeans--grey.webp",
+      "sha256": "c3ff6b269d6274692dda455b39ba180cb181467288b4830d5cb80719361e52b6"
+    },
+    {
+      "path": "layered/white-tee--blue-jeans--charcoal.webp",
+      "sha256": "c524e5423b27f4ee717edb7aa8138c39ae5ae7082a8b0554041f2b0643183a58"
+    },
+    {
+      "path": "layered/white-tee--blue-jeans--white.webp",
+      "sha256": "3a95967fc59b7d39704da2632f3ab196ab64312b1bd079cc410b3c8dd6fe1ac0"
+    },
+    {
+      "path": "layered/white-tee--blue-jeans--sand.webp",
+      "sha256": "193fff8b0f353cd3e9472b856025e2f32dc4051dbf5cb6ddf9144da1e1eb4fb1"
+    },
+    {
+      "path": "layered/white-tee--blue-jeans--lilac.webp",
+      "sha256": "8f8c5fd91fd9389723162534abf920cc8a0a8c41558fd274e297ccd80a8a35eb"
+    },
+    {
+      "path": "layered/white-tee--blue-jeans--red.webp",
+      "sha256": "cb63c58d646db4d5ff38eeea2606225aac09b1900da7fd0b9b85463a7811cc03"
+    },
+    {
+      "path": "layered/white-tee--blue-jeans--brown.webp",
+      "sha256": "6a84c658880a15d452875982af76143bc1947c75e9b881f0e84691c71e82cb62"
+    },
+    {
+      "path": "layered/white-tee--blue-jeans--olive.webp",
+      "sha256": "67a7a5980a1325c8b64aa56330b0dffd51afd490f0f6701196f7df35600022ce"
+    },
+    {
+      "path": "layered/white-tee--blue-jeans--grey.webp",
+      "sha256": "5cc44f23b453a0e7a9dcb99d6334a0952134f26a12a983596ff911aa2c88a439"
+    },
+    {
+      "path": "layered/sand-tee--blue-jeans--charcoal.webp",
+      "sha256": "26aabdfefbdb45504737e16ecf78ad7aec843cb97cdfee3ca9c26b1f5b787740"
+    },
+    {
+      "path": "layered/sand-tee--blue-jeans--white.webp",
+      "sha256": "ed80d597cfe163df7df90a1d45edc6d22cf6c15ca72af714b21678d55c52e156"
+    },
+    {
+      "path": "layered/sand-tee--blue-jeans--sand.webp",
+      "sha256": "fa7b3b02270b7febd6cde8b104b1d104e839fd30334a3a12ca2618c8ff155710"
+    },
+    {
+      "path": "layered/sand-tee--blue-jeans--lilac.webp",
+      "sha256": "11f4d1a0bf3c1e4012613139d3bd3cac220fda99f09a488e809f35563e45f9eb"
+    },
+    {
+      "path": "layered/sand-tee--blue-jeans--red.webp",
+      "sha256": "625b1232a539d802120a34a99c49945f111637b7efda1bdc755b3e1b90aed844"
+    },
+    {
+      "path": "layered/sand-tee--blue-jeans--brown.webp",
+      "sha256": "f8f1f4e777e360d644efeb2f36b61a6cfeeacc09c857a16d5d3ae34c6874c837"
+    },
+    {
+      "path": "layered/sand-tee--blue-jeans--olive.webp",
+      "sha256": "546cc77cedaae3a6c1c8d4bb4b91fc0359c3e1f7780abb57fc4ea6d4c272f54c"
+    },
+    {
+      "path": "layered/sand-tee--blue-jeans--grey.webp",
+      "sha256": "bde5a5cca2b18744c006af5cab4e72e9aaf06e1cfb26f97ef0d9042466a23dcf"
+    },
+    {
+      "path": "layered/lilac-tee--blue-jeans--charcoal.webp",
+      "sha256": "0909f4e5f0860db812ef589ff72690520b74364ca8a013733a188f464c07f89d"
+    },
+    {
+      "path": "layered/lilac-tee--blue-jeans--white.webp",
+      "sha256": "5be3d3769d8330ef18f8c1d16e7b193f9282c0a012f92dbfc61f540bc9595539"
+    },
+    {
+      "path": "layered/lilac-tee--blue-jeans--sand.webp",
+      "sha256": "b073d265e40085073b072e6f51c41548b0eb13f474f3dd671d0eb61171533cce"
+    },
+    {
+      "path": "layered/lilac-tee--blue-jeans--lilac.webp",
+      "sha256": "cc17316eead228219f38f0753cc6ec15e4bd2fa99d53c2bc7f2f22c318f1fae6"
+    },
+    {
+      "path": "layered/lilac-tee--blue-jeans--red.webp",
+      "sha256": "974e2d22c7c38ebd84dd32182f98223fed6166d36470910b3f5b5e28330916fa"
+    },
+    {
+      "path": "layered/lilac-tee--blue-jeans--brown.webp",
+      "sha256": "3f2533f4826bf0bc08fbbbc7c2c9b1e5b4411c035e3513dd312b7739f6be31c9"
+    },
+    {
+      "path": "layered/lilac-tee--blue-jeans--olive.webp",
+      "sha256": "7dc856c8f13ecb5ea4ab157cdc16316ea9345be57d770b31e474cc6313fa2317"
+    },
+    {
+      "path": "layered/lilac-tee--blue-jeans--grey.webp",
+      "sha256": "ecdb4517288be8fd3806911521bf939bb2e57b74af494c56c4b56a6eb66b1bce"
+    },
+    {
+      "path": "layered/red-tee--blue-jeans--charcoal.webp",
+      "sha256": "4d6d30f7f30f9eb9d24360f0b9d4c61b9cf1dbc524119c60030bbc49cab66740"
+    },
+    {
+      "path": "layered/red-tee--blue-jeans--white.webp",
+      "sha256": "072a7422a73ce3a751db1e8371320cf4ad8c756a4869f77bd18b99ec78bf39fa"
+    },
+    {
+      "path": "layered/red-tee--blue-jeans--sand.webp",
+      "sha256": "7f27ce857b02ef267e92f58ce3b972fdb600e469afa89c9b105377d46d40679c"
+    },
+    {
+      "path": "layered/red-tee--blue-jeans--lilac.webp",
+      "sha256": "dc3f86ed005f1e1befc8ef802513a7d19bd4cb9f86021e4d6ef168d3bafc7a91"
+    },
+    {
+      "path": "layered/red-tee--blue-jeans--red.webp",
+      "sha256": "aad935fc76172799a23a20a9ecf4f0a0c044818523320986b400cba080e452c5"
+    },
+    {
+      "path": "layered/red-tee--blue-jeans--brown.webp",
+      "sha256": "fb1179f1436d3d51cceba349b29baaee0c27476dfc7d46ede968590915eb350d"
+    },
+    {
+      "path": "layered/red-tee--blue-jeans--olive.webp",
+      "sha256": "49c24a5da21bed1d49679475879d13d1d0776118aa4d75cecca434264753d014"
+    },
+    {
+      "path": "layered/red-tee--blue-jeans--grey.webp",
+      "sha256": "3208adf7b48c5af09fda7bb4e02cac56849da650fedb6bf9a350b16633c38390"
+    },
+    {
+      "path": "layered/brown-waffle--blue-jeans--charcoal.webp",
+      "sha256": "8695496e1aafa98a117c02caf639bfd1a73e4fa2bbcf88c1d000b69b2afc9781"
+    },
+    {
+      "path": "layered/brown-waffle--blue-jeans--white.webp",
+      "sha256": "d88d65e3cb2ba5a02d3f1088f7d52931cf7ba8639e861669954fa8ac1d50f8af"
+    },
+    {
+      "path": "layered/brown-waffle--blue-jeans--sand.webp",
+      "sha256": "d843329b96795c5ad5fd08717c821984a37ac72398b9d0646d9009f681c78067"
+    },
+    {
+      "path": "layered/brown-waffle--blue-jeans--lilac.webp",
+      "sha256": "78111e56625aca4c827887259eaf511565021e174e48b0d9a0ab8034350fd91a"
+    },
+    {
+      "path": "layered/brown-waffle--blue-jeans--red.webp",
+      "sha256": "56250f3c2611125338f988bc04ac49b5b758dc9e62823ad0f53908953f61aa83"
+    },
+    {
+      "path": "layered/brown-waffle--blue-jeans--brown.webp",
+      "sha256": "5d21bb0c8dae92a8c2bf19a1eb43f8bf6c39c96b2ccfa73338c65e19a6530c91"
+    },
+    {
+      "path": "layered/brown-waffle--blue-jeans--olive.webp",
+      "sha256": "3a75d4d2d002e3fe524c150de1276c06e0f3e6a5615db5f31fd75638f81708e6"
+    },
+    {
+      "path": "layered/brown-waffle--blue-jeans--grey.webp",
+      "sha256": "c0d4fe834ed012870cb397c6676970e5025087d2449b3085ee7e7686a1495edb"
+    },
+    {
+      "path": "layered/olive-ribbed--blue-jeans--charcoal.webp",
+      "sha256": "74fb05388ac144d1edf3d417e78281d79c55b8d9748f6def59cad46d04c09526"
+    },
+    {
+      "path": "layered/olive-ribbed--blue-jeans--white.webp",
+      "sha256": "0c0074cacf04b80e0628e3942314665b219ecb46dba3c2cf688aa8b4b03a9bfc"
+    },
+    {
+      "path": "layered/olive-ribbed--blue-jeans--sand.webp",
+      "sha256": "46b01e4ae7cd263083ddb025c1370e21ec532c6993b340001f47e0397ed99075"
+    },
+    {
+      "path": "layered/olive-ribbed--blue-jeans--lilac.webp",
+      "sha256": "5854ab9363689a15bc2cfb110a1d98f2fa217461e04f761f0495f1bedf1a8745"
+    },
+    {
+      "path": "layered/olive-ribbed--blue-jeans--red.webp",
+      "sha256": "8cfde7c04ee06e0241b700bb2d47081521e56d35e14217ec397e8ee0edd5e747"
+    },
+    {
+      "path": "layered/olive-ribbed--blue-jeans--brown.webp",
+      "sha256": "1623487f2e5b610113b903d608c060a535e1a38b3a916671f6a29b1dd8b2585d"
+    },
+    {
+      "path": "layered/olive-ribbed--blue-jeans--olive.webp",
+      "sha256": "eb517f9f51861220437220921f4f7279e6c05153f6560423be9aaa1adf2d0b86"
+    },
+    {
+      "path": "layered/olive-ribbed--blue-jeans--grey.webp",
+      "sha256": "aa22161176f606a00a645c606a73e91e7126388d7517d533ca30fe1cdc947516"
+    },
+    {
+      "path": "layered/grey-ribbed--blue-jeans--charcoal.webp",
+      "sha256": "3f132a4c5a5a1f7918c6308bed7123c1508ee7f1bffff1e74151dfa31fb1dedc"
+    },
+    {
+      "path": "layered/grey-ribbed--blue-jeans--white.webp",
+      "sha256": "d19fbf7a5389e7d692e54f52e14b4f5e8d2b0ef51871d7f506d60f86265db0b0"
+    },
+    {
+      "path": "layered/grey-ribbed--blue-jeans--sand.webp",
+      "sha256": "4b8e951a8deee6453fd30133bc2d2bda23ada59e790071b8acbc943e465f051a"
+    },
+    {
+      "path": "layered/grey-ribbed--blue-jeans--lilac.webp",
+      "sha256": "9cdbb6eaa862f32c2acca562b6feaf0f86ae0a75d98c4728cfd6a88658fb1f47"
+    },
+    {
+      "path": "layered/grey-ribbed--blue-jeans--red.webp",
+      "sha256": "506ed3e5adea7673007e615a1891166782179e01d821740e3a7a94dad9177eae"
+    },
+    {
+      "path": "layered/grey-ribbed--blue-jeans--brown.webp",
+      "sha256": "91df59fbf8e33ff5314e1d7c43230e4e82cbe8ce477f3c2424f024c3420886a8"
+    },
+    {
+      "path": "layered/grey-ribbed--blue-jeans--olive.webp",
+      "sha256": "bf2c2a25c58ff97e19d66ec7d60f24ff8a499eae673611f27aa9e73a672bef04"
+    },
+    {
+      "path": "layered/grey-ribbed--blue-jeans--grey.webp",
+      "sha256": "0bce4199d77fcd8a6afa195a01f6212a78b2cc536eb7b4921e0f8c1ffe16add0"
+    }
+  ],
+  "maskChecks": [
+    {
+      "source": "long--black-cargos",
+      "clothPixels": 77948,
+      "outsideClothUnchanged": true
+    },
+    {
+      "source": "short--black-cargos",
+      "clothPixels": 79293,
+      "outsideClothUnchanged": true
+    },
+    {
+      "source": "smooth--black-cargos",
+      "outerPixels": 70346,
+      "masksDisjoint": true,
+      "outsideOuterUnchanged": true
+    },
+    {
+      "source": "brown-waffle--black-cargos",
+      "outerPixels": 66457,
+      "masksDisjoint": true,
+      "outsideOuterUnchanged": true
+    },
+    {
+      "source": "olive-ribbed--black-cargos",
+      "outerPixels": 68609,
+      "masksDisjoint": true,
+      "outsideOuterUnchanged": true
+    },
+    {
+      "source": "grey-ribbed--black-cargos",
+      "outerPixels": 69500,
+      "masksDisjoint": true,
+      "outsideOuterUnchanged": true
+    },
+    {
+      "source": "long--blue-jeans",
+      "clothPixels": 78896,
+      "outsideClothUnchanged": true
+    },
+    {
+      "source": "short--blue-jeans",
+      "clothPixels": 80140,
+      "outsideClothUnchanged": true
+    },
+    {
+      "source": "smooth--blue-jeans",
+      "outerPixels": 67633,
+      "masksDisjoint": true,
+      "outsideOuterUnchanged": true
+    },
+    {
+      "source": "brown-waffle--blue-jeans",
+      "outerPixels": 54329,
+      "masksDisjoint": true,
+      "outsideOuterUnchanged": true
+    },
+    {
+      "source": "olive-ribbed--blue-jeans",
+      "outerPixels": 65744,
+      "masksDisjoint": true,
+      "outsideOuterUnchanged": true
+    },
+    {
+      "source": "grey-ribbed--blue-jeans",
+      "outerPixels": 67452,
+      "masksDisjoint": true,
+      "outsideOuterUnchanged": true
+    }
+  ],
+  "sourceSheetSha256": {
+    "cargo": "7b4e7f24a9b716a66056eca72b8c67e845649d09ea60d6385d1f42995dc290e8",
+    "denim": "419d5348b1a0d257d8b62021f3db14dc6ef062df9dc14528ef67909d3a076f68",
+    "textured_cargo": "43391017d288ba672fc7fc96eec6659c21bf016d7c9e974889a52db921f8dbcf",
+    "textured_denim": "2f8c6746c35a8301bdeebb82985eb060e8992c74a02a8cfd150da9da533d21ee"
+  }
+}

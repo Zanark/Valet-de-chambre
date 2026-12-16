@@ -31,9 +31,11 @@ The newer brown waffle Henley, olive vertical-rib and grey-white vertical-rib
 long sleeves have unknown sizes, as do the washed-blue wide-leg jeans and
 black cargo trousers. Sizing and fit prediction remain deferred.
 
-All tops follow the supplied layered direction: inner tucked in, oversized
-charcoal short-sleeve outer untucked. That outer tee, white sneakers and the
-reference watch illustrate styling; they are not extra owned inventory.
+One selected top now means one visible top. **Combine** offers a long sleeve
+alone, a short sleeve alone, or two tops together, with eight independent
+short-sleeve colour trials. For two tops, the inner is tucked in and the outer
+untucked. The short-sleeve tee, its trial colours, white sneakers and reference
+watch illustrate styling; they are not extra confirmed inventory.
 
 - Select photographic-style garment cards and compare the selected top/bottom
   in the central photographic palette study, with its name over the model.
@@ -41,16 +43,18 @@ reference watch illustrate styling; they are not extra owned inventory.
 - Save favorite outfits in this browser and export a JSON backup.
 - Use responsive light/dark editorial layouts, keyboard navigation and reduced
   motion; visible image errors never disable outfit selection.
-- Keep the large preview beside Collection or Styling on desktop; switch all
-  three panels on smaller screens. Use Previous/Next or the Screen picker
+- Keep the large preview beside Collection, Combine or Styling on desktop; switch
+  panels on smaller screens. Use Previous/Next or the Screen picker
   for longer collections and forms. There are no nested scrolling panels.
 
 **Realistic imagery, honest limits.** An original full-body stylist-butler
-introduces the wardrobe. Eight new layered poses supply sixteen previews:
-six textured studies retain generated waffle/ribbed fabric, while two smooth-inner
-poses are recoloured into the original five top palettes. The cover stays fixed.
-Future imagery will favor dusky/brown-skinned fictional Indian adults; this
-generated batch predates that later request. These are fictional editorials, not exact
+introduces the wardrobe. Four new generated sheets supply single-top poses
+following the requested dusky/brown-skinned fictional Indian adult casting.
+Historical layered sources supply independent outer-colour variants without
+relabelling their earlier casting. Sixteen owned single-top looks, sixteen
+short-sleeve trials and 128 layered trials are static pre-rendered images.
+Native textured studies retain generated waffle/ribbed fabric. The cover stays fixed.
+These are fictional editorials, not exact
 garment reconstruction or personal try-on. Product images approximate colors
 and silhouettes, not exact garment details or fit. Recommendations use authored
 rules. No account, analytics, remote photo upload, remote fonts or runtime AI/backend.
@@ -58,7 +62,8 @@ Your optional actual photographs are processed and stored locally, not turned
 into fabricated personal try-on pictures. The portrait cover and its pose edits
 used an image-generation tool, as did the four-call layered source batch:
 not local inference or verified zero-credit production. See
-[the layered collection receipt](LAYERED-COLLECTION.md) and
+[the combination correction](OUTFIT-COMBINATIONS.md), the historical
+[layered collection receipt](LAYERED-COLLECTION.md) and
 [the practical edition guide](PRACTICAL-EDITION.md).
 
 ![A larger outfit preview beside the switchable collection workspace](assets/wardrobe-repair.jpg)

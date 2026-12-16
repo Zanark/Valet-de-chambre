@@ -3,8 +3,9 @@
 This repository adopts local-owned descriptions and completion state, mirrored
 to repository issues and the dedicated **Valet de chambre** owner Project.
 The Project retains its default private visibility; issue descriptions are public.
-The three original finite workstreams and magazine workstream 05 are synchronized. The index and
-perpetual development ledger are excluded.
+The nine finite workstreams (01-03 and 05-10) are synchronized. The index and
+perpetual development ledger are excluded. The synchronizer uses an explicit
+allowlist; a new numbered workstream must be added there before claiming it synced.
 
 `scripts/sync-tracking.py` defaults to preview. Run with the manual's credential
 runner and add `--apply` only for authorized synchronization. It verifies Zanark,

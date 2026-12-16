@@ -10,18 +10,19 @@ export async function enter(page: Page): Promise<void> {
 export async function screen(page: Page, locator: Locator): Promise<Locator> {
   await locator.waitFor({ state: 'attached' });
   const panel = await locator.evaluate(element =>
-    element.closest('.wardrobe') ? 'wardrobe' : element.closest('.stylist') ? 'stylist'
+    element.closest('.wardrobe') ? 'wardrobe' : element.closest('.combinations') ? 'combinations' : element.closest('.stylist') ? 'stylist'
       : element.closest('.outfit-desk') ? 'preview' : undefined);
   if (panel && !await locator.evaluate(element => element.closest('section,aside')?.checkVisibility())) {
-    await page.locator(`button[data-panel="${panel}"]`).click();
+    await page.locator(`.panel-tabs button[data-panel="${panel}"]`).click();
   }
   const place = await locator.evaluate(element => {
     const unit = element.closest<HTMLElement>('[data-screen]');
-    const host = unit?.closest('#garments,#saved-grid,#stylist-pages,#about-pages,.tool-content');
+    const host = unit?.closest('#garments,#saved-grid,#stylist-pages,#about-pages,#combination-pages,.tool-content');
     const navigation = host?.id === 'garments' ? '#inventory-pages'
       : host?.id === 'saved-grid' ? '#saved-pages'
       : host?.id === 'stylist-pages' ? '#stylist-navigation'
-      : host?.id === 'about-pages' ? '#about-navigation' : '#tools-view .screen-pager';
+      : host?.id === 'about-pages' ? '#about-navigation'
+      : host?.id === 'combination-pages' ? '#combination-navigation' : '#tools-view .screen-pager';
     return unit ? { page: unit.dataset.screen!, navigation } : undefined;
   });
   if (place) await page.locator(`${place.navigation} select`).selectOption(place.page);
@@ -51,7 +52,7 @@ export async function openTools(page: Page): Promise<void> {
 
 export async function bounds(page: Page): Promise<void> {
   const problem = await page.evaluate(() => {
-    const roots = [...document.querySelectorAll<HTMLElement>('#cover,#issue,dialog[open],.workspace,.tool-content,#garments,#saved-grid,#stylist-pages')];
+    const roots = [...document.querySelectorAll<HTMLElement>('#cover,#issue,dialog[open],.workspace,.tool-content,#garments,#saved-grid,#stylist-pages,#combination-pages')];
     for (const root of roots) {
       if (!root.checkVisibility()) continue;
       const box = root.getBoundingClientRect();

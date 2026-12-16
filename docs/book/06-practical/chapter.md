@@ -150,6 +150,46 @@ decode still cannot establish masking quality. See S18 for actual attempts,
 the original generation-input boundary and the casting correction for future
 fictional Indian models with dusky/brown skin; existing people are not relabelled.
 
+### A styling reference is not an implicit selection
+
+The next correction was not a mask defect. One selected top produced two
+visible tops because the earlier layered example had been generalized to
+every outfit. Better edges could not repair the wrong composition.
+The selected state must first describe the number and roles of the tops.
+
+Combine distinguishes three cases: owned long sleeve alone, short-sleeve
+styling reference alone, and an owned long sleeve plus an explicitly selected
+short-sleeve colour. `outfitMode`, `outfitImage`, `outfitLabel` and `outfitKey`
+share that interpretation. Collection selects a single owned top; a trouser
+change retains the current composition. Disabled controls do not add layers.
+
+For a worked example, olive ribs plus cargos retain their old two-ID key and
+show one long sleeve. Add a white short sleeve: the key gains `--white` and
+the preview switches to two tops. Change that outer to red: the inner stays
+olive, while save identity changes to `--red`. A key containing only the two
+base IDs would overwrite or deduplicate distinct compositions.
+
+**Changed-condition retry:** reload an old save without the new optional
+field. Keep its exact key and render one selected top. Do not invent a
+third garment to preserve a historically misleading image. Conversely, diary,
+board, plan and backup paths must carry an explicitly selected colour, rather
+than strip it while copying the two old fields. Short-only trials are not
+silently promoted into owned recommendations, laundry or packing lists.
+
+The new singles require their own generated silhouettes: hiding sleeve pixels
+cannot turn a layered source into a plausible bare forearm. Four generated
+sheets supply long/short and native textured singles; historical layers reuse
+separate masks for independent outer colours. The renderer verifies unchanged
+pixels outside each cloth mask before encoding, and browser checks inspect
+protected skin/crossed arms and decode all 160 selectable outputs. Lossy WebP
+encoding and source-specific constraints limit pixel claims; this is not
+general garment recognition. See S22 and the combination receipt.
+
+**Predict before changing the code:** should a red short sleeve and white
+short sleeve over the same olive top share a saved key? No: composition and
+colour are part of the thing being saved. A shared key is correct only when
+the application intentionally treats those states as the same outfit.
+
 ![A selected photo crosses a local processing boundary before a revision-checked private commit.](../../assets/private-flow.svg)
 
 *The new private state is separate from the magazine's legacy preferences.

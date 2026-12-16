@@ -67,6 +67,22 @@ describe('transparent inspiration and purchase checks', () => {
   });
 });
 describe('private backup trust boundary', () => {
+  it('preserves explicit layers in boards, diary, plans and avoided keys without inventing packed inventory', () => {
+    const look = { topId: 'olive-ribbed', bottomId: 'black-cargos', shortSleeveColor: 'white' as const };
+    const state = initialLife();
+    state.boards = [{ ...look, id: 'layer-board', name: 'Two tops', positions: [50, 25, 50, 75] }];
+    state.plans = [{ ...look, date: '2030-01-01', note: '' }];
+    addWear(state, { ...look, id: 'layer-wear', date: today(), occasion: '', note: '', verdict: 'avoid', favorite: false });
+    addWear(state, { ...look, shortSleeveColor: 'red', id: 'other-outer', date: today(), occasion: '', note: '', verdict: 'again', favorite: false });
+    state.blocked = [outfitKey(look)];
+    expect(validateLife(JSON.parse(JSON.stringify(state)))).toEqual(state);
+    expect(buildCapsule(state, { days: 2, limit: 3, topWears: 2, bottomWears: 2, repeat: false, mood: 'all' }).outfits.every(o => o.shortSleeveColor === undefined)).toBe(true);
+    expect(() => validateLife({ ...state, laundry: ['reference-short-tee'] })).toThrow('invalid');
+    const capsule = { id: 'trial', name: 'Not owned', garments: ['olive-ribbed', 'black-cargos'],
+      outfits: [look], requested: 1, possible: 1 };
+    expect(() => validateLife({ ...state, capsules: [capsule] })).toThrow('invalid');
+    expect(() => validateLife({ ...state, capsules: [{ ...capsule, outfits: [{ topId: look.topId, bottomId: look.bottomId }], possible: 17 }] })).toThrow('invalid');
+  });
   it('round-trips the expanded laundry, blocked pairs and ten-piece packing snapshot', () => {
     const state = initialLife();
     const capsule = buildCapsule(state, { days: 14, limit: 10, topWears: 2, bottomWears: 7, repeat: false, mood: 'all' });

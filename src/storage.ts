@@ -1,4 +1,4 @@
-import { validOutfit, type Outfit } from './wardrobe';
+import { outfitKey, validOutfit, type Outfit } from './wardrobe';
 
 export type SavedLook = Outfit & { id: string };
 export type Preferences = { outfit: Outfit; saved: SavedLook[]; theme: 'light' | 'dark' };
@@ -16,7 +16,7 @@ export function loadPreferences(storage: Pick<Storage, 'getItem'>): Preferences 
   if (!data || typeof data !== 'object') throw new Error('Saved wardrobe data is invalid.');
   const value = data as Record<string, unknown>;
   if (!validOutfit(value.outfit) || !Array.isArray(value.saved)
-    || !value.saved.every((look: unknown) => validOutfit(look) && 'id' in look && look.id === `${look.topId}--${look.bottomId}`)
+    || !value.saved.every((look: unknown) => validOutfit(look) && 'id' in look && look.id === outfitKey(look))
     || !['light', 'dark'].includes(String(value.theme))) {
     throw new Error('Saved wardrobe data is from an unsupported version.');
   }

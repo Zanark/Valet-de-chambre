@@ -1,4 +1,4 @@
-import { getGarment, wardrobe, type Mood, type Outfit } from './wardrobe';
+import { getGarment, outfitLabel, shortSleeveColors, shortSleeveReference, wardrobe, type Mood, type Outfit } from './wardrobe';
 import { addWear, assessPurchase, buildCapsule, dailyLooks, initialLife, matchInspiration, outfitKey, today, validDate, validateLife, type LifeState, type WearEntry } from './life';
 import { downloadJson, preparePhoto, readLife, verifyBackupPhotos, writeLife } from './private-store';
 import './tools.css';
@@ -80,11 +80,13 @@ export class WardrobeTools {
       });
       if (input.id === 'diary-favorites') { this.favorites = input.checked; this.render(); }
       if (input.id === 'board-top' || input.id === 'board-bottom') {
-        this.choose({ ...this.current(), [input.id === 'board-top' ? 'topId' : 'bottomId']: input.value });
+        this.choose(input.id === 'board-top' ? { topId: input.value, bottomId: this.current().bottomId }
+          : { ...this.current(), bottomId: input.value });
         this.render();
       }
       if (input.id === 'compare-top' || input.id === 'compare-bottom') {
-        this.compare[input.id === 'compare-top' ? 'topId' : 'bottomId'] = input.value; this.render();
+        this.compare = input.id === 'compare-top' ? { topId: input.value, bottomId: this.compare.bottomId }
+          : { ...this.compare, bottomId: input.value }; this.render();
       }
       if (input.id.startsWith('compare-entry-')) {
         this.compareEntries[Number(input.id.slice(-1))] = input.value; this.render();
@@ -166,10 +168,35 @@ export class WardrobeTools {
     return `<span class="tool-image image-frame"><img src="${data ?? `${import.meta.env.BASE_URL}editorial/${id}.webp`}" alt="${escape(alt)}" loading="lazy"><span class="image-failure" hidden>Image unavailable. ${escape(alt)}</span></span>`;
   }
   private look(look: Outfit): string {
-    return `<div class="tool-look">${[look.topId, look.bottomId].map(id => `<figure>${this.photo(id, getGarment(id).name)}<figcaption>${escape(getGarment(id).name)}<small>${this.photoFor(id) ? 'Your local photo' : 'Generated approximation'}</small></figcaption></figure>`).join('')}</div>`;
+    return `<div class="tool-look">${[look.topId, look.bottomId].map(id => `<figure>${this.photo(id, getGarment(id).name)}<figcaption>${escape(getGarment(id).name)}<small>${this.photoFor(id) ? 'Your local photo' : 'Generated approximation'}</small></figcaption></figure>`).join('')}</div>${look.shortSleeveColor ? `<p class="small-muted">${outfitLabel(look)}. The board shows the base pieces; the additional colour is a styling reference.</p>` : ''}`;
   }
   private select(category: 'top' | 'bottom', name: string, selected: string, id = name): string {
-    return `<select name="${name}" id="${id}">${wardrobe.filter(g => g.category === category).map(g => `<option value="${g.id}" ${selected === g.id ? 'selected' : ''}>${g.name}</option>`).join('')}</select>`;
+    const items = [...wardrobe.filter(g => g.category === category),
+      ...(category === 'top' && selected === shortSleeveReference.id ? [shortSleeveReference] : [])];
+    return `<select name="${name}" id="${id}">${items.map(g => `<option value="${g.id}" ${selected === g.id ? 'selected' : ''}>${g.name}</option>`).join('')}</select>`;
+  }
+  private combinationDetails(): void {
+    for (const formId of ['diary-form', 'plan-form']) {
+      const top = this.root.querySelector<HTMLSelectElement>(`#${formId} select[name=topId]`);
+      if (!top) continue;
+      const look = formId === 'diary-form' ? this.state.diary.find(e => e.id === this.editId) ?? this.current() : this.current();
+      const label = document.createElement('label');
+      label.innerHTML = `Short-sleeve colour / additional layer<select name="shortSleeveColor"><option value="">${look.topId === shortSleeveReference.id ? 'Charcoal short sleeve only' : 'None - selected long sleeve only'}</option>${shortSleeveColors.map(c => `<option value="${c.id}" ${c.id === look.shortSleeveColor ? 'selected' : ''}>${c.name} ${look.topId === shortSleeveReference.id ? 'short sleeve' : 'outer short sleeve'}</option>`).join('')}</select>`;
+      top.closest('label')!.after(label);
+    }
+    for (const entry of this.state.diary) {
+      const heading = this.root.querySelector(`[data-entry="${CSS.escape(entry.id)}"] h4`);
+      if (heading) heading.textContent = outfitLabel(entry);
+    }
+    for (const [actionName, entries] of [
+      ['load-board', this.state.boards], ['delete-plan', this.state.plans],
+    ] as const) {
+      for (const entry of entries) {
+        const key = 'id' in entry ? entry.id : entry.date;
+        const summary = this.root.querySelector(`[data-action="${actionName}"][data-id="${CSS.escape(key)}"]`)?.closest('.tool-row')?.querySelector('span');
+        if (summary) summary.textContent = outfitLabel(entry);
+      }
+    }
   }
   private photoForm(): string {
     return `<details class="tool-details"><summary>Use your actual garment photographs</summary><p>Photograph each garment against a plain background. Crop beforehand if useful; no automatic background removal or fabricated fabric. Pictures are resized locally and never sent to the site owner.</p><form id="garment-photo-form" class="tool-form"><label>Garment<select name="garment">${wardrobe.map(g => `<option value="${g.id}">${g.name}</option>`).join('')}</select></label><label>Garment photo<input name="photo" type="file" accept="image/jpeg,image/png,image/webp" required></label><button class="primary-button">Keep garment photo locally</button></form><div class="tool-actions">${wardrobe.filter(g => this.photoFor(g.id)).map(g => action('remove-photo', `Remove local ${g.name} photo`, `garment:${g.id}`)).join('')}</div></details>`;
@@ -222,6 +249,7 @@ export class WardrobeTools {
     }[this.tab])() : '<p role="status">Opening your private wardrobe tools...</p>';
     this.root.setAttribute('aria-busy', String(this.busy || !this.ready));
     this.root.innerHTML = `<header class="tools-heading"><p class="eyebrow">THE PRACTICAL EDITION / SIX WAYS TO WEAR MORE</p><h2>Your wardrobe,<br><em>in practice.</em></h2><p>No paid API. No new account. No photos sent to a service. The existing fictional editorials stay fixed; actual garment and wearing photographs come from you.</p></header><nav class="tool-tabs" aria-label="Wardrobe tools">${Object.entries(tabs).map(([id, label]) => `<button data-tool="${id}" aria-pressed="${id === this.tab}" ${!this.ready ? 'disabled' : ''}>${label}</button>`).join('')}</nav><p class="notice" role="status" ${this.notice ? '' : 'hidden'}>${escape(this.notice)}</p><p class="tool-error" role="alert" ${this.error ? '' : 'hidden'}>${escape(this.error)}</p><p class="tool-message" role="status" ${this.message ? '' : 'hidden'}>${escape(this.message)}</p><div class="tool-content" id="tool-${this.tab}">${content}</div><details class="tool-details"><summary>Private backup, restore and storage limits</summary><p>These tools use this browser's IndexedDB. They do not sync across devices and can be lost when browser data is cleared. Keep a backup. Up to 40 photos (JPEG/PNG/WebP input, 12 MB and 32 MP each), resized locally to 1,200 pixels and recompressed without original metadata. Capacity also depends on browser quota. Export includes personal images: keep it private. Existing Saved outfits have their separate export.</p><div class="tool-actions">${action('backup', 'Download private tools backup')}</div><form id="restore-form" class="tool-form"><label>Private tools backup file<input name="backup" type="file" accept="application/json,.json" required></label><label class="tool-check"><input name="confirm" type="checkbox" required> Replace this browser's private tools data with this backup (existing Saved outfits and theme are not replaced).</label><button class="secondary-button">Restore private tools backup</button></form></details>`;
+    this.combinationDetails();
     for (const draft of drafts) for (const field of draft.fields) {
       const input = this.root.querySelector<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>(`#${CSS.escape(draft.id)} [name="${CSS.escape(field.name)}"]`);
       if (!input) continue;
@@ -322,7 +350,12 @@ export class WardrobeTools {
   }
   private async submit(name: string, data: FormData): Promise<void> {
     const next = structuredClone(this.state);
-    const selected = (): Outfit => ({ topId: field(data, 'topId'), bottomId: field(data, 'bottomId') });
+    const selected = (): Outfit => {
+      const color = field(data, 'shortSleeveColor'), matched = shortSleeveColors.find(c => c.id === color);
+      if (color && !matched) throw new Error('Choose a supported short-sleeve colour.');
+      return { topId: field(data, 'topId'), bottomId: field(data, 'bottomId'),
+        ...(matched ? { shortSleeveColor: matched.id } : {}) };
+    };
     if (name === 'board-form') {
       if (next.boards.length >= 30) throw new Error('Board limit reached (30). Export or remove an old board first.');
       next.boards.unshift({ ...this.current(), id: crypto.randomUUID(), name: field(data, 'name'), positions: [...this.positions] });

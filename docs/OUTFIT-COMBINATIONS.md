@@ -1,0 +1,79 @@
+# One top means one top
+
+## The correction
+
+The owner identified a real selection mismatch: choosing one top still showed
+a long sleeve underneath an oversized short sleeve. Their earlier styling
+reference described a possible layered outfit, not a requirement for every
+outfit. They requested long-sleeve-only, short-sleeve-only and independent
+short-sleeve colours, suggesting a dedicated combination selector.
+
+Combine now exposes those three compositions. Picking an owned top from
+Collection selects it alone; changing trousers preserves an explicitly chosen
+composition. Inactive selectors are disabled, not silently interpreted as
+selected garments. The short sleeve is a labelled styling reference: colour
+trials do not manufacture eight new owned records. The inventory remains ten
+items and the authored recommendation set remains sixteen owned pairs.
+
+## State and recovery
+
+`Outfit` retains `topId` and `bottomId`, adding optional `shortSleeveColor`.
+An owned top without that field is a single long sleeve; an owned top plus
+the field is layered; `reference-short-tee` is short-only. A missing short-only
+colour means charcoal. The shared `outfitKey` appends the colour for short
+and layered modes, while old two-ID keys remain valid single-top selections.
+Old saves therefore stop showing an extra unselected top; their stored IDs
+are not rewritten or discarded.
+
+Preview paths, descriptions, deduplication, Saved outfits export and reload
+share these semantics. Boards, diary records, avoided combinations and calendar
+plans preserve the optional colour. The two movable board pieces retain their
+four-position schema; a separate description identifies an additional layer.
+Diary and plan forms explicitly expose that colour. Recommendations, laundry
+and packing still operate on confirmed inventory, not trial colours.
+
+## Images and actual production
+
+Four actual image-generation calls produced two smooth two-panel sheets and
+two textured three-panel sheets. The new singles were prompted as fictional
+adult Indian male models with dusky medium-deep brown skin, natural skin and
+ordinary full-body proportions. Their original source sheets remain private.
+This is not local inference or verified free-credit production.
+
+The offline renderer crops single long/short silhouettes, then recolours only
+the blue cloth mask into five smooth-long and eight short palettes. Six
+textured long singles preserve their native generated waffle/ribbed fabric.
+Eight historical layered crops supply two-top studies; separate outer masks
+leave inner sleeves, collars, skin, trousers and scenery untouched before
+encoding. The crossed hand/olive forearm has explicit negative mask checks.
+Earlier people are not relabelled as following the later casting request.
+
+The output is 16 long-only, 16 short-only and 128 layered 600-by-800 WebPs.
+`public/editorial/combinations/manifest.json` registers their exact hashes,
+source sheet hashes and bounded mask checks. Public-safe generated crops and
+masks support regression; private marketplace references are not republished.
+Changing an outfit fetches a static image, without a generation service.
+
+The review contact shows native textured singles, representative long/short
+colours, every layered source with a white outer, and positive mask overlays.
+All preserve whole figures; short-only forearms are visibly bare. Charcoal
+edge/seam pixels and generated cloth/cut remain approximate, not calibrated
+colour, exact garments, cloth simulation, personal likeness or fit evidence.
+
+## Actual qualification boundary
+
+Initial local failures were test integration defects: the new preview shortcut
+duplicated the panel-tab selector; an image-error fixture still intercepted
+the superseded `looks` path; the new calendar regression guessed a button name.
+The shortcut now has its own identity, interception follows current assets,
+and the regression uses the actual calendar form. No gate was weakened.
+
+Focused checks cover three compositions, independent colours, separate saved
+identities and reload, board/diary/calendar persistence, all 160 decodes,
+source-mask protections and measured portrait/landscape paging. Final complete
+local results and exact hosted/public publication are recorded below when
+observed. The final build, nineteen unit cases and thirty local Edge cases pass.
+The image-only README is refreshed with one-top and two-top magazine studies;
+its render checks and visual inspection are separate from application tests.
+Owner appearance acceptance remains separate. Book/journal sources
+are maintained; further PDF rendering and page review remain explicitly deferred.

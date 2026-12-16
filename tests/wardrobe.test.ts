@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { describeOutfit, recommendations, validOutfit, wardrobe } from '../src/wardrobe';
+import { describeOutfit, outfitCombinations, outfitImage, outfitKey, outfitMode, recommendations, shortSleeveReference, validOutfit, wardrobe } from '../src/wardrobe';
 import { initialPreferences, loadPreferences, savePreferences } from '../src/storage';
+import { readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 
 describe('owned inventory and pairings', () => {
   it('retains the original five L tops without inventing sizes or extra styling inventory', () => {
@@ -29,6 +31,30 @@ describe('owned inventory and pairings', () => {
     expect(validOutfit({ topId: 'white-tee', bottomId: 'missing' })).toBe(false);
     expect(() => describeOutfit({ topId: 'missing', bottomId: 'blue-jeans' })).toThrow();
   });
+  it('distinguishes single tops and independent outer colours without expanding owned recommendations', () => {
+    const single = { topId: 'olive-ribbed', bottomId: 'black-cargos' };
+    const layered = { ...single, shortSleeveColor: 'white' as const };
+    const short = { ...layered, topId: shortSleeveReference.id };
+    expect([single, layered, short].map(outfitMode)).toEqual(['long', 'layered', 'short']);
+    expect(new Set([single, layered, short, { ...layered, shortSleeveColor: 'red' as const }].map(outfitKey)).size).toBe(4);
+    expect(describeOutfit(layered).reason).toContain('Two explicitly selected tops');
+    expect(describeOutfit(short).reason).toContain('bare forearms');
+    expect(validOutfit({ ...single, shortSleeveColor: 'unowned-blue' })).toBe(false);
+    expect(recommendations().every(look => outfitMode(look) === 'long')).toBe(true);
+    expect(wardrobe).toHaveLength(10);
+  });
+  it('ships exact manifest bytes for every selectable combination', () => {
+    const directory = new URL('../public/editorial/combinations/', import.meta.url);
+    const manifest = JSON.parse(readFileSync(new URL('manifest.json', directory), 'utf8')) as {
+      outputs: { path: string; sha256: string }[];
+    };
+    const combinations = outfitCombinations();
+    expect(new Set(combinations.map(outfitKey)).size).toBe(160);
+    expect(manifest.outputs.map(o => o.path).sort()).toEqual(combinations.map(o => `${outfitImage(o).replace('combinations/', '')}.webp`).sort());
+    for (const output of manifest.outputs) {
+      expect(createHash('sha256').update(readFileSync(new URL(output.path, directory))).digest('hex')).toBe(output.sha256);
+    }
+  });
 });
 
 describe('browser-owned persistence', () => {
@@ -46,5 +72,15 @@ describe('browser-owned persistence', () => {
     expect(() => loadPreferences({ getItem: () => JSON.stringify({ ...initialPreferences(), saved: [{ topId: 'no', bottomId: 'blue-jeans', id: 'x' }] }) })).toThrow();
     expect(() => loadPreferences({ getItem: () => JSON.stringify({ ...initialPreferences(), saved: [{ ...initialPreferences().outfit, id: '"><img src=x>' }] }) })).toThrow();
     expect(() => savePreferences({ setItem: () => { throw new Error('full'); } }, initialPreferences())).toThrow('full');
+  });
+  it('keeps legacy single-top saves and distinct new colour/mode identities across reload', () => {
+    const legacy = initialPreferences().outfit;
+    const looks = [legacy, { ...legacy, shortSleeveColor: 'white' as const },
+      { ...legacy, shortSleeveColor: 'red' as const },
+      { topId: shortSleeveReference.id, bottomId: legacy.bottomId, shortSleeveColor: 'red' as const }];
+    const state = { ...initialPreferences(), outfit: looks[3], saved: looks.map(look => ({ ...look, id: outfitKey(look) })) };
+    expect(loadPreferences({ getItem: () => JSON.stringify(state) })).toEqual(state);
+    expect(() => loadPreferences({ getItem: () => JSON.stringify({ ...state,
+      saved: [{ ...looks[1], id: outfitKey(legacy) }] }) })).toThrow('unsupported');
   });
 });

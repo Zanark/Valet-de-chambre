@@ -3,12 +3,13 @@
   "title": "A wardrobe, not a shopping list",
   "subtitle": "From a fitting room to a single-screen wardrobe",
   "author": "Valet de chambre development notebook",
-  "edition": "v8-layered-collection-working",
+  "edition": "v9-explicit-combinations-working",
   "audience": "private-local",
   "displayOffset": "+05:30",
-  "cutoff": "2026-12-17T01:41:28+05:30",
-  "scopeNote": "This working eighth diary preserves prior launches and contemporaneous uncertainty, then adds the three textured tops, layered silhouette, actual generation/masking failures, future casting correction, exact-source public qualification and the later wide-desktop centering repair. The image-only README and readable guide stay current. The owner deferred further book/journal page validation: inspecting application/README pictures does not claim a newly reviewed PDF. Earlier reviewed editions remain intact. Private references, raw chats, personal photos, context and credentials are excluded. Photographic realism is not personal likeness, exact garment fidelity, fit prediction or owner acceptance.",
+  "cutoff": "2026-12-17T02:25:36+05:30",
+  "scopeNote": "This working ninth diary preserves prior launches and contemporaneous uncertainty, then corrects the over-broad layered interpretation with explicit one/two-top composition, independent colours, generated singles and variant-aware persistence. The image-only README and readable guide stay current. The owner deferred further book/journal page validation: inspecting application/README pictures does not claim a newly reviewed PDF. Earlier reviewed editions remain intact. Private references, raw chats, personal photos, context and credentials are excluded. Photographic realism is not personal likeness, exact garment fidelity, fit prediction or owner acceptance.",
   "sources": [
+    {"id": "combinations", "path": "docs/OUTFIT-COMBINATIONS.md", "description": "Explicit one/two-top correction, independent colours, generated singles, persistence and actual qualification boundaries."},
     {"id": "delivery", "path": "docs/DELIVERY.md", "description": "Reviewed first-party V1 evidence, actual correction and remaining limitations."},
     {"id": "product", "path": "docs/book/01-product/chapter.md", "description": "Public-safe interpretation of the supplied garment scope and static-site brief."},
     {"id": "geometry", "path": "docs/book/03-geometry/chapter.md", "description": "Authored explanation of the historical procedural garment design, now explicitly parked."},
@@ -21,6 +22,7 @@
     {"id": "layered", "path": "docs/LAYERED-COLLECTION.md", "description": "Three owned textured tops, layered styling, actual source/mask attempts, capacity fixes, future casting and bounded qualification."}
   ],
   "coverage": [
+    {"sourceId": "combinations", "locator": "The correction; state and recovery; images and actual production; qualification", "entryIds": ["vdc-one-top-means-one"], "note": "Include the over-broad layered interpretation, all three requested compositions, ownership boundary, four actual generation calls, variant keys/legacy saves, cloth masks and actual local test-integration failures. Local success is not substituted for pending exact-source publication or owner acceptance."},
     {"sourceId": "delivery", "locator": "Local implementation and Publication boundary", "entryIds": ["vdc-public-room", "vdc-first-working-room", "vdc-boundaries"], "note": "Include typecheck and runner failures, their corrections, actual local/public checks and the distinction between deployment and human acceptance. Later edits to the living receipt remain outside this frozen edition."},
     {"sourceId": "product", "locator": "Start with possession; product promise", "entryIds": ["vdc-brief"], "note": "Include the seven garment interpretation and deliberate exclusion of reference accessories. No private source images or raw messages."},
     {"sourceId": "geometry", "locator": "Think in rings; coordinate placement; rendering only on changes", "entryIds": ["vdc-boundaries"], "note": "Explain the original design historically; the new supersession banner does not rewrite the earlier recorded capability."},
@@ -33,6 +35,23 @@
     {"sourceId": "layered", "locator": "What changed; images and actual attempts; state and capacity; qualification; publication", "entryIds": ["vdc-layered-live", "vdc-layered-collection"], "note": "Include unknown new sizes, inner/outer ownership distinction, four actual generation calls, lost brown sleeves, dark chroma holes, corrected fixtures, enlarged private capacities, new model preference, local qualification and later exact-source publication. Preserve the earlier entry's uncertainty and distinguish owner acceptance."}
   ],
   "entries": [
+    {
+      "id": "vdc-one-top-means-one",
+      "when": "2026-12-17T02:25:36+05:30",
+      "heading": "One top was still wearing two",
+      "paragraphs": [
+        "The owner pointed at the outfit instead of the cover this time. A single selected top still appeared beneath another shirt. The earlier reference had explained how two tops could be worn together; the implementation had turned it into the only way to dress. Better masking would not fix a picture showing the wrong number of garments.",
+        "The new Combine tab makes the choice explicit: a long sleeve alone, a short sleeve alone, or the two together. The short sleeve gets its own colour, so an olive inner can stay olive while the outer turns white or red. Choosing one owned top in Collection removes the extra layer. Changing the trousers does not undo a deliberately chosen combination. The short-sleeve garment and colours stay labelled styling trials instead of becoming invented possessions.",
+        "A layered photograph could not simply lose its sleeves and reveal believable bare arms underneath. Four actual generation calls supplied new single-top silhouettes and native waffle/ribbed versions, following the requested dusky-skinned fictional Indian adult casting. Historical layered sources remained usable for two-top looks, with their earlier casting honestly retained. Separate cloth masks let the outer change without painting the inner or the crossed hand. The resulting 160 static studies need no image service when selected.",
+        "The less visible correction was in remembering outfits. Two base IDs were no longer enough to distinguish white-over-olive from red-over-olive. A shared key now includes an explicitly selected short-sleeve colour, while older two-ID saves remain valid and show just their selected long sleeve. Saved outfits, boards, diary records and calendar plans carry that same optional field. The ranked owned pairs and packing list stay separate from the colour trials.",
+        "The first browser pass caught integration assumptions: a shortcut duplicated the preview tab's selector, and the missing-image test still intercepted the older asset folder. A new calendar test also guessed a button name that did not exist. Correcting those fixtures and giving the shortcut its own identity restored the checks without weakening them. The final build, nineteen units and thirty local Edge cases passed, including distinct coloured saves, diary/calendar reloads, all 160 decodes and portrait/landscape paging. At this checkpoint the exact public deployment was still next; the owner's appearance judgment and deferred document-page proofs remained separate."
+      ],
+      "evidence": [{"sourceId": "combinations", "locator": "Actual correction, source production, identity changes and final local qualification"}],
+      "capabilities": [
+        {"state": "verified", "text": "Three explicit compositions, eight independent short-sleeve colours, 160 static previews, compatible variant persistence and required local gates."},
+        {"state": "planned", "text": "Exact-source hosted/public qualification; owner appearance acceptance and further PDF review remain separate."}
+      ]
+    },
     {
       "id": "vdc-quieter-cover",
       "when": "2026-12-17T01:35+05:30",

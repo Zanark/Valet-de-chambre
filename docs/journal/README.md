@@ -5,8 +5,12 @@ It preserves the actual brief, attempts, failures, decisions and limits as a
 readable project story for later video-script research.
 
 Canonical editable input: [manuscript.json](manuscript.json).
-The working manuscript now contains twenty-one entries, cutoff
-2026-12-17T01:41:28+05:30. The newest scene removes the cover-side callout
+The working manuscript now contains twenty-two entries, cutoff
+2026-12-17T02:25:36+05:30. The newest scene corrects the hidden second top,
+adds three explicit compositions and independent outer colours, follows the
+new generated singles and variant-aware saves, and records the actual test
+integration failures and complete local gates. Its public qualification is
+pending at this source cutoff. The preceding scene removes the cover-side callout
 and moves the stylist label below service, including the failed wider-box
 alignment and the shrink-wrapped correction. Its later exact-source public
 release is supported by seven focused cases, three exact asset comparisons

@@ -1,7 +1,7 @@
 # Valet de chambre workstreams
 
-Status: DONE
-Milestone: Quieter cover and relocated stylist label publicly qualified
+Status: IN_PROGRESS
+Milestone: Explicit one-top and two-top outfit combinations
 Dependencies: None
 Purpose: Keep delivery, evidence and unfinished work visible.
 Tasks:
@@ -14,6 +14,7 @@ Tasks:
 - 07_SINGLE_VIEW.todo: no scrolling, centered photographic outfit and Vogue typography.
 - 08_PREVIEW_AND_COVER_REPAIR.todo: rejected masks, cleaner workspace and portrait butler cover.
 - 09_LAYERED_COLLECTION.todo: three textured tops, layered previews and future casting.
+- 10_OUTFIT_COMBINATIONS.todo: single tops and independent explicitly selected layers.
 Acceptance criteria: Each finite workstream has its own issue and Project item.
 Completion evidence: See individual workstreams; technical evidence is not human approval.
 Completion log: 2026-12-15 - V1 implemented and publicly deployed; separate

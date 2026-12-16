@@ -1,15 +1,40 @@
 {
-  "edition": "issue-04-layered-collection",
+  "edition": "issue-05-explicit-combinations",
   "created": "2026-12-16",
+  "updated": "2026-12-17",
   "futureCastingDirection": {
     "requested": "2026-12-16",
     "direction": "Favor fictional adult Indian models with dusky/brown skin in future outfit imagery. Preserve natural skin texture and lighting.",
     "scope": "Creative casting direction for this wardrobe project, not an inference about the owner's identity. Earlier generated models are historical assets, not evidence that this direction was already followed."
   },
-  "method": "Owner-requested image generation followed by local raster processing. Historical magazine and standing-butler lineage remains below. The layered batch used four actual generation calls: two three-person textured sheets, one two-person smooth-inner sheet and one three-garment product sheet. All were generated before their integration.",
-  "disclosure": "Fictional adult models and approximate garment illustrations, not owner photographs, personal likenesses, try-ons or evidence of fit. Six textured layered previews preserve generated waffle/rib pixels; ten smooth-inner previews recolour only sleeves and collar. Outer tee and footwear are styling references, not extra owned items.",
+  "method": "Owner-requested image generation followed by local raster processing. The combination correction uses four new actual generation calls: two two-panel smooth single-top sheets and two three-panel native textured single-top sheets. scripts/render-combination-previews.py produces 16 long-only, 16 short-only and 128 layered variants with cloth-only masks. Historical layered, magazine and standing-butler lineage remains below; the older layered source batch used four separate actual generation calls. No runtime generation, local-inference or verified free-credit claim.",
+  "disclosure": "Fictional adult models and approximate garment illustrations, not owner photographs, personal likenesses, try-ons or evidence of fit. Native textured singles retain generated waffle/rib fabric. Historical layered sources are reused with separate inner/outer masks, not relabelled as following newer casting. Short-sleeve garment/colours and footwear are styling references, not extra owned items. See combinations/manifest.json for exact outputs and bounded mask checks.",
   "inputs": "Historical magazine assets used text descriptions without uploading marketplace references. For the later layered batch, the owner explicitly supplied garment/style images as generation references: the first two calls used the three textured tops and layered styling image, the smooth-inner call used styling only, and the product sheet used the three top references. These reference originals are not republished.",
   "sources": [
+    {
+      "role": "Single long/short cargo silhouettes",
+      "imageId": "sha256:7b4e7f24a9b716a66056eca72b8c67e845649d09ea60d6385d1f42995dc290e8",
+      "description": "Two-panel cobalt long-sleeve-only and short-sleeve-only full-body source; bare forearms in the short version, black cargos. Prompted as fictional adult Indian male models with dusky medium-deep brown skin.",
+      "derivatives": ["combinations/long/<smooth-top-id>--black-cargos.webp", "combinations/short/<colour>--black-cargos.webp", "reference-short-tee.webp"]
+    },
+    {
+      "role": "Single long/short denim silhouettes",
+      "imageId": "sha256:419d5348b1a0d257d8b62021f3db14dc6ef062df9dc14528ef67909d3a076f68",
+      "description": "Corresponding two-panel single-top silhouettes with washed blue jeans. Same requested fictional dusky/brown-skinned Indian adult casting; no skin recolouring.",
+      "derivatives": ["combinations/long/<smooth-top-id>--blue-jeans.webp", "combinations/short/<colour>--blue-jeans.webp"]
+    },
+    {
+      "role": "Native textured long-sleeve singles with cargos",
+      "imageId": "sha256:43391017d288ba672fc7fc96eec6659c21bf016d7c9e974889a52db921f8dbcf",
+      "description": "Three single-top brown-waffle, olive-ribbed and grey-white-ribbed full-body poses with cargos. Requested fictional dusky/brown-skinned Indian adult casting. Native generated texture retained.",
+      "derivatives": ["combinations/long/<textured-top-id>--black-cargos.webp"]
+    },
+    {
+      "role": "Native textured long-sleeve singles with denim",
+      "imageId": "sha256:2f8c6746c35a8301bdeebb82985eb060e8992c74a02a8cfd150da9da533d21ee",
+      "description": "Three corresponding single textured tops with washed denim and requested fictional dusky/brown-skinned Indian adult casting. Native generated texture retained.",
+      "derivatives": ["combinations/long/<textured-top-id>--blue-jeans.webp"]
+    },
     {
       "role": "Three textured layered cargo poses",
       "imageId": "sha256:4124174f697153708cb743ed002e00863c24c82d0b90d49af45c50f9b1032ccc",

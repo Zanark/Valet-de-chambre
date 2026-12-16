@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { bounds, click, enter, screen } from './viewport-helpers';
+import { bounds, click, enter, screen, select } from './viewport-helpers';
 
 test('historical garment masks retain the reported sleeve and protected-skin regressions', async ({ page }) => {
   await page.goto('./');
@@ -74,7 +74,7 @@ test('layered inner masks cover both sleeves without changing skin, outer tee or
   expect(failures).toEqual([]);
 });
 
-test('new textured tops have unknown sizes, layered studies and all sixteen readable previews', async ({ page }) => {
+test('new textured tops have unknown sizes and single-top previews for all sixteen owned pairs', async ({ page }) => {
   await page.goto('./'); await enter(page);
   for (const id of ['brown-waffle', 'olive-ribbed', 'grey-ribbed']) {
     await page.locator('#search').fill(id === 'brown-waffle' ? 'waffle' : id === 'olive-ribbed' ? 'olive' : 'grey-white');
@@ -82,14 +82,15 @@ test('new textured tops have unknown sizes, layered studies and all sixteen read
     await expect(card).toContainText('Size unknown');
     await click(page, card);
     await expect(page.locator('#look-photo img')).toHaveAttribute('src', new RegExp(id));
-    await expect(page.locator('#look-photo img')).toHaveAttribute('alt', /inner tucked in.*outer untucked/);
-    await expect(page.locator('.look-bottom')).toContainText('REFERENCE STYLING, NOT INVENTORY');
+    await expect(page.locator('#look-photo img')).toHaveAttribute('alt', /single-top/);
+    await expect(page.locator('.outfit-desk')).toHaveAttribute('data-mode', 'long');
+    await expect(page.locator('.look-bottom')).toContainText('FOOTWEAR: REFERENCE');
   }
   const decoded = await page.evaluate(async () => {
     const results: string[] = [];
     for (const top of ['charcoal-tee', 'white-tee', 'sand-tee', 'lilac-tee', 'red-tee', 'brown-waffle', 'olive-ribbed', 'grey-ribbed']) {
       for (const bottom of ['blue-jeans', 'black-cargos']) {
-        const path = `editorial/looks/${top}--${bottom}.webp`;
+        const path = `editorial/combinations/long/${top}--${bottom}.webp`;
         const response = await fetch(new URL(path, document.baseURI));
         if (!response.ok) throw new Error(`Missing ${path}`);
         const image = await createImageBitmap(await response.blob());
@@ -104,6 +105,88 @@ test('new textured tops have unknown sizes, layered studies and all sixteen read
   await expect(page.locator('#selected-look')).toHaveAttribute('data-top', 'grey-ribbed');
   await expect(page.locator('#save-look')).toContainText('Outfit saved');
   await bounds(page);
+});
+
+test('Combine selects one or two tops, independent colours and distinct persistent saves without scrolling', async ({ page }) => {
+  await page.goto('./'); await enter(page);
+  await expect(page.locator('.outfit-desk')).toHaveAttribute('data-mode', 'long');
+  for (const viewport of [{ width: 1440, height: 1100 }, { width: 390, height: 844 }, { width: 320, height: 568 }, { width: 844, height: 390 }]) {
+    await page.setViewportSize(viewport);
+    await page.locator('.panel-tabs [data-panel=combinations]').click();
+    await select(page, page.locator('#combination-mode'), 'short');
+    await expect(page.locator('#combination-inner')).toBeDisabled();
+    await select(page, page.locator('#combination-outer'), 'red');
+    await expect(page.locator('#look-photo img')).toHaveAttribute('src', /combinations\/short\/red--black-cargos/);
+    await expect(page.locator('#look-photo img')).toHaveAttribute('alt', /single-top/);
+    await bounds(page);
+    await select(page, page.locator('#combination-mode'), 'layered');
+    await select(page, page.locator('#combination-inner'), 'olive-ribbed');
+    await expect(page.locator('#look-photo img')).toHaveAttribute('src', /layered\/olive-ribbed--black-cargos--red/);
+    await select(page, page.locator('#combination-outer'), 'white');
+    await expect(page.locator('#look-photo img')).toHaveAttribute('src', /layered\/olive-ribbed--black-cargos--white/);
+    await expect(page.locator('#selected-look figure')).toHaveCount(3);
+    await bounds(page);
+    for (const option of await page.locator('#combination-navigation select option').all()) {
+      const value = await option.getAttribute('value');
+      await page.locator('#combination-navigation select').selectOption(value!);
+      await bounds(page);
+    }
+    await click(page, page.locator('#combination-preview'));
+    await expect(page.locator('.outfit-desk')).toBeVisible();
+  }
+  await page.setViewportSize({ width: 1440, height: 1100 });
+  await page.locator('#save-look').click();
+  await select(page, page.locator('#combination-outer'), 'red');
+  await page.locator('#save-look').click();
+  await select(page, page.locator('#combination-mode'), 'short');
+  await page.locator('#save-look').click();
+  await page.reload(); await enter(page);
+  await expect(page.locator('#look-photo img')).toHaveAttribute('src', /short\/red--black-cargos/);
+  await page.locator('[data-nav=saved]').click();
+  await expect(page.locator('[data-wear-saved]')).toHaveCount(3);
+  await click(page, page.locator('[data-wear-saved]').first());
+  await expect(page.locator('#look-photo img')).toHaveAttribute('src', /layered\/olive-ribbed--black-cargos--white/);
+  await click(page, page.locator('[data-garment=red-tee]'));
+  await expect(page.locator('#look-photo img')).toHaveAttribute('src', /long\/red-tee--black-cargos/);
+  await expect(page.locator('#selected-look figure')).toHaveCount(2);
+});
+
+test('new masks protect bare arms, crossed hands and inner sleeves while every selectable preview decodes', async ({ page }) => {
+  await page.goto('./');
+  const result = await page.evaluate(async () => {
+    const failures: string[] = [];
+    const read = async (path: string) => {
+      const response = await fetch(new URL(`editorial/${path}`, document.baseURI));
+      if (!response.ok) throw new Error(`Missing ${path}`);
+      const image = await createImageBitmap(await response.blob());
+      const canvas = new OffscreenCanvas(image.width, image.height), ctx = canvas.getContext('2d')!;
+      ctx.drawImage(image, 0, 0); image.close();
+      return { width: canvas.width, data: ctx.getImageData(0, 0, canvas.width, canvas.height).data };
+    };
+    for (const bottom of ['blue-jeans', 'black-cargos']) {
+      const short = await read(`combinations/sources/short--${bottom}-cloth.png`);
+      for (const [x, y] of [[380, 100], [240, 490], [530, 490], [380, 700], [100, 300]]) {
+        if (short.data[(y * short.width + x) * 4]) failures.push(`Short sleeve paints protected point: ${bottom}/${x},${y}`);
+      }
+      const inner = await read(`layered/smooth--${bottom}-inner.png`);
+      const outer = await read(`combinations/sources/smooth--${bottom}-outer.png`);
+      if (inner.data.some((value, i) => i % 4 === 0 && value > 0 && outer.data[i] > 0)) failures.push(`Overlapping masks: ${bottom}`);
+    }
+    const crossed = await read('combinations/sources/olive-ribbed--black-cargos-outer.png');
+    for (const [x, y] of [[280, 395], [350, 350], [90, 430], [250, 100], [250, 700]]) {
+      if (crossed.data[(y * crossed.width + x) * 4]) failures.push(`Crossed-hand protection: ${x},${y}`);
+    }
+    const manifest = await (await fetch(new URL('editorial/combinations/manifest.json', document.baseURI))).json();
+    for (const output of manifest.outputs) {
+      const response = await fetch(new URL(`editorial/combinations/${output.path}`, document.baseURI));
+      if (!response.ok) throw new Error(`Missing ${output.path}`);
+      const image = await createImageBitmap(await response.blob());
+      if (image.width !== 600 || image.height !== 800) failures.push(`Wrong size: ${output.path}`);
+      image.close();
+    }
+    return { failures, count: manifest.outputs.length };
+  });
+  expect(result.failures).toEqual([]); expect(result.count).toBe(160);
 });
 
 test('magazine entrance opens a centered photographic outfit with matching title and persistent saves', async ({ page }) => {
@@ -279,7 +362,7 @@ test('filters, keyboard selection, locked recommendations and export remain avai
 
 test('missing raster assets and blocked legacy storage remain explicit and usable', async ({ page }) => {
   await page.addInitScript(() => { Storage.prototype.setItem = () => { throw new DOMException('Blocked', 'SecurityError'); }; });
-  await page.route('**/editorial/looks/**', route => route.abort());
+  await page.route('**/editorial/combinations/**', route => route.abort());
   await page.goto('./'); await enter(page);
   await expect(page.locator('#look-photo .image-failure')).toBeVisible();
   await page.locator('#save-look').click();

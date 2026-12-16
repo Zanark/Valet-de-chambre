@@ -7,7 +7,7 @@ export type Garment = {
   family: 'charcoal' | 'white' | 'sand' | 'lilac' | 'red' | 'brown' | 'olive' | 'grey' | 'denim' | 'black';
   detail: string;
   size: string | null;
-  model: 'long-sleeve' | 'jeans' | 'cargo';
+  model: 'long-sleeve' | 'short-sleeve' | 'jeans' | 'cargo';
   texture?: 'waffle' | 'vertical-rib';
 };
 
@@ -30,47 +30,64 @@ export const layeredStyling = {
   ownership: 'The outer tee and white sneakers illustrate the styling reference; they are not added to owned inventory. The reference watch is not inventoried.',
 };
 
-export type Outfit = { topId: string; bottomId: string };
+export const shortSleeveReference: Garment = {
+  id: 'reference-short-tee', name: 'Short-sleeve tee (styling reference)', category: 'top',
+  color: '#474944', family: 'charcoal', detail: 'Oversized crew neck · Colour trial, not confirmed inventory',
+  size: null, model: 'short-sleeve',
+};
+export const shortSleeveColors = [
+  { id: 'charcoal', name: 'Charcoal', color: '#474944' },
+  { id: 'white', name: 'Cloud white', color: '#eeeef0' },
+  { id: 'sand', name: 'Sand', color: '#c4a16d' },
+  { id: 'lilac', name: 'Lilac', color: '#d3bfdd' },
+  { id: 'red', name: 'Brick red', color: '#b73540' },
+  { id: 'brown', name: 'Brown', color: '#65503e' },
+  { id: 'olive', name: 'Olive', color: '#4d5744' },
+  { id: 'grey', name: 'Silver grey', color: '#c9cbcd' },
+] as const;
+export type ShortSleeveColor = typeof shortSleeveColors[number]['id'];
+export type Outfit = { topId: string; bottomId: string; shortSleeveColor?: ShortSleeveColor };
+export type OutfitMode = 'long' | 'short' | 'layered';
 export type Recommendation = Outfit & { title: string; mood: string; reason: string; score: number };
 export type Mood = 'all' | 'everyday' | 'minimal' | 'statement';
 
 const pairings: Record<string, { denim: [number, string, string, Mood]; black: [number, string, string, Mood] }> = {
   charcoal: {
-    denim: [94, 'Off-duty, on point', 'Washed blue breaks up the tonal charcoal layers. Keep the long-sleeve inner tucked and the short-sleeve outer loose over the wide denim.', 'everyday'],
-    black: [87, 'After hours', 'Charcoal sleeves, an oversized charcoal outer and black cargos create a quiet tonal look. Utility pockets add structure without another colour.', 'minimal'],
+    denim: [94, 'Off-duty, on point', 'Washed blue breaks up a charcoal long sleeve. The relaxed denim keeps the single-top silhouette easy.', 'everyday'],
+    black: [87, 'After hours', 'A charcoal long sleeve and black cargos make a quiet tonal look. Utility pockets add structure without another colour.', 'minimal'],
   },
   white: {
-    denim: [98, 'The everyday classic', 'White inner sleeves brighten the charcoal outer tee and washed denim. Tuck the inner, leave the outer untucked, and let the light-and-blue contrast stay easy.', 'everyday'],
-    black: [96, 'A little contrast', 'White sleeves stand out beneath charcoal short sleeves, with black cargos anchoring the contrast. Utility pockets keep the layered palette from feeling too plain.', 'minimal'],
+    denim: [98, 'The everyday classic', 'A white long sleeve and washed denim keep the light-and-blue contrast easy. No extra top is selected.', 'everyday'],
+    black: [96, 'A little contrast', 'A white long sleeve stands out against black cargos. Utility pockets keep this simple two-piece outfit interesting.', 'minimal'],
   },
   sand: {
-    denim: [93, 'A warmer kind of blue', 'Sand inner sleeves add warmth between the charcoal outer and cool washed denim. Keep the tucked inner hidden beneath the relaxed outer hem.', 'everyday'],
-    black: [97, 'Grounded in sand', 'Black grounds the warm sand sleeves beneath the charcoal outer tee. The untucked outer hem meets the sharper utility detail of cargo pockets.', 'minimal'],
+    denim: [93, 'A warmer kind of blue', 'A sand long sleeve adds warmth against cool washed denim. A single top keeps the warm colour visible across the torso.', 'everyday'],
+    black: [97, 'Grounded in sand', 'Black grounds the warm sand top. Cargo pockets give the simple long-sleeve silhouette a little utility detail.', 'minimal'],
   },
   lilac: {
-    denim: [96, 'Soft spot', 'Lilac sleeves and faded blue share a soft, cool palette, framed by the charcoal outer tee. The colour accents stay relaxed rather than loud.', 'everyday'],
-    black: [92, 'Pastel, with an edge', 'Black cargos and the charcoal outer frame pale lilac inner sleeves. Pastel becomes an accent rather than a full-torso block of colour.', 'statement'],
+    denim: [96, 'Soft spot', 'Lilac and faded blue share a soft, cool palette. The long sleeve carries the pastel colour without an extra layer.', 'everyday'],
+    black: [92, 'Pastel, with an edge', 'Black cargos contrast with a pale lilac long sleeve. The top supplies the colour; the trousers supply the utility detail.', 'statement'],
   },
   red: {
-    denim: [91, 'Take the scenic route', 'Brick-red sleeves bring warmth to washed blue beneath the charcoal outer tee. Tuck only the inner to keep the stronger colour casual.', 'statement'],
-    black: [95, 'A good first impression', 'Deep black and the charcoal outer give brick-red sleeves a clear stage. The inner colour is the accent; the outer hem stays loose.', 'statement'],
+    denim: [91, 'Take the scenic route', 'A brick-red long sleeve brings warmth to washed blue. Relaxed denim keeps the stronger colour casual.', 'statement'],
+    black: [95, 'A good first impression', 'Deep black gives a brick-red long sleeve a clear stage. Keep the colour contrast simple with just the selected top.', 'statement'],
   },
   brown: {
-    denim: [94, 'Coffee, with a little blue', 'Brown waffle sleeves add warmth beneath the charcoal outer tee. Washed blue denim keeps this layered streetwear palette relaxed; tuck the inner, not the outer.', 'everyday'],
-    black: [97, 'Texture after dark', 'Chocolate waffle sleeves soften charcoal and black without a loud colour break. The untucked outer tee and loose cargos retain the layered silhouette.', 'minimal'],
+    denim: [94, 'Coffee, with a little blue', 'Brown waffle fabric brings warmth and texture to washed blue denim. Wearing it alone leaves the waffle front visible.', 'everyday'],
+    black: [97, 'Texture after dark', 'Chocolate waffle fabric softens black without a loud colour break. A single long sleeve shows the texture across the torso.', 'minimal'],
   },
   olive: {
-    denim: [95, 'An olive kind of day', 'Fine olive ribs introduce muted colour at the sleeves beneath the charcoal outer tee. Washed blue jeans keep the layers easy and casual.', 'everyday'],
-    black: [96, 'Quiet utility', 'Olive ribbed sleeves and black cargos share an understated utility mood. Keep the inner tucked and the charcoal short-sleeve outer loose.', 'minimal'],
+    denim: [95, 'An olive kind of day', 'Fine olive ribs introduce muted colour against washed blue jeans. One long sleeve keeps the shape simple.', 'everyday'],
+    black: [96, 'Quiet utility', 'An olive ribbed long sleeve and black cargos share an understated utility mood. The visible front keeps the fine ribs part of the outfit.', 'minimal'],
   },
   grey: {
-    denim: [96, 'Silver lining', 'Grey-white ribbed sleeves brighten the charcoal outer tee while washed denim adds a soft blue contrast. The visible ribs make the layering intentional.', 'everyday'],
-    black: [97, 'The layered original', 'Silver-grey ribbed sleeves contrast with the oversized charcoal outer and washed-black cargo silhouette in your styling reference. Tuck only the inner layer.', 'minimal'],
+    denim: [96, 'Silver lining', 'A grey-white ribbed long sleeve brightens washed denim. The pale top and soft blue make a quiet single-layer palette.', 'everyday'],
+    black: [97, 'Silver, after dark', 'Silver-grey ribs contrast with black cargos. Add a short sleeve only when you explicitly choose a two-top combination.', 'minimal'],
   },
 };
 
 export function getGarment(id: string): Garment {
-  const garment = wardrobe.find((item) => item.id === id);
+  const garment = id === shortSleeveReference.id ? shortSleeveReference : wardrobe.find((item) => item.id === id);
   if (!garment) throw new Error(`Unknown garment: ${id}`);
   return garment;
 }
@@ -78,8 +95,41 @@ export function getGarment(id: string): Garment {
 export function validOutfit(value: unknown): value is Outfit {
   if (!value || typeof value !== 'object') return false;
   const outfit = value as Record<string, unknown>;
-  return wardrobe.some((g) => g.id === outfit.topId && g.category === 'top')
-    && wardrobe.some((g) => g.id === outfit.bottomId && g.category === 'bottom');
+  return (outfit.topId === shortSleeveReference.id || wardrobe.some((g) => g.id === outfit.topId && g.category === 'top'))
+    && wardrobe.some((g) => g.id === outfit.bottomId && g.category === 'bottom')
+    && (outfit.shortSleeveColor === undefined || shortSleeveColors.some(color => color.id === outfit.shortSleeveColor));
+}
+
+export function outfitMode(outfit: Outfit): OutfitMode {
+  return outfit.topId === shortSleeveReference.id ? 'short' : outfit.shortSleeveColor ? 'layered' : 'long';
+}
+
+export function outfitKey(outfit: Outfit): string {
+  const base = `${outfit.topId}--${outfit.bottomId}`;
+  return outfitMode(outfit) === 'long' ? base : `${base}--${outfit.shortSleeveColor ?? 'charcoal'}`;
+}
+
+export function outfitLabel(outfit: Outfit): string {
+  const color = shortSleeveColors.find(c => c.id === (outfit.shortSleeveColor ?? 'charcoal'))!;
+  const short = `${color.name} short sleeve (styling reference)`;
+  return [outfit.topId === shortSleeveReference.id ? short : getGarment(outfit.topId).name,
+    ...(outfitMode(outfit) === 'layered' ? [short] : []), getGarment(outfit.bottomId).name].join(' + ');
+}
+
+export function outfitImage(outfit: Outfit): string {
+  if (outfitMode(outfit) === 'long') return `combinations/long/${outfit.topId}--${outfit.bottomId}`;
+  if (outfitMode(outfit) === 'short') return `combinations/short/${outfit.shortSleeveColor ?? 'charcoal'}--${outfit.bottomId}`;
+  return `combinations/layered/${outfit.topId}--${outfit.bottomId}--${outfit.shortSleeveColor}`;
+}
+
+export function outfitCombinations(): Outfit[] {
+  return wardrobe.filter(g => g.category === 'bottom').flatMap(bottom => [
+    ...wardrobe.filter(g => g.category === 'top').flatMap(top => [
+      { topId: top.id, bottomId: bottom.id },
+      ...shortSleeveColors.map(color => ({ topId: top.id, bottomId: bottom.id, shortSleeveColor: color.id })),
+    ]),
+    ...shortSleeveColors.map(color => ({ topId: shortSleeveReference.id, bottomId: bottom.id, shortSleeveColor: color.id })),
+  ]);
 }
 
 export function recommendations(mood: Mood = 'all', locked?: { category: Category; id: string }): Recommendation[] {
@@ -95,9 +145,17 @@ export function recommendations(mood: Mood = 'all', locked?: { category: Categor
 }
 
 export function describeOutfit(outfit: Outfit): Recommendation {
+  if (!validOutfit(outfit)) throw new Error('Outfit must contain known top selections and one known bottom.');
+  if (outfitMode(outfit) === 'short') return {
+    ...outfit, title: 'One tee. Your way.', mood: 'everyday', score: 0,
+    reason: 'One short-sleeve tee with bare forearms, plus your selected trousers. Its colour is a styling trial, not an additional owned garment.',
+  };
   const result = recommendations().find((r) => r.topId === outfit.topId && r.bottomId === outfit.bottomId);
   if (!result) throw new Error('Outfit must contain one known top and one known bottom.');
-  return result;
+  return outfitMode(outfit) === 'long' ? result : {
+    ...result, ...outfit, title: `${result.title}, layered`,
+    reason: `Two explicitly selected tops: ${outfitLabel(outfit)}. Tuck the long-sleeve inner; leave the short-sleeve outer untucked. Outer colours are styling trials, not ranked ownership-based recommendations.`,
+  };
 }
 
 export function garmentSvg(item: Garment): string {

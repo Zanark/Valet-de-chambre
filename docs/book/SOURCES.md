@@ -17,7 +17,7 @@ source hashes; this register explains what those bytes support and do not suppor
 | S09 | `public/editorial/PROVENANCE.json`, `TODO/05_MAGAZINE_EDITION.todo`, `docs/MAGAZINE-EDITION.md` | Original image lineage, explicit theme pivot and bounded local/release evidence | Generated image identity does not prove exact garment fidelity or owner acceptance |
 | S10 | `src/life.ts`: validateLife, dailyLooks, matchInspiration, buildCapsule, assessPurchase | Bounded private schema, recorded-wear ordering, transparent heuristics and exact finite packing | Not semantic image understanding, thermal analysis, fit or a general-size optimizer |
 | S11 | `src/private-store.ts`: readLife, writeLife, preparePhoto, verifyBackupPhotos | Transaction completion, revision conflict rejection, local raster re-encoding and validated restore | Browser-local, not encrypted, synced or guaranteed against clearing |
-| S12 | `tests/life.test.ts` | Nine domain cases, residual rerouting, budgets, expanded capacities and schema failures | Finite fixtures, not proof of every possible input |
+| S12 | `tests/life.test.ts` | Domain cases, residual rerouting, budgets, expanded capacities, explicit variant round-trips and schema failures | Finite fixtures, not proof of every possible input |
 | S13 | `src/tools.ts`: WardrobeTools; `tests/browser/tools.spec.ts`; `docs/PRACTICAL-EDITION.md` | Six integrated workflows, actual photo paths, save/reload, backup, conflict and corrupt-state checks | Disposable Edge locally, Chromium in CI; human visual acceptance not established |
 | S14 | `src/screen-pager.ts`, `src/viewport.css`, `tests/browser/viewport-helpers.ts`, `docs/SINGLE-VIEW-EDITION.md` | Measured content screens, stable controls, required-field reveal and no-scroll geometry checks | Atomic units must fit; tests cover named viewports, not arbitrary zoom or every possible input |
 | S15 | `scripts/render-look-previews.py`, `scripts/render-brand-icon.py`, `public/editorial/PROVENANCE.json` | Local raster palette derivatives and original tailoring icon | Recolouring preserves source construction, pose and lighting; not accurate clothes or new local AI inference |
@@ -97,6 +97,20 @@ Subsequent source `962327ab51a8455aea01ed6602cc030b05876b33` passed
 hosted run `49893097118` and Pages, seven focused independent public cases
 and three exact runtime/depth comparisons. Public desktop/phone covers were
 actually inspected; this is not owner appearance acceptance.
+
+S22 - Explicit combinations, 17 December 2026:
+`src/wardrobe.ts` mode/key/label/image helpers, `src/main.ts` Combine panel,
+storage and private-tools integrations, `scripts/render-combination-previews.py`,
+the 160-output manifest, affected domain/browser tests and
+`docs/OUTFIT-COMBINATIONS.md` support one-top versus explicit two-top semantics,
+independent outer colour, legacy-key compatibility and variant persistence.
+Four new generation calls supply single silhouettes; historical layered
+sources retain their actual casting provenance. The source renderer asserts
+unchanged pixels outside each cloth mask before lossy encoding; protected
+pixel samples and inspected contacts are bounded evidence, not universal
+segmentation, exact garment/fit fidelity or human acceptance. Final local
+build, nineteen units and thirty Edge cases pass; exact publication is
+recorded separately in the combination receipt. PDF review remains deferred.
 
 ## Glossary
 
