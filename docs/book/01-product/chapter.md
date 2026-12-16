@@ -96,6 +96,23 @@ upright and italic faces create hierarchy without making every line bold.
 Small controls remain sans-serif. This references a design language, not
 Vogue's protected identity or an exact copy of its typeface.
 
+### A visual entrance needs a readable route
+
+The owner later requested an image-only root README, with every image composed
+like a fashion-magazine page. Five linked raster pages now introduce the cover,
+seven-piece collection, palette stories, six tools and atelier. Typography is
+part of the local HTML/CSS composition before capture, not Markdown underneath.
+The existing photographs and licensed fonts are reused; making these pages
+does not generate new humans or alter the application.
+
+That presentation has a cost: raster lettering is neither selectable text nor
+responsive reflow. Meaningful image alternatives help identify each page but
+do not replace its whole contents. The final image links to the documentation
+hub and its [readable project guide](../../PROJECT-GUIDE.md), preserving setup
+commands, boundaries and maintenance instructions. The visual entrance and
+the teaching book have different jobs; one should not erase the other.
+See S17 for the editable composition, local renderer and byte manifest.
+
 ### Worked example CH01-W01: admit one top
 
 Suppose a new photo shows the owned lilac long sleeve. First, identify the

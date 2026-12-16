@@ -28,6 +28,14 @@ images. Reference image files and raw chat are deliberately omitted from the
 public corpus; public facts are the garment descriptions and explicit V1 limits.
 No private cross-project architecture or social content is a source.
 
+S17 - README presentation, 16 December 2026: `README.md`,
+`docs/readme/magazine.html`, `scripts/render-readme.mjs` and
+`docs/readme/manifest.json` support the five linked magazine-page images,
+local asset/font reuse and exact input/output identities. `docs/PROJECT-GUIDE.md`
+preserves the former selectable-text content. Actual image decoding, font
+loading, geometry, Markdown-only-image and destination checks are bounded
+renderer evidence, not owner aesthetic acceptance or a new reviewed PDF.
+
 ## Glossary
 
 **Mesh:** vertices and triangles forming a surface.

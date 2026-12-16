@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Valet de chambre - The wardrobe issue</title>
+  <style>
+    @font-face { font-family: Bodoni; src: url("../../public/fonts/bodoni-moda-normal.woff2"); font-weight: 400 900; }
+    @font-face { font-family: Bodoni; src: url("../../public/fonts/bodoni-moda-italic.woff2"); font-style: italic; font-weight: 400 900; }
+    * { box-sizing: border-box; }
+    body { margin: 0; color: #24231f; background: #e8e4dc; font: 22px/1.5 Georgia, serif; }
+    h1, h2, h3, p { margin: 0; }
+    h1, h2, h3, .display { font-family: Bodoni, Georgia, serif; font-weight: 400; }
+    .page { width: 900px; height: 1350px; position: relative; overflow: hidden; background: #f3efe6; }
+    .kicker, .folio, .label { font: 14px/1.4 Arial, sans-serif; text-transform: uppercase; letter-spacing: 3px; }
+    .kicker { position: absolute; top: 36px; left: 54px; right: 54px; display: flex; justify-content: space-between; }
+    .folio { position: absolute; bottom: 28px; left: 54px; right: 54px; border-top: 1px solid currentColor; padding-top: 13px; display: flex; justify-content: space-between; font-size: 12px; letter-spacing: 2px; }
+    .full { position: absolute; width: 100%; height: 100%; object-fit: cover; }
+    .cover { color: #fffaf0; }
+    .cover::after { content: ""; position: absolute; inset: 45% 0 0; background: linear-gradient(transparent, #11120b91); }
+    .masthead { position: absolute; top: 46px; left: 30px; right: 30px; text-align: center; font: 400 158px/.9 Bodoni, serif; letter-spacing: -7px; }
+    .masthead span { display: block; }
+    .masthead .valet { letter-spacing: 24px; text-indent: 24px; }
+    .masthead small { position: absolute; left: 42px; top: 144px; font-size: 28px; font-style: italic; letter-spacing: 0; }
+    .head { z-index: 1; pointer-events: none; }
+    .cover-story { position: absolute; z-index: 2; left: 54px; bottom: 154px; }
+    .cover-story h1 { font-size: 115px; line-height: .96; letter-spacing: -5px; }
+    .cover-story h1 em { font-weight: 400; }
+    .cover-story p { margin-top: 24px; max-width: 355px; font-size: 25px; line-height: 1.4; }
+    .cover-side { position: absolute; z-index: 2; right: 42px; top: 535px; width: 180px; text-align: right; font: 19px/1.5 Arial, sans-serif; }
+    .cover-side b { display: block; font: 400 90px/1 Bodoni, serif; }
+    .cover .folio, .cover .kicker { z-index: 3; }
+    .collection h2 { position: absolute; top: 108px; left: 54px; z-index: 2; font-size: 91px; line-height: 1; letter-spacing: -4px; }
+    .collection .portrait { position: absolute; left: 355px; top: 230px; width: 545px; height: 820px; object-fit: cover; }
+    .collection .number { position: absolute; top: 355px; left: 48px; font-size: 220px; line-height: 1; letter-spacing: -20px; }
+    .collection .copy { position: absolute; top: 600px; left: 58px; width: 270px; }
+    .collection .copy h3 { font-size: 39px; line-height: 1.1; margin-bottom: 20px; }
+    .collection .copy p { font-size: 22px; line-height: 1.5; }
+    .rail { position: absolute; left: 54px; right: 54px; bottom: 112px; display: grid; grid-template-columns: repeat(7, 1fr); gap: 12px; }
+    .rail figure { margin: 0; }
+    .rail img { width: 100%; height: 133px; object-fit: cover; }
+    .rail figcaption { margin-top: 10px; text-align: center; font: 12px/1.4 Arial, sans-serif; text-transform: uppercase; letter-spacing: .8px; }
+    .lookbook { background: #242822; color: #f7f1e6; }
+    .lookbook h2 { position: absolute; left: 54px; top: 100px; font-size: 79px; line-height: 1.05; letter-spacing: -3px; }
+    .looks { position: absolute; top: 285px; left: 54px; right: 54px; display: grid; grid-template-columns: 1fr 1fr; gap: 29px 24px; }
+    .looks figure { margin: 0; }
+    .looks img { display: block; width: 384px; height: 405px; object-fit: cover; object-position: center top; }
+    .looks figcaption { padding-top: 12px; display: flex; justify-content: space-between; font: 16px/1.5 Arial, sans-serif; }
+    .looks figcaption em { font-family: Bodoni, serif; font-size: 20px; }
+    .ritual .photograph { position: absolute; inset: 0 auto 0 0; width: 405px; height: 1350px; object-fit: cover; object-position: 23% center; }
+    .ritual .shade { position: absolute; inset: 40% auto 0 0; width: 405px; background: linear-gradient(transparent, #13120bd9); }
+    .ritual .image-title { position: absolute; left: 32px; bottom: 126px; width: 345px; color: #fff9ee; font-size: 82px; line-height: 1; letter-spacing: -3px; }
+    .ritual .column { position: absolute; left: 451px; top: 108px; right: 48px; }
+    .ritual h2 { font-size: 69px; line-height: 1.02; letter-spacing: -3px; margin-bottom: 38px; }
+    .ritual article { border-top: 1px solid #9c9b8d; padding: 18px 0; }
+    .ritual h3 { font-size: 32px; line-height: 1.2; margin-bottom: 8px; }
+    .ritual article p { font-size: 19px; line-height: 1.45; }
+    .ritual .privacy { margin-top: 18px; font-style: italic; font-size: 21px; }
+    .ritual .kicker, .ritual .folio { left: 451px; right: 48px; letter-spacing: 1.5px; }
+    .atelier h2 { position: absolute; top: 105px; left: 54px; font-size: 82px; line-height: 1; letter-spacing: -4px; }
+    .atelier .screen { position: absolute; top: 285px; left: 54px; width: 792px; height: 495px; object-fit: contain; background: #e4dfd5; border: 1px solid #c8c0b3; }
+    .atelier .caption { position: absolute; top: 802px; left: 54px; width: 792px; font: 14px/1.5 Arial, sans-serif; letter-spacing: .4px; }
+    .atelier .closing { position: absolute; top: 855px; left: 54px; width: 460px; }
+    .atelier .closing h3 { font-size: 62px; line-height: 1.05; letter-spacing: -2px; margin-bottom: 24px; }
+    .atelier .closing p { font-size: 20px; line-height: 1.5; }
+    .atelier .aside { position: absolute; top: 869px; right: 54px; width: 240px; border-top: 1px solid; padding-top: 20px; font-size: 19px; }
+    .atelier .aside strong { display: block; font: 14px/1.5 Arial, sans-serif; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 17px; }
+    .atelier .invitation { position: absolute; left: 54px; bottom: 115px; font: 14px/1.5 Arial, sans-serif; text-transform: uppercase; letter-spacing: 2px; border-bottom: 1px solid; padding-bottom: 9px; }
+  </style>
+</head>
+<body>
+  <section class="page cover" data-page="01-cover">
+    <img class="full" src="../../public/editorial/butler-cover-1024.webp" alt="">
+    <div class="masthead"><span class="valet">VALET</span><small>de</small><span>CHAMBRE</span></div>
+    <img class="full head" src="../../public/editorial/butler-foreground.png" alt="">
+    <div class="kicker"><span>The wardrobe issue</span><span>Vol. 01 / 2026</span></div>
+    <div class="cover-story"><h1>At your<br><em>service.</em></h1><p>The art of getting dressed.<br>With what you already own.</p></div>
+    <p class="cover-side"><b>7</b>pieces.<br><b>10</b>possibilities.<br>One personal wardrobe.</p>
+    <div class="folio"><span>Enter the wardrobe / click this cover</span><span>01</span></div>
+  </section>
+
+  <section class="page collection" data-page="02-collection">
+    <div class="kicker"><span>Valet de chambre</span><span>The collection</span></div>
+    <h2>Less, but<br><em>better together.</em></h2>
+    <img class="portrait" src="../../public/editorial/looks/lilac-tee--blue-jeans.webp" alt="">
+    <p class="display number">07</p>
+    <div class="copy"><h3>A considered<br>collection.</h3><p>Five long-sleeve tops.<br>Two very different lowers.<br><br>Charcoal, white, sand, lilac and brick red.<br><br>Washed denim.<br>Black cargos.</p></div>
+    <div class="rail">
+      <figure><img src="../../public/editorial/charcoal-tee.webp" alt=""><figcaption>Charcoal</figcaption></figure>
+      <figure><img src="../../public/editorial/white-tee.webp" alt=""><figcaption>White</figcaption></figure>
+      <figure><img src="../../public/editorial/sand-tee.webp" alt=""><figcaption>Sand</figcaption></figure>
+      <figure><img src="../../public/editorial/lilac-tee.webp" alt=""><figcaption>Lilac</figcaption></figure>
+      <figure><img src="../../public/editorial/red-tee.webp" alt=""><figcaption>Brick red</figcaption></figure>
+      <figure><img src="../../public/editorial/blue-jeans.webp" alt=""><figcaption>Denim</figcaption></figure>
+      <figure><img src="../../public/editorial/black-cargos.webp" alt=""><figcaption>Cargos</figcaption></figure>
+    </div>
+    <div class="folio"><span>Illustrative garment studies / not product photographs</span><span>02</span></div>
+  </section>
+
+  <section class="page lookbook" data-page="03-lookbook">
+    <div class="kicker"><span>Valet de chambre</span><span>The colour stories</span></div>
+    <h2>Different moods.<br><em>The same wardrobe.</em></h2>
+    <div class="looks">
+      <figure><img src="../../public/editorial/looks/sand-tee--blue-jeans.webp" alt=""><figcaption><span>01 / Sand + denim</span><em>Warmth.</em></figcaption></figure>
+      <figure><img src="../../public/editorial/looks/white-tee--black-cargos.webp" alt=""><figcaption><span>02 / White + cargos</span><em>Contrast.</em></figcaption></figure>
+      <figure><img src="../../public/editorial/looks/red-tee--black-cargos.webp" alt=""><figcaption><span>03 / Brick red + cargos</span><em>Conviction.</em></figcaption></figure>
+      <figure><img src="../../public/editorial/looks/charcoal-tee--blue-jeans.webp" alt=""><figcaption><span>04 / Charcoal + denim</span><em>Ease.</em></figcaption></figure>
+    </div>
+    <div class="folio"><span>Fictional models / palette studies, not exact garments or fit</span><span>03</span></div>
+  </section>
+
+  <section class="page ritual" data-page="04-rituals">
+    <img class="photograph" src="../../public/editorial/story-1200.webp" alt="">
+    <div class="shade"></div>
+    <h2 class="image-title">A little<br>everyday<br><em>ritual.</em></h2>
+    <div class="kicker"><span>Beyond the look</span><span>06 tools</span></div>
+    <div class="column">
+      <h2>A wardrobe<br>with <em>a life.</em></h2>
+      <article><h3>01 / Your collection</h3><p>Bring your own garment photographs to a private wardrobe board.</p></article>
+      <article><h3>02 / What you wore</h3><p>A diary for actual outfits, actual photographs and your own notes.</p></article>
+      <article><h3>03 / The day ahead</h3><p>Choose a daily look. Keep plans on your calendar.</p></article>
+      <article><h3>04 / The inspiration file</h3><p>Compare a reference with what is already in your wardrobe.</p></article>
+      <article><h3>05 / The well-packed case</h3><p>Build a small travel capsule around your trip and its outfit needs.</p></article>
+      <article><h3>06 / Before you buy</h3><p>Consider what a new piece adds before adding it.</p></article>
+      <p class="privacy">Browser-local. No account.<br>No runtime AI service.</p>
+    </div>
+    <div class="folio"><span>Keep private backups</span><span>04</span></div>
+  </section>
+
+  <section class="page atelier" data-page="05-atelier">
+    <div class="kicker"><span>Valet de chambre</span><span>Inside the atelier</span></div>
+    <h2>The dressing<br><em>room.</em></h2>
+    <img class="screen" src="../../public/editorial/movement-1600.webp" alt="">
+    <p class="caption">From the wardrobe's editorial series. Fictional imagery, not an actual-wear photograph.</p>
+    <div class="closing"><h3>Good style.<br><em>Honest craft.</em></h3><p>Seven owned pieces. Explained pairings. A single-view wardrobe.<br><br>A static website with a teaching book, a development diary and readable contributor notes.</p></div>
+    <p class="aside"><strong>A note on the pictures</strong>Generated editorial humans, not personal likenesses. Colour and cut are approximations, not accurate sizing or virtual try-on. Your own photographs stay separate.</p>
+    <p class="invitation">Click this page for the book, diary &amp; contributor guide</p>
+    <div class="folio"><span>Made for what you own / not what you might buy</span><span>05</span></div>
+  </section>
+</body>
+</html>

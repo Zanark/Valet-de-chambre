@@ -5,8 +5,11 @@ It preserves the actual brief, attempts, failures, decisions and limits as a
 readable project story for later video-script research.
 
 Canonical editable input: [manuscript.json](manuscript.json).
-The working manuscript now contains fourteen entries, cutoff
-2026-12-16T22:51:18+05:30. The latest scenes record the owner's subsequent
+The working manuscript now contains fifteen entries, cutoff
+2026-12-16T23:13:31+05:30. The newest scene turns the root README into five
+fashion-magazine page images while preserving a readable contributor guide,
+records the actual rendering/crop corrections and distinguishes these requested
+image checks from deferred PDF review. The preceding scenes record the owner's
 mask/layout rejection, marked face and sleeve defects, actual segmentation
 iterations, the rejected seated portrait and corrected standing valet, magazine
 depth and joined-word correction, then the exact-source public deployment,

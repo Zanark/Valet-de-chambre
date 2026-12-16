@@ -9,6 +9,14 @@ Tasks:
 Acceptance criteria: Evidence and human approval stay separate.
 Completion evidence: This ledger is perpetual, excluded from feature issue sync.
 Completion log:
+- 2026-12-16, 23:13 IST: The owner requested an image-only README whose
+  images look like fashion-magazine pages. Composed five locally rendered
+  photographic pages, with Didone typography, over-image headlines, folios
+  and click-through destinations. Preserved the former prose in
+  docs/PROJECT-GUIDE.md. Existing image/font assets only; no new generation
+  calls or runtime changes. Fixed Windows binary-pipe/line-ending issues
+  and actual copy/image-crop defects. Render/link/hash/image checks pass;
+  source book and fifteen-entry diary maintained, PDF review still deferred.
 - 2026-12-16, 22:51 IST: Source 21100a8182ce854d853986e3157414f73b8a33a1
   passed hosted build, fourteen units and twenty-four Chromium cases, then
   deployed through run 49857118867 at 17:19:18 UTC. Twenty-four independent

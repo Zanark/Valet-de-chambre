@@ -3,9 +3,29 @@
 The [engineering book](book/README.md) teaches the product and implementation.
 The [development journal](journal/README.md) tells the separate chronological story.
 The [delivery receipt](DELIVERY.md) records verification and publication.
+The [readable project guide](PROJECT-GUIDE.md) preserves the root README's
+selectable-text overview, limitations, setup commands and maintenance notes.
 
 The root README is the product showcase. The numbered files under `TODO` are
 delivery tracking, not substitutes for either reading artifact.
+
+## The image-only entrance
+
+The root README is five linked, original fashion-magazine page images:
+cover, collection, colour stories, six everyday tools and the atelier.
+The first four open the wardrobe; the final page opens this documentation hub.
+Meaningful alt text remains available without adding visible Markdown prose.
+Raster text is not selectable or responsive reflowing text; the companion guide
+is the readable alternative, not a claim of equivalent accessibility.
+
+Editable composition: [readme/magazine.html](readme/magazine.html).
+Regenerate with `node scripts/render-readme.mjs` from the repository root.
+It uses installed Edge in a disposable context, the existing licensed Bodoni
+fonts and already public-safe artwork. All browser requests are intercepted
+and fulfilled from an explicit repository allowlist. No inference, new AI
+credits, runtime change, package install or new service is involved.
+The [render manifest](readme/manifest.json) records actual inputs and outputs.
+README-page inspection does not resume the explicitly deferred book/PDF review.
 
 ## Documentation contract
 

@@ -9,6 +9,8 @@ Tasks:
 - [x] Author the chaptered book, diagrams, examples, retries and explained answers.
 - [x] Render and inspect the offline reader and native PDF.
 - [x] Render and inspect the separate newest-first development journal PDF.
+- [x] Replace the root README with five linked fashion-magazine page images;
+  preserve selectable setup/maintenance text in the documentation hub.
 Acceptance criteria: Sources and immutable editions are distinct; actual failures,
 limitations and review scope are recorded; no private references enter public output.
 Completion evidence: Nineteen-page engineering edition v1-reviewed, offline HTML,
@@ -17,5 +19,14 @@ four exact timeline/return links, native audit and separate REVIEW receipt.
 The book pins its original implementation cutoff; the journal covers public launch.
 Completion log: 2026-12-15 - Authored and qualified both distinct deliverables.
 Earlier local-only V1 diary and rejected private candidates remain preserved.
+- 2026-12-16, 23:13 IST - Image-only README: five original 900x1350 editorial
+  pages, 643410 bytes total, existing public-safe photographs and licensed
+  Bodoni type. Local Edge/Pillow renderer verifies fonts, decoded images,
+  text bounds, section separation, image-only Markdown and destinations.
+  Exact manifest hashes and relocated guide links pass. All five pages were
+  reviewed on a contact sheet; collection and final atelier inspected at
+  native size. Fixed clipped heads/overlapping copy, Windows PNG-pipe and
+  CRLF-check failures. No application changes, new AI calls or resumed
+  book/PDF page validation. Human aesthetic acceptance remains separate.
 
 GitHub issue: https://github.com/Zanark/Valet-de-chambre/issues/2

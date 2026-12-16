@@ -3,11 +3,11 @@
   "title": "A wardrobe, not a shopping list",
   "subtitle": "From a fitting room to a single-screen wardrobe",
   "author": "Valet de chambre development notebook",
-  "edition": "v6-standing-valet-working",
+  "edition": "v7-image-only-readme-working",
   "audience": "private-local",
   "displayOffset": "+05:30",
-  "cutoff": "2026-12-16T22:51:18+05:30",
-  "scopeNote": "This working sixth diary preserves the earlier launches and their contemporaneous uncertainty, then records the owner's rejection of the single-view masks/layout, marked face/sleeve defects, iterative corrections and standing-butler cover. A seated pose draft was explicitly rejected. Final local, hosted and independent public qualification are recorded separately. The owner deferred further document-page validation: this is not a newly reviewed PDF. Earlier reviewed editions remain intact. Private references, raw chats, personal photos, context and credentials are excluded. Photographic realism is not personal likeness, exact garment fidelity, fit prediction or owner acceptance.",
+  "cutoff": "2026-12-16T23:13:31+05:30",
+  "scopeNote": "This working seventh diary preserves the earlier launches and their contemporaneous uncertainty, mask/layout rejection and standing-butler correction, then records the explicit image-only fashion-magazine README request. Its five editorial images reuse existing assets; readable setup notes survive in a linked companion. Local renderer failures and visual corrections are included. The owner deferred further book/journal page validation: inspecting the requested README images does not claim a newly reviewed PDF. Earlier reviewed editions remain intact. Private references, raw chats, personal photos, context and credentials are excluded. Photographic realism is not personal likeness, exact garment fidelity, fit prediction or owner acceptance.",
   "sources": [
     {"id": "delivery", "path": "docs/DELIVERY.md", "description": "Reviewed first-party V1 evidence, actual correction and remaining limitations."},
     {"id": "product", "path": "docs/book/01-product/chapter.md", "description": "Public-safe interpretation of the supplied garment scope and static-site brief."},
@@ -16,7 +16,8 @@
     {"id": "cover", "path": "docs/assets/magazine-cover.jpg", "description": "Actual disposable local Edge capture of Issue 02, 16 December 2026; generated adult editorial, not actual-wear photography."},
     {"id": "practical", "path": "docs/PRACTICAL-EDITION.md", "description": "Reviewed first-party scope, six-tool behavior, local storage boundaries, actual implementation corrections and local gates."},
     {"id": "single-view", "path": "docs/SINGLE-VIEW-EDITION.md", "description": "Single-viewport request, typography clarification, local palette processing, original butler icon and actual qualification boundary."},
-    {"id": "repair", "path": "docs/PREVIEW-AND-COVER-REPAIR.md", "description": "Owner rejection, actual mask failures, iterative repairs, portrait butler and rejected seated pose, typography correction and bounded qualification."}
+    {"id": "repair", "path": "docs/PREVIEW-AND-COVER-REPAIR.md", "description": "Owner rejection, actual mask failures, iterative repairs, portrait butler and rejected seated pose, typography correction and bounded qualification."},
+    {"id": "readme", "path": "docs/README.md", "description": "Image-only magazine entrance, readable companion, local renderer and exact asset-manifest boundary."}
   ],
   "coverage": [
     {"sourceId": "delivery", "locator": "Local implementation and Publication boundary", "entryIds": ["vdc-public-room", "vdc-first-working-room", "vdc-boundaries"], "note": "Include typecheck and runner failures, their corrections, actual local/public checks and the distinction between deployment and human acceptance. Later edits to the living receipt remain outside this frozen edition."},
@@ -26,9 +27,26 @@
     {"sourceId": "cover", "locator": "Complete reviewed screenshot", "entryIds": ["vdc-art-direction"], "note": "Show the actual art-directed local entrance after the Vogue refinement, not the earlier 18:13 draft, a historical V1 capture or an owner-approved result."},
     {"sourceId": "practical", "locator": "Scope; six tools; zero-fee boundary; private recovery; attempts; public release; review deferral", "entryIds": ["vdc-tools-live", "vdc-six-tools"], "note": "Include explicit selection, no additional paid service, limited inference-stack observation, real photographs rather than invented wears, actual corrections, hosted save-test race, independently qualified publication and explicit deferral of further document-page review. Current working source is not relabelled as a reviewed PDF."},
     {"sourceId": "single-view", "locator": "Scope; actual corrections; qualification and publication", "entryIds": ["vdc-one-view-live", "vdc-one-view"], "note": "Include the no-scroll layout, subsequent typography-everywhere correction, over-image pairing titles, local recolouring limitations, original tailoring favicon, real layout defects, local gates, exact-source deployment and independent public checks including the resize-harness correction. No new reviewed PDF or owner acceptance."},
-    {"sourceId": "repair", "locator": "Owner rejection; actual corrections; standing valet; qualification; publication", "entryIds": ["vdc-standing-valet", "vdc-standing-valet-live"], "note": "Include face contamination, missing sleeve, disconnected-component and dark-fold failures, final hole ordering, two-pane layout, original/explicitly rejected seated/final standing portrait sequence, real generation-cost limit, foreground-background leakage and joined-word correction. Preserve the local entry's publication uncertainty; the newer entry records exact hosted/public checks. Documentation-page review remains deferred."}
+    {"sourceId": "repair", "locator": "Owner rejection; actual corrections; standing valet; qualification; publication", "entryIds": ["vdc-standing-valet", "vdc-standing-valet-live"], "note": "Include face contamination, missing sleeve, disconnected-component and dark-fold failures, final hole ordering, two-pane layout, original/explicitly rejected seated/final standing portrait sequence, real generation-cost limit, foreground-background leakage and joined-word correction. Preserve the local entry's publication uncertainty; the newer entry records exact hosted/public checks. Documentation-page review remains deferred."},
+    {"sourceId": "readme", "locator": "The image-only entrance; editable composition and manifest", "entryIds": ["vdc-readme-issue"], "note": "Include the explicit README-only visual contract, reused photography, local pipeline, actual Windows pipe/CRLF and layout/crop corrections, readable companion and separate PDF-review deferral. No new generation or application behavior is claimed."}
   ],
   "entries": [
+    {
+      "id": "vdc-readme-issue",
+      "when": "2026-12-16T23:13+05:30",
+      "heading": "Let the front page be a magazine",
+      "paragraphs": [
+        "The next request was not another wardrobe feature. The owner wanted the repository's README to contain only images, each one feeling like a fashion-magazine page. The entrance needed the same care as the room behind it: a standing valet on the cover, a small collection given space, colour stories, everyday rituals and a final invitation into the atelier.",
+        "Existing photographs and licensed Bodoni type supplied the material. The lettering was composed into the images locally, so the finished README could stay five linked pictures without captions or headings beneath them. The original setup notes did not disappear. They moved into a selectable-text companion reached through the final page, alongside the engineering book and this diary. Raster text makes a visual statement, but it does not offer text selection or the same accessible reading experience.",
+        "The first local rendering path broke while piping a PNG into Python on Windows. Temporary image files replaced that pipe. A later check rejected an otherwise image-only README because of Windows line endings; normalization fixed the check rather than relaxing the five-image requirement. The first review sheet then exposed a different class of failure: copy falling behind the garment rail and lookbook crops cutting heads. Shorter copy, separated sections and top-aligned portraits corrected the actual pages.",
+        "The finished five-page set passed font, image, layout, link and exact-byte checks. No new human images were generated, no application behavior changed, and inspecting these requested README pictures did not resume the deferred book and journal page proofs. At this cutoff the editorial was ready locally; its publication remained a separate step, and the owner's aesthetic acceptance remained theirs to give."
+      ],
+      "evidence": [{"sourceId": "readme", "locator": "The image-only entrance; five-page source, local renderer and exact manifest"}],
+      "capabilities": [
+        {"state": "verified", "text": "Five locally rendered magazine-page images and an image-only linked README; original prose retained in a readable guide. Render, link and exact-image checks pass."},
+        {"state": "planned", "text": "Repository publication and owner appearance acceptance are separate; book/journal PDF review stays deferred."}
+      ]
+    },
     {
       "id": "vdc-standing-valet-live",
       "when": "2026-12-16T22:51:18+05:30",

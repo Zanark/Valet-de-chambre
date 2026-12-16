@@ -1,0 +1,121 @@
+{
+  "renderedAt": "2026-12-16T17:43:31.283Z",
+  "browser": "Installed Microsoft Edge 159.0.4402.55; disposable context",
+  "method": "Local HTML/CSS capture and Pillow WebP encoding; existing public-safe images; no image-generation calls",
+  "source": "docs/readme/magazine.html",
+  "inputs": {
+    "docs/readme/magazine.html": {
+      "bytes": 12113,
+      "sha256": "c714e742ad7eb2bc41edf09cce04e707f7dccc775faffe56208cdf027bd0d1ef"
+    },
+    "public/editorial/black-cargos.webp": {
+      "bytes": 10530,
+      "sha256": "83824e2e2b0d3c5c873ea16e55d81e9853d6f43cb380f67eea64f72d41152d94"
+    },
+    "public/editorial/blue-jeans.webp": {
+      "bytes": 29166,
+      "sha256": "02f7a6241494c6f667f52dfdab8420e660b022c230f82efa31195f791d0d0637"
+    },
+    "public/editorial/butler-cover-1024.webp": {
+      "bytes": 158148,
+      "sha256": "fa8dc5307a68ac8b543e807cc9982e2801ee8eb45621a51cba8da564f754323d"
+    },
+    "public/editorial/butler-foreground.png": {
+      "bytes": 63290,
+      "sha256": "8c7c99af42e7178f19c3c24ba0437634e15a1af117d8ced1d7f42c2cefdcaf83"
+    },
+    "public/editorial/charcoal-tee.webp": {
+      "bytes": 15712,
+      "sha256": "c1528792d660218e77dc65dd603d820cee77572794e4048ba559065b362e23b1"
+    },
+    "public/editorial/lilac-tee.webp": {
+      "bytes": 8166,
+      "sha256": "8a5fa757d9fe536af771ecade46e0fa8ecbf203606972b8e13ff7ce51a87248c"
+    },
+    "public/editorial/looks/charcoal-tee--blue-jeans.webp": {
+      "bytes": 113328,
+      "sha256": "be25a39c4a9b339f90f7625956261aed219162172ab0fe9375d6c11602671bd8"
+    },
+    "public/editorial/looks/lilac-tee--blue-jeans.webp": {
+      "bytes": 113848,
+      "sha256": "fdd8b677efcacd9f3e22e37aa2847f99f524851956244fdd5c7768d1d57b5528"
+    },
+    "public/editorial/looks/red-tee--black-cargos.webp": {
+      "bytes": 35022,
+      "sha256": "bf6974b573cf5d325fb4ae665c494d1a1fb8571bef7240c5d9e1cb417959ec5d"
+    },
+    "public/editorial/looks/sand-tee--blue-jeans.webp": {
+      "bytes": 114040,
+      "sha256": "525ddd27dfd63668a7bc36d66fdc61f3cae212039e41f7d8f9a1224e982ecf99"
+    },
+    "public/editorial/looks/white-tee--black-cargos.webp": {
+      "bytes": 34598,
+      "sha256": "e2679e3fffe510e8ee6678df7155f47084e9933cca3737d56463fa3dafe99f72"
+    },
+    "public/editorial/movement-1600.webp": {
+      "bytes": 37082,
+      "sha256": "57bd1c40e3c66ae53d4eb164226708cd491472f3ca093384eea2f5d130db589d"
+    },
+    "public/editorial/red-tee.webp": {
+      "bytes": 12546,
+      "sha256": "760779bf65314d5caa1674a3db8f44f9673d190084ab442d83d74a7d71cfc409"
+    },
+    "public/editorial/sand-tee.webp": {
+      "bytes": 9522,
+      "sha256": "74e0dbafe70897380c15aef7f92061197577ef35e2cd397bc02acaea4d9de2aa"
+    },
+    "public/editorial/story-1200.webp": {
+      "bytes": 125260,
+      "sha256": "962b5214d33c53a5e864f80ed89e2d506f47862f5e75ea57a2532d0cea25af38"
+    },
+    "public/editorial/white-tee.webp": {
+      "bytes": 4654,
+      "sha256": "d87c87e0dc3db6f8ea8a88bd928c34956a78428f759fbba9f4d15cb7594a8143"
+    },
+    "public/fonts/bodoni-moda-italic.woff2": {
+      "bytes": 16376,
+      "sha256": "588d4add1fa0a183f65966015f364f4a7f42c1f9fbcc8bfb244097e8db7f64e3"
+    },
+    "public/fonts/bodoni-moda-normal.woff2": {
+      "bytes": 14216,
+      "sha256": "e787779966ad37532cc74490619a19b6416f1ce5306a338b7e798e29f5c2817f"
+    }
+  },
+  "outputs": [
+    {
+      "path": "docs/assets/readme/01-cover.webp",
+      "width": 900,
+      "height": 1350,
+      "bytes": 123452,
+      "sha256": "e11c0338ec84d50defdf7173521bf0f2068d4d1198f673235feee2822c7e1b48"
+    },
+    {
+      "path": "docs/assets/readme/02-collection.webp",
+      "width": 900,
+      "height": 1350,
+      "bytes": 153296,
+      "sha256": "8af7ecdec979fbbef2cdb725d0268130a533bb49a2a2cb62d50c9960ad3926fe"
+    },
+    {
+      "path": "docs/assets/readme/03-lookbook.webp",
+      "width": 900,
+      "height": 1350,
+      "bytes": 138568,
+      "sha256": "223822388f48292b6266c3153e28522b97d48974f6b74b69870bf00afe802320"
+    },
+    {
+      "path": "docs/assets/readme/04-rituals.webp",
+      "width": 900,
+      "height": 1350,
+      "bytes": 145398,
+      "sha256": "f58c55eacbd60d33856bb9d934d1fcf3b7c700fa26cd024214770e6427ad50da"
+    },
+    {
+      "path": "docs/assets/readme/05-atelier.webp",
+      "width": 900,
+      "height": 1350,
+      "bytes": 82696,
+      "sha256": "3064b8e0ca43e8ee598d40a9aacfa7a4c25dd8850ca5c655d661aca9e4dc447a"
+    }
+  ]
+}
