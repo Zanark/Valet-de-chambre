@@ -1,0 +1,40 @@
+# The wardrobe's editorial visual system
+
+Status: IN_PROGRESS
+Milestone: Styling-only luxury editorial overhaul
+Dependencies: Qualified colour-curation release; existing single-viewport workflows.
+Purpose: Apply the owner's charcoal/ivory fashion-editorial direction without
+changing application behavior, controls, garment data or imagery.
+Tasks:
+- Retain the supplied design boards as private visual references only.
+- Restyle existing navigation, cards, forms, archive, six tools, notices and modal.
+- Pair locally hosted Inter with the existing Bodoni display typography.
+- Place the curated collection left and the dominant outfit photograph right.
+- Preserve existing responsive panel switching, 3:4 showcases and measured pages.
+- Preserve keyboard focus, both themes, reduced motion and explicit failures.
+- Keep all runtime TypeScript, inventory and existing editorial assets unchanged.
+- Inspect actual desktop, laptop, tablet, phone and short-landscape compositions.
+- Maintain book/journal sources; further PDF production/review remains deferred.
+- Publish only after required gates, then independently qualify the public source.
+Acceptance criteria:
+- All existing selection, combination, save/restore and private-tool tests pass.
+- No added/removed controls, runtime logic changes or replaced garment imagery.
+- Readable complete labels, visible selection/focus, no page/panel overflow.
+- Exact deployed resources and real responsive captures qualify the release.
+Completion evidence: Final local build/23 units/all32 Edge cases pass;22
+production-build states captured and checked. Exact-source public qualification
+is pending.
+The first local pass exposed serif-label leading and a two-pixel narrow comparison
+overflow; these were corrected in CSS, not hidden by weaker tests.
+Completion log:
+- 2026-12-17 - Implemented the visual system in the two existing
+  stylesheets with one locally licensed font. Existing blur/left-preview visual
+  assertions follow the intentional redesign; functional assertions are retained.
+  Five focused cases exposed a further three-pixel label-space shortfall; the
+  corrected six-size collection regression now passes. Public gates pending.
+- 2026-12-17, 05:14 IST - Final complete local qualification passes, with
+  actual desktop/phone/small/landscape collection and dark gallery inspection.
+  Runtime TypeScript and original editorial assets have no baseline diff.
+  Public release and owner appearance acceptance remain separate.
+
+GitHub issue: https://github.com/Zanark/Valet-de-chambre/issues/10

@@ -18,9 +18,14 @@ and buy-or-skip comparison. These tools have no per-use AI service.
 [Engineering book](book/README.md) · [Development diary](journal/README.md) ·
 [Magazine edition evidence](MAGAZINE-EDITION.md)
 
+The current [editorial visual system](EDITORIAL-REDESIGN.md) uses charcoal
+framing, ivory/dark paper, local Inter and Bodoni typography, with the collection
+left and the dominant outfit photograph right on desktop. The same selection,
+saved data, private tools and garment images are retained.
+
 ![A standing stylist-butler in front of the VALET masthead, with equally sized CHAMBRE typography](assets/butler-cover.jpg)
 
-*Issue 03, captured in disposable local Edge on 16 December 2026. The full-body
+*Historical Issue 03, captured in disposable local Edge on 16 December 2026. The full-body
 standing valet sits within a centered portrait cover over its blurred backdrop.
 His face overlaps the masthead; the two cover words share a type size.
 The fictional adult and clothes are generated, not the owner or actual garments.*

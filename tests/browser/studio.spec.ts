@@ -233,7 +233,7 @@ test('magazine entrance opens a centered photographic outfit with matching title
   expect(magazine!.width / magazine!.height).toBeCloseTo(2 / 3, 2);
   expect(magazine!.x + magazine!.width / 2).toBeCloseTo(page.viewportSize()!.width / 2, 0);
   await expect(page.locator('.cover-photo img')).toHaveAttribute('src', /butler-cover/);
-  expect(await page.locator('.cover').evaluate(node => getComputedStyle(node, '::before').filter)).toBe('blur(35px)');
+  expect(await page.locator('.cover').evaluate(node => getComputedStyle(node, '::before').filter)).toBe('none');
   const iconPath = await page.locator('link[rel=icon]').getAttribute('href');
   const icon = await page.request.get(new URL(iconPath!, page.url()).href);
   expect(icon.ok()).toBe(true);
@@ -250,11 +250,11 @@ test('magazine entrance opens a centered photographic outfit with matching title
   await expect.poll(() => preview.evaluate((image: HTMLImageElement) => image.naturalWidth)).toBe(600);
   const center = await page.locator('.outfit-desk').boundingBox();
   const collection = await page.locator('.wardrobe').boundingBox();
-  expect(center!.x + center!.width).toBeLessThan(collection!.x);
+  expect(collection!.x + collection!.width).toBeLessThan(center!.x);
   await page.locator('button[data-panel=stylist]').click();
   await expect(page.locator('.wardrobe')).toBeHidden();
   const notes = await page.locator('.stylist').boundingBox();
-  expect(center!.x + center!.width).toBeLessThan(notes!.x);
+  expect(notes!.x + notes!.width).toBeLessThan(center!.x);
   const title = await page.locator('#current-title').boundingBox();
   expect(title!.y).toBeGreaterThan(center!.y); expect(title!.y + title!.height).toBeLessThan(center!.y + center!.height);
   for (const action of ['#try-look', '#next-look']) {

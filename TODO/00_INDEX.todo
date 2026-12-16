@@ -1,7 +1,7 @@
 # Valet de chambre workstreams
 
-Status: DONE
-Milestone: Colour-reviewed, contrast-first outfit curation
+Status: IN_PROGRESS
+Milestone: Luxury editorial visual-only redesign
 Dependencies: None
 Purpose: Keep delivery, evidence and unfinished work visible.
 Tasks:
@@ -15,6 +15,7 @@ Tasks:
 - 08_PREVIEW_AND_COVER_REPAIR.todo: rejected masks, cleaner workspace and portrait butler cover.
 - 09_LAYERED_COLLECTION.todo: three textured tops, layered previews and future casting.
 - 10_OUTFIT_COMBINATIONS.todo: shared colour eligibility;12 curated/16 owned pairs, history preserved.
+- 11_EDITORIAL_VISUAL_SYSTEM.todo: charcoal/ivory editorial system; behavior and imagery unchanged.
 Acceptance criteria: Each finite workstream has its own issue and Project item.
 Completion evidence: See individual workstreams; technical evidence is not human approval.
 Completion log: 2026-12-15 - V1 implemented and publicly deployed; separate

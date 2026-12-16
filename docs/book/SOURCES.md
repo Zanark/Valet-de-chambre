@@ -7,7 +7,7 @@ source hashes; this register explains what those bytes support and do not suppor
 | ID | Source | Supports | Limit |
 |---|---|---|---|
 | S01 | `src/wardrobe.ts`: wardrobe, ownedCombinations, recommendations, describeOutfit, validOutfit | Ten owned records, sixteen possible/twelve curated pairs, explicit review status, unknown sizes and authored explanations | No scientific color, attractiveness or fit guarantee |
-| S02 | `src/main.ts`: wear, renderRecommendation, persist, photograph and image error handler | Magazine entry, centered selection-dependent palette preview, tabs and visible failures | A DOM update or realistic picture is not a physical fit check |
+| S02 | `src/main.ts`: wear, renderRecommendation, persist, photograph and image error handler | Magazine entry, selection-dependent palette preview, tabs and visible failures | A DOM update or realistic picture is not a physical fit check |
 | S03 | `src/studio.ts`: clothSurface, createFigure, setOutfit | Historical V1 ring meshes, named bones and ownership | Parked; not imported by the current UI |
 | S04 | `src/storage.ts`: loadPreferences, savePreferences | Validated browser-local preferences and surfaced errors | No cross-tab reconciliation or cross-device sync |
 | S05 | `tests/wardrobe.test.ts` | Inventory, all sixteen pairs, filters and storage failure cases | Bounded unit evidence |
@@ -27,6 +27,20 @@ The initial garment scope comes from the owner's actual brief and seven supplied
 images. Reference image files and raw chat are deliberately omitted from the
 public corpus; public facts are the garment descriptions and explicit V1 limits.
 No private cross-project architecture or social content is a source.
+
+S25 - Visual-only editorial system, 17 December 2026, local cutoff
+05:14:57+05:30: `src/style.css`, `src/viewport.css`, `public/fonts/README.md`,
+the three deliberately changed visual expectations in
+`tests/browser/studio.spec.ts` and `docs/EDITORIAL-REDESIGN.md` support the
+charcoal/ivory system, local Inter/Bodoni typography, reversed desktop split
+and restyled existing components. Runtime TypeScript and existing editorial
+assets have no diff against baseline `1182043d2c515e6af3790439ba690dd060cd108e`.
+The final complete local run passes build,23 units and all32 browser cases;
+22 production-build states were captured with loaded fonts, bounded geometry
+and no browser/resource errors. The receipt distinguishes actual capture
+inspection from those mechanical checks and records the real leading,
+caption-wrap and card-space failures. Exact-source public qualification is
+pending; no aesthetic approval or resumed PDF production is claimed.
 
 S24 - Colour eligibility, 17 December 2026: the current working changes to
 `src/wardrobe.ts`, `src/fashion.ts`, `src/life.ts`, `src/main.ts`,

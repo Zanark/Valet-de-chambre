@@ -307,6 +307,42 @@ the application intentionally treats those states as the same outfit.
 Only an explicit download leaves browser-managed storage; the application
 does not transmit personal images to a processing service.*
 
+### Change the tailoring, not the wardrobe
+
+The later editorial redesign creates a particularly useful boundary exercise:
+change the appearance completely while leaving the application unchanged.
+`style.css` supplies palette and font tokens; `viewport.css` supplies the final
+presentation of the existing DOM. The desktop grid can put the collection left
+and the photograph right without moving an event handler, changing a saved key
+or adding another control. Inter is a locally served font, not a remote service.
+The inventory, generated pictures and runtime TypeScript remain identical to
+the qualified baseline. See S25 and the editorial redesign receipt.
+
+That boundary does not mean CSS cannot break a workflow. Consider replacing a
+compact sans-serif garment label with Bodoni. A successful font download only
+proves that bytes arrived. At tight leading, the visible glyph extends below
+its line box; a longer name also consumes another line. Reserving the old
+label height can push the whole card beyond a measured page. Increasing the
+leading and reserving actual text space fixes the cause. Hiding overflow or
+removing the complete-label assertion would merely conceal it.
+
+**Changed-condition retry:** move the same visual system to a 320px phone.
+Four comparison pictures leave a narrow caption column; the longer word
+“approximation” can exceed that column by two pixels. Permit caption wrapping,
+keep the comparison visible and retain the original no-overflow check. On a
+short landscape screen, keep the established horizontal card instead of
+squeezing the portrait and its label into the tall-screen composition.
+Selection and focus need contrasting treatments on both paper themes and on
+the photograph, not just one attractive screenshot.
+
+The verification route therefore has two independent parts. A source comparison
+checks the no-runtime-change boundary, while existing interaction and geometry
+tests exercise the real browser. Actual responsive captures supply a third,
+different observation: aligned card borders, readable text and deliberate
+composition. Tests do not establish aesthetic acceptance, and a contact sheet
+does not establish save/restore correctness. Maintain those distinctions when
+calling a redesign visual-only.
+
 ## Six views, one consistent vocabulary
 
 `WardrobeTools` owns the tools' state, transient form/result state, asynchronous

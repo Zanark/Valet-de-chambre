@@ -11,6 +11,10 @@ current Combine gallery has six reviewed owned-piece cards. Twelve of sixteen
 possible owned pairs are recommended with explicit colour principles and focal
 points. Unconfirmed half-sleeve advice is paused; old manual history survives.
 
+The [editorial visual-system receipt](EDITORIAL-REDESIGN.md) records the
+styling-only luxury redesign, local licensed fonts, unchanged application/image
+boundary and distinct responsive, functional and publication checks.
+
 The root README is the product showcase. The numbered files under `TODO` are
 delivery tracking, not substitutes for either reading artifact.
 

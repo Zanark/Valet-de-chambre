@@ -1,0 +1,70 @@
+# An editorial wardrobe, with the same controls
+
+The 17 December 2026 brief is explicitly visual-only: use the owner's two
+luxury-menswear design boards to restyle the existing wardrobe, without
+changing its behavior. Commerce in the references is not a request for new
+shopping features. The private boards are neither published assets nor
+replacement garment pictures.
+
+## The visual system
+
+Charcoal `#171715` frames the application; soft ivory `#F4F0E8` provides the
+light-theme paper surfaces. Warm stone `#C6BBAA` separates secondary areas.
+Burgundy `#783B3B` marks selected states; sage `#898B7A` is a restrained notice
+accent. Muted grey `#85847F` is retained as a design token, with darker small
+secondary copy on ivory and lighter copy on dark paper for legibility.
+
+Locally hosted Inter supplies the interface; the existing Bodoni Moda supplies
+editorial headings and garment names. The original cover's typeface, portrait,
+right-aligned T/E ink relationship and stationary head/bow-tie foreground remain.
+Its old blurred photographic surround and shadow give way to a quiet charcoal
+frame. See [font provenance and licenses](../public/fonts/README.md).
+
+Desktop now places the collection, Combine or Styling on the left and the
+dominant model photograph on the right. Small screens retain the existing
+panel buttons, including The look. Portrait garment frames remain 3:4; short
+landscape retains horizontal cards. Hairlines, rectangular controls, generous
+type and restrained selected/focus states replace the former white dashboard
+surfaces. The photograph's gradient is a text-legibility scrim, not a glow.
+Both existing themes remain functional and visually distinct.
+
+The same treatment extends to the saved archive, all six private tools,
+native form controls, empty states, page navigation, visible errors, status
+messages and the existing information dialog. Browser-owned native tooltips
+remain native: no JavaScript tooltip replacement or new control was added.
+
+## A presentation boundary that can be checked
+
+Application changes are confined to `src/style.css`, `src/viewport.css` and
+the additional licensed font. Runtime TypeScript, event handlers, state schemas,
+wardrobe data, image paths and all existing editorial images must match baseline
+`1182043d2c515e6af3790439ba690dd060cd108e`. Test edits change only the deliberately
+reversed desktop geometry and removed blur expectation.
+
+CSS is not behavior-free in practice. Larger type changes measured page
+capacity, so the existing pager may produce a different number of screens.
+It still measures the actual content, preserves fields/focus and exposes the
+same records and controls. Its implementation is unchanged. No hidden overflow,
+line clamp or smaller-than-contract label was used to force a pass.
+
+The first complete browser run found Bodoni glyphs extending below a tight
+label line box and a two-pixel narrow-board caption overflow. Increasing leading
+and allowing caption words to wrap fixed those causes. The next collection
+run exposed a three-pixel card-space shortfall; reserving actual label space and
+using a compact small-phone composition fixed it. The original assertions still
+check complete labels, every garment, all six sizes and no nested scrolling.
+
+## Qualification
+
+The final complete local run at 05:14 IST passes `npm run build`,23 unit cases
+and all32 disposable Edge browser cases. Twenty-two production-build states
+were captured across desktop, laptop, tablet, phone and short landscape,
+including both themes, all six tools, archive and dialog. Loaded local fonts,
+bounded geometry and absence of browser/resource errors were checked for each.
+Actual contact sheets and native collection/gallery spot checks are separate
+visual evidence; they do not establish physical-device coverage or owner taste.
+Visual inspection also led to aligned card rows, a single-line narrow panel
+navigation and a stronger photograph-legibility scrim.
+
+Exact-source public qualification is pending. Owner aesthetic acceptance and
+further book/journal PDF production/review remain separate.

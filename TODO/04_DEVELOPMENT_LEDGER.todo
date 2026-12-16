@@ -9,6 +9,15 @@ Tasks:
 Acceptance criteria: Evidence and human approval stay separate.
 Completion evidence: This ledger is perpetual, excluded from feature issue sync.
 Completion log:
+- 2026-12-17, 05:14 IST: Visual-only editorial system locally qualified:
+  build/23 units/all32 Edge cases pass;22 production states captured with local
+  fonts, bounded geometry and no browser/resource errors. Actual survey and
+  native spot checks remain distinct from those mechanical checks. Only two
+  application stylesheets and a local licensed font change; runtime TypeScript
+  and existing imagery match baseline1182043. Initial runs caught serif-leading,
+  caption-wrap and card-space defects; fixed CSS without weakening assertions.
+  Book/28-entry story sources current. Public and owner appearance approval
+  remain pending; further PDF production/review remains explicitly deferred.
 - 2026-12-17, 04:38 IST: Colour source ab765c5e2246345dbc4370f640ef73217e4ab910
   passed hosted run49927190276: build/23 units/32 Chromium cases and Pages.
   All32 public Edge cases passed in one run;160-image case took56.9seconds

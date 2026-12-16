@@ -21,5 +21,22 @@ to Google Fonts.
 Source stylesheet:
 https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,96,400;1,96,400&display=swap
 
-Small labels and controls retain system Arial/Helvetica for legibility.
-If font loading fails, the visible page retains its local serif fallback.
+## Inter
+
+Interface text uses the unmodified Inter 4.1 variable upright WOFF2, weights
+100-900, downloaded on 17 December 2026 from the author's official distribution:
+https://rsms.me/inter/font-files/InterVariable.woff2?v=4.1
+
+The source declaration was actually read at https://rsms.me/inter/inter.css.
+Copyright 2016 The Inter Project Authors; redistributed under the complete
+SIL Open Font License 1.1 in `Inter-LICENSE.txt`, obtained from
+https://raw.githubusercontent.com/rsms/inter/master/LICENSE.txt.
+
+| File | SHA-256 |
+|---|---|
+| inter-variable.woff2 | 693b77d4f32ee9b8bfc995589b5fad5e99adf2832738661f5402f9978429a8e3 |
+
+All three font files are served by this static site. There is no runtime font
+request to Google, the author's website or another CDN. Failed font loading
+retains the declared local sans-serif/serif fallbacks; it is not an application
+or storage success notification.

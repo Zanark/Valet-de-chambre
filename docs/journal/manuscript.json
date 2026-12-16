@@ -3,12 +3,13 @@
   "title": "A wardrobe, not a shopping list",
   "subtitle": "From a fitting room to a single-screen wardrobe",
   "author": "Valet de chambre development notebook",
-  "edition": "v11-colour-curation-working",
+  "edition": "v12-editorial-visual-working",
   "audience": "private-local",
   "displayOffset": "+05:30",
-  "cutoff": "2026-12-17T04:38:21+05:30",
-  "scopeNote": "This working eleventh diary preserves prior launches and contemporaneous uncertainty, then follows the owner's colour-theory correction: twelve considered recommendations, four held owned pairs and paused unknown-layer advice. Historical validity stays separate from current stylist approval. The newest scene preserves local uncertainty, then records exact-source deployment and independent public qualification. Further book/journal page validation remains explicitly deferred; existing reviewed editions are preserved. Private references, raw chats, personal photos, context and credentials are excluded. Photographic realism is not personal likeness, exact garment fidelity, fit prediction or owner acceptance.",
+  "cutoff": "2026-12-17T05:14:57+05:30",
+  "scopeNote": "This working twelfth diary preserves prior launches and contemporaneous uncertainty, then follows the owner's strict visual-only luxury-editorial redesign. CSS and a local licensed font change the presentation; application behavior, wardrobe data and existing imagery remain unchanged. The newest scene records actual typography/layout failures and complete local qualification while publication is still pending. Further book/journal page validation remains explicitly deferred; existing reviewed editions are preserved. Private design boards, references, raw chats, personal photos, context and credentials are excluded. Photographic realism is not personal likeness, exact garment fidelity, fit prediction or owner acceptance.",
   "sources": [
+    {"id": "editorial-ui", "path": "docs/EDITORIAL-REDESIGN.md", "description": "Public-safe visual-only brief, CSS/font boundary, actual leading/wrapping/space corrections and distinct local/public qualification."},
     {"id": "fashion", "path": "docs/STYLE-DIRECTIONS.md", "description": "Source-backed fashion directions, explicit no-assumed-half-sleeve-colours correction and distinctions between owned pairings and reference-only layers."},
     {"id": "combinations", "path": "docs/OUTFIT-COMBINATIONS.md", "description": "Explicit one/two-top correction, independent colours, generated singles, persistence and actual qualification boundaries."},
     {"id": "delivery", "path": "docs/DELIVERY.md", "description": "Reviewed first-party V1 evidence, actual correction and remaining limitations."},
@@ -23,6 +24,7 @@
     {"id": "layered", "path": "docs/LAYERED-COLLECTION.md", "description": "Three owned textured tops, layered styling, actual source/mask attempts, capacity fixes, future casting and bounded qualification."}
   ],
   "coverage": [
+    {"sourceId": "editorial-ui", "locator": "Visual system; presentation boundary; qualification", "entryIds": ["vdc-new-tailoring-same-wardrobe"], "note": "Include the explicit visual-only constraint, private-board interpretation without publishing the boards, charcoal/ivory split, local typography, unchanged application sources and imagery, actual serif/caption/card-space failures and complete local qualification. Preserve publication uncertainty until independently qualified; do not infer owner acceptance or renewed PDF review."},
     {"sourceId": "fashion", "locator": "Current edit: considered colour; sixteen-pair review; R6/R7 scope", "entryIds": ["vdc-colour-needs-character"], "note": "Include the explicit charcoal-led rejection, practical colour principles and their limits, twelve approved/four held pairs, unknown outer eligibility, inspection of existing singles, shared recommendation paths and preserved historical capsule validation. The combination receipt records local failures, final gates and later exact-source public qualification. Appearance acceptance and further PDF review remain separate."},
     {"sourceId": "fashion", "locator": "Layered reference; strongest directions; half-sleeve correction; six-source register", "entryIds": ["vdc-short-reference-identity", "vdc-fashion-gallery-live", "vdc-fashion-not-a-form"], "note": "Include the visual-gallery request, unsupplied-colour correction, researched grunge/skate overlap, owned-piece directions and withheld wardrobe claims. Use the single-view and combination receipts for layout, private-state and actual qualification details. Preserve each local checkpoint's uncertainty; the newer identity scene records the collision and its independently bounded follow-up."},
     {"sourceId": "combinations", "locator": "The correction; state and recovery; images and actual production; qualification; public release", "entryIds": ["vdc-combinations-live", "vdc-one-top-means-one"], "note": "Include the over-broad layered interpretation, all three requested compositions, ownership boundary, four actual generation calls, variant keys/legacy saves, cloth masks and actual local test-integration failures. Preserve the earlier local checkpoint, then record the hosted save-wait correction, remote bulk-fetch failures and independently verified public release. Owner acceptance remains separate."},
@@ -38,6 +40,22 @@
     {"sourceId": "layered", "locator": "What changed; images and actual attempts; state and capacity; qualification; publication", "entryIds": ["vdc-layered-live", "vdc-layered-collection"], "note": "Include unknown new sizes, inner/outer ownership distinction, four actual generation calls, lost brown sleeves, dark chroma holes, corrected fixtures, enlarged private capacities, new model preference, local qualification and later exact-source publication. Preserve the earlier entry's uncertainty and distinguish owner acceptance."}
   ],
   "entries": [
+    {
+      "id": "vdc-new-tailoring-same-wardrobe",
+      "when": "2026-12-17T04:47:04.164+05:30",
+      "heading": "New tailoring, the same wardrobe",
+      "paragraphs": [
+        "The next brief was unusually firm about what must not change. The owner supplied two luxury-fashion design boards and asked for a complete visual overhaul, but not another feature, workflow or garment picture. Shopping elements in the references were to stay references. The wardrobe already worked; this request was about making it feel like a private menswear editorial rather than a dashboard.",
+        "Charcoal became the frame and ivory became paper. Burgundy marked selected pieces, while serif garment names and headlines gave the collection a different rhythm from its clean interface text. Inter joined the existing Bodoni as a locally hosted, licensed font, so the new typography did not add a remote request to the visitor's session. Desktop put the collection on the left and gave the outfit photograph the dominant right side. The familiar small-screen panel buttons, six tools, saved archive and cover composition remained.",
+        "The first browser pass showed why visual-only is not the same as harmless. Bodoni's glyphs extended below labels that had been given too little leading. On the smallest comparison, a caption exceeded its column by two pixels. Fixing leading and wrapping kept the words instead of cropping them. The next collection pass found another three-pixel shortfall where the cards still reserved space for the old labels. A compact small-phone composition and a real label allowance solved that without rewriting the pager.",
+        "Actual captures then caught quieter details: neighbouring card borders needed to line up, and the small panel navigation needed enough room to keep its labels on one line. Those too were CSS changes. The final complete local run passed the build, twenty-three domain cases and all thirty-two browser cases. Twenty-two production-build states were captured across desktop, laptop, tablet, phone and short landscape, with loaded local fonts and no browser or resource errors. The runtime TypeScript and existing editorial assets still matched the previous qualified source. At this checkpoint the new appearance was locally qualified, not yet a public release or an owner-approved design."
+      ],
+      "evidence": [{"sourceId": "editorial-ui", "locator": "Visual system; checked baseline boundary; actual corrections and final complete local run"}],
+      "capabilities": [
+        {"state": "verified", "text": "Styling-only editorial system; unchanged runtime TypeScript and existing imagery; complete local gates and22 checked production captures."},
+        {"state": "planned", "text": "Exact-source public qualification, owner appearance acceptance and deferred document-page review remain separate."}
+      ]
+    },
     {
       "id": "vdc-colour-needs-character",
       "when": "2026-12-17T04:27:55+05:30",

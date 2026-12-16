@@ -5,8 +5,14 @@ It preserves the actual brief, attempts, failures, decisions and limits as a
 readable project story for later video-script research.
 
 Canonical editable input: [manuscript.json](manuscript.json).
-The working manuscript now contains twenty-seven entries, cutoff
-2026-12-17T04:38:21+05:30. The newest scene follows the owner's rejection of
+The working manuscript now contains twenty-eight entries, cutoff
+2026-12-17T05:14:57+05:30. The newest scene follows the strict visual-only
+luxury-editorial request, the two private reference boards, local Inter/Bodoni
+type and charcoal/ivory composition. It records real serif-leading, caption-wrap
+and card-space failures, the unchanged runtime/image boundary, complete local
+gates and22 production captures. Public qualification is pending at this
+checkpoint; appearance acceptance and further PDF review remain separate.
+The preceding scene follows the owner's rejection of
 the charcoal-led look, practical colour/focal-point curation, twelve reviewed
 pairs and four held ones. It separates historical validity from stylist
 approval, including old capsule restoration, and records the actual outdated
