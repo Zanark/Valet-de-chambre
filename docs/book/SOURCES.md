@@ -84,6 +84,16 @@ comparisons pass. Public desktop/phone captures were inspected, with actual
 T/E ink differences approximately 0.0072px/0.6300px. This remains bounded
 composition evidence, not owner acceptance.
 
+S21 - Quieter cover copy, 17 December 2026, local cutoff 01:35 IST:
+`src/main.ts`, `src/viewport.css`, the expanded foreground/copy case in
+`tests/browser/studio.spec.ts` and the repair receipt support removal of the
+cover-side callout and placement of the stylist label beneath service.
+The first wider-container alignment failed the direct geometry check;
+max-content shrink-wrapping with the previous width ceiling corrects it.
+Build, fifteen units and twenty-seven local Edge cases pass. This does not
+change the inventory, portrait or mask. Exact public qualification remains
+pending; prior published composition evidence is recorded separately in S20.
+
 ## Glossary
 
 **Mesh:** vertices and triangles forming a surface.

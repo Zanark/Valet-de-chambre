@@ -15,10 +15,8 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,[t
 /* Match the visible T/E edges, compensating for their different trailing tracking. */
 .cover h1>.masthead-word:first-child{font-size:24cqw;letter-spacing:.1em;transform:translate(3.225cqw,-4cqw)}
 .cover h1 small{position:absolute;left:0;top:51%;font-size:.18em;line-height:1;letter-spacing:0;font-style:italic}
-.cover-side{position:absolute;left:6%;top:29%;font-size:2cqw;line-height:1.4;letter-spacing:.1em;max-width:28%}
-.cover-side span{font-weight:700}.cover-side p{font-size:1.75cqw;line-height:1.6;letter-spacing:0;margin:1em 0}
-.cover .cover-lines{position:absolute;left:6%;top:auto;bottom:8%;width:77%;max-width:none;display:flex;flex-direction:column;justify-content:flex-end;gap:1.5cqw;margin:0}
-.cover .cover-lines>.eyebrow{font-size:1.45cqw;letter-spacing:.13em;line-height:1.5;margin:0;border:0;padding:0}
+.cover .cover-lines{position:absolute;left:6%;top:auto;bottom:8%;width:max-content;max-width:77%;display:flex;flex-direction:column;justify-content:flex-end;gap:1.5cqw;margin:0}
+.cover .cover-lines>.eyebrow{align-self:flex-end;font-size:1.45cqw;letter-spacing:.13em;line-height:1.5;margin:0;border:0;padding:0}
 .cover .cover-lines h2{font-size:11.5cqw;line-height:.9;margin:0;letter-spacing:-.04em}
 .cover .cover-lines h2 em{font-weight:400;margin-left:.08em}
 .cover .cover-lines .cover-deck{font-size:2cqw;line-height:1.5;margin:0}

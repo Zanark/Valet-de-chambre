@@ -101,6 +101,14 @@ three different invariants.
 The owner's choice is specific to this composition, not a universal magazine
 rule. See S20.
 
+A subsequent annotation moves the small stylist label below service and
+removes the side callout. Aligning that label to the old 77%-wide container
+initially overshot the word. Shrink-wrapping the copy to its headline, with
+the same maximum width, makes the requested relationship explicit: label
+below heading, within service's horizontal span, and above the deck.
+The geometry check failed before that correction and passes afterward.
+This changes cover copy, not the underlying collection totals. See S21.
+
 ### Centered in which box?
 
 The later wide-desktop screenshot exposed a different spatial invariant:

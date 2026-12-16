@@ -203,3 +203,29 @@ match qualified local bytes. Actual public 1440x1100 and 390x844 cover captures
 were inspected: measured T/E endpoints differ by approximately 0.0072px and
 0.6300px, below the 1.5px regression bound. This qualifies the named correction,
 not universal font rendering or owner aesthetic acceptance.
+
+## Quieter cover copy, 17 December 2026
+
+The owner next marked THE GOOD WARDROBE and its piece/pairing/layered-edit
+lines for removal. The entire cover-side callout and its viewport styling
+are removed; collection counts inside the actual wardrobe remain unchanged.
+Their next annotation moves MEET YOUR PERSONAL STYLIST from above the
+headline to directly below its italic service, aligned underneath that word
+rather than against the left edge.
+
+Simply moving the label and giving it flex-end alignment was insufficient:
+the existing copy container extended beyond the headline's actual text.
+The new desktop/phone geometry assertion failed because the label overshot
+service. Shrink-wrapping that container with max-content, while retaining
+the previous 77% width ceiling, aligns the label with the headline instead.
+It remains above the deck, and the entrance link retains its existing target.
+The raised/right-aligned masthead, head/tie-only mask, standing portrait,
+full-window backdrop and all inventory behavior are unchanged.
+
+At the 01:35 IST local cutoff, build, fifteen unit tests and twenty-seven
+disposable Edge cases pass. The expanded cover case requires no side callout,
+the label below the headline and inside service's horizontal bounds, and the
+deck beneath the label at desktop and phone sizes. Exact-source deployment
+and independent public qualification remain pending for this follow-up.
+The preceding receipt-only d4dc7a9 separately passed run 49890717176;
+its three public runtime/depth assets remained unchanged before this edit.

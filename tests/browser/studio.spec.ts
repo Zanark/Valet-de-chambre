@@ -227,7 +227,16 @@ test('cover foreground protects the head and bow tie while revealing the L besid
         + context.measureText(text.textContent!.at(-1)!).actualBoundingBoxRight;
     }));
     expect(Math.abs(inkEdges[0] - inkEdges[1])).toBeLessThan(1.5);
-    await expect(page.locator('.cover-topline, .cover-bottom')).toHaveCount(0);
+    await expect(page.locator('.cover-topline, .cover-bottom, .cover-side')).toHaveCount(0);
+    const copy = await page.locator('.cover-lines').evaluate(lines => {
+      const heading = lines.querySelector('h2')!.getBoundingClientRect();
+      const label = lines.querySelector('.eyebrow')!.getBoundingClientRect();
+      const service = lines.querySelector('em')!.getBoundingClientRect();
+      const deck = lines.querySelector('.cover-deck')!.getBoundingClientRect();
+      return { below: label.top >= heading.bottom, aboveDeck: label.bottom <= deck.top,
+        underService: label.left >= service.left && label.right <= service.right + 1 };
+    });
+    expect(copy).toEqual({ below: true, aboveDeck: true, underService: true });
     await bounds(page);
   }
 });

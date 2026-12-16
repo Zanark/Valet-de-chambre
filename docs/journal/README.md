@@ -5,8 +5,11 @@ It preserves the actual brief, attempts, failures, decisions and limits as a
 readable project story for later video-script research.
 
 Canonical editable input: [manuscript.json](manuscript.json).
-The working manuscript now contains twenty entries, cutoff
-2026-12-17T01:24:52+05:30. The newest scene follows the owner's larger, raised
+The working manuscript now contains twenty-one entries, cutoff
+2026-12-17T01:35:51+05:30. The newest scene removes the cover-side callout
+and moves the stylist label below service, including the failed wider-box
+alignment and the shrink-wrapped correction. Local qualification is distinct
+from its still-pending public release. The preceding scene follows the owner's larger, raised
 VALET and enlarged de, superseding equal sizes while preserving right alignment
 and head/tie foreground depth, then distinguishes aligned text boxes from
 the requested matching T/E ink edges. It ends with exact-source deployment,

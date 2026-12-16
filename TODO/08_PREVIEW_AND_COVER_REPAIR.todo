@@ -1,7 +1,7 @@
 # Repair the rejected previews and rebuild the wardrobe composition
 
-Status: DONE
-Milestone: Raised, optically aligned VALET and head/bow-tie cover publicly qualified
+Status: IN_PROGRESS
+Milestone: Qualifying the quieter cover and relocated stylist label
 Dependencies: Historical single-view release 07; existing six private tools.
 Purpose: Correct the owner's explicitly rejected colour boundaries and cramped
 layout without discarding photographic previews, restoring 3D or adding scrolling.
@@ -16,6 +16,8 @@ Tasks:
   1600px breakpoint plus 2560px and 3440px viewports.
 - Right-align VALET/CHAMBRE, reveal the L, keep only the head and bow tie
   in front of lettering, and remove the requested top/bottom text strips.
+- Remove the cover-side wardrobe/count callout and place the stylist label
+  below service, without changing inventory counts inside the wardrobe.
 - Preserve keyboard use, themes, six tools, private data and visible failures.
 - Maintain book/journal sources only; document-page review remains deferred.
 - Qualify, publish and independently check the actual public edition.
@@ -43,6 +45,13 @@ passed hosted run 49889680021 and Pages. Seven focused public Edge cases
 and exact JS/CSS/foreground comparisons pass. Public desktop/phone captures
 were inspected; actual T/E endpoints differ by under 0.008px/0.631px.
 Completion log:
+- 2026-12-17, 01:35 IST - Owner removed THE GOOD WARDROBE and its three
+  inventory lines, then moved MEET YOUR PERSONAL STYLIST beneath service.
+  Initial right alignment used the wider container and overshot the word;
+  the new geometry check failed. Shrink-wrapping the existing heading fixes
+  that boundary. Build, fifteen units and twenty-seven Edge cases pass.
+  Earlier receipt d4dc7a9 passed run 49890717176 with all three assets unchanged.
+  This new follow-up still needs its own hosted/public qualification.
 - 2026-12-17, 01:24 IST - Published and independently qualified the larger,
   raised VALET, enlarged de, optical right alignment, head/tie-only foreground
   and removed strips. Final image proportions, full-window centering and

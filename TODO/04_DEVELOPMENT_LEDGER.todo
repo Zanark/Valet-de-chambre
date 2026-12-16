@@ -9,6 +9,15 @@ Tasks:
 Acceptance criteria: Evidence and human approval stay separate.
 Completion evidence: This ledger is perpetual, excluded from feature issue sync.
 Completion log:
+- 2026-12-17, 01:35 IST: Removed the requested cover-side callout and moved
+  the stylist label underneath service. A first flex-end candidate aligned
+  against the wider 77% parent, not the word; the geometric check failed.
+  Width max-content with the existing 77% ceiling now follows the headline.
+  All required local gates pass: build, fifteen units, twenty-seven Edge cases.
+  Book and twenty-one-entry diary sources current; public qualification pending.
+- 2026-12-17, 01:29 IST: Receipt-only d4dc7a9 completed its own hosted
+  run 49890717176 and Pages. Both runtime bundles and foreground PNG still
+  matched all three qualified hashes before the newer copy follow-up.
 - 2026-12-17, 01:24 IST: Source fb659d23880048a11c61cfc74c309eac4ea5ddef
   passed its exact hosted run 49889680021 and Pages. Seven focused public Edge
   cases pass; both compiled bundles and foreground PNG exactly match local

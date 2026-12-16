@@ -47,8 +47,7 @@ app.innerHTML = `
     <img class="cover-foreground" src="${import.meta.env.BASE_URL}editorial/butler-foreground.png" alt="" aria-hidden="true" width="1024" height="1536">
     <div class="cover-shade"></div>
     <h1 id="cover-title"><span class="masthead-word">VALET</span> <small>de</small> <span class="masthead-word">CHAMBRE</span></h1>
-    <div class="cover-side"><span>THE GOOD<br>WARDROBE</span><p>${wardrobe.length} pieces.<br>${pairingCount} possibilities.<br>Your layered edit.</p></div>
-    <div class="cover-lines"><p class="eyebrow">MEET YOUR PERSONAL STYLIST</p><h2>At your <em>service.</em></h2><p class="cover-deck">The art of getting dressed.<br>Nothing new to buy.</p><a class="cover-enter" href="#issue">OPEN THE ISSUE <span aria-hidden="true">&rarr;</span></a></div>
+    <div class="cover-lines"><h2>At your <em>service.</em></h2><p class="eyebrow">MEET YOUR PERSONAL STYLIST</p><p class="cover-deck">The art of getting dressed.<br>Nothing new to buy.</p><a class="cover-enter" href="#issue">OPEN THE ISSUE <span aria-hidden="true">&rarr;</span></a></div>
     </div>
   </section>
   <div class="issue-shell" id="issue" tabindex="-1" hidden>
