@@ -92,7 +92,11 @@ The first wider-container alignment failed the direct geometry check;
 max-content shrink-wrapping with the previous width ceiling corrects it.
 Build, fifteen units and twenty-seven local Edge cases pass. This does not
 change the inventory, portrait or mask. Exact public qualification remains
-pending; prior published composition evidence is recorded separately in S20.
+pending at the local cutoff; prior composition evidence is separate in S20.
+Subsequent source `962327ab51a8455aea01ed6602cc030b05876b33` passed
+hosted run `49893097118` and Pages, seven focused independent public cases
+and three exact runtime/depth comparisons. Public desktop/phone covers were
+actually inspected; this is not owner appearance acceptance.
 
 ## Glossary
 

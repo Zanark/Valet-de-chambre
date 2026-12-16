@@ -6,7 +6,7 @@
   "edition": "v8-layered-collection-working",
   "audience": "private-local",
   "displayOffset": "+05:30",
-  "cutoff": "2026-12-17T01:35:51+05:30",
+  "cutoff": "2026-12-17T01:41:28+05:30",
   "scopeNote": "This working eighth diary preserves prior launches and contemporaneous uncertainty, then adds the three textured tops, layered silhouette, actual generation/masking failures, future casting correction, exact-source public qualification and the later wide-desktop centering repair. The image-only README and readable guide stay current. The owner deferred further book/journal page validation: inspecting application/README pictures does not claim a newly reviewed PDF. Earlier reviewed editions remain intact. Private references, raw chats, personal photos, context and credentials are excluded. Photographic realism is not personal likeness, exact garment fidelity, fit prediction or owner acceptance.",
   "sources": [
     {"id": "delivery", "path": "docs/DELIVERY.md", "description": "Reviewed first-party V1 evidence, actual correction and remaining limitations."},
@@ -40,12 +40,13 @@
       "paragraphs": [
         "The next marked crop removed the small wardrobe heading and its piece count, pairing count and layered-edit line. The owner was editing the entrance, not changing what was owned: those counts still belong inside the wardrobe. A second annotation moved MEET YOUR PERSONAL STYLIST from above At your service to beneath service itself.",
         "Moving the label was simple; aligning it to the right thing was not automatic. Its first right-aligned position followed the old copy container, which extended beyond the words. The new geometry check caught the overshoot. Letting that container shrink to the headline, without increasing its old maximum width, placed the label underneath the intended word. The deck stayed below it and the entrance link kept its destination. Nothing about the standing person, foreground mask or title treatment needed another change.",
-        "The corrected edition passed the build, fifteen units and twenty-seven local Edge cases. At this cutoff its own public release remained pending. The preceding masthead receipt had independently completed its hosted run and retained all three public asset hashes; that earlier result is not substituted for qualification of the new copy. The owner's visual judgment and the deferred document-page review remain separate."
+        "The corrected edition passed the build, fifteen units and twenty-seven local Edge cases. At that local checkpoint its own public release remained pending. The preceding masthead receipt had independently completed its hosted run and retained all three public asset hashes; that earlier result is not substituted for qualification of the new copy.",
+        "Source 962327a then completed its own hosted run and Pages deployment. Seven focused cases passed against the public address; both runtime bundles and the foreground image matched the qualified bytes. Separate public desktop and phone captures showed the label below service and the quieter space beside the valet. The owner's visual judgment and the deferred document-page review remain separate."
       ],
       "evidence": [{"sourceId": "repair", "locator": "Quieter cover copy: explicit removals, label placement, failed wider-box candidate and bounded qualification"}],
       "capabilities": [
-        {"state": "verified", "text": "Side callout removed and stylist label below service; all required local gates pass with direct desktop/phone geometry checks."},
-        {"state": "planned", "text": "Exact public qualification and owner appearance acceptance remain separate; no new PDF review."}
+        {"state": "verified", "text": "Side callout removed and stylist label below service; complete local/hosted gates, seven public cases and three exact runtime/depth comparisons pass, with public desktop/phone covers inspected."},
+        {"state": "planned", "text": "Owner appearance acceptance and further documentation-page review remain separate."}
       ]
     },
     {

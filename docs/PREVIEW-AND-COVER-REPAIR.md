@@ -229,3 +229,11 @@ deck beneath the label at desktop and phone sizes. Exact-source deployment
 and independent public qualification remain pending for this follow-up.
 The preceding receipt-only d4dc7a9 separately passed run 49890717176;
 its three public runtime/depth assets remained unchanged before this edit.
+
+Source `962327ab51a8455aea01ed6602cc030b05876b33` subsequently passed
+[run 49893097118](https://github.com/Zanark/Valet-de-chambre/actions/runs/49893097118)
+and Pages. Seven focused independent public Edge cases pass. Both public
+runtime bundles and the foreground PNG exactly match the qualified build.
+Actual public desktop and phone cover captures were inspected: the side
+callout is absent, the label sits beneath service, and the deck/link remain.
+This closes the stated engineering scope without claiming owner visual approval.

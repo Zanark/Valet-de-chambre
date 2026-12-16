@@ -1,7 +1,7 @@
 # Repair the rejected previews and rebuild the wardrobe composition
 
-Status: IN_PROGRESS
-Milestone: Qualifying the quieter cover and relocated stylist label
+Status: DONE
+Milestone: Quieter cover and relocated stylist label publicly qualified
 Dependencies: Historical single-view release 07; existing six private tools.
 Purpose: Correct the owner's explicitly rejected colour boundaries and cramped
 layout without discarding photographic previews, restoring 3D or adding scrolling.
@@ -44,7 +44,15 @@ Masthead follow-up: source fb659d23880048a11c61cfc74c309eac4ea5ddef
 passed hosted run 49889680021 and Pages. Seven focused public Edge cases
 and exact JS/CSS/foreground comparisons pass. Public desktop/phone captures
 were inspected; actual T/E endpoints differ by under 0.008px/0.631px.
+Copy follow-up: source 962327ab51a8455aea01ed6602cc030b05876b33 passed
+hosted run 49893097118 and Pages. Seven focused public Edge cases and exact
+JS/CSS/foreground comparisons pass; public desktop/phone covers inspected.
 Completion log:
+- 2026-12-17, 01:41 IST - Published and independently qualified the
+  absent cover-side callout and stylist label beneath service. Counts inside
+  the wardrobe, the standing portrait and existing title/depth treatment stay.
+  Public geometry, screenshots and exact runtime bytes support this scope,
+  not owner appearance acceptance or a new document-page review.
 - 2026-12-17, 01:35 IST - Owner removed THE GOOD WARDROBE and its three
   inventory lines, then moved MEET YOUR PERSONAL STYLIST beneath service.
   Initial right alignment used the wider container and overshot the word;

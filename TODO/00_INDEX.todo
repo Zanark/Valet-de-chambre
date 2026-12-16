@@ -1,7 +1,7 @@
 # Valet de chambre workstreams
 
-Status: IN_PROGRESS
-Milestone: Qualifying the quieter cover and relocated stylist label
+Status: DONE
+Milestone: Quieter cover and relocated stylist label publicly qualified
 Dependencies: None
 Purpose: Keep delivery, evidence and unfinished work visible.
 Tasks:
@@ -19,6 +19,11 @@ Completion evidence: See individual workstreams; technical evidence is not human
 Completion log: 2026-12-15 - V1 implemented and publicly deployed; separate
 reviewed engineering book and launch journal produced. User aesthetic and
 physical-fit acceptance are not implied.
+- 2026-12-17, 01:41 IST - Source 962327a passed hosted run 49893097118
+  and Pages. Seven focused public Edge cases pass, including the absent side
+  callout and label beneath service. Both compiled bundles and foreground PNG
+  match qualified bytes; actual public desktop/phone covers were inspected.
+  Twenty-one-entry journal source current; document-page review stays deferred.
 - 2026-12-17, 01:35 IST - Removed the cover's wardrobe/count callout and moved
   MEET YOUR PERSONAL STYLIST below service. The copy now shrink-wraps its
   heading; desktop/phone regressions require the label beneath that word.
