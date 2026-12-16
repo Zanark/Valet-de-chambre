@@ -6,7 +6,7 @@
   "edition": "v10-visual-fashion-working",
   "audience": "private-local",
   "displayOffset": "+05:30",
-  "cutoff": "2026-12-17T03:25:24+05:30",
+  "cutoff": "2026-12-17T03:35:46+05:30",
   "scopeNote": "This working tenth diary preserves prior launches and contemporaneous uncertainty, then follows portrait showcases, researched visual fashion cards and the owner's correction that half-sleeve colours were never supplied. Earlier colour trials remain historical records, not current availability. The image-only README and readable guide stay current. Further book/journal page validation remains explicitly deferred; existing reviewed editions are preserved. Private references, raw chats, personal photos, context and credentials are excluded. Photographic realism is not personal likeness, exact garment fidelity, fit prediction or owner acceptance.",
   "sources": [
     {"id": "fashion", "path": "docs/STYLE-DIRECTIONS.md", "description": "Source-backed fashion directions, explicit no-assumed-half-sleeve-colours correction and distinctions between owned pairings and reference-only layers."},
@@ -23,7 +23,7 @@
     {"id": "layered", "path": "docs/LAYERED-COLLECTION.md", "description": "Three owned textured tops, layered styling, actual source/mask attempts, capacity fixes, future casting and bounded qualification."}
   ],
   "coverage": [
-    {"sourceId": "fashion", "locator": "Layered reference; strongest directions; half-sleeve correction; six-source register", "entryIds": ["vdc-fashion-not-a-form"], "note": "Include the visual-gallery request, unsupplied-colour correction, researched grunge/skate overlap, owned-piece directions and withheld wardrobe claims. Use the single-view and combination receipts for actual layout, private-state and local qualification details; publication remains pending at this entry's cutoff."},
+    {"sourceId": "fashion", "locator": "Layered reference; strongest directions; half-sleeve correction; six-source register", "entryIds": ["vdc-fashion-gallery-live", "vdc-fashion-not-a-form"], "note": "Include the visual-gallery request, unsupplied-colour correction, researched grunge/skate overlap, owned-piece directions and withheld wardrobe claims. Use the single-view and combination receipts for layout, private-state and actual qualification details. Preserve the local entry's publication uncertainty; the newer scene records the exact hosted/public release."},
     {"sourceId": "combinations", "locator": "The correction; state and recovery; images and actual production; qualification; public release", "entryIds": ["vdc-combinations-live", "vdc-one-top-means-one"], "note": "Include the over-broad layered interpretation, all three requested compositions, ownership boundary, four actual generation calls, variant keys/legacy saves, cloth masks and actual local test-integration failures. Preserve the earlier local checkpoint, then record the hosted save-wait correction, remote bulk-fetch failures and independently verified public release. Owner acceptance remains separate."},
     {"sourceId": "delivery", "locator": "Local implementation and Publication boundary", "entryIds": ["vdc-public-room", "vdc-first-working-room", "vdc-boundaries"], "note": "Include typecheck and runner failures, their corrections, actual local/public checks and the distinction between deployment and human acceptance. Later edits to the living receipt remain outside this frozen edition."},
     {"sourceId": "product", "locator": "Start with possession; product promise", "entryIds": ["vdc-brief"], "note": "Include the seven garment interpretation and deliberate exclusion of reference accessories. No private source images or raw messages."},
@@ -37,6 +37,25 @@
     {"sourceId": "layered", "locator": "What changed; images and actual attempts; state and capacity; qualification; publication", "entryIds": ["vdc-layered-live", "vdc-layered-collection"], "note": "Include unknown new sizes, inner/outer ownership distinction, four actual generation calls, lost brown sleeves, dark chroma holes, corrected fixtures, enlarged private capacities, new model preference, local qualification and later exact-source publication. Preserve the earlier entry's uncertainty and distinguish owner acceptance."}
   ],
   "entries": [
+    {
+      "id": "vdc-fashion-gallery-live",
+      "when": "2026-12-17T03:35:46+05:30",
+      "heading": "The choices become pictures",
+      "paragraphs": [
+        "The gallery reached the public wardrobe through its own hosted release. This time the full independent browser run completed without a failed attempt. Fetching all 160 current and historical studies took 42.8 seconds, inside the larger network allowance chosen from the preceding release's evidence. Keeping that boundary explicit avoided calling ordinary waiting a broken outfit, without pretending to know why a particular internet request took longer.",
+        "The public phone view now offers the same photographed style cards as desktop, with an always-visible route to the full look. Four actual public gallery views were inspected, from desktop to short landscape. The two runtime bundles, unchanged foreground and nine current card pictures matched their qualified bytes exactly. The complete public run also exercised saved reference layers, diary edits, calendar reloads, missing-image errors and the collection's portrait frames.",
+        "The outcome is a different kind of choice, not a larger invented wardrobe: six ways to arrange confirmed pieces, with the half-sleeve-dependent studies kept visibly separate. Research made the labels more useful, but it did not provide the owner's missing colours or make the generated people a personal try-on. The source book, twenty-five-entry notebook and image-only entrance now describe that distinction. Appearance acceptance and the paused document-page proofs remain with their original boundaries."
+      ],
+      "evidence": [
+        {"sourceId": "combinations", "locator": "Public visual-gallery receipt: source ed6fe77, run49915452249,31 independent public cases,12 exact resources and four inspected gallery views"},
+        {"sourceId": "single-view", "locator": "Portrait collection follow-up and public qualification"},
+        {"sourceId": "fashion", "locator": "Owned-piece directions and explicit half-sleeve correction"}
+      ],
+      "capabilities": [
+        {"state": "verified", "text": "Visual fashion gallery and readable 3:4 collection publicly deployed; complete hosted/public gates,12 exact resources and actual four-viewport gallery review."},
+        {"state": "planned", "text": "Actual half-sleeve details, owner appearance acceptance and further documentation-page review remain separate."}
+      ]
+    },
     {
       "id": "vdc-fashion-not-a-form",
       "when": "2026-12-17T03:25:24+05:30",

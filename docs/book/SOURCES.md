@@ -116,7 +116,7 @@ save-completion test correction and remote bulk-fetch failures rather than
 flattening them into one uninterrupted success. PDF review remains deferred.
 
 S23 - Portrait collection and visual fashion directions, 17 December 2026,
-local cutoff 03:25 IST: `src/fashion.ts`, `src/main.ts`, `src/wardrobe.ts`,
+Local cutoff 03:25 IST: `src/fashion.ts`, `src/main.ts`, `src/wardrobe.ts`,
 `src/tools.ts`, `src/viewport.css`, affected browser/domain tests,
 `docs/STYLE-DIRECTIONS.md`, `docs/SINGLE-VIEW-EDITION.md` and the current
 combination follow-up support visual style buttons, explicit unknown-colour
@@ -127,6 +127,13 @@ units and thirty-one disposable Edge cases pass. Actual local image contacts
 and the corrected README are reviewed separately; exact hosted/public
 qualification is not inferred from local results. No new image generation,
 human appearance acceptance or renewed PDF review is claimed.
+The later public receipt pins source ed6fe770afdcd2382df96ebf0cfff652db57fd7e
+and hosted run49915452249. All31 independent public Edge cases pass in one
+run;12 runtime/foreground/style-image hashes match, and four actual public
+gallery views were inspected. The 120-second per-case public network
+allowance was selected before execution; the bulk160-image case took42.8s
+without failing. Publication does not supply missing half-sleeve facts or
+owner appearance acceptance.
 
 ## Glossary
 

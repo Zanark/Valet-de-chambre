@@ -44,7 +44,23 @@ hidden lazy images indefinitely and was stopped; the bounded visible-image
 capture completed. The README's old speculative coloured looks were replaced
 with owned-piece directions and locally re-rendered.
 
-Exact-source hosted/public qualification is pending at this local checkpoint.
+### Public visual-gallery receipt
+
+Source **ed6fe770afdcd2382df96ebf0cfff652db57fd7e** passed hosted
+run **49915452249**: build, twenty units, thirty-one Chromium cases and Pages.
+All **31 independent public Edge cases** then passed in one run. The public
+suite used a preselected 120-second per-case network allowance; the 160-image
+decode case took 42.8 seconds and did not fail. This allowance addresses the
+previous release's observed bulk-fetch duration, not a weakened assertion or
+an inferred CDN diagnosis.
+
+Both deployed runtime bundles, the unchanged cover foreground and all nine
+current style-card pictures match their qualified hashes: **12 resources**.
+Actual public gallery captures at 1440x1100, 390x844, 320x568 and 844x390 were
+inspected, separately from the local Collection and corrected README review.
+The source-backed research report, technical book and twenty-five-entry story
+manuscript are current. Human appearance acceptance, actual half-sleeve
+details and explicitly deferred PDF review remain outside this receipt.
 
 ## Historical explicit-colour release
 

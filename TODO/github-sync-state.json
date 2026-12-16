@@ -40,8 +40,8 @@
       "issue": "https://github.com/Zanark/Valet-de-chambre/issues/6",
       "number": 6,
       "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhSFr0M",
-      "bodyHash": "9cd11e074a29cd8b96f5c7c5c03d151545d014ec4f36eef2b8b0e9cc403a3a11",
-      "status": "In Progress"
+      "bodyHash": "369e79b1051f6ed80ffd0d397da3c6777abb5912fc11bbab6d9092ea3c4e5819",
+      "status": "Done"
     },
     "08_PREVIEW_AND_COVER_REPAIR.todo": {
       "issue": "https://github.com/Zanark/Valet-de-chambre/issues/7",
@@ -61,8 +61,8 @@
       "issue": "https://github.com/Zanark/Valet-de-chambre/issues/9",
       "number": 9,
       "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhSMzrI",
-      "bodyHash": "a4faf55c9970c2ccd8c6156363de76efa428caf88b5a712995a836e8cf094ece",
-      "status": "In Progress"
+      "bodyHash": "43f24219109c0fa1021bf611a4cd4059a5d73a4a4a7f755cecf09822f0ca8802",
+      "status": "Done"
     }
   },
   "project": {

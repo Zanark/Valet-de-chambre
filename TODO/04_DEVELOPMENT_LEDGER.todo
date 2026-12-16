@@ -9,6 +9,13 @@ Tasks:
 Acceptance criteria: Evidence and human approval stay separate.
 Completion evidence: This ledger is perpetual, excluded from feature issue sync.
 Completion log:
+- 2026-12-17, 03:35 IST: Visual-fashion source ed6fe770afdcd2382df96ebf0cfff652db57fd7e
+  passed hosted run49915452249 and deployed. All31 independent public Edge
+  cases pass in one run, including160 image decodes in42.8seconds under
+  the preselected120second per-case network allowance. Twelve exact
+  runtime/foreground/card resources match; four public gallery views inspected.
+  Book and25-entry story source current; actual half-sleeve facts, owner
+  appearance acceptance and renewed PDF review remain outside this receipt.
 - 2026-12-17, 03:25 IST: Portrait 3:4 collection and larger type accompany a
   visual fashion gallery. Researched styles distinguish six owned-piece
   directions from unconfirmed short-sleeve references. Removed unsupplied

@@ -5,8 +5,11 @@ It preserves the actual brief, attempts, failures, decisions and limits as a
 readable project story for later video-script research.
 
 Canonical editable input: [manuscript.json](manuscript.json).
-The working manuscript now contains twenty-four entries, cutoff
-2026-12-17T03:25:24+05:30. The newest scene follows readable 3:4 collection
+The working manuscript now contains twenty-five entries, cutoff
+2026-12-17T03:35:46+05:30. The newest scene records exact-source publication
+of the visual gallery,31 independent public cases in one run,12 exact
+resources and four inspected public gallery views. It retains the explicit
+network allowance and still-unsupplied half-sleeve boundary. The preceding scene follows readable 3:4 collection
 frames, the move from dropdowns to researched visual style cards, and the
 owner's correction that half-sleeve colours were never supplied. It preserves
 old private studies without continuing their palette controls, records the

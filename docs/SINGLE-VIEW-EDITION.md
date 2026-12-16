@@ -94,3 +94,10 @@ test integration error. Actual desktop/phone/small/landscape captures were
 inspected. Build, twenty units and thirty-one Edge cases pass with the
 subsequent visual-style gallery. This is local evidence; its public receipt
 is recorded separately after publication.
+
+The follow-up source ed6fe770afdcd2382df96ebf0cfff652db57fd7e completed
+hosted run49915452249 and Pages. All31 independent public Edge cases pass,
+including the six-size collection regression and visual style cards. Twelve
+selected public resources match exactly; actual desktop, phone, small
+portrait and landscape gallery captures were inspected. Human appearance
+acceptance and document-page review remain separate.

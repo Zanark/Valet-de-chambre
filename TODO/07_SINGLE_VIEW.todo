@@ -1,6 +1,6 @@
 # One viewport, with the outfit in the center
 
-Status: IN_PROGRESS
+Status: DONE
 Milestone: Readable 3:4 collection follow-up
 Dependencies: Completed magazine entrance and six private tools.
 Purpose: Restore the centered outfit-preview wardrobe without page/panel
@@ -28,12 +28,19 @@ Acceptance criteria:
 - Vogue-inspired typography carries into the actual wardrobe; the selected
   outfit name is composed over its photographic palette-study preview.
 - Build, unit/browser gates and actual public qualification pass.
-Completion evidence: Local build, fourteen units and twenty-two Edge cases pass;
+Completion evidence: Current 3:4/larger-type source ed6fe770afdcd2382df96ebf0cfff652db57fd7e
+passed hosted run49915452249 and all31 independent public Edge cases.
+Twelve exact public resources match; four actual public gallery views inspected.
+Historical foundation: local build, fourteen units and twenty-two Edge cases pass;
 production UI/palette/icon sheet inspected. Source 5ff57ab deployed in successful
 Pages run 49826182334; all twenty-two independent public Edge cases pass.
 Thirty-two public resources match the exact qualified bytes.
 No owner acceptance or newly reviewed document edition is claimed.
 Completion log:
+- 2026-12-17, 03:35 IST - Portrait/type follow-up independently qualified
+  on actual Pages, including every collection page across six sizes. Exact
+  runtime bundles and current gallery resources matched. Human appearance
+  acceptance and explicitly deferred document-page review remain separate.
 - 2026-12-17, 03:24 IST - Reopened for the owner's portrait-frame and
   larger-type correction. Build, twenty units and thirty-one local Edge
   cases pass, including every collection page across six sizes. Actual
