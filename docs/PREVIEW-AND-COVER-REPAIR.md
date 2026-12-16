@@ -146,7 +146,7 @@ whole torso. Their final direction right-aligns both VALET and CHAMBRE so
 the head overlaps the A's right stroke. This supersedes an unshipped leftward
 spacing study, not the earlier full-viewport centering correction.
 
-Both words keep their equal type size. VALET tracking changes from .2em to
+The initial right-aligned edition kept equal type sizes. VALET tracking changed from .2em to
 .1em and loses the old indent; the title lines align right without translating,
 stretching or regenerating the person. The existing head mask is preserved.
 A separately traced source-coordinate bow-tie polygon adds the tie alone,
@@ -162,3 +162,34 @@ Actual desktop/phone cover captures were inspected separately. The portrait
 WebPs, full-body proportions, viewport centering, inventory and private tools
 are unchanged. No new generation, subscription or runtime service was used.
 Exact public qualification remains separate from these local observations.
+
+The owner then found the A still insufficiently visible and explicitly
+permitted VALET to be larger than CHAMBRE. That newer direction supersedes
+the earlier equal-size constraint. VALET now uses 24cqw against CHAMBRE's
+20cqw: 20% larger, with the same right alignment, .1em tracking and stationary
+head/bow-tie layer. Three larger candidates were compared; final desktop and
+phone captures were inspected. The A is more exposed to the left of the head
+while the L extends beyond its right edge. Build, fifteen units and all
+twenty-seven local cases pass again, including the updated size-ratio check.
+
+The initial right-alignment source `8fd6d990d9e53f913a3a772b97c7d415412f4102`
+passed hosted run `49885980247` and Pages. Its independent public check was
+stopped when the larger-word request arrived; it is not claimed as a completed
+public qualification. The new final source and public result are recorded below.
+
+The final local adjustment raises VALET alone by 4cqw while preserving its
+right alignment and CHAMBRE's position. This exposes the L's upper serif above
+the head without moving either photographic layer. The italic de increases
+from .12em to .18em, a 50% enlargement. Desktop/phone captures were inspected
+again and all required local gates pass, including raised-line and connector
+size checks. These are the latest directions, not a return to equal sizes.
+
+The owner's strict right-edge check exposed one remaining distinction:
+right-aligned text boxes still include the final character's tracking and
+bearing. At the measured desktop size the T's visible ink ended about 22.8px
+before the E's. A font-specific 3.225cqw horizontal compensation aligns those
+ink edges while preserving the upward adjustment. The regression measures
+each final glyph's actual bounding box after fonts load and requires their
+endpoints within 1.5px at desktop/phone sizes. All required local gates pass.
+This constant belongs to the current font, sizes and tracking; changing those
+requires remeasuring rather than assuming box alignment proves optical alignment.

@@ -112,7 +112,7 @@ test('magazine entrance opens a centered photographic outfit with matching title
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('VALET de CHAMBRE');
   await expect(page.locator('.cover-lines h2')).toHaveText('At your service.');
   const masthead = await page.locator('.masthead-word').evaluateAll(words => words.map(word => getComputedStyle(word).fontSize));
-  expect(masthead[0]).toBe(masthead[1]);
+  expect(Number.parseFloat(masthead[0]) / Number.parseFloat(masthead[1])).toBeCloseTo(1.2, 2);
   expect(await page.locator('.cover-foreground').evaluate(node => Number(getComputedStyle(node).zIndex))).toBeGreaterThan(
     await page.locator('#cover-title').evaluate(node => Number(getComputedStyle(node).zIndex)));
   await expect(page.locator('.cover-photo img')).toBeVisible();
@@ -200,14 +200,33 @@ test('cover foreground protects the head and bow tie while revealing the L besid
       range.setStart(node.firstChild!, 1); range.setEnd(node.firstChild!, 2);
       const a = range.getBoundingClientRect();
       range.setStart(node.firstChild!, 2); range.setEnd(node.firstChild!, 3);
-      return { letterLeft: (range.getBoundingClientRect().left - cover.left) / cover.width,
+      const title = node.closest('h1')!;
+      return { letterRight: (range.getBoundingClientRect().right - cover.left) / cover.width,
+        raised: node.getBoundingClientRect().top < title.getBoundingClientRect().top,
+        connectorRatio: Number.parseFloat(getComputedStyle(title.querySelector('small')!).fontSize)
+          / Number.parseFloat(getComputedStyle(title).fontSize),
         aLeft: (a.left - cover.left) / cover.width, aRight: (a.right - cover.left) / cover.width };
     });
-    expect(lettering.letterLeft).toBeGreaterThan(550 / 1024);
-    expect(lettering.aLeft).toBeLessThan(510 / 1024);
-    expect(lettering.aRight).toBeGreaterThan(510 / 1024);
+    expect(lettering.letterRight).toBeGreaterThan(601 / 1024);
+    expect(lettering.aLeft).toBeLessThan(350 / 1024);
+    expect(lettering.aRight).toBeGreaterThan(440 / 1024);
+    expect(lettering.aRight).toBeLessThan(520 / 1024);
+    expect(lettering.raised).toBe(true);
+    expect(lettering.connectorRatio).toBeGreaterThan(0.15);
     expect(await page.locator('.masthead-word').evaluateAll(words =>
       words.map(word => getComputedStyle(word).textAlign))).toEqual(['right', 'right']);
+    const inkEdges = await page.locator('.masthead-word').evaluateAll(words => words.map(word => {
+      const text = word.firstChild!;
+      const length = text.textContent!.length;
+      const range = document.createRange();
+      range.setStart(text, length - 1); range.setEnd(text, length);
+      const style = getComputedStyle(word);
+      const context = new OffscreenCanvas(1, 1).getContext('2d')!;
+      context.font = `${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
+      return range.getBoundingClientRect().left
+        + context.measureText(text.textContent!.at(-1)!).actualBoundingBoxRight;
+    }));
+    expect(Math.abs(inkEdges[0] - inkEdges[1])).toBeLessThan(1.5);
     await expect(page.locator('.cover-topline, .cover-bottom')).toHaveCount(0);
     await bounds(page);
   }

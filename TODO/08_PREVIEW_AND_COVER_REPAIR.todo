@@ -1,7 +1,7 @@
 # Repair the rejected previews and rebuild the wardrobe composition
 
 Status: IN_PROGRESS
-Milestone: Right-aligned cover title, head/bow-tie foreground and quieter cover
+Milestone: Larger right-aligned VALET, head/bow-tie foreground and quieter cover
 Dependencies: Historical single-view release 07; existing six private tools.
 Purpose: Correct the owner's explicitly rejected colour boundaries and cramped
 layout without discarding photographic previews, restoring 3D or adding scrolling.
@@ -39,6 +39,21 @@ run 49879742239 and Pages. Six focused independent public cases pass;
 both compiled runtime bundles match the qualified local bytes. A public
 2560x1350 capture was inspected with full-width backdrop and centered cover.
 Completion log:
+- 2026-12-17, 01:20 IST - Owner required the visible T to share the E's right
+  edge, not just right-aligned text boxes. Measured trailing tracking/glyph
+  bounds and added a cover-relative optical correction. A new ink-edge
+  assertion passes within 1.5px at desktop/phone; all required local gates pass.
+- 2026-12-17, 01:10 IST - Owner found the A insufficiently visible and
+  explicitly permitted VALET larger than CHAMBRE. VALET now uses 24cqw
+  against CHAMBRE's 20cqw; the earlier equal-size direction is superseded.
+  Head/tie mask, right alignment and removed strips remain. Desktop/phone
+  composition inspected; complete build, fifteen units and twenty-seven
+  Edge cases pass again. Prior right-alignment source 8fd6d99 passed its
+  hosted run 49885980247; its public check was stopped for this new refinement.
+- 2026-12-17, 01:15 IST - Raised only VALET by 4cqw to expose the L's top,
+  kept its right alignment, and enlarged italic de by 50% (.12em to .18em)
+  following the owner's next directions. Final desktop/phone composition
+  inspected; complete required local gates pass again.
 - 2026-12-17, 01:01 IST - Owner refined the masthead direction to right-aligned
   words, with the head over the A's right stroke and more of the L visible.
   Reduced VALET tracking, traced the bow tie into the same-coordinate depth

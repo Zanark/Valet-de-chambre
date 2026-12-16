@@ -9,6 +9,22 @@ Tasks:
 Acceptance criteria: Evidence and human approval stay separate.
 Completion evidence: This ledger is perpetual, excluded from feature issue sync.
 Completion log:
+- 2026-12-17, 01:20 IST: Right-aligned boxes still left a visible T/E gap
+  because the differently sized lines have different trailing tracking and
+  glyph bearings. Measured the ink endpoints; the 3.225cqw compensation keeps
+  their actual edges aligned within 1.5px at the two regression sizes.
+  Final complete build, fifteen units and twenty-seven local cases pass.
+- 2026-12-17, 01:15 IST: Raised VALET alone by 4cqw, leaving CHAMBRE and
+  the image stationary, and enlarged de by 50%. Both words remain right
+  aligned; L's upper serif now appears above the head. Final desktop/phone
+  composition inspected; build, fifteen units and twenty-seven Edge cases pass.
+- 2026-12-17, 01:10 IST: Owner's next refinement supersedes equal title
+  sizes: VALET is now 20% larger to reveal the A around the foreground head.
+  Compared three larger sizes; inspected final desktop/phone composition.
+  All required local gates pass again. Earlier 8fd6d99 passed hosted
+  run 49885980247, but its public check was stopped as superseded.
+  Corrected a local tracking status from spaced IN PROGRESS to the
+  existing IN_PROGRESS token; retry verified issue7 open / Project In Progress.
 - 2026-12-17, 01:01 IST: Right-aligned both masthead words and reduced VALET
   tracking after the owner's refinement superseded a left-shift draft.
   Added only the bow-tie silhouette to the existing head depth layer; shirt

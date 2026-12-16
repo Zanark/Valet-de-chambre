@@ -88,6 +88,16 @@ moving the figure. Adding the separately traced bow tie protects it where the
 second line crosses the shirt. Changed-condition retry: lifting the entire
 torso would protect the tie but hide CHAMBRE too. Preserve head opacity, add the
 tie silhouette, and require neighboring shirt pixels to remain transparent.
+The owner's next correction made VALET 20% larger than CHAMBRE to expose more
+of the A. The earlier equal-size request is historical, not an invariant to
+preserve against newer direction; the stationary head/tie mask still applies.
+Raising only VALET subsequently reveals its upper L serif without moving
+CHAMBRE; the enlarged italic de is a separate size change.
+Even right-aligned boxes can leave unequal visible edges: final-character
+tracking and glyph bearings are not ink. The final T/E check uses actual font
+metrics, and its optical compensation must be remeasured if font, size or
+tracking changes. Container centering, line alignment and glyph alignment are
+three different invariants.
 The owner's choice is specific to this composition, not a universal magazine
 rule. See S20.
 
