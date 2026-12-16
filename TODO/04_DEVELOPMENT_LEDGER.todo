@@ -9,6 +9,12 @@ Tasks:
 Acceptance criteria: Evidence and human approval stay separate.
 Completion evidence: This ledger is perpetual, excluded from feature issue sync.
 Completion log:
+- 2026-12-17, 00:37 IST: Wide-desktop fix 4f25a03 passed hosted
+  run 49879742239 and Pages. Six focused public Edge cases pass, including
+  both sides of the 1600px boundary and 2560px/3440px centering. Both public
+  compiled bundles match qualified local bytes. Visually inspected the
+  public 2560x1350 cover: backdrop fills the window, portrait is centered.
+  Book and eighteen-entry diary sources maintained; no new images or PDF review.
 - 2026-12-17, 00:31 IST: Owner's wide-desktop screenshot exposed the old
   min-width:1600px cover max-width:1560px leaking into the fixed viewport
   layer. New breakpoint test first failed with expected 1600 / actual 1560.

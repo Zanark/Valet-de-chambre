@@ -5,8 +5,10 @@ It preserves the actual brief, attempts, failures, decisions and limits as a
 readable project story for later video-script research.
 
 Canonical editable input: [manuscript.json](manuscript.json).
-The working manuscript now contains seventeen entries, cutoff
-2026-12-17T00:09:08+05:30. The newest scene records exact-source publication,
+The working manuscript now contains eighteen entries, cutoff
+2026-12-17T00:37:16+05:30. The newest scene follows the wide-desktop screenshot
+to an inherited container cap, the failing breakpoint test, the one-property
+correction and actual public qualification. The preceding scene records exact-source publication,
 twenty-six independent public browser cases and sixty-nine exact CI-artifact
 resource comparisons, including the initial Windows/CI byte-baseline mismatch.
 The preceding scene adds three textured inner tops,

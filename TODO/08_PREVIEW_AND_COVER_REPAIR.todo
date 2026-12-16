@@ -1,6 +1,6 @@
 # Repair the rejected previews and rebuild the wardrobe composition
 
-Status: IN_PROGRESS
+Status: DONE
 Milestone: Source-aligned garment masks and portrait butler-cover edition
 Dependencies: Historical single-view release 07; existing six private tools.
 Purpose: Correct the owner's explicitly rejected colour boundaries and cramped
@@ -32,8 +32,14 @@ resource comparisons pass. Human acceptance is not claimed;
 release 07 was explicitly rejected. See docs/PREVIEW-AND-COVER-REPAIR.md.
 Wide-desktop follow-up: reproduced a 1560px container at a 1600px viewport.
 Explicit max-width reset passes build, fifteen units and twenty-seven local
-Edge cases. Exact-source deployment and independent public follow-up pending.
+Edge cases. Source 4f25a039afde173f83ee0d6de484b5456c0652a0 passed hosted
+run 49879742239 and Pages. Six focused independent public cases pass;
+both compiled runtime bundles match the qualified local bytes. A public
+2560x1350 capture was inspected with full-width backdrop and centered cover.
 Completion log:
+- 2026-12-17, 00:37 IST - Published and independently qualified the
+  wide-desktop correction. Reclosed the repair workstream without claiming
+  owner aesthetic acceptance or resuming deferred document-page review.
 - 2026-12-17, 00:31 IST - Reopened for the owner's wide-desktop screenshot.
   The old min-width:1600px rule still capped the fixed cover at 1560px;
   centering within that box was not viewport centering. The new regression

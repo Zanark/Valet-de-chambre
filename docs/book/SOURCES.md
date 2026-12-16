@@ -57,8 +57,11 @@ maximum-width reset, the new desktop geometry case in
 `tests/browser/studio.spec.ts` and the repair receipt explain why grid centering
 inside a 1560px container was not viewport centering. The regression fails
 before the fix and passes across the named breakpoint/wide-screen cases.
-Local build, fifteen units and twenty-seven browser cases pass; public
-qualification is separate. This does not claim aesthetic acceptance.
+Local build, fifteen units and twenty-seven browser cases pass. Source
+`4f25a039afde173f83ee0d6de484b5456c0652a0` later passed hosted
+run `49879742239`; six focused public cases, both exact compiled bundles
+and one inspected public 2560x1350 capture qualify the named correction.
+This does not claim universal browser support or aesthetic acceptance.
 
 ## Glossary
 

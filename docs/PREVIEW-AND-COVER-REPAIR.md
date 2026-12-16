@@ -125,4 +125,15 @@ The new geometry regression first failed at 1600px: the cover was only 1560px
 wide. After the fix it passes at 1599x900, 1600x900, 2560x1350 and 3440x1440,
 checking viewport coverage, both center coordinates, aspect ratio and no
 scrolling. Build, fifteen units and all twenty-seven local Edge cases pass.
-Exact-source public qualification is pending at this local cutoff.
+
+Source `4f25a039afde173f83ee0d6de484b5456c0652a0` passed its own hosted
+[run 49879742239](https://github.com/Zanark/Valet-de-chambre/actions/runs/49879742239)
+and Pages deployment. Six focused independent public Edge cases pass: the
+entrance/save flow, the four-width cover regression and the four existing
+desktop/phone/landscape no-scroll cases. Both compiled public JS/CSS bundles
+exactly match the qualified local bytes.
+
+A separate public 2560x1350 capture was visually inspected. The cover layer
+measures x=0/y=0 and 2560x1350; the 2:3 portrait is centered over the full-window
+blurred/grain backdrop. This qualifies the reported alignment correction,
+not universal browser support or owner aesthetic acceptance.
