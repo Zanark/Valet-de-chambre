@@ -181,7 +181,7 @@ export class WardrobeTools {
       if (!top) continue;
       const look = formId === 'diary-form' ? this.state.diary.find(e => e.id === this.editId) ?? this.current() : this.current();
       const details = document.createElement('span');
-      details.innerHTML = `<input type="hidden" name="shortSleeveColor" value="${look.shortSleeveColor ?? ''}"><input type="hidden" name="layered" value="${look.layered ? 'true' : ''}">${outfitMode(look) !== 'long' ? `<span class="small-muted">${escape(outfitLabel(look))}. Half-sleeve details remain unconfirmed; change composition in Combine.</span>` : ''}`;
+      details.innerHTML = `<input type="hidden" name="shortSleeveColor" value="${look.shortSleeveColor ?? ''}"><input type="hidden" name="layered" value="${look.layered === undefined ? '' : String(look.layered)}">${outfitMode(look) !== 'long' ? `<span class="small-muted">${escape(outfitLabel(look))}. Half-sleeve details remain unconfirmed; change composition in Combine.</span>` : ''}`;
       top.closest('label')!.append(details);
     }
     for (const entry of this.state.diary) {
@@ -353,8 +353,10 @@ export class WardrobeTools {
     const selected = (): Outfit => {
       const color = field(data, 'shortSleeveColor'), matched = shortSleeveColors.find(c => c.id === color);
       if (color && !matched) throw new Error('Choose a supported short-sleeve colour.');
+      const layering = field(data, 'layered');
+      if (layering && layering !== 'true' && layering !== 'false') throw new Error('Unsupported outfit composition.');
       return { topId: field(data, 'topId'), bottomId: field(data, 'bottomId'),
-        ...(field(data, 'layered') === 'true' ? { layered: true as const } : {}),
+        ...(layering ? { layered: layering === 'true' } : {}),
         ...(matched ? { shortSleeveColor: matched.id } : {}) };
     };
     if (name === 'board-form') {

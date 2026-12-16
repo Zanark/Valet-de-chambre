@@ -47,7 +47,7 @@ export const shortSleeveColors = [
   { id: 'grey', name: 'Silver grey', color: '#c9cbcd' },
 ] as const;
 export type ShortSleeveColor = typeof shortSleeveColors[number]['id'];
-export type Outfit = { topId: string; bottomId: string; layered?: true; shortSleeveColor?: ShortSleeveColor };
+export type Outfit = { topId: string; bottomId: string; layered?: boolean; shortSleeveColor?: ShortSleeveColor };
 export type OutfitMode = 'long' | 'short' | 'layered';
 export type Recommendation = Outfit & { title: string; mood: string; reason: string; score: number };
 export type Mood = 'all' | 'everyday' | 'minimal' | 'statement';
@@ -98,7 +98,8 @@ export function validOutfit(value: unknown): value is Outfit {
   const outfit = value as Record<string, unknown>;
   return (outfit.topId === shortSleeveReference.id || wardrobe.some((g) => g.id === outfit.topId && g.category === 'top'))
     && wardrobe.some((g) => g.id === outfit.bottomId && g.category === 'bottom')
-    && (outfit.layered === undefined || (outfit.layered === true && outfit.topId !== shortSleeveReference.id))
+    && (outfit.layered === undefined || outfit.layered === false || (outfit.layered === true && outfit.topId !== shortSleeveReference.id))
+    && (outfit.layered !== false || outfit.topId === shortSleeveReference.id || outfit.shortSleeveColor === undefined)
     && (outfit.shortSleeveColor === undefined || shortSleeveColors.some(color => color.id === outfit.shortSleeveColor));
 }
 
@@ -108,7 +109,7 @@ export function outfitMode(outfit: Outfit): OutfitMode {
 
 export function outfitKey(outfit: Outfit): string {
   const base = `${outfit.topId}--${outfit.bottomId}`;
-  return outfitMode(outfit) === 'long' ? base : `${base}--${outfit.shortSleeveColor ?? (outfit.layered ? 'reference' : 'charcoal')}`;
+  return outfitMode(outfit) === 'long' ? base : `${base}--${outfit.shortSleeveColor ?? (outfit.layered !== undefined ? 'reference' : 'charcoal')}`;
 }
 
 export function outfitLabel(outfit: Outfit): string {
@@ -133,6 +134,7 @@ export function outfitCombinations(): Outfit[] {
       ...shortSleeveColors.map(color => ({ topId: top.id, bottomId: bottom.id, shortSleeveColor: color.id })),
     ]),
     ...shortSleeveColors.map(color => ({ topId: shortSleeveReference.id, bottomId: bottom.id, shortSleeveColor: color.id })),
+    { topId: shortSleeveReference.id, bottomId: bottom.id, layered: false },
   ]);
 }
 

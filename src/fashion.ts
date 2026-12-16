@@ -20,5 +20,5 @@ export const fashionDirections: FashionDirection[] = [
   { id: 'skater', name: 'Skater-inspired layers', note: 'Two tops. Relaxed denim.',
     outfit: { topId: 'charcoal-tee', bottomId: 'blue-jeans', layered: true } },
   { id: 'single-tee', name: 'Single short sleeve', note: 'One-top silhouette study only.',
-    outfit: { topId: shortSleeveReference.id, bottomId: 'black-cargos' } },
+    outfit: { topId: shortSleeveReference.id, bottomId: 'black-cargos', layered: false } },
 ];

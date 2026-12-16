@@ -56,13 +56,27 @@ describe('owned inventory and pairings', () => {
     const state = { ...initialPreferences(), outfit: reference, saved: [reference, legacy].map(look => ({ ...look, id: outfitKey(look) })) };
     expect(loadPreferences({ getItem: () => JSON.stringify(state) })).toEqual(state);
   });
+  it('keeps new colour-unknown short-only saves distinct from both historical charcoal forms', () => {
+    const single = { topId: shortSleeveReference.id, bottomId: 'black-cargos', layered: false };
+    const oldImplicit = { topId: single.topId, bottomId: single.bottomId };
+    const oldColoured = { ...oldImplicit, shortSleeveColor: 'charcoal' as const };
+    expect(validOutfit(single)).toBe(true);
+    expect(outfitMode(single)).toBe('short');
+    expect(outfitKey(single)).not.toBe(outfitKey(oldImplicit));
+    expect(outfitKey(single)).not.toBe(outfitKey(oldColoured));
+    expect(outfitImage(single)).toBe(outfitImage(oldColoured));
+    const state = { ...initialPreferences(), outfit: single,
+      saved: [single, oldColoured].map(look => ({ ...look, id: outfitKey(look) })) };
+    expect(loadPreferences({ getItem: () => JSON.stringify(state) })).toEqual(state);
+    expect(validOutfit({ topId: 'grey-ribbed', bottomId: single.bottomId, layered: false, shortSleeveColor: 'white' })).toBe(false);
+  });
   it('ships exact manifest bytes for current references and historical colour studies', () => {
     const directory = new URL('../public/editorial/combinations/', import.meta.url);
     const manifest = JSON.parse(readFileSync(new URL('manifest.json', directory), 'utf8')) as {
       outputs: { path: string; sha256: string }[];
     };
     const combinations = outfitCombinations();
-    expect(new Set(combinations.map(outfitKey)).size).toBe(176);
+    expect(new Set(combinations.map(outfitKey)).size).toBe(178);
     expect(manifest.outputs.map(o => o.path).sort()).toEqual([...new Set(combinations.map(o => `${outfitImage(o).replace('combinations/', '')}.webp`))].sort());
     for (const output of manifest.outputs) {
       expect(createHash('sha256').update(readFileSync(new URL(output.path, directory))).digest('hex')).toBe(output.sha256);

@@ -24,6 +24,14 @@ owned charcoal shirt. Choosing another owned top retains this explicitly
 selected reference layer; selecting a single-top style removes it. No new
 generation calls or runtime services were added.
 
+The short-only reference also needs its own identity: its new selection records
+`layered: false`, with no colour, and receives `--reference`. Leaving the flag
+unspecified retains the historical implicit-charcoal key; supplying an old
+colour retains that exact study. This explicit one-top state prevents a new
+unknown-colour save from colliding with an earlier charcoal save, without
+rewriting either historical form. Forms preserve both boolean values.
+The compatible manifest now enumerates 178 identities over the same160 images.
+
 Diary/calendar forms no longer expose the unconfirmed palette either.
 Hidden fields preserve the composition of the current/edited record, inside
 an existing atomic label so they do not create empty pagination screens.
@@ -31,7 +39,7 @@ Earlier colour records retain their original values and are described as
 historical unconfirmed studies. Owned recommendations and packing remain
 limited to the sixteen actual long-sleeve/bottom pairs.
 
-Local build, twenty units and thirty-one disposable Edge cases pass.
+Local build, twenty-one units and thirty-one disposable Edge cases pass.
 The new gallery regression keyboard-selects every card at desktop, phone,
 small portrait and landscape sizes, checks 3:4 pictures and ownership labels,
 then verifies a saved layer and subsequent garment change. The private-tools
@@ -45,6 +53,10 @@ capture completed. The README's old speculative coloured looks were replaced
 with owned-piece directions and locally re-rendered.
 
 ### Public visual-gallery receipt
+
+The short-only identity follow-up above passes all required local gates;
+its exact-source public qualification is pending. The receipt below describes
+the preceding independently qualified gallery release.
 
 Source **ed6fe770afdcd2382df96ebf0cfff652db57fd7e** passed hosted
 run **49915452249**: build, twenty units, thirty-one Chromium cases and Pages.

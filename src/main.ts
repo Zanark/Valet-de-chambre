@@ -190,7 +190,7 @@ function renderCombinations(): void {
 
 function wear(outfit: Outfit): void {
   preferences.outfit = { topId: outfit.topId, bottomId: outfit.bottomId,
-    ...(outfit.layered ? { layered: true } : {}),
+    ...(outfit.layered !== undefined ? { layered: outfit.layered } : {}),
     ...(outfit.shortSleeveColor ? { shortSleeveColor: outfit.shortSleeveColor } : {}) };
   if (outfit.topId === shortSleeveReference.id) {
     locked = undefined; document.querySelector<HTMLInputElement>('#lock-piece')!.checked = false;

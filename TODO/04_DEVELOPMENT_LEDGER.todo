@@ -9,6 +9,12 @@ Tasks:
 Acceptance criteria: Evidence and human approval stay separate.
 Completion evidence: This ledger is perpetual, excluded from feature issue sync.
 Completion log:
+- 2026-12-17, 03:49 IST: Closeout found the unknown short-only reference
+  still used the historical implicit-charcoal key. Explicit layered:false
+  now distinguishes the new save without rewriting old records. Selection
+  and hidden form fields retain false. Build,21 units and31 local Edge
+  cases pass; this follow-up's hosted/public qualification is pending.
+  Book and26-entry journal sources capture the correction; no new art.
 - 2026-12-17, 03:35 IST: Visual-fashion source ed6fe770afdcd2382df96ebf0cfff652db57fd7e
   passed hosted run49915452249 and deployed. All31 independent public Edge
   cases pass in one run, including160 image decodes in42.8seconds under

@@ -199,9 +199,17 @@ pagination pages.
 Retain its original key and colour field, label it historical/unconfirmed,
 and do not add red short sleeves to inventory or strip the user's record.
 The same UI can preserve old data without continuing to offer the withdrawn
-palette. `outfitCombinations` now covers 176 compatible identities backed by
+palette. `outfitCombinations` now covers 178 compatible identities backed by
 160 distinct existing pictures; the extra reference identities deliberately
 reuse images rather than manufacturing new ownership.
+
+Retry with the short-only reference instead. Its explicit `layered: false`
+means one top with unsupplied colour and gives it a `--reference` key. Keeping
+the flag absent on a historical short-only record preserves its earlier
+implicit-charcoal key. Without that distinction a new unknown save could
+collide with the old charcoal study, despite the visible disclosure being
+correct. The form must retain `false`, not test only truthiness and discard it.
+Both historical key forms still load; no stored record needs rewriting.
 
 **Predict before changing the code:** should a new colour-unknown layer share
 its saved key with the old charcoal-colour experiment? No. The illustration

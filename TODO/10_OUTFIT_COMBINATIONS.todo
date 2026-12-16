@@ -1,6 +1,6 @@
 # Explicit outfit combinations
 
-Status: DONE
+Status: IN_PROGRESS
 Milestone: Visual fashion directions without assumed half-sleeve colours
 Dependencies: 02_DOCUMENTATION.todo, 03_DEPLOYMENT.todo, 09_LAYERED_COLLECTION.todo
 Purpose: Correct the earlier over-broad layered interpretation: one selected
@@ -38,6 +38,11 @@ across the suite and focused bulk-image check; 164 exact public resources
 matched. Actual desktop/phone composition contact inspected. Owner appearance
 acceptance and explicitly deferred PDF review remain separate.
 Completion log:
+- 2026-12-17, 03:49 IST - Reopened for a closeout identity collision:
+  the new unknown-colour short-only reference shared the historical
+  implicit-charcoal key. Explicit layered:false now gives it --reference,
+  preserves old records and survives selection/forms. Build,21 units and31
+  local Edge cases pass; this follow-up's public qualification is pending.
 - 2026-12-17, 03:35 IST - Published and independently qualified the
   visual style correction and unknown-colour layer identity. Full public
   suite passed in one run with an explicit bounded network allowance.

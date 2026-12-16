@@ -126,6 +126,7 @@ test('Combine uses visual style cards, never invents half-sleeve colours and pre
       const art = await card.locator('.style-art').boundingBox();
       expect(art!.width / art!.height).toBeCloseTo(.75, 2);
       await expect(page.locator('.outfit-desk')).toHaveAttribute('data-mode', style === 'single-tee' ? 'short' : reference ? 'layered' : 'long');
+      if (style === 'single-tee') expect(await page.evaluate(() => JSON.parse(localStorage.getItem('valet-wardrobe-v1')!).outfit.layered)).toBe(false);
       await bounds(page);
     }
     await click(page, page.locator('#combination-preview'));

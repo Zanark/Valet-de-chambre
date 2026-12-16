@@ -6,7 +6,7 @@
   "edition": "v10-visual-fashion-working",
   "audience": "private-local",
   "displayOffset": "+05:30",
-  "cutoff": "2026-12-17T03:35:46+05:30",
+  "cutoff": "2026-12-17T03:49:18+05:30",
   "scopeNote": "This working tenth diary preserves prior launches and contemporaneous uncertainty, then follows portrait showcases, researched visual fashion cards and the owner's correction that half-sleeve colours were never supplied. Earlier colour trials remain historical records, not current availability. The image-only README and readable guide stay current. Further book/journal page validation remains explicitly deferred; existing reviewed editions are preserved. Private references, raw chats, personal photos, context and credentials are excluded. Photographic realism is not personal likeness, exact garment fidelity, fit prediction or owner acceptance.",
   "sources": [
     {"id": "fashion", "path": "docs/STYLE-DIRECTIONS.md", "description": "Source-backed fashion directions, explicit no-assumed-half-sleeve-colours correction and distinctions between owned pairings and reference-only layers."},
@@ -23,7 +23,7 @@
     {"id": "layered", "path": "docs/LAYERED-COLLECTION.md", "description": "Three owned textured tops, layered styling, actual source/mask attempts, capacity fixes, future casting and bounded qualification."}
   ],
   "coverage": [
-    {"sourceId": "fashion", "locator": "Layered reference; strongest directions; half-sleeve correction; six-source register", "entryIds": ["vdc-fashion-gallery-live", "vdc-fashion-not-a-form"], "note": "Include the visual-gallery request, unsupplied-colour correction, researched grunge/skate overlap, owned-piece directions and withheld wardrobe claims. Use the single-view and combination receipts for layout, private-state and actual qualification details. Preserve the local entry's publication uncertainty; the newer scene records the exact hosted/public release."},
+    {"sourceId": "fashion", "locator": "Layered reference; strongest directions; half-sleeve correction; six-source register", "entryIds": ["vdc-short-reference-identity", "vdc-fashion-gallery-live", "vdc-fashion-not-a-form"], "note": "Include the visual-gallery request, unsupplied-colour correction, researched grunge/skate overlap, owned-piece directions and withheld wardrobe claims. Use the single-view and combination receipts for layout, private-state and actual qualification details. Preserve each local checkpoint's uncertainty; the newer identity scene records the collision and its independently bounded follow-up."},
     {"sourceId": "combinations", "locator": "The correction; state and recovery; images and actual production; qualification; public release", "entryIds": ["vdc-combinations-live", "vdc-one-top-means-one"], "note": "Include the over-broad layered interpretation, all three requested compositions, ownership boundary, four actual generation calls, variant keys/legacy saves, cloth masks and actual local test-integration failures. Preserve the earlier local checkpoint, then record the hosted save-wait correction, remote bulk-fetch failures and independently verified public release. Owner acceptance remains separate."},
     {"sourceId": "delivery", "locator": "Local implementation and Publication boundary", "entryIds": ["vdc-public-room", "vdc-first-working-room", "vdc-boundaries"], "note": "Include typecheck and runner failures, their corrections, actual local/public checks and the distinction between deployment and human acceptance. Later edits to the living receipt remain outside this frozen edition."},
     {"sourceId": "product", "locator": "Start with possession; product promise", "entryIds": ["vdc-brief"], "note": "Include the seven garment interpretation and deliberate exclusion of reference accessories. No private source images or raw messages."},
@@ -37,6 +37,20 @@
     {"sourceId": "layered", "locator": "What changed; images and actual attempts; state and capacity; qualification; publication", "entryIds": ["vdc-layered-live", "vdc-layered-collection"], "note": "Include unknown new sizes, inner/outer ownership distinction, four actual generation calls, lost brown sleeves, dark chroma holes, corrected fixtures, enlarged private capacities, new model preference, local qualification and later exact-source publication. Preserve the earlier entry's uncertainty and distinguish owner acceptance."}
   ],
   "entries": [
+    {
+      "id": "vdc-short-reference-identity",
+      "when": "2026-12-17T03:49:18+05:30",
+      "heading": "An unknown shirt needs its own name",
+      "paragraphs": [
+        "The first gallery release had separated the unknown outer layer from the old colour studies, but closeout exposed the same ambiguity in the one-short-sleeve reference. With no colour and no explicit composition flag, its key still defaulted to the historical charcoal key. The label could honestly say unknown while a save treated it as a different, earlier study.",
+        "The correction records an explicit one-top choice as false, keeping the colour absent. That gives the new short-only reference its own identity while leaving both historical charcoal forms readable without rewriting them. Selection and private forms must preserve false rather than discard it as an empty value. A focused domain case checks the two distinct saves, and the gallery regression checks the actual browser's retained composition. Build, twenty-one units and all thirty-one local browser cases pass. At this checkpoint the small follow-up still needs its own hosted and public qualification; no new picture or style direction was required."
+      ],
+      "evidence": [{"sourceId": "combinations", "locator": "Explicit short-only unknown identity follow-up"}],
+      "capabilities": [
+        {"state": "verified", "text": "Distinct short-only unknown reference identity, compatible historical keys, false-preserving selection/forms and all local gates."},
+        {"state": "planned", "text": "Exact-source hosted/public qualification; owner appearance acceptance and document-page review remain separate."}
+      ]
+    },
     {
       "id": "vdc-fashion-gallery-live",
       "when": "2026-12-17T03:35:46+05:30",
