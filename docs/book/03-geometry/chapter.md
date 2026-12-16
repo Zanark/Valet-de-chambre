@@ -1,6 +1,13 @@
 <a id="ch03"></a>
 # 3. Clothes that occupy space
 
+**Historical implementation, parked 16 December 2026.** This chapter preserves
+the original V1 geometry lesson. Issue 02 does not import `studio.ts`, start
+WebGL, render these meshes or present the result as its current interface.
+The owner rejected the fabric appearance; working geometry was not aesthetic
+acceptance. Read this chapter for the archived coordinate-frame design, not
+instructions for the current photographic magazine.
+
 **Question:** What turns a garment card into clothing the mannequin can wear?
 
 This chapter introduces meshes, materials and coordinate frames, then follows

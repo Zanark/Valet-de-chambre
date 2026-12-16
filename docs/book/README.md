@@ -1,12 +1,13 @@
 # Building a Wardrobe with Perspective
 
-**A small engineering book about a genuinely three-dimensional static website.**
+**A small engineering book about a photographic wardrobe on a static foundation.**
 
-Read [the offline HTML edition](editions/v1-reviewed/index.html) or the
-[printable PDF](editions/v1-reviewed/wardrobe-engineering.pdf). Editable chapters are below.
+Read [the current offline HTML edition](editions/v2-magazine/index.html) or the
+[printable PDF](editions/v2-magazine/wardrobe-engineering.pdf). The
+[original V1 edition](editions/v1-reviewed/index.html) remains unchanged.
 
 For a first reading, follow chapters 1 through 5. For maintenance, start with the
-chapter matching the change: inventory and algorithms in 2, geometry in 3,
+chapter matching the change: inventory and algorithms in 2, historical geometry in 3,
 state/failures in 4, or release operation in 5. Explained answers live after an
 attempt boundary inside each chapter, with links back to their questions.
 
@@ -18,6 +19,6 @@ attempt boundary inside each chapter, with links back to their questions.
 
 [Source and claim register](SOURCES.md) · [Production instructions](PRODUCTION.md)
 
-This book teaches the actual V1 implementation, not a future photorealistic
-try-on system. The edition manifest pins source bytes and tools. Tests establish
+This book teaches the current magazine and explicitly archived V1 geometry,
+not a future personal try-on system. The manifest pins source bytes and tools. Tests establish
 defined behavior, not a recommendation's aesthetic correctness or human acceptance.

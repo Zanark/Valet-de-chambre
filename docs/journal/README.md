@@ -6,9 +6,13 @@ readable project story for later video-script research.
 
 Canonical editable input: [manuscript.json](manuscript.json).
 Latest reviewed edition:
-[V2 delivery diary](editions/v2-launch/journal.pdf), cutoff
-2026-12-15T23:30:41+05:30. It includes the failed runner attempt, correction and
-verified public launch. [V1](editions/v1/journal.pdf) preserves the earlier
+[V3 magazine diary](editions/v3-magazine-reviewed/journal.pdf), cutoff
+2026-12-16T18:34:34+05:30. Seven entries across fourteen pages preserve the
+original launch, visual rejection, research, photographic pivot, Vogue reference,
+one-batch artistic poses, font choice and actual responsive correction.
+The magazine's live publication is after this diary's local-qualification cutoff.
+[V2](editions/v2-launch/journal.pdf) preserves the first public launch;
+[V1](editions/v1/journal.pdf) preserves the earlier
 local-only milestone and its contemporaneous uncertainty.
 The generated manifest freezes its explicit allowlist; raw chats, marketplace
 photos, context stores and credentials are excluded.

@@ -23,11 +23,38 @@ deployment paths, so the browser suite uses the real prefix even locally.
 
 ### Worked example CH05-W01: change a garment safely
 
-Add a confirmed garment and its rules, update geometry if its silhouette is
-new, and revise the counts in the interface and relevant tests. Run
+Add a confirmed garment and its rules, review its raster study, and revise the
+counts in the interface and relevant tests. Run
 `npm run build`, `npm test` and `npm run test:e2e`. The build includes strict
 typechecking. Unit cases examine inventory, pairing invariants and stored data;
-browser cases exercise a real WebGL canvas and actual user actions.
+browser cases exercise decoded photographs, actual outfit changes and failures.
+
+Image generation is an authoring step, not a runtime dependency. Approved
+originals become optimized same-origin WebP assets before the build. The cover
+loads eagerly with a responsive source set; later editorials load lazily.
+Descriptors must report actual pixel widths. More importantly, resolution
+selection is not composition selection: `srcset` offers sharper versions of
+one picture, whereas `picture` selects the separately generated portrait cover
+below 700 pixels. That preserves the intended pose and negative space rather
+than trusting a desktop crop to work on a phone.
+
+Fonts are production assets too. Bodoni Moda's upright and italic WOFF2 files
+are served locally under their accompanying SIL Open Font License. A preload
+prioritizes the upright face, while `font-display: swap` preserves readable
+fallback text during failure or delay. The browser cases check real loaded
+faces and also block them deliberately. A CSS family declaration alone would
+not prove that visitors received the intended typography.
+
+Responsive images also need responsive composition. The expression spread's
+first mobile version combined an aspect ratio with a minimum height, producing
+a transferred minimum width of 465 pixels. Hiding horizontal overflow would
+have concealed the contract error. Removing that ratio on phones and specifying
+the intended mobile height let the spread fit 320-pixel layouts naturally.
+
+Keep the image provenance manifest separate from ownership data. A fictional
+model's shoes belong to a composed editorial, not the wardrobe. Likewise,
+generation authorization is not proof of exact fabric fidelity, personal
+likeness, user acceptance or publication success.
 
 Review the changed source, stage only intended files, and commit using the
 verified owner identity. The Pages workflow builds on main, runs the checks,
@@ -52,7 +79,7 @@ the wardrobe is online? [Attempt first.](#ch05-a01)
 
 The exact run must finish successfully for the intended source commit.
 Then open the public URL and repeat meaningful browser behavior: inventory
-count, canvas startup, outfit change, saved state and mobile layout. Fetch
+count, decoded photographs, outfit change, saved state and mobile layout. Fetch
 the live HTML and referenced assets, comparing them with the committed build
 when making an exact-byte claim. A status code alone can belong to a cached,
 old or error-shaped page.
@@ -66,15 +93,16 @@ after review, never through an entire-workspace copy.
 
 ## Keep completion multidimensional
 
-Three finite workstreams track application behavior, documentation and
-deployment. Each has a repository issue and one Project item. Descriptions,
+Three original finite workstreams tracked V1; the magazine is a separate finite
+workstream. Each has a repository issue and one Project item. Descriptions,
 backlinks and states must agree after a meaningful update. The index and
 perpetual development ledger are excluded from feature issues because their
 purpose is navigation and history, not a finite outcome.
 
 Even when those workstreams are complete, human acceptance is still separate.
-This first version has no owner review yet. It does not guarantee fit,
-photorealistic material, exact garment backs or preference agreement.
+The owner rejected V1's visual approach and requested the magazine direction.
+That is not acceptance of the resulting edition. Neither version guarantees fit,
+exact material, garment backs or preference agreement.
 Technical evidence supports a narrower and useful claim: the named version
 can be loaded and used at its public address with the tested behavior.
 
@@ -90,5 +118,6 @@ observations establish delivery. [Return to CH05-Q01.](#ch05-q01)
 through live HTML/assets, deployment commit, build output and inventory source.
 Do not start by clearing someone else's browser data. The first differing
 boundary identifies whether the issue is publication, build or source.
-Evidence: S07 and S08. Current release facts live in `docs/DELIVERY.md`, not in
+Evidence: S07-S09. V1 facts live in `docs/DELIVERY.md`; magazine facts live in
+`docs/MAGAZINE-EDITION.md`, not in
 an undated claim inside this chapter.

@@ -1,0 +1,41 @@
+{
+  "edition": "issue-02",
+  "created": "2026-12-16",
+  "method": "Original AI image generation explicitly requested by the project owner; locally cropped and encoded as WebP. After the owner specified Vogue-inspired typography and artistic posing, all four replacement human editorials were generated together in one parallel batch before integration.",
+  "disclosure": "Fictional adult models and approximate garment illustrations. Not photographs of the owner or actual owned garments, a personal try-on, a likeness, or evidence of fit. Fixed editorial images do not change with outfit selection.",
+  "inputs": "Text descriptions of the confirmed wardrobe. Marketplace reference photographs were not uploaded to the image generator or republished.",
+  "sources": [
+    {
+      "role": "Desktop cover editorial",
+      "imageId": "sha256:99fd7464d6fd2abe32b66291f4eb18575deb8ed0929d40b6a6c486d13872690e",
+      "description": "Fictional adult model in white and black cargos, posed geometrically on a stone plinth with negative space for the masthead and cover lines.",
+      "derivatives": ["cover-wide-768.webp", "cover-wide-1536.webp"]
+    },
+    {
+      "role": "Art-directed mobile cover",
+      "imageId": "sha256:2fe9cb3b06eddb1d59156ca6f2004026b26e8f8f9d98681f65527c35470d2331",
+      "description": "Separately generated fictional adult model in white and black cargos, seated in an angular pose for a portrait composition. This is not a guaranteed identity match with the desktop model.",
+      "derivatives": ["cover-mobile-640.webp", "cover-mobile-960.webp", "../favicon.png"]
+    },
+    {
+      "role": "Interior editorial",
+      "imageId": "sha256:92e4a1df6cb6c8e9d86a6a8fcc06a530a584c574f3e4ccf260f72e752e20a9b2",
+      "description": "Fictional adult model wearing lilac and washed-blue jeans in an angular pose against architectural shadows.",
+      "derivatives": ["story-640.webp", "story-1200.webp"]
+    },
+    {
+      "role": "Full-width expression story",
+      "imageId": "sha256:ad62b349b2ce9b8c53be4ad038d05875f2832b125226b384243eeda0b6945231",
+      "description": "Fictional adult model wearing brick red and black cargos in a staged dance pose against a charcoal studio, with dark negative space for white overlaid typography.",
+      "derivatives": ["movement-768.webp", "movement-1600.webp"]
+    },
+    {
+      "role": "Garment contact sheet",
+      "imageId": "sha256:dcd6020603d877b1ab7d1d45aa04080585d538930547e10a16f7757ecdd34ed2",
+      "description": "Seven original photographic-style product studies, cropped from a three-by-three contact sheet.",
+      "derivatives": ["charcoal-tee.webp", "white-tee.webp", "sand-tee.webp", "lilac-tee.webp", "red-tee.webp", "blue-jeans.webp", "black-cargos.webp"]
+    }
+  ],
+  "inventoryBoundary": "Only the five confirmed tops and two confirmed lowers are inventory. Generated models, footwear and any other editorial details add no possessions.",
+  "runtime": "Same-origin static raster files. No runtime image generation, third-party inference API, remote font, canvas, SVG illustration or WebGL viewer."
+}

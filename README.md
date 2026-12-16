@@ -1,20 +1,20 @@
 # Valet de chambre
 
-### Your everyday, *well dressed.*
+### A new point of view on what you own.
 
 A personal wardrobe assistant built around the clothes you already own.
-Explore seven pieces, discover ten pairings, and try them on a rotatable
-3D mannequin.
+Open a photographic fashion-magazine cover, explore seven pieces and discover
+ten explained pairings. The former 3D presentation is parked.
 
 **[Open the wardrobe](https://zanark.github.io/Valet-de-chambre/)** ·
 [Engineering book](docs/book/README.md) · [Development diary](docs/journal/README.md) ·
-[Delivery evidence](docs/DELIVERY.md)
+[Magazine edition evidence](docs/MAGAZINE-EDITION.md)
 
-![The wardrobe studio with a sand long sleeve and black cargo trousers](docs/assets/studio-desktop.png)
+![The photographic magazine cover with the VALET masthead and an original generated adult model](docs/assets/magazine-cover.jpg)
 
-*The actual V1 studio: the owned collection on the left, original 3D garment
-geometry in the center, and explained pairings on the right. Local Edge capture,
-15 December 2026; this is a stylized preview, not a personal body scan.*
+*Issue 02, captured in disposable local Edge on 16 December 2026. A literal
+magazine-cover entrance leads into the collection. The model and clothing are
+AI-generated illustrations, not photographs of the owner or actual garments.*
 
 ## A small collection, thoughtfully paired
 
@@ -22,18 +22,36 @@ Five long-sleeve crew-neck tops—charcoal, white, sand, lilac and brick red—p
 washed blue wide-leg jeans and black cargo trousers. The tops are L; lower
 sizes are unknown. Sizing and fit prediction are deliberately deferred.
 
-- Select garments and see the mannequin change; drag or use keyboard-friendly
-  buttons to rotate, inspect the back, zoom or reset.
+- Select photographic-style garment cards and compare the selected top/bottom
+  on a separate outfit desk.
 - Explore explained color/silhouette pairings, choose a mood, or keep your top.
 - Save favorite outfits in this browser and export a JSON backup.
-- Use the responsive light/dark studio with reduced-motion support and a
-  usable illustrated fallback when 3D is unavailable.
+- Use responsive light/dark editorial layouts, keyboard navigation and reduced
+  motion; visible image errors never disable outfit selection.
 
-**Real 3D, honest limits.** Sleeves, collars, trouser legs and cargo pockets are
-meshes, not image overlays. Shape, fabric, back views, colors and mannequin
-proportions are approximations. This is not a scan, a likeness, cloth physics
-or an accurate fit simulation. Recommendations use authored rules, not an
-AI service. No account, analytics, photo upload or runtime backend.
+**Realistic imagery, honest limits.** Three art-directed human stories, including
+a separately composed mobile cover, establish the magazine's style.
+They stay fixed when selections change: this is not yet a
+generated outfit lookbook or personal try-on. Product images approximate colors
+and silhouettes, not exact garment details or fit. Recommendations use authored
+rules. No account, analytics, photo upload, remote fonts or runtime AI/backend.
+
+![The lilac-and-denim editorial beside the magazine's wardrobe philosophy](docs/assets/magazine-editorial.jpg)
+
+*The interior spread continues the photographic theme. The generated editorial
+is a style illustration, clearly separated from the visitor's selected outfit.*
+
+The owner selected **Vogue as the UI reference**: high-contrast Didone
+headlines, upright/italic contrasts, a centered issue masthead, thin rules,
+overlapping editorial panels and typography over full-width photography.
+Bodoni Moda is self-hosted under the included SIL Open Font License; this is
+an independent design, not Vogue's branding or its proprietary type.
+
+![White fashion typography over a dark studio photograph with an angular model pose](docs/assets/magazine-expression.jpg)
+
+*The expression story layers live text over an original generated fashion
+photograph. All four new human compositions were generated together before
+integration, as requested.*
 
 ## Run and maintain
 
@@ -52,10 +70,10 @@ Open the address printed by Vite with `/Valet-de-chambre/` appended. Build outpu
 is `dist`; GitHub Pages publishes only that directory after checks pass.
 
 New inventory is a reviewed source change in `src/wardrobe.ts`, with matching
-pairing rules and geometry when needed. Supply new garment references to the
-development partner; V1 does not pretend a static page can update its own
-repository or infer a true 3D garment from one photo. Marketplace reference
-photos remain private local inputs; public previews are original.
+pairing rules and reviewed raster studies when needed. Supply new garment
+references to the development partner; the static page cannot update its own
+repository. Marketplace references remain private. Generated image provenance
+is recorded in [the asset manifest](public/editorial/PROVENANCE.json).
 
 Saved state is browser/profile-local and not synchronized across devices or
 tabs. Clearing website data removes it; export before clearing. V1 exports

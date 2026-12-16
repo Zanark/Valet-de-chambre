@@ -1,24 +1,72 @@
 {
   "schemaVersion": 1,
   "title": "A wardrobe, not a shopping list",
-  "subtitle": "The first fitting room for Valet de chambre",
+  "subtitle": "From the first fitting room to a photographic magazine",
   "author": "Valet de chambre development notebook",
-  "edition": "v2-launch",
+  "edition": "v3-magazine-reviewed",
   "audience": "private-local",
   "displayOffset": "+05:30",
-  "cutoff": "2026-12-15T23:30:41+05:30",
-  "scopeNote": "This second immutable diary follows the V1 brief, local implementation, failed hosted attempt and verified public launch through 23:30:41 IST on 15 December 2026. The earlier local-only edition is preserved. It is not a raw-chat export. Marketplace images, private cross-project context and credentials are excluded. Deployment is verified; owner aesthetic acceptance and personal fit accuracy remain unclaimed.",
+  "cutoff": "2026-12-16T18:34:34+05:30",
+  "scopeNote": "This third diary preserves the V1 story and adds the owner's rejection of its visual direction, non-3D research and explicitly requested magazine redesign through the local qualification milestone on 16 December 2026. Earlier editions remain intact. The magazine is locally verified at this cutoff, not yet independently verified as published. Private references, raw chats, context and credentials are excluded. Realistic generated imagery is not a likeness, actual garment photograph, fit prediction or owner acceptance.",
   "sources": [
     {"id": "delivery", "path": "docs/DELIVERY.md", "description": "Reviewed first-party V1 evidence, actual correction and remaining limitations."},
     {"id": "product", "path": "docs/book/01-product/chapter.md", "description": "Public-safe interpretation of the supplied garment scope and static-site brief."},
-    {"id": "geometry", "path": "docs/book/03-geometry/chapter.md", "description": "Authored explanation of the actual procedural garment and coordinate-frame design."}
+    {"id": "geometry", "path": "docs/book/03-geometry/chapter.md", "description": "Authored explanation of the historical procedural garment design, now explicitly parked."},
+    {"id": "magazine", "path": "docs/MAGAZINE-EDITION.md", "description": "Public-safe record of the explicit magazine request, generated image boundary, actual attempts and local qualification."},
+    {"id": "cover", "path": "docs/assets/magazine-cover.jpg", "description": "Actual disposable local Edge capture of Issue 02, 16 December 2026; generated adult editorial, not actual-wear photography."}
   ],
   "coverage": [
     {"sourceId": "delivery", "locator": "Local implementation and Publication boundary", "entryIds": ["vdc-public-room", "vdc-first-working-room", "vdc-boundaries"], "note": "Include typecheck and runner failures, their corrections, actual local/public checks and the distinction between deployment and human acceptance. Later edits to the living receipt remain outside this frozen edition."},
     {"sourceId": "product", "locator": "Start with possession; product promise", "entryIds": ["vdc-brief"], "note": "Include the seven garment interpretation and deliberate exclusion of reference accessories. No private source images or raw messages."},
-    {"sourceId": "geometry", "locator": "Think in rings; coordinate placement; rendering only on changes", "entryIds": ["vdc-boundaries"], "note": "Explain original geometry and its limits rather than implying a scanned garment."}
+    {"sourceId": "geometry", "locator": "Think in rings; coordinate placement; rendering only on changes", "entryIds": ["vdc-boundaries"], "note": "Explain the original design historically; the new supersession banner does not rewrite the earlier recorded capability."},
+    {"sourceId": "magazine", "locator": "Scope; image boundary; local attempts; remaining limits", "entryIds": ["vdc-art-direction", "vdc-magazine", "vdc-parked-3d"], "note": "Include visual rejection, unselected alternatives, explicit image authorization, Vogue refinement, one-batch artistic poses, local font licensing, actual failures and final local qualification. Publication after this cutoff is intentionally omitted."},
+    {"sourceId": "cover", "locator": "Complete reviewed screenshot", "entryIds": ["vdc-art-direction"], "note": "Show the actual art-directed local entrance after the Vogue refinement, not the earlier 18:13 draft, a historical V1 capture or an owner-approved result."}
   ],
   "entries": [
+    {
+      "id": "vdc-art-direction",
+      "when": "2026-12-16T18:31+05:30",
+      "heading": "Not just a serif font",
+      "paragraphs": [
+        "The owner sharpened the brief while the first photographic edition was being finished: use fonts usually seen in magazines and take Vogue as the UI reference. Then came the more important correction: the people should hold artistic poses, not simply stand casually, and the page should sometimes put typography over the photograph itself. All the new pictures should be generated together before the site started using them.",
+        "Four new compositions were produced in one parallel batch. A model perched on a stone plinth gave the desktop cover a triangular silhouette; a separate portrait composition protected the mobile crop. Lilac and denim met architectural shadows, while brick red appeared against a nearly black studio in an angular dance pose. The images were reviewed before their optimized files replaced the earlier human editorials.",
+        "The typography changed in substance, not only in size. Licensed Bodoni Moda brought the high contrast and true italic of a Didone display face, served locally with its license rather than fetched from a third-party font service. The masthead became more assertive. A paper-like editorial panel overlapped a photograph, and white live text occupied the dark negative space of the expression story. This was an independent wardrobe magazine, not Vogue's logo or a reproduction of its photographs.",
+        "The bolder layout found a new failure on small screens. An aspect ratio and minimum height forced the expression spread to stay 465 pixels wide, even on a 320-pixel viewport. An isolated browser probe found the offending element. Removing that conflicting sizing rule repaired the cause instead of concealing the spill with page-wide clipping.",
+        "At the 18:31 local milestone the build, six unit cases and eight browser cases passed. The browser checked that both actual font faces loaded, then deliberately blocked them to confirm the issue stayed usable. The generated stories still did not change when a garment was selected. The new appearance had stronger art direction, but neither passing checks nor a more convincing picture established exact fit or the owner's acceptance."
+      ],
+      "evidence": [{"sourceId": "magazine", "locator": "Vogue refinement; image and font boundary; final responsive correction"}, {"sourceId": "cover", "locator": "Complete screenshot"}],
+      "capabilities": [{"state": "verified", "text": "Art-directed imagery generated in one batch, self-hosted licensed display faces, layered editorial layouts and all eight local browser cases."}],
+      "images": [{"sourceId": "cover", "caption": "The art-directed Issue 02 entrance after the Vogue refinement, captured locally on 16 December 2026. A generated adult model, not personal try-on.", "alt": "A VALET fashion-magazine cover with a sculpturally posed fictional model in white and black cargos."}]
+    },
+    {
+      "id": "vdc-magazine",
+      "when": "2026-12-16T18:13+05:30",
+      "heading": "Open the issue",
+      "paragraphs": [
+        "The next direction was concrete: make the whole site feel like a fashion magazine, with a front page that really looked like a cover. The owner explicitly wanted realistic generated humans, not SVG stand-ins, and left the other product decisions for later. The redesign therefore changed the presentation without quietly choosing a try-on service or building a planner.",
+        "The new entrance put a fictional adult model in white and black under a large VALET masthead. A second editorial paired lilac with denim beside a sunlit wall. Seven product studies gave the small wardrobe a photographic rhythm. These were original generated illustrations made from descriptions, not republished marketplace photos or images of the owner.",
+        "The attractive photograph introduced a new risk: a visitor might assume that changing a top changed what the photographed person wore. It did not. The cover and interior editorial stayed fixed; the selected outfit updated on its own two-piece desk. The page explained that separation. A convincing face and fabric texture were not permission to imply exact garment fidelity, personal likeness or fit.",
+        "The first build caught a missing Vite type declaration. Once corrected, six browser cases passed, but Edge closed before the seventh context opened and logged a plugin-pipe collision. That was not a failed product assertion, nor a reason to operate the owner's browser. Obsolete graphics flags and chunking were removed because the magazine no longer needed WebGL; a fresh run then passed the build, six unit cases and all seven browser cases. The evidence did not establish the exact cause of the earlier browser closure.",
+        "The screenshots changed details the test counts could not decide. The mobile portrait moved below the masthead, and the small disclosure gained a light backing so it remained legible over black trousers. The collection, explained suggestions, top lock, saved looks, export and themes still worked. At this local milestone the magazine was ready for release, not yet independently verified at its public address, and not accepted by its owner."
+      ],
+      "evidence": [{"sourceId": "magazine", "locator": "Implementation and image boundary; Actual local attempts"}],
+      "capabilities": [
+        {"state": "verified", "text": "Local photographic magazine entrance, unchanged editorials, selected outfit desk, preserved saves and seven browser cases."},
+        {"state": "planned", "text": "Exact-source magazine publication and independent live verification after the cutoff."}
+      ]
+    },
+    {
+      "id": "vdc-parked-3d",
+      "when": "2026-12-16T17:37+05:30",
+      "heading": "A working renderer was not the answer",
+      "paragraphs": [
+        "The public fitting room passed its technical checks, but the owner did not want to continue the 3D clothes. The fabric appearance was not working for them. That correction mattered more than the earlier success labels: a rotatable mesh could be implemented and still fail the visual purpose of the project.",
+        "Research opened seven other directions, from a realistic generated lookbook and actual-garment boards to a wear diary, daily assistant, inspiration matching, travel capsules and wardrobe-gap advice. Realistic humans were feasible as prepared static assets, but realism, exact clothing details and actual fit remained different claims. Hosted try-on services would also add cost, privacy and backend questions the static site did not yet need to answer.",
+        "No alternative had been selected at this point. The useful outcome was room to change direction without pretending the research itself authorized a new system. The later magazine request would select a visual language first, leaving those larger decisions open."
+      ],
+      "evidence": [{"sourceId": "magazine", "locator": "Scope and source cutoff; Remaining limits"}],
+      "capabilities": [{"state": "withdrawn", "text": "The live 3D clothing direction was parked by explicit owner correction; other research proposals remained unselected."}]
+    },
     {
       "id": "vdc-public-room",
       "when": "2026-12-15T23:28:05+05:30",

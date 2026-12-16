@@ -31,23 +31,39 @@ Arrows show data flow; none implies that an image becomes a measured 3D scan.*
 
 The important boundary in the figure is between a reference and an inventory
 record. A reference helps us author a record; it is not interpreted afresh in
-the visitor's browser. The public website uses original flat illustrations
-and generated meshes. No marketplace photo is needed for runtime operation.
+the visitor's browser. Issue 02 uses original generated raster studies
+and three fictional human editorial stories, with a separately composed mobile
+cover. No marketplace photo is needed at runtime.
 This keeps photo rights and retention separate from the website's ability to
 show clothing.
 
 ## A product promise with a visible limit
 
-A 3D model means that the shirt has surfaces around the torso and sleeves,
-not merely a picture facing the camera. It does not mean that those surfaces
-reconstruct the owner's exact garment. One front photograph does not establish
-the back, thickness, sewing pattern, body proportions or behavior under gravity.
-The fitting room says that its models are stylized and are not a fit simulation.
+The first release used procedural 3D, but the owner rejected the fabric
+appearance and parked that approach. Issue 02 instead makes the first screen a
+fashion-magazine cover. The distinction matters: passing graphics tests did not
+establish that the preview answered the owner's visual need.
 
-This limitation is not a reason to remove the viewer. A rotatable approximation
-can still answer a narrower question: does a pale top over dark utility trousers
-produce the kind of color contrast the owner wants? It cannot answer whether a
-particular sleeve will fit around the owner's wrist.
+![FIG-03: Issue 02 magazine cover](../../assets/magazine-cover.jpg)
+
+*FIG-03. Actual local Edge capture, 16 December 2026. The fictional model is
+AI-generated, not a likeness or a personal try-on. The entrance is a real link,
+not a timed loading animation.*
+
+Photographic realism does not establish garment fidelity or fit. The cover and
+lilac-and-denim editorial are fixed illustrations of a style direction; neither
+changes with the selected outfit. A separate outfit desk displays the selected
+garment studies. This keeps the polished picture from making a false promise.
+No inference service runs in the browser, and generated footwear is not inventory.
+
+The owner subsequently named Vogue as the visual reference and requested
+artistic poses, genuine magazine typography and text over photography. That
+became a bounded composition contract: generate all four new human images in
+one batch, review them, then integrate them. Bodoni Moda supplies a licensed
+Didone contrast between heavy vertical strokes and hairline serifs; separate
+upright and italic faces create hierarchy without making every line bold.
+Small controls remain sans-serif. This references a design language, not
+Vogue's protected identity or an exact copy of its typeface.
 
 ### Worked example CH01-W01: admit one top
 
@@ -56,16 +72,17 @@ garment category as `top`. Next, choose a stable ID such as `lilac-tee`, a displ
 name, a representative color and the existing `long-sleeve` shape. Record size
 L because the owner supplied it. Do not copy the pictured jeans into the inventory:
 the statement concerns the top. Finally, use the same record for the card,
-recommendation pair and mesh material. The visible result should agree across
-all three surfaces.
+recommendation pair and raster asset mapping. Review that study's color and
+silhouette, while keeping its approximate nature visible. The fixed cover
+must not be treated as proof that the new selection is being worn.
 
 ### Changed-condition retry CH01-R01
 
 The next reference shows two owned garments, and the owner explicitly names both.
 What changes? Two records may now be admitted, one for each confirmed item. The
 rule was never "one image equals one item"; it was "ownership must be explicit."
-If one item uses a new silhouette, the geometry and pairing rules also need
-extension. Merely changing a thumbnail would leave the 3D claim unsupported.
+If one item uses a new silhouette, its raster study and pairing rules also need
+review. Merely changing the name under an unrelated image would mislabel it.
 
 <a id="ch01-q01"></a>
 **CH01-Q01.** Why not make every object visible in a reference selectable?

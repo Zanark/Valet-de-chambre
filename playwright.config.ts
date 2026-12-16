@@ -10,7 +10,6 @@ export default defineConfig({
     channel: process.env.CI ? 'chromium' : 'msedge',
     headless: true,
     viewport: { width: 1440, height: 1100 },
-    launchOptions: { args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] },
     screenshot: 'only-on-failure',
   },
   webServer: process.env.LIVE_URL ? undefined : {

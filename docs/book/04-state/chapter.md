@@ -27,8 +27,9 @@ the same two IDs already exist in `saved`; if so it does not create another
 entry. Otherwise it appends a record whose stable ID combines the garment IDs,
 writes preferences, updates the count and changes the button to "Outfit saved."
 Reload. `loadPreferences` parses the JSON, validates garment categories and
-saved-look IDs, and returns it. The viewer then reconstructs its meshes from
-the inventory; no rendered image needs to have been stored.
+saved-look IDs, and returns it. The outfit desk then reconstructs its two
+raster cards from the inventory. No image bytes are stored in preferences,
+and the unchanged storage key preserves compatible V1 saved outfits.
 
 The invariant is that every stored outfit still refers to a known top and a
 known bottom. A JSON parse alone is insufficient: syntactically valid text
@@ -61,23 +62,28 @@ This is acceptable only within its explicit single-browser, lightweight scope;
 it is not collaborative editing. A future sync feature needs versioned state,
 conflict handling and clear ownership, not a "cloud" label on local storage.
 
-The interface also offers accessible alternatives to dragging. Named buttons
-rotate and zoom, a skip link reaches the inventory, a modal can close with
-Escape, and the theme toggle contains both sun and moon icons. Reduced motion
-prevents automatic spinning. These implemented affordances are not a claim
+The magazine entrance and skip link transfer focus into the issue or inventory,
+not just scroll the camera. Buttons remain keyboard-operable, the information
+dialog closes with Escape, and the theme toggle contains sun and moon icons.
+Reduced motion removes smooth scrolling and transitions. These affordances are not a claim
 of exhaustive screen-reader or accessibility certification.
 
 ## Failure is part of the interface
 
-If WebGL startup fails, loading the rest of the website still succeeds.
-The fitting room changes its badge to "2D PREVIEW", explains what happened
-and disables unavailable 3D controls. Outfit selection, recommendations and
-save/export remain available. Context loss after startup takes the same visible
-path and asks for a reload to restore 3D rather than repeatedly restarting it.
+There is no live WebGL subsystem in Issue 02. Each raster photograph has an
+image frame and a hidden failure message. The root's capturing `error` listener
+handles later rerenders as well as initial images; a failed image exposes its
+message without disabling selection or save/export. Capturing matters because
+an image's error does not bubble like an ordinary click.
 
-These are narrow, explained recoveries: storage failure concerns persistence;
-WebGL failure concerns rendering. Neither is silently converted into a claim
-that the failed subsystem is healthy.
+For example, block the editorial files in a disposable browser context. The
+page must explain the unavailable photographs while the top/bottom IDs continue
+to change correctly. A successful image response and a successful state update
+are different contracts, so neither should stand in for the other.
+
+Likewise, an available photograph does not establish saved-state durability.
+Storage and image failures are named at their own boundaries, rather than
+silently converted into a claim that the failed subsystem is healthy.
 
 ## Answer and cumulative exercise
 

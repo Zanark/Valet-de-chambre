@@ -1,0 +1,32 @@
+# The photographic fashion-magazine edition
+
+Status: IN_PROGRESS
+Milestone: Issue 02 magazine interface
+Dependencies: Completed V1 inventory, browser-local state and Pages foundation.
+Purpose: Replace the rejected live 3D presentation with a photographic
+fashion-magazine cover and consistent editorial interface, without implementing
+the other unselected product proposals.
+Tasks:
+- Generate original realistic adult-human editorials and raster garment studies.
+- Build an accessible cover entrance, editorial spreads and photographic cards.
+- Use the owner's Vogue reference, licensed Didone typography, artistic posing,
+  layered text/images and a complete new-image generation batch before use.
+- Preserve selection, rules, filters, top lock, saved looks, export and themes.
+- Explicitly separate fixed AI editorials from the selected outfit and real fit.
+- Verify desktop/mobile/dark layouts, keyboard use and image/storage failures.
+- Maintain the teaching book and separate story journal in new editions.
+- Publish and independently verify the exact GitHub Pages result.
+Acceptance criteria:
+- The first screen is an original fashion-magazine cover with a real entry link.
+- No SVG illustration, canvas, WebGL or remote inference is used by the live UI.
+- Seven owned garments and ten rules remain unchanged; imagery adds no inventory.
+- Required build, unit and disposable-browser gates pass.
+- Documentation and actual deployed evidence remain distinct from owner approval.
+Completion evidence: Build, six units and eight disposable Edge browser cases
+passed locally on 2026-12-16 at 18:31 IST. Publication and new documentation
+edition qualification remain in progress; no human acceptance claimed.
+Completion log:
+- 2026-12-16 - Owner requested a magazine-wide theme, photographic human imagery
+  and a literal magazine-cover entrance; deferred the other product decisions.
+
+GitHub issue: https://github.com/Zanark/Valet-de-chambre/issues/4

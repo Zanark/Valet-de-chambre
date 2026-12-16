@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "edition": "v3-magazine-reviewed",
+  "cutoff": "2026-12-16T18:34:34+05:30",
+  "manuscriptSha256": "f4108fde9a056532121fa87bc46f7b4015f2c68695e44d350d001f4d1cb5250f",
+  "rendererSha256": "1f909ac46aa9c444a162bbd7c24dae1d1c5d4d58f51fd35739a3b7a233a82fcd",
+  "reportlabVersion": "5.1.2",
+  "entryOrder": [
+    "vdc-art-direction",
+    "vdc-magazine",
+    "vdc-parked-3d",
+    "vdc-public-room",
+    "vdc-first-working-room",
+    "vdc-brief",
+    "vdc-boundaries"
+  ],
+  "pageMap": {
+    "timeline": 2,
+    "vdc-art-direction": 3,
+    "vdc-magazine": 6,
+    "vdc-parked-3d": 8,
+    "vdc-public-room": 9,
+    "vdc-first-working-room": 11,
+    "vdc-brief": 13,
+    "vdc-boundaries": 14
+  },
+  "pdfSha256": "a7332cf5342131ebb0b6b3fa15e1ebbebde977c617248535fd4eeb47d5bc4dd5",
+  "distribution": "Reviewed PDF and compact receipt only; full frozen inputs remain private local.",
+  "pages": 14,
+  "humanAcceptance": null,
+  "publication": "Not established by rendering."
+}

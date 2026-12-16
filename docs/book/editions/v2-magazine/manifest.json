@@ -1,0 +1,128 @@
+{
+  "edition": "v2-magazine",
+  "cutoff": "2026-12-16T13:04:28.208Z",
+  "sources": [
+    {
+      "file": "src/wardrobe.ts",
+      "sha256": "8470adc4c5e90d27909f8b59c250cae8fb0fc652bc42f43cad59358edf48c060"
+    },
+    {
+      "file": "src/main.ts",
+      "sha256": "75b9d55444a26517a6573140936dc8e64fdc4a393103dba518b4ce111e598e90"
+    },
+    {
+      "file": "src/style.css",
+      "sha256": "3afa97e6be691ba22dc8c734e73d81b3104c12921840a30b81bac39bc762f5ce"
+    },
+    {
+      "file": "src/studio.ts",
+      "sha256": "3b86036b94e85302886560e2f3ce98110850dcc42374b43a2e350fc87cd90dd3"
+    },
+    {
+      "file": "src/storage.ts",
+      "sha256": "24c929693f5233dbd44ff95e63065fdf256a2d4f7d1905b1fbf0b215a2f0da62"
+    },
+    {
+      "file": "tests/wardrobe.test.ts",
+      "sha256": "970101d04622d840938dc343b74e7c6e664bdd6a4cf0242cfd1a42c268aa98df"
+    },
+    {
+      "file": "tests/browser/studio.spec.ts",
+      "sha256": "fd06090a66a5199d1af8db323aa8cf11fb9543018cde7e99650200e923ea2ae5"
+    },
+    {
+      "file": "vite.config.ts",
+      "sha256": "21bf3394945cfc5ebd3061a4a3eec80c4f60c706db1b659e3c48169b582b8d05"
+    },
+    {
+      "file": "playwright.config.ts",
+      "sha256": "3bfb4bc2b681f1dff4f6bb31bd24f065d3ca84c073aec667048632ebc623122e"
+    },
+    {
+      "file": "public/editorial/PROVENANCE.json",
+      "sha256": "5faa5427fe63e3b40cc648043dca5f888fe717b463407b1c350f15d4f02f1ee8"
+    },
+    {
+      "file": "scripts/build-book.mjs",
+      "sha256": "17b0b980cb7b98b785eee9265284716b92bc10af6f382edf467dad20873ef7c8"
+    },
+    {
+      "file": ".github/workflows/pages.yml",
+      "sha256": "ec7131e31af683716bafc3c7076f4656ab8be5c8b399148123c414d00c42400e"
+    },
+    {
+      "file": "package-lock.json",
+      "sha256": "d2abf0d8fe2c569e023204c6b7370a7ce7c02b213648203090913ac9f2a2bfcb"
+    },
+    {
+      "file": "docs/book/01-product/chapter.md",
+      "sha256": "d463562980ab77dfa1fa57a3278d9d06d7249bdbc205b5c6af051af009ed7e64"
+    },
+    {
+      "file": "docs/book/02-algorithms/chapter.md",
+      "sha256": "18aadf28cb72c186fb0d89a6d535922a0cd0d326a2f95a59b5de6617bb7d90f7"
+    },
+    {
+      "file": "docs/book/03-geometry/chapter.md",
+      "sha256": "e684048164b9d08a6a43bf7a39fb82c6c7db3b77399aa854ab86ae5e869ec818"
+    },
+    {
+      "file": "docs/book/04-state/chapter.md",
+      "sha256": "c7e58ea2301f9d34ea1114fd654fee14867705623bb48cab0065b509389acc06"
+    },
+    {
+      "file": "docs/book/05-delivery/chapter.md",
+      "sha256": "12ef9e8db14d2249fbbb724e341f3d5a8dd63455c0bc21717830404a53f813cb"
+    },
+    {
+      "file": "docs/book/SOURCES.md",
+      "sha256": "37cc364c8c1f4b1c3cda82582dac48dace214a70735223ea47ca695df6966333"
+    }
+  ],
+  "figures": [
+    {
+      "file": "docs/assets/wardrobe-flow.svg",
+      "sha256": "347e46c38f835d778f8374969764b64f490d5a7451bd4179eba7acfa14ac7719"
+    },
+    {
+      "file": "docs/assets/magazine-cover.jpg",
+      "sha256": "7e82101af828fe99ef023c8195a445903d900d4f9cbbcd6d27c6f7d746e1139d"
+    },
+    {
+      "file": "docs/assets/coordinate-frames.svg",
+      "sha256": "b645cab7f787bffb125b1b08267aa0f27806d9368991ae20ce97a63fde328e83"
+    }
+  ],
+  "sourceMap": [
+    {
+      "file": "docs/book/01-product/chapter.md",
+      "anchor": "section-1"
+    },
+    {
+      "file": "docs/book/02-algorithms/chapter.md",
+      "anchor": "section-2"
+    },
+    {
+      "file": "docs/book/03-geometry/chapter.md",
+      "anchor": "section-3"
+    },
+    {
+      "file": "docs/book/04-state/chapter.md",
+      "anchor": "section-4"
+    },
+    {
+      "file": "docs/book/05-delivery/chapter.md",
+      "anchor": "section-5"
+    },
+    {
+      "file": "docs/book/SOURCES.md",
+      "anchor": "section-6"
+    }
+  ],
+  "browser": "159.0.4402.55",
+  "pageSize": "A4",
+  "humanAcceptance": null,
+  "sourceState": "Reviewed working-tree inputs; exact hashes below, not a clean-commit reproducibility claim.",
+  "offlineLinksVerified": 18,
+  "pdfSha256": "80b2876c47df1ff03202118c85c84f1c51a8d0f10920b9bd667d43ca50320dd2"
+}

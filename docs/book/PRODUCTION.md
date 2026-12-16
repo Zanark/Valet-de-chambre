@@ -2,8 +2,8 @@
 
 Run `npm run docs` after building the application and reviewing canonical chapters.
 The local Node pipeline uses pinned `marked` and Playwright with installed Edge.
-It reads only the five ordered chapters, source register and two original SVG
-figures. It embeds figures into an offline HTML reader and prints a PDF with
+It reads only the five ordered chapters, source register, two original SVG
+diagrams and an allowlisted JPEG magazine screenshot. It embeds figures into an offline HTML reader and prints a PDF with
 bookmarks, internal links, folios and serif prose.
 
 The output directory must not already exist. Set `BOOK_EDITION` deliberately
@@ -18,5 +18,5 @@ navigation independently. No cloud renderer, borrowed dependencies, remote
 font request or proprietary font redistribution is part of this pipeline.
 
 This is a compact five-chapter introductory book, not an exhaustive source atlas.
-Sources are public-safe authored prose and original SVG; private references and
+Sources are public-safe authored prose, original diagrams and a reviewed screenshot; private references and
 context stores are excluded. The renderer does not claim PDF/UA conformance.

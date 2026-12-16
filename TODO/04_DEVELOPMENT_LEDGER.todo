@@ -9,6 +9,30 @@ Tasks:
 Acceptance criteria: Evidence and human approval stay separate.
 Completion evidence: This ledger is perpetual, excluded from feature issue sync.
 Completion log:
+- 2026-12-16: Owner refined the visual direction to Vogue-inspired typography,
+  artistic human poses, layered text/images and one-batch image production.
+  Generated four new compositions together before integration; self-hosted
+  licensed upright/italic Bodoni Moda, with a separate mobile cover.
+- 2026-12-16: New mobile checks exposed a transferred 465-pixel minimum width
+  from aspect-ratio plus min-height in the expression spread. An isolated
+  geometry probe identified the element; corrected the sizing constraint,
+  not page overflow. Build, six units and all eight Edge cases passed at
+  18:31 IST, including decoded fonts and blocked-font usability.
+- 2026-12-16: Owner parked 3D after rejecting its fabric appearance, then
+  explicitly requested a fashion-magazine cover and generated realistic humans.
+  Implemented fixed photographic editorials and a separate selected-outfit desk;
+  no try-on API or other unselected research proposal was implemented.
+- 2026-12-16: Generated three original image sources and eleven WebP derivatives.
+  Public provenance distinguishes generated studies from actual garment photos.
+- 2026-12-16: Initial build exposed missing Vite ImportMeta.env types; added
+  Vite/client and Node types. First browser run passed six cases, then Edge
+  closed before the seventh context opened, with a named plugin-pipe error.
+  Removed obsolete graphics flags/chunking; fresh build, six units and all
+  seven disposable Edge cases passed at 18:13 IST. This does not establish
+  the exact cause of the earlier browser-process closure.
+- 2026-12-16: Reviewed desktop/mobile cover, editorial and saved-dark captures.
+  Moved the mobile photograph below the masthead and added a light disclosure
+  backplate; realistic imagery does not establish fit, likeness or acceptance.
 - 2026-12-15: Empty repository contained only its original README.
 - 2026-12-15: Identified seven explicitly owned pieces; reference accessories excluded.
 - 2026-12-15: Chose original procedural geometry instead of publishing marketplace photos.

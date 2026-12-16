@@ -3,7 +3,7 @@
 This repository adopts local-owned descriptions and completion state, mirrored
 to repository issues and the dedicated **Valet de chambre** owner Project.
 The Project retains its default private visibility; issue descriptions are public.
-Only the three finite numbered workstreams are synchronized. The index and
+The three original finite workstreams and magazine workstream 05 are synchronized. The index and
 perpetual development ledger are excluded.
 
 `scripts/sync-tracking.py` defaults to preview. Run with the manual's credential
