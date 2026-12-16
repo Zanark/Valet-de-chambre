@@ -1,6 +1,6 @@
 # The photographic fashion-magazine edition
 
-Status: IN_PROGRESS
+Status: DONE
 Milestone: Issue 02 magazine interface
 Dependencies: Completed V1 inventory, browser-local state and Pages foundation.
 Purpose: Replace the rejected live 3D presentation with a photographic
@@ -23,10 +23,19 @@ Acceptance criteria:
 - Required build, unit and disposable-browser gates pass.
 - Documentation and actual deployed evidence remain distinct from owner approval.
 Completion evidence: Build, six units and eight disposable Edge browser cases
-passed locally on 2026-12-16 at 18:31 IST. Publication and new documentation
-edition qualification remain in progress; no human acceptance claimed.
+passed locally on 2026-12-16 at 18:31 IST. Commit
+475199c540409a3f8723a1db0917a93ce322fdf5 deployed successfully through Pages
+run 49804296267. All eight public-HTTPS Edge cases passed at approximately
+18:42 IST; both runtime chunks, both fonts and all fifteen WebP files matched
+qualified bytes. Reviewed 21-page book v2-magazine and 14-page/seven-entry
+diary v3-magazine-reviewed have separate exact-byte receipts. No human
+acceptance, exact garment fidelity, measured fit or likeness is claimed.
 Completion log:
 - 2026-12-16 - Owner requested a magazine-wide theme, photographic human imagery
   and a literal magazine-cover entrance; deferred the other product decisions.
+- 2026-12-16 - Completed Vogue-inspired art direction, one-batch human imagery,
+  licensed local Didone fonts and layered spreads; preserved all wardrobe state.
+  Published and independently qualified the exact-source result. See
+  docs/MAGAZINE-EDITION.md for source, run and artifact boundaries.
 
 GitHub issue: https://github.com/Zanark/Valet-de-chambre/issues/4

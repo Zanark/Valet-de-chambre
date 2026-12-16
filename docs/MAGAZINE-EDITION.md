@@ -91,9 +91,30 @@ upright/italic font loading and blocked-font usability.
 
 ## Publication boundary
 
-Local qualification is complete. Exact-source Pages publication and independent
-public browser observations are recorded separately after release. The intended
-address is https://zanark.github.io/Valet-de-chambre/.
+Published at https://zanark.github.io/Valet-de-chambre/.
+
+Source commit `475199c540409a3f8723a1db0917a93ce322fdf5` passed the complete
+hosted build/unit/Chromium pipeline and deployed through
+[Pages run 49804296267](https://github.com/Zanark/Valet-de-chambre/actions/runs/49804296267).
+The deploy job completed on 16 December 2026 at 13:11:02 UTC. All eight browser
+cases then passed independently against the public HTTPS address in disposable
+Edge contexts at approximately 18:42 IST, not merely against a local preview.
+Both live runtime chunks, both licensed font files and all fifteen WebP
+derivatives matched the qualified local bytes: nineteen exact file comparisons.
+
+The reviewed engineering book is `docs/book/editions/v2-magazine/` (21 pages);
+the separate reviewed diary is `docs/journal/editions/v3-magazine-reviewed/`
+(14 pages, seven entries, source cutoff 18:34:34 IST). Their separate receipts
+record actual native navigation/text/bounds and visual-review scopes. The frozen
+diary deliberately ends before publication; this living receipt records the
+later release. Original editions and private rejected candidates were preserved.
+Explicit Git PDF binary attributes preserve both reviewed PDF hashes in the
+committed blobs; the upstream font license bytes are retained unchanged.
+
+Subsequent receipt/tracking-only commits do not change the qualified application.
+Their own Pages runs still require success; the source/run above identifies the
+actual implementation and public browser qualification, not an unexecuted later
+head or owner acceptance.
 
 ## Remaining limits
 

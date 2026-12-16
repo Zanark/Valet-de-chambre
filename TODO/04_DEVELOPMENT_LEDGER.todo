@@ -9,6 +9,13 @@ Tasks:
 Acceptance criteria: Evidence and human approval stay separate.
 Completion evidence: This ledger is perpetual, excluded from feature issue sync.
 Completion log:
+- 2026-12-16: Magazine source 475199c deployed through successful Pages run
+  49804296267 at 13:11:02 UTC. Eight disposable Edge cases passed against
+  public HTTPS; nineteen exact file comparisons covered both chunks, both
+  fonts and all fifteen WebP derivatives. Qualified 21-page book v2-magazine
+  and 14-page/seven-entry diary v3-magazine-reviewed remain distinct editions.
+  Git treated the new PDF as text until explicit binary attributes protected
+  the reviewed bytes; staged PDF hashes then matched exactly.
 - 2026-12-16: Owner refined the visual direction to Vogue-inspired typography,
   artistic human poses, layered text/images and one-batch image production.
   Generated four new compositions together before integration; self-hosted
