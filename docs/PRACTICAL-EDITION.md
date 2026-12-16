@@ -95,6 +95,13 @@ The photo/reload case observed no non-GET or external-origin HTTP request.
 These are bounded implementation observations, not a formal privacy or
 accessibility certification, and not owner visual acceptance.
 
+The first hosted run, 49813278587 at source 939435e, passed eighteen browser
+cases but the diary case reloaded immediately after clicking Update, before
+the asynchronous private save was confirmed. The test now waits for the
+specific post-transaction success message before reloading. A click completing
+is not an IndexedDB commit; this is a synchronization correction, not removal
+of the reload assertion or the hosted gate.
+
 ## Publication boundary
 
 Pending exact-source Pages deployment and independent public qualification.

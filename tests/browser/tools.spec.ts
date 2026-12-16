@@ -69,6 +69,7 @@ test('actual-wear diary supports private images, notes, favourites, edits and ph
   await page.locator('[data-entry]').first().getByRole('button', { name: 'Edit entry', exact: true }).click();
   await page.locator('#diary-form textarea').fill('Updated actual-wear note.');
   await page.getByRole('button', { name: 'Update wear entry', exact: true }).click();
+  await expect(page.locator('.tool-message')).toHaveText('Changes kept in this browser.');
   await page.reload(); await page.getByRole('button', { name: 'Your tools', exact: true }).click(); await tab(page, 'Wear diary');
   await expect(page.getByText('Updated actual-wear note.', { exact: true })).toBeVisible();
   await expect(page.locator('[data-entry] .wear-photo')).toHaveCount(2);

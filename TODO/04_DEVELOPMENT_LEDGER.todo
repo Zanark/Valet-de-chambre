@@ -9,6 +9,10 @@ Tasks:
 Acceptance criteria: Evidence and human approval stay separate.
 Completion evidence: This ledger is perpetual, excluded from feature issue sync.
 Completion log:
+- 2026-12-16: First practical hosted run 49813278587 passed eighteen of
+  nineteen Chromium cases. The diary test navigated away before its pending
+  save completed. Await the specific committed-save message before reload;
+  retain the persistence assertion and all hosted gates. No blind rerun.
 - 2026-12-16: Owner explicitly deferred further documentation-page validation.
   Keep updated seven-chapter book sources and nine-entry journal manuscript;
   preserve previously reviewed public editions and private new candidates.
