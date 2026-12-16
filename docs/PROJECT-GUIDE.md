@@ -7,7 +7,8 @@ The [documentation hub](README.md) links the engineering book and development di
 
 A personal wardrobe assistant built around the clothes you already own.
 Open a photographic fashion-magazine cover, explore ten pieces and discover
-sixteen explained pairings in one non-scrolling viewport. The former 3D presentation is parked.
+twelve curated pairings from sixteen possible owned combinations in one
+non-scrolling viewport. The former 3D presentation is parked.
 
 **Your tools** adds six browser-local workspaces: a garment-photo board,
 actual-wear diary, daily assistant/calendar, inspiration matcher, travel capsule
@@ -32,9 +33,10 @@ long sleeves have unknown sizes, as do the washed-blue wide-leg jeans and
 black cargo trousers. Sizing and fit prediction remain deferred.
 
 One selected top means one visible top. **Combine** now offers visual fashion
-cards: minimal, normcore, utility, dark tonal, texture-led and colour-accent
-owned-piece pairings. Grunge-inspired layers, skater-inspired layers and a
-single-short-sleeve study are explicitly unconfirmed references. No half-sleeve
+cards: minimal, normcore, utility, textured darks, texture-led and colour-accent
+owned-piece pairings. Each recommendation explains its colour principle and
+focal point. Grunge/skater layering and single-short-sleeve recommendations
+are paused; earlier references remain labelled manual history. No half-sleeve
 garment details or colours have been supplied; the former palette dropdowns
 are removed. Earlier private studies remain readable, not promoted to owned
 inventory. See [the sourced comparison](STYLE-DIRECTIONS.md). The illustrative

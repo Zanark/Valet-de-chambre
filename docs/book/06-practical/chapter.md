@@ -157,11 +157,51 @@ visible tops because the earlier layered example had been generalized to
 every outfit. Better edges could not repair the wrong composition.
 The selected state must first describe the number and roles of the tops.
 
-#### Current: choose a direction without inventing a colour
+<a id="colour-eligibility"></a>
+#### Current: approval belongs to the whole outfit
+
+The owner's later colour correction exposed a separate failure: all sixteen
+owned combinations were positively ranked, and a reference layer inherited
+the flattering title of its base. A good brown/blue base cannot approve an
+unknown outer. `describeOutfit` now marks the entire reference unconfirmed,
+score zero, with "Layering on hold". The colour review admits twelve owned
+pairs and holds four softer/flatter studies from this contrast-first edit.
+Every recommendation states its principle and focal point; these are editorial
+judgments, not percentages of attractiveness.
+
+```mermaid
+flowchart TD
+  A["Valid owned IDs and preserved composition"] --> B["Describe whole outfit"]
+  B --> C{"Review status"}
+  C -->|recommended| D["Styling, daily, inspiration, new packing"]
+  C -->|held or unconfirmed| E["Manual selection and labelled history"]
+  classDef step fill:#25323d,stroke:#9db6c6,color:#f4f1e8
+  class A,B,C,D,E step
+```
+
+*Validity protects the record; eligibility controls the recommendation. Neither
+the generated picture nor a good inner/trouser pair fills the unknown outer.*
+
+Worked example: load the rejected charcoal/blue reference from an old save.
+Its composition and picture still load, but the headline now says "Layering on
+hold", not "Off-duty, on point". Selecting the brick-red/black colour-accent
+card switches to a reviewed single-top outfit. Only six owned-piece style
+cards remain offered; layering and short-only cards await actual garment
+details. The sixteen-pair [review](../../STYLE-DIRECTIONS.md) distinguishes
+practical value/texture guidance from universal colour prohibitions.
+
+**Predict before continuing:** should a new capsule use a held pair merely to
+reach fourteen days? No. A shortfall is truthful; borrowing a held outfit would
+contradict the recommendation contract. Changed-condition retry: an older
+fourteen-outfit capsule must still restore because its owned IDs remain valid.
+The [algorithm chapter](../02-algorithms/chapter.md) traces the separate sets
+and the regression that protects this distinction.
+
+#### Historical: choose a direction without inventing a colour
 
 The owner next rejected dropdown composition and clarified that no half-sleeve
 colours had been supplied. A trial disclaimer did not make an eight-colour
-availability control appropriate. The current Combine panel therefore uses
+availability control appropriate. That release's Combine panel used
 nine visual buttons: six owned-piece directions, two reference-only layered
 directions and a single-short-sleeve study. Style labels are a way to explore,
 not mutually exclusive scientific categories. Grunge and skater references

@@ -49,41 +49,82 @@ export const shortSleeveColors = [
 export type ShortSleeveColor = typeof shortSleeveColors[number]['id'];
 export type Outfit = { topId: string; bottomId: string; layered?: boolean; shortSleeveColor?: ShortSleeveColor };
 export type OutfitMode = 'long' | 'short' | 'layered';
-export type Recommendation = Outfit & { title: string; mood: string; reason: string; score: number };
+export type Recommendation = Outfit & {
+  title: string; mood: string; reason: string; score: number;
+  status: 'recommended' | 'held' | 'unconfirmed'; principle: string; focalPoint: string;
+};
 export type Mood = 'all' | 'everyday' | 'minimal' | 'statement';
 
-const pairings: Record<string, { denim: [number, string, string, Mood]; black: [number, string, string, Mood] }> = {
+type PairingReview = {
+  score: number; title: string; reason: string; mood: Mood;
+  status: 'recommended' | 'held'; principle: string; focalPoint: string;
+};
+
+// Scores order this authored edit; they are not measured attractiveness or colour-science percentages.
+const pairings: Record<string, { denim: PairingReview; black: PairingReview }> = {
   charcoal: {
-    denim: [94, 'Off-duty, on point', 'Washed blue breaks up a charcoal long sleeve. The relaxed denim keeps the single-top silhouette easy.', 'everyday'],
-    black: [87, 'After hours', 'A charcoal long sleeve and black cargos make a quiet tonal look. Utility pockets add structure without another colour.', 'minimal'],
+    denim: { score: 0, title: 'A manual neutral study', mood: 'everyday', status: 'held',
+      principle: 'Muted neutral comparison', focalPoint: 'No strong focal point in this edit',
+      reason: 'Withheld from this contrast-first edit after the rejected charcoal-led reference. Charcoal and blue are not inherently incompatible, but stronger colour or texture is preferred here.' },
+    black: { score: 0, title: 'A manual dark study', mood: 'minimal', status: 'held',
+      principle: 'Low value separation', focalPoint: 'Insufficient separation for this edit',
+      reason: 'The smooth charcoal top and black trousers sit close in depth. Without a stronger surface or colour break, this edit reads too flat; it is not a current stylist pick.' },
   },
   white: {
-    denim: [98, 'The everyday classic', 'A white long sleeve and washed denim keep the light-and-blue contrast easy. No extra top is selected.', 'everyday'],
-    black: [96, 'A little contrast', 'A white long sleeve stands out against black cargos. Utility pockets keep this simple two-piece outfit interesting.', 'minimal'],
+    denim: { score: 3, title: 'Clean blue, clear white', mood: 'everyday', status: 'recommended',
+      principle: 'Light-dark separation', focalPoint: 'The clean white upper half',
+      reason: 'White is clearly lighter than the muted blue denim. The top supplies a clean focal area while the washed trousers keep the saturation restrained.' },
+    black: { score: 6, title: 'Graphic, not complicated', mood: 'minimal', status: 'recommended',
+      principle: 'Achromatic contrast', focalPoint: 'The white silhouette against black',
+      reason: 'White and black create an intentional light-dark break without competing hues. The cargo pockets add shape, so the simplicity has a graphic structure.' },
   },
   sand: {
-    denim: [93, 'A warmer kind of blue', 'A sand long sleeve adds warmth against cool washed denim. A single top keeps the warm colour visible across the torso.', 'everyday'],
-    black: [97, 'Grounded in sand', 'Black grounds the warm sand top. Cargo pockets give the simple long-sleeve silhouette a little utility detail.', 'minimal'],
+    denim: { score: 5, title: 'Warm sand, cool blue', mood: 'everyday', status: 'recommended',
+      principle: 'Muted warm-cool contrast', focalPoint: 'The warm sand top',
+      reason: 'Warm sand and cool washed blue give a restrained temperature contrast. Both are muted, so neither fights for attention; the warm top remains the focal point.' },
+    black: { score: 11, title: 'Grounded in sand', mood: 'minimal', status: 'recommended',
+      principle: 'Warm colour on a dark neutral', focalPoint: 'The golden-sand upper half',
+      reason: 'Black grounds the warm sand top with a clear difference in lightness. The trousers stay neutral, leaving one warm focal area rather than two competing colours.' },
   },
   lilac: {
-    denim: [96, 'Soft spot', 'Lilac and faded blue share a soft, cool palette. The long sleeve carries the pastel colour without an extra layer.', 'everyday'],
-    black: [92, 'Pastel, with an edge', 'Black cargos contrast with a pale lilac long sleeve. The top supplies the colour; the trousers supply the utility detail.', 'statement'],
+    denim: { score: 0, title: 'A manual pastel study', mood: 'everyday', status: 'held',
+      principle: 'Soft neighbouring hues', focalPoint: 'Too soft for this contrast-first edit',
+      reason: 'Lilac and faded blue can form a valid soft palette, but this edit withholds the pale-on-muted result. Black trousers give the lilac a more defined focal point.' },
+    black: { score: 7, title: 'Lilac, sharply framed', mood: 'statement', status: 'recommended',
+      principle: 'Pastel against a dark neutral', focalPoint: 'The pale lilac top',
+      reason: 'Black gives the pale lilac a decisive light-dark boundary. Only the top carries a coloured accent, so the result stays focused rather than sugary or busy.' },
   },
   red: {
-    denim: [91, 'Take the scenic route', 'A brick-red long sleeve brings warmth to washed blue. Relaxed denim keeps the stronger colour casual.', 'statement'],
-    black: [95, 'A good first impression', 'Deep black gives a brick-red long sleeve a clear stage. Keep the colour contrast simple with just the selected top.', 'statement'],
+    denim: { score: 4, title: 'Brick meets washed blue', mood: 'statement', status: 'recommended',
+      principle: 'One stronger colour, muted support', focalPoint: 'The brick-red top',
+      reason: 'The warmer, stronger red sits against cooler, desaturated blue denim. The jeans act as quiet support rather than a second vivid colour; this is not an exact complementary-colour claim.' },
+    black: { score: 12, title: 'One confident colour', mood: 'statement', status: 'recommended',
+      principle: 'Accent on a neutral base', focalPoint: 'The brick-red upper half',
+      reason: 'Black provides a quiet dark base for the more saturated brick red. One coloured focal area gives the outfit character without adding an unconfirmed layer or accessory.' },
   },
   brown: {
-    denim: [94, 'Coffee, with a little blue', 'Brown waffle fabric brings warmth and texture to washed blue denim. Wearing it alone leaves the waffle front visible.', 'everyday'],
-    black: [97, 'Texture after dark', 'Chocolate waffle fabric softens black without a loud colour break. A single long sleeve shows the texture across the torso.', 'minimal'],
+    denim: { score: 10, title: 'Cocoa and washed blue', mood: 'everyday', status: 'recommended',
+      principle: 'Warm-cool and surface contrast', focalPoint: 'The warm waffle texture',
+      reason: 'Warm brown separates from cooler, lighter blue denim. Waffle texture and the Henley neckline provide a visible point of interest without another colour competing.' },
+    black: { score: 2, title: 'Texture after dark', mood: 'minimal', status: 'recommended',
+      principle: 'Textured dark neutrals', focalPoint: 'The waffle front and Henley neckline',
+      reason: 'Brown and black are close in depth, so this pairing relies on the visible waffle texture and Henley neckline, not a claim that two flat dark colours automatically look intentional.' },
   },
   olive: {
-    denim: [95, 'An olive kind of day', 'Fine olive ribs introduce muted colour against washed blue jeans. One long sleeve keeps the shape simple.', 'everyday'],
-    black: [96, 'Quiet utility', 'An olive ribbed long sleeve and black cargos share an understated utility mood. The visible front keeps the fine ribs part of the outfit.', 'minimal'],
+    denim: { score: 1, title: 'Olive, with room to breathe', mood: 'everyday', status: 'recommended',
+      principle: 'Muted colour and value separation', focalPoint: 'The darker olive ribbed top',
+      reason: 'The darker muted olive separates from the lighter washed denim. Fine ribs provide surface interest; neither garment introduces a second strong saturated accent.' },
+    black: { score: 8, title: 'Olive with intent', mood: 'minimal', status: 'recommended',
+      principle: 'Muted colour on a dark neutral', focalPoint: 'The olive colour and fine ribs',
+      reason: 'Black anchors the muted olive while the ribs distinguish the upper surface. Colour, texture and cargo-pocket structure give this quiet utility look an intentional focus.' },
   },
   grey: {
-    denim: [96, 'Silver lining', 'A grey-white ribbed long sleeve brightens washed denim. The pale top and soft blue make a quiet single-layer palette.', 'everyday'],
-    black: [97, 'Silver, after dark', 'Silver-grey ribs contrast with black cargos. Add a short sleeve only when you explicitly choose a two-top combination.', 'minimal'],
+    denim: { score: 0, title: 'A manual soft-neutral study', mood: 'everyday', status: 'held',
+      principle: 'Restrained pale palette', focalPoint: 'Not enough definition for this edit',
+      reason: 'Pale grey and faded blue are compatible, but their restrained combination is withheld from this stronger-character edit. Black cargos make the pale ribbed top more distinct.' },
+    black: { score: 9, title: 'Silver with definition', mood: 'minimal', status: 'recommended',
+      principle: 'Light-dark and surface contrast', focalPoint: 'The pale vertical ribs',
+      reason: 'Pale silver-grey separates clearly from black. Fine vertical ribs add surface detail, so this is not simply two undifferentiated neutral fields.' },
   },
 };
 
@@ -139,28 +180,30 @@ export function outfitCombinations(): Outfit[] {
 }
 
 export function recommendations(mood: Mood = 'all', locked?: { category: Category; id: string }): Recommendation[] {
-  return wardrobe.filter((g) => g.category === 'top').flatMap((top) =>
-    wardrobe.filter((g) => g.category === 'bottom').map((bottom) => {
-      const family = bottom.family === 'denim' ? 'denim' : 'black';
-      const [score, title, reason, pairingMood] = pairings[top.family][family];
-      return { topId: top.id, bottomId: bottom.id, score, title, reason, mood: pairingMood };
-    }),
-  ).filter((look) => (mood === 'all' || look.mood === mood)
+  return ownedCombinations().map(describeOutfit).filter((look) => look.status === 'recommended' && (mood === 'all' || look.mood === mood)
     && (!locked || (locked.category === 'top' ? look.topId : look.bottomId) === locked.id))
     .sort((a, b) => b.score - a.score || a.topId.localeCompare(b.topId));
+}
+
+export function ownedCombinations(): Outfit[] {
+  return wardrobe.filter(g => g.category === 'top').flatMap(top =>
+    wardrobe.filter(g => g.category === 'bottom').map(bottom => ({ topId: top.id, bottomId: bottom.id })));
 }
 
 export function describeOutfit(outfit: Outfit): Recommendation {
   if (!validOutfit(outfit)) throw new Error('Outfit must contain known top selections and one known bottom.');
   if (outfitMode(outfit) === 'short') return {
-    ...outfit, title: 'One tee. Your way.', mood: 'everyday', score: 0,
+    ...outfit, title: 'Short sleeves on hold', mood: 'everyday', score: 0, status: 'unconfirmed',
+    principle: 'Colour assessment pending', focalPoint: 'Cannot assess an unsupplied colour',
     reason: 'One illustrative short-sleeve tee with bare forearms, plus your selected trousers. The half-sleeve garment and colours have not been supplied; the reference image does not establish ownership.',
   };
-  const result = recommendations().find((r) => r.topId === outfit.topId && r.bottomId === outfit.bottomId);
+  const top = getGarment(outfit.topId), bottom = getGarment(outfit.bottomId);
+  const result = pairings[top.family]?.[bottom.family === 'denim' ? 'denim' : 'black'];
   if (!result) throw new Error('Outfit must contain one known top and one known bottom.');
-  return outfitMode(outfit) === 'long' ? result : {
-    ...result, ...outfit, title: `${result.title}, layered`,
-    reason: `Two explicitly selected tops: ${outfitLabel(outfit)}. The outer is an illustrative reference, not confirmed inventory. Half-sleeve garment details and colours are still needed.`,
+  return outfitMode(outfit) === 'long' ? { ...outfit, ...result } : {
+    ...result, ...outfit, title: 'Layering on hold', score: 0, status: 'unconfirmed',
+    principle: 'Full palette not confirmed', focalPoint: 'Cannot assess the outer colour',
+    reason: `Two explicitly selected tops: ${outfitLabel(outfit)}. Not recommended: the outer is an illustrative reference, not confirmed inventory. Half-sleeve garment details and colours are still needed.`,
   };
 }
 

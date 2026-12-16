@@ -5,8 +5,14 @@ It preserves the actual brief, attempts, failures, decisions and limits as a
 readable project story for later video-script research.
 
 Canonical editable input: [manuscript.json](manuscript.json).
-The working manuscript now contains twenty-six entries, cutoff
-2026-12-17T04:00:38+05:30. The newest scene records the short-only unknown
+The working manuscript now contains twenty-seven entries, cutoff
+2026-12-17T04:30:44+05:30. The newest scene follows the owner's rejection of
+the charcoal-led look, practical colour/focal-point curation, twelve reviewed
+pairs and four held ones. It separates historical validity from stylist
+approval, including old capsule restoration, and records the actual outdated
+title assertions and disposable Edge launch failure before complete local
+qualification. This scene does not yet claim the new source's public release.
+The preceding scene records the short-only unknown
 reference's historical-key collision, the real hosted keyboard-focus failure,
 its repair and exact-source public follow-up. The preceding scene records publication
 of the visual gallery,31 independent public cases in one run,12 exact

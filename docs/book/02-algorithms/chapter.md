@@ -16,16 +16,20 @@ one owned top ID and one owned bottom ID. That is the algorithm's invariant:
 filtering and sorting may remove or reorder candidates, but must never invent
 a garment or exchange the two categories.
 
-`recommendations` first filters the inventory into categories, then uses
-`flatMap` and `map` to construct the pairs. For each pair it looks up a small
-authored rule containing a score, title, explanation and mood. The score is a
+`ownedCombinations` filters the inventory into categories, then uses
+`flatMap` and `map` to construct all sixteen pairs. `describeOutfit` looks up
+an authored review with a title, explanation, mood, colour principle, focal
+point and eligibility. `recommendations` admits only the twelve reviewed
+pairs before applying the user's mood and lock. Four held pairs remain
+valid manual choices, not fallback recommendations. The score is a
 relative editorial ranking. It is not a measured probability, a fit score or an
 objective assessment of beauty; the visitor sees the explanation rather than
 a scientific-looking percentage.
 
 Rules describe visible relationships. White with washed blue is a clean
 light-and-blue contrast. Sand with black is a warm top anchored by a dark
-bottom. Lilac with faded blue is a softer cool palette. These are explicit
+bottom. Lilac with faded blue is a valid softer palette, but is currently
+held from the owner's stronger-character edit. These are explicit
 styling judgments, not conclusions produced by a remote model or knowledge of
 the owner's destination.
 
@@ -34,8 +38,8 @@ the owner's destination.
 ### Worked example CH02-W01: minimal with sand locked
 
 Start with `sand-tee` selected and the top lock enabled. The generator still
-forms the sixteen candidate pairs. The lock removes the fourteen pairs whose top is
-not sand. The `minimal` mood then removes the sand-and-denim pair, which is
+forms sixteen candidates and admits twelve. The lock removes the ten admitted
+pairs whose top is not sand. The `minimal` mood then removes the sand-and-denim pair, which is
 classified as everyday. One result remains: sand with black cargos, titled
 "Grounded in sand."
 
@@ -49,8 +53,23 @@ and keeping a look are separate choices.
 Keep the minimal mood but lock the red top. Both red rules are statement
 pairings, so the intersection is empty. A misleading implementation might
 silently unlock the top, change the mood, or fall back to an unrelated pair.
-V1 instead displays "No matching pairings" and disables the two suggestion
+The current UI displays "No matching curated pairings" and disables the two suggestion
 buttons. The current outfit remains available to select and save.
+
+### Changed-condition retry CH02-R02: taste changes, ownership does not
+
+Lock charcoal without any mood restriction. Both charcoal pairs are held,
+so no recommendation is returned even though Collection still permits either
+manual outfit. Now restore an older fourteen-outfit travel snapshot. Validating
+it against the twelve current recommendations would incorrectly reject genuine
+owned history. `validateLife` instead uses the sixteen `ownedCombinations`
+keys. The old snapshot restores; a new fourteen-day no-repeat request can cover
+only twelve approved looks and explicitly reports its shortfall.
+
+This distinction is a data invariant, not a second aesthetic algorithm:
+**valid historical outfit does not imply currently endorsed outfit**.
+Domain cases cover both sides. The [practical chapter](../06-practical/chapter.md#colour-eligibility)
+shows why an unknown outer must not inherit a base pair's approval.
 
 <a id="ch02-q01"></a>
 **CH02-Q01.** Why is an empty result better than a plausible recommendation

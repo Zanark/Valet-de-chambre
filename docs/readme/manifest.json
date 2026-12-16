@@ -1,12 +1,12 @@
 {
-  "renderedAt": "2026-12-16T21:54:08.621Z",
+  "renderedAt": "2026-12-16T23:00:44.478Z",
   "browser": "Installed Microsoft Edge 159.0.4402.55; disposable context",
   "method": "Local HTML/CSS capture and Pillow WebP encoding; existing public-safe images; no image-generation calls",
   "source": "docs/readme/magazine.html",
   "inputs": {
     "docs/readme/magazine.html": {
-      "bytes": 12556,
-      "sha256": "3e827cecd86ebc46ae7b65a37ac043682d7110f385c2f68dd65f1df5655d9581"
+      "bytes": 12554,
+      "sha256": "6faf0a16518b2b39fcc05ccacd9946c704ea8ea8daf0e5ff093139b4ee963df7"
     },
     "public/editorial/black-cargos.webp": {
       "bytes": 10530,
@@ -36,17 +36,17 @@
       "bytes": 42308,
       "sha256": "44562ea68f18a3cfa3fb8e228785f210d435486fe07185917804048f46493cd1"
     },
-    "public/editorial/combinations/long/charcoal-tee--black-cargos.webp": {
-      "bytes": 33582,
-      "sha256": "35f4f9cf5cfc7db88c46775589eccf0cec0eee9e8efbbafef73960d2e3543b28"
-    },
-    "public/editorial/combinations/long/lilac-tee--blue-jeans.webp": {
-      "bytes": 39994,
-      "sha256": "ed576b7e5cd5074b9ace170d0154ec2452921e3a35c28dfc100bb38ece73391a"
+    "public/editorial/combinations/long/lilac-tee--black-cargos.webp": {
+      "bytes": 34920,
+      "sha256": "d682f33ac480d95cf3bd3ca9bbe396a85cf525dbcfb198710ce8d2b29ace6a42"
     },
     "public/editorial/combinations/long/olive-ribbed--black-cargos.webp": {
       "bytes": 42732,
       "sha256": "ea77bfb431e5d5cbe2e8357a5603b0ec581226754149e7cafe1358b44eb6ce73"
+    },
+    "public/editorial/combinations/long/red-tee--black-cargos.webp": {
+      "bytes": 36460,
+      "sha256": "b2cfe7a7327034f167d1e579b8f7398e754ce4fc18cac265115810b293740fcd"
     },
     "public/editorial/combinations/long/white-tee--blue-jeans.webp": {
       "bytes": 39620,
@@ -98,22 +98,22 @@
       "path": "docs/assets/readme/01-cover.webp",
       "width": 900,
       "height": 1350,
-      "bytes": 123170,
-      "sha256": "5a3ced9566d33cbc978a91f3ddc38e17116a6716e943d22a197645719ae211fc"
+      "bytes": 123224,
+      "sha256": "22b245f070ef322f365b494890bd2a617b7f341610dca4e55436c383cd46f8c8"
     },
     {
       "path": "docs/assets/readme/02-collection.webp",
       "width": 900,
       "height": 1350,
-      "bytes": 88282,
-      "sha256": "4cdd204737a308b8d1d6ba1f4a76afb9de12d9fe97406195468c880326c460fc"
+      "bytes": 85630,
+      "sha256": "17532b0e6d42ad475e0601f6a1026fb1ddd20ddda4d17710ac650418b9d21bec"
     },
     {
       "path": "docs/assets/readme/03-lookbook.webp",
       "width": 900,
       "height": 1350,
-      "bytes": 85326,
-      "sha256": "078f12fc942be78b9272a9b590ca1dc3caa1add44ef24451662cf01687ebd307"
+      "bytes": 86430,
+      "sha256": "76504999e9aa744390bd8b7817bb65d69161de98a4d5da5a3d34d8b31b1a8425"
     },
     {
       "path": "docs/assets/readme/04-rituals.webp",

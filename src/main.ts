@@ -76,8 +76,8 @@ app.innerHTML = `
             <p class="inventory-footer">ONLY WHAT YOU OWN. NO SHOPPING REQUIRED.</p>
           </section>
           <div class="outfit-column">
-            <section class="outfit-desk" aria-labelledby="current-title"><div class="look-photo" id="look-photo"></div><div class="look-shade"></div><div class="desk-heading"><p class="eyebrow" id="look-mode"></p><span>${wardrobe.length} OWNED PIECES / ${pairingCount} OWNED PAIRS</span></div><div class="outfit-caption"><p class="eyebrow">THE LOOK</p><h2 id="current-title"></h2><p id="current-description"></p></div><div class="look-bottom"><p id="look-disclosure"></p><button id="save-look" class="primary-button">Save this outfit</button></div><div class="selected-look" id="selected-look" aria-label="Selected garment references"></div></section>
-            <aside class="combinations" aria-labelledby="combination-title"><div id="combination-pages"><p class="eyebrow">CHOOSE A FASHION DIRECTION</p><h2 id="combination-title">Find your <em>style.</em></h2><p class="combination-note">Choose a visual card. Change owned pieces in Collection. Layered cards are references: your half-sleeve garment and colours are still pending.</p>${fashionDirections.map(style => `<button class="style-card" data-style="${style.id}" aria-pressed="false" aria-label="${style.name}. ${style.note} ${outfitMode(style.outfit) === 'long' ? 'Owned-piece pairing.' : 'Reference only, not confirmed.'}"><span class="style-art">${photograph(outfitImage(style.outfit), `Fictional ${style.name} illustration`, 'loading="lazy" width="600" height="800"')}</span><span class="style-info"><strong>${style.name}</strong><span>${style.note}</span><small>${outfitMode(style.outfit) === 'long' ? 'OWNED-PIECE PAIRING' : 'REFERENCE ONLY / NOT CONFIRMED'}</small></span></button>`).join('')}<p class="combination-note" id="combination-summary" aria-live="polite"></p></div><button class="primary-button" id="combination-preview">See this look &rarr;</button><nav id="combination-navigation" class="screen-pager" aria-label="Style gallery pages"></nav></aside>
+            <section class="outfit-desk" aria-labelledby="current-title"><div class="look-photo" id="look-photo"></div><div class="look-shade"></div><div class="desk-heading"><p class="eyebrow" id="look-mode"></p><span>${wardrobe.length} OWNED PIECES / ${pairingCount} CURATED PAIRS</span></div><div class="outfit-caption"><p class="eyebrow">THE LOOK</p><h2 id="current-title"></h2><p id="current-description"></p></div><div class="look-bottom"><p id="look-disclosure"></p><button id="save-look" class="primary-button">Save this outfit</button></div><div class="selected-look" id="selected-look" aria-label="Selected garment references"></div></section>
+            <aside class="combinations" aria-labelledby="combination-title"><div id="combination-pages"><p class="eyebrow">CHOOSE A FASHION DIRECTION</p><h2 id="combination-title">Find your <em>style.</em></h2><p class="combination-note">Colour-reviewed owned pairings only: a clear focal point, deliberate contrast or visible texture. Explore all ${pairingCount} picks in Styling.</p>${fashionDirections.map(style => `<button class="style-card" data-style="${style.id}" aria-pressed="false" aria-label="${style.name}. ${style.note} Colour-reviewed owned-piece pairing."><span class="style-art">${photograph(outfitImage(style.outfit), `Fictional ${style.name} illustration`, 'loading="lazy" width="600" height="800"')}</span><span class="style-info"><strong>${style.name}</strong><span>${style.note}</span><small>COLOUR-REVIEWED / OWNED PIECES</small></span></button>`).join('')}<p class="combination-note" id="combination-pending">Grunge/skater layering and short-only recommendations are paused until the half-sleeve garment and colours are supplied. Older studies remain in your archive.</p><p class="combination-note" id="combination-summary" aria-live="polite"></p></div><button class="primary-button" id="combination-preview">See this look &rarr;</button><nav id="combination-navigation" class="screen-pager" aria-label="Style gallery pages"></nav></aside>
             <aside class="stylist" aria-labelledby="stylist-title"><div class="stylist-heading"><p class="eyebrow">THE STYLING NOTES</p><h2 id="stylist-title">A good pairing<br>changes <em>everything.</em></h2></div><div class="stylist-controls"><label class="mood-label" for="mood">DRESSING FOR</label><select id="mood"><option value="all">Any kind of day</option><option value="everyday">Everyday easy</option><option value="minimal">Keep it minimal</option><option value="statement">A little statement</option></select><label class="lock-option"><input id="lock-piece" type="checkbox"> Keep my selected top</label></div><article id="recommendation" aria-live="polite"></article><div class="recommendation-actions"><button id="try-look" class="primary-button">Use this pairing <span aria-hidden="true">&rarr;</span></button><button id="next-look" class="secondary-button">Another idea <span aria-hidden="true">&circlearrowright;</span></button></div><p class="stylist-footnote">Authored colour &amp; silhouette suggestions. No live AI, fit prediction or occasion guarantee.</p></aside>
           </div>
         </div>
@@ -88,7 +88,15 @@ app.innerHTML = `
     </main>
   </div>
   <div class="toast" id="toast" role="status" hidden></div>
-  <dialog id="about-dialog" aria-labelledby="about-title"><button class="close-dialog" aria-label="Close information">&times;</button><div id="about-pages"><p class="eyebrow">A NOTE FROM THE EDITOR</p><h2 id="about-title">Your wardrobe.<br><em>A new perspective.</em></h2><p>${wardrobe.length} owned pieces: eight long sleeves, washed blue jeans and black cargos. The original five tops are L; the three new textured tops and both lower sizes are unknown.</p><p>Combine is a visual style gallery. Six directions use owned-piece pairings; grunge-inspired layers, skater-inspired layers and a single-short-sleeve study are references only. No half-sleeve garment or colours have been supplied. Earlier colour studies are preserved as unconfirmed history, not offered as available colours. The sixteen ranked owned pairings contain only one owned top and one bottom.</p><p>The realistic adults are fictional AI-generated models. New single-top sources follow the requested dusky/brown-skinned Indian adult casting. Earlier layered sources predate that direction and are not relabelled. Native textured studies retain generated waffle/rib pixels; masked palette derivatives change only selected cloth. These are approximate illustrations, not photographs of your actual garments, personal likenesses, try-ons or evidence of fit. Changing an outfit makes no generation calls. Source production used an image-generation tool, not local inference or verified free credits.</p><p>3D remains parked. Colours, texture, cut and proportions are approximate; sizing remains deferred. Add actual garment photographs in Your tools for faithful references.</p><p>Six private tools provide a photo board, actual-wear diary, daily planning and calendar, editable palette/cut matching, bounded travel capsules and purchase comparisons. These use local rules, not semantic image understanding or a weather forecast.</p><p>No account, analytics, remote photo uploads or runtime AI service. Photos stay in this browser's IndexedDB; they do not sync across devices. Clearing browser data can remove them. Export private tools and saved outfits separately. New inventory still requires a reviewed change; purchases are never added automatically.</p></div><nav id="about-navigation" class="screen-pager" aria-label="Information pages"></nav><button class="primary-button close-dialog-button">Back to the wardrobe</button></dialog>`;
+  <dialog id="about-dialog" aria-labelledby="about-title"><button class="close-dialog" aria-label="Close information">&times;</button><div id="about-pages"><p class="eyebrow">A NOTE FROM THE EDITOR</p><h2 id="about-title">Your wardrobe.<br><em>A new perspective.</em></h2>
+    <p>${wardrobe.length} owned pieces: eight long sleeves, washed blue jeans and black cargos. The original five tops are L; the three new textured tops and both lower sizes are unknown.</p>
+    <p>Six visual directions use colour-reviewed owned pieces. Twelve of the sixteen possible owned pairs are current recommendations, with a stated colour principle and focal point. Four softer or flatter pairings are held from this contrast-first edit, not declared universally wrong. Ranking is editorial, not an attractiveness percentage or scientific guarantee.</p>
+    <p>Grunge/skater layering and short-only recommendations are paused until the half-sleeve garment and colours are supplied. Earlier studies, manual choices and saved packing snapshots remain readable without becoming current recommendations. No half-sleeve colours are assumed.</p>
+    <p>The realistic adults are fictional AI-generated models. New single-top sources follow the requested dusky/brown-skinned Indian adult casting. Earlier layered sources predate that direction and are not relabelled. Native textured studies retain generated waffle/rib pixels; masked palette derivatives change only selected cloth. These are approximate illustrations, not photographs of your actual garments, personal likenesses, try-ons or evidence of fit. Changing an outfit makes no generation calls. Source production used an image-generation tool, not local inference or verified free credits.</p>
+    <p>3D remains parked. Colours, texture, cut and proportions are approximate; sizing remains deferred. Add actual garment photographs in Your tools for faithful references.</p>
+    <p>Six private tools provide a photo board, actual-wear diary, daily planning and calendar, editable palette/cut matching, bounded travel capsules and purchase comparisons. Daily, inspiration and new packing suggestions share the curated eligibility policy. Manual records remain personal history. These use local rules, not semantic image understanding or a weather forecast.</p>
+    <p>No account, analytics, remote photo uploads or runtime AI service. Photos stay in this browser's IndexedDB; they do not sync across devices. Clearing browser data can remove them. Export private tools and saved outfits separately. New inventory still requires a reviewed change; purchases are never added automatically.</p>
+    </div><nav id="about-navigation" class="screen-pager" aria-label="Information pages"></nav><button class="primary-button close-dialog-button">Back to the wardrobe</button></dialog>`;
 
 app.addEventListener('error', (event) => {
   if (!(event.target instanceof HTMLImageElement)) return;
@@ -145,7 +153,7 @@ function renderRecommendation(): void {
   const look = choices[recommendationIndex];
   document.querySelector<HTMLButtonElement>('#try-look')!.disabled = !look;
   document.querySelector<HTMLButtonElement>('#next-look')!.disabled = !look;
-  document.querySelector('#recommendation')!.innerHTML = look ? `<p class="pairing-kicker">PAIRING ${String(recommendationIndex + 1).padStart(2, '0')} / ${String(choices.length).padStart(2, '0')} &mdash; CURATED</p><h3>${look.title}</h3><p class="pairing-names">${getGarment(look.topId).name} + ${getGarment(look.bottomId).name}</p><p>${look.reason}</p>` : '<div class="no-pairing"><h3>No matching pairings.</h3><p>Try a different mood or unlock your top to explore more of your wardrobe.</p></div>';
+  document.querySelector('#recommendation')!.innerHTML = look ? `<p class="pairing-kicker">PAIRING ${String(recommendationIndex + 1).padStart(2, '0')} / ${String(choices.length).padStart(2, '0')} &mdash; COLOUR-REVIEWED</p><h3>${look.title}</h3><p class="pairing-names">${getGarment(look.topId).name} + ${getGarment(look.bottomId).name}</p><p><strong>${look.principle}.</strong> ${look.reason}</p><p><strong>Focal point:</strong> ${look.focalPoint}.</p>` : '<div class="no-pairing"><h3>No matching curated pairings.</h3><p>No reviewed outfit meets this selection. Try another mood or unlock the top; a held pairing will not be substituted.</p></div>';
   stylistPager = new ScreenPager(document.querySelector('#stylist-pages')!, document.querySelector('#stylist-navigation')!,
     { flatten: true, page: stylistPage, changed: page => { stylistPage = page; } });
 }
@@ -158,10 +166,13 @@ function renderOutfit(): void {
   document.querySelector('#current-description')!.textContent = outfitLabel(look);
   document.querySelector<HTMLElement>('.outfit-desk')!.dataset.bottom = look.bottomId;
   document.querySelector<HTMLElement>('.outfit-desk')!.dataset.mode = mode;
-  document.querySelector('#look-mode')!.textContent = mode === 'layered' ? 'TWO TOPS / YOUR LAYERED EDIT' : mode === 'short' ? 'ONE TOP / SHORT SLEEVES' : 'ONE TOP / LONG SLEEVES';
-  document.querySelector('#look-disclosure')!.textContent = mode === 'long'
-    ? 'FICTIONAL PALETTE STUDY / NOT YOUR EXACT GARMENTS OR FIT. FOOTWEAR: REFERENCE.'
-    : 'REFERENCE ONLY / HALF-SLEEVE GARMENT & COLOURS NOT SUPPLIED. NOT CONFIRMED INVENTORY.';
+  document.querySelector<HTMLElement>('.outfit-desk')!.dataset.stylingStatus = look.status;
+  document.querySelector('#look-mode')!.textContent = look.status === 'recommended' ? 'COLOUR-REVIEWED / ONE OWNED TOP'
+    : look.status === 'held' ? 'MANUAL SELECTION / NOT A STYLIST PICK' : 'REFERENCE HISTORY / NOT RECOMMENDED';
+  document.querySelector('#look-disclosure')!.textContent = look.status === 'recommended'
+    ? 'AUTHORED COLOUR EDIT / FICTIONAL APPROXIMATION, NOT YOUR EXACT GARMENTS OR FIT. FOOTWEAR: REFERENCE.'
+    : look.status === 'held' ? `NOT A CURRENT RECOMMENDATION / ${look.reason}`
+      : 'NOT RECOMMENDED / HALF-SLEEVE GARMENT & COLOURS NOT SUPPLIED. REFERENCE ONLY.';
   const desk = document.querySelector<HTMLElement>('#selected-look')!;
   desk.dataset.top = look.topId;
   desk.dataset.bottom = look.bottomId;
@@ -170,21 +181,20 @@ function renderOutfit(): void {
     `Fictional ${mode === 'layered' ? 'two-top layered' : 'single-top'} palette study: ${outfitLabel(look)}. Not your exact garments or fit.`, 'width="600" height="800"');
   const saved = preferences.saved.some((item) => outfitKey(item) === outfitKey(look));
   const saveButton = document.querySelector<HTMLButtonElement>('#save-look')!;
-  saveButton.innerHTML = `${saved ? 'Outfit saved' : 'Save this outfit'} <span aria-hidden="true">${saved ? '&check;' : '&hearts;'}</span>`;
+  saveButton.innerHTML = `${saved ? 'Outfit saved' : look.status === 'recommended' ? 'Save this outfit' : 'Save manual study'} <span aria-hidden="true">${saved ? '&check;' : '&hearts;'}</span>`;
   saveButton.disabled = saved;
   renderCombinations();
   renderGarments();
 }
 
 function renderCombinations(): void {
-  const look = preferences.outfit, mode = outfitMode(look);
+  const look = preferences.outfit, review = describeOutfit(look);
   for (const style of fashionDirections) {
     document.querySelector(`[data-style="${style.id}"]`)!.setAttribute('aria-pressed', String(outfitKey(style.outfit) === outfitKey(look)));
   }
-  document.querySelector('#combination-summary')!.textContent = mode === 'layered'
-    ? 'Two-top reference selected. The outer shown is illustrative; no half-sleeve colour is confirmed.'
-    : mode === 'short' ? 'Single-short-sleeve reference selected. Garment and colours are not supplied.'
-      : 'One owned long-sleeve top selected. No extra top has been added.';
+  document.querySelector('#combination-summary')!.textContent = review.status === 'recommended'
+    ? `${review.principle}. Focal point: ${review.focalPoint}.`
+    : `Not a current stylist pick. ${review.reason}`;
   combinationPager?.refresh();
 }
 
@@ -205,7 +215,7 @@ function renderSaved(): void {
   savedPager?.dispose();
   document.querySelector('#saved-count')!.textContent = String(preferences.saved.length);
   document.querySelector<HTMLButtonElement>('#export-looks')!.disabled = preferences.saved.length === 0;
-  document.querySelector('#saved-grid')!.innerHTML = preferences.saved.length ? preferences.saved.map((look) => `<article class="saved-card"><div class="saved-art">${photograph(outfitImage(look), outfitLabel(look), 'loading="lazy"')}</div><p class="eyebrow">${outfitMode(look) === 'long' ? 'FROM YOUR COLLECTION' : 'INCLUDES AN UNCONFIRMED REFERENCE'}</p><h3>${describeOutfit(look).title}</h3><p>${outfitLabel(look)}</p><div class="saved-actions"><button class="secondary-button" data-wear-saved="${look.id}">Use this outfit <span aria-hidden="true">&rarr;</span></button><button class="remove-button" data-remove="${look.id}" aria-label="Remove ${describeOutfit(look).title} from saved outfits">&times;</button></div></article>`).join('')
+  document.querySelector('#saved-grid')!.innerHTML = preferences.saved.length ? preferences.saved.map((look) => `<article class="saved-card"><div class="saved-art">${photograph(outfitImage(look), outfitLabel(look), 'loading="lazy"')}</div><p class="eyebrow">${describeOutfit(look).status === 'recommended' ? 'COLOUR-REVIEWED / OWNED PIECES' : 'MANUAL ARCHIVE / NOT A CURRENT RECOMMENDATION'}</p><h3>${describeOutfit(look).title}</h3><p>${outfitLabel(look)}</p><div class="saved-actions"><button class="secondary-button" data-wear-saved="${look.id}">Use this outfit <span aria-hidden="true">&rarr;</span></button><button class="remove-button" data-remove="${look.id}" aria-label="Remove ${describeOutfit(look).title} from saved outfits">&times;</button></div></article>`).join('')
     : '<div class="saved-empty"><p class="eyebrow">AN ARCHIVE OF YOUR OWN</p><h3>A good outfit is<br><em>worth remembering.</em></h3><p>Build a pairing, then save it for another day.</p><button class="primary-button" data-nav="studio">Explore your wardrobe &rarr;</button></div>';
   savedPager = new ScreenPager(document.querySelector('#saved-grid')!, document.querySelector('#saved-pages')!,
     { page: savedPage, changed: page => { savedPage = page; } });

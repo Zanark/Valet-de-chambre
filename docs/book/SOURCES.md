@@ -6,7 +6,7 @@ source hashes; this register explains what those bytes support and do not suppor
 
 | ID | Source | Supports | Limit |
 |---|---|---|---|
-| S01 | `src/wardrobe.ts`: wardrobe, recommendations, validOutfit | Ten owned records, unknown new sizes, category invariant, finite pair generation and authored rules | No scientific color or fit accuracy |
+| S01 | `src/wardrobe.ts`: wardrobe, ownedCombinations, recommendations, describeOutfit, validOutfit | Ten owned records, sixteen possible/twelve curated pairs, explicit review status, unknown sizes and authored explanations | No scientific color, attractiveness or fit guarantee |
 | S02 | `src/main.ts`: wear, renderRecommendation, persist, photograph and image error handler | Magazine entry, centered selection-dependent palette preview, tabs and visible failures | A DOM update or realistic picture is not a physical fit check |
 | S03 | `src/studio.ts`: clothSurface, createFigure, setOutfit | Historical V1 ring meshes, named bones and ownership | Parked; not imported by the current UI |
 | S04 | `src/storage.ts`: loadPreferences, savePreferences | Validated browser-local preferences and surfaced errors | No cross-tab reconciliation or cross-device sync |
@@ -27,6 +27,21 @@ The initial garment scope comes from the owner's actual brief and seven supplied
 images. Reference image files and raw chat are deliberately omitted from the
 public corpus; public facts are the garment descriptions and explicit V1 limits.
 No private cross-project architecture or social content is a source.
+
+S24 - Colour eligibility, 17 December 2026: the current working changes to
+`src/wardrobe.ts`, `src/fashion.ts`, `src/life.ts`, `src/main.ts`,
+`src/tools.ts`, affected domain/browser tests and `docs/STYLE-DIRECTIONS.md`
+support the sixteen-pair review, twelve recommendations, four held pairs and
+paused unconfirmed-layer advice. The existing sixteen single-top previews were
+actually reviewed together; no new images were generated. `ownedCombinations`
+keeps historical capsule validation independent of editorial eligibility.
+The fashion report records the two actually read colour-guidance articles,
+their URLs and limits. They inform authored value, saturation, texture and
+focal-point judgments, not universal attractiveness, exact fabrics or owner
+approval. The final complete local run passes build/23 units/all32 browser
+cases, after an independently checked pre-context Edge-launch failure.
+Exact public publication is recorded separately in the combination receipt.
+Book/journal rendering and further PDF-page review remain explicitly deferred.
 
 S17 - README presentation, 16 December 2026: `README.md`,
 `docs/readme/magazine.html`, `scripts/render-readme.mjs` and

@@ -6,9 +6,13 @@ import { bounds, click, enter, fill, openTools, screen, select, tool } from './v
 const photo = path.join(process.cwd(), 'public', 'editorial', 'lilac-tee.webp');
 
 test('unconfirmed layered references survive boards, diary edits and calendar reloads without colour choices', async ({ page }) => {
+  await page.addInitScript(() => {
+    if (!localStorage.getItem('valet-wardrobe-v1')) localStorage.setItem('valet-wardrobe-v1', JSON.stringify({
+      outfit: { topId: 'grey-ribbed', bottomId: 'black-cargos', layered: true }, saved: [], theme: 'light',
+    }));
+  });
   await page.goto('./'); await enter(page);
-  await page.locator('.panel-tabs [data-panel=combinations]').click();
-  await click(page, page.locator('[data-style=grunge]'));
+  await expect(page.locator('.outfit-desk')).toHaveAttribute('data-styling-status', 'unconfirmed');
   await page.locator('[data-nav=tools]').click();
   await fill(page, page.locator('#board-form input'), 'Unconfirmed layered study');
   await click(page, page.locator('#board-form button'));

@@ -1,4 +1,4 @@
-import { getGarment, outfitCombinations, outfitKey, recommendations, validOutfit, wardrobe, type Garment, type Mood, type Outfit, type Recommendation } from './wardrobe';
+import { getGarment, outfitCombinations, outfitKey, ownedCombinations, recommendations, validOutfit, wardrobe, type Garment, type Mood, type Outfit, type Recommendation } from './wardrobe';
 export { outfitKey } from './wardrobe';
 
 export type WearEntry = Outfit & {
@@ -31,7 +31,7 @@ const record = (v: unknown): v is Record<string, unknown> => !!v && typeof v ===
 const list = (v: unknown, max: number, check: (v: unknown) => boolean): boolean => Array.isArray(v) && v.length <= max && v.every(check);
 const garmentId = (v: unknown): v is string => wardrobe.some(g => g.id === v);
 const pairKeys = new Set(outfitCombinations().map(outfitKey));
-const ownedPairKeys = new Set(recommendations().map(outfitKey));
+const ownedPairKeys = new Set(ownedCombinations().map(outfitKey));
 const hex = (v: unknown): v is string => typeof v === 'string' && /^#[\da-f]{6}$/i.test(v);
 export const photoData = (v: unknown): v is string => typeof v === 'string' && v.length <= 900_000
   && /^data:image\/(?:jpeg|png|webp);base64,[A-Za-z0-9+/]+={0,2}$/.test(v);

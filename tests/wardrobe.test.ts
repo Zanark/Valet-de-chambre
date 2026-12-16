@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { describeOutfit, outfitCombinations, outfitImage, outfitKey, outfitMode, recommendations, shortSleeveReference, validOutfit, wardrobe } from '../src/wardrobe';
+import { describeOutfit, outfitCombinations, outfitImage, outfitKey, outfitMode, ownedCombinations, recommendations, shortSleeveReference, validOutfit, wardrobe } from '../src/wardrobe';
+import { fashionDirections } from '../src/fashion';
 import { initialPreferences, loadPreferences, savePreferences } from '../src/storage';
 import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
@@ -12,13 +13,28 @@ describe('owned inventory and pairings', () => {
     expect(wardrobe.filter((g) => g.category === 'bottom')).toHaveLength(2);
     expect(wardrobe.filter((g) => g.category === 'bottom').every((g) => g.size === null)).toBe(true);
   });
-  it('ranks all sixteen unique owned combinations with real explanations', () => {
+  it('recommends only reviewed pairs with an explicit colour principle and focal point', () => {
     const looks = recommendations();
-    expect(looks).toHaveLength(16);
-    expect(new Set(looks.map((g) => `${g.topId}/${g.bottomId}`)).size).toBe(16);
+    expect(looks).toHaveLength(12);
+    expect(new Set(looks.map(outfitKey)).size).toBe(12);
     expect(looks.every(validOutfit)).toBe(true);
-    expect(looks[0].topId).toBe('white-tee');
+    expect(looks.every(l => l.status === 'recommended' && l.principle && l.focalPoint)).toBe(true);
+    expect(looks[0].topId).toBe('red-tee');
     expect(describeOutfit({ topId: 'sand-tee', bottomId: 'black-cargos' }).reason).toContain('Black grounds');
+  });
+  it('withholds the rejected charcoal direction and unknown layers without invalidating manual history', () => {
+    const looks = recommendations().map(outfitKey);
+    for (const outfit of ownedCombinations()) {
+      const review = describeOutfit(outfit);
+      expect(looks.includes(outfitKey(outfit))).toBe(review.status === 'recommended');
+    }
+    expect(recommendations('all', { category: 'top', id: 'charcoal-tee' })).toEqual([]);
+    const rejected = { topId: 'charcoal-tee', bottomId: 'blue-jeans', layered: true };
+    expect(validOutfit(rejected)).toBe(true);
+    expect(describeOutfit(rejected)).toMatchObject({ status: 'unconfirmed', score: 0 });
+    expect(describeOutfit({ ...rejected, layered: false }).status).toBe('held');
+    expect(fashionDirections.every(d => describeOutfit(d.outfit).status === 'recommended')).toBe(true);
+    expect(fashionDirections.some(d => outfitMode(d.outfit) !== 'long')).toBe(false);
   });
   it('respects top locks and mood filters including an empty intersection', () => {
     expect(recommendations('all', { category: 'top', id: 'red-tee' })).toHaveLength(2);

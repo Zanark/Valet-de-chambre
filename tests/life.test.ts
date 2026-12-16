@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { addWear, assessPurchase, buildCapsule, dailyLooks, initialLife, matchInspiration, outfitKey, today, validateLife } from '../src/life';
-import { recommendations, wardrobe } from '../src/wardrobe';
+import { ownedCombinations, recommendations, wardrobe } from '../src/wardrobe';
 
 describe('private daily wardrobe rules', () => {
   it('excludes laundry, blocked pairs, skipped ideas and the previous recorded top without inventing substitutes', () => {
@@ -10,14 +10,14 @@ describe('private daily wardrobe rules', () => {
     state.blocked = ['sand-tee--blue-jeans'];
     state.skipped = [{ date: '2020-01-02', key: 'lilac-tee--blue-jeans' }];
     const looks = dailyLooks(state, '2020-01-02', 'all', true);
-    expect(looks.map(l => l.topId).sort()).toEqual(['brown-waffle', 'charcoal-tee', 'grey-ribbed', 'olive-ribbed', 'red-tee']);
+    expect(looks.map(l => l.topId).sort()).toEqual(['brown-waffle', 'olive-ribbed', 'red-tee']);
     state.laundry.push('blue-jeans');
     expect(dailyLooks(state, '2020-01-02', 'all', false)).toEqual([]);
   });
   it('keeps future calendar plans out of prior-top exclusion and refuses duplicate/future wear records', () => {
     const state = initialLife();
     state.plans = [{ date: '2030-01-01', topId: 'white-tee', bottomId: 'black-cargos', note: '' }];
-    expect(dailyLooks(state, '2020-01-02', 'all', true)[0].topId).toBe('white-tee');
+    expect(dailyLooks(state, '2020-01-02', 'all', true).some(l => l.topId === 'white-tee')).toBe(true);
     const entry = { id: 'e', topId: 'white-tee', bottomId: 'blue-jeans', date: today(), occasion: '', note: '', verdict: 'again' as const, favorite: false };
     addWear(state, entry);
     expect(() => addWear(state, { ...entry, id: 'duplicate' })).toThrow('already logged');
@@ -53,7 +53,8 @@ describe('transparent inspiration and purchase checks', () => {
   it('matches an editable palette with owned pieces, flags named missing items and respects availability', () => {
     const state = initialLife();
     const result = matchInspiration(state, '#d3bfdd', '#7890a8', 'relaxed', 'A blazer with boots');
-    expect(outfitKey(result.matches[0])).toBe('lilac-tee--blue-jeans');
+    expect(outfitKey(result.matches[0])).toBe('white-tee--blue-jeans');
+    expect(result.matches.map(outfitKey)).not.toContain('lilac-tee--blue-jeans');
     expect(result.missing).toEqual(['blazer', 'boots']);
     state.laundry = ['lilac-tee'];
     expect(matchInspiration(state, '#d3bfdd', '#7890a8', 'utility', '').matches.every(l => l.topId !== 'lilac-tee')).toBe(true);
@@ -86,7 +87,7 @@ describe('private backup trust boundary', () => {
   it('round-trips the expanded laundry, blocked pairs and ten-piece packing snapshot', () => {
     const state = initialLife();
     const capsule = buildCapsule(state, { days: 14, limit: 10, topWears: 2, bottomWears: 7, repeat: false, mood: 'all' });
-    expect(capsule.outfits).toHaveLength(14);
+    expect(capsule.outfits).toHaveLength(12);
     expect(capsule.garments).toHaveLength(9);
     expect(capsule.outfits.some(g => g.topId === 'olive-ribbed')).toBe(true);
     state.capsules = [{ ...capsule, id: 'expanded', name: 'Layered trip plus a spare', garments: wardrobe.map(g => g.id) }];
@@ -94,6 +95,14 @@ describe('private backup trust boundary', () => {
     state.blocked = recommendations().map(outfitKey);
     expect(validateLife(JSON.parse(JSON.stringify(state)))).toEqual(state);
     expect(dailyLooks(state, '2020-01-02', 'all', false)).toEqual([]);
+  });
+  it('restores a historical sixteen-pair capsule without promoting its held pairs into new suggestions', () => {
+    const state = initialLife();
+    state.capsules = [{ id: 'historical', name: 'Earlier edit', requested: 14, possible: 16,
+      garments: wardrobe.map(g => g.id), outfits: ownedCombinations().slice(0, 14) }];
+    expect(validateLife(JSON.parse(JSON.stringify(state)))).toEqual(state);
+    expect(buildCapsule(initialLife(), { days: 14, limit: 10, topWears: 2, bottomWears: 7, repeat: false, mood: 'all' }).outfits).toHaveLength(12);
+    expect(dailyLooks(state, '2020-01-02', 'all', false).every(l => l.status === 'recommended')).toBe(true);
   });
   it('rejects invalid photo URLs, broken garment references and duplicated calendar identities', () => {
     expect(validateLife(initialLife()).version).toBe(1);

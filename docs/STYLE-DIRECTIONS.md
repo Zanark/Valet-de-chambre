@@ -5,6 +5,47 @@ scientific classifier or mutually exclusive cultural identities. Garment
 examples below use the ten confirmed owned pieces. Shoes, accessories,
 jackets and half-sleeve colours have not been established as inventory.
 
+## Current edit: considered colour, not every possible pair
+
+The owner rejected the similar-depth charcoal-led layered example as having
+"no character at all", then asked for combinations supported by fashion colour
+theory. This is a project-specific taste correction, not proof that charcoal
+and blue are inherently incompatible. All sixteen owned pairs were reviewed
+against the existing single-top contact sheet. Twelve are now recommended;
+four remain selectable manually but are held from the stylist.
+
+The practical checks are **value** (light versus dark), **saturation**
+(muted versus vivid), warm/cool balance, visible texture and a clear focal
+point [R6, R7]. A neutral bottom does not automatically make every top a good
+recommendation. Closely related values need a deliberate source of interest.
+These are authored judgments using approximate images and colour swatches,
+not measured fabrics, calibrated colour analysis or mathematical beauty.
+
+| Owned top | Black cargos | Washed blue jeans |
+| --- | --- | --- |
+| Brick red | Recommend: saturated warm focal top, quiet dark anchor | Recommend: brick warmth against cooler, lighter denim |
+| Sand | Recommend: clear warm-light/dark contrast | Recommend: warm neutral against cool denim |
+| Brown waffle | Recommend, lower priority: waffle/Henley detail carries a close dark palette | Recommend: warm textured brown against lighter cool blue |
+| Grey-white rib | Recommend: light/dark definition plus rib texture | Hold: compatible but softer than this edit's stronger definition |
+| Olive rib | Recommend: muted earth colour and texture framed by black | Recommend, lower priority: restrained earth/denim balance, less contrast |
+| Lilac | Recommend: a soft coloured focal top sharply framed by black | Hold: valid soft palette, not the stronger-character direction requested |
+| Cloud white | Recommend: deliberate graphic light/dark contrast | Recommend: clean light top against visibly blue denim |
+| Charcoal | Hold: inadequate value/texture separation in these studies | Hold: withdrawn from this contrast-first edit after the charcoal-led rejection, not a universal ban |
+
+Styling, daily suggestions, inspiration matches and newly generated capsules
+share this eligibility decision. A lock with no approved pairing yields an
+explicit empty result, not a held fallback. Twelve is the curated pool, while
+sixteen remains the ownership/compatibility pool. Historical capsule backups
+and actual-wear records must not become invalid when editorial taste changes.
+
+Every half-sleeve-dependent study is **unconfirmed**, including a neutral
+reference with no colour field. Its unknown outer cannot inherit approval
+from an otherwise good inner/trouser base. Those recommendation cards are
+paused; old saves still say "Layering on hold" or "Short sleeves on hold".
+No new imagery was generated for this correction. The sixteen existing
+single-top pictures were inspected together; that is bounded editorial
+review, not owner appearance acceptance.
+
 ## What the layered reference actually represents
 
 The usual term is **grunge**, rather than "grunger". Calling the supplied
@@ -25,19 +66,19 @@ an illustrative reference awaiting garment details.
 | Direction | What makes it different | Example using confirmed pieces | Honest boundary |
 | --- | --- | --- | --- |
 | Minimal casual | Restrained colour and a simple, unfussy silhouette; fewer competing details [R3] | Cloud-white long sleeve + black cargos | The pockets add utility. This is casual minimalism, not tailored quiet luxury. |
-| Normcore / everyday basics | Intentionally ordinary, comfortable basics rather than a conspicuous fashion statement [R4] | Cloud-white or grey-white long sleeve + washed blue jeans | Related to minimalism, but ordinary ease is the point, not expensive fabric or a luxury label. |
+| Normcore / everyday basics | Intentionally ordinary, comfortable basics rather than a conspicuous fashion statement [R4] | Cloud-white long sleeve + washed blue jeans | Related to minimalism, but ordinary ease is the point, not expensive fabric or a luxury label. |
 | Utility-inspired casual | Practical pocket detail, relaxed trousers and a functional visual language [R5] | Olive ribbed long sleeve + black cargos | Cargo pockets do not establish technical performance, protective workwear or military clothing. |
-| Dark tonal | Related dark neutrals, with texture/lightness separating the pieces [R6] | Charcoal long sleeve + black cargos | Charcoal and black are near-tonal, not an exact dye match. No new black shirt is assumed. |
+| Textured darks | Close dark neutrals need visible surface or value separation [R6] | Brown waffle Henley + black cargos | Texture carries this lower-priority pairing; the flatter charcoal/black study is held. Neither is an exact dye match. |
 | Texture-led casual | Rib or waffle fabric supplies interest instead of a print; a styling technique, not a separate subculture [R6] | Brown waffle long sleeve + washed blue jeans; grey rib + black cargos | Existing generated texture is approximate; the actual supplied garment remains the reference. |
-| Colour-accent casual | One coloured top is the focal point against a quieter bottom; an authored palette direction, not a historical movement | Brick-red long sleeve + black cargos; lilac + washed denim for a softer version | A red top does not turn the outfit into punk, and lilac does not establish a separate fashion identity. |
+| Colour-accent casual | One coloured top is the focal point against a quieter bottom; an authored palette direction, not a historical movement | Brick-red or lilac long sleeve + black cargos | A red top does not turn the outfit into punk, and lilac does not establish a separate fashion identity. |
 | Grunge-inspired layers | A short sleeve over a long sleeve, interpreted through the grunge/alternative lineage [R1, R2] | Grey rib + black cargos are the confirmed base; outer still unconfirmed | Reference-only until the half-sleeve garment and colours are supplied. Do not invent flannel, distressed jeans or boots. |
 | Skater-inspired layers | Relaxed denim, visible layered sleeves and an easy silhouette, drawing on the skate connection [R2] | Charcoal long sleeve + washed blue jeans are the confirmed base; outer still unconfirmed | A fashion illustration, not proof of skate-specific clothing, footwear or activity. |
 
-**Recommended gallery structure:** use visual style cards, not a colour
-dropdown. Distinguish the six owned-piece directions from the two
-reference-only layered directions. Keep a single-short-sleeve silhouette
-study available as an explicitly unconfirmed reference, not another owned
-shirt. Actual owned garments continue to be selected through Collection.
+**Current gallery structure:** six colour-reviewed owned-piece visual cards,
+not a colour dropdown. The two layered directions and single-short-sleeve
+study remain researched possibilities, but their recommendation cards are
+paused until actual garment details are supplied. Historical studies remain
+readable. Actual owned garments continue to be selected through Collection.
 These are proposed product labels, not a claim that the owner selected each
 one or that every style needs a different garment.
 
@@ -95,6 +136,12 @@ silently deleting or relabelling them as confirmed inventory.
   Related-colour, texture and lightness sections read. Its useful distinction
   is between an aesthetic comparison and exact colour or body-shape claims.
   https://thevou.com/blog/tonal-dressing-style-guide-men/
+- **R7 — Seymour Maison, "Color Theory for Men's Wardrobes" (May 2026).**
+  Full article read for practical value, saturation, focal-point and texture
+  discussion. Absolute neutral-family/greyscale guarantees and complexion
+  diagnosis are not adopted. Neither source proves personal attractiveness;
+  no WCAG text-contrast threshold is used to judge garments.
+  https://www.seymourmaison.com/journal/color-theory-for-mens-wardrobes/
 
 MR PORTER's long-sleeve and utility guides also appeared in search, but full
 article access was not established; the long-sleeve fetch returned HTTP 403.

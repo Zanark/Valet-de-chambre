@@ -1,12 +1,47 @@
 # One top means one top
 
 > **Current correction, 17 December 2026:** the owner rejected the dropdown
-> interaction and clarified that half-sleeve colours have not been supplied.
-> Combine is now a visual fashion gallery. The independent-colour release
+> interaction, clarified that half-sleeve colours have not been supplied,
+> then requested a stricter colour-grounded edit. Combine now offers six
+> reviewed owned-piece directions, not unconfirmed layers. The independent-colour release
 > below remains historical evidence, not the current availability contract.
 > See [the source-backed fashion comparison](STYLE-DIRECTIONS.md).
 
-## Visual fashion gallery follow-up
+## Colour-curation correction
+
+The rejected charcoal-led layered example no longer receives the flattering
+title or score of its inner/bottom base. `describeOutfit` separately describes
+recommended, held and unconfirmed states. All sixteen owned pairs remain valid,
+but `recommendations` admits twelve reviewed pairs only. The shared filter
+also governs daily planning, inspiration and new capsule generation.
+See [the full sixteen-pair review and sources](STYLE-DIRECTIONS.md).
+
+Six approved gallery cards replace the earlier nine choices. Textured darks
+uses brown waffle/black rather than flat charcoal/black. Layering and short-only
+recommendations are paused until the actual outer and colours are known.
+Saved manual studies remain usable with explicit non-recommendation labels;
+diary/calendar history is not deleted or rewritten to match present taste.
+
+Ownership and editorial approval are separate sets. `ownedCombinations`
+contains sixteen pairs for schema validation. A historical fourteen-outfit
+packing snapshot therefore still restores after the recommended pool shrinks
+to twelve. New no-repeat packing can truthfully report a shortfall rather than
+quietly reintroduce a held look.
+
+The original browser assertions expected earlier editorial titles; updating
+those expectations retained save/reload and keyboard behavior. A subsequent
+disposable Edge launch closed before its storage-error case could start. The
+unchanged isolated case then passed. The final complete run passed build,
+23 units and all32 browser cases in one run. This local checkpoint is not
+yet an exact-source public-deployment receipt.
+
+The image-only README now shows twelve curated pairs on its cover and
+approved lilac/black and red/black examples instead of held studies. The
+existing local renderer passed all five pages; the three changed pages
+(cover, collection, colour stories) were actually inspected. Its total is
+523008 bytes. This is README-image review, not resumed book/PDF review.
+
+## Historical visual fashion gallery follow-up
 
 Nine keyboard-accessible, pressed-state cards replace the four garment/mode
 dropdowns. Minimal casual, everyday normcore, utility casual, dark tonal,
