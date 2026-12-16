@@ -23,6 +23,11 @@ layered sources are reused without skin recolouring or relabelling. Full
 local gates pass: build, nineteen units and thirty disposable Edge cases.
 Exact-source public qualification remains pending.
 Completion log:
+- 2026-12-17 - First hosted run49903732242 passed29cases but the new
+  calendar test reloaded before its save transaction completed. Added an
+  explicit idle/success-message boundary before reload, retaining the
+  persisted-plan assertion. This is a test synchronization fix, not a
+  weakened check or an application storage-success fallback.
 - 2026-12-17 - Owner identified the incorrect hidden second top. Added
   explicit composition state, variant-aware identity and cloth-only derivatives.
   Initial browser failures exposed a duplicate preview-button selector and

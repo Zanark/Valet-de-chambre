@@ -77,3 +77,10 @@ The image-only README is refreshed with one-top and two-top magazine studies;
 its render checks and visual inspection are separate from application tests.
 Owner appearance acceptance remains separate. Book/journal sources
 are maintained; further PDF rendering and page review remain explicitly deferred.
+
+The first hosted run49903732242 passed29cases but caught a real test race:
+the new calendar case reloaded immediately after clicking Save, before waiting
+for IndexedDB transaction completion. Faster CI could navigate away before
+the plan existed. The test now waits for the tools' idle state and explicit
+successful-save message before reload; it retains the exact persisted-plan
+assertion. No application fallback, delay or automatic retry was introduced.

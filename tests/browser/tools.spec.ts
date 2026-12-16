@@ -30,6 +30,8 @@ test('explicit outer colours survive boards, distinct diary records, edits and c
   await fill(page, page.locator('#plan-form [name=date]'), '2030-01-01');
   await select(page, page.locator('#plan-form [name=shortSleeveColor]'), 'white');
   await click(page, page.locator('#plan-form button'));
+  await expect(page.locator('#tools-view')).toHaveAttribute('aria-busy', 'false');
+  await expect(page.locator('.tool-message')).toHaveText('Changes kept in this browser.');
   await page.reload(); await enter(page); await page.locator('[data-nav=tools]').click();
   await click(page, page.getByRole('button', { name: 'Open board', exact: true, includeHidden: true }));
   await expect(page.locator('#look-photo img')).toHaveAttribute('src', /olive-ribbed--black-cargos--red/);
