@@ -43,14 +43,27 @@ describe('owned inventory and pairings', () => {
     expect(recommendations().every(look => outfitMode(look) === 'long')).toBe(true);
     expect(wardrobe).toHaveLength(10);
   });
-  it('ships exact manifest bytes for every selectable combination', () => {
+  it('selects a second reference top without inventing its colour and retains old study identities', () => {
+    const single = { topId: 'grey-ribbed', bottomId: 'black-cargos' };
+    const reference = { ...single, layered: true as const };
+    const legacy = { ...single, shortSleeveColor: 'charcoal' as const };
+    expect(outfitMode(reference)).toBe('layered');
+    expect(validOutfit(reference)).toBe(true);
+    expect(new Set([single, reference, legacy].map(outfitKey)).size).toBe(3);
+    expect(outfitImage(reference)).toBe(outfitImage(legacy));
+    expect(describeOutfit(reference).reason).toContain('details and colours are still needed');
+    expect(validOutfit({ ...reference, topId: shortSleeveReference.id })).toBe(false);
+    const state = { ...initialPreferences(), outfit: reference, saved: [reference, legacy].map(look => ({ ...look, id: outfitKey(look) })) };
+    expect(loadPreferences({ getItem: () => JSON.stringify(state) })).toEqual(state);
+  });
+  it('ships exact manifest bytes for current references and historical colour studies', () => {
     const directory = new URL('../public/editorial/combinations/', import.meta.url);
     const manifest = JSON.parse(readFileSync(new URL('manifest.json', directory), 'utf8')) as {
       outputs: { path: string; sha256: string }[];
     };
     const combinations = outfitCombinations();
-    expect(new Set(combinations.map(outfitKey)).size).toBe(160);
-    expect(manifest.outputs.map(o => o.path).sort()).toEqual(combinations.map(o => `${outfitImage(o).replace('combinations/', '')}.webp`).sort());
+    expect(new Set(combinations.map(outfitKey)).size).toBe(176);
+    expect(manifest.outputs.map(o => o.path).sort()).toEqual([...new Set(combinations.map(o => `${outfitImage(o).replace('combinations/', '')}.webp`))].sort());
     for (const output of manifest.outputs) {
       expect(createHash('sha256').update(readFileSync(new URL(output.path, directory))).digest('hex')).toBe(output.sha256);
     }

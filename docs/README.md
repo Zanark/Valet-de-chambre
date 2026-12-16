@@ -5,6 +5,9 @@ The [development journal](journal/README.md) tells the separate chronological st
 The [delivery receipt](DELIVERY.md) records verification and publication.
 The [readable project guide](PROJECT-GUIDE.md) preserves the root README's
 selectable-text overview, limitations, setup commands and maintenance notes.
+The [fashion-direction research](STYLE-DIRECTIONS.md) compares eight useful
+directions with confirmed garments, sources and missing ingredients. The
+current Combine gallery replaces the earlier colour-selection form.
 
 The root README is the product showcase. The numbered files under `TODO` are
 delivery tracking, not substitutes for either reading artifact.

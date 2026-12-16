@@ -115,6 +115,19 @@ runs and 164 exact resources matched. The combination receipt preserves the
 save-completion test correction and remote bulk-fetch failures rather than
 flattening them into one uninterrupted success. PDF review remains deferred.
 
+S23 - Portrait collection and visual fashion directions, 17 December 2026,
+local cutoff 03:25 IST: `src/fashion.ts`, `src/main.ts`, `src/wardrobe.ts`,
+`src/tools.ts`, `src/viewport.css`, affected browser/domain tests,
+`docs/STYLE-DIRECTIONS.md`, `docs/SINGLE-VIEW-EDITION.md` and the current
+combination follow-up support visual style buttons, explicit unknown-colour
+layers, compatible private history, measured 3:4 frames and readable labels.
+The fashion report registers six actually read public sources and separates
+cultural styles, techniques and unsupported wardrobe claims. Build, twenty
+units and thirty-one disposable Edge cases pass. Actual local image contacts
+and the corrected README are reviewed separately; exact hosted/public
+qualification is not inferred from local results. No new image generation,
+human appearance acceptance or renewed PDF review is claimed.
+
 ## Glossary
 
 **Mesh:** vertices and triangles forming a surface.

@@ -1,11 +1,15 @@
 # Explicit outfit combinations
 
-Status: DONE
-Milestone: Single long sleeves, single short sleeves and explicitly selected layers
+Status: IN_PROGRESS
+Milestone: Visual fashion directions without assumed half-sleeve colours
 Dependencies: 02_DOCUMENTATION.todo, 03_DEPLOYMENT.todo, 09_LAYERED_COLLECTION.todo
 Purpose: Correct the earlier over-broad layered interpretation: one selected
-top must not silently add a second, while two selected tops have independent colours.
+top must not silently add a second. The owner subsequently rejected dropdown
+composition and clarified that half-sleeve colours have not been supplied.
 Tasks:
+- Replace composition/colour dropdowns with keyboard-accessible visual style cards.
+- Research fashion directions against confirmed garments and document source limits.
+- Remove unsupplied colour choices; preserve earlier private studies as history.
 - Add a Combine panel with one-long, one-short and two-top modes.
 - Preserve ten owned items; short-sleeve garment/colours remain styling trials.
 - Prepare matching single-top images and independent inner/outer colour masks.
@@ -13,8 +17,10 @@ Tasks:
 - Keep recommendations and packing limited to owned single-top pairings.
 - Maintain keyboard access, measured non-scrolling screens, source book and diary.
 - Qualify, publish and independently check the exact hosted deployment.
-Acceptance criteria: All three silhouettes match selected tops, eight outer
-colours work independently, and legacy saved keys still load. Build, units
+Acceptance criteria: All three silhouettes match selected tops. Six owned-piece
+directions and three unconfirmed reference studies use visual buttons, not
+garment/colour dropdowns. Half-sleeve colours are not offered as available;
+legacy saved keys still load. Build, units
 and disposable browser gates pass; no runtime AI, invented inventory or revived 3D.
 Completion evidence: Implementation and 160 static combinations prepared.
 Four real image-generation calls supplied new single-top sources with the
@@ -27,6 +33,12 @@ across the suite and focused bulk-image check; 164 exact public resources
 matched. Actual desktop/phone composition contact inspected. Owner appearance
 acceptance and explicitly deferred PDF review remain separate.
 Completion log:
+- 2026-12-17, 03:24 IST - Reopened after the visual-gallery and ownership
+  correction. Six researched owned-piece directions, two layered references
+  and a single-short-sleeve study replace the form. Layer presence no longer
+  requires an invented colour. Old private variants remain compatible.
+  Build, twenty units and thirty-one local Edge cases pass. New runtime
+  publication and final visual/public qualification remain pending.
 - 2026-12-17, 02:44 IST - Published and independently qualified all three
   compositions and persistent variants. The public 160-image check first
   timed out, then saw a non-OK response; the file subsequently returned200,

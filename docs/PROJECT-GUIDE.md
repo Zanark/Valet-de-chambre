@@ -31,10 +31,14 @@ The newer brown waffle Henley, olive vertical-rib and grey-white vertical-rib
 long sleeves have unknown sizes, as do the washed-blue wide-leg jeans and
 black cargo trousers. Sizing and fit prediction remain deferred.
 
-One selected top now means one visible top. **Combine** offers a long sleeve
-alone, a short sleeve alone, or two tops together, with eight independent
-short-sleeve colour trials. For two tops, the inner is tucked in and the outer
-untucked. The short-sleeve tee, its trial colours, white sneakers and reference
+One selected top means one visible top. **Combine** now offers visual fashion
+cards: minimal, normcore, utility, dark tonal, texture-led and colour-accent
+owned-piece pairings. Grunge-inspired layers, skater-inspired layers and a
+single-short-sleeve study are explicitly unconfirmed references. No half-sleeve
+garment details or colours have been supplied; the former palette dropdowns
+are removed. Earlier private studies remain readable, not promoted to owned
+inventory. See [the sourced comparison](STYLE-DIRECTIONS.md). The illustrative
+short-sleeve tee, white sneakers and reference
 watch illustrate styling; they are not extra confirmed inventory.
 
 - Select photographic-style garment cards and compare the selected top/bottom

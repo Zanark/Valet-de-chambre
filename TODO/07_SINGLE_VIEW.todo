@@ -1,12 +1,14 @@
 # One viewport, with the outfit in the center
 
-Status: DONE
-Milestone: Single-view wardrobe edition
+Status: IN_PROGRESS
+Milestone: Readable 3:4 collection follow-up
 Dependencies: Completed magazine entrance and six private tools.
 Purpose: Restore the centered outfit-preview wardrobe without page/panel
 scrolling. Keep Vogue-inspired typography throughout, including an overlaid
 magazine-style outfit title on the central photographic preview.
 Tasks:
+- Replace flattened garment frames with uniform 3:4 showcases and larger labels.
+- Preserve access to all ten items at wide, tablet, phone and short-landscape sizes.
 - Keep the photographic magazine as a dismissible full-viewport entry only.
 - Keep magazine-inspired typography across the actual app, not only its entry.
 - Replace the model-headshot favicon with an original elegant wardrobe-butler
@@ -32,6 +34,10 @@ Pages run 49826182334; all twenty-two independent public Edge cases pass.
 Thirty-two public resources match the exact qualified bytes.
 No owner acceptance or newly reviewed document edition is claimed.
 Completion log:
+- 2026-12-17, 03:24 IST - Reopened for the owner's portrait-frame and
+  larger-type correction. Build, twenty units and thirty-one local Edge
+  cases pass, including every collection page across six sizes. Actual
+  desktop/phone/small/landscape contact inspected. Public follow-up pending.
 - 2026-12-16, 20:32 IST - Published and independently qualified the centered,
   single-view editorial wardrobe and original butler icons. The first public
   run exposed a resize-index race in the test helper; waiting for actual

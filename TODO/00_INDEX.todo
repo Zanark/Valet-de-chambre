@@ -1,7 +1,7 @@
 # Valet de chambre workstreams
 
-Status: DONE
-Milestone: Explicit one-top and two-top outfit combinations
+Status: IN_PROGRESS
+Milestone: Portrait collection and visual fashion directions
 Dependencies: None
 Purpose: Keep delivery, evidence and unfinished work visible.
 Tasks:
@@ -11,10 +11,10 @@ Tasks:
 - 04_DEVELOPMENT_LEDGER.todo: perpetual history, not a feature issue.
 - 05_MAGAZINE_EDITION.todo: original photographic magazine cover and editorial UI.
 - 06_PRACTICAL_WARDROBE.todo: selected proposals 2-7, without paid services.
-- 07_SINGLE_VIEW.todo: no scrolling, centered photographic outfit and Vogue typography.
+- 07_SINGLE_VIEW.todo: portrait 3:4 collection, larger labels and no scrolling.
 - 08_PREVIEW_AND_COVER_REPAIR.todo: rejected masks, cleaner workspace and portrait butler cover.
 - 09_LAYERED_COLLECTION.todo: three textured tops, layered previews and future casting.
-- 10_OUTFIT_COMBINATIONS.todo: single tops and independent explicitly selected layers.
+- 10_OUTFIT_COMBINATIONS.todo: visual fashion gallery; unsupplied half-sleeve colours removed.
 Acceptance criteria: Each finite workstream has its own issue and Project item.
 Completion evidence: See individual workstreams; technical evidence is not human approval.
 Completion log: 2026-12-15 - V1 implemented and publicly deployed; separate

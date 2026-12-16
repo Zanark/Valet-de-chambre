@@ -1,12 +1,12 @@
 {
-  "renderedAt": "2026-12-16T20:55:36.334Z",
+  "renderedAt": "2026-12-16T21:54:08.621Z",
   "browser": "Installed Microsoft Edge 159.0.4402.55; disposable context",
   "method": "Local HTML/CSS capture and Pillow WebP encoding; existing public-safe images; no image-generation calls",
   "source": "docs/readme/magazine.html",
   "inputs": {
     "docs/readme/magazine.html": {
-      "bytes": 12559,
-      "sha256": "5ccca9e095dc21714b161f63884b42201a7416bdc680ead29a6cfa633c006caa"
+      "bytes": 12556,
+      "sha256": "3e827cecd86ebc46ae7b65a37ac043682d7110f385c2f68dd65f1df5655d9581"
     },
     "public/editorial/black-cargos.webp": {
       "bytes": 10530,
@@ -32,25 +32,25 @@
       "bytes": 15712,
       "sha256": "c1528792d660218e77dc65dd603d820cee77572794e4048ba559065b362e23b1"
     },
-    "public/editorial/combinations/layered/grey-ribbed--black-cargos--red.webp": {
-      "bytes": 43686,
-      "sha256": "3eea9f3768e7225266a71299584de4ca0b107dd89aabb7c3b55f2d0d3b845d8f"
-    },
-    "public/editorial/combinations/layered/lilac-tee--blue-jeans--white.webp": {
-      "bytes": 40686,
-      "sha256": "5be3d3769d8330ef18f8c1d16e7b193f9282c0a012f92dbfc61f540bc9595539"
-    },
     "public/editorial/combinations/long/brown-waffle--blue-jeans.webp": {
       "bytes": 42308,
       "sha256": "44562ea68f18a3cfa3fb8e228785f210d435486fe07185917804048f46493cd1"
+    },
+    "public/editorial/combinations/long/charcoal-tee--black-cargos.webp": {
+      "bytes": 33582,
+      "sha256": "35f4f9cf5cfc7db88c46775589eccf0cec0eee9e8efbbafef73960d2e3543b28"
     },
     "public/editorial/combinations/long/lilac-tee--blue-jeans.webp": {
       "bytes": 39994,
       "sha256": "ed576b7e5cd5074b9ace170d0154ec2452921e3a35c28dfc100bb38ece73391a"
     },
-    "public/editorial/combinations/short/olive--black-cargos.webp": {
-      "bytes": 34882,
-      "sha256": "205bc07b3e1a82fd0a12d5b3614b889d34f564574c46354e82bdbc560f0265ec"
+    "public/editorial/combinations/long/olive-ribbed--black-cargos.webp": {
+      "bytes": 42732,
+      "sha256": "ea77bfb431e5d5cbe2e8357a5603b0ec581226754149e7cafe1358b44eb6ce73"
+    },
+    "public/editorial/combinations/long/white-tee--blue-jeans.webp": {
+      "bytes": 39620,
+      "sha256": "7a82181881d3bf04f01c40786479238e221bc19c31596b78fb1470c0627dcf07"
     },
     "public/editorial/grey-ribbed.webp": {
       "bytes": 17026,
@@ -112,8 +112,8 @@
       "path": "docs/assets/readme/03-lookbook.webp",
       "width": 900,
       "height": 1350,
-      "bytes": 85144,
-      "sha256": "a1ea7f612d0290d7202a3c9dcab0dcaf0e247bec191c5498c25cf1a87dfbc63d"
+      "bytes": 85326,
+      "sha256": "078f12fc942be78b9272a9b590ca1dc3caa1add44ef24451662cf01687ebd307"
     },
     {
       "path": "docs/assets/readme/04-rituals.webp",

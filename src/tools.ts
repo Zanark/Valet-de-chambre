@@ -1,4 +1,4 @@
-import { getGarment, outfitLabel, shortSleeveColors, shortSleeveReference, wardrobe, type Mood, type Outfit } from './wardrobe';
+import { getGarment, outfitLabel, outfitMode, shortSleeveColors, shortSleeveReference, wardrobe, type Mood, type Outfit } from './wardrobe';
 import { addWear, assessPurchase, buildCapsule, dailyLooks, initialLife, matchInspiration, outfitKey, today, validDate, validateLife, type LifeState, type WearEntry } from './life';
 import { downloadJson, preparePhoto, readLife, verifyBackupPhotos, writeLife } from './private-store';
 import './tools.css';
@@ -168,7 +168,7 @@ export class WardrobeTools {
     return `<span class="tool-image image-frame"><img src="${data ?? `${import.meta.env.BASE_URL}editorial/${id}.webp`}" alt="${escape(alt)}" loading="lazy"><span class="image-failure" hidden>Image unavailable. ${escape(alt)}</span></span>`;
   }
   private look(look: Outfit): string {
-    return `<div class="tool-look">${[look.topId, look.bottomId].map(id => `<figure>${this.photo(id, getGarment(id).name)}<figcaption>${escape(getGarment(id).name)}<small>${this.photoFor(id) ? 'Your local photo' : 'Generated approximation'}</small></figcaption></figure>`).join('')}</div>${look.shortSleeveColor ? `<p class="small-muted">${outfitLabel(look)}. The board shows the base pieces; the additional colour is a styling reference.</p>` : ''}`;
+    return `<div class="tool-look">${[look.topId, look.bottomId].map(id => `<figure>${this.photo(id, getGarment(id).name)}<figcaption>${escape(getGarment(id).name)}<small>${this.photoFor(id) ? 'Your local photo' : 'Generated approximation'}</small></figcaption></figure>`).join('')}</div>${outfitMode(look) !== 'long' ? `<p class="small-muted">${outfitLabel(look)}. Any additional outer shown is an unconfirmed reference.</p>` : ''}`;
   }
   private select(category: 'top' | 'bottom', name: string, selected: string, id = name): string {
     const items = [...wardrobe.filter(g => g.category === category),
@@ -180,9 +180,9 @@ export class WardrobeTools {
       const top = this.root.querySelector<HTMLSelectElement>(`#${formId} select[name=topId]`);
       if (!top) continue;
       const look = formId === 'diary-form' ? this.state.diary.find(e => e.id === this.editId) ?? this.current() : this.current();
-      const label = document.createElement('label');
-      label.innerHTML = `Short-sleeve colour / additional layer<select name="shortSleeveColor"><option value="">${look.topId === shortSleeveReference.id ? 'Charcoal short sleeve only' : 'None - selected long sleeve only'}</option>${shortSleeveColors.map(c => `<option value="${c.id}" ${c.id === look.shortSleeveColor ? 'selected' : ''}>${c.name} ${look.topId === shortSleeveReference.id ? 'short sleeve' : 'outer short sleeve'}</option>`).join('')}</select>`;
-      top.closest('label')!.after(label);
+      const details = document.createElement('span');
+      details.innerHTML = `<input type="hidden" name="shortSleeveColor" value="${look.shortSleeveColor ?? ''}"><input type="hidden" name="layered" value="${look.layered ? 'true' : ''}">${outfitMode(look) !== 'long' ? `<span class="small-muted">${escape(outfitLabel(look))}. Half-sleeve details remain unconfirmed; change composition in Combine.</span>` : ''}`;
+      top.closest('label')!.append(details);
     }
     for (const entry of this.state.diary) {
       const heading = this.root.querySelector(`[data-entry="${CSS.escape(entry.id)}"] h4`);
@@ -354,6 +354,7 @@ export class WardrobeTools {
       const color = field(data, 'shortSleeveColor'), matched = shortSleeveColors.find(c => c.id === color);
       if (color && !matched) throw new Error('Choose a supported short-sleeve colour.');
       return { topId: field(data, 'topId'), bottomId: field(data, 'bottomId'),
+        ...(field(data, 'layered') === 'true' ? { layered: true as const } : {}),
         ...(matched ? { shortSleeveColor: matched.id } : {}) };
     };
     if (name === 'board-form') {

@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { bounds, click, enter, screen, select } from './viewport-helpers';
+import { bounds, click, enter, screen } from './viewport-helpers';
 
 test('historical garment masks retain the reported sleeve and protected-skin regressions', async ({ page }) => {
   await page.goto('./');
@@ -107,47 +107,46 @@ test('new textured tops have unknown sizes and single-top previews for all sixte
   await bounds(page);
 });
 
-test('Combine selects one or two tops, independent colours and distinct persistent saves without scrolling', async ({ page }) => {
+test('Combine uses visual style cards, never invents half-sleeve colours and preserves explicit layers', async ({ page }) => {
   await page.goto('./'); await enter(page);
   await expect(page.locator('.outfit-desk')).toHaveAttribute('data-mode', 'long');
   for (const viewport of [{ width: 1440, height: 1100 }, { width: 390, height: 844 }, { width: 320, height: 568 }, { width: 844, height: 390 }]) {
     await page.setViewportSize(viewport);
     await page.locator('.panel-tabs [data-panel=combinations]').click();
-    await select(page, page.locator('#combination-mode'), 'short');
-    await expect(page.locator('#combination-inner')).toBeDisabled();
-    await select(page, page.locator('#combination-outer'), 'red');
-    await expect(page.locator('#look-photo img')).toHaveAttribute('src', /combinations\/short\/red--black-cargos/);
-    await expect(page.locator('#look-photo img')).toHaveAttribute('alt', /single-top/);
-    await bounds(page);
-    await select(page, page.locator('#combination-mode'), 'layered');
-    await select(page, page.locator('#combination-inner'), 'olive-ribbed');
-    await expect(page.locator('#look-photo img')).toHaveAttribute('src', /layered\/olive-ribbed--black-cargos--red/);
-    await select(page, page.locator('#combination-outer'), 'white');
-    await expect(page.locator('#look-photo img')).toHaveAttribute('src', /layered\/olive-ribbed--black-cargos--white/);
-    await expect(page.locator('#selected-look figure')).toHaveCount(3);
-    await bounds(page);
-    for (const option of await page.locator('#combination-navigation select option').all()) {
-      const value = await option.getAttribute('value');
-      await page.locator('#combination-navigation select').selectOption(value!);
+    await expect(page.locator('#combination-pages select')).toHaveCount(0);
+    for (const style of ['minimal', 'normcore', 'utility', 'tonal', 'texture', 'accent', 'grunge', 'skater', 'single-tee']) {
+      const card = page.locator(`[data-style="${style}"]`);
+      await (await screen(page, card)).focus();
+      await page.keyboard.press('Enter');
+      await expect(card).toHaveAttribute('aria-pressed', 'true');
+      const reference = ['grunge', 'skater', 'single-tee'].includes(style);
+      await expect(card).toContainText(reference ? 'REFERENCE ONLY' : 'OWNED-PIECE PAIRING');
+      await expect(page.locator('#combination-navigation')).not.toContainText('Image unavailable');
+      await expect(page.locator('#combination-preview')).toBeVisible();
+      const art = await card.locator('.style-art').boundingBox();
+      expect(art!.width / art!.height).toBeCloseTo(.75, 2);
+      await expect(page.locator('.outfit-desk')).toHaveAttribute('data-mode', style === 'single-tee' ? 'short' : reference ? 'layered' : 'long');
       await bounds(page);
     }
     await click(page, page.locator('#combination-preview'));
     await expect(page.locator('.outfit-desk')).toBeVisible();
   }
   await page.setViewportSize({ width: 1440, height: 1100 });
-  await page.locator('#save-look').click();
-  await select(page, page.locator('#combination-outer'), 'red');
-  await page.locator('#save-look').click();
-  await select(page, page.locator('#combination-mode'), 'short');
+  await page.locator('.panel-tabs [data-panel=combinations]').click();
+  await click(page, page.locator('[data-style=grunge]'));
   await page.locator('#save-look').click();
   await page.reload(); await enter(page);
-  await expect(page.locator('#look-photo img')).toHaveAttribute('src', /short\/red--black-cargos/);
+  await expect(page.locator('.outfit-desk')).toHaveAttribute('data-mode', 'layered');
+  await expect(page.locator('#current-description')).toContainText('colours not supplied');
   await page.locator('[data-nav=saved]').click();
-  await expect(page.locator('[data-wear-saved]')).toHaveCount(3);
+  await expect(page.locator('[data-wear-saved]')).toHaveCount(1);
   await click(page, page.locator('[data-wear-saved]').first());
-  await expect(page.locator('#look-photo img')).toHaveAttribute('src', /layered\/olive-ribbed--black-cargos--white/);
+  await expect(page.locator('#selected-look figure')).toHaveCount(3);
+  await page.locator('button[data-panel=wardrobe]').click();
   await click(page, page.locator('[data-garment=red-tee]'));
-  await expect(page.locator('#look-photo img')).toHaveAttribute('src', /long\/red-tee--black-cargos/);
+  await expect(page.locator('#look-photo img')).toHaveAttribute('src', /layered\/red-tee--black-cargos--charcoal/);
+  await page.locator('.panel-tabs [data-panel=combinations]').click();
+  await click(page, page.locator('[data-style=accent]'));
   await expect(page.locator('#selected-look figure')).toHaveCount(2);
 });
 
@@ -321,6 +320,49 @@ test('cover foreground protects the head and bow tie while revealing the L besid
     });
     expect(copy).toEqual({ below: true, aboveDeck: true, underService: true });
     await bounds(page);
+  }
+});
+
+test('collection has readable labels and uniform 3:4 showcases on every reachable screen', async ({ page }) => {
+  await page.goto('./'); await enter(page);
+  for (const [index, viewport] of [
+    { width: 1440, height: 1100 }, { width: 2560, height: 1350 },
+    { width: 1024, height: 768 }, { width: 390, height: 844 },
+    { width: 320, height: 640 }, { width: 844, height: 390 },
+  ].entries()) {
+    await page.setViewportSize(viewport);
+    await page.locator('button[data-panel=wardrobe]').click();
+    if (index === 1 || index === 4) await page.locator('#theme').click();
+    await page.evaluate(() => new Promise<void>(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve()))));
+    const seen = new Set<string>();
+    const pages = await page.locator('#inventory-pages option').count();
+    for (let screen = 0; screen < pages; screen++) {
+      await page.locator('#inventory-pages select').selectOption(String(screen));
+      const cards = await page.locator('.garment-card:visible').evaluateAll(cards => cards.map(card => {
+        const art = card.querySelector('.garment-art')!, label = card.querySelector('strong')!;
+        const box = art.getBoundingClientRect(), text = label.getBoundingClientRect();
+        return { id: card.getAttribute('data-garment')!, width: box.width, height: box.height,
+          fontSize: Number.parseFloat(getComputedStyle(label).fontSize),
+          labelFits: label.scrollHeight <= label.clientHeight + 1
+            && text.bottom <= card.getBoundingClientRect().bottom + 1 };
+      }));
+      expect(cards.length).toBeGreaterThan(0);
+      for (const card of cards) {
+        seen.add(card.id);
+        expect(card.width).toBeGreaterThan(45);
+        expect(card.width / card.height).toBeCloseTo(3 / 4, 2);
+        expect(card.fontSize).toBeGreaterThanOrEqual(16);
+        expect(card.labelFits).toBe(true);
+        expect(card.width).toBeCloseTo(cards[0].width, 0);
+        expect(card.height).toBeCloseTo(cards[0].height, 0);
+      }
+      await bounds(page);
+    }
+    expect(seen.size).toBe(10);
+    expect(await page.locator('.filters button').first().evaluate(node =>
+      Number.parseFloat(getComputedStyle(node).fontSize))).toBeGreaterThanOrEqual(14);
+    expect(await page.locator('#search').evaluate(node =>
+      Number.parseFloat(getComputedStyle(node).fontSize))).toBeGreaterThanOrEqual(16);
   }
 });
 

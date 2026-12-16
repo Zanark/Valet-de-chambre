@@ -32,9 +32,10 @@ export const layeredStyling = {
 
 export const shortSleeveReference: Garment = {
   id: 'reference-short-tee', name: 'Short-sleeve tee (styling reference)', category: 'top',
-  color: '#474944', family: 'charcoal', detail: 'Oversized crew neck · Colour trial, not confirmed inventory',
+  color: '#474944', family: 'charcoal', detail: 'Illustrative silhouette · Owned garment and colours not supplied',
   size: null, model: 'short-sleeve',
 };
+// Retained to decode historical private studies, not as available garment colours.
 export const shortSleeveColors = [
   { id: 'charcoal', name: 'Charcoal', color: '#474944' },
   { id: 'white', name: 'Cloud white', color: '#eeeef0' },
@@ -46,7 +47,7 @@ export const shortSleeveColors = [
   { id: 'grey', name: 'Silver grey', color: '#c9cbcd' },
 ] as const;
 export type ShortSleeveColor = typeof shortSleeveColors[number]['id'];
-export type Outfit = { topId: string; bottomId: string; shortSleeveColor?: ShortSleeveColor };
+export type Outfit = { topId: string; bottomId: string; layered?: true; shortSleeveColor?: ShortSleeveColor };
 export type OutfitMode = 'long' | 'short' | 'layered';
 export type Recommendation = Outfit & { title: string; mood: string; reason: string; score: number };
 export type Mood = 'all' | 'everyday' | 'minimal' | 'statement';
@@ -97,21 +98,23 @@ export function validOutfit(value: unknown): value is Outfit {
   const outfit = value as Record<string, unknown>;
   return (outfit.topId === shortSleeveReference.id || wardrobe.some((g) => g.id === outfit.topId && g.category === 'top'))
     && wardrobe.some((g) => g.id === outfit.bottomId && g.category === 'bottom')
+    && (outfit.layered === undefined || (outfit.layered === true && outfit.topId !== shortSleeveReference.id))
     && (outfit.shortSleeveColor === undefined || shortSleeveColors.some(color => color.id === outfit.shortSleeveColor));
 }
 
 export function outfitMode(outfit: Outfit): OutfitMode {
-  return outfit.topId === shortSleeveReference.id ? 'short' : outfit.shortSleeveColor ? 'layered' : 'long';
+  return outfit.topId === shortSleeveReference.id ? 'short' : outfit.layered || outfit.shortSleeveColor ? 'layered' : 'long';
 }
 
 export function outfitKey(outfit: Outfit): string {
   const base = `${outfit.topId}--${outfit.bottomId}`;
-  return outfitMode(outfit) === 'long' ? base : `${base}--${outfit.shortSleeveColor ?? 'charcoal'}`;
+  return outfitMode(outfit) === 'long' ? base : `${base}--${outfit.shortSleeveColor ?? (outfit.layered ? 'reference' : 'charcoal')}`;
 }
 
 export function outfitLabel(outfit: Outfit): string {
   const color = shortSleeveColors.find(c => c.id === (outfit.shortSleeveColor ?? 'charcoal'))!;
-  const short = `${color.name} short sleeve (styling reference)`;
+  const short = outfit.shortSleeveColor ? `${color.name} short sleeve (historical unconfirmed colour study)`
+    : 'Short sleeve (garment and colours not supplied)';
   return [outfit.topId === shortSleeveReference.id ? short : getGarment(outfit.topId).name,
     ...(outfitMode(outfit) === 'layered' ? [short] : []), getGarment(outfit.bottomId).name].join(' + ');
 }
@@ -119,13 +122,14 @@ export function outfitLabel(outfit: Outfit): string {
 export function outfitImage(outfit: Outfit): string {
   if (outfitMode(outfit) === 'long') return `combinations/long/${outfit.topId}--${outfit.bottomId}`;
   if (outfitMode(outfit) === 'short') return `combinations/short/${outfit.shortSleeveColor ?? 'charcoal'}--${outfit.bottomId}`;
-  return `combinations/layered/${outfit.topId}--${outfit.bottomId}--${outfit.shortSleeveColor}`;
+  return `combinations/layered/${outfit.topId}--${outfit.bottomId}--${outfit.shortSleeveColor ?? 'charcoal'}`;
 }
 
 export function outfitCombinations(): Outfit[] {
   return wardrobe.filter(g => g.category === 'bottom').flatMap(bottom => [
     ...wardrobe.filter(g => g.category === 'top').flatMap(top => [
       { topId: top.id, bottomId: bottom.id },
+      { topId: top.id, bottomId: bottom.id, layered: true as const },
       ...shortSleeveColors.map(color => ({ topId: top.id, bottomId: bottom.id, shortSleeveColor: color.id })),
     ]),
     ...shortSleeveColors.map(color => ({ topId: shortSleeveReference.id, bottomId: bottom.id, shortSleeveColor: color.id })),
@@ -148,13 +152,13 @@ export function describeOutfit(outfit: Outfit): Recommendation {
   if (!validOutfit(outfit)) throw new Error('Outfit must contain known top selections and one known bottom.');
   if (outfitMode(outfit) === 'short') return {
     ...outfit, title: 'One tee. Your way.', mood: 'everyday', score: 0,
-    reason: 'One short-sleeve tee with bare forearms, plus your selected trousers. Its colour is a styling trial, not an additional owned garment.',
+    reason: 'One illustrative short-sleeve tee with bare forearms, plus your selected trousers. The half-sleeve garment and colours have not been supplied; the reference image does not establish ownership.',
   };
   const result = recommendations().find((r) => r.topId === outfit.topId && r.bottomId === outfit.bottomId);
   if (!result) throw new Error('Outfit must contain one known top and one known bottom.');
   return outfitMode(outfit) === 'long' ? result : {
     ...result, ...outfit, title: `${result.title}, layered`,
-    reason: `Two explicitly selected tops: ${outfitLabel(outfit)}. Tuck the long-sleeve inner; leave the short-sleeve outer untucked. Outer colours are styling trials, not ranked ownership-based recommendations.`,
+    reason: `Two explicitly selected tops: ${outfitLabel(outfit)}. The outer is an illustrative reference, not confirmed inventory. Half-sleeve garment details and colours are still needed.`,
   };
 }
 

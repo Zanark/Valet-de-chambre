@@ -1,6 +1,54 @@
 # One top means one top
 
-## The correction
+> **Current correction, 17 December 2026:** the owner rejected the dropdown
+> interaction and clarified that half-sleeve colours have not been supplied.
+> Combine is now a visual fashion gallery. The independent-colour release
+> below remains historical evidence, not the current availability contract.
+> See [the source-backed fashion comparison](STYLE-DIRECTIONS.md).
+
+## Visual fashion gallery follow-up
+
+Nine keyboard-accessible, pressed-state cards replace the four garment/mode
+dropdowns. Minimal casual, everyday normcore, utility casual, dark tonal,
+texture-led casual and colour-accent casual use confirmed owned-piece pairs.
+Grunge-inspired layers, skater-inspired layers and the single-short-sleeve
+silhouette are labelled reference-only. The short sleeve visible in existing
+art is illustrative; no colour is thereby confirmed. The full-look shortcut
+stays visible on every gallery page, including phones.
+
+`Outfit.layered: true` represents an explicitly chosen second top without
+requiring a colour claim. Its `--reference` identity differs from both a
+single top and a historical coloured study. Existing keys and backups remain
+valid. The neutral picture is reused as an illustration, not recorded as an
+owned charcoal shirt. Choosing another owned top retains this explicitly
+selected reference layer; selecting a single-top style removes it. No new
+generation calls or runtime services were added.
+
+Diary/calendar forms no longer expose the unconfirmed palette either.
+Hidden fields preserve the composition of the current/edited record, inside
+an existing atomic label so they do not create empty pagination screens.
+Earlier colour records retain their original values and are described as
+historical unconfirmed studies. Owned recommendations and packing remain
+limited to the sixteen actual long-sleeve/bottom pairs.
+
+Local build, twenty units and thirty-one disposable Edge cases pass.
+The new gallery regression keyboard-selects every card at desktop, phone,
+small portrait and landscape sizes, checks 3:4 pictures and ownership labels,
+then verifies a saved layer and subsequent garment change. The private-tools
+case covers boards, diary edit and calendar reload without colour choices.
+The first build found an unused former dropdown-test import; removing it
+restored type-checking. Actual gallery review exposed hidden image-failure
+copy leaking into pager labels; explicit accessible card names fix that
+without suppressing real image errors. A first capture helper waited on
+hidden lazy images indefinitely and was stopped; the bounded visible-image
+capture completed. The README's old speculative coloured looks were replaced
+with owned-piece directions and locally re-rendered.
+
+Exact-source hosted/public qualification is pending at this local checkpoint.
+
+## Historical explicit-colour release
+
+### The correction
 
 The owner identified a real selection mismatch: choosing one top still showed
 a long sleeve underneath an oversized short sleeve. Their earlier styling

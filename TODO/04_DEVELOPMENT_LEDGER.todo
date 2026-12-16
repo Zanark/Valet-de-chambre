@@ -9,6 +9,14 @@ Tasks:
 Acceptance criteria: Evidence and human approval stay separate.
 Completion evidence: This ledger is perpetual, excluded from feature issue sync.
 Completion log:
+- 2026-12-17, 03:25 IST: Portrait 3:4 collection and larger type accompany a
+  visual fashion gallery. Researched styles distinguish six owned-piece
+  directions from unconfirmed short-sleeve references. Removed unsupplied
+  palette choices throughout; old private history survives. Build, twenty
+  units and thirty-one Edge cases pass. Capture review caught misleading
+  hidden fallback text in pager labels; accessible card names fix it.
+  Book, research report and twenty-four-entry journal sources updated;
+  final visual/public qualification follows separately. PDF review deferred.
 - 2026-12-17, 02:44 IST: Source 9754c0682a98085eab8af11f7099e9561021ea1a
   passed hosted run 49904799382 and Pages after the first hosted attempt
   exposed a reload-before-save-completion test race. The explicit idle/save

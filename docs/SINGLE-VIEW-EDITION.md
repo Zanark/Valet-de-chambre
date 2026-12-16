@@ -76,3 +76,21 @@ https://zanark.github.io/Valet-de-chambre/.
 Only canonical book and journal sources are maintained here. Further
 document-page validation is explicitly deferred; existing reviewed editions
 are preserved, not silently rebuilt or relabelled.
+
+## Portrait collection follow-up, 17 December 2026
+
+The owner requested larger text and uniform 3:4 showcase images instead of
+wide, flattened cards. Collection labels are now 16px, search is 16px and
+filters are 14px. Cards use an explicit 3:4 frame with contained garment
+art; a measured height cap reduces width without changing the proportion.
+Short landscape places the label beside the same portrait image. Existing
+photos are not regenerated or cropped to manufacture new garment detail.
+
+A focused regression visits every collection page at 1440x1100, 2560x1350,
+1024x768, 390x844, 320x640 and 844x390, checks type size, consistent frame
+dimensions, all ten items and actual no-scroll bounds. The first selector
+matched both a panel and its button; narrowing it to the button fixed the
+test integration error. Actual desktop/phone/small/landscape captures were
+inspected. Build, twenty units and thirty-one Edge cases pass with the
+subsequent visual-style gallery. This is local evidence; its public receipt
+is recorded separately after publication.

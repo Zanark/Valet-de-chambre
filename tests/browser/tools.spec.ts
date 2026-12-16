@@ -5,41 +5,38 @@ import { bounds, click, enter, fill, openTools, screen, select, tool } from './v
 
 const photo = path.join(process.cwd(), 'public', 'editorial', 'lilac-tee.webp');
 
-test('explicit outer colours survive boards, distinct diary records, edits and calendar reloads', async ({ page }) => {
+test('unconfirmed layered references survive boards, diary edits and calendar reloads without colour choices', async ({ page }) => {
   await page.goto('./'); await enter(page);
   await page.locator('.panel-tabs [data-panel=combinations]').click();
-  await select(page, page.locator('#combination-mode'), 'layered');
-  await select(page, page.locator('#combination-inner'), 'olive-ribbed');
-  await select(page, page.locator('#combination-outer'), 'red');
+  await click(page, page.locator('[data-style=grunge]'));
   await page.locator('[data-nav=tools]').click();
-  await fill(page, page.locator('#board-form input'), 'Olive under red');
+  await fill(page, page.locator('#board-form input'), 'Unconfirmed layered study');
   await click(page, page.locator('#board-form button'));
-  await expect(page.locator('[data-action=load-board]').locator('../..')).toContainText('Brick red short sleeve');
+  await expect(page.locator('[data-action=load-board]').locator('../..')).toContainText('colours not supplied');
   await tool(page, 'diary');
-  for (const color of ['red', 'white']) {
-    await fill(page, page.locator('#diary-form [name=date]'), '2020-01-01');
-    await select(page, page.locator('#diary-form [name=shortSleeveColor]'), color);
-    await click(page, page.getByRole('button', { name: 'Log this wear', exact: true, includeHidden: true }));
-  }
-  await expect(page.locator('[data-entry]')).toHaveCount(2);
+  await expect(page.locator('#diary-form select[name=shortSleeveColor]')).toHaveCount(0);
+  await fill(page, page.locator('#diary-form [name=date]'), '2020-01-01');
+  await click(page, page.getByRole('button', { name: 'Log this wear', exact: true, includeHidden: true }));
+  await expect(page.locator('[data-entry]')).toHaveCount(1);
   await click(page, page.getByRole('button', { name: 'Edit entry', exact: true, includeHidden: true }).first());
-  await expect(page.locator('#diary-form [name=shortSleeveColor]')).toHaveValue('white');
+  await expect(page.locator('#diary-form [name=layered]')).toHaveValue('true');
   await fill(page, page.locator('#diary-form textarea'), 'Still two tops.');
   await click(page, page.getByRole('button', { name: 'Update wear entry', exact: true, includeHidden: true }));
   await tool(page, 'daily');
   await fill(page, page.locator('#plan-form [name=date]'), '2030-01-01');
-  await select(page, page.locator('#plan-form [name=shortSleeveColor]'), 'white');
+  await expect(page.locator('#plan-form select[name=shortSleeveColor]')).toHaveCount(0);
   await click(page, page.locator('#plan-form button'));
   await expect(page.locator('#tools-view')).toHaveAttribute('aria-busy', 'false');
   await expect(page.locator('.tool-message')).toHaveText('Changes kept in this browser.');
   await page.reload(); await enter(page); await page.locator('[data-nav=tools]').click();
   await click(page, page.getByRole('button', { name: 'Open board', exact: true, includeHidden: true }));
-  await expect(page.locator('#look-photo img')).toHaveAttribute('src', /olive-ribbed--black-cargos--red/);
+  await expect(page.locator('#look-photo img')).toHaveAttribute('src', /grey-ribbed--black-cargos--charcoal/);
+  await expect(page.locator('.outfit-desk')).toHaveAttribute('data-mode', 'layered');
   await tool(page, 'diary');
-  await expect(page.locator('[data-entry] h4')).toContainText(['Cloud white short sleeve', 'Brick red short sleeve']);
+  await expect(page.locator('[data-entry] h4')).toContainText(['colours not supplied']);
   await expect(page.getByText('Still two tops.', { exact: true })).toHaveCount(1);
   await tool(page, 'daily');
-  await expect(page.locator('[data-action=delete-plan]').locator('../..')).toContainText('Cloud white short sleeve');
+  await expect(page.locator('[data-action=delete-plan]').locator('../..')).toContainText('colours not supplied');
 });
 
 test('board arrangement, comparisons and actual garment photos persist across paginated screens', async ({ page }) => {

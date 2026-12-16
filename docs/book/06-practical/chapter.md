@@ -157,7 +157,62 @@ visible tops because the earlier layered example had been generalized to
 every outfit. Better edges could not repair the wrong composition.
 The selected state must first describe the number and roles of the tops.
 
-Combine distinguishes three cases: owned long sleeve alone, short-sleeve
+#### Current: choose a direction without inventing a colour
+
+The owner next rejected dropdown composition and clarified that no half-sleeve
+colours had been supplied. A trial disclaimer did not make an eight-colour
+availability control appropriate. The current Combine panel therefore uses
+nine visual buttons: six owned-piece directions, two reference-only layered
+directions and a single-short-sleeve study. Style labels are a way to explore,
+not mutually exclusive scientific categories. Grunge and skater references
+overlap; tonal and texture describe techniques rather than separate cultures.
+The [fashion comparison](../../STYLE-DIRECTIONS.md) records the actual sources
+and limits instead of assigning trend names from sleeve count alone.
+
+Presence and known colour are independent facts. A worked example selects
+the grunge-inspired card: grey rib plus black cargos gains `layered: true`,
+but no `shortSleeveColor`. `outfitMode` yields two tops, `outfitLabel` states
+that the outer details are unsupplied, and `outfitKey` adds `--reference`.
+`outfitImage` reuses the neutral historical illustration; a visible colour
+in a reference picture is not evidence that the owner has that colour.
+
+```mermaid
+flowchart TD
+  A["Visual style button"] --> B["Explicit composition and confirmed base IDs"]
+  B --> C["Mode, label and stable save identity"]
+  C --> D["Existing static illustration with ownership disclosure"]
+  classDef step fill:#25323d,stroke:#9db6c6,color:#f4f1e8
+  class A,B,C,D step
+```
+
+*The picture is downstream of selection. It cannot fill unknown inventory
+facts back into the selected state.*
+
+Change the inner to red in Collection: the explicitly chosen reference layer
+remains, rather than resetting the fashion direction accidentally. Select a
+single-top style to remove it. Reload keeps the same composition. Diary and
+calendar carry the flag through hidden fields inside existing atomic labels,
+without offering unconfirmed colours or making invisible inputs into empty
+pagination pages.
+
+**Changed-condition retry:** restore a pre-correction red-over-olive study.
+Retain its original key and colour field, label it historical/unconfirmed,
+and do not add red short sleeves to inventory or strip the user's record.
+The same UI can preserve old data without continuing to offer the withdrawn
+palette. `outfitCombinations` now covers 176 compatible identities backed by
+160 distinct existing pictures; the extra reference identities deliberately
+reuse images rather than manufacturing new ownership.
+
+**Predict before changing the code:** should a new colour-unknown layer share
+its saved key with the old charcoal-colour experiment? No. The illustration
+can be the same while the recorded facts differ. Likewise, an image failure's
+hidden fallback text must not become the page title of a successful gallery
+card. Explicit accessible card names give pagination an honest label, while
+real image failures still surface normally. See S23 for bounded checks.
+
+#### Historical experiment: independent colour studies
+
+The first Combine implementation distinguished three cases: owned long sleeve alone, short-sleeve
 styling reference alone, and an owned long sleeve plus an explicitly selected
 short-sleeve colour. `outfitMode`, `outfitImage`, `outfitLabel` and `outfitKey`
 share that interpretation. Collection selects a single owned top; a trouser
@@ -181,7 +236,7 @@ cannot turn a layered source into a plausible bare forearm. Four generated
 sheets supply long/short and native textured singles; historical layers reuse
 separate masks for independent outer colours. The renderer verifies unchanged
 pixels outside each cloth mask before encoding, and browser checks inspect
-protected skin/crossed arms and decode all 160 selectable outputs. Lossy WebP
+protected skin/crossed arms and decode all 160 current/historical outputs. Lossy WebP
 encoding and source-specific constraints limit pixel claims; this is not
 general garment recognition. See S22 and the combination receipt.
 

@@ -3,12 +3,13 @@
   "title": "A wardrobe, not a shopping list",
   "subtitle": "From a fitting room to a single-screen wardrobe",
   "author": "Valet de chambre development notebook",
-  "edition": "v9-explicit-combinations-working",
+  "edition": "v10-visual-fashion-working",
   "audience": "private-local",
   "displayOffset": "+05:30",
-  "cutoff": "2026-12-17T02:44:52+05:30",
-  "scopeNote": "This working ninth diary preserves prior launches and contemporaneous uncertainty, then corrects the over-broad layered interpretation with explicit one/two-top composition, independent colours, generated singles and variant-aware persistence. The image-only README and readable guide stay current. The owner deferred further book/journal page validation: inspecting application/README pictures does not claim a newly reviewed PDF. Earlier reviewed editions remain intact. Private references, raw chats, personal photos, context and credentials are excluded. Photographic realism is not personal likeness, exact garment fidelity, fit prediction or owner acceptance.",
+  "cutoff": "2026-12-17T03:25:24+05:30",
+  "scopeNote": "This working tenth diary preserves prior launches and contemporaneous uncertainty, then follows portrait showcases, researched visual fashion cards and the owner's correction that half-sleeve colours were never supplied. Earlier colour trials remain historical records, not current availability. The image-only README and readable guide stay current. Further book/journal page validation remains explicitly deferred; existing reviewed editions are preserved. Private references, raw chats, personal photos, context and credentials are excluded. Photographic realism is not personal likeness, exact garment fidelity, fit prediction or owner acceptance.",
   "sources": [
+    {"id": "fashion", "path": "docs/STYLE-DIRECTIONS.md", "description": "Source-backed fashion directions, explicit no-assumed-half-sleeve-colours correction and distinctions between owned pairings and reference-only layers."},
     {"id": "combinations", "path": "docs/OUTFIT-COMBINATIONS.md", "description": "Explicit one/two-top correction, independent colours, generated singles, persistence and actual qualification boundaries."},
     {"id": "delivery", "path": "docs/DELIVERY.md", "description": "Reviewed first-party V1 evidence, actual correction and remaining limitations."},
     {"id": "product", "path": "docs/book/01-product/chapter.md", "description": "Public-safe interpretation of the supplied garment scope and static-site brief."},
@@ -22,6 +23,7 @@
     {"id": "layered", "path": "docs/LAYERED-COLLECTION.md", "description": "Three owned textured tops, layered styling, actual source/mask attempts, capacity fixes, future casting and bounded qualification."}
   ],
   "coverage": [
+    {"sourceId": "fashion", "locator": "Layered reference; strongest directions; half-sleeve correction; six-source register", "entryIds": ["vdc-fashion-not-a-form"], "note": "Include the visual-gallery request, unsupplied-colour correction, researched grunge/skate overlap, owned-piece directions and withheld wardrobe claims. Use the single-view and combination receipts for actual layout, private-state and local qualification details; publication remains pending at this entry's cutoff."},
     {"sourceId": "combinations", "locator": "The correction; state and recovery; images and actual production; qualification; public release", "entryIds": ["vdc-combinations-live", "vdc-one-top-means-one"], "note": "Include the over-broad layered interpretation, all three requested compositions, ownership boundary, four actual generation calls, variant keys/legacy saves, cloth masks and actual local test-integration failures. Preserve the earlier local checkpoint, then record the hosted save-wait correction, remote bulk-fetch failures and independently verified public release. Owner acceptance remains separate."},
     {"sourceId": "delivery", "locator": "Local implementation and Publication boundary", "entryIds": ["vdc-public-room", "vdc-first-working-room", "vdc-boundaries"], "note": "Include typecheck and runner failures, their corrections, actual local/public checks and the distinction between deployment and human acceptance. Later edits to the living receipt remain outside this frozen edition."},
     {"sourceId": "product", "locator": "Start with possession; product promise", "entryIds": ["vdc-brief"], "note": "Include the seven garment interpretation and deliberate exclusion of reference accessories. No private source images or raw messages."},
@@ -35,6 +37,27 @@
     {"sourceId": "layered", "locator": "What changed; images and actual attempts; state and capacity; qualification; publication", "entryIds": ["vdc-layered-live", "vdc-layered-collection"], "note": "Include unknown new sizes, inner/outer ownership distinction, four actual generation calls, lost brown sleeves, dark chroma holes, corrected fixtures, enlarged private capacities, new model preference, local qualification and later exact-source publication. Preserve the earlier entry's uncertainty and distinguish owner acceptance."}
   ],
   "entries": [
+    {
+      "id": "vdc-fashion-not-a-form",
+      "when": "2026-12-17T03:25:24+05:30",
+      "heading": "A style, not another form",
+      "paragraphs": [
+        "The collection screenshot made the next problem plain: clothes were being squeezed into wide, shallow frames, with names too small to read comfortably. The owner wanted bigger text and portrait showcases, roughly three to four. Keeping that shape while fitting one screen meant changing how the cards used space, not stretching the photographs. Short landscape now puts the label beside the same portrait frame. A regression visits every collection page across six sizes so a tidier first page cannot hide the remaining garments.",
+        "Then the owner corrected the interaction itself. Combine should feel like the normal visual gallery, not four dropdowns. More importantly, the half-sleeve colours had never been supplied. Calling the eight options styling trials had protected the inventory count, but it had not answered the actual request. Those choices disappeared from Combine and from the diary and calendar forms; old private records stayed readable as unconfirmed history.",
+        "Research gave the new cards a vocabulary without turning every layered tee into grunge. EBSCO described the Seattle music and everyday-clothing context; NSS traced the short-over-long tee across grunge, skate culture and later revivals. Minimalism, ordinary normcore basics, utility detail, dark tonal dressing and texture offered other ways to read the clothes already confirmed. Colour accent became a practical palette direction, not an invented subculture. None of that research supplied missing shoes, jackets or half-sleeve colours.",
+        "The visual gallery now separates six owned-piece directions from three reference studies. Selecting a layered reference records the presence of a second top without needing to invent its colour. The same neutral picture can illustrate that unknown without becoming proof of a charcoal shirt. A saved reference layer survives reload and a change of inner top; choosing a single-top style removes it. A permanent shortcut opens the full look from every gallery page.",
+        "The first build caught a leftover test import from the old controls. Actual picture review caught something the geometry checks had not: hidden image-failure copy was leaking into page labels even while the images displayed. Explicit card names fixed that misleading navigation. A capture helper also waited forever for hidden lazy images; stopping it and waiting only for visible images produced the needed review without loading everything. Build, twenty units and thirty-one disposable Edge cases passed. The image-only README was re-rendered with owned-piece examples. At this local checkpoint the new source still needed its own public release; appearance acceptance and the deferred document-page proofs remained separate."
+      ],
+      "evidence": [
+        {"sourceId": "fashion", "locator": "Eight directions, reviewed sources and half-sleeve correction"},
+        {"sourceId": "single-view", "locator": "Portrait collection follow-up"},
+        {"sourceId": "combinations", "locator": "Visual fashion gallery follow-up"}
+      ],
+      "capabilities": [
+        {"state": "verified", "text": "Visual style buttons, no new half-sleeve colour choices, compatible unknown-layer persistence, 3:4 collection and required local gates."},
+        {"state": "planned", "text": "Exact-source public qualification; owner appearance acceptance and further documentation-page review remain separate."}
+      ]
+    },
     {
       "id": "vdc-combinations-live",
       "when": "2026-12-17T02:44:52+05:30",
