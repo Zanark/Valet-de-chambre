@@ -1,6 +1,6 @@
 # Repair the rejected previews and rebuild the wardrobe composition
 
-Status: IN_PROGRESS
+Status: DONE
 Milestone: Source-aligned garment masks and portrait butler-cover edition
 Dependencies: Historical single-view release 07; existing six private tools.
 Purpose: Correct the owner's explicitly rejected colour boundaries and cramped
@@ -24,8 +24,9 @@ Acceptance criteria:
 - Required build, units and browser checks pass; exact public assets verified.
 Completion evidence: Final local build, fourteen units and twenty-four Edge
 cases pass. Native marked boundaries, all ten palettes and responsive standing
-cover inspected; final masks have zero enclosed holes. Exact publication and
-independent public qualification pending. Human acceptance is not claimed;
+cover inspected; final masks have zero enclosed holes. Source 21100a8 passed hosted run 49857118867;
+all twenty-four independent public Edge cases and thirty-eight exact public
+resource comparisons pass. Human acceptance is not claimed;
 release 07 was explicitly rejected. See docs/PREVIEW-AND-COVER-REPAIR.md.
 Completion log:
 - 2026-12-16 - Owner rejected visible colour-mask defects and overall layout.
@@ -41,5 +42,8 @@ Completion log:
 - 2026-12-16, 22:39 IST - Equal masthead type, foreground face and real headline
   space implemented. Final candidate passes required application gates;
   documentation sources maintained without rendering or document-page review.
+- 2026-12-16, 22:51 IST - Exact feature source deployed, independently checked
+  on public HTTPS and all thirty-eight qualified resources matched. Preview
+  stopped; documentation-page validation and owner acceptance remain separate.
 
 GitHub issue: https://github.com/Zanark/Valet-de-chambre/issues/7

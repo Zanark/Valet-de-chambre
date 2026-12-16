@@ -1,7 +1,7 @@
 # Valet de chambre workstreams
 
-Status: IN_PROGRESS
-Milestone: Correct owner-rejected preview boundaries and wardrobe composition
+Status: DONE
+Milestone: Repaired previews and standing-valet cover publicly qualified
 Dependencies: None
 Purpose: Keep delivery, evidence and unfinished work visible.
 Tasks:
@@ -18,6 +18,11 @@ Completion evidence: See individual workstreams; technical evidence is not human
 Completion log: 2026-12-15 - V1 implemented and publicly deployed; separate
 reviewed engineering book and launch journal produced. User aesthetic and
 physical-fit acceptance are not implied.
+- 2026-12-16 - Source 21100a8 repaired the marked boundaries and introduced
+  the two-pane wardrobe and standing-valet cover. Hosted run 49857118867,
+  twenty-four independent public Edge cases and thirty-eight exact public
+  resource comparisons pass. Fourteen-entry diary source is current; no
+  new document-page validation or owner acceptance is claimed.
 - 2026-12-16 - Owner rejected release 07's mask accuracy and overall appearance.
   Workstream 08 supersedes its visual assessment, not its historical test results.
 - 2026-12-16 - Single-view wardrobe published with changing central palette

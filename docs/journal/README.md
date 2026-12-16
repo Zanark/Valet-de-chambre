@@ -5,12 +5,13 @@ It preserves the actual brief, attempts, failures, decisions and limits as a
 readable project story for later video-script research.
 
 Canonical editable input: [manuscript.json](manuscript.json).
-The working manuscript now contains thirteen entries, cutoff
-2026-12-16T22:45:49+05:30. The newest scene records the owner's subsequent
+The working manuscript now contains fourteen entries, cutoff
+2026-12-16T22:51:18+05:30. The latest scenes record the owner's subsequent
 mask/layout rejection, marked face and sleeve defects, actual segmentation
 iterations, the rejected seated portrait and corrected standing valet, magazine
-depth and joined-word correction. The final candidate is locally qualified;
-new public publication is after this cutoff. Earlier launches, their
+depth and joined-word correction, then the exact-source public deployment,
+twenty-four independent public browser cases and thirty-eight byte comparisons.
+Earlier launches, their
 contemporaneous optimism and later corrections remain distinct.
 The owner deferred further
 document-page validation; new render candidates stay private and are not

@@ -89,4 +89,19 @@ validation remain explicitly deferred by the owner.
 
 ## Publication
 
-Pending exact-source deployment and independent public checks.
+Feature source `21100a8182ce854d853986e3157414f73b8a33a1` passed the hosted
+build, fourteen units, twenty-four Chromium cases and Pages deployment in
+[run 49857118867](https://github.com/Zanark/Valet-de-chambre/actions/runs/49857118867),
+completed 16 December 2026 at 17:19:18 UTC.
+
+All twenty-four cases then passed independently against
+https://zanark.github.io/Valet-de-chambre/ in disposable Edge contexts.
+Thirty-eight exact public file comparisons cover both runtime chunks, both
+fonts, all twenty-seven WebPs, the two garment masks, portrait foreground,
+grain and three brand icons. Built CSS also uses the correct deployment-base
+paths for its portrait backdrop and grain. The agent-owned preview process
+was stopped. No owner browser/profile or personal photographs were used.
+
+The later receipt-only commit changes documentation/tracking, not those
+qualified application, test or asset bytes; its exact hosted run is checked
+separately. This publication does not claim owner aesthetic acceptance.

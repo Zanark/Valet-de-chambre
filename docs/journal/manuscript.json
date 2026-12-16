@@ -6,8 +6,8 @@
   "edition": "v6-standing-valet-working",
   "audience": "private-local",
   "displayOffset": "+05:30",
-  "cutoff": "2026-12-16T22:45:49+05:30",
-  "scopeNote": "This working sixth diary preserves the earlier launches and their contemporaneous uncertainty, then records the owner's rejection of the single-view masks/layout, marked face/sleeve defects, iterative corrections and standing-butler cover. A seated pose draft was explicitly rejected. Final local qualification is recorded; exact new publication remains pending at this cutoff. The owner deferred further document-page validation: this is not a newly reviewed PDF. Earlier reviewed editions remain intact. Private references, raw chats, personal photos, context and credentials are excluded. Photographic realism is not personal likeness, exact garment fidelity, fit prediction or owner acceptance.",
+  "cutoff": "2026-12-16T22:51:18+05:30",
+  "scopeNote": "This working sixth diary preserves the earlier launches and their contemporaneous uncertainty, then records the owner's rejection of the single-view masks/layout, marked face/sleeve defects, iterative corrections and standing-butler cover. A seated pose draft was explicitly rejected. Final local, hosted and independent public qualification are recorded separately. The owner deferred further document-page validation: this is not a newly reviewed PDF. Earlier reviewed editions remain intact. Private references, raw chats, personal photos, context and credentials are excluded. Photographic realism is not personal likeness, exact garment fidelity, fit prediction or owner acceptance.",
   "sources": [
     {"id": "delivery", "path": "docs/DELIVERY.md", "description": "Reviewed first-party V1 evidence, actual correction and remaining limitations."},
     {"id": "product", "path": "docs/book/01-product/chapter.md", "description": "Public-safe interpretation of the supplied garment scope and static-site brief."},
@@ -26,9 +26,24 @@
     {"sourceId": "cover", "locator": "Complete reviewed screenshot", "entryIds": ["vdc-art-direction"], "note": "Show the actual art-directed local entrance after the Vogue refinement, not the earlier 18:13 draft, a historical V1 capture or an owner-approved result."},
     {"sourceId": "practical", "locator": "Scope; six tools; zero-fee boundary; private recovery; attempts; public release; review deferral", "entryIds": ["vdc-tools-live", "vdc-six-tools"], "note": "Include explicit selection, no additional paid service, limited inference-stack observation, real photographs rather than invented wears, actual corrections, hosted save-test race, independently qualified publication and explicit deferral of further document-page review. Current working source is not relabelled as a reviewed PDF."},
     {"sourceId": "single-view", "locator": "Scope; actual corrections; qualification and publication", "entryIds": ["vdc-one-view-live", "vdc-one-view"], "note": "Include the no-scroll layout, subsequent typography-everywhere correction, over-image pairing titles, local recolouring limitations, original tailoring favicon, real layout defects, local gates, exact-source deployment and independent public checks including the resize-harness correction. No new reviewed PDF or owner acceptance."},
-    {"sourceId": "repair", "locator": "Owner rejection; actual corrections; standing valet; qualification", "entryIds": ["vdc-standing-valet"], "note": "Include face contamination, missing sleeve, disconnected-component and dark-fold failures, final hole ordering, two-pane layout, original/explicitly rejected seated/final standing portrait sequence, real generation-cost limit, foreground-background leakage and joined-word correction. Final local gates are distinct from pending exact-source publication; documentation-page review remains deferred."}
+    {"sourceId": "repair", "locator": "Owner rejection; actual corrections; standing valet; qualification; publication", "entryIds": ["vdc-standing-valet", "vdc-standing-valet-live"], "note": "Include face contamination, missing sleeve, disconnected-component and dark-fold failures, final hole ordering, two-pane layout, original/explicitly rejected seated/final standing portrait sequence, real generation-cost limit, foreground-background leakage and joined-word correction. Preserve the local entry's publication uncertainty; the newer entry records exact hosted/public checks. Documentation-page review remains deferred."}
   ],
   "entries": [
+    {
+      "id": "vdc-standing-valet-live",
+      "when": "2026-12-16T22:51:18+05:30",
+      "heading": "The standing valet reaches the door",
+      "paragraphs": [
+        "The corrected wardrobe reached the public address from source 21100a8. Its own hosted run completed the build, fourteen units, twenty-four browser cases and Pages deployment. A separate disposable Edge run then exercised the real website, including the actual mask pixels, the cover's foreground face, private-photo workflows and narrow-screen paging. All twenty-four cases passed there too.",
+        "Thirty-eight public files matched the qualified runtime and asset bytes. That separated the standing cover now at the door from the rejected seated draft still kept only as development history. The agent's preview server was stopped; the owner's browser and private photos were never used for the checks.",
+        "Publication closes this engineering slice, not the conversation about its appearance. The person who rejected the earlier masks has not yet accepted the replacement. The book and this diary have new source material, while their next page review remains deliberately postponed."
+      ],
+      "evidence": [{"sourceId": "repair", "locator": "Publication: exact source/run, twenty-four public cases and thirty-eight exact file comparisons"}],
+      "capabilities": [
+        {"state": "verified", "text": "Standing-valet cover and repaired preview/layout publicly deployed; all twenty-four independent public Edge cases and thirty-eight exact public resource observations pass."},
+        {"state": "planned", "text": "Owner appearance acceptance and further documentation-page validation remain unclaimed."}
+      ]
+    },
     {
       "id": "vdc-standing-valet",
       "when": "2026-12-16T22:45:49+05:30",
