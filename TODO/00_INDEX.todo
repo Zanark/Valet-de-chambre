@@ -1,7 +1,7 @@
 # Valet de chambre workstreams
 
-Status: IN_PROGRESS
-Milestone: Single-view wardrobe with magazine typography and centered preview
+Status: DONE
+Milestone: Published single-view wardrobe with magazine typography and centered preview
 Dependencies: None
 Purpose: Keep delivery, evidence and unfinished work visible.
 Tasks:
@@ -17,6 +17,10 @@ Completion evidence: See individual workstreams; technical evidence is not human
 Completion log: 2026-12-15 - V1 implemented and publicly deployed; separate
 reviewed engineering book and launch journal produced. User aesthetic and
 physical-fit acceptance are not implied.
+- 2026-12-16 - Single-view wardrobe published with changing central palette
+  previews, Vogue typography throughout and original butler icons. Twenty-two
+  public Edge cases and thirty-two exact resource checks pass. Book and
+  twelve-entry journal sources updated; document-page validation stays deferred.
 - 2026-12-16 - Six practical wardrobe tools published and independently
   qualified. Seven-chapter book and ten-entry diary sources updated;
   document-page validation deferred explicitly by owner. Ledger stays active.

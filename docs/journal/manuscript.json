@@ -6,8 +6,8 @@
   "edition": "v5-single-view-working",
   "audience": "private-local",
   "displayOffset": "+05:30",
-  "cutoff": "2026-12-16T20:24:00+05:30",
-  "scopeNote": "This working fifth diary preserves the first room, magazine and six-tool story, then records the owner's single-view correction, typography-everywhere clarification, butler favicon and local qualification on 16 December 2026. Single-view publication is pending at this cutoff. The owner deferred further document-page validation: this source is not a newly reviewed PDF edition. Earlier reviewed editions remain intact. Private references, raw chats, personal photos, context and credentials are excluded. Photographic realism is not personal likeness, exact garment fidelity, fit prediction or owner acceptance.",
+  "cutoff": "2026-12-16T20:32:52+05:30",
+  "scopeNote": "This working fifth diary preserves the first room, magazine and six-tool story, then records the owner's single-view correction, typography-everywhere clarification, butler favicon and independent public qualification on 16 December 2026. The owner deferred further document-page validation: this source is not a newly reviewed PDF edition. Earlier reviewed editions remain intact. Private references, raw chats, personal photos, context and credentials are excluded. Photographic realism is not personal likeness, exact garment fidelity, fit prediction or owner acceptance.",
   "sources": [
     {"id": "delivery", "path": "docs/DELIVERY.md", "description": "Reviewed first-party V1 evidence, actual correction and remaining limitations."},
     {"id": "product", "path": "docs/book/01-product/chapter.md", "description": "Public-safe interpretation of the supplied garment scope and static-site brief."},
@@ -24,9 +24,24 @@
     {"sourceId": "magazine", "locator": "Scope; image boundary; local attempts; publication receipt", "entryIds": ["vdc-magazine-live", "vdc-art-direction", "vdc-magazine", "vdc-parked-3d"], "note": "Preserve contemporaneous open decisions, corrections, local qualification and the later independently observed magazine publication; do not relabel earlier uncertainty."},
     {"sourceId": "cover", "locator": "Complete reviewed screenshot", "entryIds": ["vdc-art-direction"], "note": "Show the actual art-directed local entrance after the Vogue refinement, not the earlier 18:13 draft, a historical V1 capture or an owner-approved result."},
     {"sourceId": "practical", "locator": "Scope; six tools; zero-fee boundary; private recovery; attempts; public release; review deferral", "entryIds": ["vdc-tools-live", "vdc-six-tools"], "note": "Include explicit selection, no additional paid service, limited inference-stack observation, real photographs rather than invented wears, actual corrections, hosted save-test race, independently qualified publication and explicit deferral of further document-page review. Current working source is not relabelled as a reviewed PDF."},
-    {"sourceId": "single-view", "locator": "Scope; actual corrections; qualification and publication", "entryIds": ["vdc-one-view"], "note": "Include the no-scroll layout, subsequent typography-everywhere correction, over-image pairing titles, local recolouring limitations, original tailoring favicon, real layout defects and final local gates. No new reviewed PDF or owner acceptance."}
+    {"sourceId": "single-view", "locator": "Scope; actual corrections; qualification and publication", "entryIds": ["vdc-one-view-live", "vdc-one-view"], "note": "Include the no-scroll layout, subsequent typography-everywhere correction, over-image pairing titles, local recolouring limitations, original tailoring favicon, real layout defects, local gates, exact-source deployment and independent public checks including the resize-harness correction. No new reviewed PDF or owner acceptance."}
   ],
   "entries": [
+    {
+      "id": "vdc-one-view-live",
+      "when": "2026-12-16T20:32+05:30",
+      "heading": "The last page number belonged to the old window",
+      "paragraphs": [
+        "The single-screen wardrobe reached Pages from source 5ff57ab after the hosted build, fourteen units and twenty-two Chromium cases passed. The new bow-tie icon and all ten palette previews were there. Thirty-two fetched resources, including the exact runtime chunks and fonts, matched the qualified local bytes.",
+        "One independent public Edge case still failed. It changed a narrow portrait window into landscape and immediately chose the comparison's old page number. The browser had not yet delivered its resize observation and next-frame reflow; the selected number now led to a note instead of the photographs. The test needed to wait for the real layout frames before asking which screen held that control. It did not need fewer geometry assertions or a different website result.",
+        "After that synchronization, the full public run passed all twenty-two cases, including the long note and both actual-photo comparisons. The wardrobe, magazine title treatment and butler identity were now public. That was a verified deployment, not a declaration that the owner liked the result, that recoloured clothes were exact, or that the deferred book and journal page proofs had somehow happened."
+      ],
+      "evidence": [{"sourceId": "single-view", "locator": "Exact-source deployment; thirty-two byte checks; first public race; corrected twenty-two-case public run"}],
+      "capabilities": [
+        {"state": "verified", "text": "Single-view wardrobe and original butler favicon published; all twenty-two independent public Edge cases and thirty-two exact resource observations pass."},
+        {"state": "planned", "text": "Owner visual acceptance and further documentation-page validation remain separate and unclaimed."}
+      ]
+    },
     {
       "id": "vdc-one-view",
       "when": "2026-12-16T20:23+05:30",

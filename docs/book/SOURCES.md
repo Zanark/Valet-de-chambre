@@ -1,6 +1,6 @@
 # Source and claim register
 
-Reviewed scope: first-party magazine and practical edition, 2026-12-16, with explicitly historical V1
+Reviewed scope: first-party magazine, practical and single-view editions, 2026-12-16, with explicitly historical V1
 geometry in chapter 3. The edition manifest records exact
 source hashes; this register explains what those bytes support and do not support.
 

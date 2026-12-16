@@ -1,6 +1,6 @@
 # One viewport, with the outfit in the center
 
-Status: IN_PROGRESS
+Status: DONE
 Milestone: Single-view wardrobe edition
 Dependencies: Completed magazine entrance and six private tools.
 Purpose: Restore the centered outfit-preview wardrobe without page/panel
@@ -27,9 +27,16 @@ Acceptance criteria:
   outfit name is composed over its photographic palette-study preview.
 - Build, unit/browser gates and actual public qualification pass.
 Completion evidence: Local build, fourteen units and twenty-two Edge cases pass;
-production UI/palette/icon sheet inspected. Actual public qualification pending.
+production UI/palette/icon sheet inspected. Source 5ff57ab deployed in successful
+Pages run 49826182334; all twenty-two independent public Edge cases pass.
+Thirty-two public resources match the exact qualified bytes.
 No owner acceptance or newly reviewed document edition is claimed.
 Completion log:
+- 2026-12-16, 20:32 IST - Published and independently qualified the centered,
+  single-view editorial wardrobe and original butler icons. The first public
+  run exposed a resize-index race in the test helper; waiting for actual
+  browser layout frames retained all geometry assertions and passed 22/22.
+  Documentation data updated only; further document-page review stays deferred.
 - 2026-12-16 - Owner explicitly requested one view, no scrolling of any kind,
   permitted tab switching and asked to restore the earlier centered outfit view.
   Treat this as a project-specific layout correction, not approval of physical

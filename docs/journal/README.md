@@ -5,11 +5,11 @@ It preserves the actual brief, attempts, failures, decisions and limits as a
 readable project story for later video-script research.
 
 Canonical editable input: [manuscript.json](manuscript.json).
-The working manuscript now contains eleven entries through the single-view
-edition's local qualification, cutoff 2026-12-16T20:24:00+05:30. It includes
+The working manuscript now contains twelve entries through the single-view
+edition's public qualification, cutoff 2026-12-16T20:32:52+05:30. It includes
 the typography-everywhere clarification, local palette previews, original
 butler favicon and actual layout corrections as well as the earlier magazine
-and six-tool publication. The single-view public release is pending at this cutoff.
+and six-tool publication, including the public resize-test race and its correction.
 The owner deferred further
 document-page validation; new render candidates stay private and are not
 presented as reviewed deliverables.

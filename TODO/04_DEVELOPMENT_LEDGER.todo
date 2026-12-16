@@ -9,6 +9,13 @@ Tasks:
 Acceptance criteria: Evidence and human approval stay separate.
 Completion evidence: This ledger is perpetual, excluded from feature issue sync.
 Completion log:
+- 2026-12-16, 20:32 IST: Source 5ff57ab passed its hosted build, fourteen
+  units and twenty-two Chromium cases; Pages run 49826182334 deployed at
+  14:58:54 UTC. Thirty-two public resources match exact qualified bytes.
+  Independent public Edge first found a resize-index race in the new test;
+  synchronizing with actual layout frames fixed the harness without removing
+  geometry or note-survival checks. All twenty-two public cases then passed.
+  Twelve-entry story source records both attempts. No document-page review.
 - 2026-12-16, 20:23 IST: Single-view edition passed build, fourteen units and
   twenty-two disposable Edge cases. Explicit content screens preserve drafts,
   files and validation focus; all six tools remain usable. Fixed native

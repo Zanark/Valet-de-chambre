@@ -57,9 +57,21 @@ desktop/phone/landscape bounds, all empty-tool pages at 320 by 640 and 844 by
 visible storage/image failures. This is not a claim about every possible
 browser, zoom setting or user input.
 
-Publication of this edition is pending at this source checkpoint. The prior
-public practical release remains distinct until exact-source deployment and
-independent public qualification are recorded.
+Source `5ff57abaf36b771b8bd6b2aacc414e5efe8d222f` passed hosted build,
+fourteen units and twenty-two Chromium cases. Pages run
+`49826182334` deployed it at 14:58:54 UTC on 16 December 2026.
+Thirty-two public resources matched exact qualified bytes, including both
+runtime chunks, both fonts, all twenty-five WebPs and three brand icons.
+
+The first independent public Edge pass completed twenty-one cases and exposed
+a test-harness resize race in the maximum-note case: the helper read the old
+measured page index before ResizeObserver and its animation-frame reflow ran.
+The test now waits for those browser layout frames before reading the index;
+all geometry, note-survival and comparison assertions remain intact. The
+corrected complete public run passed all twenty-two cases at the 20:32 IST
+milestone. No runtime change or weakened assertion was needed for that
+test-harness correction. Public URL:
+https://zanark.github.io/Valet-de-chambre/.
 
 Only canonical book and journal sources are maintained here. Further
 document-page validation is explicitly deferred; existing reviewed editions

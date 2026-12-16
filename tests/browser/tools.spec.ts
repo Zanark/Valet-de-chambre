@@ -72,6 +72,7 @@ test('long unbroken diary notes and photographed comparisons remain fully reacha
   expect((await page.locator('[data-entry] .user-note').allTextContents()).join('').replaceAll(' ', '')).toBe(note);
   for (const size of [{ width: 320, height: 640 }, { width: 844, height: 390 }]) {
     await page.setViewportSize(size);
+    await page.evaluate(() => new Promise<void>(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve()))));
     await screen(page, page.locator('#compare-entry-0'));
     await page.locator('.actual-comparison img').evaluateAll(images => Promise.all(images.map(image => (image as HTMLImageElement).decode())));
     await bounds(page);
