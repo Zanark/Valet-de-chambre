@@ -9,6 +9,18 @@
 
 ## Colour-curation correction
 
+**Public receipt, 17 December 2026:** source
+`ab765c5e2246345dbc4370f640ef73217e4ab910` passed exact hosted run
+`49927190276`: build,23 units,32 Chromium browser cases and Pages.
+All32 independent public Edge cases then passed in one run. The bulk160-image
+case took56.9seconds within the preselected120second network allowance.
+Twenty exact public resources match the qualified local bytes: both runtime
+bundles, unchanged foreground, all16 owned single-top images and the rejected
+historical layer. Four actual public gallery views were inspected:
+1440x1100,390x844,320x568 and844x390. These checks cover the curated cards,
+all12 stylist picks, explicit empty charcoal lock and retained reference history.
+They do not supply unknown half-sleeve facts or constitute owner style approval.
+
 The rejected charcoal-led layered example no longer receives the flattering
 title or score of its inner/bottom base. `describeOutfit` separately describes
 recommended, held and unconfirmed states. All sixteen owned pairs remain valid,

@@ -40,7 +40,11 @@ their URLs and limits. They inform authored value, saturation, texture and
 focal-point judgments, not universal attractiveness, exact fabrics or owner
 approval. The final complete local run passes build/23 units/all32 browser
 cases, after an independently checked pre-context Edge-launch failure.
-Exact public publication is recorded separately in the combination receipt.
+Source `ab765c5e2246345dbc4370f640ef73217e4ab910` subsequently passed
+hosted run49927190276 and Pages. All32 independent public Edge cases passed
+in one run;20 exact runtime/foreground/preview resources match, and four
+actual public gallery views were inspected. The combination receipt preserves
+the bounded network allowance and separates this evidence from owner approval.
 Book/journal rendering and further PDF-page review remain explicitly deferred.
 
 S17 - README presentation, 16 December 2026: `README.md`,

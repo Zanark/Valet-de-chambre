@@ -6,12 +6,14 @@ readable project story for later video-script research.
 
 Canonical editable input: [manuscript.json](manuscript.json).
 The working manuscript now contains twenty-seven entries, cutoff
-2026-12-17T04:30:44+05:30. The newest scene follows the owner's rejection of
+2026-12-17T04:38:21+05:30. The newest scene follows the owner's rejection of
 the charcoal-led look, practical colour/focal-point curation, twelve reviewed
 pairs and four held ones. It separates historical validity from stylist
 approval, including old capsule restoration, and records the actual outdated
 title assertions and disposable Edge launch failure before complete local
-qualification. This scene does not yet claim the new source's public release.
+qualification. It then follows the exact-source public release,32 independent
+public cases,20 exact resources and four actually inspected gallery views,
+without turning those checks into owner approval or renewed PDF review.
 The preceding scene records the short-only unknown
 reference's historical-key collision, the real hosted keyboard-focus failure,
 its repair and exact-source public follow-up. The preceding scene records publication

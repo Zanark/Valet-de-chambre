@@ -1,6 +1,6 @@
 # Explicit outfit combinations
 
-Status: IN_PROGRESS
+Status: DONE
 Milestone: Colour-reviewed recommendations with a clear focal point
 Dependencies: 02_DOCUMENTATION.todo, 03_DEPLOYMENT.todo, 09_LAYERED_COLLECTION.todo
 Purpose: Correct the earlier over-broad layered interpretation: one selected
@@ -25,7 +25,12 @@ buttons; unconfirmed short/layer recommendation cards are paused. No held
 fallback or invented half-sleeve colour is offered;
 legacy saved keys still load. Build, units
 and disposable browser gates pass; no runtime AI, invented inventory or revived 3D.
-Completion evidence: Follow-up d0ef6661e5780099b61b0e8d50defb765c7b5de2
+Completion evidence: Colour source ab765c5e2246345dbc4370f640ef73217e4ab910
+passed hosted run49927190276: build/23units/32Chromium cases and Pages.
+All32 independent public Edge cases pass in one run,20 exact resources
+match, and four public gallery views were actually inspected. The12 curated
+picks share eligibility; historical16-pair validity remains intact.
+Earlier follow-up d0ef6661e5780099b61b0e8d50defb765c7b5de2
 passed hosted run49920906755: build,21 units,31 Chromium cases and Pages.
 Two focused independent public Edge cases and12 exact resources pass.
 The first follow-up run49919829243 failed keyboard selection and did not deploy;
@@ -46,6 +51,10 @@ across the suite and focused bulk-image check; 164 exact public resources
 matched. Actual desktop/phone composition contact inspected. Owner appearance
 acceptance and explicitly deferred PDF review remain separate.
 Completion log:
+- 2026-12-17, 04:38 IST - Colour-curation source ab765c5 passed its exact
+  hosted run49927190276 and Pages. All32 public cases pass,20 resources
+  match and four gallery views were inspected. Book/27-entry journal
+  sources current; no new generation, appearance acceptance or PDF review.
 - 2026-12-17 - Reopened for the owner's colour-theory/character correction.
   Reviewed all16 single-top studies;12 picks share explicit eligibility and
   explanations. Four pairs held, all unknown outers unconfirmed. Historical
