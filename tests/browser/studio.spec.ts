@@ -178,7 +178,7 @@ test('cover fills the viewport and stays centered across wide desktop breakpoint
   }
 });
 
-test('cover foreground retains the face without hiding the surrounding masthead', async ({ page }) => {
+test('cover foreground protects the head and bow tie while revealing the L beside the face', async ({ page }) => {
   await page.goto('./');
   const opacity = await page.locator('.cover-foreground').evaluate(async (node: HTMLImageElement) => {
     await node.decode();
@@ -186,10 +186,31 @@ test('cover foreground retains the face without hiding the surrounding masthead'
     const context = canvas.getContext('2d')!;
     context.drawImage(node, 0, 0);
     const pixels = context.getImageData(0, 0, canvas.width, canvas.height).data;
-    return [[500, 180], [520, 90], [550, 200], [300, 160], [100, 300], [500, 350]]
+    return [[500, 180], [520, 90], [550, 200], [450, 300], [482, 297], [510, 300],
+      [300, 160], [100, 300], [500, 350], [435, 305], [525, 305]]
       .map(([x, y]) => pixels[(y * canvas.width + x) * 4 + 3]);
   });
-  expect(opacity).toEqual([255, 255, 255, 0, 0, 0]);
+  expect(opacity).toEqual([255, 255, 255, 255, 255, 255, 0, 0, 0, 0, 0]);
+  await page.evaluate(() => document.fonts.ready);
+  for (const viewport of [{ width: 1440, height: 1100 }, { width: 390, height: 844 }]) {
+    await page.setViewportSize(viewport);
+    const lettering = await page.locator('.masthead-word').first().evaluate(node => {
+      const cover = node.closest('.cover-issue')!.getBoundingClientRect();
+      const range = document.createRange();
+      range.setStart(node.firstChild!, 1); range.setEnd(node.firstChild!, 2);
+      const a = range.getBoundingClientRect();
+      range.setStart(node.firstChild!, 2); range.setEnd(node.firstChild!, 3);
+      return { letterLeft: (range.getBoundingClientRect().left - cover.left) / cover.width,
+        aLeft: (a.left - cover.left) / cover.width, aRight: (a.right - cover.left) / cover.width };
+    });
+    expect(lettering.letterLeft).toBeGreaterThan(550 / 1024);
+    expect(lettering.aLeft).toBeLessThan(510 / 1024);
+    expect(lettering.aRight).toBeGreaterThan(510 / 1024);
+    expect(await page.locator('.masthead-word').evaluateAll(words =>
+      words.map(word => getComputedStyle(word).textAlign))).toEqual(['right', 'right']);
+    await expect(page.locator('.cover-topline, .cover-bottom')).toHaveCount(0);
+    await bounds(page);
+  }
 });
 
 for (const size of [{ width: 1440, height: 900 }, { width: 390, height: 844 }, { width: 320, height: 640 }, { width: 844, height: 390 }]) {

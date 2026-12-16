@@ -1,7 +1,7 @@
 # Repair the rejected previews and rebuild the wardrobe composition
 
-Status: DONE
-Milestone: Source-aligned garment masks and portrait butler-cover edition
+Status: IN_PROGRESS
+Milestone: Right-aligned cover title, head/bow-tie foreground and quieter cover
 Dependencies: Historical single-view release 07; existing six private tools.
 Purpose: Correct the owner's explicitly rejected colour boundaries and cramped
 layout without discarding photographic previews, restoring 3D or adding scrolling.
@@ -14,6 +14,8 @@ Tasks:
   full-body stylist-butler, matching blurred backdrop and subtle raster grain.
 - Remove the inherited wide-desktop container cap; check both sides of the
   1600px breakpoint plus 2560px and 3440px viewports.
+- Right-align VALET/CHAMBRE, reveal the L, keep only the head and bow tie
+  in front of lettering, and remove the requested top/bottom text strips.
 - Preserve keyboard use, themes, six tools, private data and visible failures.
 - Maintain book/journal sources only; document-page review remains deferred.
 - Qualify, publish and independently check the actual public edition.
@@ -37,6 +39,12 @@ run 49879742239 and Pages. Six focused independent public cases pass;
 both compiled runtime bundles match the qualified local bytes. A public
 2560x1350 capture was inspected with full-width backdrop and centered cover.
 Completion log:
+- 2026-12-17, 01:01 IST - Owner refined the masthead direction to right-aligned
+  words, with the head over the A's right stroke and more of the L visible.
+  Reduced VALET tracking, traced the bow tie into the same-coordinate depth
+  layer and removed both edge strips. No new generation or portrait change.
+  Build, fifteen units and twenty-seven local Edge cases pass; desktop/phone
+  compositions inspected. Exact publication and public qualification pending.
 - 2026-12-17, 00:37 IST - Published and independently qualified the
   wide-desktop correction. Reclosed the repair workstream without claiming
   owner aesthetic acceptance or resuming deferred document-page review.

@@ -46,11 +46,9 @@ app.innerHTML = `
     <div class="cover-photo">${photograph('butler-cover-1024', 'Original AI-generated editorial: a fictional full-body fashion stylist-butler in black tailoring and ivory gloves, presenting a garment in a sage dressing room.', 'srcset="' + asset('butler-cover-640') + ' 640w, ' + asset('butler-cover-1024') + ' 1024w" sizes="(max-aspect-ratio: 2/3) 94vw, 63vh" width="1024" height="1536" fetchpriority="high"')}</div>
     <img class="cover-foreground" src="${import.meta.env.BASE_URL}editorial/butler-foreground.png" alt="" aria-hidden="true" width="1024" height="1536">
     <div class="cover-shade"></div>
-    <div class="cover-topline"><span>THE PERSONAL STYLE ISSUE</span><span>NO. 03 / DECEMBER 2026</span></div>
     <h1 id="cover-title"><span class="masthead-word">VALET</span> <small>de</small> <span class="masthead-word">CHAMBRE</span></h1>
     <div class="cover-side"><span>THE GOOD<br>WARDROBE</span><p>${wardrobe.length} pieces.<br>${pairingCount} possibilities.<br>Your layered edit.</p></div>
     <div class="cover-lines"><p class="eyebrow">MEET YOUR PERSONAL STYLIST</p><h2>At your <em>service.</em></h2><p class="cover-deck">The art of getting dressed.<br>Nothing new to buy.</p><a class="cover-enter" href="#issue">OPEN THE ISSUE <span aria-hidden="true">&rarr;</span></a></div>
-    <div class="cover-bottom"><span>STYLE BEGINS WITH WHAT YOU OWN.</span><span>FICTIONAL AI EDITORIAL</span></div>
     </div>
   </section>
   <div class="issue-shell" id="issue" tabindex="-1" hidden>

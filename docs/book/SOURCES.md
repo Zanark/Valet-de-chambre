@@ -63,6 +63,16 @@ run `49879742239`; six focused public cases, both exact compiled bundles
 and one inspected public 2560x1350 capture qualify the named correction.
 This does not claim universal browser support or aesthetic acceptance.
 
+S20 - Masthead/depth refinement, 17 December 2026, local cutoff 01:01 IST:
+`src/main.ts`, `src/viewport.css`, `scripts/render-cover-assets.py`,
+`public/editorial/butler-foreground.png`, provenance and the expanded foreground
+case in `tests/browser/studio.spec.ts` support the owner's right-alignment,
+head/bow-tie depth and removed edge-strip direction. Build, fifteen units and
+twenty-seven local Edge cases pass; desktop/phone composition was inspected.
+No new generated person or portrait change. Source-specific pixel samples
+and named viewport checks are not universal segmentation or human acceptance;
+the repair receipt records later publication separately.
+
 ## Glossary
 
 **Mesh:** vertices and triangles forming a surface.

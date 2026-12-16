@@ -9,6 +9,13 @@ Tasks:
 Acceptance criteria: Evidence and human approval stay separate.
 Completion evidence: This ledger is perpetual, excluded from feature issue sync.
 Completion log:
+- 2026-12-17, 01:01 IST: Right-aligned both masthead words and reduced VALET
+  tracking after the owner's refinement superseded a left-shift draft.
+  Added only the bow-tie silhouette to the existing head depth layer; shirt
+  and torso stay behind lettering. Removed the top issue/date and bottom
+  slogan/disclosure strips; generated-image disclosure remains in the note.
+  No new generation or pose change. Desktop/phone composition inspected;
+  build, fifteen units and twenty-seven Edge cases pass. Public pending.
 - 2026-12-17, 00:37 IST: Wide-desktop fix 4f25a03 passed hosted
   run 49879742239 and Pages. Six focused public Edge cases pass, including
   both sides of the 1600px boundary and 2560px/3440px centering. Both public

@@ -72,13 +72,24 @@ universal pixel correctness. See S16 and the repair receipt.
 still lose valid cloth? What must change if the photograph changes?
 [Attempt before reading.](#ch06-a02)
 
-The separate butler cover uses a source-aligned transparent **head** layer
+The separate butler cover uses a source-aligned transparent **head and bow-tie** layer
 above live masthead text. A rectangle-only draft accidentally retained wall
 pixels and hid letters: a correct z-index did not imply a correct silhouette.
 Its pixel regression therefore checks opaque face/hair and transparent
 surrounding lettering areas. The new cover used image-generation calls;
 that does not change the tools' no-runtime-inference boundary or imply free
 generation.
+
+The later type adjustment separates two controls that are easy to confuse.
+Letter alignment determines where VALET sits relative to CHAMBRE; the alpha
+mask determines which photographic details sit above either word. Right-aligning
+both lines and reducing VALET's tracking reveals its L beside the head, without
+moving the figure. Adding the separately traced bow tie protects it where the
+second line crosses the shirt. Changed-condition retry: lifting the entire
+torso would protect the tie but hide CHAMBRE too. Preserve head opacity, add the
+tie silhouette, and require neighboring shirt pixels to remain transparent.
+The owner's choice is specific to this composition, not a universal magazine
+rule. See S20.
 
 ### Centered in which box?
 

@@ -1,4 +1,4 @@
-"""Encode the standing portrait and its source-aligned head depth layer."""
+"""Encode the standing portrait and its source-aligned head/bow-tie depth layer."""
 
 import argparse
 from pathlib import Path
@@ -44,6 +44,13 @@ face_component = components[180, 500]
 if not face_component:
     raise RuntimeError("The foreground segmentation did not retain the butler's face")
 alpha = binary_fill_holes(components == face_component).astype(np.uint8) * 255
+bow_tie_outline = np.array([
+    (446, 278), (462, 281), (476, 287), (486, 286), (518, 279),
+    (518, 285), (521, 286), (520, 300), (514, 318), (510, 329),
+    (500, 327), (489, 321), (482, 309), (476, 309), (463, 321),
+    (450, 328), (446, 329), (443, 311), (444, 294),
+], dtype=np.int32)
+cv2.fillPoly(alpha, [bow_tie_outline], 255)
 rgb[alpha == 0] = 0
 foreground = Image.fromarray(rgb).convert("RGBA")
 foreground.putalpha(Image.fromarray(alpha))

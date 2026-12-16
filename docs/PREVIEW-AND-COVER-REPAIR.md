@@ -137,3 +137,28 @@ A separate public 2560x1350 capture was visually inspected. The cover layer
 measures x=0/y=0 and 2560x1350; the 2:3 portrait is centered over the full-window
 blurred/grain backdrop. This qualifies the reported alignment correction,
 not universal browser support or owner aesthetic acceptance.
+
+## Masthead and depth refinement, 17 December 2026
+
+The owner next asked for more of the L to show while preserving foreground
+depth, then clarified the protected subjects: the head and bow tie, not the
+whole torso. Their final direction right-aligns both VALET and CHAMBRE so
+the head overlaps the A's right stroke. This supersedes an unshipped leftward
+spacing study, not the earlier full-viewport centering correction.
+
+Both words keep their equal type size. VALET tracking changes from .2em to
+.1em and loses the old indent; the title lines align right without translating,
+stretching or regenerating the person. The existing head mask is preserved.
+A separately traced source-coordinate bow-tie polygon adds the tie alone,
+leaving adjacent white shirt and torso outside the foreground. The top
+issue/date line and bottom slogan/editorial line are removed as requested;
+the editor's note retains the generated-image disclosure.
+
+Build, fifteen units and twenty-seven local Edge cases pass. The expanded
+pixel regression samples the two tie wings and knot, neighboring exclusions,
+existing face/hair and shirt below. At desktop and phone sizes it checks
+right alignment, the L beside the face, A/head overlap and strip absence.
+Actual desktop/phone cover captures were inspected separately. The portrait
+WebPs, full-body proportions, viewport centering, inventory and private tools
+are unchanged. No new generation, subscription or runtime service was used.
+Exact public qualification remains separate from these local observations.
