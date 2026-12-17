@@ -46,6 +46,19 @@ inventory, separate private keys and one heading-level comparison.
 The [subsequent product-reference correction](../OLIVE-AND-CROSSED-V.md)
 rejects the pale draft, retains its private key and adds the actual crossed
 collar stitching. Its validation/deployment-monitoring gate is owner-deferred.
+The [Collection builder](../COLLECTION-BUILDER.md) adds an independent draft,
+whole-set owned matching and a vertical selected-piece rail. Chapter 2 now
+contrasts a request with a valid catalogue identity. The owner's correction
+connects actual charcoal/olive layers to the same owned pieces in Styles and
+Collection without rewriting personal keys; unsupported colours stay references.
+Missing looks export only their
+selected piece details, not private history or a fabricated score. New test
+sources are authored; application/visual qualification remains owner-deferred.
+The [room-editorial direction](../EDITORIAL-ROOMS.md) then supersedes separated
+subjects for all supported owned looks:52 complete scene photographs, referenced
+shirt construction, a quieter hero and one-line wordmark. The material control
+scales glass alpha from0–200% without fading text/photos; accessibility fallbacks
+remain independent. The utility menu keeps theme switching immediately visible.
 On 16 December the owner requested documentation data now and
 document-page validation later. New render candidates remain private;
 these updated chapters are not claimed to be a newly reviewed PDF edition.

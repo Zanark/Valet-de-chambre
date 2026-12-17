@@ -6,7 +6,7 @@ source hashes; this register explains what those bytes support and do not suppor
 
 | ID | Source | Supports | Limit |
 |---|---|---|---|
-| S01 | `src/wardrobe.ts`: wardrobe, ownedCombinations, recommendations, describeOutfit, validOutfit | Ten current owned records, sixteen possible/ten curated base pairs, separate historical references, unknown sizes and authored explanations | No scientific color, attractiveness or fit guarantee |
+| S01 | `src/wardrobe.ts`: wardrobe, ownedCombinations, recommendations, describeOutfit, validOutfit | Eleven current owned records, eighteen possible/ten curated base pairs, exact owned layer membership, separate historical references and unknown sizes | No scientific color, attractiveness or fit guarantee |
 | S02 | `src/main.ts`: wear, renderRecommendation, persist, photograph and image error handler | Magazine entry, selection-dependent palette preview, tabs and visible failures | A DOM update or realistic picture is not a physical fit check |
 | S03 | `src/studio.ts`: clothSurface, createFigure, setOutfit | Historical V1 ring meshes, named bones and ownership | Parked; not imported by the current UI |
 | S04 | `src/storage.ts`: loadPreferences, savePreferences | Validated browser-local preferences and surfaced errors | No cross-tab reconciliation or cross-device sync |
@@ -27,6 +27,33 @@ The initial garment scope comes from the owner's actual brief and seven supplied
 images. Reference image files and raw chat are deliberately omitted from the
 public corpus; public facts are the garment descriptions and explicit V1 limits.
 No private cross-project architecture or social content is a source.
+
+S42 - Owned room editorials and interface controls, working source after a4a4c38:
+`docs/EDITORIAL-ROOMS.md`, `src/editorial-ui.ts`, its stylesheet,
+`src/storage.ts` and the photographic stage rules support the new burger,
+single-line branding, 0–200% glass strength, sharp left/rounded right
+geometry and complete room photographs. `scripts/render-editorial-scenes.py`
+and `combinations/sources/editorial-scenes.json` identify thirteen final
+generated sheets and52 aspect-preserved individual owned-look photographs.
+The rejected warm-sheet Henley outer was corrected through reference-conditioned
+generation. The initial detached draft was not adopted. Commercial originals
+stay private. Source/authoring review is not browser qualification or owner
+acceptance; application checks, deployment observation and new PDFs remain deferred.
+
+S41 - Collection builder, initially 17 December 2026, corrected working source after a4a4c38:
+`src/collection-builder.ts` (`selectedGarments`, `matchCollection`,
+`combinationRequest`), `src/main.ts` (`selectCollection`,
+`renderSelectedPieces`, `renderUncataloguedSelection`), the final rail rules
+in `src/viewport.css` and `docs/COLLECTION-BUILDER.md` support independent
+owned-piece drafts, whole-set matching, canonical hem continuity, explicit
+missing presentation and selected-only agent handoff. The initial two-piece
+matcher was too restrictive: the owner confirmed the actual charcoal
+composition and requested olive inventory. Shared `outfitOuter`/
+`outfitGarmentIds` now connect Collection and Styles without changing private
+keys; other historical colours remain references. Olive has standalone
+hems, authored assessments and Collection artwork. Regression sources are
+updated, not executed. Build/browser/visual qualification,
+deployment observation, renewed PDFs and owner acceptance remain deferred.
 
 S40 - Product-reference olive/crossed V correction, 17 December 2026:
 `docs/OLIVE-AND-CROSSED-V.md`, `scripts/shirt_details.py`, the three

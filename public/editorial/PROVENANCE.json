@@ -1,5 +1,17 @@
 {
-  "edition": "issue-10-owned-short-hem-variants",
+  "edition": "issue-11-owned-room-editorials",
+  "currentOwnedScenes": {
+    "created": "2026-12-18",
+    "manifest": "combinations/sources/editorial-scenes.json",
+    "script": "scripts/render-editorial-scenes.py",
+    "outputs": 52,
+    "finalSheets": 13,
+    "generation": "Thirteen initial four-panel room generations plus one corrective edit. The first warm-inner sheet incorrectly gave the charcoal outer a Henley placket; its revised crew-neck sheet is retained. One preceding detached draft returned a blurred background and was not adopted.",
+    "references": "Actual owner-supplied charcoal/khaki-olive product views and annotated collar close-up; actual grey-white ribbed views; prior generated studies for other tops. Commercial originals are not republished.",
+    "processing": "Individual opaque room panels, divider removal and aspect-preserving resizing. No body extraction, cloth recolouring, hand-drawn stitching or pointer-driven relighting. Generated final sheets and exact source/output hashes are retained.",
+    "ownership": "Eleven garments: seven long sleeves, two owned half sleeves and two bottoms; eighteen owned base pairs, ten curated. Charcoal and supported khaki-olive layers identify actual owned shirts. Other historical colours and the withdrawn olive full sleeve remain references. Footwear and furnishings are not inventory.",
+    "review": "Final generated sheets inspected during authoring, including panel garments/hems and the mistaken outer placket. Not a browser review, calibrated fabric reconstruction, personal likeness, real fit evidence or owner approval. Application qualification and deployment observation remain owner-deferred."
+  },
   "untuckedStudies": {
     "date": "2026-12-17",
     "request": "Additional untucked variants within existing casual styles; brown waffle Henley may remain distinct after denim research. The owner explicitly denies green full-sleeve ownership.",
@@ -10,14 +22,14 @@
     "ownership": "Seven current owned tops and two lowers. Previously inferred olive ownership withdrawn; historical identities/assets retained only for old private records, visibly labelled."
   },
   "created": "2026-12-16",
-  "updated": "2026-12-17",
+  "updated": "2026-12-18",
   "futureCastingDirection": {
     "requested": "2026-12-16",
     "direction": "Favor fictional adult Indian models with dusky/brown skin in future outfit imagery. Preserve natural skin texture and lighting.",
     "scope": "Creative casting direction for this wardrobe project, not an inference about the owner's identity. Earlier generated models are historical assets, not evidence that this direction was already followed."
   },
-  "method": "Owner-requested image generation followed by local raster processing. The current dynamic-pose edition uses seven actual generation calls for six final three-person sheets, including one background correction. scripts/render-dynamic-previews.py produces16 long-only,16 short-only and128 layered variants from18 new pose-specific sources. All historical combination, layered, magazine and standing-butler lineage below is retained as history, not current model poses. No runtime generation, local-inference or verified free-credit claim.",
-  "disclosure": "Fictional generated models and approximate garment illustrations, not owner photographs, personal likenesses, try-ons or evidence of fit. Ten current owned garments / sixteen base pairs: eight tops and two bottoms. The charcoal-half-sleeve is separately confirmed, size unknown. Historical reference-short-tee and outer-colour selections remain independent references; olive ownership is withdrawn. Footwear is not inventory. Current corrections and garment-only artwork: garmentCorrection; older entries below retain historical production facts.",
+  "method": "Current owned scenes follow currentOwnedScenes and its52-picture manifest. Legacy dynamic cutouts, separated-studio treatment, masked colours and hand-drawn neckline lineage below remain historical production records, not the current owned photographic process. No runtime generation, local-inference or verified free-credit claim.",
+  "disclosure": "Fictional generated adults and approximate garments, not owner photographs, personal likenesses, try-ons or fit evidence. Current ownership and production follow currentOwnedScenes. Earlier ten-item/sixteen-pair statements below describe their historical checkpoints; the newly owned khaki-olive half sleeve is not the withdrawn green full sleeve. Footwear and furnishings are not inventory.",
   "inputs": "Historical magazine assets used text descriptions without uploading marketplace references. For the later layered batch, the owner explicitly supplied garment/style images as generation references: the first two calls used the three textured tops and layered styling image, the smooth-inner call used styling only, and the product sheet used the three top references. These reference originals are not republished.",
   "separatedStudio": {
     "created": "2026-12-17",

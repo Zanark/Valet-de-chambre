@@ -1,7 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
 import { readFile } from 'node:fs/promises';
 import { initialLife, today, type LifeState } from '../../src/life';
-import { bounds, click, enter, fill, select, tool } from './viewport-helpers';
+import { bounds, click, enter, fill, openOptions, select, tool } from './viewport-helpers';
 
 async function downloaded(page: Page) {
   const pending = page.waitForEvent('download');
@@ -75,6 +75,7 @@ test('one private handoff combines exact ratings, saves, favourite wear, every p
   await select(page, page.locator('#daily-form [name=weather]'), 'rain');
   const before = await stored(page);
   const mainBefore = await page.evaluate(() => localStorage.getItem('valet-wardrobe-v1'));
+  await openOptions(page);
   await page.getByRole('button', { name: 'Export my data', exact: true }).click();
   await expect(page.locator('#export-photos')).not.toBeChecked();
   const result = await downloaded(page);
@@ -92,8 +93,8 @@ test('one private handoff combines exact ratings, saves, favourite wear, every p
   expect(result.session.tools.formDrafts['reference-form'][0].value).toEqual([expect.objectContaining({ name: 'pending-fixture.jpg', bytes: 26 })]);
   expect(result.outfitChoices.find((look: { key: string }) => look.key === a)).toMatchObject({ personalRating: 1, saved: true, favoriteWearEntryIds: ['wear-fixture'] });
   expect(result.outfitChoices.find((look: { key: string }) => look.key === b)).toMatchObject({ personalRating: 4, saved: true, favoriteWearEntryIds: [] });
-  expect(result.outfitChoices).toHaveLength(198);
-  expect(result.outfitChoices.find((look: { key: string }) => look.key === a).fashionAssessment.reference).toBe(true);
+  expect(result.outfitChoices).toHaveLength(202);
+  expect(result.outfitChoices.find((look: { key: string }) => look.key === a).fashionAssessment.reference).toBe(false);
   expect(result.assessmentRubric).toHaveLength(5);
   expect(JSON.stringify(result)).not.toContain('outside-valet-fixture');
   expect(JSON.stringify(result)).not.toContain('UNSUBMITTED-PHOTO-CONTENTS');
@@ -117,6 +118,7 @@ test('visit-only choices export with storage warnings, while a failed download r
   await page.getByRole('button', { name: 'Save my rating', exact: true }).click();
   await page.getByRole('button', { name: 'Close rating' }).click();
   await click(page, page.locator('#save-look'));
+  await openOptions(page);
   await page.getByRole('button', { name: 'Export my data', exact: true }).click();
   const result = await downloaded(page);
   expect(result.preferences.saved).toHaveLength(1);
@@ -151,6 +153,7 @@ test('export refuses a loading private store rather than downloading a misleadin
   });
   await page.goto('./'); await enter(page);
   await expect(page.locator('#look-rating button.personal-rating')).toBeDisabled();
+  await openOptions(page);
   await page.getByRole('button', { name: 'Export my data', exact: true }).click();
   const downloads: string[] = [];
   page.on('download', download => downloads.push(download.suggestedFilename()));
@@ -171,6 +174,7 @@ test('export dialog and its keyboard path fit desktop, phones and short landscap
     await expect(page.locator('#look-rating button.personal-rating')).toBeEnabled();
     await bounds(page);
     const key = await page.locator('#look-rating button.personal-rating').getAttribute('data-personal-rating');
+    await openOptions(page);
     const trigger = page.getByRole('button', { name: 'Export my data', exact: true });
     await trigger.focus(); await page.keyboard.press('Enter');
     await expect(page.getByRole('button', { name: 'Close export', exact: true })).toBeFocused();
@@ -181,7 +185,8 @@ test('export dialog and its keyboard path fit desktop, phones and short landscap
     expect(await dialog.evaluate(element => element.scrollWidth <= element.clientWidth + 1)).toBe(true);
     await page.keyboard.press('Tab'); await expect(page.locator('#export-photos')).toBeFocused();
     await page.keyboard.press('Tab'); await expect(page.locator('#download-preferences')).toBeFocused();
-    await page.keyboard.press('Escape'); await expect(trigger).toBeFocused();
+    await page.keyboard.press('Escape');
+    await expect(page.getByRole('button', { name: 'Open options menu' })).toBeFocused();
     await expect(page.locator('#look-rating button.personal-rating')).toHaveAttribute('data-personal-rating', key!);
     await bounds(page);
   }

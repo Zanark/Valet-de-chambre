@@ -5,9 +5,22 @@ It preserves the actual brief, attempts, failures, decisions and limits as a
 readable project story for later video-script research.
 
 Canonical editable input: [manuscript.json](manuscript.json).
-The working manuscript now contains thirty-nine entries, cutoff
-2026-12-17T20:04:32.201967+05:30, edition v23-untucked-and-readable-working.
-The newest scene follows the further crew-neck/Henley correction, actual
+The working manuscript now contains forty-five entries, cutoff
+2026-12-18T00:22:39.588800+05:30, edition v29-the-wardrobe-gets-a-room.
+The newest scene corrects the earlier builder's actual mistake: the owner
+identified the same white/charcoal/cargo outfit across two panels, so shared
+owned membership now connects them while preserving private keys. Olive
+joins Collection. The next direction brings52 individual full-room fashion
+photographs, a quieter caption, single-line wordmark, burger utilities and
+glass-only0–200% strength. The discarded detached draft and corrected
+Henley-outer generation error remain visible. Earlier scenes preserve the
+actual multi-selection attempt and hand-drawn neckline correction, not
+retrospective claims that those attempts were already right.
+New tests are authored, not executed: application validation, deployment
+monitoring and further PDF production/review remain owner-deferred.
+
+The following paragraphs retain earlier historical checkpoints, not current
+validation. An earlier scene follows the further crew-neck/Henley correction, actual
 untucked generation, withdrawn green ownership and hard-to-read Combine
 cards. Fourteen pictures were inspected together; private screenshot
 ratings are not committed defaults. The initial pending checkpoint and48/56

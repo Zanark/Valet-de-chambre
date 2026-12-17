@@ -1,0 +1,262 @@
+.editorial-ui {
+  --glass-fill: rgb(244 240 232 / clamp(0, calc(.64 * var(--editorial-surface-strength, 1)), 1));
+  --glass-edge: rgb(255 255 255 / clamp(0, calc(.18 * var(--editorial-surface-strength, 1)), 1));
+  --glass-sheen: rgb(255 255 255 / clamp(0, calc(.08 * var(--editorial-surface-strength, 1)), 1));
+  --glass-card: rgb(255 255 255 / clamp(0, calc(.1 * var(--editorial-surface-strength, 1)), 1));
+  --glass-control: rgb(255 255 255 / clamp(0, calc(.18 * var(--editorial-surface-strength, 1)), 1));
+  --glass-action: rgb(255 255 255 / clamp(0, calc(.3 * var(--editorial-surface-strength, 1)), 1));
+  --glass-selected: rgb(120 59 59 / clamp(0, calc(.12 * var(--editorial-surface-strength, 1)), 1));
+  --editorial-shadow: 0 8px 26px rgb(23 23 21 / .07);
+}
+
+[data-theme=dark] .editorial-ui,
+.editorial-ui[data-theme=dark] {
+  --glass-fill: rgb(23 23 21 / clamp(0, calc(.68 * var(--editorial-surface-strength, 1)), 1));
+  --glass-edge: rgb(244 240 232 / clamp(0, calc(.1 * var(--editorial-surface-strength, 1)), 1));
+  --glass-sheen: rgb(255 255 255 / clamp(0, calc(.018 * var(--editorial-surface-strength, 1)), 1));
+  --glass-card: rgb(244 240 232 / clamp(0, calc(.035 * var(--editorial-surface-strength, 1)), 1));
+  --glass-control: rgb(244 240 232 / clamp(0, calc(.06 * var(--editorial-surface-strength, 1)), 1));
+  --glass-action: rgb(244 240 232 / clamp(0, calc(.13 * var(--editorial-surface-strength, 1)), 1));
+  --glass-selected: rgb(212 169 160 / clamp(0, calc(.14 * var(--editorial-surface-strength, 1)), 1));
+  --editorial-shadow: 0 8px 26px rgb(0 0 0 / .14);
+}
+
+.editorial-ui :is(.panel-tabs, .wardrobe, .combinations, .stylist) {
+  border-radius: 0;
+}
+
+.editorial-ui :is(.wardrobe, .combinations, .stylist, .outfit-desk) {
+  box-shadow: inset 0 1px var(--glass-edge), var(--editorial-shadow);
+}
+
+.editorial-ui .outfit-desk {
+  border-radius: 16px;
+}
+
+.editorial-ui .topbar .wordmark {
+  display: inline-flex;
+  align-items: baseline;
+  gap: .14em;
+  width: max-content;
+  white-space: nowrap;
+  text-shadow: 0 1px 5px rgb(23 23 21 / .09);
+}
+
+.editorial-ui .topbar .wordmark > .brand-word {
+  grid-area: auto;
+  margin: 0;
+}
+
+.editorial-ui .topbar .wordmark > .brand-valet {
+  margin-right: -.1em;
+}
+
+.editorial-ui .topbar .wordmark > small {
+  grid-area: auto;
+  align-self: baseline;
+  margin: 0 .08em;
+}
+
+.editorial-ui :is(#garments, #combination-pages, #selected-look) {
+  scrollbar-width: none;
+  scrollbar-gutter: auto;
+  -ms-overflow-style: none;
+}
+
+.editorial-ui :is(#garments, #combination-pages, #selected-look)::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+.editorial-ui .editorial-menu {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.editorial-ui .editorial-menu-toggle {
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 10px;
+  border-radius: 8px;
+  color: var(--ink);
+}
+
+.editorial-ui .editorial-menu-toggle > span {
+  display: grid;
+  gap: 5px;
+  width: 21px;
+}
+
+.editorial-ui .editorial-menu-toggle i {
+  display: block;
+  height: 1px;
+  background: currentColor;
+}
+
+.editorial-ui .editorial-menu-toggle:is(:hover, [aria-expanded=true]) {
+  background: var(--glass-control);
+}
+
+.editorial-ui .editorial-menu-panel {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  z-index: 3;
+  width: min(320px, calc(100vw - 32px));
+  max-height: calc(100dvh - 112px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 18px;
+  border: 1px solid var(--glass-edge);
+  border-radius: 12px;
+  background: var(--page);
+  color: var(--ink);
+  box-shadow: 0 12px 32px rgb(23 23 21 / .16);
+}
+
+.editorial-ui .editorial-menu-actions {
+  display: grid;
+  gap: 4px;
+}
+
+.editorial-ui .editorial-menu-panel :is(#about-button, #export-data) {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 0;
+  text-align: left;
+  font: 400 14px/1.5 var(--font-body);
+  color: var(--ink);
+}
+
+.editorial-ui .editorial-menu-panel #export-data span {
+  display: inline;
+}
+
+.editorial-ui .editorial-surface-setting {
+  margin-top: 14px;
+  padding-top: 18px;
+  border-top: 1px solid var(--glass-edge);
+}
+
+.editorial-ui .editorial-surface-heading {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: baseline;
+  font: 500 13px/1.5 var(--font-body);
+}
+
+.editorial-ui .editorial-surface-heading output {
+  font-variant-numeric: tabular-nums;
+}
+
+.editorial-ui .editorial-surface-setting input[type=range] {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  margin: 6px 0;
+  padding: 0;
+  accent-color: var(--accent);
+}
+
+.editorial-ui .editorial-surface-setting p {
+  margin: 0;
+  font: 400 12px/1.65 var(--font-body);
+  color: var(--muted);
+}
+
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+  .editorial-ui .editorial-menu-panel {
+    background: linear-gradient(135deg, var(--glass-sheen), transparent 48%), var(--glass-fill);
+    -webkit-backdrop-filter: blur(24px) saturate(.9);
+    backdrop-filter: blur(24px) saturate(.9);
+  }
+}
+
+@media (max-width: 600px) {
+  .editorial-ui .header-tools {
+    gap: 4px;
+  }
+
+  .editorial-ui .editorial-menu-panel {
+    right: -60px;
+  }
+}
+
+.editorial-ui[data-editorial-surface-clear=true] :is(
+  .panel-tabs, .topbar, .wardrobe, .combinations, .stylist,
+  .saved-view, #tools-view, #random-view, .outfit-desk,
+  dialog[open], .toast, .editorial-menu-panel
+) {
+  background: var(--glass-fill);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .editorial-ui,
+  [data-theme=dark] .editorial-ui,
+  .editorial-ui[data-theme=dark] {
+    --glass-fill: var(--page);
+    --glass-edge: var(--line);
+    --glass-sheen: transparent;
+    --glass-card: var(--page);
+    --glass-control: var(--panel);
+    --glass-action: var(--panel);
+    --glass-selected: var(--panel);
+  }
+
+  .editorial-ui .editorial-menu-panel {
+    background: var(--page);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  .editorial-ui :is(.wardrobe, .combinations, .stylist, .outfit-desk, .editorial-menu-panel) {
+    box-shadow: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .editorial-ui,
+  [data-theme=dark] .editorial-ui,
+  .editorial-ui[data-theme=dark] {
+    --glass-fill: Canvas;
+    --glass-edge: CanvasText;
+    --glass-sheen: transparent;
+    --glass-card: Canvas;
+    --glass-control: ButtonFace;
+    --glass-action: ButtonFace;
+    --glass-selected: Canvas;
+  }
+
+  .editorial-ui :is(.wardrobe, .combinations, .stylist, .outfit-desk, .editorial-menu-panel) {
+    background: Canvas;
+    color: CanvasText;
+    box-shadow: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  .editorial-ui .editorial-menu-panel {
+    border-color: CanvasText;
+  }
+
+  .editorial-ui .editorial-menu-toggle {
+    color: ButtonText;
+  }
+
+  .editorial-ui .editorial-menu-toggle:focus-visible {
+    outline-color: Highlight;
+  }
+
+  .editorial-ui .topbar .wordmark {
+    text-shadow: none;
+  }
+}

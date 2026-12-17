@@ -1,5 +1,7 @@
 {
-  "edition": "dynamic-poses-plus-owned-short-hems-2026-12-17",
+  "edition": "legacy-cutout-assets-with-owned-editorial-successor",
+  "currentOwnedManifest": "sources/editorial-scenes.json",
+  "scope": "The outputs below retain historical cutout art and reproduction lineage. Current owned compositions use the separate52-picture full-room editorial manifest; private keys remain unchanged.",
   "method": "Six generated sheets,18 pose-specific sources. Connected-person framing, source-specific chroma keys and separate cloth masks; local linear-light recolouring. No runtime generation.",
   "casting": "Prompted as fictional adult Indian male models with natural dusky/brown skin. No skin recolouring, personal likeness or fit claim.",
   "ownership": "Ten current owned garments / sixteen base pairs: eight tops and two bottoms. The charcoal-half-sleeve is separately confirmed, size unknown. Historical reference-short-tee and outer-colour selections remain independent references; olive ownership is withdrawn. Footwear is not inventory.",

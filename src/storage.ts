@@ -1,7 +1,7 @@
 import { outfitKey, validOutfit, type Outfit } from './wardrobe';
 
 export type SavedLook = Outfit & { id: string };
-export type Preferences = { outfit: Outfit; saved: SavedLook[]; theme: 'light' | 'dark' };
+export type Preferences = { outfit: Outfit; saved: SavedLook[]; theme: 'light' | 'dark'; surfaceStrength?: number };
 const key = 'valet-wardrobe-v1';
 export const initialPreferences = (): Preferences => ({
   outfit: { topId: 'sand-tee', bottomId: 'black-cargos', layered: true },
@@ -17,7 +17,9 @@ export function loadPreferences(storage: Pick<Storage, 'getItem'>): Preferences 
   const value = data as Record<string, unknown>;
   if (!validOutfit(value.outfit) || !Array.isArray(value.saved)
     || !value.saved.every((look: unknown) => validOutfit(look) && 'id' in look && look.id === outfitKey(look))
-    || !['light', 'dark'].includes(String(value.theme))) {
+    || !['light', 'dark'].includes(String(value.theme))
+    || (value.surfaceStrength !== undefined && (typeof value.surfaceStrength !== 'number'
+      || !Number.isFinite(value.surfaceStrength) || value.surfaceStrength < 0 || value.surfaceStrength > 200))) {
     throw new Error('Saved wardrobe data is from an unsupported version.');
   }
   return data as Preferences;

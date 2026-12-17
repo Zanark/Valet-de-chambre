@@ -96,13 +96,90 @@ Crossed collar stitching is likewise a picture-detail correction, not a
 V-neck garment or additional inventory. Source S40 separates authored
 assets from the owner-deferred validation and deployment-monitoring gate.
 
+## A selection is not necessarily an outfit
+
+The Collection builder introduces a different question: can **all** the
+chosen garments be represented by an existing owned catalogue composition?
+A draft is an ordered collection of unique owned IDs. It is not stored in
+`preferences.outfit`, whose schema still describes only valid catalogue
+looks. This separation lets a visitor select two tops or two bottoms without
+corrupting old saves or making an unrelated person look like the answer.
+
+```mermaid
+flowchart TD
+  A[Toggle an owned piece] --> B[Keep every selected ID in the draft]
+  B --> C{Exact owned catalogue set?}
+  C -->|Yes| D[Wear its existing canonical composition]
+  C -->|No| E[Clear stale model and score]
+  E --> F{At least two pieces?}
+  F -->|Yes| G[Offer a selected-only agent request]
+  F -->|No| H[Ask for more pieces in the interface]
+```
+
+The diagram distinguishes domain state from presentation. An interface hint
+is not an agent question, and a request is not a newly created catalogue look.
+The vertical gallery displays the whole draft in either branch.
+
+### Worked example CH02-W02: a match, then an extra piece
+
+Select `white-tee` and `black-cargos`. `selectedGarments` first rejects
+unknown/reference IDs and duplicates. `matchCollection` requires exactly
+one bottom, then compares every selected ID with each supported owned
+composition's complete `outfitGarmentIds` set. It keeps the current exact hem when
+that identity exists, otherwise a compatible hem direction or the canonical
+existing choice. Held/manual pairs are eligible for a preview too: matching
+is not a new recommendation policy.
+
+Now add `charcoal-half-sleeve`. Three owned garments remain selected, and
+the result is the same Skater fashion composition as Styles. The first
+builder wrongly rejected every layered identity as reference-only. The
+owner's screenshots exposed this mistake and confirmed the actual shirt.
+`outfitOuter` now maps supported charcoal/khaki-olive layers to those exact
+owned IDs. The mapping changes membership, not old private keys or ratings.
+An unsupported historical outer colour remains a reference.
+
+The matcher scans the finite supported catalogue; it does not search image
+pixels, call AI or solve clothing geometry. Its invariant is full-set
+equality with owned identities, not the existence of an attractive subset.
+For the present eleven-item wardrobe, a short scan is simpler than a second
+index that could drift from the canonical catalogue. Each candidate comparison
+checks the set length as well as all IDs. Under a catalogue of C compositions
+and at most K selected pieces, the straightforward array membership checks
+cost O(CK²); K is small here. There is no image search or generation in this
+loop. A new recipe extends domain membership and catalogue evidence together.
+
+### Changed-condition retry CH02-R03: two bottoms instead
+
+Replace the half sleeve with `blue-jeans`, leaving white plus both lowers.
+There is still no exact composition. The request keeps both bottoms and
+asks the future agent to explain an unwearable selection before proposing
+alternatives. A missing catalogue record is not a poor-fashion score:
+`assessment` is null, with layer order and hem explicitly unspecified.
+The JSON contains only the chosen inventory details and illustrative
+reference paths. No diary, private photos or unrelated ratings are needed.
+
+<a id="ch02-q03"></a>
+**Predict CH02-Q03:** why not accept white, charcoal half sleeve, red and
+cargos just because the catalogue contains white, charcoal and cargos?
+Try answering before [reading the explanation](#ch02-a03).
+
+<a id="ch02-a03"></a>
+**Answer CH02-Q03:** that would discard the extra red top without permission.
+Keep the four-item visit-only draft and an explicit missing state; export its
+whole selection instead of fabricating a valid subset. Ownership and catalogue
+availability are separate questions. A later agent adds the supported recipe,
+image and assessment together. [Return to the question](#ch02-q03).
+Source S41 records authored behavior and test cases; runtime and visual
+qualification are owner-deferred, not inherited from the earlier release.
+
 ## Random means a fresh draw, not unreviewed taste
 
 Today's random recommendation starts from the same ten admitted pairs.
 For each it constructs two ideas: the reviewed single-top outfit and a
-conditional layered silhouette. This finite set has twenty keys, but
-only the ten single-top whole palettes are approved. Layered cards show
-the reviewed base's reasoning separately from the missing outer-colour warning.
+manual charcoal-layered silhouette. This finite set has twenty keys, but
+only the ten single-top bases are automatic colour-reviewed picks.
+The later ownership correction maps the charcoal outer to the owned half sleeve;
+it does not automatically expand the single-top recommendation edit.
 
 `randomRecommendation(previous, random)` removes the preceding exact key
 before choosing `floor(random() * choices.length)`. With normal `Math.random`
@@ -113,11 +190,11 @@ recommendation count; the underlying review and sort are unchanged.
 
 Worked example: a white/black single-top draw excludes only that identity on
 the next press. White/black layering may still appear because it changes the
-silhouette. It has no `shortSleeveColor`, remains unconfirmed and explicitly
-warns that the charcoal photograph is only a reference. Changed-condition
+silhouette. It has no `shortSleeveColor`; its supported charcoal outer now
+maps to the owned garment. Changed-condition
 retry: adding unknown outer colours to make more random keys would be wrong;
 only owner-confirmed inventory can justify those choices. Deterministic
-unit draws enumerate all twenty-four ideas and exclude held bases. This new
+unit draws enumerate all twenty ideas and exclude held bases. This
 random pool does not expand daily/capsule eligibility or historical validity.
 See S26 for the implemented boundary and checks.
 

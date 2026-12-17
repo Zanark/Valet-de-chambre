@@ -33,6 +33,19 @@ export async function screen(page: Page, locator: Locator): Promise<Locator> {
 export async function click(page: Page, locator: Locator): Promise<void> {
   await (await screen(page, locator)).click();
 }
+export async function openOptions(page: Page): Promise<void> {
+  const toggle = page.getByRole('button', { name: /^(Open|Close) options menu$/ });
+  if (await toggle.getAttribute('aria-expanded') !== 'true') await toggle.click();
+  await expect(page.getByRole('region', { name: 'Magazine options' })).toBeVisible();
+}
+export async function choosePieces(page: Page, topId: string, bottomId: string): Promise<void> {
+  await click(page, page.locator('#selection-clear'));
+  await page.locator('.panel-tabs [data-panel=wardrobe]').click();
+  await page.locator('#search').fill('');
+  await page.locator('[data-category=all]').click();
+  await click(page, page.locator(`[data-garment="${topId}"]`));
+  await click(page, page.locator(`[data-garment="${bottomId}"]`));
+}
 export async function fill(page: Page, locator: Locator, value: string): Promise<void> {
   await (await screen(page, locator)).fill(value);
 }

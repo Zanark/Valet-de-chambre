@@ -2,6 +2,15 @@
 
 The [engineering book](book/README.md) teaches the product and implementation.
 The [development journal](journal/README.md) tells the separate chronological story.
+The [Collection builder](COLLECTION-BUILDER.md) explains multi-selection, the
+vertical piece gallery, exact catalogue matches and missing-combination requests.
+Its new application/visual qualification is explicitly owner-deferred.
+The current [room-editorial direction](EDITORIAL-ROOMS.md) covers52 complete
+owned-look photographs, sharp left/rounded right surfaces, one-line branding,
+a burger utility menu and0–200% glass strength. Eleven owned garments form
+eighteen base pairs; ten remain curated. Charcoal/khaki-olive layers now share
+exact garment membership between Collection and Styles. The descriptions below
+retain earlier historical edition boundaries, not current inventory claims.
 The [delivery receipt](DELIVERY.md) records verification and publication.
 The [readable project guide](PROJECT-GUIDE.md) preserves the root README's
 selectable-text overview, limitations, setup commands and maintenance notes.

@@ -1,5 +1,5 @@
 import { getGarment, historicalGarments, outfitCombinations, outfitImage, outfitKey, outfitMode, outfitTuck, outfitUsesReference, validOutfit, type Outfit, type ShortSleeveColor } from './wardrobe';
-import { layeredReviews, lightOliveLayeredReviews, longReviews, outerOrder, ownedHalfSleeveReviews, ownedHalfSleeveTuckedReviews, scoreEdition, scoreRubric, shortReviews, untuckedReviews, type Rating } from './fashion-score-data';
+import { layeredReviews, lightOliveLayeredReviews, longReviews, outerOrder, ownedHalfSleeveReviews, ownedHalfSleeveTuckedReviews, ownedOliveHalfSleeveReviews, scoreEdition, scoreRubric, shortReviews, untuckedReviews, type Rating } from './fashion-score-data';
 
 export { scoreEdition, scoreRubric };
 
@@ -12,7 +12,9 @@ export function fashionReview(outfit: Outfit) {
   if (outer === 'light-olive') {
     [points, note] = lightOliveLayeredReviews[trouser];
   } else if (mode === 'short' && !outfitUsesReference(outfit)) {
-    [points, note] = (outfitTuck(outfit) === 'tucked' ? ownedHalfSleeveTuckedReviews : ownedHalfSleeveReviews)[trouser];
+    [points, note] = outfit.topId === 'olive-half-sleeve'
+      ? ownedOliveHalfSleeveReviews[outfitTuck(outfit) === 'tucked' ? 'tucked' : 'untucked'][trouser]
+      : (outfitTuck(outfit) === 'tucked' ? ownedHalfSleeveTuckedReviews : ownedHalfSleeveReviews)[trouser];
   } else if (mode === 'short') {
     [points, note] = shortReviews[outer][trouser];
   } else {
@@ -48,7 +50,7 @@ export function fashionReview(outfit: Outfit) {
       ? outer === 'light-olive'
         ? 'Scores the product-reference muted khaki-olive outer with crossed V stitching over white sleeves and the selected trousers. Olive ownership, calibrated cloth colour and actual fit are not confirmed; historical darker olive identities are unchanged.'
         : `Scores the illustrated ${outer} short sleeve${mode === 'layered' ? ' over the selected long sleeve' : ''}, not a confirmed owned garment identity. The separately owned charcoal half sleeve does not convert this historical reference selection into inventory or establish its actual construction.`
-      : `Scores the described owned top and trousers${mode === 'short' ? ` with the half sleeve ${outfitTuck(outfit)}` : outfitTuck(outfit) === 'untucked' ? ' with a free untucked hem' : ''}, not personal fit, exact fabric, footwear or the model.`,
+      : `Scores the described owned ${mode === 'layered' ? 'inner, half-sleeve outer and trousers' : 'top and trousers'}${mode === 'short' ? ` with the half sleeve ${outfitTuck(outfit)}` : outfitTuck(outfit) === 'untucked' ? ' with a free untucked hem' : ''}, not personal fit, exact fabric, footwear, set lighting or the model.`,
   };
 }
 

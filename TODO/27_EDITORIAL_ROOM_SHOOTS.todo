@@ -1,0 +1,29 @@
+# Full-room fashion editorials and quieter controls
+
+Status: IN_PROGRESS
+Milestone: Fifty-two current owned photographs and interface changes authored; qualification owner-deferred
+Dependencies: 18 frosted material; 19 preference export; 26 exact owned composition membership
+Purpose: Replace detached subjects with complete magazine-like room scenes and make the surrounding interface quieter and more coherent.
+Tasks:
+- Keep left options sharp and the right preview rounded, with hidden but functional scrollbars.
+- Move utility actions behind a keyboard-accessible burger; leave sun/moon theme visible.
+- Preserve responsive wordmark font sizes in a single line.
+- Add persisted0–200% glass-only surface strength with independent accessible solid fallbacks.
+- Author a separate room, pose and dynamic-lighting brief for every supported owned photograph.
+- Reference actual shirt photos for neutral charcoal, khaki olive, small crew-neck crossed stitching and neutral silver ribs.
+- Crop actual generated individual pictures, retain generated sources/provenance and preserve private commercial originals.
+- Reduce hero repetition without hiding ownership or approximation boundaries.
+- Maintain affected regression sources, technical book, story journal and actual issue/Project tracking.
+- Resume application, browser and release qualification only when the owner ends the pause.
+Acceptance criteria:
+- Strength scales surface fill, not text, controls or image opacity; actual alpha never exceeds1.
+- All52 supported owned pictures are mapped to actual room photographs; historical unowned studies are not relabelled owned.
+- No cutout shadows, recolouring pipeline or pointer relighting changes these baked photographs.
+- Each half-sleeve neckline follows the supplied crew-neck construction rather than a hand-drawn floating X.
+- Commit/push, authoring review, application qualification and owner appearance acceptance remain distinct.
+Completion evidence: Thirteen retained final generated sheets produce52 mapped individual pictures via scripts/render-editorial-scenes.py; exact source/output lineage is in combinations/sources/editorial-scenes.json. All final sheets were viewed during authoring. A mistaken Henley outer was explicitly regenerated as a crew neck. Source changes and regression cases are authored; application tests/build/browser checks, deployment observation, further PDFs and owner acceptance remain deferred.
+Completion log:
+- Owner requests sharp left/rounded right surfaces, burger utilities with theme outside,0–200% card tint, hidden scrollbars, one-line masthead, shorter hero copy and full realistic fashion-shoot rooms instead of separated subjects.
+- Implemented dedicated material/menu module, persisted optional setting and full-room namespace. Original commercial references stay ignored/private. Legacy art remains for historical references only.
+
+GitHub issue: https://github.com/Zanark/Valet-de-chambre/issues/26

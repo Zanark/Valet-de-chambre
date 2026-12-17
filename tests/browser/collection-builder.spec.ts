@@ -1,0 +1,102 @@
+import { readFile } from 'node:fs/promises';
+import { expect, test } from '@playwright/test';
+import { bounds, choosePieces, click, enter, screen } from './viewport-helpers';
+
+test('Collection retains every chosen piece, matches exact sets and exports an unscored missing combination', async ({ page }) => {
+  await page.goto('./'); await enter(page);
+  await choosePieces(page, 'white-tee', 'black-cargos');
+  const image = await page.locator('#look-photo img').getAttribute('src');
+  await expect(page.locator('#look-rating .fashion-score')).toHaveAttribute('data-score-basis', 'owned');
+  await click(page, page.locator('[data-garment=charcoal-half-sleeve]'));
+  await expect(page.locator('.garment-card[aria-pressed=true]')).toHaveCount(3);
+  await expect(page.locator('#selected-look figure')).toHaveCount(3);
+  await expect(page.locator('#selected-look')).not.toContainText('Styling reference');
+  await expect(page.locator('#look-photo img')).toHaveAttribute('src', /combinations\/editorial\/white-tee--black-cargos--charcoal\.webp$/);
+  const layeredImage = await page.locator('#look-photo img').getAttribute('src');
+  const layeredKey = await page.locator('#look-rating .personal-rating').getAttribute('data-personal-rating');
+  await expect(page.locator('#look-rating .fashion-score')).toHaveAttribute('data-score-basis', 'owned');
+  await expect(page.locator('#save-look')).toBeEnabled();
+  await expect(page.locator('#combination-empty')).toBeHidden();
+  await page.locator('.panel-tabs [data-panel=combinations]').click();
+  await click(page, page.locator('[data-style=grunge]'));
+  await expect(page.locator('#look-photo img')).toHaveAttribute('src', layeredImage!);
+  await expect(page.locator('#look-rating .personal-rating')).toHaveAttribute('data-personal-rating', layeredKey!);
+  await expect(page.locator('#selected-look [data-selected-piece]')).toHaveCount(3);
+  await page.locator('.panel-tabs [data-panel=wardrobe]').click();
+  await click(page, page.locator('[data-garment=red-tee]'));
+  await expect(page.locator('.garment-card[aria-pressed=true]')).toHaveCount(4);
+  await expect(page.locator('#selected-look figure')).toHaveCount(4);
+  await expect(page.locator('#look-photo img,#look-rating .fashion-score')).toHaveCount(0);
+  await expect(page.locator('#save-look')).toBeDisabled();
+  await expect(page.locator('#combination-empty-message')).toContainText('all these pieces');
+  await page.locator('[data-category=bottom]').click();
+  await page.locator('#search').fill('cargo');
+  await expect(page.locator('#selected-look figure')).toHaveCount(4);
+  const pending = page.waitForEvent('download');
+  await click(page, page.locator('#export-combination'));
+  const download = await pending, path = await download.path();
+  if (!path) throw new Error('Combination request has no completed local download.');
+  const request = JSON.parse(await readFile(path, 'utf8'));
+  expect(download.suggestedFilename()).toMatch(/^valet-combination-.*\.json$/);
+  expect(request.selection.status).toBe('missing');
+  expect(request.selection.garmentIds).toEqual(['white-tee', 'charcoal-half-sleeve', 'red-tee', 'black-cargos']);
+  expect(request.assessment).toBeNull();
+  expect(request).not.toHaveProperty('privateTools');
+  await click(page, page.locator('[data-remove-piece=red-tee]'));
+  await expect(page.locator('#look-photo img')).toHaveAttribute('src', layeredImage!);
+  await expect(page.locator('#selected-look figure')).toHaveCount(3);
+  await click(page, page.locator('[data-remove-piece=charcoal-half-sleeve]'));
+  await expect(page.locator('#look-photo img')).toHaveAttribute('src', image!);
+  await expect(page.locator('#selected-look figure')).toHaveCount(2);
+  await expect(page.locator('#save-look')).toBeEnabled();
+  await expect(page.locator('#combination-empty')).toBeHidden();
+});
+
+test('empty, incomplete and missing drafts never overwrite the last catalogue look or its saves', async ({ page }) => {
+  await page.goto('./'); await enter(page);
+  await choosePieces(page, 'white-tee', 'black-cargos');
+  await click(page, page.locator('#save-look'));
+  const image = await page.locator('#look-photo img').getAttribute('src');
+  await click(page, page.locator('#selection-clear'));
+  await expect(page.locator('#selection-count')).toHaveText('0 pieces');
+  await expect(page.locator('#export-combination')).toBeHidden();
+  await click(page, page.locator('[data-garment=red-tee]'));
+  await expect(page.locator('#selection-count')).toHaveText('1 piece');
+  await expect(page.locator('#look-photo img')).toHaveCount(0);
+  await expect(page.locator('#export-combination')).toBeHidden();
+  await click(page, page.locator('[data-garment=sand-tee]'));
+  await expect(page.locator('#look-photo img')).toHaveCount(0);
+  await page.locator('[data-nav=saved]').click();
+  await expect(page.locator('.saved-card')).toHaveCount(1);
+  await page.locator('[data-nav=studio]').click();
+  await expect(page.locator('#selected-look figure')).toHaveCount(2);
+  await click(page, page.locator('#selection-restore'));
+  await expect(page.locator('#look-photo img')).toHaveAttribute('src', image!);
+  await expect(page.locator('#save-look')).toBeDisabled();
+  await page.reload(); await enter(page);
+  await expect(page.locator('#look-photo img')).toHaveAttribute('src', image!);
+});
+
+test('the vertical rail, keyboard removal and export remain reachable in narrow and short previews', async ({ page }) => {
+  for (const [width, height] of [[1440, 900], [390, 844], [320, 568], [844, 390]]) {
+    await page.setViewportSize({ width, height });
+    await page.goto('./'); await enter(page);
+    await choosePieces(page, 'white-tee', 'black-cargos');
+    await click(page, page.locator('[data-garment=red-tee]'));
+    await screen(page, page.locator('#selected-look'));
+    await bounds(page);
+    const rail = page.locator('#selected-look');
+    expect(await rail.evaluate(node => node.clientHeight)).toBeGreaterThan(30);
+    const order = await rail.locator('figure').evaluateAll(nodes => nodes.map(node => {
+      const box = node.getBoundingClientRect(); return { x: box.x, y: box.y, bottom: box.bottom };
+    }));
+    expect(order[1].y).toBeGreaterThan(order[0].bottom);
+    expect(order[1].x).toBeCloseTo(order[0].x, 0);
+    const remove = page.locator('[data-remove-piece=red-tee]');
+    await remove.scrollIntoViewIfNeeded(); await remove.focus(); await page.keyboard.press('Space');
+    await expect(page.locator('#look-photo img')).toHaveCount(1);
+    await expect(rail.locator('figure')).toHaveCount(2);
+    await bounds(page);
+    expect(await page.evaluate(() => [scrollX, scrollY])).toEqual([0, 0]);
+  }
+});

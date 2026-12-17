@@ -916,6 +916,89 @@ a viewport maximum height. Why might it still contain a large empty area?
 Would passing a blur probe settle whether its new material looks right?
 [Attempt before reading.](#ch06-a10)
 
+## When the room becomes part of the picture
+
+The preceding separated-studio sections describe an earlier direction. The
+owner now explicitly wants each owned look photographed in a room, with its
+own set, pose and dynamic lighting. That changes the production boundary:
+the model, shadows and architecture are one baked photograph, not independently
+movable layers. Keeping old pointer-driven exposure would imply a control that
+no longer corresponds to the picture. Current owned scenes disable that
+treatment; historical unowned studies retain their earlier art.
+
+```mermaid
+flowchart TD
+  A[Exact owned composition and hem] --> B[Product references plus set and pose brief]
+  B --> C[Generate complete four-panel room sheet]
+  C --> D[Inspect clothes, framing and construction]
+  D -->|Correction needed| B
+  D -->|Retain final sheet| E[Crop individual panels without extracting people]
+  E --> F[Aspect-preserved static photos and lineage receipt]
+  F --> G[Resolve current image without changing private outfit key]
+```
+
+The new path contains52 supported owned pictures:36 single-top hem/trouser
+variants and16 layers. Thirteen retained final sheets provide four pictures
+each. The first warm-inner sheet accidentally put the inner Henley's buttons
+onto the outer charcoal shirt. A reference-conditioned edit restored the
+outer's actual crew neck. That is a construction correction, not a local
+pixel recolour or another fixed-coordinate crossed-V drawing.
+
+![Fictional olive half sleeve over white with black cargos in a walnut dressing room.](../../../public/editorial/combinations/editorial/white-tee--black-cargos--light-olive.webp)
+
+*Authored18 December2026: one generated full-room panel. Commercial originals
+stay private. This shows an approximate catalogue composition, not the owner,
+actual-wear photography, calibrated dye, sizing or appearance acceptance.*
+
+`outfitImage` selects the new namespace only for owned compositions. It
+resolves pictured hem and outer colour independently from the historical
+private key. Consequently, improving a picture does not erase a saved rating;
+two old keys that intentionally differ still differ. The renderer removes
+sheet dividers and preserves panel aspect ratio, rather than stretching a
+person to the old fixed canvas. In a wide stage, a blurred copy of the complete
+same image fills the gutters without rebuilding a person mask.
+
+### Worked example CH06-W02: double the glass, not the words
+
+The new navbar disclosure moves utility buttons, not their actions. The sun
+and moon stay visible, and the same disclosure holds a surface-strength
+slider. Let a particular panel's baseline tint alpha be0.64 and its slider
+value be s in[0,200]. Its displayed tint is
+`min(1, max(0, 0.64 * s / 100))`. At0,100 and200 the resulting alpha is
+0,0.64 and1. The last result is not impossible128% physical opacity; it is a
+capped doubling of the chosen material's default strength.
+
+Crucially, the control changes material variables, not a parent `opacity`.
+The letters, photographs and hit targets retain their normal rendering.
+Zero also removes the surface backdrop filter, so a clear tint does not leave
+an unexplained pane of blur. The value is an optional preference, preserving
+old saved records. Failed persistence still uses the visible storage warning.
+All this is authored behavior, not a renewed contrast or browser qualification.
+
+### Changed-condition retry CH06-R03: the system requests solid surfaces
+
+Keep the slider at zero, then request reduced transparency. The accessibility
+branch must restore opaque material variables, including selected and hover
+surfaces. Reduced motion is a separate input: it removes movement, not the
+user's material strength. Forced colors instead uses system paint and focus.
+Hiding native scrollbar chrome similarly does not authorize hiding overflow
+or removing keyboard scrolling.
+
+<a id="ch06-q12"></a>
+**CH06-Q12.** Could setting `opacity: 0` on a whole panel implement the clear
+end of this slider? Would one corrected neckline justify reusing an old
+person mask for these room pictures?
+[Try before reading.](#ch06-a12)
+
+<a id="ch06-a12"></a>
+**CH06-A12.** No to both. Parent opacity also fades the content, while a room
+photograph has a different frame and no extracted-person contract. Scale
+surface paint independently and keep the new image pipeline whole-frame.
+Its benefit is coherent source lighting; its cost is that changing the pose,
+room or garment construction requires new image authoring, not a CSS light.
+Source S42 separates that authoring from deferred application/visual checks.
+[Return to Q12.](#ch06-q12)
+
 ## Six views, one consistent vocabulary
 
 `WardrobeTools` owns the tools' state, transient form/result state, asynchronous

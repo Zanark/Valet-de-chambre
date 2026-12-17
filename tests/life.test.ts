@@ -123,10 +123,10 @@ describe('private backup trust boundary', () => {
     const capsule = { id: 'trial', name: 'Not owned', garments: ['olive-ribbed', 'black-cargos'],
       outfits: [look], requested: 1, possible: 1 };
     expect(() => validateLife({ ...state, capsules: [capsule] })).toThrow('invalid');
-    expect(() => validateLife({ ...state, capsules: [{ ...capsule, outfits: [{ topId: look.topId, bottomId: look.bottomId }], possible: 21 }] })).toThrow('invalid');
+    expect(() => validateLife({ ...state, capsules: [{ ...capsule, outfits: [{ topId: look.topId, bottomId: look.bottomId }], possible: 25 }] })).toThrow('invalid');
   });
-  it('restores a manually packed owned half sleeve without admitting historical reference garments or layers', () => {
-    const state = initialLife(), owned = { topId: 'charcoal-half-sleeve', bottomId: 'black-cargos' };
+  it.each(['charcoal-half-sleeve', 'olive-half-sleeve'])('restores manually packed %s without admitting historical reference garments or layers', topId => {
+    const state = initialLife(), owned = { topId, bottomId: 'black-cargos' };
     const capsule = { id: 'half-capsule', name: 'Owned short', garments: [owned.topId, owned.bottomId],
       outfits: [owned], requested: 1, possible: 1 };
     state.laundry = [owned.topId];

@@ -21,6 +21,7 @@ export const wardrobe: Garment[] = [
   { id: 'brown-waffle', name: 'Brown waffle long sleeve', category: 'top', color: '#65503e', family: 'brown', detail: 'Waffle grid texture · Henley neckline', size: null, model: 'long-sleeve', texture: 'waffle' },
   { id: 'grey-ribbed', name: 'Grey-white ribbed long sleeve', category: 'top', color: '#c9cbcd', family: 'grey', detail: 'Silver-grey / greyish white · Fine vertical ribs', size: null, model: 'long-sleeve', texture: 'vertical-rib' },
   { id: 'charcoal-half-sleeve', name: 'Charcoal oversized half sleeve', category: 'top', color: '#484848', family: 'charcoal', detail: 'Oversized · Crew neck · Fine waffle/grid texture · Crossed V stitching below collar', size: null, model: 'short-sleeve', texture: 'waffle' },
+  { id: 'olive-half-sleeve', name: 'Olive oversized half sleeve', category: 'top', color: '#71664f', family: 'olive', detail: 'Muted khaki olive · Oversized · Crew neck · Fine waffle/grid texture · Crossed V stitching below collar', size: null, model: 'short-sleeve', texture: 'waffle' },
   { id: 'blue-jeans', name: 'Washed blue jeans', category: 'bottom', color: '#7890a8', family: 'denim', detail: 'Washed denim · Wide leg', size: null, model: 'jeans' },
   { id: 'black-cargos', name: 'Black cargo trousers', category: 'bottom', color: '#292b2c', family: 'black', detail: 'Utility pockets · Straight leg', size: null, model: 'cargo' },
 ];
@@ -32,7 +33,7 @@ export const historicalGarments: Garment[] = [
 
 export const layeredStyling = {
   description: 'Long-sleeve inner tucked in; oversized charcoal short-sleeve outer untucked.',
-  ownership: 'Historical outer selections remain styling references, independent of the separately confirmed owned charcoal half sleeve. White sneakers and the reference watch are not inventoried.',
+  ownership: 'Charcoal and muted khaki-olive half sleeves are owned. Other historical outer colours remain references. Shoes and set furnishings are not inventory.',
 };
 
 export const shortSleeveReference: Garment = {
@@ -40,7 +41,7 @@ export const shortSleeveReference: Garment = {
   color: '#484848', family: 'charcoal', detail: 'Historical illustrative silhouette · Not an owned garment identity',
   size: null, model: 'short-sleeve',
 };
-// Reference palettes do not establish ownership; light olive is a new requested study.
+// Retain palette IDs for private history; only confirmed charcoal and khaki olive map to owned outers.
 export const shortSleeveColors = [
   { id: 'charcoal', name: 'Charcoal', color: '#484848' },
   { id: 'white', name: 'Cloud white', color: '#eeeef0' },
@@ -162,11 +163,23 @@ export function outfitMode(outfit: Outfit): OutfitMode {
 
 export function outfitUsesReference(outfit: Outfit): boolean {
   return !wardrobe.some(g => g.id === outfit.topId && g.category === 'top')
-    || outfitMode(outfit) === 'layered';
+    || (outfitMode(outfit) === 'layered' && !outfitOuter(outfit));
+}
+
+export function outfitOuter(outfit: Outfit): Garment | undefined {
+  if (outfitMode(outfit) !== 'layered') return undefined;
+  const color = outfit.shortSleeveColor ?? 'charcoal';
+  return color === 'charcoal' ? getGarment('charcoal-half-sleeve')
+    : color === 'light-olive' ? getGarment('olive-half-sleeve') : undefined;
+}
+
+export function outfitGarmentIds(outfit: Outfit): string[] {
+  return [outfit.topId, ...(outfitMode(outfit) === 'layered'
+    ? [outfitOuter(outfit)?.id ?? shortSleeveReference.id] : []), outfit.bottomId];
 }
 
 export function outfitTuck(outfit: Outfit): 'tucked' | 'untucked' | null {
-  if (outfitUsesReference(outfit)) return null;
+  if (outfitUsesReference(outfit) || outfitMode(outfit) === 'layered') return null;
   return outfitMode(outfit) === 'short'
     ? outfit.tuck === 'tucked' ? 'tucked' : 'untucked'
     : outfit.tuck === 'untucked' ? 'untucked' : 'tucked';
@@ -180,17 +193,20 @@ export function outfitKey(outfit: Outfit): string {
 
 export function outfitLabel(outfit: Outfit): string {
   const color = shortSleeveColors.find(c => c.id === (outfit.shortSleeveColor ?? 'charcoal'))!;
-  const short = outfit.shortSleeveColor === 'light-olive' ? 'Olive green half sleeve (colour preview; ownership unconfirmed)'
-    : outfit.shortSleeveColor ? `${color.name} short sleeve (historical unconfirmed colour study)`
-    : 'Short sleeve (historical unowned styling reference)';
+  const short = outfitOuter(outfit)?.name
+    ?? (outfit.shortSleeveColor ? `${color.name} short sleeve (historical unconfirmed colour study)`
+    : 'Short sleeve (historical unowned styling reference)');
   return [outfit.topId === shortSleeveReference.id ? short : getGarment(outfit.topId).name,
     ...(outfitMode(outfit) === 'layered' ? [short] : []), getGarment(outfit.bottomId).name,
     ...(outfitTuck(outfit) === 'untucked' ? ['Untucked'] : outfit.tuck === 'tucked' ? ['Tucked'] : [])].join(' + ');
 }
 
 export function outfitImage(outfit: Outfit): string {
-  if (outfitMode(outfit) === 'short' && !outfitUsesReference(outfit) && outfit.tuck === 'tucked') {
-    return `combinations/short-tucked/${outfit.topId}--${outfit.bottomId}`;
+  if (!outfitUsesReference(outfit)) {
+    const identity = outfitMode(outfit) === 'layered'
+      ? `${outfit.topId}--${outfit.bottomId}--${outfit.shortSleeveColor ?? 'charcoal'}`
+      : `${outfit.topId}--${outfit.bottomId}--${outfitTuck(outfit)}`;
+    return `combinations/editorial/${identity}`;
   }
   if (outfitMode(outfit) === 'long') return `combinations/${outfit.tuck === 'untucked' ? 'untucked' : 'long'}/${outfit.topId}--${outfit.bottomId}`;
   if (outfitMode(outfit) === 'short') return `combinations/short/${outfit.shortSleeveColor ?? 'charcoal'}--${outfit.bottomId}`;
@@ -239,8 +255,8 @@ export function describeOutfit(outfit: Outfit): Recommendation {
   if (!validOutfit(outfit)) throw new Error('Outfit must contain known top selections and one known bottom.');
   if (outfitMode(outfit) === 'short' && !outfitUsesReference(outfit)) return {
     ...outfit, title: 'Oversized half sleeve', mood: 'everyday', score: 0, status: 'held',
-    principle: 'Textured charcoal, relaxed proportions', focalPoint: 'The fine grid and V-shaped collar seam',
-    reason: `Your confirmed charcoal-grey oversized crew-neck half sleeve with fine waffle/grid texture and a V seam, worn ${outfitTuck(outfit)}, plus ${getGarment(outfit.bottomId).name.toLowerCase()}. Size and actual drape remain unknown. Selectable as an owned single-top pairing; adding it does not change the existing automatic recommendation edit.`,
+    principle: 'Textured colour, relaxed proportions', focalPoint: 'The fine grid and crossed collar stitching',
+    reason: `Your ${getGarment(outfit.topId).name.toLowerCase()}, worn ${outfitTuck(outfit)}, with ${getGarment(outfit.bottomId).name.toLowerCase()}. The crew neck has small crossed V stitching, not a V-neck opening. Size and actual drape remain unknown. This manual choice does not change the automatic recommendation edit.`,
   };
   if (outfitMode(outfit) === 'short') return {
     ...outfit, title: 'Short sleeves on hold', mood: 'everyday', score: 0, status: 'unconfirmed',
@@ -256,9 +272,14 @@ export function describeOutfit(outfit: Outfit): Recommendation {
   const result = pairings[top.family]?.[bottom.family === 'denim' ? 'denim' : 'black'];
   if (!result) throw new Error('Outfit must contain one known top and one known bottom.');
   if (outfit.shortSleeveColor === 'light-olive') return {
-    ...outfit, title: 'Olive over white', mood: 'everyday', score: 0, status: 'unconfirmed',
+    ...outfit, title: 'Olive over white', mood: 'everyday', score: 0, status: 'held',
     principle: 'Muted khaki olive, light sleeves, grounded trousers', focalPoint: 'The olive outer with crossed V stitching',
-    reason: `A muted brown-khaki olive half sleeve, corrected from your product references, over the cloud-white long sleeve with ${bottom.name.toLowerCase()}. Both olive and charcoal have crossed V stitching below a crew neck, not a V-neck opening. This colour preview does not change inventory ownership or historical darker olive identities.`,
+    reason: `Your muted brown-khaki olive half sleeve over the cloud-white long sleeve with ${bottom.name.toLowerCase()}. Small crossed V stitching sits below the crew neck. These are three owned pieces; actual fabric and fit remain approximate. Historical darker olive and green full-sleeve references are unchanged.`,
+  };
+  if (outfitOuter(outfit)) return {
+    ...outfit, title: 'The layered edit.', mood: 'everyday', score: 0, status: 'held',
+    principle: 'A dark textured outer over long sleeves', focalPoint: 'The contrast at the sleeves and collar',
+    reason: `Your charcoal oversized half sleeve over ${top.name.toLowerCase()} with ${bottom.name.toLowerCase()}. These are three owned pieces, matched by the same composition in Collection and Styles. Layering is a manual styling choice; actual fabric, size and fit remain unknown.`,
   };
   return outfitMode(outfit) === 'long' ? { ...outfit, ...result } : {
     ...result, ...outfit, title: 'Full sleeves, half sleeves', score: 0, status: 'unconfirmed',

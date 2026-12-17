@@ -1,0 +1,28 @@
+# Collection multi-selection and missing-combination handoff
+
+Status: IN_PROGRESS
+Milestone: Exact owned-piece builder and vertical model-side gallery implemented; qualification owner-deferred
+Dependencies: 19 preference snapshot; 24 confirmed owned half sleeve; 25 current shirt reference details
+Purpose: Let the owner choose actual pieces together and carry an uncatalogued combination to an agent without inventing a model image, assessment or ownership.
+Tasks:
+- Toggle several Collection cards independently, preserving hidden picks through filters and search.
+- Stack every selected piece vertically beside the model, with readable labels, removal and clear controls.
+- Resolve only exact owned catalogue sets, preserving supported canonical hem identities.
+- Distinguish empty/incomplete/missing/matched states and remove stale model, score and save actions.
+- Download selected garment details/reference paths and an explicit agent brief without unrelated private data.
+- Preserve the last valid outfit, private history and historical reference identities.
+- Maintain focused test sources, book, journal and regular coherent commit/push milestones.
+- Resume application/browser/public qualification only when the owner ends the current pause.
+Acceptance criteria:
+- No selected extra top or bottom is silently dropped to manufacture a match.
+- Explicitly confirmed charcoal/olive layer membership matches Styles exactly; unconfirmed historical colours remain references.
+- A missing combination is explicitly named and can be exported without runtime AI or automatic catalogue ingestion.
+- Piece gallery and controls remain keyboard-accessible and responsive, with visible image/export failures.
+- Authored code, executed checks, publication and owner acceptance remain distinct.
+Completion evidence: Implementation and three domain/three browser regression cases authored; affected replacement-on-click fixtures updated. Application build/tests/browser/visual qualification and deployment monitoring remain owner-deferred. See docs/COLLECTION-BUILDER.md. Book S41/journal v28 sources maintained; further PDFs remain deferred.
+Completion log:
+- 2026-12-17 - Owner requests independent multi-selection, exact existing/missing combination behavior, a downloadable agent request and a vertical selected-piece gallery in the model's left strip. No new inventory or ownership inference.
+- 2026-12-17 - Authored separate visit-only draft state, whole-set owned matcher, existing-image selection, missing-state safeguards and minimal JSON handoff. Preserve manual held pairs and historical keys. Commit/push is authorized; app validation and deployment watching remain paused.
+- Owner screenshots expose the too-restrictive initial matcher. Shared exact garment membership now connects the actual charcoal layer; olive joins owned inventory with standalone hems and white-inner compositions. Personal keys and withdrawn green full-sleeve history remain unchanged. Authored regression cases are updated, not executed.
+
+GitHub issue: https://github.com/Zanark/Valet-de-chambre/issues/25

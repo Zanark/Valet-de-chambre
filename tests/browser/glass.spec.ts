@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { bounds, click, enter } from './viewport-helpers';
+import { bounds, click, enter, openOptions } from './viewport-helpers';
 
 async function material(page: Page) {
   return page.locator('.wardrobe').evaluate(element => {
@@ -38,7 +38,7 @@ async function probe(page: Page): Promise<number[][]> {
     const surface = document.createElement('div');
     surface.className = 'wardrobe';
     surface.style.cssText = 'display:block;width:100%;height:100%;padding:0;border:0;border-radius:0';
-    host.append(surface); document.body.append(host);
+    host.append(surface); document.querySelector('#app')!.append(host);
   });
   const image = await page.locator('#glass-probe').screenshot({ animations: 'disabled' });
   const samples = await page.evaluate(async base64 => {
@@ -91,6 +91,11 @@ test('solid fallback, reduced transparency, forced colors and reduced motion rem
   expect((await material(page)).fill).toHaveLength(3);
   const [left, , , right] = await probe(page);
   expect(left).toEqual(right);
+  await openOptions(page);
+  const menu = page.getByRole('region', { name: 'Magazine options' });
+  expect(await menu.evaluate(element => getComputedStyle(element).backdropFilter)).toBe('none');
+  expect(await menu.evaluate(element => getComputedStyle(element).backgroundColor)).not.toContain('rgba');
+  await page.keyboard.press('Escape');
   await click(page, page.locator('#look-rating button.personal-rating'));
   expect(await page.locator('#personal-rating-dialog').evaluate(element => getComputedStyle(element).backdropFilter)).toBe('none');
   await page.keyboard.press('Escape');
@@ -120,7 +125,7 @@ test('solid fallback, reduced transparency, forced colors and reduced motion rem
   expect((await material(page)).filter).toBe('none');
   await page.locator('#search').focus(); await expect(page.locator('#search')).toBeFocused();
   await page.locator('.panel-tabs [data-panel=combinations]').click();
-  await expect(page.locator('#combination-pages .style-card')).toHaveCount(10);
+  await expect(page.locator('#combination-pages .style-card')).toHaveCount(12);
   await bounds(page);
 });
 
@@ -158,6 +163,7 @@ test('rating and export dialogs fit their content instead of filling a tall view
       ['#look-rating button.fashion-score', '#fashion-dialog'],
       ['#export-data', '#export-dialog'],
     ]) {
+      if (action === '#export-data') await openOptions(page);
       await click(page, page.locator(action!));
       const dialog = page.locator(id!);
       await expect(dialog).toBeVisible();

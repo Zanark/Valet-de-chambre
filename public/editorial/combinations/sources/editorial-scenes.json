@@ -1,0 +1,1052 @@
+{
+  "edition": "owned-room-editorials-2026-12-18",
+  "method": "Reference-conditioned generation of complete opaque rooms, then individual panel cropping and aspect-preserving resizing. No body extraction, recolouring, drawn neckline overlays or runtime AI.",
+  "scope": "All supported owned catalogue pictures. Historical unowned colour studies retain legacy art and identities.",
+  "brief": "Fictional adult brown-skinned Indian male models. Every panel has its own set, pose and dynamic lighting. Preserve exact selected tops, trousers and hem. White sneakers and furnishings are reference styling, not inventory. Crew-neck half sleeves use small tonal crossed-V stitching aligned to the collar, not a V-neck opening or floating X. Product references guide approximate colour and construction, not calibrated dye, sizing, personal likeness or fit.",
+  "references": "Owner-supplied charcoal, khaki-olive and grey-white product views stay private and are not copied into this source package. Other garment references are prior generated studies.",
+  "review": "Generated contact sheets inspected during authoring. No browser qualification or owner acceptance; application validation and deployment observation remain owner-deferred.",
+  "batches": {
+    "layered-white": {
+      "path": "sources/editorial-layered-white.webp",
+      "sha256": "27f9ae193f3501f81373f337b326b42118a4fbc7d117cdb33a0cbf751758c84c",
+      "inputSHA256": "092844c70f6edee846c15a0713958e25d5db41ae1a397840da810c283e6a1d40",
+      "size": [
+        1024,
+        1536
+      ],
+      "cellOrder": "top-left, top-right, bottom-left, bottom-right",
+      "outputs": [
+        "white-tee--black-cargos--charcoal",
+        "white-tee--blue-jeans--charcoal",
+        "white-tee--black-cargos--light-olive",
+        "white-tee--blue-jeans--light-olive"
+      ]
+    },
+    "charcoal-half-sleeve": {
+      "path": "sources/editorial-charcoal-half-sleeve.webp",
+      "sha256": "7a2660aec01539e6576e5dfd6269597281078d5218efc9231c86b52d67f4fab5",
+      "inputSHA256": "2060ca1bf96b02de8647dc056f8daf1e7c0f794783d7b1a4d03645bbdd4d62f0",
+      "size": [
+        1024,
+        1536
+      ],
+      "cellOrder": "top-left, top-right, bottom-left, bottom-right",
+      "outputs": [
+        "charcoal-half-sleeve--black-cargos--untucked",
+        "charcoal-half-sleeve--blue-jeans--untucked",
+        "charcoal-half-sleeve--black-cargos--tucked",
+        "charcoal-half-sleeve--blue-jeans--tucked"
+      ]
+    },
+    "olive-half-sleeve": {
+      "path": "sources/editorial-olive-half-sleeve.webp",
+      "sha256": "9a0702d5077733cd9ced028b491d861679b0f79ee2337b11bbcbd9bf2df388a9",
+      "inputSHA256": "c6831ed03ebb5745e1ba991f1bebbbc0e62bda195ac6228ed89053d7d165016d",
+      "size": [
+        1024,
+        1536
+      ],
+      "cellOrder": "top-left, top-right, bottom-left, bottom-right",
+      "outputs": [
+        "olive-half-sleeve--black-cargos--untucked",
+        "olive-half-sleeve--blue-jeans--untucked",
+        "olive-half-sleeve--black-cargos--tucked",
+        "olive-half-sleeve--blue-jeans--tucked"
+      ]
+    },
+    "white-tee": {
+      "path": "sources/editorial-white-tee.webp",
+      "sha256": "b37796b88c6bda4fc7b804a9428717859e59678d1db532922a6ee7db0707ac3b",
+      "inputSHA256": "93dd16dc9500726b0de90ab2c8a574d29afda04362a3f4d7973fa71b4bbda1e7",
+      "size": [
+        1086,
+        1448
+      ],
+      "cellOrder": "top-left, top-right, bottom-left, bottom-right",
+      "outputs": [
+        "white-tee--black-cargos--tucked",
+        "white-tee--blue-jeans--tucked",
+        "white-tee--black-cargos--untucked",
+        "white-tee--blue-jeans--untucked"
+      ]
+    },
+    "sand-tee": {
+      "path": "sources/editorial-sand-tee.webp",
+      "sha256": "22d92074439389475740b4a2aa541fe50e7ebe13243af67168abe539eb6329b9",
+      "inputSHA256": "b23f2259f351d9af4f4fb889c1e6078657c2bb51254eaa1412497df3dbf39b90",
+      "size": [
+        1086,
+        1448
+      ],
+      "cellOrder": "top-left, top-right, bottom-left, bottom-right",
+      "outputs": [
+        "sand-tee--black-cargos--tucked",
+        "sand-tee--blue-jeans--tucked",
+        "sand-tee--black-cargos--untucked",
+        "sand-tee--blue-jeans--untucked"
+      ]
+    },
+    "charcoal-tee": {
+      "path": "sources/editorial-charcoal-tee.webp",
+      "sha256": "ae76aa2706a7dabbdbd638b23b0e70b9103816596b41e2a0c53ab5e80d79407a",
+      "inputSHA256": "04ef69de5ed1b5ba982e6836d9abffde9814fbf8a6f2c2964cb60c5bcbc0f49d",
+      "size": [
+        1086,
+        1448
+      ],
+      "cellOrder": "top-left, top-right, bottom-left, bottom-right",
+      "outputs": [
+        "charcoal-tee--black-cargos--tucked",
+        "charcoal-tee--blue-jeans--tucked",
+        "charcoal-tee--black-cargos--untucked",
+        "charcoal-tee--blue-jeans--untucked"
+      ]
+    },
+    "lilac-tee": {
+      "path": "sources/editorial-lilac-tee.webp",
+      "sha256": "cb5710feea42d5e3aa2e4207c38720aa5243c3b167e0259a35c8627fba9e36fd",
+      "inputSHA256": "a99926ec21fa71481831610446576b3d7e1a420bff59f636c10bcbc7ef976c07",
+      "size": [
+        1086,
+        1448
+      ],
+      "cellOrder": "top-left, top-right, bottom-left, bottom-right",
+      "outputs": [
+        "lilac-tee--black-cargos--tucked",
+        "lilac-tee--blue-jeans--tucked",
+        "lilac-tee--black-cargos--untucked",
+        "lilac-tee--blue-jeans--untucked"
+      ]
+    },
+    "red-tee": {
+      "path": "sources/editorial-red-tee.webp",
+      "sha256": "33f6e88b44d55baaf6e50703ccd08ec1b0d61f1580d91d01362f8dc046dd2e9a",
+      "inputSHA256": "061842d15c5b9fa420759e78eb4d413c397d40e69cbe96f3b6b32888bd178b26",
+      "size": [
+        1086,
+        1448
+      ],
+      "cellOrder": "top-left, top-right, bottom-left, bottom-right",
+      "outputs": [
+        "red-tee--black-cargos--tucked",
+        "red-tee--blue-jeans--tucked",
+        "red-tee--black-cargos--untucked",
+        "red-tee--blue-jeans--untucked"
+      ]
+    },
+    "brown-waffle": {
+      "path": "sources/editorial-brown-waffle.webp",
+      "sha256": "26a05da70afd33bfa26d3567bc8d0d6b6af285ba3018cee01a0050c753d32f23",
+      "inputSHA256": "618ab7a4a4496c3f1544e477cbc4152d09b226bbab3fa3735a414f438a19b558",
+      "size": [
+        1086,
+        1448
+      ],
+      "cellOrder": "top-left, top-right, bottom-left, bottom-right",
+      "outputs": [
+        "brown-waffle--black-cargos--tucked",
+        "brown-waffle--blue-jeans--tucked",
+        "brown-waffle--black-cargos--untucked",
+        "brown-waffle--blue-jeans--untucked"
+      ]
+    },
+    "grey-ribbed": {
+      "path": "sources/editorial-grey-ribbed.webp",
+      "sha256": "3871bb93552c1d7b219c4d6140ce84122eb88d65dcd97aea244ad1826c31d940",
+      "inputSHA256": "64b4d108625e86c963622dd9b6d734d09af1dd52fd04dc78f9fa4c6725ebd255",
+      "size": [
+        1214,
+        1295
+      ],
+      "cellOrder": "top-left, top-right, bottom-left, bottom-right",
+      "outputs": [
+        "grey-ribbed--black-cargos--tucked",
+        "grey-ribbed--blue-jeans--tucked",
+        "grey-ribbed--black-cargos--untucked",
+        "grey-ribbed--blue-jeans--untucked"
+      ]
+    },
+    "layered-warm": {
+      "path": "sources/editorial-layered-warm.webp",
+      "sha256": "73b9333da89b433d9f32127095a82010dcb0f18ac8b55f0795e0e1cc6f349816",
+      "inputSHA256": "45af2adbbafb7e41df967c01e1161eda439b91b1bd053950a426d90046153c9c",
+      "size": [
+        1024,
+        1536
+      ],
+      "cellOrder": "top-left, top-right, bottom-left, bottom-right",
+      "outputs": [
+        "sand-tee--black-cargos--charcoal",
+        "sand-tee--blue-jeans--charcoal",
+        "brown-waffle--black-cargos--charcoal",
+        "brown-waffle--blue-jeans--charcoal"
+      ]
+    },
+    "layered-cool": {
+      "path": "sources/editorial-layered-cool.webp",
+      "sha256": "105727c3f4f8f1ed5962fb63d7c25c81a7f97cda67adcc882520e3dc165a9435",
+      "inputSHA256": "8cc4ea97c76cb600f88823de420506a0cfb0fefb94c8f70ad92e6d6df0d3da02",
+      "size": [
+        1145,
+        1374
+      ],
+      "cellOrder": "top-left, top-right, bottom-left, bottom-right",
+      "outputs": [
+        "charcoal-tee--black-cargos--charcoal",
+        "charcoal-tee--blue-jeans--charcoal",
+        "lilac-tee--black-cargos--charcoal",
+        "lilac-tee--blue-jeans--charcoal"
+      ]
+    },
+    "layered-detail": {
+      "path": "sources/editorial-layered-detail.webp",
+      "sha256": "7520919e0e1999adbd20b8a0374ae3355d7a66b98bf8bcec6578be5fca3ead74",
+      "inputSHA256": "ad490f34d48fe8e73ddfbc2c11eb1c15e3b7fdd095bd33163452b5077d897065",
+      "size": [
+        1024,
+        1536
+      ],
+      "cellOrder": "top-left, top-right, bottom-left, bottom-right",
+      "outputs": [
+        "red-tee--black-cargos--charcoal",
+        "red-tee--blue-jeans--charcoal",
+        "grey-ribbed--black-cargos--charcoal",
+        "grey-ribbed--blue-jeans--charcoal"
+      ]
+    }
+  },
+  "outputs": [
+    {
+      "path": "editorial/brown-waffle--black-cargos--charcoal.webp",
+      "sha256": "1b45a083ee580a2c682e1a86bcb8a3fc5e87e2ceb0da347214aaf87453d42661",
+      "source": "editorial-layered-warm",
+      "cell": 2,
+      "crop": [
+        4,
+        772,
+        508,
+        1532
+      ],
+      "size": [
+        600,
+        905
+      ]
+    },
+    {
+      "path": "editorial/brown-waffle--black-cargos--tucked.webp",
+      "sha256": "3ec453217b31249edad4195aba39e87ffc94d66df1efe76e0ba338570bab896c",
+      "source": "editorial-brown-waffle",
+      "cell": 0,
+      "crop": [
+        4,
+        4,
+        539,
+        720
+      ],
+      "size": [
+        600,
+        803
+      ]
+    },
+    {
+      "path": "editorial/brown-waffle--black-cargos--untucked.webp",
+      "sha256": "2f9207b41bf52032c64ac67bb613ff875cc1e701d37c75b329441d4ab72cd2a8",
+      "source": "editorial-brown-waffle",
+      "cell": 2,
+      "crop": [
+        4,
+        728,
+        539,
+        1444
+      ],
+      "size": [
+        600,
+        803
+      ]
+    },
+    {
+      "path": "editorial/brown-waffle--blue-jeans--charcoal.webp",
+      "sha256": "a802720565280212c95fb214566435215a546c8bdf326ee443eddea76a6850bb",
+      "source": "editorial-layered-warm",
+      "cell": 3,
+      "crop": [
+        516,
+        772,
+        1020,
+        1532
+      ],
+      "size": [
+        600,
+        905
+      ]
+    },
+    {
+      "path": "editorial/brown-waffle--blue-jeans--tucked.webp",
+      "sha256": "875dfc54f28986616b4e9074774d7f4df2c360d2e8f790082aa7812a0d2b2d6f",
+      "source": "editorial-brown-waffle",
+      "cell": 1,
+      "crop": [
+        547,
+        4,
+        1082,
+        720
+      ],
+      "size": [
+        600,
+        803
+      ]
+    },
+    {
+      "path": "editorial/brown-waffle--blue-jeans--untucked.webp",
+      "sha256": "25f89af92ab2cdfd4e8e6e3e0e073cf754cebe645e1a6dc39d850af1e5d917d2",
+      "source": "editorial-brown-waffle",
+      "cell": 3,
+      "crop": [
+        547,
+        728,
+        1082,
+        1444
+      ],
+      "size": [
+        600,
+        803
+      ]
+    },
+    {
+      "path": "editorial/charcoal-half-sleeve--black-cargos--tucked.webp",
+      "sha256": "57e9abd687ce3f7607f0a9a589cd2acf059fc6debf5044463b7fe304e7c3a252",
+      "source": "editorial-charcoal-half-sleeve",
+      "cell": 2,
+      "crop": [
+        4,
+        772,
+        508,
+        1532
+      ],
+      "size": [
+        600,
+        905
+      ]
+    },
+    {
+      "path": "editorial/charcoal-half-sleeve--black-cargos--untucked.webp",
+      "sha256": "ac803198e195e5e514b40c8c5c90d914639a26434aa0dbd51eb0970ca4b79e0e",
+      "source": "editorial-charcoal-half-sleeve",
+      "cell": 0,
+      "crop": [
+        4,
+        4,
+        508,
+        764
+      ],
+      "size": [
+        600,
+        905
+      ]
+    },
+    {
+      "path": "editorial/charcoal-half-sleeve--blue-jeans--tucked.webp",
+      "sha256": "1a2360cca3a8b24540d579662304bb26541a5c338116aeae40613464399da3cd",
+      "source": "editorial-charcoal-half-sleeve",
+      "cell": 3,
+      "crop": [
+        516,
+        772,
+        1020,
+        1532
+      ],
+      "size": [
+        600,
+        905
+      ]
+    },
+    {
+      "path": "editorial/charcoal-half-sleeve--blue-jeans--untucked.webp",
+      "sha256": "2570382be7dc31fab7f2e6ca55c3f6453da1622646812824f7b043d29d7cf2cc",
+      "source": "editorial-charcoal-half-sleeve",
+      "cell": 1,
+      "crop": [
+        516,
+        4,
+        1020,
+        764
+      ],
+      "size": [
+        600,
+        905
+      ]
+    },
+    {
+      "path": "editorial/charcoal-tee--black-cargos--charcoal.webp",
+      "sha256": "1950379949e1b7924ffe65d7f299f2a4ed7c1f1168936f0215e0299274be3469",
+      "source": "editorial-layered-cool",
+      "cell": 0,
+      "crop": [
+        4,
+        4,
+        568,
+        683
+      ],
+      "size": [
+        600,
+        722
+      ]
+    },
+    {
+      "path": "editorial/charcoal-tee--black-cargos--tucked.webp",
+      "sha256": "bb7927f6e6a59820371a04d8de46d54e9ec638c9b0ac0fe7de95a4adafba17bd",
+      "source": "editorial-charcoal-tee",
+      "cell": 0,
+      "crop": [
+        4,
+        4,
+        539,
+        720
+      ],
+      "size": [
+        600,
+        803
+      ]
+    },
+    {
+      "path": "editorial/charcoal-tee--black-cargos--untucked.webp",
+      "sha256": "2166d8ec6178a6257276028399dc76866f3411879805f0f417d387979076c213",
+      "source": "editorial-charcoal-tee",
+      "cell": 2,
+      "crop": [
+        4,
+        728,
+        539,
+        1444
+      ],
+      "size": [
+        600,
+        803
+      ]
+    },
+    {
+      "path": "editorial/charcoal-tee--blue-jeans--charcoal.webp",
+      "sha256": "29561def4c32a153ef075b310c68c3890a88e61bd3cbaaafcc271d3c1d692d42",
+      "source": "editorial-layered-cool",
+      "cell": 1,
+      "crop": [
+        576,
+        4,
+        1141,
+        683
+      ],
+      "size": [
+        600,
+        721
+      ]
+    },
+    {
+      "path": "editorial/charcoal-tee--blue-jeans--tucked.webp",
+      "sha256": "3ce5b9a408d187e3e249bf1da1eb8537cc7f4e4905b1477b1d75aeb89c6f1810",
+      "source": "editorial-charcoal-tee",
+      "cell": 1,
+      "crop": [
+        547,
+        4,
+        1082,
+        720
+      ],
+      "size": [
+        600,
+        803
+      ]
+    },
+    {
+      "path": "editorial/charcoal-tee--blue-jeans--untucked.webp",
+      "sha256": "12ce71a5b86b95a94ef8b0da1afb57a401135614472a8846ed6ade28598a1df5",
+      "source": "editorial-charcoal-tee",
+      "cell": 3,
+      "crop": [
+        547,
+        728,
+        1082,
+        1444
+      ],
+      "size": [
+        600,
+        803
+      ]
+    },
+    {
+      "path": "editorial/grey-ribbed--black-cargos--charcoal.webp",
+      "sha256": "986fd8eefcec487a057f5deaaa89ed027784e64b782e297a841481f6b9efbc2b",
+      "source": "editorial-layered-detail",
+      "cell": 2,
+      "crop": [
+        4,
+        772,
+        508,
+        1532
+      ],
+      "size": [
+        600,
+        905
+      ]
+    },
+    {
+      "path": "editorial/grey-ribbed--black-cargos--tucked.webp",
+      "sha256": "34cff31bb8a7c7c5feae73f89bd63f73f3907c0fb52ff09358aa90818982a115",
+      "source": "editorial-grey-ribbed",
+      "cell": 0,
+      "crop": [
+        4,
+        4,
+        603,
+        643
+      ],
+      "size": [
+        600,
+        640
+      ]
+    },
+    {
+      "path": "editorial/grey-ribbed--black-cargos--untucked.webp",
+      "sha256": "7637cfbbc1989458e42c61dd5551fc683d304c026dd3f00e881e050fe64537b6",
+      "source": "editorial-grey-ribbed",
+      "cell": 2,
+      "crop": [
+        4,
+        651,
+        603,
+        1291
+      ],
+      "size": [
+        600,
+        641
+      ]
+    },
+    {
+      "path": "editorial/grey-ribbed--blue-jeans--charcoal.webp",
+      "sha256": "dbe25892bda51d6084319f4a2cefffa70e8ae99c27fdfec03f7f74b6c1473b69",
+      "source": "editorial-layered-detail",
+      "cell": 3,
+      "crop": [
+        516,
+        772,
+        1020,
+        1532
+      ],
+      "size": [
+        600,
+        905
+      ]
+    },
+    {
+      "path": "editorial/grey-ribbed--blue-jeans--tucked.webp",
+      "sha256": "ba2466b2463ab98ec8d9ed3ba222b1bea414a4ce67f4817a8208f962d903b39e",
+      "source": "editorial-grey-ribbed",
+      "cell": 1,
+      "crop": [
+        611,
+        4,
+        1210,
+        643
+      ],
+      "size": [
+        600,
+        640
+      ]
+    },
+    {
+      "path": "editorial/grey-ribbed--blue-jeans--untucked.webp",
+      "sha256": "356518f6a024b57ab72d9accb0fd1147e8e354c920e02a4e7c4394f63e209170",
+      "source": "editorial-grey-ribbed",
+      "cell": 3,
+      "crop": [
+        611,
+        651,
+        1210,
+        1291
+      ],
+      "size": [
+        600,
+        641
+      ]
+    },
+    {
+      "path": "editorial/lilac-tee--black-cargos--charcoal.webp",
+      "sha256": "ad5b1f79948b620a2ea36f6fed664675dc7ac1e9bfe562fbb7b862bad823ea04",
+      "source": "editorial-layered-cool",
+      "cell": 2,
+      "crop": [
+        4,
+        691,
+        568,
+        1370
+      ],
+      "size": [
+        600,
+        722
+      ]
+    },
+    {
+      "path": "editorial/lilac-tee--black-cargos--tucked.webp",
+      "sha256": "20deac8162c0107f8288f69bda74cbecf7be05daa95135b2d733a8f6bd23d584",
+      "source": "editorial-lilac-tee",
+      "cell": 0,
+      "crop": [
+        4,
+        4,
+        539,
+        720
+      ],
+      "size": [
+        600,
+        803
+      ]
+    },
+    {
+      "path": "editorial/lilac-tee--black-cargos--untucked.webp",
+      "sha256": "5c5169662c30630e8c0d4ae4cf3b536b42652336a864107eb33c6fde7aa61192",
+      "source": "editorial-lilac-tee",
+      "cell": 2,
+      "crop": [
+        4,
+        728,
+        539,
+        1444
+      ],
+      "size": [
+        600,
+        803
+      ]
+    },
+    {
+      "path": "editorial/lilac-tee--blue-jeans--charcoal.webp",
+      "sha256": "839e5e0e1b24080be395b14729d41a24d1b22e62338a7b6faaed15fb7b9a3d0d",
+      "source": "editorial-layered-cool",
+      "cell": 3,
+      "crop": [
+        576,
+        691,
+        1141,
+        1370
+      ],
+      "size": [
+        600,
+        721
+      ]
+    },
+    {
+      "path": "editorial/lilac-tee--blue-jeans--tucked.webp",
+      "sha256": "c5c3587dc309da4c72ff67642bd941714048aabedc796dc5029daac7381ed152",
+      "source": "editorial-lilac-tee",
+      "cell": 1,
+      "crop": [
+        547,
+        4,
+        1082,
+        720
+      ],
+      "size": [
+        600,
+        803
+      ]
+    },
+    {
+      "path": "editorial/lilac-tee--blue-jeans--untucked.webp",
+      "sha256": "16b8234490ee54ab3fa540c1c3cfd62915708368155f623896b71207fb3e12c6",
+      "source": "editorial-lilac-tee",
+      "cell": 3,
+      "crop": [
+        547,
+        728,
+        1082,
+        1444
+      ],
+      "size": [
+        600,
+        803
+      ]
+    },
+    {
+      "path": "editorial/olive-half-sleeve--black-cargos--tucked.webp",
+      "sha256": "cc86cc396bcdb536dab12c9687623b609101961e3473f63a6fcfc57bc8b1cdf4",
+      "source": "editorial-olive-half-sleeve",
+      "cell": 2,
+      "crop": [
+        4,
+        772,
+        508,
+        1532
+      ],
+      "size": [
+        600,
+        905
+      ]
+    },
+    {
+      "path": "editorial/olive-half-sleeve--black-cargos--untucked.webp",
+      "sha256": "ff7c0e074b9256995dbbf8794745feb2d9aa5796e78c9556850ec71f49b74465",
+      "source": "editorial-olive-half-sleeve",
+      "cell": 0,
+      "crop": [
+        4,
+        4,
+        508,
+        764
+      ],
+      "size": [
+        600,
+        905
+      ]
+    },
+    {
+      "path": "editorial/olive-half-sleeve--blue-jeans--tucked.webp",
+      "sha256": "a8ed0bda222cd46f97fe1fe10f0e034891d5b25157fd55e13c4577803842ed1d",
+      "source": "editorial-olive-half-sleeve",
+      "cell": 3,
+      "crop": [
+        516,
+        772,
+        1020,
+        1532
+      ],
+      "size": [
+        600,
+        905
+      ]
+    },
+    {
+      "path": "editorial/olive-half-sleeve--blue-jeans--untucked.webp",
+      "sha256": "33c107fda8d72295db2395e4aa4e6eb35dde76bf7668706ff8d5411470be80bd",
+      "source": "editorial-olive-half-sleeve",
+      "cell": 1,
+      "crop": [
+        516,
+        4,
+        1020,
+        764
+      ],
+      "size": [
+        600,
+        905
+      ]
+    },
+    {
+      "path": "editorial/red-tee--black-cargos--charcoal.webp",
+      "sha256": "c976dc6c708b0631ce905251062242ee1a4d9996b1f028d30701b8ef2d9845e5",
+      "source": "editorial-layered-detail",
+      "cell": 0,
+      "crop": [
+        4,
+        4,
+        508,
+        764
+      ],
+      "size": [
+        600,
+        905
+      ]
+    },
+    {
+      "path": "editorial/red-tee--black-cargos--tucked.webp",
+      "sha256": "8a43edd6430af00bd2437986dbf52d15ea83f9a23f623c8ce2634fb0eb30e174",
+      "source": "editorial-red-tee",
+      "cell": 0,
+      "crop": [
+        4,
+        4,
+        539,
+        720
+      ],
+      "size": [
+        600,
+        803
+      ]
+    },
+    {
+      "path": "editorial/red-tee--black-cargos--untucked.webp",
+      "sha256": "99fc08ccf56016cab21872ecd41d5d9f53de9b4a7ad10c5928f1a36a6a6fbe29",
+      "source": "editorial-red-tee",
+      "cell": 2,
+      "crop": [
+        4,
+        728,
+        539,
+        1444
+      ],
+      "size": [
+        600,
+        803
+      ]
+    },
+    {
+      "path": "editorial/red-tee--blue-jeans--charcoal.webp",
+      "sha256": "f545c27c5dd9acf85644a9d07529c5eb5872df1f063964edbd8e3f4ee9c88ef2",
+      "source": "editorial-layered-detail",
+      "cell": 1,
+      "crop": [
+        516,
+        4,
+        1020,
+        764
+      ],
+      "size": [
+        600,
+        905
+      ]
+    },
+    {
+      "path": "editorial/red-tee--blue-jeans--tucked.webp",
+      "sha256": "a6b434ce5811c7e063a2edf29c41be0dba99c3fc722e5122d7745adf1adc0d3f",
+      "source": "editorial-red-tee",
+      "cell": 1,
+      "crop": [
+        547,
+        4,
+        1082,
+        720
+      ],
+      "size": [
+        600,
+        803
+      ]
+    },
+    {
+      "path": "editorial/red-tee--blue-jeans--untucked.webp",
+      "sha256": "e7032510094e01104a3969ecdf358923677593ebad29c595dc816ba8466dc3e4",
+      "source": "editorial-red-tee",
+      "cell": 3,
+      "crop": [
+        547,
+        728,
+        1082,
+        1444
+      ],
+      "size": [
+        600,
+        803
+      ]
+    },
+    {
+      "path": "editorial/sand-tee--black-cargos--charcoal.webp",
+      "sha256": "e154284b07ca4761ac106b59e1e09f71ad1583732ab8a99cb1a3c6bd4c494623",
+      "source": "editorial-layered-warm",
+      "cell": 0,
+      "crop": [
+        4,
+        4,
+        508,
+        764
+      ],
+      "size": [
+        600,
+        905
+      ]
+    },
+    {
+      "path": "editorial/sand-tee--black-cargos--tucked.webp",
+      "sha256": "995983729421a4a73132bc92853e8a2171d185e957f790cc38350a493e36120e",
+      "source": "editorial-sand-tee",
+      "cell": 0,
+      "crop": [
+        4,
+        4,
+        539,
+        720
+      ],
+      "size": [
+        600,
+        803
+      ]
+    },
+    {
+      "path": "editorial/sand-tee--black-cargos--untucked.webp",
+      "sha256": "a7853725b303e5200d41eaae005d9b6fb2ffb3d8b2b0ead1296663f4c3228547",
+      "source": "editorial-sand-tee",
+      "cell": 2,
+      "crop": [
+        4,
+        728,
+        539,
+        1444
+      ],
+      "size": [
+        600,
+        803
+      ]
+    },
+    {
+      "path": "editorial/sand-tee--blue-jeans--charcoal.webp",
+      "sha256": "e83bfbfbcc9ae42b071359e7a7726d619eb97ca4fc6374aa6d81a2846dbaea78",
+      "source": "editorial-layered-warm",
+      "cell": 1,
+      "crop": [
+        516,
+        4,
+        1020,
+        764
+      ],
+      "size": [
+        600,
+        905
+      ]
+    },
+    {
+      "path": "editorial/sand-tee--blue-jeans--tucked.webp",
+      "sha256": "72bb6854fcdebe05f2e95fc5915ac033ce84f7fbbedc5d4c17fef575084e4553",
+      "source": "editorial-sand-tee",
+      "cell": 1,
+      "crop": [
+        547,
+        4,
+        1082,
+        720
+      ],
+      "size": [
+        600,
+        803
+      ]
+    },
+    {
+      "path": "editorial/sand-tee--blue-jeans--untucked.webp",
+      "sha256": "44e2cb425e98a30889112cfc14124e812324250fb0b5041584a0da009126fde9",
+      "source": "editorial-sand-tee",
+      "cell": 3,
+      "crop": [
+        547,
+        728,
+        1082,
+        1444
+      ],
+      "size": [
+        600,
+        803
+      ]
+    },
+    {
+      "path": "editorial/white-tee--black-cargos--charcoal.webp",
+      "sha256": "4d21ae37817f73f22690addd85b96c421997cf461fe08693725af7407c827d42",
+      "source": "editorial-layered-white",
+      "cell": 0,
+      "crop": [
+        4,
+        4,
+        508,
+        764
+      ],
+      "size": [
+        600,
+        905
+      ]
+    },
+    {
+      "path": "editorial/white-tee--black-cargos--light-olive.webp",
+      "sha256": "ba83ff968fe7299dd30f7ac8203a890ba947e1ae6de4009706357c0cbdbf42ee",
+      "source": "editorial-layered-white",
+      "cell": 2,
+      "crop": [
+        4,
+        772,
+        508,
+        1532
+      ],
+      "size": [
+        600,
+        905
+      ]
+    },
+    {
+      "path": "editorial/white-tee--black-cargos--tucked.webp",
+      "sha256": "546b2a3cfc5794d6e8d759d9dd10f90f1cce1da2d2e68ca8b16d8f2be79ea394",
+      "source": "editorial-white-tee",
+      "cell": 0,
+      "crop": [
+        4,
+        4,
+        539,
+        720
+      ],
+      "size": [
+        600,
+        803
+      ]
+    },
+    {
+      "path": "editorial/white-tee--black-cargos--untucked.webp",
+      "sha256": "da160caa993c152b2f317b0f261277f4232c4d5a7ce5e44782cc8ded258ca0de",
+      "source": "editorial-white-tee",
+      "cell": 2,
+      "crop": [
+        4,
+        728,
+        539,
+        1444
+      ],
+      "size": [
+        600,
+        803
+      ]
+    },
+    {
+      "path": "editorial/white-tee--blue-jeans--charcoal.webp",
+      "sha256": "a2453b84cc13f92c301847afb94ab4bf6790491508dffbac2c8253c1a8f709cb",
+      "source": "editorial-layered-white",
+      "cell": 1,
+      "crop": [
+        516,
+        4,
+        1020,
+        764
+      ],
+      "size": [
+        600,
+        905
+      ]
+    },
+    {
+      "path": "editorial/white-tee--blue-jeans--light-olive.webp",
+      "sha256": "4604c8fb943d5e348cfdd60ff3116711556f8919a824ec60b6cd8cd28961d4b6",
+      "source": "editorial-layered-white",
+      "cell": 3,
+      "crop": [
+        516,
+        772,
+        1020,
+        1532
+      ],
+      "size": [
+        600,
+        905
+      ]
+    },
+    {
+      "path": "editorial/white-tee--blue-jeans--tucked.webp",
+      "sha256": "60349165b7274f4fecc6a06ca2794e83dc80dc0379638724ddfa5785bd19abc3",
+      "source": "editorial-white-tee",
+      "cell": 1,
+      "crop": [
+        547,
+        4,
+        1082,
+        720
+      ],
+      "size": [
+        600,
+        803
+      ]
+    },
+    {
+      "path": "editorial/white-tee--blue-jeans--untucked.webp",
+      "sha256": "801ced5b3d752b67b670f91571e371f9d068b615e3bb32b7bd2933d445fbefb3",
+      "source": "editorial-white-tee",
+      "cell": 3,
+      "crop": [
+        547,
+        728,
+        1082,
+        1444
+      ],
+      "size": [
+        600,
+        803
+      ]
+    }
+  ]
+}

@@ -4,7 +4,7 @@ export type FashionVariant = { id: string; name: string; outfit: Outfit };
 export type FashionDirection = { id: string; name: string; note: string; variants: FashionVariant[] };
 
 export const fashionDirections: FashionDirection[] = [
-  { id: 'grunge', name: 'Skater fashion', note: 'Half sleeve over white full sleeve. Charcoal or muted khaki olive, both with crossed V stitching below the crew neck; outer ownership remains unconfirmed.',
+  { id: 'grunge', name: 'Skater fashion', note: 'Your charcoal or khaki-olive half sleeve over white. Two tops, one relaxed silhouette.',
     variants: [
       { id: 'grunge', name: 'Cargo variant', outfit: { topId: 'white-tee', bottomId: 'black-cargos', layered: true } },
       { id: 'skater', name: 'Denim variant', outfit: { topId: 'white-tee', bottomId: 'blue-jeans', layered: true } },
@@ -21,10 +21,12 @@ export const fashionDirections: FashionDirection[] = [
       { id: 'tonal', name: 'Henley', outfit: { topId: 'brown-waffle', bottomId: 'black-cargos' } },
       { id: 'texture', name: 'Henley', outfit: { topId: 'brown-waffle', bottomId: 'blue-jeans' } },
     ] },
-  { id: 'oversized-half-sleeve', name: 'Oversized Half Sleeve', note: 'Owned charcoal-grey crew neck with fine waffle/grid texture and V seam, tucked or untucked. Size and actual drape remain unknown.',
+  { id: 'oversized-half-sleeve', name: 'Oversized Half Sleeve', note: 'Charcoal or khaki olive. Fine waffle texture, crossed neckline stitching, either hem.',
     variants: [
       { id: 'half-cargos', name: 'Cargo variant', outfit: { topId: 'charcoal-half-sleeve', bottomId: 'black-cargos' } },
       { id: 'half-denim', name: 'Denim variant', outfit: { topId: 'charcoal-half-sleeve', bottomId: 'blue-jeans' } },
+      { id: 'olive-half-cargos', name: 'Olive / cargo', outfit: { topId: 'olive-half-sleeve', bottomId: 'black-cargos' } },
+      { id: 'olive-half-denim', name: 'Olive / denim', outfit: { topId: 'olive-half-sleeve', bottomId: 'blue-jeans' } },
     ] },
 ];
 
