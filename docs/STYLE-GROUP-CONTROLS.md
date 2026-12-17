@@ -8,19 +8,23 @@ must be a text tab.
 
 ## One card, two exact compositions
 
-`FashionDirection.variants` now contains one card per base composition.
+Styles now shows one clean overview per direction with native **View
+variants** disclosure. `FashionDirection.variants` supplies internal
+trouser-type templates, not additional overview cards. The owned-shirt
+selector resolves the actual top, including ribbed alongside regular
+crew-neck full sleeves. The earlier Henley-neckline exception remains.
 `fashionOutfit` derives the currently pictured hem for a supported single
 long-sleeve top or the confirmed oversized half sleeve. It does not alter the authored base, put a short sleeve
 over another short sleeve, or invent an untucked layered image.
 
-The Single-top casual, Henley casual and Oversized Half Sleeve headings each own independent
+The Full-sleeve casual, Henley casual and Oversized Half Sleeve internal headings each own independent
 Tucked / Untucked controls. A `galleryUntucked` entry is keyed by the stable
 direction ID, not by the label or whichever control was clicked last.
 Switching a group updates only its actual images, editorial reviews and
 personal-rating identities. It does not silently wear a new outfit.
 Selecting a card wears exactly the composition shown.
 
-For example, Single-top can show tucked white crew necks while Henley
+For example, Full-sleeve casual can show tucked white crew necks while Henley
 shows its loose hems. A saved untucked Henley still restores under
 `brown-waffle--blue-jeans--untucked`; its tucked counterpart, independent
 personal rating and old saved key remain unchanged. Two distinct editorial
@@ -47,10 +51,13 @@ transparent resting backgrounds rather than filled tiles. Native buttons,
 pressed-state semantics, visible focus and44px targets preserve operation.
 The existing panel supplies frost; text and garment pixels remain sharp.
 
-Every style group receives24px top breathing room,12px between heading row
-and description,20px before its cards and a further24px between groups.
-Headings and controls share a wrapping row. Narrow screens may wrap the
-controls rather than squeeze or clip the text.
+Overview cards use12px interior padding; expanded options receive24px top
+breathing room,12px between heading row and description and20px after the
+header before internal cards. Headings and controls share a wrapping row.
+Narrow screens may wrap controls rather than squeeze or clip the text.
+Opening/closing does not wear an outfit, and ordinary updates preserve the
+native disclosure node/focus. See the [current source boundary](TROUSER-COLOURS.md#one-card-per-style-not-per-clothing-variation);
+these later changes are not covered by the older executed results below.
 
 The navigation labels are now **Styles** and **Pairings**. Internal panel
 IDs, the Skater fashion name, historical outfit keys and private data do

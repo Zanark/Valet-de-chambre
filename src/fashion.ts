@@ -19,6 +19,17 @@ export function halfSleeveColours() {
   return wardrobe.filter(garment => garment.category === 'top' && garment.model === 'short-sleeve');
 }
 
+function shirtsFor(outfit: Outfit) {
+  const top = getGarment(outfit.topId);
+  return wardrobe.filter(garment => garment.category === 'top' && garment.model === top.model
+    && (outfit.layered || top.model !== 'long-sleeve'
+      || (garment.neckline ?? 'crew') === (top.neckline ?? 'crew')));
+}
+
+export function fashionShirts(style: FashionDirection) {
+  return shirtsFor(style.variants[0].outfit);
+}
+
 export type FashionVariant = { id: string; name: string; outfit: Outfit };
 export type FashionDirection = {
   id: string; name: string; note: string; variants: FashionVariant[];
@@ -31,17 +42,15 @@ export const fashionDirections: FashionDirection[] = [
       { id: 'grunge', name: 'Cargo variant', outfit: { topId: 'white-tee', bottomId: 'black-cargos', layered: true } },
       { id: 'skater', name: 'Denim variant', outfit: { topId: 'white-tee', bottomId: 'blue-jeans', layered: true } },
     ] },
-  { id: 'minimal', name: 'Single-top casual', note: 'Crew necks share one style. Colour, ribs, trousers and tuck are outfit variants.',
+  { id: 'minimal', name: 'Full-sleeve casual', note: 'Crew-neck full sleeves share one style. Colour and smooth or ribbed texture are clothing options, not extra styles.',
     variants: [
-      { id: 'minimal', name: 'White', outfit: { topId: 'white-tee', bottomId: 'black-cargos' } },
-      { id: 'normcore', name: 'White', outfit: { topId: 'white-tee', bottomId: 'blue-jeans' } },
-      { id: 'accent', name: 'Red', outfit: { topId: 'red-tee', bottomId: 'black-cargos' } },
-      { id: 'ribbed', name: 'Silver ribs', outfit: { topId: 'grey-ribbed', bottomId: 'black-cargos' } },
+      { id: 'minimal', name: 'Cargo variant', outfit: { topId: 'white-tee', bottomId: 'black-cargos' } },
+      { id: 'normcore', name: 'Denim variant', outfit: { topId: 'white-tee', bottomId: 'blue-jeans' } },
     ] },
-  { id: 'texture', name: 'Henley casual', note: 'Brown waffle and a buttoned neckline. Denim is a classic pairing; cargos are the darker utility alternative.',
+  { id: 'texture', name: 'Henley casual', note: 'The distinct buttoned neckline keeps its existing style. Choose shirt, trousers and hem inside its variants.',
     variants: [
-      { id: 'tonal', name: 'Henley', outfit: { topId: 'brown-waffle', bottomId: 'black-cargos' } },
-      { id: 'texture', name: 'Henley', outfit: { topId: 'brown-waffle', bottomId: 'blue-jeans' } },
+      { id: 'tonal', name: 'Cargo variant', outfit: { topId: 'brown-waffle', bottomId: 'black-cargos' } },
+      { id: 'texture', name: 'Denim variant', outfit: { topId: 'brown-waffle', bottomId: 'blue-jeans' } },
     ] },
   { id: 'oversized-half-sleeve', name: 'Oversized Half Sleeve', note: 'Choose your waffle shirt colour, trouser colour and hem. One card per trouser type.',
     variants: [
@@ -53,22 +62,21 @@ export const fashionDirections: FashionDirection[] = [
     ] },
 ];
 
-export function fashionOutfit(variant: FashionVariant, untucked: boolean, outer: GalleryOuter = 'charcoal', bottomId = variant.outfit.bottomId, halfSleeveId?: string): Outfit {
+export function fashionOutfit(variant: FashionVariant, untucked: boolean, outer: GalleryOuter = 'charcoal', bottomId = variant.outfit.bottomId, shirtId?: string): Outfit {
   if (trouserKind(bottomId) !== trouserKind(variant.outfit.bottomId)) {
     throw new Error('A trouser colour must stay within the card\'s cargo or denim type.');
   }
-  if (halfSleeveId !== undefined && (getGarment(variant.outfit.topId).model !== 'short-sleeve'
-    || !halfSleeveColours().some(garment => garment.id === halfSleeveId))) {
-    throw new Error('Choose an owned half sleeve only for a half-sleeve card.');
+  if (shirtId !== undefined && !shirtsFor(variant.outfit).some(garment => garment.id === shirtId)) {
+    throw new Error('Choose an owned shirt in the card\'s sleeve type and neckline.');
   }
-  const outfit = { ...variant.outfit, topId: halfSleeveId ?? variant.outfit.topId, bottomId };
+  const outfit = { ...variant.outfit, topId: shirtId ?? variant.outfit.topId, bottomId };
   if (outfit.layered && outer === 'cloud-white') {
     return trouserKind(bottomId) === 'jeans'
       ? { topId: 'lilac-tee', bottomId, layered: true, shortSleeveColor: 'cloud-white' }
       : outfit;
   }
   if (outfit.layered && outer === 'light-olive') {
-    return { ...outfit, shortSleeveColor: outer };
+    return { ...outfit, topId: 'white-tee', shortSleeveColor: outer };
   }
   if (outfitMode(outfit) === 'short' && !outfitUsesReference(outfit)) {
     const { tuck: _, ...base } = outfit;

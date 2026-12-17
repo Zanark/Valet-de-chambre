@@ -28,6 +28,20 @@ images. Reference image files and raw chat are deliberately omitted from the
 public corpus; public facts are the garment descriptions and explicit V1 limits.
 No private cross-project architecture or social content is a source.
 
+S50 - Style-first progressive disclosure, 18 December2026, working source
+afterdf63f2f: wardrobe neckline metadata, fashion shirt eligibility, main
+native details/summary and view state, viewport CSS, affected regression
+sources and `docs/TROUSER-COLOURS.md`. Four collapsed overview cards replace
+the earlier ten-card presentation; eight internal type templates resolve
+owned shirt/texture, trouser colour and hem choices. Ribbed remains a normal
+full sleeve with texture. The earlier explicit Henley exception documented
+in this chapter is retained after a draft merge was rejected during source
+review. Supports exact old identity/private-state preservation and explicit
+white/lilac/denim versus olive/white layer restrictions. No new imagery or
+inventory identities;14 garments/414 supported keys/207 assessments/57 pairs
+unchanged. One domain/one browser case authored, not run; no application,
+browser, release, PDF or human appearance qualification.
+
 S49 - Consolidated oversized half sleeves, 18 December2026, working source
 after090b1d7: `fashion.ts`, `main.ts`, `viewport.css`,
 `docs/TROUSER-COLOURS.md`, workstream34 and affected regression sources.

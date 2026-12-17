@@ -5,9 +5,18 @@ It preserves the actual brief, attempts, failures, decisions and limits as a
 readable project story for later video-script research.
 
 Canonical editable input: [manuscript.json](manuscript.json).
-The working manuscript now contains fifty-two entries, cutoff
-2026-12-18T04:00:35.5496816+05:30, edition v36-one-half-sleeve-gallery.
-The newest scene applies the owner's duplicate-card correction to shirt
+The working manuscript now contains fifty-three entries, cutoff
+2026-12-18T04:25:21.2376892+05:30, edition v37-the-style-is-the-doorway.
+The newest scene follows one basic card per style into native View variants:
+four collapsed overviews with clothing options inside. Ribbed joins the
+regular full sleeves as a texture choice. The initial overbroad Henley merge
+and correction preserve the owner's earlier explicit neckline distinction.
+Opening/browsing is separate from selecting an exact outfit; private
+identities and supported layer restrictions survive. One domain/one browser
+scenario is authored, not run; application/release/PDF qualification stays
+paused. This is maintained manuscript source, not a new rendered edition.
+
+The preceding scene applies the owner's duplicate-card correction to shirt
 colours too: two active half-sleeve type cards share one owned-shirt selector.
 Original outfits/photos/scores/private keys survive; ten active cards remain
 overall. The suggested cargo-jogger slot means thick everyday cloth, not army

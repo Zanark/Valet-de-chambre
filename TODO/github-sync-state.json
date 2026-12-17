@@ -222,14 +222,21 @@
       "issue": "https://github.com/Zanark/Valet-de-chambre/issues/32",
       "number": 32,
       "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhSkN44",
-      "bodyHash": "cba1e9ebe8568dea4376664b09350967928fc73527265909659cc15b25d4d014",
+      "bodyHash": "cf90c133c385351df34d555e4a888b721201fd30a54dba4097b4add193ab70ac",
       "status": "In Progress"
     },
     "34_HALF_SLEEVE_VARIANTS.todo": {
       "issue": "https://github.com/Zanark/Valet-de-chambre/issues/33",
       "number": 33,
       "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhSke1Q",
-      "bodyHash": "114f01ddfa0f83f22c6771d9c0f8cd56f70c4b8539922edda2e4a529bbc0c9bc",
+      "bodyHash": "56b0112f5ecb0e50cf41d6ad66fcea40d9523db39b0deb7a6b0e92575203dc26",
+      "status": "In Progress"
+    },
+    "35_STYLE_FIRST_GALLERY.todo": {
+      "issue": "https://github.com/Zanark/Valet-de-chambre/issues/34",
+      "number": 34,
+      "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhSkxkw",
+      "bodyHash": "bdd12dc88c91fa9c4416f02345cc168781127e70d3da33a01101dfb7d43518c3",
       "status": "In Progress"
     }
   },

@@ -1308,6 +1308,57 @@ S49 records this source change and one domain/one browser scenario, authored
 but not executed. Actual jogger registration and images remain separate future
 work; the existing application/release/PDF pause is unchanged.
 
+### A style is the doorway, not every outfit behind it
+
+The next correction changes discovery rather than garment identity. The
+owner wants one basic card per style and a **View variants** control inside
+which all its clothing options live. A future fifth trouser construction
+must not create a fifth apparent style in the overview.
+
+`fashionFamily` now renders a native `details`/`summary` disclosure. Its clean
+hero photograph is a style example, not a selected or rated outfit. The four
+existing directions start collapsed. Opening one reveals owned-shirt
+choices, trouser colours, the appropriate hem/outer controls and exact outfit
+buttons. Opening, closing and browsing do not call `wear`. Selecting an exact
+variant still does. Because a refresh updates the controls/cards instead of
+replacing the disclosure, its expanded state and focused summary survive.
+
+The ribbed shirt makes the classification concrete. Inventory already calls
+it `long-sleeve`; `vertical-rib` describes its surface, not another sleeve
+type. `fashionShirts` therefore offers it alongside five smooth crew-neck
+full sleeves. The owner previously explicitly allowed Henley as a distinct
+neckline style, as recorded earlier in this chapter. A draft also merged
+Henley, but source review caught that unsupported expansion and restored the
+exception. Structured neckline metadata now selects compatible shirts without
+guessing from a name or treating waffle fabric itself as a new style.
+
+**Worked example.** Open Full-sleeve casual by keyboard. Choose the grey-white
+ribbed shirt and Untucked. The two trouser-type cards change, but the main
+cover and any rating remain unchanged. Activate black cargos: the existing
+`grey-ribbed--black-cargos--untucked` key selects its original artwork and
+private record. Close and reopen the style: the clothing choices remain.
+Reload: the actual selected ribbed shirt and hem restore inside that family,
+while the overview returns to its basic collapsed form.
+
+**Changed condition.** Now browse Skater with the charcoal outer and choose
+that ribbed shirt as an inner. Switching to olive shows the supported white
+inner; switching back to charcoal restores the visit's ribbed inner. White
+waffle fixes the inner to lilac and permits plain denim only. The unavailable
+cargo card/control are hidden or disabled with a visible explanation, not
+silently replaced by another outfit. Readiness remains independent: pending
+trouser colours still have no borrowed image or assessment.
+
+<a id="ch06-q16"></a>
+**CH06-Q16.** Five more owned trousers arrive. What may grow, what should
+remain stable, and should a saved ribbed outfit become a rating for its
+whole style?
+[Attempt before reading the explanation.](#ch06-a16)
+
+S50 records four overview cards, eight internal templates and one planned
+jogger article, without changing the existing private/catalogue pools. One
+domain/one browser scenario is authored, not run. Native semantics and source
+inspection are not an executed keyboard/geometry or appearance result.
+
 ## Six views, one consistent vocabulary
 
 `WardrobeTools` owns the tools' state, transient form/result state, asynchronous
@@ -1444,6 +1495,14 @@ cross-device sync. Other projects on the same GitHub Pages hostname share the
 origin, so a distinct database name is not an origin-security boundary.
 
 ## Answers and transfer
+
+<a id="ch06-a16"></a>
+**CH06-A16.** Owned trouser records, supported combinations and internal
+options may grow; a new construction also needs deliberate domain support.
+The overview still has one card per genuine style, not one per trouser.
+The saved ribbed outfit remains its exact shirt/bottom/hem identity. Sharing
+a doorway does not merge its rating with another colour, texture or styling.
+[Return to CH06-Q16.](#ch06-q16)
 
 <a id="ch06-a15"></a>
 **CH06-A15.** No. Such a save or rating would actually belong to black cargos,

@@ -677,6 +677,21 @@ button.personal-rating:disabled{opacity:.6;cursor:wait}
 .style-preview-pending img{width:70%;height:55%;min-height:0;object-fit:contain}
 .style-preview-pending strong{color:var(--ink);font-weight:500}
 .style-planned-card{display:grid;align-content:start;gap:12px;min-width:0;padding:12px;border-radius:12px;background:var(--glass-card)}
+#combination-pages .style-family{display:block;grid-column:auto;grid-row:auto;padding:0}
+#combination-pages .style-family+.style-family{margin-top:0}
+#combination-pages .style-family[open]{grid-column:1/-1}
+.style-overview{display:grid;gap:16px;padding:12px;min-width:0;list-style:none;border-radius:12px;background:var(--glass-card);cursor:pointer}
+.style-overview::-webkit-details-marker{display:none}
+.style-overview::marker{content:""}
+.style-overview:hover{background:var(--glass-control)}
+.style-overview:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+.style-family[open]>.style-overview{max-width:260px}
+.style-family:not([open])>.style-variant-panel,.style-family:not([open]) .when-open,.style-family[open] .when-closed{display:none}
+.style-variants-link{color:var(--accent);font-weight:600}
+.style-variant-panel{padding:24px 12px 12px}
+.style-variant-panel>header{margin-bottom:20px}
+.style-variant-panel>header>.combination-note{margin-top:12px;max-width:70ch;line-height:1.75}
+.style-variant-panel .style-variants{grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))}
 .garment-art,.style-art,.saved-art,.tool-image,.board-stage{background:var(--glass-card);border-color:transparent;border-radius:10px;overflow:hidden}
 .search,.tool-content input:not([type=checkbox]):not([type=radio]),.tool-content textarea,.issue-shell select,.screen-pager select{background:var(--glass-control);border-color:transparent;border-radius:9px}
 .search input{background:transparent}

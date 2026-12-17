@@ -13,7 +13,7 @@ Tasks:
 - Do not infer jogger ownership, colour, photo, assessment or a valid placeholder outfit ID.
 - Maintain source regressions, affected teaching material, separate journal and synchronized tracking.
 Acceptance criteria:
-- Four families contain ten active cards overall; half sleeves have two active cards and one visibly unowned planned slot.
+- Half sleeves have two internal type cards and one visibly unowned planned slot. Workstream35 subsequently replaces the ten-card overview with four style overviews and eight disclosed internal type templates overall.
 - All three owned half sleeves and both hems remain accessible through the same two type cards.
 - Colour browsing does not change the main outfit or private preference; card activation uses exact existing identities.
 - New trouser colours retain their pending-art/review behavior.

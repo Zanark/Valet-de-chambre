@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import { readFile } from 'node:fs/promises';
-import { bounds, click, enter, fill, openOptions, screen, tool } from './viewport-helpers';
+import { bounds, click, enter, fill, openOptions, openStyle, screen, tool } from './viewport-helpers';
 
 const current = (page: Page) => page.locator('#look-rating button.personal-rating');
 const dialog = (page: Page) => page.locator('#personal-rating-dialog');
@@ -12,7 +12,7 @@ async function rate(page: Page, value: number): Promise<void> {
 test('Skater olive previews preserve charcoal and keep exact scores, saves and reload identity', async ({ page }) => {
   await page.goto('./'); await enter(page);
   await page.locator('.panel-tabs [data-panel=combinations]').click();
-  const family = page.getByRole('region', { name: 'Skater fashion', exact: true });
+  const family = await openStyle(page, 'grunge');
   const cargo = family.locator('[data-style=grunge]');
   const original = await page.locator('#look-photo img').getAttribute('src');
   await (await screen(page, family.getByRole('button', { name: 'Olive green', exact: true }))).focus();
@@ -21,7 +21,7 @@ test('Skater olive previews preserve charcoal and keep exact scores, saves and r
     await expect(card.locator('img')).toHaveAttribute('src', /--light-olive.webp/);
   }
   await expect(page.locator('#look-photo img')).toHaveAttribute('src', original!);
-  await expect(page.locator('.style-card')).toHaveCount(10);
+  await expect(page.locator('.style-overview')).toHaveCount(4);
   await click(page, cargo);
   await expect(current(page)).toHaveAttribute('data-personal-rating', 'white-tee--black-cargos--light-olive');
   await expect(page.locator('#current-description')).toHaveText('Half sleeve over full sleeve.');
@@ -42,6 +42,7 @@ test('Skater olive previews preserve charcoal and keep exact scores, saves and r
   await expect(current(page)).toContainText('4/5');
   await expect(page.locator('#look-photo img')).toHaveAttribute('src', /--light-olive.webp/);
   await page.locator('.panel-tabs [data-panel=combinations]').click();
+  await openStyle(page, 'grunge');
   await expect(family.getByRole('button', { name: 'Olive green', exact: true })).toHaveAttribute('aria-pressed', 'true');
   await page.setViewportSize({ width: 320, height: 640 });
   const oliveButton = await screen(page, family.getByRole('button', { name: 'Olive green', exact: true }));
@@ -119,7 +120,8 @@ test('one layered style keeps cargo and denim ratings, saves and AI scores indep
   const keys: string[] = [], scores: string[] = [];
   for (const [index, variant] of ['grunge', 'skater'].entries()) {
     await page.locator('.panel-tabs [data-panel=combinations]').click();
-    const family = page.getByRole('region', { name: 'Skater fashion', exact: true });
+    const family = await openStyle(page, 'grunge');
+    await click(page, family.getByRole('button', { name: 'Charcoal', exact: true }));
     const card = family.locator(`[data-style="${variant}"]`);
     scores.push((await card.locator('.fashion-score').getAttribute('data-score'))!);
     await click(page, card);
@@ -132,6 +134,7 @@ test('one layered style keeps cargo and denim ratings, saves and AI scores indep
   expect(new Set(keys).size).toBe(2);
   await page.reload(); await enter(page); await expect(current(page)).toBeEnabled();
   await page.locator('.panel-tabs [data-panel=combinations]').click();
+  await openStyle(page, 'grunge');
   for (const [index, variant] of ['grunge', 'skater'].entries()) {
     const card = page.locator(`[data-style-family=grunge] [data-style="${variant}"]`);
     await expect(card.locator('.personal-rating')).toContainText(index ? '5/5' : '1/5');
@@ -150,7 +153,7 @@ test('untucked Henley has its own image, rating and save and survives diary, cal
   const base = 'brown-waffle--blue-jeans';
   for (const index of [0, 1]) {
     await page.locator('.panel-tabs [data-panel=combinations]').click();
-    const family = page.getByRole('region', { name: 'Henley casual', exact: true });
+    const family = await openStyle(page, 'texture');
     await click(page, family.getByRole('button', { name: index ? 'Untucked' : 'Tucked', exact: true }));
     const card = family.locator('[data-style=texture]');
     await click(page, card); await click(page, page.locator('#combination-preview'));
@@ -219,8 +222,8 @@ test('confirmed charcoal half sleeves keep their owned score, rating and diary s
   await expect(page.locator('#selected-look figure')).toHaveCount(2);
   await expect(page.locator('#lock-piece')).toBeEnabled();
   await page.locator('.panel-tabs [data-panel=combinations]').click();
-  const family = page.getByRole('region', { name: 'Oversized Half Sleeve', exact: true });
-  await expect(family.locator('.style-card')).toHaveCount(4);
+  const family = await openStyle(page, 'oversized-half-sleeve');
+  await expect(family.locator('.style-card')).toHaveCount(2);
   await expect(family.getByRole('group')).toHaveCount(1);
   await click(page, family.getByRole('button', { name: 'Untucked', exact: true }));
   const card = family.locator('[data-style=half-denim]');

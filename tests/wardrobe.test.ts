@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { describeOutfit, hasOutfitArtwork, outfitCombinations, outfitCoverImage, outfitEditorialTitle, outfitGarmentIds, outfitImage, outfitKey, outfitLabel, outfitMode, outfitOuter, outfitTuck, outfitUsesReference, ownedCombinations, randomRecommendation, recommendations, reviewedTrouser, shortSleeveReference, validOutfit, wardrobe } from '../src/wardrobe';
-import { fashionDirections, fashionOutfit, halfSleeveColours, trouserColours, trouserKind } from '../src/fashion';
+import { fashionDirections, fashionOutfit, fashionShirts, halfSleeveColours, trouserColours, trouserKind } from '../src/fashion';
 import { combinationRequest, matchCollection, ownedPieces } from '../src/collection-builder';
 import { fashionReview, scoreBadge, scoreBreakdown, scoreRubric } from '../src/fashion-score';
 import { initialPreferences, loadPreferences, savePreferences } from '../src/storage';
@@ -14,7 +14,7 @@ describe('trouser type and exact colour', () => {
     expect(trouserColours('cargo').map(g => g.id)).toEqual(['black-cargos', 'olive-cargos']);
     expect(trouserColours('jeans').map(g => g.id)).toEqual(['blue-jeans', 'light-grey-jeans']);
     expect(fashionDirections).toHaveLength(4);
-    expect(fashionDirections.flatMap(style => style.variants)).toHaveLength(10);
+    expect(fashionDirections.flatMap(style => style.variants)).toHaveLength(8);
     const cargo = fashionDirections[0].variants[0], denim = fashionDirections[0].variants[1];
     expect(fashionOutfit(cargo, false, 'charcoal', 'olive-cargos').bottomId).toBe('olive-cargos');
     expect(fashionOutfit(denim, false, 'cloud-white', 'light-grey-jeans')).toMatchObject({
@@ -78,9 +78,38 @@ describe('consolidated oversized half sleeves', () => {
     expect(fashionOutfit(cargo, true, 'charcoal', 'olive-cargos', 'white-half-sleeve')).toEqual({
       topId: 'white-half-sleeve', bottomId: 'olive-cargos',
     });
-    expect(() => fashionOutfit(cargo, true, 'charcoal', 'black-cargos', 'reference-short-tee')).toThrow('owned half sleeve');
-    expect(() => fashionOutfit(cargo, true, 'charcoal', 'black-cargos', 'white-tee')).toThrow('owned half sleeve');
-    expect(() => fashionOutfit(fashionDirections[1].variants[0], true, 'charcoal', 'black-cargos', 'white-half-sleeve')).toThrow('half-sleeve card');
+    expect(() => fashionOutfit(cargo, true, 'charcoal', 'black-cargos', 'reference-short-tee')).toThrow('sleeve type');
+    expect(() => fashionOutfit(cargo, true, 'charcoal', 'black-cargos', 'white-tee')).toThrow('sleeve type');
+    expect(() => fashionOutfit(fashionDirections[1].variants[0], true, 'charcoal', 'black-cargos', 'white-half-sleeve')).toThrow('sleeve type');
+  });
+});
+
+describe('style-first clothing options', () => {
+  it('keeps ribbed with regular full sleeves, preserves the Henley exception and resolves exact shirt, trouser colour and hem', () => {
+    const full = fashionDirections.find(style => style.id === 'minimal')!;
+    const henley = fashionDirections.find(style => style.id === 'texture')!;
+    expect(fashionShirts(full).map(garment => garment.id)).toEqual(wardrobe.filter(garment => garment.model === 'long-sleeve' && garment.neckline !== 'henley').map(garment => garment.id));
+    expect(fashionShirts(henley).map(garment => garment.id)).toEqual(['brown-waffle']);
+    const keys = new Set<string>();
+    for (const style of [full, henley]) for (const shirt of fashionShirts(style)) for (const variant of style.variants) {
+      for (const bottom of trouserColours(trouserKind(variant.outfit.bottomId))) for (const untucked of [false, true]) {
+        const look = fashionOutfit(variant, untucked, 'charcoal', bottom.id, shirt.id);
+        expect(validOutfit(look)).toBe(true);
+        expect(outfitKey(look)).toBe(`${shirt.id}--${bottom.id}${untucked ? '--untucked' : ''}`);
+        keys.add(outfitKey(look));
+      }
+    }
+    expect(keys.size).toBe(56);
+    expect(() => fashionOutfit(full.variants[0], true, 'charcoal', 'black-cargos', 'brown-waffle')).toThrow('neckline');
+    const ribbed = fashionOutfit(full.variants[0], true, 'charcoal', 'black-cargos', 'grey-ribbed');
+    expect(outfitImage(ribbed)).toBe('combinations/editorial/grey-ribbed--black-cargos--untucked');
+    const state = initialLife();
+    rateOutfit(state, ribbed, 2);
+    expect(validateLife(JSON.parse(JSON.stringify(state)))?.ratings[outfitKey(ribbed)]).toBe(2);
+    const layer = fashionDirections[0].variants[1];
+    expect(fashionOutfit(layer, false, 'charcoal', 'blue-jeans', 'grey-ribbed').topId).toBe('grey-ribbed');
+    expect(fashionOutfit(layer, false, 'light-olive', 'blue-jeans', 'grey-ribbed').topId).toBe('white-tee');
+    expect(fashionOutfit(layer, false, 'cloud-white', 'blue-jeans', 'grey-ribbed').topId).toBe('lilac-tee');
   });
 });
 
@@ -300,20 +329,20 @@ describe('owned inventory and pairings', () => {
   it('groups trouser swaps in one style family while preserving both exact outfit identities', () => {
     for (const [topId, mode] of [['white-tee', 'layered'], ['white-tee', 'long'], ['brown-waffle', 'long'], ['charcoal-half-sleeve', 'short']]) {
       const families = fashionDirections.filter(direction => direction.variants.some(variant =>
-        variant.outfit.topId === topId && outfitMode(variant.outfit) === mode));
+        fashionShirts(direction).some(shirt => shirt.id === topId) && outfitMode(variant.outfit) === mode));
       expect(families).toHaveLength(1);
       const outfits = families[0].variants.map(variant => variant.outfit);
       expect(new Set(outfits.map(outfit => outfit.bottomId))).toEqual(new Set(['black-cargos', 'blue-jeans']));
       expect(new Set(outfits.map(outfitKey)).size).toBe(outfits.length);
       expect(outfits.every(validOutfit)).toBe(true);
     }
-    expect(fashionDirections.map(d => d.name)).toEqual(['Skater fashion', 'Single-top casual', 'Henley casual', 'Oversized Half Sleeve']);
-    expect(fashionDirections[1].variants.every(v => ['white-tee', 'red-tee', 'grey-ribbed'].includes(v.outfit.topId))).toBe(true);
-    expect(fashionDirections[2].variants.every(v => v.outfit.topId === 'brown-waffle')).toBe(true);
+    expect(fashionDirections.map(d => d.name)).toEqual(['Skater fashion', 'Full-sleeve casual', 'Henley casual', 'Oversized Half Sleeve']);
+    expect(fashionShirts(fashionDirections[1]).some(shirt => shirt.id === 'grey-ribbed')).toBe(true);
+    expect(fashionShirts(fashionDirections[2]).some(shirt => shirt.id === 'brown-waffle')).toBe(true);
   });
   it('uses one gallery card per composition without merging tucked and untucked identities', () => {
     const variants = fashionDirections.flatMap(style => style.variants);
-    expect(variants).toHaveLength(10);
+    expect(variants).toHaveLength(8);
     const identities = new Set<string>();
     for (const variant of variants) {
       const tucked = fashionOutfit(variant, false), untucked = fashionOutfit(variant, true);
@@ -332,7 +361,7 @@ describe('owned inventory and pairings', () => {
       }
       identities.add(outfitKey(tucked)); identities.add(outfitKey(untucked));
     }
-    expect(identities.size).toBe(18);
+    expect(identities.size).toBe(14);
   });
   it('respects top locks and mood filters including an empty intersection', () => {
     expect(recommendations('all', { category: 'top', id: 'red-tee' })).toHaveLength(2);

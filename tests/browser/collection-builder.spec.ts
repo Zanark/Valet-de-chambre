@@ -1,6 +1,6 @@
 import { readFile } from 'node:fs/promises';
 import { expect, test } from '@playwright/test';
-import { bounds, choosePieces, click, enter, screen } from './viewport-helpers';
+import { bounds, choosePieces, click, enter, openStyle, screen } from './viewport-helpers';
 
 test('Collection retains every chosen piece, matches exact sets and exports an unscored missing combination', async ({ page }) => {
   await page.goto('./'); await enter(page);
@@ -55,17 +55,18 @@ test('Collection retains every chosen piece, matches exact sets and exports an u
 test('trouser colours stay inside each family and type, with honest pending selections', async ({ page }) => {
   await page.goto('./'); await enter(page);
   await page.locator('.panel-tabs [data-panel=combinations]').click();
+  await openStyle(page, 'oversized-half-sleeve');
   const cargo = page.getByRole('combobox', { name: 'Oversized Half Sleeve cargo colour', exact: true });
   const denim = page.getByRole('combobox', { name: 'Oversized Half Sleeve denim colour', exact: true });
   const image = await page.locator('#look-photo img').getAttribute('src');
   await (await screen(page, cargo)).selectOption('olive-cargos');
-  await expect(page.locator('.style-family')).toHaveCount(4);
-  await expect(page.locator('.style-card')).toHaveCount(10);
+  await expect(page.locator('.style-overview')).toHaveCount(4);
+  await expect(page.locator('.style-card')).toHaveCount(8);
   await expect(page.locator('#look-photo img')).toHaveAttribute('src', image!);
   await expect(page.locator('[data-style=half-cargos]')).toContainText('Olive-green cargo trousers');
   await expect(page.locator('[data-style=half-cargos] .fashion-score')).toHaveAttribute('data-score-basis', 'pending');
   await expect(denim).toHaveValue('blue-jeans');
-  await expect(page.getByRole('combobox', { name: 'Henley casual cargo colour', exact: true })).toHaveValue('black-cargos');
+  await expect(page.locator('[data-gallery-bottom=minimal][data-trouser-kind=cargo]')).toHaveValue('black-cargos');
   const untucked = page.locator('[data-style-group=oversized-half-sleeve][data-gallery-tuck=untucked]');
   await click(page, untucked);
   await click(page, page.locator('[data-style=half-cargos]'));
@@ -97,8 +98,8 @@ test('trouser colours stay inside each family and type, with honest pending sele
 test('one half-sleeve gallery changes shirt colour inside two type cards and keeps joggers explicitly unowned', async ({ page }) => {
   await page.goto('./'); await enter(page);
   await page.locator('.panel-tabs [data-panel=combinations]').click();
-  const family = page.getByRole('region', { name: 'Oversized Half Sleeve', exact: true });
-  const shirt = family.getByRole('combobox', { name: 'Oversized Half Sleeve shirt colour', exact: true });
+  const family = await openStyle(page, 'oversized-half-sleeve');
+  const shirt = family.getByRole('combobox', { name: 'Oversized Half Sleeve shirt', exact: true });
   const cargo = family.locator('[data-style=half-cargos]'), denim = family.locator('[data-style=half-denim]');
   await expect(family.locator('.style-card')).toHaveCount(2);
   const planned = family.locator('[data-planned-variant=cargo-joggers]');
@@ -121,11 +122,74 @@ test('one half-sleeve gallery changes shirt colour inside two type cards and kee
   await expect(page.locator('#look-photo img')).toHaveAttribute('src', /covers\/olive-half-sleeve--blue-jeans--untucked/);
   await page.reload(); await enter(page);
   await page.locator('.panel-tabs [data-panel=combinations]').click();
+  await openStyle(page, 'oversized-half-sleeve');
   await expect(shirt).toHaveValue('olive-half-sleeve');
   await expect(family.getByRole('button', { name: 'Untucked', exact: true })).toHaveAttribute('aria-pressed', 'true');
   await expect(denim).toHaveAttribute('aria-pressed', 'true');
   await page.locator('[data-nav=saved]').click();
   await expect(page.locator('.saved-card')).toContainText('White oversized half sleeve');
+});
+
+test('one overview per style discloses variants by keyboard without selecting and keeps ribbed full sleeves together', async ({ page }) => {
+  await page.goto('./'); await enter(page);
+  await page.locator('.panel-tabs [data-panel=combinations]').click();
+  await expect(page.locator('.style-overview')).toHaveCount(4);
+  await expect(page.locator('.style-family[open]')).toHaveCount(0);
+  await expect(page.locator('.style-card:visible')).toHaveCount(0);
+  const original = await page.locator('#look-photo img').getAttribute('src');
+  const summary = page.getByRole('button', { name: 'Full-sleeve casual: View variants', exact: true });
+  await (await screen(page, summary)).focus(); await page.keyboard.press('Enter');
+  const full = page.locator('[data-style-family=minimal]');
+  await expect(full).toHaveAttribute('open', '');
+  const shirt = full.getByRole('combobox', { name: 'Full-sleeve casual shirt', exact: true });
+  await expect(shirt.locator('option')).toHaveCount(6);
+  await shirt.selectOption('grey-ribbed');
+  await expect(page.locator('#look-photo img')).toHaveAttribute('src', original!);
+  await expect(page.locator('.style-overview')).toHaveCount(4);
+  await click(page, full.getByRole('button', { name: 'Untucked', exact: true }));
+  const cargo = full.locator('[data-style=minimal]');
+  await expect(cargo).toContainText('Grey-white ribbed long sleeve');
+  await click(page, cargo);
+  await expect(page.locator('#look-photo img')).toHaveAttribute('src', /covers\/grey-ribbed--black-cargos--untucked/);
+  await expect(page.locator('#look-rating .personal-rating')).toHaveAttribute('data-personal-rating', 'grey-ribbed--black-cargos--untucked');
+  await click(page, page.locator('#save-look'));
+  await (await screen(page, summary)).focus(); await page.keyboard.press('Space');
+  await expect(full).not.toHaveAttribute('open');
+  await expect(summary).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(shirt).toHaveValue('grey-ribbed');
+  await shirt.selectOption('red-tee');
+  await expect(page.locator('#look-photo img')).toHaveAttribute('src', /grey-ribbed--black-cargos--untucked/);
+  await expect(shirt.locator('option[value=brown-waffle]')).toHaveCount(0);
+  await expect(page.locator('[data-style-family=texture] .style-overview')).toHaveCount(1);
+  await expect(page.locator('.style-overview')).toHaveCount(4);
+  await page.reload(); await enter(page);
+  await page.locator('.panel-tabs [data-panel=combinations]').click();
+  await openStyle(page, 'minimal');
+  await expect(shirt).toHaveValue('grey-ribbed');
+  await expect(cargo).toHaveAttribute('aria-pressed', 'true');
+  const skater = await openStyle(page, 'grunge');
+  await expect(skater.locator('[data-style=grunge]')).toBeHidden();
+  await expect(skater.getByRole('combobox', { name: 'Skater fashion cargo colour', exact: true })).toBeDisabled();
+  await click(page, skater.getByRole('button', { name: 'Charcoal', exact: true }));
+  const inner = skater.getByRole('combobox', { name: 'Skater fashion shirt', exact: true });
+  await inner.selectOption('grey-ribbed');
+  await expect(skater.locator('[data-style=skater] img')).toHaveAttribute('src', /grey-ribbed--blue-jeans--charcoal/);
+  await expect(page.locator('#look-photo img')).toHaveAttribute('src', /grey-ribbed--black-cargos--untucked/);
+  await click(page, skater.getByRole('button', { name: 'Olive green', exact: true }));
+  await expect(inner).toHaveValue('white-tee');
+  await expect(inner).toBeDisabled();
+  await click(page, skater.getByRole('button', { name: 'Charcoal', exact: true }));
+  await expect(inner).toHaveValue('grey-ribbed');
+  await expect(page.locator('.style-overview')).toHaveCount(4);
+  await click(page, skater.getByRole('button', { name: 'White over lilac / denim', exact: true }));
+  await choosePieces(page, 'grey-ribbed', 'blue-jeans');
+  await click(page, page.locator('[data-garment=charcoal-half-sleeve]'));
+  await page.locator('.panel-tabs [data-panel=combinations]').click();
+  await openStyle(page, 'grunge');
+  await expect(inner).toHaveValue('grey-ribbed');
+  await expect(inner).toBeEnabled();
+  await expect(skater.getByRole('button', { name: 'Charcoal', exact: true })).toHaveAttribute('aria-pressed', 'true');
 });
 
 test('empty, incomplete and missing drafts never overwrite the last catalogue look or its saves', async ({ page }) => {

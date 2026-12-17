@@ -1,12 +1,23 @@
 # Fashion directions for this wardrobe
 
 Research reviewed 17 December 2026. These are styling directions, not a
-scientific classifier or mutually exclusive cultural identities. Garment
-examples below use ten current owned pieces. The charcoal oversized half
+scientific classifier or mutually exclusive cultural identities. Historical
+garment examples below use the then-ten-piece collection. The charcoal oversized half
 sleeve is now explicitly confirmed; shoes, accessories, jackets and other
 half-sleeve colours have not been established as inventory.
 The current [style/hem delivery receipt](STYLE-HEMS-DELIVERY.md) supersedes
 the dated earlier release evidence below without rewriting its history.
+
+**18 December source update:** Styles now starts with one clean overview
+card per direction and a native **View variants** disclosure. Ribbed crew-neck
+full sleeves share **Full-sleeve casual** with the smooth ones; ribbing stays
+texture, not another style. The earlier explicit Henley-neckline exception
+below remains. Four overviews disclose eight internal trouser-type templates
+with owned-shirt/texture, trouser-colour and hem/outer choices, plus the
+explicitly unowned planned jogger slot. Current inventory is14 garments.
+Exact private keys and the existing57 paired editorials are not merged.
+See [current interaction and evidence boundaries](TROUSER-COLOURS.md#one-card-per-style-not-per-clothing-variation);
+application/browser/release and new PDF qualification remain paused.
 
 ## Owner correction: crew necks, Henleys and honest inventory
 
@@ -22,11 +33,11 @@ is not the classification rule. The guides support the general pairing,
 not the exact fit of these wide-leg jeans. Brown/black cargos remain an
 authored darker utility alternative, not a quoted denim recommendation.
 
-The four displayed families are now **Skater fashion**, single-top casual,
-Henley casual and **Oversized Half Sleeve**. Ten example cards contain two
-conditional layered choices, four crew-neck choices, two Henleys and two
-owned half-sleeve/trouser choices. Hem controls belong beside each supported
-heading, not on duplicate cards. Tuck remains styling within a family.
+The four displayed families are **Skater fashion**, **Full-sleeve casual**
+(previously Single-top casual), **Henley casual** and **Oversized Half Sleeve**.
+Each has one overview; colour/texture/trouser examples live inside View
+variants rather than adding more overview cards. Hem controls belong beside
+the supported internal heading, not on duplicate cards. Tuck remains styling within a family.
 See the [independent-control contract](STYLE-GROUP-CONTROLS.md).
 
 The owner's latest naming instruction is "just call it skater fashion".

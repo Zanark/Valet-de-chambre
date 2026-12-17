@@ -21,6 +21,11 @@ export async function screen(page: Page, locator: Locator): Promise<Locator> {
   if (panel && !await locator.evaluate(element => element.closest('section,aside')?.checkVisibility())) {
     await page.locator(`.panel-tabs button[data-panel="${panel}"]`).click();
   }
+  const family = await locator.evaluate(element => {
+    const details = element.closest<HTMLDetailsElement>('details.style-family');
+    return details && !details.open && !element.closest('summary') ? details.dataset.styleFamily : undefined;
+  });
+  if (family) await page.locator(`[data-style-family="${family}"]>summary`).click();
   const place = await locator.evaluate(element => {
     const unit = element.closest<HTMLElement>('[data-screen]');
     const host = unit?.closest('#garments,#saved-grid,#stylist-pages,#about-pages,.tool-content');
@@ -38,6 +43,13 @@ export async function screen(page: Page, locator: Locator): Promise<Locator> {
 
 export async function click(page: Page, locator: Locator): Promise<void> {
   await (await screen(page, locator)).click();
+}
+export async function openStyle(page: Page, id: string): Promise<Locator> {
+  const family = page.locator(`[data-style-family="${id}"]`);
+  const summary = family.locator(':scope>summary');
+  await screen(page, summary);
+  if (!await family.evaluate(element => (element as HTMLDetailsElement).open)) await summary.click();
+  return family;
 }
 export async function openOptions(page: Page): Promise<void> {
   const toggle = page.getByRole('button', { name: /^(Open|Close) options menu$/ });
