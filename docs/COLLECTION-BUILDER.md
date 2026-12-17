@@ -11,6 +11,24 @@ it does not reverse the newer Styles / Pairings names.
 
 ## Build a selection
 
+### Garments here, people in outfit previews
+
+The owner's18 December correction is specific to choosing individual clothes:
+Collection does not need a human model. Its default thumbnails now use local
+garment-only SVG illustrations, shared with the selected-piece rail. Existing
+inventory supplies approximate colour, sleeve length, waffle/rib texture,
+Henley placket and cargo/denim pocket cues. The visible footer and image
+alternative text identify them as approximate illustrations, not commercial
+product photographs or exact fabric/cut reproductions.
+
+`src/garment-art.ts` builds self-contained SVG image URLs without downloading
+or generating model photography. Existing private photo overrides still win;
+their contents are supplied by the owner, not automatically segmented or
+changed. The historical unowned reference treatment stays separate. Main
+outfit covers, clean Styles photographs and their public files are unchanged.
+One focused browser scenario is authored, not run. Application/browser/release
+and new PDF qualification remain paused.
+
 Collection cards are independent toggles, not replacements for the last top
 or bottom. Select again, or use a rail's Remove button, to remove a piece.
 Clear all starts empty. Filtering and searching do not drop hidden selections.

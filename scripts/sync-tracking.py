@@ -21,6 +21,7 @@ FILES.append("32_WHITE_WAFFLE_INVENTORY.todo")
 FILES.append("33_TROUSER_COLOURS.todo")
 FILES.append("34_HALF_SLEEVE_VARIANTS.todo")
 FILES.append("35_STYLE_FIRST_GALLERY.todo")
+FILES.append("36_GARMENT_ONLY_COLLECTION.todo")
 
 
 def gh(*arguments):

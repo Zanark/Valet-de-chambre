@@ -9,6 +9,13 @@ Tasks:
 Acceptance criteria: Evidence and human approval stay separate.
 Completion evidence: This ledger is perpetual, excluded from feature issue sync.
 Completion log:
+- 2026-12-18 - Replace default individual Collection/selected-piece model
+  thumbnails with local garment-only SVGs derived from existing inventory.
+  Sleeve length, approximate colour, waffle/rib texture, Henley placket and
+  cargo/denim pockets stay distinct; no people, new inventory or private-key
+  migration. Local photo overrides and complete human outfit editorials
+  remain. One browser scenario authored, not run. BookS51 and54-scene v38
+  journal source maintained; application/browser/release/PDF pause retained.
 - 2026-12-18,04:21 IST - One overview per style now discloses clothing
   variants through native details/summary. The ribbed crew-neck full sleeve
   joins the five smooth regular full sleeves, not another style/card.

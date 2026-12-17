@@ -4,6 +4,8 @@ The [engineering book](book/README.md) teaches the product and implementation.
 The [development journal](journal/README.md) tells the separate chronological story.
 The [Collection builder](COLLECTION-BUILDER.md) explains multi-selection, the
 vertical piece gallery, exact catalogue matches and missing-combination requests.
+Individual cards now default to approximate garment-only illustrations, not
+human models; complete outfit editorials and private photo overrides remain.
 Its new application/visual qualification is explicitly owner-deferred.
 The current [paired editorial covers](EDITORIAL-COVERS.md) provide57 clean
 gallery photographs and57 outfit-named preview covers, with a distinct fictional

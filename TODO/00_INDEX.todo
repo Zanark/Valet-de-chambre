@@ -5,6 +5,7 @@ Milestone: Four style overviews with disclosed clothing variants,14 owned garmen
 Dependencies: None
 Purpose: Keep delivery, evidence and unfinished work visible.
 Tasks:
+- 36_GARMENT_ONLY_COLLECTION.todo - Individual garment-only thumbnails; complete outfits retain model editorials.
 - 35_STYLE_FIRST_GALLERY.todo - One overview per style; ribbed full sleeves inside clothing options, with native View variants and the established Henley exception.
 - 34_HALF_SLEEVE_VARIANTS.todo - One cargo/denim pair with shirt-colour selection; thick-fabric cargo-jogger slot explicitly outside inventory.
 - 33_TROUSER_COLOURS.todo - Independent per-style cargo/denim colours; olive/grey inventory, exact private identities and honest pending artwork/reviews.

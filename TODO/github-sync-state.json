@@ -238,6 +238,13 @@
       "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhSkxkw",
       "bodyHash": "bdd12dc88c91fa9c4416f02345cc168781127e70d3da33a01101dfb7d43518c3",
       "status": "In Progress"
+    },
+    "36_GARMENT_ONLY_COLLECTION.todo": {
+      "issue": "https://github.com/Zanark/Valet-de-chambre/issues/35",
+      "number": 35,
+      "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhSk-Vg",
+      "bodyHash": "d25933a23e5cbeca5a371422952ec0b68b70704c1d2d3fb911c73b6ec03664ad",
+      "status": "In Progress"
     }
   },
   "project": {

@@ -28,6 +28,15 @@ images. Reference image files and raw chat are deliberately omitted from the
 public corpus; public facts are the garment descriptions and explicit V1 limits.
 No private cross-project architecture or social content is a source.
 
+S51 - Garment-only individual thumbnails, 18 December2026, working source
+after86785c5: `src/garment-art.ts`, main garmentPhoto, Collection footer,
+`docs/COLLECTION-BUILDER.md` and the focused browser source. Supports local
+model-free illustrations derived from existing owned metadata, selected-rail
+reuse and preserved private-photo overrides; complete outfit photos and keys
+do not change. Approximate silhouette/texture cues are not actual product
+photographs or recovered garment geometry. One browser case authored, not run;
+no application, browser, release, PDF or human appearance qualification.
+
 S50 - Style-first progressive disclosure, 18 December2026, working source
 afterdf63f2f: wardrobe neckline metadata, fashion shirt eligibility, main
 native details/summary and view state, viewport CSS, affected regression

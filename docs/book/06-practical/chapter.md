@@ -10,6 +10,23 @@ and recover a failed save without replacing unreadable history.
 
 ## Start with the difference between looking real and being real
 
+The later individual-clothing view makes that distinction visible. Collection
+now shows a garment without a person by default; complete outfits still use
+the fictional model editorials. A local SVG renderer chooses long/short
+sleeves or trouser outlines, then applies the owned colour and construction
+cues. Waffle, ribs, a Henley placket and cargo pockets help identify the item,
+but cannot recover exact fabric or cut from metadata. The footer explicitly
+calls these illustrations approximate [S51].
+
+For example, selecting the grey ribbed shirt and black cargos shows two
+separate garment illustrations beside the existing full-outfit cover. Their
+IDs still match the same outfit and private rating; changing a thumbnail is
+not changing an outfit identity. If the owner supplies a local garment photo,
+that existing override still takes priority. A photo containing a person is
+not automatically segmented: the model-free guarantee describes the supplied
+defaults, not unseen private uploads. This new browser scenario is authored,
+not executed under the continuing qualification pause.
+
 The magazine's fictional people look photographic. That does not make them
 photographs of the owner. The single-view edition recolours the central preview,
 but does not reconstruct the selected garment's fabric or construction. The

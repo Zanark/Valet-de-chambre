@@ -13,6 +13,7 @@ import './viewport.css';
 import { setupEditorialUI } from './editorial-ui';
 import { setupThemeToggle } from './theme-toggle';
 import { editorialAsset as asset } from './editorial-assets';
+import { garmentIllustration } from './garment-art';
 
 const app = document.querySelector<HTMLDivElement>('#app')!;
 const sessionStartedAt = new Date().toISOString();
@@ -29,7 +30,7 @@ const photograph = (name: string, alt: string, options = '', sources = ''): stri
 const studioLayers = '<div class="studio-backdrop" aria-hidden="true"></div><div class="studio-shadow" aria-hidden="true"><span class="studio-cast"></span><span class="studio-contact"></span></div>';
 const garmentPhoto = (id: string): string => tools?.photoFor(id)
   ? `<span class="image-frame"><img src="${tools.photoFor(id)}" alt="Your local garment photograph" loading="lazy"><span class="image-failure" hidden>Your local garment photo is unavailable.</span></span>`
-  : photograph(id, '', 'loading="lazy" width="341" height="512"');
+  : `<span class="image-frame"><img src="${garmentIllustration(getGarment(id))}" alt="Approximate garment-only illustration" loading="lazy" width="360" height="480"><span class="image-failure" hidden>Garment illustration unavailable.</span></span>`;
 let preferences: Preferences;
 let storageNotice = '';
 try {
@@ -176,7 +177,7 @@ app.innerHTML = `
             <div class="filters" role="group" aria-label="Filter garments"><button data-category="all" aria-pressed="true">All pieces <span>${wardrobe.length}</span></button><button data-category="top" aria-pressed="false">Tops <span>${topCount}</span></button><button data-category="bottom" aria-pressed="false">Bottoms <span>${bottomCount}</span></button></div>
             <p class="collection-status" id="collection-status" role="status">Choose pieces together. Select again to remove.</p>
             <div class="garment-grid" id="garments" role="region" aria-label="Scrollable clothing gallery" tabindex="0"></div>
-            <p class="inventory-footer">ONLY WHAT YOU OWN. NO SHOPPING REQUIRED.</p>
+            <p class="inventory-footer">ONLY WHAT YOU OWN. GARMENT ILLUSTRATIONS ARE APPROXIMATE.</p>
           </section>
           <div class="outfit-column">
             <section class="outfit-desk" aria-labelledby="current-title">

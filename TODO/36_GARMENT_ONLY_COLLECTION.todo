@@ -1,0 +1,24 @@
+# Garments, not human models, in Collection
+
+Status: IN_PROGRESS
+Milestone: Garment-only default thumbnails; model editorials remain outfit previews
+Dependencies: 26 Collection builder; 35 style-first discovery
+Purpose: Distinguish choosing individual clothes from previewing a complete outfit.
+Tasks:
+- Replace default individual-piece model pictures with local garment-only SVG illustrations.
+- Show sleeve length, approximate colour, waffle/rib texture, Henley neckline and cargo/denim construction without a human figure.
+- Keep owner-uploaded local photo overrides and their existing visible failure handling.
+- Reuse individual illustrations in the selected-piece rail without changing complete outfit editorials.
+- Preserve selection, exact private identities, historical references and public image files.
+- Maintain regression source, technical book, separate journal and actual issue/Project tracking.
+Acceptance criteria:
+- All14 owned default Collection cards contain garment-only illustrations with an approximate-illustration label.
+- Complete outfit magazine covers and clean Styles photographs still show the fictional models.
+- Local photo overrides, toggles, selected-piece rail and exact matching retain their existing behavior.
+- No new ownership, outfit, score or personal-data migration; old public assets remain.
+- Application/browser/release and new PDF qualification remain paused, not inferred from source inspection.
+Completion evidence: Source inspection only. One focused browser scenario authored, not run; no visual acceptance, application execution or observed deployment.
+Completion log:
+- 2026-12-18 - Owner says the clothing Collection needs only the garment, not a human model. Defaults now derive model-free flat illustrations from existing owned metadata; these are not product photos or exact fabric/cut reconstructions.
+
+GitHub issue: https://github.com/Zanark/Valet-de-chambre/issues/35

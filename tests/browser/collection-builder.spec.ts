@@ -2,6 +2,27 @@ import { readFile } from 'node:fs/promises';
 import { expect, test } from '@playwright/test';
 import { bounds, choosePieces, click, enter, openStyle, screen } from './viewport-helpers';
 
+test('Collection shows garments without models while outfit editorials keep their model photographs', async ({ page }) => {
+  await page.goto('./'); await enter(page);
+  const garments = page.locator('#garments .garment-card img');
+  await expect(garments).toHaveCount(14);
+  for (const image of await garments.all()) {
+    await expect(image).toHaveAttribute('src', /^data:image\/svg\+xml;charset=UTF-8,/);
+    await expect(image).toHaveAttribute('alt', 'Approximate garment-only illustration');
+  }
+  await choosePieces(page, 'grey-ribbed', 'black-cargos');
+  await expect(page.locator('#selected-look img')).toHaveCount(2);
+  for (const image of await page.locator('#selected-look img').all()) {
+    await expect(image).toHaveAttribute('src', /^data:image\/svg\+xml;charset=UTF-8,/);
+  }
+  await expect(page.locator('#look-photo img')).toHaveAttribute('src', /combinations\/covers\/grey-ribbed--black-cargos--(?:tucked|untucked)\.webp/);
+  await page.locator('.panel-tabs [data-panel=combinations]').click();
+  await expect(page.locator('.style-overview img')).toHaveCount(4);
+  for (const image of await page.locator('.style-overview img').all()) {
+    await expect(image).toHaveAttribute('src', /combinations\/editorial\/.*\.webp/);
+  }
+});
+
 test('Collection retains every chosen piece, matches exact sets and exports an unscored missing combination', async ({ page }) => {
   await page.goto('./'); await enter(page);
   await choosePieces(page, 'white-tee', 'black-cargos');
