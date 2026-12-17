@@ -12,6 +12,7 @@ import { downloadJson } from './private-store';
 import './viewport.css';
 import { setupEditorialUI } from './editorial-ui';
 import { setupThemeToggle } from './theme-toggle';
+import { editorialAsset as asset } from './editorial-assets';
 
 const app = document.querySelector<HTMLDivElement>('#app')!;
 const sessionStartedAt = new Date().toISOString();
@@ -19,7 +20,6 @@ let tools: WardrobeTools | undefined;
 const personalBadge = (look: Outfit, interactive = true): string => personalRatingBadge(look, tools?.ratingFor(look), interactive);
 const scores = (look: Outfit, interactive = false): string =>
   `<div class="score-pair">${scoreBadge(look, interactive)}${personalBadge(look)}</div>`;
-const asset = (name: string): string => `${import.meta.env.BASE_URL}editorial/${name}.webp`;
 const topCount = wardrobe.filter(item => item.category === 'top').length;
 const bottomCount = wardrobe.filter(item => item.category === 'bottom').length;
 const pairingCount = recommendations().length;

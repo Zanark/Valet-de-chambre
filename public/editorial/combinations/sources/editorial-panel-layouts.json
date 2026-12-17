@@ -1,0 +1,1050 @@
+{
+  "edition": "reviewed-panel-boundaries-v1",
+  "review": "2026-12-18: all30 retained sheets inspected together; centre seam measurements checked. Insets exclude source transitions/dividers only. Full output inspection is recorded separately; this is not browser qualification or human acceptance.",
+  "batches": {
+    "brown-waffle": {
+      "clean": {
+        "path": "sources/cover-brown-waffle-clean.webp",
+        "sha256": "6e272b5561109d7df28159788692ad388c9c71de127f314be6ffce06e83b4ccb",
+        "inputSHA256": "8a0f76ac5c3ca74f0e238e4e006c73fa3af6f6a753f21f8f7f053963e30ae515",
+        "size": [
+          1086,
+          1448
+        ],
+        "boxes": [
+          [
+            0,
+            0,
+            541,
+            722
+          ],
+          [
+            545,
+            0,
+            1086,
+            722
+          ],
+          [
+            0,
+            726,
+            541,
+            1448
+          ],
+          [
+            545,
+            726,
+            1086,
+            1448
+          ]
+        ]
+      },
+      "cover": {
+        "path": "sources/cover-brown-waffle-cover.webp",
+        "sha256": "3c6a0ffa8cd3f0e5e95fe3ba3bf26acf32941be223c0d386c10fc10888873136",
+        "inputSHA256": "c5bd1d3c46460e2dda43a4c05c584463ce414eaf46b63bf276cf7ac60052c824",
+        "size": [
+          1086,
+          1448
+        ],
+        "boxes": [
+          [
+            0,
+            0,
+            541,
+            722
+          ],
+          [
+            545,
+            0,
+            1086,
+            722
+          ],
+          [
+            0,
+            726,
+            541,
+            1448
+          ],
+          [
+            545,
+            726,
+            1086,
+            1448
+          ]
+        ]
+      }
+    },
+    "white-lilac-denim": {
+      "clean": {
+        "path": "sources/cover-white-lilac-denim-clean.webp",
+        "sha256": "6a9840789ed3b5c7e81f894f359d2d876913e0647233e20d010b003573188435",
+        "inputSHA256": "56a206f33cd93647239bc6054111f158cde29d61a96c051df88aa0a177cde1bc",
+        "size": [
+          1086,
+          1448
+        ],
+        "boxes": [
+          [
+            0,
+            0,
+            1086,
+            1448
+          ]
+        ]
+      },
+      "cover": {
+        "path": "sources/cover-white-lilac-denim-cover.webp",
+        "sha256": "25ebf26ce5639ae3d9f2404586b8b72547e071640cfc5503bf2c667a47889fb9",
+        "inputSHA256": "dfdf341420744646cc3b9ec0648c8f901f0e5079d83df6ada599342824deaf9d",
+        "size": [
+          1086,
+          1448
+        ],
+        "boxes": [
+          [
+            0,
+            0,
+            1086,
+            1448
+          ]
+        ]
+      }
+    },
+    "white-half-sleeve": {
+      "clean": {
+        "path": "sources/cover-white-half-sleeve-clean.webp",
+        "sha256": "c4a5ce2ec1c4d20e81eb603b11f3963d873edd2b9eaaba9da1af7f494ab24405",
+        "inputSHA256": "d07153e1f36a5b944f74f53c7de5e21a48ba404653b0dedabab6ba5702befe42",
+        "size": [
+          1086,
+          1448
+        ],
+        "boxes": [
+          [
+            0,
+            0,
+            540,
+            722
+          ],
+          [
+            545,
+            0,
+            1086,
+            722
+          ],
+          [
+            0,
+            726,
+            540,
+            1448
+          ],
+          [
+            545,
+            726,
+            1086,
+            1448
+          ]
+        ]
+      },
+      "cover": {
+        "path": "sources/cover-white-half-sleeve-cover.webp",
+        "sha256": "76d1d268a242128d9d35f0882784ffde49397374e9e40b2612b93f48d00e60c3",
+        "inputSHA256": "5df9ab0e5ba5fa7bb03e6f7df4020459b2f1a15d2374b10d70b5c36d01c3073a",
+        "size": [
+          1086,
+          1448
+        ],
+        "boxes": [
+          [
+            0,
+            0,
+            540,
+            722
+          ],
+          [
+            545,
+            0,
+            1086,
+            722
+          ],
+          [
+            0,
+            726,
+            540,
+            1448
+          ],
+          [
+            545,
+            726,
+            1086,
+            1448
+          ]
+        ]
+      }
+    },
+    "white-tee": {
+      "clean": {
+        "path": "sources/cover-white-tee-clean.webp",
+        "sha256": "f2100905fcb9f2f0f25c0a54dd7cae811e46ff7b47279f2916d63862ca6d259c",
+        "inputSHA256": "8919d77ab3d7439137777951f3b3b5ca2faaa28ca768549518b257db6b4c6536",
+        "size": [
+          1086,
+          1448
+        ],
+        "boxes": [
+          [
+            0,
+            0,
+            541,
+            722
+          ],
+          [
+            545,
+            0,
+            1086,
+            722
+          ],
+          [
+            0,
+            726,
+            541,
+            1448
+          ],
+          [
+            545,
+            726,
+            1086,
+            1448
+          ]
+        ]
+      },
+      "cover": {
+        "path": "sources/cover-white-tee-cover.webp",
+        "sha256": "573fee1d04da181a2f0efce5e7f9f4cf7cb51f31488a12350b5fc2dce7178185",
+        "inputSHA256": "235b9dc4c5e769bcddeb49a116024b63d49d5d8f4293ef454bad9a3302be7678",
+        "size": [
+          1086,
+          1448
+        ],
+        "boxes": [
+          [
+            0,
+            0,
+            541,
+            722
+          ],
+          [
+            545,
+            0,
+            1086,
+            722
+          ],
+          [
+            0,
+            726,
+            541,
+            1448
+          ],
+          [
+            545,
+            726,
+            1086,
+            1448
+          ]
+        ]
+      }
+    },
+    "sand-tee": {
+      "clean": {
+        "path": "sources/cover-sand-tee-clean.webp",
+        "sha256": "83fcacf20855daa21467b8d5bae380da8197faaec61641eea21c7805c3b1dba6",
+        "inputSHA256": "74738888aa1837ba2b19bf5acad2722a33de81f5e98920384a0a8fb42be0cb96",
+        "size": [
+          1086,
+          1448
+        ],
+        "boxes": [
+          [
+            0,
+            0,
+            541,
+            722
+          ],
+          [
+            545,
+            0,
+            1086,
+            722
+          ],
+          [
+            0,
+            726,
+            541,
+            1448
+          ],
+          [
+            545,
+            726,
+            1086,
+            1448
+          ]
+        ]
+      },
+      "cover": {
+        "path": "sources/cover-sand-tee-cover.webp",
+        "sha256": "3f54b0c21213f71a769ca5f297df2d99c975752ddc803ff7ed939852c9601c23",
+        "inputSHA256": "26b607ebc700af34a4950261f46eff3a0f0b7769ee19fde88ae7b9710f2c085f",
+        "size": [
+          1086,
+          1448
+        ],
+        "boxes": [
+          [
+            0,
+            0,
+            538,
+            718
+          ],
+          [
+            548,
+            0,
+            1086,
+            718
+          ],
+          [
+            0,
+            727,
+            538,
+            1448
+          ],
+          [
+            548,
+            727,
+            1086,
+            1448
+          ]
+        ]
+      }
+    },
+    "charcoal-tee": {
+      "clean": {
+        "path": "sources/cover-charcoal-tee-clean.webp",
+        "sha256": "c2b7085700413504deab72c4a17746b663b81cede39de756927008bf406eee43",
+        "inputSHA256": "0720c47a41b55bf2710d1ad4892a6c158124c1d5241159013039b417f6c7bc17",
+        "size": [
+          1086,
+          1448
+        ],
+        "boxes": [
+          [
+            0,
+            0,
+            541,
+            716
+          ],
+          [
+            545,
+            0,
+            1086,
+            716
+          ],
+          [
+            0,
+            721,
+            541,
+            1448
+          ],
+          [
+            545,
+            721,
+            1086,
+            1448
+          ]
+        ]
+      },
+      "cover": {
+        "path": "sources/cover-charcoal-tee-cover.webp",
+        "sha256": "4ed56687f9d0648a88d3625eabd9996dd8095c2be6d198530ff0bb6a397403ef",
+        "inputSHA256": "68c8adb8b1e351ddc2c61091463aea0f5023b0fecf52d8fb3d6075366054194d",
+        "size": [
+          1086,
+          1448
+        ],
+        "boxes": [
+          [
+            0,
+            0,
+            541,
+            716
+          ],
+          [
+            545,
+            0,
+            1086,
+            716
+          ],
+          [
+            0,
+            721,
+            541,
+            1448
+          ],
+          [
+            545,
+            721,
+            1086,
+            1448
+          ]
+        ]
+      }
+    },
+    "lilac-tee": {
+      "clean": {
+        "path": "sources/cover-lilac-tee-clean.webp",
+        "sha256": "54df5d187b9c06e7e60b6010c7fa2b375c919e591c3c989bede1705352642223",
+        "inputSHA256": "97c9840682a9a503f98d830275e313a8939cbfab8aa71ae8787f6d4e26808a0e",
+        "size": [
+          1086,
+          1448
+        ],
+        "boxes": [
+          [
+            0,
+            0,
+            541,
+            716
+          ],
+          [
+            545,
+            0,
+            1086,
+            716
+          ],
+          [
+            0,
+            722,
+            541,
+            1448
+          ],
+          [
+            545,
+            722,
+            1086,
+            1448
+          ]
+        ]
+      },
+      "cover": {
+        "path": "sources/cover-lilac-tee-cover.webp",
+        "sha256": "1104c5aea3256e406381d05d52473066a4b7100d7656a8f05b1feb09900e0921",
+        "inputSHA256": "300b64bf8fc8df6a90bad74ca6cbda8df245968fb70cbd668862d19c1571cb63",
+        "size": [
+          1086,
+          1448
+        ],
+        "boxes": [
+          [
+            0,
+            0,
+            541,
+            716
+          ],
+          [
+            545,
+            0,
+            1086,
+            716
+          ],
+          [
+            0,
+            722,
+            541,
+            1448
+          ],
+          [
+            545,
+            722,
+            1086,
+            1448
+          ]
+        ]
+      }
+    },
+    "red-tee": {
+      "clean": {
+        "path": "sources/cover-red-tee-clean.webp",
+        "sha256": "0920cff4a1cfecabceb64bc697dda6a8258139f1c775bb378a95048381fbbbe5",
+        "inputSHA256": "f416fb27c612d22fa58d75a0f1c04c79b44fe74e55d1de04dc99b1cf8faf2437",
+        "size": [
+          1086,
+          1448
+        ],
+        "boxes": [
+          [
+            0,
+            0,
+            541,
+            721
+          ],
+          [
+            545,
+            0,
+            1086,
+            721
+          ],
+          [
+            0,
+            726,
+            541,
+            1448
+          ],
+          [
+            545,
+            726,
+            1086,
+            1448
+          ]
+        ]
+      },
+      "cover": {
+        "path": "sources/cover-red-tee-cover.webp",
+        "sha256": "8567e8c5e3bb7e9750bae2397a249fbc875352a088be13b2365276e6137c30bf",
+        "inputSHA256": "73d8ba43f3c465eef3eaf7c4c2da293776032d9f2fa4f225ae397aa919e3ee2a",
+        "size": [
+          1086,
+          1448
+        ],
+        "boxes": [
+          [
+            0,
+            0,
+            541,
+            722
+          ],
+          [
+            545,
+            0,
+            1086,
+            722
+          ],
+          [
+            0,
+            726,
+            541,
+            1448
+          ],
+          [
+            545,
+            726,
+            1086,
+            1448
+          ]
+        ]
+      }
+    },
+    "grey-ribbed": {
+      "clean": {
+        "path": "sources/cover-grey-ribbed-clean.webp",
+        "sha256": "4b41de81d64cf95f20f7eb498096cfec58c3e19941acbc87f28d636468a8a477",
+        "inputSHA256": "3823e698de9fdeafb55ad9e23f7e70575097ff174dac0943f850225ba9f6fb80",
+        "size": [
+          1086,
+          1448
+        ],
+        "boxes": [
+          [
+            0,
+            0,
+            541,
+            722
+          ],
+          [
+            545,
+            0,
+            1086,
+            722
+          ],
+          [
+            0,
+            726,
+            541,
+            1448
+          ],
+          [
+            545,
+            726,
+            1086,
+            1448
+          ]
+        ]
+      },
+      "cover": {
+        "path": "sources/cover-grey-ribbed-cover.webp",
+        "sha256": "2a2a2466f13d87b2caf022261447af7c9d7f48857ba7bebae20cdf2b82ecf291",
+        "inputSHA256": "99af46bf8399ee054e37bc888ed561ce105c879913eea8f354b47e6d63da4653",
+        "size": [
+          1086,
+          1448
+        ],
+        "boxes": [
+          [
+            0,
+            0,
+            541,
+            722
+          ],
+          [
+            545,
+            0,
+            1086,
+            722
+          ],
+          [
+            0,
+            726,
+            541,
+            1448
+          ],
+          [
+            545,
+            726,
+            1086,
+            1448
+          ]
+        ]
+      }
+    },
+    "charcoal-half-sleeve": {
+      "clean": {
+        "path": "sources/cover-charcoal-half-sleeve-clean.webp",
+        "sha256": "8aae332344bb10cb8b84bbcc4987aae50cf7079b34940e799f56467802fb075c",
+        "inputSHA256": "dfabd753a1ebe43bfb07fc5322e02195bc54bd7e1f10ef1c869005a2e6b1cf15",
+        "size": [
+          1086,
+          1448
+        ],
+        "boxes": [
+          [
+            0,
+            0,
+            540,
+            721
+          ],
+          [
+            545,
+            0,
+            1086,
+            721
+          ],
+          [
+            0,
+            726,
+            540,
+            1448
+          ],
+          [
+            545,
+            726,
+            1086,
+            1448
+          ]
+        ]
+      },
+      "cover": {
+        "path": "sources/cover-charcoal-half-sleeve-cover.webp",
+        "sha256": "9ec098fb0f4eaa1fd8856b11f77461fc20dd7e96130b900869051756d1eafd46",
+        "inputSHA256": "e41a0e94aea8ac0f19ee78665fb20af449e5b4a5dd21142938f4cac3c764e517",
+        "size": [
+          1086,
+          1448
+        ],
+        "boxes": [
+          [
+            0,
+            0,
+            540,
+            722
+          ],
+          [
+            545,
+            0,
+            1086,
+            722
+          ],
+          [
+            0,
+            726,
+            540,
+            1448
+          ],
+          [
+            545,
+            726,
+            1086,
+            1448
+          ]
+        ]
+      }
+    },
+    "olive-half-sleeve": {
+      "clean": {
+        "path": "sources/cover-olive-half-sleeve-clean.webp",
+        "sha256": "bf8d20e524b62c1dbf6a751986d353bc4b17123ebdc437c09c8d9a850915e6ea",
+        "inputSHA256": "2dbdd9aff55af928ece93e467b4dcd48ca8d6867d43f266a06b1a59d92a189a7",
+        "size": [
+          1086,
+          1448
+        ],
+        "boxes": [
+          [
+            0,
+            0,
+            541,
+            720
+          ],
+          [
+            545,
+            0,
+            1086,
+            720
+          ],
+          [
+            0,
+            726,
+            541,
+            1448
+          ],
+          [
+            545,
+            726,
+            1086,
+            1448
+          ]
+        ]
+      },
+      "cover": {
+        "path": "sources/cover-olive-half-sleeve-cover.webp",
+        "sha256": "01845d88242bfaeab29b9b8a3661d2f4620bc152e25cba5b31b072f3fbef14c7",
+        "inputSHA256": "edbb70bb4f46ecfd4e4ca03e6c835107906d37fc81853267e44a8536e7a64514",
+        "size": [
+          1086,
+          1448
+        ],
+        "boxes": [
+          [
+            0,
+            0,
+            541,
+            720
+          ],
+          [
+            545,
+            0,
+            1086,
+            720
+          ],
+          [
+            0,
+            726,
+            541,
+            1448
+          ],
+          [
+            545,
+            726,
+            1086,
+            1448
+          ]
+        ]
+      }
+    },
+    "layered-white": {
+      "clean": {
+        "path": "sources/cover-layered-white-clean.webp",
+        "sha256": "68cc4254d8f6de23a113896ffe6d7a2f25370e75cf541ff59e9b5407280931b7",
+        "inputSHA256": "1ebfb7d7801a99ea1e68e538c01120c406e53d30d93330901cab1f2d026ce4dd",
+        "size": [
+          1086,
+          1448
+        ],
+        "boxes": [
+          [
+            0,
+            0,
+            541,
+            720
+          ],
+          [
+            545,
+            0,
+            1086,
+            720
+          ],
+          [
+            0,
+            726,
+            541,
+            1448
+          ],
+          [
+            545,
+            726,
+            1086,
+            1448
+          ]
+        ]
+      },
+      "cover": {
+        "path": "sources/cover-layered-white-cover.webp",
+        "sha256": "32bd6d9d5eb35be266023e75158c0d646a04c5b64982b758bcbd04cdb8478b9b",
+        "inputSHA256": "421317d6516200507ea2260b99412cb68dcce09df9c6a0db4f6ae13a71505da6",
+        "size": [
+          1086,
+          1448
+        ],
+        "boxes": [
+          [
+            0,
+            0,
+            541,
+            720
+          ],
+          [
+            545,
+            0,
+            1086,
+            720
+          ],
+          [
+            0,
+            726,
+            541,
+            1448
+          ],
+          [
+            545,
+            726,
+            1086,
+            1448
+          ]
+        ]
+      }
+    },
+    "layered-warm": {
+      "clean": {
+        "path": "sources/cover-layered-warm-clean.webp",
+        "sha256": "b792ce0489d1102066422b1436c7e4f99f1cc46fd5d81e64af61bca20e7fd8b3",
+        "inputSHA256": "31c83154e2e48ce132ee1fbce7647535f02b83ff33a8b13b1677f649100d4a82",
+        "size": [
+          1086,
+          1448
+        ],
+        "boxes": [
+          [
+            0,
+            0,
+            541,
+            720
+          ],
+          [
+            545,
+            0,
+            1086,
+            720
+          ],
+          [
+            0,
+            726,
+            541,
+            1448
+          ],
+          [
+            545,
+            726,
+            1086,
+            1448
+          ]
+        ]
+      },
+      "cover": {
+        "path": "sources/cover-layered-warm-cover.webp",
+        "sha256": "329cea04e855cf1c0ac7f918b06dbbcd43c64e0850b7468f4bfc65dd4fef5209",
+        "inputSHA256": "e29aa40e116f69a78ee93e2320b9f8352414fea8671ca1083d1bf9461ed9b757",
+        "size": [
+          1086,
+          1448
+        ],
+        "boxes": [
+          [
+            0,
+            0,
+            541,
+            720
+          ],
+          [
+            545,
+            0,
+            1086,
+            720
+          ],
+          [
+            0,
+            726,
+            541,
+            1448
+          ],
+          [
+            545,
+            726,
+            1086,
+            1448
+          ]
+        ]
+      }
+    },
+    "layered-cool": {
+      "clean": {
+        "path": "sources/cover-layered-cool-clean.webp",
+        "sha256": "f437fa2f959701d116ca9129a1a697f57728fd07f72ff9c0a3eace7685c8b46b",
+        "inputSHA256": "e7582eaa9cd025f5d75d043a56dbd8c7c0a7401f3dfabb8d83a59b570ef623e2",
+        "size": [
+          1086,
+          1448
+        ],
+        "boxes": [
+          [
+            0,
+            0,
+            541,
+            720
+          ],
+          [
+            545,
+            0,
+            1086,
+            720
+          ],
+          [
+            0,
+            726,
+            541,
+            1448
+          ],
+          [
+            545,
+            726,
+            1086,
+            1448
+          ]
+        ]
+      },
+      "cover": {
+        "path": "sources/cover-layered-cool-cover.webp",
+        "sha256": "20216fe9354871a56566a16d7981e9181ed5a8905524926150a28a99b5a5684d",
+        "inputSHA256": "0e0e2654bcad2af6a1d6338a3425a44b5fd0c2aaaf7d133bd5b4761156e6f78b",
+        "size": [
+          1086,
+          1448
+        ],
+        "boxes": [
+          [
+            0,
+            0,
+            541,
+            720
+          ],
+          [
+            545,
+            0,
+            1086,
+            720
+          ],
+          [
+            0,
+            726,
+            541,
+            1448
+          ],
+          [
+            545,
+            726,
+            1086,
+            1448
+          ]
+        ]
+      }
+    },
+    "layered-detail": {
+      "clean": {
+        "path": "sources/cover-layered-detail-clean.webp",
+        "sha256": "c6ca104cde89eee611bc2dfa7135b899f62b4eca094fb0aa52c9b869714c0f40",
+        "inputSHA256": "21b17de52b62b545529b3b0da2a0662a4724ef7a78ef593f413d931839c5daed",
+        "size": [
+          1086,
+          1448
+        ],
+        "boxes": [
+          [
+            0,
+            0,
+            541,
+            720
+          ],
+          [
+            545,
+            0,
+            1086,
+            720
+          ],
+          [
+            0,
+            726,
+            541,
+            1448
+          ],
+          [
+            545,
+            726,
+            1086,
+            1448
+          ]
+        ]
+      },
+      "cover": {
+        "path": "sources/cover-layered-detail-cover.webp",
+        "sha256": "72c960eb76a1ed1ae79ae14705e490a7123a6f091fd43c7fad745156a53f47a7",
+        "inputSHA256": "34934dfe8d659d28c52ce4e93327e495e021963a89ef54341880fe8c3c9133d7",
+        "size": [
+          1086,
+          1448
+        ],
+        "boxes": [
+          [
+            0,
+            0,
+            541,
+            720
+          ],
+          [
+            545,
+            0,
+            1086,
+            720
+          ],
+          [
+            0,
+            726,
+            541,
+            1448
+          ],
+          [
+            545,
+            726,
+            1086,
+            1448
+          ]
+        ]
+      }
+    }
+  }
+}

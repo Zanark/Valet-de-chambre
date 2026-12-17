@@ -1,7 +1,7 @@
 {
   "edition": "paired-editorial-covers",
   "scope": "57 of 57 current owned compositions have paired clean/cover pictures. Historical unowned studies retain earlier art and identities.",
-  "method": "Generated four-panel 3:4 sheets, paired clean-gallery and lettered-preview editions. Exact quadrant extraction and uniform 600x800 export only. No subject cropping, letter hiding, CSS cover overlays, blurred gutters or runtime generation.",
+  "method": "Source-hash-bound, reviewed individual panel boundaries; no equal-quadrant assumption. Aspect-preserving contain inside 600x800 with a small solid edge-colour inset, never stretching or fill-cropping the subject.",
   "lettering": "VALET / de / CHAMBERE follows the supplied artwork brief; existing application identity remains Valet de chambre. Headlines name the pictured outfit, not a generic Texture after dark slogan.",
   "limits": "Fictional adults and approximate garments, not actual fit, likeness or calibrated colour. Paired generation edits may alter small photographic details. Shoes and sets are styling, not inventory.",
   "qualification": "Art-authoring inspection only. Application checks, browser qualification, deployment monitoring and new PDF production/review remain owner-deferred.",
@@ -44,14 +44,20 @@
           "crop": [
             0,
             0,
-            543,
-            724
+            541,
+            722
+          ],
+          "contentBox": [
+            0,
+            0,
+            599,
+            800
           ],
           "size": [
             600,
             800
           ],
-          "sha256": "712c92ec12b0ef2e5ac99c92ed2ad01520ca8bb9fcf7c7224ae8ccb673dfa32d"
+          "sha256": "77ad59a2c4bbf5f37623ce63c48f56cb8b78e06788b5038ca63e2f468ce8eb05"
         },
         {
           "path": "editorial/brown-waffle--blue-jeans--tucked.webp",
@@ -59,16 +65,22 @@
           "edition": "clean",
           "cell": 1,
           "crop": [
-            543,
+            545,
             0,
             1086,
-            724
+            722
+          ],
+          "contentBox": [
+            0,
+            0,
+            599,
+            800
           ],
           "size": [
             600,
             800
           ],
-          "sha256": "e3492582a9aae928713ca9aa96537dcbf7460da8f64b77873b852ea32206e27d"
+          "sha256": "2796295bbc7d65d3c1da72b360cd6b3d798876ed39dcb80792eb7720cf457c08"
         },
         {
           "path": "editorial/brown-waffle--black-cargos--untucked.webp",
@@ -77,15 +89,21 @@
           "cell": 2,
           "crop": [
             0,
-            724,
-            543,
+            726,
+            541,
             1448
+          ],
+          "contentBox": [
+            0,
+            0,
+            599,
+            800
           ],
           "size": [
             600,
             800
           ],
-          "sha256": "12832698fa913763eec3bb3acb9087d2c6d1935fda876d3e60f615a3b468d55d"
+          "sha256": "ea62518e8734a7acd96112948a250c2b504a737b623cf3bc34f0c53bcccc6fa4"
         },
         {
           "path": "editorial/brown-waffle--blue-jeans--untucked.webp",
@@ -93,16 +111,22 @@
           "edition": "clean",
           "cell": 3,
           "crop": [
-            543,
-            724,
+            545,
+            726,
             1086,
             1448
+          ],
+          "contentBox": [
+            0,
+            0,
+            599,
+            800
           ],
           "size": [
             600,
             800
           ],
-          "sha256": "d0102d4056b98e518e7f35070aaf51612ce609c878b8b3bb291585a7e482b14c"
+          "sha256": "1d9eeed40979c7e1d1ed8b94e9578f95df828c69e5640f483aba18fd3824a9b2"
         },
         {
           "path": "covers/brown-waffle--black-cargos--tucked.webp",
@@ -112,14 +136,20 @@
           "crop": [
             0,
             0,
-            543,
-            724
+            541,
+            722
+          ],
+          "contentBox": [
+            0,
+            0,
+            599,
+            800
           ],
           "size": [
             600,
             800
           ],
-          "sha256": "307f77e1406c162ab53e03eae4dd4608a00c28346893c58fb6fd17665ca836e3"
+          "sha256": "2b2df1b75fce95746bf68e833a88bfc7e3d7608d28f14d4ba2a6a7a5cbda25f5"
         },
         {
           "path": "covers/brown-waffle--blue-jeans--tucked.webp",
@@ -127,16 +157,22 @@
           "edition": "cover",
           "cell": 1,
           "crop": [
-            543,
+            545,
             0,
             1086,
-            724
+            722
+          ],
+          "contentBox": [
+            0,
+            0,
+            599,
+            800
           ],
           "size": [
             600,
             800
           ],
-          "sha256": "a199f3646730e793b688f411f0860a1d70aa0d2deaac9ed7b45ea5483bb2e480"
+          "sha256": "fd17379db1f0305e67e45cba9ed60c180d01d3dcb55652d6abed709651e7c889"
         },
         {
           "path": "covers/brown-waffle--black-cargos--untucked.webp",
@@ -145,15 +181,21 @@
           "cell": 2,
           "crop": [
             0,
-            724,
-            543,
+            726,
+            541,
             1448
+          ],
+          "contentBox": [
+            0,
+            0,
+            599,
+            800
           ],
           "size": [
             600,
             800
           ],
-          "sha256": "bb614ba5ce9043d6e8efad4f626ba593f0cb7d9b663c0f5b7f1f3905218bac74"
+          "sha256": "23c21c7616df45efba0bb6dc6f324886e9df3d047d2a3fbddc93e51bbff0e17a"
         },
         {
           "path": "covers/brown-waffle--blue-jeans--untucked.webp",
@@ -161,16 +203,22 @@
           "edition": "cover",
           "cell": 3,
           "crop": [
-            543,
-            724,
+            545,
+            726,
             1086,
             1448
+          ],
+          "contentBox": [
+            0,
+            0,
+            599,
+            800
           ],
           "size": [
             600,
             800
           ],
-          "sha256": "f1b3d815331ecb6b5bd1fc18e8834ae01961682eb8470dc11b2e850d52325cbe"
+          "sha256": "9c066c9cd88e9e6e32461bea8b7116c20fa6ddd66d47c18e518086ed0f38ac94"
         }
       ]
     },
@@ -212,6 +260,12 @@
             1086,
             1448
           ],
+          "contentBox": [
+            0,
+            0,
+            600,
+            800
+          ],
           "size": [
             600,
             800
@@ -228,6 +282,12 @@
             0,
             1086,
             1448
+          ],
+          "contentBox": [
+            0,
+            0,
+            600,
+            800
           ],
           "size": [
             600,
@@ -275,14 +335,20 @@
           "crop": [
             0,
             0,
-            543,
-            724
+            540,
+            722
+          ],
+          "contentBox": [
+            1,
+            0,
+            599,
+            800
           ],
           "size": [
             600,
             800
           ],
-          "sha256": "9f61c89d5659a44b3587e58f15f15d1d3debc86dc66d4c2feb4e81680b5cf9bb"
+          "sha256": "959ebcd6ba4dfb6a174facbc1ecfe59cc822ec3b0e50bbe589305784dd26cc75"
         },
         {
           "path": "editorial/white-half-sleeve--blue-jeans--untucked.webp",
@@ -290,16 +356,22 @@
           "edition": "clean",
           "cell": 1,
           "crop": [
-            543,
+            545,
             0,
             1086,
-            724
+            722
+          ],
+          "contentBox": [
+            0,
+            0,
+            599,
+            800
           ],
           "size": [
             600,
             800
           ],
-          "sha256": "4ca51a4bc053a8f03132f72ecb88d3ffeecc26f7b1e27cbd896c63aef38b1f44"
+          "sha256": "9ef5879d644ed0ccc551ebbf9e0ea649d75a503c32e7118438bb126610a985a4"
         },
         {
           "path": "editorial/white-half-sleeve--black-cargos--tucked.webp",
@@ -308,15 +380,21 @@
           "cell": 2,
           "crop": [
             0,
-            724,
-            543,
+            726,
+            540,
             1448
+          ],
+          "contentBox": [
+            1,
+            0,
+            599,
+            800
           ],
           "size": [
             600,
             800
           ],
-          "sha256": "a347e5ed5784a1602e58ba6af691dcc9dbcd82a3f73ffc3e4b9072fa1e6db188"
+          "sha256": "808197e636bf6c5699ee23d547c3fda5fc3c38e46c33f3d636d9083421a41840"
         },
         {
           "path": "editorial/white-half-sleeve--blue-jeans--tucked.webp",
@@ -324,16 +402,22 @@
           "edition": "clean",
           "cell": 3,
           "crop": [
-            543,
-            724,
+            545,
+            726,
             1086,
             1448
+          ],
+          "contentBox": [
+            0,
+            0,
+            599,
+            800
           ],
           "size": [
             600,
             800
           ],
-          "sha256": "83a9e3c37622eb6003f67d5a372773eb9ca40d7ed756b92a69140961f062561b"
+          "sha256": "13b33b368ae56fbde2dfe716f53e3ae236d330de3bd53546e377afc967a9503a"
         },
         {
           "path": "covers/white-half-sleeve--black-cargos--untucked.webp",
@@ -343,14 +427,20 @@
           "crop": [
             0,
             0,
-            543,
-            724
+            540,
+            722
+          ],
+          "contentBox": [
+            1,
+            0,
+            599,
+            800
           ],
           "size": [
             600,
             800
           ],
-          "sha256": "6186622ca203d9b20e6792c34d5e3b3040fd389a5b5b90520c6c60704d3970e3"
+          "sha256": "c32941e97dd4fa90882c6e95fd0a695ccd32176af063a250f8678accf822f5ff"
         },
         {
           "path": "covers/white-half-sleeve--blue-jeans--untucked.webp",
@@ -358,16 +448,22 @@
           "edition": "cover",
           "cell": 1,
           "crop": [
-            543,
+            545,
             0,
             1086,
-            724
+            722
+          ],
+          "contentBox": [
+            0,
+            0,
+            599,
+            800
           ],
           "size": [
             600,
             800
           ],
-          "sha256": "5f0073c716311bcd47f1a5bb945965eb4cd4ac9109698ad4ad89f70f261c4cc5"
+          "sha256": "6f69455e477af1d0f756b64027dde9221e8cc3b7937e78a85e48f421c61f5385"
         },
         {
           "path": "covers/white-half-sleeve--black-cargos--tucked.webp",
@@ -376,15 +472,21 @@
           "cell": 2,
           "crop": [
             0,
-            724,
-            543,
+            726,
+            540,
             1448
+          ],
+          "contentBox": [
+            1,
+            0,
+            599,
+            800
           ],
           "size": [
             600,
             800
           ],
-          "sha256": "bfbd90af69ae100e673cf430c0c7c1886f67d95a8ee774253c49880dbf04ff7c"
+          "sha256": "8cca20cf97d43284da80c96e6d2e024230f42535f6884d187f407df6211ab49a"
         },
         {
           "path": "covers/white-half-sleeve--blue-jeans--tucked.webp",
@@ -392,16 +494,22 @@
           "edition": "cover",
           "cell": 3,
           "crop": [
-            543,
-            724,
+            545,
+            726,
             1086,
             1448
+          ],
+          "contentBox": [
+            0,
+            0,
+            599,
+            800
           ],
           "size": [
             600,
             800
           ],
-          "sha256": "fc31176e4d0ddb02b43bc8a670e083387388578f1708190ad7699f2484076191"
+          "sha256": "8e87acf17b3fcb4844170e09835919299c397c3dbf57c43287112135dde09161"
         }
       ]
     },
@@ -443,14 +551,20 @@
           "crop": [
             0,
             0,
-            543,
-            724
+            541,
+            722
+          ],
+          "contentBox": [
+            0,
+            0,
+            599,
+            800
           ],
           "size": [
             600,
             800
           ],
-          "sha256": "0ea54bb667b3321241d85a51b6b6233dcb6ea6a4bd99460fbe5dd9a7f9e9faee"
+          "sha256": "dfe3fbdfdb0d48fd7654a97fa04fd464e0a34620374429ffd152ee91a9b3b876"
         },
         {
           "path": "editorial/white-tee--blue-jeans--tucked.webp",
@@ -458,16 +572,22 @@
           "edition": "clean",
           "cell": 1,
           "crop": [
-            543,
+            545,
             0,
             1086,
-            724
+            722
+          ],
+          "contentBox": [
+            0,
+            0,
+            599,
+            800
           ],
           "size": [
             600,
             800
           ],
-          "sha256": "5458d6b956b7009f3a53ae5edceb3a03a023c168431e4e2df9abbb6e51235866"
+          "sha256": "e0ec05063acb0ed00978e9b1ba1047589d3da8d0254d3f2990c2507f9690228e"
         },
         {
           "path": "editorial/white-tee--black-cargos--untucked.webp",
@@ -476,15 +596,21 @@
           "cell": 2,
           "crop": [
             0,
-            724,
-            543,
+            726,
+            541,
             1448
+          ],
+          "contentBox": [
+            0,
+            0,
+            599,
+            800
           ],
           "size": [
             600,
             800
           ],
-          "sha256": "23a11e24de816e27a4a3a9ea84067e95a96fe884fbf0d8fbe89c9247ce80dcb0"
+          "sha256": "6ee0da7fd575d29f091c9336a5b6f446cde6f39b6701e6396a764579af349d26"
         },
         {
           "path": "editorial/white-tee--blue-jeans--untucked.webp",
@@ -492,16 +618,22 @@
           "edition": "clean",
           "cell": 3,
           "crop": [
-            543,
-            724,
+            545,
+            726,
             1086,
             1448
+          ],
+          "contentBox": [
+            0,
+            0,
+            599,
+            800
           ],
           "size": [
             600,
             800
           ],
-          "sha256": "ef741ef9c3063d814f82b304e397759b26baf789600d162a456871a55f902a76"
+          "sha256": "d9b1df5eacb20bb8ea8e222a7c6013fa0221857a6ed1a2d667883981778082ea"
         },
         {
           "path": "covers/white-tee--black-cargos--tucked.webp",
@@ -511,14 +643,20 @@
           "crop": [
             0,
             0,
-            543,
-            724
+            541,
+            722
+          ],
+          "contentBox": [
+            0,
+            0,
+            599,
+            800
           ],
           "size": [
             600,
             800
           ],
-          "sha256": "4d1e00927255ebeb69348dc94b24904d5eacea59a9555a8bfdeadc629742010e"
+          "sha256": "4d7841b996350aa6826260bf90767b87082f23cb284512be79ea81a93eee241f"
         },
         {
           "path": "covers/white-tee--blue-jeans--tucked.webp",
@@ -526,16 +664,22 @@
           "edition": "cover",
           "cell": 1,
           "crop": [
-            543,
+            545,
             0,
             1086,
-            724
+            722
+          ],
+          "contentBox": [
+            0,
+            0,
+            599,
+            800
           ],
           "size": [
             600,
             800
           ],
-          "sha256": "6c0bf10adbe0fef98f95774a354041ed27d5599b1cc5a36087b85a1c982c0624"
+          "sha256": "2ae9f2f9a1e7bd5f095c197d442309b766bff7c62f3a7d2b3ed65e9bc131b805"
         },
         {
           "path": "covers/white-tee--black-cargos--untucked.webp",
@@ -544,15 +688,21 @@
           "cell": 2,
           "crop": [
             0,
-            724,
-            543,
+            726,
+            541,
             1448
+          ],
+          "contentBox": [
+            0,
+            0,
+            599,
+            800
           ],
           "size": [
             600,
             800
           ],
-          "sha256": "ef83671d5a4299678f4878990e715624647584c8f998704a26a1b1ff3c35a61a"
+          "sha256": "369ea0d114734c137d3affb8be35b1c9e4d404fe99a321706303d74fa33ed6ce"
         },
         {
           "path": "covers/white-tee--blue-jeans--untucked.webp",
@@ -560,16 +710,22 @@
           "edition": "cover",
           "cell": 3,
           "crop": [
-            543,
-            724,
+            545,
+            726,
             1086,
             1448
+          ],
+          "contentBox": [
+            0,
+            0,
+            599,
+            800
           ],
           "size": [
             600,
             800
           ],
-          "sha256": "513d59c1e2e2076cc82693ba6007db98f61ca6369da56e3b6b3fe424c266e0d0"
+          "sha256": "ee9331f54702c4d83eca94475f08709cfe70b952303c74fbd9d2cba66834e995"
         }
       ]
     },
@@ -611,14 +767,20 @@
           "crop": [
             0,
             0,
-            543,
-            724
+            541,
+            722
+          ],
+          "contentBox": [
+            0,
+            0,
+            599,
+            800
           ],
           "size": [
             600,
             800
           ],
-          "sha256": "f6f6e07607fde3de685d5899a3d3fe1c07295b14de32bd9d845cb5dc9361017a"
+          "sha256": "6a62a2ad37786f2995476364f96de8753e3fe4ff6f79ba0fae328ec2ece187d6"
         },
         {
           "path": "editorial/sand-tee--blue-jeans--tucked.webp",
@@ -626,16 +788,22 @@
           "edition": "clean",
           "cell": 1,
           "crop": [
-            543,
+            545,
             0,
             1086,
-            724
+            722
+          ],
+          "contentBox": [
+            0,
+            0,
+            599,
+            800
           ],
           "size": [
             600,
             800
           ],
-          "sha256": "feb846623ddedbf3cd942211aebf139ebe5bcf43ab9400eda64870c70b65ae18"
+          "sha256": "61ca66380be42c7e7695228148e2e665740830b8c04ec7b44935fe39f3865ac7"
         },
         {
           "path": "editorial/sand-tee--black-cargos--untucked.webp",
@@ -644,15 +812,21 @@
           "cell": 2,
           "crop": [
             0,
-            724,
-            543,
+            726,
+            541,
             1448
+          ],
+          "contentBox": [
+            0,
+            0,
+            599,
+            800
           ],
           "size": [
             600,
             800
           ],
-          "sha256": "76e27299e56920365d0c4603a0137bc28f62dbf427f19756f1671ee86fc95a9a"
+          "sha256": "c0318aa5dcc006757e17078b874aabba40406b26b4d29fc0f9ccc5ee236aeee3"
         },
         {
           "path": "editorial/sand-tee--blue-jeans--untucked.webp",
@@ -660,16 +834,22 @@
           "edition": "clean",
           "cell": 3,
           "crop": [
-            543,
-            724,
+            545,
+            726,
             1086,
             1448
+          ],
+          "contentBox": [
+            0,
+            0,
+            599,
+            800
           ],
           "size": [
             600,
             800
           ],
-          "sha256": "2a5c0f6d35b2f8b4dc7a629cff02ef99a96a00635180b205be1216dd4a84ac88"
+          "sha256": "37645e7171e89b42741dffef1f6ec38681bfbc30c1bc0459d623533cd2fa0478"
         },
         {
           "path": "covers/sand-tee--black-cargos--tucked.webp",
@@ -679,14 +859,20 @@
           "crop": [
             0,
             0,
-            543,
-            724
+            538,
+            718
+          ],
+          "contentBox": [
+            0,
+            0,
+            599,
+            800
           ],
           "size": [
             600,
             800
           ],
-          "sha256": "92972dbceb64e699631f5200bcddf8c0898043034229d8f286d213e55fae21a5"
+          "sha256": "d82e948eaffd7167c027aedfa81f51a82ba75c466fc64b76c2d43f69ea009b1f"
         },
         {
           "path": "covers/sand-tee--blue-jeans--tucked.webp",
@@ -694,16 +880,22 @@
           "edition": "cover",
           "cell": 1,
           "crop": [
-            543,
+            548,
             0,
             1086,
-            724
+            718
+          ],
+          "contentBox": [
+            0,
+            0,
+            599,
+            800
           ],
           "size": [
             600,
             800
           ],
-          "sha256": "6f6fd05105e6f653795872f634b0243ba5e1c063270dd6777bdf9910792c8879"
+          "sha256": "e37c07ac6c2d4a1d8a4b361f23c5dfc873576ba7f7f89b808f17f9d222b01a09"
         },
         {
           "path": "covers/sand-tee--black-cargos--untucked.webp",
@@ -712,15 +904,21 @@
           "cell": 2,
           "crop": [
             0,
-            724,
-            543,
+            727,
+            538,
             1448
+          ],
+          "contentBox": [
+            1,
+            0,
+            598,
+            800
           ],
           "size": [
             600,
             800
           ],
-          "sha256": "090b429f8a73e01cc23ec0440da40ecd5a4739d62f64cf2a61303f098235e8eb"
+          "sha256": "df1dee78ddbe5c1b3d5b7e532cd74ee6ae6407a8412343d379c9bf0a460d7057"
         },
         {
           "path": "covers/sand-tee--blue-jeans--untucked.webp",
@@ -728,16 +926,22 @@
           "edition": "cover",
           "cell": 3,
           "crop": [
-            543,
-            724,
+            548,
+            727,
             1086,
             1448
+          ],
+          "contentBox": [
+            1,
+            0,
+            598,
+            800
           ],
           "size": [
             600,
             800
           ],
-          "sha256": "5f066283884cdb9cd010183108fa59dcbdcb884fd810e819b25cd4dd3fcf41a8"
+          "sha256": "be946c66fc516e373cf7d96383b048012cfb768463b69f9ee37dfdba7bb2bae4"
         }
       ]
     },
@@ -779,14 +983,20 @@
           "crop": [
             0,
             0,
-            543,
-            724
+            541,
+            716
+          ],
+          "contentBox": [
+            0,
+            3,
+            600,
+            797
           ],
           "size": [
             600,
             800
           ],
-          "sha256": "4790eed861dbdf510e47e1d5f0df57f51895026651f8332ba94ca57ee091251c"
+          "sha256": "8706da731ade5136f61bf9f8e878066218ad215147b29400ef0e999eba9439ff"
         },
         {
           "path": "editorial/charcoal-tee--blue-jeans--tucked.webp",
@@ -794,16 +1004,22 @@
           "edition": "clean",
           "cell": 1,
           "crop": [
-            543,
+            545,
             0,
             1086,
-            724
+            716
+          ],
+          "contentBox": [
+            0,
+            3,
+            600,
+            797
           ],
           "size": [
             600,
             800
           ],
-          "sha256": "78900634a9d29a34b4893adc7e9ec103b94bed21bd5e593bf2e5724ef393c348"
+          "sha256": "4fcee02c3f0c7d680499453f2466278bc047e20ec7b347277c6c0da399cb217b"
         },
         {
           "path": "editorial/charcoal-tee--black-cargos--untucked.webp",
@@ -812,15 +1028,21 @@
           "cell": 2,
           "crop": [
             0,
-            724,
-            543,
+            721,
+            541,
             1448
+          ],
+          "contentBox": [
+            2,
+            0,
+            597,
+            800
           ],
           "size": [
             600,
             800
           ],
-          "sha256": "ea2b93067c785ae80872d085054a4610cc3fb49c7815655294394de798d12ed3"
+          "sha256": "03b8d0e321e41dbffe20172a062601845c95143b9fc2553970afdeb79316a992"
         },
         {
           "path": "editorial/charcoal-tee--blue-jeans--untucked.webp",
@@ -828,16 +1050,22 @@
           "edition": "clean",
           "cell": 3,
           "crop": [
-            543,
-            724,
+            545,
+            721,
             1086,
             1448
+          ],
+          "contentBox": [
+            2,
+            0,
+            597,
+            800
           ],
           "size": [
             600,
             800
           ],
-          "sha256": "c73d740bfbd69f0d4fe0c628c6b40cd6ae573f4d4e293fa274bc3c6e3d668925"
+          "sha256": "3bc89e88f546d86e8843d080246172f3b32b072d3bc1a4937ceed250448f2a11"
         },
         {
           "path": "covers/charcoal-tee--black-cargos--tucked.webp",
@@ -847,14 +1075,20 @@
           "crop": [
             0,
             0,
-            543,
-            724
+            541,
+            716
+          ],
+          "contentBox": [
+            0,
+            3,
+            600,
+            797
           ],
           "size": [
             600,
             800
           ],
-          "sha256": "6668c5603dc7127345b306086f508bde2cb075af489570f5ea2af793e9f45e0a"
+          "sha256": "9d29673eb965e979a3c521cd5392a78c781605385578f9e32a7cbece3b3ca6d9"
         },
         {
           "path": "covers/charcoal-tee--blue-jeans--tucked.webp",
@@ -862,16 +1096,22 @@
           "edition": "cover",
           "cell": 1,
           "crop": [
-            543,
+            545,
             0,
             1086,
-            724
+            716
+          ],
+          "contentBox": [
+            0,
+            3,
+            600,
+            797
           ],
           "size": [
             600,
             800
           ],
-          "sha256": "ec572672fbc0ba21d21f1554711dde42ecf46c924b4053aadca7e9e771a5927c"
+          "sha256": "9bdad475280570b6a534abed65c4e9be71c5970a79c807136125d6e2b4912925"
         },
         {
           "path": "covers/charcoal-tee--black-cargos--untucked.webp",
@@ -880,15 +1120,21 @@
           "cell": 2,
           "crop": [
             0,
-            724,
-            543,
+            721,
+            541,
             1448
+          ],
+          "contentBox": [
+            2,
+            0,
+            597,
+            800
           ],
           "size": [
             600,
             800
           ],
-          "sha256": "dc8a3e6f6d07e14cb8010b5d9470aa4bdb65618950d7756035dbc8ee713c4bc0"
+          "sha256": "2a13dd4576387c53b6d6ab816e119a738d77e90e91a0ec0ea642c181f8b84385"
         },
         {
           "path": "covers/charcoal-tee--blue-jeans--untucked.webp",
@@ -896,16 +1142,22 @@
           "edition": "cover",
           "cell": 3,
           "crop": [
-            543,
-            724,
+            545,
+            721,
             1086,
             1448
+          ],
+          "contentBox": [
+            2,
+            0,
+            597,
+            800
           ],
           "size": [
             600,
             800
           ],
-          "sha256": "7f92f1342b8b75d84a4bcec0f5941aa67734307a9258e1bb873f4a4b087e14bd"
+          "sha256": "cff3528659f9177697eb2e8a4a447f15832e404fcd5370cbde0336980837ee87"
         }
       ]
     },
@@ -947,14 +1199,20 @@
           "crop": [
             0,
             0,
-            543,
-            724
+            541,
+            716
+          ],
+          "contentBox": [
+            0,
+            3,
+            600,
+            797
           ],
           "size": [
             600,
             800
           ],
-          "sha256": "2935062a423c6f82511d32b827f1d7df402a916ca2c80457f6eb78823df86d71"
+          "sha256": "be5111c2583782dcf6af6432988f027d81b2b53ae7c22508810b59aa43626462"
         },
         {
           "path": "editorial/lilac-tee--blue-jeans--tucked.webp",
@@ -962,16 +1220,22 @@
           "edition": "clean",
           "cell": 1,
           "crop": [
-            543,
+            545,
             0,
             1086,
-            724
+            716
+          ],
+          "contentBox": [
+            0,
+            3,
+            600,
+            797
           ],
           "size": [
             600,
             800
           ],
-          "sha256": "064923c09af4f79905f0f559555d13de8aaa713e262cd9d7dd9e12f7e23b6c6e"
+          "sha256": "cca6388c6ae692ff5b50dcae1de92095ec1682e76652e7b510be331e209ca631"
         },
         {
           "path": "editorial/lilac-tee--black-cargos--untucked.webp",
@@ -980,15 +1244,21 @@
           "cell": 2,
           "crop": [
             0,
-            724,
-            543,
+            722,
+            541,
             1448
+          ],
+          "contentBox": [
+            2,
+            0,
+            598,
+            800
           ],
           "size": [
             600,
             800
           ],
-          "sha256": "81d9085e2be283e652d6471aeea668e442f919db08aa9331d204107969df33fa"
+          "sha256": "629c33bed9418d69d2aaae7db136cbe0a4273ceb2612ada9448e5257a4754818"
         },
         {
           "path": "editorial/lilac-tee--blue-jeans--untucked.webp",
@@ -996,16 +1266,22 @@
           "edition": "clean",
           "cell": 3,
           "crop": [
-            543,
-            724,
+            545,
+            722,
             1086,
             1448
+          ],
+          "contentBox": [
+            2,
+            0,
+            598,
+            800
           ],
           "size": [
             600,
             800
           ],
-          "sha256": "db97095aa1d4b3bd5cfa70777224770b82ef858cb457cbb2e0b08ca2148308ce"
+          "sha256": "15e85ea6583ec935f8b19f4c450beca3c86d08c5bd01ce7a519c56b57545e308"
         },
         {
           "path": "covers/lilac-tee--black-cargos--tucked.webp",
@@ -1015,14 +1291,20 @@
           "crop": [
             0,
             0,
-            543,
-            724
+            541,
+            716
+          ],
+          "contentBox": [
+            0,
+            3,
+            600,
+            797
           ],
           "size": [
             600,
             800
           ],
-          "sha256": "4ee70e1fc81f8d901097a8ef586c278d2728cca8bffd91b326deb149ae2c7d8b"
+          "sha256": "21ef24bdae9314f730ba8b077147c2f2c1153dbc142784ec2c4563adf582b483"
         },
         {
           "path": "covers/lilac-tee--blue-jeans--tucked.webp",
@@ -1030,16 +1312,22 @@
           "edition": "cover",
           "cell": 1,
           "crop": [
-            543,
+            545,
             0,
             1086,
-            724
+            716
+          ],
+          "contentBox": [
+            0,
+            3,
+            600,
+            797
           ],
           "size": [
             600,
             800
           ],
-          "sha256": "f7f71b499562c1fa7dcb750e9c087a158856840f4ab1b5ffae92479efde659cb"
+          "sha256": "eadae6bf68875ce7fd840c1c1af3ccab53c9307924d09a6db346f08bbaa1781b"
         },
         {
           "path": "covers/lilac-tee--black-cargos--untucked.webp",
@@ -1048,15 +1336,21 @@
           "cell": 2,
           "crop": [
             0,
-            724,
-            543,
+            722,
+            541,
             1448
+          ],
+          "contentBox": [
+            2,
+            0,
+            598,
+            800
           ],
           "size": [
             600,
             800
           ],
-          "sha256": "15ec9c50b7ec65d0c2501205c003839636cd40cdb963af68ff63381ae30480d2"
+          "sha256": "9b92e12f2a92c760839c7e9d3b981f8d00996a95fd725450c32b67c6abbdbdaa"
         },
         {
           "path": "covers/lilac-tee--blue-jeans--untucked.webp",
@@ -1064,16 +1358,22 @@
           "edition": "cover",
           "cell": 3,
           "crop": [
-            543,
-            724,
+            545,
+            722,
             1086,
             1448
+          ],
+          "contentBox": [
+            2,
+            0,
+            598,
+            800
           ],
           "size": [
             600,
             800
           ],
-          "sha256": "2dcc99e4737291d9dc0d8d8fafaddb38bbba8fec0b0fbd13d9d50e6e561c08ed"
+          "sha256": "7817e11d8ba61d411281eb2770f58d1d078b58ae6ea363f3be80e94072f6d24b"
         }
       ]
     },
@@ -1115,14 +1415,20 @@
           "crop": [
             0,
             0,
-            543,
-            724
+            541,
+            721
+          ],
+          "contentBox": [
+            0,
+            0,
+            600,
+            800
           ],
           "size": [
             600,
             800
           ],
-          "sha256": "34adea42d1004a6dca6b53442b8f8f6f04c8045d47957d0cbe22c9d6225de031"
+          "sha256": "4dc7f92f123ddc079af9b85cf1a20c86bcccebc554bc24773f57be0d1b0c225c"
         },
         {
           "path": "editorial/red-tee--blue-jeans--tucked.webp",
@@ -1130,16 +1436,22 @@
           "edition": "clean",
           "cell": 1,
           "crop": [
-            543,
+            545,
             0,
             1086,
-            724
+            721
+          ],
+          "contentBox": [
+            0,
+            0,
+            600,
+            800
           ],
           "size": [
             600,
             800
           ],
-          "sha256": "e4cf66e9edf306827bec32ae40c6e0368072ca3ed60cff9a31f9a0e69eea6f7e"
+          "sha256": "5c80243e044de5c5470dfca0b5d832cd88e2268731e3f6cbf6106e98c9c9f7e8"
         },
         {
           "path": "editorial/red-tee--black-cargos--untucked.webp",
@@ -1148,15 +1460,21 @@
           "cell": 2,
           "crop": [
             0,
-            724,
-            543,
+            726,
+            541,
             1448
+          ],
+          "contentBox": [
+            0,
+            0,
+            599,
+            800
           ],
           "size": [
             600,
             800
           ],
-          "sha256": "a5041a7128cf71de20b7bcb8b8a1a425c1651508c791118d080315099e81648e"
+          "sha256": "d19aaf7668f70ae8d51d77b05bd73d90784f468e63536ebe9e75fc5fa5aaa3fe"
         },
         {
           "path": "editorial/red-tee--blue-jeans--untucked.webp",
@@ -1164,16 +1482,22 @@
           "edition": "clean",
           "cell": 3,
           "crop": [
-            543,
-            724,
+            545,
+            726,
             1086,
             1448
+          ],
+          "contentBox": [
+            0,
+            0,
+            599,
+            800
           ],
           "size": [
             600,
             800
           ],
-          "sha256": "000b3dcc735929fda580402f010eee3f65e4527f57a5a67e933ca0535f931895"
+          "sha256": "e6a306a934e2a25e60b9599dc503820369fffbe31d0b58e33b873e011b05b819"
         },
         {
           "path": "covers/red-tee--black-cargos--tucked.webp",
@@ -1183,14 +1507,20 @@
           "crop": [
             0,
             0,
-            543,
-            724
+            541,
+            722
+          ],
+          "contentBox": [
+            0,
+            0,
+            599,
+            800
           ],
           "size": [
             600,
             800
           ],
-          "sha256": "8f195d8cc1a56e05bd4401a975eabcbca2670dacf5e36036cdd4011d22f5f579"
+          "sha256": "9beac8586b5bee882e8462d3088f3ddbe1af565ed2a910e91f37a69c80ccd75c"
         },
         {
           "path": "covers/red-tee--blue-jeans--tucked.webp",
@@ -1198,16 +1528,22 @@
           "edition": "cover",
           "cell": 1,
           "crop": [
-            543,
+            545,
             0,
             1086,
-            724
+            722
+          ],
+          "contentBox": [
+            0,
+            0,
+            599,
+            800
           ],
           "size": [
             600,
             800
           ],
-          "sha256": "3d9a420b578c3f90cd49662f91733a52aee4132a21463ffc7058596ddede4042"
+          "sha256": "87e058550996edf649f62397a46b719a7d68b74b7eb81f8dc49e7619b959432d"
         },
         {
           "path": "covers/red-tee--black-cargos--untucked.webp",
@@ -1216,15 +1552,21 @@
           "cell": 2,
           "crop": [
             0,
-            724,
-            543,
+            726,
+            541,
             1448
+          ],
+          "contentBox": [
+            0,
+            0,
+            599,
+            800
           ],
           "size": [
             600,
             800
           ],
-          "sha256": "beb0536908e539a0245d67cb978ffab7178029caa258f15f7ff746b68ec0a3f8"
+          "sha256": "d12f888c05d776024e3231cbb0a9b049fb4de13f5258db93819f4ccce5df09ae"
         },
         {
           "path": "covers/red-tee--blue-jeans--untucked.webp",
@@ -1232,16 +1574,22 @@
           "edition": "cover",
           "cell": 3,
           "crop": [
-            543,
-            724,
+            545,
+            726,
             1086,
             1448
+          ],
+          "contentBox": [
+            0,
+            0,
+            599,
+            800
           ],
           "size": [
             600,
             800
           ],
-          "sha256": "a833d33d13875a9c98e12ee3ff5f6b56ad7de0ca3c4f59c2aa072d36c27eca6b"
+          "sha256": "e90b146c652b2506210d663a9eb6ea071160a1e26eba34273a657a04a92576b3"
         }
       ]
     },
@@ -1283,14 +1631,20 @@
           "crop": [
             0,
             0,
-            543,
-            724
+            541,
+            722
+          ],
+          "contentBox": [
+            0,
+            0,
+            599,
+            800
           ],
           "size": [
             600,
             800
           ],
-          "sha256": "ccfcc497280ba5ee12b03e1223fc2eeb132667bced7ee16475376ddd39652fdb"
+          "sha256": "f5c77ec9955270328d8a32c0988b445e07af87db2e563c5ed9d6bfa07c9e05a7"
         },
         {
           "path": "editorial/grey-ribbed--blue-jeans--tucked.webp",
@@ -1298,16 +1652,22 @@
           "edition": "clean",
           "cell": 1,
           "crop": [
-            543,
+            545,
             0,
             1086,
-            724
+            722
+          ],
+          "contentBox": [
+            0,
+            0,
+            599,
+            800
           ],
           "size": [
             600,
             800
           ],
-          "sha256": "7ed4dec04846ab894d815764b7913e5ce17115c8f13f03ff99ffc19b1d1c65fc"
+          "sha256": "a4f731a56323729d0af45d863f54da2babf7f734d453dc2cf92638c6ea4ea647"
         },
         {
           "path": "editorial/grey-ribbed--black-cargos--untucked.webp",
@@ -1316,15 +1676,21 @@
           "cell": 2,
           "crop": [
             0,
-            724,
-            543,
+            726,
+            541,
             1448
+          ],
+          "contentBox": [
+            0,
+            0,
+            599,
+            800
           ],
           "size": [
             600,
             800
           ],
-          "sha256": "2b64402659cbe5610aeba29f8b7f56b1b8a0ce713fa57aaecc588e9a2ad72e8e"
+          "sha256": "1410211591613d5ce7f0ca67f9b24be09aa86d6a05295ce5e327ac84f69faa99"
         },
         {
           "path": "editorial/grey-ribbed--blue-jeans--untucked.webp",
@@ -1332,16 +1698,22 @@
           "edition": "clean",
           "cell": 3,
           "crop": [
-            543,
-            724,
+            545,
+            726,
             1086,
             1448
+          ],
+          "contentBox": [
+            0,
+            0,
+            599,
+            800
           ],
           "size": [
             600,
             800
           ],
-          "sha256": "18541a3f8fede2f674af0cd455744dcb136c701c2bd831e9eb0203f09a4b0b80"
+          "sha256": "f14571eb71ae11604bb5c51288d14bfe44e022ad230b68c218088c2378a83fd0"
         },
         {
           "path": "covers/grey-ribbed--black-cargos--tucked.webp",
@@ -1351,14 +1723,20 @@
           "crop": [
             0,
             0,
-            543,
-            724
+            541,
+            722
+          ],
+          "contentBox": [
+            0,
+            0,
+            599,
+            800
           ],
           "size": [
             600,
             800
           ],
-          "sha256": "20f7286b9a7c3d84832806432580412222cdd6a62c331f7b4636462f5e18d2d4"
+          "sha256": "ddcdcff92d0ba0ce352aa4436ec2e2d56f91e36d2cb02bc42f2912e7fc8ffdda"
         },
         {
           "path": "covers/grey-ribbed--blue-jeans--tucked.webp",
@@ -1366,16 +1744,22 @@
           "edition": "cover",
           "cell": 1,
           "crop": [
-            543,
+            545,
             0,
             1086,
-            724
+            722
+          ],
+          "contentBox": [
+            0,
+            0,
+            599,
+            800
           ],
           "size": [
             600,
             800
           ],
-          "sha256": "0fe736d3e895495b3d8761ac6ad3c4472b3cff4e749bcf6647ce2ff0641d1c49"
+          "sha256": "7b0aeb944d6e8f707720e76a15843ca44f3777aaa76b4bc60c28dd7533b1fa03"
         },
         {
           "path": "covers/grey-ribbed--black-cargos--untucked.webp",
@@ -1384,15 +1768,21 @@
           "cell": 2,
           "crop": [
             0,
-            724,
-            543,
+            726,
+            541,
             1448
+          ],
+          "contentBox": [
+            0,
+            0,
+            599,
+            800
           ],
           "size": [
             600,
             800
           ],
-          "sha256": "d2c60c7c707fbc9ba0fd9bbcaa17b9a0b0b47c665f21b716106d8e170bc7c4b5"
+          "sha256": "833dc2afca3c67945395dab9f357baf342172f260fa7822c8f5cbcbc401bc670"
         },
         {
           "path": "covers/grey-ribbed--blue-jeans--untucked.webp",
@@ -1400,16 +1790,22 @@
           "edition": "cover",
           "cell": 3,
           "crop": [
-            543,
-            724,
+            545,
+            726,
             1086,
             1448
+          ],
+          "contentBox": [
+            0,
+            0,
+            599,
+            800
           ],
           "size": [
             600,
             800
           ],
-          "sha256": "d07c535976a2524dc546922d3f12befa4829f2dff7faf1c4fb69707404386fab"
+          "sha256": "6c95affbdcd883e0b1e5985cebed0753b333ec9ae0f149affca7e08b700d09e8"
         }
       ]
     },
@@ -1451,14 +1847,20 @@
           "crop": [
             0,
             0,
-            543,
-            724
+            540,
+            721
+          ],
+          "contentBox": [
+            0,
+            0,
+            599,
+            800
           ],
           "size": [
             600,
             800
           ],
-          "sha256": "ffdc38dc7f7216068d89cd5caed054f6368e9209f14f8e607c01031ed958612f"
+          "sha256": "2c736d79e07bacb5f2e36416aff6c74e2976d9f3f6e67dfa302ecc975547087a"
         },
         {
           "path": "editorial/charcoal-half-sleeve--blue-jeans--untucked.webp",
@@ -1466,16 +1868,22 @@
           "edition": "clean",
           "cell": 1,
           "crop": [
-            543,
+            545,
             0,
             1086,
-            724
+            721
+          ],
+          "contentBox": [
+            0,
+            0,
+            600,
+            800
           ],
           "size": [
             600,
             800
           ],
-          "sha256": "c311207d749815c5ce88f60837d946a3b7af7b0889cdf6d4526a45eade4c35b2"
+          "sha256": "6410ff167088b1d54d2d2bde8ce1138954767a9cbd395ec0c849ae41ebd380bc"
         },
         {
           "path": "editorial/charcoal-half-sleeve--black-cargos--tucked.webp",
@@ -1484,15 +1892,21 @@
           "cell": 2,
           "crop": [
             0,
-            724,
-            543,
+            726,
+            540,
             1448
+          ],
+          "contentBox": [
+            1,
+            0,
+            599,
+            800
           ],
           "size": [
             600,
             800
           ],
-          "sha256": "1873d72724b14cb492c1da3504bfca8cc1291353b8581856655915a1d067cfee"
+          "sha256": "cc6ad9d7919446e999516c3950d3f5d746eb95774c251115cbe60e27caeb08a1"
         },
         {
           "path": "editorial/charcoal-half-sleeve--blue-jeans--tucked.webp",
@@ -1500,16 +1914,22 @@
           "edition": "clean",
           "cell": 3,
           "crop": [
-            543,
-            724,
+            545,
+            726,
             1086,
             1448
+          ],
+          "contentBox": [
+            0,
+            0,
+            599,
+            800
           ],
           "size": [
             600,
             800
           ],
-          "sha256": "13df25513fefd38fd6e4f75dee1556c4c611225320387f3be2954dc26ef978b5"
+          "sha256": "64dee22e4cef3747484a0713d7eba50f93429845ad5c5fcc8a99c355b3834353"
         },
         {
           "path": "covers/charcoal-half-sleeve--black-cargos--untucked.webp",
@@ -1519,14 +1939,20 @@
           "crop": [
             0,
             0,
-            543,
-            724
+            540,
+            722
+          ],
+          "contentBox": [
+            1,
+            0,
+            599,
+            800
           ],
           "size": [
             600,
             800
           ],
-          "sha256": "84a2d96deba180afd3ce9c2f834036ae17a740bf0653a65876377a91b057c59c"
+          "sha256": "ff225d7bf8747dd0761d7a349c7fd1d5685acaeb74ec02880982e97ad2faf62c"
         },
         {
           "path": "covers/charcoal-half-sleeve--blue-jeans--untucked.webp",
@@ -1534,16 +1960,22 @@
           "edition": "cover",
           "cell": 1,
           "crop": [
-            543,
+            545,
             0,
             1086,
-            724
+            722
+          ],
+          "contentBox": [
+            0,
+            0,
+            599,
+            800
           ],
           "size": [
             600,
             800
           ],
-          "sha256": "9d8e15f020ad4dceb90a80c2a6f08fe45049e7f0ac0fa0ddb43add3d0596b011"
+          "sha256": "ace4a77454765b189ded5c15e6ff21f6c9682f7643e146e345d5719f4e0d1fe4"
         },
         {
           "path": "covers/charcoal-half-sleeve--black-cargos--tucked.webp",
@@ -1552,15 +1984,21 @@
           "cell": 2,
           "crop": [
             0,
-            724,
-            543,
+            726,
+            540,
             1448
+          ],
+          "contentBox": [
+            1,
+            0,
+            599,
+            800
           ],
           "size": [
             600,
             800
           ],
-          "sha256": "55965f5b8915f118af1c9f57f0811a38f46ca334d156accbafa7dc633ac100cc"
+          "sha256": "b75c89e00b82be7ae270bdb7f6941e183255c35fc3b6b25496abb3c58d08a849"
         },
         {
           "path": "covers/charcoal-half-sleeve--blue-jeans--tucked.webp",
@@ -1568,16 +2006,22 @@
           "edition": "cover",
           "cell": 3,
           "crop": [
-            543,
-            724,
+            545,
+            726,
             1086,
             1448
+          ],
+          "contentBox": [
+            0,
+            0,
+            599,
+            800
           ],
           "size": [
             600,
             800
           ],
-          "sha256": "f73a08942a5e467a6b53b3932fae83da796ebbad577e00c0e4c57316a9a0948f"
+          "sha256": "ea1a46716d4279a5d0d95ec479ad3762e325cfc2730dc898d7f6b246fb861a8f"
         }
       ]
     },
@@ -1619,14 +2063,20 @@
           "crop": [
             0,
             0,
-            543,
-            724
+            541,
+            720
+          ],
+          "contentBox": [
+            0,
+            0,
+            600,
+            799
           ],
           "size": [
             600,
             800
           ],
-          "sha256": "efd47f2c995e624208c540f19433ef13cb90cb399c0294fac50fd0ea1026c456"
+          "sha256": "7068f4f564f3da195be32caa601247c53607c0a321f8d861033fb28fa1278497"
         },
         {
           "path": "editorial/olive-half-sleeve--blue-jeans--untucked.webp",
@@ -1634,16 +2084,22 @@
           "edition": "clean",
           "cell": 1,
           "crop": [
-            543,
+            545,
             0,
             1086,
-            724
+            720
+          ],
+          "contentBox": [
+            0,
+            0,
+            600,
+            799
           ],
           "size": [
             600,
             800
           ],
-          "sha256": "c017e6ef4ed9adafbda83982c1b25b22a03613bfa0e7480ff92c4cb2bf56766d"
+          "sha256": "043d70bd031905a82b547ba8c1dabb7ef368d9fbdaa4e85f30489821632ebf0f"
         },
         {
           "path": "editorial/olive-half-sleeve--black-cargos--tucked.webp",
@@ -1652,15 +2108,21 @@
           "cell": 2,
           "crop": [
             0,
-            724,
-            543,
+            726,
+            541,
             1448
+          ],
+          "contentBox": [
+            0,
+            0,
+            599,
+            800
           ],
           "size": [
             600,
             800
           ],
-          "sha256": "09ff5540ab39bba1fb0be6752d5e69148418068a161674607170f858b9e10e4c"
+          "sha256": "c2f2bb4fc9b415dc1ee41331cfacb201f4d74a9fc023f98f36ae1f21611a8b73"
         },
         {
           "path": "editorial/olive-half-sleeve--blue-jeans--tucked.webp",
@@ -1668,16 +2130,22 @@
           "edition": "clean",
           "cell": 3,
           "crop": [
-            543,
-            724,
+            545,
+            726,
             1086,
             1448
+          ],
+          "contentBox": [
+            0,
+            0,
+            599,
+            800
           ],
           "size": [
             600,
             800
           ],
-          "sha256": "66b5e34be32a21341b29e122d354fbec8bea31bdab38effb38d2af3f173c0392"
+          "sha256": "aed66b74cc6238305ee2c3a36dd48d67ee87460d36347f5991e596dfbdea4d66"
         },
         {
           "path": "covers/olive-half-sleeve--black-cargos--untucked.webp",
@@ -1687,14 +2155,20 @@
           "crop": [
             0,
             0,
-            543,
-            724
+            541,
+            720
+          ],
+          "contentBox": [
+            0,
+            0,
+            600,
+            799
           ],
           "size": [
             600,
             800
           ],
-          "sha256": "42e2a686810d6ca0faf5188e2f028fe45a3ce053b4154aeb9d7e450e4945de3e"
+          "sha256": "2cdc7ef9dad024423c39f7935894325959a1ed65a327054763cc89db33a2424b"
         },
         {
           "path": "covers/olive-half-sleeve--blue-jeans--untucked.webp",
@@ -1702,16 +2176,22 @@
           "edition": "cover",
           "cell": 1,
           "crop": [
-            543,
+            545,
             0,
             1086,
-            724
+            720
+          ],
+          "contentBox": [
+            0,
+            0,
+            600,
+            799
           ],
           "size": [
             600,
             800
           ],
-          "sha256": "23b4baeb4363575d83a6af9b34511c4e56587e55c5a42d9fb378361d81bf5e71"
+          "sha256": "0e271ea9cf77a7e22ec64ebd6fb5d01004478b44e7fc2c789c34cedae80b0af4"
         },
         {
           "path": "covers/olive-half-sleeve--black-cargos--tucked.webp",
@@ -1720,15 +2200,21 @@
           "cell": 2,
           "crop": [
             0,
-            724,
-            543,
+            726,
+            541,
             1448
+          ],
+          "contentBox": [
+            0,
+            0,
+            599,
+            800
           ],
           "size": [
             600,
             800
           ],
-          "sha256": "424eb94389ecdf808cf82121798b170bb5df2ad5eca8981c723399fdea709057"
+          "sha256": "b30cf73ff4f1c3b7a901dc175adf212d5035c0f309f0b5d97a5d7f2929a83755"
         },
         {
           "path": "covers/olive-half-sleeve--blue-jeans--tucked.webp",
@@ -1736,16 +2222,22 @@
           "edition": "cover",
           "cell": 3,
           "crop": [
-            543,
-            724,
+            545,
+            726,
             1086,
             1448
+          ],
+          "contentBox": [
+            0,
+            0,
+            599,
+            800
           ],
           "size": [
             600,
             800
           ],
-          "sha256": "c21a848ac4f118e883a17aa043e038d27f887c3b14a9597e14135d3b62d72078"
+          "sha256": "a8c25d4b0c0f7daa001f9782334b21d35f7a69fc05c2f1a7f6c4477d7507a649"
         }
       ]
     },
@@ -1787,14 +2279,20 @@
           "crop": [
             0,
             0,
-            543,
-            724
+            541,
+            720
+          ],
+          "contentBox": [
+            0,
+            0,
+            600,
+            799
           ],
           "size": [
             600,
             800
           ],
-          "sha256": "3ad998175ecb81f7cffa7dda07c8057b79dd58629307bed4af6ac2101f22e3d7"
+          "sha256": "5ea2274c9e6f17c899d0faa204707fba550a3fc4f79e24debeae9d5a847f70f2"
         },
         {
           "path": "editorial/white-tee--blue-jeans--charcoal.webp",
@@ -1802,16 +2300,22 @@
           "edition": "clean",
           "cell": 1,
           "crop": [
-            543,
+            545,
             0,
             1086,
-            724
+            720
+          ],
+          "contentBox": [
+            0,
+            0,
+            600,
+            799
           ],
           "size": [
             600,
             800
           ],
-          "sha256": "d634aaecb364e2dfb1b90c092f409a8b33006cc859d69127a96dc2bc64ea892d"
+          "sha256": "e6b963c55d31c94e4e0bec9ab632ed1ac9744e524c82418b0107364b3c8a298b"
         },
         {
           "path": "editorial/white-tee--black-cargos--light-olive.webp",
@@ -1820,15 +2324,21 @@
           "cell": 2,
           "crop": [
             0,
-            724,
-            543,
+            726,
+            541,
             1448
+          ],
+          "contentBox": [
+            0,
+            0,
+            599,
+            800
           ],
           "size": [
             600,
             800
           ],
-          "sha256": "ceca4ca3cc053763c35588f3cc4aa4604d9d1333350e87d43afd3e19f0b36158"
+          "sha256": "ca8bfb2638f15f70a0a03397f1896327759d96d12855868cb63b7b613d8f4143"
         },
         {
           "path": "editorial/white-tee--blue-jeans--light-olive.webp",
@@ -1836,16 +2346,22 @@
           "edition": "clean",
           "cell": 3,
           "crop": [
-            543,
-            724,
+            545,
+            726,
             1086,
             1448
+          ],
+          "contentBox": [
+            0,
+            0,
+            599,
+            800
           ],
           "size": [
             600,
             800
           ],
-          "sha256": "3cff12a8cde679b5cbd0eb6d426f2ccfb8c71c92e821258e1dbcff4c4a04fff4"
+          "sha256": "79bccc4a724f1ab4e3223f683a5f54fad9fa38036dcbefb8a0e01855a3bcde3b"
         },
         {
           "path": "covers/white-tee--black-cargos--charcoal.webp",
@@ -1855,14 +2371,20 @@
           "crop": [
             0,
             0,
-            543,
-            724
+            541,
+            720
+          ],
+          "contentBox": [
+            0,
+            0,
+            600,
+            799
           ],
           "size": [
             600,
             800
           ],
-          "sha256": "7152a4c1930047fccf33f12af062a17f9200112441bf64ba6c3c1a664f7ae629"
+          "sha256": "f0444911f5c2da0c624e5a14c86174b93440c5227787f30d03930f698714641f"
         },
         {
           "path": "covers/white-tee--blue-jeans--charcoal.webp",
@@ -1870,16 +2392,22 @@
           "edition": "cover",
           "cell": 1,
           "crop": [
-            543,
+            545,
             0,
             1086,
-            724
+            720
+          ],
+          "contentBox": [
+            0,
+            0,
+            600,
+            799
           ],
           "size": [
             600,
             800
           ],
-          "sha256": "af9334062745b3ed3c0faa6d61f22a5b16b973f60eace24c7b5494d7170cf225"
+          "sha256": "b0a36df811920813fc27687a23f20f032a5a32fcc5edd64b1ecb52b881a3cb1f"
         },
         {
           "path": "covers/white-tee--black-cargos--light-olive.webp",
@@ -1888,15 +2416,21 @@
           "cell": 2,
           "crop": [
             0,
-            724,
-            543,
+            726,
+            541,
             1448
+          ],
+          "contentBox": [
+            0,
+            0,
+            599,
+            800
           ],
           "size": [
             600,
             800
           ],
-          "sha256": "2a79e8453883584a81b676cf82fef307120537269bd352b9b0c95644d861356a"
+          "sha256": "6b02f0ed1374d9a587b28fe6ed29e6e4e1714af3126f3b2f9c2b0b850d3f16f0"
         },
         {
           "path": "covers/white-tee--blue-jeans--light-olive.webp",
@@ -1904,16 +2438,22 @@
           "edition": "cover",
           "cell": 3,
           "crop": [
-            543,
-            724,
+            545,
+            726,
             1086,
             1448
+          ],
+          "contentBox": [
+            0,
+            0,
+            599,
+            800
           ],
           "size": [
             600,
             800
           ],
-          "sha256": "a73a04c5168774e816417d71f92f08371fbc8f821f70a82750bb878fdcd53330"
+          "sha256": "b7bf1fdb0fb255986a9feebb924dc3c807e2f4ce638f243f69eeefe2cbd729d9"
         }
       ]
     },
@@ -1955,14 +2495,20 @@
           "crop": [
             0,
             0,
-            543,
-            724
+            541,
+            720
+          ],
+          "contentBox": [
+            0,
+            0,
+            600,
+            799
           ],
           "size": [
             600,
             800
           ],
-          "sha256": "760a42bd76320f190d2c1e4d8b80f90f4fb9a60ab5983fa87f299a455ba080ea"
+          "sha256": "f6b48ecd18ec77398d3abdc8972e84bc34ed5f546ae3ade733da775d8a4c1339"
         },
         {
           "path": "editorial/sand-tee--blue-jeans--charcoal.webp",
@@ -1970,16 +2516,22 @@
           "edition": "clean",
           "cell": 1,
           "crop": [
-            543,
+            545,
             0,
             1086,
-            724
+            720
+          ],
+          "contentBox": [
+            0,
+            0,
+            600,
+            799
           ],
           "size": [
             600,
             800
           ],
-          "sha256": "3d43cacbe5921569b13084ba74bd4dc2e3af752e8dea519ba3fe89807e75a3b2"
+          "sha256": "7ae3aae296e33eba75168db6bf925a47b54e02e22d499873152e25d8d56e7890"
         },
         {
           "path": "editorial/brown-waffle--black-cargos--charcoal.webp",
@@ -1988,15 +2540,21 @@
           "cell": 2,
           "crop": [
             0,
-            724,
-            543,
+            726,
+            541,
             1448
+          ],
+          "contentBox": [
+            0,
+            0,
+            599,
+            800
           ],
           "size": [
             600,
             800
           ],
-          "sha256": "f2e2ecba50734e62094185f2495fef1414a212cd0cc8c0817b3cd41f5900e6e4"
+          "sha256": "a4e485589c39d385e7433188128d41cdd06492056764ddd9c9169f0cd4febc49"
         },
         {
           "path": "editorial/brown-waffle--blue-jeans--charcoal.webp",
@@ -2004,16 +2562,22 @@
           "edition": "clean",
           "cell": 3,
           "crop": [
-            543,
-            724,
+            545,
+            726,
             1086,
             1448
+          ],
+          "contentBox": [
+            0,
+            0,
+            599,
+            800
           ],
           "size": [
             600,
             800
           ],
-          "sha256": "291b9619b4c3085afd2de84aa382180c85b07206340f8d52067b610a1e841a7d"
+          "sha256": "cb39247c3d8d04e29c9a8789b7f112a5080a94d8bcb0bb9d0730f80027dea458"
         },
         {
           "path": "covers/sand-tee--black-cargos--charcoal.webp",
@@ -2023,14 +2587,20 @@
           "crop": [
             0,
             0,
-            543,
-            724
+            541,
+            720
+          ],
+          "contentBox": [
+            0,
+            0,
+            600,
+            799
           ],
           "size": [
             600,
             800
           ],
-          "sha256": "2a8bb00a12b77d2164f104f769914a831b6fbf7c68d49f6d1bbdec77967fd1a7"
+          "sha256": "8eb32c2c57ccf7dbd7938f724348c7b1ebb7c6d45603e33d326bf80d8f176a1a"
         },
         {
           "path": "covers/sand-tee--blue-jeans--charcoal.webp",
@@ -2038,16 +2608,22 @@
           "edition": "cover",
           "cell": 1,
           "crop": [
-            543,
+            545,
             0,
             1086,
-            724
+            720
+          ],
+          "contentBox": [
+            0,
+            0,
+            600,
+            799
           ],
           "size": [
             600,
             800
           ],
-          "sha256": "5bfa87cd67691e91c12878968156cf83f98046d83344f3acbbe930cf487760b4"
+          "sha256": "d4d02b2a83baa42bcbcbb03db3d80ca2aeb68a76f603f165f84cecf9961d3493"
         },
         {
           "path": "covers/brown-waffle--black-cargos--charcoal.webp",
@@ -2056,15 +2632,21 @@
           "cell": 2,
           "crop": [
             0,
-            724,
-            543,
+            726,
+            541,
             1448
+          ],
+          "contentBox": [
+            0,
+            0,
+            599,
+            800
           ],
           "size": [
             600,
             800
           ],
-          "sha256": "c3405c393f1845756da03dee093c67be1d931568fb164ff49c5d80aa2ca35806"
+          "sha256": "3773786c878e221f058ffa4abf60e8a4e698cb21c3e756e86268d9b738f1cd54"
         },
         {
           "path": "covers/brown-waffle--blue-jeans--charcoal.webp",
@@ -2072,16 +2654,22 @@
           "edition": "cover",
           "cell": 3,
           "crop": [
-            543,
-            724,
+            545,
+            726,
             1086,
             1448
+          ],
+          "contentBox": [
+            0,
+            0,
+            599,
+            800
           ],
           "size": [
             600,
             800
           ],
-          "sha256": "3d77f6701c695dfe9c93f20aac2b2d9f0ff7a28fb02a2cc2e9ca999255ac2a7d"
+          "sha256": "a4df72cb8f80ba14a8007f8d9b92deda2b0939bb78f34938e3c68f2e93500d5c"
         }
       ]
     },
@@ -2123,14 +2711,20 @@
           "crop": [
             0,
             0,
-            543,
-            724
+            541,
+            720
+          ],
+          "contentBox": [
+            0,
+            0,
+            600,
+            799
           ],
           "size": [
             600,
             800
           ],
-          "sha256": "a10f367ede41cd3dd7040c3558164138b0232a961da7033db637a692fc7d9667"
+          "sha256": "742f8a396dbbc50a359d7d85d9411544a28e8121cf7c90793e8bf3b4c256ecf5"
         },
         {
           "path": "editorial/charcoal-tee--blue-jeans--charcoal.webp",
@@ -2138,16 +2732,22 @@
           "edition": "clean",
           "cell": 1,
           "crop": [
-            543,
+            545,
             0,
             1086,
-            724
+            720
+          ],
+          "contentBox": [
+            0,
+            0,
+            600,
+            799
           ],
           "size": [
             600,
             800
           ],
-          "sha256": "8b5983a553714d6fc85f232a570623964bcd090be210ca68b0747e15010d4a50"
+          "sha256": "c3d3ef8ab4cfb657a2ef0c3cbf99aabafffdd191b0ec975b7e225601f0e851fc"
         },
         {
           "path": "editorial/lilac-tee--black-cargos--charcoal.webp",
@@ -2156,15 +2756,21 @@
           "cell": 2,
           "crop": [
             0,
-            724,
-            543,
+            726,
+            541,
             1448
+          ],
+          "contentBox": [
+            0,
+            0,
+            599,
+            800
           ],
           "size": [
             600,
             800
           ],
-          "sha256": "5ee16b9a5b50f79e4084baad0fb0111fec6a34111b4bfbbc3e778d20197dd5a0"
+          "sha256": "054639519de87b467e0f6e2defdac2f3c6af2848124aa9a34448587a526209c3"
         },
         {
           "path": "editorial/lilac-tee--blue-jeans--charcoal.webp",
@@ -2172,16 +2778,22 @@
           "edition": "clean",
           "cell": 3,
           "crop": [
-            543,
-            724,
+            545,
+            726,
             1086,
             1448
+          ],
+          "contentBox": [
+            0,
+            0,
+            599,
+            800
           ],
           "size": [
             600,
             800
           ],
-          "sha256": "d81d40777ca2452f16121a35673fd964ac95dbff60b9bb41eb4492302ce77c46"
+          "sha256": "3fa7339a11c74813124f7af74138315f677728b18e0e578560f7ba09192a01b6"
         },
         {
           "path": "covers/charcoal-tee--black-cargos--charcoal.webp",
@@ -2191,14 +2803,20 @@
           "crop": [
             0,
             0,
-            543,
-            724
+            541,
+            720
+          ],
+          "contentBox": [
+            0,
+            0,
+            600,
+            799
           ],
           "size": [
             600,
             800
           ],
-          "sha256": "cabe062dc7735f9f4dcd82d42637af768b181e4d71c0055846bd88ee24b2e6f1"
+          "sha256": "8d245267d457c161eef6e1e63f33811e70e7df658798dedbb061ce596c2e86a6"
         },
         {
           "path": "covers/charcoal-tee--blue-jeans--charcoal.webp",
@@ -2206,16 +2824,22 @@
           "edition": "cover",
           "cell": 1,
           "crop": [
-            543,
+            545,
             0,
             1086,
-            724
+            720
+          ],
+          "contentBox": [
+            0,
+            0,
+            600,
+            799
           ],
           "size": [
             600,
             800
           ],
-          "sha256": "ba2febf74ae96190fc7f2a24f1734332b4752b72adb029f3ddf02483f3fbc410"
+          "sha256": "e2badb56706c9c699e0d96e4cc5a7da439ee50bc81e678393e784de0100c19ae"
         },
         {
           "path": "covers/lilac-tee--black-cargos--charcoal.webp",
@@ -2224,15 +2848,21 @@
           "cell": 2,
           "crop": [
             0,
-            724,
-            543,
+            726,
+            541,
             1448
+          ],
+          "contentBox": [
+            0,
+            0,
+            599,
+            800
           ],
           "size": [
             600,
             800
           ],
-          "sha256": "5984a885815df0e8afc564768e02daf9ad6b2eb7f37c89c099aa2d8bbab1297b"
+          "sha256": "2799718d0b10c54663a8f1589d17df5fe135f8bdd2505ba4597801c3f1b98d93"
         },
         {
           "path": "covers/lilac-tee--blue-jeans--charcoal.webp",
@@ -2240,16 +2870,22 @@
           "edition": "cover",
           "cell": 3,
           "crop": [
-            543,
-            724,
+            545,
+            726,
             1086,
             1448
+          ],
+          "contentBox": [
+            0,
+            0,
+            599,
+            800
           ],
           "size": [
             600,
             800
           ],
-          "sha256": "5b7d6ebc601cb701733fb0bd5fd76901d1f219fbdfbc3cd0aa1fdfba66aad7fd"
+          "sha256": "fa4063f259837ab5fe1a8b1e9a5a054791fcbbd4fa2a69084df24d33187d1d21"
         }
       ]
     },
@@ -2291,14 +2927,20 @@
           "crop": [
             0,
             0,
-            543,
-            724
+            541,
+            720
+          ],
+          "contentBox": [
+            0,
+            0,
+            600,
+            799
           ],
           "size": [
             600,
             800
           ],
-          "sha256": "e733af3a8975f4e65d946c3bcbbea140c2a11de613fa4ca343f0f14381699030"
+          "sha256": "b0dc94bfb77d2bdb0f0e19097aa6b48591254bbcc80f0c206866b7af18c73686"
         },
         {
           "path": "editorial/red-tee--blue-jeans--charcoal.webp",
@@ -2306,16 +2948,22 @@
           "edition": "clean",
           "cell": 1,
           "crop": [
-            543,
+            545,
             0,
             1086,
-            724
+            720
+          ],
+          "contentBox": [
+            0,
+            0,
+            600,
+            799
           ],
           "size": [
             600,
             800
           ],
-          "sha256": "7c2fd17dfef2d990f72623563d01dccfe32f160ab39f4eddd668f98ad9fef902"
+          "sha256": "04097974068f2ca09a9a337bb6665051ab24c1d21535186d08e80f28b76a483d"
         },
         {
           "path": "editorial/grey-ribbed--black-cargos--charcoal.webp",
@@ -2324,15 +2972,21 @@
           "cell": 2,
           "crop": [
             0,
-            724,
-            543,
+            726,
+            541,
             1448
+          ],
+          "contentBox": [
+            0,
+            0,
+            599,
+            800
           ],
           "size": [
             600,
             800
           ],
-          "sha256": "1889895858917b3a1a49c2cf29b445a49c1b769a97780e256c2c8788e56fddc2"
+          "sha256": "6b9fbcdd52fc2c87214aaf963db220f77e1d1793c313ed728bbb01823dd4f6c3"
         },
         {
           "path": "editorial/grey-ribbed--blue-jeans--charcoal.webp",
@@ -2340,16 +2994,22 @@
           "edition": "clean",
           "cell": 3,
           "crop": [
-            543,
-            724,
+            545,
+            726,
             1086,
             1448
+          ],
+          "contentBox": [
+            0,
+            0,
+            599,
+            800
           ],
           "size": [
             600,
             800
           ],
-          "sha256": "367a854b114b20233204c11ba3910c63ed9e917a7542996182b90a684a11e933"
+          "sha256": "085d57c90ea3986760c14b54267814a560008e6516f978ca39ea7315638e3268"
         },
         {
           "path": "covers/red-tee--black-cargos--charcoal.webp",
@@ -2359,14 +3019,20 @@
           "crop": [
             0,
             0,
-            543,
-            724
+            541,
+            720
+          ],
+          "contentBox": [
+            0,
+            0,
+            600,
+            799
           ],
           "size": [
             600,
             800
           ],
-          "sha256": "a084ae936d5545d9fe7b2dc633ba11b6266d474e42543f4e0147a3d70e55891b"
+          "sha256": "9b2b35be1a060a9f0d6c598c6da63bb57bdf2509a4872fb3aa26b654d56c7ab6"
         },
         {
           "path": "covers/red-tee--blue-jeans--charcoal.webp",
@@ -2374,16 +3040,22 @@
           "edition": "cover",
           "cell": 1,
           "crop": [
-            543,
+            545,
             0,
             1086,
-            724
+            720
+          ],
+          "contentBox": [
+            0,
+            0,
+            600,
+            799
           ],
           "size": [
             600,
             800
           ],
-          "sha256": "71f9ff80dd0e721a0a94ffaef00a01256e443f60052ec53d12bdc7f39574dedd"
+          "sha256": "c4c9df786464924c1d777fc3e0d9f458630cc4492d80011620a520b84bef2ad7"
         },
         {
           "path": "covers/grey-ribbed--black-cargos--charcoal.webp",
@@ -2392,15 +3064,21 @@
           "cell": 2,
           "crop": [
             0,
-            724,
-            543,
+            726,
+            541,
             1448
+          ],
+          "contentBox": [
+            0,
+            0,
+            599,
+            800
           ],
           "size": [
             600,
             800
           ],
-          "sha256": "7888e43aa96defb544e4f0cf91d724872fb7467596bedd9424bdada89e894dd7"
+          "sha256": "f9d8d635cb4caebca12645ca987fc269d7b47ecc0620791d3ec787d8fe1254bd"
         },
         {
           "path": "covers/grey-ribbed--blue-jeans--charcoal.webp",
@@ -2408,16 +3086,22 @@
           "edition": "cover",
           "cell": 3,
           "crop": [
-            543,
-            724,
+            545,
+            726,
             1086,
             1448
+          ],
+          "contentBox": [
+            0,
+            0,
+            599,
+            800
           ],
           "size": [
             600,
             800
           ],
-          "sha256": "cc7dcdd11a567c40672dad96dc79fbbb9a955bf2cef45cb1f97f43682970c6a5"
+          "sha256": "e9bff9fdc819b60b1149404f49699ce5417a209e3e6c0b09056cb5b5de12fc3f"
         }
       ]
     }
@@ -2428,5 +3112,9 @@
     "path": "sources/editorial-casting.webp",
     "sha256": "e0dd909878893c97fd13ebbe47b704d540e5484e57bd59cdb697eb245e7e8637",
     "order": "Top left Single-top; top right Henley; bottom left Skater; bottom right Oversized Half Sleeve."
+  },
+  "framing": {
+    "path": "sources/editorial-panel-layouts.json",
+    "sha256": "77524101136a7d5a26320bba72a07969f03365d3dab0bcda11fad8d087c1430a"
   }
 }

@@ -5,9 +5,17 @@ It preserves the actual brief, attempts, failures, decisions and limits as a
 readable project story for later video-script research.
 
 Canonical editable input: [manuscript.json](manuscript.json).
-The working manuscript now contains forty-nine entries, cutoff
-2026-12-18T02:45:23.956181+05:30, edition v33-two-editions-one-outfit.
-The newest scene follows the rejected oversized logo and blurred-gutter preview
+The working manuscript now contains fifty entries, cutoff
+2026-12-18T03:11:43.4852654+05:30, edition v34-the-seam-is-not-halfway.
+The newest scene follows the owner's crop screenshot into unequal source-sheet
+boundaries, reviewed per-panel rectangles, proportional framing and versioned
+image URLs. Earlier dimension/hash checks had missed the neighboring-scene
+strips. All114 exports received asset readback and two contact inspections;
+the historical screenshot's deployment/cache origin remains unverified.
+Application/browser execution, deployment observation and new PDFs stay paused.
+These are maintained sources, not a newly rendered edition.
+
+The preceding scene follows the rejected oversized logo and blurred-gutter preview
 into57 paired cover/clean editorials, a real below-cover assessment bar, owned
 white waffle over lilac and four distinct fictional Indian family casts.
 Generic casting and the nested lilac collage were replaced, not called approved.

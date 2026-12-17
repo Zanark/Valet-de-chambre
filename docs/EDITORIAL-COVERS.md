@@ -44,11 +44,23 @@ variation with controlled light rather than competing scenic spectacle.
 Poses vary, but natural gestures recur; uniqueness is not mathematically proved.
 
 `scripts/render-editorial-covers.py` requires matching full-resolution, even,
-exact3:4 source dimensions. It extracts exact equal quadrants and uniformly
-resizes, without subject extraction or aspect distortion. It retains each
-clean/cover source as lossless WebP, records input/output hashes and crop
-coordinates, and generates `src/editorial-cover-catalogue.json` only from
-exported entries. Some thin generated sheet-edge seams can remain.
+exact3:4 source dimensions. These outer dimensions do **not** locate individual
+panel boundaries. The reviewed rectangles in `editorial-panel-layouts.json`
+bind each edition to its input and retained-source hashes. Changed sources,
+out-of-bounds or overlapping panels fail explicitly rather than reverting to
+mathematical quadrants. Each panel is proportionally contained inside600x800;
+small solid edge-colour insets preserve the entire reviewed panel without
+stretching people or cropping feet to fill the frame. The exporter records
+both source rectangles and output content rectangles.
+
+After reviewing source-specific boundaries,
+`python scripts\render-editorial-covers.py --reexport` regenerates the current114
+outputs from retained sheets. It does
+not rewrite the retained sources or original input provenance. The generated
+title catalogue still records only exported pairs; output hashes additionally
+generate `src/editorial-image-revisions.json`. The shared `editorialAsset()`
+URL resolver adds these revisions in the main view and tool galleries without
+changing outfit IDs, ratings, saved keys or private-photo data URLs.
 
 The historical `editorial-scenes.json` still identifies the older52-photo
 edition. Its output hashes describe that edition, not the overwritten current
@@ -99,6 +111,26 @@ short-window header tracks. Shared inner gutters remain; the change does not
 reintroduce cramped surfaces or alter the glass slider/theme control.
 
 ## Attempts and evidence boundary
+
+The next owner screenshot exposed a real production defect, not merely a
+gallery overflow. Its older layered-white source is1024x1536, but the row
+divider is near736 rather than768. The old crop ended at764, retaining the
+divider and part of the next scene. The screenshot matches that historical
+art; whether it was served by deployment or a cache was not investigated.
+The newer sheets also have unequal boundaries: charcoal/lilac rows divide
+near718, not724; the sand cover contains an explicit white divider band.
+Those source-specific seams now sit outside the reviewed crop rectangles.
+Historical sources/receipts are preserved, not re-exported over current art.
+
+The correction regenerated all114 current assets and the white-waffle
+thumbnail. Asset-only readback checked dimensions, output/source hashes,
+reviewed bounds, proportional containment and revision-map correspondence.
+Two labelled contacts were visually inspected across all57 clean photographs
+and57 covers: no neighboring-scene strips were observed at that contact scale.
+This does not qualify every detail at native resolution or establish current
+browser/public deployment state. The earlier hashes and3:4 checks had passed
+while the boundary error remained; geometry and provenance alone were
+insufficient visual evidence.
 
 Initial generic-casting candidates did not satisfy the owner's Indian-model
 correction and were replaced. A lilac generation accidentally nested several

@@ -1149,12 +1149,35 @@ The generated catalogue records only exported clean/cover pairs. A missing
 entry for a historical study honestly falls back to its original image and
 description; it must not borrow a visually similar owned cover. Resolving
 an asset is a finite map lookup, not runtime generation. The exporter checks
-source aspect ratio and equal dimensions before exact quadrant extraction,
-then uniformly resizes each panel to600x800. It records57 clean photos,
+source aspect ratio and equal dimensions, then reads reviewed, source-hash-bound
+panel rectangles rather than assuming equal quadrants. It proportionally
+contains each panel inside600x800 with small solid insets. It records57 clean photos,
 57 covers and15 paired batches. The old52-photo receipt remains a historical
 edition; current clean overrides come from the new receipt, not edited old
 hashes. More retained source bytes buy traceable corrections, not exact-fit
 evidence.
+
+**A framing failure worth retaining.** An older1024x1536 sheet split near
+row736, not the mathematical midpoint768. A crop ending at764 therefore
+included its white divider and a strip of the next picture. Even the newer
+charcoal/lilac sheets split near718 rather than724. The owner's screenshot
+made the distinction visible: file dimensions were correct, but picture
+boundaries were not. Do not repair this with gallery overflow or another
+fill-crop. Review each retained source, exclude its actual separator and
+preserve the resulting panel's proportions. S47 records this later correction.
+
+The export records source and contained-content rectangles separately.
+For example, the charcoal top-left panel ends at716, above its row transition;
+the lower panel begins at721. Its resulting slight ratio difference is
+handled with plain insets, not stretched legs. A changed source hash requires
+another boundary review. Generated output-hash URL revisions then distinguish
+new bytes at a familiar path without changing the exact outfit or its rating.
+
+**Retry the diagnosis:** if all114 hashes and600x800 dimensions match, can
+a neighboring scene still appear? Yes: hashes verify selected bytes, not
+whether the selection was correct. Inspect a labelled output contact after
+checking the source-to-panel rectangles. The actual correction received
+asset-only readback and two contacts, not resumed browser/release qualification.
 
 **Changed condition.** In the diary, replace blue jeans with black cargos.
 The app does not yet support that cloud-white layer. Clear its hidden layer

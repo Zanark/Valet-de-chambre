@@ -554,7 +554,7 @@ test('historical cutout lighting stays interactive while owned room photographs 
   await expect(scene).toHaveAttribute('data-photograph', 'true');
   await expect(scene.locator('.studio-shadow')).toBeHidden();
   await expect(scene.locator('.studio-backdrop')).toBeHidden();
-  await expect(photo).toHaveAttribute('src', /combinations\/covers\/white-tee--black-cargos--tucked\.webp$/);
+  await expect(photo).toHaveAttribute('src', /combinations\/covers\/white-tee--black-cargos--tucked\.webp\?v=[a-f0-9]{12}$/);
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   const photoBox = (await scene.boundingBox())!;
   await page.mouse.move(photoBox.x + photoBox.width * .2, photoBox.y + photoBox.height * .3);

@@ -345,9 +345,15 @@ describe('owned inventory and pairings', () => {
     };
     const covers = JSON.parse(readFileSync(new URL('sources/editorial-covers.json', directory), 'utf8')) as {
       casting: { path: string; sha256: string };
-      batches: Record<string, { cast: string; sources: Record<string, { path: string; sha256: string }>;
-        outputs: { path: string; sha256: string; edition: string; title: string }[] }>;
+      framing: { path: string; sha256: string };
+      batches: Record<string, { cast: string; sources: Record<string, { path: string; sha256: string; size: number[] }>;
+        outputs: { path: string; sha256: string; edition: string; title: string; cell: number;
+          crop: number[]; contentBox: number[] }[] }>;
     };
+    const framing = JSON.parse(readFileSync(new URL(covers.framing.path, directory), 'utf8')) as {
+      batches: Record<string, Record<string, { sha256: string; size: number[]; boxes: number[][] }>>;
+    };
+    const revisions = JSON.parse(readFileSync(new URL('../src/editorial-image-revisions.json', import.meta.url), 'utf8')) as Record<string, string>;
     const editions = Object.values(covers.batches).flatMap(batch => batch.outputs);
     const replacements = new Map(editions.filter(output => output.edition === 'clean').map(output => [output.path, output]));
     const current = new Map(rooms.outputs.map(output => [output.path, output]));
@@ -365,9 +371,27 @@ describe('owned inventory and pairings', () => {
     expect(Object.keys(covers.batches)).toHaveLength(15);
     expect(new Set(Object.values(covers.batches).map(batch => batch.cast))).toEqual(new Set(['single-top', 'henley', 'skater', 'half-sleeve']));
     for (const path of paths(true)) expect(manifest.outputs.some(output => output.path === path)).toBe(true);
-    for (const output of [covers.casting, ...manifest.outputs, ...current.values(), ...editions,
+    for (const output of [covers.casting, covers.framing, ...manifest.outputs, ...current.values(), ...editions,
       ...Object.values(rooms.batches), ...Object.values(covers.batches).flatMap(batch => Object.values(batch.sources))]) {
       expect(createHash('sha256').update(readFileSync(new URL(output.path, directory))).digest('hex')).toBe(output.sha256);
+    }
+    for (const [name, batch] of Object.entries(covers.batches)) {
+      for (const output of batch.outputs) {
+        const layout = framing.batches[name][output.edition];
+        expect(layout.sha256).toBe(batch.sources[output.edition].sha256);
+        expect(layout.size).toEqual(batch.sources[output.edition].size);
+        expect(output.crop).toEqual(layout.boxes[output.cell]);
+        const [left, top, right, bottom] = output.crop;
+        const [x, y, endX, endY] = output.contentBox;
+        expect((endX - x) / (endY - y)).toBeCloseTo((right - left) / (bottom - top), 2);
+        expect(revisions[`combinations/${output.path.slice(0, -5)}`]).toBe(output.sha256.slice(0, 12));
+      }
+    }
+    for (const name of ['charcoal-tee', 'lilac-tee']) {
+      for (const layout of Object.values(framing.batches[name])) {
+        expect(layout.boxes[0][3]).toBeLessThan(718);
+        expect(layout.boxes[2][1]).toBeGreaterThan(719);
+      }
     }
     for (const look of combinations) {
       const clean = `${outfitImage(look).replace('combinations/', '')}.webp`;

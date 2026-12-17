@@ -28,6 +28,19 @@ images. Reference image files and raw chat are deliberately omitted from the
 public corpus; public facts are the garment descriptions and explicit V1 limits.
 No private cross-project architecture or social content is a source.
 
+S47 - Reviewed source-panel framing, 18 December2026, working source after
+3cbc273: `scripts/render-editorial-covers.py`,
+`public/editorial/combinations/sources/editorial-panel-layouts.json`,
+current paired receipt, `src/editorial-assets.ts`, generated image revisions,
+`docs/EDITORIAL-COVERS.md` and affected regression sources.
+Supports unequal historical736/768 and current718/724 seam diagnosis,
+hash-bound crop rectangles, non-overlap/integer/bounds rejection, proportional
+containment and URL revisions without outfit/private identity migration.
+Asset-only readback checks114 outputs and unchanged30 source/input receipts;
+five invalid layouts rejected; two clean/cover contacts visually inspected.
+No native-resolution exhaustive review, deployment/cache-cause finding,
+application/browser execution, release observation or new PDF qualification.
+
 S46 - Paired magazine covers, explicit casting and white ownership,
 18 December2026, working source after c71ad72:
 `docs/EDITORIAL-COVERS.md`, `scripts/render-editorial-covers.py`,

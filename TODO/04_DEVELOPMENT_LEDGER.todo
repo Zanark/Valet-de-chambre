@@ -9,6 +9,15 @@ Tasks:
 Acceptance criteria: Evidence and human approval stay separate.
 Completion evidence: This ledger is perpetual, excluded from feature issue sync.
 Completion log:
+- 2026-12-18,03:11 IST - Unequal source-sheet boundaries caused neighboring
+  scenes to leak into exports despite correct dimensions/hashes. Reviewed
+  hash-bound layouts now exclude the actual dividers;114 current assets and
+  white thumbnail re-exported with proportional containment and versioned
+  URLs. Retained sources/input provenance unchanged. Asset readback and five
+  invalid-layout guards checked; all114 panels inspected in two contacts,
+  not native-resolution detail. Historical screenshot serving/cache cause
+  remains unknown. BookS47 and50-scene v34 journal source maintained;
+  app/browser execution, deployment monitoring and PDFs remain paused.
 - 2026-12-18,02:45 IST - All57 owned compositions exported as separate clean
   galleries and lettered preview covers, with four explicitly fictional adult
   Indian family casts. Fifteen paired source batches,114 output dimensions and

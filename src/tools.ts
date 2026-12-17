@@ -6,6 +6,7 @@ import { downloadJson, preparePhoto, readLife, verifyBackupPhotos, writeLife } f
 import './tools.css';
 import { ScreenPager } from './screen-pager';
 import { captureFormDrafts } from './preferences-export';
+import { editorialAsset } from './editorial-assets';
 
 const escape = (v: string): string => v.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
 const tabs = { board: 'Outfit board', diary: 'Wear diary', daily: 'Daily assistant', inspiration: 'Recreate a look', capsule: 'Travel capsule', purchase: 'Buy or skip?' };
@@ -242,7 +243,7 @@ export class WardrobeTools {
   }
   private photo(id: string, alt: string): string {
     const data = this.photoFor(id);
-    return `<span class="tool-image image-frame"><img src="${data ?? `${import.meta.env.BASE_URL}editorial/${id}.webp`}" alt="${escape(alt)}" loading="lazy"><span class="image-failure" hidden>Image unavailable. ${escape(alt)}</span></span>`;
+    return `<span class="tool-image image-frame"><img src="${data ?? editorialAsset(id)}" alt="${escape(alt)}" loading="lazy"><span class="image-failure" hidden>Image unavailable. ${escape(alt)}</span></span>`;
   }
   private look(look: Outfit): string {
     return `<div class="tool-look">${[look.topId, look.bottomId].map(id => `<figure>${this.photo(id, getGarment(id).name)}<figcaption>${escape(getGarment(id).name)}<small>${this.photoFor(id) ? 'Your local photo' : 'Generated approximation'}</small></figcaption></figure>`).join('')}</div>${this.scores(look)}${outfitUsesReference(look) ? '<p class="small-muted">Historical reference / not an owned outfit identity.</p>' : describeOutfit(look).status !== 'recommended' ? '<p class="small-muted">Manual study / not a current recommendation.</p>' : ''}`;

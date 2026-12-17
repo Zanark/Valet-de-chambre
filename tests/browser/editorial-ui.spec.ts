@@ -161,10 +161,10 @@ test('0%, default 100% and 200% change only glass strength and survive reloads i
 test('clean galleries open lettered covers with an independent, keyboard-interactive assessment bar below', async ({ page }) => {
   await page.goto('./'); await enter(page);
   await choosePieces(page, 'white-tee', 'black-cargos');
-  await expect(page.locator('#look-photo img')).toHaveAttribute('src', /combinations\/covers\/white-tee--black-cargos--tucked\.webp$/);
+  await expect(page.locator('#look-photo img')).toHaveAttribute('src', /combinations\/covers\/white-tee--black-cargos--tucked\.webp\?v=[a-f0-9]{12}$/);
   await page.locator('.panel-tabs [data-panel=combinations]').click();
-  await expect(page.locator('[data-style=minimal] img')).toHaveAttribute('src', /combinations\/editorial\/white-tee--black-cargos--tucked\.webp$/);
-  await expect(page.locator('[data-style=skater] img')).toHaveAttribute('src', /combinations\/editorial\/lilac-tee--blue-jeans--cloud-white\.webp$/);
+  await expect(page.locator('[data-style=minimal] img')).toHaveAttribute('src', /combinations\/editorial\/white-tee--black-cargos--tucked\.webp\?v=[a-f0-9]{12}$/);
+  await expect(page.locator('[data-style=skater] img')).toHaveAttribute('src', /combinations\/editorial\/lilac-tee--blue-jeans--cloud-white\.webp\?v=[a-f0-9]{12}$/);
   await click(page, page.locator('#combination-preview'));
   for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 }, { width: 844, height: 390 }]) {
     await page.setViewportSize(viewport);
