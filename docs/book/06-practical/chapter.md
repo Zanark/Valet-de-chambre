@@ -35,6 +35,23 @@ for black cannot become the charcoal rating merely because their silhouettes
 match. The new bottom is valid for exact private records and agent requests,
 but its outfit photographs and authored scores remain pending [S52].
 
+The entrance adds another distinction: blur can belong to a frame without
+belonging to the photograph being inspected. The owner asks for the blurred
+butler surround back on desktop, while the earlier rejection of blurred empty
+space inside outfit previews still stands. These are different components,
+not contradictory global preferences [S53].
+
+The entrance uses its own `::before` layer behind the portrait. A later CSS
+rule had replaced that layer's photograph and filter with solid charcoal.
+Restricting that override to narrow screens restores desktop ambience without
+filtering the magazine, its lettering or its entry control. The background
+extends beyond the clipped entrance so blur edges stay offscreen; it cannot
+intercept pointer events. Moving the filter onto the entrance itself would
+instead blur its children, including the text the reader needs to see.
+Changing to a narrow phone viewport retains the previous solid surround.
+The corresponding browser checks are maintained source, not executed results
+under the continuing qualification pause.
+
 The magazine's fictional people look photographic. That does not make them
 photographs of the owner. The single-view edition recolours the central preview,
 but does not reconstruct the selected garment's fabric or construction. The

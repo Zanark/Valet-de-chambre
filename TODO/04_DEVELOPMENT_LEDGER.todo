@@ -9,6 +9,14 @@ Tasks:
 Acceptance criteria: Evidence and human approval stay separate.
 Completion evidence: This ledger is perpetual, excluded from feature issue sync.
 Completion log:
+- 2026-12-18 - Restore the desktop front entrance's independently blurred
+  butler photograph. The later editorial override had flattened its surround
+  to charcoal; that override now applies only at700px and below. A clipped
+  overscan keeps blur edges beyond the viewport. Centered sharp portrait,
+  masthead/action, narrow-screen treatment and interior outfit covers remain.
+  Existing wide-entrance regression source now checks these layers and narrow
+  keyboard entry; its old solid-background assertion is updated, not run.
+  BookS53 and56-scene v40 journal maintained. Qualification stays paused.
 - 2026-12-18 - Add explicitly owned deep charcoal cargos, very dark grey
   lighter than black with the same utility-pocket/straight-leg design.
   Existing cargo selectors and shared garment-only geometry accept the colour;

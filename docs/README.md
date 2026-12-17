@@ -2,6 +2,9 @@
 
 The [engineering book](book/README.md) teaches the product and implementation.
 The [development journal](journal/README.md) tells the separate chronological story.
+The [desktop entrance surround](EDITORIAL-REDESIGN.md#desktop-entrance-surround)
+restores the blurred butler background behind the sharp front cover only;
+interior outfit previews retain their close-fitting, unblurred framing.
 The [Collection builder](COLLECTION-BUILDER.md) explains multi-selection, the
 vertical piece gallery, exact catalogue matches and missing-combination requests.
 Individual cards now default to approximate garment-only illustrations, not

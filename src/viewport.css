@@ -3,7 +3,7 @@ html,body,#app{height:100%;height:100dvh;overflow:clip;overscroll-behavior:none}
 :root{--focus-gap:3px}
 button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline-offset:var(--focus-gap)}
 .cover{position:fixed;inset:0;height:100dvh;min-height:0;max-height:none;max-width:none;margin:0;z-index:10;display:grid;place-items:center;isolation:isolate;background:#252a23;padding:0;overflow:clip}
-.cover::before{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(#151b1755,#151b1777),url('/editorial/butler-cover-640.webp') center/cover;filter:blur(35px);pointer-events:none}
+.cover::before{content:"";position:absolute;inset:-105px;z-index:-2;background:linear-gradient(#151b1755,#151b1777),url('/editorial/butler-cover-640.webp') center/cover;filter:blur(35px);pointer-events:none}
 .cover::after{content:"";position:absolute;inset:0;z-index:-1;background:url('/editorial/grain.png') repeat;opacity:.075;pointer-events:none}
 .cover-issue{position:relative;container-type:inline-size;isolation:isolate;height:min(calc(100dvh - 40px),calc((100vw - 32px)*1.5));aspect-ratio:2/3;width:auto;overflow:clip;color:#f5f0e2;background:#62634f;box-shadow:0 24px 80px #0008,0 0 0 1px #fff3}
 .cover .cover-photo{position:absolute;inset:0;z-index:-2}
@@ -217,7 +217,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 .topbar :focus-visible,.cover :focus-visible,.outfit-desk :focus-visible{outline-color:var(--ivory)}
 ::selection{background:var(--burgundy);color:var(--ivory)}
 .cover{background:var(--charcoal)}
-.cover::before{background:var(--charcoal);filter:none}
+@media(max-width:700px){.cover::before{inset:0;background:var(--charcoal);filter:none}}
 .cover::after{background:none;opacity:0}
 .cover-issue{box-shadow:none;border:1px solid #c6bbaa45}
 .cover .cover-enter{transition:color .18s ease,border-color .18s ease}

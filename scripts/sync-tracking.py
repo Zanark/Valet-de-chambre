@@ -23,6 +23,7 @@ FILES.append("34_HALF_SLEEVE_VARIANTS.todo")
 FILES.append("35_STYLE_FIRST_GALLERY.todo")
 FILES.append("36_GARMENT_ONLY_COLLECTION.todo")
 FILES.append("37_DEEP_CHARCOAL_CARGOS.todo")
+FILES.append("38_DESKTOP_ENTRANCE_BLUR.todo")
 
 
 def gh(*arguments):

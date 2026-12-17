@@ -1,0 +1,23 @@
+# Desktop entrance blur
+
+Status: IN_PROGRESS
+Milestone: Restore the photographic surround in source; qualification owner-deferred
+Dependencies: 08 portrait cover; 11 editorial visual system; 31 close-fitting outfit covers
+Purpose: Restore the owner's liked desktop entrance background without bringing blurred padding back into outfit previews.
+Tasks:
+- Retain the sharp, centered portrait entrance, masthead and Open the issue action.
+- Restore the existing butler photograph as an independently blurred desktop background.
+- Limit the later solid-background override to narrow screens and overscan the desktop blur inside the clipped entrance.
+- Preserve pointer/keyboard access, mobile treatment, reduced motion and interior outfit framing.
+- Update coupled regression sources, historical guide, book, journal and actual issue/Project tracking.
+Acceptance criteria:
+- Above 700px, only the entrance's decorative background layer receives the photograph and blur.
+- The foreground magazine retains its existing 2:3 geometry and remains unfiltered.
+- Narrow screens retain their solid surround; entering the issue still hides the entire entrance.
+- Interior outfit previews, inventory, private state and artwork are unchanged.
+- Application/browser/release and new PDF qualification stay paused.
+Completion evidence: Source/cascade inspection and diff review only. Existing wide-entrance browser case extended for background image/blur, sharp foreground, pointer pass-through, narrow fallback and keyboard entry; its earlier solid-background assertion updated. Sources authored, not run; no visual acceptance or observed deployment claimed.
+Completion log:
+- 2026-12-18 - Owner requests the blurred desktop front-screen background back. The later editorial CSS had explicitly replaced the original photographic blur with a solid charcoal layer. Restore that entrance-only treatment; the earlier rejection of blurred padding inside outfit previews remains respected.
+
+GitHub issue: https://github.com/Zanark/Valet-de-chambre/issues/37

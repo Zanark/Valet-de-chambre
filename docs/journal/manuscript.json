@@ -3,11 +3,11 @@
   "title": "A wardrobe, not a shopping list",
   "subtitle": "From a fitting room to a single-screen wardrobe",
   "author": "Valet de chambre development notebook",
-  "edition": "v39-charcoal-is-not-black",
+  "edition": "v40-the-blur-belongs-here",
   "audience": "private-local",
   "displayOffset": "+05:30",
-  "cutoff": "2026-12-18T04:50:48.5426561+05:30",
-  "scopeNote": "The thirty-ninth notebook adds the owner's explicitly owned deep charcoal cargos: the same design as black, in lighter very dark grey. The newest scene uses the actual04:50:48 source-authoring checkpoint, not an invented request time. The separate ID and approximate flat reference expand existing cargo options without another style or copied black rating/photo. Fifteen garments support fifty standalone pairs and517 exact identities;207 existing assessments/57 paired editorials remain. One private-identity domain case is authored and existing pending-colour/browser/count sources extended, not run. SVG XML and journal JSON readback are not application or visual qualification; application/browser/release and new PDF work remain owner-paused. Earlier garment-only, style-first and crop/casting/ownership scenes remain dated history. Private originals, captures, ratings, raw context and credentials stay excluded.",
+  "cutoff": "2026-12-18T05:01:41.7513335+05:30",
+  "scopeNote": "The fortieth notebook returns the blurred butler surround to the desktop entrance while preserving the sharp portrait and the earlier rejection of blurred padding inside outfit previews. The newest scene uses the actual05:01:41 source-authoring checkpoint, not an invented request time. Source inspection identifies a later solid-background override; restricting it to narrow screens restores the separate desktop image/filter, with clipped overscan and pointer pass-through. Existing entrance regression sources are extended, not run. Application/browser/release and new PDF qualification stay owner-paused. The preceding deep-charcoal, garment-only, style-first and crop/casting/ownership scenes remain dated history. Private originals, captures, ratings, raw context and credentials stay excluded.",
   "sources": [
     {"id": "trouser-colours", "path": "docs/TROUSER-COLOURS.md", "description": "Explicit future-colour example, half-sleeve consolidation and later style-first disclosure; ribbed/full-sleeve texture choice with the prior Henley exception, independent options, unowned planned joggers, exact private versus published boundaries and unexecuted qualification."},
     {"id": "paired-covers", "path": "docs/EDITORIAL-COVERS.md", "description": "Explicit paired-art, compact-navbar, white-waffle and Indian-model corrections;57 clean/cover pairs, four family casts, retained historical receipts/keys, actual generation failures and paused qualification."},
@@ -30,7 +30,7 @@
     {"id": "lighting", "path": "docs/STUDIO-LIGHTING.md", "description": "Explicit dullness/separation request, dark-veil root cause, RGBA masks, independent mouse-responsive studio, actual feather/grid/shadow corrections and bounded qualification."},
     {"id": "poses", "path": "docs/DYNAMIC-POSES.md", "description": "Explicit dynamic-pose request, controlled movement, actual source/mask failures, corrected boundaries, unchanged workflow and bounded qualification."},
     {"id": "feedback", "path": "docs/LAYERS-SCROLL-RANDOM.md", "description": "Explicit restoration of layering, collection-only paging replacement, conditional random pool, preserved history and actual qualification."},
-    {"id": "editorial-ui", "path": "docs/EDITORIAL-REDESIGN.md", "description": "Public-safe visual-only brief, CSS/font boundary, actual leading/wrapping/space corrections and distinct local/public qualification."},
+    {"id": "editorial-ui", "path": "docs/EDITORIAL-REDESIGN.md", "description": "Public-safe visual-only brief, CSS/font boundary, actual leading/wrapping/space corrections and historical local/public qualification; later desktop entrance-only blur restoration explicitly retains paused qualification."},
     {"id": "fashion", "path": "docs/STYLE-DIRECTIONS.md", "description": "Source-backed fashion directions, explicit same-style/trouser-variant and unknown-half-sleeve corrections, exact outfit boundaries and separately observed qualification."},
     {"id": "combinations", "path": "docs/OUTFIT-COMBINATIONS.md", "description": "Explicit one/two-top correction, independent colours, generated singles, persistence and actual qualification boundaries."},
     {"id": "delivery", "path": "docs/DELIVERY.md", "description": "Reviewed first-party V1 evidence, actual correction and remaining limitations."},
@@ -45,6 +45,7 @@
     {"id": "layered", "path": "docs/LAYERED-COLLECTION.md", "description": "Three owned textured tops, layered styling, actual source/mask attempts, capacity fixes, future casting and bounded qualification."}
   ],
   "coverage": [
+    {"sourceId": "editorial-ui", "locator": "Desktop entrance surround", "entryIds": ["vdc-the-blur-belongs-here"], "note": "Include the owner's explicit desktop front-screen blur restoration, distinct from the earlier rejected blurred outfit-preview gutters. Inspect the actual later CSS rule replacing image/filter with solid charcoal; narrow that override, overscan the independent background inside the clipped entrance, and preserve sharp foreground, pointer pass-through and mobile/interior treatment. Existing entrance browser source updated, not run. No new image generation, application/release/PDF qualification or owner appearance acceptance."},
     {"sourceId": "trouser-colours", "locator": "What to choose; Deep charcoal cargo trousers", "entryIds": ["vdc-charcoal-is-not-black"], "note": "Include the explicitly owned same-design/lighter-very-dark-grey cargo request; separate ID, unknown size, approximate colour/shared cargo silhouette and public SVG reference. Existing styles/options grow without duplicated overviews or black private-rating/artwork inheritance. Fifteen garments/fifty standalone pairs/517 supported identities versus207 assessed/57 paired editorials. One private-identity domain case and extended pending/browser/count sources authored, not run. Static SVG XML readback only; application/release/PDF qualification paused."},
     {"sourceId": "collection-builder", "locator": "Garments here, people in outfit previews", "entryIds": ["vdc-the-clothes-without-the-person"], "note": "Include the explicit garment-only individual Collection request, local SVG silhouette/texture cues and selected-piece reuse. Preserve complete model editorials and owner-supplied local photo overrides; no automatic segmentation or recovered exact product geometry. Existing selection/private identities and public files remain. One browser scenario authored, not run; no application/release/PDF qualification or visual acceptance."},
     {"sourceId": "trouser-colours", "locator": "One card per style, not per clothing variation", "entryIds": ["vdc-the-style-is-the-doorway"], "note": "Include the owner's single basic style card/View variants request and ribbed-as-regular-full-sleeve correction. Native collapsed disclosures separate discovery from exact clothing selection. Preserve the earlier explicitly allowed Henley distinction after an initial merge draft and visible correction. Six regular shirts, seven charcoal-layer inners and explicit olive/white layer constraints; four overviews/eight internal templates do not grow with garment/colour choices. Original private/art identities, pending colours and unowned jogger boundary survive. One domain/one browser scenario authored, not run; no application/release/PDF qualification."},
@@ -91,6 +92,22 @@
     {"sourceId": "layered", "locator": "What changed; images and actual attempts; state and capacity; qualification; publication", "entryIds": ["vdc-layered-live", "vdc-layered-collection"], "note": "Include unknown new sizes, inner/outer ownership distinction, four actual generation calls, lost brown sleeves, dark chroma holes, corrected fixtures, enlarged private capacities, new model preference, local qualification and later exact-source publication. Preserve the earlier entry's uncertainty and distinguish owner acceptance."}
   ],
   "entries": [
+    {
+      "id": "vdc-the-blur-belongs-here",
+      "when": "2026-12-18T05:01:41.7513335+05:30",
+      "heading": "The blur belongs here",
+      "paragraphs": [
+        "After the new trousers, the owner returned to the front entrance. The portrait magazine was still centered, but the wide screen around it had become a flat dark frame. They wanted the blurred background back. The earlier request to remove blurred padding from outfit previews had not meant removing it everywhere.",
+        "The stylesheet made the difference concrete. Its original entrance background still described the butler photograph and a blur, but a later editorial rule replaced both with solid charcoal. That was the source of the missing treatment, not evidence that the photograph itself needed another generation.",
+        "I restricted the solid override to narrow screens. Desktop can again use the photograph on its own blurred layer, extended beyond the clipped entrance so filter edges remain outside the window. The portrait, masthead and Open the issue action stay sharp above it; the background cannot intercept clicks. Individual outfit previews do not acquire blurred gutters again.",
+        "The existing entrance regression source now describes both layers, the narrow fallback and keyboard entry instead of insisting on a solid desktop surround. It is not a new screenshot or a passing browser run. Application checks, release observation and new PDF work remain paused, so this scene ends with a scoped source restoration rather than an invented visual approval."
+      ],
+      "evidence": [{"sourceId": "editorial-ui", "locator": "Desktop entrance surround; actual CSS cascade and scoped restoration"}],
+      "capabilities": [
+        {"state": "implemented", "text": "Independent blurred photographic desktop entrance surround; sharp centered magazine and narrow/interior treatments preserved in source."},
+        {"state": "planned", "text": "Application/browser/release and new PDF qualification remain owner-paused; no rendered appearance acceptance claimed."}
+      ]
+    },
     {
       "id": "vdc-charcoal-is-not-black",
       "when": "2026-12-18T04:50:48.5426561+05:30",

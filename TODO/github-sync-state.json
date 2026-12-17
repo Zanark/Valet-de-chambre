@@ -252,6 +252,13 @@
       "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhSlGVw",
       "bodyHash": "5f7f3e351c2dd2fca10a7188401dfb824f5f346760016fd60fe744acd7cfe4e4",
       "status": "In Progress"
+    },
+    "38_DESKTOP_ENTRANCE_BLUR.todo": {
+      "issue": "https://github.com/Zanark/Valet-de-chambre/issues/37",
+      "number": 37,
+      "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhSlQTk",
+      "bodyHash": "e37642bf1bfbb595d89207f07c2d200dc68dcccfcc30596c37faa06994de0033",
+      "status": "In Progress"
     }
   },
   "project": {

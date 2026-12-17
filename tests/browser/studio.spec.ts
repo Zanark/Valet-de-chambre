@@ -620,7 +620,8 @@ test('magazine entrance opens a centered photographic outfit with matching title
   expect(magazine!.width / magazine!.height).toBeCloseTo(2 / 3, 2);
   expect(magazine!.x + magazine!.width / 2).toBeCloseTo(page.viewportSize()!.width / 2, 0);
   await expect(page.locator('.cover-photo img')).toHaveAttribute('src', /butler-cover/);
-  expect(await page.locator('.cover').evaluate(node => getComputedStyle(node, '::before').filter)).toBe('none');
+  expect(await page.locator('.cover').evaluate(node => getComputedStyle(node, '::before').filter)).toBe(
+    page.viewportSize()!.width > 700 ? 'blur(35px)' : 'none');
   const iconPath = await page.locator('link[rel=icon]').getAttribute('href');
   const icon = await page.request.get(new URL(iconPath!, page.url()).href);
   expect(icon.ok()).toBe(true);
@@ -658,7 +659,7 @@ test('magazine entrance opens a centered photographic outfit with matching title
   expect(errors).toEqual([]); await bounds(page);
 });
 
-test('cover fills the viewport and stays centered across wide desktop breakpoints', async ({ page }) => {
+test('entrance keeps its desktop surround blurred and its centered magazine sharp', async ({ page }) => {
   await page.goto('./');
   for (const viewport of [
     { width: 1599, height: 900 },
@@ -675,8 +676,27 @@ test('cover fills the viewport and stays centered across wide desktop breakpoint
     expect(magazine!.x + magazine!.width / 2).toBeCloseTo(viewport.width / 2, 0);
     expect(magazine!.y + magazine!.height / 2).toBeCloseTo(viewport.height / 2, 0);
     expect(magazine!.width / magazine!.height).toBeCloseTo(2 / 3, 2);
+    const layers = await page.locator('.cover').evaluate(node => ({
+      background: getComputedStyle(node, '::before').backgroundImage,
+      blur: getComputedStyle(node, '::before').filter,
+      pointerEvents: getComputedStyle(node, '::before').pointerEvents,
+      coverFilter: getComputedStyle(node).filter,
+      magazineFilter: getComputedStyle(node.querySelector('.cover-issue')!).filter,
+    }));
+    expect(layers.background).toContain('butler-cover-640.webp');
+    expect(layers.blur).toMatch(/^blur\([1-9]/);
+    expect(layers.pointerEvents).toBe('none');
+    expect(layers.coverFilter).toBe('none');
+    expect(layers.magazineFilter).toBe('none');
     await bounds(page);
   }
+  await page.setViewportSize({ width: 390, height: 844 });
+  expect(await page.locator('.cover').evaluate(node => getComputedStyle(node, '::before').filter)).toBe('none');
+  await expect(page.locator('.cover-photo img')).toBeVisible();
+  await bounds(page);
+  await page.locator('.cover-enter').focus();
+  await page.keyboard.press('Enter');
+  await expect(page.locator('.cover')).toBeHidden();
 });
 
 test('cover foreground protects the head and bow tie while revealing the L beside the face', async ({ page }) => {

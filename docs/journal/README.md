@@ -5,7 +5,17 @@ It preserves the actual brief, attempts, failures, decisions and limits as a
 readable project story for later video-script research.
 
 Canonical editable input: [manuscript.json](manuscript.json).
-The working manuscript now contains fifty-five entries, cutoff
+The working manuscript now contains fifty-six entries, cutoff
+2026-12-18T05:01:41.7513335+05:30, edition v40-the-blur-belongs-here.
+The newest scene restores the desktop entrance's blurred butler surround
+without blurring its sharp portrait or putting padded blur back inside
+individual outfit previews. The actual later solid-background override is
+limited to narrow screens; a clipped, noninteractive background layer returns
+on desktop. Existing entrance regression sources are updated, not run.
+Application/browser/release and new PDF qualification remain paused.
+This is manuscript source, not a new rendered edition.
+
+The preceding scene has cutoff
 2026-12-18T04:50:48.5426561+05:30, edition v39-charcoal-is-not-black.
 The newest scene adds the owner's deep charcoal cargos, same design as black
 but lighter very dark grey. Existing cargo options gain a distinct owned ID;

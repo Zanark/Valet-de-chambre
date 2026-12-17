@@ -5,6 +5,10 @@ adds explicitly requested behavior after this completed visual-only release.
 Its collection scrolling and restored layer cards supersede those parts below;
 they are not retroactive claims about this release's unchanged runtime code.
 
+The [18 December entrance correction](#desktop-entrance-surround) also
+supersedes this historical release's solid desktop cover surround, not its
+sharp portrait or the current close-fitting outfit previews.
+
 The 17 December 2026 brief is explicitly visual-only: use the owner's two
 luxury-menswear design boards to restyle the existing wardrobe, without
 changing its behavior. Commerce in the references is not a request for new
@@ -88,3 +92,25 @@ The first attempted verification command stopped at a PowerShell parsing error
 before executing; corrected sequencing then ran the actual checks above.
 Owner aesthetic acceptance and further book/journal PDF production/review
 remain separate.
+
+## Desktop entrance surround
+
+On 18 December the owner explicitly requested the liked blurred background
+back on the desktop front entrance. This is different from the earlier
+rejection of blurred empty space inside individual outfit previews.
+
+The original `.cover::before` already supplied the butler photograph and
+35px blur. A later rule in the same stylesheet deliberately replaced both
+with solid charcoal. That solid override now applies only at700px and below.
+Above that width the separate photographic layer returns, overscanned105px
+inside the clipped entrance so its filter edges stay outside the viewport.
+It remains behind the sharp centered2:3 magazine and ignores pointer events.
+Typography, entry action, mobile surround and interior outfit layout do not
+change; no new animation, image generation or private-state migration occurs.
+
+The existing wide-entrance browser source now checks the photographic blur,
+unfiltered cover/magazine, pointer pass-through, narrow fallback and keyboard
+entry. Its earlier intentional no-blur expectation is updated. These cases
+are authored, not run: application/browser/release checks and new PDF work
+remain owner-paused. Source restoration is not visual acceptance or an
+observed Pages deployment.

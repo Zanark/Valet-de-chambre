@@ -28,6 +28,16 @@ images. Reference image files and raw chat are deliberately omitted from the
 public corpus; public facts are the garment descriptions and explicit V1 limits.
 No private cross-project architecture or social content is a source.
 
+S53 - Desktop entrance surround, 18 December2026, working source after002b0ff:
+`src/viewport.css` entrance pseudo-element and narrow solid override,
+`tests/browser/studio.spec.ts` entrance cases and
+`docs/EDITORIAL-REDESIGN.md` Desktop entrance surround. Supports the owner's
+entrance-only restoration request, actual later-rule cascade cause,
+independent photographic blur/overscan, unfiltered centered magazine and
+preserved narrow/interior treatment. Existing browser source extended, not
+run; source inspection is not rendered appearance, runtime qualification,
+owner acceptance or observed deployment. New PDF qualification stays paused.
+
 S52 - Deep charcoal cargos, 18 December2026, working source after571f7dc:
 wardrobe's deep-charcoal-cargos record, shared cargo illustration, public
 flat SVG, editorialPath, existing dynamic selectors and extended regression
