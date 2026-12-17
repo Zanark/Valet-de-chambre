@@ -41,6 +41,11 @@ The actual 2/3 selector failure and46/47 expanded empty-Saved assertion are
 retained: that320x568 overflow is unchanged without the new glass block.
 Exact-source publication, owner visual acceptance and deferred PDF review
 remain separate from local evidence.
+Subsequent sourcead7e6af9cb209242a28f903d47ca70e818f5cc0f passes exact
+hosted50040934847/Pages and all47 independent public Edge cases together.
+Eight selected served resources match its actual300-file Linux artifact;
+the receipt pins the archive hash and exact comparison scope. Compiled
+JavaScript content remains byte-identical despite its changed Vite filename.
 
 S31 - Personal outfit ratings, 17 December 2026:
 `src/life.ts` (`rateOutfit`, `validateLife`), `src/tools.ts`

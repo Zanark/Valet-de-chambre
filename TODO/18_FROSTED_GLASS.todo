@@ -1,6 +1,6 @@
 # Readable frosted-glass wardrobe
 
-Status: IN_PROGRESS
+Status: DONE
 Milestone: Transfer the website glass reference without fogging the clothes
 Dependencies: Completed 11, 16 and 17; preserve the current editorial workflows.
 Purpose: Add a restrained frosted material, readable ink and comfortable rhythm
@@ -29,12 +29,20 @@ assertion found728px overflow, unchanged after removing the new glass block.
 That unrelated existing limitation stays explicit; the new responsive test
 targets workspace/random/dialog behavior, not an unimplemented empty-state
 repair. Final build/30 units/all47 local Edge cases pass together.
-Exact-source public qualification remains pending.
+Sourcead7e6af9cb209242a28f903d47ca70e818f5cc0f passes exact hosted
+50040934847/Pages and all47 independent public Edge cases together.
+Eight selected served resources match the actual300-file Linux artifact,
+SHA256bc52dc314ab731fcb34c2cb2bd168fb90ce976c2b07ea0141dbc061d95c830c9.
+Actual JS body SHA256 remains identical despite the changed Vite filename.
+Book/S32 and35-scene v19 source current; native validator35/20 passes.
+No new imagery, visual acceptance or renewed PDF review is claimed.
 Completion log:
 - 2026-12-17, 16:26 IST - Owner requests the MeshBoard website-glass reference
   be understood and applied to VALET. Styling-only implementation preserves
   all runtime TypeScript, inventory and images; no opacity slider is added.
 - 2026-12-17, 16:45 IST - All47 local browser cases pass together.
   Issue17 Open/Project22 In Progress independently verified by sync.
+- 2026-12-17, 16:58 IST - Exact-source hosted/Pages, all47 public cases
+  and eight actual-artifact comparisons pass; delivery complete.
 
 GitHub issue: https://github.com/Zanark/Valet-de-chambre/issues/17

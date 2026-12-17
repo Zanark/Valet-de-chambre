@@ -92,3 +92,25 @@ cases; the empty-Saved limitation above is explicit. Exact-source public
 qualification remains pending at this local checkpoint. No new image viewing,
 human visual acceptance, physical-device/Safari/screen-reader qualification
 or renewed book/journal PDF review is claimed.
+
+## Exact-source public qualification
+
+Source `ad7e6af9cb209242a28f903d47ca70e818f5cc0f` passes exact hosted
+run `50040934847`, including its independent Chromium suite and Pages deploy.
+All 47 independent public Edge cases pass together in one uninterrupted
+3.3-minute run. The three new material cases run against the actual deployed
+CSS; existing private scores, recovery, galleries and all160 image decodes
+also pass. This does not qualify the pre-existing empty-Saved limitation.
+
+The actual successful Linux Pages archive contains300 files, SHA256
+`bc52dc314ab731fcb34c2cb2bd168fb90ce976c2b07ea0141dbc061d95c830c9`.
+Eight selected served resources match that artifact: index, compiled CSS/JS,
+three provenance/manifest documents and two representative previews.
+This is not a renewed216-resource or visual-image review.
+
+The compiled JavaScript body remains121006 bytes with SHA256
+`09ec65ad654af73e355c7d5b6d0177b537487f8a203bd505312fdc515a2c3be0`,
+identical to the personal-rating release. Its Vite filename changes from
+`index-Og2JpiW_.js` to `index-Y9ALDWdx.js`; comparing the old filename first
+would falsely suggest changed code. Actual content hashes establish this
+boundary. Tracking completion and owner visual acceptance remain distinct.
