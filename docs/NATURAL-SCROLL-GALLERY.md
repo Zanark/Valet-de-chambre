@@ -91,3 +91,36 @@ identity scene to a fashion source absent from that scene's evidence. That
 unsupported inclusion is removed; its actual combination receipt and
 historical narrative are unchanged. This is source validation, not a
 rendered or newly reviewed PDF.
+
+## Exact-source public qualification
+
+Source `ab7e8855eb8d799c4727b2858addac868d5b6322` passes
+[hosted run50023349958](https://github.com/Zanark/Valet-de-chambre/actions/runs/50023349958)
+including build, units, Chromium browser checks and Pages deployment.
+The actual successful Pages artifact contains300 files; its SHA256 is
+`064ad6b92c97bb70e905d97661fff3c88e7da027e265385d424ef629e21420d0`.
+This is the Linux artifact, not an assumed Windows byte reference.
+
+All38 independent public Edge cases then pass in one uninterrupted run,
+including actual gallery wheel/keyboard selection, preserved private
+workflows, scores, masks and all160 preview decodes. The existing explicit
+120-second per-case public allowance covers the84-second all-preview case.
+All216 selected served runtime, preview, source/mask and metadata resources
+match that artifact exactly. This does not claim all300 files were fetched
+independently from Pages.
+
+The same nine public production states pass bounds, visible-image decoding
+and page/resource-error checks. Five captures equal the inspected local
+pixels exactly. Desktop single-top and phone-layer images differ by at most
+1/255 per channel; tablet-end and dark-phone Combine captures differ by at
+most37/255 and16/255 respectively and are **not** called pixel-identical.
+Identical resource bytes and passing geometry/interaction checks do not
+make every screenshot byte-identical. No additional image view or claimed
+cause for those differences is substituted for actual evidence.
+
+The live correction is at https://zanark.github.io/Valet-de-chambre/.
+Both visual galleries now scroll; other measured tools keep their prior
+contract. Workstream16/issue15 is Closed with Project22 Done. Independent
+GraphQL readback verifies all15 finite issue/items Closed/Done and no
+additional page. Appearance acceptance and the explicitly deferred
+book/journal PDF review remain separate.

@@ -9,6 +9,14 @@ Tasks:
 Acceptance criteria: Evidence and human approval stay separate.
 Completion evidence: This ledger is perpetual, excluded from feature issue sync.
 Completion log:
+- 2026-12-17, 15:19 IST: Sourceab7e8855eb8d799c4727b2858addac868d5b6322
+  passes exact hosted50023349958/Pages and all38 independent public Edge
+  cases in one run. All216 resources match the actual successful300-file
+  Linux artifact. Nine public states pass geometry/decode/errors; five
+  pixel-identical to inspected local captures, two differ by at most1/255,
+  two Combine captures differ by at most37/255 and are not called exact.
+  No additional image inspection or owner appearance acceptance claimed.
+  Book/S30 and33-scene story source current; PDF review remains deferred.
 - 2026-12-17, 15:04 IST: Owner's14:47 correction extends scrolling to
   Combine, removes its pager/dropdown and aligns full-width3:4 cards.
   Seamless daylight/low floor shadows replace the rejected angular setting.

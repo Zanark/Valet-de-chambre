@@ -6,14 +6,18 @@ readable project story for later video-script research.
 
 Canonical editable input: [manuscript.json](manuscript.json).
 The working manuscript now contains thirty-three entries, cutoff
-2026-12-17T15:10:42.102602+05:30. The newest scene follows the owner's
+2026-12-17T15:22:51.924374+05:30. The newest scene follows the owner's
 rejection of the abstract setting and surviving Combine page picker.
 It preserves the continuous gallery, aligned portrait cards, quieter daylight
 and actual85px selection jump from changing trailing text. The corrected
 candidate passes build/27 units/all38 local cases together; nine production
 views pass checks and their one labelled contact sheet was inspected.
-Public delivery remains pending at this checkpoint. No new image generation,
-clothing assessment, owner appearance approval or renewed PDF qualification.
+It preserves that local checkpoint's uncertainty, then records exact-source
+ab7e885/hosted50023349958/Pages, all38 public cases together and216 exact
+selected-resource comparisons. Nine public states pass checks; five capture
+comparisons are exact and four separately bounded, not called identical.
+No new image generation, clothing assessment, owner appearance approval or
+renewed PDF qualification is claimed.
 The preceding scene follows the owner's
 request for Copilot fashion scores into a reusable skill, 160 authored
 assessments and the distinction between an illustrated reference and an

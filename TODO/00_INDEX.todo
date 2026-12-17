@@ -1,6 +1,6 @@
 # Valet de chambre workstreams
 
-Status: IN_PROGRESS
+Status: DONE
 Milestone: Continuous Combine gallery and restrained daylight studio
 Dependencies: None
 Purpose: Keep delivery, evidence and unfinished work visible.
@@ -26,6 +26,12 @@ Completion evidence: See individual workstreams; technical evidence is not human
 Completion log: 2026-12-15 - V1 implemented and publicly deployed; separate
 reviewed engineering book and launch journal produced. User aesthetic and
 physical-fit acceptance are not implied.
+- 2026-12-17, 15:19 IST - Continuous Combine/gallery correction ab7e885
+  passes exact hosted50023349958/Pages, all38 public cases together and216
+  actual-artifact resource comparisons. Nine public states checked, one
+  earlier local contact inspected. Five captures match exactly; remaining
+  pixel differences bounded separately. Book/S30 and33-scene source current;
+  no new garments, scores, owner appearance approval or PDF proof claimed.
 - 2026-12-17, 13:40 IST - AI fashion-score source81b6db6 passes exact hosted
   50006538510/Pages, all37 public cases in one run and216 artifact-matching
   resources. All160 pictures/178 identities reviewed metadata-first; unknown

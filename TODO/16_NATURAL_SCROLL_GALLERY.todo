@@ -1,6 +1,6 @@
 # Natural studio and continuous style gallery
 
-Status: IN_PROGRESS
+Status: DONE
 Milestone: Correct the rejected abstract setting and Combine pagination
 Dependencies: Completed 12, 14 and 15; preserve their layering, images and scores.
 Purpose: Make Combine a genuine vertical visual gallery and simplify the
@@ -24,12 +24,19 @@ in one run. Nine isolated production captures pass bounds, visible-image
 decoding and resource/error checks; their single labelled contact was inspected.
 First full run37/38 exposed a real85px selection jump from changing trailing
 summary text; moving it above cards preserves the native visual scroll anchor.
-Public qualification remains pending. See docs/NATURAL-SCROLL-GALLERY.md.
+Sourceab7e8855eb8d799c4727b2858addac868d5b6322 passes exact hosted
+50023349958/Pages, all38 independent public Edge cases in one run and216
+resources matching the actual successful300-file Linux artifact. Nine public
+states pass checks; five are pixel-identical to local, others not claimed exact.
+See docs/NATURAL-SCROLL-GALLERY.md; appearance/PDF acceptance stays separate.
 Completion log:
 - 2026-12-17, 14:47 IST - Owner rejects abstract background and reports that
   Combine still exposes section pagination instead of the requested scrolling.
 - 2026-12-17, 15:04 IST - Complete local gates and nine-state production
   review pass; issue15 is open/Project22 In Progress. Appearance approval
   and deferred book/journal PDF review remain separate.
+- 2026-12-17, 15:19 IST - Exact-source hosted/Pages, all38 public cases
+  and216 actual-artifact resource comparisons pass; public gallery and
+  studio states checked. No new imagery, garment facts or score judgments.
 
 GitHub issue: https://github.com/Zanark/Valet-de-chambre/issues/15

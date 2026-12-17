@@ -39,6 +39,10 @@ correction preserves the focused card's viewport position across five sizes.
 No new garment images, clothing assessments, inventory or data migration.
 The linked receipt distinguishes focused checks from final/public evidence
 and mechanical qualification from owner appearance acceptance.
+Sourceab7e885 passes hosted50023349958/Pages, all38 public Edge cases and
+216 exact selected-resource comparisons against the actual Linux artifact.
+Nine public views are mechanically checked, not nine extra visual reviews;
+the receipt records five exact and four nonidentical capture comparisons.
 
 S29 - AI-authored fashion scores, 17 December 2026:
 `.github/skills/fashion-scoring/SKILL.md`, `src/fashion-score-data.ts`,
