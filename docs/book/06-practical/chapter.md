@@ -27,6 +27,14 @@ not automatically segmented: the model-free guarantee describes the supplied
 defaults, not unseen private uploads. This new browser scenario is authored,
 not executed under the continuing qualification pause.
 
+The next inventory addition exercises that separation without changing the
+screen: deep charcoal cargos use the same pocket/leg design as black, with
+a lighter approximate very-dark-grey fill. Their distinct garment ID grows
+the existing cargo dropdown, not the number of style overviews. A rating
+for black cannot become the charcoal rating merely because their silhouettes
+match. The new bottom is valid for exact private records and agent requests,
+but its outfit photographs and authored scores remain pending [S52].
+
 The magazine's fictional people look photographic. That does not make them
 photographs of the owner. The single-view edition recolours the central preview,
 but does not reconstruct the selected garment's fabric or construction. The

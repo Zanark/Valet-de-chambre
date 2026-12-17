@@ -5,7 +5,7 @@ import { bounds, choosePieces, click, enter, openStyle, screen } from './viewpor
 test('Collection shows garments without models while outfit editorials keep their model photographs', async ({ page }) => {
   await page.goto('./'); await enter(page);
   const garments = page.locator('#garments .garment-card img');
-  await expect(garments).toHaveCount(14);
+  await expect(garments).toHaveCount(15);
   for (const image of await garments.all()) {
     await expect(image).toHaveAttribute('src', /^data:image\/svg\+xml;charset=UTF-8,/);
     await expect(image).toHaveAttribute('alt', 'Approximate garment-only illustration');
@@ -108,6 +108,13 @@ test('trouser colours stay inside each family and type, with honest pending sele
   await click(page, page.locator('[data-style=half-denim]'));
   await expect(page.locator('#selected-look')).toContainText('Light-grey plain denim');
   await expect(page.locator('#look-photo img')).toHaveCount(0);
+  await (await screen(page, cargo)).selectOption('deep-charcoal-cargos');
+  await expect(page.locator('.style-overview')).toHaveCount(4);
+  await expect(page.locator('[data-style=half-cargos]')).toContainText('Deep charcoal cargo trousers');
+  await expect(page.locator('[data-style=half-cargos] .fashion-score')).toHaveAttribute('data-score-basis', 'pending');
+  await click(page, page.locator('[data-style=half-cargos]'));
+  await expect(page.locator('#selected-look [data-selected-piece=deep-charcoal-cargos]')).toHaveCount(1);
+  await expect(page.locator('#look-photo img,#look-rating .fashion-score')).toHaveCount(0);
   await (await screen(page, cargo)).selectOption('black-cargos');
   await click(page, page.locator('[data-style=half-cargos]'));
   await expect(page.locator('#look-photo img')).toHaveAttribute('src', /covers\/charcoal-half-sleeve--black-cargos--untucked\.webp\?v=[a-f0-9]{12}$/);

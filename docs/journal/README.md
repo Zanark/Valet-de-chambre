@@ -5,7 +5,17 @@ It preserves the actual brief, attempts, failures, decisions and limits as a
 readable project story for later video-script research.
 
 Canonical editable input: [manuscript.json](manuscript.json).
-The working manuscript now contains fifty-four entries, cutoff
+The working manuscript now contains fifty-five entries, cutoff
+2026-12-18T04:50:48.5426561+05:30, edition v39-charcoal-is-not-black.
+The newest scene adds the owner's deep charcoal cargos, same design as black
+but lighter very dark grey. Existing cargo options gain a distinct owned ID;
+black images/ratings are not inherited and no extra style is created.
+Fifteen garments/fifty standalone pairs/517 supported identities remain
+separate from207 assessments/57 paired editorials. One private-identity domain
+case and extended pending/browser/count sources are authored, not run; static
+SVG XML readback does not resume application/release/PDF qualification.
+
+The preceding scene has cutoff
 2026-12-18T04:41:02.8021719+05:30, edition v38-the-clothes-without-the-person.
 The newest scene separates individual clothes from complete outfit pictures:
 Collection and the selected-piece rail use garment-only default illustrations,

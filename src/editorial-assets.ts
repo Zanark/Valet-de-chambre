@@ -3,7 +3,7 @@ import publishedRevisions from './editorial-image-revisions.json';
 const revisions: Record<string, string> = publishedRevisions;
 
 export function editorialPath(name: string): string {
-  return `editorial/${name}.${name === 'olive-cargos' || name === 'light-grey-jeans' ? 'svg' : 'webp'}`;
+  return `editorial/${name}.${name === 'olive-cargos' || name === 'light-grey-jeans' || name === 'deep-charcoal-cargos' ? 'svg' : 'webp'}`;
 }
 
 export function editorialAsset(name: string): string {

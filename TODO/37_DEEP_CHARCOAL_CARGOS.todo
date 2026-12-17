@@ -1,0 +1,25 @@
+# Deep charcoal cargo trousers
+
+Status: IN_PROGRESS
+Milestone: Separate owned very-dark-grey cargo colour within existing styles
+Dependencies: 33 trouser colours; 35 style-first discovery; 36 garment-only Collection
+Purpose: Add the owner's deep charcoal cargos without changing black cargos or inventing outfit imagery.
+Tasks:
+- Register deep-charcoal-cargos, lighter very dark grey, same utility-pocket/straight-leg design as black cargos.
+- Keep unknown size; derive the garment-only Collection thumbnail from shared cargo geometry.
+- Include the new colour in existing cargo selectors without adding style overview cards.
+- Provide a public-safe approximate garment reference for selected-only combination requests.
+- Preserve black identities/private records and keep exact charcoal outfits valid but image/assessment pending.
+- Maintain coupled regression sources, guides/book/journal and actual issue/Project tracking.
+Acceptance criteria:
+- Fifteen garments include five bottoms: black/deep-charcoal/olive cargos and blue/light-grey jeans.
+- Four overview styles/eight internal type templates remain; cargo selectors expose three owned colours.
+- New cargo design matches the black illustration's construction, with a visibly lighter approximate grey.
+- Fifty standalone pairs/517 supported identities retain separate exact ratings/saves and honest pending art/reviews.
+- Existing207 assessed identities/57 paired editorials and automatic recommendation pool remain unchanged.
+- Application/browser/release and new PDF qualification stay paused.
+Completion evidence: Source inspection, SVG XML and journal JSON readback only. One focused private-identity domain case authored; existing pending-colour, coverage and browser sources extended, not run. No physical colour/fit or browser appearance acceptance claimed.
+Completion log:
+- 2026-12-18 - Owner explicitly adds deep charcoal cargos, same design as black but lighter very dark grey. No new size, product photograph, outfit model image or assessment supplied.
+
+GitHub issue: https://github.com/Zanark/Valet-de-chambre/issues/36

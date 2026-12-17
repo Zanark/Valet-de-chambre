@@ -3,11 +3,11 @@
   "title": "A wardrobe, not a shopping list",
   "subtitle": "From a fitting room to a single-screen wardrobe",
   "author": "Valet de chambre development notebook",
-  "edition": "v38-the-clothes-without-the-person",
+  "edition": "v39-charcoal-is-not-black",
   "audience": "private-local",
   "displayOffset": "+05:30",
-  "cutoff": "2026-12-18T04:41:02.8021719+05:30",
-  "scopeNote": "The thirty-eighth notebook records the owner's garment-only Collection correction. The newest scene uses the actual04:41:02 source-authoring checkpoint, not an invented request time. Default individual thumbnails and the selected-piece rail now use local approximate flat garment illustrations, while complete outfit model photographs and private photo overrides remain. No actual product photo, exact recovered fabric/cut, new ownership or changed private identity is claimed. One browser scenario is authored, not run; application/browser/release and new PDF work remain owner-paused. Earlier style-first discovery and crop/casting/ownership scenes remain dated history. Private originals, captures, ratings, raw context and credentials stay excluded.",
+  "cutoff": "2026-12-18T04:50:48.5426561+05:30",
+  "scopeNote": "The thirty-ninth notebook adds the owner's explicitly owned deep charcoal cargos: the same design as black, in lighter very dark grey. The newest scene uses the actual04:50:48 source-authoring checkpoint, not an invented request time. The separate ID and approximate flat reference expand existing cargo options without another style or copied black rating/photo. Fifteen garments support fifty standalone pairs and517 exact identities;207 existing assessments/57 paired editorials remain. One private-identity domain case is authored and existing pending-colour/browser/count sources extended, not run. SVG XML and journal JSON readback are not application or visual qualification; application/browser/release and new PDF work remain owner-paused. Earlier garment-only, style-first and crop/casting/ownership scenes remain dated history. Private originals, captures, ratings, raw context and credentials stay excluded.",
   "sources": [
     {"id": "trouser-colours", "path": "docs/TROUSER-COLOURS.md", "description": "Explicit future-colour example, half-sleeve consolidation and later style-first disclosure; ribbed/full-sleeve texture choice with the prior Henley exception, independent options, unowned planned joggers, exact private versus published boundaries and unexecuted qualification."},
     {"id": "paired-covers", "path": "docs/EDITORIAL-COVERS.md", "description": "Explicit paired-art, compact-navbar, white-waffle and Indian-model corrections;57 clean/cover pairs, four family casts, retained historical receipts/keys, actual generation failures and paused qualification."},
@@ -45,6 +45,7 @@
     {"id": "layered", "path": "docs/LAYERED-COLLECTION.md", "description": "Three owned textured tops, layered styling, actual source/mask attempts, capacity fixes, future casting and bounded qualification."}
   ],
   "coverage": [
+    {"sourceId": "trouser-colours", "locator": "What to choose; Deep charcoal cargo trousers", "entryIds": ["vdc-charcoal-is-not-black"], "note": "Include the explicitly owned same-design/lighter-very-dark-grey cargo request; separate ID, unknown size, approximate colour/shared cargo silhouette and public SVG reference. Existing styles/options grow without duplicated overviews or black private-rating/artwork inheritance. Fifteen garments/fifty standalone pairs/517 supported identities versus207 assessed/57 paired editorials. One private-identity domain case and extended pending/browser/count sources authored, not run. Static SVG XML readback only; application/release/PDF qualification paused."},
     {"sourceId": "collection-builder", "locator": "Garments here, people in outfit previews", "entryIds": ["vdc-the-clothes-without-the-person"], "note": "Include the explicit garment-only individual Collection request, local SVG silhouette/texture cues and selected-piece reuse. Preserve complete model editorials and owner-supplied local photo overrides; no automatic segmentation or recovered exact product geometry. Existing selection/private identities and public files remain. One browser scenario authored, not run; no application/release/PDF qualification or visual acceptance."},
     {"sourceId": "trouser-colours", "locator": "One card per style, not per clothing variation", "entryIds": ["vdc-the-style-is-the-doorway"], "note": "Include the owner's single basic style card/View variants request and ribbed-as-regular-full-sleeve correction. Native collapsed disclosures separate discovery from exact clothing selection. Preserve the earlier explicitly allowed Henley distinction after an initial merge draft and visible correction. Six regular shirts, seven charcoal-layer inners and explicit olive/white layer constraints; four overviews/eight internal templates do not grow with garment/colour choices. Original private/art identities, pending colours and unowned jogger boundary survive. One domain/one browser scenario authored, not run; no application/release/PDF qualification."},
     {"sourceId": "trouser-colours", "locator": "One Oversized Half Sleeve gallery; Extension and evidence boundary", "entryIds": ["vdc-one-half-sleeve-gallery"], "note": "Include the owner's explicit duplicate-card rejection and suggested cargo-jogger type, with heavy-duty clarified as thick cloth rather than army styling. Explain six half-sleeve cards reduced to two active type cards with three owned-shirt colours, independent hems/trousers and view-only browsing. Preserve exact outfit/photo/score/private keys, selected-shirt reload and snapshots. Planned jogger metadata is not an owned garment or fabricated outfit; no colour/reference is invented. One domain/one browser scenario and updated count/paging expectations are authored, not run. No resumed application/release/PDF qualification or human acceptance."},
@@ -90,6 +91,22 @@
     {"sourceId": "layered", "locator": "What changed; images and actual attempts; state and capacity; qualification; publication", "entryIds": ["vdc-layered-live", "vdc-layered-collection"], "note": "Include unknown new sizes, inner/outer ownership distinction, four actual generation calls, lost brown sleeves, dark chroma holes, corrected fixtures, enlarged private capacities, new model preference, local qualification and later exact-source publication. Preserve the earlier entry's uncertainty and distinguish owner acceptance."}
   ],
   "entries": [
+    {
+      "id": "vdc-charcoal-is-not-black",
+      "when": "2026-12-18T04:50:48.5426561+05:30",
+      "heading": "Charcoal is not black",
+      "paragraphs": [
+        "The next bottom did not need a new style. The owner described deep charcoal cargo trousers: the same design as the black pair, just lighter, like very dark grey. This time the difference was explicitly a colour of an owned garment, not a proposed trouser type.",
+        "I added a separate deep-charcoal-cargos record, keeping its size unknown and its colour approximate. Collection reuses the same pocket and straight-leg drawing as black, while the existing cargo selectors pick up the additional colour. Four style overviews remain four; the wardrobe grows to fifteen garments without another gallery heading.",
+        "The similar silhouette does not make the records interchangeable. Black and charcoal keep different outfit keys, personal ratings and saved choices. A public garment-only SVG gives an agent a reference for the requested colour, but there are no new complete outfit photographs or authored assessments to borrow. Those combinations stay visibly pending rather than inheriting black's image or score.",
+        "The supported set now contains five hundred and seventeen exact identities, including the historical aliases, while the existing assessments and fifty-seven paired editorials stay unchanged. One focused private-rating/save case is authored, and the pending-colour and browser sources now include charcoal alongside the earlier colours. The SVG parses as a self-contained garment illustration. None of that is a browser or appearance result: application checks, release observation and new PDF work remain paused."
+      ],
+      "evidence": [{"sourceId": "trouser-colours", "locator": "Deep charcoal same-design owner addition; independent identities and pending artwork/assessment"}],
+      "capabilities": [
+        {"state": "implemented", "text": "Owned deep charcoal cargos with shared cargo design, lighter approximate grey, existing colour selectors and separate exact private identities."},
+        {"state": "planned", "text": "Exact-colour outfit model imagery/assessments and application/browser/release/new-PDF qualification remain pending."}
+      ]
+    },
     {
       "id": "vdc-the-clothes-without-the-person",
       "when": "2026-12-18T04:41:02.8021719+05:30",

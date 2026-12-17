@@ -6,7 +6,7 @@ source hashes; this register explains what those bytes support and do not suppor
 
 | ID | Source | Supports | Limit |
 |---|---|---|---|
-| S01 | `src/wardrobe.ts`: wardrobe, ownedCombinations, recommendations, describeOutfit, validOutfit | Fourteen current owned records, forty possible/ten curated standalone base pairs, exact owned layer membership, separate historical references and unknown sizes | No scientific color, attractiveness or fit guarantee; new trouser colours have no authored image/assessment yet |
+| S01 | `src/wardrobe.ts`: wardrobe, ownedCombinations, recommendations, describeOutfit, validOutfit | Fifteen current owned records, fifty possible/ten curated standalone base pairs, exact owned layer membership, separate historical references and unknown sizes | No scientific color, attractiveness or fit guarantee; new trouser colours have no authored image/assessment yet |
 | S02 | `src/main.ts`: wear, renderRecommendation, persist, photograph and image error handler | Magazine entry, selection-dependent palette preview, tabs and visible failures | A DOM update or realistic picture is not a physical fit check |
 | S03 | `src/studio.ts`: clothSurface, createFigure, setOutfit | Historical V1 ring meshes, named bones and ownership | Parked; not imported by the current UI |
 | S04 | `src/storage.ts`: loadPreferences, savePreferences | Validated browser-local preferences and surfaced errors | No cross-tab reconciliation or cross-device sync |
@@ -27,6 +27,17 @@ The initial garment scope comes from the owner's actual brief and seven supplied
 images. Reference image files and raw chat are deliberately omitted from the
 public corpus; public facts are the garment descriptions and explicit V1 limits.
 No private cross-project architecture or social content is a source.
+
+S52 - Deep charcoal cargos, 18 December2026, working source after571f7dc:
+wardrobe's deep-charcoal-cargos record, shared cargo illustration, public
+flat SVG, editorialPath, existing dynamic selectors and extended regression
+sources. Owner explicitly supplies same design as black cargos, lighter
+very dark grey; size stays unknown and colour is approximate. Supports15
+owned garments/50 standalone pairs/517 supported identities without changing
+the four styles,207 existing assessments or57 paired editorials. Exact
+private ratings/saves and pending art/review remain separate from black.
+SVG XML parsed and journal JSON read back; application/browser/release and
+PDF qualification remain paused, not inferred from source inspection.
 
 S51 - Garment-only individual thumbnails, 18 December2026, working source
 after86785c5: `src/garment-art.ts`, main garmentPhoto, Collection footer,

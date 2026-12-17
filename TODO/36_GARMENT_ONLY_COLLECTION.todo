@@ -12,7 +12,7 @@ Tasks:
 - Preserve selection, exact private identities, historical references and public image files.
 - Maintain regression source, technical book, separate journal and actual issue/Project tracking.
 Acceptance criteria:
-- All14 owned default Collection cards contain garment-only illustrations with an approximate-illustration label.
+- All owned default Collection cards contain garment-only illustrations with an approximate-illustration label.
 - Complete outfit magazine covers and clean Styles photographs still show the fictional models.
 - Local photo overrides, toggles, selected-piece rail and exact matching retain their existing behavior.
 - No new ownership, outfit, score or personal-data migration; old public assets remain.

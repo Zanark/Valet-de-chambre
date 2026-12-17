@@ -243,7 +243,14 @@
       "issue": "https://github.com/Zanark/Valet-de-chambre/issues/35",
       "number": 35,
       "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhSk-Vg",
-      "bodyHash": "d25933a23e5cbeca5a371422952ec0b68b70704c1d2d3fb911c73b6ec03664ad",
+      "bodyHash": "4bf4128215beb0f0ce306e137a54930ec49f15013d4fde2cbc5df84a51760544",
+      "status": "In Progress"
+    },
+    "37_DEEP_CHARCOAL_CARGOS.todo": {
+      "issue": "https://github.com/Zanark/Valet-de-chambre/issues/36",
+      "number": 36,
+      "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhSlGVw",
+      "bodyHash": "5f7f3e351c2dd2fca10a7188401dfb824f5f346760016fd60fe744acd7cfe4e4",
       "status": "In Progress"
     }
   },

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="480" viewBox="0 0 360 480" role="img" aria-labelledby="title desc">
+  <title id="title">Deep charcoal cargo trousers</title>
+  <desc id="desc">Approximate garment-only illustration. Same utility-pocket and straight-leg design as the black cargo trousers, in lighter very dark grey. Not a product photograph.</desc>
+  <rect width="360" height="480" fill="#eee9df"/>
+  <path d="M95 45H265L277 200 266 430 194 431 180 213 166 431 94 430 83 200Z" fill="#444444" stroke="#292b2c" stroke-opacity=".55" stroke-width="2.5" stroke-linejoin="round"/>
+  <g fill="none" stroke="#eee9df" stroke-opacity=".45" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M96 62H264M180 63V178M106 88 94 158M254 88 266 158M98 418H165M195 418H262M109 46V68M142 46V68M218 46V68M251 46V68"/>
+    <path d="M97 240H149V313H98M263 240H211V313H262M98 260H149M211 260H262"/>
+  </g>
+</svg>

@@ -10,9 +10,10 @@ Its new application/visual qualification is explicitly owner-deferred.
 The current [paired editorial covers](EDITORIAL-COVERS.md) provide57 clean
 gallery photographs and57 outfit-named preview covers, with a distinct fictional
 Indian model per style family and interactive scores below the portrait.
-Fourteen owned garments form forty standalone base pairs; ten remain curated.
+Fifteen owned garments form fifty standalone base pairs; ten remain curated.
 The [trouser-colour controls](TROUSER-COLOURS.md) keep cargo and plain-denim
-colours inside existing style families. Olive cargos and light-grey denim are
+colours inside existing style families. Deep charcoal cargos share the black
+cargo design in a lighter very dark grey. They, olive cargos and light-grey denim are
 selectable with approximate flat illustrations, but their outfit photographs
 and assessments remain explicitly pending rather than borrowing black/blue art.
 Styles now shows **one overview per style**. Open **View variants** for

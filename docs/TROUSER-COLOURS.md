@@ -14,7 +14,7 @@ Inside, each existing family has two native trouser-colour controls:
 
 | Trouser type | Current colours |
 |---|---|
-| Cargo trousers | Black, olive green |
+| Cargo trousers | Black, deep charcoal (very dark grey), olive green |
 | Plain denim | Washed blue, light grey |
 
 These are colour options inside the same four families, not new fashion
@@ -26,6 +26,15 @@ private rating and saved look do not change until a card is activated.
 Existing per-family hem and Skater outer controls remain separate.
 Selectors use actual garment IDs from `src/wardrobe.ts`, filtered by `model`,
 not an assumed list of two colours or a colour family's name.
+
+The owner next explicitly adds **Deep charcoal cargo trousers**: the same
+utility-pocket, straight-leg design as black cargos, but lighter very dark
+grey. `deep-charcoal-cargos` is a separate owned ID with unknown size and an
+approximate neutral `#444444`, not a rename/recolour of the black record.
+Collection uses the same garment-only cargo geometry; a public flat SVG
+supports selected-only agent requests. Existing styles simply gain the
+colour option. Exact outfits/private ratings remain distinct from black;
+their model photographs and authored assessments are pending, not borrowed.
 
 ### One card per style, not per clothing variation
 
@@ -98,8 +107,8 @@ restores the existing Carbon and cargo photograph and assessment.
 
 ## An outfit, an image and a review are different things
 
-Fourteen owned records produce forty standalone pairs. The full supported
-composition set now contains414 exact identities, including historical aliases,
+Fifteen owned records produce fifty standalone pairs. The full supported
+composition set now contains517 exact identities, including historical aliases,
 hems and compatible layers. Its207 existing assessed identities and57 paired
 owned editorials are not silently multiplied into new artwork or reviews.
 

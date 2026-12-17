@@ -1,10 +1,11 @@
 # Valet de chambre workstreams
 
 Status: IN_PROGRESS
-Milestone: Four style overviews with disclosed clothing variants,14 owned garments and57 paired editorials; qualification owner-deferred
+Milestone: Four style overviews with disclosed clothing variants,15 owned garments and57 paired editorials; qualification owner-deferred
 Dependencies: None
 Purpose: Keep delivery, evidence and unfinished work visible.
 Tasks:
+- 37_DEEP_CHARCOAL_CARGOS.todo - Same black-cargo design in lighter very dark grey; exact separate colour, pending outfit art/review.
 - 36_GARMENT_ONLY_COLLECTION.todo - Individual garment-only thumbnails; complete outfits retain model editorials.
 - 35_STYLE_FIRST_GALLERY.todo - One overview per style; ribbed full sleeves inside clothing options, with native View variants and the established Henley exception.
 - 34_HALF_SLEEVE_VARIANTS.todo - One cargo/denim pair with shirt-colour selection; thick-fabric cargo-jogger slot explicitly outside inventory.

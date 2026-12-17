@@ -14,7 +14,7 @@ full sleeves share **Full-sleeve casual** with the smooth ones; ribbing stays
 texture, not another style. The earlier explicit Henley-neckline exception
 below remains. Four overviews disclose eight internal trouser-type templates
 with owned-shirt/texture, trouser-colour and hem/outer choices, plus the
-explicitly unowned planned jogger slot. Current inventory is14 garments.
+explicitly unowned planned jogger slot. Current inventory is15 garments.
 Exact private keys and the existing57 paired editorials are not merged.
 See [current interaction and evidence boundaries](TROUSER-COLOURS.md#one-card-per-style-not-per-clothing-variation);
 application/browser/release and new PDF qualification remain paused.
