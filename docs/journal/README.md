@@ -5,9 +5,14 @@ It preserves the actual brief, attempts, failures, decisions and limits as a
 readable project story for later video-script research.
 
 Canonical editable input: [manuscript.json](manuscript.json).
-The working manuscript now contains forty-five entries, cutoff
-2026-12-18T00:22:39.588800+05:30, edition v29-the-wardrobe-gets-a-room.
-The newest scene corrects the earlier builder's actual mistake: the owner
+The working manuscript now contains forty-six entries, cutoff
+2026-12-18T00:53:45.990533+05:30, edition v30-the-sun-moves-again.
+The newest scene follows the explicit Career OS sunrise/sunset request into
+the actual orbit and current palette-veil adaptation. Rapid changes, static
+hydration and instant accessibility alternatives remain separate from the
+saved choice. Only VALET changes; regression source is authored, not executed.
+
+The preceding scene corrects the earlier builder's actual mistake: the owner
 identified the same white/charcoal/cargo outfit across two panels, so shared
 owned membership now connects them while preserving private keys. Olive
 joins Collection. The next direction brings52 individual full-room fashion

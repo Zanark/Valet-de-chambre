@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { bounds, click, enter, openOptions } from './viewport-helpers';
+import { bounds, click, enter, openOptions, setTheme } from './viewport-helpers';
 
 async function material(page: Page) {
   return page.locator('.wardrobe').evaluate(element => {
@@ -53,8 +53,8 @@ async function probe(page: Page): Promise<number[][]> {
 
 test('frost actually softens backdrop pixels while sharp ink retains contrast in both themes', async ({ page }) => {
   await page.goto('./'); await enter(page);
-  for (const theme of ['light', 'dark']) {
-    if (await page.locator('html').getAttribute('data-theme') !== theme) await page.locator('#theme').click();
+  for (const theme of ['light', 'dark'] as const) {
+    await setTheme(page, theme);
     const style = await material(page);
     expect(style.filter).toContain('blur(24px)');
     expect(style.foregroundFilter).toBe('none'); expect(style.opacity).toBe('1');
@@ -134,8 +134,8 @@ test('glass preserves responsive galleries, photo clarity and frosted keyboard-a
   await page.goto('./'); await enter(page);
   for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 }, { width: 320, height: 568 }, { width: 844, height: 390 }]) {
     await page.setViewportSize(viewport);
-    for (const theme of ['light', 'dark']) {
-      if (await page.locator('html').getAttribute('data-theme') !== theme) await page.locator('#theme').click();
+    for (const theme of ['light', 'dark'] as const) {
+      await setTheme(page, theme);
       await page.locator('.tabs [data-nav=studio]').click();
       for (const panel of ['wardrobe', 'combinations', 'stylist']) {
         await page.locator(`.panel-tabs [data-panel=${panel}]`).click(); await bounds(page);
@@ -156,8 +156,8 @@ test('glass preserves responsive galleries, photo clarity and frosted keyboard-a
 test('rating and export dialogs fit their content instead of filling a tall viewport', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 1200 });
   await page.goto('./'); await enter(page);
-  for (const theme of ['light', 'dark']) {
-    if (await page.locator('html').getAttribute('data-theme') !== theme) await page.locator('#theme').click();
+  for (const theme of ['light', 'dark'] as const) {
+    await setTheme(page, theme);
     for (const [action, id] of [
       ['#look-rating button.personal-rating', '#personal-rating-dialog'],
       ['#look-rating button.fashion-score', '#fashion-dialog'],
@@ -211,8 +211,8 @@ test('Collection is three columns where comfortable and panel labels share the n
 
 test('cards, controls and preview use the same material without extra opaque frames', async ({ page }) => {
   await page.goto('./'); await enter(page);
-  for (const theme of ['light', 'dark']) {
-    if (await page.locator('html').getAttribute('data-theme') !== theme) await page.locator('#theme').click();
+  for (const theme of ['light', 'dark'] as const) {
+    await setTheme(page, theme);
     await page.locator('button[data-panel=wardrobe]').click();
     const presentation = await page.evaluate(() => {
       const style = (selector: string) => getComputedStyle(document.querySelector(selector)!);

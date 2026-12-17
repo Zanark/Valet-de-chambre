@@ -28,6 +28,17 @@ images. Reference image files and raw chat are deliberately omitted from the
 public corpus; public facts are the garment descriptions and explicit V1 limits.
 No private cross-project architecture or social content is a source.
 
+S43 - Career OS sunrise/sunset,18 December2026, source authoring checkpoint:
+`src/theme-toggle.ts`, `src/theme-toggle.css`, `src/palette-transition.ts`,
+their `main.ts` integration and authored unit/browser regressions. Read-only
+reference: CareerHQ HEAD `eb0a338b0b42444e89deaaffee0c179511b7a677`,
+`ThemeToggle.tsx`, `sunCycle.ts`, `useTheme.ts` and palette-transition sources.
+Supports the actual1200ms continuing orbit,1400ms pointer-inert palette veil,
+interrupted phase recovery, latest-choice persistence and instant
+reduced-motion/forced-colour behavior. No sibling files are changed. This
+maintains the author's explicit validation pause: tests are authored, not run;
+no browser, deployment, renewed PDF or human appearance qualification.
+
 S42 - Owned room editorials and interface controls, working source after a4a4c38:
 `docs/EDITORIAL-ROOMS.md`, `src/editorial-ui.ts`, its stylesheet,
 `src/storage.ts` and the photographic stage rules support the new burger,

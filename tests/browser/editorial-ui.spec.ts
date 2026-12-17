@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { bounds, choosePieces, click, enter, openOptions } from './viewport-helpers';
+import { bounds, choosePieces, click, enter, openOptions, setTheme } from './viewport-helpers';
 
 async function surface(page: Page) {
   return page.evaluate(() => {
@@ -48,6 +48,7 @@ test('options support keyboard entry, Escape, outside dismissal and dialog retur
   await page.locator('#theme').click();
   await expect(panel).toBeHidden();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+  await expect(page.locator('.palette-veil')).toHaveCount(0);
   await expect(page.locator('#look-photo img')).toHaveAttribute('src', image!);
   for (const [action, dialog] of [['#about-button', '#about-dialog'], ['#export-data', '#export-dialog']]) {
     await openOptions(page);
@@ -63,8 +64,8 @@ test('options support keyboard entry, Escape, outside dismissal and dialog retur
 
 test('0%, default 100% and 200% change only glass strength and survive reloads in both themes', async ({ page }) => {
   await page.goto('./'); await enter(page);
-  for (const theme of ['light', 'dark']) {
-    if (await page.locator('html').getAttribute('data-theme') !== theme) await page.locator('#theme').click();
+  for (const theme of ['light', 'dark'] as const) {
+    await setTheme(page, theme);
     const baseline = await surface(page);
     for (const value of [100, 0, 200]) {
       await openOptions(page);

@@ -999,6 +999,46 @@ room or garment construction requires new image authoring, not a CSS light.
 Source S42 separates that authoring from deferred application/visual checks.
 [Return to Q12.](#ch06-q12)
 
+### Sunrise is transient motion, not the saved preference
+
+The owner's next explicit request selects the actual Career OS sunrise/sunset
+button. The read-only reference at CareerHQ
+`eb0a338b0b42444e89deaaffee0c179511b7a677` uses a1200ms orbit and a separate
+1400ms palette veil. That is newer than the CSS-only fade described in some
+other projects' historical examples. VALET adapts the present implementation,
+not an assumed universal theme widget.
+
+The sun leaves on the west/left and returns on the east/right. A continuing
+negative rotation gives that direction across repeated days. But computed CSS
+matrices forget full revolutions: a principal angle of170degrees may describe
+the current-190degree position. `unwrapSunAngle` recovers the matching phase
+inside the active interval before choosing the next endpoint. Simply adding
+another180degrees to the previous destination can create unwanted extra spins
+when the owner clicks again halfway through.
+
+For example, a computed170degree matrix during travel from-185to-540degrees
+means-190degrees, not a jump forward to170. The next light endpoint is-360.
+That worked case is encoded in the authored unit regression; it does not
+establish that a particular browser has rendered the expected intermediate sky.
+
+Keep three states distinct: the latest saved theme, the current painted palette
+and transient orbit travel. The existing preference callback records the latest
+choice immediately. A pointer-inert veil covers the palette change, then fades
+away; its rounded cutout leaves the animated sky visible. Rapid requests update
+the desired endpoint while the current fade completes instead of flashing to
+cancelled end states. A real failure finishes the requested palette and produces
+a visible notice rather than pretending that the animation succeeded.
+
+**Changed condition:** enable reduced motion halfway through sunset. Cancel
+temporary paint, snap the orbit and apply the latest choice immediately.
+Forced colors also switches instantly with a solid labelled button. Initial
+hydration sets a static stored state, not another sunrise. A new picture or
+personal rating has no place in this control's state. Regression sources now
+wait for actual palette completion before sampling settled colours; a fixed
+sleep would not establish that boundary. These are authored changes under the
+owner's application-validation pause, not newly executed motion/contrast proof.
+See S43.
+
 ## Six views, one consistent vocabulary
 
 `WardrobeTools` owns the tools' state, transient form/result state, asynchronous

@@ -1,0 +1,56 @@
+.sunrise-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  gap: 7px;
+  min-height: 44px;
+  padding: 5px 10px 5px 5px;
+  border: 1px solid var(--glass-edge);
+  border-radius: 24px;
+  background: var(--glass-control);
+  color: var(--ink);
+  isolation: isolate;
+}
+.sunrise-toggle:hover { border-color: var(--accent); }
+.sunrise-toggle:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+.sunrise-toggle .theme-toggle-label { width: 25px; font: 500 10px/1.5 var(--font-body); }
+.theme-scene { position: relative; display: block; width: 56px; height: 32px; border-radius: 18px; overflow: hidden; contain: layout paint; transform: translateZ(0); }
+.theme-sky { position: absolute; inset: 0; background: #192b32; }
+.theme-sky::before,.theme-sky::after { content: ""; position: absolute; inset: 0; }
+.theme-sky::before { background: #c6dce1; opacity: 1; }
+.theme-sky::after { background: radial-gradient(ellipse at 50% 100%, #d89c74, transparent 75%); opacity: .4; }
+.theme-orbit { position: absolute; left: 7px; top: 11px; width: 42px; height: 42px; transform: rotate(var(--theme-orbit-angle, 0deg)); transform-origin: 50% 50%; }
+.theme-sun { position: absolute; left: 11px; top: -10px; color: #f3cb83; }
+.theme-sun circle { stroke: #bd8054; stroke-width: 1.2px; }
+.theme-sun path { stroke: #bd8054; }
+.theme-moon { position: absolute; left: 13px; top: 34px; color: #f4f0e8; transform: rotate(180deg); }
+.theme-stars { position: absolute; inset: 0; color: #f4f0e8; opacity: 0; }
+.theme-clouds { position: absolute; inset: 0; color: #fcfaf2; opacity: 1; transform: translate(0,0); }
+.theme-water { position: absolute; bottom: -1px; left: 0; color: #638b87; }
+.sunrise-toggle[aria-pressed=true] .theme-clouds { opacity: 0; transform: translate(3px,2px); }
+.sunrise-toggle[aria-pressed=true] .theme-stars { opacity: .85; }
+.sunrise-toggle[aria-pressed=true] .theme-sky::before,
+.sunrise-toggle[aria-pressed=true] .theme-sky::after { opacity: 0; }
+.sunrise-toggle[data-motion] .theme-orbit { transition: transform var(--theme-motion-duration) cubic-bezier(.4,0,.2,1); }
+.sunrise-toggle[data-motion] .theme-stars,
+.sunrise-toggle[data-motion] .theme-sky::before,
+.sunrise-toggle[data-motion] .theme-sky::after { transition: opacity var(--theme-motion-duration) cubic-bezier(.4,0,.2,1); }
+.sunrise-toggle[data-motion] .theme-clouds { transition: opacity var(--theme-motion-duration) cubic-bezier(.4,0,.2,1),transform var(--theme-motion-duration) cubic-bezier(.4,0,.2,1); }
+.palette-veil { position: fixed; inset: 0; background: #1b211e; pointer-events: none; z-index: 2147483647; opacity: 0; will-change: opacity; }
+@media(max-width:760px) {
+  .sunrise-toggle .theme-toggle-label { display: none; }
+  .sunrise-toggle { width: 68px; padding: 5px; }
+}
+@media(prefers-reduced-motion:reduce),(forced-colors:active) {
+  .sunrise-toggle *,.sunrise-toggle *::before,.sunrise-toggle *::after { transition: none!important; animation: none!important; }
+  .palette-veil { display: none; }
+}
+@media(prefers-reduced-transparency:reduce) { .sunrise-toggle { background: var(--panel); } }
+@media(forced-colors:active) {
+  .sunrise-toggle { background: ButtonFace; color: ButtonText; border-color: ButtonText; }
+  .sunrise-toggle:focus-visible { outline-color: Highlight; }
+  .sunrise-toggle .theme-scene { display: none; }
+  .sunrise-toggle .theme-toggle-label { display: inline; }
+}
+@media print { .sunrise-toggle,.palette-veil { display: none; } }

@@ -1,0 +1,25 @@
+# Career OS sunrise and sunset
+
+Status: IN_PROGRESS
+Milestone: The actual Career OS orbit and smooth page transition, adapted to VALET
+Dependencies: 27 editorial navbar and material controls
+Purpose: Replace the static two-symbol theme button with the owner's chosen shared visual treatment.
+Tasks:
+- Read the actual Career OS component, orbit maths and current palette-transition implementation.
+- Adapt the sun, moon, clouds, stars and water to the existing magazine navbar.
+- Retain east-side sunrise and west-side sunset, including rapid interrupted changes.
+- Preserve the latest requested theme and existing visible persistence failures.
+- Keep keyboard operation, initial hydration without replay and solid accessibility alternatives.
+- Author affected regression sources and maintain book/journal/tracking.
+- Commit and push without resuming the owner's paused application/release qualification.
+Acceptance criteria:
+- The toggle remains outside the burger, with accessible next-theme name and pressed state.
+- The1200ms orbit and1400ms palette veil are temporary, with no idle animation.
+- Fast requests keep the latest selection without flashing through cancelled endpoint states.
+- Reduced motion and forced colors change instantly; stored theme does not replay a sunrise on load.
+- Outfit pictures, ratings, inventory, saves and glass strength remain independent.
+Completion evidence: Source-adapted from CareerHQ HEAD eb0a338b0b42444e89deaaffee0c179511b7a677; only VALET is changed. Unit/browser regressions are authored, not run. Application validation, public deployment observation and further PDF production/review remain owner-deferred. Actual reference and teaching: docs/book/06-practical/chapter.md.
+Completion log:
+- 2026-12-18 - Owner explicitly requests the Career OS sunrise/sunset button and a smooth dark/light shift. Read-only inspection finds the current reference uses a1200ms orbit plus a1400ms noninteractive palette veil, rather than assuming an older CSS-only reference is still current.
+
+GitHub issue: https://github.com/Zanark/Valet-de-chambre/issues/27

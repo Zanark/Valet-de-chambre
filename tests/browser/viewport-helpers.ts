@@ -7,6 +7,12 @@ export async function enter(page: Page): Promise<void> {
   await page.evaluate(() => document.fonts.ready);
 }
 
+export async function setTheme(page: Page, theme: 'light' | 'dark'): Promise<void> {
+  if (await page.locator('#theme').getAttribute('aria-pressed') !== String(theme === 'dark')) await page.locator('#theme').click();
+  await expect(page.locator('html')).toHaveAttribute('data-theme', theme);
+  await expect(page.locator('.palette-veil')).toHaveCount(0);
+}
+
 export async function screen(page: Page, locator: Locator): Promise<Locator> {
   await locator.waitFor({ state: 'attached' });
   const panel = await locator.evaluate(element =>

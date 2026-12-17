@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { bounds, choosePieces, click, enter, openOptions, screen } from './viewport-helpers';
+import { bounds, choosePieces, click, enter, openOptions, screen, setTheme } from './viewport-helpers';
 
 test('fashion scores explain the current owned or reference look without changing selection or saved history', async ({ page }) => {
   await page.goto('./'); await enter(page);
@@ -352,8 +352,8 @@ test('Combine captions and assessment rows share image edges with readable type 
   await page.goto('./'); await enter(page);
   for (const viewport of [{ width: 1440, height: 1100 }, { width: 390, height: 844 }, { width: 320, height: 568 }, { width: 844, height: 390 }]) {
     await page.setViewportSize(viewport);
-    for (const theme of ['light', 'dark']) {
-      if (await page.locator('html').getAttribute('data-theme') !== theme) await page.locator('#theme').click();
+    for (const theme of ['light', 'dark'] as const) {
+      await setTheme(page, theme);
       await page.locator('.panel-tabs [data-panel=combinations]').click();
       const failures = await page.locator('.style-card').evaluateAll(cards => cards.flatMap(card => {
         const art = card.querySelector('.style-art')!.getBoundingClientRect();
@@ -738,6 +738,7 @@ test('collection scrolls through every garment with complete aligned labels and 
     await page.setViewportSize(viewport);
     await page.locator('button[data-panel=wardrobe]').click();
     if (index === 1 || index === 4) await page.locator('#theme').click();
+    await expect(page.locator('.palette-veil')).toHaveCount(0);
     await page.evaluate(() => new Promise<void>(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve()))));
     const seen = new Set<string>();
     await expect(page.locator('#inventory-pages')).toHaveCount(0);

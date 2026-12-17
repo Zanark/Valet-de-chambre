@@ -11,6 +11,7 @@ import { combinationRequest, matchCollection, ownedPieces, selectedGarments } fr
 import { downloadJson } from './private-store';
 import './viewport.css';
 import { setupEditorialUI } from './editorial-ui';
+import { setupThemeToggle } from './theme-toggle';
 
 const app = document.querySelector<HTMLDivElement>('#app')!;
 const sessionStartedAt = new Date().toISOString();
@@ -102,7 +103,7 @@ app.innerHTML = `
         <button data-nav="saved">Saved outfits <span id="saved-count">0</span></button>
         <button data-nav="tools">Your tools</button>
       </nav>
-      <div class="header-tools"><button id="about-button" class="text-button">Editor's note</button><button id="export-data" class="text-button" aria-label="Export my data" aria-haspopup="dialog" title="Export my data"><span>Export data </span><b aria-hidden="true">&darr;</b></button><button id="theme" class="theme-button" aria-label="Switch to dark theme"><span aria-hidden="true">&#9728;</span><span aria-hidden="true">&#9790;</span></button></div>
+      <div class="header-tools"><button id="about-button" class="text-button">Editor's note</button><button id="export-data" class="text-button" aria-label="Export my data" aria-haspopup="dialog" title="Export my data"><span>Export data </span><b aria-hidden="true">&darr;</b></button><button id="theme" class="sunrise-toggle" aria-label="Switch to dark theme"></button></div>
     </header>
     <main>
       <div id="storage-notice" class="notice" role="status" hidden></div>
@@ -600,15 +601,6 @@ document.querySelector('#export-looks')!.addEventListener('click', () => {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
   notify('Your outfit backup was requested from the browser.');
 });
-function applyTheme(): void {
-  document.documentElement.dataset.theme = preferences.theme;
-  document.querySelector('#theme')!.setAttribute('aria-label', `Switch to ${preferences.theme === 'light' ? 'dark' : 'light'} theme`);
-}
-document.querySelector('#theme')!.addEventListener('click', () => {
-  preferences.theme = preferences.theme === 'light' ? 'dark' : 'light';
-  applyTheme();
-  persist();
-});
 for (const anchor of app.querySelectorAll<HTMLAnchorElement>('a[href="#issue"], .skip-link')) {
   anchor.addEventListener('click', (event) => {
     event.preventDefault();
@@ -637,7 +629,10 @@ dialog.addEventListener('click', (event) => {
   const rect = dialog.getBoundingClientRect();
   if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) dialog.close();
 });
-applyTheme();
+setupThemeToggle(document.querySelector<HTMLButtonElement>('#theme')!, preferences.theme, theme => {
+  preferences.theme = theme;
+  persist();
+}, notify);
 const compactWorkspace = matchMedia('(max-width: 1050px)');
 showPanel(compactWorkspace.matches ? 'preview' : 'wardrobe');
 compactWorkspace.addEventListener('change', () => {

@@ -182,6 +182,13 @@
       "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhShBqg",
       "bodyHash": "c52cfbd2aa91649e6f938d0dfb382912d515a5cd1fdbbfb55969e36f6cc24539",
       "status": "In Progress"
+    },
+    "28_SUNRISE_THEME.todo": {
+      "issue": "https://github.com/Zanark/Valet-de-chambre/issues/27",
+      "number": 27,
+      "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhShjW8",
+      "bodyHash": "fe63ecaedb4cc9a6ddd7a7d94902afc6896b9a0a529159f9a51ce0e735c4aa90",
+      "status": "In Progress"
     }
   },
   "project": {
