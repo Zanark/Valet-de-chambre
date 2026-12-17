@@ -1,10 +1,11 @@
 # Valet de chambre workstreams
 
-Status: DONE
-Milestone: Continuous Combine gallery and restrained daylight studio
+Status: IN_PROGRESS
+Milestone: Personal outfit ratings, independently of the AI edit
 Dependencies: None
 Purpose: Keep delivery, evidence and unfinished work visible.
 Tasks:
+- 17_PERSONAL_OUTFIT_RATINGS.todo - Editable private taste scores and backup recovery.
 - 16_NATURAL_SCROLL_GALLERY.todo - Correct rejected scenery and Combine pagination.
 - 15_AI_FASHION_SCORES.todo - Score every combination with a reusable AI review skill.
 - 14_SEPARATED_STUDIO_LIGHTING.todo - Separate subject/shadow/background and lift dull previews.

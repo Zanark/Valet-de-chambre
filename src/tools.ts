@@ -1,6 +1,7 @@
 import { describeOutfit, getGarment, outfitLabel, outfitMode, shortSleeveColors, shortSleeveReference, wardrobe, type Mood, type Outfit } from './wardrobe';
 import { scoreBadge } from './fashion-score';
-import { addWear, assessPurchase, buildCapsule, dailyLooks, initialLife, matchInspiration, outfitKey, today, validDate, validateLife, type LifeState, type WearEntry } from './life';
+import { personalRatingBadge } from './personal-ratings';
+import { addWear, assessPurchase, buildCapsule, dailyLooks, initialLife, matchInspiration, outfitKey, rateOutfit, today, validDate, validateLife, type LifeState, type WearEntry } from './life';
 import { downloadJson, preparePhoto, readLife, verifyBackupPhotos, writeLife } from './private-store';
 import './tools.css';
 import { ScreenPager } from './screen-pager';
@@ -126,6 +127,24 @@ export class WardrobeTools {
     void this.load();
   }
   photoFor(id: string): string | undefined { return this.state.photos[`garment:${id}`]; }
+  ratingFor(look: Outfit): { value?: number; ready: boolean; temporary: boolean } {
+    return { value: this.state.ratings[outfitKey(look)], ready: this.ready, temporary: !this.canSave || !!this.notice };
+  }
+  async rate(look: Outfit, value?: number): Promise<{ saved: boolean; message: string }> {
+    if (!this.ready || this.busy) throw new Error('Private wardrobe is loading or busy. Try again when it finishes.');
+    let result: { saved: boolean; message: string } | undefined;
+    await this.run(async () => {
+      const next = structuredClone(this.state);
+      rateOutfit(next, look, value);
+      await this.commit(next, value === undefined ? 'Your rating removed' : `Your rating ${value}/5 kept`);
+      result = { saved: this.canSave && !this.notice, message: this.notice || this.message };
+    });
+    if (!result) throw new Error(this.error || 'Your rating could not be saved.');
+    return result;
+  }
+  private scores(look: Outfit): string {
+    return `<div class="score-pair">${scoreBadge(look)}${personalRatingBadge(look, this.ratingFor(look))}</div>`;
+  }
   refresh(): void { if (this.ready) this.render(); }
   private async load(): Promise<void> {
     try { this.state = await readLife(); this.canSave = true; }
@@ -169,7 +188,7 @@ export class WardrobeTools {
     return `<span class="tool-image image-frame"><img src="${data ?? `${import.meta.env.BASE_URL}editorial/${id}.webp`}" alt="${escape(alt)}" loading="lazy"><span class="image-failure" hidden>Image unavailable. ${escape(alt)}</span></span>`;
   }
   private look(look: Outfit): string {
-    return `<div class="tool-look">${[look.topId, look.bottomId].map(id => `<figure>${this.photo(id, getGarment(id).name)}<figcaption>${escape(getGarment(id).name)}<small>${this.photoFor(id) ? 'Your local photo' : 'Generated approximation'}</small></figcaption></figure>`).join('')}</div>${scoreBadge(look)}${outfitMode(look) !== 'long' ? '<p class="small-muted">Manual reference / half-sleeve garment and colours unconfirmed.</p>' : describeOutfit(look).status !== 'recommended' ? '<p class="small-muted">Manual study / not a current recommendation.</p>' : ''}`;
+    return `<div class="tool-look">${[look.topId, look.bottomId].map(id => `<figure>${this.photo(id, getGarment(id).name)}<figcaption>${escape(getGarment(id).name)}<small>${this.photoFor(id) ? 'Your local photo' : 'Generated approximation'}</small></figcaption></figure>`).join('')}</div>${this.scores(look)}${outfitMode(look) !== 'long' ? '<p class="small-muted">Manual reference / half-sleeve garment and colours unconfirmed.</p>' : describeOutfit(look).status !== 'recommended' ? '<p class="small-muted">Manual study / not a current recommendation.</p>' : ''}`;
   }
   private select(category: 'top' | 'bottom', name: string, selected: string, id = name): string {
     const items = [...wardrobe.filter(g => g.category === category),
@@ -189,7 +208,7 @@ export class WardrobeTools {
       const heading = this.root.querySelector(`[data-entry="${CSS.escape(entry.id)}"] h4`);
       if (heading) {
         heading.textContent = outfitLabel(entry);
-        heading.insertAdjacentHTML('afterend', scoreBadge(entry));
+        heading.insertAdjacentHTML('afterend', this.scores(entry));
       }
     }
     for (const [actionName, entries] of [
@@ -200,7 +219,7 @@ export class WardrobeTools {
         const summary = this.root.querySelector(`[data-action="${actionName}"][data-id="${CSS.escape(key)}"]`)?.closest('.tool-row')?.querySelector('span');
         if (summary) {
           summary.textContent = outfitLabel(entry);
-          summary.insertAdjacentHTML('afterend', scoreBadge(entry));
+          summary.insertAdjacentHTML('afterend', this.scores(entry));
         }
       }
     }
@@ -276,6 +295,7 @@ export class WardrobeTools {
     const contentHost = this.root.querySelector<HTMLElement>('.tool-content')!;
     const backup = this.root.querySelector<HTMLElement>(':scope > details')!;
     backup.querySelector('summary')!.id = 'backup-heading';
+    backup.querySelector('summary')!.insertAdjacentHTML('afterend', '<p>Personal 1-5 outfit ratings are included in this private backup. Restoring replaces them too; an older backup without ratings restores an unrated wardrobe. Ratings do not alter AI scores or automatically block recommendations.</p>');
     contentHost.append(backup);
     const navigation = document.createElement('nav'); navigation.className = 'screen-pager';
     navigation.setAttribute('aria-label', 'Tool screens'); this.root.append(navigation);

@@ -26,6 +26,10 @@ The [gallery/studio correction](NATURAL-SCROLL-GALLERY.md) supersedes the
 Collection-only scroll exception: Combine now scrolls continuously too, with
 no page dropdown. A seamless daylight treatment replaces the rejected
 geometric scene; photographs and clothing assessments are unchanged.
+The [personal-rating option](PERSONAL-OUTFIT-RATINGS.md) keeps the owner's
+1-5 preference separate from Copilot's 100-point assessment. Exact outfit
+identities, private backups, explicit unsaved states and old-backup
+compatibility are preserved; ratings do not silently change eligibility.
 
 The [editorial visual-system receipt](EDITORIAL-REDESIGN.md) records the
 styling-only luxury redesign, local licensed fonts, unchanged application/image

@@ -1,0 +1,143 @@
+import { expect, test, type Page } from '@playwright/test';
+import { readFile } from 'node:fs/promises';
+import { bounds, click, enter, screen } from './viewport-helpers';
+
+const current = (page: Page) => page.locator('#look-rating button.personal-rating');
+const dialog = (page: Page) => page.locator('#personal-rating-dialog');
+async function rate(page: Page, value: number): Promise<void> {
+  await dialog(page).locator(`input[value="${value}"]`).check();
+  await dialog(page).getByRole('button', { name: 'Save my rating', exact: true }).click();
+}
+
+test('personal ratings edit, cancel, remove and persist across random, current and saved views independently of AI', async ({ page }) => {
+  await page.goto('./'); await enter(page);
+  await expect(current(page)).toBeEnabled();
+  await page.locator('[data-nav=random]').click();
+  await page.locator('#random-pick').click();
+  const random = page.locator('#random-result button.personal-rating');
+  const score = await page.locator('#random-result .fashion-score').getAttribute('data-score');
+  const key = await random.getAttribute('data-personal-rating');
+  await random.click();
+  await expect(dialog(page).locator('input:checked')).toHaveCount(0);
+  await expect(dialog(page).getByRole('button', { name: 'Save my rating' })).toBeDisabled();
+  await rate(page, 1);
+  await expect(dialog(page)).toBeHidden();
+  await expect(random).toContainText('1/5'); await expect(random).toBeFocused();
+  await expect(page.locator('#random-result .fashion-score')).toHaveAttribute('data-score', score!);
+  await page.locator('#random-open').click();
+  await expect(current(page)).toHaveAttribute('data-personal-rating', key!);
+  await expect(current(page)).toContainText('1/5');
+  await click(page, page.locator('#save-look'));
+  await page.locator('[data-nav=saved]').click();
+  const saved = page.locator(`.saved-card button[data-personal-rating="${key}"]`);
+  await click(page, saved); await rate(page, 5);
+  await expect(saved).toContainText('5/5'); await expect(saved).toBeFocused();
+  await page.reload(); await enter(page);
+  await expect(current(page)).toContainText('5/5');
+  await click(page, current(page));
+  await expect(dialog(page).locator('input[value="5"]')).toBeChecked();
+  await dialog(page).locator('input[value="2"]').check();
+  await page.keyboard.press('Escape');
+  await expect(current(page)).toContainText('5/5');
+  await expect(current(page)).toBeFocused();
+  await current(page).click();
+  await dialog(page).getByRole('button', { name: 'Remove my rating' }).click();
+  await expect(dialog(page)).toBeHidden(); await expect(current(page)).toContainText('Rate outfit');
+  await page.reload(); await enter(page);
+  await expect(current(page)).toBeEnabled(); await expect(current(page)).toContainText('Rate outfit');
+  await expect(page.locator('#look-rating .fashion-score')).toHaveAttribute('data-score', score!);
+});
+
+test('shared pictures keep separate personal ratings and private backups validate, restore and normalize older data', async ({ page }) => {
+  const base = 'grey-ribbed--black-cargos', unknown = `${base}--reference`, charcoal = `${base}--charcoal`;
+  await page.addInitScript(() => {
+    if (!localStorage.getItem('valet-wardrobe-v1')) localStorage.setItem('valet-wardrobe-v1', JSON.stringify({
+      outfit: { topId: 'grey-ribbed', bottomId: 'black-cargos', layered: true }, theme: 'light',
+      saved: [{ topId: 'grey-ribbed', bottomId: 'black-cargos', shortSleeveColor: 'charcoal', id: 'grey-ribbed--black-cargos--charcoal' }],
+    }));
+  });
+  await page.goto('./'); await enter(page); await expect(current(page)).toBeEnabled();
+  const image = await page.locator('#look-photo img').getAttribute('src');
+  await click(page, current(page)); await expect(dialog(page)).toContainText('not confirmed as owned'); await rate(page, 1);
+  await click(page, page.locator('#save-look')); await page.locator('[data-nav=saved]').click();
+  const other = page.locator(`.saved-card button[data-personal-rating="${charcoal}"]`);
+  await expect(other).toContainText('Rate outfit');
+  await expect(other.locator('xpath=ancestor::article').locator('img')).toHaveAttribute('src', image!);
+  await click(page, other); await rate(page, 4);
+  await page.locator('[data-nav=tools]').click();
+  const pending = page.waitForEvent('download');
+  await click(page, page.getByRole('button', { name: 'Download private tools backup', includeHidden: true }));
+  const filename = await (await pending).path(); if (!filename) throw new Error('No private backup download.');
+  const backup = JSON.parse(await readFile(filename, 'utf8'));
+  expect(backup.data.ratings).toEqual({ [unknown]: 1, [charcoal]: 4 });
+  for (const kind of ['invalid', 'valid', 'older']) {
+    const candidate = structuredClone(backup);
+    if (kind === 'invalid') candidate.data.ratings[unknown] = 0;
+    if (kind === 'older') delete candidate.data.ratings;
+    await (await screen(page, page.locator('#restore-form [name=backup]'))).setInputFiles({
+      name: `${kind}.json`, mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(candidate)),
+    });
+    await (await screen(page, page.locator('#restore-form [name=confirm]'))).check();
+    await click(page, page.getByRole('button', { name: 'Restore private tools backup', exact: true, includeHidden: true }));
+    if (kind === 'invalid') await expect(page.locator('.tool-error')).toContainText('invalid');
+    else await expect(page.locator('.tool-message')).toContainText('restored');
+    await page.locator('[data-nav=saved]').click();
+    await expect(other).toContainText(kind === 'older' ? 'Rate outfit' : '4/5');
+    await expect(page.locator(`button[data-personal-rating="${unknown}"]`).first()).toContainText(kind === 'older' ? 'Rate outfit' : '1/5');
+    await expect(page.locator('.saved-card')).toHaveCount(2);
+    await page.locator('[data-nav=tools]').click();
+  }
+});
+
+for (const failure of ['unavailable', 'quota']) {
+  test(`personal ${failure} storage never reports a durable score`, async ({ page }) => {
+    if (failure === 'unavailable') await page.addInitScript(() => {
+      Object.defineProperty(window, 'indexedDB', { get() { throw new DOMException('Blocked', 'SecurityError'); } });
+    });
+    await page.goto('./'); await enter(page); await expect(current(page)).toBeEnabled();
+    if (failure === 'quota') await page.evaluate(() => {
+      IDBObjectStore.prototype.put = () => { throw new DOMException('Full', 'QuotaExceededError'); };
+    });
+    await click(page, current(page)); await rate(page, 2);
+    await expect(dialog(page)).toBeVisible();
+    await expect(page.locator('#personal-rating-status')).toHaveAttribute('role', 'alert');
+    await expect(page.locator('#personal-rating-status')).toContainText(/this visit only|Not saved/);
+    await dialog(page).getByRole('button', { name: 'Close rating' }).click();
+    await expect(current(page)).toContainText('2/5'); await expect(current(page)).toContainText('Not saved');
+    await page.reload(); await enter(page);
+    await expect(current(page)).toBeEnabled(); await expect(current(page)).toContainText('Rate outfit');
+  });
+}
+
+test('a stale rating cannot overwrite a committed rating from another tab', async ({ page, context }) => {
+  await page.goto('./'); await enter(page); await expect(current(page)).toBeEnabled();
+  const other = await context.newPage();
+  await other.goto('./'); await enter(other); await expect(current(other)).toBeEnabled();
+  await click(page, current(page)); await rate(page, 1); await expect(dialog(page)).toBeHidden();
+  await click(other, current(other)); await rate(other, 5);
+  await expect(other.locator('#personal-rating-status')).toContainText('Another tab changed');
+  await dialog(other).getByRole('button', { name: 'Close rating' }).click();
+  await expect(current(other)).toContainText('Not saved');
+  await other.reload(); await enter(other); await expect(current(other)).toContainText('1/5');
+  await page.reload(); await enter(page); await expect(current(page)).toContainText('1/5');
+});
+
+test('personal rating choices remain keyboard accessible on phones and short landscape', async ({ page }) => {
+  for (const [width, height] of [[1440, 900], [390, 844], [320, 568], [844, 390]]) {
+    await page.setViewportSize({ width, height });
+    await page.goto('./'); await enter(page); await expect(current(page)).toBeEnabled();
+    expect((await page.locator('#look-photo').boundingBox())!.height).toBeGreaterThan(100);
+    await bounds(page); await click(page, current(page));
+    await expect(dialog(page).locator('input[value="1"]')).toBeFocused();
+    await expect(dialog(page).locator('input:checked')).toHaveCount(0);
+    await page.keyboard.press('ArrowRight');
+    await expect(dialog(page).locator('input[value="2"]')).toBeChecked();
+    const box = await dialog(page).boundingBox();
+    expect(box!.x).toBeGreaterThanOrEqual(0); expect(box!.y).toBeGreaterThanOrEqual(0);
+    expect(box!.x + box!.width).toBeLessThanOrEqual(width);
+    expect(box!.y + box!.height).toBeLessThanOrEqual(height);
+    expect(await dialog(page).evaluate(element => element.scrollWidth <= element.clientWidth + 1)).toBe(true);
+    await page.keyboard.press('Escape'); await expect(current(page)).toBeFocused();
+    await bounds(page);
+  }
+});

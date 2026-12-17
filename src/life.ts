@@ -12,10 +12,11 @@ export type LifeState = {
   version: 1; revision: number; diary: WearEntry[]; boards: Board[]; laundry: string[];
   blocked: string[]; skipped: { date: string; key: string }[]; plans: Plan[];
   capsules: Capsule[]; photos: Record<string, string>; referenceColors: string[];
+  ratings: Record<string, number>;
 };
 export const initialLife = (): LifeState => ({
   version: 1, revision: 0, diary: [], boards: [], laundry: [], blocked: [],
-  skipped: [], plans: [], capsules: [], photos: {}, referenceColors: [],
+  skipped: [], plans: [], capsules: [], photos: {}, referenceColors: [], ratings: {},
 });
 export const today = (): string => {
   const d = new Date();
@@ -43,6 +44,9 @@ export function validateLife(value: unknown): LifeState {
     || !list(value.referenceColors, 5, hex)
     || !list(value.laundry, wardrobe.length, garmentId)
     || !list(value.blocked, pairKeys.size, v => typeof v === 'string' && pairKeys.has(v))
+    || (value.ratings !== undefined && (!record(value.ratings) || Object.keys(value.ratings).length > pairKeys.size
+      || !Object.entries(value.ratings).every(([key, rating]) => pairKeys.has(key)
+        && typeof rating === 'number' && Number.isInteger(rating) && rating >= 1 && rating <= 5)))
     || !list(value.skipped, 100, v => record(v) && validDate(v.date) && typeof v.key === 'string' && pairKeys.has(v.key))
     || !list(value.boards, 30, v => record(v) && id(v.id) && text(v.name, 100)
       && Array.isArray(v.positions) && v.positions.length === 4 && v.positions.every(n => typeof n === 'number' && Number.isFinite(n) && n >= 0 && n <= 100) && validOutfit(v))
@@ -65,7 +69,17 @@ export function validateLife(value: unknown): LifeState {
     if (new Set(entries.map(e => e.id)).size !== entries.length) throw new Error('Private wardrobe data contains duplicate identities.');
   }
   if (new Set(state.plans.map(p => p.date)).size !== state.plans.length) throw new Error('Private plan contains duplicate dates.');
-  return state;
+  return { ...state, ratings: state.ratings ?? {} };
+}
+
+export function rateOutfit(state: LifeState, outfit: Outfit, rating?: number): void {
+  if (!validOutfit(outfit)) throw new Error('Choose a supported outfit to rate.');
+  if (rating !== undefined && (!Number.isInteger(rating) || rating < 1 || rating > 5)) {
+    throw new Error('Choose a whole-number personal rating from 1 to 5.');
+  }
+  const key = outfitKey(outfit);
+  if (rating === undefined) delete state.ratings[key];
+  else state.ratings[key] = rating;
 }
 
 export function available(state: LifeState, mood: Mood = 'all'): Recommendation[] {

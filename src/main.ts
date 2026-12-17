@@ -2,6 +2,7 @@ import './style.css';
 import { wardrobe, getGarment, recommendations, randomRecommendation, describeOutfit, outfitImage, outfitKey, outfitLabel, outfitMode, shortSleeveReference, type Category, type Mood, type Outfit } from './wardrobe';
 import { fashionDirections } from './fashion';
 import { scoreBadge, scoreBreakdown } from './fashion-score';
+import { personalRatingBadge, setupPersonalRatings } from './personal-ratings';
 import { initialPreferences, loadPreferences, savePreferences, type Preferences } from './storage';
 import { WardrobeTools } from './tools';
 import { ScreenPager } from './screen-pager';
@@ -9,6 +10,9 @@ import './viewport.css';
 
 const app = document.querySelector<HTMLDivElement>('#app')!;
 let tools: WardrobeTools | undefined;
+const personalBadge = (look: Outfit, interactive = true): string => personalRatingBadge(look, tools?.ratingFor(look), interactive);
+const scores = (look: Outfit, interactive = false): string =>
+  `<div class="score-pair">${scoreBadge(look, interactive)}${personalBadge(look)}</div>`;
 const asset = (name: string): string => `${import.meta.env.BASE_URL}editorial/${name}.webp`;
 const topCount = wardrobe.filter(item => item.category === 'top').length;
 const bottomCount = wardrobe.filter(item => item.category === 'bottom').length;
@@ -114,7 +118,7 @@ app.innerHTML = `
 
 app.insertAdjacentHTML('beforeend', '<dialog id="fashion-dialog" aria-labelledby="fashion-title"><form method="dialog"><button class="secondary-button" autofocus>Close score</button></form><p class="eyebrow">THE COPILOT EDIT</p><h2 id="fashion-title">Why this score?</h2><div id="fashion-breakdown"></div></dialog>');
 for (const style of fashionDirections) {
-  app.querySelector(`[data-style="${style.id}"] .style-info`)!.insertAdjacentHTML('beforeend', scoreBadge(style.outfit));
+  app.querySelector(`[data-style="${style.id}"] .style-info`)!.insertAdjacentHTML('beforeend', scoreBadge(style.outfit) + personalBadge(style.outfit, false));
 }
 app.addEventListener('click', event => {
   if (!(event.target instanceof Element)) return;
@@ -223,7 +227,7 @@ function renderRecommendation(): void {
   const look = choices[recommendationIndex];
   document.querySelector<HTMLButtonElement>('#try-look')!.disabled = !look;
   document.querySelector<HTMLButtonElement>('#next-look')!.disabled = !look;
-  document.querySelector('#recommendation')!.innerHTML = look ? `<p class="pairing-kicker">PAIRING ${String(recommendationIndex + 1).padStart(2, '0')} / ${String(choices.length).padStart(2, '0')} &mdash; COLOUR-REVIEWED</p><h3>${look.title}</h3>${scoreBadge(look)}<p class="pairing-names">${getGarment(look.topId).name} + ${getGarment(look.bottomId).name}</p><p><strong>${look.principle}.</strong> ${look.reason}</p><p><strong>Focal point:</strong> ${look.focalPoint}.</p>` : '<div class="no-pairing"><h3>No matching curated pairings.</h3><p>No reviewed outfit meets this selection. Try another mood or unlock the top; a held pairing will not be substituted.</p></div>';
+  document.querySelector('#recommendation')!.innerHTML = look ? `<p class="pairing-kicker">PAIRING ${String(recommendationIndex + 1).padStart(2, '0')} / ${String(choices.length).padStart(2, '0')} &mdash; COLOUR-REVIEWED</p><h3>${look.title}</h3>${scores(look)}<p class="pairing-names">${getGarment(look.topId).name} + ${getGarment(look.bottomId).name}</p><p><strong>${look.principle}.</strong> ${look.reason}</p><p><strong>Focal point:</strong> ${look.focalPoint}.</p>` : '<div class="no-pairing"><h3>No matching curated pairings.</h3><p>No reviewed outfit meets this selection. Try another mood or unlock the top; a held pairing will not be substituted.</p></div>';
   stylistPager = new ScreenPager(document.querySelector('#stylist-pages')!, document.querySelector('#stylist-navigation')!,
     { flatten: true, page: stylistPage, changed: page => { stylistPage = page; } });
 }
@@ -233,7 +237,7 @@ function renderOutfit(): void {
   const mode = outfitMode(look);
   document.querySelector<HTMLInputElement>('#lock-piece')!.disabled = mode === 'short';
   document.querySelector('#current-title')!.textContent = look.title;
-  document.querySelector('#look-rating')!.innerHTML = scoreBadge(look, true);
+  document.querySelector('#look-rating')!.innerHTML = scores(look, true);
   document.querySelector('#current-description')!.textContent = outfitLabel(look);
   document.querySelector<HTMLElement>('.outfit-desk')!.dataset.bottom = look.bottomId;
   document.querySelector<HTMLElement>('.outfit-desk')!.dataset.mode = mode;
@@ -263,6 +267,7 @@ function renderCombinations(): void {
   const look = preferences.outfit, review = describeOutfit(look);
   for (const style of fashionDirections) {
     document.querySelector(`[data-style="${style.id}"]`)!.setAttribute('aria-pressed', String(outfitKey(style.outfit) === outfitKey(look)));
+    document.querySelector(`[data-style="${style.id}"] .personal-rating`)!.outerHTML = personalBadge(style.outfit, false);
   }
   document.querySelector('#combination-summary')!.textContent = review.status === 'recommended'
     ? `${review.principle}. Focal point: ${review.focalPoint}.`
@@ -286,7 +291,7 @@ function renderSaved(): void {
   savedPager?.dispose();
   document.querySelector('#saved-count')!.textContent = String(preferences.saved.length);
   document.querySelector<HTMLButtonElement>('#export-looks')!.disabled = preferences.saved.length === 0;
-  document.querySelector('#saved-grid')!.innerHTML = preferences.saved.length ? preferences.saved.map((look) => `<article class="saved-card"><div class="saved-art">${photograph(outfitImage(look), outfitLabel(look), 'loading="lazy"')}</div><p class="eyebrow">${describeOutfit(look).status === 'recommended' ? 'COLOUR-REVIEWED / OWNED PIECES' : 'MANUAL ARCHIVE / NOT A CURRENT RECOMMENDATION'}</p><h3>${describeOutfit(look).title}</h3>${scoreBadge(look)}<p>${outfitLabel(look)}</p><div class="saved-actions"><button class="secondary-button" data-wear-saved="${look.id}">Use this outfit <span aria-hidden="true">&rarr;</span></button><button class="remove-button" data-remove="${look.id}" aria-label="Remove ${describeOutfit(look).title} from saved outfits">&times;</button></div></article>`).join('')
+  document.querySelector('#saved-grid')!.innerHTML = preferences.saved.length ? preferences.saved.map((look) => `<article class="saved-card"><div class="saved-art">${photograph(outfitImage(look), outfitLabel(look), 'loading="lazy"')}</div><p class="eyebrow">${describeOutfit(look).status === 'recommended' ? 'COLOUR-REVIEWED / OWNED PIECES' : 'MANUAL ARCHIVE / NOT A CURRENT RECOMMENDATION'}</p><h3>${describeOutfit(look).title}</h3>${scores(look)}<p>${outfitLabel(look)}</p><div class="saved-actions"><button class="secondary-button" data-wear-saved="${look.id}">Use this outfit <span aria-hidden="true">&rarr;</span></button><button class="remove-button" data-remove="${look.id}" aria-label="Remove ${describeOutfit(look).title} from saved outfits">&times;</button></div></article>`).join('')
     : '<div class="saved-empty"><p class="eyebrow">AN ARCHIVE OF YOUR OWN</p><h3>A good outfit is<br><em>worth remembering.</em></h3><p>Build a pairing, then save it for another day.</p><button class="primary-button" data-nav="studio">Explore your wardrobe &rarr;</button></div>';
   savedPager = new ScreenPager(document.querySelector('#saved-grid')!, document.querySelector('#saved-pages')!,
     { page: savedPage, changed: page => { savedPage = page; } });
@@ -372,7 +377,7 @@ document.querySelector('#random-pick')!.addEventListener('click', () => {
   wear(look);
   const base = describeOutfit({ topId: look.topId, bottomId: look.bottomId });
   const layered = outfitMode(look) === 'layered';
-  document.querySelector('#random-result')!.innerHTML = `<p class="eyebrow">${layered ? 'GRUNGE / SKATER LAYERING · CONDITIONAL OUTER' : `${look.mood.toUpperCase()} / COLOUR-REVIEWED`}</p><h3>${layered ? 'Half over full' : look.title}</h3>${scoreBadge(look, true)}<p>${outfitLabel(look)}</p><p><strong>${base.principle}.</strong> ${base.reason}</p>${layered ? '<p class="random-condition">The base pairing is reviewed; the pictured charcoal half sleeve is only a silhouette reference. Your outer colour is unconfirmed, so the complete layered palette is not yet endorsed.</p>' : ''}`;
+  document.querySelector('#random-result')!.innerHTML = `<p class="eyebrow">${layered ? 'GRUNGE / SKATER LAYERING · CONDITIONAL OUTER' : `${look.mood.toUpperCase()} / COLOUR-REVIEWED`}</p><h3>${layered ? 'Half over full' : look.title}</h3>${scores(look, true)}<p>${outfitLabel(look)}</p><p><strong>${base.principle}.</strong> ${base.reason}</p>${layered ? '<p class="random-condition">The base pairing is reviewed; the pictured charcoal half sleeve is only a silhouette reference. Your outer colour is unconfirmed, so the complete layered palette is not yet endorsed.</p>' : ''}`;
   document.querySelector('#random-photo')!.innerHTML = photograph(outfitImage(look),
     `Fictional ${layered ? 'layered reference with unconfirmed outer colour' : 'colour-reviewed single-top'}: ${outfitLabel(look)}. Not exact garments or fit.`, 'width="600" height="800"');
   updateStudio(document.querySelector<HTMLElement>('#random-image')!, look);
@@ -467,7 +472,11 @@ renderOutfit();
 renderRecommendation();
 renderSaved();
 tools = new WardrobeTools(document.querySelector<HTMLElement>('#tools-view')!,
-  () => preferences.outfit, wear, () => { renderOutfit(); renderSaved(); });
+  () => preferences.outfit, wear, () => {
+    renderOutfit(); renderSaved(); renderRecommendation();
+    if (randomLook) document.querySelector('#random-result .personal-rating')!.outerHTML = personalBadge(randomLook);
+  });
+setupPersonalRatings(app, () => tools, notify);
 if (storageNotice) {
   const notice = document.querySelector<HTMLElement>('#storage-notice')!;
   notice.textContent = storageNotice;

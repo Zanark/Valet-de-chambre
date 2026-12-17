@@ -1,5 +1,9 @@
 # The Copilot fashion edit
 
+The later [personal-rating option](PERSONAL-OUTFIT-RATINGS.md) adds an
+independent browser-private 1-5 preference. It does not recalculate this
+100-point rubric, silently change recommendations or backdate judgments.
+
 ## What was requested and assessed
 
 On 17 December 2026 at 13:03:44.684 +05:30 the owner asked for a fashion

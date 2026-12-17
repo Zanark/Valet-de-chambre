@@ -26,6 +26,10 @@ live AI or a body/fit rating.
 The [gallery/studio correction](NATURAL-SCROLL-GALLERY.md) removes Combine's
 page picker, aligns its portrait cards and replaces angular scenery with a
 restrained seamless daylight backdrop and soft floor shadow.
+The [personal-rating option](PERSONAL-OUTFIT-RATINGS.md) adds **Your rating**:
+give a combination 1-5, edit it or remove it. Ratings stay in this browser and
+its private-tools backup, separately from AI scores. Low ratings do not
+automatically hide or reorder recommendations.
 
 **Your tools** adds six browser-local workspaces: a garment-photo board,
 actual-wear diary, daily assistant/calendar, inspiration matcher, travel capsule

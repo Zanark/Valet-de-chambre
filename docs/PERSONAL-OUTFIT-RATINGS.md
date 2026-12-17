@@ -1,0 +1,89 @@
+# Your taste, not another AI verdict
+
+## Request and boundary
+
+At 15:33:46.412 +05:30 on 17 December 2026 the owner asked for an option to
+score recommendations because some combinations were not to their taste.
+The chosen implementation is a personal **1-5** scale: Strong dislike,
+Not for me, Okay, Like it and Love it. The owner did not prescribe that scale.
+There is no default: unrated is different from three points.
+
+Open **Your rating / Rate outfit** beside an outfit. Select a value and save;
+reopen to edit or remove it. Escape/Close discards an unsaved selection.
+Current, random, saved and practical-tool combinations expose the same personal
+record. Combine's existing selection buttons contain a noninteractive summary,
+not invalid nested buttons; select a card and rate it on the outfit desk.
+
+The personal number is separate from the Copilot 100-point assessment and its
+five components. Neither score is an objective attractiveness measurement.
+Personal scores do not automatically hide, block or reorder recommendations.
+The existing explicit Daily assistant pairing block remains a separate action.
+Unknown half-sleeve garments and colours stay unknown, even when a reference
+receives five personal points.
+
+## Identity, storage and recovery
+
+`life.ts` stores a bounded `ratings` object in the existing version-one private
+snapshot, mapping `outfitKey` to an integer from one through five. All 178
+compatible identities can be rated. A picture is not a suitable preference key:
+the unknown-colour layer and historical charcoal study can share one image
+while remaining different recorded combinations. Editing/removing one leaves
+the other alone. No garment, saved-outfit or wear-history identity changes.
+
+`WardrobeTools.rate` clones the current private state, validates the requested
+rating and reuses the same `run`/`commit`/`writeLife` path as the existing tools.
+Success is reported only after IndexedDB's transaction completes. A stale
+revision cannot overwrite another tab's committed snapshot. Unavailable,
+corrupt or quota-limited storage retains an explicitly unsaved visit rather
+than replacing unreadable data or claiming persistence. The dialog stays open
+with the warning, and affected personal badges say **Not saved**.
+
+There is no account, upload, inference request or cross-device sync. These
+ratings share the browser/origin/profile lifetime of the existing private tools.
+Clearing browser data can remove them. **Your tools / Backup & restore**
+includes ratings alongside the other private records and optional personal
+photos; keep the exported file private. The separate Saved outfits export does
+not include private tools or ratings.
+
+The optional field is normalized to an empty object only when absent in an
+older valid snapshot. Malformed supplied fields, unsupported keys and
+noninteger/out-of-range scores are rejected before restore replacement.
+Restoring an older backup deliberately restores an unrated wardrobe; the UI
+states that restoration replaces ratings too. Reads do not rewrite the database.
+The existing origin-sharing and unencrypted-backup limits still apply.
+
+## Interaction and actual correction
+
+Native labelled radios provide keyboard selection without a dropdown or custom
+arrow-key emulation. No choice is preselected, save requires a choice, and a
+native modal returns focus to the same outfit control after its rendered node
+is replaced. The dialog scrolls internally on short screens without widening
+the page. Existing reduced-motion behavior and light/dark styling remain.
+
+The first focused browser command used a Windows pathname where Playwright
+expects a filename regular expression, so it selected no tests. The corrected
+`personal-ratings` filter ran all six cases successfully.
+
+The first complete browser run passed 42 of 44. One actual layout regression
+came from the old `.outfit-caption button` rule: full width plus a top margin
+stacked the new control and shrank the 320x568 model area to 56px. The score-pair
+component now explicitly owns its buttons' width/margin rather than weakening
+the greater-than-100px preview assertion or hiding garment descriptions.
+A separate disposable Edge context closed before page creation with a
+named-pipe access error. Its cause is not established by that log.
+
+Build and all 30 unit cases passed before that layout correction. Six focused
+personal-rating browser cases passed, covering CRUD/reload, AI independence,
+shared-image identity, private backup validation/old compatibility, unavailable
+and quota storage, stale-tab conflicts and responsive keyboard/modal geometry.
+After the scoped width/margin correction, `npm run build`, all **30 unit
+cases** and all **44 local Edge cases** pass together in one uninterrupted
+final run. The strengthened personal-dialog case also waits for private
+loading and requires the smallest preview to remain above 100px.
+Exact-source public delivery remains pending.
+The source-only journal validator separately rejected an unsupported `pending`
+capability label; its supported `planned` state preserves that uncertainty.
+No new generated imagery, image inspection, owner appearance approval or renewed
+book/journal PDF review is claimed; the earlier reviewed editions are preserved.
+
+Live destination: https://zanark.github.io/Valet-de-chambre/

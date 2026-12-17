@@ -1,0 +1,35 @@
+# Personal outfit ratings
+
+Status: IN_PROGRESS
+Milestone: Keep the owner's taste separate from the Copilot fashion score
+Dependencies: Completed 06 and 15; reuse private storage and existing outfit identities.
+Purpose: Let the owner rate, edit and unrate individual recommendations without
+rewriting AI assessments, inventing ownership or silently changing eligibility.
+Tasks:
+- Add accessible personal 1-5 controls to outfit and recommendation surfaces.
+- Preserve exact outfit keys even when different references share a picture.
+- Reuse revision-checked private writes, explicit unsaved states and backups.
+- Accept older unrated backups; reject malformed scores before replacement.
+- Preserve selection, history, galleries, keyboard focus and compact previews.
+- Maintain book/journal sources, qualify and deploy the exact release.
+Acceptance criteria:
+- No default rating; save, edit, cancel, remove and reload behave consistently.
+- Current, random, saved and private-tool views share the exact outfit's rating.
+- AI scores and eligibility remain independent; ratings do not auto-block picks.
+- Failed or stale writes are visibly not saved and cannot overwrite committed data.
+- Private backups include ratings; old backups restore an explicitly unrated state.
+- Required application gates and independent public qualification are recorded.
+Completion evidence: Build and 30 unit cases pass; six focused personal-rating
+browser cases pass. The first complete run passed 42/44: an inherited full-width
+caption button rule squeezed the smallest model area to 56px, and a separate
+Edge context failed before page creation with a named-pipe access error.
+The component-scoped width/margin correction preserves the existing preview
+assertion. Final build, 30 units and all 44 local Edge cases pass together in
+one uninterrupted run. Exact-source public qualification remains pending.
+Completion log:
+- 2026-12-17, 15:33 IST - Owner asks to score recommendations they dislike.
+  Personal 1-5 is an implementation choice, independent of the 100-point AI edit.
+- 2026-12-17 - Implemented exact-key private ratings and bounded failure/backup
+  coverage. Publication and appearance acceptance are not inferred.
+
+GitHub issue: https://github.com/Zanark/Valet-de-chambre/issues/16

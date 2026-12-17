@@ -572,6 +572,62 @@ picture scoring 91. Should their saved keys merge, and should the high score
 make the unknown outer a fully approved recommendation?
 [Attempt before reading.](#ch06-a05)
 
+### A personal rating is not a correction to the AI ledger
+
+The next request is not for a more confident stylist. The owner wants to
+score combinations they personally dislike. A reviewed palette and personal
+taste can disagree without either number being a storage error. Keep the
+100-point assessment, the existing ordering field and a new 1-5 preference
+separate. An absent preference means unrated, not three points or approval.
+Low ratings do not silently become blocked pairs.
+
+```mermaid
+flowchart TD
+  A["Exact outfit key and explicit 1-5 choice"] --> B["Clone the private snapshot; validate score and identity"]
+  B --> C["Revision-checked IndexedDB transaction"]
+  C -->|"transaction completes"| D["Saved personal badge and focus returned"]
+  C -->|"quota, unavailable or stale"| E["Visible visit-only draft; never claim saved"]
+  F["AI ledger and recommendation eligibility"] -. "unchanged" .-> D
+  classDef step fill:#25323d,stroke:#9db6c6,color:#f4f1e8
+  class A,B,C,D,E,F step
+```
+
+**Worked example:** rate the grey/black unknown-colour layer one point.
+Its `--reference` key receives `1`; the old explicit-charcoal study remains
+unrated, even though both show the same image. Rate that historical study
+four points and export the private tools backup. Both records survive as
+separate object entries. Reopening either outfit reads its own value; removing
+one rating deletes only its entry. The current AI explanation is unchanged.
+
+**Changed-condition retry:** another tab commits first. The attempted score
+must not replace that newer snapshot. Existing revision checking rejects the
+write, retains the draft for this visit and exposes **Not saved** on affected
+badges. The dialog stays open with the actual warning. Reload reads the
+committed score, not the rejected draft. Private backup preserves a draft
+without pretending it already reached durable browser storage.
+
+The map is bounded by the compatible outfit-key set. Validation rejects
+unknown keys, arrays, null, strings, fractions and values outside 1-5. A
+missing field in an otherwise valid older backup becomes an empty map without
+rewriting that input or the database on read. Explicit restore is replacement:
+an old backup also replaces existing ratings with the unrated state. This is
+why its confirmation copy matters. The backup still contains any personal
+photos and is neither encrypted nor synced.
+
+Native radio choices provide arrow-key behavior; no option is preselected.
+After a committed update replaces the opener's rendered node, close restores
+focus by the same outfit key inside the originating view. The extra control
+also exposed an inherited full-width/margin rule: a tiny preview dropped to
+56px. Giving the score-pair component ownership of its buttons repairs the
+layout rather than weakening the existing preview requirement. See S31 and
+the [personal-rating receipt](../../PERSONAL-OUTFIT-RATINGS.md).
+
+<a id="ch06-q07"></a>
+**CH06-Q07.** Two studies share one preview but have different keys. After a
+failed stale-tab save, should they share a preference, should the draft
+replace the committed rating, or should a low score automatically block both?
+[Attempt before reading.](#ch06-a07)
+
 ## Six views, one consistent vocabulary
 
 `WardrobeTools` owns the tools' state, transient form/result state, asynchronous
@@ -708,6 +764,14 @@ cross-device sync. Other projects on the same GitHub Pages hostname share the
 origin, so a distinct database name is not an origin-security boundary.
 
 ## Answers and transfer
+
+<a id="ch06-a07"></a>
+**CH06-A07.** None follows. Preference identity is the exact outfit key, not
+the image alias. A rejected write stays an explicitly unsaved visit-only
+draft; only transaction completion establishes persistence. Reload must read
+the committed record. Blocking remains an explicit separate action, not an
+inferred meaning of one point or permission to change the AI ledger.
+[Return to CH06-Q07.](#ch06-q07)
 
 <a id="ch06-a06"></a>
 **CH06-A06.** No. Earlier content can change height while native scroll

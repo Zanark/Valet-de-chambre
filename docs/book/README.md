@@ -21,6 +21,10 @@ feathering, mobile-layout and shadow-filter corrections.
 The latest correction extends native scrolling to Combine, preserves the
 focused card through changing summary text, and replaces the rejected
 architectural scene with seamless daylight and a soft floor shadow.
+The personal-rating section separates owner preference from the AI ledger
+and recommendation rank, then follows exact-key identity, transactional
+failure, old-backup normalization and keyboard focus through a worked example
+and stale-tab retry.
 On 16 December the owner requested documentation data now and
 document-page validation later. New render candidates remain private;
 these updated chapters are not claimed to be a newly reviewed PDF edition.

@@ -28,6 +28,20 @@ images. Reference image files and raw chat are deliberately omitted from the
 public corpus; public facts are the garment descriptions and explicit V1 limits.
 No private cross-project architecture or social content is a source.
 
+S31 - Personal outfit ratings, 17 December 2026:
+`src/life.ts` (`rateOutfit`, `validateLife`), `src/tools.ts`
+(`ratingFor`, `rate`, existing transaction/restore integration),
+`src/personal-ratings.ts`, affected main/CSS sources, domain/browser cases
+and `docs/PERSONAL-OUTFIT-RATINGS.md` support editable/removable private
+1-5 preferences. Exact outfit keys, not shared picture paths, identify taste.
+Absent legacy fields normalize to unrated; invalid supplied data is rejected.
+Existing revision checks, explicit unsaved states and private backups apply.
+AI assessments, recommendation ordering/eligibility and historical identities
+are unchanged. The receipt records the real compact-preview regression and
+separate disposable Edge launch failure, then final build/30 units/all44
+local Edge cases passing together. Public qualification is not inferred from
+those local checks. No new image or PDF review is claimed.
+
 S30 - Continuous Combine gallery and studio correction, 17 December 2026:
 `src/main.ts` Combine markup/pager removal, `src/viewport.css` native gallery
 and continuous studio rules, `tests/browser/studio.spec.ts`,

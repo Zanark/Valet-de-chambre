@@ -1,6 +1,47 @@
 import { describe, expect, it } from 'vitest';
-import { addWear, assessPurchase, buildCapsule, dailyLooks, initialLife, matchInspiration, outfitKey, today, validateLife } from '../src/life';
-import { ownedCombinations, recommendations, wardrobe } from '../src/wardrobe';
+import { addWear, assessPurchase, buildCapsule, dailyLooks, initialLife, matchInspiration, outfitKey, rateOutfit, today, validateLife } from '../src/life';
+import { outfitImage, ownedCombinations, recommendations, wardrobe } from '../src/wardrobe';
+import { fashionReview } from '../src/fashion-score';
+
+describe('personal outfit ratings', () => {
+  it('updates and removes exact identities without merging a shared image or changing recommendation policy', () => {
+    const state = initialLife();
+    const unknown = { topId: 'grey-ribbed', bottomId: 'black-cargos', layered: true };
+    const charcoal = { topId: 'grey-ribbed', bottomId: 'black-cargos', shortSleeveColor: 'charcoal' as const };
+    const before = dailyLooks(state, '2020-01-02', 'all', false), review = fashionReview(unknown);
+    expect(outfitImage(unknown)).toBe(outfitImage(charcoal));
+    rateOutfit(state, unknown, 1); rateOutfit(state, charcoal, 4);
+    rateOutfit(state, before[0], 1);
+    expect(state.ratings[outfitKey(unknown)]).toBe(1);
+    expect(state.ratings[outfitKey(charcoal)]).toBe(4);
+    expect(dailyLooks(state, '2020-01-02', 'all', false)).toEqual(before);
+    expect(state.blocked).toEqual([]);
+    expect(fashionReview(unknown)).toEqual(review);
+    rateOutfit(state, unknown, 5); rateOutfit(state, charcoal);
+    expect(state.ratings[outfitKey(unknown)]).toBe(5);
+    expect(state.ratings).not.toHaveProperty(outfitKey(charcoal));
+    expect(validateLife(JSON.parse(JSON.stringify(state)))).toEqual(state);
+  });
+  it('normalizes an older backup to unrated without modifying its input or historical references', () => {
+    const { ratings: _, ...old } = initialLife();
+    old.boards = [{ id: 'legacy', topId: 'reference-short-tee', bottomId: 'blue-jeans', name: 'Earlier reference', positions: [50, 25, 50, 75] }];
+    const restored = validateLife(old);
+    expect(restored.ratings).toEqual({});
+    expect(restored.boards).toEqual(old.boards);
+    expect(old).not.toHaveProperty('ratings');
+  });
+  it('rejects unsupported outfit keys and malformed scores rather than silently dropping them', () => {
+    const look = recommendations()[0], key = outfitKey(look);
+    for (const value of [0, 6, 2.5, Number.NaN, Number.POSITIVE_INFINITY]) {
+      expect(() => rateOutfit(initialLife(), look, value)).toThrow('1 to 5');
+      expect(() => validateLife({ ...initialLife(), ratings: { [key]: value } })).toThrow('invalid');
+    }
+    for (const ratings of [null, [], { [key]: '3' }, { [key]: true }, { 'unowned--coat': 3 }]) {
+      expect(() => validateLife({ ...initialLife(), ratings })).toThrow('invalid');
+    }
+    expect(() => rateOutfit(initialLife(), { topId: 'unowned', bottomId: look.bottomId }, 2)).toThrow('supported outfit');
+  });
+});
 
 describe('private daily wardrobe rules', () => {
   it('excludes laundry, blocked pairs, skipped ideas and the previous recorded top without inventing substitutes', () => {

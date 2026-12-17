@@ -4,7 +4,7 @@ import { bounds, click, enter, screen } from './viewport-helpers';
 test('fashion scores explain the current owned or reference look without changing selection or saved history', async ({ page }) => {
   await page.goto('./'); await enter(page);
   await click(page, page.locator('[data-garment=white-tee]'));
-  const badge = page.locator('#look-rating button');
+  const badge = page.locator('#look-rating button.fashion-score');
   await expect(badge).toHaveAttribute('data-score', '91');
   await expect(badge).toHaveAttribute('data-score-basis', 'reference');
   await expect(badge).toContainText('Provisional / pictured reference');
@@ -35,7 +35,7 @@ test('scores, their keyboard-readable explanation and random counterparts fit th
     await page.setViewportSize({ width, height });
     await page.goto('./'); await enter(page);
     await bounds(page);
-    const badge = page.locator('#look-rating button'), save = page.locator('#save-look');
+    const badge = page.locator('#look-rating button.fashion-score'), save = page.locator('#save-look');
     const photo = await page.locator('#look-photo').boundingBox(), score = await badge.boundingBox(), control = await save.boundingBox();
     expect(photo!.height).toBeGreaterThan(100);
     expect(score!.x).toBeGreaterThanOrEqual(0);

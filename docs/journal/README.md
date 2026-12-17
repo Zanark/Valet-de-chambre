@@ -5,8 +5,16 @@ It preserves the actual brief, attempts, failures, decisions and limits as a
 readable project story for later video-script research.
 
 Canonical editable input: [manuscript.json](manuscript.json).
-The working manuscript now contains thirty-three entries, cutoff
-2026-12-17T15:22:51.924374+05:30. The newest scene follows the owner's
+The working manuscript now contains thirty-four entries, cutoff
+2026-12-17T15:57:13.936112+05:30. The newest scene gives the owner a separate
+personal rating rather than treating the AI verdict as their taste. It follows
+exact outfit identity despite shared images, editable/removable private scores,
+old-backup replacement and visible failed writes. The actual compact-preview
+regression and separate disposable Edge launch failure remain in the story;
+the final corrected build/30 units/all44 local cases pass together.
+Public qualification is not inferred from those local checks.
+No new imagery, image inspection or renewed PDF review is claimed.
+The preceding scene follows the owner's
 rejection of the abstract setting and surviving Combine page picker.
 It preserves the continuous gallery, aligned portrait cards, quieter daylight
 and actual85px selection jump from changing trailing text. The corrected
