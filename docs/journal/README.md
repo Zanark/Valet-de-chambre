@@ -6,12 +6,14 @@ readable project story for later video-script research.
 
 Canonical editable input: [manuscript.json](manuscript.json).
 The working manuscript now contains thirty-two entries, cutoff
-2026-12-17T13:30:39.9232349+05:30. The newest scene follows the owner's
+2026-12-17T13:40:59.9157709+05:30. The newest scene follows the owner's
 request for Copilot fashion scores into a reusable skill, 160 authored
 assessments and the distinction between an illustrated reference and an
 unknown real outer. It preserves actual small-screen, test-scope and
 disposable Edge failures, complete local coverage across full/focused runs
-and the local checkpoint's pending publication. No fresh all-image inspection
+and the local checkpoint's pending publication. It then records exact-source
+hosted50006538510/Pages, all37 public cases together and216 served resources
+matching the actual successful Linux artifact. No fresh all-image inspection
 or renewed PDF qualification is claimed. The preceding scene follows the dull-preview
 correction into independent model/shadow/background layers, exact alpha and
 mouse-responsive display treatment. It retains the rejected feathered hand,

@@ -38,7 +38,9 @@ historical schemas/keys remain separate. Build/27 units pass; all 37 local
 browser cases pass across full/focused runs after documented layout,
 test-scope and disposable Edge launch failures. No fresh all-image inspection,
 objective accuracy, runtime inference, owner acceptance or renewed PDF review.
-Public qualification is pending at this checkpoint.
+That local checkpoint was followed by source81b6db63e3fca89a4370d607dbd0a0d696842915,
+successful hosted50006538510/Pages, all37 independent public Edge cases
+in one run and216 served resources matching the actual successful artifact.
 
 S28 - Separated studio composition,17December2026:
 `src/main.ts:updateStudio` and studio pointer/reset handlers,

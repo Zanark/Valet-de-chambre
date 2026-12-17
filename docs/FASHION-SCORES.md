@@ -105,3 +105,23 @@ browser geometry and interaction evidence; human appearance acceptance and
 the explicitly deferred book/journal PDF proofs remain separate.
 
 Public qualification is pending at this local checkpoint.
+
+## Public release
+
+Source `81b6db63e3fca89a4370d607dbd0a0d696842915` passed exact hosted
+run [50006538510](https://github.com/Zanark/Valet-de-chambre/actions/runs/50006538510):
+build, 27 units, complete Chromium suite and Pages deployment.
+All **37 independent public Edge cases pass in one uninterrupted run**,
+including the score dialog, saved/private references and the unchanged
+18-source/all-160-image qualification. The latter took 58.3 seconds within
+the explicit 120-second per-case public network allowance.
+
+All **216 selected served runtime, preview, source/mask and metadata
+resources** match the exact successful 300-file Linux Pages artifact.
+Its archive SHA-256 is
+`0ca31ae964a9ac4a2bbed8e5b71a322384e6773f0388ae21acd281db1b3764d0`.
+This is exact served-byte qualification, not a fresh visual inspection of
+the images or human acceptance. No existing imagery, recommendation
+eligibility or private schema changed.
+
+Live: https://zanark.github.io/Valet-de-chambre/

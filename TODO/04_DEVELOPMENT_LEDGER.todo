@@ -9,6 +9,13 @@ Tasks:
 Acceptance criteria: Evidence and human approval stay separate.
 Completion evidence: This ledger is perpetual, excluded from feature issue sync.
 Completion log:
+- 2026-12-17, 13:40 IST: Source81b6db63e3fca89a4370d607dbd0a0d696842915
+  passes exact hosted50006538510/Pages. All37 public Edge cases pass in one
+  uninterrupted run, including scoring/keyboard/history and all160 previews.
+  All216 selected served resources match actual successful Linux artifact.
+  Five component judgments, reference scope and current-review semantics are
+  explicit; recommendation ranks/eligibility and private data remain unchanged.
+  Book/S29 and32-scene journal source current; PDF review remains deferred.
 - 2026-12-17, 13:30 IST: Copilot skill and metadata-led 100-point ledger cover
   160 illustrations/178 identities. Named outfit surfaces show scores;
   half-sleeve-dependent reviews remain provisional. Build/27 units pass;

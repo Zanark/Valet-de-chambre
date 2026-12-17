@@ -1,6 +1,6 @@
 # AI-authored fashion scores
 
-Status: IN_PROGRESS
+Status: DONE
 Milestone: Named outfits with explainable current editorial scores
 Dependencies: Existing178 identities/160 illustrations and unknown-outer contract.
 Purpose: Apply a detailed reusable Copilot skill to score every final combination
@@ -21,8 +21,15 @@ Acceptance criteria:
 Completion evidence: Skill authored/read/applied; 160 assessments/178 identities
   validated. Build/27 units and all37 local browser cases pass across full/
   focused runs. docs/FASHION-SCORES.md records actual corrections and limits.
-  Hosted/public qualification pending; no fresh image/PDF inspection claimed.
+  Source81b6db63e3fca89a4370d607dbd0a0d696842915 passes hosted50006538510/
+  Pages, all37 public Edge cases in one uninterrupted run and216 exact
+  hosted-artifact resources. No fresh image/PDF inspection claimed.
 Completion log:
+- 2026-12-17, 13:40 IST - Scores publicly deployed and independently qualified.
+  All37 public browser cases pass together;216 selected served resources
+  match the successful Linux Pages artifact. Rubric, metadata evidence,
+  provisional references, book/S29 and32-scene journal source are current.
+  Owner appearance acceptance and deferred PDF review remain separate.
 - 2026-12-17, 13:03 IST - Owner requests a fashion score for every named final
   outfit, calculated here via Copilot, with a proper detailed scoring skill.
 
