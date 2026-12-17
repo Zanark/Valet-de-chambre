@@ -1,6 +1,6 @@
 # Complete private preference handoff
 
-Status: IN_PROGRESS
+Status: DONE
 Milestone: One download preserves the owner's choices for a later reviewed update
 Dependencies: Completed 06 and 17; preserve existing private backup and saved export.
 Purpose: Combine local ratings, saved looks, favourites, settings, private tools
@@ -25,7 +25,12 @@ Completion evidence: Build and32 units pass. First focused run passed3/4:
 the Collection selector also matched the workspace carrying the same data
 attribute. The test now selects the actual button; all four export cases pass.
 The final required build,32 units and all51 local Edge cases pass together.
-Issue18 Open/Project22 In Progress verified. Exact-source publication remains pending.
+Issue18 Open/Project22 In Progress was verified at the local checkpoint.
+Source1078adc321ec521ae3efcda4e9d6949bee2f3482 passes exact hosted
+50048274698/Pages and all51 independent public Edge cases together.
+Eight selected served resources match the actual300-file Linux artifact,
+SHA2562135081493b0af4c54d26371410bb355e542750c261f94db68b3c00c9fbffae7.
+Book/S33 and36-scene v20 journal maintained; no new visual/PDF approval claimed.
 Completion log:
 - 2026-12-17, 17:10 IST - Owner requests export of ratings, favourites and tiny
   choices to return later for permanent reviewed website defaults.
@@ -34,5 +39,8 @@ Completion log:
 - 2026-12-17, 17:29 IST - All51 local cases pass together; issue18 and
   Project22 In Progress verified. Public delivery and later preference
   adoption are distinct outstanding steps, not inferred from a download.
+- 2026-12-17, 17:41 IST - Exact-source hosted/Pages, all51 independent
+  public cases together and eight actual-artifact comparisons pass.
+  Export delivered; later adoption awaits an actual reviewed owner file.
 
 GitHub issue: https://github.com/Zanark/Valet-de-chambre/issues/18

@@ -103,3 +103,24 @@ at this source checkpoint. No new imagery, owner appearance
 approval, physical-device/Safari qualification or renewed PDF review is
 claimed. The earlier unrelated320x568 empty-Saved overflow is not repaired
 or hidden by this task.
+
+## Exact-source public qualification
+
+Source `1078adc321ec521ae3efcda4e9d6949bee2f3482` passes hosted
+run `50048274698` and its Pages deployment. All51 independent public
+Edge cases pass together in4.0minutes, including the four export cases,
+existing personal/backup/conflict flows and all160 preview decodes.
+
+Eight selected served resources match the actual successful300-file Linux
+Pages artifact: index, compiled JavaScript/CSS, provenance, combination
+manifest, dynamic-source metadata and two representative previews.
+Archive SHA256:
+`2135081493b0af4c54d26371410bb355e542750c261f94db68b3c00c9fbffae7`.
+The126,968-byte JS body is
+`bef28929883a555f87b4f0bdbd639842d3793d38461419de31ab32e5ff032545`;
+the88,025-byte CSS body is
+`6e6c095bbd97f83099cef6eebcf8453fe9e2b6a5d24193e442ab8959c3d741a7`.
+These are bounded resource comparisons, not a renewed216-resource or
+all-image visual review. The handoff can now be downloaded publicly;
+adopting actual owner preferences later still requires receiving and
+reviewing their private file. No owner data was supplied or committed here.
