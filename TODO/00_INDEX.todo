@@ -1,10 +1,11 @@
 # Valet de chambre workstreams
 
-Status: DONE
-Milestone: Layering, scrolling collection and random recommendations publicly qualified
+Status: IN_PROGRESS
+Milestone: Dynamic overlay-friendly editorial poses
 Dependencies: None
 Purpose: Keep delivery, evidence and unfinished work visible.
 Tasks:
+- 13_DYNAMIC_EDITORIAL_POSES.todo - Replace static model poses without changing inventory or workflows.
 - 01_WARDROBE_STUDIO.todo: completed V1 inventory/rules; original 3D now parked.
 - 02_DOCUMENTATION.todo: technical book and separate story journal.
 - 03_DEPLOYMENT.todo: verified public GitHub Pages delivery.

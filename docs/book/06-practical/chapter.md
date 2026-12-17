@@ -150,6 +150,56 @@ decode still cannot establish masking quality. See S18 for actual attempts,
 the original generation-input boundary and the casting correction for future
 fictional Indian models with dusky/brown skin; existing people are not relabelled.
 
+### Movement changes the evidence boundary
+
+The later pose request exposes a useful design tradeoff. A crossed hand can
+look expressive while hiding the very panel that needs recolouring. A stride,
+modest torso pivot or lateral weight shift supplies movement without covering
+the front. Asymmetrical arms can bend outward beside the body, leaving separate
+visible inner sleeves and clear skin boundaries. These are art-direction
+constraints, not a requirement that every person stand rigidly frontal.
+
+```mermaid
+flowchart TD
+  A["Six generated source sheets"] --> B["Isolate18 complete connected people"]
+  B --> C["Fit each into600x800 without stretching"]
+  C --> D["Separate person, inner and outer masks"]
+  D --> E["Protect authored skin, hair, cloth and trouser samples"]
+  E --> F["Recolour only cloth in linear light"]
+  F --> G["160 static previews, unchanged outfit paths"]
+```
+
+*The new pose owns a new mask. The browser still selects an ordinary static
+file; it does not solve segmentation or generate a person on each click.*
+
+Worked example: a stepping shoe extends beyond the nominal middle third of
+a three-person sheet. Cutting exactly at the panel boundary clips the shoe.
+Connected-person extraction instead isolates the complete figure and fits
+its bounding box inside a padded portrait, without stretching legs or changing
+perspective. A figure touching the actual sheet edge is rejected, not silently
+called complete.
+
+Changed-condition retry: a black cargo fold reflects the magenta backdrop.
+Hue and relative saturation alone call it background. An attempted
+brightness-or-saturation rule then also removes dark hair. Requiring bright
+chroma preserves these particular dark pixels. Strong green/cobalt garment
+cores and a small boundary neighbourhood separately prevent faint trouser
+noise from entering a shirt mask. The first generated sheet's dark background
+halo needed an actual image edit; a prompt is not a segmentation guarantee.
+
+The current renderer reproduces160 exact hashes from18 public-safe source
+crops, with no private original sheets needed. It verifies unchanged RGB
+outside every tinted mask before lossy encoding. Authored positive/protected
+samples, disjoint layers, person containment and visual detail review check
+different failure modes; no one of them proves universal pixel correctness.
+The old crossed-hand/face tests remain historical regressions rather than
+being retargeted to conveniently passing new coordinates. See S27.
+
+<a id="ch06-q03"></a>
+**CH06-Q03.** Why is successful decoding of all160 previews insufficient
+after a pose change? What additional evidence would catch a magenta-reflected
+hole in black trousers? [Attempt before reading.](#ch06-a03)
+
 ### A styling reference is not an implicit selection
 
 The next correction was not a mask defect. One selected top produced two
@@ -507,6 +557,15 @@ cross-device sync. Other projects on the same GitHub Pages hostname share the
 origin, so a distinct database name is not an origin-security boundary.
 
 ## Answers and transfer
+
+<a id="ch06-a03"></a>
+**CH06-A03.** Decoding establishes that bytes form images of the expected
+dimensions, not that skin and cloth have the correct boundaries. A positive
+person-mask sample at the actual dark fold, plus an enlarged comparison
+against the source, detects a cutout hole. Separate positive cloth and negative
+skin/inner samples check recolouring; neither substitutes for the person mask.
+Retain the failing source pixel as a regression, not a weaker generic decode.
+[Return to CH06-Q03.](#ch06-q03)
 
 <a id="ch06-a02"></a>
 **CH06-A02.** A visible hand can separate the sleeve from the torso in image

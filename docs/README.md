@@ -13,6 +13,9 @@ possible owned pairs are recommended with explicit colour principles and focal
 points. Half-sleeve colours stay unconfirmed; old manual history survives.
 The [latest feedback release](LAYERS-SCROLL-RANDOM.md) explains the scrolling
 collection and one-button random pick, including conditional layered ideas.
+The [dynamic-pose edition](DYNAMIC-POSES.md) replaces the outfit models with
+walking, pivoting and lateral-step sources, rebuilt masks and the same160
+compatible preview paths. The butler cover and inventory are unchanged.
 
 The [editorial visual-system receipt](EDITORIAL-REDESIGN.md) records the
 styling-only luxury redesign, local licensed fonts, unchanged application/image

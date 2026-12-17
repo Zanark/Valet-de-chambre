@@ -1,0 +1,518 @@
+{
+  "sheets": {
+    "a": "b4102c3191fd965ad3fe1d18dc97a4bcd7bc94a3021fb03bc1424a990bef8b7d",
+    "b": "e1a93071e0db099703c04114313e073f014cb6c7a844d7b16cc73f4535120b13",
+    "c": "904e5398886d88714eadbaa6edfde753f7bea7287c719ce31fd74221b5ba3d2e",
+    "d": "8b1af23814ac12d9f9ec0394a4e682ede16ccbb3785df01966602479667cc443",
+    "e": "ab2f1f73a2df7e67db7ac43e55182ab2fe6a51cd167e2e882462396f5e9cf4ea",
+    "f": "96eb41030e181b85271e8a5f7fac4647e4115eaf13637d3ae1be7214df9564c5"
+  },
+  "records": [
+    {
+      "source": "long--smooth--blue-jeans",
+      "mode": "long",
+      "top": "smooth",
+      "bottom": "blue-jeans",
+      "protectedSamples": [
+        [
+          285,
+          90
+        ],
+        [
+          174,
+          388
+        ],
+        [
+          419,
+          415
+        ]
+      ],
+      "positiveSamples": [
+        [
+          285,
+          237
+        ]
+      ]
+    },
+    {
+      "source": "long--smooth--black-cargos",
+      "mode": "long",
+      "top": "smooth",
+      "bottom": "black-cargos",
+      "protectedSamples": [
+        [
+          296,
+          90
+        ],
+        [
+          169,
+          332
+        ],
+        [
+          431,
+          396
+        ]
+      ],
+      "positiveSamples": [
+        [
+          296,
+          237
+        ]
+      ]
+    },
+    {
+      "source": "short--smooth--black-cargos",
+      "mode": "short",
+      "top": "smooth",
+      "bottom": "black-cargos",
+      "protectedSamples": [
+        [
+          308,
+          86
+        ],
+        [
+          156,
+          346
+        ],
+        [
+          422,
+          345
+        ],
+        [
+          322,
+          503
+        ]
+      ],
+      "positiveSamples": [
+        [
+          300,
+          282
+        ]
+      ]
+    },
+    {
+      "source": "short--smooth--blue-jeans",
+      "mode": "short",
+      "top": "smooth",
+      "bottom": "blue-jeans",
+      "protectedSamples": [
+        [
+          347,
+          85
+        ],
+        [
+          169,
+          327
+        ],
+        [
+          479,
+          196
+        ]
+      ],
+      "positiveSamples": [
+        [
+          334,
+          264
+        ]
+      ]
+    },
+    {
+      "source": "layered--smooth--blue-jeans",
+      "mode": "layered",
+      "top": "smooth",
+      "bottom": "blue-jeans",
+      "protectedSamples": [
+        [
+          321,
+          80
+        ],
+        [
+          158,
+          421
+        ],
+        [
+          420,
+          136
+        ]
+      ],
+      "positiveSamples": [
+        [
+          197,
+          310
+        ],
+        [
+          309,
+          263
+        ]
+      ]
+    },
+    {
+      "source": "layered--smooth--black-cargos",
+      "mode": "layered",
+      "top": "smooth",
+      "bottom": "black-cargos",
+      "protectedSamples": [
+        [
+          380,
+          83
+        ],
+        [
+          130,
+          430
+        ],
+        [
+          501,
+          348
+        ]
+      ],
+      "positiveSamples": [
+        [
+          190,
+          314
+        ],
+        [
+          346,
+          262
+        ]
+      ]
+    },
+    {
+      "source": "long--brown-waffle--black-cargos",
+      "mode": "long",
+      "top": "brown-waffle",
+      "bottom": "black-cargos",
+      "protectedSamples": [
+        [
+          314,
+          88
+        ],
+        [
+          213,
+          96
+        ],
+        [
+          457,
+          414
+        ],
+        [
+          309,
+          33
+        ],
+        [
+          301,
+          586
+        ]
+      ],
+      "positiveSamples": []
+    },
+    {
+      "source": "long--olive-ribbed--black-cargos",
+      "mode": "long",
+      "top": "olive-ribbed",
+      "bottom": "black-cargos",
+      "protectedSamples": [
+        [
+          343,
+          84
+        ],
+        [
+          120,
+          394
+        ],
+        [
+          461,
+          337
+        ]
+      ],
+      "positiveSamples": []
+    },
+    {
+      "source": "long--grey-ribbed--black-cargos",
+      "mode": "long",
+      "top": "grey-ribbed",
+      "bottom": "black-cargos",
+      "protectedSamples": [
+        [
+          296,
+          92
+        ],
+        [
+          390,
+          108
+        ],
+        [
+          158,
+          415
+        ]
+      ],
+      "positiveSamples": []
+    },
+    {
+      "source": "long--brown-waffle--blue-jeans",
+      "mode": "long",
+      "top": "brown-waffle",
+      "bottom": "blue-jeans",
+      "protectedSamples": [
+        [
+          343,
+          73
+        ],
+        [
+          249,
+          102
+        ],
+        [
+          455,
+          410
+        ]
+      ],
+      "positiveSamples": []
+    },
+    {
+      "source": "long--olive-ribbed--blue-jeans",
+      "mode": "long",
+      "top": "olive-ribbed",
+      "bottom": "blue-jeans",
+      "protectedSamples": [
+        [
+          343,
+          68
+        ],
+        [
+          106,
+          391
+        ],
+        [
+          499,
+          242
+        ]
+      ],
+      "positiveSamples": []
+    },
+    {
+      "source": "long--grey-ribbed--blue-jeans",
+      "mode": "long",
+      "top": "grey-ribbed",
+      "bottom": "blue-jeans",
+      "protectedSamples": [
+        [
+          307,
+          73
+        ],
+        [
+          178,
+          432
+        ],
+        [
+          415,
+          174
+        ]
+      ],
+      "positiveSamples": []
+    },
+    {
+      "source": "layered--brown-waffle--black-cargos",
+      "mode": "layered",
+      "top": "brown-waffle",
+      "bottom": "black-cargos",
+      "protectedSamples": [
+        [
+          314,
+          79
+        ],
+        [
+          205,
+          95
+        ],
+        [
+          451,
+          418
+        ],
+        [
+          161,
+          164
+        ],
+        [
+          453,
+          332
+        ]
+      ],
+      "positiveSamples": [
+        [
+          314,
+          259
+        ]
+      ]
+    },
+    {
+      "source": "layered--olive-ribbed--black-cargos",
+      "mode": "layered",
+      "top": "olive-ribbed",
+      "bottom": "black-cargos",
+      "protectedSamples": [
+        [
+          352,
+          82
+        ],
+        [
+          151,
+          435
+        ],
+        [
+          472,
+          357
+        ],
+        [
+          188,
+          345
+        ],
+        [
+          482,
+          312
+        ]
+      ],
+      "positiveSamples": [
+        [
+          357,
+          263
+        ]
+      ]
+    },
+    {
+      "source": "layered--grey-ribbed--black-cargos",
+      "mode": "layered",
+      "top": "grey-ribbed",
+      "bottom": "black-cargos",
+      "protectedSamples": [
+        [
+          302,
+          87
+        ],
+        [
+          160,
+          474
+        ],
+        [
+          451,
+          172
+        ],
+        [
+          163,
+          376
+        ],
+        [
+          416,
+          151
+        ]
+      ],
+      "positiveSamples": [
+        [
+          288,
+          264
+        ]
+      ]
+    },
+    {
+      "source": "layered--brown-waffle--blue-jeans",
+      "mode": "layered",
+      "top": "brown-waffle",
+      "bottom": "blue-jeans",
+      "protectedSamples": [
+        [
+          326,
+          87
+        ],
+        [
+          232,
+          111
+        ],
+        [
+          445,
+          431
+        ],
+        [
+          177,
+          183
+        ],
+        [
+          443,
+          359
+        ]
+      ],
+      "positiveSamples": [
+        [
+          326,
+          263
+        ]
+      ]
+    },
+    {
+      "source": "layered--olive-ribbed--blue-jeans",
+      "mode": "layered",
+      "top": "olive-ribbed",
+      "bottom": "blue-jeans",
+      "protectedSamples": [
+        [
+          324,
+          98
+        ],
+        [
+          118,
+          410
+        ],
+        [
+          460,
+          237
+        ],
+        [
+          147,
+          346
+        ],
+        [
+          446,
+          265
+        ]
+      ],
+      "positiveSamples": [
+        [
+          324,
+          256
+        ]
+      ]
+    },
+    {
+      "source": "layered--grey-ribbed--blue-jeans",
+      "mode": "layered",
+      "top": "grey-ribbed",
+      "bottom": "blue-jeans",
+      "protectedSamples": [
+        [
+          336,
+          92
+        ],
+        [
+          131,
+          432
+        ],
+        [
+          443,
+          161
+        ],
+        [
+          176,
+          338
+        ],
+        [
+          437,
+          203
+        ]
+      ],
+      "positiveSamples": [
+        [
+          314,
+          262
+        ]
+      ]
+    }
+  ]
+}

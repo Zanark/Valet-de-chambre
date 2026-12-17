@@ -60,6 +60,9 @@ def single_mask(rgb):
 
 def main(args):
     destination = PUBLIC / "combinations"
+    manifest_path = destination / "manifest.json"
+    if manifest_path.exists() and json.loads(manifest_path.read_text(encoding="utf-8")).get("edition", "").startswith("dynamic-poses"):
+        raise RuntimeError("Historical renderer cannot replace dynamic poses; use render-dynamic-previews.py")
     for sub in ("long", "short", "layered", "sources"):
         (destination / sub).mkdir(parents=True, exist_ok=True)
     records, checks, review = [], [], []

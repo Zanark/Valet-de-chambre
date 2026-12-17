@@ -1,0 +1,39 @@
+# Dynamic, overlay-friendly editorial poses
+
+Status: IN_PROGRESS
+Milestone: Moving fashion editorials without losing garment boundaries
+Dependencies: Workstreams 10 and 12; current 160-path static preview contract.
+Purpose: Replace the rejected static model poses with expressive walking,
+pivoting and lateral steps while keeping every garment colour overlay safe.
+Tasks:
+- Generate and inspect the complete source set before changing live assets.
+- Follow the established fictional adult Indian/brown-skinned casting direction.
+- Keep hands clear of garment panels and full bodies inside the preview.
+- Rebuild person, single-top, inner and outer masks for the new source poses.
+- Preserve native textured cloth, inventory, unknown outer colours and workflows.
+- Protect historical mask regressions; qualify all18 new sources/all160 outputs.
+- Maintain technical-book/story sources, tracking and owned continuity.
+- Run required local gates, deploy and independently qualify public resources.
+Acceptance criteria:
+- Single and layered looks use the new moving poses, not CSS transforms.
+- Separate clothing layers, protected skin and full head/shoes remain visible.
+- Existing160 preview paths and every saved outfit identity remain compatible.
+- Required local/hosted/public checks pass; review is not owner acceptance.
+Completion evidence: Six final generated sheets from seven actual generation
+calls are staged privately. The first sheet's dark background halo required
+an explicit background edit. Actual mask review found dark-cloth/hair holes
+and below-shirt chroma noise; source-specific bright-chroma and cloth-core
+constraints correct them. Native detail review confirms the affected cloth.
+Build,24 units and33 local Edge cases pass; final added hair/trouser/noise
+samples pass a fresh build and focused image case. Public remains pending.
+Completion log:
+- 2026-12-17, 11:12 IST - Owner rejected boring poses and requested dynamic,
+  overlay-friendly movement. No new inventory or exact-fit claim is authorized.
+- 2026-12-17, 11:33 IST - All160 existing paths preserved; new source-specific
+  samples protect hands, face and native textured inners. Public qualification
+  and required application gates remain pending.
+- 2026-12-17, 11:48 IST - Required complete local gates and final focused
+  samples pass. Desktop/phone production captures check dynamic layering and
+  native-texture singles; owner appearance approval is not inferred.
+
+GitHub issue: https://github.com/Zanark/Valet-de-chambre/issues/12

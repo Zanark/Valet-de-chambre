@@ -5,8 +5,14 @@ It preserves the actual brief, attempts, failures, decisions and limits as a
 readable project story for later video-script research.
 
 Canonical editable input: [manuscript.json](manuscript.json).
-The working manuscript now contains twenty-nine entries, cutoff
-2026-12-17T11:00:00.0319286+05:30. The newest scene restores layering as
+The working manuscript now contains thirty entries, cutoff
+2026-12-17T11:41:11.1841676+05:30. The newest scene replaces static posing
+with controlled walking, pivots and lateral steps. It records seven actual
+generation calls, the rejected halo, dark-cloth/hair holes, below-shirt noise
+and protected-point corrections, followed by18 new sources,160 compatible
+images, exact public-crop reproduction and complete local gates. Public
+qualification remains pending at that checkpoint; PDF review stays deferred.
+The preceding scene restores layering as
 the owner's primary direction without inventing half-sleeve colours, replaces
 collection Next controls with aligned scrolling cards and adds a random pick.
 It records the actual test-default/save/scope corrections, capture-harness

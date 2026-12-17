@@ -28,6 +28,20 @@ images. Reference image files and raw chat are deliberately omitted from the
 public corpus; public facts are the garment descriptions and explicit V1 limits.
 No private cross-project architecture or social content is a source.
 
+S27 - Dynamic overlay-friendly poses,17December2026:
+`scripts/render-dynamic-previews.py`, `public/editorial/combinations/manifest.json`,
+its public-safe source crops/masks, `public/editorial/PROVENANCE.json`,
+the expanded browser mask case and `docs/DYNAMIC-POSES.md` support18 new
+moving sources and160 compatible variants without runtime/inventory changes.
+Seven actual generation calls include the rejected dark-halo source's
+background edit. Actual contact/detail inspection found and corrected
+dark-cloth/hair cutout holes and below-shirt colour noise. Authored source
+samples, exact pre-encoding outside-mask checks, person containment and
+disjoint layers are bounded regression evidence. A public-crop-only rerender
+reproduces all160 hashes; local build/24units/all33 Edge cases pass.
+Public qualification remains pending at this source checkpoint.
+No universal segmentation, free generation, exact clothing or owner acceptance.
+
 S26 - Layering, collection scroll and random draw, 17 December 2026:
 `src/main.ts`, `src/wardrobe.ts:randomRecommendation`, `src/fashion.ts`,
 `src/storage.ts`, `src/viewport.css`, affected unit/browser cases and

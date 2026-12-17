@@ -1,5 +1,5 @@
 {
-  "edition": "issue-05-explicit-combinations",
+  "edition": "issue-06-dynamic-poses",
   "created": "2026-12-16",
   "updated": "2026-12-17",
   "futureCastingDirection": {
@@ -7,9 +7,27 @@
     "direction": "Favor fictional adult Indian models with dusky/brown skin in future outfit imagery. Preserve natural skin texture and lighting.",
     "scope": "Creative casting direction for this wardrobe project, not an inference about the owner's identity. Earlier generated models are historical assets, not evidence that this direction was already followed."
   },
-  "method": "Owner-requested image generation followed by local raster processing. The combination correction uses four new actual generation calls: two two-panel smooth single-top sheets and two three-panel native textured single-top sheets. scripts/render-combination-previews.py produces 16 long-only, 16 short-only and 128 layered variants with cloth-only masks. Historical layered, magazine and standing-butler lineage remains below; the older layered source batch used four separate actual generation calls. No runtime generation, local-inference or verified free-credit claim.",
-  "disclosure": "Fictional adult models and approximate garment illustrations, not owner photographs, personal likenesses, try-ons or evidence of fit. Native textured singles retain generated waffle/rib fabric. Historical layered sources are reused with separate inner/outer masks, not relabelled as following newer casting. Short-sleeve garment/colours and footwear are styling references, not extra owned items. See combinations/manifest.json for exact outputs and bounded mask checks.",
+  "method": "Owner-requested image generation followed by local raster processing. The current dynamic-pose edition uses seven actual generation calls for six final three-person sheets, including one background correction. scripts/render-dynamic-previews.py produces16 long-only,16 short-only and128 layered variants from18 new pose-specific sources. All historical combination, layered, magazine and standing-butler lineage below is retained as history, not current model poses. No runtime generation, local-inference or verified free-credit claim.",
+  "disclosure": "Fictional adult models and approximate garment illustrations, not owner photographs, personal likenesses, try-ons or evidence of fit. Current singles and layers follow the requested fictional adult Indian/dusky-brown casting direction; no skin recolouring. Native textured fabric is generated, not calibrated garment reconstruction. Short-sleeve garment/colours and footwear remain styling references, not extra owned items. See combinations/manifest.json for exact outputs and bounded mask checks.",
   "inputs": "Historical magazine assets used text descriptions without uploading marketplace references. For the later layered batch, the owner explicitly supplied garment/style images as generation references: the first two calls used the three textured tops and layered styling image, the smooth-inner call used styling only, and the product sheet used the three top references. These reference originals are not republished.",
+  "dynamicPoses": {
+    "created": "2026-12-17",
+    "script": "scripts/render-dynamic-previews.py",
+    "manifest": "combinations/manifest.json",
+    "sourceCrops": "combinations/sources/dynamic-sources.json",
+    "inputs": "Existing public-safe generated trouser/product studies; first generated smooth sheet for its explicit background edit. No private marketplace originals or personal photos were uploaded in this batch.",
+    "sources": [
+      {"sheet": "a", "imageId": "sha256:b4102c3191fd965ad3fe1d18dc97a4bcd7bc94a3021fb03bc1424a990bef8b7d", "role": "Walking long-only denim/cargo and lateral short-only cargo"},
+      {"sheet": "b", "imageId": "sha256:e1a93071e0db099703c04114313e073f014cb6c7a844d7b16cc73f4535120b13", "role": "Short-only denim and smooth layered denim/cargo moving poses"},
+      {"sheet": "c", "imageId": "sha256:904e5398886d88714eadbaa6edfde753f7bea7287c719ce31fd74221b5ba3d2e", "role": "Three native textured single-top cargo poses"},
+      {"sheet": "d", "imageId": "sha256:8b1af23814ac12d9f9ec0394a4e682ede16ccbb3785df01966602479667cc443", "role": "Three native textured single-top denim poses"},
+      {"sheet": "e", "imageId": "sha256:ab2f1f73a2df7e67db7ac43e55182ab2fe6a51cd167e2e882462396f5e9cf4ea", "role": "Three native textured-inner layered cargo poses"},
+      {"sheet": "f", "imageId": "sha256:96eb41030e181b85271e8a5f7fac4647e4115eaf13637d3ae1be7214df9564c5", "role": "Three native textured-inner layered denim poses"}
+    ],
+    "initialDraft": {"imageId": "sha256:7d693719f6e7e65266ea3732a3a153a6a8e0e890ce53b4e449c068d096a0608a", "status": "Dark background halo rejected by the source-mask safeguard; explicit background edit supplied final sheet a."},
+    "processing": "Connected-person framing protects moving feet across nominal panel boundaries. Bright-magenta background constraints preserve dark hair/cargos; strong green/cobalt cloth cores and pose-specific masks protect skin and native inners. Recolouring verifies unchanged pixels outside each cloth mask before WebP encoding. All160 existing paths remain600x800; all18 new masters and masks are public-safe reproduction inputs.",
+    "limits": "Controlled editorial movement, not animation, personal try-on, exact garment construction, calibrated colour or owner appearance acceptance. Cover and inventory product cards unchanged."
+  },
   "sources": [
     {
       "role": "Single long/short cargo silhouettes",

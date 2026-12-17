@@ -16,6 +16,8 @@ half-over-full layering as the primary direction, aligns 3:4 garment frames
 and captions, and adds **Today's pick** for one-button random outfit ideas.
 Half-sleeve colours remain unconfirmed; approved base pairings do not imply
 approval of an unknown outer.
+The [dynamic-pose edition](DYNAMIC-POSES.md) adds moving editorial stances
+with pose-specific masks while preserving all160 outfit-image paths.
 
 **Your tools** adds six browser-local workspaces: a garment-photo board,
 actual-wear diary, daily assistant/calendar, inspiration matcher, travel capsule
@@ -47,8 +49,9 @@ black cargo trousers. Sizing and fit prediction remain deferred.
 One selected top means one visible top. **Combine** now offers visual fashion
 cards: minimal, normcore, utility, textured darks, texture-led and colour-accent
 owned-piece pairings. Each recommendation explains its colour principle and
-focal point. Grunge/skater layering and single-short-sleeve recommendations
-are paused; earlier references remain labelled manual history. No half-sleeve
+focal point. Two primary grunge/skater and relaxed layered directions remain
+explicitly conditional; single-short-sleeve recommendations stay paused.
+No half-sleeve
 garment details or colours have been supplied; the former palette dropdowns
 are removed. Earlier private studies remain readable, not promoted to owned
 inventory. See [the sourced comparison](STYLE-DIRECTIONS.md). The illustrative
@@ -63,13 +66,14 @@ watch illustrate styling; they are not extra confirmed inventory.
   motion; visible image errors never disable outfit selection.
 - Keep the large preview beside Collection, Combine or Styling on desktop; switch
   panels on smaller screens. Use Previous/Next or the Screen picker
-  for longer collections and forms. There are no nested scrolling panels.
+  for longer tools and forms. Collection scrolls vertically; compact random
+  details use a separately labelled scrolling region.
 
 **Realistic imagery, honest limits.** An original full-body stylist-butler
-introduces the wardrobe. Four new generated sheets supply single-top poses
-following the requested dusky/brown-skinned fictional Indian adult casting.
-Historical layered sources supply independent outer-colour variants without
-relabelling their earlier casting. Sixteen owned single-top looks, sixteen
+introduces the wardrobe. Six current source sheets supply18 walking, pivoting
+and lateral-step poses following the requested dusky/brown-skinned fictional
+Indian adult casting. Separate new masks support single and layered views.
+Sixteen owned single-top looks, sixteen
 short-sleeve trials and 128 layered trials are static pre-rendered images.
 Native textured studies retain generated waffle/ribbed fabric. The cover stays fixed.
 These are fictional editorials, not exact
@@ -78,7 +82,8 @@ and silhouettes, not exact garment details or fit. Recommendations use authored
 rules. No account, analytics, remote photo upload, remote fonts or runtime AI/backend.
 Your optional actual photographs are processed and stored locally, not turned
 into fabricated personal try-on pictures. The portrait cover and its pose edits
-used an image-generation tool, as did the four-call layered source batch:
+used an image-generation tool, as did the historical layered batch and current
+seven-call dynamic-pose batch:
 not local inference or verified zero-credit production. See
 [the combination correction](OUTFIT-COMBINATIONS.md), the historical
 [layered collection receipt](LAYERED-COLLECTION.md) and

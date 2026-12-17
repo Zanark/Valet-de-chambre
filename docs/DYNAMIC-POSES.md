@@ -1,0 +1,89 @@
+# Movement without losing the clothes
+
+The owner's17December11:12feedback rejects the static poses and asks for
+more dynamic, overlay-friendly models. The new source set uses walking
+strides, pivots, lateral weight shifts, asymmetrical arms and modest torso
+turns. Hands stay beside rather than across the garment panels; full heads,
+fingers and shoes remain inside each frame. This is new generated photography,
+not a CSS tilt applied to the old people.
+
+## What stays the same
+
+All160 preview paths retain their existing outfit identities:16 long-only,
+16 reference short-only and128 reference layers. No runtime TypeScript,
+selection, recommendation, saving, navigation or inventory logic changes.
+The ten owned garments, twelve reviewed bases and explicitly unknown
+half-sleeve garment/colours remain the same. The butler cover, product cards
+and historical magazine artwork are not regenerated.
+
+These are fictional adult models, prompted with the earlier dusky/brown-skinned
+Indian casting direction. That is creative casting, not evidence about the
+owner's identity. Native waffle/ribbed fabric remains generated approximation;
+lighting and construction are not calibrated copies or fit predictions.
+
+## Sources and actual corrections
+
+Seven actual image-generation calls supplied six final three-person sheets.
+Only existing public-safe generated product studies and, for the explicit
+background edit, the first generated sheet were inputs. Private marketplace
+originals and personal photographs were not uploaded for this batch.
+Generation was not local inference; zero credit consumption is not verified.
+Later recolouring and outfit selection make no generation calls.
+
+The first sheet ignored the flat-background instruction and had a dark
+grey/green halo behind one figure. The clipped-source safeguard rejected that
+mask. An explicit background-only edit supplied a cleaner magenta source.
+Even the final backdrop is assessed from its pixels, not presumed perfectly
+uniform because the prompt requested it.
+
+Equal-third cropping also risks cutting a moving shoe that extends a little
+past a nominal panel edge. Connected-person extraction isolates each complete
+figure instead, then fits it into a600x800 paper frame without stretching it.
+Its crop must not touch the actual sheet edge.
+
+The first mask contact review found holes in black trousers. A later attempted
+brightness-or-saturation rule also damaged dark hair: high relative saturation
+does not make a dark reflection into bright chroma. The final source-specific
+background rule requires bright magenta as well as hue/saturation. Authored
+hair/trouser pixels preserve regressions that the first rule would lose.
+Small below-shirt colour noise also entered a green mask. Strong cloth-colour
+cores, minimum components and a small edge neighbourhood exclude that noise
+while retaining the separate exposed sleeves and collar. These thresholds
+belong to these sources, not a universal human-segmentation service.
+
+Some initially guessed hand/raised-sleeve sample coordinates landed just off
+the person. Reading their actual source pixels corrected the coordinates
+instead of weakening the protected-point checks. Every source has independent
+protected samples; recoloured sources also have positive cloth samples.
+Historical crossed-hand, sleeve and face checks are retained separately.
+
+## Reproduction and bounded review
+
+`scripts/render-dynamic-previews.py` reads the public-safe lossless source
+crops and authored metadata under `public/editorial/combinations/sources`.
+No original private PNG sheets are needed for a normal rerender. Separate
+person, single-cloth, inner and outer masks preserve protected pixels.
+Linear-light recolouring verifies exact equality outside each changed mask
+before lossy WebP encoding. Both smooth layers are tinted independently;
+native textured inners are not painted as part of the outer.
+
+An actual rerender reproduced all160 output hashes exactly. The historical
+combination renderer now refuses to overwrite a dynamic-pose edition.
+Its old source/mask assets remain historical regression inputs, not active
+poses silently relabelled as new.
+
+Build,24 domain tests and all33 disposable local Edge cases pass. The expanded
+browser case checks all18 current source masks, authored positive/protected
+points, inner/outer disjointness, person containment, historical regressions
+and every160 selectable image decode. The final extra dark-hair, dark-trouser
+and below-shirt-noise samples also pass the focused browser case after fresh
+source preparation and build. Actual review covered the six final
+source sheets, mask/white/charcoal contact iterations and enlarged hair,
+trouser, hand/cuff and inner/outer details. Source-specific automated checks
+and agent inspection are not universal pixel perfection or owner acceptance.
+Disposable desktop1440x1100 and phone390x844 production captures exercise a
+new layered lateral stance and a native-texture single respectively.
+
+Hosted publication and independent public qualification remain pending at this
+local checkpoint. Book and thirty-entry journal sources are maintained;
+further PDF production/review remains explicitly deferred.

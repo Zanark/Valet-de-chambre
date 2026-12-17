@@ -191,7 +191,7 @@ test('Styling never fills an empty curated lock with held pairs and cycles only 
   expect([...seen].some(key => key.startsWith('charcoal-tee'))).toBe(false);
 });
 
-test('new masks protect bare arms, crossed hands and inner sleeves while every selectable preview decodes', async ({ page }) => {
+test('pose-specific masks protect skin and layers, historical masks regress and every selectable preview decodes', async ({ page }) => {
   await page.goto('./');
   const result = await page.evaluate(async () => {
     const failures: string[] = [];
@@ -216,7 +216,34 @@ test('new masks protect bare arms, crossed hands and inner sleeves while every s
     for (const [x, y] of [[280, 395], [350, 350], [90, 430], [250, 100], [250, 700]]) {
       if (crossed.data[(y * crossed.width + x) * 4]) failures.push(`Crossed-hand protection: ${x},${y}`);
     }
-    const manifest = await (await fetch(new URL('editorial/combinations/manifest.json', document.baseURI))).json();
+    const manifest: {
+      outputs: { path: string }[];
+      maskChecks: {
+        source: string; personMask: string; clothMasks: string[];
+        protectedSamples: [number, number][]; positiveSamples: [number, number][];
+      }[];
+    } = await (await fetch(new URL('editorial/combinations/manifest.json', document.baseURI))).json();
+    for (const source of manifest.maskChecks) {
+      const person = await read(`combinations/${source.personMask}`);
+      const masks = await Promise.all(source.clothMasks.map((path: string) => read(`combinations/${path}`)));
+      for (const [x, y] of source.protectedSamples) {
+        const index = (y * person.width + x) * 4;
+        if (!person.data[index] || masks.some(mask => mask.data[index])) {
+          failures.push(`Dynamic protected skin/inner: ${source.source}/${x},${y}`);
+        }
+      }
+      for (const [i, [x, y]] of source.positiveSamples.entries()) {
+        if (!masks[i].data[(y * masks[i].width + x) * 4]) failures.push(`Missing dynamic cloth: ${source.source}/${i}`);
+      }
+      if (masks.length === 2 && masks[0].data.some((value, i) => i % 4 === 0 && value > 0 && masks[1].data[i] > 0)) {
+        failures.push(`Dynamic inner/outer overlap: ${source.source}`);
+      }
+      for (const mask of masks) {
+        if (mask.data.some((value, i) => i % 4 === 0 && value > 0 && !person.data[i])) {
+          failures.push(`Dynamic cloth outside person: ${source.source}`);
+        }
+      }
+    }
     for (const output of manifest.outputs) {
       const response = await fetch(new URL(`editorial/combinations/${output.path}`, document.baseURI));
       if (!response.ok) throw new Error(`Missing ${output.path}`);
@@ -224,9 +251,9 @@ test('new masks protect bare arms, crossed hands and inner sleeves while every s
       if (image.width !== 600 || image.height !== 800) failures.push(`Wrong size: ${output.path}`);
       image.close();
     }
-    return { failures, count: manifest.outputs.length };
+    return { failures, count: manifest.outputs.length, sources: manifest.maskChecks.length };
   });
-  expect(result.failures).toEqual([]); expect(result.count).toBe(160);
+  expect(result.failures).toEqual([]); expect(result.count).toBe(160); expect(result.sources).toBe(18);
 });
 
 test('magazine entrance opens a centered photographic outfit with matching title and persistent saves', async ({ page }) => {
