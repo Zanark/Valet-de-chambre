@@ -1,7 +1,7 @@
 import { describeOutfit, getGarment, historicalGarments, outfitLabel, outfitUsesReference, shortSleeveColors, shortSleeveReference, validOutfit, wardrobe, type Mood, type Outfit } from './wardrobe';
 import { scoreBadge } from './fashion-score';
 import { personalRatingBadge } from './personal-ratings';
-import { addWear, assessPurchase, buildCapsule, dailyLooks, initialLife, matchInspiration, outfitKey, rateOutfit, today, validDate, validateLife, type LifeState, type WearEntry } from './life';
+import { addWear, assessPurchase, buildCapsule, dailyLooks, initialLife, matchInspiration, outfitKey, pickForToday, rateOutfit, recordTodayPick, today, todayPickCandidates, validDate, validateLife, type LifeState, type WearEntry } from './life';
 import { downloadJson, preparePhoto, readLife, verifyBackupPhotos, writeLife } from './private-store';
 import './tools.css';
 import { ScreenPager } from './screen-pager';
@@ -23,6 +23,7 @@ export class WardrobeTools {
   private state = initialLife();
   private tab: Tab = 'board';
   private ready = false;
+  private ratingsReadable = false;
   private canSave = false;
   private busy = false;
   private notice = '';
@@ -160,6 +161,26 @@ export class WardrobeTools {
   ratingFor(look: Outfit): { value?: number; ready: boolean; temporary: boolean } {
     return { value: this.state.ratings[outfitKey(look)], ready: this.ready, temporary: !this.canSave || !!this.notice };
   }
+  eligibleForToday(look: Outfit): boolean {
+    return todayPickCandidates(this.state).some(candidate => outfitKey(candidate) === outfitKey(look));
+  }
+  async pickToday(previous?: Outfit) {
+    if (!this.ready || this.busy) throw new Error('Private ratings are loading or busy. Try again when they finish.');
+    if (!this.ratingsReadable) throw new Error('Your saved ratings could not be read or changed in another tab. Reload or restore a private backup before requesting a pick.');
+    let result: (ReturnType<typeof pickForToday> & { warning: string }) | undefined;
+    await this.run(async () => {
+      const date = today(), selection = pickForToday(this.state, date, previous);
+      if (selection.look) {
+        const next = structuredClone(this.state);
+        recordTodayPick(next, date, selection.look);
+        await this.commit(next, 'Recommendation history updated');
+        if (!this.ratingsReadable) throw new Error('Another tab changed your private wardrobe. Reload before requesting a pick so your latest ratings are respected.');
+      }
+      result = { ...selection, warning: this.notice || (!this.canSave ? 'Private ratings and recommendation history are available for this visit only.' : '') };
+    });
+    if (!result) throw new Error(this.error || 'A recommendation could not be prepared.');
+    return result;
+  }
   async rate(look: Outfit, value?: number): Promise<{ saved: boolean; message: string }> {
     if (!this.ready || this.busy) throw new Error('Private wardrobe is loading or busy. Try again when it finishes.');
     let result: { saved: boolean; message: string } | undefined;
@@ -177,7 +198,7 @@ export class WardrobeTools {
   }
   refresh(): void { if (this.ready) this.render(); }
   private async load(): Promise<void> {
-    try { this.state = await readLife(); this.canSave = true; }
+    try { this.state = await readLife(); this.canSave = true; this.ratingsReadable = true; }
     catch (error) {
       console.warn('Private wardrobe could not be loaded.', error);
       this.notice = 'Private storage could not be opened or read. Existing data was not replaced. Tools work for this visit only; download a private backup before leaving. Restore a valid backup to recover.';
@@ -205,7 +226,9 @@ export class WardrobeTools {
         console.warn('Private wardrobe could not be saved.', error);
         this.state = next;
         this.notice = `Not saved: ${error instanceof Error ? error.message : 'Private storage is unavailable or full.'} Changes are for this visit only. Download a private backup before leaving.`;
-        if (error instanceof Error && error.message.includes('Another tab')) this.canSave = false;
+        if (error instanceof Error && error.message.includes('Another tab')) {
+          this.canSave = false; this.ratingsReadable = false;
+        }
       }
     } else {
       this.state = next;
@@ -481,7 +504,7 @@ export class WardrobeTools {
       const restored = validateLife(raw.data);
       await verifyBackupPhotos(restored);
       this.state = await writeLife(restored, this.state.revision, true);
-      this.canSave = true; this.notice = ''; this.message = 'Private tools backup restored in this browser. Existing Saved outfits and theme were not replaced.';
+      this.canSave = true; this.ratingsReadable = true; this.notice = ''; this.message = 'Private tools backup restored in this browser. Existing Saved outfits and theme were not replaced.';
       this.resetForms.add('restore-form');
       this.changed(); return;
     } else throw new Error('Unknown wardrobe form.');

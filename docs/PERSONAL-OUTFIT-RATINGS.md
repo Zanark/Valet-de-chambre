@@ -16,8 +16,12 @@ not invalid nested buttons; select a card and rate it on the outfit desk.
 
 The personal number is separate from the Copilot 100-point assessment and its
 five components. Neither score is an objective attractiveness measurement.
-Personal scores do not automatically hide, block or reorder recommendations.
-The existing explicit Daily assistant pairing block remains a separate action.
+The original implementation did not use personal scores in recommendations.
+The 18 December explicit follow-up now excludes 1–2-star owned looks from
+**Today's Pick**, keeps unrated/3–5 eligible and adds best-effort three-day
+variety. See [the current policy](TODAYS-PICK.md); authored changes are not
+newly executed qualification. AI scores, curated ranking and saved looks
+remain unchanged. The separate Daily assistant pairing block stays available.
 Unknown half-sleeve garments and colours stay unknown, even when a reference
 receives five personal points.
 

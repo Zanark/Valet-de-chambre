@@ -1,5 +1,5 @@
 import './style.css';
-import { wardrobe, historicalGarments, getGarment, recommendations, randomRecommendation, describeOutfit, outfitImage, outfitKey, outfitLabel, outfitMode, outfitTuck, outfitUsesReference, outfitGarmentIds, shortSleeveReference, type Category, type Mood, type Outfit } from './wardrobe';
+import { wardrobe, historicalGarments, getGarment, recommendations, describeOutfit, outfitImage, outfitKey, outfitLabel, outfitMode, outfitTuck, outfitUsesReference, outfitGarmentIds, shortSleeveReference, type Category, type Mood, type Outfit } from './wardrobe';
 import { fashionDirections, fashionOutfit, type FashionDirection, type FashionVariant } from './fashion';
 import { scoreBadge, scoreBreakdown } from './fashion-score';
 import { personalRatingBadge, setupPersonalRatings } from './personal-ratings';
@@ -49,6 +49,8 @@ let recommendationIndex = 0;
 let toastTimer: ReturnType<typeof setTimeout>;
 let savedPager: ScreenPager | undefined;
 let randomLook: Outfit | undefined;
+let picking = false;
+let randomNotice = '';
 let savedPage = 0;
 let stylistPager: ScreenPager | undefined;
 let stylistPage = 0;
@@ -139,7 +141,7 @@ app.innerHTML = `
         </div>
       </div>
       <section id="random-view" hidden aria-labelledby="random-title">
-        <div class="random-copy" role="region" aria-label="Random recommendation details" tabindex="0"><p class="eyebrow">A FRESH DIRECTION</p><h2 id="random-title">Today's random <em>recommendation.</em></h2><p>One button. A considered pairing, across styles. No immediate repeats.</p><button id="random-pick" class="primary-button">Recommend an outfit &rarr;</button><div id="random-result" aria-live="polite"><p>Draw from ${pairingCount} colour-reviewed bases and supported half-over-full studies. Reference layers remain conditional on the actual outer.</p></div><button id="random-open" class="secondary-button" hidden>Open this look &rarr;</button></div>
+        <div class="random-copy" role="region" aria-label="Random recommendation details" tabindex="0"><p class="eyebrow">A FRESH DIRECTION</p><h2 id="random-title">Today's random <em>recommendation.</em></h2><p>Your taste, a little variety. No 1–2-star looks; fresh choices before three-day repeats.</p><button id="random-pick" class="primary-button" disabled>Recommend an outfit &rarr;</button><p id="random-status" role="status">Loading your private ratings...</p><div id="random-result" aria-live="polite"><p>Unrated and 3–5-star owned catalogue looks are eligible, including both shirt hems and your owned layers. Laundry and blocked pairings stay excluded.</p></div><button id="random-open" class="secondary-button" hidden>Open this look &rarr;</button></div>
         <div class="random-art studio-scene" id="random-image">${studioLayers}<div class="look-photo" id="random-photo"><p>Your next look starts here.</p></div></div>
       </section>
       <section id="saved-view" class="saved-view" hidden aria-labelledby="saved-title"><div class="section-heading"><div><p class="eyebrow">THE PERSONAL ARCHIVE</p><h2 id="saved-title">Good looks, <em>kept.</em></h2></div><button id="export-looks" class="secondary-button">Export outfits <span aria-hidden="true">&darr;</span></button></div><p class="small-muted">Saved on this browser only. Export a copy to keep a backup.</p><div id="saved-grid"></div><nav id="saved-pages" class="screen-pager" aria-label="Saved outfit pages"></nav></section>
@@ -151,7 +153,7 @@ app.innerHTML = `
   <dialog id="about-dialog" aria-labelledby="about-title"><button class="close-dialog" aria-label="Close information">&times;</button><div id="about-pages"><p class="eyebrow">A NOTE FROM THE EDITOR</p><h2 id="about-title">Your wardrobe.<br><em>A new perspective.</em></h2>
     <p>${wardrobe.length} owned pieces: ${wardrobe.filter(item => item.model === 'long-sleeve').length} long sleeves, charcoal and khaki-olive oversized half sleeves, washed blue jeans and black cargos. The original five tops are L; subsequent tops and both lower sizes are unknown. The previously inferred olive-green full sleeve remains withdrawn; that is not the newly confirmed olive half sleeve. Older private records remain readable.</p>
     <p>${fashionDirections.length} directions: ${fashionDirections.map(style => style.name).join(', ')}. Colour, trouser and tucked/untucked changes are variants, not new styles. ${pairingCount} of ${topCount * bottomCount} owned base pairs are current colour-reviewed picks; the others remain manual choices, not universally wrong outfits. Untucked variants have separate previews, assessments and personal ratings. Ranking, AI assessment and personal taste are independent; none is a scientific attractiveness measurement.</p>
-    <p>Today's random recommendation draws from ${pairingCount} reviewed bases and supported layering studies, without immediately repeating an outfit. Charcoal and khaki-olive layered compositions identify the same actual owned shirts as Collection. Other historical short-sleeve colours and the withdrawn green full sleeve remain references. Earlier studies, manual choices and saved packing snapshots remain readable.</p>
+    <p>Today's Pick considers owned catalogue looks, including manual studies, both hems and owned layers. Personal 1–2-star ratings exclude a look; unrated and 3–5-star looks stay eligible subject to laundry and blocked pairings. Fresh looks take priority over those shown today or in the previous three calendar days. If all eligible choices were shown recently, the least-recent day is preferred and a repeat is labelled. History stays in this browser and private backups. Other historical colours and withdrawn ownership remain references. AI scores and saved looks are not rewritten.</p>
     <p>Fashion scores are current AI-authored editorial assessments made in Copilot using a five-part 100-point rubric, not live inference or attractiveness percentages. Open the score on the outfit desk or random pick for the breakdown. Reference-only scores assess historical pictured studies, not proof that their outer was supplied. Scores do not automatically change recommendation eligibility or historical records.</p>
     <p>The realistic adults are fictional AI-generated models, not personal likenesses. Owned catalogue looks use full photographic room scenes with original set and pose briefs; charcoal, olive and silver-ribbed studies use the supplied product references. The room and model are one picture, without extracted silhouettes, artificial contact shadows or pointer-driven relighting. Historical unowned studies retain their earlier art. Colours, fabric, proportions and fit remain approximations, not photographs of your actual garments or try-ons. Changing an outfit makes no generation calls. Source production used an image-generation tool, not local inference or verified free credits.</p>
     <p>3D remains parked. Colours, texture, cut and proportions are approximate; sizing remains deferred. Add actual garment photographs in Your tools for faithful references.</p>
@@ -531,19 +533,43 @@ document.querySelector('#lock-piece')!.addEventListener('change', (event) => {
   renderRecommendation();
 });
 document.querySelector('#next-look')!.addEventListener('click', () => { recommendationIndex++; renderRecommendation(); });
-document.querySelector('#random-pick')!.addEventListener('click', () => {
-  const look = randomRecommendation(randomLook);
-  randomLook = look;
-  wear(look);
-  const base = describeOutfit({ topId: look.topId, bottomId: look.bottomId });
-  const layered = outfitMode(look) === 'layered';
-  document.querySelector('#random-result')!.innerHTML = `<p class="eyebrow">${layered ? 'SKATER LAYERING · OWNED PIECES' : `${look.mood.toUpperCase()} / COLOUR-REVIEWED`}</p><h3>${layered ? 'Half over full' : look.title}</h3>${scores(look, true)}<p>${outfitLabel(look)}</p><p><strong>${base.principle}.</strong> ${base.reason}</p>${layered ? '<p class="random-condition">Three owned pieces, including your charcoal half sleeve. The base pairing is reviewed; the complete layered styling remains an editorial suggestion, not verified fabric or fit.</p>' : ''}`;
-  document.querySelector('#random-photo')!.innerHTML = photograph(outfitImage(look),
-    `Fictional ${layered ? 'three-piece owned composition' : 'colour-reviewed single-top'}: ${outfitLabel(look)}. Not exact garments or fit.`, 'width="600" height="800"');
-  updateStudio(document.querySelector<HTMLElement>('#random-image')!, look);
-  document.querySelector<HTMLElement>('#random-view')!.dataset.outfit = outfitKey(look);
-  document.querySelector<HTMLElement>('#random-view')!.dataset.mode = outfitMode(look);
-  document.querySelector<HTMLElement>('#random-open')!.hidden = false;
+document.querySelector('#random-pick')!.addEventListener('click', async () => {
+  if (picking) return;
+  const button = document.querySelector<HTMLButtonElement>('#random-pick')!;
+  const status = document.querySelector<HTMLElement>('#random-status')!;
+  picking = true; button.disabled = true;
+  try {
+    if (!tools) throw new Error('Private ratings are still loading. Try again shortly.');
+    const result = await tools.pickToday(randomLook), look = result.look;
+    randomNotice = [result.warning, result.repeated ? 'All eligible looks were shown recently. This is a repeat; your 1–2-star looks remain excluded.' : ''].filter(Boolean).join(' ');
+    status.textContent = randomNotice;
+    if (!look) {
+      randomLook = undefined;
+      document.querySelector('#random-result')!.innerHTML = '<p>No eligible outfit right now. Unrated and 3–5-star looks can return when available; change a rating, return laundry or unblock a pairing. No 1–2-star outfit was substituted.</p>';
+      document.querySelector('#random-photo')!.textContent = 'No eligible outfit to show.';
+      document.querySelector<HTMLElement>('#random-open')!.hidden = true;
+      const stage = document.querySelector<HTMLElement>('#random-image')!;
+      stage.style.removeProperty('--studio-subject');
+      delete stage.dataset.subject; delete stage.dataset.photograph;
+      const view = document.querySelector<HTMLElement>('#random-view')!;
+      delete view.dataset.outfit; delete view.dataset.mode;
+      return;
+    }
+    randomLook = look;
+    wear(look);
+    const layered = outfitMode(look) === 'layered';
+    document.querySelector('#random-result')!.innerHTML = `<p class="eyebrow">${layered ? 'SKATER LAYERING · OWNED PIECES' : `${look.mood.toUpperCase()} / ${look.status === 'recommended' ? 'COLOUR-REVIEWED' : 'OWNED CATALOGUE'}`}</p><h3>${layered ? 'Half over full' : look.title}</h3>${scores(look, true)}<p>${outfitLabel(look)}</p><p><strong>${look.principle}.</strong> ${look.reason}</p>${layered ? '<p class="random-condition">Three owned pieces. The complete layered styling remains an editorial suggestion, not verified fabric or fit.</p>' : ''}`;
+    document.querySelector('#random-photo')!.innerHTML = photograph(outfitImage(look),
+      `Fictional owned catalogue composition: ${outfitLabel(look)}. Not exact garments or fit.`, 'width="600" height="800"');
+    updateStudio(document.querySelector<HTMLElement>('#random-image')!, look);
+    document.querySelector<HTMLElement>('#random-view')!.dataset.outfit = outfitKey(look);
+    document.querySelector<HTMLElement>('#random-view')!.dataset.mode = outfitMode(look);
+    document.querySelector<HTMLElement>('#random-open')!.hidden = false;
+  } catch (error) {
+    console.warn('Today\'s Pick could not be prepared.', error);
+    randomNotice = error instanceof Error ? error.message : 'The recommendation failed. No new outfit was selected.';
+    status.textContent = randomNotice;
+  } finally { picking = false; button.disabled = !tools?.ratingFor(preferences.outfit).ready; }
 });
 document.querySelector('#random-open')!.addEventListener('click', () => {
   if (randomLook) wear(randomLook);
@@ -655,7 +681,13 @@ renderSaved();
 tools = new WardrobeTools(document.querySelector<HTMLElement>('#tools-view')!,
   () => preferences.outfit, wear, () => {
     renderOutfit(); renderSaved(); renderRecommendation();
-    if (randomLook) document.querySelector('#random-result .personal-rating')!.outerHTML = personalBadge(randomLook);
+    const ready = !!tools?.ratingFor(preferences.outfit).ready;
+    document.querySelector<HTMLButtonElement>('#random-pick')!.disabled = picking || !ready;
+    if (ready) document.querySelector('#random-status')!.textContent = randomNotice;
+    if (randomLook) {
+      document.querySelector('#random-result .personal-rating')!.outerHTML = personalBadge(randomLook);
+      if (!tools?.eligibleForToday(randomLook)) document.querySelector('#random-status')!.textContent = [randomNotice, 'This previously shown look is excluded from future picks by your current ratings or availability.'].filter(Boolean).join(' ');
+    }
   });
 setupPersonalRatings(app, () => tools, notify);
 setupEditorialUI(app, {

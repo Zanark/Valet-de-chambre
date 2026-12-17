@@ -1,4 +1,4 @@
-import { getGarment, historicalGarments, outfitCombinations, outfitKey, outfitMode, recommendations, validOutfit, wardrobe, type Garment, type Mood, type Outfit, type Recommendation } from './wardrobe';
+import { describeOutfit, getGarment, historicalGarments, outfitCombinations, outfitGarmentIds, outfitKey, outfitMode, outfitTuck, outfitUsesReference, recommendations, validOutfit, wardrobe, type Garment, type Mood, type Outfit, type Recommendation } from './wardrobe';
 export { outfitKey } from './wardrobe';
 
 export type WearEntry = Outfit & {
@@ -13,10 +13,11 @@ export type LifeState = {
   blocked: string[]; skipped: { date: string; key: string }[]; plans: Plan[];
   capsules: Capsule[]; photos: Record<string, string>; referenceColors: string[];
   ratings: Record<string, number>;
+  recommendationHistory: { date: string; key: string }[];
 };
 export const initialLife = (): LifeState => ({
   version: 1, revision: 0, diary: [], boards: [], laundry: [], blocked: [],
-  skipped: [], plans: [], capsules: [], photos: {}, referenceColors: [], ratings: {},
+  skipped: [], plans: [], capsules: [], photos: {}, referenceColors: [], ratings: {}, recommendationHistory: [],
 });
 export const today = (): string => {
   const d = new Date();
@@ -51,6 +52,8 @@ export function validateLife(value: unknown): LifeState {
     || (value.ratings !== undefined && (!record(value.ratings) || Object.keys(value.ratings).length > pairKeys.size
       || !Object.entries(value.ratings).every(([key, rating]) => pairKeys.has(key)
         && typeof rating === 'number' && Number.isInteger(rating) && rating >= 1 && rating <= 5)))
+    || (value.recommendationHistory !== undefined && !list(value.recommendationHistory, pairKeys.size * 4,
+      v => record(v) && validDate(v.date) && typeof v.key === 'string' && pairKeys.has(v.key)))
     || !list(value.skipped, 100, v => record(v) && validDate(v.date) && typeof v.key === 'string' && pairKeys.has(v.key))
     || !list(value.boards, 30, v => record(v) && id(v.id) && text(v.name, 100)
       && Array.isArray(v.positions) && v.positions.length === 4 && v.positions.every(n => typeof n === 'number' && Number.isFinite(n) && n >= 0 && n <= 100) && validOutfit(v))
@@ -73,7 +76,11 @@ export function validateLife(value: unknown): LifeState {
     if (new Set(entries.map(e => e.id)).size !== entries.length) throw new Error('Private wardrobe data contains duplicate identities.');
   }
   if (new Set(state.plans.map(p => p.date)).size !== state.plans.length) throw new Error('Private plan contains duplicate dates.');
-  return { ...state, ratings: state.ratings ?? {} };
+  const history = state.recommendationHistory ?? [];
+  if (new Set(history.map(entry => `${entry.date}:${entry.key}`)).size !== history.length) {
+    throw new Error('Private recommendation history contains duplicate entries.');
+  }
+  return { ...state, ratings: state.ratings ?? {}, recommendationHistory: history };
 }
 
 export function rateOutfit(state: LifeState, outfit: Outfit, rating?: number): void {
@@ -84,6 +91,60 @@ export function rateOutfit(state: LifeState, outfit: Outfit, rating?: number): v
   const key = outfitKey(outfit);
   if (rating === undefined) delete state.ratings[key];
   else state.ratings[key] = rating;
+}
+
+const pickIdentity = (look: Outfit): string => [...outfitGarmentIds(look), outfitTuck(look) ?? 'layered'].join('--');
+const ownedPickAliases = new Map(outfitCombinations().filter(look => !outfitUsesReference(look))
+  .map(look => [outfitKey(look), pickIdentity(look)]));
+const ownedPicks = [...new Map(outfitCombinations().filter(look => !outfitUsesReference(look))
+  .map(look => [pickIdentity(look), look])).values()].map(describeOutfit);
+
+export function todayPickCandidates(state: LifeState): Recommendation[] {
+  const excluded = new Set([...state.blocked, ...Object.entries(state.ratings)
+    .filter(([, rating]) => rating <= 2).map(([key]) => key)].map(key => ownedPickAliases.get(key)));
+  return ownedPicks.filter(look => !excluded.has(pickIdentity(look))
+    && outfitGarmentIds(look).every(id => !state.laundry.includes(id)));
+}
+
+function recentPickHistory(state: LifeState, date: string): LifeState['recommendationHistory'] {
+  if (!validDate(date)) throw new Error('Choose a valid recommendation date.');
+  const start = new Date(`${date}T12:00:00Z`);
+  start.setUTCDate(start.getUTCDate() - 3);
+  const since = start.toISOString().slice(0, 10);
+  return state.recommendationHistory.filter(entry => entry.date >= since && entry.date <= date);
+}
+
+export function pickForToday(state: LifeState, date: string, previous?: Outfit, random = Math.random): {
+  look?: Recommendation; repeated: boolean;
+} {
+  const history = recentPickHistory(state, date);
+  const seen = new Map<string, string>();
+  for (const entry of history) {
+    const identity = ownedPickAliases.get(entry.key);
+    if (identity && (!seen.has(identity) || seen.get(identity)! < entry.date)) seen.set(identity, entry.date);
+  }
+  const eligible = todayPickCandidates(state);
+  const alternatives = eligible.filter(look => !previous || pickIdentity(look) !== pickIdentity(previous));
+  const choices = alternatives.length ? alternatives : eligible;
+  const fresh = choices.filter(look => !seen.has(pickIdentity(look)));
+  if (!choices.length) return { repeated: false };
+  let pool = fresh;
+  if (!pool.length) {
+    const oldest = choices.map(look => seen.get(pickIdentity(look)) ?? '').sort()[0];
+    pool = choices.filter(look => (seen.get(pickIdentity(look)) ?? '') === oldest);
+  }
+  const draw = random();
+  if (!Number.isFinite(draw) || draw < 0 || draw >= 1) throw new Error('The outfit draw must be between zero and one.');
+  return { look: pool[Math.floor(draw * pool.length)], repeated: !fresh.length };
+}
+
+export function recordTodayPick(state: LifeState, date: string, look: Outfit): void {
+  const history = recentPickHistory(state, date);
+  if (!validOutfit(look) || !todayPickCandidates(state).some(candidate => pickIdentity(candidate) === pickIdentity(look))) {
+    throw new Error('This outfit is no longer eligible for today. Choose another pick.');
+  }
+  const key = outfitKey(look);
+  state.recommendationHistory = [...history.filter(entry => entry.date !== date || entry.key !== key), { date, key }];
 }
 
 export function available(state: LifeState, mood: Mood = 'all'): Recommendation[] {

@@ -79,6 +79,7 @@ test('personal ratings edit, cancel, remove and persist across random, current a
   await expect(current(page)).toBeEnabled();
   await page.locator('[data-nav=random]').click();
   await page.locator('#random-pick').click();
+  await expect(page.locator('#random-pick')).toBeEnabled();
   const random = page.locator('#random-result button.personal-rating');
   const score = await page.locator('#random-result .fashion-score').getAttribute('data-score');
   const key = await random.getAttribute('data-personal-rating');
@@ -302,7 +303,7 @@ test('shared pictures keep separate personal ratings and private backups validat
   await page.goto('./'); await enter(page); await expect(current(page)).toBeEnabled();
   const image = await page.locator('#look-photo img').getAttribute('src');
   await click(page, current(page));
-  await expect(dialog(page)).toContainText('ratings do not change the AI score or hide or reorder recommendations');
+  await expect(dialog(page)).toContainText("1-2 stars excludes this owned look from Today's Pick");
   await expect(dialog(page)).not.toContainText('historical illustration remains a reference');
   await rate(page, 1);
   await click(page, page.locator('#save-look')); await page.locator('[data-nav=saved]').click();

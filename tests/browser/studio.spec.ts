@@ -56,6 +56,7 @@ test('scores, their keyboard-readable explanation and random counterparts fit th
     await page.locator('[data-nav=random]').click();
     await page.evaluate(() => { Math.random = () => 0; });
     await page.locator('#random-pick').click();
+    await expect(page.locator('#random-pick')).toBeEnabled();
     const random = page.locator('#random-result button.fashion-score');
     await expect(random).toHaveAttribute('data-score', await badge.getAttribute('data-score') || '');
     await random.click();
@@ -561,6 +562,7 @@ test('historical cutout lighting stays interactive while owned room photographs 
   expect(await photo.evaluate(node => getComputedStyle(node).filter)).toBe('none');
   await page.locator('[data-nav=random]').click();
   await page.locator('#random-pick').click();
+  await expect(page.locator('#random-pick')).toBeEnabled();
   await expect(page.locator('#random-image .studio-shadow')).toBeHidden();
   await expect(page.locator('#random-image')).toHaveAttribute('data-photograph', 'true');
   await expect(page.locator('#random-photo img')).toHaveAttribute('src', /combinations\/editorial\//);
@@ -794,7 +796,7 @@ test('collection scrolls through every garment with complete aligned labels and 
   }
 });
 
-test("today's random recommendation draws reviewed bases or manual owned layers and opens a saveable look", async ({ page }) => {
+test("today's pick draws owned catalogue looks without immediate repeats and opens a saveable look", async ({ page }) => {
   const errors: string[] = [];
   page.on('pageerror', error => errors.push(error.message));
   await page.goto('./'); await enter(page);
@@ -806,29 +808,30 @@ test("today's random recommendation draws reviewed bases or manual owned layers 
     await expect(page.locator('#random-title')).toContainText("Today's random");
     const previous = await page.locator('#random-view').getAttribute('data-outfit');
     await page.locator('#random-pick').click();
+    await expect(page.locator('#random-pick')).toBeEnabled();
     const first = await page.locator('#random-view').getAttribute('data-outfit');
     expect(first).not.toBe(previous);
-    await expect(page.locator('#random-view')).toHaveAttribute('data-mode', 'long');
-    await expect(page.locator('#random-result')).toContainText('COLOUR-REVIEWED');
+    await expect(page.locator('#random-result')).toContainText(/COLOUR-REVIEWED|OWNED CATALOGUE|OWNED PIECES/);
     await page.locator('#random-pick').click();
-    await expect(page.locator('#random-view')).toHaveAttribute('data-mode', 'layered');
+    await expect(page.locator('#random-pick')).toBeEnabled();
+    const mode = await page.locator('#random-view').getAttribute('data-mode');
     expect(await page.locator('#random-view').getAttribute('data-outfit')).not.toBe(first);
     await expect(page.locator('#random-result')).not.toContainText('Your outer colour is unconfirmed');
     await expect(page.locator('#random-result')).not.toContainText('only a silhouette reference');
-    await expect(page.locator('#random-image img')).toHaveAttribute('src', /editorial\/.*--charcoal\.webp$/);
+    await expect(page.locator('#random-image img')).toHaveAttribute('src', /combinations\/editorial\//);
     await expect(page.locator('#random-result .fashion-score')).toHaveAttribute('data-score-basis', 'owned');
     await expect.poll(() => page.locator('#random-image img').evaluate((image: HTMLImageElement) => image.naturalWidth)).toBe(600);
     await bounds(page);
     await page.locator('#random-open').click();
     await expect(page.locator('#random-view')).toBeHidden();
-    await expect(page.locator('.outfit-desk')).toHaveAttribute('data-mode', 'layered');
-    await expect(page.locator('#selected-look figure')).toHaveCount(3);
+    await expect(page.locator('.outfit-desk')).toHaveAttribute('data-mode', mode!);
+    await expect(page.locator('#selected-look figure')).toHaveCount(mode === 'layered' ? 3 : 2);
     await expect(page.locator('#current-title')).toBeFocused();
     if (await page.locator('#save-look').isEnabled()) await page.locator('#save-look').click();
     await page.locator('#theme').click();
     await page.reload(); await enter(page);
     await page.evaluate(() => { Math.random = () => 0; });
-    await expect(page.locator('.outfit-desk')).toHaveAttribute('data-mode', 'layered');
+    await expect(page.locator('.outfit-desk')).toHaveAttribute('data-mode', mode!);
     await expect(page.locator('#save-look')).toContainText('Outfit saved');
     await bounds(page);
   }

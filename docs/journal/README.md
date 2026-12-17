@@ -5,9 +5,14 @@ It preserves the actual brief, attempts, failures, decisions and limits as a
 readable project story for later video-script research.
 
 Canonical editable input: [manuscript.json](manuscript.json).
-The working manuscript now contains forty-six entries, cutoff
-2026-12-18T00:53:45.990533+05:30, edition v30-the-sun-moves-again.
-The newest scene follows the explicit Career OS sunrise/sunset request into
+The working manuscript now contains forty-seven entries, cutoff
+2026-12-18T01:20:20.556738+05:30, edition v31-a-pick-that-listens.
+The newest scene follows explicit personal-rating exclusions and best-effort
+three-day variety into Today's Pick. Hard dislikes precede soft recency; issued
+suggestions are not wears, unknown ratings fail closed, and quota-only history
+is visibly temporary. Source and regressions are authored, not executed.
+
+The preceding scene follows the explicit Career OS sunrise/sunset request into
 the actual orbit and current palette-veil adaptation. Rapid changes, static
 hydration and instant accessibility alternatives remain separate from the
 saved choice. Only VALET changes; regression source is authored, not executed.

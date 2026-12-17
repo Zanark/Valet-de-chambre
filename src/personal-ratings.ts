@@ -75,7 +75,7 @@ export function setupPersonalRatings(root: HTMLElement, store: () => RatingStore
     host = button.closest('#look-rating, #recommendation, #random-result, #saved-grid, #tools-view');
     dialog.dataset.outfit = outfitKey(look);
     dialog.querySelector('#personal-rating-look')!.textContent = outfitLabel(look);
-    dialog.querySelector('#personal-rating-scope')!.textContent = 'Personal preference only: ratings do not change the AI score or hide or reorder recommendations.'
+    dialog.querySelector('#personal-rating-scope')!.textContent = "Personal preference: 1-2 stars excludes this owned look from Today's Pick; unrated and 3-5-star looks stay eligible. AI scores, curated ranking and saved looks are unchanged."
       + (outfitUsesReference(look) ? ' This historical illustration remains a reference, independent of the separately confirmed owned charcoal half sleeve.' : '');
     status.hidden = true; reflect();
     if (store()?.ratingFor(look).temporary) report('Private storage is unavailable or has unsaved changes. Ratings are for this visit only until a save succeeds. Keep a private tools backup.', true);

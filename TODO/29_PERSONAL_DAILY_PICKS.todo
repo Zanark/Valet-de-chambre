@@ -1,0 +1,26 @@
+# Personal ratings and three-day Today's Pick variety
+
+Status: IN_PROGRESS
+Milestone: Today's Pick respects explicit dislikes and browser-private recent recommendations
+Dependencies: 17 personal ratings; 26 owned-composition identity; 27 owned room catalogue
+Purpose: Never recommend a personal1–2-star look; keep unrated and3–5-star owned looks eligible and prefer three-day variety.
+Tasks:
+- Include supported owned catalogue looks without treating held AI edits as personal dislikes.
+- Apply personal dislikes, explicit blocks and every owned piece's laundry availability before recency.
+- Keep original private keys/ratings while preventing equivalent owned aliases from bypassing a dislike or cooldown.
+- Persist bounded local-calendar suggestion history, not invented wear history.
+- Prefer fresh looks, label unavoidable eligible repeats and show honest empty state.
+- Fail closed on unreadable/stale ratings; keep quota failures visibly visit-only.
+- Author focused regressions and maintain teaching/journal/tracking.
+- Commit and push without resuming paused app/release qualification.
+Acceptance criteria:
+- Ratings1–2 never re-enter through a recent-history fallback; unrated and3–5 are eligible subject to availability.
+- Current owned long/short hems and layers participate; unowned historical studies do not.
+- Reload retains issued suggestions; the prior three calendar days and today take lower priority.
+- All-recent small pools still work with an explicit repeat; all-disliked pools do not substitute a bad look.
+- Existing private snapshots restore without the new optional field; malformed history is rejected.
+Completion evidence: docs/TODAYS-PICK.md, life.ts/tools.ts/main.ts and six unit/three browser regression sources. Application checks, browser inspection, deployment observation and renewed PDF production/review are explicitly owner-deferred. This is authored implementation, not a renewed release or human acceptance receipt.
+Completion log:
+- 2026-12-18,01:20 IST - Owner explicitly chooses1–2 exclusion, inclusion of unrated/3–5 and best-effort three-day variety. Authored hard eligibility before soft recency, owned-alias resolution, bounded transactional history, fail-closed read/conflict behavior and visible quota/repeat/empty states.
+
+GitHub issue: https://github.com/Zanark/Valet-de-chambre/issues/28

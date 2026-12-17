@@ -256,7 +256,7 @@ export function describeOutfit(outfit: Outfit): Recommendation {
   if (outfitMode(outfit) === 'short' && !outfitUsesReference(outfit)) return {
     ...outfit, title: 'Oversized half sleeve', mood: 'everyday', score: 0, status: 'held',
     principle: 'Textured colour, relaxed proportions', focalPoint: 'The fine grid and crossed collar stitching',
-    reason: `Your ${getGarment(outfit.topId).name.toLowerCase()}, worn ${outfitTuck(outfit)}, with ${getGarment(outfit.bottomId).name.toLowerCase()}. The crew neck has small crossed V stitching, not a V-neck opening. Size and actual drape remain unknown. This manual choice does not change the automatic recommendation edit.`,
+    reason: `Your ${getGarment(outfit.topId).name.toLowerCase()}, worn ${outfitTuck(outfit)}, with ${getGarment(outfit.bottomId).name.toLowerCase()}. The crew neck has small crossed V stitching, not a V-neck opening. Size and actual drape remain unknown. This catalogue look does not change the curated colour-reviewed edit.`,
   };
   if (outfitMode(outfit) === 'short') return {
     ...outfit, title: 'Short sleeves on hold', mood: 'everyday', score: 0, status: 'unconfirmed',

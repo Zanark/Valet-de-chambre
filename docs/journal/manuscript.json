@@ -3,12 +3,13 @@
   "title": "A wardrobe, not a shopping list",
   "subtitle": "From a fitting room to a single-screen wardrobe",
   "author": "Valet de chambre development notebook",
-  "edition": "v30-the-sun-moves-again",
+  "edition": "v31-a-pick-that-listens",
   "audience": "private-local",
   "displayOffset": "+05:30",
-  "cutoff": "2026-12-18T00:53:45.990533+05:30",
-  "scopeNote": "The thirtieth notebook adds the owner's explicit Career OS sunrise/sunset request and the current source adaptation: continuing orbit, smooth palette veil, rapid-input phase recovery and instant accessibility alternatives. Its newest scene is the actual 00:53:45 source-authoring observation, not an invented request time. The preceding scene preserves the builder's mistaken reference exclusion, the owner's Collection/Styles correction, shared owned membership, olive inventory and52 complete-room pictures from13 retained final sheets. Earlier attempts and source-specific results stay historical. Focused theme regressions are authored, not run; application qualification, deployment observation and further PDF production/review remain owner-deferred. Product originals, private snapshots, context and credentials stay excluded; owner appearance approval is not inferred.",
+  "cutoff": "2026-12-18T01:20:20.556738+05:30",
+  "scopeNote": "The thirty-first notebook records the explicit Today's Pick policy: personal1–2-star looks are excluded, unrated/3–5 owned looks stay eligible and three-day variety is best effort. It follows hard eligibility before soft recency into private suggestion history, no disliked fallback, fail-closed unreadable ratings and visible quota-only history. The newest scene is the actual01:20:20 authoring observation, not an invented request time. The earlier sunrise and room-production scenes remain historical. AI assessments, saved keys and actual-wear records are not rewritten. Focused regression source is authored, not run; app qualification, deployment observation and renewed PDF production/review remain owner-deferred. Private rating examples, product originals, snapshots, context and credentials stay excluded; no personal appearance approval is inferred.",
   "sources": [
+    {"id": "todays-pick", "path": "docs/TODAYS-PICK.md", "description": "Explicit rating thresholds and best-effort three-day variety; owned catalogue eligibility, preserved private identities, issued-suggestion history, read/conflict/quota/empty-state boundaries and paused qualification."},
     {"id": "sunrise-theme", "path": "TODO/28_SUNRISE_THEME.todo", "description": "Explicit Career OS sunrise/sunset request, actual read-only source revision and adaptation boundaries; regression authoring without paused application/release qualification."},
     {"id": "room-scenes", "path": "docs/EDITORIAL-ROOMS.md", "description": "Explicit room-shoot and interface direction, surface-strength semantics,52 individual pictures/13 final sheets, reference-conditioned shirt construction, actual discarded attempts and qualification limits."},
     {"id": "collection-builder", "path": "docs/COLLECTION-BUILDER.md", "description": "Explicit independent Collection selection, vertical selected-piece rail, whole-set owned matching, minimal missing-combination agent request, preserved reference/history boundaries and owner-deferred qualification."},
@@ -42,6 +43,7 @@
     {"id": "layered", "path": "docs/LAYERED-COLLECTION.md", "description": "Three owned textured tops, layered styling, actual source/mask attempts, capacity fixes, future casting and bounded qualification."}
   ],
   "coverage": [
+    {"sourceId": "todays-pick", "locator": "What can appear; Three-day variety; Persistence and failures", "entryIds": ["vdc-a-pick-that-listens"], "note": "Include the actual1–2 exclusion/unrated and3–5 inclusion request and best-effort three-day variety without publishing private rating examples. Explain expanded owned catalogue versus the old curated random draw, hard veto before soft recency, canonical owned aliases without changing saved ratings, separate hems, same-day/prior-three-day history, labelled unavoidable repeats and honest no-choice. Preserve old backups, transaction/reload limits, fail-closed unreadable/stale ratings, visit-only quota warning and actual wear separation. Six unit/three browser cases are authored, not executed; no new application, deployment, PDF or human acceptance claim."},
     {"sourceId": "sunrise-theme", "locator": "Purpose, tasks, acceptance and completion log", "entryIds": ["vdc-the-sun-moves-again"], "note": "The owner selects the actual Career OS animated theme button and smooth shift. Read current source rather than assuming old CSS-only examples:1200ms orbit plus1400ms veil. Include interrupted-angle recovery, latest persisted choice, reduced-motion/forced-color snapping, no hydration replay and untouched private wardrobe state. Only VALET changed. No app execution, new browser render, deployment observation or PDF production is claimed."},
     {"sourceId": "room-scenes", "locator": "The new direction; Fifty-two current pictures; Actual attempts and production boundary", "entryIds": ["vdc-the-wardrobe-gets-a-room"], "note": "Include the direct sharp-left/rounded-right, burger except sun/moon, single-line masthead, hidden scrollbar,0–200% glass-only tint and shorter-caption requests. Trace all52 owned photos to13 retained generated sheets; retain the rejected blurred detached draft and mistaken Henley outer corrected through product-conditioned generation. Keep commercial originals private, generated rooms distinct from actual-wear photography, legacy unowned art/history separate, aspect preservation and whole-image gutter extension explicit. Do not invent application tests, watched deployment, renewed PDF review or owner appearance acceptance."},
     {"sourceId": "collection-builder", "locator": "Build a selection; confirmed layer correspondence", "entryIds": ["vdc-the-wardrobe-gets-a-room"], "note": "Correct the earlier scene's over-conservative ownership interpretation rather than erasing its attempt. Owner's screenshots identify the same white/charcoal/cargo set across panels. Shared exact composition mapping preserves old keys/personal ratings; olive is now owned, but other historical colours/withdrawn green full sleeves are not. Extra pieces still cause a missing set and selected-only export."},
@@ -79,6 +81,25 @@
     {"sourceId": "layered", "locator": "What changed; images and actual attempts; state and capacity; qualification; publication", "entryIds": ["vdc-layered-live", "vdc-layered-collection"], "note": "Include unknown new sizes, inner/outer ownership distinction, four actual generation calls, lost brown sleeves, dark chroma holes, corrected fixtures, enlarged private capacities, new model preference, local qualification and later exact-source publication. Preserve the earlier entry's uncertainty and distinguish owner acceptance."}
   ],
   "entries": [
+    {
+      "id": "vdc-a-pick-that-listens",
+      "when": "2026-12-18T01:20:20.556738+05:30",
+      "heading": "A pick that listens",
+      "paragraphs": [
+        "The owner gave Today's Pick a concrete rule: do not recommend an outfit already rated one or two out of five. Unrated looks and those rated three, four or five must still have a chance. They also asked for variety over three days, with 'try' rather than an impossible promise that a small wardrobe could never repeat.",
+        "The old random button could not meet that request by changing a caption. It sampled a fixed curated edit and remembered only the previous outfit for the current visit. Personal ratings lived in the private wardrobe, but did not take part in the draw. The new selector reads that state first and considers the owned catalogue, including both shirt hems and manual studies outside the older curated edit. It does not award them invented new AI scores.",
+        "Dislike and recency now do different jobs. A low-rated or unavailable look leaves the pool altogether. A recent but acceptable look merely waits behind fresh choices. If every acceptable option has appeared recently, an older one can return with a visible repeat notice. If every option is disliked, the result stays empty instead of treating a one-star outfit as the least bad recommendation.",
+        "A short private history carries issued suggestions across reloads. That is not a wear diary, and the application does not pretend the owner wore an outfit just because a button displayed it. Existing saved keys and ratings stay intact; historical aliases of the same owned composition cannot create a fresh disguise for a rejected look.",
+        "The storage boundary became part of the feature. Unknown saved ratings are not silently treated as an unrated wardrobe: an unreadable snapshot or detected stale tab stops the draw. A quota failure after ratings were read can still support this visit, but the result says the history was not saved. Focused regression sources now cover the policy and existing fixtures wait for the asynchronous draw. None was executed under the owner's continuing validation pause."
+      ],
+      "evidence": [
+        {"sourceId": "todays-pick", "locator": "Explicit policy, issued history and persistence boundaries"}
+      ],
+      "capabilities": [
+        {"state": "implemented", "text": "Personal rating exclusions and inclusive owned-catalogue candidates for Today's Pick, bounded private three-day history, labelled repeats and honest empty/error states."},
+        {"state": "planned", "text": "Execute the authored regressions and resume release/PDF qualification only after the owner ends the existing pause."}
+      ]
+    },
     {
       "id": "vdc-the-sun-moves-again",
       "when": "2026-12-18T00:53:45.990533+05:30",

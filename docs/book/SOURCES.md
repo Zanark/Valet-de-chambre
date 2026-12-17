@@ -28,6 +28,17 @@ images. Reference image files and raw chat are deliberately omitted from the
 public corpus; public facts are the garment descriptions and explicit V1 limits.
 No private cross-project architecture or social content is a source.
 
+S44 - Personal eligibility before three-day variety, 18 December 2026, working
+source after 47b1075: `docs/TODAYS-PICK.md`, `src/life.ts` candidate/selection/
+recording functions, `WardrobeTools.pickToday`, `main.ts`, rating-dialog and
+handoff copy, six authored unit and three browser cases. Supports explicit
+1–2 exclusion, inclusion of unrated/3–5 owned catalogue looks, hard availability
+before soft recency, equivalent-owned-alias handling without saved-key/score
+migration, bounded private history, old-snapshot normalization and fail-closed
+read/stale-tab behavior. Earlier AI assessments are unchanged. No application
+execution, new visual/browser check, deployment observation or renewed PDF
+production/review is claimed during the owner's existing pause.
+
 S43 - Career OS sunrise/sunset,18 December2026, source authoring checkpoint:
 `src/theme-toggle.ts`, `src/theme-toggle.css`, `src/palette-transition.ts`,
 their `main.ts` integration and authored unit/browser regressions. Read-only

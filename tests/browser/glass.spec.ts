@@ -148,7 +148,8 @@ test('glass preserves responsive galleries, photo clarity and frosted keyboard-a
       await expect(dialog.locator('input[value="2"]')).toBeChecked();
       expect(await page.locator('#look-scene').evaluate(element => getComputedStyle(element).backdropFilter)).toBe('none');
       await page.keyboard.press('Escape');
-      await page.locator('[data-nav=random]').click(); await page.locator('#random-pick').click(); await bounds(page);
+      await page.locator('[data-nav=random]').click(); await page.locator('#random-pick').click();
+      await expect(page.locator('#random-pick')).toBeEnabled(); await bounds(page);
     }
   }
 });

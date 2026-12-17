@@ -6,7 +6,13 @@ Read [the last reviewed offline HTML edition](editions/v2-magazine/index.html) o
 [printable PDF](editions/v2-magazine/wardrobe-engineering.pdf). The
 [original V1 edition](editions/v1-reviewed/index.html) remains unchanged.
 
-The latest source-only addition adapts the actual Career OS sunrise/sunset
+The latest source-only addition puts explicit personal dislikes before
+best-effort three-day variety in Today's Pick. Chapter 6/S44 separates hard
+eligibility, soft cooldown and private suggestion history from actual wear;
+AI assessments and saved identities remain unchanged. No new application,
+browser or PDF qualification is implied.
+
+The preceding source-only addition adapts the actual Career OS sunrise/sunset
 orbit and smooth palette veil. Chapter6/S43 separates saved theme, painted
 palette and temporary travel, including rapid changes and instant accessibility
 alternatives. These sources and authored regressions do not renew the frozen

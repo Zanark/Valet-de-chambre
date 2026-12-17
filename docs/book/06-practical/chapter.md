@@ -1039,6 +1039,51 @@ sleep would not establish that boundary. These are authored changes under the
 owner's application-validation pause, not newly executed motion/contrast proof.
 See S43.
 
+### A hard dislike is not a soft cooldown
+
+The next owner request changes Today's Pick, not the AI's editorial marks:
+exclude personal ratings of 1–2, retain unrated/3–5 looks, and try not to repeat
+a recommendation over three days. `life.ts` now selects from the supported
+owned catalogue, including manual studies previously outside the curated edit.
+It never changes an assessment into a new number to make that policy work.
+
+Think of the algorithm as two boundaries. The **hard filter** removes disliked,
+blocked or unavailable compositions, checking both tops in a layer. Only then
+does the **soft preference** look for candidates absent from today's issued
+history and the previous three calendar days. Uniform choice among fresh
+candidates does not secretly make an unrated look worse than a five-star one.
+If all eligible candidates are recent, the oldest last-issued day takes
+priority and the interface labels the repeat. An empty hard-filter result is
+an empty result, not permission to reintroduce a disliked look.
+
+For an illustrative three-look wardrobe, let A be one-star, B four-star but
+recent, and C unrated and fresh. Choose C. **Changed condition:** the owner
+then rates C two-star. B can return with a repeat notice; A and C cannot.
+Treating a cooldown as another exclusion would instead produce unnecessary
+empty results. Treating every exclusion as a preference would violate the
+explicit dislike when the pool runs out.
+
+The lookup identity is the owned garment composition plus resolved hem,
+not the photograph filename. Historical owned aliases cannot bypass a low
+rating or cooldown; the actual saved keys and numeric ratings stay untouched.
+Tucked and untucked remain separate looks. Sets collect exclusions, a Map
+keeps each composition's latest issued date, and the bounded catalogue makes
+a straightforward pass easier to audit than an opaque taste model.
+
+The new history records issued suggestions, not actual wear. Local calendar
+dates establish today; UTC calendar arithmetic subtracts days across daylight
+saving boundaries. Each successful request retains only the current four-date
+window. Older valid backups default to empty history; malformed supplied
+history is rejected before replacement.
+
+Private data must load before drawing. An unreadable snapshot or detected
+stale revision stops the request. A later quota failure can retain the known
+ratings and this visit's history only with a visible warning. The transaction
+completes before the new look is presented; neither that save nor a regression
+fixture means a person has worn or accepted it. Current source and six
+unit/three browser cases are authored under the existing qualification pause.
+See S44 and [the focused policy](../../TODAYS-PICK.md).
+
 ## Six views, one consistent vocabulary
 
 `WardrobeTools` owns the tools' state, transient form/result state, asynchronous

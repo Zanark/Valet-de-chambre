@@ -48,7 +48,7 @@ export function preferenceExport(input: PreferenceExportInput, includePhotos = f
       'Includes private notes and history. Review and remove private content before any public commit.',
       'Tool forms contain current or last-seen values, not proof of submission or approval. Pending file contents are not included.',
       'This handoff is not an in-app restore file. Keep the separate private tools backup for restore.',
-      'Personal ratings (1-5), authored fashion scores (0-100) and recommendation ranking (0-12) are separate; no conversion or automatic learning.',
+      'Personal ratings (1-5), authored fashion scores (0-100) and curated ranking (0-12) remain separate. Today’s Pick excludes personal 1-2-star looks and uses private recent-pick history; it does not rewrite AI scores or learn new scores.',
     ],
     storageWarnings: [...input.storageWarnings],
     preferences,
