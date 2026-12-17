@@ -9,6 +9,16 @@ Tasks:
 Acceptance criteria: Evidence and human approval stay separate.
 Completion evidence: This ledger is perpetual, excluded from feature issue sync.
 Completion log:
+- 2026-12-17, 12:00 IST: Dynamic source718d7b1618d110a72b989a8d775da74a5f8f2077
+  passed hosted49991198445 and Pages. All33 independent public Edge cases
+  pass in one uninterrupted run;18-source/all160-decode case takes47.1s.
+  All216 served presentation/source/mask/metadata resources match the exact
+  successful Linux artifact. Initial Windows-reference mismatches exposed
+  provenance CRLF and a pre-existing index encoding/trailing-line difference;
+  newline normalization alone was insufficient. Exact hosted bytes resolve
+  the reference without changing unrelated code. Two public desktop/phone
+  states pass checks and their actual contact was inspected. Book/30-scene
+  story source current; appearance acceptance and further PDF review separate.
 - 2026-12-17, 11:48 IST: Dynamic18-source/160-preview replacement preserves
   all runtime/inventory/style sources and output identities. Seven generation
   calls yield six final sheets; actual halo, dark-trouser/hair and stray-cloth

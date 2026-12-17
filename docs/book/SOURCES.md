@@ -39,7 +39,12 @@ dark-cloth/hair cutout holes and below-shirt colour noise. Authored source
 samples, exact pre-encoding outside-mask checks, person containment and
 disjoint layers are bounded regression evidence. A public-crop-only rerender
 reproduces all160 hashes; local build/24units/all33 Edge cases pass.
-Public qualification remains pending at this source checkpoint.
+Source718d7b1618d110a72b989a8d775da74a5f8f2077 passed hosted49991198445
+and Pages. All33 independent public Edge cases pass in one run;216 served
+resources match the exact successful Linux artifact. Two desktop/phone
+states pass their checks and their actual contact was inspected.
+Windows provenance/index byte differences required an exact hosted-artifact
+reference; an assumed newline-only correction was insufficient.
 No universal segmentation, free generation, exact clothing or owner acceptance.
 
 S26 - Layering, collection scroll and random draw, 17 December 2026:

@@ -6,12 +6,16 @@ readable project story for later video-script research.
 
 Canonical editable input: [manuscript.json](manuscript.json).
 The working manuscript now contains thirty entries, cutoff
-2026-12-17T11:41:11.1841676+05:30. The newest scene replaces static posing
+2026-12-17T12:00:54.6458367+05:30. The newest scene replaces static posing
 with controlled walking, pivots and lateral steps. It records seven actual
 generation calls, the rejected halo, dark-cloth/hair holes, below-shirt noise
 and protected-point corrections, followed by18 new sources,160 compatible
-images, exact public-crop reproduction and complete local gates. Public
-qualification remains pending at that checkpoint; PDF review stays deferred.
+images, exact public-crop reproduction and complete local gates. It preserves
+that checkpoint's uncertainty, then records exact-source hosted publication,
+all33 public cases in one run and216 resources matching the actual successful
+Linux artifact. Windows provenance/index byte mismatches and the insufficient
+newline-only assumption remain visible. Two public desktop/phone states pass
+checks and their contact was inspected; PDF review stays deferred.
 The preceding scene restores layering as
 the owner's primary direction without inventing half-sleeve colours, replaces
 collection Next controls with aligned scrolling cards and adds a random pick.

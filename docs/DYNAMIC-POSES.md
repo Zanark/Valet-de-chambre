@@ -84,6 +84,34 @@ and agent inspection are not universal pixel perfection or owner acceptance.
 Disposable desktop1440x1100 and phone390x844 production captures exercise a
 new layered lateral stance and a native-texture single respectively.
 
-Hosted publication and independent public qualification remain pending at this
-local checkpoint. Book and thirty-entry journal sources are maintained;
+Hosted publication and independent public qualification were still pending at
+that local checkpoint. Book and thirty-entry journal sources are maintained;
 further PDF production/review remains explicitly deferred.
+
+## Public release
+
+Source `718d7b1618d110a72b989a8d775da74a5f8f2077` passed hosted run
+`49991198445`: build, domain/browser tests and Pages deployment all succeeded.
+All33 independent public Edge cases then passed in one uninterrupted run,
+including the expanded18-source mask/all160-preview decode case in47.1seconds.
+Two public desktop/phone states passed geometry, visible-image and resource
+checks; their actual combined contact was inspected. The desktop layer and
+phone textured single show the new movement without changing the controls.
+
+An independent bounded HTTP check matches216 public resources: all160 previews,
+all18 lossless masters,18 person masks,14 clothing masks, three metadata/
+provenance JSON files, the index and both runtime bundles. The reference is
+the actual successful Linux Pages artifact, not assumed byte equivalence with
+a Windows build.
+
+That distinction came from real qualification failures. The first comparison
+found Windows CRLF in provenance, while the served file matched committed LF
+bytes and the JSON values agreed. The next comparison found a pre-existing
+index title-encoding/trailing-line difference as well as line endings; simple
+newline normalization did not resolve it. The index source is byte-identical
+to the previous release. Downloading the exact successful hosted artifact
+established the right publication reference instead of weakening the checks
+or changing unrelated application code. All216 resources then matched.
+
+This qualifies publication, not owner appearance acceptance, calibrated fabric
+colours, personal fit or the deferred book/journal PDF proofs.
