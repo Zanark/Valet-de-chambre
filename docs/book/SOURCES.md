@@ -28,6 +28,22 @@ images. Reference image files and raw chat are deliberately omitted from the
 public corpus; public facts are the garment descriptions and explicit V1 limits.
 No private cross-project architecture or social content is a source.
 
+S33 - Complete private preference handoff, 17 December 2026:
+`src/preferences-export.ts` (`captureFormDrafts`, `preferenceExport`,
+`setupPreferenceExport`), `src/tools.ts` (`exportSnapshot`, render-time
+draft capture), the main integration, focused domain/browser cases and
+`docs/PREFERENCES-EXPORT.md` support a current-tab combined snapshot.
+Exact-key personal ratings, saved outfits and diary favourites stay
+distinct from static AI assessments and recommendation rank. Stored photos
+are opt-in; omitted identities and pending-file metadata are explicit.
+Unsubmitted bytes, past clicks and other tabs are not reconstructed.
+Loading/busy refusal, visit-only warnings and visible download errors
+preserve the failure boundary; existing restore formats remain separate.
+Build/32 units/four focused Edge cases pass after the actual ambiguous
+Collection selector correction. The final required build,32 units and
+all51 local Edge cases then pass together. Exact-source public qualification
+is pending at this checkpoint. No new visual acceptance or PDF review is implied.
+
 S32 - Readable frosted interface, 17 December 2026:
 `src/viewport.css`, `tests/browser/glass.spec.ts` and
 `docs/FROSTED-GLASS.md` support separate ambient/backdrop/tint/ink ownership,

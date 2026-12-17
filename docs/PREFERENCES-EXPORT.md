@@ -1,0 +1,105 @@
+# Your preferences, in one private handoff
+
+## Request and boundary
+
+At 17:10:58.835 IST on 17 December 2026 the owner requested an export of
+ratings, favourites and the smallest choices made while using the wardrobe.
+They intend to return that file later so reviewed preferences can become
+the primary user's website defaults.
+
+The header's **Export data** action (a downward arrow on small phones) opens
+a private-file explanation. **Download my data** requests one timestamped
+`valet-preferences-*.json`. It does not publish, upload, commit, import,
+rerank or change the current AI assessment. Browser download initiation is
+observable; completion, cancellation and the eventual disk location belong
+to the browser and are not claimed by the application.
+
+This is a current-tab snapshot, not a reconstruction of past clicks, removed
+values, other tabs or devices. No timer, analytics or background interaction
+recorder is introduced. Existing persistent history is included; transient
+form values are explicitly not proof that an action was submitted.
+
+## What the file contains
+
+Format `valet-preference-handoff`, version1, deliberately differs from
+`valet-private-tools` version1, the existing restorable backup.
+
+- `preferences`: current outfit, theme and all Saved outfits.
+- `privateTools`: ratings, wear diary and its explicit favourites, boards,
+  laundry, blocked pairs, skipped ideas, plans, capsules, reference swatches
+  and revision. Stored photo bytes are optional.
+- `session`: this page's start time, main view/panel, search/category/mood,
+  locked garment, recommendation index and current random pick; tool tab,
+  board positions, comparison, diary filters, daily/inspiration/capsule/
+  purchase settings and results, current error/message and form snapshots.
+- `outfitChoices`: all178 compatible exact identities with descriptive
+  labels, current saved/rated/blocked state, favourite wear entry IDs,
+  structured fashion assessment and separate recommendation rank/reason.
+- `inventory`, `assessmentEdition`, `assessmentRubric`: the public context
+  needed to interpret those identities and static scores later.
+- `privacy`, `scope`, `storageWarnings`: explicit omissions, privacy and
+  current-tab/save limitations.
+
+Named forms retain current values and last-seen values before existing tool
+rerenders/tab changes. Checkbox/radio values retain both their value and
+checked state. These export-only memories do not restore forms, change
+their existing behaviour or persist across reloads. Pending selected files
+contribute filename/type/size/last-modified metadata, never unsubmitted bytes.
+The file does not enumerate unrelated origin storage or browser information.
+
+## Private content and optional photographs
+
+Notes, plans, diary history, draft text and file names can be private even
+when no photos are included. Keep the download private. **Include stored
+personal photos** starts unchecked each time the dialog opens.
+`storedPhotoKeys` records available identities; `omittedPhotoKeys` identifies
+the byte omissions. Diary photo references can therefore remain without
+their image bytes in the default handoff. This intentional, labelled export
+is not a valid replacement for the separate restorable private backup.
+
+Selecting the photo option includes only images already kept in the private
+store, not unsubmitted files. The existing limit is40 re-encoded pictures,
+each at most900,000 base64-string characters; a photo-bearing JSON can be
+large. No remote service receives it.
+
+Later source changes must extract reviewed public-safe defaults, not commit
+the raw handoff, diary, notes, photographs, draft fields or arbitrary text.
+An unrated `null` is not a dislike; a cancelled or merely last-seen form is
+not approved intent. Saved outfits and favourite wear records are distinct.
+Personal1-5, authored fashion0-100 and editorial ranking0-12 stay separate;
+there is no automatic conversion from a personal1/5 into an AI20/100.
+
+## Snapshot consistency and failures
+
+`WardrobeTools.exportSnapshot` refuses to export while the private store is
+opening or a tool save is busy. Once ready, both in-memory stores are cloned
+in the same synchronous task. Export does not reread or overwrite either
+store, trigger a revision write or claim another tab's changes are included.
+Current visit-only choices are included with the existing visible storage
+warnings, including unavailable or unreadable older data. This does not
+recover unreadable records or guarantee persistence.
+
+`preferenceExport` validates the private state before building the handoff,
+then clones it. The download uses the existing JSON helper. Exceptions are
+logged and shown in an alert inside the export dialog; no complete export
+is confirmed on failure. The separate Saved-outfits export and private
+backup/restore keep their formats and behaviour.
+
+## Actual qualification
+
+Build and32 units pass. The first focused run passed3/4: the Collection
+test selector matched both a real button and the workspace's current-panel
+attribute. Restricting it to the button corrects the test, not application
+navigation. All four focused cases then pass: complete combined snapshots
+and shared-picture identities; default omissions and explicit image opt-in;
+last-seen form/file metadata; unchanged persistent stores; visit-only and
+download failures; loading refusal; native keyboard/focus and dialog bounds
+at1440x900,390x844,320x568 and844x390.
+
+The final required build,32 units and all51 local Edge cases pass together.
+Workstream19 has issue18 Open and its Project22 item In Progress, verified
+by the synchronizer. Exact-source hosted/public qualification remains pending
+at this source checkpoint. No new imagery, owner appearance
+approval, physical-device/Safari qualification or renewed PDF review is
+claimed. The earlier unrelated320x568 empty-Saved overflow is not repaired
+or hidden by this task.

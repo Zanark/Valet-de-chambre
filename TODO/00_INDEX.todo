@@ -1,10 +1,11 @@
 # Valet de chambre workstreams
 
-Status: DONE
-Milestone: Readable frosted-glass surfaces with a clear photographic studio
+Status: IN_PROGRESS
+Milestone: Complete private preference export for a later reviewed handoff
 Dependencies: None
 Purpose: Keep delivery, evidence and unfinished work visible.
 Tasks:
+- 19_PREFERENCE_EXPORT.todo - One private snapshot of ratings, saves, favourites and session choices.
 - 18_FROSTED_GLASS.todo - Reference-backed frost, sharp ink and independent solid fallbacks.
 - 17_PERSONAL_OUTFIT_RATINGS.todo - Editable private taste scores and backup recovery.
 - 16_NATURAL_SCROLL_GALLERY.todo - Correct rejected scenery and Combine pagination.

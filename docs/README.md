@@ -34,6 +34,10 @@ The [frosted material](FROSTED-GLASS.md) transfers the website reference
 through independent ambient paint, backdrop blur, tint and sharp ink.
 Clothing stays clear; solid, reduced-transparency and system-color paths
 remain independent. Its receipt records the exact qualification boundary.
+The [preference handoff](PREFERENCES-EXPORT.md) combines saved outfits,
+personal ratings, diary favourites, private tools and current/last-seen
+choices in one private JSON. Photos are opt-in; downloading does not publish
+anything or automatically turn preferences into website defaults.
 
 The [editorial visual-system receipt](EDITORIAL-REDESIGN.md) records the
 styling-only luxury redesign, local licensed fonts, unchanged application/image

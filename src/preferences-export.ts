@@ -1,0 +1,110 @@
+import { fashionReview, scoreEdition, scoreRubric } from './fashion-score';
+import { validateLife, type LifeState } from './life';
+import { downloadJson } from './private-store';
+import type { Preferences } from './storage';
+import { describeOutfit, outfitCombinations, outfitKey, outfitLabel, outfitMode, wardrobe } from './wardrobe';
+
+export type PreferenceExportInput = {
+  preferences: Preferences;
+  privateData: LifeState;
+  session: Record<string, unknown>;
+  storageWarnings: string[];
+};
+
+export function captureFormDrafts(root: HTMLElement) {
+  return Object.fromEntries([...root.querySelectorAll<HTMLFormElement>('form[id]')].map(form => [
+    form.id,
+    [...form.querySelectorAll<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>('[name]')].map(input => ({
+      name: input.name,
+      type: input.type,
+      ...(input instanceof HTMLInputElement && ['checkbox', 'radio'].includes(input.type) ? { checked: input.checked } : {}),
+      value: input instanceof HTMLInputElement && input.type === 'file'
+          ? [...(input.files ?? [])].map(file => ({ name: file.name, type: file.type, bytes: file.size, lastModified: file.lastModified }))
+          : input instanceof HTMLSelectElement && input.multiple ? [...input.selectedOptions].map(option => option.value) : input.value,
+    })),
+  ]));
+}
+
+export function preferenceExport(input: PreferenceExportInput, includePhotos = false, exportedAt = new Date().toISOString()) {
+  const preferences = structuredClone(input.preferences);
+  const privateData = structuredClone(validateLife(input.privateData));
+  const storedPhotoKeys = Object.keys(privateData.photos);
+  if (!includePhotos) privateData.photos = {};
+  const saved = new Set(preferences.saved.map(outfitKey));
+  return {
+    format: 'valet-preference-handoff',
+    version: 1,
+    exportedAt,
+    privacy: {
+      privateFile: true,
+      publicationRequiresReview: true,
+      purpose: 'Review selected preferences as possible future website defaults. This download does not publish, import or change scores.',
+      photosIncluded: includePhotos,
+      storedPhotoKeys,
+      omittedPhotoKeys: includePhotos ? [] : storedPhotoKeys,
+    },
+    scope: [
+      'Snapshot of this tab, not a click-by-click history or a record of other tabs, devices or deleted choices.',
+      'Includes private notes and history. Review and remove private content before any public commit.',
+      'Tool forms contain current or last-seen values, not proof of submission or approval. Pending file contents are not included.',
+      'This handoff is not an in-app restore file. Keep the separate private tools backup for restore.',
+      'Personal ratings (1-5), authored fashion scores (0-100) and recommendation ranking (0-12) are separate; no conversion or automatic learning.',
+    ],
+    storageWarnings: [...input.storageWarnings],
+    preferences,
+    privateTools: privateData,
+    session: structuredClone(input.session),
+    inventory: structuredClone(wardrobe),
+    assessmentEdition: structuredClone(scoreEdition),
+    assessmentRubric: structuredClone(scoreRubric),
+    outfitChoices: outfitCombinations().map(outfit => {
+      const key = outfitKey(outfit), recommendation = describeOutfit(outfit);
+      return {
+        key, outfit, label: outfitLabel(outfit), mode: outfitMode(outfit),
+        saved: saved.has(key),
+        personalRating: privateData.ratings[key] ?? null,
+        favoriteWearEntryIds: privateData.diary.filter(entry => entry.favorite && outfitKey(entry) === key).map(entry => entry.id),
+        blocked: privateData.blocked.includes(key),
+        fashionAssessment: fashionReview(outfit),
+        recommendation: {
+          title: recommendation.title, status: recommendation.status, rank: recommendation.score,
+          mood: recommendation.mood, reason: recommendation.reason,
+          principle: recommendation.principle, focalPoint: recommendation.focalPoint,
+        },
+      };
+    }),
+  };
+}
+
+export function setupPreferenceExport(root: HTMLElement, read: () => PreferenceExportInput): void {
+  root.insertAdjacentHTML('beforeend', `<dialog id="export-dialog" aria-labelledby="export-title" aria-describedby="export-description">
+    <form method="dialog"><button class="secondary-button" autofocus>Close export</button></form>
+    <p class="eyebrow">YOUR CHOICES, TO KEEP</p><h2 id="export-title">Take your preferences.</h2>
+    <p id="export-description">One JSON file with saved outfits, your ratings, diary favourites, plans, private tools, theme, current selections and tool form values. AI scores stay separate from your scores.</p>
+    <p><strong>Keep this file private.</strong> It includes notes and history. Later, give it back for a reviewed update to your website defaults; downloading does not publish anything.</p>
+    <p>This is a snapshot of this tab, not past clicks or deleted choices. Unsubmitted file contents are not included. Use the separate private tools backup for in-app restore.</p>
+    <label class="lock-option"><input id="export-photos" type="checkbox"> Include stored personal photos (larger, private file)</label>
+    <button id="download-preferences" class="primary-button">Download my data</button>
+    <p id="export-status" role="status" hidden></p>
+  </dialog>`);
+  const dialog = root.querySelector<HTMLDialogElement>('#export-dialog')!;
+  const status = dialog.querySelector<HTMLElement>('#export-status')!;
+  root.querySelector('#export-data')!.addEventListener('click', () => {
+    status.hidden = true;
+    dialog.querySelector<HTMLInputElement>('#export-photos')!.checked = false;
+    dialog.showModal();
+  });
+  dialog.querySelector('#download-preferences')!.addEventListener('click', () => {
+    try {
+      const data = preferenceExport(read(), dialog.querySelector<HTMLInputElement>('#export-photos')!.checked);
+      downloadJson(`valet-preferences-${data.exportedAt.replace(/[:.]/g, '-')}.json`, data);
+      status.setAttribute('role', 'status');
+      status.textContent = `Download requested. Keep the JSON file private.${data.storageWarnings.length ? ` Storage warnings are included: ${data.storageWarnings.join(' ')}` : ''}`;
+    } catch (error) {
+      console.warn('Preference export could not be prepared.', error);
+      status.setAttribute('role', 'alert');
+      status.textContent = `Export failed. ${error instanceof Error ? error.message : 'The download could not be prepared.'} No complete export was confirmed; try again.`;
+    }
+    status.hidden = false;
+  });
+}

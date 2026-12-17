@@ -5,6 +5,7 @@ import { addWear, assessPurchase, buildCapsule, dailyLooks, initialLife, matchIn
 import { downloadJson, preparePhoto, readLife, verifyBackupPhotos, writeLife } from './private-store';
 import './tools.css';
 import { ScreenPager } from './screen-pager';
+import { captureFormDrafts } from './preferences-export';
 
 const escape = (v: string): string => v.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
 const tabs = { board: 'Outfit board', diary: 'Wear diary', daily: 'Daily assistant', inspiration: 'Recreate a look', capsule: 'Travel capsule', purchase: 'Buy or skip?' };
@@ -43,6 +44,7 @@ export class WardrobeTools {
   private resetForms = new Set<string>();
   private pager?: ScreenPager;
   private screen = 0;
+  private exportDrafts: ReturnType<typeof captureFormDrafts> = {};
 
   constructor(private root: HTMLElement, private current: () => Outfit,
     private choose: (look: Outfit) => void, private changed: () => void) {
@@ -127,6 +129,22 @@ export class WardrobeTools {
     void this.load();
   }
   photoFor(id: string): string | undefined { return this.state.photos[`garment:${id}`]; }
+  exportSnapshot() {
+    if (!this.ready || this.busy) throw new Error('Private wardrobe is loading or busy. Finish saving, then try again.');
+    return structuredClone({
+      data: this.state,
+      storageWarning: this.notice,
+      session: {
+        notice: this.notice, error: this.error, message: this.message,
+        activeTool: this.tab, boardPositions: this.positions, comparisonOutfit: this.compare,
+        editingWearId: this.editId, diaryFavoritesOnly: this.favorites, comparisonEntryIds: this.compareEntries,
+        daily: this.daily, inspiration: this.inspiration, inspirationResult: this.inspirationResult ?? null,
+        capsule: this.capsule ?? null, capsuleName: this.capsuleName,
+        purchase: this.purchase ?? null, purchaseCandidate: this.candidate,
+        formDrafts: { ...this.exportDrafts, ...captureFormDrafts(this.root) },
+      },
+    });
+  }
   ratingFor(look: Outfit): { value?: number; ready: boolean; temporary: boolean } {
     return { value: this.state.ratings[outfitKey(look)], ready: this.ready, temporary: !this.canSave || !!this.notice };
   }
@@ -261,6 +279,7 @@ export class WardrobeTools {
   }
   private render(): void {
     this.pager?.dispose();
+    Object.assign(this.exportDrafts, captureFormDrafts(this.root));
     const active = document.activeElement instanceof HTMLElement && this.root.contains(document.activeElement) ? document.activeElement.id : '';
     const drafts = [...this.root.querySelectorAll<HTMLFormElement>('form')].filter(f => !this.resetForms.has(f.id)).map(form => ({
       id: form.id, fields: [...form.querySelectorAll<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>('[name]')].map(input => ({

@@ -6,9 +6,11 @@ import { personalRatingBadge, setupPersonalRatings } from './personal-ratings';
 import { initialPreferences, loadPreferences, savePreferences, type Preferences } from './storage';
 import { WardrobeTools } from './tools';
 import { ScreenPager } from './screen-pager';
+import { setupPreferenceExport } from './preferences-export';
 import './viewport.css';
 
 const app = document.querySelector<HTMLDivElement>('#app')!;
+const sessionStartedAt = new Date().toISOString();
 let tools: WardrobeTools | undefined;
 const personalBadge = (look: Outfit, interactive = true): string => personalRatingBadge(look, tools?.ratingFor(look), interactive);
 const scores = (look: Outfit, interactive = false): string =>
@@ -65,7 +67,7 @@ app.innerHTML = `
         <button data-nav="saved">Saved outfits <span id="saved-count">0</span></button>
         <button data-nav="tools">Your tools</button>
       </nav>
-      <div class="header-tools"><button id="about-button" class="text-button">Editor's note</button><button id="theme" class="theme-button" aria-label="Switch to dark theme"><span aria-hidden="true">&#9728;</span><span aria-hidden="true">&#9790;</span></button></div>
+      <div class="header-tools"><button id="about-button" class="text-button">Editor's note</button><button id="export-data" class="text-button" aria-label="Export my data" aria-haspopup="dialog" title="Export my data"><span>Export data </span><b aria-hidden="true">&darr;</b></button><button id="theme" class="theme-button" aria-label="Switch to dark theme"><span aria-hidden="true">&#9728;</span><span aria-hidden="true">&#9790;</span></button></div>
     </header>
     <main>
       <div id="storage-notice" class="notice" role="status" hidden></div>
@@ -113,7 +115,7 @@ app.innerHTML = `
     <p>The realistic adults are fictional AI-generated models. The current single and layered sources follow the requested dusky/brown-skinned Indian adult casting. Native textured studies retain generated waffle/rib pixels; masked palette derivatives change only selected cloth. Transparent subjects, separate studio backdrops and shadows now replace the flattened grey preview. Mouse movement adjusts the studio treatment; touch and reduced motion keep a static light. This is display exposure and compositing, not physical 3D relighting or animated body poses. These are approximate illustrations, not photographs of your actual garments, personal likenesses, try-ons or evidence of fit. Changing an outfit makes no generation calls. Source production used an image-generation tool, not local inference or verified free credits.</p>
     <p>3D remains parked. Colours, texture, cut and proportions are approximate; sizing remains deferred. Add actual garment photographs in Your tools for faithful references.</p>
     <p>Six private tools provide a photo board, actual-wear diary, daily planning and calendar, editable palette/cut matching, bounded travel capsules and purchase comparisons. Daily, inspiration and new packing suggestions share the curated eligibility policy. Manual records remain personal history. These use local rules, not semantic image understanding or a weather forecast.</p>
-    <p>No account, analytics, remote photo uploads or runtime AI service. Photos stay in this browser's IndexedDB; they do not sync across devices. Clearing browser data can remove them. Export private tools and saved outfits separately. New inventory still requires a reviewed change; purchases are never added automatically.</p>
+    <p>No account, analytics, remote photo uploads or runtime AI service. Photos stay in this browser's IndexedDB; they do not sync across devices. Clearing browser data can remove them. Export data combines this tab's preferences, private tools and current choices for a reviewed handoff; personal photos are optional. Keep the file private. The separate private tools backup remains the in-app restore format. New inventory still requires a reviewed change; purchases are never added automatically.</p>
     </div><nav id="about-navigation" class="screen-pager" aria-label="Information pages"></nav><button class="primary-button close-dialog-button">Back to the wardrobe</button></dialog>`;
 
 app.insertAdjacentHTML('beforeend', '<dialog id="fashion-dialog" aria-labelledby="fashion-title"><form method="dialog"><button class="secondary-button" autofocus>Close score</button></form><p class="eyebrow">THE COPILOT EDIT</p><h2 id="fashion-title">Why this score?</h2><div id="fashion-breakdown"></div></dialog>');
@@ -200,7 +202,7 @@ function persist(): void {
   } catch (error) {
     console.warn('Wardrobe preferences could not be saved.', error);
     const notice = document.querySelector<HTMLElement>('#storage-notice')!;
-    notice.textContent = 'Browser storage is unavailable or full. Changes work for this visit only; export saved outfits before leaving.';
+    notice.textContent = 'Browser storage is unavailable or full. Changes work for this visit only; use Export data before leaving.';
     notice.hidden = false;
   }
 }
@@ -477,6 +479,24 @@ tools = new WardrobeTools(document.querySelector<HTMLElement>('#tools-view')!,
     if (randomLook) document.querySelector('#random-result .personal-rating')!.outerHTML = personalBadge(randomLook);
   });
 setupPersonalRatings(app, () => tools, notify);
+setupPreferenceExport(app, () => {
+  if (!tools) throw new Error('Private wardrobe has not opened yet. Try again shortly.');
+  const snapshot = tools.exportSnapshot();
+  const notice = document.querySelector<HTMLElement>('#storage-notice')!;
+  return {
+    preferences,
+    privateData: snapshot.data,
+    storageWarnings: [notice.hidden ? '' : notice.textContent ?? '', snapshot.storageWarning].filter(Boolean),
+    session: {
+      startedAt: sessionStartedAt,
+      wardrobe: {
+        view, panel: document.querySelector<HTMLElement>('.workspace')!.dataset.panel,
+        category, mood, search, locked: locked ?? null, recommendationIndex, randomLook: randomLook ?? null,
+      },
+      tools: snapshot.session,
+    },
+  };
+});
 if (storageNotice) {
   const notice = document.querySelector<HTMLElement>('#storage-notice')!;
   notice.textContent = storageNotice;

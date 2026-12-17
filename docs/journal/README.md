@@ -5,8 +5,16 @@ It preserves the actual brief, attempts, failures, decisions and limits as a
 readable project story for later video-script research.
 
 Canonical editable input: [manuscript.json](manuscript.json).
-The working manuscript now contains thirty-five entries, cutoff
-2026-12-17T16:58:48.288271+05:30. The newest scene transfers a website's
+The working manuscript now contains thirty-six entries, cutoff
+2026-12-17T17:29:07.173921+05:30. The newest scene joins Saved outfits,
+personal ratings, diary favourites, private tools and current/last-seen
+choices into one private handoff for a later reviewed update. Photo bytes
+are opt-in; pending files retain metadata only. Exact identity and the three
+score meanings stay distinct. The actual focused3/4 selector failure and
+correction remain in the story, followed by build/32 units/all51 local
+browser cases passing together. Download, later default adoption and public
+delivery are not conflated. No raw owner export or new PDF review is included.
+The preceding scene transfers a website's
 frosted material without fogging the clothes. It follows independent layers,
 opaque ink and solid fallbacks, then preserves the real selector failure and
 expanded short-screen check: the empty-Saved overflow remains identical

@@ -9,6 +9,15 @@ Tasks:
 Acceptance criteria: Evidence and human approval stay separate.
 Completion evidence: This ledger is perpetual, excluded from feature issue sync.
 Completion log:
+- 2026-12-17, 17:29 IST - Comprehensive private handoff combines both
+  stores, exact personal/saved/favourite identities, main/tool choices and
+  current/last-seen named forms with separate authored assessment context.
+  Stored photos opt-in, pending-file metadata only, loading/busy refusal
+  and explicit visit-only/download warnings. No upload/import/reranking.
+  First focused3/4 selector ambiguity corrected; all4 focused, final build/
+  32 units/all51 local Edge cases pass together. Workstream19/issue18 Open/
+  Project22 In Progress verified. Exact-source public release pending;
+  no new image/owner/PDF acceptance claimed.
 - 2026-12-17, 16:58 IST - Glass sourcead7e6af9cb209242a28f903d47ca70e818f5cc0f
   passes exact hosted50040934847/Pages and all47 independent public Edge
   cases in one3.3-minute run. Eight selected served resources match actual

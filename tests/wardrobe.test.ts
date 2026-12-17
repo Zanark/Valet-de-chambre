@@ -5,6 +5,53 @@ import { fashionReview, scoreBadge, scoreBreakdown, scoreRubric } from '../src/f
 import { initialPreferences, loadPreferences, savePreferences } from '../src/storage';
 import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
+import { initialLife } from '../src/life';
+import { preferenceExport } from '../src/preferences-export';
+
+describe('preference handoff', () => {
+  it('keeps exact shared-image identities, personal ratings, saves and wear favourites separate from authored scores', () => {
+    const preferences = initialPreferences(), privateData = initialLife();
+    const unknown = { topId: 'grey-ribbed', bottomId: 'black-cargos', layered: true };
+    const charcoal = { ...unknown, shortSleeveColor: 'charcoal' as const };
+    preferences.outfit = unknown;
+    preferences.saved = [{ ...charcoal, id: outfitKey(charcoal) }];
+    privateData.ratings = { [outfitKey(unknown)]: 1, [outfitKey(charcoal)]: 5 };
+    privateData.diary = [{ ...unknown, id: 'wear-1', date: '2026-01-03', occasion: 'Fixture', note: 'Private fixture', verdict: 'again', favorite: true }];
+    privateData.blocked = [outfitKey(unknown)];
+    const session = { search: 'grey', tool: { brief: 'Unsubmitted fixture' } };
+    const before = structuredClone({ preferences, privateData, session });
+    const result = preferenceExport({ preferences, privateData, session, storageWarnings: ['Visit-only fixture'] });
+    expect(result.preferences).toEqual(preferences);
+    expect(result.privateTools).toEqual(privateData);
+    expect(result.session).toEqual(session);
+    expect(result.storageWarnings).toEqual(['Visit-only fixture']);
+    const a = result.outfitChoices.find(outfit => outfit.key === outfitKey(unknown))!;
+    const b = result.outfitChoices.find(outfit => outfit.key === outfitKey(charcoal))!;
+    expect(a).toMatchObject({ personalRating: 1, saved: false, blocked: true, favoriteWearEntryIds: ['wear-1'] });
+    expect(b).toMatchObject({ personalRating: 5, saved: true, blocked: false, favoriteWearEntryIds: [] });
+    expect(a.fashionAssessment).toEqual(fashionReview(unknown));
+    expect(b.fashionAssessment).toEqual(fashionReview(charcoal));
+    expect(a.recommendation.rank).toBe(describeOutfit(unknown).score);
+    expect(result.outfitChoices).toHaveLength(outfitCombinations().length);
+    result.preferences.saved.length = 0;
+    result.privateTools.ratings[outfitKey(unknown)] = 3;
+    expect({ preferences, privateData, session }).toEqual(before);
+  });
+  it('omits photo bytes by default, includes them only on request, and retains private state and omission identities without mutation', () => {
+    const privateData = initialLife();
+    privateData.photos = { reference: 'data:image/jpeg;base64,AAAA' };
+    privateData.referenceColors = ['#abcdef'];
+    const input = { preferences: initialPreferences(), privateData, session: {}, storageWarnings: [] };
+    const without = preferenceExport(input), withPhotos = preferenceExport(input, true);
+    expect(without.privateTools.photos).toEqual({});
+    expect(without.privacy.omittedPhotoKeys).toEqual(['reference']);
+    expect(without.privateTools.referenceColors).toEqual(['#abcdef']);
+    expect(withPhotos.privateTools.photos).toEqual(privateData.photos);
+    expect(withPhotos.privacy.omittedPhotoKeys).toEqual([]);
+    expect(privateData.photos.reference).toBe('data:image/jpeg;base64,AAAA');
+    expect(() => preferenceExport({ ...input, privateData: { ...privateData, ratings: { wrong: 5 } } })).toThrow('invalid');
+  });
+});
 
 describe('owned inventory and pairings', () => {
   it('retains the original five L tops without inventing sizes or extra styling inventory', () => {

@@ -233,6 +233,16 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 .tabs button span{color:var(--stone)}
 .header-tools{gap:22px}
 .header-tools .text-button{font-size:10px;color:var(--stone)}
+#export-data{min-height:40px;padding:4px 0}
+#export-data b{font-size:18px;font-weight:400}
+#export-dialog{overflow-y:auto}
+#export-dialog .lock-option{margin:18px 0;align-items:flex-start}
+#export-dialog #export-status{overflow-wrap:anywhere}
+@media(max-width:600px){
+ #export-data{min-width:36px}
+ #export-data span{display:none}
+ .header-tools{gap:10px}
+}
 .theme-button{width:64px;height:34px;padding:3px;gap:0;min-height:34px;border-color:#c6bbaa60}
 .theme-button span{width:28px;height:26px;font-size:20px}
 .theme-button span:first-child{background:var(--ivory);color:var(--charcoal)}

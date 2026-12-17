@@ -28,6 +28,9 @@ and stale-tab retry.
 The frosted-material section separates ambient paint, backdrop blur, tint,
 edge highlight and opaque ink. A worked contrast example and independent
 reduced-transparency retry explain why the clothing is not part of the frost.
+The preference-handoff section then combines the two independent stores and
+current/last-seen controls without confusing a snapshot with event history,
+a download with publication or a personal score with the authored AI ledger.
 On 16 December the owner requested documentation data now and
 document-page validation later. New render candidates remain private;
 these updated chapters are not claimed to be a newly reviewed PDF edition.

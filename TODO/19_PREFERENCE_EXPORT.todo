@@ -1,0 +1,38 @@
+# Complete private preference handoff
+
+Status: IN_PROGRESS
+Milestone: One download preserves the owner's choices for a later reviewed update
+Dependencies: Completed 06 and 17; preserve existing private backup and saved export.
+Purpose: Combine local ratings, saved looks, favourites, settings, private tools
+and current/last-seen session choices without publishing or inferring new scores.
+Tasks:
+- Add an accessible global export action and explicit private-file disclosure.
+- Snapshot both in-memory stores and main/tool settings; retain exact identities.
+- Include static assessment edition/rubric separately from personal ratings.
+- Capture named tool form values and pending-file metadata, not unsubmitted bytes.
+- Omit stored photo bytes unless explicitly selected; report omitted identities.
+- Refuse loading/busy state; include visit-only warnings and expose download errors.
+- Preserve compatible separate backups, restoration, recommendation and score rules.
+- Qualify, document, track and publish the exact reviewed candidate.
+Acceptance criteria:
+- One JSON handoff includes every existing persistent preference collection.
+- Saved looks and diary favourites remain distinct; personal/AI/rank scales stay separate.
+- Export is a labelled current-tab snapshot, not invented event history or an importer.
+- Private notes/history and optional images are not automatically uploaded or committed.
+- Export leaves source stores unchanged; loading/failure paths never claim a complete save.
+- Required application gates and independent hosted/public qualification are recorded.
+Completion evidence: Build and32 units pass. First focused run passed3/4:
+the Collection selector also matched the workspace carrying the same data
+attribute. The test now selects the actual button; all four export cases pass.
+The final required build,32 units and all51 local Edge cases pass together.
+Issue18 Open/Project22 In Progress verified. Exact-source publication remains pending.
+Completion log:
+- 2026-12-17, 17:10 IST - Owner requests export of ratings, favourites and tiny
+  choices to return later for permanent reviewed website defaults.
+- 2026-12-17, 17:24 IST - Unified private snapshot, photo opt-in, last-seen
+  draft capture and four focused browser cases implemented and qualified.
+- 2026-12-17, 17:29 IST - All51 local cases pass together; issue18 and
+  Project22 In Progress verified. Public delivery and later preference
+  adoption are distinct outstanding steps, not inferred from a download.
+
+GitHub issue: https://github.com/Zanark/Valet-de-chambre/issues/18

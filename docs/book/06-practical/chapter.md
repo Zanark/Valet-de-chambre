@@ -695,6 +695,72 @@ probe. Does that prove readable ink? Should reduced motion also remove
 the glass and the transparent model?
 [Attempt before reading.](#ch06-a08)
 
+## A handoff is neither a history recorder nor publication
+
+The owner next wants to score and save outfits, then return one file so
+their choices can be reviewed as future website defaults. Previously,
+Saved outfits and private tools had separate exports. Neither included
+the other store or the transient controls that explain the current session.
+The new header action therefore combines known state rather than
+introducing a recorder or sending private content to an AI service.
+
+```mermaid
+flowchart TB
+  P["Current outfit, theme and Saved outfits"] --> S["One synchronous current-tab snapshot"]
+  T["Ready private state and current or last-seen tool values"] --> S
+  S --> J["Private JSON: exact identities, separate score scales, warnings"]
+  J --> R["Later manual privacy and preference review"]
+  R --> D["Only deliberately selected public defaults"]
+```
+
+The diagram's last two stages are future human/agent review, not application
+automation. Clicking Download only requests a local file. It cannot establish
+that the browser saved it to disk, and it does not authorize committing the
+raw notes, photos, history or drafts.
+
+**Worked example.** The unknown-outer grey/cargo outfit has personal1/5;
+its historical charcoal study has4/5 and is Saved. A favourite wear entry
+belongs only to the unknown-outer identity. The export keeps two exact keys,
+two personal numbers, the saved flag and that wear entry's ID. It attaches
+the current Copilot assessment and its rubric separately. A shared image
+does not merge preferences, and1/5 does not become an AI20/100.
+All compatible identities appear, including unrated `null` values; absence
+of a personal score is not evidence that an outfit was disliked.
+
+`WardrobeTools.exportSnapshot` first requires ready, non-busy tools.
+The exporter then clones the private data and main preferences in one
+synchronous task. A save cannot interleave halfway through that task, but
+this does not reconcile other tabs or recover unreadable records.
+Visit-only warnings travel with the actual current choices. Nothing writes
+a new IndexedDB revision or mutates Saved outfits.
+
+Form capture has a different evidentiary status from a stored rating.
+Before a tool rerender replaces its form, the export-only cache records
+named values; export overlays the active form's latest values. A checkbox
+needs both its value and checked state. A file contributes metadata only.
+These last-seen values do not change existing form behaviour, establish
+submission or survive a page reload.
+
+**Changed-condition retry:** deny private and preference storage, then rate
+an outfit and save it for the visit. The file should still contain those
+current choices, accompanied by the visible read/write warnings. It must
+not claim older unreadable data was recovered or the new choices persisted.
+Try again while the private store is still opening: refuse rather than
+download the initial empty placeholder.
+
+Stored photo bytes start excluded; the manifest lists their omitted keys.
+Choosing the photo option includes kept photos, not a still-unsubmitted file.
+Because diary references can remain without their image bytes, this handoff
+has its own format and is deliberately not the restorable private backup.
+Keeping the old backup avoids implying that every export is an importer.
+See S33 and the [handoff receipt](../../PREFERENCES-EXPORT.md).
+
+<a id="ch06-q09"></a>
+**CH06-Q09.** A downloaded handoff contains a low personal rating, an
+unsubmitted form and a diary photo key with no image bytes. Which of these
+can be committed directly, and can the file restore the private tools?
+[Attempt before reading.](#ch06-a09)
+
 ## Six views, one consistent vocabulary
 
 `WardrobeTools` owns the tools' state, transient form/result state, asynchronous
@@ -831,6 +897,15 @@ cross-device sync. Other projects on the same GitHub Pages hostname share the
 origin, so a distinct database name is not an origin-security boundary.
 
 ## Answers and transfer
+
+<a id="ch06-a09"></a>
+**CH06-A09.** None is automatic publication authority. Review the exact-key
+preference separately from the AI score; a draft is not approved action.
+Keep notes, history and image references private unless deliberately
+selected for public use. The omitted-image manifest explains the photo key,
+but does not recreate its bytes. Use the existing private tools backup
+format for in-app restore; this handoff is for later reviewed source changes.
+[Return to CH06-Q09.](#ch06-q09)
 
 <a id="ch06-a08"></a>
 **CH06-A08.** No. Blur redistributes background detail, not its average
