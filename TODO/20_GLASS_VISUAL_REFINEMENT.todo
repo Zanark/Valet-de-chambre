@@ -1,6 +1,6 @@
 # Consistent translucent wardrobe interface
 
-Status: IN_PROGRESS
+Status: DONE
 Milestone: Content-sized dialogs and a coherent, visibly translucent interface
 Dependencies: Completed 11, 16, 17, 18 and 19; preserve all outfit/private workflows.
 Purpose: Address owner rejection of opaque boxes and the glaring pale preview.
@@ -30,6 +30,11 @@ than weakening assertions. One private eight-state contact inspected before
 the final leading correction; no new source imagery or owner acceptance.
 Issue19 Open/Project22 In Progress independently verified18:11 IST.
 Exact-source public qualification remains pending at this checkpoint.
+Later sourcefa135445c9bd50eb1d259ac58f799e11df09dc96 passes exact
+hosted50056090046/Pages and all54 independent public Edge cases together
+in4.3minutes. Eight selected served resources match actual300-file Linux
+archive8bd5a4769f746950380d15d7234be9ef7b8ab049eb6f8650724ee5552ab24efc.
+Appearance approval, physical-device/Safari and deferred PDF review stay separate.
 Completion log:
 - 2026-12-17, 17:47 IST - Latest feedback reviewed with the complete active glass
   thread. The owner rejects opaque framing and excessive rating-dialog height.
@@ -38,5 +43,9 @@ Completion log:
 - 2026-12-17, 18:11 IST - All54 local workflows pass together after the
   real wide-label correction. Local implementation is qualified, not
   owner-approved or yet independently qualified on the public deployment.
+- 2026-12-17, 18:26 IST - Exact source deployed and all54 independent
+  public cases pass together. Eight selected resources match the actual
+  hosted artifact. Technical delivery complete; owner appearance approval
+  is not inferred. Tracking state is reconciled separately.
 
 GitHub issue: https://github.com/Zanark/Valet-de-chambre/issues/19

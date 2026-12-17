@@ -110,3 +110,32 @@ verified at18:11 IST. Exact-source publication remains pending at this
 local checkpoint. The pre-existing320x568 empty-Saved limitation recorded
 in the initial material receipt remains explicit; no unrelated repair,
 physical-device/Safari qualification or renewed PDF review is claimed.
+
+## Exact-source public qualification
+
+Source `fa135445c9bd50eb1d259ac58f799e11df09dc96` subsequently passed
+hosted run `50056090046`, including Chromium verification and Pages deployment.
+All54 independent public Edge cases then passed together in4.3minutes.
+That live run includes content-sized dialogs, both-theme material and solid
+fallbacks, Collection columns/full labels, private ratings/recovery/exports,
+keyboard paths and all160 preview decodes. It does not replace the bounded
+private visual inspection described above or establish owner approval.
+
+The actual successful Linux Pages archive contains300files, SHA256
+`8bd5a4769f746950380d15d7234be9ef7b8ab049eb6f8650724ee5552ab24efc`.
+Eight selected public resources match that artifact: index, compiled CSS/JS,
+provenance, combination/source manifests and two representative previews.
+This is not a fresh all-resource or all-image visual audit.
+
+| Actual Linux resource | Bytes | SHA256 |
+| --- | ---: | --- |
+| `assets/index-BDmFC-1C.css` | 95215 | `63705fe089a76e11f75bd1e9a13cc2ff3bb70b03d8fbf029c38e978e682fc189` |
+| `assets/index-DT0a3PRY.js` | 127059 | `09fd6a982e7a0967e0f4d38f6b9dd894432d8a7244986bb0fbf7a2a876eb5191` |
+
+Observed public checkpoint:2026-12-17T18:26:37.240385+05:30. Raw captures,
+private exports/context and local proof files remain excluded from deployment.
+
+Workstream20/issue19 is subsequently Closed with Project22 Done.
+Independent GraphQL readback at18:29:50.465092+05:30 verifies all19 finite
+issues Closed/Done, with hasNextPage:false. The perpetual ledger and index
+remain separate from feature issues; technical delivery is not owner approval.

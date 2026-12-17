@@ -9,6 +9,16 @@ Tasks:
 Acceptance criteria: Evidence and human approval stay separate.
 Completion evidence: This ledger is perpetual, excluded from feature issue sync.
 Completion log:
+- 2026-12-17, 18:29 IST - Workstream20/issue19 Closed/Project22 Done
+  after public qualification. Independent GraphQL readback verifies all19
+  finite issues Closed/Done with hasNextPage:false. No new runtime change.
+- 2026-12-17, 18:26 IST - Glass-refinement sourcefa135445c9bd50eb1d259ac58f799e11df09dc96
+  passes exact hosted50056090046/Pages and all54 independent public Edge
+  cases in one4.3-minute run. Eight selected served files match actual
+  300-file Linux archive8bd5a4769f746950380d15d7234be9ef7b8ab049eb6f8650724ee5552ab24efc.
+  Current static branding changes JS; domain, handlers and imagery remain
+  unchanged. Book/S34 and37-scene source current; contact review predates
+  final leading correction. No owner acceptance or renewed PDF proof.
 - 2026-12-17, 18:11 IST - Owner-directed glass refinement fits rating/
   score/export dialogs to content, shares material across interface
   surfaces, harmonises the dark studio and updates static masthead,

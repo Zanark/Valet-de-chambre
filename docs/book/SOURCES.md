@@ -42,6 +42,12 @@ does change the JavaScript string. Final build/32 units/all54 local Edge
 cases pass together, including all160 previews and unchanged complete-label
 assertions. Exact-source publication remains pending at this checkpoint. Initial material
 passes are not owner appearance acceptance; further PDF review stays deferred.
+The later exact source `fa135445c9bd50eb1d259ac58f799e11df09dc96`
+passes hosted50056090046/Pages and all54 independent public Edge cases
+together. Eight selected public resources match the actual successful
+300-file Linux artifact; the receipt records exact archive/runtime hashes
+and scope at18:26:37.240385+05:30. This supersedes the publication-pending
+checkpoint, not the failed attempts or human/PDF acceptance limits.
 
 S33 - Complete private preference handoff, 17 December 2026:
 `src/preferences-export.ts` (`captureFormDrafts`, `preferenceExport`,

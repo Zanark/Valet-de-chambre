@@ -6,7 +6,7 @@ readable project story for later video-script research.
 
 Canonical editable input: [manuscript.json](manuscript.json).
 The working manuscript now contains thirty-seven entries, cutoff
-2026-12-17T18:15:08.898299+05:30. The newest scene follows the owner's
+2026-12-17T18:26:37.240385+05:30. The newest scene follows the owner's
 rejection of opaque boxes despite the earlier technical glass passes.
 It explains intrinsic rating-dialog sizing, shared translucent surfaces,
 theme-aware scenery, full masthead, navbar-family panel labels and smaller
@@ -16,6 +16,10 @@ cases pass together. The eight-state contact review is bounded and predates
 the final leading correction. Exact-source publication and owner appearance
 approval remain separate; this entry uses an observed implementation time,
 not an invented timestamp for the screenshots. Further PDF review stays deferred.
+The later exact sourcefa13544 passes hosted50056090046/Pages and all54
+independent public cases together. Eight selected resources match its
+actual300-file Linux artifact. That observed public outcome follows the
+preserved local checkpoint; neither establishes owner appearance approval.
 The preceding scene joins Saved outfits,
 personal ratings, diary favourites, private tools and current/last-seen
 choices into one private handoff for a later reviewed update. Photo bytes
