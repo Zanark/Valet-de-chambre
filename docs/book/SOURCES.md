@@ -39,7 +39,13 @@ eligibility and sixteen-pair historical validity do not expand. Build/24 units/
 all33 local Edge cases pass. Ten final production states pass geometry/resource
 checks; the initial ten-state contact sheet, native phone random and corrected
 native landscape collection were inspected. Public qualification remains
-pending; no new images, physical-device fleet or owner acceptance.
+pending at that local checkpoint. Source2be3a761af1a6cbf413d25cb1d87a3c600221eab
+subsequently passed hosted run49979024859 and Pages. All33 independent public
+cases pass across complete/focused runs, with recorded non-OK/fetch/DNS failures
+before the unchanged bulk-decode follow-up passed.32 runtime/presentation
+resources and all160 previews match qualified bytes. Ten public states pass
+geometry/resource checks; their contact sheet and native phone collection were
+inspected. No new images, physical-device fleet or owner acceptance is claimed.
 
 S25 - Visual-only editorial system, 17 December 2026, local cutoff
 05:14:57+05:30: `src/style.css`, `src/viewport.css`, `public/fonts/README.md`,

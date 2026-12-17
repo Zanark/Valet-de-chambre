@@ -1,6 +1,6 @@
 # Layering, a scrolling collection and today's random recommendation
 
-Status: IN_PROGRESS
+Status: DONE
 Milestone: Owner feedback following the editorial redesign
 Dependencies: Workstreams 10 and 11; existing immutable outfit images.
 Purpose: Restore the owner's primary half-over-full silhouette, remove repeated
@@ -21,10 +21,12 @@ Acceptance criteria:
 - Card artwork and text share both horizontal edges at six responsive sizes.
 - Random picks do not immediately repeat, never use held bases or assume outer colours.
 - Required build/unit/browser gates and independent public qualification pass.
-Completion evidence: Final local build,24 domain cases and all33 Edge browser
-cases pass. Ten final production states check geometry and resource loading;
-initial contact sheet/native phone random and corrected native landscape
-collection were inspected. Public qualification remains pending.
+Completion evidence: Source2be3a761af1a6cbf413d25cb1d87a3c600221eab passed
+hosted run49979024859, including Pages. Final local build/24 units/all33
+Edge cases pass. All33 public cases pass across the complete and focused
+runs, not in one uninterrupted green run.32 exact runtime/presentation
+resources and all160 previews match; ten public states pass geometry/resource
+checks. Their contact sheet and native phone collection were inspected.
 Random-flow persistence test initially clicked an already-saved disabled button;
 the test now retains and verifies the existing saved record instead.
 Completion log:
@@ -35,5 +37,11 @@ Completion log:
 - 2026-12-17, 10:19 IST - Final local gates pass after a denser short-landscape
   grid correction. Capture decoding is viewport-bounded for lazy scrolled
   content. Book/29-entry diary sources maintained; PDF review stays deferred.
+- 2026-12-17, 11:00 IST - Exact-source hosted/public qualification complete.
+  Initial public bulk decode received a non-OK response; that named file
+  separately returned200. The next run hit fetch/DNS failures. Independent
+  bounded HTTP checks matched all160 previews, then the unchanged isolated
+  browser decode passed in29.1seconds. No test/assertion was weakened.
+  Human appearance acceptance and deferred PDF review remain separate.
 
 GitHub issue: https://github.com/Zanark/Valet-de-chambre/issues/11

@@ -6,13 +6,16 @@ readable project story for later video-script research.
 
 Canonical editable input: [manuscript.json](manuscript.json).
 The working manuscript now contains twenty-nine entries, cutoff
-2026-12-17T10:20:44.3902449+05:30. The newest scene restores layering as
+2026-12-17T11:00:00.0319286+05:30. The newest scene restores layering as
 the owner's primary direction without inventing half-sleeve colours, replaces
 collection Next controls with aligned scrolling cards and adds a random pick.
 It records the actual test-default/save/scope corrections, capture-harness
 lazy-image wait, actual responsive review, landscape refinement and complete
-local gates. Public qualification remains pending
-at this source checkpoint; PDF review is still deferred.
+local gates. It then records public fetch/DNS failures, all160 exact preview
+matches and the unchanged isolated decode pass. All33 public cases pass
+across complete/focused runs, not a single uninterrupted green run.32 selected
+resources match and ten public states were checked, with contact sheet/native
+phone collection inspected. PDF review is still deferred.
 The preceding scene follows the strict visual-only
 luxury-editorial request, the two private reference boards, local Inter/Bodoni
 type and charcoal/ivory composition. It records real serif-leading, caption-wrap

@@ -70,7 +70,25 @@ The initial local ten-state contact sheet and native phone random
 view were inspected. That review exposed overlarge collection frames in short
 landscape; a denser portrait-card grid now uses the available width instead of
 requiring a long scroll through one enlarged photograph. Its final native
-landscape capture was inspected too. Public publication and independent
-qualification remain pending at this checkpoint.
+landscape capture was inspected too.
 No new images, dependencies, inventory, owner appearance approval,
 physical-fit claims or resumed book/journal PDF review are implied.
+
+## Public release
+
+Source `2be3a761af1a6cbf413d25cb1d87a3c600221eab` passed hosted run
+`49979024859`, including build, domain/Chromium checks and GitHub Pages.
+All33 independent public Edge cases pass across a complete run and an isolated
+follow-up, **not one uninterrupted green run**. The first bulk-image case got
+a non-OK response for an olive/black layer; that exact file separately returned
+HTTP200. The next run hit a fetch failure/timeout and a separate
+`ERR_NAME_NOT_RESOLVED` navigation. No application defect or precise network
+cause is inferred from those observations.
+
+Independent bounded HTTP checks then matched all160 public preview files to
+the qualified build. The unchanged isolated browser case decoded all160 and
+passed in29.1seconds.32 selected runtime/font/cover/single/layer resources also
+match exactly. Ten public collection, layer and random states pass geometry
+and resource checks; their contact sheet and native390x844 collection were
+actually inspected. This qualifies the deployed behavior, not physical-device
+coverage, the owner's taste or the still-unknown outer colours.

@@ -9,6 +9,15 @@ Tasks:
 Acceptance criteria: Evidence and human approval stay separate.
 Completion evidence: This ledger is perpetual, excluded from feature issue sync.
 Completion log:
+- 2026-12-17, 11:00 IST: Source2be3a761af1a6cbf413d25cb1d87a3c600221eab
+  passed hosted run49979024859 and Pages. All33 public Edge cases pass
+  across full/focused runs, not one uninterrupted green run. First bulk
+  fetch returned non-OK; the next attempt hit fetch/DNS failures. Bounded
+  independent HTTP checks match all160 previews, then the unchanged isolated
+  browser decode passes in29.1seconds.32 exact presentation/runtime resources
+  match; ten public states pass geometry/resource checks, with contact sheet
+  and native phone collection inspected. Book/29-entry story source current;
+  no new inventory, unknown outer colours, owner approval or PDF review claimed.
 - 2026-12-17, 10:10 IST: Feedback implementation passes build/24 units/all33
   local Edge cases. Two primary conditional layer cards, layered first visit,
   scrollable aligned 3:4 collection and finite no-repeat random ideas retain
