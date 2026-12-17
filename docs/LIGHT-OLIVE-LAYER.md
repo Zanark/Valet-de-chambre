@@ -1,5 +1,11 @@
 # A lighter olive outer, not a rewritten wardrobe
 
+**Superseded shade:** the initial pale draft described below was rejected.
+The [product-reference correction](OLIVE-AND-CROSSED-V.md) follows the
+actual muted khaki-olive cloth and adds crossed collar stitching to both
+colours. Earlier local qualification is historical, not proof of that
+correction; further validation and deployment monitoring are owner-deferred.
+
 The owner requested olive green, "but not too dark", for the half-sleeve
 shirt over white full sleeves in Skater fashion. This introduces a colour
 preview, not evidence of owning another garment. Inventory stays at ten.

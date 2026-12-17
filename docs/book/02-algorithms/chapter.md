@@ -90,6 +90,11 @@ unsupported imported record; do not silently label an old picture as new.
 The runtime still selects prebuilt files. Offline generation costs one
 mask/recolour pass over each picture's pixels, preserving all pixels outside
 the outer mask; it is not browser garment recognition. Evidence: S39.
+The later product-reference correction retains this new key: correcting
+the wrong shade of the same requested shirt is not another composition.
+Crossed collar stitching is likewise a picture-detail correction, not a
+V-neck garment or additional inventory. Source S40 separates authored
+assets from the owner-deferred validation and deployment-monitoring gate.
 
 ## Random means a fresh draw, not unreviewed taste
 

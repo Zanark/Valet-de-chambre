@@ -8,6 +8,7 @@ import runpy
 
 import cv2
 import numpy as np
+from shirt_details import crossed_v
 from PIL import Image, ImageDraw
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -127,6 +128,7 @@ def render(sheet=None, check=False, contact=False):
             raise RuntimeError(f"New tucked positive sample failed: {key}")
         final = source.copy()
         final[..., :3] = REFINER["neutral"](source[..., :3], mask)
+        final[..., :3] = crossed_v(final[..., :3], mask, key, check=check)
         path = f"short-tucked/charcoal-half-sleeve--{bottom}.webp"
         file = OUTPUT / path
         old_image = OUTPUT / f"short/charcoal--{bottom}.webp"

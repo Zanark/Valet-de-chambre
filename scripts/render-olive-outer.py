@@ -8,10 +8,11 @@ import runpy
 
 import numpy as np
 from PIL import Image, ImageDraw
+from shirt_details import NECKLINES
 
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "public" / "editorial" / "combinations"
-COLOUR = "#a8b478"
+COLOUR = "#71664f"
 recolour = runpy.run_path(str(ROOT / "scripts" / "render-dynamic-previews.py"))["recolour"]
 save_exact = runpy.run_path(str(ROOT / "scripts" / "refine-garment-previews.py"))["save_exact"]
 
@@ -59,10 +60,11 @@ def render(check=False):
         save_exact(card, card_target)
     if any(digest(OUTPUT / path) != value for path, value in before_hashes.items()):
         raise RuntimeError("An existing preview changed")
-    receipt = {"edition": "requested-light-olive-2026-12-17", "colour": COLOUR,
+    receipt = {"edition": "product-reference-olive-2026-12-17", "colour": COLOUR,
+               "supersedes": "The initial pale-green study in bfc95f4; the owner supplied actual shirt references and requested the shared crossed V stitching.",
                "method": "Shared linear-light, luminance-preserving recolouring on the existing outer-only masks; exact lossless RGBA.",
                "ownership": "Requested colour preview only. No new owned garment; old dark olive and charcoal retained.",
-               "outputs": records, "unchangedPreviews": before_hashes,
+               "outputs": records, "unchangedByOliveRecolour": before_hashes,
                "referenceCard": {"path": card_target.name, "sha256": digest(card_target)},
                "limits": "Approximate illustrated colour, not calibrated cloth, fit or owner likeness."}
     if not check:
@@ -73,12 +75,37 @@ def render(check=False):
         manifest["lightOliveEdition"] = "sources/light-olive.json"
         manifest_path.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
         (OUTPUT / "sources" / "light-olive.json").write_text(json.dumps(receipt, indent=2) + "\n", encoding="utf-8")
+        neckline_path = OUTPUT / "sources" / "crossed-v.json"
+        neckline = json.loads(neckline_path.read_text(encoding="utf-8"))
+        neckline["outputs"] = [
+            {"path": o["path"], "sha256": o["sha256"]}
+            for o in manifest["outputs"] if o["source"] in NECKLINES
+            and (o["path"].startswith(("short/", "short-tucked/", "layered/white-tee--")))
+            and ("charcoal" in o["path"] or o["path"].endswith("--light-olive.webp"))
+        ]
+        neckline["cards"] = [
+            {"path": name, "sha256": digest(OUTPUT.parent / name)}
+            for name in ("charcoal-half-sleeve.webp", "reference-short-tee.webp", card_target.name)
+        ]
+        neckline_path.write_text(json.dumps(neckline, indent=2) + "\n", encoding="utf-8")
+        by_path = {o["path"]: o["sha256"] for o in manifest["outputs"]}
+        for name in ("neutral-cloth.json", "owned-short-hems.json"):
+            stage_path = OUTPUT / "sources" / name
+            stage = json.loads(stage_path.read_text(encoding="utf-8"))
+            stage["crossedVEdition"] = "crossed-v.json"
+            for entry in stage["outputs"]:
+                entry["sha256"] = by_path[entry["path"]]
+            for entry in outputs:
+                if entry["path"] in stage.get("unchangedOutputs", {}):
+                    stage["unchangedOutputs"][entry["path"]] = entry["sha256"]
+            stage_path.write_text(json.dumps(stage, indent=2) + "\n", encoding="utf-8")
         provenance_path = OUTPUT.parent / "PROVENANCE.json"
         provenance = json.loads(provenance_path.read_text(encoding="utf-8"))
         provenance["lightOliveStudy"] = {
             "receipt": "combinations/sources/light-olive.json", "script": "scripts/render-olive-outer.py",
             "ownership": receipt["ownership"], "method": receipt["method"],
-            "inspection": "One four-panel before/after contact for white sleeves with cargos and denim; not a new whole-catalogue review.",
+            "referenceCorrection": "Six supplied private product views show a muted brown-khaki olive and crossed V stitching below the crew neck on both colours. Commercial-photo pixels are not published.",
+            "necklineReceipt": "combinations/sources/crossed-v.json",
         }
         provenance_path.write_text(json.dumps(provenance, indent=2) + "\n", encoding="utf-8")
         sheet = Image.new("RGB", (900, 330), "#eeeae1")

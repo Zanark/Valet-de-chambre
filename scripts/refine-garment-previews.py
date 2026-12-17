@@ -12,6 +12,7 @@ import numpy as np
 from PIL import Image, ImageDraw
 
 from raster_colour import linear, srgb
+from shirt_details import NECKLINES, crossed_v, draw_crossed_v
 
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "public" / "editorial" / "combinations"
@@ -91,10 +92,7 @@ def collection_image(sources, destination):
     yy, xx = np.indices(mask.shape)
     grid = ((xx % 3 == 0) | (yy % 3 == 0)) & mask
     cloth[grid] = np.clip(cloth[grid].astype(np.int16) - 2, 0, 255).astype(np.uint8)
-    seam = Image.new("L", (600, 800))
-    ImageDraw.Draw(seam).line([(277, 170), (300, 195), (321, 170)], fill=255, width=2)
-    on_seam = (np.array(seam) > 0) & mask
-    cloth[on_seam] = np.clip(cloth[on_seam].astype(np.int16) - 9, 0, 255).astype(np.uint8)
+    cloth = draw_crossed_v(cloth, mask, NECKLINES[key])
     ys, xs = np.nonzero(mask)
     image = Image.fromarray(np.dstack((cloth, np.uint8(mask) * 255)))
     crop = image.crop((int(xs.min()) - 10, int(ys.min()) - 10,
@@ -109,7 +107,7 @@ def collection_image(sources, destination):
         "sourceSha256": digest(sources / f"{key}.webp"),
         "clothMask": f"combinations/sources/{key}-cloth.png",
         "method": "Garment-only alpha extraction from an existing public-safe generated source, "
-                  "neutral charcoal recolouring, locally drawn fine grid and V seam on cloth only, "
+                  "neutral charcoal recolouring, locally drawn fine grid and crossed V stitching on cloth only, "
                   "then isolated on ivory. No model, skin, trousers, brand or commercial-photo pixels. "
                   "Interpretive cut/texture details, not a reconstruction of actual fabric.",
     }
@@ -140,6 +138,7 @@ def reference_card(sources, destination, old, check):
         raise RuntimeError("Reference-card mask reached skin, trousers or backdrop")
     after = before.copy()
     after[..., :3] = neutral(before[..., :3], mask)
+    after[..., :3] = crossed_v(after[..., :3], mask, "collection--reference-short-tee", check=check)
     outside, alpha = pixels_digest(before, mask), sha(before[..., 3].tobytes())
     if old and sha(before_bytes) == old["sha256"]:
         if outside != old["outsideMaskRgbaSha256"] or alpha != old["alphaSha256"]:
@@ -158,7 +157,7 @@ def reference_card(sources, destination, old, check):
         "protectedSamples": protected, "outsideMaskUnchangedAfterDecode": pixels_digest(after, mask) == outside,
         "method": "Historical generated model card: connected charcoal shirt component only, "
                   "bounded above the trouser waist and excluding skin. Neutral luminance correction "
-                  "only; all decoded pixels outside cloth and all alpha unchanged.",
+                  "and locally drawn crossed V stitching; outside-cloth pixels and alpha unchanged.",
     }
 
 
@@ -190,7 +189,7 @@ def refine(output=OUTPUT, contact=False, check=False):
         selected = []
         if "grey-ribbed" in key:
             selected.append("grey")
-        if path.startswith("short/charcoal--") or (path.startswith("layered/") and path.endswith("--charcoal.webp")):
+        if path.startswith(("short/charcoal--", "short-tucked/charcoal-half-sleeve--")) or (path.startswith("layered/") and path.endswith("--charcoal.webp")):
             selected.append("charcoal")
         if not selected:
             expected_unchanged[path] = digest(output / path)
@@ -241,6 +240,8 @@ def refine(output=OUTPUT, contact=False, check=False):
         before = np.array(Image.open(io.BytesIO(before_bytes)).convert("RGBA"))
         after = before.copy()
         after[..., :3] = neutral(before[..., :3], mask)
+        if key in NECKLINES and (path.startswith(("short/", "short-tucked/")) or path.startswith("layered/white-tee--")):
+            after[..., :3] = crossed_v(after[..., :3], mask, key, check=check)
         outside = pixels_digest(before, mask)
         alpha = sha(before[..., 3].tobytes())
         old = old_outputs.get(path)
@@ -300,7 +301,7 @@ def refine(output=OUTPUT, contact=False, check=False):
     write_json(receipt_path, receipt)
     manifest["ownership"] = OWNERSHIP
     manifest["neutralClothEdition"] = "sources/neutral-cloth.json"
-    manifest["compatibleIdentities"] = 194 + sum(o["path"].startswith("short-tucked/") for o in manifest["outputs"])
+    manifest["compatibleIdentities"] = 194 + sum(o["path"].startswith("short-tucked/") or o["path"].endswith("--light-olive.webp") for o in manifest["outputs"])
     manifest["distinctPreviewImages"] = len(manifest["outputs"])
     write_json(manifest_path, manifest)
     untucked_path = sources / "untucked-sources.json"

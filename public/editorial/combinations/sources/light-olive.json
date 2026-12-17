@@ -1,14 +1,15 @@
 {
-  "edition": "requested-light-olive-2026-12-17",
-  "colour": "#a8b478",
+  "edition": "product-reference-olive-2026-12-17",
+  "colour": "#71664f",
+  "supersedes": "The initial pale-green study in bfc95f4; the owner supplied actual shirt references and requested the shared crossed V stitching.",
   "method": "Shared linear-light, luminance-preserving recolouring on the existing outer-only masks; exact lossless RGBA.",
   "ownership": "Requested colour preview only. No new owned garment; old dark olive and charcoal retained.",
   "outputs": [
     {
       "path": "layered/white-tee--black-cargos--light-olive.webp",
-      "sha256": "c6bc0481f725bbaa9056560d3e1c2579b6aa36daaa75a612b71866a62a67ee4d",
+      "sha256": "c76e195710d086f77941d414839964c1ea45be1c1b251316c45859a5742f7323",
       "input": "layered/white-tee--black-cargos--charcoal.webp",
-      "inputSha256": "68fb756c353f1b7c33d91bb3a5566fbae52402313712955efca824590709ef55",
+      "inputSha256": "8e430d85e1944050fb99ef7f2b1deb8bbcb0e090c7b1eb34e090ce0f5893d291",
       "mask": "sources/layered--smooth--black-cargos-outer.png",
       "maskSha256": "b5b61a6cb2e3b9c1623a4aa764ff759acf7d5e31c03ce64550324fe5f3d1651f",
       "alphaUnchanged": true,
@@ -16,16 +17,16 @@
     },
     {
       "path": "layered/white-tee--blue-jeans--light-olive.webp",
-      "sha256": "193a5c6425fb8a6cd46a4908d801260471d5664a47fab0d0d2da7469707e8c8a",
+      "sha256": "c84dcddd77cc879b3f349013f1cfcfc3cdfecde1888a4573426f1595ace303d4",
       "input": "layered/white-tee--blue-jeans--charcoal.webp",
-      "inputSha256": "a1a7de226bc851f315da47191479fc0f54d7f0ba953a6e5d8ed8fada348ecd68",
+      "inputSha256": "6b42bbaf431eef7b6e35a840a8072d4026238be11c92818143b3b571fcfc1a73",
       "mask": "sources/layered--smooth--blue-jeans-outer.png",
       "maskSha256": "a7cb3a6571ed554cd74c8e36686e9ae7d30c1806ac605ace822e790b9f847ed0",
       "alphaUnchanged": true,
       "outsideMaskRgbaUnchanged": true
     }
   ],
-  "unchangedPreviews": {
+  "unchangedByOliveRecolour": {
     "long/charcoal-tee--blue-jeans.webp": "2abc81cd97d165b926fd94bbab68dc8ce13bba179ac3a1cedd304245d7dedc0d",
     "long/white-tee--blue-jeans.webp": "ed6c5bcddcf27540b55b8b25a8f4262c2a734305a921132ccc53b711350a1db9",
     "long/sand-tee--blue-jeans.webp": "74f4bdf9de1773626bf2e223f456d5a8484fef8e5edc9e5bba625c845d2a29be",
@@ -36,7 +37,7 @@
     "long/sand-tee--black-cargos.webp": "55596cedf3aedc1c5feee859d04e6186252b3590f68419ffbaeae22bf162a318",
     "long/lilac-tee--black-cargos.webp": "cde53864ea5b74952ef5b7bc1b961f66832a56c6055a5f7ed88cedf8ef24d65f",
     "long/red-tee--black-cargos.webp": "8daec4069278d120965de5e2db3ae812f5e9440227081a20065b3f5a45b7b648",
-    "short/charcoal--black-cargos.webp": "ba8022f8ae30935b0bdccafe8b9a32eefb929c7a278ef5abfcf1c66e93450e68",
+    "short/charcoal--black-cargos.webp": "cd8dde8b470145b689fc7d7927d068a952075b89c43d80b905dd796268b5b1ac",
     "short/white--black-cargos.webp": "13dd1728602deb7d72ff2380e4ea788ccc7c63a75a92f7cd24666788c71657fa",
     "short/sand--black-cargos.webp": "4db99ef16dea8440ea55a39a5a8e6c6d2542e61c735fb94f56e476a057341103",
     "short/lilac--black-cargos.webp": "ff95d902eb6e6b3d2527ea8be29f8db4e9841b46bbca74e7e30a70c2206e87a6",
@@ -44,7 +45,7 @@
     "short/brown--black-cargos.webp": "369355bfb4e90dae6d004961c9b40b2704edb508c045af5e9b61bf23e7fb9281",
     "short/olive--black-cargos.webp": "53427dad6d5221b58cf02a2e733076fbb87641884d6f815332309484c535837b",
     "short/grey--black-cargos.webp": "ca20c42cf32c2270ed71359b961cb3a263903c70283ef100dd953d7110bc5f59",
-    "short/charcoal--blue-jeans.webp": "3d7d75f1adabf4a8af1be86291758e3a1b85b5993bd8cc1295ac82cde73cef6c",
+    "short/charcoal--blue-jeans.webp": "a9835e3ae8d307231d96f806f899ddf1f7b69dd70cd36e10b8f5af6dca8478b1",
     "short/white--blue-jeans.webp": "82ea14740fa287914fcec6dbc261052fb26bfcd5b196d5d0c3c652064f1ddf99",
     "short/sand--blue-jeans.webp": "436895bea923c41192594e232a94fc6716f2a784faf364f88d7e305694d59fd9",
     "short/lilac--blue-jeans.webp": "0d9a72a02771452b2148100462f8bc1167cbda3744220e5e8a8604251fc2c4e8",
@@ -60,7 +61,7 @@
     "layered/charcoal-tee--blue-jeans--brown.webp": "52321d3c4825c38dd642f34da3bac529a963bdf013be919ce051c5a5fc486d74",
     "layered/charcoal-tee--blue-jeans--olive.webp": "79255df0b45a9f5e12703e2ee08f61b7dd1534b47e24a5e92fa8c551a5e3ecfa",
     "layered/charcoal-tee--blue-jeans--grey.webp": "f3afd4bf2e2a7d7ae58c42a6da84aedfd5fc620e3a41e63925a14b512c92930a",
-    "layered/white-tee--blue-jeans--charcoal.webp": "a1a7de226bc851f315da47191479fc0f54d7f0ba953a6e5d8ed8fada348ecd68",
+    "layered/white-tee--blue-jeans--charcoal.webp": "6b42bbaf431eef7b6e35a840a8072d4026238be11c92818143b3b571fcfc1a73",
     "layered/white-tee--blue-jeans--white.webp": "29511aa2f255307f4fa07da51b40976f6696f14b14b8e01c2843beadfb4af0c2",
     "layered/white-tee--blue-jeans--sand.webp": "c09880442fe667bc1ecc010b7c5a861cbea57c8572974189aafe14457f5f3ff1",
     "layered/white-tee--blue-jeans--lilac.webp": "a0333fcac9943048ab7cd01bab777e02f3215904029336f54991aa82c19e8b1e",
@@ -100,7 +101,7 @@
     "layered/charcoal-tee--black-cargos--brown.webp": "a215f18a2a04ecce7e134f3d69617cbc8cd1e6f6202e62149d3d0ada2afaf8fa",
     "layered/charcoal-tee--black-cargos--olive.webp": "1239478186488f173c04f45878a0d0800097ef30734ab9d5e55c34847a080e38",
     "layered/charcoal-tee--black-cargos--grey.webp": "e56d90372680b4632f138e26d9c20a277d0e19138b83e568e79a48f86428f96c",
-    "layered/white-tee--black-cargos--charcoal.webp": "68fb756c353f1b7c33d91bb3a5566fbae52402313712955efca824590709ef55",
+    "layered/white-tee--black-cargos--charcoal.webp": "8e430d85e1944050fb99ef7f2b1deb8bbcb0e090c7b1eb34e090ce0f5893d291",
     "layered/white-tee--black-cargos--white.webp": "8eaa1495163fdaf8e4fba72d40cf10718193284b4b0ecbe96a389cfc84f81e0b",
     "layered/white-tee--black-cargos--sand.webp": "6961af107366c9189862d10ec3c8666bd818e352efd28bd06d1ec61ecea8777f",
     "layered/white-tee--black-cargos--lilac.webp": "074b8de6db65fb9c97639aa3839aff987e2a3bcb3bc6c8d4664e8737eb146a90",
@@ -200,12 +201,12 @@
     "untucked/brown-waffle--black-cargos.webp": "0fe01a63671bb9a1d4204cc71a930cf980861685c1a386743787ef4f1d711956",
     "untucked/grey-ribbed--blue-jeans.webp": "34a54a847cc73708b55412ed6d5da1ffe918b086fa4ab726c35158b74daa3912",
     "untucked/grey-ribbed--black-cargos.webp": "ff241165400514237e21326e28691771cd7fb7ab223bdca999589a3eddc0ccbb",
-    "short-tucked/charcoal-half-sleeve--black-cargos.webp": "5f61b3d583dd4013f5041e8c2c3aa0776b4bc5acfa56ab73572bef361d4f817f",
-    "short-tucked/charcoal-half-sleeve--blue-jeans.webp": "f90dd28018031603fa55cd6de4f35f60a244d471115022a69976dd5e9e315b90"
+    "short-tucked/charcoal-half-sleeve--black-cargos.webp": "c9305e9a580995ece87a8da8f7b6978fc6b4aea0ebbc18cd1b1c8670b92c067a",
+    "short-tucked/charcoal-half-sleeve--blue-jeans.webp": "6d5806b5aa18e2445a72bf2ba597605e887cbce124fbd4d9bc14934171b02641"
   },
   "referenceCard": {
     "path": "light-olive-half-sleeve-reference.webp",
-    "sha256": "a7934b3c3ef0db8c92a7fa01bd1f5291ac8a7cb0be6322470bfda8fe78669aec"
+    "sha256": "1f040f549257aff62da7fa20c623eb06c24b58582691cc3ba091c37708b4b715"
   },
   "limits": "Approximate illustrated colour, not calibrated cloth, fit or owner likeness."
 }

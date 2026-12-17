@@ -66,14 +66,14 @@ function fashionTuckControls(style: FashionDirection): string {
 }
 
 function fashionCardLabel(style: FashionDirection, variant: FashionVariant, outfit: Outfit): string {
-  const composition = outfitMode(outfit) === 'layered' ? `${outfit.shortSleeveColor === 'light-olive' ? 'Light olive' : 'Charcoal'} outer. Layered reference.`
+  const composition = outfitMode(outfit) === 'layered' ? `${outfit.shortSleeveColor === 'light-olive' ? 'Olive green' : 'Charcoal'} outer. Layered reference.`
     : outfitMode(outfit) === 'short' ? `Oversized half sleeve ${outfitTuck(outfit)}.` : `Shirt ${outfitTuck(outfit)}.`;
   return `${style.name}. ${variant.name}. ${getGarment(outfit.bottomId).name}. ${composition} ${style.note}`;
 }
 
 function fashionCardContent(style: FashionDirection, variant: FashionVariant, outfit: Outfit): string {
   const mode = outfitMode(outfit);
-  const composition = mode === 'layered' ? outfit.shortSleeveColor === 'light-olive' ? 'Light olive outer; colour preview, ownership unconfirmed' : 'Charcoal outer; ownership unconfirmed'
+  const composition = mode === 'layered' ? outfit.shortSleeveColor === 'light-olive' ? 'Olive outer; colour preview, ownership unconfirmed' : 'Charcoal outer; ownership unconfirmed'
     : mode === 'short' ? `Owned pieces; half sleeve ${outfitTuck(outfit)}` : `Owned pieces; shirt ${outfitTuck(outfit)}`;
   return `<span class="style-art">${photograph(outfitImage(outfit), `Fictional ${style.name}, ${variant.name.toLowerCase()} illustration. ${composition}.`, 'loading="lazy" width="600" height="800"')}</span><span class="style-info"><strong>${variant.name}</strong><span>${getGarment(outfit.bottomId).name}</span><small>${composition}</small>${scoreBadge(outfit)}${personalBadge(outfit, false)}</span>`;
 }
@@ -277,7 +277,7 @@ function renderOutfit(): void {
   document.querySelector<HTMLElement>('.outfit-desk')!.dataset.stylingStatus = look.status;
   document.querySelector('#look-mode')!.textContent = withdrawn ? 'HISTORICAL REFERENCE / OWNERSHIP WITHDRAWN' : ownedShort ? 'OWNED HALF SLEEVE / AI EDITORIAL' : look.status === 'recommended' ? 'COLOUR-REVIEWED / ONE OWNED TOP'
     : look.status === 'held' ? 'MANUAL SELECTION / NOT A STYLIST PICK' : mode === 'layered' ? 'YOUR PRIMARY STYLE / TWO-TOP LAYERING' : 'SHORT-SLEEVE REFERENCE';
-  document.querySelector('#look-disclosure')!.textContent = look.shortSleeveColor === 'light-olive' ? 'REQUESTED LIGHT OLIVE COLOUR PREVIEW / OUTER OWNERSHIP UNCONFIRMED. ILLUSTRATION, NOT EXACT FABRIC OR FIT.' : withdrawn ? look.reason : look.status === 'recommended'
+  document.querySelector('#look-disclosure')!.textContent = look.shortSleeveColor === 'light-olive' ? 'PRODUCT-REFERENCE OLIVE COLOUR PREVIEW / OUTER OWNERSHIP UNCONFIRMED. ILLUSTRATION, NOT EXACT FABRIC OR FIT.' : withdrawn ? look.reason : look.status === 'recommended'
     ? 'AUTHORED COLOUR EDIT / FICTIONAL APPROXIMATION, NOT YOUR EXACT GARMENTS OR FIT. FOOTWEAR: REFERENCE.'
     : look.status === 'held' ? `NOT A CURRENT RECOMMENDATION / ${look.reason}`
       : `${mode === 'layered' ? 'LAYERING' : 'SHORT-SLEEVE'} REFERENCE / THIS LEGACY STUDY DOES NOT IDENTIFY A CONFIRMED OWNED ${mode === 'layered' ? 'OUTER' : 'SHORT SLEEVE'}. COMPLETE PALETTE UNCONFIRMED.`;
@@ -285,7 +285,7 @@ function renderOutfit(): void {
   desk.dataset.top = look.topId;
   desk.dataset.bottom = look.bottomId;
   desk.innerHTML = [look.topId, ...(mode === 'layered' ? [shortSleeveReference.id] : []), look.bottomId].map((id) => id === shortSleeveReference.id && look.shortSleeveColor === 'light-olive'
-    ? `<figure>${photograph('light-olive-half-sleeve-reference', 'Light olive half sleeve colour preview; ownership unconfirmed.')}<figcaption>Light olive half sleeve (colour preview)</figcaption></figure>`
+    ? `<figure>${photograph('light-olive-half-sleeve-reference', 'Olive half sleeve with crossed V stitching; colour preview, ownership unconfirmed.')}<figcaption>Olive half sleeve (colour preview)</figcaption></figure>`
     : `<figure>${garmentPhoto(id)}<figcaption>${getGarment(id).name}</figcaption></figure>`).join('');
   document.querySelector('#look-photo')!.innerHTML = photograph(outfitImage(look),
     `Fictional ${mode === 'layered' ? 'two-top layered' : 'single-top'} palette study: ${outfitLabel(look)}. Not your exact garments or fit.`, 'width="600" height="800"');
@@ -317,7 +317,7 @@ function renderCombinations(): void {
     button.setAttribute('aria-pressed', String(button.dataset.galleryOuter === galleryOuter)));
   document.querySelector('#combination-summary')!.textContent = review.status === 'recommended'
     ? `${review.principle}. Focal point: ${review.focalPoint}.`
-    : `${look.shortSleeveColor === 'light-olive' ? 'Your requested light olive study; outer ownership unconfirmed.' : outfitMode(preferences.outfit) === 'layered' ? 'Your primary silhouette; outer palette unconfirmed.' : 'Not a current stylist pick.'} ${review.reason}`;
+    : `${look.shortSleeveColor === 'light-olive' ? 'Your product-reference olive study; outer ownership unconfirmed.' : outfitMode(preferences.outfit) === 'layered' ? 'Your primary silhouette; outer palette unconfirmed.' : 'Not a current stylist pick.'} ${review.reason}`;
 }
 
 function wear(outfit: Outfit): void {

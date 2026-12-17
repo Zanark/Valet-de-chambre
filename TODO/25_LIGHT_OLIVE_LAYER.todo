@@ -1,10 +1,12 @@
-# Light olive outer for Skater fashion
+# Product-reference olive outer and crossed V stitching
 
 Status: IN_PROGRESS
-Milestone: A lighter olive half sleeve over the pictured white long sleeve, alongside charcoal
+Milestone: Reference-correct muted olive alongside charcoal, both with crossed V stitching below the crew neck
 Dependencies: 23 style-heading controls; 24 neutral cloth and independent historical identities
 Purpose: Add the owner's requested not-too-dark olive colour without repainting earlier studies or inferring ownership.
 Tasks:
+- Correct the rejected pale draft using supplied product references; preserve the stable colour key.
+- Add the crossed stitching to current charcoal/olive model pictures and collection/reference cards.
 - Render two cloth-local olive previews and a matching selected-layer reference card.
 - Preserve every previous preview, skin/inner/trouser pixels and all alpha.
 - Add keyboard-accessible heading controls without duplicating style cards.
@@ -17,8 +19,9 @@ Acceptance criteria:
 - No new garment ownership or green full sleeve is inferred.
 - Comparing colours does not silently wear another outfit.
 - Visible disclosure distinguishes a colour preview from owned inventory.
-Completion evidence: Renderer/check, build, 42 units and all 60 local Edge cases pass together at the 23:00:22 IST observation. One four-panel contact inspected; all 176 earlier preview bytes preserved. Exact-source public qualification pending. See docs/LIGHT-OLIVE-LAYER.md.
+Completion evidence: Initial bfc95f4 is committed/pushed and has earlier local build/42-unit/60-browser proof. The subsequent product-reference correction is generated with eight outfit outputs/three cards and an inspected six-panel authoring contact. Per the owner's new boundary, further application validation and deployment monitoring are deferred, not passed. See docs/OLIVE-AND-CROSSED-V.md.
 Completion log:
+- 2026-12-17 - Owner rejects the pale olive, supplies actual shirt references and explicitly requires crossed V stitching on both charcoal and olive. Owner also defers validation/deployment monitoring and reaffirms regular coherent commit/push milestones.
 - 2026-12-17 - Owner requests olive green "but not too dark" for the outer half sleeve in the pictured Skater style.
 
 GitHub issue: https://github.com/Zanark/Valet-de-chambre/issues/24

@@ -4,7 +4,7 @@ export type FashionVariant = { id: string; name: string; outfit: Outfit };
 export type FashionDirection = { id: string; name: string; note: string; variants: FashionVariant[] };
 
 export const fashionDirections: FashionDirection[] = [
-  { id: 'grunge', name: 'Skater fashion', note: 'Half sleeve over white full sleeve. Compare charcoal with a lighter olive green; outer ownership remains unconfirmed.',
+  { id: 'grunge', name: 'Skater fashion', note: 'Half sleeve over white full sleeve. Charcoal or muted khaki olive, both with crossed V stitching below the crew neck; outer ownership remains unconfirmed.',
     variants: [
       { id: 'grunge', name: 'Cargo variant', outfit: { topId: 'white-tee', bottomId: 'black-cargos', layered: true } },
       { id: 'skater', name: 'Denim variant', outfit: { topId: 'white-tee', bottomId: 'blue-jeans', layered: true } },

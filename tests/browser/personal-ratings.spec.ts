@@ -24,7 +24,7 @@ test('Skater olive previews preserve charcoal and keep exact scores, saves and r
   await expect(page.locator('.style-card')).toHaveCount(10);
   await click(page, cargo);
   await expect(current(page)).toHaveAttribute('data-personal-rating', 'white-tee--black-cargos--light-olive');
-  await expect(page.locator('#current-description')).toContainText('Light olive green');
+  await expect(page.locator('#current-description')).toContainText('Olive green');
   await click(page, current(page)); await rate(page, 4);
   await click(page, page.locator('#save-look'));
   await click(page, family.getByRole('button', { name: 'Charcoal', exact: true }));
@@ -34,7 +34,7 @@ test('Skater olive previews preserve charcoal and keep exact scores, saves and r
   await expect(current(page)).toHaveAttribute('data-personal-rating', 'white-tee--black-cargos--reference');
   await expect(current(page)).toContainText('Rate outfit');
   await page.locator('[data-nav=saved]').click();
-  const saved = page.locator('.saved-card').filter({ hasText: 'Light olive green' });
+  const saved = page.locator('.saved-card').filter({ hasText: 'Olive green' });
   await click(page, saved.getByRole('button', { name: /Use this outfit/ }));
   await page.reload(); await enter(page);
   await expect(current(page)).toContainText('4/5');

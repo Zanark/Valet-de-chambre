@@ -121,12 +121,12 @@
   "outputs": [
     {
       "path": "short-tucked/charcoal-half-sleeve--black-cargos.webp",
-      "sha256": "5f61b3d583dd4013f5041e8c2c3aa0776b4bc5acfa56ab73572bef361d4f817f",
+      "sha256": "c9305e9a580995ece87a8da8f7b6978fc6b4aea0ebbc18cd1b1c8670b92c067a",
       "source": "short-tucked--charcoal-half-sleeve--black-cargos"
     },
     {
       "path": "short-tucked/charcoal-half-sleeve--blue-jeans.webp",
-      "sha256": "f90dd28018031603fa55cd6de4f35f60a244d471115022a69976dd5e9e315b90",
+      "sha256": "6d5806b5aa18e2445a72bf2ba597605e887cbce124fbd4d9bc14934171b02641",
       "source": "short-tucked--charcoal-half-sleeve--blue-jeans"
     }
   ],
@@ -251,5 +251,6 @@
     }
   ],
   "inspection": "Two generated sheets inspected: first rejected for a clipped right elbow, second accepted with full figures and visible trouser waistbands. One local four-panel contact compares both existing untucked and new tucked variants. This adds to, and does not expand claims about, the earlier correction review.",
-  "limits": "Fictional adults and approximate generated garments. Visible grid/V seam/tuck are illustrative, not exact fabric, dimensions, personal likeness or actual fit."
+  "limits": "Fictional adults and approximate generated garments. Visible grid/V seam/tuck are illustrative, not exact fabric, dimensions, personal likeness or actual fit.",
+  "crossedVEdition": "crossed-v.json"
 }

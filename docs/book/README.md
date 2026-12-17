@@ -43,6 +43,9 @@ inspection answer different evidence questions.
 The [light-olive layer](../LIGHT-OLIVE-LAYER.md) then forks a requested
 colour from an old historical palette: two masked pictures, unchanged
 inventory, separate private keys and one heading-level comparison.
+The [subsequent product-reference correction](../OLIVE-AND-CROSSED-V.md)
+rejects the pale draft, retains its private key and adds the actual crossed
+collar stitching. Its validation/deployment-monitoring gate is owner-deferred.
 On 16 December the owner requested documentation data now and
 document-page validation later. New render candidates remain private;
 these updated chapters are not claimed to be a newly reviewed PDF edition.

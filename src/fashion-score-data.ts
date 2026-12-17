@@ -1,10 +1,10 @@
 import type { ShortSleeveColor } from './wardrobe';
 
 export const scoreEdition = {
-  version: 'valet-fashion-v5-light-olive',
+  version: 'valet-fashion-v6-olive-neckline-reference',
   reviewed: '2026-12-17',
   reviewer: 'Copilot / gpt-6.1-sol',
-  evidence: 'Prior 176-picture/196-identity component points and reasons are retained unchanged. Two new light-olive-over-white reviews are authored by Copilot / gpt-6.1-sol from the requested lighter palette and described cargo/denim silhouettes; one four-panel before/after contact was inspected. The new colour does not establish olive ownership or change curated ranks. Earlier inspection covered the two tucked charcoal studies/one hem contact and four private product references/eight source poses/one correction contact, not every catalogue picture. No exact garment reconstruction or actual-wear fit evidence.',
+  evidence: 'The owner rejected the initial pale olive and supplied six actual-shirt views, including a marked neckline close-up. The requested olive reviews now describe muted brown-khaki cloth and crossed V stitching below a crew neck; earlier component reviews are retained. The corrected images use cloth-local colour and locally drawn stitching, not commercial-photo pixels. Further application validation and deployment monitoring are explicitly deferred by the owner; earlier passing results do not qualify this correction. No exact garment reconstruction or actual-wear fit evidence.',
   source: 'f44213d45f98a0f2b8a7d0b3ae62e4013d732b7f plus the untucked extension, ownership correction, combinations/sources/neutral-cloth.json and combinations/sources/owned-short-hems.json. Bare owned-short keys retain the original untucked pictures; explicit tucked identities use new generated pictures.',
 } as const;
 
@@ -23,8 +23,8 @@ type Eight<T> = readonly [T, T, T, T, T, T, T, T];
 type HistoricalColor = Exclude<ShortSleeveColor, 'light-olive'>;
 
 export const lightOliveLayeredReviews: Pair = {
-  black: [[28, 18, 19, 11, 14], 'Medium-light muted olive forms one earthy torso field between white sleeves and black cargos. White makes the half-over-full construction readable, while the darker utility pockets ground it without adding another hue. The lighter outer is less stark than charcoal over white, but keeps enough separation from the sleeves. The oversized outer and relaxed trousers support the requested skater silhouette; exact hem length, fabric and fit are not established. This is a requested colour study, not confirmed olive inventory.'],
-  denim: [[27, 16, 19, 12, 13], 'Muted light olive and cooler washed blue give a restrained warm-cool palette, with white sleeves clarifying the two-top construction. The olive torso leads by hue rather than strong depth because the lighter outer and faded denim are closer in value than the cargo alternative. Denim texture supports the plain layered shirts without competing patterns. Relaxed volumes suit this illustrated direction, but actual garment length and drape remain unknown; olive outer ownership is not established.'],
+  black: [[28, 18, 19, 11, 14], 'Muted brown-khaki olive forms an earthy middle value between white sleeves and black cargos. White makes the half-over-full construction readable, while the darker utility pockets ground it without adding another hue. The tonal crossed V stitching is a small construction detail, not another neckline opening or loud graphic. The oversized outer and relaxed trousers support this skater silhouette; exact cloth, hem length and fit remain unknown. This is a product-reference colour preview, not new owned inventory.'],
+  denim: [[27, 17, 19, 12, 13], 'Muted brown-khaki olive and cooler washed blue give a restrained warm-cool palette, with white sleeves clarifying the two-top construction. The corrected deeper outer separates more clearly from faded denim than the rejected pale study. Tonal crossed V stitching and denim texture add small-scale interest without competing graphics. Relaxed volumes suit this direction, but actual garment length, cloth colour under neutral light and drape remain unknown; ownership is not inferred from the colour correction.'],
 };
 
 export const ownedHalfSleeveReviews: Pair = {

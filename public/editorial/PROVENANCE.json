@@ -273,15 +273,15 @@
     "collection": [
       {
         "path": "charcoal-half-sleeve.webp",
-        "sha256": "8aa1b38b7109eb850fba65142dd344dc5a441a506ea526799f60d4b85e1c2860",
+        "sha256": "18c170ef33e890c28c3caedb49088b2aaad11bfd1ac7f8425fd2b60766b38d68",
         "source": "combinations/sources/short--smooth--black-cargos.webp",
         "sourceSha256": "0b64bef772a56c9a8a5a9bcf3c2900e1c7f170c7540cf185714847b10e038d13",
         "clothMask": "combinations/sources/short--smooth--black-cargos-cloth.png",
-        "method": "Garment-only alpha extraction from an existing public-safe generated source, neutral charcoal recolouring, locally drawn fine grid and V seam on cloth only, then isolated on ivory. No model, skin, trousers, brand or commercial-photo pixels. Interpretive cut/texture details, not a reconstruction of actual fabric."
+        "method": "Garment-only alpha extraction from an existing public-safe generated source, neutral charcoal recolouring, locally drawn fine grid and crossed V stitching on cloth only, then isolated on ivory. No model, skin, trousers, brand or commercial-photo pixels. Interpretive cut/texture details, not a reconstruction of actual fabric."
       },
       {
         "path": "reference-short-tee.webp",
-        "sha256": "93c113aef51cac55ff232312d313215f90cb31d0d0eb75042355b6dad9d2b07b",
+        "sha256": "9a0d546436f4a224f4f121e03e3f79cf8709da739af7f3785f5ac76e3bf95625",
         "beforeSha256": "550288b1c9a61aa8d8fad2bc3a7aa2173554a039ec1401acb4df0aa0f8e996ed",
         "mask": "combinations/sources/collection--reference-short-tee-neutral-charcoal.png",
         "maskSha256": "1e27fdb3126f6fd41e52dc59b09fe8b2eefd83271c09961f9a5ad203e6d94eb2",
@@ -310,7 +310,7 @@
           ]
         ],
         "outsideMaskUnchangedAfterDecode": true,
-        "method": "Historical generated model card: connected charcoal shirt component only, bounded above the trouser waist and excluding skin. Neutral luminance correction only; all decoded pixels outside cloth and all alpha unchanged."
+        "method": "Historical generated model card: connected charcoal shirt component only, bounded above the trouser waist and excluding skin. Neutral luminance correction and locally drawn crossed V stitching; outside-cloth pixels and alpha unchanged."
       }
     ],
     "inspection": "Source geometry inspected for all six grey poses and both short poses; one compact local contact contains six grey corrections, two charcoal singles, two smooth-inner charcoal layers, the new garment-only Collection card and the corrected historical reference card. No claim of visual inspection of all174 previews.",
@@ -349,6 +349,7 @@
     "script": "scripts/render-olive-outer.py",
     "ownership": "Requested colour preview only. No new owned garment; old dark olive and charcoal retained.",
     "method": "Shared linear-light, luminance-preserving recolouring on the existing outer-only masks; exact lossless RGBA.",
-    "inspection": "One four-panel before/after contact for white sleeves with cargos and denim; not a new whole-catalogue review."
+    "referenceCorrection": "Six supplied private product views show a muted brown-khaki olive and crossed V stitching below the crew neck on both colours. Commercial-photo pixels are not published.",
+    "necklineReceipt": "combinations/sources/crossed-v.json"
   }
 }

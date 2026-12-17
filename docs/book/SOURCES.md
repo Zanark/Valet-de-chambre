@@ -28,6 +28,17 @@ images. Reference image files and raw chat are deliberately omitted from the
 public corpus; public facts are the garment descriptions and explicit V1 limits.
 No private cross-project architecture or social content is a source.
 
+S40 - Product-reference olive/crossed V correction, 17 December 2026:
+`docs/OLIVE-AND-CROSSED-V.md`, `scripts/shirt_details.py`, the three
+affected renderers and `public/editorial/combinations/sources/crossed-v.json`
+support a muted khaki-olive correction and crossed stitching below a crew
+neck, not a V-neck opening. Eight outfit files/three cards are authored;
+one six-panel authoring contact was viewed, not every card or live UI.
+Small generated collar inputs prevent accumulated darkening on repeat
+renders; private product pixels are not published. Initial sourcebfc95f4
+is pushed; its prior60-case proof is not renewed for the correction.
+The owner explicitly defers app validation and deployment monitoring.
+
 S39 - Requested lighter olive layer, 17 December 2026:
 `docs/LIGHT-OLIVE-LAYER.md`, `scripts/render-olive-outer.py`,
 `sources/light-olive.json`, the palette/domain, heading controls, review

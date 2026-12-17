@@ -11,7 +11,7 @@
         "short--smooth--black-cargos--charcoal"
       ],
       "beforeSha256": "5e5fca8522b5f69a71fc4f9ca8bddd839e4eeeda33fcf56a5ddd5a5c01919313",
-      "sha256": "ba8022f8ae30935b0bdccafe8b9a32eefb929c7a278ef5abfcf1c66e93450e68",
+      "sha256": "cd8dde8b470145b689fc7d7927d068a952075b89c43d80b905dd796268b5b1ac",
       "outsideMaskRgbaSha256": "328eb3c8a16a3ef77962e94fe54aff519848419489896a995f3a174a2019ac70",
       "alphaSha256": "9020df064ab8f3a3ec53cd7d7aaf7d12ee3f72741b765e1bea1b4181c505f83e",
       "outsideMaskUnchangedAfterDecode": true,
@@ -24,7 +24,7 @@
         "short--smooth--blue-jeans--charcoal"
       ],
       "beforeSha256": "91e7ac72573e3fe684c834f91f18af5bf0f7f2e7291e373b38e604ada24e665b",
-      "sha256": "3d7d75f1adabf4a8af1be86291758e3a1b85b5993bd8cc1295ac82cde73cef6c",
+      "sha256": "a9835e3ae8d307231d96f806f899ddf1f7b69dd70cd36e10b8f5af6dca8478b1",
       "outsideMaskRgbaSha256": "5b9228c6bbe8522a20b713ca66a54c41893787af9b3070396b07a216a28bf263",
       "alphaSha256": "353f4c6a2e4385be4c7e164f816d019911652da4a9c39ba93ae4687645f0c8cf",
       "outsideMaskUnchangedAfterDecode": true,
@@ -50,7 +50,7 @@
         "layered--smooth--blue-jeans--charcoal"
       ],
       "beforeSha256": "48ab2db74adfbbc55770841e0e16abc3636a6fb768e60f9dba1c4c7945d9b893",
-      "sha256": "a1a7de226bc851f315da47191479fc0f54d7f0ba953a6e5d8ed8fada348ecd68",
+      "sha256": "6b42bbaf431eef7b6e35a840a8072d4026238be11c92818143b3b571fcfc1a73",
       "outsideMaskRgbaSha256": "0623c5b528a547a621926aeda27d48c03a093f5cfba706d54c5c6b8a41b53259",
       "alphaSha256": "a0e47805e8c14bf4b18cd50a7c442614f276caa9a975e93f39ad321711ddcb74",
       "outsideMaskUnchangedAfterDecode": true,
@@ -115,7 +115,7 @@
         "layered--smooth--black-cargos--charcoal"
       ],
       "beforeSha256": "be6ab0c2b8e4260143f6d2ca0540074b2ed489fae348b7a5bf946348afa2ec3e",
-      "sha256": "68fb756c353f1b7c33d91bb3a5566fbae52402313712955efca824590709ef55",
+      "sha256": "8e430d85e1944050fb99ef7f2b1deb8bbcb0e090c7b1eb34e090ce0f5893d291",
       "outsideMaskRgbaSha256": "3546a59949ebda2c659e8559202c80cf26db2b7682e4ce9e0f418f24cbf92ac1",
       "alphaSha256": "30ecdbbf2bf46daa00262d01e5ef76180d01ee69c1d2fca41416451601e33cf8",
       "outsideMaskUnchangedAfterDecode": true,
@@ -473,6 +473,32 @@
       "alphaSha256": "1564918eee37d3f3f91881ff12d8d1a13ebccf354508f340c7bbd6bbdde8131d",
       "outsideMaskUnchangedAfterDecode": true,
       "changedPixels": 46853
+    },
+    {
+      "path": "short-tucked/charcoal-half-sleeve--black-cargos.webp",
+      "source": "short-tucked--charcoal-half-sleeve--black-cargos",
+      "masks": [
+        "short-tucked--charcoal-half-sleeve--black-cargos--charcoal"
+      ],
+      "beforeSha256": "5f61b3d583dd4013f5041e8c2c3aa0776b4bc5acfa56ab73572bef361d4f817f",
+      "sha256": "c9305e9a580995ece87a8da8f7b6978fc6b4aea0ebbc18cd1b1c8670b92c067a",
+      "outsideMaskRgbaSha256": "00c02fb48b4e69c3360a5ae1ccd3d426a92b7257675938fc8d46b3ae20cdb2d6",
+      "alphaSha256": "c526dc4c401662bc5a75eed871d59ec0cc377ea018b159bf91dc73ed3b2aca42",
+      "outsideMaskUnchangedAfterDecode": true,
+      "changedPixels": 201
+    },
+    {
+      "path": "short-tucked/charcoal-half-sleeve--blue-jeans.webp",
+      "source": "short-tucked--charcoal-half-sleeve--blue-jeans",
+      "masks": [
+        "short-tucked--charcoal-half-sleeve--blue-jeans--charcoal"
+      ],
+      "beforeSha256": "f90dd28018031603fa55cd6de4f35f60a244d471115022a69976dd5e9e315b90",
+      "sha256": "6d5806b5aa18e2445a72bf2ba597605e887cbce124fbd4d9bc14934171b02641",
+      "outsideMaskRgbaSha256": "051709c7b8315d84b0938dda1c2223fc6ba57154d7e2aef4ace95935df65c16c",
+      "alphaSha256": "dfe9e6a6639d123fe2fc9db225babf1453a98109ec2a92ef1f5a07907cb6c127",
+      "outsideMaskUnchangedAfterDecode": true,
+      "changedPixels": 236
     }
   ],
   "masks": [
@@ -1145,6 +1171,104 @@
       "previousOuterOnlyProtectedInnerClothSamples": [],
       "protectedSamplesOutsideMask": true,
       "insidePerson": true
+    },
+    {
+      "source": "short-tucked--charcoal-half-sleeve--black-cargos",
+      "role": "charcoal",
+      "sourceSha256": "7bb40e5f7ecea654b5dd5b03af07f6032d712dc3a4642e9ba7f4eac2f57f753f",
+      "path": "sources/short-tucked--charcoal-half-sleeve--black-cargos-neutral-charcoal.png",
+      "sha256": "0ec20a477ec262b7a7d0bdf085cdaab6d03efe71d077c00c0b68fa212139ca34",
+      "pixels": 29308,
+      "bounds": [
+        174,
+        127,
+        425,
+        295
+      ],
+      "positiveSamples": [
+        [
+          304,
+          169
+        ]
+      ],
+      "protectedSamples": [
+        [
+          315,
+          87
+        ],
+        [
+          212,
+          301
+        ],
+        [
+          394,
+          295
+        ],
+        [
+          312,
+          309
+        ],
+        [
+          243,
+          476
+        ],
+        [
+          354,
+          756
+        ]
+      ],
+      "previousOuterOnlyProtectedInnerClothSamples": [],
+      "protectedSamplesOutsideMask": true,
+      "insidePerson": true
+    },
+    {
+      "source": "short-tucked--charcoal-half-sleeve--blue-jeans",
+      "role": "charcoal",
+      "sourceSha256": "5b2d92f023e44fcad0c9cba92b429127891ae26775107c354d495d2cb3b76333",
+      "path": "sources/short-tucked--charcoal-half-sleeve--blue-jeans-neutral-charcoal.png",
+      "sha256": "3c85d9381dddc94a7537555f6c1ff07010f4a1967ac3561d84c0387859d2747d",
+      "pixels": 28463,
+      "bounds": [
+        167,
+        130,
+        416,
+        290
+      ],
+      "positiveSamples": [
+        [
+          303,
+          158
+        ]
+      ],
+      "protectedSamples": [
+        [
+          323,
+          80
+        ],
+        [
+          424,
+          174
+        ],
+        [
+          187,
+          381
+        ],
+        [
+          316,
+          302
+        ],
+        [
+          344,
+          513
+        ],
+        [
+          387,
+          760
+        ]
+      ],
+      "previousOuterOnlyProtectedInnerClothSamples": [],
+      "protectedSamplesOutsideMask": true,
+      "insidePerson": true
     }
   ],
   "unchangedOutputs": {
@@ -1286,21 +1410,21 @@
     "untucked/red-tee--black-cargos.webp": "afd23efd6ea810f8b449aedc491cb00c9c42c024f9211bf50c3a0f9b999a1b4b",
     "untucked/brown-waffle--blue-jeans.webp": "4634550f543f1d5ebb8aaec4af5d92070cefb6cd1f90e520e11b2d978e4c9a58",
     "untucked/brown-waffle--black-cargos.webp": "0fe01a63671bb9a1d4204cc71a930cf980861685c1a386743787ef4f1d711956",
-    "short-tucked/charcoal-half-sleeve--black-cargos.webp": "5f61b3d583dd4013f5041e8c2c3aa0776b4bc5acfa56ab73572bef361d4f817f",
-    "short-tucked/charcoal-half-sleeve--blue-jeans.webp": "f90dd28018031603fa55cd6de4f35f60a244d471115022a69976dd5e9e315b90"
+    "layered/white-tee--black-cargos--light-olive.webp": "c76e195710d086f77941d414839964c1ea45be1c1b251316c45859a5742f7323",
+    "layered/white-tee--blue-jeans--light-olive.webp": "c84dcddd77cc879b3f349013f1cfcfc3cdfecde1888a4573426f1595ace303d4"
   },
   "collection": [
     {
       "path": "charcoal-half-sleeve.webp",
-      "sha256": "8aa1b38b7109eb850fba65142dd344dc5a441a506ea526799f60d4b85e1c2860",
+      "sha256": "18c170ef33e890c28c3caedb49088b2aaad11bfd1ac7f8425fd2b60766b38d68",
       "source": "combinations/sources/short--smooth--black-cargos.webp",
       "sourceSha256": "0b64bef772a56c9a8a5a9bcf3c2900e1c7f170c7540cf185714847b10e038d13",
       "clothMask": "combinations/sources/short--smooth--black-cargos-cloth.png",
-      "method": "Garment-only alpha extraction from an existing public-safe generated source, neutral charcoal recolouring, locally drawn fine grid and V seam on cloth only, then isolated on ivory. No model, skin, trousers, brand or commercial-photo pixels. Interpretive cut/texture details, not a reconstruction of actual fabric."
+      "method": "Garment-only alpha extraction from an existing public-safe generated source, neutral charcoal recolouring, locally drawn fine grid and crossed V stitching on cloth only, then isolated on ivory. No model, skin, trousers, brand or commercial-photo pixels. Interpretive cut/texture details, not a reconstruction of actual fabric."
     },
     {
       "path": "reference-short-tee.webp",
-      "sha256": "93c113aef51cac55ff232312d313215f90cb31d0d0eb75042355b6dad9d2b07b",
+      "sha256": "9a0d546436f4a224f4f121e03e3f79cf8709da739af7f3785f5ac76e3bf95625",
       "beforeSha256": "550288b1c9a61aa8d8fad2bc3a7aa2173554a039ec1401acb4df0aa0f8e996ed",
       "mask": "combinations/sources/collection--reference-short-tee-neutral-charcoal.png",
       "maskSha256": "1e27fdb3126f6fd41e52dc59b09fe8b2eefd83271c09961f9a5ad203e6d94eb2",
@@ -1329,8 +1453,9 @@
         ]
       ],
       "outsideMaskUnchangedAfterDecode": true,
-      "method": "Historical generated model card: connected charcoal shirt component only, bounded above the trouser waist and excluding skin. Neutral luminance correction only; all decoded pixels outside cloth and all alpha unchanged."
+      "method": "Historical generated model card: connected charcoal shirt component only, bounded above the trouser waist and excluding skin. Neutral luminance correction and locally drawn crossed V stitching; outside-cloth pixels and alpha unchanged."
     }
   ],
-  "inspection": "Source geometry inspected for all six grey poses and both short poses; one compact local contact contains six grey corrections, two charcoal singles, two smooth-inner charcoal layers, the new garment-only Collection card and the corrected historical reference card. No claim of visual inspection of all174 previews."
+  "inspection": "Source geometry inspected for all six grey poses and both short poses; one compact local contact contains six grey corrections, two charcoal singles, two smooth-inner charcoal layers, the new garment-only Collection card and the corrected historical reference card. No claim of visual inspection of all174 previews.",
+  "crossedVEdition": "crossed-v.json"
 }

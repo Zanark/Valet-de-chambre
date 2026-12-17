@@ -20,7 +20,7 @@ export const wardrobe: Garment[] = [
   { id: 'red-tee', name: 'Brick red long sleeve', category: 'top', color: '#b73540', family: 'red', detail: 'Relaxed fit · Crew neck', size: 'L', model: 'long-sleeve' },
   { id: 'brown-waffle', name: 'Brown waffle long sleeve', category: 'top', color: '#65503e', family: 'brown', detail: 'Waffle grid texture · Henley neckline', size: null, model: 'long-sleeve', texture: 'waffle' },
   { id: 'grey-ribbed', name: 'Grey-white ribbed long sleeve', category: 'top', color: '#c9cbcd', family: 'grey', detail: 'Silver-grey / greyish white · Fine vertical ribs', size: null, model: 'long-sleeve', texture: 'vertical-rib' },
-  { id: 'charcoal-half-sleeve', name: 'Charcoal oversized half sleeve', category: 'top', color: '#484848', family: 'charcoal', detail: 'Oversized · Crew neck · Fine waffle/grid texture · V seam below collar', size: null, model: 'short-sleeve', texture: 'waffle' },
+  { id: 'charcoal-half-sleeve', name: 'Charcoal oversized half sleeve', category: 'top', color: '#484848', family: 'charcoal', detail: 'Oversized · Crew neck · Fine waffle/grid texture · Crossed V stitching below collar', size: null, model: 'short-sleeve', texture: 'waffle' },
   { id: 'blue-jeans', name: 'Washed blue jeans', category: 'bottom', color: '#7890a8', family: 'denim', detail: 'Washed denim · Wide leg', size: null, model: 'jeans' },
   { id: 'black-cargos', name: 'Black cargo trousers', category: 'bottom', color: '#292b2c', family: 'black', detail: 'Utility pockets · Straight leg', size: null, model: 'cargo' },
 ];
@@ -50,7 +50,7 @@ export const shortSleeveColors = [
   { id: 'brown', name: 'Brown', color: '#65503e' },
   { id: 'olive', name: 'Olive', color: '#4d5744' },
   { id: 'grey', name: 'Silver grey', color: '#c9cbcd' },
-  { id: 'light-olive', name: 'Light olive green', color: '#a8b478' },
+  { id: 'light-olive', name: 'Olive green', color: '#71664f' },
 ] as const;
 export type ShortSleeveColor = typeof shortSleeveColors[number]['id'];
 export type Outfit = { topId: string; bottomId: string; layered?: boolean; shortSleeveColor?: ShortSleeveColor; tuck?: 'untucked' | 'tucked' };
@@ -180,7 +180,7 @@ export function outfitKey(outfit: Outfit): string {
 
 export function outfitLabel(outfit: Outfit): string {
   const color = shortSleeveColors.find(c => c.id === (outfit.shortSleeveColor ?? 'charcoal'))!;
-  const short = outfit.shortSleeveColor === 'light-olive' ? 'Light olive green half sleeve (colour preview; ownership unconfirmed)'
+  const short = outfit.shortSleeveColor === 'light-olive' ? 'Olive green half sleeve (colour preview; ownership unconfirmed)'
     : outfit.shortSleeveColor ? `${color.name} short sleeve (historical unconfirmed colour study)`
     : 'Short sleeve (historical unowned styling reference)';
   return [outfit.topId === shortSleeveReference.id ? short : getGarment(outfit.topId).name,
@@ -257,8 +257,8 @@ export function describeOutfit(outfit: Outfit): Recommendation {
   if (!result) throw new Error('Outfit must contain one known top and one known bottom.');
   if (outfit.shortSleeveColor === 'light-olive') return {
     ...outfit, title: 'Olive over white', mood: 'everyday', score: 0, status: 'unconfirmed',
-    principle: 'Muted olive, light sleeves, grounded trousers', focalPoint: 'The lighter olive outer shirt',
-    reason: `Your requested medium-light olive half sleeve over the cloud-white long sleeve, with ${bottom.name.toLowerCase()}. This is a new colour preview, not confirmation that you own an olive outer. Charcoal and historical darker olive studies remain unchanged.`,
+    principle: 'Muted khaki olive, light sleeves, grounded trousers', focalPoint: 'The olive outer with crossed V stitching',
+    reason: `A muted brown-khaki olive half sleeve, corrected from your product references, over the cloud-white long sleeve with ${bottom.name.toLowerCase()}. Both olive and charcoal have crossed V stitching below a crew neck, not a V-neck opening. This colour preview does not change inventory ownership or historical darker olive identities.`,
   };
   return outfitMode(outfit) === 'long' ? { ...outfit, ...result } : {
     ...result, ...outfit, title: 'Full sleeves, half sleeves', score: 0, status: 'unconfirmed',

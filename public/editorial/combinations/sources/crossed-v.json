@@ -1,0 +1,230 @@
+{
+  "edition": "product-reference-crossed-v-2026-12-17",
+  "method": "Two cloth-coloured stitch legs cross below the crew neck; not a V-neck opening. Original generated collar patches make repeat rendering non-accumulative.",
+  "limits": "Locally drawn approximate stitching, not commercial-photo pixels or exact garment reconstruction.",
+  "records": {
+    "short--smooth--black-cargos": {
+      "patch": "short--smooth--black-cargos-before-crossed-v.png",
+      "bounds": [
+        281,
+        154,
+        333,
+        205
+      ],
+      "anchors": [
+        [
+          289,
+          162
+        ],
+        [
+          324,
+          165
+        ],
+        [
+          306,
+          191
+        ]
+      ],
+      "patchSha256": "d588008f11c024ba8bc9af68aa2a2062fb95b01fb2f3078abc5df28bb5ba17b7",
+      "clothMaskSha256": "461060990673afdea3982cf88b1c26adb1a85cd69c7aac3f0f8c328e1c6922ab"
+    },
+    "short--smooth--blue-jeans": {
+      "patch": "short--smooth--blue-jeans-before-crossed-v.png",
+      "bounds": [
+        300,
+        140,
+        350,
+        194
+      ],
+      "anchors": [
+        [
+          308,
+          148
+        ],
+        [
+          341,
+          153
+        ],
+        [
+          323,
+          180
+        ]
+      ],
+      "patchSha256": "3155c624a32cd3736a8dc47e16a631d59b7b96ffccc4d7fcaf460e9be396825a",
+      "clothMaskSha256": "8fc6ea07f2a3d78a615f34fc14bb8dea6020484bbd3bf5eec46bf9d7612ad34b"
+    },
+    "layered--smooth--blue-jeans": {
+      "patch": "layered--smooth--blue-jeans-before-crossed-v.png",
+      "bounds": [
+        273,
+        153,
+        325,
+        204
+      ],
+      "anchors": [
+        [
+          281,
+          161
+        ],
+        [
+          316,
+          165
+        ],
+        [
+          296,
+          190
+        ]
+      ],
+      "patchSha256": "c74926480df059167aefce87c0372135fe70e62028a86cf247cc99dd2baf24b7",
+      "clothMaskSha256": "6b343374ae3ceeefb8cb1ee204ec7e6b19b288cfa61f40f6af65b3e5ec9e337f"
+    },
+    "layered--smooth--black-cargos": {
+      "patch": "layered--smooth--black-cargos-before-crossed-v.png",
+      "bounds": [
+        362,
+        163,
+        411,
+        218
+      ],
+      "anchors": [
+        [
+          370,
+          171
+        ],
+        [
+          402,
+          179
+        ],
+        [
+          380,
+          204
+        ]
+      ],
+      "patchSha256": "0c1f35977e4ac2a523651f2a19c59e22e1e08d9dbf31d6e15df2e3b5e184429c",
+      "clothMaskSha256": "dcfad5e2859c8a7fbc79a98d8b151dff8e1c3208709eeefdebb323f82e044ef4"
+    },
+    "short-tucked--charcoal-half-sleeve--black-cargos": {
+      "patch": "short-tucked--charcoal-half-sleeve--black-cargos-before-crossed-v.png",
+      "bounds": [
+        286,
+        145,
+        337,
+        197
+      ],
+      "anchors": [
+        [
+          294,
+          153
+        ],
+        [
+          328,
+          157
+        ],
+        [
+          309,
+          183
+        ]
+      ],
+      "patchSha256": "de5b4cc490b6f7daee6f03916f10defddb87517f053e8dc55660576f0a63f69f",
+      "clothMaskSha256": "617447a57004e120b63fabaaf543a4936a9123dfbcdda006f5f0564371cd4b2f"
+    },
+    "short-tucked--charcoal-half-sleeve--blue-jeans": {
+      "patch": "short-tucked--charcoal-half-sleeve--blue-jeans-before-crossed-v.png",
+      "bounds": [
+        292,
+        139,
+        344,
+        192
+      ],
+      "anchors": [
+        [
+          300,
+          147
+        ],
+        [
+          335,
+          149
+        ],
+        [
+          317,
+          178
+        ]
+      ],
+      "patchSha256": "9bf7cd606c644cdbc114a8102bf3ad3c631f0c902abcbaff8a31c106765ebff8",
+      "clothMaskSha256": "7ec272c6bc587c377dfbb982b3692fdb34e3726af4a12dce324c73dd4999c505"
+    },
+    "collection--reference-short-tee": {
+      "patch": "collection--reference-short-tee-before-crossed-v.png",
+      "bounds": [
+        153,
+        104,
+        190,
+        145
+      ],
+      "anchors": [
+        [
+          161,
+          112
+        ],
+        [
+          181,
+          114
+        ],
+        [
+          170,
+          131
+        ]
+      ],
+      "patchSha256": "4735c434a283fd9313d24ffbac654e6d2c464f090264b1eacbe885c579473a81",
+      "clothMaskSha256": "878edb03e82d6919c3cb40beb46177a11fd5d704255c6a620af40b3922ad29b6"
+    }
+  },
+  "outputs": [
+    {
+      "path": "short/charcoal--black-cargos.webp",
+      "sha256": "cd8dde8b470145b689fc7d7927d068a952075b89c43d80b905dd796268b5b1ac"
+    },
+    {
+      "path": "short/charcoal--blue-jeans.webp",
+      "sha256": "a9835e3ae8d307231d96f806f899ddf1f7b69dd70cd36e10b8f5af6dca8478b1"
+    },
+    {
+      "path": "layered/white-tee--blue-jeans--charcoal.webp",
+      "sha256": "6b42bbaf431eef7b6e35a840a8072d4026238be11c92818143b3b571fcfc1a73"
+    },
+    {
+      "path": "layered/white-tee--black-cargos--charcoal.webp",
+      "sha256": "8e430d85e1944050fb99ef7f2b1deb8bbcb0e090c7b1eb34e090ce0f5893d291"
+    },
+    {
+      "path": "short-tucked/charcoal-half-sleeve--black-cargos.webp",
+      "sha256": "c9305e9a580995ece87a8da8f7b6978fc6b4aea0ebbc18cd1b1c8670b92c067a"
+    },
+    {
+      "path": "short-tucked/charcoal-half-sleeve--blue-jeans.webp",
+      "sha256": "6d5806b5aa18e2445a72bf2ba597605e887cbce124fbd4d9bc14934171b02641"
+    },
+    {
+      "path": "layered/white-tee--black-cargos--light-olive.webp",
+      "sha256": "c76e195710d086f77941d414839964c1ea45be1c1b251316c45859a5742f7323"
+    },
+    {
+      "path": "layered/white-tee--blue-jeans--light-olive.webp",
+      "sha256": "c84dcddd77cc879b3f349013f1cfcfc3cdfecde1888a4573426f1595ace303d4"
+    }
+  ],
+  "cards": [
+    {
+      "path": "charcoal-half-sleeve.webp",
+      "sha256": "18c170ef33e890c28c3caedb49088b2aaad11bfd1ac7f8425fd2b60766b38d68"
+    },
+    {
+      "path": "reference-short-tee.webp",
+      "sha256": "9a0d546436f4a224f4f121e03e3f79cf8709da739af7f3785f5ac76e3bf95625"
+    },
+    {
+      "path": "light-olive-half-sleeve-reference.webp",
+      "sha256": "1f040f549257aff62da7fa20c623eb06c24b58582691cc3ba091c37708b4b715"
+    }
+  ]
+}

@@ -20,7 +20,7 @@ test('fashion scores explain the current owned or reference look without changin
   await provenance.locator('summary').focus();
   await page.keyboard.press('Space');
   await expect(provenance).toHaveAttribute('open', '');
-  await expect(provenance).toContainText('valet-fashion-v5-light-olive');
+  await expect(provenance).toContainText('valet-fashion-v6-olive-neckline-reference');
   await page.keyboard.press('Escape');
   await expect(dialog).not.toBeVisible();
   await expect(badge).toBeFocused();
