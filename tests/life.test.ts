@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { addWear, assessPurchase, buildCapsule, dailyLooks, initialLife, matchInspiration, outfitKey, rateOutfit, today, validateLife } from '../src/life';
-import { outfitImage, ownedCombinations, recommendations, wardrobe } from '../src/wardrobe';
+import { historicalGarments, outfitImage, ownedCombinations, recommendations, wardrobe } from '../src/wardrobe';
 import { fashionReview } from '../src/fashion-score';
 
 describe('personal outfit ratings', () => {
@@ -51,7 +51,7 @@ describe('private daily wardrobe rules', () => {
     state.blocked = ['sand-tee--blue-jeans'];
     state.skipped = [{ date: '2020-01-02', key: 'lilac-tee--blue-jeans' }];
     const looks = dailyLooks(state, '2020-01-02', 'all', true);
-    expect(looks.map(l => l.topId).sort()).toEqual(['brown-waffle', 'olive-ribbed', 'red-tee']);
+    expect(looks.map(l => l.topId).sort()).toEqual(['brown-waffle', 'red-tee']);
     state.laundry.push('blue-jeans');
     expect(dailyLooks(state, '2020-01-02', 'all', false)).toEqual([]);
   });
@@ -125,12 +125,12 @@ describe('private backup trust boundary', () => {
     expect(() => validateLife({ ...state, capsules: [capsule] })).toThrow('invalid');
     expect(() => validateLife({ ...state, capsules: [{ ...capsule, outfits: [{ topId: look.topId, bottomId: look.bottomId }], possible: 17 }] })).toThrow('invalid');
   });
-  it('round-trips the expanded laundry, blocked pairs and ten-piece packing snapshot', () => {
+  it('round-trips current laundry, blocked pairs and packing without the withdrawn olive piece', () => {
     const state = initialLife();
-    const capsule = buildCapsule(state, { days: 14, limit: 10, topWears: 2, bottomWears: 7, repeat: false, mood: 'all' });
-    expect(capsule.outfits).toHaveLength(12);
-    expect(capsule.garments).toHaveLength(9);
-    expect(capsule.outfits.some(g => g.topId === 'olive-ribbed')).toBe(true);
+    const capsule = buildCapsule(state, { days: 14, limit: 9, topWears: 2, bottomWears: 7, repeat: false, mood: 'all' });
+    expect(capsule.outfits).toHaveLength(10);
+    expect(capsule.garments).toHaveLength(8);
+    expect(capsule.outfits.some(g => g.topId === 'olive-ribbed')).toBe(false);
     state.capsules = [{ ...capsule, id: 'expanded', name: 'Layered trip plus a spare', garments: wardrobe.map(g => g.id) }];
     state.laundry = wardrobe.map(g => g.id);
     state.blocked = recommendations().map(outfitKey);
@@ -140,9 +140,10 @@ describe('private backup trust boundary', () => {
   it('restores a historical sixteen-pair capsule without promoting its held pairs into new suggestions', () => {
     const state = initialLife();
     state.capsules = [{ id: 'historical', name: 'Earlier edit', requested: 14, possible: 16,
-      garments: wardrobe.map(g => g.id), outfits: ownedCombinations().slice(0, 14) }];
+      garments: [...wardrobe, ...historicalGarments].map(g => g.id),
+      outfits: [...ownedCombinations().slice(0, 12), { topId: 'olive-ribbed', bottomId: 'black-cargos' }] }];
     expect(validateLife(JSON.parse(JSON.stringify(state)))).toEqual(state);
-    expect(buildCapsule(initialLife(), { days: 14, limit: 10, topWears: 2, bottomWears: 7, repeat: false, mood: 'all' }).outfits).toHaveLength(12);
+    expect(buildCapsule(initialLife(), { days: 14, limit: 9, topWears: 2, bottomWears: 7, repeat: false, mood: 'all' }).outfits).toHaveLength(10);
     expect(dailyLooks(state, '2020-01-02', 'all', false).every(l => l.status === 'recommended')).toBe(true);
   });
   it('rejects invalid photo URLs, broken garment references and duplicated calendar identities', () => {

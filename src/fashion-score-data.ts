@@ -1,11 +1,11 @@
 import type { ShortSleeveColor } from './wardrobe';
 
 export const scoreEdition = {
-  version: 'valet-fashion-v1',
+  version: 'valet-fashion-v2-untucked',
   reviewed: '2026-12-17',
   reviewer: 'Copilot / gpt-6.1-sol',
-  evidence: 'Metadata-led editorial assessment of described garments and specified illustration palettes; not a new visual inspection of all 160 images.',
-  source: '70a56941018b60c30d65b265cfb1cd3db3006ae4',
+  evidence: 'Original 160-image ledger retained metadata-first. Fourteen untucked compositions assessed separately from their described free hems, seven top palettes and two trouser cuts, with a bounded contact-sheet review. No fresh inspection of all historical pictures or actual-wear fit evidence.',
+  source: 'f44213d45f98a0f2b8a7d0b3ae62e4013d732b7f plus the untucked composition extension and explicit ownership correction',
 } as const;
 
 export const scoreRubric = [
@@ -55,6 +55,37 @@ export const longReviews: Record<ShortSleeveColor, Pair> = {
   grey: {
     black: [[27, 18, 17, 13, 12], 'Pale silver ribs are sharply defined by black cargo trousers. Surface detail prevents flat minimalism; the palette remains deliberately low in colour character.'],
     denim: [[23, 10, 16, 9, 8], 'Ribs add a little surface interest to pale grey and washed blue, but their soft value relationship lacks a decisive focal area in this edit.'],
+  },
+};
+
+export const untuckedReviews: Record<Exclude<ShortSleeveColor, 'olive'>, Pair> = {
+  charcoal: {
+    black: [[20, 7, 15, 7, 7], 'An untucked smooth charcoal hem keeps the outfit relaxed, but runs into similarly dark cargos with little focal separation. The free hem is coherent casual styling, not a cure for the flat dark fields.'],
+    denim: [[23, 12, 16, 8, 9], 'Cool washed denim separates the hanging charcoal top and supports an easy single-top silhouette. The free hem suits casual wear, while subdued colour and smooth fabric still offer limited character.'],
+  },
+  white: {
+    black: [[28, 19, 17, 10, 12], 'The free white hem remains clearly legible over black cargos, preserving graphic hierarchy without a visible waistband. Its relaxed length should stop before overwhelming the cargo detail; exact personal proportions are unknown.'],
+    denim: [[27, 17, 16, 10, 12], 'White leads above washed blue, with the untucked hem making this an easy casual pairing. A loose upper hem and wide-leg denim distribute volume across both halves, so real garment length matters more than a generated pose.'],
+  },
+  sand: {
+    black: [[27, 18, 17, 10, 13], 'Warm sand remains the single focal field against dark cargos. A free upper-hip hem gives relaxed continuity, but excessive actual length could conceal the useful trouser structure rather than improve it.'],
+    denim: [[29, 17, 16, 11, 13], 'Muted warm sand and cool blue remain a balanced palette with a softer untucked boundary. Relaxed shirt and wide denim need a controlled real hem length; the illustration does not establish those measurements.'],
+  },
+  lilac: {
+    black: [[27, 18, 16, 9, 12], 'Black frames a pale lilac top even when the hem hangs outside the waistband. The clear accent is the strength; smooth fabric and an unstructured hem supply less tactile character than the Henley option.'],
+    denim: [[23, 10, 15, 8, 9], 'Lilac and faded denim keep a gentle cool palette, but a free pale hem does not add the missing focal depth. Relaxed volume on both halves makes this conditional in the stronger-character edit, not an inherently wrong colour combination.'],
+  },
+  red: {
+    black: [[28, 18, 17, 11, 14], 'Brick red remains the confident focal area above black utility trousers. An untucked upper-hip hem supports the easy casual direction; keeping cargo details below it visible avoids a needlessly heavy middle.'],
+    denim: [[27, 16, 16, 10, 13], 'Warm brick red gives the relaxed untucked silhouette character while washed blue stays quieter. The hanging top and wide denim add volume together, making actual hem length a reservation rather than an assumed fit benefit.'],
+  },
+  brown: {
+    black: [[25, 12, 17, 13, 13], 'The free waffle hem and short Henley placket make brown over black a coherent rugged casual variant. Texture supplies the distinction between close dark values; it cannot provide the clearer colour separation of the denim pairing.'],
+    denim: [[29, 18, 17, 14, 14], 'Warm cocoa waffle, the buttoned Henley neckline and lighter cool denim give a convincing casual composition with the hem worn out. This classic garment pairing still needs actual length and fabric-weight checks with wide-leg jeans.'],
+  },
+  grey: {
+    black: [[27, 18, 17, 13, 12], 'Fine silver ribs and a free hem stand clearly above dark cargo structure. Surface and value contrast carry the outfit; restrained colour means the hem itself should stay simple rather than becoming an oversized feature.'],
+    denim: [[23, 10, 15, 9, 8], 'Silver-grey ribs bring surface detail to pale washed denim, but the untucked boundary stays soft in value. Loose volume and a quiet palette leave this less defined than the same ribbed top over black cargos.'],
   },
 };
 

@@ -1,14 +1,15 @@
-# Style families, not trouser duplicates
+# Style families, honest inventory and shirt styling
 
 Status: IN_PROGRESS
-Milestone: One shared style heading with independently selectable outfit variants
+Milestone: Three owner-directed families, genuine untucked variants and no inferred green ownership
 Dependencies: Completed 12, 15, 16, 17 and 20; preserve exact outfit identities.
-Purpose: Correct the owner's rejected separation of two equivalent layered looks.
+Purpose: Correct the owner's rejected duplicate styles, add untucked styling and honour the green-ownership correction.
 Tasks:
-- Group layered cargo/denim examples as one grunge/skater family.
-- Apply the same rule to the duplicate plain-top and waffle-top examples.
-- Keep all eight outfits as accessible, independently selectable variants.
-- Retain exact save keys, AI/personal scores, unknown-outer facts and inventory.
+- Group layered cargo/denim examples as one Skater fashion family.
+- Group crew-neck colours/ribs together; keep researched Henley/jeans as a distinct direction.
+- Add genuine untucked images, additive identities and separately authored AI reviews.
+- Withdraw the inferred olive item from inventory/recommendations; preserve historical records.
+- Retain legacy save keys, private scores, unknown-outer facts and supported backups.
 - Preserve native gallery scrolling, keyboard input and responsive glass styling.
 - Maintain affected teaching/journal sources, qualify, publish and verify.
 Acceptance criteria:
@@ -16,7 +17,9 @@ Acceptance criteria:
 - Both layered variants remain available under one named style region.
 - Selecting either variant wears its actual trousers and retains its exact key.
 - Rating or saving one variant does not rate or save the other.
-- No outfit eligibility, garment imagery, inventory, fit or storage schema changes.
+- New untucked keys do not collide with tucked keys and survive all supported private workflows.
+- No bright-green production key or withdrawn olive appears as an owned garment.
+- Historical olive records remain readable as references, not recommendations.
 - Local/public qualification is distinguished from owner appearance approval.
 Completion evidence: Initial18:50 checkpoint: build and33 units pass;
 focused Combine regression passes across four viewports. Later18:57
@@ -34,5 +37,19 @@ Completion log:
 - 2026-12-17, 18:57 IST - All55 local cases pass together. Issue20 Open/
   Project22 In Progress independently verified; teaching/story sources
   maintained. Public delivery and owner/PDF acceptance remain separate.
+- 2026-12-17 - First source f44213d passes hosted50065628435/Pages.
+  Later feedback supersedes its five-family classification before independent
+  public qualification: crew necks share casual; brown waffle may retain
+  Henley if denim pairing is supported. Two fully read guides support it.
+  The owner denies green full sleeves; inferred olive ownership is withdrawn.
+  Fourteen real untucked previews are generated from six approved sources,
+  inspected as one contact sheet and scored individually. Older keys remain
+  valid. First full browser run exposes stale count fixtures and an overly
+  broad new test locator; final qualification remains pending.
+- 2026-12-17, 19:50 IST - The later final candidate passes build, all35
+  units and all57 local Edge cases together. Owner's latest displayed name
+  is Skater fashion, not grunge; legacy internal IDs and exact records stay
+  stable. All174 previews decode,24 mask checks pass and untucked private
+  workflows round-trip. Public delivery and owner acceptance remain separate.
 
 GitHub issue: https://github.com/Zanark/Valet-de-chambre/issues/20

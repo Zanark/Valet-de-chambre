@@ -1,5 +1,5 @@
 <a id="ch02"></a>
-# 2. Sixteen possibilities, not a black box
+# 2. A small product, not a black box
 
 **Question:** How can a tiny wardrobe offer useful suggestions without pretending
 to have an AI stylist?
@@ -10,16 +10,16 @@ predict what happens when two filters have no common result.
 ## The Cartesian product is enough
 
 A Cartesian product lists every choice from one collection paired with every
-choice from another. Here there are eight tops and two bottoms, so the complete
-candidate set has eight times two, or sixteen, elements. Every candidate contains
+choice from another. Here there are seven current owned tops and two bottoms,
+so the complete candidate set has seven times two, or fourteen, elements. Every candidate contains
 one owned top ID and one owned bottom ID. That is the algorithm's invariant:
 filtering and sorting may remove or reorder candidates, but must never invent
 a garment or exchange the two categories.
 
 `ownedCombinations` filters the inventory into categories, then uses
-`flatMap` and `map` to construct all sixteen pairs. `describeOutfit` looks up
+`flatMap` and `map` to construct all fourteen pairs. `describeOutfit` looks up
 an authored review with a title, explanation, mood, colour principle, focal
-point and eligibility. `recommendations` admits only the twelve reviewed
+point and eligibility. `recommendations` admits only the ten reviewed
 pairs before applying the user's mood and lock. Four held pairs remain
 valid manual choices, not fallback recommendations. The score is a
 relative editorial ranking. It is not a measured probability, a fit score or an
@@ -38,7 +38,7 @@ the owner's destination.
 ### Worked example CH02-W01: minimal with sand locked
 
 Start with `sand-tee` selected and the top lock enabled. The generator still
-forms sixteen candidates and admits twelve. The lock removes the ten admitted
+forms fourteen candidates and admits ten. The lock removes the eight admitted
 pairs whose top is not sand. The `minimal` mood then removes the sand-and-denim pair, which is
 classified as everyday. One result remains: sand with black cargos, titled
 "Grounded in sand."
@@ -61,10 +61,11 @@ buttons. The current outfit remains available to select and save.
 Lock charcoal without any mood restriction. Both charcoal pairs are held,
 so no recommendation is returned even though Collection still permits either
 manual outfit. Now restore an older fourteen-outfit travel snapshot. Validating
-it against the twelve current recommendations would incorrectly reject genuine
-owned history. `validateLife` instead uses the sixteen `ownedCombinations`
-keys. The old snapshot restores; a new fourteen-day no-repeat request can cover
-only twelve approved looks and explicitly reports its shortfall.
+it against the ten current recommendations would incorrectly reject genuine
+history. `validateLife` instead accepts the sixteen legacy base keys, including
+the olive reference whose ownership was later withdrawn. The old snapshot
+restores without readmitting olive to fresh suggestions; a new fourteen-day
+no-repeat request can cover only ten approved looks and reports its shortfall.
 
 This distinction is a data invariant, not a second aesthetic algorithm:
 **valid historical outfit does not imply currently endorsed outfit**.
@@ -73,10 +74,10 @@ shows why an unknown outer must not inherit a base pair's approval.
 
 ## Random means a fresh draw, not unreviewed taste
 
-Today's random recommendation starts from the same twelve admitted pairs.
+Today's random recommendation starts from the same ten admitted pairs.
 For each it constructs two ideas: the reviewed single-top outfit and a
-conditional layered silhouette. This finite set has twenty-four keys, but
-only the twelve single-top whole palettes are approved. Layered cards show
+conditional layered silhouette. This finite set has twenty keys, but
+only the ten single-top whole palettes are approved. Layered cards show
 the reviewed base's reasoning separately from the missing outer-colour warning.
 
 `randomRecommendation(previous, random)` removes the preceding exact key

@@ -2,16 +2,79 @@
 
 Research reviewed 17 December 2026. These are styling directions, not a
 scientific classifier or mutually exclusive cultural identities. Garment
-examples below use the ten confirmed owned pieces. Shoes, accessories,
+examples below use nine current owned pieces. Shoes, accessories,
 jackets and half-sleeve colours have not been established as inventory.
+
+## Owner correction: crew necks, Henleys and honest inventory
+
+The later feedback supersedes the initial five-family gallery. White, red
+and ribbed crew-neck examples are **Single-top casual**: colours, texture,
+trousers and tucked/untucked styling do not create more style headings.
+The owner explicitly allows the brown waffle top its own **Henley casual**
+direction if jeans work with it. They do: The Art of Manliness explicitly
+recommends Henley-and-jeans outfits [R8], and Mika Jaymes describes a
+long-sleeve Henley with denim and sneakers/boots [R9]. A Henley's short
+button placket distinguishes it from the crew neck; waffle texture alone
+is not the classification rule. The guides support the general pairing,
+not the exact fit of these wide-leg jeans. Brown/black cargos remain an
+authored darker utility alternative, not a quoted denim recommendation.
+
+The three displayed families are now **Skater fashion**,
+single-top casual and Henley casual. Fourteen example buttons contain two
+conditional layered choices, eight crew-neck variants and four Henley
+variants. Tuck is styling within a family, not a fourth family.
+
+The owner's latest naming instruction is "just call it skater fashion".
+That is the current label in the gallery, outfit explanation and About copy.
+Older grunge/skater wording below records the earlier research and correction,
+not another current category. Internal legacy IDs remain stable.
+
+The owner also explicitly said they own no green full sleeves. The vivid
+green seen during production was a temporary recolouring key, never a new
+inventory record; showing it without a clear production label caused
+avoidable confusion. The separately inferred olive-ribbed item is now
+withdrawn from owned inventory and all fresh recommendations. Nine owned
+pieces remain: seven tops and two lowers. Its old key, images and private
+ratings/history still decode, labelled ownership-withdrawn rather than
+silently deleted or called an owned outfit.
+
+## Untucked means a different picture and exact identity
+
+`Outfit.tuck: 'untucked'` is additive and valid only for a currently owned
+single long-sleeve top without an outer. Absence preserves every old key.
+For example `brown-waffle--blue-jeans` stays unchanged; its new counterpart
+is `brown-waffle--blue-jeans--untucked`. Each has its own image, AI review,
+personal rating and saved record. Collection changes preserve supported
+untucked styling; wear, diary edits, calendar, boards, reload, backups and
+the comprehensive handoff retain it. Automatic suggestions keep the
+tucked-base edit, excluding the withdrawn green item.
+
+Two generated four-subject alpha sheets supply six approved native sources:
+smooth tees with both trousers, brown waffle Henleys with both, and silver
+ribs with both. The two olive subjects are excluded. Smooth tops are locally
+recoloured into the five established tee colours, yielding fourteen new
+600x800 RGBA previews. The actual generated hems hang over the waistband;
+this is not a renamed tucked file or a stretched CSS hem. Public production
+sources use white, never the temporary green key. The 160 older previews
+remain byte-identical; the combined manifest covers 174 pictures and 192
+compatible identities, including historical references.
+
+The renderer checks complete alpha components, protected samples, cloth
+coverage and unchanged pixels outside recolouring masks. One private
+fourteen-image contact sheet was actually inspected: full figures, free
+hems, established palettes and separate silhouettes. This bounded review
+does not prove exact garment drape or owner acceptance. The v2 score ledger
+adds fourteen individually authored untucked reviews without copying
+personal ratings or mechanically adjusting older scores.
 
 ## Current edit: considered colour, not every possible pair
 
 The owner rejected the similar-depth charcoal-led layered example as having
 "no character at all", then asked for combinations supported by fashion colour
 theory. This is a project-specific taste correction, not proof that charcoal
-and blue are inherently incompatible. All sixteen owned pairs were reviewed
-against the existing single-top contact sheet. Twelve are now recommended;
+and blue are inherently incompatible. The original sixteen pairs were reviewed
+against the existing single-top contact sheet. After green ownership was
+withdrawn, fourteen pairs remain owned and ten are recommended;
 four remain selectable manually but are held from the stylist.
 
 The practical checks are **value** (light versus dark), **saturation**
@@ -27,15 +90,14 @@ not measured fabrics, calibrated colour analysis or mathematical beauty.
 | Sand | Recommend: clear warm-light/dark contrast | Recommend: warm neutral against cool denim |
 | Brown waffle | Recommend, lower priority: waffle/Henley detail carries a close dark palette | Recommend: warm textured brown against lighter cool blue |
 | Grey-white rib | Recommend: light/dark definition plus rib texture | Hold: compatible but softer than this edit's stronger definition |
-| Olive rib | Recommend: muted earth colour and texture framed by black | Recommend, lower priority: restrained earth/denim balance, less contrast |
 | Lilac | Recommend: a soft coloured focal top sharply framed by black | Hold: valid soft palette, not the stronger-character direction requested |
 | Cloud white | Recommend: deliberate graphic light/dark contrast | Recommend: clean light top against visibly blue denim |
 | Charcoal | Hold: inadequate value/texture separation in these studies | Hold: withdrawn from this contrast-first edit after the charcoal-led rejection, not a universal ban |
 
 Styling, daily suggestions, inspiration matches and newly generated capsules
 share this eligibility decision. A lock with no approved pairing yields an
-explicit empty result, not a held fallback. Twelve is the curated pool, while
-sixteen remains the ownership/compatibility pool. Historical capsule backups
+explicit empty result, not a held fallback. Ten is the current curated pool,
+while fourteen is the current ownership pool. Historical capsule backups
 and actual-wear records must not become invalid when editorial taste changes.
 
 Every half-sleeve-dependent study is **unconfirmed**, including a neutral
@@ -44,11 +106,11 @@ from an otherwise good inner/trouser base. The later owner feedback restores
 the primary layered direction, while retaining that unconfirmed status.
 Its outfit headline is "Full sleeves, half sleeves"; short-only historical
 studies remain unconfirmed. Restoring a silhouette does not confirm its colour.
-No new imagery was generated for this correction. The sixteen existing
-single-top pictures were inspected together; that is bounded editorial
-review, not owner appearance acceptance.
+The earlier colour-only correction generated no new imagery; its sixteen
+single-top pictures were inspected together. The later untucked extension
+above is a separate production and review scope.
 
-## What the layered reference actually represents
+## Historical research: overlapping layered references
 
 The usual term is **grunge**, rather than "grunger". Calling the supplied
 outfit **grunge-inspired layering** is reasonable; calling every T-shirt
@@ -79,28 +141,36 @@ existing outfit buttons beneath it. The same correction merges the plain
 white-top and brown-waffle trouser swaps rather than leaving identical
 duplication elsewhere in the gallery.
 
-All eight examples remain selectable across five families. The internal
+The first correction retained eight examples across five families in
+`f44213d`; the later explicit crew-neck/Henley correction above supersedes
+that classification. The retained internal
 variant identifiers remain unchanged, including the historical `skater`,
 `normcore` and `tonal` button IDs; they are not separate displayed styles.
 The exact outfit key, image, AI assessment and personal rating belong to
 each variant, not its family. A 91/100 cargo illustration and 90/100 denim
 illustration can therefore share a style heading without averaging or
 copying either assessment. Saving/rating one does not save/rate the other.
-No new garment, fit fact, image, recommendation or storage migration follows.
+That first grouping introduced no image or state change. The later
+untucked extension and ownership correction have their own explicit scope.
 
 ## The strongest useful families
 
 | Direction | What makes it different | Example using confirmed pieces | Honest boundary |
 | --- | --- | --- | --- |
-| Grunge / skater layering | One half-over-full silhouette drawing on overlapping grunge/skate references [R1, R2] | Cloud-white long sleeve with either black cargos or washed blue jeans; outer still unconfirmed | One primary style with two trouser variants, not two cultures inferred from trousers. No invented flannel, distressed jeans, boots or skate activity. |
-| Minimal / everyday casual | Restrained colour, unfussy silhouette and ordinary comfortable basics [R3, R4] | Cloud-white long sleeve with either black cargos or washed blue jeans | Cargo detail and denim change the outfit, not its displayed family. Neither proves tailored quiet luxury or expensive fabric. |
-| Texture-led casual | Rib or waffle fabric supplies interest instead of a print; a styling technique, not a separate subculture [R6] | Brown waffle long sleeve with either black cargos or washed blue jeans | The darker variant relies more on visible texture; lighter denim changes contrast, not the family. Actual garments remain the reference. |
-| Utility-inspired casual | Practical pocket detail, relaxed trousers and a functional visual language [R5] | Olive ribbed long sleeve + black cargos | Cargo pockets do not establish technical performance, protective workwear or military clothing. |
-| Colour-accent casual | One coloured top is the focal point against a quieter bottom; an authored palette direction, not a historical movement | Brick-red or lilac long sleeve + black cargos | A red top does not turn the outfit into punk, and lilac does not establish a separate fashion identity. |
+| Skater fashion | The owner's selected name for the half-over-full silhouette; historical research traces overlapping references [R1, R2] | Cloud-white long sleeve with either black cargos or washed blue jeans; outer still unconfirmed | One primary style with two trouser variants, not two cultures inferred from trousers. No invented flannel, distressed jeans, boots or skate activity. |
+| Single-top casual | One crew-neck top; the owner's chosen shared category | White with either lower, red/cargos, or silver ribs/cargos, tucked or untucked | Colour, ribbing, cargo pockets and tuck are variants, not independent styles. |
+| Henley casual | Brown waffle top's short buttoned placket; an owner-approved distinction conditional on researched pairing [R8, R9] | Brown waffle Henley with washed denim or black cargos, tucked or untucked | Jeans pairing is supported generally; exact wide-leg fit remains unknown. Cargos are the authored darker alternative. |
 
 **Current gallery structure:** one primary conditional layered family and
-four single-top families, containing the same two layered and six
-colour-reviewed owned-piece outfit buttons. Shared headings, not a colour
+two single-top families, containing fourteen example buttons.
+
+At the later19:50 IST checkpoint, the final naming candidate passes build,
+all35 unit cases and all57 local Edge browser cases together. This includes
+all174 preview decodes,24 source-mask checks, exact untucked private-state
+round trips and readable assessment rows across four viewports/two themes.
+The first48/56 fixture/locator failure remains recorded history. Public
+qualification and owner appearance acceptance are separate gates.
+Shared headings, not a colour
 dropdown or a second style label for different trousers.
 The separate single-short-sleeve study remains historical rather than a new
 owned option. Actual owned garments continue to be selected through Collection.
@@ -108,7 +178,7 @@ The [feedback release](LAYERS-SCROLL-RANDOM.md) explains the later owner choice,
 scrolling collection and random pool's reviewed-base/unknown-outer distinction.
 The layered grouping is the owner's explicit choice. Applying the same rule
 to other trouser-only swaps is the implementation decision; the remaining
-labels are exploratory product directions, not owner approval of every look.
+labels follow the later owner correction, not owner appearance approval of every look.
 
 ## What should not be advertised as available yet
 
@@ -136,7 +206,7 @@ confirmation of a charcoal, white or any other owned half-sleeve shirt.
 Preserve earlier private saves as historical unconfirmed studies rather than
 silently deleting or relabelling them as confirmed inventory.
 
-## Style-family qualification and delivery
+## First style-family qualification and delivery (historical)
 
 Local checkpoint, 17 December 2026, 18:57 IST: build and all 33 unit cases
 pass; all 55 disposable local Edge browser cases pass together in 3.2 minutes.
@@ -150,12 +220,27 @@ historical saves, private tools and comprehensive export cases remain green.
 
 Workstream 21 maps to issue 20 and Project 22; an independent GraphQL read
 at 18:57 IST verifies Open / In Progress. Exact-source deployment and public
-qualification remain pending at this checkpoint. No new image or screenshot
+qualification remained pending at that checkpoint. Source `f44213d45f98a0f2b8a7d0b3ae62e4013d732b7f`
+subsequently passed hosted run `50065628435` and Pages, but received no
+independent public qualification before the next owner correction.
+No new image or screenshot
 review, physical-device/Safari qualification, owner acceptance or renewed
 book/journal PDF review is claimed. The old small empty-Saved limitation is
 unchanged and outside this taxonomy correction.
 
 ## Sources and their scope
+
+- **R8 - The Art of Manliness, Brett and Kate McKay, "3 Ways to Wear a Henley Shirt".**
+  Full article read; published 9 November 2023, updated 13 March 2024.
+  Supports the collarless button placket and Henley/jeans pairing, not
+  ownership of its featured boots, watches, sweaters or exact personal fit.
+  https://www.artofmanliness.com/style/clothing/3-ways-to-wear-a-henley-shirt/
+- **R9 - Mika Jaymes, "How to Style a Henley Shirt", updated 22 July 2026.**
+  Definition, casual-denim, hem-length and fit passages read. Commercial
+  brand guidance, not independent proof of fit or a purchase recommendation.
+  It specifically discusses straight/slim denim; this wardrobe's wide-leg
+  jeans retain a proportion/length caveat rather than being renamed.
+  https://mikajaymes.com/blogs/news/how-to-style-a-henley-shirt
 
 - **R1 — EBSCO, "Grunge fashion", Christina C. Angel (2022).**
   Full article read; supports cultural origins and typical garments, not

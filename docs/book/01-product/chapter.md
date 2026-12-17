@@ -115,10 +115,10 @@ See S17 for the editable composition, local renderer and byte manifest.
 
 ### A layered silhouette does not add ownership
 
-The later collection adds three explicitly owned long sleeves: a brown waffle
+The earlier collection recorded three long sleeves as owned: a brown waffle
 Henley, an olive vertical-rib crew neck and a grey-white vertical-rib crew neck.
 Their sizes were not supplied. The original five remain L; the collection now
-has eight tops and two lowers, yielding sixteen pairs. A new reference explains
+then had eight tops and two lowers, yielding sixteen pairs. A new reference explains
 how every top is worn: inner tucked in, oversized charcoal short-sleeve outer
 untucked. The assistant conservatively treats that outer, sneakers and watch as
 styling references, not extra inventory.
@@ -130,6 +130,12 @@ display unknown sizes instead of inheriting L from unrelated tops. A subsequent
 explicit casting preference favors dusky/brown-skinned fictional Indian adults
 for future images; it does not retroactively describe the earlier source batch.
 See S18 and the [layered collection receipt](../../LAYERED-COLLECTION.md).
+
+The owner's later explicit denial of green full sleeves withdraws the inferred
+olive record from ownership. The current inventory is seven tops and two lowers,
+or fourteen base pairs. Historical keys remain readable as withdrawn references;
+the change is not permission to erase old personal ratings or diary records.
+See S36 for that correction and the separate untucked identities.
 
 ### Worked example CH01-W01: admit one top
 

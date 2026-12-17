@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import { readFile } from 'node:fs/promises';
-import { bounds, click, enter, screen } from './viewport-helpers';
+import { bounds, click, enter, fill, screen, tool } from './viewport-helpers';
 
 const current = (page: Page) => page.locator('#look-rating button.personal-rating');
 const dialog = (page: Page) => page.locator('#personal-rating-dialog');
@@ -53,7 +53,7 @@ test('one layered style keeps cargo and denim ratings, saves and AI scores indep
   const keys: string[] = [], scores: string[] = [];
   for (const [index, variant] of ['grunge', 'skater'].entries()) {
     await page.locator('.panel-tabs [data-panel=combinations]').click();
-    const family = page.getByRole('region', { name: 'Grunge / skater layering', exact: true });
+    const family = page.getByRole('region', { name: 'Skater fashion', exact: true });
     const card = family.locator(`[data-style="${variant}"]`);
     scores.push((await card.locator('.fashion-score').getAttribute('data-score'))!);
     await click(page, card);
@@ -77,6 +77,54 @@ test('one layered style keeps cargo and denim ratings, saves and AI scores indep
   for (const [index, key] of keys.entries()) {
     await expect(page.locator(`.saved-card button[data-personal-rating="${key}"]`)).toContainText(index ? '5/5' : '1/5');
   }
+});
+
+test('untucked Henley has its own image, rating and save and survives diary, calendar and comprehensive export', async ({ page }) => {
+  await page.goto('./'); await enter(page); await expect(current(page)).toBeEnabled();
+  const base = 'brown-waffle--blue-jeans';
+  for (const [index, variant] of ['texture', 'texture-untucked'].entries()) {
+    await page.locator('.panel-tabs [data-panel=combinations]').click();
+    const card = page.getByRole('region', { name: 'Henley casual', exact: true }).locator(`[data-style="${variant}"]`);
+    await click(page, card); await click(page, page.locator('#combination-preview'));
+    await expect(current(page)).toHaveAttribute('data-personal-rating', `${base}${index ? '--untucked' : ''}`);
+    await expect(page.locator('#look-photo img')).toHaveAttribute('src',
+      new RegExp(`combinations/${index ? 'untucked' : 'long'}/${base}\\.webp`));
+    await click(page, current(page)); await rate(page, index ? 5 : 1);
+    await click(page, page.locator('#save-look'));
+  }
+  await page.reload(); await enter(page); await expect(current(page)).toContainText('5/5');
+  await expect(page.locator('#current-description')).toContainText('Untucked');
+  await page.locator('[data-nav=tools]').click();
+  await fill(page, page.locator('#board-form input'), 'Untucked fixture');
+  await click(page, page.locator('#board-form button'));
+  await tool(page, 'diary');
+  await expect(page.locator('#diary-form [name=tuck]')).toHaveValue('untucked');
+  await fill(page, page.locator('#diary-form [name=date]'), '2020-01-01');
+  await click(page, page.getByRole('button', { name: 'Log this wear', exact: true, includeHidden: true }));
+  await click(page, page.getByRole('button', { name: 'Edit entry', exact: true, includeHidden: true }));
+  await expect(page.locator('#diary-form [name=tuck]')).toHaveValue('untucked');
+  await fill(page, page.locator('#diary-form textarea'), 'Still untucked.');
+  await click(page, page.getByRole('button', { name: 'Update wear entry', exact: true, includeHidden: true }));
+  await tool(page, 'daily');
+  await fill(page, page.locator('#plan-form [name=date]'), '2030-01-01');
+  await click(page, page.locator('#plan-form button'));
+  await expect(page.locator('.tool-message')).toHaveText('Changes kept in this browser.');
+  await page.locator('#export-data').click();
+  const pending = page.waitForEvent('download');
+  await page.locator('#download-preferences').click();
+  const filename = await (await pending).path();
+  if (!filename) throw new Error('No preference handoff download.');
+  const result = JSON.parse(await readFile(filename, 'utf8'));
+  expect(result.preferences.outfit.tuck).toBe('untucked');
+  expect(result.preferences.saved).toHaveLength(2);
+  expect(result.privateTools.ratings).toEqual({ [base]: 1, [`${base}--untucked`]: 5 });
+  for (const name of ['diary', 'plans', 'boards']) expect(result.privateTools[name][0].tuck).toBe('untucked');
+  expect(result.privateTools.diary[0].note).toBe('Still untucked.');
+  expect(result.inventory.some((g: { id: string }) => g.id === 'olive-ribbed')).toBe(false);
+  await page.getByRole('button', { name: 'Close export', exact: true }).click();
+  await page.reload(); await enter(page); await page.locator('[data-nav=saved]').click();
+  await expect(page.locator(`#saved-grid button[data-personal-rating="${base}"]`)).toContainText('1/5');
+  await expect(page.locator(`#saved-grid button[data-personal-rating="${base}--untucked"]`)).toContainText('5/5');
 });
 
 test('shared pictures keep separate personal ratings and private backups validate, restore and normalize older data', async ({ page }) => {

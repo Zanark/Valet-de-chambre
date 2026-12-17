@@ -1,4 +1,4 @@
-import { getGarment, outfitCombinations, outfitKey, ownedCombinations, recommendations, validOutfit, wardrobe, type Garment, type Mood, type Outfit, type Recommendation } from './wardrobe';
+import { getGarment, historicalGarments, outfitCombinations, outfitKey, outfitMode, recommendations, validOutfit, wardrobe, type Garment, type Mood, type Outfit, type Recommendation } from './wardrobe';
 export { outfitKey } from './wardrobe';
 
 export type WearEntry = Outfit & {
@@ -30,9 +30,10 @@ const text = (v: unknown, max = 1200): v is string => typeof v === 'string' && v
 const id = (v: unknown): v is string => text(v, 100) && /^[a-zA-Z0-9:_-]+$/.test(v);
 const record = (v: unknown): v is Record<string, unknown> => !!v && typeof v === 'object' && !Array.isArray(v);
 const list = (v: unknown, max: number, check: (v: unknown) => boolean): boolean => Array.isArray(v) && v.length <= max && v.every(check);
-const garmentId = (v: unknown): v is string => wardrobe.some(g => g.id === v);
+const supportedGarments = [...wardrobe, ...historicalGarments];
+const garmentId = (v: unknown): v is string => supportedGarments.some(g => g.id === v);
 const pairKeys = new Set(outfitCombinations().map(outfitKey));
-const ownedPairKeys = new Set(ownedCombinations().map(outfitKey));
+const ownedPairKeys = new Set(outfitCombinations().filter(o => outfitMode(o) === 'long' && !o.tuck).map(outfitKey));
 const hex = (v: unknown): v is string => typeof v === 'string' && /^#[\da-f]{6}$/i.test(v);
 export const photoData = (v: unknown): v is string => typeof v === 'string' && v.length <= 900_000
   && /^data:image\/(?:jpeg|png|webp);base64,[A-Za-z0-9+/]+={0,2}$/.test(v);
@@ -42,7 +43,7 @@ export function validateLife(value: unknown): LifeState {
     || !record(value.photos) || Object.keys(value.photos).length > 40
     || !Object.entries(value.photos).every(([key, data]) => id(key) && photoData(data))
     || !list(value.referenceColors, 5, hex)
-    || !list(value.laundry, wardrobe.length, garmentId)
+    || !list(value.laundry, supportedGarments.length, garmentId)
     || !list(value.blocked, pairKeys.size, v => typeof v === 'string' && pairKeys.has(v))
     || (value.ratings !== undefined && (!record(value.ratings) || Object.keys(value.ratings).length > pairKeys.size
       || !Object.entries(value.ratings).every(([key, rating]) => pairKeys.has(key)
@@ -57,7 +58,7 @@ export function validateLife(value: unknown): LifeState {
     || !list(value.capsules, 15, v => record(v) && id(v.id) && text(v.name, 100)
       && Number.isInteger(v.requested) && Number(v.requested) >= 1 && Number(v.requested) <= 14
       && Number.isInteger(v.possible) && Number(v.possible) >= 1 && Number(v.possible) <= ownedPairKeys.size
-      && list(v.garments, wardrobe.length, garmentId) && Array.isArray(v.outfits) && v.outfits.length <= 14
+      && list(v.garments, supportedGarments.length, garmentId) && Array.isArray(v.outfits) && v.outfits.length <= 14
       && v.outfits.length > 0 && v.outfits.length <= Number(v.requested)
       && new Set(v.outfits.filter(validOutfit).map(outfitKey)).size <= Number(v.possible)
       && v.outfits.every(o => validOutfit(o) && o.shortSleeveColor === undefined && ownedPairKeys.has(outfitKey(o))

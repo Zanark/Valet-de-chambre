@@ -92,7 +92,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,[t
 .style-art{width:min(100%,160px,calc((var(--screen-height,450px) - 170px)*.75));aspect-ratio:3/4;justify-self:center;overflow:clip}
 .style-art img{object-fit:cover}
 .style-info{display:flex;flex-direction:column;gap:5px;min-width:0;overflow-wrap:anywhere}
-.style-info strong{font:16px/1.3 Arial,sans-serif}
+.style-info>strong{font:16px/1.3 Arial,sans-serif}
 .style-info>span{font-size:13px;line-height:1.4}
 .style-info small{font-size:10px;line-height:1.4;letter-spacing:.03em}
 #stylist-pages{display:flex;flex-direction:column;gap:12px;flex:1;min-height:0}
@@ -310,7 +310,7 @@ input[type=checkbox],input[type=radio],input[type=range]{accent-color:var(--acce
 .style-card[aria-pressed=true]{border-color:var(--accent);background:var(--panel)}
 .style-art{width:min(100%,190px,calc((var(--screen-height,450px) - 190px)*.75));background:var(--photo)}
 .style-info{gap:6px}
-.style-info strong{font:400 23px/1.15 var(--font-display);letter-spacing:-.025em;color:var(--ink)}
+.style-info>strong{font:400 23px/1.15 var(--font-display);letter-spacing:-.025em;color:var(--ink)}
 .style-info>span{font-size:12px;line-height:1.5;color:var(--muted)}
 .style-info small{font-size:8px;line-height:1.5;letter-spacing:.09em;color:var(--accent)}
 .stylist-heading .eyebrow,.pairing-kicker,.mood-label{font-size:9px;letter-spacing:.14em}
@@ -404,7 +404,7 @@ dialog::backdrop{background:#171715c9}
  .garment-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 10px}.garment-card{padding:8px;gap:10px}
  .garment-info strong{font-size:21px}.filters{gap:20px}.filters button{font-size:14px}
  .garment-art{width:min(100%,calc((var(--screen-height,400px) - 128px)*.75))}
- .style-card{padding:9px;gap:10px}.style-info strong{font-size:22px}.style-info>span{font-size:12px}
+ .style-card{padding:9px;gap:10px}.style-info>strong{font-size:22px}.style-info>span{font-size:12px}
  #combination-pages{gap:14px 10px}.combination-note{font-size:12px;line-height:1.65}
  .combinations h2,.stylist-heading h2{font-size:36px}#recommendation h3{font-size:31px}
  .desk-heading{top:18px;left:20px;right:20px}.desk-heading .eyebrow{font-size:8px}.desk-heading>span{font-size:7px}
@@ -442,7 +442,7 @@ dialog::backdrop{background:#171715c9}
  .garment-grid{gap:10px}.garment-card{padding:6px;gap:12px;height:min(128px,var(--screen-height,180px))}
  .garment-art{width:auto;height:100%}.garment-info strong{font-size:22px}
  .style-card{padding:6px;height:min(120px,var(--screen-height,180px));gap:12px}.style-art{width:auto;height:100%}
- .style-info strong{font-size:21px}.style-info>span{font-size:11px}.style-info small{font-size:8px}
+ .style-info>strong{font-size:21px}.style-info>span{font-size:11px}.style-info small{font-size:8px}
  .combinations h2,.stylist-heading h2{font-size:30px}#recommendation h3{font-size:28px}
  .desk-heading{top:12px}.outfit-caption{bottom:76px}.outfit-caption h2{font-size:34px;margin:6px 0}.outfit-caption p:not(.eyebrow){font-size:9px}
  .look-bottom{bottom:12px;gap:16px;flex-direction:row}.look-bottom p{font-size:6px;max-width:65%}
@@ -460,12 +460,14 @@ dialog::backdrop{background:#171715c9}
 .style-family.has-variants{grid-column:1/-1}
 .style-family h3{font:400 clamp(22px,1.8vw,28px)/1.3 var(--font-display);letter-spacing:-.025em;margin:0 0 6px}
 .style-family .combination-note{font-size:12px;line-height:1.5;color:var(--muted)}
-.style-variants{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;align-items:start}
-.has-variants>.style-variants{grid-template-columns:repeat(2,minmax(0,1fr))}
+.style-variants{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;align-items:stretch}
+.has-variants>.style-variants{grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))}
 #combination-pages .style-card{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr;height:auto;align-items:start;gap:12px;padding:10px}
 #combination-pages .style-art{width:100%;height:auto;max-width:none;aspect-ratio:3/4;justify-self:stretch}
-#combination-pages .style-info{width:100%;padding:0}
-#combination-pages .style-info strong{font-size:clamp(18px,1.6vw,24px);line-height:1.25}
+#combination-pages .style-info{width:100%;height:100%;padding:0;gap:8px;text-align:left}
+#combination-pages .style-info>strong{font:600 16px/1.5 var(--font-body);letter-spacing:0}
+#combination-pages .style-info>span:not(.score-pair){font-size:14px;line-height:1.5}
+#combination-pages .style-info>small{font:400 12px/1.5 var(--font-body);letter-spacing:0;color:var(--muted)}
 #garments .garment-card{display:grid;height:auto;grid-template-rows:auto 1fr;gap:12px;padding:10px;align-content:start;align-items:start}
 #garments .garment-art{width:100%;max-width:none;height:auto;aspect-ratio:3/4;justify-self:stretch}
 #garments .garment-info{width:100%;padding:0}
@@ -608,6 +610,12 @@ button.personal-rating:disabled{opacity:.6;cursor:wait}
 .style-card .personal-rating{display:flex;flex-direction:row;align-items:baseline;gap:6px;margin-top:6px;padding:0;border:0}
 .style-card .personal-rating>strong{font-size:11px}
 .style-card .personal-rating>span{font-size:9px}
+#combination-pages .score-pair{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;width:100%;margin:auto 0 0;padding-top:12px}
+#combination-pages .fashion-score,#combination-pages .personal-rating{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:4px 8px;width:100%;margin:0;padding:0;border:0;text-align:left}
+#combination-pages .fashion-score>span,#combination-pages .personal-rating>span{font:500 12px/1.5 var(--font-body);letter-spacing:0}
+#combination-pages .fashion-score>strong,#combination-pages .personal-rating>strong{font:600 20px/1.5 var(--font-body);letter-spacing:-.025em;white-space:nowrap}
+#combination-pages .fashion-score>strong>small{font:400 11px/1.5 var(--font-body);letter-spacing:0}
+#combination-pages .fashion-score>em,#combination-pages .personal-rating>em{grid-column:1/-1;font:400 11px/1.5 var(--font-body);letter-spacing:0;color:var(--muted)}
 #personal-rating-dialog{position:fixed;inset:0;width:min(540px,calc(100vw - 24px));height:fit-content;min-height:0;max-height:calc(100dvh - 24px);margin:auto;padding:26px;background:#f4f0e8;color:#171715;border:1px solid #c6bbaa;overflow:auto;overscroll-behavior:contain}
 #personal-rating-dialog::backdrop{background:#171715b8}
 #personal-rating-dialog .rating-close{display:flex;justify-content:end;margin:0 0 12px}

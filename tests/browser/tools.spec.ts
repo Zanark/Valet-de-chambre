@@ -180,7 +180,7 @@ test('purchase comparison remains conditional and does not invent owned garments
   await expect(page.locator('.tool-callout')).toContainText('Probably skip');
   await expect(page.locator('.tool-callout')).toContainText('Cloud white long sleeve');
   await expect(page.locator('.tool-card')).toHaveCount(2);
-  await page.locator('.tabs [data-nav=studio]').click(); await expect(page.locator('.garment-card')).toHaveCount(10);
+  await page.locator('.tabs [data-nav=studio]').click(); await expect(page.locator('.garment-card')).toHaveCount(9);
 });
 
 test('backup screens restore valid private records and reject remote-image replacement', async ({ page }) => {

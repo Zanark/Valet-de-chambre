@@ -1,5 +1,5 @@
 [![VALET de CHAMBRE. At your service. Enter the wardrobe.](docs/assets/readme/01-cover.webp)](https://zanark.github.io/Valet-de-chambre/)
-[![The collection: eight owned long sleeves and two lowers.](docs/assets/readme/02-collection.webp)](https://zanark.github.io/Valet-de-chambre/)
+[![Earlier Collection layout; the previously inferred green piece is no longer owned inventory.](docs/assets/readme/02-collection.webp)](https://zanark.github.io/Valet-de-chambre/)
 [![The colour stories: four illustrative outfit palettes.](docs/assets/readme/03-lookbook.webp)](https://zanark.github.io/Valet-de-chambre/)
 [![Everyday rituals: six browser-local wardrobe tools.](docs/assets/readme/04-rituals.webp)](https://zanark.github.io/Valet-de-chambre/)
 [![Inside the atelier: open the readable guide, engineering book and development diary.](docs/assets/readme/05-atelier.webp)](docs/README.md)

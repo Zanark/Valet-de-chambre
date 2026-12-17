@@ -138,7 +138,14 @@
       "issue": "https://github.com/Zanark/Valet-de-chambre/issues/20",
       "number": 20,
       "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhSbBT4",
-      "bodyHash": "e899553fa046182bb59e49f3db87430792e006371d6d42aecde86eaa0d2785c7",
+      "bodyHash": "0ee12b94caa76171eb7050cfa5379d2a206e633097f88cab89532a7b47213da5",
+      "status": "In Progress"
+    },
+    "22_COMBINE_CARD_READABILITY.todo": {
+      "issue": "https://github.com/Zanark/Valet-de-chambre/issues/21",
+      "number": 21,
+      "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhSb4vQ",
+      "bodyHash": "73fc104ea40ebc95e858c9f90d5d26e31b396f221b2ae887a9dbad9b8b652261",
       "status": "In Progress"
     }
   },

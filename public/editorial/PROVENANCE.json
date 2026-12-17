@@ -1,5 +1,14 @@
 {
-  "edition": "issue-07-separated-studio",
+  "edition": "issue-08-untucked-and-ownership-correction",
+  "untuckedStudies": {
+    "date": "2026-12-17",
+    "request": "Additional untucked variants within existing casual styles; brown waffle Henley may remain distinct after denim research. The owner explicitly denies green full-sleeve ownership.",
+    "generation": "Two successful generation/edit calls using only existing fictional outfit illustrations as references. Four figures per alpha sheet; six approved smooth/brown-waffle/silver-rib subjects retained. The two olive subjects are excluded.",
+    "processing": "scripts/render-untucked-previews.py frames complete source alpha components and locally recolours smooth shirts into five established tee colours. The temporary bright-green recolouring key is not inventory and is never published in final previews or public production sources; smooth public sources are white.",
+    "outputs": "Fourteen new600x800 RGBA free-hem previews;160 historical previews remain unchanged. The combined manifest covers174 pictures and192 compatible identities. Exact extension receipt: combinations/sources/untucked-sources.json.",
+    "review": "One fourteen-image local contact sheet actually inspected for complete silhouettes, visible untucked hems and established colours. Protected samples, mask bounds and outside-cloth invariance checked. This is not owner appearance acceptance, exact garment reconstruction or real fit evidence.",
+    "ownership": "Seven current owned tops and two lowers. Previously inferred olive ownership withdrawn; historical identities/assets retained only for old private records, visibly labelled."
+  },
   "created": "2026-12-16",
   "updated": "2026-12-17",
   "futureCastingDirection": {
@@ -130,7 +139,7 @@
       "derivatives": ["charcoal-tee.webp", "white-tee.webp", "sand-tee.webp", "lilac-tee.webp", "red-tee.webp", "blue-jeans.webp", "black-cargos.webp"]
     }
   ],
-  "inventoryBoundary": "Eight confirmed long-sleeve tops and two confirmed lowers: ten owned garments, sixteen pairs. Only the original five tops are known L. New textured top and lower sizes remain unknown. The illustrated charcoal short-sleeve outer, white sneakers and reference watch do not establish additional ownership.",
+  "inventoryBoundary": "Seven current owned long-sleeve tops and two lowers: nine owned garments, fourteen base pairs. Only the original five tops are known L. Brown-waffle, grey-ribbed and lower sizes remain unknown. Previously inferred olive ownership is withdrawn, not a new owned green garment. Old olive illustrations remain historical references. All short-sleeve colours, white sneakers and reference watch do not establish ownership.",
   "layeredStudies": {
     "created": "2026-12-16",
     "script": "scripts/render-layered-previews.py",

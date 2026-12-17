@@ -72,7 +72,7 @@ test('frost actually softens backdrop pixels while sharp ink retains contrast in
     expect(Math.abs(right![0]! - left![0]!)).toBeGreaterThan(50);
     expect(Math.abs(after![0]! - before![0]!)).toBeLessThan(4);
     await page.locator('#search').fill('ribbed');
-    await expect(page.locator('#garments .garment-card')).toHaveCount(2);
+    await expect(page.locator('#garments .garment-card')).toHaveCount(1);
     await page.locator('#search').fill('');
   }
 });
@@ -120,7 +120,7 @@ test('solid fallback, reduced transparency, forced colors and reduced motion rem
   expect((await material(page)).filter).toBe('none');
   await page.locator('#search').focus(); await expect(page.locator('#search')).toBeFocused();
   await page.locator('.panel-tabs [data-panel=combinations]').click();
-  await expect(page.locator('#combination-pages .style-card')).toHaveCount(8);
+  await expect(page.locator('#combination-pages .style-card')).toHaveCount(14);
   await bounds(page);
 });
 

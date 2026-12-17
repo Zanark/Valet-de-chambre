@@ -380,12 +380,15 @@ so adding another pair of trousers also added another apparent style.
 `FashionDirection` now owns a `variants` array. The family supplies one named
 section, heading and description; each `FashionVariant` supplies an existing
 outfit button, its image and its exact selection. The same rule joins the
-plain-top and waffle-top trouser swaps. Five family headings organize all
-eight examples; no example disappears and no new drop-down is introduced.
+plain-top and waffle-top trouser swaps. That first candidate organized eight
+examples under five headings. Later owner feedback rejected the remaining
+crew-neck colour/texture subdivisions as well. The current three families
+are layered, single-top casual and Henley casual; the last distinction was
+explicitly allowed by the owner after checking Henley/denim advice.
 This organizes authored gallery examples, not a new automatic classifier
 for every historical or manually selected outfit.
 
-**Worked example:** select the cargo variant under Grunge / skater layering.
+**Worked example:** select the cargo variant under Skater fashion.
 The selected state still contains the white inner, black cargos and unknown
 reference outer. Select its denim neighbour: the family heading stays the
 same, but the bottom and exact outfit key change. Save both. They produce two
@@ -400,6 +403,35 @@ trousers does not preserve the layered composition. The owner's rule works
 in one direction: trousers alone are not a new style; shared trousers do
 not make every composition the same style. No storage schema or eligibility
 change is needed. See S35 and the [classification correction](../../STYLE-DIRECTIONS.md#one-style-different-trousers).
+
+The next retry changes construction rather than trousers: wear the brown
+Henley untucked over the same jeans. A shared family is still correct, but
+reusing the tucked image or preference key is not. Optional `tuck: 'untucked'`
+adds `--untucked` only to the new key; absent fields retain old identities.
+The image resolver selects an actual generated free-hem silhouette, and
+the score lookup selects an independently authored assessment. `wear`, the
+Collection transition and hidden diary/calendar fields must carry the
+property; a type addition alone would silently lose it at those boundaries.
+
+Now change a fact rather than a style: the owner denies green full-sleeve
+ownership. Remove the inferred olive item from the current `wardrobe`, but
+retain it in `historicalGarments` for decoding earlier records. Validation
+answers "can this old record be read?"; recommendation eligibility answers
+"may this be proposed as owned now?" They are different questions. Old
+capsules, photos and ratings must not be deleted to make the new inventory
+look tidy. The retained score becomes a visibly ownership-withdrawn reference.
+See S36 for the bounded image review, research and resulting current contract.
+
+The following card-readability correction exposes another ownership boundary:
+a title selector should own the title, not every nested `strong` element.
+The old descendant rule reached both assessment values. Scope it to the
+direct heading, then give each assessment a two-column label/value grid.
+Text, image and label edges can share a coordinate without forcing personal
+and AI scores into one badge. At a narrow width, retry with one comfortable
+card column rather than shrinking the explanation. Actual computed fonts,
+text overflow and edge positions complement keyboard/scroll checks; they
+do not establish human appearance approval. See
+[the readable-card case](../../COMBINE-CARD-READABILITY.md).
 
 <a id="ch06-q11"></a>
 **CH06-Q11.** Two variants share one style heading. Should saving or rating

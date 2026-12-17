@@ -1,5 +1,28 @@
 # The Copilot fashion edit
 
+## Current extension: untucked, not a copied assessment
+
+`valet-fashion-v2-untucked` retains the original 160-image ledger and adds
+fourteen independently authored free-hem compositions in `untuckedReviews`.
+Seven current owned tops times two trousers yield fourteen new pictures;
+174 pictures now cover 192 compatible current/historical identities.
+The new evidence is metadata-led plus one actually inspected fourteen-image
+contact sheet, not a new inspection of all historical imagery. Ties are
+legitimate: changing a hem need not force a different total, but it does
+require its own reasoning and image identity. Generated faces, pose and
+lighting still earn no points.
+
+Green full-sleeve ownership was explicitly denied. Historical olive
+illustrations keep their prior component points but now say **Historical
+reference / ownership withdrawn**, never **Owned pairing**. Fresh owned
+recommendations exclude that item: ten approved bases out of fourteen owned
+pairs, not the original twelve out of sixteen. Old ratings, saves, capsule
+backups and wear records remain readable. The ownership correction changes
+eligibility deliberately; the score extension itself does not rerank it.
+See [the current directions and research](STYLE-DIRECTIONS.md).
+
+The following describes the original v1 scoring milestone.
+
 The later [personal-rating option](PERSONAL-OUTFIT-RATINGS.md) adds an
 independent browser-private 1-5 preference. It does not recalculate this
 100-point rubric, silently change recommendations or backdate judgments.

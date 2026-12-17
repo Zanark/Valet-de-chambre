@@ -1,0 +1,215 @@
+{
+  "edition": "untucked-v1-2026-12-17",
+  "outputSize": [
+    600,
+    800
+  ],
+  "method": "Six approved subjects from two generated alpha sheets; actual free hems, alpha-component framing and local smooth-shirt recolouring. Only final owned colours are published; two unconfirmed olive subjects are excluded.",
+  "ownership": "Nine current owned pieces; olive ownership withdrawn. Footwear and fictional models are illustrative, not inventory or fit evidence.",
+  "sourceSheetSha256": [
+    "7dc50ca9321374b50662cbd352bc3a840f8132b08981387dfcb493e2dc374da8",
+    "9b3ace40ec434e80c901c2ebc1845475b2755b4e81206a393867d145e1a02a47"
+  ],
+  "outputs": [
+    {
+      "path": "untucked/charcoal-tee--blue-jeans.webp",
+      "sha256": "1ea66299a9c48e29c0ec74bac0fdebfbf3d09c4a9cc2655a4c718ec62032e62c",
+      "source": "untucked--smooth--blue-jeans"
+    },
+    {
+      "path": "untucked/white-tee--blue-jeans.webp",
+      "sha256": "9cc1ba5e5fe2d29357b4cce6205408fdbdbddcaf575f9b09c92d9f974afc8398",
+      "source": "untucked--smooth--blue-jeans"
+    },
+    {
+      "path": "untucked/sand-tee--blue-jeans.webp",
+      "sha256": "ef96bed758238a7bf72bdd788781b1910f7f825b4a3dfe955cbdc19e3007c5ab",
+      "source": "untucked--smooth--blue-jeans"
+    },
+    {
+      "path": "untucked/lilac-tee--blue-jeans.webp",
+      "sha256": "1291c351a9e90c0efeb38228dcc6a8283e52e6946386d1f5ecd174e264e0674f",
+      "source": "untucked--smooth--blue-jeans"
+    },
+    {
+      "path": "untucked/red-tee--blue-jeans.webp",
+      "sha256": "327ad181162c6ce687b4b9678adf5c0152952554fd2455a20f0b8aa55954110c",
+      "source": "untucked--smooth--blue-jeans"
+    },
+    {
+      "path": "untucked/charcoal-tee--black-cargos.webp",
+      "sha256": "160cffa5f4fc37db6cc9f7a29b02ea4e98a61953e67d8bf88d23c2170a2f7014",
+      "source": "untucked--smooth--black-cargos"
+    },
+    {
+      "path": "untucked/white-tee--black-cargos.webp",
+      "sha256": "8d55925728f519c83299dcf1130e91b5e3044e2dafdbbab28cf66311581d99ac",
+      "source": "untucked--smooth--black-cargos"
+    },
+    {
+      "path": "untucked/sand-tee--black-cargos.webp",
+      "sha256": "afe08399a6f66bc581e35ddf735ee6ca8f213e065381db2cfeb509e2bad170a9",
+      "source": "untucked--smooth--black-cargos"
+    },
+    {
+      "path": "untucked/lilac-tee--black-cargos.webp",
+      "sha256": "f4654c6ac47ad72f4b68f144ea8cba6476ea622b4a80871307e6f1684d36f975",
+      "source": "untucked--smooth--black-cargos"
+    },
+    {
+      "path": "untucked/red-tee--black-cargos.webp",
+      "sha256": "afd23efd6ea810f8b449aedc491cb00c9c42c024f9211bf50c3a0f9b999a1b4b",
+      "source": "untucked--smooth--black-cargos"
+    },
+    {
+      "path": "untucked/brown-waffle--blue-jeans.webp",
+      "sha256": "4634550f543f1d5ebb8aaec4af5d92070cefb6cd1f90e520e11b2d978e4c9a58",
+      "source": "untucked--brown-waffle--blue-jeans"
+    },
+    {
+      "path": "untucked/brown-waffle--black-cargos.webp",
+      "sha256": "0fe01a63671bb9a1d4204cc71a930cf980861685c1a386743787ef4f1d711956",
+      "source": "untucked--brown-waffle--black-cargos"
+    },
+    {
+      "path": "untucked/grey-ribbed--blue-jeans.webp",
+      "sha256": "4ac6e7f949ccd32833b451df541ea802f3330ef0c385ccb92920f033ba90661f",
+      "source": "untucked--grey-ribbed--blue-jeans"
+    },
+    {
+      "path": "untucked/grey-ribbed--black-cargos.webp",
+      "sha256": "f6f59ca1f21bdca3f1490e1102c7d6af1f232611d11a94460daac04aad23f753",
+      "source": "untucked--grey-ribbed--black-cargos"
+    }
+  ],
+  "maskChecks": [
+    {
+      "source": "untucked--smooth--blue-jeans",
+      "image": "sources/untucked--smooth--blue-jeans.webp",
+      "personMask": "sources/untucked--smooth--blue-jeans-person.png",
+      "clothMasks": [
+        "sources/untucked--smooth--blue-jeans-cloth.png"
+      ],
+      "protectedSamples": [
+        [
+          282,
+          93
+        ],
+        [
+          284,
+          547
+        ]
+      ],
+      "positiveSamples": [
+        [
+          300,
+          232
+        ]
+      ],
+      "outsideClothUnchanged": true,
+      "alphaOutsidePersonZero": true
+    },
+    {
+      "source": "untucked--smooth--black-cargos",
+      "image": "sources/untucked--smooth--black-cargos.webp",
+      "personMask": "sources/untucked--smooth--black-cargos-person.png",
+      "clothMasks": [
+        "sources/untucked--smooth--black-cargos-cloth.png"
+      ],
+      "protectedSamples": [
+        [
+          302,
+          94
+        ],
+        [
+          247,
+          459
+        ]
+      ],
+      "positiveSamples": [
+        [
+          299,
+          234
+        ]
+      ],
+      "outsideClothUnchanged": true,
+      "alphaOutsidePersonZero": true
+    },
+    {
+      "source": "untucked--brown-waffle--blue-jeans",
+      "image": "sources/untucked--brown-waffle--blue-jeans.webp",
+      "personMask": "sources/untucked--brown-waffle--blue-jeans-person.png",
+      "clothMasks": [],
+      "protectedSamples": [
+        [
+          292,
+          88
+        ],
+        [
+          298,
+          546
+        ]
+      ],
+      "positiveSamples": [],
+      "outsideClothUnchanged": true,
+      "alphaOutsidePersonZero": true
+    },
+    {
+      "source": "untucked--brown-waffle--black-cargos",
+      "image": "sources/untucked--brown-waffle--black-cargos.webp",
+      "personMask": "sources/untucked--brown-waffle--black-cargos-person.png",
+      "clothMasks": [],
+      "protectedSamples": [
+        [
+          317,
+          91
+        ],
+        [
+          277,
+          486
+        ]
+      ],
+      "positiveSamples": [],
+      "outsideClothUnchanged": true,
+      "alphaOutsidePersonZero": true
+    },
+    {
+      "source": "untucked--grey-ribbed--blue-jeans",
+      "image": "sources/untucked--grey-ribbed--blue-jeans.webp",
+      "personMask": "sources/untucked--grey-ribbed--blue-jeans-person.png",
+      "clothMasks": [],
+      "protectedSamples": [
+        [
+          306,
+          90
+        ],
+        [
+          324,
+          555
+        ]
+      ],
+      "positiveSamples": [],
+      "outsideClothUnchanged": true,
+      "alphaOutsidePersonZero": true
+    },
+    {
+      "source": "untucked--grey-ribbed--black-cargos",
+      "image": "sources/untucked--grey-ribbed--black-cargos.webp",
+      "personMask": "sources/untucked--grey-ribbed--black-cargos-person.png",
+      "clothMasks": [],
+      "protectedSamples": [
+        [
+          297,
+          91
+        ],
+        [
+          332,
+          468
+        ]
+      ],
+      "positiveSamples": [],
+      "outsideClothUnchanged": true,
+      "alphaOutsidePersonZero": true
+    }
+  ]
+}

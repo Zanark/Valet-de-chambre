@@ -6,11 +6,11 @@ source hashes; this register explains what those bytes support and do not suppor
 
 | ID | Source | Supports | Limit |
 |---|---|---|---|
-| S01 | `src/wardrobe.ts`: wardrobe, ownedCombinations, recommendations, describeOutfit, validOutfit | Ten owned records, sixteen possible/twelve curated pairs, explicit review status, unknown sizes and authored explanations | No scientific color, attractiveness or fit guarantee |
+| S01 | `src/wardrobe.ts`: wardrobe, ownedCombinations, recommendations, describeOutfit, validOutfit | Nine current owned records, fourteen possible/ten curated base pairs, separate historical references, unknown sizes and authored explanations | No scientific color, attractiveness or fit guarantee |
 | S02 | `src/main.ts`: wear, renderRecommendation, persist, photograph and image error handler | Magazine entry, selection-dependent palette preview, tabs and visible failures | A DOM update or realistic picture is not a physical fit check |
 | S03 | `src/studio.ts`: clothSurface, createFigure, setOutfit | Historical V1 ring meshes, named bones and ownership | Parked; not imported by the current UI |
 | S04 | `src/storage.ts`: loadPreferences, savePreferences | Validated browser-local preferences and surfaced errors | No cross-tab reconciliation or cross-device sync |
-| S05 | `tests/wardrobe.test.ts` | Inventory, all sixteen pairs, filters and storage failure cases | Bounded unit evidence |
+| S05 | `tests/wardrobe.test.ts` | Current inventory/base pairs, historical decoding, exact untucked identities, filters and storage failures | Bounded unit evidence |
 | S06 | `tests/browser/studio.spec.ts` | Cover/favicon responses, changing preview, selection, persistence, bounded viewport, keyboard and image/storage failures | Emulated mobile viewport, not a physical phone fleet |
 | S07 | `.github/workflows/pages.yml`, `vite.config.ts` | Public base path, predeploy checks, dist-only publication | Actual run status must be read independently |
 | S08 | `TODO/01_WARDROBE_STUDIO.todo` through `03_DEPLOYMENT.todo`, `docs/DELIVERY.md` | Recorded milestone evidence and remaining limits | Human acceptance stays distinct |
@@ -28,7 +28,26 @@ images. Reference image files and raw chat are deliberately omitted from the
 public corpus; public facts are the garment descriptions and explicit V1 limits.
 No private cross-project architecture or social content is a source.
 
-S35 - Style families and outfit variants, 17 December 2026, local cutoff
+S36 - Owner-directed families, untucked composition and withdrawn ownership,
+17 December 2026: `src/wardrobe.ts`, `src/fashion.ts`, `src/main.ts`,
+`src/life.ts`, `src/tools.ts`, the fashion-score ledger/lookup, affected
+unit/browser cases and `scripts/render-untucked-previews.py` support three
+families, an additive untucked key/image and historical-reference decoding
+separate from current ownership. `docs/STYLE-DIRECTIONS.md` records two fully
+read Henley/denim guides and their fit limits. Two generated alpha sheets
+yield six approved sources and fourteen owned-colour previews; two olive
+subjects are excluded. One private fourteen-picture contact sheet was
+actually inspected. This is not exact garment or owner-appearance acceptance.
+Build and35 units pass at the initial checkpoint; first browser run exposes
+stale inventory/gallery fixture counts and an unscoped new rating locator.
+At the later19:50 checkpoint, final Skater fashion wording, build/35 units/
+all57 local Edge cases pass together. The readability guide and scoped CSS/
+browser regression explain the nested-strong cascade failure and verify every
+card across four viewports/two themes. One additional private contact is
+inspected for typography; desktop lazy images had not settled there.
+Public qualification, owner acceptance and renewed PDF review remain separate.
+
+S35 - Historical first style-family correction, 17 December 2026, local cutoff
 18:57 IST: `src/fashion.ts`'s `FashionDirection`/`FashionVariant`,
 the family markup and existing selection in `src/main.ts`,
 `src/viewport.css`, the affected domain/Combine/personal-rating regressions

@@ -1,5 +1,5 @@
 import './style.css';
-import { wardrobe, getGarment, recommendations, randomRecommendation, describeOutfit, outfitImage, outfitKey, outfitLabel, outfitMode, shortSleeveReference, type Category, type Mood, type Outfit } from './wardrobe';
+import { wardrobe, historicalGarments, getGarment, recommendations, randomRecommendation, describeOutfit, outfitImage, outfitKey, outfitLabel, outfitMode, shortSleeveReference, type Category, type Mood, type Outfit } from './wardrobe';
 import { fashionDirections } from './fashion';
 import { scoreBadge, scoreBreakdown } from './fashion-score';
 import { personalRatingBadge, setupPersonalRatings } from './personal-ratings';
@@ -89,7 +89,7 @@ app.innerHTML = `
                 <p class="eyebrow">CHOOSE A FASHION DIRECTION</p><h2 id="combination-title">Find your <em>style.</em></h2>
                 <p class="combination-note">Layering leads the edit: half sleeve over full sleeve. Cargo and denim choices sit within the same style, not separate styles.</p>
                 <p class="combination-note" id="combination-summary" aria-live="polite"></p>
-                ${fashionDirections.map(style => `<section class="style-family${style.variants.length > 1 ? ' has-variants' : ''}" data-style-family="${style.id}" aria-labelledby="style-${style.id}-title"><header><h3 id="style-${style.id}-title">${style.name}</h3><p class="combination-note">${style.note}</p></header><div class="style-variants">${style.variants.map(variant => `<button class="style-card" data-style="${variant.id}" aria-pressed="false" aria-label="${style.name}. ${variant.name}. ${style.note}"><span class="style-art">${photograph(outfitImage(variant.outfit), `Fictional ${style.name}, ${variant.name.toLowerCase()} illustration`, 'loading="lazy" width="600" height="800"')}</span><span class="style-info"><strong>${variant.name}</strong><span>${getGarment(variant.outfit.bottomId).name}</span><small>${variant.outfit.layered ? 'LAYERED VARIANT / OUTER COLOUR UNCONFIRMED' : 'COLOUR-REVIEWED / OWNED PIECES'}</small></span></button>`).join('')}</div></section>`).join('')}
+                ${fashionDirections.map(style => `<section class="style-family${style.variants.length > 1 ? ' has-variants' : ''}" data-style-family="${style.id}" aria-labelledby="style-${style.id}-title"><header><h3 id="style-${style.id}-title">${style.name}</h3><p class="combination-note">${style.note}</p></header><div class="style-variants">${style.variants.map(variant => `<button class="style-card" data-style="${variant.id}" aria-pressed="false" aria-label="${style.name}. ${variant.name}. ${getGarment(variant.outfit.bottomId).name}. ${style.note}"><span class="style-art">${photograph(outfitImage(variant.outfit), `Fictional ${style.name}, ${variant.name.toLowerCase()} illustration`, 'loading="lazy" width="600" height="800"')}</span><span class="style-info"><strong>${variant.name}</strong><span>${getGarment(variant.outfit.bottomId).name}</span><small>${variant.outfit.layered ? 'Layered reference; outer colour unconfirmed' : `Owned pieces; shirt ${variant.outfit.tuck ? 'untucked' : 'tucked'}`}</small></span></button>`).join('')}</div></section>`).join('')}
                 <p class="combination-note" id="combination-pending">The pictured half sleeve illustrates the silhouette, not an owned colour. Layering is available; complete colour review awaits your actual outer. Short-only studies remain in your archive.</p>
               </div>
               <button class="primary-button" id="combination-preview">See this look &rarr;</button>
@@ -109,8 +109,8 @@ app.innerHTML = `
   </div>
   <div class="toast" id="toast" role="status" hidden></div>
   <dialog id="about-dialog" aria-labelledby="about-title"><button class="close-dialog" aria-label="Close information">&times;</button><div id="about-pages"><p class="eyebrow">A NOTE FROM THE EDITOR</p><h2 id="about-title">Your wardrobe.<br><em>A new perspective.</em></h2>
-    <p>${wardrobe.length} owned pieces: eight long sleeves, washed blue jeans and black cargos. The original five tops are L; the three new textured tops and both lower sizes are unknown.</p>
-    <p>Grunge/skater-inspired half-over-full layering leads five visual style families. Cargo and denim outfit variants share one style heading; changing trousers alone does not create another style. The eight example outfits keep their own scores and personal ratings. Twelve of the sixteen possible owned pairs are current colour-reviewed bases. Four softer or flatter pairings are held from this contrast-first edit, not declared universally wrong. Ranking is editorial, not an attractiveness percentage or scientific guarantee.</p>
+    <p>${wardrobe.length} owned pieces: seven long sleeves, washed blue jeans and black cargos. The original five tops are L; the two textured tops and both lower sizes are unknown. The previously inferred olive-green top is withdrawn from inventory; older private records remain readable as references.</p>
+    <p>Three directions: your primary Skater fashion with half-over-full layering, single-top crew-neck casual, and brown waffle Henley casual. Colour, trouser and tucked/untucked changes are variants, not new styles. Ten of fourteen owned base pairs are current colour-reviewed picks; four softer or flatter pairings are held from this edit, not declared universally wrong. Untucked variants have separate previews, assessments and personal ratings. Automatic recommendations retain the tucked-base edit. Ranking is editorial, not an attractiveness percentage or scientific guarantee.</p>
     <p>Today's random recommendation draws from those twelve bases, alone or layered, without immediately repeating an outfit. Layered ideas are conditional: the half-sleeve garment and colours have not been supplied, and the picture does not confirm ownership. No half-sleeve colours are assumed. Earlier studies, manual choices and saved packing snapshots remain readable.</p>
     <p>Fashion scores are current AI-authored editorial assessments made in Copilot using a five-part 100-point rubric, not live inference or attractiveness percentages. Open the score on the outfit desk or random pick for the breakdown. Reference-only scores assess the depicted short-sleeve palette, not your unknown actual garment. Scores do not change recommendation eligibility or historical records.</p>
     <p>The realistic adults are fictional AI-generated models. The current single and layered sources follow the requested dusky/brown-skinned Indian adult casting. Native textured studies retain generated waffle/rib pixels; masked palette derivatives change only selected cloth. Transparent subjects, separate studio backdrops and shadows now replace the flattened grey preview. Mouse movement adjusts the studio treatment; touch and reduced motion keep a static light. This is display exposure and compositing, not physical 3D relighting or animated body poses. These are approximate illustrations, not photographs of your actual garments, personal likenesses, try-ons or evidence of fit. Changing an outfit makes no generation calls. Source production used an image-generation tool, not local inference or verified free credits.</p>
@@ -238,6 +238,7 @@ function renderRecommendation(): void {
 function renderOutfit(): void {
   const look = describeOutfit(preferences.outfit);
   const mode = outfitMode(look);
+  const withdrawn = historicalGarments.some(g => g.id === look.topId);
   document.querySelector<HTMLInputElement>('#lock-piece')!.disabled = mode === 'short';
   document.querySelector('#current-title')!.textContent = look.title;
   document.querySelector('#look-rating')!.innerHTML = scores(look, true);
@@ -245,9 +246,9 @@ function renderOutfit(): void {
   document.querySelector<HTMLElement>('.outfit-desk')!.dataset.bottom = look.bottomId;
   document.querySelector<HTMLElement>('.outfit-desk')!.dataset.mode = mode;
   document.querySelector<HTMLElement>('.outfit-desk')!.dataset.stylingStatus = look.status;
-  document.querySelector('#look-mode')!.textContent = look.status === 'recommended' ? 'COLOUR-REVIEWED / ONE OWNED TOP'
+  document.querySelector('#look-mode')!.textContent = withdrawn ? 'HISTORICAL REFERENCE / OWNERSHIP WITHDRAWN' : look.status === 'recommended' ? 'COLOUR-REVIEWED / ONE OWNED TOP'
     : look.status === 'held' ? 'MANUAL SELECTION / NOT A STYLIST PICK' : mode === 'layered' ? 'YOUR PRIMARY STYLE / TWO-TOP LAYERING' : 'SHORT-SLEEVE REFERENCE';
-  document.querySelector('#look-disclosure')!.textContent = look.status === 'recommended'
+  document.querySelector('#look-disclosure')!.textContent = withdrawn ? look.reason : look.status === 'recommended'
     ? 'AUTHORED COLOUR EDIT / FICTIONAL APPROXIMATION, NOT YOUR EXACT GARMENTS OR FIT. FOOTWEAR: REFERENCE.'
     : look.status === 'held' ? `NOT A CURRENT RECOMMENDATION / ${look.reason}`
       : `${mode === 'layered' ? 'LAYERING' : 'SHORT-SLEEVE'} REFERENCE / HALF-SLEEVE GARMENT & COLOURS NOT SUPPLIED. COMPLETE PALETTE UNCONFIRMED.`;
@@ -280,7 +281,8 @@ function renderCombinations(): void {
 function wear(outfit: Outfit): void {
   preferences.outfit = { topId: outfit.topId, bottomId: outfit.bottomId,
     ...(outfit.layered !== undefined ? { layered: outfit.layered } : {}),
-    ...(outfit.shortSleeveColor ? { shortSleeveColor: outfit.shortSleeveColor } : {}) };
+    ...(outfit.shortSleeveColor ? { shortSleeveColor: outfit.shortSleeveColor } : {}),
+    ...(outfit.tuck ? { tuck: outfit.tuck } : {}) };
   if (outfit.topId === shortSleeveReference.id) {
     locked = undefined; document.querySelector<HTMLInputElement>('#lock-piece')!.checked = false;
   } else if (locked) locked.id = outfit.topId;
@@ -339,7 +341,8 @@ app.addEventListener('click', (event) => {
   if (button.dataset.garment) {
     const item = getGarment(button.dataset.garment);
     wear(item.category === 'top' ? { topId: item.id, bottomId: preferences.outfit.bottomId,
-      ...(preferences.outfit.layered ? { layered: true as const } : {}) }
+      ...(preferences.outfit.layered ? { layered: true as const } : {}),
+      ...(preferences.outfit.tuck ? { tuck: preferences.outfit.tuck } : {}) }
       : { ...preferences.outfit, bottomId: item.id });
   }
   if (button.dataset.style) {

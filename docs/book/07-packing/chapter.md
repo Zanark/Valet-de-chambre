@@ -1,7 +1,7 @@
 <a id="ch07"></a>
 # 7. A small suitcase is a flow problem
 
-**Question:** Can ten garments really cover the requested trip under the
+**Question:** Can nine garments really cover the requested trip under the
 stated wear limits?
 
 Learn how exhaustive subset search and a small residual network answer that
@@ -10,13 +10,14 @@ an incomplete trip is complete.
 
 ## Separate choosing pieces from assigning days
 
-A capsule has two decisions. First choose a subset of the ten owned pieces
+A capsule has two decisions. First choose a subset of the nine current owned pieces
 whose count is within the packing limit. Then assign compatible top-bottom
 pairs, respecting per-top and per-bottom wear budgets. Laundry, blocked pairs
 and style filter the choices before packing. Identical outfits can repeat
 only when explicitly permitted. No automatic laundry cycle is inferred.
 
-There are now `2^10 - 1 = 1023` nonempty subsets (formerly 127), so enumerating them remains a simpler
+There are now `2^9 - 1 = 511` nonempty subsets, compared with1023 before the
+olive-ownership correction, so enumerating them remains a simpler
 choice than a general optimization service. Each subset is evaluated exactly
 within this tiny model. The preferred result maximizes covered days, then
 minimizes packed pieces, then maximizes the number of distinct compatible

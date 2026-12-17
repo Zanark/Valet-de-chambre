@@ -1,0 +1,35 @@
+# Readable, aligned Combine cards
+
+Status: IN_PROGRESS
+Milestone: Consistent image-edge captions and legible, aligned assessment rows
+Dependencies: 21 style families and untucked outfit variants
+Purpose: Correct the owner's rejected scattered, tiny and difficult-to-read Combine card text.
+Tasks:
+- Scope heading typography to the direct heading, not nested score values.
+- Align captions and both assessment labels to the image's left edge.
+- Put assessment values on the same right edge with distinct readable labels.
+- Use comfortable body-family type and sentence-case composition notes.
+- Let narrow galleries use one comfortable card column instead of squeezing.
+- Preserve translucent materials, scrolling, keyboard selection and exact scores.
+- Maintain teaching/story sources, qualify, publish and verify.
+Acceptance criteria:
+- No centered personal rating or extra inset score label.
+- Names, trouser labels, composition notes and assessments remain readable.
+- Actual text boxes fit and align across desktop, phone and short landscape.
+- Shared appearance does not merge or alter personal/AI scores.
+- Local/public evidence and human appearance acceptance remain distinct.
+Completion evidence: Final19:50 local candidate passes build, all35 units
+and all57 local Edge cases together. Every card is checked at four viewport
+shapes in both themes for real overflow, typography and image-edge alignment.
+One private four-state contact is inspected for typography, not an all-image
+visual audit. Exact-source public qualification remains pending.
+Completion log:
+- 2026-12-17 - Owner supplies three rejected Combine examples. The broad
+  descendant heading selector also styles nested score strong elements.
+  Direct-child headings, explicit two-column assessment rows and minimum
+  comfortable card widths address the cascade/layout root causes.
+- 2026-12-17, 19:50 IST - Final local qualification passes together after
+  the Skater fashion naming correction. Workstream22 is actual issue21,
+  Open/Project22 In Progress; full private handoff behaviour is preserved.
+
+GitHub issue: https://github.com/Zanark/Valet-de-chambre/issues/21

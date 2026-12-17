@@ -1,11 +1,12 @@
 # Valet de chambre workstreams
 
 Status: IN_PROGRESS
-Milestone: Group trouser-only outfit variants under a single style family
+Milestone: Owner-directed families, untucked variants and corrected owned inventory
 Dependencies: None
 Purpose: Keep delivery, evidence and unfinished work visible.
 Tasks:
-- 21_STYLE_FAMILIES.todo - One style family for trouser swaps; preserve every outfit and score.
+- 22_COMBINE_CARD_READABILITY.todo - Image-edge captions, legible metadata and consistent assessment rows.
+- 21_STYLE_FAMILIES.todo - Three coherent families, untucked variants and withdrawn green ownership with historical recovery.
 - 20_GLASS_VISUAL_REFINEMENT.todo - Content-sized dialogs, coherent glass, masthead and Collection layout.
 - 19_PREFERENCE_EXPORT.todo - One private snapshot of ratings, saves, favourites and session choices.
 - 18_FROSTED_GLASS.todo - Reference-backed frost, sharp ink and independent solid fallbacks.
