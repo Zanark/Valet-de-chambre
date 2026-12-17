@@ -133,6 +133,13 @@
       "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhSaLa0",
       "bodyHash": "2e8ef319c350a129eba08e0ba45c300f1022ce866bf749368aac741f8bfe4915",
       "status": "Done"
+    },
+    "21_STYLE_FAMILIES.todo": {
+      "issue": "https://github.com/Zanark/Valet-de-chambre/issues/20",
+      "number": 20,
+      "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhSbBT4",
+      "bodyHash": "e899553fa046182bb59e49f3db87430792e006371d6d42aecde86eaa0d2785c7",
+      "status": "In Progress"
     }
   },
   "project": {

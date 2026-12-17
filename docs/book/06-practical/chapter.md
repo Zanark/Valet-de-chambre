@@ -285,8 +285,9 @@ the generated picture nor a good inner/trouser pair fills the unknown outer.*
 Worked example: load the rejected charcoal/blue reference from an old save.
 Its composition and picture still load, but the headline says "Full sleeves,
 half sleeves", not the approving "Off-duty, on point". Selecting the brick-red/black colour-accent
-card switches to a reviewed single-top outfit. Six owned-piece cards and two
-conditional layered directions are offered. The sixteen-pair [review](../../STYLE-DIRECTIONS.md) distinguishes
+card switches to a reviewed single-top outfit. Six owned-piece variants and two
+conditional layered variants are offered under five shared style families.
+The sixteen-pair [review](../../STYLE-DIRECTIONS.md) distinguishes
 practical value/texture guidance from universal colour prohibitions.
 
 **Predict before continuing:** should a new capsule use a held pair merely to
@@ -302,7 +303,7 @@ The owner then explicitly brought layering back as their primary fashion
 direction. Silhouette preference and palette knowledge are different axes:
 the first is known while the second remains incomplete. Removing layer cards
 would ignore the new preference; marking them fully approved would invent
-the missing outer. The two primary cards therefore select a real owned base
+the missing outer. The two primary outfit variants therefore select a real owned base
 plus an explicitly unconfirmed reference outer. Existing saved preferences
 are left intact; new visitors start layered.
 
@@ -367,6 +368,44 @@ appearance acceptance.
 changes `scrollTop` but the focused card stays at the same screen position.
 Is this still the reported jump? What should the regression measure?
 [Attempt before reading.](#ch06-a06)
+
+#### A style family is not an outfit identity
+
+The owner next compared the two half-over-full examples and rejected their
+separate style labels. Changing from cargos to denim did not make the same
+layering into a different style for this wardrobe. The gallery had confused
+an example with its category: each `FashionDirection` contained one outfit,
+so adding another pair of trousers also added another apparent style.
+
+`FashionDirection` now owns a `variants` array. The family supplies one named
+section, heading and description; each `FashionVariant` supplies an existing
+outfit button, its image and its exact selection. The same rule joins the
+plain-top and waffle-top trouser swaps. Five family headings organize all
+eight examples; no example disappears and no new drop-down is introduced.
+This organizes authored gallery examples, not a new automatic classifier
+for every historical or manually selected outfit.
+
+**Worked example:** select the cargo variant under Grunge / skater layering.
+The selected state still contains the white inner, black cargos and unknown
+reference outer. Select its denim neighbour: the family heading stays the
+same, but the bottom and exact outfit key change. Save both. They produce two
+records, not one family record with whichever trousers were chosen last.
+The existing Copilot assessments also stay separate; shared style does not
+make distinct colours or personal preferences interchangeable.
+
+**Changed-condition retry:** rate the cargo variant one and the denim
+variant five, then reload. Both ratings must survive under their own keys.
+Now remove the outer by selecting a single-top example: keeping the same
+trousers does not preserve the layered composition. The owner's rule works
+in one direction: trousers alone are not a new style; shared trousers do
+not make every composition the same style. No storage schema or eligibility
+change is needed. See S35 and the [classification correction](../../STYLE-DIRECTIONS.md#one-style-different-trousers).
+
+<a id="ch06-q11"></a>
+**CH06-Q11.** Two variants share one style heading. Should saving or rating
+one copy that choice to the other, or replace both Copilot scores with an
+average? Which identity should own the preference?
+[Attempt before reading.](#ch06-a11)
 
 #### Historical: choose a direction without inventing a colour
 
@@ -933,6 +972,14 @@ cross-device sync. Other projects on the same GitHub Pages hostname share the
 origin, so a distinct database name is not an origin-security boundary.
 
 ## Answers and transfer
+
+<a id="ch06-a11"></a>
+**CH06-A11.** None of those changes follows. The family organizes examples;
+the exact outfit key owns the saved record and personal rating. Preserve
+both variant keys and their independent AI assessments. The family is not
+persisted preference identity, evidence of equal taste or authority to
+rewrite the scoring ledger.
+[Return to CH06-Q11.](#ch06-q11)
 
 <a id="ch06-a10"></a>
 **CH06-A10.** A maximum only caps automatic stretching; it does not request

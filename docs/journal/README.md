@@ -5,8 +5,16 @@ It preserves the actual brief, attempts, failures, decisions and limits as a
 readable project story for later video-script research.
 
 Canonical editable input: [manuscript.json](manuscript.json).
-The working manuscript now contains thirty-seven entries, cutoff
-2026-12-17T18:26:37.240385+05:30. The newest scene follows the owner's
+The working manuscript now contains thirty-eight entries, cutoff
+2026-12-17T18:57:18.378104+05:30. The newest scene follows the owner's
+correction that the pictured cargo and denim layers are one style, not two.
+Five family headings now organize the same eight outfit choices, including
+the analogous plain/waffle trouser swaps. Exact AI assessments, personal
+ratings and saves remain independent; disposable rating fixtures are not
+the owner's choices. Build/33 units/all55 local cases pass together;
+exact-source public qualification is still pending at this checkpoint.
+No new garment, fit claim, image inspection or PDF review follows.
+The preceding scene follows the owner's
 rejection of opaque boxes despite the earlier technical glass passes.
 It explains intrinsic rating-dialog sizing, shared translucent surfaces,
 theme-aware scenery, full masthead, navbar-family panel labels and smaller

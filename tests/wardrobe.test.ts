@@ -81,8 +81,20 @@ describe('owned inventory and pairings', () => {
     expect(validOutfit(rejected)).toBe(true);
     expect(describeOutfit(rejected)).toMatchObject({ status: 'unconfirmed', score: 0 });
     expect(describeOutfit({ ...rejected, layered: false }).status).toBe('held');
-    expect(fashionDirections.filter(d => !d.outfit.layered).every(d => describeOutfit(d.outfit).status === 'recommended')).toBe(true);
-    expect(fashionDirections.slice(0, 2).every(d => outfitMode(d.outfit) === 'layered' && !d.outfit.shortSleeveColor)).toBe(true);
+    const variants = fashionDirections.flatMap(direction => direction.variants);
+    expect(variants.filter(v => !v.outfit.layered).every(v => describeOutfit(v.outfit).status === 'recommended')).toBe(true);
+    expect(fashionDirections[0].variants.every(v => outfitMode(v.outfit) === 'layered' && !v.outfit.shortSleeveColor)).toBe(true);
+  });
+  it('groups trouser swaps in one style family while preserving both exact outfit identities', () => {
+    for (const [topId, mode] of [['white-tee', 'layered'], ['white-tee', 'long'], ['brown-waffle', 'long']]) {
+      const families = fashionDirections.filter(direction => direction.variants.some(variant =>
+        variant.outfit.topId === topId && outfitMode(variant.outfit) === mode));
+      expect(families).toHaveLength(1);
+      const outfits = families[0].variants.map(variant => variant.outfit);
+      expect(new Set(outfits.map(outfit => outfit.bottomId))).toEqual(new Set(['black-cargos', 'blue-jeans']));
+      expect(new Set(outfits.map(outfitKey)).size).toBe(2);
+      expect(outfits.every(validOutfit)).toBe(true);
+    }
   });
   it('respects top locks and mood filters including an empty intersection', () => {
     expect(recommendations('all', { category: 'top', id: 'red-tee' })).toHaveLength(2);

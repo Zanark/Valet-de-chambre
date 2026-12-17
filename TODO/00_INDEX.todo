@@ -1,10 +1,11 @@
 # Valet de chambre workstreams
 
-Status: DONE
-Milestone: Consistent glass refinement independently qualified on Pages
+Status: IN_PROGRESS
+Milestone: Group trouser-only outfit variants under a single style family
 Dependencies: None
 Purpose: Keep delivery, evidence and unfinished work visible.
 Tasks:
+- 21_STYLE_FAMILIES.todo - One style family for trouser swaps; preserve every outfit and score.
 - 20_GLASS_VISUAL_REFINEMENT.todo - Content-sized dialogs, coherent glass, masthead and Collection layout.
 - 19_PREFERENCE_EXPORT.todo - One private snapshot of ratings, saves, favourites and session choices.
 - 18_FROSTED_GLASS.todo - Reference-backed frost, sharp ink and independent solid fallbacks.

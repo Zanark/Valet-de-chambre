@@ -223,14 +223,21 @@ test('Combine offers reviewed colour directions and preserves unendorsed histori
     await page.setViewportSize(viewport);
     await page.locator('.panel-tabs [data-panel=combinations]').click();
     await expect(page.locator('.combinations select,.combinations .screen-pager')).toHaveCount(0);
+    const layeredFamily = page.getByRole('region', { name: 'Grunge / skater layering', exact: true });
+    await expect(layeredFamily).toHaveCount(1);
+    await expect(layeredFamily.locator('.style-card')).toHaveCount(2);
+    await expect(layeredFamily.getByRole('heading', { name: 'Grunge / skater layering', exact: true })).toHaveCount(1);
+    await expect(page.getByRole('heading', { name: 'Relaxed layered denim', exact: true })).toHaveCount(0);
     await expect(page.locator('[data-style=grunge],[data-style=skater]')).toHaveCount(2);
     await expect(page.locator('#combination-pending')).toContainText('Layering is available');
     for (const style of ['grunge', 'skater']) {
-      const card = page.locator(`[data-style="${style}"]`);
+      const card = layeredFamily.locator(`[data-style="${style}"]`);
       await click(page, card);
       await expect(card).toHaveAttribute('aria-pressed', 'true');
       await expect(page.locator('.outfit-desk')).toHaveAttribute('data-mode', 'layered');
       await expect(page.locator('#selected-look figure')).toHaveCount(3);
+      await expect(page.locator('.outfit-desk')).toHaveAttribute('data-bottom', style === 'grunge' ? 'black-cargos' : 'blue-jeans');
+      await expect(layeredFamily.locator('[aria-pressed=true]')).toHaveCount(1);
       await expect(page.locator('#look-disclosure')).toContainText('COMPLETE PALETTE UNCONFIRMED');
     }
     for (const style of ['minimal', 'normcore', 'utility', 'tonal', 'texture', 'accent']) {

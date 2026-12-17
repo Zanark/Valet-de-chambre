@@ -48,6 +48,37 @@ test('personal ratings edit, cancel, remove and persist across random, current a
   await expect(page.locator('#look-rating .fashion-score')).toHaveAttribute('data-score', score!);
 });
 
+test('one layered style keeps cargo and denim ratings, saves and AI scores independent', async ({ page }) => {
+  await page.goto('./'); await enter(page); await expect(current(page)).toBeEnabled();
+  const keys: string[] = [], scores: string[] = [];
+  for (const [index, variant] of ['grunge', 'skater'].entries()) {
+    await page.locator('.panel-tabs [data-panel=combinations]').click();
+    const family = page.getByRole('region', { name: 'Grunge / skater layering', exact: true });
+    const card = family.locator(`[data-style="${variant}"]`);
+    scores.push((await card.locator('.fashion-score').getAttribute('data-score'))!);
+    await click(page, card);
+    await click(page, page.locator('#combination-preview'));
+    keys.push((await current(page).getAttribute('data-personal-rating'))!);
+    await expect(current(page)).toContainText('Rate outfit');
+    await click(page, current(page)); await rate(page, index ? 5 : 1);
+    await click(page, page.locator('#save-look'));
+  }
+  expect(new Set(keys).size).toBe(2);
+  await page.reload(); await enter(page); await expect(current(page)).toBeEnabled();
+  await page.locator('.panel-tabs [data-panel=combinations]').click();
+  for (const [index, variant] of ['grunge', 'skater'].entries()) {
+    const card = page.locator(`[data-style-family=grunge] [data-style="${variant}"]`);
+    await expect(card.locator('.personal-rating')).toContainText(index ? '5/5' : '1/5');
+    await expect(card.locator('.fashion-score')).toHaveAttribute('data-score', scores[index]);
+    await expect(card.locator('.personal-rating')).toHaveAttribute('data-personal-rating', keys[index]);
+  }
+  await page.locator('[data-nav=saved]').click();
+  await expect(page.locator('.saved-card')).toHaveCount(2);
+  for (const [index, key] of keys.entries()) {
+    await expect(page.locator(`.saved-card button[data-personal-rating="${key}"]`)).toContainText(index ? '5/5' : '1/5');
+  }
+});
+
 test('shared pictures keep separate personal ratings and private backups validate, restore and normalize older data', async ({ page }) => {
   const base = 'grey-ribbed--black-cargos', unknown = `${base}--reference`, charcoal = `${base}--charcoal`;
   await page.addInitScript(() => {

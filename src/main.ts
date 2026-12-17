@@ -19,6 +19,7 @@ const asset = (name: string): string => `${import.meta.env.BASE_URL}editorial/${
 const topCount = wardrobe.filter(item => item.category === 'top').length;
 const bottomCount = wardrobe.filter(item => item.category === 'bottom').length;
 const pairingCount = recommendations().length;
+const fashionVariants = fashionDirections.flatMap(direction => direction.variants);
 const photograph = (name: string, alt: string, options = '', sources = ''): string =>
   `<span class="image-frame"><picture>${sources}<img src="${asset(name)}" alt="${alt}" decoding="async" ${options}></picture><span class="image-failure" hidden>Image unavailable. ${alt || 'The garment name and outfit controls remain available.'}</span></span>`;
 const studioLayers = '<div class="studio-backdrop" aria-hidden="true"></div><div class="studio-shadow" aria-hidden="true"><span class="studio-cast"></span><span class="studio-contact"></span></div>';
@@ -86,9 +87,9 @@ app.innerHTML = `
             <aside class="combinations" aria-labelledby="combination-title">
               <div id="combination-pages" role="region" aria-label="Scrollable style gallery" tabindex="0">
                 <p class="eyebrow">CHOOSE A FASHION DIRECTION</p><h2 id="combination-title">Find your <em>style.</em></h2>
-                <p class="combination-note">Layering leads the edit: half sleeve over full sleeve. Single-top directions remain available with colour-reviewed owned pairings.</p>
+                <p class="combination-note">Layering leads the edit: half sleeve over full sleeve. Cargo and denim choices sit within the same style, not separate styles.</p>
                 <p class="combination-note" id="combination-summary" aria-live="polite"></p>
-                ${fashionDirections.map(style => `<button class="style-card" data-style="${style.id}" aria-pressed="false" aria-label="${style.name}. ${style.note}"><span class="style-art">${photograph(outfitImage(style.outfit), `Fictional ${style.name} illustration`, 'loading="lazy" width="600" height="800"')}</span><span class="style-info"><strong>${style.name}</strong><span>${style.note}</span><small>${style.outfit.layered ? 'PRIMARY STYLE / OUTER COLOUR UNCONFIRMED' : 'COLOUR-REVIEWED / OWNED PIECES'}</small></span></button>`).join('')}
+                ${fashionDirections.map(style => `<section class="style-family${style.variants.length > 1 ? ' has-variants' : ''}" data-style-family="${style.id}" aria-labelledby="style-${style.id}-title"><header><h3 id="style-${style.id}-title">${style.name}</h3><p class="combination-note">${style.note}</p></header><div class="style-variants">${style.variants.map(variant => `<button class="style-card" data-style="${variant.id}" aria-pressed="false" aria-label="${style.name}. ${variant.name}. ${style.note}"><span class="style-art">${photograph(outfitImage(variant.outfit), `Fictional ${style.name}, ${variant.name.toLowerCase()} illustration`, 'loading="lazy" width="600" height="800"')}</span><span class="style-info"><strong>${variant.name}</strong><span>${getGarment(variant.outfit.bottomId).name}</span><small>${variant.outfit.layered ? 'LAYERED VARIANT / OUTER COLOUR UNCONFIRMED' : 'COLOUR-REVIEWED / OWNED PIECES'}</small></span></button>`).join('')}</div></section>`).join('')}
                 <p class="combination-note" id="combination-pending">The pictured half sleeve illustrates the silhouette, not an owned colour. Layering is available; complete colour review awaits your actual outer. Short-only studies remain in your archive.</p>
               </div>
               <button class="primary-button" id="combination-preview">See this look &rarr;</button>
@@ -109,7 +110,7 @@ app.innerHTML = `
   <div class="toast" id="toast" role="status" hidden></div>
   <dialog id="about-dialog" aria-labelledby="about-title"><button class="close-dialog" aria-label="Close information">&times;</button><div id="about-pages"><p class="eyebrow">A NOTE FROM THE EDITOR</p><h2 id="about-title">Your wardrobe.<br><em>A new perspective.</em></h2>
     <p>${wardrobe.length} owned pieces: eight long sleeves, washed blue jeans and black cargos. The original five tops are L; the three new textured tops and both lower sizes are unknown.</p>
-    <p>Grunge/skater-inspired half-over-full layering leads the visual directions, alongside six single-top styles. Twelve of the sixteen possible owned pairs are current colour-reviewed bases. Four softer or flatter pairings are held from this contrast-first edit, not declared universally wrong. Ranking is editorial, not an attractiveness percentage or scientific guarantee.</p>
+    <p>Grunge/skater-inspired half-over-full layering leads five visual style families. Cargo and denim outfit variants share one style heading; changing trousers alone does not create another style. The eight example outfits keep their own scores and personal ratings. Twelve of the sixteen possible owned pairs are current colour-reviewed bases. Four softer or flatter pairings are held from this contrast-first edit, not declared universally wrong. Ranking is editorial, not an attractiveness percentage or scientific guarantee.</p>
     <p>Today's random recommendation draws from those twelve bases, alone or layered, without immediately repeating an outfit. Layered ideas are conditional: the half-sleeve garment and colours have not been supplied, and the picture does not confirm ownership. No half-sleeve colours are assumed. Earlier studies, manual choices and saved packing snapshots remain readable.</p>
     <p>Fashion scores are current AI-authored editorial assessments made in Copilot using a five-part 100-point rubric, not live inference or attractiveness percentages. Open the score on the outfit desk or random pick for the breakdown. Reference-only scores assess the depicted short-sleeve palette, not your unknown actual garment. Scores do not change recommendation eligibility or historical records.</p>
     <p>The realistic adults are fictional AI-generated models. The current single and layered sources follow the requested dusky/brown-skinned Indian adult casting. Native textured studies retain generated waffle/rib pixels; masked palette derivatives change only selected cloth. Transparent subjects, separate studio backdrops and shadows now replace the flattened grey preview. Mouse movement adjusts the studio treatment; touch and reduced motion keep a static light. This is display exposure and compositing, not physical 3D relighting or animated body poses. These are approximate illustrations, not photographs of your actual garments, personal likenesses, try-ons or evidence of fit. Changing an outfit makes no generation calls. Source production used an image-generation tool, not local inference or verified free credits.</p>
@@ -119,8 +120,8 @@ app.innerHTML = `
     </div><nav id="about-navigation" class="screen-pager" aria-label="Information pages"></nav><button class="primary-button close-dialog-button">Back to the wardrobe</button></dialog>`;
 
 app.insertAdjacentHTML('beforeend', '<dialog id="fashion-dialog" aria-labelledby="fashion-title"><form method="dialog"><button class="secondary-button" autofocus>Close score</button></form><p class="eyebrow">THE COPILOT EDIT</p><h2 id="fashion-title">Why this score?</h2><div id="fashion-breakdown"></div></dialog>');
-for (const style of fashionDirections) {
-  app.querySelector(`[data-style="${style.id}"] .style-info`)!.insertAdjacentHTML('beforeend', scoreBadge(style.outfit) + personalBadge(style.outfit, false));
+for (const variant of fashionVariants) {
+  app.querySelector(`[data-style="${variant.id}"] .style-info`)!.insertAdjacentHTML('beforeend', scoreBadge(variant.outfit) + personalBadge(variant.outfit, false));
 }
 app.addEventListener('click', event => {
   if (!(event.target instanceof Element)) return;
@@ -267,9 +268,9 @@ function renderOutfit(): void {
 
 function renderCombinations(): void {
   const look = preferences.outfit, review = describeOutfit(look);
-  for (const style of fashionDirections) {
-    document.querySelector(`[data-style="${style.id}"]`)!.setAttribute('aria-pressed', String(outfitKey(style.outfit) === outfitKey(look)));
-    document.querySelector(`[data-style="${style.id}"] .personal-rating`)!.outerHTML = personalBadge(style.outfit, false);
+  for (const variant of fashionVariants) {
+    document.querySelector(`[data-style="${variant.id}"]`)!.setAttribute('aria-pressed', String(outfitKey(variant.outfit) === outfitKey(look)));
+    document.querySelector(`[data-style="${variant.id}"] .personal-rating`)!.outerHTML = personalBadge(variant.outfit, false);
   }
   document.querySelector('#combination-summary')!.textContent = review.status === 'recommended'
     ? `${review.principle}. Focal point: ${review.focalPoint}.`
@@ -342,8 +343,8 @@ app.addEventListener('click', (event) => {
       : { ...preferences.outfit, bottomId: item.id });
   }
   if (button.dataset.style) {
-    const style = fashionDirections.find(item => item.id === button.dataset.style);
-    if (style) wear(style.outfit);
+    const variant = fashionVariants.find(item => item.id === button.dataset.style);
+    if (variant) wear(variant.outfit);
   }
   if (button.dataset.wearSaved) {
     const look = preferences.saved.find((saved) => saved.id === button.dataset.wearSaved);

@@ -28,6 +28,21 @@ images. Reference image files and raw chat are deliberately omitted from the
 public corpus; public facts are the garment descriptions and explicit V1 limits.
 No private cross-project architecture or social content is a source.
 
+S35 - Style families and outfit variants, 17 December 2026, local cutoff
+18:57 IST: `src/fashion.ts`'s `FashionDirection`/`FashionVariant`,
+the family markup and existing selection in `src/main.ts`,
+`src/viewport.css`, the affected domain/Combine/personal-rating regressions
+and `docs/STYLE-DIRECTIONS.md` support one shared grunge/skater heading,
+equivalent plain/waffle trouser grouping and all eight selectable outfits.
+Five families are gallery organization, not a universal fashion taxonomy or
+automatic classification of every historical record. Existing exact keys,
+AI/personal scores, saves, imagery, unknown-outer facts and eligibility stay
+distinct and unchanged. Build/33 units/all55 local Edge cases pass;
+the new rating/save regression survives reload with independent fixture
+ratings. Independent GraphQL verifies issue20 Open/Project22 In Progress.
+Exact-source public qualification remains pending at this checkpoint; no
+new image inspection, owner acceptance or renewed PDF review is claimed.
+
 S34 - Owner-directed glass refinement, 17 December 2026:
 `src/viewport.css`, the static masthead markup in `src/main.ts`,
 `tests/browser/glass.spec.ts`, the existing complete-label gallery case and

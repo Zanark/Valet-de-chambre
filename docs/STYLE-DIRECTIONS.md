@@ -41,8 +41,8 @@ and actual-wear records must not become invalid when editorial taste changes.
 Every half-sleeve-dependent study is **unconfirmed**, including a neutral
 reference with no colour field. Its unknown outer cannot inherit approval
 from an otherwise good inner/trouser base. The later owner feedback restores
-two primary layered direction cards, while retaining that unconfirmed status.
-Their headline is now "Full sleeves, half sleeves"; short-only historical
+the primary layered direction, while retaining that unconfirmed status.
+Its outfit headline is "Full sleeves, half sleeves"; short-only historical
 studies remain unconfirmed. Restoring a silhouette does not confirm its colour.
 No new imagery was generated for this correction. The sixteen existing
 single-top pictures were inspected together; that is bounded editorial
@@ -63,27 +63,52 @@ Neither label confirms ownership of the illustrated outer, its colour,
 skate shoes, a band tee or a flannel shirt. A style card must say when it is
 an illustrative reference awaiting garment details.
 
-## The strongest useful directions
+## One style, different trousers
+
+At 18:43 IST on 17 December 2026, the owner rejected the separation of the
+pictured grunge/skater and relaxed-denim layers: "I would consider them both
+to be the same style." Their stated difference was the trousers, not the
+layering. That is an explicit VALET classification choice, not a universal
+claim that every cargo or denim outfit has the same aesthetic.
+
+The root problem was one `FashionDirection` per example outfit. Research
+labels that can overlap were presented as if changing trousers created a
+new style. `src/fashion.ts` now gives each direction a `variants` array;
+`src/main.ts` renders one named section and heading per family, with separate
+existing outfit buttons beneath it. The same correction merges the plain
+white-top and brown-waffle trouser swaps rather than leaving identical
+duplication elsewhere in the gallery.
+
+All eight examples remain selectable across five families. The internal
+variant identifiers remain unchanged, including the historical `skater`,
+`normcore` and `tonal` button IDs; they are not separate displayed styles.
+The exact outfit key, image, AI assessment and personal rating belong to
+each variant, not its family. A 91/100 cargo illustration and 90/100 denim
+illustration can therefore share a style heading without averaging or
+copying either assessment. Saving/rating one does not save/rate the other.
+No new garment, fit fact, image, recommendation or storage migration follows.
+
+## The strongest useful families
 
 | Direction | What makes it different | Example using confirmed pieces | Honest boundary |
 | --- | --- | --- | --- |
-| Minimal casual | Restrained colour and a simple, unfussy silhouette; fewer competing details [R3] | Cloud-white long sleeve + black cargos | The pockets add utility. This is casual minimalism, not tailored quiet luxury. |
-| Normcore / everyday basics | Intentionally ordinary, comfortable basics rather than a conspicuous fashion statement [R4] | Cloud-white long sleeve + washed blue jeans | Related to minimalism, but ordinary ease is the point, not expensive fabric or a luxury label. |
+| Grunge / skater layering | One half-over-full silhouette drawing on overlapping grunge/skate references [R1, R2] | Cloud-white long sleeve with either black cargos or washed blue jeans; outer still unconfirmed | One primary style with two trouser variants, not two cultures inferred from trousers. No invented flannel, distressed jeans, boots or skate activity. |
+| Minimal / everyday casual | Restrained colour, unfussy silhouette and ordinary comfortable basics [R3, R4] | Cloud-white long sleeve with either black cargos or washed blue jeans | Cargo detail and denim change the outfit, not its displayed family. Neither proves tailored quiet luxury or expensive fabric. |
+| Texture-led casual | Rib or waffle fabric supplies interest instead of a print; a styling technique, not a separate subculture [R6] | Brown waffle long sleeve with either black cargos or washed blue jeans | The darker variant relies more on visible texture; lighter denim changes contrast, not the family. Actual garments remain the reference. |
 | Utility-inspired casual | Practical pocket detail, relaxed trousers and a functional visual language [R5] | Olive ribbed long sleeve + black cargos | Cargo pockets do not establish technical performance, protective workwear or military clothing. |
-| Textured darks | Close dark neutrals need visible surface or value separation [R6] | Brown waffle Henley + black cargos | Texture carries this lower-priority pairing; the flatter charcoal/black study is held. Neither is an exact dye match. |
-| Texture-led casual | Rib or waffle fabric supplies interest instead of a print; a styling technique, not a separate subculture [R6] | Brown waffle long sleeve + washed blue jeans; grey rib + black cargos | Existing generated texture is approximate; the actual supplied garment remains the reference. |
 | Colour-accent casual | One coloured top is the focal point against a quieter bottom; an authored palette direction, not a historical movement | Brick-red or lilac long sleeve + black cargos | A red top does not turn the outfit into punk, and lilac does not establish a separate fashion identity. |
-| Grunge-inspired layers | A short sleeve over a long sleeve, interpreted through the grunge/alternative lineage [R1, R2] | Cloud-white long sleeve + black cargos are the reviewed base; outer still unconfirmed | Primary silhouette at the owner's request, but reference-only until half-sleeve details arrive. Do not invent flannel, distressed jeans or boots. |
-| Skater-inspired layers | Relaxed denim, visible layered sleeves and an easy silhouette, drawing on the skate connection [R2] | Cloud-white long sleeve + washed blue jeans are the reviewed base; outer still unconfirmed | A fashion illustration, not proof of skate-specific clothing, footwear or activity. |
 
-**Current gallery structure:** two primary conditional layer cards followed
-by six colour-reviewed owned-piece visual cards, not a colour dropdown.
+**Current gallery structure:** one primary conditional layered family and
+four single-top families, containing the same two layered and six
+colour-reviewed owned-piece outfit buttons. Shared headings, not a colour
+dropdown or a second style label for different trousers.
 The separate single-short-sleeve study remains historical rather than a new
 owned option. Actual owned garments continue to be selected through Collection.
 The [feedback release](LAYERS-SCROLL-RANDOM.md) explains the later owner choice,
 scrolling collection and random pool's reviewed-base/unknown-outer distinction.
-These are proposed product labels, not a claim that the owner selected each
-one or that every style needs a different garment.
+The layered grouping is the owner's explicit choice. Applying the same rule
+to other trouser-only swaps is the implementation decision; the remaining
+labels are exploratory product directions, not owner approval of every look.
 
 ## What should not be advertised as available yet
 
@@ -110,6 +135,25 @@ outer visible in an existing reference picture is **illustrative**, not
 confirmation of a charcoal, white or any other owned half-sleeve shirt.
 Preserve earlier private saves as historical unconfirmed studies rather than
 silently deleting or relabelling them as confirmed inventory.
+
+## Style-family qualification and delivery
+
+Local checkpoint, 17 December 2026, 18:57 IST: build and all 33 unit cases
+pass; all 55 disposable local Edge browser cases pass together in 3.2 minutes.
+The focused Combine case also passes across four viewports. It requires one
+layered family heading containing both trouser choices, with the selected
+button wearing the correct bottom. The new private-rating case assigns
+disposable ratings of 1 and 5, saves both, reloads and verifies separate
+keys, ratings and unchanged AI assessments. These are fixtures, not owner
+preferences. Existing wheel/keyboard gallery, glass, all 160 preview decodes,
+historical saves, private tools and comprehensive export cases remain green.
+
+Workstream 21 maps to issue 20 and Project 22; an independent GraphQL read
+at 18:57 IST verifies Open / In Progress. Exact-source deployment and public
+qualification remain pending at this checkpoint. No new image or screenshot
+review, physical-device/Safari qualification, owner acceptance or renewed
+book/journal PDF review is claimed. The old small empty-Saved limitation is
+unchanged and outside this taxonomy correction.
 
 ## Sources and their scope
 
