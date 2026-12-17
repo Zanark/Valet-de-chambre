@@ -48,6 +48,13 @@ Initial browser50/59 is retained: stale fixtures, multiple positive points
 per single mask, fractional card anchoring and excessive visible provenance.
 Native details preserve full evidence while keeping the default dialog compact.
 Exact-source public delivery remains a separate gate.
+The later `docs/STYLE-HEMS-DELIVERY.md` qualifies source4b62c38480e3c2514dfb8f45e0cd6ee47af410ac:
+hosted/Pages50102912040 succeeds; public58/59 plus the unchanged focused
+decode/mask case cover all59 cases across runs. Two30-second deadlines
+precede the12.9-second pass under an explicit120-second network budget.
+All357 public resources match the actual Linux archive
+b80ab56c4d80f8d5625cfaac5fc4cecf0c7dd637ab7c0a73f0b261b94d1f12f1.
+This is not one green public run, calibrated fabric or owner/PDF approval.
 
 S37 - Independent editorial style controls,17 December2026:
 `src/fashion.ts:fashionOutfit`, `src/main.ts` heading/card rendering,

@@ -5,6 +5,8 @@ scientific classifier or mutually exclusive cultural identities. Garment
 examples below use ten current owned pieces. The charcoal oversized half
 sleeve is now explicitly confirmed; shoes, accessories, jackets and other
 half-sleeve colours have not been established as inventory.
+The current [style/hem delivery receipt](STYLE-HEMS-DELIVERY.md) supersedes
+the dated earlier release evidence below without rewriting its history.
 
 ## Owner correction: crew necks, Henleys and honest inventory
 

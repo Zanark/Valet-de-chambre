@@ -1,6 +1,6 @@
 # Editorial Styles controls and comfortable spacing
 
-Status: IN_PROGRESS
+Status: DONE
 Milestone: One outfit card per composition with independent, editorial hem tabs beside each applicable style heading
 Dependencies: 21 style families; 22 readable Combine cards; 19 comprehensive preference export
 Purpose: Remove duplicated tucked/untucked gallery cards without merging their scores or private history, and make the magazine interface comfortable to read.
@@ -19,8 +19,9 @@ Acceptance criteria:
 - Layered styles do not show unsupported hem controls.
 - Controls remain reachable and text does not clip on phones or short landscape.
 - Existing local/public data is not automatically adopted as website defaults.
-Completion evidence: Final integrated build,41 units and all59 local Edge cases pass together, including independent heading modes, compact provenance disclosure, stable selection anchor and exact owned-short restoration. The initial false score-inequality assumption and later50/59 browser result remain documented. Exact-source public qualification is still pending; no owner appearance acceptance is inferred.
+Completion evidence: Source4b62c38480e3c2514dfb8f45e0cd6ee47af410ac passes final build/41 units/all59 local Edge cases and exact hosted/Pages50102912040. All59 public cases are covered across58-case full and unchanged focused decode runs, not one uninterrupted green run; all357 resources match the actual Linux archive. See docs/STYLE-HEMS-DELIVERY.md for exact timing, hash and bounded review. No owner appearance acceptance is inferred.
 Completion log:
+- 2026-12-17, 22:19 IST - Exact-source public delivery qualified; independent heading controls, comfortable magazine spacing, compact provenance and exact saved-hem restoration verified.
 - 2026-12-17 - Owner requests one card with a hem toggle, then explicitly places the control beside each style heading.
 - 2026-12-17 - Owner rejects cramped headings and filled toggle buttons; shared spacing and understated editorial tabs replace them.
 - 2026-12-17 - Local live preview remains at127.0.0.1:5173; no user browser is driven or restarted.

@@ -80,3 +80,9 @@ combined50/59 result is retained in the colour/hem receipt, including the
 overlong provenance and fractional card-anchor corrections. The final
 passing suite does not establish exact-source public delivery or appearance
 approval.
+
+The later [delivery receipt](STYLE-HEMS-DELIVERY.md) qualifies exact source
+`4b62c38480e3c2514dfb8f45e0cd6ee47af410ac`, hosted/Pages50102912040,
+all59 public cases across full/focused runs and357 actual-artifact resource
+matches. Full-run58/59 and the unchanged bounded-network decode pass remain
+explicit; appearance acceptance is not inferred.

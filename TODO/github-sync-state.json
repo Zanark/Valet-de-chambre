@@ -152,15 +152,15 @@
       "issue": "https://github.com/Zanark/Valet-de-chambre/issues/22",
       "number": 22,
       "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhSdy1A",
-      "bodyHash": "d6c720ffa724a199bcb93260b4b71d5e1ba2173dd95e912a15bf6f2e796e692c",
-      "status": "In Progress"
+      "bodyHash": "e61a18b15fb2b72fe24c7961d0bf8d113095249102bd4035b48447eff898efc3",
+      "status": "Done"
     },
     "24_CONFIRMED_HALF_SLEEVE.todo": {
       "issue": "https://github.com/Zanark/Valet-de-chambre/issues/23",
       "number": 23,
       "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhSdy6Q",
-      "bodyHash": "fe96a2b898e443dc299f00062a4df4c525d707b64576aa9e4f37be1f043ba166",
-      "status": "In Progress"
+      "bodyHash": "b2ad4dc14d9d0a91c6b0aa65b9bcecc31bf81130217b677a4e9d2fc8cacf3ecf",
+      "status": "Done"
     }
   },
   "project": {

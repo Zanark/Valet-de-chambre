@@ -112,3 +112,9 @@ untucked save into the matching heading mode. The full suite also verifies
 the compact dialog, keyboard-opened provenance, continuous gallery anchor
 and phone/landscape controls. Public delivery and owner acceptance remain
 separate from this local result.
+
+The later [exact-source delivery receipt](STYLE-HEMS-DELIVERY.md) records
+successful hosted/Pages publication, all59 public cases across full/focused
+runs and all357 served resources matching the actual Linux artifact. It
+retains both30-second exhaustive-check deadlines and the bounded-network
+pass rather than describing an uninterrupted green public suite.

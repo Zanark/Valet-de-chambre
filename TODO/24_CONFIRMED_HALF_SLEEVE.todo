@@ -1,6 +1,6 @@
 # Neutral garment colours and confirmed oversized half sleeves
 
-Status: IN_PROGRESS
+Status: DONE
 Milestone: Neutral silver-grey ribs, neutral charcoal half sleeves and a separately owned Oversized Half Sleeve style
 Dependencies: 09 layered illustrations; 13 pose-specific masks; 15 assessment ledger; 21 withdrawn ownership
 Purpose: Apply supplied product evidence without tinting skin or silently converting historical reference records into owned garments.
@@ -21,8 +21,9 @@ Acceptance criteria:
 - The new half-sleeve hem control changes previews only until a card is selected; both hems survive save, diary edit, export and reload.
 - Product references and private local data are not deployed.
 - Approximate illustrations are not claimed as exact garment colours, fit or owner likeness.
-Completion evidence: Nine references remain private. Cloth-local correction changes36 prior previews while preserving decoded outside-mask RGBA/alpha;138 retain bytes. Two real tucked-short previews add distinct canonical identities, for176 pictures/26 sources/196 compatible identities. Final build/41 units/all59 local Edge cases pass together, including independent owned/reference and both-hem save/rating/diary/edit/export/reload paths. Public qualification remains pending; no exact fabric, fit or owner appearance approval is claimed.
+Completion evidence: Nine references remain private.36 prior previews are corrected with outside-mask RGBA/alpha preserved;138 retain bytes. Two actual tucked-short previews give176 pictures/26 sources/196 identities. Source4b62c38 passes build/41 units/all59 local cases and hosted/Pages50102912040. Public58/59 plus the unchanged focused mask/decode pass cover all59 across runs; all357 served resources match the actual Linux archive. See docs/STYLE-HEMS-DELIVERY.md. No exact fabric, fit or owner appearance approval is claimed.
 Completion log:
+- 2026-12-17, 22:19 IST - Both real hems with both lowers, independent private identities, neutral cloth and exact-source public delivery qualified; original product photographs remain private.
 - 2026-12-17 - Owner supplies neutral grey ribbed and charcoal oversized half-sleeve product photographs and explicitly confirms standalone ownership of the latter.
 - 2026-12-17 - Owner explicitly extends the heading's Tucked / Untucked variants to Oversized Half Sleeve; distinct generated imagery and identity compatibility are required, not duplicated or relabelled pictures.
 

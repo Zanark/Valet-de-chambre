@@ -9,6 +9,18 @@ Tasks:
 Acceptance criteria: Evidence and human approval stay separate.
 Completion evidence: This ledger is perpetual, excluded from feature issue sync.
 Completion log:
+- 2026-12-17, 22:24 IST - Approved synchronizer verifies all 23 finite
+  issues Closed and Project 22 Done. Workstream 23 maps to issue 22 and
+  workstream 24 to issue 23; exact local backlinks/state are persisted.
+- 2026-12-17, 22:19 IST - Source4b62c38480e3c2514dfb8f45e0cd6ee47af410ac
+  passes exact hosted/Pages50102912040. Public full58/59 and an unchanged
+  focused decode/mask case cover all59 across runs, not one uninterrupted
+  green suite. Two30-second deadlines precede the12.9-second pass under an
+  explicit120-second network budget; timing cause is not established.
+  All357 served resources match the actual Linux archive
+  b80ab56c4d80f8d5625cfaac5fc4cecf0c7dd637ab7c0a73f0b261b94d1f12f1.
+  Workstreams23/24 are complete; remote issue/Project readback follows.
+  Private originals/state/context excluded; owner/PDF acceptance separate.
 - 2026-12-17, 22:03 IST - Final integrated build,41 units and all59 local
   Edge cases pass together after the recorded50/59 result. The new owned
   half sleeve has both real hems for both lowers; all176 images decode and
