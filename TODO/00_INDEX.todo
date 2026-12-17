@@ -1,10 +1,11 @@
 # Valet de chambre workstreams
 
-Status: DONE
-Milestone: Personal outfit ratings, independently of the AI edit
+Status: IN_PROGRESS
+Milestone: Readable frosted-glass surfaces with a clear photographic studio
 Dependencies: None
 Purpose: Keep delivery, evidence and unfinished work visible.
 Tasks:
+- 18_FROSTED_GLASS.todo - Reference-backed frost, sharp ink and independent solid fallbacks.
 - 17_PERSONAL_OUTFIT_RATINGS.todo - Editable private taste scores and backup recovery.
 - 16_NATURAL_SCROLL_GALLERY.todo - Correct rejected scenery and Combine pagination.
 - 15_AI_FASHION_SCORES.todo - Score every combination with a reusable AI review skill.

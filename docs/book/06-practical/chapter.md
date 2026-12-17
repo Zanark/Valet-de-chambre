@@ -628,6 +628,73 @@ failed stale-tab save, should they share a preference, should the draft
 replace the committed rating, or should a low score automatically block both?
 [Attempt before reading.](#ch06-a07)
 
+## Frost is a stack, not faded content
+
+A panel can suggest translucent glass while its words remain perfectly sharp.
+The useful model is not "make the panel partly opaque." It is "keep the content
+opaque, and give the background behind it a separate optical treatment."
+The website reference's layers transfer to VALET; its photograph controls
+and reading interface do not. See S32 and the
+[material receipt](../../FROSTED-GLASS.md) for the actual source cutoffs.
+
+```mermaid
+flowchart TD
+  A["Bounded ambient paint behind the issue"] --> B["Backdrop only: 24px blur and .9 saturation"]
+  B --> C["Theme tint: .82 ivory or .88 charcoal"]
+  C --> D["Restrained glint and inset edge"]
+  D --> E["Opaque ink and existing interactive content"]
+  F["Clear model, garment image and floor shadow"] -. "not filtered by this material" .-> E
+  classDef layer fill:#25323d,stroke:#9db6c6,color:#f4f1e8
+  class A,B,C,D,E,F layer
+```
+
+An alpha is the fraction of a layer's contribution. For one sRGB channel,
+ordinary compositing uses `alpha * foreground + (1 - alpha) * background`.
+This is a paint calculation, not yet a contrast calculation. For example,
+the light tint's red channel is approximately `.82 * 244 = 200` over black,
+and `.82 * 244 + .18 * 255 = 246` over white. Resolve the actual computed
+ink, tint and maximum glint, compose each extreme, then linearize the result
+before calculating relative luminance and the contrast ratio. Testing a
+custom-property string as if it were already RGB can produce NaN rather
+than evidence. Blur softens edges; it cannot make every background readable.
+
+The fixed ambient layer is noninteractive and behind the isolated issue
+shell. One backdrop filter belongs to each main interface panel. Cards use
+quiet paint rather than nested blur, while solid inputs and dialogs keep
+critical reading independent of scenery. Inset highlights consume no layout
+width. The model and random photograph retain their existing independent
+scene; applying foreground blur or parent opacity would damage both cloth
+detail and text. Existing Bodoni/Inter hierarchy stays; only roomy desktop
+explanatory prose gains the more generous rhythm.
+
+**Worked example:** place a hard black/white edge behind a panel. The browser
+case samples actual rendered pixels far from and either side of the edge.
+The distant colors must still differ while the adjacent step is softened.
+Separately, computed tint/ink/glint compositions must pass 4.5:1 over both
+black and white extremes in each theme. These answer different questions:
+material rendering and bounded text contrast. Neither is owner approval.
+
+**Changed-condition retry:** emulate reduced transparency while leaving
+motion enabled. Solid theme paint replaces the ambient, glint and filters;
+the model's intentional alpha does not disappear. Reduced motion alone
+still permits frost but removes transitions. Forced colors instead uses
+system surfaces and explicit selection/focus. The unsupported baseline is
+also solid; removing the enhancement branch tests that path in the current
+engine, not actual Safari or an unsupported browser.
+
+The first broader geometry attempt also found a pre-existing empty-Saved
+overflow at 320x568. Removing this entire new material produced the same
+728px content height. Keep that limitation explicit rather than weakening a
+shared bounds helper or describing an unrelated repair as part of the glass.
+The new responsive case qualifies workspace/random/dialog geometry; existing
+private-tool cases keep their named viewport scope.
+
+<a id="ch06-q08"></a>
+**CH06-Q08.** A panel has a 24px backdrop blur and passes the hard-edge
+probe. Does that prove readable ink? Should reduced motion also remove
+the glass and the transparent model?
+[Attempt before reading.](#ch06-a08)
+
 ## Six views, one consistent vocabulary
 
 `WardrobeTools` owns the tools' state, transient form/result state, asynchronous
@@ -764,6 +831,15 @@ cross-device sync. Other projects on the same GitHub Pages hostname share the
 origin, so a distinct database name is not an origin-security boundary.
 
 ## Answers and transfer
+
+<a id="ch06-a08"></a>
+**CH06-A08.** No. Blur redistributes background detail, not its average
+luminance. Resolve and composite tint/glint against adverse backdrops, then
+measure foreground contrast independently. Motion, transparency and system
+colors are separate conditions: reducing motion removes transitions, reducing
+transparency restores solid interface paint, and neither justifies erasing
+the intentionally separate model alpha.
+[Return to CH06-Q08.](#ch06-q08)
 
 <a id="ch06-a07"></a>
 **CH06-A07.** None follows. Preference identity is the exact outfit key, not

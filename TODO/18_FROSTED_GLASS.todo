@@ -1,0 +1,40 @@
+# Readable frosted-glass wardrobe
+
+Status: IN_PROGRESS
+Milestone: Transfer the website glass reference without fogging the clothes
+Dependencies: Completed 11, 16 and 17; preserve the current editorial workflows.
+Purpose: Add a restrained frosted material, readable ink and comfortable rhythm
+while retaining the clear studio, portrait galleries and private behavior.
+Tasks:
+- Read the complete requested website thread and actual reference CSS.
+- Separate ambient paint, backdrop frost, tint, edge highlight and sharp ink.
+- Keep clothing imagery, state, selection, scoring and native scrolling unchanged.
+- Provide solid unsupported/reduced-transparency and system-color fallbacks.
+- Qualify contrast, raster blur, responsive geometry and existing workflows.
+- Maintain book/journal sources, tracking and exact-source public delivery.
+Acceptance criteria:
+- Interface surfaces genuinely sample/soften their backdrop, not their content.
+- Light/dark ink retains bounded 4.5:1 contrast under adverse backdrop tests.
+- Solid fallback, reduced transparency, forced colors and reduced motion are independent.
+- Main/random garment pixels and studio layers remain unfiltered by glass.
+- Required application gates and independent public qualification are recorded.
+Completion evidence: The complete seven-message website reference and its public
+chapter were read. The clean reference CSS was inspected at local e56a394;
+the chapter independently pins its earlier e139d9a cutoff. Build/30 units pass.
+The first focused glass run passed 2/3: actual blur/contrast and fallback/media
+cases pass; the responsive case exposed an ambiguous test navigation selector.
+It is scoped to the real tabs, not a change to application navigation.
+The first complete run passed46/47: an exploratory320x568 empty-Saved
+assertion found728px overflow, unchanged after removing the new glass block.
+That unrelated existing limitation stays explicit; the new responsive test
+targets workspace/random/dialog behavior, not an unimplemented empty-state
+repair. Final build/30 units/all47 local Edge cases pass together.
+Exact-source public qualification remains pending.
+Completion log:
+- 2026-12-17, 16:26 IST - Owner requests the MeshBoard website-glass reference
+  be understood and applied to VALET. Styling-only implementation preserves
+  all runtime TypeScript, inventory and images; no opacity slider is added.
+- 2026-12-17, 16:45 IST - All47 local browser cases pass together.
+  Issue17 Open/Project22 In Progress independently verified by sync.
+
+GitHub issue: https://github.com/Zanark/Valet-de-chambre/issues/17

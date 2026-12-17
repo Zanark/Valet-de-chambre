@@ -25,6 +25,9 @@ The personal-rating section separates owner preference from the AI ledger
 and recommendation rank, then follows exact-key identity, transactional
 failure, old-backup normalization and keyboard focus through a worked example
 and stale-tab retry.
+The frosted-material section separates ambient paint, backdrop blur, tint,
+edge highlight and opaque ink. A worked contrast example and independent
+reduced-transparency retry explain why the clothing is not part of the frost.
 On 16 December the owner requested documentation data now and
 document-page validation later. New render candidates remain private;
 these updated chapters are not claimed to be a newly reviewed PDF edition.

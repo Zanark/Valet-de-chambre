@@ -30,6 +30,10 @@ The [personal-rating option](PERSONAL-OUTFIT-RATINGS.md) keeps the owner's
 1-5 preference separate from Copilot's 100-point assessment. Exact outfit
 identities, private backups, explicit unsaved states and old-backup
 compatibility are preserved; ratings do not silently change eligibility.
+The [frosted material](FROSTED-GLASS.md) transfers the website reference
+through independent ambient paint, backdrop blur, tint and sharp ink.
+Clothing stays clear; solid, reduced-transparency and system-color paths
+remain independent. Its receipt records the exact qualification boundary.
 
 The [editorial visual-system receipt](EDITORIAL-REDESIGN.md) records the
 styling-only luxury redesign, local licensed fonts, unchanged application/image

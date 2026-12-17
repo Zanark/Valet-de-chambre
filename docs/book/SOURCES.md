@@ -28,6 +28,20 @@ images. Reference image files and raw chat are deliberately omitted from the
 public corpus; public facts are the garment descriptions and explicit V1 limits.
 No private cross-project architecture or social content is a source.
 
+S32 - Readable frosted interface, 17 December 2026:
+`src/viewport.css`, `tests/browser/glass.spec.ts` and
+`docs/FROSTED-GLASS.md` support separate ambient/backdrop/tint/ink ownership,
+solid baselines, independent media fallbacks and unchanged runtime
+TypeScript/imagery. The public reference chapter is pinned in the receipt;
+its e139d9a cutoff is distinct from the inspected clean e56a394 stylesheet.
+Computed extreme-backdrop contrast and rendered-edge sampling pass in both
+themes. Removing the enhancement simulates missing support, not a second
+browser engine. Final build/30 units/all47 local Edge cases pass together.
+The actual 2/3 selector failure and46/47 expanded empty-Saved assertion are
+retained: that320x568 overflow is unchanged without the new glass block.
+Exact-source publication, owner visual acceptance and deferred PDF review
+remain separate from local evidence.
+
 S31 - Personal outfit ratings, 17 December 2026:
 `src/life.ts` (`rateOutfit`, `validateLife`), `src/tools.ts`
 (`ratingFor`, `rate`, existing transaction/restore integration),

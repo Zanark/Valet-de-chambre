@@ -5,8 +5,15 @@ It preserves the actual brief, attempts, failures, decisions and limits as a
 readable project story for later video-script research.
 
 Canonical editable input: [manuscript.json](manuscript.json).
-The working manuscript now contains thirty-four entries, cutoff
-2026-12-17T16:08:50.794654+05:30. The newest scene gives the owner a separate
+The working manuscript now contains thirty-five entries, cutoff
+2026-12-17T16:45:28.367866+05:30. The newest scene transfers a website's
+frosted material without fogging the clothes. It follows independent layers,
+opaque ink and solid fallbacks, then preserves the real selector failure and
+expanded short-screen check: the empty-Saved overflow remains identical
+without the new glass. Build/30 units/all47 local browser cases pass
+together; exact-source public delivery is not inferred from that checkpoint.
+No new imagery, visual acceptance or renewed PDF review is claimed.
+The preceding scene gives the owner a separate
 personal rating rather than treating the AI verdict as their taste. It follows
 exact outfit identity despite shared images, editable/removable private scores,
 old-backup replacement and visible failed writes. The actual compact-preview

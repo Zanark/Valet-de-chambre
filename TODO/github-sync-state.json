@@ -112,6 +112,13 @@
       "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhSX9Qs",
       "bodyHash": "52f0417d4d9e49470d2cc1a66c9ca3fb596e607e247b8954d32d74ec646a620e",
       "status": "Done"
+    },
+    "18_FROSTED_GLASS.todo": {
+      "issue": "https://github.com/Zanark/Valet-de-chambre/issues/17",
+      "number": 17,
+      "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhSY12w",
+      "bodyHash": "ea4f8382d397e2b9f9653ff2bb05f70594b4f924c0d91f4c53b3e475daed32ac",
+      "status": "In Progress"
     }
   },
   "project": {
