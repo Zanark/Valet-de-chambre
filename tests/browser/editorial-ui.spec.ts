@@ -62,7 +62,7 @@ test('options support keyboard entry, Escape, outside dismissal and dialog retur
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
 });
 
-test('the enlarged masthead and every main window keep balanced breathing room without covering navigation', async ({ page }) => {
+test('the modest masthead keeps a fixed navbar and balanced breathing room without covering navigation', async ({ page }) => {
   await page.goto('./'); await enter(page);
   for (const viewport of [
     { width: 1440, height: 900 }, { width: 390, height: 844 },
@@ -76,7 +76,8 @@ test('the enlarged masthead and every main window keep balanced breathing room w
       const navigation = node.querySelector('.tabs')!.getBoundingClientRect();
       return {
         left: brand.left - box.left, right: box.right - tools.right,
-        top: brand.top - box.top, bottom: box.bottom - navigation.bottom,
+        top: brand.top - box.top, bottom: box.bottom - navigation.bottom, height: box.height,
+        fontSize: parseFloat(getComputedStyle(node.querySelector('.wordmark')!).fontSize),
         brandRight: brand.right, toolsLeft: tools.left,
         brandBottom: brand.bottom, toolsTop: tools.top,
         brandWidth: brand.width, brandScrollWidth: node.querySelector('.wordmark')!.scrollWidth,
@@ -84,8 +85,10 @@ test('the enlarged masthead and every main window keep balanced breathing room w
     });
     expect(header.left).toBeGreaterThanOrEqual(19);
     expect(header.right).toBeGreaterThanOrEqual(19);
-    expect(header.top).toBeGreaterThanOrEqual(11);
-    expect(header.bottom).toBeGreaterThanOrEqual(11);
+    expect(header.height).toBe(viewport.height <= 500 ? 64 : viewport.width <= 600 ? 88 : 92);
+    expect(header.fontSize).toBeLessThanOrEqual(28);
+    expect(header.top).toBeGreaterThanOrEqual(0);
+    expect(header.bottom).toBeGreaterThanOrEqual(0);
     expect(header.brandScrollWidth).toBeLessThanOrEqual(header.brandWidth + 1);
     expect(header.brandRight <= header.toolsLeft || header.brandBottom <= header.toolsTop).toBe(true);
     for (const button of await page.locator('.topbar .tabs button').all()) {
@@ -153,6 +156,42 @@ test('0%, default 100% and 200% change only glass strength and survive reloads i
       await page.keyboard.press('Escape');
     }
   }
+});
+
+test('clean galleries open lettered covers with an independent, keyboard-interactive assessment bar below', async ({ page }) => {
+  await page.goto('./'); await enter(page);
+  await choosePieces(page, 'white-tee', 'black-cargos');
+  await expect(page.locator('#look-photo img')).toHaveAttribute('src', /combinations\/covers\/white-tee--black-cargos--tucked\.webp$/);
+  await page.locator('.panel-tabs [data-panel=combinations]').click();
+  await expect(page.locator('[data-style=minimal] img')).toHaveAttribute('src', /combinations\/editorial\/white-tee--black-cargos--tucked\.webp$/);
+  await expect(page.locator('[data-style=skater] img')).toHaveAttribute('src', /combinations\/editorial\/lilac-tee--blue-jeans--cloud-white\.webp$/);
+  await click(page, page.locator('#combination-preview'));
+  for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 }, { width: 844, height: 390 }]) {
+    await page.setViewportSize(viewport);
+    const geometry = await page.locator('.outfit-desk').evaluate(node => {
+      const box = (selector: string) => {
+        const rect = node.querySelector(selector)!.getBoundingClientRect();
+        return { left: rect.left, right: rect.right, top: rect.top, bottom: rect.bottom, width: rect.width, height: rect.height };
+      };
+      return { photo: box('#look-scene'), bar: box('.outfit-caption'), score: box('.fashion-score'),
+        caption: box('.cover-caption'), rating: box('.personal-rating') };
+    });
+    expect(geometry.photo.width / geometry.photo.height).toBeCloseTo(3 / 4, 2);
+    expect(geometry.bar.top).toBeGreaterThanOrEqual(geometry.photo.bottom);
+    expect(geometry.score.right).toBeLessThanOrEqual(geometry.caption.left);
+    expect(geometry.caption.right).toBeLessThanOrEqual(geometry.rating.left);
+    for (const [selector, dialog] of [['.fashion-score', '#fashion-dialog'], ['.personal-rating', '#personal-rating-dialog']]) {
+      const button = page.locator(`#look-rating ${selector}`);
+      await button.scrollIntoViewIfNeeded(); await button.focus(); await page.keyboard.press('Enter');
+      await expect(page.locator(dialog)).toBeVisible();
+      await page.keyboard.press('Escape');
+      await expect(button).toBeFocused();
+    }
+    expect(await page.locator('#look-scene').evaluate(node => getComputedStyle(node, '::before').display)).toBe('none');
+  }
+  await click(page, page.locator('#save-look'));
+  await page.locator('[data-nav=saved]').click();
+  await expect(page.locator('.saved-card img')).toHaveAttribute('src', /combinations\/editorial\//);
 });
 
 test('left panels stay sharp, preview stays rounded and scrollbar-free galleries remain scrollable', async ({ page }) => {

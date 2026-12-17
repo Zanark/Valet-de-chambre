@@ -1,11 +1,11 @@
 import type { ShortSleeveColor } from './wardrobe';
 
 export const scoreEdition = {
-  version: 'valet-fashion-v7-owned-editorial-scenes',
+  version: 'valet-fashion-v8-white-waffle-editorials',
   reviewed: '2026-12-18',
   reviewer: 'Copilot / gpt-6.1-sol',
-  evidence: 'The owner confirmed charcoal layering matches the actual three selected pieces and requested the olive half sleeve in Collection. Supported charcoal/khaki-olive layers now map to owned garment IDs without changing historical private keys. New full-room scenes replace owned cutouts; half-sleeve generation uses actual product references instead of locally drawn neckline lines. Earlier component points are retained; standalone olive receives separate authored assessments. Application qualification and deployment observation remain owner-deferred. Set lighting, scenery and model appearance earn no points. No exact garment reconstruction or actual-wear fit evidence.',
-  source: 'Historical component reviews originate in f44213d45f98a0f2b8a7d0b3ae62e4013d732b7f and later hem/cloth corrections. Current owned imagery follows combinations/sources/editorial-scenes.json:52 individual full-room photographs with retained final generation sheets. Actual owned membership supersedes earlier reference-only disclosures without changing private keys. Existing points remain; new standalone olive assessments are authored separately.',
+  evidence: 'The owner supplied a white waffle half sleeve, confirmed all supplied half sleeves have waffle texture, and requested white over lilac for the blue-denim gallery lead instead of dark tops over denim. Exactly that new layer and four standalone white hem/trouser options receive new authored assessments; historical component points remain unchanged. Paired clean/cover scenes use a distinct fictional Indian adult model per style family. Application qualification and deployment observation remain owner-deferred. Set lighting, scenery, typography and model appearance earn no points. No exact garment reconstruction or actual-wear fit evidence.',
+  source: 'Historical component reviews originate in f44213d45f98a0f2b8a7d0b3ae62e4013d732b7f and later hem/cloth corrections. editorial-scenes.json records the earlier 52 rooms; editorial-covers.json records 57 recreated clean/cover pairs, including five new white-waffle compositions. Earlier points remain unchanged; four standalone white hem/trouser reviews and one white-over-lilac denim review are new subjective assessments. Models, sets and typography earn no points. No personal rating or saved key is migrated.',
 } as const;
 
 export const scoreRubric = [
@@ -20,7 +20,21 @@ export type Rating = readonly [number, number, number, number, number];
 type Entry = readonly [Rating, string];
 type Pair = { black: Entry; denim: Entry };
 type Eight<T> = readonly [T, T, T, T, T, T, T, T];
-type HistoricalColor = Exclude<ShortSleeveColor, 'light-olive'>;
+type HistoricalColor = Exclude<ShortSleeveColor, 'light-olive' | 'cloud-white'>;
+
+export const whiteLilacDenimReview: Entry = [[27, 16, 18, 14, 13],
+  'White waffle makes the outer a light focal field rather than the dark-over-denim combination the owner dislikes. Lilac long sleeves introduce a restrained accent, with washed blue continuing the cool palette. The pale fields have limited value separation; the fine waffle surface and sleeve layering supply structure without a loud print. An oversized outer and wide-leg jeans read as relaxed skater styling, but actual layer bulk, sleeve length and fit are unknown. This is an authored assessment, not an inferred personal rating; the set, pose and model earn no points.'];
+
+export const ownedWhiteHalfSleeveReviews: Record<'tucked' | 'untucked', Pair> = {
+  untucked: {
+    black: [[28, 19, 17, 14, 12], 'White waffle against black cargos gives clear light-dark separation. A free oversized hem and utility pockets support relaxed proportions, while fine grid texture and a tonal crossed collar detail keep the white field from looking flat. Exact fabric, drape and fit remain unknown; footwear, pose and scenery are not scored.'],
+    denim: [[27, 17, 17, 14, 12], 'A white waffle outer field stays lighter than washed denim, matching the requested light-over-blue gallery direction without asserting a private rating. The free oversized hem and wide legs form a relaxed casual silhouette; fine grid texture adds surface interest. Pale values make the boundary softer than white over black. Actual fabric and fit are unknown.'],
+  },
+  tucked: {
+    black: [[28, 19, 16, 14, 12], 'The visible black cargo waistband sharpens the white waffle boundary. Tucking articulates the waist but gathers oversized cloth and can add bulk, so the silhouette is not automatically better than the free hem. Fine waffle and crossed collar stitching remain restrained upper details. Actual fabric weight, comfort and fit cannot be judged from generated art.'],
+    denim: [[27, 18, 16, 14, 12], 'White waffle and washed denim remain a light, restrained casual palette. A fully visible denim waistband makes the tucked boundary clearer, while bloused oversized fabric and wide legs maintain the relaxed shape. Tucking adds potential bulk, not a guaranteed improvement; neutral-light colour and actual fit remain unknown. No scenery, model or pose points.'],
+  },
+};
 
 export const lightOliveLayeredReviews: Pair = {
   black: [[28, 18, 19, 11, 14], 'Muted brown-khaki olive forms an earthy middle value between white sleeves and black cargos. White makes the half-over-full construction readable, while the darker utility pockets ground it without adding another hue. The tonal crossed V stitching is a small construction detail, not another neckline opening or loud graphic. The oversized outer and relaxed trousers support this skater silhouette; exact cloth, hem length and fit remain unknown. The owner has now confirmed the olive half sleeve as inventory; the historical component points are retained.'],

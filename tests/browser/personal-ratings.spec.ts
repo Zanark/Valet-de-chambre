@@ -21,7 +21,7 @@ test('Skater olive previews preserve charcoal and keep exact scores, saves and r
     await expect(card.locator('img')).toHaveAttribute('src', /--light-olive.webp/);
   }
   await expect(page.locator('#look-photo img')).toHaveAttribute('src', original!);
-  await expect(page.locator('.style-card')).toHaveCount(12);
+  await expect(page.locator('.style-card')).toHaveCount(14);
   await click(page, cargo);
   await expect(current(page)).toHaveAttribute('data-personal-rating', 'white-tee--black-cargos--light-olive');
   await expect(page.locator('#current-description')).toHaveText('Half sleeve over full sleeve.');
@@ -156,7 +156,7 @@ test('untucked Henley has its own image, rating and save and survives diary, cal
     await click(page, card); await click(page, page.locator('#combination-preview'));
     await expect(current(page)).toHaveAttribute('data-personal-rating', `${base}${index ? '--untucked' : ''}`);
     await expect(page.locator('#look-photo img')).toHaveAttribute('src',
-      new RegExp(`combinations/editorial/${base}--${index ? 'untucked' : 'tucked'}\\.webp`));
+      new RegExp(`combinations/covers/${base}--${index ? 'untucked' : 'tucked'}\\.webp`));
     await click(page, current(page)); await rate(page, index ? 5 : 1);
     await click(page, page.locator('#save-look'));
   }

@@ -1,6 +1,6 @@
 import './style.css';
-import { wardrobe, historicalGarments, getGarment, recommendations, describeOutfit, outfitImage, outfitKey, outfitLabel, outfitMode, outfitTuck, outfitUsesReference, outfitGarmentIds, shortSleeveReference, type Category, type Mood, type Outfit } from './wardrobe';
-import { fashionDirections, fashionOutfit, type FashionDirection, type FashionVariant } from './fashion';
+import { wardrobe, historicalGarments, getGarment, recommendations, describeOutfit, outfitImage, outfitCoverImage, outfitEditorialTitle, outfitKey, outfitLabel, outfitMode, outfitTuck, outfitUsesReference, outfitGarmentIds, shortSleeveReference, type Category, type Mood, type Outfit } from './wardrobe';
+import { fashionDirections, fashionOutfit, type FashionDirection, type FashionVariant, type GalleryOuter } from './fashion';
 import { scoreBadge, scoreBreakdown } from './fashion-score';
 import { personalRatingBadge, setupPersonalRatings } from './personal-ratings';
 import { initialPreferences, loadPreferences, savePreferences, type Preferences } from './storage';
@@ -55,7 +55,7 @@ let savedPage = 0;
 let stylistPager: ScreenPager | undefined;
 let stylistPage = 0;
 const galleryUntucked: Record<string, boolean> = {};
-let galleryOuter: 'charcoal' | 'light-olive' = preferences.outfit.shortSleeveColor === 'light-olive' ? 'light-olive' : 'charcoal';
+let galleryOuter: GalleryOuter = preferences.outfit.shortSleeveColor === 'light-olive' ? 'light-olive' : 'cloud-white';
 for (const style of fashionDirections) {
   if (style.variants.some(variant => outfitTuck(fashionOutfit(variant, true)) !== null)) {
     galleryUntucked[style.id] = outfitTuck(preferences.outfit) === 'untucked'
@@ -66,21 +66,21 @@ for (const style of fashionDirections) {
 
 function fashionTuckControls(style: FashionDirection): string {
   if (style.id === 'grunge') {
-    return `<div class="gallery-tuck-options" role="group" aria-label="Skater fashion outer colour"><button data-gallery-outer="charcoal" aria-pressed="${galleryOuter === 'charcoal'}">Charcoal</button><button data-gallery-outer="light-olive" aria-pressed="${galleryOuter === 'light-olive'}">Olive green</button></div>`;
+    return `<div class="gallery-tuck-options" role="group" aria-label="Skater fashion outer colour"><button data-gallery-outer="cloud-white" aria-pressed="${galleryOuter === 'cloud-white'}">White over lilac / denim</button><button data-gallery-outer="charcoal" aria-pressed="${galleryOuter === 'charcoal'}">Charcoal</button><button data-gallery-outer="light-olive" aria-pressed="${galleryOuter === 'light-olive'}">Olive green</button></div>`;
   }
   if (!(style.id in galleryUntucked)) return '';
   return `<div class="gallery-tuck-options" role="group" aria-label="${style.name} shirt styling"><button data-style-group="${style.id}" data-gallery-tuck="tucked" aria-pressed="${!galleryUntucked[style.id]}">Tucked</button><button data-style-group="${style.id}" data-gallery-tuck="untucked" aria-pressed="${galleryUntucked[style.id]}">Untucked</button></div>`;
 }
 
 function fashionCardLabel(style: FashionDirection, variant: FashionVariant, outfit: Outfit): string {
-  const composition = outfitMode(outfit) === 'layered' ? `${outfit.shortSleeveColor === 'light-olive' ? 'Olive green' : 'Charcoal'} outer. Three owned pieces.`
+  const composition = outfitMode(outfit) === 'layered' ? `${outfit.shortSleeveColor === 'cloud-white' ? 'White waffle over lilac' : outfit.shortSleeveColor === 'light-olive' ? 'Olive green over white' : 'Charcoal over white'}. Three owned pieces.`
     : outfitMode(outfit) === 'short' ? `Oversized half sleeve ${outfitTuck(outfit)}.` : `Shirt ${outfitTuck(outfit)}.`;
   return `${style.name}. ${variant.name}. ${getGarment(outfit.bottomId).name}. ${composition} ${style.note}`;
 }
 
 function fashionCardContent(style: FashionDirection, variant: FashionVariant, outfit: Outfit): string {
   const mode = outfitMode(outfit);
-  const composition = mode === 'layered' ? outfit.shortSleeveColor === 'light-olive' ? 'Olive over white' : 'Charcoal over white'
+  const composition = mode === 'layered' ? outfit.shortSleeveColor === 'cloud-white' ? 'White waffle over lilac' : outfit.shortSleeveColor === 'light-olive' ? 'Olive over white' : 'Charcoal over white'
     : mode === 'short' ? `Owned pieces; half sleeve ${outfitTuck(outfit)}` : `Owned pieces; shirt ${outfitTuck(outfit)}`;
   return `<span class="style-art">${photograph(outfitImage(outfit), `Fictional ${style.name}, ${variant.name.toLowerCase()} illustration. ${composition}.`, 'loading="lazy" width="600" height="800"')}</span><span class="style-info"><strong>${variant.name}</strong><span>${getGarment(outfit.bottomId).name}</span><small>${composition}</small>${scoreBadge(outfit)}${personalBadge(outfit, false)}</span>`;
 }
@@ -123,15 +123,18 @@ app.innerHTML = `
           <div class="outfit-column">
             <section class="outfit-desk" aria-labelledby="current-title">
               <aside class="selection-rail" aria-labelledby="selection-title"><header><p class="eyebrow" id="selection-label">ON THE MODEL</p><h3 id="selection-title" tabindex="-1">The pieces.</h3><p id="selection-count"></p></header><div class="selected-look" id="selected-look" role="region" aria-label="Selected garment gallery" tabindex="0"></div><div class="selection-actions"><button id="selection-clear" class="secondary-button">Clear all</button><button id="selection-restore" class="secondary-button" hidden>Back to look</button></div></aside>
-              <div class="studio-scene" id="look-scene">${studioLayers}<div class="look-photo" id="look-photo"></div><div class="combination-empty" id="combination-empty" hidden><div><p class="eyebrow">YOUR NEXT COMBINATION</p><h3 id="combination-empty-title"></h3><p id="combination-empty-message"></p><button id="export-combination" class="primary-button" hidden>Export combination request &darr;</button><p class="combination-export-note" id="combination-export-note" hidden>Piece details for an agent, not automatic image generation. Nothing is uploaded.</p><p id="combination-export-status" role="status" hidden></p></div></div><div class="desk-heading"><p class="eyebrow" id="look-mode"></p><span>${wardrobe.length} OWNED PIECES / ${pairingCount} CURATED PAIRS</span></div></div>
-              <div class="outfit-caption"><p class="eyebrow">THE LOOK</p><h2 id="current-title"></h2><div id="look-rating"></div><p id="current-description"></p></div><div class="look-bottom"><p id="look-disclosure"></p><button id="save-look" class="primary-button">Save this outfit</button></div>
+              <div class="cover-sheet">
+                <div class="studio-scene" id="look-scene">${studioLayers}<div class="look-photo" id="look-photo"></div><div class="combination-empty" id="combination-empty" hidden><div><p class="eyebrow">YOUR NEXT COMBINATION</p><h3 id="combination-empty-title"></h3><p id="combination-empty-message"></p><button id="export-combination" class="primary-button" hidden>Export combination request &darr;</button><p class="combination-export-note" id="combination-export-note" hidden>Piece details for an agent, not automatic image generation. Nothing is uploaded.</p><p id="combination-export-status" role="status" hidden></p></div></div></div>
+                <div class="outfit-caption" role="group" aria-label="Outfit scores and caption"><div id="look-rating"></div><div class="cover-caption"><h2 id="current-title"></h2><p id="current-description"></p></div></div>
+                <div class="look-bottom"><div><p class="eyebrow" id="look-mode"></p><p id="look-disclosure"></p></div><button id="save-look" class="primary-button">Save this outfit</button></div>
+              </div>
             </section>
             <aside class="combinations" aria-labelledby="combination-title">
               <div id="combination-pages" role="region" aria-label="Scrollable style gallery" tabindex="0">
                 <p class="eyebrow">CHOOSE A FASHION DIRECTION</p><h2 id="combination-title">Find your <em>style.</em></h2>
                 <p class="combination-note">One direction. Your colour, trousers and hem.</p>
                 <p class="combination-note" id="combination-summary" aria-live="polite"></p>
-                ${fashionDirections.map(style => `<section class="style-family${style.variants.length > 1 ? ' has-variants' : ''}" data-style-family="${style.id}" aria-labelledby="style-${style.id}-title"><header><div class="style-family-heading"><h3 id="style-${style.id}-title">${style.name}</h3>${fashionTuckControls(style)}</div><p class="combination-note">${style.note}</p></header><div class="style-variants">${style.variants.map(variant => { const outfit = fashionOutfit(variant, galleryUntucked[style.id] === true); return `<button class="style-card" data-style="${variant.id}" data-outfit-key="${outfitKey(outfit)}" aria-pressed="false" aria-label="${fashionCardLabel(style, variant, outfit)}">${fashionCardContent(style, variant, outfit)}</button>`; }).join('')}</div></section>`).join('')}
+                ${fashionDirections.map(style => `<section class="style-family${style.variants.length > 1 ? ' has-variants' : ''}" data-style-family="${style.id}" aria-labelledby="style-${style.id}-title"><header><div class="style-family-heading"><h3 id="style-${style.id}-title">${style.name}</h3>${fashionTuckControls(style)}</div><p class="combination-note">${style.note}</p></header><div class="style-variants">${style.variants.map(variant => { const outfit = fashionOutfit(variant, galleryUntucked[style.id] === true, galleryOuter); return `<button class="style-card" data-style="${variant.id}" data-outfit-key="${outfitKey(outfit)}" aria-pressed="false" aria-label="${fashionCardLabel(style, variant, outfit)}">${fashionCardContent(style, variant, outfit)}</button>`; }).join('')}</div></section>`).join('')}
                 <p class="combination-note" id="combination-pending">Choose a card to wear the look. Footwear is styling, not inventory.</p>
               </div>
               <button class="primary-button" id="combination-preview">See this look &rarr;</button>
@@ -151,11 +154,11 @@ app.innerHTML = `
   </div>
   <div class="toast" id="toast" role="status" hidden></div>
   <dialog id="about-dialog" aria-labelledby="about-title"><button class="close-dialog" aria-label="Close information">&times;</button><div id="about-pages"><p class="eyebrow">A NOTE FROM THE EDITOR</p><h2 id="about-title">Your wardrobe.<br><em>A new perspective.</em></h2>
-    <p>${wardrobe.length} owned pieces: ${wardrobe.filter(item => item.model === 'long-sleeve').length} long sleeves, charcoal and khaki-olive oversized half sleeves, washed blue jeans and black cargos. The original five tops are L; subsequent tops and both lower sizes are unknown. The previously inferred olive-green full sleeve remains withdrawn; that is not the newly confirmed olive half sleeve. Older private records remain readable.</p>
+    <p>${wardrobe.length} owned pieces: ${wardrobe.filter(item => item.model === 'long-sleeve').length} long sleeves, white, charcoal and khaki-olive oversized waffle half sleeves, washed blue jeans and black cargos. The original five tops are L; subsequent tops and both lower sizes are unknown. The previously inferred olive-green full sleeve remains withdrawn; that is not the newly confirmed olive half sleeve. Older private records remain readable.</p>
     <p>${fashionDirections.length} directions: ${fashionDirections.map(style => style.name).join(', ')}. Colour, trouser and tucked/untucked changes are variants, not new styles. ${pairingCount} of ${topCount * bottomCount} owned base pairs are current colour-reviewed picks; the others remain manual choices, not universally wrong outfits. Untucked variants have separate previews, assessments and personal ratings. Ranking, AI assessment and personal taste are independent; none is a scientific attractiveness measurement.</p>
     <p>Today's Pick considers owned catalogue looks, including manual studies, both hems and owned layers. Personal 1–2-star ratings exclude a look; unrated and 3–5-star looks stay eligible subject to laundry and blocked pairings. Fresh looks take priority over those shown today or in the previous three calendar days. If all eligible choices were shown recently, the least-recent day is preferred and a repeat is labelled. History stays in this browser and private backups. Other historical colours and withdrawn ownership remain references. AI scores and saved looks are not rewritten.</p>
     <p>Fashion scores are current AI-authored editorial assessments made in Copilot using a five-part 100-point rubric, not live inference or attractiveness percentages. Open the score on the outfit desk or random pick for the breakdown. Reference-only scores assess historical pictured studies, not proof that their outer was supplied. Scores do not automatically change recommendation eligibility or historical records.</p>
-    <p>The realistic adults are fictional AI-generated models, not personal likenesses. Owned catalogue looks use full photographic room scenes with original set and pose briefs; charcoal, olive and silver-ribbed studies use the supplied product references. The room and model are one picture, without extracted silhouettes, artificial contact shadows or pointer-driven relighting. Historical unowned studies retain their earlier art. Colours, fabric, proportions and fit remain approximations, not photographs of your actual garments or try-ons. Changing an outfit makes no generation calls. Source production used an image-generation tool, not local inference or verified free credits.</p>
+    <p>Each of the four style families has a distinct fictional adult Indian male model, not a personal likeness. The 57 owned compositions have paired 3:4 room photographs: a lettered magazine cover in the main preview and a clean photograph in galleries, Saved and Today's Pick. Supplied shirt references guide construction, including waffle texture on every half sleeve. Generated edits can change small details; colours, fabric, proportions and fit remain approximations, not photographs of your actual garments or try-ons. Shoes and furnishings are styling, not inventory. Historical unowned studies retain earlier art. Changing an outfit makes no generation calls. Source production used an image-generation tool, not local inference or verified free credits.</p>
     <p>3D remains parked. Colours, texture, cut and proportions are approximate; sizing remains deferred. Add actual garment photographs in Your tools for faithful references.</p>
     <p>Collection now builds an exact selection: choose several pieces, select again or use Remove to take one out, and Clear all to start fresh. The vertical gallery lists every piece. An exact owned catalogue combination shows its existing model image; otherwise the preview says it does not exist yet and offers a combination-request JSON for an agent. The draft stays during this visit, not across reloads. Export it to keep the request. This narrow file omits private photos, scores and history; it does not automatically create or add a new look. Historical reference layers are not silently reassigned to owned clothes.</p>
     <p>Six private tools provide a photo board, actual-wear diary, daily planning and calendar, editable palette/cut matching, bounded travel capsules and purchase comparisons. Daily, inspiration and new packing suggestions share the curated eligibility policy. Manual records remain personal history. These use local rules, not semantic image understanding or a weather forecast.</p>
@@ -359,7 +362,7 @@ function renderOutfit(): void {
   const withdrawn = historicalGarments.some(g => g.id === look.topId);
   const ownedShort = mode === 'short' && !outfitUsesReference(look);
   document.querySelector<HTMLInputElement>('#lock-piece')!.disabled = look.topId === shortSleeveReference.id;
-  document.querySelector('#current-title')!.textContent = look.title;
+  document.querySelector('#current-title')!.textContent = outfitEditorialTitle(look);
   document.querySelector('#look-rating')!.innerHTML = scores(look, true);
   document.querySelector('#current-description')!.textContent = mode === 'layered' ? 'Half sleeve over full sleeve.'
     : outfitUsesReference(look) ? outfitLabel(look) : `${outfitTuck(look) === 'untucked' ? 'Untucked' : 'Tucked'}. Effortlessly yours.`;
@@ -371,7 +374,7 @@ function renderOutfit(): void {
   document.querySelector('#look-disclosure')!.textContent = withdrawn ? 'HISTORICAL REFERENCE / OWNERSHIP WITHDRAWN.'
     : outfitUsesReference(look) ? 'HISTORICAL COLOUR STUDY / NOT CONFIRMED INVENTORY.'
       : 'FICTIONAL EDITORIAL / NOT EXACT FABRIC OR FIT.';
-  document.querySelector('#look-photo')!.innerHTML = photograph(outfitImage(look),
+  document.querySelector('#look-photo')!.innerHTML = photograph(outfitCoverImage(look),
     `Fictional ${mode === 'layered' ? 'two-top layered' : 'single-top'} palette study: ${outfitLabel(look)}. Not your exact garments or fit.`, 'width="600" height="800"');
   updateStudio(document.querySelector<HTMLElement>('#look-scene')!, look);
   const saved = preferences.saved.some((item) => outfitKey(item) === outfitKey(look));
@@ -408,8 +411,8 @@ function renderCombinations(): void {
 
 function wear(outfit: Outfit, keepCollectionSelection = false): void {
   if (!keepCollectionSelection) collectionSelection = undefined;
-  if (outfit.topId === 'white-tee' && outfitMode(outfit) === 'layered') {
-    galleryOuter = outfit.shortSleeveColor === 'light-olive' ? 'light-olive' : 'charcoal';
+  if (outfitMode(outfit) === 'layered' && (outfit.topId === 'white-tee' || outfit.shortSleeveColor === 'cloud-white')) {
+    galleryOuter = outfit.shortSleeveColor === 'cloud-white' ? 'cloud-white' : outfit.shortSleeveColor === 'light-olive' ? 'light-olive' : 'charcoal';
   }
   if (outfitTuck(outfit) !== null) {
     for (const style of fashionDirections) {
@@ -501,7 +504,7 @@ app.addEventListener('click', (event) => {
     galleryUntucked[button.dataset.styleGroup] = button.dataset.galleryTuck === 'untucked';
     renderCombinations();
   }
-  if (button.dataset.galleryOuter === 'charcoal' || button.dataset.galleryOuter === 'light-olive') {
+  if (button.dataset.galleryOuter === 'charcoal' || button.dataset.galleryOuter === 'light-olive' || button.dataset.galleryOuter === 'cloud-white') {
     galleryOuter = button.dataset.galleryOuter;
     renderCombinations();
   }

@@ -1,0 +1,2432 @@
+{
+  "edition": "paired-editorial-covers",
+  "scope": "57 of 57 current owned compositions have paired clean/cover pictures. Historical unowned studies retain earlier art and identities.",
+  "method": "Generated four-panel 3:4 sheets, paired clean-gallery and lettered-preview editions. Exact quadrant extraction and uniform 600x800 export only. No subject cropping, letter hiding, CSS cover overlays, blurred gutters or runtime generation.",
+  "lettering": "VALET / de / CHAMBERE follows the supplied artwork brief; existing application identity remains Valet de chambre. Headlines name the pictured outfit, not a generic Texture after dark slogan.",
+  "limits": "Fictional adults and approximate garments, not actual fit, likeness or calibrated colour. Paired generation edits may alter small photographic details. Shoes and sets are styling, not inventory.",
+  "qualification": "Art-authoring inspection only. Application checks, browser qualification, deployment monitoring and new PDF production/review remain owner-deferred.",
+  "batches": {
+    "brown-waffle": {
+      "titles": [
+        "Texture after dark",
+        "Cocoa and washed blue",
+        "Texture after dark",
+        "Cocoa and washed blue"
+      ],
+      "cast": "henley",
+      "style": "Henley casual",
+      "sources": {
+        "clean": {
+          "path": "sources/cover-brown-waffle-clean.webp",
+          "sha256": "6e272b5561109d7df28159788692ad388c9c71de127f314be6ffce06e83b4ccb",
+          "inputSHA256": "8a0f76ac5c3ca74f0e238e4e006c73fa3af6f6a753f21f8f7f053963e30ae515",
+          "size": [
+            1086,
+            1448
+          ]
+        },
+        "cover": {
+          "path": "sources/cover-brown-waffle-cover.webp",
+          "sha256": "3c6a0ffa8cd3f0e5e95fe3ba3bf26acf32941be223c0d386c10fc10888873136",
+          "inputSHA256": "c5bd1d3c46460e2dda43a4c05c584463ce414eaf46b63bf276cf7ac60052c824",
+          "size": [
+            1086,
+            1448
+          ]
+        }
+      },
+      "outputs": [
+        {
+          "path": "editorial/brown-waffle--black-cargos--tucked.webp",
+          "title": "Texture after dark",
+          "edition": "clean",
+          "cell": 0,
+          "crop": [
+            0,
+            0,
+            543,
+            724
+          ],
+          "size": [
+            600,
+            800
+          ],
+          "sha256": "712c92ec12b0ef2e5ac99c92ed2ad01520ca8bb9fcf7c7224ae8ccb673dfa32d"
+        },
+        {
+          "path": "editorial/brown-waffle--blue-jeans--tucked.webp",
+          "title": "Cocoa and washed blue",
+          "edition": "clean",
+          "cell": 1,
+          "crop": [
+            543,
+            0,
+            1086,
+            724
+          ],
+          "size": [
+            600,
+            800
+          ],
+          "sha256": "e3492582a9aae928713ca9aa96537dcbf7460da8f64b77873b852ea32206e27d"
+        },
+        {
+          "path": "editorial/brown-waffle--black-cargos--untucked.webp",
+          "title": "Texture after dark",
+          "edition": "clean",
+          "cell": 2,
+          "crop": [
+            0,
+            724,
+            543,
+            1448
+          ],
+          "size": [
+            600,
+            800
+          ],
+          "sha256": "12832698fa913763eec3bb3acb9087d2c6d1935fda876d3e60f615a3b468d55d"
+        },
+        {
+          "path": "editorial/brown-waffle--blue-jeans--untucked.webp",
+          "title": "Cocoa and washed blue",
+          "edition": "clean",
+          "cell": 3,
+          "crop": [
+            543,
+            724,
+            1086,
+            1448
+          ],
+          "size": [
+            600,
+            800
+          ],
+          "sha256": "d0102d4056b98e518e7f35070aaf51612ce609c878b8b3bb291585a7e482b14c"
+        },
+        {
+          "path": "covers/brown-waffle--black-cargos--tucked.webp",
+          "title": "Texture after dark",
+          "edition": "cover",
+          "cell": 0,
+          "crop": [
+            0,
+            0,
+            543,
+            724
+          ],
+          "size": [
+            600,
+            800
+          ],
+          "sha256": "307f77e1406c162ab53e03eae4dd4608a00c28346893c58fb6fd17665ca836e3"
+        },
+        {
+          "path": "covers/brown-waffle--blue-jeans--tucked.webp",
+          "title": "Cocoa and washed blue",
+          "edition": "cover",
+          "cell": 1,
+          "crop": [
+            543,
+            0,
+            1086,
+            724
+          ],
+          "size": [
+            600,
+            800
+          ],
+          "sha256": "a199f3646730e793b688f411f0860a1d70aa0d2deaac9ed7b45ea5483bb2e480"
+        },
+        {
+          "path": "covers/brown-waffle--black-cargos--untucked.webp",
+          "title": "Texture after dark",
+          "edition": "cover",
+          "cell": 2,
+          "crop": [
+            0,
+            724,
+            543,
+            1448
+          ],
+          "size": [
+            600,
+            800
+          ],
+          "sha256": "bb614ba5ce9043d6e8efad4f626ba593f0cb7d9b663c0f5b7f1f3905218bac74"
+        },
+        {
+          "path": "covers/brown-waffle--blue-jeans--untucked.webp",
+          "title": "Cocoa and washed blue",
+          "edition": "cover",
+          "cell": 3,
+          "crop": [
+            543,
+            724,
+            1086,
+            1448
+          ],
+          "size": [
+            600,
+            800
+          ],
+          "sha256": "f1b3d815331ecb6b5bd1fc18e8834ae01961682eb8470dc11b2e850d52325cbe"
+        }
+      ]
+    },
+    "white-lilac-denim": {
+      "titles": [
+        "Lilac in daylight"
+      ],
+      "cast": "skater",
+      "style": "Skater fashion",
+      "sources": {
+        "clean": {
+          "path": "sources/cover-white-lilac-denim-clean.webp",
+          "sha256": "6a9840789ed3b5c7e81f894f359d2d876913e0647233e20d010b003573188435",
+          "inputSHA256": "56a206f33cd93647239bc6054111f158cde29d61a96c051df88aa0a177cde1bc",
+          "size": [
+            1086,
+            1448
+          ]
+        },
+        "cover": {
+          "path": "sources/cover-white-lilac-denim-cover.webp",
+          "sha256": "25ebf26ce5639ae3d9f2404586b8b72547e071640cfc5503bf2c667a47889fb9",
+          "inputSHA256": "dfdf341420744646cc3b9ec0648c8f901f0e5079d83df6ada599342824deaf9d",
+          "size": [
+            1086,
+            1448
+          ]
+        }
+      },
+      "outputs": [
+        {
+          "path": "editorial/lilac-tee--blue-jeans--cloud-white.webp",
+          "title": "Lilac in daylight",
+          "edition": "clean",
+          "cell": 0,
+          "crop": [
+            0,
+            0,
+            1086,
+            1448
+          ],
+          "size": [
+            600,
+            800
+          ],
+          "sha256": "15a4b69e8ac879c77b3a2ff312ebc0c2b9e805458a6db1b22cb0e9032136ae15"
+        },
+        {
+          "path": "covers/lilac-tee--blue-jeans--cloud-white.webp",
+          "title": "Lilac in daylight",
+          "edition": "cover",
+          "cell": 0,
+          "crop": [
+            0,
+            0,
+            1086,
+            1448
+          ],
+          "size": [
+            600,
+            800
+          ],
+          "sha256": "a3d4afa3e9377262ddab628b7fdb79a5188a939b0907719b62cf50abd9de13b1"
+        }
+      ]
+    },
+    "white-half-sleeve": {
+      "titles": [
+        "White, with intent",
+        "White, wide awake",
+        "White, with intent",
+        "White, wide awake"
+      ],
+      "cast": "half-sleeve",
+      "style": "Oversized Half Sleeve",
+      "sources": {
+        "clean": {
+          "path": "sources/cover-white-half-sleeve-clean.webp",
+          "sha256": "c4a5ce2ec1c4d20e81eb603b11f3963d873edd2b9eaaba9da1af7f494ab24405",
+          "inputSHA256": "d07153e1f36a5b944f74f53c7de5e21a48ba404653b0dedabab6ba5702befe42",
+          "size": [
+            1086,
+            1448
+          ]
+        },
+        "cover": {
+          "path": "sources/cover-white-half-sleeve-cover.webp",
+          "sha256": "76d1d268a242128d9d35f0882784ffde49397374e9e40b2612b93f48d00e60c3",
+          "inputSHA256": "5df9ab0e5ba5fa7bb03e6f7df4020459b2f1a15d2374b10d70b5c36d01c3073a",
+          "size": [
+            1086,
+            1448
+          ]
+        }
+      },
+      "outputs": [
+        {
+          "path": "editorial/white-half-sleeve--black-cargos--untucked.webp",
+          "title": "White, with intent",
+          "edition": "clean",
+          "cell": 0,
+          "crop": [
+            0,
+            0,
+            543,
+            724
+          ],
+          "size": [
+            600,
+            800
+          ],
+          "sha256": "9f61c89d5659a44b3587e58f15f15d1d3debc86dc66d4c2feb4e81680b5cf9bb"
+        },
+        {
+          "path": "editorial/white-half-sleeve--blue-jeans--untucked.webp",
+          "title": "White, wide awake",
+          "edition": "clean",
+          "cell": 1,
+          "crop": [
+            543,
+            0,
+            1086,
+            724
+          ],
+          "size": [
+            600,
+            800
+          ],
+          "sha256": "4ca51a4bc053a8f03132f72ecb88d3ffeecc26f7b1e27cbd896c63aef38b1f44"
+        },
+        {
+          "path": "editorial/white-half-sleeve--black-cargos--tucked.webp",
+          "title": "White, with intent",
+          "edition": "clean",
+          "cell": 2,
+          "crop": [
+            0,
+            724,
+            543,
+            1448
+          ],
+          "size": [
+            600,
+            800
+          ],
+          "sha256": "a347e5ed5784a1602e58ba6af691dcc9dbcd82a3f73ffc3e4b9072fa1e6db188"
+        },
+        {
+          "path": "editorial/white-half-sleeve--blue-jeans--tucked.webp",
+          "title": "White, wide awake",
+          "edition": "clean",
+          "cell": 3,
+          "crop": [
+            543,
+            724,
+            1086,
+            1448
+          ],
+          "size": [
+            600,
+            800
+          ],
+          "sha256": "83a9e3c37622eb6003f67d5a372773eb9ca40d7ed756b92a69140961f062561b"
+        },
+        {
+          "path": "covers/white-half-sleeve--black-cargos--untucked.webp",
+          "title": "White, with intent",
+          "edition": "cover",
+          "cell": 0,
+          "crop": [
+            0,
+            0,
+            543,
+            724
+          ],
+          "size": [
+            600,
+            800
+          ],
+          "sha256": "6186622ca203d9b20e6792c34d5e3b3040fd389a5b5b90520c6c60704d3970e3"
+        },
+        {
+          "path": "covers/white-half-sleeve--blue-jeans--untucked.webp",
+          "title": "White, wide awake",
+          "edition": "cover",
+          "cell": 1,
+          "crop": [
+            543,
+            0,
+            1086,
+            724
+          ],
+          "size": [
+            600,
+            800
+          ],
+          "sha256": "5f0073c716311bcd47f1a5bb945965eb4cd4ac9109698ad4ad89f70f261c4cc5"
+        },
+        {
+          "path": "covers/white-half-sleeve--black-cargos--tucked.webp",
+          "title": "White, with intent",
+          "edition": "cover",
+          "cell": 2,
+          "crop": [
+            0,
+            724,
+            543,
+            1448
+          ],
+          "size": [
+            600,
+            800
+          ],
+          "sha256": "bfbd90af69ae100e673cf430c0c7c1886f67d95a8ee774253c49880dbf04ff7c"
+        },
+        {
+          "path": "covers/white-half-sleeve--blue-jeans--tucked.webp",
+          "title": "White, wide awake",
+          "edition": "cover",
+          "cell": 3,
+          "crop": [
+            543,
+            724,
+            1086,
+            1448
+          ],
+          "size": [
+            600,
+            800
+          ],
+          "sha256": "fc31176e4d0ddb02b43bc8a670e083387388578f1708190ad7699f2484076191"
+        }
+      ]
+    },
+    "white-tee": {
+      "titles": [
+        "Graphic, not complicated",
+        "Clean blue, clear white",
+        "Graphic, not complicated",
+        "Clean blue, clear white"
+      ],
+      "cast": "single-top",
+      "style": "Single-top casual",
+      "sources": {
+        "clean": {
+          "path": "sources/cover-white-tee-clean.webp",
+          "sha256": "f2100905fcb9f2f0f25c0a54dd7cae811e46ff7b47279f2916d63862ca6d259c",
+          "inputSHA256": "8919d77ab3d7439137777951f3b3b5ca2faaa28ca768549518b257db6b4c6536",
+          "size": [
+            1086,
+            1448
+          ]
+        },
+        "cover": {
+          "path": "sources/cover-white-tee-cover.webp",
+          "sha256": "573fee1d04da181a2f0efce5e7f9f4cf7cb51f31488a12350b5fc2dce7178185",
+          "inputSHA256": "235b9dc4c5e769bcddeb49a116024b63d49d5d8f4293ef454bad9a3302be7678",
+          "size": [
+            1086,
+            1448
+          ]
+        }
+      },
+      "outputs": [
+        {
+          "path": "editorial/white-tee--black-cargos--tucked.webp",
+          "title": "Graphic, not complicated",
+          "edition": "clean",
+          "cell": 0,
+          "crop": [
+            0,
+            0,
+            543,
+            724
+          ],
+          "size": [
+            600,
+            800
+          ],
+          "sha256": "0ea54bb667b3321241d85a51b6b6233dcb6ea6a4bd99460fbe5dd9a7f9e9faee"
+        },
+        {
+          "path": "editorial/white-tee--blue-jeans--tucked.webp",
+          "title": "Clean blue, clear white",
+          "edition": "clean",
+          "cell": 1,
+          "crop": [
+            543,
+            0,
+            1086,
+            724
+          ],
+          "size": [
+            600,
+            800
+          ],
+          "sha256": "5458d6b956b7009f3a53ae5edceb3a03a023c168431e4e2df9abbb6e51235866"
+        },
+        {
+          "path": "editorial/white-tee--black-cargos--untucked.webp",
+          "title": "Graphic, not complicated",
+          "edition": "clean",
+          "cell": 2,
+          "crop": [
+            0,
+            724,
+            543,
+            1448
+          ],
+          "size": [
+            600,
+            800
+          ],
+          "sha256": "23a11e24de816e27a4a3a9ea84067e95a96fe884fbf0d8fbe89c9247ce80dcb0"
+        },
+        {
+          "path": "editorial/white-tee--blue-jeans--untucked.webp",
+          "title": "Clean blue, clear white",
+          "edition": "clean",
+          "cell": 3,
+          "crop": [
+            543,
+            724,
+            1086,
+            1448
+          ],
+          "size": [
+            600,
+            800
+          ],
+          "sha256": "ef741ef9c3063d814f82b304e397759b26baf789600d162a456871a55f902a76"
+        },
+        {
+          "path": "covers/white-tee--black-cargos--tucked.webp",
+          "title": "Graphic, not complicated",
+          "edition": "cover",
+          "cell": 0,
+          "crop": [
+            0,
+            0,
+            543,
+            724
+          ],
+          "size": [
+            600,
+            800
+          ],
+          "sha256": "4d1e00927255ebeb69348dc94b24904d5eacea59a9555a8bfdeadc629742010e"
+        },
+        {
+          "path": "covers/white-tee--blue-jeans--tucked.webp",
+          "title": "Clean blue, clear white",
+          "edition": "cover",
+          "cell": 1,
+          "crop": [
+            543,
+            0,
+            1086,
+            724
+          ],
+          "size": [
+            600,
+            800
+          ],
+          "sha256": "6c0bf10adbe0fef98f95774a354041ed27d5599b1cc5a36087b85a1c982c0624"
+        },
+        {
+          "path": "covers/white-tee--black-cargos--untucked.webp",
+          "title": "Graphic, not complicated",
+          "edition": "cover",
+          "cell": 2,
+          "crop": [
+            0,
+            724,
+            543,
+            1448
+          ],
+          "size": [
+            600,
+            800
+          ],
+          "sha256": "ef83671d5a4299678f4878990e715624647584c8f998704a26a1b1ff3c35a61a"
+        },
+        {
+          "path": "covers/white-tee--blue-jeans--untucked.webp",
+          "title": "Clean blue, clear white",
+          "edition": "cover",
+          "cell": 3,
+          "crop": [
+            543,
+            724,
+            1086,
+            1448
+          ],
+          "size": [
+            600,
+            800
+          ],
+          "sha256": "513d59c1e2e2076cc82693ba6007db98f61ca6369da56e3b6b3fe424c266e0d0"
+        }
+      ]
+    },
+    "sand-tee": {
+      "titles": [
+        "Grounded in sand",
+        "Warm sand, cool blue",
+        "Grounded in sand",
+        "Warm sand, cool blue"
+      ],
+      "cast": "single-top",
+      "style": "Single-top casual",
+      "sources": {
+        "clean": {
+          "path": "sources/cover-sand-tee-clean.webp",
+          "sha256": "83fcacf20855daa21467b8d5bae380da8197faaec61641eea21c7805c3b1dba6",
+          "inputSHA256": "74738888aa1837ba2b19bf5acad2722a33de81f5e98920384a0a8fb42be0cb96",
+          "size": [
+            1086,
+            1448
+          ]
+        },
+        "cover": {
+          "path": "sources/cover-sand-tee-cover.webp",
+          "sha256": "3f54b0c21213f71a769ca5f297df2d99c975752ddc803ff7ed939852c9601c23",
+          "inputSHA256": "26b607ebc700af34a4950261f46eff3a0f0b7769ee19fde88ae7b9710f2c085f",
+          "size": [
+            1086,
+            1448
+          ]
+        }
+      },
+      "outputs": [
+        {
+          "path": "editorial/sand-tee--black-cargos--tucked.webp",
+          "title": "Grounded in sand",
+          "edition": "clean",
+          "cell": 0,
+          "crop": [
+            0,
+            0,
+            543,
+            724
+          ],
+          "size": [
+            600,
+            800
+          ],
+          "sha256": "f6f6e07607fde3de685d5899a3d3fe1c07295b14de32bd9d845cb5dc9361017a"
+        },
+        {
+          "path": "editorial/sand-tee--blue-jeans--tucked.webp",
+          "title": "Warm sand, cool blue",
+          "edition": "clean",
+          "cell": 1,
+          "crop": [
+            543,
+            0,
+            1086,
+            724
+          ],
+          "size": [
+            600,
+            800
+          ],
+          "sha256": "feb846623ddedbf3cd942211aebf139ebe5bcf43ab9400eda64870c70b65ae18"
+        },
+        {
+          "path": "editorial/sand-tee--black-cargos--untucked.webp",
+          "title": "Grounded in sand",
+          "edition": "clean",
+          "cell": 2,
+          "crop": [
+            0,
+            724,
+            543,
+            1448
+          ],
+          "size": [
+            600,
+            800
+          ],
+          "sha256": "76e27299e56920365d0c4603a0137bc28f62dbf427f19756f1671ee86fc95a9a"
+        },
+        {
+          "path": "editorial/sand-tee--blue-jeans--untucked.webp",
+          "title": "Warm sand, cool blue",
+          "edition": "clean",
+          "cell": 3,
+          "crop": [
+            543,
+            724,
+            1086,
+            1448
+          ],
+          "size": [
+            600,
+            800
+          ],
+          "sha256": "2a5c0f6d35b2f8b4dc7a629cff02ef99a96a00635180b205be1216dd4a84ac88"
+        },
+        {
+          "path": "covers/sand-tee--black-cargos--tucked.webp",
+          "title": "Grounded in sand",
+          "edition": "cover",
+          "cell": 0,
+          "crop": [
+            0,
+            0,
+            543,
+            724
+          ],
+          "size": [
+            600,
+            800
+          ],
+          "sha256": "92972dbceb64e699631f5200bcddf8c0898043034229d8f286d213e55fae21a5"
+        },
+        {
+          "path": "covers/sand-tee--blue-jeans--tucked.webp",
+          "title": "Warm sand, cool blue",
+          "edition": "cover",
+          "cell": 1,
+          "crop": [
+            543,
+            0,
+            1086,
+            724
+          ],
+          "size": [
+            600,
+            800
+          ],
+          "sha256": "6f6fd05105e6f653795872f634b0243ba5e1c063270dd6777bdf9910792c8879"
+        },
+        {
+          "path": "covers/sand-tee--black-cargos--untucked.webp",
+          "title": "Grounded in sand",
+          "edition": "cover",
+          "cell": 2,
+          "crop": [
+            0,
+            724,
+            543,
+            1448
+          ],
+          "size": [
+            600,
+            800
+          ],
+          "sha256": "090b429f8a73e01cc23ec0440da40ecd5a4739d62f64cf2a61303f098235e8eb"
+        },
+        {
+          "path": "covers/sand-tee--blue-jeans--untucked.webp",
+          "title": "Warm sand, cool blue",
+          "edition": "cover",
+          "cell": 3,
+          "crop": [
+            543,
+            724,
+            1086,
+            1448
+          ],
+          "size": [
+            600,
+            800
+          ],
+          "sha256": "5f066283884cdb9cd010183108fa59dcbdcb884fd810e819b25cd4dd3fcf41a8"
+        }
+      ]
+    },
+    "charcoal-tee": {
+      "titles": [
+        "Charcoal in focus",
+        "Slate on blue",
+        "Charcoal in focus",
+        "Slate on blue"
+      ],
+      "cast": "single-top",
+      "style": "Single-top casual",
+      "sources": {
+        "clean": {
+          "path": "sources/cover-charcoal-tee-clean.webp",
+          "sha256": "c2b7085700413504deab72c4a17746b663b81cede39de756927008bf406eee43",
+          "inputSHA256": "0720c47a41b55bf2710d1ad4892a6c158124c1d5241159013039b417f6c7bc17",
+          "size": [
+            1086,
+            1448
+          ]
+        },
+        "cover": {
+          "path": "sources/cover-charcoal-tee-cover.webp",
+          "sha256": "4ed56687f9d0648a88d3625eabd9996dd8095c2be6d198530ff0bb6a397403ef",
+          "inputSHA256": "68c8adb8b1e351ddc2c61091463aea0f5023b0fecf52d8fb3d6075366054194d",
+          "size": [
+            1086,
+            1448
+          ]
+        }
+      },
+      "outputs": [
+        {
+          "path": "editorial/charcoal-tee--black-cargos--tucked.webp",
+          "title": "Charcoal in focus",
+          "edition": "clean",
+          "cell": 0,
+          "crop": [
+            0,
+            0,
+            543,
+            724
+          ],
+          "size": [
+            600,
+            800
+          ],
+          "sha256": "4790eed861dbdf510e47e1d5f0df57f51895026651f8332ba94ca57ee091251c"
+        },
+        {
+          "path": "editorial/charcoal-tee--blue-jeans--tucked.webp",
+          "title": "Slate on blue",
+          "edition": "clean",
+          "cell": 1,
+          "crop": [
+            543,
+            0,
+            1086,
+            724
+          ],
+          "size": [
+            600,
+            800
+          ],
+          "sha256": "78900634a9d29a34b4893adc7e9ec103b94bed21bd5e593bf2e5724ef393c348"
+        },
+        {
+          "path": "editorial/charcoal-tee--black-cargos--untucked.webp",
+          "title": "Charcoal in focus",
+          "edition": "clean",
+          "cell": 2,
+          "crop": [
+            0,
+            724,
+            543,
+            1448
+          ],
+          "size": [
+            600,
+            800
+          ],
+          "sha256": "ea2b93067c785ae80872d085054a4610cc3fb49c7815655294394de798d12ed3"
+        },
+        {
+          "path": "editorial/charcoal-tee--blue-jeans--untucked.webp",
+          "title": "Slate on blue",
+          "edition": "clean",
+          "cell": 3,
+          "crop": [
+            543,
+            724,
+            1086,
+            1448
+          ],
+          "size": [
+            600,
+            800
+          ],
+          "sha256": "c73d740bfbd69f0d4fe0c628c6b40cd6ae573f4d4e293fa274bc3c6e3d668925"
+        },
+        {
+          "path": "covers/charcoal-tee--black-cargos--tucked.webp",
+          "title": "Charcoal in focus",
+          "edition": "cover",
+          "cell": 0,
+          "crop": [
+            0,
+            0,
+            543,
+            724
+          ],
+          "size": [
+            600,
+            800
+          ],
+          "sha256": "6668c5603dc7127345b306086f508bde2cb075af489570f5ea2af793e9f45e0a"
+        },
+        {
+          "path": "covers/charcoal-tee--blue-jeans--tucked.webp",
+          "title": "Slate on blue",
+          "edition": "cover",
+          "cell": 1,
+          "crop": [
+            543,
+            0,
+            1086,
+            724
+          ],
+          "size": [
+            600,
+            800
+          ],
+          "sha256": "ec572672fbc0ba21d21f1554711dde42ecf46c924b4053aadca7e9e771a5927c"
+        },
+        {
+          "path": "covers/charcoal-tee--black-cargos--untucked.webp",
+          "title": "Charcoal in focus",
+          "edition": "cover",
+          "cell": 2,
+          "crop": [
+            0,
+            724,
+            543,
+            1448
+          ],
+          "size": [
+            600,
+            800
+          ],
+          "sha256": "dc8a3e6f6d07e14cb8010b5d9470aa4bdb65618950d7756035dbc8ee713c4bc0"
+        },
+        {
+          "path": "covers/charcoal-tee--blue-jeans--untucked.webp",
+          "title": "Slate on blue",
+          "edition": "cover",
+          "cell": 3,
+          "crop": [
+            543,
+            724,
+            1086,
+            1448
+          ],
+          "size": [
+            600,
+            800
+          ],
+          "sha256": "7f92f1342b8b75d84a4bcec0f5941aa67734307a9258e1bb873f4a4b087e14bd"
+        }
+      ]
+    },
+    "lilac-tee": {
+      "titles": [
+        "Lilac, sharply framed",
+        "Pastel in motion",
+        "Lilac, sharply framed",
+        "Pastel in motion"
+      ],
+      "cast": "single-top",
+      "style": "Single-top casual",
+      "sources": {
+        "clean": {
+          "path": "sources/cover-lilac-tee-clean.webp",
+          "sha256": "54df5d187b9c06e7e60b6010c7fa2b375c919e591c3c989bede1705352642223",
+          "inputSHA256": "97c9840682a9a503f98d830275e313a8939cbfab8aa71ae8787f6d4e26808a0e",
+          "size": [
+            1086,
+            1448
+          ]
+        },
+        "cover": {
+          "path": "sources/cover-lilac-tee-cover.webp",
+          "sha256": "1104c5aea3256e406381d05d52473066a4b7100d7656a8f05b1feb09900e0921",
+          "inputSHA256": "300b64bf8fc8df6a90bad74ca6cbda8df245968fb70cbd668862d19c1571cb63",
+          "size": [
+            1086,
+            1448
+          ]
+        }
+      },
+      "outputs": [
+        {
+          "path": "editorial/lilac-tee--black-cargos--tucked.webp",
+          "title": "Lilac, sharply framed",
+          "edition": "clean",
+          "cell": 0,
+          "crop": [
+            0,
+            0,
+            543,
+            724
+          ],
+          "size": [
+            600,
+            800
+          ],
+          "sha256": "2935062a423c6f82511d32b827f1d7df402a916ca2c80457f6eb78823df86d71"
+        },
+        {
+          "path": "editorial/lilac-tee--blue-jeans--tucked.webp",
+          "title": "Pastel in motion",
+          "edition": "clean",
+          "cell": 1,
+          "crop": [
+            543,
+            0,
+            1086,
+            724
+          ],
+          "size": [
+            600,
+            800
+          ],
+          "sha256": "064923c09af4f79905f0f559555d13de8aaa713e262cd9d7dd9e12f7e23b6c6e"
+        },
+        {
+          "path": "editorial/lilac-tee--black-cargos--untucked.webp",
+          "title": "Lilac, sharply framed",
+          "edition": "clean",
+          "cell": 2,
+          "crop": [
+            0,
+            724,
+            543,
+            1448
+          ],
+          "size": [
+            600,
+            800
+          ],
+          "sha256": "81d9085e2be283e652d6471aeea668e442f919db08aa9331d204107969df33fa"
+        },
+        {
+          "path": "editorial/lilac-tee--blue-jeans--untucked.webp",
+          "title": "Pastel in motion",
+          "edition": "clean",
+          "cell": 3,
+          "crop": [
+            543,
+            724,
+            1086,
+            1448
+          ],
+          "size": [
+            600,
+            800
+          ],
+          "sha256": "db97095aa1d4b3bd5cfa70777224770b82ef858cb457cbb2e0b08ca2148308ce"
+        },
+        {
+          "path": "covers/lilac-tee--black-cargos--tucked.webp",
+          "title": "Lilac, sharply framed",
+          "edition": "cover",
+          "cell": 0,
+          "crop": [
+            0,
+            0,
+            543,
+            724
+          ],
+          "size": [
+            600,
+            800
+          ],
+          "sha256": "4ee70e1fc81f8d901097a8ef586c278d2728cca8bffd91b326deb149ae2c7d8b"
+        },
+        {
+          "path": "covers/lilac-tee--blue-jeans--tucked.webp",
+          "title": "Pastel in motion",
+          "edition": "cover",
+          "cell": 1,
+          "crop": [
+            543,
+            0,
+            1086,
+            724
+          ],
+          "size": [
+            600,
+            800
+          ],
+          "sha256": "f7f71b499562c1fa7dcb750e9c087a158856840f4ab1b5ffae92479efde659cb"
+        },
+        {
+          "path": "covers/lilac-tee--black-cargos--untucked.webp",
+          "title": "Lilac, sharply framed",
+          "edition": "cover",
+          "cell": 2,
+          "crop": [
+            0,
+            724,
+            543,
+            1448
+          ],
+          "size": [
+            600,
+            800
+          ],
+          "sha256": "15ec9c50b7ec65d0c2501205c003839636cd40cdb963af68ff63381ae30480d2"
+        },
+        {
+          "path": "covers/lilac-tee--blue-jeans--untucked.webp",
+          "title": "Pastel in motion",
+          "edition": "cover",
+          "cell": 3,
+          "crop": [
+            543,
+            724,
+            1086,
+            1448
+          ],
+          "size": [
+            600,
+            800
+          ],
+          "sha256": "2dcc99e4737291d9dc0d8d8fafaddb38bbba8fec0b0fbd13d9d50e6e561c08ed"
+        }
+      ]
+    },
+    "red-tee": {
+      "titles": [
+        "One confident colour",
+        "Brick meets washed blue",
+        "One confident colour",
+        "Brick meets washed blue"
+      ],
+      "cast": "single-top",
+      "style": "Single-top casual",
+      "sources": {
+        "clean": {
+          "path": "sources/cover-red-tee-clean.webp",
+          "sha256": "0920cff4a1cfecabceb64bc697dda6a8258139f1c775bb378a95048381fbbbe5",
+          "inputSHA256": "f416fb27c612d22fa58d75a0f1c04c79b44fe74e55d1de04dc99b1cf8faf2437",
+          "size": [
+            1086,
+            1448
+          ]
+        },
+        "cover": {
+          "path": "sources/cover-red-tee-cover.webp",
+          "sha256": "8567e8c5e3bb7e9750bae2397a249fbc875352a088be13b2365276e6137c30bf",
+          "inputSHA256": "73d8ba43f3c465eef3eaf7c4c2da293776032d9f2fa4f225ae397aa919e3ee2a",
+          "size": [
+            1086,
+            1448
+          ]
+        }
+      },
+      "outputs": [
+        {
+          "path": "editorial/red-tee--black-cargos--tucked.webp",
+          "title": "One confident colour",
+          "edition": "clean",
+          "cell": 0,
+          "crop": [
+            0,
+            0,
+            543,
+            724
+          ],
+          "size": [
+            600,
+            800
+          ],
+          "sha256": "34adea42d1004a6dca6b53442b8f8f6f04c8045d47957d0cbe22c9d6225de031"
+        },
+        {
+          "path": "editorial/red-tee--blue-jeans--tucked.webp",
+          "title": "Brick meets washed blue",
+          "edition": "clean",
+          "cell": 1,
+          "crop": [
+            543,
+            0,
+            1086,
+            724
+          ],
+          "size": [
+            600,
+            800
+          ],
+          "sha256": "e4cf66e9edf306827bec32ae40c6e0368072ca3ed60cff9a31f9a0e69eea6f7e"
+        },
+        {
+          "path": "editorial/red-tee--black-cargos--untucked.webp",
+          "title": "One confident colour",
+          "edition": "clean",
+          "cell": 2,
+          "crop": [
+            0,
+            724,
+            543,
+            1448
+          ],
+          "size": [
+            600,
+            800
+          ],
+          "sha256": "a5041a7128cf71de20b7bcb8b8a1a425c1651508c791118d080315099e81648e"
+        },
+        {
+          "path": "editorial/red-tee--blue-jeans--untucked.webp",
+          "title": "Brick meets washed blue",
+          "edition": "clean",
+          "cell": 3,
+          "crop": [
+            543,
+            724,
+            1086,
+            1448
+          ],
+          "size": [
+            600,
+            800
+          ],
+          "sha256": "000b3dcc735929fda580402f010eee3f65e4527f57a5a67e933ca0535f931895"
+        },
+        {
+          "path": "covers/red-tee--black-cargos--tucked.webp",
+          "title": "One confident colour",
+          "edition": "cover",
+          "cell": 0,
+          "crop": [
+            0,
+            0,
+            543,
+            724
+          ],
+          "size": [
+            600,
+            800
+          ],
+          "sha256": "8f195d8cc1a56e05bd4401a975eabcbca2670dacf5e36036cdd4011d22f5f579"
+        },
+        {
+          "path": "covers/red-tee--blue-jeans--tucked.webp",
+          "title": "Brick meets washed blue",
+          "edition": "cover",
+          "cell": 1,
+          "crop": [
+            543,
+            0,
+            1086,
+            724
+          ],
+          "size": [
+            600,
+            800
+          ],
+          "sha256": "3d9a420b578c3f90cd49662f91733a52aee4132a21463ffc7058596ddede4042"
+        },
+        {
+          "path": "covers/red-tee--black-cargos--untucked.webp",
+          "title": "One confident colour",
+          "edition": "cover",
+          "cell": 2,
+          "crop": [
+            0,
+            724,
+            543,
+            1448
+          ],
+          "size": [
+            600,
+            800
+          ],
+          "sha256": "beb0536908e539a0245d67cb978ffab7178029caa258f15f7ff746b68ec0a3f8"
+        },
+        {
+          "path": "covers/red-tee--blue-jeans--untucked.webp",
+          "title": "Brick meets washed blue",
+          "edition": "cover",
+          "cell": 3,
+          "crop": [
+            543,
+            724,
+            1086,
+            1448
+          ],
+          "size": [
+            600,
+            800
+          ],
+          "sha256": "a833d33d13875a9c98e12ee3ff5f6b56ad7de0ca3c4f59c2aa072d36c27eca6b"
+        }
+      ]
+    },
+    "grey-ribbed": {
+      "titles": [
+        "Silver with definition",
+        "Silver on blue",
+        "Silver with definition",
+        "Silver on blue"
+      ],
+      "cast": "single-top",
+      "style": "Single-top casual",
+      "sources": {
+        "clean": {
+          "path": "sources/cover-grey-ribbed-clean.webp",
+          "sha256": "4b41de81d64cf95f20f7eb498096cfec58c3e19941acbc87f28d636468a8a477",
+          "inputSHA256": "3823e698de9fdeafb55ad9e23f7e70575097ff174dac0943f850225ba9f6fb80",
+          "size": [
+            1086,
+            1448
+          ]
+        },
+        "cover": {
+          "path": "sources/cover-grey-ribbed-cover.webp",
+          "sha256": "2a2a2466f13d87b2caf022261447af7c9d7f48857ba7bebae20cdf2b82ecf291",
+          "inputSHA256": "99af46bf8399ee054e37bc888ed561ce105c879913eea8f354b47e6d63da4653",
+          "size": [
+            1086,
+            1448
+          ]
+        }
+      },
+      "outputs": [
+        {
+          "path": "editorial/grey-ribbed--black-cargos--tucked.webp",
+          "title": "Silver with definition",
+          "edition": "clean",
+          "cell": 0,
+          "crop": [
+            0,
+            0,
+            543,
+            724
+          ],
+          "size": [
+            600,
+            800
+          ],
+          "sha256": "ccfcc497280ba5ee12b03e1223fc2eeb132667bced7ee16475376ddd39652fdb"
+        },
+        {
+          "path": "editorial/grey-ribbed--blue-jeans--tucked.webp",
+          "title": "Silver on blue",
+          "edition": "clean",
+          "cell": 1,
+          "crop": [
+            543,
+            0,
+            1086,
+            724
+          ],
+          "size": [
+            600,
+            800
+          ],
+          "sha256": "7ed4dec04846ab894d815764b7913e5ce17115c8f13f03ff99ffc19b1d1c65fc"
+        },
+        {
+          "path": "editorial/grey-ribbed--black-cargos--untucked.webp",
+          "title": "Silver with definition",
+          "edition": "clean",
+          "cell": 2,
+          "crop": [
+            0,
+            724,
+            543,
+            1448
+          ],
+          "size": [
+            600,
+            800
+          ],
+          "sha256": "2b64402659cbe5610aeba29f8b7f56b1b8a0ce713fa57aaecc588e9a2ad72e8e"
+        },
+        {
+          "path": "editorial/grey-ribbed--blue-jeans--untucked.webp",
+          "title": "Silver on blue",
+          "edition": "clean",
+          "cell": 3,
+          "crop": [
+            543,
+            724,
+            1086,
+            1448
+          ],
+          "size": [
+            600,
+            800
+          ],
+          "sha256": "18541a3f8fede2f674af0cd455744dcb136c701c2bd831e9eb0203f09a4b0b80"
+        },
+        {
+          "path": "covers/grey-ribbed--black-cargos--tucked.webp",
+          "title": "Silver with definition",
+          "edition": "cover",
+          "cell": 0,
+          "crop": [
+            0,
+            0,
+            543,
+            724
+          ],
+          "size": [
+            600,
+            800
+          ],
+          "sha256": "20f7286b9a7c3d84832806432580412222cdd6a62c331f7b4636462f5e18d2d4"
+        },
+        {
+          "path": "covers/grey-ribbed--blue-jeans--tucked.webp",
+          "title": "Silver on blue",
+          "edition": "cover",
+          "cell": 1,
+          "crop": [
+            543,
+            0,
+            1086,
+            724
+          ],
+          "size": [
+            600,
+            800
+          ],
+          "sha256": "0fe736d3e895495b3d8761ac6ad3c4472b3cff4e749bcf6647ce2ff0641d1c49"
+        },
+        {
+          "path": "covers/grey-ribbed--black-cargos--untucked.webp",
+          "title": "Silver with definition",
+          "edition": "cover",
+          "cell": 2,
+          "crop": [
+            0,
+            724,
+            543,
+            1448
+          ],
+          "size": [
+            600,
+            800
+          ],
+          "sha256": "d2c60c7c707fbc9ba0fd9bbcaa17b9a0b0b47c665f21b716106d8e170bc7c4b5"
+        },
+        {
+          "path": "covers/grey-ribbed--blue-jeans--untucked.webp",
+          "title": "Silver on blue",
+          "edition": "cover",
+          "cell": 3,
+          "crop": [
+            543,
+            724,
+            1086,
+            1448
+          ],
+          "size": [
+            600,
+            800
+          ],
+          "sha256": "d07c535976a2524dc546922d3f12befa4829f2dff7faf1c4fb69707404386fab"
+        }
+      ]
+    },
+    "charcoal-half-sleeve": {
+      "titles": [
+        "Carbon and cargo",
+        "Carbon on blue",
+        "Carbon and cargo",
+        "Carbon on blue"
+      ],
+      "cast": "half-sleeve",
+      "style": "Oversized Half Sleeve",
+      "sources": {
+        "clean": {
+          "path": "sources/cover-charcoal-half-sleeve-clean.webp",
+          "sha256": "8aae332344bb10cb8b84bbcc4987aae50cf7079b34940e799f56467802fb075c",
+          "inputSHA256": "dfabd753a1ebe43bfb07fc5322e02195bc54bd7e1f10ef1c869005a2e6b1cf15",
+          "size": [
+            1086,
+            1448
+          ]
+        },
+        "cover": {
+          "path": "sources/cover-charcoal-half-sleeve-cover.webp",
+          "sha256": "9ec098fb0f4eaa1fd8856b11f77461fc20dd7e96130b900869051756d1eafd46",
+          "inputSHA256": "e41a0e94aea8ac0f19ee78665fb20af449e5b4a5dd21142938f4cac3c764e517",
+          "size": [
+            1086,
+            1448
+          ]
+        }
+      },
+      "outputs": [
+        {
+          "path": "editorial/charcoal-half-sleeve--black-cargos--untucked.webp",
+          "title": "Carbon and cargo",
+          "edition": "clean",
+          "cell": 0,
+          "crop": [
+            0,
+            0,
+            543,
+            724
+          ],
+          "size": [
+            600,
+            800
+          ],
+          "sha256": "ffdc38dc7f7216068d89cd5caed054f6368e9209f14f8e607c01031ed958612f"
+        },
+        {
+          "path": "editorial/charcoal-half-sleeve--blue-jeans--untucked.webp",
+          "title": "Carbon on blue",
+          "edition": "clean",
+          "cell": 1,
+          "crop": [
+            543,
+            0,
+            1086,
+            724
+          ],
+          "size": [
+            600,
+            800
+          ],
+          "sha256": "c311207d749815c5ce88f60837d946a3b7af7b0889cdf6d4526a45eade4c35b2"
+        },
+        {
+          "path": "editorial/charcoal-half-sleeve--black-cargos--tucked.webp",
+          "title": "Carbon and cargo",
+          "edition": "clean",
+          "cell": 2,
+          "crop": [
+            0,
+            724,
+            543,
+            1448
+          ],
+          "size": [
+            600,
+            800
+          ],
+          "sha256": "1873d72724b14cb492c1da3504bfca8cc1291353b8581856655915a1d067cfee"
+        },
+        {
+          "path": "editorial/charcoal-half-sleeve--blue-jeans--tucked.webp",
+          "title": "Carbon on blue",
+          "edition": "clean",
+          "cell": 3,
+          "crop": [
+            543,
+            724,
+            1086,
+            1448
+          ],
+          "size": [
+            600,
+            800
+          ],
+          "sha256": "13df25513fefd38fd6e4f75dee1556c4c611225320387f3be2954dc26ef978b5"
+        },
+        {
+          "path": "covers/charcoal-half-sleeve--black-cargos--untucked.webp",
+          "title": "Carbon and cargo",
+          "edition": "cover",
+          "cell": 0,
+          "crop": [
+            0,
+            0,
+            543,
+            724
+          ],
+          "size": [
+            600,
+            800
+          ],
+          "sha256": "84a2d96deba180afd3ce9c2f834036ae17a740bf0653a65876377a91b057c59c"
+        },
+        {
+          "path": "covers/charcoal-half-sleeve--blue-jeans--untucked.webp",
+          "title": "Carbon on blue",
+          "edition": "cover",
+          "cell": 1,
+          "crop": [
+            543,
+            0,
+            1086,
+            724
+          ],
+          "size": [
+            600,
+            800
+          ],
+          "sha256": "9d8e15f020ad4dceb90a80c2a6f08fe45049e7f0ac0fa0ddb43add3d0596b011"
+        },
+        {
+          "path": "covers/charcoal-half-sleeve--black-cargos--tucked.webp",
+          "title": "Carbon and cargo",
+          "edition": "cover",
+          "cell": 2,
+          "crop": [
+            0,
+            724,
+            543,
+            1448
+          ],
+          "size": [
+            600,
+            800
+          ],
+          "sha256": "55965f5b8915f118af1c9f57f0811a38f46ca334d156accbafa7dc633ac100cc"
+        },
+        {
+          "path": "covers/charcoal-half-sleeve--blue-jeans--tucked.webp",
+          "title": "Carbon on blue",
+          "edition": "cover",
+          "cell": 3,
+          "crop": [
+            543,
+            724,
+            1086,
+            1448
+          ],
+          "size": [
+            600,
+            800
+          ],
+          "sha256": "f73a08942a5e467a6b53b3932fae83da796ebbad577e00c0e4c57316a9a0948f"
+        }
+      ]
+    },
+    "olive-half-sleeve": {
+      "titles": [
+        "Olive with edge",
+        "Olive off duty",
+        "Olive with edge",
+        "Olive off duty"
+      ],
+      "cast": "half-sleeve",
+      "style": "Oversized Half Sleeve",
+      "sources": {
+        "clean": {
+          "path": "sources/cover-olive-half-sleeve-clean.webp",
+          "sha256": "bf8d20e524b62c1dbf6a751986d353bc4b17123ebdc437c09c8d9a850915e6ea",
+          "inputSHA256": "2dbdd9aff55af928ece93e467b4dcd48ca8d6867d43f266a06b1a59d92a189a7",
+          "size": [
+            1086,
+            1448
+          ]
+        },
+        "cover": {
+          "path": "sources/cover-olive-half-sleeve-cover.webp",
+          "sha256": "01845d88242bfaeab29b9b8a3661d2f4620bc152e25cba5b31b072f3fbef14c7",
+          "inputSHA256": "edbb70bb4f46ecfd4e4ca03e6c835107906d37fc81853267e44a8536e7a64514",
+          "size": [
+            1086,
+            1448
+          ]
+        }
+      },
+      "outputs": [
+        {
+          "path": "editorial/olive-half-sleeve--black-cargos--untucked.webp",
+          "title": "Olive with edge",
+          "edition": "clean",
+          "cell": 0,
+          "crop": [
+            0,
+            0,
+            543,
+            724
+          ],
+          "size": [
+            600,
+            800
+          ],
+          "sha256": "efd47f2c995e624208c540f19433ef13cb90cb399c0294fac50fd0ea1026c456"
+        },
+        {
+          "path": "editorial/olive-half-sleeve--blue-jeans--untucked.webp",
+          "title": "Olive off duty",
+          "edition": "clean",
+          "cell": 1,
+          "crop": [
+            543,
+            0,
+            1086,
+            724
+          ],
+          "size": [
+            600,
+            800
+          ],
+          "sha256": "c017e6ef4ed9adafbda83982c1b25b22a03613bfa0e7480ff92c4cb2bf56766d"
+        },
+        {
+          "path": "editorial/olive-half-sleeve--black-cargos--tucked.webp",
+          "title": "Olive with edge",
+          "edition": "clean",
+          "cell": 2,
+          "crop": [
+            0,
+            724,
+            543,
+            1448
+          ],
+          "size": [
+            600,
+            800
+          ],
+          "sha256": "09ff5540ab39bba1fb0be6752d5e69148418068a161674607170f858b9e10e4c"
+        },
+        {
+          "path": "editorial/olive-half-sleeve--blue-jeans--tucked.webp",
+          "title": "Olive off duty",
+          "edition": "clean",
+          "cell": 3,
+          "crop": [
+            543,
+            724,
+            1086,
+            1448
+          ],
+          "size": [
+            600,
+            800
+          ],
+          "sha256": "66b5e34be32a21341b29e122d354fbec8bea31bdab38effb38d2af3f173c0392"
+        },
+        {
+          "path": "covers/olive-half-sleeve--black-cargos--untucked.webp",
+          "title": "Olive with edge",
+          "edition": "cover",
+          "cell": 0,
+          "crop": [
+            0,
+            0,
+            543,
+            724
+          ],
+          "size": [
+            600,
+            800
+          ],
+          "sha256": "42e2a686810d6ca0faf5188e2f028fe45a3ce053b4154aeb9d7e450e4945de3e"
+        },
+        {
+          "path": "covers/olive-half-sleeve--blue-jeans--untucked.webp",
+          "title": "Olive off duty",
+          "edition": "cover",
+          "cell": 1,
+          "crop": [
+            543,
+            0,
+            1086,
+            724
+          ],
+          "size": [
+            600,
+            800
+          ],
+          "sha256": "23b4baeb4363575d83a6af9b34511c4e56587e55c5a42d9fb378361d81bf5e71"
+        },
+        {
+          "path": "covers/olive-half-sleeve--black-cargos--tucked.webp",
+          "title": "Olive with edge",
+          "edition": "cover",
+          "cell": 2,
+          "crop": [
+            0,
+            724,
+            543,
+            1448
+          ],
+          "size": [
+            600,
+            800
+          ],
+          "sha256": "424eb94389ecdf808cf82121798b170bb5df2ad5eca8981c723399fdea709057"
+        },
+        {
+          "path": "covers/olive-half-sleeve--blue-jeans--tucked.webp",
+          "title": "Olive off duty",
+          "edition": "cover",
+          "cell": 3,
+          "crop": [
+            543,
+            724,
+            1086,
+            1448
+          ],
+          "size": [
+            600,
+            800
+          ],
+          "sha256": "c21a848ac4f118e883a17aa043e038d27f887c3b14a9597e14135d3b62d72078"
+        }
+      ]
+    },
+    "layered-white": {
+      "titles": [
+        "Layered after hours",
+        "White beneath carbon",
+        "Olive over white",
+        "Olive and washed blue"
+      ],
+      "cast": "skater",
+      "style": "Skater fashion",
+      "sources": {
+        "clean": {
+          "path": "sources/cover-layered-white-clean.webp",
+          "sha256": "68cc4254d8f6de23a113896ffe6d7a2f25370e75cf541ff59e9b5407280931b7",
+          "inputSHA256": "1ebfb7d7801a99ea1e68e538c01120c406e53d30d93330901cab1f2d026ce4dd",
+          "size": [
+            1086,
+            1448
+          ]
+        },
+        "cover": {
+          "path": "sources/cover-layered-white-cover.webp",
+          "sha256": "32bd6d9d5eb35be266023e75158c0d646a04c5b64982b758bcbd04cdb8478b9b",
+          "inputSHA256": "421317d6516200507ea2260b99412cb68dcce09df9c6a0db4f6ae13a71505da6",
+          "size": [
+            1086,
+            1448
+          ]
+        }
+      },
+      "outputs": [
+        {
+          "path": "editorial/white-tee--black-cargos--charcoal.webp",
+          "title": "Layered after hours",
+          "edition": "clean",
+          "cell": 0,
+          "crop": [
+            0,
+            0,
+            543,
+            724
+          ],
+          "size": [
+            600,
+            800
+          ],
+          "sha256": "3ad998175ecb81f7cffa7dda07c8057b79dd58629307bed4af6ac2101f22e3d7"
+        },
+        {
+          "path": "editorial/white-tee--blue-jeans--charcoal.webp",
+          "title": "White beneath carbon",
+          "edition": "clean",
+          "cell": 1,
+          "crop": [
+            543,
+            0,
+            1086,
+            724
+          ],
+          "size": [
+            600,
+            800
+          ],
+          "sha256": "d634aaecb364e2dfb1b90c092f409a8b33006cc859d69127a96dc2bc64ea892d"
+        },
+        {
+          "path": "editorial/white-tee--black-cargos--light-olive.webp",
+          "title": "Olive over white",
+          "edition": "clean",
+          "cell": 2,
+          "crop": [
+            0,
+            724,
+            543,
+            1448
+          ],
+          "size": [
+            600,
+            800
+          ],
+          "sha256": "ceca4ca3cc053763c35588f3cc4aa4604d9d1333350e87d43afd3e19f0b36158"
+        },
+        {
+          "path": "editorial/white-tee--blue-jeans--light-olive.webp",
+          "title": "Olive and washed blue",
+          "edition": "clean",
+          "cell": 3,
+          "crop": [
+            543,
+            724,
+            1086,
+            1448
+          ],
+          "size": [
+            600,
+            800
+          ],
+          "sha256": "3cff12a8cde679b5cbd0eb6d426f2ccfb8c71c92e821258e1dbcff4c4a04fff4"
+        },
+        {
+          "path": "covers/white-tee--black-cargos--charcoal.webp",
+          "title": "Layered after hours",
+          "edition": "cover",
+          "cell": 0,
+          "crop": [
+            0,
+            0,
+            543,
+            724
+          ],
+          "size": [
+            600,
+            800
+          ],
+          "sha256": "7152a4c1930047fccf33f12af062a17f9200112441bf64ba6c3c1a664f7ae629"
+        },
+        {
+          "path": "covers/white-tee--blue-jeans--charcoal.webp",
+          "title": "White beneath carbon",
+          "edition": "cover",
+          "cell": 1,
+          "crop": [
+            543,
+            0,
+            1086,
+            724
+          ],
+          "size": [
+            600,
+            800
+          ],
+          "sha256": "af9334062745b3ed3c0faa6d61f22a5b16b973f60eace24c7b5494d7170cf225"
+        },
+        {
+          "path": "covers/white-tee--black-cargos--light-olive.webp",
+          "title": "Olive over white",
+          "edition": "cover",
+          "cell": 2,
+          "crop": [
+            0,
+            724,
+            543,
+            1448
+          ],
+          "size": [
+            600,
+            800
+          ],
+          "sha256": "2a79e8453883584a81b676cf82fef307120537269bd352b9b0c95644d861356a"
+        },
+        {
+          "path": "covers/white-tee--blue-jeans--light-olive.webp",
+          "title": "Olive and washed blue",
+          "edition": "cover",
+          "cell": 3,
+          "crop": [
+            543,
+            724,
+            1086,
+            1448
+          ],
+          "size": [
+            600,
+            800
+          ],
+          "sha256": "a73a04c5168774e816417d71f92f08371fbc8f821f70a82750bb878fdcd53330"
+        }
+      ]
+    },
+    "layered-warm": {
+      "titles": [
+        "Sand under carbon",
+        "Sand and denim",
+        "Cocoa under carbon",
+        "Cocoa layers on blue"
+      ],
+      "cast": "skater",
+      "style": "Skater fashion",
+      "sources": {
+        "clean": {
+          "path": "sources/cover-layered-warm-clean.webp",
+          "sha256": "b792ce0489d1102066422b1436c7e4f99f1cc46fd5d81e64af61bca20e7fd8b3",
+          "inputSHA256": "31c83154e2e48ce132ee1fbce7647535f02b83ff33a8b13b1677f649100d4a82",
+          "size": [
+            1086,
+            1448
+          ]
+        },
+        "cover": {
+          "path": "sources/cover-layered-warm-cover.webp",
+          "sha256": "329cea04e855cf1c0ac7f918b06dbbcd43c64e0850b7468f4bfc65dd4fef5209",
+          "inputSHA256": "e29aa40e116f69a78ee93e2320b9f8352414fea8671ca1083d1bf9461ed9b757",
+          "size": [
+            1086,
+            1448
+          ]
+        }
+      },
+      "outputs": [
+        {
+          "path": "editorial/sand-tee--black-cargos--charcoal.webp",
+          "title": "Sand under carbon",
+          "edition": "clean",
+          "cell": 0,
+          "crop": [
+            0,
+            0,
+            543,
+            724
+          ],
+          "size": [
+            600,
+            800
+          ],
+          "sha256": "760a42bd76320f190d2c1e4d8b80f90f4fb9a60ab5983fa87f299a455ba080ea"
+        },
+        {
+          "path": "editorial/sand-tee--blue-jeans--charcoal.webp",
+          "title": "Sand and denim",
+          "edition": "clean",
+          "cell": 1,
+          "crop": [
+            543,
+            0,
+            1086,
+            724
+          ],
+          "size": [
+            600,
+            800
+          ],
+          "sha256": "3d43cacbe5921569b13084ba74bd4dc2e3af752e8dea519ba3fe89807e75a3b2"
+        },
+        {
+          "path": "editorial/brown-waffle--black-cargos--charcoal.webp",
+          "title": "Cocoa under carbon",
+          "edition": "clean",
+          "cell": 2,
+          "crop": [
+            0,
+            724,
+            543,
+            1448
+          ],
+          "size": [
+            600,
+            800
+          ],
+          "sha256": "f2e2ecba50734e62094185f2495fef1414a212cd0cc8c0817b3cd41f5900e6e4"
+        },
+        {
+          "path": "editorial/brown-waffle--blue-jeans--charcoal.webp",
+          "title": "Cocoa layers on blue",
+          "edition": "clean",
+          "cell": 3,
+          "crop": [
+            543,
+            724,
+            1086,
+            1448
+          ],
+          "size": [
+            600,
+            800
+          ],
+          "sha256": "291b9619b4c3085afd2de84aa382180c85b07206340f8d52067b610a1e841a7d"
+        },
+        {
+          "path": "covers/sand-tee--black-cargos--charcoal.webp",
+          "title": "Sand under carbon",
+          "edition": "cover",
+          "cell": 0,
+          "crop": [
+            0,
+            0,
+            543,
+            724
+          ],
+          "size": [
+            600,
+            800
+          ],
+          "sha256": "2a8bb00a12b77d2164f104f769914a831b6fbf7c68d49f6d1bbdec77967fd1a7"
+        },
+        {
+          "path": "covers/sand-tee--blue-jeans--charcoal.webp",
+          "title": "Sand and denim",
+          "edition": "cover",
+          "cell": 1,
+          "crop": [
+            543,
+            0,
+            1086,
+            724
+          ],
+          "size": [
+            600,
+            800
+          ],
+          "sha256": "5bfa87cd67691e91c12878968156cf83f98046d83344f3acbbe930cf487760b4"
+        },
+        {
+          "path": "covers/brown-waffle--black-cargos--charcoal.webp",
+          "title": "Cocoa under carbon",
+          "edition": "cover",
+          "cell": 2,
+          "crop": [
+            0,
+            724,
+            543,
+            1448
+          ],
+          "size": [
+            600,
+            800
+          ],
+          "sha256": "c3405c393f1845756da03dee093c67be1d931568fb164ff49c5d80aa2ca35806"
+        },
+        {
+          "path": "covers/brown-waffle--blue-jeans--charcoal.webp",
+          "title": "Cocoa layers on blue",
+          "edition": "cover",
+          "cell": 3,
+          "crop": [
+            543,
+            724,
+            1086,
+            1448
+          ],
+          "size": [
+            600,
+            800
+          ],
+          "sha256": "3d77f6701c695dfe9c93f20aac2b2d9f0ff7a28fb02a2cc2e9ca999255ac2a7d"
+        }
+      ]
+    },
+    "layered-cool": {
+      "titles": [
+        "Carbon in layers",
+        "Double carbon on blue",
+        "Lilac under carbon",
+        "Lilac layers on denim"
+      ],
+      "cast": "skater",
+      "style": "Skater fashion",
+      "sources": {
+        "clean": {
+          "path": "sources/cover-layered-cool-clean.webp",
+          "sha256": "f437fa2f959701d116ca9129a1a697f57728fd07f72ff9c0a3eace7685c8b46b",
+          "inputSHA256": "e7582eaa9cd025f5d75d043a56dbd8c7c0a7401f3dfabb8d83a59b570ef623e2",
+          "size": [
+            1086,
+            1448
+          ]
+        },
+        "cover": {
+          "path": "sources/cover-layered-cool-cover.webp",
+          "sha256": "20216fe9354871a56566a16d7981e9181ed5a8905524926150a28a99b5a5684d",
+          "inputSHA256": "0e0e2654bcad2af6a1d6338a3425a44b5fd0c2aaaf7d133bd5b4761156e6f78b",
+          "size": [
+            1086,
+            1448
+          ]
+        }
+      },
+      "outputs": [
+        {
+          "path": "editorial/charcoal-tee--black-cargos--charcoal.webp",
+          "title": "Carbon in layers",
+          "edition": "clean",
+          "cell": 0,
+          "crop": [
+            0,
+            0,
+            543,
+            724
+          ],
+          "size": [
+            600,
+            800
+          ],
+          "sha256": "a10f367ede41cd3dd7040c3558164138b0232a961da7033db637a692fc7d9667"
+        },
+        {
+          "path": "editorial/charcoal-tee--blue-jeans--charcoal.webp",
+          "title": "Double carbon on blue",
+          "edition": "clean",
+          "cell": 1,
+          "crop": [
+            543,
+            0,
+            1086,
+            724
+          ],
+          "size": [
+            600,
+            800
+          ],
+          "sha256": "8b5983a553714d6fc85f232a570623964bcd090be210ca68b0747e15010d4a50"
+        },
+        {
+          "path": "editorial/lilac-tee--black-cargos--charcoal.webp",
+          "title": "Lilac under carbon",
+          "edition": "clean",
+          "cell": 2,
+          "crop": [
+            0,
+            724,
+            543,
+            1448
+          ],
+          "size": [
+            600,
+            800
+          ],
+          "sha256": "5ee16b9a5b50f79e4084baad0fb0111fec6a34111b4bfbbc3e778d20197dd5a0"
+        },
+        {
+          "path": "editorial/lilac-tee--blue-jeans--charcoal.webp",
+          "title": "Lilac layers on denim",
+          "edition": "clean",
+          "cell": 3,
+          "crop": [
+            543,
+            724,
+            1086,
+            1448
+          ],
+          "size": [
+            600,
+            800
+          ],
+          "sha256": "d81d40777ca2452f16121a35673fd964ac95dbff60b9bb41eb4492302ce77c46"
+        },
+        {
+          "path": "covers/charcoal-tee--black-cargos--charcoal.webp",
+          "title": "Carbon in layers",
+          "edition": "cover",
+          "cell": 0,
+          "crop": [
+            0,
+            0,
+            543,
+            724
+          ],
+          "size": [
+            600,
+            800
+          ],
+          "sha256": "cabe062dc7735f9f4dcd82d42637af768b181e4d71c0055846bd88ee24b2e6f1"
+        },
+        {
+          "path": "covers/charcoal-tee--blue-jeans--charcoal.webp",
+          "title": "Double carbon on blue",
+          "edition": "cover",
+          "cell": 1,
+          "crop": [
+            543,
+            0,
+            1086,
+            724
+          ],
+          "size": [
+            600,
+            800
+          ],
+          "sha256": "ba2febf74ae96190fc7f2a24f1734332b4752b72adb029f3ddf02483f3fbc410"
+        },
+        {
+          "path": "covers/lilac-tee--black-cargos--charcoal.webp",
+          "title": "Lilac under carbon",
+          "edition": "cover",
+          "cell": 2,
+          "crop": [
+            0,
+            724,
+            543,
+            1448
+          ],
+          "size": [
+            600,
+            800
+          ],
+          "sha256": "5984a885815df0e8afc564768e02daf9ad6b2eb7f37c89c099aa2d8bbab1297b"
+        },
+        {
+          "path": "covers/lilac-tee--blue-jeans--charcoal.webp",
+          "title": "Lilac layers on denim",
+          "edition": "cover",
+          "cell": 3,
+          "crop": [
+            543,
+            724,
+            1086,
+            1448
+          ],
+          "size": [
+            600,
+            800
+          ],
+          "sha256": "5b7d6ebc601cb701733fb0bd5fd76901d1f219fbdfbc3cd0aa1fdfba66aad7fd"
+        }
+      ]
+    },
+    "layered-detail": {
+      "titles": [
+        "Brick under carbon",
+        "Brick layers on blue",
+        "Silver under carbon",
+        "Silver layers on denim"
+      ],
+      "cast": "skater",
+      "style": "Skater fashion",
+      "sources": {
+        "clean": {
+          "path": "sources/cover-layered-detail-clean.webp",
+          "sha256": "c6ca104cde89eee611bc2dfa7135b899f62b4eca094fb0aa52c9b869714c0f40",
+          "inputSHA256": "21b17de52b62b545529b3b0da2a0662a4724ef7a78ef593f413d931839c5daed",
+          "size": [
+            1086,
+            1448
+          ]
+        },
+        "cover": {
+          "path": "sources/cover-layered-detail-cover.webp",
+          "sha256": "72c960eb76a1ed1ae79ae14705e490a7123a6f091fd43c7fad745156a53f47a7",
+          "inputSHA256": "34934dfe8d659d28c52ce4e93327e495e021963a89ef54341880fe8c3c9133d7",
+          "size": [
+            1086,
+            1448
+          ]
+        }
+      },
+      "outputs": [
+        {
+          "path": "editorial/red-tee--black-cargos--charcoal.webp",
+          "title": "Brick under carbon",
+          "edition": "clean",
+          "cell": 0,
+          "crop": [
+            0,
+            0,
+            543,
+            724
+          ],
+          "size": [
+            600,
+            800
+          ],
+          "sha256": "e733af3a8975f4e65d946c3bcbbea140c2a11de613fa4ca343f0f14381699030"
+        },
+        {
+          "path": "editorial/red-tee--blue-jeans--charcoal.webp",
+          "title": "Brick layers on blue",
+          "edition": "clean",
+          "cell": 1,
+          "crop": [
+            543,
+            0,
+            1086,
+            724
+          ],
+          "size": [
+            600,
+            800
+          ],
+          "sha256": "7c2fd17dfef2d990f72623563d01dccfe32f160ab39f4eddd668f98ad9fef902"
+        },
+        {
+          "path": "editorial/grey-ribbed--black-cargos--charcoal.webp",
+          "title": "Silver under carbon",
+          "edition": "clean",
+          "cell": 2,
+          "crop": [
+            0,
+            724,
+            543,
+            1448
+          ],
+          "size": [
+            600,
+            800
+          ],
+          "sha256": "1889895858917b3a1a49c2cf29b445a49c1b769a97780e256c2c8788e56fddc2"
+        },
+        {
+          "path": "editorial/grey-ribbed--blue-jeans--charcoal.webp",
+          "title": "Silver layers on denim",
+          "edition": "clean",
+          "cell": 3,
+          "crop": [
+            543,
+            724,
+            1086,
+            1448
+          ],
+          "size": [
+            600,
+            800
+          ],
+          "sha256": "367a854b114b20233204c11ba3910c63ed9e917a7542996182b90a684a11e933"
+        },
+        {
+          "path": "covers/red-tee--black-cargos--charcoal.webp",
+          "title": "Brick under carbon",
+          "edition": "cover",
+          "cell": 0,
+          "crop": [
+            0,
+            0,
+            543,
+            724
+          ],
+          "size": [
+            600,
+            800
+          ],
+          "sha256": "a084ae936d5545d9fe7b2dc633ba11b6266d474e42543f4e0147a3d70e55891b"
+        },
+        {
+          "path": "covers/red-tee--blue-jeans--charcoal.webp",
+          "title": "Brick layers on blue",
+          "edition": "cover",
+          "cell": 1,
+          "crop": [
+            543,
+            0,
+            1086,
+            724
+          ],
+          "size": [
+            600,
+            800
+          ],
+          "sha256": "71f9ff80dd0e721a0a94ffaef00a01256e443f60052ec53d12bdc7f39574dedd"
+        },
+        {
+          "path": "covers/grey-ribbed--black-cargos--charcoal.webp",
+          "title": "Silver under carbon",
+          "edition": "cover",
+          "cell": 2,
+          "crop": [
+            0,
+            724,
+            543,
+            1448
+          ],
+          "size": [
+            600,
+            800
+          ],
+          "sha256": "7888e43aa96defb544e4f0cf91d724872fb7467596bedd9424bdada89e894dd7"
+        },
+        {
+          "path": "covers/grey-ribbed--blue-jeans--charcoal.webp",
+          "title": "Silver layers on denim",
+          "edition": "cover",
+          "cell": 3,
+          "crop": [
+            543,
+            724,
+            1086,
+            1448
+          ],
+          "size": [
+            600,
+            800
+          ],
+          "sha256": "cc7dcdd11a567c40672dad96dc79fbbb9a955bf2cef45cb1f97f43682970c6a5"
+        }
+      ]
+    }
+  },
+  "casting": {
+    "brief": "Four distinct fictional adult Indian male models, one per application style family. Nationality is an explicit fictional brief, not inferred from appearance.",
+    "referenceSHA256": "b5422b16b7e8bc837d3a9a512b00508953075dfdde6bd11cb8f7fe41bbcaaca2",
+    "path": "sources/editorial-casting.webp",
+    "sha256": "e0dd909878893c97fd13ebbe47b704d540e5484e57bd59cdb697eb245e7e8637",
+    "order": "Top left Single-top; top right Henley; bottom left Skater; bottom right Oversized Half Sleeve."
+  }
+}

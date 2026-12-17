@@ -6,7 +6,7 @@ source hashes; this register explains what those bytes support and do not suppor
 
 | ID | Source | Supports | Limit |
 |---|---|---|---|
-| S01 | `src/wardrobe.ts`: wardrobe, ownedCombinations, recommendations, describeOutfit, validOutfit | Eleven current owned records, eighteen possible/ten curated base pairs, exact owned layer membership, separate historical references and unknown sizes | No scientific color, attractiveness or fit guarantee |
+| S01 | `src/wardrobe.ts`: wardrobe, ownedCombinations, recommendations, describeOutfit, validOutfit | Twelve current owned records, twenty possible/ten curated standalone base pairs, exact owned layer membership, separate historical references and unknown sizes | No scientific color, attractiveness or fit guarantee |
 | S02 | `src/main.ts`: wear, renderRecommendation, persist, photograph and image error handler | Magazine entry, selection-dependent palette preview, tabs and visible failures | A DOM update or realistic picture is not a physical fit check |
 | S03 | `src/studio.ts`: clothSurface, createFigure, setOutfit | Historical V1 ring meshes, named bones and ownership | Parked; not imported by the current UI |
 | S04 | `src/storage.ts`: loadPreferences, savePreferences | Validated browser-local preferences and surfaced errors | No cross-tab reconciliation or cross-device sync |
@@ -28,7 +28,20 @@ images. Reference image files and raw chat are deliberately omitted from the
 public corpus; public facts are the garment descriptions and explicit V1 limits.
 No private cross-project architecture or social content is a source.
 
-S45 - Navbar interior spacing and threefold masthead, 18 December 2026,
+S46 - Paired magazine covers, explicit casting and white ownership,
+18 December2026, working source after c71ad72:
+`docs/EDITORIAL-COVERS.md`, `scripts/render-editorial-covers.py`,
+`sources/editorial-covers.json`, generated runtime title catalogue,
+`wardrobe.ts`, `fashion.ts`, `main.ts`, `tools.ts`, CSS and regression
+sources. Supports57 clean/cover pairs, four explicitly fictional Indian
+family casts, exact new white/lilac/denim composition, historical white
+isolation, unchanged old component points/private keys, independent
+below-cover controls and compact branding. Asset-authoring readback checks
+114 output dimensions and145 source/output/casting hashes. Application
+and browser tests are not run; public delivery, precise garment fidelity,
+human approval and new PDF qualification remain unestablished.
+
+S45 - Historical navbar interior spacing and threefold masthead, 18 December 2026,
 working source after 2c3b422: `src/editorial-ui.css`, the labelled main
 workspace in `src/main.ts`, focused geometry/keyboard scenario and the
 scroll-host-aware `viewport-helpers.ts`, `docs/EDITORIAL-ROOMS.md` section

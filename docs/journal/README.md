@@ -5,9 +5,16 @@ It preserves the actual brief, attempts, failures, decisions and limits as a
 readable project story for later video-script research.
 
 Canonical editable input: [manuscript.json](manuscript.json).
-The working manuscript now contains forty-eight entries, cutoff
-2026-12-18T01:39:29.478414+05:30, edition v32-room-to-breathe.
-The newest scene follows the owner's left-hugging logo screenshot into
+The working manuscript now contains forty-nine entries, cutoff
+2026-12-18T02:45:23.956181+05:30, edition v33-two-editions-one-outfit.
+The newest scene follows the rejected oversized logo and blurred-gutter preview
+into57 paired cover/clean editorials, a real below-cover assessment bar, owned
+white waffle over lilac and four distinct fictional Indian family casts.
+Generic casting and the nested lilac collage were replaced, not called approved.
+Asset hashes/dimensions were checked; application/release/PDF qualification
+remains paused. These are maintained sources, not a newly rendered edition.
+
+The preceding scene follows the owner's left-hugging logo screenshot into
 balanced interior gutters, a threefold masthead and responsive breathing room.
 Short windows scroll within the keyboard-focusable workspace instead of
 squeezing the controls. One focused browser scenario is authored, not run.

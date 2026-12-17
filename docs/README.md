@@ -5,11 +5,13 @@ The [development journal](journal/README.md) tells the separate chronological st
 The [Collection builder](COLLECTION-BUILDER.md) explains multi-selection, the
 vertical piece gallery, exact catalogue matches and missing-combination requests.
 Its new application/visual qualification is explicitly owner-deferred.
-The current [room-editorial direction](EDITORIAL-ROOMS.md) covers52 complete
-owned-look photographs, sharp left/rounded right surfaces, one-line branding,
-a burger utility menu and0–200% glass strength. Eleven owned garments form
-eighteen base pairs; ten remain curated. Charcoal/khaki-olive layers now share
-exact garment membership between Collection and Styles. The descriptions below
+The current [paired editorial covers](EDITORIAL-COVERS.md) provide57 clean
+gallery photographs and57 outfit-named preview covers, with a distinct fictional
+Indian model per style family and interactive scores below the portrait.
+Twelve owned garments form twenty standalone base pairs; ten remain curated.
+White waffle over lilac leads the denim Skater gallery, while earlier charcoal
+and olive alternatives remain. The [room-editorial direction](EDITORIAL-ROOMS.md)
+records the earlier52-photo edition, shared glass and spacing. The descriptions below
 retain earlier historical edition boundaries, not current inventory claims.
 The [delivery receipt](DELIVERY.md) records verification and publication.
 The [readable project guide](PROJECT-GUIDE.md) preserves the root README's

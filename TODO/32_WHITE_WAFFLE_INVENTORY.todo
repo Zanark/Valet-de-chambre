@@ -1,0 +1,26 @@
+# Owned white waffle and lilac denim styling
+
+Status: IN_PROGRESS
+Milestone: Twelve owned garments, a light-over-denim gallery lead and preserved historical white studies
+Dependencies: 26 exact Collection matching; 27 owned room images
+Purpose: Add only the explicitly supplied white half sleeve and use it over lilac long sleeves for the blue-denim Skater gallery lead.
+Tasks:
+- Add white-half-sleeve with unknown size and waffle construction.
+- Keep cloud-white ownership distinct from historical unowned white references.
+- Add four standalone hem/trouser variants and exactly the supported lilac/white/blue layer.
+- Retain earlier charcoal and olive images/options rather than deleting historical taste choices.
+- Describe every supplied half sleeve as waffle without fabric-fit claims.
+- Author five new assessments without changing earlier points or private ratings.
+- Clear restricted layer metadata when diary/calendar selectors make the composition incompatible.
+- Maintain ownership/history, form, gallery and paired-image regression sources and documentation.
+Acceptance criteria:
+- Inventory contains 12 owned items; no reference accessories or unknown-size guesses are added.
+- Denim gallery defaults to white waffle over lilac; charcoal/olive alternatives remain available.
+- Historical white keys remain unowned and keep independent ratings/saves.
+- Unsupported cloud-white inner/trouser combinations are rejected, not assigned unrelated photos.
+- Diary/calendar edits cannot silently retain an unsupported restricted layer.
+Completion evidence: src/wardrobe.ts, fashion.ts, main.ts, tools.ts and five new score assessments; unit/browser regression sources authored. The five new compositions have paired exported art in the 57-composition receipt. No application execution, owner fit/appearance acceptance or observed deployment is claimed.
+Completion log:
+- 2026-12-18 - Owner supplies six white product views, asks for white-over-lilac denim gallery photos, retains older shots and confirms all supplied half sleeves are waffle. Twelve owned garments and twenty standalone base pairs now have source representations; five new illustrated compositions do not migrate historical private state.
+
+GitHub issue: https://github.com/Zanark/Valet-de-chambre/issues/31

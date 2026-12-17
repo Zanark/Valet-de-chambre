@@ -1,3 +1,7 @@
+import publishedCoverTitles from './editorial-cover-catalogue.json';
+
+const coverTitles: Record<string, string> = publishedCoverTitles;
+
 export type Category = 'top' | 'bottom';
 export type Garment = {
   id: string;
@@ -22,6 +26,7 @@ export const wardrobe: Garment[] = [
   { id: 'grey-ribbed', name: 'Grey-white ribbed long sleeve', category: 'top', color: '#c9cbcd', family: 'grey', detail: 'Silver-grey / greyish white · Fine vertical ribs', size: null, model: 'long-sleeve', texture: 'vertical-rib' },
   { id: 'charcoal-half-sleeve', name: 'Charcoal oversized half sleeve', category: 'top', color: '#484848', family: 'charcoal', detail: 'Oversized · Crew neck · Fine waffle/grid texture · Crossed V stitching below collar', size: null, model: 'short-sleeve', texture: 'waffle' },
   { id: 'olive-half-sleeve', name: 'Olive oversized half sleeve', category: 'top', color: '#71664f', family: 'olive', detail: 'Muted khaki olive · Oversized · Crew neck · Fine waffle/grid texture · Crossed V stitching below collar', size: null, model: 'short-sleeve', texture: 'waffle' },
+  { id: 'white-half-sleeve', name: 'White oversized half sleeve', category: 'top', color: '#f0efeb', family: 'white', detail: 'Cloud white · Oversized · Crew neck · Fine waffle texture · Crossed V stitching below collar', size: null, model: 'short-sleeve', texture: 'waffle' },
   { id: 'blue-jeans', name: 'Washed blue jeans', category: 'bottom', color: '#7890a8', family: 'denim', detail: 'Washed denim · Wide leg', size: null, model: 'jeans' },
   { id: 'black-cargos', name: 'Black cargo trousers', category: 'bottom', color: '#292b2c', family: 'black', detail: 'Utility pockets · Straight leg', size: null, model: 'cargo' },
 ];
@@ -33,7 +38,7 @@ export const historicalGarments: Garment[] = [
 
 export const layeredStyling = {
   description: 'Long-sleeve inner tucked in; oversized charcoal short-sleeve outer untucked.',
-  ownership: 'Charcoal and muted khaki-olive half sleeves are owned. Other historical outer colours remain references. Shoes and set furnishings are not inventory.',
+  ownership: 'Charcoal, muted khaki-olive and white waffle half sleeves are owned. White-over-lilac denim uses its own owned key; historical white and other outer colours remain references. Shoes and set furnishings are not inventory.',
 };
 
 export const shortSleeveReference: Garment = {
@@ -41,7 +46,7 @@ export const shortSleeveReference: Garment = {
   color: '#484848', family: 'charcoal', detail: 'Historical illustrative silhouette · Not an owned garment identity',
   size: null, model: 'short-sleeve',
 };
-// Retain palette IDs for private history; only confirmed charcoal and khaki olive map to owned outers.
+// Historical white remains a reference; the separately owned white waffle uses cloud-white.
 export const shortSleeveColors = [
   { id: 'charcoal', name: 'Charcoal', color: '#484848' },
   { id: 'white', name: 'Cloud white', color: '#eeeef0' },
@@ -52,6 +57,7 @@ export const shortSleeveColors = [
   { id: 'olive', name: 'Olive', color: '#4d5744' },
   { id: 'grey', name: 'Silver grey', color: '#c9cbcd' },
   { id: 'light-olive', name: 'Olive green', color: '#71664f' },
+  { id: 'cloud-white', name: 'Owned white waffle', color: '#f0efeb' },
 ] as const;
 export type ShortSleeveColor = typeof shortSleeveColors[number]['id'];
 export type Outfit = { topId: string; bottomId: string; layered?: boolean; shortSleeveColor?: ShortSleeveColor; tuck?: 'untucked' | 'tucked' };
@@ -151,6 +157,7 @@ export function validOutfit(value: unknown): value is Outfit {
     && (outfit.layered !== false || outfit.topId === shortSleeveReference.id || outfit.shortSleeveColor === undefined)
     && (outfit.shortSleeveColor === undefined || shortSleeveColors.some(color => color.id === outfit.shortSleeveColor))
     && (outfit.shortSleeveColor !== 'light-olive' || (outfit.topId === 'white-tee' && outfit.layered === true))
+    && (outfit.shortSleeveColor !== 'cloud-white' || (outfit.topId === 'lilac-tee' && outfit.bottomId === 'blue-jeans' && outfit.layered === true))
     && (!ownedShort || (outfit.layered !== true && outfit.shortSleeveColor === undefined))
     && (outfit.tuck === undefined || (ownedShort && (outfit.tuck === 'tucked' || outfit.tuck === 'untucked'))
       || (outfit.tuck === 'untucked' && !outfit.layered
@@ -170,7 +177,8 @@ export function outfitOuter(outfit: Outfit): Garment | undefined {
   if (outfitMode(outfit) !== 'layered') return undefined;
   const color = outfit.shortSleeveColor ?? 'charcoal';
   return color === 'charcoal' ? getGarment('charcoal-half-sleeve')
-    : color === 'light-olive' ? getGarment('olive-half-sleeve') : undefined;
+    : color === 'light-olive' ? getGarment('olive-half-sleeve')
+    : color === 'cloud-white' ? getGarment('white-half-sleeve') : undefined;
 }
 
 export function outfitGarmentIds(outfit: Outfit): string[] {
@@ -213,12 +221,21 @@ export function outfitImage(outfit: Outfit): string {
   return `combinations/layered/${outfit.topId}--${outfit.bottomId}--${outfit.shortSleeveColor ?? 'charcoal'}`;
 }
 
+export function outfitCoverImage(outfit: Outfit): string {
+  const image = outfitImage(outfit);
+  return coverTitles[image] ? image.replace('combinations/editorial/', 'combinations/covers/') : image;
+}
+
+export function outfitEditorialTitle(outfit: Outfit): string {
+  return coverTitles[outfitImage(outfit)] ?? describeOutfit(outfit).title;
+}
+
 export function outfitCombinations(): Outfit[] {
   return wardrobe.filter(g => g.category === 'bottom').flatMap(bottom => [
     ...[...wardrobe, ...historicalGarments].filter(g => g.model === 'long-sleeve').flatMap(top => [
       { topId: top.id, bottomId: bottom.id },
       { topId: top.id, bottomId: bottom.id, layered: true as const },
-      ...shortSleeveColors.filter(color => color.id !== 'light-olive').map(color => ({ topId: top.id, bottomId: bottom.id, shortSleeveColor: color.id })),
+      ...shortSleeveColors.filter(color => color.id !== 'light-olive' && color.id !== 'cloud-white').map(color => ({ topId: top.id, bottomId: bottom.id, shortSleeveColor: color.id })),
     ]),
     ...wardrobe.filter(g => g.model === 'long-sleeve').map(top => ({
       topId: top.id, bottomId: bottom.id, tuck: 'untucked' as const,
@@ -227,9 +244,10 @@ export function outfitCombinations(): Outfit[] {
       { topId: top.id, bottomId: bottom.id },
       { topId: top.id, bottomId: bottom.id, tuck: 'tucked' as const },
     ]),
-    ...shortSleeveColors.filter(color => color.id !== 'light-olive').map(color => ({ topId: shortSleeveReference.id, bottomId: bottom.id, shortSleeveColor: color.id })),
+    ...shortSleeveColors.filter(color => color.id !== 'light-olive' && color.id !== 'cloud-white').map(color => ({ topId: shortSleeveReference.id, bottomId: bottom.id, shortSleeveColor: color.id })),
     { topId: shortSleeveReference.id, bottomId: bottom.id, layered: false },
     { topId: 'white-tee', bottomId: bottom.id, layered: true, shortSleeveColor: 'light-olive' },
+    ...(bottom.id === 'blue-jeans' ? [{ topId: 'lilac-tee', bottomId: bottom.id, layered: true as const, shortSleeveColor: 'cloud-white' as const }] : []),
   ]);
 }
 
@@ -254,7 +272,9 @@ export function randomRecommendation(previous?: Outfit, random = Math.random): R
 export function describeOutfit(outfit: Outfit): Recommendation {
   if (!validOutfit(outfit)) throw new Error('Outfit must contain known top selections and one known bottom.');
   if (outfitMode(outfit) === 'short' && !outfitUsesReference(outfit)) return {
-    ...outfit, title: 'Oversized half sleeve', mood: 'everyday', score: 0, status: 'held',
+    ...outfit, title: outfit.topId === 'white-half-sleeve'
+      ? outfit.bottomId === 'blue-jeans' ? 'White, wide awake' : 'White, with intent'
+      : 'Oversized half sleeve', mood: 'everyday', score: 0, status: 'held',
     principle: 'Textured colour, relaxed proportions', focalPoint: 'The fine grid and crossed collar stitching',
     reason: `Your ${getGarment(outfit.topId).name.toLowerCase()}, worn ${outfitTuck(outfit)}, with ${getGarment(outfit.bottomId).name.toLowerCase()}. The crew neck has small crossed V stitching, not a V-neck opening. Size and actual drape remain unknown. This catalogue look does not change the curated colour-reviewed edit.`,
   };
@@ -271,6 +291,11 @@ export function describeOutfit(outfit: Outfit): Recommendation {
   };
   const result = pairings[top.family]?.[bottom.family === 'denim' ? 'denim' : 'black'];
   if (!result) throw new Error('Outfit must contain one known top and one known bottom.');
+  if (outfit.shortSleeveColor === 'cloud-white') return {
+    ...outfit, title: 'Lilac in daylight', mood: 'everyday', score: 0, status: 'held',
+    principle: 'A light waffle outer, lilac sleeves and washed denim', focalPoint: 'The white texture and pale lilac sleeve contrast',
+    reason: 'Your white oversized waffle half sleeve over the lilac long sleeve with washed blue jeans. This is the gallery alternative requested instead of a dark top over denim. The small crossed stitching belongs below the crew neck. Existing charcoal and olive looks remain available; their private ratings are unchanged. Actual fabric bulk, colour and fit remain approximate.',
+  };
   if (outfit.shortSleeveColor === 'light-olive') return {
     ...outfit, title: 'Olive over white', mood: 'everyday', score: 0, status: 'held',
     principle: 'Muted khaki olive, light sleeves, grounded trousers', focalPoint: 'The olive outer with crossed V stitching',

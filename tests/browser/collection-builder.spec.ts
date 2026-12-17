@@ -11,7 +11,7 @@ test('Collection retains every chosen piece, matches exact sets and exports an u
   await expect(page.locator('.garment-card[aria-pressed=true]')).toHaveCount(3);
   await expect(page.locator('#selected-look figure')).toHaveCount(3);
   await expect(page.locator('#selected-look')).not.toContainText('Styling reference');
-  await expect(page.locator('#look-photo img')).toHaveAttribute('src', /combinations\/editorial\/white-tee--black-cargos--charcoal\.webp$/);
+  await expect(page.locator('#look-photo img')).toHaveAttribute('src', /combinations\/covers\/white-tee--black-cargos--charcoal\.webp$/);
   const layeredImage = await page.locator('#look-photo img').getAttribute('src');
   const layeredKey = await page.locator('#look-rating .personal-rating').getAttribute('data-personal-rating');
   await expect(page.locator('#look-rating .fashion-score')).toHaveAttribute('data-score-basis', 'owned');

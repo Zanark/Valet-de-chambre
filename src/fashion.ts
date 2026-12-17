@@ -1,10 +1,12 @@
 import { getGarment, outfitMode, outfitUsesReference, type Outfit } from './wardrobe';
 
+export type GalleryOuter = 'charcoal' | 'light-olive' | 'cloud-white';
+
 export type FashionVariant = { id: string; name: string; outfit: Outfit };
 export type FashionDirection = { id: string; name: string; note: string; variants: FashionVariant[] };
 
 export const fashionDirections: FashionDirection[] = [
-  { id: 'grunge', name: 'Skater fashion', note: 'Your charcoal or khaki-olive half sleeve over white. Two tops, one relaxed silhouette.',
+  { id: 'grunge', name: 'Skater fashion', note: 'Denim leads with white waffle over lilac. Charcoal and olive alternatives remain available.',
     variants: [
       { id: 'grunge', name: 'Cargo variant', outfit: { topId: 'white-tee', bottomId: 'black-cargos', layered: true } },
       { id: 'skater', name: 'Denim variant', outfit: { topId: 'white-tee', bottomId: 'blue-jeans', layered: true } },
@@ -21,16 +23,23 @@ export const fashionDirections: FashionDirection[] = [
       { id: 'tonal', name: 'Henley', outfit: { topId: 'brown-waffle', bottomId: 'black-cargos' } },
       { id: 'texture', name: 'Henley', outfit: { topId: 'brown-waffle', bottomId: 'blue-jeans' } },
     ] },
-  { id: 'oversized-half-sleeve', name: 'Oversized Half Sleeve', note: 'Charcoal or khaki olive. Fine waffle texture, crossed neckline stitching, either hem.',
+  { id: 'oversized-half-sleeve', name: 'Oversized Half Sleeve', note: 'White, charcoal or khaki olive. Fine waffle texture, crossed neckline stitching, either hem.',
     variants: [
       { id: 'half-cargos', name: 'Cargo variant', outfit: { topId: 'charcoal-half-sleeve', bottomId: 'black-cargos' } },
       { id: 'half-denim', name: 'Denim variant', outfit: { topId: 'charcoal-half-sleeve', bottomId: 'blue-jeans' } },
       { id: 'olive-half-cargos', name: 'Olive / cargo', outfit: { topId: 'olive-half-sleeve', bottomId: 'black-cargos' } },
       { id: 'olive-half-denim', name: 'Olive / denim', outfit: { topId: 'olive-half-sleeve', bottomId: 'blue-jeans' } },
+      { id: 'white-half-cargos', name: 'White / cargo', outfit: { topId: 'white-half-sleeve', bottomId: 'black-cargos' } },
+      { id: 'white-half-denim', name: 'White / denim', outfit: { topId: 'white-half-sleeve', bottomId: 'blue-jeans' } },
     ] },
 ];
 
-export function fashionOutfit(variant: FashionVariant, untucked: boolean, outer: 'charcoal' | 'light-olive' = 'charcoal'): Outfit {
+export function fashionOutfit(variant: FashionVariant, untucked: boolean, outer: GalleryOuter = 'charcoal'): Outfit {
+  if (variant.outfit.layered && outer === 'cloud-white') {
+    return variant.outfit.bottomId === 'blue-jeans'
+      ? { topId: 'lilac-tee', bottomId: 'blue-jeans', layered: true, shortSleeveColor: 'cloud-white' }
+      : { ...variant.outfit };
+  }
   if (variant.outfit.layered && outer === 'light-olive') {
     return { ...variant.outfit, shortSleeveColor: outer };
   }

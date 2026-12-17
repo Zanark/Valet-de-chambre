@@ -1,5 +1,11 @@
 # A fashion shoot, not a cutout
 
+The [paired-cover edition](EDITORIAL-COVERS.md) supersedes this page's
+52-photo, blurred-gutter and threefold-logo design below. Those paragraphs
+preserve the actual earlier attempt, not current interface or inventory claims.
+Current source has57 clean/cover pairs,12 owned garments, compact fixed-height
+branding and four distinct fictional adult Indian family casts.
+
 ## The new direction
 
 The owner asked for sharp left-hand options, a rounded right-hand preview,

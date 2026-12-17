@@ -20,7 +20,7 @@ test('fashion scores explain the current owned or reference look without changin
   await provenance.locator('summary').focus();
   await page.keyboard.press('Space');
   await expect(provenance).toHaveAttribute('open', '');
-  await expect(provenance).toContainText('valet-fashion-v7-owned-editorial-scenes');
+  await expect(provenance).toContainText('valet-fashion-v8-white-waffle-editorials');
   await page.keyboard.press('Escape');
   await expect(dialog).not.toBeVisible();
   await expect(badge).toBeFocused();
@@ -182,7 +182,7 @@ test('Combine is one wheel and keyboard-scrollable gallery with aligned portrait
     await page.setViewportSize({ width, height });
     await page.locator('.panel-tabs [data-panel=combinations]').click();
     const gallery = page.getByRole('region', { name: 'Scrollable style gallery' });
-    await expect(gallery.locator('.style-card')).toHaveCount(12);
+    await expect(gallery.locator('.style-card')).toHaveCount(14);
     await expect(gallery.locator('.style-card[hidden],[data-screen]')).toHaveCount(0);
     await expect(page.locator('.combinations select,.combinations .screen-pager')).toHaveCount(0);
     expect(await gallery.evaluate(node => node.scrollHeight > node.clientHeight + 1)).toBe(true);
@@ -336,7 +336,7 @@ test('style-heading hem toggles change only their own cards and preserve exact s
   await expect(brown.locator('img')).toHaveAttribute('src', /editorial\/brown-waffle--blue-jeans--untucked/);
   await expect(page.locator('#look-photo img')).toHaveAttribute('src', /editorial\/white-tee--black-cargos--untucked/);
   expect(await skater.locator('img').evaluateAll(images => images.map(image => image.getAttribute('src')))).toEqual(skaterImages);
-  await expect(page.locator('.style-card')).toHaveCount(12);
+  await expect(page.locator('.style-card')).toHaveCount(14);
   await expect(page.locator('.style-card button')).toHaveCount(0);
   for (const viewport of [{ width: 320, height: 640 }, { width: 844, height: 390 }]) {
     await page.setViewportSize(viewport);
@@ -490,14 +490,15 @@ test('historical cutout masks still protect skin and layers and all retained leg
   expect(result.failures).toEqual([]); expect(result.count).toBe(178); expect(result.sources).toBe(26);
 });
 
-test('all 52 owned room photographs decode at their declared size with a fully opaque room, not extracted-person alpha', async ({ page }) => {
+test('all 57 paired clean photographs and covers decode as opaque 3:4 scenes', async ({ page }) => {
   await page.goto('./');
   const result = await page.evaluate(async () => {
-    const response = await fetch(new URL('editorial/combinations/sources/editorial-scenes.json', document.baseURI));
-    if (!response.ok) throw new Error('Owned-room manifest unavailable');
-    const manifest: { outputs: { path: string; size: [number, number] }[]; batches: Record<string, unknown> } = await response.json();
+    const response = await fetch(new URL('editorial/combinations/sources/editorial-covers.json', document.baseURI));
+    if (!response.ok) throw new Error('Paired-editorial manifest unavailable');
+    const manifest: { batches: Record<string, { outputs: { path: string; edition: string; size: [number, number] }[] }> } = await response.json();
+    const outputs = Object.values(manifest.batches).flatMap(batch => batch.outputs);
     const failures: string[] = [];
-    for (const output of manifest.outputs) {
+    for (const output of outputs) {
       const response = await fetch(new URL(`editorial/combinations/${output.path}`, document.baseURI));
       if (!response.ok) throw new Error(`Missing owned room: ${output.path}`);
       const image = await createImageBitmap(await response.blob());
@@ -507,9 +508,10 @@ test('all 52 owned room photographs decode at their declared size with a fully o
       const pixels = context.getImageData(0, 0, canvas.width, canvas.height).data;
       if (pixels.some((value, i) => i % 4 === 3 && value !== 255)) failures.push(`Transparent room: ${output.path}`);
     }
-    return { failures, pictures: manifest.outputs.length, sheets: Object.keys(manifest.batches).length };
+    return { failures, clean: outputs.filter(output => output.edition === 'clean').length,
+      covers: outputs.filter(output => output.edition === 'cover').length, batches: Object.keys(manifest.batches).length };
   });
-  expect(result).toEqual({ failures: [], pictures: 52, sheets: 13 });
+  expect(result).toEqual({ failures: [], clean: 57, covers: 57, batches: 15 });
 });
 
 test('historical cutout lighting stays interactive while owned room photographs never receive synthetic relighting', async ({ page }) => {
@@ -552,7 +554,7 @@ test('historical cutout lighting stays interactive while owned room photographs 
   await expect(scene).toHaveAttribute('data-photograph', 'true');
   await expect(scene.locator('.studio-shadow')).toBeHidden();
   await expect(scene.locator('.studio-backdrop')).toBeHidden();
-  await expect(photo).toHaveAttribute('src', /combinations\/editorial\/white-tee--black-cargos--tucked\.webp$/);
+  await expect(photo).toHaveAttribute('src', /combinations\/covers\/white-tee--black-cargos--tucked\.webp$/);
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   const photoBox = (await scene.boundingBox())!;
   await page.mouse.move(photoBox.x + photoBox.width * .2, photoBox.y + photoBox.height * .3);
@@ -585,8 +587,7 @@ test('the full subject stays above readable caption and save controls at every p
         panel: { bottom: node.getBoundingClientRect().bottom, right: node.getBoundingClientRect().right } };
     });
     expect(boxes.photo.height, `${viewport.width}x${viewport.height}`).toBeGreaterThan(100);
-    if (viewport.height > 500) expect(boxes.photo.bottom).toBeLessThan(boxes.caption.top);
-    else expect(boxes.photo.right).toBeLessThan(boxes.caption.left);
+    expect(boxes.photo.bottom).toBeLessThan(boxes.caption.top);
     expect(boxes.button.bottom).toBeLessThanOrEqual(boxes.panel.bottom);
     expect(boxes.button.right).toBeLessThanOrEqual(boxes.panel.right);
     expect(await page.locator('#look-photo img').evaluate(node => getComputedStyle(node).objectFit)).toBe('contain');
@@ -744,7 +745,7 @@ test('collection scrolls through every garment with complete aligned labels and 
     await page.evaluate(() => new Promise<void>(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve()))));
     const seen = new Set<string>();
     await expect(page.locator('#inventory-pages')).toHaveCount(0);
-    await expect(page.locator('.garment-card')).toHaveCount(11);
+    await expect(page.locator('.garment-card')).toHaveCount(12);
     let dimensions: { width: number; height: number } | undefined;
     for (const garment of await page.locator('.garment-card').all()) {
       await garment.scrollIntoViewIfNeeded();
@@ -770,7 +771,7 @@ test('collection scrolls through every garment with complete aligned labels and 
       }
       await bounds(page);
     }
-    expect(seen.size).toBe(11);
+    expect(seen.size).toBe(12);
     const gallery = page.locator('#garments');
     expect(await gallery.evaluate(node => node.scrollTop)).toBeGreaterThan(0);
     await gallery.focus(); await page.keyboard.press('Home');

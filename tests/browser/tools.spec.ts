@@ -5,6 +5,31 @@ import { bounds, click, enter, fill, openTools, screen, select, tool } from './v
 
 const photo = path.join(process.cwd(), 'public', 'editorial', 'lilac-tee.webp');
 
+test('restricted white-over-lilac layering clears when a diary bottom or calendar top becomes incompatible', async ({ page }) => {
+  await page.addInitScript(() => {
+    if (!localStorage.getItem('valet-wardrobe-v1')) localStorage.setItem('valet-wardrobe-v1', JSON.stringify({
+      outfit: { topId: 'lilac-tee', bottomId: 'blue-jeans', layered: true, shortSleeveColor: 'cloud-white' },
+      saved: [], theme: 'light',
+    }));
+  });
+  await openTools(page); await tool(page, 'diary');
+  await expect(page.locator('#diary-form [name=shortSleeveColor]')).toHaveValue('cloud-white');
+  await select(page, page.locator('#diary-form [name=bottomId]'), 'black-cargos');
+  await expect(page.locator('#diary-form [name=layered]')).toHaveValue('');
+  await expect(page.locator('#diary-form [name=shortSleeveColor]')).toHaveValue('');
+  await fill(page, page.locator('#diary-form [name=date]'), '2020-01-01');
+  await click(page, page.getByRole('button', { name: 'Log this wear', exact: true, includeHidden: true }));
+  await expect(page.locator('.tool-message')).toHaveText('Changes kept in this browser.');
+  await tool(page, 'daily');
+  await expect(page.locator('#plan-form [name=shortSleeveColor]')).toHaveValue('cloud-white');
+  await select(page, page.locator('#plan-form [name=topId]'), 'white-tee');
+  await expect(page.locator('#plan-form [name=layered]')).toHaveValue('');
+  await expect(page.locator('#plan-form [name=shortSleeveColor]')).toHaveValue('');
+  await fill(page, page.locator('#plan-form [name=date]'), '2030-01-01');
+  await click(page, page.getByRole('button', { name: 'Add outfit to calendar', includeHidden: true }));
+  await expect(page.locator('.tool-message')).toHaveText('Changes kept in this browser.');
+});
+
 test('unconfirmed layered references survive boards, diary edits and calendar reloads without colour choices', async ({ page }) => {
   await page.addInitScript(() => {
     if (!localStorage.getItem('valet-wardrobe-v1')) localStorage.setItem('valet-wardrobe-v1', JSON.stringify({
@@ -180,7 +205,7 @@ test('purchase comparison remains conditional and does not invent owned garments
   await expect(page.locator('.tool-callout')).toContainText('Probably skip');
   await expect(page.locator('.tool-callout')).toContainText('Cloud white long sleeve');
   await expect(page.locator('.tool-card')).toHaveCount(2);
-  await page.locator('.tabs [data-nav=studio]').click(); await expect(page.locator('.garment-card')).toHaveCount(11);
+  await page.locator('.tabs [data-nav=studio]').click(); await expect(page.locator('.garment-card')).toHaveCount(12);
 });
 
 test('backup screens restore valid private records and reject remote-image replacement', async ({ page }) => {

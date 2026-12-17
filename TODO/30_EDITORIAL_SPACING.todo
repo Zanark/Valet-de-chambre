@@ -3,7 +3,7 @@
 Status: IN_PROGRESS
 Milestone: Consistent interior gutters and breathing room across the magazine
 Dependencies: 27 editorial room/interface treatment; 28 visible sunrise theme control
-Purpose: Correct the logo hugging the navbar edge, expand shared panel/window spacing and enlarge the logo threefold.
+Purpose: Correct the logo hugging the navbar edge and expand shared panel/window spacing. The initially requested threefold logo was subsequently rejected; compact branding now preserves navbar height.
 Tasks:
 - Distinguish outer shell gutters from the navbar's missing inner padding.
 - Apply shared responsive insets and spacing to navigation, panels, cards, tools, previews and dialogs.
@@ -16,11 +16,12 @@ Tasks:
 Acceptance criteria:
 - The wordmark and right-hand controls have balanced interior navbar gutters.
 - Main windows share a responsive inset; cards and forms no longer use the smallest compact spacing overrides.
-- Desktop logo type is three times the previous size; smaller layouts reflow rather than overlap or clip.
+- Desktop logo type is modestly larger than the original25px, without the rejected75px type or taller navbar; smaller layouts do not overlap or clip.
 - Short-window content stays reachable through a bounded keyboard/wheel/touch scroll area.
 - A private rating, saved outfit, image or theme setting is not rewritten by a spacing change.
 Completion evidence: src/editorial-ui.css, the labelled main workspace and focused browser geometry/keyboard fixture; docs/EDITORIAL-ROOMS.md and Book S45. Source is authored, not application/browser-verified or human-accepted. Application checks, deployment monitoring and renewed PDF production/review remain owner-deferred.
 Completion log:
+- 2026-12-18 - Owner rejects the threefold font and asks for a smaller increase without changing navbar size. Desktop28px type and fixed92/86/88/64px responsive tracks supersede the earlier enlargement. Shared padding remains; source geometry fixtures updated, not executed.
 - 2026-12-18 - Owner supplies the left-hugging logo screenshot and explicitly requests uniform breathing room plus a three-times larger logo. Shared inset/rhythm, real-type growth, responsive header tracks and short-window workspace scrolling authored.
 
 GitHub issue: https://github.com/Zanark/Valet-de-chambre/issues/29

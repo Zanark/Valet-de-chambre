@@ -1086,6 +1086,10 @@ See S44 and [the focused policy](../../TODAYS-PICK.md).
 
 ### An outside gutter does not pad the glass
 
+This is the historical threefold-logo attempt. The paired-cover section below
+records the owner's rejection and the smaller replacement; shared inner
+gutters remain current.
+
 The next screenshot points to the wordmark touching the left edge of its
 navbar. An outside page gutter cannot fix this: it moves the glass and its
 contents together. The active `.topbar` had zero inner padding. The correction
@@ -1114,6 +1118,73 @@ scrollable fold is not itself an overflow bug.
 The focused four-viewport regression source checks actual inset geometry,
 navigation reachability, keyboard scrolling and a dialog, not just class
 names. It remains unexecuted during the owner's existing validation pause.
+
+### One outfit, two editorial editions
+
+How can a magazine preview contain lettering while the gallery shows only
+the person and clothes? Cropping the top off a single image would also remove
+hair or alter the composition. Hiding letters behind interface paint would
+couple garment visibility to screen dimensions. Instead, keep two generated
+editions of the same exact outfit: a clean photograph and a lettered cover.
+The photo resolver remains stable; only the main preview asks for the cover.
+S46 records the current source and its unexecuted application qualification.
+
+![Exact identity fans out to separate clean and cover assets](paired-editorials.svg)
+
+The exact outfit key owns personal state. The clean and cover paths are
+presentation choices, not alternative preference identities. Generated edits
+may change small photographic details; a pair is not pixel-identical proof.
+
+**Worked example.** The owner supplies a white waffle half sleeve and wants
+it over lilac with blue denim. `white-half-sleeve` becomes an owned garment,
+but historical `white` already means an unowned styling reference. Reusing
+that old key would turn old provisional records into possessions without the
+person making that choice. Add `cloud-white` for the newly supported layer:
+`lilac-tee / blue-jeans / layered / cloud-white`. Its clean image ends in
+`combinations/editorial/lilac-tee--blue-jeans--cloud-white`; its preview
+uses the corresponding `combinations/covers/` path. Both present **Lilac in
+daylight** without changing its personal-rating key.
+
+The generated catalogue records only exported clean/cover pairs. A missing
+entry for a historical study honestly falls back to its original image and
+description; it must not borrow a visually similar owned cover. Resolving
+an asset is a finite map lookup, not runtime generation. The exporter checks
+source aspect ratio and equal dimensions before exact quadrant extraction,
+then uniformly resizes each panel to600x800. It records57 clean photos,
+57 covers and15 paired batches. The old52-photo receipt remains a historical
+edition; current clean overrides come from the new receipt, not edited old
+hashes. More retained source bytes buy traceable corrections, not exact-fit
+evidence.
+
+**Changed condition.** In the diary, replace blue jeans with black cargos.
+The app does not yet support that cloud-white layer. Clear its hidden layer
+and outer fields so the submitted selection can become a plain lilac/cargo
+look; do not silently keep an invalid layer or display denim while storing
+cargos. The calendar performs the same compatibility check when its top
+changes. Historical `white` remains independent throughout.
+
+The owner also corrects casting: use Indian models, with a new model for
+each style. Here the boundary is the four named style families. Four explicit
+fictional adult Indian briefs guide the retained casting reference. Repeated
+trouser/hem variants retain their family model. This is authored fictional
+casting, not a nationality judgment from facial appearance or personal likeness.
+All supplied half sleeves are now explicitly waffle; generated folds and
+patterns remain approximations.
+
+Finally, the interface must not burn functionality into the artwork.
+Fashion score, caption and personal rating occupy a real bar below the cover:
+left, centre and right. The two buttons retain their keyboard/dialog handlers.
+The portrait is bounded instead of stretching its room into blurred gutters.
+The initially requested75px brand was rejected;28px desktop lettering and
+fixed responsive header tracks preserve breathing room without growing the
+navbar. These rules and regression sources are authored; a dimension/hash
+readback of the art does not qualify browser layout or imply owner acceptance.
+
+<a id="ch06-q13"></a>
+**CH06-Q13.** A new owned white garment looks like a historical white study.
+Could its cover path safely become the personal-rating key, allowing the two
+records to merge? Predict what would happen after regenerating that cover.
+[Attempt before reading the explanation.](#ch06-a13)
 
 ## Six views, one consistent vocabulary
 
@@ -1251,6 +1322,15 @@ cross-device sync. Other projects on the same GitHub Pages hostname share the
 origin, so a distinct database name is not an origin-security boundary.
 
 ## Answers and transfer
+
+<a id="ch06-a13"></a>
+**CH06-A13.** No. Asset paths describe presentation, not recorded ownership
+or the person's exact choice. Merging would reinterpret an old unowned study
+as an owned outfit and could transfer a rating without consent. Regenerating
+or renaming art must not erase or move preference identity. Retain the old
+reference key, add the separately owned key and route both editions from
+that identity; missing historical covers remain honest clean fallbacks.
+[Return to CH06-Q13.](#ch06-q13)
 
 <a id="ch06-a11"></a>
 **CH06-A11.** None of those changes follows. The family organizes examples;

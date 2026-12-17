@@ -84,12 +84,16 @@ export class WardrobeTools {
         await this.commit(next, 'Availability updated');
       });
       if (input.id === 'diary-favorites') { this.favorites = input.checked; this.render(); }
-      if (input.name === 'topId' && input.closest('#diary-form, #plan-form')) {
+      if (['topId', 'bottomId'].includes(input.name) && input.closest('#diary-form, #plan-form')) {
         const form = input.closest('form')!;
-        const fields = getGarment(input.value).model === 'short-sleeve'
-          || (form.querySelector<HTMLInputElement>('input[name="shortSleeveColor"]')?.value === 'light-olive' && input.value !== 'white-tee')
+        const top = form.querySelector<HTMLSelectElement>('select[name="topId"]')!.value;
+        const bottom = form.querySelector<HTMLSelectElement>('select[name="bottomId"]')!.value;
+        const outer = form.querySelector<HTMLInputElement>('input[name="shortSleeveColor"]')?.value;
+        const fields = getGarment(top).model === 'short-sleeve'
+          || (outer === 'light-olive' && top !== 'white-tee')
+          || (outer === 'cloud-white' && (top !== 'lilac-tee' || bottom !== 'blue-jeans'))
           ? ['layered', 'shortSleeveColor', 'tuck']
-          : form.querySelector<HTMLInputElement>('input[name="tuck"]')?.value === 'tucked' ? ['tuck'] : [];
+          : input.name === 'topId' && form.querySelector<HTMLInputElement>('input[name="tuck"]')?.value === 'tucked' ? ['tuck'] : [];
         for (const name of fields) {
           const hidden = form.querySelector<HTMLInputElement>(`input[name="${name}"]`);
           if (hidden) hidden.value = '';

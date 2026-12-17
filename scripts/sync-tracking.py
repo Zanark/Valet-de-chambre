@@ -16,6 +16,8 @@ FILES.append("27_EDITORIAL_ROOM_SHOOTS.todo")
 FILES.append("28_SUNRISE_THEME.todo")
 FILES.append("29_PERSONAL_DAILY_PICKS.todo")
 FILES.append("30_EDITORIAL_SPACING.todo")
+FILES.append("31_PAIRED_EDITORIAL_COVERS.todo")
+FILES.append("32_WHITE_WAFFLE_INVENTORY.todo")
 
 
 def gh(*arguments):

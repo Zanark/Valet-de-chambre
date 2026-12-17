@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="510" viewBox="0 0 640 510" role="img" aria-labelledby="title description">
+  <title id="title">Exact outfit identity and paired editorial assets</title>
+  <desc id="description">An owned outfit key retains its personal state. A separate generated catalogue routes main preview to a lettered cover and galleries to a clean photograph.</desc>
+  <defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#65766b"/></marker></defs>
+  <rect width="640" height="510" rx="12" fill="#f3efe6"/>
+  <g font-family="Georgia, serif" text-anchor="middle" fill="#252c28">
+    <rect x="64" y="24" width="512" height="76" rx="8" fill="#dbe4da" stroke="#65766b"/>
+    <text x="320" y="54" font-size="21">Exact outfit key</text>
+    <text x="320" y="80" font-size="15">Ownership, personal rating, saves and wear history</text>
+    <path d="M320 100V140" stroke="#65766b" stroke-width="2" marker-end="url(#arrow)"/>
+    <rect x="64" y="146" width="512" height="70" rx="8" fill="#e4ddd1" stroke="#65766b"/>
+    <text x="320" y="176" font-size="21">Exported clean / cover catalogue</text>
+    <text x="320" y="199" font-size="15">Presentation lookup; no private-state migration</text>
+    <path d="M320 216V246M320 246H168V278M320 246H472V278" stroke="#65766b" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+    <rect x="28" y="286" width="280" height="112" rx="8" fill="#fffdf7" stroke="#65766b"/>
+    <text x="168" y="317" font-size="21">Lettered cover</text>
+    <text x="168" y="347" font-size="16">Main preview only</text>
+    <text x="168" y="376" font-size="15">Outfit-specific generated headline</text>
+    <rect x="332" y="286" width="280" height="112" rx="8" fill="#fffdf7" stroke="#65766b"/>
+    <text x="472" y="317" font-size="21">Clean photograph</text>
+    <text x="472" y="347" font-size="16">Styles / Saved / Today's Pick</text>
+    <text x="472" y="376" font-size="15">No generated lettering</text>
+    <text x="320" y="445" font-size="17">Both editions are 3:4 fictional editorials.</text>
+    <text x="320" y="474" font-size="15">Neither image path owns the person's rating.</text>
+  </g>
+</svg>

@@ -201,7 +201,21 @@
       "issue": "https://github.com/Zanark/Valet-de-chambre/issues/29",
       "number": 29,
       "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhSiRpg",
-      "bodyHash": "792c03dc26f283f696ab58af773facfb622e8195ac0a0f84dd3a1318ac9f426b",
+      "bodyHash": "8c156676bcc031da6d460098a2cbd5e42c71797093b72173aa4214f66def9292",
+      "status": "In Progress"
+    },
+    "31_PAIRED_EDITORIAL_COVERS.todo": {
+      "issue": "https://github.com/Zanark/Valet-de-chambre/issues/30",
+      "number": 30,
+      "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhSjaMk",
+      "bodyHash": "b58fc81af2222c88d325a675488e27828c6d27074ad5551b7cba05e045622446",
+      "status": "In Progress"
+    },
+    "32_WHITE_WAFFLE_INVENTORY.todo": {
+      "issue": "https://github.com/Zanark/Valet-de-chambre/issues/31",
+      "number": 31,
+      "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhSjaQ0",
+      "bodyHash": "2331f8e66468928954a699746b3fb95e88b1eb68495b5de35eb5acecffb5c971",
       "status": "In Progress"
     }
   },

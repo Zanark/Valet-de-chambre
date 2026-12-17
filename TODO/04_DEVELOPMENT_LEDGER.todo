@@ -9,6 +9,15 @@ Tasks:
 Acceptance criteria: Evidence and human approval stay separate.
 Completion evidence: This ledger is perpetual, excluded from feature issue sync.
 Completion log:
+- 2026-12-18,02:45 IST - All57 owned compositions exported as separate clean
+  galleries and lettered preview covers, with four explicitly fictional adult
+  Indian family casts. Fifteen paired source batches,114 output dimensions and
+  145 source/output/casting hashes checked during art authoring. Generic cast
+  drafts and a nested lilac collage were superseded, not called accepted.
+  White waffle becomes the twelfth owned garment; only lilac/white/blue gets
+  the new owned layer key. Earlier white studies and private identities remain
+  separate. Below-cover score/caption/rating bar and compact navbar authored;
+  app/browser validation, deployment watching and renewed PDFs stay paused.
 - 2026-12-18 - Corrected the navbar's zero interior padding independently
   from outer shell gutters. Shared 20–40px insets and 16–28px rhythm now
   span panels/windows; masthead type grows threefold with responsive reflow.

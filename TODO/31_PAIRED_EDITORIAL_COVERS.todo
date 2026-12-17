@@ -1,0 +1,29 @@
+# Paired magazine covers and clean galleries
+
+Status: IN_PROGRESS
+Milestone: Consistent full-body 3:4 art, distinct Indian casting per style and a bounded portrait preview
+Dependencies: 27 editorial rooms; 30 shared spacing; 32 owned white waffle
+Purpose: Replace the rejected dramatic rooms and blurred preview gutters with outfit-named magazine covers, while galleries retain clean photographs.
+Tasks:
+- Generate and retain paired clean/lettered sheets for all 57 supported owned compositions.
+- Use four distinct fictional adult Indian male models, one per named style family.
+- Preserve full heads/footwear, varied poses and restrained but colour-varied interiors.
+- Keep generated typography in the main preview only; use actual outfit names.
+- Put interactive fashion score left, caption centre and personal rating right below the cover.
+- Replace oversized branding with a modest increase inside fixed navbar tracks.
+- Preserve historical reference images, exact private identities and visible failures.
+- Maintain source regressions, book, journal and issue/Project tracking.
+- Leave application qualification, deployment monitoring and new PDF production/review paused.
+Acceptance criteria:
+- The actual paired manifest contains 57 clean photos, 57 covers and 15 paired source batches.
+- Main preview uses the cover; Styles, Saved and Today's Pick use the clean edition.
+- Covers and clean exports are 600x800; subjects are not cropped to fill a wide stage.
+- Four explicit fictional casting briefs are retained without claiming nationality can be inferred visually.
+- Scores and rating controls remain keyboard-operable outside the image.
+- Logo enlargement does not require the rejected taller navbar.
+Completion evidence: Authored source and regression fixtures; scripts/render-editorial-covers.py; sources/editorial-covers.json. Asset-authoring readback finds 114 unique 600x800 exports and 145 matching source/output/casting hashes. Generated sheets were inspected during authoring. No application/browser, deployed-byte or human-acceptance evidence is renewed.
+Completion log:
+- 2026-12-18 - Owner rejects oversized logo, cropped/distracting imagery and blurred-gutter preview; requests paired editorial covers and clean galleries. Later correction explicitly requires Indian models and a new model per style. Generic casting and a nested lilac collage were rejected, not relabelled as compliant.
+- 2026-12-18 - Fifteen paired batches exported. Actual outfit headlines replace the generic slogan; four family casts and separate cover/clean paths are recorded. Compact navbar and below-cover assessment bar authored. Qualification remains paused.
+
+GitHub issue: https://github.com/Zanark/Valet-de-chambre/issues/30
