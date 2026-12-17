@@ -29,6 +29,8 @@ export const wardrobe: Garment[] = [
   { id: 'white-half-sleeve', name: 'White oversized half sleeve', category: 'top', color: '#f0efeb', family: 'white', detail: 'Cloud white · Oversized · Crew neck · Fine waffle texture · Crossed V stitching below collar', size: null, model: 'short-sleeve', texture: 'waffle' },
   { id: 'blue-jeans', name: 'Washed blue jeans', category: 'bottom', color: '#7890a8', family: 'denim', detail: 'Washed denim · Wide leg', size: null, model: 'jeans' },
   { id: 'black-cargos', name: 'Black cargo trousers', category: 'bottom', color: '#292b2c', family: 'black', detail: 'Utility pockets · Straight leg', size: null, model: 'cargo' },
+  { id: 'olive-cargos', name: 'Olive-green cargo trousers', category: 'bottom', color: '#737653', family: 'olive', detail: 'Olive green · Cargo trousers · Construction approximate', size: null, model: 'cargo' },
+  { id: 'light-grey-jeans', name: 'Light-grey plain denim', category: 'bottom', color: '#b8b9b7', family: 'grey', detail: 'Light grey · Plain denim · Construction approximate', size: null, model: 'jeans' },
 ];
 
 // Decode old private records without continuing to assert withdrawn ownership.
@@ -157,7 +159,7 @@ export function validOutfit(value: unknown): value is Outfit {
     && (outfit.layered !== false || outfit.topId === shortSleeveReference.id || outfit.shortSleeveColor === undefined)
     && (outfit.shortSleeveColor === undefined || shortSleeveColors.some(color => color.id === outfit.shortSleeveColor))
     && (outfit.shortSleeveColor !== 'light-olive' || (outfit.topId === 'white-tee' && outfit.layered === true))
-    && (outfit.shortSleeveColor !== 'cloud-white' || (outfit.topId === 'lilac-tee' && outfit.bottomId === 'blue-jeans' && outfit.layered === true))
+    && (outfit.shortSleeveColor !== 'cloud-white' || (outfit.topId === 'lilac-tee' && wardrobe.some(g => g.id === outfit.bottomId && g.model === 'jeans') && outfit.layered === true))
     && (!ownedShort || (outfit.layered !== true && outfit.shortSleeveColor === undefined))
     && (outfit.tuck === undefined || (ownedShort && (outfit.tuck === 'tucked' || outfit.tuck === 'untucked'))
       || (outfit.tuck === 'untucked' && !outfit.layered
@@ -226,6 +228,14 @@ export function outfitCoverImage(outfit: Outfit): string {
   return coverTitles[image] ? image.replace('combinations/editorial/', 'combinations/covers/') : image;
 }
 
+export function reviewedTrouser(bottomId: string): 'black' | 'denim' | undefined {
+  return bottomId === 'black-cargos' ? 'black' : bottomId === 'blue-jeans' ? 'denim' : undefined;
+}
+
+export function hasOutfitArtwork(outfit: Outfit): boolean {
+  return outfitUsesReference(outfit) ? reviewedTrouser(outfit.bottomId) !== undefined : Boolean(coverTitles[outfitImage(outfit)]);
+}
+
 export function outfitEditorialTitle(outfit: Outfit): string {
   return coverTitles[outfitImage(outfit)] ?? describeOutfit(outfit).title;
 }
@@ -247,7 +257,7 @@ export function outfitCombinations(): Outfit[] {
     ...shortSleeveColors.filter(color => color.id !== 'light-olive' && color.id !== 'cloud-white').map(color => ({ topId: shortSleeveReference.id, bottomId: bottom.id, shortSleeveColor: color.id })),
     { topId: shortSleeveReference.id, bottomId: bottom.id, layered: false },
     { topId: 'white-tee', bottomId: bottom.id, layered: true, shortSleeveColor: 'light-olive' },
-    ...(bottom.id === 'blue-jeans' ? [{ topId: 'lilac-tee', bottomId: bottom.id, layered: true as const, shortSleeveColor: 'cloud-white' as const }] : []),
+    ...(bottom.model === 'jeans' ? [{ topId: 'lilac-tee', bottomId: bottom.id, layered: true as const, shortSleeveColor: 'cloud-white' as const }] : []),
   ]);
 }
 
@@ -271,6 +281,13 @@ export function randomRecommendation(previous?: Outfit, random = Math.random): R
 
 export function describeOutfit(outfit: Outfit): Recommendation {
   if (!validOutfit(outfit)) throw new Error('Outfit must contain known top selections and one known bottom.');
+  const trouser = reviewedTrouser(outfit.bottomId);
+  if (!trouser) return {
+    ...outfit, title: `${getGarment(outfit.topId).name} / ${getGarment(outfit.bottomId).name}`,
+    mood: 'everyday', score: 0, status: 'held',
+    principle: 'The exact trouser colour needs its own review', focalPoint: 'Your selected pieces',
+    reason: 'These trousers are in Collection, but this exact combination has no editorial image or authored fashion assessment yet. It does not inherit the black-cargo or washed-blue-denim score and is not included in automatic recommendations.',
+  };
   if (outfitMode(outfit) === 'short' && !outfitUsesReference(outfit)) return {
     ...outfit, title: outfit.topId === 'white-half-sleeve'
       ? outfit.bottomId === 'blue-jeans' ? 'White, wide awake' : 'White, with intent'
@@ -289,7 +306,7 @@ export function describeOutfit(outfit: Outfit): Recommendation {
     principle: 'Ownership withdrawn', focalPoint: 'Historical illustration, not an owned outfit',
     reason: 'You said you own no green full sleeves. The previously inferred olive piece is no longer inventory or a recommendation; its identity remains only so existing private records still open.',
   };
-  const result = pairings[top.family]?.[bottom.family === 'denim' ? 'denim' : 'black'];
+  const result = pairings[top.family]?.[trouser];
   if (!result) throw new Error('Outfit must contain one known top and one known bottom.');
   if (outfit.shortSleeveColor === 'cloud-white') return {
     ...outfit, title: 'Lilac in daylight', mood: 'everyday', score: 0, status: 'held',

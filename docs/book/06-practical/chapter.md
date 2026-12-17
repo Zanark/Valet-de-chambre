@@ -1209,6 +1209,70 @@ Could its cover path safely become the personal-rating key, allowing the two
 records to merge? Predict what would happen after regenerating that cover.
 [Attempt before reading the explanation.](#ch06-a13)
 
+### A trouser colour does not create another fashion family
+
+What happens when the same cargo card needs both black and olive trousers?
+Duplicating the whole style family makes every new colour another navigation
+problem. Instead, keep three identities separate: the fashion family groups
+examples; the trouser model names construction; the exact garment ID names
+the selected colour. A colour family such as grey cannot stand in for denim,
+and every non-blue trouser cannot safely inherit the black-cargo assessment.
+
+```mermaid
+flowchart TD
+  A["Style family"] --> B["Cargo type / plain-denim type"]
+  B --> C["Registered colour IDs"]
+  C --> D["Browse cards only"]
+  D --> E["Activate one exact outfit"]
+  E --> F{"Exact artwork and review exist?"}
+  F -->|Yes| G["Existing photo and its own assessment"]
+  F -->|No| H["Exact pieces / pending preview and review"]
+  H --> I["Export explicitly chosen hem and layer order"]
+```
+
+The per-family `galleryBottoms` record owns view state, independently for cargo
+and denim. Native selects derive choices from inventory construction rather
+than a hardcoded two-colour limit. `fashionOutfit` accepts a bottom ID only
+when its construction matches the card. The existing hem and outer controls
+still determine the rest of the exact composition. Browsing does not overwrite
+the current worn look or move its personal rating.
+
+**Worked example.** In Oversized Half Sleeve, select olive cargos and Untucked.
+The charcoal cargo card now identifies charcoal-half-sleeve plus olive-cargos.
+No photograph of that precise outfit has been authored, so the card shows an
+approximate flat trouser illustration, not a black-cargo photograph. Activate
+it to place those two pieces in the rail, remove the stale model/score and
+export the explicit untucked request. A raw Collection draft, by contrast,
+does not imply a hem or layering order.
+
+The first implementation tried leaving new trousers out of
+`outfitCombinations` to avoid treating nonexistent artwork as a catalogue
+match. That coupled two unrelated claims: private rating validation also uses
+the supported identity set. A valid new-colour rating would then fail backup
+validation. The corrected boundary enumerates414 supported identities, but
+filters image-backed Collection matching and Today's Pick separately.
+`reviewedTrouser` maps only the original black/blue IDs into the existing207
+reviews. Pending export assessments are null, not zero out of100. Rank zero
+still means held out of the curated edit; it is not an authored fashion score.
+
+**Changed condition.** Switch the denim control to light grey. The olive
+cargo choice survives, and another family's controls remain unchanged. A
+lilac/white-waffle layer remains a valid composition on either plain denim,
+even while grey artwork is pending. Replacing it with cargos still clears
+incompatible diary/calendar metadata. Returning to black cargos selects the
+original image and assessment without migrating either exact rating key.
+
+<a id="ch06-q14"></a>
+**CH06-Q14.** A new olive trouser key is valid for a diary entry but has no
+photograph. Should it disappear from backup validation, inherit the black
+score, or remain valid with pending presentation? Explain the consequence of
+each choice. [Attempt before reading the explanation.](#ch06-a14)
+
+This is the S48 source implementation, not newly executed qualification.
+Three domain scenarios and one browser scenario are authored; application,
+release observation and PDF work remain paused. No actual product image or
+exact cut was supplied for these two trousers.
+
 ## Six views, one consistent vocabulary
 
 `WardrobeTools` owns the tools' state, transient form/result state, asynchronous
@@ -1345,6 +1409,15 @@ cross-device sync. Other projects on the same GitHub Pages hostname share the
 origin, so a distinct database name is not an origin-security boundary.
 
 ## Answers and transfer
+
+<a id="ch06-a14"></a>
+**CH06-A14.** Keep the exact key valid and its presentation pending. Removing
+it from the supported set prevents round-tripping a genuine private choice;
+copying black's score falsely assesses another colour and can mislead
+recommendations. The image/review boundary must be explicit, not encoded as
+invalid ownership. Preserve the rating independently and publish a completed
+editorial only after its own art/review exist.
+[Return to CH06-Q14.](#ch06-q14)
 
 <a id="ch06-a13"></a>
 **CH06-A13.** No. Asset paths describe presentation, not recorded ownership

@@ -2,7 +2,7 @@ import { fashionReview, scoreEdition, scoreRubric } from './fashion-score';
 import { validateLife, type LifeState } from './life';
 import { downloadJson } from './private-store';
 import type { Preferences } from './storage';
-import { describeOutfit, outfitCombinations, outfitKey, outfitLabel, outfitMode, wardrobe } from './wardrobe';
+import { describeOutfit, hasOutfitArtwork, outfitCombinations, outfitKey, outfitLabel, outfitMode, reviewedTrouser, wardrobe } from './wardrobe';
 
 export type PreferenceExportInput = {
   preferences: Preferences;
@@ -60,12 +60,12 @@ export function preferenceExport(input: PreferenceExportInput, includePhotos = f
     outfitChoices: outfitCombinations().map(outfit => {
       const key = outfitKey(outfit), recommendation = describeOutfit(outfit);
       return {
-        key, outfit, label: outfitLabel(outfit), mode: outfitMode(outfit),
+        key, outfit, label: outfitLabel(outfit), mode: outfitMode(outfit), artworkAvailable: hasOutfitArtwork(outfit),
         saved: saved.has(key),
         personalRating: privateData.ratings[key] ?? null,
         favoriteWearEntryIds: privateData.diary.filter(entry => entry.favorite && outfitKey(entry) === key).map(entry => entry.id),
         blocked: privateData.blocked.includes(key),
-        fashionAssessment: fashionReview(outfit),
+        fashionAssessment: reviewedTrouser(outfit.bottomId) ? fashionReview(outfit) : null,
         recommendation: {
           title: recommendation.title, status: recommendation.status, rank: recommendation.score,
           mood: recommendation.mood, reason: recommendation.reason,

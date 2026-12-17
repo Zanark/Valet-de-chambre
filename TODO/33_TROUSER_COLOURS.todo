@@ -1,0 +1,28 @@
+# Trouser types with independent colour variants
+
+Status: IN_PROGRESS
+Milestone: Four trouser records, type-first style controls and honest pending editorials
+Dependencies: 21 style families; 26 exact Collection matching; 31 paired editorials
+Purpose: Implement the owner's olive-green cargo and light-grey plain-denim example without making each colour a new style.
+Tasks:
+- Retain four style families and fourteen card identities; derive cargo/denim colour choices from inventory.
+- Add olive-cargos and light-grey-jeans with unknown sizes and explicitly approximate flat illustrations.
+- Keep each family's cargo and denim colour selections independent, with existing hem/outer controls.
+- Make colour browsing view-only; select exact pieces on card activation.
+- Keep valid composition/private identity separate from published artwork, authored assessments and automatic eligibility.
+- Never display black/blue art or transfer its scores to olive/grey trousers.
+- Preserve explicit pending-card hem/layer order and SVG reference paths in selected-only requests.
+- Retain historical keys, scores, ratings and backups; maintain directly affected regression sources and documentation.
+Acceptance criteria:
+- Fourteen owned records and forty standalone base pairs; no guessed sizes or product-photo claims.
+- Four families/fourteen cards remain; each type lists its actual registered colours.
+- New colours show an intentional pending preview/assessment, not a broken or wrongly coloured model photograph.
+- Old black/blue selections still use their exact existing photographs and reviews.
+- Private plans/ratings for new colours round-trip independently; missing editorial assets do not make a composition invalid.
+- Today's Pick retains its published owned pool and personal-rating/recency rules; pending colours do not silently enter it.
+- Application/browser/release qualification remains pending under the owner's continuing pause.
+Completion evidence: Source implementation and three domain/one browser regression scenarios authored; not executed. Existing57 clean/cover pairs and207 reviewed identities remain;414 supported identities include pending new-colour variants. No new human imagery, product-reference evidence, build/test result, observed deployment, owner appearance approval or PDF edition is claimed.
+Completion log:
+- 2026-12-18 - Interpret the corrected spoken example as olive-green cargo trousers and light-grey plain denim. Add only those two requested records, sizes unknown. Add native per-family/type selects and exact pending-art/score handling. An initial approach omitted new colours from supported identities; source tracing exposed the private-rating/backup consequence, so supported compositions now include them while published matching and automatic picks stay explicitly filtered.
+
+GitHub issue: https://github.com/Zanark/Valet-de-chambre/issues/32

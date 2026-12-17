@@ -92,7 +92,7 @@ export class WardrobeTools {
         const outer = form.querySelector<HTMLInputElement>('input[name="shortSleeveColor"]')?.value;
         const fields = getGarment(top).model === 'short-sleeve'
           || (outer === 'light-olive' && top !== 'white-tee')
-          || (outer === 'cloud-white' && (top !== 'lilac-tee' || bottom !== 'blue-jeans'))
+          || (outer === 'cloud-white' && (top !== 'lilac-tee' || getGarment(bottom).model !== 'jeans'))
           ? ['layered', 'shortSleeveColor', 'tuck']
           : input.name === 'topId' && form.querySelector<HTMLInputElement>('input[name="tuck"]')?.value === 'tucked' ? ['tuck'] : [];
         for (const name of fields) {

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="480" viewBox="0 0 360 480" role="img" aria-labelledby="title desc">
+  <title id="title">Light-grey plain denim</title>
+  <desc id="desc">Approximate flat garment illustration, not a product photograph or exact wash and fit.</desc>
+  <defs><pattern id="weave" width="5" height="5" patternUnits="userSpaceOnUse"><path d="m0 5 5-5" stroke="#8b8e8d" stroke-opacity=".14"/></pattern></defs>
+  <rect width="360" height="480" fill="#e7e2d7"/>
+  <path id="trousers" d="M96 45h168l9 155-11 230h-68l-14-217-14 217H98L87 200Z" fill="#b8b9b7" stroke="#888c8a" stroke-width="3"/>
+  <path d="M96 45h168l9 155-11 230h-68l-14-217-14 217H98L87 200Z" fill="url(#weave)"/>
+  <path d="M97 64h166M180 65v109m-77-90q9 55 49 59m105-59q-9 55-49 59M107 48v23m35-23v23m76-23v23m34-23v23M103 418h60m34 0h60" fill="none" stroke="#8d918f" stroke-width="3"/>
+</svg>

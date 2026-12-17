@@ -1,4 +1,4 @@
-import { describeOutfit, getGarment, historicalGarments, outfitCombinations, outfitGarmentIds, outfitKey, outfitMode, outfitTuck, outfitUsesReference, recommendations, validOutfit, wardrobe, type Garment, type Mood, type Outfit, type Recommendation } from './wardrobe';
+import { describeOutfit, getGarment, hasOutfitArtwork, historicalGarments, outfitCombinations, outfitGarmentIds, outfitKey, outfitMode, outfitTuck, outfitUsesReference, recommendations, validOutfit, wardrobe, type Garment, type Mood, type Outfit, type Recommendation } from './wardrobe';
 export { outfitKey } from './wardrobe';
 
 export type WearEntry = Outfit & {
@@ -94,9 +94,9 @@ export function rateOutfit(state: LifeState, outfit: Outfit, rating?: number): v
 }
 
 const pickIdentity = (look: Outfit): string => [...outfitGarmentIds(look), outfitTuck(look) ?? 'layered'].join('--');
-const ownedPickAliases = new Map(outfitCombinations().filter(look => !outfitUsesReference(look))
+const ownedPickAliases = new Map(outfitCombinations().filter(look => !outfitUsesReference(look) && hasOutfitArtwork(look))
   .map(look => [outfitKey(look), pickIdentity(look)]));
-const ownedPicks = [...new Map(outfitCombinations().filter(look => !outfitUsesReference(look))
+const ownedPicks = [...new Map(outfitCombinations().filter(look => !outfitUsesReference(look) && hasOutfitArtwork(look))
   .map(look => [pickIdentity(look), look])).values()].map(describeOutfit);
 
 export function todayPickCandidates(state: LifeState): Recommendation[] {

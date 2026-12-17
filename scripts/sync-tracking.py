@@ -18,6 +18,7 @@ FILES.append("29_PERSONAL_DAILY_PICKS.todo")
 FILES.append("30_EDITORIAL_SPACING.todo")
 FILES.append("31_PAIRED_EDITORIAL_COVERS.todo")
 FILES.append("32_WHITE_WAFFLE_INVENTORY.todo")
+FILES.append("33_TROUSER_COLOURS.todo")
 
 
 def gh(*arguments):

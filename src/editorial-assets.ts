@@ -2,7 +2,11 @@ import publishedRevisions from './editorial-image-revisions.json';
 
 const revisions: Record<string, string> = publishedRevisions;
 
+export function editorialPath(name: string): string {
+  return `editorial/${name}.${name === 'olive-cargos' || name === 'light-grey-jeans' ? 'svg' : 'webp'}`;
+}
+
 export function editorialAsset(name: string): string {
   const revision = revisions[name];
-  return `${import.meta.env.BASE_URL}editorial/${name}.webp${revision ? `?v=${revision}` : ''}`;
+  return `${import.meta.env.BASE_URL}${editorialPath(name)}${revision ? `?v=${revision}` : ''}`;
 }

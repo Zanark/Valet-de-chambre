@@ -1,12 +1,12 @@
-import { getGarment, historicalGarments, outfitCombinations, outfitImage, outfitKey, outfitMode, outfitTuck, outfitUsesReference, validOutfit, type Outfit, type ShortSleeveColor } from './wardrobe';
+import { getGarment, historicalGarments, outfitCombinations, outfitImage, outfitKey, outfitMode, outfitTuck, outfitUsesReference, reviewedTrouser, validOutfit, type Outfit, type ShortSleeveColor } from './wardrobe';
 import { layeredReviews, lightOliveLayeredReviews, longReviews, outerOrder, ownedHalfSleeveReviews, ownedHalfSleeveTuckedReviews, ownedOliveHalfSleeveReviews, ownedWhiteHalfSleeveReviews, whiteLilacDenimReview, scoreEdition, scoreRubric, shortReviews, untuckedReviews, type Rating } from './fashion-score-data';
 
 export { scoreEdition, scoreRubric };
 
 export function fashionReview(outfit: Outfit) {
   if (!validOutfit(outfit)) throw new Error('Fashion review requires a valid wardrobe composition.');
-  const mode = outfitMode(outfit), bottom = getGarment(outfit.bottomId);
-  const trouser = bottom.family === 'denim' ? 'denim' : 'black';
+  const mode = outfitMode(outfit), trouser = reviewedTrouser(outfit.bottomId);
+  if (!trouser) throw new Error('This exact trouser colour needs a new authored fashion assessment.');
   const outer = outfit.shortSleeveColor ?? 'charcoal';
   let points: Rating, note: string;
   if (outer === 'cloud-white') {
@@ -59,6 +59,8 @@ export function fashionReview(outfit: Outfit) {
 }
 
 export function scoreBadge(outfit: Outfit, interactive = false): string {
+  if (!validOutfit(outfit)) throw new Error('Fashion score requires a valid wardrobe composition.');
+  if (!reviewedTrouser(outfit.bottomId)) return '<span class="fashion-score" data-score-basis="pending"><span>Fashion score</span><strong>Pending</strong><em>Exact colour review not created</em></span>';
   const review = fashionReview(outfit), tag = interactive ? 'button' : 'span';
   return `<${tag} class="fashion-score" data-score="${review.total}" data-score-basis="${review.reference ? 'reference' : 'owned'}"${interactive ? ` type="button" data-fashion-score="${outfitKey(outfit)}" aria-haspopup="dialog" aria-label="Fashion score ${review.total} out of 100. ${review.basis}. Read the breakdown"` : ''}><span>Fashion score</span><strong>${review.total}<small>/100</small></strong><em>${review.basis}</em></${tag}>`;
 }

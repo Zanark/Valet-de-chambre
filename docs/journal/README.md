@@ -5,9 +5,17 @@ It preserves the actual brief, attempts, failures, decisions and limits as a
 readable project story for later video-script research.
 
 Canonical editable input: [manuscript.json](manuscript.json).
-The working manuscript now contains fifty entries, cutoff
-2026-12-18T03:11:43.4852654+05:30, edition v34-the-seam-is-not-halfway.
-The newest scene follows the owner's crop screenshot into unequal source-sheet
+The working manuscript now contains fifty-one entries, cutoff
+2026-12-18T03:39:43.2367277+05:30, edition v35-colour-is-not-a-style.
+The newest scene follows the requested olive-cargo/light-grey-denim example
+into type-first colour controls rather than more fashion families. It preserves
+the initial supported-identity mistake, private-rating/backup consequence and
+corrected separation between valid compositions, existing art and authored
+scores. New colours receive pending previews and exact styling requests, not
+borrowed model photographs. Three domain/one browser scenarios are authored,
+not executed. Application/release/PDF qualification remains paused.
+
+The preceding scene follows the owner's crop screenshot into unequal source-sheet
 boundaries, reviewed per-panel rectangles, proportional framing and versioned
 image URLs. Earlier dimension/hash checks had missed the neighboring-scene
 strips. All114 exports received asset readback and two contact inspections;

@@ -217,6 +217,13 @@
       "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhSjaQ0",
       "bodyHash": "2331f8e66468928954a699746b3fb95e88b1eb68495b5de35eb5acecffb5c971",
       "status": "In Progress"
+    },
+    "33_TROUSER_COLOURS.todo": {
+      "issue": "https://github.com/Zanark/Valet-de-chambre/issues/32",
+      "number": 32,
+      "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhSkN44",
+      "bodyHash": "eafdbf08e3e0c02b627da2308c9e44c640b2f82266fe81a3486308091c66979a",
+      "status": "In Progress"
     }
   },
   "project": {

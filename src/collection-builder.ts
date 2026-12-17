@@ -1,4 +1,5 @@
-import { outfitCombinations, outfitGarmentIds, outfitKey, outfitTuck, outfitUsesReference, wardrobe, type Garment, type Outfit } from './wardrobe';
+import { hasOutfitArtwork, outfitCombinations, outfitGarmentIds, outfitKey, outfitTuck, outfitUsesReference, validOutfit, wardrobe, type Garment, type Outfit } from './wardrobe';
+import { editorialPath } from './editorial-assets';
 
 export function selectedGarments(ids: readonly string[]): Garment[] {
   const unique = new Set(ids);
@@ -17,7 +18,7 @@ export function ownedPieces(outfit: Outfit): string[] {
 export function matchCollection(ids: readonly string[], current?: Outfit): Outfit | undefined {
   const pieces = selectedGarments(ids);
   if (pieces.length < 2 || pieces.filter(item => item.category === 'bottom').length !== 1) return undefined;
-  const matches = outfitCombinations().filter(outfit => !outfitUsesReference(outfit)
+  const matches = outfitCombinations().filter(outfit => !outfitUsesReference(outfit) && hasOutfitArtwork(outfit)
     && outfitGarmentIds(outfit).length === pieces.length
     && outfitGarmentIds(outfit).every(id => ids.includes(id)));
   if (current) {
@@ -28,9 +29,13 @@ export function matchCollection(ids: readonly string[], current?: Outfit): Outfi
   return matches[0];
 }
 
-export function combinationRequest(ids: readonly string[], sourceSite: string, exportedAt = new Date().toISOString()) {
+export function combinationRequest(ids: readonly string[], sourceSite: string, exportedAt = new Date().toISOString(), styling?: Outfit) {
   const pieces = selectedGarments(ids);
   if (pieces.length < 2) throw new Error('Select at least two pieces before exporting a combination request.');
+  if (styling && (!validOutfit(styling) || outfitUsesReference(styling)
+    || outfitGarmentIds(styling).length !== pieces.length || !outfitGarmentIds(styling).every(id => ids.includes(id)))) {
+    throw new Error('Requested styling must use exactly the selected owned pieces.');
+  }
   const match = matchCollection(ids);
   return {
     format: 'valet-combination-request',
@@ -42,14 +47,14 @@ export function combinationRequest(ids: readonly string[], sourceSite: string, e
       garmentIds: pieces.map(item => item.id),
       status: match ? 'catalogued' : 'missing',
       matchedOutfitKey: match ? outfitKey(match) : null,
-      requestedHem: 'unspecified',
-      layerOrder: 'unspecified',
+      requestedHem: styling ? outfitTuck(styling) : 'unspecified',
+      layerOrder: styling ? outfitGarmentIds(styling).filter(id => id !== styling.bottomId) : 'unspecified',
       pieces: pieces.map(garment => ({
         ...garment,
         ownership: 'confirmed',
         reference: {
-          repositoryPath: `public/editorial/${garment.id}.webp`,
-          url: new URL(`editorial/${garment.id}.webp`, sourceSite).href,
+          repositoryPath: `public/${editorialPath(garment.id)}`,
+          url: new URL(editorialPath(garment.id), sourceSite).href,
           kind: 'Approximate garment illustration, not a photograph of the actual garment.',
         },
       })),
@@ -58,7 +63,8 @@ export function combinationRequest(ids: readonly string[], sourceSite: string, e
     privacy: 'Only these selected inventory details and illustrative reference paths are included. No personal photos, ratings, saved looks, diary or account data.',
     agentBrief: [
       'Use every selected garment ID; do not silently drop, replace or add owned pieces. If the selection cannot be worn together, explain that before proposing alternatives.',
-      'Propose layering and tucked/untucked styling explicitly; neither layer order nor hem has been chosen in this request.',
+      styling ? 'Preserve the explicitly requested hem and inner-to-outer layer order. The selected style has no completed editorial preview yet.'
+        : 'Propose layering and tucked/untucked styling explicitly; neither layer order nor hem has been chosen in this request.',
       'Assess the exact combination using the existing fashion rubric. Keep an authored assessment separate from personal ratings and recommendation eligibility.',
       'Create fictional adult model illustrations only when image generation is explicitly authorized. Preserve garment colour, texture and neckline details; do not claim exact fabric, fit or personal likeness.',
       'Treat garment-card references as approximations. Source-site URLs may be local/offline; repository paths remain available in the checkout. State missing product-reference evidence rather than inventing garment details.',

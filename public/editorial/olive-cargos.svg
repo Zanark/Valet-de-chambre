@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="480" viewBox="0 0 360 480" role="img" aria-labelledby="title desc">
+  <title id="title">Olive-green cargo trousers</title>
+  <desc id="desc">Approximate flat garment illustration, not a product photograph or exact construction.</desc>
+  <rect width="360" height="480" fill="#e7e2d7"/>
+  <path d="M95 45h170l12 155-11 230-72 1-14-218-14 218-72-1-11-230Z" fill="#737653" stroke="#52563d" stroke-width="3"/>
+  <path d="M96 62h168M180 63v115m-74-90-12 70m160-70 12 70M97 240h52v73h-51m165-73h-52v73h51" fill="none" stroke="#555a3f" stroke-width="3"/>
+  <path d="M98 240h51v20H98m164-20h-51v20h51M109 46v22m33-22v22m76-22v22m33-22v22" fill="none" stroke="#969878" stroke-width="4"/>
+</svg>

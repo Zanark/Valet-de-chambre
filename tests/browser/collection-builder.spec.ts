@@ -28,7 +28,7 @@ test('Collection retains every chosen piece, matches exact sets and exports an u
   await expect(page.locator('#selected-look figure')).toHaveCount(4);
   await expect(page.locator('#look-photo img,#look-rating .fashion-score')).toHaveCount(0);
   await expect(page.locator('#save-look')).toBeDisabled();
-  await expect(page.locator('#combination-empty-message')).toContainText('all these pieces');
+  await expect(page.locator('#combination-empty-message')).toContainText('no editorial preview or fashion assessment');
   await page.locator('[data-category=bottom]').click();
   await page.locator('#search').fill('cargo');
   await expect(page.locator('#selected-look figure')).toHaveCount(4);
@@ -50,6 +50,48 @@ test('Collection retains every chosen piece, matches exact sets and exports an u
   await expect(page.locator('#selected-look figure')).toHaveCount(2);
   await expect(page.locator('#save-look')).toBeEnabled();
   await expect(page.locator('#combination-empty')).toBeHidden();
+});
+
+test('trouser colours stay inside each family and type, with honest pending selections', async ({ page }) => {
+  await page.goto('./'); await enter(page);
+  await page.locator('.panel-tabs [data-panel=combinations]').click();
+  const cargo = page.getByRole('combobox', { name: 'Oversized Half Sleeve cargo colour', exact: true });
+  const denim = page.getByRole('combobox', { name: 'Oversized Half Sleeve denim colour', exact: true });
+  const image = await page.locator('#look-photo img').getAttribute('src');
+  await (await screen(page, cargo)).selectOption('olive-cargos');
+  await expect(page.locator('.style-family')).toHaveCount(4);
+  await expect(page.locator('.style-card')).toHaveCount(14);
+  await expect(page.locator('#look-photo img')).toHaveAttribute('src', image!);
+  await expect(page.locator('[data-style=half-cargos]')).toContainText('Olive-green cargo trousers');
+  await expect(page.locator('[data-style=half-cargos] .fashion-score')).toHaveAttribute('data-score-basis', 'pending');
+  await expect(denim).toHaveValue('blue-jeans');
+  await expect(page.getByRole('combobox', { name: 'Henley casual cargo colour', exact: true })).toHaveValue('black-cargos');
+  const untucked = page.locator('[data-style-group=oversized-half-sleeve][data-gallery-tuck=untucked]');
+  await click(page, untucked);
+  await click(page, page.locator('[data-style=half-cargos]'));
+  await expect(page.locator('[data-style=half-cargos]')).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('#selected-look [data-selected-piece]')).toHaveCount(2);
+  await expect(page.locator('#selected-look')).toContainText('Olive-green cargo trousers');
+  await expect(page.locator('#look-photo img,#look-rating .fashion-score')).toHaveCount(0);
+  await expect(page.locator('#save-look')).toBeDisabled();
+  const pending = page.waitForEvent('download');
+  await click(page, page.locator('#export-combination'));
+  const download = await pending, path = await download.path();
+  if (!path) throw new Error('Combination request has no completed local download.');
+  const request = JSON.parse(await readFile(path, 'utf8'));
+  expect(request.selection.requestedHem).toBe('untucked');
+  expect(request.selection.garmentIds).toEqual(['charcoal-half-sleeve', 'olive-cargos']);
+  await (await screen(page, denim)).selectOption('light-grey-jeans');
+  await expect(cargo).toHaveValue('olive-cargos');
+  await click(page, page.locator('[data-style=half-denim]'));
+  await expect(page.locator('#selected-look')).toContainText('Light-grey plain denim');
+  await expect(page.locator('#look-photo img')).toHaveCount(0);
+  await (await screen(page, cargo)).selectOption('black-cargos');
+  await click(page, page.locator('[data-style=half-cargos]'));
+  await expect(page.locator('#look-photo img')).toHaveAttribute('src', /covers\/charcoal-half-sleeve--black-cargos--untucked\.webp\?v=[a-f0-9]{12}$/);
+  await expect(page.locator('#look-rating .fashion-score')).toHaveAttribute('data-score-basis', 'owned');
+  await (await screen(page, cargo)).focus();
+  await expect(cargo).toBeFocused();
 });
 
 test('empty, incomplete and missing drafts never overwrite the last catalogue look or its saves', async ({ page }) => {

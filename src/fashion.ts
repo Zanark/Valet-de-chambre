@@ -1,6 +1,19 @@
-import { getGarment, outfitMode, outfitUsesReference, type Outfit } from './wardrobe';
+import { getGarment, outfitMode, outfitUsesReference, wardrobe, type Outfit } from './wardrobe';
 
 export type GalleryOuter = 'charcoal' | 'light-olive' | 'cloud-white';
+export type TrouserKind = 'cargo' | 'jeans';
+
+export function trouserKind(bottomId: string): TrouserKind {
+  const garment = getGarment(bottomId);
+  if (garment.category !== 'bottom' || (garment.model !== 'cargo' && garment.model !== 'jeans')) {
+    throw new Error('Choose a known cargo trouser or plain denim garment.');
+  }
+  return garment.model;
+}
+
+export function trouserColours(kind: TrouserKind) {
+  return wardrobe.filter(garment => garment.category === 'bottom' && garment.model === kind);
+}
 
 export type FashionVariant = { id: string; name: string; outfit: Outfit };
 export type FashionDirection = { id: string; name: string; note: string; variants: FashionVariant[] };
@@ -34,20 +47,24 @@ export const fashionDirections: FashionDirection[] = [
     ] },
 ];
 
-export function fashionOutfit(variant: FashionVariant, untucked: boolean, outer: GalleryOuter = 'charcoal'): Outfit {
-  if (variant.outfit.layered && outer === 'cloud-white') {
-    return variant.outfit.bottomId === 'blue-jeans'
-      ? { topId: 'lilac-tee', bottomId: 'blue-jeans', layered: true, shortSleeveColor: 'cloud-white' }
-      : { ...variant.outfit };
+export function fashionOutfit(variant: FashionVariant, untucked: boolean, outer: GalleryOuter = 'charcoal', bottomId = variant.outfit.bottomId): Outfit {
+  if (trouserKind(bottomId) !== trouserKind(variant.outfit.bottomId)) {
+    throw new Error('A trouser colour must stay within the card\'s cargo or denim type.');
   }
-  if (variant.outfit.layered && outer === 'light-olive') {
-    return { ...variant.outfit, shortSleeveColor: outer };
+  const outfit = { ...variant.outfit, bottomId };
+  if (outfit.layered && outer === 'cloud-white') {
+    return trouserKind(bottomId) === 'jeans'
+      ? { topId: 'lilac-tee', bottomId, layered: true, shortSleeveColor: 'cloud-white' }
+      : outfit;
   }
-  if (outfitMode(variant.outfit) === 'short' && !outfitUsesReference(variant.outfit)) {
-    const { tuck: _, ...base } = variant.outfit;
+  if (outfit.layered && outer === 'light-olive') {
+    return { ...outfit, shortSleeveColor: outer };
+  }
+  if (outfitMode(outfit) === 'short' && !outfitUsesReference(outfit)) {
+    const { tuck: _, ...base } = outfit;
     return untucked ? base : { ...base, tuck: 'tucked' };
   }
-  return untucked && !variant.outfit.layered && !variant.outfit.shortSleeveColor
-    && getGarment(variant.outfit.topId).model === 'long-sleeve'
-    ? { ...variant.outfit, tuck: 'untucked' } : variant.outfit;
+  return untucked && !outfit.layered && !outfit.shortSleeveColor
+    && getGarment(outfit.topId).model === 'long-sleeve'
+    ? { ...outfit, tuck: 'untucked' } : outfit;
 }

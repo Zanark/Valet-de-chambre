@@ -8,7 +8,11 @@ Its new application/visual qualification is explicitly owner-deferred.
 The current [paired editorial covers](EDITORIAL-COVERS.md) provide57 clean
 gallery photographs and57 outfit-named preview covers, with a distinct fictional
 Indian model per style family and interactive scores below the portrait.
-Twelve owned garments form twenty standalone base pairs; ten remain curated.
+Fourteen owned garments form forty standalone base pairs; ten remain curated.
+The [trouser-colour controls](TROUSER-COLOURS.md) keep cargo and plain-denim
+colours inside existing style families. Olive cargos and light-grey denim are
+selectable with approximate flat illustrations, but their outfit photographs
+and assessments remain explicitly pending rather than borrowing black/blue art.
 White waffle over lilac leads the denim Skater gallery, while earlier charcoal
 and olive alternatives remain. The [room-editorial direction](EDITORIAL-ROOMS.md)
 records the earlier52-photo edition, shared glass and spacing. The descriptions below

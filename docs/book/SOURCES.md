@@ -6,7 +6,7 @@ source hashes; this register explains what those bytes support and do not suppor
 
 | ID | Source | Supports | Limit |
 |---|---|---|---|
-| S01 | `src/wardrobe.ts`: wardrobe, ownedCombinations, recommendations, describeOutfit, validOutfit | Twelve current owned records, twenty possible/ten curated standalone base pairs, exact owned layer membership, separate historical references and unknown sizes | No scientific color, attractiveness or fit guarantee |
+| S01 | `src/wardrobe.ts`: wardrobe, ownedCombinations, recommendations, describeOutfit, validOutfit | Fourteen current owned records, forty possible/ten curated standalone base pairs, exact owned layer membership, separate historical references and unknown sizes | No scientific color, attractiveness or fit guarantee; new trouser colours have no authored image/assessment yet |
 | S02 | `src/main.ts`: wear, renderRecommendation, persist, photograph and image error handler | Magazine entry, selection-dependent palette preview, tabs and visible failures | A DOM update or realistic picture is not a physical fit check |
 | S03 | `src/studio.ts`: clothSurface, createFigure, setOutfit | Historical V1 ring meshes, named bones and ownership | Parked; not imported by the current UI |
 | S04 | `src/storage.ts`: loadPreferences, savePreferences | Validated browser-local preferences and surfaced errors | No cross-tab reconciliation or cross-device sync |
@@ -27,6 +27,19 @@ The initial garment scope comes from the owner's actual brief and seven supplied
 images. Reference image files and raw chat are deliberately omitted from the
 public corpus; public facts are the garment descriptions and explicit V1 limits.
 No private cross-project architecture or social content is a source.
+
+S48 - Type-first trouser colours, 18 December2026, working source after
+6b760f5: `docs/TROUSER-COLOURS.md`, wardrobe/fashion/main/Collection/score/
+life/export/tools sources and directly affected regression sources.
+Supports the conservative olive-cargo/light-grey-denim interpretation,
+fourteen owned records/forty base pairs, four stable families/fourteen cards,
+per-family/type view choices and exact pending styling handoffs.
+Separates414 supported identities from207 existing reviewed identities and57
+paired owned photographs. Private rating/plan support is not image availability;
+new colours inherit no score or automatic recommendation. Source reviewed,
+three domain/one browser scenarios authored but not executed. No new model
+generation, exact product-construction evidence, public-release observation,
+PDF production/review or human approval.
 
 S47 - Reviewed source-panel framing, 18 December2026, working source after
 3cbc273: `scripts/render-editorial-covers.py`,
