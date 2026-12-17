@@ -182,9 +182,9 @@ test('Combine is one wheel and keyboard-scrollable gallery with aligned portrait
     await page.setViewportSize({ width, height });
     await page.locator('.panel-tabs [data-panel=combinations]').click();
     const gallery = page.getByRole('region', { name: 'Scrollable style gallery' });
-    await expect(gallery.locator('.style-card')).toHaveCount(14);
+    await expect(gallery.locator('.style-card')).toHaveCount(10);
     await expect(gallery.locator('.style-card[hidden],[data-screen]')).toHaveCount(0);
-    await expect(page.locator('.combinations select,.combinations .screen-pager')).toHaveCount(0);
+    await expect(page.locator('.combinations .screen-pager')).toHaveCount(0);
     expect(await gallery.evaluate(node => node.scrollHeight > node.clientHeight + 1)).toBe(true);
     await gallery.focus(); await page.keyboard.press('Home');
     await expect.poll(() => gallery.evaluate(node => node.scrollTop)).toBe(0);
@@ -336,7 +336,7 @@ test('style-heading hem toggles change only their own cards and preserve exact s
   await expect(brown.locator('img')).toHaveAttribute('src', /editorial\/brown-waffle--blue-jeans--untucked/);
   await expect(page.locator('#look-photo img')).toHaveAttribute('src', /editorial\/white-tee--black-cargos--untucked/);
   expect(await skater.locator('img').evaluateAll(images => images.map(image => image.getAttribute('src')))).toEqual(skaterImages);
-  await expect(page.locator('.style-card')).toHaveCount(14);
+  await expect(page.locator('.style-card')).toHaveCount(10);
   await expect(page.locator('.style-card button')).toHaveCount(0);
   for (const viewport of [{ width: 320, height: 640 }, { width: 844, height: 390 }]) {
     await page.setViewportSize(viewport);

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { describeOutfit, hasOutfitArtwork, outfitCombinations, outfitCoverImage, outfitEditorialTitle, outfitGarmentIds, outfitImage, outfitKey, outfitLabel, outfitMode, outfitOuter, outfitTuck, outfitUsesReference, ownedCombinations, randomRecommendation, recommendations, reviewedTrouser, shortSleeveReference, validOutfit, wardrobe } from '../src/wardrobe';
-import { fashionDirections, fashionOutfit, trouserColours, trouserKind } from '../src/fashion';
+import { fashionDirections, fashionOutfit, halfSleeveColours, trouserColours, trouserKind } from '../src/fashion';
 import { combinationRequest, matchCollection, ownedPieces } from '../src/collection-builder';
 import { fashionReview, scoreBadge, scoreBreakdown, scoreRubric } from '../src/fashion-score';
 import { initialPreferences, loadPreferences, savePreferences } from '../src/storage';
@@ -14,7 +14,7 @@ describe('trouser type and exact colour', () => {
     expect(trouserColours('cargo').map(g => g.id)).toEqual(['black-cargos', 'olive-cargos']);
     expect(trouserColours('jeans').map(g => g.id)).toEqual(['blue-jeans', 'light-grey-jeans']);
     expect(fashionDirections).toHaveLength(4);
-    expect(fashionDirections.flatMap(style => style.variants)).toHaveLength(14);
+    expect(fashionDirections.flatMap(style => style.variants)).toHaveLength(10);
     const cargo = fashionDirections[0].variants[0], denim = fashionDirections[0].variants[1];
     expect(fashionOutfit(cargo, false, 'charcoal', 'olive-cargos').bottomId).toBe('olive-cargos');
     expect(fashionOutfit(denim, false, 'cloud-white', 'light-grey-jeans')).toMatchObject({
@@ -57,6 +57,30 @@ describe('trouser type and exact colour', () => {
     expect(handoff.outfitChoices.find(item => item.key === outfitKey(look))).toMatchObject({
       artworkAvailable: false, fashionAssessment: null, personalRating: 4,
     });
+  });
+});
+
+describe('consolidated oversized half sleeves', () => {
+  it('uses the same two type cards for every owned shirt colour without changing exact keys, art or hems', () => {
+    const family = fashionDirections.find(style => style.id === 'oversized-half-sleeve')!;
+    expect(family.variants).toHaveLength(2);
+    const identities = new Set<string>();
+    for (const shirt of halfSleeveColours()) for (const variant of family.variants) for (const untucked of [false, true]) {
+      const look = fashionOutfit(variant, untucked, 'charcoal', variant.outfit.bottomId, shirt.id);
+      expect(validOutfit(look)).toBe(true);
+      expect(outfitKey(look)).toBe(`${shirt.id}--${variant.outfit.bottomId}${untucked ? '' : '--tucked'}`);
+      expect(outfitImage(look)).toBe(`combinations/editorial/${shirt.id}--${variant.outfit.bottomId}--${untucked ? 'untucked' : 'tucked'}`);
+      expect(hasOutfitArtwork(look)).toBe(true);
+      identities.add(outfitKey(look));
+    }
+    expect(identities.size).toBe(12);
+    const cargo = family.variants[0];
+    expect(fashionOutfit(cargo, true, 'charcoal', 'olive-cargos', 'white-half-sleeve')).toEqual({
+      topId: 'white-half-sleeve', bottomId: 'olive-cargos',
+    });
+    expect(() => fashionOutfit(cargo, true, 'charcoal', 'black-cargos', 'reference-short-tee')).toThrow('owned half sleeve');
+    expect(() => fashionOutfit(cargo, true, 'charcoal', 'black-cargos', 'white-tee')).toThrow('owned half sleeve');
+    expect(() => fashionOutfit(fashionDirections[1].variants[0], true, 'charcoal', 'black-cargos', 'white-half-sleeve')).toThrow('half-sleeve card');
   });
 });
 
@@ -289,7 +313,7 @@ describe('owned inventory and pairings', () => {
   });
   it('uses one gallery card per composition without merging tucked and untucked identities', () => {
     const variants = fashionDirections.flatMap(style => style.variants);
-    expect(variants).toHaveLength(14);
+    expect(variants).toHaveLength(10);
     const identities = new Set<string>();
     for (const variant of variants) {
       const tucked = fashionOutfit(variant, false), untucked = fashionOutfit(variant, true);
@@ -308,7 +332,7 @@ describe('owned inventory and pairings', () => {
       }
       identities.add(outfitKey(tucked)); identities.add(outfitKey(untucked));
     }
-    expect(identities.size).toBe(26);
+    expect(identities.size).toBe(18);
   });
   it('respects top locks and mood filters including an empty intersection', () => {
     expect(recommendations('all', { category: 'top', id: 'red-tee' })).toHaveLength(2);

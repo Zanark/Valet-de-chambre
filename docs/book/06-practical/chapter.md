@@ -1273,6 +1273,41 @@ Three domain scenarios and one browser scenario are authored; application,
 release observation and PDF work remain paused. No actual product image or
 exact cut was supplied for these two trousers.
 
+### Retry: stop multiplying the shirt colours too
+
+The next owner correction applies the same principle to Oversized Half
+Sleeve. Its six cards repeat cargo and denim for charcoal, olive and white.
+Those are three shirts, not six different layout roles. Keep the two type
+cards and move the shirt choice into a native colour selector. `galleryLook`
+then resolves the selected shirt, bottom and hem before computing its exact
+key. `fashionOutfit` rejects a long sleeve or unowned reference as an owned
+half-sleeve substitution.
+
+**Worked retry.** Choose white and Untucked, activate cargo and save it.
+Browsing olive changes both gallery cards, but not that white saved outfit.
+Activate olive/denim to select its existing distinct key. Reload restores
+the selected olive shirt and untucked state; the white save remains white.
+Removing duplicate navigation nodes did not remove any wardrobe garment,
+photograph, assessment or private record. The gallery now has ten active
+cards overall, still across four families.
+
+There is a different boundary in the suggested third half-sleeve type.
+The owner clarifies cargo joggers as thick everyday fabric, not army styling,
+but supplies no particular owned pair or colour. `plannedVariants` contains
+presentation metadata, not an `Outfit`; its noninteractive article says
+Not in inventory. It cannot accidentally reach wear, score, save or matching
+because it has no fabricated top/bottom identity or action attribute.
+
+<a id="ch06-q15"></a>
+**CH06-Q15.** Could a planned jogger card use black-cargos as a temporary
+bottom ID, then be renamed when a real pair arrives? Explain what a save or
+rating would mean in the meantime.
+[Attempt before reading the explanation.](#ch06-a15)
+
+S49 records this source change and one domain/one browser scenario, authored
+but not executed. Actual jogger registration and images remain separate future
+work; the existing application/release/PDF pause is unchanged.
+
 ## Six views, one consistent vocabulary
 
 `WardrobeTools` owns the tools' state, transient form/result state, asynchronous
@@ -1409,6 +1444,14 @@ cross-device sync. Other projects on the same GitHub Pages hostname share the
 origin, so a distinct database name is not an origin-security boundary.
 
 ## Answers and transfer
+
+<a id="ch06-a15"></a>
+**CH06-A15.** No. Such a save or rating would actually belong to black cargos,
+not unknown joggers. Renaming the ID later would either reinterpret the
+private choice or lose it, and displaying the cargo photograph would conceal
+the missing garment evidence. Keep planned metadata outside valid outfit
+records until an actual owned item and construction policy exist.
+[Return to CH06-Q15.](#ch06-q15)
 
 <a id="ch06-a14"></a>
 **CH06-A14.** Keep the exact key valid and its presentation pending. Removing

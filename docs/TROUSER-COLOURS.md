@@ -16,13 +16,39 @@ Open **Styles**. Each existing family has two native colour controls:
 | Cargo trousers | Black, olive green |
 | Plain denim | Washed blue, light grey |
 
-These are colour options inside the same four families/fourteen cards, not
-new fashion families. Cargo colour and denim colour are independent for each
+These are colour options inside the same four families, not new fashion
+families. The half-sleeve consolidation below leaves ten active cards overall
+and one separately labelled planned slot. Cargo colour and denim colour are independent for each
 family. Changing one select only browses its cards: the selected outfit,
 private rating and saved look do not change until a card is activated.
 Existing per-family hem and Skater outer controls remain separate.
 Selectors use actual garment IDs from `src/wardrobe.ts`, filtered by `model`,
 not an assumed list of two colours or a colour family's name.
+
+### One Oversized Half Sleeve gallery
+
+The owner subsequently rejects shirt-colour duplicates too: Cargo variant,
+Denim variant, Olive/cargo and Olive/denim should not each occupy another card.
+The same applies to the white shirt's duplicated pair. The family now has
+only two active cards, **Cargo variant** and **Denim variant**, plus a shared
+**Half-sleeve colour** selector for the three owned waffle shirts.
+
+Choose the shirt, independent cargo/denim colours and either hem inside the
+same gallery. Browsing updates both cards but leaves the selected outfit
+alone. Activating a card uses the original exact shirt/bottom/hem key and
+its existing art/review, or the same honest pending state for olive cargos/
+grey jeans. Wear/reload synchronizes the selected shirt and hem; the private
+handoff also records the view's shirt choice. No old shirt-colour outfit,
+image, rating or save is deleted merely because its duplicate card is gone.
+
+The owner suggests a **Cargo jogger variant** and clarifies that heavy-duty
+means thick cloth, not army/tactical styling. This is a separate planned,
+noninteractive slot under the same family. No actual owned pair, colour or
+reference has been supplied. It therefore says **Not in inventory**, has no
+photograph/score and cannot enter Collection matching, private outfit keys,
+recommendations or combination exports. A proposed type is not an owned SKU.
+Actual joggers later require a registered garment and deliberate construction
+support, not a fictional bottom ID or a recoloured cargo picture.
 
 For example, set **Oversized Half Sleeve / Cargo trousers** to olive green,
 choose **Untucked**, then activate its charcoal cargo card. The selected-piece
@@ -81,7 +107,12 @@ unbounded taxonomy.
 Three domain scenarios cover type constraints, pending image/score/request
 boundaries and private round-trips. One browser scenario covers browse-only
 changes, family/type independence, pending selection/download, original-art
-restoration and keyboard focus. These sources are authored, **not run**.
+restoration and keyboard focus. The half-sleeve follow-up adds one domain case
+covering all twelve existing shirt/type/hem identities and invalid shirt
+substitution, and one browser case for colour browsing, exact selection,
+reload/saved preservation and the unowned jogger boundary. Active-card count
+expectations now distinguish ten buttons from the separate planned article.
+These sources are authored, **not run**.
 Application build/tests/browser execution, deployment observation and new PDF
 production/review remain owner-paused. Source review is not runtime or human
 appearance acceptance. No new model artwork was generated for this example.

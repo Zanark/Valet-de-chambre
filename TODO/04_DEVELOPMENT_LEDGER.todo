@@ -9,6 +9,15 @@ Tasks:
 Acceptance criteria: Evidence and human approval stay separate.
 Completion evidence: This ledger is perpetual, excluded from feature issue sync.
 Completion log:
+- 2026-12-18,04:00 IST - Consolidate oversized half sleeves from six shirt-
+  colour/type cards into two active cargo/denim cards with a shared owned-
+  shirt colour selector. Original exact keys, art, reviews, ratings and saves
+  remain; browsing does not select. A third, separate planned cargo-jogger
+  slot records thick everyday cloth, not army styling, and explicitly is not
+  owned/selectable/scored. Inventory14/identities414/art57 unchanged.
+  One domain/one browser scenario authored; earlier active-card expectations
+  updated without running them. BookS49 and52-scene v36 journal source
+  maintained; application/release/PDF qualification remains paused.
 - 2026-12-18 - Add olive-green cargos and light-grey plain denim as the
   corrected spoken example, sizes unknown. Four families/fourteen cards now
   have independent type/colour selects, keeping browsing separate from

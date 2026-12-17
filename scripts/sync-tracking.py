@@ -19,6 +19,7 @@ FILES.append("30_EDITORIAL_SPACING.todo")
 FILES.append("31_PAIRED_EDITORIAL_COVERS.todo")
 FILES.append("32_WHITE_WAFFLE_INVENTORY.todo")
 FILES.append("33_TROUSER_COLOURS.todo")
+FILES.append("34_HALF_SLEEVE_VARIANTS.todo")
 
 
 def gh(*arguments):

@@ -1,10 +1,11 @@
 # Valet de chambre workstreams
 
 Status: IN_PROGRESS
-Milestone: Fourteen owned garments, type-first trouser colours and57 published paired editorials; qualification owner-deferred
+Milestone: Fourteen owned garments, consolidated half sleeves/type-first colours and57 published paired editorials; qualification owner-deferred
 Dependencies: None
 Purpose: Keep delivery, evidence and unfinished work visible.
 Tasks:
+- 34_HALF_SLEEVE_VARIANTS.todo - One cargo/denim pair with shirt-colour selection; thick-fabric cargo-jogger slot explicitly outside inventory.
 - 33_TROUSER_COLOURS.todo - Independent per-style cargo/denim colours; olive/grey inventory, exact private identities and honest pending artwork/reviews.
 - 32_WHITE_WAFFLE_INVENTORY.todo - Owned white waffle, exact lilac/denim layer and historical-reference isolation.
 - 31_PAIRED_EDITORIAL_COVERS.todo - Outfit-named covers, clean galleries, reviewed source-panel crops/revision URLs, four Indian family casts and below-cover assessment bar.

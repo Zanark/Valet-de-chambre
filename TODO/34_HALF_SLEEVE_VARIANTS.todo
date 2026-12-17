@@ -1,0 +1,26 @@
+# One oversized half-sleeve gallery with type variants
+
+Status: IN_PROGRESS
+Milestone: Two active trouser-type cards, one shirt-colour control and an explicitly unowned cargo-jogger slot
+Dependencies: 23 style-group controls; 33 independent trouser colours
+Purpose: Remove oversized half-sleeve colour duplicates while preserving exact outfits and the owner's thick-fabric, non-military jogger direction.
+Tasks:
+- Retain one Oversized Half Sleeve family; consolidate six colour/type cards into cargo and denim.
+- Select white, charcoal or olive inside the family; keep trouser colours and hem independent.
+- Keep browsing separate from selecting, and synchronize actual selected shirts/hems on wear and reload.
+- Preserve every old outfit key, image, assessment, personal rating, save and recommendation identity.
+- Show a separate planned cargo-jogger slot: thick everyday fabric, not tactical/army styling.
+- Do not infer jogger ownership, colour, photo, assessment or a valid placeholder outfit ID.
+- Maintain source regressions, affected teaching material, separate journal and synchronized tracking.
+Acceptance criteria:
+- Four families contain ten active cards overall; half sleeves have two active cards and one visibly unowned planned slot.
+- All three owned half sleeves and both hems remain accessible through the same two type cards.
+- Colour browsing does not change the main outfit or private preference; card activation uses exact existing identities.
+- New trouser colours retain their pending-art/review behavior.
+- Joggers are not selectable, scored, recommended, exported as an outfit or added to inventory without actual garment details.
+- Application/browser/release and PDF qualification remain pending under the owner's continuing pause.
+Completion evidence: fashion/main/CSS source changes, one domain and one browser scenario authored; not executed. Inventory remains14, supported identities414, existing assessments207 and paired owned editorials57. Source inspection is not runtime/appearance acceptance.
+Completion log:
+- 2026-12-18 - Owner rejects cargo/denim cards duplicated by olive shirt colour and asks for one Oversized Half Sleeve gallery. They suggest cargo joggers and clarify heavy-duty means thick fabric, not army styling. Implement the two active types with a shared owned-shirt selector and a separately labelled future jogger slot; no jogger ownership or colour is asserted.
+
+GitHub issue: https://github.com/Zanark/Valet-de-chambre/issues/33

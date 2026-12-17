@@ -28,6 +28,19 @@ images. Reference image files and raw chat are deliberately omitted from the
 public corpus; public facts are the garment descriptions and explicit V1 limits.
 No private cross-project architecture or social content is a source.
 
+S49 - Consolidated oversized half sleeves, 18 December2026, working source
+after090b1d7: `fashion.ts`, `main.ts`, `viewport.css`,
+`docs/TROUSER-COLOURS.md`, workstream34 and affected regression sources.
+Supports two active half-sleeve type cards with three owned-shirt colours,
+independent hems/bottom colours, unchanged exact stored/image/score identities
+and selected-shirt reload/snapshot behavior. A separately typed planned
+cargo-jogger slot records thick everyday cloth, not military styling; it is
+not inventory or a fabricated valid outfit. Ten active cards plus one planned
+article supersede S48's fourteen-card navigation count without changing
+fourteen garments/414 supported identities/207 assessments/57 paired editorials.
+One domain/one browser case authored, not run; no new model art, application/
+browser/release observation, PDF production or human acceptance.
+
 S48 - Type-first trouser colours, 18 December2026, working source after
 6b760f5: `docs/TROUSER-COLOURS.md`, wardrobe/fashion/main/Collection/score/
 life/export/tools sources and directly affected regression sources.

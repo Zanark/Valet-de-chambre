@@ -5,9 +5,16 @@ It preserves the actual brief, attempts, failures, decisions and limits as a
 readable project story for later video-script research.
 
 Canonical editable input: [manuscript.json](manuscript.json).
-The working manuscript now contains fifty-one entries, cutoff
-2026-12-18T03:39:43.2367277+05:30, edition v35-colour-is-not-a-style.
-The newest scene follows the requested olive-cargo/light-grey-denim example
+The working manuscript now contains fifty-two entries, cutoff
+2026-12-18T04:00:35.5496816+05:30, edition v36-one-half-sleeve-gallery.
+The newest scene applies the owner's duplicate-card correction to shirt
+colours too: two active half-sleeve type cards share one owned-shirt selector.
+Original outfits/photos/scores/private keys survive; ten active cards remain
+overall. The suggested cargo-jogger slot means thick everyday cloth, not army
+styling, and is explicitly not owned until garment details exist. One domain/
+one browser scenario is authored, not run; qualification remains paused.
+
+The preceding scene follows the requested olive-cargo/light-grey-denim example
 into type-first colour controls rather than more fashion families. It preserves
 the initial supported-identity mistake, private-rating/backup consequence and
 corrected separation between valid compositions, existing art and authored

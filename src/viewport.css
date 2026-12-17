@@ -676,6 +676,7 @@ button.personal-rating:disabled{opacity:.6;cursor:wait}
 .style-preview-pending{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;width:100%;height:100%;aspect-ratio:3/4;padding:20px;text-align:center;color:var(--muted);font:400 12px/1.6 var(--font-body)}
 .style-preview-pending img{width:70%;height:55%;min-height:0;object-fit:contain}
 .style-preview-pending strong{color:var(--ink);font-weight:500}
+.style-planned-card{display:grid;align-content:start;gap:12px;min-width:0;padding:12px;border-radius:12px;background:var(--glass-card)}
 .garment-art,.style-art,.saved-art,.tool-image,.board-stage{background:var(--glass-card);border-color:transparent;border-radius:10px;overflow:hidden}
 .search,.tool-content input:not([type=checkbox]):not([type=radio]),.tool-content textarea,.issue-shell select,.screen-pager select{background:var(--glass-control);border-color:transparent;border-radius:9px}
 .search input{background:transparent}

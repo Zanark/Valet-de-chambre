@@ -5,7 +5,7 @@ Milestone: Four trouser records, type-first style controls and honest pending ed
 Dependencies: 21 style families; 26 exact Collection matching; 31 paired editorials
 Purpose: Implement the owner's olive-green cargo and light-grey plain-denim example without making each colour a new style.
 Tasks:
-- Retain four style families and fourteen card identities; derive cargo/denim colour choices from inventory.
+- Retain four style families; derive cargo/denim colour choices from inventory without duplicating cards for trouser colours.
 - Add olive-cargos and light-grey-jeans with unknown sizes and explicitly approximate flat illustrations.
 - Keep each family's cargo and denim colour selections independent, with existing hem/outer controls.
 - Make colour browsing view-only; select exact pieces on card activation.
@@ -15,7 +15,7 @@ Tasks:
 - Retain historical keys, scores, ratings and backups; maintain directly affected regression sources and documentation.
 Acceptance criteria:
 - Fourteen owned records and forty standalone base pairs; no guessed sizes or product-photo claims.
-- Four families/fourteen cards remain; each type lists its actual registered colours.
+- Four families remain; each type lists its actual registered colours. Workstream34 subsequently consolidates shirt-colour duplicate cards from14 to10 active cards plus one explicitly unowned planned slot.
 - New colours show an intentional pending preview/assessment, not a broken or wrongly coloured model photograph.
 - Old black/blue selections still use their exact existing photographs and reviews.
 - Private plans/ratings for new colours round-trip independently; missing editorial assets do not make a composition invalid.
