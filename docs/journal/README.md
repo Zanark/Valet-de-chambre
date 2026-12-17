@@ -5,8 +5,16 @@ It preserves the actual brief, attempts, failures, decisions and limits as a
 readable project story for later video-script research.
 
 Canonical editable input: [manuscript.json](manuscript.json).
-The working manuscript now contains thirty-two entries, cutoff
-2026-12-17T13:40:59.9157709+05:30. The newest scene follows the owner's
+The working manuscript now contains thirty-three entries, cutoff
+2026-12-17T15:10:42.102602+05:30. The newest scene follows the owner's
+rejection of the abstract setting and surviving Combine page picker.
+It preserves the continuous gallery, aligned portrait cards, quieter daylight
+and actual85px selection jump from changing trailing text. The corrected
+candidate passes build/27 units/all38 local cases together; nine production
+views pass checks and their one labelled contact sheet was inspected.
+Public delivery remains pending at this checkpoint. No new image generation,
+clothing assessment, owner appearance approval or renewed PDF qualification.
+The preceding scene follows the owner's
 request for Copilot fashion scores into a reusable skill, 160 authored
 assessments and the distinction between an illustrated reference and an
 unknown real outer. It preserves actual small-screen, test-scope and

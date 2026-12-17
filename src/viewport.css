@@ -443,8 +443,13 @@ dialog::backdrop{background:#171715c9}
  .tool-content input:not([type=checkbox]):not([type=radio]),.tool-content textarea,select{min-height:34px;padding:7px 10px}
  .tool-content textarea{height:60px;min-height:60px}.tool-callout{padding:12px}
 }
-/* Collection browsing is deliberately scrollable; other existing panels retain measured screens. */
-#garments{overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-gutter:stable;padding:3px;grid-auto-rows:max-content;align-content:start}
+/* Both visual galleries scroll independently of the fixed outfit desk. */
+#garments,#combination-pages{overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-gutter:stable;padding:3px;grid-auto-rows:max-content;align-content:start}
+#combination-pages{grid-template-columns:repeat(2,minmax(0,1fr))}
+#combination-pages .style-card{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr;height:auto;align-items:start;gap:12px;padding:10px}
+#combination-pages .style-art{width:100%;height:auto;max-width:none;aspect-ratio:3/4;justify-self:stretch}
+#combination-pages .style-info{width:100%;padding:0}
+#combination-pages .style-info strong{font-size:clamp(18px,1.6vw,24px);line-height:1.25}
 #garments .garment-card{display:grid;height:auto;grid-template-rows:auto 1fr;gap:12px;padding:10px;align-content:start;align-items:start}
 #garments .garment-art{width:100%;max-width:none;height:auto;aspect-ratio:3/4;justify-self:stretch}
 #garments .garment-info{width:100%;padding:0}
@@ -483,22 +488,21 @@ dialog::backdrop{background:#171715c9}
 .outfit-desk{display:grid;grid-template-rows:minmax(0,1fr) auto auto;background:var(--ivory);color:var(--charcoal)}
 .outfit-desk[data-bottom=blue-jeans]{background:var(--ivory)}
 .outfit-desk :focus-visible{outline-color:var(--burgundy)}
-.studio-scene{position:relative;isolation:isolate;overflow:clip;min-height:0;min-width:0;--scene-wall:#e9e6de;--scene-floor:#d7d1c5;--scene-accent:#d1d8ce}
-.studio-scene[data-scene=cool]{--scene-wall:#e3e8ec;--scene-floor:#c8d0d5;--scene-accent:#c2d0db}
-.studio-scene[data-scene=stone]{--scene-wall:#d9d3c8;--scene-floor:#c3b9a8;--scene-accent:#cbb9a4}
-.studio-backdrop{position:absolute;inset:0;z-index:0;background:var(--scene-wall);pointer-events:none}
-.studio-backdrop::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at var(--key-x,40%) var(--key-y,22%),#fffdf5 0%,#fffdf599 23%,transparent 64%),linear-gradient(112deg,transparent 58%,var(--scene-accent) 58%,var(--scene-wall) 78%);opacity:.9}
-.studio-backdrop::after{content:"";position:absolute;inset:76% 0 0;background:linear-gradient(var(--scene-floor),var(--scene-wall));border-top:1px solid #ffffff50}
+.studio-scene{position:relative;isolation:isolate;overflow:clip;min-height:0;min-width:0;--scene-wall:#e9e8e3;--scene-floor:#dedbd4}
+.studio-scene[data-scene=cool]{--scene-wall:#e7e9e7;--scene-floor:#d9dcd8}
+.studio-scene[data-scene=stone]{--scene-wall:#ece8e1;--scene-floor:#dfd9cf}
+.studio-backdrop{position:absolute;inset:0;z-index:0;background:linear-gradient(180deg,var(--scene-wall) 58%,var(--scene-floor));pointer-events:none}
+.studio-backdrop::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at var(--key-x,40%) var(--key-y,22%),#fffefa99,transparent 75%)}
 .studio-scene .look-photo,.studio-shadow{position:absolute;inset:42px 12px 12px}
 .studio-scene .look-photo{z-index:2;pointer-events:none}
 .studio-scene .look-photo img{object-fit:contain;filter:brightness(var(--exposure,1.06));background:transparent}
 .studio-scene .look-photo .image-frame{background:transparent}
-.studio-shadow{z-index:1;pointer-events:none;filter:blur(6px)}
+.studio-shadow{z-index:1;pointer-events:none;filter:blur(4px)}
 .studio-cast{display:none}
 @supports(mask-image:url("")){
- .studio-cast{display:block;position:absolute;inset:0;background:#37372e;mask-image:var(--studio-subject);mask-size:contain;mask-position:center;mask-repeat:no-repeat;mask-mode:alpha;opacity:.13;transform:translate(var(--shadow-x,12px),12px) skewX(var(--shadow-skew,-3deg));transform-origin:50% 95%;transition:transform 160ms ease-out}
+ .studio-cast{display:block;position:absolute;inset:0;background:#37372e;mask-image:var(--studio-subject);mask-size:contain;mask-position:center;mask-repeat:no-repeat;mask-mode:alpha;opacity:.16;transform:translate(var(--shadow-x,12px),0) skewX(var(--shadow-skew,-3deg)) scaleY(.08);transform-origin:50% 96%;transition:transform 160ms ease-out}
 }
-.studio-contact{position:absolute;left:28%;right:22%;bottom:2%;height:5%;background:radial-gradient(ellipse,#383a3066,transparent 70%);transform:translateX(var(--shadow-x,12px));transition:transform 160ms ease-out}
+.studio-contact{position:absolute;left:35%;right:30%;bottom:2%;height:2%;background:radial-gradient(ellipse,#383a3055,transparent 70%);transform:translateX(var(--shadow-x,12px));transition:transform 160ms ease-out}
 .studio-scene:not([data-subject]) .studio-shadow,.studio-scene[data-image-failed=true] .studio-shadow{display:none}
 .studio-scene .desk-heading{z-index:3;top:16px;left:22px;right:22px;pointer-events:none}
 .studio-scene .desk-heading .eyebrow,.studio-scene .desk-heading>span{color:#37372f}
@@ -564,14 +568,8 @@ button.fashion-score:focus-visible{outline:2px solid #783b3b;outline-offset:3px}
 .score-components dt{font-size:13px}.score-components dd{margin:0;font:600 16px var(--font-body);white-space:nowrap}.score-components dd>span{font-size:11px;font-weight:400;color:#5e5d58}
 #fashion-dialog .score-method{font-size:11px;color:#5e5d58;border-top:1px solid #c6bbaa;padding-top:14px}
 @media(max-width:600px){.outfit-desk .fashion-score{padding:5px 7px;gap:6px}.outfit-desk .fashion-score>em{font-size:8px}#fashion-dialog{padding:18px}}
-@media(max-width:600px) and (min-height:501px){
- #combination-pages{grid-template-columns:minmax(0,1fr)}
- .style-card{grid-template-columns:minmax(64px,.65fr) minmax(0,1fr);align-items:start}
- .style-art{width:100%;height:auto;max-width:160px}
-}
 @media(max-height:500px){
- .style-card{height:auto;align-items:start}
- .style-art{height:120px;width:90px}
+ #combination-pages{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
  .style-info{gap:4px}
 }
 @media(max-width:600px) and (max-height:700px){

@@ -1,0 +1,35 @@
+# Natural studio and continuous style gallery
+
+Status: IN_PROGRESS
+Milestone: Correct the rejected abstract setting and Combine pagination
+Dependencies: Completed 12, 14 and 15; preserve their layering, images and scores.
+Purpose: Make Combine a genuine vertical visual gallery and simplify the
+studio setting without changing garments, outfit policy or saved records.
+Tasks:
+- Remove Combine's ScreenPager, Previous/Next and Screen dropdown.
+- Keep all eight style cards in one keyboard/wheel/touch-scrollable region.
+- Align full-width 3:4 artwork with labels; retain selection, scores and preview.
+- Replace diagonal scenery/hard horizon with continuous daylight and floor shadow.
+- Preserve separate foreground/background/shadow, reduced motion and failures.
+- Maintain book/journal, run application gates and qualify the public release.
+Acceptance criteria:
+- No Combine pagination controls or paginated/hidden style cards.
+- Actual wheel, Home/PageDown/End and keyboard selection work at five sizes.
+- Selecting a style retains its visual position and existing outfit semantics.
+- No document overflow; other existing measured tools remain reachable.
+- Existing images, inventory, reference scope, scores and private history unchanged.
+- Hosted/public verification is recorded separately from appearance acceptance.
+Completion evidence: Build, 27 units and all 38 final local Edge cases pass
+in one run. Nine isolated production captures pass bounds, visible-image
+decoding and resource/error checks; their single labelled contact was inspected.
+First full run37/38 exposed a real85px selection jump from changing trailing
+summary text; moving it above cards preserves the native visual scroll anchor.
+Public qualification remains pending. See docs/NATURAL-SCROLL-GALLERY.md.
+Completion log:
+- 2026-12-17, 14:47 IST - Owner rejects abstract background and reports that
+  Combine still exposes section pagination instead of the requested scrolling.
+- 2026-12-17, 15:04 IST - Complete local gates and nine-state production
+  review pass; issue15 is open/Project22 In Progress. Appearance approval
+  and deferred book/journal PDF review remain separate.
+
+GitHub issue: https://github.com/Zanark/Valet-de-chambre/issues/15

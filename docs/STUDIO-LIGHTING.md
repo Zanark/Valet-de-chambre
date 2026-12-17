@@ -1,5 +1,11 @@
 # A person, not a darkened picture
 
+**Later visual correction:** the owner rejected this edition's architectural
+setting. [The continuous-gallery/daylight correction](NATURAL-SCROLL-GALLERY.md)
+removes its diagonal plane, hard horizon and upright shadow while preserving
+the separated layers and input-driven treatment. This receipt retains the
+actual earlier implementation and qualification, not owner approval.
+
 The owner's17December12:14feedback calls the preview dull and proposes
 separate background, model and shadow elements, with dynamic treatment that
 does not make clothing overlays harder. This follows, rather than replaces,

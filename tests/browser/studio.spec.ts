@@ -168,6 +168,46 @@ test('new textured tops have unknown sizes and single-top previews for all sixte
   await bounds(page);
 });
 
+test('Combine is one wheel and keyboard-scrollable gallery with aligned portrait cards, not pages', async ({ page }) => {
+  await page.goto('./'); await enter(page);
+  for (const [width, height] of [[1440, 1100], [738, 1056], [390, 844], [320, 568], [844, 390]]) {
+    await page.setViewportSize({ width, height });
+    await page.locator('.panel-tabs [data-panel=combinations]').click();
+    const gallery = page.getByRole('region', { name: 'Scrollable style gallery' });
+    await expect(gallery.locator('.style-card')).toHaveCount(8);
+    await expect(gallery.locator('.style-card[hidden],[data-screen]')).toHaveCount(0);
+    await expect(page.locator('.combinations select,.combinations .screen-pager')).toHaveCount(0);
+    expect(await gallery.evaluate(node => node.scrollHeight > node.clientHeight + 1)).toBe(true);
+    await gallery.focus(); await page.keyboard.press('Home');
+    await expect.poll(() => gallery.evaluate(node => node.scrollTop)).toBe(0);
+    await page.keyboard.press('PageDown');
+    await expect.poll(() => gallery.evaluate(node => node.scrollTop)).toBeGreaterThan(0);
+    await page.keyboard.press('End');
+    await expect.poll(() => gallery.evaluate(node => Math.abs(node.scrollHeight - node.clientHeight - node.scrollTop))).toBeLessThan(2);
+    const last = gallery.locator('[data-style=accent]');
+    await last.scrollIntoViewIfNeeded(); await last.focus();
+    const position = (await last.boundingBox())!.y;
+    await last.locator('img').dispatchEvent('load');
+    await expect(last).toBeFocused();
+    await page.keyboard.press('Enter');
+    await expect(last).toHaveAttribute('aria-pressed', 'true');
+    await expect.poll(async () => (await last.boundingBox())!.y, { message: `${width}x${height}: selecting must keep the card in place` }).toBeCloseTo(position, 0);
+    const edges = await last.evaluate(node => {
+      const art = node.querySelector('.style-art')!.getBoundingClientRect();
+      const label = node.querySelector('.style-info')!.getBoundingClientRect();
+      return { ratio: art.width / art.height, left: art.left - label.left, right: art.right - label.right };
+    });
+    expect(edges.ratio).toBeCloseTo(.75, 2);
+    expect(Math.abs(edges.left)).toBeLessThan(1); expect(Math.abs(edges.right)).toBeLessThan(1);
+    await gallery.focus(); await page.keyboard.press('Home');
+    await expect.poll(() => gallery.evaluate(node => node.scrollTop)).toBe(0);
+    await gallery.hover(); await page.mouse.wheel(0, 600);
+    await expect.poll(() => gallery.evaluate(node => node.scrollTop)).toBeGreaterThan(0);
+    expect(await page.evaluate(() => document.scrollingElement!.scrollTop)).toBe(0);
+    await bounds(page);
+  }
+});
+
 test('Combine offers reviewed colour directions and preserves unendorsed historical layers', async ({ page }) => {
   await page.addInitScript(() => {
     if (!localStorage.getItem('valet-wardrobe-v1')) {
@@ -182,7 +222,7 @@ test('Combine offers reviewed colour directions and preserves unendorsed histori
   for (const viewport of [{ width: 1440, height: 1100 }, { width: 390, height: 844 }, { width: 320, height: 568 }, { width: 844, height: 390 }]) {
     await page.setViewportSize(viewport);
     await page.locator('.panel-tabs [data-panel=combinations]').click();
-    await expect(page.locator('#combination-pages select')).toHaveCount(0);
+    await expect(page.locator('.combinations select,.combinations .screen-pager')).toHaveCount(0);
     await expect(page.locator('[data-style=grunge],[data-style=skater]')).toHaveCount(2);
     await expect(page.locator('#combination-pending')).toContainText('Layering is available');
     for (const style of ['grunge', 'skater']) {
@@ -201,7 +241,7 @@ test('Combine offers reviewed colour directions and preserves unendorsed histori
       await page.keyboard.press('Enter');
       await expect(card).toHaveAttribute('aria-pressed', 'true');
       await expect(card).toContainText('COLOUR-REVIEWED / OWNED PIECES');
-      await expect(page.locator('#combination-navigation')).not.toContainText('Image unavailable');
+      await expect(page.locator('#combination-pages [hidden].style-card')).toHaveCount(0);
       await expect(page.locator('#combination-preview')).toBeVisible();
       const art = await card.locator('.style-art').boundingBox();
       expect(art!.width / art!.height).toBeCloseTo(.75, 2);
@@ -342,6 +382,10 @@ test('studio lighting moves independently without changing outfits and respects 
   await expect(scene.locator('.studio-backdrop')).toBeVisible();
   await expect(scene.locator('.studio-shadow')).toBeVisible();
   await expect(page.locator('.look-shade')).toHaveCount(0);
+  const backdrop = scene.locator('.studio-backdrop');
+  expect(await backdrop.evaluate(node => getComputedStyle(node, '::after').content)).toBe('none');
+  expect(await backdrop.evaluate(node => getComputedStyle(node, '::before').backgroundImage)).not.toContain('linear-gradient');
+  expect(await scene.locator('.studio-cast').evaluate(node => new DOMMatrix(getComputedStyle(node).transform).m22)).toBeCloseTo(.08, 2);
   const source = await photo.getAttribute('src'), box = (await scene.boundingBox())!;
   const light = () => scene.locator('.studio-backdrop').evaluate(node => getComputedStyle(node, '::before').backgroundImage);
   const shadow = () => scene.locator('.studio-cast').evaluate(node => getComputedStyle(node).transform);
@@ -636,7 +680,7 @@ test("today's random recommendation draws reviewed bases or honest conditional l
 });
 
 for (const size of [{ width: 1440, height: 900 }, { width: 390, height: 844 }, { width: 320, height: 640 }, { width: 844, height: 390 }]) {
-  test(`only collection scrolling, without document or other-panel scrolling at ${size.width}x${size.height}`, async ({ page }) => {
+  test(`galleries scroll without document or tool-panel scrolling at ${size.width}x${size.height}`, async ({ page }) => {
     await page.setViewportSize(size); await page.goto('./'); await bounds(page); await enter(page);
     {
       for (const panel of size.width <= 1050 ? ['wardrobe', 'stylist', 'preview'] : ['wardrobe', 'stylist']) {

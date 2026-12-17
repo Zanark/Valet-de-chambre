@@ -17,16 +17,16 @@ export async function screen(page: Page, locator: Locator): Promise<Locator> {
   }
   const place = await locator.evaluate(element => {
     const unit = element.closest<HTMLElement>('[data-screen]');
-    const host = unit?.closest('#garments,#saved-grid,#stylist-pages,#about-pages,#combination-pages,.tool-content');
+    const host = unit?.closest('#garments,#saved-grid,#stylist-pages,#about-pages,.tool-content');
     const navigation = host?.id === 'garments' ? '#inventory-pages'
       : host?.id === 'saved-grid' ? '#saved-pages'
       : host?.id === 'stylist-pages' ? '#stylist-navigation'
-      : host?.id === 'about-pages' ? '#about-navigation'
-      : host?.id === 'combination-pages' ? '#combination-navigation' : '#tools-view .screen-pager';
+      : host?.id === 'about-pages' ? '#about-navigation' : '#tools-view .screen-pager';
     return unit ? { page: unit.dataset.screen!, navigation } : undefined;
   });
   if (place) await page.locator(`${place.navigation} select`).selectOption(place.page);
   await expect(locator).toBeVisible();
+  if (await locator.evaluate(element => !!element.closest('#garments,#combination-pages'))) await locator.scrollIntoViewIfNeeded();
   return locator;
 }
 
@@ -57,7 +57,7 @@ export async function bounds(page: Page): Promise<void> {
       if (!root.checkVisibility()) continue;
       const box = root.getBoundingClientRect();
       if (box.left < -1 || box.top < -1 || box.right > innerWidth + 1 || box.bottom > innerHeight + 1) return `${root.id || root.className}: outside viewport`;
-      if ((root.id !== 'garments' && root.scrollHeight > root.clientHeight + 1) || root.scrollWidth > root.clientWidth + 1) return `${root.id || root.className}: ${root.scrollWidth}x${root.scrollHeight} exceeds ${root.clientWidth}x${root.clientHeight}`;
+      if ((!['garments', 'combination-pages'].includes(root.id) && root.scrollHeight > root.clientHeight + 1) || root.scrollWidth > root.clientWidth + 1) return `${root.id || root.className}: ${root.scrollWidth}x${root.scrollHeight} exceeds ${root.clientWidth}x${root.clientHeight}`;
     }
     return '';
   });

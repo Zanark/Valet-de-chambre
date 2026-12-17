@@ -28,6 +28,18 @@ images. Reference image files and raw chat are deliberately omitted from the
 public corpus; public facts are the garment descriptions and explicit V1 limits.
 No private cross-project architecture or social content is a source.
 
+S30 - Continuous Combine gallery and studio correction, 17 December 2026:
+`src/main.ts` Combine markup/pager removal, `src/viewport.css` native gallery
+and continuous studio rules, `tests/browser/studio.spec.ts`,
+`tests/browser/viewport-helpers.ts` and `docs/NATURAL-SCROLL-GALLERY.md`
+support the explicit rejection of section navigation and abstract scenery.
+All eight style cards remain native-scrollable with aligned 3:4 images.
+Actual 85px selection movement exposed a changing trailing summary; the
+correction preserves the focused card's viewport position across five sizes.
+No new garment images, clothing assessments, inventory or data migration.
+The linked receipt distinguishes focused checks from final/public evidence
+and mechanical qualification from owner appearance acceptance.
+
 S29 - AI-authored fashion scores, 17 December 2026:
 `.github/skills/fashion-scoring/SKILL.md`, `src/fashion-score-data.ts`,
 `src/fashion-score.ts`, the affected presentation/tests and

@@ -8,7 +8,7 @@ The [documentation hub](README.md) links the engineering book and development di
 A personal wardrobe assistant built around the clothes you already own.
 Open a photographic fashion-magazine cover, explore ten pieces and discover
 twelve curated pairings from sixteen possible owned combinations in one
-bounded viewport, with vertical browsing inside Collection. The former 3D
+bounded viewport, with vertical browsing inside Collection and Combine. The former 3D
 presentation is parked.
 
 The [latest feedback release](LAYERS-SCROLL-RANDOM.md) restores conditional
@@ -23,6 +23,9 @@ score to every final combination. Open the desk or random score for its five
 components and reasoning. Half-sleeve scores evaluate the pictured reference,
 not your still-unknown actual outer. This is static editorial judgment, not
 live AI or a body/fit rating.
+The [gallery/studio correction](NATURAL-SCROLL-GALLERY.md) removes Combine's
+page picker, aligns its portrait cards and replaces angular scenery with a
+restrained seamless daylight backdrop and soft floor shadow.
 
 **Your tools** adds six browser-local workspaces: a garment-photo board,
 actual-wear diary, daily assistant/calendar, inspiration matcher, travel capsule
@@ -71,7 +74,7 @@ watch illustrate styling; they are not extra confirmed inventory.
   motion; visible image errors never disable outfit selection.
 - Keep the large preview beside Collection, Combine or Styling on desktop; switch
   panels on smaller screens. Use Previous/Next or the Screen picker
-  for longer tools and forms. Collection scrolls vertically; compact random
+  for longer tools and forms. Collection and Combine scroll vertically; compact random
   details use a separately labelled scrolling region.
 
 **Realistic imagery, honest limits.** An original full-body stylist-butler

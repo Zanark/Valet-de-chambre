@@ -9,6 +9,15 @@ Tasks:
 Acceptance criteria: Evidence and human approval stay separate.
 Completion evidence: This ledger is perpetual, excluded from feature issue sync.
 Completion log:
+- 2026-12-17, 15:04 IST: Owner's14:47 correction extends scrolling to
+  Combine, removes its pager/dropdown and aligns full-width3:4 cards.
+  Seamless daylight/low floor shadows replace the rejected angular setting.
+  First37/38 run exposed an85px trailing-summary selection jump; moving
+  it before cards preserves native visual anchoring. Final build/27 units/
+  all38 local Edge cases pass together; nine production states pass checks,
+  their single contact inspected. Workstream16/issue15 open/Project22
+  In Progress. Book/S30 and33-scene story current; public qualification
+  pending, PDF review still deferred. Images/domain/history unchanged.
 - 2026-12-17, 13:40 IST: Source81b6db63e3fca89a4370d607dbd0a0d696842915
   passes exact hosted50006538510/Pages. All37 public Edge cases pass in one
   uninterrupted run, including scoring/keyboard/history and all160 previews.

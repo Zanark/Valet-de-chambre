@@ -40,7 +40,6 @@ let randomLook: Outfit | undefined;
 let savedPage = 0;
 let stylistPager: ScreenPager | undefined;
 let stylistPage = 0;
-let combinationPager: ScreenPager | undefined;
 
 app.innerHTML = `
   <a class="skip-link" href="#wardrobe">Skip to wardrobe</a>
@@ -78,7 +77,16 @@ app.innerHTML = `
           </section>
           <div class="outfit-column">
             <section class="outfit-desk" aria-labelledby="current-title"><div class="studio-scene" id="look-scene">${studioLayers}<div class="look-photo" id="look-photo"></div><div class="desk-heading"><p class="eyebrow" id="look-mode"></p><span>${wardrobe.length} OWNED PIECES / ${pairingCount} CURATED PAIRS</span></div></div><div class="outfit-caption"><p class="eyebrow">THE LOOK</p><h2 id="current-title"></h2><div id="look-rating"></div><p id="current-description"></p></div><div class="look-bottom"><p id="look-disclosure"></p><button id="save-look" class="primary-button">Save this outfit</button></div><div class="selected-look" id="selected-look" aria-label="Selected garment references"></div></section>
-            <aside class="combinations" aria-labelledby="combination-title"><div id="combination-pages"><p class="eyebrow">CHOOSE A FASHION DIRECTION</p><h2 id="combination-title">Find your <em>style.</em></h2><p class="combination-note">Layering leads the edit: half sleeve over full sleeve. Single-top directions remain available with colour-reviewed owned pairings.</p>${fashionDirections.map(style => `<button class="style-card" data-style="${style.id}" aria-pressed="false" aria-label="${style.name}. ${style.note}"><span class="style-art">${photograph(outfitImage(style.outfit), `Fictional ${style.name} illustration`, 'loading="lazy" width="600" height="800"')}</span><span class="style-info"><strong>${style.name}</strong><span>${style.note}</span><small>${style.outfit.layered ? 'PRIMARY STYLE / OUTER COLOUR UNCONFIRMED' : 'COLOUR-REVIEWED / OWNED PIECES'}</small></span></button>`).join('')}<p class="combination-note" id="combination-pending">The pictured half sleeve illustrates the silhouette, not an owned colour. Layering is available; complete colour review awaits your actual outer. Short-only studies remain in your archive.</p><p class="combination-note" id="combination-summary" aria-live="polite"></p></div><button class="primary-button" id="combination-preview">See this look &rarr;</button><nav id="combination-navigation" class="screen-pager" aria-label="Style gallery pages"></nav></aside>
+            <aside class="combinations" aria-labelledby="combination-title">
+              <div id="combination-pages" role="region" aria-label="Scrollable style gallery" tabindex="0">
+                <p class="eyebrow">CHOOSE A FASHION DIRECTION</p><h2 id="combination-title">Find your <em>style.</em></h2>
+                <p class="combination-note">Layering leads the edit: half sleeve over full sleeve. Single-top directions remain available with colour-reviewed owned pairings.</p>
+                <p class="combination-note" id="combination-summary" aria-live="polite"></p>
+                ${fashionDirections.map(style => `<button class="style-card" data-style="${style.id}" aria-pressed="false" aria-label="${style.name}. ${style.note}"><span class="style-art">${photograph(outfitImage(style.outfit), `Fictional ${style.name} illustration`, 'loading="lazy" width="600" height="800"')}</span><span class="style-info"><strong>${style.name}</strong><span>${style.note}</span><small>${style.outfit.layered ? 'PRIMARY STYLE / OUTER COLOUR UNCONFIRMED' : 'COLOUR-REVIEWED / OWNED PIECES'}</small></span></button>`).join('')}
+                <p class="combination-note" id="combination-pending">The pictured half sleeve illustrates the silhouette, not an owned colour. Layering is available; complete colour review awaits your actual outer. Short-only studies remain in your archive.</p>
+              </div>
+              <button class="primary-button" id="combination-preview">See this look &rarr;</button>
+            </aside>
             <aside class="stylist" aria-labelledby="stylist-title"><div class="stylist-heading"><p class="eyebrow">THE STYLING NOTES</p><h2 id="stylist-title">A good pairing<br>changes <em>everything.</em></h2></div><div class="stylist-controls"><label class="mood-label" for="mood">DRESSING FOR</label><select id="mood"><option value="all">Any kind of day</option><option value="everyday">Everyday easy</option><option value="minimal">Keep it minimal</option><option value="statement">A little statement</option></select><label class="lock-option"><input id="lock-piece" type="checkbox"> Keep my selected top</label></div><article id="recommendation" aria-live="polite"></article><div class="recommendation-actions"><button id="try-look" class="primary-button">Use this pairing <span aria-hidden="true">&rarr;</span></button><button id="next-look" class="secondary-button">Another idea <span aria-hidden="true">&circlearrowright;</span></button></div><p class="stylist-footnote">Authored colour &amp; silhouette suggestions. No live AI, fit prediction or occasion guarantee.</p></aside>
           </div>
         </div>
@@ -259,7 +267,6 @@ function renderCombinations(): void {
   document.querySelector('#combination-summary')!.textContent = review.status === 'recommended'
     ? `${review.principle}. Focal point: ${review.focalPoint}.`
     : `${outfitMode(preferences.outfit) === 'layered' ? 'Your primary silhouette; outer palette unconfirmed.' : 'Not a current stylist pick.'} ${review.reason}`;
-  combinationPager?.refresh();
 }
 
 function wear(outfit: Outfit): void {
@@ -299,14 +306,14 @@ function navigate(next: typeof view): void {
   });
   if (view === 'saved') renderSaved();
   if (view === 'tools') tools?.refresh();
-  if (view === 'studio') { stylistPager?.refresh(); combinationPager?.refresh(); }
+  if (view === 'studio') stylistPager?.refresh();
 }
 
 function showPanel(panel: string): void {
   document.querySelector<HTMLElement>('.workspace')!.dataset.panel = panel;
   document.querySelectorAll<HTMLButtonElement>('button[data-panel]').forEach(item =>
     item.setAttribute('aria-pressed', String(item.dataset.panel === panel)));
-  stylistPager?.refresh(); combinationPager?.refresh();
+  stylistPager?.refresh();
 }
 
 app.addEventListener('click', (event) => {
@@ -417,7 +424,7 @@ for (const anchor of app.querySelectorAll<HTMLAnchorElement>('a[href="#issue"], 
     navigate('studio');
     document.querySelector<HTMLElement>('#cover')!.hidden = true;
     document.querySelector<HTMLElement>('#issue')!.hidden = false;
-    stylistPager?.refresh(); combinationPager?.refresh();
+    stylistPager?.refresh();
     document.querySelector<HTMLElement>('#issue')!.focus({ preventScroll: true });
   });
 }
@@ -451,7 +458,6 @@ stylistBody.append(...stylist.childNodes);
 const stylistNavigation = document.createElement('nav'); stylistNavigation.id = 'stylist-navigation';
 stylistNavigation.className = 'screen-pager'; stylistNavigation.setAttribute('aria-label', 'Styling pages');
 stylist.append(stylistBody, stylistNavigation);
-combinationPager = new ScreenPager(document.querySelector('#combination-pages')!, document.querySelector('#combination-navigation')!);
 document.querySelector('#combination-preview')!.addEventListener('click', () => {
   showPanel('preview');
   const heading = document.querySelector<HTMLElement>('#current-title')!;

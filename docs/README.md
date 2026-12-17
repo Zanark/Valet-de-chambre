@@ -22,6 +22,10 @@ Mouse-responsive display treatment is not physical relighting or body animation.
 The [Copilot fashion edit](FASHION-SCORES.md) adds explainable 100-point
 scores beside final outfits. Assessments are authored here and served
 statically; pictured half-sleeve references remain provisional for real clothes.
+The [gallery/studio correction](NATURAL-SCROLL-GALLERY.md) supersedes the
+Collection-only scroll exception: Combine now scrolls continuously too, with
+no page dropdown. A seamless daylight treatment replaces the rejected
+geometric scene; photographs and clothing assessments are unchanged.
 
 The [editorial visual-system receipt](EDITORIAL-REDESIGN.md) records the
 styling-only luxury redesign, local licensed fonts, unchanged application/image

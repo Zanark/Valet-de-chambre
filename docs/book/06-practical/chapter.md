@@ -323,6 +323,51 @@ instead of retaining an obsolete offset. Browser cases exercise actual wheel
 and Home/PageDown input as well as both artwork/caption edges at six sizes.
 See S26 and the [feedback receipt](../../LAYERS-SCROLL-RANDOM.md).
 
+#### A scrolling gallery must not secretly remain pages
+
+The next screenshot still contained Previous/Next and an open Screen picker
+in Combine. Collection was scrollable, but the earlier implementation had
+preserved measured sections everywhere else. The owner's correction
+explicitly extends the exception to the visual style gallery. Merely styling
+its dropdown differently would not meet that outcome.
+
+Remove the Combine pager's construction, refresh calls and navigation
+markup. Keep every style button in one labelled native scroll region,
+with natural-height cards and full-width 3:4 pictures above aligned text.
+Other long forms still use `ScreenPager`: this is a targeted browsing change,
+not a storage or workflow migration. A mouse wheel or PageDown now moves
+through actual content rather than selecting another hidden group.
+
+**Worked example:** at the bottom of Combine, focus the colour-accent card
+and press Enter. Its selected state and the main preview update without
+replacing that button. The first implementation nevertheless moved the
+card 85px: a shorter live summary after the cards reduced the scroll range.
+Moving the summary before the cards allows native scroll anchoring to
+preserve the focused card's visible position. Its numeric scroll offset
+can change when earlier content reflows; the screen position is the useful
+invariant. Check both actual keyboard/wheel travel and actual card bounds.
+
+**Changed-condition retry:** resize to short landscape. The gallery becomes
+denser but retains portrait image ratios and ordinary vertical scrolling.
+Now return to a small phone: all eight cards still exist without hidden
+page markers or pagination controls. Home reaches the beginning and End
+reaches the end. See S30 and the [correction receipt](../../NATURAL-SCROLL-GALLERY.md).
+
+The same feedback rejects the independent studio's abstract geometry.
+Removing a diagonal plane and hard floor boundary is safer than generating
+another person merely to change the setting. The retained transparent
+subject sits against a restrained continuous daylight treatment; its
+shadow is compressed onto the floor rather than repeated upright.
+This changes presentation, not source garment pixels or fashion points.
+It is not proof of a photographic room, new light on fabric, or human
+appearance acceptance.
+
+<a id="ch06-q06"></a>
+**CH06-Q06.** After moving the changing summary above the cards, selection
+changes `scrollTop` but the focused card stays at the same screen position.
+Is this still the reported jump? What should the regression measure?
+[Attempt before reading.](#ch06-a06)
+
 #### Historical: choose a direction without inventing a colour
 
 The owner next rejected dropdown composition and clarified that no half-sleeve
@@ -663,6 +708,14 @@ cross-device sync. Other projects on the same GitHub Pages hostname share the
 origin, so a distinct database name is not an origin-security boundary.
 
 ## Answers and transfer
+
+<a id="ch06-a06"></a>
+**CH06-A06.** No. Earlier content can change height while native scroll
+anchoring preserves the unchanged card's position. Test the actual viewport
+bounds and retained focus/selection, then separately prove genuine keyboard
+and wheel travel. Exact numeric-offset equality would reject useful anchoring
+without detecting whether the person actually lost their place.
+[Return to CH06-Q06.](#ch06-q06)
 
 <a id="ch06-a05"></a>
 **CH06-A05.** Neither follows. A picture identifies the reference assessment,
