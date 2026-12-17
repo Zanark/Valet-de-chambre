@@ -1,11 +1,11 @@
 import type { ShortSleeveColor } from './wardrobe';
 
 export const scoreEdition = {
-  version: 'valet-fashion-v2-untucked',
+  version: 'valet-fashion-v4-owned-short-hems',
   reviewed: '2026-12-17',
-  reviewer: 'Copilot / gpt-6.1-sol',
-  evidence: 'Original 160-image ledger retained metadata-first. Fourteen untucked compositions assessed separately from their described free hems, seven top palettes and two trouser cuts, with a bounded contact-sheet review. No fresh inspection of all historical pictures or actual-wear fit evidence.',
-  source: 'f44213d45f98a0f2b8a7d0b3ae62e4013d732b7f plus the untucked composition extension and explicit ownership correction',
+  reviewer: 'Copilot (current model identifier unavailable)',
+  evidence: 'Earlier 160-picture ledger and fourteen untucked long-sleeve reviews retained unchanged (previous reviewer: Copilot / gpt-6.1-sol). Owned charcoal-half-sleeve free-hem pairs retain their metadata-led points and shared historical silhouette pictures. Two additional tucked pairs are separately authored from the confirmed oversized crew neck, fine grid and V seam, plus two inspected newly generated tucked illustrations and one four-state hem contact. The earlier bounded inspection covered four private stock references, eight source poses and one correction contact; it was not a review of every historical picture. No exact garment reconstruction or actual-wear fit evidence.',
+  source: 'f44213d45f98a0f2b8a7d0b3ae62e4013d732b7f plus the untucked extension, ownership correction, combinations/sources/neutral-cloth.json and combinations/sources/owned-short-hems.json. Bare owned-short keys retain the original untucked pictures; explicit tucked identities use new generated pictures.',
 } as const;
 
 export const scoreRubric = [
@@ -20,6 +20,16 @@ export type Rating = readonly [number, number, number, number, number];
 type Entry = readonly [Rating, string];
 type Pair = { black: Entry; denim: Entry };
 type Eight<T> = readonly [T, T, T, T, T, T, T, T];
+
+export const ownedHalfSleeveReviews: Pair = {
+  denim: [[26, 16, 17, 13, 12], 'Charcoal-grey leads above lighter, cooler washed denim: restrained colour with a readable dark-to-light order. The free untucked hem, described oversized short sleeve and wide leg form a relaxed single-top composition; fine waffle/grid texture and the V seam give the upper half interest without a second accent. This is less graphic than white over black and less warm/cool or texturally assertive than the brown Henley with denim. Size, fabric weight and actual drape are unknown. The shared generated full-body illustration supplies a silhouette only, not verified grid or seam construction.'],
+  black: [[24, 11, 17, 13, 12], 'Charcoal-grey and black form a deliberate dark tonal composition, with the described fine waffle/grid and V collar seam separating the upper surface from utility pockets. A free untucked hem, oversized half sleeves and straight cargos support a relaxed casual direction without a layering bonus. Close values still obscure the hem boundary and give less immediate focal hierarchy than the denim alternative; texture cannot be assumed to rescue every dark outfit. Size, fabric weight and actual drape are unknown. The shared generated full-body illustration supplies a silhouette only, not verified grid or seam construction.'],
+};
+
+export const ownedHalfSleeveTuckedReviews: Pair = {
+  denim: [[26, 17, 17, 13, 12], 'Neutral charcoal-grey over lighter, cooler washed denim keeps one quiet upper focal field. The visible waistband and tucked blousing clarify where the oversized tee ends and the wide legs begin; the short sleeves still keep the silhouette relaxed rather than tailored. Fine grid and a small V seam provide restrained upper detail without competing with the denim wash. This is a more articulated waist treatment than the free hem, not an automatic reward for tucking: it interrupts the long loose tee line and depends on real fabric bulk and comfort, which are unknown. The new generated picture illustrates the requested tuck, not actual fit or verified fabric.'],
+  black: [[24, 13, 17, 13, 12], 'Charcoal-grey and black retain a close dark tonal relationship. Here the visible cargo waistband and modest tucked blousing provide a construction break that the hanging dark hem lacks; fine grid and the V seam concentrate quiet detail above the cargo pockets. Oversized sleeves and straight legs remain coherent casual volumes. The dark waist boundary is still subtler than charcoal with blue denim, and tucking adds bulk that cannot be assessed from an illustration. The new generated picture demonstrates a fully tucked styling option, not actual fit, fabric weight or a guarantee that the owned tee behaves this way.'],
+};
 
 export const outerOrder = ['charcoal', 'white', 'sand', 'lilac', 'red', 'brown', 'olive', 'grey'] as const;
 

@@ -95,10 +95,13 @@ general recommendation for a wardrobe of hundreds of pieces.
 The ten-piece input limit, laundry and blocked-pair validation derive from the
 current inventory/pair set, not historical constants seven and ten. This prevents
 a valid all-laundry state or all-sixteen blocked list from failing its next load.
-For fourteen days, two wears per top and seven per bottom, nine packed garments
-already suffice: seven tops and both trousers. A limit of ten is an upper bound,
-not an instruction to pack a needless eighth top. The regression also restores
-an explicit ten-piece snapshot including a spare; old snapshots remain valid.
+In an earlier sixteen-pair fixture, fourteen days at two wears per top and
+seven per bottom could use seven tops and both trousers. That is historical
+evidence, not a promise after ownership and curation change. The current ten
+approved pairs use six tops, so two wears per top impose a twelve-wear upper
+bound even though ten garments are now owned. A larger inventory or packed
+limit cannot manufacture approved capacity. Report that shortfall; retain
+valid older snapshots, including the ten-piece snapshot with a spare.
 
 Extraction subtracts residual capacity from each original top-bottom edge.
 The resulting integer tells how many times that pair is assigned. Assigned

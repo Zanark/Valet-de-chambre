@@ -1,4 +1,4 @@
-import { type Outfit } from './wardrobe';
+import { getGarment, outfitMode, outfitUsesReference, type Outfit } from './wardrobe';
 
 export type FashionVariant = { id: string; name: string; outfit: Outfit };
 export type FashionDirection = { id: string; name: string; note: string; variants: FashionVariant[] };
@@ -11,20 +11,29 @@ export const fashionDirections: FashionDirection[] = [
     ] },
   { id: 'minimal', name: 'Single-top casual', note: 'Crew necks share one style. Colour, ribs, trousers and tuck are outfit variants.',
     variants: [
-      { id: 'minimal', name: 'White / tucked', outfit: { topId: 'white-tee', bottomId: 'black-cargos' } },
-      { id: 'minimal-untucked', name: 'White / untucked', outfit: { topId: 'white-tee', bottomId: 'black-cargos', tuck: 'untucked' } },
-      { id: 'normcore', name: 'White / tucked', outfit: { topId: 'white-tee', bottomId: 'blue-jeans' } },
-      { id: 'normcore-untucked', name: 'White / untucked', outfit: { topId: 'white-tee', bottomId: 'blue-jeans', tuck: 'untucked' } },
-      { id: 'accent', name: 'Red / tucked', outfit: { topId: 'red-tee', bottomId: 'black-cargos' } },
-      { id: 'accent-untucked', name: 'Red / untucked', outfit: { topId: 'red-tee', bottomId: 'black-cargos', tuck: 'untucked' } },
-      { id: 'ribbed', name: 'Silver ribs / tucked', outfit: { topId: 'grey-ribbed', bottomId: 'black-cargos' } },
-      { id: 'ribbed-untucked', name: 'Silver ribs / untucked', outfit: { topId: 'grey-ribbed', bottomId: 'black-cargos', tuck: 'untucked' } },
+      { id: 'minimal', name: 'White', outfit: { topId: 'white-tee', bottomId: 'black-cargos' } },
+      { id: 'normcore', name: 'White', outfit: { topId: 'white-tee', bottomId: 'blue-jeans' } },
+      { id: 'accent', name: 'Red', outfit: { topId: 'red-tee', bottomId: 'black-cargos' } },
+      { id: 'ribbed', name: 'Silver ribs', outfit: { topId: 'grey-ribbed', bottomId: 'black-cargos' } },
     ] },
   { id: 'texture', name: 'Henley casual', note: 'Brown waffle and a buttoned neckline. Denim is a classic pairing; cargos are the darker utility alternative.',
     variants: [
-      { id: 'tonal', name: 'Henley / tucked', outfit: { topId: 'brown-waffle', bottomId: 'black-cargos' } },
-      { id: 'tonal-untucked', name: 'Henley / untucked', outfit: { topId: 'brown-waffle', bottomId: 'black-cargos', tuck: 'untucked' } },
-      { id: 'texture', name: 'Henley / tucked', outfit: { topId: 'brown-waffle', bottomId: 'blue-jeans' } },
-      { id: 'texture-untucked', name: 'Henley / untucked', outfit: { topId: 'brown-waffle', bottomId: 'blue-jeans', tuck: 'untucked' } },
+      { id: 'tonal', name: 'Henley', outfit: { topId: 'brown-waffle', bottomId: 'black-cargos' } },
+      { id: 'texture', name: 'Henley', outfit: { topId: 'brown-waffle', bottomId: 'blue-jeans' } },
+    ] },
+  { id: 'oversized-half-sleeve', name: 'Oversized Half Sleeve', note: 'Owned charcoal-grey crew neck with fine waffle/grid texture and V seam, tucked or untucked. Size and actual drape remain unknown.',
+    variants: [
+      { id: 'half-cargos', name: 'Cargo variant', outfit: { topId: 'charcoal-half-sleeve', bottomId: 'black-cargos' } },
+      { id: 'half-denim', name: 'Denim variant', outfit: { topId: 'charcoal-half-sleeve', bottomId: 'blue-jeans' } },
     ] },
 ];
+
+export function fashionOutfit(variant: FashionVariant, untucked: boolean): Outfit {
+  if (outfitMode(variant.outfit) === 'short' && !outfitUsesReference(variant.outfit)) {
+    const { tuck: _, ...base } = variant.outfit;
+    return untucked ? base : { ...base, tuck: 'tucked' };
+  }
+  return untucked && !variant.outfit.layered && !variant.outfit.shortSleeveColor
+    && getGarment(variant.outfit.topId).model === 'long-sleeve'
+    ? { ...variant.outfit, tuck: 'untucked' } : variant.outfit;
+}

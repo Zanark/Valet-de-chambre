@@ -104,7 +104,7 @@ def render(paths):
     extension = {
         "edition": "untucked-v1-2026-12-17", "outputSize": [600, 800],
         "method": "Six approved subjects from two generated alpha sheets; actual free hems, alpha-component framing and local smooth-shirt recolouring. Only final owned colours are published; two unconfirmed olive subjects are excluded.",
-        "ownership": "Nine current owned pieces; olive ownership withdrawn. Footwear and fictional models are illustrative, not inventory or fit evidence.",
+        "ownership": "Seven owned long tops supply this free-hem edition; the separately owned charcoal half sleeve has no extra tuck identity. Olive ownership is withdrawn. Footwear and fictional models are not inventory or fit evidence.",
         "sourceSheetSha256": [digest(path) for path in paths], "outputs": outputs, "maskChecks": checks,
     }
     (sources / "untucked-sources.json").write_text(json.dumps(extension, indent=2) + "\n", encoding="utf-8")
@@ -114,8 +114,9 @@ def render(paths):
     manifest["maskChecks"] = [s for s in manifest["maskChecks"] if not s["source"].startswith("untucked--")] + checks
     manifest["edition"] = "dynamic-poses-plus-untucked-2026-12-17"
     manifest["untuckedEdition"] = "sources/untucked-sources.json"
-    manifest["ownership"] = "Nine current owned garments / fourteen base pairs. Historical olive illustrations remain readable but are not owned inventory or recommendations. All short sleeves and footwear are references."
+    manifest["ownership"] = "Ten current owned garments / sixteen base pairs. Historical olive and short/outer reference identities remain independent of current inventory. Footwear is not inventory."
     manifest_path.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+    runpy.run_path(str(ROOT / "scripts" / "refine-garment-previews.py"))["refine"](OUTPUT)
     contact = Image.new("RGB", (1200, 858), PIPELINE["PAPER"])
     draw = ImageDraw.Draw(contact)
     for index, (label, final) in enumerate(review):

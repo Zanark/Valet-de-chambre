@@ -1,0 +1,28 @@
+# Editorial Styles controls and comfortable spacing
+
+Status: IN_PROGRESS
+Milestone: One outfit card per composition with independent, editorial hem tabs beside each applicable style heading
+Dependencies: 21 style families; 22 readable Combine cards; 19 comprehensive preference export
+Purpose: Remove duplicated tucked/untucked gallery cards without merging their scores or private history, and make the magazine interface comfortable to read.
+Tasks:
+- Rename the combination tab Styles and the final recommendation tab Pairings.
+- Keep each composition visible once; switch its actual picture and assessments.
+- Place independent Tucked / Untucked controls beside Single-top, Henley and confirmed Oversized Half Sleeve headings.
+- Use restrained uppercase navigation typography and a fine selected underline, not filled boxes.
+- Add consistent heading, description, card and inter-group breathing room.
+- Preserve native keyboard operation, narrow layouts, focus and continuous scrolling.
+- Include independent group choices in the comprehensive session handoff.
+- Maintain book/journal sources, qualify, publish and verify.
+Acceptance criteria:
+- Changing one group's hem does not change another group's previews or the current outfit.
+- Selecting a card applies its displayed exact outfit; tucked/untucked saves and ratings remain separate.
+- Layered styles do not show unsupported hem controls.
+- Controls remain reachable and text does not clip on phones or short landscape.
+- Existing local/public data is not automatically adopted as website defaults.
+Completion evidence: Final integrated build,41 units and all59 local Edge cases pass together, including independent heading modes, compact provenance disclosure, stable selection anchor and exact owned-short restoration. The initial false score-inequality assumption and later50/59 browser result remain documented. Exact-source public qualification is still pending; no owner appearance acceptance is inferred.
+Completion log:
+- 2026-12-17 - Owner requests one card with a hem toggle, then explicitly places the control beside each style heading.
+- 2026-12-17 - Owner rejects cramped headings and filled toggle buttons; shared spacing and understated editorial tabs replace them.
+- 2026-12-17 - Local live preview remains at127.0.0.1:5173; no user browser is driven or restarted.
+
+GitHub issue: https://github.com/Zanark/Valet-de-chambre/issues/22

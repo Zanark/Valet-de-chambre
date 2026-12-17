@@ -1,0 +1,1336 @@
+{
+  "edition": "neutral-cloth-and-owned-half-sleeve-2026-12-17",
+  "method": "Existing decoded final previews, not a full-scene re-render. Grey source-connected low-chroma cloth only (HSV saturation<55,value>80; authored seeds and one free-hem boundary); existing exact role masks for charcoal short/outer cloth only. Linear-light luminance to neutral RGB, then lossless/exact-alpha WebP. No skin/trouser/other-garment desaturation.",
+  "ownership": "Ten current owned garments / sixteen base pairs: eight tops and two bottoms. The charcoal-half-sleeve is separately confirmed, size unknown. Historical reference-short-tee and outer-colour selections remain independent references; olive ownership is withdrawn. Footwear is not inventory.",
+  "limits": "Untucked owned charcoal pairs reuse historical generated smooth short-sleeve silhouettes. Fine grid and V seam are confirmed descriptive evidence, not verified details of those pictures. Explicit tucked identities use the additional generated studies recorded in owned-short-hems.json. Existing original generated sources, all historical keys and private records are retained.",
+  "outputs": [
+    {
+      "path": "short/charcoal--black-cargos.webp",
+      "source": "short--smooth--black-cargos",
+      "masks": [
+        "short--smooth--black-cargos--charcoal"
+      ],
+      "beforeSha256": "5e5fca8522b5f69a71fc4f9ca8bddd839e4eeeda33fcf56a5ddd5a5c01919313",
+      "sha256": "ba8022f8ae30935b0bdccafe8b9a32eefb929c7a278ef5abfcf1c66e93450e68",
+      "outsideMaskRgbaSha256": "328eb3c8a16a3ef77962e94fe54aff519848419489896a995f3a174a2019ac70",
+      "alphaSha256": "9020df064ab8f3a3ec53cd7d7aaf7d12ee3f72741b765e1bea1b4181c505f83e",
+      "outsideMaskUnchangedAfterDecode": true,
+      "changedPixels": 46644
+    },
+    {
+      "path": "short/charcoal--blue-jeans.webp",
+      "source": "short--smooth--blue-jeans",
+      "masks": [
+        "short--smooth--blue-jeans--charcoal"
+      ],
+      "beforeSha256": "91e7ac72573e3fe684c834f91f18af5bf0f7f2e7291e373b38e604ada24e665b",
+      "sha256": "3d7d75f1adabf4a8af1be86291758e3a1b85b5993bd8cc1295ac82cde73cef6c",
+      "outsideMaskRgbaSha256": "5b9228c6bbe8522a20b713ca66a54c41893787af9b3070396b07a216a28bf263",
+      "alphaSha256": "353f4c6a2e4385be4c7e164f816d019911652da4a9c39ba93ae4687645f0c8cf",
+      "outsideMaskUnchangedAfterDecode": true,
+      "changedPixels": 49539
+    },
+    {
+      "path": "layered/charcoal-tee--blue-jeans--charcoal.webp",
+      "source": "layered--smooth--blue-jeans",
+      "masks": [
+        "layered--smooth--blue-jeans--charcoal"
+      ],
+      "beforeSha256": "d4b2b520fb7f5243899941cd945fb087e34459a82ca1f5833eb6a8de480262e4",
+      "sha256": "74f2eeb2b56f7cf31d1157ff153978e955fa289b503a4a341eb595cae27cccd3",
+      "outsideMaskRgbaSha256": "91dfda599c9b4cefb674f8e980bb0c227000e9c037d7578abea6c30756a2bd4d",
+      "alphaSha256": "a0e47805e8c14bf4b18cd50a7c442614f276caa9a975e93f39ad321711ddcb74",
+      "outsideMaskUnchangedAfterDecode": true,
+      "changedPixels": 40333
+    },
+    {
+      "path": "layered/white-tee--blue-jeans--charcoal.webp",
+      "source": "layered--smooth--blue-jeans",
+      "masks": [
+        "layered--smooth--blue-jeans--charcoal"
+      ],
+      "beforeSha256": "48ab2db74adfbbc55770841e0e16abc3636a6fb768e60f9dba1c4c7945d9b893",
+      "sha256": "a1a7de226bc851f315da47191479fc0f54d7f0ba953a6e5d8ed8fada348ecd68",
+      "outsideMaskRgbaSha256": "0623c5b528a547a621926aeda27d48c03a093f5cfba706d54c5c6b8a41b53259",
+      "alphaSha256": "a0e47805e8c14bf4b18cd50a7c442614f276caa9a975e93f39ad321711ddcb74",
+      "outsideMaskUnchangedAfterDecode": true,
+      "changedPixels": 40321
+    },
+    {
+      "path": "layered/sand-tee--blue-jeans--charcoal.webp",
+      "source": "layered--smooth--blue-jeans",
+      "masks": [
+        "layered--smooth--blue-jeans--charcoal"
+      ],
+      "beforeSha256": "ed478b030c9b7ec28508565076dcd475cc27e1e16fb96a0347c1eefa7f2e3753",
+      "sha256": "9555fd6d4cfeffe978c3ba4348a75768fcf0bcd860bceafd195e14208fb4a69d",
+      "outsideMaskRgbaSha256": "e8a29a6b989c483161ca6f0b3ec571da03c84d81d82a6592bf6b1e06818b7066",
+      "alphaSha256": "a0e47805e8c14bf4b18cd50a7c442614f276caa9a975e93f39ad321711ddcb74",
+      "outsideMaskUnchangedAfterDecode": true,
+      "changedPixels": 40342
+    },
+    {
+      "path": "layered/lilac-tee--blue-jeans--charcoal.webp",
+      "source": "layered--smooth--blue-jeans",
+      "masks": [
+        "layered--smooth--blue-jeans--charcoal"
+      ],
+      "beforeSha256": "c0af3a1b56b6762696cf299054d99a4e321abe4231c6e84c5c8dd6826c5562bd",
+      "sha256": "deec01f74e77a7fdbd07181f65ab6f58cc37b98732de45d660c7dca6b100737e",
+      "outsideMaskRgbaSha256": "1cf07562b4407e6415a26c54c5dec05f71a5d4bce88692b2a6f270e766be0aef",
+      "alphaSha256": "a0e47805e8c14bf4b18cd50a7c442614f276caa9a975e93f39ad321711ddcb74",
+      "outsideMaskUnchangedAfterDecode": true,
+      "changedPixels": 40350
+    },
+    {
+      "path": "layered/red-tee--blue-jeans--charcoal.webp",
+      "source": "layered--smooth--blue-jeans",
+      "masks": [
+        "layered--smooth--blue-jeans--charcoal"
+      ],
+      "beforeSha256": "4cfc6dfec4b8520431f0b986dcd78303488a2d08fcab9983911e06ac0a777818",
+      "sha256": "8d978ff57644656eacbe4ca888cfe87c0a9c4ae5925a71b67989f5d22ff18b5f",
+      "outsideMaskRgbaSha256": "cf5f1be7bd2d92b80ade2d46aa25f2f23f66dab347c0439afdca943dddb7252d",
+      "alphaSha256": "a0e47805e8c14bf4b18cd50a7c442614f276caa9a975e93f39ad321711ddcb74",
+      "outsideMaskUnchangedAfterDecode": true,
+      "changedPixels": 40329
+    },
+    {
+      "path": "layered/charcoal-tee--black-cargos--charcoal.webp",
+      "source": "layered--smooth--black-cargos",
+      "masks": [
+        "layered--smooth--black-cargos--charcoal"
+      ],
+      "beforeSha256": "8111646bd73dc29f5241686e405209a86b08f35540a0718727e3758ff77db69c",
+      "sha256": "895fe7d7dcf613bf986b33a344ede0c02193b4f1227d3820fd9c59b3023d1768",
+      "outsideMaskRgbaSha256": "1b955bafe467404b9f18e7add2bdbba5a205448d3ec6b27ab848ce5874a9a50d",
+      "alphaSha256": "30ecdbbf2bf46daa00262d01e5ef76180d01ee69c1d2fca41416451601e33cf8",
+      "outsideMaskUnchangedAfterDecode": true,
+      "changedPixels": 44218
+    },
+    {
+      "path": "layered/white-tee--black-cargos--charcoal.webp",
+      "source": "layered--smooth--black-cargos",
+      "masks": [
+        "layered--smooth--black-cargos--charcoal"
+      ],
+      "beforeSha256": "be6ab0c2b8e4260143f6d2ca0540074b2ed489fae348b7a5bf946348afa2ec3e",
+      "sha256": "68fb756c353f1b7c33d91bb3a5566fbae52402313712955efca824590709ef55",
+      "outsideMaskRgbaSha256": "3546a59949ebda2c659e8559202c80cf26db2b7682e4ce9e0f418f24cbf92ac1",
+      "alphaSha256": "30ecdbbf2bf46daa00262d01e5ef76180d01ee69c1d2fca41416451601e33cf8",
+      "outsideMaskUnchangedAfterDecode": true,
+      "changedPixels": 44161
+    },
+    {
+      "path": "layered/sand-tee--black-cargos--charcoal.webp",
+      "source": "layered--smooth--black-cargos",
+      "masks": [
+        "layered--smooth--black-cargos--charcoal"
+      ],
+      "beforeSha256": "43f2b0aab1faa85fe0772d4bb64c69b6ffcf2c4d0827afc23e36a39c52b48ab8",
+      "sha256": "97f6bc2225b13f5da6bab668b907b13ad052f676f0b483cf946254bb25c277aa",
+      "outsideMaskRgbaSha256": "10f84b8b973f3b8a42731c694a58cf215e8a1ad9bbaab565967dfe1bb759f752",
+      "alphaSha256": "30ecdbbf2bf46daa00262d01e5ef76180d01ee69c1d2fca41416451601e33cf8",
+      "outsideMaskUnchangedAfterDecode": true,
+      "changedPixels": 44204
+    },
+    {
+      "path": "layered/lilac-tee--black-cargos--charcoal.webp",
+      "source": "layered--smooth--black-cargos",
+      "masks": [
+        "layered--smooth--black-cargos--charcoal"
+      ],
+      "beforeSha256": "c844064dfa71c49c479f2fbdfd18e0bf6d464c08e97aabe37c22a74f8471925e",
+      "sha256": "a39104c81b466843feef29d8be2da11f03a7dfaa9bf64aed8795c6ad3c1f86a0",
+      "outsideMaskRgbaSha256": "9c3a49ed3bbfca6d6d42eacaf4d1a35c8cb60d92a458e76cd2c737baba37be24",
+      "alphaSha256": "30ecdbbf2bf46daa00262d01e5ef76180d01ee69c1d2fca41416451601e33cf8",
+      "outsideMaskUnchangedAfterDecode": true,
+      "changedPixels": 44147
+    },
+    {
+      "path": "layered/red-tee--black-cargos--charcoal.webp",
+      "source": "layered--smooth--black-cargos",
+      "masks": [
+        "layered--smooth--black-cargos--charcoal"
+      ],
+      "beforeSha256": "8229cd57724f331935f26b9a13e7ac2da5f08824311fd2c4704ba84ab14cd399",
+      "sha256": "42f60785383f78b277be7fab4ecb88622ab68518e6c3ea186bb528b43a5b194a",
+      "outsideMaskRgbaSha256": "d7baff7f91da76055f34cda948825677b53ff9bd3950af98dad0ae996d5e5f87",
+      "alphaSha256": "30ecdbbf2bf46daa00262d01e5ef76180d01ee69c1d2fca41416451601e33cf8",
+      "outsideMaskUnchangedAfterDecode": true,
+      "changedPixels": 44197
+    },
+    {
+      "path": "long/grey-ribbed--black-cargos.webp",
+      "source": "long--grey-ribbed--black-cargos",
+      "masks": [
+        "long--grey-ribbed--black-cargos--grey"
+      ],
+      "beforeSha256": "b3342d8b7fe0bb739a710d10eb2c79af1efe2ec3a4dc50fc303b6c4ac10f487b",
+      "sha256": "89296cabf770b99be68a34387d82d69cc867fc4183148dcfc8887c8433aed065",
+      "outsideMaskRgbaSha256": "9e6ea8ceac9a9052db6fac88ea31216ff4228fb46746d4479c3f6b9d080345d0",
+      "alphaSha256": "330138f79e96b042bab3b43bfe10cf3210ef95e298362e47fb7041a65e894319",
+      "outsideMaskUnchangedAfterDecode": true,
+      "changedPixels": 38068
+    },
+    {
+      "path": "long/grey-ribbed--blue-jeans.webp",
+      "source": "long--grey-ribbed--blue-jeans",
+      "masks": [
+        "long--grey-ribbed--blue-jeans--grey"
+      ],
+      "beforeSha256": "6e2729400c1090ec16caea55366898bbc3b804a85c68212462fab423149cd481",
+      "sha256": "9234d7070ca799134152fa8338d6fd4609089c7530489b3a82cf39c867dafd22",
+      "outsideMaskRgbaSha256": "51116403f20e8042ee83cd20ed9f79c67d12efbdaef7a6f6ab7d4b2e9e06a3ce",
+      "alphaSha256": "aec2bd650a152b0ae205b329fcd3655c87185990ef5e8a20ad3b7138417f17b8",
+      "outsideMaskUnchangedAfterDecode": true,
+      "changedPixels": 31435
+    },
+    {
+      "path": "layered/brown-waffle--black-cargos--charcoal.webp",
+      "source": "layered--brown-waffle--black-cargos",
+      "masks": [
+        "layered--brown-waffle--black-cargos--charcoal"
+      ],
+      "beforeSha256": "23024053c393d1c2c5026c77f5c5dbf8edae5f74cb15b7f17e0cb66d55df766c",
+      "sha256": "7a3793dd831bb849eedd7a973d90f8fd6ce58bb83c10ce4ca8e2be5e1e6e23e1",
+      "outsideMaskRgbaSha256": "dd90cca805c957c61723505e2f431b02807a30d5d65a301a2cf04813020138ff",
+      "alphaSha256": "55db7e77d4e3cc6c4c4b79a154a3dc2eccfe93fb8da68621295ec8d788a6cf89",
+      "outsideMaskUnchangedAfterDecode": true,
+      "changedPixels": 48461
+    },
+    {
+      "path": "layered/olive-ribbed--black-cargos--charcoal.webp",
+      "source": "layered--olive-ribbed--black-cargos",
+      "masks": [
+        "layered--olive-ribbed--black-cargos--charcoal"
+      ],
+      "beforeSha256": "f3cff0e50aae55cc8d40039d76292091b8238a9767b52b17e183873a40013e66",
+      "sha256": "912e579b1e6d6bfa4d0d09306914fb532c578c189120ea45af96768ee8309d72",
+      "outsideMaskRgbaSha256": "a8369e6dbcb5930d1c2c35c4f5c38382dd6d2db39cdb86571a35b55699064e59",
+      "alphaSha256": "c675210f0a3b5d17b6980e8dc9b591ca77f8e7dec282b3accf1be3ba49d9c7da",
+      "outsideMaskUnchangedAfterDecode": true,
+      "changedPixels": 51785
+    },
+    {
+      "path": "layered/grey-ribbed--black-cargos--charcoal.webp",
+      "source": "layered--grey-ribbed--black-cargos",
+      "masks": [
+        "layered--grey-ribbed--black-cargos--grey",
+        "layered--grey-ribbed--black-cargos--charcoal"
+      ],
+      "beforeSha256": "736490837d2398517830baa1b48f7e5ee45b81162f39fe32ca332893820d85ab",
+      "sha256": "73be5856abbb2d49c0554f629e0cb03aaad027e89b7f927a94693a863be68082",
+      "outsideMaskRgbaSha256": "82e837a5d4d1b74aef6d38e1c614acce0f9eca2b513f52855678dd1897e366cc",
+      "alphaSha256": "71a31193d586241dab19c397fde682c0646d018169ee721948aafe7ceddf0495",
+      "outsideMaskUnchangedAfterDecode": true,
+      "changedPixels": 49460
+    },
+    {
+      "path": "layered/grey-ribbed--black-cargos--white.webp",
+      "source": "layered--grey-ribbed--black-cargos",
+      "masks": [
+        "layered--grey-ribbed--black-cargos--grey"
+      ],
+      "beforeSha256": "9205c5816b4183284cad5f27796639b101c62a1908fd63c605af093b48e6363b",
+      "sha256": "36df48eaecda3cfce153949b730134b468a54672d187345191246a46b0dcba15",
+      "outsideMaskRgbaSha256": "3b7cfffbae6dc93d8d49c1f29ff9244d552b5ab47647fb782e62085231f08063",
+      "alphaSha256": "71a31193d586241dab19c397fde682c0646d018169ee721948aafe7ceddf0495",
+      "outsideMaskUnchangedAfterDecode": true,
+      "changedPixels": 6453
+    },
+    {
+      "path": "layered/grey-ribbed--black-cargos--sand.webp",
+      "source": "layered--grey-ribbed--black-cargos",
+      "masks": [
+        "layered--grey-ribbed--black-cargos--grey"
+      ],
+      "beforeSha256": "e2f1738e5d63315f140d0ce3a91e1b691398e113903296ae03928208b248efa6",
+      "sha256": "e8b6ee941a494d02de68e502939aa49fd1eb7ec211ec7e35f4d49f2509539343",
+      "outsideMaskRgbaSha256": "eea3e624e9965e4b6d2b194e7caeb4114763a2b0aedf0ac2edf7cf876906d050",
+      "alphaSha256": "71a31193d586241dab19c397fde682c0646d018169ee721948aafe7ceddf0495",
+      "outsideMaskUnchangedAfterDecode": true,
+      "changedPixels": 6453
+    },
+    {
+      "path": "layered/grey-ribbed--black-cargos--lilac.webp",
+      "source": "layered--grey-ribbed--black-cargos",
+      "masks": [
+        "layered--grey-ribbed--black-cargos--grey"
+      ],
+      "beforeSha256": "cb5e11491d51af0e5e5d70273bce587f126908b23db08a8f7a38ef322e33f319",
+      "sha256": "6cac1c058805c68f56999e079a998f1c25828c1dd0899828ef35d897a3501ee9",
+      "outsideMaskRgbaSha256": "59f9264e75afceb45cdb0ebc303f91bc2e117e99cd5f868f25ed2db489340222",
+      "alphaSha256": "71a31193d586241dab19c397fde682c0646d018169ee721948aafe7ceddf0495",
+      "outsideMaskUnchangedAfterDecode": true,
+      "changedPixels": 6453
+    },
+    {
+      "path": "layered/grey-ribbed--black-cargos--red.webp",
+      "source": "layered--grey-ribbed--black-cargos",
+      "masks": [
+        "layered--grey-ribbed--black-cargos--grey"
+      ],
+      "beforeSha256": "a1b8a0be750be5c8d43a6247bb34e30a297819706370353af223e483288a532e",
+      "sha256": "faad7a8504d91434030e1f19d0896174cb7b148e86eb67e4f84d37630cd895ae",
+      "outsideMaskRgbaSha256": "7efc3e3ccf397ec5fd5319ddf4c00779d856d73a8363bfa43a3e03b691dd7f8c",
+      "alphaSha256": "71a31193d586241dab19c397fde682c0646d018169ee721948aafe7ceddf0495",
+      "outsideMaskUnchangedAfterDecode": true,
+      "changedPixels": 6453
+    },
+    {
+      "path": "layered/grey-ribbed--black-cargos--brown.webp",
+      "source": "layered--grey-ribbed--black-cargos",
+      "masks": [
+        "layered--grey-ribbed--black-cargos--grey"
+      ],
+      "beforeSha256": "b762938538d053fb6f1549d67d38e0abfeadb2d399c3759bccd66b97d11034cb",
+      "sha256": "99d2a3aed0bbe71856008ed6ee54043e95e1ec8cfc2f1b529666efeb44631017",
+      "outsideMaskRgbaSha256": "fdf96465c110f3dedca49d37cf70876f586110fd2eb22a85a684f5237fbc4f96",
+      "alphaSha256": "71a31193d586241dab19c397fde682c0646d018169ee721948aafe7ceddf0495",
+      "outsideMaskUnchangedAfterDecode": true,
+      "changedPixels": 6453
+    },
+    {
+      "path": "layered/grey-ribbed--black-cargos--olive.webp",
+      "source": "layered--grey-ribbed--black-cargos",
+      "masks": [
+        "layered--grey-ribbed--black-cargos--grey"
+      ],
+      "beforeSha256": "8317fef551b20a0a480a0fe22d4f50ac7732e691a575ba6702129b48d5ba1258",
+      "sha256": "b54db59baea6a59d5b60919a6395864c9b820093b506a65fde55000832979085",
+      "outsideMaskRgbaSha256": "60334b7f37731e433c17ac9cb8e3be474864d85e7e7f50a6f0ab2ce25e1cda91",
+      "alphaSha256": "71a31193d586241dab19c397fde682c0646d018169ee721948aafe7ceddf0495",
+      "outsideMaskUnchangedAfterDecode": true,
+      "changedPixels": 6449
+    },
+    {
+      "path": "layered/grey-ribbed--black-cargos--grey.webp",
+      "source": "layered--grey-ribbed--black-cargos",
+      "masks": [
+        "layered--grey-ribbed--black-cargos--grey"
+      ],
+      "beforeSha256": "0ea442c9341e96cf96f7840ce1905af09547aa5f0e3578a809bf6a3677e1bf59",
+      "sha256": "616705473c4f70dcb2fe1b774d17d95601d613d40457d5dc3ec92334c6fec7b4",
+      "outsideMaskRgbaSha256": "20546a27a0d99f760f76e5c98687b710a187319037f056674c2aa0d997b21a52",
+      "alphaSha256": "71a31193d586241dab19c397fde682c0646d018169ee721948aafe7ceddf0495",
+      "outsideMaskUnchangedAfterDecode": true,
+      "changedPixels": 6453
+    },
+    {
+      "path": "layered/brown-waffle--blue-jeans--charcoal.webp",
+      "source": "layered--brown-waffle--blue-jeans",
+      "masks": [
+        "layered--brown-waffle--blue-jeans--charcoal"
+      ],
+      "beforeSha256": "58839134596f4022fb5d55089b0587dad2034ac2f38d3393d0421ea9e89ed0b9",
+      "sha256": "b4fed8c62652c8a99636c7232790077b9be85484f5c109c1af597ee7de727f89",
+      "outsideMaskRgbaSha256": "d0022a1b4581951b359e650fc1b6dca798eed3dee73ffdc63ba2efcffae53fbb",
+      "alphaSha256": "23efe92484c537bca669648b2036449d494d52f990af72bdeaf4c2c3105993dd",
+      "outsideMaskUnchangedAfterDecode": true,
+      "changedPixels": 45231
+    },
+    {
+      "path": "layered/olive-ribbed--blue-jeans--charcoal.webp",
+      "source": "layered--olive-ribbed--blue-jeans",
+      "masks": [
+        "layered--olive-ribbed--blue-jeans--charcoal"
+      ],
+      "beforeSha256": "753156c0e49fb3d4656e7cdb2abecc978c82e268ad3183a35e0bfacc011be8ee",
+      "sha256": "8d6dc7a5f5361059283a6c743333b5a257508688dd736dfb09250856669475c1",
+      "outsideMaskRgbaSha256": "98139d0a91d3df9723c8e464f471b5153be762e0eedaeddc6619c6bc50caed20",
+      "alphaSha256": "41f1aa312e5c6fb50888e2e244a55dd779450bc5d9b72ef240b92315356a1d30",
+      "outsideMaskUnchangedAfterDecode": true,
+      "changedPixels": 48742
+    },
+    {
+      "path": "layered/grey-ribbed--blue-jeans--charcoal.webp",
+      "source": "layered--grey-ribbed--blue-jeans",
+      "masks": [
+        "layered--grey-ribbed--blue-jeans--grey",
+        "layered--grey-ribbed--blue-jeans--charcoal"
+      ],
+      "beforeSha256": "fba2d55865f616ef23f4ea79c9663f79b63362e4f7a1ca8f6eeab0c753cf2c52",
+      "sha256": "10cc94585c49f4d64674b384726abdf654eeef71d2c2bb71dc119d4e4089bbb0",
+      "outsideMaskRgbaSha256": "c95204a9019695b00b1633d3f2057be7567e8c7c5c44f9eab792b427c51d381a",
+      "alphaSha256": "b7e3e40999030f4ccd89fc8e2d783da81e7c5669cc738e477f9a2ef6e9126cf1",
+      "outsideMaskUnchangedAfterDecode": true,
+      "changedPixels": 46773
+    },
+    {
+      "path": "layered/grey-ribbed--blue-jeans--white.webp",
+      "source": "layered--grey-ribbed--blue-jeans",
+      "masks": [
+        "layered--grey-ribbed--blue-jeans--grey"
+      ],
+      "beforeSha256": "16bd62223d9b3f776243e190085ed84ff0d520c23bd5d178c8ba275a405b0e63",
+      "sha256": "b8882fdf2c3f4a0aa431c23a7119c5e41c51bc5fdc0229a59c84e8c909515d50",
+      "outsideMaskRgbaSha256": "6ab3a6811d37177126c8de66305fd8ef93962ab1affc9394f66d7e9282f253c8",
+      "alphaSha256": "b7e3e40999030f4ccd89fc8e2d783da81e7c5669cc738e477f9a2ef6e9126cf1",
+      "outsideMaskUnchangedAfterDecode": true,
+      "changedPixels": 8641
+    },
+    {
+      "path": "layered/grey-ribbed--blue-jeans--sand.webp",
+      "source": "layered--grey-ribbed--blue-jeans",
+      "masks": [
+        "layered--grey-ribbed--blue-jeans--grey"
+      ],
+      "beforeSha256": "114e2c9cac8755c5351b5d86a54067f467043dd5ebb00385d26ecbf561565bf0",
+      "sha256": "436ed7b9c7103bd24a71ee8ea910b0df75e149c285d5f253ba16910cdcdd35e9",
+      "outsideMaskRgbaSha256": "acb0a1755058a05ab64ca26772905b8572fcd80550f38c800332cbb969393d59",
+      "alphaSha256": "b7e3e40999030f4ccd89fc8e2d783da81e7c5669cc738e477f9a2ef6e9126cf1",
+      "outsideMaskUnchangedAfterDecode": true,
+      "changedPixels": 8642
+    },
+    {
+      "path": "layered/grey-ribbed--blue-jeans--lilac.webp",
+      "source": "layered--grey-ribbed--blue-jeans",
+      "masks": [
+        "layered--grey-ribbed--blue-jeans--grey"
+      ],
+      "beforeSha256": "8210e147f72a284f442484e6ec0a0e9b830ae00396c6a941be57c8bd62192225",
+      "sha256": "4564afa8a8eca4cd19caf9d7f0da6c21f08415906e1bc7c11eb41b3130a6a2a8",
+      "outsideMaskRgbaSha256": "70a790f9a8891551936b4acb07c4aa059bd4f3963713dbd0f07d89fad57e46c0",
+      "alphaSha256": "b7e3e40999030f4ccd89fc8e2d783da81e7c5669cc738e477f9a2ef6e9126cf1",
+      "outsideMaskUnchangedAfterDecode": true,
+      "changedPixels": 8642
+    },
+    {
+      "path": "layered/grey-ribbed--blue-jeans--red.webp",
+      "source": "layered--grey-ribbed--blue-jeans",
+      "masks": [
+        "layered--grey-ribbed--blue-jeans--grey"
+      ],
+      "beforeSha256": "96188cb92509d2d04b0f5253aaa38f0f2a05829f7460d6c016f42c7a19a79b28",
+      "sha256": "147c193e2cfa6f5b5f5b31b9ced8711b69df18f1d9ff53fd558d8fd0f60598e4",
+      "outsideMaskRgbaSha256": "940e03370797190f99debd89bcd5c6b746bf064b8a4eff91c546bc7f17299b58",
+      "alphaSha256": "b7e3e40999030f4ccd89fc8e2d783da81e7c5669cc738e477f9a2ef6e9126cf1",
+      "outsideMaskUnchangedAfterDecode": true,
+      "changedPixels": 8642
+    },
+    {
+      "path": "layered/grey-ribbed--blue-jeans--brown.webp",
+      "source": "layered--grey-ribbed--blue-jeans",
+      "masks": [
+        "layered--grey-ribbed--blue-jeans--grey"
+      ],
+      "beforeSha256": "ac3e124f36d55bb58685532cf191a1dfb2199e80cf28be2961e939eb5fc74036",
+      "sha256": "9a2ff56b6174ac97d46b98953f316180b14b2978d56663567affc88da45f9df1",
+      "outsideMaskRgbaSha256": "2ca72372141fad40bb5ce55eef0a711e0f7cd5294aa513de7cb1910771ea94a3",
+      "alphaSha256": "b7e3e40999030f4ccd89fc8e2d783da81e7c5669cc738e477f9a2ef6e9126cf1",
+      "outsideMaskUnchangedAfterDecode": true,
+      "changedPixels": 8642
+    },
+    {
+      "path": "layered/grey-ribbed--blue-jeans--olive.webp",
+      "source": "layered--grey-ribbed--blue-jeans",
+      "masks": [
+        "layered--grey-ribbed--blue-jeans--grey"
+      ],
+      "beforeSha256": "9c52ef3b8f5a65655710528400eb6ab088309ffe9d0e3aac7337ce34cef6fbb9",
+      "sha256": "74eb870301136483e6840e76528e190beb38b4caccf76d5fd9aa5c163ce410f8",
+      "outsideMaskRgbaSha256": "13d5a870b12108adaf7e93bc44b486f2ec52a24c33f852091aeb00363a63b29a",
+      "alphaSha256": "b7e3e40999030f4ccd89fc8e2d783da81e7c5669cc738e477f9a2ef6e9126cf1",
+      "outsideMaskUnchangedAfterDecode": true,
+      "changedPixels": 8633
+    },
+    {
+      "path": "layered/grey-ribbed--blue-jeans--grey.webp",
+      "source": "layered--grey-ribbed--blue-jeans",
+      "masks": [
+        "layered--grey-ribbed--blue-jeans--grey"
+      ],
+      "beforeSha256": "7e23442d5d38fcd5a1c0a9fa804aed31e31dbc6e38d8a7626a4e5c5ab7086987",
+      "sha256": "d6497cfb673e0fe47b3ad2aefd7acda9deb078d939e9104691cd31d4995a27ec",
+      "outsideMaskRgbaSha256": "d2a1e162d58378011e5dac45e7d8f2f0f9e479052789dfa0ca25e1e2b3652948",
+      "alphaSha256": "b7e3e40999030f4ccd89fc8e2d783da81e7c5669cc738e477f9a2ef6e9126cf1",
+      "outsideMaskUnchangedAfterDecode": true,
+      "changedPixels": 8640
+    },
+    {
+      "path": "untucked/grey-ribbed--blue-jeans.webp",
+      "source": "untucked--grey-ribbed--blue-jeans",
+      "masks": [
+        "untucked--grey-ribbed--blue-jeans--grey"
+      ],
+      "beforeSha256": "4ac6e7f949ccd32833b451df541ea802f3330ef0c385ccb92920f033ba90661f",
+      "sha256": "34a54a847cc73708b55412ed6d5da1ffe918b086fa4ab726c35158b74daa3912",
+      "outsideMaskRgbaSha256": "9e9e6d8c92d72d6ca5142d42d257fbbd9d9a12cd4db096eeb01ccf14a67784a1",
+      "alphaSha256": "a789c5b42dd657f2fa8481a3f8c74b87b133917d0d3d686a76e7501abcc62c8e",
+      "outsideMaskUnchangedAfterDecode": true,
+      "changedPixels": 42337
+    },
+    {
+      "path": "untucked/grey-ribbed--black-cargos.webp",
+      "source": "untucked--grey-ribbed--black-cargos",
+      "masks": [
+        "untucked--grey-ribbed--black-cargos--grey"
+      ],
+      "beforeSha256": "f6f59ca1f21bdca3f1490e1102c7d6af1f232611d11a94460daac04aad23f753",
+      "sha256": "ff241165400514237e21326e28691771cd7fb7ab223bdca999589a3eddc0ccbb",
+      "outsideMaskRgbaSha256": "75bafc71af6fee01c73e586c64ce89593763f2eb90199b44168d85edfcd1659e",
+      "alphaSha256": "1564918eee37d3f3f91881ff12d8d1a13ebccf354508f340c7bbd6bbdde8131d",
+      "outsideMaskUnchangedAfterDecode": true,
+      "changedPixels": 46853
+    }
+  ],
+  "masks": [
+    {
+      "source": "short--smooth--black-cargos",
+      "role": "charcoal",
+      "sourceSha256": "0b64bef772a56c9a8a5a9bcf3c2900e1c7f170c7540cf185714847b10e038d13",
+      "path": "sources/short--smooth--black-cargos-neutral-charcoal.png",
+      "sha256": "237f233fb30310054ad26487607154bde7c4902cf188a0c6c59befeeb5bc9826",
+      "pixels": 46838,
+      "bounds": [
+        157,
+        135,
+        421,
+        405
+      ],
+      "positiveSamples": [
+        [
+          300,
+          282
+        ]
+      ],
+      "protectedSamples": [
+        [
+          308,
+          86
+        ],
+        [
+          156,
+          346
+        ],
+        [
+          422,
+          345
+        ],
+        [
+          322,
+          503
+        ]
+      ],
+      "previousOuterOnlyProtectedInnerClothSamples": [],
+      "protectedSamplesOutsideMask": true,
+      "insidePerson": true
+    },
+    {
+      "source": "short--smooth--blue-jeans",
+      "role": "charcoal",
+      "sourceSha256": "d0d7c34afcfcec554ea5c4842807c06ac82785929779cd4277e2f22e111189ab",
+      "path": "sources/short--smooth--blue-jeans-neutral-charcoal.png",
+      "sha256": "04fa47bd2fe42ca19d474b29167762d0eac98b02d26f04444f39b83a7cccce3b",
+      "pixels": 49841,
+      "bounds": [
+        167,
+        131,
+        475,
+        399
+      ],
+      "positiveSamples": [
+        [
+          334,
+          264
+        ]
+      ],
+      "protectedSamples": [
+        [
+          347,
+          85
+        ],
+        [
+          169,
+          327
+        ],
+        [
+          479,
+          196
+        ]
+      ],
+      "previousOuterOnlyProtectedInnerClothSamples": [],
+      "protectedSamplesOutsideMask": true,
+      "insidePerson": true
+    },
+    {
+      "source": "layered--smooth--blue-jeans",
+      "role": "charcoal",
+      "sourceSha256": "76b5131e26aa6b445bff085bb89baef4856f22fb8af8da33a7f8198a278d4b06",
+      "path": "sources/layered--smooth--blue-jeans-neutral-charcoal.png",
+      "sha256": "a7cb3a6571ed554cd74c8e36686e9ae7d30c1806ac605ace822e790b9f847ed0",
+      "pixels": 40556,
+      "bounds": [
+        171,
+        134,
+        421,
+        395
+      ],
+      "positiveSamples": [
+        [
+          309,
+          263
+        ]
+      ],
+      "protectedSamples": [
+        [
+          321,
+          80
+        ],
+        [
+          158,
+          421
+        ],
+        [
+          420,
+          136
+        ]
+      ],
+      "previousOuterOnlyProtectedInnerClothSamples": [],
+      "protectedSamplesOutsideMask": true,
+      "insidePerson": true
+    },
+    {
+      "source": "layered--smooth--black-cargos",
+      "role": "charcoal",
+      "sourceSha256": "b1d39b8bfe23ea40893986244c59d3d2e3dc1564fad1481cd30289ad80e1cacf",
+      "path": "sources/layered--smooth--black-cargos-neutral-charcoal.png",
+      "sha256": "b5b61a6cb2e3b9c1623a4aa764ff759acf7d5e31c03ce64550324fe5f3d1651f",
+      "pixels": 44432,
+      "bounds": [
+        227,
+        133,
+        468,
+        411
+      ],
+      "positiveSamples": [
+        [
+          346,
+          262
+        ]
+      ],
+      "protectedSamples": [
+        [
+          380,
+          83
+        ],
+        [
+          130,
+          430
+        ],
+        [
+          501,
+          348
+        ]
+      ],
+      "previousOuterOnlyProtectedInnerClothSamples": [],
+      "protectedSamplesOutsideMask": true,
+      "insidePerson": true
+    },
+    {
+      "source": "long--grey-ribbed--black-cargos",
+      "role": "grey",
+      "sourceSha256": "c7dde574870623b941ec6716d73945c10fd3c78d753604b5b6c91c8672c152ec",
+      "path": "sources/long--grey-ribbed--black-cargos-neutral-grey.png",
+      "sha256": "8f0e041d501ea09972226bc833dad6b95ac470670d70b7b1327333285a343955",
+      "pixels": 38081,
+      "bounds": [
+        138,
+        134,
+        467,
+        392
+      ],
+      "positiveSamples": [
+        [
+          300,
+          230
+        ]
+      ],
+      "protectedSamples": [
+        [
+          296,
+          92
+        ],
+        [
+          390,
+          108
+        ],
+        [
+          158,
+          415
+        ]
+      ],
+      "previousOuterOnlyProtectedInnerClothSamples": [],
+      "protectedSamplesOutsideMask": true,
+      "insidePerson": true
+    },
+    {
+      "source": "long--grey-ribbed--blue-jeans",
+      "role": "grey",
+      "sourceSha256": "6cbe1c37e3f222e7d2db7cf5370ab7bd55ce2e5d7326e1015d88293efdc75f50",
+      "path": "sources/long--grey-ribbed--blue-jeans-neutral-grey.png",
+      "sha256": "062ac254087d5d307308d9c908010cea236935fdda9b9152e6855be03b84af5d",
+      "pixels": 31438,
+      "bounds": [
+        164,
+        140,
+        425,
+        401
+      ],
+      "positiveSamples": [
+        [
+          300,
+          230
+        ]
+      ],
+      "protectedSamples": [
+        [
+          307,
+          73
+        ],
+        [
+          178,
+          432
+        ],
+        [
+          415,
+          174
+        ]
+      ],
+      "previousOuterOnlyProtectedInnerClothSamples": [],
+      "protectedSamplesOutsideMask": true,
+      "insidePerson": true
+    },
+    {
+      "source": "layered--brown-waffle--black-cargos",
+      "role": "charcoal",
+      "sourceSha256": "287dd41416ae79c6b3f68b1156662b638acbd22cd4daee564dba7f627be53b83",
+      "path": "sources/layered--brown-waffle--black-cargos-neutral-charcoal.png",
+      "sha256": "0d19663a34352ec2ee7a822bbd4c6d40b7743f8c3b06ccde83a6f278e372170f",
+      "pixels": 48727,
+      "bounds": [
+        153,
+        134,
+        450,
+        407
+      ],
+      "positiveSamples": [
+        [
+          314,
+          259
+        ]
+      ],
+      "protectedSamples": [
+        [
+          314,
+          79
+        ],
+        [
+          205,
+          95
+        ],
+        [
+          451,
+          418
+        ],
+        [
+          161,
+          164
+        ],
+        [
+          453,
+          332
+        ]
+      ],
+      "previousOuterOnlyProtectedInnerClothSamples": [],
+      "protectedSamplesOutsideMask": true,
+      "insidePerson": true
+    },
+    {
+      "source": "layered--olive-ribbed--black-cargos",
+      "role": "charcoal",
+      "sourceSha256": "4b08d9e37f8cc24339bb5bba713272e3e52d7a4d06adb6c7f33058860c03ba13",
+      "path": "sources/layered--olive-ribbed--black-cargos-neutral-charcoal.png",
+      "sha256": "3c5b00bb32cbf545d995f077a03ac741c6bc3f44642266e02a6861b31ea79c9d",
+      "pixels": 52042,
+      "bounds": [
+        197,
+        136,
+        493,
+        422
+      ],
+      "positiveSamples": [
+        [
+          357,
+          263
+        ]
+      ],
+      "protectedSamples": [
+        [
+          352,
+          82
+        ],
+        [
+          151,
+          435
+        ],
+        [
+          472,
+          357
+        ],
+        [
+          188,
+          345
+        ],
+        [
+          482,
+          312
+        ]
+      ],
+      "previousOuterOnlyProtectedInnerClothSamples": [],
+      "protectedSamplesOutsideMask": true,
+      "insidePerson": true
+    },
+    {
+      "source": "layered--grey-ribbed--black-cargos",
+      "role": "grey",
+      "sourceSha256": "45a92ecc9b60670af6988f850dfcd50e8d104afd55f4e2b23b78e67699ab4b85",
+      "path": "sources/layered--grey-ribbed--black-cargos-neutral-grey.png",
+      "sha256": "e745dd8ee8a117a2919e2a9142d9a71d2c216dd18ceb0787bc176e6aceb517a7",
+      "pixels": 6453,
+      "bounds": [
+        137,
+        131,
+        449,
+        440
+      ],
+      "positiveSamples": [
+        [
+          260,
+          154
+        ],
+        [
+          415,
+          155
+        ],
+        [
+          165,
+          360
+        ]
+      ],
+      "protectedSamples": [
+        [
+          302,
+          87
+        ],
+        [
+          160,
+          474
+        ],
+        [
+          451,
+          172
+        ]
+      ],
+      "previousOuterOnlyProtectedInnerClothSamples": [
+        [
+          163,
+          376
+        ],
+        [
+          416,
+          151
+        ]
+      ],
+      "protectedSamplesOutsideMask": true,
+      "insidePerson": true
+    },
+    {
+      "source": "layered--grey-ribbed--black-cargos",
+      "role": "charcoal",
+      "sourceSha256": "45a92ecc9b60670af6988f850dfcd50e8d104afd55f4e2b23b78e67699ab4b85",
+      "path": "sources/layered--grey-ribbed--black-cargos-neutral-charcoal.png",
+      "sha256": "8288188f449174edcaf0d44594b89c6c627b9c61887875409a95f69e6395d5b4",
+      "pixels": 43252,
+      "bounds": [
+        154,
+        120,
+        398,
+        408
+      ],
+      "positiveSamples": [
+        [
+          288,
+          264
+        ]
+      ],
+      "protectedSamples": [
+        [
+          302,
+          87
+        ],
+        [
+          160,
+          474
+        ],
+        [
+          451,
+          172
+        ],
+        [
+          163,
+          376
+        ],
+        [
+          416,
+          151
+        ]
+      ],
+      "previousOuterOnlyProtectedInnerClothSamples": [],
+      "protectedSamplesOutsideMask": true,
+      "insidePerson": true
+    },
+    {
+      "source": "layered--brown-waffle--blue-jeans",
+      "role": "charcoal",
+      "sourceSha256": "67a8b065ac6c426e79a102304330d4dd88bb81b8d3b1647e0dddab49a8cd1677",
+      "path": "sources/layered--brown-waffle--blue-jeans-neutral-charcoal.png",
+      "sha256": "9ad492043d0618d02b26b69fe13990289705a4bf3ee1292975e600b1b105a3ba",
+      "pixels": 45404,
+      "bounds": [
+        170,
+        137,
+        446,
+        414
+      ],
+      "positiveSamples": [
+        [
+          326,
+          263
+        ]
+      ],
+      "protectedSamples": [
+        [
+          326,
+          87
+        ],
+        [
+          232,
+          111
+        ],
+        [
+          445,
+          431
+        ],
+        [
+          177,
+          183
+        ],
+        [
+          443,
+          359
+        ]
+      ],
+      "previousOuterOnlyProtectedInnerClothSamples": [],
+      "protectedSamplesOutsideMask": true,
+      "insidePerson": true
+    },
+    {
+      "source": "layered--olive-ribbed--blue-jeans",
+      "role": "charcoal",
+      "sourceSha256": "588908f3136ed4ffa93c1b19b9e7bf2233e95175bd7b976eb8a7ad0242d768b0",
+      "path": "sources/layered--olive-ribbed--blue-jeans-neutral-charcoal.png",
+      "sha256": "cb07017d62a1772cd4ce13760f1fda85aeccfec746c1522f3dd5089a9e400b61",
+      "pixels": 49015,
+      "bounds": [
+        148,
+        128,
+        445,
+        417
+      ],
+      "positiveSamples": [
+        [
+          324,
+          256
+        ]
+      ],
+      "protectedSamples": [
+        [
+          324,
+          98
+        ],
+        [
+          118,
+          410
+        ],
+        [
+          460,
+          237
+        ],
+        [
+          147,
+          346
+        ],
+        [
+          446,
+          265
+        ]
+      ],
+      "previousOuterOnlyProtectedInnerClothSamples": [],
+      "protectedSamplesOutsideMask": true,
+      "insidePerson": true
+    },
+    {
+      "source": "layered--grey-ribbed--blue-jeans",
+      "role": "grey",
+      "sourceSha256": "6ff4fe05f946f4d4cd0b8624e4948715422f2cdc9ae2d66dabf87b967f8e7336",
+      "path": "sources/layered--grey-ribbed--blue-jeans-neutral-grey.png",
+      "sha256": "e515c9ae41cfd5a98b0f6509e33e65cf53c06ccfe08a3e8804f6e839f5d25ec5",
+      "pixels": 8642,
+      "bounds": [
+        126,
+        131,
+        471,
+        386
+      ],
+      "positiveSamples": [
+        [
+          322,
+          151
+        ],
+        [
+          451,
+          215
+        ],
+        [
+          168,
+          329
+        ]
+      ],
+      "protectedSamples": [
+        [
+          336,
+          92
+        ],
+        [
+          131,
+          432
+        ],
+        [
+          443,
+          161
+        ]
+      ],
+      "previousOuterOnlyProtectedInnerClothSamples": [
+        [
+          176,
+          338
+        ],
+        [
+          437,
+          203
+        ]
+      ],
+      "protectedSamplesOutsideMask": true,
+      "insidePerson": true
+    },
+    {
+      "source": "layered--grey-ribbed--blue-jeans",
+      "role": "charcoal",
+      "sourceSha256": "6ff4fe05f946f4d4cd0b8624e4948715422f2cdc9ae2d66dabf87b967f8e7336",
+      "path": "sources/layered--grey-ribbed--blue-jeans-neutral-charcoal.png",
+      "sha256": "39a3612ab97b361749e34d0de14085ec64b7a3ea25bd3b2ad8e425cddae0cb6e",
+      "pixels": 38505,
+      "bounds": [
+        196,
+        133,
+        436,
+        411
+      ],
+      "positiveSamples": [
+        [
+          314,
+          262
+        ]
+      ],
+      "protectedSamples": [
+        [
+          336,
+          92
+        ],
+        [
+          131,
+          432
+        ],
+        [
+          443,
+          161
+        ],
+        [
+          176,
+          338
+        ],
+        [
+          437,
+          203
+        ]
+      ],
+      "previousOuterOnlyProtectedInnerClothSamples": [],
+      "protectedSamplesOutsideMask": true,
+      "insidePerson": true
+    },
+    {
+      "source": "untucked--grey-ribbed--blue-jeans",
+      "role": "grey",
+      "sourceSha256": "bd7d62ab10e89c6d62aa855afcc370b4d0aadbcdba5fb977a0c578ad54aa6db8",
+      "path": "sources/untucked--grey-ribbed--blue-jeans-neutral-grey.png",
+      "sha256": "f0e8214d58919a9b83376eb135c49249261aee2392f96f74d027f094b2ce6012",
+      "pixels": 45397,
+      "bounds": [
+        164,
+        134,
+        440,
+        400
+      ],
+      "positiveSamples": [
+        [
+          300,
+          230
+        ]
+      ],
+      "protectedSamples": [
+        [
+          306,
+          90
+        ],
+        [
+          324,
+          555
+        ]
+      ],
+      "previousOuterOnlyProtectedInnerClothSamples": [],
+      "protectedSamplesOutsideMask": true,
+      "insidePerson": true
+    },
+    {
+      "source": "untucked--grey-ribbed--black-cargos",
+      "role": "grey",
+      "sourceSha256": "0eace52ad7702214a62e7610dbe72aae6a2b9e76e626e00bc471f9a5adcf6ac0",
+      "path": "sources/untucked--grey-ribbed--black-cargos-neutral-grey.png",
+      "sha256": "389a1434cb3e32fbf06eace19a13352b6d76ff9b752650d6e354337cd4da8bcf",
+      "pixels": 49844,
+      "bounds": [
+        140,
+        129,
+        464,
+        398
+      ],
+      "positiveSamples": [
+        [
+          300,
+          230
+        ]
+      ],
+      "protectedSamples": [
+        [
+          297,
+          91
+        ],
+        [
+          332,
+          468
+        ]
+      ],
+      "previousOuterOnlyProtectedInnerClothSamples": [],
+      "protectedSamplesOutsideMask": true,
+      "insidePerson": true
+    }
+  ],
+  "unchangedOutputs": {
+    "long/charcoal-tee--blue-jeans.webp": "2abc81cd97d165b926fd94bbab68dc8ce13bba179ac3a1cedd304245d7dedc0d",
+    "long/white-tee--blue-jeans.webp": "ed6c5bcddcf27540b55b8b25a8f4262c2a734305a921132ccc53b711350a1db9",
+    "long/sand-tee--blue-jeans.webp": "74f4bdf9de1773626bf2e223f456d5a8484fef8e5edc9e5bba625c845d2a29be",
+    "long/lilac-tee--blue-jeans.webp": "fae3cdb31740390bde3a4f9e733cc22b0f81981a53594e770c851fbef2793790",
+    "long/red-tee--blue-jeans.webp": "57447fb38265b391807e097b0f98f6a7053eac026d035c5f6a4cfa75948aa3c6",
+    "long/charcoal-tee--black-cargos.webp": "af7167dd778b221f9429a9fc4d2f940a83bf85dd4a3821997a45310b3d712122",
+    "long/white-tee--black-cargos.webp": "57a81a88f2919659f3bc51b794aa6d16e940cace393d1cee16c285a718d65e39",
+    "long/sand-tee--black-cargos.webp": "55596cedf3aedc1c5feee859d04e6186252b3590f68419ffbaeae22bf162a318",
+    "long/lilac-tee--black-cargos.webp": "cde53864ea5b74952ef5b7bc1b961f66832a56c6055a5f7ed88cedf8ef24d65f",
+    "long/red-tee--black-cargos.webp": "8daec4069278d120965de5e2db3ae812f5e9440227081a20065b3f5a45b7b648",
+    "short/white--black-cargos.webp": "13dd1728602deb7d72ff2380e4ea788ccc7c63a75a92f7cd24666788c71657fa",
+    "short/sand--black-cargos.webp": "4db99ef16dea8440ea55a39a5a8e6c6d2542e61c735fb94f56e476a057341103",
+    "short/lilac--black-cargos.webp": "ff95d902eb6e6b3d2527ea8be29f8db4e9841b46bbca74e7e30a70c2206e87a6",
+    "short/red--black-cargos.webp": "65530b78e2f73ebf188c0ba1cebaaff255c62d815b83157aebf470f832ae2217",
+    "short/brown--black-cargos.webp": "369355bfb4e90dae6d004961c9b40b2704edb508c045af5e9b61bf23e7fb9281",
+    "short/olive--black-cargos.webp": "53427dad6d5221b58cf02a2e733076fbb87641884d6f815332309484c535837b",
+    "short/grey--black-cargos.webp": "ca20c42cf32c2270ed71359b961cb3a263903c70283ef100dd953d7110bc5f59",
+    "short/white--blue-jeans.webp": "82ea14740fa287914fcec6dbc261052fb26bfcd5b196d5d0c3c652064f1ddf99",
+    "short/sand--blue-jeans.webp": "436895bea923c41192594e232a94fc6716f2a784faf364f88d7e305694d59fd9",
+    "short/lilac--blue-jeans.webp": "0d9a72a02771452b2148100462f8bc1167cbda3744220e5e8a8604251fc2c4e8",
+    "short/red--blue-jeans.webp": "0f97215e04071c48acf00ed6c41f9aa56caa69cc961b9dc9c920a30d288b4b5f",
+    "short/brown--blue-jeans.webp": "e933b8cbe15f2f7915d82814dee6892bbedb1b7a546be1c3826aeffd73d0e1b6",
+    "short/olive--blue-jeans.webp": "71d10a3607ea367f0c7c64375e4d19851219eeaa1a92f3fdbbb825dd4e9eb46f",
+    "short/grey--blue-jeans.webp": "ea1252f55d0ff4370aa3bb1647d0fc1abee0c630ae5bd8dfa5b2aad1669d9bd5",
+    "layered/charcoal-tee--blue-jeans--white.webp": "7fd626e13b2d1ef1bcfb50f7ab10ab94f0df7c258acc2b763c4119f51133ec7c",
+    "layered/charcoal-tee--blue-jeans--sand.webp": "58624b777926c091ba06f8ce8f1e3612a384ade2a3b2872d1e75a7ac374aa9f9",
+    "layered/charcoal-tee--blue-jeans--lilac.webp": "b1f778bbbdecb1d35eb063081f1afbed73366a7f78b62923390f50342717a560",
+    "layered/charcoal-tee--blue-jeans--red.webp": "848d717ed6a428a2ae72cdee7b4fb3b7bddf146d5cbd5af967a2febedf377762",
+    "layered/charcoal-tee--blue-jeans--brown.webp": "52321d3c4825c38dd642f34da3bac529a963bdf013be919ce051c5a5fc486d74",
+    "layered/charcoal-tee--blue-jeans--olive.webp": "79255df0b45a9f5e12703e2ee08f61b7dd1534b47e24a5e92fa8c551a5e3ecfa",
+    "layered/charcoal-tee--blue-jeans--grey.webp": "f3afd4bf2e2a7d7ae58c42a6da84aedfd5fc620e3a41e63925a14b512c92930a",
+    "layered/white-tee--blue-jeans--white.webp": "29511aa2f255307f4fa07da51b40976f6696f14b14b8e01c2843beadfb4af0c2",
+    "layered/white-tee--blue-jeans--sand.webp": "c09880442fe667bc1ecc010b7c5a861cbea57c8572974189aafe14457f5f3ff1",
+    "layered/white-tee--blue-jeans--lilac.webp": "a0333fcac9943048ab7cd01bab777e02f3215904029336f54991aa82c19e8b1e",
+    "layered/white-tee--blue-jeans--red.webp": "14818e2d3576d70be3baa345f02efae5f7f366434c3c1c672fd3c52fb3a75dda",
+    "layered/white-tee--blue-jeans--brown.webp": "d1586622196e1661039c4ffb22ef044b26e704eb8d75b2f41c116657c5351bf8",
+    "layered/white-tee--blue-jeans--olive.webp": "d0b8831f3b0020931151365c6c7bfba8391bc8df7eed5121b7c19a52f3d8a784",
+    "layered/white-tee--blue-jeans--grey.webp": "1b95c1144a14b28144fd8de8fe7a0723534ef075fc5dd9926e86e617762fd6c4",
+    "layered/sand-tee--blue-jeans--white.webp": "87415cb635263f9ea08e425c5a183189283b213e7f1c11b133439a4b6bffa34f",
+    "layered/sand-tee--blue-jeans--sand.webp": "1da262c55b8e522b49bf9bbfe47f3111c25408c4292e5ff4da314d04f1369b63",
+    "layered/sand-tee--blue-jeans--lilac.webp": "2a47f8c1af854bc87bde4de28c80c80dbfba0de7ce87f17264cb5d37feb5b2a3",
+    "layered/sand-tee--blue-jeans--red.webp": "e007d5adec07750bee90ae77b36d8f543f6f3a9be59049527e4a393dfb1fd7a2",
+    "layered/sand-tee--blue-jeans--brown.webp": "5b4b0ef2008d54840dbba7c097be47d2bf93ee2f5420a6d7eb3a00c49504603e",
+    "layered/sand-tee--blue-jeans--olive.webp": "3189f7e6a635ab95491cd6848f0bad9bcf2b6ed472641770b2343c6b96c34457",
+    "layered/sand-tee--blue-jeans--grey.webp": "08c65e4978551f5926085cb0811c033f68e2e460f8c4a4bf9f6f91b49e7d5adc",
+    "layered/lilac-tee--blue-jeans--white.webp": "9ee17445f7c7257732bb3c735b4b4ca0829d470616e580435cca48c9d2830233",
+    "layered/lilac-tee--blue-jeans--sand.webp": "4cf33f36eab2e863c93cbe8408dd0266c85f56f0b1ee153f5382a9b48bd11f29",
+    "layered/lilac-tee--blue-jeans--lilac.webp": "aaccea35f45b64b2ab59a7baf33ce8791611f3725b4a07b94fe9769e36246703",
+    "layered/lilac-tee--blue-jeans--red.webp": "54583eb184fa2d59d2fba7328e2812aed23b9ce1d7e13ed5837d6d5539025d5d",
+    "layered/lilac-tee--blue-jeans--brown.webp": "e8664ac9687efa4a92d6b05668149f38613e7b070669eddf28a2b42df53730a8",
+    "layered/lilac-tee--blue-jeans--olive.webp": "e767a2fb9e4674973ed28d8c01233479fb420222931209909f7e078363bc5628",
+    "layered/lilac-tee--blue-jeans--grey.webp": "0023020341e173bcb73ab0b3da487b236fa3036d70225c1f6103455af10f15eb",
+    "layered/red-tee--blue-jeans--white.webp": "b9b80ee20c9c932e7863bb896fb92827da66679383bbe68bc53d1bb578a6cd60",
+    "layered/red-tee--blue-jeans--sand.webp": "63685ef811f34e4937276ed93e251a876ee9c7970e36dbb9b5176c6dc193b7dd",
+    "layered/red-tee--blue-jeans--lilac.webp": "1c4ffbfe2e78fa3259804f268819c53798ad5c0c718755613148af02c19561df",
+    "layered/red-tee--blue-jeans--red.webp": "b10ea6b9a53372ff16b0b504cf7f93d329b531bfbe1736ec0e5d29753889a595",
+    "layered/red-tee--blue-jeans--brown.webp": "77a61b9265cf3bcf87a9fe1df77ce9db966cc6b8f3721558e62d02ddcb21c36b",
+    "layered/red-tee--blue-jeans--olive.webp": "73b8ada59b76dd6870d8f238902952e26ff6c09c5f396bd13c700765ec969867",
+    "layered/red-tee--blue-jeans--grey.webp": "712882c34f7932a4b437e70b12e034dd095067d7114e55bb3ba1130da078c8be",
+    "layered/charcoal-tee--black-cargos--white.webp": "6d32183c9f88450b8cc2d2998d6e251f721b298cfe799c2ce402e8224de3bc1e",
+    "layered/charcoal-tee--black-cargos--sand.webp": "48b5d5780baff4fad73bc925205eed3274572f3a1637dfdb0b9f5e90e4aa8bc3",
+    "layered/charcoal-tee--black-cargos--lilac.webp": "0019a35ae6513c1d139175c1b0a7b6ad659f13ddfbfbd70340fcc45352ee7f46",
+    "layered/charcoal-tee--black-cargos--red.webp": "c4561e8547b6211980282f958a2a3c91146b183b8e72ef7ec0611a752827195f",
+    "layered/charcoal-tee--black-cargos--brown.webp": "a215f18a2a04ecce7e134f3d69617cbc8cd1e6f6202e62149d3d0ada2afaf8fa",
+    "layered/charcoal-tee--black-cargos--olive.webp": "1239478186488f173c04f45878a0d0800097ef30734ab9d5e55c34847a080e38",
+    "layered/charcoal-tee--black-cargos--grey.webp": "e56d90372680b4632f138e26d9c20a277d0e19138b83e568e79a48f86428f96c",
+    "layered/white-tee--black-cargos--white.webp": "8eaa1495163fdaf8e4fba72d40cf10718193284b4b0ecbe96a389cfc84f81e0b",
+    "layered/white-tee--black-cargos--sand.webp": "6961af107366c9189862d10ec3c8666bd818e352efd28bd06d1ec61ecea8777f",
+    "layered/white-tee--black-cargos--lilac.webp": "074b8de6db65fb9c97639aa3839aff987e2a3bcb3bc6c8d4664e8737eb146a90",
+    "layered/white-tee--black-cargos--red.webp": "8f142b74b90c7c9be519c35067fcc5265f70b4d47db0961df654a21e1e36d43f",
+    "layered/white-tee--black-cargos--brown.webp": "6a0b3a84490c8886d818575a324ea101963557487148fa47424d097707114ced",
+    "layered/white-tee--black-cargos--olive.webp": "87b6836e5046e33b7d9945181dbb096d856c338fa4d06fd4d174e532559bdf9b",
+    "layered/white-tee--black-cargos--grey.webp": "56bc5f9849841ed99669a668adce3bd95f243340e5f34cd29e5e3d95189a7941",
+    "layered/sand-tee--black-cargos--white.webp": "307f87676f19fb1ea7d6d81dd383a55886d733812ab59972b217f4836a68a1ce",
+    "layered/sand-tee--black-cargos--sand.webp": "0f373012a7b427b7f22e40c7308f4deb559b13c94d5b04577bb998aef271a31e",
+    "layered/sand-tee--black-cargos--lilac.webp": "0e1407ce875f61cea59453a6a8737a7b54c93d1ee28a37e556d81eaad956b7fb",
+    "layered/sand-tee--black-cargos--red.webp": "8e01147682c6e85a3026533461911cb2c3b8638cff23b4d2c7c26de12a43e13c",
+    "layered/sand-tee--black-cargos--brown.webp": "8820f50efa67b690f15b0c82354da742fbafd0c1317dde539a11a4259ee9d6c6",
+    "layered/sand-tee--black-cargos--olive.webp": "1d8e45acd7de93ec97db13e395af897d5fb77d3d87a7a47904aca756c737db8a",
+    "layered/sand-tee--black-cargos--grey.webp": "3b89a4ca29baf82deb98392eabf4350597f5a4ba78539eafa05d98e6a8e8d7df",
+    "layered/lilac-tee--black-cargos--white.webp": "57ff029ab8912ba7b08ab2c69615b6eb4fe48e983673384ab5c7386922769f8b",
+    "layered/lilac-tee--black-cargos--sand.webp": "128e4cbc51bfaf939588f8350b224692330490b8b32acfe392f6ecd38761cbde",
+    "layered/lilac-tee--black-cargos--lilac.webp": "afe1ac1c8b263aa8fc11aaa32dcab7e54971cdc36acbe70fc0023805cdb28a39",
+    "layered/lilac-tee--black-cargos--red.webp": "bb88746b8c81a0160e63ae1b81a4aeb68251957a4a4af8a5e8dcd05668ae1dde",
+    "layered/lilac-tee--black-cargos--brown.webp": "62a05eba4dfb00b478ae0c9b5975c4f8866ecd76c5c4b4e7e84683caf6dd6550",
+    "layered/lilac-tee--black-cargos--olive.webp": "6097982f8149b5e24fb27c7dbcaaef0fff0dd46404d306827c1d44831ac73a85",
+    "layered/lilac-tee--black-cargos--grey.webp": "4ef48dabe1032e501cb245b902e657f6717b2ef28175024be5706e872be6bba5",
+    "layered/red-tee--black-cargos--white.webp": "7845d3e63afcd6c0093201f2930a437bf37e21591a04d1c292a52443d0d41ca8",
+    "layered/red-tee--black-cargos--sand.webp": "03cb0b546afa9452ec3ba6528cf00c426067ac8648f193de44b9cb6e47e708eb",
+    "layered/red-tee--black-cargos--lilac.webp": "8a2e3c72b2157f0e6cf6144f1e03832ff59a4e4de2ae41506025e43ca102aec1",
+    "layered/red-tee--black-cargos--red.webp": "b274b81c4047f7a78dec2958540a9468f0964ad1ba67dd0c9eaf94edea266764",
+    "layered/red-tee--black-cargos--brown.webp": "b8a5369d727ce01ebfd41b6bf827bd22f75ec30b2ad7e8d77199f8fb4d46fb4e",
+    "layered/red-tee--black-cargos--olive.webp": "18052bc583a37343cd6956127f30e758d96807dcab914f83e8d9a980e6a1717f",
+    "layered/red-tee--black-cargos--grey.webp": "d57edb1a617a252e9ee853d650d5a2f8263c8b796c0d18298861300ed408d578",
+    "long/brown-waffle--black-cargos.webp": "2e0423e310b0fb26d6c4f189f23a552f3813d7b87e74e4762042ae74a1cd72a7",
+    "long/olive-ribbed--black-cargos.webp": "1881a428d6e7df24ba049005c3a3fee774447365cf435f646e66b7a95b6e3daf",
+    "long/brown-waffle--blue-jeans.webp": "91d2bb9aaf93a6bd6d0c80d47ea3333882bda3d23d29480948b53b7c4d1747bc",
+    "long/olive-ribbed--blue-jeans.webp": "d1de68a20649e1bfaa652f9179656da5ed4b4bacee8264b5c089db32027a8483",
+    "layered/brown-waffle--black-cargos--white.webp": "9307f0a60b3e19f59104bc368ef26fa194d51bb91b82074e7700c6d601168824",
+    "layered/brown-waffle--black-cargos--sand.webp": "73091abdd08467fd8165f2c1ccf584030deff39d1290f538a8f2c533bcb1c2ff",
+    "layered/brown-waffle--black-cargos--lilac.webp": "21d7e1774366a663bb5c6f95dc0ada927ee6df1d93f2f0368dc35abcf7a21177",
+    "layered/brown-waffle--black-cargos--red.webp": "5fff3dc54ffd3eb55429a15cc374a6adf12ba933ce8b1377d33b462a4ae3b71c",
+    "layered/brown-waffle--black-cargos--brown.webp": "dd80fbdfe78e35c11966c4700c24b55a01c831dfc94df343d53331b31d5aa031",
+    "layered/brown-waffle--black-cargos--olive.webp": "bb9b11187de0233377182ccbb77295668b7fb6b440b21878c98d359601cac7ac",
+    "layered/brown-waffle--black-cargos--grey.webp": "c66a332e260747dc2f37060af50b054c6f8e949c30ad6c7b3c58ad6cb64ae220",
+    "layered/olive-ribbed--black-cargos--white.webp": "89be1ad67f00eaa0d1e39f3b369378624bbd40bc7db70e12abe3b1ac7cebc4b5",
+    "layered/olive-ribbed--black-cargos--sand.webp": "2b80d3a8fe71d248c9b67d2ad1f9359ecfa1d3ba61e4bb94a19d8f279d99039a",
+    "layered/olive-ribbed--black-cargos--lilac.webp": "367eef54071dba2ed4ff7566cbd34fe388fb298f664ed6f870fab6dfa3ad2e82",
+    "layered/olive-ribbed--black-cargos--red.webp": "fae83351ed12a4f643cad4605cdafcebc12c9ff8882d790c7ecfb39de58a6142",
+    "layered/olive-ribbed--black-cargos--brown.webp": "88a548cbbc5731ae44703a9320d6917d31ec9a806d846080dbe364d43da9671d",
+    "layered/olive-ribbed--black-cargos--olive.webp": "d7de6b8724bbd91efcb06c8e814b18c80e749dc9c3098ef39d55232c7f2b006f",
+    "layered/olive-ribbed--black-cargos--grey.webp": "8c6a18693d554f47f403a241a97bb8ddb0138d467922eb7c5d65b3fc5abb1b39",
+    "layered/brown-waffle--blue-jeans--white.webp": "712313d0bdffdd2fbcfeb0380a19ad3662cab70ac6c37aeaac8d94102d28af22",
+    "layered/brown-waffle--blue-jeans--sand.webp": "578e3b44640c7a19c0c6b1d21588894d5750cfffe8a833561cd755acac2abae5",
+    "layered/brown-waffle--blue-jeans--lilac.webp": "0c68a5b22092d77bb5596e8cf304ac3725788b64fc17129eacbcfe09d55c64d5",
+    "layered/brown-waffle--blue-jeans--red.webp": "37708d6cee99050b33260b15ea97511d3ba838ee03455b0e4de3ec361bc2aa95",
+    "layered/brown-waffle--blue-jeans--brown.webp": "7128a4c15c97b9f632f74bab52c0afaece7dbecef2705cec7c62d123281adcb6",
+    "layered/brown-waffle--blue-jeans--olive.webp": "69d4c2f1cf5934eaf05cd90799d09233f2e90a6f4a646f5e891c7565f51d19cd",
+    "layered/brown-waffle--blue-jeans--grey.webp": "9e358140658dc82d31d70fb55b709b2cbf079e79cf5174be14c5bb62c98c371e",
+    "layered/olive-ribbed--blue-jeans--white.webp": "b5652cfd30b448801a443f7435fb4d886b684c5926603c08580561e7bfbab337",
+    "layered/olive-ribbed--blue-jeans--sand.webp": "40fd934aa78759e329cc8d527b54cb53e5c48cd4bf72f201a5f3642e54a43813",
+    "layered/olive-ribbed--blue-jeans--lilac.webp": "b84ba4611d5d414079c12bf1bce8cdfa68027a6c48732c60f55e8ffb38699aeb",
+    "layered/olive-ribbed--blue-jeans--red.webp": "8ee1944893311c0b8d0cdbadc71501377fbd7f557a2e01b7716cfa005a08ef11",
+    "layered/olive-ribbed--blue-jeans--brown.webp": "8d6f8ad88bef82b5b31d7e891581d6618956a884f505f0df45b3e7786ae42b08",
+    "layered/olive-ribbed--blue-jeans--olive.webp": "b575a177f3ad6165b8de9c423a5284227a0b88ce905bfc8e52d74404567462d4",
+    "layered/olive-ribbed--blue-jeans--grey.webp": "a1c0a4e14e622977daedee9034e2a69ae798bb7fd04ac5a7b1c1308478572237",
+    "untucked/charcoal-tee--blue-jeans.webp": "1ea66299a9c48e29c0ec74bac0fdebfbf3d09c4a9cc2655a4c718ec62032e62c",
+    "untucked/white-tee--blue-jeans.webp": "9cc1ba5e5fe2d29357b4cce6205408fdbdbddcaf575f9b09c92d9f974afc8398",
+    "untucked/sand-tee--blue-jeans.webp": "ef96bed758238a7bf72bdd788781b1910f7f825b4a3dfe955cbdc19e3007c5ab",
+    "untucked/lilac-tee--blue-jeans.webp": "1291c351a9e90c0efeb38228dcc6a8283e52e6946386d1f5ecd174e264e0674f",
+    "untucked/red-tee--blue-jeans.webp": "327ad181162c6ce687b4b9678adf5c0152952554fd2455a20f0b8aa55954110c",
+    "untucked/charcoal-tee--black-cargos.webp": "160cffa5f4fc37db6cc9f7a29b02ea4e98a61953e67d8bf88d23c2170a2f7014",
+    "untucked/white-tee--black-cargos.webp": "8d55925728f519c83299dcf1130e91b5e3044e2dafdbbab28cf66311581d99ac",
+    "untucked/sand-tee--black-cargos.webp": "afe08399a6f66bc581e35ddf735ee6ca8f213e065381db2cfeb509e2bad170a9",
+    "untucked/lilac-tee--black-cargos.webp": "f4654c6ac47ad72f4b68f144ea8cba6476ea622b4a80871307e6f1684d36f975",
+    "untucked/red-tee--black-cargos.webp": "afd23efd6ea810f8b449aedc491cb00c9c42c024f9211bf50c3a0f9b999a1b4b",
+    "untucked/brown-waffle--blue-jeans.webp": "4634550f543f1d5ebb8aaec4af5d92070cefb6cd1f90e520e11b2d978e4c9a58",
+    "untucked/brown-waffle--black-cargos.webp": "0fe01a63671bb9a1d4204cc71a930cf980861685c1a386743787ef4f1d711956",
+    "short-tucked/charcoal-half-sleeve--black-cargos.webp": "5f61b3d583dd4013f5041e8c2c3aa0776b4bc5acfa56ab73572bef361d4f817f",
+    "short-tucked/charcoal-half-sleeve--blue-jeans.webp": "f90dd28018031603fa55cd6de4f35f60a244d471115022a69976dd5e9e315b90"
+  },
+  "collection": [
+    {
+      "path": "charcoal-half-sleeve.webp",
+      "sha256": "8aa1b38b7109eb850fba65142dd344dc5a441a506ea526799f60d4b85e1c2860",
+      "source": "combinations/sources/short--smooth--black-cargos.webp",
+      "sourceSha256": "0b64bef772a56c9a8a5a9bcf3c2900e1c7f170c7540cf185714847b10e038d13",
+      "clothMask": "combinations/sources/short--smooth--black-cargos-cloth.png",
+      "method": "Garment-only alpha extraction from an existing public-safe generated source, neutral charcoal recolouring, locally drawn fine grid and V seam on cloth only, then isolated on ivory. No model, skin, trousers, brand or commercial-photo pixels. Interpretive cut/texture details, not a reconstruction of actual fabric."
+    },
+    {
+      "path": "reference-short-tee.webp",
+      "sha256": "93c113aef51cac55ff232312d313215f90cb31d0d0eb75042355b6dad9d2b07b",
+      "beforeSha256": "550288b1c9a61aa8d8fad2bc3a7aa2173554a039ec1401acb4df0aa0f8e996ed",
+      "mask": "combinations/sources/collection--reference-short-tee-neutral-charcoal.png",
+      "maskSha256": "1e27fdb3126f6fd41e52dc59b09fe8b2eefd83271c09961f9a5ad203e6d94eb2",
+      "outsideMaskRgbaSha256": "780e175a4b0bf43055b578bd8599ee86a746486fcf71aee9ad54fd40fec1ffe1",
+      "alphaSha256": "7e76d2806b776d5f4e0787687955d43d039c292da57c575040d4223b8af6394f",
+      "protectedSamples": [
+        [
+          170,
+          70
+        ],
+        [
+          155,
+          90
+        ],
+        [
+          109,
+          210
+        ],
+        [
+          171,
+          300
+        ],
+        [
+          20,
+          20
+        ]
+      ],
+      "outsideMaskUnchangedAfterDecode": true,
+      "method": "Historical generated model card: connected charcoal shirt component only, bounded above the trouser waist and excluding skin. Neutral luminance correction only; all decoded pixels outside cloth and all alpha unchanged."
+    }
+  ],
+  "inspection": "Source geometry inspected for all six grey poses and both short poses; one compact local contact contains six grey corrections, two charcoal singles, two smooth-inner charcoal layers, the new garment-only Collection card and the corrected historical reference card. No claim of visual inspection of all174 previews."
+}

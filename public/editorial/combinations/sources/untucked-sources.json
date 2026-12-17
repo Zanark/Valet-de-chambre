@@ -5,7 +5,7 @@
     800
   ],
   "method": "Six approved subjects from two generated alpha sheets; actual free hems, alpha-component framing and local smooth-shirt recolouring. Only final owned colours are published; two unconfirmed olive subjects are excluded.",
-  "ownership": "Nine current owned pieces; olive ownership withdrawn. Footwear and fictional models are illustrative, not inventory or fit evidence.",
+  "ownership": "Ten current owned garments / sixteen base pairs: eight tops and two bottoms. The charcoal-half-sleeve is separately confirmed, size unknown. Historical reference-short-tee and outer-colour selections remain independent references; olive ownership is withdrawn. Footwear is not inventory.",
   "sourceSheetSha256": [
     "7dc50ca9321374b50662cbd352bc3a840f8132b08981387dfcb493e2dc374da8",
     "9b3ace40ec434e80c901c2ebc1845475b2755b4e81206a393867d145e1a02a47"
@@ -73,12 +73,12 @@
     },
     {
       "path": "untucked/grey-ribbed--blue-jeans.webp",
-      "sha256": "4ac6e7f949ccd32833b451df541ea802f3330ef0c385ccb92920f033ba90661f",
+      "sha256": "34a54a847cc73708b55412ed6d5da1ffe918b086fa4ab726c35158b74daa3912",
       "source": "untucked--grey-ribbed--blue-jeans"
     },
     {
       "path": "untucked/grey-ribbed--black-cargos.webp",
-      "sha256": "f6f59ca1f21bdca3f1490e1102c7d6af1f232611d11a94460daac04aad23f753",
+      "sha256": "ff241165400514237e21326e28691771cd7fb7ab223bdca999589a3eddc0ccbb",
       "source": "untucked--grey-ribbed--black-cargos"
     }
   ],
@@ -211,5 +211,6 @@
       "outsideClothUnchanged": true,
       "alphaOutsidePersonZero": true
     }
-  ]
+  ],
+  "neutralClothEdition": "neutral-cloth.json"
 }

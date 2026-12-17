@@ -1,0 +1,82 @@
+# A hem choice belongs beside its style
+
+The owner first removed separate tucked and untucked gallery cards, then
+clarified that the toggle belongs beside each style-group name. A further
+correction rejected cramped headings and filled rectangular buttons. These
+are project-specific directions, not a universal rule that every control
+must be a text tab.
+
+## One card, two exact compositions
+
+`FashionDirection.variants` now contains one card per base composition.
+`fashionOutfit` derives the currently pictured hem for a supported single
+long-sleeve top or the confirmed oversized half sleeve. It does not alter the authored base, put a short sleeve
+over another short sleeve, or invent an untucked layered image.
+
+The Single-top casual, Henley casual and Oversized Half Sleeve headings each own independent
+Tucked / Untucked controls. A `galleryUntucked` entry is keyed by the stable
+direction ID, not by the label or whichever control was clicked last.
+Switching a group updates only its actual images, editorial reviews and
+personal-rating identities. It does not silently wear a new outfit.
+Selecting a card wears exactly the composition shown.
+
+For example, Single-top can show tucked white crew necks while Henley
+shows its loose hems. A saved untucked Henley still restores under
+`brown-waffle--blue-jeans--untucked`; its tucked counterpart, independent
+personal rating and old saved key remain unchanged. Two distinct editorial
+assessments may legitimately have the same total. Identity and review
+selection, not numerical inequality, are the relevant test.
+
+The owner's subsequent explicit request extends these controls to Oversized
+Half Sleeve too. Existing short-sleeve illustrations already have free hems;
+they must not be relabelled as tucked. The domain's `outfitTuck` resolves
+the actual hem instead of treating every truthy `tuck` property as untucked.
+Historical short-sleeve reference identities remain separate from this
+confirmed garment.
+
+The comprehensive handoff includes `session.wardrobe.untuckedByStyle`.
+These are current-visit viewing choices, not submitted outfits or automatic
+public defaults. Reload initializes the matching group from the last worn
+composition; it does not pretend to restore unpersisted view history.
+
+## Editorial spacing, not another box
+
+The existing local Inter navigation family supplies small uppercase labels,
+restrained tracking and a fine burgundy active underline. The controls have
+transparent resting backgrounds rather than filled tiles. Native buttons,
+pressed-state semantics, visible focus and44px targets preserve operation.
+The existing panel supplies frost; text and garment pixels remain sharp.
+
+Every style group receives24px top breathing room,12px between heading row
+and description,20px before its cards and a further24px between groups.
+Headings and controls share a wrapping row. Narrow screens may wrap the
+controls rather than squeeze or clip the text.
+
+The navigation labels are now **Styles** and **Pairings**. Internal panel
+IDs, the Skater fashion name, historical outfit keys and private data do
+not change merely because those labels change.
+
+## Actual qualification boundary
+
+The navigation-only candidate passed build,35 unit tests and all57 local
+Edge browser cases before the hem-control implementation. The initial
+control candidate passed build and36 units. Its first focused browser
+check failed because the fixture incorrectly required the white outfit's
+two editorial totals to differ. The corrected test checks the actual
+untucked image and exact personal-rating identity instead.
+
+The subsequent focused heading-control case passes: independent groups,
+unchanged current selection until a card is selected, unchanged layered
+pictures, desktop heading alignment, actual spacing, transparent uppercase
+tabs, keyboard activation, phone/landscape bounds and no nested buttons.
+Full final qualification and public deployment remain pending at this
+checkpoint. Passing checks do not imply owner appearance acceptance.
+
+The later22:03 IST integrated candidate includes the third independent
+Oversized Half Sleeve group and passes build, all41 units and all59 local
+Edge cases together. Opposite long/short defaults resolve through the domain
+helper; restoring either owned-short hem synchronizes its group. The first
+combined50/59 result is retained in the colour/hem receipt, including the
+overlong provenance and fractional card-anchor corrections. The final
+passing suite does not establish exact-source public delivery or appearance
+approval.

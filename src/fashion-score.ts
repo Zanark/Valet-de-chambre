@@ -1,5 +1,5 @@
-import { getGarment, historicalGarments, outfitCombinations, outfitImage, outfitMode, validOutfit, type Outfit, type ShortSleeveColor } from './wardrobe';
-import { layeredReviews, longReviews, outerOrder, scoreEdition, scoreRubric, shortReviews, untuckedReviews, type Rating } from './fashion-score-data';
+import { getGarment, historicalGarments, outfitCombinations, outfitImage, outfitKey, outfitMode, outfitTuck, outfitUsesReference, validOutfit, type Outfit, type ShortSleeveColor } from './wardrobe';
+import { layeredReviews, longReviews, outerOrder, ownedHalfSleeveReviews, ownedHalfSleeveTuckedReviews, scoreEdition, scoreRubric, shortReviews, untuckedReviews, type Rating } from './fashion-score-data';
 
 export { scoreEdition, scoreRubric };
 
@@ -9,7 +9,9 @@ export function fashionReview(outfit: Outfit) {
   const trouser = bottom.family === 'denim' ? 'denim' : 'black';
   const outer = outfit.shortSleeveColor ?? 'charcoal';
   let points: Rating, note: string;
-  if (mode === 'short') {
+  if (mode === 'short' && !outfitUsesReference(outfit)) {
+    [points, note] = (outfitTuck(outfit) === 'tucked' ? ownedHalfSleeveTuckedReviews : ownedHalfSleeveReviews)[trouser];
+  } else if (mode === 'short') {
     [points, note] = shortReviews[outer][trouser];
   } else {
     const family = getGarment(outfit.topId).family;
@@ -32,7 +34,7 @@ export function fashionReview(outfit: Outfit) {
   }
   const total = points.reduce((sum, value) => sum + value, 0);
   const withdrawn = historicalGarments.some(g => g.id === outfit.topId);
-  const reference = mode !== 'long' || withdrawn;
+  const reference = outfitUsesReference(outfit);
   return {
     total, points, note, reference, image: outfitImage(outfit),
     band: total >= 90 ? 'Exceptional in this edit' : total >= 80 ? 'Strong pairing'
@@ -41,21 +43,29 @@ export function fashionReview(outfit: Outfit) {
     scope: withdrawn
       ? 'The owner withdrew green full-sleeve ownership. This retained illustration and its old component points are historical references, not an owned outfit or current recommendation. Any short-sleeve layer is also unconfirmed.'
       : reference
-      ? `Scores the illustrated ${outer} short sleeve${mode === 'layered' ? ' over the selected long sleeve' : ''}, not a confirmed owned garment. Your actual half-sleeve garment and colours remain unknown; its full fashion score is not established.`
-      : `Scores the described owned top and trousers${outfit.tuck ? ' with a free untucked hem' : ''}, not personal fit, exact fabric, footwear or the model.`,
+      ? `Scores the illustrated ${outer} short sleeve${mode === 'layered' ? ' over the selected long sleeve' : ''}, not a confirmed owned garment identity. The separately owned charcoal half sleeve does not convert this historical reference selection into inventory or establish its actual construction.`
+      : `Scores the described owned top and trousers${mode === 'short' ? ` with the half sleeve ${outfitTuck(outfit)}` : outfitTuck(outfit) === 'untucked' ? ' with a free untucked hem' : ''}, not personal fit, exact fabric, footwear or the model.`,
   };
 }
 
 export function scoreBadge(outfit: Outfit, interactive = false): string {
   const review = fashionReview(outfit), tag = interactive ? 'button' : 'span';
-  return `<${tag} class="fashion-score" data-score="${review.total}" data-score-basis="${review.reference ? 'reference' : 'owned'}"${interactive ? ` type="button" data-fashion-score="${review.image}" aria-haspopup="dialog" aria-label="Fashion score ${review.total} out of 100. ${review.basis}. Read the breakdown"` : ''}><span>Fashion score</span><strong>${review.total}<small>/100</small></strong><em>${review.basis}</em></${tag}>`;
+  return `<${tag} class="fashion-score" data-score="${review.total}" data-score-basis="${review.reference ? 'reference' : 'owned'}"${interactive ? ` type="button" data-fashion-score="${outfitKey(outfit)}" aria-haspopup="dialog" aria-label="Fashion score ${review.total} out of 100. ${review.basis}. Read the breakdown"` : ''}><span>Fashion score</span><strong>${review.total}<small>/100</small></strong><em>${review.basis}</em></${tag}>`;
 }
 
-export function scoreBreakdown(image: string): string {
-  const outfit = outfitCombinations().find(look => outfitImage(look) === image);
+export function scoreBreakdown(identity: string | Outfit): string {
+  const combinations = outfitCombinations();
+  let outfit = typeof identity === 'string' ? combinations.find(look => outfitKey(look) === identity) : identity;
+  if (!outfit && typeof identity === 'string') {
+    const pictures = combinations.filter(look => outfitImage(look) === identity);
+    if (new Set(pictures.map(look => JSON.stringify(fashionReview(look)))).size > 1) {
+      throw new Error('This illustration has distinct owned and reference reviews. Choose an exact outfit identity.');
+    }
+    outfit = pictures[0];
+  }
   if (!outfit) throw new Error('No reviewed fashion score exists for this illustration.');
   const review = fashionReview(outfit);
   const withdrawn = historicalGarments.some(g => g.id === outfit.topId);
   const paletteName = (color: ShortSleeveColor): string => ({ charcoal: 'charcoal', white: 'white', sand: 'sand', lilac: 'lilac', red: 'brick red', brown: 'brown', olive: 'olive', grey: 'silver grey' })[color];
-  return `<p class="score-total">${review.total}<small>/100</small><span>${review.band}</span></p><p class="score-basis">${review.basis}</p><p>${review.scope}</p><dl class="score-components">${scoreRubric.map((part, i) => `<div><dt>${part.name}</dt><dd>${review.points[i]}<span>/${part.maximum}</span></dd></div>`).join('')}</dl><h3>The reasoning</h3><p>${review.note}</p>${review.reference && !withdrawn ? `<p>The ${paletteName(outfit.shortSleeveColor ?? 'charcoal')} short-sleeve colour belongs to the pictured study, not confirmed inventory.${outfitMode(outfit) === 'layered' ? ` The owned inner/trouser base separately scores ${fashionReview({ topId: outfit.topId, bottomId: outfit.bottomId }).total}/100.` : ''}</p>` : ''}<p class="score-method">${scoreEdition.reviewer} applied rubric ${scoreEdition.version} on ${scoreEdition.reviewed}. ${scoreEdition.evidence} Points are a subjective current editorial judgment, not a measured percentage of attractiveness or scientific colour accuracy. Model appearance, lighting and backdrop earn no points. No AI request occurs when you open or change a look. Historical records remain readable; eligibility follows current ownership and the authored recommendation edit.</p>`;
+  return `<p class="score-total">${review.total}<small>/100</small><span>${review.band}</span></p><p class="score-basis">${review.basis}</p><p>${review.scope}</p><dl class="score-components">${scoreRubric.map((part, i) => `<div><dt>${part.name}</dt><dd>${review.points[i]}<span>/${part.maximum}</span></dd></div>`).join('')}</dl><h3>The reasoning</h3><p>${review.note}</p>${review.reference && !withdrawn ? `<p>The ${paletteName(outfit.shortSleeveColor ?? 'charcoal')} short-sleeve colour belongs to the pictured study, not confirmed inventory.${outfitMode(outfit) === 'layered' ? ` The owned inner/trouser base separately scores ${fashionReview({ topId: outfit.topId, bottomId: outfit.bottomId }).total}/100.` : ''}</p>` : ''}<p class="score-method">AI-authored editorial judgment, not a fit prediction or measured percentage. No runtime AI requests.</p><details class="score-provenance"><summary>Assessment method and review limits</summary><p class="score-method">${scoreEdition.reviewer} applied rubric ${scoreEdition.version} on ${scoreEdition.reviewed}. ${scoreEdition.evidence} Points are a subjective current editorial judgment, not a measured percentage of attractiveness or scientific colour accuracy. Model appearance, lighting and backdrop earn no points. No AI request occurs when you open or change a look. Historical records remain readable; eligibility follows current ownership and the authored recommendation edit.</p></details>`;
 }

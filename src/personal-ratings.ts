@@ -1,4 +1,4 @@
-import { outfitCombinations, outfitKey, outfitLabel, outfitMode, type Outfit } from './wardrobe';
+import { outfitCombinations, outfitKey, outfitLabel, outfitUsesReference, type Outfit } from './wardrobe';
 
 type RatingState = { value?: number; ready: boolean; temporary: boolean };
 type RatingStore = {
@@ -76,7 +76,7 @@ export function setupPersonalRatings(root: HTMLElement, store: () => RatingStore
     dialog.dataset.outfit = outfitKey(look);
     dialog.querySelector('#personal-rating-look')!.textContent = outfitLabel(look);
     dialog.querySelector('#personal-rating-scope')!.textContent = 'Personal preference only: ratings do not change the AI score or hide or reorder recommendations.'
-      + (outfitMode(look) === 'long' ? '' : ' The illustrated half sleeve and its colours are not confirmed as owned.');
+      + (outfitUsesReference(look) ? ' This historical illustration remains a reference, independent of the separately confirmed owned charcoal half sleeve.' : '');
     status.hidden = true; reflect();
     if (store()?.ratingFor(look).temporary) report('Private storage is unavailable or has unsaved changes. Ratings are for this visit only until a save succeeds. Keep a private tools backup.', true);
     dialog.showModal();

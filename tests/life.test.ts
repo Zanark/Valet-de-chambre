@@ -123,7 +123,25 @@ describe('private backup trust boundary', () => {
     const capsule = { id: 'trial', name: 'Not owned', garments: ['olive-ribbed', 'black-cargos'],
       outfits: [look], requested: 1, possible: 1 };
     expect(() => validateLife({ ...state, capsules: [capsule] })).toThrow('invalid');
-    expect(() => validateLife({ ...state, capsules: [{ ...capsule, outfits: [{ topId: look.topId, bottomId: look.bottomId }], possible: 17 }] })).toThrow('invalid');
+    expect(() => validateLife({ ...state, capsules: [{ ...capsule, outfits: [{ topId: look.topId, bottomId: look.bottomId }], possible: 21 }] })).toThrow('invalid');
+  });
+  it('restores a manually packed owned half sleeve without admitting historical reference garments or layers', () => {
+    const state = initialLife(), owned = { topId: 'charcoal-half-sleeve', bottomId: 'black-cargos' };
+    const capsule = { id: 'half-capsule', name: 'Owned short', garments: [owned.topId, owned.bottomId],
+      outfits: [owned], requested: 1, possible: 1 };
+    state.laundry = [owned.topId];
+    state.blocked = [outfitKey(owned)];
+    state.capsules = [capsule];
+    expect(validateLife(JSON.parse(JSON.stringify(state)))).toEqual(state);
+    const tucked = { ...owned, tuck: 'tucked' as const };
+    state.capsules = [{ ...capsule, outfits: [tucked] }];
+    state.blocked.push(outfitKey(tucked));
+    rateOutfit(state, tucked, 5);
+    expect(validateLife(JSON.parse(JSON.stringify(state)))).toEqual(state);
+    for (const invalid of [{ ...owned, layered: true }, { ...owned, shortSleeveColor: 'charcoal' },
+      { ...owned, topId: 'reference-short-tee' }]) {
+      expect(() => validateLife({ ...state, capsules: [{ ...capsule, outfits: [invalid] }] })).toThrow('invalid');
+    }
   });
   it('round-trips current laundry, blocked pairs and packing without the withdrawn olive piece', () => {
     const state = initialLife();

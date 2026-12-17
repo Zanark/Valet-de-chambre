@@ -16,7 +16,7 @@ test('unconfirmed layered references survive boards, diary edits and calendar re
   await page.locator('[data-nav=tools]').click();
   await fill(page, page.locator('#board-form input'), 'Unconfirmed layered study');
   await click(page, page.locator('#board-form button'));
-  await expect(page.locator('[data-action=load-board]').locator('../..')).toContainText('colours not supplied');
+  await expect(page.locator('[data-action=load-board]').locator('../..')).toContainText('historical unowned styling reference');
   await expect(page.locator('[data-action=load-board]').locator('../..').locator('.fashion-score')).toHaveAttribute('data-score-basis', 'reference');
   await tool(page, 'diary');
   await expect(page.locator('#diary-form select[name=shortSleeveColor]')).toHaveCount(0);
@@ -38,11 +38,11 @@ test('unconfirmed layered references survive boards, diary edits and calendar re
   await expect(page.locator('#look-photo img')).toHaveAttribute('src', /grey-ribbed--black-cargos--charcoal/);
   await expect(page.locator('.outfit-desk')).toHaveAttribute('data-mode', 'layered');
   await tool(page, 'diary');
-  await expect(page.locator('[data-entry] h4')).toContainText(['colours not supplied']);
+  await expect(page.locator('[data-entry] h4')).toContainText(['historical unowned styling reference']);
   await expect(page.locator('[data-entry] .fashion-score')).toHaveAttribute('data-score-basis', 'reference');
   await expect(page.getByText('Still two tops.', { exact: true })).toHaveCount(1);
   await tool(page, 'daily');
-  await expect(page.locator('[data-action=delete-plan]').locator('../..')).toContainText('colours not supplied');
+  await expect(page.locator('[data-action=delete-plan]').locator('../..')).toContainText('historical unowned styling reference');
   await expect(page.locator('[data-action=delete-plan]').locator('..').locator('.fashion-score')).toHaveAttribute('data-score-basis', 'reference');
 });
 
@@ -180,7 +180,7 @@ test('purchase comparison remains conditional and does not invent owned garments
   await expect(page.locator('.tool-callout')).toContainText('Probably skip');
   await expect(page.locator('.tool-callout')).toContainText('Cloud white long sleeve');
   await expect(page.locator('.tool-card')).toHaveCount(2);
-  await page.locator('.tabs [data-nav=studio]').click(); await expect(page.locator('.garment-card')).toHaveCount(9);
+  await page.locator('.tabs [data-nav=studio]').click(); await expect(page.locator('.garment-card')).toHaveCount(10);
 });
 
 test('backup screens restore valid private records and reject remote-image replacement', async ({ page }) => {

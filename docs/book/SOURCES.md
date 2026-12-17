@@ -6,7 +6,7 @@ source hashes; this register explains what those bytes support and do not suppor
 
 | ID | Source | Supports | Limit |
 |---|---|---|---|
-| S01 | `src/wardrobe.ts`: wardrobe, ownedCombinations, recommendations, describeOutfit, validOutfit | Nine current owned records, fourteen possible/ten curated base pairs, separate historical references, unknown sizes and authored explanations | No scientific color, attractiveness or fit guarantee |
+| S01 | `src/wardrobe.ts`: wardrobe, ownedCombinations, recommendations, describeOutfit, validOutfit | Ten current owned records, sixteen possible/ten curated base pairs, separate historical references, unknown sizes and authored explanations | No scientific color, attractiveness or fit guarantee |
 | S02 | `src/main.ts`: wear, renderRecommendation, persist, photograph and image error handler | Magazine entry, selection-dependent palette preview, tabs and visible failures | A DOM update or realistic picture is not a physical fit check |
 | S03 | `src/studio.ts`: clothSurface, createFigure, setOutfit | Historical V1 ring meshes, named bones and ownership | Parked; not imported by the current UI |
 | S04 | `src/storage.ts`: loadPreferences, savePreferences | Validated browser-local preferences and surfaced errors | No cross-tab reconciliation or cross-device sync |
@@ -27,6 +27,41 @@ The initial garment scope comes from the owner's actual brief and seven supplied
 images. Reference image files and raw chat are deliberately omitted from the
 public corpus; public facts are the garment descriptions and explicit V1 limits.
 No private cross-project architecture or social content is a source.
+
+S38 - Neutral cloth and confirmed half-sleeve hems,17 December2026:
+`docs/GARMENT-COLOUR-AND-HEMS.md`, `scripts/refine-garment-previews.py`,
+the neutral-cloth manifest, owned inventory/identity/assessment integration
+and affected unit cases support the initial36-preview cloth-local correction
+with complete alpha/outside-mask RGBA preservation. Initial candidate:
+10 owned garments,16 base pairs,194 compatible identities/174 pictures,
+40 units and targeted strict TypeScript/renderer checks. Actual visual scope
+is four product references, eight generated poses and one12-panel contact.
+The owner's subsequent tucked/untucked half-sleeve extension and final
+combined/public qualification remain in progress at this checkpoint.
+Original commercial photographs stay private; no calibrated colour, fit,
+owner appearance acceptance or renewed PDF review is established.
+Later22:03 integration adds two actual tucked-short pictures/source records:
+176 pictures/26 sources/196 compatible identities and18 hem identities behind
+ten cards. Final build/41 units/all59 local Edge cases pass together,
+including exact owned/reference and both-hem diary/save/export/reload tests.
+Initial browser50/59 is retained: stale fixtures, multiple positive points
+per single mask, fractional card anchoring and excessive visible provenance.
+Native details preserve full evidence while keeping the default dialog compact.
+Exact-source public delivery remains a separate gate.
+
+S37 - Independent editorial style controls,17 December2026:
+`src/fashion.ts:fashionOutfit`, `src/main.ts` heading/card rendering,
+per-direction view state, selection and preference-handoff callback,
+the scoped `src/viewport.css` heading/tab rules and
+`docs/STYLE-GROUP-CONTROLS.md` support one card per composition and independent
+hem controls beside applicable style names. Derived pictures/assessments
+retain distinct exact outfit identities. Native keyboard operation,
+desktop heading/spacing geometry, transparent uppercase44px controls and
+phone/landscape bounds pass the focused browser case. A first assertion
+wrongly required two authored totals to differ; it is corrected to check
+the actual untucked identity. Full final/public qualification is pending
+at this checkpoint; source maintenance is not a renewed PDF review or
+owner appearance acceptance.
 
 S36 - Owner-directed families, untucked composition and withdrawn ownership,
 17 December 2026: `src/wardrobe.ts`, `src/fashion.ts`, `src/main.ts`,

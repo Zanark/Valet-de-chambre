@@ -1,11 +1,36 @@
 # The Copilot fashion edit
 
-## Current extension: untucked, not a copied assessment
+## Current extension: owned half sleeves and both real hems
+
+`valet-fashion-v4-owned-short-hems` retains the earlier ledger and adds four
+exact owned-short assessments. Ten garments produce sixteen owned base pairs;
+the ten curated recommendations and twenty-entry random pool remain unchanged.
+There are now176 illustrations and196 compatible current/historical identities.
+Free-hem denim/cargos score84/77; the separately generated tucked variants
+score85/79. These are authored judgments, not mechanical hem bonuses.
+
+The new `charcoal-half-sleeve` record is owned, size unknown. Historical
+reference-short and layered records remain references even where a picture is
+shared. Exact-key lookup prevents a dialog from selecting the first assessment
+with a matching image. Existing bare owned-short keys are untucked; new tucked
+short keys add `--tucked`. Long-sleeve bare keys still mean tucked.
+
+Evidence and visual scope are bounded: four product references, eight existing
+source poses and one correction contact for the initial neutralization; then
+two generated sheets, with the clipped-elbow attempt rejected and a framing
+edit accepted, plus one four-state hem contact. The current model identifier
+was unavailable to the producing agent and is labelled accordingly, rather
+than inferred from the previous review's model. Detailed provenance remains
+available in the score dialog's keyboard-operable disclosure without filling
+the default dialog with production history. See the
+[colour/hem receipt](GARMENT-COLOUR-AND-HEMS.md).
+
+## Previous extension: untucked, not a copied assessment
 
 `valet-fashion-v2-untucked` retains the original 160-image ledger and adds
 fourteen independently authored free-hem compositions in `untuckedReviews`.
 Seven current owned tops times two trousers yield fourteen new pictures;
-174 pictures now cover 192 compatible current/historical identities.
+At that checkpoint174 pictures covered192 compatible current/historical identities.
 The new evidence is metadata-led plus one actually inspected fourteen-image
 contact sheet, not a new inspection of all historical imagery. Ties are
 legitimate: changing a hem need not force a different total, but it does

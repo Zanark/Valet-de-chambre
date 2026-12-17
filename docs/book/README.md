@@ -31,6 +31,15 @@ reduced-transparency retry explain why the clothing is not part of the frost.
 The preference-handoff section then combines the two independent stores and
 current/last-seen controls without confusing a snapshot with event history,
 a download with publication or a personal score with the authored AI ledger.
+The style-control retry then separates a group's current viewing mode from
+the exact outfit it selects: one card, independent heading switches and
+unchanged tucked/untucked personal identities, with comfortable editorial
+spacing instead of additional filled boxes.
+The [neutral-cloth and hem extension](../GARMENT-COLOUR-AND-HEMS.md) follows
+one explicitly owned half sleeve into the same controls without migrating old
+reference identities. Opposite long/short base defaults make a resolved-hem
+helper necessary; unchanged pixels outside cloth masks and bounded visual
+inspection answer different evidence questions.
 On 16 December the owner requested documentation data now and
 document-page validation later. New render candidates remain private;
 these updated chapters are not claimed to be a newly reviewed PDF edition.

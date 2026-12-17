@@ -1,5 +1,5 @@
 {
-  "edition": "issue-08-untucked-and-ownership-correction",
+  "edition": "issue-10-owned-short-hem-variants",
   "untuckedStudies": {
     "date": "2026-12-17",
     "request": "Additional untucked variants within existing casual styles; brown waffle Henley may remain distinct after denim research. The owner explicitly denies green full-sleeve ownership.",
@@ -17,7 +17,7 @@
     "scope": "Creative casting direction for this wardrobe project, not an inference about the owner's identity. Earlier generated models are historical assets, not evidence that this direction was already followed."
   },
   "method": "Owner-requested image generation followed by local raster processing. The current dynamic-pose edition uses seven actual generation calls for six final three-person sheets, including one background correction. scripts/render-dynamic-previews.py produces16 long-only,16 short-only and128 layered variants from18 new pose-specific sources. All historical combination, layered, magazine and standing-butler lineage below is retained as history, not current model poses. No runtime generation, local-inference or verified free-credit claim.",
-  "disclosure": "Fictional adult models and approximate garment illustrations, not owner photographs, personal likenesses, try-ons or evidence of fit. Current singles and layers follow the requested fictional adult Indian/dusky-brown casting direction; no skin recolouring. Native textured fabric is generated, not calibrated garment reconstruction. Short-sleeve garment/colours and footwear remain styling references, not extra owned items. See combinations/manifest.json for exact outputs and bounded mask checks.",
+  "disclosure": "Fictional generated models and approximate garment illustrations, not owner photographs, personal likenesses, try-ons or evidence of fit. Ten current owned garments / sixteen base pairs: eight tops and two bottoms. The charcoal-half-sleeve is separately confirmed, size unknown. Historical reference-short-tee and outer-colour selections remain independent references; olive ownership is withdrawn. Footwear is not inventory. Current corrections and garment-only artwork: garmentCorrection; older entries below retain historical production facts.",
   "inputs": "Historical magazine assets used text descriptions without uploading marketplace references. For the later layered batch, the owner explicitly supplied garment/style images as generation references: the first two calls used the three textured tops and layered styling image, the smooth-inner call used styling only, and the product sheet used the three top references. These reference originals are not republished.",
   "separatedStudio": {
     "created": "2026-12-17",
@@ -34,14 +34,41 @@
     "sourceCrops": "combinations/sources/dynamic-sources.json",
     "inputs": "Existing public-safe generated trouser/product studies; first generated smooth sheet for its explicit background edit. No private marketplace originals or personal photos were uploaded in this batch.",
     "sources": [
-      {"sheet": "a", "imageId": "sha256:b4102c3191fd965ad3fe1d18dc97a4bcd7bc94a3021fb03bc1424a990bef8b7d", "role": "Walking long-only denim/cargo and lateral short-only cargo"},
-      {"sheet": "b", "imageId": "sha256:e1a93071e0db099703c04114313e073f014cb6c7a844d7b16cc73f4535120b13", "role": "Short-only denim and smooth layered denim/cargo moving poses"},
-      {"sheet": "c", "imageId": "sha256:904e5398886d88714eadbaa6edfde753f7bea7287c719ce31fd74221b5ba3d2e", "role": "Three native textured single-top cargo poses"},
-      {"sheet": "d", "imageId": "sha256:8b1af23814ac12d9f9ec0394a4e682ede16ccbb3785df01966602479667cc443", "role": "Three native textured single-top denim poses"},
-      {"sheet": "e", "imageId": "sha256:ab2f1f73a2df7e67db7ac43e55182ab2fe6a51cd167e2e882462396f5e9cf4ea", "role": "Three native textured-inner layered cargo poses"},
-      {"sheet": "f", "imageId": "sha256:96eb41030e181b85271e8a5f7fac4647e4115eaf13637d3ae1be7214df9564c5", "role": "Three native textured-inner layered denim poses"}
+      {
+        "sheet": "a",
+        "imageId": "sha256:b4102c3191fd965ad3fe1d18dc97a4bcd7bc94a3021fb03bc1424a990bef8b7d",
+        "role": "Walking long-only denim/cargo and lateral short-only cargo"
+      },
+      {
+        "sheet": "b",
+        "imageId": "sha256:e1a93071e0db099703c04114313e073f014cb6c7a844d7b16cc73f4535120b13",
+        "role": "Short-only denim and smooth layered denim/cargo moving poses"
+      },
+      {
+        "sheet": "c",
+        "imageId": "sha256:904e5398886d88714eadbaa6edfde753f7bea7287c719ce31fd74221b5ba3d2e",
+        "role": "Three native textured single-top cargo poses"
+      },
+      {
+        "sheet": "d",
+        "imageId": "sha256:8b1af23814ac12d9f9ec0394a4e682ede16ccbb3785df01966602479667cc443",
+        "role": "Three native textured single-top denim poses"
+      },
+      {
+        "sheet": "e",
+        "imageId": "sha256:ab2f1f73a2df7e67db7ac43e55182ab2fe6a51cd167e2e882462396f5e9cf4ea",
+        "role": "Three native textured-inner layered cargo poses"
+      },
+      {
+        "sheet": "f",
+        "imageId": "sha256:96eb41030e181b85271e8a5f7fac4647e4115eaf13637d3ae1be7214df9564c5",
+        "role": "Three native textured-inner layered denim poses"
+      }
     ],
-    "initialDraft": {"imageId": "sha256:7d693719f6e7e65266ea3732a3a153a6a8e0e890ce53b4e449c068d096a0608a", "status": "Dark background halo rejected by the source-mask safeguard; explicit background edit supplied final sheet a."},
+    "initialDraft": {
+      "imageId": "sha256:7d693719f6e7e65266ea3732a3a153a6a8e0e890ce53b4e449c068d096a0608a",
+      "status": "Dark background halo rejected by the source-mask safeguard; explicit background edit supplied final sheet a."
+    },
     "processing": "Connected-person framing protects moving feet across nominal panel boundaries. Bright-magenta background constraints preserve dark hair/cargos; strong green/cobalt cloth cores and pose-specific masks protect skin and native inners. Recolouring verifies unchanged pixels outside each cloth mask before WebP encoding. All160 existing paths remain600x800; all18 new masters and masks are public-safe reproduction inputs.",
     "limits": "Controlled editorial movement, not animation, personal try-on, exact garment construction, calibrated colour or owner appearance acceptance. Cover and inventory product cards unchanged."
   },
@@ -50,60 +77,100 @@
       "role": "Single long/short cargo silhouettes",
       "imageId": "sha256:7b4e7f24a9b716a66056eca72b8c67e845649d09ea60d6385d1f42995dc290e8",
       "description": "Two-panel cobalt long-sleeve-only and short-sleeve-only full-body source; bare forearms in the short version, black cargos. Prompted as fictional adult Indian male models with dusky medium-deep brown skin.",
-      "derivatives": ["combinations/long/<smooth-top-id>--black-cargos.webp", "combinations/short/<colour>--black-cargos.webp", "reference-short-tee.webp"]
+      "derivatives": [
+        "combinations/long/<smooth-top-id>--black-cargos.webp",
+        "combinations/short/<colour>--black-cargos.webp",
+        "reference-short-tee.webp"
+      ]
     },
     {
       "role": "Single long/short denim silhouettes",
       "imageId": "sha256:419d5348b1a0d257d8b62021f3db14dc6ef062df9dc14528ef67909d3a076f68",
       "description": "Corresponding two-panel single-top silhouettes with washed blue jeans. Same requested fictional dusky/brown-skinned Indian adult casting; no skin recolouring.",
-      "derivatives": ["combinations/long/<smooth-top-id>--blue-jeans.webp", "combinations/short/<colour>--blue-jeans.webp"]
+      "derivatives": [
+        "combinations/long/<smooth-top-id>--blue-jeans.webp",
+        "combinations/short/<colour>--blue-jeans.webp"
+      ]
     },
     {
       "role": "Native textured long-sleeve singles with cargos",
       "imageId": "sha256:43391017d288ba672fc7fc96eec6659c21bf016d7c9e974889a52db921f8dbcf",
       "description": "Three single-top brown-waffle, olive-ribbed and grey-white-ribbed full-body poses with cargos. Requested fictional dusky/brown-skinned Indian adult casting. Native generated texture retained.",
-      "derivatives": ["combinations/long/<textured-top-id>--black-cargos.webp"]
+      "derivatives": [
+        "combinations/long/<textured-top-id>--black-cargos.webp"
+      ]
     },
     {
       "role": "Native textured long-sleeve singles with denim",
       "imageId": "sha256:2f8c6746c35a8301bdeebb82985eb060e8992c74a02a8cfd150da9da533d21ee",
       "description": "Three corresponding single textured tops with washed denim and requested fictional dusky/brown-skinned Indian adult casting. Native generated texture retained.",
-      "derivatives": ["combinations/long/<textured-top-id>--blue-jeans.webp"]
+      "derivatives": [
+        "combinations/long/<textured-top-id>--blue-jeans.webp"
+      ]
     },
     {
       "role": "Three textured layered cargo poses",
       "imageId": "sha256:4124174f697153708cb743ed002e00863c24c82d0b90d49af45c50f9b1032ccc",
       "description": "Brown waffle Henley, olive vertical-rib and grey-white vertical-rib inners under charcoal short-sleeve outers; black cargos, full figures and white sneakers. Cyan background replaced locally with neutral paper.",
-      "derivatives": ["looks/brown-waffle--black-cargos.webp", "looks/olive-ribbed--black-cargos.webp", "looks/grey-ribbed--black-cargos.webp"]
+      "derivatives": [
+        "looks/brown-waffle--black-cargos.webp",
+        "looks/olive-ribbed--black-cargos.webp",
+        "looks/grey-ribbed--black-cargos.webp"
+      ]
     },
     {
       "role": "Three textured layered denim poses",
       "imageId": "sha256:502040e5f5b28e79460d81c3b160f4d5aafb0f7f81248367abcec7dc41d6c98c",
       "description": "Three corresponding textured inners and charcoal outers with washed-blue wide-leg jeans. Requested flat cyan did not materialize: original gradient backgrounds are retained, cyan sheet gutters trimmed, and edge background columns extended without stretching the figures. Experimental cutouts removed brown sleeves and were not used.",
-      "derivatives": ["looks/brown-waffle--blue-jeans.webp", "looks/olive-ribbed--blue-jeans.webp", "looks/grey-ribbed--blue-jeans.webp"]
+      "derivatives": [
+        "looks/brown-waffle--blue-jeans.webp",
+        "looks/olive-ribbed--blue-jeans.webp",
+        "looks/grey-ribbed--blue-jeans.webp"
+      ]
     },
     {
       "role": "Two smooth-inner layered poses",
       "imageId": "sha256:07c08276c6c866efd7286191e0f0b3497eb1efe4188ab53b8c39aec0f8e58585",
       "description": "One denim and one cargo pose with smooth pale inner sleeves/collars beneath charcoal oversized short sleeves. Local inner-only recolouring provides the original five top palettes; separate inner/outer/person masks preserve the source skin and other layers.",
-      "derivatives": ["looks/<original-top-id>--blue-jeans.webp", "looks/<original-top-id>--black-cargos.webp"]
+      "derivatives": [
+        "looks/<original-top-id>--blue-jeans.webp",
+        "looks/<original-top-id>--black-cargos.webp"
+      ]
     },
     {
       "role": "Three textured product studies",
       "imageId": "sha256:deb9866b4d0ea08e91a7bebfc10d78809220d880def6c452288d59ecf1d44346",
       "description": "Generated brown waffle Henley, olive vertical-rib crew neck and grey-white vertical-rib crew neck, isolated on ivory. Cropped and padded locally; no brand, fabric blend or exact fit is inferred.",
-      "derivatives": ["brown-waffle.webp", "olive-ribbed.webp", "grey-ribbed.webp"],
-      "ownerSuppliedProductReferences": ["https://amzn.in/d/03wYb6eD", "https://amzn.in/d/0awZd5hQ", "https://amzn.in/d/0d5pgA6W"]
+      "derivatives": [
+        "brown-waffle.webp",
+        "olive-ribbed.webp",
+        "grey-ribbed.webp"
+      ],
+      "ownerSuppliedProductReferences": [
+        "https://amzn.in/d/03wYb6eD",
+        "https://amzn.in/d/0awZd5hQ",
+        "https://amzn.in/d/0d5pgA6W"
+      ]
     },
     {
       "role": "Current standing stylist-butler portrait",
       "imageId": "sha256:12da8adbfe792f814191fca4c475d870ea40a869194c315ba49f66fb306b6330",
       "description": "Original fictional adult in black tailoring, bow tie and ivory gloves, standing with crossed ankles, supported on a wardrobe rail and presenting an ivory garment. Tighter full-body framing and a modest forward inclination replace the rejected seated enlargement.",
-      "derivatives": ["butler-cover-1024.webp", "butler-cover-640.webp", "butler-foreground.png"],
+      "derivatives": [
+        "butler-cover-1024.webp",
+        "butler-cover-640.webp",
+        "butler-foreground.png"
+      ],
       "inputs": "The original generated standing-butler source and text instructions; supplied magazine examples were visual direction, not uploaded inputs or republished photographs.",
       "lineage": [
-        {"imageId": "sha256:a72fadcf8ea888128b820f60878aa6302531a15805f2ae63c4fc72db27cfaffb", "status": "Original standing draft; source for the current edit."},
-        {"imageId": "sha256:b2c265d9a634ae80def79d1922cd4ccd95022dbd9c6f45a546b377cd0f1baddd", "status": "Seated closer-camera draft explicitly rejected by the owner; not a source for the current image and not published."}
+        {
+          "imageId": "sha256:a72fadcf8ea888128b820f60878aa6302531a15805f2ae63c4fc72db27cfaffb",
+          "status": "Original standing draft; source for the current edit."
+        },
+        {
+          "imageId": "sha256:b2c265d9a634ae80def79d1922cd4ccd95022dbd9c6f45a546b377cd0f1baddd",
+          "status": "Seated closer-camera draft explicitly rejected by the owner; not a source for the current image and not published."
+        }
       ],
       "processing": "scripts/render-cover-assets.py encodes 1024/640 WebPs, uses source-aligned head constraints and seeded GrabCut to retain the head's connected component, fills interior holes, adds the separately traced bow-tie silhouette, and exports a transparent same-coordinate foreground. Only the head and bow tie sit over the masthead, not the torso or white shirt. On 17 December both words were right-aligned, with VALET tracking reduced to .1em. The owner's subsequent refinement makes VALET 20% larger than CHAMBRE (24cqw versus 20cqw), then raises it by 4cqw to reveal the L's upper serif; italic de grows from .12em to .18em. This supersedes their earlier equal-size direction. Portrait/proportions are unchanged; these refinements used no new generation.",
       "costBoundary": "Three actual built-in image-generation calls created the initial portrait and two pose edits. This is not local inference; zero credit consumption is not verified. No runtime image-generation service, model download or subscription was added."
@@ -112,31 +179,51 @@
       "role": "Desktop cover editorial",
       "imageId": "sha256:99fd7464d6fd2abe32b66291f4eb18575deb8ed0929d40b6a6c486d13872690e",
       "description": "Fictional adult model in white and black cargos, posed geometrically on a stone plinth with negative space for the masthead and cover lines.",
-      "derivatives": ["cover-wide-768.webp", "cover-wide-1536.webp"]
+      "derivatives": [
+        "cover-wide-768.webp",
+        "cover-wide-1536.webp"
+      ]
     },
     {
       "role": "Art-directed mobile cover",
       "imageId": "sha256:2fe9cb3b06eddb1d59156ca6f2004026b26e8f8f9d98681f65527c35470d2331",
       "description": "Separately generated fictional adult model in white and black cargos, seated in an angular pose for a portrait composition. This is not a guaranteed identity match with the desktop model.",
-      "derivatives": ["cover-mobile-640.webp", "cover-mobile-960.webp"]
+      "derivatives": [
+        "cover-mobile-640.webp",
+        "cover-mobile-960.webp"
+      ]
     },
     {
       "role": "Interior editorial",
       "imageId": "sha256:92e4a1df6cb6c8e9d86a6a8fcc06a530a584c574f3e4ccf260f72e752e20a9b2",
       "description": "Fictional adult model wearing lilac and washed-blue jeans in an angular pose against architectural shadows.",
-      "derivatives": ["story-640.webp", "story-1200.webp"]
+      "derivatives": [
+        "story-640.webp",
+        "story-1200.webp"
+      ]
     },
     {
       "role": "Full-width expression story",
       "imageId": "sha256:ad62b349b2ce9b8c53be4ad038d05875f2832b125226b384243eeda0b6945231",
       "description": "Fictional adult model wearing brick red and black cargos in a staged dance pose against a charcoal studio, with dark negative space for white overlaid typography.",
-      "derivatives": ["movement-768.webp", "movement-1600.webp"]
+      "derivatives": [
+        "movement-768.webp",
+        "movement-1600.webp"
+      ]
     },
     {
       "role": "Garment contact sheet",
       "imageId": "sha256:dcd6020603d877b1ab7d1d45aa04080585d538930547e10a16f7757ecdd34ed2",
       "description": "Seven original photographic-style product studies, cropped from a three-by-three contact sheet.",
-      "derivatives": ["charcoal-tee.webp", "white-tee.webp", "sand-tee.webp", "lilac-tee.webp", "red-tee.webp", "blue-jeans.webp", "black-cargos.webp"]
+      "derivatives": [
+        "charcoal-tee.webp",
+        "white-tee.webp",
+        "sand-tee.webp",
+        "lilac-tee.webp",
+        "red-tee.webp",
+        "blue-jeans.webp",
+        "black-cargos.webp"
+      ]
     }
   ],
   "inventoryBoundary": "Seven current owned long-sleeve tops and two lowers: nine owned garments, fourteen base pairs. Only the original five tops are known L. Brown-waffle, grey-ribbed and lower sizes remain unknown. Previously inferred olive ownership is withdrawn, not a new owned green garment. Old olive illustrations remain historical references. All short-sleeve colours, white sneakers and reference watch do not establish ownership.",
@@ -152,7 +239,10 @@
   "paletteStudies": {
     "status": "Historical unlayered processing. Its active look filenames were superseded by layeredStudies; the script now targets historical-looks/ to avoid replacing current previews. Historical source images and regression masks remain.",
     "created": "2026-12-16",
-    "sources": ["story-1200.webp", "movement-1600.webp"],
+    "sources": [
+      "story-1200.webp",
+      "movement-1600.webp"
+    ],
     "script": "scripts/render-look-previews.py",
     "outputs": "historical-looks/<owned-top-id>--<owned-bottom-id>.webp when explicitly reproduced; five tops by two lower references",
     "method": "Local colour-seeded GrabCut with source-aligned foreground/background constraints, retention of disconnected visible sleeve components, explicit inclusion of the marked sleeve wedge, face/neck/hand exclusions and final enclosed-hole filling. Linear-light luminance-normalized recolouring with a soft highlight shoulder preserves folds before 600-by-800 portrait padding and quality-95 WebP encoding. Full-source binary masks are exported under masks/. No new AI call, weight download or service is used for these ten derivatives.",
@@ -166,8 +256,92 @@
   "brandIcon": {
     "created": "2026-12-16",
     "script": "scripts/render-brand-icon.py",
-    "outputs": ["../favicon.png", "../favicon.ico", "../apple-touch-icon.png"],
+    "outputs": [
+      "../favicon.png",
+      "../favicon.ico",
+      "../apple-touch-icon.png"
+    ],
     "method": "Original locally drawn raster tuxedo lapels, ivory shirt, black bow tie and brass frame. Replaces the earlier generated-model headshot, following the owner's wardrobe-butler direction."
   },
-  "runtime": "Same-origin static raster files. No runtime image generation, third-party inference API, remote font, canvas, SVG illustration or WebGL viewer."
+  "runtime": "Same-origin static raster files. No runtime image generation, third-party inference API, remote font, canvas, SVG illustration or WebGL viewer.",
+  "garmentCorrection": {
+    "created": "2026-12-17",
+    "script": "scripts/refine-garment-previews.py",
+    "receipt": "combinations/sources/neutral-cloth.json",
+    "ownership": "Ten current owned garments / sixteen base pairs: eight tops and two bottoms. The charcoal-half-sleeve is separately confirmed, size unknown. Historical reference-short-tee and outer-colour selections remain independent references; olive ownership is withdrawn. Footwear is not inventory.",
+    "method": "Existing decoded final previews, not a full-scene re-render. Grey source-connected low-chroma cloth only (HSV saturation<55,value>80; authored seeds and one free-hem boundary); existing exact role masks for charcoal short/outer cloth only. Linear-light luminance to neutral RGB, then lossless/exact-alpha WebP. No skin/trouser/other-garment desaturation.",
+    "collection": [
+      {
+        "path": "charcoal-half-sleeve.webp",
+        "sha256": "8aa1b38b7109eb850fba65142dd344dc5a441a506ea526799f60d4b85e1c2860",
+        "source": "combinations/sources/short--smooth--black-cargos.webp",
+        "sourceSha256": "0b64bef772a56c9a8a5a9bcf3c2900e1c7f170c7540cf185714847b10e038d13",
+        "clothMask": "combinations/sources/short--smooth--black-cargos-cloth.png",
+        "method": "Garment-only alpha extraction from an existing public-safe generated source, neutral charcoal recolouring, locally drawn fine grid and V seam on cloth only, then isolated on ivory. No model, skin, trousers, brand or commercial-photo pixels. Interpretive cut/texture details, not a reconstruction of actual fabric."
+      },
+      {
+        "path": "reference-short-tee.webp",
+        "sha256": "93c113aef51cac55ff232312d313215f90cb31d0d0eb75042355b6dad9d2b07b",
+        "beforeSha256": "550288b1c9a61aa8d8fad2bc3a7aa2173554a039ec1401acb4df0aa0f8e996ed",
+        "mask": "combinations/sources/collection--reference-short-tee-neutral-charcoal.png",
+        "maskSha256": "1e27fdb3126f6fd41e52dc59b09fe8b2eefd83271c09961f9a5ad203e6d94eb2",
+        "outsideMaskRgbaSha256": "780e175a4b0bf43055b578bd8599ee86a746486fcf71aee9ad54fd40fec1ffe1",
+        "alphaSha256": "7e76d2806b776d5f4e0787687955d43d039c292da57c575040d4223b8af6394f",
+        "protectedSamples": [
+          [
+            170,
+            70
+          ],
+          [
+            155,
+            90
+          ],
+          [
+            109,
+            210
+          ],
+          [
+            171,
+            300
+          ],
+          [
+            20,
+            20
+          ]
+        ],
+        "outsideMaskUnchangedAfterDecode": true,
+        "method": "Historical generated model card: connected charcoal shirt component only, bounded above the trouser waist and excluding skin. Neutral luminance correction only; all decoded pixels outside cloth and all alpha unchanged."
+      }
+    ],
+    "inspection": "Source geometry inspected for all six grey poses and both short poses; one compact local contact contains six grey corrections, two charcoal singles, two smooth-inner charcoal layers, the new garment-only Collection card and the corrected historical reference card. No claim of visual inspection of all174 previews.",
+    "privateReferences": "Nine stock-reference originals remain ignored in .local/product-references; none uploaded, copied into public or used as output pixels. Four inspected locally: charcoal copilot-image-16098e.png (front), copilot-image-0eea6d.png (back); grey copilot-image-3d8589.png (front/detail) and copilot-image-11c165.png (side). No claim of inspecting the remaining five.",
+    "assessment": "Two new owned-pair editorial assessments; historical reference selections/assessments are not promoted or migrated. Existing recommendation rankings and eligibility are unchanged."
+  },
+  "ownedShortHems": {
+    "edition": "owned-short-hems-2026-12-17",
+    "method": "Two new generated tucked poses, not relabelled free hems. Complete alpha-component framing with binary source silhouettes; authored source-geometry cloth regions, low-chroma connected masks, protected face/arms/hands/waist/trouser/shoe samples, neutral charcoal luminance correction only on cloth, lossless RGBA output.",
+    "canonical": "Bare charcoal-half-sleeve keys remain untucked. Explicit tuck:tucked adds --tucked and short-tucked pictures. Explicit untucked is a base-key alias. Long-sleeve defaults and historical reference keys are unchanged.",
+    "generation": {
+      "calls": 2,
+      "privateCommercialInputs": false,
+      "references": [
+        "short/charcoal--black-cargos.webp",
+        "short/charcoal--blue-jeans.webp",
+        "../charcoal-half-sleeve.webp"
+      ],
+      "initial": {
+        "imageId": "sha256:63738f695bd648a8921f2742d0726be5964b6062cf9c9a38323b7379e0cef830",
+        "status": "Rejected: right elbow touched the sheet edge; explicit framing edit requested."
+      },
+      "final": {
+        "imageId": "sha256:a3418649f36d2626c9f60a17d924ad33ff98da8947f02b99f062f012c5795853",
+        "sheetSha256": "a3418649f36d2626c9f60a17d924ad33ff98da8947f02b99f062f012c5795853",
+        "status": "Two complete tucked figures, neither touching a sheet edge."
+      }
+    },
+    "inspection": "Two generated sheets inspected: first rejected for a clipped right elbow, second accepted with full figures and visible trouser waistbands. One local four-panel contact compares both existing untucked and new tucked variants. This adds to, and does not expand claims about, the earlier correction review.",
+    "limits": "Fictional adults and approximate generated garments. Visible grid/V seam/tuck are illustrative, not exact fabric, dimensions, personal likeness or actual fit.",
+    "receipt": "combinations/sources/owned-short-hems.json",
+    "outputs": "Two new600x800 RGBA pictures;176 total previews /196 compatible identities /26 source records. Prior174 preview bytes are unchanged by this extension."
+  }
 }

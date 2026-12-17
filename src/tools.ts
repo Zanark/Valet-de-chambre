@@ -1,4 +1,4 @@
-import { describeOutfit, getGarment, historicalGarments, outfitLabel, outfitMode, shortSleeveColors, shortSleeveReference, wardrobe, type Mood, type Outfit } from './wardrobe';
+import { describeOutfit, getGarment, historicalGarments, outfitLabel, outfitUsesReference, shortSleeveColors, shortSleeveReference, validOutfit, wardrobe, type Mood, type Outfit } from './wardrobe';
 import { scoreBadge } from './fashion-score';
 import { personalRatingBadge } from './personal-ratings';
 import { addWear, assessPurchase, buildCapsule, dailyLooks, initialLife, matchInspiration, outfitKey, rateOutfit, today, validDate, validateLife, type LifeState, type WearEntry } from './life';
@@ -83,6 +83,16 @@ export class WardrobeTools {
         await this.commit(next, 'Availability updated');
       });
       if (input.id === 'diary-favorites') { this.favorites = input.checked; this.render(); }
+      if (input.name === 'topId' && input.closest('#diary-form, #plan-form')) {
+        const form = input.closest('form')!;
+        const fields = getGarment(input.value).model === 'short-sleeve' ? ['layered', 'shortSleeveColor', 'tuck']
+          : form.querySelector<HTMLInputElement>('input[name="tuck"]')?.value === 'tucked' ? ['tuck'] : [];
+        for (const name of fields) {
+          const hidden = form.querySelector<HTMLInputElement>(`input[name="${name}"]`);
+          if (hidden) hidden.value = '';
+        }
+        if (fields.length) input.closest('label')?.querySelector('.small-muted')?.remove();
+      }
       if (input.id === 'board-top' || input.id === 'board-bottom') {
         this.choose(input.id === 'board-top' ? { topId: input.value, bottomId: this.current().bottomId }
           : { ...this.current(), bottomId: input.value });
@@ -206,7 +216,7 @@ export class WardrobeTools {
     return `<span class="tool-image image-frame"><img src="${data ?? `${import.meta.env.BASE_URL}editorial/${id}.webp`}" alt="${escape(alt)}" loading="lazy"><span class="image-failure" hidden>Image unavailable. ${escape(alt)}</span></span>`;
   }
   private look(look: Outfit): string {
-    return `<div class="tool-look">${[look.topId, look.bottomId].map(id => `<figure>${this.photo(id, getGarment(id).name)}<figcaption>${escape(getGarment(id).name)}<small>${this.photoFor(id) ? 'Your local photo' : 'Generated approximation'}</small></figcaption></figure>`).join('')}</div>${this.scores(look)}${outfitMode(look) !== 'long' ? '<p class="small-muted">Manual reference / half-sleeve garment and colours unconfirmed.</p>' : describeOutfit(look).status !== 'recommended' ? '<p class="small-muted">Manual study / not a current recommendation.</p>' : ''}`;
+    return `<div class="tool-look">${[look.topId, look.bottomId].map(id => `<figure>${this.photo(id, getGarment(id).name)}<figcaption>${escape(getGarment(id).name)}<small>${this.photoFor(id) ? 'Your local photo' : 'Generated approximation'}</small></figcaption></figure>`).join('')}</div>${this.scores(look)}${outfitUsesReference(look) ? '<p class="small-muted">Historical reference / not an owned outfit identity.</p>' : describeOutfit(look).status !== 'recommended' ? '<p class="small-muted">Manual study / not a current recommendation.</p>' : ''}`;
   }
   private select(category: 'top' | 'bottom', name: string, selected: string, id = name): string {
     const items = [...wardrobe.filter(g => g.category === category), ...historicalGarments.filter(g => g.id === selected && g.category === category),
@@ -219,7 +229,7 @@ export class WardrobeTools {
       if (!top) continue;
       const look = formId === 'diary-form' ? this.state.diary.find(e => e.id === this.editId) ?? this.current() : this.current();
       const details = document.createElement('span');
-      details.innerHTML = `<input type="hidden" name="shortSleeveColor" value="${look.shortSleeveColor ?? ''}"><input type="hidden" name="layered" value="${look.layered === undefined ? '' : String(look.layered)}"><input type="hidden" name="tuck" value="${look.tuck ?? ''}">${outfitMode(look) !== 'long' || look.tuck || historicalGarments.some(g => g.id === look.topId) ? `<span class="small-muted">${escape(outfitLabel(look))}. References do not establish ownership.</span>` : ''}`;
+      details.innerHTML = `<input type="hidden" name="shortSleeveColor" value="${look.shortSleeveColor ?? ''}"><input type="hidden" name="layered" value="${look.layered === undefined ? '' : String(look.layered)}"><input type="hidden" name="tuck" value="${look.tuck ?? ''}">${outfitUsesReference(look) || look.tuck ? `<span class="small-muted">${escape(outfitLabel(look))}.${outfitUsesReference(look) ? ' References do not establish ownership.' : ''}</span>` : ''}`;
       top.closest('label')!.append(details);
     }
     for (const entry of this.state.diary) {
@@ -402,11 +412,13 @@ export class WardrobeTools {
       const layering = field(data, 'layered');
       if (layering && layering !== 'true' && layering !== 'false') throw new Error('Unsupported outfit composition.');
       const tuck = field(data, 'tuck');
-      if (tuck && tuck !== 'untucked') throw new Error('Unsupported shirt styling.');
-      return { topId: field(data, 'topId'), bottomId: field(data, 'bottomId'),
+      if (tuck && tuck !== 'untucked' && tuck !== 'tucked') throw new Error('Unsupported shirt styling.');
+      const look: Outfit = { topId: field(data, 'topId'), bottomId: field(data, 'bottomId'),
         ...(layering ? { layered: layering === 'true' } : {}),
         ...(matched ? { shortSleeveColor: matched.id } : {}),
-        ...(tuck === 'untucked' ? { tuck } : {}) };
+        ...(tuck === 'untucked' || tuck === 'tucked' ? { tuck } : {}) };
+      if (!validOutfit(look)) throw new Error('Choose a supported top and styling combination. Clear incompatible historical layers or tuck styling before changing sleeve type.');
+      return look;
     };
     if (name === 'board-form') {
       if (next.boards.length >= 30) throw new Error('Board limit reached (30). Export or remove an old board first.');

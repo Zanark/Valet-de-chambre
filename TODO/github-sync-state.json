@@ -147,6 +147,20 @@
       "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhSb4vQ",
       "bodyHash": "e6844c6bf63b13a838a90bf6bb1d2e95df9efa6635132a6b4e65cd31e0e11141",
       "status": "Done"
+    },
+    "23_STYLE_GROUP_CONTROLS.todo": {
+      "issue": "https://github.com/Zanark/Valet-de-chambre/issues/22",
+      "number": 22,
+      "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhSdy1A",
+      "bodyHash": "d6c720ffa724a199bcb93260b4b71d5e1ba2173dd95e912a15bf6f2e796e692c",
+      "status": "In Progress"
+    },
+    "24_CONFIRMED_HALF_SLEEVE.todo": {
+      "issue": "https://github.com/Zanark/Valet-de-chambre/issues/23",
+      "number": 23,
+      "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhSdy6Q",
+      "bodyHash": "fe96a2b898e443dc299f00062a4df4c525d707b64576aa9e4f37be1f043ba166",
+      "status": "In Progress"
     }
   },
   "project": {

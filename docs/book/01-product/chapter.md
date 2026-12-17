@@ -132,10 +132,17 @@ for future images; it does not retroactively describe the earlier source batch.
 See S18 and the [layered collection receipt](../../LAYERED-COLLECTION.md).
 
 The owner's later explicit denial of green full sleeves withdraws the inferred
-olive record from ownership. The current inventory is seven tops and two lowers,
+olive record from ownership. At that correction the inventory became seven tops and two lowers,
 or fourteen base pairs. Historical keys remain readable as withdrawn references;
 the change is not permission to erase old personal ratings or diary records.
 See S36 for that correction and the separate untucked identities.
+
+The subsequent product photographs explicitly confirm a charcoal oversized
+half-sleeve top. Eight tops and two lowers now make ten owned garments and
+sixteen base pairs. The new ID is not a migration of the old reference tee:
+those studies still lack a confirmed outer identity. Size stays unknown.
+Ownership, a pictured silhouette, a hem choice and editorial recommendation
+eligibility are separate facts. See S38.
 
 ### Worked example CH01-W01: admit one top
 

@@ -10,17 +10,17 @@ predict what happens when two filters have no common result.
 ## The Cartesian product is enough
 
 A Cartesian product lists every choice from one collection paired with every
-choice from another. Here there are seven current owned tops and two bottoms,
-so the complete candidate set has seven times two, or fourteen, elements. Every candidate contains
+choice from another. Here there are eight current owned tops and two bottoms,
+so the complete candidate set has eight times two, or sixteen, elements. Every candidate contains
 one owned top ID and one owned bottom ID. That is the algorithm's invariant:
 filtering and sorting may remove or reorder candidates, but must never invent
 a garment or exchange the two categories.
 
 `ownedCombinations` filters the inventory into categories, then uses
-`flatMap` and `map` to construct all fourteen pairs. `describeOutfit` looks up
+`flatMap` and `map` to construct all sixteen pairs. `describeOutfit` looks up
 an authored review with a title, explanation, mood, colour principle, focal
 point and eligibility. `recommendations` admits only the ten reviewed
-pairs before applying the user's mood and lock. Four held pairs remain
+pairs before applying the user's mood and lock. Six other pairs remain
 valid manual choices, not fallback recommendations. The score is a
 relative editorial ranking. It is not a measured probability, a fit score or an
 objective assessment of beauty; the visitor sees the explanation rather than
@@ -38,7 +38,7 @@ the owner's destination.
 ### Worked example CH02-W01: minimal with sand locked
 
 Start with `sand-tee` selected and the top lock enabled. The generator still
-forms fourteen candidates and admits ten. The lock removes the eight admitted
+forms sixteen candidates and admits ten. The lock removes the eight admitted
 pairs whose top is not sand. The `minimal` mood then removes the sand-and-denim pair, which is
 classified as everyday. One result remains: sand with black cargos, titled
 "Grounded in sand."

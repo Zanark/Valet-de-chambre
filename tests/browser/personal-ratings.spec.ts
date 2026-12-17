@@ -82,9 +82,11 @@ test('one layered style keeps cargo and denim ratings, saves and AI scores indep
 test('untucked Henley has its own image, rating and save and survives diary, calendar and comprehensive export', async ({ page }) => {
   await page.goto('./'); await enter(page); await expect(current(page)).toBeEnabled();
   const base = 'brown-waffle--blue-jeans';
-  for (const [index, variant] of ['texture', 'texture-untucked'].entries()) {
+  for (const index of [0, 1]) {
     await page.locator('.panel-tabs [data-panel=combinations]').click();
-    const card = page.getByRole('region', { name: 'Henley casual', exact: true }).locator(`[data-style="${variant}"]`);
+    const family = page.getByRole('region', { name: 'Henley casual', exact: true });
+    await click(page, family.getByRole('button', { name: index ? 'Untucked' : 'Tucked', exact: true }));
+    const card = family.locator('[data-style=texture]');
     await click(page, card); await click(page, page.locator('#combination-preview'));
     await expect(current(page)).toHaveAttribute('data-personal-rating', `${base}${index ? '--untucked' : ''}`);
     await expect(page.locator('#look-photo img')).toHaveAttribute('src',
@@ -116,6 +118,7 @@ test('untucked Henley has its own image, rating and save and survives diary, cal
   if (!filename) throw new Error('No preference handoff download.');
   const result = JSON.parse(await readFile(filename, 'utf8'));
   expect(result.preferences.outfit.tuck).toBe('untucked');
+  expect(result.session.wardrobe.untuckedByStyle).toEqual({ minimal: false, texture: true, 'oversized-half-sleeve': false });
   expect(result.preferences.saved).toHaveLength(2);
   expect(result.privateTools.ratings).toEqual({ [base]: 1, [`${base}--untucked`]: 5 });
   for (const name of ['diary', 'plans', 'boards']) expect(result.privateTools[name][0].tuck).toBe('untucked');
@@ -125,6 +128,99 @@ test('untucked Henley has its own image, rating and save and survives diary, cal
   await page.reload(); await enter(page); await page.locator('[data-nav=saved]').click();
   await expect(page.locator(`#saved-grid button[data-personal-rating="${base}"]`)).toContainText('1/5');
   await expect(page.locator(`#saved-grid button[data-personal-rating="${base}--untucked"]`)).toContainText('5/5');
+});
+
+test('confirmed charcoal half sleeves keep their owned score, rating and diary separate from historical references', async ({ page }) => {
+  const legacyKey = 'reference-short-tee--blue-jeans--charcoal';
+  await page.addInitScript(() => {
+    if (!localStorage.getItem('valet-wardrobe-v1')) {
+      const outfit = { topId: 'reference-short-tee', bottomId: 'blue-jeans', shortSleeveColor: 'charcoal' };
+      localStorage.setItem('valet-wardrobe-v1', JSON.stringify({
+        outfit, theme: 'light', saved: [{ ...outfit, id: 'reference-short-tee--blue-jeans--charcoal' }],
+      }));
+    }
+  });
+  await page.goto('./'); await enter(page); await expect(current(page)).toBeEnabled();
+  await expect(page.locator('#look-rating .fashion-score')).toHaveAttribute('data-score-basis', 'reference');
+  await click(page, current(page)); await rate(page, 2);
+  await page.locator('.panel-tabs [data-panel=wardrobe]').click();
+  const garment = page.locator('[data-garment=charcoal-half-sleeve]');
+  await expect(garment).toContainText('Size unknown');
+  await expect(garment).not.toContainText('Long sleeve');
+  await click(page, garment);
+  await expect(page.locator('.outfit-desk')).toHaveAttribute('data-mode', 'short');
+  await expect(page.locator('#selected-look figure')).toHaveCount(2);
+  await expect(page.locator('#lock-piece')).toBeEnabled();
+  await page.locator('.panel-tabs [data-panel=combinations]').click();
+  const family = page.getByRole('region', { name: 'Oversized Half Sleeve', exact: true });
+  await expect(family.locator('.style-card')).toHaveCount(2);
+  await expect(family.getByRole('group')).toHaveCount(1);
+  await click(page, family.getByRole('button', { name: 'Untucked', exact: true }));
+  const card = family.locator('[data-style=half-denim]');
+  await click(page, card);
+  const key = await card.getAttribute('data-outfit-key');
+  if (!key) throw new Error('Owned half-sleeve card has no exact identity.');
+  expect(key).not.toBe(legacyKey);
+  await expect(card.locator('.fashion-score')).toHaveAttribute('data-score-basis', 'owned');
+  const image = await card.locator('img').getAttribute('src');
+  await click(page, page.locator('#combination-preview'));
+  await expect(page.locator('#look-photo img')).toHaveAttribute('src', image!);
+  await expect(current(page)).toHaveAttribute('data-personal-rating', key);
+  await click(page, current(page)); await rate(page, 5);
+  await click(page, page.locator('#save-look'));
+  await page.locator('.panel-tabs [data-panel=combinations]').click();
+  await click(page, family.getByRole('button', { name: 'Tucked', exact: true }));
+  const tuckedKey = await card.getAttribute('data-outfit-key');
+  const tuckedImage = await card.locator('img').getAttribute('src');
+  expect(tuckedKey).toBeTruthy();
+  expect(tuckedKey).not.toBe(key);
+  expect(tuckedImage).not.toBe(image);
+  await expect(current(page)).toHaveAttribute('data-personal-rating', key);
+  await click(page, card);
+  await click(page, page.locator('#combination-preview'));
+  await expect(page.locator('#look-photo img')).toHaveAttribute('src', tuckedImage!);
+  await expect(current(page)).toHaveAttribute('data-personal-rating', tuckedKey!);
+  await click(page, current(page)); await rate(page, 1);
+  await click(page, page.locator('#save-look'));
+  await click(page, page.locator('#look-rating [data-fashion-score]'));
+  await expect(page.locator('#fashion-dialog .score-basis')).toHaveText('Owned pairing / AI editorial');
+  await page.getByRole('button', { name: 'Close score', exact: true }).click();
+  await page.locator('[data-nav=tools]').click();
+  await tool(page, 'diary');
+  await fill(page, page.locator('#diary-form [name=date]'), '2020-01-01');
+  await click(page, page.getByRole('button', { name: 'Log this wear', exact: true, includeHidden: true }));
+  await click(page, page.getByRole('button', { name: 'Edit entry', exact: true, includeHidden: true }));
+  await expect(page.locator('#diary-form [name=tuck]')).toHaveValue('tucked');
+  await fill(page, page.locator('#diary-form textarea'), 'Owned half sleeve, tucked.');
+  await click(page, page.getByRole('button', { name: 'Update wear entry', exact: true, includeHidden: true }));
+  await page.locator('#export-data').click();
+  const pending = page.waitForEvent('download');
+  await page.locator('#download-preferences').click();
+  const filename = await (await pending).path();
+  if (!filename) throw new Error('No owned half-sleeve handoff download.');
+  const result = JSON.parse(await readFile(filename, 'utf8'));
+  expect(result.preferences.outfit.topId).toBe('charcoal-half-sleeve');
+  expect(result.preferences.outfit.tuck).toBe('tucked');
+  expect(result.preferences.saved).toHaveLength(3);
+  expect(result.privateTools.diary[0].topId).toBe('charcoal-half-sleeve');
+  expect(result.privateTools.diary[0].tuck).toBe('tucked');
+  expect(result.privateTools.ratings).toEqual({ [legacyKey]: 2, [key]: 5, [tuckedKey!]: 1 });
+  expect(result.inventory.filter((item: { model: string }) => item.model === 'short-sleeve')).toEqual([
+    expect.objectContaining({ id: 'charcoal-half-sleeve', size: null }),
+  ]);
+  const owned = result.outfitChoices.filter((look: { outfit: { topId: string } }) => look.outfit.topId === 'charcoal-half-sleeve');
+  expect(owned).toHaveLength(4);
+  expect(owned.every((look: { mode: string; fashionAssessment: { reference: boolean } }) =>
+    look.mode === 'short' && !look.fashionAssessment.reference)).toBe(true);
+  await page.getByRole('button', { name: 'Close export', exact: true }).click();
+  await page.reload(); await enter(page); await page.locator('[data-nav=saved]').click();
+  await expect(page.locator(`#saved-grid button[data-personal-rating="${key}"]`)).toContainText('5/5');
+  await expect(page.locator(`#saved-grid button[data-personal-rating="${tuckedKey}"]`)).toContainText('1/5');
+  await expect(page.locator(`#saved-grid button[data-personal-rating="${legacyKey}"]`)).toContainText('2/5');
+  await click(page, page.locator(`[data-wear-saved="${key}"]`));
+  await page.locator('.panel-tabs [data-panel=combinations]').click();
+  await expect(family.getByRole('button', { name: 'Untucked', exact: true })).toHaveAttribute('aria-pressed', 'true');
+  await expect(card).toHaveAttribute('data-outfit-key', key);
 });
 
 test('shared pictures keep separate personal ratings and private backups validate, restore and normalize older data', async ({ page }) => {
@@ -137,7 +233,7 @@ test('shared pictures keep separate personal ratings and private backups validat
   });
   await page.goto('./'); await enter(page); await expect(current(page)).toBeEnabled();
   const image = await page.locator('#look-photo img').getAttribute('src');
-  await click(page, current(page)); await expect(dialog(page)).toContainText('not confirmed as owned'); await rate(page, 1);
+  await click(page, current(page)); await expect(dialog(page)).toContainText('historical illustration remains a reference'); await rate(page, 1);
   await click(page, page.locator('#save-look')); await page.locator('[data-nav=saved]').click();
   const other = page.locator(`.saved-card button[data-personal-rating="${charcoal}"]`);
   await expect(other).toContainText('Rate outfit');

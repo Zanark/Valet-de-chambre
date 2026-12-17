@@ -2,8 +2,9 @@
 
 Research reviewed 17 December 2026. These are styling directions, not a
 scientific classifier or mutually exclusive cultural identities. Garment
-examples below use nine current owned pieces. Shoes, accessories,
-jackets and half-sleeve colours have not been established as inventory.
+examples below use ten current owned pieces. The charcoal oversized half
+sleeve is now explicitly confirmed; shoes, accessories, jackets and other
+half-sleeve colours have not been established as inventory.
 
 ## Owner correction: crew necks, Henleys and honest inventory
 
@@ -19,10 +20,12 @@ is not the classification rule. The guides support the general pairing,
 not the exact fit of these wide-leg jeans. Brown/black cargos remain an
 authored darker utility alternative, not a quoted denim recommendation.
 
-The three displayed families are now **Skater fashion**,
-single-top casual and Henley casual. Fourteen example buttons contain two
-conditional layered choices, eight crew-neck variants and four Henley
-variants. Tuck is styling within a family, not a fourth family.
+The four displayed families are now **Skater fashion**, single-top casual,
+Henley casual and **Oversized Half Sleeve**. Ten example cards contain two
+conditional layered choices, four crew-neck choices, two Henleys and two
+owned half-sleeve/trouser choices. Hem controls belong beside each supported
+heading, not on duplicate cards. Tuck remains styling within a family.
+See the [independent-control contract](STYLE-GROUP-CONTROLS.md).
 
 The owner's latest naming instruction is "just call it skater fashion".
 That is the current label in the gallery, outfit explanation and About copy.
@@ -34,9 +37,17 @@ green seen during production was a temporary recolouring key, never a new
 inventory record; showing it without a clear production label caused
 avoidable confusion. The separately inferred olive-ribbed item is now
 withdrawn from owned inventory and all fresh recommendations. Nine owned
-pieces remain: seven tops and two lowers. Its old key, images and private
+pieces remained at that correction: seven tops and two lowers. Its old key, images and private
 ratings/history still decode, labelled ownership-withdrawn rather than
 silently deleted or called an owned outfit.
+
+The later charcoal half-sleeve photographs explicitly establish an eighth
+owned top, with unknown size. It has its own `charcoal-half-sleeve` identity;
+the existing `reference-short-tee` studies do not silently become that
+garment. The standalone owned style does not establish a new layering
+identity or confirm the other pictured outer colours. The owner subsequently
+requested both tucked and untucked variants for this new family too.
+See the [colour and hem receipt](GARMENT-COLOUR-AND-HEMS.md).
 
 ## Untucked means a different picture and exact identity
 
@@ -55,9 +66,11 @@ ribs with both. The two olive subjects are excluded. Smooth tops are locally
 recoloured into the five established tee colours, yielding fourteen new
 600x800 RGBA previews. The actual generated hems hang over the waistband;
 this is not a renamed tucked file or a stretched CSS hem. Public production
-sources use white, never the temporary green key. The 160 older previews
-remain byte-identical; the combined manifest covers 174 pictures and 192
-compatible identities, including historical references.
+sources use white, never the temporary green key. At that release, the 160 older previews remained byte-identical and the
+combined manifest covered 174 pictures and 192 compatible identities,
+including historical references. The later cloth-only neutralization
+intentionally supersedes the unchanged-byte claim for the affected grey
+and charcoal pictures; that change has its own preservation receipt.
 
 The renderer checks complete alpha components, protected samples, cloth
 coverage and unchanged pixels outside recolouring masks. One private
@@ -74,8 +87,9 @@ The owner rejected the similar-depth charcoal-led layered example as having
 theory. This is a project-specific taste correction, not proof that charcoal
 and blue are inherently incompatible. The original sixteen pairs were reviewed
 against the existing single-top contact sheet. After green ownership was
-withdrawn, fourteen pairs remain owned and ten are recommended;
-four remain selectable manually but are held from the stylist.
+withdrawn, fourteen pairs remained owned and ten were recommended. The
+newly confirmed half sleeve brings the owned base pool to sixteen; those
+two new manual pairs do not silently alter the existing ten-pair curation.
 
 The practical checks are **value** (light versus dark), **saturation**
 (muted versus vivid), warm/cool balance, visible texture and a clear focal
@@ -93,14 +107,15 @@ not measured fabrics, calibrated colour analysis or mathematical beauty.
 | Lilac | Recommend: a soft coloured focal top sharply framed by black | Hold: valid soft palette, not the stronger-character direction requested |
 | Cloud white | Recommend: deliberate graphic light/dark contrast | Recommend: clean light top against visibly blue denim |
 | Charcoal | Hold: inadequate value/texture separation in these studies | Hold: withdrawn from this contrast-first edit after the charcoal-led rejection, not a universal ban |
+| Oversized charcoal half sleeve | Manual owned choice; not automatically admitted by its separate AI assessment | Manual owned choice; not automatically admitted by its separate AI assessment |
 
 Styling, daily suggestions, inspiration matches and newly generated capsules
 share this eligibility decision. A lock with no approved pairing yields an
 explicit empty result, not a held fallback. Ten is the current curated pool,
-while fourteen is the current ownership pool. Historical capsule backups
+while sixteen is the current ownership pool. Historical capsule backups
 and actual-wear records must not become invalid when editorial taste changes.
 
-Every half-sleeve-dependent study is **unconfirmed**, including a neutral
+Every historical reference-half-sleeve study is **unconfirmed**, including a neutral
 reference with no colour field. Its unknown outer cannot inherit approval
 from an otherwise good inner/trouser base. The later owner feedback restores
 the primary layered direction, while retaining that unconfirmed status.
@@ -160,9 +175,11 @@ untucked extension and ownership correction have their own explicit scope.
 | Skater fashion | The owner's selected name for the half-over-full silhouette; historical research traces overlapping references [R1, R2] | Cloud-white long sleeve with either black cargos or washed blue jeans; outer still unconfirmed | One primary style with two trouser variants, not two cultures inferred from trousers. No invented flannel, distressed jeans, boots or skate activity. |
 | Single-top casual | One crew-neck top; the owner's chosen shared category | White with either lower, red/cargos, or silver ribs/cargos, tucked or untucked | Colour, ribbing, cargo pockets and tuck are variants, not independent styles. |
 | Henley casual | Brown waffle top's short buttoned placket; an owner-approved distinction conditional on researched pairing [R8, R9] | Brown waffle Henley with washed denim or black cargos, tucked or untucked | Jeans pairing is supported generally; exact wide-leg fit remains unknown. Cargos are the authored darker alternative. |
+| Oversized Half Sleeve | Explicitly owned charcoal short-sleeve crew neck with a dropped-shoulder, roomy silhouette | The confirmed top with washed denim or black cargos | Separate owned identity, size unknown; approximate generated cloth, not photographed fit or an implicit historical-outer migration. |
 
 **Current gallery structure:** one primary conditional layered family and
-two single-top families, containing fourteen example buttons.
+three owned single-top families, containing ten cards. Supported hems are
+independent view modes beside the headings, not extra style families.
 
 At the later19:50 IST checkpoint, the final naming candidate passes build,
 all35 unit cases and all57 local Edge browser cases together. This includes

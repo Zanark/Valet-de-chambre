@@ -382,11 +382,13 @@ section, heading and description; each `FashionVariant` supplies an existing
 outfit button, its image and its exact selection. The same rule joins the
 plain-top and waffle-top trouser swaps. That first candidate organized eight
 examples under five headings. Later owner feedback rejected the remaining
-crew-neck colour/texture subdivisions as well. The current three families
-are layered, single-top casual and Henley casual; the last distinction was
+crew-neck colour/texture subdivisions as well. Three families then remained:
+layered, single-top casual and Henley casual; the last distinction was
 explicitly allowed by the owner after checking Henley/denim advice.
 This organizes authored gallery examples, not a new automatic classifier
 for every historical or manually selected outfit.
+The subsequent confirmed charcoal half sleeve adds a fourth family, not a
+new name for one of the historical layered references.
 
 **Worked example:** select the cargo variant under Skater fashion.
 The selected state still contains the white inner, black cargos and unknown
@@ -421,6 +423,52 @@ answers "can this old record be read?"; recommendation eligibility answers
 capsules, photos and ratings must not be deleted to make the new inventory
 look tidy. The retained score becomes a visibly ownership-withdrawn reference.
 See S36 for the bounded image review, research and resulting current contract.
+
+The next interface correction removes a misleading duplication without
+removing either composition. A family now lists each base outfit once;
+`fashionOutfit` derives the card's supported hem from that group's own
+view state. The independent switches sit beside the Single-top, Henley and
+Oversized Half Sleeve headings. Switching Henley must not change the crew-neck gallery or silently
+wear a different outfit. Only selecting its card crosses from viewing to
+the current wardrobe selection.
+
+```mermaid
+flowchart TD
+  A["One style group's viewing mode"] --> B["fashionOutfit derives the pictured identity"]
+  B --> C["Actual picture, editorial review and personal-rating key"]
+  C -->|"Only selecting the card"| D["wear updates the current exact outfit"]
+  D -->|"Explicit save or rating"| E["Independent canonical private record"]
+  A --> F["Current-visit export snapshot"]
+```
+
+The two outgoing paths are deliberate: exporting a viewing choice does not
+perform the selection, save or rating on the other path.
+
+**Worked retry:** leave Single-top tucked, show Henley untucked, then rate
+and save its denim look. Return the Henley switch to tucked. The picture,
+assessment lookup and personal badge now use the old base key; the saved
+untucked record must still exist separately. Exporting also includes both
+groups' current viewing choices. On reload, the last worn composition
+initializes its matching group's switch, not an invented complete view
+history. View state and outfit identity have different owners.
+
+The visual treatment follows that boundary: a small tracked navigation
+label and fine active underline mark a mode, rather than another filled
+garment-like tile. A shared wrapping heading row, breathing room before
+the description and space before the cards improve grouping without
+adding more borders. The first focused test falsely demanded different
+totals for the two white-tee reviews; equal totals are valid, so the
+corrected assertion follows the actual untucked key and image.
+See S37 and the [heading-control guide](../../STYLE-GROUP-CONTROLS.md).
+
+**Changed-condition retry:** add the owned half sleeve. Its existing free-hem
+picture is already untucked, whereas a long sleeve's old base picture is
+tucked. A truthy optional field can no longer explain both defaults.
+`outfitTuck` must resolve actual construction, and only the new tucked short
+identity may select its new tucked picture. Preserve the bare owned-short
+key, the old reference key and their private ratings. A shared image is not
+permission to resolve the score dialog by the first matching picture.
+See S38 for the cloth-local evidence and the extension's qualification.
 
 The following card-readability correction exposes another ownership boundary:
 a title selector should own the title, not every nested `strong` element.

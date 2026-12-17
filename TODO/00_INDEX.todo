@@ -1,10 +1,12 @@
 # Valet de chambre workstreams
 
-Status: DONE
-Milestone: Skater fashion, genuine untucked variants and readable Combine cards delivered
+Status: IN_PROGRESS
+Milestone: Polished per-style controls, comfortable editorial spacing and confirmed neutral half sleeves
 Dependencies: None
 Purpose: Keep delivery, evidence and unfinished work visible.
 Tasks:
+- 24_CONFIRMED_HALF_SLEEVE.todo - Cloth-local neutral colours and a separately owned oversized half sleeve.
+- 23_STYLE_GROUP_CONTROLS.todo - Independent heading toggles, one card per composition and comfortable magazine typography.
 - 22_COMBINE_CARD_READABILITY.todo - Image-edge captions, legible metadata and consistent assessment rows.
 - 21_STYLE_FAMILIES.todo - Three coherent families, untucked variants and withdrawn green ownership with historical recovery.
 - 20_GLASS_VISUAL_REFINEMENT.todo - Content-sized dialogs, coherent glass, masthead and Collection layout.

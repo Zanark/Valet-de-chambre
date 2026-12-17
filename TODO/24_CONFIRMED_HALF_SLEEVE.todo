@@ -1,0 +1,29 @@
+# Neutral garment colours and confirmed oversized half sleeves
+
+Status: IN_PROGRESS
+Milestone: Neutral silver-grey ribs, neutral charcoal half sleeves and a separately owned Oversized Half Sleeve style
+Dependencies: 09 layered illustrations; 13 pose-specific masks; 15 assessment ledger; 21 withdrawn ownership
+Purpose: Apply supplied product evidence without tinting skin or silently converting historical reference records into owned garments.
+Tasks:
+- Preserve the nine supplied product photographs only in ignored local reference storage.
+- Remove the pink cast from grey-ribbed cloth and green cast from charcoal short/outer cloth.
+- Preserve protected skin, trousers, alpha, other palettes and renderer provenance.
+- Add only the explicitly confirmed charcoal oversized half-sleeve crew neck, size unknown.
+- Provide both owned-trouser choices under Oversized Half Sleeve.
+- Provide actual distinct tucked and untucked images beside that style heading, with independent exact identities and private ratings.
+- Distinguish new owned short-sleeve identities from historical unowned reference identities.
+- Maintain assessment, recommendation, private-tool and export compatibility.
+- Maintain book/journal sources, qualify, publish and verify.
+Acceptance criteria:
+- No other half-sleeve colour or green full sleeve is inferred as inventory.
+- Garment neutralization is cloth-local, not whole-image desaturation.
+- Old saved keys, history and independent ratings remain readable.
+- The new half-sleeve hem control changes previews only until a card is selected; both hems survive save, diary edit, export and reload.
+- Product references and private local data are not deployed.
+- Approximate illustrations are not claimed as exact garment colours, fit or owner likeness.
+Completion evidence: Nine references remain private. Cloth-local correction changes36 prior previews while preserving decoded outside-mask RGBA/alpha;138 retain bytes. Two real tucked-short previews add distinct canonical identities, for176 pictures/26 sources/196 compatible identities. Final build/41 units/all59 local Edge cases pass together, including independent owned/reference and both-hem save/rating/diary/edit/export/reload paths. Public qualification remains pending; no exact fabric, fit or owner appearance approval is claimed.
+Completion log:
+- 2026-12-17 - Owner supplies neutral grey ribbed and charcoal oversized half-sleeve product photographs and explicitly confirms standalone ownership of the latter.
+- 2026-12-17 - Owner explicitly extends the heading's Tucked / Untucked variants to Oversized Half Sleeve; distinct generated imagery and identity compatibility are required, not duplicated or relabelled pictures.
+
+GitHub issue: https://github.com/Zanark/Valet-de-chambre/issues/23

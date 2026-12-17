@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parents[1]
 PUBLIC = ROOT / "public" / "editorial" / "combinations"
 PALETTE = runpy.run_path(str(ROOT / "scripts" / "render-layered-previews.py"))["COLOURS"]
 OUTERS = {name.removesuffix("-tee"): colour for name, colour in PALETTE.items()} | {
-    "brown": "#65503e", "olive": "#4d5744", "grey": "#c9cbcd",
+    "charcoal": "#484848", "brown": "#65503e", "olive": "#4d5744", "grey": "#c9cbcd",
 }
 PAPER = (225, 222, 214)
 SIZE = (600, 800)
@@ -152,6 +152,8 @@ def recolour(rgb, mask, colour):
 
 def render(args):
     destination = args.output
+    manifest_path = destination / "manifest.json"
+    previous = json.loads(manifest_path.read_text(encoding="utf-8")) if manifest_path.exists() else {}
     sources = destination / "sources"
     for folder in (sources, *(destination / mode for mode in ("long", "short", "layered"))):
         folder.mkdir(parents=True, exist_ok=True)
@@ -218,16 +220,23 @@ def render(args):
                                 "alphaOutsidePersonZero": True})
     if len(outputs) != 160 or len(checks) != 18:
         raise RuntimeError(f"Incomplete generation: {len(outputs)} outputs/{len(checks)} sources")
-    manifest = {
+    generated_sources = {record["source"] for record in checks}
+    retained_outputs = [record for record in previous.get("outputs", [])
+                        if record["path"].split("/")[0] not in ("long", "short", "layered")]
+    retained_checks = [record for record in previous.get("maskChecks", [])
+                       if record["source"] not in generated_sources]
+    manifest = previous | {
         "edition": "dynamic-poses-separated-stage-2026-12-17",
         "method": "Six generated sheets,18 pose-specific sources. Connected-person framing, source-specific chroma keys and separate cloth masks; local linear-light recolouring. No runtime generation.",
         "casting": "Prompted as fictional adult Indian male models with natural dusky/brown skin. No skin recolouring, personal likeness or fit claim.",
-        "ownership": "10 owned garments,16 base pairs. All short-sleeve colours and footwear remain unowned styling references.",
-        "outputSize": list(SIZE), "outputs": outputs, "maskChecks": checks,
+        "ownership": "Ten owned garments, sixteen base pairs. The separately owned charcoal-half-sleeve does not migrate historical short/outer reference identities. Footwear is not inventory.",
+        "outputSize": list(SIZE), "outputs": outputs + retained_outputs, "maskChecks": checks + retained_checks,
         "sourceSheetSha256": prepared["sheets"],
         "alpha": "Exact source-specific person silhouette; protected hands, hair and skin remain opaque. Background, shadow and display lighting are separate browser layers.",
     }
     (destination / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+    if destination.resolve() == PUBLIC.resolve():
+        runpy.run_path(str(ROOT / "scripts" / "refine-garment-previews.py"))["refine"](destination)
     contact = Image.new("RGB", (6 * 200, ((len(review) + 5) // 6) * 286), PAPER)
     draw = ImageDraw.Draw(contact)
     for index, (label, image) in enumerate(review):

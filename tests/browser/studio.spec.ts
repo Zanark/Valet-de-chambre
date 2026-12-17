@@ -13,8 +13,14 @@ test('fashion scores explain the current owned or reference look without changin
   const dialog = page.locator('#fashion-dialog');
   await expect(dialog).toBeVisible();
   await expect(dialog.locator('.score-components>div')).toHaveCount(5);
-  await expect(dialog).toContainText('actual half-sleeve garment and colours remain unknown');
+  await expect(dialog).toContainText('does not convert this historical reference selection into inventory');
   await expect(dialog).toContainText('base separately scores 86/100');
+  const provenance = dialog.locator('.score-provenance');
+  await expect(provenance).not.toHaveAttribute('open', '');
+  await provenance.locator('summary').focus();
+  await page.keyboard.press('Space');
+  await expect(provenance).toHaveAttribute('open', '');
+  await expect(provenance).toContainText('valet-fashion-v4-owned-short-hems');
   await page.keyboard.press('Escape');
   await expect(dialog).not.toBeVisible();
   await expect(badge).toBeFocused();
@@ -175,7 +181,7 @@ test('Combine is one wheel and keyboard-scrollable gallery with aligned portrait
     await page.setViewportSize({ width, height });
     await page.locator('.panel-tabs [data-panel=combinations]').click();
     const gallery = page.getByRole('region', { name: 'Scrollable style gallery' });
-    await expect(gallery.locator('.style-card')).toHaveCount(14);
+    await expect(gallery.locator('.style-card')).toHaveCount(10);
     await expect(gallery.locator('.style-card[hidden],[data-screen]')).toHaveCount(0);
     await expect(page.locator('.combinations select,.combinations .screen-pager')).toHaveCount(0);
     expect(await gallery.evaluate(node => node.scrollHeight > node.clientHeight + 1)).toBe(true);
@@ -209,7 +215,7 @@ test('Combine is one wheel and keyboard-scrollable gallery with aligned portrait
   }
 });
 
-test('Combine offers reviewed colour directions and preserves unendorsed historical layers', async ({ page }) => {
+test('Styles offers reviewed colour directions and preserves unendorsed historical layers', async ({ page }) => {
   await page.addInitScript(() => {
     if (!localStorage.getItem('valet-wardrobe-v1')) {
       const old = { topId: 'charcoal-tee', bottomId: 'blue-jeans', layered: true };
@@ -222,7 +228,7 @@ test('Combine offers reviewed colour directions and preserves unendorsed histori
   await expect(page.locator('#current-title')).toHaveText('Full sleeves, half sleeves');
   for (const viewport of [{ width: 1440, height: 1100 }, { width: 390, height: 844 }, { width: 320, height: 568 }, { width: 844, height: 390 }]) {
     await page.setViewportSize(viewport);
-    await page.locator('.panel-tabs [data-panel=combinations]').click();
+    await page.getByRole('navigation', { name: 'Wardrobe panels' }).getByRole('button', { name: 'Styles', exact: true }).click();
     await expect(page.locator('.combinations select,.combinations .screen-pager')).toHaveCount(0);
     const layeredFamily = page.getByRole('region', { name: 'Skater fashion', exact: true });
     await expect(layeredFamily).toHaveCount(1);
@@ -241,10 +247,10 @@ test('Combine offers reviewed colour directions and preserves unendorsed histori
       await expect(layeredFamily.locator('[aria-pressed=true]')).toHaveCount(1);
       await expect(page.locator('#look-disclosure')).toContainText('COMPLETE PALETTE UNCONFIRMED');
     }
-    await expect(page.getByRole('region', { name: 'Single-top casual', exact: true }).locator('.style-card')).toHaveCount(8);
-    await expect(page.getByRole('region', { name: 'Henley casual', exact: true }).locator('.style-card')).toHaveCount(4);
+    await expect(page.getByRole('region', { name: 'Single-top casual', exact: true }).locator('.style-card')).toHaveCount(4);
+    await expect(page.getByRole('region', { name: 'Henley casual', exact: true }).locator('.style-card')).toHaveCount(2);
     await expect(page.locator('[data-style=utility]')).toHaveCount(0);
-    for (const style of ['minimal', 'normcore', 'ribbed', 'tonal', 'texture', 'accent', 'texture-untucked', 'minimal-untucked']) {
+    for (const style of ['minimal', 'normcore', 'ribbed', 'tonal', 'texture', 'accent']) {
       const card = page.locator(`[data-style="${style}"]`);
       await (await screen(page, card)).focus();
       if (style === 'texture') await card.locator('img').dispatchEvent('load');
@@ -281,6 +287,63 @@ test('Combine offers reviewed colour directions and preserves unendorsed histori
   await expect(page.locator('#selected-look figure')).toHaveCount(2);
 });
 
+test('style-heading hem toggles change only their own cards and preserve exact selection', async ({ page }) => {
+  await page.goto('./'); await enter(page);
+  await page.setViewportSize({ width: 1440, height: 1100 });
+  await page.locator('.panel-tabs [data-panel=combinations]').click();
+  const single = page.getByRole('region', { name: 'Single-top casual', exact: true });
+  const henley = page.getByRole('region', { name: 'Henley casual', exact: true });
+  const halfSleeve = page.getByRole('region', { name: 'Oversized Half Sleeve', exact: true });
+  const skater = page.getByRole('region', { name: 'Skater fashion', exact: true });
+  const original = await page.locator('#look-photo img').getAttribute('src');
+  for (const family of [single, henley, halfSleeve]) {
+    const title = await family.locator('h3').boundingBox();
+    const controls = await family.getByRole('group').boundingBox();
+    expect(controls!.x).toBeGreaterThan(title!.x + title!.width);
+    expect(Math.abs(controls!.y + controls!.height / 2 - title!.y - title!.height / 2)).toBeLessThan(2);
+    const heading = await family.locator('.style-family-heading').boundingBox();
+    const subtitle = await family.locator('header>.combination-note').boundingBox();
+    const cards = await family.locator('.style-variants').boundingBox();
+    expect(subtitle!.y - heading!.y - heading!.height).toBeGreaterThanOrEqual(11);
+    expect(cards!.y - subtitle!.y - subtitle!.height).toBeGreaterThanOrEqual(19);
+    expect(await family.getByRole('button', { name: 'Tucked', exact: true }).evaluate(button => {
+      const style = getComputedStyle(button);
+      return { fill: style.backgroundColor, capitals: style.textTransform, radius: style.borderRadius, height: button.getBoundingClientRect().height };
+    })).toMatchObject({ fill: 'rgba(0, 0, 0, 0)', capitals: 'uppercase', radius: '0px', height: 44 });
+  }
+  await expect(skater.getByRole('group')).toHaveCount(0);
+  const skaterImages = await skater.locator('img').evaluateAll(images => images.map(image => image.getAttribute('src')));
+  const white = single.locator('[data-style=minimal]'), brown = henley.locator('[data-style=texture]');
+  await click(page, single.getByRole('button', { name: 'Untucked', exact: true }));
+  await expect(white.locator('img')).toHaveAttribute('src', /untucked\/white-tee--black-cargos/);
+  await expect(white.locator('.personal-rating')).toHaveAttribute('data-personal-rating', 'white-tee--black-cargos--untucked');
+  await expect(brown.locator('img')).toHaveAttribute('src', /long\/brown-waffle--blue-jeans/);
+  await expect(page.locator('#look-photo img')).toHaveAttribute('src', original!);
+  await click(page, white);
+  await expect(white).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('#look-photo img')).toHaveAttribute('src', /untucked\/white-tee--black-cargos/);
+  await (await screen(page, henley.getByRole('button', { name: 'Untucked', exact: true }))).focus();
+  await page.keyboard.press('Space');
+  await expect(brown.locator('img')).toHaveAttribute('src', /untucked\/brown-waffle--blue-jeans/);
+  await expect(white).toHaveAttribute('aria-pressed', 'true');
+  await click(page, single.getByRole('button', { name: 'Tucked', exact: true }));
+  await expect(white.locator('img')).toHaveAttribute('src', /long\/white-tee--black-cargos/);
+  await expect(brown.locator('img')).toHaveAttribute('src', /untucked\/brown-waffle--blue-jeans/);
+  await expect(page.locator('#look-photo img')).toHaveAttribute('src', /untucked\/white-tee--black-cargos/);
+  expect(await skater.locator('img').evaluateAll(images => images.map(image => image.getAttribute('src')))).toEqual(skaterImages);
+  await expect(page.locator('.style-card')).toHaveCount(10);
+  await expect(page.locator('.style-card button')).toHaveCount(0);
+  for (const viewport of [{ width: 320, height: 640 }, { width: 844, height: 390 }]) {
+    await page.setViewportSize(viewport);
+    for (const family of [single, henley, halfSleeve]) {
+      const button = family.getByRole('button', { name: 'Tucked', exact: true });
+      await click(page, button);
+      await expect(button).toHaveAttribute('aria-pressed', 'true');
+    }
+    await bounds(page);
+  }
+});
+
 test('Combine captions and assessment rows share image edges with readable type at every tested width', async ({ page }) => {
   await page.goto('./'); await enter(page);
   for (const viewport of [{ width: 1440, height: 1100 }, { width: 390, height: 844 }, { width: 320, height: 568 }, { width: 844, height: 390 }]) {
@@ -315,10 +378,10 @@ test('Combine captions and assessment rows share image edges with readable type 
   }
 });
 
-test('Styling never fills an empty curated lock with held pairs and cycles only explained approved looks', async ({ page }) => {
+test('Pairings never fills an empty curated lock with held pairs and cycles only explained approved looks', async ({ page }) => {
   await page.goto('./'); await enter(page);
   await click(page, page.locator('[data-garment=charcoal-tee]'));
-  await page.locator('.panel-tabs [data-panel=stylist]').click();
+  await page.getByRole('navigation', { name: 'Wardrobe panels' }).getByRole('button', { name: 'Pairings', exact: true }).click();
   await page.locator('#lock-piece').check();
   await expect(page.locator('#try-look')).toBeDisabled();
   await expect(page.locator('#recommendation')).toContainText('No matching curated pairings');
@@ -380,7 +443,8 @@ test('pose-specific masks protect skin and layers, historical masks regress and 
         }
       }
       for (const [i, [x, y]] of source.positiveSamples.entries()) {
-        if (!masks[i].data[(y * masks[i].width + x) * 4]) failures.push(`Missing dynamic cloth: ${source.source}/${i}`);
+        const mask = masks.length === 1 ? masks[0] : masks[i];
+        if (!mask || !mask.data[(y * mask.width + x) * 4]) failures.push(`Missing dynamic cloth: ${source.source}/${i}`);
       }
       if (masks.length === 2 && masks[0].data.some((value, i) => i % 4 === 0 && value > 0 && masks[1].data[i] > 0)) {
         failures.push(`Dynamic inner/outer overlap: ${source.source}`);
@@ -417,7 +481,7 @@ test('pose-specific masks protect skin and layers, historical masks regress and 
     }
     return { failures, count: manifest.outputs.length, sources: manifest.maskChecks.length };
   });
-  expect(result.failures).toEqual([]); expect(result.count).toBe(174); expect(result.sources).toBe(24);
+  expect(result.failures).toEqual([]); expect(result.count).toBe(176); expect(result.sources).toBe(26);
 });
 
 test('studio lighting moves independently without changing outfits and respects touch and reduced motion', async ({ page }) => {
@@ -634,7 +698,7 @@ test('collection scrolls through every garment with complete aligned labels and 
     await page.evaluate(() => new Promise<void>(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve()))));
     const seen = new Set<string>();
     await expect(page.locator('#inventory-pages')).toHaveCount(0);
-    await expect(page.locator('.garment-card')).toHaveCount(9);
+    await expect(page.locator('.garment-card')).toHaveCount(10);
     let dimensions: { width: number; height: number } | undefined;
     for (const garment of await page.locator('.garment-card').all()) {
       await garment.scrollIntoViewIfNeeded();
@@ -660,7 +724,7 @@ test('collection scrolls through every garment with complete aligned labels and 
       }
       await bounds(page);
     }
-    expect(seen.size).toBe(9);
+    expect(seen.size).toBe(10);
     const gallery = page.locator('#garments');
     expect(await gallery.evaluate(node => node.scrollTop)).toBeGreaterThan(0);
     await gallery.focus(); await page.keyboard.press('Home');
@@ -751,7 +815,7 @@ test('filters, keyboard selection, locked recommendations and export remain avai
   await page.goto('./'); await enter(page);
   await click(page, page.locator('[data-style=minimal]'));
   await page.locator('button[data-panel=wardrobe]').click();
-  await page.locator('[data-category=top]').click(); await expect(page.locator('.garment-card')).toHaveCount(7);
+  await page.locator('[data-category=top]').click(); await expect(page.locator('.garment-card')).toHaveCount(8);
   await page.locator('#search').fill('lilac'); await expect(page.locator('.garment-card')).toHaveCount(1);
   await (await screen(page, page.locator('[data-garment=lilac-tee]'))).focus(); await page.keyboard.press('Enter');
   await expect(page.locator('#current-title')).toHaveText('Lilac, sharply framed');

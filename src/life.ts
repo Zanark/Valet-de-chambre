@@ -33,7 +33,10 @@ const list = (v: unknown, max: number, check: (v: unknown) => boolean): boolean 
 const supportedGarments = [...wardrobe, ...historicalGarments];
 const garmentId = (v: unknown): v is string => supportedGarments.some(g => g.id === v);
 const pairKeys = new Set(outfitCombinations().map(outfitKey));
-const ownedPairKeys = new Set(outfitCombinations().filter(o => outfitMode(o) === 'long' && !o.tuck).map(outfitKey));
+// Historical base capsules stay valid; owned short hems can be retained explicitly.
+const ownedPairKeys = new Set(outfitCombinations().filter(o => outfitMode(o) !== 'layered'
+  && o.topId !== 'reference-short-tee' && (!o.tuck || (outfitMode(o) === 'short' && o.tuck === 'tucked'))
+  && !o.shortSleeveColor).map(outfitKey));
 const hex = (v: unknown): v is string => typeof v === 'string' && /^#[\da-f]{6}$/i.test(v);
 export const photoData = (v: unknown): v is string => typeof v === 'string' && v.length <= 900_000
   && /^data:image\/(?:jpeg|png|webp);base64,[A-Za-z0-9+/]+={0,2}$/.test(v);

@@ -1,0 +1,255 @@
+{
+  "generation": {
+    "calls": 2,
+    "privateCommercialInputs": false,
+    "references": [
+      "short/charcoal--black-cargos.webp",
+      "short/charcoal--blue-jeans.webp",
+      "../charcoal-half-sleeve.webp"
+    ],
+    "initial": {
+      "imageId": "sha256:63738f695bd648a8921f2742d0726be5964b6062cf9c9a38323b7379e0cef830",
+      "status": "Rejected: right elbow touched the sheet edge; explicit framing edit requested."
+    },
+    "final": {
+      "imageId": "sha256:a3418649f36d2626c9f60a17d924ad33ff98da8947f02b99f062f012c5795853",
+      "sheetSha256": "a3418649f36d2626c9f60a17d924ad33ff98da8947f02b99f062f012c5795853",
+      "status": "Two complete tucked figures, neither touching a sheet edge."
+    }
+  },
+  "records": [
+    {
+      "source": "short-tucked--charcoal-half-sleeve--black-cargos",
+      "bottom": "black-cargos",
+      "sourceBounds": [
+        49,
+        119,
+        406,
+        1215
+      ],
+      "protectedSamples": [
+        [
+          315,
+          87
+        ],
+        [
+          212,
+          301
+        ],
+        [
+          394,
+          295
+        ],
+        [
+          312,
+          309
+        ],
+        [
+          243,
+          476
+        ],
+        [
+          354,
+          756
+        ]
+      ],
+      "positiveSamples": [
+        [
+          298,
+          198
+        ],
+        [
+          304,
+          169
+        ]
+      ]
+    },
+    {
+      "source": "short-tucked--charcoal-half-sleeve--blue-jeans",
+      "bottom": "blue-jeans",
+      "sourceBounds": [
+        540,
+        151,
+        495,
+        1197
+      ],
+      "protectedSamples": [
+        [
+          323,
+          80
+        ],
+        [
+          424,
+          174
+        ],
+        [
+          187,
+          381
+        ],
+        [
+          316,
+          302
+        ],
+        [
+          344,
+          513
+        ],
+        [
+          387,
+          760
+        ]
+      ],
+      "positiveSamples": [
+        [
+          307,
+          212
+        ],
+        [
+          303,
+          158
+        ]
+      ]
+    }
+  ],
+  "edition": "owned-short-hems-2026-12-17",
+  "outputSize": [
+    600,
+    800
+  ],
+  "method": "Two new generated tucked poses, not relabelled free hems. Complete alpha-component framing with binary source silhouettes; authored source-geometry cloth regions, low-chroma connected masks, protected face/arms/hands/waist/trouser/shoe samples, neutral charcoal luminance correction only on cloth, lossless RGBA output.",
+  "canonical": "Bare charcoal-half-sleeve keys remain untucked. Explicit tuck:tucked adds --tucked and short-tucked pictures. Explicit untucked is a base-key alias. Long-sleeve defaults and historical reference keys are unchanged.",
+  "outputs": [
+    {
+      "path": "short-tucked/charcoal-half-sleeve--black-cargos.webp",
+      "sha256": "5f61b3d583dd4013f5041e8c2c3aa0776b4bc5acfa56ab73572bef361d4f817f",
+      "source": "short-tucked--charcoal-half-sleeve--black-cargos"
+    },
+    {
+      "path": "short-tucked/charcoal-half-sleeve--blue-jeans.webp",
+      "sha256": "f90dd28018031603fa55cd6de4f35f60a244d471115022a69976dd5e9e315b90",
+      "source": "short-tucked--charcoal-half-sleeve--blue-jeans"
+    }
+  ],
+  "maskChecks": [
+    {
+      "source": "short-tucked--charcoal-half-sleeve--black-cargos",
+      "bottom": "black-cargos",
+      "sourceBounds": [
+        49,
+        119,
+        406,
+        1215
+      ],
+      "protectedSamples": [
+        [
+          315,
+          87
+        ],
+        [
+          212,
+          301
+        ],
+        [
+          394,
+          295
+        ],
+        [
+          312,
+          309
+        ],
+        [
+          243,
+          476
+        ],
+        [
+          354,
+          756
+        ]
+      ],
+      "positiveSamples": [
+        [
+          298,
+          198
+        ],
+        [
+          304,
+          169
+        ]
+      ],
+      "image": "sources/short-tucked--charcoal-half-sleeve--black-cargos.webp",
+      "sourceSha256": "7bb40e5f7ecea654b5dd5b03af07f6032d712dc3a4642e9ba7f4eac2f57f753f",
+      "personMask": "sources/short-tucked--charcoal-half-sleeve--black-cargos-person.png",
+      "clothMasks": [
+        "sources/short-tucked--charcoal-half-sleeve--black-cargos-cloth.png"
+      ],
+      "personMaskSha256": "415412fdae0b5f9eff092d0e679deb961fdf172ec51006e98067151805928b5b",
+      "clothMaskSha256": "0ec20a477ec262b7a7d0bdf085cdaab6d03efe71d077c00c0b68fa212139ca34",
+      "outsideClothUnchanged": true,
+      "outsideClothRgbaSha256": "00c02fb48b4e69c3360a5ae1ccd3d426a92b7257675938fc8d46b3ae20cdb2d6",
+      "alphaSha256": "c526dc4c401662bc5a75eed871d59ec0cc377ea018b159bf91dc73ed3b2aca42",
+      "alphaOutsidePersonZero": true,
+      "hem": "tucked"
+    },
+    {
+      "source": "short-tucked--charcoal-half-sleeve--blue-jeans",
+      "bottom": "blue-jeans",
+      "sourceBounds": [
+        540,
+        151,
+        495,
+        1197
+      ],
+      "protectedSamples": [
+        [
+          323,
+          80
+        ],
+        [
+          424,
+          174
+        ],
+        [
+          187,
+          381
+        ],
+        [
+          316,
+          302
+        ],
+        [
+          344,
+          513
+        ],
+        [
+          387,
+          760
+        ]
+      ],
+      "positiveSamples": [
+        [
+          307,
+          212
+        ],
+        [
+          303,
+          158
+        ]
+      ],
+      "image": "sources/short-tucked--charcoal-half-sleeve--blue-jeans.webp",
+      "sourceSha256": "5b2d92f023e44fcad0c9cba92b429127891ae26775107c354d495d2cb3b76333",
+      "personMask": "sources/short-tucked--charcoal-half-sleeve--blue-jeans-person.png",
+      "clothMasks": [
+        "sources/short-tucked--charcoal-half-sleeve--blue-jeans-cloth.png"
+      ],
+      "personMaskSha256": "42da5717600de9f7d2005e910f111685f8b0cdae413d4757fd56cdf6eefd1e57",
+      "clothMaskSha256": "3c85d9381dddc94a7537555f6c1ff07010f4a1967ac3561d84c0387859d2747d",
+      "outsideClothUnchanged": true,
+      "outsideClothRgbaSha256": "051709c7b8315d84b0938dda1c2223fc6ba57154d7e2aef4ace95935df65c16c",
+      "alphaSha256": "dfe9e6a6639d123fe2fc9db225babf1453a98109ec2a92ef1f5a07907cb6c127",
+      "alphaOutsidePersonZero": true,
+      "hem": "tucked"
+    }
+  ],
+  "inspection": "Two generated sheets inspected: first rejected for a clipped right elbow, second accepted with full figures and visible trouser waistbands. One local four-panel contact compares both existing untucked and new tucked variants. This adds to, and does not expand claims about, the earlier correction review.",
+  "limits": "Fictional adults and approximate generated garments. Visible grid/V seam/tuck are illustrative, not exact fabric, dimensions, personal likeness or actual fit."
+}

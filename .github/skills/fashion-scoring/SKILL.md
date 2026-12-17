@@ -21,7 +21,7 @@ Do not upload private garment or person photographs to another service.
 Build a compact fact sheet for each distinct composition:
 
 - Confirmed garment IDs, descriptive colours, cuts, details and textures.
-- One long sleeve, one reference short sleeve, or two explicitly layered tops.
+- One owned long/short sleeve, one historical reference short sleeve, or two explicitly layered tops; identify the actual hem.
 - Which colours belong to the illustration rather than confirmed inventory.
 - Known trouser shape and details. Unknown size, fit, fabric weight and drape.
 - Actual user style direction and corrections, with their project-specific scope.
@@ -31,7 +31,9 @@ Build a compact fact sheet for each distinct composition:
 For the current wardrobe, half-over-full layering is a stated preference.
 The owner's rejection of a flat charcoal-led study motivates a contrast/
 character edit; it is not proof that neutrals or charcoal are inherently bad.
-No actual half-sleeve garment/colours have been supplied. Shoes, watches,
+One charcoal oversized half sleeve is explicitly confirmed, size unknown.
+It is a standalone owned record, not proof that historical reference outers
+identify that garment. Other half-sleeve colours remain unconfirmed. Shoes, watches,
 belts and model accessories are not inventory and do not earn points.
 
 ## 2. Define what is being scored
@@ -39,7 +41,7 @@ belts and model accessories are not inventory and do not earn points.
 An owned single-top pairing can receive an **owned-pairing editorial score**.
 It still is not exact fabric, personal fit or actual-wear evidence.
 
-A short-sleeve-dependent picture can receive an **illustrated-reference
+A historical reference-short-sleeve-dependent picture can receive an **illustrated-reference
 score**, visibly marked provisional for the real outfit. Score the specified
 depicted colour and construction, never assume that the owner has it. A
 colour-unknown selection currently shares a charcoal illustration; its
@@ -125,14 +127,21 @@ belongs in `src/fashion-score.ts`. Record rubric version, review date, actual
 Copilot model identity, evidence mode and input/source scope. This is a
 versioned editorial snapshot, not deterministic model inference.
 
-The current catalogue has 160 distinct illustrations and 178 compatible
-identities. Cover every illustration once, including held/manual and historical
+The current catalogue has176 distinct illustrations and196 compatible
+identities. Cover every exact composition, including held/manual and historical
 coloured references. Multiple identities may intentionally share one picture
 and score without merging their saved keys. Identify the charcoal reference
 explicitly when an unknown selection shares it.
+Resolve ownership and hem by canonical identity, not the first matching image.
+Owned short base keys are untucked; new tucked short keys use `--tucked`.
+Owned long base keys remain tucked. Review each supported hem independently;
+ties do not justify merging identities or manufacturing different totals.
 
 Expose the total and readable basis beside the existing outfit name.
-Make the breakdown and limitations keyboard-accessible. Reuse shared rendering
+Make the breakdown and limitations keyboard-accessible. Keep the primary
+dialog concise; retain detailed production history/review limits in accessible
+progressive disclosure instead of expanding the default dialog to page height.
+Reuse shared rendering
 across preview, Combine, Styling, random, saved looks and private outfit tools.
 Do not attach garment-level scores, alter saved schemas, rerank recommendations,
 change random eligibility or invalidate old capsules as a side effect.
