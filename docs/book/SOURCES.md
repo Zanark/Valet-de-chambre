@@ -28,6 +28,16 @@ images. Reference image files and raw chat are deliberately omitted from the
 public corpus; public facts are the garment descriptions and explicit V1 limits.
 No private cross-project architecture or social content is a source.
 
+S45 - Navbar interior spacing and threefold masthead, 18 December 2026,
+working source after 2c3b422: `src/editorial-ui.css`, the labelled main
+workspace in `src/main.ts`, focused geometry/keyboard scenario and the
+scroll-host-aware `viewport-helpers.ts`, `docs/EDITORIAL-ROOMS.md` section
+"Breathing room, including inside the navbar". Supports the zero-inner-
+padding diagnosis, shared inset/rhythm, true layout-space type enlargement,
+responsive lockup and short-window internal-scroll decision. One browser
+scenario is authored, not run. No current visual, browser, deployment or
+renewed PDF qualification is claimed under the owner's continuing pause.
+
 S44 - Personal eligibility before three-day variety, 18 December 2026, working
 source after 47b1075: `docs/TODAYS-PICK.md`, `src/life.ts` candidate/selection/
 recording functions, `WardrobeTools.pickToday`, `main.ts`, rating-dialog and

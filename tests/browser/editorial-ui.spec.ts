@@ -62,6 +62,66 @@ test('options support keyboard entry, Escape, outside dismissal and dialog retur
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
 });
 
+test('the enlarged masthead and every main window keep balanced breathing room without covering navigation', async ({ page }) => {
+  await page.goto('./'); await enter(page);
+  for (const viewport of [
+    { width: 1440, height: 900 }, { width: 390, height: 844 },
+    { width: 320, height: 700 }, { width: 844, height: 390 },
+  ]) {
+    await page.setViewportSize(viewport);
+    const header = await page.locator('.topbar').evaluate(node => {
+      const box = node.getBoundingClientRect();
+      const brand = node.querySelector('.wordmark')!.getBoundingClientRect();
+      const tools = node.querySelector('.header-tools')!.getBoundingClientRect();
+      const navigation = node.querySelector('.tabs')!.getBoundingClientRect();
+      return {
+        left: brand.left - box.left, right: box.right - tools.right,
+        top: brand.top - box.top, bottom: box.bottom - navigation.bottom,
+        brandRight: brand.right, toolsLeft: tools.left,
+        brandBottom: brand.bottom, toolsTop: tools.top,
+        brandWidth: brand.width, brandScrollWidth: node.querySelector('.wordmark')!.scrollWidth,
+      };
+    });
+    expect(header.left).toBeGreaterThanOrEqual(19);
+    expect(header.right).toBeGreaterThanOrEqual(19);
+    expect(header.top).toBeGreaterThanOrEqual(11);
+    expect(header.bottom).toBeGreaterThanOrEqual(11);
+    expect(header.brandScrollWidth).toBeLessThanOrEqual(header.brandWidth + 1);
+    expect(header.brandRight <= header.toolsLeft || header.brandBottom <= header.toolsTop).toBe(true);
+    for (const button of await page.locator('.topbar .tabs button').all()) {
+      await expect(button).toBeVisible();
+      expect((await button.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+    }
+    for (const [view, selector] of [
+      ['studio', '.wardrobe'], ['random', '#random-view'],
+      ['saved', '.saved-view'], ['tools', '#tools-view'],
+    ]) {
+      await page.locator(`[data-nav=${view}]`).click();
+      const padding = await page.locator(selector!).evaluate(node => {
+        const style = getComputedStyle(node);
+        return [style.paddingTop, style.paddingRight, style.paddingBottom, style.paddingLeft].map(parseFloat);
+      });
+      expect(padding.every(value => value >= 19)).toBe(true);
+      expect(new Set(padding).size).toBe(1);
+      await bounds(page);
+    }
+    if (viewport.height <= 700) {
+      const workspace = page.getByRole('main', { name: 'Wardrobe workspace' });
+      await workspace.focus(); await page.keyboard.press('End');
+      await expect.poll(() => workspace.evaluate(node => node.scrollTop)).toBeGreaterThan(0);
+      await page.keyboard.press('Home');
+      await expect.poll(() => workspace.evaluate(node => node.scrollTop)).toBe(0);
+    }
+    await openOptions(page);
+    await page.locator('#about-button').click();
+    const dialog = page.locator('#about-dialog');
+    await expect(dialog).toBeVisible();
+    expect(await dialog.evaluate(node => parseFloat(getComputedStyle(node).paddingLeft))).toBeGreaterThanOrEqual(19);
+    await page.keyboard.press('Escape');
+    await page.locator('[data-nav=studio]').click();
+  }
+});
+
 test('0%, default 100% and 200% change only glass strength and survive reloads in both themes', async ({ page }) => {
   await page.goto('./'); await enter(page);
   for (const theme of ['light', 'dark'] as const) {

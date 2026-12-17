@@ -9,6 +9,13 @@ Tasks:
 Acceptance criteria: Evidence and human approval stay separate.
 Completion evidence: This ledger is perpetual, excluded from feature issue sync.
 Completion log:
+- 2026-12-18 - Corrected the navbar's zero interior padding independently
+  from outer shell gutters. Shared 20–40px insets and 16–28px rhythm now
+  span panels/windows; masthead type grows threefold with responsive reflow.
+  Short windows keep a keyboard-focusable internal workspace scroll rather
+  than shrinking every control. One browser scenario authored, not run.
+  Book S45 and the next journal scene preserve the explicit correction;
+  application validation, deployment monitoring and PDF review stay paused.
 - 2026-12-18,01:20 IST - Today's Pick now applies explicit personal1–2
   vetoes before best-effort three-day recency. Unrated/3–5 owned catalogue
   looks, both hems and owned layers participate without rewriting AI scores.

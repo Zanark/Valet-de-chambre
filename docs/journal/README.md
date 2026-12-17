@@ -5,9 +5,14 @@ It preserves the actual brief, attempts, failures, decisions and limits as a
 readable project story for later video-script research.
 
 Canonical editable input: [manuscript.json](manuscript.json).
-The working manuscript now contains forty-seven entries, cutoff
-2026-12-18T01:20:20.556738+05:30, edition v31-a-pick-that-listens.
-The newest scene follows explicit personal-rating exclusions and best-effort
+The working manuscript now contains forty-eight entries, cutoff
+2026-12-18T01:39:29.478414+05:30, edition v32-room-to-breathe.
+The newest scene follows the owner's left-hugging logo screenshot into
+balanced interior gutters, a threefold masthead and responsive breathing room.
+Short windows scroll within the keyboard-focusable workspace instead of
+squeezing the controls. One focused browser scenario is authored, not run.
+
+The preceding scene follows explicit personal-rating exclusions and best-effort
 three-day variety into Today's Pick. Hard dislikes precede soft recency; issued
 suggestions are not wears, unknown ratings fail closed, and quota-only history
 is visibly temporary. Source and regressions are authored, not executed.

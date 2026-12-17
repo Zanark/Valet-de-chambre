@@ -75,7 +75,15 @@ export async function bounds(page: Page): Promise<void> {
     for (const root of roots) {
       if (!root.checkVisibility()) continue;
       const box = root.getBoundingClientRect();
-      if (box.left < -1 || box.top < -1 || box.right > innerWidth + 1 || box.bottom > innerHeight + 1) return `${root.id || root.className}: outside viewport`;
+      const workspace = root.closest<HTMLElement>('.editorial-ui .issue-shell main');
+      const scrolls = workspace && getComputedStyle(workspace).overflowY === 'auto'
+        && workspace.scrollHeight > workspace.clientHeight;
+      if (scrolls) {
+        const host = workspace.getBoundingClientRect();
+        if (host.top < -1 || host.bottom > innerHeight + 1) return 'scrolling workspace: outside viewport';
+      }
+      if (box.left < -1 || box.right > innerWidth + 1
+        || (!scrolls && (box.top < -1 || box.bottom > innerHeight + 1))) return `${root.id || root.className}: outside viewport`;
       if ((!['garments', 'combination-pages'].includes(root.id) && root.scrollHeight > root.clientHeight + 1) || root.scrollWidth > root.clientWidth + 1) return `${root.id || root.className}: ${root.scrollWidth}x${root.scrollHeight} exceeds ${root.clientWidth}x${root.clientHeight}`;
     }
     return '';

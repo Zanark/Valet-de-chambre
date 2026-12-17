@@ -1084,6 +1084,37 @@ fixture means a person has worn or accepted it. Current source and six
 unit/three browser cases are authored under the existing qualification pause.
 See S44 and [the focused policy](../../TODAYS-PICK.md).
 
+### An outside gutter does not pad the glass
+
+The next screenshot points to the wordmark touching the left edge of its
+navbar. An outside page gutter cannot fix this: it moves the glass and its
+contents together. The active `.topbar` had zero inner padding. The correction
+gives surfaces their own shared 20–40px inset and a separate 16–28px rhythm.
+Collection, tools, Saved, Today's Pick and dialogs can now agree on the same
+interior edge without changing the glass-strength preference. S45 records
+the source boundary.
+
+The owner also explicitly requests a threefold logo. Increase actual type
+from 25px to 75px on desktop, then let layout reserve its larger width and
+height. A visual `scale(3)` would leave the old layout footprint and paint
+letters over the navigation. **Changed condition:** a narrow phone cannot
+fit the same line. Reflow the brand into two deliberate rows, arrange the
+navigation in two columns and retain separate theme/burger controls.
+The smallest widths scale type down rather than clipping its last letters.
+
+**Prediction:** what should change first when the window becomes too short:
+the person's control targets or the content's scrolling boundary? Here the
+answer is the boundary. The named workspace becomes internally scrollable
+below the fixed header at short heights, retaining useful view height and
+keyboard access. This keeps generous insets without pretending every view
+fits every rectangle. A geometry assertion must still reject horizontal
+overflow and an offscreen scroll host; content below an intentionally
+scrollable fold is not itself an overflow bug.
+
+The focused four-viewport regression source checks actual inset geometry,
+navigation reachability, keyboard scrolling and a dialog, not just class
+names. It remains unexecuted during the owner's existing validation pause.
+
 ## Six views, one consistent vocabulary
 
 `WardrobeTools` owns the tools' state, transient form/result state, asynchronous

@@ -31,9 +31,48 @@ allowing the experiment to erase their contrast.
 
 Left-hand panel edges are square; the outfit desk stays rounded. Scrollbars
 are hidden without disabling native wheel, touch or keyboard scrolling.
-The wordmark keeps its existing responsive type sizes in a single line.
+The initial wordmark retained its previous type sizes on one line; the
+subsequent spacing correction below explicitly supersedes that treatment.
 The hero keeps a title, compact assessments, short styling line and one
 honest illustration disclosure; garment names already live in the rail.
+
+## Breathing room, including inside the navbar
+
+The owner's next screenshot exposed the wordmark touching the navbar's left
+edge. The shell's outside margin was not inner padding: the active `.topbar`
+rule still set `padding:0`. Increasing only the page gutter would therefore
+move the entire glass rectangle without fixing its cramped contents.
+
+The correction establishes a shared responsive inset of 20–40px and a
+16–28px rhythm in `editorial-ui.css`. The navbar has symmetric inner gutters;
+Collection, Styles, Pairings, Saved, Today's Pick, tools and dialogs share
+the inset. Cards have 16px of interior room, and forms/preview captions use
+the same spacing vocabulary. This does not change glass alpha or fade text.
+Sharp option panels and the rounded preview remain deliberate.
+
+The owner also explicitly requests a three-times larger logo. The desktop
+wordmark therefore grows from 25px to 75px, the usual phone size from 18px
+to 54px, and the short-window size from 16px toward 48px. The narrowest
+viewports scale down enough to fit. Reflow actual type and grid tracks
+instead of `transform:scale(3)`, which would paint over neighbouring controls
+without reserving space. Wide headers keep the full wordmark together;
+phones use an intentional two-line lockup and two-column navigation.
+The theme and burger remain separate accessible controls.
+
+Larger type and generous insets cannot coexist with an arbitrarily short
+fixed content area. At heights up to 700px, the named, keyboard-focusable
+workspace scrolls internally and views retain a usable minimum height.
+The header stays outside that scroll; native gallery scrolling remains.
+Hidden scrollbar chrome does not remove wheel, touch or keyboard access.
+The menu is bounded to the viewport rather than shifted outward on phones.
+
+One focused browser scenario is authored for desktop, phone, narrow phone
+and landscape insets, reachable navigation, non-overlap, keyboard workspace
+scrolling and dialog padding. The shared geometry fixture now recognizes
+content legitimately clipped by that bounded scroll host, while retaining
+horizontal overflow and scroll-host bounds checks. No application/browser
+checks or deployment monitoring have resumed; this is source, not a new
+visual acceptance receipt.
 
 ## Fifty-two current pictures
 

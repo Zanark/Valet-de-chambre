@@ -1,4 +1,6 @@
 .editorial-ui {
+  --editorial-gutter: clamp(20px, 2.4vw, 40px);
+  --editorial-gap: clamp(16px, 1.8vw, 28px);
   --glass-fill: rgb(244 240 232 / clamp(0, calc(.64 * var(--editorial-surface-strength, 1)), 1));
   --glass-edge: rgb(255 255 255 / clamp(0, calc(.18 * var(--editorial-surface-strength, 1)), 1));
   --glass-sheen: rgb(255 255 255 / clamp(0, calc(.08 * var(--editorial-surface-strength, 1)), 1));
@@ -7,6 +9,187 @@
   --glass-action: rgb(255 255 255 / clamp(0, calc(.3 * var(--editorial-surface-strength, 1)), 1));
   --glass-selected: rgb(120 59 59 / clamp(0, calc(.12 * var(--editorial-surface-strength, 1)), 1));
   --editorial-shadow: 0 8px 26px rgb(23 23 21 / .07);
+}
+
+.editorial-ui .issue-shell {
+  padding-inline: var(--editorial-gutter);
+}
+
+.editorial-ui .topbar {
+  flex: 0 0 auto;
+  height: auto;
+  padding: 24px var(--editorial-gutter);
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: auto auto;
+  grid-template-areas: "brand tools" "navigation navigation";
+  align-items: center;
+  gap: var(--editorial-gap);
+}
+
+.editorial-ui .topbar a.wordmark {
+  grid-area: brand;
+  font-size: 75px;
+  line-height: 1.1;
+  padding: 0;
+  max-width: 100%;
+}
+
+.editorial-ui .topbar .tabs {
+  grid-area: navigation;
+  justify-self: stretch;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  gap: 12px var(--editorial-gap) !important;
+}
+
+.editorial-ui .topbar .tabs button {
+  min-height: 44px;
+  padding: 12px 8px !important;
+}
+
+.editorial-ui .topbar .tabs button.selected::after {
+  bottom: 0;
+}
+
+.editorial-ui .topbar .header-tools {
+  grid-area: tools;
+  gap: 16px;
+}
+
+.editorial-ui .issue-shell main {
+  padding-block: var(--editorial-gap);
+  gap: var(--editorial-gap);
+}
+
+.editorial-ui .workspace {
+  grid-template-rows: auto minmax(0, 1fr);
+  column-gap: var(--editorial-gap);
+}
+
+.editorial-ui .panel-tabs {
+  padding: 8px var(--editorial-gutter);
+  gap: var(--editorial-gap);
+  flex-wrap: wrap;
+}
+
+.editorial-ui :is(.wardrobe, .combinations, .stylist, .saved-view, #tools-view, #random-view) {
+  padding: var(--editorial-gutter);
+  gap: var(--editorial-gap);
+}
+
+.editorial-ui :is(.tool-content, .tool-fields, .tool-form, .tool-spread, .random-copy) {
+  gap: var(--editorial-gap);
+}
+
+.editorial-ui :is(#garments .garment-card, #combination-pages .style-card, .saved-card, .tool-card) {
+  padding: 16px;
+  gap: 16px;
+}
+
+.editorial-ui .outfit-desk > .outfit-caption {
+  padding: var(--editorial-gap) var(--editorial-gutter) 12px;
+}
+
+.editorial-ui .outfit-desk > .look-bottom {
+  padding: 0 var(--editorial-gutter) var(--editorial-gutter);
+  gap: var(--editorial-gap);
+}
+
+.editorial-ui .selection-rail {
+  padding: var(--editorial-gap) 16px;
+  gap: var(--editorial-gap);
+}
+
+.editorial-ui :is(dialog[open], #fashion-dialog, #personal-rating-dialog) {
+  padding: var(--editorial-gutter);
+  gap: var(--editorial-gap);
+  max-width: calc(100vw - 2 * var(--editorial-gutter));
+  max-height: calc(100dvh - 2 * var(--editorial-gutter));
+}
+
+@media (max-width: 1100px) and (min-height: 501px) {
+  .editorial-ui .topbar {
+    grid-template-areas: "brand brand" "navigation tools";
+  }
+
+  .editorial-ui .topbar a.wordmark {
+    flex-wrap: wrap;
+    width: auto;
+  }
+}
+
+@media (max-width: 600px) {
+  .editorial-ui .topbar {
+    padding-block: 20px;
+    grid-template-areas: "brand brand" "navigation tools";
+  }
+
+  .editorial-ui .topbar a.wordmark {
+    display: grid;
+    grid-template-columns: auto auto;
+    gap: 4px .14em;
+    width: max-content;
+    font-size: clamp(42px, 13.85vw, 54px);
+  }
+
+  .editorial-ui .topbar a.wordmark > .brand-valet {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    justify-self: start;
+  }
+
+  .editorial-ui .topbar a.wordmark > small {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .editorial-ui .topbar a.wordmark > .brand-chambre {
+    grid-column: 2;
+    grid-row: 2;
+  }
+
+  .editorial-ui .topbar .tabs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px 12px !important;
+  }
+
+  .editorial-ui .topbar .tabs button {
+    white-space: normal;
+    text-align: left;
+  }
+
+  .editorial-ui .topbar .header-tools {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .editorial-ui .workspace {
+    column-gap: 0;
+  }
+}
+
+@media (max-height: 500px) {
+  .editorial-ui .topbar {
+    padding-block: 12px;
+    gap: 12px var(--editorial-gap);
+  }
+
+  .editorial-ui .topbar a.wordmark {
+    font-size: clamp(36px, 13.85vw, 48px);
+  }
+}
+
+@media (max-height: 700px) {
+  .editorial-ui .issue-shell main {
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .editorial-ui :is(#studio-view, #random-view, .saved-view, #tools-view) {
+    flex-shrink: 0;
+    min-height: 480px;
+  }
 }
 
 [data-theme=dark] .editorial-ui,
@@ -57,13 +240,13 @@
   margin: 0 .08em;
 }
 
-.editorial-ui :is(#garments, #combination-pages, #selected-look) {
+.editorial-ui :is(.issue-shell main, #garments, #combination-pages, #selected-look) {
   scrollbar-width: none;
   scrollbar-gutter: auto;
   -ms-overflow-style: none;
 }
 
-.editorial-ui :is(#garments, #combination-pages, #selected-look)::-webkit-scrollbar {
+.editorial-ui :is(.issue-shell main, #garments, #combination-pages, #selected-look)::-webkit-scrollbar {
   display: none;
   width: 0;
   height: 0;
@@ -105,11 +288,11 @@
   top: calc(100% + 10px);
   right: 0;
   z-index: 3;
-  width: min(320px, calc(100vw - 32px));
-  max-height: calc(100dvh - 112px);
+  width: min(360px, calc(100vw - 4 * var(--editorial-gutter)));
+  max-height: min(60dvh, 520px);
   overflow: auto;
   overscroll-behavior: contain;
-  padding: 18px;
+  padding: var(--editorial-gutter);
   border: 1px solid var(--glass-edge);
   border-radius: 12px;
   background: var(--page);
@@ -180,12 +363,8 @@
 }
 
 @media (max-width: 600px) {
-  .editorial-ui .header-tools {
-    gap: 4px;
-  }
-
   .editorial-ui .editorial-menu-panel {
-    right: -60px;
+    right: 0;
   }
 }
 

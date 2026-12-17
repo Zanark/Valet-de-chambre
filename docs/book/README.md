@@ -6,7 +6,13 @@ Read [the last reviewed offline HTML edition](editions/v2-magazine/index.html) o
 [printable PDF](editions/v2-magazine/wardrobe-engineering.pdf). The
 [original V1 edition](editions/v1-reviewed/index.html) remains unchanged.
 
-The latest source-only addition puts explicit personal dislikes before
+The latest source-only addition follows the owner's cramped-navbar screenshot:
+shared inner gutters, threefold real masthead type, responsive reflow and a
+keyboard-scrollable short-window workspace. Chapter 6/S45 distinguishes
+outer margin, surface padding and actual layout footprint. Source and one
+focused browser scenario are authored, not newly qualified.
+
+The preceding source-only addition puts explicit personal dislikes before
 best-effort three-day variety in Today's Pick. Chapter 6/S44 separates hard
 eligibility, soft cooldown and private suggestion history from actual wear;
 AI assessments and saved identities remain unchanged. No new application,

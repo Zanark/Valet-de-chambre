@@ -107,7 +107,7 @@ app.innerHTML = `
       </nav>
       <div class="header-tools"><button id="about-button" class="text-button">Editor's note</button><button id="export-data" class="text-button" aria-label="Export my data" aria-haspopup="dialog" title="Export my data"><span>Export data </span><b aria-hidden="true">&darr;</b></button><button id="theme" class="sunrise-toggle" aria-label="Switch to dark theme"></button></div>
     </header>
-    <main>
+    <main tabindex="0" aria-label="Wardrobe workspace">
       <div id="storage-notice" class="notice" role="status" hidden></div>
       <div id="studio-view">
         <div class="workspace">

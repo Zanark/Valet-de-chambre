@@ -15,6 +15,7 @@ FILES = ["01_WARDROBE_STUDIO.todo", "02_DOCUMENTATION.todo", "03_DEPLOYMENT.todo
 FILES.append("27_EDITORIAL_ROOM_SHOOTS.todo")
 FILES.append("28_SUNRISE_THEME.todo")
 FILES.append("29_PERSONAL_DAILY_PICKS.todo")
+FILES.append("30_EDITORIAL_SPACING.todo")
 
 
 def gh(*arguments):

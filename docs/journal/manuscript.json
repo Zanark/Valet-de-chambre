@@ -3,11 +3,11 @@
   "title": "A wardrobe, not a shopping list",
   "subtitle": "From a fitting room to a single-screen wardrobe",
   "author": "Valet de chambre development notebook",
-  "edition": "v31-a-pick-that-listens",
+  "edition": "v32-room-to-breathe",
   "audience": "private-local",
   "displayOffset": "+05:30",
-  "cutoff": "2026-12-18T01:20:20.556738+05:30",
-  "scopeNote": "The thirty-first notebook records the explicit Today's Pick policy: personal1–2-star looks are excluded, unrated/3–5 owned looks stay eligible and three-day variety is best effort. It follows hard eligibility before soft recency into private suggestion history, no disliked fallback, fail-closed unreadable ratings and visible quota-only history. The newest scene is the actual01:20:20 authoring observation, not an invented request time. The earlier sunrise and room-production scenes remain historical. AI assessments, saved keys and actual-wear records are not rewritten. Focused regression source is authored, not run; app qualification, deployment observation and renewed PDF production/review remain owner-deferred. Private rating examples, product originals, snapshots, context and credentials stay excluded; no personal appearance approval is inferred.",
+  "cutoff": "2026-12-18T01:39:29.478414+05:30",
+  "scopeNote": "The thirty-second notebook follows the owner's left-hugging logo screenshot into balanced inner gutters, more room across the magazine and a three-times larger masthead. The newest scene uses the actual 01:39:29 source-authoring observation, not an invented request time. It preserves the difference between outer gutter and surface padding, real type growth versus painted scaling, responsive reflow and short-window workspace scrolling. The previous personal-pick, sunrise and room scenes remain historical. Private state and generated garments are unchanged by this layout correction. Focused regression sources are authored, not executed; application qualification, deployment observation and renewed PDF production/review remain owner-deferred. Private screenshots, rating examples, originals, context and credentials stay excluded; no visual acceptance is inferred.",
   "sources": [
     {"id": "todays-pick", "path": "docs/TODAYS-PICK.md", "description": "Explicit rating thresholds and best-effort three-day variety; owned catalogue eligibility, preserved private identities, issued-suggestion history, read/conflict/quota/empty-state boundaries and paused qualification."},
     {"id": "sunrise-theme", "path": "TODO/28_SUNRISE_THEME.todo", "description": "Explicit Career OS sunrise/sunset request, actual read-only source revision and adaptation boundaries; regression authoring without paused application/release qualification."},
@@ -43,6 +43,7 @@
     {"id": "layered", "path": "docs/LAYERED-COLLECTION.md", "description": "Three owned textured tops, layered styling, actual source/mask attempts, capacity fixes, future casting and bounded qualification."}
   ],
   "coverage": [
+    {"sourceId": "room-scenes", "locator": "Breathing room, including inside the navbar", "entryIds": ["vdc-room-to-breathe"], "note": "Include the owner's explicit cramped left-edge screenshot correction, uniform padding/breathing-room request and three-times larger logo. Explain active zero navbar padding despite an outer shell gutter, shared surface insets/rhythm, real font enlargement with layout space, phone lockup/navigation reflow and keyboard-reachable internal scrolling in short windows. Preserve sharp left/rounded preview and separate glass controls. One four-viewport browser scenario and the bounded scroll-host geometry adjustment are authored, not run; no new application, deployment, PDF or owner visual acceptance claim."},
     {"sourceId": "todays-pick", "locator": "What can appear; Three-day variety; Persistence and failures", "entryIds": ["vdc-a-pick-that-listens"], "note": "Include the actual1–2 exclusion/unrated and3–5 inclusion request and best-effort three-day variety without publishing private rating examples. Explain expanded owned catalogue versus the old curated random draw, hard veto before soft recency, canonical owned aliases without changing saved ratings, separate hems, same-day/prior-three-day history, labelled unavoidable repeats and honest no-choice. Preserve old backups, transaction/reload limits, fail-closed unreadable/stale ratings, visit-only quota warning and actual wear separation. Six unit/three browser cases are authored, not executed; no new application, deployment, PDF or human acceptance claim."},
     {"sourceId": "sunrise-theme", "locator": "Purpose, tasks, acceptance and completion log", "entryIds": ["vdc-the-sun-moves-again"], "note": "The owner selects the actual Career OS animated theme button and smooth shift. Read current source rather than assuming old CSS-only examples:1200ms orbit plus1400ms veil. Include interrupted-angle recovery, latest persisted choice, reduced-motion/forced-color snapping, no hydration replay and untouched private wardrobe state. Only VALET changed. No app execution, new browser render, deployment observation or PDF production is claimed."},
     {"sourceId": "room-scenes", "locator": "The new direction; Fifty-two current pictures; Actual attempts and production boundary", "entryIds": ["vdc-the-wardrobe-gets-a-room"], "note": "Include the direct sharp-left/rounded-right, burger except sun/moon, single-line masthead, hidden scrollbar,0–200% glass-only tint and shorter-caption requests. Trace all52 owned photos to13 retained generated sheets; retain the rejected blurred detached draft and mistaken Henley outer corrected through product-conditioned generation. Keep commercial originals private, generated rooms distinct from actual-wear photography, legacy unowned art/history separate, aspect preservation and whole-image gutter extension explicit. Do not invent application tests, watched deployment, renewed PDF review or owner appearance acceptance."},
@@ -81,6 +82,25 @@
     {"sourceId": "layered", "locator": "What changed; images and actual attempts; state and capacity; qualification; publication", "entryIds": ["vdc-layered-live", "vdc-layered-collection"], "note": "Include unknown new sizes, inner/outer ownership distinction, four actual generation calls, lost brown sleeves, dark chroma holes, corrected fixtures, enlarged private capacities, new model preference, local qualification and later exact-source publication. Preserve the earlier entry's uncertainty and distinguish owner acceptance."}
   ],
   "entries": [
+    {
+      "id": "vdc-room-to-breathe",
+      "when": "2026-12-18T01:39:29.478414+05:30",
+      "heading": "Room to breathe",
+      "paragraphs": [
+        "The next correction was visible in a tiny crop: VALET sat almost against the left edge of its own glass navbar. The owner wanted proper padding on both sides, the same breathing room in the other windows, and a logo three times larger. The image made the distinction clear. Space outside a panel is not space inside it.",
+        "The page already had an outer gutter, but the active navbar still had zero interior padding. Moving the whole bar farther from the screen edge would have left the letters just as cramped against the glass. The correction instead gives the surfaces a shared inset, then applies a separate rhythm to controls, forms and cards. Collection, the recommendation window, saved looks, tools and dialogs now follow that same vocabulary rather than a trail of smaller compact overrides.",
+        "A larger logo also needs somewhere to live. Scaling only its painted image would have left its old footprint in the grid and sent the larger letters across neighbouring buttons. The actual type grows instead, and the header reserves more room. Wide screens can retain the complete wordmark; a phone gets a deliberate two-line lockup and two-column navigation. The sun and moon control and the burger remain separate.",
+        "The uncomfortable edge case is a short window. Larger branding, generous padding and unchanged content cannot all fit inside the old rectangle by assertion. The workspace therefore gains an internal keyboard-accessible scroll at short heights, while the header stays outside it. This keeps controls reachable without shrinking the whole magazine back into the compact treatment the owner just rejected.",
+        "The focused browser scenario is written to inspect real insets, reachable navigation, non-overlap, keyboard scrolling and a dialog across four viewport shapes. It has not been run. The owner's existing pause on application validation and deployment monitoring still applies, so this notebook records the source correction without presenting it as a new visual acceptance."
+      ],
+      "evidence": [
+        {"sourceId": "room-scenes", "locator": "Breathing room, including inside the navbar"}
+      ],
+      "capabilities": [
+        {"state": "implemented", "text": "Shared responsive surface gutters, more generous cards/forms, threefold masthead type with responsive reflow and a keyboard-scrollable workspace in short windows."},
+        {"state": "planned", "text": "Run the authored geometry/keyboard checks and resume application/release/PDF qualification after the owner ends the continuing pause."}
+      ]
+    },
     {
       "id": "vdc-a-pick-that-listens",
       "when": "2026-12-18T01:20:20.556738+05:30",
