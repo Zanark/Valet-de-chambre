@@ -1,6 +1,6 @@
 # Personal outfit ratings
 
-Status: IN_PROGRESS
+Status: DONE
 Milestone: Keep the owner's taste separate from the Copilot fashion score
 Dependencies: Completed 06 and 15; reuse private storage and existing outfit identities.
 Purpose: Let the owner rate, edit and unrate individual recommendations without
@@ -31,5 +31,11 @@ Completion log:
   Personal 1-5 is an implementation choice, independent of the 100-point AI edit.
 - 2026-12-17 - Implemented exact-key private ratings and bounded failure/backup
   coverage. Publication and appearance acceptance are not inferred.
+- 2026-12-17, 16:08 IST - Sourceffabb0e6ef1eeec61080f3ea40e29aebe512b3f8
+  passes exact hosted50031877503/Pages and all44 independent public Edge
+  cases in one run. Eight selected served runtime/reference resources match
+  the actual300-file Linux artifact, SHA256
+  12681777a68c5631b11fb082c7e38829f201af3aad7a65b563302c7382c2fd87.
+  Delivery meets the criteria above; human acceptance/PDF review remain separate.
 
 GitHub issue: https://github.com/Zanark/Valet-de-chambre/issues/16

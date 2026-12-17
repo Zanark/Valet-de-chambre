@@ -41,6 +41,10 @@ are unchanged. The receipt records the real compact-preview regression and
 separate disposable Edge launch failure, then final build/30 units/all44
 local Edge cases passing together. Public qualification is not inferred from
 those local checks. No new image or PDF review is claimed.
+The later sourceffabb0e6ef1eeec61080f3ea40e29aebe512b3f8 passes exact
+hosted50031877503/Pages, all44 independent public Edge cases together and
+eight selected served resources against its actual300-file Linux artifact.
+The linked receipt records the archive hash and exact bounded comparison.
 
 S30 - Continuous Combine gallery and studio correction, 17 December 2026:
 `src/main.ts` Combine markup/pager removal, `src/viewport.css` native gallery

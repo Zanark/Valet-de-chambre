@@ -87,3 +87,21 @@ No new generated imagery, image inspection, owner appearance approval or renewed
 book/journal PDF review is claimed; the earlier reviewed editions are preserved.
 
 Live destination: https://zanark.github.io/Valet-de-chambre/
+
+## Exact-source public qualification
+
+The pending local checkpoint above was followed by source
+`ffabb0e6ef1eeec61080f3ea40e29aebe512b3f8`, successful hosted build and
+Pages deployment [50031877503](https://github.com/Zanark/Valet-de-chambre/actions/runs/50031877503).
+All **44 independent public Edge cases** pass together, including all six
+personal-rating cases, the existing private workflows and all 160 preview
+decodes. Disposable browser contexts do not read or modify the owner's data.
+
+The actual successful Linux Pages archive contains 300 files, SHA256
+`12681777a68c5631b11fb082c7e38829f201af3aad7a65b563302c7382c2fd87`.
+Eight selected served resources match that artifact: index, compiled JavaScript
+and CSS, three provenance/manifest documents and two representative unchanged
+previews. This is a bounded eight-resource comparison, not a new all-image
+hash comparison or visual review. Evidence cutoff:
+`2026-12-17T16:08:50.794654+05:30`. Human acceptance and deferred PDF review
+remain separate from delivery.
