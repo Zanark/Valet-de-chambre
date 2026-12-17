@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { describeOutfit, outfitCombinations, outfitImage, outfitKey, outfitMode, ownedCombinations, randomRecommendation, recommendations, shortSleeveReference, validOutfit, wardrobe } from '../src/wardrobe';
 import { fashionDirections } from '../src/fashion';
+import { fashionReview, scoreBadge, scoreBreakdown, scoreRubric } from '../src/fashion-score';
 import { initialPreferences, loadPreferences, savePreferences } from '../src/storage';
 import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
@@ -110,6 +111,50 @@ describe('owned inventory and pairings', () => {
     for (const output of manifest.outputs) {
       expect(createHash('sha256').update(readFileSync(new URL(output.path, directory))).digest('hex')).toBe(output.sha256);
     }
+  });
+});
+
+describe('Copilot-authored fashion reviews', () => {
+  it('covers every compatible identity and all160 illustrations with bounded explained component scores', () => {
+    const looks = outfitCombinations(), reviews = looks.map(fashionReview);
+    expect(looks).toHaveLength(178);
+    expect(new Set(reviews.map(review => review.image)).size).toBe(160);
+    for (const [i, review] of reviews.entries()) {
+      expect(review.points).toHaveLength(5);
+      review.points.forEach((value, part) => {
+        expect(Number.isInteger(value)).toBe(true);
+        expect(value).toBeGreaterThanOrEqual(0);
+        expect(value).toBeLessThanOrEqual(scoreRubric[part].maximum);
+      });
+      expect(review.total).toBe(review.points.reduce((sum, value) => sum + value, 0));
+      expect(review.note.length).toBeGreaterThan(80);
+      expect(review.reference).toBe(outfitMode(looks[i]) !== 'long');
+      expect(scoreBadge(looks[i])).toContain(`${review.total}<small>/100`);
+    }
+  });
+  it('scores the pictured unknown-outer alias without inventing ownership or replacing historical keys and ranks', () => {
+    const base = { topId: 'white-tee', bottomId: 'black-cargos' };
+    const unknown = { ...base, layered: true }, old = { ...base, shortSleeveColor: 'charcoal' as const };
+    expect(fashionReview(base)).toMatchObject({ total: 86, reference: false });
+    expect(fashionReview(unknown)).toMatchObject({ total: 91, reference: true });
+    expect(fashionReview(unknown)).toEqual(fashionReview(old));
+    expect(outfitKey(unknown)).not.toBe(outfitKey(old));
+    expect(scoreBreakdown(outfitImage(unknown))).toContain('actual half-sleeve garment and colours remain unknown');
+    expect(scoreBreakdown(outfitImage(unknown))).toContain('base separately scores 86/100');
+    expect(describeOutfit(unknown)).toMatchObject({ score: 0, status: 'unconfirmed' });
+    expect(recommendations()).toHaveLength(12);
+    expect(recommendations()[0]).toMatchObject({ topId: 'red-tee', score: 12 });
+    expect(fashionReview({ topId: 'brown-waffle', bottomId: 'blue-jeans' }).total).toBe(92);
+  });
+  it('assesses outer changes and low-definition layers independently and refuses unsupported inputs', () => {
+    const base = { topId: 'white-tee', bottomId: 'black-cargos' };
+    const graphic = fashionReview({ ...base, shortSleeveColor: 'charcoal' });
+    const sameColour = fashionReview({ ...base, shortSleeveColor: 'white' });
+    expect(graphic.total).toBeGreaterThan(sameColour.total);
+    expect(sameColour.total).toBeLessThan(fashionReview(base).total);
+    expect(fashionReview({ topId: shortSleeveReference.id, bottomId: base.bottomId, layered: false }).reference).toBe(true);
+    expect(() => fashionReview({ ...base, topId: 'missing' })).toThrow('valid wardrobe');
+    expect(() => scoreBreakdown('combinations/long/missing')).toThrow('No reviewed fashion score');
   });
 });
 

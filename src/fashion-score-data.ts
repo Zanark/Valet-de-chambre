@@ -1,0 +1,210 @@
+import type { ShortSleeveColor } from './wardrobe';
+
+export const scoreEdition = {
+  version: 'valet-fashion-v1',
+  reviewed: '2026-12-17',
+  reviewer: 'Copilot / gpt-6.1-sol',
+  evidence: 'Metadata-led editorial assessment of described garments and specified illustration palettes; not a new visual inspection of all 160 images.',
+  source: '70a56941018b60c30d65b265cfb1cd3db3006ae4',
+} as const;
+
+export const scoreRubric = [
+  { name: 'Colour relationship', maximum: 30 },
+  { name: 'Value & focal hierarchy', maximum: 20 },
+  { name: 'Silhouette & layering', maximum: 20 },
+  { name: 'Texture & detail', maximum: 15 },
+  { name: 'Style & character', maximum: 15 },
+] as const;
+
+export type Rating = readonly [number, number, number, number, number];
+type Entry = readonly [Rating, string];
+type Pair = { black: Entry; denim: Entry };
+type Eight<T> = readonly [T, T, T, T, T, T, T, T];
+
+export const outerOrder = ['charcoal', 'white', 'sand', 'lilac', 'red', 'brown', 'olive', 'grey'] as const;
+
+export const longReviews: Record<ShortSleeveColor, Pair> = {
+  charcoal: {
+    black: [[20, 7, 16, 7, 6], 'The restrained dark silhouette is coherent, but smooth charcoal and black lack enough value or surface separation for this character-led edit.'],
+    denim: [[23, 12, 16, 8, 8], 'Washed blue separates somewhat from the charcoal top; the familiar muted pairing still lacks the focal colour or texture preferred in this edit.'],
+  },
+  white: {
+    black: [[28, 19, 17, 10, 12], 'White against black gives a precise graphic focal area and clear casual proportions. Cargo detail carries the otherwise simple surfaces; originality is modest.'],
+    denim: [[27, 17, 17, 10, 12], 'The white upper half reads cleanly against washed blue and relaxed denim. It is intentionally straightforward rather than a texture-rich statement.'],
+  },
+  sand: {
+    black: [[27, 18, 17, 10, 13], 'Warm sand leads against a quiet dark cargo base. The temperature and value hierarchy are clear, while the smooth top supplies limited surface detail.'],
+    denim: [[29, 17, 17, 11, 13], 'Muted warm sand and cool washed blue give a particularly balanced casual palette. Similar relaxed volumes need real-life hem and fit checks, not assumed precision.'],
+  },
+  lilac: {
+    black: [[27, 18, 16, 9, 12], 'Black frames the pale lilac as one deliberate accent. The contrast is clear, though the smooth pale top offers less material character than the textured options.'],
+    denim: [[23, 10, 16, 8, 9], 'Lilac and faded blue form a valid soft palette, but weak value hierarchy leaves this quieter than the stronger-character direction requested here.'],
+  },
+  red: {
+    black: [[28, 18, 17, 11, 14], 'Brick red supplies one confident focal area above restrained black utility detail. The saturated top dominates; this is a statement rather than a quiet neutral look.'],
+    denim: [[27, 16, 17, 10, 13], 'Warm brick red has clear character against cooler washed denim. The trouser wash must remain visually quiet so that two large colour fields do not compete.'],
+  },
+  brown: {
+    black: [[25, 12, 16, 13, 12], 'Waffle texture and the Henley neckline give close dark brown and black a real point of interest. Low value contrast still makes this less immediate than brown with denim.'],
+    denim: [[29, 18, 17, 14, 14], 'Warm cocoa waffle, an articulated neckline and lighter cool denim create both palette and surface hierarchy. Actual fabric weight and fit remain unknown.'],
+  },
+  olive: {
+    black: [[27, 16, 17, 13, 13], 'Muted olive, fine ribs and cargo pockets share a coherent utility language. Dark-on-dark separation is quieter than the graphic white or silver options.'],
+    denim: [[27, 16, 17, 12, 12], 'Darker muted olive has breathing room against lighter washed denim. Fine ribs add interest, but this remains a restrained everyday look rather than a strong accent.'],
+  },
+  grey: {
+    black: [[27, 18, 17, 13, 12], 'Pale silver ribs are sharply defined by black cargo trousers. Surface detail prevents flat minimalism; the palette remains deliberately low in colour character.'],
+    denim: [[23, 10, 16, 9, 8], 'Ribs add a little surface interest to pale grey and washed blue, but their soft value relationship lacks a decisive focal area in this edit.'],
+  },
+};
+
+export const shortReviews: Record<ShortSleeveColor, Pair> = {
+  charcoal: {
+    black: [[20, 7, 17, 8, 7], 'A plain dark reference tee and black cargos make a restrained utility silhouette, but have little colour or value distinction. No textured inner is present.'],
+    denim: [[24, 13, 17, 10, 10], 'Washed denim breaks up the dark reference tee and gives an easy relaxed silhouette. It is serviceable rather than distinctive in this contrast-first edit.'],
+  },
+  white: {
+    black: [[28, 19, 18, 11, 12], 'The white short-sleeve reference creates clear graphic contrast with black cargos. Simplicity is intentional, but material richness is not established.'],
+    denim: [[27, 17, 18, 11, 12], 'White and washed blue support an easy warm-weather-looking reference silhouette. This does not establish actual garment ownership or thermal comfort.'],
+  },
+  sand: {
+    black: [[27, 18, 18, 10, 13], 'A warm sand reference tee gives the black cargo base a single focal field. The smooth reference surface has less detail than a known textured long sleeve.'],
+    denim: [[28, 17, 18, 11, 13], 'Muted sand and cool denim balance temperature without competing saturation. The relaxed reference cut is plausible, not evidence of personal fit.'],
+  },
+  lilac: {
+    black: [[27, 18, 17, 10, 12], 'Pale lilac stands clearly above black utility trousers. The colour carries most of the character because the reference tee has no confirmed texture.'],
+    denim: [[23, 10, 17, 9, 9], 'The pale lilac reference and faded denim form a gentle palette, but the weak focal hierarchy is softer than the requested edit.'],
+  },
+  red: {
+    black: [[28, 18, 18, 11, 14], 'Brick-red reference tee and black cargos give one strong accent and a coherent relaxed shape. It remains a reference, not a confirmed owned statement outfit.'],
+    denim: [[27, 16, 18, 11, 13], 'A strong warm reference tee gains casual support from cooler muted denim. The red must lead rather than compete with an overly prominent wash.'],
+  },
+  brown: {
+    black: [[24, 10, 17, 9, 9], 'Plain brown and black reference surfaces are close in depth. Cargo detail helps, but this short sleeve cannot borrow the owned Henley waffle texture.'],
+    denim: [[28, 17, 18, 11, 13], 'Warm brown and cool lighter denim create an intentional reference palette. Its plain tee is less texture-led than the actual brown long-sleeve pairing.'],
+  },
+  olive: {
+    black: [[27, 15, 18, 11, 13], 'Muted olive and black cargo detail share a clear utility direction. The plain reference tee has less surface separation than the known ribbed long sleeve.'],
+    denim: [[27, 16, 18, 11, 12], 'Darker olive is balanced by lighter cool denim in a relaxed reference silhouette. The quiet palette has limited statement character.'],
+  },
+  grey: {
+    black: [[27, 18, 18, 11, 12], 'A pale grey reference tee creates clear value separation above black cargos. It is graphic but less tactile than the owned silver ribbed top.'],
+    denim: [[23, 10, 17, 9, 9], 'Pale grey and faded blue keep this reference understated, but neither a strong value break nor confirmed tee texture supplies a focal point.'],
+  },
+};
+
+// Each row follows outerOrder. Points are Copilot-authored judgments, not hue-distance output.
+export const layeredReviews: Record<ShortSleeveColor, { black: Eight<Rating>; denim: Eight<Rating>; notes: Eight<string> }> = {
+  charcoal: {
+    black: [[20,7,17,8,7],[28,19,18,11,14],[27,18,18,11,13],[25,17,17,10,12],[26,15,18,10,13],[23,9,17,9,9],[24,11,18,10,11],[27,18,18,11,13]],
+    denim: [[23,12,17,9,9],[27,18,18,12,13],[28,17,18,12,13],[23,12,17,10,10],[25,14,18,11,12],[25,14,17,10,11],[25,14,18,11,11],[25,16,18,11,12]],
+    notes: [
+      'Charcoal torso and matching dark sleeves keep the palette restrained, but obscure the layered construction and supply little focal contrast.',
+      'A light white torso with dark charcoal sleeves gives the layered construction a crisp graphic outline; the large white block dominates.',
+      'Warm sand over charcoal makes the darker sleeves a quiet frame; the simple colour hierarchy matters more than concealed inner detail.',
+      'Lilac over charcoal frames a pale torso with dark sleeves; its softer hue needs the trousers to remain supporting rather than another accent.',
+      'Brick red over charcoal creates a confident torso accent and dark sleeve frame; stronger saturation makes the balance less quiet.',
+      'Brown over charcoal keeps warm dark neutrals together, but close values conceal much of the reason for adding the layer.',
+      'Olive over charcoal supports a muted utility direction, though two dark upper fields provide only modest sleeve separation.',
+      'Pale grey over charcoal clarifies torso and sleeves without competing hues; this reference outer has no confirmed rib texture.',
+    ],
+  },
+  white: {
+    black: [[28,19,19,11,14],[25,14,17,10,10],[28,18,19,11,14],[25,16,18,10,12],[28,18,19,11,14],[28,18,18,11,13],[28,18,19,11,14],[25,14,18,10,11]],
+    denim: [[27,18,19,12,14],[25,13,17,11,10],[28,17,19,12,13],[23,11,18,10,10],[27,17,19,12,13],[28,17,18,12,13],[27,17,19,12,13],[24,12,18,10,10]],
+    notes: [
+      'Charcoal torso and white sleeves make the preferred double-tee construction immediately readable; its graphic contrast is stronger than subtle texture.',
+      'White over white is clean, but matching sleeves and torso largely erase the visual purpose of the extra layer.',
+      'Warm sand gains a clean sleeve frame from white; low saturation keeps the layered blocks deliberate rather than noisy.',
+      'Lilac and white form soft upper blocks with readable sleeves; the restrained values offer less definition than a dark outer.',
+      'Brick red becomes one clear torso accent between white sleeves; the bold colour remains dominant rather than an all-over pattern.',
+      'Warm brown and white sleeves give the torso a clear boundary; the reference outer is plain, not an assumed waffle garment.',
+      'Olive torso and white sleeves combine an earth-colour focus with readable casual layering; cargo detail must not overwhelm the upper structure.',
+      'Pale grey and white are restrained, but the small difference between sleeve and torso values weakens the layering statement.',
+    ],
+  },
+  sand: {
+    black: [[28,18,19,11,14],[27,17,18,11,12],[25,12,17,10,10],[20,12,17,9,9],[24,14,18,10,11],[27,15,18,11,12],[28,16,19,11,13],[26,16,18,11,12]],
+    denim: [[28,17,19,12,13],[27,16,18,12,12],[26,13,17,11,11],[20,10,17,9,8],[23,13,18,10,10],[28,16,18,12,13],[28,16,19,12,13],[26,15,18,12,11]],
+    notes: [
+      'Dark charcoal torso lets warm sand sleeves supply a controlled lighter accent; the outer conceals most of the inner surface.',
+      'White over sand makes a restrained light/warm layer, but the pale upper blocks offer less depth than a dark outer.',
+      'Sand over sand is warm and consistent, but matching sleeve and torso colours make the extra layer difficult to read.',
+      'Lilac torso and sand sleeves mix two soft coloured fields without a decisive lead; the muted palette risks looking unresolved rather than intentional.',
+      'Brick red and sand share warmth, but the red torso and golden sleeves can compete instead of producing one quiet accent.',
+      'Brown torso with lighter sand sleeves creates a coherent earth-tone hierarchy; this depends on value difference rather than an exact tonal dye match.',
+      'Muted olive and sand make a readable earth/utility layer; both colours stay restrained while the cuffs distinguish the construction.',
+      'Pale grey cools warm sand sleeves, but neither upper block has the decisive value depth of charcoal or brown.',
+    ],
+  },
+  lilac: {
+    black: [[26,18,19,11,13],[25,16,18,10,12],[20,12,17,9,9],[24,12,17,10,10],[18,10,17,9,8],[21,13,17,10,10],[22,14,18,10,11],[25,15,18,11,12]],
+    denim: [[24,15,19,11,11],[23,11,18,10,10],[20,10,17,9,8],[23,10,17,10,9],[18,9,17,9,7],[21,11,17,10,9],[21,11,18,10,9],[23,10,18,10,9]],
+    notes: [
+      'Charcoal torso turns pale lilac sleeves into one controlled colour accent; restrained trousers are important to preserve that focus.',
+      'White and lilac sleeves are soft but readable; the upper palette has less value depth than the darker-outer version.',
+      'Sand and lilac form two subdued coloured blocks with no strong hierarchy; compatibility alone does not give this edit a clear character.',
+      'Lilac over lilac keeps a coherent pastel field, but erases sleeve separation and adds little visible benefit from layering.',
+      'Brick red torso and lilac sleeves both ask for colour attention; the abrupt warm/pastel split is less resolved than one neutral upper layer.',
+      'Brown and lilac can be deliberate, but this muted warm/pastel combination is harder to unify without more confirmed material detail.',
+      'Olive torso and lilac sleeves provide colour interest, but the earth/pastel split is less immediately coherent than olive with white or sand.',
+      'Pale grey with lilac sleeves is a quiet cool layer; close light values make its focal hierarchy deliberately soft.',
+    ],
+  },
+  red: {
+    black: [[28,18,19,11,14],[27,18,19,11,13],[23,14,18,10,10],[18,11,17,9,8],[24,12,17,10,10],[24,13,18,11,11],[22,13,18,10,10],[27,17,19,11,13]],
+    denim: [[26,16,19,12,13],[26,16,19,12,12],[22,12,18,10,9],[18,9,17,9,7],[23,11,17,11,9],[23,12,18,11,10],[21,11,18,10,9],[25,15,19,11,12]],
+    notes: [
+      'Charcoal torso contains the brick-red accent in the sleeves, making the preferred construction clear without colouring every upper surface.',
+      'White torso gives red sleeves a clear graphic role; the sleeve accent is stronger and less quiet than a white-sleeve neutral look.',
+      'Sand torso and red sleeves keep warmth together, but two warm upper fields compete more than a neutral outer would.',
+      'Lilac torso and red sleeves create two distinct colour claims without a quiet upper anchor; the palette feels less resolved in this edit.',
+      'Red over red makes a confident colour field, but hides the layered boundary and leaves little tonal relief.',
+      'Brown torso and brick-red sleeves have an earthy link, though close warm depth needs more separation to avoid a heavy upper half.',
+      'Olive and red sleeves create a pronounced colour opposition; similar muted depths can look busier than the intended single-accent direction.',
+      'Pale grey torso provides a neutral frame for red sleeves; the accent stays readable without adding another vivid upper colour.',
+    ],
+  },
+  brown: {
+    black: [[24,11,18,12,11],[28,18,19,13,14],[28,16,19,13,13],[21,13,17,11,10],[24,14,18,12,11],[25,11,17,12,10],[27,14,19,13,13],[27,17,19,13,13]],
+    denim: [[26,15,18,13,12],[28,17,19,13,13],[29,17,19,13,14],[21,11,17,11,9],[23,12,18,12,10],[27,14,17,12,11],[28,16,19,13,13],[27,16,19,13,12]],
+    notes: [
+      'Charcoal and brown waffle sleeves give dark layers some real surface distinction, but much of the Henley front is concealed and values stay close.',
+      'White torso clearly frames warm waffle sleeves and their texture; most inner-front detail is hidden rather than earning full single-top credit.',
+      'Sand torso and brown waffle sleeves form a coherent earth-tone hierarchy; the visible cuff texture gives the restrained palette character.',
+      'Lilac over brown waffle introduces a more difficult pastel/earth split; texture helps, but does not by itself unify the colours.',
+      'Brick-red torso and brown waffle sleeves share warmth; the combination risks a heavy upper half and partly conceals the more interesting inner front.',
+      'Plain brown outer and brown waffle sleeves are tactile but close in value; layering hides the Henley rather than improving every part of it.',
+      'Olive with brown waffle sleeves has an intentional earthy utility language; similar dark values keep it quieter than the white-outer version.',
+      'Pale grey torso gives warm brown waffle sleeves both a value and surface frame; the result is restrained rather than a saturated statement.',
+    ],
+  },
+  olive: {
+    black: [[25,12,19,12,12],[28,18,19,13,14],[28,16,19,13,13],[22,14,18,11,11],[22,13,18,11,10],[27,14,19,12,12],[25,11,18,12,11],[28,17,19,13,13]],
+    denim: [[26,15,19,12,12],[27,17,19,13,13],[28,16,19,13,13],[21,11,18,11,9],[21,11,18,11,9],[28,16,19,12,13],[26,13,18,12,11],[27,16,19,13,12]],
+    notes: [
+      'Charcoal torso and olive ribbed sleeves share a quiet utility direction; close dark values make visible cuff texture important.',
+      'White torso sharply frames olive ribbed sleeves and makes the construction legible; most of the inner texture remains concealed.',
+      'Sand torso and olive sleeves form a restrained earth palette with readable cuff texture; the result depends on muted colour rather than a loud accent.',
+      'Lilac over olive ribs gives the sleeves a distinct colour role, but the pastel/earth split is less coherent than a neutral outer here.',
+      'Brick red and olive sleeves produce a competing colour opposition; fine ribs cannot alone make the two focal colours feel restrained.',
+      'Brown torso and olive ribs support an earthy layered direction; close warm/dark values need the trouser break to avoid heaviness.',
+      'Olive over olive keeps the utility palette consistent, but similar sleeves and torso understate the reason for adding an outer.',
+      'Pale grey torso gives darker olive ribs a clear sleeve frame; this is a quiet texture/colour construction rather than a bold statement.',
+    ],
+  },
+  grey: {
+    black: [[28,19,19,13,14],[25,14,18,12,11],[27,16,19,12,12],[25,14,18,11,11],[28,18,19,12,14],[27,17,19,12,13],[28,17,19,12,13],[24,12,17,12,10]],
+    denim: [[26,16,19,13,12],[24,11,18,11,9],[26,14,19,12,11],[23,10,18,11,9],[26,15,19,12,12],[27,16,19,12,12],[27,16,19,12,12],[23,10,17,11,9]],
+    notes: [
+      'Charcoal torso and pale ribbed sleeves give the layered silhouette a crisp value outline and visible cuff detail; it stays almost achromatic.',
+      'White torso and silver ribs are refined but close in value; fine sleeve texture must do more work than a strong colour boundary.',
+      'Warm sand torso gains a cool pale sleeve frame; the mixed temperature stays restrained, though neither field is a vivid accent.',
+      'Lilac and silver ribs create a soft cool upper palette; similar pale values reduce the layered statement.',
+      'Brick-red torso is framed cleanly by pale ribbed sleeves; one dominant coloured field keeps the detail hierarchy clear.',
+      'Brown torso gains a clear lighter silver sleeve boundary; the warm/cool contrast is deliberate but much of the inner ribbing is hidden.',
+      'Olive torso and silver ribs combine restrained earth colour with readable light sleeves; fine detail supports rather than replaces the palette hierarchy.',
+      'Grey over grey retains cuff texture but erases much of the sleeve/torso value boundary; the extra layer has limited visual payoff.',
+    ],
+  },
+};

@@ -91,6 +91,13 @@
       "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhSUiAw",
       "bodyHash": "28cc968f20cdff5d2b8586367f455bfb9dcdcc099edd0cff394bdbef4270abaf",
       "status": "Done"
+    },
+    "15_AI_FASHION_SCORES.todo": {
+      "issue": "https://github.com/Zanark/Valet-de-chambre/issues/14",
+      "number": 14,
+      "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhSVPR8",
+      "bodyHash": "27a9dfe1d30cc5df80d5ab8875c2f4e414b3ed51d49b16beb6484857b2dc7d5b",
+      "status": "In Progress"
     }
   },
   "project": {

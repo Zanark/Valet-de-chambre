@@ -1,10 +1,11 @@
 # Valet de chambre workstreams
 
-Status: READY
-Milestone: Brighter separated studio independently publicly qualified
+Status: IN_PROGRESS
+Milestone: Explainable Copilot-authored fashion scores
 Dependencies: None
 Purpose: Keep delivery, evidence and unfinished work visible.
 Tasks:
+- 15_AI_FASHION_SCORES.todo - Score every combination with a reusable AI review skill.
 - 14_SEPARATED_STUDIO_LIGHTING.todo - Separate subject/shadow/background and lift dull previews.
 - 13_DYNAMIC_EDITORIAL_POSES.todo - Replace static model poses without changing inventory or workflows.
 - 01_WARDROBE_STUDIO.todo: completed V1 inventory/rules; original 3D now parked.

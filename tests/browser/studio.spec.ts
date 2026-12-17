@@ -1,6 +1,65 @@
 import { expect, test } from '@playwright/test';
 import { bounds, click, enter, screen } from './viewport-helpers';
 
+test('fashion scores explain the current owned or reference look without changing selection or saved history', async ({ page }) => {
+  await page.goto('./'); await enter(page);
+  await click(page, page.locator('[data-garment=white-tee]'));
+  const badge = page.locator('#look-rating button');
+  await expect(badge).toHaveAttribute('data-score', '91');
+  await expect(badge).toHaveAttribute('data-score-basis', 'reference');
+  await expect(badge).toContainText('Provisional / pictured reference');
+  const image = await page.locator('#look-photo img').getAttribute('src');
+  await badge.click();
+  const dialog = page.locator('#fashion-dialog');
+  await expect(dialog).toBeVisible();
+  await expect(dialog.locator('.score-components>div')).toHaveCount(5);
+  await expect(dialog).toContainText('actual half-sleeve garment and colours remain unknown');
+  await expect(dialog).toContainText('base separately scores 86/100');
+  await page.keyboard.press('Escape');
+  await expect(dialog).not.toBeVisible();
+  await expect(badge).toBeFocused();
+  await expect(page.locator('#look-photo img')).toHaveAttribute('src', image!);
+  await click(page, page.locator('[data-style=minimal]'));
+  await expect(badge).toHaveAttribute('data-score', '86');
+  await expect(badge).toHaveAttribute('data-score-basis', 'owned');
+  await click(page, page.locator('#save-look'));
+  await page.reload(); await enter(page);
+  await expect(badge).toHaveAttribute('data-score', '86');
+  await page.locator('[data-nav=saved]').click();
+  await expect(page.locator('.saved-card .fashion-score')).toHaveAttribute('data-score', '86');
+  await expect(page.locator('.saved-card')).toContainText('Graphic, not complicated');
+});
+
+test('scores, their keyboard-readable explanation and random counterparts fit the responsive studio', async ({ page }) => {
+  for (const [width, height] of [[1440, 900], [390, 844], [320, 568], [844, 390]]) {
+    await page.setViewportSize({ width, height });
+    await page.goto('./'); await enter(page);
+    await bounds(page);
+    const badge = page.locator('#look-rating button'), save = page.locator('#save-look');
+    const photo = await page.locator('#look-photo').boundingBox(), score = await badge.boundingBox(), control = await save.boundingBox();
+    expect(photo!.height).toBeGreaterThan(100);
+    expect(score!.x).toBeGreaterThanOrEqual(0);
+    expect(score!.x + score!.width).toBeLessThanOrEqual(width);
+    expect(control!.y + control!.height).toBeLessThanOrEqual(height);
+    await badge.click();
+    const dialog = page.locator('#fashion-dialog');
+    await expect(dialog).toBeVisible();
+    expect(await dialog.evaluate(element => element.scrollWidth <= element.clientWidth + 1)).toBe(true);
+    await dialog.getByRole('button', { name: 'Close score' }).click();
+    await expect(badge).toBeFocused();
+    await page.locator('[data-nav=random]').click();
+    await page.evaluate(() => { Math.random = () => 0; });
+    await page.locator('#random-pick').click();
+    const random = page.locator('#random-result button.fashion-score');
+    await expect(random).toHaveAttribute('data-score', await badge.getAttribute('data-score') || '');
+    await random.click();
+    await expect(dialog).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(random).toBeFocused();
+    await bounds(page);
+  }
+});
+
 test('historical garment masks retain the reported sleeve and protected-skin regressions', async ({ page }) => {
   await page.goto('./');
   const checks = await page.evaluate(async () => {
@@ -326,7 +385,7 @@ test('the full subject stays above readable caption and save controls at every p
       return { photo: rect('#look-photo'), caption: rect('.outfit-caption'), button: rect('#save-look'),
         panel: { bottom: node.getBoundingClientRect().bottom, right: node.getBoundingClientRect().right } };
     });
-    expect(boxes.photo.height).toBeGreaterThan(100);
+    expect(boxes.photo.height, `${viewport.width}x${viewport.height}`).toBeGreaterThan(100);
     if (viewport.height > 500) expect(boxes.photo.bottom).toBeLessThan(boxes.caption.top);
     else expect(boxes.photo.right).toBeLessThan(boxes.caption.left);
     expect(boxes.button.bottom).toBeLessThanOrEqual(boxes.panel.bottom);

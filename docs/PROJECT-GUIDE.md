@@ -18,6 +18,11 @@ Half-sleeve colours remain unconfirmed; approved base pairings do not imply
 approval of an unknown outer.
 The [dynamic-pose edition](DYNAMIC-POSES.md) adds moving editorial stances
 with pose-specific masks while preserving all160 outfit-image paths.
+The [fashion-score edition](FASHION-SCORES.md) adds a current Copilot-authored
+score to every final combination. Open the desk or random score for its five
+components and reasoning. Half-sleeve scores evaluate the pictured reference,
+not your still-unknown actual outer. This is static editorial judgment, not
+live AI or a body/fit rating.
 
 **Your tools** adds six browser-local workspaces: a garment-photo board,
 actual-wear diary, daily assistant/calendar, inspiration matcher, travel capsule
@@ -59,7 +64,7 @@ short-sleeve tee, white sneakers and reference
 watch illustrate styling; they are not extra confirmed inventory.
 
 - Select photographic-style garment cards and compare the selected top/bottom
-  in the central photographic palette study, with its name over the model.
+  in the central photographic palette study, with its name and score below it.
 - Explore explained color/silhouette pairings, choose a mood, or keep your top.
 - Save favorite outfits in this browser and export a JSON backup.
 - Use responsive light/dark editorial layouts, keyboard navigation and reduced

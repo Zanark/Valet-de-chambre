@@ -469,6 +469,64 @@ composition. Tests do not establish aesthetic acceptance, and a contact sheet
 does not establish save/restore correctness. Maintain those distinctions when
 calling a redesign visual-only.
 
+### A fashion score is a judgment, not the ordering field
+
+An outfit can have a convincing name without explaining how strongly its
+pieces work together. The owner's next request asks Copilot to make that
+judgment here, using a detailed skill. Adding a live browser AI service would
+cross the static/privacy boundary unnecessarily. Reusing the existing
+`Recommendation.score` would be just as misleading: that field is an authored
+0-12 ordering value, not a 100-point aesthetic assessment.
+
+The new path separates three things: the skill defines the review discipline,
+an AI-authored ledger records judgments, and a small browser lookup presents
+them. Colour receives up to 30 points; value/focal hierarchy and silhouette/
+layering receive 20 each; texture/detail and style/character receive 15 each.
+The browser adds five reviewed integers. A missing review is an explicit
+error requiring assessment, not an invented neutral score.
+
+```mermaid
+flowchart TD
+  A["Known garments, specified reference palette and user direction"] --> B["Copilot applies the review skill here"]
+  B --> C["Versioned tuples and strength/tradeoff explanations"]
+  C --> D["Static lookup validates and sums five components"]
+  D --> E["Name, score, ownership basis and accessible explanation"]
+  F["Existing recommendation rank and historical records"] -. "unchanged" .-> E
+  classDef step fill:#25323d,stroke:#9db6c6,color:#f4f1e8
+  class A,B,C,D,E,F step
+```
+
+*Editorial assessment happens before publication. A click retrieves a saved
+judgment; it does not call a model or turn a reference into inventory.*
+
+**Worked example:** the white long sleeve and black cargos receive
+`[28,19,17,10,12]`, totaling 86. Clear graphic hierarchy earns the strength;
+limited surface novelty is the reservation. The pictured charcoal outer over
+that base receives 91 for the preferred layering construction, but the
+adjacent label is provisional. The actual half-sleeve garment and colours
+remain unknown. The reference number is not a complete real-outfit score.
+
+**Changed-condition retry:** replace that illustrated charcoal with white
+over the same white inner. The base stays 86, but the layered assessment
+falls: a second top is not automatically better, and same-colour sleeves
+weaken the visual reason for layering. Now restore an old explicit-charcoal
+record. It shares the picture and current reference assessment with the
+unknown-colour selection, but must keep its different historical key.
+
+The current edition is metadata-led, not a fresh inspection of all 160
+pictures. It excludes the model's body, identity, pose, studio lighting and
+background from clothing points. All 178 identities resolve, while only
+160 pictures require distinct reviews. Historical wear records show the
+current judgment rather than pretending it existed on the wear date.
+The cost of a new garment or changed rubric is an explicit review refresh,
+not a silent heuristic. See S29 and the [score receipt](../../FASHION-SCORES.md).
+
+<a id="ch06-q05"></a>
+**CH06-Q05.** An unknown outer and an old charcoal-colour study share a
+picture scoring 91. Should their saved keys merge, and should the high score
+make the unknown outer a fully approved recommendation?
+[Attempt before reading.](#ch06-a05)
+
 ## Six views, one consistent vocabulary
 
 `WardrobeTools` owns the tools' state, transient form/result state, asynchronous
@@ -605,6 +663,13 @@ cross-device sync. Other projects on the same GitHub Pages hostname share the
 origin, so a distinct database name is not an origin-security boundary.
 
 ## Answers and transfer
+
+<a id="ch06-a05"></a>
+**CH06-A05.** Neither follows. A picture identifies the reference assessment,
+not the recorded ownership facts. Keep both historical keys and label the
+score provisional for actual clothes. Eligibility remains a separate policy;
+91 points for the depicted palette cannot supply a missing garment colour.
+[Return to CH06-Q05.](#ch06-q05)
 
 <a id="ch06-a04"></a>
 **CH06-A04.** Alpha describes coverage, not three-dimensional surface direction,

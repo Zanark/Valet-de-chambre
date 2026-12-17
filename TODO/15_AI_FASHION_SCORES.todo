@@ -1,0 +1,29 @@
+# AI-authored fashion scores
+
+Status: IN_PROGRESS
+Milestone: Named outfits with explainable current editorial scores
+Dependencies: Existing178 identities/160 illustrations and unknown-outer contract.
+Purpose: Apply a detailed reusable Copilot skill to score every final combination
+without adding runtime remote AI or confusing illustrations with owned garments.
+Tasks:
+- Create and apply a repository-local fashion-scoring skill and calibrated rubric.
+- Author component assessments and explanations for all160 distinct illustrations.
+- Show scores across named outfit surfaces with an accessible breakdown.
+- Mark half-sleeve-dependent reference scores as provisional for actual clothes.
+- Preserve recommendation ranking/eligibility, saved schemas and historical keys.
+- Maintain book/journal, required gates, tracking and public release evidence.
+Acceptance criteria:
+- All178 identities resolve to reviewed, bounded, explainable scores.
+- AI editorial judgment occurs in Copilot; browser only reads/sums saved ratings.
+- No invented half-sleeve ownership, fit/body rating or scientific accuracy claim.
+- Existing workflows and smallest responsive layouts remain usable.
+- Local/hosted/public qualification complete before marking delivered.
+Completion evidence: Skill authored/read/applied; 160 assessments/178 identities
+  validated. Build/27 units and all37 local browser cases pass across full/
+  focused runs. docs/FASHION-SCORES.md records actual corrections and limits.
+  Hosted/public qualification pending; no fresh image/PDF inspection claimed.
+Completion log:
+- 2026-12-17, 13:03 IST - Owner requests a fashion score for every named final
+  outfit, calculated here via Copilot, with a proper detailed scoring skill.
+
+GitHub issue: https://github.com/Zanark/Valet-de-chambre/issues/14

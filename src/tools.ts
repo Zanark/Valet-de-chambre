@@ -1,4 +1,5 @@
 import { describeOutfit, getGarment, outfitLabel, outfitMode, shortSleeveColors, shortSleeveReference, wardrobe, type Mood, type Outfit } from './wardrobe';
+import { scoreBadge } from './fashion-score';
 import { addWear, assessPurchase, buildCapsule, dailyLooks, initialLife, matchInspiration, outfitKey, today, validDate, validateLife, type LifeState, type WearEntry } from './life';
 import { downloadJson, preparePhoto, readLife, verifyBackupPhotos, writeLife } from './private-store';
 import './tools.css';
@@ -168,7 +169,7 @@ export class WardrobeTools {
     return `<span class="tool-image image-frame"><img src="${data ?? `${import.meta.env.BASE_URL}editorial/${id}.webp`}" alt="${escape(alt)}" loading="lazy"><span class="image-failure" hidden>Image unavailable. ${escape(alt)}</span></span>`;
   }
   private look(look: Outfit): string {
-    return `<div class="tool-look">${[look.topId, look.bottomId].map(id => `<figure>${this.photo(id, getGarment(id).name)}<figcaption>${escape(getGarment(id).name)}<small>${this.photoFor(id) ? 'Your local photo' : 'Generated approximation'}</small></figcaption></figure>`).join('')}</div>${describeOutfit(look).status !== 'recommended' ? '<p class="small-muted">Manual study / not a current recommendation.</p>' : ''}${outfitMode(look) !== 'long' ? `<p class="small-muted">${outfitLabel(look)}. Any additional outer shown is an unconfirmed reference.</p>` : ''}`;
+    return `<div class="tool-look">${[look.topId, look.bottomId].map(id => `<figure>${this.photo(id, getGarment(id).name)}<figcaption>${escape(getGarment(id).name)}<small>${this.photoFor(id) ? 'Your local photo' : 'Generated approximation'}</small></figcaption></figure>`).join('')}</div>${scoreBadge(look)}${outfitMode(look) !== 'long' ? '<p class="small-muted">Manual reference / half-sleeve garment and colours unconfirmed.</p>' : describeOutfit(look).status !== 'recommended' ? '<p class="small-muted">Manual study / not a current recommendation.</p>' : ''}`;
   }
   private select(category: 'top' | 'bottom', name: string, selected: string, id = name): string {
     const items = [...wardrobe.filter(g => g.category === category),
@@ -186,7 +187,10 @@ export class WardrobeTools {
     }
     for (const entry of this.state.diary) {
       const heading = this.root.querySelector(`[data-entry="${CSS.escape(entry.id)}"] h4`);
-      if (heading) heading.textContent = outfitLabel(entry);
+      if (heading) {
+        heading.textContent = outfitLabel(entry);
+        heading.insertAdjacentHTML('afterend', scoreBadge(entry));
+      }
     }
     for (const [actionName, entries] of [
       ['load-board', this.state.boards], ['delete-plan', this.state.plans],
@@ -194,7 +198,10 @@ export class WardrobeTools {
       for (const entry of entries) {
         const key = 'id' in entry ? entry.id : entry.date;
         const summary = this.root.querySelector(`[data-action="${actionName}"][data-id="${CSS.escape(key)}"]`)?.closest('.tool-row')?.querySelector('span');
-        if (summary) summary.textContent = outfitLabel(entry);
+        if (summary) {
+          summary.textContent = outfitLabel(entry);
+          summary.insertAdjacentHTML('afterend', scoreBadge(entry));
+        }
       }
     }
   }

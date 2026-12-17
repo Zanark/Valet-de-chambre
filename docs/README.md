@@ -19,6 +19,9 @@ compatible preview paths. The butler cover and inventory are unchanged.
 The [separated studio](STUDIO-LIGHTING.md) removes the full-frame dark veil,
 exports transparent people and composes independent backgrounds and shadows.
 Mouse-responsive display treatment is not physical relighting or body animation.
+The [Copilot fashion edit](FASHION-SCORES.md) adds explainable 100-point
+scores beside final outfits. Assessments are authored here and served
+statically; pictured half-sleeve references remain provisional for real clothes.
 
 The [editorial visual-system receipt](EDITORIAL-REDESIGN.md) records the
 styling-only luxury redesign, local licensed fonts, unchanged application/image

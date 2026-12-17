@@ -1,0 +1,107 @@
+# The Copilot fashion edit
+
+## What was requested and assessed
+
+On 17 December 2026 at 13:03:44.684 +05:30 the owner asked for a fashion
+score beside every final outfit name, calculated here through Copilot using
+a detailed reusable skill. The repository skill is
+`.github/skills/fashion-scoring/SKILL.md`. It was authored, read and applied
+in this session; the already-running host did not reload its skill catalogue.
+
+Copilot / gpt-6.1-sol authored five component judgments for each of the
+160 distinct illustrated combinations. All 178 compatible selection/history
+identities resolve to them. The edition is `valet-fashion-v1`, reviewed
+2026-12-17 against input baseline
+`70a56941018b60c30d65b265cfb1cd3db3006ae4`.
+
+**Evidence mode is metadata-led:** described owned garments, specified
+illustration palettes/compositions and the existing fashion research. This
+is not a fresh inspection of all 160 images, exact garment photography,
+personal fit analysis or an objective percentage of attractiveness.
+
+## The rubric and its limits
+
+| Component | Points |
+|---|---:|
+| Colour relationship | 30 |
+| Value and focal hierarchy | 20 |
+| Silhouette and layering | 20 |
+| Texture and detail integration | 15 |
+| Style coherence and character | 15 |
+
+Values and whole-look explanations live in `src/fashion-score-data.ts`.
+`fashionReview` validates the composition, reads the reviewed tuple and adds
+its five integers. It does not derive taste from RGB distance, random
+numbers, model attractiveness, lighting or a hidden bonus for extra layers.
+No new inference request occurs when a visitor changes or opens an outfit.
+
+Calibration compares graphic neutrals, a close dark pair, muted warm/cool
+palettes, accent colours and same-colour layers. The current edit ranges
+from 56 to 93. White/black alone scores 86; a pictured charcoal outer over
+that white/black base scores 91; white-over-white scores less, because
+adding another shirt does not automatically add character. Brown waffle
+with faded denim scores 92 through colour and surface hierarchy, while
+close smooth charcoal/black scores 56 in this contrast-first edit.
+These are subjective judgments within this collection, not universally
+correct rankings or meaningful one-point certainty.
+
+Owned single-top scores concern the described top and trousers. Every
+short-sleeve-dependent score is **Provisional / pictured reference**,
+including historical explicit-colour studies. The colour-unknown selection
+currently depicts charcoal; that number evaluates the illustration, not
+an unknown actual garment. The breakdown also shows the owned inner/trouser
+base separately. No actual half-sleeve colour becomes owned or approved.
+
+## Presentation without a ranking or history migration
+
+The outfit desk and random result have keyboard-accessible score buttons.
+A native dialog explains the five components, strength/tradeoff, evidence
+mode, reviewer/date and ownership scope. Escape or Close returns focus.
+Combine, Styling, saved outfits, board comparisons/saved boards, diary,
+calendar, daily suggestions, inspiration matches and capsule outfits show
+the corresponding current badge.
+
+The pre-existing `Recommendation.score` remains the separate 0-12 authored
+ordering value. Twelve curated owned pairs, four held pairs, random
+eligibility, saved schemas, historical keys and private records are unchanged.
+An old wear record displays today's review, not a rating backdated to wear.
+A future confirmed garment/palette, changed composition, user taste or
+rubric needs a new explicit AI review; CSS lighting alone does not.
+
+## Actual corrections and qualification
+
+The first score test assumed a white default; the actual first-visit inner
+is sand. The test now deliberately selects the intended white example.
+The smallest-phone preview initially fell to 96px. Compact caption spacing
+and score typography restore the existing greater-than-100px model-area
+invariant without hiding descriptions or weakening the assertion.
+
+Extra badges made narrow two-column style cards and the atomic board
+comparison exceed measured screens. Portrait phones now use full-width
+style cards with image and text side by side; short landscape cards retain
+their horizontal form with natural height. The board keeps a concise,
+explicit reference warning rather than repeating the complete garment names
+in two warnings. All names, scores and warnings remain reachable.
+
+Adding a strong score total also made a broad calendar test count totals
+as dates. Its selector now targets the actual direct-child date headings.
+A new plan-score assertion initially selected the entire containing flow;
+it now targets the plan's own row. These are selector-scope corrections,
+not removed behavior assertions.
+
+`npm run build` and all 27 unit cases pass. The final complete local Edge
+run passed 34 browser cases; one disposable browser closed before creating
+its failure/storage context with a named-pipe access error, and two calendar
+assertions needed the precise scopes above. All three pass in the focused
+follow-up. All 37 local cases are covered across full/focused runs, not a
+single uninterrupted final green run. CI uses disposable Chromium.
+Coverage includes all 178/160 reviews, bounded points and sums, ownership
+aliases, unchanged ranks/eligibility, selection, dialog keyboard/focus,
+random/open/save/reload, historical private surfaces and responsive bounds.
+
+No new image generation or fresh image/contact-sheet inspection is claimed.
+The preceding photography is unchanged. Current layout qualification is
+browser geometry and interaction evidence; human appearance acceptance and
+the explicitly deferred book/journal PDF proofs remain separate.
+
+Public qualification is pending at this local checkpoint.

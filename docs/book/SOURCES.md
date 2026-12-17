@@ -28,6 +28,18 @@ images. Reference image files and raw chat are deliberately omitted from the
 public corpus; public facts are the garment descriptions and explicit V1 limits.
 No private cross-project architecture or social content is a source.
 
+S29 - AI-authored fashion scores, 17 December 2026:
+`.github/skills/fashion-scoring/SKILL.md`, `src/fashion-score-data.ts`,
+`src/fashion-score.ts`, the affected presentation/tests and
+`docs/FASHION-SCORES.md` support a five-part 100-point rubric, 160 authored
+assessment tuples for 178 compatible identities, metadata-led evidence and
+explicit pictured-reference scope. Recommendation ranks/eligibility and
+historical schemas/keys remain separate. Build/27 units pass; all 37 local
+browser cases pass across full/focused runs after documented layout,
+test-scope and disposable Edge launch failures. No fresh all-image inspection,
+objective accuracy, runtime inference, owner acceptance or renewed PDF review.
+Public qualification is pending at this checkpoint.
+
 S28 - Separated studio composition,17December2026:
 `src/main.ts:updateStudio` and studio pointer/reset handlers,
 `src/viewport.css` separated-studio rules,

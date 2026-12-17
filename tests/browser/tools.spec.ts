@@ -17,6 +17,7 @@ test('unconfirmed layered references survive boards, diary edits and calendar re
   await fill(page, page.locator('#board-form input'), 'Unconfirmed layered study');
   await click(page, page.locator('#board-form button'));
   await expect(page.locator('[data-action=load-board]').locator('../..')).toContainText('colours not supplied');
+  await expect(page.locator('[data-action=load-board]').locator('../..').locator('.fashion-score')).toHaveAttribute('data-score-basis', 'reference');
   await tool(page, 'diary');
   await expect(page.locator('#diary-form select[name=shortSleeveColor]')).toHaveCount(0);
   await fill(page, page.locator('#diary-form [name=date]'), '2020-01-01');
@@ -38,9 +39,11 @@ test('unconfirmed layered references survive boards, diary edits and calendar re
   await expect(page.locator('.outfit-desk')).toHaveAttribute('data-mode', 'layered');
   await tool(page, 'diary');
   await expect(page.locator('[data-entry] h4')).toContainText(['colours not supplied']);
+  await expect(page.locator('[data-entry] .fashion-score')).toHaveAttribute('data-score-basis', 'reference');
   await expect(page.getByText('Still two tops.', { exact: true })).toHaveCount(1);
   await tool(page, 'daily');
   await expect(page.locator('[data-action=delete-plan]').locator('../..')).toContainText('colours not supplied');
+  await expect(page.locator('[data-action=delete-plan]').locator('..').locator('.fashion-score')).toHaveAttribute('data-score-basis', 'reference');
 });
 
 test('board arrangement, comparisons and actual garment photos persist across paginated screens', async ({ page }) => {
@@ -164,8 +167,8 @@ test('capsules keep exact shortfalls, form drafts, saved snapshots and calendar 
   await fill(page, page.locator('#capsule-calendar-form [name=date]'), '2030-04-10');
   await click(page, page.getByRole('button', { name: 'Put these days on my calendar', includeHidden: true }));
   await expect(page.locator('.tool-message')).toHaveText('Changes kept in this browser.');
-  await tool(page, 'daily'); await expect(page.locator('.tool-row strong')).toHaveCount(3);
-  await expect(page.locator('.tool-row strong').last()).toHaveText('2030-04-12');
+  await tool(page, 'daily'); await expect(page.locator('.tool-row>strong')).toHaveCount(3);
+  await expect(page.locator('.tool-row>strong').last()).toHaveText('2030-04-12');
   await page.reload(); await enter(page); await page.locator('[data-nav=tools]').click(); await tool(page, 'capsule');
   await click(page, page.getByRole('button', { name: 'Open packing snapshot', exact: true, includeHidden: true }));
   await expect(page.locator('.capsule-result h4').first()).toContainText('3 of 4 days covered');
