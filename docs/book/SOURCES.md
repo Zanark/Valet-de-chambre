@@ -28,6 +28,17 @@ images. Reference image files and raw chat are deliberately omitted from the
 public corpus; public facts are the garment descriptions and explicit V1 limits.
 No private cross-project architecture or social content is a source.
 
+S54 - Quiet gradient wallpaper, 18 December2026, working source aftera6a14db:
+`src/viewport.css` ambient palette/pseudo-element, `tests/browser/glass.spec.ts`
+and `docs/GLASS-REFINEMENT.md` Calm gradient wallpaper. Owner explicitly
+requests a nice, not-too-noisy gradient that makes frost stand out. Supports
+three broad radial fields over a diagonal wash, separate light/dark palettes,
+static asset-free background paint and unchanged glass/ink/garment/entrance
+boundaries. Reduced-transparency/forced-color removal remains. One focused
+desktop/phone, both-theme case and a forced-color assertion are authored,
+not run. No new visual, contrast, application, release or PDF qualification;
+perceived quietness and owner appearance acceptance remain unverified.
+
 S53 - Desktop entrance surround, 18 December2026, working source after002b0ff:
 `src/viewport.css` entrance pseudo-element and narrow solid override,
 `tests/browser/studio.spec.ts` entrance cases and

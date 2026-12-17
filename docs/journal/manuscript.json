@@ -3,11 +3,11 @@
   "title": "A wardrobe, not a shopping list",
   "subtitle": "From a fitting room to a single-screen wardrobe",
   "author": "Valet de chambre development notebook",
-  "edition": "v40-the-blur-belongs-here",
+  "edition": "v41-a-quiet-gradient",
   "audience": "private-local",
   "displayOffset": "+05:30",
-  "cutoff": "2026-12-18T05:01:41.7513335+05:30",
-  "scopeNote": "The fortieth notebook returns the blurred butler surround to the desktop entrance while preserving the sharp portrait and the earlier rejection of blurred padding inside outfit previews. The newest scene uses the actual05:01:41 source-authoring checkpoint, not an invented request time. Source inspection identifies a later solid-background override; restricting it to narrow screens restores the separate desktop image/filter, with clipped overscan and pointer pass-through. Existing entrance regression sources are extended, not run. Application/browser/release and new PDF qualification stay owner-paused. The preceding deep-charcoal, garment-only, style-first and crop/casting/ownership scenes remain dated history. Private originals, captures, ratings, raw context and credentials stay excluded.",
+  "cutoff": "2026-12-18T05:15:05.394417+05:30",
+  "scopeNote": "The forty-first notebook follows the owner's explicit request for a nice, not-too-noisy gradient wallpaper that makes the frost stand out. The newest scene uses the actual05:15:05 source-authoring checkpoint, not an invented request time. The existing ambient layer gains three broad colour fields over a diagonal wash, with light sage/lavender/warm stone and deeper dark teal/plum/bronze. Wallpaper paint is static CSS, not a new image or foreground filter; glass tint/ink, outfit photographs, the separate entrance blur and independent accessibility fallbacks remain. One desktop/phone, both-theme browser case and a forced-color wallpaper assertion are authored, not run. Application/browser/release and new PDF qualification stay owner-paused. Earlier entrance, inventory, view-role and crop/casting/ownership scenes remain dated history. Private originals, captures, ratings, raw context and credentials stay excluded.",
   "sources": [
     {"id": "trouser-colours", "path": "docs/TROUSER-COLOURS.md", "description": "Explicit future-colour example, half-sleeve consolidation and later style-first disclosure; ribbed/full-sleeve texture choice with the prior Henley exception, independent options, unowned planned joggers, exact private versus published boundaries and unexecuted qualification."},
     {"id": "paired-covers", "path": "docs/EDITORIAL-COVERS.md", "description": "Explicit paired-art, compact-navbar, white-waffle and Indian-model corrections;57 clean/cover pairs, four family casts, retained historical receipts/keys, actual generation failures and paused qualification."},
@@ -21,7 +21,7 @@
     {"id": "neutral-cloth", "path": "docs/GARMENT-COLOUR-AND-HEMS.md", "description": "Explicit neutral-grey/charcoal correction and owned standalone half-sleeve request, cloth-only preservation, actual bounded inspection, legacy identity boundary and subsequent real tucked/untucked extension."},
     {"id": "style-controls", "path": "docs/STYLE-GROUP-CONTROLS.md", "description": "Explicit one-card/per-heading toggle requests, independent view versus exact outfit identity, magazine-style spacing and tabs, real tied-score test correction and bounded qualification."},
     {"id": "combine-readability", "path": "docs/COMBINE-CARD-READABILITY.md", "description": "Owner rejection of tiny/scattered Combine captions, descendant-heading cascade root cause, aligned assessment rows, readable typography, comfortable card widths and bounded qualification."},
-    {"id": "glass-refinement", "path": "docs/GLASS-REFINEMENT.md", "description": "Owner rejection of opaque framing/bright studio, intrinsic dialog sizing, consistent material, masthead/panel font/Collection corrections, actual attempts and bounded local qualification."},
+    {"id": "glass-refinement", "path": "docs/GLASS-REFINEMENT.md", "description": "Owner rejection of opaque framing/bright studio, intrinsic dialog sizing, consistent material, masthead/panel font/Collection corrections and historical qualification; later quiet gradient wallpaper retains the explicit application/release/PDF pause."},
     {"id": "preference-export", "path": "docs/PREFERENCES-EXPORT.md", "description": "Explicit comprehensive preference handoff request, two-store/current-tab snapshot, exact identity and score boundaries, photo omissions, last-seen drafts, private-file review and actual qualification."},
     {"id": "glass", "path": "docs/FROSTED-GLASS.md", "description": "Explicit website-glass reference request, actual public source cutoffs, independent material layers, contrast/rendering/media checks and actual scoped qualification failures."},
     {"id": "personal-ratings", "path": "docs/PERSONAL-OUTFIT-RATINGS.md", "description": "Explicit personal-rating request, independently chosen scale, exact-key private state, transactional failures, backup compatibility and separate local/public qualification."},
@@ -45,6 +45,7 @@
     {"id": "layered", "path": "docs/LAYERED-COLLECTION.md", "description": "Three owned textured tops, layered styling, actual source/mask attempts, capacity fixes, future casting and bounded qualification."}
   ],
   "coverage": [
+    {"sourceId": "glass-refinement", "locator": "Calm gradient wallpaper", "entryIds": ["vdc-a-quiet-gradient"], "note": "Include the explicit nice/not-too-noisy gradient request, reuse of the independent ambient layer, broad sage/lavender/warm-stone and dark teal/plum/bronze palettes, diagonal wash and static CSS without extra assets/texture. Preserve glass tint/ink, sharp clothing, the separately blurred entrance and accessibility removal. One desktop/phone, both-theme browser case and forced-color wallpaper assertion are authored, not run; no new application, visual, release, PDF or owner acceptance claim."},
     {"sourceId": "editorial-ui", "locator": "Desktop entrance surround", "entryIds": ["vdc-the-blur-belongs-here"], "note": "Include the owner's explicit desktop front-screen blur restoration, distinct from the earlier rejected blurred outfit-preview gutters. Inspect the actual later CSS rule replacing image/filter with solid charcoal; narrow that override, overscan the independent background inside the clipped entrance, and preserve sharp foreground, pointer pass-through and mobile/interior treatment. Existing entrance browser source updated, not run. No new image generation, application/release/PDF qualification or owner appearance acceptance."},
     {"sourceId": "trouser-colours", "locator": "What to choose; Deep charcoal cargo trousers", "entryIds": ["vdc-charcoal-is-not-black"], "note": "Include the explicitly owned same-design/lighter-very-dark-grey cargo request; separate ID, unknown size, approximate colour/shared cargo silhouette and public SVG reference. Existing styles/options grow without duplicated overviews or black private-rating/artwork inheritance. Fifteen garments/fifty standalone pairs/517 supported identities versus207 assessed/57 paired editorials. One private-identity domain case and extended pending/browser/count sources authored, not run. Static SVG XML readback only; application/release/PDF qualification paused."},
     {"sourceId": "collection-builder", "locator": "Garments here, people in outfit previews", "entryIds": ["vdc-the-clothes-without-the-person"], "note": "Include the explicit garment-only individual Collection request, local SVG silhouette/texture cues and selected-piece reuse. Preserve complete model editorials and owner-supplied local photo overrides; no automatic segmentation or recovered exact product geometry. Existing selection/private identities and public files remain. One browser scenario authored, not run; no application/release/PDF qualification or visual acceptance."},
@@ -92,6 +93,22 @@
     {"sourceId": "layered", "locator": "What changed; images and actual attempts; state and capacity; qualification; publication", "entryIds": ["vdc-layered-live", "vdc-layered-collection"], "note": "Include unknown new sizes, inner/outer ownership distinction, four actual generation calls, lost brown sleeves, dark chroma holes, corrected fixtures, enlarged private capacities, new model preference, local qualification and later exact-source publication. Preserve the earlier entry's uncertainty and distinguish owner acceptance."}
   ],
   "entries": [
+    {
+      "id": "vdc-a-quiet-gradient",
+      "when": "2026-12-18T05:15:05.394417+05:30",
+      "heading": "A quiet gradient behind the glass",
+      "paragraphs": [
+        "The next request was about what the glass was looking through. The owner wanted a nice gradient wallpaper so the frosted interface would stand out, but warned against a noisy background. The panels already had their own frost, tint and sharp text; adding more blur to the clothes would have answered the wrong question.",
+        "I kept the existing background layer and changed its paint. Three broad sage, lavender and warm-stone fields fade over a diagonal wash in light mode. Dark mode takes the same arrangement into deeper teal, plum and bronze. There is no wallpaper photograph to download, no grain or repeating motif, and no moving blobs competing with the outfit.",
+        "The separation matters more than the colour names. The wallpaper sits behind the interface and cannot intercept a click. Existing panel tint and ink stay unchanged, as do the garment pictures and the newly restored blurred butler entrance. Reduced transparency and forced colors still remove the decoration rather than forcing glass onto someone who has requested a solid alternative.",
+        "One new browser scenario describes the desktop and phone wallpaper in both themes, while the existing fallback case gains an explicit forced-color wallpaper check. Those are authored checks, not a new view of the website. Source inspection and the updated book diagram explain the stack, but cannot establish whether the final picture feels quiet enough. Application checks, release observation and new PDF work remain paused."
+      ],
+      "evidence": [{"sourceId": "glass-refinement", "locator": "Calm gradient wallpaper; theme-aware ambient paint and unchanged material boundaries"}],
+      "capabilities": [
+        {"state": "implemented", "text": "Static, theme-aware CSS gradient wallpaper behind the frosted interface, without new image assets, animation or garment filtering."},
+        {"state": "planned", "text": "Application/browser/release and new PDF qualification remain paused; perceptual noise and owner appearance acceptance are not newly verified."}
+      ]
+    },
     {
       "id": "vdc-the-blur-belongs-here",
       "when": "2026-12-18T05:01:41.7513335+05:30",

@@ -24,6 +24,7 @@ FILES.append("35_STYLE_FIRST_GALLERY.todo")
 FILES.append("36_GARMENT_ONLY_COLLECTION.todo")
 FILES.append("37_DEEP_CHARCOAL_CARGOS.todo")
 FILES.append("38_DESKTOP_ENTRANCE_BLUR.todo")
+FILES.append("39_QUIET_GRADIENT_WALLPAPER.todo")
 
 
 def gh(*arguments):

@@ -77,6 +77,39 @@ test('frost actually softens backdrop pixels while sharp ink retains contrast in
   }
 });
 
+test('quiet gradient wallpaper changes with the theme without filtering clothes or adding motion', async ({ page }) => {
+  await page.goto('./'); await enter(page);
+  const photo = await page.locator('#look-photo img').getAttribute('src');
+  for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 }]) {
+    await page.setViewportSize(viewport);
+    const wallpapers: string[] = [];
+    for (const theme of ['light', 'dark'] as const) {
+      await setTheme(page, theme);
+      const wallpaper = await page.locator('.issue-shell').evaluate(element => {
+        const style = getComputedStyle(element, '::before');
+        return {
+          image: style.backgroundImage, position: style.position,
+          pointerEvents: style.pointerEvents, animation: style.animationName,
+          transition: style.transitionDuration, filter: style.filter,
+        };
+      });
+      expect(wallpaper.image).toContain('linear-gradient(');
+      expect(wallpaper.image).toContain('radial-gradient(');
+      expect(wallpaper.image).not.toMatch(/url\(|repeating-/);
+      expect(wallpaper.position).toBe('fixed');
+      expect(wallpaper.pointerEvents).toBe('none');
+      expect(wallpaper.animation).toBe('none');
+      expect(wallpaper.transition).toBe('0s');
+      expect(wallpaper.filter).toBe('none');
+      wallpapers.push(wallpaper.image);
+      await expect(page.locator('#look-photo img')).toHaveAttribute('src', photo!);
+      expect(await page.locator('#look-photo img').evaluate(element => getComputedStyle(element).filter)).toBe('none');
+      await bounds(page);
+    }
+    expect(wallpapers[0]).not.toBe(wallpapers[1]);
+  }
+});
+
 test('solid fallback, reduced transparency, forced colors and reduced motion remain independent', async ({ page }) => {
   await page.goto('./'); await enter(page);
   await page.evaluate(() => {
@@ -123,6 +156,7 @@ test('solid fallback, reduced transparency, forced colors and reduced motion rem
   expect((await material(page)).filter).toContain('blur(24px)');
   await page.emulateMedia({ reducedMotion: 'no-preference', forcedColors: 'active' });
   expect((await material(page)).filter).toBe('none');
+  expect(await page.locator('.issue-shell').evaluate(element => getComputedStyle(element, '::before').display)).toBe('none');
   await page.locator('#search').focus(); await expect(page.locator('#search')).toBeFocused();
   await page.locator('.panel-tabs [data-panel=combinations]').click();
   await expect(page.locator('#combination-pages .style-overview')).toHaveCount(4);

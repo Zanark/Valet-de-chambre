@@ -6,6 +6,10 @@ The owner later rejected its opaque framing and bright dark-mode studio.
 content-sized dialogs, masthead and Collection layout; earlier passing
 checks were not appearance approval.
 
+The later [calm gradient wallpaper](GLASS-REFINEMENT.md#calm-gradient-wallpaper)
+repaints the independent ambient layer, not the glass foreground or garments.
+Its application/visual qualification remains owner-paused.
+
 ## What transfers from the reference
 
 The owner's 17 December 2026 request was to understand the frosted-glass

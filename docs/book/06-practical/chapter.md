@@ -801,7 +801,7 @@ and reading interface do not. See S32 and the historical
 
 ```mermaid
 flowchart TD
-  A["Bounded ambient paint behind the issue"] --> B["Backdrop only: 24px blur and .9 saturation"]
+  A["Quiet theme-aware gradient behind the issue"] --> B["Backdrop only: 24px blur and .9 saturation"]
   B --> C["Current theme tint: .64 ivory or .68 charcoal"]
   C --> D["Restrained glint and inset edge"]
   D --> E["Opaque ink and existing interactive content"]
@@ -820,8 +820,18 @@ before calculating relative luminance and the contrast ratio. Testing a
 custom-property string as if it were already RGB can produce NaN rather
 than evidence. Blur softens edges; it cannot make every background readable.
 
+The owner later asks for a gradient wallpaper that lets the frost stand out
+without visual noise [S54]. This changes the input to the material, not the
+material's opacity or foreground. Three broad sage/lavender/warm-stone fields
+fade over a diagonal wash; dark mode substitutes deeper teal/plum/bronze.
+CSS gradients need no wallpaper image or repeating texture, and the paint
+does not animate. Their purpose is gentle colour variation through the tint,
+not fine detail competing with the clothes.
+
 The fixed ambient layer is noninteractive and behind the isolated issue
-shell. One backdrop filter belongs to each main interface panel or modal.
+shell. Its scope is the interior interface: the separately blurred butler
+entrance keeps its own photographic surround. One backdrop filter belongs
+to each main interface panel or modal.
 Cards and fields use quiet paint rather than nested blur. The initial release
 kept inputs and dialogs solid; the owner explicitly rejected the resulting
 boxed appearance. The refinement extends the shared material while retaining

@@ -1,5 +1,9 @@
 # Glass must look like glass
 
+The [18 December gradient wallpaper](#calm-gradient-wallpaper) extends this
+material with a quieter, more colourful canvas. The qualification below
+belongs to the historical release, not this later unexecuted source change.
+
 ## The correction
 
 On 17 December 2026 the owner rejected the first glass release's opaque boxes,
@@ -139,3 +143,34 @@ Workstream20/issue19 is subsequently Closed with Project22 Done.
 Independent GraphQL readback at18:29:50.465092+05:30 verifies all19 finite
 issues Closed/Done, with hasNextPage:false. The perpetual ledger and index
 remain separate from feature issues; technical delivery is not owner approval.
+
+## Calm gradient wallpaper
+
+On 18 December the owner asks for a nice gradient wallpaper that makes the
+frosted interface stand out without being too noisy. The existing ambient
+layer already owns the correct boundary, so only its theme colours and paint
+change: three broad radial colour fields sit over a diagonal linear wash.
+Light mode blends sage, lavender and warm stone; dark mode uses deeper
+teal, plum and bronze. Large, fading fields supply colour variation without
+grain, fine texture, repeating motifs or moving blobs.
+
+The wallpaper is static CSS on the fixed, pointer-transparent
+`.issue-shell::before`, behind the interface. It needs no new image file,
+wallpaper request, dependency, JavaScript, preference or control. Existing
+64%/68% tints, backdrop filters, glint and opaque foreground ink stay intact.
+This changes what the glass transmits, not the clothing photographs or their
+colours. The separately restored blurred butler entrance remains unchanged.
+
+Reduced transparency and forced colors still remove the decorative ambient
+layer and use the existing solid alternatives. Reduced motion remains
+independent; the new wallpaper has no animation to disable. The existing
+contrast/optical-probe cases are retained, not replaced with assertions about
+colour tokens alone.
+
+One new desktop/phone, both-theme browser scenario checks the diagonal and
+radial backdrop, distinct theme paint, no image/repeating texture or motion,
+pointer pass-through and unchanged unfiltered outfit. The forced-colors case
+also checks wallpaper removal. These sources are authored, not run under the
+continuing application/browser/release/PDF qualification pause. Source
+inspection cannot establish perceived quietness, visual acceptance or an
+observed deployment.

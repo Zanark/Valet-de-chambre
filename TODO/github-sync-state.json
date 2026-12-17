@@ -259,6 +259,13 @@
       "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhSlQTk",
       "bodyHash": "e37642bf1bfbb595d89207f07c2d200dc68dcccfcc30596c37faa06994de0033",
       "status": "In Progress"
+    },
+    "39_QUIET_GRADIENT_WALLPAPER.todo": {
+      "issue": "https://github.com/Zanark/Valet-de-chambre/issues/38",
+      "number": 38,
+      "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhSlbRc",
+      "bodyHash": "35582b7b800b4ffb13be2d7a29afc0bbfe770487c917cfd5d94f532171b4a8dc",
+      "status": "In Progress"
     }
   },
   "project": {

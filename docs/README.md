@@ -2,6 +2,9 @@
 
 The [engineering book](book/README.md) teaches the product and implementation.
 The [development journal](journal/README.md) tells the separate chronological story.
+The [quiet gradient wallpaper](GLASS-REFINEMENT.md#calm-gradient-wallpaper)
+adds broad theme-aware colour behind the frost, without grain or animation.
+Garment photographs and the existing accessibility fallbacks remain separate.
 The [desktop entrance surround](EDITORIAL-REDESIGN.md#desktop-entrance-surround)
 restores the blurred butler background behind the sharp front cover only;
 interior outfit previews retain their close-fitting, unblurred framing.

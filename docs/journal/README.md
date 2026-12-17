@@ -5,7 +5,17 @@ It preserves the actual brief, attempts, failures, decisions and limits as a
 readable project story for later video-script research.
 
 Canonical editable input: [manuscript.json](manuscript.json).
-The working manuscript now contains fifty-six entries, cutoff
+The working manuscript now contains fifty-seven entries, cutoff
+2026-12-18T05:15:05.394417+05:30, edition v41-a-quiet-gradient.
+The newest scene gives the glass a theme-aware gradient wallpaper: broad
+sage/lavender/warm-stone fields and a deeper teal/plum/bronze dark version,
+without grain, repeating texture, motion or an extra image. Glass tint/ink,
+sharp garments, separate entrance blur and accessibility fallbacks remain.
+One desktop/phone, both-theme browser case and a forced-color assertion are
+authored, not run. Application/browser/release and new PDF qualification
+remain paused; this is maintained source, not a new rendered edition.
+
+The preceding scene has cutoff
 2026-12-18T05:01:41.7513335+05:30, edition v40-the-blur-belongs-here.
 The newest scene restores the desktop entrance's blurred butler surround
 without blurring its sharp portrait or putting padded blur back inside
