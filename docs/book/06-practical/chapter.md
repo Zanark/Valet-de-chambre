@@ -158,13 +158,15 @@ every outfit. Better edges could not repair the wrong composition.
 The selected state must first describe the number and roles of the tops.
 
 <a id="colour-eligibility"></a>
-#### Current: approval belongs to the whole outfit
+#### Approval belongs to the whole outfit
 
 The owner's later colour correction exposed a separate failure: all sixteen
 owned combinations were positively ranked, and a reference layer inherited
 the flattering title of its base. A good brown/blue base cannot approve an
 unknown outer. `describeOutfit` now marks the entire reference unconfirmed,
-score zero, with "Layering on hold". The colour review admits twelve owned
+score zero. The initial curation called it "Layering on hold"; the later
+owner feedback restores the direction as "Full sleeves, half sleeves",
+without changing its unconfirmed status. The colour review admits twelve owned
 pairs and holds four softer/flatter studies from this contrast-first edit.
 Every recommendation states its principle and focal point; these are editorial
 judgments, not percentages of attractiveness.
@@ -183,11 +185,10 @@ flowchart TD
 the generated picture nor a good inner/trouser pair fills the unknown outer.*
 
 Worked example: load the rejected charcoal/blue reference from an old save.
-Its composition and picture still load, but the headline now says "Layering on
-hold", not "Off-duty, on point". Selecting the brick-red/black colour-accent
-card switches to a reviewed single-top outfit. Only six owned-piece style
-cards remain offered; layering and short-only cards await actual garment
-details. The sixteen-pair [review](../../STYLE-DIRECTIONS.md) distinguishes
+Its composition and picture still load, but the headline says "Full sleeves,
+half sleeves", not the approving "Off-duty, on point". Selecting the brick-red/black colour-accent
+card switches to a reviewed single-top outfit. Six owned-piece cards and two
+conditional layered directions are offered. The sixteen-pair [review](../../STYLE-DIRECTIONS.md) distinguishes
 practical value/texture guidance from universal colour prohibitions.
 
 **Predict before continuing:** should a new capsule use a held pair merely to
@@ -196,6 +197,33 @@ contradict the recommendation contract. Changed-condition retry: an older
 fourteen-outfit capsule must still restore because its owned IDs remain valid.
 The [algorithm chapter](../02-algorithms/chapter.md) traces the separate sets
 and the regression that protects this distinction.
+
+#### Restore a preference without inventing evidence
+
+The owner then explicitly brought layering back as their primary fashion
+direction. Silhouette preference and palette knowledge are different axes:
+the first is known while the second remains incomplete. Removing layer cards
+would ignore the new preference; marking them fully approved would invent
+the missing outer. The two primary cards therefore select a real owned base
+plus an explicitly unconfirmed reference outer. Existing saved preferences
+are left intact; new visitors start layered.
+
+The same correction changes only Collection's old pagination contract.
+All ten cards now live in a focusable, vertically scrollable region. Artwork
+uses the full card-inner width with a 3:4 ratio; captions share that width.
+Natural card height avoids squeezing serif text to fit an arbitrary page.
+Rerendering captures scroll position and the focused garment ID, rebuilds
+the cards, then restores both without a focus-induced jump. A search or
+filter deliberately resets position. Other existing paginated tools retain
+their measured-screen contract; the new random section has a separately
+labelled scrollable detail region on compact screens.
+
+**Changed-condition retry:** scroll to the last garment and press Enter.
+The selected state changes, but the region stays in place and the replacement
+button retains focus. Now filter the list: the region starts at the top
+instead of retaining an obsolete offset. Browser cases exercise actual wheel
+and Home/PageDown input as well as both artwork/caption edges at six sizes.
+See S26 and the [feedback receipt](../../LAYERS-SCROLL-RANDOM.md).
 
 #### Historical: choose a direction without inventing a colour
 

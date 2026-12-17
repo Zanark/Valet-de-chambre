@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { describeOutfit, outfitCombinations, outfitImage, outfitKey, outfitMode, ownedCombinations, recommendations, shortSleeveReference, validOutfit, wardrobe } from '../src/wardrobe';
+import { describeOutfit, outfitCombinations, outfitImage, outfitKey, outfitMode, ownedCombinations, randomRecommendation, recommendations, shortSleeveReference, validOutfit, wardrobe } from '../src/wardrobe';
 import { fashionDirections } from '../src/fashion';
 import { initialPreferences, loadPreferences, savePreferences } from '../src/storage';
 import { readFileSync } from 'node:fs';
@@ -33,14 +33,27 @@ describe('owned inventory and pairings', () => {
     expect(validOutfit(rejected)).toBe(true);
     expect(describeOutfit(rejected)).toMatchObject({ status: 'unconfirmed', score: 0 });
     expect(describeOutfit({ ...rejected, layered: false }).status).toBe('held');
-    expect(fashionDirections.every(d => describeOutfit(d.outfit).status === 'recommended')).toBe(true);
-    expect(fashionDirections.some(d => outfitMode(d.outfit) !== 'long')).toBe(false);
+    expect(fashionDirections.filter(d => !d.outfit.layered).every(d => describeOutfit(d.outfit).status === 'recommended')).toBe(true);
+    expect(fashionDirections.slice(0, 2).every(d => outfitMode(d.outfit) === 'layered' && !d.outfit.shortSleeveColor)).toBe(true);
   });
   it('respects top locks and mood filters including an empty intersection', () => {
     expect(recommendations('all', { category: 'top', id: 'red-tee' })).toHaveLength(2);
     expect(recommendations('minimal', { category: 'top', id: 'red-tee' })).toEqual([]);
     expect(recommendations('statement').every((g) => g.mood === 'statement')).toBe(true);
     expect(recommendations('minimal', { category: 'top', id: 'grey-ribbed' }).map(g => g.bottomId)).toEqual(['black-cargos']);
+  });
+  it('randomizes only reviewed bases, distinguishes conditional layers and avoids the preceding outfit', () => {
+    const all = Array.from({ length: 24 }, (_, i) => randomRecommendation(undefined, () => (i + .5) / 24));
+    expect(new Set(all.map(outfitKey)).size).toBe(24);
+    expect(all.filter(look => outfitMode(look) === 'long')).toHaveLength(12);
+    expect(all.filter(look => outfitMode(look) === 'layered')).toHaveLength(12);
+    for (const look of all) {
+      expect(validOutfit(look)).toBe(true);
+      expect(look.shortSleeveColor).toBeUndefined();
+      expect(describeOutfit({ topId: look.topId, bottomId: look.bottomId }).status).toBe('recommended');
+      expect(look.status).toBe(look.layered ? 'unconfirmed' : 'recommended');
+      for (const draw of [0, .5, .99999]) expect(outfitKey(randomRecommendation(look, () => draw))).not.toBe(outfitKey(look));
+    }
   });
   it('rejects unknown garments and category-swapped combinations', () => {
     expect(validOutfit({ topId: 'blue-jeans', bottomId: 'white-tee' })).toBe(false);
@@ -106,7 +119,7 @@ describe('browser-owned persistence', () => {
     const storage = { getItem: () => raw, setItem: (_key: string, value: string) => { raw = value; } };
     const state = initialPreferences();
     state.theme = 'dark';
-    state.saved.push({ ...state.outfit, id: `${state.outfit.topId}--${state.outfit.bottomId}` });
+    state.saved.push({ ...state.outfit, id: outfitKey(state.outfit) });
     savePreferences(storage, state);
     expect(loadPreferences(storage)).toEqual(state);
   });
@@ -117,7 +130,7 @@ describe('browser-owned persistence', () => {
     expect(() => savePreferences({ setItem: () => { throw new Error('full'); } }, initialPreferences())).toThrow('full');
   });
   it('keeps legacy single-top saves and distinct new colour/mode identities across reload', () => {
-    const legacy = initialPreferences().outfit;
+    const legacy = { topId: 'sand-tee', bottomId: 'black-cargos' };
     const looks = [legacy, { ...legacy, shortSleeveColor: 'white' as const },
       { ...legacy, shortSleeveColor: 'red' as const },
       { topId: shortSleeveReference.id, bottomId: legacy.bottomId, shortSleeveColor: 'red' as const }];

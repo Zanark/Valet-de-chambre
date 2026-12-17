@@ -40,8 +40,10 @@ and actual-wear records must not become invalid when editorial taste changes.
 
 Every half-sleeve-dependent study is **unconfirmed**, including a neutral
 reference with no colour field. Its unknown outer cannot inherit approval
-from an otherwise good inner/trouser base. Those recommendation cards are
-paused; old saves still say "Layering on hold" or "Short sleeves on hold".
+from an otherwise good inner/trouser base. The later owner feedback restores
+two primary layered direction cards, while retaining that unconfirmed status.
+Their headline is now "Full sleeves, half sleeves"; short-only historical
+studies remain unconfirmed. Restoring a silhouette does not confirm its colour.
 No new imagery was generated for this correction. The sixteen existing
 single-top pictures were inspected together; that is bounded editorial
 review, not owner appearance acceptance.
@@ -71,14 +73,15 @@ an illustrative reference awaiting garment details.
 | Textured darks | Close dark neutrals need visible surface or value separation [R6] | Brown waffle Henley + black cargos | Texture carries this lower-priority pairing; the flatter charcoal/black study is held. Neither is an exact dye match. |
 | Texture-led casual | Rib or waffle fabric supplies interest instead of a print; a styling technique, not a separate subculture [R6] | Brown waffle long sleeve + washed blue jeans; grey rib + black cargos | Existing generated texture is approximate; the actual supplied garment remains the reference. |
 | Colour-accent casual | One coloured top is the focal point against a quieter bottom; an authored palette direction, not a historical movement | Brick-red or lilac long sleeve + black cargos | A red top does not turn the outfit into punk, and lilac does not establish a separate fashion identity. |
-| Grunge-inspired layers | A short sleeve over a long sleeve, interpreted through the grunge/alternative lineage [R1, R2] | Grey rib + black cargos are the confirmed base; outer still unconfirmed | Reference-only until the half-sleeve garment and colours are supplied. Do not invent flannel, distressed jeans or boots. |
-| Skater-inspired layers | Relaxed denim, visible layered sleeves and an easy silhouette, drawing on the skate connection [R2] | Charcoal long sleeve + washed blue jeans are the confirmed base; outer still unconfirmed | A fashion illustration, not proof of skate-specific clothing, footwear or activity. |
+| Grunge-inspired layers | A short sleeve over a long sleeve, interpreted through the grunge/alternative lineage [R1, R2] | Cloud-white long sleeve + black cargos are the reviewed base; outer still unconfirmed | Primary silhouette at the owner's request, but reference-only until half-sleeve details arrive. Do not invent flannel, distressed jeans or boots. |
+| Skater-inspired layers | Relaxed denim, visible layered sleeves and an easy silhouette, drawing on the skate connection [R2] | Cloud-white long sleeve + washed blue jeans are the reviewed base; outer still unconfirmed | A fashion illustration, not proof of skate-specific clothing, footwear or activity. |
 
-**Current gallery structure:** six colour-reviewed owned-piece visual cards,
-not a colour dropdown. The two layered directions and single-short-sleeve
-study remain researched possibilities, but their recommendation cards are
-paused until actual garment details are supplied. Historical studies remain
-readable. Actual owned garments continue to be selected through Collection.
+**Current gallery structure:** two primary conditional layer cards followed
+by six colour-reviewed owned-piece visual cards, not a colour dropdown.
+The separate single-short-sleeve study remains historical rather than a new
+owned option. Actual owned garments continue to be selected through Collection.
+The [feedback release](LAYERS-SCROLL-RANDOM.md) explains the later owner choice,
+scrolling collection and random pool's reviewed-base/unknown-outer distinction.
 These are proposed product labels, not a claim that the owner selected each
 one or that every style needs a different garment.
 

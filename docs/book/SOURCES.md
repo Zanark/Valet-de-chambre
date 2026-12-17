@@ -28,6 +28,19 @@ images. Reference image files and raw chat are deliberately omitted from the
 public corpus; public facts are the garment descriptions and explicit V1 limits.
 No private cross-project architecture or social content is a source.
 
+S26 - Layering, collection scroll and random draw, 17 December 2026:
+`src/main.ts`, `src/wardrobe.ts:randomRecommendation`, `src/fashion.ts`,
+`src/storage.ts`, `src/viewport.css`, affected unit/browser cases and
+`docs/LAYERS-SCROLL-RANDOM.md` support two restored primary layer directions,
+unchanged unknown-colour facts, first-visit layering without migration,
+all-card collection scrolling, aligned 3:4 frames and twenty-four random ideas
+from twelve reviewed bases. Layers remain unconfirmed, while daily/capsule
+eligibility and sixteen-pair historical validity do not expand. Build/24 units/
+all33 local Edge cases pass. Ten final production states pass geometry/resource
+checks; the initial ten-state contact sheet, native phone random and corrected
+native landscape collection were inspected. Public qualification remains
+pending; no new images, physical-device fleet or owner acceptance.
+
 S25 - Visual-only editorial system, 17 December 2026, local cutoff
 05:14:57+05:30: `src/style.css`, `src/viewport.css`, `public/fonts/README.md`,
 the three deliberately changed visual expectations in

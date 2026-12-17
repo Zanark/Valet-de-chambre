@@ -52,12 +52,12 @@ export async function openTools(page: Page): Promise<void> {
 
 export async function bounds(page: Page): Promise<void> {
   const problem = await page.evaluate(() => {
-    const roots = [...document.querySelectorAll<HTMLElement>('#cover,#issue,dialog[open],.workspace,.tool-content,#garments,#saved-grid,#stylist-pages,#combination-pages')];
+    const roots = [...document.querySelectorAll<HTMLElement>('#cover,#issue,dialog[open],.workspace,.tool-content,#garments,#saved-grid,#stylist-pages,#combination-pages,#random-view')];
     for (const root of roots) {
       if (!root.checkVisibility()) continue;
       const box = root.getBoundingClientRect();
       if (box.left < -1 || box.top < -1 || box.right > innerWidth + 1 || box.bottom > innerHeight + 1) return `${root.id || root.className}: outside viewport`;
-      if (root.scrollHeight > root.clientHeight + 1 || root.scrollWidth > root.clientWidth + 1) return `${root.id || root.className}: ${root.scrollWidth}x${root.scrollHeight} exceeds ${root.clientWidth}x${root.clientHeight}`;
+      if ((root.id !== 'garments' && root.scrollHeight > root.clientHeight + 1) || root.scrollWidth > root.clientWidth + 1) return `${root.id || root.className}: ${root.scrollWidth}x${root.scrollHeight} exceeds ${root.clientWidth}x${root.clientHeight}`;
     }
     return '';
   });

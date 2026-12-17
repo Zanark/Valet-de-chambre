@@ -76,6 +76,8 @@ test('layered inner masks cover both sleeves without changing skin, outer tee or
 
 test('new textured tops have unknown sizes and single-top previews for all sixteen owned pairs', async ({ page }) => {
   await page.goto('./'); await enter(page);
+  await click(page, page.locator('[data-style=minimal]'));
+  await page.locator('button[data-panel=wardrobe]').click();
   for (const id of ['brown-waffle', 'olive-ribbed', 'grey-ribbed']) {
     await page.locator('#search').fill(id === 'brown-waffle' ? 'waffle' : id === 'olive-ribbed' ? 'olive' : 'grey-white');
     const card = page.locator(`[data-garment="${id}"]`);
@@ -117,13 +119,21 @@ test('Combine offers reviewed colour directions and preserves unendorsed histori
   });
   await page.goto('./'); await enter(page);
   await expect(page.locator('.outfit-desk')).toHaveAttribute('data-styling-status', 'unconfirmed');
-  await expect(page.locator('#current-title')).toHaveText('Layering on hold');
+  await expect(page.locator('#current-title')).toHaveText('Full sleeves, half sleeves');
   for (const viewport of [{ width: 1440, height: 1100 }, { width: 390, height: 844 }, { width: 320, height: 568 }, { width: 844, height: 390 }]) {
     await page.setViewportSize(viewport);
     await page.locator('.panel-tabs [data-panel=combinations]').click();
     await expect(page.locator('#combination-pages select')).toHaveCount(0);
-    await expect(page.locator('[data-style=grunge],[data-style=skater],[data-style=single-tee]')).toHaveCount(0);
-    await expect(page.locator('#combination-pending')).toContainText('paused');
+    await expect(page.locator('[data-style=grunge],[data-style=skater]')).toHaveCount(2);
+    await expect(page.locator('#combination-pending')).toContainText('Layering is available');
+    for (const style of ['grunge', 'skater']) {
+      const card = page.locator(`[data-style="${style}"]`);
+      await click(page, card);
+      await expect(card).toHaveAttribute('aria-pressed', 'true');
+      await expect(page.locator('.outfit-desk')).toHaveAttribute('data-mode', 'layered');
+      await expect(page.locator('#selected-look figure')).toHaveCount(3);
+      await expect(page.locator('#look-disclosure')).toContainText('COMPLETE PALETTE UNCONFIRMED');
+    }
     for (const style of ['minimal', 'normcore', 'utility', 'tonal', 'texture', 'accent']) {
       const card = page.locator(`[data-style="${style}"]`);
       await (await screen(page, card)).focus();
@@ -261,6 +271,7 @@ test('magazine entrance opens a centered photographic outfit with matching title
     const box = await (await screen(page, page.locator(action))).boundingBox();
     expect(box!.height).toBeLessThanOrEqual(60);
   }
+  await click(page, page.locator('#try-look'));
   await page.locator('#save-look').click();
   await page.reload(); await enter(page);
   await expect(page.locator('#save-look')).toContainText('Outfit saved');
@@ -354,7 +365,7 @@ test('cover foreground protects the head and bow tie while revealing the L besid
   }
 });
 
-test('collection has readable labels and uniform 3:4 showcases on every reachable screen', async ({ page }) => {
+test('collection scrolls through every garment with complete aligned labels and uniform 3:4 showcases', async ({ page }) => {
   await page.goto('./'); await enter(page);
   for (const [index, viewport] of [
     { width: 1440, height: 1100 }, { width: 2560, height: 1350 },
@@ -366,30 +377,52 @@ test('collection has readable labels and uniform 3:4 showcases on every reachabl
     if (index === 1 || index === 4) await page.locator('#theme').click();
     await page.evaluate(() => new Promise<void>(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve()))));
     const seen = new Set<string>();
-    const pages = await page.locator('#inventory-pages option').count();
-    for (let screen = 0; screen < pages; screen++) {
-      await page.locator('#inventory-pages select').selectOption(String(screen));
-      const cards = await page.locator('.garment-card:visible').evaluateAll(cards => cards.map(card => {
+    await expect(page.locator('#inventory-pages')).toHaveCount(0);
+    await expect(page.locator('.garment-card')).toHaveCount(10);
+    let dimensions: { width: number; height: number } | undefined;
+    for (const garment of await page.locator('.garment-card').all()) {
+      await garment.scrollIntoViewIfNeeded();
+      const cards = await garment.evaluate(card => {
         const art = card.querySelector('.garment-art')!, label = card.querySelector('strong')!;
         const box = art.getBoundingClientRect(), text = label.getBoundingClientRect();
         return { id: card.getAttribute('data-garment')!, width: box.width, height: box.height,
+          aligned: Math.abs(box.left - text.left) < 1 && Math.abs(box.right - text.right) < 1,
           fontSize: Number.parseFloat(getComputedStyle(label).fontSize),
           labelFits: label.scrollHeight <= label.clientHeight + 1
             && text.bottom <= card.getBoundingClientRect().bottom + 1 };
-      }));
-      expect(cards.length).toBeGreaterThan(0);
-      for (const card of cards) {
+      });
+      for (const card of [cards]) {
+        dimensions ??= card;
         seen.add(card.id);
         expect(card.width).toBeGreaterThan(45);
         expect(card.width / card.height).toBeCloseTo(3 / 4, 2);
         expect(card.fontSize).toBeGreaterThanOrEqual(16);
         expect(card.labelFits).toBe(true);
-        expect(card.width).toBeCloseTo(cards[0].width, 0);
-        expect(card.height).toBeCloseTo(cards[0].height, 0);
+        expect(card.aligned).toBe(true);
+        expect(card.width).toBeCloseTo(dimensions.width, 0);
+        expect(card.height).toBeCloseTo(dimensions.height, 0);
       }
       await bounds(page);
     }
     expect(seen.size).toBe(10);
+    const gallery = page.locator('#garments');
+    expect(await gallery.evaluate(node => node.scrollTop)).toBeGreaterThan(0);
+    await gallery.focus(); await page.keyboard.press('Home');
+    await expect.poll(() => gallery.evaluate(node => node.scrollTop)).toBe(0);
+    await gallery.hover(); await page.mouse.wheel(0, 250);
+    await expect.poll(() => gallery.evaluate(node => node.scrollTop)).toBeGreaterThan(0);
+    await page.keyboard.press('Home');
+    await expect.poll(() => gallery.evaluate(node => node.scrollTop)).toBe(0);
+    await page.keyboard.press('PageDown');
+    await expect.poll(() => gallery.evaluate(node => node.scrollTop)).toBeGreaterThan(0);
+    const last = page.locator('.garment-card').last();
+    await last.scrollIntoViewIfNeeded(); await last.focus();
+    const scrollBefore = await gallery.evaluate(node => node.scrollTop);
+    const id = await last.getAttribute('data-garment');
+    await page.keyboard.press('Enter');
+    await expect(page.locator(`[data-garment="${id}"]`)).toBeFocused();
+    expect(await gallery.evaluate(node => node.scrollTop)).toBeCloseTo(scrollBefore, 0);
+    expect(await page.evaluate(() => [scrollX, scrollY])).toEqual([0, 0]);
     expect(await page.locator('.filters button').first().evaluate(node =>
       Number.parseFloat(getComputedStyle(node).fontSize))).toBeGreaterThanOrEqual(14);
     expect(await page.locator('#search').evaluate(node =>
@@ -397,8 +430,47 @@ test('collection has readable labels and uniform 3:4 showcases on every reachabl
   }
 });
 
+test("today's random recommendation draws reviewed bases or honest conditional layers and opens a saveable look", async ({ page }) => {
+  const errors: string[] = [];
+  page.on('pageerror', error => errors.push(error.message));
+  await page.goto('./'); await enter(page);
+  await expect(page.locator('.outfit-desk')).toHaveAttribute('data-mode', 'layered');
+  await page.evaluate(() => { Math.random = () => 0; });
+  for (const size of [{ width: 1440, height: 1100 }, { width: 390, height: 844 }, { width: 320, height: 568 }, { width: 844, height: 390 }]) {
+    await page.setViewportSize(size);
+    await page.locator('[data-nav=random]').click();
+    await expect(page.locator('#random-title')).toContainText("Today's random");
+    const previous = await page.locator('#random-view').getAttribute('data-outfit');
+    await page.locator('#random-pick').click();
+    const first = await page.locator('#random-view').getAttribute('data-outfit');
+    expect(first).not.toBe(previous);
+    await expect(page.locator('#random-view')).toHaveAttribute('data-mode', 'long');
+    await expect(page.locator('#random-result')).toContainText('COLOUR-REVIEWED');
+    await page.locator('#random-pick').click();
+    await expect(page.locator('#random-view')).toHaveAttribute('data-mode', 'layered');
+    expect(await page.locator('#random-view').getAttribute('data-outfit')).not.toBe(first);
+    await expect(page.locator('#random-result')).toContainText('complete layered palette is not yet endorsed');
+    await expect(page.locator('#random-image img')).toHaveAttribute('src', /layered/);
+    await expect.poll(() => page.locator('#random-image img').evaluate((image: HTMLImageElement) => image.naturalWidth)).toBe(600);
+    await bounds(page);
+    await page.locator('#random-open').click();
+    await expect(page.locator('#random-view')).toBeHidden();
+    await expect(page.locator('.outfit-desk')).toHaveAttribute('data-mode', 'layered');
+    await expect(page.locator('#selected-look figure')).toHaveCount(3);
+    await expect(page.locator('#current-title')).toBeFocused();
+    if (await page.locator('#save-look').isEnabled()) await page.locator('#save-look').click();
+    await page.locator('#theme').click();
+    await page.reload(); await enter(page);
+    await page.evaluate(() => { Math.random = () => 0; });
+    await expect(page.locator('.outfit-desk')).toHaveAttribute('data-mode', 'layered');
+    await expect(page.locator('#save-look')).toContainText('Outfit saved');
+    await bounds(page);
+  }
+  expect(errors).toEqual([]);
+});
+
 for (const size of [{ width: 1440, height: 900 }, { width: 390, height: 844 }, { width: 320, height: 640 }, { width: 844, height: 390 }]) {
-  test(`no document or panel scrolling at ${size.width}x${size.height}`, async ({ page }) => {
+  test(`only collection scrolling, without document or other-panel scrolling at ${size.width}x${size.height}`, async ({ page }) => {
     await page.setViewportSize(size); await page.goto('./'); await bounds(page); await enter(page);
     {
       for (const panel of size.width <= 1050 ? ['wardrobe', 'stylist', 'preview'] : ['wardrobe', 'stylist']) {
@@ -421,6 +493,8 @@ for (const size of [{ width: 1440, height: 900 }, { width: 390, height: 844 }, {
 
 test('filters, keyboard selection, locked recommendations and export remain available through screens', async ({ page }) => {
   await page.goto('./'); await enter(page);
+  await click(page, page.locator('[data-style=minimal]'));
+  await page.locator('button[data-panel=wardrobe]').click();
   await page.locator('[data-category=top]').click(); await expect(page.locator('.garment-card')).toHaveCount(8);
   await page.locator('#search').fill('lilac'); await expect(page.locator('.garment-card')).toHaveCount(1);
   await (await screen(page, page.locator('[data-garment=lilac-tee]'))).focus(); await page.keyboard.press('Enter');

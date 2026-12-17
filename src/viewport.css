@@ -445,4 +445,40 @@ dialog::backdrop{background:#171715c9}
  .tool-content input:not([type=checkbox]):not([type=radio]),.tool-content textarea,select{min-height:34px;padding:7px 10px}
  .tool-content textarea{height:60px;min-height:60px}.tool-callout{padding:12px}
 }
+/* Collection browsing is deliberately scrollable; other existing panels retain measured screens. */
+#garments{overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-gutter:stable;padding:3px;grid-auto-rows:max-content;align-content:start}
+#garments .garment-card{display:grid;height:auto;grid-template-rows:auto 1fr;gap:12px;padding:10px;align-content:start;align-items:start}
+#garments .garment-art{width:100%;max-width:none;height:auto;aspect-ratio:3/4;justify-self:stretch}
+#garments .garment-info{width:100%;padding:0}
+#garments .garment-info strong{font-size:clamp(18px,1.6vw,23px)}
+#random-view{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);flex:1;min-height:0;gap:24px;background:var(--page);padding:24px}
+.random-copy{display:flex;flex-direction:column;align-items:start;gap:18px;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:4px 12px 4px 4px;scrollbar-gutter:stable}
+.random-copy h2{font-size:clamp(32px,3.8vw,60px);line-height:1.08;letter-spacing:-.04em;margin:0}
+.random-copy h2 em{color:var(--accent)}
+.random-copy p{font-size:13px;line-height:1.65;margin:0;color:var(--muted)}
+.random-copy .eyebrow{font-size:9px;letter-spacing:.12em;color:var(--accent)}
+#random-result{display:flex;flex-direction:column;gap:12px}
+#random-result h3{font-size:32px;line-height:1.15;margin:0}
+.random-condition{border-left:2px solid var(--accent);padding-left:12px}
+.random-art{min-width:0;min-height:0;background:var(--photo);display:grid;place-items:center}
+.random-art>.image-frame{height:100%;width:100%;min-height:0}
+.random-art img{object-fit:contain}
+.random-art>p{font:italic 28px/1.3 var(--font-display);padding:24px;color:var(--muted)}
+@media(max-width:1050px){
+ .tabs{gap:20px!important}
+ #random-view{gap:16px;padding:18px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+}
+@media(max-width:600px){
+ .tabs{gap:clamp(10px,4vw,20px)!important}.issue-shell .tabs button{font-size:8px!important;letter-spacing:.02em!important}
+ #garments .garment-card{padding:8px}
+ #random-view{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) minmax(0,1fr);gap:12px;padding:14px}
+ .random-art{grid-row:1}.random-copy{grid-row:2;gap:12px}.random-copy h2{font-size:30px}
+}
+@media(max-height:500px){
+ #garments{grid-template-columns:repeat(auto-fill,minmax(96px,1fr))}
+ #garments .garment-card{display:grid;height:auto;gap:10px;padding:6px}
+ #garments .garment-art{width:100%;height:auto}
+ #random-view{padding:12px;gap:12px}.random-copy{gap:12px}.random-copy h2{font-size:30px}
+ .issue-shell .tabs button{font-size:8px!important}.tabs{gap:16px!important}
+}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}

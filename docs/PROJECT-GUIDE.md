@@ -8,7 +8,14 @@ The [documentation hub](README.md) links the engineering book and development di
 A personal wardrobe assistant built around the clothes you already own.
 Open a photographic fashion-magazine cover, explore ten pieces and discover
 twelve curated pairings from sixteen possible owned combinations in one
-non-scrolling viewport. The former 3D presentation is parked.
+bounded viewport, with vertical browsing inside Collection. The former 3D
+presentation is parked.
+
+The [latest feedback release](LAYERS-SCROLL-RANDOM.md) restores conditional
+half-over-full layering as the primary direction, aligns 3:4 garment frames
+and captions, and adds **Today's pick** for one-button random outfit ideas.
+Half-sleeve colours remain unconfirmed; approved base pairings do not imply
+approval of an unknown outer.
 
 **Your tools** adds six browser-local workspaces: a garment-photo board,
 actual-wear diary, daily assistant/calendar, inspiration matcher, travel capsule

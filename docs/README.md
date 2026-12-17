@@ -7,9 +7,12 @@ The [readable project guide](PROJECT-GUIDE.md) preserves the root README's
 selectable-text overview, limitations, setup commands and maintenance notes.
 The [fashion-direction research](STYLE-DIRECTIONS.md) compares eight useful
 directions with confirmed garments, sources and missing ingredients. The
-current Combine gallery has six reviewed owned-piece cards. Twelve of sixteen
+current Combine gallery has two primary conditional layered cards and six
+reviewed owned-piece cards. Twelve of sixteen
 possible owned pairs are recommended with explicit colour principles and focal
-points. Unconfirmed half-sleeve advice is paused; old manual history survives.
+points. Half-sleeve colours stay unconfirmed; old manual history survives.
+The [latest feedback release](LAYERS-SCROLL-RANDOM.md) explains the scrolling
+collection and one-button random pick, including conditional layered ideas.
 
 The [editorial visual-system receipt](EDITORIAL-REDESIGN.md) records the
 styling-only luxury redesign, local licensed fonts, unchanged application/image

@@ -1,5 +1,10 @@
 # An editorial wardrobe, with the same controls
 
+Historical release boundary: the later [layer/scroll/random feedback](LAYERS-SCROLL-RANDOM.md)
+adds explicitly requested behavior after this completed visual-only release.
+Its collection scrolling and restored layer cards supersede those parts below;
+they are not retroactive claims about this release's unchanged runtime code.
+
 The 17 December 2026 brief is explicitly visual-only: use the owner's two
 luxury-menswear design boards to restyle the existing wardrobe, without
 changing its behavior. Commerce in the references is not a request for new

@@ -71,6 +71,31 @@ This distinction is a data invariant, not a second aesthetic algorithm:
 Domain cases cover both sides. The [practical chapter](../06-practical/chapter.md#colour-eligibility)
 shows why an unknown outer must not inherit a base pair's approval.
 
+## Random means a fresh draw, not unreviewed taste
+
+Today's random recommendation starts from the same twelve admitted pairs.
+For each it constructs two ideas: the reviewed single-top outfit and a
+conditional layered silhouette. This finite set has twenty-four keys, but
+only the twelve single-top whole palettes are approved. Layered cards show
+the reviewed base's reasoning separately from the missing outer-colour warning.
+
+`randomRecommendation(previous, random)` removes the preceding exact key
+before choosing `floor(random() * choices.length)`. With normal `Math.random`
+in [0,1), every remaining index is reachable, no immediate repeat is possible,
+and no retry loop is needed. It does not promise no repeats across the day.
+At this bounded inventory size the extra candidate work is linear in the
+recommendation count; the underlying review and sort are unchanged.
+
+Worked example: a white/black single-top draw excludes only that identity on
+the next press. White/black layering may still appear because it changes the
+silhouette. It has no `shortSleeveColor`, remains unconfirmed and explicitly
+warns that the charcoal photograph is only a reference. Changed-condition
+retry: adding unknown outer colours to make more random keys would be wrong;
+only owner-confirmed inventory can justify those choices. Deterministic
+unit draws enumerate all twenty-four ideas and exclude held bases. This new
+random pool does not expand daily/capsule eligibility or historical validity.
+See S26 for the implemented boundary and checks.
+
 <a id="ch02-q01"></a>
 **CH02-Q01.** Why is an empty result better than a plausible recommendation
 that violates the lock? [See the answer after attempting.](#ch02-a01)

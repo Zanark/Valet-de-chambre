@@ -4,7 +4,7 @@ export type SavedLook = Outfit & { id: string };
 export type Preferences = { outfit: Outfit; saved: SavedLook[]; theme: 'light' | 'dark' };
 const key = 'valet-wardrobe-v1';
 export const initialPreferences = (): Preferences => ({
-  outfit: { topId: 'sand-tee', bottomId: 'black-cargos' },
+  outfit: { topId: 'sand-tee', bottomId: 'black-cargos', layered: true },
   saved: [],
   theme: 'light',
 });

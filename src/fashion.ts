@@ -3,6 +3,10 @@ import { type Outfit } from './wardrobe';
 export type FashionDirection = { id: string; name: string; note: string; outfit: Outfit };
 
 export const fashionDirections: FashionDirection[] = [
+  { id: 'grunge', name: 'Grunge / skater layering', note: 'Half sleeve over full sleeve. Your main direction; outer colour unconfirmed.',
+    outfit: { topId: 'white-tee', bottomId: 'black-cargos', layered: true } },
+  { id: 'skater', name: 'Relaxed layered denim', note: 'Full sleeves, oversized outer and washed denim. Outer is a reference.',
+    outfit: { topId: 'white-tee', bottomId: 'blue-jeans', layered: true } },
   { id: 'minimal', name: 'Minimal casual', note: 'Simple contrast. One top.',
     outfit: { topId: 'white-tee', bottomId: 'black-cargos' } },
   { id: 'normcore', name: 'Everyday normcore', note: 'Unfussy basics. Relaxed denim.',

@@ -190,6 +190,13 @@ export function ownedCombinations(): Outfit[] {
     wardrobe.filter(g => g.category === 'bottom').map(bottom => ({ topId: top.id, bottomId: bottom.id })));
 }
 
+export function randomRecommendation(previous?: Outfit, random = Math.random): Recommendation {
+  const bases = recommendations();
+  const choices = bases.flatMap(look => [look, describeOutfit({ topId: look.topId, bottomId: look.bottomId, layered: true })])
+    .filter(look => !previous || outfitKey(look) !== outfitKey(previous));
+  return choices[Math.floor(random() * choices.length)];
+}
+
 export function describeOutfit(outfit: Outfit): Recommendation {
   if (!validOutfit(outfit)) throw new Error('Outfit must contain known top selections and one known bottom.');
   if (outfitMode(outfit) === 'short') return {
@@ -201,9 +208,9 @@ export function describeOutfit(outfit: Outfit): Recommendation {
   const result = pairings[top.family]?.[bottom.family === 'denim' ? 'denim' : 'black'];
   if (!result) throw new Error('Outfit must contain one known top and one known bottom.');
   return outfitMode(outfit) === 'long' ? { ...outfit, ...result } : {
-    ...result, ...outfit, title: 'Layering on hold', score: 0, status: 'unconfirmed',
+    ...result, ...outfit, title: 'Full sleeves, half sleeves', score: 0, status: 'unconfirmed',
     principle: 'Full palette not confirmed', focalPoint: 'Cannot assess the outer colour',
-    reason: `Two explicitly selected tops: ${outfitLabel(outfit)}. Not recommended: the outer is an illustrative reference, not confirmed inventory. Half-sleeve garment details and colours are still needed.`,
+    reason: `Two explicitly selected tops: ${outfitLabel(outfit)}. Grunge/skater-inspired layering is your primary style direction. The half sleeve is an illustrative reference; garment details and colours are still needed before the complete palette can be reviewed.`,
   };
 }
 

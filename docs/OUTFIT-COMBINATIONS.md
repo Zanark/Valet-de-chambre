@@ -2,8 +2,11 @@
 
 > **Current correction, 17 December 2026:** the owner rejected the dropdown
 > interaction, clarified that half-sleeve colours have not been supplied,
-> then requested a stricter colour-grounded edit. Combine now offers six
-> reviewed owned-piece directions, not unconfirmed layers. The independent-colour release
+> then requested a stricter colour-grounded edit. Later feedback explicitly
+> restores layering as the primary silhouette: Combine now offers two conditional
+> layered directions and six reviewed owned-piece directions. Outer colours
+> remain unknown. See the [later feedback release](LAYERS-SCROLL-RANDOM.md).
+> The independent-colour release
 > below remains historical evidence, not the current availability contract.
 > See [the source-backed fashion comparison](STYLE-DIRECTIONS.md).
 

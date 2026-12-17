@@ -1,0 +1,39 @@
+# Layering, a scrolling collection and today's random recommendation
+
+Status: IN_PROGRESS
+Milestone: Owner feedback following the editorial redesign
+Dependencies: Workstreams 10 and 11; existing immutable outfit images.
+Purpose: Restore the owner's primary half-over-full silhouette, remove repeated
+collection paging and offer a one-button outfit idea without inventing inventory.
+Tasks:
+- Restore two primary visual layer directions and a layered first-visit outfit.
+- Keep saved preferences, single-top styles and unknown outer colours intact.
+- Replace collection pages with keyboard/wheel vertical browsing.
+- Align full-width 3:4 artwork and readable complete garment captions.
+- Add today's random recommendation with preview, colour rationale and open action.
+- Randomize twelve reviewed bases alone or as explicitly conditional layer ideas.
+- Preserve historical sixteen-pair validity and existing private tools.
+- Maintain book and story sources; further PDF review remains deferred.
+- Qualify locally, publish, and independently verify the exact public release.
+Acceptance criteria:
+- Layered selections visibly show three pieces, persist and retain unknown colour.
+- All ten pieces are reachable through scrolling without collection Next controls.
+- Card artwork and text share both horizontal edges at six responsive sizes.
+- Random picks do not immediately repeat, never use held bases or assume outer colours.
+- Required build/unit/browser gates and independent public qualification pass.
+Completion evidence: Final local build,24 domain cases and all33 Edge browser
+cases pass. Ten final production states check geometry and resource loading;
+initial contact sheet/native phone random and corrected native landscape
+collection were inspected. Public qualification remains pending.
+Random-flow persistence test initially clicked an already-saved disabled button;
+the test now retains and verifies the existing saved record instead.
+Completion log:
+- 2026-12-17, 09:52 IST - Owner explicitly restored layering as their primary
+  direction and requested collection scrolling, aligned captions and random picks.
+  This supersedes the collection-only no-scroll rule and paused layer cards,
+  not the unknown-colour boundary or the parked 3D direction.
+- 2026-12-17, 10:19 IST - Final local gates pass after a denser short-landscape
+  grid correction. Capture decoding is viewport-bounded for lazy scrolled
+  content. Book/29-entry diary sources maintained; PDF review stays deferred.
+
+GitHub issue: https://github.com/Zanark/Valet-de-chambre/issues/11
