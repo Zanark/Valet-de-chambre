@@ -1,6 +1,6 @@
 # Readable, aligned Combine cards
 
-Status: IN_PROGRESS
+Status: DONE
 Milestone: Consistent image-edge captions and legible, aligned assessment rows
 Dependencies: 21 style families and untucked outfit variants
 Purpose: Correct the owner's rejected scattered, tiny and difficult-to-read Combine card text.
@@ -22,7 +22,9 @@ Completion evidence: Final19:50 local candidate passes build, all35 units
 and all57 local Edge cases together. Every card is checked at four viewport
 shapes in both themes for real overflow, typography and image-edge alignment.
 One private four-state contact is inspected for typography, not an all-image
-visual audit. Exact-source public qualification remains pending.
+visual audit. Exact-source hosted50075043693/Pages and all57 independent
+public Edge cases now pass together;37 selected resources match its actual
+Linux artifact. Public proof is not owner appearance acceptance.
 Completion log:
 - 2026-12-17 - Owner supplies three rejected Combine examples. The broad
   descendant heading selector also styles nested score strong elements.
@@ -31,5 +33,9 @@ Completion log:
 - 2026-12-17, 19:50 IST - Final local qualification passes together after
   the Skater fashion naming correction. Workstream22 is actual issue21,
   Open/Project22 In Progress; full private handoff behaviour is preserved.
+- 2026-12-17, 20:04 IST - Sourceed03c76 delivers the readable/aligned cards
+  and final Skater fashion name. Full public57-case run passes together,
+  including every card at four viewport shapes in both themes. No private
+  screenshot choices were adopted as defaults; further PDF review deferred.
 
 GitHub issue: https://github.com/Zanark/Valet-de-chambre/issues/21

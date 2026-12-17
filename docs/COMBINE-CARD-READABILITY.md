@@ -42,3 +42,16 @@ for typography; desktop lazy images had not settled in that capture, so it
 does not establish desktop picture appearance. All174 images decode in the
 separate browser case. Public qualification remains pending at this source
 checkpoint. Further book/journal PDF review stays deferred.
+
+At the later20:04 IST checkpoint, exact source
+`ed03c76fe2da8851805a1c7c7ff5cd32d09af602` passes hosted/Pages
+run`50075043693` and all57 independent public Edge cases in one5.0-minute run.
+This includes every card's four-viewport/two-theme readability regression
+and all174preview decodes. Thirty-seven served resources match the actual
+329-file Linux artifact, SHA256
+`eb2fdfbb359a5f2c21a89e110674d612df0d5efd444108a5b9b5d9e5062a0164`.
+Runtime JS is134003bytes, SHA256
+`dfdaaecf65ecc372140c90e1df239647ae98f66d1e51639a47bb95c677985edd`;
+CSS is96865bytes, SHA256
+`fe055dac38437571aab5a7f66b797e6603cbe05e455a61ce7336ca78841dc045`.
+No later image inspection, owner acceptance or renewed PDF review is implied.

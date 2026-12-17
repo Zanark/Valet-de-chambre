@@ -6,14 +6,17 @@ readable project story for later video-script research.
 
 Canonical editable input: [manuscript.json](manuscript.json).
 The working manuscript now contains thirty-nine entries, cutoff
-2026-12-17T19:50:01.733815+05:30, edition v23-untucked-and-readable-working.
+2026-12-17T20:04:32.201967+05:30, edition v23-untucked-and-readable-working.
 The newest scene follows the further crew-neck/Henley correction, actual
 untucked generation, withdrawn green ownership and hard-to-read Combine
 cards. Fourteen pictures were inspected together; private screenshot
 ratings are not committed defaults. The initial pending checkpoint and48/56
 fixture/locator failures remain visible; a later checkpoint records the owner's
 Skater fashion name and final build/35 units/all57 local cases passing together.
-Exact public qualification and publication remain pending; PDFs stay deferred.
+The later continuation records sourceed03c76, exact hosted50075043693/Pages,
+all57 independent public cases together and37 served resources matching the
+actual329-file Linux artifact. It keeps the data-URL harness correction and
+bounded picture review honest. Owner acceptance and PDFs stay separate.
 The preceding scene follows the owner's
 correction that the pictured cargo and denim layers are one style, not two.
 Five family headings now organize the same eight outfit choices, including

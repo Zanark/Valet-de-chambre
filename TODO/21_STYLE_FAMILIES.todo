@@ -1,6 +1,6 @@
 # Style families, honest inventory and shirt styling
 
-Status: IN_PROGRESS
+Status: DONE
 Milestone: Three owner-directed families, genuine untucked variants and no inferred green ownership
 Dependencies: Completed 12, 15, 16, 17 and 20; preserve exact outfit identities.
 Purpose: Correct the owner's rejected duplicate styles, add untucked styling and honour the green-ownership correction.
@@ -27,7 +27,8 @@ checkpoint: all55 local Edge cases pass together, including independently
 saved/rated cargo and denim variants after reload. Native38-entry/22-source
 journal validation and book question/answer anchors pass; an initial
 Python path-escape mistake in the extra anchor probe was corrected in the
-probe, not application code. Exact-source public release remains pending.
+probe, not application code. This is the historical first checkpoint;
+the expanded final delivery is recorded below.
 Completion log:
 - 2026-12-17, 18:43 IST - Owner explicitly regards the pictured cargo and
   denim layers as the same style. Shared headings replace duplicate labels;
@@ -51,5 +52,11 @@ Completion log:
   is Skater fashion, not grunge; legacy internal IDs and exact records stay
   stable. All174 previews decode,24 mask checks pass and untucked private
   workflows round-trip. Public delivery and owner acceptance remain separate.
+- 2026-12-17, 20:04 IST - Delivered sourceed03c76fe2da8851805a1c7c7ff5cd32d09af602
+  passes exact hosted50075043693/Pages and all57 independent public Edge
+  cases in one5.0-minute run. All174 previews decode and untucked private
+  workflows pass. Thirty-seven served resources match actual329-file Linux
+  archiveeb2fdfbb359a5f2c21a89e110674d612df0d5efd444108a5b9b5d9e5062a0164.
+  Final label is Skater fashion. Owner appearance/PDF approval is not implied.
 
 GitHub issue: https://github.com/Zanark/Valet-de-chambre/issues/20

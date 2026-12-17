@@ -46,6 +46,13 @@ browser regression explain the nested-strong cascade failure and verify every
 card across four viewports/two themes. One additional private contact is
 inspected for typography; desktop lazy images had not settled there.
 Public qualification, owner acceptance and renewed PDF review remain separate.
+Later20:04 evidence qualifies exact sourceed03c76fe2da8851805a1c7c7ff5cd32d09af602:
+hosted/Pages50075043693 and all57 independent public Edge cases pass together
+in5.0min;37 selected served resources match its actual329-file Linux artifact.
+The first data-URL package-resolution failure belongs to the comparison
+harness; explicitly resolving the module fixes it without runtime changes.
+See the directions/readability guides for the exact archive/runtime hashes.
+No new whole-catalogue visual inspection, owner acceptance or PDF review follows.
 
 S35 - Historical first style-family correction, 17 December 2026, local cutoff
 18:57 IST: `src/fashion.ts`'s `FashionDirection`/`FashionVariant`,

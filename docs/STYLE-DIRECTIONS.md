@@ -170,6 +170,25 @@ all174 preview decodes,24 source-mask checks, exact untucked private-state
 round trips and readable assessment rows across four viewports/two themes.
 The first48/56 fixture/locator failure remains recorded history. Public
 qualification and owner appearance acceptance are separate gates.
+
+## Exact-source public delivery
+
+Observed at20:04 IST,17 December2026: source
+`ed03c76fe2da8851805a1c7c7ff5cd32d09af602` passes exact hosted/Pages
+run`50075043693`, then all57 independent public Edge cases together in5.0min.
+That includes the final Skater fashion label, every174-picture decode,
+24source-mask checks and untucked/private-history/export workflows.
+
+Thirty-seven selected served resources match the actual329-file Linux Pages
+archive, SHA256
+`eb2fdfbb359a5f2c21a89e110674d612df0d5efd444108a5b9b5d9e5062a0164`.
+The selection includes all29 new public preview/source/lineage files plus
+eight runtime and retained reference resources. The initial in-memory
+comparison harness could not resolve a bare package from a data URL;
+explicit module resolution corrected the harness without an application edit.
+These byte/decode checks are not another whole-catalogue visual review.
+The new renderer still requires the original generated sheets as inputs;
+public-only exact regeneration of all174 pictures is not claimed.
 Shared headings, not a colour
 dropdown or a second style label for different trousers.
 The separate single-short-sleeve study remains historical rather than a new
