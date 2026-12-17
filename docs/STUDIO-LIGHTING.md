@@ -78,6 +78,22 @@ decode and page/resource checks. The final shadow pixel comparison changes
 only studio bounds81,181..377,630 in the390x844 olive view, leaving the rest
 unchanged. This is a rendered-pixel check, not a claimed second visual review.
 
-Hosted publication and independent public qualification are pending at this
-source checkpoint. Human appearance acceptance and further book/journal PDF
-production/review remain separate and explicitly deferred.
+## Public release
+
+Source51972c5f4deeb17bf0ec88c767f2d2aa8bd66b0f passed exact hosted
+run49998334206, including Chromium gates and Pages deployment. All35
+independent public Edge cases pass in one uninterrupted run, including
+every variant's alpha and the actual lighting/reset/touch/reduced-motion
+cases. All216 served presentation, preview, source, mask and metadata
+resources match the exact successful Linux Pages artifact, not assumed
+Windows build bytes.
+
+Six public states pass geometry, visible-image decode and page/resource
+checks. Five match final local rendered pixels exactly. The smallest phone
+differs in3307 pixels by at most2/255 per channel within a121x90 studio
+rectangle; this is not called exact equality or independently attributed
+to a cause. Resource bytes, body/caption bounds and interaction checks pass.
+No further public image view is claimed: visual evidence is the earlier
+local contact plus final rendering checks and exact public artifact bytes.
+Human appearance acceptance and further book/journal PDF production/review
+remain separate and explicitly deferred.

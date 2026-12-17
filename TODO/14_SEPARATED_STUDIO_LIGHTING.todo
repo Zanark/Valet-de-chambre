@@ -1,6 +1,6 @@
 # Separate the person from the studio
 
-Status: IN_PROGRESS
+Status: DONE
 Milestone: Brighter dynamic studio without flattened garment previews
 Dependencies: Workstream13 source poses, person/cloth masks and160-path contract.
 Purpose: Address the owner's dull-preview feedback with independent background,
@@ -23,8 +23,15 @@ Completion evidence: Exact manifest/all160 RGBA hashes reproduce. Final build/
 24units pass; all35 local browser cases pass across full/focused runs after an
 actual disposable Edge launch failure. Six-state contact inspected before
 shadow refinement; six final states and studio-only softness pixels checked.
-Hosted/public qualification remains pending.
+Source51972c5f4deeb17bf0ec88c767f2d2aa8bd66b0f passes hosted49998334206/
+Pages, all35 public Edge cases in one uninterrupted run and216 exact hosted-
+artifact resources. Six public states checked; visual-review scope explicit.
 Completion log:
+- 2026-12-17, 12:47 IST - Exact hosted/public qualification complete. Independent
+  image/interaction/error/private-history cases pass. Five public/local states
+  equal pixels; smallest has bounded2/255 difference, not called exact.
+  Existing dynamic poses, ten garments and unknown outer facts preserved;
+  no physical relighting, body animation, owner/PDF approval claimed.
 - 2026-12-17, 12:34 IST - Separate layers and caption rail remove the actual
   dark veil. Protected-edge alpha failure rejects feathering; inherited mobile
   block and pre-mask shadow blur corrected. All three palettes, six actual

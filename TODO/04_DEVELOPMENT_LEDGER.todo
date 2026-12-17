@@ -9,6 +9,14 @@ Tasks:
 Acceptance criteria: Evidence and human approval stay separate.
 Completion evidence: This ledger is perpetual, excluded from feature issue sync.
 Completion log:
+- 2026-12-17, 12:47 IST: Source51972c5f4deeb17bf0ec88c767f2d2aa8bd66b0f
+  passes exact hosted49998334206/Pages and all35 public Edge cases in one run.
+  All216 served resources match actual successful Linux artifact. Six public
+  layouts pass geometry/decode/errors; five equal final local pixels, smallest
+  differs within121x90 studio area by at most2/255. No additional visual view
+  claimed beyond earlier local contact. Final build/24units pass; local35
+  covered across34-pass suite and unchanged focused case after disposable
+  Edge context-launch failure.31-scene source current; PDF review deferred.
 - 2026-12-17, 12:34 IST: Separated RGBA studio removes the full-frame dark
   veil, keeps captions outside the model and responds to mouse input only.
   Exact manifest/all160 hashes reproduce from existing18 sources, no new

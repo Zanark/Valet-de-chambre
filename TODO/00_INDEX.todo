@@ -1,7 +1,7 @@
 # Valet de chambre workstreams
 
-Status: IN_PROGRESS
-Milestone: Brighter separated studio lighting
+Status: READY
+Milestone: Brighter separated studio independently publicly qualified
 Dependencies: None
 Purpose: Keep delivery, evidence and unfinished work visible.
 Tasks:
@@ -24,6 +24,11 @@ Completion evidence: See individual workstreams; technical evidence is not human
 Completion log: 2026-12-15 - V1 implemented and publicly deployed; separate
 reviewed engineering book and launch journal produced. User aesthetic and
 physical-fit acceptance are not implied.
+- 2026-12-17, 12:47 IST - Separated studio source51972c5 passes exact hosted
+  49998334206/Pages, all35 public cases in one run and216 exact hosted-artifact
+  resources. Six public states checked, one earlier local contact inspected.
+  Model/shadow/background separate; mouse display treatment is not physical
+  relighting. Book/31-scene story current; owner/PDF acceptance separate.
 - 2026-12-17, 12:00 IST - Dynamic source718d7b1 passed hosted49991198445
   and Pages. All33 public cases pass in one run;216 resources match the
   actual successful Linux artifact. Two public desktop/phone states pass

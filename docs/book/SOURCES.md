@@ -37,8 +37,12 @@ independent backgrounds/shadows/foreground and mouse-only on-demand display
 lighting. Existing18 sources/160 paths and domain/history remain compatible.
 No new generation calls for this edition. Protected-opacity failure rejected
 feathering; mobile grid and post-mask parent blur correct actual defects.
-Exact manifest/all160-hash rerender verified. Local/public qualification is
-bounded by the receipt, not physical relighting or human acceptance.
+Exact manifest/all160-hash rerender verified. Source51972c5f4deeb17bf0ec88c767f2d2aa8bd66b0f
+passes hosted49998334206/Pages, all35 public cases in one run and216 exact
+successful-artifact resource matches. Six public states pass checks; five
+equal final local pixels, with a bounded2/255 difference in the smallest.
+The receipt distinguishes the one inspected local contact from later pixel/
+geometry checks. No physical relighting or human acceptance is established.
 
 S27 - Dynamic overlay-friendly poses,17December2026:
 `scripts/render-dynamic-previews.py`, `public/editorial/combinations/manifest.json`,
