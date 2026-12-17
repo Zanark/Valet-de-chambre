@@ -217,14 +217,16 @@ test('pose-specific masks protect skin and layers, historical masks regress and 
       if (crossed.data[(y * crossed.width + x) * 4]) failures.push(`Crossed-hand protection: ${x},${y}`);
     }
     const manifest: {
-      outputs: { path: string }[];
+      outputs: { path: string; source: string }[];
       maskChecks: {
         source: string; personMask: string; clothMasks: string[];
         protectedSamples: [number, number][]; positiveSamples: [number, number][];
       }[];
     } = await (await fetch(new URL('editorial/combinations/manifest.json', document.baseURI))).json();
+    const people = new Map<string, Awaited<ReturnType<typeof read>>>();
     for (const source of manifest.maskChecks) {
       const person = await read(`combinations/${source.personMask}`);
+      people.set(source.source, person);
       const masks = await Promise.all(source.clothMasks.map((path: string) => read(`combinations/${path}`)));
       for (const [x, y] of source.protectedSamples) {
         const index = (y * person.width + x) * 4;
@@ -244,16 +246,94 @@ test('pose-specific masks protect skin and layers, historical masks regress and 
         }
       }
     }
+    const canvas = new OffscreenCanvas(600, 800), context = canvas.getContext('2d')!;
     for (const output of manifest.outputs) {
       const response = await fetch(new URL(`editorial/combinations/${output.path}`, document.baseURI));
       if (!response.ok) throw new Error(`Missing ${output.path}`);
       const image = await createImageBitmap(await response.blob());
       if (image.width !== 600 || image.height !== 800) failures.push(`Wrong size: ${output.path}`);
+      context.clearRect(0, 0, 600, 800);
+      context.drawImage(image, 0, 0);
+      const pixels = context.getImageData(0, 0, 600, 800).data;
+      const person = people.get(output.source)!;
+      let opaque = 0, escaped = false;
+      for (let i = 3; i < pixels.length; i += 4) {
+        if (pixels[i]) {
+          opaque++;
+          if (!person.data[i - 3]) escaped = true;
+        }
+      }
+      if (escaped) failures.push(`Subject alpha outside person: ${output.path}`);
+      if (opaque < 50000 || opaque > 350000) failures.push(`Missing subject or flattened backdrop: ${output.path}`);
+      for (const [x, y] of manifest.maskChecks.find(source => source.source === output.source)!.protectedSamples) {
+        if (pixels[(y * 600 + x) * 4 + 3] !== 255) failures.push(`Transparent protected person: ${output.path}/${x},${y}`);
+      }
       image.close();
     }
     return { failures, count: manifest.outputs.length, sources: manifest.maskChecks.length };
   });
   expect(result.failures).toEqual([]); expect(result.count).toBe(160); expect(result.sources).toBe(18);
+});
+
+test('studio lighting moves independently without changing outfits and respects touch and reduced motion', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.goto('./'); await enter(page);
+  const scene = page.locator('#look-scene'), photo = page.locator('#look-photo img');
+  await screen(page, photo);
+  await expect(scene.locator('.studio-backdrop')).toBeVisible();
+  await expect(scene.locator('.studio-shadow')).toBeVisible();
+  await expect(page.locator('.look-shade')).toHaveCount(0);
+  const source = await photo.getAttribute('src'), box = (await scene.boundingBox())!;
+  const light = () => scene.locator('.studio-backdrop').evaluate(node => getComputedStyle(node, '::before').backgroundImage);
+  const shadow = () => scene.locator('.studio-cast').evaluate(node => getComputedStyle(node).transform);
+  await page.mouse.move(box.x + box.width * .2, box.y + box.height * .3);
+  await expect.poll(() => scene.evaluate(node => node.style.getPropertyValue('--key-x'))).not.toBe('');
+  const firstLight = await light(), firstShadow = await shadow();
+  await page.mouse.move(box.x + box.width * .8, box.y + box.height * .6);
+  await expect.poll(light).not.toBe(firstLight);
+  await expect.poll(shadow).not.toBe(firstShadow);
+  await expect(photo).toHaveAttribute('src', source!);
+  await page.mouse.move(0, 0);
+  await expect.poll(() => scene.evaluate(node => node.style.getPropertyValue('--key-x'))).toBe('');
+  await scene.dispatchEvent('pointermove', { pointerType: 'touch', clientX: box.x + 30, clientY: box.y + 30 });
+  expect(await scene.evaluate(node => node.style.getPropertyValue('--key-x'))).toBe('');
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.mouse.move(box.x + box.width * .6, box.y + box.height * .4);
+  expect(await scene.evaluate(node => node.style.getPropertyValue('--key-x'))).toBe('');
+  expect(await scene.locator('.studio-cast').evaluate(node => getComputedStyle(node).transitionDuration)).toBe('0s');
+  const firstScene = await scene.getAttribute('data-scene');
+  await click(page, page.locator('[data-garment=white-tee]'));
+  await expect(scene).not.toHaveAttribute('data-scene', firstScene!);
+  await page.locator('[data-nav=random]').click();
+  await page.locator('#random-pick').click();
+  await expect(page.locator('#random-image .studio-shadow')).toBeVisible();
+  await expect(page.locator('#random-photo img')).toHaveAttribute('src', /combinations/);
+});
+
+test('the full subject stays above readable caption and save controls at every preview size', async ({ page }) => {
+  await page.goto('./'); await enter(page);
+  for (const viewport of [
+    { width: 1440, height: 900 }, { width: 390, height: 844 },
+    { width: 320, height: 568 }, { width: 844, height: 390 },
+  ]) {
+    await page.setViewportSize(viewport);
+    await screen(page, page.locator('#look-photo img'));
+    const boxes = await page.locator('.outfit-desk').evaluate(node => {
+      const rect = (selector: string) => {
+        const box = node.querySelector(selector)!.getBoundingClientRect();
+        return { top: box.top, bottom: box.bottom, left: box.left, right: box.right, height: box.height };
+      };
+      return { photo: rect('#look-photo'), caption: rect('.outfit-caption'), button: rect('#save-look'),
+        panel: { bottom: node.getBoundingClientRect().bottom, right: node.getBoundingClientRect().right } };
+    });
+    expect(boxes.photo.height).toBeGreaterThan(100);
+    if (viewport.height > 500) expect(boxes.photo.bottom).toBeLessThan(boxes.caption.top);
+    else expect(boxes.photo.right).toBeLessThan(boxes.caption.left);
+    expect(boxes.button.bottom).toBeLessThanOrEqual(boxes.panel.bottom);
+    expect(boxes.button.right).toBeLessThanOrEqual(boxes.panel.right);
+    expect(await page.locator('#look-photo img').evaluate(node => getComputedStyle(node).objectFit)).toBe('contain');
+    await bounds(page);
+  }
 });
 
 test('magazine entrance opens a centered photographic outfit with matching title and persistent saves', async ({ page }) => {

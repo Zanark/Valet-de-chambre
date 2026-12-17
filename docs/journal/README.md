@@ -5,8 +5,13 @@ It preserves the actual brief, attempts, failures, decisions and limits as a
 readable project story for later video-script research.
 
 Canonical editable input: [manuscript.json](manuscript.json).
-The working manuscript now contains thirty entries, cutoff
-2026-12-17T12:00:54.6458367+05:30. The newest scene replaces static posing
+The working manuscript now contains thirty-one entries, cutoff
+2026-12-17T12:34:11.6958483+05:30. The newest scene follows the dull-preview
+correction into independent model/shadow/background layers, exact alpha and
+mouse-responsive display treatment. It retains the rejected feathered hand,
+mobile-grid collapse and sharp-shadow/filter-order correction, plus the
+six-state contact and bounded local checkpoint. It does not call compositing
+physical relighting or assume final/public qualification. The preceding scene replaces static posing
 with controlled walking, pivots and lateral steps. It records seven actual
 generation calls, the rejected halo, dark-cloth/hair holes, below-shirt noise
 and protected-point corrections, followed by18 new sources,160 compatible

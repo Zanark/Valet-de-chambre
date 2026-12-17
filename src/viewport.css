@@ -66,9 +66,8 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,[t
 #inventory-pages button,#inventory-pages select{font-size:12px}
 .outfit-desk{grid-column:1;grid-row:1/3;position:relative;isolation:isolate;overflow:clip;background:#171717;color:#fff;display:block}
 .outfit-desk[data-bottom=blue-jeans]{background:#c9c1ae}
-.look-photo,.look-shade{position:absolute;inset:0;z-index:-2}
+.look-photo{position:absolute;inset:0;z-index:-2}
 .look-photo img{object-fit:contain;background:transparent}
-.look-shade{z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.25),transparent 25%,transparent 40%,rgba(0,0,0,.2) 60%,rgba(0,0,0,.85))}
 .desk-heading{position:absolute;top:18px;left:20px;right:20px;display:flex;justify-content:space-between;gap:12px;align-items:start;padding:0;border:0}
 .desk-heading .eyebrow{font-size:8px}
 .desk-heading>span{font-size:7px;line-height:1.5;text-align:right}
@@ -176,7 +175,7 @@ dialog[open]{display:flex;flex-direction:column;gap:12px;width:min(620px,calc(10
  .issue-shell{padding:0 16px}.topbar{grid-template-columns:1fr auto;grid-template-rows:minmax(0,1fr) 28px;flex-basis:72px;height:72px;gap:0 10px}.tabs{grid-row:2;grid-column:1/-1;justify-self:center;gap:24px!important}.tabs button{padding:5px 0!important;min-height:28px}.wordmark{font-size:28px}.wordmark span{font-size:9px}.header-tools{grid-column:2;grid-row:1}
  .panel-tabs{grid-column:1;grid-row:1;justify-content:center;gap:14px;padding:0}.panel-tabs button{font-size:13px;min-height:32px;padding:5px 0;letter-spacing:.3px}.panel-tabs [data-panel=preview]{display:block}
  .workspace{grid-template-columns:minmax(0,1fr);grid-template-rows:34px minmax(0,1fr);gap:8px;position:relative}.workspace>.wardrobe,.workspace .outfit-desk,.workspace .stylist,.workspace .combinations{display:none;grid-column:1;grid-row:2;height:100%;width:100%}
- .workspace[data-panel=wardrobe]>.wardrobe{display:flex}.workspace[data-panel=preview]>.wardrobe{display:none}.workspace[data-panel=preview] .outfit-desk{display:block}.workspace[data-panel=stylist] .stylist{display:flex}
+ .workspace[data-panel=wardrobe]>.wardrobe{display:flex}.workspace[data-panel=preview]>.wardrobe{display:none}.workspace[data-panel=preview] .outfit-desk{display:grid}.workspace[data-panel=stylist] .stylist{display:flex}
  .workspace[data-panel=combinations]>.wardrobe{display:none}.workspace[data-panel=combinations] .combinations{display:flex}
  .combinations{max-width:650px;margin:auto;padding:12px 0 0}
  .wardrobe,.stylist{max-width:650px;margin:auto;padding:12px 0 0}.garment-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -268,7 +267,6 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 .outfit-desk[data-bottom=blue-jeans]{background:#aaa69e}
 .look-photo .image-frame{background:transparent}
 .look-photo img{object-fit:contain}
-.look-shade{background:linear-gradient(180deg,#17171580,#17171522 28%,#17171555 42%,#171715ed)}
 .desk-heading{top:24px;left:28px;right:28px}
 .desk-heading .eyebrow{font-size:9px;letter-spacing:.14em;color:var(--ivory)}
 .desk-heading>span{font-size:8px;letter-spacing:.09em;color:var(--ivory)}
@@ -480,5 +478,62 @@ dialog::backdrop{background:#171715c9}
  #garments .garment-art{width:100%;height:auto}
  #random-view{padding:12px;gap:12px}.random-copy{gap:12px}.random-copy h2{font-size:30px}
  .issue-shell .tabs button{font-size:8px!important}.tabs{gap:16px!important}
+}
+/* The subject, light, wall and cast shadow are independent presentation layers. */
+.outfit-desk{display:grid;grid-template-rows:minmax(0,1fr) auto auto;background:var(--ivory);color:var(--charcoal)}
+.outfit-desk[data-bottom=blue-jeans]{background:var(--ivory)}
+.outfit-desk :focus-visible{outline-color:var(--burgundy)}
+.studio-scene{position:relative;isolation:isolate;overflow:clip;min-height:0;min-width:0;--scene-wall:#e9e6de;--scene-floor:#d7d1c5;--scene-accent:#d1d8ce}
+.studio-scene[data-scene=cool]{--scene-wall:#e3e8ec;--scene-floor:#c8d0d5;--scene-accent:#c2d0db}
+.studio-scene[data-scene=stone]{--scene-wall:#d9d3c8;--scene-floor:#c3b9a8;--scene-accent:#cbb9a4}
+.studio-backdrop{position:absolute;inset:0;z-index:0;background:var(--scene-wall);pointer-events:none}
+.studio-backdrop::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at var(--key-x,40%) var(--key-y,22%),#fffdf5 0%,#fffdf599 23%,transparent 64%),linear-gradient(112deg,transparent 58%,var(--scene-accent) 58%,var(--scene-wall) 78%);opacity:.9}
+.studio-backdrop::after{content:"";position:absolute;inset:76% 0 0;background:linear-gradient(var(--scene-floor),var(--scene-wall));border-top:1px solid #ffffff50}
+.studio-scene .look-photo,.studio-shadow{position:absolute;inset:42px 12px 12px}
+.studio-scene .look-photo{z-index:2;pointer-events:none}
+.studio-scene .look-photo img{object-fit:contain;filter:brightness(var(--exposure,1.06));background:transparent}
+.studio-scene .look-photo .image-frame{background:transparent}
+.studio-shadow{z-index:1;pointer-events:none;filter:blur(6px)}
+.studio-cast{display:none}
+@supports(mask-image:url("")){
+ .studio-cast{display:block;position:absolute;inset:0;background:#37372e;mask-image:var(--studio-subject);mask-size:contain;mask-position:center;mask-repeat:no-repeat;mask-mode:alpha;opacity:.13;transform:translate(var(--shadow-x,12px),12px) skewX(var(--shadow-skew,-3deg));transform-origin:50% 95%;transition:transform 160ms ease-out}
+}
+.studio-contact{position:absolute;left:28%;right:22%;bottom:2%;height:5%;background:radial-gradient(ellipse,#383a3066,transparent 70%);transform:translateX(var(--shadow-x,12px));transition:transform 160ms ease-out}
+.studio-scene:not([data-subject]) .studio-shadow,.studio-scene[data-image-failed=true] .studio-shadow{display:none}
+.studio-scene .desk-heading{z-index:3;top:16px;left:22px;right:22px;pointer-events:none}
+.studio-scene .desk-heading .eyebrow,.studio-scene .desk-heading>span{color:#37372f}
+.outfit-desk .outfit-caption{position:static;padding:18px 28px 12px;margin:0;border-top:1px solid #c6bbaa55}
+.outfit-desk .outfit-caption .eyebrow{color:#71695c;font-size:8px;letter-spacing:.18em}
+.outfit-desk .outfit-caption h2{color:var(--charcoal);font-size:clamp(34px,3.8vw,60px);line-height:1.04;margin:7px 0 9px}
+.outfit-desk .outfit-caption p:not(.eyebrow){color:#565249;font-size:11px;line-height:1.5}
+.outfit-desk .look-bottom{position:static;display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:20px;padding:0 28px 20px}
+.outfit-desk .look-bottom p{color:#71695c;font-size:7px;line-height:1.6;max-width:65%}
+.outfit-desk .look-bottom .primary-button{background:var(--charcoal);border-color:var(--charcoal);color:var(--ivory);flex-shrink:0}
+.outfit-desk .look-bottom .primary-button:hover:not(:disabled){background:var(--burgundy);border-color:var(--burgundy)}
+.random-art.studio-scene{display:block;background:var(--scene-wall)}
+#random-photo>p{position:absolute;inset:0;display:grid;place-items:center;padding:24px;color:#565249;font:italic 28px/1.3 var(--font-display)}
+.saved-art img,.style-art img{background:transparent}
+@media(max-width:600px){
+ .outfit-desk .outfit-caption{padding:14px 18px 10px}
+ .outfit-desk .outfit-caption h2{font-size:clamp(30px,8.5vw,40px);margin:5px 0 7px}
+ .outfit-desk .outfit-caption p:not(.eyebrow){font-size:10px}
+ .outfit-desk .look-bottom{padding:0 18px 16px;gap:12px}
+ .outfit-desk .look-bottom p{font-size:6.5px;max-width:none;flex:1}
+ .outfit-desk .look-bottom .primary-button{padding:9px 12px;font-size:9px}
+ .studio-scene .desk-heading{top:12px;left:16px;right:16px;gap:12px}
+ .studio-scene .desk-heading .eyebrow{font-size:7px}.studio-scene .desk-heading>span{font-size:6px;max-width:35%}
+ .studio-scene .look-photo,.studio-shadow{inset:42px 8px 8px}
+}
+@media(max-height:500px){
+ .outfit-desk{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);grid-template-rows:minmax(0,1fr) auto}
+ .outfit-desk>.studio-scene{grid-row:1/3;grid-column:1}
+ .outfit-desk .outfit-caption{grid-column:2;padding:14px 18px 10px;border-top:0;border-left:1px solid #c6bbaa55;align-self:stretch}
+ .outfit-desk .outfit-caption h2{font-size:30px}
+ .outfit-desk .look-bottom{grid-column:2;display:flex;flex-direction:column;align-items:start;gap:10px;padding:0 18px 14px;border-left:1px solid #c6bbaa55}
+ .outfit-desk .look-bottom p{max-width:none;font-size:6px}
+ .outfit-desk .look-bottom .primary-button{min-height:32px;padding:7px 10px;font-size:8px}
+ .studio-scene .look-photo,.studio-shadow{inset:36px 6px 6px}
+ .studio-scene .desk-heading{top:10px;left:12px;right:12px}
+ .studio-scene .desk-heading .eyebrow{font-size:6px}.studio-scene .desk-heading>span{font-size:5px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}

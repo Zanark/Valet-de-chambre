@@ -1,5 +1,5 @@
 {
-  "edition": "issue-06-dynamic-poses",
+  "edition": "issue-07-separated-studio",
   "created": "2026-12-16",
   "updated": "2026-12-17",
   "futureCastingDirection": {
@@ -10,6 +10,14 @@
   "method": "Owner-requested image generation followed by local raster processing. The current dynamic-pose edition uses seven actual generation calls for six final three-person sheets, including one background correction. scripts/render-dynamic-previews.py produces16 long-only,16 short-only and128 layered variants from18 new pose-specific sources. All historical combination, layered, magazine and standing-butler lineage below is retained as history, not current model poses. No runtime generation, local-inference or verified free-credit claim.",
   "disclosure": "Fictional adult models and approximate garment illustrations, not owner photographs, personal likenesses, try-ons or evidence of fit. Current singles and layers follow the requested fictional adult Indian/dusky-brown casting direction; no skin recolouring. Native textured fabric is generated, not calibrated garment reconstruction. Short-sleeve garment/colours and footwear remain styling references, not extra owned items. See combinations/manifest.json for exact outputs and bounded mask checks.",
   "inputs": "Historical magazine assets used text descriptions without uploading marketplace references. For the later layered batch, the owner explicitly supplied garment/style images as generation references: the first two calls used the three textured tops and layered styling image, the smooth-inner call used styling only, and the product sheet used the three top references. These reference originals are not republished.",
+  "separatedStudio": {
+    "created": "2026-12-17",
+    "generationCalls": 0,
+    "inputs": "Existing public-safe18 dynamic lossless sources and exact person/cloth masks; no new uploads or source-image generation.",
+    "processing": "All160 existing variant paths export RGBA WebP with the exact source person silhouette. Protected hands, hair and skin remain opaque; pixels outside that silhouette are transparent. Clothing recolouring remains offline and mask-bounded.",
+    "presentation": "Independent CSS wall/key-light/floor, alpha-masked cast/contact shadow and foreground. Modest uniform display exposure affects the subject only. Backdrop direction and shadow respond to mouse input on demand; touch/reduced motion remain static. Captions and save controls are outside the model image.",
+    "limits": "Compositing and display exposure, not physically reconstructed directional relighting, animated body poses, exact colours or personal fit. Source lighting remains baked into the fictional model pixels."
+  },
   "dynamicPoses": {
     "created": "2026-12-17",
     "script": "scripts/render-dynamic-previews.py",

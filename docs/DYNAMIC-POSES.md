@@ -1,5 +1,10 @@
 # Movement without losing the clothes
 
+This receipt describes the original opaque dynamic-pose release. The later
+[separated studio edition](STUDIO-LIGHTING.md) reuses these sources/masks but
+exports alpha and changes browser presentation. It does not retroactively
+change the bytes or runtime boundary qualified by this historical receipt.
+
 The owner's17December11:12feedback rejects the static poses and asks for
 more dynamic, overlay-friendly models. The new source set uses walking
 strides, pivots, lateral weight shifts, asymmetrical arms and modest torso

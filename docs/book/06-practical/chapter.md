@@ -200,6 +200,54 @@ being retargeted to conveniently passing new coordinates. See S27.
 after a pose change? What additional evidence would catch a magenta-reflected
 hole in black trousers? [Attempt before reading.](#ch06-a03)
 
+### Separate what should move independently
+
+A useful pose still looked dull under a full-frame dark gradient. The gradient
+made white captions readable by darkening the face and fabric too. Increasing
+global brightness would leave those competing responsibilities coupled.
+Moving the caption into a separate rail lets the model stay bright without
+turning the text into an unreadable overlay.
+
+```mermaid
+flowchart TD
+  A["Existing person and cloth masks"] --> B["Exact alpha / offline cloth tint"]
+  B --> C["Foreground transparent WebP"]
+  B --> D["Same alpha as independent cast shadow"]
+  E["Selected top family"] --> F["CSS wall, key light and floor"]
+  G["Mouse input / one pending frame"] --> H["Light position, shadow and display exposure"]
+  H --> C
+  H --> D
+  H --> F
+```
+
+*The browser combines independent pictures and CSS layers. It does not infer
+surface normals or reconstruct light striking the fabric.*
+
+Worked example: a white shirt is still an ordinary offline derivative.
+Its exact person mask becomes alpha; the browser selects a stone backdrop
+and draws a separate contact/cast shadow. A mouse movement alters the backdrop
+key, shadow offset and modest uniform subject exposure. The outfit identity,
+image URL and saved record do not change. At rest there is no animation loop.
+Touch or reduced motion uses the same complete, static composition.
+
+Changed-condition retry: inward feathering softens a protected hand-edge pixel
+from opaque255. Keep the assertion and reject the feather, rather than calling
+partial skin transparency acceptable. A second boundary is compositing order:
+blurring the fill of a masked shadow leaves a hard silhouette. Blurring its
+parent operates after the child's mask. The actual contact revealed duplicate
+sharp fingers; the correction softens only the shadow, not the person.
+
+The useful guarantee is bounded: all160 alpha planes stay inside their source
+person mask and authored hands/hair/skin remain opaque. Binary source edges,
+magenta spill, baked-in highlights and approximate garment colour remain.
+Display exposure is not physical relighting, and still poses are not animation.
+Visible image failures also remove the otherwise orphaned shadow. See S28.
+
+<a id="ch06-q04"></a>
+**CH06-Q04.** Why can moving the light behind a transparent model change the
+studio without making the cloth's original highlights move? Which claim would
+need evidence not supplied by these alpha masks? [Attempt first.](#ch06-a04)
+
 ### A styling reference is not an implicit selection
 
 The next correction was not a mask defect. One selected top produced two
@@ -557,6 +605,14 @@ cross-device sync. Other projects on the same GitHub Pages hostname share the
 origin, so a distinct database name is not an origin-security boundary.
 
 ## Answers and transfer
+
+<a id="ch06-a04"></a>
+**CH06-A04.** Alpha describes coverage, not three-dimensional surface direction,
+material response or the original illumination. CSS can move a backdrop key
+and an independent shadow; a uniform brightness filter only changes display
+exposure. Claiming physically correct directional relighting would require a
+different model and evidence about light/material/geometry, not these masks.
+[Return to CH06-Q04.](#ch06-q04)
 
 <a id="ch06-a03"></a>
 **CH06-A03.** Decoding establishes that bytes form images of the expected

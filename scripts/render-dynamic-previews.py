@@ -165,25 +165,30 @@ def render(args):
         }, indent=2) + "\n", encoding="utf-8")
     prepared = json.loads((sources / "dynamic-sources.json").read_text(encoding="utf-8"))
     outputs, checks, review = [], [], []
+    alpha = None
 
     def save(rgb, path):
-        image = Image.fromarray(rgb)
+        if alpha is None:
+            raise RuntimeError("Missing subject alpha")
+        image = Image.fromarray(rgb).convert("RGBA")
+        image.putalpha(alpha)
         file = destination / f"{path}.webp"
         image.save(file, quality=94, method=5)
-        outputs.append({"path": f"{path}.webp", "sha256": digest(file)})
+        outputs.append({"path": f"{path}.webp", "sha256": digest(file), "source": key})
         return image
 
     for record in prepared["records"]:
         key, mode, top, bottom = (record[k] for k in ("source", "mode", "top", "bottom"))
         rgb = np.array(Image.open(sources / f"{key}.webp").convert("RGB"))
         person = np.array(Image.open(sources / f"{key}-person.png")) > 0
+        alpha = Image.fromarray(np.uint8(person) * 255)
         roles = (["inner", "outer"] if top == "smooth" else ["outer"]) if mode == "layered" else (
             ["cloth"] if top == "smooth" else [])
         masks = {role: fabric_mask(rgb, person, role) for role in roles}
         if len(masks) == 2 and np.any((masks["inner"] > 0) & (masks["outer"] > 0)):
             raise RuntimeError(f"Overlapping inner and outer: {key}")
         for x, y in record["protectedSamples"]:
-            if not person[y, x] or any(mask[y, x] for mask in masks.values()):
+            if not person[y, x] or alpha.getpixel((x, y)) != 255 or any(mask[y, x] for mask in masks.values()):
                 raise RuntimeError(f"Protected skin/hand sample failed: {key}/{x},{y}")
         if len(record["positiveSamples"]) != len(masks):
             raise RuntimeError(f"Missing authored positive samples: {key}")
@@ -209,23 +214,26 @@ def render(args):
                     review.append((stem, image))
         checks.append(record | {"image": f"sources/{key}.webp", "personMask": f"sources/{key}-person.png",
                                 "clothMasks": [f"sources/{key}-{role}.png" for role in roles],
-                                "outsideClothUnchanged": True, "masksDisjoint": True})
+                                "outsideClothUnchanged": True, "masksDisjoint": True,
+                                "alphaOutsidePersonZero": True})
     if len(outputs) != 160 or len(checks) != 18:
         raise RuntimeError(f"Incomplete generation: {len(outputs)} outputs/{len(checks)} sources")
     manifest = {
-        "edition": "dynamic-poses-2026-12-17",
+        "edition": "dynamic-poses-separated-stage-2026-12-17",
         "method": "Six generated sheets,18 pose-specific sources. Connected-person framing, source-specific chroma keys and separate cloth masks; local linear-light recolouring. No runtime generation.",
         "casting": "Prompted as fictional adult Indian male models with natural dusky/brown skin. No skin recolouring, personal likeness or fit claim.",
         "ownership": "10 owned garments,16 base pairs. All short-sleeve colours and footwear remain unowned styling references.",
         "outputSize": list(SIZE), "outputs": outputs, "maskChecks": checks,
         "sourceSheetSha256": prepared["sheets"],
+        "alpha": "Exact source-specific person silhouette; protected hands, hair and skin remain opaque. Background, shadow and display lighting are separate browser layers.",
     }
     (destination / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
     contact = Image.new("RGB", (6 * 200, ((len(review) + 5) // 6) * 286), PAPER)
     draw = ImageDraw.Draw(contact)
     for index, (label, image) in enumerate(review):
         x, y = index % 6 * 200, index // 6 * 286
-        contact.paste(image.resize((200, 267)), (x, y))
+        thumbnail = image.resize((200, 267))
+        contact.paste(thumbnail, (x, y), thumbnail.getchannel("A") if thumbnail.mode == "RGBA" else None)
         draw.text((x + 2, y + 269), label, fill="black", font_size=8)
     review_path = ROOT / ".local" / "dynamic-pose-review.jpg"
     contact.save(review_path, quality=94)

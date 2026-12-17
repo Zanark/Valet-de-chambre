@@ -16,6 +16,9 @@ collection and one-button random pick, including conditional layered ideas.
 The [dynamic-pose edition](DYNAMIC-POSES.md) replaces the outfit models with
 walking, pivoting and lateral-step sources, rebuilt masks and the same160
 compatible preview paths. The butler cover and inventory are unchanged.
+The [separated studio](STUDIO-LIGHTING.md) removes the full-frame dark veil,
+exports transparent people and composes independent backgrounds and shadows.
+Mouse-responsive display treatment is not physical relighting or body animation.
 
 The [editorial visual-system receipt](EDITORIAL-REDESIGN.md) records the
 styling-only luxury redesign, local licensed fonts, unchanged application/image

@@ -28,6 +28,18 @@ images. Reference image files and raw chat are deliberately omitted from the
 public corpus; public facts are the garment descriptions and explicit V1 limits.
 No private cross-project architecture or social content is a source.
 
+S28 - Separated studio composition,17December2026:
+`src/main.ts:updateStudio` and studio pointer/reset handlers,
+`src/viewport.css` separated-studio rules,
+`scripts/render-dynamic-previews.py`, the RGBA manifest/alpha regressions and
+`docs/STUDIO-LIGHTING.md` support exact transparent source silhouettes,
+independent backgrounds/shadows/foreground and mouse-only on-demand display
+lighting. Existing18 sources/160 paths and domain/history remain compatible.
+No new generation calls for this edition. Protected-opacity failure rejected
+feathering; mobile grid and post-mask parent blur correct actual defects.
+Exact manifest/all160-hash rerender verified. Local/public qualification is
+bounded by the receipt, not physical relighting or human acceptance.
+
 S27 - Dynamic overlay-friendly poses,17December2026:
 `scripts/render-dynamic-previews.py`, `public/editorial/combinations/manifest.json`,
 its public-safe source crops/masks, `public/editorial/PROVENANCE.json`,

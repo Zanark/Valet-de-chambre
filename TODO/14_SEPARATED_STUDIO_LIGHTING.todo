@@ -1,0 +1,36 @@
+# Separate the person from the studio
+
+Status: IN_PROGRESS
+Milestone: Brighter dynamic studio without flattened garment previews
+Dependencies: Workstream13 source poses, person/cloth masks and160-path contract.
+Purpose: Address the owner's dull-preview feedback with independent background,
+subject and shadow layers while retaining overlay-friendly dynamic poses.
+Tasks:
+- Export transparent variants from existing public-safe sources, without generation.
+- Remove the full-frame dark veil and keep captions off the complete model.
+- Compose independent lit backdrops, silhouette/contact shadows and subject.
+- Respond to mouse light direction without changing clothes or saved state.
+- Keep static touch/reduced-motion treatment and no idle animation loop.
+- Preserve visible image failure, existing inventory/history and all160 paths.
+- Maintain book/story sources, tracking, required gates and public qualification.
+Acceptance criteria:
+- No opaque paper plate or dark full-model overlay remains in selectable previews.
+- New alpha stays inside each pose mask and protects authored hands/hair/skin.
+- Mouse lighting changes only presentation; touch and reduced motion stay static.
+- Full bodies, captions and save controls fit desktop/phone/short landscape.
+- Required local/hosted/public checks pass; appearance acceptance stays separate.
+Completion evidence: Exact manifest/all160 RGBA hashes reproduce. Final build/
+24units pass; all35 local browser cases pass across full/focused runs after an
+actual disposable Edge launch failure. Six-state contact inspected before
+shadow refinement; six final states and studio-only softness pixels checked.
+Hosted/public qualification remains pending.
+Completion log:
+- 2026-12-17, 12:34 IST - Separate layers and caption rail remove the actual
+  dark veil. Protected-edge alpha failure rejects feathering; inherited mobile
+  block and pre-mask shadow blur corrected. All three palettes, six actual
+  desktop/phone/landscape/random views reviewed. Book/31-scene story updated;
+  no new generation, domain changes, owner acceptance or PDF review claimed.
+- 2026-12-17, 12:14 IST - Owner rejected dull lighting and proposed separate
+  background, model and shadow, with dynamic lighting/backgrounds and safe overlays.
+
+GitHub issue: https://github.com/Zanark/Valet-de-chambre/issues/13

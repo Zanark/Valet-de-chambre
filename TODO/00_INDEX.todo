@@ -1,10 +1,11 @@
 # Valet de chambre workstreams
 
-Status: DONE
-Milestone: Dynamic overlay-friendly editorial poses publicly qualified
+Status: IN_PROGRESS
+Milestone: Brighter separated studio lighting
 Dependencies: None
 Purpose: Keep delivery, evidence and unfinished work visible.
 Tasks:
+- 14_SEPARATED_STUDIO_LIGHTING.todo - Separate subject/shadow/background and lift dull previews.
 - 13_DYNAMIC_EDITORIAL_POSES.todo - Replace static model poses without changing inventory or workflows.
 - 01_WARDROBE_STUDIO.todo: completed V1 inventory/rules; original 3D now parked.
 - 02_DOCUMENTATION.todo: technical book and separate story journal.

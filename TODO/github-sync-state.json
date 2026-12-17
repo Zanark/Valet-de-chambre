@@ -84,6 +84,13 @@
       "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhST7jI",
       "bodyHash": "82ce9d6f34f334558539877129ce4e1c090674c891a89ae299302d22b7e01b42",
       "status": "Done"
+    },
+    "14_SEPARATED_STUDIO_LIGHTING.todo": {
+      "issue": "https://github.com/Zanark/Valet-de-chambre/issues/13",
+      "number": 13,
+      "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhSUiAw",
+      "bodyHash": "fecadf7aad22fae747048d228c6d1525f27967f32abe1b92bb48ef9984f63079",
+      "status": "In Progress"
     }
   },
   "project": {

@@ -14,6 +14,10 @@ finite random draw and document Collection's intentional scrolling exception.
 The new pose section follows18 dynamic sources through connected-person
 framing, separate cloth masks, actual dark-cloth/hair failures and160 compatible
 static previews. It does not turn a pose change into ownership or fit evidence.
+The separated-studio section then follows those same people into exact alpha,
+independent wall/shadow/foreground layers and input-driven display lighting.
+It distinguishes physical relighting from compositing and preserves the actual
+feathering, mobile-layout and shadow-filter corrections.
 On 16 December the owner requested documentation data now and
 document-page validation later. New render candidates remain private;
 these updated chapters are not claimed to be a newly reviewed PDF edition.

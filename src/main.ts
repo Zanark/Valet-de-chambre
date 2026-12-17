@@ -14,6 +14,7 @@ const bottomCount = wardrobe.filter(item => item.category === 'bottom').length;
 const pairingCount = recommendations().length;
 const photograph = (name: string, alt: string, options = '', sources = ''): string =>
   `<span class="image-frame"><picture>${sources}<img src="${asset(name)}" alt="${alt}" decoding="async" ${options}></picture><span class="image-failure" hidden>Image unavailable. ${alt || 'The garment name and outfit controls remain available.'}</span></span>`;
+const studioLayers = '<div class="studio-backdrop" aria-hidden="true"></div><div class="studio-shadow" aria-hidden="true"><span class="studio-cast"></span><span class="studio-contact"></span></div>';
 const garmentPhoto = (id: string): string => tools?.photoFor(id)
   ? `<span class="image-frame"><img src="${tools.photoFor(id)}" alt="Your local garment photograph" loading="lazy"><span class="image-failure" hidden>Your local garment photo is unavailable.</span></span>`
   : photograph(id, '', 'loading="lazy" width="341" height="512"');
@@ -75,7 +76,7 @@ app.innerHTML = `
             <p class="inventory-footer">ONLY WHAT YOU OWN. NO SHOPPING REQUIRED.</p>
           </section>
           <div class="outfit-column">
-            <section class="outfit-desk" aria-labelledby="current-title"><div class="look-photo" id="look-photo"></div><div class="look-shade"></div><div class="desk-heading"><p class="eyebrow" id="look-mode"></p><span>${wardrobe.length} OWNED PIECES / ${pairingCount} CURATED PAIRS</span></div><div class="outfit-caption"><p class="eyebrow">THE LOOK</p><h2 id="current-title"></h2><p id="current-description"></p></div><div class="look-bottom"><p id="look-disclosure"></p><button id="save-look" class="primary-button">Save this outfit</button></div><div class="selected-look" id="selected-look" aria-label="Selected garment references"></div></section>
+            <section class="outfit-desk" aria-labelledby="current-title"><div class="studio-scene" id="look-scene">${studioLayers}<div class="look-photo" id="look-photo"></div><div class="desk-heading"><p class="eyebrow" id="look-mode"></p><span>${wardrobe.length} OWNED PIECES / ${pairingCount} CURATED PAIRS</span></div></div><div class="outfit-caption"><p class="eyebrow">THE LOOK</p><h2 id="current-title"></h2><p id="current-description"></p></div><div class="look-bottom"><p id="look-disclosure"></p><button id="save-look" class="primary-button">Save this outfit</button></div><div class="selected-look" id="selected-look" aria-label="Selected garment references"></div></section>
             <aside class="combinations" aria-labelledby="combination-title"><div id="combination-pages"><p class="eyebrow">CHOOSE A FASHION DIRECTION</p><h2 id="combination-title">Find your <em>style.</em></h2><p class="combination-note">Layering leads the edit: half sleeve over full sleeve. Single-top directions remain available with colour-reviewed owned pairings.</p>${fashionDirections.map(style => `<button class="style-card" data-style="${style.id}" aria-pressed="false" aria-label="${style.name}. ${style.note}"><span class="style-art">${photograph(outfitImage(style.outfit), `Fictional ${style.name} illustration`, 'loading="lazy" width="600" height="800"')}</span><span class="style-info"><strong>${style.name}</strong><span>${style.note}</span><small>${style.outfit.layered ? 'PRIMARY STYLE / OUTER COLOUR UNCONFIRMED' : 'COLOUR-REVIEWED / OWNED PIECES'}</small></span></button>`).join('')}<p class="combination-note" id="combination-pending">The pictured half sleeve illustrates the silhouette, not an owned colour. Layering is available; complete colour review awaits your actual outer. Short-only studies remain in your archive.</p><p class="combination-note" id="combination-summary" aria-live="polite"></p></div><button class="primary-button" id="combination-preview">See this look &rarr;</button><nav id="combination-navigation" class="screen-pager" aria-label="Style gallery pages"></nav></aside>
             <aside class="stylist" aria-labelledby="stylist-title"><div class="stylist-heading"><p class="eyebrow">THE STYLING NOTES</p><h2 id="stylist-title">A good pairing<br>changes <em>everything.</em></h2></div><div class="stylist-controls"><label class="mood-label" for="mood">DRESSING FOR</label><select id="mood"><option value="all">Any kind of day</option><option value="everyday">Everyday easy</option><option value="minimal">Keep it minimal</option><option value="statement">A little statement</option></select><label class="lock-option"><input id="lock-piece" type="checkbox"> Keep my selected top</label></div><article id="recommendation" aria-live="polite"></article><div class="recommendation-actions"><button id="try-look" class="primary-button">Use this pairing <span aria-hidden="true">&rarr;</span></button><button id="next-look" class="secondary-button">Another idea <span aria-hidden="true">&circlearrowright;</span></button></div><p class="stylist-footnote">Authored colour &amp; silhouette suggestions. No live AI, fit prediction or occasion guarantee.</p></aside>
           </div>
@@ -83,7 +84,7 @@ app.innerHTML = `
       </div>
       <section id="random-view" hidden aria-labelledby="random-title">
         <div class="random-copy" role="region" aria-label="Random recommendation details" tabindex="0"><p class="eyebrow">A FRESH DIRECTION</p><h2 id="random-title">Today's random <em>recommendation.</em></h2><p>One button. A considered pairing, across styles. No immediate repeats.</p><button id="random-pick" class="primary-button">Recommend an outfit &rarr;</button><div id="random-result" aria-live="polite"><p>Draw from twelve colour-reviewed bases, alone or with your preferred half-over-full silhouette. Layered ideas remain conditional on your actual outer colour.</p></div><button id="random-open" class="secondary-button" hidden>Open this look &rarr;</button></div>
-        <div class="random-art" id="random-image"><p>Your next look starts here.</p></div>
+        <div class="random-art studio-scene" id="random-image">${studioLayers}<div class="look-photo" id="random-photo"><p>Your next look starts here.</p></div></div>
       </section>
       <section id="saved-view" class="saved-view" hidden aria-labelledby="saved-title"><div class="section-heading"><div><p class="eyebrow">THE PERSONAL ARCHIVE</p><h2 id="saved-title">Good looks, <em>kept.</em></h2></div><button id="export-looks" class="secondary-button">Export outfits <span aria-hidden="true">&darr;</span></button></div><p class="small-muted">Saved on this browser only. Export a copy to keep a backup.</p><div id="saved-grid"></div><nav id="saved-pages" class="screen-pager" aria-label="Saved outfit pages"></nav></section>
       <section id="tools-view" hidden aria-label="Private wardrobe tools"></section>
@@ -95,7 +96,7 @@ app.innerHTML = `
     <p>${wardrobe.length} owned pieces: eight long sleeves, washed blue jeans and black cargos. The original five tops are L; the three new textured tops and both lower sizes are unknown.</p>
     <p>Grunge/skater-inspired half-over-full layering leads the visual directions, alongside six single-top styles. Twelve of the sixteen possible owned pairs are current colour-reviewed bases. Four softer or flatter pairings are held from this contrast-first edit, not declared universally wrong. Ranking is editorial, not an attractiveness percentage or scientific guarantee.</p>
     <p>Today's random recommendation draws from those twelve bases, alone or layered, without immediately repeating an outfit. Layered ideas are conditional: the half-sleeve garment and colours have not been supplied, and the picture does not confirm ownership. No half-sleeve colours are assumed. Earlier studies, manual choices and saved packing snapshots remain readable.</p>
-    <p>The realistic adults are fictional AI-generated models. New single-top sources follow the requested dusky/brown-skinned Indian adult casting. Earlier layered sources predate that direction and are not relabelled. Native textured studies retain generated waffle/rib pixels; masked palette derivatives change only selected cloth. These are approximate illustrations, not photographs of your actual garments, personal likenesses, try-ons or evidence of fit. Changing an outfit makes no generation calls. Source production used an image-generation tool, not local inference or verified free credits.</p>
+    <p>The realistic adults are fictional AI-generated models. The current single and layered sources follow the requested dusky/brown-skinned Indian adult casting. Native textured studies retain generated waffle/rib pixels; masked palette derivatives change only selected cloth. Transparent subjects, separate studio backdrops and shadows now replace the flattened grey preview. Mouse movement adjusts the studio treatment; touch and reduced motion keep a static light. This is display exposure and compositing, not physical 3D relighting or animated body poses. These are approximate illustrations, not photographs of your actual garments, personal likenesses, try-ons or evidence of fit. Changing an outfit makes no generation calls. Source production used an image-generation tool, not local inference or verified free credits.</p>
     <p>3D remains parked. Colours, texture, cut and proportions are approximate; sizing remains deferred. Add actual garment photographs in Your tools for faithful references.</p>
     <p>Six private tools provide a photo board, actual-wear diary, daily planning and calendar, editable palette/cut matching, bounded travel capsules and purchase comparisons. Daily, inspiration and new packing suggestions share the curated eligibility policy. Manual records remain personal history. These use local rules, not semantic image understanding or a weather forecast.</p>
     <p>No account, analytics, remote photo uploads or runtime AI service. Photos stay in this browser's IndexedDB; they do not sync across devices. Clearing browser data can remove them. Export private tools and saved outfits separately. New inventory still requires a reviewed change; purchases are never added automatically.</p>
@@ -114,6 +115,8 @@ app.addEventListener('error', (event) => {
     return;
   }
   frame?.classList.add('image-failed');
+  const stage = frame.closest<HTMLElement>('.studio-scene');
+  if (stage) stage.dataset.imageFailed = 'true';
   const message = frame?.querySelector<HTMLElement>('.image-failure');
   if (message) message.hidden = false;
 }, true);
@@ -124,6 +127,45 @@ function notify(message: string): void {
   toast.hidden = false;
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => { toast.hidden = true; }, 4500);
+}
+
+function updateStudio(stage: HTMLElement, look: Outfit): void {
+  const family = getGarment(look.topId).family;
+  stage.dataset.scene = ['sand', 'brown', 'red'].includes(family) ? 'cool'
+    : ['white', 'grey', 'lilac'].includes(family) ? 'stone' : 'daylight';
+  stage.dataset.subject = 'true';
+  delete stage.dataset.imageFailed;
+  stage.style.setProperty('--studio-subject', `url("${asset(outfitImage(look))}")`);
+}
+
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+for (const stage of app.querySelectorAll<HTMLElement>('.studio-scene')) {
+  let frame = 0, x = .4, y = .25;
+  const reset = (): void => {
+    cancelAnimationFrame(frame); frame = 0;
+    for (const property of ['--key-x', '--key-y', '--shadow-x', '--shadow-skew', '--exposure']) stage.style.removeProperty(property);
+  };
+  stage.addEventListener('pointermove', (event) => {
+    if (reducedMotion.matches || event.pointerType !== 'mouse') return;
+    const box = stage.getBoundingClientRect();
+    if (!box.width || !box.height) return;
+    x = Math.max(0, Math.min(1, (event.clientX - box.left) / box.width));
+    y = Math.max(0, Math.min(1, (event.clientY - box.top) / box.height));
+    if (frame) return;
+    frame = requestAnimationFrame(() => {
+      frame = 0;
+      stage.style.setProperty('--key-x', `${25 + x * 50}%`);
+      stage.style.setProperty('--key-y', `${10 + y * 40}%`);
+      stage.style.setProperty('--shadow-x', `${(0.5 - x) * 32}px`);
+      stage.style.setProperty('--shadow-skew', `${(0.5 - x) * 8}deg`);
+      stage.style.setProperty('--exposure', `${1.04 + (1 - y) * .06}`);
+    });
+  });
+  stage.addEventListener('pointerleave', reset);
+  stage.addEventListener('pointercancel', reset);
+  reducedMotion.addEventListener('change', reset);
+  window.addEventListener('blur', reset);
+  document.addEventListener('visibilitychange', reset);
 }
 
 function persist(): void {
@@ -185,6 +227,7 @@ function renderOutfit(): void {
   desk.innerHTML = [look.topId, ...(mode === 'layered' ? [shortSleeveReference.id] : []), look.bottomId].map((id) => `<figure>${garmentPhoto(id)}<figcaption>${getGarment(id).name}</figcaption></figure>`).join('');
   document.querySelector('#look-photo')!.innerHTML = photograph(outfitImage(look),
     `Fictional ${mode === 'layered' ? 'two-top layered' : 'single-top'} palette study: ${outfitLabel(look)}. Not your exact garments or fit.`, 'width="600" height="800"');
+  updateStudio(document.querySelector<HTMLElement>('#look-scene')!, look);
   const saved = preferences.saved.some((item) => outfitKey(item) === outfitKey(look));
   const saveButton = document.querySelector<HTMLButtonElement>('#save-look')!;
   saveButton.innerHTML = `${saved ? 'Outfit saved' : look.status === 'recommended' ? 'Save this outfit' : 'Save manual study'} <span aria-hidden="true">${saved ? '&check;' : '&hearts;'}</span>`;
@@ -308,8 +351,9 @@ document.querySelector('#random-pick')!.addEventListener('click', () => {
   const base = describeOutfit({ topId: look.topId, bottomId: look.bottomId });
   const layered = outfitMode(look) === 'layered';
   document.querySelector('#random-result')!.innerHTML = `<p class="eyebrow">${layered ? 'GRUNGE / SKATER LAYERING · CONDITIONAL OUTER' : `${look.mood.toUpperCase()} / COLOUR-REVIEWED`}</p><h3>${layered ? 'Half over full' : look.title}</h3><p>${outfitLabel(look)}</p><p><strong>${base.principle}.</strong> ${base.reason}</p>${layered ? '<p class="random-condition">The base pairing is reviewed; the pictured charcoal half sleeve is only a silhouette reference. Your outer colour is unconfirmed, so the complete layered palette is not yet endorsed.</p>' : ''}`;
-  document.querySelector('#random-image')!.innerHTML = photograph(outfitImage(look),
+  document.querySelector('#random-photo')!.innerHTML = photograph(outfitImage(look),
     `Fictional ${layered ? 'layered reference with unconfirmed outer colour' : 'colour-reviewed single-top'}: ${outfitLabel(look)}. Not exact garments or fit.`, 'width="600" height="800"');
+  updateStudio(document.querySelector<HTMLElement>('#random-image')!, look);
   document.querySelector<HTMLElement>('#random-view')!.dataset.outfit = outfitKey(look);
   document.querySelector<HTMLElement>('#random-view')!.dataset.mode = outfitMode(look);
   document.querySelector<HTMLElement>('#random-open')!.hidden = false;
