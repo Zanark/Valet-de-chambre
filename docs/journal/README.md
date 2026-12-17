@@ -5,8 +5,18 @@ It preserves the actual brief, attempts, failures, decisions and limits as a
 readable project story for later video-script research.
 
 Canonical editable input: [manuscript.json](manuscript.json).
-The working manuscript now contains thirty-six entries, cutoff
-2026-12-17T17:41:33.618116+05:30. The newest scene joins Saved outfits,
+The working manuscript now contains thirty-seven entries, cutoff
+2026-12-17T18:15:08.898299+05:30. The newest scene follows the owner's
+rejection of opaque boxes despite the earlier technical glass passes.
+It explains intrinsic rating-dialog sizing, shared translucent surfaces,
+theme-aware scenery, full masthead, navbar-family panel labels and smaller
+Collection images. The actual scene-assumption failure and wide-label
+glyph overflow remain in the story; corrected build/32 units/all54 local
+cases pass together. The eight-state contact review is bounded and predates
+the final leading correction. Exact-source publication and owner appearance
+approval remain separate; this entry uses an observed implementation time,
+not an invented timestamp for the screenshots. Further PDF review stays deferred.
+The preceding scene joins Saved outfits,
 personal ratings, diary favourites, private tools and current/last-seen
 choices into one private handoff for a later reviewed update. Photo bytes
 are opt-in; pending files retain metadata only. Exact identity and the three

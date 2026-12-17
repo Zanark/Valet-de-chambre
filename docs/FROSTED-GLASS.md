@@ -1,5 +1,11 @@
 # Frost on the interface, not on the clothes
 
+This receipt preserves the initial release and its actual qualification.
+The owner later rejected its opaque framing and bright dark-mode studio.
+[Glass refinement](GLASS-REFINEMENT.md) records the superseding material,
+content-sized dialogs, masthead and Collection layout; earlier passing
+checks were not appearance approval.
+
 ## What transfers from the reference
 
 The owner's 17 December 2026 request was to understand the frosted-glass

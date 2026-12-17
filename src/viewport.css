@@ -235,7 +235,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 .header-tools .text-button{font-size:10px;color:var(--stone)}
 #export-data{min-height:40px;padding:4px 0}
 #export-data b{font-size:18px;font-weight:400}
-#export-dialog{overflow-y:auto}
+#export-dialog{height:fit-content;min-height:0;max-height:calc(100dvh - 24px);overflow-y:auto}
 #export-dialog .lock-option{margin:18px 0;align-items:flex-start}
 #export-dialog #export-status{overflow-wrap:anywhere}
 @media(max-width:600px){
@@ -563,7 +563,7 @@ button.fashion-score:focus-visible{outline:2px solid #783b3b;outline-offset:3px}
 .outfit-desk #look-rating{line-height:1}
 .outfit-desk .fashion-score{margin:6px 0}
 .tool-card .fashion-score,.tool-board .fashion-score{padding:5px 8px;gap:6px}
-#fashion-dialog{position:fixed;inset:0;width:min(540px,calc(100vw - 24px));height:auto;max-height:calc(100dvh - 24px);margin:auto;padding:26px;background:#f4f0e8;color:#171715;border:1px solid #c6bbaa;overflow:auto;overscroll-behavior:contain}
+#fashion-dialog{position:fixed;inset:0;width:min(540px,calc(100vw - 24px));height:fit-content;min-height:0;max-height:calc(100dvh - 24px);margin:auto;padding:26px;background:#f4f0e8;color:#171715;border:1px solid #c6bbaa;overflow:auto;overscroll-behavior:contain}
 #fashion-dialog::backdrop{background:#171715b8}
 #fashion-dialog form{display:flex;justify-content:end;margin:0 0 12px}
 #fashion-dialog h2{font-size:clamp(30px,6vw,46px);line-height:1.08;margin:8px 0 16px}
@@ -602,7 +602,7 @@ button.personal-rating:disabled{opacity:.6;cursor:wait}
 .style-card .personal-rating{display:flex;flex-direction:row;align-items:baseline;gap:6px;margin-top:6px;padding:0;border:0}
 .style-card .personal-rating>strong{font-size:11px}
 .style-card .personal-rating>span{font-size:9px}
-#personal-rating-dialog{position:fixed;inset:0;width:min(540px,calc(100vw - 24px));height:auto;max-height:calc(100dvh - 24px);margin:auto;padding:26px;background:#f4f0e8;color:#171715;border:1px solid #c6bbaa;overflow:auto;overscroll-behavior:contain}
+#personal-rating-dialog{position:fixed;inset:0;width:min(540px,calc(100vw - 24px));height:fit-content;min-height:0;max-height:calc(100dvh - 24px);margin:auto;padding:26px;background:#f4f0e8;color:#171715;border:1px solid #c6bbaa;overflow:auto;overscroll-behavior:contain}
 #personal-rating-dialog::backdrop{background:#171715b8}
 #personal-rating-dialog .rating-close{display:flex;justify-content:end;margin:0 0 12px}
 #personal-rating-dialog h2{font-size:clamp(30px,6vw,46px);line-height:1.08;margin:8px 0 16px}
@@ -622,46 +622,100 @@ button.personal-rating:disabled{opacity:.6;cursor:wait}
 #personal-rating-status[role=alert]{padding:10px;border-left:3px solid #783b3b}
 @media(max-width:600px){#personal-rating-dialog{padding:18px}.personal-rating{padding:5px 7px}.personal-rating>strong{font-size:12px}.score-pair{margin:4px 0}}
 /* Frost belongs to interface surfaces, never to garment pixels or foreground ink. */
-:root{--glass-fill:rgb(244 240 232 / .82);--glass-edge:rgb(255 255 255 / .36);--glass-sheen:rgb(255 255 255 / .28);--glass-card:rgb(255 255 255 / .16);--muted:#514b43}
-[data-theme=dark]{--glass-fill:rgb(23 23 21 / .88);--glass-edge:rgb(198 187 170 / .24);--glass-sheen:rgb(255 255 255 / .035);--glass-card:rgb(255 255 255 / .025);--muted:#c6bbaa}
+:root{--glass-fill:rgb(244 240 232 / .64);--glass-edge:rgb(255 255 255 / .18);--glass-sheen:rgb(255 255 255 / .08);--glass-card:rgb(255 255 255 / .1);--glass-control:rgb(255 255 255 / .18);--glass-action:rgb(255 255 255 / .3);--glass-selected:rgb(120 59 59 / .12);--ambient-base:#989e91;--ambient-moss:#718d7c66;--ambient-stone:#d6bfa477;--muted:#30322c}
+[data-theme=dark]{--glass-fill:rgb(23 23 21 / .68);--glass-edge:rgb(244 240 232 / .1);--glass-sheen:rgb(255 255 255 / .018);--glass-card:rgb(244 240 232 / .035);--glass-control:rgb(244 240 232 / .06);--glass-action:rgb(244 240 232 / .13);--glass-selected:rgb(212 169 160 / .14);--ambient-base:#1b211e;--ambient-moss:#78978755;--ambient-stone:#b3a28b44;--muted:#f2ebe1}
 .issue-shell{isolation:isolate}
-.issue-shell::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 9% 22%,#898b7a66,transparent 58%),radial-gradient(ellipse at 87% 78%,#c6bbaa55,transparent 60%),#22241f}
-.wardrobe,.stylist,.combinations,.saved-view,#tools-view,#random-view,.panel-tabs{background:var(--page);background-image:none;color:var(--ink);box-shadow:inset 0 0 0 1px var(--glass-edge);-webkit-backdrop-filter:none;backdrop-filter:none}
-.wardrobe,.stylist,.combinations,.saved-view,#tools-view,#random-view{border-radius:4px}
-.topbar{background:#171715;box-shadow:inset 0 -1px 0 #c6bbaa45}
-.topbar :focus-visible{outline-color:var(--ivory)}
+.issue-shell::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 5% 18%,var(--ambient-moss),transparent 58%),radial-gradient(ellipse at 88% 82%,var(--ambient-stone),transparent 62%),var(--ambient-base)}
+.wardrobe,.stylist,.combinations,.saved-view,#tools-view,#random-view,.panel-tabs,.topbar,.outfit-desk,.outfit-desk[data-bottom=blue-jeans]{background:var(--page);background-image:none;color:var(--ink);border:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+.wardrobe,.stylist,.combinations,.saved-view,#tools-view,#random-view,.outfit-desk{border-radius:16px}
+.topbar{border-radius:0 0 16px 16px}
+.topbar .wordmark{display:grid;grid-template-columns:auto auto;grid-template-rows:auto auto;gap:3px 0;width:max-content;padding-right:.12em;font-size:25px;line-height:.86;letter-spacing:-.05em;color:var(--ink)}
+.topbar .wordmark>.brand-word{display:block;font:inherit;font-style:normal;text-align:right;letter-spacing:inherit;margin:0;color:inherit}
+.topbar .wordmark>.brand-valet{grid-column:2;grid-row:1;font-size:1.2em;letter-spacing:.1em;margin-right:-.1em}
+.topbar .wordmark>.brand-chambre{grid-column:2;grid-row:2}
+.topbar .wordmark>small{grid-column:1;grid-row:2;align-self:start;font-size:.4em;font-style:italic;letter-spacing:0;margin-right:.3em}
+.issue-shell .tabs button,.header-tools .text-button{color:var(--muted)}
+.issue-shell .tabs button.selected{color:var(--ink)}
+.tabs button.selected:after{background:var(--accent)}
+.panel-tabs button{font:400 11px/1.3 var(--font-body);letter-spacing:.11em;text-transform:uppercase}
+.topbar :focus-visible,.outfit-desk :focus-visible,button.fashion-score:focus-visible,button.personal-rating:focus-visible,.rating-choices label:has(input:focus-visible){outline-color:var(--focus)}
 .issue-shell button:hover:not(:disabled),.issue-shell a:hover{opacity:1}
-.garment-card,.style-card,.saved-card{background:var(--glass-card)}
-.garment-card.is-wearing,.style-card[aria-pressed=true]{background:var(--panel)}
-.search,.tool-content input:not([type=checkbox]):not([type=radio]),.tool-content textarea{background:var(--page)}
+.garment-card,.style-card,.saved-card,.tool-card{background:var(--glass-card);border-color:transparent;border-radius:12px;box-shadow:none}
+.garment-card:hover,.style-card:hover{background:var(--glass-control);border-color:transparent}
+.garment-card.is-wearing,.style-card[aria-pressed=true]{background:var(--glass-selected);border-color:transparent;box-shadow:inset 0 -2px var(--accent)}
+.garment-art,.style-art,.saved-art,.tool-image,.board-stage{background:var(--glass-card);border-color:transparent;border-radius:10px;overflow:hidden}
+.search,.tool-content input:not([type=checkbox]):not([type=radio]),.tool-content textarea,.issue-shell select,.screen-pager select{background:var(--glass-control);border-color:transparent;border-radius:9px}
+.search input{background:transparent}
+.theme-button,.secondary-button,.primary-button,.look-bottom .primary-button,.outfit-desk .look-bottom .primary-button{background:var(--glass-control);border-color:transparent;border-radius:9px;color:var(--ink)}
+.primary-button,.look-bottom .primary-button,.outfit-desk .look-bottom .primary-button{background:var(--glass-action);font-weight:600}
+.issue-shell .primary-button,.issue-shell .secondary-button{border-color:transparent}
+.primary-button:hover:not(:disabled),.secondary-button:hover:not(:disabled),.outfit-desk .look-bottom .primary-button:hover:not(:disabled){background:var(--glass-selected);border-color:transparent}
+.primary-button:active:not(:disabled),.secondary-button:active:not(:disabled){background:var(--glass-selected);border-color:transparent;box-shadow:inset 0 -1px var(--accent)}
+.remove-button,[data-action=delete-wear],[data-action=delete-board],[data-action=delete-plan],[data-action=delete-capsule],[data-action=remove-photo]{color:var(--accent)}
+.remove-button:hover:not(:disabled){background:var(--glass-selected);color:var(--accent)}
+input::file-selector-button{background:var(--glass-control);border-color:transparent;border-radius:6px}
+.theme-button span{border-radius:5px}
+.theme-button span:first-child{background:var(--glass-selected);color:var(--ink)}
+[data-theme=dark] .theme-button span:first-child{background:transparent;color:var(--ink)}
+[data-theme=dark] .theme-button span:last-child{background:var(--glass-selected);color:var(--ink)}
+.fashion-score,.style-card .fashion-score,.tool-card .fashion-score,.tool-board .fashion-score,.personal-rating{background:transparent;border-color:transparent;border-radius:8px}
+button.fashion-score:hover,button.personal-rating:hover{background:var(--glass-control);border-color:transparent}
+.tool-callout,.tool-message,.notice,.tool-error,.toast{background:var(--page);color:var(--ink);border:0;border-radius:10px;box-shadow:inset 2px 0 var(--accent)}
+.tool-message{box-shadow:inset 2px 0 var(--sage)}
+.tool-row,.tool-details,.filters,.inventory-footer{border-color:var(--glass-edge)}
+.photo-empty{border-color:var(--glass-edge);border-radius:10px}
+.outfit-desk .outfit-caption,.outfit-desk .look-bottom{border:0}
+.outfit-desk .outfit-caption h2,.outfit-desk .outfit-caption .eyebrow,.outfit-desk .outfit-caption p:not(.eyebrow),.outfit-desk .look-bottom p,.studio-scene .desk-heading .eyebrow,.studio-scene .desk-heading>span,#random-photo>p{color:var(--ink)}
+.outfit-desk .outfit-caption p:not(.eyebrow),.outfit-desk .look-bottom p{color:var(--muted)}
+.studio-scene{--scene-wall:#deded3;--scene-floor:#c8caba;border-radius:16px 16px 0 0}
+.studio-scene[data-scene=cool]{--scene-wall:#d7dfd8;--scene-floor:#becbc1}
+.studio-scene[data-scene=stone]{--scene-wall:#dfdacf;--scene-floor:#cfc4b4}
+[data-theme=dark] .studio-scene{--scene-wall:#5a6159;--scene-floor:#3e453e}
+[data-theme=dark] .studio-scene[data-scene=cool]{--scene-wall:#536359;--scene-floor:#394a40}
+[data-theme=dark] .studio-scene[data-scene=stone]{--scene-wall:#686458;--scene-floor:#484637}
+.studio-backdrop{mask-image:linear-gradient(#000 72%,transparent)}
+.studio-backdrop::before{background:radial-gradient(ellipse at var(--key-x,40%) var(--key-y,22%),#fffefa33,transparent 75%)}
+.random-art.studio-scene{background:transparent;border-radius:12px}
 .screen-pager{background:transparent}
-dialog[open],#fashion-dialog,#personal-rating-dialog{background:var(--page);color:var(--ink);border-color:var(--line)}
-dialog::backdrop,#fashion-dialog::backdrop,#personal-rating-dialog::backdrop{background:rgb(23 23 21 / .62)}
+dialog[open],#fashion-dialog,#personal-rating-dialog{background:var(--page);color:var(--ink);border:0;border-radius:18px}
+dialog::backdrop,#fashion-dialog::backdrop,#personal-rating-dialog::backdrop{background:rgb(23 23 21 / .32)}
 #fashion-dialog .score-method,.score-components dd>span,#personal-rating-dialog .rating-privacy{color:var(--muted)}
 #fashion-dialog .score-basis{color:var(--accent)}
-.rating-choices label{border-color:var(--line)}
+.rating-choices label{background:var(--glass-control);border-color:transparent;border-radius:10px}
+.rating-choices label:has(input:checked){background:var(--glass-selected);border-color:transparent;color:var(--ink);box-shadow:inset 0 -2px var(--accent)}
+#personal-rating-dialog .rating-privacy,#fashion-dialog .score-method,.score-components>div{border-color:var(--glass-edge)}
+#personal-rating-dialog{gap:10px}
+#personal-rating-dialog .rating-close{margin-bottom:0}
+#personal-rating-dialog h2{margin:4px 0 8px}
+#personal-rating-dialog p{margin-bottom:6px}
+.rating-choices{margin:12px 0}
+#personal-rating-dialog .rating-privacy{margin-top:12px;padding-top:12px}
 @supports (backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px)){
- .wardrobe,.stylist,.combinations,.saved-view,#tools-view,#random-view,.panel-tabs{background:linear-gradient(135deg,var(--glass-sheen),transparent 48%),var(--glass-fill);box-shadow:inset 0 0 0 1px var(--glass-edge),inset 0 1px 0 var(--glass-edge),0 12px 32px #00000014;-webkit-backdrop-filter:blur(24px) saturate(.9);backdrop-filter:blur(24px) saturate(.9)}
- .topbar{background:rgb(23 23 21 / .76);-webkit-backdrop-filter:blur(16px) saturate(.9);backdrop-filter:blur(16px) saturate(.9)}
+ .wardrobe,.stylist,.combinations,.saved-view,#tools-view,#random-view,.panel-tabs,.outfit-desk,.outfit-desk[data-bottom=blue-jeans],dialog[open],#fashion-dialog,#personal-rating-dialog,.toast{background:linear-gradient(135deg,var(--glass-sheen),transparent 48%),var(--glass-fill);box-shadow:inset 0 1px var(--glass-edge);-webkit-backdrop-filter:blur(24px) saturate(.9);backdrop-filter:blur(24px) saturate(.9)}
+ .topbar{background:var(--glass-fill);-webkit-backdrop-filter:blur(16px) saturate(.9);backdrop-filter:blur(16px) saturate(.9)}
+ .tool-callout,.tool-message,.notice,.tool-error{background:var(--glass-card)}
  dialog::backdrop,#fashion-dialog::backdrop,#personal-rating-dialog::backdrop{-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 }
+@media(min-width:601px) and (min-height:501px){#garments{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 12px}#garments .garment-card{padding:7px;gap:10px}#garments .garment-info strong{font-size:clamp(17px,1.3vw,21px);line-height:1.5}}
+@media(max-width:600px){.topbar .wordmark{font-size:18px}.panel-tabs button{font-size:10px;letter-spacing:.05em}}
+@media(max-height:500px){.topbar .wordmark{font-size:16px}}
 @media(min-width:601px) and (min-height:701px){
  .combination-note,#recommendation p:not(.pairing-kicker),.random-copy p,.tool-content p,.tool-content li,.tool-details p{font-size:14px;line-height:1.7}
  .random-copy{gap:20px}
 }
 @media(prefers-reduced-transparency:reduce){
  .issue-shell::before{display:none}
- .wardrobe,.stylist,.combinations,.saved-view,#tools-view,#random-view,.panel-tabs{background:var(--page);box-shadow:inset 0 0 0 1px var(--line);-webkit-backdrop-filter:none;backdrop-filter:none}
- .topbar{background:#171715;-webkit-backdrop-filter:none;backdrop-filter:none}
- .garment-card,.style-card,.saved-card{background:var(--page)}
+ .wardrobe,.stylist,.combinations,.saved-view,#tools-view,#random-view,.panel-tabs,.topbar,.outfit-desk,.outfit-desk[data-bottom=blue-jeans],dialog[open],#fashion-dialog,#personal-rating-dialog,.toast{background:var(--page);box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+ .garment-card,.style-card,.saved-card,.tool-card,.rating-choices label,.tool-callout,.tool-message,.notice,.tool-error{background:var(--page)}
+ .search,.tool-content input:not([type=checkbox]):not([type=radio]),.tool-content textarea,.issue-shell select,.screen-pager select,.theme-button,.secondary-button,.primary-button,.outfit-desk .look-bottom .primary-button,.rating-choices label:has(input:checked){background:var(--panel)}
  .garment-card.is-wearing,.style-card[aria-pressed=true]{background:var(--panel)}
  dialog::backdrop,#fashion-dialog::backdrop,#personal-rating-dialog::backdrop{-webkit-backdrop-filter:none;backdrop-filter:none;background:#171715}
 }
 @media(forced-colors:active){
  :root{--page:Canvas;--panel:Canvas;--ink:CanvasText;--muted:CanvasText;--line:CanvasText;--accent:Highlight}
  .issue-shell::before{display:none}
- .wardrobe,.stylist,.combinations,.saved-view,#tools-view,#random-view,.panel-tabs,.topbar{background:Canvas;color:CanvasText;box-shadow:none;outline:1px solid CanvasText;outline-offset:-1px;-webkit-backdrop-filter:none;backdrop-filter:none}
- .garment-card,.style-card,.saved-card{background:Canvas}
+ .wardrobe,.stylist,.combinations,.saved-view,#tools-view,#random-view,.panel-tabs,.topbar,.outfit-desk,.outfit-desk[data-bottom=blue-jeans],dialog[open],#fashion-dialog,#personal-rating-dialog,.toast{background:Canvas;color:CanvasText;box-shadow:none;outline:1px solid CanvasText;outline-offset:-1px;-webkit-backdrop-filter:none;backdrop-filter:none}
+ .garment-card,.style-card,.saved-card,.tool-card,.rating-choices label,.tool-callout,.tool-message,.notice,.tool-error{background:Canvas}
  .topbar :focus-visible{outline-color:Highlight}
  .tabs button.selected{outline:1px solid Highlight;outline-offset:-2px}
  dialog::backdrop,#fashion-dialog::backdrop,#personal-rating-dialog::backdrop{background:Canvas;-webkit-backdrop-filter:none;backdrop-filter:none}

@@ -1,0 +1,112 @@
+# Glass must look like glass
+
+## The correction
+
+On 17 December 2026 the owner rejected the first glass release's opaque boxes,
+hard edges and glaring pale preview in dark mode. Subsequent feedback asks
+for the cover's full masthead in the header, navbar typography on Collection,
+Combine and Styling, smaller three-column Collection images, and a rating
+window that does not consume all available vertical space. These supersede
+the initial material choices, not the existing outfit/private workflows.
+Passing the earlier technical tests did not establish appearance approval.
+
+The implementation changes `src/viewport.css` and one static wordmark string
+in `src/main.ts`. The anchor, accessible name, handlers, state, inventory,
+scores, garment files and image-generation/display logic remain unchanged.
+The compiled JavaScript necessarily changes with its static logo markup;
+this is not another claim of byte-identical JavaScript.
+
+## Why the rating window stretched
+
+The personal and AI dialogs combined fixed positioning, `inset:0` and
+`height:auto`. With both vertical edges specified, automatic height stretched
+the box. A maximum height only capped that stretch; it did not shrink-wrap
+the content. In an actual disposable 1440x1200 browser comparison, the same
+rating content occupied624.42px with `height:fit-content`, but1176px when
+the original `auto` value was restored. The last visible child ended32px
+above the corrected bottom edge.
+
+Rating, AI explanation and preference-export dialogs now use intrinsic
+content height with a viewport maximum and their existing internal overflow.
+Short screens may still need most of the height and scrolling. The existing
+measured Editor's note keeps its bounded paging layout, rather than changing
+that workflow to make every dialog an identical size.
+
+## One material, distinct responsibilities
+
+| Layer | Current treatment | Boundary |
+| --- | --- | --- |
+| Main panels, preview rail, dialogs and toast | Shared24px backdrop blur, .9 saturation, independent glint and64% light /68% dark tint | Full foreground opacity; no foreground blur |
+| Header | Same theme tint and16px backdrop blur | Compact VALET / de / CHAMBRE text masthead; same cover link |
+| Cards and form controls | Shared low-alpha paint, soft corners and quiet selection cues | No extra blur on every nested card |
+| Scores and personal-rating actions | Unframed inline information/actions | Existing exact score meanings and keyboard paths |
+| Warnings and tool notices | Translucent paint and restrained semantic accent | Existing visible text, alert roles and failure behavior |
+| Studio | Theme-aware neutral wall/floor with a soft transition into the caption | Existing transparent subject, shadow and mouse exposure unchanged |
+
+Light tint drops from82% to64%; dark tint from88% to68%. Supporting ink and
+glint change with the material so transparency is not purchased by sacrificing
+readability. Both actual computed primary/supporting colors still have to pass
+4.5:1 against black and white backdrops with and without maximum glint.
+The rendered hard-edge probe now requires a distant channel difference
+greater than50 rather than8, while retaining the softened adjacent-edge
+check. A technically translucent but nearly opaque surface no longer passes
+that transmission requirement.
+
+The dark studio no longer ignores the selected theme with an ivory caption
+and almost-white wall. Its subject is not darkened or recolored to match the
+interface. The broad, seamless background remains separate from the model;
+no abstract architecture, new pose or generated image is introduced.
+Baked-in backgrounds inside existing garment photographs remain unchanged.
+Native select popups and color/file pickers remain browser-owned controls.
+
+Collection uses three columns above600px when height exceeds500px, with
+smaller3:4 images, complete aligned labels and native gallery scrolling.
+Narrow phones retain two columns; short landscape retains its compact
+auto-fill layout. Combine remains its existing two-column visual gallery.
+Panel labels adopt the navbar's Inter family rather than the display serif.
+The cover itself and all photography remain unchanged.
+
+## Accessibility and actual attempts
+
+Unsupported backdrop filtering retains solid theme surfaces. Independently,
+reduced transparency removes glass from panels, dialogs and notices, including
+the selected rating choice; reduced motion removes transitions without
+erasing glass. Forced colors retain system surfaces and explicit focus.
+Native radios, Escape dismissal, existing dialog scrolling and all private
+save/recovery behavior remain intact.
+
+The first diagnostic used a nonexistent entrance ID and timed out. The actual
+accessible entrance link then reproduced the height difference above.
+The first focused run passed5/6: its new assertion incorrectly assumed the
+default background family was neutral, while the actual outfit used cool.
+The assertion now checks the requested dark luminance range rather than
+rewriting an existing scene choice to satisfy the test. All six focused
+cases then passed with the build and32 unit cases.
+
+The first full run passed53/54. Three-column typography used1.35 leading;
+at2560x1350, a single-line Bodoni label had28px of client height but30px of
+glyph scroll height. The existing complete-label assertion caught that
+regression. Leading is now1.5; the assertion is not weakened. An initial
+tracking preview also rejected the new workstream's space-separated status;
+using the repository's existing `IN_PROGRESS` spelling corrected the input,
+without broadening the synchronizer.
+
+The native journal validator refused the host clock's seven fractional
+digits. A fresh actual Python checkpoint at supported microsecond precision
+replaces that input; the validator is unchanged and no request time is invented.
+
+One private contact sheet of eight actual local states was inspected:
+masthead, dark Collection/preview/Combine/rating/tools, light Collection and
+phone Collection. It precedes the final wide-label leading correction and
+is not an all-state or owner appearance review. The selected rating in that
+capture is an unsaved disposable fixture, not an owner preference. Captures,
+private context, exports and raw reference images are excluded from publication.
+
+The final required build,32 unit cases and all54 local Edge browser cases
+pass together, including the unchanged complete-label assertion, expanded
+solid dialog fallback checks, all existing private workflows and160 preview
+decodes. Workstream20/issue19 Open/Project22 In Progress is independently
+verified at18:11 IST. Exact-source publication remains pending at this
+local checkpoint. The pre-existing320x568 empty-Saved limitation recorded
+in the initial material receipt remains explicit; no unrelated repair,
+physical-device/Safari qualification or renewed PDF review is claimed.

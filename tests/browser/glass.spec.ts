@@ -69,7 +69,7 @@ test('frost actually softens backdrop pixels while sharp ink retains contrast in
       }
     }
     const [left, before, after, right] = await probe(page);
-    expect(Math.abs(right![0]! - left![0]!)).toBeGreaterThan(8);
+    expect(Math.abs(right![0]! - left![0]!)).toBeGreaterThan(50);
     expect(Math.abs(after![0]! - before![0]!)).toBeLessThan(4);
     await page.locator('#search').fill('ribbed');
     await expect(page.locator('#garments .garment-card')).toHaveCount(2);
@@ -91,6 +91,9 @@ test('solid fallback, reduced transparency, forced colors and reduced motion rem
   expect((await material(page)).fill).toHaveLength(3);
   const [left, , , right] = await probe(page);
   expect(left).toEqual(right);
+  await click(page, page.locator('#look-rating button.personal-rating'));
+  expect(await page.locator('#personal-rating-dialog').evaluate(element => getComputedStyle(element).backdropFilter)).toBe('none');
+  await page.keyboard.press('Escape');
   await page.reload(); await enter(page);
   const session = await page.context().newCDPSession(page);
   await session.send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-transparency', value: 'reduce' }] });
@@ -98,6 +101,17 @@ test('solid fallback, reduced transparency, forced colors and reduced motion rem
   expect((await material(page)).filter).toBe('none');
   expect((await material(page)).fill).toHaveLength(3);
   expect(await page.locator('.issue-shell').evaluate(element => getComputedStyle(element, '::before').display)).toBe('none');
+  await click(page, page.locator('#look-rating button.personal-rating'));
+  await page.locator('#personal-rating-dialog input[value="4"]').check();
+  const reducedDialog = await page.locator('#personal-rating-dialog').evaluate(element => ({
+    filter: getComputedStyle(element).backdropFilter,
+    fill: getComputedStyle(element).backgroundColor,
+    choice: getComputedStyle(element.querySelector('label:has(input:checked)')!).backgroundColor,
+  }));
+  expect(reducedDialog.filter).toBe('none');
+  expect(reducedDialog.fill).not.toContain('rgba');
+  expect(reducedDialog.choice).not.toContain('rgba');
+  await page.keyboard.press('Escape');
   await page.locator('#search').fill('jeans'); await expect(page.locator('#garments .garment-card')).toHaveCount(1);
   await session.send('Emulation.setEmulatedMedia', { features: [] }); await session.detach();
   await page.emulateMedia({ reducedMotion: 'reduce', forcedColors: 'none' });
@@ -110,7 +124,7 @@ test('solid fallback, reduced transparency, forced colors and reduced motion rem
   await bounds(page);
 });
 
-test('glass preserves responsive galleries, photo clarity and solid keyboard-accessible dialogs', async ({ page }) => {
+test('glass preserves responsive galleries, photo clarity and frosted keyboard-accessible dialogs', async ({ page }) => {
   test.setTimeout(90000);
   await page.goto('./'); await enter(page);
   for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 }, { width: 320, height: 568 }, { width: 844, height: 390 }]) {
@@ -124,12 +138,100 @@ test('glass preserves responsive galleries, photo clarity and solid keyboard-acc
       await click(page, page.locator('#look-rating button.personal-rating'));
       const dialog = page.locator('#personal-rating-dialog');
       await expect(dialog).toBeVisible();
-      expect(await dialog.evaluate(element => getComputedStyle(element).backdropFilter)).toBe('none');
+      expect(await dialog.evaluate(element => getComputedStyle(element).backdropFilter)).toContain('blur(24px)');
       await dialog.locator('input[value="1"]').focus(); await page.keyboard.press('ArrowRight');
       await expect(dialog.locator('input[value="2"]')).toBeChecked();
       expect(await page.locator('#look-scene').evaluate(element => getComputedStyle(element).backdropFilter)).toBe('none');
       await page.keyboard.press('Escape');
       await page.locator('[data-nav=random]').click(); await page.locator('#random-pick').click(); await bounds(page);
     }
+  }
+});
+
+test('rating and export dialogs fit their content instead of filling a tall viewport', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 1200 });
+  await page.goto('./'); await enter(page);
+  for (const theme of ['light', 'dark']) {
+    if (await page.locator('html').getAttribute('data-theme') !== theme) await page.locator('#theme').click();
+    for (const [action, id] of [
+      ['#look-rating button.personal-rating', '#personal-rating-dialog'],
+      ['#look-rating button.fashion-score', '#fashion-dialog'],
+      ['#export-data', '#export-dialog'],
+    ]) {
+      await click(page, page.locator(action!));
+      const dialog = page.locator(id!);
+      await expect(dialog).toBeVisible();
+      const geometry = await dialog.evaluate(element => {
+        const box = element.getBoundingClientRect();
+        const children = [...element.children].filter(child => child.checkVisibility());
+        return {
+          height: box.height,
+          unused: box.bottom - children.at(-1)!.getBoundingClientRect().bottom,
+          filter: getComputedStyle(element).backdropFilter,
+        };
+      });
+      expect(geometry.height).toBeLessThan(1100);
+      expect(geometry.unused).toBeLessThan(48);
+      expect(geometry.filter).toContain('blur(24px)');
+      await page.keyboard.press('Escape');
+    }
+  }
+});
+
+test('Collection is three columns where comfortable and panel labels share the navbar font', async ({ page }) => {
+  await page.goto('./'); await enter(page);
+  for (const viewport of [
+    { width: 1920, height: 1080, columns: 3 },
+    { width: 1440, height: 900, columns: 3 },
+    { width: 768, height: 1024, columns: 3 },
+    { width: 390, height: 844, columns: 2 },
+  ]) {
+    await page.setViewportSize(viewport);
+    await page.locator('button[data-panel=wardrobe]').click();
+    await expect.poll(() => page.locator('#garments').evaluate(element =>
+      getComputedStyle(element).gridTemplateColumns.split(' ').length)).toBe(viewport.columns);
+    const type = await page.evaluate(() => ({
+      nav: getComputedStyle(document.querySelector('.tabs button')!).fontFamily,
+      panels: [...document.querySelectorAll('.panel-tabs button')].map(element => getComputedStyle(element).fontFamily),
+      logo: [...document.querySelectorAll('.wordmark .brand-word')].map(element => element.textContent),
+      connector: document.querySelector('.wordmark small')?.textContent,
+    }));
+    expect(type.panels.every(font => font === type.nav)).toBe(true);
+    expect(type.logo).toEqual(['VALET', 'CHAMBRE']);
+    expect(type.connector).toBe('de');
+    await bounds(page);
+  }
+});
+
+test('cards, controls and preview use the same material without extra opaque frames', async ({ page }) => {
+  await page.goto('./'); await enter(page);
+  for (const theme of ['light', 'dark']) {
+    if (await page.locator('html').getAttribute('data-theme') !== theme) await page.locator('#theme').click();
+    await page.locator('button[data-panel=wardrobe]').click();
+    const presentation = await page.evaluate(() => {
+      const style = (selector: string) => getComputedStyle(document.querySelector(selector)!);
+      return {
+        cardEdge: style('.garment-card').borderTopColor,
+        cardFill: style('.garment-card').backgroundColor,
+        searchFill: style('.search').backgroundColor,
+        deskFill: style('.outfit-desk').backgroundColor,
+        panelFill: style('.wardrobe').backgroundColor,
+        titleInk: style('.outfit-caption h2').color,
+        ink: style('.wardrobe').color,
+        wall: style('.studio-scene').getPropertyValue('--scene-wall').trim(),
+      };
+    });
+    expect(presentation.cardEdge).toBe('rgba(0, 0, 0, 0)');
+    expect(presentation.cardFill).toContain('rgba');
+    expect(presentation.searchFill).toContain('rgba');
+    expect(presentation.deskFill).toBe(presentation.panelFill);
+    expect(presentation.titleInk).toBe(presentation.ink);
+    expect(presentation.wall).not.toBe('#e9e8e3');
+    if (theme === 'dark') expect(Number.parseInt(presentation.wall.slice(1, 3), 16)).toBeLessThan(140);
+    await page.locator('[data-nav=tools]').click();
+    const field = page.locator('#board-top');
+    await expect(field).toBeAttached();
+    expect(await field.evaluate(element => getComputedStyle(element).backgroundColor)).toContain('rgba');
+    await page.locator('.tabs [data-nav=studio]').click();
   }
 });

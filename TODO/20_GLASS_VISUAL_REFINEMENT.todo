@@ -1,0 +1,42 @@
+# Consistent translucent wardrobe interface
+
+Status: IN_PROGRESS
+Milestone: Content-sized dialogs and a coherent, visibly translucent interface
+Dependencies: Completed 11, 16, 17, 18 and 19; preserve all outfit/private workflows.
+Purpose: Address owner rejection of opaque boxes and the glaring pale preview.
+Tasks:
+- Correct rating/score/export dialog sizing without changing their interactions.
+- Apply shared glass material to dialogs, panels and notifications; soften frames.
+- Make child cards, controls and score actions translucent without nested blur.
+- Harmonise the dark studio background/caption without changing garment pixels.
+- Reproduce the cover's full VALET / de / CHAMBRE masthead in the header.
+- Match Collection/Combine/Styling labels to the navbar's sans-serif family.
+- Show three smaller Collection columns where comfortable; retain narrow layouts.
+- Preserve visible failures, focus, reduced transparency/motion and forced colours.
+- Update teaching sources/journal, qualify, publish and verify the actual candidate.
+Acceptance criteria:
+- On tall screens the rating dialog ends near its content, not the viewport edge.
+- Short screens retain bounded, usable dialogs with scrolling when necessary.
+- Real backdrop transmission and softened edges remain measurable in both themes.
+- Ink and supporting text retain at least 4.5:1 under the adverse material probe.
+- Main previews keep separate subject/shadow and unchanged image/lighting logic.
+- Existing galleries, personal ratings, saved looks, tools and exports still work.
+- Source, qualification, publication and owner appearance approval stay distinct.
+Completion evidence: Final build/32 units/all54 local Edge cases pass together.
+Actual height comparison624.42px versus1176px at1440x1200 reproduces the
+automatic-height stretch. First focused5/6 scene assumption corrected;
+first full53/54 wide-label glyph overflow fixed with1.5 leading rather
+than weakening assertions. One private eight-state contact inspected before
+the final leading correction; no new source imagery or owner acceptance.
+Issue19 Open/Project22 In Progress independently verified18:11 IST.
+Exact-source public qualification remains pending at this checkpoint.
+Completion log:
+- 2026-12-17, 17:47 IST - Latest feedback reviewed with the complete active glass
+  thread. The owner rejects opaque framing and excessive rating-dialog height.
+- 2026-12-17 - Styling-only refinement and static masthead markup implemented;
+  focused browser qualification and actual render review pending.
+- 2026-12-17, 18:11 IST - All54 local workflows pass together after the
+  real wide-label correction. Local implementation is qualified, not
+  owner-approved or yet independently qualified on the public deployment.
+
+GitHub issue: https://github.com/Zanark/Valet-de-chambre/issues/19

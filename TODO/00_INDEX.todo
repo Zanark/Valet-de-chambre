@@ -1,10 +1,11 @@
 # Valet de chambre workstreams
 
-Status: DONE
-Milestone: Private preference handoff publicly delivered; later adoption remains separate
+Status: IN_PROGRESS
+Milestone: Consistent glass refinement after owner appearance feedback
 Dependencies: None
 Purpose: Keep delivery, evidence and unfinished work visible.
 Tasks:
+- 20_GLASS_VISUAL_REFINEMENT.todo - Content-sized dialogs, coherent glass, masthead and Collection layout.
 - 19_PREFERENCE_EXPORT.todo - One private snapshot of ratings, saves, favourites and session choices.
 - 18_FROSTED_GLASS.todo - Reference-backed frost, sharp ink and independent solid fallbacks.
 - 17_PERSONAL_OUTFIT_RATINGS.todo - Editable private taste scores and backup recovery.

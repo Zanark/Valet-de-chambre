@@ -60,7 +60,7 @@ app.innerHTML = `
   </section>
   <div class="issue-shell" id="issue" tabindex="-1" hidden>
     <header class="topbar">
-      <a class="wordmark" href="#cover" aria-label="Valet de chambre magazine cover">VALET<span>de chambre</span></a>
+      <a class="wordmark" href="#cover" aria-label="Valet de chambre magazine cover"><span class="brand-word brand-valet">VALET</span><small>de</small><span class="brand-word brand-chambre">CHAMBRE</span></a>
       <nav class="tabs" aria-label="Main navigation">
         <button data-nav="studio" class="selected" aria-current="page">The wardrobe</button>
         <button data-nav="random">Today's pick</button>

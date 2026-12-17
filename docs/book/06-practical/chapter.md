@@ -634,13 +634,14 @@ A panel can suggest translucent glass while its words remain perfectly sharp.
 The useful model is not "make the panel partly opaque." It is "keep the content
 opaque, and give the background behind it a separate optical treatment."
 The website reference's layers transfer to VALET; its photograph controls
-and reading interface do not. See S32 and the
-[material receipt](../../FROSTED-GLASS.md) for the actual source cutoffs.
+and reading interface do not. See S32 and the historical
+[material receipt](../../FROSTED-GLASS.md), then S34 and the
+[owner-feedback refinement](../../GLASS-REFINEMENT.md) for current choices.
 
 ```mermaid
 flowchart TD
   A["Bounded ambient paint behind the issue"] --> B["Backdrop only: 24px blur and .9 saturation"]
-  B --> C["Theme tint: .82 ivory or .88 charcoal"]
+  B --> C["Current theme tint: .64 ivory or .68 charcoal"]
   C --> D["Restrained glint and inset edge"]
   D --> E["Opaque ink and existing interactive content"]
   F["Clear model, garment image and floor shadow"] -. "not filtered by this material" .-> E
@@ -651,21 +652,22 @@ flowchart TD
 An alpha is the fraction of a layer's contribution. For one sRGB channel,
 ordinary compositing uses `alpha * foreground + (1 - alpha) * background`.
 This is a paint calculation, not yet a contrast calculation. For example,
-the light tint's red channel is approximately `.82 * 244 = 200` over black,
-and `.82 * 244 + .18 * 255 = 246` over white. Resolve the actual computed
+the current light tint's red channel is approximately `.64 * 244 = 156`
+over black, and `.64 * 244 + .36 * 255 = 248` over white. Resolve the actual computed
 ink, tint and maximum glint, compose each extreme, then linearize the result
 before calculating relative luminance and the contrast ratio. Testing a
 custom-property string as if it were already RGB can produce NaN rather
 than evidence. Blur softens edges; it cannot make every background readable.
 
 The fixed ambient layer is noninteractive and behind the isolated issue
-shell. One backdrop filter belongs to each main interface panel. Cards use
-quiet paint rather than nested blur, while solid inputs and dialogs keep
-critical reading independent of scenery. Inset highlights consume no layout
-width. The model and random photograph retain their existing independent
-scene; applying foreground blur or parent opacity would damage both cloth
-detail and text. Existing Bodoni/Inter hierarchy stays; only roomy desktop
-explanatory prose gains the more generous rhythm.
+shell. One backdrop filter belongs to each main interface panel or modal.
+Cards and fields use quiet paint rather than nested blur. The initial release
+kept inputs and dialogs solid; the owner explicitly rejected the resulting
+boxed appearance. The refinement extends the shared material while retaining
+adverse-backdrop contrast and solid accessibility fallbacks. Inset highlights
+consume no layout width. The model and random photograph retain independent
+scene layers; applying foreground blur or parent opacity would damage both
+cloth detail and text. Theme-aware scenery changes the wall, not garment pixels.
 
 **Worked example:** place a hard black/white edge behind a panel. The browser
 case samples actual rendered pixels far from and either side of the edge.
@@ -760,6 +762,40 @@ See S33 and the [handoff receipt](../../PREFERENCES-EXPORT.md).
 unsubmitted form and a diary photo key with no image bytes. Which of these
 can be committed directly, and can the file restore the private tools?
 [Attempt before reading.](#ch06-a09)
+
+## When correct CSS still looks like a box
+
+The first material passed its blur and contrast probes, yet the owner still
+saw opaque rectangles. Both observations can be true. An88% dark tint leaves
+only12% of the backdrop in the result; a barely translucent surface can pass
+a test that asks only whether alpha is below one. The refinement strengthens
+the rendered transmission check and reduces tint while changing supporting
+ink and glint together. It also removes nested score frames and makes the
+studio's wall and caption respect the theme. None of those changes gives a
+test authority to approve the appearance on the owner's behalf.
+
+The oversized rating dialog had a different cause. Intrinsic sizing means
+letting content determine the preferred size. A fixed-position box with
+both top and bottom set and automatic height can instead fill the available
+space. In the actual1440x1200 comparison, restoring `height:auto` made the
+rating box1176px tall; `height:fit-content` wrapped the same content in
+approximately624px. Retain a viewport maximum and overflow for small screens:
+shrink-wrapping a tall desktop dialog must not make its buttons unreachable
+on a phone. Keep the separately measured information pager's finite height.
+
+**Changed-condition retry:** reduce Collection thumbnails to three columns.
+The smaller title size is not the whole typography problem. At a wide desktop
+breakpoint,1.35 leading allowed a single-line Bodoni glyph box to scroll30px
+inside28px of client height. Keeping the complete-label assertion and using
+1.5 leading fixes the actual boundary; hiding overflow or shortening names
+would merely conceal it. Column count, image ratio, label alignment, ink fit
+and keyboard scrolling are separate evidence.
+
+<a id="ch06-q10"></a>
+**CH06-Q10.** A rating dialog is pinned to both vertical edges and already has
+a viewport maximum height. Why might it still contain a large empty area?
+Would passing a blur probe settle whether its new material looks right?
+[Attempt before reading.](#ch06-a10)
 
 ## Six views, one consistent vocabulary
 
@@ -897,6 +933,15 @@ cross-device sync. Other projects on the same GitHub Pages hostname share the
 origin, so a distinct database name is not an origin-security boundary.
 
 ## Answers and transfer
+
+<a id="ch06-a10"></a>
+**CH06-A10.** A maximum only caps automatic stretching; it does not request
+intrinsic content height. Use content-sized height for the existing natural
+dialog, retain a small-screen maximum and internal scrolling, and preserve
+the separate paging layout where it needs finite measurements. A blur probe
+establishes background softening, not sufficient transmission, ink contrast
+or owner appearance approval. Check those boundaries independently.
+[Return to CH06-Q10.](#ch06-q10)
 
 <a id="ch06-a09"></a>
 **CH06-A09.** None is automatic publication authority. Review the exact-key

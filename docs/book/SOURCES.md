@@ -28,6 +28,21 @@ images. Reference image files and raw chat are deliberately omitted from the
 public corpus; public facts are the garment descriptions and explicit V1 limits.
 No private cross-project architecture or social content is a source.
 
+S34 - Owner-directed glass refinement, 17 December 2026:
+`src/viewport.css`, the static masthead markup in `src/main.ts`,
+`tests/browser/glass.spec.ts`, the existing complete-label gallery case and
+`docs/GLASS-REFINEMENT.md` support intrinsic dialog sizing, more transmissive
+material, unframed scores, theme-aware scenery, navbar-family panel labels
+and responsive three-column Collection. The actual disposable height
+comparison is624.42px versus1176px with automatic height at1440x1200.
+The receipt preserves5/6 focused scene-assumption and53/54 full wide-label
+failures, their bounded corrections and the private eight-state inspection
+scope. Domain/state/handler/image sources are unchanged; static branding
+does change the JavaScript string. Final build/32 units/all54 local Edge
+cases pass together, including all160 previews and unchanged complete-label
+assertions. Exact-source publication remains pending at this checkpoint. Initial material
+passes are not owner appearance acceptance; further PDF review stays deferred.
+
 S33 - Complete private preference handoff, 17 December 2026:
 `src/preferences-export.ts` (`captureFormDrafts`, `preferenceExport`,
 `setupPreferenceExport`), `src/tools.ts` (`exportSnapshot`, render-time
