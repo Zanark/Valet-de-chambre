@@ -9,6 +9,15 @@ Tasks:
 Acceptance criteria: Evidence and human approval stay separate.
 Completion evidence: This ledger is perpetual, excluded from feature issue sync.
 Completion log:
+- 2026-12-17, 05:29 IST: Editorial source e451af591530895766018601cd658468c3124875
+  passed hosted run49935471048 and Pages. All32 independent public Edge
+  cases pass in one run;26 served resources match exact qualified bytes.
+  Twenty-two public states pass font/geometry/resource checks. Their contact
+  sheet and three native-size desktop/phone/small-dark collection captures
+  were inspected. First verification command failed PowerShell parsing before
+  execution; corrected sequencing ran the real checks. Runtime TypeScript and
+  existing editorial imagery remain baseline-identical. Book/28-entry diary
+  sources current; appearance acceptance and further PDF review remain separate.
 - 2026-12-17, 05:14 IST: Visual-only editorial system locally qualified:
   build/23 units/all32 Edge cases pass;22 production states captured with local
   fonts, bounded geometry and no browser/resource errors. Actual survey and

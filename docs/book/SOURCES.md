@@ -39,8 +39,12 @@ The final complete local run passes build,23 units and all32 browser cases;
 22 production-build states were captured with loaded fonts, bounded geometry
 and no browser/resource errors. The receipt distinguishes actual capture
 inspection from those mechanical checks and records the real leading,
-caption-wrap and card-space failures. Exact-source public qualification is
-pending; no aesthetic approval or resumed PDF production is claimed.
+caption-wrap and card-space failures. Subsequent source
+`e451af591530895766018601cd658468c3124875` passed hosted run49935471048 and
+Pages. All32 independent public Edge cases pass in one run;26 exact served
+resources match. Twenty-two public states pass font/geometry/resource checks;
+their contact sheet and three native collection captures were inspected.
+No aesthetic approval, physical-device fleet or resumed PDF production is claimed.
 
 S24 - Colour eligibility, 17 December 2026: the current working changes to
 `src/wardrobe.ts`, `src/fashion.ts`, `src/life.ts`, `src/main.ts`,

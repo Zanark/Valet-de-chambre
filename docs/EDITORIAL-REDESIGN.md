@@ -66,5 +66,20 @@ visual evidence; they do not establish physical-device coverage or owner taste.
 Visual inspection also led to aligned card rows, a single-line narrow panel
 navigation and a stronger photograph-legibility scrim.
 
-Exact-source public qualification is pending. Owner aesthetic acceptance and
-further book/journal PDF production/review remain separate.
+Source `e451af591530895766018601cd658468c3124875` passed hosted run
+`49935471048`, including Pages deployment. Independent public qualification
+completed at 05:27 IST: all32 Edge cases pass in one run, and26 served resources
+match the qualified production build byte-for-byte, including both bundles,
+three fonts, the new license and unchanged editorial/depth images. The bulk
+160-image decode case took about1.3minutes within the existing120second
+public-network allowance.
+
+Twenty-two actual public states were captured with loaded fonts, bounded
+geometry and no browser/resource errors. Their contact sheet was inspected,
+with native-size inspection of the1440x1100 collection,390x844 light collection
+and320x568 dark collection. This is agent visual review of those views, not
+physical-device coverage, full accessibility certification or owner taste.
+The first attempted verification command stopped at a PowerShell parsing error
+before executing; corrected sequencing then ran the actual checks above.
+Owner aesthetic acceptance and further book/journal PDF production/review
+remain separate.

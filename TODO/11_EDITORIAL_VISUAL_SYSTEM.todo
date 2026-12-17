@@ -1,6 +1,6 @@
 # The wardrobe's editorial visual system
 
-Status: IN_PROGRESS
+Status: DONE
 Milestone: Styling-only luxury editorial overhaul
 Dependencies: Qualified colour-curation release; existing single-viewport workflows.
 Purpose: Apply the owner's charcoal/ivory fashion-editorial direction without
@@ -21,9 +21,11 @@ Acceptance criteria:
 - No added/removed controls, runtime logic changes or replaced garment imagery.
 - Readable complete labels, visible selection/focus, no page/panel overflow.
 - Exact deployed resources and real responsive captures qualify the release.
-Completion evidence: Final local build/23 units/all32 Edge cases pass;22
-production-build states captured and checked. Exact-source public qualification
-is pending.
+Completion evidence: Source e451af591530895766018601cd658468c3124875 passed
+hosted run49935471048 and Pages. Final local build/23 units/all32 Edge cases
+pass; all32 independent public cases pass,26 exact resources match and22
+public states are captured/checked. Public contact sheet and three native-size
+collection views inspected. Owner appearance approval remains separate.
 The first local pass exposed serif-label leading and a two-pixel narrow comparison
 overflow; these were corrected in CSS, not hidden by weaker tests.
 Completion log:
@@ -36,5 +38,10 @@ Completion log:
   actual desktop/phone/small/landscape collection and dark gallery inspection.
   Runtime TypeScript and original editorial assets have no baseline diff.
   Public release and owner appearance acceptance remain separate.
+- 2026-12-17, 05:29 IST - Exact-source public qualification completed with
+  unchanged runtime TypeScript and existing editorial images. The initial
+  verification command failed parsing before execution; corrected sequencing
+  ran the full resource/workflow/capture checks. Book/28-entry journal sources
+  record the public result; further PDF production/review remains deferred.
 
 GitHub issue: https://github.com/Zanark/Valet-de-chambre/issues/10

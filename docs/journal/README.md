@@ -6,12 +6,14 @@ readable project story for later video-script research.
 
 Canonical editable input: [manuscript.json](manuscript.json).
 The working manuscript now contains twenty-eight entries, cutoff
-2026-12-17T05:14:57+05:30. The newest scene follows the strict visual-only
+2026-12-17T05:29:26+05:30. The newest scene follows the strict visual-only
 luxury-editorial request, the two private reference boards, local Inter/Bodoni
 type and charcoal/ivory composition. It records real serif-leading, caption-wrap
 and card-space failures, the unchanged runtime/image boundary, complete local
-gates and22 production captures. Public qualification is pending at this
-checkpoint; appearance acceptance and further PDF review remain separate.
+gates and22 production captures. It preserves that local checkpoint's uncertainty,
+then follows exact-source deployment, all32 independent public cases,26 exact
+resources and22 checked public captures. Their contact sheet and three native
+collection views were inspected; appearance acceptance and PDF review remain separate.
 The preceding scene follows the owner's rejection of
 the charcoal-led look, practical colour/focal-point curation, twelve reviewed
 pairs and four held ones. It separates historical validity from stylist
