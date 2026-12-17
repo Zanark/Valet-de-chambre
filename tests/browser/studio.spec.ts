@@ -20,7 +20,7 @@ test('fashion scores explain the current owned or reference look without changin
   await provenance.locator('summary').focus();
   await page.keyboard.press('Space');
   await expect(provenance).toHaveAttribute('open', '');
-  await expect(provenance).toContainText('valet-fashion-v4-owned-short-hems');
+  await expect(provenance).toContainText('valet-fashion-v5-light-olive');
   await page.keyboard.press('Escape');
   await expect(dialog).not.toBeVisible();
   await expect(badge).toBeFocused();
@@ -244,7 +244,7 @@ test('Styles offers reviewed colour directions and preserves unendorsed historic
       await expect(page.locator('.outfit-desk')).toHaveAttribute('data-mode', 'layered');
       await expect(page.locator('#selected-look figure')).toHaveCount(3);
       await expect(page.locator('.outfit-desk')).toHaveAttribute('data-bottom', style === 'grunge' ? 'black-cargos' : 'blue-jeans');
-      await expect(layeredFamily.locator('[aria-pressed=true]')).toHaveCount(1);
+      await expect(layeredFamily.locator('.style-card[aria-pressed=true]')).toHaveCount(1);
       await expect(page.locator('#look-disclosure')).toContainText('COMPLETE PALETTE UNCONFIRMED');
     }
     await expect(page.getByRole('region', { name: 'Single-top casual', exact: true }).locator('.style-card')).toHaveCount(4);
@@ -311,7 +311,7 @@ test('style-heading hem toggles change only their own cards and preserve exact s
       return { fill: style.backgroundColor, capitals: style.textTransform, radius: style.borderRadius, height: button.getBoundingClientRect().height };
     })).toMatchObject({ fill: 'rgba(0, 0, 0, 0)', capitals: 'uppercase', radius: '0px', height: 44 });
   }
-  await expect(skater.getByRole('group')).toHaveCount(0);
+  await expect(skater.getByRole('group', { name: 'Skater fashion shirt styling' })).toHaveCount(0);
   const skaterImages = await skater.locator('img').evaluateAll(images => images.map(image => image.getAttribute('src')));
   const white = single.locator('[data-style=minimal]'), brown = henley.locator('[data-style=texture]');
   await click(page, single.getByRole('button', { name: 'Untucked', exact: true }));
@@ -481,7 +481,7 @@ test('pose-specific masks protect skin and layers, historical masks regress and 
     }
     return { failures, count: manifest.outputs.length, sources: manifest.maskChecks.length };
   });
-  expect(result.failures).toEqual([]); expect(result.count).toBe(176); expect(result.sources).toBe(26);
+  expect(result.failures).toEqual([]); expect(result.count).toBe(178); expect(result.sources).toBe(26);
 });
 
 test('studio lighting moves independently without changing outfits and respects touch and reduced motion', async ({ page }) => {

@@ -887,6 +887,16 @@
       "path": "short-tucked/charcoal-half-sleeve--blue-jeans.webp",
       "sha256": "f90dd28018031603fa55cd6de4f35f60a244d471115022a69976dd5e9e315b90",
       "source": "short-tucked--charcoal-half-sleeve--blue-jeans"
+    },
+    {
+      "path": "layered/white-tee--black-cargos--light-olive.webp",
+      "sha256": "c6bc0481f725bbaa9056560d3e1c2579b6aa36daaa75a612b71866a62a67ee4d",
+      "source": "layered--smooth--black-cargos"
+    },
+    {
+      "path": "layered/white-tee--blue-jeans--light-olive.webp",
+      "sha256": "193a5c6425fb8a6cd46a4908d801260471d5664a47fab0d0d2da7469707e8c8a",
+      "source": "layered--smooth--blue-jeans"
     }
   ],
   "maskChecks": [
@@ -1788,7 +1798,8 @@
   "alpha": "Exact source-specific person silhouette; protected hands, hair and skin remain opaque. Background, shadow and display lighting are separate browser layers.",
   "untuckedEdition": "sources/untucked-sources.json",
   "neutralClothEdition": "sources/neutral-cloth.json",
-  "compatibleIdentities": 196,
-  "distinctPreviewImages": 176,
-  "ownedShortHemEdition": "sources/owned-short-hems.json"
+  "compatibleIdentities": 198,
+  "distinctPreviewImages": 178,
+  "ownedShortHemEdition": "sources/owned-short-hems.json",
+  "lightOliveEdition": "sources/light-olive.json"
 }

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { describeOutfit, outfitCombinations, outfitImage, outfitKey, outfitMode, outfitTuck, outfitUsesReference, ownedCombinations, randomRecommendation, recommendations, shortSleeveReference, validOutfit, wardrobe } from '../src/wardrobe';
+import { describeOutfit, outfitCombinations, outfitImage, outfitKey, outfitLabel, outfitMode, outfitTuck, outfitUsesReference, ownedCombinations, randomRecommendation, recommendations, shortSleeveReference, validOutfit, wardrobe } from '../src/wardrobe';
 import { fashionDirections, fashionOutfit } from '../src/fashion';
 import { fashionReview, scoreBadge, scoreBreakdown, scoreRubric } from '../src/fashion-score';
 import { initialPreferences, loadPreferences, savePreferences } from '../src/storage';
@@ -321,7 +321,7 @@ describe('owned inventory and pairings', () => {
       outputs: { path: string; sha256: string }[];
     };
     const combinations = outfitCombinations();
-    expect(new Set(combinations.map(outfitKey)).size).toBe(196);
+    expect(new Set(combinations.map(outfitKey)).size).toBe(198);
     expect(manifest.outputs.map(o => o.path).sort()).toEqual([...new Set(combinations.map(o => `${outfitImage(o).replace('combinations/', '')}.webp`))].sort());
     for (const output of manifest.outputs) {
       expect(createHash('sha256').update(readFileSync(new URL(output.path, directory))).digest('hex')).toBe(output.sha256);
@@ -330,10 +330,25 @@ describe('owned inventory and pairings', () => {
 });
 
 describe('Copilot-authored fashion reviews', () => {
-  it('covers every compatible identity and all176 illustrations with bounded explained component scores', () => {
+  it('adds a separate lighter olive layer only to the pictured white-inner style', () => {
+    for (const variant of fashionDirections[0].variants) {
+      const olive = fashionOutfit(variant, false, 'light-olive');
+      expect(validOutfit(olive)).toBe(true);
+      expect(outfitUsesReference(olive)).toBe(true);
+      expect(outfitKey(olive)).not.toBe(outfitKey(variant.outfit));
+      expect(outfitImage(olive)).toContain('--light-olive');
+      expect(outfitLabel(olive)).toContain('ownership unconfirmed');
+      expect(fashionReview(olive)).toMatchObject({ reference: true });
+      expect(fashionReview(olive).note).toMatch(/olive/i);
+      expect(validOutfit({ ...olive, topId: 'grey-ribbed' })).toBe(false);
+      expect(validOutfit({ ...olive, layered: false })).toBe(false);
+    }
+    expect(wardrobe.some(g => g.id === 'light-olive' || g.family === 'olive')).toBe(false);
+  });
+  it('covers every compatible identity and all178 illustrations with bounded explained component scores', () => {
     const looks = outfitCombinations(), reviews = looks.map(fashionReview);
-    expect(looks).toHaveLength(196);
-    expect(new Set(reviews.map(review => review.image)).size).toBe(176);
+    expect(looks).toHaveLength(198);
+    expect(new Set(reviews.map(review => review.image)).size).toBe(178);
     for (const [i, review] of reviews.entries()) {
       expect(review.points).toHaveLength(5);
       review.points.forEach((value, part) => {

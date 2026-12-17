@@ -28,6 +28,18 @@ images. Reference image files and raw chat are deliberately omitted from the
 public corpus; public facts are the garment descriptions and explicit V1 limits.
 No private cross-project architecture or social content is a source.
 
+S39 - Requested lighter olive layer, 17 December 2026:
+`docs/LIGHT-OLIVE-LAYER.md`, `scripts/render-olive-outer.py`,
+`sources/light-olive.json`, the palette/domain, heading controls, review
+ledger and targeted tests support two new white-inner reference looks.
+All 176 earlier preview bytes remain unchanged; exact outside-mask RGBA
+and alpha are retained. The catalogue has 178 pictures/198 identities,
+26 source poses and the same ten owned garments. One four-panel contact
+was inspected; build/42 units/three focused Edge cases pass at 22:49:54 IST.
+Later all60 local Edge cases pass together at the23:00 observation;
+exact-source public qualification is separate. This is not new
+olive ownership, exact cloth colour, a new full-catalogue review or PDF approval.
+
 S38 - Neutral cloth and confirmed half-sleeve hems,17 December2026:
 `docs/GARMENT-COLOUR-AND-HEMS.md`, `scripts/refine-garment-previews.py`,
 the neutral-cloth manifest, owned inventory/identity/assessment integration

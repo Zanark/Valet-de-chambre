@@ -127,7 +127,7 @@ belongs in `src/fashion-score.ts`. Record rubric version, review date, actual
 Copilot model identity, evidence mode and input/source scope. This is a
 versioned editorial snapshot, not deterministic model inference.
 
-The current catalogue has176 distinct illustrations and196 compatible
+The current catalogue has178 distinct illustrations and198 compatible
 identities. Cover every exact composition, including held/manual and historical
 coloured references. Multiple identities may intentionally share one picture
 and score without merging their saved keys. Identify the charcoal reference

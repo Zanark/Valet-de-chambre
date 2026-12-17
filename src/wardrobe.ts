@@ -40,7 +40,7 @@ export const shortSleeveReference: Garment = {
   color: '#484848', family: 'charcoal', detail: 'Historical illustrative silhouette · Not an owned garment identity',
   size: null, model: 'short-sleeve',
 };
-// Retained to decode historical private studies, not as available garment colours.
+// Reference palettes do not establish ownership; light olive is a new requested study.
 export const shortSleeveColors = [
   { id: 'charcoal', name: 'Charcoal', color: '#484848' },
   { id: 'white', name: 'Cloud white', color: '#eeeef0' },
@@ -50,6 +50,7 @@ export const shortSleeveColors = [
   { id: 'brown', name: 'Brown', color: '#65503e' },
   { id: 'olive', name: 'Olive', color: '#4d5744' },
   { id: 'grey', name: 'Silver grey', color: '#c9cbcd' },
+  { id: 'light-olive', name: 'Light olive green', color: '#a8b478' },
 ] as const;
 export type ShortSleeveColor = typeof shortSleeveColors[number]['id'];
 export type Outfit = { topId: string; bottomId: string; layered?: boolean; shortSleeveColor?: ShortSleeveColor; tuck?: 'untucked' | 'tucked' };
@@ -148,6 +149,7 @@ export function validOutfit(value: unknown): value is Outfit {
     && (outfit.layered === undefined || outfit.layered === false || (outfit.layered === true && outfit.topId !== shortSleeveReference.id))
     && (outfit.layered !== false || outfit.topId === shortSleeveReference.id || outfit.shortSleeveColor === undefined)
     && (outfit.shortSleeveColor === undefined || shortSleeveColors.some(color => color.id === outfit.shortSleeveColor))
+    && (outfit.shortSleeveColor !== 'light-olive' || (outfit.topId === 'white-tee' && outfit.layered === true))
     && (!ownedShort || (outfit.layered !== true && outfit.shortSleeveColor === undefined))
     && (outfit.tuck === undefined || (ownedShort && (outfit.tuck === 'tucked' || outfit.tuck === 'untucked'))
       || (outfit.tuck === 'untucked' && !outfit.layered
@@ -178,7 +180,8 @@ export function outfitKey(outfit: Outfit): string {
 
 export function outfitLabel(outfit: Outfit): string {
   const color = shortSleeveColors.find(c => c.id === (outfit.shortSleeveColor ?? 'charcoal'))!;
-  const short = outfit.shortSleeveColor ? `${color.name} short sleeve (historical unconfirmed colour study)`
+  const short = outfit.shortSleeveColor === 'light-olive' ? 'Light olive green half sleeve (colour preview; ownership unconfirmed)'
+    : outfit.shortSleeveColor ? `${color.name} short sleeve (historical unconfirmed colour study)`
     : 'Short sleeve (historical unowned styling reference)';
   return [outfit.topId === shortSleeveReference.id ? short : getGarment(outfit.topId).name,
     ...(outfitMode(outfit) === 'layered' ? [short] : []), getGarment(outfit.bottomId).name,
@@ -199,7 +202,7 @@ export function outfitCombinations(): Outfit[] {
     ...[...wardrobe, ...historicalGarments].filter(g => g.model === 'long-sleeve').flatMap(top => [
       { topId: top.id, bottomId: bottom.id },
       { topId: top.id, bottomId: bottom.id, layered: true as const },
-      ...shortSleeveColors.map(color => ({ topId: top.id, bottomId: bottom.id, shortSleeveColor: color.id })),
+      ...shortSleeveColors.filter(color => color.id !== 'light-olive').map(color => ({ topId: top.id, bottomId: bottom.id, shortSleeveColor: color.id })),
     ]),
     ...wardrobe.filter(g => g.model === 'long-sleeve').map(top => ({
       topId: top.id, bottomId: bottom.id, tuck: 'untucked' as const,
@@ -208,8 +211,9 @@ export function outfitCombinations(): Outfit[] {
       { topId: top.id, bottomId: bottom.id },
       { topId: top.id, bottomId: bottom.id, tuck: 'tucked' as const },
     ]),
-    ...shortSleeveColors.map(color => ({ topId: shortSleeveReference.id, bottomId: bottom.id, shortSleeveColor: color.id })),
+    ...shortSleeveColors.filter(color => color.id !== 'light-olive').map(color => ({ topId: shortSleeveReference.id, bottomId: bottom.id, shortSleeveColor: color.id })),
     { topId: shortSleeveReference.id, bottomId: bottom.id, layered: false },
+    { topId: 'white-tee', bottomId: bottom.id, layered: true, shortSleeveColor: 'light-olive' },
   ]);
 }
 
@@ -251,6 +255,11 @@ export function describeOutfit(outfit: Outfit): Recommendation {
   };
   const result = pairings[top.family]?.[bottom.family === 'denim' ? 'denim' : 'black'];
   if (!result) throw new Error('Outfit must contain one known top and one known bottom.');
+  if (outfit.shortSleeveColor === 'light-olive') return {
+    ...outfit, title: 'Olive over white', mood: 'everyday', score: 0, status: 'unconfirmed',
+    principle: 'Muted olive, light sleeves, grounded trousers', focalPoint: 'The lighter olive outer shirt',
+    reason: `Your requested medium-light olive half sleeve over the cloud-white long sleeve, with ${bottom.name.toLowerCase()}. This is a new colour preview, not confirmation that you own an olive outer. Charcoal and historical darker olive studies remain unchanged.`,
+  };
   return outfitMode(outfit) === 'long' ? { ...outfit, ...result } : {
     ...result, ...outfit, title: 'Full sleeves, half sleeves', score: 0, status: 'unconfirmed',
     principle: 'Full palette not confirmed', focalPoint: 'Cannot assess the outer colour',

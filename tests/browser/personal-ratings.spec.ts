@@ -9,6 +9,68 @@ async function rate(page: Page, value: number): Promise<void> {
   await dialog(page).getByRole('button', { name: 'Save my rating', exact: true }).click();
 }
 
+test('Skater olive previews preserve charcoal and keep exact scores, saves and reload identity', async ({ page }) => {
+  await page.goto('./'); await enter(page);
+  await page.locator('.panel-tabs [data-panel=combinations]').click();
+  const family = page.getByRole('region', { name: 'Skater fashion', exact: true });
+  const cargo = family.locator('[data-style=grunge]');
+  const original = await page.locator('#look-photo img').getAttribute('src');
+  await (await screen(page, family.getByRole('button', { name: 'Olive green', exact: true }))).focus();
+  await page.keyboard.press('Space');
+  for (const card of await family.locator('.style-card').all()) {
+    await expect(card.locator('img')).toHaveAttribute('src', /--light-olive.webp/);
+  }
+  await expect(page.locator('#look-photo img')).toHaveAttribute('src', original!);
+  await expect(page.locator('.style-card')).toHaveCount(10);
+  await click(page, cargo);
+  await expect(current(page)).toHaveAttribute('data-personal-rating', 'white-tee--black-cargos--light-olive');
+  await expect(page.locator('#current-description')).toContainText('Light olive green');
+  await click(page, current(page)); await rate(page, 4);
+  await click(page, page.locator('#save-look'));
+  await click(page, family.getByRole('button', { name: 'Charcoal', exact: true }));
+  await expect(cargo.locator('img')).toHaveAttribute('src', /--charcoal.webp/);
+  await expect(current(page)).toContainText('4/5');
+  await click(page, cargo);
+  await expect(current(page)).toHaveAttribute('data-personal-rating', 'white-tee--black-cargos--reference');
+  await expect(current(page)).toContainText('Rate outfit');
+  await page.locator('[data-nav=saved]').click();
+  const saved = page.locator('.saved-card').filter({ hasText: 'Light olive green' });
+  await click(page, saved.getByRole('button', { name: /Use this outfit/ }));
+  await page.reload(); await enter(page);
+  await expect(current(page)).toContainText('4/5');
+  await expect(page.locator('#look-photo img')).toHaveAttribute('src', /--light-olive.webp/);
+  await page.locator('.panel-tabs [data-panel=combinations]').click();
+  await expect(family.getByRole('button', { name: 'Olive green', exact: true })).toHaveAttribute('aria-pressed', 'true');
+  await page.setViewportSize({ width: 320, height: 640 });
+  const oliveButton = await screen(page, family.getByRole('button', { name: 'Olive green', exact: true }));
+  const buttonBounds = await oliveButton.boundingBox();
+  expect(buttonBounds!.x).toBeGreaterThanOrEqual(0);
+  expect(buttonBounds!.x + buttonBounds!.width).toBeLessThanOrEqual(320);
+  expect(buttonBounds!.height).toBeGreaterThanOrEqual(44);
+  await page.setViewportSize({ width: 1440, height: 1100 });
+  await page.locator('[data-nav=tools]').click(); await tool(page, 'diary');
+  await fill(page, page.locator('#diary-form [name=date]'), '2020-01-01');
+  await click(page, page.getByRole('button', { name: 'Log this wear', exact: true, includeHidden: true }));
+  await click(page, page.getByRole('button', { name: 'Edit entry', exact: true, includeHidden: true }));
+  await expect(page.locator('#diary-form [name=shortSleeveColor]')).toHaveValue('light-olive');
+  await (await screen(page, page.locator('#diary-form [name=bottomId]'))).selectOption('blue-jeans');
+  await click(page, page.getByRole('button', { name: 'Update wear entry', exact: true, includeHidden: true }));
+  await page.locator('#export-data').click();
+  const pending = page.waitForEvent('download');
+  await page.locator('#download-preferences').click();
+  const filename = await (await pending).path();
+  if (!filename) throw new Error('No olive reference handoff download.');
+  const exported = JSON.parse(await readFile(filename, 'utf8'));
+  expect(exported.privateTools.diary[0]).toMatchObject({ topId: 'white-tee', bottomId: 'blue-jeans', shortSleeveColor: 'light-olive', layered: true });
+  expect(exported.session.wardrobe.outerByStyle).toEqual({ grunge: 'light-olive' });
+  await page.keyboard.press('Escape');
+  await click(page, page.getByRole('button', { name: 'Edit entry', exact: true, includeHidden: true }));
+  await (await screen(page, page.locator('#diary-form [name=topId]'))).selectOption('grey-ribbed');
+  await expect(page.locator('#diary-form [name=shortSleeveColor]')).toHaveValue('');
+  await expect(page.locator('#diary-form [name=layered]')).toHaveValue('');
+  await click(page, page.getByRole('button', { name: 'Update wear entry', exact: true, includeHidden: true }));
+});
+
 test('personal ratings edit, cancel, remove and persist across random, current and saved views independently of AI', async ({ page }) => {
   await page.goto('./'); await enter(page);
   await expect(current(page)).toBeEnabled();

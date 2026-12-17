@@ -72,6 +72,25 @@ This distinction is a data invariant, not a second aesthetic algorithm:
 Domain cases cover both sides. The [practical chapter](../06-practical/chapter.md#colour-eligibility)
 shows why an unknown outer must not inherit a base pair's approval.
 
+## A new colour is a new identity, not another owned candidate
+
+The later light-olive request changes the depicted outer in the white-sleeve
+Skater study, not the sixteen owned base pairs. Consider white with cargos:
+the unknown outer keeps `white-tee--black-cargos--reference`, the historical
+dark olive keeps `--olive`, and the new requested lighter shade gets
+`--light-olive`. Reusing the old olive ID would repaint the meaning of its
+saved ratings and diary entries. Two masked images and separate authored
+reviews add only the pictured cargo/denim alternatives; inventory and the
+ten approved automatic picks do not grow.
+
+**Changed-condition retry:** select a different inner in a private form.
+There is no reviewed light-olive picture for that composition yet. Clear
+the incompatible composition fields when the top changes, or reject an
+unsupported imported record; do not silently label an old picture as new.
+The runtime still selects prebuilt files. Offline generation costs one
+mask/recolour pass over each picture's pixels, preserving all pixels outside
+the outer mask; it is not browser garment recognition. Evidence: S39.
+
 ## Random means a fresh draw, not unreviewed taste
 
 Today's random recommendation starts from the same ten admitted pairs.

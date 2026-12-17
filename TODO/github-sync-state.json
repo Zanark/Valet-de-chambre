@@ -161,6 +161,13 @@
       "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhSdy6Q",
       "bodyHash": "b2ad4dc14d9d0a91c6b0aa65b9bcecc31bf81130217b677a4e9d2fc8cacf3ecf",
       "status": "Done"
+    },
+    "25_LIGHT_OLIVE_LAYER.todo": {
+      "issue": "https://github.com/Zanark/Valet-de-chambre/issues/24",
+      "number": 24,
+      "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhSfgjc",
+      "bodyHash": "7428f2e9d707b78ba963ab775944a6f8da433df84616e4b8c42a622882d724c2",
+      "status": "In Progress"
     }
   },
   "project": {

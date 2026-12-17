@@ -1,10 +1,10 @@
 import type { ShortSleeveColor } from './wardrobe';
 
 export const scoreEdition = {
-  version: 'valet-fashion-v4-owned-short-hems',
+  version: 'valet-fashion-v5-light-olive',
   reviewed: '2026-12-17',
-  reviewer: 'Copilot (current model identifier unavailable)',
-  evidence: 'Earlier 160-picture ledger and fourteen untucked long-sleeve reviews retained unchanged (previous reviewer: Copilot / gpt-6.1-sol). Owned charcoal-half-sleeve free-hem pairs retain their metadata-led points and shared historical silhouette pictures. Two additional tucked pairs are separately authored from the confirmed oversized crew neck, fine grid and V seam, plus two inspected newly generated tucked illustrations and one four-state hem contact. The earlier bounded inspection covered four private stock references, eight source poses and one correction contact; it was not a review of every historical picture. No exact garment reconstruction or actual-wear fit evidence.',
+  reviewer: 'Copilot / gpt-6.1-sol',
+  evidence: 'Prior 176-picture/196-identity component points and reasons are retained unchanged. Two new light-olive-over-white reviews are authored by Copilot / gpt-6.1-sol from the requested lighter palette and described cargo/denim silhouettes; one four-panel before/after contact was inspected. The new colour does not establish olive ownership or change curated ranks. Earlier inspection covered the two tucked charcoal studies/one hem contact and four private product references/eight source poses/one correction contact, not every catalogue picture. No exact garment reconstruction or actual-wear fit evidence.',
   source: 'f44213d45f98a0f2b8a7d0b3ae62e4013d732b7f plus the untucked extension, ownership correction, combinations/sources/neutral-cloth.json and combinations/sources/owned-short-hems.json. Bare owned-short keys retain the original untucked pictures; explicit tucked identities use new generated pictures.',
 } as const;
 
@@ -20,6 +20,12 @@ export type Rating = readonly [number, number, number, number, number];
 type Entry = readonly [Rating, string];
 type Pair = { black: Entry; denim: Entry };
 type Eight<T> = readonly [T, T, T, T, T, T, T, T];
+type HistoricalColor = Exclude<ShortSleeveColor, 'light-olive'>;
+
+export const lightOliveLayeredReviews: Pair = {
+  black: [[28, 18, 19, 11, 14], 'Medium-light muted olive forms one earthy torso field between white sleeves and black cargos. White makes the half-over-full construction readable, while the darker utility pockets ground it without adding another hue. The lighter outer is less stark than charcoal over white, but keeps enough separation from the sleeves. The oversized outer and relaxed trousers support the requested skater silhouette; exact hem length, fabric and fit are not established. This is a requested colour study, not confirmed olive inventory.'],
+  denim: [[27, 16, 19, 12, 13], 'Muted light olive and cooler washed blue give a restrained warm-cool palette, with white sleeves clarifying the two-top construction. The olive torso leads by hue rather than strong depth because the lighter outer and faded denim are closer in value than the cargo alternative. Denim texture supports the plain layered shirts without competing patterns. Relaxed volumes suit this illustrated direction, but actual garment length and drape remain unknown; olive outer ownership is not established.'],
+};
 
 export const ownedHalfSleeveReviews: Pair = {
   denim: [[26, 16, 17, 13, 12], 'Charcoal-grey leads above lighter, cooler washed denim: restrained colour with a readable dark-to-light order. The free untucked hem, described oversized short sleeve and wide leg form a relaxed single-top composition; fine waffle/grid texture and the V seam give the upper half interest without a second accent. This is less graphic than white over black and less warm/cool or texturally assertive than the brown Henley with denim. Size, fabric weight and actual drape are unknown. The shared generated full-body illustration supplies a silhouette only, not verified grid or seam construction.'],
@@ -33,7 +39,7 @@ export const ownedHalfSleeveTuckedReviews: Pair = {
 
 export const outerOrder = ['charcoal', 'white', 'sand', 'lilac', 'red', 'brown', 'olive', 'grey'] as const;
 
-export const longReviews: Record<ShortSleeveColor, Pair> = {
+export const longReviews: Record<HistoricalColor, Pair> = {
   charcoal: {
     black: [[20, 7, 16, 7, 6], 'The restrained dark silhouette is coherent, but smooth charcoal and black lack enough value or surface separation for this character-led edit.'],
     denim: [[23, 12, 16, 8, 8], 'Washed blue separates somewhat from the charcoal top; the familiar muted pairing still lacks the focal colour or texture preferred in this edit.'],
@@ -68,7 +74,7 @@ export const longReviews: Record<ShortSleeveColor, Pair> = {
   },
 };
 
-export const untuckedReviews: Record<Exclude<ShortSleeveColor, 'olive'>, Pair> = {
+export const untuckedReviews: Record<Exclude<HistoricalColor, 'olive'>, Pair> = {
   charcoal: {
     black: [[20, 7, 15, 7, 7], 'An untucked smooth charcoal hem keeps the outfit relaxed, but runs into similarly dark cargos with little focal separation. The free hem is coherent casual styling, not a cure for the flat dark fields.'],
     denim: [[23, 12, 16, 8, 9], 'Cool washed denim separates the hanging charcoal top and supports an easy single-top silhouette. The free hem suits casual wear, while subdued colour and smooth fabric still offer limited character.'],
@@ -99,7 +105,7 @@ export const untuckedReviews: Record<Exclude<ShortSleeveColor, 'olive'>, Pair> =
   },
 };
 
-export const shortReviews: Record<ShortSleeveColor, Pair> = {
+export const shortReviews: Record<HistoricalColor, Pair> = {
   charcoal: {
     black: [[20, 7, 17, 8, 7], 'A plain dark reference tee and black cargos make a restrained utility silhouette, but have little colour or value distinction. No textured inner is present.'],
     denim: [[24, 13, 17, 10, 10], 'Washed denim breaks up the dark reference tee and gives an easy relaxed silhouette. It is serviceable rather than distinctive in this contrast-first edit.'],
@@ -135,7 +141,7 @@ export const shortReviews: Record<ShortSleeveColor, Pair> = {
 };
 
 // Each row follows outerOrder. Points are Copilot-authored judgments, not hue-distance output.
-export const layeredReviews: Record<ShortSleeveColor, { black: Eight<Rating>; denim: Eight<Rating>; notes: Eight<string> }> = {
+export const layeredReviews: Record<HistoricalColor, { black: Eight<Rating>; denim: Eight<Rating>; notes: Eight<string> }> = {
   charcoal: {
     black: [[20,7,17,8,7],[28,19,18,11,14],[27,18,18,11,13],[25,17,17,10,12],[26,15,18,10,13],[23,9,17,9,9],[24,11,18,10,11],[27,18,18,11,13]],
     denim: [[23,12,17,9,9],[27,18,18,12,13],[28,17,18,12,13],[23,12,17,10,10],[25,14,18,11,12],[25,14,17,10,11],[25,14,18,11,11],[25,16,18,11,12]],

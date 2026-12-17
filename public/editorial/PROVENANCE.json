@@ -343,5 +343,12 @@
     "limits": "Fictional adults and approximate generated garments. Visible grid/V seam/tuck are illustrative, not exact fabric, dimensions, personal likeness or actual fit.",
     "receipt": "combinations/sources/owned-short-hems.json",
     "outputs": "Two new600x800 RGBA pictures;176 total previews /196 compatible identities /26 source records. Prior174 preview bytes are unchanged by this extension."
+  },
+  "lightOliveStudy": {
+    "receipt": "combinations/sources/light-olive.json",
+    "script": "scripts/render-olive-outer.py",
+    "ownership": "Requested colour preview only. No new owned garment; old dark olive and charcoal retained.",
+    "method": "Shared linear-light, luminance-preserving recolouring on the existing outer-only masks; exact lossless RGBA.",
+    "inspection": "One four-panel before/after contact for white sleeves with cargos and denim; not a new whole-catalogue review."
   }
 }

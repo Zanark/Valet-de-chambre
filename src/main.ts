@@ -48,6 +48,7 @@ let savedPage = 0;
 let stylistPager: ScreenPager | undefined;
 let stylistPage = 0;
 const galleryUntucked: Record<string, boolean> = {};
+let galleryOuter: 'charcoal' | 'light-olive' = preferences.outfit.shortSleeveColor === 'light-olive' ? 'light-olive' : 'charcoal';
 for (const style of fashionDirections) {
   if (style.variants.some(variant => outfitTuck(fashionOutfit(variant, true)) !== null)) {
     galleryUntucked[style.id] = outfitTuck(preferences.outfit) === 'untucked'
@@ -57,19 +58,22 @@ for (const style of fashionDirections) {
 }
 
 function fashionTuckControls(style: FashionDirection): string {
+  if (style.id === 'grunge') {
+    return `<div class="gallery-tuck-options" role="group" aria-label="Skater fashion outer colour"><button data-gallery-outer="charcoal" aria-pressed="${galleryOuter === 'charcoal'}">Charcoal</button><button data-gallery-outer="light-olive" aria-pressed="${galleryOuter === 'light-olive'}">Olive green</button></div>`;
+  }
   if (!(style.id in galleryUntucked)) return '';
   return `<div class="gallery-tuck-options" role="group" aria-label="${style.name} shirt styling"><button data-style-group="${style.id}" data-gallery-tuck="tucked" aria-pressed="${!galleryUntucked[style.id]}">Tucked</button><button data-style-group="${style.id}" data-gallery-tuck="untucked" aria-pressed="${galleryUntucked[style.id]}">Untucked</button></div>`;
 }
 
 function fashionCardLabel(style: FashionDirection, variant: FashionVariant, outfit: Outfit): string {
-  const composition = outfitMode(outfit) === 'layered' ? 'Layered reference.'
+  const composition = outfitMode(outfit) === 'layered' ? `${outfit.shortSleeveColor === 'light-olive' ? 'Light olive' : 'Charcoal'} outer. Layered reference.`
     : outfitMode(outfit) === 'short' ? `Oversized half sleeve ${outfitTuck(outfit)}.` : `Shirt ${outfitTuck(outfit)}.`;
   return `${style.name}. ${variant.name}. ${getGarment(outfit.bottomId).name}. ${composition} ${style.note}`;
 }
 
 function fashionCardContent(style: FashionDirection, variant: FashionVariant, outfit: Outfit): string {
   const mode = outfitMode(outfit);
-  const composition = mode === 'layered' ? 'Layered reference; outer colour unconfirmed'
+  const composition = mode === 'layered' ? outfit.shortSleeveColor === 'light-olive' ? 'Light olive outer; colour preview, ownership unconfirmed' : 'Charcoal outer; ownership unconfirmed'
     : mode === 'short' ? `Owned pieces; half sleeve ${outfitTuck(outfit)}` : `Owned pieces; shirt ${outfitTuck(outfit)}`;
   return `<span class="style-art">${photograph(outfitImage(outfit), `Fictional ${style.name}, ${variant.name.toLowerCase()} illustration. ${composition}.`, 'loading="lazy" width="600" height="800"')}</span><span class="style-info"><strong>${variant.name}</strong><span>${getGarment(outfit.bottomId).name}</span><small>${composition}</small>${scoreBadge(outfit)}${personalBadge(outfit, false)}</span>`;
 }
@@ -273,14 +277,16 @@ function renderOutfit(): void {
   document.querySelector<HTMLElement>('.outfit-desk')!.dataset.stylingStatus = look.status;
   document.querySelector('#look-mode')!.textContent = withdrawn ? 'HISTORICAL REFERENCE / OWNERSHIP WITHDRAWN' : ownedShort ? 'OWNED HALF SLEEVE / AI EDITORIAL' : look.status === 'recommended' ? 'COLOUR-REVIEWED / ONE OWNED TOP'
     : look.status === 'held' ? 'MANUAL SELECTION / NOT A STYLIST PICK' : mode === 'layered' ? 'YOUR PRIMARY STYLE / TWO-TOP LAYERING' : 'SHORT-SLEEVE REFERENCE';
-  document.querySelector('#look-disclosure')!.textContent = withdrawn ? look.reason : look.status === 'recommended'
+  document.querySelector('#look-disclosure')!.textContent = look.shortSleeveColor === 'light-olive' ? 'REQUESTED LIGHT OLIVE COLOUR PREVIEW / OUTER OWNERSHIP UNCONFIRMED. ILLUSTRATION, NOT EXACT FABRIC OR FIT.' : withdrawn ? look.reason : look.status === 'recommended'
     ? 'AUTHORED COLOUR EDIT / FICTIONAL APPROXIMATION, NOT YOUR EXACT GARMENTS OR FIT. FOOTWEAR: REFERENCE.'
     : look.status === 'held' ? `NOT A CURRENT RECOMMENDATION / ${look.reason}`
       : `${mode === 'layered' ? 'LAYERING' : 'SHORT-SLEEVE'} REFERENCE / THIS LEGACY STUDY DOES NOT IDENTIFY A CONFIRMED OWNED ${mode === 'layered' ? 'OUTER' : 'SHORT SLEEVE'}. COMPLETE PALETTE UNCONFIRMED.`;
   const desk = document.querySelector<HTMLElement>('#selected-look')!;
   desk.dataset.top = look.topId;
   desk.dataset.bottom = look.bottomId;
-  desk.innerHTML = [look.topId, ...(mode === 'layered' ? [shortSleeveReference.id] : []), look.bottomId].map((id) => `<figure>${garmentPhoto(id)}<figcaption>${getGarment(id).name}</figcaption></figure>`).join('');
+  desk.innerHTML = [look.topId, ...(mode === 'layered' ? [shortSleeveReference.id] : []), look.bottomId].map((id) => id === shortSleeveReference.id && look.shortSleeveColor === 'light-olive'
+    ? `<figure>${photograph('light-olive-half-sleeve-reference', 'Light olive half sleeve colour preview; ownership unconfirmed.')}<figcaption>Light olive half sleeve (colour preview)</figcaption></figure>`
+    : `<figure>${garmentPhoto(id)}<figcaption>${getGarment(id).name}</figcaption></figure>`).join('');
   document.querySelector('#look-photo')!.innerHTML = photograph(outfitImage(look),
     `Fictional ${mode === 'layered' ? 'two-top layered' : 'single-top'} palette study: ${outfitLabel(look)}. Not your exact garments or fit.`, 'width="600" height="800"');
   updateStudio(document.querySelector<HTMLElement>('#look-scene')!, look);
@@ -295,7 +301,7 @@ function renderOutfit(): void {
 function renderCombinations(): void {
   const look = preferences.outfit, review = describeOutfit(look);
   for (const style of fashionDirections) for (const variant of style.variants) {
-    const outfit = fashionOutfit(variant, galleryUntucked[style.id] === true);
+    const outfit = fashionOutfit(variant, galleryUntucked[style.id] === true, galleryOuter);
     const card = document.querySelector<HTMLButtonElement>(`[data-style="${variant.id}"]`)!;
     if (card.dataset.outfitKey !== outfitKey(outfit)) {
       card.innerHTML = fashionCardContent(style, variant, outfit);
@@ -307,12 +313,17 @@ function renderCombinations(): void {
   }
   document.querySelectorAll<HTMLButtonElement>('[data-gallery-tuck]').forEach(button =>
     button.setAttribute('aria-pressed', String((button.dataset.galleryTuck === 'untucked') === galleryUntucked[button.dataset.styleGroup!])));
+  document.querySelectorAll<HTMLButtonElement>('[data-gallery-outer]').forEach(button =>
+    button.setAttribute('aria-pressed', String(button.dataset.galleryOuter === galleryOuter)));
   document.querySelector('#combination-summary')!.textContent = review.status === 'recommended'
     ? `${review.principle}. Focal point: ${review.focalPoint}.`
-    : `${outfitMode(preferences.outfit) === 'layered' ? 'Your primary silhouette; outer palette unconfirmed.' : 'Not a current stylist pick.'} ${review.reason}`;
+    : `${look.shortSleeveColor === 'light-olive' ? 'Your requested light olive study; outer ownership unconfirmed.' : outfitMode(preferences.outfit) === 'layered' ? 'Your primary silhouette; outer palette unconfirmed.' : 'Not a current stylist pick.'} ${review.reason}`;
 }
 
 function wear(outfit: Outfit): void {
+  if (outfit.topId === 'white-tee' && outfitMode(outfit) === 'layered') {
+    galleryOuter = outfit.shortSleeveColor === 'light-olive' ? 'light-olive' : 'charcoal';
+  }
   if (outfitTuck(outfit) !== null) {
     for (const style of fashionDirections) {
       if (style.id in galleryUntucked && style.variants.some(variant =>
@@ -393,12 +404,16 @@ app.addEventListener('click', (event) => {
     if (variant) {
       const gallery = document.querySelector<HTMLElement>('#combination-pages')!;
       const top = button.getBoundingClientRect().top;
-      wear(fashionOutfit(variant, galleryUntucked[variant.directionId] === true));
+      wear(fashionOutfit(variant, galleryUntucked[variant.directionId] === true, galleryOuter));
       gallery.scrollTop += button.getBoundingClientRect().top - top;
     }
   }
   if (button.dataset.galleryTuck && button.dataset.styleGroup) {
     galleryUntucked[button.dataset.styleGroup] = button.dataset.galleryTuck === 'untucked';
+    renderCombinations();
+  }
+  if (button.dataset.galleryOuter === 'charcoal' || button.dataset.galleryOuter === 'light-olive') {
+    galleryOuter = button.dataset.galleryOuter;
     renderCombinations();
   }
   if (button.dataset.wearSaved) {
@@ -547,7 +562,7 @@ setupPreferenceExport(app, () => {
       startedAt: sessionStartedAt,
       wardrobe: {
         view, panel: document.querySelector<HTMLElement>('.workspace')!.dataset.panel,
-        category, mood, search, untuckedByStyle: { ...galleryUntucked }, locked: locked ?? null, recommendationIndex, randomLook: randomLook ?? null,
+        category, mood, search, untuckedByStyle: { ...galleryUntucked }, outerByStyle: { grunge: galleryOuter }, locked: locked ?? null, recommendationIndex, randomLook: randomLook ?? null,
       },
       tools: snapshot.session,
     },

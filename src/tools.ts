@@ -85,7 +85,9 @@ export class WardrobeTools {
       if (input.id === 'diary-favorites') { this.favorites = input.checked; this.render(); }
       if (input.name === 'topId' && input.closest('#diary-form, #plan-form')) {
         const form = input.closest('form')!;
-        const fields = getGarment(input.value).model === 'short-sleeve' ? ['layered', 'shortSleeveColor', 'tuck']
+        const fields = getGarment(input.value).model === 'short-sleeve'
+          || (form.querySelector<HTMLInputElement>('input[name="shortSleeveColor"]')?.value === 'light-olive' && input.value !== 'white-tee')
+          ? ['layered', 'shortSleeveColor', 'tuck']
           : form.querySelector<HTMLInputElement>('input[name="tuck"]')?.value === 'tucked' ? ['tuck'] : [];
         for (const name of fields) {
           const hidden = form.querySelector<HTMLInputElement>(`input[name="${name}"]`);

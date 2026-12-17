@@ -1,0 +1,24 @@
+# Light olive outer for Skater fashion
+
+Status: IN_PROGRESS
+Milestone: A lighter olive half sleeve over the pictured white long sleeve, alongside charcoal
+Dependencies: 23 style-heading controls; 24 neutral cloth and independent historical identities
+Purpose: Add the owner's requested not-too-dark olive colour without repainting earlier studies or inferring ownership.
+Tasks:
+- Render two cloth-local olive previews and a matching selected-layer reference card.
+- Preserve every previous preview, skin/inner/trouser pixels and all alpha.
+- Add keyboard-accessible heading controls without duplicating style cards.
+- Preserve exact colour ratings, saves, private edits, export and reload.
+- Review the two new compositions; keep recommendation eligibility unchanged.
+- Maintain book/journal sources, qualify, publish and read back.
+Acceptance criteria:
+- Both existing bottoms support the requested white-inner/olive-outer study.
+- Charcoal and historical darker olive remain distinct and unchanged.
+- No new garment ownership or green full sleeve is inferred.
+- Comparing colours does not silently wear another outfit.
+- Visible disclosure distinguishes a colour preview from owned inventory.
+Completion evidence: Renderer/check, build, 42 units and all 60 local Edge cases pass together at the 23:00:22 IST observation. One four-panel contact inspected; all 176 earlier preview bytes preserved. Exact-source public qualification pending. See docs/LIGHT-OLIVE-LAYER.md.
+Completion log:
+- 2026-12-17 - Owner requests olive green "but not too dark" for the outer half sleeve in the pictured Skater style.
+
+GitHub issue: https://github.com/Zanark/Valet-de-chambre/issues/24

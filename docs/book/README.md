@@ -40,6 +40,9 @@ one explicitly owned half sleeve into the same controls without migrating old
 reference identities. Opposite long/short base defaults make a resolved-hem
 helper necessary; unchanged pixels outside cloth masks and bounded visual
 inspection answer different evidence questions.
+The [light-olive layer](../LIGHT-OLIVE-LAYER.md) then forks a requested
+colour from an old historical palette: two masked pictures, unchanged
+inventory, separate private keys and one heading-level comparison.
 On 16 December the owner requested documentation data now and
 document-page validation later. New render candidates remain private;
 these updated chapters are not claimed to be a newly reviewed PDF edition.
