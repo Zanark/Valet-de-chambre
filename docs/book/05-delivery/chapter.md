@@ -122,6 +122,24 @@ actual maximum scroll offset, including zero when everything fits; a small
 viewport is not proof that scrolling must occur. These are different failure
 mechanisms and should not receive one blanket overflow rule. [S55]
 
+### Changed-condition retry: the image finishes after navigation
+
+A receipt-only follow-up run exposed another mechanism. A diary field retained
+browser focus after navigation hid its content screen. When an image then
+loaded, repagination preferred that hidden field over the screen the visitor
+had selected. The submit button became hidden again. More waiting or a retry
+could change the timing without repairing the ownership of navigation.
+
+Reproduce the sequence directly: focus a date field, select the submit button's
+different screen without focusing navigation, confirm the button is visible,
+then dispatch an image-load event through the existing listener. The failing
+assertion is the button's visibility afterward, not a guessed delay.
+`ScreenPager.layout` now checks visibility before remembering the focused
+element. Hidden focus cannot overrule the current screen; visible focus still
+anchors its unit through repacking. This bounded regression failed before
+the guard and passed afterward, as did five repetitions of each of the two
+previously failing flows. A local repair is still not a hosted deployment. [S56]
+
 The exact run must finish successfully for the intended source commit.
 Then open the public URL and repeat meaningful browser behavior: inventory
 count, decoded photographs, outfit change, saved state and mobile layout. Fetch

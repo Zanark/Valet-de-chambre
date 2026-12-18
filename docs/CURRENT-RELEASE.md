@@ -114,8 +114,8 @@ inputs are outside that byte-readback scope. The artifact contains 537 files,
 `8ef6153f2cd5c5eac187b95955c3e9530aaa107e083855873c85aead5215cdb1`.
 This is not a comparison only against a local Windows build.
 
-The captured production JavaScript and CSS are byte-identical to the deployed
-Linux bundles. The captured entry HTML has an additional blank body line;
+At this first deployment, the captured production JavaScript and CSS are
+byte-identical to the Linux bundles. The captured entry HTML has an additional blank body line;
 its raw hash is deliberately not relabelled as the Linux hash.
 All 16 README-input/output and framing-source Git blobs were independently
 verified at the pushed commit. Private context, `.local` and `.env` are absent
@@ -125,3 +125,35 @@ Subsequent receipt-only commit/deployment identities are recorded on
 [the release issue](https://github.com/Zanark/Valet-de-chambre/issues/39).
 New trouser artwork/assessments, frozen PDF editions and human appearance
 acceptance remain separate from this successful website release.
+
+## Follow-up: focus can outlive its visible screen
+
+Receipt-only source `056276586b20d0a78b89ab2238ed6ec34984b912` did not deploy.
+[Run50196722134](https://github.com/Zanark/Valet-de-chambre/actions/runs/50196722134)
+passed 81 browser cases but failed two diary/rating flows when controls became
+hidden after navigation. The preceding successful deployment remained live.
+The failure is retained, not replaced by a blind rerun.
+
+A deterministic phone regression reproduces the underlying pagination defect:
+focus a date field, select another content screen without moving focus, then
+dispatch the same image-load event which triggers real repagination. Before
+the fix, the target submit button is initially visible but becomes hidden.
+The browser can retain `document.activeElement` inside the now-hidden previous
+screen; `ScreenPager.layout` had treated that stale focus as the new anchor.
+
+The repair only accepts an actually visible active element as a focus anchor
+before hiding/repacking units. Otherwise, the current screen's first unit
+remains the anchor. Visible keyboard focus, required-field reveal, image-load
+handling and existing geometry assertions remain. The new regression fails
+on its final visibility assertion before the repair and passes afterward.
+That case and both previously failing flows pass five repetitions each,
+without retries, sleeps or increased interactive deadlines. The production
+build and 59 domain cases also pass. The subsequent complete isolated Edge
+run passes all 84 browser cases, including keyboard focus and required-field
+reveal. Corrected hosted/public qualification remains pending.
+
+The guard changes JavaScript, not CSS, garment images or screenshot states.
+The five reviewed README pages and their honest capture/manifests remain
+unchanged; their original compiled-JavaScript hash is not relabelled as the
+forthcoming corrected bundle. Later exact delivery evidence belongs below
+and on the release issue, separately from the first deployment's receipt.

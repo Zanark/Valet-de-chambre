@@ -70,7 +70,8 @@ export class ScreenPager {
 
   private layout(): void {
     if (this.disposed || this.host.clientHeight < 1 || this.host.clientWidth < 1) return;
-    const focused = document.activeElement instanceof HTMLElement ? document.activeElement : undefined;
+    const focused = document.activeElement instanceof HTMLElement && document.activeElement.checkVisibility()
+      ? document.activeElement : undefined;
     const focusedUnit = this.units.find(unit => focused && unit.contains(focused));
     const anchor = focusedUnit ?? this.pages[this.page]?.[0];
     this.host.style.setProperty('--screen-height', `${this.host.clientHeight}px`);

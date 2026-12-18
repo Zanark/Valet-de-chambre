@@ -5,7 +5,16 @@ It preserves the actual brief, attempts, failures, decisions and limits as a
 readable project story for later video-script research.
 
 Canonical editable input: [manuscript.json](manuscript.json).
-The working manuscript now contains fifty-nine entries, cutoff
+The working manuscript now contains sixty entries, cutoff
+2026-12-18T06:42:44.3010510+05:30, edition v44-focus-outlives-the-screen.
+The newest scene preserves the successful first release, then follows the
+receipt-only hosted failure into a deterministic hidden-focus/late-image
+pagination reproduction. The visible-focus guard passes that regression
+and five repetitions of all three affected flows; build/59 domain cases pass.
+Full84/hosted/public correction remains pending at this cutoff. Existing
+README images retain truthful capture hashes. No new PDF is claimed.
+
+The preceding scene has cutoff
 2026-12-18T06:22:27.6016414+05:30, edition v43-the-actual-public-wardrobe.
 The newest scene follows the exact source through Linux 59/83 checks and
 successful Pages deployment. The independent public run passes 81 cases;

@@ -1,6 +1,6 @@
 # Current README and monitored release
 
-Status: DONE
+Status: IN_PROGRESS
 Milestone: Fresh current-UI magazine README and observed Pages delivery
 Dependencies: 25-39 source milestones; existing Pages workflow
 Purpose: Resume the explicitly paused release checks, replace obsolete README imagery and verify the actual public website.
@@ -8,6 +8,7 @@ Tasks:
 - Diagnose local and hosted failures without weakening ownership, provenance, accessibility or private-state checks.
 - Preserve the exact framing-source bytes referenced by the retained editorial receipt across Windows and Linux.
 - Qualify production build, domain cases and the complete isolated browser suite.
+- Reproduce and repair hidden-focus pagination reversal exposed by the receipt-only hosted run; qualify the corrected source.
 - Capture current public-safe desktop/phone UI in empty disposable contexts; refresh all five image-only README pages.
 - Maintain the capture/output manifests, readable guide, technical book, separate journal and actual issue/Project tracking.
 - Commit and push intended changes as Zanark, observe the exact Actions/Pages run and qualify the public website.
@@ -19,6 +20,8 @@ Acceptance criteria:
 - Static dist-only hosting, private-state compatibility and honest missing-artwork boundaries remain.
 Completion evidence: Production build, all59 domain cases and full83-case disposable Edge suite pass. Source2139b6cf26728e25b313ec91d58520e4995fcbcb pushed as Zanark; run50193909331 passes Linux59/83 and Pages deployment. Public Edge81 cases pass initially; two serial catalogue-image audits hit30s, then pass alone with unchanged assertions and bounded120s. All373 scoped public files/28220399 bytes match the actual Linux artifact. Five fresh README pages/523866 bytes from seven empty-context captures; exact staged/remote input/output hashes and bounded contact review retained. Real responsive/pagination/provenance repairs; no skipped assertions, owner appearance acceptance or renewed PDF qualification. Full receipt: docs/CURRENT-RELEASE.md.
 Completion log:
+- 2026-12-18 - Complete corrected-source disposable Edge suite passes all84 cases, including visible keyboard focus and required-field reveal. Actual issue39 reopened and Project22 In Progress, full mirrored body verified. Corrected hosted/public outcome still pending.
+- 2026-12-18,06:42 IST - Reopened after receipt-only run50196722134 fails two hidden-control flows and does not deploy. A deterministic late-image regression fails before the visible-focus anchor guard and passes after it; that case plus both failing flows pass five repetitions each. Build/59 domain cases pass; full84/hosted/public follow-up remains pending. Earlier successful release evidence is preserved.
 - 2026-12-18,06:22 IST - Exact hosted build/deployment and independent public behavior/asset bytes observed. First public timeout attempts retained; only catalogue-wide network-audit deadlines extended. README inputs use an explicit LF policy before final rendering; changed output pages re-reviewed. Follow-up receipt-only deployment is monitored separately without inventing its future SHA.
 - 2026-12-18 - Owner explicitly requests fresh README images, push, deployment and monitoring. This resumes application/release qualification; it does not silently renew frozen PDF editions or imply human appearance approval.
 

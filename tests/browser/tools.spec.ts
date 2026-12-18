@@ -95,6 +95,37 @@ test('board arrangement, comparisons and actual garment photos persist across pa
   await bounds(page);
 });
 
+test('a late image layout does not return to a focused field on a hidden tool screen', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 640 });
+  await openTools(page); await tool(page, 'diary');
+  const result = await page.evaluate(() => {
+    const source = document.querySelector<HTMLInputElement>('#diary-form [name=date]')!;
+    const target = [...document.querySelectorAll<HTMLButtonElement>('#diary-form button')]
+      .find(button => button.textContent === 'Log this wear')!;
+    const navigation = document.querySelector<HTMLSelectElement>('#tools-view .screen-pager select')!;
+    const sourcePage = source.closest<HTMLElement>('[data-screen]')!.dataset.screen!;
+    const targetPage = target.closest<HTMLElement>('[data-screen]')!.dataset.screen!;
+    navigation.value = sourcePage;
+    navigation.dispatchEvent(new Event('change', { bubbles: true }));
+    source.focus();
+    navigation.value = targetPage;
+    navigation.dispatchEvent(new Event('change', { bubbles: true }));
+    const before = target.checkVisibility();
+    const hiddenFocus = document.activeElement === source && !source.checkVisibility();
+    const image = document.createElement('img');
+    image.hidden = true;
+    document.querySelector('.tool-content')!.append(image);
+    image.dispatchEvent(new Event('load'));
+    image.remove();
+    return { sourcePage, targetPage, before, hiddenFocus, after: target.checkVisibility() };
+  });
+  expect(result.sourcePage).not.toBe(result.targetPage);
+  expect(result.before).toBe(true);
+  expect(result.hiddenFocus).toBe(true);
+  expect(result.after).toBe(true);
+  await bounds(page);
+});
+
 test('diary forms retain fields across screens, escape notes, edit favourites and compare actual photos', async ({ page }) => {
   await openTools(page); await tool(page, 'diary');
   for (const date of ['2020-01-01', '2020-01-02']) {
