@@ -1,6 +1,6 @@
 # Current README and monitored release
 
-Status: IN_PROGRESS
+Status: DONE
 Milestone: Fresh current-UI magazine README and observed Pages delivery
 Dependencies: 25-39 source milestones; existing Pages workflow
 Purpose: Resume the explicitly paused release checks, replace obsolete README imagery and verify the actual public website.
@@ -17,8 +17,9 @@ Acceptance criteria:
 - Screenshots contain no owner's photos, ratings, diary entries, credentials or private backup.
 - Exact hosted deployment and independent public behavior are observed, not inferred from a push.
 - Static dist-only hosting, private-state compatibility and honest missing-artwork boundaries remain.
-Completion evidence: Production build, all59 domain cases and full83-case disposable Edge suite pass. Real responsive/pagination and exact-byte provenance defects repaired without skipped tests or relaxed bounds. Five README pages freshly rendered from seven empty-context production-UI captures,523866 bytes total; input/output manifests retained. Five-page600x900-per-page contact reviewed, followed by targeted review of the two changed final-render outputs. Exact hosted/public delivery remains pending; no owner appearance acceptance or renewed PDF qualification is claimed.
+Completion evidence: Production build, all59 domain cases and full83-case disposable Edge suite pass. Source2139b6cf26728e25b313ec91d58520e4995fcbcb pushed as Zanark; run50193909331 passes Linux59/83 and Pages deployment. Public Edge81 cases pass initially; two serial catalogue-image audits hit30s, then pass alone with unchanged assertions and bounded120s. All373 scoped public files/28220399 bytes match the actual Linux artifact. Five fresh README pages/523866 bytes from seven empty-context captures; exact staged/remote input/output hashes and bounded contact review retained. Real responsive/pagination/provenance repairs; no skipped assertions, owner appearance acceptance or renewed PDF qualification. Full receipt: docs/CURRENT-RELEASE.md.
 Completion log:
+- 2026-12-18,06:22 IST - Exact hosted build/deployment and independent public behavior/asset bytes observed. First public timeout attempts retained; only catalogue-wide network-audit deadlines extended. README inputs use an explicit LF policy before final rendering; changed output pages re-reviewed. Follow-up receipt-only deployment is monitored separately without inventing its future SHA.
 - 2026-12-18 - Owner explicitly requests fresh README images, push, deployment and monitoring. This resumes application/release qualification; it does not silently renew frozen PDF editions or imply human appearance approval.
 
 GitHub issue: https://github.com/Zanark/Valet-de-chambre/issues/39

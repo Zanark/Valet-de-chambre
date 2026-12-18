@@ -6,6 +6,8 @@ The [current README and release](CURRENT-RELEASE.md) supersedes the earlier
 qualification pause: the owner explicitly requested fresh images, push,
 deployment and monitoring on18 December. Earlier authoring-only notes below
 remain dated history, not a continuing instruction to skip release checks.
+The exact hosted deployment, independent public checks and their real initial
+timeout attempts are now recorded there.
 The [quiet gradient wallpaper](GLASS-REFINEMENT.md#calm-gradient-wallpaper)
 adds broad theme-aware colour behind the frost, without grain or animation.
 Garment photographs and the existing accessibility fallbacks remain separate.
@@ -16,7 +18,8 @@ The [Collection builder](COLLECTION-BUILDER.md) explains multi-selection, the
 vertical piece gallery, exact catalogue matches and missing-combination requests.
 Individual cards now default to approximate garment-only illustrations, not
 human models; complete outfit editorials and private photo overrides remain.
-Its new application/visual qualification is explicitly owner-deferred.
+Current application qualification is recorded in the release receipt;
+owner appearance acceptance and new frozen PDF editions remain separate.
 The current [paired editorial covers](EDITORIAL-COVERS.md) provide57 clean
 gallery photographs and57 outfit-named preview covers, with a distinct fictional
 Indian model per style family and interactive scores below the portrait.

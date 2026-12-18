@@ -90,4 +90,38 @@ five pages, 523,866 bytes total. The five-page contact and subsequent two-page
 targeted contact were inspected at 600x900 pixels per page, including the
 improved expanded-variants capture. This is bounded layout/content inspection,
 not native-resolution review of every UI pixel or owner appearance acceptance.
-The exact new hosted run and independent public checks remain pending.
+## Observed deployment and public checks
+
+Source `2139b6cf26728e25b313ec91d58520e4995fcbcb` was committed and pushed
+as Zanark, with both required session trailers. The exact
+[Pages run50193909331](https://github.com/Zanark/Valet-de-chambre/actions/runs/50193909331)
+completed both build and deployment successfully. Its actual logs record
+59 passing domain cases and 83 passing Chromium browser cases.
+
+Independent disposable Edge contexts then exercised the public website.
+The first run passed 81 cases; the two catalogue-wide serial image audits
+hit the default 30-second test deadline. Their unchanged assertions completed
+when rerun alone with `--last-failed --timeout=120000`: about one minute for
+the historical audit and 22.7 seconds for paired images. Interactive checks
+and hosted CI keep their normal deadlines; this does not claim one uninterrupted
+83-case public run or hide the initial timeouts.
+
+Default public URLs for all 372 non-source artifact files, plus the framing
+JSON, were fetched and SHA-256 compared with the downloaded **Linux artifact**:
+373 files, 28,220,399 bytes, all matching. The remaining 164 retained source
+inputs are outside that byte-readback scope. The artifact contains 537 files,
+106,565,177 bytes; its archive SHA-256 is
+`8ef6153f2cd5c5eac187b95955c3e9530aaa107e083855873c85aead5215cdb1`.
+This is not a comparison only against a local Windows build.
+
+The captured production JavaScript and CSS are byte-identical to the deployed
+Linux bundles. The captured entry HTML has an additional blank body line;
+its raw hash is deliberately not relabelled as the Linux hash.
+All 16 README-input/output and framing-source Git blobs were independently
+verified at the pushed commit. Private context, `.local` and `.env` are absent
+from the remote tree; hosting still uploads `dist` only.
+
+Subsequent receipt-only commit/deployment identities are recorded on
+[the release issue](https://github.com/Zanark/Valet-de-chambre/issues/39).
+New trouser artwork/assessments, frozen PDF editions and human appearance
+acceptance remain separate from this successful website release.

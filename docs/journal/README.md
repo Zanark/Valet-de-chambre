@@ -5,7 +5,18 @@ It preserves the actual brief, attempts, failures, decisions and limits as a
 readable project story for later video-script research.
 
 Canonical editable input: [manuscript.json](manuscript.json).
-The working manuscript now contains fifty-eight entries, cutoff
+The working manuscript now contains fifty-nine entries, cutoff
+2026-12-18T06:22:27.6016414+05:30, edition v43-the-actual-public-wardrobe.
+The newest scene follows the exact source through Linux 59/83 checks and
+successful Pages deployment. The independent public run passes 81 cases;
+two serial catalogue-image audits first time out at 30 seconds, then pass
+alone with unchanged assertions and a bounded 120-second network budget.
+All 373 scoped public files match the actual Linux artifact. Final README
+source normalization produces two changed outputs, which are re-reviewed.
+The website release is observed; new artwork, PDFs and owner acceptance
+remain separate. This is maintained manuscript source, not a new PDF.
+
+The preceding scene has cutoff
 2026-12-18T06:01:18.8947654+05:30, edition v42-the-pictures-catch-up.
 The newest scene resumes release checks after the explicit README/push/deploy/
 monitor request. It follows stale fixtures, the exact CRLF/LF receipt failure

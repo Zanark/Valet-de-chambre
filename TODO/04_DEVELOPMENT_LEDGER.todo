@@ -9,6 +9,15 @@ Tasks:
 Acceptance criteria: Evidence and human approval stay separate.
 Completion evidence: This ledger is perpetual, excluded from feature issue sync.
 Completion log:
+- 2026-12-18,06:22 IST - Source2139b6c and run50193909331 qualify Linux
+  build/59 domain/83 Chromium cases and Pages deployment. Independent public
+  Edge81 pass initially; two catalogue-wide serial audits time out at30s,
+  then pass alone with unchanged assertions and120s network budget.
+  Public373 files/28220399 bytes match the downloaded Linux artifact.
+  All16 README/provenance remote blobs verified; final five pages523866
+  bytes, changed outputs re-reviewed after LF source normalization.
+  Workstream40 completed;59-scene v43 journal source records actual release
+  and timeout history. New PDFs/human acceptance remain separate.
 - 2026-12-18,06:01 IST - Explicit README/push/deploy/monitor request resumes
   application/release checks. Correct stale inventory/disclosure/clean-cover
   fixtures; preserve original receipt-bound CRLF bytes and add Node JSON
