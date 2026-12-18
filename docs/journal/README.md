@@ -5,7 +5,17 @@ It preserves the actual brief, attempts, failures, decisions and limits as a
 readable project story for later video-script research.
 
 Canonical editable input: [manuscript.json](manuscript.json).
-The working manuscript now contains sixty entries, cutoff
+The working manuscript now contains sixty-one entries, cutoff
+2026-12-18T07:00:14.2912990+05:30, edition v45-the-correction-reaches-the-website.
+The newest scene follows corrected043c949/50199651582 through Linux59/84,
+Pages deployment, public82 normal-limit UI cases and two separate scoped120s
+catalogue audits. All373 public files/28220441 bytes match the actual Linux
+artifact. Only entry/compiled JS differ from the first release; the five
+reviewed README pages keep honest capture identities. The failed receipt run
+remains history. Final receipt-only delivery still needs its own observation;
+no new PDF, visual review or owner acceptance is claimed.
+
+The preceding scene has cutoff
 2026-12-18T06:42:44.3010510+05:30, edition v44-focus-outlives-the-screen.
 The newest scene preserves the successful first release, then follows the
 receipt-only hosted failure into a deterministic hidden-focus/late-image

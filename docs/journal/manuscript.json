@@ -3,11 +3,11 @@
   "title": "A wardrobe, not a shopping list",
   "subtitle": "From a fitting room to a single-screen wardrobe",
   "author": "Valet de chambre development notebook",
-  "edition": "v44-focus-outlives-the-screen",
+  "edition": "v45-the-correction-reaches-the-website",
   "audience": "private-local",
   "displayOffset": "+05:30",
-  "cutoff": "2026-12-18T06:42:44.3010510+05:30",
-  "scopeNote": "The forty-fourth notebook preserves the successful first deployment but follows receipt-only run50196722134 into two hidden-control failures and no new deployment. At this actual checkpoint a deterministic late-image/hidden-focus regression fails before the visible-focus guard and passes afterward; all three affected flows pass five repetitions each, with build/59 domain cases passing. Full84/hosted/public follow-up is pending. The original seven captures/five reviewed README pages retain their source identities; the changed JavaScript is not falsely assigned their old hash. Earlier source/run/public evidence, actual timeouts and pause scenes remain dated history. No new PDF, human acceptance or owner-browser operation is claimed. Private originals, raw context and credentials stay excluded.",
+  "cutoff": "2026-12-18T07:00:14.2912990+05:30",
+  "scopeNote": "The forty-fifth notebook follows the reproduced pagination repair through actual043c949/50199651582 Linux59/84 checks, Pages deployment, public82 normal-deadline UI cases plus two separate scoped120s catalogue audits, and373 exact public file matches against the corrected Linux artifact. First successful delivery and failed receipt-only50196722134 remain history, as does the earlier local-only repair scene. Only entry/compiled JavaScript differ from the first artifact; original reviewed README images and capture identities remain unchanged. This actual checkpoint does not invent the final receipt-only commit's future identity/outcome, one uninterrupted84-case public invocation, new visual review, PDF, human acceptance or owner-browser use. Private originals, raw context and credentials stay excluded.",
   "sources": [
     {"id": "current-release", "path": "docs/CURRENT-RELEASE.md", "description": "Explicitly resumed release authority, exact-byte cross-platform repair, actual responsive defects, fresh production UI capture/render identities, bounded image review and separate local/hosted/public outcomes."},
     {"id": "trouser-colours", "path": "docs/TROUSER-COLOURS.md", "description": "Explicit future-colour example, half-sleeve consolidation and later style-first disclosure; ribbed/full-sleeve texture choice with the prior Henley exception, independent options, unowned planned joggers, exact private versus published boundaries and unexecuted qualification."},
@@ -46,6 +46,7 @@
     {"id": "layered", "path": "docs/LAYERED-COLLECTION.md", "description": "Three owned textured tops, layered styling, actual source/mask attempts, capacity fixes, future casting and bounded qualification."}
   ],
   "coverage": [
+    {"sourceId": "current-release", "locator": "Observed corrected deployment", "entryIds": ["vdc-the-correction-reaches-the-website"], "note": "Include actual043c949/50199651582 Linux59/84/Pages success, all82 normal-limit public UI cases and two separate scoped120s catalogue audits,373 public files/28220441 bytes against actual537-file Linux artifact. Only entry/compiled JS differ from first release; keep old screenshot hashes honest. Preserve failed receipt run, avoid claiming a single84-case public invocation or final receipt-only outcome before observed. No new PDF/visual acceptance."},
     {"sourceId": "current-release", "locator": "Follow-up: focus can outlive its visible screen", "entryIds": ["vdc-focus-outlives-the-screen"], "note": "Preserve failed receipt-only50196722134/81 passing cases/two hidden-control failures/no deployment. Explain deterministic before/after hidden focus plus late image-load reproduction, visible active-element guard, five repeats each of three affected flows and passing build/59 domain cases. Full84/hosted/public follow-up remains pending. Old screenshots retain truthful capture identity despite the new JS guard; no new images, owner-browser use, PDF or acceptance claim."},
     {"sourceId": "current-release", "locator": "Observed deployment and public checks", "entryIds": ["vdc-the-actual-public-wardrobe"], "note": "Include the exact2139b6c/50193909331 source and successful Linux59/83/Pages boundary, independently verified remote README blobs, final LF-source render and renewed two-page contact. Preserve initial public81-pass/two30s-timeout run and targeted unchanged-assertion120s completion; do not claim one green83-case public run. All373 non-source/framing files match the actual Linux artifact;164 remaining source inputs excluded. Captured compiled JS/CSS match Linux, while entry HTML has an additional blank line. No new PDF, human acceptance or owner-browser operation."},
     {"sourceId": "current-release", "locator": "What the README now shows; Why the first pushes did not deploy; Qualification and delivery", "entryIds": ["vdc-the-pictures-catch-up"], "note": "Include the actual refresh/push/deploy/monitor request as explicit resumption, stale owned-count/artwork/disclosure assumptions, original hash-bound CRLF versus Git LF, Node ESM imports and genuine responsive/overflow repairs. Record seven disposable production UI captures, five current magazine pages and bounded600x900 contact review. Build/59 domain/full83 browser cases pass locally; hosted/public delivery is pending at this cutoff. Earlier pause scenes remain history, not current instructions. No owner records, native-pixel perfection, human acceptance or renewed PDF review."},
@@ -97,6 +98,24 @@
     {"sourceId": "layered", "locator": "What changed; images and actual attempts; state and capacity; qualification; publication", "entryIds": ["vdc-layered-live", "vdc-layered-collection"], "note": "Include unknown new sizes, inner/outer ownership distinction, four actual generation calls, lost brown sleeves, dark chroma holes, corrected fixtures, enlarged private capacities, new model preference, local qualification and later exact-source publication. Preserve the earlier entry's uncertainty and distinguish owner acceptance."}
   ],
   "entries": [
+    {
+      "id": "vdc-the-correction-reaches-the-website",
+      "when": "2026-12-18T07:00:14.2912990+05:30",
+      "heading": "The correction reaches the website",
+      "paragraphs": [
+        "The hidden-focus repair made it through the boundary which exposed it. GitHub built the corrected source, passed fifty-nine domain and all eighty-four browser cases, then deployed Pages. The failed receipt run remains in the story; it was not made successful by retelling the earlier deployment.",
+        "The public checks were split deliberately this time. Eighty-two interface cases kept their normal deadlines, including the new reproduction and both diary flows which had failed. The two complete-image-catalogue audits ran separately with the already established two-minute Internet budget. Both finished. That is all eighty-four cases across two scoped invocations, not a claim that one uninterrupted run used a single deadline.",
+        "The live files were checked again against GitHub's actual Linux artifact. All three hundred and seventy-three files in the declared scope matched. Comparing the complete artifact with the first release showed just the entry document and compiled JavaScript had changed. The stylesheet, clothes, fonts and other static assets were identical.",
+        "That also gave the README pictures a clear boundary. Their seven original captures and five reviewed pages still show the same interface, and their records still name the bundle they actually captured. A focus repair does not require inventing a new screenshot review or relabelling an old hash. The current book and sixty-one-scene diary source now preserve the correction; the older frozen PDFs remain older.",
+        "The requested website release is qualified again, with the cause repaired rather than a lucky retry. A final receipt-only commit still has to finish its own workflow before claiming the latest repository head deployed. Its runtime files must match the application just checked. This monitoring is an observed release process, not a new always-running service."
+      ],
+      "evidence": [{"sourceId": "current-release", "locator": "Corrected source/run, split public qualification, scoped live byte readback and complete artifact delta"}],
+      "capabilities": [
+        {"state": "verified", "text": "Corrected043c949/50199651582 passes Linux59/84 and deploys; public82 UI cases plus two scoped catalogue audits pass."},
+        {"state": "verified", "text": "373 public URLs/28220441 bytes match the actual corrected Linux artifact; only entry/compiled JS differ from the first release."},
+        {"state": "planned", "text": "Final receipt-only source must finish its own workflow and prove runtime equality; no new PDF or human appearance acceptance."}
+      ]
+    },
     {
       "id": "vdc-focus-outlives-the-screen",
       "when": "2026-12-18T06:42:44.3010510+05:30",

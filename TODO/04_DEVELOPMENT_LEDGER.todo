@@ -9,6 +9,13 @@ Tasks:
 Acceptance criteria: Evidence and human approval stay separate.
 Completion evidence: This ledger is perpetual, excluded from feature issue sync.
 Completion log:
+- 2026-12-18,07:00 IST - Corrected043c949/run50199651582 passes Linux build/
+  59 domain/84 Chromium checks and deploys. Public82 UI cases pass at normal
+  deadlines; two catalogue audits pass separately with scoped120s.
+  Public373 URLs/28220441 bytes match the actual537-file Linux artifact.
+  All first-release files except entry/compiled JS are identical; README
+  images/capture identities remain unchanged. Workstream40 completed again
+  on observed correction;61-scene v45 journal retains failed receipt history.
 - 2026-12-18,06:42 IST - Receipt-only run50196722134 exposes a hidden-focus
   pagination reversal after81 passing browser cases; no deployment.
   Reproduce synchronously with a hidden formerly focused date field and

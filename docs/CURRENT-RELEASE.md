@@ -157,3 +157,34 @@ The five reviewed README pages and their honest capture/manifests remain
 unchanged; their original compiled-JavaScript hash is not relabelled as the
 forthcoming corrected bundle. Later exact delivery evidence belongs below
 and on the release issue, separately from the first deployment's receipt.
+
+## Observed corrected deployment
+
+Corrected source `043c949bbb163bc3938273585f0ed9fb5a7cb204` was pushed as
+Zanark. Exact [run50199651582](https://github.com/Zanark/Valet-de-chambre/actions/runs/50199651582)
+passed build, 59 domain cases and all 84 Chromium browser cases, then
+successfully deployed Pages. Its actual hosted logs and Linux artifact were
+read back independently.
+
+Public Edge qualification was deliberately split by workload: all 82 UI cases
+passed with the normal deadline, including the hidden-focus regression and
+both formerly failing diary/rating flows. Only the two serial catalogue-wide
+image audits used a 120-second deadline; both passed, taking about 1.4 minutes
+and 30.7 seconds. This is 82 plus 2 across two scoped invocations, not a claim
+of one uninterrupted 84-case public invocation or permanently relaxed limits.
+
+All 373 default public URLs in the same declared non-source-plus-framing scope
+match the actual corrected Linux artifact: 28,220,441 bytes. Its 537 files total
+106,565,219 bytes; archive SHA-256:
+`9b0b31f757e0ad5739549abc74808b87e308288b9a3f0bd6329bbca7d196b2b1`.
+Comparing every artifact file with the first release proves that only the entry
+HTML and renamed compiled JavaScript differ: `index-CEJqshT-.js` replaces
+`index-BO6YakPW.js`. The stylesheet and all garment/font/static asset bytes
+remain unchanged. The retained README captures therefore keep their original
+honest bundle identity; no new image render or visual acceptance is invented.
+
+Workstream40 and its actual issue/Project can close on this observed outcome.
+The final receipt-only source/run is recorded on the issue after its own
+workflow finishes; that later artifact must match these qualified runtime
+files before reusing this application evidence. Monitoring is the observed
+release check, not an installed continuous monitoring service.

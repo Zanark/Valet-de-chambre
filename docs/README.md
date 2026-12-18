@@ -8,6 +8,9 @@ deployment and monitoring on18 December. Earlier authoring-only notes below
 remain dated history, not a continuing instruction to skip release checks.
 The exact hosted deployment, independent public checks and their real initial
 timeout attempts are now recorded there.
+The follow-up receipt run also exposed a hidden-focus pagination reversal;
+its deterministic repair, corrected deployment and separate public82+2
+qualification are retained rather than hidden by a blind CI retry.
 The [quiet gradient wallpaper](GLASS-REFINEMENT.md#calm-gradient-wallpaper)
 adds broad theme-aware colour behind the frost, without grain or animation.
 Garment photographs and the existing accessibility fallbacks remain separate.
