@@ -3,6 +3,35 @@
 This is the selectable-text companion to the image-only magazine README.
 The [documentation hub](README.md) links the engineering book and development diary.
 
+## Current wardrobe, December 2026
+
+The current inventory has15 explicitly owned garments: ten tops and five
+bottoms. Individual Collection cards are garment-only illustrations. Styles
+has four overviews with native **View variants** for shirt/texture, hem and
+trouser colour. Ribbed crew-neck full sleeves join the regular full-sleeve
+style; the earlier Henley exception remains.
+
+Black, deep-charcoal and olive cargos plus blue and light-grey plain denim
+are separate owned identities. New trouser colours do not borrow existing
+photos, fashion scores or personal ratings: their exact artwork/review may be
+pending. Thick everyday cargo joggers remain a proposal, not owned inventory.
+All owned half sleeves are waffle. White waffle and lilac are the preferred
+new denim-gallery direction; historical alternatives remain available.
+
+The entrance keeps its sharp portrait and restored desktop photographic blur.
+Inside, calm light/dark gradient wallpapers sit behind the frosted surfaces.
+Clean galleries and outfit-named magazine covers are distinct. Fashion score,
+caption and personal rating are interactive below the selected cover.
+The six tools remain browser-local, without an account or runtime remote AI.
+Fictional Indian editorial models illustrate approximate clothes, not the
+owner's likeness, actual fit or accurate sizing.
+
+See the [current release evidence](CURRENT-RELEASE.md) and image-only root
+README for current captures. Qualification resumed with the owner's explicit
+push/deploy/monitor request; earlier edition notes below are historical.
+
+## Earlier launch guide (historical)
+
 ### A new point of view on what you own.
 
 A personal wardrobe assistant built around the clothes you already own.

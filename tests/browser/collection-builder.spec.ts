@@ -165,7 +165,8 @@ test('one overview per style discloses variants by keyboard without selecting an
   await expect(page.locator('.style-family[open]')).toHaveCount(0);
   await expect(page.locator('.style-card:visible')).toHaveCount(0);
   const original = await page.locator('#look-photo img').getAttribute('src');
-  const summary = page.getByRole('button', { name: 'Full-sleeve casual: View variants', exact: true });
+  const summary = page.locator('[data-style-family=minimal]>summary');
+  await expect(summary).toHaveAttribute('aria-label', 'Full-sleeve casual: View variants');
   await (await screen(page, summary)).focus(); await page.keyboard.press('Enter');
   const full = page.locator('[data-style-family=minimal]');
   await expect(full).toHaveAttribute('open', '');

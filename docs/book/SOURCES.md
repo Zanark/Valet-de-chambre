@@ -6,6 +6,7 @@ source hashes; this register explains what those bytes support and do not suppor
 
 | ID | Source | Supports | Limit |
 |---|---|---|---|
+| S55 | `docs/CURRENT-RELEASE.md`, `.gitattributes`, catalogue JSON imports, `scripts/render-readme.mjs`, both `docs/readme` manifests and release regressions | Explicitly resumed release, exact-byte cross-platform repair, current UI screenshots and separate capture/render identities | Local/hosted/public outcomes must be recorded separately; hashes are not human acceptance or renewed PDF review |
 | S01 | `src/wardrobe.ts`: wardrobe, ownedCombinations, recommendations, describeOutfit, validOutfit | Fifteen current owned records, fifty possible/ten curated standalone base pairs, exact owned layer membership, separate historical references and unknown sizes | No scientific color, attractiveness or fit guarantee; new trouser colours have no authored image/assessment yet |
 | S02 | `src/main.ts`: wear, renderRecommendation, persist, photograph and image error handler | Magazine entry, selection-dependent palette preview, tabs and visible failures | A DOM update or realistic picture is not a physical fit check |
 | S03 | `src/studio.ts`: clothSurface, createFigure, setOutfit | Historical V1 ring meshes, named bones and ownership | Parked; not imported by the current UI |

@@ -1,4 +1,4 @@
-import publishedRevisions from './editorial-image-revisions.json';
+import publishedRevisions from './editorial-image-revisions.json' with { type: 'json' };
 
 const revisions: Record<string, string> = publishedRevisions;
 

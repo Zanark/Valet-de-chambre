@@ -2,6 +2,10 @@
 
 The [engineering book](book/README.md) teaches the product and implementation.
 The [development journal](journal/README.md) tells the separate chronological story.
+The [current README and release](CURRENT-RELEASE.md) supersedes the earlier
+qualification pause: the owner explicitly requested fresh images, push,
+deployment and monitoring on18 December. Earlier authoring-only notes below
+remain dated history, not a continuing instruction to skip release checks.
 The [quiet gradient wallpaper](GLASS-REFINEMENT.md#calm-gradient-wallpaper)
 adds broad theme-aware colour behind the frost, without grain or animation.
 Garment photographs and the existing accessibility fallbacks remain separate.

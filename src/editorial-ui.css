@@ -131,7 +131,7 @@
   }
 
   .editorial-ui .topbar a.wordmark {
-    font-size: clamp(14px, 4.2vw, 20px);
+    font-size: clamp(12px, 3.8vw, 20px);
   }
 
   .editorial-ui .topbar .tabs button {
@@ -171,6 +171,20 @@
   .editorial-ui :is(#studio-view, #random-view, .saved-view, #tools-view) {
     flex-shrink: 0;
     min-height: 480px;
+  }
+
+  .editorial-ui .saved-view:has(.saved-empty) {
+    flex: 1 0 auto;
+  }
+
+  .editorial-ui #saved-grid:has(.saved-empty) {
+    flex: 0 0 auto;
+  }
+}
+
+@media (max-width: 600px) and (max-height: 700px) {
+  .editorial-ui #studio-view {
+    min-height: 560px;
   }
 }
 

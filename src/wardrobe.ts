@@ -1,4 +1,4 @@
-import publishedCoverTitles from './editorial-cover-catalogue.json';
+import publishedCoverTitles from './editorial-cover-catalogue.json' with { type: 'json' };
 
 const coverTitles: Record<string, string> = publishedCoverTitles;
 

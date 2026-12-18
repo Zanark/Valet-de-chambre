@@ -1,10 +1,11 @@
 # Valet de chambre workstreams
 
 Status: IN_PROGRESS
-Milestone: Four style overviews with disclosed clothing variants,15 owned garments and57 paired editorials; qualification owner-deferred
+Milestone: Fifteen owned garments and57 paired editorials; qualification resumed for the current README and monitored release
 Dependencies: None
 Purpose: Keep delivery, evidence and unfinished work visible.
 Tasks:
+- 40_CURRENT_README_AND_RELEASE.todo - Fresh public-safe UI captures, resumed full checks and observed public deployment.
 - 39_QUIET_GRADIENT_WALLPAPER.todo - Calm theme-aware colour fields behind the glass; no wallpaper image, noise pattern or animation.
 - 38_DESKTOP_ENTRANCE_BLUR.todo - Restore the desktop entrance's blurred photographic surround; keep the foreground cover sharp and outfit previews unchanged.
 - 37_DEEP_CHARCOAL_CARGOS.todo - Same black-cargo design in lighter very dark grey; exact separate colour, pending outfit art/review.

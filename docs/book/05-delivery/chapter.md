@@ -77,6 +77,51 @@ the wardrobe is online? [Attempt first.](#ch05-a01)
 
 ## Observe the target, not a proxy
 
+### Worked repair: preserve the bytes you actually reviewed
+
+The18 December release demonstrates why "works on Windows" is not a provenance
+policy. A framing-layout JSON file had1050 CRLF line endings when the image
+renderer hashed it. Git's text conversion stored LF bytes. Linux therefore
+rejected the same rectangle values: SHA-256 identifies bytes, not equivalent
+JSON objects. The hosted failure was correct.
+
+The fix is deliberately narrow: mark the hash-bound layout input `-text` in
+`.gitattributes` and stage its originally hashed bytes. The resulting staged
+blob must hash to the retained receipt before pushing. No crop is changed,
+no historical image receipt is rewritten, and the test still hashes raw bytes.
+An alternative new pipeline could define canonical JSON before its first
+receipt; retroactively pretending an existing raw-byte hash was canonical
+would erase the evidence boundary.
+
+Now change the condition: the browser bundle works, but browser-test collection
+fails before opening a page. These are different loaders. Vite resolves JSON
+for the browser; Node ESM requires an explicit JSON import attribute. Adding
+`with { type: 'json' }` to the catalogue imports makes that boundary explicit
+without changing the browser data or weakening the tests.
+
+A current screenshot adds another boundary. Capture the production build in
+an empty disposable browser, record the compiled asset hashes, and render
+documentation only from an approved local input list. The captured source may
+still be dirty: record that fact rather than attaching the previous commit's
+identity as though it fully described the picture. The two README manifests
+separate production capture from editorial page rendering. Their hashes bind
+bytes; actual visual review and successful Pages publication remain separate.
+
+The same release supplies a useful geometry retry. Suppose a paginated tool
+has four pixels left and the next heading's bounding box fits exactly. Its
+glyphs can still paint four pixels below that box. Checking only the box
+accepts a screen that visibly overflows. `ScreenPager.fits` therefore adds
+positive scroll-height/width overflow before comparing the unit with its host.
+This keeps the existing bounds test meaningful instead of hiding the spill.
+
+Now change the constraint: an empty Saved message is indivisible and taller
+than a short phone's remaining space. Pagination cannot create room by hiding
+the message. Let that empty grid and its view retain intrinsic height, then
+scroll the already keyboard-focusable main workspace. End should reach the
+actual maximum scroll offset, including zero when everything fits; a small
+viewport is not proof that scrolling must occur. These are different failure
+mechanisms and should not receive one blanket overflow rule. [S55]
+
 The exact run must finish successfully for the intended source commit.
 Then open the public URL and repeat meaningful browser behavior: inventory
 count, decoded photographs, outfit change, saved state and mobile layout. Fetch

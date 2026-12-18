@@ -234,7 +234,7 @@ test('confirmed charcoal half sleeves keep their owned score, rating and diary s
   await expect(card.locator('.fashion-score')).toHaveAttribute('data-score-basis', 'owned');
   const image = await card.locator('img').getAttribute('src');
   await click(page, page.locator('#combination-preview'));
-  await expect(page.locator('#look-photo img')).toHaveAttribute('src', image!);
+  await expect(page.locator('#look-photo img')).toHaveAttribute('src', /covers\/charcoal-half-sleeve--blue-jeans--untucked\.webp\?v=[a-f0-9]{12}$/);
   await expect(current(page)).toHaveAttribute('data-personal-rating', key);
   await click(page, current(page)); await rate(page, 5);
   await click(page, page.locator('#save-look'));
@@ -248,7 +248,7 @@ test('confirmed charcoal half sleeves keep their owned score, rating and diary s
   await expect(current(page)).toHaveAttribute('data-personal-rating', key);
   await click(page, card);
   await click(page, page.locator('#combination-preview'));
-  await expect(page.locator('#look-photo img')).toHaveAttribute('src', tuckedImage!);
+  await expect(page.locator('#look-photo img')).toHaveAttribute('src', /covers\/charcoal-half-sleeve--blue-jeans--tucked\.webp\?v=[a-f0-9]{12}$/);
   await expect(current(page)).toHaveAttribute('data-personal-rating', tuckedKey!);
   await click(page, current(page)); await rate(page, 1);
   await click(page, page.locator('#save-look'));
@@ -279,11 +279,17 @@ test('confirmed charcoal half sleeves keep their owned score, rating and diary s
   expect(result.inventory.filter((item: { model: string }) => item.model === 'short-sleeve')).toEqual([
     expect.objectContaining({ id: 'charcoal-half-sleeve', size: null }),
     expect.objectContaining({ id: 'olive-half-sleeve', size: null }),
+    expect.objectContaining({ id: 'white-half-sleeve', size: null }),
   ]);
   const owned = result.outfitChoices.filter((look: { outfit: { topId: string } }) => look.outfit.topId === 'charcoal-half-sleeve');
-  expect(owned).toHaveLength(4);
-  expect(owned.every((look: { mode: string; fashionAssessment: { reference: boolean } }) =>
+  expect(owned).toHaveLength(10);
+  const reviewed = owned.filter((look: { outfit: { bottomId: string } }) => ['black-cargos', 'blue-jeans'].includes(look.outfit.bottomId));
+  expect(reviewed).toHaveLength(4);
+  expect(reviewed.every((look: { mode: string; fashionAssessment: { reference: boolean } }) =>
     look.mode === 'short' && !look.fashionAssessment.reference)).toBe(true);
+  expect(owned.filter((look: { artworkAvailable: boolean }) => !look.artworkAvailable)).toHaveLength(6);
+  expect(owned.filter((look: { artworkAvailable: boolean }) => !look.artworkAvailable)
+    .every((look: { fashionAssessment: unknown }) => look.fashionAssessment === null)).toBe(true);
   await page.getByRole('button', { name: 'Close export', exact: true }).click();
   await page.reload(); await enter(page); await page.locator('[data-nav=saved]').click();
   await expect(page.locator(`#saved-grid button[data-personal-rating="${key}"]`)).toContainText('5/5');
@@ -291,6 +297,7 @@ test('confirmed charcoal half sleeves keep their owned score, rating and diary s
   await expect(page.locator(`#saved-grid button[data-personal-rating="${legacyKey}"]`)).toContainText('2/5');
   await click(page, page.locator(`[data-wear-saved="${key}"]`));
   await page.locator('.panel-tabs [data-panel=combinations]').click();
+  await openStyle(page, 'oversized-half-sleeve');
   await expect(family.getByRole('button', { name: 'Untucked', exact: true })).toHaveAttribute('aria-pressed', 'true');
   await expect(card).toHaveAttribute('data-outfit-key', key);
 });
@@ -312,7 +319,8 @@ test('shared pictures keep separate personal ratings and private backups validat
   await click(page, page.locator('#save-look')); await page.locator('[data-nav=saved]').click();
   const other = page.locator(`.saved-card button[data-personal-rating="${charcoal}"]`);
   await expect(other).toContainText('Rate outfit');
-  await expect(other.locator('xpath=ancestor::article').locator('img')).toHaveAttribute('src', image!);
+  expect(image).toMatch(/covers\/grey-ribbed--black-cargos--charcoal\.webp\?v=[a-f0-9]{12}$/);
+  await expect(other.locator('xpath=ancestor::article').locator('img')).toHaveAttribute('src', /editorial\/grey-ribbed--black-cargos--charcoal\.webp\?v=[a-f0-9]{12}$/);
   await click(page, other); await rate(page, 4);
   await page.locator('[data-nav=tools]').click();
   const pending = page.waitForEvent('download');

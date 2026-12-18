@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { bounds, choosePieces, click, enter, openOptions, setTheme } from './viewport-helpers';
+import { bounds, choosePieces, click, enter, openOptions, openStyle, setTheme } from './viewport-helpers';
 
 async function surface(page: Page) {
   return page.evaluate(() => {
@@ -99,7 +99,7 @@ test('the modest masthead keeps a fixed navbar and balanced breathing room witho
       ['studio', '.wardrobe'], ['random', '#random-view'],
       ['saved', '.saved-view'], ['tools', '#tools-view'],
     ]) {
-      await page.locator(`[data-nav=${view}]`).click();
+      await page.locator(`.topbar [data-nav=${view}]`).click();
       const padding = await page.locator(selector!).evaluate(node => {
         const style = getComputedStyle(node);
         return [style.paddingTop, style.paddingRight, style.paddingBottom, style.paddingLeft].map(parseFloat);
@@ -110,8 +110,9 @@ test('the modest masthead keeps a fixed navbar and balanced breathing room witho
     }
     if (viewport.height <= 700) {
       const workspace = page.getByRole('main', { name: 'Wardrobe workspace' });
+      const end = await workspace.evaluate(node => node.scrollHeight - node.clientHeight);
       await workspace.focus(); await page.keyboard.press('End');
-      await expect.poll(() => workspace.evaluate(node => node.scrollTop)).toBeGreaterThan(0);
+      await expect.poll(() => workspace.evaluate(node => node.scrollTop)).toBe(end);
       await page.keyboard.press('Home');
       await expect.poll(() => workspace.evaluate(node => node.scrollTop)).toBe(0);
     }
@@ -121,7 +122,7 @@ test('the modest masthead keeps a fixed navbar and balanced breathing room witho
     await expect(dialog).toBeVisible();
     expect(await dialog.evaluate(node => parseFloat(getComputedStyle(node).paddingLeft))).toBeGreaterThanOrEqual(19);
     await page.keyboard.press('Escape');
-    await page.locator('[data-nav=studio]').click();
+    await page.locator('.topbar [data-nav=studio]').click();
   }
 });
 
@@ -164,6 +165,8 @@ test('clean galleries open lettered covers with an independent, keyboard-interac
   await expect(page.locator('#look-photo img')).toHaveAttribute('src', /combinations\/covers\/white-tee--black-cargos--tucked\.webp\?v=[a-f0-9]{12}$/);
   await page.locator('.panel-tabs [data-panel=combinations]').click();
   await expect(page.locator('[data-style=minimal] img')).toHaveAttribute('src', /combinations\/editorial\/white-tee--black-cargos--tucked\.webp\?v=[a-f0-9]{12}$/);
+  const skater = await openStyle(page, 'grunge');
+  await click(page, skater.getByRole('button', { name: 'White over lilac / denim', exact: true }));
   await expect(page.locator('[data-style=skater] img')).toHaveAttribute('src', /combinations\/editorial\/lilac-tee--blue-jeans--cloud-white\.webp\?v=[a-f0-9]{12}$/);
   await click(page, page.locator('#combination-preview'));
   for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 }, { width: 844, height: 390 }]) {

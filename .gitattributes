@@ -1,2 +1,5 @@
 *.pdf binary
 public/fonts/OFL.txt -text -whitespace
+# Preserve the exact source bytes hashed by the editorial framing receipt.
+public/editorial/combinations/sources/editorial-panel-layouts.json -text whitespace=cr-at-eol
+docs/readme/magazine.html text eol=lf

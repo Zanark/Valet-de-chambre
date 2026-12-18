@@ -93,7 +93,7 @@ test('one private handoff combines exact ratings, saves, favourite wear, every p
   expect(result.session.tools.formDrafts['reference-form'][0].value).toEqual([expect.objectContaining({ name: 'pending-fixture.jpg', bytes: 26 })]);
   expect(result.outfitChoices.find((look: { key: string }) => look.key === a)).toMatchObject({ personalRating: 1, saved: true, favoriteWearEntryIds: ['wear-fixture'] });
   expect(result.outfitChoices.find((look: { key: string }) => look.key === b)).toMatchObject({ personalRating: 4, saved: true, favoriteWearEntryIds: [] });
-  expect(result.outfitChoices).toHaveLength(207);
+  expect(result.outfitChoices).toHaveLength(517);
   expect(result.outfitChoices.find((look: { key: string }) => look.key === a).fashionAssessment.reference).toBe(false);
   expect(result.assessmentRubric).toHaveLength(5);
   expect(JSON.stringify(result)).not.toContain('outside-valet-fixture');

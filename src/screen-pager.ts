@@ -62,7 +62,9 @@ export class ScreenPager {
   private fits(unit: HTMLElement): boolean {
     const rect = this.host.getBoundingClientRect();
     const box = unit.getBoundingClientRect();
-    return box.bottom <= rect.bottom + 1 && box.right <= rect.right + 1
+    const bottom = box.bottom + Math.max(0, unit.scrollHeight - unit.clientHeight);
+    const right = box.right + Math.max(0, unit.scrollWidth - unit.clientWidth);
+    return bottom <= rect.bottom + 1 && right <= rect.right + 1
       && box.left >= rect.left - 1 && box.top >= rect.top - 1;
   }
 

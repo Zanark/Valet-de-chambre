@@ -5,7 +5,17 @@ It preserves the actual brief, attempts, failures, decisions and limits as a
 readable project story for later video-script research.
 
 Canonical editable input: [manuscript.json](manuscript.json).
-The working manuscript now contains fifty-seven entries, cutoff
+The working manuscript now contains fifty-eight entries, cutoff
+2026-12-18T06:01:18.8947654+05:30, edition v42-the-pictures-catch-up.
+The newest scene resumes release checks after the explicit README/push/deploy/
+monitor request. It follows stale fixtures, the exact CRLF/LF receipt failure
+and genuine responsive/pagination repairs into seven empty-context production
+captures and five fresh README magazine pages. Build, 59 domain cases and the
+full 83-case disposable Edge suite pass locally. Hosted/public observation
+remains pending at this source cutoff. Final image review is a bounded contact,
+not owner acceptance; no new PDF edition is claimed.
+
+The preceding scene has cutoff
 2026-12-18T05:15:05.394417+05:30, edition v41-a-quiet-gradient.
 The newest scene gives the glass a theme-aware gradient wallpaper: broad
 sage/lavender/warm-stone fields and a deeper teal/plum/bronze dark version,

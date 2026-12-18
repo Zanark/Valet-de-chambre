@@ -310,7 +310,7 @@ describe('owned inventory and pairings', () => {
     expect(wardrobe.filter((g) => g.model === 'short-sleeve')).toHaveLength(3);
     expect(wardrobe.filter((g) => g.category === 'top' && !g.texture).every((g) => g.size === 'L')).toBe(true);
     expect(wardrobe.filter((g) => g.texture).every((g) => g.size === null)).toBe(true);
-    expect(wardrobe.filter((g) => g.category === 'bottom')).toHaveLength(4);
+    expect(wardrobe.filter((g) => g.category === 'bottom')).toHaveLength(5);
     expect(wardrobe.filter((g) => g.category === 'bottom').every((g) => g.size === null)).toBe(true);
   });
   it('recommends only reviewed pairs with an explicit colour principle and focal point', () => {
@@ -546,7 +546,7 @@ describe('owned inventory and pairings', () => {
     }
     const white = wardrobe.find(item => item.id === 'white-half-sleeve')!;
     expect(white.size).toBeNull();
-    expect(outfitCombinations().filter(look => look.topId === white.id)).toHaveLength(8);
+    expect(outfitCombinations().filter(look => look.topId === white.id)).toHaveLength(10);
   });
 });
 

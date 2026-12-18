@@ -1,0 +1,24 @@
+# Current README and monitored release
+
+Status: IN_PROGRESS
+Milestone: Fresh current-UI magazine README and observed Pages delivery
+Dependencies: 25-39 source milestones; existing Pages workflow
+Purpose: Resume the explicitly paused release checks, replace obsolete README imagery and verify the actual public website.
+Tasks:
+- Diagnose local and hosted failures without weakening ownership, provenance, accessibility or private-state checks.
+- Preserve the exact framing-source bytes referenced by the retained editorial receipt across Windows and Linux.
+- Qualify production build, domain cases and the complete isolated browser suite.
+- Capture current public-safe desktop/phone UI in empty disposable contexts; refresh all five image-only README pages.
+- Maintain the capture/output manifests, readable guide, technical book, separate journal and actual issue/Project tracking.
+- Commit and push intended changes as Zanark, observe the exact Actions/Pages run and qualify the public website.
+Acceptance criteria:
+- Required build, unit and full browser checks pass for the release source.
+- README covers entrance blur, garment-only Collection, four style disclosures, internal colour/hem variants, pending artwork, gradient/glass themes and browser-local tools.
+- Screenshots contain no owner's photos, ratings, diary entries, credentials or private backup.
+- Exact hosted deployment and independent public behavior are observed, not inferred from a push.
+- Static dist-only hosting, private-state compatibility and honest missing-artwork boundaries remain.
+Completion evidence: Production build, all59 domain cases and full83-case disposable Edge suite pass. Real responsive/pagination and exact-byte provenance defects repaired without skipped tests or relaxed bounds. Five README pages freshly rendered from seven empty-context production-UI captures,523866 bytes total; input/output manifests retained. Five-page600x900-per-page contact reviewed, followed by targeted review of the two changed final-render outputs. Exact hosted/public delivery remains pending; no owner appearance acceptance or renewed PDF qualification is claimed.
+Completion log:
+- 2026-12-18 - Owner explicitly requests fresh README images, push, deployment and monitoring. This resumes application/release qualification; it does not silently renew frozen PDF editions or imply human appearance approval.
+
+GitHub issue: https://github.com/Zanark/Valet-de-chambre/issues/39

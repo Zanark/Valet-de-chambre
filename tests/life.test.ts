@@ -103,7 +103,9 @@ describe('transparent inspiration and purchase checks', () => {
   it('reports a near-duplicate rather than calling every proposed SKU a new outfit', () => {
     const result = assessPurchase('top', '#eeeef0', 'long-sleeve');
     expect(result.duplicates.map(g => g.id)).toEqual(['white-tee']);
-    expect(result.partners).toHaveLength(2);
+    expect(result.partners.map(garment => garment.id)).toEqual([
+      'blue-jeans', 'black-cargos', 'deep-charcoal-cargos', 'olive-cargos', 'light-grey-jeans',
+    ]);
     expect(result.verdict).toContain('Probably skip');
     expect(() => assessPurchase('top', 'url(bad)', 'long-sleeve')).toThrow('six-digit');
   });
@@ -123,7 +125,7 @@ describe('private backup trust boundary', () => {
     const capsule = { id: 'trial', name: 'Not owned', garments: ['olive-ribbed', 'black-cargos'],
       outfits: [look], requested: 1, possible: 1 };
     expect(() => validateLife({ ...state, capsules: [capsule] })).toThrow('invalid');
-    expect(() => validateLife({ ...state, capsules: [{ ...capsule, outfits: [{ topId: look.topId, bottomId: look.bottomId }], possible: 25 }] })).toThrow('invalid');
+    expect(() => validateLife({ ...state, capsules: [{ ...capsule, outfits: [{ topId: look.topId, bottomId: look.bottomId }], possible: Number.MAX_SAFE_INTEGER }] })).toThrow('invalid');
   });
   it.each(['charcoal-half-sleeve', 'olive-half-sleeve'])('restores manually packed %s without admitting historical reference garments or layers', topId => {
     const state = initialLife(), owned = { topId, bottomId: 'black-cargos' };
