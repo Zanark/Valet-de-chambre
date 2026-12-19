@@ -168,9 +168,22 @@ identities41/24/16/36/28 with no retries, skips or flakes. Entry SHA256
 `9db6cd469fe17a92f74bf63626f9307b478a900c554528c98d85f5cb8acd59c3`
 is promoted at14:24:31.366193+05:30, preserving the verified owner process
 and679 older non-entry files. Both local hostname identities match;43
-affected actual-local cases pass again20/23. Renewed hosted/public delivery
-remains pending at this source checkpoint and must be recorded only after
-execution.
+affected actual-local cases pass again20/23.
+
+Corrected application `14b55de045ef01f48a8e2da8ff029e45c8c4cb86` is
+public through successful Pages
+[50468111114](https://github.com/Zanark/Valet-de-chambre/actions/runs/50468111114).
+Exact hosted logs verify85 domain/full145 Chromium cases,10.5 minutes for
+browsers. All43 affected actual-public HTTPS Edge cases pass20/23, covering
+Tools/layout, personal ratings, backup/export, Today's Pick and Compare.
+Canonical public HTML matches after CR normalization; both compiled bundles
+match exactly. This is a three-resource identity check and bounded public
+acceptance, not a whole hosted-artifact audit or full public browser suite.
+
+The owned4181 preview is stopped. Its650-file duplicate candidate is removed
+only after every file matches the protected serving copy and no reparse point
+is present, reclaiming140,346,447 bytes. Evidence and old protected resources
+remain; the owner's5173 process is not restarted.
 No new generation,
 human image inspection, owner acceptance, frozen-book/journal renewal,
 paused-showcase work or separate cargo/pose repair is claimed.

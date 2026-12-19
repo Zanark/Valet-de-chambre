@@ -23,8 +23,12 @@ delivery remains pending after first hosted144/145: disabling the paging
 button loses its focus before the final render can record it. A controlled
 disable/blur reproduces the failure; capture the origin earlier while preserving
 deliberate external focus. The corrected85 domains/all145 production identities
-and43 affected actual-local cases pass after protected re-promotion. Renewed
-hosted/public delivery remains pending. No new frozen
+and43 affected actual-local cases pass after protected re-promotion. Corrected
+application14b55de then deploys through Pages50468111114, with85 domains/
+full145 hosted Chromium and43 actual-public HTTPS Edge cases passing.
+Canonical entry/bundles match within the recorded scope. The owned preview
+and verified duplicate build are cleaned up without restarting the owner.
+No new frozen
 edition or human acceptance is claimed.
 
 The preceding ninety-one-entry source was edition

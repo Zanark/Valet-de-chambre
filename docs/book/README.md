@@ -19,7 +19,10 @@ pending after the first hosted144/145 paging-focus failure. Capture the
 origin before busy-state disabling can blur it, without overriding deliberate
 external focus. The controlled regression and corrected85 domains/all145
 production cases pass;43 actual-local cases pass after protected re-promotion.
-Renewed hosted/public delivery is pending. Frozen editions
+Corrected application14b55de deploys through Pages50468111114, with85 domains/
+full145 hosted Chromium and43 actual-public HTTPS Edge cases passing.
+Canonical entry/bundle identity is verified within its three-resource scope.
+Frozen editions
 are unchanged.
 
 The preceding maintained-source addition in Chapter5/S88 traces the Tools pager's
