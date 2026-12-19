@@ -21,6 +21,7 @@ import './outfit-boards.css';
 import { OutfitComparison } from './outfit-compare';
 import './outfit-compare.css';
 import './todays-pick.css';
+import './saved-outfits.css';
 
 const app = document.querySelector<HTMLDivElement>('#app')!;
 const sessionStartedAt = new Date().toISOString();
@@ -62,11 +63,9 @@ let locked: { category: Category; id: string } | undefined;
 let view: 'studio' | 'random' | 'saved' | 'tools' = 'studio';
 let recommendationIndex = 0;
 let toastTimer: ReturnType<typeof setTimeout>;
-let savedPager: ScreenPager | undefined;
 let randomLook: Outfit | undefined;
 let picking = false;
 let randomNotice = '';
-let savedPage = 0;
 let stylistPager: ScreenPager | undefined;
 let stylistPage = 0;
 const galleryUntucked: Record<string, boolean> = {};
@@ -233,7 +232,7 @@ app.innerHTML = `
         </div>
         <div class="random-art studio-scene" id="random-image">${studioLayers}<div class="look-photo" id="random-photo"><p>Your next look starts here.</p></div></div>
       </section>
-      <section id="saved-view" class="saved-view" hidden aria-labelledby="saved-title"><div class="section-heading"><div><p class="eyebrow">THE PERSONAL ARCHIVE</p><h2 id="saved-title">Good looks, <em>kept.</em></h2></div><button id="export-looks" class="secondary-button">Export outfits <span aria-hidden="true">&darr;</span></button></div><p class="small-muted">Saved on this browser only. Export a copy to keep a backup.</p><div id="saved-grid"></div><nav id="saved-pages" class="screen-pager" aria-label="Saved outfit pages"></nav></section>
+      <section id="saved-view" class="saved-view" hidden aria-labelledby="saved-title"><div class="section-heading"><div><p class="eyebrow">THE PERSONAL ARCHIVE</p><h2 id="saved-title">Good looks, <em>kept.</em></h2></div><button id="export-looks" class="secondary-button">Export outfits <span aria-hidden="true">&darr;</span></button></div><p class="small-muted">Saved on this browser only. Export a copy to keep a backup.</p><div id="saved-grid" role="region" aria-label="Saved outfits" tabindex="0"></div></section>
       <section id="tools-view" hidden aria-label="Private wardrobe tools"></section>
       <footer><a class="footer-wordmark" href="#cover">VALET <em>de chambre</em></a><p>A LITTLE PERSPECTIVE. NOTHING NEW TO BUY.</p><button class="text-button" id="how-button">About this edition <span aria-hidden="true">&nearr;</span></button></footer>
     </main>
@@ -624,13 +623,10 @@ function wear(outfit: Outfit, keepCollectionSelection = false): void {
 }
 
 function renderSaved(): void {
-  savedPager?.dispose();
   document.querySelector('#saved-count')!.textContent = String(preferences.saved.length);
   document.querySelector<HTMLButtonElement>('#export-looks')!.disabled = preferences.saved.length === 0;
-  document.querySelector('#saved-grid')!.innerHTML = preferences.saved.length ? preferences.saved.map((look) => `<article class="saved-card"><div class="saved-art">${hasOutfitArtwork(look) ? photograph(outfitImage(look), outfitLabel(look), 'loading="lazy"') : '<span class="style-preview-pending">Editorial preview not created</span>'}</div><p class="eyebrow">${describeOutfit(look).status === 'recommended' ? 'COLOUR-REVIEWED / OWNED PIECES' : 'MANUAL ARCHIVE / NOT A CURRENT RECOMMENDATION'}</p><h3>${describeOutfit(look).title}</h3>${scores(look)}<p>${outfitLabel(look)}</p><div class="saved-actions"><button class="secondary-button" data-wear-saved="${look.id}">Use this outfit <span aria-hidden="true">&rarr;</span></button><button class="remove-button" data-remove="${look.id}" aria-label="Remove ${describeOutfit(look).title} from saved outfits">&times;</button></div></article>`).join('')
+  document.querySelector('#saved-grid')!.innerHTML = preferences.saved.length ? preferences.saved.map((look) => `<article class="saved-card" data-outfit-key="${look.id}"><div class="saved-art">${hasOutfitArtwork(look) ? photograph(outfitImage(look), outfitLabel(look), 'loading="lazy"') : '<span class="style-preview-pending">Editorial preview not created</span>'}</div><div class="saved-actions"><h3>${describeOutfit(look).title}</h3><button class="secondary-button" data-wear-saved="${look.id}" aria-label="Use this outfit" title="Use this outfit"><span class="saved-use-label">Use this outfit</span><span aria-hidden="true">&rarr;</span></button><button class="remove-button" data-remove="${look.id}" aria-label="Remove ${describeOutfit(look).title} from saved outfits">&times;</button></div></article>`).join('')
     : '<div class="saved-empty"><p class="eyebrow">AN ARCHIVE OF YOUR OWN</p><h3>A good outfit is<br><em>worth remembering.</em></h3><p>Build a pairing, then save it for another day.</p><button class="primary-button" data-nav="studio">Explore your wardrobe &rarr;</button></div>';
-  savedPager = new ScreenPager(document.querySelector('#saved-grid')!, document.querySelector('#saved-pages')!,
-    { page: savedPage, changed: page => { savedPage = page; } });
 }
 
 function navigate(next: typeof view): void {
@@ -724,10 +720,13 @@ app.addEventListener('click', (event) => {
     if (look) { wear(look); navigate('studio'); notify('Your saved pairing is on the outfit desk.'); }
   }
   if (button.dataset.remove) {
+    const index = preferences.saved.findIndex(look => look.id === button.dataset.remove);
     preferences.saved = preferences.saved.filter((look) => look.id !== button.dataset.remove);
     persist();
     renderSaved();
     renderOutfit();
+    const remaining = document.querySelectorAll<HTMLButtonElement>('#saved-grid [data-remove]');
+    (remaining[Math.min(index, remaining.length - 1)] ?? document.querySelector<HTMLButtonElement>('.saved-empty button'))?.focus();
     notify('Outfit removed from this browser.');
   }
 });

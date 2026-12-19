@@ -4,6 +4,11 @@ import { bounds, click, enter, fill, openOptions, openStyle, screen, tool } from
 
 const current = (page: Page) => page.locator('#look-rating button.personal-rating');
 const dialog = (page: Page) => page.locator('#personal-rating-dialog');
+async function useSaved(page: Page, key: string): Promise<void> {
+  await page.locator('[data-nav=saved]').click();
+  await click(page, page.locator(`[data-wear-saved="${key}"]`));
+  await expect(current(page)).toHaveAttribute('data-personal-rating', key);
+}
 async function rate(page: Page, value: number): Promise<void> {
   await dialog(page).locator(`input[value="${value}"]`).check();
   await dialog(page).getByRole('button', { name: 'Save my rating', exact: true }).click();
@@ -36,7 +41,7 @@ test('Skater olive previews preserve charcoal and keep exact scores, saves and r
   await expect(current(page)).toHaveAttribute('data-personal-rating', 'white-tee--black-cargos--reference');
   await expect(current(page)).toContainText('Rate outfit');
   await page.locator('[data-nav=saved]').click();
-  const saved = page.locator('.saved-card').filter({ hasText: 'Olive oversized half sleeve' });
+  const saved = page.locator('.saved-card[data-outfit-key="white-tee--black-cargos--light-olive"]');
   await click(page, saved.getByRole('button', { name: /Use this outfit/ }));
   await page.reload(); await enter(page);
   await expect(current(page)).toContainText('4/5');
@@ -75,7 +80,7 @@ test('Skater olive previews preserve charcoal and keep exact scores, saves and r
   await click(page, page.getByRole('button', { name: 'Update wear entry', exact: true, includeHidden: true }));
 });
 
-test('personal ratings edit, cancel, remove and persist across random, current and saved views independently of AI', async ({ page }) => {
+test('personal ratings edit, cancel, remove and persist across random and reopened saved outfits independently of AI', async ({ page }) => {
   await page.goto('./'); await enter(page);
   await expect(current(page)).toBeEnabled();
   await page.locator('[data-nav=random]').click();
@@ -96,9 +101,9 @@ test('personal ratings edit, cancel, remove and persist across random, current a
   await expect(current(page)).toContainText('1/5');
   await click(page, page.locator('#save-look'));
   await page.locator('[data-nav=saved]').click();
-  const saved = page.locator(`.saved-card button[data-personal-rating="${key}"]`);
-  await click(page, saved); await rate(page, 5);
-  await expect(saved).toContainText('5/5'); await expect(saved).toBeFocused();
+  await useSaved(page, key!);
+  await click(page, current(page)); await rate(page, 5);
+  await expect(current(page)).toContainText('5/5'); await expect(current(page)).toBeFocused();
   await page.reload(); await enter(page);
   await expect(current(page)).toContainText('5/5');
   await click(page, current(page));
@@ -144,7 +149,8 @@ test('one layered style keeps cargo and denim ratings, saves and AI scores indep
   await page.locator('[data-nav=saved]').click();
   await expect(page.locator('.saved-card')).toHaveCount(2);
   for (const [index, key] of keys.entries()) {
-    await expect(page.locator(`.saved-card button[data-personal-rating="${key}"]`)).toContainText(index ? '5/5' : '1/5');
+    await useSaved(page, key);
+    await expect(current(page)).toContainText(index ? '5/5' : '1/5');
   }
 });
 
@@ -196,8 +202,8 @@ test('untucked Henley has its own image, rating and save and survives diary, cal
   expect(result.inventory.some((g: { id: string }) => g.id === 'olive-ribbed')).toBe(false);
   await page.getByRole('button', { name: 'Close export', exact: true }).click();
   await page.reload(); await enter(page); await page.locator('[data-nav=saved]').click();
-  await expect(page.locator(`#saved-grid button[data-personal-rating="${base}"]`)).toContainText('1/5');
-  await expect(page.locator(`#saved-grid button[data-personal-rating="${base}--untucked"]`)).toContainText('5/5');
+  await useSaved(page, base); await expect(current(page)).toContainText('1/5');
+  await useSaved(page, `${base}--untucked`); await expect(current(page)).toContainText('5/5');
 });
 
 test('confirmed charcoal half sleeves keep their owned score, rating and diary separate from historical references', async ({ page }) => {
@@ -292,10 +298,10 @@ test('confirmed charcoal half sleeves keep their owned score, rating and diary s
     .every((look: { fashionAssessment: { reference: boolean } }) => look.fashionAssessment?.reference === false)).toBe(true);
   await page.getByRole('button', { name: 'Close export', exact: true }).click();
   await page.reload(); await enter(page); await page.locator('[data-nav=saved]').click();
-  await expect(page.locator(`#saved-grid button[data-personal-rating="${key}"]`)).toContainText('5/5');
-  await expect(page.locator(`#saved-grid button[data-personal-rating="${tuckedKey}"]`)).toContainText('1/5');
-  await expect(page.locator(`#saved-grid button[data-personal-rating="${legacyKey}"]`)).toContainText('2/5');
-  await click(page, page.locator(`[data-wear-saved="${key}"]`));
+  for (const [savedKey, rating] of [[key, '5/5'], [tuckedKey!, '1/5'], [legacyKey, '2/5']]) {
+    await useSaved(page, savedKey); await expect(current(page)).toContainText(rating);
+  }
+  await useSaved(page, key);
   await page.locator('.panel-tabs [data-panel=combinations]').click();
   await openStyle(page, 'oversized-half-sleeve');
   await expect(family.getByRole('button', { name: 'Untucked', exact: true })).toHaveAttribute('aria-pressed', 'true');
@@ -317,11 +323,11 @@ test('shared pictures keep separate personal ratings and private backups validat
   await expect(dialog(page)).not.toContainText('historical illustration remains a reference');
   await rate(page, 1);
   await click(page, page.locator('#save-look')); await page.locator('[data-nav=saved]').click();
-  const other = page.locator(`.saved-card button[data-personal-rating="${charcoal}"]`);
-  await expect(other).toContainText('Rate outfit');
+  const other = page.locator(`.saved-card[data-outfit-key="${charcoal}"]`);
   expect(image).toMatch(/brand\/v1\/grey-ribbed--black-cargos--charcoal\.webp\?v=[a-f0-9]{12}$/);
-  await expect(other.locator('xpath=ancestor::article').locator('img')).toHaveAttribute('src', /editorial\/grey-ribbed--black-cargos--charcoal\.webp\?v=[a-f0-9]{12}$/);
-  await click(page, other); await rate(page, 4);
+  await expect(other.locator('img')).toHaveAttribute('src', /editorial\/grey-ribbed--black-cargos--charcoal\.webp\?v=[a-f0-9]{12}$/);
+  await useSaved(page, charcoal); await expect(current(page)).toContainText('Rate outfit');
+  await click(page, current(page)); await rate(page, 4);
   await page.locator('[data-nav=tools]').click();
   const pending = page.waitForEvent('download');
   await click(page, page.getByRole('button', { name: 'Download private tools backup', includeHidden: true }));
@@ -340,8 +346,10 @@ test('shared pictures keep separate personal ratings and private backups validat
     if (kind === 'invalid') await expect(page.locator('.tool-error')).toContainText('invalid');
     else await expect(page.locator('.tool-message')).toContainText('restored');
     await page.locator('[data-nav=saved]').click();
-    await expect(other).toContainText(kind === 'older' ? 'Rate outfit' : '4/5');
-    await expect(page.locator(`button[data-personal-rating="${unknown}"]`).first()).toContainText(kind === 'older' ? 'Rate outfit' : '1/5');
+    await useSaved(page, charcoal);
+    await expect(current(page)).toContainText(kind === 'older' ? 'Rate outfit' : '4/5');
+    await useSaved(page, unknown);
+    await expect(current(page)).toContainText(kind === 'older' ? 'Rate outfit' : '1/5');
     await expect(page.locator('.saved-card')).toHaveCount(2);
     await page.locator('[data-nav=tools]').click();
   }

@@ -5,7 +5,16 @@ It preserves the actual brief, attempts, failures, decisions and limits as a
 readable project story for later video-script research.
 
 Canonical editable input: [manuscript.json](manuscript.json).
-The working manuscript now contains eighty-nine entries, edition
+The working manuscript now contains ninety entries, edition
+v72-an-archive-not-an-inspector. The new scene follows the explicit reduction
+of Saved cards to portrait/name/actions, retaining exact reopened ratings and
+saved identities. It keeps the first native-scroll helper-contract failure
+and eleven affected passes. All144 distinct production cases pass in56/61/27
+shards with no retries/skips/flakes; eleven actual-local cases pass1.4m after
+the protected atomic switch. Public delivery remains separate. Frozen
+editions stay unchanged.
+
+The preceding eighty-nine-entry source was edition
 v71-a-recommendation-needs-room. The newest scene follows the small-photo/
 unstructured-text correction in Today's Pick: the420px cap, full-portrait
 fitting, bounded notes, paired scores and phone reading. It preserves the

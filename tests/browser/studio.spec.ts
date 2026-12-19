@@ -34,8 +34,10 @@ test('fashion scores explain the current owned or reference look without changin
   await page.reload(); await enter(page);
   await expect(badge).toHaveAttribute('data-score', '86');
   await page.locator('[data-nav=saved]').click();
-  await expect(page.locator('.saved-card .fashion-score')).toHaveAttribute('data-score', '86');
+  await expect(page.locator('.saved-card .fashion-score')).toHaveCount(0);
   await expect(page.locator('.saved-card')).toContainText('Graphic, not complicated');
+  await page.locator('[data-wear-saved]').click();
+  await expect(badge).toHaveAttribute('data-score', '86');
 });
 
 test('scores, their keyboard-readable explanation and random counterparts fit the responsive studio', async ({ page }) => {
@@ -286,7 +288,7 @@ test(`Styles offers reviewed colour directions and preserves unendorsed historic
   await expect(page.locator('.outfit-desk')).toHaveAttribute('data-styling-status', 'recommended');
   await page.locator('[data-nav=saved]').click();
   await expect(page.locator('[data-wear-saved]')).toHaveCount(2);
-  await expect(page.locator('#saved-grid')).toContainText('MANUAL ARCHIVE / NOT A CURRENT RECOMMENDATION');
+  await expect(page.locator('#saved-grid .eyebrow')).toHaveCount(0);
   await click(page, page.locator('[data-wear-saved]').first());
   await expect(page.locator('.outfit-desk')).toHaveAttribute('data-styling-status', 'unconfirmed');
   await expect(page.locator('#selected-look figure')).toHaveCount(3);

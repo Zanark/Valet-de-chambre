@@ -7,6 +7,39 @@ This release chapter connects build output, hosting and evidence. You should be
 able to release a small inventory change without publishing private references
 or mistaking a green local build for a public website.
 
+## Let an archive card be an archive card
+
+After Today's Pick, the owner rejected the same mismatch in Saved: a narrow
+portrait inside a wide card, followed by more information than the archive
+needed. This time the answer was not a larger inspector. The explicit product
+contract was a picture and one name/action row. Remove secondary presentation
+without deleting the underlying assessment or saved identity. [S87]
+
+With an outer width of380px and16px padding on each side, a1px border leaves
+346px for the existing3:4 portrait. Its height follows its width rather than
+stopping at a separate300px ceiling. The title occupies the flexible footer
+track; Use and Remove own bounded action tracks. A long name can wrap while
+both controls remain on its row. At phone widths the use arrow keeps its
+accessible name and44px target instead of crushing the title.
+
+Changed-condition retry: shorten the window until the complete card cannot
+fit vertically. Do not shrink every photograph or hide the last action.
+Use a labelled native-scroll region and exercise End, focused buttons and
+deletion of the last card. The exact saved key must still reopen the same
+hem/layer and its existing rating in the full inspector.
+
+<a id="q5-archive-data"></a>
+**Q5-archive-data:** Does removing scores from Saved justify deleting their
+private values or removing their regression coverage?
+[Try before the explanation.](#a5-archive-data)
+
+<a id="a5-archive-data"></a>
+**A5-archive-data:** No. Presentation and persistence are different contracts.
+Reopen each exact saved identity and verify its original rating/assessment
+there. The return route must still expose the information; merely deleting
+the old assertions would not qualify that behavior.
+[Return to the question.](#q5-archive-data)
+
 ## Qualify the photograph, not just its rectangle
 
 Today's Pick could pass a no-overflow check while its photograph remained

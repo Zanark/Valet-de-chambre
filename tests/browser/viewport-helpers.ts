@@ -96,7 +96,9 @@ export async function bounds(page: Page): Promise<void> {
       }
       if (box.left < -1 || box.right > innerWidth + 1
         || (!scrolls && (box.top < -1 || box.bottom > innerHeight + 1))) return `${root.id || root.className}: outside viewport`;
-      if ((!['garments', 'combination-pages'].includes(root.id) && root.scrollHeight > root.clientHeight + 1) || root.scrollWidth > root.clientWidth + 1) return `${root.id || root.className}: ${root.scrollWidth}x${root.scrollHeight} exceeds ${root.clientWidth}x${root.clientHeight}`;
+      const galleryScroll = ['garments', 'combination-pages'].includes(root.id)
+        || (root.id === 'saved-grid' && getComputedStyle(root).overflowY === 'auto' && root.tabIndex === 0);
+      if ((!galleryScroll && root.scrollHeight > root.clientHeight + 1) || root.scrollWidth > root.clientWidth + 1) return `${root.id || root.className}: ${root.scrollWidth}x${root.scrollHeight} exceeds ${root.clientWidth}x${root.clientHeight}`;
     }
     return '';
   });

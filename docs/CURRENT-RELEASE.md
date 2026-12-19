@@ -1,5 +1,28 @@
 # Current release and historical README qualification
 
+## 19 December: Saved cards qualified locally
+
+Saved now uses bounded380px portrait cards with16px padding and one
+name/Use/remove row. Complete existing photographs, exact saved identities,
+ratings and exports remain; full scores are available after reopening the
+look. Native keyboard scrolling replaces Saved pagination and removal keeps
+focus on a remaining action or the empty state.
+
+Build77 domains/eleven affected/all144 distinct production cases pass in
+56/61/27 sequential fresh-browser shards with zero retries/skips/flakes.
+The first focused7/8 helper-contract failure remains recorded. Atomic
+10:38:47.491611+05:30 local promotion preserves31620/all673 old non-entry
+files and verifies650 files/six HTTP identities. Eleven actual-local cases
+pass1.4 minutes. Local entry SHA256:
+`69896217b38527e613d7bbae5536b5048a93842367f193cf0d6f4143e0181dab`;
+JS `index-qyHaHHRm.js`:
+`830e88d3fd913a879ca44a36e46ed0baf7483fbc045c0836201ef71ddbb82c58`;
+CSS `index-Dd__U79I.css`:
+`66b14d0cc1f32429cc0853d236f6608ce54441c8a58b275d2d6f2f3a98d14eed`.
+Public delivery remains pending; the Today's Pick release below is still
+the public application. No new image views/generation, owner appearance
+acceptance or paused showcase/frozen-edition renewal is claimed.
+
 ## 19 December: Today's Pick is deployed
 
 The existing whole portrait now fills a height-aware right column instead of

@@ -6,7 +6,13 @@ Read [the last reviewed offline HTML edition](editions/v2-magazine/index.html) o
 [printable PDF](editions/v2-magazine/wardrobe-engineering.pdf). The
 [original V1 edition](editions/v1-reviewed/index.html) remains unchanged.
 
-The latest maintained-source addition in Chapter5/S86 distinguishes painted
+The latest maintained-source addition in Chapter5/S87 distinguishes a quiet
+archive from an inspector. A portrait-width Saved card keeps only its name
+and actions, while exact reopened identities retain assessments and private
+ratings. The short-screen retry tests real scrolling rather than smaller
+photographs. Workstream65 records qualification; frozen editions are unchanged.
+
+The preceding maintained-source addition in Chapter5/S86 distinguishes painted
 photograph size from an oversized contain-fitted frame. Today's Pick's
 height-aware portrait, bounded/structured notes and phone changed-condition
 retry show why overflow checks alone do not qualify a readable recommendation.

@@ -447,7 +447,7 @@ test('one half-sleeve gallery changes shirt colour inside two type cards and kee
   await expect(family.getByRole('button', { name: 'Untucked', exact: true })).toHaveAttribute('aria-pressed', 'true');
   await expect(denim).toHaveAttribute('aria-pressed', 'true');
   await page.locator('[data-nav=saved]').click();
-  await expect(page.locator('.saved-card')).toContainText('White oversized half sleeve');
+  await expect(page.locator('.saved-card img')).toHaveAttribute('alt', /White oversized half sleeve/);
 });
 
 test('one overview per style discloses variants by keyboard without selecting and keeps ribbed full sleeves together', async ({ page }) => {
