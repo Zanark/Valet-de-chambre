@@ -24,11 +24,12 @@ function garmentWallpaperWindows(shell: HTMLElement, wallpaper: HTMLElement): vo
   const drift = (element: HTMLElement) => element.getAnimations({ subtree: true })
     .find(animation => animation instanceof CSSAnimation && animation.animationName === 'ambient-drift');
   const driftClocks = new WeakMap<Animation, { source: Animation; sourceReady: Promise<Animation>; localReady: Promise<Animation> }>();
-  const alignDrift = (source: Animation, local: Animation) => {
+  const alignClock = (source: Animation, local: Animation) => {
     if (source.startTime !== null) {
       if (local.startTime !== source.startTime) local.startTime = source.startTime;
-    } else local.currentTime = source.currentTime;
+    } else local.currentTime = source.currentTime ?? 0;
   };
+  const paletteClocks = new WeakMap<Animation, { sourceReady: Promise<Animation>; localReady: Promise<Animation> }>();
   function synchronizePalette(): void {
     const palette = wallpaper.getAnimations().filter((item): item is CSSTransition =>
       item instanceof CSSTransition && /^--preview-[abc]$/.test(item.transitionProperty));
@@ -47,9 +48,23 @@ function garmentWallpaperWindows(shell: HTMLElement, wallpaper: HTMLElement): vo
           copies.set(source, copy);
         }
         // Hold the source colour even while a new transition is waiting for its first timeline tick.
-        copy.currentTime = source.currentTime ?? 0;
-        if (source.startTime !== null) copy.startTime = source.startTime;
+        alignClock(source, copy);
         if (source.playState === 'paused') copy.pause();
+        const local = copy, sourceReady = source.ready, localReady = local.ready;
+        const previous = paletteClocks.get(local);
+        if (previous?.sourceReady !== sourceReady || previous.localReady !== localReady) {
+          const clocks = { sourceReady, localReady };
+          paletteClocks.set(local, clocks);
+          void Promise.all([sourceReady, localReady]).then(() => {
+            if (paletteClocks.get(local) === clocks && copies.get(source) === local &&
+              field.isConnected && wallpaper.getAnimations().includes(source)) {
+              alignClock(source, local);
+              if (source.playState === 'paused') local.pause();
+            }
+          }, error => {
+            if (!(error instanceof DOMException && error.name === 'AbortError')) console.warn('Wallpaper palette synchronization failed.', error);
+          });
+        }
       }
     }
   }
@@ -95,7 +110,7 @@ function garmentWallpaperWindows(shell: HTMLElement, wallpaper: HTMLElement): vo
     }));
     for (const { field, local } of painted) {
       if (animation && local) {
-        alignDrift(animation, local);
+        alignClock(animation, local);
         const sourceReady = animation.ready, localReady = local.ready;
         const previous = driftClocks.get(local);
         if (previous?.source !== animation || previous.sourceReady !== sourceReady || previous.localReady !== localReady) {
@@ -103,7 +118,7 @@ function garmentWallpaperWindows(shell: HTMLElement, wallpaper: HTMLElement): vo
           driftClocks.set(local, clocks);
           // Pending CSS play tasks can replace the provisional clock on their first tick.
           void Promise.all([sourceReady, localReady]).then(() => {
-            if (driftClocks.get(local) === clocks && field.isConnected && drift(wallpaper) === animation && drift(field) === local) alignDrift(animation, local);
+            if (driftClocks.get(local) === clocks && field.isConnected && drift(wallpaper) === animation && drift(field) === local) alignClock(animation, local);
           }, error => {
             if (!(error instanceof DOMException && error.name === 'AbortError')) console.warn('Wallpaper drift synchronization failed.', error);
           });

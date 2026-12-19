@@ -12,6 +12,12 @@ A worked unsupported-layer example and changed-private-photo retry distinguish
 recipe selection, existing editorials and private-aware boards. Workstream63
 records actual qualification/delivery; frozen editions remain unchanged.
 
+The associated S85 section follows a copied palette animation through its
+pending play task and ready-generation rejoin. Its delayed-start example,
+stale-source retry and explained timing question distinguish matching
+keyframes from matching clocks without treating a controlled reproduction
+as proof of every hosted failure.
+
 The preceding maintained-source addition in Chapter5/S83 follows the lag report
 through measured browser read/write batching, retained inventory nodes and
 short local texture URLs. Its changed-photo retry guards the difference

@@ -41,7 +41,7 @@ board display; it is not silently replaced by another outfit.
 
 ## Qualification
 
-The final candidate builds and passes 77 domain cases. All four focused
+The initial comparison candidate builds and passes 77 domain cases. All four focused
 comparison cases pass: navigation/independent identity/no persistence,
 unsupported layers/private photos, visible image failure/board recovery and
 side-by-side keyboard/decode bounds at1440x900,320x568 and844x390 in both themes.
@@ -67,5 +67,34 @@ files and six HTTP identities. Six cases pass against actual localhost in
 23.4 seconds, including all205 boards/15 reused rasters and texture decoding.
 Public delivery remains pending at this source checkpoint; workstream63
 records it only after observation.
+Application sourcef4e6fff33ac05799b7c18ae92ee383fa6feecb57 is pushed.
+Hosted50436087413 first passes138/139, including all comparison cases; an
+existing Tools-view wallpaper sample differs by4 against its unchanged3-unit
+limit. That exact check passes three unchanged local repeats. The hosted
+failed job is rerun at the same source, not labelled a code fix or given a
+wider tolerance. That second hosted attempt passes the pixel check but again
+passes138/139 overall: the unchanged light-theme palette trace observes
+two frames outside its one-channel tolerance. Neither attempt deploys.
+
+The palette copies had provisional clock alignment but lacked the drift
+copies' post-readiness rejoin. A new controlled pending-ready regression
+injects a50ms local offset after native readiness. It fails the old actual
+localhost build and passes the corrected candidate with the same2ms clock
+limit. Ready-generation/current-source/current-copy/connected-field guards
+prevent stale callbacks reviving discarded copies; unexpected failures are
+logged. This demonstrates the clock defect, not conclusive causality for
+both hosted observations. No idle animation loop or wider pixel/colour
+tolerance is added.
+
+The corrected build and nine affected production cases pass40.5 seconds,
+including the unchanged corner-pixel case, both180-frame palette traces,
+pending drift and all four comparison cases. All140 distinct production cases
+then pass in75/65 sequential fresh-browser shards, with zero retries/skips/
+flakes. The09:18:35.339609+05:30 assets-first local switch preserves process31620
+and all670 older non-entry files, verifying650 candidate files and six HTTP
+identities. Eleven actual-local cases pass44.9 seconds. Current entry SHA256:
+`608b8324b885c6c3c92b6b38ca8cb73824084520b80ed5d3fc0c9deab7958fca`;
+JS `index-CU_qf1co.js`, unchanged CSS `index-CSkFvs12.css`.
+Actual corrected hosted/public delivery remains pending at this checkpoint.
 No new human image inspection or owner acceptance is claimed. Frozen
 book/journal editions and the paused showcase README remain unchanged.

@@ -9,6 +9,21 @@ Tasks:
 Acceptance criteria: Evidence and human approval stay separate.
 Completion evidence: This ledger is perpetual, excluded from feature issue sync.
 Completion log:
+- 2026-12-19,09:19:58.5658968+05:30 - Guarded pending-palette rejoin passes
+  build77 domains/all140 distinct production cases in75/65 fresh-browser
+  shards, zero retries/skips/flakes. Atomic09:18:35 keeps31620/all670 older
+  non-entry files, verifies650 files/six HTTP identities. Eleven actual-local
+  cases pass44.9s, including both unchanged colour traces/corner pixels,
+  pending clocks/private-photo Compare/205 boards/textures. New JS
+  index-CU_qf1co.js/CSS unchanged. Corrected public rollout remains pending.
+- 2026-12-19,09:11:24.4464700+05:30 - Compare remains public-pending after
+  hosted50436087413 attempts1/2 fail distinct unchanged wallpaper checks,
+  each138/139. Three unchanged local corner checks pass, not a fix.
+  Palette copies lacked drift's ready-generation clock rejoin; controlled
+  delayed-ready50ms regression fails old actual-local and passes corrected
+  candidate with unchanged2ms limit. Nine affected cases pass40.5s; build
+  passes and full140 qualification runs isolated. No tolerance/idle-loop/
+  dependency or image change; exact hosted causality remains unproved.
 - 2026-12-19,08:39:26.7846135+05:30 - Add Compare directly between The look
   and Styles with independent left/right recipes, shared exact model/board
   imagery, live private photos, swap and same-choice/failure notices.

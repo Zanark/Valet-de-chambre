@@ -274,6 +274,48 @@ for (const theme of ['dark', 'light'] as const) test(`outfit transitions never f
   expect(result.mismatches).toEqual([]);
 });
 
+test('a pending palette copy rejoins its current source clock after becoming ready', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('valet-wardrobe-v1', JSON.stringify({
+    outfit: { topId: 'white-tee', bottomId: 'black-cargos' },
+    saved: [], theme: 'dark', garmentTransparency: 100,
+  })));
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('./'); await enter(page);
+  await page.locator('#search').fill('white oversized');
+  await expect(page.locator('#garments .garment-product')).toHaveCount(1);
+  await page.evaluate(() => {
+    const animate = Element.prototype.animate;
+    Element.prototype.animate = function (keyframes, options) {
+      const local = animate.call(this, keyframes, options);
+      if (this.matches('#garments .garment-wallpaper') &&
+        Array.isArray(keyframes) && keyframes.some(frame => '--preview-a' in frame)) {
+        const source = document.querySelector('.ambient-wallpaper')!.getAnimations()
+          .find(animation => animation instanceof CSSTransition && animation.transitionProperty === '--preview-a')!;
+        Object.defineProperty(local, 'ready', { value: Promise.all([source.ready, local.ready]).then(() =>
+          new Promise<Animation>(resolve => setTimeout(() => {
+            if (source.playState === 'running' && local.playState === 'running') {
+              local.startTime = Number(source.startTime) + 50;
+              document.documentElement.dataset.delayedPaletteStart = 'injected';
+            }
+            resolve(local);
+          }, 100))) });
+      }
+      return local;
+    };
+  });
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.locator('#issue').evaluate(node => node.style.setProperty('--preview-target-a', '#ff0022'));
+  await expect(page.locator('html')).toHaveAttribute('data-delayed-palette-start', 'injected');
+  await expect.poll(() => page.locator('#garments .garment-wallpaper').evaluate(field => {
+    const source = document.querySelector('.ambient-wallpaper')!.getAnimations()
+      .find(animation => animation instanceof CSSTransition && animation.transitionProperty === '--preview-a');
+    const local = field.getAnimations().find(animation => animation.effect instanceof KeyframeEffect &&
+      animation.effect.getKeyframes().some(frame => '--preview-a' in frame));
+    return source?.playState === 'running' && local?.playState === 'running'
+      ? Math.abs(Number(source.currentTime) - Number(local.currentTime)) : Infinity;
+  })).toBeLessThan(2);
+});
+
 test('a late decode cannot recolour a newer preview and empty selections restore the default', async ({ page }) => {
   await page.goto('./'); await enter(page);
   const original = await page.locator('#look-photo img').evaluate(image => (image as HTMLImageElement).src);

@@ -13,6 +13,11 @@ first command/fixture failures. Build77 domains/all139 production cases in
 74/65 sequential shards and six actual-local cases pass. Both aggregate
 138/139 pre-context closures remain unproven, not hidden by that result.
 Hosted/public outcomes are recorded only after observed.
+Two hosted138/139 attempts subsequently stop at distinct unchanged wallpaper
+checks. The same scene retains both, then follows a controlled delayed-palette
+failure on the old build and the guarded clock correction's nine focused
+passes. Corrected build77 domains/all140 distinct production cases in75/65
+shards and eleven actual-local cases pass; public delivery remains separate.
 Frozen editions stay unchanged.
 
 The preceding eighty-seven-entry source was edition

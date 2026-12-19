@@ -2,6 +2,20 @@
 
 ## 19 December: comparison delivered locally, public rollout pending
 
+Hosted50436087413 attempts1/2 both stop before deployment at138/139,
+first Tools corner4>3 and then the light palette's two-frame mismatch.
+The unchanged pixel case passes three local repetitions. A controlled
+pending-palette clock case fails the old build and passes a guarded
+post-readiness rejoin, with unchanged2ms/colour/pixel limits. Corrected
+build77 domains/all140 distinct cases pass in75/65 sequential fresh-browser
+shards, with zero retries/skips/flakes. The09:18:35.339609+05:30 atomic switch
+keeps31620/all670 older non-entry files and verifies650 files/six HTTP
+identities. Eleven actual-local cases pass44.9 seconds. Current local entry:
+`608b8324b885c6c3c92b6b38ca8cb73824084520b80ed5d3fc0c9deab7958fca`;
+JS `index-CU_qf1co.js`, CSS `index-CSkFvs12.css`.
+Corrected public delivery remains pending; the earlier local checkpoint
+below is retained as history, not the current entry.
+
 Compare is implemented directly between The look and Styles, with independent
 left/right choices for all205 recipes, exact existing model editorials and
 private-photo-aware photographic boards. Swap, same-choice/error notices and

@@ -63,6 +63,40 @@ references leave the studio untouched throughout. The browser case checks
 exact saved bytes and the opposite image node, not merely two final captions.
 [Return to the question.](#q5-comparison-state)
 
+## A copied animation must join twice
+
+The comparison release exposed another boundary before publication. A palette
+copy can receive the right start time while the browser still has a pending
+play task. That task may replace the provisional clock on its first tick.
+Correct keyframes and correct initial time therefore do not prove that the
+running copy still matches its source. Drift already handled this distinction;
+palette transitions now use the same clock aligner after both are ready. [S85]
+
+Consider one visible white garment and a colour transition on the viewport.
+The regression deliberately delays the copy's readiness and then introduces
+a50ms offset. The older build fails the clock check; the corrected build rejoins
+within the unchanged2ms limit. This controlled result isolates the missing
+rejoin, not the exact cause of every hosted pixel mismatch.
+
+Changed-condition retry: switch outfits again before the old copy is ready.
+The callback must check its recorded ready generation, current copy mapping,
+connected field and still-active source before assigning a time. Otherwise a
+late completion could revive an obsolete colour. Cancelled-ready AbortErrors
+are expected; unexpected synchronization errors are warned rather than hidden.
+Readiness adds bounded completion callbacks, not a new idle render loop.
+
+<a id="q5-palette-ready"></a>
+**Q5-palette-ready:** Why is matching keyframe data insufficient evidence of
+matching colours? [Try before reading the explanation.](#a5-palette-ready)
+
+<a id="a5-palette-ready"></a>
+**A5-palette-ready:** The same keyframes sampled at different times produce
+different intermediate colours. Alignment must survive pending play tasks,
+and stale completion must not align a replacement to the wrong source.
+The delayed-ready clock case complements, rather than replaces, the existing
+180-frame colour traces and actual corner-pixel check.
+[Return to the question.](#q5-palette-ready)
+
 ## Make every recipe visible without generating every photograph
 
 What does complete visual coverage cost when the ingredients already exist?
