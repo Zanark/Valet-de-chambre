@@ -9,6 +9,19 @@ Tasks:
 Acceptance criteria: Evidence and human approval stay separate.
 Completion evidence: This ledger is perpetual, excluded from feature issue sync.
 Completion log:
+- 2026-12-19,19:24:05.7341715+05:30 - Deliver1.5x navbar logo, same frame,
+  application1b6602109e0e47e2fb02022cdd7787a9df7541dd/Pages50493221773.
+  Authenticated metadata/logs verify85 domains/full157 hosted Chromium
+  22.2m and successful deployment. Two actual-local11.761s/two actual-public
+  13.335s match exact qualified IDs; canonical public entryadd91044
+  CR-normalizes to localc7e7336a and bundles match within three-resource
+  scope, not whole artifact/full public157. Preserve initial local156/157
+  pre-context Edge closure and exact fresh4.330s pass, cause unproven.
+  650-file promotion preserves686 old resources/31620. Owned4185 stopped;
+  verified duplicate removed19:24:05.644235,140354739 bytes reclaimed.
+  Workstream71 DONE after actual delivery; issue70/Project reconciliation
+  follows. Guide/bookS93/journalv78 maintained sources,96 scenes. No fresh
+  image/owner acceptance, frozen editions/showcase or cargo/pose changes.
 - 2026-12-19,18:56:47.6856663+05:30 - Navbar candidate qualified/promoted.
   Full156/157 in774.614s: one Edge page-context creation failure before
   application test body, cause unproven. Fresh exact case passes4.330s,

@@ -61,8 +61,19 @@ is not described as one completely green local invocation. The original
 At18:56:33.501929,650 verified files are promoted assets-first before the
 atomic local entry switch, preserving686 older resources and owner31620.
 Both local hostnames match entryc7e7336a, JS60517163 and CSS0ba8e6c1.
-Both affected actual-local cases pass11.761s. Hosted and actual-public
-qualification remain pending. No new image inspection, owner acceptance or frozen book/journal
+Both affected actual-local cases pass11.761s. Published application
+1b6602109e0e47e2fb02022cdd7787a9df7541dd then completes exact
+Pages50493221773:85 domains and all157 hosted Chromium cases pass22.2m
+in the hosted invocation, followed by successful deployment. Both actual
+public HTTPS cases pass13.335s, independently matching the same two IDs.
+Public entryadd91044 CR-normalizes to localc7e7336a; both compiled bundles
+match exactly. This is a bounded three-resource/two-public-case check,
+not a whole public artifact or full157 public-browser audit.
+
+The owned4185 preview is stopped. At19:24:05.644235, all650 candidate
+files match the protected served copy and contain no reparse points;
+removing that exact duplicate reclaims140354739 bytes. Protected31620
+and the user's browser are untouched. No new image inspection, owner acceptance or frozen book/journal
 edition is claimed; maintained bookS93/journalv78 are separate sources.
 
 ## Current correction: the word changes, not the photograph

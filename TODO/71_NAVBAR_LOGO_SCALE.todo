@@ -1,6 +1,6 @@
 # Larger logo, unchanged navbar
 
-Status: IN_PROGRESS
+Status: DONE
 Milestone: Exact1.5x masthead with unchanged responsive navbar bounds
 Dependencies: Existing single-line identity, native navigation and theme controls
 Purpose: Enlarge the owner's navbar logo without enlarging the bar or covering controls.
@@ -13,8 +13,18 @@ Acceptance criteria:
 - Existing92/86/88/64px bar heights and outer width remain unchanged; logo, navigation and tools do not overlap.
 - Sun/moon, forced-colour text, keyboard navigation and existing wardrobe workflows remain usable.
 - Build, domains, full browser suite and observed authorized deployment pass; no fresh human image acceptance inferred.
-Completion evidence: Build/85 domains/two focused11.910s pass. Full156/157 in774.614s retains one pre-context Edge closure/cause unproven; fresh exact case4.330s passes, all157 successful identities independently matched across reports, not one fully green invocation. Original833-visit census retained.650-file atomic promotion preserves686 resources/owner31620; two actual-local11.761s pass. Hosted/public delivery pending.
+Completion evidence: Published1b6602109e0e47e2fb02022cdd7787a9df7541dd/Pages50493221773 delivered. Build85 domains/two focused11.910s pass. Initial full156/157 in774.614s retains pre-context Edge closure/cause unproven; fresh exact case4.330s passes, all157 successful production IDs independently matched across reports, not one green local invocation;833 census visits retained. Hosted85/full157 Chromium22.2m/deploy succeeds. Two actual-local11.761s/two actual-public13.335s match exact IDs.650-file atomic promotion preserves686 resources/31620; canonical public entry/bundles match within bounded three-resource scope. Owned preview stopped/verified140354739-byte duplicate removed. No fresh image inspection, full public157/artifact audit, owner acceptance or frozen-edition renewal.
 Completion log:
+- 2026-12-19,19:24:05.7341715+05:30 - Actual delivery verified before DONE.
+  Published1b66021/Pages50493221773 succeeds; authenticated metadata/logs
+  verify85 domains/full157 Chromium22.2m and successful deployment.
+  Two actual-public cases pass13.335s and independently match qualified/
+  actual-local IDs, no automatic retries/skips/flakes in live/hosted runs.
+  Entryadd91044 CR-normalizes to localc7e7336a; both bundles match within
+  bounded scope. Stop owned4185;650 fully matched files/no reparse points
+  removed19:24:05.644235,140354739 bytes. Protected31620/browser untouched.
+  Preserve earlier local pre-context failure/fresh-case recovery boundary.
+  Actual issue70/Project reconciliation follows; no owner approval inferred.
 - 2026-12-19,18:56:47.6856663+05:30 - All157 distinct production identities
   have successful results across full156/157 and one fresh exact case.
   Preserve original pre-context Edge closure, cause unknown; no automatic
