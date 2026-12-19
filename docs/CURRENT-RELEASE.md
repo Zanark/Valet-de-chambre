@@ -12,6 +12,10 @@ attempts are retained in workstream66 and [the Tools guide](TOOLS-WORKSPACES.md)
 Atomic11:46:08.303213+05:30 local promotion preserves31620/all675 older
 non-entry files and verifies650 files/six HTTP identities. Actual-local21
 cases pass1.4 minutes; public still serves the Saved release below.
+First hosted run50453653459 passes145/146 and does not deploy. The diary
+test now awaits its completed Favourite result before scrolling controls
+replaced by the asynchronous save. Three actual-local repetitions pass;
+application bytes are unchanged and renewed full hosted qualification is pending.
 Local entry SHA256:
 `0c305917d691203b52f928b1583b9a2eb45f20fbfab17026769bf301b94c745d`;
 JS `index-DpSIf9Sl.js`:

@@ -177,6 +177,7 @@ test('diary forms retain fields across screens, escape notes, edit favourites an
   await expect(page.locator('[data-entry]')).toHaveCount(2);
   await expect(page.locator('.user-note img')).toHaveCount(0);
   await click(page, page.getByRole('button', { name: 'Favourite', exact: true, includeHidden: true }).first());
+  await expect(page.getByRole('button', { name: 'Unfavourite', exact: true })).toHaveCount(1);
   await (await screen(page, page.getByLabel('Favourites only'))).check();
   await expect(page.locator('[data-entry]')).toHaveCount(1);
   await (await screen(page, page.getByLabel('Favourites only'))).uncheck();

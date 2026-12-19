@@ -9,6 +9,11 @@ Tasks:
 Acceptance criteria: Evidence and human approval stay separate.
 Completion evidence: This ledger is perpetual, excluded from feature issue sync.
 Completion log:
+- 2026-12-19,12:07:55.6360265+05:30 - First Tools hosted50453653459:
+  145/146,15.1m, no deployment. Diary scroll targets a node replaced by
+  unfinished Favourite save. Await real Unfavourite result before scrolling;
+  no delay/retry or relaxed assertions. Three fresh actual-local repetitions
+  pass22.7s. Application bytes unchanged; renewed full hosted gate pending.
 - 2026-12-19,11:47:50.2715165+05:30 - Final Tools77 domains/all146
   distinct production cases pass56/61/29 with zero retries/skips/flakes.
   Atomic11:46:08.303213 local switch preserves31620/all675 older files and

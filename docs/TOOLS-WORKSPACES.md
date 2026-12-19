@@ -72,6 +72,15 @@ Atomic11:46:08.303213+05:30 local promotion preserves31620/all675 older
 non-entry files and verifies650 files/six HTTP identities. The actual-local
 21-case check passes1.4 minutes; public delivery remains pending in workstream66.
 
+The first hosted run50453653459 passes145/146 in15.1 minutes and does not
+deploy. Its diary case begins scrolling the favourites checkbox immediately
+after an asynchronous Favourite action; the finishing render replaces that
+node while Playwright waits for stable geometry. Await the actual
+`Unfavourite` result before continuing. This adds a postcondition rather than
+a delay, scroll retry or relaxed filter/photo/edit/persistence assertion.
+Three fresh actual-local repetitions pass22.7s. Application bytes are
+unchanged; a new full hosted qualification is required.
+
 Existing dependent checks now traverse native disclosures/scrolling instead
 of insisting on removed Tools screens. Horizontal bounds remain strict;
 vertical overflow is allowed only for a genuinely auto-scrolling, tabbable

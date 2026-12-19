@@ -41,6 +41,13 @@ each label into an unrelated page, shrink every photograph or clip a warning.
 Private form drafts, exact ratings, backup restoration and failure behavior
 must still be exercised through the regrouped nodes.
 
+The first hosted run exposes another relationship: a click is not an
+asynchronous save's completion. The diary test scrolls a checkbox while the
+Favourite write is still finishing; its final render replaces that node.
+Await the rendered `Unfavourite` result before continuing instead of adding
+a sleep or retrying a detached scroll. The filter and persistence assertions
+still need to pass.
+
 <a id="q5-tools-flattening"></a>
 **Q5-tools-flattening:** Why would adding padding to a form not fix this
 particular full-width Tools view? [Try first.](#a5-tools-flattening)
