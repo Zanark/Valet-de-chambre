@@ -178,11 +178,28 @@ test('late image loads retain native scroll and focus, and paging returns focus 
     return { before, after: host.scrollTop, focusRetained: document.activeElement === focus };
   });
   expect(result.before).toBeGreaterThan(0); expect(result.after).toBe(result.before); expect(result.focusRetained).toBe(true);
+  await page.evaluate(() => {
+    const disabled = Object.getOwnPropertyDescriptor(HTMLButtonElement.prototype, 'disabled')!;
+    Object.defineProperty(HTMLButtonElement.prototype, 'disabled', {
+      ...disabled,
+      set(this: HTMLButtonElement, value: boolean) {
+        const focused = document.activeElement === this;
+        disabled.set!.call(this, value);
+        if (value && focused) this.blur();
+      },
+    });
+  });
   await page.keyboard.press('Enter');
   await expect(page.locator('.tool-pages')).toContainText('Page 2');
   await expect(page.getByRole('button', { name: 'More looks', exact: true })).toBeFocused();
   expect(await page.locator('.tool-content').evaluate(host => host.scrollTop)).toBe(0);
   await bounds(page);
+  await page.evaluate(() => {
+    document.addEventListener('click', () => document.querySelector<HTMLElement>('.topbar [data-nav=studio]')!.focus(), { once: true });
+  });
+  await page.keyboard.press('Enter');
+  await expect(page.locator('.tool-pages')).toContainText('Page 3');
+  await expect(page.locator('.topbar [data-nav=studio]')).toBeFocused();
 });
 
 test('backups preserve legacy records and reject remote-image replacement without changing existing data', async ({ page }) => {

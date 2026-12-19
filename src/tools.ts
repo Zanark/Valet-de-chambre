@@ -134,6 +134,8 @@ export class WardrobeTools {
   }
   private async run(task: () => Promise<void>): Promise<void> {
     if (this.busy || !this.ready) return;
+    const focused = document.activeElement instanceof HTMLElement && this.root.contains(document.activeElement)
+      ? document.activeElement : undefined;
     this.busy = true; this.error = ''; this.message = '';
     this.root.setAttribute('aria-busy', 'true');
     this.root.querySelectorAll('button').forEach(button => { button.disabled = true; });
@@ -141,7 +143,10 @@ export class WardrobeTools {
     catch (error) {
       console.warn('Private wardrobe action failed.', error);
       this.error = error instanceof Error ? error.message : 'The action failed. Nothing was reported as saved.';
-    } finally { this.busy = false; this.render(); }
+    } finally {
+      this.busy = false;
+      this.render(document.activeElement === document.body ? focused : undefined);
+    }
   }
   private async commit(next: LifeState, verb: string): Promise<void> {
     validateLife(next);
@@ -223,12 +228,12 @@ export class WardrobeTools {
       <div class="tool-actions">${action('backup', 'Download private tools backup')}</div>
       <form id="restore-form" class="tool-form"><label>Private tools backup file<input name="backup" type="file" accept="application/json,.json" required></label><label class="tool-check"><input name="confirm" type="checkbox" required> Replace this browser&apos;s private tools data, including ratings, with this backup (Saved outfits and theme are not replaced).</label><button class="secondary-button">Restore private tools backup</button></form></details>`;
   }
-  private render(): void {
+  private render(focusOrigin?: HTMLElement): void {
     const contentBefore = this.root.querySelector<HTMLElement>(`#tool-${this.tab}`);
     const scrollTop = this.resetScroll ? 0 : contentBefore?.scrollTop ?? 0;
     this.resetScroll = false;
     const openDetails = [...this.root.querySelectorAll<HTMLDetailsElement>('details[open]')].map(details => details.querySelector('summary')?.textContent);
-    const focused = document.activeElement instanceof HTMLElement && this.root.contains(document.activeElement) ? document.activeElement : undefined;
+    const focused = focusOrigin ?? (document.activeElement instanceof HTMLElement && this.root.contains(document.activeElement) ? document.activeElement : undefined);
     const active = focused?.id;
     const activeButton = focused instanceof HTMLButtonElement ? { tool: focused.dataset.tool, action: focused.dataset.action, id: focused.dataset.id ?? '' } : undefined;
     const drafts = [...this.root.querySelectorAll<HTMLFormElement>('form')].filter(form => !this.resetForms.has(form.id)).map(form => ({

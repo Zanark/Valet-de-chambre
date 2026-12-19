@@ -9,6 +9,19 @@ Tasks:
 Acceptance criteria: Evidence and human approval stay separate.
 Completion evidence: This ledger is perpetual, excluded from feature issue sync.
 Completion log:
+- 2026-12-19,14:28:03.4759831+05:30 - Corrected two-input85 domains/build
+  and all145 exact production identities pass41/24/16/36/28, zero retries/
+  skips/flakes. Entry9db6cd469fe17a92f74bf63626f9307b478a900c554528c98d85f5cb8acd59c3
+  atomically re-promoted14:24:31.366193 without restarting31620, preserving
+  679 old non-entry files; both local hostnames match entry/bundles.43
+  affected actual-local cases pass20/23. Renewed hosted/public still pending.
+- 2026-12-19,14:17:36.0219500+05:30 - First two-input hosted50465012720
+  fails144/145 in16.3m; deploy skipped. Busy-state disabling can blur the
+  paging button before render captures it. Controlled old-build case
+  reproduces inactive More looks; capture before disable and preserve
+  deliberate external focus. Corrected case passes4.18s,85 domains/build
+  pass; all145 identities renewing. Earlier qualified/local receipts
+  archived separately; protected11ed9ef9/public5fb19f4 unchanged.
 - 2026-12-19,13:49:27.040154+05:30 - Workstream67 final85 domains/build
   and all145 production identities pass41/24/16/36/28 with one worker and
   zero retries/skips/flakes. Preserve unknown pre-context Edge exit, failed

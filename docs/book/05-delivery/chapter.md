@@ -74,6 +74,13 @@ its ordinary Tab order rather than assigning `tabindex=-1` indiscriminately.
 The same browser case checks both conditions; focusing a fallback and
 preserving sequential keyboard navigation are different invariants. [S89]
 
+Another timing boundary appears only in hosted qualification: disabling a
+focused paging button can blur it before the render records its origin.
+Capture that origin before disabling, and use it only if focus still rests
+on the body when the action finishes. A deliberate move elsewhere must win.
+The controlled disable/blur regression reproduces the hosted failure without
+relaxing its focus assertion; new bytes need fresh qualification. [S89]
+
 ## Historical layout: preserve the relationships a view is meant to teach
 
 Tools had valid controls and photographs, yet the owner's next screenshot

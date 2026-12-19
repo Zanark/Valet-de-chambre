@@ -15,7 +15,11 @@ Build85 domains/all145 production browser identities pass; first38/39
 affected results and subsequent material, alias and keyboard corrections
 remain recorded. The protected local entry is switched without restarting
 its owner;43 affected actual-local cases pass. Hosted/public delivery remains
-pending. Frozen editions
+pending after the first hosted144/145 paging-focus failure. Capture the
+origin before busy-state disabling can blur it, without overriding deliberate
+external focus. The controlled regression and corrected85 domains/all145
+production cases pass;43 actual-local cases pass after protected re-promotion.
+Renewed hosted/public delivery is pending. Frozen editions
 are unchanged.
 
 The preceding maintained-source addition in Chapter5/S88 traces the Tools pager's

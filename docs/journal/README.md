@@ -19,7 +19,12 @@ non-painting wrapper. The final focus repair preserves surviving native buttons
 in Tab order. All145 production identities pass41/24/16/36/28 with no retries,
 skips or flakes. The qualified entry is promoted to protected localhost
 without restarting its owner;43 affected actual-local cases pass. Hosted/public
-delivery remains pending. No new frozen
+delivery remains pending after first hosted144/145: disabling the paging
+button loses its focus before the final render can record it. A controlled
+disable/blur reproduces the failure; capture the origin earlier while preserving
+deliberate external focus. The corrected85 domains/all145 production identities
+and43 affected actual-local cases pass after protected re-promotion. Renewed
+hosted/public delivery remains pending. No new frozen
 edition or human acceptance is claimed.
 
 The preceding ninety-one-entry source was edition

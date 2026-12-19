@@ -137,7 +137,7 @@ The focus repair also needs a narrower Tab-order invariant: assign `tabindex=-1`
 only to the fallback container, never to a surviving native rating button.
 The strengthened browser case checks both the retained button's native Tab
 order and focus after its Pairings origin disappears. It passes independently.
-The final build and85 domain cases pass; all145 distinct production browser
+The first locally qualified build and85 domain cases pass; all145 distinct production browser
 identities then pass in five sequential groups of41/24/16/36/28, one worker
 and no retries, skips or flakes. This qualifies entry SHA256
 `11ed9ef93e20be178a2e205c4ac3fb2148fd0e2fc57332ad8f824a94e746d681`,
@@ -148,8 +148,29 @@ localhost without restarting its verified owner process. Existing immutable
 resources remain available and both local hostnames serve the new entry and
 bundles. All43 affected actual-local cases pass in bounded groups of20 and23,
 covering Tools/layout, personal ratings, backup/export, Today's Pick and
-Compare. Hosted/public delivery remains pending at this source checkpoint
-and must be recorded only after execution.
+Compare.
+
+The first actual hosted run50465012720 stops144/145 in16.3m and does not
+deploy. Its paging test finds More looks present but no longer focused.
+`WardrobeTools.run` disables buttons before `render` records the active
+control; a browser may blur a focused button as soon as it is disabled.
+Force that blur in the isolated browser and the unchanged candidate reproduces
+the exact failure. Capture the origin before disabling; offer it to the final
+render only if focus remains on the body, not after a deliberate move outside
+Tools. The strengthened case retains the original load/scroll/paging checks
+and checks external focus too. The correction passes4.18s;85 domains and
+the rebuild pass. Renew every production identity before another protected
+promotion or application publication. Earlier green/local receipts and the
+failed hosted logs remain historical, not proof of the corrected bytes.
+
+The corrected build again passes85 domains and all145 exact production
+identities41/24/16/36/28 with no retries, skips or flakes. Entry SHA256
+`9db6cd469fe17a92f74bf63626f9307b478a900c554528c98d85f5cb8acd59c3`
+is promoted at14:24:31.366193+05:30, preserving the verified owner process
+and679 older non-entry files. Both local hostname identities match;43
+affected actual-local cases pass again20/23. Renewed hosted/public delivery
+remains pending at this source checkpoint and must be recorded only after
+execution.
 No new generation,
 human image inspection, owner acceptance, frozen-book/journal renewal,
 paused-showcase work or separate cargo/pose repair is claimed.
