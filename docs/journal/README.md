@@ -5,8 +5,15 @@ It preserves the actual brief, attempts, failures, decisions and limits as a
 readable project story for later video-script research.
 
 Canonical editable input: [manuscript.json](manuscript.json).
-The working manuscript now contains eighty-six entries, edition
-v68-every-recipe-without-another-picture. The newest scene follows explicit
+The working manuscript now contains eighty-seven entries, edition
+v69-a-quiet-texture-can-be-expensive. The newest scene follows the lag report
+through a partial batching improvement and a same-PNG texture-URL control.
+It preserves declared measurement conditions, private-photo cache invalidation
+and the first failed full run rather than inventing a hardware-wide FPS claim.
+Actual delivery outcomes follow workstream62. Frozen editions stay unchanged.
+
+The preceding eighty-six-entry source was edition
+v68-every-recipe-without-another-picture. Its newest scene follows explicit
 approval of the reuse-first hybrid into205 boards assembled from15 garment
 images. It keeps worn photographs, private identities and hem instructions
 separate, includes the staged raw-byte guard correction, and records actual

@@ -1,5 +1,66 @@
 # Glass must look like glass
 
+## Performance: keep the material, stop repeating its preparation
+
+The19 December07:08:42.565+05:30 request reports a laggy website. Production
+profiling separates scrolling, outfit selection and idle work before altering
+the requested glass/gradient design. On the unthrottled headless desktop,
+most recorded intervals remain near16.7ms; that does not refute the owner's
+experience. A constrained Edge run at1920x1080, DPR1.5 and4x CPU throttling
+exposes the expensive path. It is not a measurement of the owner's hardware.
+
+The original wallpaper update reads each frame's border after writing that
+frame's position, and checks the next field's computed style after starting
+the preceding palette copies. Both alternate browser reads with invalidating
+writes. Geometry/borders and active-field styles are now collected before
+their write phases; offscreen cards do not request bounds or drift animations.
+Current-ready-generation guards and pre-paint palette synchronization remain.
+
+Selection used to recreate every inventory card, image and wallpaper window.
+`renderGarments` now compares the ordered IDs and exact private-photo values:
+an unchanged inventory updates only selection semantics/markers. Changed
+filters, search results or local photo overrides still replace the inventory.
+No photo bytes, wardrobe keys or saved-state schema change.
+
+That reduces layouts, but not the largest remaining style cost. The two
+generated textures were inherited CSS data URLs of approximately136KB/65KB.
+A controlled replacement with short Blob URLs preserves the same PNG bytes
+while reducing those values to about63 characters. `installTexture` uses
+asynchronous PNG encoding and document-owned object URLs, never a remote
+service or stored image. The document releases its URLs when unloaded; they
+are not revoked on hide, which would break resumed/back-cached pages.
+Encoding failures retain explicit warning/notification and the gradient.
+
+| Same controlled interaction trace | Original | Batched/card reuse | Final short-URL candidate |
+|---|---:|---:|---:|
+|95th-percentile frame interval|194.4ms|133.7ms|50.1ms|
+|Recorded intervals above34ms|112|116|21|
+|Layout events|294|42|42|
+|Style-recalculation event time|5345.6ms|5240.6ms|3050.8ms|
+
+The scenario changes six selections400ms apart, then observes five seconds
+of transition; traced interval counts differ as the browser becomes more
+responsive. Timings are diagnostic observations, not an FPS guarantee, a
+hardware benchmark or proof of the owner's appearance acceptance. The URL-only
+ablation separately reaches50.8ms/18 slow intervals before the actual source
+change. Five focused cases pass, including the new decoded-texture/error and
+stable-image/window regressions plus unchanged drift/pixel controls.
+Workstream62 records complete qualification and actual delivery when observed.
+No new image generation/views, reduced image resolution, disabled glass,
+weaker colour/phase thresholds, dependency or idle JavaScript loop is added.
+
+The first full production run passes 133 cases and fails two. One fails before
+its browser context is created; its cause is unproven, and the unchanged case
+passes in isolation. The other exposes an outdated network assertion:
+`new URL(blobURL).hostname` is empty, although the Blob resource belongs to the
+document's origin. The test now compares actual origins, permitting local Blob
+resources while still rejecting remote origins. Both focused cases pass;
+a fresh complete production run passes all 135 cases in 7.1 minutes without
+retries or relaxed assertions. Build and 77 domain cases pass. An assets-first
+atomic localhost switch at 07:37:59 retains process 31620 and all 667 older
+non-entry files, verifies 650 candidate files/six HTTP identities, then passes
+eight actual-local cases. Public delivery remains separate at this checkpoint.
+
 ## Pending drift starts: the hosted release catches a different clock gap
 
 The board release's third hosted run passes 131 of 132 browser cases. Both

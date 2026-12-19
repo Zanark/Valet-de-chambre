@@ -1,6 +1,13 @@
 import { photoColors } from './private-store';
 import { createPerlinNoise } from './perlin-noise';
 
+async function installTexture(shell: HTMLElement, canvas: HTMLCanvasElement, property: string): Promise<void> {
+  const blob = await new Promise<Blob>((resolve, reject) => canvas.toBlob(value =>
+    value ? resolve(value) : reject(new Error('Local wallpaper texture encoding failed.')), 'image/png'));
+  // Short document-owned URLs avoid reparsing inherited PNG data on every colour-animation frame.
+  shell.style.setProperty(property, `url("${URL.createObjectURL(blob)}")`);
+}
+
 function garmentWallpaperWindows(shell: HTMLElement, wallpaper: HTMLElement): void {
   const windows = new Map<HTMLElement, { field: HTMLElement; palette: Map<CSSTransition, Animation> }>();
   const visible = new Set<Element>();
@@ -25,8 +32,10 @@ function garmentWallpaperWindows(shell: HTMLElement, wallpaper: HTMLElement): vo
   function synchronizePalette(): void {
     const palette = wallpaper.getAnimations().filter((item): item is CSSTransition =>
       item instanceof CSSTransition && /^--preview-[abc]$/.test(item.transitionProperty));
-    for (const [frame, { field, palette: copies }] of windows) {
-      const active = visible.has(frame) && getComputedStyle(field).display !== 'none';
+    const fields = [...windows].map(([frame, entry]) => ({
+      ...entry, active: visible.has(frame) && getComputedStyle(entry.field).display !== 'none',
+    }));
+    for (const { field, palette: copies, active } of fields) {
       for (const [source, copy] of copies) if (!active || !palette.includes(source)) {
         copy.cancel(); copies.delete(source);
       }
@@ -66,18 +75,22 @@ function garmentWallpaperWindows(shell: HTMLElement, wallpaper: HTMLElement): vo
     const viewport = wallpaper.getBoundingClientRect();
     const animation = drift(wallpaper);
     const geometry = [...windows].map(([frame, entry]) => ({
-      frame, ...entry, box: frame.getBoundingClientRect(), shown: visible.has(frame),
+      ...entry, box: visible.has(frame) ? frame.getBoundingClientRect() : undefined,
+      borderLeft: visible.has(frame) ? frame.clientLeft : 0,
+      borderTop: visible.has(frame) ? frame.clientTop : 0,
     }));
-    for (const { frame, field, box, shown } of geometry) {
+    for (const { field, box, borderLeft, borderTop } of geometry) {
       // Use viewport coordinates, not a separate gradient fitted to each card.
-      field.style.left = `${viewport.left - box.left - frame.clientLeft}px`;
-      field.style.top = `${viewport.top - box.top - frame.clientTop}px`;
-      field.style.width = `${viewport.width}px`;
-      field.style.height = `${viewport.height}px`;
-      field.style.display = shown ? '' : 'none';
+      if (box) {
+        field.style.left = `${viewport.left - box.left - borderLeft}px`;
+        field.style.top = `${viewport.top - box.top - borderTop}px`;
+        field.style.width = `${viewport.width}px`;
+        field.style.height = `${viewport.height}px`;
+      }
+      field.style.display = box ? '' : 'none';
       field.dataset.paused = wallpaper.dataset.paused;
     }
-    const painted = geometry.map(entry => ({
+    const painted = geometry.filter(entry => entry.box).map(entry => ({
       ...entry, local: drift(entry.field),
     }));
     for (const { field, local } of painted) {
@@ -133,6 +146,10 @@ export function createPreviewWallpaper(shell: HTMLElement, notify: (message: str
   };
   reset();
 
+  const grainFailed = (error: unknown) => {
+    console.warn('Wallpaper grain could not be prepared.', error);
+    notify('Wallpaper grain unavailable. The gradient remains available.');
+  };
   try {
     const canvas = document.createElement('canvas'); canvas.width = canvas.height = 256;
     const context = canvas.getContext('2d');
@@ -145,11 +162,14 @@ export function createPreviewWallpaper(shell: HTMLElement, notify: (message: str
       texture.data[i + 3] = 255;
     }
     context.putImageData(texture, 0, 0);
-    shell.style.setProperty('--ambient-grain', `url("${canvas.toDataURL('image/png')}")`);
+    void installTexture(shell, canvas, '--ambient-grain').catch(grainFailed);
   } catch (error) {
-    console.warn('Wallpaper grain could not be prepared.', error);
-    notify('Wallpaper grain unavailable. The gradient remains available.');
+    grainFailed(error);
   }
+  const perlinFailed = (error: unknown) => {
+    console.warn('Wallpaper Perlin noise could not be prepared.', error);
+    notify('Perlin noise unavailable. The gradient and grain remain available.');
+  };
   try {
     const canvas = document.createElement('canvas'); canvas.width = canvas.height = 256;
     const context = canvas.getContext('2d');
@@ -164,10 +184,9 @@ export function createPreviewWallpaper(shell: HTMLElement, notify: (message: str
       texture.data[index + 3] = 255;
     }
     context.putImageData(texture, 0, 0);
-    shell.style.setProperty('--ambient-perlin', `url("${canvas.toDataURL('image/png')}")`);
+    void installTexture(shell, canvas, '--ambient-perlin').catch(perlinFailed);
   } catch (error) {
-    console.warn('Wallpaper Perlin noise could not be prepared.', error);
-    notify('Perlin noise unavailable. The gradient and grain remain available.');
+    perlinFailed(error);
   }
   const visibility = () => { wallpaper.dataset.paused = String(document.hidden); };
   document.addEventListener('visibilitychange', visibility);

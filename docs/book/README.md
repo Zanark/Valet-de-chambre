@@ -6,7 +6,13 @@ Read [the last reviewed offline HTML edition](editions/v2-magazine/index.html) o
 [printable PDF](editions/v2-magazine/wardrobe-engineering.pdf). The
 [original V1 edition](editions/v1-reviewed/index.html) remains unchanged.
 
-The latest maintained-source addition in Chapter5/S81 implements the accepted
+The latest maintained-source addition in Chapter5/S83 follows the lag report
+through measured browser read/write batching, retained inventory nodes and
+short local texture URLs. Its changed-photo retry guards the difference
+between a useful cache and stale private imagery. Workstream62 records actual
+qualification/delivery; no frozen edition or human acceptance is renewed.
+
+The preceding maintained-source addition in Chapter5/S81 implements the accepted
 reuse-first hybrid:205 photographic garment boards share15 product resources.
 Its unsupported-layer example and changed-hem retry distinguish visual
 coverage, model photographs, private identities and styling instructions.

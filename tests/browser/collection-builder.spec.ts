@@ -2,6 +2,33 @@ import { readFile } from 'node:fs/promises';
 import { expect, test } from '@playwright/test';
 import { bounds, choosePieces, click, enter, openStyle, screen, setTheme } from './viewport-helpers';
 
+test('selection preserves existing garment images and wallpaper windows while filters still replace the inventory', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('valet-wardrobe-v1', JSON.stringify({
+    outfit: { topId: 'white-tee', bottomId: 'black-cargos' }, saved: [], theme: 'dark', garmentTransparency: 65,
+  })));
+  await page.goto('./'); await enter(page);
+  const card = page.locator('#garments [data-garment=white-tee]');
+  const image = (await card.locator('img').elementHandle())!;
+  await expect(card.locator('.garment-wallpaper')).toHaveCount(1);
+  const wallpaper = (await card.locator('.garment-wallpaper').elementHandle())!;
+  const red = page.locator('#garments [data-garment=red-tee]');
+  for (const selected of [true, false]) {
+    await click(page, red);
+    await expect(red).toHaveAttribute('aria-pressed', String(selected));
+    await expect(red.locator('.selected-check')).toHaveCount(selected ? 1 : 0);
+    expect(await image.evaluate(node => node.isConnected &&
+      node === document.querySelector('#garments [data-garment=white-tee] img'))).toBe(true);
+    expect(await wallpaper.evaluate(node => node.isConnected &&
+      node === document.querySelector('#garments [data-garment=white-tee] .garment-wallpaper'))).toBe(true);
+  }
+  await page.locator('#search').fill('ribbed');
+  await expect(page.locator('#garments .garment-card')).toHaveCount(1);
+  expect(await image.evaluate(node => node.isConnected)).toBe(false);
+  await page.locator('#search').fill('');
+  await expect(card).toBeVisible();
+  await expect(card).toHaveAttribute('aria-pressed', 'true');
+});
+
 for (const viewport of [{ width: 1440, height: 1100 }, { width: 390, height: 844 }, { width: 320, height: 568 }, { width: 844, height: 390 }]) {
   test(`expanded variants have a visible family boundary at ${viewport.width}x${viewport.height}`, async ({ page }) => {
     await page.setViewportSize(viewport);

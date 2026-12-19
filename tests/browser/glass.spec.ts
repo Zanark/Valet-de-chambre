@@ -79,6 +79,8 @@ test('frost actually softens backdrop pixels while sharp ink retains contrast in
 
 test('preview wallpaper moves slowly within its clipped frame without filtering clothes', async ({ page }) => {
   await page.goto('./'); await enter(page);
+  await expect.poll(() => page.locator('.ambient-wallpaper').evaluate(element =>
+    getComputedStyle(element, '::after').backgroundImage)).toContain('blob:');
   const photo = await page.locator('#look-photo img').getAttribute('src');
   for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 }]) {
     await page.setViewportSize(viewport);
@@ -106,7 +108,7 @@ test('preview wallpaper moves slowly within its clipped frame without filtering 
       expect(wallpaper.duration).toBe('54s');
       for (const duration of wallpaper.transition.split(',')) expect(Number.parseFloat(duration)).toBeCloseTo(7 / 1.5, 4);
       expect(wallpaper.overflow).toBe('hidden');
-      expect(wallpaper.grain).toContain('data:image/png;base64,');
+      expect(wallpaper.grain).toContain('blob:');
       expect(wallpaper.grainOpacity).toBe('0.09');
       expect(wallpaper.grainAnimation).toBe('none');
       expect(wallpaper.filter).toBe('none');
@@ -117,6 +119,49 @@ test('preview wallpaper moves slowly within its clipped frame without filtering 
     }
     expect(wallpapers[0]).not.toBe(wallpapers[1]);
   }
+});
+
+test('wallpaper textures decode from short document URLs and report asynchronous encoding failure', async ({ page }) => {
+  await page.goto('./'); await enter(page);
+  for (const selector of ['.ambient-wallpaper::after', '.ambient-perlin']) {
+    const [target, pseudo] = selector.split('::');
+    await expect.poll(() => page.locator(target!).evaluate((node, pseudo) =>
+      getComputedStyle(node, pseudo ? `::${pseudo}` : null).backgroundImage, pseudo)).toContain('blob:');
+    const texture = await page.locator(target!).evaluate(async (node, pseudo) => {
+      const value = getComputedStyle(node, pseudo ? `::${pseudo}` : null).backgroundImage;
+      const url = value.slice(5, -2);
+      const blob = await (await fetch(url)).blob();
+      const image = await createImageBitmap(blob);
+      const canvas = document.createElement('canvas');
+      canvas.width = canvas.height = 256;
+      const context = canvas.getContext('2d')!;
+      context.drawImage(image, 0, 0);
+      const pixels = context.getImageData(0, 0, 256, 256).data;
+      let minimum = 255, maximum = 0;
+      for (let index = 0; index < pixels.length; index += 4) {
+        minimum = Math.min(minimum, pixels[index]!); maximum = Math.max(maximum, pixels[index]!);
+      }
+      const result = { declarationLength: value.length, type: blob.type,
+        width: image.width, height: image.height, spread: maximum - minimum };
+      image.close();
+      return result;
+    }, pseudo);
+    expect(texture.declarationLength).toBeLessThan(200);
+    expect(texture.type).toBe('image/png');
+    expect([texture.width, texture.height]).toEqual([256, 256]);
+    expect(texture.spread).toBeGreaterThan(20);
+  }
+  const warnings: string[] = [];
+  page.on('console', message => { if (message.type() === 'warning') warnings.push(message.text()); });
+  await page.addInitScript(() => {
+    HTMLCanvasElement.prototype.toBlob = callback => queueMicrotask(() => callback(null));
+  });
+  await page.reload(); await enter(page);
+  await expect(page.locator('.toast')).toContainText('Perlin noise unavailable');
+  expect(warnings.some(text => text.includes('Wallpaper grain could not be prepared.'))).toBe(true);
+  expect(warnings.some(text => text.includes('Wallpaper Perlin noise could not be prepared.'))).toBe(true);
+  expect(await page.locator('.ambient-wallpaper').evaluate(node =>
+    getComputedStyle(node, '::before').backgroundImage)).toContain('radial-gradient');
 });
 
 test('wallpaper samples actual preview pixels, interpolates colours and reuses cached palettes', async ({ page }) => {

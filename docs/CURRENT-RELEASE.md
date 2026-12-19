@@ -1,5 +1,34 @@
 # Current release and historical README qualification
 
+## 19 December: measured performance improvement
+
+The 07:08:42.565+05:30 lag report is addressed without removing glass, gradient
+motion or image detail. Wallpaper geometry/style reads are batched before
+writes, invisible windows skip layout/animation lookups, and unchanged
+inventory cards keep their image/window nodes. Ordered garment IDs and exact
+private-photo values invalidate the cache correctly. Generated PNG textures
+use short document-owned Blob URLs instead of very long inherited CSS values.
+Encoding failures remain visible; there is no new service, stored raster or
+idle JavaScript loop.
+
+In the declared1920x1080/DPR1.5/fourfold-throttled Edge scenario, p95 frame
+interval falls from194.4ms to50.1ms, intervals above34ms from112 to21 and layouts
+from294 to42. The byte-preserving URL-only control independently reaches50.8ms.
+Native desktop observations were mostly near16.7ms already; these are not
+owner-hardware measurements or a universal FPS guarantee.
+
+Build77 domain cases pass. Preserve the first133/135 production attempt:
+one pre-context browser closure has an unproven cause; the other is an old
+hostname-only assertion misclassifying local Blob resources. Exact-origin
+comparison preserves remote rejection, both focused cases pass, then a fresh
+complete135-case Edge run passes in7.1 minutes. Eight actual-local cases pass
+in37.9 seconds. The07:37:59 assets-first atomic switch retains31620/all667 old
+non-entry files and verifies650 files/six HTTP identities. Local entry:
+`d9be20b47ee30596272bcf350a6e7f25d74a5e62fdc5ecd74af99e8bbcaa0ec9`.
+Qualified bundles are `index-BQSBx-9h.js` and unchanged `index-DZ6pPuoI.css`.
+Actual public delivery is pending at this source checkpoint, not inferred
+from the local switch. Workstream62 records the subsequent exact outcome.
+
 ## 19 December: complete reusable outfit boards
 
 The 05:49:38.272+05:30 request explicitly accepts the reuse-first hybrid and

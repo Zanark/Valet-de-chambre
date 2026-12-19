@@ -335,17 +335,33 @@ function persist(): void {
   }
 }
 
+let renderedGarments: { id: string; photo: string | undefined }[] = [];
 function renderGarments(resetScroll = false): void {
   const gallery = document.querySelector<HTMLElement>('#garments')!;
+  const items = wardrobe.filter((item) => (category === 'all' || item.category === category)
+    && `${item.name} ${item.detail}`.toLowerCase().includes(search.toLowerCase()));
+  const next = items.map(item => ({ id: item.id, photo: tools?.photoFor(item.id) }));
+  if (next.length && next.length === renderedGarments.length && next.every((item, index) =>
+    item.id === renderedGarments[index].id && item.photo === renderedGarments[index].photo)) {
+    for (const card of gallery.querySelectorAll<HTMLButtonElement>('[data-garment]')) {
+      const selected = (collectionSelection ?? ownedPieces(preferences.outfit)).includes(card.dataset.garment!);
+      if (card.getAttribute('aria-pressed') === String(selected)) continue;
+      card.setAttribute('aria-pressed', String(selected));
+      card.classList.toggle('is-wearing', selected);
+      if (selected) card.querySelector('.garment-art')!.insertAdjacentHTML('beforeend', '<span class="selected-check">SELECTED</span>');
+      else card.querySelector('.selected-check')?.remove();
+    }
+    if (resetScroll) gallery.scrollTop = 0;
+    return;
+  }
   const scrollTop = resetScroll ? 0 : gallery.scrollTop;
   const focused = gallery.contains(document.activeElement)
     ? (document.activeElement as HTMLElement).closest<HTMLButtonElement>('[data-garment]')?.dataset.garment : undefined;
-  const items = wardrobe.filter((item) => (category === 'all' || item.category === category)
-    && `${item.name} ${item.detail}`.toLowerCase().includes(search.toLowerCase()));
   document.querySelector('#garments')!.innerHTML = items.length ? items.map((item, index) => {
     const selected = (collectionSelection ?? ownedPieces(preferences.outfit)).includes(item.id);
     return `<button class="garment-card ${selected ? 'is-wearing' : ''}" data-garment="${item.id}" aria-pressed="${selected}" aria-label="Select ${item.name}"><span class="garment-art">${garmentPhoto(item.id)}<span class="garment-number">${String(index + 1).padStart(2, '0')}</span>${selected ? '<span class="selected-check">SELECTED</span>' : ''}</span><span class="garment-info"><strong>${item.name}</strong><span>${item.category === 'top' ? `${item.model === 'short-sleeve' ? 'Oversized half sleeve' : item.texture === 'waffle' ? 'Waffle' : item.texture === 'vertical-rib' ? 'Vertical rib' : 'Long sleeve'} / ${item.size ?? 'Size unknown'}` : item.model === 'jeans' ? 'Wide-leg denim / Size unknown' : 'Utility trouser / Size unknown'}</span></span></button>`;
   }).join('') : '<p class="empty-state">No pieces match. Try another search or filter.</p>';
+  renderedGarments = next;
   gallery.scrollTop = scrollTop;
   if (focused) gallery.querySelector<HTMLButtonElement>(`[data-garment="${focused}"]`)?.focus({ preventScroll: true });
 }

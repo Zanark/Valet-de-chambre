@@ -5,9 +5,13 @@ import { bounds, click, enter, fill, openTools, screen, select, setTheme, tool }
 
 const photo = path.join(process.cwd(), 'public', 'editorial', 'lilac-tee.webp');
 
-test('colour guide exposes contextual research, exact scores and keyboard-returning breakdowns in both themes', async ({ page }) => {
+test('colour guide exposes contextual research, exact scores and keyboard-returning breakdowns in both themes', async ({ page, baseURL }) => {
   const externalRequests: string[] = [];
-  page.on('request', request => { if (!new URL(request.url()).hostname.match(/^(localhost|127\.0\.0\.1)$/)) externalRequests.push(request.url()); });
+  const origin = new URL(baseURL!).origin;
+  page.on('request', request => {
+    const url = new URL(request.url());
+    if (url.protocol !== 'data:' && url.origin !== origin) externalRequests.push(request.url());
+  });
   await openTools(page);
   await page.locator('[data-tool=colour]').focus(); await page.keyboard.press('Enter');
   await expect(page.locator('#tool-colour')).toBeVisible();

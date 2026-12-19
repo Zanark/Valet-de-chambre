@@ -593,7 +593,7 @@ test('Perlin strength controls only its static texture, persists and remains rea
   await page.goto('./'); await enter(page);
   const image = await page.locator('#look-photo img').getAttribute('src');
   const texture = page.locator('.ambient-perlin');
-  expect(await texture.evaluate(element => getComputedStyle(element).backgroundImage)).toContain('data:image/png;base64,');
+  await expect.poll(() => texture.evaluate(element => getComputedStyle(element).backgroundImage)).toContain('blob:');
   for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 }, { width: 844, height: 390 }]) {
     await page.setViewportSize(viewport);
     await openOptions(page);
@@ -635,9 +635,9 @@ test('an unsaved Perlin adjustment reports storage failure and a generation fail
   await page.reload(); await enter(page); await openOptions(page);
   await expect(range).toHaveValue('35');
   await page.addInitScript(() => {
-    const original = HTMLCanvasElement.prototype.toDataURL;
+    const original = HTMLCanvasElement.prototype.toBlob;
     let calls = 0;
-    HTMLCanvasElement.prototype.toDataURL = function (...args: Parameters<typeof original>) {
+    HTMLCanvasElement.prototype.toBlob = function (...args: Parameters<typeof original>) {
       if (++calls === 2) throw new Error('Perlin fixture');
       return original.apply(this, args);
     };

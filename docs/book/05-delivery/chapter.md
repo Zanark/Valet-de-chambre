@@ -146,6 +146,76 @@ could also finish after a replacement. Track the current promise generation
 and recheck it before applying the clock.
 [Return to the question](#q5-ready-clock).
 
+## A quiet texture can still make an expensive frame
+
+Why could a slow-moving wallpaper make selecting a shirt feel slow? The
+interesting quantity is not only the PNG's file size, but how that resource
+is represented inside animated styles. The performance report came immediately
+after the complete board deployment. Removing glass would change the design
+without first showing that glass owned the cost. [S83]
+
+```mermaid
+flowchart TD
+  A[Unchanged inventory] --> B[Update selection markers only]
+  C[Visible garment windows] --> D[Read all geometry and active styles]
+  D --> E[Write positions and synchronized clocks]
+  F[Generate texture pixels once] --> G[Encode local PNG Blob]
+  G --> H[Short document-owned URL]
+  H --> E
+```
+
+The original update wrote a window position, read its card's border, then
+repeated this for the next window. A border read can force the browser to
+finish preceding layout work. Collect bounds and borders first, then write;
+collect active styles before starting palette copies as well. A window outside
+the view needs neither a rectangle nor a drift-animation lookup. Keep the
+earlier first-frame and readiness guards: batching is not permission to move
+synchronization past the paint boundary.
+
+The first retry lowers layout events from294 to42, yet leaves substantial
+style time. The generated grain and Perlin pixels were encoded inside inherited
+CSS values of roughly136KB and65KB. Replacing only those URLs with local Blob
+references preserves the actual PNG bytes and markedly improves the controlled
+trace. The implementation then encodes once asynchronously and publishes short
+document-owned URLs. They are never private-backup state; hiding a page must
+not revoke resources that its resumed document will still use. An encoding
+failure remains visible rather than producing a success-shaped empty texture.
+
+Selection has a similar identity boundary. Preserve the existing card/images
+when ordered garment IDs and exact local-photo values still match; update only
+pressed state, selection class and marker. A changed filter or photo invalidates
+that retained inventory. A node-identity regression and actual local-photo
+tests guard both sides. One cache that ignores photo changes would be fast
+and wrong.
+
+In the same1920x1080/DPR1.5/fourfold-throttled Edge interaction trace, p95 frame
+interval falls from194.4ms to50.1ms and layouts from294 to42. The unthrottled
+desktop was mostly near16.7ms already. These are scoped observations, not the
+owner's hardware or a universal FPS promise; full compatibility and delivery
+are separate gates.
+
+Resource locality needs the same precision as cache identity. A Blob URL has
+no hostname, but its `origin` is the owning document's origin. The old
+hostname-only network assertion incorrectly called these local resources
+external. Compare origins instead, while retaining remote-request rejection.
+The first full run's other failure occurs before browser-context creation;
+its cause remains unproven. The corrected fresh full run passes all135 cases,
+followed by eight cases on the actual localhost. Neither a focused pass nor a
+decoded texture alone substitutes for those delivery checks.
+
+<a id="q5-texture-cost"></a>
+**Q5-texture-cost:** If a shirt selection keeps the same inventory IDs but a
+local photograph changes, may the cards be retained? Before
+[reading the answer](#a5-texture-cost), identify the cache invariant.
+
+### Compare after attempting the retry
+
+<a id="a5-texture-cost"></a>
+**A5-texture-cost:** Not unchanged: compare both ordered IDs and exact photo
+values. Otherwise the gallery can keep an obsolete private photo. A new
+selection marker alone is cheap; a new resource must invalidate the image.
+[Return to the question](#q5-texture-cost).
+
 ## A score is not a photograph, or a fact about skin
 
 What does a researched colour tool actually promise? In this wardrobe it
