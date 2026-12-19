@@ -20,8 +20,26 @@ import { currentReviewRows } from '../src/fashion-score-data';
 import { boardForOutfit, outfitBoard, outfitBoardRecipes } from '../src/outfit-boards';
 import { combinationRating, effectiveRatings, outfitCatalogue } from '../src/outfit-catalogue';
 import { rateCombination } from '../src/life';
+import { photoTemplateFor } from '../src/outfit-template';
 
 describe('one garment combination with hem variants', () => {
+  it('routes every exact variant to a real style-and-hem photograph with matching masks', () => {
+    const bases = new Map<string, ReturnType<typeof photoTemplateFor>>();
+    for (const recipe of outfitCatalogue().flatMap(group => group.variants)) {
+      const base = photoTemplateFor(recipe);
+      bases.set(base.photo, base);
+      if (recipe.mode !== 'layered') expect(base.family).toContain(recipe.hem ?? 'tucked');
+    }
+    expect(new Set([...bases.values()].map(base => base.family)).size).toBe(8);
+    for (const base of bases.values()) {
+      const photograph = readFileSync(new URL(`../public/${base.photo}`, import.meta.url));
+      expect(createHash('sha256').update(photograph).digest('hex')).toBe(base.sha256);
+      for (const path of Object.values(base.masks)) {
+        const png = readFileSync(new URL(`../public/${path}`, import.meta.url));
+        expect([png.readUInt32BE(16), png.readUInt32BE(20)]).toEqual([600, 800]);
+      }
+    }
+  });
   it('groups every ordered owned set once and keeps exact art and private aliases', () => {
     const catalogue = outfitCatalogue();
     expect(catalogue).toHaveLength(155);

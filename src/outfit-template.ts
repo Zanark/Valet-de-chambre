@@ -1,0 +1,120 @@
+import { getGarment, outfitImage } from './wardrobe';
+import { outfitCatalogue, type OutfitVariant } from './outfit-catalogue';
+import { editorialAsset } from './editorial-assets';
+import registeredTemplates from './outfit-photo-templates.json' with { type: 'json' };
+import './outfit-template.css';
+
+type PhotoBase = { family: string; photo: string; sha256: string; masks: { top?: string; outer?: string; bottom: string }; limits: string };
+type PreparedBase = { pixels: ImageData; masks: { role: 'top' | 'outer' | 'bottom'; pixels: Uint8ClampedArray; reference: number }[] };
+const templates: Record<string, PhotoBase> = registeredTemplates;
+const variants = new Map(outfitCatalogue().flatMap(group => group.variants.map(variant => [variant.key, variant] as const)));
+const bases = new Map<string, Promise<PreparedBase>>();
+const linear = (value: number): number => value <= .04045 ? value / 12.92 : ((value + .055) / 1.055) ** 2.4;
+const srgb = (value: number): number => Math.round(255 * (value <= .0031308 ? 12.92 * value : 1.055 * value ** (1 / 2.4) - .055));
+
+export function photoTemplateFor(recipe: OutfitVariant): PhotoBase {
+  const top = getGarment(recipe.garmentIds[0]);
+  const bottom = getGarment(recipe.garmentIds[recipe.garmentIds.length - 1]);
+  const hem = recipe.hem === 'untucked' ? 'untucked' : 'tucked';
+  const family = recipe.mode === 'layered' ? (top.neckline === 'henley' ? 'skater-henley' : 'skater')
+    : `${top.model === 'short-sleeve' ? 'half' : top.neckline === 'henley' ? 'henley' : 'full'}-${hem}`;
+  const base = templates[`${family}-${bottom.model === 'jeans' ? 'jeans' : 'cargo'}`];
+  if (!base) throw new Error('No registered photographic base for this style.');
+  return base;
+}
+
+export function outfitQuickLook(recipe: OutfitVariant): string {
+  if (!recipe.images) return outfitTemplate(recipe);
+  if (!recipe.outfit) throw new Error('An existing model editorial needs its exact outfit identity.');
+  return `<span class="outfit-quick-look" data-editorial-key="${recipe.key}">
+    <span class="outfit-editorial-frame combination-editorial image-frame"><img src="${editorialAsset(outfitImage(recipe.outfit))}" alt="Fictional adult model editorial: ${recipe.garments.map(garment => garment.name).join(' + ')}. Generated garment approximation, not exact fit." loading="lazy" decoding="async" width="600" height="800"><span class="image-failure" hidden>Model editorial unavailable. No template substituted; the garment references remain available.</span></span>
+    <span class="template-label">MODEL EDITORIAL / GENERATED APPROXIMATION</span>
+  </span>`;
+}
+
+export function outfitTemplate(recipe: OutfitVariant): string {
+  const base = photoTemplateFor(recipe);
+  return `<span class="outfit-template" data-template-key="${recipe.key}" data-template-family="${base.family}" data-template-photo="${base.photo}">
+    <canvas width="600" height="800" role="img" aria-label="Recoloured photographic template: ${recipe.garments.map(garment => garment.name).join(' + ')}. Reused fictional model, approximate colours and base fabric, not exact fit.">Photographic outfit colour preview.</canvas>
+    <span class="template-label">RECOLOURED PHOTO / REUSED STYLE BASE</span>
+    <span class="template-error" role="status" hidden>Photographic preview unavailable. The garment photographs and names remain available.</span>
+  </span>`;
+}
+
+async function pixels(path: string): Promise<ImageData> {
+  const image = new Image();
+  image.src = `${import.meta.env.BASE_URL}${path}`;
+  await image.decode();
+  if (image.naturalWidth !== 600 || image.naturalHeight !== 800) throw new Error('Photographic template dimensions do not match its masks.');
+  const canvas = document.createElement('canvas');
+  canvas.width = 600; canvas.height = 800;
+  const context = canvas.getContext('2d');
+  if (!context) throw new Error('Canvas 2D is unavailable.');
+  context.drawImage(image, 0, 0);
+  return context.getImageData(0, 0, 600, 800);
+}
+
+const luminance = (data: Uint8ClampedArray, offset: number): number =>
+  linear(data[offset] / 255) * .2126 + linear(data[offset + 1] / 255) * .7152 + linear(data[offset + 2] / 255) * .0722;
+
+async function prepare(base: PhotoBase): Promise<PreparedBase> {
+  const photo = await pixels(base.photo);
+  const roles = ['top', 'outer', 'bottom'] as const;
+  const masks = await Promise.all(roles.filter(role => base.masks[role]).map(async role => {
+    const mask = await pixels(base.masks[role]!);
+    const exposure: number[] = [];
+    for (let offset = 0; offset < mask.data.length; offset += 4) if (mask.data[offset] > 128) exposure.push(luminance(photo.data, offset));
+    exposure.sort((a, b) => a - b);
+    const reference = exposure[Math.floor(exposure.length / 2)];
+    if (!(reference > 0)) throw new Error(`Invalid ${role} photographic mask.`);
+    return { role, pixels: mask.data, reference };
+  }));
+  return { pixels: photo, masks };
+}
+
+async function draw(canvas: HTMLCanvasElement, recipe: OutfitVariant): Promise<void> {
+  const base = photoTemplateFor(recipe);
+  let prepared = bases.get(base.photo);
+  if (!prepared) {
+    prepared = prepare(base);
+    if (bases.size >= 6) bases.delete(bases.keys().next().value!);
+    bases.set(base.photo, prepared);
+  }
+  const source = await prepared;
+  if (!canvas.isConnected) return;
+  const output = new ImageData(new Uint8ClampedArray(source.pixels.data), 600, 800);
+  for (const mask of source.masks) {
+    const id = recipe.garmentIds[mask.role === 'bottom' ? recipe.garmentIds.length - 1 : mask.role === 'outer' ? 1 : 0];
+    const colour = getGarment(id).color;
+    const target = [1, 3, 5].map(index => linear(parseInt(colour.slice(index, index + 2), 16) / 255) * .68);
+    for (let offset = 0; offset < output.data.length; offset += 4) {
+      const weight = mask.pixels[offset] / 255;
+      if (!weight) continue;
+      const shading = (luminance(source.pixels.data, offset) / mask.reference) ** .7;
+      for (let channel = 0; channel < 3; channel++) {
+        const replacement = target[channel] * shading / (1 + target[channel] * (shading - 1));
+        output.data[offset + channel] = Math.round(source.pixels.data[offset + channel] * (1 - weight) + srgb(Math.max(0, Math.min(1, replacement))) * weight);
+      }
+    }
+  }
+  const context = canvas.getContext('2d');
+  if (!context) throw new Error('Canvas 2D is unavailable.');
+  context.putImageData(output, 0, 0);
+}
+
+export function renderOutfitTemplates(root: ParentNode): void {
+  for (const element of root.querySelectorAll<HTMLElement>('[data-template-key]')) {
+    if (element.dataset.templateReady || !element.getClientRects().length) continue;
+    element.dataset.templateReady = 'loading';
+    const recipe = variants.get(element.dataset.templateKey!);
+    const canvas = element.querySelector<HTMLCanvasElement>('canvas')!;
+    void (recipe ? draw(canvas, recipe) : Promise.reject(new Error('Unknown owned outfit template.'))).then(() => {
+      if (element.isConnected) element.dataset.templateReady = 'true';
+    }).catch(error => {
+      console.warn('Photographic outfit preview could not be recoloured.', error);
+      canvas.hidden = true;
+      element.querySelector<HTMLElement>('.template-error')!.hidden = false;
+      element.dataset.templateReady = 'failed';
+    });
+  }
+}

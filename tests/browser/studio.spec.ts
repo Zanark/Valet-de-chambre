@@ -636,7 +636,8 @@ test('magazine entrance opens a centered photographic outfit with matching title
   expect((await icon.body()).subarray(0, 8).toString('hex')).toBe('89504e470d0a1a0a');
   await bounds(page); await enter(page); await page.evaluate(() => document.fonts.ready);
   expect(await page.locator('#current-title').evaluate(node => getComputedStyle(node).fontFamily)).toContain('Bodoni Moda');
-  await expect(page.locator('canvas,#look-photo svg')).toHaveCount(0);
+  await expect(page.locator('#look-photo canvas,#look-photo svg')).toHaveCount(0);
+  await expect(page.locator('canvas:not(.outfit-template canvas)')).toHaveCount(0);
   const preview = page.locator('#look-photo img');
   for (const id of ['charcoal-tee', 'white-tee', 'sand-tee', 'lilac-tee', 'red-tee', 'blue-jeans', 'black-cargos']) {
     await choosePieces(page, id.endsWith('tee') ? id : 'red-tee', id.endsWith('tee') ? 'black-cargos' : id);

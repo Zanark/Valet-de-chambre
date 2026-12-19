@@ -1,0 +1,105 @@
+# Photographic previews without an AI image for every outfit
+
+The owner explicitly rejected the drawn mannequin. “Code generated” means
+recolouring garments inside a realistic AI-generated model photograph, as in
+the earlier sleeve-colour implementation, not drawing a new human silhouette.
+Each style has its own photographic base; standalone tucked and untucked
+looks use separate bases. Dedicated outfit editorials replace these previews
+wherever available.
+
+## Garments on the card, preview in the detail
+
+**All outfits** shows155 garment-board cards with outfit names. Neither
+editorials nor recoloured previews appear directly on those cards.
+Open a card for the model preview, original garment references, exact hem,
+rating and retained **Export combination request**.
+
+The detail dialog is wider. Its model and garment-board frames have equal
+width and height; the model is enlarged rather than keeping the old240px
+cap. The pair stacks on narrower containers, with native keyboard scrolling
+and reachable actions in short windows. Complete faces and shoes remain
+contained, not cropped or stretched.
+
+**Your tools / Unrated outfits** and compatible pending selections can use
+the same shared quick look. This card-only restriction concerns All outfits,
+not the review queue. Arbitrary incompatible sets still receive no invented
+model or assessment.
+
+## Existing editorial first
+
+An exact existing clean AI editorial takes priority over a template, including
+below3/5. The threshold governs new production, not hiding completed art.
+Exact hems retain their own editorial identity. A failed editorial shows an
+error and the garment references; it never silently becomes a template.
+
+For an unpictured recipe, `photoTemplateFor` selects a registered base by
+style, standalone hem and cargo/denim silhouette. Sixteen existing historical
+photographs cover full sleeves, Henley, half sleeves and Skater layers.
+These are different source photographs, not recolouring or mirroring one
+universal model. Existing source photographs and garment masks are reused;
+only16 small trouser masks and a registry are added.
+
+The browser decodes a photograph and its masks, measures masked luminance,
+and applies the selected garment colour while retaining photographic shading.
+Pixels outside all masks stay exactly unchanged. Smooth-layer masks separate
+the visible inner sleeves/collar from the outer shirt. A Henley base retains
+its existing brown fabric; base construction, fabric texture, pose and geometry
+are approximations, not exact reproductions of every owned garment.
+
+Drawing happens only for a visible mounted preview. At most six prepared
+bases are cached; there is no animation loop, remote AI call, new dependency
+or saved raster per combination. A decoding/Canvas failure is logged and
+reported visibly without replacing garment photographs with drawings.
+`scripts/prepare-photo-templates.py` prepares only approved public-source
+mask derivatives and the source registry.
+
+## Keep export and the prospective3/5 gate
+
+**Rate this combination** opens its exact review card, including board-only
+layers. Export preserves selected-piece metadata, reference paths and the
+existing assessment boundary, adding photographic base/style/hem identity
+and an explicit `imageGeneration` policy.
+
+Only a readable, durably saved personal rating of3–5 makes a new dedicated
+outfit-image request eligible. Unrated,1–2-star, unavailable-storage and
+visit-only ratings are ineligible. No rating is inferred from an authored
+score or existing picture. Eligible requests still require separate production
+authority and a fresh rating check; the browser generates or uploads nothing.
+Garment-only product references are not subject to this outfit gate.
+
+Only selected inventory, public reference paths and this combination's
+readable rating enter the request. Other ratings, private photos, saves,
+diary and account data do not.
+
+## Empty means empty
+
+**Explore a garment** starts at **Choose a garment**, without related looks.
+Choosing an owned garment adds it to **The Pieces** without duplication.
+The empty option clears exploration, not other pieces. Removing the active
+garment or clearing all pieces also clears the dropdown, related cards,
+count and footer. Private ratings and saves are not migrated or deleted.
+
+## Evidence and limits
+
+The initial drawn mannequin was implemented and narrowly tested, but the
+owner rejected that interpretation. It is removed. A superseded full run
+was stopped rather than used to qualify the photographic replacement.
+
+The replacement's89 domain cases and nine affected browser journeys pass
+(59.4s). The first replacement check found the old700px garment-board cap;
+stronger scoped sizing corrects it instead of weakening the equality test.
+Browser checks compare actual photographic pixels inside and outside masks,
+verify separate hem sources, enlarged equal frames in both themes, card-only
+garment boards, export/rating, empty selection and visible failures.
+The complete compiled-production invocation passes all168 exact listed
+cases, without retries, skips or flakes (782.8s). All666 candidate files
+are verified. An asset-first atomic switch updates both localhost aliases
+without restarting PID31620 or the owner's browser and preserves all692
+old non-entry files. Nine exact qualified actual-local journeys pass
+(44.6s). Public delivery remains pending until the exact application
+commit, hosted Chromium run and actual HTTPS workflows are verified.
+
+No new AI images or fresh human image review are claimed. Historical bases
+are reused, not relabelled as newly reviewed native masters. Frozen book and
+journal editions remain unchanged; their maintained sources, native-page
+review and owner acceptance are separate.

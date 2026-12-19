@@ -12,7 +12,14 @@ Open **Your tools / Unrated outfits**. The initial filter shows combinations
 with no personal rating; **All combinations** includes reviewed ones. An
 optional garment filter and six-card pages keep the workspace bounded.
 Each card shows the existing garment-only raster photographs, exact garment
-names and a hem selector where applicable. A missing final editorial shows
+names and a hem selector where applicable. The owner's later20 December
+request ultimately requires masked recolouring of style-specific realistic
+model photographs, not a drawn mannequin, for unpictured combinations.
+An exact existing AI editorial replaces that preview, including below3/5,
+without a duplicate second model image.
+Both preserve the garment references, with no automatic image generation. See
+[the prospective3/5 image gate and retained export](OUTFIT-COLOUR-TEMPLATES.md).
+A missing final editorial still shows
 an ordinary code-rendered information card. This placeholder is not a new
 human image, clothing drawing or generated composite.
 

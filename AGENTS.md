@@ -30,6 +30,27 @@ visible, preserve private photo overrides, and label boards as arrangements,
 not worn-fit or tucked-hem photographs. Existing on-person editorials are a
 separate presentation, not replaced, multiplied or counted by board coverage.
 
+The drawn mannequin interpretation is rejected. Quick-look templates reuse
+realistic fictional-model photographs with garment-only masked recolouring.
+Each style has its own base; standalone tucked/untucked looks use separate
+photographs. Reused style poses are intentional previews, not newly generated
+dedicated outfit editorials. Preserve photographic shading and all unmasked
+pixels; base fabric/geometry remain approximate, not exact fit or likeness.
+All outfits grid cards show only garment boards and names. Model previews
+appear after opening the card, enlarged to match the garment-board frame.
+Never replace individual garment photographs with drawings or model templates.
+Use the exact existing AI editorial instead wherever it is available, even
+below the prospective rating threshold. Templates fill unpictured quick-look
+gaps only; report failed editorials visibly, without a silent template fallback.
+
+New AI outfit editorials require this exact ordered combination's readable,
+durably saved personal rating of3/5 or higher and separate production
+authority. Unrated, low-rated, unavailable and visit-only ratings are
+ineligible. Metadata/template coverage remains complete without those
+images; preserve existing editorials and export requests. The browser never
+generates automatically. This gate does not apply to garment-only product
+references. See `docs/OUTFIT-COLOUR-TEMPLATES.md`.
+
 Every distinct pictured outfit needs a visibly different pose from all other
 outfits. Head-angle changes, recolouring and mirroring do not establish a new
 pose. Review the actual full catalogue, not only pose labels or file hashes.

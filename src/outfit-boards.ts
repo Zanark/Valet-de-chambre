@@ -3,6 +3,7 @@ import { garmentImageName } from './garment-art';
 import { outfitImageCoverage } from './outfit-image-coverage';
 import { getGarment, outfitGarmentIds, outfitTuck, type Outfit } from './wardrobe';
 import { outfitCatalogue } from './outfit-catalogue';
+import { outfitQuickLook, renderOutfitTemplates } from './outfit-template';
 
 export type OutfitBoardRecipe = ReturnType<typeof outfitImageCoverage>['combinations'][number];
 
@@ -38,14 +39,14 @@ export class OutfitBoards {
     const garments = outfitImageCoverage().inventory;
     root.innerHTML = `<header class="boards-heading"><p class="eyebrow">EVERY COMBINATION. NO NEW GENERATIONS.</p><h2 id="boards-title">Your complete <em>outfit boards.</em></h2>
       <p>${outfitCatalogue().length} combinations / ${this.recipes.length} styling variants / ${garments.garments} reusable garment images. Existing model editorials remain separate.</p>
-      <p class="boards-limit">One card per garment combination. Switch tucked/untucked inside its board; the hem is an instruction, not a simulated drape. Generated products are approximations; local photo overrides stay private.</p></header>
+      <p class="boards-limit">One garment board per combination. Open a card to see its existing AI editorial, or a reused style photograph recoloured inside garment masks. Each style has its own base; standalone hems use separate photographs. Colours, fabric and fit remain approximations. New AI images require a saved personal rating of 3/5 or higher; nothing generates automatically.</p></header>
       <div class="boards-filters"><label>Include a piece<select id="board-garment"><option value="">All owned pieces</option>${[...new Set(this.recipes.flatMap(recipe => recipe.garmentIds))].map(id => `<option value="${id}">${getGarment(id).name}</option>`).join('')}</select></label>
       <label>Composition<select id="board-mode"><option value="">All compositions</option><option value="long">Full sleeves</option><option value="short">Half sleeves</option><option value="layered">Layered</option></select></label>
       <label>Hem<select id="board-hem"><option value="">All styling</option><option value="tucked">Tucked</option><option value="untucked">Untucked</option><option value="layered">Layered convention</option></select></label>
       <label>Model editorial<select id="board-editorial"><option value="">All boards</option><option value="available">With a model editorial</option><option value="missing">Board only</option></select></label></div>
       <p id="boards-count" role="status"></p><div id="board-grid" role="region" aria-label="Complete outfit board gallery" tabindex="0"></div>
       <nav class="boards-pages" aria-label="Outfit board pages"><button id="boards-previous" class="secondary-button">Previous</button><label>Page<select id="boards-page"></select></label><button id="boards-next" class="secondary-button">Next</button></nav>
-      <dialog id="board-dialog" aria-labelledby="board-title"><button id="board-close" class="secondary-button" autofocus>Close board</button><p class="eyebrow">REUSABLE GARMENT BOARD / NOT A TRY-ON</p><h2 id="board-title"></h2><label id="board-variant-label">Styling variant<select id="board-variant"></select></label><div id="board-detail"></div><p id="board-explanation"></p><div class="board-actions"><button id="board-use" class="primary-button">Use these pieces</button><button id="board-model" class="secondary-button">View model editorial</button></div></dialog>`;
+      <dialog id="board-dialog" aria-labelledby="board-title" tabindex="0"><button id="board-close" class="secondary-button" autofocus>Close board</button><p class="eyebrow" id="board-preview-label">OUTFIT PREVIEW + GARMENT REFERENCES / NOT A TRY-ON</p><h2 id="board-title"></h2><label id="board-variant-label">Styling variant<select id="board-variant"></select></label><div id="board-detail"></div><p id="board-explanation"></p><div class="board-actions"><button id="board-use" class="primary-button">Use these pieces</button><button id="board-model" class="secondary-button">View model editorial</button><button id="board-review" class="secondary-button">Rate this combination</button><button id="board-export" class="secondary-button">Export combination request &darr;</button></div><p id="board-export-status" role="status" hidden></p></dialog>`;
     root.addEventListener('change', event => {
       const select = event.target;
       if (!(select instanceof HTMLSelectElement)) return;
@@ -65,6 +66,7 @@ export class OutfitBoards {
         this.returnFocus = button;
         this.renderDetail();
         root.querySelector<HTMLDialogElement>('#board-dialog')!.showModal();
+        renderOutfitTemplates(root);
       }
       if (button.id === 'board-close') root.querySelector<HTMLDialogElement>('#board-dialog')!.close();
       if (button.id === 'boards-previous' || button.id === 'boards-next') {
@@ -99,9 +101,10 @@ export class OutfitBoards {
     this.page = Math.max(0, Math.min(this.page, pages - 1));
     this.root.querySelector('#boards-count')!.textContent = `${filtered.length} of ${outfitCatalogue().length} combinations. ${filtered.filter(recipe => recipe.images).length} have a model editorial in the selected variants. Page ${this.page + 1} of ${pages}.`;
     this.root.querySelector('#board-grid')!.innerHTML = filtered.length ? filtered.slice(this.page * this.pageSize, (this.page + 1) * this.pageSize).map(recipe =>
-      `<button class="board-card" data-open-board="${recipe.key}" aria-haspopup="dialog">${outfitBoard(recipe, this.photoFor, true)}<strong>${recipe.garments.map(garment => garment.name).join(' + ')}</strong><span>${recipe.images ? 'Board + model editorial' : 'Complete garment board / no model editorial'}</span></button>`).join('')
+      `<button class="board-card" data-open-board="${recipe.key}" aria-haspopup="dialog">${outfitBoard(recipe, this.photoFor, true)}<strong>${recipe.garments.map(garment => garment.name).join(' + ')}</strong></button>`).join('')
       : '<p class="empty-state">No boards match these filters. Choose another piece or composition.</p>';
     this.root.querySelector('#board-grid')!.scrollTop = 0;
+    renderOutfitTemplates(this.root);
     const page = this.root.querySelector<HTMLSelectElement>('#boards-page')!;
     page.innerHTML = Array.from({ length: pages }, (_, index) => `<option value="${index}">${index + 1} / ${pages}</option>`).join('');
     page.value = String(this.page);
@@ -117,9 +120,16 @@ export class OutfitBoards {
     select.innerHTML = variants.map(recipe => `<option value="${recipe.key}">${recipe.hem ?? 'Layered convention'}</option>`).join('');
     select.value = this.selected.key;
     this.root.querySelector('#board-title')!.textContent = this.selected.garments.map(garment => garment.name).join(' + ');
-    this.root.querySelector('#board-detail')!.innerHTML = outfitBoard(this.selected, this.photoFor);
+    this.root.querySelector('#board-detail')!.innerHTML = `<div class="combination-visuals">${outfitQuickLook(this.selected)}<div>${outfitBoard(this.selected, this.photoFor)}</div></div>`;
+    this.root.querySelector('#board-preview-label')!.textContent = this.selected.images
+      ? 'MODEL EDITORIAL + GARMENT REFERENCES / NOT A TRY-ON'
+      : 'RECOLOURED STYLE PHOTO + GARMENT REFERENCES / NOT A TRY-ON';
+    renderOutfitTemplates(this.root);
     this.root.querySelector('#board-explanation')!.textContent =
-      `Every selected owned piece is shown separately, in inner-to-outer order when layered. No fabricated pockets, composite body, new pose or generated worn scene. ${this.selected.supportedByApp ? 'Use these pieces opens the exact existing selection; saving and assessments retain their current rules.' : 'This layer order is visible as a board; the legacy model/saving/score system does not yet support it. Use these pieces keeps it as an unsaved Collection selection, without inventing a score or changing your last saved look.'}`;
+      `${this.selected.images ? 'The existing AI model editorial takes priority over the template. It is a generated garment approximation, not exact fit or your likeness.' : 'A style-specific fictional model photograph is recoloured only inside garment masks. The base pose, fabric and geometry are retained; this is a colour approximation, not new AI artwork or exact fit.'} Product photographs remain beside it. Rate the combination before requesting new AI artwork: a current durable rating of 3/5 or higher is required. ${this.selected.supportedByApp ? 'Use these pieces opens the exact existing selection; saving and assessments retain their current rules.' : 'The legacy model/saving/score schema does not yet support it. Use these pieces keeps this board-only layer as an unsaved Collection selection, without inventing a score or changing your last saved look.'}`;
     this.root.querySelector<HTMLButtonElement>('#board-model')!.hidden = this.selected.images === null;
+    this.root.querySelector<HTMLButtonElement>('#board-review')!.dataset.reviewCombination = this.selected.garmentIds.join('--');
+    this.root.querySelector<HTMLButtonElement>('#board-export')!.dataset.exportRecipe = this.selected.key;
+    this.root.querySelector<HTMLElement>('#board-export-status')!.hidden = true;
   }
 }

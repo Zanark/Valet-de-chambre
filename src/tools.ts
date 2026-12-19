@@ -1,9 +1,9 @@
-import { getGarment, outfitImage, outfitLabel, wardrobe, type Outfit, type Recommendation } from './wardrobe';
+import { getGarment, outfitLabel, wardrobe, type Outfit, type Recommendation } from './wardrobe';
 import { scoreBadge } from './fashion-score';
 import { personalRatingBadge } from './personal-ratings';
 import { initialLife, outfitKey, pickForToday, rateCombination, rateOutfit, recordTodayPick, today, todayPickCandidates, validateLife, type LifeState } from './life';
 import { combinationRating, effectiveRatings, garmentCombinationKey, outfitCatalogue } from './outfit-catalogue';
-import { editorialAsset } from './editorial-assets';
+import { outfitQuickLook, renderOutfitTemplates } from './outfit-template';
 import { downloadJson, preparePhoto, readLife, verifyBackupPhotos, writeLife } from './private-store';
 import { captureFormDrafts } from './preferences-export';
 import { colourContexts, colourGuideView, type ColourContext } from './colour-guide';
@@ -94,6 +94,19 @@ export class WardrobeTools {
   }
   ratingFor(look: Outfit): { value?: number; ready: boolean; temporary: boolean } {
     return { value: this.state.combinationRatings[garmentCombinationKey(look)] ?? this.state.ratings[outfitKey(look)], ready: this.ready, temporary: !this.canSave || !!this.notice };
+  }
+  ratingForCombination(key: string): { value?: number; ready: boolean; temporary: boolean } {
+    const group = outfitCatalogue().find(group => group.key === key);
+    if (!group) throw new Error('Choose an owned garment combination.');
+    return { value: combinationRating(group, this.state.ratings, this.state.combinationRatings),
+      ready: this.ready && this.ratingsReadable, temporary: !this.canSave || !!this.notice };
+  }
+  openCombination(key: string): void {
+    const index = outfitCatalogue().findIndex(group => group.key === key);
+    if (index < 0) throw new Error('Choose an owned garment combination.');
+    this.tab = 'combinations'; this.combinationFilter = 'all'; this.combinationGarment = '';
+    this.page = Math.floor(index / 6); this.resetScroll = true; this.render();
+    this.root.querySelector<HTMLElement>(`[data-combination="${CSS.escape(key)}"] [name=rating]`)?.focus();
   }
   eligibleForToday(look: Outfit): boolean {
     return todayPickCandidates(this.state).some(candidate => outfitKey(candidate) === outfitKey(look));
@@ -203,10 +216,11 @@ export class WardrobeTools {
         const legacy = group.variants.flatMap(variant => variant.privateOutfitKeys).filter(key => this.state.ratings[key] !== undefined);
         return `<article class="tool-card combination-card" data-combination="${group.key}">
           <p class="eyebrow">${unread ? 'RATING UNAVAILABLE' : value === undefined ? 'NOT YET RATED' : `YOUR RATING / ${value} OF 5`}</p>
+          ${outfitQuickLook(recipe)}
           ${outfitBoard(recipe, id => this.photoFor(id))}
           <h4>${recipe.garments.map(g => escape(g.name)).join(' + ')}</h4>
           ${group.variants.length > 1 ? `<label>Styling variant<select id="combination-hem-${group.key}" data-combination-hem="${group.key}" aria-label="Styling variant for ${escape(group.key)}">${group.variants.map(variant => `<option value="${variant.key}"${variant.key === recipe.key ? ' selected' : ''}>${variant.hem}</option>`).join('')}</select></label>` : ''}
-          ${recipe.images ? `<div class="combination-editorial image-frame"><img src="${editorialAsset(outfitImage(recipe.outfit!))}" alt="Fictional adult model editorial, approximate garments and fit" loading="lazy" decoding="async" width="600" height="800"><span class="image-failure" hidden>Model image unavailable. The garment board remains available.</span></div>` : '<div class="combination-placeholder"><strong>Outfit image not created</strong><span>Your exact garments are shown above. No AI image generated; no worn-fit preview claimed.</span></div>'}
+          ${recipe.images ? '' : '<div class="combination-placeholder"><strong>Outfit image not created</strong><span>The colour template and your exact garment references are shown above. No AI image generated; no worn-fit preview claimed.</span></div>'}
           ${legacy.length ? `<p class="combination-legacy">${legacy.length} existing variant rating${legacy.length === 1 ? '' : 's'} preserved${new Set(legacy.map(key => this.state.ratings[key])).size > 1 ? ' with different values' : ''}. ${this.state.combinationRatings[group.key] === undefined ? 'Lowest existing rating is shown; any existing rating counts as reviewed.' : 'Your combination rating takes priority.'}</p>` : ''}
           <form id="combination-rating-${group.key}" class="combination-rating-form"><input type="hidden" name="combination" value="${group.key}"><label>Your combination rating<select name="rating" aria-label="Rating for ${escape(group.key)}" required${unread ? ' disabled' : ''}><option value="">Choose 1-5</option>${[1, 2, 3, 4, 5].map(n => `<option value="${n}"${value === n ? ' selected' : ''}>${n} / 5</option>`).join('')}</select></label><button class="primary-button"${unread ? ' disabled' : ''}>Save rating</button></form>
           ${this.state.combinationRatings[group.key] !== undefined ? action('remove-combination-rating', 'Remove combination rating', group.key) : ''}
@@ -297,6 +311,7 @@ export class WardrobeTools {
     for (const piece of this.root.querySelectorAll<HTMLElement>('[data-board-piece]')) {
       if (!this.photoFor(piece.dataset.boardPiece!)) piece.querySelector('.board-piece-photo')!.classList.add('garment-product');
     }
+    renderOutfitTemplates(this.root);
     for (const draft of drafts) for (const saved of draft.fields) {
       const input = this.root.querySelector<HTMLInputElement | HTMLSelectElement>(`#${CSS.escape(draft.id)} [name="${CSS.escape(saved.name)}"]`);
       if (!input) continue;

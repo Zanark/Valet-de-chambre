@@ -5,6 +5,23 @@ It preserves the actual brief, attempts, failures, decisions and limits as a
 readable project story for later video-script research.
 
 Canonical editable input: [manuscript.json](manuscript.json).
+The current source is **v81-review-the-colours-first**, with99 scenes.
+Its date-only20 December entry follows the reusable mannequin idea,
+retained padded export and empty garment-selector correction. It records
+the draw-before-visible defect, keyboard-scroll and lazy-image fixture
+boundaries, preserved honest disclosures and eight focused passes.
+The later corrections reject the drawn mannequin and require photographic
+style/hem bases with masked recolouring. All outfits cards show only garment
+groups; details enlarge the model and match both frames. Sixteen historical
+bases and16 small trouser masks replace per-combination image generation.
+The first replacement check finds a winning700px CSS cap; the correction
+passes89 domains and nine affected journeys59.4s. The complete photographic
+candidate then passes168 exact cases;666 verified files reach protected
+localhost without restarting its owner, preserving692 old resources.
+Nine exact actual-local journeys pass44.6s. Public delivery remains pending.
+All98 earlier scenes and frozen editions remain unchanged.
+
+The historical source description below remains dated to its own milestone.
 The working manuscript now contains ninety-two entries, edition
 v74-the-wardrobe-should-not-be-homework. The newest scene follows the explicit
 clothes-and-ratings-only correction: no diary homework, no invented wear

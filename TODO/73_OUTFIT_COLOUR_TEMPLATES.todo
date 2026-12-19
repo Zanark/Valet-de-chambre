@@ -1,0 +1,36 @@
+# Outfit colour templates and deliberate garment exploration
+
+Status: IN_PROGRESS
+Milestone: Reusable photographic colour previews and aligned piece selection
+Dependencies:155 combination catalogue, private combination ratings and product photographs
+Purpose: Review approximate outfit colours/textures without generating every human image; preserve the liked export workflow.
+Tasks:
+- Replace the rejected drawn mannequin with style/hem-specific realistic photographic bases and masked garment recolouring; preserve unmasked model/background pixels and photographic shading.
+- Keep All outfits grid cards garment-only; show the preview after opening a card, enlarge the model and match its frame to the garment group without squeezing narrow layouts.
+- Preserve garment photographs and export requests; record the personal3/5 minimum for new AI-image requests without automatic generation or deleting existing editorials.
+- Give exact existing AI editorials priority instead of templates, including below3/5; keep image failures visible without a silent template fallback.
+- Keep contributor and garment-onboarding production instructions aligned: full template/reference coverage before ratings, new outfit editorials only when eligible and separately authorized.
+- Start Explore a garment empty; keep its choice in The Pieces and show no related looks when no garment is actively selected.
+- Improve responsive spacing/alignment, cover template failure and selection/rating/export workflows, and maintain source documentation and verified deployment.
+Acceptance criteria:
+- Templates reflect exact ordered garment IDs and selected hems, without claims of exact owned-garment photography, fit, likeness or cloth simulation.
+- Photographic templates are clearly labelled reused approximate bases, not new dedicated outfit images or photographs of the owner's actual garments.
+- Product-photo defaults and old editorials/private ratings/saves remain intact. New image eligibility requires a readable, durable rating of3–5.
+- Existing model images replace templates in details and review cards; only unpictured quick looks need a template, and exact hem identity is preserved.
+- All outfits direct cards contain no model/template preview; model and garment frames have equal dimensions in the detail, with a larger model image and responsive stacking.
+- Empty selection has no populated related looks; dropdown choice populates selected pieces and clearing/removal cannot leave stale results.
+- Existing export request remains usable, clearly explains eligibility, and does not upload or generate anything.
+- Required build, domain and full browser checks pass; actual Pages delivery is verified.
+Completion evidence: Build89 domains/full168 exact compiled-production cases pass without retries/skips/flakes.666 candidate files verified; protected5173 entry switched asset-first with692 old resources unchanged; nine exact qualified actual-local journeys44.6s pass. Public delivery pending. No new AI images requested.
+Completion log:
+- Complete photographic candidate passes all168 exact cases782.8s. Promote666 verified files atomically to both localhost aliases, preserving692 old non-entry resources and the original31620 process/browser. Nine actual-local cases44.6s pass. The first runtime guard compared a rounded timestamp to its fractional creation time and stops before any switch; exact ISO identity is read back and verified before promotion.
+- Owner rejects the drawn mannequin, specifies photographic masked recolouring with different style/hem bases, removes previews from All outfits grid cards and requires enlarged equal detail frames. Supersede the running drawn-model candidate.
+- Reuse16 existing photographic bases and original garment masks, adding16 small trouser masks/registry rather than new AI or per-combination raster images. First replacement focus8/9 finds the old700px cap; stronger scoped rules fix it. Build89 domains/nine affected cases59.4s pass; full168 photographic candidate is running.
+- Latest build88 domains/nine focused cases56.1s pass, including exact editorial priority, below-threshold display and visible image failures. Full168 compiled qualification is running; local/public delivery remains pending.
+- Prior full167 passed166 cases; its sole failure was an obsolete global Canvas ban, now scoped to protect actual photographic previews. Stop the superseded follow-up for the user's explicit image-priority clarification rather than promote an unqualified build.
+- The user explicitly requests keeping localhost updated; preserve the stable5173 process/browser while qualifying on4188, then promote the complete build through an asset-first atomic entry switch.
+- Correct the hidden-panel draw hook and recognize the deliberately keyboard-scrollable bounded dialog; preserve old no-editorial/schema/worn-fit disclosures and exercise lazy photograph failures only after scrolling them into view.
+- Guide/bookS96/journalv81 sources maintained,99 scenes/all98 historical entries unchanged; frozen editions and human image/owner review remain separate.
+- User requests reusable colour/texture model templates, retains the combination export, and corrects the empty-selection/dropdown behavior.
+
+GitHub issue: https://github.com/Zanark/Valet-de-chambre/issues/72

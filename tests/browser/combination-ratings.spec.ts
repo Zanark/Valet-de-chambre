@@ -77,7 +77,8 @@ test('failed garment images are visible and unavailable storage never reports a 
   await page.route('**/editorial/garments/**', route => route.abort());
   await openTools(page); await tool(page, 'combinations');
   await expect(page.locator('#combination-count')).toContainText('rating status unavailable');
-  await expect(page.locator('.combination-card').first().locator('.image-failure').first()).toBeVisible();
+  await page.locator('.combination-card').first().locator('.outfit-board img').first().scrollIntoViewIfNeeded();
+  await expect(page.locator('.combination-card').first().locator('.outfit-board .image-failure').first()).toBeVisible();
   await expect(page.locator('.combination-card button').first()).toBeDisabled();
   await expect(page.locator('#tools-view .notice')).toContainText('Existing data was not replaced');
 });

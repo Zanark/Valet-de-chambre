@@ -35,9 +35,17 @@ helpers. Include every owned partner and legal hem/layer, not just a sample.
 |---|---|---|---|---|---|---|---|
 
 Disposition is recommended, held, or excluded; state is planned, complete,
-or blocked. A held valid row still requires its requested artwork and review.
+or blocked. A held valid row still requires its review/template coverage;
+new requested editorial art requires saved3/5 eligibility and separate authority.
+Record the displayed quick look: exact existing editorial first, otherwise an
+unpictured colour template. Existing art is not hidden by a low rating.
+Record photographic style/hem source and mask identity, outside-mask pixel
+checks, garment-only All outfits cards and matched enlarged detail frames.
 Excluded rows need a real incompatibility/scope reason, not missing time/tools.
 
+- Exact combination's readable/durable personal rating, check time, new-image
+  eligibility and production authority; distinguish intentional image
+  ineligibility from a blocked eligible generation:
 - Expected supported set / actual set / missing / unexpected:
 - New versus unchanged historical/reference aliases:
 - New-item partner coverage, including previously pending trouser colours:

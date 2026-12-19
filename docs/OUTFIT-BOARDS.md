@@ -1,5 +1,22 @@
 # Complete outfit boards, without a photograph per combination
 
+## 20 December: garment-only cards, photographic previews in the detail
+
+The owner rejects a drawn mannequin and clarifies the intended reuse of
+photographic bases with masked garment recolouring. All outfits cards show
+only garment boards and names; opening one shows the model preview.
+Existing exact editorials take priority, including below3/5; unpictured
+recipes use a style/hem-specific recoloured photograph. The enlarged model
+and garment-board frames match, stacking instead of squeezing on narrow
+screens. Failed images remain visible errors. Details retain export and
+add exact-combination review navigation. New image eligibility requires a
+readable, durable personal rating of3/5 or higher; no automatic generation
+or removal of old art is implied. [Current template contract](OUTFIT-COLOUR-TEMPLATES.md).
+
+The original19 December description below remains historical. The new
+preview deliberately reuses one base per style/hem and trouser silhouette,
+without multiplying or replacing the dedicated editorial catalogue.
+
 The 19 December 05:49:38.272+05:30 request authorizes the previously proposed
 low-credit/low-storage hybrid and actual public deployment. The owner wants
 to review every current combination before deciding whether to add more

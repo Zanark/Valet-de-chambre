@@ -15,6 +15,23 @@ This is an agent-driven authoring workflow, not an upload feature, image
 recognition service or runtime AI. It cannot grant image-tool access,
 publication permission or ownership of an item.
 
+The owner's20 December colour-template correction governs **new outfit
+editorial production** throughout this workflow: require a readable,
+durably saved personal combination rating of3/5 or higher and separate
+production authority. Unrated/low-rated/unavailable/visit-only combinations
+receive complete metadata, product references, templates and review routes,
+not new AI editorials. Preserve existing art and recheck stale ratings.
+Use exact existing editorials instead of templates wherever available,
+including below3/5; templates fill unpictured quick-look gaps only.
+An editorial load failure remains visible, without a silent template fallback.
+The owner rejects drawn mannequins: reuse realistic style/hem-specific
+photographic bases with masked garment recolouring and unchanged unmasked
+pixels. All outfits cards contain garment boards only; previews belong in
+the opened detail, enlarged to match the garment-board frame.
+This supersedes earlier unconditional per-combination image obligations
+below; garment-only product photographs remain required. Read
+`docs/OUTFIT-COLOUR-TEMPLATES.md`; do not revive3D or runtime AI.
+
 ## 1. Establish scope and evidence
 
 - Read root `AGENTS.md`, the current numbered TODO index, the development manual
@@ -51,13 +68,16 @@ cross-product alone establishes the intended coverage.
 
 Give every candidate a reasoned disposition: supported/recommended,
 supported/held, or excluded as incompatible/outside the authorized scope.
-A held aesthetic pairing still needs its requested art and assessment.
+A held aesthetic pairing still needs its assessment and template coverage;
+new requested editorial art also needs the current personal-rating gate.
 Do not use "held", "pending" or "unsupported" to conceal unfinished work.
 Do not introduce new historical unowned outer studies just because a legacy
 loop happens to emit them.
 
-For each supported exact identity, plan a unique outfit name, clean photograph,
-separate magazine cover, assessment, recommendation disposition and UI route.
+For each supported exact identity, plan a unique outfit name, template,
+assessment, recommendation disposition and UI route. Plan a clean photograph
+and separate magazine cover only when new image production is eligible and
+authorized; record intentional ineligibility separately from a failed tool.
 Include all existing owned partner colours, not just black cargos/blue jeans.
 Keep unrelated pre-existing pending identities pending and unchanged.
 
@@ -87,13 +107,14 @@ Use the runbook's source map. In particular:
   preference export, private backup/restore and old reference decoding.
   Check both capacity and packing-search cost as inventory grows.
 
-## 4. Produce and review the complete asset set
+## 4. Produce and review the eligible asset set
 
 Use reference-conditioned image generation only under current authorization;
 confirm the required tool is available before promising completion.
 If the user requested this workflow with garment pictures and outfit assets,
 carry out that requested generation rather than returning prompts alone.
-If generation is unavailable or refused, report the actual blocker.
+If required eligible generation is unavailable or refused, report the actual
+blocker. An intentionally unrated/below-threshold template is not that failure.
 
 - Collection, selected-piece and private-tool cards use realistic garment-only
   raster product images, without a person. Garment-only describes the subject,
@@ -119,7 +140,7 @@ If generation is unavailable or refused, report the actual blocker.
   respecting the owner's dislike of dark tops over blue denim. Do not erase
   historical images or invent a personal rating from that preference.
 - Produce a clean photograph and separately lettered counterpart for every
-  supported composition. Use its unique outfit name, not "Texture after dark"
+  eligible, production-authorized composition. Use its unique outfit name, not "Texture after dark"
   everywhere. The exact masthead is `VALET de CHAMBRE`; render it locally
   rather than trusting image-model lettering. The former
   `scripts\render-editorial-brand.py` matte publisher is WITHDRAWN and refuses

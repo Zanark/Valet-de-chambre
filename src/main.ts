@@ -16,7 +16,8 @@ import { editorialAsset as asset } from './editorial-assets';
 import { garmentImageName } from './garment-art';
 import { createPreviewWallpaper } from './preview-wallpaper';
 import { outfitImageCoverage } from './outfit-image-coverage';
-import { OutfitBoards, boardForOutfit, outfitBoard, outfitBoardRecipes } from './outfit-boards';
+import { OutfitBoards, boardForOutfit, outfitBoard, outfitBoardRecipes, type OutfitBoardRecipe } from './outfit-boards';
+import { outfitQuickLook, photoTemplateFor, renderOutfitTemplates } from './outfit-template';
 import './outfit-boards.css';
 import { OutfitComparison } from './outfit-compare';
 import { garmentCombinationKey } from './outfit-catalogue';
@@ -62,7 +63,7 @@ let mood: Mood = 'all';
 let search = '';
 let collectionSelection: string[] | undefined;
 let requestedLook: Outfit | undefined;
-let exploredGarment = ownedPieces(preferences.outfit)[0] ?? wardrobe[0].id;
+let exploredGarment = '';
 let locked: { category: Category; id: string } | undefined;
 let view: 'studio' | 'random' | 'saved' | 'tools' = 'studio';
 let recommendationIndex = 0;
@@ -201,13 +202,13 @@ app.innerHTML = `
             <section class="outfit-desk" aria-labelledby="current-title">
               <aside class="selection-rail" aria-labelledby="selection-title"><header><p class="eyebrow" id="selection-label">ON THE MODEL</p><h3 id="selection-title" tabindex="-1">The pieces.</h3><p id="selection-count"></p></header><div class="selected-look" id="selected-look" role="region" aria-label="Selected garment gallery" tabindex="0"></div><div class="selection-actions"><button id="selection-clear" class="secondary-button">Clear all</button><button id="selection-restore" class="secondary-button" hidden>Back to look</button></div></aside>
               <div class="cover-sheet">
-                <div class="studio-scene" id="look-scene">${studioLayers}<div class="look-photo" id="look-photo"></div><div class="combination-empty" id="combination-empty" hidden><div><p class="eyebrow">YOUR NEXT COMBINATION</p><div id="selection-board" class="selection-board"></div><h3 id="combination-empty-title"></h3><p id="combination-empty-message"></p><button id="export-combination" class="primary-button" hidden>Export combination request &darr;</button><p class="combination-export-note" id="combination-export-note" hidden>Piece details for an agent, not automatic image generation. Nothing is uploaded.</p><p id="combination-export-status" role="status" hidden></p></div></div></div>
+                <div class="studio-scene" id="look-scene">${studioLayers}<div class="look-photo" id="look-photo"></div><div class="combination-empty" id="combination-empty" hidden><div><p class="eyebrow">YOUR NEXT COMBINATION</p><div id="selection-board" class="selection-board"></div><h3 id="combination-empty-title"></h3><p id="combination-empty-message"></p><p id="combination-rating-status" hidden></p><div class="combination-review-actions"><button id="review-combination" class="secondary-button" hidden>Rate this combination</button><button id="export-combination" class="primary-button" hidden>Export combination request &darr;</button></div><p class="combination-export-note" id="combination-export-note" hidden>Piece details and this combination's rating for an agent, not automatic image generation. Nothing is uploaded.</p><p id="combination-export-status" role="status" hidden></p></div></div></div>
                 <div class="outfit-caption" role="group" aria-label="Outfit scores and caption"><div id="look-rating"></div><div class="cover-caption"><h2 id="current-title"></h2><p id="current-description"></p></div></div>
                 <div class="look-bottom"><div><p class="eyebrow" id="look-mode"></p><p id="look-disclosure"></p></div><button id="save-look" class="primary-button">Save this outfit</button></div>
               </div>
               <aside class="garment-looks" aria-labelledby="garment-looks-title">
                 <header><p class="eyebrow">ONE PIECE, EVERY POSSIBILITY</p><h3 id="garment-looks-title">Looks with this piece.</h3>
-                  <label for="looks-garment">Explore a garment</label><select id="looks-garment">${wardrobe.map(garment => `<option value="${garment.id}">${garment.name}</option>`).join('')}</select>
+                  <label for="looks-garment">Explore a garment</label><select id="looks-garment"><option value="">Choose a garment</option>${wardrobe.map(garment => `<option value="${garment.id}">${garment.name}</option>`).join('')}</select>
                   <p id="garment-looks-count" role="status"></p></header>
                 <div id="garment-looks-list" role="region" aria-label="All looks containing the chosen garment" tabindex="0"></div>
                 <p class="garment-looks-note">All supported owned combinations, not just recommendations. Select a look to replace the outfit. Missing editorials stay marked.</p>
@@ -387,6 +388,7 @@ function renderSelectedPieces(): void {
     ? outfitGarmentIds(look)
     : selectedGarments(collectionSelection).map(item => item.id);
   const match = collectionSelection === undefined ? look : matchCollection(collectionSelection, look);
+  if (!ids.includes(exploredGarment)) exploredGarment = '';
   gallery.dataset.top = match?.topId ?? '';
   gallery.dataset.bottom = match?.bottomId ?? '';
   gallery.innerHTML = ids.length ? ids.map(id => {
@@ -407,6 +409,14 @@ function renderSelectedPieces(): void {
 function renderGarmentLooks(): void {
   const gallery = document.querySelector<HTMLElement>('#garment-looks-list')!;
   document.querySelector<HTMLSelectElement>('#looks-garment')!.value = exploredGarment;
+  const count = document.querySelector<HTMLElement>('#garment-looks-count')!;
+  const note = document.querySelector<HTMLElement>('.garment-looks-note')!;
+  count.hidden = !exploredGarment; note.hidden = !exploredGarment;
+  if (!exploredGarment) {
+    gallery.replaceChildren(); gallery.dataset.exploredGarment = '';
+    count.textContent = '';
+    return;
+  }
   document.querySelectorAll<HTMLButtonElement>('[data-browse-garment]').forEach(button =>
     button.setAttribute('aria-pressed', String(button.dataset.browseGarment === exploredGarment)));
   if (gallery.dataset.exploredGarment !== exploredGarment) {
@@ -448,7 +458,13 @@ function renderUncataloguedSelection(): void {
     && recipe.garmentIds.every(id => collectionSelection!.includes(id))
     && (!requestedLook || recipe.hem === outfitTuck(requestedLook)));
   document.querySelector('#selection-board')!.innerHTML = recipe
-    ? `${outfitBoard(recipe, id => tools?.photoFor(id))}<p class="selection-board-note">Complete photographic garment board. Not a worn-fit image; hem and layer order are styling instructions. Explore every option in All outfits.</p>` : '';
+    ? `<div class="combination-visuals">${outfitQuickLook(recipe)}<div>${outfitBoard(recipe, id => tools?.photoFor(id))}</div></div><p class="selection-board-note">Not a worn-fit image. ${recipe.images ? 'The existing AI model editorial takes priority over a template; it is a generated garment approximation, not exact fit or your likeness.' : 'A reused fictional model photograph, recoloured inside garment masks. Base fabric, geometry and pose remain approximate, not your likeness or exact fit.'} Garment references stay beside it.</p>` : '';
+  const review = document.querySelector<HTMLButtonElement>('#review-combination')!;
+  review.hidden = !recipe;
+  if (recipe) review.dataset.reviewCombination = recipe.garmentIds.join('--');
+  const ratingStatus = document.querySelector<HTMLElement>('#combination-rating-status')!;
+  ratingStatus.hidden = !recipe;
+  ratingStatus.textContent = imageGenerationMessage(imageGenerationPolicy(recipe));
   const desk = document.querySelector<HTMLElement>('.outfit-desk')!;
   desk.dataset.mode = 'selection';
   desk.dataset.stylingStatus = 'uncatalogued';
@@ -474,10 +490,11 @@ function renderUncataloguedSelection(): void {
   document.querySelector<HTMLElement>('#combination-empty')!.hidden = false;
   document.querySelector('#combination-empty-title')!.textContent = complete ? 'Not in the catalogue. Yet.' : count ? 'Add another piece.' : 'Start with a piece.';
   document.querySelector('#combination-empty-message')!.textContent = complete
-    ? 'This selection has no editorial preview. An exact supported composition can have an authored metadata-led score without a photograph. Export the selected pieces to request the missing composition or matching images.'
+    ? `This exact selection has no editorial preview. ${recipe ? 'Review the colour template and garment references, then rate the combination.' : 'No compatible colour template exists for these pieces.'} A compatible outfit can have an authored metadata-led score without a photograph. Export the selected pieces to request catalogue work. New AI images require a saved rating of 3/5 or higher; nothing is generated or uploaded here.`
     : 'Open Collection and choose the pieces you want together. Existing combinations will show their model image here.';
   document.querySelector<HTMLElement>('#export-combination')!.hidden = !complete;
   document.querySelector<HTMLElement>('#combination-export-note')!.hidden = !complete;
+  renderOutfitTemplates(document.querySelector('#selection-board')!);
   document.querySelector('#collection-status')!.textContent = complete
     ? `${count} pieces selected. No exact catalogue combination yet. Export the request from The look.`
     : `${count} ${count === 1 ? 'piece' : 'pieces'} selected. Choose more pieces; select again to remove.`;
@@ -660,7 +677,7 @@ function navigate(next: typeof view): void {
   });
   if (view === 'saved') renderSaved();
   if (view === 'tools') tools?.refresh();
-  if (view === 'studio') stylistPager?.refresh();
+  if (view === 'studio') { stylistPager?.refresh(); renderOutfitTemplates(document.querySelector('#studio-view')!); }
   updateWallpaper();
 }
 
@@ -673,6 +690,7 @@ function showPanel(panel: string): void {
     comparison.refresh();
   }
   document.querySelector<HTMLElement>('.workspace')!.dataset.panel = panel;
+  renderOutfitTemplates(document.querySelector('#studio-view')!);
   document.querySelectorAll<HTMLButtonElement>('button[data-panel]').forEach(item =>
     item.setAttribute('aria-pressed', String(item.dataset.panel === panel)));
   stylistPager?.refresh();
@@ -701,6 +719,15 @@ app.addEventListener('click', (event) => {
     exploredGarment = button.dataset.browseGarment;
     renderGarmentLooks();
     showPanel('preview');
+  }
+  if (button.dataset.reviewCombination) {
+    button.closest<HTMLDialogElement>('dialog')?.close();
+    navigate('tools'); tools!.openCombination(button.dataset.reviewCombination);
+  }
+  if (button.dataset.exportRecipe) {
+    const recipe = outfitBoardRecipes().find(recipe => recipe.key === button.dataset.exportRecipe);
+    if (!recipe) throw new Error('Choose an existing owned combination.');
+    exportCombinationRequest(recipe, document.querySelector<HTMLElement>('#board-export-status')!);
   }
   if (button.dataset.garmentLook) {
     const look = garmentLooks(exploredGarment).find(outfit => outfitKey(outfit) === button.dataset.garmentLook);
@@ -763,7 +790,10 @@ app.addEventListener('change', event => {
   }
   if (select.id === 'looks-garment') {
     exploredGarment = select.value;
-    renderGarmentLooks();
+    if (exploredGarment) {
+      const selected = collectionSelection ?? ownedPieces(preferences.outfit);
+      selectCollection(selected.includes(exploredGarment) ? [...selected] : [...selected, exploredGarment]);
+    } else renderSelectedPieces();
     return;
   }
   if (select.dataset.galleryShirt) {
@@ -882,19 +912,54 @@ document.querySelector('#selection-restore')!.addEventListener('click', () => {
   renderOutfit();
   document.querySelector<HTMLElement>('#selection-title')!.focus({ preventScroll: true });
 });
-document.querySelector('#export-combination')!.addEventListener('click', () => {
-  const status = document.querySelector<HTMLElement>('#combination-export-status')!;
+function imageGenerationPolicy(recipe?: OutfitBoardRecipe) {
+  const rating = recipe ? tools?.ratingForCombination(recipe.garmentIds.join('--')) : undefined;
+  const status = !recipe ? 'choose-compatible-pieces' : !rating?.ready ? 'rating-unavailable'
+    : rating.temporary ? 'visit-only-rating' : rating.value === undefined ? 'rate-first'
+      : rating.value < 3 ? 'below-threshold' : 'eligible';
+  return { minimumPersonalRating: 3, personalRating: rating?.ready ? rating.value ?? null : null,
+    status, eligible: status === 'eligible', automaticGeneration: false };
+}
+
+function imageGenerationMessage(policy: ReturnType<typeof imageGenerationPolicy>): string {
+  if (policy.eligible) return `Your rating ${policy.personalRating}/5 meets the new AI-image threshold. Export remains a manual request; nothing is generated automatically.`;
+  if (policy.status === 'below-threshold') return `Your rating ${policy.personalRating}/5 is below 3/5. Keep this colour template; new AI-image production is not eligible.`;
+  if (policy.status === 'rate-first') return 'Not rated yet. Rate this combination 3/5 or higher before requesting new AI artwork. The colour template remains available.';
+  return 'A compatible combination and a readable, saved rating of 3/5 or higher are required before new AI-image production. Export can still carry the garment details.';
+}
+
+function exportCombinationRequest(recipe: OutfitBoardRecipe | undefined, status: HTMLElement): void {
   try {
-    const request = combinationRequest(collectionSelection ?? [], new URL(import.meta.env.BASE_URL, location.href).href, undefined, requestedLook);
+    const base = combinationRequest(recipe?.garmentIds ?? collectionSelection ?? [],
+      new URL(import.meta.env.BASE_URL, location.href).href, undefined, recipe?.outfit ?? requestedLook);
+    const policy = imageGenerationPolicy(recipe);
+    const request = { ...base, imageGeneration: policy,
+      template: recipe && !recipe.images ? { kind: 'masked-photographic-colour-preview', sourcePhoto: photoTemplateFor(recipe).photo,
+        style: photoTemplateFor(recipe).family, garmentIds: recipe.garmentIds,
+        hem: recipe.hem, approximate: true, generatedImageFiles: 0 } : null,
+      preview: recipe ? { kind: recipe.images ? 'existing-ai-editorial' : 'masked-photographic-colour-preview',
+        garmentIds: recipe.garmentIds, hem: recipe.hem } : null,
+      privacy: 'Only selected inventory details, illustrative reference paths and this combination’s personal rating when readable. No private photos, other ratings, saved looks, diary or account data.',
+      agentBrief: [
+        'New AI-image production requires this exact combination’s current durable personal rating of 3/5 or higher and explicit production authority. Recheck stale ratings; ineligible requests are metadata/catalogue work only. Never erase existing editorials because of this prospective policy.',
+        ...base.agentBrief.map((brief, index) => index === 1 && recipe
+          ? `Preserve the preview’s ordered garment IDs and hem: ${recipe.garmentIds.join(' / ')}; ${recipe.hem ?? 'inner tucked / outer untucked'}. ${recipe.images ? 'Use the existing AI editorial instead of a template.' : 'The recoloured style photograph is an approximation, not evidence of worn fit.'}` : brief),
+      ] };
     downloadJson(`valet-combination-${request.exportedAt.replace(/[:.]/g, '-')}.json`, request);
     status.setAttribute('role', 'status');
-    status.textContent = 'Download requested. Give the JSON to an agent with any actual product photos you want it to use. Nothing was added to the catalogue.';
+    status.textContent = `Download requested. Give the JSON to an agent with any actual product photos you want it to use. Nothing was added to the catalogue. ${imageGenerationMessage(policy)}`;
   } catch (error) {
     console.warn('Combination request export failed.', error);
     status.setAttribute('role', 'alert');
     status.textContent = `Export failed. ${error instanceof Error ? error.message : 'The download could not be prepared.'} No complete download was confirmed.`;
   }
   status.hidden = false;
+}
+document.querySelector('#export-combination')!.addEventListener('click', () => {
+  const recipe = outfitBoardRecipes().find(recipe => recipe.garmentIds.length === collectionSelection?.length
+    && recipe.garmentIds.every(id => collectionSelection!.includes(id))
+    && (!requestedLook || recipe.hem === outfitTuck(requestedLook)));
+  exportCombinationRequest(recipe, document.querySelector<HTMLElement>('#combination-export-status')!);
 });
 document.querySelector('#export-looks')!.addEventListener('click', () => {
   const data = { version: 1, exportedAt: new Date().toISOString(), imageCoverage: outfitImageCoverage(), outfits: preferences.saved.map((look) => ({ ...look, top: getGarment(look.topId).name, bottom: getGarment(look.bottomId).name, description: outfitLabel(look) })) };

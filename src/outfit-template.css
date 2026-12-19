@@ -1,0 +1,41 @@
+.outfit-template{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;min-width:0;width:100%;padding:20px;border-radius:10px;background:var(--glass-card);color:var(--ink)}
+.outfit-template canvas{display:block;width:100%;max-width:240px;height:auto;aspect-ratio:3/4;object-fit:contain}
+.outfit-template canvas[hidden]{display:none}
+.template-label{font:600 9px/1.6 var(--font-body);letter-spacing:.1em;text-align:center}
+.template-error{font:12px/1.7 var(--font-body);padding:16px;text-align:center}
+.template-error[hidden]{display:none}
+.outfit-quick-look{display:flex;flex-direction:column;align-items:center;gap:12px;min-width:0;width:100%;padding:20px;background:var(--glass-card);border-radius:10px}
+.outfit-quick-look .outfit-editorial-frame{display:block;position:relative;width:100%;max-width:240px;aspect-ratio:3/4;max-height:none;margin:0;overflow:hidden}
+.outfit-quick-look .outfit-editorial-frame img{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.outfit-quick-look .image-failure{position:absolute;inset:0;padding:16px;background:var(--page);color:var(--ink);font:12px/1.7 var(--font-body);overflow:auto}
+.board-card>.outfit-quick-look{border-radius:0;padding:18px 16px 12px}
+.board-card>.outfit-quick-look .outfit-editorial-frame{max-width:170px}
+.combination-card>.outfit-quick-look .outfit-editorial-frame{max-width:200px}
+.board-card>.outfit-template canvas{max-width:170px}
+.board-card>.outfit-template{border-radius:0;padding:18px 16px 12px}
+.combination-card>.outfit-template canvas{max-width:200px}
+.combination-visuals{display:grid;grid-template-columns:minmax(160px,.65fr) minmax(0,1.35fr);gap:24px;align-items:center}
+.combination-visuals>*{min-width:0}
+.combination-visuals .outfit-template{padding:16px}
+.combination-visuals .outfit-quick-look{padding:16px}
+.combination-visuals .outfit-template canvas{max-width:210px}
+.combination-visuals .outfit-board{align-items:start}
+.combination-review-actions{display:flex;flex-wrap:wrap;gap:12px;margin:20px 0}
+.combination-review-actions button{min-height:44px;max-width:100%}
+.outfit-desk[data-mode=selection] .studio-scene .combination-empty{padding:clamp(20px,3vw,32px)}
+.outfit-desk[data-mode=selection] .studio-scene .combination-empty h3{margin:24px 0 14px;line-height:1.25}
+.outfit-desk[data-mode=selection] .studio-scene .combination-empty p{max-width:70ch;line-height:1.8;margin:12px 0}
+#combination-export-status{padding:16px 20px;border-left:2px solid var(--accent);background:var(--glass-card)}
+#board-detail .combination-visuals{margin-top:24px}
+.editorial-ui #board-dialog{width:min(1280px,94vw)}
+#board-detail .combination-visuals{grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;grid-auto-rows:1fr;gap:32px}
+#board-detail .combination-visuals>div{display:grid;min-width:0}
+#board-detail .outfit-template,#board-detail .outfit-quick-look{display:grid;grid-template-rows:minmax(0,1fr) auto;aspect-ratio:3/4;width:100%;max-width:none;min-height:0;padding:16px;justify-self:stretch}
+#board-detail .outfit-template canvas{width:100%;height:100%;max-width:none;min-height:0;aspect-ratio:auto}
+#board-detail .outfit-editorial-frame{width:100%;height:100%;max-width:none;min-height:0;aspect-ratio:auto}
+#board-detail .combination-visuals .outfit-board{height:100%;width:100%;max-width:none;aspect-ratio:3/4}
+@container(max-width:1000px){#board-detail .combination-visuals{grid-template-columns:1fr}#board-detail .outfit-template,#board-detail .outfit-quick-look{max-width:none;width:100%}}
+#board-variant-label{display:grid;gap:8px;max-width:340px;margin:16px 0;font:12px/1.6 var(--font-body)}
+#board-variant{min-height:44px;width:100%;padding:10px;color:var(--ink);background:var(--page);border:1px solid var(--line);font:inherit}
+@container(max-width:660px){.combination-visuals{grid-template-columns:1fr;gap:24px}.combination-visuals .outfit-template,.combination-visuals .outfit-quick-look{max-width:320px;justify-self:center}}
+@media(forced-colors:active){.outfit-template,.outfit-quick-look{background:Canvas;color:CanvasText;border:1px solid CanvasText}}

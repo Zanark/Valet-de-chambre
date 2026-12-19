@@ -1,5 +1,23 @@
 # Collection: an exact selection, not an invented outfit
 
+## 20 December: deliberate exploration and a colour study
+
+The garment selector now defaults to an empty **Choose a garment** option.
+Choosing a garment adds it to **The Pieces** without duplicating an existing
+piece. Choosing the empty option clears only exploration; removing the active
+garment or clearing the selection removes its related cards, count and footer.
+The earlier statement below that browsing never changes a selection applies
+to browsing result rows, not this corrected dropdown behavior.
+
+Complete compatible pending selections now show a labelled photographic
+style-base preview recoloured inside garment masks, beside original
+garment photographs, with padded rating/export
+actions. The existing export is retained and carries a prospective saved3/5
+minimum for new AI-image production. Incompatible arbitrary sets still receive
+no fabricated template or score. See [the template and export contract](OUTFIT-COLOUR-TEMPLATES.md).
+Where an exact existing AI editorial is available, it remains the preview;
+templates are for unpictured quick looks, not replacements for completed art.
+
 ## More room for The pieces
 
 The owner's full-screen correction exposed a selector miss: the earlier work

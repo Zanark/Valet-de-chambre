@@ -7,6 +7,93 @@ This release chapter connects build output, hosting and evidence. You should be
 able to release a small inventory change without publishing private references
 or mistaking a green local build for a public website.
 
+## A recoloured photograph is evidence of colours, not evidence of fit
+
+The next request keeps the155 combinations but changes how the owner can
+judge an unpictured one. The owner rejects a drawn mannequin: the template
+must reuse a realistic model photograph and recolour its garment regions.
+Each style and standalone hem has its own base, rather than one universal
+pose. This avoids purchasing a generated photograph for every set.
+The original product photographs remain beside it: they describe the
+garments, while the recoloured base previews one approximate arrangement. [S96]
+The owner's final clarification adds a display rule: an exact existing AI
+editorial replaces the template. Its personal rating does not hide it;
+the3/5 gate governs future production. A failed photograph reports an error
+rather than silently substituting a template for the completed editorial.
+
+```mermaid
+flowchart TB
+  A[Ordered owned pieces and exact hem] --> P{Exact editorial available}
+  P -->|Yes| Q[Existing AI editorial]
+  P -->|No| B[Style and hem photograph with masked recolouring]
+  A --> C[Original garment photographs]
+  B --> D[Owner reviews one combination]
+  Q --> D
+  C --> D
+  D --> E[Saved readable personal rating]
+  E --> F{Rating at least 3}
+  F -->|No or unavailable| G[Metadata export only]
+  F -->|Yes| H[Eligible manual image request]
+  H --> I[Separate production authority and fresh rating check]
+```
+
+Work through an unpictured lilac full sleeve inside a charcoal half sleeve with light grey
+jeans. The ordered IDs identify inner, outer and trousers; sorting them
+would destroy that meaning. The browser selects the existing denim Skater
+base and decodes separate inner, outer and trouser masks. Masked luminance
+provides photographic shading; selected colours replace only masked pixels.
+The lilac inner sleeves remain separate from the charcoal outer. Unmasked
+skin, shoes and background stay byte-for-byte unchanged. Standalone tucked
+and untucked variants choose different photographs, not a shifted drawn hem.
+Base fabric and geometry remain approximate, not the owner's body or fit.
+
+Suppose the owner saves2/5. The JSON can still export these exact pieces,
+but `eligible` is false: the export is catalogue metadata, not permission to
+generate artwork. Saving3/5 changes prospective eligibility; it does not
+start a browser AI call. Existing editorials survive either value. An
+authored fashion score is a different kind of judgment and cannot supply
+the missing personal rating.
+
+Retry after storage becomes unavailable. A visible visit-only3/5 is not a
+durable rating, so production eligibility remains false. Report that
+boundary instead of exporting a success-shaped permission. Later agents
+must also recheck a stale rating and obtain actual production authority.
+
+There is a second, independent visibility boundary. A pending template can
+be created while All outfits hides The look. Drawing only visible elements
+saves work, but drawing before the panel transition leaves a blank canvas.
+The initial drawn-mannequin check finds exactly that defect before the owner
+rejects that interpretation. The photographic replacement retains the rule:
+hydrate after the
+panel becomes visible, as well as after opening a dialog or returning from
+Tools; already drawn nodes are skipped. This is an event-driven rendering
+rule, not an animation loop.
+
+All outfits cards now contain only garment boards and names; model previews
+appear inside the detail. A wider dialog gives both visual frames equal
+dimensions and enlarges the model. The first photographic layout check finds
+an older700px cap still winning the CSS cascade. A more specific detail rule
+removes that cap rather than weakening the size-equality assertion.
+
+The garment explorer owns another transient pointer. Starting it at a
+shirt while The Pieces is empty produces convincing but stale results.
+Start with no explored ID, add a newly chosen garment to the selected set,
+and invalidate exploration when that garment leaves the set. Clearing the
+dropdown need not clear the other pieces. Private ratings and saves belong
+to a different state boundary and remain untouched.
+
+<a id="q5-template-production"></a>
+**Predict [q5-template-production]:** Why is a recoloured photograph plus a
+visible3/5 insufficient to authorize a new image?
+[Check the reasoning](#a5-template-production).
+
+<a id="a5-template-production"></a>
+**Answer [a5-template-production]:** A reused photograph only approximates
+the new garments, retaining base fabric and geometry. The rating must be readable and durably saved for this
+ordered combination, and generation still needs separate authority and a
+freshness check. Neither a photograph nor an authored score substitutes
+for that personal choice. [Return to the question](#q5-template-production).
+
 ## Change the unit, not the history
 
 The owner corrects a catalogue assumption: a tucked and an untucked version

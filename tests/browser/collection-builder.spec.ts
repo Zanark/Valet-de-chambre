@@ -140,6 +140,7 @@ for (const viewport of [{ width: 1440, height: 1100 }, { width: 1920, height: 10
     await page.setViewportSize(viewport);
     await page.goto('./'); await enter(page);
     await page.locator('.panel-tabs [data-panel=preview]').click();
+    await page.locator('#looks-garment').selectOption('sand-tee');
     const layout = await page.locator('.outfit-desk').evaluate(node => {
       const box = (selector: string) => {
         const rect = node.querySelector(selector)!.getBoundingClientRect();

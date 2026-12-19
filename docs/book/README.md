@@ -6,7 +6,13 @@ Read [the last reviewed offline HTML edition](editions/v2-magazine/index.html) o
 [printable PDF](editions/v2-magazine/wardrobe-engineering.pdf). The
 [original V1 edition](editions/v1-reviewed/index.html) remains unchanged.
 
-The latest maintained-source addition in Chapter5/S95 teaches the corrected
+The latest maintained-source addition in Chapter5/S96 teaches reusable
+photographic templates with masked recolouring beside unchanged garment photographs. The shared
+quick look uses exact existing AI editorials first, templates only for gaps,
+and visible failure rather than a silent template fallback. Style/hem-specific
+bases, the ordered layer example, unavailable-storage retry and visibility
+boundary separate an approximate preview from exact fit and export from production.
+The earlier Chapter5/S95 addition teaches the corrected
 combination unit:155 ordered garment sets, with205 exact styling variants
 retained underneath. Its conflicting-rating example and board-only retry
 separate grouping from destructive migration, and rating from missing artwork.

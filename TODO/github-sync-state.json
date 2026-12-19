@@ -497,6 +497,13 @@
       "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhTENGk",
       "bodyHash": "c778683453f8ac73705198f95f66a17fae9bebf02600bb9f59e68f602703d468",
       "status": "Done"
+    },
+    "73_OUTFIT_COLOUR_TEMPLATES.todo": {
+      "issue": "https://github.com/Zanark/Valet-de-chambre/issues/72",
+      "number": 72,
+      "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhTFTrI",
+      "bodyHash": "1f42cb471e5f1a48ffcda3f1f94dba85c8dce550a9fdbf2d88fc81cc75b02aa7",
+      "status": "In Progress"
     }
   },
   "project": {

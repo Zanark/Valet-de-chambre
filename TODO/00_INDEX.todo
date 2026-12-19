@@ -5,6 +5,7 @@ Milestone: Workstream72 Unrated outfits/groups delivered3414c0e/Pages50530075120
 Dependencies: None
 Purpose: Keep delivery, evidence and unfinished work visible.
 Tasks:
+- 73_OUTFIT_COLOUR_TEMPLATES.todo - Recoloured style photographs, garment-only grid/enlarged matched detail, preserved export with a saved3/5 new-image gate, and empty/synchronized garment exploration.
 - 72_UNRATED_COMBINATIONS.todo - All155 owned combinations, unrated review queue, grouped hem toggles and preserved private variants.
 - 71_NAVBAR_LOGO_SCALE.todo - Exact1.5x single-line logo, unchanged navbar bounds and clear responsive controls.
 - 70_COMPARE_FULL_PHOTOGRAPHS.todo - Complete bounded model photographs side by side, with actual inner-image containment regression.

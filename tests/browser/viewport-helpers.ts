@@ -103,7 +103,7 @@ export async function bounds(page: Page): Promise<void> {
       if (box.left < -1 || box.right > innerWidth + 1
         || (!scrolls && (box.top < -1 || box.bottom > innerHeight + 1))) return `${root.id || root.className}: outside viewport`;
       const galleryScroll = ['garments', 'combination-pages'].includes(root.id)
-        || ((root.id === 'saved-grid' || root.classList.contains('tool-content'))
+        || ((root.id === 'saved-grid' || root.id === 'board-dialog' || root.classList.contains('tool-content'))
           && getComputedStyle(root).overflowY === 'auto' && root.tabIndex === 0)
         || (root.id === 'about-dialog' && getComputedStyle(root).overflowY === 'auto'
           && !!root.querySelector('[role=region][aria-label][tabindex="0"]'));

@@ -4,6 +4,26 @@ Read this alongside the skill, not instead of current source. This map was
 traced against the source at `a1bf7c63080ecbd79f8e7e8c99fbf9495815b7f5`.
 It identifies extension traps, not permanent enum values or catalogue totals.
 
+## Current production gate
+
+The20 December template contract supersedes this historical map's
+unconditional per-combination artwork requirement. Complete inventory,
+ordered combination/template/product-reference coverage and review routes
+first. New AI outfit editorials need a readable, durably saved personal
+combination rating of3/5 or higher, a fresh check and separate production
+authority. Unrated/low-rated/visit-only/unavailable combinations remain
+reviewable without new art; old editorials remain unchanged. Garment-only
+product photographs are not subject to this outfit gate.
+Exact existing editorials replace templates in quick looks, including below3/5.
+Do not show both as competing primary previews or silently replace failed
+editorials with templates; preserve visible errors and product references.
+Templates are photographic style/hem bases, not drawn mannequins. Reuse
+approved historical photographs and masks; preserve all unmasked pixels.
+All outfits grid cards stay garment-only; enlarge and match preview/reference
+frames in the opened detail. See `photoTemplateFor` and its registered sources.
+See `docs/OUTFIT-COLOUR-TEMPLATES.md`, `outfitCatalogue`,
+`outfit-template.ts` and main's `imageGenerationPolicy`.
+
 ## Inventory and identity
 
 | Source | Required inspection/change |
@@ -44,9 +64,11 @@ again after implementation; do not paste a previous edition's totals.
    product support, not imagined universal fashion rules.
 3. Give every candidate a disposition and reason. Distinguish impossible or
    explicitly out-of-scope composition from an aesthetically held but valid one.
-   Do not skip low-scoring pictures to make the task smaller.
+   Do not confuse an authored fashion score with the personal image-production
+   gate; record intentional image ineligibility, not a fabricated blocker.
 4. Join each supported exact key to its garment IDs, image identity, unique
-   title, clean asset, cover asset, reviewed assessment and actual UI route.
+   title, template, reviewed assessment and actual UI route. Join clean/cover
+   assets only where existing or eligible and production-authorized.
    Add recommendation status independently. Test set differences for missing
    and unexpected rows, not just equal total counts.
 5. Check every new row contains the new garment, every referenced owned ID
