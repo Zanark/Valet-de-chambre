@@ -12,7 +12,10 @@ fitting, bounded notes, paired scores and phone reading. It preserves the
 first olive-label fixture failure, eight affected passes and initial141/142
 production result: final pre-context Edge closure, unchanged fresh three-case
 check passes, cause unproven. All142 distinct identities and eight actual-local
-cases pass; public delivery remains separate. Existing selection/history/private
+cases pass. Application9438814 subsequently passes142 hosted Chromium/
+Pages50443734315 and eight actual-public cases1.2m. Canonical public entry/
+both bundles match; bounded scope, not a whole artifact/full public suite or
+owner appearance acceptance. Existing selection/history/private
 rules and source pictures are unchanged. Frozen editions stay unchanged.
 
 The preceding eighty-eight-entry source was edition

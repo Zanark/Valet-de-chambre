@@ -1,6 +1,6 @@
 # Today's Pick photograph and readable recommendation
 
-Status: IN_PROGRESS
+Status: DONE
 Milestone: Enlarge the complete recommendation photograph and structure the accompanying text
 Dependencies: Existing Today's Pick eligibility/history/private-rating contracts and protected local server
 Purpose: Address the owner's19 December09:39:10.614+05:30 screenshot showing a tiny right-hand photograph and unstructured, poorly spaced text.
@@ -16,9 +16,10 @@ Acceptance criteria:
 - Complete photographs and all controls remain reachable at320px width and short landscape in both themes.
 - No new generated images, private schema changes, score recalibration, hidden storage/image failures or owner acceptance claims.
 - Required build/domain/full browser gates and actual local/public identities are recorded only after observed.
-Completion evidence: Build77 domains/eight affected cases pass. Initial production141/142:75/75 and66/67 shards, with the final existing case failing before browser context creation. That unchanged case passes in a fresh three-case check, completing142 distinct passed identities; initial failure/cause uncertainty retained. Atomic09:57:45.080112+05:30 local switch preserves31620/all671 older non-entry files, verifies650 candidate files/six HTTP identities. Eight actual-local cases pass1.1m. Public delivery pending.
+Completion evidence: Application9438814340f2f066793df21cc0720607fc7d88ec deployed through successful Pages50443734315. Exact logs verify77 domains/full142 hosted Chromium,13.3m browsers; eight actual-public HTTPS Edge cases pass1.2m. Canonical public entry/both bundles match qualified candidate (HTML CR-normalized, bundles exact), bounded three-resource/eight-case audit, not a whole artifact/full public suite. Build/eight affected/eight actual-local cases pass. Initial production141/142:75/75 and66/67 shards, final pre-context closure; unchanged fresh three-case check completes142 distinct passed identities without diagnosing the cause. Atomic09:57:45 local switch preserves31620/all671 older non-entry files, verifies650 candidate files/six HTTP identities. No new image views/generation or human acceptance.
 Completion log:
-- 2026-12-19,09:59+05:30 - Qualify larger painted portrait at1440/1920/2457/2560 widths, grouped reading and phone/short-screen keyboard behavior in both themes. Protected localhost now serves entry4bad7ebf26f40383af578df54f0c1ecb833c85e04f384ea522033972dc1da6dc, JS index-Daiq3Lyw.js and CSS index-Ct8017Og.css. Initial141/142/fresh-three-case check are not an initially clean full run or diagnosis of Edge closure. Public remains pending.
+- 2026-12-19,10:17:33.2610134+05:30 - Exact application9438814/Pages50443734315 succeeds with77 domains/full142 Chromium; eight actual-public cases pass1.2m. Public entry76702733618eb72faa854ca83e3a51f8e9d1d671c3851d19c80b7176ddfed101 and both bundles match candidate. Source guide/bookS86/89-scene journalv71 maintained; frozen editions/showcase README and existing cargo/pose repairs remain separate. Mark DONE only after actual delivery.
+- 2026-12-19,10:00:27.4503543+05:30 - Local qualification checkpoint: larger painted portrait at1440/1920/2457/2560 widths, grouped reading and phone/short-screen keyboard behavior in both themes. Protected localhost serves entry4bad7ebf26f40383af578df54f0c1ecb833c85e04f384ea522033972dc1da6dc, JS index-Daiq3Lyw.js and CSS index-Ct8017Og.css. Initial141/142/fresh-three-case check are not an initially clean full run or diagnosis of Edge closure. Public remained pending at this checkpoint.
 - 2026-12-19,09:39:10.614+05:30 - Owner rejects the small Today's Pick photo and unstructured text. Existing fixed420px cap and generic stretched score row identified; new scoped layout keeps whole existing photos, structured pieces/hem and rationale, paired scores and phone-first photo/scrolling. Recommendation selection/storage logic unchanged. No new image views/generation or delivered/accepted claim.
 
 GitHub issue: https://github.com/Zanark/Valet-de-chambre/issues/63

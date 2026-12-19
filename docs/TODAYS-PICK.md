@@ -40,8 +40,17 @@ unchanged in a fresh three-case check. All142 distinct identities therefore
 have a passing result, but the initial failure and its unproven cause remain.
 The09:57:45.080112+05:30 atomic local entry switch preserves process31620
 and all671 older non-entry files, verifying650 candidate files/six HTTP
-identities. Eight cases on actual localhost pass1.1 minutes. Public delivery
-remains pending in workstream64.
+identities. Eight cases on actual localhost pass1.1 minutes.
+
+Application `9438814340f2f066793df21cc0720607fc7d88ec` is now public through
+successful Pages
+[50443734315](https://github.com/Zanark/Valet-de-chambre/actions/runs/50443734315).
+Exact hosted logs verify77 domain/full142 Chromium cases,13.3 minutes for
+browsers. Eight actual-public HTTPS Edge cases pass1.2 minutes. Canonical
+public entry/both bundles match the qualified candidate: HTML after CR
+normalization, JS/CSS exactly. This is a bounded eight-case/three-resource
+public check, not a full public142-case run or whole hosted-artifact audit.
+Workstream64 is complete only after those actual delivery checks.
 No new human image inspection or owner appearance acceptance is claimed.
 
 ## What can appear

@@ -1,6 +1,6 @@
 # Current release and historical README qualification
 
-## 19 December: Today's Pick qualified locally
+## 19 December: Today's Pick is deployed
 
 The existing whole portrait now fills a height-aware right column instead of
 stopping at420px. A bounded reading column separates the introduction, outfit
@@ -22,9 +22,24 @@ JS `index-Daiq3Lyw.js` SHA256
 `c675ce127eea01676858da8762e999baa2911d24566c9eefb761e5c924988f0c`;
 CSS `index-Ct8017Og.css` SHA256
 `271cde683aba51da7ff38786f665a2596147a23cc2a85f7b929d5fba7bac7dea`.
-Public delivery is pending; the following Compare release remains the public
-application until the exact-source rollout succeeds. No human appearance
-acceptance, new image inspection or paused README/frozen-edition renewal.
+Application `9438814340f2f066793df21cc0720607fc7d88ec` is now public through
+successful Pages
+[50443734315](https://github.com/Zanark/Valet-de-chambre/actions/runs/50443734315).
+Exact hosted logs verify77 domains/full142 Chromium cases,13.3 minutes for
+browsers. Eight actual-public HTTPS Edge cases pass1.2 minutes. Canonical
+public entry/both bundles match candidate: HTML after CR normalization,
+JS/CSS exactly. Public entry SHA256:
+`76702733618eb72faa854ca83e3a51f8e9d1d671c3851d19c80b7176ddfed101`.
+This is a three-resource identity check and bounded eight-case public
+functionality, not a full public142-case run or whole artifact audit.
+No human appearance acceptance, new image inspection or paused README/
+frozen-edition renewal. The Compare release below is retained history.
+
+Workstream64 is DONE; independent readback verifies issue63's full body/hash/
+backlink, CLOSED/COMPLETED and exact Project22 item
+`PVTI_lAHOAe2wCs4Bv-E2zhS8E70` Done. Only the owned4181 helper is stopped;
+its exact650-file duplicate candidate is removed after public byte checks.
+Evidence and all protected served assets remain;31620/localhost responds.
 
 ## 19 December: Compare is deployed
 
@@ -64,7 +79,7 @@ keeps31620/all670 older non-entry files and verifies650 files/six HTTP
 identities. Eleven actual-local cases pass44.9 seconds. Current local entry:
 `608b8324b885c6c3c92b6b38ca8cb73824084520b80ed5d3fc0c9deab7958fca`;
 JS `index-CU_qf1co.js`, CSS `index-CSkFvs12.css`.
-Corrected public delivery remains pending; the earlier local checkpoint
+At that checkpoint corrected public delivery remained pending; the earlier local checkpoint
 below is retained as history, not the current entry.
 
 Compare is implemented directly between The look and Styles, with independent
