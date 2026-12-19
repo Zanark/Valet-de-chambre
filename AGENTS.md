@@ -4,6 +4,13 @@ This is a static TypeScript/Vite/Three.js application. Keep browser runtime code
 under `src`, tests under `tests`, public-safe static assets under `public`.
 No server, account, analytics, credentials, or remote AI is part of V1.
 
+The ongoing product inputs are owned garments and personal outfit ratings.
+Tools must derive useful output from those inputs without wear logging,
+laundry updates, weather answers or trip/inspiration/purchase questionnaires.
+A generated rotation is a suggestion, never proof of actual wear. Preserve
+legacy private records and photo overrides without requiring their upkeep;
+backup/recovery is optional maintenance, not a daily workflow.
+
 The inventory source is `src/wardrobe.ts`. Add only explicitly owned garments;
 reference-model accessories are not inventory. Garment colors and geometry are
 approximations. Never call this a body scan, accurate sizing, cloth simulation,

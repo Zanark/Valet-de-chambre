@@ -42,23 +42,23 @@ test('Tools give bounded controls and visual results distinct space rather than 
   }
 });
 
-test('Tools preserve real form groups, disclosure navigation and uncramped visual cards on small screens', async ({ page }) => {
+test('automatic Tools preserve complete imagery, disclosure navigation and uncramped visual cards on small screens', async ({ page }) => {
   await openTools(page);
   for (const size of [{ width: 390, height: 844 }, { width: 320, height: 568 }, { width: 844, height: 390 }]) {
     await page.setViewportSize(size);
     for (const theme of ['dark', 'light'] as const) {
       await setTheme(page, theme);
       await tool(page, 'board');
-      const image = page.locator('[data-piece="0"] img');
+      const image = page.locator('.automatic-board img').first();
       await image.evaluate(image => (image as HTMLImageElement).decode());
-      await expect(page.locator('#board-form')).toBeVisible();
-      expect(await page.locator('.board-stage').evaluate(element => element.clientWidth)).toBeGreaterThan(220);
+      await expect(page.locator('#board-form')).toHaveCount(0);
+      expect(await page.locator('.automatic-board').evaluate(element => element.clientWidth)).toBeGreaterThan(220);
       await bounds(page);
       await tool(page, 'daily');
       const card = page.locator('.tool-results .tool-card').first();
       await screen(page, card);
-      expect(await card.locator('.tool-look').evaluate(element => element.clientHeight)).toBeGreaterThanOrEqual(300);
-      expect(await card.locator('img').count()).toBe(2);
+      expect(await card.locator('.outfit-board').evaluate(element => element.clientHeight)).toBeGreaterThanOrEqual(600);
+      expect(await card.locator('img').count()).toBeGreaterThanOrEqual(2);
       await card.locator('img').evaluateAll(images => Promise.all(images.map(image => (image as HTMLImageElement).decode())));
       const painted = await card.evaluate(card => {
         const width = card.getBoundingClientRect().width;
@@ -70,6 +70,9 @@ test('Tools preserve real form groups, disclosure navigation and uncramped visua
       });
       expect(painted.width).toBeLessThanOrEqual(380);
       expect(painted.photos.every(photo => photo.width >= Math.min(180, painted.width * .55) && photo.fit === 'contain'), JSON.stringify({ size, theme, painted })).toBe(true);
+      await bounds(page);
+      await tool(page, 'purchase');
+      expect(await page.locator('.automatic-stats').evaluate(element => element.scrollWidth <= element.clientWidth)).toBe(true);
       await bounds(page);
       await tool(page, 'colour');
       await expect(page.locator('[data-palette]').first().locator('details')).not.toHaveAttribute('open');

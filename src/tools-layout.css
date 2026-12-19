@@ -123,3 +123,20 @@
   #tools-view .board-comparison .tool-look { height: 560px; grid-template-columns: 1fr; grid-template-rows: repeat(2, minmax(0, 1fr)); }
   #tools-view .tool-details summary { font-size: 20px; }
 }
+.automatic-tools .tool-content .tool-results{min-width:0}
+.automatic-tools .tool-content .tool-card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),380px));gap:28px;justify-content:start;align-items:start}
+.automatic-tools .tool-card{width:100%;max-width:380px;padding:20px;display:flex;flex-direction:column;gap:14px}
+.automatic-tools .tool-card>.eyebrow,.automatic-tools .tool-card>h4,.automatic-tools .tool-card>p{margin:0}
+.automatic-tools .tool-card .outfit-board{display:flex;flex-direction:column;gap:20px;padding:12px 0;background:transparent;color:var(--ink)}
+.automatic-tools .outfit-board .board-piece{position:static;transform:none;width:100%;height:auto;max-width:none;display:flex;flex-direction:column;align-items:center;gap:8px}
+.automatic-tools .tool-card .board-piece-photo{height:300px;aspect-ratio:auto;width:100%}
+.automatic-tools .board-piece-photo img{object-fit:contain}
+.automatic-tools .automatic-board{max-width:760px;margin:28px 0}
+.automatic-tools .automatic-board .outfit-board{background:transparent;color:var(--ink);gap:24px;padding:16px 0}
+.automatic-tools .automatic-board .score-pair{margin-top:20px}
+.automatic-tools .tool-pages{display:flex;align-items:center;flex-wrap:wrap;gap:16px;margin:28px 0;font:400 13px/1.6 var(--font-body)}
+.automatic-tools .automatic-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:20px;min-width:0;width:100%;max-width:1000px;margin:28px 0}
+.automatic-tools .automatic-stats p{display:flex;flex-direction:column;gap:8px;padding:20px;border:1px solid var(--line);margin:0}
+.automatic-tools .automatic-stats strong{font:400 40px/1.1 var(--font-display)}
+.automatic-tools .automatic-piece-list{display:flex;flex-wrap:wrap;gap:12px 28px;padding-left:20px;margin:24px 0}
+@media(max-width:600px){.automatic-tools .automatic-board .outfit-board{grid-template-columns:1fr}.automatic-tools .automatic-board .board-piece-photo{height:320px;aspect-ratio:auto}.automatic-tools .tool-content .tool-card-grid{gap:20px}.automatic-tools .tool-card{padding:16px}}

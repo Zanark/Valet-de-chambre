@@ -1,10 +1,11 @@
 # Valet de chambre workstreams
 
 Status: IN_PROGRESS
-Milestone: Workstream66 DONE: Tools5fb19f4/Pages50455517423 delivered locally/publicly;77 domains/all146 production/full146 hosted and21 actual-local/21 actual-public cases pass. Earlier failed hosted145/146 and stronger Favourite postcondition retained. Existing28 cargo pairs/global pose review and paused README/frozen editions remain separate
+Milestone: Workstream67 IN_PROGRESS: inventory-plus-ratings automation replaces manual diary/tool chores after explicit12:29 correction. Workstream66 Tools layout remains delivered as5fb19f4/Pages50455517423. Existing28 cargo pairs/global pose review and paused README/frozen editions remain separate
 Dependencies: None
 Purpose: Keep delivery, evidence and unfinished work visible.
 Tasks:
+- 67_TWO_INPUT_AUTOMATION.todo - Automatic suggestions, rotation, taste, small capsule and wardrobe insights from clothes/ratings only; no fabricated wear history.
 - 66_TOOLS_VISUAL_HIERARCHY.todo - Bounded controls/navigation, garment/palette-led results and native keyboard workspaces across Tools.
 - 65_SAVED_OUTFIT_CARDS.todo - Portrait-width Saved cards with one padded name/action row and native keyboard scrolling.
 - 64_TODAYS_PICK_LAYOUT.todo - Larger complete Today's Pick photo, structured recommendation and responsive keyboard-accessible reading.

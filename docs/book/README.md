@@ -6,7 +6,19 @@ Read [the last reviewed offline HTML edition](editions/v2-magazine/index.html) o
 [printable PDF](editions/v2-magazine/wardrobe-engineering.pdf). The
 [original V1 edition](editions/v1-reviewed/index.html) remains unchanged.
 
-The latest maintained-source addition in Chapter5/S88 traces the Tools pager's
+The latest maintained-source addition in Chapter5/S89 treats the owner's
+two-input limit as an architecture contract. Inventory and explicit ratings
+drive suggestions, while legacy chores remain preserved but inactive. A
+worked hem-rating case, advancing rotation, data-boundary diagram and
+backup thought experiment distinguish automation from invented actual wear.
+Build85 domains/all145 production browser identities pass; first38/39
+affected results and subsequent material, alias and keyboard corrections
+remain recorded. The protected local entry is switched without restarting
+its owner;43 affected actual-local cases pass. Hosted/public delivery remains
+pending. Frozen editions
+are unchanged.
+
+The preceding maintained-source addition in Chapter5/S88 traces the Tools pager's
 flattening through lost form/grid relationships into the rejected full-width
 view. Its worked card/painted-image example and short-window retry distinguish
 native control/result grouping from shrinking every picture. Workstream66

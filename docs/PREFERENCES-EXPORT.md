@@ -40,9 +40,10 @@ Format `valet-preference-handoff`, version1, deliberately differs from
   laundry, blocked pairs, skipped ideas, plans, capsules, reference swatches
   and revision. Stored photo bytes are optional.
 - `session`: this page's start time, main view/panel, search/category/mood,
-  locked garment, recommendation index and current random pick; tool tab,
-  board positions, comparison, diary filters, daily/inspiration/capsule/
-  purchase settings and results, current error/message and form snapshots.
+  locked garment, recommendation index and current random pick; current
+  automatic tool/input-policy marker, error/message and optional garment-photo
+  or backup/restore form snapshots. Superseded manual tool form drafts are
+  no longer collected; persisted legacy records above are still preserved.
 - `outfitChoices`: the current enumerated exact identities, including historical
   references and private aliases, with descriptive
   labels, current saved/rated/blocked state, favourite wear entry IDs,

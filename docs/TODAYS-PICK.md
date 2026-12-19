@@ -63,8 +63,10 @@ colour-reviewed pairing. Historical unconfirmed colours and withdrawn garments
 do not enter the pool.
 
 Personal **1 or 2 out of 5** is a hard exclusion. **Unrated, 3, 4 or 5** remains
-eligible, subject to laundry and explicit pairing blocks. There is no new
-5-over-3 weighting or invented aesthetic score. Both tops in a layer must be
+eligible. The19 December two-input correction retires laundry and explicit
+pairing blocks as active signals, preserving their data in backups. Higher
+personal ratings lead within the equally fresh/oldest pool; there is no
+invented aesthetic score. Both tops in a layer must be
 available. Styles, saved looks, the curated stylist and the separate practical
 Daily assistant remain browsable under their existing rules.
 

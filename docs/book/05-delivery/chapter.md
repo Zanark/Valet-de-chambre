@@ -7,7 +7,74 @@ This release chapter connects build output, hosting and evidence. You should be
 able to release a small inventory change without publishing private references
 or mistaking a green local build for a public website.
 
-## Preserve the relationships a layout is meant to teach
+## An input budget is an architecture boundary
+
+A beautifully laid-out diary still fails if its owner will never maintain it.
+The next explicit correction allows only clothes and outfit ratings as ongoing
+inputs. Retiring a form is therefore insufficient: old laundry and pairing
+blocks must stop quietly excluding outfits, without deleting their history.
+The new automatic read model separates these responsibilities. [S89]
+
+```mermaid
+flowchart TB
+  I["Owned inventory"] --> R["Conservative personal ranking"]
+  P["Explicit outfit ratings"] --> R
+  R --> V["For you / suggested rotation / small wardrobe"]
+  L["Legacy diary, laundry and plans"] --> B["Private backup and explicit restore"]
+  H["Issued suggestions, not wears"] --> T["Today's Pick freshness"]
+  R --> T
+```
+
+In the worked case, the tucked Henley receives1 while its untucked variant
+receives5. The first is excluded and the second can lead. Neither score
+implies that blue denim or brown fabric is universally disliked. Shared-piece
+evidence may tentatively reorder another unrated outfit, but cannot create
+a personal star rating or overwrite the authored fashion assessment.
+
+The rotation is another boundary: generating seven labels is not enough if
+every new date restarts at the first outfit. Diversify the eligible deck once
+per calculation, then advance its offset by calendar day. With unchanged
+inputs, tomorrow retains today's following suggestions. No diary write,
+forecast, cleanliness claim or inferred actual wear is involved.
+
+<a id="q5-two-inputs"></a>
+**Predict [q5-two-inputs]:** An older backup contains every garment in
+laundry but a valid5-star outfit. Should restoration silently produce an
+empty automatic wardrobe? Try the case before reading
+[the explanation](#a5-two-inputs).
+
+<a id="a5-two-inputs"></a>
+**Answer [a5-two-inputs]:** No. Preserve the laundry data in the backup, but
+exclude it from the active read model. Explicit ratings and issued-suggestion
+freshness still apply; unreadable ratings must pause suggestions rather than
+pretend that an unknown wardrobe is unrated. This is intentional retirement,
+not a data-loss migration. Return to [the question](#q5-two-inputs).
+
+The implementation and its qualification limits are recorded in
+`docs/AUTOMATIC-WARDROBE.md`. Its first changed-path run also shows why the
+input-model change does not remove layout obligations: the statistics grid
+still needs a bounded min-content width on a320px phone. [S89]
+
+Changed-condition retry: rate a historical alias5 while a different outfit
+has4, then give the first composition's current alias3. Within an equally
+fresh pool, the first should win initially and lose after that conflict.
+Reading only the displayed artwork key misses the original5; reading only
+the highest alias misses the later3. Today's Pick must reuse the conservative
+composition rating without changing either exact stored rating. The corrected
+real-key regression exposes this after an earlier145-case candidate passed;
+the application is rebuilt and requalified rather than inheriting those old
+passing bytes. A layer representation flag alone is not a canonical identity.
+[S89]
+
+Changed-condition retry: dislike the Pairings outfit while its rating dialog
+is open. Reordering removes the button that opened the dialog. A fallback
+must be the rendered workspace, not a `display:contents` wrapper that cannot
+receive focus. Conversely, when the original native button survives, retain
+its ordinary Tab order rather than assigning `tabindex=-1` indiscriminately.
+The same browser case checks both conditions; focusing a fallback and
+preserving sequential keyboard navigation are different invariants. [S89]
+
+## Historical layout: preserve the relationships a view is meant to teach
 
 Tools had valid controls and photographs, yet the owner's next screenshot
 showed a poor interface: full-display fields interrupted a small outfit board.

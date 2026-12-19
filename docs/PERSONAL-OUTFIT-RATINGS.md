@@ -20,16 +20,20 @@ The original implementation did not use personal scores in recommendations.
 The 18 December explicit follow-up now excludes 1–2-star owned looks from
 **Today's Pick**, keeps unrated/3–5 eligible and adds best-effort three-day
 variety. See [the current policy](TODAYS-PICK.md); authored changes are not
-newly executed qualification. AI scores, curated ranking and saved looks
-remain unchanged. The separate Daily assistant pairing block stays available.
+newly executed qualification. The19 December two-input correction additionally
+uses likes to order automatic tools and stylist suggestions, without changing
+authored scores/ranks or saved looks. Manual diary, laundry and questionnaire
+workflows are retired; legacy data remains in private backups. See
+[automatic tools](AUTOMATIC-WARDROBE.md) for the current model and qualification.
 Unknown half-sleeve garments and colours stay unknown, even when a reference
 receives five personal points.
 
 ## Identity, storage and recovery
 
 `life.ts` stores a bounded `ratings` object in the existing version-one private
-snapshot, mapping `outfitKey` to an integer from one through five. All 178
-compatible identities can be rated. A picture is not a suitable preference key:
+snapshot, mapping `outfitKey` to an integer from one through five. Supported
+identities can be rated; the comprehensive export enumerates the current set.
+A picture is not a suitable preference key:
 the unknown-colour layer and historical charcoal study can share one image
 while remaining different recorded combinations. Editing/removing one leaves
 the other alone. No garment, saved-outfit or wear-history identity changes.

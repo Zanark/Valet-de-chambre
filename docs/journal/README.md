@@ -5,7 +5,24 @@ It preserves the actual brief, attempts, failures, decisions and limits as a
 readable project story for later video-script research.
 
 Canonical editable input: [manuscript.json](manuscript.json).
-The working manuscript now contains ninety-one entries, edition
+The working manuscript now contains ninety-two entries, edition
+v74-the-wardrobe-should-not-be-homework. The newest scene follows the explicit
+clothes-and-ratings-only correction: no diary homework, no invented wear
+history, and no new weather, trip or purchase questionnaires. It explains
+conservative ratings, exact hems, advancing suggestions and preserved legacy
+data. First38/39 statistics overflow, date-label-only rotation and full54/56
+wallpaper/retired-control findings remain part of the story.85 domains pass;
+the superseded green candidate is not promoted after a real positive-alias
+preference regression. A later Edge pre-context exit remains unproven;
+controlled keyboard checks require the rendered Pairings workspace, not a
+non-painting wrapper. The final focus repair preserves surviving native buttons
+in Tab order. All145 production identities pass41/24/16/36/28 with no retries,
+skips or flakes. The qualified entry is promoted to protected localhost
+without restarting its owner;43 affected actual-local cases pass. Hosted/public
+delivery remains pending. No new frozen
+edition or human acceptance is claimed.
+
+The preceding ninety-one-entry source was edition
 v73-controls-support-the-pictures. The newest scene follows the explicit
 Tools-wide rejection: the pager removed form/grid relationships, so fields
 stretched while images stayed small. It records the Tools-only native

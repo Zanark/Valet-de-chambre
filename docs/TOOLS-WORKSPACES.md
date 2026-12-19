@@ -1,5 +1,10 @@
 # Let the tools support the wardrobe
 
+**Later product correction:** the19 December12:29 request retires the manual
+workflows described in this historical layout-release record. Current
+source uses [automatic tools](AUTOMATIC-WARDROBE.md) from clothes and ratings;
+the bounded native workspace remains, not the rejected chores.
+
 The owner's19 December11:01:41.427+05:30 screenshot shows the outfit board
 reduced to small pictures between controls spanning almost the entire display.
 The same layout mechanism affects the other Tools views, not only that board.

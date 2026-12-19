@@ -83,7 +83,8 @@ export async function tool(page: Page, id: string): Promise<void> {
 export async function openTools(page: Page): Promise<void> {
   await page.goto('./'); await enter(page);
   await page.locator('[data-nav=tools]').click();
-  await expect(page.locator('#board-top')).toHaveCount(1);
+  await expect(page.locator('#tools-view')).toHaveAttribute('aria-busy', 'false');
+  await expect(page.locator('.tool-content')).toBeVisible();
 }
 
 export async function bounds(page: Page): Promise<void> {

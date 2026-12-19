@@ -1,0 +1,24 @@
+# Only clothes and outfit ratings
+
+Status: IN_PROGRESS
+Milestone: Replace manual wardrobe chores with inventory-and-rating-driven tools
+Dependencies: Owned inventory, exact private outfit ratings, protected runtime and legacy backup compatibility
+Purpose: Apply the owner's19 December12:29:41.103+05:30 explicit correction: the only ongoing data supplied will be new clothes and outfit ratings. No wear diary, laundry updates, weather answers, trip planning or inspiration/purchase questionnaires may be required.
+Tasks:
+- Replace wear logging with a generated suggestion rotation, clearly not a record of actual wear.
+- Derive For you, taste summaries, an automatic small capsule and wardrobe coverage from owned inventory and personal outfit ratings.
+- Keep personal ratings separate from authored fashion scores; label shared-piece inference as tentative and preserve exact hem/layer identities.
+- Stop legacy diary, laundry, plans and blocked-list state influencing new automatic recommendations; preserve that data in private backups.
+- Retain optional garment-photo and backup/recovery maintenance, complete raster boards, visible failures and keyboard-responsive layouts.
+- Maintain technical-book/story-journal sources, verify application and real local/public delivery, and independently reconcile issue/Project completion.
+Acceptance criteria:
+- No routine manual forms beyond garment information and outfit ratings; tools produce useful initial output with zero ratings.
+- The site never infers that a recommendation was worn, that clothing is clean or that a trip has particular requirements.
+- Personal1-2-star looks remain excluded; likes rank ahead of tentative discovery without fabricating ratings or rewriting authored scores.
+- Legacy private records and photo overrides survive navigation, rating edits, backups and restoration.
+- Required build/domain/browser and actual hosted/local/public gates are recorded separately from owner appearance acceptance.
+Completion evidence: Automatic UI and ratings-only ordering implemented; build and85 domain cases pass. Final all145 production identities pass41/24/16/36/28, one worker and zero retries/skips/flakes;43 affected actual-local cases pass after650-file protected promotion without restarting its owner. Final entry SHA25611ed9ef93e20be178a2e205c4ac3fb2148fd0e2fc57332ad8f824a94e746d681. Preserve first38/39 statistics overflow, superseded date-label-only rotation,54/56 wallpaper/retired-control findings,60/61 obsolete photo-success fixture, unknown pre-context Edge exit, positive-alias ranking and failed non-rendered focus fallback. Final conservative aliases and fallback-only Tab guard covered. Hosted/public delivery pending; legacy data, exact hems/layers, photo overrides and storage boundaries remain covered.
+Completion log:
+- 2026-12-19,12:29:41.103+05:30 - Owner rejects manual diary/other tool chores and limits ongoing inputs to clothing and outfit ratings. Preserve old records without using them as automatic recommendation inputs. No request for actual-wear surveillance, external accounts, weather access or runtime AI is inferred.
+
+GitHub issue: https://github.com/Zanark/Valet-de-chambre/issues/66

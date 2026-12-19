@@ -1,7 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
 import { readFile } from 'node:fs/promises';
 import { initialLife, today, type LifeState } from '../../src/life';
-import { bounds, click, enter, fill, openOptions, select, tool } from './viewport-helpers';
+import { bounds, click, enter, openOptions, screen, select, tool } from './viewport-helpers';
 
 async function downloaded(page: Page) {
   const pending = page.waitForEvent('download');
@@ -25,7 +25,7 @@ async function stored(page: Page): Promise<LifeState> {
   }));
 }
 
-test('one private handoff combines exact ratings, saves, favourite wear, every private collection, settings and last-seen drafts', async ({ page }) => {
+test('one private handoff preserves exact ratings, saves, legacy collections, settings and optional garment-photo drafts', async ({ page }) => {
   const unknown = { topId: 'grey-ribbed', bottomId: 'black-cargos', layered: true };
   const charcoal = { ...unknown, shortSleeveColor: 'charcoal' as const };
   const a = 'grey-ribbed--black-cargos--reference', b = 'grey-ribbed--black-cargos--charcoal';
@@ -65,14 +65,11 @@ test('one private handoff combines exact ratings, saves, favourite wear, every p
   await page.locator('#search').fill('ribbed');
   await page.locator('[data-category=top]').click();
   await page.locator('[data-nav=tools]').click();
-  await fill(page, page.locator('#board-form [name=name]'), 'Unsaved board draft');
-  await tool(page, 'inspiration');
-  await fill(page, page.locator('#inspiration-form [name=brief]'), 'Unsaved reference brief');
-  await page.locator('#reference-form [name=photo]').setInputFiles({
+  await select(page, page.locator('#garment-photo-form [name=garment]'), 'grey-ribbed');
+  await (await screen(page, page.locator('#garment-photo-form [name=photo]'))).setInputFiles({
     name: 'pending-fixture.jpg', mimeType: 'image/jpeg', buffer: Buffer.from('UNSUBMITTED-PHOTO-CONTENTS'),
   });
   await tool(page, 'daily');
-  await select(page, page.locator('#daily-form [name=weather]'), 'rain');
   const before = await stored(page);
   const mainBefore = await page.evaluate(() => localStorage.getItem('valet-wardrobe-v1'));
   await openOptions(page);
@@ -86,11 +83,10 @@ test('one private handoff combines exact ratings, saves, favourite wear, every p
   expect(result.privacy.omittedPhotoKeys).toEqual(['wear:fixture']);
   expect(result.session.wardrobe).toMatchObject({ view: 'tools', search: 'ribbed', category: 'top' });
   expect(result.session.tools.activeTool).toBe('daily');
-  expect(result.session.tools.formDrafts['board-form']).toContainEqual(expect.objectContaining({ name: 'name', value: 'Unsaved board draft' }));
-  expect(result.session.tools.formDrafts['inspiration-form']).toContainEqual(expect.objectContaining({ name: 'brief', value: 'Unsaved reference brief' }));
-  expect(result.session.tools.formDrafts['daily-form']).toContainEqual(expect.objectContaining({ name: 'weather', value: 'rain' }));
-  expect(result.session.tools.formDrafts['daily-form']).toContainEqual(expect.objectContaining({ name: 'avoid', value: 'on', checked: true }));
-  expect(result.session.tools.formDrafts['reference-form'][0].value).toEqual([expect.objectContaining({ name: 'pending-fixture.jpg', bytes: 26 })]);
+  expect(result.session.tools).toMatchObject({ automatic: true, inputPolicy: 'owned-garments-and-outfit-ratings' });
+  expect(result.session.tools.formDrafts['garment-photo-form']).toContainEqual(expect.objectContaining({ name: 'garment', value: 'grey-ribbed' }));
+  expect(result.session.tools.formDrafts['garment-photo-form']).toContainEqual(expect.objectContaining({ name: 'photo', value: [expect.objectContaining({ name: 'pending-fixture.jpg', bytes: 26 })] }));
+  expect(Object.keys(result.session.tools.formDrafts).sort()).toEqual(['garment-photo-form', 'restore-form']);
   expect(result.outfitChoices.find((look: { key: string }) => look.key === a)).toMatchObject({ personalRating: 1, saved: true, favoriteWearEntryIds: ['wear-fixture'] });
   expect(result.outfitChoices.find((look: { key: string }) => look.key === b)).toMatchObject({ personalRating: 4, saved: true, favoriteWearEntryIds: [] });
   expect(result.outfitChoices).toHaveLength(517);

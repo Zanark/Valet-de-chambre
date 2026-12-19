@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { bounds, choosePieces, click, enter, openOptions, setTheme } from './viewport-helpers';
+import { bounds, choosePieces, click, enter, openOptions, screen, setTheme } from './viewport-helpers';
 
 async function material(page: Page) {
   return page.locator('.wardrobe').evaluate(element => {
@@ -558,8 +558,9 @@ test('cards, controls and preview use the same material without extra opaque fra
     expect(presentation.wall).not.toBe('#e9e8e3');
     if (theme === 'dark') expect(Number.parseInt(presentation.wall.slice(1, 3), 16)).toBeLessThan(140);
     await page.locator('[data-nav=tools]').click();
-    const field = page.locator('#board-top');
+    const field = page.locator('#garment-photo-form select');
     await expect(field).toBeAttached();
+    await screen(page, field);
     expect(await field.evaluate(element => getComputedStyle(element).backgroundColor)).toContain('rgba');
     await page.locator('.tabs [data-nav=studio]').click();
   }

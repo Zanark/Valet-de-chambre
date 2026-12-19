@@ -41,7 +41,7 @@ test('comparison shows exact unsupported layers as boards and preserves private 
   await (await screen(page, page.locator('#garment-photo-form input'))).setInputFiles(
     path.join(process.cwd(), 'public', 'editorial', 'garments', 'transparent', 'red-tee.webp'));
   await click(page, page.locator('#garment-photo-form button'));
-  await expect(page.locator('.tool-message')).toContainText('Changes kept');
+  await expect(page.locator('.tool-message')).toContainText('Garment photo kept in this browser.');
   await page.locator('.topbar [data-nav=studio]').click();
   await page.locator('button[data-panel=compare]').click();
   await expect(page.locator('#compare-left')).toHaveValue('red-tee--white-half-sleeve--black-cargos--layered');

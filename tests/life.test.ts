@@ -1,9 +1,34 @@
 import { describe, expect, it } from 'vitest';
-import { addWear, assessPurchase, buildCapsule, dailyLooks, initialLife, matchInspiration, outfitKey, rateOutfit, today, validateLife } from '../src/life';
+import { addWear, assessPurchase, buildCapsule, dailyLooks, initialLife, matchInspiration, outfitKey, pickForToday, rateOutfit, recordTodayPick, today, todayPickCandidates, validateLife } from '../src/life';
 import { historicalGarments, outfitImage, ownedCombinations, recommendations, wardrobe } from '../src/wardrobe';
 import { fashionReview } from '../src/fashion-score';
 
 describe('personal outfit ratings', () => {
+  it('uses ratings and issued-suggestion freshness, not legacy chores, for automatic picks', () => {
+    const state = initialLife(), original = todayPickCandidates(state);
+    state.laundry = wardrobe.map(garment => garment.id);
+    state.blocked = original.map(outfitKey);
+    state.plans = [{ ...original[0], date: '2030-01-01', note: 'Legacy plan' }];
+    expect(todayPickCandidates(state)).toEqual(original);
+    rateOutfit(state, original[1], 5);
+    expect(pickForToday(state, '2026-12-19', undefined, () => .5).look).toEqual(original[1]);
+    recordTodayPick(state, '2026-12-19', original[1]);
+    expect(pickForToday(state, '2026-12-19', undefined, () => .5).look).not.toEqual(original[1]);
+    rateOutfit(state, original[1], 1);
+    expect(todayPickCandidates(state).map(outfitKey)).not.toContain(outfitKey(original[1]));
+    expect(state.diary).toEqual([]);
+    expect(state.plans[0].note).toBe('Legacy plan');
+    const aliases = initialLife();
+    const canonical = original.find(look => ['grey-ribbed--black-cargos--reference', 'grey-ribbed--black-cargos--charcoal'].includes(outfitKey(look)))!;
+    const other = original.find(look => look.topId !== 'grey-ribbed')!;
+    const alias = outfitKey(canonical).endsWith('--charcoal')
+      ? 'grey-ribbed--black-cargos--reference' : 'grey-ribbed--black-cargos--charcoal';
+    aliases.ratings[alias] = 5;
+    rateOutfit(aliases, other, 4);
+    expect(pickForToday(aliases, '2026-12-19', undefined, () => .5).look).toEqual(canonical);
+    rateOutfit(aliases, canonical, 3);
+    expect(pickForToday(aliases, '2026-12-19', undefined, () => .5).look).toEqual(other);
+  });
   it('updates and removes exact identities without merging a shared image or changing recommendation policy', () => {
     const state = initialLife();
     const unknown = { topId: 'grey-ribbed', bottomId: 'black-cargos', layered: true };

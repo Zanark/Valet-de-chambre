@@ -242,7 +242,7 @@ app.innerHTML = `
   <dialog id="about-dialog" aria-labelledby="about-title"><button class="close-dialog" aria-label="Close information">&times;</button><div id="about-pages"><p class="eyebrow">A NOTE FROM THE EDITOR</p><h2 id="about-title">Your wardrobe.<br><em>A new perspective.</em></h2>
     <p>${wardrobe.length} owned pieces: ${wardrobe.filter(item => item.model === 'long-sleeve').length} long sleeves, white, charcoal and khaki-olive oversized waffle half sleeves, washed-blue and light-grey plain denim, black and olive-green cargos. The original five tops are L; subsequent tops and all lower sizes are unknown. Individual pieces have generated realistic garment-only product images, not actual garment photographs. The new trouser colours' complete outfit photographs and fashion assessments are not created yet. The previously inferred olive-green full sleeve remains withdrawn; that is not the owned olive half sleeve or trousers. Older private records remain readable.</p>
     <p>${fashionDirections.length} directions: ${fashionDirections.map(style => style.name).join(', ')}. Colour, trouser and tucked/untucked changes are variants, not new styles. ${pairingCount} of ${topCount * bottomCount} owned base pairs are current colour-reviewed picks; the others remain manual choices, not universally wrong outfits. Untucked variants have separate previews, assessments and personal ratings. Ranking, AI assessment and personal taste are independent; none is a scientific attractiveness measurement.</p>
-    <p>Today's Pick considers owned catalogue looks, including manual studies, both hems and owned layers. Personal 1–2-star ratings exclude a look; unrated and 3–5-star looks stay eligible subject to laundry and blocked pairings. Fresh looks take priority over those shown today or in the previous three calendar days. If all eligible choices were shown recently, the least-recent day is preferred and a repeat is labelled. History stays in this browser and private backups. Other historical colours and withdrawn ownership remain references. AI scores and saved looks are not rewritten.</p>
+    <p>Today's Pick uses owned catalogue looks and your outfit ratings, including manual studies, both hems and owned layers. Personal 1–2-star ratings exclude a look; unrated and 3–5-star looks stay eligible. Fresh looks take priority over those shown today or in the previous three calendar days, then higher personal ratings lead. If every eligible choice was shown recently, the least-recent day is preferred and a repeat is labelled. Issued suggestions are not wear records. No laundry, calendar or wear logging is required; legacy records remain in private backups but no longer guide suggestions. Other historical colours and withdrawn ownership remain references. AI scores and saved looks are not rewritten.</p>
     <p>Fashion scores are current AI-authored editorial assessments made in Copilot using a five-part 100-point rubric, not live inference or attractiveness percentages. Open the score on the outfit desk or random pick for the breakdown. Reference-only scores assess historical pictured studies, not proof that their outer was supplied. Scores do not automatically change recommendation eligibility or historical records.</p>
     <p>Each of the four style families has a distinct fictional adult Indian male model, not a personal likeness. The 57 owned compositions have paired 3:4 room photographs: a lettered magazine cover in the main preview and a clean photograph in galleries, Saved and Today's Pick. Supplied shirt references guide construction, including waffle texture on every half sleeve. Generated edits can change small details; colours, fabric, proportions and fit remain approximations, not photographs of your actual garments or try-ons. Shoes and furnishings are styling, not inventory. Historical unowned studies retain earlier art. Changing an outfit makes no generation calls. Source production used an image-generation tool, not local inference or verified free credits.</p>
     <p>3D remains parked. Colours, texture, cut and proportions are approximate; sizing remains deferred. Add actual garment photographs in Your tools for faithful references.</p>
@@ -480,9 +480,14 @@ function renderUncataloguedSelection(): void {
     : `${count} ${count === 1 ? 'piece' : 'pieces'} selected. Choose more pieces; select again to remove.`;
 }
 
+function recommendationChoices() {
+  const choices = recommendations(mood, locked);
+  return tools?.rankRecommendations(choices) ?? choices;
+}
+
 function renderRecommendation(): void {
   stylistPager?.dispose();
-  const choices = recommendations(mood, locked);
+  const choices = recommendationChoices();
   recommendationIndex = choices.length ? recommendationIndex % choices.length : 0;
   const look = choices[recommendationIndex];
   document.querySelector<HTMLButtonElement>('#try-look')!.disabled = !look;
@@ -786,7 +791,7 @@ document.querySelector('#random-pick')!.addEventListener('click', async () => {
     status.textContent = randomNotice;
     if (!look) {
       randomLook = undefined;
-      document.querySelector('#random-result')!.innerHTML = '<p>No eligible outfit right now. Unrated and 3–5-star looks can return when available; change a rating, return laundry or unblock a pairing. No 1–2-star outfit was substituted.</p>';
+      document.querySelector('#random-result')!.innerHTML = '<p>No eligible outfit right now. You can revise a rating in Your taste. No 1–2-star outfit was substituted, and no laundry or wear logging is required.</p>';
       document.querySelector('#random-photo')!.textContent = 'No eligible outfit to show.';
       updateWallpaper();
       document.querySelector<HTMLElement>('#random-open')!.hidden = true;
@@ -830,7 +835,7 @@ document.querySelector('#random-open')!.addEventListener('click', () => {
   heading.tabIndex = -1; heading.focus({ preventScroll: true });
 });
 document.querySelector('#try-look')!.addEventListener('click', () => {
-  const look = recommendations(mood, locked)[recommendationIndex];
+  const look = recommendationChoices()[recommendationIndex];
   if (look) { wear(look); notify(`Selected: ${look.title}.`); }
 });
 document.querySelector('#save-look')!.addEventListener('click', () => {
@@ -937,7 +942,7 @@ tools = new WardrobeTools(document.querySelector<HTMLElement>('#tools-view')!,
     if (ready) document.querySelector('#random-status')!.textContent = randomNotice;
     if (randomLook) {
       document.querySelector('#random-result .personal-rating')!.outerHTML = personalBadge(randomLook);
-      if (!tools?.eligibleForToday(randomLook)) document.querySelector('#random-status')!.textContent = [randomNotice, 'This previously shown look is excluded from future picks by your current ratings or availability.'].filter(Boolean).join(' ');
+      if (!tools?.eligibleForToday(randomLook)) document.querySelector('#random-status')!.textContent = [randomNotice, 'This previously shown look is excluded from future picks by your current outfit ratings.'].filter(Boolean).join(' ');
     }
   });
 setupPersonalRatings(app, () => tools, notify);

@@ -1,5 +1,6 @@
 import { describeOutfit, getGarment, hasOutfitArtwork, historicalGarments, outfitCombinations, outfitGarmentIds, outfitKey, outfitMode, outfitTuck, outfitUsesReference, recommendations, validOutfit, wardrobe, type Garment, type Mood, type Outfit, type Recommendation } from './wardrobe';
 export { outfitKey } from './wardrobe';
+import { wardrobeInsights } from './wardrobe-insights';
 
 export type WearEntry = Outfit & {
   id: string; date: string; occasion: string; note: string;
@@ -100,10 +101,10 @@ const ownedPicks = [...new Map(outfitCombinations().filter(look => !outfitUsesRe
   .map(look => [pickIdentity(look), look])).values()].map(describeOutfit);
 
 export function todayPickCandidates(state: LifeState): Recommendation[] {
-  const excluded = new Set([...state.blocked, ...Object.entries(state.ratings)
-    .filter(([, rating]) => rating <= 2).map(([key]) => key)].map(key => ownedPickAliases.get(key)));
-  return ownedPicks.filter(look => !excluded.has(pickIdentity(look))
-    && outfitGarmentIds(look).every(id => !state.laundry.includes(id)));
+  const order = new Map(wardrobeInsights(state.ratings).filter(entry => !entry.excluded)
+    .map((entry, index) => [entry.key, index]));
+  return ownedPicks.filter(look => order.has(pickIdentity(look)))
+    .sort((a, b) => order.get(pickIdentity(a))! - order.get(pickIdentity(b))!);
 }
 
 function recentPickHistory(state: LifeState, date: string): LifeState['recommendationHistory'] {
@@ -135,6 +136,10 @@ export function pickForToday(state: LifeState, date: string, previous?: Outfit, 
   }
   const draw = random();
   if (!Number.isFinite(draw) || draw < 0 || draw >= 1) throw new Error('The outfit draw must be between zero and one.');
+  const preferences = new Map(wardrobeInsights(state.ratings).map(entry => [entry.key, entry.rating]));
+  const preference = (look: Outfit) => Math.max(3, preferences.get(pickIdentity(look)) ?? 3);
+  const highest = Math.max(...pool.map(preference));
+  pool = pool.filter(look => preference(look) === highest);
   return { look: pool[Math.floor(draw * pool.length)], repeated: !fresh.length };
 }
 

@@ -1,6 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
 import { readFile } from 'node:fs/promises';
-import { bounds, click, enter, fill, openOptions, openStyle, screen, tool } from './viewport-helpers';
+import { bounds, click, enter, openOptions, openStyle, screen, tool } from './viewport-helpers';
+import { restoreLegacyOutfit } from './private-fixtures';
 
 const current = (page: Page) => page.locator('#look-rating button.personal-rating');
 const dialog = (page: Page) => page.locator('#personal-rating-dialog');
@@ -56,13 +57,10 @@ test('Skater olive previews preserve charcoal and keep exact scores, saves and r
   expect(buttonBounds!.x + buttonBounds!.width).toBeLessThanOrEqual(320);
   expect(buttonBounds!.height).toBeGreaterThanOrEqual(44);
   await page.setViewportSize({ width: 1440, height: 1100 });
-  await page.locator('[data-nav=tools]').click(); await tool(page, 'diary');
-  await fill(page, page.locator('#diary-form [name=date]'), '2020-01-01');
-  await click(page, page.getByRole('button', { name: 'Log this wear', exact: true, includeHidden: true }));
-  await click(page, page.getByRole('button', { name: 'Edit entry', exact: true, includeHidden: true }));
-  await expect(page.locator('#diary-form [name=shortSleeveColor]')).toHaveValue('light-olive');
-  await (await screen(page, page.locator('#diary-form [name=bottomId]'))).selectOption('blue-jeans');
-  await click(page, page.getByRole('button', { name: 'Update wear entry', exact: true, includeHidden: true }));
+  await page.locator('[data-nav=tools]').click();
+  await restoreLegacyOutfit(page, { topId: 'white-tee', bottomId: 'blue-jeans', shortSleeveColor: 'light-olive', layered: true }, 'Preserved olive-layer fixture');
+  await tool(page, 'board');
+  await expect(page.locator('.automatic-board [data-board-piece=olive-half-sleeve]')).toHaveCount(1);
   await openOptions(page);
   await page.locator('#export-data').click();
   const pending = page.waitForEvent('download');
@@ -73,11 +71,7 @@ test('Skater olive previews preserve charcoal and keep exact scores, saves and r
   expect(exported.privateTools.diary[0]).toMatchObject({ topId: 'white-tee', bottomId: 'blue-jeans', shortSleeveColor: 'light-olive', layered: true });
   expect(exported.session.wardrobe.outerByStyle).toEqual({ grunge: 'light-olive' });
   await page.keyboard.press('Escape');
-  await click(page, page.getByRole('button', { name: 'Edit entry', exact: true, includeHidden: true }));
-  await (await screen(page, page.locator('#diary-form [name=topId]'))).selectOption('grey-ribbed');
-  await expect(page.locator('#diary-form [name=shortSleeveColor]')).toHaveValue('');
-  await expect(page.locator('#diary-form [name=layered]')).toHaveValue('');
-  await click(page, page.getByRole('button', { name: 'Update wear entry', exact: true, includeHidden: true }));
+  await expect(page.locator('#diary-form,#plan-form')).toHaveCount(0);
 });
 
 test('personal ratings edit, cancel, remove and persist across random and reopened saved outfits independently of AI', async ({ page }) => {
@@ -154,7 +148,7 @@ test('one layered style keeps cargo and denim ratings, saves and AI scores indep
   }
 });
 
-test('untucked Henley has its own image, rating and save and survives diary, calendar and comprehensive export', async ({ page }) => {
+test('untucked Henley keeps its exact image, rating and save while legacy records survive comprehensive export', async ({ page }) => {
   await page.goto('./'); await enter(page); await expect(current(page)).toBeEnabled();
   const base = 'brown-waffle--blue-jeans';
   for (const index of [0, 1]) {
@@ -172,20 +166,7 @@ test('untucked Henley has its own image, rating and save and survives diary, cal
   await page.reload(); await enter(page); await expect(current(page)).toContainText('5/5');
   await expect(page.locator('#current-description')).toContainText('Untucked');
   await page.locator('[data-nav=tools]').click();
-  await fill(page, page.locator('#board-form input'), 'Untucked fixture');
-  await click(page, page.locator('#board-form button'));
-  await tool(page, 'diary');
-  await expect(page.locator('#diary-form [name=tuck]')).toHaveValue('untucked');
-  await fill(page, page.locator('#diary-form [name=date]'), '2020-01-01');
-  await click(page, page.getByRole('button', { name: 'Log this wear', exact: true, includeHidden: true }));
-  await click(page, page.getByRole('button', { name: 'Edit entry', exact: true, includeHidden: true }));
-  await expect(page.locator('#diary-form [name=tuck]')).toHaveValue('untucked');
-  await fill(page, page.locator('#diary-form textarea'), 'Still untucked.');
-  await click(page, page.getByRole('button', { name: 'Update wear entry', exact: true, includeHidden: true }));
-  await tool(page, 'daily');
-  await fill(page, page.locator('#plan-form [name=date]'), '2030-01-01');
-  await click(page, page.locator('#plan-form button'));
-  await expect(page.locator('.tool-message')).toHaveText('Changes kept in this browser.');
+  await restoreLegacyOutfit(page, { topId: 'brown-waffle', bottomId: 'blue-jeans', tuck: 'untucked' }, 'Still untucked.');
   await openOptions(page);
   await page.locator('#export-data').click();
   const pending = page.waitForEvent('download');
@@ -206,7 +187,7 @@ test('untucked Henley has its own image, rating and save and survives diary, cal
   await useSaved(page, `${base}--untucked`); await expect(current(page)).toContainText('5/5');
 });
 
-test('confirmed charcoal half sleeves keep their owned score, rating and diary separate from historical references', async ({ page }) => {
+test('confirmed charcoal half sleeves keep owned scores, ratings and preserved legacy records separate from references', async ({ page }) => {
   const legacyKey = 'reference-short-tee--blue-jeans--charcoal';
   await page.addInitScript(() => {
     if (!localStorage.getItem('valet-wardrobe-v1')) {
@@ -262,13 +243,7 @@ test('confirmed charcoal half sleeves keep their owned score, rating and diary s
   await expect(page.locator('#fashion-dialog .score-basis')).toHaveText('Owned pairing / AI editorial');
   await page.getByRole('button', { name: 'Close score', exact: true }).click();
   await page.locator('[data-nav=tools]').click();
-  await tool(page, 'diary');
-  await fill(page, page.locator('#diary-form [name=date]'), '2020-01-01');
-  await click(page, page.getByRole('button', { name: 'Log this wear', exact: true, includeHidden: true }));
-  await click(page, page.getByRole('button', { name: 'Edit entry', exact: true, includeHidden: true }));
-  await expect(page.locator('#diary-form [name=tuck]')).toHaveValue('tucked');
-  await fill(page, page.locator('#diary-form textarea'), 'Owned half sleeve, tucked.');
-  await click(page, page.getByRole('button', { name: 'Update wear entry', exact: true, includeHidden: true }));
+  await restoreLegacyOutfit(page, { topId: 'charcoal-half-sleeve', bottomId: 'blue-jeans', tuck: 'tucked' }, 'Owned half sleeve, tucked.');
   await openOptions(page);
   await page.locator('#export-data').click();
   const pending = page.waitForEvent('download');

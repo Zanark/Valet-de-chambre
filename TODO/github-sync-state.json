@@ -455,6 +455,13 @@
       "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhS8utE",
       "bodyHash": "0d7af13b2f73ad07cfc1670bbac4671fcb3332902c8ad9fb231473d0af8b6f6a",
       "status": "Done"
+    },
+    "67_TWO_INPUT_AUTOMATION.todo": {
+      "issue": "https://github.com/Zanark/Valet-de-chambre/issues/66",
+      "number": 66,
+      "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhS9ZHM",
+      "bodyHash": "e0b261422911b7f77d276b80bbe39d27e561eabf76c0c34114e0d954774306a0",
+      "status": "In Progress"
     }
   },
   "project": {

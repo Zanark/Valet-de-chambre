@@ -75,7 +75,7 @@ export function setupPersonalRatings(root: HTMLElement, store: () => RatingStore
     host = button.closest('#look-rating, #recommendation, #random-result, #saved-grid, #tools-view');
     dialog.dataset.outfit = outfitKey(look);
     dialog.querySelector('#personal-rating-look')!.textContent = outfitLabel(look);
-    dialog.querySelector('#personal-rating-scope')!.textContent = "Personal preference: 1-2 stars excludes this owned look from Today's Pick; unrated and 3-5-star looks stay eligible. AI scores, curated ranking and saved looks are unchanged."
+    dialog.querySelector('#personal-rating-scope')!.textContent = "Personal preference: 1-2 stars excludes this owned look from Today's Pick and automatic suggestions; unrated and 3-5-star looks stay eligible. Likes guide personal ordering; shared-piece suggestions remain tentative. AI scores, authored ranks and saved looks are unchanged."
       + (outfitUsesReference(look) ? ' This historical illustration remains a reference, independent of the separately confirmed owned charcoal half sleeve.' : '');
     status.hidden = true; reflect();
     if (store()?.ratingFor(look).temporary) report('Private storage is unavailable or has unsaved changes. Ratings are for this visit only until a save succeeds. Keep a private tools backup.', true);
@@ -94,6 +94,11 @@ export function setupPersonalRatings(root: HTMLElement, store: () => RatingStore
   dialog.addEventListener('close', () => {
     const replacement = host?.querySelectorAll<HTMLButtonElement>(`button[data-personal-rating="${CSS.escape(dialog.dataset.outfit!)}"]`);
     const target = origin?.isConnected ? origin : [...replacement ?? []].find(button => button.checkVisibility());
-    target?.focus({ preventScroll: true });
+    const destination = target ?? host?.querySelector<HTMLElement>('.tool-content')
+      ?? host?.closest<HTMLElement>('#stylist-pages') ?? host;
+    if (destination instanceof HTMLElement) {
+      if (!target && !destination.hasAttribute('tabindex')) destination.tabIndex = -1;
+      destination.focus({ preventScroll: true });
+    }
   });
 }
