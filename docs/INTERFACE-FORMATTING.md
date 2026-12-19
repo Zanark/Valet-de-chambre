@@ -139,3 +139,18 @@ checks do not substitute for fresh screenshot inspection or owner acceptance.
 The technical-book chapter and separate newest-first journal are maintained
 sources. Existing frozen editions and the paused showcase remain unchanged,
 not relabelled as newly rendered or visually reviewed publications.
+
+## Owner correction: inspect inside an image's clipping boundary
+
+At17:22:37.978+05:30 on19 December, the owner rejects Compare's apparently
+zoomed photographs. The preceding833-visit census did not check each image
+box against its internally clipping ancestor. Existing decoding and outer
+bounds checks therefore did not establish complete Compare photographs.
+The prior release evidence remains historical; it is not acceptance of this
+layout or proof that this image-content condition passed.
+
+Actual ultrawide measurements find a1464.66px image/grid item inside a660px
+clipping parent, even with `object-fit:contain`. Workstream70 introduces
+bounded portrait frames and an old-build-failing inner-containment regression.
+See [the Compare correction](OUTFIT-COMPARISON.md#a-complete-photograph-not-a-cropped-grid-track)
+for the cause, changed condition, actual checks and release boundary.

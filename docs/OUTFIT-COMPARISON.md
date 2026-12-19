@@ -114,3 +114,49 @@ The bounded three-resource readback is not a whole hosted-artifact audit.
 Both failed attempts atf4e6fff remain in the history above.
 No new human image inspection or owner acceptance is claimed. Frozen
 book/journal editions and the paused showcase README remain unchanged.
+
+## A complete photograph, not a cropped grid track
+
+The owner's19 December17:22:37.978+05:30 correction rejects the huge,
+close-cropped Compare pictures. This also exposes a gap in the later general
+formatting census: an image can decode, use `object-fit:contain` and avoid
+document overflow while its own frame is clipped internally.
+
+At2457x1200, actual localhost has a660px-high `.compare-art`, but its grid
+item and image are1464.66px high. The1098.5px-wide portrait contributes its
+intrinsic minimum to an automatically sized grid track. The clipping parent
+then hides most of the photograph. `contain` fits the source into the wrong
+large image box; it does not fit that box into its ancestor.
+
+The owning CSS now gives each editorial a3:4 frame, no wider than its side,
+36% of viewport height or450px. Its height follows that ratio: at most48% of
+viewport height and600px. Only the image inside that allocated frame is
+absolutely positioned and contained. Garment-board pieces remain in ordinary
+flow. Both sides retain equal columns and a gutter; the centred workspace
+stops growing at1200px instead of stretching two cards across an ultrawide
+screen. Native scrolling, complete source content, independent selectors,
+Swap, board/private-photo display and explicit failures remain.
+
+The new regression decodes both actual editorials and checks each frame and
+image rectangle against its clipping ancestor, portrait ratio, bounded scale,
+separation and common vertical alignment. Its seven sizes include the owner's
+ultrawide case plus desktop, tablet, phone and short landscape, in both themes.
+It fails the actual old build on the inner-frame bottom, then passes the
+candidate. The first combined run passes the four existing Compare cases but
+exhausts the new fourteen-state case's30-second total budget during real theme
+transitions. Its90-second matrix budget leaves all assertion limits intact;
+the case passes in35.345 seconds. Build and85 domains pass. All156 exact
+listed browser identities then pass together against the compiled candidate
+in774.143 seconds, one worker and zero retries/skips/flakes. The unchanged
+833-visit general census also passes; the new assertion supplies the previously
+missing inner-image contract rather than borrowing that census as proof.
+
+At17:45:07.818545+05:30, all650 files are verified before an assets-first atomic
+local entry switch, preserving684 older resources and owner process31620.
+Five actual-local Compare workflows pass51.380 seconds, including the complete
+seven-size/two-theme framing matrix. Entry `0821a278...`, unchanged JS content
+`60517163...` and corrected CSS `5b4c789c...` match both local hostnames.
+Actual hosted/public delivery remains pending at this source checkpoint.
+Workstream70 records those outcomes only after observed.
+No new raster, source-photo edit, generation credit or owner appearance
+acceptance is implied.

@@ -51,6 +51,42 @@ The census and existing workflow tests qualify declared geometry and behavior,
 not an unseen screenshot or the owner's aesthetic acceptance. Keep the
 [coverage and limitation receipt](../../INTERFACE-FORMATTING.md) with the source.
 
+## Containment has more than one boundary
+
+The next owner correction makes the previous limit concrete. Compare's images
+look zoomed in even though their CSS already says `object-fit:contain`.
+At2457x1200, a1098.5px-wide portrait and its grid frame grow to1464.66px,
+while their clipping parent remains660px high. The image is contained inside
+its own large box; that box is not contained inside the visible parent. Neither
+successful decoding nor a document-width check answers that question. [S92]
+
+Allocate the frame before fitting the image. Compare now derives a3:4
+portrait from the smaller of its available side width,36% of viewport height
+and450px. Its corresponding height cannot exceed48% of the viewport or600px.
+The image is absolutely positioned only inside this explicitly allocated
+frame. This differs from the earlier broken garment board: those garment
+pieces need normal flow to establish their shared content height.
+
+For a changed-condition example, suppose a phone side provides100px for the
+picture. The frame becomes100 by133.33px rather than retaining a desktop-sized
+track behind a small clipping window. `contain` can then preserve the complete
+source, and the two independently selected pictures remain side by side.
+The regression checks the inner image and frame against their actual clipping
+ancestor, along with scale, ratio, alignment and separation. It fails the old
+ultrawide build before the correction.
+
+<a id="q5-compare-containment"></a>
+**Predict [q5-compare-containment]:** Why can `object-fit:contain` pass while a
+660px-high comparison visibly cuts off a portrait? Which rectangles must the
+regression compare?
+
+<a id="a5-compare-containment"></a>
+**Answer [a5-compare-containment]:** `contain` governs the source inside the
+image element, not the element inside an ancestor. Compare the image and its
+frame to the clipping parent's four edges; then verify the source fitting
+mode and intended scale. An automatic grid track can otherwise retain the
+portrait's larger intrinsic height. [Return to the question](#q5-compare-containment).
+
 ## A loaded image is not necessarily a visible garment
 
 The unpictured white/grey tucked selection had valid product URLs, decoded

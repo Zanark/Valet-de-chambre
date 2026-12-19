@@ -1,0 +1,29 @@
+# Complete photographs in Compare
+
+Status: IN_PROGRESS
+Milestone: Two complete, comfortably scaled photographs visible side by side
+Dependencies: Existing Compare selectors, editorial routing and photographic boards
+Purpose: Correct the owner's rejected zoomed-in Compare photos without generating new images or changing either outfit.
+Tasks:
+- Reproduce actual inner-image clipping, not just outer viewport overflow.
+- Bound portrait frames and workspace width while retaining complete source images, a comfortable gutter and independent choices.
+- Preserve board/private-photo fallback, visible failures, keyboard controls, responsive themes and current outfit data.
+- Add a regression that fails the actual old build; maintain book, story journal, tracking and verified authorized delivery.
+Acceptance criteria:
+- Both complete model photographs fit inside their actual frames without cropping, stretching or oversized grid tracks.
+- Wide, tablet, phone and short-window comparisons keep left/right columns and proportionate pictures.
+- Existing selectors, Swap, model/board display and failure recovery remain usable.
+- Build, domain tests, browser suite and observed delivery pass; automated geometry is not fresh human image review.
+Completion evidence: Local qualified: build/85 domains/all156 exact production together774.143s and five actual-local Compare51.380s pass, zero retries/skips/flakes. Original833-visit census retained; new inner-image assertion fails actual old build.650 files atomically promoted preserving684 resources/owner31620. Hosted/public delivery pending; no fresh image inspection or owner acceptance.
+Completion log:
+- 2026-12-19,17:46:47.7675589+05:30 - Full156 exact identities pass together
+  774.143s, one worker/no retries/skips/flakes.650-file guarded atomic
+  switch17:45:07.818545 preserves684 resources/owner31620; both hostnames
+  match entry0821a278/JS60517163/CSS5b4c789c. Five actual-local cases
+  pass51.380s. Preserve first wrong entrance probe and first4/5 focused
+  result:14-state matrix exceeds30-second total during theme transitions;
+  unchanged assertions pass35.345s with90-second total. Actual public
+  delivery remains pending, so workstream/issue/Project stay In Progress.
+- 2026-12-19,17:22:37.978+05:30 - Owner rejects huge cropped Compare pictures and requests a complete zoomed-out view. Actual2457x1200 measurement finds a660px clipping parent around a1464.66px frame/image despite object-fit:contain; the source itself is not zoomed or regenerated.
+
+GitHub issue: https://github.com/Zanark/Valet-de-chambre/issues/69

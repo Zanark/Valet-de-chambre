@@ -90,3 +90,50 @@ test('two comparison columns and all controls remain reachable on narrow and sho
     }
   }
 });
+
+test('comparison shows complete uncropped photographs at a bounded scale on wide, narrow and short screens', async ({ page }) => {
+  test.setTimeout(90_000);
+  await page.goto('./'); await enter(page);
+  await page.locator('button[data-panel=compare]').click();
+  await page.locator('#compare-left').selectOption('white-tee--black-cargos--tucked');
+  await page.locator('#compare-right').selectOption('lilac-tee--blue-jeans--tucked');
+  for (const viewport of [
+    { width: 2457, height: 1200 }, { width: 1440, height: 1100 },
+    { width: 1024, height: 768 }, { width: 768, height: 1024 },
+    { width: 390, height: 844 }, { width: 320, height: 568 }, { width: 844, height: 390 },
+  ]) {
+    await page.setViewportSize(viewport);
+    for (const theme of ['light', 'dark'] as const) {
+      await setTheme(page, theme);
+      const photos = page.locator('.compare-art>.image-frame>img');
+      await photos.evaluateAll(async images => Promise.all(images.map(image => (image as HTMLImageElement).decode())));
+      const frames = await photos.evaluateAll(images => images.map(image => {
+        const art = image.closest('.compare-art')!.getBoundingClientRect();
+        const frame = image.parentElement!.getBoundingClientRect();
+        const photo = image.getBoundingClientRect();
+        const styles = getComputedStyle(image);
+        return {
+          art: { left: art.left, right: art.right, top: art.top, bottom: art.bottom },
+          frame: { left: frame.left, right: frame.right, top: frame.top, bottom: frame.bottom },
+          photo: { left: photo.left, right: photo.right, top: photo.top, bottom: photo.bottom },
+          width: frame.width, height: frame.height, fit: styles.objectFit,
+        };
+      }));
+      expect(frames).toHaveLength(2);
+      for (const frame of frames) {
+        expect(frame.fit).toBe('contain');
+        for (const box of [frame.frame, frame.photo]) {
+          expect(box.left).toBeGreaterThanOrEqual(frame.art.left - 1);
+          expect(box.right).toBeLessThanOrEqual(frame.art.right + 1);
+          expect(box.top).toBeGreaterThanOrEqual(frame.art.top - 1);
+          expect(box.bottom).toBeLessThanOrEqual(frame.art.bottom + 1);
+        }
+        expect(frame.height).toBeLessThanOrEqual(Math.min(viewport.height * .48, 600) + 1);
+        expect(Math.abs(frame.width / frame.height - .75)).toBeLessThan(.01);
+      }
+      expect(frames[0].frame.right).toBeLessThan(frames[1].frame.left);
+      expect(frames[0].frame.top).toBeCloseTo(frames[1].frame.top);
+      expect((await page.locator('#outfit-compare').boundingBox())!.width).toBeLessThanOrEqual(1200);
+    }
+  }
+});
