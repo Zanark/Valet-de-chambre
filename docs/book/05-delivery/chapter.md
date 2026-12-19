@@ -7,6 +7,62 @@ This release chapter connects build output, hosting and evidence. You should be
 able to release a small inventory change without publishing private references
 or mistaking a green local build for a public website.
 
+## Compare a possibility without wearing it
+
+The owner asked for two outfits, left and right, in a tab between The look
+and Styles. The important boundary is not the extra column: comparing a
+possibility must not change the outfit already selected elsewhere. Two
+independent recipe references belong to the comparison workspace; the
+persisted outfit still belongs to the main studio. [S84]
+
+```mermaid
+flowchart TD
+  A[Existing205 recipe descriptions] --> B[Left selected recipe]
+  A --> C[Right selected recipe]
+  B --> D[Render left result only]
+  C --> E[Render right result only]
+  F[Shared editorials and private-aware garment boards] --> D
+  F --> E
+  G[Main studio outfit and saved preferences] -. unchanged .-> H[Read-only comparison boundary]
+  D --> H
+  E --> H
+```
+
+Start with white full sleeves and black cargos in the main studio. Open
+Compare: that recipe is on the left, while the right begins with a different
+pictured garment set. Change only the right to red full sleeves beneath
+white half sleeves. The right now shows its three exact garment pictures
+and the missing-editorial label. The left image node and the saved studio
+outfit remain unchanged. A comparison is useful even when one recipe has
+no legacy save/model identity.
+
+Only the selected side is rerendered on a selector change. Opening the tab
+constructs the workspace lazily; its205 options are metadata, not205 mounted
+previews. With at most K=3 pieces per board, a side update renders O(K)
+pieces, although finding its recipe currently scans the fixed N=205 list.
+This keeps the implementation simple without calling the lookup constant-time.
+
+Changed-condition retry: upload a private photograph of the red shirt and
+return. The board refreshes through the live private-photo callback while
+both selected recipes remain intact. An existing fictional model editorial
+does not acquire that private photograph; selecting Garment boards makes
+the product-based comparison explicit. Tab changes retain choices for this
+page, while reload begins a new comparison rather than writing another
+private preference.
+
+<a id="q5-comparison-state"></a>
+**Q5-comparison-state:** Why not reuse the main studio's outfit selection
+for the right selector and restore it when leaving Compare?
+[Try before reading the explanation.](#a5-comparison-state)
+
+<a id="a5-comparison-state"></a>
+**A5-comparison-state:** Intermediate selections could already persist,
+alter other panels or fail to represent unsupported recipes. Restoration
+would be a fragile rollback, not independence. Separate transient recipe
+references leave the studio untouched throughout. The browser case checks
+exact saved bytes and the opposite image node, not merely two final captions.
+[Return to the question.](#q5-comparison-state)
+
 ## Make every recipe visible without generating every photograph
 
 What does complete visual coverage cost when the ingredients already exist?

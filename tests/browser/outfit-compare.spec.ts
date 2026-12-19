@@ -1,0 +1,92 @@
+import path from 'node:path';
+import { expect, test } from '@playwright/test';
+import { bounds, click, enter, screen, select, setTheme } from './viewport-helpers';
+
+test('Compare sits between The look and Styles and changes only the chosen side without saving an outfit', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('valet-wardrobe-v1', JSON.stringify({
+    outfit: { topId: 'white-tee', bottomId: 'black-cargos' }, saved: [], theme: 'dark',
+  })));
+  await page.goto('./'); await enter(page);
+  await expect(page.locator('#outfit-compare img')).toHaveCount(0);
+  const tabs = await page.locator('.panel-tabs button').evaluateAll(nodes => nodes.map(node => (node as HTMLElement).dataset.panel));
+  expect(tabs.slice(tabs.indexOf('preview'), tabs.indexOf('preview') + 3)).toEqual(['preview', 'compare', 'combinations']);
+  const previous = await page.evaluate(() => localStorage.getItem('valet-wardrobe-v1'));
+  await page.getByRole('button', { name: 'Compare', exact: true }).click();
+  await expect(page.locator('#compare-left')).toHaveValue('white-tee--black-cargos--tucked');
+  await expect(page.locator('#compare-left option')).toHaveCount(205);
+  const leftImage = (await page.locator('#compare-left-result img').elementHandle())!;
+  await page.locator('#compare-right').selectOption('lilac-tee--blue-jeans--tucked');
+  expect(await leftImage.evaluate(node => node.isConnected &&
+    node === document.querySelector('#compare-left-result img'))).toBe(true);
+  await page.locator('[data-panel=combinations]').click();
+  await page.locator('button[data-panel=compare]').click();
+  await expect(page.locator('#compare-right')).toHaveValue('lilac-tee--blue-jeans--tucked');
+  await page.locator('#compare-swap').focus(); await page.keyboard.press('Enter');
+  await expect(page.locator('#compare-left')).toHaveValue('lilac-tee--blue-jeans--tucked');
+  await expect(page.locator('#compare-right')).toHaveValue('white-tee--black-cargos--tucked');
+  await page.locator('#compare-right').selectOption('lilac-tee--blue-jeans--tucked');
+  await expect(page.locator('#compare-status')).toContainText('Same outfit');
+  expect(await page.evaluate(() => localStorage.getItem('valet-wardrobe-v1'))).toBe(previous);
+});
+
+test('comparison shows exact unsupported layers as boards and preserves private photo overrides after revisiting', async ({ page }) => {
+  await page.goto('./'); await enter(page);
+  await page.locator('button[data-panel=compare]').click();
+  await page.locator('#compare-left').selectOption('red-tee--white-half-sleeve--black-cargos--layered');
+  await expect(page.locator('#compare-left-result .compare-kind')).toContainText('model editorial not created');
+  expect(await page.locator('#compare-left-result [data-board-piece]').evaluateAll(nodes =>
+    nodes.map(node => (node as HTMLElement).dataset.boardPiece))).toEqual(['red-tee', 'white-half-sleeve', 'black-cargos']);
+  await page.locator('[data-nav=tools]').first().click();
+  await select(page, page.locator('#garment-photo-form select'), 'red-tee');
+  await (await screen(page, page.locator('#garment-photo-form input'))).setInputFiles(
+    path.join(process.cwd(), 'public', 'editorial', 'garments', 'transparent', 'red-tee.webp'));
+  await click(page, page.locator('#garment-photo-form button'));
+  await expect(page.locator('.tool-message')).toContainText('Changes kept');
+  await page.locator('.topbar [data-nav=studio]').click();
+  await page.locator('button[data-panel=compare]').click();
+  await expect(page.locator('#compare-left')).toHaveValue('red-tee--white-half-sleeve--black-cargos--layered');
+  await expect(page.locator('#compare-left-result [data-board-piece=red-tee] img')).toHaveAttribute('src', /^data:image\/jpeg;base64,/);
+  await page.locator('#compare-display').selectOption('board');
+  await expect(page.locator('#compare-right-result .outfit-board')).toHaveCount(1);
+});
+
+test('failed comparison images stay explicit and garment boards remain available without substituting another outfit', async ({ page }) => {
+  await page.goto('./'); await enter(page);
+  await page.route('**/editorial/**', route => route.abort());
+  await page.locator('button[data-panel=compare]').click();
+  await page.locator('#compare-left').selectOption('white-tee--black-cargos--tucked');
+  await expect(page.locator('#compare-left-result .image-failure')).toBeVisible();
+  await expect(page.locator('#compare-left-result .image-failure')).toContainText('Model editorial unavailable');
+  await page.unroute('**/editorial/**');
+  await page.locator('#compare-display').selectOption('board');
+  await expect(page.locator('#compare-left-result [data-board-piece]')).toHaveCount(2);
+  await expect(page.locator('#compare-left-result [data-board-piece=white-tee] img')).toHaveAttribute('src', /transparent\/white-tee\.webp/);
+  await expect(page.locator('#compare-left-result svg,#compare-left-result canvas')).toHaveCount(0);
+});
+
+test('two comparison columns and all controls remain reachable on narrow and short screens in both themes', async ({ page }) => {
+  await page.goto('./'); await enter(page);
+  await page.locator('button[data-panel=compare]').click();
+  for (const viewport of [{ width: 1440, height: 900 }, { width: 320, height: 568 }, { width: 844, height: 390 }]) {
+    await page.setViewportSize(viewport);
+    for (const theme of ['light', 'dark'] as const) {
+      await setTheme(page, theme);
+      for (const display of ['editorial', 'board']) {
+        await page.locator('#compare-display').selectOption(display);
+        const left = (await page.locator('[data-compare-side=left]').boundingBox())!;
+        const right = (await page.locator('[data-compare-side=right]').boundingBox())!;
+        expect(left.x + left.width).toBeLessThanOrEqual(right.x);
+        expect(left.y).toBeCloseTo(right.y);
+        expect(right.x + right.width).toBeLessThanOrEqual(viewport.width);
+        for (const side of ['left', 'right']) {
+          await page.locator(`#compare-${side}`).focus();
+          await expect(page.locator(`#compare-${side}`)).toBeFocused();
+          await page.locator(`#compare-${side}-result img`).evaluateAll(async images => {
+            await Promise.all(images.map(image => (image as HTMLImageElement).decode()));
+          });
+        }
+        await bounds(page);
+      }
+    }
+  }
+});

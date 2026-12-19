@@ -1,5 +1,28 @@
 # Current release and historical README qualification
 
+## 19 December: comparison delivered locally, public rollout pending
+
+Compare is implemented directly between The look and Styles, with independent
+left/right choices for all205 recipes, exact existing model editorials and
+private-photo-aware photographic boards. Swap, same-choice/error notices and
+keyboard/narrow-screen access are covered by four passing focused cases.
+Build77 domain cases pass. All139 distinct production cases pass in two
+sequential fresh-browser shards,74/65, without retries/skips/flakes. Preserve
+both unsharded138/139 attempts: the same existing case closes before context
+creation, cause unproven; unchanged isolated and preceding-download pair
+pass. No unrelated test/runtime fix or green unsharded run is claimed.
+
+The08:38:52.783727+05:30 atomic local entry switch keeps process31620/all668
+older non-entry files and verifies650 files/six HTTP identities. Six cases
+on actual localhost pass23.4 seconds, including all205 boards/15 raster URLs
+and texture decode/failure. Current local entry SHA256:
+`5749b9962956a013a1a83d65490a514ed48bf6324a5fb9a6ca46fb6c3ab6ca45`.
+Bundles: `index-CDms_6Px.js` and `index-CSkFvs12.css`.
+The public address still serves performance application1ad312b until the
+authorized exact-source rollout succeeds; workstream63 records that gate.
+See [the comparison guide](OUTFIT-COMPARISON.md). No new image views/generation,
+human acceptance, paused showcase README or frozen-edition renewal is implied.
+
 ## 19 December: measured performance improvement
 
 The 07:08:42.565+05:30 lag report is addressed without removing glass, gradient

@@ -5,7 +5,17 @@ It preserves the actual brief, attempts, failures, decisions and limits as a
 readable project story for later video-script research.
 
 Canonical editable input: [manuscript.json](manuscript.json).
-The working manuscript now contains eighty-seven entries, edition
+The working manuscript now contains eighty-eight entries, edition
+v70-two-outfits-without-moving-the-hanger. The newest scene adds independent
+left/right comparison without changing the current or saved outfit. It keeps
+model editorials separate from private-photo garment boards and retains the
+first command/fixture failures. Build77 domains/all139 production cases in
+74/65 sequential shards and six actual-local cases pass. Both aggregate
+138/139 pre-context closures remain unproven, not hidden by that result.
+Hosted/public outcomes are recorded only after observed.
+Frozen editions stay unchanged.
+
+The preceding eighty-seven-entry source was edition
 v69-a-quiet-texture-can-be-expensive. The newest scene follows the lag report
 through a partial batching improvement and a same-PNG texture-URL control.
 It preserves declared measurement conditions, private-photo cache invalidation

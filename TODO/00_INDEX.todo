@@ -1,10 +1,11 @@
 # Valet de chambre workstreams
 
 Status: IN_PROGRESS
-Milestone: Performance improvement delivered publicly as1ad312b/Pages50430017306;77 domains/full135 production/full135 hosted/eight local/ten public cases pass. Controlled4x-CPU p95 improves194.4-to50.1ms without lower-quality images or removed glass; not owner-hardware FPS. Existing28 cargo pairs/global pose review and paused README/frozen editions remain separate
+Milestone: Compare delivered on actual localhost after77 domains/all139 production cases in74/65 sequential shards/six actual-local cases pass; preserved two aggregate138/139 pre-context closures remain unproven. Exact public rollout pending; public still performance1ad312b. Existing28 cargo pairs/global pose review and paused README/frozen editions remain separate
 Dependencies: None
 Purpose: Keep delivery, evidence and unfinished work visible.
 Tasks:
+- 63_OUTFIT_COMPARISON.todo - Independent left/right previews directly between The look and Styles, reusing existing editorials/boards.
 - 62_WEBSITE_PERFORMANCE.todo - Measured smoother browsing, retained garment nodes, batched wallpaper geometry and short local texture resources.
 - 61_REUSABLE_OUTFIT_BOARDS.todo - Complete205-board reusable garment coverage and verified public deployment.
 - 60_WALLPAPER_TRANSITION_CONTINUITY.todo - Remove frame-boundary flashes during outfit palette changes while retaining wallpaper animation.

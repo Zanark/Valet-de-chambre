@@ -1,0 +1,72 @@
+import { editorialAsset } from './editorial-assets';
+import { outfitBoard, outfitBoardRecipes, type OutfitBoardRecipe } from './outfit-boards';
+import { outfitImage } from './wardrobe';
+
+type Side = 'left' | 'right';
+
+export class OutfitComparison {
+  private readonly recipes = outfitBoardRecipes();
+  private readonly selected: Record<Side, OutfitBoardRecipe>;
+
+  constructor(private readonly root: HTMLElement, private readonly photoFor: (id: string) => string | undefined,
+    current: OutfitBoardRecipe | undefined) {
+    const left = current ?? this.recipes[0];
+    this.selected = {
+      left,
+      right: this.recipes.find(recipe => recipe.images && recipe.garmentIds.join('--') !== left.garmentIds.join('--'))!,
+    };
+    const options = (['long', 'short', 'layered'] as const).map(mode =>
+      `<optgroup label="${mode === 'long' ? 'Full sleeves' : mode === 'short' ? 'Half sleeves' : 'Layered'}">${this.recipes.filter(recipe => recipe.mode === mode).map(recipe =>
+        `<option value="${recipe.key}">${recipe.garments.map(garment => garment.name).join(' + ')} / ${recipe.hem ?? 'layered'}</option>`).join('')}</optgroup>`).join('');
+    root.innerHTML = `<header class="compare-heading"><p class="eyebrow">TWO OUTFITS. ONE VIEW.</p><h2 id="compare-title">Make the <em>comparison.</em></h2>
+      <p>Choose each side independently. All ${this.recipes.length} owned-outfit boards are available; existing model editorials are shown where available.</p></header>
+      <div class="compare-toolbar"><label>Display<select id="compare-display"><option value="editorial">Model editorial when available</option><option value="board">Garment boards</option></select></label><button id="compare-swap" class="secondary-button">Swap sides</button></div>
+      <p id="compare-status" role="status"></p>
+      <div class="compare-columns">${(['left', 'right'] as const).map(side =>
+        `<section class="compare-side" data-compare-side="${side}" aria-labelledby="compare-${side}-title"><h3 id="compare-${side}-title">${side === 'left' ? 'Left' : 'Right'} outfit</h3>
+          <label for="compare-${side}">Choose ${side} outfit</label><select id="compare-${side}" data-compare-choice="${side}">${options}</select>
+          <div class="compare-result" id="compare-${side}-result"></div></section>`).join('')}</div>
+      <p class="compare-disclosure">Model editorials show fictional adults, not your exact garments or fit. Garment boards reuse product approximations and your private photo overrides; hem labels are styling instructions, not simulated drape. Comparing does not change or save your current outfit.</p>`;
+    for (const side of ['left', 'right'] as const) {
+      root.querySelector<HTMLSelectElement>(`#compare-${side}`)!.value = this.selected[side].key;
+      root.querySelector<HTMLSelectElement>(`#compare-${side}`)!.addEventListener('change', event => {
+        const key = (event.currentTarget as HTMLSelectElement).value;
+        this.selected[side] = this.recipes.find(recipe => recipe.key === key)!;
+        this.renderSide(side);
+        this.renderStatus();
+      });
+    }
+    root.querySelector('#compare-display')!.addEventListener('change', () => this.refresh());
+    root.querySelector('#compare-swap')!.addEventListener('click', () => {
+      [this.selected.left, this.selected.right] = [this.selected.right, this.selected.left];
+      for (const side of ['left', 'right'] as const) root.querySelector<HTMLSelectElement>(`#compare-${side}`)!.value = this.selected[side].key;
+      this.refresh();
+    });
+  }
+
+  refresh(): void {
+    this.renderSide('left');
+    this.renderSide('right');
+    this.renderStatus();
+  }
+
+  private renderStatus(): void {
+    this.root.querySelector('#compare-status')!.textContent = this.selected.left.key === this.selected.right.key
+      ? 'Same outfit on both sides. Choose a different outfit to compare.'
+      : 'Left and right choices stay independent. Swap sides to reverse the comparison.';
+  }
+
+  private renderSide(side: Side): void {
+    const recipe = this.selected[side];
+    const editorial = this.root.querySelector<HTMLSelectElement>('#compare-display')!.value === 'editorial'
+      && recipe.images && recipe.outfit;
+    const result = this.root.querySelector<HTMLElement>(`#compare-${side}-result`)!;
+    result.dataset.recipe = recipe.key;
+    result.innerHTML = `<div class="compare-art">${editorial
+      ? `<span class="image-frame"><img src="${editorialAsset(outfitImage(editorial))}" alt="Fictional adult model editorial: ${recipe.garments.map(garment => garment.name).join(' + ')}. ${recipe.hem ?? 'Layered'} styling." decoding="async" width="600" height="800"><span class="image-failure" hidden>Model editorial unavailable. Choose Garment boards to compare the exact pieces.</span></span>`
+      : outfitBoard(recipe, this.photoFor)}</div>
+      <p class="compare-kind">${editorial ? 'Model editorial / approximate fit' : recipe.images ? 'Photographic garment board' : 'Garment board / model editorial not created'}</p>
+      <h4>${recipe.garments.map(garment => garment.name).join(' + ')}</h4>
+      <p>${recipe.hem === null ? 'Inner tucked / outer untucked' : recipe.hem === 'tucked' ? 'Tucked styling' : 'Untucked styling'}</p>`;
+  }
+}

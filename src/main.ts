@@ -18,11 +18,14 @@ import { createPreviewWallpaper } from './preview-wallpaper';
 import { outfitImageCoverage } from './outfit-image-coverage';
 import { OutfitBoards, boardForOutfit, outfitBoard, outfitBoardRecipes } from './outfit-boards';
 import './outfit-boards.css';
+import { OutfitComparison } from './outfit-compare';
+import './outfit-compare.css';
 
 const app = document.querySelector<HTMLDivElement>('#app')!;
 const sessionStartedAt = new Date().toISOString();
 let tools: WardrobeTools | undefined;
 let boards: OutfitBoards | undefined;
+let comparison: OutfitComparison | undefined;
 const personalBadge = (look: Outfit, interactive = true): string => personalRatingBadge(look, tools?.ratingFor(look), interactive);
 const scores = (look: Outfit, interactive = false): string =>
   `<div class="score-pair">${scoreBadge(look, interactive)}${personalBadge(look)}</div>`;
@@ -179,7 +182,8 @@ app.innerHTML = `
       <div id="storage-notice" class="notice" role="status" hidden></div>
       <div id="studio-view">
         <div class="workspace">
-          <nav class="panel-tabs" aria-label="Wardrobe panels"><button data-panel="wardrobe">Collection</button><button data-panel="preview">The look</button><button data-panel="boards" title="Every owned combination as a reusable photographic board">All outfits</button><button data-panel="combinations">Styles</button><button data-panel="stylist">Pairings</button></nav>
+          <nav class="panel-tabs" aria-label="Wardrobe panels"><button data-panel="wardrobe">Collection</button><button data-panel="preview">The look</button><button data-panel="compare">Compare</button><button data-panel="combinations">Styles</button><button data-panel="boards" title="Every owned combination as a reusable photographic board">All outfits</button><button data-panel="stylist">Pairings</button></nav>
+          <section class="compare-view" id="outfit-compare" aria-labelledby="compare-title" hidden></section>
           <section class="outfit-boards" id="outfit-boards" aria-labelledby="boards-title" hidden></section>
           <section class="wardrobe" id="wardrobe" tabindex="-1" aria-labelledby="wardrobe-title">
             <div class="section-heading"><div><p class="eyebrow">THE ${wardrobe.length}-PIECE COLLECTION</p><h2 id="wardrobe-title">Your <em>wardrobe.</em></h2></div><span class="section-number">${String(wardrobe.length).padStart(2, '0')}</span></div>
@@ -643,6 +647,12 @@ function navigate(next: typeof view): void {
 
 function showPanel(panel: string): void {
   document.querySelector<HTMLElement>('#outfit-boards')!.hidden = panel !== 'boards';
+  const compareRoot = document.querySelector<HTMLElement>('#outfit-compare')!;
+  compareRoot.hidden = panel !== 'compare';
+  if (panel === 'compare') {
+    comparison ??= new OutfitComparison(compareRoot, id => tools?.photoFor(id), boardForOutfit(requestedLook ?? preferences.outfit));
+    comparison.refresh();
+  }
   document.querySelector<HTMLElement>('.workspace')!.dataset.panel = panel;
   document.querySelectorAll<HTMLButtonElement>('button[data-panel]').forEach(item =>
     item.setAttribute('aria-pressed', String(item.dataset.panel === panel)));
@@ -907,6 +917,7 @@ tools = new WardrobeTools(document.querySelector<HTMLElement>('#tools-view')!,
   () => preferences.outfit, wear, () => {
     renderOutfit(); renderSaved(); renderRecommendation();
     boards?.refresh();
+    if (!document.querySelector<HTMLElement>('#outfit-compare')!.hidden) comparison?.refresh();
     const ready = !!tools?.ratingFor(preferences.outfit).ready;
     document.querySelector<HTMLButtonElement>('#random-pick')!.disabled = picking || !ready;
     if (ready) document.querySelector('#random-status')!.textContent = randomNotice;

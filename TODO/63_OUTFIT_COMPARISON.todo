@@ -1,0 +1,25 @@
+# Independent left/right outfit comparison
+
+Status: IN_PROGRESS
+Milestone: Add Compare directly between The look and Styles and deliver two independent outfit previews
+Dependencies: Existing205 reusable boards, current editorials/private-photo contracts and protected local server
+Purpose: Implement the owner's19 December08:03:10.039+05:30 request to compare two different outfits side by side.
+Tasks:
+- Add the requested tab and independent left/right selectors for all existing owned recipes.
+- Reuse exact clean model editorials where available and photographic garment boards otherwise; retain local photo overrides.
+- Keep both outfits side by side, provide swapping and an explicit same-outfit notice, without changing current/saved outfits.
+- Build comparison lazily and update only the changed side; retain the preceding performance improvements.
+- Run required build/domain/full browser gates, verify actual-local/public delivery, maintain teaching/journal sources and synchronize actual tracking.
+Acceptance criteria:
+- Compare appears directly after The look and before Styles; existing All outfits remains accessible.
+- Each side can change without replacing the other side's image, and all205 recipes remain selectable.
+- No new generated images, per-combination rasters, fake worn previews, scores or private schema changes.
+- Missing images remain visible failures; exact hems/layers, private photos, keyboard controls and narrow/short layouts work.
+- Actual qualification/delivery and issue/Project completion are recorded only after observed, not inferred as owner acceptance.
+Completion evidence: Final build77 domains/four focused/all139 production cases in74/65 sequential shards/six actual-local cases pass. Atomic08:38:52 local switch retains31620/all668 older files and verifies650 candidate files/six HTTP identities. Public exact-source rollout/qualification pending; no completion or human acceptance inferred.
+Completion log:
+- 2026-12-19,08:03:10.039+05:30 - Owner requests a Compare tab between The look and Styles with one outfit on each side.
+- 2026-12-19,08:13:07.0075706+05:30 - All205 choices, independent side updates, exact editorials/private-aware boards, swap and explicit same-choice/failure messages implemented without changing saved/current outfits. Four focused cases pass after correcting ambiguous tab and obsolete image-route fixtures; initial2/4 result and Windows-path regex command mistake retained. Final build77 domains pass; full production qualification running. No new human image inspection, generation or delivered/accepted claim.
+- 2026-12-19,08:39:26.7846135+05:30 - All139 distinct cases pass in74/65 sequential fresh-browser shards, one worker/zero retries/skips/flakes. Two unsharded138/139 attempts retain an unproven pre-context closure; unchanged isolated case and preceding-download pair pass, no unrelated fix or softer assertion. Atomic08:38:52.783727 local switch preserves process31620/all668 old non-entry files, verifies650 files/six HTTP identities; six actual-local cases pass23.4s, including205 boards/15 reused rasters and textures. JS index-CDms_6Px.js/CSS index-CSkFvs12.css; public rollout pending. Guide/bookS84/88-scene v70 maintained; frozen editions/README and existing cargo/pose repairs separate.
+
+GitHub issue: https://github.com/Zanark/Valet-de-chambre/issues/62
