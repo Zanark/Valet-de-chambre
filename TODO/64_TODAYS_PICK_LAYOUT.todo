@@ -1,0 +1,24 @@
+# Today's Pick photograph and readable recommendation
+
+Status: IN_PROGRESS
+Milestone: Enlarge the complete recommendation photograph and structure the accompanying text
+Dependencies: Existing Today's Pick eligibility/history/private-rating contracts and protected local server
+Purpose: Address the owner's19 December09:39:10.614+05:30 screenshot showing a tiny right-hand photograph and unstructured, poorly spaced text.
+Tasks:
+- Remove the420px photograph cap and fit the whole existing image to available desktop height without cropping or a blurred duplicate.
+- Group the heading, interactive scores, labelled pieces/hem, rationale, disclosure and actions with readable measures and spacing.
+- Stack a useful full photograph above the details on phones, retaining native scrolling and keyboard access.
+- Preserve recommendation eligibility, ratings, repeat/history/storage warnings, existing imagery and Open behavior.
+- Qualify isolated builds and real local/public delivery; maintain teaching/journal sources and actual issue/Project tracking.
+Acceptance criteria:
+- Large-screen photographs visibly use the available height rather than remaining420px wide.
+- Score buttons align as a pair; garment roles and rationale have distinct headings, readable type and bounded lines.
+- Complete photographs and all controls remain reachable at320px width and short landscape in both themes.
+- No new generated images, private schema changes, score recalibration, hidden storage/image failures or owner acceptance claims.
+- Required build/domain/full browser gates and actual local/public identities are recorded only after observed.
+Completion evidence: Build77 domains/eight affected cases pass. Initial production141/142:75/75 and66/67 shards, with the final existing case failing before browser context creation. That unchanged case passes in a fresh three-case check, completing142 distinct passed identities; initial failure/cause uncertainty retained. Atomic09:57:45.080112+05:30 local switch preserves31620/all671 older non-entry files, verifies650 candidate files/six HTTP identities. Eight actual-local cases pass1.1m. Public delivery pending.
+Completion log:
+- 2026-12-19,09:59+05:30 - Qualify larger painted portrait at1440/1920/2457/2560 widths, grouped reading and phone/short-screen keyboard behavior in both themes. Protected localhost now serves entry4bad7ebf26f40383af578df54f0c1ecb833c85e04f384ea522033972dc1da6dc, JS index-Daiq3Lyw.js and CSS index-Ct8017Og.css. Initial141/142/fresh-three-case check are not an initially clean full run or diagnosis of Edge closure. Public remains pending.
+- 2026-12-19,09:39:10.614+05:30 - Owner rejects the small Today's Pick photo and unstructured text. Existing fixed420px cap and generic stretched score row identified; new scoped layout keeps whole existing photos, structured pieces/hem and rationale, paired scores and phone-first photo/scrolling. Recommendation selection/storage logic unchanged. No new image views/generation or delivered/accepted claim.
+
+GitHub issue: https://github.com/Zanark/Valet-de-chambre/issues/63

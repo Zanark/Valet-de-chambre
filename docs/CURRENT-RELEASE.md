@@ -1,5 +1,31 @@
 # Current release and historical README qualification
 
+## 19 December: Today's Pick qualified locally
+
+The existing whole portrait now fills a height-aware right column instead of
+stopping at420px. A bounded reading column separates the introduction, outfit
+title, paired interactive assessments, labelled pieces/hem and rationale.
+Phones show the complete portrait before naturally scrolling notes. No new
+source detail, generated picture or selection/private-state rule is introduced.
+
+Build77 domain/eight affected cases pass. Initial production141/142 consists
+of75/75 and66/67 sequential fresh-browser shards. The final unchanged existing
+case fails before context creation, then passes in a fresh three-case check.
+All142 distinct cases have passed; this is not an initially clean full run
+or a diagnosis of the Edge closure. The initial result is retained.
+
+Atomic09:57:45.080112+05:30 local promotion preserves31620/all671 older
+non-entry files and verifies650 files/six HTTP identities. Eight actual-local
+cases pass1.1 minutes. Local entry SHA256:
+`4bad7ebf26f40383af578df54f0c1ecb833c85e04f384ea522033972dc1da6dc`;
+JS `index-Daiq3Lyw.js` SHA256
+`c675ce127eea01676858da8762e999baa2911d24566c9eefb761e5c924988f0c`;
+CSS `index-Ct8017Og.css` SHA256
+`271cde683aba51da7ff38786f665a2596147a23cc2a85f7b929d5fba7bac7dea`.
+Public delivery is pending; the following Compare release remains the public
+application until the exact-source rollout succeeds. No human appearance
+acceptance, new image inspection or paused README/frozen-edition renewal.
+
 ## 19 December: Compare is deployed
 
 **Compare** is directly between **The look** and **Styles**, with independent

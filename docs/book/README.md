@@ -6,7 +6,13 @@ Read [the last reviewed offline HTML edition](editions/v2-magazine/index.html) o
 [printable PDF](editions/v2-magazine/wardrobe-engineering.pdf). The
 [original V1 edition](editions/v1-reviewed/index.html) remains unchanged.
 
-The latest maintained-source addition in Chapter5/S84 explains independent
+The latest maintained-source addition in Chapter5/S86 distinguishes painted
+photograph size from an oversized contain-fitted frame. Today's Pick's
+height-aware portrait, bounded/structured notes and phone changed-condition
+retry show why overflow checks alone do not qualify a readable recommendation.
+Workstream64 records actual qualification/delivery; frozen editions remain unchanged.
+
+The preceding maintained-source addition in Chapter5/S84 explains independent
 left/right outfit comparison without changing the studio or saved wardrobe.
 A worked unsupported-layer example and changed-private-photo retry distinguish
 recipe selection, existing editorials and private-aware boards. Workstream63

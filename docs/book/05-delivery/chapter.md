@@ -7,6 +7,43 @@ This release chapter connects build output, hosting and evidence. You should be
 able to release a small inventory change without publishing private references
 or mistaking a green local build for a public website.
 
+## Qualify the photograph, not just its rectangle
+
+Today's Pick could pass a no-overflow check while its photograph remained
+small. A420px cap left unused space on a large display; a wide, unstructured
+text column was not evidence that the recommendation was readable. The owner
+explicitly rejected both. Presentation needs its own measurable contract. [S86]
+
+Let W and H be the available image column's width and height. For the existing
+3:4 portrait frame, choose width=min(W,0.75H) and height=min(H,4W/3).
+Container-relative units let the frame follow the actual column rather than
+a hard-coded screen breakpoint. `object-fit:contain` preserves the complete
+photograph. It does not create source detail or predict fit.
+
+For example, the new browser case visits2457x1167 and2560x1440 displays and
+requires the *painted photograph* to exceed600px wide, not merely a large
+empty frame. Compute its scale from natural image dimensions and the element
+rectangle: min(boxWidth/naturalWidth,boxHeight/naturalHeight). The same
+qualification checks paired score edges and bounded text, because a larger
+picture alone would not correct the user's reading complaint.
+
+Changed-condition retry: reduce the width to320px. Keeping two constrained
+half-height regions makes the picture small again and forces the text into
+a cramped pane. Instead, put the full portrait first and let the existing
+workspace scroll through the structured details. Verify that keyboard focus
+can still reveal each action and return from the score dialog.
+
+<a id="q5-painted-photo"></a>
+**Q5-painted-photo:** Why is a900px-wide image element insufficient proof of
+a large photograph? [Try before reading the explanation.](#a5-painted-photo)
+
+<a id="a5-painted-photo"></a>
+**A5-painted-photo:** A short contain-fitted box can letterbox the actual
+portrait into a narrow strip. Natural dimensions and the smaller fitting
+scale determine painted size. Verify that size, whole-photo containment,
+readable notes and reachable controls together.
+[Return to the question.](#q5-painted-photo)
+
 ## Compare a possibility without wearing it
 
 The owner asked for two outfits, left and right, in a tab between The look

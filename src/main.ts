@@ -20,6 +20,7 @@ import { OutfitBoards, boardForOutfit, outfitBoard, outfitBoardRecipes } from '.
 import './outfit-boards.css';
 import { OutfitComparison } from './outfit-compare';
 import './outfit-compare.css';
+import './todays-pick.css';
 
 const app = document.querySelector<HTMLDivElement>('#app')!;
 const sessionStartedAt = new Date().toISOString();
@@ -224,7 +225,12 @@ app.innerHTML = `
         </div>
       </div>
       <section id="random-view" hidden aria-labelledby="random-title">
-        <div class="random-copy" role="region" aria-label="Random recommendation details" tabindex="0"><p class="eyebrow">A FRESH DIRECTION</p><h2 id="random-title">Today's random <em>recommendation.</em></h2><p>Your taste, a little variety. No 1–2-star looks; fresh choices before three-day repeats.</p><button id="random-pick" class="primary-button" disabled>Recommend an outfit &rarr;</button><p id="random-status" role="status">Loading your private ratings...</p><div id="random-result" aria-live="polite"><p>Unrated and 3–5-star owned catalogue looks are eligible, including both shirt hems and your owned layers. Laundry and blocked pairings stay excluded.</p></div><button id="random-open" class="secondary-button" hidden>Open this look &rarr;</button></div>
+        <div class="random-copy" role="region" aria-label="Random recommendation details" tabindex="0">
+          <header class="random-heading"><p class="eyebrow">A FRESH DIRECTION</p><h2 id="random-title">Today's random <em>recommendation.</em></h2><p>Your taste, a little variety. No 1–2-star looks; fresh choices before three-day repeats.</p><button id="random-pick" class="primary-button" disabled>Recommend an outfit &rarr;</button></header>
+          <p id="random-status" role="status">Loading your private ratings...</p>
+          <div id="random-result" aria-live="polite"><h3>Your wardrobe, a fresh perspective.</h3><p>Unrated and 3–5-star owned catalogue looks are eligible, including both shirt hems and your owned layers. Laundry and blocked pairings stay excluded.</p></div>
+          <button id="random-open" class="secondary-button" hidden>Open this look &rarr;</button>
+        </div>
         <div class="random-art studio-scene" id="random-image">${studioLayers}<div class="look-photo" id="random-photo"><p>Your next look starts here.</p></div></div>
       </section>
       <section id="saved-view" class="saved-view" hidden aria-labelledby="saved-title"><div class="section-heading"><div><p class="eyebrow">THE PERSONAL ARCHIVE</p><h2 id="saved-title">Good looks, <em>kept.</em></h2></div><button id="export-looks" class="secondary-button">Export outfits <span aria-hidden="true">&darr;</span></button></div><p class="small-muted">Saved on this browser only. Export a copy to keep a backup.</p><div id="saved-grid"></div><nav id="saved-pages" class="screen-pager" aria-label="Saved outfit pages"></nav></section>
@@ -794,7 +800,15 @@ document.querySelector('#random-pick')!.addEventListener('click', async () => {
     randomLook = look;
     wear(look);
     const layered = outfitMode(look) === 'layered';
-    document.querySelector('#random-result')!.innerHTML = `<p class="eyebrow">${layered ? 'SKATER LAYERING · OWNED PIECES' : `${look.mood.toUpperCase()} / ${look.status === 'recommended' ? 'COLOUR-REVIEWED' : 'OWNED CATALOGUE'}`}</p><h3>${layered ? 'Half over full' : look.title}</h3>${scores(look, true)}<p>${outfitLabel(look)}</p><p><strong>${look.principle}.</strong> ${look.reason}</p>${layered ? '<p class="random-condition">Three owned pieces. The complete layered styling remains an editorial suggestion, not verified fabric or fit.</p>' : ''}`;
+    const hem = outfitTuck(look);
+    document.querySelector('#random-result')!.innerHTML = `<header class="random-outfit-heading"><p class="eyebrow">${layered ? 'SKATER LAYERING · OWNED PIECES' : `${look.mood.toUpperCase()} / ${look.status === 'recommended' ? 'COLOUR-REVIEWED' : 'OWNED CATALOGUE'}`}</p><h3>${layered ? 'Half over full' : look.title}</h3></header>
+      ${scores(look, true)}
+      <section class="random-section" aria-labelledby="random-pieces-title"><h4 id="random-pieces-title">The pieces</h4><dl class="random-pieces">${outfitGarmentIds(look).map((id, index) => {
+        const garment = getGarment(id);
+        return `<div><dt>${garment.category === 'bottom' ? 'Trousers' : layered ? index === 0 ? 'Inner layer' : 'Outer layer' : 'Top'}</dt><dd>${garment.name}</dd></div>`;
+      }).join('')}${hem ? `<div><dt>Shirt hem</dt><dd>${hem === 'tucked' ? 'Tucked in' : 'Untucked'}</dd></div>` : ''}</dl></section>
+      <section class="random-section" aria-labelledby="random-why-title"><h4 id="random-why-title">Why this works</h4><p class="random-principle">${look.principle}.</p><p>${look.reason}</p></section>
+      ${layered ? '<p class="random-condition">Three owned pieces. The complete layered styling remains an editorial suggestion, not verified fabric or fit.</p>' : ''}`;
     document.querySelector('#random-photo')!.innerHTML = photograph(outfitImage(look),
       `Fictional owned catalogue composition: ${outfitLabel(look)}. Not exact garments or fit.`, 'width="600" height="800"');
     updateWallpaper();

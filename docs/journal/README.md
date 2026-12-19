@@ -5,7 +5,17 @@ It preserves the actual brief, attempts, failures, decisions and limits as a
 readable project story for later video-script research.
 
 Canonical editable input: [manuscript.json](manuscript.json).
-The working manuscript now contains eighty-eight entries, edition
+The working manuscript now contains eighty-nine entries, edition
+v71-a-recommendation-needs-room. The newest scene follows the small-photo/
+unstructured-text correction in Today's Pick: the420px cap, full-portrait
+fitting, bounded notes, paired scores and phone reading. It preserves the
+first olive-label fixture failure, eight affected passes and initial141/142
+production result: final pre-context Edge closure, unchanged fresh three-case
+check passes, cause unproven. All142 distinct identities and eight actual-local
+cases pass; public delivery remains separate. Existing selection/history/private
+rules and source pictures are unchanged. Frozen editions stay unchanged.
+
+The preceding eighty-eight-entry source was edition
 v70-two-outfits-without-moving-the-hanger. The newest scene adds independent
 left/right comparison without changing the current or saved outfit. It keeps
 model editorials separate from private-photo garment boards and retains the

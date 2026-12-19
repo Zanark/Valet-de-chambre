@@ -3,6 +3,47 @@
 The 18 December 2026 request makes personal ratings an explicit eligibility
 rule for **Today's Pick**, rather than retraining or rewriting AI scores.
 
+## A photograph with room to breathe
+
+The owner's19 December09:39:10.614+05:30 screenshot rejects a small photograph
+and text without clear structure. The old photograph stopped at420px even
+when the right column and viewport had substantially more space. A generic
+stretching score row also separated the two assessments across a wide column.
+
+The revised desktop view gives the complete existing photograph its own
+height-aware column. A3:4 frame fits the available width and height; the
+image uses `object-fit:contain`, not cropping, a blurred duplicate or a newly
+generated/upscaled master. Enlarging presentation does not add source detail.
+The reading column is bounded at42rem and independently scrollable.
+
+The text now has a distinct introductory header, outfit title, equal-width
+interactive assessment cards, labelled **The pieces** rows and **Why this
+works** notes. Inner/outer/trousers and the supported shirt hem remain explicit.
+The layered approximation disclosure and Open action stay separate from the
+rationale. Existing recommendation rules and saved identities are unchanged.
+
+On phones, a useful complete photograph comes first and the full text follows
+in the native scrolling workspace, rather than compressing both into half a
+screen. Short landscape retains two columns and accessible reading overflow.
+Keyboard score dialogs and their return focus, both themes, repeat/storage
+warnings, empty results and image failures remain part of the same view.
+
+Initial build passes; first focused qualification is4/5 only because a test
+guessed the olive item's label instead of its actual **Olive oversized half
+sleeve** name. Correct that fixture, not the inventory. Eight affected cases
+then pass, including the two new large-screen/phone geometry and keyboard
+regressions. They measure painted photo size using actual natural dimensions,
+not only its potentially letterboxed DOM rectangle. Complete production
+qualification initially passes141/142:75/75 and66/67 sequential
+shards. The final existing case fails before `browser.newContext`; it passes
+unchanged in a fresh three-case check. All142 distinct identities therefore
+have a passing result, but the initial failure and its unproven cause remain.
+The09:57:45.080112+05:30 atomic local entry switch preserves process31620
+and all671 older non-entry files, verifying650 candidate files/six HTTP
+identities. Eight cases on actual localhost pass1.1 minutes. Public delivery
+remains pending in workstream64.
+No new human image inspection or owner appearance acceptance is claimed.
+
 ## What can appear
 
 All current owned catalogue compositions participate: long and half sleeves,
@@ -76,9 +117,10 @@ owns the disabled/loading, result, repeat, empty and error presentations.
 Rating/save/edit focus remains available on an already-shown look; a newly low
 rating labels it excluded from future picks rather than stealing focus.
 
-Six unit cases and three browser cases are authored, including reload/day
+The original18 December authored checkpoint had six unit cases and three browser cases, including reload/day
 rotation, all-disliked state and unreadable/quota storage. Existing dependent
-fixtures now await the actual asynchronous draw. They have not been run:
+fixtures were updated to await the actual asynchronous draw. At that checkpoint they had not been run:
 application validation, deployment observation and new PDF production/review
-remain paused at the owner's request. No new garment, picture, AI-score
+were paused at that historical checkpoint. The later layout qualification
+above is separate; it does not change those selection rules. No new garment, picture, AI-score
 calibration or human appearance acceptance is claimed.

@@ -1,7 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
 import { initialLife, type LifeState } from '../../src/life';
 import { outfitCombinations, outfitKey } from '../../src/wardrobe';
-import { enter } from './viewport-helpers';
+import { bounds, enter, setTheme } from './viewport-helpers';
 
 async function seedPrivateWardrobe(page: Page, state: LifeState): Promise<void> {
   await page.goto('./'); await enter(page);
@@ -25,6 +25,72 @@ function excludedWardrobe(): LifeState {
   state.ratings = Object.fromEntries(outfitCombinations().map(look => [outfitKey(look), 1]));
   return state;
 }
+
+test("Today's Pick gives the whole photograph and grouped notes room on large screens", async ({ page }) => {
+  test.setTimeout(90000);
+  const state = excludedWardrobe();
+  state.ratings['white-tee--black-cargos--light-olive'] = 4;
+  await seedPrivateWardrobe(page, state);
+  await page.locator('[data-nav=random]').click();
+  await page.locator('#random-pick').click();
+  await expect(page.locator('#random-view')).toHaveAttribute('data-outfit', 'white-tee--black-cargos--light-olive');
+  await expect(page.locator('.random-pieces dd')).toHaveText([
+    'Cloud white long sleeve', 'Olive oversized half sleeve', 'Black cargo trousers',
+  ]);
+  for (const [width, height] of [[1440, 900], [1920, 1080], [2457, 1167], [2560, 1440]]) {
+    await page.setViewportSize({ width, height });
+    for (const theme of ['light', 'dark'] as const) {
+      await setTheme(page, theme);
+      await expect.poll(() => page.locator('#random-photo img').evaluate(image => (image as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
+      const layout = await page.locator('#random-view').evaluate(root => {
+        const photo = root.querySelector<HTMLImageElement>('#random-photo img')!;
+        const box = photo.getBoundingClientRect(), copy = root.querySelector('.random-copy')!.getBoundingClientRect();
+        const scale = Math.min(box.width / photo.naturalWidth, box.height / photo.naturalHeight);
+        const badges = [...root.querySelectorAll('.score-pair>button')].map(button => button.getBoundingClientRect());
+        return { photoWidth: photo.naturalWidth * scale, photoHeight: photo.naturalHeight * scale,
+          copyWidth: copy.width, sideBySide: box.left >= copy.right, fit: getComputedStyle(photo).objectFit,
+          alignedScores: Math.abs(badges[0]!.top - badges[1]!.top) < 1 && Math.abs(badges[0]!.width - badges[1]!.width) < 1,
+          overflowing: [...root.querySelectorAll<HTMLElement>('.random-copy p,.random-copy dd,.random-copy button')].some(element => element.scrollWidth > element.clientWidth + 1) };
+      });
+      expect(layout.photoWidth).toBeGreaterThan(width >= 2400 ? 600 : width >= 1900 ? 500 : 400);
+      expect(layout.photoHeight).toBeGreaterThan(height * .6);
+      expect(layout.copyWidth).toBeLessThanOrEqual(672);
+      expect(layout.sideBySide && layout.alignedScores).toBe(true);
+      expect(layout.fit).toBe('contain');
+      expect(layout.overflowing).toBe(false);
+      await bounds(page);
+    }
+  }
+});
+
+test("Today's Pick keeps its full photograph, notes and keyboard actions reachable on phones and short screens", async ({ page }) => {
+  test.setTimeout(90000);
+  await page.goto('./'); await enter(page);
+  await page.locator('[data-nav=random]').click(); await page.locator('#random-pick').click();
+  await expect(page.locator('#random-open')).toBeVisible();
+  for (const [width, height] of [[390, 844], [320, 568], [844, 390]]) {
+    await page.setViewportSize({ width, height });
+    for (const theme of ['light', 'dark'] as const) {
+      await setTheme(page, theme);
+      const image = page.locator('#random-photo img');
+      await image.scrollIntoViewIfNeeded();
+      const photo = await image.boundingBox();
+      expect(photo!.width).toBeGreaterThan(width < 760 ? width * .7 : 160);
+      expect(photo!.height).toBeGreaterThan(width < 760 ? 300 : 220);
+      await expect(page.getByRole('heading', { name: 'The pieces', exact: true })).toBeVisible();
+      await expect(page.getByRole('heading', { name: 'Why this works', exact: true })).toBeVisible();
+      const badge = page.locator('#random-result button.fashion-score');
+      await badge.focus(); await page.keyboard.press('Enter');
+      await expect(page.locator('#fashion-dialog')).toBeVisible();
+      await page.keyboard.press('Escape'); await expect(badge).toBeFocused();
+      await page.locator('#random-open').focus();
+      const action = await page.locator('#random-open').boundingBox();
+      expect(action!.y).toBeGreaterThanOrEqual(0);
+      expect(action!.y + action!.height).toBeLessThanOrEqual(height);
+      await bounds(page);
+    }
+  }
+});
 
 test('unrated and 3-5-star looks survive reload, avoid recent days and label unavoidable repeats', async ({ page }) => {
   await page.clock.setFixedTime(new Date('2026-12-18T12:00:00Z'));
