@@ -113,6 +113,28 @@ pixels still establish spatial compositing, while this bounded observation
 tests temporal continuity. Neither is human appearance approval.
 [Return to the question](#q5-first-frame).
 
+### A clock assignment can also be provisional
+
+The first hosted board release uncovered another boundary after the palette
+trace passed: a garment's drifting gradient could remain 49.998 ms behind the
+source when motion resumed. During a pending CSS play task, assigning the
+source's current time does not promise that both final start times will be
+chosen on the same timeline tick. [S82]
+
+Keep the immediate assignment, then await both animations' `ready` promises.
+When they resolve, align start times again only if the field is connected,
+both animations are still current, and this is still the latest readiness
+generation. A weak map stores the pair and both promise identities, not just
+the objects: pausing and resuming can create another pending play task without
+replacing those objects. Cancellation is expected; unexpected errors are
+logged. The work stops at readiness, rather than becoming an idle frame loop.
+
+The worked retry delays a local completion and gives it a 50 ms offset.
+The old production localhost fails the unchanged 2 ms check; the candidate
+rejoins the source. Its first two attempted fixtures never reached that
+condition, so they cannot be counted as evidence of the bug. This test is a
+controlled pending-start boundary, not a human visual review of animation.
+
 ## A score is not a photograph, or a fact about skin
 
 What does a researched colour tool actually promise? In this wardrobe it

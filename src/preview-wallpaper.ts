@@ -16,6 +16,12 @@ function garmentWallpaperWindows(shell: HTMLElement, wallpaper: HTMLElement): vo
   });
   const drift = (element: HTMLElement) => element.getAnimations({ subtree: true })
     .find(animation => animation instanceof CSSAnimation && animation.animationName === 'ambient-drift');
+  const driftClocks = new WeakMap<Animation, { source: Animation; sourceReady: Promise<Animation>; localReady: Promise<Animation> }>();
+  const alignDrift = (source: Animation, local: Animation) => {
+    if (source.startTime !== null) {
+      if (local.startTime !== source.startTime) local.startTime = source.startTime;
+    } else local.currentTime = source.currentTime;
+  };
   function synchronizePalette(): void {
     const palette = wallpaper.getAnimations().filter((item): item is CSSTransition =>
       item instanceof CSSTransition && /^--preview-[abc]$/.test(item.transitionProperty));
@@ -74,12 +80,21 @@ function garmentWallpaperWindows(shell: HTMLElement, wallpaper: HTMLElement): vo
     const painted = geometry.map(entry => ({
       ...entry, local: drift(entry.field),
     }));
-    for (const { local } of painted) {
+    for (const { field, local } of painted) {
       if (animation && local) {
-        if (animation.startTime !== null) {
-          if (local.startTime !== animation.startTime) local.startTime = animation.startTime;
+        alignDrift(animation, local);
+        const sourceReady = animation.ready, localReady = local.ready;
+        const previous = driftClocks.get(local);
+        if (previous?.source !== animation || previous.sourceReady !== sourceReady || previous.localReady !== localReady) {
+          const clocks = { source: animation, sourceReady, localReady };
+          driftClocks.set(local, clocks);
+          // Pending CSS play tasks can replace the provisional clock on their first tick.
+          void Promise.all([sourceReady, localReady]).then(() => {
+            if (driftClocks.get(local) === clocks && field.isConnected && drift(wallpaper) === animation && drift(field) === local) alignDrift(animation, local);
+          }, error => {
+            if (!(error instanceof DOMException && error.name === 'AbortError')) console.warn('Wallpaper drift synchronization failed.', error);
+          });
         }
-        else local.currentTime = animation.currentTime;
       }
     }
     synchronizePalette();
@@ -97,6 +112,7 @@ function garmentWallpaperWindows(shell: HTMLElement, wallpaper: HTMLElement): vo
   window.addEventListener('resize', schedule);
   window.addEventListener('scroll', schedule, true);
   document.addEventListener('visibilitychange', schedule);
+  window.matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', schedule);
   schedule();
 }
 

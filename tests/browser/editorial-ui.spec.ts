@@ -313,6 +313,7 @@ test('backing settings report blocked persistence rather than pretending the cho
 
 test('clear garment corners show the viewport wallpaper through opaque cards while cloth and labels stay intact', async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem('valet-wardrobe-v1', JSON.stringify({
+    outfit: { topId: 'sand-tee', bottomId: 'black-cargos', layered: true },
     saved: [], theme: 'dark', surfaceStrength: 200, garmentTransparency: 100,
   })));
   await page.emulateMedia({ reducedMotion: 'reduce' });
@@ -406,6 +407,49 @@ test('clear garment corners show the viewport wallpaper through opaque cards whi
       shellRunning: source.parentElement!.getAnimations().some(animation => animation instanceof CSSTransition && animation.transitionProperty === '--preview-a'),
     };
   })).toEqual({ synchronized: true, sourceRunning: true, shellRunning: false });
+});
+
+test('a pending garment drift start rejoins the source clock when motion resumes', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('valet-wardrobe-v1', JSON.stringify({
+    outfit: { topId: 'white-tee', bottomId: 'black-cargos' },
+    saved: [], theme: 'dark', garmentTransparency: 100,
+  })));
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('./'); await enter(page);
+  await page.locator('#search').fill('white oversized');
+  await expect(page.locator('#garments .garment-product')).toHaveCount(1);
+  await page.evaluate(() => {
+    const getAnimations = Element.prototype.getAnimations;
+    const delayed = new WeakSet<Animation>();
+    Element.prototype.getAnimations = function (options) {
+      const animations = getAnimations.call(this, options);
+      if (this.matches('.garment-wallpaper') && this.parentElement?.matches('#garments .garment-product')) {
+        for (const local of animations) if (local instanceof CSSAnimation && local.animationName === 'ambient-drift' && !delayed.has(local)) {
+          delayed.add(local);
+          const source = getAnimations.call(document.querySelector('.ambient-wallpaper')!, { subtree: true })
+            .find(animation => animation instanceof CSSAnimation && animation.animationName === 'ambient-drift')!;
+          Object.defineProperty(local, 'ready', { value: Promise.all([source.ready, local.ready]).then(() =>
+            new Promise<Animation>(resolve => setTimeout(() => {
+              local.startTime = Number(source.startTime) + 50;
+              document.documentElement.dataset.delayedDriftStart = 'injected';
+              resolve(local);
+            }, 150))) });
+        }
+      }
+      return animations;
+    };
+  });
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.locator('#search').fill('');
+  await page.locator('#search').fill('White oversized');
+  await expect(page.locator('html')).toHaveAttribute('data-delayed-drift-start', 'injected');
+  await expect.poll(() => page.locator('#garments .garment-product').evaluate(node => {
+    const drift = (element: Element) => element.getAnimations({ subtree: true })
+      .find(animation => animation instanceof CSSAnimation && animation.animationName === 'ambient-drift');
+    const source = drift(document.querySelector('.ambient-wallpaper')!), local = drift(node);
+    return source?.playState === 'running' && local?.playState === 'running'
+      ? Math.abs(Number(source.currentTime) - Number(local.currentTime)) : Infinity;
+  })).toBeLessThan(2);
 });
 
 test('native dropdown options use opaque contrasting theme colours and preserve keyboard selection', async ({ page }) => {

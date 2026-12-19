@@ -1,5 +1,35 @@
 # Glass must look like glass
 
+## Pending drift starts: the hosted release catches a different clock gap
+
+The board release's third hosted run passes 131 of 132 browser cases. Both
+separate palette traces now pass. The failed opaque-card test instead measures
+a persistent 49.998 ms drift-clock difference after reduced motion is turned
+off. Setting a provisional `currentTime` while a CSS play task is pending does
+not guarantee the same final `startTime`.
+
+The geometry update still aligns clocks immediately. It now also waits for
+both source/local `Animation.ready` promises, then rebinds the local clock if
+the field, animation pair and readiness generation are still current. Weak
+keys track both promise identities: pause/resume can create new readiness with
+the same animation objects. Expected cancellation is ignored; unexpected
+failure is logged. A reduced-motion media change schedules this bounded work.
+There is no continuously running JavaScript synchronization loop.
+
+A deterministic test delays one local ready completion and publishes a 50 ms
+phase difference before it resolves. The unchanged actual localhost fails at
+50 ms; the corrected candidate passes below the existing 2 ms limit. The first
+two fixture attempts never injected the delay: one did not enable transparent
+windows, the next supplied an invalid explicit long-sleeve `tucked` value.
+Those are fixture failures, not reproduction. The existing opaque-card fixture
+also gains its missing valid outfit so the requested 200% surface strength is
+actually loaded, rather than rejected with the entire preference object.
+
+Build and 77 domain cases pass; the new regression, actual opaque-card pixels
+and both unchanged 180-frame palette traces pass together. Workstream61 records
+the subsequent complete production/hosted/public outcomes. No screenshot was
+newly visually inspected, and no colour/phase tolerance was widened.
+
 ## The first frame belongs to the transition too
 
 On19 December the owner reports flickering when an outfit changes the gradient.
