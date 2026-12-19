@@ -96,5 +96,21 @@ identities. Eleven actual-local cases pass44.9 seconds. Current entry SHA256:
 `608b8324b885c6c3c92b6b38ca8cb73824084520b80ed5d3fc0c9deab7958fca`;
 JS `index-CU_qf1co.js`, unchanged CSS `index-CSkFvs12.css`.
 Actual corrected hosted/public delivery remains pending at this checkpoint.
+
+## Public release
+
+Correction application `6a9701fe758b7433d87a75873e5a23bd3b6f8f95` subsequently
+passes build77 domains/full140 hosted Chromium cases and Pages
+[50439957709](https://github.com/Zanark/Valet-de-chambre/actions/runs/50439957709);
+hosted browser duration10.9 minutes. Eleven independent actual-public HTTPS
+Edge cases pass50.9 seconds, including all four comparison cases, all205
+boards/15 reused rasters, private photos, both palette traces, pending clocks,
+textures and unchanged corner pixels. This is not a full140-case public run.
+
+Canonical public HTML matches after CR normalization; JS/CSS match the qualified
+candidate exactly. Public entry SHA256:
+`c77639788608f0a045da923af0a4c5ce577307fefb11aa30f6fa9a9eb29cce36`.
+The bounded three-resource readback is not a whole hosted-artifact audit.
+Both failed attempts atf4e6fff remain in the history above.
 No new human image inspection or owner acceptance is claimed. Frozen
 book/journal editions and the paused showcase README remain unchanged.

@@ -1,6 +1,31 @@
 # Current release and historical README qualification
 
-## 19 December: comparison delivered locally, public rollout pending
+## 19 December: Compare is deployed
+
+**Compare** is directly between **The look** and **Styles**, with independent
+left/right choices for all205 recipes, Swap, exact existing model editorials
+and private-photo-aware garment boards. Comparing does not change the main
+outfit or saved preferences. Both columns remain side by side on narrow screens.
+
+Application `6a9701fe758b7433d87a75873e5a23bd3b6f8f95` is public through
+successful Pages
+[50439957709](https://github.com/Zanark/Valet-de-chambre/actions/runs/50439957709).
+Build77 domain/140 hosted Chromium cases pass; hosted browsers take10.9 minutes.
+All140 distinct local production cases pass in75/65 fresh-browser shards,
+with zero retries/skips/flakes. Eleven actual-local cases pass44.9 seconds,
+and eleven actual-public HTTPS Edge cases pass50.9 seconds.
+
+Canonical public entry and both bundles match the qualified candidate:
+HTML after CR normalization, JS/CSS exactly. Public entry SHA256:
+`c77639788608f0a045da923af0a4c5ce577307fefb11aa30f6fa9a9eb29cce36`;
+JS `d33b92fd26101246d60d9cd7273448a13d717abb73ebda33b90deccc99756cec`;
+CSS `b4a3795e4c9429d9882691046c536102ead6c578ca674cbdfe93db9fcc253b6c`.
+This is a three-resource identity check and bounded public functionality,
+not a full public140-case run or whole hosted-artifact audit.
+No new image views/generation, owner appearance acceptance, frozen-edition/
+showcase README renewal or historical cargo/pose repair is claimed.
+
+### Prior rollout failures and local qualification
 
 Hosted50436087413 attempts1/2 both stop before deployment at138/139,
 first Tools corner4>3 and then the light palette's two-frame mismatch.

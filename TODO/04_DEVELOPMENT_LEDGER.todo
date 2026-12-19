@@ -9,6 +9,15 @@ Tasks:
 Acceptance criteria: Evidence and human approval stay separate.
 Completion evidence: This ledger is perpetual, excluded from feature issue sync.
 Completion log:
+- 2026-12-19,09:34:49.9006348+05:30 - Deliver Compare publicly through
+  application6a9701fe758b7433d87a75873e5a23bd3b6f8f95/Pages50439957709.
+  Exact logs verify77 domains/full140 hosted Chromium,10.9m browsers;
+  eleven actual-public cases pass50.9s after140 local production/eleven
+  actual-local. Canonical entry/bundles match candidate: HTML CR-normalized,
+  JS/CSS exact. Bounded three-resource/eleven-case public audit, not a whole
+  hosted archive/full public suite. Both prior hosted failures retained.
+  Workstream63 DONE only after actual delivery. BookS84/S85/88-scene v70
+  maintained; no new image views, owner acceptance or frozen/README renewal.
 - 2026-12-19,09:19:58.5658968+05:30 - Guarded pending-palette rejoin passes
   build77 domains/all140 distinct production cases in75/65 fresh-browser
   shards, zero retries/skips/flakes. Atomic09:18:35 keeps31620/all670 older
