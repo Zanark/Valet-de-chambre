@@ -9,6 +9,15 @@ Tasks:
 Acceptance criteria: Evidence and human approval stay separate.
 Completion evidence: This ledger is perpetual, excluded from feature issue sync.
 Completion log:
+- 2026-12-19,15:43:46.2694650+05:30 - Deliver unpictured-preview repair
+  5df8c5f37d21df25ab6249807223b5037a83e6e3 through Pages50473375982.
+  Exact logs verify85 domains/full147 Chromium13.0m. Twelve actual-public
+  HTTPS Edge cases pass11/1,81.8s/8.2s. Canonical entry matches after CR
+  normalization; bundles match exactly, bounded three-resource/public scope,
+  not whole artifact/full public suite or human acceptance. Workstream68
+  DONE after delivery; issue/Project reconciliation follows. Owned4182
+  stopped; fully matched650-file140,348,215-byte duplicate removed only
+  after no-reparse/per-file verification. Protected31620 remains healthy.
 - 2026-12-19,15:25:03.5977144+05:30 - Corrected preview build/85 domains/
   all147 exact production identities pass41/26/16/36/28 with no retries,
   skips or flakes. Qualified650-file candidate promoted15:23:22.910773

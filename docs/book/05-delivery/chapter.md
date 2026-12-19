@@ -29,6 +29,12 @@ Stacking according to that actual container, not just the viewport breakpoint,
 keeps the pictures useful. Native scrolling reaches the later pieces and the
 export action without inventing a model photograph.
 
+Content-led does not mean removing every minimum. The incomplete selection
+must still reserve enough first-row height for its neighbouring garment rail,
+heading and actions; otherwise a correctly sized message can leave only4px
+for the keyboard-scrolling gallery. Keep the existing minimum while allowing
+the complete photographic board to grow.
+
 <a id="q5-visible-board"></a>
 **Predict [q5-visible-board]:** Every product decodes at600x800 and the board
 has three children. What evidence is still missing before calling its layout

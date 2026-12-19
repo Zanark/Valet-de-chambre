@@ -1,6 +1,6 @@
 # Readable garment previews for unpictured combinations
 
-Status: IN_PROGRESS
+Status: DONE
 Milestone: Repair the missing-editorial preview rejected in the owner's screenshot
 Dependencies: Exact reusable garment boards, protected runtime, private photo and outfit-state compatibility
 Purpose: Restore visible garment pictures, separate labels and a content-led preview instead of overlapping pieces inside an oversized empty portrait frame.
@@ -16,9 +16,10 @@ Acceptance criteria:
 - Exact garments, hems, scores, local-photo overrides, export behavior and last catalogue preference remain intact.
 - Existing model-editorial covers and required application gates remain intact.
 - Local, hosted and public delivery evidence is separate from visual inspection and owner acceptance.
-Completion evidence: Build85 domains/all147 distinct production identities pass41/26/16/36/28, one worker and zero retries/skips/flakes. Entry693782a6f6e3fda0e67bdac3cb62a4547b54d62f2464adf705f60c4579dc948f atomically promoted15:23:22.910773+05:30 after650-file qualification, preserving680 older non-entry files and protected31620. Both local hostnames match entry/bundles;12 actual-local cases pass11/1. First full145/147 real4px rail and pre-context Edge closure, first landscape-size/theme-fixture failures retained. Hosted/public delivery pending; no new images, human appearance acceptance or frozen-edition renewal.
+Completion evidence: Application5df8c5f37d21df25ab6249807223b5037a83e6e3 deployed through successful Pages50473375982. Build85 domains/all147 exact production identities pass41/26/16/36/28, zero retries/skips/flakes; exact hosted logs85/full147 Chromium13.0m and12 actual-public HTTPS Edge cases pass11/1. Canonical public entry matches after CR normalization, both compiled bundles exactly; bounded three-resource/public-workflow scope, not full artifact/full public suite. Twelve actual-local cases pass after protected650-file atomic promotion preserving31620/680 older resources. First145/147 rail/pre-context failure and earlier corrections retained. Owned4182 stopped and fully matched140,348,215-byte duplicate removed with no reparse points. No new images, human appearance acceptance or frozen-edition renewal.
 Completion log:
 - 2026-12-19,14:50:00.982+05:30 - Owner supplies the white long-sleeve/light-grey denim tucked preview and rejects its formatting. No additional image generation or inventory changes requested.
 - 2026-12-19,15:25:03.5977144+05:30 - Complete final147-case production identity verification and12 actual-local cases pass after protected atomic promotion, without restarting the owner process. Hosted/public delivery still pending.
+- 2026-12-19,15:43:46.2694650+05:30 - Exact source/Pages build-deploy and85/full147 hosted logs verified. Twelve actual-public HTTPS cases pass11/1; canonical entry/compiled bytes match within recorded scope. Protected owner remains healthy after owned preview/verified duplicate cleanup. Mark workstream DONE only after actual delivery; issue/Project reconciliation follows, not owner appearance acceptance.
 
 GitHub issue: https://github.com/Zanark/Valet-de-chambre/issues/67

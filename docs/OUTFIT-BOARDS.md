@@ -123,7 +123,19 @@ rail/removal path. Both local hostnames match the entry and compiled bundles.
 The JavaScript filename changes but its body remains byte-identical; this is
 a CSS-only runtime correction, not a change to inventory or recommendation data.
 
-Workstream68 records hosted and public outcomes only after observed.
+Application`5df8c5f37d21df25ab6249807223b5037a83e6e3` then deploys through
+[Pages50473375982](https://github.com/Zanark/Valet-de-chambre/actions/runs/50473375982).
+Its exact logs verify85 domains and all147 Chromium cases passing in13.0m.
+Twelve affected cases also pass against the actual public HTTPS site in
+11/1 groups,81.8s/8.2s, including205-board decoding, exact model/unsupported
+selection routing, both-theme measured layouts, private-photo-aware Compare
+and selected-rail/removal. This is not a full public-site browser suite.
+The canonical public entry matches after CR normalization and both compiled
+bundles match exactly; this three-resource check is not a whole artifact audit.
+The stopped owned preview's140,348,215-byte duplicate is removed only after
+all650 files match the retained serving copy and no reparse points are found.
+Protected process31620 remains healthy; no owner browser is driven/restarted.
+
 These are decode/geometry/workflow checks, not new human image inspection,
 new garment photography or owner appearance acceptance. No image credits,
 inventory changes or new board rasters are involved. Frozen book/journal
