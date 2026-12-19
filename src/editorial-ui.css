@@ -1,6 +1,7 @@
 .editorial-ui {
   --editorial-gutter: clamp(20px, 2.4vw, 40px);
   --editorial-gap: clamp(16px, 1.8vw, 28px);
+  --editorial-control-height: 44px;
   --glass-fill: rgb(244 240 232 / clamp(0, calc(.64 * var(--editorial-surface-strength, 1)), 1));
   --glass-edge: rgb(255 255 255 / clamp(0, calc(.18 * var(--editorial-surface-strength, 1)), 1));
   --glass-sheen: rgb(255 255 255 / clamp(0, calc(.08 * var(--editorial-surface-strength, 1)), 1));
@@ -381,6 +382,121 @@
   margin: 0;
   font: 400 12px/1.65 var(--font-body);
   color: var(--muted);
+}
+
+#app.editorial-ui :is(button, select, input:not([type=checkbox]):not([type=radio]), summary) {
+  min-height: var(--editorial-control-height);
+}
+
+#app.editorial-ui button { min-width: 44px; }
+
+#app.editorial-ui :is(.primary-button, .secondary-button, .screen-pager button, .screen-pager select) {
+  padding: 11px 16px;
+  font-size: 12px;
+  line-height: 1.5;
+  letter-spacing: .025em;
+}
+
+#app.editorial-ui select {
+  padding: 10px 12px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+#app.editorial-ui .screen-pager {
+  height: auto;
+  min-height: 53px;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 12px;
+}
+
+#app.editorial-ui .screen-pager button { padding-inline: 8px; }
+#app.editorial-ui .screen-pager select { text-overflow: ellipsis; }
+#app.editorial-ui .search { height: auto; min-height: 46px; padding: 0 12px; }
+#app.editorial-ui .search input { padding-block: 10px; }
+#app.editorial-ui .filters { flex-wrap: wrap; gap: 8px 20px; }
+#app.editorial-ui .filters button { padding: 10px 2px; }
+
+.editorial-ui :is(.lock-option, .tool-check) {
+  min-height: var(--editorial-control-height);
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+.editorial-ui :is(.lock-option, .tool-check) input { flex-shrink: 0; margin-top: 3px; }
+.editorial-ui .gallery-tuck-options { flex-wrap: wrap; gap: 8px 20px; }
+.editorial-ui .gallery-tuck-options button { padding-inline: 8px; letter-spacing: .06em; }
+.editorial-ui #stylist-pages { gap: 20px; overflow-y: auto; overscroll-behavior: contain; }
+.editorial-ui #recommendation p:not(.pairing-kicker) { font-size: 14px; line-height: 1.75; }
+.editorial-ui :is(.stylist-footnote, .inventory-footer, .garment-looks-note) { font-size: 11px; line-height: 1.65; }
+
+.editorial-ui .cover-sheet > .outfit-caption {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  padding-block: 16px;
+}
+
+.editorial-ui .outfit-caption .cover-caption {
+  grid-column: 1 / -1;
+  grid-row: 1;
+  text-align: left;
+}
+
+.editorial-ui .outfit-caption .fashion-score { grid-column: 1; grid-row: 2; }
+.editorial-ui .outfit-caption .personal-rating { grid-column: 2; grid-row: 2; }
+.editorial-ui .outfit-caption :is(.fashion-score, .personal-rating) {
+  width: 100%;
+  min-width: 0;
+  align-items: flex-start;
+  padding: 12px;
+  text-align: left;
+}
+
+.editorial-ui .outfit-caption :is(.fashion-score, .personal-rating) > span { font-size: 11px; line-height: 1.5; }
+.editorial-ui .outfit-caption :is(.fashion-score, .personal-rating) > strong { font-size: 17px; line-height: 1.4; white-space: normal; }
+.editorial-ui .cover-caption p:not(.eyebrow) { font-size: 12px; line-height: 1.65; }
+.editorial-ui .cover-sheet > .look-bottom { flex-wrap: wrap; gap: 16px; }
+.editorial-ui .cover-sheet > .look-bottom > div { flex-basis: 100%; }
+.editorial-ui .outfit-desk .cover-sheet .look-bottom p { font-size: 12px; line-height: 1.65; }
+.editorial-ui .outfit-desk .cover-sheet .look-bottom .eyebrow { font-size: 10px; letter-spacing: .08em; }
+.editorial-ui #selected-look .remove-button { width: fit-content; max-width: 100%; padding: 10px 0; font-size: 12px; line-height: 1.5; }
+.editorial-ui #selected-look .remove-piece-name { display: none; }
+.editorial-ui .saved-empty h3 { font-size: clamp(28px, 6vw, 46px); line-height: 1.2; overflow-wrap: anywhere; }
+
+.editorial-ui #about-dialog { overflow-y: auto; overscroll-behavior: contain; }
+.editorial-ui #about-pages { min-height: 180px; overflow-y: auto; overscroll-behavior: contain; }
+.editorial-ui .close-dialog { height: 44px; }
+.editorial-ui .rating-choices { gap: 10px; margin-block: 20px; }
+.editorial-ui .rating-choices label { padding: 14px 8px; overflow-wrap: anywhere; }
+.editorial-ui .rating-choices label > span { line-height: 1.5; }
+.editorial-ui :is(#personal-rating-dialog, #export-dialog, #fashion-dialog) > p { line-height: 1.75; }
+.editorial-ui :is(.notice, .tool-error, .tool-message, .toast) { font-size: 13px; line-height: 1.7; overflow-wrap: anywhere; }
+
+.editorial-ui .cover .cover-enter { min-height: 44px; padding-block: 8px; font-size: clamp(10px, 1.7cqw, 12px); }
+.editorial-ui .cover .cover-lines > .eyebrow { max-width: 32cqw; font-size: clamp(9px, 1.45cqw, 11px); text-align: right; }
+.editorial-ui .cover .cover-lines .cover-deck { font-size: clamp(10px, 2cqw, 14px); }
+
+@media (max-width: 480px) {
+  .editorial-ui .rating-choices { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .editorial-ui .outfit-caption :is(.fashion-score, .personal-rating) { padding: 10px; }
+}
+
+@media (max-height: 500px) {
+  .editorial-ui #garments {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+  }
+
+  .editorial-ui #garments .garment-card {
+    grid-template-columns: clamp(72px, 12vw, 110px) minmax(0, 1fr);
+    grid-template-rows: auto;
+    align-items: center;
+    padding: 12px;
+  }
+
+  .editorial-ui #garments .garment-art { width: 100%; height: auto; }
+  .editorial-ui #garments .garment-info strong { font-size: 20px; overflow-wrap: anywhere; }
 }
 
 @supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {

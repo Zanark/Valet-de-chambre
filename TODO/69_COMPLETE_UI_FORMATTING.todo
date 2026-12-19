@@ -1,0 +1,38 @@
+# Complete interface formatting audit
+
+Status: IN_PROGRESS
+Milestone: Comfortable, image-led formatting across every current interface surface
+Dependencies: Existing responsive workspaces, accessible controls and protected runtime
+Purpose: Follow the owner's explicit request to inspect every UI element, not just the previously rejected preview, and repair observed spacing, hierarchy and formatting defects.
+Tasks:
+- Inventory the cover, primary navigation, six wardrobe panels, every Tools tab, menus, dialogs, disclosures and meaningful empty/error/expanded states.
+- Inspect actual browser layout, text containment, control sizing, spacing and scroll access across wide desktop, tablet, phone and short landscape windows in both themes.
+- Repair verified defects in their owning styles without changing inventory, imagery, scoring, private records or the two-input product policy.
+- Add focused formatting regressions and keep an explicit coverage/limitations receipt; image-view allowance is exhausted, so no fresh screenshot or human appearance review is claimed.
+- Maintain technical-book and separate story-journal sources, actual issue/Project tracking and verified authorized deployment.
+Acceptance criteria:
+- All declared interface families and their reachable controls are included in the audit, with expanded, empty and failure states recorded separately.
+- Interactive text and actions have comfortable targets, readable labels and reachable native scrolling rather than squeezing into short windows.
+- No observed unintended overlaps, clipped reading text or horizontal viewport overflow remain in the declared matrix.
+- Garment/model images retain their correct aspect, complete content, ownership and presentation boundaries.
+- Required application gates and actual delivery pass; automated geometry, editorial judgment, fresh image inspection and owner acceptance remain distinct.
+Completion evidence: Final build/85 domains/all155 exact production identities pass41/26/16/36/28/8 without retries, skips or flakes;833 census visits.650 candidate files verified/promoted preserving682 older non-entry resources and owner31620. Actual-local/hosted/public delivery pending. Existing paused showcase work, frozen editions and garment-image correction work remain outside this formatting change.
+Completion log:
+- 2026-12-19,16:47:08.5030789+05:30 - Final candidate qualified and atomically
+  promoted to actual localhost after process/listener/source/resource guards.
+  Entryfd4b3fe6..., JS60517163..., CSSdc806699... match both hostnames.
+  Build/85 domains/all155 exact production identities pass41/26/16/36/28/8,
+  no retries/skips/flakes;833 census visits/104197 element and17340 control
+  occurrences. Preserve real cover-label overflow, corrected horizontal-card
+  contract and precise labelled native-scroll exception/keyboard-close checks.
+  Actual-local twelve-case check running; public delivery pending.
+- 2026-12-19,16:22:06.0225312+05:30 - Corrected candidate build/85 domains
+  and all eight new formatting cases pass:833 repeated surface visits,
+  104,197 visible-element and17,340 control occurrences, zero reported
+  defects. Preserve first7/8 real phone cascade failure, initial fixture
+  errors and overbroad vertical probe. Existing40/41 stops on deliberately
+  superseded three-column caption assertion; title-above/two-equal-cells
+  contract retains photograph/keyboard checks. Full qualification continues.
+- 2026-12-19,15:47:26.342+05:30 - Owner explicitly expands review from one preview to every UI element, asking for comfort, breathing room, elegance and padding. No questions or new image generation requested.
+
+GitHub issue: https://github.com/Zanark/Valet-de-chambre/issues/68

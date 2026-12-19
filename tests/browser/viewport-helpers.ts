@@ -104,7 +104,9 @@ export async function bounds(page: Page): Promise<void> {
         || (!scrolls && (box.top < -1 || box.bottom > innerHeight + 1))) return `${root.id || root.className}: outside viewport`;
       const galleryScroll = ['garments', 'combination-pages'].includes(root.id)
         || ((root.id === 'saved-grid' || root.classList.contains('tool-content'))
-          && getComputedStyle(root).overflowY === 'auto' && root.tabIndex === 0);
+          && getComputedStyle(root).overflowY === 'auto' && root.tabIndex === 0)
+        || (root.id === 'about-dialog' && getComputedStyle(root).overflowY === 'auto'
+          && !!root.querySelector('[role=region][aria-label][tabindex="0"]'));
       if ((!galleryScroll && root.scrollHeight > root.clientHeight + 1) || root.scrollWidth > root.clientWidth + 1) return `${root.id || root.className}: ${root.scrollWidth}x${root.scrollHeight} exceeds ${root.clientWidth}x${root.clientHeight}`;
     }
     return '';

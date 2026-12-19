@@ -793,7 +793,9 @@ for (const [index, viewport] of [
         const art = card.querySelector('.garment-art')!, label = card.querySelector('strong')!;
         const box = art.getBoundingClientRect(), text = label.getBoundingClientRect();
         return { id: card.getAttribute('data-garment')!, width: box.width, height: box.height,
-          aligned: Math.abs(box.left - text.left) < 1 && Math.abs(box.right - text.right) < 1,
+          aligned: innerHeight <= 500
+            ? text.left >= box.right + 8 && text.top >= box.top - 1 && text.bottom <= box.bottom + 1
+            : Math.abs(box.left - text.left) < 1 && Math.abs(box.right - text.right) < 1,
           fontSize: Number.parseFloat(getComputedStyle(label).fontSize),
           labelFits: label.scrollHeight <= label.clientHeight + 1
             && text.bottom <= card.getBoundingClientRect().bottom + 1 };

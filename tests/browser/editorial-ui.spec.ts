@@ -500,8 +500,12 @@ test('clean galleries open lettered covers with an independent, keyboard-interac
     });
     expect(geometry.photo.width / geometry.photo.height).toBeCloseTo(3 / 4, 2);
     expect(geometry.bar.top).toBeGreaterThanOrEqual(geometry.photo.bottom);
-    expect(geometry.score.right).toBeLessThanOrEqual(geometry.caption.left);
-    expect(geometry.caption.right).toBeLessThanOrEqual(geometry.rating.left);
+    expect(geometry.caption.bottom).toBeLessThanOrEqual(geometry.score.top);
+    expect(geometry.caption.bottom).toBeLessThanOrEqual(geometry.rating.top);
+    expect(geometry.score.right).toBeLessThan(geometry.rating.left);
+    expect(geometry.score.width).toBeCloseTo(geometry.rating.width, 0);
+    expect(geometry.caption.left).toBeCloseTo(geometry.score.left, 0);
+    expect(geometry.caption.right).toBeCloseTo(geometry.rating.right, 0);
     for (const [selector, dialog] of [['.fashion-score', '#fashion-dialog'], ['.personal-rating', '#personal-rating-dialog']]) {
       const button = page.locator(`#look-rating ${selector}`);
       await button.scrollIntoViewIfNeeded(); await button.focus(); await page.keyboard.press('Enter');

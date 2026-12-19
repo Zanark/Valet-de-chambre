@@ -54,6 +54,7 @@ FILES.append("65_SAVED_OUTFIT_CARDS.todo")
 FILES.append("66_TOOLS_VISUAL_HIERARCHY.todo")
 FILES.append("67_TWO_INPUT_AUTOMATION.todo")
 FILES.append("68_UNPICTURED_PREVIEW_LAYOUT.todo")
+FILES.append("69_COMPLETE_UI_FORMATTING.todo")
 
 
 def gh(*arguments):

@@ -7,6 +7,50 @@ This release chapter connects build output, hosting and evidence. You should be
 able to release a small inventory change without publishing private references
 or mistaking a green local build for a public website.
 
+## A formatting audit needs a state model
+
+Repairing one rejected preview does not qualify its neighbours. The next owner
+request includes the whole interface, so the unit of review becomes a
+**surface plus state**: an empty Collection is not its populated counterpart,
+and a failed private export is not the successful download dialog. The browser
+census names those surfaces across seven viewport sizes and both themes. [S91]
+
+Start with a shared invariant, then let components arrange their content.
+Here, labelled controls need 44px targets, while titles, body text and supporting
+metadata keep different roles. A larger clickable rectangle alone does not make
+a clipped label readable. The caption therefore gives the outfit name its own
+row above two separate assessments, and the short-window Collection changes its
+image/text arrangement instead of shrinking everything.
+
+The changed-condition retry is a 320px catalogue. Its new one-column rule first
+loses to a later 600px rule of equal specificity. The browser still receives two
+columns, regardless of the developer's intention. Fix the cascade order in the
+owning stylesheet; do not lower the test's required width or hide the overflow.
+Compare has a different invariant: preserve left and right outfits, stacking
+only the garment pictures inside a side that is actually narrow.
+
+Measurement itself needs review. Serif ink can extend beyond a tight line box
+without being clipped. A vertical probe that treats every scroll-height
+difference as failure confuses typography with lost content. Check whether
+overflow is actually clipped and separately verify deliberate native scrollers.
+Likewise, 693 baseline occurrences across 125 surfaces do not establish 693 unique
+defects. Repeated controls should lead to one shared fix, not hundreds of patches.
+
+<a id="q5-formatting-cascade"></a>
+**Predict [q5-formatting-cascade]:** A 480px rule declares one column, but a later
+600px rule declares two. At320px both match. What should the regression assert,
+and where should the repair live?
+
+<a id="a5-formatting-cascade"></a>
+**Answer [a5-formatting-cascade]:** Assert the actual comfortable layout and
+unclipped content in the browser, then repair the component's cascade order.
+The narrower rule does not automatically win merely because it names a smaller
+viewport. [Return to the question](#q5-formatting-cascade).
+
+The census and existing workflow tests qualify declared geometry and behavior,
+not an unseen screenshot or the owner's aesthetic acceptance. Keep the
+[coverage and limitation receipt](../../INTERFACE-FORMATTING.md) with the source.
+
 ## A loaded image is not necessarily a visible garment
 
 The unpictured white/grey tucked selection had valid product URLs, decoded

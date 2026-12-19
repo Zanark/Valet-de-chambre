@@ -1,0 +1,130 @@
+# A comfortable interface is a system, not one repaired card
+
+The owner's 19 December request explicitly includes every current UI element:
+comfortable formatting, breathing room, elegance and padding. This work extends
+the earlier preview repair without replacing the site's photographic identity,
+inventory, ratings, local records or clothes-and-ratings-only input policy.
+
+## What owns the spacing
+
+`src/editorial-ui.css` establishes a 44px minimum control height. Buttons also
+have a 44px minimum width; checkboxes and radio choices retain native inputs
+inside larger labelled targets. This is a project sizing rule, not a claim of
+complete accessibility conformance. Inline source links are not inflated into
+buttons. Existing keyboard interactions and sun/moon controls remain.
+
+The shared rule uses `#app.editorial-ui`: the class belongs to the application
+root itself. An ID-scoped minimum prevents historical phone and short-window
+rules from silently shrinking controls back to30-38px. Font size, padding,
+line height and wrapping are treated separately from the clickable rectangle.
+The search field's outer label also needs enough height for its larger input;
+enlarging only the input leaves a falsely compact surrounding field.
+
+The main outfit caption puts its title above two equal assessment cells.
+Fashion judgment and the owner's rating remain distinct. The save/export
+actions, expanded style toggles, pager controls, notices and optional
+maintenance forms receive readable spacing without adding routine chores.
+Short-window Collection cards give the actual garment and its complete name
+room rather than compressing both into a tiny landscape tile.
+
+`src/outfit-boards.css` owns board-card/detail geometry. Phone catalogue cards
+use a single comfortable column. Three-piece details stack inside an actually
+narrow dialog. `src/outfit-compare.css` retains the requested left/right
+comparison; only the garments inside a narrow side stack vertically. Neither
+change invents a model photograph or regenerates garment art.
+
+More padding cannot always fit a short fixed viewport. The information dialog
+and its content allow native vertical scrolling rather than clipping larger
+controls. Its reading region is labelled and keyboard-focusable. Scroll access
+is a deliberate layout behavior, not an excuse for hidden or unreachable text.
+
+## Audit the states, not only the first screen
+
+`tests/browser/ui-formatting.spec.ts` records per-surface visible element and
+control counts and precise measured defects. The normal matrix uses 2457x1100,
+1440x1100,1024x768,768x1024,390x844,320x568 and844x390 in both themes:
+
+| Family | Included states |
+|---|---|
+| Entrance and shell | Cover action, navigation, six wardrobe panels and options/sliders |
+| Collection and selection | Search-empty, top/bottom/all, complete, unpictured three-piece, cleared and restored selection |
+| The look | Assessment/method disclosure, rating dialog and save action |
+| Compare | Model/board displays, layered composition and swapped sides |
+| Styles | Every family expanded and its enabled alternate selectors |
+| All outfits | Filters, incompatible empty result, ordinary/layered details and use action |
+| Pairings | Every generated page and its available controls |
+| Today and Saved | Before/after pick, populated archive, removal and empty archive |
+| Tools | All seven tabs, all-context colour notes, photo/backup maintenance |
+| Auxiliary reading | Every information page and private-export dialog |
+
+A separate case exercises actual blocked storage, temporary ratings, aborted
+image requests, invalid backup restoration and explicit download failure at
+desktop, narrow phone and short landscape sizes in both themes. Fixtures use
+disposable contexts; no owner's records or browser are driven.
+
+The census checks 44px labelled targets, horizontal text overflow, actual
+hidden/clip vertical text overflow, action-group overlap and horizontal document
+overflow. Existing browser cases complement this with image geometry/decoding,
+native scrolling, keyboard, exact selection, export and persistence checks.
+This is declared state coverage, not proof of every possible data combination,
+operating-system popup, assistive technology or human aesthetic preference.
+
+## Keep a failed measurement honest
+
+The corrected original 320px baseline traversed 125 surfaces and recorded 693
+repeated defect occurrences. Persistent shell controls appear in many surfaces:
+that number is not 693 unique bugs. Initial ambiguous panel and intentionally
+disabled Henley-selector interactions were test-fixture errors, not product
+failures.
+
+The first candidate passed seven of eight cases. Its remaining narrow-board
+overflow exposed a later 600px media rule overriding the new 480px one-column
+rule. Ordering the actual component rules correctly fixed the cause.
+
+A stronger vertical probe initially called normal serif ink outside a tight
+line box a defect even when overflow was visibly allowed. It was corrected to
+identify clipping, not to ban legitimate display-font metrics. The short search
+label's undersized container was repaired independently. Failed and superseded
+reports remain in ignored `.local/ui-audit`.
+
+## Qualification and boundaries
+
+The first corrected candidate passed the build,85 domain cases and all eight new
+formatting cases:833 surface visits,104,197 visible-element occurrences and
+17,340 control occurrences, with no reported defects. These are repeated
+observations, not counts of distinct elements.
+
+The first existing workflow group passed40/41: its remaining assertion still
+required the deliberately replaced three-column caption. The replacement
+assertions retain whole-photo/keyboard checks and require the title above two
+equal, separate score/rating cells with shared outer edges. All41 then pass.
+The next existing groups passed26/26 and16/16, then33/36 exposed three separate
+conditions. Enlarged cover copy really extended beyond its service-word anchor
+on phones: its readable text now wraps within that cover-relative boundary.
+The short-window Collection assertion still demanded labels below pictures,
+although the new intentional layout places complete labels alongside them.
+It now checks that arrangement while retaining all15 garments, uniform3:4
+pictures, size and scroll assertions.
+
+The final failure rejected intentional information-dialog scrolling. The bounds
+helper permits only that explicitly scrollable dialog with its labelled,
+focusable reading region, not arbitrary overflowing dialogs. The census now
+closes every information dialog by keyboard and verifies that the focused
+action is inside the viewport. All three focused cases pass. The final build,
+85 domains and renewed complete browser qualification follow these corrections;
+workstream69 and actual issue68 record local/public delivery after observation.
+
+The final candidate passes the build,85 domain cases and all155 exact listed
+browser identities in six sequential bounded Edge groups:41/26/16/36/28/8,
+without retries, skips or flakes. The final census again covers833 surface
+visits and reports zero declared defects. All650 candidate files are verified
+and promoted to actual localhost without restarting its owner, preserving682
+older non-entry resources. Actual-local workflow and public delivery checks
+remain pending at this source checkpoint.
+
+No new garment/model images have been generated or viewed. The session's
+image-view allowance is exhausted; DOM geometry, CSS review and decoded-image
+checks do not substitute for fresh screenshot inspection or owner acceptance.
+The technical-book chapter and separate newest-first journal are maintained
+sources. Existing frozen editions and the paused showcase remain unchanged,
+not relabelled as newly rendered or visually reviewed publications.

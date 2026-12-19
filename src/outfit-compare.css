@@ -23,6 +23,11 @@
 .compare-kind{color:var(--muted)}
 .compare-disclosure{margin:20px 0 0}
 .compare-art .image-failure{position:absolute;inset:0;overflow:auto;background:var(--page);color:var(--ink)}
-@media(max-width:600px){.compare-heading p:not(.eyebrow),.compare-disclosure,#compare-status,.compare-result>p{font-size:11px}.compare-side>label,.compare-view select{font-size:11px}.compare-art{height:clamp(180px,40dvh,360px)}.compare-art>.outfit-board{padding:10px 4px;gap:4px}.compare-art .board-piece>strong{font-size:10px}.compare-art .board-piece-role{font-size:8px}.compare-art .board-hem{font-size:9px}.compare-toolbar{gap:8px}}
+.compare-side{container-type:inline-size}
+.compare-heading p:not(.eyebrow),.compare-disclosure,#compare-status,.compare-result>p{font-size:13px;line-height:1.75}
+#compare-status{margin:0 0 20px}
+.compare-result>p,.compare-result h4{margin-top:16px}
+@media(max-width:600px){.compare-side>label,.compare-view select{font-size:12px}.compare-art{height:clamp(180px,40dvh,360px)}.compare-toolbar{gap:8px}}
+@container(max-width:260px){.compare-art>.outfit-board{grid-template-columns:1fr;padding:12px 0;gap:16px}.compare-art .board-piece-role{font-size:10px}.compare-art .board-piece>strong{font-size:12px;line-height:1.5}.compare-art .board-hem{font-size:11px}}
 @media(prefers-reduced-transparency:reduce){.compare-side{background:var(--page)}}
 @media(forced-colors:active){.compare-side,.compare-view select{background:Canvas;color:CanvasText;border-color:CanvasText}.compare-kind{color:CanvasText}}
