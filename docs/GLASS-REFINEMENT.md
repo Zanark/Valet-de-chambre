@@ -59,7 +59,17 @@ a fresh complete production run passes all 135 cases in 7.1 minutes without
 retries or relaxed assertions. Build and 77 domain cases pass. An assets-first
 atomic localhost switch at 07:37:59 retains process 31620 and all 667 older
 non-entry files, verifies 650 candidate files/six HTTP identities, then passes
-eight actual-local cases. Public delivery remains separate at this checkpoint.
+eight actual-local cases.
+
+Source1ad312b then passes the exact hosted50430017306 build/Pages gates:
+77 domains/135 Chromium cases, browsers11.9 minutes. Ten actual-public HTTPS
+Edge cases pass47.2 seconds, including all205 boards, private photos and the
+unchanged palette/pixel/clock controls. Public entry and bundles match the
+qualified candidate (HTML only differs by CR bytes). This is a scoped
+three-resource readback, not a new whole hosted-artifact audit or full public
+suite. The saved-log receipt parser required support for gh's literal colour
+escapes; this was not a CI failure. Owned4181 preview is stopped,5173 preserved.
+The owner's perceived improvement and visual acceptance remain unverified.
 
 ## Pending drift starts: the hosted release catches a different clock gap
 

@@ -1,6 +1,6 @@
 # Responsive wardrobe browsing without losing the visual design
 
-Status: IN_PROGRESS
+Status: DONE
 Milestone: Reduce measured production interaction costs and deliver the qualified improvement to the actual website
 Dependencies: Existing205-board deployment, protected localhost and wallpaper/private-data regression contracts
 Purpose: Address the owner's19 December07:08:42.565+05:30 report that the website feels laggy, using browser measurements rather than removing requested effects by assumption.
@@ -17,15 +17,21 @@ Acceptance criteria:
 - Garment images remain photographic and sharp; no inventory, score, saving or private-photo schema migration.
 - Filters/private overrides still refresh actual images, encoding errors stay visible, and all required gates pass.
 - The exact delivery and tracking outcomes are recorded only after observed.
-Completion evidence: Optimized production candidate and actual localhost qualified; public delivery remains in progress. No human acceptance claimed.
+Completion evidence: Optimized production candidate, actual localhost and actual public deployment qualified. No human acceptance or owner-hardware FPS guarantee claimed.
 - Baseline controlled1920x1080/DPR1.5/fourfold CPU-throttled Edge trace reports194.4ms p95 frame interval,112 intervals above34ms,716 style recalculations and294 layouts. This is diagnostic, not the owner's measured hardware.
 - Read/write batching and image reuse reduce layouts to42, but remaining style cost persists. A texture-URL-only control preserves image bytes while replacing approximately136KB/65KB CSS values with63-character URLs; observed p95 drops to50.8ms/18 intervals above34ms. Full candidate qualification follows.
 - Actual short-URL source reaches50.1ms p95/21 intervals above34ms/42 layouts in the same constrained scenario. Build77 domain cases pass.
 - First complete production attempt passes133/135. One browser closes before context creation, with unproven cause; the unchanged case passes focused rerun. The network test is corrected from hostname-only detection to exact origin, because document-local Blob URLs have no hostname. Both focused cases pass.
 - Fresh complete135-case production Edge run passes in7.1 minutes, without retries/relaxed assertions. Eight actual5173 cases pass in37.9 seconds, including both palette themes, pending drift, real corner pixels, image/window retention, texture decoding/failure, same-origin research and private backup/photo compatibility.
 - Atomic07:37:59.904877+05:30 local switch preserves process31620 and667 old non-entry files. All650 candidate files/six HTTP identities match; entry SHA256d9be20b47ee30596272bcf350a6e7f25d74a5e62fdc5ecd74af99e8bbcaa0ec9; bundles index-BQSBx-9h.js/index-DZ6pPuoI.css.
+- Application1ad312bd57048b9040e9a03447f521ae2bae37d4 is pushed as verified Zanark with session trailers. Exact hosted50430017306 build and Pages succeed:77 domain/135 Chromium cases pass, browsers11.9 minutes. No workflow rerun or weakened gate.
+- Ten independent public HTTPS Edge cases pass47.2 seconds, including all205 boards/15 raster URLs, unsupported exact selections, both palette themes, texture decode/errors, real corners/pending clocks, local-image retention, colour research and private backup/photo compatibility.
+- Actual public entry/JS/CSS match the qualified candidate; HTML differs only by CR bytes. Public entry SHA2567c3ad2801d7bb5941d9712158841fb6d2a0945fcd59d8938ef77cf68a94274d3; JS853a76656a863bb8490a4fa7656cba31f9ba4cf37dcd4a2dfdee63eace723175; CSSbbfb5161c3d51ab4d597b3efd200991da664a75cb070b550b54fdf5e24edfd21. This is a three-resource public audit, not a new whole hosted-artifact comparison.
+- Hosted-receipt parsing initially asserts on gh's literal colour escapes; corrected parser validates the unchanged saved successful logs. That is not a failed hosted build. Owned4181 helper stopped; protected5173 remains available.
+- BookS83 and87-scene v69 manuscript maintained. No new image generation/views, frozen PDF/reader/README renewal, private schema changes or remaining cargo/pose repair claim.
 Completion log:
 - 2026-12-19,07:08:42.565+05:30 - Owner requests a faster website and reports current lag. Preserve the requested visual identity and private state while measuring the cause.
 - 2026-12-19,07:39:27.9004459+05:30 - Candidate/full/actual-local qualification complete. Publish the exact source through the normal hosted gates, then verify actual public bytes/functionality before closing this workstream.
+- 2026-12-19,07:56:52.7282428+05:30 - Exact hosted build/deployment, actual public bytes and ten public cases verified. Delivery complete; synchronize and independently read back issue61/Project22 completion.
 
 GitHub issue: https://github.com/Zanark/Valet-de-chambre/issues/61

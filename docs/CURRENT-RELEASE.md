@@ -26,8 +26,30 @@ in37.9 seconds. The07:37:59 assets-first atomic switch retains31620/all667 old
 non-entry files and verifies650 files/six HTTP identities. Local entry:
 `d9be20b47ee30596272bcf350a6e7f25d74a5e62fdc5ecd74af99e8bbcaa0ec9`.
 Qualified bundles are `index-BQSBx-9h.js` and unchanged `index-DZ6pPuoI.css`.
-Actual public delivery is pending at this source checkpoint, not inferred
-from the local switch. Workstream62 records the subsequent exact outcome.
+Application source `1ad312bd57048b9040e9a03447f521ae2bae37d4` is actually
+public through successful Pages
+[50430017306](https://github.com/Zanark/Valet-de-chambre/actions/runs/50430017306).
+Hosted logs verify77 domain/135 Chromium cases, browsers11.9 minutes.
+Ten independent public HTTPS Edge cases pass47.2 seconds, including all205
+boards/15 reused raster URLs, unsupported selections, both wallpaper themes,
+local textures/errors, corner pixels/pending clocks and private backup/photos.
+This is not a full135-case public-internet run.
+
+The actual public entry/JS/CSS match the qualified candidate. HTML differs
+only by CR bytes; bundles match exactly. Public entry SHA256:
+`7c3ad2801d7bb5941d9712158841fb6d2a0945fcd59d8938ef77cf68a94274d3`.
+JavaScript SHA256:
+`853a76656a863bb8490a4fa7656cba31f9ba4cf37dcd4a2dfdee63eace723175`.
+CSS retains its previous `bbfb5161c3d51ab4d597b3efd200991da664a75cb070b550b54fdf5e24edfd21`.
+This code-only update uses a scoped three-resource actual-public comparison;
+no new full hosted archive was downloaded or claimed audited. A local
+receipt-parser assertion needed correction for gh's literal colour escapes;
+the unchanged hosted run was already successful and was not rerun.
+Owned4181 preview is stopped; protected5173 remains available. Workstream62
+contains the matching completion record. Frozen editions, README refresh,
+remaining cargo/pose work and human experience acceptance stay separate.
+Actual issue61 is CLOSED/COMPLETED; its full body/hash/backlink and exact
+Project22 item `PVTI_lAHOAe2wCs4Bv-E2zhS6-Zo` Done are independently verified.
 
 ## 19 December: complete reusable outfit boards
 

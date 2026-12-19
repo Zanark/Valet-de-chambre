@@ -9,6 +9,25 @@ Tasks:
 Acceptance criteria: Evidence and human approval stay separate.
 Completion evidence: This ledger is perpetual, excluded from feature issue sync.
 Completion log:
+- 2026-12-19,07:56:52.7282428+05:30 - Deliver measured browsing improvement:
+  batch wallpaper bounds/borders/styles before writes, skip invisible work,
+  retain unchanged image/window nodes keyed by IDs/private photos and replace
+  long inherited PNG data values with short document-owned URLs. Controlled
+  1920x1080/DPR1.5/4x-CPU p95194.4-to50.1ms/layout294-to42; native baseline
+  mostly16.7ms, not owner-hardware/FPS evidence. Preserve glass/image detail.
+  Build77 domains/fresh full135 production Edge/eight actual-local pass;
+  source1ad312b/Pages50430017306 succeeds77 domains/135 Chromium11.9m.
+  Ten public Edge cases pass47.2s, including205 boards/15 URLs/private photos.
+  Public entry/JS/CSS match candidate with CR-only HTML difference; scoped
+  three-resource audit, not a new650-file hosted artifact comparison.
+  Preserve first133/135 failure, unproven pre-context closure and origin-test
+  correction. Receipt parser corrected for literal gh colour escapes, not
+  a CI failure/rerun. Atomic07:37:59 keeps31620/all667 old files;650 local
+  files/six HTTP identities verified. Owned4181 helper stopped.
+  BookS83/87-scene v69 maintained; README/frozen editions, human acceptance
+  and remaining cargo/pose repairs stay separate.
+  Issue61 CLOSED/COMPLETED; complete body/hash/backlink and exact Project22
+  itemPVTI_lAHOAe2wCs4Bv-E2zhS6-Zo Done independently verified.
 - 2026-12-19,07:00 IST - Deliver complete reusable outfit boards publicly:
  205 styling cards/155 sets share15 existing garment rasters, no new image
   generation or per-board files. All outfits filters/12-card pages/details

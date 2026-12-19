@@ -10,7 +10,9 @@ v69-a-quiet-texture-can-be-expensive. The newest scene follows the lag report
 through a partial batching improvement and a same-PNG texture-URL control.
 It preserves declared measurement conditions, private-photo cache invalidation
 and the first failed full run rather than inventing a hardware-wide FPS claim.
-Actual delivery outcomes follow workstream62. Frozen editions stay unchanged.
+Fresh135 production/135 hosted and ten actual-public cases pass; workstream62
+records exact delivery, the preserved first failures and bounded public audit.
+Frozen editions stay unchanged.
 
 The preceding eighty-six-entry source was edition
 v68-every-recipe-without-another-picture. Its newest scene follows explicit
