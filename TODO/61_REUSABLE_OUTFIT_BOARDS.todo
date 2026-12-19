@@ -1,6 +1,6 @@
 # Complete reusable photographic outfit boards
 
-Status: IN_PROGRESS
+Status: DONE
 Milestone: All205 scoped styled combinations are visually reviewable on the actual public deployment without per-outfit image generation
 Dependencies: Fifteen owned garment raster assets; existing composition ledger, editorial and private-identity contracts
 Purpose: Implement the owner's accepted low-credit/low-storage hybrid: reusable photographic garment boards for breadth, retained fictional model editorials for selected richer views.
@@ -18,9 +18,15 @@ Acceptance criteria:
 - The UI explains that garment boards do not show worn drape or distinct tucked/untucked photography; model/score/saving support limits remain visible.
 - Existing model editorials, private keys/ratings/overrides and automatic recommendation eligibility remain separate.
 - Build/domain/full production checks pass, the exact Pages run succeeds, and the public site exposes all205 cards with15 reusable image resources.
-Completion evidence: Implementation and qualification in progress; public deployment not yet claimed. No new generation calls or image views.
-- Production build and77 domain cases pass; all131 isolated production Edge browser cases pass in7.4 minutes, including all205 cards/15 image URLs, actual private-photo overrides and previous wallpaper/private-state flows. Implementation and qualification in progress; public deployment not yet claimed. No new generation calls or image views.
+Completion evidence:
+- Actual public https://zanark.github.io/Valet-de-chambre/ exposes all205 boards/155 sets from15 reusable rasters; ten independent public Edge cases pass in51.7s, including exhaustive decoding, exact unsupported/model selections, real private-photo overrides, responsive/keyboard/error paths and wallpaper pixels/palette/pending clocks.
+- Source7d577e4c305c4c181003f7b2f641283da6ecfc83, exact Pages50424004243 succeeds at build and deploy; actual logs record77 domain/133 Chromium cases (10.7m). Local build77 domains/full133 production Edge pass (7.3m).
+- Exact hosted650-file artifact contains no local/context/private-state paths; public entry/JS/CSS/all15 board rasters match18 artifact resources byte-for-byte. Public entry7b0cfd5cf7e1ce53ccb7aaf08fb16f98d7d1306a6f02ac62912b7ed20bf5baf7; JS index-B5hGBMem.js/CSS index-DZ6pPuoI.css. Disposable140,861,440-byte downloaded archive removed after verified receipts were retained.
+- Atomic06:52:23 actual-local switch verifies650 files/six HTTP identities, retains666 old non-entry files and original31620. Ten actual5173 cases pass. Local entryf2bbd1c7e22a890b51586a9863a2a88396c132aa0969c382f34e08e268f41707; same JS/CSS as public. Owner browser untouched; candidate helper stopped.
+- Preserve real first-hosted CRLF receipt failure, second130/131 combined-theme timeout and third131/132 native49.998ms drift gap. Narrow exact-byte attributes, independent180-frame theme cases and current-ready-generation clock alignment fix the causes without renewed hashes, retries, idle loop or widened tolerances. Deterministic valid old-build control fails50ms; two earlier invalid fixtures are not reproduction.
+- Zero new per-board rasters/generation, no new image views, no inferred human acceptance or63 new legacy keys/scores. BookS81/S82, guide,86-scene v68 journal and development ledger maintained; paused showcase README/frozen editions and28 cargo pairs/global pose review remain distinct.
 Completion log:
+- 2026-12-19,07:00:58.5739056+05:30 - Actual public and local release independently verified; all205 boards available with15 reused images. Hosted source/run, resource identities, full/targeted gates and privacy boundaries recorded; acceptance is still the owner's future visual review.
 - 2026-12-19,05:49:38.272+05:30 - Owner authorizes the previously recommended hybrid, all-current-combination setup and actual public deployment for later review.
 
 GitHub issue: https://github.com/Zanark/Valet-de-chambre/issues/60

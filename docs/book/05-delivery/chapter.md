@@ -135,6 +135,17 @@ rejoins the source. Its first two attempted fixtures never reached that
 condition, so they cannot be counted as evidence of the bug. This test is a
 controlled pending-start boundary, not a human visual review of animation.
 
+<a id="q5-ready-clock"></a>
+**Q5-ready-clock:** Why is remembering only the source/local animation pair
+insufficient after a pause? [Compare your reasoning with the answer](#a5-ready-clock).
+
+<a id="a5-ready-clock"></a>
+**A5-ready-clock:** The objects can survive while their `ready` promises change.
+A cache keyed only by objects would skip the new pending start; an old promise
+could also finish after a replacement. Track the current promise generation
+and recheck it before applying the clock.
+[Return to the question](#q5-ready-clock).
+
 ## A score is not a photograph, or a fact about skin
 
 What does a researched colour tool actually promise? In this wardrobe it

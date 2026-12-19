@@ -1,4 +1,67 @@
-# Current README and monitored release
+# Current release and historical README qualification
+
+## 19 December: complete reusable outfit boards
+
+The 05:49:38.272+05:30 request explicitly accepts the reuse-first hybrid and
+authorizes actual public delivery. **The wardrobe → All outfits** assembles
+205 styling boards/155 garment sets from the existing 15 product images.
+There are no new per-board raster files or generation calls. Existing model
+editorials, private photo overrides and legacy saving/score permissions remain
+separate; [the implementation guide](OUTFIT-BOARDS.md) explains the limits.
+
+The qualified application also includes its preceding locally delivered
+garment/cover, colour-guide and wallpaper refinements. It does not claim that
+the remaining 28 cargo clean/cover pairs or global model-pose review are fixed.
+Paused README capture/layout/renderer changes and frozen PDF editions are not
+part of this publication.
+
+Source `4896d09` contains the qualified feature and dependent assets/tests/docs.
+Build, 77 domain and all 131 isolated production Edge cases pass. The original
+localhost process 31620 receives an assets-first atomic switch at06:10:15,
+matching650 candidate files/six HTTP identities and retaining664 old non-entry
+files. Six actual-local board/photo cases and two isolated wallpaper-theme
+cases pass. This initial local entry was
+`16fe674ae318cbd26ed510d3eba0d542a2e858c10f7559f753eed8e7af5a4a47`,
+with `index-CLg1KUgl.js` and `index-DZ6pPuoI.css`.
+
+The first hosted run50419450062 fails two provenance cases because Git had
+normalized the historical receipt's CRLF bytes. Source7ccdbd5 preserves that
+one exact input instead of renewing its hash or weakening the verifier.
+Corrected run50419648153 passes77 domains/130 of131 browsers, but the combined
+two-theme360-frame wallpaper observation exceeds its shared30-second budget.
+Source74531fe splits independent180-frame theme cases, preserving comparisons,
+tolerances and default deadlines. The next132-case workflow
+[50421259929](https://github.com/Zanark/Valet-de-chambre/actions/runs/50421259929)
+passes131 of132 cases. A different actual49.998ms drift offset survives motion
+resume. Source `7d577e4c305c4c181003f7b2f641283da6ecfc83` rebinds current
+ready generations after their pending play tasks settle, observes reduced
+motion and preserves stale/cancel guards. The old-build deterministic control
+fails at50ms; the repaired candidate passes the unchanged2ms limit together
+with actual opaque-card pixels and both palette traces. Build77 domains pass.
+The complete133-case production run and hosted
+[50424004243](https://github.com/Zanark/Valet-de-chambre/actions/runs/50424004243)
+complete successfully. The hosted logs record77 domain/133 Chromium cases
+passing in10.7 minutes; the isolated production Edge run passes133 in7.3
+minutes. Ten final actual-local cases and ten independent public HTTPS cases
+pass, the latter in51.7 seconds. This is a bounded public suite, not a claim
+that all133 were rerun over the public internet.
+
+The public entry, JavaScript/CSS and all15 reusable board rasters match18
+resources from the exact650-file hosted artifact. Public entry hash:
+`7b0cfd5cf7e1ce53ccb7aaf08fb16f98d7d1306a6f02ac62912b7ed20bf5baf7`.
+The shared bundles are `index-B5hGBMem.js` and `index-DZ6pPuoI.css`.
+The final06:52:23 localhost switch retains31620, verifies650 files/six HTTP
+identities and preserves666 older non-entry files; Windows-local entry hash
+is `f2bbd1c7e22a890b51586a9863a2a88396c132aa0969c382f34e08e268f41707`.
+No local/context/private-state files enter the artifact. The disposable
+140,861,440-byte download is removed after verification; receipts retain its
+SHA256 `ac7efe540c2adf7c3998a2924d83769be9c4a636f28b573b9654d96f5b245a66`.
+No new image generation/views, human visual acceptance, frozen edition renewal
+or showcase README refresh is implied.
+Workstream61's actual issue60 is CLOSED/COMPLETED, and its exact Project22
+item is independently verified Done with the complete matching body/backlink.
+
+## Historical 18 December README release
 
 The18 December request explicitly resumes application/release qualification:
 push the changes, refresh the README images, deploy and monitor the website.

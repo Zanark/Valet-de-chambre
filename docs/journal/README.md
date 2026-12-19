@@ -12,6 +12,11 @@ images. It keeps worn photographs, private identities and hem instructions
 separate, includes the staged raw-byte guard correction, and records actual
 qualification/publication in workstream61. No new frozen PDF or owner visual
 acceptance is implied.
+The final scene retains three real hosted failures before the ready-generation
+repair. All133 production/hosted cases, ten actual-local and ten public cases
+pass;205 boards/15 reused image resources and18 hosted-byte matches are
+independently verified. The downloaded artifact is removed, not kept as a new
+permanent wardrobe copy.
 
 The preceding eighty-five-entry source was edition
 v67-the-first-frame-counts. The newest scene follows a wallpaper flash to a

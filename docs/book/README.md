@@ -6,7 +6,128 @@ Read [the last reviewed offline HTML edition](editions/v2-magazine/index.html) o
 [printable PDF](editions/v2-magazine/wardrobe-engineering.pdf). The
 [original V1 edition](editions/v1-reviewed/index.html) remains unchanged.
 
-The latest source-only addition follows the owner's cramped-navbar screenshot:
+The latest maintained-source addition in Chapter5/S81 implements the accepted
+reuse-first hybrid:205 photographic garment boards share15 product resources.
+Its unsupported-layer example and changed-hem retry distinguish visual
+coverage, model photographs, private identities and styling instructions.
+Workstream61 records actual local/hosted/public outcomes. This source update
+does not renew the frozen PDF/reader or claim human appearance acceptance.
+
+The preceding S80 section follows a one-frame wallpaper-copy flash that
+eventual colour equality could not detect; S79 preserves the earlier
+cost/storage research as a proposal at that time, not prior user approval.
+Hosted release qualification adds S82's pending CSS drift-clock boundary:
+ready generations, not just animation objects, must remain current before a
+deferred alignment is applied. The deterministic old-build failure retains
+the same 2 ms limit.
+
+The preceding maintained-source addition in Chapter5/S78 separates research,
+subjective scores and artwork. A brown/blue worked example,95-row/five-bottom
+ledger and changed-bottom exercise explain why517 reviewed identities do not
+become517 photographs, a skin diagnosis or scientific accuracy. The seventh
+tool's context/evidence boundary is documented; workstream59 records actual
+local qualification. Frozen editions stay unchanged.
+
+The preceding maintained-source addition in Chapter5/S77 repairs the misspelled
+masthead without replacing the photograph. Native-size lossless word regions,
+head versus room occlusion, imperfect OCR, truthful historical guards and
+shared immutable UI/export routing make the preservation boundary explicit.
+All57 headers and four complete cover thumbnails received bounded visual
+review; workstream47 records final qualification. Frozen editions stay unchanged.
+
+The preceding maintained-source addition in Chapter5/S72 asks what a background
+slider should actually make transparent. Offline garment alpha, a separate
+grainy backing, unchanged white cloth/private overrides and visible persistence
+errors form the worked example. Native popup paint and gallery-only activity
+scenes illustrate related boundaries. Workstream54 records actual qualification;
+fresh README images do not renew frozen book/PDF editions.
+
+The preceding maintained-source addition in Chapter5/S71 separates a style's
+introductory photograph from its exact outfit and canonical preview. The
+owner's rejected indoor trick, supplied airborne pose and later skate-park
+instruction explain why references need distinct roles. A gallery-only
+alternate is separately exportable without increasing combination coverage.
+Workstream53 records actual qualification; frozen editions are not renewed.
+
+The preceding maintained-source addition in Chapter5/S70 explains why garment
+sets, hem states, private aliases, photographs, derivative files and generation
+calls need separate counts. Its worked wardrobe target and changed-bottom
+exercise connect to the complete export ledger and measured storage audit.
+Workstream52 records actual qualification; frozen editions are not renewed.
+
+The preceding maintained-source addition in Chapter5/S69 distinguishes Gaussian
+grain from coherent Perlin texture, explains1.5x-faster colour changes and follows
+the independent burger-menu strength through local persistence, export and
+visible failure. Workstream51 records actual qualification.
+
+The preceding maintained-source addition in Chapter5/S68 explains a light-theme
+readability correction scoped to fine editorial lettering: back the glyphs,
+not the entire card, preserve geometry and leave ordinary/dark/forced-colour
+text unchanged. Workstream50 records actual qualification; frozen editions
+retain their prior review identity.
+
+The preceding maintained-source addition in Chapter5/S67 explains preview-owned
+ambient colour, bounded local sampling, stale-decode rejection and independent
+colour transitions, drift and static grain. Workstream49 records actual checks;
+the frozen editions are not relabelled as current renders.
+
+The preceding maintained-source addition in Chapter5/S66 explains visible variant
+membership: a shared enclosing surface and accent edge, an internal divider
+and native disclosure semantics rather than another selection state.
+Actual local qualification is recorded in workstream48; frozen editions retain
+their previous review and no new visual/human acceptance is implied.
+
+The preceding maintained-source correction in Chapter5/S65 records the byte-exact
+restoration of57 original full-bleed pairs after failed replacements. The22
+newer editions are held together privately; spelling and global pose uniqueness
+remain unfinished. Supporting furniture and foot contact belong to a pose;
+copying only the person cannot preserve the whole photograph's meaning.
+
+The preceding correction in Chapter5/S64 records the owner's
+rejection of the matte/inset cover redesign. Correctly spelled letters and
+passing bounds checks did not preserve the requested full-bleed luxury visual
+identity. Technical bounds checks did not prevent that unrequested redesign.
+
+The preceding addition in Chapter5/S63 explains correctly
+spelled deterministic cover typography, exact clean-photo input identity,
+measured font bounds and truthful historical/current presentation overlays.
+S62 records the separate whole-catalogue no-pose-reuse rule and initial partial
+delivery. Those22 replacements are now held rather than active; three exact
+anchors remain,32 still lack qualified photographs and the active historical
+catalogue is not claimed globally unique.
+
+The preceding maintained-source addition in Chapter5/S61 explains why expanded
+side sections also need content-aware layout: two look columns only when
+their own container has room, with the portrait contained and native scrolling
+preserved despite hidden chrome. Local qualification remains separate from
+public release and the frozen editions' review.
+
+The preceding maintained-source addition in Chapter 5/S60 explains the owner's
+explicit Skater/full-sleeve overview portraits, independent of variant controls
+and restored outfits. Existing white-over-lilac denim remains inside the
+appropriate Skater option; no artwork or assessment is regenerated.
+
+The preceding maintained-source addition in Chapter 5/S59 explains the garment-first
+preview explorer: membership includes an owned outer, discovery is not a
+recommendation filter, and visual aliases can collapse without migrating
+private identities. Browsing remains separate from exact outfit activation,
+including pending artwork, keyboard focus and native vertical scrolling.
+Frozen PDF/reader editions retain their previous review scope.
+
+The preceding maintained-source addition in Chapter 5/S58 corrects the rejected
+SVG clothing cards: garment-only subject and photographic rendering are
+independent requirements. Shared owned-product assets must reach Collection,
+selected pieces, tools and exported requests without replacing model outfits
+or private photo overrides. Generated product images remain approximations.
+This source update does not renew the frozen PDF/reader's review.
+
+The preceding maintained-source section in Chapter 5/S57 explains the
+`add-wardrobe-garment` skill: ownership, valid identity, finished art, authored
+review and delivery are separate joins, not consequences of an inventory row.
+Its duplicate-picture and pending-colour retries do not add a garment or
+renew the frozen PDF/reader's review.
+
+An earlier source-only addition follows the owner's cramped-navbar screenshot:
 shared inner gutters, threefold real masthead type, responsive reflow and a
 keyboard-scrollable short-window workspace. Chapter 6/S45 distinguishes
 outer margin, surface padding and actual layout footprint. Source and one
