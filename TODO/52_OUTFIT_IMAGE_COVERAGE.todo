@@ -1,0 +1,27 @@
+# Owned outfit image coverage and export
+
+Status: DONE
+Milestone: Audited coverage, honest storage projections and complete export ledger
+Dependencies: Owned wardrobe, exact outfit/art identities, paired cover catalogue and private preference export
+Purpose: Answer the owner's image-cost/combination question and make covered and missing owned compositions recoverable from exported data.
+Tasks:
+- Enumerate owned singles with both hems and all one-long-inner/one-owned-half-outer combinations with each bottom.
+- Distinguish current app support, missing art, prospective unsupported compositions and private aliases.
+- Verify current raster pairs/revisions; measure retained image bytes without generating or deleting images.
+- Include the complete ledger in comprehensive and Saved-outfits exports, preserving existing identities and formats.
+- Explain storage assumptions, held-version exclusions and unavailable historical generation-call/credit prices.
+- Qualify production downloads and the actual local snapshot without restarting the active host or user browser.
+- Maintain book, story journal, tracking and owned continuity; preserve unrelated dirty work.
+Acceptance criteria:
+- Fifteen garments yield155 garment sets and205 scoped styled photos:57 covered plus148 missing.
+- The142 app-supported styles have85 missing photos;63 prospective layerings need app support.
+- All114 current clean/cover references resolve to actual raster bytes with matching revisions.
+- Both exports contain205 unique detailed records, explicit aliases, missing reasons and aggregate counts without embedding editorial image bytes.
+- No new generation, credit-price invention, deletion, ownership inference, pose/spelling acceptance or public deployment.
+Completion evidence: Build69 domain/four focused/full114 production Edge cases pass, the full suite in one8.3-minute invocation. All four actual5173 export cases pass. All558 candidate files and actual HTTP entry/JS/CSS hashes match after one new hashed script and atomic entry replacement; old URLs retained and listener33564 not restarted. Temporary4179 helper stopped. Source bookS70 and journal76/v59 maintained; frozen reader/PDF/README captures unchanged. No new image generation/views, deletion, human approval, commit/push or public release.
+Completion log:
+- 2026-12-18,18:08 IST - Owner asks about future AI-credit/disk growth, every owned combination, existing plus missing images and coverage in exports.
+- 2026-12-18,18:20 IST - Actual enumeration gives177 private identities but142 owned visual states and57 current distinct photographs. Broader scoped wardrobe adds63 currently unsupported layerings, yielding205 targets. Measure10,622,498 bytes for57 clean/cover pairs and1,256,721,266 raster bytes under ignored private staging, including references/screenshots/duplicates. Lifetime generation calls and image-credit unit prices are not verified.
+- 2026-12-18,18:29 IST - Both real JSON downloads include205 detailed records:57 covered/148 missing, with85 artwork gaps inside current support and63 additional application gaps. Revision-bound raster bytes, alias/private-state preservation, missing reasons, errors and responsive export paths pass; full114 now passes together. Same-process actual local publication verified without altering artwork or expanding styling validity.
+
+GitHub issue: https://github.com/Zanark/Valet-de-chambre/issues/51

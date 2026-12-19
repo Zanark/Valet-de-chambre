@@ -1,0 +1,26 @@
+# Native editorial image quality
+
+Status: DONE
+Milestone: Repair the rejected Pastel in motion master and prevent thumbnail-source reuse
+Dependencies: Existing exact outfit identities, protected local host and reviewed source references
+Purpose: Replace the supplied low-detail example with a standalone photographic master, preserving the full-bleed cover, outfit/private keys and truthful current-image exports.
+Tasks:
+- Trace the source panel and distinguish low native detail from display enlargement.
+- Rebuild the supplied example from its existing fictional model/composition and original garment reference.
+- Render clean and deterministically lettered high-resolution editions without a grid, photo enlargement, cream mat or face-covering letters.
+- Route the exact identity to immutable new assets; retain all historical files, revisions, other outfits and private state.
+- Make both exports report the actual active paths/hashes without increasing coverage counts.
+- Qualify native image rendering and actual local delivery; keep further README work paused.
+Acceptance criteria:
+- The repaired clean/cover pair is natively at least1000px wide, exact3:4, with reviewed garment detail and full-body framing.
+- Exact masthead VALET de CHAMBRE; full-bleed photograph and overlaid serif headline retained.
+- Historical artwork remains byte-exact and unrelated asset routes remain unchanged.
+- Both exports resolve actual current artwork/revisions; canonical coverage remains57 photos/114 paired files.
+- Build, domain and production browser checks pass; actual localhost serves the repair.
+- Only the supplied example is newly visually qualified; no claim that all older catalogue photos, spelling or pose uniqueness are fixed.
+Completion evidence: One standalone1086x1448 clean master and native same-source cover replace only the supplied exact untucked lilac/blue-jeans identity. Build72 domain, two focused, full118 production in8.6minutes and two actual-local cases pass. All585 candidate files match the served snapshot;18 HTTP identities across both hostnames match,589 older non-entry files retained. Same verified listener31620; entryf3c25bcf096ff11b4bf6ab0b7b61b77f5c48f83ad8ec12d074af8e7555d42ec3. Final matched comparison and1600x1200 production Preview inspected; source/shoes/occlusion limitations in ignored .local/image-quality/visual-review.json. Both exports resolve active paths/hashes without new coverage/private keys. BookS73/journal79-v61 maintained; no further README work, frozen PDF renewal, owner approval, commit/push or public release.
+Completion log:
+- 2026-12-19 - Owner rejects the supplied image quality; source already contains artificial fabric detail, so enlargement/sharpening is rejected as a repair. Original owned-jeans reference confirms natural washed denim rather than the generated repeating pattern.
+- 2026-12-19,01:56 IST - Atomically deliver new assets/bundle before entry, retaining all prior URLs and the live process. Actual-local native image and real-download cases pass. Other legacy pictures remain unrepaired; no catalogue-wide quality/spelling/pose completion inferred.
+
+GitHub issue: https://github.com/Zanark/Valet-de-chambre/issues/54

@@ -9,6 +9,208 @@ Tasks:
 Acceptance criteria: Evidence and human approval stay separate.
 Completion evidence: This ledger is perpetual, excluded from feature issue sync.
 Completion log:
+- 2026-12-19,05:45 IST - Remove the wallpaper-window first-frame flash:
+  next-frame transition installation exposed the target before the main fade.
+  Settings callbacks now synchronize actual copied transitions before paint,
+  holding pending time/fill; geometry/drift remain on demand. New two-theme
+  regression fails old build at rendering boundary and passes the fix.
+  Build75 domains/full126 production/eight actual5173 cases pass. Invalid
+  missing-outfit fixture and insufficient normal-timing pass are not bug
+  reproduction; initial existing pixel mismatch passes unchanged thereafter.
+  Atomic05:44:45 update preserves owner31620 and663 old non-entry files;
+  650 candidate files/six HTTP identities match entry4c2caf7709bdef89...
+  BookS80/85-scene v67 source maintained. No image views/generation, private
+  migration, README/frozen PDF renewal, human acceptance or public deployment.
+- 2026-12-19,05:09 IST - Deliver seventh Your Tools Colour guide with14
+  sourced contextual recipes, owned/example separation and shared score dialogs.
+  v9 uses95 explicitly authored rows/five exact bottoms/472 valid slots for517
+  supported/historical identities. Brown/washed-blue casual reservation changes
+  cocoa tucked/free92 to65/66; research counterexamples prevent a universal ban.
+  No new image/fit/skin review; private ratings, keys, ownership, artwork and
+  recommendation eligibility/order preserved. Build75 domain/full125 production
+  in6.7 minutes and five actual5173 cases pass. Initial focused3/4 focus fixture
+  and full118/125 obsolete expectations retained; exact assertions now separate
+  present score from missing art and unsupported arbitrary selections.
+  Atomic05:08:43 promotion matches650 candidate files/six HTTP identities and
+  retains661 non-entry files without restarting31620. BookS78/journal83-v65
+  source maintained; README/frozen PDFs/public release remain paused.
+- 2026-12-19,04:31 IST - Deliver exact VALET de CHAMBRE on all57 active covers:
+  56 native lossless word-local derivatives and one retained correct native
+  Pastel cover.57 headers/four full thumbnails inspected; all56 browser-decoded
+  derivatives preserve every pixel outside declared word regions. Historical
+  art/receipts and clean photographs unchanged; shared UI/export routes versioned.
+  Build73 domain/full124 production/four actual5173 cases pass. Initial full
+  112/124 exposed superseded URL expectations and an old-only failure intercept.
+  Earlier72/73 pinned guard-hash failure and2/3 artificial fixture failure
+  retained; corrections preserve historical guard and use actual UI selection.
+  First promotion preparation stops before entry switch on retained-row schema;
+  verified recovery activates at04:30:53 on same31620 process.650 candidate
+  files/120 HTTP identities match;661 non-entry files preserved at finalization,
+  including already-copied candidate assets. BookS77/journal82-v64 maintained.
+  No new garment/pose acceptance, README/frozen PDF renewal or public release.
+- 2026-12-19,03:31 IST - Deliver wallpaper-not-card transparency, main Collection
+  288/384/400px pieces rails and four native1086x1448 introductions locally.
+  Flower is tucked lilac/blue denim with sparse flowers; three cargo gallery
+  scenes remove invented lower-leg pockets.28 canonical cargo pairs remain
+  uncorrected/unqualified; workstream58 stays open. Initial shell-animation
+  full115/119/four timeouts led to static targets/visible local transitions;
+  measured style work3.467s to1.217s in separate5s local observations.
+  Build72 domain/full122 production pass. Stale gallery test fixed; actual
+  local9/10 exposed a test-only late-field race, then positive field-visible
+  assertion and all10 actual-local pass without runtime bundle changes.
+  Atomic03:27:57 update retains31620 listener,593 candidate/42 HTTP identities
+  and593 older non-entry files. Three native UI captures reviewed; initial
+  metadata-only blank gallery capture rejected until actual decode/paint.
+  BookS74-S76/journal81-v63 maintained; README/frozen PDFs/public release paused.
+- 2026-12-19,01:56 IST - Repair the supplied Pastel in motion untucked lilac/
+  washed-jeans example:541x726 sheet panel was enlarged to600x800 and already
+  contained artificial repeating fabric detail. One new standalone1086x1448
+  photo uses original denim reference; its full-bleed Bodoni cover has exact
+  deterministic masthead and source-head occlusion, no relocated scene.
+  New immutable active routing and both exports share path/hash resolution.
+  Build72 domains/two focused/full118 production in8.6minutes/two actual-local
+  pass;585 candidate files/18 HTTP hashes match,589 old non-entry files retained.
+  Same31620 process; no other outfit/private identity, coverage or old hash changed.
+  One new-generation call, not a lifetime count or proof all legacy images are
+  repaired. BookS73/journal79-v61 maintained; further README remains paused.
+- 2026-12-19,01:23 IST - Deliver activity/surface batch locally on unchanged
+  listener31620:582 candidate files,42 HTTP identities and565 retained old
+  non-entry files verified. Build71 domains/full117 production in9.1minutes,
+  then11 actual5173 cases pass. New transparent namespace preserves older
+  opaque URLs; backing grain/opacity never fades clothes/private overrides.
+  Three overview scenes plus Skater remain separate from57 canonical pairs.
+  README captures were refreshed, but further README work is explicitly paused
+  after the owner's request to prioritize the actual localhost implementation.
+  Both localhost/127.0.0.1 root/Pages paths return the new compiled entry.
+  BookS72/journal78-v60 maintained; frozen PDFs/public release unchanged.
+- 2026-12-19,01:01 IST - Recover the interrupted Skater milestone from existing
+  logs: corrected outdoor flip is overview-only,57 canonical pairs unchanged.
+  Build70 domains, full113 plus corrected seven focused, seven actual5173
+  and560-file/HTTP identity pass; not one full green114 invocation. Rejected
+  indoor source remains private. BookS71/journal78-v60 now record actual history.
+  Battery shutdown removed the process, not the snapshot; same local origin
+  restored with HTTP200, verified new listener31620. Workstream54 owns the new
+  activities/backing/dropdown/rail/README batch; no public release inferred.
+- 2026-12-18,18:29 IST - Audit15 owned garments as155 sets/205 styled photos:
+  57 covered and148 missing, including85 current-app art gaps and63 unsupported
+  prospective layers.177 private identities are not177 photos;22 held replacement
+  editions add no coverage. Both comprehensive and Saved exports gain a computed
+  full ledger, paths/revisions, aliases and missing reasons; private state and
+  runtime styling validity unchanged.114 existing pair files occupy10,622,498
+  bytes; at that average148 extra web pairs add27.6MB, excluding originals/
+  retries/review/copies. Private staging raster1.26GB is not an AI-call count.
+  No verified image-credit tariff, all-time call total or future unit-price claim.
+  Build69 domain/four focused/full114 production pass together; four actual5173
+  pass. All558 candidate files/HTTP compiled identities match after atomic entry
+  change, old URLs retained, same33564 listener. Temporary4179 stopped. BookS70,
+  journal76/v59 source maintained; no images generated/viewed/deleted, renewed
+  frozen editions/README captures, human acceptance, commit/push or public release.
+- 2026-12-18,17:56 IST - Deliver light-only editorial text backing,4.666667s
+  preview-colour transitions,9% static Gaussian grain and locally generated
+  seamless three-octave Perlin. Burger-menu0-100% strength defaults35%, zero off;
+  existing optional preferences/private export and visible save/generation
+  failures remain. Preserve dark/forced-colour text, ordinary UI, photo pixels,
+  reduced-motion/solid alternatives and54s drift. Build67 domain/11 focused pass.
+  Initial full108/109 and later full110/111 each time out in the aggregate
+  four-viewport Styles flow. Baseline11s versus repeated candidate timeouts is
+  observed, not an isolated performance diagnosis; simpler single shadow's
+  focused flow passes11.1s, but full aggregate still times out. Isolate each
+  viewport with unchanged assertions/default motion and no raised timeout;
+  first refactor exposes duplicate scoped variable, then all four pass.
+  Resulting114 cases are covered across invocations, not one green full114.
+  Add two hashed assets then atomically replace local entry; retain old URLs.
+  All558 build files and actual HTTP entry/JS/CSS match; all12 actual5173 cases
+  pass. Same listener33564 retained; temporary4179 stopped. BookS68/S69 and
+  journal75/v58 sources maintained. No new image inspection, human approval,
+  renewed frozen PDF/README capture, commit/push or public release.
+- 2026-12-18,17:06 IST - Deliver preview-derived wallpaper: shared32x32
+  local sampler,64-URL palette cache, stale-decode ownership, seven-second
+  registered-colour transitions, clipped54-second drift and one subtle static
+  Gaussian tile. Preserve sharp photographs/ink and independent accessibility
+  alternatives. Build65 domain/full108 production Edge pass. Original new
+  transition check wrongly expects an animation while the issue is hidden;
+  test a visible change instead. One dev-host repeat times out with no proven
+  cause; unchanged production check passes. Add two new hashed assets, then
+  atomically replace only the local entry while retaining previous assets.
+  All558 build files and actual entry/JS/CSS HTTP identities match; unchanged
+  listener33564 and five actual5173 cases pass. No runtime restart, user-browser
+  driving, garment changes, new image inspection, commit/push/public release
+  or renewed frozen PDF. BookS67 and journal73/v57 source maintained.
+- 2026-12-18,16:34 IST - Enclose each expanded style and its variants in one
+  tinted rounded backplate with accent outline/stronger leading edge and
+  internal divider; closed style overviews remain outside. Two CSS rules,
+  unchanged photographs/selection/native disclosure. Candidate build65 domain/
+  six affected Edge pass. Full105 finishes104 passes/one browser-context
+  closure before application assertions; unchanged case passes three repeats.
+  Exact two-file backup/hash-gated promotion and compiled equality pass;
+  root build65 domain pass. First five actual5173 cases refuse connection:
+  private candidate copy triggered EBUSY in the staging-watching dev host.
+  Verify no listener; restore same origin from an exact static build snapshot.
+  HTTP200/PID33564 and five actual live cases pass, both themes/four viewports.
+  No new image views, art, inventory, private migration, user-browser driving,
+  commit/push/deploy, README capture or frozen PDF review. BookS66/journal72
+  v56 sources maintained; actual tracking readback recorded independently.
+- 2026-12-18,16:05 IST - Restore57 original full-bleed cover/clean pairs after
+  owner rejects the cream-mat/inset/Inter/category redesign. The first local
+  type implementation spelled57 mastheads correctly but changed the design.
+  Cutout/new-room qualification failed on supporting furniture/walls/steps
+  and foot contact; surgical letter-only review found unsafe head intersections
+  and four Henley layouts without replacement room. No unsafe retouch shipped.
+  Gate106 restoration actions against root-before/candidate-after hashes and
+  retain full backups. Hold22 newer clean/cover/source editions privately;
+ 3 anchors+54 historical originals active,32 without qualified replacements,
+  global-false. Historical CHAMBERE typo explicitly remains wrong.
+  Candidate/root build65 domain pass; root full101 actual5173 Edge passes.
+ 114 actual HTTP images match historical hashes; entry/JS/CSS equal candidate.
+  Seven fresh production captures/five README pages525000bytes replace the
+  rejected-design images; scoped review recorded separately. Matte publisher
+  disabled. Actual issues45/46 OPEN/Project22 In Progress, exact bodies/items/
+  Zanark identity independently verified. BookS65/journal71 v55 sources
+  maintained; no commit/push/deploy, new frozen edition or owner acceptance.
+- 2026-12-18,14:31 IST - Deliver selected sand/charcoal Skater and lilac
+  full-sleeve overview photographs, independently of exact variant state.
+  All three supplied images are pixel-identical to existing clean assets;
+  white-over-lilac denim remains the explicit existing option. Candidate
+  build/62 domain/full98 Edge pass before the later layout change.
+  Expand pieces/look sections and use two look columns above720px of actual
+  explorer width. Hide scrollbar chrome, not native scrolling. Final candidate
+  build/62 domain/seven affected Edge pass, following17 earlier affected cases.
+  Review two final desktop light/dark captures; preserve ten earlier captures.
+  Exact promotion/compiled runtime equality and root build/62 domain/six live
+  photo/layout cases pass. Initial live checks refused connection: old owned
+  PID16432 and listener were absent. New detached helper42500 restores HTTP200
+  at the same5173 URL without stopping a running app or driving the browser.
+  Full101 is not claimed. Unique-pose production remains separate and pending;
+  no catalogue-wide uniqueness, public release or human acceptance is inferred.
+- 2026-12-18,13:56 IST - Add a pinned garment-first look explorer beside the
+  full-width desktop preview and below the phone preview. Include outer
+  membership, both hems and pending owned colours; collapse visual aliases
+  without migrating private keys. Browsing stays separate from applying.
+  Preserve row focus/scroll and exact pending requests. Candidate build/62
+  domain/full97 Edge pass; seven promoted files and compiled runtime match.
+  Root build/62 domain and four original5173 scenarios pass; PID16432 retained.
+  Eight renewed captures inspected after phone selector/tray/aspect/gap fixes.
+  Retain initial90/94 failures, Home/wheel sequencing correction, per-viewport
+  normal-deadline caption cases and keyboard-reachable mobile Save adaptation.
+  BookS59/v48 64-entry story source current; frozen editions/public unchanged.
+- 2026-12-18,13:13 IST - Replace rejected SVG clothes with15 reviewed realistic
+  garment-only product WebPs; share Collection/rail/tools/pending/export mapping.
+  Preserve private overrides, exact ownership and model outfit editorials.
+  Enforce no-vector default/fallback in contributor/onboarding instructions.
+  Build/60 domain/full90 isolated Edge pass; actual5173 smoke3 and15 HTTP
+  hashes pass. Seven captures/five README pages524750 bytes refreshed and
+  boundedly reviewed after resetting capture scroll. Retain initial84/85
+  aggregate timeout, stopped intermediate run, duplicate-root-test discovery,
+  denied candidate move, missing staging and license-newline difference.
+  BookS58/v47 63-entry journal source current; no new release/PDF/acceptance.
+- 2026-12-18,07:31 IST - Author add-wardrobe-garment repository skill with
+  source-backed integration runbook, exact-row receipt and acceptance cases.
+  CLI discovery succeeds; four Markdown files/three support links/nineteen
+  source paths and isolated inventory/score checks qualify instructions.
+  Duplicate white stays one garment; deep-charcoal remains honestly pending.
+  Correct directly stale fashion-scoring ownership/count/example prose.
+  BookS57 and62-scene v46 journal source maintained; no invented garment,
+  generated art, application/dependency change, new deployment or PDF review.
 - 2026-12-18,07:00 IST - Corrected043c949/run50199651582 passes Linux build/
   59 domain/84 Chromium checks and deploys. Public82 UI cases pass at normal
   deadlines; two catalogue audits pass separately with scoped120s.

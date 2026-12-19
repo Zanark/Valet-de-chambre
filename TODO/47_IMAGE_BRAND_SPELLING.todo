@@ -1,0 +1,29 @@
+# Exact VALET de CHAMBRE lettering on current images
+
+Status: DONE
+Milestone: Correct, deterministic image mastheads
+Dependencies: Current clean/cover catalogue and local publication pipeline
+Purpose: Apply the owner's exact VALET de CHAMBRE spelling without redesigning the established luxury covers. Preserve full-bleed photographic rooms, oversized warm-ivory serif mastheads and tastefully overlaid serif headlines; keep garment-only/clean photographs unlettered.
+Tasks:
+- Audit current image/export routes and record the actual incorrect CHAMBERE lettering.
+- Render current cover mastheads deterministically from VALET de CHAMBRE rather than trusting generated lettering.
+- Retain complete outfit photographs, exact clean/cover identity, truthful historical provenance and actual runtime revisions.
+- Prevent legacy export from silently restoring superseded covers; update garment-onboarding instructions.
+- Qualify actual rendered lettering, current image delivery and directly affected source documentation/tracking.
+- Correct the rejected matte/inset presentation. Restore the supplied full-bleed luxury art direction without obscuring faces, cropping shoes, changing clothes or repeating poses.
+Acceptance criteria:
+- Every current outfit cover uses exactly VALET de CHAMBRE with readable, contained typography.
+- No generated brand typo remains in the active cover layer; clean/product photographs are not unnecessarily stamped.
+- Cover photographs match the clean outfit and pose; locked clean photographs remain byte-identical.
+- Historical receipts and frozen editions are not silently relabelled as newly corrected or reviewed.
+- No paper mat, inset photograph, generic sans-serif headline or category footer replaces the original photographic magazine design.
+Completion evidence: All57 active headers read VALET de CHAMBRE:56 native lossless word-local derivatives plus one retained correct native cover. Original full-bleed rooms, clothes, poses, faces, shoes and headlines remain; clean photographs and historical sources unchanged. All57 headers/four full-cover thumbnails visually checked, not57 new native full-photo inspections. Build73 domain/full124 production and four actual5173 cases pass. Every decoded pixel outside the56 declared word regions is unchanged. Shared UI/export routes, Henley persistence/private export and explicit missing-image failures qualified. Atomic04:30:53 delivery on same31620 process:650 candidate disk identities/120 HTTP identities match;661 non-entry files preserved at finalization, including assets copied during the first preparation. Entry80eb8c4a860a888522ed9a585ae63978018c3748a05336812b7b32dfb5aaa9fc. No public release, global garment/pose qualification or owner acceptance is claimed.
+Completion log:
+- 2026-12-19,04:31 IST - Complete124 passes after updating exact superseded cover URL assertions and the failure intercept; four actual-local pixel/Henley/save/export/failure cases pass. First promotion preparation copied assets but stopped before entry switch on the explicitly retained cover row's different schema. Corrected that handling, verified the unchanged old entry/backup and finished assets-first activation at04:30:53. Old asset URLs retained; candidate helper stopped; owner browser/server not restarted.
+- 2026-12-19,03:38:37.110 IST - Owner repeats exact spelling correction. Reuse original full-bleed pictures;56 word-local derivatives preserve everything outside the old word region and retain one already-correct native cover. Candidate qualification continues; earlier rollback findings below remain historical, not the current repair limit.
+- 2026-12-18 - Owner explicitly requires VALET de CHAMBRE to be spelled correctly on every image.
+- 2026-12-18,14:53 IST - All57 corrected current covers delivered locally; clean photographs and selected anchors unchanged. Current README imagery still needs renewal.
+- 2026-12-18 - Owner explicitly rejects the matte/inset result as a design regression and supplies the original full-bleed luxury reference. Earlier typography, hash and clipping checks are technical observations, not design approval. Full-bleed repair is isolated; rejected live presentation has not been declared complete.
+- 2026-12-18,15:56 IST - Withdraw unqualified conversions, restore57 exact original full-bleed pairs and disable matte publication. Keep the historical typo explicitly unresolved rather than claiming the design rollback also repaired lettering.
+
+GitHub issue: https://github.com/Zanark/Valet-de-chambre/issues/46

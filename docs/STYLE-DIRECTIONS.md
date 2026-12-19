@@ -1,5 +1,154 @@
 # Fashion directions for this wardrobe
 
+## Colour is contextual
+
+The19 December researched [Colour guide](COLOUR-GUIDE.md) adds14 curated
+palettes under Your Tools, with casual/smart/tailored context and explicit
+owned-versus-example labels. Medium/deep complexion does not determine
+undertone, and no skin or body is scored. Brown/washed-blue casual styling is
+conditional for this requested edit; documented casual and tailored
+counterexamples prevent a false universal ban. The current v9 review covers
+all517 supported/historical identities, including independent new-bottom
+scores without inventing their missing artwork. Personal ratings, ownership,
+saved keys and historical recommendation order are unchanged.
+
+## Native introductions and the cargo construction correction
+
+The later owner correction supersedes the earlier flower outfit: Full-sleeve
+casual now uses tucked lilac with washed blue wide-leg denim, a small held
+bouquet and a quiet background with only sparse flowers. Its existing
+`overviewOutfit` now records that exact owned composition. The generation is
+a standalone1086x1448 photograph, encoded without cropping or enlargement.
+
+The original black-cargo product reference has simple outer upper-thigh patch
+pockets and plain lower legs. Generated stacked thigh/knee/lower-leg patches
+are invented construction, not a styling option. The three cargo introductions
+(Skater, metro reading and couch gaming) have new native1086x1448 candidates
+using that garment-only reference. The first Skater edit still contained a
+lower-leg pocket despite the prompt; it was rejected and edited again before
+the accepted candidate was inspected. Prompt compliance must be checked in
+the picture, not inferred from negation in the request.
+
+Four immutable overview routes and provenance sidecars replace active
+introductions while retaining older URLs. Export coverage uses the same
+routes/revisions, with flower metadata explicitly tucked lilac/blue denim.
+Inventory, scores, private keys and57 canonical clean/cover pairs do not change.
+These four introductions do not close the whole cargo request:28 active
+canonical black-cargo photographs and their matching covers still need
+individual construction correction and qualification. Workstream58 stays open;
+candidate tests, localhost delivery and owner acceptance are separate gates.
+The four new routes now reach localhost with native dimensions and matching
+export revisions. Build72 domain/full122 production and final ten actual-local
+cases pass for unchanged runtime; the last test-only change waits for a new
+wallpaper field before inspecting it. This qualifies integration, not the
+remaining28 canonical cargo constructions or historical pose/masthead issues.
+
+## Activities identify the gallery, not new inventory
+
+The earlier19 December correction was that the overview photographs still felt alike.
+Keep the existing outfits, but give each introduction an unmistakable action:
+Oversized Half Sleeve sits on a couch gaming with an Xbox controller; Henley
+casual reads a one-handed book inside a metro, wearing spectacles and gripping
+an overhead hanging handhold with the other hand; Full-sleeve casual reaches
+for flowers while holding stems for a bouquet. The supplied Skater flip stays.
+Choosing stems at a florist is a conservative interpretation of picking
+flowers for a bouquet, not a claim that the owner specified a particular shop.
+
+Each generation uses its existing canonical photograph as the clothing/model
+reference. Those earlier whole3:4 frames were downsampled to600x800 without cropping; all three
+automatic outputs show the complete model and shoes. Their silhouettes differ:
+seated forward gaming, one arm overhead reading, and bent reaching for stems.
+Generated cloth and cargo creases remain approximate, not pixel-identical
+garments. This bounded review does not resolve historical catalogue-wide pose
+collisions, masthead spelling or human appearance acceptance.
+
+`overviewArt` selects these photographs only for the four family introductions.
+Variant selection, saved outfits, Today's Pick, canonical57 clean/cover pairs,
+scores and private keys remain unchanged. The four provenance sidecars bind
+source/reference/output hashes and disclose props. Both exports list all four
+as supplementary images;57 covered combinations do not become61. Controllers,
+books, spectacles, flowers, furnishings and skateboards do not enter inventory.
+Workstream54 records production and actual local qualification separately.
+
+## Expanded variants have a visible family boundary
+
+The owner reported that opened clothing options visually merged with the other
+style overviews. The expanded native disclosure now has one rounded, tinted
+backplate around its overview and variants, a thin accent outline and stronger
+leading edge. An inset rule separates the introduction from the clothing
+options. Closed style cards remain outside that container, so membership does
+not depend on recognising an outfit photograph or remembering which card opened.
+
+The boundary uses the existing theme tokens in light and dark modes. It does
+not add another selection state, close other groups, change an outfit, replace
+images or alter controls. Native keyboard disclosure/focus and gallery scrolling
+remain; the layout is checked at desktop, phone, narrow and short viewports.
+Candidate qualification and actual local delivery are recorded separately in
+workstream48; this source update alone is not public deployment or visual approval.
+
+The local delivery passes build/65 domain and five actual5173 browser cases.
+The isolated full run has104 passes and one browser-context fixture closure;
+the unchanged case passes three separate repeats, not a relabelled single
+green105-case invocation. Private staging exposed an EBUSY dev-watcher crash.
+After verifying the listener absent, the same local origin now serves an exact
+qualified static snapshot without watching staging. Existing screenshots retain
+their earlier capture identity; no new native-pixel inspection is claimed.
+
+## Skater takes the supplied flip pose outside
+
+The later18 December request changes only the Skater gallery introduction,
+not its clothes or every outfit preview. The first generated indoor crouched
+ollie was explicitly rejected before local delivery. The owner supplied a
+different airborne-flip pose and then requested an outdoor skate park instead
+of a room. Both actual references condition the replacement: the original
+photograph supplies the fictional model/outfit, while the second supplies
+the low-angle action. The park instruction supersedes the original interior.
+Rejected originals remain private, not offered as active alternatives.
+
+The replacement keeps charcoal half sleeves over sand full sleeves, black
+baggy cargos and white sneakers. Its entire3:4 frame is downsampled to600x800,
+without cropping hands, shoes or skateboard. It is generated approximation,
+not pixel-identical garments or fit evidence. The board is an illustrative
+styling prop, not owned inventory. Visual inspection is limited to the
+generated tool output; owner acceptance and catalogue-wide pose review are
+not inferred.
+
+`FashionDirection.overviewArt` gives just this family an explicit photograph
+and alt description; other families retain their existing outfit-derived art.
+The exact `overviewOutfit` stays sand/charcoal/black. Opening variants, selecting
+clothes, saved looks, Today's Pick and canonical clean/cover pairs retain
+their own images. Full-sleeve casual's lilac portrait and white-over-lilac
+denim stay unchanged. `styles/skater-flip.json` records both reference hashes,
+generated source, final WebP hash/size and scope without publishing references.
+
+Both data exports list this alternate under `imageCoverage.styleOverviewImages`,
+joined to `sand-tee--charcoal-half-sleeve--black-cargos--layered`. It adds one
+gallery photograph, not a58th covered combination or another canonical pair.
+The205 targets,57 covered/148 missing and114 pair files remain unchanged.
+Workstream53 distinguishes candidate checks, actual local delivery and public
+release. The earlier no-generation/reused-image statements below describe
+the preceding portrait-selection milestone, not this later explicit request.
+
+## Owner-selected overview photographs
+
+The 18 December thumbnail correction gives **Skater fashion** the sand
+long-sleeve/charcoal outer/black-cargo photograph, and **Full-sleeve casual**
+the lilac long-sleeve/black-cargo photograph. Previously the Skater overview
+explicitly selected white-over-lilac denim, while Full-sleeve casual inherited
+its first white-shirt variant. The duplication was authored defaults, not a
+missing inventory colour or a need for new artwork.
+
+`FashionDirection.overviewOutfit` now records the two chosen family portraits.
+The overview uses that exact composition independently of the current
+garment controls or restored outfit. Existing white-over-lilac/blue-denim
+photography remains inside Skater's **White over lilac / denim** option.
+Its thumbnail still represents the actual selected variant; changing the
+outer or inner continues to change the variant image, labels and exact key.
+This does not freeze a white thumbnail over a differently selected outfit.
+No new garment, picture, fashion assessment or private-key migration is added.
+All three supplied 600x800 pictures are pixel-identical, after RGB decoding,
+to the reused clean assets; no recolouring, recropping or generation is needed.
+
 Research reviewed 17 December 2026. These are styling directions, not a
 scientific classifier or mutually exclusive cultural identities. Historical
 garment examples below use the then-ten-piece collection. The charcoal oversized half
@@ -17,7 +166,9 @@ with owned-shirt/texture, trouser-colour and hem/outer choices, plus the
 explicitly unowned planned jogger slot. Current inventory is15 garments.
 Exact private keys and the existing57 paired editorials are not merged.
 See [current interaction and evidence boundaries](TROUSER-COLOURS.md#one-card-per-style-not-per-clothing-variation);
-application/browser/release and new PDF qualification remain paused.
+the earlier source-only pause is historical. The overview correction above
+has since passed candidate build/62 domain/full98 Edge and exact local
+promotion. A new public release and PDF review are not implied.
 
 ## Owner correction: crew necks, Henleys and honest inventory
 

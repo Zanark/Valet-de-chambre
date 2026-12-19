@@ -1,0 +1,24 @@
+# Wider preview side sections without scrollbar chrome
+
+Status: DONE
+Milestone: Use the preview's spare width for usable garment and look sections
+Dependencies: Workstream43 garment-first preview explorer
+Purpose: Preserve the owner's explicitly liked separate tab while expanding both side sections, especially Looks with this piece, and removing intrusive scrollbar chrome.
+Tasks:
+- Rebalance the desktop grid toward wider selected pieces and a substantially wider look list without cropping the portrait.
+- Increase look-thumbnail room rather than leaving the former broad empty centre gutters.
+- Use two equal look columns only when the explorer itself has at least720px available, retaining single-column narrow views.
+- Hide preview scrollbar chrome while preserving overflow, native wheel/touch/keyboard interaction, focus and independent scroll ownership.
+- Retain below-preview phone placement and visible controls; qualify isolated bytes before local promotion.
+- Maintain source book, story, tracking and bounded visual evidence.
+Acceptance criteria:
+- Desktop widths1440/1920/2560 use materially wider side sections with small portrait-to-rail gutters.
+- The complete portrait remains contained; labels and actions do not overlap or clip.
+- Scrollbar chrome is absent and lists remain wheel/keyboard scrollable without moving the document.
+- Existing narrow, short and pending-selection behavior remains usable.
+Completion evidence: Initial candidate build/62 domain/17 affected browser cases pass. Final container-query revision passes build/62 domain/seven affected Edge cases including actual two-column positions, focus, pending activation and narrow scrolling. Two final1920x1080 light/dark captures were inspected; ten prior desktop/phone captures retain their earlier revision identity. Exact two-file promotion and compiled entry/JS/CSS equality pass; root build/62 domain and six actual5173 photo/layout cases pass. The first live attempt found the former owned helper absent and all six cases refused connection; after confirming no5173 listener, a new detached helper restores HTTP200 on the same URL with PID42500. No running instance was stopped or owner browser driven. Full98 predates the layout; final101-case full regression is not claimed. No public release or owner acceptance is inferred.
+Completion log:
+- 2026-12-18 - Owner explicitly likes the separate tab, requests wider side sections and rejects visible scrollbar chrome.
+- 2026-12-18,14:31 IST - Wider sections, two-column wide look rail and hidden chrome delivered locally. Native wheel/keyboard scrolling and phone placement remain.
+
+GitHub issue: https://github.com/Zanark/Valet-de-chambre/issues/44

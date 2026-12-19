@@ -64,6 +64,12 @@ def publish(batch, clean, cover, titles):
     cells = len(BATCHES[batch])
     if len(titles) != cells:
         raise ValueError(f"{batch} needs exactly {cells} outfit titles.")
+    presentation = SOURCES / "editorial-presentations.json"
+    if presentation.exists():
+        active = {row["path"] for row in json.loads(presentation.read_text("utf-8"))["outputs"]}
+        affected = {f"{folder}/{identity}.webp" for identity in BATCHES[batch] for folder in ("editorial", "covers")}
+        if active & affected:
+            raise ValueError(f"{batch}: active photographic/brand replacements exist; historical sheets must not overwrite them.")
     images = [Image.open(path).convert("RGB") for path in (clean, cover)]
     for image in images:
         if image.width * 4 != image.height * 3 or image.width % 2 or image.height % 2:
@@ -77,7 +83,7 @@ def publish(batch, clean, cover, titles):
     receipt = json.loads(RECEIPT.read_text("utf-8")) if RECEIPT.exists() else {
         "edition": "paired-editorial-covers",
         "scope": "57 current owned compositions, including both hems, owned layers and the new white-waffle/lilac/denim composition. Historical unowned studies retain legacy art and identities.",
-        "lettering": "VALET / de / CHAMBERE follows the supplied artwork brief; existing application identity remains Valet de chambre. Headlines name the pictured outfit, not a generic Texture after dark slogan.",
+        "lettering": "VALET de CHAMBRE is the exact current masthead. Qualify deterministic lettering with render-editorial-brand.py; generated text is not trusted.",
         "limits": "Fictional adults and approximate garments, not actual fit, likeness or calibrated colour. Paired generation edits may alter small photographic details. Shoes and sets are styling, not inventory.",
         "qualification": "Art-authoring inspection only. Application checks, browser qualification, deployment monitoring and new PDF production/review remain owner-deferred.",
         "batches": {},

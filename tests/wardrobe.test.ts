@@ -1,13 +1,250 @@
 import { describe, expect, it } from 'vitest';
 import { describeOutfit, hasOutfitArtwork, outfitCombinations, outfitCoverImage, outfitEditorialTitle, outfitGarmentIds, outfitImage, outfitKey, outfitLabel, outfitMode, outfitOuter, outfitTuck, outfitUsesReference, ownedCombinations, randomRecommendation, recommendations, reviewedTrouser, shortSleeveReference, validOutfit, wardrobe } from '../src/wardrobe';
 import { fashionDirections, fashionOutfit, fashionShirts, halfSleeveColours, trouserColours, trouserKind } from '../src/fashion';
-import { combinationRequest, matchCollection, ownedPieces } from '../src/collection-builder';
+import { combinationRequest, garmentLooks, matchCollection, ownedPieces } from '../src/collection-builder';
 import { fashionReview, scoreBadge, scoreBreakdown, scoreRubric } from '../src/fashion-score';
 import { initialPreferences, loadPreferences, savePreferences } from '../src/storage';
+import { createPerlinNoise } from '../src/perlin-noise';
 import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
+import { spawnSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
 import { initialLife, rateOutfit, todayPickCandidates, validateLife } from '../src/life';
 import { preferenceExport } from '../src/preferences-export';
+import { outfitImageCoverage } from '../src/outfit-image-coverage';
+import { editorialAsset, editorialPath } from '../src/editorial-assets';
+import qualityEdition from '../src/editorial-quality.json';
+import brandEdition from '../src/editorial-brand.json';
+import { colourContexts, colourGuideView, colourPalettes, colourSources } from '../src/colour-guide';
+import { currentReviewRows } from '../src/fashion-score-data';
+import { boardForOutfit, outfitBoard, outfitBoardRecipes } from '../src/outfit-boards';
+
+describe('complete reusable photographic outfit boards', () => {
+  it('covers every styled owned recipe with exact ordered product assets without increasing editorial coverage', () => {
+    const coverage = outfitImageCoverage(), recipes = outfitBoardRecipes();
+    expect(recipes).toHaveLength(205);
+    expect(new Set(recipes.map(recipe => recipe.key)).size).toBe(205);
+    const paths = new Set<string>();
+    for (const recipe of recipes) {
+      expect(recipe.board.pieces.map(piece => piece.garmentId)).toEqual(recipe.garmentIds);
+      const html = outfitBoard(recipe, () => undefined);
+      expect((html.match(/<img /g) ?? []).length).toBe(recipe.garmentIds.length);
+      expect(html).not.toMatch(/<svg|<canvas|<video/);
+      for (const piece of recipe.board.pieces) {
+        paths.add(piece.image.repositoryPath);
+        const bytes = readFileSync(new URL(`../${piece.image.repositoryPath}`, import.meta.url));
+        expect(bytes.subarray(8, 12).toString()).toBe('WEBP');
+        expect(html).toContain(`data-board-piece="${piece.garmentId}"`);
+      }
+    }
+    expect(paths.size).toBe(15);
+    expect(coverage.boardCoverage).toMatchObject({ availableBoards: 205, missingBoards: 0, generatedImagesPerBoard: 0, storedRasterFilesPerBoard: 0 });
+    expect(coverage.summary).toMatchObject({ availablePhotos: 57, missingPhotos: 148, requiresAppSupport: 63 });
+  });
+  it('keeps hems, layer order, legacy keys and private photo overrides distinct from fabricated worn images', () => {
+    const tucked = boardForOutfit({ topId: 'white-tee', bottomId: 'black-cargos' })!;
+    const untucked = boardForOutfit({ topId: 'white-tee', bottomId: 'black-cargos', tuck: 'untucked' })!;
+    expect(tucked.key).not.toBe(untucked.key);
+    expect(tucked.board.pieces).toEqual(untucked.board.pieces);
+    expect(boardForOutfit({ topId: 'olive-ribbed', bottomId: 'black-cargos' })).toBeUndefined();
+    const future = outfitBoardRecipes().find(recipe => recipe.key === 'red-tee--white-half-sleeve--black-cargos--layered')!;
+    expect(future.outfit).toBeNull();
+    const html = outfitBoard(future, id => id === 'red-tee' ? 'blob:private-photo' : undefined);
+    expect(html).toContain('src="blob:private-photo"');
+    expect(html.indexOf('data-board-piece="red-tee"')).toBeLessThan(html.indexOf('data-board-piece="white-half-sleeve"'));
+    expect(html).toContain('Inner tucked / outer untucked');
+    expect(JSON.stringify(future.board)).not.toContain('blob:private-photo');
+    expect(future.privateOutfitKeys).toEqual([]);
+  });
+});
+
+describe('contextual colour guide', () => {
+  it('distinguishes owned assessed recipes from unowned examples and attributes every research link', () => {
+    for (const palette of colourPalettes) {
+      expect(palette.sources.every(id => colourSources.some(source => source.id === id))).toBe(true);
+      if (palette.outfit) {
+        expect(validOutfit(palette.outfit)).toBe(true);
+        expect(outfitUsesReference(palette.outfit)).toBe(false);
+        expect(fashionReview(palette.outfit).total).toBeGreaterThan(0);
+      }
+    }
+    for (const context of Object.keys(colourContexts) as (keyof typeof colourContexts)[]) {
+      const html = colourGuideView(context);
+      for (const palette of colourPalettes) expect(html.includes(`data-palette="${palette.id}"`))
+        .toBe(context === 'all' || context === palette.context);
+      expect(html).toContain('No skin, ethnicity or body is scored');
+      expect(html).toContain('not a claim that the hues cannot coexist');
+      expect(html).toContain('517 selectable and historical outfit identities');
+    }
+  });
+  it('contains authored five-bottom rows rather than inferred scores, including the restricted white layer', () => {
+    expect(Object.keys(currentReviewRows)).toHaveLength(95);
+    expect(Object.values(currentReviewRows).flatMap(row => row[0]).filter(Boolean)).toHaveLength(472);
+  });
+});
+
+describe('owned outfit image coverage', () => {
+  it('resolves every current cover to a corrected, source-bound edition in the UI and both exports without changing clean photos', () => {
+    const coverage = outfitImageCoverage();
+    const replacements: Record<string, { path: string; sha256: string }> = { ...brandEdition.assets, ...qualityEdition.assets };
+    const nativeEditions: Record<string, { path: string }> = qualityEdition.assets;
+    const receipt = JSON.parse(readFileSync(new URL(`../${brandEdition.receipt}`, import.meta.url), 'utf8')) as {
+      outputs: { name: string; source?: { path: string; sha256: string }; path?: string; sha256?: string }[];
+    };
+    for (const outfit of outfitCombinations().filter(look => hasOutfitArtwork(look) && outfitCoverImage(look).startsWith('combinations/covers/'))) {
+      const coverName = outfitCoverImage(outfit), replacement = replacements[coverName];
+      expect(replacement, coverName).toBeDefined();
+      expect(editorialAsset(coverName)).toContain(`${replacement.path}?v=${replacement.sha256.slice(0, 12)}`);
+      expect(createHash('sha256').update(readFileSync(new URL(`../public/${replacement.path}`, import.meta.url))).digest('hex')).toBe(replacement.sha256);
+      if (!outfitUsesReference(outfit)) {
+        const exported = coverage.combinations.find(item => item.privateOutfitKeys.includes(outfitKey(outfit)))!;
+        expect(exported.images!.cover.repositoryPath).toBe(`public/${replacement.path}`);
+        const clean = outfitImage(outfit);
+        expect(editorialPath(clean)).toBe(nativeEditions[clean]?.path ?? `editorial/${clean}.webp`);
+      }
+    }
+    for (const output of receipt.outputs.filter(item => item.source)) {
+      expect(createHash('sha256').update(readFileSync(new URL(`../${output.source!.path}`, import.meta.url))).digest('hex')).toBe(output.source!.sha256);
+    }
+  });
+  it('records a style-only action photograph against its existing composition without replacing canonical art or adding inventory', () => {
+    const coverage = outfitImageCoverage();
+    expect(coverage.styleOverviewImages).toHaveLength(4);
+    expect(coverage.styleOverviewImages[0].coverageKey).toBe('sand-tee--charcoal-half-sleeve--black-cargos--layered');
+    for (const overview of coverage.styleOverviewImages) {
+    const canonical = coverage.combinations.find(item => item.key === overview.coverageKey)!;
+    expect(canonical.images!.clean.webPath).toBe(`editorial/${outfitImage(overview.outfit)}.webp`);
+    expect(overview.image.webPath).not.toBe(canonical.images!.clean.webPath);
+    const bytes = readFileSync(new URL(`../${overview.image.repositoryPath}`, import.meta.url));
+    const hash = createHash('sha256').update(bytes).digest('hex');
+    const receipt = JSON.parse(readFileSync(new URL(`../${overview.image.repositoryPath.replace('.webp', '.json')}`, import.meta.url), 'utf8'));
+    expect(hash).toBe(receipt.sha256);
+    expect(overview.image.revision).toBe(hash.slice(0, 12));
+    expect(receipt.outfit).toEqual(overview.outfit);
+    expect(receipt.size).toEqual([1086, 1448]);
+    if (overview.styleId === 'minimal') {
+      expect(overview.coverageKey).toBe('lilac-tee--blue-jeans--tucked');
+      expect(outfitTuck(overview.outfit)).toBe('tucked');
+      expect(overview.image.webPath).toBe('editorial/styles/full-sleeve-flowers-denim.webp');
+    }
+    }
+    expect(wardrobe.some(garment => /skateboard|controller|spectacles|book|bouquet/i.test(garment.name))).toBe(false);
+    expect(coverage.summary).toMatchObject({ styledPhotoTarget: 205, availablePhotos: 57, missingPhotos: 148, availableFiles: 114 });
+  });
+  it('enumerates every scoped owned composition and hem without counting private aliases or references as extra photos', () => {
+    const coverage = outfitImageCoverage();
+    expect(coverage.summary).toEqual({
+      garmentCombinations: 155, styledPhotoTarget: 205, availablePhotos: 57, missingPhotos: 148,
+      supportedStyledCombinations: 142, missingWithinApp: 85, requiresAppSupport: 63,
+      pairedDeliverableTarget: 410, availableFiles: 114, missingDeliverableFiles: 296,
+    });
+    expect(new Set(coverage.combinations.map(item => item.key)).size).toBe(205);
+    expect(coverage.combinations.every(item => item.garmentIds.every(id => wardrobe.some(g => g.id === id)))).toBe(true);
+    const layer = coverage.combinations.find(item => item.key === 'grey-ribbed--charcoal-half-sleeve--black-cargos--layered')!;
+    expect(layer).toMatchObject({ supportedByApp: true, imageStatus: 'available', hem: null });
+    expect(layer.privateOutfitKeys).toEqual(expect.arrayContaining(['grey-ribbed--black-cargos--reference', 'grey-ribbed--black-cargos--charcoal']));
+    const future = coverage.combinations.find(item => item.key === 'red-tee--white-half-sleeve--black-cargos--layered')!;
+    expect(future).toMatchObject({ supportedByApp: false, imageStatus: 'missing', missingReason: 'composition-not-supported', outfit: null, images: null, privateOutfitKeys: [] });
+    expect(coverage.combinations.find(item => item.key === 'red-tee--olive-cargos--tucked')).toMatchObject({
+      supportedByApp: true, missingReason: 'artwork-not-created', images: null,
+    });
+    const owned = outfitCombinations().filter(outfit => !outfitUsesReference(outfit));
+    expect(coverage.combinations.flatMap(item => item.privateOutfitKeys).sort()).toEqual(owned.map(outfitKey).sort());
+    expect(new Set(coverage.combinations.flatMap(item => item.images ? [item.images.clean.webPath] : []))).toEqual(
+      new Set(owned.filter(hasOutfitArtwork).map(outfit => editorialPath(outfitImage(outfit)))),
+    );
+  });
+  it('binds every covered photo and cover to actual distinct current raster bytes and their published revision', () => {
+    const covered = outfitImageCoverage().combinations.filter(item => item.images);
+    const cleanHashes = new Set<string>();
+    for (const item of covered) {
+      for (const [edition, image] of Object.entries(item.images!)) {
+        const bytes = readFileSync(new URL(`../${image.repositoryPath}`, import.meta.url));
+        expect(bytes.subarray(8, 12).toString()).toBe('WEBP');
+        const hash = createHash('sha256').update(bytes).digest('hex');
+        expect(image.revision).toBe(hash.slice(0, 12));
+        if (edition === 'clean') cleanHashes.add(hash);
+      }
+    }
+    expect(cleanHashes.size).toBe(covered.length);
+  });
+  it('uses the native standalone replacement in both UI and exports without altering its legacy files or outfit identity', () => {
+    const outfit = { topId: 'lilac-tee', bottomId: 'blue-jeans', tuck: 'untucked' as const };
+    const identity = outfitKey(outfit);
+    const entry = outfitImageCoverage().combinations.find(item => item.privateOutfitKeys.includes(identity))!;
+    expect(entry.images).not.toBeNull();
+    for (const [name, edition] of Object.entries(qualityEdition.assets)) {
+      const bytes = readFileSync(new URL(`../public/${edition.path}`, import.meta.url));
+      expect(createHash('sha256').update(bytes).digest('hex')).toBe(edition.sha256);
+      expect(edition.width).toBeGreaterThanOrEqual(1000);
+      expect(edition.width * 4).toBe(edition.height * 3);
+      expect(editorialAsset(name)).toContain(`${edition.path}?v=${edition.sha256.slice(0, 12)}`);
+      const exported = name.includes('/covers/') ? entry.images!.cover : entry.images!.clean;
+      expect(exported).toMatchObject({ repositoryPath: `public/${edition.path}`, revision: edition.sha256.slice(0, 12) });
+    }
+    expect(outfitKey(outfit)).toBe(identity);
+    expect(outfitEditorialTitle(outfit)).toBe('Pastel in motion');
+    expect(editorialPath('combinations/editorial/lilac-tee--blue-jeans--tucked'))
+      .toBe('editorial/combinations/editorial/lilac-tee--blue-jeans--tucked.webp');
+  });
+});
+
+describe('looks containing an owned garment', () => {
+  it('finds a half sleeve as both a standalone top and an outer without reference-only or duplicate identities', () => {
+    const looks = garmentLooks('charcoal-half-sleeve');
+    expect(looks.some(look => look.topId === 'charcoal-half-sleeve' && outfitTuck(look) === 'untucked')).toBe(true);
+    expect(looks.some(look => look.topId === 'charcoal-half-sleeve' && outfitTuck(look) === 'tucked')).toBe(true);
+    expect(looks.some(look => look.topId === 'sand-tee' && look.bottomId === 'black-cargos' && outfitMode(look) === 'layered')).toBe(true);
+    expect(looks.every(look => !outfitUsesReference(look) && outfitGarmentIds(look).includes('charcoal-half-sleeve'))).toBe(true);
+    expect(new Set(looks.map(outfitKey)).size).toBe(looks.length);
+    expect(new Set(looks.map(outfitImage)).size).toBe(looks.length);
+  });
+  it('includes unpictured trouser colours and preserves the exact white-over-lilac denim constraint', () => {
+    const looks = garmentLooks('deep-charcoal-cargos');
+    expect(looks.some(look => outfitMode(look) === 'short')).toBe(true);
+    expect(looks.some(look => outfitMode(look) === 'long' && look.topId === 'brown-waffle')).toBe(true);
+    expect(looks.some(look => outfitMode(look) === 'layered')).toBe(true);
+    expect(looks.every(look => look.bottomId === 'deep-charcoal-cargos' && !hasOutfitArtwork(look))).toBe(true);
+    const whiteLayers = garmentLooks('white-half-sleeve').filter(look => outfitMode(look) === 'layered');
+    expect(whiteLayers.map(look => [look.topId, look.bottomId])).toEqual([
+      ['lilac-tee', 'blue-jeans'], ['lilac-tee', 'light-grey-jeans'],
+    ]);
+    expect(() => garmentLooks('reference-short-tee')).toThrow('Not an owned collection piece');
+  });
+});
+
+describe('realistic garment-only product assets', () => {
+  it('exports a complete hash-bound photographic reference for every owned garment', () => {
+    const root = new URL('../public/editorial/garments/', import.meta.url);
+    const manifest = JSON.parse(readFileSync(new URL('manifest.json', root), 'utf8'));
+    const cutouts = JSON.parse(readFileSync(new URL('transparent/manifest.json', root), 'utf8'));
+    expect(manifest.schemaVersion).toBe(1);
+    expect(manifest.method).toBeTruthy();
+    expect(manifest.limits).toBeTruthy();
+    expect(manifest.garments.map((entry: { id: string }) => entry.id).sort()).toEqual(wardrobe.map(garment => garment.id).sort());
+    const request = combinationRequest(wardrobe.map(garment => garment.id), 'https://example.com/Valet-de-chambre/');
+    for (const piece of request.selection.pieces) {
+      const entry = manifest.garments.find((image: { id: string }) => image.id === piece.id);
+      expect(entry.path).toBe(`${piece.id}.webp`);
+      expect([entry.width, entry.height]).toEqual([600, 800]);
+      const bytes = readFileSync(new URL(entry.path, root));
+      expect(bytes.toString('ascii', 0, 4)).toBe('RIFF');
+      expect(bytes.toString('ascii', 8, 12)).toBe('WEBP');
+      expect(createHash('sha256').update(bytes).digest('hex')).toBe(entry.sha256);
+      const cutout = cutouts.garments.find((image: { id: string }) => image.id === piece.id);
+      const cutoutBytes = readFileSync(new URL(`transparent/${cutout.path}`, root));
+      expect(createHash('sha256').update(cutoutBytes).digest('hex')).toBe(cutout.sha256);
+      expect(cutout.opaqueSourceSHA256).toBe(entry.sha256);
+      expect(manifest.sources.some((source: { path: string }) => source.path === entry.source)).toBe(true);
+      expect(piece.reference.repositoryPath).toBe(`public/editorial/garments/transparent/${piece.id}.webp`);
+      expect(piece.reference.url).toBe(`https://example.com/Valet-de-chambre/editorial/garments/transparent/${piece.id}.webp`);
+      expect(piece.reference.kind).toContain('not an actual garment photograph');
+    }
+    for (const source of manifest.sources) {
+      expect(createHash('sha256').update(readFileSync(new URL(source.path, root))).digest('hex')).toBe(source.sha256);
+    }
+  });
+});
 
 describe('trouser type and exact colour', () => {
   it('keeps deep charcoal independent of black cargos in private ratings and saved preferences', () => {
@@ -35,22 +272,23 @@ describe('trouser type and exact colour', () => {
     expect(() => fashionOutfit(cargo, false, 'charcoal', 'light-grey-jeans')).toThrow('cargo or denim type');
     expect(() => trouserKind('white-tee')).toThrow();
   });
-  it('keeps new colours valid but pending rather than inheriting another colour’s image, score or eligibility', () => {
+  it('assesses new colours independently without inventing their images or recommendation eligibility', () => {
     for (const bottomId of ['olive-cargos', 'light-grey-jeans', 'deep-charcoal-cargos']) {
       const look = { topId: 'charcoal-half-sleeve', bottomId, tuck: 'untucked' as const };
       expect(validOutfit(look)).toBe(true);
       expect(outfitCombinations().some(item => outfitKey(item) === outfitKey(look))).toBe(true);
       expect(hasOutfitArtwork(look)).toBe(false);
       expect(describeOutfit(look)).toMatchObject({ status: 'held', score: 0 });
-      expect(() => fashionReview(look)).toThrow('exact trouser colour');
-      expect(scoreBadge(look)).toContain('data-score-basis="pending"');
+      expect(fashionReview(look).points).not.toEqual(fashionReview({ ...look, bottomId: 'black-cargos' }).points);
+      expect(fashionReview(look).points).not.toEqual(fashionReview({ ...look, bottomId: 'blue-jeans' }).points);
+      expect(scoreBadge(look)).toContain('data-score-basis="owned"');
       expect(matchCollection(ownedPieces(look))).toBeUndefined();
       expect(recommendations().some(item => item.bottomId === bottomId)).toBe(false);
       const request = combinationRequest(ownedPieces(look), 'https://example.com/Valet-de-chambre/', '2030-01-01T00:00:00Z', look);
       expect(request.selection.requestedHem).toBe('untucked');
-      expect(request.selection.pieces[1].reference.repositoryPath).toBe(`public/editorial/${bottomId}.svg`);
-      expect(request.selection.pieces[1].reference.url).toBe(`https://example.com/Valet-de-chambre/editorial/${bottomId}.svg`);
-      expect(request.assessment).toBeNull();
+      expect(request.selection.pieces[1].reference.repositoryPath).toBe(`public/editorial/garments/transparent/${bottomId}.webp`);
+      expect(request.selection.pieces[1].reference.url).toBe(`https://example.com/Valet-de-chambre/editorial/garments/transparent/${bottomId}.webp`);
+      expect(request.assessment).toEqual(fashionReview(look));
     }
     expect(hasOutfitArtwork(fashionOutfit(fashionDirections[0].variants[1], false, 'cloud-white'))).toBe(true);
     expect(todayPickCandidates(initialLife()).every(hasOutfitArtwork)).toBe(true);
@@ -67,7 +305,7 @@ describe('trouser type and exact colour', () => {
     expect(loadPreferences({ getItem: () => JSON.stringify(preferences) })).toEqual(preferences);
     const handoff = preferenceExport({ preferences, privateData: state, session: {}, storageWarnings: [] });
     expect(handoff.outfitChoices.find(item => item.key === outfitKey(look))).toMatchObject({
-      artworkAvailable: false, fashionAssessment: null, personalRating: 4,
+      artworkAvailable: false, fashionAssessment: fashionReview(look), personalRating: 4,
     });
   });
 });
@@ -142,6 +380,7 @@ describe('preference handoff', () => {
     expect(result.privateTools).toEqual(privateData);
     expect(result.session).toEqual(session);
     expect(result.storageWarnings).toEqual(['Visit-only fixture']);
+    expect(result.imageCoverage).toEqual(outfitImageCoverage());
     const a = result.outfitChoices.find(outfit => outfit.key === outfitKey(unknown))!;
     const b = result.outfitChoices.find(outfit => outfit.key === outfitKey(charcoal))!;
     expect(a).toMatchObject({ personalRating: 1, saved: false, blocked: true, favoriteWearEntryIds: ['wear-1'] });
@@ -451,7 +690,7 @@ describe('owned inventory and pairings', () => {
     expect(loadPreferences({ getItem: () => JSON.stringify(state) })).toEqual(state);
     expect(validOutfit({ topId: 'grey-ribbed', bottomId: single.bottomId, layered: false, shortSleeveColor: 'white' })).toBe(false);
   });
-  it('retains historical receipts and overlays actual clean/cover replacements without falsifying old hashes', () => {
+  it('retains historical receipts and binds current paired editions without falsifying old hashes', () => {
     const directory = new URL('../public/editorial/combinations/', import.meta.url);
     const manifest = JSON.parse(readFileSync(new URL('manifest.json', directory), 'utf8')) as {
       outputs: { path: string; sha256: string }[];
@@ -471,8 +710,19 @@ describe('owned inventory and pairings', () => {
       batches: Record<string, Record<string, { sha256: string; size: number[]; boxes: number[][] }>>;
     };
     const revisions = JSON.parse(readFileSync(new URL('../src/editorial-image-revisions.json', import.meta.url), 'utf8')) as Record<string, string>;
+    const presentation = JSON.parse(readFileSync(new URL('sources/editorial-presentations.json', directory), 'utf8')) as {
+      outputs: { path: string; sha256: string; edition: string; previousSHA256: string }[];
+    };
+    const overrides = new Map(presentation.outputs.map(output => [output.path, output]));
+    const delivered = (output: { path: string; sha256: string }) => overrides.get(output.path) ?? output;
     const editions = Object.values(covers.batches).flatMap(batch => batch.outputs);
-    const replacements = new Map(editions.filter(output => output.edition === 'clean').map(output => [output.path, output]));
+    const replacements = new Map(editions.filter(output => output.edition === 'clean')
+      .map(output => [output.path, { ...output, sha256: delivered(output).sha256 }]));
+    for (const override of overrides.values()) {
+      const historical = editions.find(output => output.path === override.path);
+      expect(historical).toBeDefined();
+      expect(override.previousSHA256).toBe(historical!.sha256);
+    }
     const current = new Map(rooms.outputs.map(output => [output.path, output]));
     replacements.forEach((output, path) => current.set(path, output));
     const combinations = outfitCombinations();
@@ -490,7 +740,7 @@ describe('owned inventory and pairings', () => {
     for (const path of paths(true)) expect(manifest.outputs.some(output => output.path === path)).toBe(true);
     for (const output of [covers.casting, covers.framing, ...manifest.outputs, ...current.values(), ...editions,
       ...Object.values(rooms.batches), ...Object.values(covers.batches).flatMap(batch => Object.values(batch.sources))]) {
-      expect(createHash('sha256').update(readFileSync(new URL(output.path, directory))).digest('hex')).toBe(output.sha256);
+      expect(createHash('sha256').update(readFileSync(new URL(output.path, directory))).digest('hex')).toBe(delivered(output).sha256);
     }
     for (const [name, batch] of Object.entries(covers.batches)) {
       for (const output of batch.outputs) {
@@ -501,7 +751,7 @@ describe('owned inventory and pairings', () => {
         const [left, top, right, bottom] = output.crop;
         const [x, y, endX, endY] = output.contentBox;
         expect((endX - x) / (endY - y)).toBeCloseTo((right - left) / (bottom - top), 2);
-        expect(revisions[`combinations/${output.path.slice(0, -5)}`]).toBe(output.sha256.slice(0, 12));
+        expect(revisions[`combinations/${output.path.slice(0, -5)}`]).toBe(delivered(output).sha256.slice(0, 12));
       }
     }
     for (const name of ['charcoal-tee', 'lilac-tee']) {
@@ -522,6 +772,118 @@ describe('owned inventory and pairings', () => {
         expect(cover.sha256).not.toBe(published.sha256);
       }
     }
+  });
+  it('retains the historical rollback pairs byte-exactly beneath the separately corrected active covers', () => {
+    const root = new URL('../', import.meta.url);
+    const directory = new URL('public/editorial/combinations/', root);
+    type Photo = { path: string; sha256: string };
+    const presentation = JSON.parse(readFileSync(new URL('sources/editorial-presentations.json', directory), 'utf8')) as {
+      edition: string;
+      requestedBrand: string;
+      historicalLettering: string;
+      brandCorrection: { status: string };
+      source: { revision: string; receipt: string; receiptSHA256: string };
+      guard: Photo;
+      outputs: (Photo & { edition: string; pairedPhoto: Photo; restoredFrom: Photo & { revision: string } })[];
+    };
+    const historical = JSON.parse(readFileSync(new URL(presentation.source.receipt, directory), 'utf8')) as {
+      batches: Record<string, { outputs: (Photo & { edition: string })[] }>;
+    };
+    const originals = new Map(Object.values(historical.batches).flatMap(batch => batch.outputs).map(row => [row.path, row]));
+    const digest = (path: string) => createHash('sha256').update(readFileSync(new URL(path, directory))).digest('hex');
+    expect(digest(presentation.source.receipt)).toBe(presentation.source.receiptSHA256);
+    expect(createHash('sha256').update(readFileSync(new URL(presentation.guard.path, root))).digest('hex'))
+      .toBe(presentation.guard.sha256);
+    expect(presentation.edition).toBe('byte-exact-historical-full-bleed-rollback');
+    expect(presentation.requestedBrand).toBe('VALET de CHAMBRE');
+    expect(presentation.historicalLettering).toContain('CHAMBERE');
+    expect(presentation.brandCorrection.status).toBe('blocked');
+    expect(presentation.outputs.map(output => output.path).sort()).toEqual([...originals.keys()].sort());
+    const covers = presentation.outputs.filter(output => output.edition === 'cover');
+    const expected = [...new Set(outfitCombinations().filter(look => hasOutfitArtwork(look) && !outfitUsesReference(look))
+      .map(look => `${outfitCoverImage(look).replace('combinations/', '')}.webp`))].sort();
+    expect(covers.map(output => output.path).sort()).toEqual(expected);
+    const revisions = JSON.parse(readFileSync(new URL('src/editorial-image-revisions.json', root), 'utf8')) as Record<string, string>;
+    for (const output of presentation.outputs) {
+      expect(output.sha256).toBe(originals.get(output.path)!.sha256);
+      expect(digest(output.path)).toBe(output.sha256);
+      expect(output.restoredFrom.sha256).toBe(output.sha256);
+      expect(output.restoredFrom.revision).toBe(presentation.source.revision);
+      const counterpart = output.edition === 'cover' ? output.path.replace('covers/', 'editorial/')
+        : output.path.replace('editorial/', 'covers/');
+      expect(output.pairedPhoto.path).toBe(counterpart);
+      expect(output.pairedPhoto.sha256).toBe(originals.get(counterpart)!.sha256);
+      expect(digest(counterpart)).toBe(output.pairedPhoto.sha256);
+      expect(revisions[`combinations/${output.path.slice(0, -5)}`]).toBe(output.sha256.slice(0, 12));
+    }
+  });
+  it('keeps newer editions held together and partitions3 anchors plus54 originals without claiming global uniqueness', () => {
+    const root = new URL('../public/editorial/combinations/', import.meta.url);
+    type Photo = { path: string; sha256: string };
+    const review = JSON.parse(readFileSync(new URL('sources/editorial-pose-review.json', root), 'utf8')) as {
+      catalogueWideRuleSatisfied: boolean; reviewedReplacements: Photo[]; lockedAnchors: Photo[];
+      retainedOriginals: Photo[]; unresolvedOriginals: string[];
+      heldQualifiedPhotos: { intendedPath: string; active: boolean; heldCleanSHA256: string;
+        heldCoverSHA256: string; activeHistoricalCleanSHA256: string }[];
+    };
+    const old = JSON.parse(readFileSync(new URL('sources/editorial-covers.json', root), 'utf8')) as {
+      batches: Record<string, { outputs: (Photo & { edition: string })[] }>;
+    };
+    const clean = new Map(Object.values(old.batches).flatMap(batch => batch.outputs)
+      .filter(output => output.edition === 'clean').map(output => [output.path, output]));
+    expect(review.reviewedReplacements).toEqual([]);
+    expect(review.catalogueWideRuleSatisfied).toBe(false);
+    expect(review.retainedOriginals).toHaveLength(54);
+    expect(review.heldQualifiedPhotos).toHaveLength(22);
+    expect(review.unresolvedOriginals).toHaveLength(32);
+    const partition = [...review.retainedOriginals.map(output => output.path), ...review.lockedAnchors.map(output => output.path)];
+    expect(new Set(partition).size).toBe(partition.length);
+    expect(partition.sort()).toEqual([...clean.keys()].sort());
+    const replacementPartition = [...review.heldQualifiedPhotos.map(output => output.intendedPath), ...review.unresolvedOriginals];
+    expect(new Set(replacementPartition).size).toBe(replacementPartition.length);
+    expect(replacementPartition.sort()).toEqual(review.retainedOriginals.map(output => output.path).sort());
+    const digest = (path: string) => createHash('sha256').update(readFileSync(new URL(path, root))).digest('hex');
+    for (const output of review.retainedOriginals) {
+      expect(output.sha256).toBe(clean.get(output.path)!.sha256);
+      expect(digest(output.path)).toBe(output.sha256);
+    }
+    for (const output of review.heldQualifiedPhotos) {
+      expect(output.active).toBe(false);
+      expect(output.heldCleanSHA256).toMatch(/^[a-f0-9]{64}$/);
+      expect(output.heldCoverSHA256).toMatch(/^[a-f0-9]{64}$/);
+      expect(digest(output.intendedPath)).toBe(output.activeHistoricalCleanSHA256);
+      expect(digest(output.intendedPath)).not.toBe(output.heldCleanSHA256);
+      expect(digest(output.intendedPath.replace('editorial/', 'covers/'))).not.toBe(output.heldCoverSHA256);
+    }
+    expect(review.lockedAnchors.map(output => output.path).sort()).toEqual([
+      'editorial/lilac-tee--black-cargos--tucked.webp',
+      'editorial/lilac-tee--blue-jeans--cloud-white.webp',
+      'editorial/sand-tee--black-cargos--charcoal.webp',
+    ]);
+    for (const output of review.lockedAnchors) {
+      expect(output.sha256).toBe(clean.get(output.path)!.sha256);
+      expect(digest(output.path)).toBe(output.sha256);
+    }
+    for (const path of review.unresolvedOriginals) expect(digest(path)).toBe(clean.get(path)!.sha256);
+  });
+  it('blocks accidental matte re-export while the read-only rollback verifier succeeds without changing bytes', () => {
+    const root = new URL('../', import.meta.url);
+    const directory = new URL('public/editorial/combinations/', root);
+    const presentation = JSON.parse(readFileSync(new URL('sources/editorial-presentations.json', directory), 'utf8')) as {
+      outputs: { path: string; sha256: string }[];
+    };
+    const before = presentation.outputs.map(output => createHash('sha256')
+      .update(readFileSync(new URL(output.path, directory))).digest('hex'));
+    const python = process.platform === 'win32' ? 'python' : 'python3';
+    const args = [fileURLToPath(new URL('scripts/render-editorial-brand.py', root)), '--root', fileURLToPath(root)];
+    const blocked = spawnSync(python, args, { encoding: 'utf8' });
+    expect(blocked.status).toBe(2);
+    expect(blocked.stderr).toContain('Matte re-export disabled');
+    const verified = spawnSync(python, [...args, '--verify'], { encoding: 'utf8' });
+    expect(verified.status).toBe(0);
+    expect(verified.stdout).toContain('CHAMBRE correction remains blocked');
+    expect(presentation.outputs.map(output => createHash('sha256')
+      .update(readFileSync(new URL(output.path, directory))).digest('hex'))).toEqual(before);
   });
   it('adds only the owned white waffle and exact lilac/denim layer, leaving historical white reference keys alone', () => {
     const layer = { topId: 'lilac-tee', bottomId: 'blue-jeans', layered: true, shortSleeveColor: 'cloud-white' as const };
@@ -573,10 +935,11 @@ describe('Copilot-authored fashion reviews', () => {
     expect(outfitGarmentIds(historic)).toEqual(['white-tee', 'reference-short-tee', 'black-cargos']);
     expect(wardrobe.some(g => g.id === 'light-olive' || (g.family === 'olive' && g.model === 'long-sleeve'))).toBe(false);
   });
-  it('covers every assessed identity and all 189 current illustrations with bounded explained component scores', () => {
-    const looks = outfitCombinations().filter(look => reviewedTrouser(look.bottomId)), reviews = looks.map(fashionReview);
-    expect(looks).toHaveLength(207);
-    expect(new Set(reviews.map(review => review.image)).size).toBe(189);
+  it('covers every supported identity including unpictured colours with bounded explained component scores', () => {
+    const looks = outfitCombinations(), reviews = looks.map(fashionReview);
+    expect(looks).toHaveLength(517);
+    expect(looks.filter(look => reviewedTrouser(look.bottomId))).toHaveLength(207);
+    expect(new Set(looks.filter(look => reviewedTrouser(look.bottomId)).map(outfitImage)).size).toBe(189);
     for (const [i, review] of reviews.entries()) {
       expect(review.points).toHaveLength(5);
       review.points.forEach((value, part) => {
@@ -606,7 +969,9 @@ describe('Copilot-authored fashion reviews', () => {
     expect(scoreBreakdown(outfitKey(reference))).toContain('base separately scores 86/100');
     expect(recommendations()).toHaveLength(10);
     expect(recommendations()[0]).toMatchObject({ topId: 'red-tee', score: 12 });
-    expect(fashionReview({ topId: 'brown-waffle', bottomId: 'blue-jeans' }).total).toBe(92);
+    const casualBrown = fashionReview({ topId: 'brown-waffle', bottomId: 'blue-jeans' });
+    expect(casualBrown.band).toBe('Conditional pairing');
+    expect(casualBrown.note).toContain('not evidence that brown/blue cannot work elsewhere');
   });
   it('opens the exact owned or reference assessment rather than the first shared-picture match', () => {
     const owned = { topId: 'charcoal-half-sleeve', bottomId: 'black-cargos' };
@@ -633,6 +998,46 @@ describe('Copilot-authored fashion reviews', () => {
 });
 
 describe('browser-owned persistence', () => {
+  it('keeps Perlin texture locally coherent and seamless across its repeat boundary', () => {
+    const noise = createPerlinNoise(() => .5);
+    for (const [x, y] of [[.23, .79], [3.42, 2.61], [7.999, -1.32]]) {
+      expect(noise(x + 8, y)).toBeCloseTo(noise(x, y), 10);
+      expect(noise(x, y + 8)).toBeCloseTo(noise(x, y), 10);
+      expect(Math.abs(noise(x + .001, y) - noise(x, y))).toBeLessThan(.01);
+    }
+    expect(noise(.23, .79)).not.toBe(noise(3.42, 2.61));
+    expect(Math.abs(noise(7.999, .79) - noise(.001, .79))).toBeLessThan(.01);
+  });
+  it('round-trips optional Perlin strength and exports it without migrating legacy preferences', () => {
+    const legacy = initialPreferences();
+    expect(loadPreferences({ getItem: () => JSON.stringify(legacy) })).not.toHaveProperty('perlinStrength');
+    for (const perlinStrength of [0, 35, 100]) {
+      const state = { ...legacy, perlinStrength };
+      let raw = '';
+      savePreferences({ setItem: (_key, value) => { raw = value; } }, state);
+      expect(loadPreferences({ getItem: () => raw })).toEqual(state);
+      expect(preferenceExport({ preferences: state, privateData: initialLife(), session: {}, storageWarnings: [] })
+        .preferences.perlinStrength).toBe(perlinStrength);
+    }
+    for (const perlinStrength of [-1, 101, null, '35', true]) {
+      expect(() => loadPreferences({ getItem: () => JSON.stringify({ ...legacy, perlinStrength }) })).toThrow('unsupported');
+    }
+  });
+  it('round-trips backing transparency independently, exports it and rejects malformed values', () => {
+    const legacy = initialPreferences();
+    expect(loadPreferences({ getItem: () => JSON.stringify(legacy) })).not.toHaveProperty('garmentTransparency');
+    for (const garmentTransparency of [0, 50, 100]) {
+      const state = { ...legacy, garmentTransparency, perlinStrength: 35, surfaceStrength: 200 };
+      let raw = '';
+      savePreferences({ setItem: (_key, value) => { raw = value; } }, state);
+      expect(loadPreferences({ getItem: () => raw })).toEqual(state);
+      expect(preferenceExport({ preferences: state, privateData: initialLife(), session: {}, storageWarnings: [] })
+        .preferences.garmentTransparency).toBe(garmentTransparency);
+    }
+    for (const garmentTransparency of [-1, 101, null, '50', true]) {
+      expect(() => loadPreferences({ getItem: () => JSON.stringify({ ...legacy, garmentTransparency }) })).toThrow('unsupported');
+    }
+  });
   it('round-trips optional surface strength endpoints without migrating old preferences or losing private outfit keys', () => {
     const legacy = initialPreferences();
     expect(loadPreferences({ getItem: () => JSON.stringify(legacy) })).toEqual(legacy);

@@ -1,6 +1,31 @@
 # The Copilot fashion edit
 
-## Current extension: owned half sleeves and both real hems
+## Current review: context and all exact trouser colours
+
+`valet-fashion-v9-context-and-colour`,19 December2026, is the current
+Copilot / gpt-6.1-sol metadata-led reassessment.517 supported and historical
+identities resolve95 explicit rows and472 valid composition/hem/bottom slots.
+Every exact bottom has authored component points; scores do not supply missing
+photographs or change artwork/recommendation eligibility. No new images,
+personal colouring or physical fit were inspected.
+
+The new [Colour guide](COLOUR-GUIDE.md) separates research, curated recipes and
+subjective points. Brown Henley/washed-blue casual styling is conditional for
+this edit:65 tucked,66 untucked rather than92. That is not a universal ban on
+brown/blue or an automatic deduction for sand/olive. Graphic white/black
+remains86; adding an indistinct white reference layer still scores less.
+Personal1-5 ratings, exact saved keys and the ten recommendations' historical
+order remain separate. The brown/blue recommendation copy now states its
+reservation instead of suggesting uncomplicated approval.
+
+`currentReviewRows` is active. The preceding v8 tables are labelled audit
+history and are not used by current lookup. Preference handoffs and exact
+image requests include current independently reviewed scores. Broad
+unspecified selections do not invent hem/layer identities. Required test and
+local-delivery evidence is maintained in workstream59. No renewed frozen PDF,
+image review, human acceptance or public deployment is implied.
+
+## Historical extension: owned half sleeves and both real hems
 
 `valet-fashion-v4-owned-short-hems` retains the earlier ledger and adds four
 exact owned-short assessments. Ten garments produce sixteen owned base pairs;
@@ -25,7 +50,7 @@ available in the score dialog's keyboard-operable disclosure without filling
 the default dialog with production history. See the
 [colour/hem receipt](GARMENT-COLOUR-AND-HEMS.md).
 
-## Previous extension: untucked, not a copied assessment
+## Historical extension: untucked, not a copied assessment
 
 `valet-fashion-v2-untucked` retains the original 160-image ledger and adds
 fourteen independently authored free-hem compositions in `untuckedReviews`.

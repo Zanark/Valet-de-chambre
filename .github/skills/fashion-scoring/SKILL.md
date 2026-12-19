@@ -31,10 +31,13 @@ Build a compact fact sheet for each distinct composition:
 For the current wardrobe, half-over-full layering is a stated preference.
 The owner's rejection of a flat charcoal-led study motivates a contrast/
 character edit; it is not proof that neutrals or charcoal are inherently bad.
-One charcoal oversized half sleeve is explicitly confirmed, size unknown.
-It is a standalone owned record, not proof that historical reference outers
-identify that garment. Other half-sleeve colours remain unconfirmed. Shoes, watches,
-belts and model accessories are not inventory and do not earn points.
+Charcoal, muted khaki-olive and white oversized waffle half sleeves are owned,
+with unknown sizes. Resolve their exact IDs and owned layer mappings from the
+current inventory; historical colour tokens do not become owned aliases.
+In particular, owned white uses `cloud-white`, not historical `white`.
+All half sleeves supplied so far are waffle; future references need their own
+construction evidence. Shoes, watches, belts and model accessories are not
+inventory and do not earn points.
 
 ## 2. Define what is being scored
 
@@ -127,9 +130,14 @@ belongs in `src/fashion-score.ts`. Record rubric version, review date, actual
 Copilot model identity, evidence mode and input/source scope. This is a
 versioned editorial snapshot, not deterministic model inference.
 
-The current catalogue has178 distinct illustrations and198 compatible
-identities. Cover every exact composition, including held/manual and historical
-coloured references. Multiple identities may intentionally share one picture
+Derive current supported, illustrated and assessed sets separately from source;
+do not reuse a historical catalogue total as a completeness assertion.
+Cover every exact composition in the requested review scope, including
+held/manual and relevant historical coloured references. Existing valid but
+unassessed trouser-colour identities remain explicitly pending; they must not
+inherit black/blue scores. New-item onboarding follows `add-wardrobe-garment`
+and completes its required new rows without promoting unrelated pending rows.
+Multiple identities may intentionally share one picture
 and score without merging their saved keys. Identify the charcoal reference
 explicitly when an unknown selection shares it.
 Resolve ownership and hem by canonical identity, not the first matching image.
@@ -171,7 +179,8 @@ White long sleeve with black cargos can earn a strong graphic score through
 clear value hierarchy and a simple casual silhouette. Its reservation is
 limited texture/novelty, not that minimalism is intrinsically boring.
 
-The same white inner under an illustrated charcoal outer with black cargos
-can express the preferred layered construction, but the outer still is not
-confirmed inventory. A high reference score must carry that distinction right
-next to the number. The actual complete wardrobe outfit remains unconfirmed.
+The same white inner under a historical illustrated brown short-sleeve outer
+with black cargos can express the preferred layered construction, but that
+reference outer is not the separately owned brown long-sleeve Henley.
+A high reference score must carry that distinction next to the number.
+The actual complete wardrobe outfit remains unconfirmed.

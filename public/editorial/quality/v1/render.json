@@ -1,0 +1,72 @@
+{
+  "identity": "lilac-tee--blue-jeans--untucked",
+  "title": "Pastel in motion",
+  "masterSHA256": "034134bf39ef8093d42c746eb39bb3e2db1cd9fe7d3e4012b5907eee77acee35",
+  "occlusionSHA256": "5c93953407b08addbae39ba63c9b0e89e70b43ec90643ac4fdb8716c17b7e255",
+  "fontSHA256": [
+    "e787779966ad37532cc74490619a19b6416f1ce5306a338b7e798e29f5c2817f",
+    "588d4add1fa0a183f65966015f364f4a7f42c1f9fbcc8bfb244097e8db7f64e3"
+  ],
+  "size": [
+    1086,
+    1448
+  ],
+  "ink": [
+    {
+      "text": "VALET",
+      "x": 321,
+      "top": 20,
+      "right": 879.8099975585938,
+      "bottom": 161
+    },
+    {
+      "text": "de",
+      "x": 250,
+      "top": 125,
+      "right": 293.99998474121094,
+      "bottom": 159
+    },
+    {
+      "text": "CHAMBRE",
+      "x": 104,
+      "top": 164,
+      "right": 981.4100341796875,
+      "bottom": 304
+    },
+    {
+      "text": "Pastel,",
+      "x": 55,
+      "top": 1099,
+      "right": 430.74395751953125,
+      "bottom": 1214
+    },
+    {
+      "text": "in motion",
+      "x": 55,
+      "top": 1230,
+      "right": 481.982421875,
+      "bottom": 1311
+    }
+  ],
+  "outputs": [
+    {
+      "name": "pastel-clean.webp",
+      "size": [
+        1086,
+        1448
+      ],
+      "sha256": "b30cbc93a6891cd705299e32de82238b5c6c60a08b2977374cc1f9c74a477038",
+      "bytes": 271614
+    },
+    {
+      "name": "pastel-cover.webp",
+      "size": [
+        1086,
+        1448
+      ],
+      "sha256": "2bb32f4f1bfb5f61d2176f1ba1bc788f5febd8c7f46b790f6d4055b70ae804de",
+      "bytes": 314764
+    }
+  ],
+  "method": "Single native-resolution photograph; no upscaling/cropping/sharpening. Deterministic full-bleed Bodoni lettering; source pixels restored through reviewed head-only occlusion, without relocating subject or scene."
+}

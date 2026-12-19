@@ -1,0 +1,23 @@
+# Realistic garment-only clothing images
+
+Status: DONE
+Milestone: Photographic product imagery, not SVG clothing drawings
+Dependencies: Fifteen owned inventory records and existing private-photo/editorial routes
+Purpose: Correct the rejected Collection presentation while preserving outfit editorials, ownership and private data.
+Tasks:
+- Generate and visually review realistic garment-only product images for all fifteen owned garments; keep provenance and complete framing.
+- Share owned product asset resolution across Collection, selected pieces, private tools and downloaded combination references.
+- Preserve local photo overrides, historical references, image failures and existing exact outfit/assessment/private identities.
+- Enforce no SVG/cartoon/default or fallback in contributor and onboarding instructions.
+- Qualify an isolated candidate before promoting a coherent correction to the selected local preview; maintain book, journal, ledger and actual issue/Project tracking.
+Acceptance criteria:
+- All fifteen owned defaults are realistic garment-only raster images without people, not vector drawings or cropped worn torsos.
+- Actual asset decode/hash/reference coverage and disposable browser routes pass; full-outfit model editorials remain unchanged.
+- Private photographs still take precedence and failed images remain visible without silent vector replacement.
+- Generated approximation, visual review, technical qualification, human acceptance and publication are explicitly distinct.
+Completion evidence: Fifteen realistic opaque600x800 garment-only WebPs/source crops/hashes reviewed. Build/60 domain/full90 isolated Edge pass; actual5173 smoke3 and all15 HTTP hashes pass. Private photo overrides and model outfit editorials preserved. No SVG/cartoon default or fallback; rule enforced in AGENTS/onboarding skill. Seven real production captures/five README pages524750 bytes regenerated; final Collection screenshot/contact reviewed after resetting capture scroll. BookS58/63-entry v47 journal source maintained; frozen editions unchanged. Exact scope/history in .local/realistic-garments/qualification.json. Candidate remains ignored after denied move; canonical --dir tests prevents duplicate discovery. Only Inter license newlines differ between complete artifacts; runtime/media match. Original5173 PID16432 retained. Local correction only; no new commit/push/public deployment or owner acceptance.
+Completion log:
+- 2026-12-18,13:13 IST - Final local promotion, actual HTTP/Edge checks, fresh README and bounded visual review complete. Initial84/85 timeout, interrupted run, duplicate120 check, denied move, missing capture staging, license-text difference and clipped-list capture retained in evidence rather than hidden.
+- 2026-12-18,12:25 IST - Owner rejected SVG clothing cards and reiterated realistic garment imagery. Correcting both implementation and the onboarding skill's mistaken SVG permission; no new owned garment or fresh public deployment inferred.
+
+GitHub issue: https://github.com/Zanark/Valet-de-chambre/issues/41

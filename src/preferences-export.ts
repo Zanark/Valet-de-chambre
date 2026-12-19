@@ -2,7 +2,8 @@ import { fashionReview, scoreEdition, scoreRubric } from './fashion-score';
 import { validateLife, type LifeState } from './life';
 import { downloadJson } from './private-store';
 import type { Preferences } from './storage';
-import { describeOutfit, hasOutfitArtwork, outfitCombinations, outfitKey, outfitLabel, outfitMode, reviewedTrouser, wardrobe } from './wardrobe';
+import { outfitImageCoverage } from './outfit-image-coverage';
+import { describeOutfit, hasOutfitArtwork, outfitCombinations, outfitKey, outfitLabel, outfitMode, wardrobe } from './wardrobe';
 
 export type PreferenceExportInput = {
   preferences: Preferences;
@@ -57,6 +58,7 @@ export function preferenceExport(input: PreferenceExportInput, includePhotos = f
     inventory: structuredClone(wardrobe),
     assessmentEdition: structuredClone(scoreEdition),
     assessmentRubric: structuredClone(scoreRubric),
+    imageCoverage: outfitImageCoverage(),
     outfitChoices: outfitCombinations().map(outfit => {
       const key = outfitKey(outfit), recommendation = describeOutfit(outfit);
       return {
@@ -65,7 +67,7 @@ export function preferenceExport(input: PreferenceExportInput, includePhotos = f
         personalRating: privateData.ratings[key] ?? null,
         favoriteWearEntryIds: privateData.diary.filter(entry => entry.favorite && outfitKey(entry) === key).map(entry => entry.id),
         blocked: privateData.blocked.includes(key),
-        fashionAssessment: reviewedTrouser(outfit.bottomId) ? fashionReview(outfit) : null,
+        fashionAssessment: fashionReview(outfit),
         recommendation: {
           title: recommendation.title, status: recommendation.status, rank: recommendation.score,
           mood: recommendation.mood, reason: recommendation.reason,
@@ -80,7 +82,7 @@ export function setupPreferenceExport(root: HTMLElement, read: () => PreferenceE
   root.insertAdjacentHTML('beforeend', `<dialog id="export-dialog" aria-labelledby="export-title" aria-describedby="export-description">
     <form method="dialog"><button class="secondary-button" autofocus>Close export</button></form>
     <p class="eyebrow">YOUR CHOICES, TO KEEP</p><h2 id="export-title">Take your preferences.</h2>
-    <p id="export-description">One JSON file with saved outfits, your ratings, diary favourites, plans, private tools, theme, current selections and tool form values. AI scores stay separate from your scores.</p>
+    <p id="export-description">One JSON file with saved outfits, your ratings, diary favourites, plans, private tools, theme, current selections, tool form values and complete owned-outfit image coverage, including missing images. AI scores stay separate from your scores.</p>
     <p><strong>Keep this file private.</strong> It includes notes and history. Later, give it back for a reviewed update to your website defaults; downloading does not publish anything.</p>
     <p>This is a snapshot of this tab, not past clicks or deleted choices. Unsubmitted file contents are not included. Use the separate private tools backup for in-app restore.</p>
     <label class="lock-option"><input id="export-photos" type="checkbox"> Include stored personal photos (larger, private file)</label>

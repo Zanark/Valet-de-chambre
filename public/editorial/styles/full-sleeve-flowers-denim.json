@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2026-12-19",
+  "role": "style-overview-only",
+  "styleId": "minimal",
+  "outfit": {
+    "topId": "lilac-tee",
+    "bottomId": "blue-jeans",
+    "tuck": "tucked"
+  },
+  "image": "editorial/styles/full-sleeve-flowers-denim.webp",
+  "size": [1086, 1448],
+  "bytes": 384504,
+  "sha256": "968621a9f59d6a888e28d77f2b7dd3b2c1980cee477dc1e0ce2f85f9705a827f",
+  "generatedOriginalSHA256": "19a136deda1bfc12c6b308567c6b0d73e38604c4a103bc6eab80dd62272dfda2",
+  "clothingReferenceSHA256": "0761991a66952e800b07b4ccdb1b5ae9b2563c72398c844a801cfbf1bd0c3f81",
+  "denimReferenceSHA256": "14381faa68cec7e6a6829e1ad6527ff21769539287fea719db3978aab8672cb1",
+  "method": "Reference-conditioned single standalone native3:4 photograph. Native dimensions retained when encoding WebP; no enlargement, sheet-panel extraction, cropping or lettering.",
+  "review": "Generated output inspected: matching fictional flower-selecting character/action; tucked lilac crew full sleeves, blue wide-leg denim, full head/body/both shoes and a modest bouquet; quiet wall/bench and sparse flower vases instead of crowded displays.",
+  "limits": "Generated approximate clothing and fictional adult model, not an actual garment photograph, owner likeness, fit evidence or human appearance approval. Styling props are not owned inventory. Gallery-only alternate; canonical clean/cover pair and existing authored assessment remain separate. This does not repair other cargo artwork."
+}

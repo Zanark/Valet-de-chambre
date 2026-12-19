@@ -33,26 +33,34 @@ export function fashionShirts(style: FashionDirection) {
 export type FashionVariant = { id: string; name: string; outfit: Outfit };
 export type FashionDirection = {
   id: string; name: string; note: string; variants: FashionVariant[];
+  overviewOutfit?: Outfit;
+  overviewArt?: { name: string; alt: string };
   plannedVariants?: { id: string; name: string; note: string }[];
 };
 
 export const fashionDirections: FashionDirection[] = [
   { id: 'grunge', name: 'Skater fashion', note: 'Denim leads with white waffle over lilac. Charcoal and olive alternatives remain available.',
+    overviewOutfit: { topId: 'sand-tee', bottomId: 'black-cargos', layered: true, shortSleeveColor: 'charcoal' },
+    overviewArt: { name: 'styles/skater-flip-cargo-v2', alt: 'Fictional adult model performing an airborne skateboard flip in an outdoor skate park, with his full body and skateboard visible. Charcoal half sleeves over sand full sleeves, black cargo trousers with a single outer-thigh pocket per leg and plain lower legs, and white sneakers. The skateboard is a styling prop, not owned inventory.' },
     variants: [
       { id: 'grunge', name: 'Cargo variant', outfit: { topId: 'white-tee', bottomId: 'black-cargos', layered: true } },
       { id: 'skater', name: 'Denim variant', outfit: { topId: 'white-tee', bottomId: 'blue-jeans', layered: true } },
     ] },
   { id: 'minimal', name: 'Full-sleeve casual', note: 'Crew-neck full sleeves share one style. Colour and smooth or ribbed texture are clothing options, not extra styles.',
+    overviewOutfit: { topId: 'lilac-tee', bottomId: 'blue-jeans', tuck: 'tucked' },
+    overviewArt: { name: 'styles/full-sleeve-flowers-denim', alt: 'Fictional adult Indian model choosing a stem from a small vase while holding a modest bouquet, against a quiet flower-shop wall with sparse flowers. Full body and both shoes visible; lilac full sleeves tucked into blue denim and white sneakers. Flowers are styling props, not inventory.' },
     variants: [
       { id: 'minimal', name: 'Cargo variant', outfit: { topId: 'white-tee', bottomId: 'black-cargos' } },
       { id: 'normcore', name: 'Denim variant', outfit: { topId: 'white-tee', bottomId: 'blue-jeans' } },
     ] },
   { id: 'texture', name: 'Henley casual', note: 'The distinct buttoned neckline keeps its existing style. Choose shirt, trousers and hem inside its variants.',
+    overviewArt: { name: 'styles/henley-metro-cargo-v2', alt: 'Fictional adult Indian model wearing spectacles and reading an open book in one hand inside a metro, the other hand gripping an overhead hanging handhold. Full body and both shoes visible; brown waffle Henley, black cargos with a single outer-thigh pocket per leg and plain lower legs, and white sneakers. Spectacles and book are styling props, not inventory.' },
     variants: [
       { id: 'tonal', name: 'Cargo variant', outfit: { topId: 'brown-waffle', bottomId: 'black-cargos' } },
       { id: 'texture', name: 'Denim variant', outfit: { topId: 'brown-waffle', bottomId: 'blue-jeans' } },
     ] },
   { id: 'oversized-half-sleeve', name: 'Oversized Half Sleeve', note: 'Choose your waffle shirt colour, trouser colour and hem. One card per trouser type.',
+    overviewArt: { name: 'styles/half-sleeve-gaming-cargo-v2', alt: 'Fictional adult Indian model sitting on a couch gaming with an Xbox controller held in both hands. Full body and both shoes visible; charcoal oversized waffle half sleeves, black cargos with a single outer-thigh pocket per leg and plain lower legs, and white sneakers. Controller and furnishings are styling props, not inventory.' },
     variants: [
       { id: 'half-cargos', name: 'Cargo variant', outfit: { topId: 'charcoal-half-sleeve', bottomId: 'black-cargos' } },
       { id: 'half-denim', name: 'Denim variant', outfit: { topId: 'charcoal-half-sleeve', bottomId: 'blue-jeans' } },

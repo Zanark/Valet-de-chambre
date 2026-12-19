@@ -22,7 +22,7 @@ test('fashion scores explain the current owned or reference look without changin
   await provenance.locator('summary').focus();
   await page.keyboard.press('Space');
   await expect(provenance).toHaveAttribute('open', '');
-  await expect(provenance).toContainText('valet-fashion-v8-white-waffle-editorials');
+  await expect(provenance).toContainText('valet-fashion-v9-context-and-colour');
   await page.keyboard.press('Escape');
   await expect(dialog).not.toBeVisible();
   await expect(badge).toBeFocused();
@@ -221,7 +221,8 @@ test('Combine is one wheel and keyboard-scrollable gallery with aligned portrait
   }
 });
 
-test('Styles offers reviewed colour directions and preserves unendorsed historical layers', async ({ page }) => {
+for (const viewport of [{ width: 1440, height: 1100 }, { width: 390, height: 844 }, { width: 320, height: 568 }, { width: 844, height: 390 }]) {
+test(`Styles offers reviewed colour directions and preserves unendorsed historical layers at ${viewport.width}x${viewport.height}`, async ({ page }) => {
   await page.addInitScript(() => {
     if (!localStorage.getItem('valet-wardrobe-v1')) {
       const old = { topId: 'charcoal-tee', bottomId: 'blue-jeans', layered: true, shortSleeveColor: 'white' };
@@ -232,7 +233,6 @@ test('Styles offers reviewed colour directions and preserves unendorsed historic
   await page.goto('./'); await enter(page);
   await expect(page.locator('.outfit-desk')).toHaveAttribute('data-styling-status', 'unconfirmed');
   await expect(page.locator('#current-title')).toHaveText('Full sleeves, half sleeves');
-  for (const viewport of [{ width: 1440, height: 1100 }, { width: 390, height: 844 }, { width: 320, height: 568 }, { width: 844, height: 390 }]) {
     await page.setViewportSize(viewport);
     await page.getByRole('navigation', { name: 'Wardrobe panels' }).getByRole('button', { name: 'Styles', exact: true }).click();
     await expect(page.locator('.combinations .screen-pager')).toHaveCount(0);
@@ -280,7 +280,6 @@ test('Styles offers reviewed colour directions and preserves unendorsed historic
     }
     await click(page, page.locator('#combination-preview'));
     await expect(page.locator('.outfit-desk')).toBeVisible();
-  }
   await page.setViewportSize({ width: 1440, height: 1100 });
   await page.locator('#save-look').click();
   await page.reload(); await enter(page);
@@ -295,13 +294,15 @@ test('Styles offers reviewed colour directions and preserves unendorsed historic
   await click(page, page.locator('[data-garment=red-tee]'));
   await expect(page.locator('#look-photo img')).toHaveCount(0);
   await expect(page.locator('#selected-look figure')).toHaveCount(3);
-  await expect(page.locator('#combination-empty-message')).toContainText('no editorial preview or fashion assessment');
+  await expect(page.locator('#combination-empty-message')).toContainText('no editorial preview');
+  await expect(page.locator('#combination-empty-message')).toContainText('authored metadata-led score without a photograph');
   await page.locator('.panel-tabs [data-panel=combinations]').click();
-  const full = await openStyle(page, 'minimal');
-  await full.getByRole('combobox', { name: 'Full-sleeve casual shirt', exact: true }).selectOption('red-tee');
-  await click(page, full.locator('[data-style=minimal]'));
+  const restoredFull = await openStyle(page, 'minimal');
+  await restoredFull.getByRole('combobox', { name: 'Full-sleeve casual shirt', exact: true }).selectOption('red-tee');
+  await click(page, restoredFull.locator('[data-style=minimal]'));
   await expect(page.locator('#selected-look figure')).toHaveCount(2);
 });
+}
 
 test('style-heading hem toggles change only their own cards and preserve exact selection', async ({ page }) => {
   await page.goto('./'); await enter(page);
@@ -336,7 +337,7 @@ test('style-heading hem toggles change only their own cards and preserve exact s
   await expect(page.locator('#look-photo img')).toHaveAttribute('src', original!);
   await click(page, white);
   await expect(white).toHaveAttribute('aria-pressed', 'true');
-  await expect(page.locator('#look-photo img')).toHaveAttribute('src', /covers\/white-tee--black-cargos--untucked/);
+  await expect(page.locator('#look-photo img')).toHaveAttribute('src', /brand\/v1\/white-tee--black-cargos--untucked/);
   await (await screen(page, halfSleeve.getByRole('button', { name: 'Untucked', exact: true }))).focus();
   await page.keyboard.press('Space');
   await expect(half.locator('img')).toHaveAttribute('src', /editorial\/charcoal-half-sleeve--blue-jeans--untucked/);
@@ -344,7 +345,7 @@ test('style-heading hem toggles change only their own cards and preserve exact s
   await click(page, single.getByRole('button', { name: 'Tucked', exact: true }));
   await expect(white.locator('img')).toHaveAttribute('src', /editorial\/white-tee--black-cargos--tucked/);
   await expect(half.locator('img')).toHaveAttribute('src', /editorial\/charcoal-half-sleeve--blue-jeans--untucked/);
-  await expect(page.locator('#look-photo img')).toHaveAttribute('src', /covers\/white-tee--black-cargos--untucked/);
+  await expect(page.locator('#look-photo img')).toHaveAttribute('src', /brand\/v1\/white-tee--black-cargos--untucked/);
   expect(await skater.locator('img').evaluateAll(images => images.map(image => image.getAttribute('src')))).toEqual(skaterImages);
   await expect(page.locator('.style-overview')).toHaveCount(4);
   await expect(page.locator('.style-card button')).toHaveCount(0);
@@ -359,10 +360,10 @@ test('style-heading hem toggles change only their own cards and preserve exact s
   }
 });
 
-test('Combine captions and assessment rows share image edges with readable type at every tested width', async ({ page }) => {
-  await page.goto('./'); await enter(page);
-  for (const viewport of [{ width: 1440, height: 1100 }, { width: 390, height: 844 }, { width: 320, height: 568 }, { width: 844, height: 390 }]) {
+for (const viewport of [{ width: 1440, height: 1100 }, { width: 390, height: 844 }, { width: 320, height: 568 }, { width: 844, height: 390 }]) {
+  test(`Combine captions and assessment rows share image edges with readable type at ${viewport.width}x${viewport.height}`, async ({ page }) => {
     await page.setViewportSize(viewport);
+    await page.goto('./'); await enter(page);
     for (const theme of ['light', 'dark'] as const) {
       await setTheme(page, theme);
       await page.locator('.panel-tabs [data-panel=combinations]').click();
@@ -394,8 +395,8 @@ test('Combine captions and assessment rows share image edges with readable type 
       for (const basis of await page.locator('.style-card .fashion-score>em').all()) await expect(basis).toBeHidden();
       await bounds(page);
     }
-  }
-});
+  });
+}
 
 test('Pairings never fills an empty curated lock with held pairs and cycles only explained approved looks', async ({ page }) => {
   await page.goto('./'); await enter(page);
@@ -567,7 +568,7 @@ test('historical cutout lighting stays interactive while owned room photographs 
   await expect(scene).toHaveAttribute('data-photograph', 'true');
   await expect(scene.locator('.studio-shadow')).toBeHidden();
   await expect(scene.locator('.studio-backdrop')).toBeHidden();
-  await expect(photo).toHaveAttribute('src', /combinations\/covers\/white-tee--black-cargos--tucked\.webp\?v=[a-f0-9]{12}$/);
+  await expect(photo).toHaveAttribute('src', /brand\/v1\/white-tee--black-cargos--tucked\.webp\?v=[a-f0-9]{12}$/);
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   const photoBox = (await scene.boundingBox())!;
   await page.mouse.move(photoBox.x + photoBox.width * .2, photoBox.y + photoBox.height * .3);
@@ -591,6 +592,9 @@ test('the full subject stays above readable caption and save controls at every p
   ]) {
     await page.setViewportSize(viewport);
     await screen(page, page.locator('#look-photo img'));
+    await page.locator('#save-look').scrollIntoViewIfNeeded();
+    await page.locator('#save-look').focus();
+    await expect(page.locator('#save-look')).toBeFocused();
     const boxes = await page.locator('.outfit-desk').evaluate(node => {
       const rect = (selector: string) => {
         const box = node.querySelector(selector)!.getBoundingClientRect();
@@ -764,16 +768,17 @@ test('cover foreground protects the head and bow tie while revealing the L besid
   }
 });
 
-test('collection scrolls through every garment with complete aligned labels and uniform 3:4 showcases', async ({ page }) => {
-  await page.goto('./'); await enter(page);
-  for (const [index, viewport] of [
+for (const [index, viewport] of [
     { width: 1440, height: 1100 }, { width: 2560, height: 1350 },
     { width: 1024, height: 768 }, { width: 390, height: 844 },
     { width: 320, height: 640 }, { width: 844, height: 390 },
   ].entries()) {
+  test(`collection scrolls through every garment with complete aligned labels and uniform 3:4 showcases at ${viewport.width}x${viewport.height}`, async ({ page }) => {
     await page.setViewportSize(viewport);
+    await page.goto('./'); await enter(page);
     await page.locator('button[data-panel=wardrobe]').click();
-    if (index === 1 || index === 4) await page.locator('#theme').click();
+    const dark = index >= 1 && index <= 3;
+    if (await page.locator('#theme').getAttribute('aria-pressed') !== String(dark)) await page.locator('#theme').click();
     await expect(page.locator('.palette-veil')).toHaveCount(0);
     await page.evaluate(() => new Promise<void>(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve()))));
     const seen = new Set<string>();
@@ -827,8 +832,8 @@ test('collection scrolls through every garment with complete aligned labels and 
       Number.parseFloat(getComputedStyle(node).fontSize))).toBeGreaterThanOrEqual(14);
     expect(await page.locator('#search').evaluate(node =>
       Number.parseFloat(getComputedStyle(node).fontSize))).toBeGreaterThanOrEqual(16);
-  }
-});
+  });
+}
 
 test("today's pick draws owned catalogue looks without immediate repeats and opens a saveable look", async ({ page }) => {
   const errors: string[] = [];
@@ -915,6 +920,7 @@ test('filters, keyboard selection, locked recommendations and export remain avai
 test('missing raster assets and blocked legacy storage remain explicit and usable', async ({ page }) => {
   await page.addInitScript(() => { Storage.prototype.setItem = () => { throw new DOMException('Blocked', 'SecurityError'); }; });
   await page.route('**/editorial/combinations/**', route => route.abort());
+  await page.route('**/editorial/brand/**', route => route.abort());
   await page.goto('./'); await enter(page);
   await expect(page.locator('#look-photo .image-failure')).toBeVisible();
   await page.locator('#save-look').click();

@@ -1,5 +1,7 @@
-import { hasOutfitArtwork, outfitCombinations, outfitGarmentIds, outfitKey, outfitTuck, outfitUsesReference, validOutfit, wardrobe, type Garment, type Outfit } from './wardrobe';
+import { hasOutfitArtwork, outfitCombinations, outfitGarmentIds, outfitImage, outfitKey, outfitTuck, outfitUsesReference, validOutfit, wardrobe, type Garment, type Outfit } from './wardrobe';
 import { editorialPath } from './editorial-assets';
+import { garmentImageName } from './garment-art';
+import { fashionReview } from './fashion-score';
 
 export function selectedGarments(ids: readonly string[]): Garment[] {
   const unique = new Set(ids);
@@ -13,6 +15,14 @@ export function selectedGarments(ids: readonly string[]): Garment[] {
 
 export function ownedPieces(outfit: Outfit): string[] {
   return outfitGarmentIds(outfit).filter(id => wardrobe.some(item => item.id === id));
+}
+
+export function garmentLooks(id: string): Outfit[] {
+  selectedGarments([id]);
+  const looks = outfitCombinations().filter(outfit => !outfitUsesReference(outfit)
+    && outfitGarmentIds(outfit).includes(id));
+  return [...new Map(looks.map(outfit => [outfitImage(outfit), outfit])).values()]
+    .sort((a, b) => Number(hasOutfitArtwork(b)) - Number(hasOutfitArtwork(a)));
 }
 
 export function matchCollection(ids: readonly string[], current?: Outfit): Outfit | undefined {
@@ -53,13 +63,13 @@ export function combinationRequest(ids: readonly string[], sourceSite: string, e
         ...garment,
         ownership: 'confirmed',
         reference: {
-          repositoryPath: `public/${editorialPath(garment.id)}`,
-          url: new URL(editorialPath(garment.id), sourceSite).href,
-          kind: 'Approximate garment illustration, not a photograph of the actual garment.',
+          repositoryPath: `public/${editorialPath(garmentImageName(garment.id))}`,
+          url: new URL(editorialPath(garmentImageName(garment.id)), sourceSite).href,
+          kind: 'AI-generated realistic garment-only product image; approximate, not an actual garment photograph.',
         },
       })),
     },
-    assessment: null,
+    assessment: styling ? fashionReview(styling) : null,
     privacy: 'Only these selected inventory details and illustrative reference paths are included. No personal photos, ratings, saved looks, diary or account data.',
     agentBrief: [
       'Use every selected garment ID; do not silently drop, replace or add owned pieces. If the selection cannot be worn together, explain that before proposing alternatives.',

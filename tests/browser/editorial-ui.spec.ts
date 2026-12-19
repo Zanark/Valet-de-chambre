@@ -1,5 +1,5 @@
-import { expect, test, type Page } from '@playwright/test';
-import { bounds, choosePieces, click, enter, openOptions, openStyle, setTheme } from './viewport-helpers';
+import { expect, test, type Locator, type Page } from '@playwright/test';
+import { bounds, choosePieces, click, enter, openOptions, openStyle, screen, setTheme } from './viewport-helpers';
 
 async function surface(page: Page) {
   return page.evaluate(() => {
@@ -24,6 +24,96 @@ async function surface(page: Page) {
     };
   });
 }
+
+test('all corrected covers preserve exact native photographic pixels outside their original word region', async ({ page }) => {
+  await page.goto('./');
+  const results = await page.evaluate(async () => {
+    const receipt: { outputs: { path?: string; source?: { path: string }; wordRegion?: [number, number, number, number] }[] } =
+      await (await fetch('editorial/brand/v1/render.json')).json();
+    const load = async (path: string) => {
+      const image = new Image();
+      image.src = path;
+      await image.decode();
+      const canvas = document.createElement('canvas');
+      canvas.width = image.naturalWidth; canvas.height = image.naturalHeight;
+      const context = canvas.getContext('2d', { willReadFrequently: true })!;
+      context.drawImage(image, 0, 0);
+      return { width: canvas.width, height: canvas.height,
+        pixels: context.getImageData(0, 0, canvas.width, canvas.height).data };
+    };
+    const checked = [];
+    for (const output of receipt.outputs) {
+      if (!output.path || !output.source || !output.wordRegion) continue;
+      const [source, corrected] = await Promise.all([
+        load(output.source.path.replace(/^public\//, '')), load(output.path),
+      ]);
+      const [left, top, right, bottom] = output.wordRegion;
+      let outside = 0, inside = 0;
+      for (let pixel = 0; pixel < source.width * source.height; pixel++) {
+        const index = pixel * 4;
+        if (source.pixels[index] === corrected.pixels[index] &&
+            source.pixels[index + 1] === corrected.pixels[index + 1] &&
+            source.pixels[index + 2] === corrected.pixels[index + 2] &&
+            source.pixels[index + 3] === corrected.pixels[index + 3]) continue;
+        const x = pixel % source.width, y = Math.floor(pixel / source.width);
+        if (x >= left && x < right && y >= top && y < bottom) inside++;
+        else outside++;
+      }
+      checked.push({ path: output.path, sourceSize: [source.width, source.height],
+        correctedSize: [corrected.width, corrected.height], outside, inside });
+    }
+    return checked;
+  });
+  expect(results).toHaveLength(56);
+  for (const result of results) {
+    expect(result.correctedSize, result.path).toEqual(result.sourceSize);
+    expect(result.outside, result.path).toBe(0);
+    expect(result.inside, result.path).toBeGreaterThan(0);
+  }
+});
+
+test('the corrected Henley cover keeps its outfit and clean saved photograph across reload', async ({ page }) => {
+  await page.goto('./'); await enter(page);
+  await page.locator('.panel-tabs [data-panel=combinations]').click();
+  const family = await openStyle(page, 'texture');
+  await click(page, family.getByRole('button', { name: 'Tucked', exact: true }));
+  await click(page, family.locator('[data-style=texture]'));
+  await click(page, page.locator('#combination-preview'));
+  const cover = /editorial\/brand\/v1\/brown-waffle--blue-jeans--tucked\.webp\?v=[a-f0-9]{12}$/;
+  await expect(page.locator('#look-photo img')).toHaveAttribute('src', cover);
+  await expect(page.locator('#current-title')).toHaveText('Cocoa and washed blue');
+  await click(page, page.locator('#save-look'));
+  await page.locator('[data-nav=saved]').click();
+  await expect(page.locator('.saved-card img')).toHaveAttribute('src',
+    /editorial\/combinations\/editorial\/brown-waffle--blue-jeans--tucked\.webp\?v=/);
+  await page.reload(); await enter(page);
+  await expect(page.locator('#look-photo img')).toHaveAttribute('src', cover);
+});
+
+test('the repaired editorial loads its native master in the preview without filtering, changing hem or borrowing another outfit', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('valet-wardrobe-v1', JSON.stringify({
+    outfit: { topId: 'lilac-tee', bottomId: 'blue-jeans', tuck: 'untucked' }, saved: [], theme: 'dark',
+  })));
+  await page.goto('./'); await enter(page);
+  for (const viewport of [{ width: 1440, height: 1100 }, { width: 1920, height: 1350 }, { width: 390, height: 844 }]) {
+    await page.setViewportSize(viewport);
+    const image = page.locator('#look-photo img');
+    await expect(image).toHaveAttribute('src', /editorial\/quality\/v1\/pastel-cover\.webp\?v=/);
+    const rendered = await image.evaluate(async (node: HTMLImageElement) => {
+      await node.decode();
+      const box = node.getBoundingClientRect();
+      return { width: node.naturalWidth, height: node.naturalHeight, displayed: box.width,
+        filter: getComputedStyle(node).filter, opacity: getComputedStyle(node).opacity };
+    });
+    expect([rendered.width, rendered.height]).toEqual([1086, 1448]);
+    expect(rendered.width).toBeGreaterThanOrEqual(rendered.displayed);
+    expect(rendered.filter).toBe('none'); expect(rendered.opacity).toBe('1');
+    await expect(page.locator('#current-title')).toHaveText('Pastel in motion');
+    await bounds(page);
+  }
+  await page.reload(); await enter(page);
+  await expect(page.locator('#look-photo img')).toHaveAttribute('src', /quality\/v1\/pastel-cover/);
+});
 
 test('options support keyboard entry, Escape, outside dismissal and dialog return focus while theme stays outside', async ({ page }) => {
   await page.goto('./'); await enter(page);
@@ -140,7 +230,7 @@ test('0%, default 100% and 200% change only glass strength and survive reloads i
       if (value === 100) for (let i = 0; i < 100; i++) await page.keyboard.press('ArrowRight');
       await expect(range).toHaveValue(String(value));
       await expect(range).toHaveAttribute('aria-valuetext', `${value}%${value === 100 ? ', default' : ''}`);
-      await expect(page.locator('.editorial-surface-heading output')).toHaveText(`${value}%`);
+      await expect(page.locator('.editorial-glass-setting output')).toHaveText(`${value}%`);
       const current = await surface(page);
       expect(current.strength).toBe(String(value / 100));
       expect(current.alpha).toBeCloseTo(value === 0 ? 0 : value === 200 ? 1 : theme === 'light' ? .64 : .68, 2);
@@ -159,10 +249,195 @@ test('0%, default 100% and 200% change only glass strength and survive reloads i
   }
 });
 
+test('garment transparency fades only the grainy backing, keeps white cloth opaque and persists independently', async ({ page }) => {
+  await page.goto('./'); await enter(page);
+  await choosePieces(page, 'white-tee', 'black-cargos');
+  const image = page.locator('[data-garment=white-tee] img');
+  const source = await image.getAttribute('src');
+  const pixels = await image.evaluate(async (node: HTMLImageElement) => {
+    await node.decode();
+    const canvas = document.createElement('canvas');
+    canvas.width = node.naturalWidth; canvas.height = node.naturalHeight;
+    const context = canvas.getContext('2d')!;
+    context.drawImage(node, 0, 0);
+    return { corner: [...context.getImageData(0, 0, 1, 1).data], cloth: [...context.getImageData(300, 400, 1, 1).data] };
+  });
+  expect(pixels.corner[3]).toBe(0);
+  expect(pixels.cloth[3]).toBe(255);
+  expect(Math.min(...pixels.cloth.slice(0, 3))).toBeGreaterThan(180);
+  for (const [theme, value] of [['light', 100], ['dark', 50], ['dark', 0]] as const) {
+    await setTheme(page, theme);
+    await openOptions(page);
+    const slider = page.getByRole('slider', { name: 'Garment background transparency' });
+    await slider.focus();
+    await page.keyboard.press('Home');
+    if (value === 100) await page.keyboard.press('End');
+    if (value === 50) for (let i = 0; i < 50; i++) await page.keyboard.press('ArrowRight');
+    await expect(slider).toHaveValue(String(value));
+    const styles = await page.locator('[data-garment=white-tee] .garment-product').evaluate(node => ({
+      backing: getComputedStyle(node, '::before').opacity,
+      grain: getComputedStyle(node, '::before').backgroundImage,
+      animation: getComputedStyle(node, '::before').animationName,
+      image: getComputedStyle(node.querySelector('img')!).opacity,
+      frame: getComputedStyle(node).opacity,
+    }));
+    expect(Number(styles.backing)).toBeCloseTo(1 - value / 100);
+    expect(styles.grain).toContain('/editorial/grain.png');
+    expect(styles.animation).toBe('none');
+    expect(styles.image).toBe('1'); expect(styles.frame).toBe('1');
+    await expect(image).toHaveAttribute('src', source!);
+    expect(await page.evaluate(() => JSON.parse(localStorage.getItem('valet-wardrobe-v1')!).garmentTransparency)).toBe(value);
+    await page.keyboard.press('Escape');
+    await page.reload(); await enter(page);
+    await openOptions(page);
+    await expect(slider).toHaveValue(String(value));
+    await page.keyboard.press('Escape');
+  }
+  await bounds(page);
+  await page.emulateMedia({ forcedColors: 'active' });
+  await expect(page.locator('[data-garment=white-tee] .garment-product')).toHaveCSS('opacity', '1');
+  expect(await page.locator('[data-garment=white-tee] .garment-product').evaluate(node => getComputedStyle(node, '::before').opacity)).toBe('1');
+});
+
+test('backing settings report blocked persistence rather than pretending the choice was saved', async ({ page }) => {
+  await page.addInitScript(() => {
+    Storage.prototype.setItem = () => { throw new DOMException('Blocked fixture', 'QuotaExceededError'); };
+  });
+  await page.goto('./'); await enter(page); await openOptions(page);
+  const slider = page.getByRole('slider', { name: 'Garment background transparency' });
+  await slider.focus(); await page.keyboard.press('End');
+  await expect(slider).toHaveValue('100');
+  await expect(page.locator('#storage-notice')).toBeVisible();
+  await expect(page.locator('#storage-notice')).toContainText('Changes work for this visit only');
+});
+
+test('clear garment corners show the viewport wallpaper through opaque cards while cloth and labels stay intact', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('valet-wardrobe-v1', JSON.stringify({
+    saved: [], theme: 'dark', surfaceStrength: 200, garmentTransparency: 100,
+  })));
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.setViewportSize({ width: 1440, height: 1100 });
+  await page.goto('./'); await enter(page);
+  await page.locator('#search').fill('white oversized');
+  const frame = page.locator('#garments .garment-product');
+  await expect(frame).toHaveCount(1);
+  await frame.locator('img').evaluate((node: HTMLImageElement) => node.decode());
+  const transparency = async (value: number) => {
+    await openOptions(page);
+    await page.getByRole('slider', { name: 'Garment background transparency' }).evaluate((node: HTMLInputElement, value) => {
+      node.value = String(value); node.dispatchEvent(new Event('input', { bubbles: true }));
+    }, value);
+    await page.keyboard.press('Escape');
+  };
+  const pixels = async (points: { x: number; y: number }[]) => {
+    const screenshot = await page.screenshot();
+    return page.evaluate(async ({ data, points }) => {
+      const image = new Image(); image.src = `data:image/png;base64,${data}`; await image.decode();
+      const canvas = document.createElement('canvas'); canvas.width = image.width; canvas.height = image.height;
+      const context = canvas.getContext('2d')!; context.drawImage(image, 0, 0);
+      const scale = image.width / innerWidth;
+      return points.map(point => [...context.getImageData(Math.floor(point.x * scale), Math.floor(point.y * scale), 1, 1).data].slice(0, 3));
+    }, { data: screenshot.toString('base64'), points });
+  };
+  const clearCorners = async (target: Locator) => {
+    await screen(page, target);
+    await target.scrollIntoViewIfNeeded();
+    const box = (await target.boundingBox())!;
+    const points = [
+      { x: box.x + 8, y: box.y + 8 }, { x: box.x + box.width - 8, y: box.y + 8 },
+      { x: box.x + 8, y: box.y + box.height - 8 }, { x: box.x + box.width / 2, y: box.y + box.height / 2 },
+    ];
+    const clear = await pixels(points);
+    const hidden = await page.addStyleTag({ content: '.issue-shell > :not(.ambient-wallpaper) { visibility: hidden !important; }' });
+    const wallpaper = await pixels(points);
+    await hidden.evaluate(node => node.parentNode!.removeChild(node));
+    for (let point = 0; point < 3; point++) for (let channel = 0; channel < 3; channel++) {
+      expect(Math.abs(clear[point]![channel]! - wallpaper[point]![channel]!)).toBeLessThanOrEqual(3);
+    }
+    return { points, clear };
+  };
+  for (const theme of ['dark', 'light'] as const) {
+    await setTheme(page, theme);
+    for (const viewport of [{ width: 1440, height: 1100 }, { width: 390, height: 844 }]) {
+      await page.setViewportSize(viewport);
+      await frame.scrollIntoViewIfNeeded();
+      await transparency(100);
+      const { points, clear } = await clearCorners(frame);
+      const label = page.locator('#garments .garment-info');
+      await expect(label).toBeVisible(); await expect(label).toHaveCSS('opacity', '1');
+      await transparency(0); const solid = await pixels(points);
+      await transparency(50); const middle = await pixels(points);
+      for (let channel = 0; channel < 3; channel++) {
+        expect(solid[0]![channel]!).toBeGreaterThan(240);
+        expect(Math.abs(middle[0]![channel]! - (solid[0]![channel]! + clear[0]![channel]!) / 2)).toBeLessThanOrEqual(3);
+        expect(Math.abs(solid[3]![channel]! - clear[3]![channel]!)).toBeLessThanOrEqual(1);
+        expect(Math.abs(middle[3]![channel]! - clear[3]![channel]!)).toBeLessThanOrEqual(1);
+      }
+      await bounds(page);
+    }
+  }
+  await transparency(100);
+  await choosePieces(page, 'white-tee', 'black-cargos');
+  await clearCorners(page.locator('#selected-look .garment-product').first());
+  await page.locator('.panel-tabs [data-panel=wardrobe]').click();
+  await clearCorners(page.locator('#garments .garment-product').last());
+  await page.locator('.topbar [data-nav=tools]').click();
+  await clearCorners(page.locator('#tools-view .garment-product').first());
+  await page.locator('.topbar [data-nav=studio]').click();
+  await page.locator('.panel-tabs [data-panel=wardrobe]').click();
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.locator('#search').fill('white oversized');
+  await expect.poll(() => frame.evaluate(node => {
+    const drift = (element: Element) => element.getAnimations({ subtree: true })
+      .find(animation => animation instanceof CSSAnimation && animation.animationName === 'ambient-drift');
+    const outer = drift(document.querySelector('.ambient-wallpaper')!), inner = drift(node);
+    return outer?.playState === 'running' && inner?.playState === 'running'
+      ? Math.abs(Number(outer.currentTime) - Number(inner.currentTime)) : Infinity;
+  })).toBeLessThan(2);
+  await page.locator('#issue').evaluate(node => node.style.setProperty('--preview-target-a', '#ff0022'));
+  await page.locator('#search').fill('White oversized');
+  await expect(frame.locator('.garment-wallpaper')).toBeVisible();
+  await expect.poll(() => frame.evaluate(node => {
+    const source = document.querySelector<HTMLElement>('.ambient-wallpaper')!;
+    const window = node.querySelector<HTMLElement>('.garment-wallpaper')!;
+    return {
+      synchronized: getComputedStyle(source).getPropertyValue('--preview-a') === getComputedStyle(window).getPropertyValue('--preview-a'),
+      sourceRunning: source.getAnimations().some(animation => animation instanceof CSSTransition && animation.transitionProperty === '--preview-a'),
+      shellRunning: source.parentElement!.getAnimations().some(animation => animation instanceof CSSTransition && animation.transitionProperty === '--preview-a'),
+    };
+  })).toEqual({ synchronized: true, sourceRunning: true, shellRunning: false });
+});
+
+test('native dropdown options use opaque contrasting theme colours and preserve keyboard selection', async ({ page }) => {
+  await page.goto('./'); await enter(page);
+  await page.locator('.panel-tabs [data-panel=combinations]').click();
+  const family = await openStyle(page, 'texture');
+  const select = family.getByRole('combobox', { name: 'Henley casual cargo colour', exact: true });
+  for (const theme of ['light', 'dark'] as const) {
+    await setTheme(page, theme);
+    const popup = await select.evaluate(node => {
+      const option = getComputedStyle(node.querySelector('option')!);
+      return { ink: option.color, background: option.backgroundColor, scheme: getComputedStyle(node).colorScheme };
+    });
+    expect(popup.scheme).toBe(theme);
+    expect(popup.background).toBe(theme === 'dark' ? 'rgb(35, 37, 33)' : 'rgb(244, 240, 232)');
+    expect(popup.ink).toBe(theme === 'dark' ? 'rgb(245, 240, 229)' : 'rgb(36, 42, 40)');
+    await select.focus(); await page.keyboard.press('Home'); await page.keyboard.press('ArrowDown'); await page.keyboard.press('Enter');
+    await expect(select).toHaveValue('deep-charcoal-cargos');
+  }
+  await page.emulateMedia({ forcedColors: 'active' });
+  const forced = await select.evaluate(node => {
+    const style = getComputedStyle(node.querySelector('option')!);
+    return { ink: style.color, background: style.backgroundColor, adjust: style.forcedColorAdjust };
+  });
+  expect(forced.ink).not.toBe(forced.background);
+  expect(forced.adjust).toBe('auto');
+});
+
 test('clean galleries open lettered covers with an independent, keyboard-interactive assessment bar below', async ({ page }) => {
   await page.goto('./'); await enter(page);
   await choosePieces(page, 'white-tee', 'black-cargos');
-  await expect(page.locator('#look-photo img')).toHaveAttribute('src', /combinations\/covers\/white-tee--black-cargos--tucked\.webp\?v=[a-f0-9]{12}$/);
+  await expect(page.locator('#look-photo img')).toHaveAttribute('src', /brand\/v1\/white-tee--black-cargos--tucked\.webp\?v=[a-f0-9]{12}$/);
   await page.locator('.panel-tabs [data-panel=combinations]').click();
   await expect(page.locator('[data-style=minimal] img')).toHaveAttribute('src', /combinations\/editorial\/white-tee--black-cargos--tucked\.webp\?v=[a-f0-9]{12}$/);
   const skater = await openStyle(page, 'grunge');
@@ -224,6 +499,7 @@ test('left panels stay sharp, preview stays rounded and scrollbar-free galleries
       await page.keyboard.press('PageDown');
       await expect.poll(() => gallery.evaluate(node => node.scrollTop)).toBeGreaterThan(0);
       await page.keyboard.press('Home');
+      await expect.poll(() => gallery.evaluate(node => node.scrollTop)).toBe(0);
       await gallery.hover(); await page.mouse.wheel(0, 400);
       await expect.poll(() => gallery.evaluate(node => node.scrollTop)).toBeGreaterThan(0);
     }
@@ -267,6 +543,64 @@ test('reduced transparency and forced colors override the slider without changin
   await page.keyboard.press('Escape');
   await expect(page.getByRole('button', { name: 'Open options menu' })).toBeFocused();
   await expect(page.locator('#look-photo img')).toHaveAttribute('src', image!);
+});
+
+test('Perlin strength controls only its static texture, persists and remains reachable on small screens', async ({ page }) => {
+  await page.goto('./'); await enter(page);
+  const image = await page.locator('#look-photo img').getAttribute('src');
+  const texture = page.locator('.ambient-perlin');
+  expect(await texture.evaluate(element => getComputedStyle(element).backgroundImage)).toContain('data:image/png;base64,');
+  for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 }, { width: 844, height: 390 }]) {
+    await page.setViewportSize(viewport);
+    await openOptions(page);
+    const range = page.getByRole('slider', { name: 'Perlin noise strength' });
+    await range.focus(); await page.keyboard.press('End');
+    await expect(range).toHaveValue('100');
+    expect(await texture.evaluate(element => getComputedStyle(element).opacity)).toBe('0.5');
+    await page.keyboard.press('Home');
+    await expect(range).toHaveAttribute('aria-valuetext', '0%, off');
+    expect(await texture.evaluate(element => getComputedStyle(element).opacity)).toBe('0');
+    await expect(page.locator('.editorial-perlin-setting output')).toHaveText('0%');
+    await page.keyboard.press('Escape');
+    await expect(page.getByRole('button', { name: 'Open options menu' })).toBeFocused();
+    await page.reload(); await enter(page);
+    expect(await texture.evaluate(element => getComputedStyle(element).opacity)).toBe('0');
+    await openOptions(page);
+    await expect(page.getByRole('slider', { name: 'Perlin noise strength' })).toHaveValue('0');
+    await page.keyboard.press('Escape');
+    await expect(page.locator('#look-photo img')).toHaveAttribute('src', image!);
+    await bounds(page);
+  }
+  expect(await page.evaluate(() => JSON.parse(localStorage.getItem('valet-wardrobe-v1')!).perlinStrength)).toBe(0);
+  await page.emulateMedia({ forcedColors: 'active' });
+  await expect(page.locator('.ambient-wallpaper')).toBeHidden();
+});
+
+test('an unsaved Perlin adjustment reports storage failure and a generation failure preserves the gradient', async ({ page }) => {
+  await page.goto('./'); await enter(page);
+  const before = await page.evaluate(() => localStorage.getItem('valet-wardrobe-v1'));
+  await page.evaluate(() => {
+    Storage.prototype.setItem = () => { throw new DOMException('Full fixture', 'QuotaExceededError'); };
+  });
+  await openOptions(page);
+  const range = page.getByRole('slider', { name: 'Perlin noise strength' });
+  await range.focus(); await page.keyboard.press('End');
+  await expect(range).toHaveValue('100');
+  await expect(page.locator('#storage-notice')).toContainText('Changes work for this visit only');
+  expect(await page.evaluate(() => localStorage.getItem('valet-wardrobe-v1'))).toBe(before);
+  await page.reload(); await enter(page); await openOptions(page);
+  await expect(range).toHaveValue('35');
+  await page.addInitScript(() => {
+    const original = HTMLCanvasElement.prototype.toDataURL;
+    let calls = 0;
+    HTMLCanvasElement.prototype.toDataURL = function (...args: Parameters<typeof original>) {
+      if (++calls === 2) throw new Error('Perlin fixture');
+      return original.apply(this, args);
+    };
+  });
+  await page.reload(); await enter(page);
+  await expect(page.locator('.toast')).toContainText('Perlin noise unavailable');
+  expect(await page.locator('.ambient-wallpaper').evaluate(element => getComputedStyle(element, '::before').backgroundImage)).toContain('radial-gradient');
 });
 
 test('a surface-setting write failure keeps the visit usable and visibly reports that it was not persisted', async ({ page }) => {

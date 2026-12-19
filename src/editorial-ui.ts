@@ -3,11 +3,15 @@ import './editorial-ui.css';
 type EditorialOptions = {
   opacity: number;
   onOpacityChange: (value: number) => void;
+  perlinStrength: number;
+  onPerlinChange: (value: number) => void;
+  garmentTransparency: number;
+  onGarmentTransparencyChange: (value: number) => void;
 };
 
 const installations = new WeakMap<HTMLElement, (options: EditorialOptions) => void>();
 
-export function setupEditorialUI(root: HTMLElement, options: { opacity: number; onOpacityChange: (value: number) => void }): void {
+export function setupEditorialUI(root: HTMLElement, options: EditorialOptions): void {
   const installed = installations.get(root);
   if (installed) {
     installed(options);
@@ -45,7 +49,7 @@ export function setupEditorialUI(root: HTMLElement, options: { opacity: number; 
   // Move the original controls rather than replacing their attached handlers.
   actions.append(about, exportData);
   const strength = document.createElement('div');
-  strength.className = 'editorial-surface-setting';
+  strength.className = 'editorial-surface-setting editorial-glass-setting';
   const rangeId = `${panel.id}-strength`;
   strength.innerHTML = `
     <div class="editorial-surface-heading">
@@ -56,12 +60,53 @@ export function setupEditorialUI(root: HTMLElement, options: { opacity: number; 
     <p id="${rangeId}-help">100% is the default. 200% doubles each default glass tint and opacity, capped at fully opaque. Text and photographs stay unchanged. Reduced transparency and high contrast take priority.</p>`;
   const range = strength.querySelector<HTMLInputElement>('input')!;
   const output = strength.querySelector<HTMLOutputElement>('output')!;
-  panel.append(actions, strength);
+  const noise = document.createElement('div');
+  noise.className = 'editorial-surface-setting editorial-perlin-setting';
+  const noiseId = `${panel.id}-perlin`;
+  noise.innerHTML = `
+    <div class="editorial-surface-heading">
+      <label for="${noiseId}">Perlin noise strength</label>
+      <output for="${noiseId}"></output>
+    </div>
+    <input id="${noiseId}" name="perlinStrength" type="range" min="0" max="100" step="1" aria-describedby="${noiseId}-help">
+    <p id="${noiseId}-help">Soft, cloud-like wallpaper texture. 35% is the default; 0% switches it off. High contrast and reduced transparency take priority.</p>`;
+  const noiseRange = noise.querySelector<HTMLInputElement>('input')!;
+  const noiseOutput = noise.querySelector<HTMLOutputElement>('output')!;
+  const backing = document.createElement('div');
+  backing.className = 'editorial-surface-setting editorial-garment-setting';
+  const backingId = `${panel.id}-garment`;
+  backing.innerHTML = `
+    <div class="editorial-surface-heading">
+      <label for="${backingId}">Garment background transparency</label>
+      <output for="${backingId}"></output>
+    </div>
+    <input id="${backingId}" name="garmentTransparency" type="range" min="0" max="100" step="1" aria-describedby="${backingId}-help">
+    <p id="${backingId}-help">Reveal the wallpaper behind generated garments, not the card underneath. 0% is grainy white; 100% shows the wallpaper. Clothes, card labels and your local photo overrides stay unchanged. High contrast and reduced transparency take priority.</p>`;
+  const backingRange = backing.querySelector<HTMLInputElement>('input')!;
+  const backingOutput = backing.querySelector<HTMLOutputElement>('output')!;
+  panel.append(actions, strength, noise, backing);
   menu.append(toggle, panel);
   header.insertBefore(menu, theme);
   root.classList.add('editorial-ui');
 
   let onOpacityChange = options.onOpacityChange;
+  let onPerlinChange = options.onPerlinChange;
+  let onGarmentTransparencyChange = options.onGarmentTransparencyChange;
+  const applyBacking = (value: number): void => {
+    const normalized = Number.isFinite(value) ? Math.min(100, Math.max(0, Math.round(value))) : 0;
+    root.style.setProperty('--garment-backing-opacity', String(1 - normalized / 100));
+    root.style.setProperty('--garment-wallpaper-display', normalized === 0 ? 'none' : 'block');
+    backingRange.value = String(normalized);
+    backingRange.setAttribute('aria-valuetext', `${normalized}% transparent${normalized === 0 ? ', solid' : normalized === 100 ? ', clear' : ''}`);
+    backingOutput.value = `${normalized}%`;
+  };
+  const applyPerlin = (value: number): void => {
+    const normalized = Number.isFinite(value) ? Math.min(100, Math.max(0, Math.round(value))) : 35;
+    root.style.setProperty('--perlin-strength', String(normalized / 100));
+    noiseRange.value = String(normalized);
+    noiseRange.setAttribute('aria-valuetext', `${normalized}%${normalized === 0 ? ', off' : normalized === 35 ? ', default' : ''}`);
+    noiseOutput.value = `${normalized}%`;
+  };
   const applyStrength = (value: number): void => {
     const normalized = Number.isFinite(value) ? Math.min(200, Math.max(0, Math.round(value))) : 100;
     root.style.setProperty('--editorial-surface-strength', String(normalized / 100));
@@ -104,9 +149,21 @@ export function setupEditorialUI(root: HTMLElement, options: { opacity: number; 
     applyStrength(range.valueAsNumber);
     onOpacityChange(range.valueAsNumber);
   });
+  noiseRange.addEventListener('input', () => {
+    applyPerlin(noiseRange.valueAsNumber);
+    onPerlinChange(noiseRange.valueAsNumber);
+  });
+  backingRange.addEventListener('input', () => {
+    applyBacking(backingRange.valueAsNumber);
+    onGarmentTransparencyChange(backingRange.valueAsNumber);
+  });
   const update = (next: EditorialOptions): void => {
     onOpacityChange = next.onOpacityChange;
     applyStrength(next.opacity);
+    onPerlinChange = next.onPerlinChange;
+    applyPerlin(next.perlinStrength);
+    onGarmentTransparencyChange = next.onGarmentTransparencyChange;
+    applyBacking(next.garmentTransparency);
   };
   installations.set(root, update);
   update(options);

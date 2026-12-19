@@ -1,0 +1,23 @@
+# End-to-end garment onboarding skill
+
+Status: DONE
+Milestone: Discoverable source-backed garment-photo-to-catalogue workflow
+Dependencies: Existing inventory, editorial/scoring pipeline and repository skill discovery
+Purpose: Make adding another explicitly owned clothing item a complete integration rather than an inventory-only edit or one sample image.
+Tasks:
+- Trace inventory, exact identities, partner coverage, eligibility, scores, styles, assets, exports, private data and growth constraints.
+- Author the repository skill, detailed dependency runbook, reusable completion receipt and source-backed acceptance walkthroughs.
+- Correct directly conflicting stale ownership/count/example prose in the invoked fashion-scoring companion.
+- Verify actual CLI discovery, frontmatter/support links, referenced source and non-mutating acceptance cases.
+- Maintain the book/source register, separate newest-first journal, development ledger and actual issue/Project tracking.
+Acceptance criteria:
+- Supplied garment evidence leads to explicit ownership/facts, stable identity, all supported new owned pairings/hems/layers and truthful exclusions.
+- Complete garment-only art, clean/cover editorials, unique names, exact assessments, UI/private compatibility and required application gates are mandatory for future onboarding.
+- Missing tools/art/reviews block end-to-end completion; commits/publication require authority and actual delivery evidence.
+- Creating the skill does not invent a garment, generate an image or redeploy the current website.
+Completion evidence: Actual copilot skill list discovers add-wardrobe-garment. Four skill Markdown files/frontmatter, three support links, nineteen explicit source paths and non-mutating inventory/score walkthrough checks pass; seven companion Markdown files/local links, learning anchors and62-entry journal source structure checked. Existing white/reference identities stay distinct; deep-charcoal remains valid but art/review pending. Local receipt .local/garment-onboarding-skill/qualification.json records exact limits. BookS57/v46 journal source maintained; runtime/assets/dependencies/frozen editions unchanged. No real garment onboarding, image generation, application suite, commit, push or deployment claimed.
+Completion log:
+- 2026-12-18,07:31 IST - Source-backed instructions/discovery and bounded local qualification complete. Issue40/Project22 registered; completion sync/readback follows this finished local receipt. No new garment or release scope inferred.
+- 2026-12-18,07:25 IST - Actual CLI lists the new repository skill. Existing unrelated personal-skill description/duplicate warnings retained; no global installation or application changes.
+
+GitHub issue: https://github.com/Zanark/Valet-de-chambre/issues/40

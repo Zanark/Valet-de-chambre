@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { bounds, click, enter, openOptions, setTheme } from './viewport-helpers';
+import { bounds, choosePieces, click, enter, openOptions, setTheme } from './viewport-helpers';
 
 async function material(page: Page) {
   return page.locator('.wardrobe').evaluate(element => {
@@ -15,7 +15,7 @@ async function material(page: Page) {
       ink: resolve('var(--ink)'), muted: resolve('var(--muted)'),
       sheen: resolve('var(--glass-sheen)'), filter: style.backdropFilter,
       foregroundFilter: style.filter, opacity: style.opacity,
-      ambientHits: getComputedStyle(document.querySelector('.issue-shell')!, '::before').pointerEvents,
+      ambientHits: getComputedStyle(document.querySelector('.ambient-wallpaper')!).pointerEvents,
     };
     swatch.remove();
     return result;
@@ -77,7 +77,7 @@ test('frost actually softens backdrop pixels while sharp ink retains contrast in
   }
 });
 
-test('quiet gradient wallpaper changes with the theme without filtering clothes or adding motion', async ({ page }) => {
+test('preview wallpaper moves slowly within its clipped frame without filtering clothes', async ({ page }) => {
   await page.goto('./'); await enter(page);
   const photo = await page.locator('#look-photo img').getAttribute('src');
   for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 }]) {
@@ -85,12 +85,16 @@ test('quiet gradient wallpaper changes with the theme without filtering clothes 
     const wallpapers: string[] = [];
     for (const theme of ['light', 'dark'] as const) {
       await setTheme(page, theme);
-      const wallpaper = await page.locator('.issue-shell').evaluate(element => {
-        const style = getComputedStyle(element, '::before');
+      const wallpaper = await page.locator('.ambient-wallpaper').evaluate(element => {
+        const host = getComputedStyle(element), style = getComputedStyle(element, '::before');
         return {
-          image: style.backgroundImage, position: style.position,
-          pointerEvents: style.pointerEvents, animation: style.animationName,
-          transition: style.transitionDuration, filter: style.filter,
+          image: style.backgroundImage, position: host.position,
+          pointerEvents: host.pointerEvents, animation: style.animationName,
+          duration: style.animationDuration, transition: host.transitionDuration,
+          filter: style.filter, overflow: host.overflow,
+          grain: getComputedStyle(element, '::after').backgroundImage,
+          grainOpacity: getComputedStyle(element, '::after').opacity,
+          grainAnimation: getComputedStyle(element, '::after').animationName,
         };
       });
       expect(wallpaper.image).toContain('linear-gradient(');
@@ -98,8 +102,13 @@ test('quiet gradient wallpaper changes with the theme without filtering clothes 
       expect(wallpaper.image).not.toMatch(/url\(|repeating-/);
       expect(wallpaper.position).toBe('fixed');
       expect(wallpaper.pointerEvents).toBe('none');
-      expect(wallpaper.animation).toBe('none');
-      expect(wallpaper.transition).toBe('0s');
+      expect(wallpaper.animation).toBe('ambient-drift');
+      expect(wallpaper.duration).toBe('54s');
+      for (const duration of wallpaper.transition.split(',')) expect(Number.parseFloat(duration)).toBeCloseTo(7 / 1.5, 4);
+      expect(wallpaper.overflow).toBe('hidden');
+      expect(wallpaper.grain).toContain('data:image/png;base64,');
+      expect(wallpaper.grainOpacity).toBe('0.09');
+      expect(wallpaper.grainAnimation).toBe('none');
       expect(wallpaper.filter).toBe('none');
       wallpapers.push(wallpaper.image);
       await expect(page.locator('#look-photo img')).toHaveAttribute('src', photo!);
@@ -108,6 +117,157 @@ test('quiet gradient wallpaper changes with the theme without filtering clothes 
     }
     expect(wallpapers[0]).not.toBe(wallpapers[1]);
   }
+});
+
+test('wallpaper samples actual preview pixels, interpolates colours and reuses cached palettes', async ({ page }) => {
+  await page.goto('./'); await enter(page);
+  const source = await page.locator('#look-photo img').evaluate(image => (image as HTMLImageElement).src);
+  const png = await page.evaluate(() => {
+    const canvas = document.createElement('canvas'); canvas.width = canvas.height = 32;
+    const context = canvas.getContext('2d')!; context.fillStyle = '#ff0000'; context.fillRect(0, 0, 32, 32);
+    return canvas.toDataURL().split(',')[1]!;
+  });
+  await page.route(source, route => route.fulfill({ contentType: 'image/png', body: Buffer.from(png, 'base64') }));
+  await page.addInitScript(() => {
+    const original = CanvasRenderingContext2D.prototype.getImageData;
+    CanvasRenderingContext2D.prototype.getImageData = function (...args: Parameters<typeof original>) {
+      document.documentElement.dataset.paletteReads = String(Number(document.documentElement.dataset.paletteReads ?? 0) + 1);
+      return original.apply(this, args);
+    };
+  });
+  await page.reload(); await enter(page);
+  const wallpaper = page.locator('.ambient-wallpaper');
+  await expect(wallpaper).toHaveAttribute('data-source', source);
+  expect(await wallpaper.evaluate(element => element.parentElement!.style.getPropertyValue('--preview-target-a'))).toBe('#ff0000');
+  const reads = await page.locator('html').getAttribute('data-palette-reads');
+  await page.locator('[data-nav=saved]').first().click();
+  await expect(wallpaper).toHaveAttribute('data-source', 'default');
+  const fade = await wallpaper.evaluate(element => {
+    const animation = element.getAnimations().find(animation => animation instanceof CSSTransition && animation.transitionProperty === '--preview-a')!;
+    animation.pause();
+    const color = () => getComputedStyle(element).getPropertyValue('--preview-a');
+    animation.currentTime = 0; const start = color();
+    const duration = Number(animation.effect!.getTiming().duration);
+    animation.currentTime = duration / 2; const middle = color();
+    animation.currentTime = duration; const end = color();
+    return { start, middle, end, duration };
+  });
+  expect(fade.duration).toBeCloseTo(7000 / 1.5, 2);
+  expect(fade.middle).not.toBe(fade.start); expect(fade.middle).not.toBe(fade.end);
+  await page.locator('[data-nav=studio]').first().click();
+  await expect(wallpaper).toHaveAttribute('data-source', source);
+  await expect(page.locator('html')).toHaveAttribute('data-palette-reads', reads!);
+  const movement = await wallpaper.evaluate(element => {
+    const animation = element.getAnimations({ subtree: true }).find(animation => animation instanceof CSSAnimation && animation.animationName === 'ambient-drift')!;
+    animation.pause(); animation.currentTime = 0;
+    const start = getComputedStyle(element, '::before').transform;
+    animation.currentTime = 27000;
+    return { start, middle: getComputedStyle(element, '::before').transform };
+  });
+  expect(movement.middle).not.toBe(movement.start);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  expect(await wallpaper.evaluate(element => getComputedStyle(element, '::before').animationName)).toBe('none');
+  expect(await wallpaper.evaluate(element => getComputedStyle(element).transitionDuration)).toBe('0s');
+  expect((await material(page)).filter).toContain('blur(24px)');
+});
+
+test('outfit transitions never flash final palette colours through clear garment backgrounds', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('valet-wardrobe-v1', JSON.stringify({
+    outfit: { topId: 'sand-tee', bottomId: 'black-cargos', layered: true },
+    saved: [], theme: 'dark', garmentTransparency: 100,
+  })));
+  await page.goto('./'); await enter(page);
+  const png = await page.evaluate(() => {
+    const canvas = document.createElement('canvas'); canvas.width = canvas.height = 32;
+    const context = canvas.getContext('2d')!;
+    return ['#ff0000', '#0000ff'].map(color => {
+      context.fillStyle = color; context.fillRect(0, 0, 32, 32);
+      return canvas.toDataURL().split(',')[1]!;
+    });
+  });
+  await page.route('**/editorial/brand/v1/*', route => route.fulfill({
+    contentType: 'image/png',
+    body: Buffer.from(png[route.request().url().includes('white-tee--') ? 1 : 0]!, 'base64'),
+  }));
+  for (const theme of ['dark', 'light'] as const) {
+    await setTheme(page, theme);
+    const observation = page.evaluate(async () => {
+      const wallpaper = document.querySelector<HTMLElement>('.ambient-wallpaper')!;
+      const properties = ['--preview-a', '--preview-b', '--preview-c'];
+      const mismatches: { frame: number; property: string; source: string; copy: string }[] = [];
+      let comparisons = 0, transitions = 0;
+      for (let frame = 0; frame < 180; frame++) {
+        await new Promise(requestAnimationFrame);
+        const source = getComputedStyle(wallpaper);
+        if (wallpaper.getAnimations().some(animation => animation instanceof CSSTransition)) transitions++;
+        for (const field of document.querySelectorAll<HTMLElement>('.garment-wallpaper')) {
+          if (!field.checkVisibility()) continue;
+          const copy = getComputedStyle(field);
+          for (const property of properties) {
+            const a = source.getPropertyValue(property), b = copy.getPropertyValue(property);
+            const channels = (color: string) => color.match(/[\d.]+/g)!.slice(0, 3).map(Number);
+            comparisons++;
+            if (channels(a).some((value, i) => Math.abs(value - channels(b)[i]!) > 1) && mismatches.length < 12) {
+              mismatches.push({ frame, property, source: a, copy: b });
+            }
+          }
+        }
+      }
+      return { mismatches, comparisons, transitions };
+    });
+    await page.evaluate(() => new Promise<void>(resolve => requestAnimationFrame(() => {
+      const shell = document.querySelector<HTMLElement>('#issue')!;
+      for (const name of ['a', 'b', 'c']) shell.style.setProperty(`--preview-target-${name}`, '#00ff00');
+      resolve();
+    })));
+    await choosePieces(page, 'red-tee', 'black-cargos');
+    await expect(page.locator('.ambient-wallpaper')).toHaveAttribute('data-source', /red-tee--black-cargos/);
+    await choosePieces(page, 'white-tee', 'black-cargos');
+    await expect(page.locator('.ambient-wallpaper')).toHaveAttribute('data-source', /white-tee--black-cargos/);
+    const result = await observation;
+    expect(result.comparisons).toBeGreaterThan(100);
+    expect(result.transitions).toBeGreaterThan(30);
+    expect(result.mismatches).toEqual([]);
+  }
+});
+
+test('a late decode cannot recolour a newer preview and empty selections restore the default', async ({ page }) => {
+  await page.goto('./'); await enter(page);
+  const original = await page.locator('#look-photo img').evaluate(image => (image as HTMLImageElement).src);
+  await page.addInitScript(source => {
+    const decode = HTMLImageElement.prototype.decode;
+    HTMLImageElement.prototype.decode = async function () {
+      await decode.call(this);
+      if (this.src === source) await new Promise<void>(resolve => addEventListener('release-old-decode', () => resolve(), { once: true }));
+    };
+  }, original);
+  await page.reload(); await enter(page);
+  await choosePieces(page, 'white-tee', 'black-cargos');
+  if (await page.locator('#look-photo img').evaluate(image => (image as HTMLImageElement).src) === original) await choosePieces(page, 'sand-tee', 'black-cargos');
+  const source = await page.locator('#look-photo img').evaluate(image => (image as HTMLImageElement).src);
+  const wallpaper = page.locator('.ambient-wallpaper');
+  await expect(wallpaper).toHaveAttribute('data-source', source);
+  await page.evaluate(async () => { dispatchEvent(new Event('release-old-decode')); await new Promise(requestAnimationFrame); });
+  await expect(wallpaper).toHaveAttribute('data-source', source);
+  await click(page, page.locator('#selection-clear'));
+  await expect(wallpaper).toHaveAttribute('data-source', 'default');
+});
+
+test('failed preview and blocked local sampling visibly retain the default wallpaper', async ({ page }) => {
+  await page.goto('./'); await enter(page);
+  const source = await page.locator('#look-photo img').evaluate(image => (image as HTMLImageElement).src);
+  await page.route(source, route => route.abort());
+  await page.reload(); await enter(page);
+  await expect(page.locator('#look-photo .image-failure')).toBeVisible();
+  await expect(page.locator('.ambient-wallpaper')).toHaveAttribute('data-source', 'default');
+  await page.unroute(source);
+  await page.addInitScript(() => {
+    CanvasRenderingContext2D.prototype.getImageData = () => { throw new DOMException('Sampling blocked for this test.', 'SecurityError'); };
+  });
+  await page.reload(); await enter(page);
+  await expect(page.locator('#toast')).toHaveText('Preview colours unavailable. Using the default wallpaper.');
+  await expect(page.locator('.ambient-wallpaper')).toHaveAttribute('data-source', 'default');
+  expect(await page.locator('#look-photo img').evaluate(image => (image as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
 });
 
 test('solid fallback, reduced transparency, forced colors and reduced motion remain independent', async ({ page }) => {
@@ -138,7 +298,7 @@ test('solid fallback, reduced transparency, forced colors and reduced motion rem
   expect(await page.evaluate(() => matchMedia('(prefers-reduced-transparency:reduce)').matches)).toBe(true);
   expect((await material(page)).filter).toBe('none');
   expect((await material(page)).fill).toHaveLength(3);
-  expect(await page.locator('.issue-shell').evaluate(element => getComputedStyle(element, '::before').display)).toBe('none');
+  expect(await page.locator('.ambient-wallpaper').evaluate(element => getComputedStyle(element).display)).toBe('none');
   await click(page, page.locator('#look-rating button.personal-rating'));
   await page.locator('#personal-rating-dialog input[value="4"]').check();
   const reducedDialog = await page.locator('#personal-rating-dialog').evaluate(element => ({
@@ -156,7 +316,7 @@ test('solid fallback, reduced transparency, forced colors and reduced motion rem
   expect((await material(page)).filter).toContain('blur(24px)');
   await page.emulateMedia({ reducedMotion: 'no-preference', forcedColors: 'active' });
   expect((await material(page)).filter).toBe('none');
-  expect(await page.locator('.issue-shell').evaluate(element => getComputedStyle(element, '::before').display)).toBe('none');
+  expect(await page.locator('.ambient-wallpaper').evaluate(element => getComputedStyle(element).display)).toBe('none');
   await page.locator('#search').focus(); await expect(page.locator('#search')).toBeFocused();
   await page.locator('.panel-tabs [data-panel=combinations]').click();
   await expect(page.locator('#combination-pages .style-overview')).toHaveCount(4);
@@ -242,6 +402,49 @@ test('Collection is three columns where comfortable and panel labels share the n
     expect(type.connector).toBe('de');
     await bounds(page);
   }
+});
+
+test('light editorial lettering gains a restrained shadow without changing ordinary text, geometry or dark mode', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('./'); await enter(page);
+  const targets = ['.wardrobe h2 em', '.garment-info strong', '.topbar .brand-valet', '.topbar .brand-chambre'];
+  for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 }]) {
+    await page.setViewportSize(viewport);
+    await setTheme(page, 'light');
+    const result = await page.evaluate(selectors => {
+      const issue = document.querySelector<HTMLElement>('#issue')!;
+      const letters = selectors.map(selector => document.querySelector<HTMLElement>(selector)!);
+      const measure = () => letters.map(element => {
+        const box = element.getBoundingClientRect();
+        return { x: box.x, y: box.y, width: box.width, height: box.height };
+      });
+      const styles = letters.map(element => {
+        const style = getComputedStyle(element);
+        return { shadow: style.textShadow, family: style.fontFamily, filter: style.filter, opacity: style.opacity };
+      });
+      const withShadow = measure();
+      issue.style.setProperty('--editorial-text-shadow', 'none');
+      const withoutShadow = measure();
+      issue.style.removeProperty('--editorial-text-shadow');
+      return {
+        styles, withShadow, withoutShadow,
+        ordinary: ['.tabs button', '#search', '#collection-status'].map(selector => getComputedStyle(document.querySelector(selector)!).textShadow),
+      };
+    }, targets);
+    for (const style of result.styles) {
+      expect(style.shadow).not.toBe('none');
+      expect(style.family).toContain('Bodoni Moda');
+      expect(style.filter).toBe('none'); expect(style.opacity).toBe('1');
+    }
+    expect(result.withShadow).toEqual(result.withoutShadow);
+    expect(result.ordinary).toEqual(['none', 'none', 'none']);
+    await bounds(page);
+    await setTheme(page, 'dark');
+    for (const selector of targets) expect(await page.locator(selector).first().evaluate(element => getComputedStyle(element).textShadow)).toBe('none');
+  }
+  await setTheme(page, 'light');
+  await page.emulateMedia({ forcedColors: 'active' });
+  for (const selector of targets) expect(await page.locator(selector).first().evaluate(element => getComputedStyle(element).textShadow)).toBe('none');
 });
 
 test('cards, controls and preview use the same material without extra opaque frames', async ({ page }) => {

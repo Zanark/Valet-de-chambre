@@ -1,5 +1,26 @@
 # Collection: an exact selection, not an invented outfit
 
+## More room for The pieces
+
+The owner's full-screen correction exposed a selector miss: the earlier work
+widened the separate Preview tab, while the main Collection still capped its
+pieces rail at148 pixels. Testing only after switching to Preview had missed
+the view in the supplied screenshot. [Book source S75]
+
+The main Collection now uses `clamp(240px,20vw,400px)` instead of
+`clamp(96px,10vw,148px)`:288,384 and400 pixels at1440,1920 and2560 respectively.
+The separate Preview keeps `clamp(240px,23vw,440px)`. Photos occupy the actual
+track; this is not enlarged lettering inside a narrow column. Narrow/short
+layouts retain their overrides, the complete portrait remains contained and
+the clear-selection control remains reachable. Three new regressions stay in
+Collection while measuring rail, image and portrait bounds; the2560 case first
+failed on the old148-pixel rail. Existing Preview checks remain separate.
+Workstream57 records candidate qualification and actual local delivery.
+All three main-view sizes pass on actual5173 after delivery. The reviewed
+2560 capture shows the400-pixel rail and larger garment, complete portrait
+and visible clear control. Build72 domain/full122 production and final ten
+actual-local cases pass for the same runtime; no human acceptance is inferred.
+
 ## What the owner requested
 
 Choose several actual garments together in Collection, show a catalogue
@@ -11,23 +32,145 @@ it does not reverse the newer Styles / Pairings names.
 
 ## Build a selection
 
+### Explore every look containing one piece
+
+**The look** is now available as a full-width panel on desktop too. Its left
+rail keeps the selected pieces, the middle keeps the complete portrait, and
+the right rail lists **Looks with this piece**. Choose any owned garment in
+the selector or activate a selected garment's photograph. Collection choices
+also set the garment being explored. Browsing does not change the outfit.
+
+The list is a membership query over the existing supported catalogue, not an
+intersection of the current selection and not the smaller recommendation
+pool. A half sleeve appears both on its own and as a supported outer; a
+trouser includes every supported shirt, hem and layer. Unsupported layer
+colours, historical unowned references and planned joggers are not invented.
+Pending owned colours are included and explicitly say their editorial is
+not created. Existing editorial photographs lead the list.
+
+Two historical keys can describe the same visible composition. The explorer
+collapses them using the canonical image/composition identity, preserving
+distinct hems and colours; it does not migrate stored outfits or ratings.
+Choosing a row loads that exact supported outfit. A pending row instead
+opens its exact pieces and requested hem in the existing request builder,
+without displaying a different colour's image or assessment.
+
+The garment stays pinned while switching looks. Active-row updates retain
+the list DOM, keyboard focus and scroll position; only changing the explored
+piece rebuilds the list and returns it to the top. On narrow screens the
+same vertical list sits below the preview inside its scrollable desk. The
+Collection's toggle and Remove actions retain their original meaning.
+
+`garmentLooks` in `src/collection-builder.ts` owns membership and visual-alias
+deduplication; `renderGarmentLooks` in `src/main.ts` owns transient browsing
+state. The initial focused check exposed reuse of the Collection's
+`data-garment` hook and duplicate visible legacy layer identities. The cache
+now uses its own hook and deduplicates compositions, rather than relabelling
+private keys or accepting duplicate rows.
+
+The first complete browser run passed ninety of ninety-four cases, not the
+whole suite. It exposed a squeezed phone portrait and a missing gap below it;
+the bounded visual review also found a truncated garment selector and a
+selected-piece tray that lost identity when scrolled to Remove. Narrow layouts
+now preserve the portrait aspect, separate its caption, widen the piece tray,
+use the full selector width and repeat the garment name in the Remove action.
+The phone desk itself scrolls to the controls and explorer; the look list
+and selected-piece tray retain their own vertical scrolling.
+
+The regression harness also now waits for keyboard Home to reach the list
+start before testing a wheel movement, and runs each caption viewport under
+its own ordinary deadline with both themes and the existing assertions.
+The save-control check scrolls and keyboard-focuses the action before checking
+its containment in the intentionally scrollable phone desk. No retry or
+larger timeout replaces the geometry, readability or reachability checks.
+
+Final local qualification, 18 December: candidate build, sixty-two domain
+cases and all ninety-seven disposable Edge cases pass. Seven promoted files
+and compiled entry/JavaScript/CSS exactly match the qualified candidate.
+Root build/domain and four explorer cases also pass against the original
+5173 preview without restarting it or driving the owner's browser. Eight
+renewed production captures at 1440x1100 and 390x844 were inspected; no remaining
+defect was observed within that selected-look scope. The phone tray still
+requires scrolling and the descriptive Remove wraps. These results do not
+renew frozen documentation editions or imply public deployment, physical
+device coverage or owner acceptance.
+
+### Give the side space a real job
+
+The owner explicitly liked the separate preview tab, but the first explorer
+still left broad empty gutters around the portrait. The follow-up gives The
+pieces a160-to280px desktop track and makes Looks with this piece the larger
+side section. Look photographs can grow to140px wide without cropping the
+complete central portrait.
+
+A wide rail should not merely move the empty space inside one long card.
+When the explorer's own content width reaches720px, a container query lays
+the looks out in two equal columns. Narrower rails and phones retain one
+column, with the phone explorer below the preview. The threshold follows
+available section space rather than assuming a screen width implies room.
+
+Scrollbar chrome is hidden only inside the Preview desk, pieces, look list
+and cover sheet. Their native overflow, wheel/touch movement and keyboard
+focus remain; hiding an indicator does not mean disabling scrolling. The
+wide-width browser cases check actual two-column positions, End/Home/wheel
+movement and an unmoved outer document.
+
+Final local evidence,18December: final candidate build/62 domain/seven
+affected Edge cases pass, after17 earlier responsive cases. Two final desktop
+light/dark captures were inspected; ten earlier desktop/phone captures keep
+their earlier identity. Two promoted files and compiled entry/JS/CSS match.
+Root build/62 domain and six live5173 photo/layout cases pass. The first live
+attempt found the previous owned helper absent; no5173 listener remained.
+Starting a replacement detached helper restored HTTP200 at the same address.
+No running instance was stopped and no owner's browser was driven. The full98
+suite precedes this layout; a full101-case run is not claimed.
+
 ### Garments here, people in outfit previews
 
-The owner's18 December correction is specific to choosing individual clothes:
-Collection does not need a human model. Its default thumbnails now use local
-garment-only SVG illustrations, shared with the selected-piece rail. Existing
-inventory supplies approximate colour, sleeve length, waffle/rib texture,
-Henley placket and cargo/denim pocket cues. The visible footer and image
-alternative text identify them as approximate illustrations, not commercial
-product photographs or exact fabric/cut reproductions.
+Collection does not need a human model, but that is not permission to change
+photographic clothing into vector art. The first implementation made precisely
+that mistake: it substituted flat SVG shirts and trousers. On 18 December the
+owner rejected those cards and reiterated realistic garment imagery.
 
-`src/garment-art.ts` builds self-contained SVG image URLs without downloading
-or generating model photography. Existing private photo overrides still win;
-their contents are supplied by the owner, not automatically segmented or
-changed. The historical unowned reference treatment stays separate. Main
-outfit covers, clean Styles photographs and their public files are unchanged.
-One focused browser scenario is authored, not run. Application/browser/release
-and new PDF qualification remain paused.
+The correction gives all fifteen owned garments generated, realistic
+garment-only product images: quiet backgrounds, full-garment margins, natural
+folds and observed waffle/rib/collar/pocket cues. They are approximate
+visualizations, not actual photographs of the owned garments or verified
+fabric/cut reproductions. No person, hands or visible mannequin belongs in
+these product cards. Complete outfit editorials keep their fictional models.
+
+`src/garment-art.ts` now resolves owned IDs to `editorial/garments/<id>.webp`
+instead of generating SVG. Collection, the selected-piece rail, private-tool
+defaults and downloaded combination references share that mapping. Public
+`manifest.json` binds outputs to generated source-sheet crops and SHA256
+hashes; runtime revisions derive from actual output hashes. Existing private
+photo overrides still win and remain local. Historical unowned references
+keep their identity and legacy route. No failed owned image silently becomes
+a drawing: the name, controls and visible failure remain.
+
+Three generated source sheets, a fifteen-card contact, ten detail crops and
+three full-size cards were visually reviewed by the asset author. All fifteen
+opaque 600x800 WebPs decode and match inventory, hashes and source bounds.
+Generated cuff/button/seam details remain approximate. These asset checks
+are separate from application qualification, owner acceptance and publication.
+
+The photographic candidate passes build, sixty domain cases and the complete
+ninety-case disposable Edge suite. Promotion preserves identical compiled
+entry/JavaScript/CSS, raster images and fonts; the only complete-artifact byte
+difference is newline normalization in the Inter license text. Three focused
+cases also pass against the actual 5173 local preview, including private-photo
+precedence and failed-image visibility. All fifteen served product URLs match
+their reviewed hashes. No new public deployment or owner acceptance is claimed.
+
+The first full run passed eighty-four cases but exhausted one aggregate
+thirty-second budget covering six viewports and ninety card inspections.
+Those same geometry/label/keyboard assertions now run as six independent
+viewport cases at normal deadlines, not with relaxed bounds or longer UI
+timeouts. An intermediate run was stopped while correcting a pending-card
+wrapper before final qualification. Nested candidate files also exposed
+Vitest's substring filters: root tests briefly ran twice. Explicit `--dir tests`
+now limits discovery to the canonical test tree. The candidate remains ignored;
+moving it outside the checkout was denied and is not claimed successful.
 
 Collection cards are independent toggles, not replacements for the last top
 or bottom. Select again, or use a rail's Remove button, to remove a piece.

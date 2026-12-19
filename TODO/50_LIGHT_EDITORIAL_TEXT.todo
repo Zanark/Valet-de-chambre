@@ -1,0 +1,25 @@
+# Light-theme editorial lettering
+
+Status: DONE
+Milestone: Subtle backing for the fine editorial lettering in the owner's examples
+Dependencies: Existing editorial typography and workstream49 static local snapshot
+Purpose: Improve the thin light-theme heading, garment-name and masthead lettering without shadowing ordinary interface text or redesigning the website.
+Tasks:
+- Scope a restrained static text shadow to the issue's editorial/display lettering.
+- Preserve fonts, sizes, colours, geometry, photographs, inventory and private state.
+- Keep ordinary interface text, dark mode and forced colours unshadowed.
+- Exercise computed treatment, unchanged geometry and desktop/phone accessibility paths.
+- Qualify production and actual local serving independently; retain the active server and old asset URLs.
+- Maintain book/journal sources and exact issue/Project tracking without claiming new rendered editions or public release.
+Acceptance criteria:
+- All three supplied example categories receive the light-only editorial treatment.
+- Ordinary navigation, search and helper text have no shadow; dark/forced-colour paths resolve to none.
+- Measured rectangles and responsive bounds remain unchanged by the text shadow.
+- The qualified build is actually served locally without restarting the active host or touching the owner's browser.
+Completion evidence: Final combined build67 domain/11 affected production Edge pass. Complete production invocation passes110/111; the aggregate four-viewport Styles case times out. Preserve all its assertions and default motion, isolate each viewport instead of raising timeouts: all four pass. This covers the resulting114 cases across invocations, not one green114-case run. All12 actual5173 affected cases pass. All558 candidate files and actual HTTP entry/JS/CSS match after atomic same-process local publication retaining old assets. Light-only backing uses one warm one-pixel shadow. Ordinary/dark/forced-colour exclusions and identical geometry pass. No new image inspection, owner acceptance, renewed frozen PDF, commit/push or public release.
+Completion log:
+- 2026-12-18,17:16 IST - Owner requests shadows for difficult light-theme text, then narrows it to cursive lettering. Three supplied examples also show thin regular Bodoni garment labels and masthead; apply the same restrained editorial treatment, leaving ordinary UI alone.
+- 2026-12-18,17:20 IST - Build65 domain and focused light/dark/forced-colour, unchanged-geometry and ordinary-text checks pass. Initial test failure is the nonexistent inventory-hint selector, not product behavior. Full109-case production suite is in progress; no local publication or human acceptance claimed.
+- 2026-12-18,17:56 IST - Combined later wallpaper controls and single-shadow candidate qualified and served at the same local origin/listener33564. Full110 plus four isolated unweakened Styles cases and12 actual local cases pass; one full green114 invocation is not claimed. A first viewport refactor exposed a duplicate block-local variable; give the restored group its own name before executing all four successfully. Temporary4179 helper stopped; bookS68/S69 and journal75/v58 sources maintained, previous frozen editions unchanged.
+
+GitHub issue: https://github.com/Zanark/Valet-de-chambre/issues/49

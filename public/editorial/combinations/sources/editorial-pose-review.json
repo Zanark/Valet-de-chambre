@@ -1,0 +1,534 @@
+{
+  "schemaVersion": 2,
+  "edition": "historical-pair-rollback",
+  "canonicalPicturedOutfits": 57,
+  "catalogueWideRuleSatisfied": false,
+  "reviewedReplacements": [],
+  "lockedAnchors": [
+    {
+      "path": "editorial/lilac-tee--black-cargos--tucked.webp",
+      "sha256": "be5111c2583782dcf6af6432988f027d81b2b53ae7c22508810b59aa43626462"
+    },
+    {
+      "path": "editorial/sand-tee--black-cargos--charcoal.webp",
+      "sha256": "f6b48ecd18ec77398d3abdc8972e84bc34ed5f546ae3ade733da775d8a4c1339"
+    },
+    {
+      "path": "editorial/lilac-tee--blue-jeans--cloud-white.webp",
+      "sha256": "15a4b69e8ac879c77b3a2ff312ebc0c2b9e805458a6db1b22cb0e9032136ae15"
+    }
+  ],
+  "retainedOriginals": [
+    {
+      "path": "editorial/brown-waffle--black-cargos--charcoal.webp",
+      "sha256": "a4e485589c39d385e7433188128d41cdd06492056764ddd9c9169f0cd4febc49",
+      "replacementStatus": "no-qualified-replacement"
+    },
+    {
+      "path": "editorial/brown-waffle--black-cargos--tucked.webp",
+      "sha256": "77ad59a2c4bbf5f37623ce63c48f56cb8b78e06788b5038ca63e2f468ce8eb05",
+      "replacementStatus": "qualified-photo-held-private"
+    },
+    {
+      "path": "editorial/brown-waffle--black-cargos--untucked.webp",
+      "sha256": "ea62518e8734a7acd96112948a250c2b504a737b623cf3bc34f0c53bcccc6fa4",
+      "replacementStatus": "qualified-photo-held-private"
+    },
+    {
+      "path": "editorial/brown-waffle--blue-jeans--charcoal.webp",
+      "sha256": "cb39247c3d8d04e29c9a8789b7f112a5080a94d8bcb0bb9d0730f80027dea458",
+      "replacementStatus": "no-qualified-replacement"
+    },
+    {
+      "path": "editorial/brown-waffle--blue-jeans--tucked.webp",
+      "sha256": "2796295bbc7d65d3c1da72b360cd6b3d798876ed39dcb80792eb7720cf457c08",
+      "replacementStatus": "no-qualified-replacement"
+    },
+    {
+      "path": "editorial/brown-waffle--blue-jeans--untucked.webp",
+      "sha256": "1d9eeed40979c7e1d1ed8b94e9578f95df828c69e5640f483aba18fd3824a9b2",
+      "replacementStatus": "no-qualified-replacement"
+    },
+    {
+      "path": "editorial/charcoal-half-sleeve--black-cargos--tucked.webp",
+      "sha256": "cc6ad9d7919446e999516c3950d3f5d746eb95774c251115cbe60e27caeb08a1",
+      "replacementStatus": "qualified-photo-held-private"
+    },
+    {
+      "path": "editorial/charcoal-half-sleeve--black-cargos--untucked.webp",
+      "sha256": "2c736d79e07bacb5f2e36416aff6c74e2976d9f3f6e67dfa302ecc975547087a",
+      "replacementStatus": "qualified-photo-held-private"
+    },
+    {
+      "path": "editorial/charcoal-half-sleeve--blue-jeans--tucked.webp",
+      "sha256": "64dee22e4cef3747484a0713d7eba50f93429845ad5c5fcc8a99c355b3834353",
+      "replacementStatus": "qualified-photo-held-private"
+    },
+    {
+      "path": "editorial/charcoal-half-sleeve--blue-jeans--untucked.webp",
+      "sha256": "6410ff167088b1d54d2d2bde8ce1138954767a9cbd395ec0c849ae41ebd380bc",
+      "replacementStatus": "qualified-photo-held-private"
+    },
+    {
+      "path": "editorial/charcoal-tee--black-cargos--charcoal.webp",
+      "sha256": "742f8a396dbbc50a359d7d85d9411544a28e8121cf7c90793e8bf3b4c256ecf5",
+      "replacementStatus": "no-qualified-replacement"
+    },
+    {
+      "path": "editorial/charcoal-tee--black-cargos--tucked.webp",
+      "sha256": "8706da731ade5136f61bf9f8e878066218ad215147b29400ef0e999eba9439ff",
+      "replacementStatus": "qualified-photo-held-private"
+    },
+    {
+      "path": "editorial/charcoal-tee--black-cargos--untucked.webp",
+      "sha256": "03b8d0e321e41dbffe20172a062601845c95143b9fc2553970afdeb79316a992",
+      "replacementStatus": "qualified-photo-held-private"
+    },
+    {
+      "path": "editorial/charcoal-tee--blue-jeans--charcoal.webp",
+      "sha256": "c3d3ef8ab4cfb657a2ef0c3cbf99aabafffdd191b0ec975b7e225601f0e851fc",
+      "replacementStatus": "no-qualified-replacement"
+    },
+    {
+      "path": "editorial/charcoal-tee--blue-jeans--tucked.webp",
+      "sha256": "4fcee02c3f0c7d680499453f2466278bc047e20ec7b347277c6c0da399cb217b",
+      "replacementStatus": "no-qualified-replacement"
+    },
+    {
+      "path": "editorial/charcoal-tee--blue-jeans--untucked.webp",
+      "sha256": "3bc89e88f546d86e8843d080246172f3b32b072d3bc1a4937ceed250448f2a11",
+      "replacementStatus": "no-qualified-replacement"
+    },
+    {
+      "path": "editorial/grey-ribbed--black-cargos--charcoal.webp",
+      "sha256": "6b9fbcdd52fc2c87214aaf963db220f77e1d1793c313ed728bbb01823dd4f6c3",
+      "replacementStatus": "no-qualified-replacement"
+    },
+    {
+      "path": "editorial/grey-ribbed--black-cargos--tucked.webp",
+      "sha256": "f5c77ec9955270328d8a32c0988b445e07af87db2e563c5ed9d6bfa07c9e05a7",
+      "replacementStatus": "qualified-photo-held-private"
+    },
+    {
+      "path": "editorial/grey-ribbed--black-cargos--untucked.webp",
+      "sha256": "1410211591613d5ce7f0ca67f9b24be09aa86d6a05295ce5e327ac84f69faa99",
+      "replacementStatus": "qualified-photo-held-private"
+    },
+    {
+      "path": "editorial/grey-ribbed--blue-jeans--charcoal.webp",
+      "sha256": "085d57c90ea3986760c14b54267814a560008e6516f978ca39ea7315638e3268",
+      "replacementStatus": "no-qualified-replacement"
+    },
+    {
+      "path": "editorial/grey-ribbed--blue-jeans--tucked.webp",
+      "sha256": "a4f731a56323729d0af45d863f54da2babf7f734d453dc2cf92638c6ea4ea647",
+      "replacementStatus": "no-qualified-replacement"
+    },
+    {
+      "path": "editorial/grey-ribbed--blue-jeans--untucked.webp",
+      "sha256": "f14571eb71ae11604bb5c51288d14bfe44e022ad230b68c218088c2378a83fd0",
+      "replacementStatus": "no-qualified-replacement"
+    },
+    {
+      "path": "editorial/lilac-tee--black-cargos--charcoal.webp",
+      "sha256": "054639519de87b467e0f6e2defdac2f3c6af2848124aa9a34448587a526209c3",
+      "replacementStatus": "no-qualified-replacement"
+    },
+    {
+      "path": "editorial/lilac-tee--black-cargos--untucked.webp",
+      "sha256": "629c33bed9418d69d2aaae7db136cbe0a4273ceb2612ada9448e5257a4754818",
+      "replacementStatus": "qualified-photo-held-private"
+    },
+    {
+      "path": "editorial/lilac-tee--blue-jeans--charcoal.webp",
+      "sha256": "3fa7339a11c74813124f7af74138315f677728b18e0e578560f7ba09192a01b6",
+      "replacementStatus": "no-qualified-replacement"
+    },
+    {
+      "path": "editorial/lilac-tee--blue-jeans--tucked.webp",
+      "sha256": "cca6388c6ae692ff5b50dcae1de92095ec1682e76652e7b510be331e209ca631",
+      "replacementStatus": "no-qualified-replacement"
+    },
+    {
+      "path": "editorial/lilac-tee--blue-jeans--untucked.webp",
+      "sha256": "15e85ea6583ec935f8b19f4c450beca3c86d08c5bd01ce7a519c56b57545e308",
+      "replacementStatus": "no-qualified-replacement"
+    },
+    {
+      "path": "editorial/olive-half-sleeve--black-cargos--tucked.webp",
+      "sha256": "c2f2bb4fc9b415dc1ee41331cfacb201f4d74a9fc023f98f36ae1f21611a8b73",
+      "replacementStatus": "no-qualified-replacement"
+    },
+    {
+      "path": "editorial/olive-half-sleeve--black-cargos--untucked.webp",
+      "sha256": "7068f4f564f3da195be32caa601247c53607c0a321f8d861033fb28fa1278497",
+      "replacementStatus": "qualified-photo-held-private"
+    },
+    {
+      "path": "editorial/olive-half-sleeve--blue-jeans--tucked.webp",
+      "sha256": "aed66b74cc6238305ee2c3a36dd48d67ee87460d36347f5991e596dfbdea4d66",
+      "replacementStatus": "no-qualified-replacement"
+    },
+    {
+      "path": "editorial/olive-half-sleeve--blue-jeans--untucked.webp",
+      "sha256": "043d70bd031905a82b547ba8c1dabb7ef368d9fbdaa4e85f30489821632ebf0f",
+      "replacementStatus": "no-qualified-replacement"
+    },
+    {
+      "path": "editorial/red-tee--black-cargos--charcoal.webp",
+      "sha256": "b0dc94bfb77d2bdb0f0e19097aa6b48591254bbcc80f0c206866b7af18c73686",
+      "replacementStatus": "no-qualified-replacement"
+    },
+    {
+      "path": "editorial/red-tee--black-cargos--tucked.webp",
+      "sha256": "4dc7f92f123ddc079af9b85cf1a20c86bcccebc554bc24773f57be0d1b0c225c",
+      "replacementStatus": "qualified-photo-held-private"
+    },
+    {
+      "path": "editorial/red-tee--black-cargos--untucked.webp",
+      "sha256": "d19aaf7668f70ae8d51d77b05bd73d90784f468e63536ebe9e75fc5fa5aaa3fe",
+      "replacementStatus": "qualified-photo-held-private"
+    },
+    {
+      "path": "editorial/red-tee--blue-jeans--charcoal.webp",
+      "sha256": "04097974068f2ca09a9a337bb6665051ab24c1d21535186d08e80f28b76a483d",
+      "replacementStatus": "no-qualified-replacement"
+    },
+    {
+      "path": "editorial/red-tee--blue-jeans--tucked.webp",
+      "sha256": "5c80243e044de5c5470dfca0b5d832cd88e2268731e3f6cbf6106e98c9c9f7e8",
+      "replacementStatus": "no-qualified-replacement"
+    },
+    {
+      "path": "editorial/red-tee--blue-jeans--untucked.webp",
+      "sha256": "e6a306a934e2a25e60b9599dc503820369fffbe31d0b58e33b873e011b05b819",
+      "replacementStatus": "no-qualified-replacement"
+    },
+    {
+      "path": "editorial/sand-tee--black-cargos--tucked.webp",
+      "sha256": "6a62a2ad37786f2995476364f96de8753e3fe4ff6f79ba0fae328ec2ece187d6",
+      "replacementStatus": "qualified-photo-held-private"
+    },
+    {
+      "path": "editorial/sand-tee--black-cargos--untucked.webp",
+      "sha256": "c0318aa5dcc006757e17078b874aabba40406b26b4d29fc0f9ccc5ee236aeee3",
+      "replacementStatus": "qualified-photo-held-private"
+    },
+    {
+      "path": "editorial/sand-tee--blue-jeans--charcoal.webp",
+      "sha256": "7ae3aae296e33eba75168db6bf925a47b54e02e22d499873152e25d8d56e7890",
+      "replacementStatus": "no-qualified-replacement"
+    },
+    {
+      "path": "editorial/sand-tee--blue-jeans--tucked.webp",
+      "sha256": "61ca66380be42c7e7695228148e2e665740830b8c04ec7b44935fe39f3865ac7",
+      "replacementStatus": "no-qualified-replacement"
+    },
+    {
+      "path": "editorial/sand-tee--blue-jeans--untucked.webp",
+      "sha256": "37645e7171e89b42741dffef1f6ec38681bfbc30c1bc0459d623533cd2fa0478",
+      "replacementStatus": "no-qualified-replacement"
+    },
+    {
+      "path": "editorial/white-half-sleeve--black-cargos--tucked.webp",
+      "sha256": "808197e636bf6c5699ee23d547c3fda5fc3c38e46c33f3d636d9083421a41840",
+      "replacementStatus": "qualified-photo-held-private"
+    },
+    {
+      "path": "editorial/white-half-sleeve--black-cargos--untucked.webp",
+      "sha256": "959ebcd6ba4dfb6a174facbc1ecfe59cc822ec3b0e50bbe589305784dd26cc75",
+      "replacementStatus": "qualified-photo-held-private"
+    },
+    {
+      "path": "editorial/white-half-sleeve--blue-jeans--tucked.webp",
+      "sha256": "13b33b368ae56fbde2dfe716f53e3ae236d330de3bd53546e377afc967a9503a",
+      "replacementStatus": "qualified-photo-held-private"
+    },
+    {
+      "path": "editorial/white-half-sleeve--blue-jeans--untucked.webp",
+      "sha256": "9ef5879d644ed0ccc551ebbf9e0ea649d75a503c32e7118438bb126610a985a4",
+      "replacementStatus": "no-qualified-replacement"
+    },
+    {
+      "path": "editorial/white-tee--black-cargos--charcoal.webp",
+      "sha256": "5ea2274c9e6f17c899d0faa204707fba550a3fc4f79e24debeae9d5a847f70f2",
+      "replacementStatus": "qualified-photo-held-private"
+    },
+    {
+      "path": "editorial/white-tee--black-cargos--light-olive.webp",
+      "sha256": "ca8bfb2638f15f70a0a03397f1896327759d96d12855868cb63b7b613d8f4143",
+      "replacementStatus": "qualified-photo-held-private"
+    },
+    {
+      "path": "editorial/white-tee--black-cargos--tucked.webp",
+      "sha256": "dfe3fbdfdb0d48fd7654a97fa04fd464e0a34620374429ffd152ee91a9b3b876",
+      "replacementStatus": "qualified-photo-held-private"
+    },
+    {
+      "path": "editorial/white-tee--black-cargos--untucked.webp",
+      "sha256": "6ee0da7fd575d29f091c9336a5b6f446cde6f39b6701e6396a764579af349d26",
+      "replacementStatus": "no-qualified-replacement"
+    },
+    {
+      "path": "editorial/white-tee--blue-jeans--charcoal.webp",
+      "sha256": "e6b963c55d31c94e4e0bec9ab632ed1ac9744e524c82418b0107364b3c8a298b",
+      "replacementStatus": "no-qualified-replacement"
+    },
+    {
+      "path": "editorial/white-tee--blue-jeans--light-olive.webp",
+      "sha256": "79bccc4a724f1ab4e3223f683a5f54fad9fa38036dcbefb8a0e01855a3bcde3b",
+      "replacementStatus": "no-qualified-replacement"
+    },
+    {
+      "path": "editorial/white-tee--blue-jeans--tucked.webp",
+      "sha256": "e0ec05063acb0ed00978e9b1ba1047589d3da8d0254d3f2990c2507f9690228e",
+      "replacementStatus": "no-qualified-replacement"
+    },
+    {
+      "path": "editorial/white-tee--blue-jeans--untucked.webp",
+      "sha256": "d9b1df5eacb20bb8ea8e222a7c6013fa0221857a6ed1a2d667883981778082ea",
+      "replacementStatus": "no-qualified-replacement"
+    }
+  ],
+  "heldQualifiedPhotos": [
+    {
+      "identity": "charcoal-half-sleeve--black-cargos--tucked",
+      "intendedPath": "editorial/charcoal-half-sleeve--black-cargos--tucked.webp",
+      "active": false,
+      "heldCleanSHA256": "7cd63ff525eb357688262e2788e997c95ed6c7176a112827d20bfaa260b666fd",
+      "heldCoverSHA256": "0480bf0e763099976824b4dc7be0c3e0d978b79e3acf677e776ddfb134dc8f70",
+      "activeHistoricalCleanSHA256": "cc6ad9d7919446e999516c3950d3f5d746eb95774c251115cbe60e27caeb08a1",
+      "reason": "Historical cover/clean rollback; qualified newer photograph and its rejected-matte cover are held together privately."
+    },
+    {
+      "identity": "charcoal-half-sleeve--black-cargos--untucked",
+      "intendedPath": "editorial/charcoal-half-sleeve--black-cargos--untucked.webp",
+      "active": false,
+      "heldCleanSHA256": "3b616c36422562072d154cf6cd4af0c6bcc96a6149f06dfcb05714242da1589e",
+      "heldCoverSHA256": "9763be042b7cfd3eeab8ce100c81d3f0a8b987e3289941587b9198897685729e",
+      "activeHistoricalCleanSHA256": "2c736d79e07bacb5f2e36416aff6c74e2976d9f3f6e67dfa302ecc975547087a",
+      "reason": "Historical cover/clean rollback; qualified newer photograph and its rejected-matte cover are held together privately."
+    },
+    {
+      "identity": "charcoal-half-sleeve--blue-jeans--tucked",
+      "intendedPath": "editorial/charcoal-half-sleeve--blue-jeans--tucked.webp",
+      "active": false,
+      "heldCleanSHA256": "72bd98e5e6c9037f3085c58f1a5cd44fdcbb146c761a096140acceb829c47c4c",
+      "heldCoverSHA256": "ad5e9f5ad120e4c62d396a030c4d215ad0b6d567f6af253a57e966db40c0fd17",
+      "activeHistoricalCleanSHA256": "64dee22e4cef3747484a0713d7eba50f93429845ad5c5fcc8a99c355b3834353",
+      "reason": "Historical cover/clean rollback; qualified newer photograph and its rejected-matte cover are held together privately."
+    },
+    {
+      "identity": "charcoal-half-sleeve--blue-jeans--untucked",
+      "intendedPath": "editorial/charcoal-half-sleeve--blue-jeans--untucked.webp",
+      "active": false,
+      "heldCleanSHA256": "bbc2552af601705079b9ad92b43bcd7064e0180dd48305076ecb1e9044bba848",
+      "heldCoverSHA256": "3d6e148aa1862a170df41c1b795d0be70ad0f99ad0d1b1c8a63b33f08aa3f0ad",
+      "activeHistoricalCleanSHA256": "6410ff167088b1d54d2d2bde8ce1138954767a9cbd395ec0c849ae41ebd380bc",
+      "reason": "Historical cover/clean rollback; qualified newer photograph and its rejected-matte cover are held together privately."
+    },
+    {
+      "identity": "olive-half-sleeve--black-cargos--untucked",
+      "intendedPath": "editorial/olive-half-sleeve--black-cargos--untucked.webp",
+      "active": false,
+      "heldCleanSHA256": "4062d06124673bbb90f31c30fd125cc1bec71249f35ce53bde4b2fbb34b6e33a",
+      "heldCoverSHA256": "b91a58b9f1ff56f68f5f5119eeb7ba60fa3dd30a0e82481595822977aeee0882",
+      "activeHistoricalCleanSHA256": "7068f4f564f3da195be32caa601247c53607c0a321f8d861033fb28fa1278497",
+      "reason": "Historical cover/clean rollback; qualified newer photograph and its rejected-matte cover are held together privately."
+    },
+    {
+      "identity": "white-half-sleeve--black-cargos--tucked",
+      "intendedPath": "editorial/white-half-sleeve--black-cargos--tucked.webp",
+      "active": false,
+      "heldCleanSHA256": "640cdcb47d315d2ced88cd5a5a1236702f7b066aaabd16b8636ad8fd48da07c5",
+      "heldCoverSHA256": "a3a0eb8c4536c2451c61006576e5881aaebd3a4dab6a9c13952e4d7274f18cfe",
+      "activeHistoricalCleanSHA256": "808197e636bf6c5699ee23d547c3fda5fc3c38e46c33f3d636d9083421a41840",
+      "reason": "Historical cover/clean rollback; qualified newer photograph and its rejected-matte cover are held together privately."
+    },
+    {
+      "identity": "white-half-sleeve--black-cargos--untucked",
+      "intendedPath": "editorial/white-half-sleeve--black-cargos--untucked.webp",
+      "active": false,
+      "heldCleanSHA256": "7f189f1f561a145818ce73d37a0181010c486b6a0ec8f345df47d21fc01f7034",
+      "heldCoverSHA256": "afbf3b4257daafea2c98b7f9a64eb1271c6a424120639b5250943c3d9b52c1ee",
+      "activeHistoricalCleanSHA256": "959ebcd6ba4dfb6a174facbc1ecfe59cc822ec3b0e50bbe589305784dd26cc75",
+      "reason": "Historical cover/clean rollback; qualified newer photograph and its rejected-matte cover are held together privately."
+    },
+    {
+      "identity": "white-half-sleeve--blue-jeans--tucked",
+      "intendedPath": "editorial/white-half-sleeve--blue-jeans--tucked.webp",
+      "active": false,
+      "heldCleanSHA256": "e78e7af80a58d8fdd85f147b1b357e70a65ce24878aa1c36596a7affb3396dcc",
+      "heldCoverSHA256": "05efd8349e2c6b044c14bf3cf96c980d27dec07d96264f0a2b4302f43392c87a",
+      "activeHistoricalCleanSHA256": "13b33b368ae56fbde2dfe716f53e3ae236d330de3bd53546e377afc967a9503a",
+      "reason": "Historical cover/clean rollback; qualified newer photograph and its rejected-matte cover are held together privately."
+    },
+    {
+      "identity": "brown-waffle--black-cargos--tucked",
+      "intendedPath": "editorial/brown-waffle--black-cargos--tucked.webp",
+      "active": false,
+      "heldCleanSHA256": "8da1244e829b9311e751dcae3804e96c7f286acc2f137abfeb263a36d069e4f6",
+      "heldCoverSHA256": "e9d751e025ed44989abe2a9c421dd5bd5a82e0d277634e66be85fdf9109c749e",
+      "activeHistoricalCleanSHA256": "77ad59a2c4bbf5f37623ce63c48f56cb8b78e06788b5038ca63e2f468ce8eb05",
+      "reason": "Historical cover/clean rollback; qualified newer photograph and its rejected-matte cover are held together privately."
+    },
+    {
+      "identity": "brown-waffle--black-cargos--untucked",
+      "intendedPath": "editorial/brown-waffle--black-cargos--untucked.webp",
+      "active": false,
+      "heldCleanSHA256": "071147ba4ef1ed35fff38985cae974e29497347d5f89836aaf7da7e37a2caa44",
+      "heldCoverSHA256": "4354fd632e5682e7a7dfd69ff1adb4c673d9202f1def7869ab2f1eafb2d24135",
+      "activeHistoricalCleanSHA256": "ea62518e8734a7acd96112948a250c2b504a737b623cf3bc34f0c53bcccc6fa4",
+      "reason": "Historical cover/clean rollback; qualified newer photograph and its rejected-matte cover are held together privately."
+    },
+    {
+      "identity": "charcoal-tee--black-cargos--tucked",
+      "intendedPath": "editorial/charcoal-tee--black-cargos--tucked.webp",
+      "active": false,
+      "heldCleanSHA256": "fd749b8af4cae256e5088bb36982935e39eebb17b9a0f56c5660642fd7e1e3ac",
+      "heldCoverSHA256": "1fa25b42d35dde8caa490a3592122166a9b4604e632ec2b3658221534a963960",
+      "activeHistoricalCleanSHA256": "8706da731ade5136f61bf9f8e878066218ad215147b29400ef0e999eba9439ff",
+      "reason": "Historical cover/clean rollback; qualified newer photograph and its rejected-matte cover are held together privately."
+    },
+    {
+      "identity": "charcoal-tee--black-cargos--untucked",
+      "intendedPath": "editorial/charcoal-tee--black-cargos--untucked.webp",
+      "active": false,
+      "heldCleanSHA256": "bdd4522b14455f6a02adc86fc983c875606a9fb498338152270dfb90293fe8f7",
+      "heldCoverSHA256": "5e346278ca73bdd274b2076b55fdfefc9cabaff7cfbfa6a8f3069a5bfafe472b",
+      "activeHistoricalCleanSHA256": "03b8d0e321e41dbffe20172a062601845c95143b9fc2553970afdeb79316a992",
+      "reason": "Historical cover/clean rollback; qualified newer photograph and its rejected-matte cover are held together privately."
+    },
+    {
+      "identity": "grey-ribbed--black-cargos--tucked",
+      "intendedPath": "editorial/grey-ribbed--black-cargos--tucked.webp",
+      "active": false,
+      "heldCleanSHA256": "dd7695487023d7577e2a2d50df12999c9dc65321a4c96daf943209cd0f2348d9",
+      "heldCoverSHA256": "9d6a52f5ec305bacd0fe1b29a21d42d47b9a99c82da1361a8aa2e2163f66cf25",
+      "activeHistoricalCleanSHA256": "f5c77ec9955270328d8a32c0988b445e07af87db2e563c5ed9d6bfa07c9e05a7",
+      "reason": "Historical cover/clean rollback; qualified newer photograph and its rejected-matte cover are held together privately."
+    },
+    {
+      "identity": "grey-ribbed--black-cargos--untucked",
+      "intendedPath": "editorial/grey-ribbed--black-cargos--untucked.webp",
+      "active": false,
+      "heldCleanSHA256": "3672118ef62f3bf2cc5fe777b286dae58eaa353539bb3f8b4e8ac6073cad1b0d",
+      "heldCoverSHA256": "82d48f6a10a210ef5c65462e2cc5641f637197c7e4ae9ab970e1bb318223285e",
+      "activeHistoricalCleanSHA256": "1410211591613d5ce7f0ca67f9b24be09aa86d6a05295ce5e327ac84f69faa99",
+      "reason": "Historical cover/clean rollback; qualified newer photograph and its rejected-matte cover are held together privately."
+    },
+    {
+      "identity": "lilac-tee--black-cargos--untucked",
+      "intendedPath": "editorial/lilac-tee--black-cargos--untucked.webp",
+      "active": false,
+      "heldCleanSHA256": "297f5103fadf4dd285302556a26e9fa94e319dbe1f31a7c45023d22ccf4ce37a",
+      "heldCoverSHA256": "7882f1adf2333c513f7dd883a040441555edb86af13fa696ccd3b8ba199f6338",
+      "activeHistoricalCleanSHA256": "629c33bed9418d69d2aaae7db136cbe0a4273ceb2612ada9448e5257a4754818",
+      "reason": "Historical cover/clean rollback; qualified newer photograph and its rejected-matte cover are held together privately."
+    },
+    {
+      "identity": "red-tee--black-cargos--tucked",
+      "intendedPath": "editorial/red-tee--black-cargos--tucked.webp",
+      "active": false,
+      "heldCleanSHA256": "b6285419fff8c364d7b42e69e5134cedda5193a7b73bb185aca9a4cb8021262b",
+      "heldCoverSHA256": "73ad93c1267eee0cb52cdc0715714a04f8f7f81ca124079523237f65ebba7eb0",
+      "activeHistoricalCleanSHA256": "4dc7f92f123ddc079af9b85cf1a20c86bcccebc554bc24773f57be0d1b0c225c",
+      "reason": "Historical cover/clean rollback; qualified newer photograph and its rejected-matte cover are held together privately."
+    },
+    {
+      "identity": "red-tee--black-cargos--untucked",
+      "intendedPath": "editorial/red-tee--black-cargos--untucked.webp",
+      "active": false,
+      "heldCleanSHA256": "ff040d467decbe7fc0d72c60f808162fe41860b343ca7e49baa6dc7d6b24cc1f",
+      "heldCoverSHA256": "854cdbd62997771803718bd7a2005a7989cd889ecf19c7e188562a11305a1187",
+      "activeHistoricalCleanSHA256": "d19aaf7668f70ae8d51d77b05bd73d90784f468e63536ebe9e75fc5fa5aaa3fe",
+      "reason": "Historical cover/clean rollback; qualified newer photograph and its rejected-matte cover are held together privately."
+    },
+    {
+      "identity": "sand-tee--black-cargos--tucked",
+      "intendedPath": "editorial/sand-tee--black-cargos--tucked.webp",
+      "active": false,
+      "heldCleanSHA256": "db4f206a83d27f030cc6d6cb89e70507d7b2f5374ac97a47efd23d70e61a6d6e",
+      "heldCoverSHA256": "e51a474a037000bab2918917c3a18bed0b4fed860105b8ee21a74b6a40b43905",
+      "activeHistoricalCleanSHA256": "6a62a2ad37786f2995476364f96de8753e3fe4ff6f79ba0fae328ec2ece187d6",
+      "reason": "Historical cover/clean rollback; qualified newer photograph and its rejected-matte cover are held together privately."
+    },
+    {
+      "identity": "sand-tee--black-cargos--untucked",
+      "intendedPath": "editorial/sand-tee--black-cargos--untucked.webp",
+      "active": false,
+      "heldCleanSHA256": "16a5df80f52a3c4da4c47c01e133c8141d32977aa0ff8acabed4f1d6ff427387",
+      "heldCoverSHA256": "e51b916aea105ae867dcf371db95ec906b8f69bc12fc589d2be434220ea9c368",
+      "activeHistoricalCleanSHA256": "c0318aa5dcc006757e17078b874aabba40406b26b4d29fc0f9ccc5ee236aeee3",
+      "reason": "Historical cover/clean rollback; qualified newer photograph and its rejected-matte cover are held together privately."
+    },
+    {
+      "identity": "white-tee--black-cargos--tucked",
+      "intendedPath": "editorial/white-tee--black-cargos--tucked.webp",
+      "active": false,
+      "heldCleanSHA256": "fa2f5a60a7a072ec2fd62af3b0cf1a4c013a3a87b3e93d6ab6f4a1abe8360704",
+      "heldCoverSHA256": "c212f5e652738fb485f015a1d4e98b1384a0c4f4aa377e10d0e391eee5ab5b95",
+      "activeHistoricalCleanSHA256": "dfe3fbdfdb0d48fd7654a97fa04fd464e0a34620374429ffd152ee91a9b3b876",
+      "reason": "Historical cover/clean rollback; qualified newer photograph and its rejected-matte cover are held together privately."
+    },
+    {
+      "identity": "white-tee--black-cargos--charcoal",
+      "intendedPath": "editorial/white-tee--black-cargos--charcoal.webp",
+      "active": false,
+      "heldCleanSHA256": "3336b9058404399089ecad50cf11a966aaa3abca35388cb8a72842fd28aaedc3",
+      "heldCoverSHA256": "a773d785251bf2302ca1a0f90b8bd260d1c0d320a38d1f3d117255cb38c7020f",
+      "activeHistoricalCleanSHA256": "5ea2274c9e6f17c899d0faa204707fba550a3fc4f79e24debeae9d5a847f70f2",
+      "reason": "Historical cover/clean rollback; qualified newer photograph and its rejected-matte cover are held together privately."
+    },
+    {
+      "identity": "white-tee--black-cargos--light-olive",
+      "intendedPath": "editorial/white-tee--black-cargos--light-olive.webp",
+      "active": false,
+      "heldCleanSHA256": "c612b2d33b72fda20fb4f38d797946c93a64a64f8a00633aeebedf70e0535405",
+      "heldCoverSHA256": "4409e03e3485eb4ff924e5bb9a59c9930d8901576bd6cf7373cc1c33d5fb9546",
+      "activeHistoricalCleanSHA256": "ca8bfb2638f15f70a0a03397f1896327759d96d12855868cb63b7b613d8f4143",
+      "reason": "Historical cover/clean rollback; qualified newer photograph and its rejected-matte cover are held together privately."
+    }
+  ],
+  "unresolvedOriginals": [
+    "editorial/brown-waffle--black-cargos--charcoal.webp",
+    "editorial/brown-waffle--blue-jeans--charcoal.webp",
+    "editorial/brown-waffle--blue-jeans--tucked.webp",
+    "editorial/brown-waffle--blue-jeans--untucked.webp",
+    "editorial/charcoal-tee--black-cargos--charcoal.webp",
+    "editorial/charcoal-tee--blue-jeans--charcoal.webp",
+    "editorial/charcoal-tee--blue-jeans--tucked.webp",
+    "editorial/charcoal-tee--blue-jeans--untucked.webp",
+    "editorial/grey-ribbed--black-cargos--charcoal.webp",
+    "editorial/grey-ribbed--blue-jeans--charcoal.webp",
+    "editorial/grey-ribbed--blue-jeans--tucked.webp",
+    "editorial/grey-ribbed--blue-jeans--untucked.webp",
+    "editorial/lilac-tee--black-cargos--charcoal.webp",
+    "editorial/lilac-tee--blue-jeans--charcoal.webp",
+    "editorial/lilac-tee--blue-jeans--tucked.webp",
+    "editorial/lilac-tee--blue-jeans--untucked.webp",
+    "editorial/olive-half-sleeve--black-cargos--tucked.webp",
+    "editorial/olive-half-sleeve--blue-jeans--tucked.webp",
+    "editorial/olive-half-sleeve--blue-jeans--untucked.webp",
+    "editorial/red-tee--black-cargos--charcoal.webp",
+    "editorial/red-tee--blue-jeans--charcoal.webp",
+    "editorial/red-tee--blue-jeans--tucked.webp",
+    "editorial/red-tee--blue-jeans--untucked.webp",
+    "editorial/sand-tee--blue-jeans--charcoal.webp",
+    "editorial/sand-tee--blue-jeans--tucked.webp",
+    "editorial/sand-tee--blue-jeans--untucked.webp",
+    "editorial/white-half-sleeve--blue-jeans--untucked.webp",
+    "editorial/white-tee--black-cargos--untucked.webp",
+    "editorial/white-tee--blue-jeans--charcoal.webp",
+    "editorial/white-tee--blue-jeans--light-olive.webp",
+    "editorial/white-tee--blue-jeans--tucked.webp",
+    "editorial/white-tee--blue-jeans--untucked.webp"
+  ],
+  "heldKnownCollision": {
+    "new": "editorial/white-tee--blue-jeans--light-olive.webp",
+    "retained": "editorial/sand-tee--blue-jeans--tucked.webp",
+    "reason": "Wall-supported crossed-ankle silhouette; new candidate held, original retained."
+  },
+  "crossEditionComparison": "Historical rollback only.22 newer qualified photos are held, not active;32 have no qualified replacement. No active catalogue-wide uniqueness claim.",
+  "limits": "Active photographs are3 unchanged anchors plus54 retained historical originals. Their covers match the same historical edition. Brand correction remains blocked; newer photo qualification is not revoked or misrepresented as active."
+}

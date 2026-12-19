@@ -121,8 +121,8 @@ const pairings: Record<string, { denim: PairingReview; black: PairingReview }> =
   },
   brown: {
     denim: { score: 10, title: 'Cocoa and washed blue', mood: 'everyday', status: 'recommended',
-      principle: 'Warm-cool and surface contrast', focalPoint: 'The warm waffle texture',
-      reason: 'Warm brown separates from cooler, lighter blue denim. Waffle texture and the Henley neckline provide a visible point of interest without another colour competing.' },
+      principle: 'Conditional casual palette', focalPoint: 'The warm waffle texture',
+      reason: 'Retained as a selectable curated option, not a top-scoring casual endorsement. Cocoa waffle gives tactile interest, but brown with washed blue is conditional in the current owner-directed casual edit. Tailored brown/blue examples do not establish this Henley pairing; its current fashion assessment is separate from the historical curation order.' },
     black: { score: 2, title: 'Texture after dark', mood: 'minimal', status: 'recommended',
       principle: 'Textured dark neutrals', focalPoint: 'The waffle front and Henley neckline',
       reason: 'Brown and black are close in depth, so this pairing relies on the visible waffle texture and Henley neckline, not a claim that two flat dark colours automatically look intentional.' },
@@ -287,8 +287,8 @@ export function describeOutfit(outfit: Outfit): Recommendation {
   if (!trouser) return {
     ...outfit, title: `${getGarment(outfit.topId).name} / ${getGarment(outfit.bottomId).name}`,
     mood: 'everyday', score: 0, status: 'held',
-    principle: 'The exact trouser colour needs its own review', focalPoint: 'Your selected pieces',
-    reason: 'These trousers are in Collection, but this exact combination has no editorial image or authored fashion assessment yet. It does not inherit the black-cargo or washed-blue-denim score and is not included in automatic recommendations.',
+    principle: 'Authored assessment, editorial image still pending', focalPoint: 'Your selected pieces',
+    reason: 'These trousers are in Collection and the exact supported composition has its own metadata-led fashion assessment. Its editorial image is not created and it is not included in automatic recommendations. A score does not supply missing artwork or establish actual fit.',
   };
   if (outfitMode(outfit) === 'short' && !outfitUsesReference(outfit)) return {
     ...outfit, title: outfit.topId === 'white-half-sleeve'

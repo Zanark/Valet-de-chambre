@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2026-12-19",
+  "role": "style-overview-only",
+  "styleId": "grunge",
+  "outfit": { "topId": "sand-tee", "bottomId": "black-cargos", "layered": true, "shortSleeveColor": "charcoal" },
+  "image": "editorial/styles/skater-flip-cargo-v2.webp",
+  "size": [1086, 1448],
+  "bytes": 281394,
+  "sha256": "19b2773436e3456a976876a99b02a455124550099673fff8d60f183352b14270",
+  "generatedOriginalSHA256": "15976fce339c9bcebd0ea4315427d756583c93c018e253e4c3be5183cd3904d7",
+  "cargoReferenceSHA256": "dd4ef1e63ef63171ab089e1e32d6c954d16c9dd8b08d222bc5408c68d8e86f38",
+  "method": "Reference-conditioned native standalone photograph, followed by a targeted deletion of an incorrectly retained lower-leg pocket. Whole native frame encoded without enlargement, cropping or lettering.",
+  "review": "Both generated outputs inspected. First repair still showed a lower-leg pocket and was rejected. Final output removes that pocket; upper-thigh patch remains and lower legs are plain. Existing airborne flip, park, full head/hand/shoes/board and charcoal-over-sand composition retained approximately.",
+  "limits": "Fictional adult editorial and approximate clothing, not exact garment reproduction, physical fit or human acceptance. Gallery-only alternate; canonical clean/cover pairs and other cargo images are not repaired by this file."
+}

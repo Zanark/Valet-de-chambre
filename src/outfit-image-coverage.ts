@@ -1,0 +1,118 @@
+import qualityEdition from './editorial-quality.json' with { type: 'json' };
+import brandEdition from './editorial-brand.json' with { type: 'json' };
+import { editorialPath, editorialRevision } from './editorial-assets';
+import { fashionDirections, fashionOutfit } from './fashion';
+import { garmentImageName } from './garment-art';
+import { getGarment, hasOutfitArtwork, outfitCombinations, outfitCoverImage, outfitGarmentIds, outfitImage, outfitKey, outfitTuck, outfitUsesReference, wardrobe, type Outfit } from './wardrobe';
+
+type Hem = 'tucked' | 'untucked' | null;
+const compositionKey = (ids: string[]) => ids.join('--');
+const coverageKey = (ids: string[], hem: Hem) => `${compositionKey(ids)}--${hem ?? 'layered'}`;
+
+function imageReference(name: string) {
+  const path = editorialPath(name);
+  return {
+    repositoryPath: `public/${path}`,
+    webPath: path,
+    revision: editorialRevision(name) ?? null,
+  };
+}
+
+export function outfitImageCoverage() {
+  const supported = new Map<string, { outfit: Outfit; privateKeys: Set<string> }>();
+  for (const outfit of outfitCombinations().filter(outfit => !outfitUsesReference(outfit))) {
+    const key = coverageKey(outfitGarmentIds(outfit), outfitTuck(outfit));
+    const existing = supported.get(key);
+    if (existing && outfitImage(existing.outfit) !== outfitImage(outfit)) throw new Error(`Ambiguous image coverage: ${key}`);
+    if (existing) existing.privateKeys.add(outfitKey(outfit));
+    else supported.set(key, { outfit, privateKeys: new Set([outfitKey(outfit)]) });
+  }
+  const entry = (garmentIds: string[], hem: Hem) => {
+    const key = coverageKey(garmentIds, hem), match = supported.get(key);
+    const available = !!match && hasOutfitArtwork(match.outfit);
+    return {
+      key,
+      garmentIds,
+      garments: garmentIds.map(id => ({ id, name: getGarment(id).name })),
+      mode: hem === null ? 'layered' : getGarment(garmentIds[0]!).model === 'short-sleeve' ? 'short' : 'long',
+      hem,
+      layerOrder: garmentIds.slice(0, -1),
+      supportedByApp: !!match,
+      outfit: match?.outfit ?? null,
+      privateOutfitKeys: match ? [...match.privateKeys] : [],
+      imageStatus: available ? 'available' : 'missing',
+      missingReason: available ? null : match ? 'artwork-not-created' : 'composition-not-supported',
+      images: available ? {
+        clean: imageReference(outfitImage(match!.outfit)),
+        cover: imageReference(outfitCoverImage(match!.outfit)),
+      } : null,
+      board: {
+        kind: 'reusable-photographic-garment-board',
+        pieces: garmentIds.map(id => ({ garmentId: id, image: imageReference(garmentImageName(id)) })),
+        limit: 'Garment-only arrangement, not a worn image or simulated drape. Hem and layer order are styling instructions. No new generation per board.',
+      },
+    };
+  };
+  const tops = wardrobe.filter(g => g.category === 'top');
+  const bottoms = wardrobe.filter(g => g.category === 'bottom');
+  const longSleeves = tops.filter(g => g.model === 'long-sleeve');
+  const halfSleeves = tops.filter(g => g.model === 'short-sleeve');
+  const combinations = [
+    ...tops.flatMap(top => bottoms.flatMap(bottom =>
+      (['tucked', 'untucked'] as const).map(hem => entry([top.id, bottom.id], hem)))),
+    ...longSleeves.flatMap(inner => halfSleeves.flatMap(outer => bottoms.map(bottom =>
+      entry([inner.id, outer.id, bottom.id], null)))),
+  ];
+  const covered = combinations.filter(item => item.images !== null);
+  const availablePhotos = new Set(covered.map(item => item.images!.clean.repositoryPath)).size;
+  const availableFiles = new Set(covered.flatMap(item => [item.images!.clean.repositoryPath, item.images!.cover.repositoryPath])).size;
+  return {
+    format: 'valet-outfit-image-coverage',
+    version: 1,
+    scope: [
+      'Owned garments only: one top and one bottom, tucked and untucked, or one long-sleeve inner plus one owned half-sleeve outer and one bottom.',
+      'Layered styling uses the existing tucked-inner/untucked-outer convention; other layer orders, multiple bottoms, accessories and arbitrary garment subsets are not counted.',
+      'Prospective owned layerings are included even when the current app cannot select them; this ledger does not add runtime support or recommend those combinations.',
+      'Private-key aliases and retained or held older image versions are not additional covered outfit photographs.',
+      'Available means mapped current catalogue art, not exact garment reproduction, physical fit, human acceptance, corrected masthead spelling or globally unique poses.',
+      'Paths and revision identifiers are included, not image bytes. Counts are photographs and deliverable files, not billable AI generation calls or credit prices.',
+      'Supplementary style-overview images are recorded separately and do not increase combination coverage or canonical clean/cover pair totals.',
+    ],
+    inventory: { garments: wardrobe.length, tops: tops.length, longSleeves: longSleeves.length, halfSleeves: halfSleeves.length, bottoms: bottoms.length },
+    summary: {
+      garmentCombinations: new Set(combinations.map(item => compositionKey(item.garmentIds))).size,
+      styledPhotoTarget: combinations.length,
+      availablePhotos,
+      missingPhotos: combinations.length - covered.length,
+      supportedStyledCombinations: combinations.filter(item => item.supportedByApp).length,
+      missingWithinApp: combinations.filter(item => item.supportedByApp && !item.images).length,
+      requiresAppSupport: combinations.filter(item => !item.supportedByApp).length,
+      pairedDeliverableTarget: combinations.length * 2,
+      availableFiles,
+      missingDeliverableFiles: combinations.length * 2 - availableFiles,
+    },
+    boardCoverage: {
+      availableBoards: combinations.length,
+      missingBoards: 0,
+      reusableGarmentImages: wardrobe.length,
+      generatedImagesPerBoard: 0,
+      storedRasterFilesPerBoard: 0,
+      presentation: 'Assembled on demand from existing garment photographs; private local photo overrides remain in the browser.',
+    },
+    presentationReceipt: 'public/editorial/combinations/sources/editorial-presentations.json',
+    qualityEditionReceipt: qualityEdition.receipt,
+    brandCorrectionReceipt: brandEdition.receipt,
+    poseReviewReceipt: 'public/editorial/combinations/sources/editorial-pose-review.json',
+    styleOverviewImages: fashionDirections.flatMap(style => {
+      if (!style.overviewArt) return [];
+      const outfit = style.overviewOutfit ?? fashionOutfit(style.variants[0], false);
+      return [{
+        styleId: style.id,
+        coverageKey: coverageKey(outfitGarmentIds(outfit), outfitTuck(outfit)),
+        outfit,
+        image: imageReference(style.overviewArt.name),
+      }];
+    }),
+    combinations,
+  };
+}

@@ -11,6 +11,39 @@
   --editorial-shadow: 0 8px 26px rgb(23 23 21 / .07);
 }
 
+.editorial-ui select { color-scheme: light; }
+.editorial-ui select option,
+.editorial-ui select optgroup { background: #f4f0e8; color: #242a28; }
+[data-theme=dark] .editorial-ui select { color-scheme: dark; }
+[data-theme=dark] .editorial-ui select option,
+[data-theme=dark] .editorial-ui select optgroup { background: #232521; color: #f5f0e5; }
+
+.editorial-ui .garment-art:has(.garment-product),
+.editorial-ui .image-frame.garment-product,
+.editorial-ui #selected-look .image-frame.garment-product { background: transparent; }
+.editorial-ui .garment-product { position: relative; isolation: isolate; overflow: hidden; }
+.editorial-ui .garment-product::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(#ffffffe6, #ffffffe6), #fff url('/editorial/grain.png') repeat;
+  opacity: var(--garment-backing-opacity, 1);
+}
+@media (prefers-reduced-transparency: reduce) {
+  .editorial-ui .garment-wallpaper { display: none; }
+  .editorial-ui .garment-product::before { opacity: 1; }
+}
+@media (forced-colors: active) {
+  .editorial-ui .garment-wallpaper { display: none; }
+  .editorial-ui select option,
+  .editorial-ui select optgroup,
+  [data-theme=dark] .editorial-ui select option,
+  [data-theme=dark] .editorial-ui select optgroup { background: Canvas; color: CanvasText; }
+  .editorial-ui .garment-product::before { background: Canvas; opacity: 1; }
+}
+
 .editorial-ui .issue-shell {
   padding-inline: var(--editorial-gutter);
 }

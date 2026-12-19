@@ -7,6 +7,516 @@ This release chapter connects build output, hosting and evidence. You should be
 able to release a small inventory change without publishing private references
 or mistaking a green local build for a public website.
 
+## Make every recipe visible without generating every photograph
+
+What does complete visual coverage cost when the ingredients already exist?
+The owner accepted the reuse-first proposal after asking whether two hundred
+combinations meant two hundred AI generations. The implementation separates
+a *recipe* from a *photograph*:205 styled recipes reference just15 garment
+images. No board raster is generated or saved for each arrangement. [S81]
+
+Take red long sleeves, white half sleeves and black cargos. That order was
+outside the legacy model-selection schema. The coverage ledger already knew
+the desired garments, however. A board can show all three product references,
+label inner/outer/trousers and state the hem convention without pretending to
+have a new on-person photograph or inventing a compatible private key.
+
+```mermaid
+flowchart TD
+  A[Owned inventory and scoped recipe enumeration] --> B[205 exact styled recipes]
+  C[15 shared raster product assets] --> D[On-demand board renderer]
+  B --> D
+  E[Browser-private photo overrides] --> D
+  D --> F[Twelve lazy cards per page and detailed board]
+  B --> G[Independent legacy-model identity and artwork lookup]
+  G --> H[57 existing model editorials]
+  F --> I[Exact selected pieces, with support limits]
+  H --> I
+```
+
+For N recipes containing at most K pieces, recipe metadata is O(NK); source
+image storage depends on G distinct garments, not N pictures. Here K is at
+most3, G is15, and at most12 gallery cards are mounted. This is a bounded
+composition renderer, not local image inference. Browser image decoding and
+caching still consume memory; asset reuse is not zero runtime cost.
+
+Changed-condition retry: switch the same white long sleeve from tucked to
+untucked. The recipe and label change, but its product-image references do
+not. That saves image production honestly only if the interface says the
+hem is an instruction. Showing the unchanged board as a new worn-hem picture
+would claim a result that was never produced. Its existing untucked editorial,
+when present, remains a separately mapped photograph.
+
+<a id="q5-board-coverage"></a>
+**Q5-board-coverage:** All205 boards load. Should an export now report zero
+missing model photographs or allow63 new private outfit identities?
+Reason about the two boundaries before [reading the answer](#a5-board-coverage).
+
+<a id="a5-board-coverage"></a>
+**A5-board-coverage:** Neither. The additive board coverage is205/205, while
+model-photo coverage remains57/205. The63 compositions can be visually
+reviewed as ordered garment boards without migrating the legacy model/save/
+score schema. An unsaved exact piece selection is labelled accordingly.
+The exhaustive browser audit checks every recipe and15 image URLs; private
+override, error and exact-editorial tests check different promises.
+[Return to the question](#q5-board-coverage).
+
+## An eventual match can hide a one-frame flash
+
+What does “synchronized” mean when the user can see every intermediate frame?
+VALET paints matching wallpaper inside transparent garment cards. The main
+field owns the colour transition; its windows copy that transition rather than
+animate inherited properties on the entire interface. Geometry can wait for
+one requested frame. A palette copy cannot always wait that long. [S80]
+
+Consider a brown-to-green change arriving inside a rendering callback. The
+new target is immediately inherited by a window. The main field remains at
+the beginning of its fade, while the window has no copied animation until the
+next geometry update. For a frame it is already green; then it jumps backwards
+to brown and follows the fade. A later equality assertion passes even though
+the owner has seen the flash.
+
+```mermaid
+flowchart TD
+  A[Preview publishes new palette targets] --> B[Settings mutation callback before paint]
+  B --> C[Read actual source transitions]
+  C --> D[Copy keyframes with held current time and fill]
+  D --> E[Paint matching interpolated fields]
+  B --> F[Request batched geometry update]
+  F --> G[Align existing and newly created windows]
+  G --> D
+```
+
+The repair separates palette synchronization from geometry. The mutation
+callback installs copies before paint; pending animations hold the source
+colour until their shared clock starts. The geometry path reuses the routine
+for fresh cards. This keeps the invariant at the layer that needs it, without
+a permanent JavaScript sampling loop or colour animation on every descendant.
+
+Changed-condition retry: switch outfits again halfway through the fade.
+The source browser transition changes identity and starts from its current
+interpolated colour. Cancel the previous local copy, copy the new actual
+keyframes and time, and retain the same first-frame invariant. Reusing the
+old start colour would introduce another jump even with the correct duration.
+
+<a id="q5-first-frame"></a>
+**Q5-first-frame:** A test polls until the two fields match, and it passes.
+What additional observation can distinguish a correct fade from this bug?
+Attempt an answer before [reading the explanation](#a5-first-frame).
+
+<a id="a5-first-frame"></a>
+**A5-first-frame:** Record each visible field's three palette channels on
+successive rendering frames, force an update at a rendering boundary and
+require positive transition/window coverage. The old build then exposes the
+final colour before recovering; a normal-timing run had passed it. Screenshot
+pixels still establish spatial compositing, while this bounded observation
+tests temporal continuity. Neither is human appearance approval.
+[Return to the question](#q5-first-frame).
+
+## A score is not a photograph, or a fact about skin
+
+What does a researched colour tool actually promise? In this wardrobe it
+offers starting palettes, context and reservations, not a diagnosis of a
+person's undertone. Medium/deep skin and undertone are different concepts.
+An editorial source can support trying a colour without proving that this
+exact garment pairing deserves a particular numerical score. [S78]
+
+Consider cocoa waffle with washed blue denim. The owner rejected its casual
+direction while accepting blue/brown in elegant dressing. Research also
+documents casual blue jeans with brown. The honest result is contextual:
+retain the general counterexample, record the requested casual preference,
+and reassess this Henley composition rather than declare the hues incompatible.
+Its tucked review changes from92 to65, with the casual-coherence reservation
+explicit. Changing the bottom to light-grey plain denim requires another
+authored tuple, not subtraction from the blue score.
+
+```mermaid
+flowchart TD
+  A[Confirmed garment facts and requested style context] --> B[Authored five-component review]
+  C[Public sources with access and scope limits] --> B
+  B --> D[Versioned exact-composition ledger]
+  D --> E[Validated identity lookup and sum]
+  E --> F[Guide, shared dialog and private handoff]
+  G[Independent artwork and recommendation policy] --> F
+```
+
+The ledger has95 composition/hem rows and five bottom columns. Three cells
+are invalid because the owned white-over-lilac layer permits jeans, not
+cargos:95 times5 minus3 equals472 authored slots.517 supported and historical
+identities resolve them because private aliases remain distinct. The browser
+validates identity, chooses one row/column and sums five integers. It never
+estimates aesthetic points from RGB distance, skin, model, lighting or a
+fallback copied from another bottom.
+
+Changed-condition retry: choose white over lilac with light-grey denim.
+It has an independent metadata-led review, but no matching editorial image.
+The image placeholder must remain, while the score dialog and private export
+can show the authored assessment. Expanding the old artwork gate merely to
+make the score appear would falsely advertise a picture and could alter
+recommendation eligibility. Keep those policies separate.
+
+<a id="q5-colour"></a>
+**Q5-colour:** A source shows brown tailoring with pale blue. Can it validate
+the Henley/washed-denim score, or a claim that one undertone suits every Indian
+man? Stop and identify the evidence boundaries before [reading the answer](#a5-colour).
+
+<a id="a5-colour"></a>
+**A5-colour:** Neither. Different construction, wash, cut and colour-field size
+change the outfit; a palette example does not validate numerical points.
+Ethnicity does not fix undertone, and no personal skin analysis was performed.
+The useful source supports a contextual possibility, not those broader claims.
+The [guide](../../COLOUR-GUIDE.md) records article access limits and the
+current local-delivery workstream; frozen editions remain historical.
+[Return to the question](#q5-colour).
+
+## Native pixels are an input, not an export setting
+
+Why did a600x800 cover still look bad when the browser decoded it correctly?
+The rejected lilac/denim example began as a541x726 panel in a four-outfit
+sheet. Those roughly393,000 samples were already limited; resampling them
+into480,000 output pixels could not recover denim weave or skin detail.
+Nor could a sharpening filter remove the source's invented repeated pattern.
+The owner's original jeans reference showed ordinary washed denim. [S73]
+
+The repair starts earlier in the chain: one standalone1086x1448 generated
+photograph, about1.57million native pixels, preserving the existing outfit and
+walking composition. This is roughly four times the panel's native samples,
+not proof of four times the perceived quality or exact garment reproduction.
+The clean and lettered editions share that master. Local Bodoni text keeps
+spelling deterministic; a head-only occlusion preserves the face without
+relocating the model or replacing the full-bleed room.
+
+```mermaid
+flowchart TD
+  A[One reviewed native photograph] --> B[Clean WebP at native size]
+  A --> C[Local typography and head occlusion]
+  C --> D[Cover WebP at the same native size]
+  B --> E[Exact identity to immutable asset and hash]
+  D --> E
+  E --> F[Preview and galleries]
+  E --> G[Both exported coverage ledgers]
+```
+
+Predict the failure if only the preview URL changes. The photograph can look
+better while its export still hands back the rejected image. Here both use
+`editorialPath` and `editorialRevision`; the private outfit key remains separate.
+Old URLs retain their exact historical bytes for older compiled clients.
+Changed-condition retry: selecting the tucked lilac look must **not** borrow
+the untucked replacement. Its distinct hem still resolves its own historical
+art until independently repaired. The new path regression checks that boundary.
+
+Only the supplied example is newly visually qualified. The remaining legacy
+catalogue is not made photographic by adding an HD suffix, and this one repair
+does not complete the broader pose/spelling work. See the focused
+[quality guide](../../EDITORIAL-IMAGE-QUALITY.md) for reproduction and limits.
+
+## Separate the subject from its backing
+
+What should a transparency slider make transparent? The owner's product-card
+request is a useful counterexample to simply lowering an image's opacity.
+These defaults were RGB pictures: white cloth and the pale floor both belonged
+to the photograph. Fading the element would fade both. Multiplying it into the
+glass would change the garment's colour. Neither implements a background-only
+control. [S72]
+
+The correction separates the layers before the browser sees them. An offline
+GrabCut pass starts with the known placement rectangle, estimates foreground
+and background colour groups for eight iterations, and keeps the largest
+connected garment. It stages a lossless RGBA WebP: three colour channels plus
+an alpha channel. Every fully opaque pixel retains its previous RGB values;
+only the approximate outer boundary receives alpha softening. All fifteen
+outputs are reviewed together over a dark backing, which exposes retained pale
+floor and missing white cloth more clearly than another white sheet.
+
+The cutouts get a new `garments/transparent/` namespace. Replacing bytes at the
+old pathname would break the protected local snapshot's older compiled clients:
+a new query-string revision cannot make a plain static server retain old bytes
+at the same pathname. Keep those original URLs and publish the complete new
+asset set before atomically switching the entry document.
+
+```mermaid
+flowchart TB
+    A[Generated opaque product default] --> B[Offline bounded foreground matte]
+    B --> C[Reviewed RGBA garment]
+    C --> D[Opaque foreground image in browser]
+    E[Static white and grain backing] --> F[Backing-only opacity]
+    G[Validated optional preference] --> F
+    F --> H[Product card composition]
+    D --> H
+    I[Private photo override] --> J[Unprocessed original override path]
+```
+
+In the browser, a pseudo-element supplies white and a static grain tile behind
+the image. A0-100 transparency preference changes that backing's opacity from
+one to zero, leaving image and ancestor opacity at one. Reduced transparency
+and forced colours override decoration independently. Private overrides take
+their original path: the app does not silently segment a person's photograph.
+The cost is an approximate offline matte and larger lossless assets, not a
+new runtime detector or a promise of perfect garment edges.
+
+**Prediction CH05-BG01:** turn the backing completely clear on the white top.
+Should its central cloth pixel become translucent? No: it remains alpha255;
+an empty corner is alpha0. Retry after blocking browser storage. The visible
+surface can change for this visit, but the existing warning must say the choice
+is not durable. These are separate image-composition and persistence checks.
+
+Native selects illustrate another boundary. Their translucent closed control
+does not determine the expanded browser popup's paint. Explicit opaque option
+colours and matching `color-scheme` fix the owner's dark-theme contrast report
+without replacing native keyboard interaction. A computed palette and working
+keyboard path are technical evidence, not proof of appearance on every OS.
+
+The activity photographs follow the same separation principle at a different
+layer: an introductory style scene is not the canonical outfit. Seated Xbox
+gaming, metro reading and flower selection join the retained skate-park flip
+through `overviewArt`; exports list four supplementary images without increasing
+the57 covered combinations. Their props never create inventory. A fresh README
+capture records the new UI; frozen book/PDF editions keep their older cutoff.
+
+## Transparent to which layer?
+
+Turn the backing clear. If the pixels underneath belong to a brown card, what
+should appear? The first implementation answered that literal compositing
+question correctly and the product question incorrectly. The owner wanted the
+wallpaper. Alpha transparency does not skip ancestors just because a more
+distant background would look better. [S74]
+
+Making the whole card or panel transparent would also change label contrast
+and tie the garment slider to glass strength. Instead, a clipped field paints
+the existing wallpaper inside each generated garment frame. Its dimensions
+are the viewport's, with an offset equal to the negative frame position;
+it is not a miniature gradient stretched to each card. Above that field sit
+the existing white/grain backing and opaque RGBA garment. Brown panel/card
+paint and readable captions remain outside this composition.
+
+```mermaid
+flowchart TD
+  A[One preview palette and static noise tiles] --> B[Viewport wallpaper]
+  A --> C[Same viewport field clipped to garment frame]
+  C --> D[White and grain at one minus transparency]
+  D --> E[Opaque garment foreground]
+  F[Scroll or resize or new frame] --> G[One scheduled geometry update]
+  G --> C
+```
+
+The first candidate interpolated inherited colours on the entire issue shell.
+That preserved matching paint but multiplied style work in unrelated content:
+a five-second local comparison measured3.467 seconds of style recalculation
+against0.932 on the prior build, and the full run had four timeouts among119
+cases. That failed attempt matters: one animation is not necessarily cheaper
+when its changing properties inherit through a large tree. [S74]
+
+The shell now publishes static targets. Colours transition on the original
+wallpaper; visible fields copy the source transition's actual keyframes,
+timing and clock. New windows also adopt the existing drift clock rather than
+starting an independent54-second cycle. A separate local observation measured
+1.217 seconds of style recalculation, not a universal performance guarantee.
+Observers and scroll/resize events batch geometry reads and writes only when
+needed. Offscreen fields, solid backing and accessibility policies suppress
+unnecessary paint. There is no new JavaScript animation loop or noise generator.
+
+Worked check: set glass to200% and garment transparency to100%. Compare a clear
+corner with the unobscured wallpaper at that same viewport coordinate. The
+old opacity assertion would pass while this screenshot comparison fails.
+At50%, the corner must lie halfway between solid white and wallpaper, while
+the white shirt's opaque centre does not change. Retry after scrolling to the
+last garment or opening private tools: a field that forgot its viewport offset
+or started a new palette would now expose a seam. The real-pixel regression
+exercises those conditions, plus both themes and narrow layouts.
+
+The same principle applies to layout evidence. Widening the separate Preview
+tab did not repair the owner's148-pixel pieces column in the main Collection.
+The new main-view rail uses240px/20vw/400px bounds, and its three desktop tests
+deliberately do not navigate to Preview before measuring. A test must reproduce
+the reported screen, not a nearby screen with the same heading. [S75]
+
+## Back the letters, not the whole interface
+
+A moving photographic palette can expose fine editorial strokes that were
+already difficult to read in the light theme. The owner's examples name the
+italic wardrobe title, garment labels and masthead. These share Bodoni
+lettering, not one HTML tag: applying a shadow to every `em` would miss regular
+garment names and also catch unrelated score labels. Target the actual display
+roles within the issue instead. [S68]
+
+The small single shadow paints behind each glyph without changing its layout.
+This keeps the existing line breaks, column widths, colours and photographs.
+The theme token removes it in dark mode and forced colours; ordinary interface
+copy never receives it. This is a narrow correction, not a reason to increase
+glass opacity or apply a filter to the entire card.
+
+**Worked check:** compare a garment label's rectangle with the shadow token
+enabled and temporarily set to `none`. The rectangles must agree while the
+computed text shadow differs. Retry in dark mode: the default token must now
+resolve to `none`, not merely an invisible shadow colour. These checks protect
+scope and layout; they cannot establish the owner's perceived readability.
+The previous frozen editions are not renewed by this source addition.
+
+## A loaded image owns its ambient colour
+
+The wallpaper's new job is to borrow the selected preview's colours without
+changing the photograph. A thumbnail's load event is not permission to repaint
+the room: only the current preview owns that result. The browser samples a
+decoded image at32x32, keeps five frequent quantized colours and feeds three
+into broad theme-backed gradients. Existing private photo preparation reuses
+the same sampler. No server, garment detector or new inventory is involved.
+
+```mermaid
+flowchart TB
+    A[Select a preview] --> B[Issue a generation token]
+    B --> C[Decode its image]
+    C --> D{Still the current selection?}
+    D -->|No| E[Discard late completion]
+    D -->|Yes| F[Reuse cached colours or sample32x32 pixels]
+    F --> G[Retarget CSS colour transition]
+    G --> H[Clipped slow gradient drift beneath sharp content]
+```
+
+Consider changing outfits twice before the first image decodes. Disconnecting
+an event handler does not cancel an already-running decode promise. The token
+check after the await is what prevents the old image from recolouring the new
+preview. The cache's revision-bearing URL also matters: a replacement image
+at a new revision must not inherit the previous photograph's colours.
+
+The Gaussian grain is one local static tile, not random pixels regenerated
+every animation frame. A separate CSS transform moves the gradient inside a
+clipped fixed host. Reduced motion stops transitions and drift; it does not
+implicitly remove glass. Reduced transparency and forced colours remove the
+decorative host independently. Whole-image colours include the room and model,
+so they must not be described as detected garment colours.
+
+**Prediction CH05-WP01:** a delayed old decode completes after Clear all.
+Should the last outfit's palette return? No: Clear all invalidates that decode
+and restores the default. Retry by blocking canvas reads while retaining a
+successfully loaded photograph. The photo stays usable, the wallpaper falls
+back and a visible message explains why. The browser regression exercises both
+conditions rather than treating a colour-token string as evidence of ownership.
+Source: S67. Frozen reader/PDF editions retain their previous cutoff.
+
+## Noise is not one thing
+
+The owner next asks for faster colour, more grain and an adjustable Perlin
+layer. A1.5-times-faster transition lasts seven divided by1.5, about4.67 seconds;
+it does not last3.5 seconds and does not change the54-second drift. Fine Gaussian
+grain rises to9% opacity. Perlin adds a different scale of texture. [S69]
+
+Independent Gaussian samples create speckles; Perlin combines neighbouring
+gradient contributions into a continuous field. A shuffled local permutation
+selects lattice gradients, quintic interpolation softens their joins, and
+wrapping the lattice makes the repeating tile seamless. Three frequency layers,
+or octaves, add smaller details with successively smaller weights. Sampling
+them once into a256px image avoids calculating noise on every animation frame.
+
+The burger-menu strength controls only the Perlin layer's opacity. At0 it is
+absent; default35 maps to17.5% opacity, while100 maps to50%. These are strengths,
+not detected colours or garment changes. An optional validated preference
+reuses the existing local saving and private export boundary.
+
+**Worked example:** use Home on the focused slider, close the menu and reload.
+The value should still be0 and Perlin should remain invisible, but grain and
+preview colour still work. Retry with writes blocked: the adjustment works for
+this visit and a visible storage warning appears; reloading returns to the
+previous saved value. A successful current-page change alone cannot establish
+persistence. Separately, forced colours hides the whole wallpaper without
+rewriting the saved strength. Source: S69; actual checks are in workstream51.
+
+## Count pictures at the right boundary
+
+A wardrobe count is not an image budget. Ten owned tops and five bottoms
+give50 basic garment pairs. Two hems turn those into100 single-top photos.
+Seven long sleeves can also sit under three owned half sleeves with each
+bottom:105 layered compositions, using the existing fixed layered hem.
+The scoped target is therefore205 photos, not the517 private/reference choices
+returned by the broader historical enumerator. Only142 styled states are
+currently selectable, so the broader target contains63 application gaps as
+well as missing artwork. [S70]
+
+```mermaid
+flowchart TB
+    A[Owned garments and explicit styling scope] --> B[Enumerate compositions and hems]
+    B --> C[Join runtime catalogue by garment order and hem]
+    C --> D[Preserve private aliases without counting extra photos]
+    D --> E[Covered pair or explicit missing reason]
+    E --> F[Export full ledger and computed totals]
+```
+
+In the grey-ribbed/charcoal/black-cargo layer, an implicit and explicit outer
+can have different private rating keys. They still cover one photograph.
+Conversely, red under a white half sleeve is a prospective owned composition
+but not a selectable current style. Exporting it as a valid runtime outfit
+would turn a planning record into false application support.
+
+The ledger therefore holds separate composition, private-state and image
+identities. It derives records on export instead of hard-coding205, joins via
+a map, and uses sets to count distinct assets. It runs only when requested,
+not in the render loop. The domain check reads every covered raster file and
+compares its hash prefix with the exported revision: catalogue membership alone
+cannot establish that deployable image bytes exist.
+
+**Worked example,18 December audit:**57 clean photos plus57 covers occupy10.6 MB at this cutoff.
+They cover57 of205 targets, leaving148 photos, not296 new photographic scenes.
+Two deliverable files per target would mean296 additional files; generation
+calls can differ again because of batches and retries. The current average
+projects27.6 MB of extra final WebP pairs, excluding originals and backups.
+Held replacements do not cover additional combinations, and byte counts cannot
+establish a credit tariff or future unit-price increase.
+
+<a id="ch05-img01"></a>
+**Prediction CH05-IMG01:** another bottom is confirmed. How many photos does
+this scoped model add? Try changing B in `B * (2 * (L + S) + L * S)` before
+[reading the answer](#ch05-img01-answer).
+
+<a id="ch05-img01-answer"></a>
+**Answer:**41:20 single-top hem states plus21 layered states. This is a target,
+not an instruction to generate or an assurance of runtime support, garment
+fidelity, brand spelling or unique poses. [Return to the question](#ch05-img01).
+See [the audit and export schema](../../OUTFIT-IMAGE-COVERAGE.md); actual checks
+and local-delivery limits belong to workstream52. Existing frozen editions
+retain their earlier review identity.
+
+## Reuse a representation without inventing a photograph
+
+Complete visual browsing need not mean complete photographic production.
+The19 December research finds15 reusable garment-only WebPs occupying2.52 MB.
+These are raster product approximations, not drawings. A board recipe can join
+two or three existing assets; a205-view catalogue need not store205 new boards.
+Arrange images in the DOM and render a downloadable canvas only on request.
+The change is in representation, not an image-generation trick. [S79]
+
+Compare a white top with olive cargos. A proposed board resolves the two exact
+garment IDs, chooses the actual local overrides if present, and lays out their
+photographs. A missing editorial remains missing. Its authored score and saved
+private key are still independent. Label the board as a board rather than
+claiming the person wore those exact clothes.
+
+**Changed condition:** add a brown long-sleeve inner beneath a white outer.
+The board now references three pieces. It can convey their palette and product
+textures, but cannot demonstrate realistic sleeve occlusion, the outer's drape
+or a tucked hem. A worn compositor needs pose-aligned garment assets and
+occlusion/hem rules; pasting flat product photos on a body supplies none of
+that geometry. A reusable fixed-pose body would also conflict with the current
+distinct-pose catalogue contract unless explicitly scoped as another mode.
+
+This design exchanges some realism for bounded production cost. Keep existing
+editorials for realism and add them selectively, rather than automatically
+generating on every selection. Selecting from a small asset set can avoid new
+inference; moving inference to the laptop merely substitutes model/runtime
+disk and compute for a hosted tariff. Lazy loading reduces initial transfer,
+not the retained bytes, and decoded image memory exceeds compressed bytes.
+No new mode has been implemented or visually qualified by this research.
+
+<a id="ch05-reuse01"></a>
+**Prediction CH05-REUSE01:** a sixth bottom is added. Does supporting its41
+additional scoped states require41 new board raster files or41 AI calls?
+[Try the reasoning before the answer](#ch05-reuse01-answer).
+
+<a id="ch05-reuse01-answer"></a>
+**Answer:** not for product boards. One new usable garment image can join the
+existing garment assets, while enumeration, eligibility, keys and UI still
+need proper support. A hem label is not a worn tuck preview, and no new board
+counts as a covered photograph. Independent human scenes would require their
+own production and review. [Return to the question](#ch05-reuse01).
+
 ## Static is an architectural boundary
 
 Vite compiles the browser application into `dist`. GitHub Pages serves those
@@ -154,6 +664,281 @@ venvs and context material must remain outside staging and deployment.
 Original screenshots can be deliberately copied into public documentation
 after review, never through an entire-workspace copy.
 
+## A garment is a join across several kinds of truth
+
+The owner next asked for a reusable way to add a photographed clothing item
+with every pairing and asset, rather than another one-off edit. The repository
+skill `add-wardrobe-garment` makes that request an authoring workflow, not an
+AI service inside the static page. Start with evidence of an owned physical
+item, derive stable identities, then join each legal new composition to its
+artwork, authored review and usable interface route. Each join can fail
+independently. A name in Collection proves none of the later joins. [S57]
+
+Consider a fourth half sleeve as an illustrative change, not a garment added
+by this chapter. The colour picker derives options from inventory, so it may
+show the new shirt immediately. Yet the current assessment lookup explicitly
+handles white and olive before falling through to charcoal tables. Without
+an intentional lookup change, a convincing picker could display an assessment
+of the wrong garment. Likewise, a garment card can appear while its downloaded
+request points at a different, obsolete or missing public reference.
+The workflow therefore records exact supported keys and checks missing and
+unexpected rows across these boundaries, not only matching totals.
+
+For each new valid owned pairing, the receipt identifies both legal hems and
+compatible layers, a unique outfit name, clean photograph, lettered cover,
+five reviewed components, recommendation disposition and actual UI route.
+An aesthetically held outfit may still be fully pictured and assessed.
+Conversely, an available photograph does not establish a good recommendation
+or manufacture the owner's private stars. New colours remain internal style
+variants; they do not justify another overview family.
+
+### Worked retry: the partner already has pending artwork
+
+Suppose the new shirt can pair with deep-charcoal cargos. Those trousers have
+their own inventory/private identity but no exact published outfit reviews.
+Mapping them to black would be a false shortcut. Globally marking their
+colour reviewed could also expose every old, still-unassessed shirt pairing.
+The correct scope is the new exact rows, with truthful per-outfit availability
+and unchanged old pending rows. Missing a required generator blocks those
+deliverables; it does not turn a prompt pack into completed art.
+
+Change another condition: remove the person from a Collection card while
+retaining its photographic style. The earlier implementation substituted SVG
+silhouettes, and the owner rejected them. Subject and rendering medium are
+independent requirements: a realistic garment-only product image satisfies
+both; a flat drawing satisfies only the first. The same owned asset resolver
+must serve Collection, selected pieces, private-tool defaults and exported
+references. Preserve private photo overrides, historical identities and
+visible load failures instead of silently drawing a fallback. Source hashes
+and decoded dimensions qualify delivery mechanics, not realism or fabric
+fidelity; those require actual visual review. [S58]
+
+Change the input again: the pictures merely show another angle of the existing
+white waffle shirt. Now the correct inventory delta is zero. Match the physical
+item before assigning an ID; preserve owned `cloud-white` versus historical
+reference `white`. This retry changes the evidence, not the garment count.
+
+<a id="ch05-q02"></a>
+**CH05-Q02.** Why can a new colour picker work while garment onboarding is
+still wrong? [Try before reading the explanation.](#ch05-a02)
+
+The skill's instructions and actual CLI discovery can be qualified without
+adding an invented item. Its future execution still requires real image
+review, application gates and authorized delivery. These maintained teaching
+sources do not renew an older PDF's exact-byte qualification. [S57]
+
+## Choose a representative picture deliberately
+
+The later thumbnail correction exposes another separate state boundary.
+A family overview introduces the style; its first selectable variant need
+not be the right introduction. The owner chose sand-under-charcoal for
+Skater and lilac for Full-sleeve casual, while retaining white-over-lilac
+as a denim option. `FashionDirection.overviewOutfit` names those exact
+representative outfits. Browsing or restoring a white outfit must not replace
+the chosen family portraits. Inside the disclosure, however, each variant
+image must still agree with its active clothing options and exact key.
+An independently authored overview is not permission to put a white thumbnail
+on a charcoal variant. [S60]
+
+A later request allows a different photograph for that introduction without
+changing the composition. The owner rejected a crouched indoor skateboard
+attempt, supplied an airborne-flip pose and explicitly moved the scene to a
+skate park. Keep the references' jobs separate: original clothes/model,
+second reference's action/camera, latest instruction's setting. Reusing the
+original room would follow the wrong part of the evidence. [S71]
+
+`overviewArt` is an optional presentation override, not a change to
+`outfitImage`. It gives the Skater introduction its action scene while the
+existing sand/charcoal/black outfit still resolves to its canonical clean/cover
+pair everywhere else. A revision-bound supplementary export record preserves
+the alternate without pretending another combination is covered.
+
+![Generated full-body charcoal-over-sand skater performing an airborne flip in an outdoor skate park.](../../../public/editorial/styles/skater-flip.webp)
+
+*The new600x800 gallery-only alternate,18 December2026. Generated fictional
+adult and approximate clothing; the skateboard is a prop, not inventory.
+Both supplied references remain private. This source image does not renew
+the frozen book edition's review.*
+
+**Worked retry:** select white-over-lilac denim inside Skater, then reload.
+The introduction should remain the airborne charcoal-over-sand scene, while
+the denim variant reflects its selected clothes. Should the57 covered outfits
+become58? No: another photograph of an already-covered composition is another
+asset, not new combination coverage. The domain check binds the exported
+alternate's bytes/revision/outfit; the browser checks actual image loading,
+variant independence and unchanged main preview. Neither establishes owner
+approval or catalogue-wide pose uniqueness.
+
+An earlier catalogue-wide correction makes identity matter for the pose itself.
+Different pictured outfits need visibly different full-body poses; the
+same outfit's clean/cover editions and historical aliases do not become
+different outfits. Preserve explicitly selected reference photographs as
+anchors before producing the remaining catalogue. A unique pose label or
+file hash cannot establish this invariant: it needs actual image comparison.
+The delivered subset is22 individually qualified replacements, three exact
+anchors and32 unresolved originals. A near-duplicate wall-supported pose was
+held rather than counted as a success. Enlarged garment inspection can reverse
+a provisional approval, so only accepted individual source crops are promoted.
+The review manifest partitions the57 outfits and remains explicitly global-false.
+Comparing the new subset is not exhaustive comparison against retained originals;
+the latter and remaining production are unfinished at the review ceiling. [S62]
+
+Lettering has a different verification boundary. Asking an image model for
+the right masthead did not prevent the earlier CHAMBERE spelling. The owner
+later explicitly required **VALET de CHAMBRE**. The first correction derived
+every cover from its exact clean photograph and rendered the letters locally
+with repository fonts, outside the contained photo. Text bounds must fit the
+frame and not overlap; the first real font measurement rejected an oversized
+masthead before publication.
+
+Keep historical source receipts truthful. A separate current presentation
+overlay records the clean input, renderer, fonts, layout and output hashes;
+runtime revisions follow the delivered bytes. Legacy re-export must not
+silently resurrect an overridden cover. Mechanical hashes establish pairing
+and delivery, while actual masthead inspection establishes the observed
+spelling and readability. Neither proves garment fidelity or user acceptance.
+That intermediate clean/cover pair shared one photograph rather than trusting a
+generative edit to keep the pose and clothes unchanged. [S63]
+
+But correct letters did not make this a correct cover. The owner rejected the
+cream mat, inset photograph, dark small masthead, generic sans-serif caption
+and category footer: the established design was a full-bleed luxury photograph
+with oversized ivory serif typography and an overlaid headline. The font-bound
+and hash checks had measured the implementation we chose, not whether that
+choice preserved the requested visual identity. [S64]
+
+For the changed-condition retry, keep the same outfit and correctly spelled
+brand, but compare a complete family representative against the supplied
+design before producing the whole catalogue. A tight clean photograph may
+need different composition to provide masthead space; covering its face with
+type is not an acceptable shortcut. Preserve garment/pose identity separately
+from the photographic room and lettering. Qualify those boundaries as well as
+the overall composition. This is a source-backed design correction in progress,
+not acceptance inferred from the previous passing checks. [S64]
+
+Neither attempted replacement qualified. Moving source-person cutouts into a
+generic luxury room removed the benches, walls or steps supporting their poses;
+unchanged clothes did not make the people physically supported. Surgical
+letter-only review then found text/head intersections and insufficient safe
+replacement space in four Henley covers. No unsafe retouch was published.
+
+The bounded recovery restores all57 historical full-bleed cover/clean pairs
+byte-exactly, retains the three anchors and holds22 newer editions privately as
+pairs. The active catalogue is again three anchors plus54 historical originals;
+32 outfits still lack qualified replacement photographs. Both photo bytes and
+cache revisions must return together, without reverting chosen style portraits,
+UI improvements or private user state.
+
+The historical CHAMBERE typo is still wrong. Restoration proves recovery of
+the previous design, not completion of the spelling request or global pose
+uniqueness. The rejected matte publisher now refuses to run; its read-only
+verifier cannot be mistaken for an art-generation tool. This is the useful
+rollback invariant: restore a known design without relabelling unfinished work
+as success or discarding qualified but currently incompatible assets. [S65]
+
+The restored root passes build,65 domain cases and all101 disposable Edge cases
+at the actual local URL.114 HTTP image responses match the historical pairs,
+and compiled entry/JS/CSS match the qualified candidate. Seven fresh production
+screens renew five README pages rather than leaving the rejected layout in the
+showcase. A bounded contact/phone review finds no obvious capture clipping;
+none of those checks certifies historical spelling or human design acceptance.
+
+### Repair the word without replacing the cover
+
+The19 December retry changes the verification question. Instead of asking
+whether a replacement cover looks luxurious, keep the original photograph and
+permit differences only inside its misspelled word's measured region. For
+example, the tucked Henley cargo cover keeps its large VALET, small italic de,
+right-aligned subline, furniture, clothes and shoes. Only CHAMBERE becomes
+CHAMBRE. The four small-subline Henleys need their own geometry, not a forced
+large second line. [S77]
+
+The offline repair separates the old ink from its room, locally reconstructs
+that ink's background and typesets the correct word with the repository Bodoni
+font. A foreground mask lets the existing head remain in front of intersecting
+type; it is not permission to move the person or cut away the supporting room.
+A salient window or plant must not become a letter-occlusion mask. Restricting
+that mask to the central header head addresses this changed condition without
+recomposing the scene.
+
+Save losslessly at the source's native dimensions. Decode source and result,
+compare every pixel outside the declared region and require zero differences.
+This catches accidental rescaling, global colour changes and lossy re-encoding
+even when a thumbnail looks unchanged. Inside the region, correct spelling,
+head treatment and reconstructed background still need actual inspection:
+an unchanged-pixel count cannot read a word. OCR is another imperfect signal;
+it recognized only28 of56 complete repairs, although all57 current headers
+were read in the visual contact. The remaining already-correct native cover
+is retained rather than gratuitously processed again.
+
+Finally, give the56 derivatives immutable URLs and bind their hashes in one
+shared resolver used by UI and exports. Keep the historical source receipts
+unchanged. An initial attempt to adjust the old rollback verifier's output
+changed its pinned guard hash; restoring that verifier, rather than rewriting
+its historical receipt, preserved the correct boundary. The old verifier
+qualifies archived rollback bytes, while the new receipt qualifies the active
+word-local edition. Neither layer establishes cargo fidelity, global pose
+uniqueness, human approval or a newly reviewed PDF. [S77]
+
+## A disclosure needs a visible boundary
+
+When opening a style reveals several cards identical in treatment to its
+neighbours, DOM nesting alone does not explain membership. The owner could not
+tell which cards were variants and which introduced other styles. One shared
+tinted backplate and accent edge now enclose the expanded overview and all its
+options. An internal rule separates the introduction from those options; the
+next style begins outside the enclosing boundary. [S66]
+
+This is presentation, not a second selection model. Opening two families keeps
+two independent native disclosures; it does not choose an outfit or replace the
+authored overview. A changed-condition check is to open a family on a narrow
+phone in dark mode: its child cards must still fit inside its edge, while other
+styles remain outside and Space still closes the focused summary. Colour alone
+is not carrying the relationship: enclosure, the rule and spacing also express
+it. Existing theme tokens preserve the site's material rather than introducing
+a different visual language for variants.
+
+## Reverse the query, not the selection
+
+The garment-first explorer asks a different question from the Collection
+matcher. The matcher asks whether **all these exact pieces together** have a
+finished editorial. The explorer asks which supported outfits contain **this
+one piece**, regardless of the other pieces currently on the desk. Reusing
+the first query would hide precisely the alternatives the owner requested.
+
+Try charcoal half sleeves. Filtering only `topId` finds the standalone
+shirt but misses it as an outer over sand, white or another supported inner.
+Membership must use `outfitGarmentIds`, with the existing ownership boundary.
+Then keep every supported hem and trouser colour, including unpictured rows.
+Recommendation eligibility is a separate filter and does not belong here.
+
+Historical aliases add another boundary: two private keys can represent the
+same visible charcoal layer. Deduplicate the discovery list by canonical
+composition/image identity, not by rewriting either saved key. Preserve both
+hems because their composition identities differ. Selecting pending
+deep-charcoal trousers must still produce those trousers and the chosen hem,
+not the older black-cargo picture.
+
+Exploration therefore has its own transient state. Changing the explored
+garment rebuilds its list; changing the worn outfit only updates active rows.
+Keeping those rows mounted preserves keyboard focus and scroll position.
+The full-width preview uses the spare right side on wide screens and moves
+the same vertical list below the portrait on narrow screens. [S59]
+
+Giving a section more width is not enough if each row simply becomes mostly
+empty. The later preview correction expands both side tracks, then uses two
+look columns only when the explorer itself has720px of content width. A
+container query answers the actual question, "does this section have room?",
+without equating a wide browser with a wide rail. The complete portrait stays
+contained, while narrow screens keep their single vertical list. Hidden
+scrollbar chrome is a presentation choice: native overflow, keyboard focus
+and independently measured End/Home/wheel movement remain requirements. [S61]
+
+<a id="ch05-q03"></a>
+**CH05-Q03.** Why is filtering by `topId` and then by recommendation status
+insufficient for a complete garment explorer?
+[Try before reading the explanation.](#ch05-a03)
+
 ## Keep completion multidimensional
 
 Three original finite workstreams tracked V1; the magazine is a separate finite
@@ -175,6 +960,21 @@ Technical evidence supports a narrower and useful claim: the named version
 can be loaded and used at its public address with the tested behavior.
 
 ## Answer and next-maintainer exercise
+
+<a id="ch05-a03"></a>
+**CH05-A03.** An owned half sleeve can be an outer rather than the primary
+top. Membership must include every garment in the composition. Manual and
+pending owned combinations can also be supported without being recommended;
+dropping them would turn a complete explorer into another curated shortlist.
+[Return to CH05-Q03.](#ch05-q03)
+
+<a id="ch05-a02"></a>
+**CH05-A02.** The picker derives owned options, but score dispatch, public
+references, exact image/title mappings and compatibility validators have
+separate contracts. A new option can therefore point at inherited charcoal
+points or an absent asset. Check every exact new identity across those joins,
+plus unchanged private keys; equal catalogue totals cannot prove this.
+[Return to CH05-Q02.](#ch05-q02)
 
 <a id="ch05-a01"></a>
 **CH05-A01.** Setup configures a destination; it does not upload a working

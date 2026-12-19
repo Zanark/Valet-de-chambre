@@ -9,6 +9,40 @@ reference-model accessories are not inventory. Garment colors and geometry are
 approximations. Never call this a body scan, accurate sizing, cloth simulation,
 or personal likeness. Five supplied tops are L; lower sizes remain unknown.
 
+Owned garment Collection, selected-piece and private-tool cards use realistic
+garment-only raster product imagery, without people. Never use SVG, cartoon or
+icon clothing drawings as their default or fallback. Generated product images
+are approximations, not photographs of the actual owned garments. Preserve local
+photo overrides and report failed images visibly. Outfit editorials retain their
+fictional adult Indian male models; garment-only does not mean vector art.
+
+The complete All outfits catalogue assembles photographic garment boards from
+the existing owned-product raster assets; do not generate or store a new raster
+for every combination. Keep all scoped recipes, exact pieces and layer order
+visible, preserve private photo overrides, and label boards as arrangements,
+not worn-fit or tucked-hem photographs. Existing on-person editorials are a
+separate presentation, not replaced, multiplied or counted by board coverage.
+
+Every distinct pictured outfit needs a visibly different pose from all other
+outfits. Head-angle changes, recolouring and mirroring do not establish a new
+pose. Review the actual full catalogue, not only pose labels or file hashes.
+The clean photograph and cover of the same outfit may share its pose; showing
+that same outfit elsewhere in the UI is not a second outfit.
+
+Image mastheads must spell **VALET de CHAMBRE** exactly. The later explicit
+correction supersedes the older CHAMBERE artwork brief. Render lettering
+deterministically rather than trusting generated text; keep clean editorials
+and garment-only photographs free of unnecessary mastheads.
+Preserve the established full-bleed luxury cover identity: oversized warm-ivory
+high-contrast serif masthead, small italic de and overlaid serif outfit headline.
+Do not introduce a cream mat, inset photograph, generic sans-serif caption or
+category footer. Qualify the composition against the owner's reference, not
+only spelling, bounds and hashes; keep faces and complete shoes visible.
+New outfit replacements use standalone native photographic masters, not small
+panels cut from multi-outfit generation sheets or enlarged thumbnail exports.
+Keep their high-resolution clean/cover routing and export hashes consistent;
+do not overwrite historical URLs or claim that upscaling restores fabric detail.
+
 Maintain keyboard controls, responsive layouts, reduced motion, visible storage
 failures, and a usable 2D fallback. Render on demand when idle; dispose replaced
 geometries. Do not silently hide failures behind success messages.

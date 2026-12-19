@@ -1,0 +1,2306 @@
+{
+  "schemaVersion": 2,
+  "edition": "byte-exact-historical-full-bleed-rollback",
+  "requestedBrand": "VALET de CHAMBRE",
+  "historicalLettering": "VALET / de / CHAMBERE",
+  "brandCorrection": {
+    "status": "blocked",
+    "required": "CHAMBERE to CHAMBRE",
+    "reason": "No qualified letter-only repair preserving original photo/head occlusion within the bounded review.",
+    "futureInvariant": "Lossless output with exact decoded-pixel equality outside a declared old-word repair region."
+  },
+  "method": "Byte-exact restoration of57 original cover/clean pairs, no rendering, crop, resampling, mat or pose/room changes.",
+  "source": {
+    "revision": "a1bf7c63080ecbd79f8e7e8c99fbf9495815b7f5",
+    "receipt": "sources/editorial-covers.json",
+    "receiptSHA256": "cbd0f8e5b31865cd7515416db904b827f8f051494f4176d3733d7cdf1f392e48"
+  },
+  "guard": {
+    "path": "scripts/render-editorial-brand.py",
+    "sha256": "804b82eb64de6d0de0bd304f2aba63c687aa7e93e3f74cc98f7ee274128c0589"
+  },
+  "reviewedReplacements": [],
+  "outputs": [
+    {
+      "path": "covers/brown-waffle--black-cargos--charcoal.webp",
+      "edition": "cover",
+      "title": "Cocoa under carbon",
+      "size": [
+        600,
+        800
+      ],
+      "sha256": "3773786c878e221f058ffa4abf60e8a4e698cb21c3e756e86268d9b738f1cd54",
+      "previousSHA256": "3773786c878e221f058ffa4abf60e8a4e698cb21c3e756e86268d9b738f1cd54",
+      "restoredFrom": {
+        "revision": "a1bf7c63080ecbd79f8e7e8c99fbf9495815b7f5",
+        "path": "public/editorial/combinations/covers/brown-waffle--black-cargos--charcoal.webp",
+        "sha256": "3773786c878e221f058ffa4abf60e8a4e698cb21c3e756e86268d9b738f1cd54"
+      },
+      "pairedPhoto": {
+        "path": "editorial/brown-waffle--black-cargos--charcoal.webp",
+        "sha256": "a4e485589c39d385e7433188128d41cdd06492056764ddd9c9169f0cd4febc49"
+      }
+    },
+    {
+      "path": "covers/brown-waffle--black-cargos--tucked.webp",
+      "edition": "cover",
+      "title": "Texture after dark",
+      "size": [
+        600,
+        800
+      ],
+      "sha256": "2b2df1b75fce95746bf68e833a88bfc7e3d7608d28f14d4ba2a6a7a5cbda25f5",
+      "previousSHA256": "2b2df1b75fce95746bf68e833a88bfc7e3d7608d28f14d4ba2a6a7a5cbda25f5",
+      "restoredFrom": {
+        "revision": "a1bf7c63080ecbd79f8e7e8c99fbf9495815b7f5",
+        "path": "public/editorial/combinations/covers/brown-waffle--black-cargos--tucked.webp",
+        "sha256": "2b2df1b75fce95746bf68e833a88bfc7e3d7608d28f14d4ba2a6a7a5cbda25f5"
+      },
+      "pairedPhoto": {
+        "path": "editorial/brown-waffle--black-cargos--tucked.webp",
+        "sha256": "77ad59a2c4bbf5f37623ce63c48f56cb8b78e06788b5038ca63e2f468ce8eb05"
+      }
+    },
+    {
+      "path": "covers/brown-waffle--black-cargos--untucked.webp",
+      "edition": "cover",
+      "title": "Texture after dark",
+      "size": [
+        600,
+        800
+      ],
+      "sha256": "23c21c7616df45efba0bb6dc6f324886e9df3d047d2a3fbddc93e51bbff0e17a",
+      "previousSHA256": "23c21c7616df45efba0bb6dc6f324886e9df3d047d2a3fbddc93e51bbff0e17a",
+      "restoredFrom": {
+        "revision": "a1bf7c63080ecbd79f8e7e8c99fbf9495815b7f5",
+        "path": "public/editorial/combinations/covers/brown-waffle--black-cargos--untucked.webp",
+        "sha256": "23c21c7616df45efba0bb6dc6f324886e9df3d047d2a3fbddc93e51bbff0e17a"
+      },
+      "pairedPhoto": {
+        "path": "editorial/brown-waffle--black-cargos--untucked.webp",
+        "sha256": "ea62518e8734a7acd96112948a250c2b504a737b623cf3bc34f0c53bcccc6fa4"
+      }
+    },
+    {
+      "path": "covers/brown-waffle--blue-jeans--charcoal.webp",
+      "edition": "cover",
+      "title": "Cocoa layers on blue",
+      "size": [
+        600,
+        800
+      ],
+      "sha256": "a4df72cb8f80ba14a8007f8d9b92deda2b0939bb78f34938e3c68f2e93500d5c",
+      "previousSHA256": "a4df72cb8f80ba14a8007f8d9b92deda2b0939bb78f34938e3c68f2e93500d5c",
+      "restoredFrom": {
+        "revision": "a1bf7c63080ecbd79f8e7e8c99fbf9495815b7f5",
+        "path": "public/editorial/combinations/covers/brown-waffle--blue-jeans--charcoal.webp",
+        "sha256": "a4df72cb8f80ba14a8007f8d9b92deda2b0939bb78f34938e3c68f2e93500d5c"
+      },
+      "pairedPhoto": {
+        "path": "editorial/brown-waffle--blue-jeans--charcoal.webp",
+        "sha256": "cb39247c3d8d04e29c9a8789b7f112a5080a94d8bcb0bb9d0730f80027dea458"
+      }
+    },
+    {
+      "path": "covers/brown-waffle--blue-jeans--tucked.webp",
+      "edition": "cover",
+      "title": "Cocoa and washed blue",
+      "size": [
+        600,
+        800
+      ],
+      "sha256": "fd17379db1f0305e67e45cba9ed60c180d01d3dcb55652d6abed709651e7c889",
+      "previousSHA256": "fd17379db1f0305e67e45cba9ed60c180d01d3dcb55652d6abed709651e7c889",
+      "restoredFrom": {
+        "revision": "a1bf7c63080ecbd79f8e7e8c99fbf9495815b7f5",
+        "path": "public/editorial/combinations/covers/brown-waffle--blue-jeans--tucked.webp",
+        "sha256": "fd17379db1f0305e67e45cba9ed60c180d01d3dcb55652d6abed709651e7c889"
+      },
+      "pairedPhoto": {
+        "path": "editorial/brown-waffle--blue-jeans--tucked.webp",
+        "sha256": "2796295bbc7d65d3c1da72b360cd6b3d798876ed39dcb80792eb7720cf457c08"
+      }
+    },
+    {
+      "path": "covers/brown-waffle--blue-jeans--untucked.webp",
+      "edition": "cover",
+      "title": "Cocoa and washed blue",
+      "size": [
+        600,
+        800
+      ],
+      "sha256": "9c066c9cd88e9e6e32461bea8b7116c20fa6ddd66d47c18e518086ed0f38ac94",
+      "previousSHA256": "9c066c9cd88e9e6e32461bea8b7116c20fa6ddd66d47c18e518086ed0f38ac94",
+      "restoredFrom": {
+        "revision": "a1bf7c63080ecbd79f8e7e8c99fbf9495815b7f5",
+        "path": "public/editorial/combinations/covers/brown-waffle--blue-jeans--untucked.webp",
+        "sha256": "9c066c9cd88e9e6e32461bea8b7116c20fa6ddd66d47c18e518086ed0f38ac94"
+      },
+      "pairedPhoto": {
+        "path": "editorial/brown-waffle--blue-jeans--untucked.webp",
+        "sha256": "1d9eeed40979c7e1d1ed8b94e9578f95df828c69e5640f483aba18fd3824a9b2"
+      }
+    },
+    {
+      "path": "covers/charcoal-half-sleeve--black-cargos--tucked.webp",
+      "edition": "cover",
+      "title": "Carbon and cargo",
+      "size": [
+        600,
+        800
+      ],
+      "sha256": "b75c89e00b82be7ae270bdb7f6941e183255c35fc3b6b25496abb3c58d08a849",
+      "previousSHA256": "b75c89e00b82be7ae270bdb7f6941e183255c35fc3b6b25496abb3c58d08a849",
+      "restoredFrom": {
+        "revision": "a1bf7c63080ecbd79f8e7e8c99fbf9495815b7f5",
+        "path": "public/editorial/combinations/covers/charcoal-half-sleeve--black-cargos--tucked.webp",
+        "sha256": "b75c89e00b82be7ae270bdb7f6941e183255c35fc3b6b25496abb3c58d08a849"
+      },
+      "pairedPhoto": {
+        "path": "editorial/charcoal-half-sleeve--black-cargos--tucked.webp",
+        "sha256": "cc6ad9d7919446e999516c3950d3f5d746eb95774c251115cbe60e27caeb08a1"
+      }
+    },
+    {
+      "path": "covers/charcoal-half-sleeve--black-cargos--untucked.webp",
+      "edition": "cover",
+      "title": "Carbon and cargo",
+      "size": [
+        600,
+        800
+      ],
+      "sha256": "ff225d7bf8747dd0761d7a349c7fd1d5685acaeb74ec02880982e97ad2faf62c",
+      "previousSHA256": "ff225d7bf8747dd0761d7a349c7fd1d5685acaeb74ec02880982e97ad2faf62c",
+      "restoredFrom": {
+        "revision": "a1bf7c63080ecbd79f8e7e8c99fbf9495815b7f5",
+        "path": "public/editorial/combinations/covers/charcoal-half-sleeve--black-cargos--untucked.webp",
+        "sha256": "ff225d7bf8747dd0761d7a349c7fd1d5685acaeb74ec02880982e97ad2faf62c"
+      },
+      "pairedPhoto": {
+        "path": "editorial/charcoal-half-sleeve--black-cargos--untucked.webp",
+        "sha256": "2c736d79e07bacb5f2e36416aff6c74e2976d9f3f6e67dfa302ecc975547087a"
+      }
+    },
+    {
+      "path": "covers/charcoal-half-sleeve--blue-jeans--tucked.webp",
+      "edition": "cover",
+      "title": "Carbon on blue",
+      "size": [
+        600,
+        800
+      ],
+      "sha256": "ea1a46716d4279a5d0d95ec479ad3762e325cfc2730dc898d7f6b246fb861a8f",
+      "previousSHA256": "ea1a46716d4279a5d0d95ec479ad3762e325cfc2730dc898d7f6b246fb861a8f",
+      "restoredFrom": {
+        "revision": "a1bf7c63080ecbd79f8e7e8c99fbf9495815b7f5",
+        "path": "public/editorial/combinations/covers/charcoal-half-sleeve--blue-jeans--tucked.webp",
+        "sha256": "ea1a46716d4279a5d0d95ec479ad3762e325cfc2730dc898d7f6b246fb861a8f"
+      },
+      "pairedPhoto": {
+        "path": "editorial/charcoal-half-sleeve--blue-jeans--tucked.webp",
+        "sha256": "64dee22e4cef3747484a0713d7eba50f93429845ad5c5fcc8a99c355b3834353"
+      }
+    },
+    {
+      "path": "covers/charcoal-half-sleeve--blue-jeans--untucked.webp",
+      "edition": "cover",
+      "title": "Carbon on blue",
+      "size": [
+        600,
+        800
+      ],
+      "sha256": "ace4a77454765b189ded5c15e6ff21f6c9682f7643e146e345d5719f4e0d1fe4",
+      "previousSHA256": "ace4a77454765b189ded5c15e6ff21f6c9682f7643e146e345d5719f4e0d1fe4",
+      "restoredFrom": {
+        "revision": "a1bf7c63080ecbd79f8e7e8c99fbf9495815b7f5",
+        "path": "public/editorial/combinations/covers/charcoal-half-sleeve--blue-jeans--untucked.webp",
+        "sha256": "ace4a77454765b189ded5c15e6ff21f6c9682f7643e146e345d5719f4e0d1fe4"
+      },
+      "pairedPhoto": {
+        "path": "editorial/charcoal-half-sleeve--blue-jeans--untucked.webp",
+        "sha256": "6410ff167088b1d54d2d2bde8ce1138954767a9cbd395ec0c849ae41ebd380bc"
+      }
+    },
+    {
+      "path": "covers/charcoal-tee--black-cargos--charcoal.webp",
+      "edition": "cover",
+      "title": "Carbon in layers",
+      "size": [
+        600,
+        800
+      ],
+      "sha256": "8d245267d457c161eef6e1e63f33811e70e7df658798dedbb061ce596c2e86a6",
+      "previousSHA256": "8d245267d457c161eef6e1e63f33811e70e7df658798dedbb061ce596c2e86a6",
+      "restoredFrom": {
+        "revision": "a1bf7c63080ecbd79f8e7e8c99fbf9495815b7f5",
+        "path": "public/editorial/combinations/covers/charcoal-tee--black-cargos--charcoal.webp",
+        "sha256": "8d245267d457c161eef6e1e63f33811e70e7df658798dedbb061ce596c2e86a6"
+      },
+      "pairedPhoto": {
+        "path": "editorial/charcoal-tee--black-cargos--charcoal.webp",
+        "sha256": "742f8a396dbbc50a359d7d85d9411544a28e8121cf7c90793e8bf3b4c256ecf5"
+      }
+    },
+    {
+      "path": "covers/charcoal-tee--black-cargos--tucked.webp",
+      "edition": "cover",
+      "title": "Charcoal in focus",
+      "size": [
+        600,
+        800
+      ],
+      "sha256": "9d29673eb965e979a3c521cd5392a78c781605385578f9e32a7cbece3b3ca6d9",
+      "previousSHA256": "9d29673eb965e979a3c521cd5392a78c781605385578f9e32a7cbece3b3ca6d9",
+      "restoredFrom": {
+        "revision": "a1bf7c63080ecbd79f8e7e8c99fbf9495815b7f5",
+        "path": "public/editorial/combinations/covers/charcoal-tee--black-cargos--tucked.webp",
+        "sha256": "9d29673eb965e979a3c521cd5392a78c781605385578f9e32a7cbece3b3ca6d9"
+      },
+      "pairedPhoto": {
+        "path": "editorial/charcoal-tee--black-cargos--tucked.webp",
+        "sha256": "8706da731ade5136f61bf9f8e878066218ad215147b29400ef0e999eba9439ff"
+      }
+    },
+    {
+      "path": "covers/charcoal-tee--black-cargos--untucked.webp",
+      "edition": "cover",
+      "title": "Charcoal in focus",
+      "size": [
+        600,
+        800
+      ],
+      "sha256": "2a13dd4576387c53b6d6ab816e119a738d77e90e91a0ec0ea642c181f8b84385",
+      "previousSHA256": "2a13dd4576387c53b6d6ab816e119a738d77e90e91a0ec0ea642c181f8b84385",
+      "restoredFrom": {
+        "revision": "a1bf7c63080ecbd79f8e7e8c99fbf9495815b7f5",
+        "path": "public/editorial/combinations/covers/charcoal-tee--black-cargos--untucked.webp",
+        "sha256": "2a13dd4576387c53b6d6ab816e119a738d77e90e91a0ec0ea642c181f8b84385"
+      },
+      "pairedPhoto": {
+        "path": "editorial/charcoal-tee--black-cargos--untucked.webp",
+        "sha256": "03b8d0e321e41dbffe20172a062601845c95143b9fc2553970afdeb79316a992"
+      }
+    },
+    {
+      "path": "covers/charcoal-tee--blue-jeans--charcoal.webp",
+      "edition": "cover",
+      "title": "Double carbon on blue",
+      "size": [
+        600,
+        800
+      ],
+      "sha256": "e2badb56706c9c699e0d96e4cc5a7da439ee50bc81e678393e784de0100c19ae",
+      "previousSHA256": "e2badb56706c9c699e0d96e4cc5a7da439ee50bc81e678393e784de0100c19ae",
+      "restoredFrom": {
+        "revision": "a1bf7c63080ecbd79f8e7e8c99fbf9495815b7f5",
+        "path": "public/editorial/combinations/covers/charcoal-tee--blue-jeans--charcoal.webp",
+        "sha256": "e2badb56706c9c699e0d96e4cc5a7da439ee50bc81e678393e784de0100c19ae"
+      },
+      "pairedPhoto": {
+        "path": "editorial/charcoal-tee--blue-jeans--charcoal.webp",
+        "sha256": "c3d3ef8ab4cfb657a2ef0c3cbf99aabafffdd191b0ec975b7e225601f0e851fc"
+      }
+    },
+    {
+      "path": "covers/charcoal-tee--blue-jeans--tucked.webp",
+      "edition": "cover",
+      "title": "Slate on blue",
+      "size": [
+        600,
+        800
+      ],
+      "sha256": "9bdad475280570b6a534abed65c4e9be71c5970a79c807136125d6e2b4912925",
+      "previousSHA256": "9bdad475280570b6a534abed65c4e9be71c5970a79c807136125d6e2b4912925",
+      "restoredFrom": {
+        "revision": "a1bf7c63080ecbd79f8e7e8c99fbf9495815b7f5",
+        "path": "public/editorial/combinations/covers/charcoal-tee--blue-jeans--tucked.webp",
+        "sha256": "9bdad475280570b6a534abed65c4e9be71c5970a79c807136125d6e2b4912925"
+      },
+      "pairedPhoto": {
+        "path": "editorial/charcoal-tee--blue-jeans--tucked.webp",
+        "sha256": "4fcee02c3f0c7d680499453f2466278bc047e20ec7b347277c6c0da399cb217b"
+      }
+    },
+    {
+      "path": "covers/charcoal-tee--blue-jeans--untucked.webp",
+      "edition": "cover",
+      "title": "Slate on blue",
+      "size": [
+        600,
+        800
+      ],
+      "sha256": "cff3528659f9177697eb2e8a4a447f15832e404fcd5370cbde0336980837ee87",
+      "previousSHA256": "cff3528659f9177697eb2e8a4a447f15832e404fcd5370cbde0336980837ee87",
+      "restoredFrom": {
+        "revision": "a1bf7c63080ecbd79f8e7e8c99fbf9495815b7f5",
+        "path": "public/editorial/combinations/covers/charcoal-tee--blue-jeans--untucked.webp",
+        "sha256": "cff3528659f9177697eb2e8a4a447f15832e404fcd5370cbde0336980837ee87"
+      },
+      "pairedPhoto": {
+        "path": "editorial/charcoal-tee--blue-jeans--untucked.webp",
+        "sha256": "3bc89e88f546d86e8843d080246172f3b32b072d3bc1a4937ceed250448f2a11"
+      }
+    },
+    {
+      "path": "covers/grey-ribbed--black-cargos--charcoal.webp",
+      "edition": "cover",
+      "title": "Silver under carbon",
+      "size": [
+        600,
+        800
+      ],
+      "sha256": "f9d8d635cb4caebca12645ca987fc269d7b47ecc0620791d3ec787d8fe1254bd",
+      "previousSHA256": "f9d8d635cb4caebca12645ca987fc269d7b47ecc0620791d3ec787d8fe1254bd",
+      "restoredFrom": {
+        "revision": "a1bf7c63080ecbd79f8e7e8c99fbf9495815b7f5",
+        "path": "public/editorial/combinations/covers/grey-ribbed--black-cargos--charcoal.webp",
+        "sha256": "f9d8d635cb4caebca12645ca987fc269d7b47ecc0620791d3ec787d8fe1254bd"
+      },
+      "pairedPhoto": {
+        "path": "editorial/grey-ribbed--black-cargos--charcoal.webp",
+        "sha256": "6b9fbcdd52fc2c87214aaf963db220f77e1d1793c313ed728bbb01823dd4f6c3"
+      }
+    },
+    {
+      "path": "covers/grey-ribbed--black-cargos--tucked.webp",
+      "edition": "cover",
+      "title": "Silver with definition",
+      "size": [
+        600,
+        800
+      ],
+      "sha256": "ddcdcff92d0ba0ce352aa4436ec2e2d56f91e36d2cb02bc42f2912e7fc8ffdda",
+      "previousSHA256": "ddcdcff92d0ba0ce352aa4436ec2e2d56f91e36d2cb02bc42f2912e7fc8ffdda",
+      "restoredFrom": {
+        "revision": "a1bf7c63080ecbd79f8e7e8c99fbf9495815b7f5",
+        "path": "public/editorial/combinations/covers/grey-ribbed--black-cargos--tucked.webp",
+        "sha256": "ddcdcff92d0ba0ce352aa4436ec2e2d56f91e36d2cb02bc42f2912e7fc8ffdda"
+      },
+      "pairedPhoto": {
+        "path": "editorial/grey-ribbed--black-cargos--tucked.webp",
+        "sha256": "f5c77ec9955270328d8a32c0988b445e07af87db2e563c5ed9d6bfa07c9e05a7"
+      }
+    },
+    {
+      "path": "covers/grey-ribbed--black-cargos--untucked.webp",
+      "edition": "cover",
+      "title": "Silver with definition",
+      "size": [
+        600,
+        800
+      ],
+      "sha256": "833dc2afca3c67945395dab9f357baf342172f260fa7822c8f5cbcbc401bc670",
+      "previousSHA256": "833dc2afca3c67945395dab9f357baf342172f260fa7822c8f5cbcbc401bc670",
+      "restoredFrom": {
+        "revision": "a1bf7c63080ecbd79f8e7e8c99fbf9495815b7f5",
+        "path": "public/editorial/combinations/covers/grey-ribbed--black-cargos--untucked.webp",
+        "sha256": "833dc2afca3c67945395dab9f357baf342172f260fa7822c8f5cbcbc401bc670"
+      },
+      "pairedPhoto": {
+        "path": "editorial/grey-ribbed--black-cargos--untucked.webp",
+        "sha256": "1410211591613d5ce7f0ca67f9b24be09aa86d6a05295ce5e327ac84f69faa99"
+      }
+    },
+    {
+      "path": "covers/grey-ribbed--blue-jeans--charcoal.webp",
+      "edition": "cover",
+      "title": "Silver layers on denim",
+      "size": [
+        600,
+        800
+      ],
+      "sha256": "e9bff9fdc819b60b1149404f49699ce5417a209e3e6c0b09056cb5b5de12fc3f",
+      "previousSHA256": "e9bff9fdc819b60b1149404f49699ce5417a209e3e6c0b09056cb5b5de12fc3f",
+      "restoredFrom": {
+        "revision": "a1bf7c63080ecbd79f8e7e8c99fbf9495815b7f5",
+        "path": "public/editorial/combinations/covers/grey-ribbed--blue-jeans--charcoal.webp",
+        "sha256": "e9bff9fdc819b60b1149404f49699ce5417a209e3e6c0b09056cb5b5de12fc3f"
+      },
+      "pairedPhoto": {
+        "path": "editorial/grey-ribbed--blue-jeans--charcoal.webp",
+        "sha256": "085d57c90ea3986760c14b54267814a560008e6516f978ca39ea7315638e3268"
+      }
+    },
+    {
+      "path": "covers/grey-ribbed--blue-jeans--tucked.webp",
+      "edition": "cover",
+      "title": "Silver on blue",
+      "size": [
+        600,
+        800
+      ],
+      "sha256": "7b0aeb944d6e8f707720e76a15843ca44f3777aaa76b4bc60c28dd7533b1fa03",
+      "previousSHA256": "7b0aeb944d6e8f707720e76a15843ca44f3777aaa76b4bc60c28dd7533b1fa03",
+      "restoredFrom": {
+        "revision": "a1bf7c63080ecbd79f8e7e8c99fbf9495815b7f5",
+        "path": "public/editorial/combinations/covers/grey-ribbed--blue-jeans--tucked.webp",
+        "sha256": "7b0aeb944d6e8f707720e76a15843ca44f3777aaa76b4bc60c28dd7533b1fa03"
+      },
+      "pairedPhoto": {
+        "path": "editorial/grey-ribbed--blue-jeans--tucked.webp",
+        "sha256": "a4f731a56323729d0af45d863f54da2babf7f734d453dc2cf92638c6ea4ea647"
+      }
+    },
+    {
+      "path": "covers/grey-ribbed--blue-jeans--untucked.webp",
+      "edition": "cover",
+      "title": "Silver on blue",
+      "size": [
+        600,
+        800
+      ],
+      "sha256": "6c95affbdcd883e0b1e5985cebed0753b333ec9ae0f149affca7e08b700d09e8",
+      "previousSHA256": "6c95affbdcd883e0b1e5985cebed0753b333ec9ae0f149affca7e08b700d09e8",
+      "restoredFrom": {
+        "revision": "a1bf7c63080ecbd79f8e7e8c99fbf9495815b7f5",
+        "path": "public/editorial/combinations/covers/grey-ribbed--blue-jeans--untucked.webp",
+        "sha256": "6c95affbdcd883e0b1e5985cebed0753b333ec9ae0f149affca7e08b700d09e8"
+      },
+      "pairedPhoto": {
+        "path": "editorial/grey-ribbed--blue-jeans--untucked.webp",
+        "sha256": "f14571eb71ae11604bb5c51288d14bfe44e022ad230b68c218088c2378a83fd0"
+      }
+    },
+    {
+      "path": "covers/lilac-tee--black-cargos--charcoal.webp",
+      "edition": "cover",
+      "title": "Lilac under carbon",
+      "size": [
+        600,
+        800
+      ],
+      "sha256": "2799718d0b10c54663a8f1589d17df5fe135f8bdd2505ba4597801c3f1b98d93",
+      "previousSHA256": "2799718d0b10c54663a8f1589d17df5fe135f8bdd2505ba4597801c3f1b98d93",
+      "restoredFrom": {
+        "revision": "a1bf7c63080ecbd79f8e7e8c99fbf9495815b7f5",
+        "path": "public/editorial/combinations/covers/lilac-tee--black-cargos--charcoal.webp",
+        "sha256": "2799718d0b10c54663a8f1589d17df5fe135f8bdd2505ba4597801c3f1b98d93"
+      },
+      "pairedPhoto": {
+        "path": "editorial/lilac-tee--black-cargos--charcoal.webp",
+        "sha256": "054639519de87b467e0f6e2defdac2f3c6af2848124aa9a34448587a526209c3"
+      }
+    },
+    {
+      "path": "covers/lilac-tee--black-cargos--tucked.webp",
+      "edition": "cover",
+      "title": "Lilac, sharply framed",
+      "size": [
+        600,
+        800
+      ],
+      "sha256": "21ef24bdae9314f730ba8b077147c2f2c1153dbc142784ec2c4563adf582b483",
+      "previousSHA256": "21ef24bdae9314f730ba8b077147c2f2c1153dbc142784ec2c4563adf582b483",
+      "restoredFrom": {
+        "revision": "a1bf7c63080ecbd79f8e7e8c99fbf9495815b7f5",
+        "path": "public/editorial/combinations/covers/lilac-tee--black-cargos--tucked.webp",
+        "sha256": "21ef24bdae9314f730ba8b077147c2f2c1153dbc142784ec2c4563adf582b483"
+      },
+      "pairedPhoto": {
+        "path": "editorial/lilac-tee--black-cargos--tucked.webp",
+        "sha256": "be5111c2583782dcf6af6432988f027d81b2b53ae7c22508810b59aa43626462"
+      }
+    },
+    {
+      "path": "covers/lilac-tee--black-cargos--untucked.webp",
+      "edition": "cover",
+      "title": "Lilac, sharply framed",
+      "size": [
+        600,
+        800
+      ],
+      "sha256": "9b92e12f2a92c760839c7e9d3b981f8d00996a95fd725450c32b67c6abbdbdaa",
+      "previousSHA256": "9b92e12f2a92c760839c7e9d3b981f8d00996a95fd725450c32b67c6abbdbdaa",
+      "restoredFrom": {
+        "revision": "a1bf7c63080ecbd79f8e7e8c99fbf9495815b7f5",
+        "path": "public/editorial/combinations/covers/lilac-tee--black-cargos--untucked.webp",
+        "sha256": "9b92e12f2a92c760839c7e9d3b981f8d00996a95fd725450c32b67c6abbdbdaa"
+      },
+      "pairedPhoto": {
+        "path": "editorial/lilac-tee--black-cargos--untucked.webp",
+        "sha256": "629c33bed9418d69d2aaae7db136cbe0a4273ceb2612ada9448e5257a4754818"
+      }
+    },
+    {
+      "path": "covers/lilac-tee--blue-jeans--charcoal.webp",
+      "edition": "cover",
+      "title": "Lilac layers on denim",
+      "size": [
+        600,
+        800
+      ],
+      "sha256": "fa4063f259837ab5fe1a8b1e9a5a054791fcbbd4fa2a69084df24d33187d1d21",
+      "previousSHA256": "fa4063f259837ab5fe1a8b1e9a5a054791fcbbd4fa2a69084df24d33187d1d21",
+      "restoredFrom": {
+        "revision": "a1bf7c63080ecbd79f8e7e8c99fbf9495815b7f5",
+        "path": "public/editorial/combinations/covers/lilac-tee--blue-jeans--charcoal.webp",
+        "sha256": "fa4063f259837ab5fe1a8b1e9a5a054791fcbbd4fa2a69084df24d33187d1d21"
+      },
+      "pairedPhoto": {
+        "path": "editorial/lilac-tee--blue-jeans--charcoal.webp",
+        "sha256": "3fa7339a11c74813124f7af74138315f677728b18e0e578560f7ba09192a01b6"
+      }
+    },
+    {
+      "path": "covers/lilac-tee--blue-jeans--cloud-white.webp",
+      "edition": "cover",
+      "title": "Lilac in daylight",
+      "size": [
+        600,
+        800
+      ],
+      "sha256": "a3d4afa3e9377262ddab628b7fdb79a5188a939b0907719b62cf50abd9de13b1",
+      "previousSHA256": "a3d4afa3e9377262ddab628b7fdb79a5188a939b0907719b62cf50abd9de13b1",
+      "restoredFrom": {
+        "revision": "a1bf7c63080ecbd79f8e7e8c99fbf9495815b7f5",
+        "path": "public/editorial/combinations/covers/lilac-tee--blue-jeans--cloud-white.webp",
+        "sha256": "a3d4afa3e9377262ddab628b7fdb79a5188a939b0907719b62cf50abd9de13b1"
+      },
+      "pairedPhoto": {
+        "path": "editorial/lilac-tee--blue-jeans--cloud-white.webp",
+        "sha256": "15a4b69e8ac879c77b3a2ff312ebc0c2b9e805458a6db1b22cb0e9032136ae15"
+      }
+    },
+    {
+      "path": "covers/lilac-tee--blue-jeans--tucked.webp",
+      "edition": "cover",
+      "title": "Pastel in motion",
+      "size": [
+        600,
+        800
+      ],
+      "sha256": "eadae6bf68875ce7fd840c1c1af3ccab53c9307924d09a6db346f08bbaa1781b",
+      "previousSHA256": "eadae6bf68875ce7fd840c1c1af3ccab53c9307924d09a6db346f08bbaa1781b",
+      "restoredFrom": {
+        "revision": "a1bf7c63080ecbd79f8e7e8c99fbf9495815b7f5",
+        "path": "public/editorial/combinations/covers/lilac-tee--blue-jeans--tucked.webp",
+        "sha256": "eadae6bf68875ce7fd840c1c1af3ccab53c9307924d09a6db346f08bbaa1781b"
+      },
+      "pairedPhoto": {
+        "path": "editorial/lilac-tee--blue-jeans--tucked.webp",
+        "sha256": "cca6388c6ae692ff5b50dcae1de92095ec1682e76652e7b510be331e209ca631"
+      }
+    },
+    {
+      "path": "covers/lilac-tee--blue-jeans--untucked.webp",
+      "edition": "cover",
+      "title": "Pastel in motion",
+      "size": [
+        600,
+        800
+      ],
+      "sha256": "7817e11d8ba61d411281eb2770f58d1d078b58ae6ea363f3be80e94072f6d24b",
+      "previousSHA256": "7817e11d8ba61d411281eb2770f58d1d078b58ae6ea363f3be80e94072f6d24b",
+      "restoredFrom": {
+        "revision": "a1bf7c63080ecbd79f8e7e8c99fbf9495815b7f5",
+        "path": "public/editorial/combinations/covers/lilac-tee--blue-jeans--untucked.webp",
+        "sha256": "7817e11d8ba61d411281eb2770f58d1d078b58ae6ea363f3be80e94072f6d24b"
+      },
+      "pairedPhoto": {
+        "path": "editorial/lilac-tee--blue-jeans--untucked.webp",
+        "sha256": "15e85ea6583ec935f8b19f4c450beca3c86d08c5bd01ce7a519c56b57545e308"
+      }
+    },
+    {
+      "path": "covers/olive-half-sleeve--black-cargos--tucked.webp",
+      "edition": "cover",
+      "title": "Olive with edge",
+      "size": [
+        600,
+        800
+      ],
+      "sha256": "b30cf73ff4f1c3b7a901dc175adf212d5035c0f309f0b5d97a5d7f2929a83755",
+      "previousSHA256": "b30cf73ff4f1c3b7a901dc175adf212d5035c0f309f0b5d97a5d7f2929a83755",
+      "restoredFrom": {
+        "revision": "a1bf7c63080ecbd79f8e7e8c99fbf9495815b7f5",
+        "path": "public/editorial/combinations/covers/olive-half-sleeve--black-cargos--tucked.webp",
+        "sha256": "b30cf73ff4f1c3b7a901dc175adf212d5035c0f309f0b5d97a5d7f2929a83755"
+      },
+      "pairedPhoto": {
+        "path": "editorial/olive-half-sleeve--black-cargos--tucked.webp",
+        "sha256": "c2f2bb4fc9b415dc1ee41331cfacb201f4d74a9fc023f98f36ae1f21611a8b73"
+      }
+    },
+    {
+      "path": "covers/olive-half-sleeve--black-cargos--untucked.webp",
+      "edition": "cover",
+      "title": "Olive with edge",
+      "size": [
+        600,
+        800
+      ],
+      "sha256": "2cdc7ef9dad024423c39f7935894325959a1ed65a327054763cc89db33a2424b",
+      "previousSHA256": "2cdc7ef9dad024423c39f7935894325959a1ed65a327054763cc89db33a2424b",
+      "restoredFrom": {
+        "revision": "a1bf7c63080ecbd79f8e7e8c99fbf9495815b7f5",
+        "path": "public/editorial/combinations/covers/olive-half-sleeve--black-cargos--untucked.webp",
+        "sha256": "2cdc7ef9dad024423c39f7935894325959a1ed65a327054763cc89db33a2424b"
+      },
+      "pairedPhoto": {
+        "path": "editorial/olive-half-sleeve--black-cargos--untucked.webp",
+        "sha256": "7068f4f564f3da195be32caa601247c53607c0a321f8d861033fb28fa1278497"
+      }
+    },
+    {
+      "path": "covers/olive-half-sleeve--blue-jeans--tucked.webp",
+      "edition": "cover",
+      "title": "Olive off duty",
+      "size": [
+        600,
+        800
+      ],
+      "sha256": "a8c25d4b0c0f7daa001f9782334b21d35f7a69fc05c2f1a7f6c4477d7507a649",
+      "previousSHA256": "a8c25d4b0c0f7daa001f9782334b21d35f7a69fc05c2f1a7f6c4477d7507a649",
+      "restoredFrom": {
+        "revision": "a1bf7c63080ecbd79f8e7e8c99fbf9495815b7f5",
+        "path": "public/editorial/combinations/covers/olive-half-sleeve--blue-jeans--tucked.webp",
+        "sha256": "a8c25d4b0c0f7daa001f9782334b21d35f7a69fc05c2f1a7f6c4477d7507a649"
+      },
+      "pairedPhoto": {
+        "path": "editorial/olive-half-sleeve--blue-jeans--tucked.webp",
+        "sha256": "aed66b74cc6238305ee2c3a36dd48d67ee87460d36347f5991e596dfbdea4d66"
+      }
+    },
+    {
+      "path": "covers/olive-half-sleeve--blue-jeans--untucked.webp",
+      "edition": "cover",
+      "title": "Olive off duty",
+      "size": [
+        600,
+        800
+      ],
+      "sha256": "0e271ea9cf77a7e22ec64ebd6fb5d01004478b44e7fc2c789c34cedae80b0af4",
+      "previousSHA256": "0e271ea9cf77a7e22ec64ebd6fb5d01004478b44e7fc2c789c34cedae80b0af4",
+      "restoredFrom": {
+        "revision": "a1bf7c63080ecbd79f8e7e8c99fbf9495815b7f5",
+        "path": "public/editorial/combinations/covers/olive-half-sleeve--blue-jeans--untucked.webp",
+        "sha256": "0e271ea9cf77a7e22ec64ebd6fb5d01004478b44e7fc2c789c34cedae80b0af4"
+      },
+      "pairedPhoto": {
+        "path": "editorial/olive-half-sleeve--blue-jeans--untucked.webp",
+        "sha256": "043d70bd031905a82b547ba8c1dabb7ef368d9fbdaa4e85f30489821632ebf0f"
+      }
+    },
+    {
+      "path": "covers/red-tee--black-cargos--charcoal.webp",
+      "edition": "cover",
+      "title": "Brick under carbon",
+      "size": [
+        600,
+        800
+      ],
+      "sha256": "9b2b35be1a060a9f0d6c598c6da63bb57bdf2509a4872fb3aa26b654d56c7ab6",
+      "previousSHA256": "9b2b35be1a060a9f0d6c598c6da63bb57bdf2509a4872fb3aa26b654d56c7ab6",
+      "restoredFrom": {
+        "revision": "a1bf7c63080ecbd79f8e7e8c99fbf9495815b7f5",
+        "path": "public/editorial/combinations/covers/red-tee--black-cargos--charcoal.webp",
+        "sha256": "9b2b35be1a060a9f0d6c598c6da63bb57bdf2509a4872fb3aa26b654d56c7ab6"
+      },
+      "pairedPhoto": {
+        "path": "editorial/red-tee--black-cargos--charcoal.webp",
+        "sha256": "b0dc94bfb77d2bdb0f0e19097aa6b48591254bbcc80f0c206866b7af18c73686"
+      }
+    },
+    {
+      "path": "covers/red-tee--black-cargos--tucked.webp",
+      "edition": "cover",
+      "title": "One confident colour",
+      "size": [
+        600,
+        800
+      ],
+      "sha256": "9beac8586b5bee882e8462d3088f3ddbe1af565ed2a910e91f37a69c80ccd75c",
+      "previousSHA256": "9beac8586b5bee882e8462d3088f3ddbe1af565ed2a910e91f37a69c80ccd75c",
+      "restoredFrom": {
+        "revision": "a1bf7c63080ecbd79f8e7e8c99fbf9495815b7f5",
+        "path": "public/editorial/combinations/covers/red-tee--black-cargos--tucked.webp",
+        "sha256": "9beac8586b5bee882e8462d3088f3ddbe1af565ed2a910e91f37a69c80ccd75c"
+      },
+      "pairedPhoto": {
+        "path": "editorial/red-tee--black-cargos--tucked.webp",
+        "sha256": "4dc7f92f123ddc079af9b85cf1a20c86bcccebc554bc24773f57be0d1b0c225c"
+      }
+    },
+    {
+      "path": "covers/red-tee--black-cargos--untucked.webp",
+      "edition": "cover",
+      "title": "One confident colour",
+      "size": [
+        600,
+        800
+      ],
+      "sha256": "d12f888c05d776024e3231cbb0a9b049fb4de13f5258db93819f4ccce5df09ae",
+      "previousSHA256": "d12f888c05d776024e3231cbb0a9b049fb4de13f5258db93819f4ccce5df09ae",
+      "restoredFrom": {
+        "revision": "a1bf7c63080ecbd79f8e7e8c99fbf9495815b7f5",
+        "path": "public/editorial/combinations/covers/red-tee--black-cargos--untucked.webp",
+        "sha256": "d12f888c05d776024e3231cbb0a9b049fb4de13f5258db93819f4ccce5df09ae"
+      },
+      "pairedPhoto": {
+        "path": "editorial/red-tee--black-cargos--untucked.webp",
+        "sha256": "d19aaf7668f70ae8d51d77b05bd73d90784f468e63536ebe9e75fc5fa5aaa3fe"
+      }
+    },
+    {
+      "path": "covers/red-tee--blue-jeans--charcoal.webp",
+      "edition": "cover",
+      "title": "Brick layers on blue",
+      "size": [
+        600,
+        800
+      ],
+      "sha256": "c4c9df786464924c1d777fc3e0d9f458630cc4492d80011620a520b84bef2ad7",
+      "previousSHA256": "c4c9df786464924c1d777fc3e0d9f458630cc4492d80011620a520b84bef2ad7",
+      "restoredFrom": {
+        "revision": "a1bf7c63080ecbd79f8e7e8c99fbf9495815b7f5",
+        "path": "public/editorial/combinations/covers/red-tee--blue-jeans--charcoal.webp",
+        "sha256": "c4c9df786464924c1d777fc3e0d9f458630cc4492d80011620a520b84bef2ad7"
+      },
+      "pairedPhoto": {
+        "path": "editorial/red-tee--blue-jeans--charcoal.webp",
+        "sha256": "04097974068f2ca09a9a337bb6665051ab24c1d21535186d08e80f28b76a483d"
+      }
+    },
+    {
+      "path": "covers/red-tee--blue-jeans--tucked.webp",
+      "edition": "cover",
+      "title": "Brick meets washed blue",
+      "size": [
+        600,
+        800
+      ],
+      "sha256": "87e058550996edf649f62397a46b719a7d68b74b7eb81f8dc49e7619b959432d",
+      "previousSHA256": "87e058550996edf649f62397a46b719a7d68b74b7eb81f8dc49e7619b959432d",
+      "restoredFrom": {
+        "revision": "a1bf7c63080ecbd79f8e7e8c99fbf9495815b7f5",
+        "path": "public/editorial/combinations/covers/red-tee--blue-jeans--tucked.webp",
+        "sha256": "87e058550996edf649f62397a46b719a7d68b74b7eb81f8dc49e7619b959432d"
+      },
+      "pairedPhoto": {
+        "path": "editorial/red-tee--blue-jeans--tucked.webp",
+        "sha256": "5c80243e044de5c5470dfca0b5d832cd88e2268731e3f6cbf6106e98c9c9f7e8"
+      }
+    },
+    {
+      "path": "covers/red-tee--blue-jeans--untucked.webp",
+      "edition": "cover",
+      "title": "Brick meets washed blue",
+      "size": [
+        600,
+        800
+      ],
+      "sha256": "e90b146c652b2506210d663a9eb6ea071160a1e26eba34273a657a04a92576b3",
+      "previousSHA256": "e90b146c652b2506210d663a9eb6ea071160a1e26eba34273a657a04a92576b3",
+      "restoredFrom": {
+        "revision": "a1bf7c63080ecbd79f8e7e8c99fbf9495815b7f5",
+        "path": "public/editorial/combinations/covers/red-tee--blue-jeans--untucked.webp",
+        "sha256": "e90b146c652b2506210d663a9eb6ea071160a1e26eba34273a657a04a92576b3"
+      },
+      "pairedPhoto": {
+        "path": "editorial/red-tee--blue-jeans--untucked.webp",
+        "sha256": "e6a306a934e2a25e60b9599dc503820369fffbe31d0b58e33b873e011b05b819"
+      }
+    },
+    {
+      "path": "covers/sand-tee--black-cargos--charcoal.webp",
+      "edition": "cover",
+      "title": "Sand under carbon",
+      "size": [
+        600,
+        800
+      ],
+      "sha256": "8eb32c2c57ccf7dbd7938f724348c7b1ebb7c6d45603e33d326bf80d8f176a1a",
+      "previousSHA256": "8eb32c2c57ccf7dbd7938f724348c7b1ebb7c6d45603e33d326bf80d8f176a1a",
+      "restoredFrom": {
+        "revision": "a1bf7c63080ecbd79f8e7e8c99fbf9495815b7f5",
+        "path": "public/editorial/combinations/covers/sand-tee--black-cargos--charcoal.webp",
+        "sha256": "8eb32c2c57ccf7dbd7938f724348c7b1ebb7c6d45603e33d326bf80d8f176a1a"
+      },
+      "pairedPhoto": {
+        "path": "editorial/sand-tee--black-cargos--charcoal.webp",
+        "sha256": "f6b48ecd18ec77398d3abdc8972e84bc34ed5f546ae3ade733da775d8a4c1339"
+      }
+    },
+    {
+      "path": "covers/sand-tee--black-cargos--tucked.webp",
+      "edition": "cover",
+      "title": "Grounded in sand",
+      "size": [
+        600,
+        800
+      ],
+      "sha256": "d82e948eaffd7167c027aedfa81f51a82ba75c466fc64b76c2d43f69ea009b1f",
+      "previousSHA256": "d82e948eaffd7167c027aedfa81f51a82ba75c466fc64b76c2d43f69ea009b1f",
+      "restoredFrom": {
+        "revision": "a1bf7c63080ecbd79f8e7e8c99fbf9495815b7f5",
+        "path": "public/editorial/combinations/covers/sand-tee--black-cargos--tucked.webp",
+        "sha256": "d82e948eaffd7167c027aedfa81f51a82ba75c466fc64b76c2d43f69ea009b1f"
+      },
+      "pairedPhoto": {
+        "path": "editorial/sand-tee--black-cargos--tucked.webp",
+        "sha256": "6a62a2ad37786f2995476364f96de8753e3fe4ff6f79ba0fae328ec2ece187d6"
+      }
+    },
+    {
+      "path": "covers/sand-tee--black-cargos--untucked.webp",
+      "edition": "cover",
+      "title": "Grounded in sand",
+      "size": [
+        600,
+        800
+      ],
+      "sha256": "df1dee78ddbe5c1b3d5b7e532cd74ee6ae6407a8412343d379c9bf0a460d7057",
+      "previousSHA256": "df1dee78ddbe5c1b3d5b7e532cd74ee6ae6407a8412343d379c9bf0a460d7057",
+      "restoredFrom": {
+        "revision": "a1bf7c63080ecbd79f8e7e8c99fbf9495815b7f5",
+        "path": "public/editorial/combinations/covers/sand-tee--black-cargos--untucked.webp",
+        "sha256": "df1dee78ddbe5c1b3d5b7e532cd74ee6ae6407a8412343d379c9bf0a460d7057"
+      },
+      "pairedPhoto": {
+        "path": "editorial/sand-tee--black-cargos--untucked.webp",
+        "sha256": "c0318aa5dcc006757e17078b874aabba40406b26b4d29fc0f9ccc5ee236aeee3"
+      }
+    },
+    {
+      "path": "covers/sand-tee--blue-jeans--charcoal.webp",
+      "edition": "cover",
+      "title": "Sand and denim",
+      "size": [
+        600,
+        800
+      ],
+      "sha256": "d4d02b2a83baa42bcbcbb03db3d80ca2aeb68a76f603f165f84cecf9961d3493",
+      "previousSHA256": "d4d02b2a83baa42bcbcbb03db3d80ca2aeb68a76f603f165f84cecf9961d3493",
+      "restoredFrom": {
+        "revision": "a1bf7c63080ecbd79f8e7e8c99fbf9495815b7f5",
+        "path": "public/editorial/combinations/covers/sand-tee--blue-jeans--charcoal.webp",
+        "sha256": "d4d02b2a83baa42bcbcbb03db3d80ca2aeb68a76f603f165f84cecf9961d3493"
+      },
+      "pairedPhoto": {
+        "path": "editorial/sand-tee--blue-jeans--charcoal.webp",
+        "sha256": "7ae3aae296e33eba75168db6bf925a47b54e02e22d499873152e25d8d56e7890"
+      }
+    },
+    {
+      "path": "covers/sand-tee--blue-jeans--tucked.webp",
+      "edition": "cover",
+      "title": "Warm sand, cool blue",
+      "size": [
+        600,
+        800
+      ],
+      "sha256": "e37c07ac6c2d4a1d8a4b361f23c5dfc873576ba7f7f89b808f17f9d222b01a09",
+      "previousSHA256": "e37c07ac6c2d4a1d8a4b361f23c5dfc873576ba7f7f89b808f17f9d222b01a09",
+      "restoredFrom": {
+        "revision": "a1bf7c63080ecbd79f8e7e8c99fbf9495815b7f5",
+        "path": "public/editorial/combinations/covers/sand-tee--blue-jeans--tucked.webp",
+        "sha256": "e37c07ac6c2d4a1d8a4b361f23c5dfc873576ba7f7f89b808f17f9d222b01a09"
+      },
+      "pairedPhoto": {
+        "path": "editorial/sand-tee--blue-jeans--tucked.webp",
+        "sha256": "61ca66380be42c7e7695228148e2e665740830b8c04ec7b44935fe39f3865ac7"
+      }
+    },
+    {
+      "path": "covers/sand-tee--blue-jeans--untucked.webp",
+      "edition": "cover",
+      "title": "Warm sand, cool blue",
+      "size": [
+        600,
+        800
+      ],
+      "sha256": "be946c66fc516e373cf7d96383b048012cfb768463b69f9ee37dfdba7bb2bae4",
+      "previousSHA256": "be946c66fc516e373cf7d96383b048012cfb768463b69f9ee37dfdba7bb2bae4",
+      "restoredFrom": {
+        "revision": "a1bf7c63080ecbd79f8e7e8c99fbf9495815b7f5",
+        "path": "public/editorial/combinations/covers/sand-tee--blue-jeans--untucked.webp",
+        "sha256": "be946c66fc516e373cf7d96383b048012cfb768463b69f9ee37dfdba7bb2bae4"
+      },
+      "pairedPhoto": {
+        "path": "editorial/sand-tee--blue-jeans--untucked.webp",
+        "sha256": "37645e7171e89b42741dffef1f6ec38681bfbc30c1bc0459d623533cd2fa0478"
+      }
+    },
+    {
+      "path": "covers/white-half-sleeve--black-cargos--tucked.webp",
+      "edition": "cover",
+      "title": "White, with intent",
+      "size": [
+        600,
+        800
+      ],
+      "sha256": "8cca20cf97d43284da80c96e6d2e024230f42535f6884d187f407df6211ab49a",
+      "previousSHA256": "8cca20cf97d43284da80c96e6d2e024230f42535f6884d187f407df6211ab49a",
+      "restoredFrom": {
+        "revision": "a1bf7c63080ecbd79f8e7e8c99fbf9495815b7f5",
+        "path": "public/editorial/combinations/covers/white-half-sleeve--black-cargos--tucked.webp",
+        "sha256": "8cca20cf97d43284da80c96e6d2e024230f42535f6884d187f407df6211ab49a"
+      },
+      "pairedPhoto": {
+        "path": "editorial/white-half-sleeve--black-cargos--tucked.webp",
+        "sha256": "808197e636bf6c5699ee23d547c3fda5fc3c38e46c33f3d636d9083421a41840"
+      }
+    },
+    {
+      "path": "covers/white-half-sleeve--black-cargos--untucked.webp",
+      "edition": "cover",
+      "title": "White, with intent",
+      "size": [
+        600,
+        800
+      ],
+      "sha256": "c32941e97dd4fa90882c6e95fd0a695ccd32176af063a250f8678accf822f5ff",
+      "previousSHA256": "c32941e97dd4fa90882c6e95fd0a695ccd32176af063a250f8678accf822f5ff",
+      "restoredFrom": {
+        "revision": "a1bf7c63080ecbd79f8e7e8c99fbf9495815b7f5",
+        "path": "public/editorial/combinations/covers/white-half-sleeve--black-cargos--untucked.webp",
+        "sha256": "c32941e97dd4fa90882c6e95fd0a695ccd32176af063a250f8678accf822f5ff"
+      },
+      "pairedPhoto": {
+        "path": "editorial/white-half-sleeve--black-cargos--untucked.webp",
+        "sha256": "959ebcd6ba4dfb6a174facbc1ecfe59cc822ec3b0e50bbe589305784dd26cc75"
+      }
+    },
+    {
+      "path": "covers/white-half-sleeve--blue-jeans--tucked.webp",
+      "edition": "cover",
+      "title": "White, wide awake",
+      "size": [
+        600,
+        800
+      ],
+      "sha256": "8e87acf17b3fcb4844170e09835919299c397c3dbf57c43287112135dde09161",
+      "previousSHA256": "8e87acf17b3fcb4844170e09835919299c397c3dbf57c43287112135dde09161",
+      "restoredFrom": {
+        "revision": "a1bf7c63080ecbd79f8e7e8c99fbf9495815b7f5",
+        "path": "public/editorial/combinations/covers/white-half-sleeve--blue-jeans--tucked.webp",
+        "sha256": "8e87acf17b3fcb4844170e09835919299c397c3dbf57c43287112135dde09161"
+      },
+      "pairedPhoto": {
+        "path": "editorial/white-half-sleeve--blue-jeans--tucked.webp",
+        "sha256": "13b33b368ae56fbde2dfe716f53e3ae236d330de3bd53546e377afc967a9503a"
+      }
+    },
+    {
+      "path": "covers/white-half-sleeve--blue-jeans--untucked.webp",
+      "edition": "cover",
+      "title": "White, wide awake",
+      "size": [
+        600,
+        800
+      ],
+      "sha256": "6f69455e477af1d0f756b64027dde9221e8cc3b7937e78a85e48f421c61f5385",
+      "previousSHA256": "6f69455e477af1d0f756b64027dde9221e8cc3b7937e78a85e48f421c61f5385",
+      "restoredFrom": {
+        "revision": "a1bf7c63080ecbd79f8e7e8c99fbf9495815b7f5",
+        "path": "public/editorial/combinations/covers/white-half-sleeve--blue-jeans--untucked.webp",
+        "sha256": "6f69455e477af1d0f756b64027dde9221e8cc3b7937e78a85e48f421c61f5385"
+      },
+      "pairedPhoto": {
+        "path": "editorial/white-half-sleeve--blue-jeans--untucked.webp",
+        "sha256": "9ef5879d644ed0ccc551ebbf9e0ea649d75a503c32e7118438bb126610a985a4"
+      }
+    },
+    {
+      "path": "covers/white-tee--black-cargos--charcoal.webp",
+      "edition": "cover",
+      "title": "Layered after hours",
+      "size": [
+        600,
+        800
+      ],
+      "sha256": "f0444911f5c2da0c624e5a14c86174b93440c5227787f30d03930f698714641f",
+      "previousSHA256": "f0444911f5c2da0c624e5a14c86174b93440c5227787f30d03930f698714641f",
+      "restoredFrom": {
+        "revision": "a1bf7c63080ecbd79f8e7e8c99fbf9495815b7f5",
+        "path": "public/editorial/combinations/covers/white-tee--black-cargos--charcoal.webp",
+        "sha256": "f0444911f5c2da0c624e5a14c86174b93440c5227787f30d03930f698714641f"
+      },
+      "pairedPhoto": {
+        "path": "editorial/white-tee--black-cargos--charcoal.webp",
+        "sha256": "5ea2274c9e6f17c899d0faa204707fba550a3fc4f79e24debeae9d5a847f70f2"
+      }
+    },
+    {
+      "path": "covers/white-tee--black-cargos--light-olive.webp",
+      "edition": "cover",
+      "title": "Olive over white",
+      "size": [
+        600,
+        800
+      ],
+      "sha256": "6b02f0ed1374d9a587b28fe6ed29e6e4e1714af3126f3b2f9c2b0b850d3f16f0",
+      "previousSHA256": "6b02f0ed1374d9a587b28fe6ed29e6e4e1714af3126f3b2f9c2b0b850d3f16f0",
+      "restoredFrom": {
+        "revision": "a1bf7c63080ecbd79f8e7e8c99fbf9495815b7f5",
+        "path": "public/editorial/combinations/covers/white-tee--black-cargos--light-olive.webp",
+        "sha256": "6b02f0ed1374d9a587b28fe6ed29e6e4e1714af3126f3b2f9c2b0b850d3f16f0"
+      },
+      "pairedPhoto": {
+        "path": "editorial/white-tee--black-cargos--light-olive.webp",
+        "sha256": "ca8bfb2638f15f70a0a03397f1896327759d96d12855868cb63b7b613d8f4143"
+      }
+    },
+    {
+      "path": "covers/white-tee--black-cargos--tucked.webp",
+      "edition": "cover",
+      "title": "Graphic, not complicated",
+      "size": [
+        600,
+        800
+      ],
+      "sha256": "4d7841b996350aa6826260bf90767b87082f23cb284512be79ea81a93eee241f",
+      "previousSHA256": "4d7841b996350aa6826260bf90767b87082f23cb284512be79ea81a93eee241f",
+      "restoredFrom": {
+        "revision": "a1bf7c63080ecbd79f8e7e8c99fbf9495815b7f5",
+        "path": "public/editorial/combinations/covers/white-tee--black-cargos--tucked.webp",
+        "sha256": "4d7841b996350aa6826260bf90767b87082f23cb284512be79ea81a93eee241f"
+      },
+      "pairedPhoto": {
+        "path": "editorial/white-tee--black-cargos--tucked.webp",
+        "sha256": "dfe3fbdfdb0d48fd7654a97fa04fd464e0a34620374429ffd152ee91a9b3b876"
+      }
+    },
+    {
+      "path": "covers/white-tee--black-cargos--untucked.webp",
+      "edition": "cover",
+      "title": "Graphic, not complicated",
+      "size": [
+        600,
+        800
+      ],
+      "sha256": "369ea0d114734c137d3affb8be35b1c9e4d404fe99a321706303d74fa33ed6ce",
+      "previousSHA256": "369ea0d114734c137d3affb8be35b1c9e4d404fe99a321706303d74fa33ed6ce",
+      "restoredFrom": {
+        "revision": "a1bf7c63080ecbd79f8e7e8c99fbf9495815b7f5",
+        "path": "public/editorial/combinations/covers/white-tee--black-cargos--untucked.webp",
+        "sha256": "369ea0d114734c137d3affb8be35b1c9e4d404fe99a321706303d74fa33ed6ce"
+      },
+      "pairedPhoto": {
+        "path": "editorial/white-tee--black-cargos--untucked.webp",
+        "sha256": "6ee0da7fd575d29f091c9336a5b6f446cde6f39b6701e6396a764579af349d26"
+      }
+    },
+    {
+      "path": "covers/white-tee--blue-jeans--charcoal.webp",
+      "edition": "cover",
+      "title": "White beneath carbon",
+      "size": [
+        600,
+        800
+      ],
+      "sha256": "b0a36df811920813fc27687a23f20f032a5a32fcc5edd64b1ecb52b881a3cb1f",
+      "previousSHA256": "b0a36df811920813fc27687a23f20f032a5a32fcc5edd64b1ecb52b881a3cb1f",
+      "restoredFrom": {
+        "revision": "a1bf7c63080ecbd79f8e7e8c99fbf9495815b7f5",
+        "path": "public/editorial/combinations/covers/white-tee--blue-jeans--charcoal.webp",
+        "sha256": "b0a36df811920813fc27687a23f20f032a5a32fcc5edd64b1ecb52b881a3cb1f"
+      },
+      "pairedPhoto": {
+        "path": "editorial/white-tee--blue-jeans--charcoal.webp",
+        "sha256": "e6b963c55d31c94e4e0bec9ab632ed1ac9744e524c82418b0107364b3c8a298b"
+      }
+    },
+    {
+      "path": "covers/white-tee--blue-jeans--light-olive.webp",
+      "edition": "cover",
+      "title": "Olive and washed blue",
+      "size": [
+        600,
+        800
+      ],
+      "sha256": "b7bf1fdb0fb255986a9feebb924dc3c807e2f4ce638f243f69eeefe2cbd729d9",
+      "previousSHA256": "b7bf1fdb0fb255986a9feebb924dc3c807e2f4ce638f243f69eeefe2cbd729d9",
+      "restoredFrom": {
+        "revision": "a1bf7c63080ecbd79f8e7e8c99fbf9495815b7f5",
+        "path": "public/editorial/combinations/covers/white-tee--blue-jeans--light-olive.webp",
+        "sha256": "b7bf1fdb0fb255986a9feebb924dc3c807e2f4ce638f243f69eeefe2cbd729d9"
+      },
+      "pairedPhoto": {
+        "path": "editorial/white-tee--blue-jeans--light-olive.webp",
+        "sha256": "79bccc4a724f1ab4e3223f683a5f54fad9fa38036dcbefb8a0e01855a3bcde3b"
+      }
+    },
+    {
+      "path": "covers/white-tee--blue-jeans--tucked.webp",
+      "edition": "cover",
+      "title": "Clean blue, clear white",
+      "size": [
+        600,
+        800
+      ],
+      "sha256": "2ae9f2f9a1e7bd5f095c197d442309b766bff7c62f3a7d2b3ed65e9bc131b805",
+      "previousSHA256": "2ae9f2f9a1e7bd5f095c197d442309b766bff7c62f3a7d2b3ed65e9bc131b805",
+      "restoredFrom": {
+        "revision": "a1bf7c63080ecbd79f8e7e8c99fbf9495815b7f5",
+        "path": "public/editorial/combinations/covers/white-tee--blue-jeans--tucked.webp",
+        "sha256": "2ae9f2f9a1e7bd5f095c197d442309b766bff7c62f3a7d2b3ed65e9bc131b805"
+      },
+      "pairedPhoto": {
+        "path": "editorial/white-tee--blue-jeans--tucked.webp",
+        "sha256": "e0ec05063acb0ed00978e9b1ba1047589d3da8d0254d3f2990c2507f9690228e"
+      }
+    },
+    {
+      "path": "covers/white-tee--blue-jeans--untucked.webp",
+      "edition": "cover",
+      "title": "Clean blue, clear white",
+      "size": [
+        600,
+        800
+      ],
+      "sha256": "ee9331f54702c4d83eca94475f08709cfe70b952303c74fbd9d2cba66834e995",
+      "previousSHA256": "ee9331f54702c4d83eca94475f08709cfe70b952303c74fbd9d2cba66834e995",
+      "restoredFrom": {
+        "revision": "a1bf7c63080ecbd79f8e7e8c99fbf9495815b7f5",
+        "path": "public/editorial/combinations/covers/white-tee--blue-jeans--untucked.webp",
+        "sha256": "ee9331f54702c4d83eca94475f08709cfe70b952303c74fbd9d2cba66834e995"
+      },
+      "pairedPhoto": {
+        "path": "editorial/white-tee--blue-jeans--untucked.webp",
+        "sha256": "d9b1df5eacb20bb8ea8e222a7c6013fa0221857a6ed1a2d667883981778082ea"
+      }
+    },
+    {
+      "path": "editorial/brown-waffle--black-cargos--charcoal.webp",
+      "edition": "clean",
+      "title": "Cocoa under carbon",
+      "size": [
+        600,
+        800
+      ],
+      "sha256": "a4e485589c39d385e7433188128d41cdd06492056764ddd9c9169f0cd4febc49",
+      "previousSHA256": "a4e485589c39d385e7433188128d41cdd06492056764ddd9c9169f0cd4febc49",
+      "restoredFrom": {
+        "revision": "a1bf7c63080ecbd79f8e7e8c99fbf9495815b7f5",
+        "path": "public/editorial/combinations/editorial/brown-waffle--black-cargos--charcoal.webp",
+        "sha256": "a4e485589c39d385e7433188128d41cdd06492056764ddd9c9169f0cd4febc49"
+      },
+      "pairedPhoto": {
+        "path": "covers/brown-waffle--black-cargos--charcoal.webp",
+        "sha256": "3773786c878e221f058ffa4abf60e8a4e698cb21c3e756e86268d9b738f1cd54"
+      }
+    },
+    {
+      "path": "editorial/brown-waffle--black-cargos--tucked.webp",
+      "edition": "clean",
+      "title": "Texture after dark",
+      "size": [
+        600,
+        800
+      ],
+      "sha256": "77ad59a2c4bbf5f37623ce63c48f56cb8b78e06788b5038ca63e2f468ce8eb05",
+      "previousSHA256": "77ad59a2c4bbf5f37623ce63c48f56cb8b78e06788b5038ca63e2f468ce8eb05",
+      "restoredFrom": {
+        "revision": "a1bf7c63080ecbd79f8e7e8c99fbf9495815b7f5",
+        "path": "public/editorial/combinations/editorial/brown-waffle--black-cargos--tucked.webp",
+        "sha256": "77ad59a2c4bbf5f37623ce63c48f56cb8b78e06788b5038ca63e2f468ce8eb05"
+      },
+      "pairedPhoto": {
+        "path": "covers/brown-waffle--black-cargos--tucked.webp",
+        "sha256": "2b2df1b75fce95746bf68e833a88bfc7e3d7608d28f14d4ba2a6a7a5cbda25f5"
+      }
+    },
+    {
+      "path": "editorial/brown-waffle--black-cargos--untucked.webp",
+      "edition": "clean",
+      "title": "Texture after dark",
+      "size": [
+        600,
+        800
+      ],
+      "sha256": "ea62518e8734a7acd96112948a250c2b504a737b623cf3bc34f0c53bcccc6fa4",
+      "previousSHA256": "ea62518e8734a7acd96112948a250c2b504a737b623cf3bc34f0c53bcccc6fa4",
+      "restoredFrom": {
+        "revision": "a1bf7c63080ecbd79f8e7e8c99fbf9495815b7f5",
+        "path": "public/editorial/combinations/editorial/brown-waffle--black-cargos--untucked.webp",
+        "sha256": "ea62518e8734a7acd96112948a250c2b504a737b623cf3bc34f0c53bcccc6fa4"
+      },
+      "pairedPhoto": {
+        "path": "covers/brown-waffle--black-cargos--untucked.webp",
+        "sha256": "23c21c7616df45efba0bb6dc6f324886e9df3d047d2a3fbddc93e51bbff0e17a"
+      }
+    },
+    {
+      "path": "editorial/brown-waffle--blue-jeans--charcoal.webp",
+      "edition": "clean",
+      "title": "Cocoa layers on blue",
+      "size": [
+        600,
+        800
+      ],
+      "sha256": "cb39247c3d8d04e29c9a8789b7f112a5080a94d8bcb0bb9d0730f80027dea458",
+      "previousSHA256": "cb39247c3d8d04e29c9a8789b7f112a5080a94d8bcb0bb9d0730f80027dea458",
+      "restoredFrom": {
+        "revision": "a1bf7c63080ecbd79f8e7e8c99fbf9495815b7f5",
+        "path": "public/editorial/combinations/editorial/brown-waffle--blue-jeans--charcoal.webp",
+        "sha256": "cb39247c3d8d04e29c9a8789b7f112a5080a94d8bcb0bb9d0730f80027dea458"
+      },
+      "pairedPhoto": {
+        "path": "covers/brown-waffle--blue-jeans--charcoal.webp",
+        "sha256": "a4df72cb8f80ba14a8007f8d9b92deda2b0939bb78f34938e3c68f2e93500d5c"
+      }
+    },
+    {
+      "path": "editorial/brown-waffle--blue-jeans--tucked.webp",
+      "edition": "clean",
+      "title": "Cocoa and washed blue",
+      "size": [
+        600,
+        800
+      ],
+      "sha256": "2796295bbc7d65d3c1da72b360cd6b3d798876ed39dcb80792eb7720cf457c08",
+      "previousSHA256": "2796295bbc7d65d3c1da72b360cd6b3d798876ed39dcb80792eb7720cf457c08",
+      "restoredFrom": {
+        "revision": "a1bf7c63080ecbd79f8e7e8c99fbf9495815b7f5",
+        "path": "public/editorial/combinations/editorial/brown-waffle--blue-jeans--tucked.webp",
+        "sha256": "2796295bbc7d65d3c1da72b360cd6b3d798876ed39dcb80792eb7720cf457c08"
+      },
+      "pairedPhoto": {
+        "path": "covers/brown-waffle--blue-jeans--tucked.webp",
+        "sha256": "fd17379db1f0305e67e45cba9ed60c180d01d3dcb55652d6abed709651e7c889"
+      }
+    },
+    {
+      "path": "editorial/brown-waffle--blue-jeans--untucked.webp",
+      "edition": "clean",
+      "title": "Cocoa and washed blue",
+      "size": [
+        600,
+        800
+      ],
+      "sha256": "1d9eeed40979c7e1d1ed8b94e9578f95df828c69e5640f483aba18fd3824a9b2",
+      "previousSHA256": "1d9eeed40979c7e1d1ed8b94e9578f95df828c69e5640f483aba18fd3824a9b2",
+      "restoredFrom": {
+        "revision": "a1bf7c63080ecbd79f8e7e8c99fbf9495815b7f5",
+        "path": "public/editorial/combinations/editorial/brown-waffle--blue-jeans--untucked.webp",
+        "sha256": "1d9eeed40979c7e1d1ed8b94e9578f95df828c69e5640f483aba18fd3824a9b2"
+      },
+      "pairedPhoto": {
+        "path": "covers/brown-waffle--blue-jeans--untucked.webp",
+        "sha256": "9c066c9cd88e9e6e32461bea8b7116c20fa6ddd66d47c18e518086ed0f38ac94"
+      }
+    },
+    {
+      "path": "editorial/charcoal-half-sleeve--black-cargos--tucked.webp",
+      "edition": "clean",
+      "title": "Carbon and cargo",
+      "size": [
+        600,
+        800
+      ],
+      "sha256": "cc6ad9d7919446e999516c3950d3f5d746eb95774c251115cbe60e27caeb08a1",
+      "previousSHA256": "cc6ad9d7919446e999516c3950d3f5d746eb95774c251115cbe60e27caeb08a1",
+      "restoredFrom": {
+        "revision": "a1bf7c63080ecbd79f8e7e8c99fbf9495815b7f5",
+        "path": "public/editorial/combinations/editorial/charcoal-half-sleeve--black-cargos--tucked.webp",
+        "sha256": "cc6ad9d7919446e999516c3950d3f5d746eb95774c251115cbe60e27caeb08a1"
+      },
+      "pairedPhoto": {
+        "path": "covers/charcoal-half-sleeve--black-cargos--tucked.webp",
+        "sha256": "b75c89e00b82be7ae270bdb7f6941e183255c35fc3b6b25496abb3c58d08a849"
+      }
+    },
+    {
+      "path": "editorial/charcoal-half-sleeve--black-cargos--untucked.webp",
+      "edition": "clean",
+      "title": "Carbon and cargo",
+      "size": [
+        600,
+        800
+      ],
+      "sha256": "2c736d79e07bacb5f2e36416aff6c74e2976d9f3f6e67dfa302ecc975547087a",
+      "previousSHA256": "2c736d79e07bacb5f2e36416aff6c74e2976d9f3f6e67dfa302ecc975547087a",
+      "restoredFrom": {
+        "revision": "a1bf7c63080ecbd79f8e7e8c99fbf9495815b7f5",
+        "path": "public/editorial/combinations/editorial/charcoal-half-sleeve--black-cargos--untucked.webp",
+        "sha256": "2c736d79e07bacb5f2e36416aff6c74e2976d9f3f6e67dfa302ecc975547087a"
+      },
+      "pairedPhoto": {
+        "path": "covers/charcoal-half-sleeve--black-cargos--untucked.webp",
+        "sha256": "ff225d7bf8747dd0761d7a349c7fd1d5685acaeb74ec02880982e97ad2faf62c"
+      }
+    },
+    {
+      "path": "editorial/charcoal-half-sleeve--blue-jeans--tucked.webp",
+      "edition": "clean",
+      "title": "Carbon on blue",
+      "size": [
+        600,
+        800
+      ],
+      "sha256": "64dee22e4cef3747484a0713d7eba50f93429845ad5c5fcc8a99c355b3834353",
+      "previousSHA256": "64dee22e4cef3747484a0713d7eba50f93429845ad5c5fcc8a99c355b3834353",
+      "restoredFrom": {
+        "revision": "a1bf7c63080ecbd79f8e7e8c99fbf9495815b7f5",
+        "path": "public/editorial/combinations/editorial/charcoal-half-sleeve--blue-jeans--tucked.webp",
+        "sha256": "64dee22e4cef3747484a0713d7eba50f93429845ad5c5fcc8a99c355b3834353"
+      },
+      "pairedPhoto": {
+        "path": "covers/charcoal-half-sleeve--blue-jeans--tucked.webp",
+        "sha256": "ea1a46716d4279a5d0d95ec479ad3762e325cfc2730dc898d7f6b246fb861a8f"
+      }
+    },
+    {
+      "path": "editorial/charcoal-half-sleeve--blue-jeans--untucked.webp",
+      "edition": "clean",
+      "title": "Carbon on blue",
+      "size": [
+        600,
+        800
+      ],
+      "sha256": "6410ff167088b1d54d2d2bde8ce1138954767a9cbd395ec0c849ae41ebd380bc",
+      "previousSHA256": "6410ff167088b1d54d2d2bde8ce1138954767a9cbd395ec0c849ae41ebd380bc",
+      "restoredFrom": {
+        "revision": "a1bf7c63080ecbd79f8e7e8c99fbf9495815b7f5",
+        "path": "public/editorial/combinations/editorial/charcoal-half-sleeve--blue-jeans--untucked.webp",
+        "sha256": "6410ff167088b1d54d2d2bde8ce1138954767a9cbd395ec0c849ae41ebd380bc"
+      },
+      "pairedPhoto": {
+        "path": "covers/charcoal-half-sleeve--blue-jeans--untucked.webp",
+        "sha256": "ace4a77454765b189ded5c15e6ff21f6c9682f7643e146e345d5719f4e0d1fe4"
+      }
+    },
+    {
+      "path": "editorial/charcoal-tee--black-cargos--charcoal.webp",
+      "edition": "clean",
+      "title": "Carbon in layers",
+      "size": [
+        600,
+        800
+      ],
+      "sha256": "742f8a396dbbc50a359d7d85d9411544a28e8121cf7c90793e8bf3b4c256ecf5",
+      "previousSHA256": "742f8a396dbbc50a359d7d85d9411544a28e8121cf7c90793e8bf3b4c256ecf5",
+      "restoredFrom": {
+        "revision": "a1bf7c63080ecbd79f8e7e8c99fbf9495815b7f5",
+        "path": "public/editorial/combinations/editorial/charcoal-tee--black-cargos--charcoal.webp",
+        "sha256": "742f8a396dbbc50a359d7d85d9411544a28e8121cf7c90793e8bf3b4c256ecf5"
+      },
+      "pairedPhoto": {
+        "path": "covers/charcoal-tee--black-cargos--charcoal.webp",
+        "sha256": "8d245267d457c161eef6e1e63f33811e70e7df658798dedbb061ce596c2e86a6"
+      }
+    },
+    {
+      "path": "editorial/charcoal-tee--black-cargos--tucked.webp",
+      "edition": "clean",
+      "title": "Charcoal in focus",
+      "size": [
+        600,
+        800
+      ],
+      "sha256": "8706da731ade5136f61bf9f8e878066218ad215147b29400ef0e999eba9439ff",
+      "previousSHA256": "8706da731ade5136f61bf9f8e878066218ad215147b29400ef0e999eba9439ff",
+      "restoredFrom": {
+        "revision": "a1bf7c63080ecbd79f8e7e8c99fbf9495815b7f5",
+        "path": "public/editorial/combinations/editorial/charcoal-tee--black-cargos--tucked.webp",
+        "sha256": "8706da731ade5136f61bf9f8e878066218ad215147b29400ef0e999eba9439ff"
+      },
+      "pairedPhoto": {
+        "path": "covers/charcoal-tee--black-cargos--tucked.webp",
+        "sha256": "9d29673eb965e979a3c521cd5392a78c781605385578f9e32a7cbece3b3ca6d9"
+      }
+    },
+    {
+      "path": "editorial/charcoal-tee--black-cargos--untucked.webp",
+      "edition": "clean",
+      "title": "Charcoal in focus",
+      "size": [
+        600,
+        800
+      ],
+      "sha256": "03b8d0e321e41dbffe20172a062601845c95143b9fc2553970afdeb79316a992",
+      "previousSHA256": "03b8d0e321e41dbffe20172a062601845c95143b9fc2553970afdeb79316a992",
+      "restoredFrom": {
+        "revision": "a1bf7c63080ecbd79f8e7e8c99fbf9495815b7f5",
+        "path": "public/editorial/combinations/editorial/charcoal-tee--black-cargos--untucked.webp",
+        "sha256": "03b8d0e321e41dbffe20172a062601845c95143b9fc2553970afdeb79316a992"
+      },
+      "pairedPhoto": {
+        "path": "covers/charcoal-tee--black-cargos--untucked.webp",
+        "sha256": "2a13dd4576387c53b6d6ab816e119a738d77e90e91a0ec0ea642c181f8b84385"
+      }
+    },
+    {
+      "path": "editorial/charcoal-tee--blue-jeans--charcoal.webp",
+      "edition": "clean",
+      "title": "Double carbon on blue",
+      "size": [
+        600,
+        800
+      ],
+      "sha256": "c3d3ef8ab4cfb657a2ef0c3cbf99aabafffdd191b0ec975b7e225601f0e851fc",
+      "previousSHA256": "c3d3ef8ab4cfb657a2ef0c3cbf99aabafffdd191b0ec975b7e225601f0e851fc",
+      "restoredFrom": {
+        "revision": "a1bf7c63080ecbd79f8e7e8c99fbf9495815b7f5",
+        "path": "public/editorial/combinations/editorial/charcoal-tee--blue-jeans--charcoal.webp",
+        "sha256": "c3d3ef8ab4cfb657a2ef0c3cbf99aabafffdd191b0ec975b7e225601f0e851fc"
+      },
+      "pairedPhoto": {
+        "path": "covers/charcoal-tee--blue-jeans--charcoal.webp",
+        "sha256": "e2badb56706c9c699e0d96e4cc5a7da439ee50bc81e678393e784de0100c19ae"
+      }
+    },
+    {
+      "path": "editorial/charcoal-tee--blue-jeans--tucked.webp",
+      "edition": "clean",
+      "title": "Slate on blue",
+      "size": [
+        600,
+        800
+      ],
+      "sha256": "4fcee02c3f0c7d680499453f2466278bc047e20ec7b347277c6c0da399cb217b",
+      "previousSHA256": "4fcee02c3f0c7d680499453f2466278bc047e20ec7b347277c6c0da399cb217b",
+      "restoredFrom": {
+        "revision": "a1bf7c63080ecbd79f8e7e8c99fbf9495815b7f5",
+        "path": "public/editorial/combinations/editorial/charcoal-tee--blue-jeans--tucked.webp",
+        "sha256": "4fcee02c3f0c7d680499453f2466278bc047e20ec7b347277c6c0da399cb217b"
+      },
+      "pairedPhoto": {
+        "path": "covers/charcoal-tee--blue-jeans--tucked.webp",
+        "sha256": "9bdad475280570b6a534abed65c4e9be71c5970a79c807136125d6e2b4912925"
+      }
+    },
+    {
+      "path": "editorial/charcoal-tee--blue-jeans--untucked.webp",
+      "edition": "clean",
+      "title": "Slate on blue",
+      "size": [
+        600,
+        800
+      ],
+      "sha256": "3bc89e88f546d86e8843d080246172f3b32b072d3bc1a4937ceed250448f2a11",
+      "previousSHA256": "3bc89e88f546d86e8843d080246172f3b32b072d3bc1a4937ceed250448f2a11",
+      "restoredFrom": {
+        "revision": "a1bf7c63080ecbd79f8e7e8c99fbf9495815b7f5",
+        "path": "public/editorial/combinations/editorial/charcoal-tee--blue-jeans--untucked.webp",
+        "sha256": "3bc89e88f546d86e8843d080246172f3b32b072d3bc1a4937ceed250448f2a11"
+      },
+      "pairedPhoto": {
+        "path": "covers/charcoal-tee--blue-jeans--untucked.webp",
+        "sha256": "cff3528659f9177697eb2e8a4a447f15832e404fcd5370cbde0336980837ee87"
+      }
+    },
+    {
+      "path": "editorial/grey-ribbed--black-cargos--charcoal.webp",
+      "edition": "clean",
+      "title": "Silver under carbon",
+      "size": [
+        600,
+        800
+      ],
+      "sha256": "6b9fbcdd52fc2c87214aaf963db220f77e1d1793c313ed728bbb01823dd4f6c3",
+      "previousSHA256": "6b9fbcdd52fc2c87214aaf963db220f77e1d1793c313ed728bbb01823dd4f6c3",
+      "restoredFrom": {
+        "revision": "a1bf7c63080ecbd79f8e7e8c99fbf9495815b7f5",
+        "path": "public/editorial/combinations/editorial/grey-ribbed--black-cargos--charcoal.webp",
+        "sha256": "6b9fbcdd52fc2c87214aaf963db220f77e1d1793c313ed728bbb01823dd4f6c3"
+      },
+      "pairedPhoto": {
+        "path": "covers/grey-ribbed--black-cargos--charcoal.webp",
+        "sha256": "f9d8d635cb4caebca12645ca987fc269d7b47ecc0620791d3ec787d8fe1254bd"
+      }
+    },
+    {
+      "path": "editorial/grey-ribbed--black-cargos--tucked.webp",
+      "edition": "clean",
+      "title": "Silver with definition",
+      "size": [
+        600,
+        800
+      ],
+      "sha256": "f5c77ec9955270328d8a32c0988b445e07af87db2e563c5ed9d6bfa07c9e05a7",
+      "previousSHA256": "f5c77ec9955270328d8a32c0988b445e07af87db2e563c5ed9d6bfa07c9e05a7",
+      "restoredFrom": {
+        "revision": "a1bf7c63080ecbd79f8e7e8c99fbf9495815b7f5",
+        "path": "public/editorial/combinations/editorial/grey-ribbed--black-cargos--tucked.webp",
+        "sha256": "f5c77ec9955270328d8a32c0988b445e07af87db2e563c5ed9d6bfa07c9e05a7"
+      },
+      "pairedPhoto": {
+        "path": "covers/grey-ribbed--black-cargos--tucked.webp",
+        "sha256": "ddcdcff92d0ba0ce352aa4436ec2e2d56f91e36d2cb02bc42f2912e7fc8ffdda"
+      }
+    },
+    {
+      "path": "editorial/grey-ribbed--black-cargos--untucked.webp",
+      "edition": "clean",
+      "title": "Silver with definition",
+      "size": [
+        600,
+        800
+      ],
+      "sha256": "1410211591613d5ce7f0ca67f9b24be09aa86d6a05295ce5e327ac84f69faa99",
+      "previousSHA256": "1410211591613d5ce7f0ca67f9b24be09aa86d6a05295ce5e327ac84f69faa99",
+      "restoredFrom": {
+        "revision": "a1bf7c63080ecbd79f8e7e8c99fbf9495815b7f5",
+        "path": "public/editorial/combinations/editorial/grey-ribbed--black-cargos--untucked.webp",
+        "sha256": "1410211591613d5ce7f0ca67f9b24be09aa86d6a05295ce5e327ac84f69faa99"
+      },
+      "pairedPhoto": {
+        "path": "covers/grey-ribbed--black-cargos--untucked.webp",
+        "sha256": "833dc2afca3c67945395dab9f357baf342172f260fa7822c8f5cbcbc401bc670"
+      }
+    },
+    {
+      "path": "editorial/grey-ribbed--blue-jeans--charcoal.webp",
+      "edition": "clean",
+      "title": "Silver layers on denim",
+      "size": [
+        600,
+        800
+      ],
+      "sha256": "085d57c90ea3986760c14b54267814a560008e6516f978ca39ea7315638e3268",
+      "previousSHA256": "085d57c90ea3986760c14b54267814a560008e6516f978ca39ea7315638e3268",
+      "restoredFrom": {
+        "revision": "a1bf7c63080ecbd79f8e7e8c99fbf9495815b7f5",
+        "path": "public/editorial/combinations/editorial/grey-ribbed--blue-jeans--charcoal.webp",
+        "sha256": "085d57c90ea3986760c14b54267814a560008e6516f978ca39ea7315638e3268"
+      },
+      "pairedPhoto": {
+        "path": "covers/grey-ribbed--blue-jeans--charcoal.webp",
+        "sha256": "e9bff9fdc819b60b1149404f49699ce5417a209e3e6c0b09056cb5b5de12fc3f"
+      }
+    },
+    {
+      "path": "editorial/grey-ribbed--blue-jeans--tucked.webp",
+      "edition": "clean",
+      "title": "Silver on blue",
+      "size": [
+        600,
+        800
+      ],
+      "sha256": "a4f731a56323729d0af45d863f54da2babf7f734d453dc2cf92638c6ea4ea647",
+      "previousSHA256": "a4f731a56323729d0af45d863f54da2babf7f734d453dc2cf92638c6ea4ea647",
+      "restoredFrom": {
+        "revision": "a1bf7c63080ecbd79f8e7e8c99fbf9495815b7f5",
+        "path": "public/editorial/combinations/editorial/grey-ribbed--blue-jeans--tucked.webp",
+        "sha256": "a4f731a56323729d0af45d863f54da2babf7f734d453dc2cf92638c6ea4ea647"
+      },
+      "pairedPhoto": {
+        "path": "covers/grey-ribbed--blue-jeans--tucked.webp",
+        "sha256": "7b0aeb944d6e8f707720e76a15843ca44f3777aaa76b4bc60c28dd7533b1fa03"
+      }
+    },
+    {
+      "path": "editorial/grey-ribbed--blue-jeans--untucked.webp",
+      "edition": "clean",
+      "title": "Silver on blue",
+      "size": [
+        600,
+        800
+      ],
+      "sha256": "f14571eb71ae11604bb5c51288d14bfe44e022ad230b68c218088c2378a83fd0",
+      "previousSHA256": "f14571eb71ae11604bb5c51288d14bfe44e022ad230b68c218088c2378a83fd0",
+      "restoredFrom": {
+        "revision": "a1bf7c63080ecbd79f8e7e8c99fbf9495815b7f5",
+        "path": "public/editorial/combinations/editorial/grey-ribbed--blue-jeans--untucked.webp",
+        "sha256": "f14571eb71ae11604bb5c51288d14bfe44e022ad230b68c218088c2378a83fd0"
+      },
+      "pairedPhoto": {
+        "path": "covers/grey-ribbed--blue-jeans--untucked.webp",
+        "sha256": "6c95affbdcd883e0b1e5985cebed0753b333ec9ae0f149affca7e08b700d09e8"
+      }
+    },
+    {
+      "path": "editorial/lilac-tee--black-cargos--charcoal.webp",
+      "edition": "clean",
+      "title": "Lilac under carbon",
+      "size": [
+        600,
+        800
+      ],
+      "sha256": "054639519de87b467e0f6e2defdac2f3c6af2848124aa9a34448587a526209c3",
+      "previousSHA256": "054639519de87b467e0f6e2defdac2f3c6af2848124aa9a34448587a526209c3",
+      "restoredFrom": {
+        "revision": "a1bf7c63080ecbd79f8e7e8c99fbf9495815b7f5",
+        "path": "public/editorial/combinations/editorial/lilac-tee--black-cargos--charcoal.webp",
+        "sha256": "054639519de87b467e0f6e2defdac2f3c6af2848124aa9a34448587a526209c3"
+      },
+      "pairedPhoto": {
+        "path": "covers/lilac-tee--black-cargos--charcoal.webp",
+        "sha256": "2799718d0b10c54663a8f1589d17df5fe135f8bdd2505ba4597801c3f1b98d93"
+      }
+    },
+    {
+      "path": "editorial/lilac-tee--black-cargos--tucked.webp",
+      "edition": "clean",
+      "title": "Lilac, sharply framed",
+      "size": [
+        600,
+        800
+      ],
+      "sha256": "be5111c2583782dcf6af6432988f027d81b2b53ae7c22508810b59aa43626462",
+      "previousSHA256": "be5111c2583782dcf6af6432988f027d81b2b53ae7c22508810b59aa43626462",
+      "restoredFrom": {
+        "revision": "a1bf7c63080ecbd79f8e7e8c99fbf9495815b7f5",
+        "path": "public/editorial/combinations/editorial/lilac-tee--black-cargos--tucked.webp",
+        "sha256": "be5111c2583782dcf6af6432988f027d81b2b53ae7c22508810b59aa43626462"
+      },
+      "pairedPhoto": {
+        "path": "covers/lilac-tee--black-cargos--tucked.webp",
+        "sha256": "21ef24bdae9314f730ba8b077147c2f2c1153dbc142784ec2c4563adf582b483"
+      }
+    },
+    {
+      "path": "editorial/lilac-tee--black-cargos--untucked.webp",
+      "edition": "clean",
+      "title": "Lilac, sharply framed",
+      "size": [
+        600,
+        800
+      ],
+      "sha256": "629c33bed9418d69d2aaae7db136cbe0a4273ceb2612ada9448e5257a4754818",
+      "previousSHA256": "629c33bed9418d69d2aaae7db136cbe0a4273ceb2612ada9448e5257a4754818",
+      "restoredFrom": {
+        "revision": "a1bf7c63080ecbd79f8e7e8c99fbf9495815b7f5",
+        "path": "public/editorial/combinations/editorial/lilac-tee--black-cargos--untucked.webp",
+        "sha256": "629c33bed9418d69d2aaae7db136cbe0a4273ceb2612ada9448e5257a4754818"
+      },
+      "pairedPhoto": {
+        "path": "covers/lilac-tee--black-cargos--untucked.webp",
+        "sha256": "9b92e12f2a92c760839c7e9d3b981f8d00996a95fd725450c32b67c6abbdbdaa"
+      }
+    },
+    {
+      "path": "editorial/lilac-tee--blue-jeans--charcoal.webp",
+      "edition": "clean",
+      "title": "Lilac layers on denim",
+      "size": [
+        600,
+        800
+      ],
+      "sha256": "3fa7339a11c74813124f7af74138315f677728b18e0e578560f7ba09192a01b6",
+      "previousSHA256": "3fa7339a11c74813124f7af74138315f677728b18e0e578560f7ba09192a01b6",
+      "restoredFrom": {
+        "revision": "a1bf7c63080ecbd79f8e7e8c99fbf9495815b7f5",
+        "path": "public/editorial/combinations/editorial/lilac-tee--blue-jeans--charcoal.webp",
+        "sha256": "3fa7339a11c74813124f7af74138315f677728b18e0e578560f7ba09192a01b6"
+      },
+      "pairedPhoto": {
+        "path": "covers/lilac-tee--blue-jeans--charcoal.webp",
+        "sha256": "fa4063f259837ab5fe1a8b1e9a5a054791fcbbd4fa2a69084df24d33187d1d21"
+      }
+    },
+    {
+      "path": "editorial/lilac-tee--blue-jeans--cloud-white.webp",
+      "edition": "clean",
+      "title": "Lilac in daylight",
+      "size": [
+        600,
+        800
+      ],
+      "sha256": "15a4b69e8ac879c77b3a2ff312ebc0c2b9e805458a6db1b22cb0e9032136ae15",
+      "previousSHA256": "15a4b69e8ac879c77b3a2ff312ebc0c2b9e805458a6db1b22cb0e9032136ae15",
+      "restoredFrom": {
+        "revision": "a1bf7c63080ecbd79f8e7e8c99fbf9495815b7f5",
+        "path": "public/editorial/combinations/editorial/lilac-tee--blue-jeans--cloud-white.webp",
+        "sha256": "15a4b69e8ac879c77b3a2ff312ebc0c2b9e805458a6db1b22cb0e9032136ae15"
+      },
+      "pairedPhoto": {
+        "path": "covers/lilac-tee--blue-jeans--cloud-white.webp",
+        "sha256": "a3d4afa3e9377262ddab628b7fdb79a5188a939b0907719b62cf50abd9de13b1"
+      }
+    },
+    {
+      "path": "editorial/lilac-tee--blue-jeans--tucked.webp",
+      "edition": "clean",
+      "title": "Pastel in motion",
+      "size": [
+        600,
+        800
+      ],
+      "sha256": "cca6388c6ae692ff5b50dcae1de92095ec1682e76652e7b510be331e209ca631",
+      "previousSHA256": "cca6388c6ae692ff5b50dcae1de92095ec1682e76652e7b510be331e209ca631",
+      "restoredFrom": {
+        "revision": "a1bf7c63080ecbd79f8e7e8c99fbf9495815b7f5",
+        "path": "public/editorial/combinations/editorial/lilac-tee--blue-jeans--tucked.webp",
+        "sha256": "cca6388c6ae692ff5b50dcae1de92095ec1682e76652e7b510be331e209ca631"
+      },
+      "pairedPhoto": {
+        "path": "covers/lilac-tee--blue-jeans--tucked.webp",
+        "sha256": "eadae6bf68875ce7fd840c1c1af3ccab53c9307924d09a6db346f08bbaa1781b"
+      }
+    },
+    {
+      "path": "editorial/lilac-tee--blue-jeans--untucked.webp",
+      "edition": "clean",
+      "title": "Pastel in motion",
+      "size": [
+        600,
+        800
+      ],
+      "sha256": "15e85ea6583ec935f8b19f4c450beca3c86d08c5bd01ce7a519c56b57545e308",
+      "previousSHA256": "15e85ea6583ec935f8b19f4c450beca3c86d08c5bd01ce7a519c56b57545e308",
+      "restoredFrom": {
+        "revision": "a1bf7c63080ecbd79f8e7e8c99fbf9495815b7f5",
+        "path": "public/editorial/combinations/editorial/lilac-tee--blue-jeans--untucked.webp",
+        "sha256": "15e85ea6583ec935f8b19f4c450beca3c86d08c5bd01ce7a519c56b57545e308"
+      },
+      "pairedPhoto": {
+        "path": "covers/lilac-tee--blue-jeans--untucked.webp",
+        "sha256": "7817e11d8ba61d411281eb2770f58d1d078b58ae6ea363f3be80e94072f6d24b"
+      }
+    },
+    {
+      "path": "editorial/olive-half-sleeve--black-cargos--tucked.webp",
+      "edition": "clean",
+      "title": "Olive with edge",
+      "size": [
+        600,
+        800
+      ],
+      "sha256": "c2f2bb4fc9b415dc1ee41331cfacb201f4d74a9fc023f98f36ae1f21611a8b73",
+      "previousSHA256": "c2f2bb4fc9b415dc1ee41331cfacb201f4d74a9fc023f98f36ae1f21611a8b73",
+      "restoredFrom": {
+        "revision": "a1bf7c63080ecbd79f8e7e8c99fbf9495815b7f5",
+        "path": "public/editorial/combinations/editorial/olive-half-sleeve--black-cargos--tucked.webp",
+        "sha256": "c2f2bb4fc9b415dc1ee41331cfacb201f4d74a9fc023f98f36ae1f21611a8b73"
+      },
+      "pairedPhoto": {
+        "path": "covers/olive-half-sleeve--black-cargos--tucked.webp",
+        "sha256": "b30cf73ff4f1c3b7a901dc175adf212d5035c0f309f0b5d97a5d7f2929a83755"
+      }
+    },
+    {
+      "path": "editorial/olive-half-sleeve--black-cargos--untucked.webp",
+      "edition": "clean",
+      "title": "Olive with edge",
+      "size": [
+        600,
+        800
+      ],
+      "sha256": "7068f4f564f3da195be32caa601247c53607c0a321f8d861033fb28fa1278497",
+      "previousSHA256": "7068f4f564f3da195be32caa601247c53607c0a321f8d861033fb28fa1278497",
+      "restoredFrom": {
+        "revision": "a1bf7c63080ecbd79f8e7e8c99fbf9495815b7f5",
+        "path": "public/editorial/combinations/editorial/olive-half-sleeve--black-cargos--untucked.webp",
+        "sha256": "7068f4f564f3da195be32caa601247c53607c0a321f8d861033fb28fa1278497"
+      },
+      "pairedPhoto": {
+        "path": "covers/olive-half-sleeve--black-cargos--untucked.webp",
+        "sha256": "2cdc7ef9dad024423c39f7935894325959a1ed65a327054763cc89db33a2424b"
+      }
+    },
+    {
+      "path": "editorial/olive-half-sleeve--blue-jeans--tucked.webp",
+      "edition": "clean",
+      "title": "Olive off duty",
+      "size": [
+        600,
+        800
+      ],
+      "sha256": "aed66b74cc6238305ee2c3a36dd48d67ee87460d36347f5991e596dfbdea4d66",
+      "previousSHA256": "aed66b74cc6238305ee2c3a36dd48d67ee87460d36347f5991e596dfbdea4d66",
+      "restoredFrom": {
+        "revision": "a1bf7c63080ecbd79f8e7e8c99fbf9495815b7f5",
+        "path": "public/editorial/combinations/editorial/olive-half-sleeve--blue-jeans--tucked.webp",
+        "sha256": "aed66b74cc6238305ee2c3a36dd48d67ee87460d36347f5991e596dfbdea4d66"
+      },
+      "pairedPhoto": {
+        "path": "covers/olive-half-sleeve--blue-jeans--tucked.webp",
+        "sha256": "a8c25d4b0c0f7daa001f9782334b21d35f7a69fc05c2f1a7f6c4477d7507a649"
+      }
+    },
+    {
+      "path": "editorial/olive-half-sleeve--blue-jeans--untucked.webp",
+      "edition": "clean",
+      "title": "Olive off duty",
+      "size": [
+        600,
+        800
+      ],
+      "sha256": "043d70bd031905a82b547ba8c1dabb7ef368d9fbdaa4e85f30489821632ebf0f",
+      "previousSHA256": "043d70bd031905a82b547ba8c1dabb7ef368d9fbdaa4e85f30489821632ebf0f",
+      "restoredFrom": {
+        "revision": "a1bf7c63080ecbd79f8e7e8c99fbf9495815b7f5",
+        "path": "public/editorial/combinations/editorial/olive-half-sleeve--blue-jeans--untucked.webp",
+        "sha256": "043d70bd031905a82b547ba8c1dabb7ef368d9fbdaa4e85f30489821632ebf0f"
+      },
+      "pairedPhoto": {
+        "path": "covers/olive-half-sleeve--blue-jeans--untucked.webp",
+        "sha256": "0e271ea9cf77a7e22ec64ebd6fb5d01004478b44e7fc2c789c34cedae80b0af4"
+      }
+    },
+    {
+      "path": "editorial/red-tee--black-cargos--charcoal.webp",
+      "edition": "clean",
+      "title": "Brick under carbon",
+      "size": [
+        600,
+        800
+      ],
+      "sha256": "b0dc94bfb77d2bdb0f0e19097aa6b48591254bbcc80f0c206866b7af18c73686",
+      "previousSHA256": "b0dc94bfb77d2bdb0f0e19097aa6b48591254bbcc80f0c206866b7af18c73686",
+      "restoredFrom": {
+        "revision": "a1bf7c63080ecbd79f8e7e8c99fbf9495815b7f5",
+        "path": "public/editorial/combinations/editorial/red-tee--black-cargos--charcoal.webp",
+        "sha256": "b0dc94bfb77d2bdb0f0e19097aa6b48591254bbcc80f0c206866b7af18c73686"
+      },
+      "pairedPhoto": {
+        "path": "covers/red-tee--black-cargos--charcoal.webp",
+        "sha256": "9b2b35be1a060a9f0d6c598c6da63bb57bdf2509a4872fb3aa26b654d56c7ab6"
+      }
+    },
+    {
+      "path": "editorial/red-tee--black-cargos--tucked.webp",
+      "edition": "clean",
+      "title": "One confident colour",
+      "size": [
+        600,
+        800
+      ],
+      "sha256": "4dc7f92f123ddc079af9b85cf1a20c86bcccebc554bc24773f57be0d1b0c225c",
+      "previousSHA256": "4dc7f92f123ddc079af9b85cf1a20c86bcccebc554bc24773f57be0d1b0c225c",
+      "restoredFrom": {
+        "revision": "a1bf7c63080ecbd79f8e7e8c99fbf9495815b7f5",
+        "path": "public/editorial/combinations/editorial/red-tee--black-cargos--tucked.webp",
+        "sha256": "4dc7f92f123ddc079af9b85cf1a20c86bcccebc554bc24773f57be0d1b0c225c"
+      },
+      "pairedPhoto": {
+        "path": "covers/red-tee--black-cargos--tucked.webp",
+        "sha256": "9beac8586b5bee882e8462d3088f3ddbe1af565ed2a910e91f37a69c80ccd75c"
+      }
+    },
+    {
+      "path": "editorial/red-tee--black-cargos--untucked.webp",
+      "edition": "clean",
+      "title": "One confident colour",
+      "size": [
+        600,
+        800
+      ],
+      "sha256": "d19aaf7668f70ae8d51d77b05bd73d90784f468e63536ebe9e75fc5fa5aaa3fe",
+      "previousSHA256": "d19aaf7668f70ae8d51d77b05bd73d90784f468e63536ebe9e75fc5fa5aaa3fe",
+      "restoredFrom": {
+        "revision": "a1bf7c63080ecbd79f8e7e8c99fbf9495815b7f5",
+        "path": "public/editorial/combinations/editorial/red-tee--black-cargos--untucked.webp",
+        "sha256": "d19aaf7668f70ae8d51d77b05bd73d90784f468e63536ebe9e75fc5fa5aaa3fe"
+      },
+      "pairedPhoto": {
+        "path": "covers/red-tee--black-cargos--untucked.webp",
+        "sha256": "d12f888c05d776024e3231cbb0a9b049fb4de13f5258db93819f4ccce5df09ae"
+      }
+    },
+    {
+      "path": "editorial/red-tee--blue-jeans--charcoal.webp",
+      "edition": "clean",
+      "title": "Brick layers on blue",
+      "size": [
+        600,
+        800
+      ],
+      "sha256": "04097974068f2ca09a9a337bb6665051ab24c1d21535186d08e80f28b76a483d",
+      "previousSHA256": "04097974068f2ca09a9a337bb6665051ab24c1d21535186d08e80f28b76a483d",
+      "restoredFrom": {
+        "revision": "a1bf7c63080ecbd79f8e7e8c99fbf9495815b7f5",
+        "path": "public/editorial/combinations/editorial/red-tee--blue-jeans--charcoal.webp",
+        "sha256": "04097974068f2ca09a9a337bb6665051ab24c1d21535186d08e80f28b76a483d"
+      },
+      "pairedPhoto": {
+        "path": "covers/red-tee--blue-jeans--charcoal.webp",
+        "sha256": "c4c9df786464924c1d777fc3e0d9f458630cc4492d80011620a520b84bef2ad7"
+      }
+    },
+    {
+      "path": "editorial/red-tee--blue-jeans--tucked.webp",
+      "edition": "clean",
+      "title": "Brick meets washed blue",
+      "size": [
+        600,
+        800
+      ],
+      "sha256": "5c80243e044de5c5470dfca0b5d832cd88e2268731e3f6cbf6106e98c9c9f7e8",
+      "previousSHA256": "5c80243e044de5c5470dfca0b5d832cd88e2268731e3f6cbf6106e98c9c9f7e8",
+      "restoredFrom": {
+        "revision": "a1bf7c63080ecbd79f8e7e8c99fbf9495815b7f5",
+        "path": "public/editorial/combinations/editorial/red-tee--blue-jeans--tucked.webp",
+        "sha256": "5c80243e044de5c5470dfca0b5d832cd88e2268731e3f6cbf6106e98c9c9f7e8"
+      },
+      "pairedPhoto": {
+        "path": "covers/red-tee--blue-jeans--tucked.webp",
+        "sha256": "87e058550996edf649f62397a46b719a7d68b74b7eb81f8dc49e7619b959432d"
+      }
+    },
+    {
+      "path": "editorial/red-tee--blue-jeans--untucked.webp",
+      "edition": "clean",
+      "title": "Brick meets washed blue",
+      "size": [
+        600,
+        800
+      ],
+      "sha256": "e6a306a934e2a25e60b9599dc503820369fffbe31d0b58e33b873e011b05b819",
+      "previousSHA256": "e6a306a934e2a25e60b9599dc503820369fffbe31d0b58e33b873e011b05b819",
+      "restoredFrom": {
+        "revision": "a1bf7c63080ecbd79f8e7e8c99fbf9495815b7f5",
+        "path": "public/editorial/combinations/editorial/red-tee--blue-jeans--untucked.webp",
+        "sha256": "e6a306a934e2a25e60b9599dc503820369fffbe31d0b58e33b873e011b05b819"
+      },
+      "pairedPhoto": {
+        "path": "covers/red-tee--blue-jeans--untucked.webp",
+        "sha256": "e90b146c652b2506210d663a9eb6ea071160a1e26eba34273a657a04a92576b3"
+      }
+    },
+    {
+      "path": "editorial/sand-tee--black-cargos--charcoal.webp",
+      "edition": "clean",
+      "title": "Sand under carbon",
+      "size": [
+        600,
+        800
+      ],
+      "sha256": "f6b48ecd18ec77398d3abdc8972e84bc34ed5f546ae3ade733da775d8a4c1339",
+      "previousSHA256": "f6b48ecd18ec77398d3abdc8972e84bc34ed5f546ae3ade733da775d8a4c1339",
+      "restoredFrom": {
+        "revision": "a1bf7c63080ecbd79f8e7e8c99fbf9495815b7f5",
+        "path": "public/editorial/combinations/editorial/sand-tee--black-cargos--charcoal.webp",
+        "sha256": "f6b48ecd18ec77398d3abdc8972e84bc34ed5f546ae3ade733da775d8a4c1339"
+      },
+      "pairedPhoto": {
+        "path": "covers/sand-tee--black-cargos--charcoal.webp",
+        "sha256": "8eb32c2c57ccf7dbd7938f724348c7b1ebb7c6d45603e33d326bf80d8f176a1a"
+      }
+    },
+    {
+      "path": "editorial/sand-tee--black-cargos--tucked.webp",
+      "edition": "clean",
+      "title": "Grounded in sand",
+      "size": [
+        600,
+        800
+      ],
+      "sha256": "6a62a2ad37786f2995476364f96de8753e3fe4ff6f79ba0fae328ec2ece187d6",
+      "previousSHA256": "6a62a2ad37786f2995476364f96de8753e3fe4ff6f79ba0fae328ec2ece187d6",
+      "restoredFrom": {
+        "revision": "a1bf7c63080ecbd79f8e7e8c99fbf9495815b7f5",
+        "path": "public/editorial/combinations/editorial/sand-tee--black-cargos--tucked.webp",
+        "sha256": "6a62a2ad37786f2995476364f96de8753e3fe4ff6f79ba0fae328ec2ece187d6"
+      },
+      "pairedPhoto": {
+        "path": "covers/sand-tee--black-cargos--tucked.webp",
+        "sha256": "d82e948eaffd7167c027aedfa81f51a82ba75c466fc64b76c2d43f69ea009b1f"
+      }
+    },
+    {
+      "path": "editorial/sand-tee--black-cargos--untucked.webp",
+      "edition": "clean",
+      "title": "Grounded in sand",
+      "size": [
+        600,
+        800
+      ],
+      "sha256": "c0318aa5dcc006757e17078b874aabba40406b26b4d29fc0f9ccc5ee236aeee3",
+      "previousSHA256": "c0318aa5dcc006757e17078b874aabba40406b26b4d29fc0f9ccc5ee236aeee3",
+      "restoredFrom": {
+        "revision": "a1bf7c63080ecbd79f8e7e8c99fbf9495815b7f5",
+        "path": "public/editorial/combinations/editorial/sand-tee--black-cargos--untucked.webp",
+        "sha256": "c0318aa5dcc006757e17078b874aabba40406b26b4d29fc0f9ccc5ee236aeee3"
+      },
+      "pairedPhoto": {
+        "path": "covers/sand-tee--black-cargos--untucked.webp",
+        "sha256": "df1dee78ddbe5c1b3d5b7e532cd74ee6ae6407a8412343d379c9bf0a460d7057"
+      }
+    },
+    {
+      "path": "editorial/sand-tee--blue-jeans--charcoal.webp",
+      "edition": "clean",
+      "title": "Sand and denim",
+      "size": [
+        600,
+        800
+      ],
+      "sha256": "7ae3aae296e33eba75168db6bf925a47b54e02e22d499873152e25d8d56e7890",
+      "previousSHA256": "7ae3aae296e33eba75168db6bf925a47b54e02e22d499873152e25d8d56e7890",
+      "restoredFrom": {
+        "revision": "a1bf7c63080ecbd79f8e7e8c99fbf9495815b7f5",
+        "path": "public/editorial/combinations/editorial/sand-tee--blue-jeans--charcoal.webp",
+        "sha256": "7ae3aae296e33eba75168db6bf925a47b54e02e22d499873152e25d8d56e7890"
+      },
+      "pairedPhoto": {
+        "path": "covers/sand-tee--blue-jeans--charcoal.webp",
+        "sha256": "d4d02b2a83baa42bcbcbb03db3d80ca2aeb68a76f603f165f84cecf9961d3493"
+      }
+    },
+    {
+      "path": "editorial/sand-tee--blue-jeans--tucked.webp",
+      "edition": "clean",
+      "title": "Warm sand, cool blue",
+      "size": [
+        600,
+        800
+      ],
+      "sha256": "61ca66380be42c7e7695228148e2e665740830b8c04ec7b44935fe39f3865ac7",
+      "previousSHA256": "61ca66380be42c7e7695228148e2e665740830b8c04ec7b44935fe39f3865ac7",
+      "restoredFrom": {
+        "revision": "a1bf7c63080ecbd79f8e7e8c99fbf9495815b7f5",
+        "path": "public/editorial/combinations/editorial/sand-tee--blue-jeans--tucked.webp",
+        "sha256": "61ca66380be42c7e7695228148e2e665740830b8c04ec7b44935fe39f3865ac7"
+      },
+      "pairedPhoto": {
+        "path": "covers/sand-tee--blue-jeans--tucked.webp",
+        "sha256": "e37c07ac6c2d4a1d8a4b361f23c5dfc873576ba7f7f89b808f17f9d222b01a09"
+      }
+    },
+    {
+      "path": "editorial/sand-tee--blue-jeans--untucked.webp",
+      "edition": "clean",
+      "title": "Warm sand, cool blue",
+      "size": [
+        600,
+        800
+      ],
+      "sha256": "37645e7171e89b42741dffef1f6ec38681bfbc30c1bc0459d623533cd2fa0478",
+      "previousSHA256": "37645e7171e89b42741dffef1f6ec38681bfbc30c1bc0459d623533cd2fa0478",
+      "restoredFrom": {
+        "revision": "a1bf7c63080ecbd79f8e7e8c99fbf9495815b7f5",
+        "path": "public/editorial/combinations/editorial/sand-tee--blue-jeans--untucked.webp",
+        "sha256": "37645e7171e89b42741dffef1f6ec38681bfbc30c1bc0459d623533cd2fa0478"
+      },
+      "pairedPhoto": {
+        "path": "covers/sand-tee--blue-jeans--untucked.webp",
+        "sha256": "be946c66fc516e373cf7d96383b048012cfb768463b69f9ee37dfdba7bb2bae4"
+      }
+    },
+    {
+      "path": "editorial/white-half-sleeve--black-cargos--tucked.webp",
+      "edition": "clean",
+      "title": "White, with intent",
+      "size": [
+        600,
+        800
+      ],
+      "sha256": "808197e636bf6c5699ee23d547c3fda5fc3c38e46c33f3d636d9083421a41840",
+      "previousSHA256": "808197e636bf6c5699ee23d547c3fda5fc3c38e46c33f3d636d9083421a41840",
+      "restoredFrom": {
+        "revision": "a1bf7c63080ecbd79f8e7e8c99fbf9495815b7f5",
+        "path": "public/editorial/combinations/editorial/white-half-sleeve--black-cargos--tucked.webp",
+        "sha256": "808197e636bf6c5699ee23d547c3fda5fc3c38e46c33f3d636d9083421a41840"
+      },
+      "pairedPhoto": {
+        "path": "covers/white-half-sleeve--black-cargos--tucked.webp",
+        "sha256": "8cca20cf97d43284da80c96e6d2e024230f42535f6884d187f407df6211ab49a"
+      }
+    },
+    {
+      "path": "editorial/white-half-sleeve--black-cargos--untucked.webp",
+      "edition": "clean",
+      "title": "White, with intent",
+      "size": [
+        600,
+        800
+      ],
+      "sha256": "959ebcd6ba4dfb6a174facbc1ecfe59cc822ec3b0e50bbe589305784dd26cc75",
+      "previousSHA256": "959ebcd6ba4dfb6a174facbc1ecfe59cc822ec3b0e50bbe589305784dd26cc75",
+      "restoredFrom": {
+        "revision": "a1bf7c63080ecbd79f8e7e8c99fbf9495815b7f5",
+        "path": "public/editorial/combinations/editorial/white-half-sleeve--black-cargos--untucked.webp",
+        "sha256": "959ebcd6ba4dfb6a174facbc1ecfe59cc822ec3b0e50bbe589305784dd26cc75"
+      },
+      "pairedPhoto": {
+        "path": "covers/white-half-sleeve--black-cargos--untucked.webp",
+        "sha256": "c32941e97dd4fa90882c6e95fd0a695ccd32176af063a250f8678accf822f5ff"
+      }
+    },
+    {
+      "path": "editorial/white-half-sleeve--blue-jeans--tucked.webp",
+      "edition": "clean",
+      "title": "White, wide awake",
+      "size": [
+        600,
+        800
+      ],
+      "sha256": "13b33b368ae56fbde2dfe716f53e3ae236d330de3bd53546e377afc967a9503a",
+      "previousSHA256": "13b33b368ae56fbde2dfe716f53e3ae236d330de3bd53546e377afc967a9503a",
+      "restoredFrom": {
+        "revision": "a1bf7c63080ecbd79f8e7e8c99fbf9495815b7f5",
+        "path": "public/editorial/combinations/editorial/white-half-sleeve--blue-jeans--tucked.webp",
+        "sha256": "13b33b368ae56fbde2dfe716f53e3ae236d330de3bd53546e377afc967a9503a"
+      },
+      "pairedPhoto": {
+        "path": "covers/white-half-sleeve--blue-jeans--tucked.webp",
+        "sha256": "8e87acf17b3fcb4844170e09835919299c397c3dbf57c43287112135dde09161"
+      }
+    },
+    {
+      "path": "editorial/white-half-sleeve--blue-jeans--untucked.webp",
+      "edition": "clean",
+      "title": "White, wide awake",
+      "size": [
+        600,
+        800
+      ],
+      "sha256": "9ef5879d644ed0ccc551ebbf9e0ea649d75a503c32e7118438bb126610a985a4",
+      "previousSHA256": "9ef5879d644ed0ccc551ebbf9e0ea649d75a503c32e7118438bb126610a985a4",
+      "restoredFrom": {
+        "revision": "a1bf7c63080ecbd79f8e7e8c99fbf9495815b7f5",
+        "path": "public/editorial/combinations/editorial/white-half-sleeve--blue-jeans--untucked.webp",
+        "sha256": "9ef5879d644ed0ccc551ebbf9e0ea649d75a503c32e7118438bb126610a985a4"
+      },
+      "pairedPhoto": {
+        "path": "covers/white-half-sleeve--blue-jeans--untucked.webp",
+        "sha256": "6f69455e477af1d0f756b64027dde9221e8cc3b7937e78a85e48f421c61f5385"
+      }
+    },
+    {
+      "path": "editorial/white-tee--black-cargos--charcoal.webp",
+      "edition": "clean",
+      "title": "Layered after hours",
+      "size": [
+        600,
+        800
+      ],
+      "sha256": "5ea2274c9e6f17c899d0faa204707fba550a3fc4f79e24debeae9d5a847f70f2",
+      "previousSHA256": "5ea2274c9e6f17c899d0faa204707fba550a3fc4f79e24debeae9d5a847f70f2",
+      "restoredFrom": {
+        "revision": "a1bf7c63080ecbd79f8e7e8c99fbf9495815b7f5",
+        "path": "public/editorial/combinations/editorial/white-tee--black-cargos--charcoal.webp",
+        "sha256": "5ea2274c9e6f17c899d0faa204707fba550a3fc4f79e24debeae9d5a847f70f2"
+      },
+      "pairedPhoto": {
+        "path": "covers/white-tee--black-cargos--charcoal.webp",
+        "sha256": "f0444911f5c2da0c624e5a14c86174b93440c5227787f30d03930f698714641f"
+      }
+    },
+    {
+      "path": "editorial/white-tee--black-cargos--light-olive.webp",
+      "edition": "clean",
+      "title": "Olive over white",
+      "size": [
+        600,
+        800
+      ],
+      "sha256": "ca8bfb2638f15f70a0a03397f1896327759d96d12855868cb63b7b613d8f4143",
+      "previousSHA256": "ca8bfb2638f15f70a0a03397f1896327759d96d12855868cb63b7b613d8f4143",
+      "restoredFrom": {
+        "revision": "a1bf7c63080ecbd79f8e7e8c99fbf9495815b7f5",
+        "path": "public/editorial/combinations/editorial/white-tee--black-cargos--light-olive.webp",
+        "sha256": "ca8bfb2638f15f70a0a03397f1896327759d96d12855868cb63b7b613d8f4143"
+      },
+      "pairedPhoto": {
+        "path": "covers/white-tee--black-cargos--light-olive.webp",
+        "sha256": "6b02f0ed1374d9a587b28fe6ed29e6e4e1714af3126f3b2f9c2b0b850d3f16f0"
+      }
+    },
+    {
+      "path": "editorial/white-tee--black-cargos--tucked.webp",
+      "edition": "clean",
+      "title": "Graphic, not complicated",
+      "size": [
+        600,
+        800
+      ],
+      "sha256": "dfe3fbdfdb0d48fd7654a97fa04fd464e0a34620374429ffd152ee91a9b3b876",
+      "previousSHA256": "dfe3fbdfdb0d48fd7654a97fa04fd464e0a34620374429ffd152ee91a9b3b876",
+      "restoredFrom": {
+        "revision": "a1bf7c63080ecbd79f8e7e8c99fbf9495815b7f5",
+        "path": "public/editorial/combinations/editorial/white-tee--black-cargos--tucked.webp",
+        "sha256": "dfe3fbdfdb0d48fd7654a97fa04fd464e0a34620374429ffd152ee91a9b3b876"
+      },
+      "pairedPhoto": {
+        "path": "covers/white-tee--black-cargos--tucked.webp",
+        "sha256": "4d7841b996350aa6826260bf90767b87082f23cb284512be79ea81a93eee241f"
+      }
+    },
+    {
+      "path": "editorial/white-tee--black-cargos--untucked.webp",
+      "edition": "clean",
+      "title": "Graphic, not complicated",
+      "size": [
+        600,
+        800
+      ],
+      "sha256": "6ee0da7fd575d29f091c9336a5b6f446cde6f39b6701e6396a764579af349d26",
+      "previousSHA256": "6ee0da7fd575d29f091c9336a5b6f446cde6f39b6701e6396a764579af349d26",
+      "restoredFrom": {
+        "revision": "a1bf7c63080ecbd79f8e7e8c99fbf9495815b7f5",
+        "path": "public/editorial/combinations/editorial/white-tee--black-cargos--untucked.webp",
+        "sha256": "6ee0da7fd575d29f091c9336a5b6f446cde6f39b6701e6396a764579af349d26"
+      },
+      "pairedPhoto": {
+        "path": "covers/white-tee--black-cargos--untucked.webp",
+        "sha256": "369ea0d114734c137d3affb8be35b1c9e4d404fe99a321706303d74fa33ed6ce"
+      }
+    },
+    {
+      "path": "editorial/white-tee--blue-jeans--charcoal.webp",
+      "edition": "clean",
+      "title": "White beneath carbon",
+      "size": [
+        600,
+        800
+      ],
+      "sha256": "e6b963c55d31c94e4e0bec9ab632ed1ac9744e524c82418b0107364b3c8a298b",
+      "previousSHA256": "e6b963c55d31c94e4e0bec9ab632ed1ac9744e524c82418b0107364b3c8a298b",
+      "restoredFrom": {
+        "revision": "a1bf7c63080ecbd79f8e7e8c99fbf9495815b7f5",
+        "path": "public/editorial/combinations/editorial/white-tee--blue-jeans--charcoal.webp",
+        "sha256": "e6b963c55d31c94e4e0bec9ab632ed1ac9744e524c82418b0107364b3c8a298b"
+      },
+      "pairedPhoto": {
+        "path": "covers/white-tee--blue-jeans--charcoal.webp",
+        "sha256": "b0a36df811920813fc27687a23f20f032a5a32fcc5edd64b1ecb52b881a3cb1f"
+      }
+    },
+    {
+      "path": "editorial/white-tee--blue-jeans--light-olive.webp",
+      "edition": "clean",
+      "title": "Olive and washed blue",
+      "size": [
+        600,
+        800
+      ],
+      "sha256": "79bccc4a724f1ab4e3223f683a5f54fad9fa38036dcbefb8a0e01855a3bcde3b",
+      "previousSHA256": "79bccc4a724f1ab4e3223f683a5f54fad9fa38036dcbefb8a0e01855a3bcde3b",
+      "restoredFrom": {
+        "revision": "a1bf7c63080ecbd79f8e7e8c99fbf9495815b7f5",
+        "path": "public/editorial/combinations/editorial/white-tee--blue-jeans--light-olive.webp",
+        "sha256": "79bccc4a724f1ab4e3223f683a5f54fad9fa38036dcbefb8a0e01855a3bcde3b"
+      },
+      "pairedPhoto": {
+        "path": "covers/white-tee--blue-jeans--light-olive.webp",
+        "sha256": "b7bf1fdb0fb255986a9feebb924dc3c807e2f4ce638f243f69eeefe2cbd729d9"
+      }
+    },
+    {
+      "path": "editorial/white-tee--blue-jeans--tucked.webp",
+      "edition": "clean",
+      "title": "Clean blue, clear white",
+      "size": [
+        600,
+        800
+      ],
+      "sha256": "e0ec05063acb0ed00978e9b1ba1047589d3da8d0254d3f2990c2507f9690228e",
+      "previousSHA256": "e0ec05063acb0ed00978e9b1ba1047589d3da8d0254d3f2990c2507f9690228e",
+      "restoredFrom": {
+        "revision": "a1bf7c63080ecbd79f8e7e8c99fbf9495815b7f5",
+        "path": "public/editorial/combinations/editorial/white-tee--blue-jeans--tucked.webp",
+        "sha256": "e0ec05063acb0ed00978e9b1ba1047589d3da8d0254d3f2990c2507f9690228e"
+      },
+      "pairedPhoto": {
+        "path": "covers/white-tee--blue-jeans--tucked.webp",
+        "sha256": "2ae9f2f9a1e7bd5f095c197d442309b766bff7c62f3a7d2b3ed65e9bc131b805"
+      }
+    },
+    {
+      "path": "editorial/white-tee--blue-jeans--untucked.webp",
+      "edition": "clean",
+      "title": "Clean blue, clear white",
+      "size": [
+        600,
+        800
+      ],
+      "sha256": "d9b1df5eacb20bb8ea8e222a7c6013fa0221857a6ed1a2d667883981778082ea",
+      "previousSHA256": "d9b1df5eacb20bb8ea8e222a7c6013fa0221857a6ed1a2d667883981778082ea",
+      "restoredFrom": {
+        "revision": "a1bf7c63080ecbd79f8e7e8c99fbf9495815b7f5",
+        "path": "public/editorial/combinations/editorial/white-tee--blue-jeans--untucked.webp",
+        "sha256": "d9b1df5eacb20bb8ea8e222a7c6013fa0221857a6ed1a2d667883981778082ea"
+      },
+      "pairedPhoto": {
+        "path": "covers/white-tee--blue-jeans--untucked.webp",
+        "sha256": "ee9331f54702c4d83eca94475f08709cfe70b952303c74fbd9d2cba66834e995"
+      }
+    }
+  ],
+  "limits": "Historical photo rollback only; historical CHAMBERE remains wrong.22 qualified newer photos held privately with their newer covers. No global uniqueness or final design acceptance claimed."
+}

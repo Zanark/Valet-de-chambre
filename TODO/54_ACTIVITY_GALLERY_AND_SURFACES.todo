@@ -1,0 +1,29 @@
+# Activity gallery, garment backing and readable controls
+
+Status: DONE
+Milestone: Distinct gallery activities and adjustable product surfaces, delivered locally
+Dependencies: Gallery-only artwork overrides, generated product imagery and existing preference/export mechanism
+Purpose: Make the four style introductions visibly distinct and the garment browsing interface easier to read without changing owned inventory or canonical outfit coverage.
+Tasks:
+- Preserve the Skater flip; generate couch/Xbox, metro/book/spectacles/handhold and flower-selection overviews using their current outfits.
+- Record image provenance and all four supplementary records in both exports.
+- Fix dark native dropdown options with opaque theme-owned popup colours and system high-contrast support.
+- Matte generated product defaults offline; control only a grainy white backing, preserving opaque garment pixels and private photo overrides.
+- Persist a keyboard-accessible transparency slider with visible storage errors.
+- Widen The pieces in desktop Preview without damaging the full portrait, explorer or narrow layouts.
+- Refresh the image-only README from qualified final application captures, adding restrained light-page text shadows.
+- Maintain the book, story journal, tracking and owned continuity; qualify and deliver the complete candidate locally.
+Acceptance criteria:
+- Four distinct activity scenes decode; variants, saved looks, scores and inventory remain unchanged.
+- Transparency endpoints affect the backing, not garment/image opacity; white clothes remain intact.
+- Native options are readable in light/dark/high contrast; preferences survive reload/export and reject invalid values.
+- The pieces uses materially more available desktop width; phone controls and independent scroll remain usable.
+- Build, domain tests and production browser suite pass; actual local bytes match the candidate.
+- Fresh README capture/render receipts identify the final source; no public deployment or human acceptance is inferred.
+Completion evidence: Build,71 domain tests and all117 production Edge cases pass against the final transparent-asset namespace;11 affected cases pass against actual5173. All582 candidate files match the served snapshot;42 HTTP identities match, including new artwork/cutouts and old garment/compiled URLs. Same listener31620 retained; entry3d38d76ce3b925eda7f2e90c76caecd5ebf271452bd861d3938db3f59eb5e655. Four supplementary gallery records leave57 canonical combinations unchanged. Private receipts are in ignored .local/activity-refinements. BookS72/journal78-v60 maintained; frozen PDFs unchanged. Fresh README was already captured/reviewed before the owner's later explicit instruction to defer further README work. No human acceptance, commit/push or public release inferred.
+Completion log:
+- 2026-12-19 - Resume after the owner reports a battery shutdown; restore the preserved local snapshot and verify HTTP200. Keep source development isolated from that host.
+- 2026-12-19,01:23 IST - Publish the qualified candidate to the protected local snapshot, assets before atomic entry switch. Preserve565 prior non-entry files byte-exact. Three new activity scenes, backing-only grain/transparency, readable native dropdowns and wider pieces delivered.
+- 2026-12-19 - Owner reports not seeing the changes and explicitly prioritizes application work over README. Pause further README work; independently verify localhost and127.0.0.1, both root and Pages path, return the new entry/bundles. Actual-local11 checks pass. An already-open tab needs a reload; do not drive or restart the owner's browser.
+
+GitHub issue: https://github.com/Zanark/Valet-de-chambre/issues/53

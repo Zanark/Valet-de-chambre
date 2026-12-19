@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2026-12-19",
+  "role": "style-overview-only",
+  "styleId": "texture",
+  "outfit": { "topId": "brown-waffle", "bottomId": "black-cargos" },
+  "image": "editorial/styles/henley-metro-cargo-v2.webp",
+  "size": [1086, 1448],
+  "bytes": 344986,
+  "sha256": "6fd657d0097b59162f23e87a20f1dd0f3f35b5f3914d3ced510e73d52ae9f944",
+  "generatedOriginalSHA256": "f911edefb4ab94deeca8e44ba940b944d30e123baf824c109d7bd64f36d1bb3e",
+  "cargoReferenceSHA256": "dd4ef1e63ef63171ab089e1e32d6c954d16c9dd8b08d222bc5408c68d8e86f38",
+  "method": "Reference-conditioned single standalone native3:4 photograph. Whole native frame encoded without enlargement, cropping or lettering.",
+  "review": "Generated output inspected: one outer upper-thigh patch pocket on each visible leg and no knee/calf pocket rows; tucked brown waffle Henley, spectacles, one-handed book, overhead handhold, metro setting, complete head/body/shoes retained.",
+  "limits": "Fictional adult editorial and approximate clothing, not exact garment reproduction, physical fit or human acceptance. Book and spectacles are props, not inventory. Gallery-only alternate; canonical clean/cover pairs and other cargo images remain separate."
+}

@@ -1,12 +1,19 @@
 import publishedRevisions from './editorial-image-revisions.json' with { type: 'json' };
+import qualityEdition from './editorial-quality.json' with { type: 'json' };
+import brandEdition from './editorial-brand.json' with { type: 'json' };
 
 const revisions: Record<string, string> = publishedRevisions;
+const replacements: Record<string, { path: string; sha256: string }> = { ...brandEdition.assets, ...qualityEdition.assets };
 
 export function editorialPath(name: string): string {
-  return `editorial/${name}.${name === 'olive-cargos' || name === 'light-grey-jeans' || name === 'deep-charcoal-cargos' ? 'svg' : 'webp'}`;
+  return replacements[name]?.path ?? `editorial/${name}.${name === 'olive-cargos' || name === 'light-grey-jeans' || name === 'deep-charcoal-cargos' ? 'svg' : 'webp'}`;
+}
+
+export function editorialRevision(name: string): string | undefined {
+  return replacements[name]?.sha256.slice(0, 12) ?? revisions[name];
 }
 
 export function editorialAsset(name: string): string {
-  const revision = revisions[name];
+  const revision = editorialRevision(name);
   return `${import.meta.env.BASE_URL}${editorialPath(name)}${revision ? `?v=${revision}` : ''}`;
 }

@@ -1,0 +1,17 @@
+{
+  "receipt": "public/editorial/quality/v1/render.json",
+  "assets": {
+    "combinations/editorial/lilac-tee--blue-jeans--untucked": {
+      "path": "editorial/quality/v1/pastel-clean.webp",
+      "sha256": "b30cbc93a6891cd705299e32de82238b5c6c60a08b2977374cc1f9c74a477038",
+      "width": 1086,
+      "height": 1448
+    },
+    "combinations/covers/lilac-tee--blue-jeans--untucked": {
+      "path": "editorial/quality/v1/pastel-cover.webp",
+      "sha256": "2bb32f4f1bfb5f61d2176f1ba1bc788f5febd8c7f46b790f6d4055b70ae804de",
+      "width": 1086,
+      "height": 1448
+    }
+  }
+}

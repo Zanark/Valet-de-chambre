@@ -1,0 +1,24 @@
+# Wallpaper transition continuity
+
+Status: DONE
+Milestone: Outfit colour changes remain smooth across the wallpaper and clear garment backgrounds
+Dependencies: Preview palette sampler, garment wallpaper windows and protected localhost
+Purpose: Remove the frame-boundary flash without disabling palette interpolation, drift, grain or transparency.
+Tasks:
+- Reproduce colour continuity across main wallpaper and visible garment windows during outfit changes.
+- Synchronize transition copies before paint, including interrupted and newly pending transitions.
+- Preserve on-demand geometry updates, local palette caching and accessibility policies.
+- Add a regression for rendering-boundary updates, rapid outfit changes and both themes.
+- Run required gates and deliver qualified assets to the existing localhost without restarting its owner.
+- Maintain technical explanation, story journal and actual issue/Project tracking.
+Acceptance criteria:
+- Visible garment windows never show the final target before the main wallpaper interpolates to it.
+- The existing4.666667-second colour transition,54-second drift and backing controls remain available.
+- Existing loading/failure/reduced-motion/forced-colour behavior and private records are unchanged.
+- Build, domain/full browser and actual-local regressions pass; no new image generation or public release.
+Completion evidence: Rendering-boundary regression fails the old build with green copies versus unchanged brown main colours. Immediate mutation-phase synchronization and held pending-copy time/fill remove that gap while retaining batched geometry, actual browser transitions and shared textures. Build,75 domain and all126 production Edge cases pass; eight actual5173 cases cover continuity, pixel alignment, motion/media, late decode, failure and private-backup boundaries. Atomic05:44:45 switch verifies650 candidate files/six HTTP identities and preserves663 older non-entry files on unchanged owner31620. Entry4c2caf7709bdef8905320796650aa4347b58322b19f3660ab2b8756e7c35745b; JS index-DFZ7GbFO.js, unchanged CSS index-nWJKPNJN.css. Receipts under ignored .local/flicker. No new human visual acceptance, image work, README/frozen edition renewal or public release.
+Completion log:
+- 2026-12-19,05:22:27.517+05:30 - Owner reports wallpaper flicker as outfit-derived gradient colours change.
+- 2026-12-19,05:45:46.1490317+05:30 - Complete126 production/eight actual-local passes; original server/browser/private state retained. Initial invalid missing-outfit fixture compared zero windows; a normal-timing old-build pass was insufficient. Deterministic rendering-boundary failure then passes on the fix. Existing pixel case initially failed during selected-photo loading, passed unchanged focused/full/actual-local runs; no weakened thresholds. BookS80/85-scene v67 journal maintained; isolated candidate helper stopped.
+
+GitHub issue: https://github.com/Zanark/Valet-de-chambre/issues/59

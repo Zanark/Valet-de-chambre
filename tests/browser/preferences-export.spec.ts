@@ -96,6 +96,42 @@ test('one private handoff combines exact ratings, saves, favourite wear, every p
   expect(result.outfitChoices).toHaveLength(517);
   expect(result.outfitChoices.find((look: { key: string }) => look.key === a).fashionAssessment.reference).toBe(false);
   expect(result.assessmentRubric).toHaveLength(5);
+  expect(result.imageCoverage.summary).toMatchObject({
+    styledPhotoTarget: 205, availablePhotos: 57, missingPhotos: 148,
+    supportedStyledCombinations: 142, missingWithinApp: 85, requiresAppSupport: 63,
+  });
+  expect(result.imageCoverage.combinations).toHaveLength(205);
+  expect(result.imageCoverage.styleOverviewImages).toHaveLength(4);
+  expect(result.imageCoverage.styleOverviewImages).toEqual(expect.arrayContaining([
+    expect.objectContaining({
+      styleId: 'grunge',
+      coverageKey: 'sand-tee--charcoal-half-sleeve--black-cargos--layered',
+      image: expect.objectContaining({
+        repositoryPath: 'public/editorial/styles/skater-flip-cargo-v2.webp',
+        webPath: 'editorial/styles/skater-flip-cargo-v2.webp',
+      }),
+    }),
+    ...[
+      ['minimal', 'full-sleeve-flowers-denim', 'lilac-tee--blue-jeans--tucked'],
+      ['texture', 'henley-metro-cargo-v2', 'brown-waffle--black-cargos--tucked'],
+      ['oversized-half-sleeve', 'half-sleeve-gaming-cargo-v2', 'charcoal-half-sleeve--black-cargos--tucked'],
+    ].map(([styleId, name, coverageKey]) => expect.objectContaining({
+      styleId, coverageKey, image: expect.objectContaining({ webPath: `editorial/styles/${name}.webp` }),
+    })),
+  ]));
+  expect(result.imageCoverage.combinations.find((item: { key: string }) => item.key === 'red-tee--white-half-sleeve--black-cargos--layered')).toMatchObject({
+    supportedByApp: false, missingReason: 'composition-not-supported', images: null,
+  });
+  const covered = result.imageCoverage.combinations.find((item: { key: string }) => item.key === 'grey-ribbed--charcoal-half-sleeve--black-cargos--layered');
+  expect(covered.privateOutfitKeys).toEqual(expect.arrayContaining([a, b]));
+  const repaired = result.imageCoverage.combinations.find((item: { key: string }) => item.key === 'lilac-tee--blue-jeans--untucked');
+  expect(repaired.images.clean.webPath).toBe('editorial/quality/v1/pastel-clean.webp');
+  expect(repaired.images.cover.webPath).toBe('editorial/quality/v1/pastel-cover.webp');
+  for (const image of [covered.images.clean, covered.images.cover, repaired.images.clean, repaired.images.cover, ...result.imageCoverage.styleOverviewImages.map((overview: { image: { webPath: string; revision: string } }) => overview.image)]) {
+    const response = await page.request.get(`${image.webPath}?v=${image.revision}`);
+    expect(response.ok()).toBe(true);
+    expect(response.headers()['content-type']).toContain('image/webp');
+  }
   expect(JSON.stringify(result)).not.toContain('outside-valet-fixture');
   expect(JSON.stringify(result)).not.toContain('UNSUBMITTED-PHOTO-CONTENTS');
   await expect(page.locator('#export-status')).toContainText('Download requested');
@@ -105,6 +141,15 @@ test('one private handoff combines exact ratings, saves, favourite wear, every p
   expect(withPhotos.privacy.omittedPhotoKeys).toEqual([]);
   expect(await stored(page)).toEqual(before);
   expect(await page.evaluate(() => localStorage.getItem('valet-wardrobe-v1'))).toBe(mainBefore);
+  await page.getByRole('button', { name: 'Close export', exact: true }).click();
+  await click(page, page.locator('[data-nav="saved"]:visible').first());
+  const savedPending = page.waitForEvent('download');
+  await click(page, page.locator('#export-looks'));
+  const savedDownload = await savedPending, savedPath = await savedDownload.path();
+  if (!savedPath) throw new Error('No Saved-outfits download.');
+  const savedExport = JSON.parse(await readFile(savedPath, 'utf8'));
+  expect(savedExport.outfits).toHaveLength(2);
+  expect(savedExport.imageCoverage).toEqual(result.imageCoverage);
 });
 
 test('visit-only choices export with storage warnings, while a failed download reports an error without claiming completion', async ({ page }) => {

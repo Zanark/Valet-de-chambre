@@ -1,0 +1,30 @@
+# Reference-pose Skater gallery thumbnail
+
+Status: DONE
+Milestone: Gallery-only airborne flip in an outdoor skate park
+Dependencies: Owner-selected Skater overview outfit, editorial revision URLs and owned image-coverage export
+Purpose: Preserve the charcoal-over-sand/black-cargo outfit while replacing only its Skater gallery introduction with the supplied airborne-flip pose and outdoor setting.
+Tasks:
+- Retain the rejected indoor crouched-ollie attempt privately and exclude it from delivery.
+- Use both supplied references with distinct roles: original outfit/model and airborne pose/low camera angle; honour the later explicit skate-park background.
+- Publish one uncropped full-body/complete-board WebP with truthful source/provenance and revision.
+- Scope the alternate to the style overview; preserve canonical pairs, selected variants, Full-sleeve portrait, scores and private keys.
+- Export the supplementary image separately without counting another covered combination or adding a skateboard to inventory.
+- Qualify production and actual local delivery without restarting the active host or driving the owner's browser.
+- Maintain the source book, story journal, tracking and owned continuity; preserve frozen outputs and public-release boundary.
+Acceptance criteria:
+- Skater's overview loads the new600x800 outdoor flip photograph; full body and complete skateboard stay visible.
+- The sand inner, charcoal outer, black cargos and white shoes remain the pictured outfit, with generated-fidelity limits explicit.
+- White-over-lilac denim remains inside variants; overview browsing/reload does not change exact outfit previews.
+- Fifteen owned garments,205 styled targets,57 covered/148 missing and114 canonical pair files remain unchanged.
+- Both exports record the supplementary image; the rejected room image is not served.
+- Build, domain and production browser checks pass; actual local bytes and affected flows agree with the qualified candidate.
+- No invented human acceptance, global pose/spelling completion, commit/push or public deployment.
+Completion evidence: Build70 domain cases pass. Full production run has113 passes and one obsolete canonical-only overview-path assertion; the corrected seven affected production cases and seven actual5173 cases pass. All560 candidate files and actual HTTP entry/compiled assets match the promoted snapshot; old compiled URLs retained. Source book/S71 and journal78/v60 record the rejected draft, corrected image and actual check boundaries. Frozen PDFs/public release and human appearance acceptance remain separate.
+Completion log:
+- 2026-12-18,18:48 IST - Owner asks to keep the current charcoal-over-sand outfit but add a full-body skateboard trick to the Skater gallery thumbnail.
+- 2026-12-18 - Owner rejects the first indoor crouched ollie, supplies an airborne flip reference, then explicitly requests an outdoor skate park. These later request times are not invented.
+- 2026-12-18,19:00 IST - Convert the second reference-conditioned output proportionally to600x800 without cropping; preserve rejected originals privately. New WebP78108bytes, SHA2568a45a8fa89032a31308717382c58891fdf0b4d2ccd217b4a671f386500de001e. Only automatic generated-tool output visually inspected; no renewed catalogue-wide or human acceptance.
+- 2026-12-19,01:01 IST - Recover the interrupted closure from surviving qualification and actual-local logs, without rerunning seven already-passed checks. Local host restored after battery shutdown; original completed build identity remains unchanged. New activity refinements are separately tracked in54.
+
+GitHub issue: https://github.com/Zanark/Valet-de-chambre/issues/52

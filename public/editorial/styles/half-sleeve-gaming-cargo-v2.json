@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2026-12-19",
+  "role": "style-overview-only",
+  "styleId": "oversized-half-sleeve",
+  "outfit": { "topId": "charcoal-half-sleeve", "bottomId": "black-cargos", "tuck": "tucked" },
+  "image": "editorial/styles/half-sleeve-gaming-cargo-v2.webp",
+  "size": [1086, 1448],
+  "bytes": 403996,
+  "sha256": "21cf91714fb804da0c4e5e5edda88e053da2daee30f499d9291c57a670536732",
+  "generatedOriginalSHA256": "2dc15c018656551940b3a6090e2a65e1d49d5a3e99ab378500ef49cbb87d5ba9",
+  "cargoReferenceSHA256": "dd4ef1e63ef63171ab089e1e32d6c954d16c9dd8b08d222bc5408c68d8e86f38",
+  "method": "Reference-conditioned single standalone native3:4 photograph. Whole native frame encoded without enlargement, cropping or lettering.",
+  "review": "Generated output inspected: simple outer-thigh patch, plain lower legs without stacked pockets; charcoal waffle half sleeves and seated couch gaming with a recognizable Xbox-style controller in both hands; complete head/body/both shoes.",
+  "limits": "Fictional adult editorial and approximate clothing, not exact garment reproduction, controller accuracy, physical fit or human acceptance. Props are not inventory. Gallery-only alternate; canonical clean/cover pairs and other cargo images remain separate."
+}

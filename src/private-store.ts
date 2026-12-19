@@ -65,6 +65,19 @@ export async function writeLife(next: LifeState, expected: number, replace = fal
   } finally { db.close(); }
 }
 
+export function photoColors(source: CanvasImageSource): string[] {
+  const sample = document.createElement('canvas'); sample.width = 32; sample.height = 32;
+  const small = sample.getContext('2d', { willReadFrequently: true });
+  if (!small) throw new Error('Local palette processing is unavailable.');
+  small.drawImage(source, 0, 0, 32, 32);
+  const pixels = small.getImageData(0, 0, 32, 32).data, buckets = new Map<string, number>();
+  for (let i = 0; i < pixels.length; i += 4) {
+    const color = '#' + [pixels[i], pixels[i + 1], pixels[i + 2]].map(n => Math.min(255, Math.round(n / 32) * 32).toString(16).padStart(2, '0')).join('');
+    buckets.set(color, (buckets.get(color) ?? 0) + 1);
+  }
+  return [...buckets].sort((a, b) => b[1] - a[1]).slice(0, 5).map(([color]) => color);
+}
+
 export async function preparePhoto(file: File): Promise<{ data: string; colors: string[] }> {
   if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type) || file.size > 12 * 1024 * 1024) {
     throw new Error('Choose a JPEG, PNG or WebP under 12 MB. SVG and other formats are not accepted.');
@@ -83,16 +96,7 @@ export async function preparePhoto(file: File): Promise<{ data: string; colors: 
     let data = canvas.toDataURL('image/jpeg', .84);
     if (data.length > 900_000) data = canvas.toDataURL('image/jpeg', .65);
     if (data.length > 900_000) throw new Error('This photo remains too large after compression. Choose a smaller image.');
-    const sample = document.createElement('canvas'); sample.width = 32; sample.height = 32;
-    const small = sample.getContext('2d');
-    if (!small) throw new Error('Local palette processing is unavailable.');
-    small.drawImage(canvas, 0, 0, 32, 32);
-    const pixels = small.getImageData(0, 0, 32, 32).data, buckets = new Map<string, number>();
-    for (let i = 0; i < pixels.length; i += 4) {
-      const color = '#' + [pixels[i], pixels[i + 1], pixels[i + 2]].map(n => Math.min(255, Math.round(n / 32) * 32).toString(16).padStart(2, '0')).join('');
-      buckets.set(color, (buckets.get(color) ?? 0) + 1);
-    }
-    return { data, colors: [...buckets].sort((a, b) => b[1] - a[1]).slice(0, 5).map(([color]) => color) };
+    return { data, colors: photoColors(canvas) };
   } finally { bitmap.close(); }
 }
 

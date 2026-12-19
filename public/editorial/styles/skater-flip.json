@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2026-12-18T18:59:08.351455+05:30",
+  "role": "style-overview-only",
+  "styleId": "grunge",
+  "outfit": {
+    "topId": "sand-tee",
+    "bottomId": "black-cargos",
+    "layered": true,
+    "shortSleeveColor": "charcoal"
+  },
+  "image": "editorial/styles/skater-flip.webp",
+  "size": [
+    600,
+    800
+  ],
+  "bytes": 78108,
+  "sha256": "8a45a8fa89032a31308717382c58891fdf0b4d2ccd217b4a671f386500de001e",
+  "clothingReferenceSHA256": "0d102bacd487aea6a606a327c75fabcab04d9716e7d6f4e6ab20eac692a4c389",
+  "poseReferenceSHA256": "6eac596dddbde3aad0a1d9a3d2c653a8d46772aa965b1d655628de6bd67c7569",
+  "generatedOriginalSHA256": "10425279c1ca6ee19ab054582a7bb4b07568f61a2c2d4c2310a99062ec9b06da",
+  "method": "Reference-conditioned generation using the supplied original outfit/model and separate airborne-flip pose, with the later explicitly requested outdoor skate park. Proportional full-frame downsampling only; no crop or typography.",
+  "review": "Single generated tool output inspected: whole adult model including raised hand, both shoes and complete skateboard visible; low camera angle, airborne flip with feet separated from board; actual outdoor skate park. Charcoal-over-sand layering, black cargos and white shoes retained approximately. No catalogue-wide or human acceptance claimed.",
+  "supersedes": "First indoor crouched-ollie candidate explicitly rejected by the owner; never published to the active site. Rejected originals/receipt retained privately, not offered as active art.",
+  "limits": "Generated approximation, not pixel-identical garments, personal likeness or fit. Skateboard is a styling prop, not owned inventory. Canonical clean/cover pair and all clothing variants unchanged."
+}

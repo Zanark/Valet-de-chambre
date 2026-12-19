@@ -7,9 +7,11 @@ import './tools.css';
 import { ScreenPager } from './screen-pager';
 import { captureFormDrafts } from './preferences-export';
 import { editorialAsset } from './editorial-assets';
+import { garmentImageName } from './garment-art';
+import { colourContexts, colourGuideView, type ColourContext } from './colour-guide';
 
 const escape = (v: string): string => v.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
-const tabs = { board: 'Outfit board', diary: 'Wear diary', daily: 'Daily assistant', inspiration: 'Recreate a look', capsule: 'Travel capsule', purchase: 'Buy or skip?' };
+const tabs = { board: 'Outfit board', diary: 'Wear diary', daily: 'Daily assistant', inspiration: 'Recreate a look', capsule: 'Travel capsule', purchase: 'Buy or skip?', colour: 'Colour guide' };
 type Tab = keyof typeof tabs;
 type CapsuleResult = ReturnType<typeof buildCapsule>;
 const field = (data: FormData, name: string): string => String(data.get(name) ?? '').trim();
@@ -23,6 +25,7 @@ const action = (name: string, label: string, id = ''): string => `<button class=
 export class WardrobeTools {
   private state = initialLife();
   private tab: Tab = 'board';
+  private colourContext: ColourContext = 'casual';
   private ready = false;
   private ratingsReadable = false;
   private canSave = false;
@@ -78,6 +81,9 @@ export class WardrobeTools {
       const input = event.target as HTMLInputElement;
       if (input.id === 'tool-picker' && input.value in tabs) {
         this.tab = input.value as Tab; this.screen = 0; this.render(); return;
+      }
+      if (input.id === 'colour-context' && input.value in colourContexts) {
+        this.colourContext = input.value as ColourContext; this.screen = 0; this.render(); return;
       }
       if (input.dataset.laundry) void this.run(async () => {
         const next = structuredClone(this.state), id = input.dataset.laundry!;
@@ -243,7 +249,7 @@ export class WardrobeTools {
   }
   private photo(id: string, alt: string): string {
     const data = this.photoFor(id);
-    return `<span class="tool-image image-frame"><img src="${data ?? editorialAsset(id)}" alt="${escape(alt)}" loading="lazy"><span class="image-failure" hidden>Image unavailable. ${escape(alt)}</span></span>`;
+    return `<span class="tool-image image-frame${!data && wardrobe.some(garment => garment.id === id) ? ' garment-product' : ''}"><img src="${data ?? editorialAsset(garmentImageName(id))}" alt="${escape(alt)}" loading="lazy"><span class="image-failure" hidden>Image unavailable. ${escape(alt)}</span></span>`;
   }
   private look(look: Outfit): string {
     return `<div class="tool-look">${[look.topId, look.bottomId].map(id => `<figure>${this.photo(id, getGarment(id).name)}<figcaption>${escape(getGarment(id).name)}<small>${this.photoFor(id) ? 'Your local photo' : 'Generated approximation'}</small></figcaption></figure>`).join('')}</div>${this.scores(look)}${outfitUsesReference(look) ? '<p class="small-muted">Historical reference / not an owned outfit identity.</p>' : describeOutfit(look).status !== 'recommended' ? '<p class="small-muted">Manual study / not a current recommendation.</p>' : ''}`;
@@ -331,9 +337,10 @@ export class WardrobeTools {
     const content = this.ready ? ({
       board: () => this.boardView(), diary: () => this.diaryView(), daily: () => this.dailyView(),
       inspiration: () => this.inspirationView(), capsule: () => this.capsuleView(), purchase: () => this.purchaseView(),
+      colour: () => colourGuideView(this.colourContext),
     }[this.tab])() : '<p role="status">Opening your private wardrobe tools...</p>';
     this.root.setAttribute('aria-busy', String(this.busy || !this.ready));
-    this.root.innerHTML = `<header class="tools-heading"><p class="eyebrow">THE PRACTICAL EDITION / SIX WAYS TO WEAR MORE</p><h2>Your wardrobe,<br><em>in practice.</em></h2><p>No paid API. No new account. No photos sent to a service. The existing fictional editorials stay fixed; actual garment and wearing photographs come from you.</p></header><nav class="tool-tabs" aria-label="Wardrobe tools">${Object.entries(tabs).map(([id, label]) => `<button data-tool="${id}" aria-pressed="${id === this.tab}" ${!this.ready ? 'disabled' : ''}>${label}</button>`).join('')}</nav><p class="notice" role="status" ${this.notice ? '' : 'hidden'}>${escape(this.notice)}</p><p class="tool-error" role="alert" ${this.error ? '' : 'hidden'}>${escape(this.error)}</p><p class="tool-message" role="status" ${this.message ? '' : 'hidden'}>${escape(this.message)}</p><div class="tool-content" id="tool-${this.tab}">${content}</div><details class="tool-details"><summary>Private backup, restore and storage limits</summary><p>These tools use this browser's IndexedDB. They do not sync across devices and can be lost when browser data is cleared. Keep a backup. Up to 40 photos (JPEG/PNG/WebP input, 12 MB and 32 MP each), resized locally to 1,200 pixels and recompressed without original metadata. Capacity also depends on browser quota. Export includes personal images: keep it private. Existing Saved outfits have their separate export.</p><div class="tool-actions">${action('backup', 'Download private tools backup')}</div><form id="restore-form" class="tool-form"><label>Private tools backup file<input name="backup" type="file" accept="application/json,.json" required></label><label class="tool-check"><input name="confirm" type="checkbox" required> Replace this browser's private tools data with this backup (existing Saved outfits and theme are not replaced).</label><button class="secondary-button">Restore private tools backup</button></form></details>`;
+    this.root.innerHTML = `<header class="tools-heading"><p class="eyebrow">THE PRACTICAL EDITION / SEVEN WAYS TO WEAR MORE</p><h2>Your wardrobe,<br><em>in practice.</em></h2><p>No paid API. No new account. No photos sent to a service. The existing fictional editorials stay fixed; actual garment and wearing photographs come from you.</p></header><nav class="tool-tabs" aria-label="Wardrobe tools">${Object.entries(tabs).map(([id, label]) => `<button data-tool="${id}" aria-pressed="${id === this.tab}" ${!this.ready ? 'disabled' : ''}>${label}</button>`).join('')}</nav><p class="notice" role="status" ${this.notice ? '' : 'hidden'}>${escape(this.notice)}</p><p class="tool-error" role="alert" ${this.error ? '' : 'hidden'}>${escape(this.error)}</p><p class="tool-message" role="status" ${this.message ? '' : 'hidden'}>${escape(this.message)}</p><div class="tool-content" id="tool-${this.tab}">${content}</div><details class="tool-details"><summary>Private backup, restore and storage limits</summary><p>These tools use this browser's IndexedDB. They do not sync across devices and can be lost when browser data is cleared. Keep a backup. Up to 40 photos (JPEG/PNG/WebP input, 12 MB and 32 MP each), resized locally to 1,200 pixels and recompressed without original metadata. Capacity also depends on browser quota. Export includes personal images: keep it private. Existing Saved outfits have their separate export.</p><div class="tool-actions">${action('backup', 'Download private tools backup')}</div><form id="restore-form" class="tool-form"><label>Private tools backup file<input name="backup" type="file" accept="application/json,.json" required></label><label class="tool-check"><input name="confirm" type="checkbox" required> Replace this browser's private tools data with this backup (existing Saved outfits and theme are not replaced).</label><button class="secondary-button">Restore private tools backup</button></form></details>`;
     this.combinationDetails();
     for (const draft of drafts) for (const field of draft.fields) {
       const input = this.root.querySelector<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>(`#${CSS.escape(draft.id)} [name="${CSS.escape(field.name)}"]`);

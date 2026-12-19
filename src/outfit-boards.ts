@@ -1,0 +1,109 @@
+import { editorialAsset } from './editorial-assets';
+import { garmentImageName } from './garment-art';
+import { outfitImageCoverage } from './outfit-image-coverage';
+import { getGarment, outfitGarmentIds, outfitTuck, type Outfit } from './wardrobe';
+
+export type OutfitBoardRecipe = ReturnType<typeof outfitImageCoverage>['combinations'][number];
+
+const recipes = outfitImageCoverage().combinations;
+export function outfitBoardRecipes(): OutfitBoardRecipe[] { return recipes; }
+
+export function boardForOutfit(outfit: Outfit): OutfitBoardRecipe | undefined {
+  const ids = outfitGarmentIds(outfit);
+  return recipes.find(recipe => recipe.hem === outfitTuck(outfit) && recipe.garmentIds.length === ids.length
+    && recipe.garmentIds.every((id, index) => id === ids[index]));
+}
+
+export function outfitBoard(recipe: OutfitBoardRecipe, photoFor: (id: string) => string | undefined, compact = false): string {
+  return `<span class="outfit-board${compact ? ' outfit-board-compact' : ''}" data-board-recipe="${recipe.key}" data-piece-count="${recipe.garmentIds.length}">
+    ${recipe.garmentIds.map((id, index) => {
+      const local = photoFor(id);
+      const garment = getGarment(id);
+      const role = index === recipe.garmentIds.length - 1 ? 'Trousers' : recipe.hem === null ? index === 0 ? 'Inner' : 'Outer' : 'Top';
+      return `<span class="board-piece" data-board-piece="${id}"><span class="board-piece-photo image-frame"><img src="${local ?? editorialAsset(garmentImageName(id))}" alt="${local ? 'Your local garment photograph' : 'Generated product approximation'}: ${garment.name}" loading="lazy" decoding="async" width="600" height="800"><span class="image-failure" hidden>Image unavailable: ${garment.name}. No substitute used.</span></span><span class="board-piece-role">${role}</span>${compact ? '' : `<strong>${garment.name}</strong>`}</span>`;
+    }).join('')}
+    <span class="board-hem">${recipe.hem === null ? 'Inner tucked / outer untucked' : recipe.hem === 'tucked' ? 'Tucked styling' : 'Untucked styling'}</span>
+  </span>`;
+}
+
+export class OutfitBoards {
+  private readonly recipes = outfitBoardRecipes();
+  private readonly pageSize = 12;
+  private selected = this.recipes[0];
+  private page = 0;
+  private returnFocus?: HTMLElement;
+  constructor(private readonly root: HTMLElement, private readonly photoFor: (id: string) => string | undefined,
+    private readonly use: (recipe: OutfitBoardRecipe, editorial: boolean) => void) {
+    const garments = outfitImageCoverage().inventory;
+    root.innerHTML = `<header class="boards-heading"><p class="eyebrow">EVERY COMBINATION. NO NEW GENERATIONS.</p><h2 id="boards-title">Your complete <em>outfit boards.</em></h2>
+      <p>${this.recipes.length} styling cards / ${new Set(this.recipes.map(recipe => recipe.garmentIds.join('--'))).size} garment sets / ${garments.garments} reusable garment images. Existing model editorials remain separate.</p>
+      <p class="boards-limit">Photographic garment boards, not worn-fit photographs. Tucked and untucked cards reuse the same garment images: the hem is an instruction, not a simulated drape. Generated products are approximations; local photo overrides stay private.</p></header>
+      <div class="boards-filters"><label>Include a piece<select id="board-garment"><option value="">All owned pieces</option>${[...new Set(this.recipes.flatMap(recipe => recipe.garmentIds))].map(id => `<option value="${id}">${getGarment(id).name}</option>`).join('')}</select></label>
+      <label>Composition<select id="board-mode"><option value="">All compositions</option><option value="long">Full sleeves</option><option value="short">Half sleeves</option><option value="layered">Layered</option></select></label>
+      <label>Hem<select id="board-hem"><option value="">All styling</option><option value="tucked">Tucked</option><option value="untucked">Untucked</option><option value="layered">Layered convention</option></select></label>
+      <label>Model editorial<select id="board-editorial"><option value="">All boards</option><option value="available">With a model editorial</option><option value="missing">Board only</option></select></label></div>
+      <p id="boards-count" role="status"></p><div id="board-grid" role="region" aria-label="Complete outfit board gallery" tabindex="0"></div>
+      <nav class="boards-pages" aria-label="Outfit board pages"><button id="boards-previous" class="secondary-button">Previous</button><label>Page<select id="boards-page"></select></label><button id="boards-next" class="secondary-button">Next</button></nav>
+      <dialog id="board-dialog" aria-labelledby="board-title"><button id="board-close" class="secondary-button" autofocus>Close board</button><p class="eyebrow">REUSABLE GARMENT BOARD / NOT A TRY-ON</p><h2 id="board-title"></h2><div id="board-detail"></div><p id="board-explanation"></p><div class="board-actions"><button id="board-use" class="primary-button">Use these pieces</button><button id="board-model" class="secondary-button">View model editorial</button></div></dialog>`;
+    root.addEventListener('change', event => {
+      const select = event.target;
+      if (!(select instanceof HTMLSelectElement)) return;
+      this.page = select.id === 'boards-page' ? Number(select.value) : 0;
+      this.refresh();
+    });
+    root.addEventListener('click', event => {
+      if (!(event.target instanceof Element)) return;
+      const button = event.target.closest<HTMLButtonElement>('button');
+      if (!button) return;
+      if (button.dataset.openBoard) {
+        this.selected = this.recipes.find(recipe => recipe.key === button.dataset.openBoard)!;
+        this.returnFocus = button;
+        this.renderDetail();
+        root.querySelector<HTMLDialogElement>('#board-dialog')!.showModal();
+      }
+      if (button.id === 'board-close') root.querySelector<HTMLDialogElement>('#board-dialog')!.close();
+      if (button.id === 'boards-previous' || button.id === 'boards-next') {
+        this.page += button.id === 'boards-next' ? 1 : -1;
+        this.refresh();
+        root.querySelector<HTMLElement>('#board-grid')!.focus();
+      }
+      if (button.id === 'board-use' || button.id === 'board-model') {
+        root.querySelector<HTMLDialogElement>('#board-dialog')!.close();
+        this.use(this.selected, button.id === 'board-model');
+      }
+    });
+    root.querySelector<HTMLDialogElement>('#board-dialog')!.addEventListener('close', () => {
+      if (this.returnFocus?.isConnected) this.returnFocus.focus({ preventScroll: true });
+    });
+    this.refresh();
+  }
+
+  refresh(): void {
+    const value = (id: string) => this.root.querySelector<HTMLSelectElement>(`#${id}`)!.value;
+    const filtered = this.recipes.filter(recipe => (!value('board-garment') || recipe.garmentIds.includes(value('board-garment')))
+      && (!value('board-mode') || recipe.mode === value('board-mode'))
+      && (!value('board-hem') || (recipe.hem ?? 'layered') === value('board-hem'))
+      && (!value('board-editorial') || recipe.imageStatus === value('board-editorial')));
+    const pages = Math.max(1, Math.ceil(filtered.length / this.pageSize));
+    this.page = Math.max(0, Math.min(this.page, pages - 1));
+    this.root.querySelector('#boards-count')!.textContent = `${filtered.length} of ${this.recipes.length} styling boards. ${filtered.filter(recipe => recipe.images).length} also have a model editorial. Page ${this.page + 1} of ${pages}.`;
+    this.root.querySelector('#board-grid')!.innerHTML = filtered.length ? filtered.slice(this.page * this.pageSize, (this.page + 1) * this.pageSize).map(recipe =>
+      `<button class="board-card" data-open-board="${recipe.key}" aria-haspopup="dialog">${outfitBoard(recipe, this.photoFor, true)}<strong>${recipe.garments.map(garment => garment.name).join(' + ')}</strong><span>${recipe.images ? 'Board + model editorial' : 'Complete garment board / no model editorial'}</span></button>`).join('')
+      : '<p class="empty-state">No boards match these filters. Choose another piece or composition.</p>';
+    this.root.querySelector('#board-grid')!.scrollTop = 0;
+    const page = this.root.querySelector<HTMLSelectElement>('#boards-page')!;
+    page.innerHTML = Array.from({ length: pages }, (_, index) => `<option value="${index}">${index + 1} / ${pages}</option>`).join('');
+    page.value = String(this.page);
+    this.root.querySelector<HTMLButtonElement>('#boards-previous')!.disabled = this.page === 0;
+    this.root.querySelector<HTMLButtonElement>('#boards-next')!.disabled = this.page === pages - 1;
+    if (this.root.querySelector<HTMLDialogElement>('#board-dialog')!.open) this.renderDetail();
+  }
+
+  private renderDetail(): void {
+    this.root.querySelector('#board-title')!.textContent = this.selected.garments.map(garment => garment.name).join(' + ');
+    this.root.querySelector('#board-detail')!.innerHTML = outfitBoard(this.selected, this.photoFor);
+    this.root.querySelector('#board-explanation')!.textContent =
+      `Every selected owned piece is shown separately, in inner-to-outer order when layered. No fabricated pockets, composite body, new pose or generated worn scene. ${this.selected.supportedByApp ? 'Use these pieces opens the exact existing selection; saving and assessments retain their current rules.' : 'This layer order is visible as a board; the legacy model/saving/score system does not yet support it. Use these pieces keeps it as an unsaved Collection selection, without inventing a score or changing your last saved look.'}`;
+    this.root.querySelector<HTMLButtonElement>('#board-model')!.hidden = this.selected.images === null;
+  }
+}

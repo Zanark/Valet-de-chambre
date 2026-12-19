@@ -1,8 +1,148 @@
 # Glass must look like glass
 
-The [18 December gradient wallpaper](#calm-gradient-wallpaper) extends this
-material with a quieter, more colourful canvas. The qualification below
-belongs to the historical release, not this later unexecuted source change.
+## The first frame belongs to the transition too
+
+On19 December the owner reports flickering when an outfit changes the gradient.
+The main wallpaper itself advances smoothly in a disposable Edge trace: at most
+one RGB channel step between recorded frames. A garment window, however, briefly
+shows the final target, then returns to the interpolated colour. One captured
+pair is `rgb(64,32,32)` on the main field versus `rgb(64,64,96)` on the window;
+the next frame brings the window back. This is a computed-style observation,
+not new human image inspection or proof of a physical monitor's behavior.
+
+The shared target variables change immediately, but the window's copied
+transition used to be installed only by the next requested geometry frame.
+Depending on rendering order, that allowed an unanimated target to appear first.
+Waiting until source and copy eventually agree cannot detect this flash.
+An initial valid normal-timing regression passed the old build; moving one
+target update into a rendering callback makes the missing first frame
+deterministic. The unchanged old localhost then fails with green windows while
+the main wallpaper still has its preceding colours.
+
+`garmentWallpaperWindows.synchronizePalette` now installs/synchronizes copies
+in the settings mutation callback, before paint. Newly pending copies hold
+their source time, with `fill:both`, instead of exposing the inherited target
+while waiting for their first timeline tick. Requested geometry updates also
+use this same routine for newly created windows. The parent backing-control
+style is observed so revealing windows during a transition uses the same
+boundary. Only painted fields animate; geometry and drift remain event-driven.
+The four-and-two-thirds-second fade,54-second drift and shared static textures
+are retained. No image, private-data, score or storage schema changes.
+
+The new regression checks every visible window and all three palette channels
+on180 consecutive animation frames in each theme, including rapid real outfit
+changes and newly rendered cards. Its initial invalid stored-outfit fixture
+compared zero windows and was corrected, not counted as reproduction. An
+existing clear-corner pixel comparison initially failed during selected-photo
+loading, then passed unchanged. Final build,75 domains and all126 production
+Edge cases pass; eight actual-local cases cover continuity, real-pixel
+alignment, media policies, stale decode, failure and private-backup boundaries.
+The05:44:45 atomic switch verifies650 candidate files/six HTTP identities and
+preserves663 older non-entry files on the same5173 process. Workstream60 and
+ignored `.local/flicker` receipts retain those identities separately from human
+acceptance. No new visual acceptance, README, frozen PDF or public deployment
+is implied.
+
+## Transparent to the wallpaper, not the brown card
+
+The19 December clarification changes the target behind the generated cutouts:
+the owner wants to see the wallpaper, not the brown Collection card. Removing
+white pixels from an image and fading its backing cannot by themselves do that.
+CSS alpha reveals the already-composited ancestors, including card tint and
+the panel's blurred/frosted paint.
+
+Generated `.garment-product` frames therefore contain a clipped wallpaper
+window below the white/grain backing and opaque garment. This is a matching
+paint of the existing wallpaper, not a literal hole punched in the DOM. Its
+full-viewport field is offset by the frame's viewport rectangle, so gradients
+do not restart at every thumbnail. The shared issue shell holds static target
+colours and the once-generated Gaussian/Perlin tiles. The original wallpaper
+owns the colour transition; visible windows copy its actual keyframes, timing
+and clock. Their drift clocks also match, including frames created during a
+transition after filtering or tool changes. Offscreen fields are suppressed.
+
+The first candidate animated the inherited colours on the entire issue shell.
+That made matching simple but made unrelated descendants participate in style
+recalculation, even with garment windows hidden. Its full run produced115/119
+passes and four timeouts, not a clean qualification. A bounded five-second
+browser comparison measured3.467 seconds of style recalculation against0.932
+on the preceding build. Moving transitions back to the original wallpaper and
+visible local fields reduced the candidate measurement to1.217 seconds in a
+separate observation. These are local measurements, not a general benchmark.
+
+Resize/DOM observers and captured scroll/resize events coalesce geometry work
+into one requested frame, batching reads before writes. There is no continuously running JavaScript render
+loop, new image generation or second noise sampler. Solid backing hides these
+extra fields; reduced transparency and forced colours also suppress them.
+At0%, the original grainy white remains. At50%, it blends over the wallpaper.
+At100%, clear corners show the wallpaper while cloth, card labels and card
+selection paint stay opaque and independent. Private photo overrides do not
+have the generated-product marker and are not processed.
+
+The browser regression compares screenshot pixels at clear corners with the
+unobscured wallpaper at those exact coordinates, with glass strength200%.
+It checks both themes, desktop/phone placement, actual intermediate blending,
+unchanged white cloth, scrolled Collection, selected pieces, private-tool
+frames, late-created drift timing and matching interpolated colours. It also
+asserts that the issue shell is not running a palette transition. The prior build fails this test even
+though its computed backing opacity is already zero: that was the missing
+compositing assertion, not a reason to lower the threshold.
+Workstream56 carries the final candidate/local result; these checks do not
+assert owner appearance approval, refreshed README or public deployment.
+
+The combined runtime passes build,72 domain and all122 production browser
+cases. Atomic local delivery retains the same5173 process and all older URLs.
+The first actual-local run found a test reading a newly filtered field before
+its observer/requested frame had created it. A positive visible-field wait
+fixes that test boundary; the original pixel/clock assertions remain intact
+and all ten actual-local cases pass. Runtime bundles are unchanged from the
+full122 run; that full run was not repeated for the test-only wait.
+
+## Native dropdowns need an opaque popup palette
+
+The owner next reports pale text on the dark theme's white expanded options.
+The translucent closed select and its browser-owned popup are different paint
+surfaces. Keep the glass control, but explicitly give native `option`/`optgroup`
+an opaque light or dark background and contrasting ink. `color-scheme` on the
+select matches the selected application theme rather than relying on the OS
+theme. Browser ownership, keyboard selection and native focus remain intact.
+Forced colours retain `Canvas`/`CanvasText` and automatic system adjustment.
+The earlier statement that native popups were unchanged is historical, not the
+current contract.
+
+## A transparent backing must not mean transparent clothes
+
+The white background was baked into all fifteen RGB product defaults. CSS
+opacity on those photographs would fade white garments as well as their
+background; multiply blending would similarly corrupt light cloth. Instead,
+an offline, placement-bounded GrabCut pass produces RGBA cutouts. The largest
+connected garment is retained, edges receive at most a one-pixel alpha ramp,
+and lossless WebP preserves the RGB bytes of every fully opaque garment pixel.
+Original generated source sheets and opaque cards stay at their earlier public
+paths. New cutouts use `garments/transparent/`, so old compiled clients can still
+request their original images; private copies also preserve the production
+inputs. The local script stages candidates, not an
+automatic public promotion.
+
+Generated defaults receive a separate white, grain-textured pseudo-element.
+The options-menu **Garment background transparency** slider changes only that
+layer:0% is solid,100% clear. Fine grain uses the existing local static tile;
+there is no new animation or per-frame noise work. A separate optional finite
+0-100 preference uses the existing save/error/export path. Legacy records need
+no migration. Private photo overrides are neither segmented nor faded, and
+failed photographs retain their visible error rather than becoming drawings.
+Reduced transparency forces solid backing; forced colours use system paint.
+
+All fifteen staged products were inspected together at240x320 over dark blue,
+including the two white tops. Full collars, sleeves, hems and trouser legs
+remain visible at that scale. This is approximate matting, not exact edge or
+construction verification. Workstream54 distinguishes those observations,
+browser/byte checks, final local delivery and owner acceptance.
+
+The [original gradient wallpaper](#calm-gradient-wallpaper) and its later
+[preview-responsive successor](#the-preview-supplies-the-wallpaper) extend
+this material without filtering the clothes. Historical qualification below
+retains its own cutoff; workstream49 records the new implementation's checks.
 
 ## The correction
 
@@ -146,6 +286,9 @@ remain separate from feature issues; technical delivery is not owner approval.
 
 ## Calm gradient wallpaper
 
+This is the original static treatment. The later explicit motion/grain request
+below supersedes its no-motion implementation, not its quiet visual hierarchy.
+
 On 18 December the owner asks for a nice gradient wallpaper that makes the
 frosted interface stand out without being too noisy. The existing ambient
 layer already owns the correct boundary, so only its theme colours and paint
@@ -174,3 +317,112 @@ also checks wallpaper removal. These sources are authored, not run under the
 continuing application/browser/release/PDF qualification pause. Source
 inspection cannot establish perceived quietness, visual acceptance or an
 observed deployment.
+
+## The preview supplies the wallpaper
+
+The owner's later18 December request changes the job: keep a default, then
+borrow colours from the loaded preview, with an exceptionally smooth shift,
+quiet movement and Gaussian noise. This is not a request to recolour the
+clothes or regenerate the magazine covers.
+
+`src/preview-wallpaper.ts` reads the decoded selected photograph through the
+existing32x32 frequent-colour sampler, now shared with private photo preparation.
+Three of its five most frequent quantized colours drive broad radial fields.
+These are whole-image colours, including skin, furniture and walls, not
+detected garment colours. Sampling stays in the browser. The64-entry cache is
+keyed by actual revision-bearing image URL; it stores colours, not photographs.
+
+Each selection owns a generation token. A replaced image may finish decoding,
+but cannot publish into the new selection. The wardrobe and Today's Pick use
+their own selected preview; pages without one, empty selections and failed
+images return to the theme-aware default. Ordinary image errors retain their
+existing visible messages. A blocked sampler reports the default explicitly
+rather than claiming it extracted colours.
+
+Registered CSS colour properties interpolate for seven seconds, including
+retargeting mid-transition. An oversized decorative field drifts over54 seconds
+inside a fixed, clipped, pointer-inert host; its footprint cannot enlarge the
+galleries. A256px tile contains normally distributed grey samples generated
+once per page. Its5.5%-opacity soft-light overlay stays still: the gradient
+moves, not the noise. There is no recurring JavaScript paint loop. Unsupported
+advanced colour CSS retains the host's solid theme base; no frame-rate or
+all-browser smoothness guarantee is implied.
+
+Clothing and foreground ink remain unfiltered. Material tints and contrast
+tokens are unchanged. Reduced motion removes palette transitions and drift
+without removing glass; reduced transparency and forced colours independently
+hide the entire decoration. Hidden documents pause drift. The separate blurred
+photographic entrance is unchanged.
+
+The regression uses an actual routed red PNG to prove that image pixels, not
+garment metadata, supply the colour. It samples the real transition midpoint
+and drift transform, checks cache reuse, releases an old decode after a new
+selection and exercises actual failed requests and blocked canvas sampling.
+The original hard-edge optical and contrast probes remain. Workstream49 holds
+the exact executed build/browser/local delivery boundary; no renewed image
+inspection, human appearance acceptance or public deployment is implied.
+
+## Give the fine editorial lettering a little backing
+
+The owner's next light-theme correction narrowed the problem to "Only te
+cursive ones". The three supplied examples include the italic wardrobe title,
+regular thin garment names and the masthead. Here the affected category is the
+fine Bodoni editorial lettering, not every italic element or all interface text.
+
+An issue-scoped selector applies one restrained warm, partly transparent
+text shadow with a one-pixel offset and blur.
+It preserves the existing font, weight, size, colour, geometry and photograph
+pixels. Ordinary navigation, search and helper text receive no shadow. The
+token becomes `none` in dark mode and forced colours; the entrance is outside
+the scope. This is a static ink treatment, not another animation or glass blur.
+
+The focused regression checks actual computed shadows and unchanged rectangles
+at desktop and phone widths, then checks the unshadowed ordinary text, dark
+theme and forced-colour paths. Its first run used an obsolete helper selector
+and failed before application assertions; the current `#collection-status`
+element corrects the test without changing the product. Workstream50 records
+the final production and actual-serving qualification separately from human
+appearance acceptance. Existing frozen readers/PDFs and README captures remain
+their previous editions.
+
+## Faster colour, two different kinds of texture
+
+The next requests make the colour change1.5 times faster, increase the grain,
+and add Perlin noise with its own burger-menu slider. Dividing the old seven
+seconds by1.5 gives4.666667 seconds; the independent54-second drift is unchanged.
+Gaussian grain opacity rises from5.5% to9%. These are scoped owner choices for
+this wallpaper, not new universal theme defaults.
+
+Gaussian grain gives fine independent speckles. Perlin noise instead interpolates
+gradients at neighbouring lattice points to produce coherent, cloud-like patches.
+`src/perlin-noise.ts` shuffles a local permutation once, wraps the lattice every
+eight cells and uses quintic interpolation. Three octaves become one256px
+greyscale PNG, repeated at512px. Like the grain, it is generated once and stays
+still; neither texture adds a recurring JavaScript render loop or remote request.
+
+The options menu has a keyboard-operable **Perlin noise strength** slider from
+0 to100%, default35%. Zero hides only the Perlin layer; Gaussian grain, preview
+colours and slow drift remain. Full strength means50% soft-light layer opacity.
+The optional `perlinStrength` preference uses the existing local save/error
+path and private preference export. Older records need no migration; invalid
+values are rejected rather than silently normalized into a valid saved record.
+Storage failure keeps the current visit usable and visibly says it was not
+saved. Texture-generation failure visibly preserves the gradient and grain.
+
+Reduced motion leaves both static textures alone while removing colour/drift
+animation. Reduced transparency and forced colours hide the whole decorative
+wallpaper without erasing the saved slider choice. Clothing pixels and
+selection are unchanged. Workstream51 records executed qualification; no new
+image inspection, public deployment or human appearance approval is implied.
+
+The final combined build passes67 domain and11 affected production cases.
+The full production invocation passes110 of111; the combined four-viewport
+Styles journey exceeds its30-second total budget. Keeping default motion and
+every assertion, four isolated viewport cases then pass without increasing the
+timeout. This covers the resulting114 cases across invocations, not one green
+full114 run. A first test refactor exposes a duplicate block-local variable;
+renaming the restored group fixes that syntax issue before those cases run.
+All12 affected cases pass against actual5173. All558 candidate files and actual
+HTTP entry/JS/CSS match after adding new hashed assets and atomically replacing
+only the local entry, retaining old URLs and the same listener33564.
+Temporary4179 is stopped. These are technical observations, not visual approval.

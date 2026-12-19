@@ -1,0 +1,415 @@
+{
+  "schemaVersion": 1,
+  "createdAt": "2026-12-18",
+  "method": "Three new image_generation photorealistic garment-only source sheets; manually inspected item-specific source crops, aspect-preserving Lanczos containment on opaque 600x800 off-white cards; original blank perimeter floor extrapolated into card margins, with 12-source-pixel perimeter-only background feather; WebP quality 94. No garment recolouring.",
+  "limits": [
+    "AI-generated photographic-style approximations, not photographs of the owner's actual garments.",
+    "Colours, exact stitching, pocket geometry, fabric weave and folds are approximate; not calibrated colour or construction verification against private originals.",
+    "No ownership, body scan, accurate sizing, cloth simulation, personal likeness or fit claims; inventory unchanged.",
+    "No models, bodies, hands, visible mannequins, accessories, labels or card text. No SVG/vector source, recolouring or worn-torso cropping.",
+    "Source resolution limits true close-detail fidelity; 600x800 exports include aspect-preserving enlargement and blank margins, not extra native detail.",
+    "Olive cargo and light-grey denim construction is explicitly approximate in the inventory."
+  ],
+  "pathsRelativeTo": "public/editorial/garments/transparent/",
+  "staging": "Authored under .local/realistic-garments/assets/ for parent qualification and explicit promotion; not installed in public by the asset author.",
+  "cropConvention": "Integer source pixels [left, top, right, bottom], right and bottom exclusive; manually selected after inspecting actual generated layout, not assumed equal cells or quadrants.",
+  "sources": [
+    {
+      "path": "../sources/smooth-tops.png",
+      "sha256": "7eeb3b392743c54ad258b642c1aad1c31ec372dffc5cdc2133ee785266b7c1fe",
+      "width": 1536,
+      "height": 1024,
+      "tool": "image_generation",
+      "imageId": "sha256:7eeb3b392743c54ad258b642c1aad1c31ec372dffc5cdc2133ee785266b7c1fe",
+      "references": [],
+      "promptSummary": "Five separate smooth-cotton long-sleeve crewneck flat lays: charcoal, cloud white, sand, lilac, brick red.",
+      "provenance": "New text-to-image generated public-safe garment-only flat lay; no private photographs, source editorial images or SVGs used."
+    },
+    {
+      "path": "../sources/textured-tops.png",
+      "sha256": "75848096fe26ca11c90bade998253f69ea52935bb8388f3f7b76eacf6776d8aa",
+      "width": 1536,
+      "height": 1024,
+      "tool": "image_generation",
+      "imageId": "sha256:75848096fe26ca11c90bade998253f69ea52935bb8388f3f7b76eacf6776d8aa",
+      "references": [],
+      "promptSummary": "Brown waffle Henley, silver-grey vertical-rib crewneck, three oversized waffle half sleeves with round crew collars and crossed stitching below.",
+      "provenance": "New text-to-image generated public-safe garment-only flat lay; no private photographs, source editorial images or SVGs used."
+    },
+    {
+      "path": "../sources/bottoms.png",
+      "sha256": "8613022afe067bb1fa9df38f729c0ef54f6d2d5f1c2c671af110336b87ab4acd",
+      "width": 1774,
+      "height": 887,
+      "tool": "image_generation",
+      "imageId": "sha256:8613022afe067bb1fa9df38f729c0ef54f6d2d5f1c2c671af110336b87ab4acd",
+      "references": [],
+      "promptSummary": "Washed blue wide-leg denim; black, very dark charcoal and olive utility-pocket cargos; light-grey plain denim.",
+      "provenance": "New text-to-image generated public-safe garment-only flat lay; no private photographs, source editorial images or SVGs used."
+    }
+  ],
+  "garments": [
+    {
+      "id": "charcoal-tee",
+      "path": "charcoal-tee.webp",
+      "width": 600,
+      "height": 800,
+      "sha256": "5d519d436d2134db5698b592f2463b1595baa2bc88ec09857cb735b0379272ac",
+      "source": "../sources/smooth-tops.png",
+      "crop": [
+        18,
+        30,
+        516,
+        495
+      ],
+      "outputPlacement": {
+        "left": 24,
+        "top": 142,
+        "width": 552,
+        "height": 515
+      },
+      "opaqueSourceSHA256": "1397f5acc0a58c148968f273c0397dc6bcdf024d50f8433c18f14b342f4e39ec",
+      "foregroundPixels": 148182
+    },
+    {
+      "id": "white-tee",
+      "path": "white-tee.webp",
+      "width": 600,
+      "height": 800,
+      "sha256": "1420e9c7a03487aa1739cc896a8f048c0203bb42314474398ec658f8adda99e6",
+      "source": "../sources/smooth-tops.png",
+      "crop": [
+        518,
+        30,
+        1010,
+        495
+      ],
+      "outputPlacement": {
+        "left": 24,
+        "top": 139,
+        "width": 552,
+        "height": 522
+      },
+      "opaqueSourceSHA256": "fdd16d990975d88a509ef3ea5f546574631e0fa31d54f9e939d9c00a0f230280",
+      "foregroundPixels": 157861
+    },
+    {
+      "id": "sand-tee",
+      "path": "sand-tee.webp",
+      "width": 600,
+      "height": 800,
+      "sha256": "83c595b2ac4dd6e6cd359f9a32ac998c0f0eea0331fc35a884d19b809e4c310a",
+      "source": "../sources/smooth-tops.png",
+      "crop": [
+        1020,
+        30,
+        1524,
+        495
+      ],
+      "outputPlacement": {
+        "left": 24,
+        "top": 145,
+        "width": 552,
+        "height": 509
+      },
+      "opaqueSourceSHA256": "457698b3146dd9be2cb96c60dd57e3f33cdd67baf23c3c9f90da4db3cc0f96ec",
+      "foregroundPixels": 145142
+    },
+    {
+      "id": "lilac-tee",
+      "path": "lilac-tee.webp",
+      "width": 600,
+      "height": 800,
+      "sha256": "f9a1db50be6dcbb8b556cef8bd119549f945629a74712fe5419ac6b8eec90b02",
+      "source": "../sources/smooth-tops.png",
+      "crop": [
+        20,
+        510,
+        515,
+        980
+      ],
+      "outputPlacement": {
+        "left": 24,
+        "top": 138,
+        "width": 552,
+        "height": 524
+      },
+      "opaqueSourceSHA256": "5fb7fa453656927d7b38cfa05b1d3bf77c2fcea16851673d70bd96659f2c7904",
+      "foregroundPixels": 149929
+    },
+    {
+      "id": "red-tee",
+      "path": "red-tee.webp",
+      "width": 600,
+      "height": 800,
+      "sha256": "b61bb70634ce402f5201233bbb08eb0eed5171569667d7839bfbe3c329e3ac75",
+      "source": "../sources/smooth-tops.png",
+      "crop": [
+        520,
+        510,
+        1015,
+        980
+      ],
+      "outputPlacement": {
+        "left": 24,
+        "top": 138,
+        "width": 552,
+        "height": 524
+      },
+      "opaqueSourceSHA256": "f9b3bcdcfb8249218b22240765f580ec0c52a0d62d50a0a6772e79170d10a000",
+      "foregroundPixels": 151560
+    },
+    {
+      "id": "brown-waffle",
+      "path": "brown-waffle.webp",
+      "width": 600,
+      "height": 800,
+      "sha256": "8fb078b89d02242981d7d2da31e08f5f593529744dcccbdbc10c55fc654fcf93",
+      "source": "../sources/textured-tops.png",
+      "crop": [
+        30,
+        20,
+        515,
+        510
+      ],
+      "outputPlacement": {
+        "left": 24,
+        "top": 121,
+        "width": 552,
+        "height": 558
+      },
+      "opaqueSourceSHA256": "30461663f92137e12639bca2c53ea45d955d22e0b1b6c19d0199a9f261b1985b",
+      "foregroundPixels": 180332
+    },
+    {
+      "id": "grey-ribbed",
+      "path": "grey-ribbed.webp",
+      "width": 600,
+      "height": 800,
+      "sha256": "69e1bd5704952e1bedacb6cc5263f2663a69de5d11d8d6754c79c70f44d33497",
+      "source": "../sources/textured-tops.png",
+      "crop": [
+        523,
+        20,
+        998,
+        510
+      ],
+      "outputPlacement": {
+        "left": 24,
+        "top": 115,
+        "width": 552,
+        "height": 569
+      },
+      "opaqueSourceSHA256": "9b0ebc607a88bc5eac6325e1f8d2726b5eb28e71d2b60e2aac697db60d0b986e",
+      "foregroundPixels": 195488
+    },
+    {
+      "id": "charcoal-half-sleeve",
+      "path": "charcoal-half-sleeve.webp",
+      "width": 600,
+      "height": 800,
+      "sha256": "10eba8d5dc7e31032d349bdd9a8118f6d33ff740bb27379ccd5f057a5a0689d8",
+      "source": "../sources/textured-tops.png",
+      "crop": [
+        1008,
+        20,
+        1534,
+        510
+      ],
+      "outputPlacement": {
+        "left": 24,
+        "top": 143,
+        "width": 552,
+        "height": 514
+      },
+      "opaqueSourceSHA256": "eaa1b362970aeccc3f6a6a99215d2ebac298885fb1cd2d271e3fb88d5cf1fb3e",
+      "foregroundPixels": 150768
+    },
+    {
+      "id": "olive-half-sleeve",
+      "path": "olive-half-sleeve.webp",
+      "width": 600,
+      "height": 800,
+      "sha256": "80e1e217a179dd15342ca65171be79f923064780d812c746749f779b99284350",
+      "source": "../sources/textured-tops.png",
+      "crop": [
+        25,
+        520,
+        518,
+        990
+      ],
+      "outputPlacement": {
+        "left": 24,
+        "top": 137,
+        "width": 552,
+        "height": 526
+      },
+      "opaqueSourceSHA256": "d6c0151de301ca4e919b9a912ab927a518e30b9f38e415c99efe528ae3ae6900",
+      "foregroundPixels": 156812
+    },
+    {
+      "id": "white-half-sleeve",
+      "path": "white-half-sleeve.webp",
+      "width": 600,
+      "height": 800,
+      "sha256": "dd8429ba184f477aa059f06b624a98910cdea1236dbb63f4f0089e4506067b75",
+      "source": "../sources/textured-tops.png",
+      "crop": [
+        524,
+        520,
+        1010,
+        990
+      ],
+      "outputPlacement": {
+        "left": 24,
+        "top": 133,
+        "width": 552,
+        "height": 534
+      },
+      "opaqueSourceSHA256": "0c012e56e943f1f50821aed139cfe99f17b7c5bcd068b2a4b373905cdc4c04cb",
+      "foregroundPixels": 164953
+    },
+    {
+      "id": "blue-jeans",
+      "path": "blue-jeans.webp",
+      "width": 600,
+      "height": 800,
+      "sha256": "9f52f74f4374b920def581b872fe58f3fc2c4eff0b2fa09dbba4b0c2724c75fd",
+      "source": "../sources/bottoms.png",
+      "crop": [
+        10,
+        70,
+        374,
+        820
+      ],
+      "outputPlacement": {
+        "left": 121,
+        "top": 32,
+        "width": 357,
+        "height": 736
+      },
+      "opaqueSourceSHA256": "fd2aceafd75673bf221edb2a2eedf8872edca09fe6659d957790dd2cd723b1ab",
+      "foregroundPixels": 173852
+    },
+    {
+      "id": "black-cargos",
+      "path": "black-cargos.webp",
+      "width": 600,
+      "height": 800,
+      "sha256": "fd942c6081feed1dad62aea7236806f934a1bc6dd9a2ce02b3add8a3b77c3834",
+      "source": "../sources/bottoms.png",
+      "crop": [
+        374,
+        70,
+        714,
+        820
+      ],
+      "outputPlacement": {
+        "left": 133,
+        "top": 32,
+        "width": 334,
+        "height": 736
+      },
+      "opaqueSourceSHA256": "37e8e8f931106ed9358150295c24459bec434a7fc8bd4d3bbf54255bc64ce293",
+      "foregroundPixels": 161696
+    },
+    {
+      "id": "deep-charcoal-cargos",
+      "path": "deep-charcoal-cargos.webp",
+      "width": 600,
+      "height": 800,
+      "sha256": "29b11ba2b032128824c8d0118b12744ff01c3e7ae155aef63f3bd8c38e3bf8ed",
+      "source": "../sources/bottoms.png",
+      "crop": [
+        720,
+        70,
+        1055,
+        820
+      ],
+      "outputPlacement": {
+        "left": 135,
+        "top": 32,
+        "width": 329,
+        "height": 736
+      },
+      "opaqueSourceSHA256": "e40d930599f2956a3663fda954cc9d5e5b4f7d6ea572b33735f978c6f5fa10cb",
+      "foregroundPixels": 164020
+    },
+    {
+      "id": "olive-cargos",
+      "path": "olive-cargos.webp",
+      "width": 600,
+      "height": 800,
+      "sha256": "518ac7c2d4b92900528696ac51bdf5adad12b85e01fd75fc023cb2c0f831e800",
+      "source": "../sources/bottoms.png",
+      "crop": [
+        1063,
+        70,
+        1405,
+        820
+      ],
+      "outputPlacement": {
+        "left": 132,
+        "top": 32,
+        "width": 336,
+        "height": 736
+      },
+      "opaqueSourceSHA256": "11936cd78a1b88a0dba042305c6ac4eedf4dd740525984fe195dd37ae75cc80d",
+      "foregroundPixels": 164824
+    },
+    {
+      "id": "light-grey-jeans",
+      "path": "light-grey-jeans.webp",
+      "width": 600,
+      "height": 800,
+      "sha256": "157a2d118982d7a42edca8f93cbbc434634714797cccd04df7e057266855284b",
+      "source": "../sources/bottoms.png",
+      "crop": [
+        1412,
+        70,
+        1763,
+        820
+      ],
+      "outputPlacement": {
+        "left": 128,
+        "top": 32,
+        "width": 344,
+        "height": 736
+      },
+      "opaqueSourceSHA256": "a5f133419a836b30591b7feca069f30f4e6148d72c28f2b2104e61c5ffedf9bd",
+      "foregroundPixels": 159260
+    }
+  ],
+  "visualReview": {
+    "status": "asset-author-review-complete",
+    "scope": [
+      "All three generated full source sheets visually inspected directly at generation.",
+      "All 15 final products inspected together on the final 1200x1050 contact sheet, each card shown at 240x320.",
+      "All 15 actual item-specific source crop boundaries inspected on the annotated source composite; complete sleeves, waistbands and hems retained with no adjacent garment intrusion.",
+      "Ten detail crops inspected: brown Henley collar/placket/waffle, grey collar/vertical ribs, all three half-sleeve crew collars/crossed stitching/waffle, and all five trouser waist/upper-leg/pocket constructions.",
+      "Final brown-waffle.webp, white-half-sleeve.webp and deep-charcoal-cargos.webp additionally inspected individually at full 600x800 output size after final floor-continuity refinement."
+    ],
+    "observations": [
+      "Photographic-style cotton/denim surface variation, seam stitching, small natural cloth folds and soft contact shadows are visible; no SVG/vector or cartoon source used.",
+      "All five original long sleeves are smooth jersey with round crew collars; approximate charcoal, cloud white, sand, pale lilac and brick-red colours remain distinct.",
+      "Brown is a long-sleeve waffle Henley with short three-button placket; grey is long-sleeve fine vertical rib with closed crew collar.",
+      "All three half sleeves show waffle fabric and continuous ROUND crew neck openings; the X/V detail is thread stitching BELOW the collar on intact cloth, not a V-neck opening.",
+      "Black and deep-charcoal cargos share straight-leg slant-hip/rectangular-thigh-flap-pocket construction; charcoal is visibly lighter dark grey. Olive cargos retain utility pockets.",
+      "Blue jeans are washed blue and wide leg; light-grey jeans are plain denim without cargo thigh pockets.",
+      "No visible human, body, hands, mannequin, hanger, outfit accessories, labels, text or collage borders in final cards.",
+      "No obvious malformed seam, extra garment part, clipped cloth or wrong texture category observed at the stated review scales."
+    ],
+    "remainingLimitations": [
+      "Only three final cards additionally viewed individually at full 600x800; the other twelve received contact-scale and applicable detail/source-crop review, not individual native-size inspection.",
+      "Generated ribbed cuffs on brown/grey tops, the Henley's three-button count and precise denim/cargo stitching/pocket shapes are plausible invented details, not verified construction evidence for the owner's garments.",
+      "AI-generated photographic-style approximations are not actual owner-product photographs. Exact colours, original garment measurements, fabric weave and every seam remain unverified.",
+      "No runtime integration, user-browser reload, human acceptance, deployment or publication performed by the asset author."
+    ],
+    "humanAcceptance": "Not requested or inferred; parent integration qualification and user acceptance remain separate."
+  },
+  "transparency": {
+    "method": "Offline OpenCV GrabCut, eight iterations, placement-bounded probable foreground/background; largest connected garment, one-pixel alpha edge. RGB preserved; lossless RGBA WebP.",
+    "scope": "Generated defaults only. Original public source sheets retained. No automatic processing of private user overrides.",
+    "review": "All fifteen matted products inspected together at 240x320 over dark blue backing. Full sleeves, collars, white cloth, hems and trouser legs retained; approximate edges, not pixel-exact physical masks."
+  }
+}

@@ -1,5 +1,60 @@
 # Movement without losing the clothes
 
+## Current state after the rejected-cover rollback
+
+The owner rejected the matte/inset cover design. A full-bleed cutout/new-room
+proposal failed because benches, walls, steps and foot contact belong to the
+pose; removing that support made people float or lean on nothing.
+
+All57 original clean/cover pairs are now restored byte-exactly. Three selected
+anchors remain unchanged;54 other historical originals are active. The22
+previously qualified newer photographs, their covers and source crops are
+retained together privately, not mixed with old covers or claimed active.
+32 outfits still lack qualified replacement photographs. Their earlier
+qualification is not revoked, but matching acceptable full-bleed editions
+remain unfinished. The public review manifest remains global-false.
+
+## Later correction: a pose belongs to one pictured outfit
+
+On18December the owner rejected the repeated seated family previews and
+explicitly required that a pose used by one outfit not appear on another.
+This is a catalogue-wide visual requirement, not just four different family
+cover names. A recolour, mirror or different head angle is not a new body pose.
+The same outfit can reuse its pose in its clean/cover editions and repeated
+UI appearances; historical private aliases do not require new photographs.
+
+The three just-selected photographs remain locked anchors: sand beneath
+charcoal with black cargos, lilac with black cargos tucked, and white over
+lilac with blue denim. Existing decoded-image comparisons match the supplied
+pictures exactly. Other distinct outfits must not borrow their poses.
+
+Contributor and garment-onboarding instructions now require an actual
+whole-catalogue pose review, with garment construction, complete subjects,
+matching editions and truthful provenance retained. The qualified local subset
+initially replaced22 clean photographs and derived matching matte covers.
+Three exact selected anchors stay unchanged;32 original photographs remain
+unresolved. `sources/editorial-pose-review.json` records that disjoint partition
+of57 canonical outfits and explicitly sets `catalogueWideRuleSatisfied:false`.
+
+Actual review rejected altered clothes and ornamental denim, including
+provisional approvals reversed after enlarged inspection. One offered
+white-tee/blue-jeans/light-olive picture was held because its wall-supported,
+crossed-ankle silhouette nearly repeats the retained
+sand-tee/blue-jeans/tucked photograph. Only approved individual source crops,
+not failed neighbouring panels, enter the public catalogue.
+
+The new subset and anchors were compared with one another; an exhaustive
+comparison against all retained originals was not completed. Further production
+is blocked at the producer's40-image-view ceiling, not silently reassigned to
+evade it. Candidate/root build,64 domain and nine affected Edge checks qualify
+integration, not catalogue-wide visual uniqueness. The remaining32 originals
+and hybrid-catalogue comparison are unfinished. A policy, pose name or unique
+file hash cannot prove a visually unique pose.
+This maintained requirement does not retroactively alter the historical
+release receipt below.
+
+## Historical dynamic-pose release
+
 This receipt describes the original opaque dynamic-pose release. The later
 [separated studio edition](STUDIO-LIGHTING.md) reuses these sources/masks but
 exports alpha and changes browser presentation. It does not retroactively

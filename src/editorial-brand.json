@@ -1,0 +1,341 @@
+{
+  "receipt": "public/editorial/brand/v1/render.json",
+  "assets": {
+    "combinations/covers/brown-waffle--black-cargos--charcoal": {
+      "path": "editorial/brand/v1/brown-waffle--black-cargos--charcoal.webp",
+      "sha256": "195801d984d7933883d53ccbd7010acbe596065a3bc7977cbad4ebf9488a7851",
+      "width": 600,
+      "height": 800
+    },
+    "combinations/covers/brown-waffle--black-cargos--tucked": {
+      "path": "editorial/brand/v1/brown-waffle--black-cargos--tucked.webp",
+      "sha256": "2357a1933ac732c379387cefe2630b551a965ef449f477dd3501eac2c17d6d7c",
+      "width": 600,
+      "height": 800
+    },
+    "combinations/covers/brown-waffle--black-cargos--untucked": {
+      "path": "editorial/brand/v1/brown-waffle--black-cargos--untucked.webp",
+      "sha256": "649eba2c2d814511cb0be5c745538bb765ab3708759fa1a36b7868d768f484b4",
+      "width": 600,
+      "height": 800
+    },
+    "combinations/covers/brown-waffle--blue-jeans--charcoal": {
+      "path": "editorial/brand/v1/brown-waffle--blue-jeans--charcoal.webp",
+      "sha256": "8cc296bd4f0759a1cbaff39fb0af191afd89d0269e99d8cb9774d4a436269b5b",
+      "width": 600,
+      "height": 800
+    },
+    "combinations/covers/brown-waffle--blue-jeans--tucked": {
+      "path": "editorial/brand/v1/brown-waffle--blue-jeans--tucked.webp",
+      "sha256": "88b5c9edbaf52de25123b83a8b4bb19cae5239346e06132bfa3d343a14a2f183",
+      "width": 600,
+      "height": 800
+    },
+    "combinations/covers/brown-waffle--blue-jeans--untucked": {
+      "path": "editorial/brand/v1/brown-waffle--blue-jeans--untucked.webp",
+      "sha256": "c0c8c39e57257729034ecadddd6df0d94f40f421051231f68d4120db520f5aba",
+      "width": 600,
+      "height": 800
+    },
+    "combinations/covers/charcoal-half-sleeve--black-cargos--tucked": {
+      "path": "editorial/brand/v1/charcoal-half-sleeve--black-cargos--tucked.webp",
+      "sha256": "c955590b40a9677c939add768cb855c2cb43eeb35b9566cb9712538548ebb823",
+      "width": 600,
+      "height": 800
+    },
+    "combinations/covers/charcoal-half-sleeve--black-cargos--untucked": {
+      "path": "editorial/brand/v1/charcoal-half-sleeve--black-cargos--untucked.webp",
+      "sha256": "bf339d161b0ad67be4e33681013e31d7ae35a49defbc8b565979599f2dfed2d3",
+      "width": 600,
+      "height": 800
+    },
+    "combinations/covers/charcoal-half-sleeve--blue-jeans--tucked": {
+      "path": "editorial/brand/v1/charcoal-half-sleeve--blue-jeans--tucked.webp",
+      "sha256": "5b718f5d23a5eb805661c83f87ca43885f72474ebf85406eb7433af493db91a0",
+      "width": 600,
+      "height": 800
+    },
+    "combinations/covers/charcoal-half-sleeve--blue-jeans--untucked": {
+      "path": "editorial/brand/v1/charcoal-half-sleeve--blue-jeans--untucked.webp",
+      "sha256": "b75fa3b193adc66e4ea4b5718be4fba4abd698b52784f9465437194c20737bfe",
+      "width": 600,
+      "height": 800
+    },
+    "combinations/covers/charcoal-tee--black-cargos--charcoal": {
+      "path": "editorial/brand/v1/charcoal-tee--black-cargos--charcoal.webp",
+      "sha256": "65ff0620e87e475a4db9940217ea994618f4cbb76e4bcbe525215fd879d294c8",
+      "width": 600,
+      "height": 800
+    },
+    "combinations/covers/charcoal-tee--black-cargos--tucked": {
+      "path": "editorial/brand/v1/charcoal-tee--black-cargos--tucked.webp",
+      "sha256": "052c09498b75c37338b8bbe57df62655978127cf65779671f0f02a193580e339",
+      "width": 600,
+      "height": 800
+    },
+    "combinations/covers/charcoal-tee--black-cargos--untucked": {
+      "path": "editorial/brand/v1/charcoal-tee--black-cargos--untucked.webp",
+      "sha256": "a918b52c09b354eb8591b06339eee6245c1e14cc9d8f09fa1af1c3a8eb39e04b",
+      "width": 600,
+      "height": 800
+    },
+    "combinations/covers/charcoal-tee--blue-jeans--charcoal": {
+      "path": "editorial/brand/v1/charcoal-tee--blue-jeans--charcoal.webp",
+      "sha256": "9a93653853b6101e976e3b60b5a2bc2ce1c8773251324584d9a39cab4b3781ad",
+      "width": 600,
+      "height": 800
+    },
+    "combinations/covers/charcoal-tee--blue-jeans--tucked": {
+      "path": "editorial/brand/v1/charcoal-tee--blue-jeans--tucked.webp",
+      "sha256": "cbabd19ef05f635c0f3c13dce204cfbd5a7836cd578adcc4a37edd5c8578901c",
+      "width": 600,
+      "height": 800
+    },
+    "combinations/covers/charcoal-tee--blue-jeans--untucked": {
+      "path": "editorial/brand/v1/charcoal-tee--blue-jeans--untucked.webp",
+      "sha256": "15830c4c5203638550b71e74dfa833ff54c34d97472dbabc82a8577b88ac40f9",
+      "width": 600,
+      "height": 800
+    },
+    "combinations/covers/grey-ribbed--black-cargos--charcoal": {
+      "path": "editorial/brand/v1/grey-ribbed--black-cargos--charcoal.webp",
+      "sha256": "ab687f44239e00181a977e409b1582d29d1f65c7781d6cc6f1ffc074cf36184f",
+      "width": 600,
+      "height": 800
+    },
+    "combinations/covers/grey-ribbed--black-cargos--tucked": {
+      "path": "editorial/brand/v1/grey-ribbed--black-cargos--tucked.webp",
+      "sha256": "0c806a56303044ab44ecb4873d52b64b7fbe06bc2c99fe9203d00c1dddce6eca",
+      "width": 600,
+      "height": 800
+    },
+    "combinations/covers/grey-ribbed--black-cargos--untucked": {
+      "path": "editorial/brand/v1/grey-ribbed--black-cargos--untucked.webp",
+      "sha256": "44ea63161396f57c15f0a61b783ba9c65252d901f2334708ecd3887ce75760ce",
+      "width": 600,
+      "height": 800
+    },
+    "combinations/covers/grey-ribbed--blue-jeans--charcoal": {
+      "path": "editorial/brand/v1/grey-ribbed--blue-jeans--charcoal.webp",
+      "sha256": "ece2b5a897c8a05ff7e603daf85bd7864c574397040db1066b9ab34b1dfc6886",
+      "width": 600,
+      "height": 800
+    },
+    "combinations/covers/grey-ribbed--blue-jeans--tucked": {
+      "path": "editorial/brand/v1/grey-ribbed--blue-jeans--tucked.webp",
+      "sha256": "5328e576a669eafbb6717a0e0cc7e8ca7c6012c7b7d52a14d611cc47f5b10823",
+      "width": 600,
+      "height": 800
+    },
+    "combinations/covers/grey-ribbed--blue-jeans--untucked": {
+      "path": "editorial/brand/v1/grey-ribbed--blue-jeans--untucked.webp",
+      "sha256": "dd7e7e17358b372ad5470413a2fe30955f4d6cb2366a68bdeafcf85d9b5495c4",
+      "width": 600,
+      "height": 800
+    },
+    "combinations/covers/lilac-tee--black-cargos--charcoal": {
+      "path": "editorial/brand/v1/lilac-tee--black-cargos--charcoal.webp",
+      "sha256": "fca970503ddcb5b4e5752ee82f9f4a4332576d43726c3032b273e1b34dcf2db2",
+      "width": 600,
+      "height": 800
+    },
+    "combinations/covers/lilac-tee--black-cargos--tucked": {
+      "path": "editorial/brand/v1/lilac-tee--black-cargos--tucked.webp",
+      "sha256": "bda73300ce55e348478e3992c33759e0e4a1e8af3346fe22574b8d3e4c1659a3",
+      "width": 600,
+      "height": 800
+    },
+    "combinations/covers/lilac-tee--black-cargos--untucked": {
+      "path": "editorial/brand/v1/lilac-tee--black-cargos--untucked.webp",
+      "sha256": "565e8a25c258d57305039b30fc00a0c8eab7266abad6a729ff37db0a735ee9e3",
+      "width": 600,
+      "height": 800
+    },
+    "combinations/covers/lilac-tee--blue-jeans--charcoal": {
+      "path": "editorial/brand/v1/lilac-tee--blue-jeans--charcoal.webp",
+      "sha256": "823259390150d70595e998881c589c136fe900c0493f53c66888e0984ee54913",
+      "width": 600,
+      "height": 800
+    },
+    "combinations/covers/lilac-tee--blue-jeans--cloud-white": {
+      "path": "editorial/brand/v1/lilac-tee--blue-jeans--cloud-white.webp",
+      "sha256": "47ff9072f9e0ef42ff46dddc9f52cb093149eb7cbf1fb9984ef5a31fcfa7e827",
+      "width": 600,
+      "height": 800
+    },
+    "combinations/covers/lilac-tee--blue-jeans--tucked": {
+      "path": "editorial/brand/v1/lilac-tee--blue-jeans--tucked.webp",
+      "sha256": "4141390db92a88c625f42ef1a38e89131b0b3a3049a72e134e77e6c3fa1d5626",
+      "width": 600,
+      "height": 800
+    },
+    "combinations/covers/olive-half-sleeve--black-cargos--tucked": {
+      "path": "editorial/brand/v1/olive-half-sleeve--black-cargos--tucked.webp",
+      "sha256": "fa7c2ef8554008384400351b12cb1adadf066c9ff220b54ec0f1d662cef754fe",
+      "width": 600,
+      "height": 800
+    },
+    "combinations/covers/olive-half-sleeve--black-cargos--untucked": {
+      "path": "editorial/brand/v1/olive-half-sleeve--black-cargos--untucked.webp",
+      "sha256": "78822ebfbee8773d90a6bcc36689676c4d9139723d2ed549fbe83ca6f86998e4",
+      "width": 600,
+      "height": 800
+    },
+    "combinations/covers/olive-half-sleeve--blue-jeans--tucked": {
+      "path": "editorial/brand/v1/olive-half-sleeve--blue-jeans--tucked.webp",
+      "sha256": "9c8d90a7b6f15a926c1ce0a770d84f04218225ffab5d16ce0bff88ba7df2aca2",
+      "width": 600,
+      "height": 800
+    },
+    "combinations/covers/olive-half-sleeve--blue-jeans--untucked": {
+      "path": "editorial/brand/v1/olive-half-sleeve--blue-jeans--untucked.webp",
+      "sha256": "454ef6d073a112d575120fef9367281e1634ae89e1ed6f7a7adeeb3b802d659b",
+      "width": 600,
+      "height": 800
+    },
+    "combinations/covers/red-tee--black-cargos--charcoal": {
+      "path": "editorial/brand/v1/red-tee--black-cargos--charcoal.webp",
+      "sha256": "5e863dbc0cd3024e9f02a1d30316729f2ffe75dfba28b607676a29eb88492cdc",
+      "width": 600,
+      "height": 800
+    },
+    "combinations/covers/red-tee--black-cargos--tucked": {
+      "path": "editorial/brand/v1/red-tee--black-cargos--tucked.webp",
+      "sha256": "18fc1c75920956be357fd2df4ea014a2a92d9e3c0420962a75809b176727c909",
+      "width": 600,
+      "height": 800
+    },
+    "combinations/covers/red-tee--black-cargos--untucked": {
+      "path": "editorial/brand/v1/red-tee--black-cargos--untucked.webp",
+      "sha256": "c7ef6126eb39f072eec1cbcdf7f976495941171f572aa1ad803bd37b43d5403f",
+      "width": 600,
+      "height": 800
+    },
+    "combinations/covers/red-tee--blue-jeans--charcoal": {
+      "path": "editorial/brand/v1/red-tee--blue-jeans--charcoal.webp",
+      "sha256": "193c86b059903844ad116e8647ca3319672beadf0d6d0c2d5960981bc838bf4d",
+      "width": 600,
+      "height": 800
+    },
+    "combinations/covers/red-tee--blue-jeans--tucked": {
+      "path": "editorial/brand/v1/red-tee--blue-jeans--tucked.webp",
+      "sha256": "13be7d772cc37faab34d0ad33cb9a65c89c0df4acdfc1beb092b12bca1a6e3ab",
+      "width": 600,
+      "height": 800
+    },
+    "combinations/covers/red-tee--blue-jeans--untucked": {
+      "path": "editorial/brand/v1/red-tee--blue-jeans--untucked.webp",
+      "sha256": "abb05ed7ebf1acfaa5d2ab3045a657599ce9528bbcf02073c171be8857ff0a3e",
+      "width": 600,
+      "height": 800
+    },
+    "combinations/covers/sand-tee--black-cargos--charcoal": {
+      "path": "editorial/brand/v1/sand-tee--black-cargos--charcoal.webp",
+      "sha256": "11fe3cdd768d7d04e34f9a65f867e9dacddead8e9bab0d104a7e094b42202ffb",
+      "width": 600,
+      "height": 800
+    },
+    "combinations/covers/sand-tee--black-cargos--tucked": {
+      "path": "editorial/brand/v1/sand-tee--black-cargos--tucked.webp",
+      "sha256": "65c0ef40478873e81957dc3ef5d0d1efcf8eed25f662ad0612d2370a13f33f99",
+      "width": 600,
+      "height": 800
+    },
+    "combinations/covers/sand-tee--black-cargos--untucked": {
+      "path": "editorial/brand/v1/sand-tee--black-cargos--untucked.webp",
+      "sha256": "869add5a4a108f933d5f6978ad19077cf19fa6eb35205da4130a4531f0adf8a3",
+      "width": 600,
+      "height": 800
+    },
+    "combinations/covers/sand-tee--blue-jeans--charcoal": {
+      "path": "editorial/brand/v1/sand-tee--blue-jeans--charcoal.webp",
+      "sha256": "13ce8de75e2e6ed6214cc84d5a49bc16403fd320451323871dae307c5a973342",
+      "width": 600,
+      "height": 800
+    },
+    "combinations/covers/sand-tee--blue-jeans--tucked": {
+      "path": "editorial/brand/v1/sand-tee--blue-jeans--tucked.webp",
+      "sha256": "838df06230666811b417a3d7f0bc677ad2b4b18a0e881aeecf1b373c26a7180e",
+      "width": 600,
+      "height": 800
+    },
+    "combinations/covers/sand-tee--blue-jeans--untucked": {
+      "path": "editorial/brand/v1/sand-tee--blue-jeans--untucked.webp",
+      "sha256": "ef1d57aeb442d60eed86ca87e98566043ed7ea341bbb2f45bc6693f11d811809",
+      "width": 600,
+      "height": 800
+    },
+    "combinations/covers/white-half-sleeve--black-cargos--tucked": {
+      "path": "editorial/brand/v1/white-half-sleeve--black-cargos--tucked.webp",
+      "sha256": "b373a4b8c8f687b4d2c8f2ad4b83d18961a6581e54b1d6e207523de621aba52e",
+      "width": 600,
+      "height": 800
+    },
+    "combinations/covers/white-half-sleeve--black-cargos--untucked": {
+      "path": "editorial/brand/v1/white-half-sleeve--black-cargos--untucked.webp",
+      "sha256": "450e395c60ddff96e06cf8c365225cff4ff33c4a09c260af17d5fd54be672e2f",
+      "width": 600,
+      "height": 800
+    },
+    "combinations/covers/white-half-sleeve--blue-jeans--tucked": {
+      "path": "editorial/brand/v1/white-half-sleeve--blue-jeans--tucked.webp",
+      "sha256": "f5b04c8dabed73c8956a88e58e97c7b88ade4f09856f166e1a8309a774525a52",
+      "width": 600,
+      "height": 800
+    },
+    "combinations/covers/white-half-sleeve--blue-jeans--untucked": {
+      "path": "editorial/brand/v1/white-half-sleeve--blue-jeans--untucked.webp",
+      "sha256": "e6e17337a0eb4471ea106b57873e0b41e4ce4cc5c7a8540ed402d11013ecc9f8",
+      "width": 600,
+      "height": 800
+    },
+    "combinations/covers/white-tee--black-cargos--charcoal": {
+      "path": "editorial/brand/v1/white-tee--black-cargos--charcoal.webp",
+      "sha256": "8b9e22d4091067bc2990000cd845fea486755aec6b1ee79ea4f3f152d76bec75",
+      "width": 600,
+      "height": 800
+    },
+    "combinations/covers/white-tee--black-cargos--light-olive": {
+      "path": "editorial/brand/v1/white-tee--black-cargos--light-olive.webp",
+      "sha256": "ca1184488c74e198b17580690ec7ca14b23bad1b39aadd88562370bf7ac5f8d7",
+      "width": 600,
+      "height": 800
+    },
+    "combinations/covers/white-tee--black-cargos--tucked": {
+      "path": "editorial/brand/v1/white-tee--black-cargos--tucked.webp",
+      "sha256": "3707e8510bc9c641842ff7cae4f276df311ca19c3f552906635cbf027669a838",
+      "width": 600,
+      "height": 800
+    },
+    "combinations/covers/white-tee--black-cargos--untucked": {
+      "path": "editorial/brand/v1/white-tee--black-cargos--untucked.webp",
+      "sha256": "04d266d79c4a383700b531cabf376a0f3125cfffc5accf7b37e836707766bf93",
+      "width": 600,
+      "height": 800
+    },
+    "combinations/covers/white-tee--blue-jeans--charcoal": {
+      "path": "editorial/brand/v1/white-tee--blue-jeans--charcoal.webp",
+      "sha256": "40a0916d0a5c0bb95f776104bcddb810327878748f1d1c3de037ab896feb062e",
+      "width": 600,
+      "height": 800
+    },
+    "combinations/covers/white-tee--blue-jeans--light-olive": {
+      "path": "editorial/brand/v1/white-tee--blue-jeans--light-olive.webp",
+      "sha256": "1fc5864dc2188f98875f0a744fad0d0abf2db40036354673315bf7fa9d2a2f75",
+      "width": 600,
+      "height": 800
+    },
+    "combinations/covers/white-tee--blue-jeans--tucked": {
+      "path": "editorial/brand/v1/white-tee--blue-jeans--tucked.webp",
+      "sha256": "e8499deb32ee738eea43f0f90bc30253ff7b8ba1d557a4f9611ee3d763ea2ba0",
+      "width": 600,
+      "height": 800
+    },
+    "combinations/covers/white-tee--blue-jeans--untucked": {
+      "path": "editorial/brand/v1/white-tee--blue-jeans--untucked.webp",
+      "sha256": "c70ea128a55af340b3401322c9bd04f9ebec813c2f28fd4d6d047c6abfc33d88",
+      "width": 600,
+      "height": 800
+    }
+  }
+}

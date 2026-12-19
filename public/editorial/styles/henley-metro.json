@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2026-12-19T00:51:17.177022+05:30",
+  "role": "style-overview-only",
+  "styleId": "texture",
+  "outfit": {
+    "topId": "brown-waffle",
+    "bottomId": "black-cargos"
+  },
+  "image": "editorial/styles/henley-metro.webp",
+  "size": [
+    600,
+    800
+  ],
+  "bytes": 120494,
+  "sha256": "56749262220afb3e8ebaa26f858493b473704a3556d1e9e7e6dc84077df34301",
+  "clothingReferenceSHA256": "77ad59a2c4bbf5f37623ce63c48f56cb8b78e06788b5038ca63e2f468ce8eb05",
+  "generatedOriginalSHA256": "7f1c0123c4749557b96dee48b98869b96b8493ebf32fefd9668b33aed84233c6",
+  "method": "Reference-conditioned generation from existing canonical outfit; whole 3:4 frame downsampled without cropping or added typography.",
+  "review": "Standing metro reader wearing spectacles; one hand supports book, other grips overhead strap; complete model and shoes visible. Automatic tool output inspected, not exhaustive catalogue review or owner acceptance.",
+  "limits": "Generated approximation, not exact garment construction, actual owner photograph, likeness or fit. Props are not owned inventory. Canonical clean/cover pair unchanged. Cargo fabric retains approximate crease/crackle texture from reference."
+}

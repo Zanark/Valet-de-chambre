@@ -1,0 +1,25 @@
+# A visibly unique pose for every pictured outfit
+
+Status: IN_PROGRESS
+Milestone: Remove repeated poses across distinct pictured outfits
+Dependencies: Existing clean/cover asset catalogue, casting and reviewed export pipeline
+Purpose: Address the owner's rejection of repetitive seated previews and enforce unique full-body pose composition for every distinct outfit.
+Tasks:
+- Audit actual canonical pictured outfits and pose reuse; distinguish aliases and clean/cover editions of the same outfit from different outfits.
+- Preserve the three just-selected photographs as locked anchors, assigning nonconflicting poses to the remaining outfits.
+- Author and visually inspect replacement editorial photography with established fictional Indian male family casts and unchanged actual outfit pieces/hem/layers.
+- Export matching clean/cover editions, truthful provenance/revisions and a pose-evidence ledger without fabricating visual uniqueness.
+- Stage privately, qualify actual delivered assets and application integration, then promote only reviewed outputs.
+- Enforce the future no-reuse rule in contributor and garment-onboarding instructions.
+Acceptance criteria:
+- No two distinct pictured outfits share the same full-body pose; mere head-angle, mirror or colour changes do not qualify.
+- Each clean/cover pair matches the same outfit and pose; three locked reference photographs retain their exact image bytes.
+- Complete subject/shoes and intended garment construction remain visible, with no new inventory, runtime AI or borrowed assessment.
+- Actual contact/full-image review and unresolved limitations are recorded separately from automated hashes and owner acceptance.
+Completion evidence: BLOCKED, with22 qualified newer photographs HELD PRIVATELY rather than active. The owner rejected their matte cover treatment. Restore all57 historical clean/cover pairs together, preserving3 exact anchors; active state is3 anchors+54 retained originals.22 qualified newer clean/cover/source editions are hash-verified and retained privately;32 still lack qualified replacement photographs. Do not mix new cleans with incompatible old covers or call the held set active. Public pose review remains catalogueWideRuleSatisfied:false. Enlarged garment inspection reversed approvals; the offered white-tee/blue-jeans/light-olive near-collision stays held. Exhaustive hybrid comparison was never completed. Candidate/root build65 domain and114 actually served historical image hashes pass; exact compiled runtime matches. IN_PROGRESS keeps issue45 open, not production running or uniqueness complete. Preserve the exhausted producer review ceiling.
+Completion log:
+- 2026-12-18 - Owner rejects four repetitive seated front images and explicitly requires no pose reuse across distinct outfit previews.
+- 2026-12-18,15:05 IST - Promote only22 qualified replacements, corresponding source crops and matching covers. Preserve three locked photographs byte-identically;32 original poses still need work. Record the held collision and incomplete hybrid-catalogue comparison instead of marking this workstream complete.
+- 2026-12-18,15:56 IST - Following explicit rejection of matte covers and failed full-bleed conversion, hold22 newer editions together privately and restore57 original full-bleed matched pairs. No new-pose delivery is currently active; qualification is preserved, not re-labelled as revoked or published.
+
+GitHub issue: https://github.com/Zanark/Valet-de-chambre/issues/45

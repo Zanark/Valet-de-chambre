@@ -1,0 +1,26 @@
+# Complete reusable photographic outfit boards
+
+Status: IN_PROGRESS
+Milestone: All205 scoped styled combinations are visually reviewable on the actual public deployment without per-outfit image generation
+Dependencies: Fifteen owned garment raster assets; existing composition ledger, editorial and private-identity contracts
+Purpose: Implement the owner's accepted low-credit/low-storage hybrid: reusable photographic garment boards for breadth, retained fictional model editorials for selected richer views.
+Tasks:
+- Assemble all205 styling cards/155 garment sets from the15 current garment images, including63 layer orders outside the legacy model-selection schema.
+- Provide discoverable complete browsing, piece/composition/hem/editorial filters, bounded lazy pages and readable responsive details.
+- Show every exact piece in unpictured Styles/selected-preview/garment-rail fallbacks; retain exact existing editorials without manufacturing worn images or scores.
+- Respect private photo overrides, explicit image failures, keyboard controls, media preferences and existing saved/recommendation policies.
+- Keep coverage/export board availability independent from57 existing model photographs and148 missing photographs.
+- Verify exhaustive recipe/resource coverage, required local gates, actual hosted deployment and independent public behavior.
+- Publish only reviewed public-safe source/assets via Zanark, with session trailers; exclude local/private/context state and leave paused README/frozen editions untouched.
+- Maintain technical book, newest-first story journal, development ledger and exact issue/Project tracking.
+Acceptance criteria:
+- Every scoped owned recipe has a board with all its exact ordered product images and no new generated/stored raster per board.
+- The UI explains that garment boards do not show worn drape or distinct tucked/untucked photography; model/score/saving support limits remain visible.
+- Existing model editorials, private keys/ratings/overrides and automatic recommendation eligibility remain separate.
+- Build/domain/full production checks pass, the exact Pages run succeeds, and the public site exposes all205 cards with15 reusable image resources.
+Completion evidence: Implementation and qualification in progress; public deployment not yet claimed. No new generation calls or image views.
+- Production build and77 domain cases pass; all131 isolated production Edge browser cases pass in7.4 minutes, including all205 cards/15 image URLs, actual private-photo overrides and previous wallpaper/private-state flows. Implementation and qualification in progress; public deployment not yet claimed. No new generation calls or image views.
+Completion log:
+- 2026-12-19,05:49:38.272+05:30 - Owner authorizes the previously recommended hybrid, all-current-combination setup and actual public deployment for later review.
+
+GitHub issue: https://github.com/Zanark/Valet-de-chambre/issues/60

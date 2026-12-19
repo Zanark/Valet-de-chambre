@@ -273,6 +273,153 @@
       "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhSl1Oc",
       "bodyHash": "c7b52cb59c368135077bd465ca47fd52ac0114a8fb2c9b8a40e3e2b55d11e238",
       "status": "Done"
+    },
+    "41_GARMENT_ONBOARDING_SKILL.todo": {
+      "issue": "https://github.com/Zanark/Valet-de-chambre/issues/40",
+      "number": 40,
+      "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhSnG-E",
+      "bodyHash": "f0daec6da87ee0675cd1141d3c6a18da8e709f59198c4b8f453888e2ce4a30e1",
+      "status": "Done"
+    },
+    "42_REALISTIC_GARMENT_IMAGES.todo": {
+      "issue": "https://github.com/Zanark/Valet-de-chambre/issues/41",
+      "number": 41,
+      "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhSqqZo",
+      "bodyHash": "51f1609e7681e024e1fe5d86745dc4c1144b4e49d9ceeecaa7323ad3611aeacb",
+      "status": "Done"
+    },
+    "43_GARMENT_LOOK_EXPLORER.todo": {
+      "issue": "https://github.com/Zanark/Valet-de-chambre/issues/42",
+      "number": 42,
+      "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhSrgkM",
+      "bodyHash": "68f178b240b2130f1befd9398b01cdcfb5dcfa8534da909e32970696f0d6e7e6",
+      "status": "Done"
+    },
+    "44_STYLE_GALLERY_THUMBNAILS.todo": {
+      "issue": "https://github.com/Zanark/Valet-de-chambre/issues/43",
+      "number": 43,
+      "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhSsVIY",
+      "bodyHash": "1578886bffa16f65d720a7da74d4267f38eab2c6db62848f37afe7210280370b",
+      "status": "Done"
+    },
+    "45_PREVIEW_SPACE_AND_SCROLLBARS.todo": {
+      "issue": "https://github.com/Zanark/Valet-de-chambre/issues/44",
+      "number": 44,
+      "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhSsVNg",
+      "bodyHash": "91456832d2b3c173abcd41aea84e96ab05e968e38294cd798745ade67d3ff9b3",
+      "status": "Done"
+    },
+    "46_UNIQUE_OUTFIT_POSES.todo": {
+      "issue": "https://github.com/Zanark/Valet-de-chambre/issues/45",
+      "number": 45,
+      "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhSsVRQ",
+      "bodyHash": "aadfd1345a2e59de4caddcd8a89f33064fabb19e212cac39b69d680fa6b6d529",
+      "status": "In Progress"
+    },
+    "47_IMAGE_BRAND_SPELLING.todo": {
+      "issue": "https://github.com/Zanark/Valet-de-chambre/issues/46",
+      "number": 46,
+      "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhStL4o",
+      "bodyHash": "49f0e025d89535927c7d53a4d424ecf3416f5525af19899425389bff7c69c60d",
+      "status": "Done"
+    },
+    "48_STYLE_VARIANT_BOUNDARIES.todo": {
+      "issue": "https://github.com/Zanark/Valet-de-chambre/issues/47",
+      "number": 47,
+      "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhSuT-I",
+      "bodyHash": "5873b5eede383463b39e17bd8b77e55b2b76a41170883fb76f5e1d56a57ca25d",
+      "status": "Done"
+    },
+    "49_PREVIEW_PALETTE_WALLPAPER.todo": {
+      "issue": "https://github.com/Zanark/Valet-de-chambre/issues/48",
+      "number": 48,
+      "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhSuyy4",
+      "bodyHash": "2259bcd25e73d772aefdeed094be0c5d6ab02ee20983165131439394af8a7877",
+      "status": "Done"
+    },
+    "50_LIGHT_EDITORIAL_TEXT.todo": {
+      "issue": "https://github.com/Zanark/Valet-de-chambre/issues/49",
+      "number": 49,
+      "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhSvips",
+      "bodyHash": "4ae8ed8f35eeed37f4b7eab261d2da5fe10c483464b7ce94457b27a33dd56df5",
+      "status": "Done"
+    },
+    "51_WALLPAPER_TEXTURE_CONTROLS.todo": {
+      "issue": "https://github.com/Zanark/Valet-de-chambre/issues/50",
+      "number": 50,
+      "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhSvius",
+      "bodyHash": "d3385f6c0b97a1439148c8bcf93785a03ba0348120db0404580727eca378a2fa",
+      "status": "Done"
+    },
+    "52_OUTFIT_IMAGE_COVERAGE.todo": {
+      "issue": "https://github.com/Zanark/Valet-de-chambre/issues/51",
+      "number": 51,
+      "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhSwE_E",
+      "bodyHash": "4a522abe6843b3c366f66e48c47ef410a973aaa61cab7f9b8e17e9753558d577",
+      "status": "Done"
+    },
+    "53_SKATER_SKATE_PARK.todo": {
+      "issue": "https://github.com/Zanark/Valet-de-chambre/issues/52",
+      "number": 52,
+      "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhSwrD4",
+      "bodyHash": "5d6909a63aed9423fa199e5cdf0a78752e778950529e21636b427c31fbfcd74b",
+      "status": "Done"
+    },
+    "54_ACTIVITY_GALLERY_AND_SURFACES.todo": {
+      "issue": "https://github.com/Zanark/Valet-de-chambre/issues/53",
+      "number": 53,
+      "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhS2jAs",
+      "bodyHash": "0357cf5a3f99a8a4ef6aa98d583f052fe95fd9a08b75d02cb497daa5b51fad23",
+      "status": "Done"
+    },
+    "55_EDITORIAL_IMAGE_QUALITY.todo": {
+      "issue": "https://github.com/Zanark/Valet-de-chambre/issues/54",
+      "number": 54,
+      "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhS3LWY",
+      "bodyHash": "88a89377a6410248e3d2f67e261136b0ee5a9de97114d6e7a4c68435ae595a0f",
+      "status": "Done"
+    },
+    "56_GARMENT_WALLPAPER_WINDOWS.todo": {
+      "issue": "https://github.com/Zanark/Valet-de-chambre/issues/55",
+      "number": 55,
+      "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhS3lDw",
+      "bodyHash": "d075eaffbe48542c8e200f66948108cbb8793c7c2168cd42c1f97cef4de185f7",
+      "status": "Done"
+    },
+    "57_MAIN_VIEW_PIECES_WIDTH.todo": {
+      "issue": "https://github.com/Zanark/Valet-de-chambre/issues/56",
+      "number": 56,
+      "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhS34qM",
+      "bodyHash": "e6be43ca33a5ea146e4a4d61d79fa43472ce5e5e9fa9f9fc2e2bb9a54166b8dd",
+      "status": "Done"
+    },
+    "58_CARGO_FIDELITY_AND_FLOWER_DENIM.todo": {
+      "issue": "https://github.com/Zanark/Valet-de-chambre/issues/57",
+      "number": 57,
+      "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhS34s0",
+      "bodyHash": "13649b1e1558cf0dd89ef731389ee86c179da95d898323916fd212fa4cf1b535",
+      "status": "In Progress"
+    },
+    "59_COLOUR_GUIDE_AND_REASSESSMENT.todo": {
+      "issue": "https://github.com/Zanark/Valet-de-chambre/issues/58",
+      "number": 58,
+      "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhS5jaQ",
+      "bodyHash": "264e785ca1f32bbed4522f1b1557efdf2b977e88ffc0a52abbdaf6fcd7fa7fd8",
+      "status": "Done"
+    },
+    "60_WALLPAPER_TRANSITION_CONTINUITY.todo": {
+      "issue": "https://github.com/Zanark/Valet-de-chambre/issues/59",
+      "number": 59,
+      "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhS6B3I",
+      "bodyHash": "d17dc5b9f4939d41fc3365b5713d4f3d2b214b37b1b7d40a5258f0f5540da4ca",
+      "status": "Done"
+    },
+    "61_REUSABLE_OUTFIT_BOARDS.todo": {
+      "issue": "https://github.com/Zanark/Valet-de-chambre/issues/60",
+      "number": 60,
+      "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhS6Ml4",
+      "bodyHash": "16b0c2f19c0bda8a59bde722f4cc00876139e8564dc07b9be5cf498d6aa6a068",
+      "status": "In Progress"
     }
   },
   "project": {

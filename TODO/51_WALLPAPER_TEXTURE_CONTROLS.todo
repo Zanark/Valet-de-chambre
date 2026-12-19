@@ -1,0 +1,28 @@
+# Faster wallpaper colours and adjustable Perlin texture
+
+Status: DONE
+Milestone: Faster colour transitions, stronger grain and a persistent Perlin slider
+Dependencies: Workstream49 decoded-preview wallpaper and existing editorial options/local preferences
+Purpose: Implement the owner's later speed, grain and Perlin control requests without moving or recolouring the clothes.
+Tasks:
+- Divide the seven-second colour duration by1.5 while preserving the independent54-second drift.
+- Increase Gaussian grain opacity from5.5% to9%, retaining one static local tile.
+- Add seamless gradient-interpolated Perlin noise with three octaves, generated locally once.
+- Add a keyboard-accessible burger-menu0-100% Perlin strength slider, default35% and zero off.
+- Reuse local preference validation, visible storage failures and private preference export without migrating legacy records.
+- Exercise texture continuity, actual timing, control/persistence/errors, accessibility and existing outfit flows.
+- Qualify production and actual local bytes; preserve the active server, user browser and old compiled assets.
+- Maintain documentation and exact issue/Project evidence without claiming visual approval or public deployment.
+Acceptance criteria:
+- Actual colour transitions last4.666667 seconds;54-second drift and static grain remain independent.
+- Perlin strength changes only its own texture and survives reloads; zero removes it.
+- The slider is keyboard reachable on desktop, phone and short landscape.
+- Reduced transparency/forced colours hide decoration; reduced motion removes animation, not static textures.
+- Invalid saved levels and failed writes/generation are explicit; old preferences and private identities remain intact.
+Completion evidence: Build67 domain/11 affected production Edge pass. Full production invocation passes110/111 with the aggregate four-viewport Styles case exceeding30 seconds. Isolate those viewports with unchanged assertions/default motion and no timeout increase: all four pass. This covers the resulting114 cases across invocations, not one green114-case run. All12 actual5173 wallpaper/Perlin/lettering/Styles cases pass. All558 candidate files and actual entry/JS/CSS HTTP hashes match. New assets added before atomic local entry replacement; old URLs retained and listener33564 not restarted. Temporary4179 helper stopped. No new image review, private migration, user-browser driving, renewed frozen PDF, commit/push/public release or human acceptance.
+Completion log:
+- 2026-12-18 - Owner requests1.5x-faster wallpaper colours and more noise, then explicitly asks for Perlin noise and a controlling burger-menu slider. Preserve slow drift and existing static grain as independent layers.
+- 2026-12-18,17:42 IST - Build67 domain/11 focused Edge pass. Earlier two-shadow candidate's full run passes108/109 with a Styles30-second timeout; two focused repeats also time out while the unchanged serving baseline passes11s. Simplify editorial backing to one shadow; the final combined candidate's unchanged Styles flow passes11.1s. No proven single-cause benchmark or weakened assertion claimed.
+- 2026-12-18,17:56 IST - Full110 passes/one aggregate Styles timeout is followed by all four isolated viewport cases, preserving every assertion and default motion. Actual local12 cases,558-file equality and HTTP entry/JS/CSS readback pass after same-process atomic publication. Perlin is local, static and independently adjustable0-100%, default35%; Gaussian grain9%, colour4.666667s and drift54s. BookS69 and source journal75/v58 maintained; technical delivery is not visual/human approval.
+
+GitHub issue: https://github.com/Zanark/Valet-de-chambre/issues/50

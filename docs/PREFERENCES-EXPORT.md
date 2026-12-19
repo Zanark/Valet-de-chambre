@@ -21,10 +21,21 @@ form values are explicitly not proof that an action was submitted.
 
 ## What the file contains
 
+The later [18 December image-coverage audit](OUTFIT-IMAGE-COVERAGE.md) adds
+`imageCoverage` to this handoff and the separate Saved-outfits export. It
+records every scoped owned composition, both single-top hems, prospective
+layerings, current image paths/revisions, aliases and explicit missing reasons.
+Today's205 photo targets comprise57 covered and148 missing;63 of the missing
+layerings also need application support. The original `outfitChoices` remains
+the current enumerator, including historical references and private aliases,
+not the count of distinct owned pictures. Image bytes are not embedded.
+
 Format `valet-preference-handoff`, version1, deliberately differs from
 `valet-private-tools` version1, the existing restorable backup.
 
-- `preferences`: current outfit, theme and all Saved outfits.
+- `preferences`: current outfit, theme and all Saved outfits; optional glass,
+  Perlin and garment-background-transparency settings. The backing preference
+  fades only generated-default backing, not clothes or personal photo overrides.
 - `privateTools`: ratings, wear diary and its explicit favourites, boards,
   laundry, blocked pairs, skipped ideas, plans, capsules, reference swatches
   and revision. Stored photo bytes are optional.
@@ -32,7 +43,8 @@ Format `valet-preference-handoff`, version1, deliberately differs from
   locked garment, recommendation index and current random pick; tool tab,
   board positions, comparison, diary filters, daily/inspiration/capsule/
   purchase settings and results, current error/message and form snapshots.
-- `outfitChoices`: all178 compatible exact identities with descriptive
+- `outfitChoices`: the current enumerated exact identities, including historical
+  references and private aliases, with descriptive
   labels, current saved/rated/blocked state, favourite wear entry IDs,
   structured fashion assessment and separate recommendation rank/reason.
 - `inventory`, `assessmentEdition`, `assessmentRubric`: the public context
@@ -83,7 +95,8 @@ recover unreadable records or guarantee persistence.
 then clones it. The download uses the existing JSON helper. Exceptions are
 logged and shown in an alert inside the export dialog; no complete export
 is confirmed on failure. The separate Saved-outfits export and private
-backup/restore keep their formats and behaviour.
+backup/restore keep their formats and behaviour; Saved-outfits JSON retains its
+original fields and gains the additive image-coverage field described above.
 
 ## Actual qualification
 

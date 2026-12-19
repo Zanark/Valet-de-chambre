@@ -1,9 +1,42 @@
 import { expect, test } from '@playwright/test';
 import path from 'node:path';
 import { readFile } from 'node:fs/promises';
-import { bounds, click, enter, fill, openTools, screen, select, tool } from './viewport-helpers';
+import { bounds, click, enter, fill, openTools, screen, select, setTheme, tool } from './viewport-helpers';
 
 const photo = path.join(process.cwd(), 'public', 'editorial', 'lilac-tee.webp');
+
+test('colour guide exposes contextual research, exact scores and keyboard-returning breakdowns in both themes', async ({ page }) => {
+  const externalRequests: string[] = [];
+  page.on('request', request => { if (!new URL(request.url()).hostname.match(/^(localhost|127\.0\.0\.1)$/)) externalRequests.push(request.url()); });
+  await openTools(page);
+  await page.locator('[data-tool=colour]').focus(); await page.keyboard.press('Enter');
+  await expect(page.locator('#tool-colour')).toBeVisible();
+  const context = page.locator('#colour-context');
+  await screen(page, context); await context.focus(); await page.keyboard.press('End');
+  await expect(context).toHaveValue('all');
+  await expect(context).toBeFocused();
+  await expect(page.locator('#tool-colour [data-palette]')).toHaveCount(14);
+  for (const theme of ['dark', 'light'] as const) {
+    await setTheme(page, theme);
+    const badge = page.locator('[data-palette=white-olive] button.fashion-score');
+    await screen(page, badge); await badge.focus(); await page.keyboard.press('Enter');
+    await expect(page.locator('#fashion-dialog')).toBeVisible();
+    await expect(page.locator('#fashion-dialog')).toContainText('artwork is not created');
+    await expect(page.locator('#fashion-dialog .score-components>div')).toHaveCount(5);
+    await page.keyboard.press('Escape');
+    await expect(badge).toBeFocused();
+    await bounds(page);
+  }
+  await expect(page.locator('#tool-colour')).toContainText('not a claim that the hues cannot coexist');
+  await expect(page.locator('#tool-colour')).toContainText('Indexed extract reviewed; direct page returned403');
+  await expect(page.locator('#tool-colour a[href^="https:"]').first()).toHaveAttribute('rel', 'noopener noreferrer');
+  await screen(page, context); await context.focus(); await context.selectOption('formal');
+  await expect(context).toBeFocused();
+  await expect(page.locator('[data-palette=brown-blue-tailored]')).toHaveCount(1);
+  await expect(page.locator('[data-palette=white-black]')).toHaveCount(0);
+  await expect(page.locator('[data-palette=brown-blue-tailored] .fashion-score')).toHaveCount(0);
+  expect(externalRequests).toEqual([]);
+});
 
 test('restricted white-over-lilac layering clears when a diary bottom or calendar top becomes incompatible', async ({ page }) => {
   await page.addInitScript(() => {
@@ -74,6 +107,7 @@ test('unconfirmed layered references survive boards, diary edits and calendar re
 test('board arrangement, comparisons and actual garment photos persist across paginated screens', async ({ page }) => {
   await openTools(page);
   const piece = page.locator('[data-piece="0"]');
+  await expect(piece.locator('img')).toHaveAttribute('src', /\/editorial\/garments\/transparent\/sand-tee\.webp\?v=[a-f0-9]{12}$/);
   await (await screen(page, piece)).focus(); await page.keyboard.press('ArrowRight');
   await expect(piece).toHaveAttribute('style', /left: 53%/);
   await fill(page, page.locator('#board-form input'), 'A private <board>');
@@ -93,6 +127,13 @@ test('board arrangement, comparisons and actual garment photos persist across pa
   await click(page, page.getByRole('button', { name: 'Open board', exact: true, includeHidden: true }));
   await expect(page.locator('[data-piece="0"]')).toHaveAttribute('style', /left:53%/);
   await bounds(page);
+  await page.locator('.topbar [data-nav=studio]').click();
+  await expect(page.locator('[data-garment=sand-tee] img')).toHaveAttribute('src', /^data:image\/jpeg;base64,/);
+  await page.getByRole('button', { name: 'All outfits', exact: true }).click();
+  await page.locator('#board-garment').selectOption('sand-tee');
+  await expect(page.locator('#board-grid [data-board-piece=sand-tee] img').first()).toHaveAttribute('src', /^data:image\/jpeg;base64,/);
+  await page.locator('#board-grid [data-open-board]').first().click();
+  await expect(page.locator('#board-detail [data-board-piece=sand-tee] img')).toHaveAttribute('src', /^data:image\/jpeg;base64,/);
 });
 
 test('a late image layout does not return to a focused field on a hidden tool screen', async ({ page }) => {
@@ -327,7 +368,7 @@ test('corrupt private state is not replaced by an unsaved paginated edit', async
 for (const size of [{ width: 320, height: 640 }, { width: 844, height: 390 }]) {
   test(`every tool screen remains reachable without scrolling at ${size.width}x${size.height}`, async ({ page }) => {
     await page.setViewportSize(size); await openTools(page);
-    for (const id of ['board', 'diary', 'daily', 'inspiration', 'capsule', 'purchase']) {
+    for (const id of ['board', 'diary', 'daily', 'inspiration', 'capsule', 'purchase', 'colour']) {
       await tool(page, id);
       await expect.poll(() => page.locator('#tools-view .screen-pager option').count()).toBeGreaterThan(0);
       const count = await page.locator('#tools-view .screen-pager option').count();

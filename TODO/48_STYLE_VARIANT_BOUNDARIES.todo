@@ -1,0 +1,24 @@
+# Visually separate expanded style variants from other styles
+
+Status: DONE
+Milestone: Recognizable nested variant groups without changing selection
+Dependencies: Workstream35 native style-first disclosures
+Purpose: Make it immediately clear which clothing options belong to the expanded style and which cards introduce other styles.
+Tasks:
+- Enclose each expanded family, including its overview and variants, in one rounded tinted surface with an accent outline and stronger leading edge.
+- Divide the overview from its clothing options with an inset horizontal rule and breathing room.
+- Keep collapsed style cards outside that boundary and retain independent native disclosures.
+- Preserve exact overview photographs, variant controls, outfit selection, keyboard focus, gallery scrolling and narrow layouts.
+- Maintain regression coverage, documentation and actual issue/Project evidence.
+Acceptance criteria:
+- Expanded group boundaries are painted and distinguishable from closed siblings in light and dark themes.
+- Variant cards stay inside their own family boundary; unrelated style cards remain outside it.
+- Desktop, phone, narrow and short layouts fit without horizontal overflow.
+- Opening or closing a family does not wear an outfit; keyboard close retains summary focus.
+Completion evidence: Candidate build/65 domain/six affected Edge cases pass. Full105-case run finishes104 passes and one browser.newContext closure before application assertions; the unchanged failed case passes three focused repeats, without relaxed deadlines or assertions. Exact two-file promotion preserves backups and unrelated runtime source. Root build/65 domain pass; entry/JS/CSS exactly match candidate. Initial five actual5173 cases all refuse connection: copying private staging triggered an EBUSY watcher crash. Confirm no listener, then restore the same origin with the verified static snapshot, not another staging-watching dev instance. HTTP200/listener33564 and all five actual local-site cases pass. Both themes and desktop/phone/narrow/short boundaries, containment and keyboard close qualify mechanically; no new image-view inspection or human visual approval. No artwork, inventory, private-key migration, commit/push/deploy or renewed PDF/README capture is claimed.
+Completion log:
+- 2026-12-18,16:18 IST - Owner reports that expanded variants visually merge with unrelated style group cards and requests at-a-glance separation.
+- 2026-12-18,16:23 IST - Bounded CSS-only candidate qualifies build/domain and affected browser behavior; full regression is running independently of the live5173 instance.
+- 2026-12-18,16:34 IST - Exact grouping change delivered at the restored local URL; record full-run fixture failure/repeats and actual watcher failure/static-host recovery rather than claiming uninterrupted hosting or a single green105-case invocation.
+
+GitHub issue: https://github.com/Zanark/Valet-de-chambre/issues/47

@@ -1,25 +1,164 @@
 # Two editions of one outfit
 
-## What changed, and why
+## Current correction: the word changes, not the photograph
+
+The renewed19 December request is implemented as56 immutable, word-local
+derivatives in `public/editorial/brand/v1`. The57th current cover is the already
+correct native Pastel edition; it remains byte-identical. All57 active headers
+read **VALET de CHAMBRE**. Clean photographs and product pictures stay unlettered.
+The historical images and their original receipts remain truthful archives,
+not the active cover routes.
+
+`scripts/repair-editorial-mastheads.py` stages the correction locally. It removes
+the old word's raster ink within its declared region, draws CHAMBRE with the
+repository Bodoni font and preserves central head occlusion. The four Henley
+covers with a small right-aligned word retain that layout; they are not forced
+into the other covers' two-large-line composition. The original VALET/de,
+outfit headline, photographic room, pose, furniture and complete shoes are not
+recomposed. No mat, inset, category footer, crop or enlargement is introduced.
+
+The output is lossless WebP at the original600x800. Every decoded pixel outside
+the declared word region is exactly equal to its source, including in Edge's
+actual image decoder. This invariant is stronger and narrower than claiming
+the entire file is unchanged: the word and its immediately underlying room
+pixels necessarily change. It does not certify every pixel inside that region
+or repair unrelated garment defects.
+
+The shared `editorial-assets.ts` resolver uses `editorial-brand.json` for paths
+and byte-derived revisions, with the independent native-quality edition taking
+precedence. UI covers and both exports therefore follow the same identities.
+`brandCorrectionReceipt` accompanies the coverage ledger. Old URLs remain
+available for existing tabs and historical provenance; a new entry loads the
+corrected namespace instead of ambiguously replacing cached old files.
+The old rollback verifier remains byte-identical to its pinned historical
+guard. Its retained spelling-blocked output describes that rollback edition,
+not the separately verified current derivatives.
+
+All57 upper-header cells and four complete cover thumbnails were inspected in
+one bounded contact. The full examples cover Henley, single-top, layered and
+half-sleeve styling; no missing letter, obscured face or new framing defect was
+observed at that scale. This is not57 renewed native full-photo reviews or
+owner acceptance. Windows OCR recognizes the exact new word in28 of56 complete
+corrections and no old CHAMBERE; its incomplete result is explicitly not the
+spelling acceptance criterion. Regular Bodoni hairlines also failed isolated
+browser/font OCR; a one-pixel deterministic stroke improved the control rather
+than treating font loading as proof of readable lettering.
+
+Build73 domain/full124 production and four actual5173 cases pass. The first
+full run's112/124 result exposed stale cover-route assertions and an old-only
+missing-image intercept, not permission to accept either cover namespace.
+Those exact expectations now use the corrected route; failure coverage blocks
+the new namespace too. At04:30:53 the existing local server received an
+assets-first atomic entry update, with650 candidate files and120 HTTP identities
+verified across localhost/127.0.0.1. Historical URLs and the owner browser remain
+untouched. Workstream47 records recovery details and exact runtime identity.
+README screenshots,
+frozen book/journal editions, public deployment, global pose uniqueness and
+the28 remaining cargo-photo construction repairs are separate work.
+
+The [19 December image-quality correction](EDITORIAL-IMAGE-QUALITY.md) adds a
+native standalone clean/cover edition for untucked lilac/blue jeans through
+an explicit immutable asset route. Historical files described below are still
+retained byte-exact, but this one active UI/export identity now resolves to the
+new pair. This is not a global spelling/pose or appearance-acceptance claim.
+
+## Owner correction: preserve the magazine, not just the spelling
+
+The owner explicitly rejected the first correctly spelled presentation:
+its cream mat, inset photograph, small dark masthead, sans-serif caption and
+category footer changed the established luxury cover into a catalogue card.
+The lettering and clipping checks below describe that rejected intermediate
+edition. They are not visual-design approval.
+
+The supplied reference requires a full-bleed photographic architectural room,
+oversized warm-ivory high-contrast serif VALET and CHAMBRE lines, a small italic
+de between them, and a tastefully overlaid serif headline. No mat, inset
+rectangle, category label or extra copy belongs on the cover. The historical
+prompt's CHAMBERE spelling does not undo the owner's separate exact CHAMBRE
+correction. Actual outfit titles remain attached to their own outfits rather
+than copying the Henley headline onto every garment.
+
+The repair must preserve complete shoes, unobstructed faces, actual garments
+and distinct poses. Simply printing a large masthead over a tightly cropped
+clean photograph would introduce another defect. A full-bleed cutout/new-room candidate failed: removing benches, walls, steps
+and foot contact made otherwise unchanged poses unsupported. A surgical
+letter-only review also found text/head intersections and four Henley covers
+without safe oversized replacement space. No retouch was qualified or applied.
+
+### Historical local restoration,18 December
+
+All57 historical full-bleed covers and matching clean photographs are restored
+byte-exactly. The selected3 anchors remain unchanged;22 newer clean/cover/source
+editions are hash-verified and held together privately. The wider Preview,
+chosen family portraits, garment imagery and private state are not rolled back.
+Candidate/root build and65 domain tests pass;114 actual served historical image
+hashes and the exact compiled entry/JS/CSS match. This qualifies restoration,
+not new artistic acceptance.
+
+**The archived historical CHAMBERE lettering remains wrong.** At that recovery
+checkpoint, correct CHAMBRE spelling and the newer pose rollout remained blocked.
+The19 December word-local edition above supersedes the active spelling status,
+not the archived bytes or unresolved pose rollout. The matte exporter refuses
+publication; its read-only rollback verifier is not a spelling-repair tool.
+Do not silently reintroduce the rejected layout or claim that rollback fixed
+the typography.
+
+## Rejected intermediate: deterministic spelling, wrong presentation
+
+The owner's later explicit instruction supersedes the earlier artwork brief:
+image mastheads must spell **VALET de CHAMBRE** exactly. The old exporter
+recorded CHAMBERE, which was also observed on existing covers. Generated
+lettering is no longer trusted.
+
+`scripts/render-editorial-brand.py --root <qualified-candidate>` builds each
+current cover from its exact clean photograph. Repository Bodoni and Inter
+fonts draw the masthead and existing outfit caption locally. A reserved header
+and footer keep lettering outside the aspect-contained complete photograph;
+this is not a blank patch hiding incorrect letters on an old cover. Clean
+editorials and garment-only photographs receive no unnecessary branding.
+Resizing into the cover frame is not pixel-identical to the source photograph,
+but the recorded source hash binds the same outfit and pose.
+
+The first render correctly refused a masthead whose actual font bounds
+overlapped the second line. Reducing the measured masthead size and retaining
+the explicit bounds guard resolved it before any candidate files were written.
+All57 current covers are opaque600x800 images. Their separate
+`sources/editorial-presentations.json` receipt binds exact clean inputs, font
+and renderer hashes, lettering bounds and output hashes. Existing historical
+source sheets/receipts retain their truthful original hashes. The historical
+paired exporter refuses to overwrite batches with active presentation
+replacements; it cannot silently restore the misspelled covers.
+
+Candidate build/63 domain/nine affected Edge checks pass. An actual57-header
+contact and two complete covers were visually inspected: no masthead spelling,
+clipping or overlap defect was observed. Only those two full covers received
+that renewed visual review; complete-photo input identity is separately
+verified mechanically. Exact promotion, root build/63 domain/six live checks
+and all57 served5173 hashes pass. README image refresh and the independent
+whole-catalogue pose replacement remain active; no public release, new frozen
+PDF review or owner appearance acceptance is inferred.
+
+![Current full-bleed Henley cover with corrected CHAMBRE lettering](../public/editorial/brand/v1/brown-waffle--black-cargos--tucked.webp)
+
+The current Henley cover preserves the original luxury composition with its
+word-local masthead correction. It depicts fictional styling, not
+actual wear or measured fit; interactive controls remain outside the picture.
+
+## Historical paired-generation brief
 
 The owner rejected the enlarged navbar logo, cropping, overly dramatic rooms
 and a wide preview filled with a blurred duplicate photograph. The replacement
-is a bounded full-body 3:4 cover with breathing room. Its generated masthead is
-the requested **VALET / de / CHAMBERE**, while the application retains its
+was a bounded full-body 3:4 cover with breathing room. Its then-requested,
+generated **VALET / de / CHAMBERE** masthead is superseded by the explicit
+correction above, while the application retains its
 existing Valet de chambre identity. Headlines use the actual outfit name:
 **Texture after dark** is the brown Henley/black-cargo outfit, not every cover.
 
 The owner then clarified that typography belongs only in the main preview.
 Styles, Saved and Today's Pick therefore retain separate clean photographs.
 Letters are not hidden by cropping, CSS masks or an overlaid blank rectangle.
-The clean and cover photographs are generated counterparts; removing letters
+The historical clean and cover photographs were generated counterparts; removing letters
 can also change small details, so they are not claimed pixel-identical.
-
-![Generated brown Henley magazine cover](../public/editorial/combinations/covers/brown-waffle--black-cargos--tucked.webp)
-
-The Henley/black-cargo preview is a fictional editorial, not actual-wear
-photography. Its outfit-specific headline is generated into the picture;
-real interactive controls remain outside it.
 
 ## Casting and production
 

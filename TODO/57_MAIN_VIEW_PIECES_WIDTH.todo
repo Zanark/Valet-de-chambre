@@ -1,0 +1,21 @@
+# Give The pieces room in the main Collection view
+
+Status: DONE
+Milestone: Wider selected garments where the owner actually uses Collection
+Dependencies: Existing responsive Collection and separate Preview layouts
+Purpose: Correct the earlier Preview-only widening; the main view still clamped the rail to148px on a2560px display.
+Tasks:
+- Widen the base main-view rail proportionally while retaining the complete editorial and usable Collection.
+- Add1440/1920/2560 regressions that stay on Collection rather than switching to Preview.
+- Preserve phone/short layouts, keyboard controls, independent scrolling and the existing full Preview width.
+- Qualify and deliver on the protected local snapshot; maintain book, story journal and actual tracking.
+Acceptance criteria:
+- The main Collection rail grows to288/384/400px at the three desktop widths and its garment images use that width.
+- Collection, the complete photograph, heading and clear controls stay accessible without whole-page overflow.
+- Existing Preview and small-screen checks remain intact.
+Completion evidence: Main Collection rail measured288/384/400px at1440/1920/2560 in production and actual5173 browser cases;2560 screenshot reviewed with visibly larger garments, clear control and complete central portrait. Existing Preview/mobile checks retained. Build72 domain/full122 production and final10 actual-local pass for unchanged runtime. Atomic03:27:57 entry update on same31620 process;593 candidate disk files/42 HTTP identities match and593 old non-entry assets remain. Earlier stale-assertion and test-only late-field readiness failures are recorded in workstream56, not hidden. No human acceptance, README/frozen edition renewal or public release.
+Completion log:
+- 2026-12-19 - Owner's full-width main-view screenshot identifies the uncorrected base selector, not the previously widened Preview tab.
+- 2026-12-19,03:31 IST - Deliver and inspect the main-view width correction locally; separate Preview and responsive behavior remain qualified.
+
+GitHub issue: https://github.com/Zanark/Valet-de-chambre/issues/56

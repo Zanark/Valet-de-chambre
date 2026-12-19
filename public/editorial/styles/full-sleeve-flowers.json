@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2026-12-19T00:51:17.556511+05:30",
+  "role": "style-overview-only",
+  "styleId": "minimal",
+  "outfit": {
+    "topId": "lilac-tee",
+    "bottomId": "black-cargos"
+  },
+  "image": "editorial/styles/full-sleeve-flowers.webp",
+  "size": [
+    600,
+    800
+  ],
+  "bytes": 183518,
+  "sha256": "0761991a66952e800b07b4ccdb1b5ae9b2563c72398c844a801cfbf1bd0c3f81",
+  "clothingReferenceSHA256": "be5111c2583782dcf6af6432988f027d81b2b53ae7c22508810b59aa43626462",
+  "generatedOriginalSHA256": "6833c09a3222c35a955d5712ae342e3ef69d8cf21ea91084ad368e8daa9e3aa8",
+  "method": "Reference-conditioned generation from existing canonical outfit; whole 3:4 frame downsampled without cropping or added typography.",
+  "review": "Bent forward selecting a flower, other hand holding stems; full model and shoes visible. Florist scene, not an inventory addition. Automatic tool output inspected, not exhaustive catalogue review or owner acceptance.",
+  "limits": "Generated approximation, not exact garment construction, actual owner photograph, likeness or fit. Props are not owned inventory. Canonical clean/cover pair unchanged. Cargo fabric retains approximate crease/crackle texture from reference."
+}

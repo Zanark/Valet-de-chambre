@@ -1,0 +1,24 @@
+# Correct cargo construction and the flower overview
+
+Status: IN_PROGRESS
+Milestone: Faithful pocket construction and the owner's explicit lilac/denim flower edit
+Dependencies: Original supplied cargo/denim references and existing editorial routes
+Purpose: Remove invented cargo pockets from model artwork and change Full-sleeve casual to tucked lilac with blue denim and restrained flowers, without changing inventory.
+Tasks:
+- Inspect the original cargo reference and inventory current active model images rather than guessing how many need repair.
+- Produce and review the flower overview as a standalone native photograph; preserve full body, shoes and the action.
+- Bind gallery, alt text, actual outfit identity, exports and image revision to the new overview; retain old URLs.
+- Correct affected cargo photographs with original construction evidence and honest per-image review coverage.
+- Preserve private keys, canonical outfit counts, authored assessments, covers and the separate local/public delivery boundaries.
+Acceptance criteria:
+- Full-sleeve casual shows tucked lilac, washed blue wide-leg denim and minimal background flowers.
+- Actual cargo pocket placement follows the supplied product; extra knee/lower-leg and stacked utility pockets are not accepted as accurate.
+- Every claimed repaired image has actual visual evidence; a disclaimer or metadata assertion is not a construction repair.
+- Build, domain and production browser checks pass for delivered changes; unfinished global art is explicitly retained as unfinished.
+Completion evidence: Four1086x1448 native gallery images generated, inspected, encoded without resizing and delivered locally03:27:57 through gallery/revisions/both exports. Flower is tucked lilac/washed blue denim with sparse flowers. Three cargo introductions retain their activities with simple thigh pockets/plain lower legs; first Skater edit still had a lower-leg pocket and was rejected before the second inspected edit. Original garment-only reference reviewed. Active61-photo contact establishes scope, not individual acceptance:28 canonical black-cargo clean/cover pairs remain uncorrected/unqualified. Exact private per-pair hashes/status in .local/cargo-fidelity/repair-status.json. Build72 domain/full122 production and final10 actual-local pass for unchanged runtime; dependent test corrections/failures retained in workstream56. Local delivery is not global cargo completion, catalogue-wide pose qualification or owner appearance acceptance.
+Completion log:
+- 2026-12-19 - Owner rejects extra model-image cargo pockets and requests tucked lilac/blue denim with fewer flowers for the Full-sleeve casual introduction.
+- 2026-12-19,03:07 IST - Four native introduction candidates integrated; original cargo reference, rejected first Skater edit and remaining28 canonical pairs preserved. Workstream stays open; three repaired introductions are not a global cargo fix.
+- 2026-12-19,03:31 IST - Deliver four native introductions locally and verify actual gallery/export paths. Keep workstream and actual issue open for28 canonical cargo pairs, requiring a fresh bounded image-review continuation.
+
+GitHub issue: https://github.com/Zanark/Valet-de-chambre/issues/57

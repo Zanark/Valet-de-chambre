@@ -5,7 +5,180 @@ It preserves the actual brief, attempts, failures, decisions and limits as a
 readable project story for later video-script research.
 
 Canonical editable input: [manuscript.json](manuscript.json).
-The working manuscript now contains sixty-one entries, cutoff
+The working manuscript now contains eighty-six entries, edition
+v68-every-recipe-without-another-picture. The newest scene follows explicit
+approval of the reuse-first hybrid into205 boards assembled from15 garment
+images. It keeps worn photographs, private identities and hem instructions
+separate, includes the staged raw-byte guard correction, and records actual
+qualification/publication in workstream61. No new frozen PDF or owner visual
+acceptance is implied.
+
+The preceding eighty-five-entry source was edition
+v67-the-first-frame-counts. The newest scene follows a wallpaper flash to a
+one-frame mismatch in transparent garment windows, then separates palette
+synchronization before paint from deferred geometry. It preserves the invalid
+fixture, insufficient normal-timing pass, deterministic old-build failure and
+intermittent existing pixel check. Build75 domains/full126 production/eight
+actual-local cases pass; the qualified assets reach the same localhost process
+through an atomic entry switch. Workstream60 records exact identities; no
+renewed frozen PDF or owner visual acceptance is implied.
+
+The preceding eighty-four-entry source was edition
+v66-a-visual-is-not-another-generation. The newest scene separates complete
+visual browsing from compulsory photographic production, using a fresh
+logical-byte audit and primary-source try-on research. Existing15 garment
+assets can support proposed boards without a new AI call for every arrangement;
+worn drape, hem, unsupported compositions and the unique-pose contract remain
+explicit limits. This is research, not a changed live application or accepted
+replacement. Frozen editions remain historical.
+
+The preceding eighty-three-entry source was edition
+v65-colour-needs-an-occasion. The newest scene follows the researched palette
+request, documented casual brown/blue counterexample and explicit style
+reservation. It explains why517 metadata-led review identities do not create
+photographs or a skin analysis, and preserves actual obsolete-score/focus
+fixture failures. All125 production/five actual-local cases pass, and the same
+server receives the qualified guide through an assets-first atomic switch.
+Workstream59 records the exact local qualification; no new
+frozen journal PDF or human approval is implied.
+
+The preceding eighty-two-entry source was edition
+v64-one-letter-too-many. Its newest scene follows the renewed spelling request,
+the earlier rejected matte design and the56 word-local corrections that preserve
+the original covers. It distinguishes deterministic letters, exact outside-region
+pixels, incomplete OCR and actual57-header/four-full-thumbnail review. Candidate
+and local delivery outcomes are maintained in the source; no new frozen PDF or
+owner acceptance is implied.
+
+The preceding seventy-eight-entry source was edition
+v60-activities-not-another-standing-pose. Two scenes recover the rejected indoor
+Skater attempt and corrected outdoor flip, then follow the battery interruption
+into the requested activity portraits, garment-only backing and dropdown/space
+corrections. Current batch qualification and final cutoff are recorded in
+workstream54 and the manuscript; no new frozen PDF or human approval is implied.
+
+The preceding seventy-six-entry manuscript has cutoff
+2026-12-18T18:29:11.0997031+05:30, edition v59-counting-images-not-files.
+The new scene follows the image-cost/count/export request through actual
+ownership, alias/hem/layer distinctions,205 targets/57 covered/148 missing,
+retained-byte measurements and unverified credit/lifetime-call boundaries.
+Both exports carry the complete ledger; no images are generated or deleted.
+Build69 domain/full114 production pass together and four actual local cases
+pass;558-file/HTTP identities match the same-process update with old URLs
+retained. No refreshed frozen PDF, human approval or public deployment.
+
+The preceding seventy-five-entry manuscript has cutoff
+2026-12-18T17:56:41.103411+05:30, edition v58-the-texture-gets-a-control.
+Two new scenes follow the light-theme fine-lettering correction and the later
+faster-colour/stronger-grain/Perlin-slider requests. They preserve the obsolete
+test selector and real initial Styles timeouts rather than hiding them.
+Build67 domain/11 affected production Edge pass. Full110 plus four isolated
+unchanged-assertion/default-motion Styles cases pass, not one full green114;
+the aggregate timeout and initial duplicate-variable refactor failure remain.
+All12 actual local cases and558-file/HTTP identities pass after same-process
+atomic promotion retaining old URLs. No refreshed frozen PDF,
+image inspection, public deployment or human acceptance is implied.
+
+The preceding seventy-three-entry manuscript has cutoff
+2026-12-18T17:06:35.9703616+05:30, edition v57-the-room-borrows-the-colours.
+The newest scene follows the explicit preview-responsive wallpaper request:
+whole-image local sampling, stale-decode ownership, smooth colour transitions,
+quiet drift and static Gaussian grain without recolouring the clothes.
+It preserves the mistaken hidden-state test assumption and unexplained dev-host
+timeout. Build65 domain/full108 production Edge and five actual local cases pass;
+all558 build files/HTTP compiled identities match after a same-process atomic
+entry update retaining old asset URLs. No new image inspection, public release,
+human approval or renewed frozen reader/PDF is implied.
+
+The preceding seventy-two-entry source has cutoff
+2026-12-18T16:34:05.7040225+05:30, edition v56-whose-variants-are-these.
+The newest scene follows the owner's missing-separation correction: DOM nesting
+does not make variant membership visually clear. The CSS-only candidate adds
+one enclosing family boundary and an internal divider, preserving native
+disclosure, photographs and selection. Candidate/root build65 domain, six
+affected and five actual local Edge cases pass. Full104 passes plus one fixture
+closure/three unchanged repeats are not one green105-case invocation.
+The scene includes private staging's EBUSY watcher crash, initial live connection
+refusals and verified static-snapshot recovery at the same origin. No new
+rendered edition, README capture, image-view inspection or public release.
+
+The preceding71-entry v55 source, cutoff
+2026-12-18T16:05:38.849+05:30, edition v55-taking-the-cover-back.
+The newest scene records actual restoration of57 original full-bleed matched
+pairs after unsupported cutouts and unsafe letter-retouch review failed.
+22 newer editions are privately held together;3 anchors and54 historical
+originals are active,32 still without qualified replacement photographs.
+The historical CHAMBERE typo remains wrong; spelling and global pose uniqueness
+are not completed by rollback. Root build/65 domain/full101 live Edge and114
+served image hashes pass; seven fresh screens renew five README pages525000bytes.
+No new frozen edition, public release or owner acceptance is claimed.
+
+The preceding70-entry v54 source records the owner's explicit rejection of the matte/inset
+redesign and supplied original full-bleed luxury reference. Correct spelling,
+font bounds and hash checks were not design acceptance. A faithful candidate
+repair was then in progress, not yet qualified. Its timestamp is an observed work
+checkpoint, not an invented precise message-arrival time.
+
+The preceding69-entry source records22 actual qualified pose replacements, three exact
+anchors and32 unresolved original photographs. Enlarged garment inspection
+reversed approvals; one offered near-collision was held and exhaustive hybrid
+comparison remains unverified at the producer's40-view ceiling.
+
+The next scene separates exact VALET de CHAMBRE lettering from generated
+photography, preserving the initial measured font-overlap refusal, truthful
+historical receipts and57 current clean-derived covers. Seven fresh production
+captures renew five README pages. Its timestamp is an actual work checkpoint,
+not an invented precise spelling-request time. Current build/64 domain/nine
+affected local cases and79 actual override hashes pass; global pose uniqueness,
+public delivery, frozen PDF review and human acceptance are not inferred.
+
+The preceding67-entry v51 source records the explicit catalogue-wide pose
+policy before this later partial result. Its earlier space scene expands the
+separate Preview tab's sides and uses
+two look columns when their own container has room. Scrollbar chrome is
+hidden without disabling native movement. Final candidate build/62 domain/
+seven affected cases, bounded final desktop review, exact runtime promotion
+and root build/62 domain/six live cases pass. The former local helper was
+absent; a detached replacement restores the same URL. This is not a claim
+of uninterrupted hosting, final full101 or public delivery.
+
+The preceding sixty-five-entry source, v49-a-style-needs-a-face, cutoff
+2026-12-18T14:12:26.0563487+05:30, gives Skater and Full-sleeve casual the owner's chosen
+front portraits while retaining the white-over-lilac denim option.
+All three supplied pictures exactly match the existing decoded assets.
+The first test's mistaken default-preset assumption and correction remain
+in the story. That change passes full98 Edge and actual local promotion;
+local qualification and publication remain distinct.
+No new public deployment, generated art or frozen PDF review is claimed.
+
+The preceding sixty-four-entry source has cutoff
+2026-12-18T13:56:28.5266407+05:30, edition v48-one-piece-many-looks.
+That scene gives the preview's spare space a garment-first look
+explorer. It distinguishes one-piece membership from whole-set matching,
+includes owned outers and pending colours, and preserves focus and scrolling
+while changing looks. Actual hook/alias and phone-layout corrections remain
+in the story. Candidate build/62 domain/full97 Edge, bounded renewed captures,
+exact promotion and four original5173 checks pass; public release and old
+frozen editions remain unchanged.
+
+The preceding sixty-three-entry manuscript has cutoff
+2026-12-18T13:13:18.067907+05:30, edition v47-garment-only-still-means-realistic.
+The newest scene corrects the rejected SVG clothes and the onboarding skill's
+mistaken permission: fifteen reviewed realistic product images, shared owned
+routes, preserved private overrides/model outfits and no drawn fallback.
+It retains actual failed attempts, final build/60 domain/90 isolated Edge,
+three local-preview cases, fifteen HTTP hashes and the README scroll correction.
+Seven captures/five pages have bounded review; no new public release, owner
+acceptance or frozen PDF qualification is claimed.
+
+The preceding sixty-two-entry manuscript has cutoff
+2026-12-18T07:30:02.994+05:30, edition v46-from-pictures-to-a-complete-entry.
+The newest scene turns the owner's complete garment-onboarding request into
+a repository skill, dependency runbook, coverage receipt and actual discovery/
+non-mutating helper checks. No garment, image, runtime/dependency change,
+application suite, deployment or newly reviewed PDF is claimed.
+
+The preceding sixty-one-entry source has cutoff
 2026-12-18T07:00:14.2912990+05:30, edition v45-the-correction-reaches-the-website.
 The newest scene follows corrected043c949/50199651582 through Linux59/84,
 Pages deployment, public82 normal-limit UI cases and two separate scoped120s

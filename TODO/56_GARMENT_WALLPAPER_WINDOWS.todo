@@ -1,0 +1,25 @@
+# Garment transparency reveals the wallpaper
+
+Status: DONE
+Milestone: Clear garment corners must reveal wallpaper rather than card paint
+Dependencies: Existing generated RGBA cutouts, wallpaper palette and backing control
+Purpose: Apply the owner's clarification to generated garment backgrounds while retaining opaque clothes, readable labels, independent glass strength and private photographs.
+Tasks:
+- Reproduce the actual composited-pixel failure on the protected local build.
+- Share the existing wallpaper palette/noise and viewport-aligned paint with clipped garment windows; synchronize motion without a new per-frame JavaScript loop.
+- Preserve default white grain, intermediate transparency, private overrides, storage/export behavior and solid accessibility fallbacks.
+- Verify actual wallpaper pixels at clear corners, unchanged cloth, responsive/scroll coordinates and later-rendered selected/private-tool cards.
+- Deliver a qualified candidate to the protected local snapshot, preserving old URLs and the owner-use process.
+- Maintain affected book/journal sources and actual GitHub tracking; further showcase README work stays paused.
+Acceptance criteria:
+- At100%, clear generated garment corners match unobscured wallpaper at those viewport coordinates, including when card/panel glass is opaque.
+- At0% the grainy white backing remains;50% is an actual white-to-wallpaper blend, not a fade of the clothes.
+- Card labels, garment opacity, selection, private photo overrides, independent glass/noise settings and visible failures remain intact.
+- Shared colours/noise, motion phase, resize/scroll alignment and reduced-motion/solid fallback states remain correct.
+- Build, domain and production browser checks pass; actual localhost serves the changed build.
+Completion evidence: Delivered locally03:27:57 IST on unchanged PID31620. Build72 domain and full122 production cases pass for unchanged runtime; final10 actual5173 cases pass after adding a positive field-visible wait to the pixel test.593 candidate files and42 HTTP identities match;593 old non-entry files retained. Before-fix corner mismatch9 exceeded maximum3; threshold unchanged. Initial whole-shell animation full115/119/four timeouts replaced by static shell targets/original and visible-local transitions. Separate local5s style work3.467s versus prior0.932s, then1.217s after correction; not a general benchmark. First combined full121/122 exposed stale gallery expectations; first local9/10 exposed test-only asynchronous field readiness. Strict type corrections and actual failures retained in private logs. No new runtime bundles after final full122, weakened assertion/timeout, owner acceptance or public deployment.
+Completion log:
+- 2026-12-19,02:03 IST - Owner clarifies that wallpaper, not the brown card, must become visible as garment background transparency rises.
+- 2026-12-19,03:31 IST - Real-pixel, motion/palette, accessibility/export and actual-local checks pass; atomic local delivery retains owner process and old assets. Broader cargo art remains workstream58.
+
+GitHub issue: https://github.com/Zanark/Valet-de-chambre/issues/55

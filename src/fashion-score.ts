@@ -1,45 +1,26 @@
-import { getGarment, historicalGarments, outfitCombinations, outfitImage, outfitKey, outfitMode, outfitTuck, outfitUsesReference, reviewedTrouser, validOutfit, type Outfit, type ShortSleeveColor } from './wardrobe';
-import { layeredReviews, lightOliveLayeredReviews, longReviews, outerOrder, ownedHalfSleeveReviews, ownedHalfSleeveTuckedReviews, ownedOliveHalfSleeveReviews, ownedWhiteHalfSleeveReviews, whiteLilacDenimReview, scoreEdition, scoreRubric, shortReviews, untuckedReviews, type Rating } from './fashion-score-data';
+import { getGarment, historicalGarments, outfitCombinations, outfitImage, outfitKey, outfitMode, outfitTuck, outfitUsesReference, validOutfit, type Outfit, type ShortSleeveColor } from './wardrobe';
+import { currentReviewRows, reviewBottomNotes, reviewBottomOrder, scoreEdition, scoreRubric } from './fashion-score-data';
 
 export { scoreEdition, scoreRubric };
 
 export function fashionReview(outfit: Outfit) {
   if (!validOutfit(outfit)) throw new Error('Fashion review requires a valid wardrobe composition.');
-  const mode = outfitMode(outfit), trouser = reviewedTrouser(outfit.bottomId);
-  if (!trouser) throw new Error('This exact trouser colour needs a new authored fashion assessment.');
+  const mode = outfitMode(outfit);
   const outer = outfit.shortSleeveColor ?? 'charcoal';
-  let points: Rating, note: string;
-  if (outer === 'cloud-white') {
-    [points, note] = whiteLilacDenimReview;
-  } else if (outer === 'light-olive') {
-    [points, note] = lightOliveLayeredReviews[trouser];
-  } else if (mode === 'short' && !outfitUsesReference(outfit)) {
-    [points, note] = outfit.topId === 'white-half-sleeve'
-      ? ownedWhiteHalfSleeveReviews[outfitTuck(outfit) === 'tucked' ? 'tucked' : 'untucked'][trouser]
-      : outfit.topId === 'olive-half-sleeve'
-      ? ownedOliveHalfSleeveReviews[outfitTuck(outfit) === 'tucked' ? 'tucked' : 'untucked'][trouser]
-      : (outfitTuck(outfit) === 'tucked' ? ownedHalfSleeveTuckedReviews : ownedHalfSleeveReviews)[trouser];
-  } else if (mode === 'short') {
-    [points, note] = shortReviews[outer][trouser];
-  } else {
-    const family = getGarment(outfit.topId).family;
-    if (family === 'black' || family === 'denim') throw new Error('No top review for this garment family.');
-    if (outfit.tuck === 'untucked') {
-      if (family === 'olive') throw new Error('Withdrawn ownership has no new untucked assessment.');
-      [points, note] = untuckedReviews[family][trouser];
-    } else if (mode === 'long') [points, note] = longReviews[family][trouser];
-    else {
-      const index = outerOrder.indexOf(outer);
-      points = layeredReviews[family][trouser][index];
-      note = layeredReviews[family].notes[index];
-      note += trouser === 'black'
-        ? ' Black cargos provide a dark, pocket-detailed anchor; dark upper fields receive less value separation.'
-        : ' Washed blue denim supplies a cooler, lighter relaxed base; pale upper fields receive less value separation.';
-    }
-  }
-  if (!points || !note || points.some((value, i) => !Number.isInteger(value) || value < 0 || value > scoreRubric[i].maximum)) {
+  const family = getGarment(outfit.topId).family;
+  const rowKey = mode === 'short'
+    ? outfitUsesReference(outfit) ? `reference-short:${outer}` : `owned-short:${family}:${outfitTuck(outfit)}`
+    : mode === 'long' ? `long:${family}:${outfit.tuck === 'untucked' ? 'untucked' : 'tucked'}`
+    : `layered:${family}:${outer}`;
+  const row = currentReviewRows[rowKey];
+  const bottomIndex = reviewBottomOrder.findIndex(id => id === outfit.bottomId);
+  const bottomId = reviewBottomOrder[bottomIndex];
+  const points = row?.[0][bottomIndex];
+  if (!points || points.length !== scoreRubric.length || !row[1] || !bottomId
+    || points.some((value, i) => !Number.isInteger(value) || value < 0 || value > scoreRubric[i].maximum)) {
     throw new Error('Fashion review is missing or outside its reviewed rubric. A new Copilot assessment is required.');
   }
+  const note = `${row[1]} ${reviewBottomNotes[bottomId]}${row[2]?.[bottomId] ? ` ${row[2][bottomId]}` : ''}`;
   const total = points.reduce((sum, value) => sum + value, 0);
   const withdrawn = historicalGarments.some(g => g.id === outfit.topId);
   const reference = outfitUsesReference(outfit);
@@ -49,7 +30,7 @@ export function fashionReview(outfit: Outfit) {
       : total >= 70 ? 'Considered pairing' : total >= 60 ? 'Conditional pairing' : 'Needs refinement',
     basis: withdrawn ? 'Historical reference / ownership withdrawn' : reference ? 'Provisional / pictured reference' : 'Owned pairing / AI editorial',
     scope: withdrawn
-      ? 'The owner withdrew green full-sleeve ownership. This retained illustration and its old component points are historical references, not an owned outfit or current recommendation. Any short-sleeve layer is also unconfirmed.'
+      ? 'The owner withdrew green full-sleeve ownership. This current metadata-led assessment describes a historical reference, not an owned outfit or current recommendation. Any short-sleeve outer has its own ownership status; no real fit is established.'
       : reference
       ? outer === 'light-olive'
         ? 'Scores the product-reference muted khaki-olive outer with crossed V stitching over white sleeves and the selected trousers. Olive ownership, calibrated cloth colour and actual fit are not confirmed; historical darker olive identities are unchanged.'
@@ -60,7 +41,6 @@ export function fashionReview(outfit: Outfit) {
 
 export function scoreBadge(outfit: Outfit, interactive = false): string {
   if (!validOutfit(outfit)) throw new Error('Fashion score requires a valid wardrobe composition.');
-  if (!reviewedTrouser(outfit.bottomId)) return '<span class="fashion-score" data-score-basis="pending"><span>Fashion score</span><strong>Pending</strong><em>Exact colour review not created</em></span>';
   const review = fashionReview(outfit), tag = interactive ? 'button' : 'span';
   return `<${tag} class="fashion-score" data-score="${review.total}" data-score-basis="${review.reference ? 'reference' : 'owned'}"${interactive ? ` type="button" data-fashion-score="${outfitKey(outfit)}" aria-haspopup="dialog" aria-label="Fashion score ${review.total} out of 100. ${review.basis}. Read the breakdown"` : ''}><span>Fashion score</span><strong>${review.total}<small>/100</small></strong><em>${review.basis}</em></${tag}>`;
 }

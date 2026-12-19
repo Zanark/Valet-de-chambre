@@ -1,0 +1,26 @@
+# Image-responsive wallpaper with quiet movement and Gaussian grain
+
+Status: DONE
+Milestone: The loaded preview supplies the wallpaper colours
+Dependencies: Workstreams39 ambient wallpaper and48 stable local static host
+Purpose: Let the frosted interface borrow the current preview's palette without changing garment pixels or distracting from the outfit.
+Tasks:
+- Retain a theme-aware default; sample the actual decoded preview locally with the existing bounded photo-colour mechanism.
+- Cache image palettes and reject late results belonging to replaced previews.
+- Fade registered colour properties over seven seconds; drift the clipped decorative field over54 seconds.
+- Generate one subtle static Gaussian grain tile locally, without a remote asset or idle JavaScript rendering loop.
+- Preserve visible failures, sharp images, solid accessibility alternatives and independent reduced motion.
+- Maintain browser coverage, documentation and actual issue/Project evidence; qualify the built local runtime separately.
+Acceptance criteria:
+- Changing the loaded wardrobe/Today's Pick preview changes sampled palette targets, not photograph filters or outfit state.
+- Empty, failed and unavailable previews use the default; stale decode completions cannot repaint a newer selection.
+- Actual colour interpolation and motion are exercised; reduced motion removes both while retaining ordinary glass.
+- Desktop/phone bounds, optical contrast, reduced transparency and forced-colour behavior remain usable.
+Completion evidence: Build and65 domain cases pass; complete production browser run passes108/108. First affected run passes9/10; the initial-image transition assertion incorrectly expects an animation while the issue is hidden. Exercise a visible palette change instead. One dev-host repeat times out without an established root cause; unchanged production-host case passes. Publish two new hashed compiled assets, then atomically replace only the local entry; retain previous compiled URLs for already-open pages. All558 build files match the serving snapshot; actual HTTP entry/JS/CSS hashes match. Same5173 listener33564 remains running without restart. All five actual local wallpaper/error/accessibility cases pass. No garment pixels, inventory, private schema, user browser, image-view inspection, renewed frozen PDF, commit/push or public deployment changed.
+Completion log:
+- 2026-12-18,16:42 IST - Owner explicitly requests preview-derived colours, a default wallpaper, very smooth changes, visible but quiet motion and Gaussian noise. This supersedes workstream39's static/no-grain implementation for this feature.
+- 2026-12-18,16:53 IST - Built implementation and65 domain cases pass; Windows path used as a Playwright regex selects no tests. Rerun with the basename selector.
+- 2026-12-18,17:02 IST - Production-host focused interpolation/cache/drift/reduced-motion case passes; full browser suite is running independently of the active local site.
+- 2026-12-18,17:06 IST - Full108 production browser cases pass; local compiled entry/JS/CSS and all558 build files match. Same-process atomic local update retains old compiled assets; five actual5173 cases pass. Stop only the temporary4179 test helper. BookS67 and journal73/v57 maintained sources updated; old rendered editions keep their original review identity.
+
+GitHub issue: https://github.com/Zanark/Valet-de-chambre/issues/48

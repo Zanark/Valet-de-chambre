@@ -1,0 +1,3993 @@
+{
+  "masthead": "VALET de CHAMBRE",
+  "replacementWord": "CHAMBRE",
+  "method": "Original cover, native dimensions; deterministic Bodoni word only. Lossless output with exact decoded pixel equality outside the declared original-word region. Original VALET/de, headline, room, pose and shoes retained; salient foreground occludes lettering without relocating a person or room.",
+  "rendererSHA256": "35d67f5d44e60a5c00bdf101c0b7b8fbc06311bb602eaaadcef5e4b1123fc118",
+  "fontSHA256": "e787779966ad37532cc74490619a19b6416f1ce5306a338b7e798e29f5c2817f",
+  "modelSHA256": "8d10d2f3bb75ae3b6d527c77944fc5e7dcd94b29809d47a739a7a728a912b491",
+  "outputs": [
+    {
+      "name": "combinations/covers/brown-waffle--black-cargos--charcoal",
+      "path": "editorial/brand/v1/brown-waffle--black-cargos--charcoal.webp",
+      "source": {
+        "path": "public/editorial/combinations/covers/brown-waffle--black-cargos--charcoal.webp",
+        "sha256": "3773786c878e221f058ffa4abf60e8a4e698cb21c3e756e86268d9b738f1cd54"
+      },
+      "sha256": "195801d984d7933883d53ccbd7010acbe596065a3bc7977cbad4ebf9488a7851",
+      "width": 600,
+      "height": 800,
+      "wordRegion": [
+        76,
+        87,
+        495,
+        148
+      ],
+      "outsideRegionDifferingPixels": 0,
+      "sourceGlyphs": [
+        [
+          79,
+          89,
+          49,
+          57
+        ],
+        [
+          301,
+          90,
+          46,
+          55
+        ],
+        [
+          349,
+          90,
+          44,
+          55
+        ],
+        [
+          396,
+          90,
+          52,
+          55
+        ],
+        [
+          448,
+          90,
+          43,
+          55
+        ]
+      ],
+      "foregroundSHA256": "adccfd39d3f11d042506c8bb1151867c4ca034167e63f6226011f78eccfe9add",
+      "originalLetteringMaskSHA256": "477f8af5552fcdbf65fa8c134ae3c74b489cc6bfe14c24aa73fd14d5e58ab8c2",
+      "deterministicLetteringBounds": [
+        81,
+        89,
+        491,
+        146
+      ]
+    },
+    {
+      "name": "combinations/covers/brown-waffle--black-cargos--tucked",
+      "path": "editorial/brand/v1/brown-waffle--black-cargos--tucked.webp",
+      "source": {
+        "path": "public/editorial/combinations/covers/brown-waffle--black-cargos--tucked.webp",
+        "sha256": "2b2df1b75fce95746bf68e833a88bfc7e3d7608d28f14d4ba2a6a7a5cbda25f5"
+      },
+      "sha256": "2357a1933ac732c379387cefe2630b551a965ef449f477dd3501eac2c17d6d7c",
+      "width": 600,
+      "height": 800,
+      "wordRegion": [
+        410,
+        135,
+        575,
+        157
+      ],
+      "outsideRegionDifferingPixels": 0,
+      "sourceGlyphs": [
+        [
+          539,
+          135,
+          14,
+          19
+        ],
+        [
+          559,
+          135,
+          16,
+          22
+        ],
+        [
+          412,
+          137,
+          14,
+          17
+        ],
+        [
+          433,
+          137,
+          5,
+          17
+        ],
+        [
+          441,
+          137,
+          7,
+          17
+        ],
+        [
+          455,
+          137,
+          15,
+          17
+        ],
+        [
+          476,
+          137,
+          19,
+          17
+        ],
+        [
+          501,
+          137,
+          13,
+          17
+        ],
+        [
+          520,
+          137,
+          18,
+          20
+        ]
+      ],
+      "foregroundSHA256": "850550cb25a72df4b0a9cffdf2c4721b1198e22fa4bdc5ff3fe8326e6ce44a4b",
+      "originalLetteringMaskSHA256": "0703c8688fd2ee8d5d62f0df817a3168953f5cb8da7af83b6a546f7f46c22fb2",
+      "deterministicLetteringBounds": [
+        413,
+        137,
+        573,
+        155
+      ]
+    },
+    {
+      "name": "combinations/covers/brown-waffle--black-cargos--untucked",
+      "path": "editorial/brand/v1/brown-waffle--black-cargos--untucked.webp",
+      "source": {
+        "path": "public/editorial/combinations/covers/brown-waffle--black-cargos--untucked.webp",
+        "sha256": "23c21c7616df45efba0bb6dc6f324886e9df3d047d2a3fbddc93e51bbff0e17a"
+      },
+      "sha256": "649eba2c2d814511cb0be5c745538bb765ab3708759fa1a36b7868d768f484b4",
+      "width": 600,
+      "height": 800,
+      "wordRegion": [
+        410,
+        129,
+        577,
+        153
+      ],
+      "outsideRegionDifferingPixels": 0,
+      "sourceGlyphs": [
+        [
+          541,
+          129,
+          16,
+          24
+        ],
+        [
+          561,
+          129,
+          16,
+          24
+        ],
+        [
+          444,
+          132,
+          5,
+          17
+        ],
+        [
+          479,
+          132,
+          18,
+          17
+        ],
+        [
+          504,
+          132,
+          12,
+          17
+        ],
+        [
+          523,
+          132,
+          12,
+          17
+        ],
+        [
+          413,
+          133,
+          7,
+          16
+        ],
+        [
+          434,
+          133,
+          5,
+          16
+        ],
+        [
+          456,
+          133,
+          15,
+          16
+        ]
+      ],
+      "foregroundSHA256": "f3a254dd4b954e6ca97c1658dd4ca7665509c94b45d62ca63e58d954b309bcc0",
+      "originalLetteringMaskSHA256": "0fb2ed5081e0989f4760a11a5f7d6814fa86941ed6f635a15adc0103d4c39ade",
+      "deterministicLetteringBounds": [
+        413,
+        131,
+        575,
+        151
+      ]
+    },
+    {
+      "name": "combinations/covers/brown-waffle--blue-jeans--charcoal",
+      "path": "editorial/brand/v1/brown-waffle--blue-jeans--charcoal.webp",
+      "source": {
+        "path": "public/editorial/combinations/covers/brown-waffle--blue-jeans--charcoal.webp",
+        "sha256": "a4df72cb8f80ba14a8007f8d9b92deda2b0939bb78f34938e3c68f2e93500d5c"
+      },
+      "sha256": "8cc296bd4f0759a1cbaff39fb0af191afd89d0269e99d8cb9774d4a436269b5b",
+      "width": 600,
+      "height": 800,
+      "wordRegion": [
+        83,
+        87,
+        493,
+        147
+      ],
+      "outsideRegionDifferingPixels": 0,
+      "sourceGlyphs": [
+        [
+          88,
+          89,
+          48,
+          57
+        ],
+        [
+          303,
+          90,
+          45,
+          52
+        ],
+        [
+          350,
+          90,
+          42,
+          54
+        ],
+        [
+          395,
+          90,
+          50,
+          55
+        ],
+        [
+          445,
+          90,
+          43,
+          54
+        ]
+      ],
+      "foregroundSHA256": "d65b819eaef5dc2be26570501948de3391a431c29031184a6d0ed8a64735d78c",
+      "originalLetteringMaskSHA256": "1c458c8d275ff7cf4087d214dcb1ec0d1a5214e43fab9b8ef0cf602d422391d1",
+      "deterministicLetteringBounds": [
+        88,
+        90,
+        489,
+        145
+      ]
+    },
+    {
+      "name": "combinations/covers/brown-waffle--blue-jeans--tucked",
+      "path": "editorial/brand/v1/brown-waffle--blue-jeans--tucked.webp",
+      "source": {
+        "path": "public/editorial/combinations/covers/brown-waffle--blue-jeans--tucked.webp",
+        "sha256": "fd17379db1f0305e67e45cba9ed60c180d01d3dcb55652d6abed709651e7c889"
+      },
+      "sha256": "88b5c9edbaf52de25123b83a8b4bb19cae5239346e06132bfa3d343a14a2f183",
+      "width": 600,
+      "height": 800,
+      "wordRegion": [
+        386,
+        132,
+        565,
+        157
+      ],
+      "outsideRegionDifferingPixels": 0,
+      "sourceGlyphs": [
+        [
+          388,
+          135,
+          16,
+          19
+        ],
+        [
+          435,
+          135,
+          16,
+          19
+        ],
+        [
+          412,
+          136,
+          16,
+          18
+        ],
+        [
+          458,
+          136,
+          19,
+          18
+        ],
+        [
+          485,
+          136,
+          7,
+          18
+        ],
+        [
+          492,
+          136,
+          7,
+          17
+        ],
+        [
+          506,
+          136,
+          13,
+          18
+        ],
+        [
+          527,
+          136,
+          14,
+          18
+        ],
+        [
+          548,
+          136,
+          12,
+          18
+        ]
+      ],
+      "foregroundSHA256": "9c6ba2682c982198cf9abf721ed14ef12d33d0c51edb238686cb27c7bd89ddc2",
+      "originalLetteringMaskSHA256": "e06b65ef5356f34f2c51e87ac1d521e4f2d46194803a219adae979f202010b89",
+      "deterministicLetteringBounds": [
+        389,
+        134,
+        563,
+        154
+      ]
+    },
+    {
+      "name": "combinations/covers/brown-waffle--blue-jeans--untucked",
+      "path": "editorial/brand/v1/brown-waffle--blue-jeans--untucked.webp",
+      "source": {
+        "path": "public/editorial/combinations/covers/brown-waffle--blue-jeans--untucked.webp",
+        "sha256": "9c066c9cd88e9e6e32461bea8b7116c20fa6ddd66d47c18e518086ed0f38ac94"
+      },
+      "sha256": "c0c8c39e57257729034ecadddd6df0d94f40f421051231f68d4120db520f5aba",
+      "width": 600,
+      "height": 800,
+      "wordRegion": [
+        388,
+        128,
+        564,
+        152
+      ],
+      "outsideRegionDifferingPixels": 0,
+      "sourceGlyphs": [
+        [
+          390,
+          131,
+          15,
+          18
+        ],
+        [
+          413,
+          131,
+          16,
+          17
+        ],
+        [
+          441,
+          131,
+          11,
+          17
+        ],
+        [
+          459,
+          131,
+          19,
+          17
+        ],
+        [
+          487,
+          131,
+          13,
+          18
+        ],
+        [
+          507,
+          131,
+          13,
+          18
+        ],
+        [
+          527,
+          131,
+          15,
+          18
+        ],
+        [
+          548,
+          131,
+          14,
+          18
+        ]
+      ],
+      "foregroundSHA256": "49ba65558429ffba37f5879b644c42a03c4d51ef69fd047bf488f1d795b455fb",
+      "originalLetteringMaskSHA256": "b8abf0ff36c88339e43c6e82574716906f82fd3b44dca09969c476b27909c9c2",
+      "deterministicLetteringBounds": [
+        391,
+        130,
+        562,
+        150
+      ]
+    },
+    {
+      "name": "combinations/covers/charcoal-half-sleeve--black-cargos--tucked",
+      "path": "editorial/brand/v1/charcoal-half-sleeve--black-cargos--tucked.webp",
+      "source": {
+        "path": "public/editorial/combinations/covers/charcoal-half-sleeve--black-cargos--tucked.webp",
+        "sha256": "b75c89e00b82be7ae270bdb7f6941e183255c35fc3b6b25496abb3c58d08a849"
+      },
+      "sha256": "c955590b40a9677c939add768cb855c2cb43eeb35b9566cb9712538548ebb823",
+      "width": 600,
+      "height": 800,
+      "wordRegion": [
+        84,
+        87,
+        542,
+        152
+      ],
+      "outsideRegionDifferingPixels": 0,
+      "sourceGlyphs": [
+        [
+          90,
+          87,
+          54,
+          64
+        ],
+        [
+          148,
+          88,
+          58,
+          61
+        ],
+        [
+          204,
+          87,
+          54,
+          62
+        ],
+        [
+          260,
+          88,
+          65,
+          61
+        ],
+        [
+          328,
+          88,
+          52,
+          61
+        ],
+        [
+          381,
+          88,
+          49,
+          61
+        ],
+        [
+          432,
+          88,
+          57,
+          63
+        ],
+        [
+          490,
+          88,
+          47,
+          61
+        ]
+      ],
+      "foregroundSHA256": "2ecb7f4998ec434b14a3d628336c32afee813c62714d93d3dd514c746ab9592a",
+      "originalLetteringMaskSHA256": "e974a2c61d8e792fb227f81e227f74ae04ea1323b0c5f00b1832692f1764c78c",
+      "deterministicLetteringBounds": [
+        89,
+        89,
+        538,
+        149
+      ]
+    },
+    {
+      "name": "combinations/covers/charcoal-half-sleeve--black-cargos--untucked",
+      "path": "editorial/brand/v1/charcoal-half-sleeve--black-cargos--untucked.webp",
+      "source": {
+        "path": "public/editorial/combinations/covers/charcoal-half-sleeve--black-cargos--untucked.webp",
+        "sha256": "ff225d7bf8747dd0761d7a349c7fd1d5685acaeb74ec02880982e97ad2faf62c"
+      },
+      "sha256": "bf339d161b0ad67be4e33681013e31d7ae35a49defbc8b565979599f2dfed2d3",
+      "width": 600,
+      "height": 800,
+      "wordRegion": [
+        84,
+        88,
+        542,
+        155
+      ],
+      "outsideRegionDifferingPixels": 0,
+      "sourceGlyphs": [
+        [
+          90,
+          90,
+          54,
+          63
+        ],
+        [
+          328,
+          91,
+          51,
+          61
+        ],
+        [
+          381,
+          91,
+          49,
+          61
+        ],
+        [
+          432,
+          91,
+          57,
+          63
+        ],
+        [
+          489,
+          91,
+          48,
+          61
+        ]
+      ],
+      "foregroundSHA256": "9b49c5459ac5ed923a8929a5539eb13673f5e16fe145bc68a3a7d36e427e8381",
+      "originalLetteringMaskSHA256": "01adccc41db7f61670b7658bfc1df232dfdfd5d872ba1dcbf37adf0d2e1078f8",
+      "deterministicLetteringBounds": [
+        89,
+        90,
+        538,
+        152
+      ]
+    },
+    {
+      "name": "combinations/covers/charcoal-half-sleeve--blue-jeans--tucked",
+      "path": "editorial/brand/v1/charcoal-half-sleeve--blue-jeans--tucked.webp",
+      "source": {
+        "path": "public/editorial/combinations/covers/charcoal-half-sleeve--blue-jeans--tucked.webp",
+        "sha256": "ea1a46716d4279a5d0d95ec479ad3762e325cfc2730dc898d7f6b246fb861a8f"
+      },
+      "sha256": "5b718f5d23a5eb805661c83f87ca43885f72474ebf85406eb7433af493db91a0",
+      "width": 600,
+      "height": 800,
+      "wordRegion": [
+        72,
+        87,
+        535,
+        152
+      ],
+      "outsideRegionDifferingPixels": 0,
+      "sourceGlyphs": [
+        [
+          76,
+          87,
+          56,
+          64
+        ],
+        [
+          136,
+          88,
+          58,
+          61
+        ],
+        [
+          192,
+          88,
+          56,
+          61
+        ],
+        [
+          249,
+          88,
+          31,
+          62
+        ],
+        [
+          320,
+          88,
+          51,
+          61
+        ],
+        [
+          372,
+          88,
+          47,
+          61
+        ],
+        [
+          421,
+          88,
+          56,
+          63
+        ],
+        [
+          476,
+          87,
+          49,
+          63
+        ]
+      ],
+      "foregroundSHA256": "1944c09458f955136440a23d762700cf348ed117445387cec91bd221bebcb7c0",
+      "originalLetteringMaskSHA256": "2cf88c3d5f764f98b7ce1a5a29ea3355531895b17ed0dfc71f08cb2daea73cc7",
+      "deterministicLetteringBounds": [
+        77,
+        89,
+        531,
+        149
+      ]
+    },
+    {
+      "name": "combinations/covers/charcoal-half-sleeve--blue-jeans--untucked",
+      "path": "editorial/brand/v1/charcoal-half-sleeve--blue-jeans--untucked.webp",
+      "source": {
+        "path": "public/editorial/combinations/covers/charcoal-half-sleeve--blue-jeans--untucked.webp",
+        "sha256": "ace4a77454765b189ded5c15e6ff21f6c9682f7643e146e345d5719f4e0d1fe4"
+      },
+      "sha256": "b75fa3b193adc66e4ea4b5718be4fba4abd698b52784f9465437194c20737bfe",
+      "width": 600,
+      "height": 800,
+      "wordRegion": [
+        72,
+        88,
+        535,
+        155
+      ],
+      "outsideRegionDifferingPixels": 0,
+      "sourceGlyphs": [
+        [
+          76,
+          90,
+          56,
+          63
+        ],
+        [
+          476,
+          90,
+          48,
+          62
+        ],
+        [
+          246,
+          91,
+          66,
+          60
+        ],
+        [
+          315,
+          91,
+          51,
+          61
+        ],
+        [
+          368,
+          91,
+          48,
+          61
+        ],
+        [
+          419,
+          91,
+          57,
+          62
+        ]
+      ],
+      "foregroundSHA256": "96ff3980f8c47c344b7daf499acfad49fdc440c892896ebb93bbc03bb6bd40fe",
+      "originalLetteringMaskSHA256": "0b430963e7baaa27f63e971e194dd6c54b7ae76ebe696ce8c4008442226ad943",
+      "deterministicLetteringBounds": [
+        77,
+        90,
+        531,
+        152
+      ]
+    },
+    {
+      "name": "combinations/covers/charcoal-tee--black-cargos--charcoal",
+      "path": "editorial/brand/v1/charcoal-tee--black-cargos--charcoal.webp",
+      "source": {
+        "path": "public/editorial/combinations/covers/charcoal-tee--black-cargos--charcoal.webp",
+        "sha256": "8d245267d457c161eef6e1e63f33811e70e7df658798dedbb061ce596c2e86a6"
+      },
+      "sha256": "65ff0620e87e475a4db9940217ea994618f4cbb76e4bcbe525215fd879d294c8",
+      "width": 600,
+      "height": 800,
+      "wordRegion": [
+        76,
+        89,
+        495,
+        149
+      ],
+      "outsideRegionDifferingPixels": 0,
+      "sourceGlyphs": [
+        [
+          79,
+          91,
+          49,
+          57
+        ],
+        [
+          133,
+          92,
+          52,
+          54
+        ],
+        [
+          185,
+          92,
+          51,
+          54
+        ],
+        [
+          238,
+          92,
+          59,
+          54
+        ],
+        [
+          300,
+          91,
+          45,
+          55
+        ],
+        [
+          347,
+          92,
+          43,
+          54
+        ],
+        [
+          394,
+          91,
+          51,
+          56
+        ],
+        [
+          445,
+          92,
+          43,
+          54
+        ]
+      ],
+      "foregroundSHA256": "0f19f49953c81a48e13cb18d46cca30877d25cdc8ec7edf0f9927aa174a01c77",
+      "originalLetteringMaskSHA256": "18919a1907fc1dd3542b73a6c0f34ba8ec744ead9843e24f3a3d426ecc7786a1",
+      "deterministicLetteringBounds": [
+        81,
+        92,
+        491,
+        147
+      ]
+    },
+    {
+      "name": "combinations/covers/charcoal-tee--black-cargos--tucked",
+      "path": "editorial/brand/v1/charcoal-tee--black-cargos--tucked.webp",
+      "source": {
+        "path": "public/editorial/combinations/covers/charcoal-tee--black-cargos--tucked.webp",
+        "sha256": "9d29673eb965e979a3c521cd5392a78c781605385578f9e32a7cbece3b3ca6d9"
+      },
+      "sha256": "052c09498b75c37338b8bbe57df62655978127cf65779671f0f02a193580e339",
+      "width": 600,
+      "height": 800,
+      "wordRegion": [
+        84,
+        90,
+        542,
+        158
+      ],
+      "outsideRegionDifferingPixels": 0,
+      "sourceGlyphs": [
+        [
+          87,
+          92,
+          55,
+          65
+        ],
+        [
+          327,
+          93,
+          54,
+          61
+        ],
+        [
+          381,
+          93,
+          49,
+          62
+        ],
+        [
+          433,
+          93,
+          57,
+          63
+        ],
+        [
+          490,
+          93,
+          49,
+          62
+        ]
+      ],
+      "foregroundSHA256": "28f1b3d00d1c3c89fb2b49b32053301549193ca73c64e80091928444688c5f75",
+      "originalLetteringMaskSHA256": "862f0c28fd118c7667595eccc23c65820fcab7bb97b33ccab5f2fd347eee6bfb",
+      "deterministicLetteringBounds": [
+        89,
+        92,
+        538,
+        156
+      ]
+    },
+    {
+      "name": "combinations/covers/charcoal-tee--black-cargos--untucked",
+      "path": "editorial/brand/v1/charcoal-tee--black-cargos--untucked.webp",
+      "source": {
+        "path": "public/editorial/combinations/covers/charcoal-tee--black-cargos--untucked.webp",
+        "sha256": "2a13dd4576387c53b6d6ab816e119a738d77e90e91a0ec0ea642c181f8b84385"
+      },
+      "sha256": "a918b52c09b354eb8591b06339eee6245c1e14cc9d8f09fa1af1c3a8eb39e04b",
+      "width": 600,
+      "height": 800,
+      "wordRegion": [
+        84,
+        90,
+        542,
+        158
+      ],
+      "outsideRegionDifferingPixels": 0,
+      "sourceGlyphs": [
+        [
+          90,
+          91,
+          53,
+          65
+        ],
+        [
+          327,
+          93,
+          52,
+          61
+        ],
+        [
+          380,
+          93,
+          48,
+          61
+        ],
+        [
+          431,
+          93,
+          56,
+          63
+        ],
+        [
+          487,
+          93,
+          48,
+          62
+        ]
+      ],
+      "foregroundSHA256": "e449b1e4f3b3dfbd69f9621939579a28ab8c3c762ec309108d85008ba78a27fb",
+      "originalLetteringMaskSHA256": "651c836177addcc7255188d70d2a7028b94974538a7b6fdd7b77a6da1f78157f",
+      "deterministicLetteringBounds": [
+        89,
+        92,
+        538,
+        156
+      ]
+    },
+    {
+      "name": "combinations/covers/charcoal-tee--blue-jeans--charcoal",
+      "path": "editorial/brand/v1/charcoal-tee--blue-jeans--charcoal.webp",
+      "source": {
+        "path": "public/editorial/combinations/covers/charcoal-tee--blue-jeans--charcoal.webp",
+        "sha256": "e2badb56706c9c699e0d96e4cc5a7da439ee50bc81e678393e784de0100c19ae"
+      },
+      "sha256": "9a93653853b6101e976e3b60b5a2bc2ce1c8773251324584d9a39cab4b3781ad",
+      "width": 600,
+      "height": 800,
+      "wordRegion": [
+        83,
+        89,
+        493,
+        149
+      ],
+      "outsideRegionDifferingPixels": 0,
+      "sourceGlyphs": [
+        [
+          86,
+          91,
+          49,
+          57
+        ],
+        [
+          140,
+          92,
+          51,
+          54
+        ],
+        [
+          191,
+          92,
+          43,
+          54
+        ],
+        [
+          242,
+          92,
+          58,
+          54
+        ],
+        [
+          303,
+          91,
+          44,
+          55
+        ],
+        [
+          350,
+          92,
+          41,
+          54
+        ],
+        [
+          395,
+          92,
+          51,
+          55
+        ],
+        [
+          446,
+          92,
+          42,
+          54
+        ]
+      ],
+      "foregroundSHA256": "6d7dfd08450cb86f705b44787f0934702895ed37bdaad0dc99127704c5b214dc",
+      "originalLetteringMaskSHA256": "dd7a5bc57820fbc9859a110c25cd70864c8b10f89ebd1d1bd7416fda5d7bf760",
+      "deterministicLetteringBounds": [
+        88,
+        92,
+        489,
+        147
+      ]
+    },
+    {
+      "name": "combinations/covers/charcoal-tee--blue-jeans--tucked",
+      "path": "editorial/brand/v1/charcoal-tee--blue-jeans--tucked.webp",
+      "source": {
+        "path": "public/editorial/combinations/covers/charcoal-tee--blue-jeans--tucked.webp",
+        "sha256": "9bdad475280570b6a534abed65c4e9be71c5970a79c807136125d6e2b4912925"
+      },
+      "sha256": "cbabd19ef05f635c0f3c13dce204cfbd5a7836cd578adcc4a37edd5c8578901c",
+      "width": 600,
+      "height": 800,
+      "wordRegion": [
+        72,
+        90,
+        535,
+        158
+      ],
+      "outsideRegionDifferingPixels": 0,
+      "sourceGlyphs": [
+        [
+          82,
+          91,
+          55,
+          66
+        ],
+        [
+          253,
+          93,
+          32,
+          39
+        ],
+        [
+          289,
+          93,
+          30,
+          47
+        ],
+        [
+          322,
+          93,
+          54,
+          62
+        ],
+        [
+          376,
+          93,
+          48,
+          62
+        ],
+        [
+          427,
+          93,
+          57,
+          63
+        ],
+        [
+          484,
+          93,
+          47,
+          62
+        ]
+      ],
+      "foregroundSHA256": "5b8da110f03883293a3e081b3d9b0edfc09820a5c38f4dead622e1e4e5033b80",
+      "originalLetteringMaskSHA256": "02f0223154447269ba76e02ccab1cdca218bcdd6f749258a33d042f966cd8cc5",
+      "deterministicLetteringBounds": [
+        77,
+        92,
+        531,
+        156
+      ]
+    },
+    {
+      "name": "combinations/covers/charcoal-tee--blue-jeans--untucked",
+      "path": "editorial/brand/v1/charcoal-tee--blue-jeans--untucked.webp",
+      "source": {
+        "path": "public/editorial/combinations/covers/charcoal-tee--blue-jeans--untucked.webp",
+        "sha256": "cff3528659f9177697eb2e8a4a447f15832e404fcd5370cbde0336980837ee87"
+      },
+      "sha256": "15830c4c5203638550b71e74dfa833ff54c34d97472dbabc82a8577b88ac40f9",
+      "width": 600,
+      "height": 800,
+      "wordRegion": [
+        72,
+        90,
+        535,
+        158
+      ],
+      "outsideRegionDifferingPixels": 0,
+      "sourceGlyphs": [
+        [
+          83,
+          91,
+          55,
+          65
+        ],
+        [
+          482,
+          92,
+          47,
+          63
+        ],
+        [
+          253,
+          93,
+          32,
+          49
+        ],
+        [
+          323,
+          93,
+          53,
+          62
+        ],
+        [
+          375,
+          93,
+          48,
+          62
+        ],
+        [
+          425,
+          93,
+          57,
+          63
+        ]
+      ],
+      "foregroundSHA256": "6421080371c4d065ab5d7f3c5609f22142fbb742522f0599c0fdac890218a4c5",
+      "originalLetteringMaskSHA256": "13f8284a2d0cc3fb7a359693e0c30d96eabb953474463b20b07c9a4d7df66d95",
+      "deterministicLetteringBounds": [
+        77,
+        92,
+        531,
+        156
+      ]
+    },
+    {
+      "name": "combinations/covers/grey-ribbed--black-cargos--charcoal",
+      "path": "editorial/brand/v1/grey-ribbed--black-cargos--charcoal.webp",
+      "source": {
+        "path": "public/editorial/combinations/covers/grey-ribbed--black-cargos--charcoal.webp",
+        "sha256": "f9d8d635cb4caebca12645ca987fc269d7b47ecc0620791d3ec787d8fe1254bd"
+      },
+      "sha256": "ab687f44239e00181a977e409b1582d29d1f65c7781d6cc6f1ffc074cf36184f",
+      "width": 600,
+      "height": 800,
+      "wordRegion": [
+        76,
+        87,
+        495,
+        148
+      ],
+      "outsideRegionDifferingPixels": 0,
+      "sourceGlyphs": [
+        [
+          79,
+          89,
+          49,
+          57
+        ],
+        [
+          133,
+          90,
+          53,
+          55
+        ],
+        [
+          186,
+          90,
+          51,
+          55
+        ],
+        [
+          238,
+          90,
+          60,
+          55
+        ],
+        [
+          301,
+          90,
+          45,
+          55
+        ],
+        [
+          348,
+          90,
+          44,
+          55
+        ],
+        [
+          396,
+          90,
+          51,
+          56
+        ],
+        [
+          448,
+          90,
+          43,
+          55
+        ]
+      ],
+      "foregroundSHA256": "df704994d5beb9b11dfe80802cd1ebc1213d384dc696deed5eda0d090ed8239d",
+      "originalLetteringMaskSHA256": "0a4e668c38fe79a93f80e8a4567e18ef51c45673c5c5cc4d064a9c73840f23a9",
+      "deterministicLetteringBounds": [
+        81,
+        89,
+        491,
+        146
+      ]
+    },
+    {
+      "name": "combinations/covers/grey-ribbed--black-cargos--tucked",
+      "path": "editorial/brand/v1/grey-ribbed--black-cargos--tucked.webp",
+      "source": {
+        "path": "public/editorial/combinations/covers/grey-ribbed--black-cargos--tucked.webp",
+        "sha256": "ddcdcff92d0ba0ce352aa4436ec2e2d56f91e36d2cb02bc42f2912e7fc8ffdda"
+      },
+      "sha256": "0c806a56303044ab44ecb4873d52b64b7fbe06bc2c99fe9203d00c1dddce6eca",
+      "width": 600,
+      "height": 800,
+      "wordRegion": [
+        84,
+        87,
+        542,
+        155
+      ],
+      "outsideRegionDifferingPixels": 0,
+      "sourceGlyphs": [
+        [
+          88,
+          90,
+          54,
+          64
+        ],
+        [
+          146,
+          90,
+          58,
+          62
+        ],
+        [
+          204,
+          90,
+          55,
+          62
+        ],
+        [
+          327,
+          90,
+          52,
+          62
+        ],
+        [
+          488,
+          90,
+          48,
+          62
+        ],
+        [
+          259,
+          91,
+          65,
+          61
+        ],
+        [
+          381,
+          91,
+          47,
+          61
+        ],
+        [
+          431,
+          91,
+          56,
+          62
+        ]
+      ],
+      "foregroundSHA256": "95d9ebbb7a4473a3e02aad96119a569dc41d6b59f3c932b774705cfd52d7fcb4",
+      "originalLetteringMaskSHA256": "8a6ccc16115f84cbfe9523c1e6fb3806b8ccd6564b12b3be0ce1ed64d2049b66",
+      "deterministicLetteringBounds": [
+        89,
+        89,
+        538,
+        153
+      ]
+    },
+    {
+      "name": "combinations/covers/grey-ribbed--black-cargos--untucked",
+      "path": "editorial/brand/v1/grey-ribbed--black-cargos--untucked.webp",
+      "source": {
+        "path": "public/editorial/combinations/covers/grey-ribbed--black-cargos--untucked.webp",
+        "sha256": "833dc2afca3c67945395dab9f357baf342172f260fa7822c8f5cbcbc401bc670"
+      },
+      "sha256": "44ea63161396f57c15f0a61b783ba9c65252d901f2334708ecd3887ce75760ce",
+      "width": 600,
+      "height": 800,
+      "wordRegion": [
+        84,
+        87,
+        542,
+        153
+      ],
+      "outsideRegionDifferingPixels": 0,
+      "sourceGlyphs": [
+        [
+          88,
+          87,
+          54,
+          65
+        ],
+        [
+          146,
+          88,
+          58,
+          62
+        ],
+        [
+          327,
+          88,
+          53,
+          62
+        ],
+        [
+          381,
+          88,
+          48,
+          62
+        ],
+        [
+          432,
+          88,
+          56,
+          63
+        ],
+        [
+          488,
+          88,
+          49,
+          62
+        ]
+      ],
+      "foregroundSHA256": "e413de528e9d4b1bd2431a1797d4e6cb24402bb25fa95c7a208eeb67babeeea3",
+      "originalLetteringMaskSHA256": "c41a1d341f1393d6136a15e3efa3686072602d3ac1a1caced6cd29b4aac3d48b",
+      "deterministicLetteringBounds": [
+        89,
+        89,
+        538,
+        151
+      ]
+    },
+    {
+      "name": "combinations/covers/grey-ribbed--blue-jeans--charcoal",
+      "path": "editorial/brand/v1/grey-ribbed--blue-jeans--charcoal.webp",
+      "source": {
+        "path": "public/editorial/combinations/covers/grey-ribbed--blue-jeans--charcoal.webp",
+        "sha256": "e9bff9fdc819b60b1149404f49699ce5417a209e3e6c0b09056cb5b5de12fc3f"
+      },
+      "sha256": "ece2b5a897c8a05ff7e603daf85bd7864c574397040db1066b9ab34b1dfc6886",
+      "width": 600,
+      "height": 800,
+      "wordRegion": [
+        83,
+        87,
+        493,
+        148
+      ],
+      "outsideRegionDifferingPixels": 0,
+      "sourceGlyphs": [
+        [
+          87,
+          89,
+          49,
+          58
+        ],
+        [
+          139,
+          90,
+          52,
+          55
+        ],
+        [
+          191,
+          90,
+          50,
+          55
+        ],
+        [
+          242,
+          90,
+          26,
+          49
+        ],
+        [
+          303,
+          90,
+          45,
+          55
+        ],
+        [
+          351,
+          90,
+          41,
+          55
+        ],
+        [
+          395,
+          90,
+          51,
+          56
+        ],
+        [
+          446,
+          90,
+          42,
+          55
+        ]
+      ],
+      "foregroundSHA256": "492f93f483731b66d6dbc8f15327d24abfa37c155574c92c27e20b96cc3bae20",
+      "originalLetteringMaskSHA256": "684f14ddfa4673977d88bc6bb3090eb81173b6af5754d664226566b101f65014",
+      "deterministicLetteringBounds": [
+        88,
+        89,
+        489,
+        146
+      ]
+    },
+    {
+      "name": "combinations/covers/grey-ribbed--blue-jeans--tucked",
+      "path": "editorial/brand/v1/grey-ribbed--blue-jeans--tucked.webp",
+      "source": {
+        "path": "public/editorial/combinations/covers/grey-ribbed--blue-jeans--tucked.webp",
+        "sha256": "7b0aeb944d6e8f707720e76a15843ca44f3777aaa76b4bc60c28dd7533b1fa03"
+      },
+      "sha256": "5328e576a669eafbb6717a0e0cc7e8ca7c6012c7b7d52a14d611cc47f5b10823",
+      "width": 600,
+      "height": 800,
+      "wordRegion": [
+        72,
+        87,
+        535,
+        155
+      ],
+      "outsideRegionDifferingPixels": 0,
+      "sourceGlyphs": [
+        [
+          81,
+          89,
+          55,
+          65
+        ],
+        [
+          140,
+          90,
+          58,
+          62
+        ],
+        [
+          198,
+          90,
+          44,
+          62
+        ],
+        [
+          253,
+          90,
+          66,
+          62
+        ],
+        [
+          322,
+          90,
+          52,
+          62
+        ],
+        [
+          375,
+          90,
+          48,
+          62
+        ],
+        [
+          426,
+          90,
+          56,
+          63
+        ],
+        [
+          483,
+          90,
+          47,
+          62
+        ]
+      ],
+      "foregroundSHA256": "b4cf8b47c3c25388d99d4c710a948f110060f685c3de8572003eb8d75447063c",
+      "originalLetteringMaskSHA256": "e1f81096126097feb85b8571a49daefd09c9ad0c07d1c3ce67d0548beebfac49",
+      "deterministicLetteringBounds": [
+        77,
+        89,
+        531,
+        153
+      ]
+    },
+    {
+      "name": "combinations/covers/grey-ribbed--blue-jeans--untucked",
+      "path": "editorial/brand/v1/grey-ribbed--blue-jeans--untucked.webp",
+      "source": {
+        "path": "public/editorial/combinations/covers/grey-ribbed--blue-jeans--untucked.webp",
+        "sha256": "6c95affbdcd883e0b1e5985cebed0753b333ec9ae0f149affca7e08b700d09e8"
+      },
+      "sha256": "dd7e7e17358b372ad5470413a2fe30955f4d6cb2366a68bdeafcf85d9b5495c4",
+      "width": 600,
+      "height": 800,
+      "wordRegion": [
+        72,
+        87,
+        535,
+        153
+      ],
+      "outsideRegionDifferingPixels": 0,
+      "sourceGlyphs": [
+        [
+          80,
+          87,
+          56,
+          65
+        ],
+        [
+          140,
+          88,
+          58,
+          62
+        ],
+        [
+          198,
+          88,
+          55,
+          62
+        ],
+        [
+          253,
+          88,
+          32,
+          62
+        ],
+        [
+          323,
+          88,
+          53,
+          62
+        ],
+        [
+          376,
+          88,
+          47,
+          62
+        ],
+        [
+          426,
+          88,
+          56,
+          63
+        ]
+      ],
+      "foregroundSHA256": "c090e9fec5888f7757e2d2e0923603694d92c8d54fe88c4b618c534ee396124f",
+      "originalLetteringMaskSHA256": "a5bd61e43259a5bb225c190716231a75d9f72b107cb41fc808fb748bebce98e0",
+      "deterministicLetteringBounds": [
+        77,
+        89,
+        531,
+        151
+      ]
+    },
+    {
+      "name": "combinations/covers/lilac-tee--black-cargos--charcoal",
+      "path": "editorial/brand/v1/lilac-tee--black-cargos--charcoal.webp",
+      "source": {
+        "path": "public/editorial/combinations/covers/lilac-tee--black-cargos--charcoal.webp",
+        "sha256": "2799718d0b10c54663a8f1589d17df5fe135f8bdd2505ba4597801c3f1b98d93"
+      },
+      "sha256": "fca970503ddcb5b4e5752ee82f9f4a4332576d43726c3032b273e1b34dcf2db2",
+      "width": 600,
+      "height": 800,
+      "wordRegion": [
+        76,
+        87,
+        495,
+        148
+      ],
+      "outsideRegionDifferingPixels": 0,
+      "sourceGlyphs": [
+        [
+          80,
+          89,
+          49,
+          57
+        ],
+        [
+          134,
+          90,
+          52,
+          55
+        ],
+        [
+          186,
+          90,
+          51,
+          55
+        ],
+        [
+          238,
+          90,
+          60,
+          55
+        ],
+        [
+          301,
+          90,
+          45,
+          55
+        ],
+        [
+          349,
+          90,
+          43,
+          55
+        ],
+        [
+          396,
+          90,
+          51,
+          56
+        ],
+        [
+          448,
+          90,
+          42,
+          55
+        ]
+      ],
+      "foregroundSHA256": "6d7bcbf140723e713f3ad24febdb535c0689266e511ba37225df30fdfa3e3782",
+      "originalLetteringMaskSHA256": "a11c756e72041b275160a1e58fb338fdbc5984285e213366c05d9e6cdb8869a6",
+      "deterministicLetteringBounds": [
+        81,
+        89,
+        491,
+        146
+      ]
+    },
+    {
+      "name": "combinations/covers/lilac-tee--black-cargos--tucked",
+      "path": "editorial/brand/v1/lilac-tee--black-cargos--tucked.webp",
+      "source": {
+        "path": "public/editorial/combinations/covers/lilac-tee--black-cargos--tucked.webp",
+        "sha256": "21ef24bdae9314f730ba8b077147c2f2c1153dbc142784ec2c4563adf582b483"
+      },
+      "sha256": "bda73300ce55e348478e3992c33759e0e4a1e8af3346fe22574b8d3e4c1659a3",
+      "width": 600,
+      "height": 800,
+      "wordRegion": [
+        84,
+        90,
+        542,
+        158
+      ],
+      "outsideRegionDifferingPixels": 0,
+      "sourceGlyphs": [
+        [
+          88,
+          92,
+          54,
+          65
+        ],
+        [
+          147,
+          93,
+          58,
+          62
+        ],
+        [
+          328,
+          93,
+          53,
+          62
+        ],
+        [
+          381,
+          93,
+          48,
+          62
+        ],
+        [
+          433,
+          93,
+          57,
+          64
+        ],
+        [
+          491,
+          93,
+          48,
+          62
+        ]
+      ],
+      "foregroundSHA256": "15470ad9871b988d0d79416f07984b24c57d376a9d53bb445235175954ba9f92",
+      "originalLetteringMaskSHA256": "46f32eaac30495c517a6878905fd60bdaff4982cad1359a5aba6c324cad54737",
+      "deterministicLetteringBounds": [
+        89,
+        92,
+        538,
+        156
+      ]
+    },
+    {
+      "name": "combinations/covers/lilac-tee--black-cargos--untucked",
+      "path": "editorial/brand/v1/lilac-tee--black-cargos--untucked.webp",
+      "source": {
+        "path": "public/editorial/combinations/covers/lilac-tee--black-cargos--untucked.webp",
+        "sha256": "9b92e12f2a92c760839c7e9d3b981f8d00996a95fd725450c32b67c6abbdbdaa"
+      },
+      "sha256": "565e8a25c258d57305039b30fc00a0c8eab7266abad6a729ff37db0a735ee9e3",
+      "width": 600,
+      "height": 800,
+      "wordRegion": [
+        84,
+        89,
+        542,
+        157
+      ],
+      "outsideRegionDifferingPixels": 0,
+      "sourceGlyphs": [
+        [
+          90,
+          91,
+          54,
+          65
+        ],
+        [
+          327,
+          92,
+          53,
+          62
+        ],
+        [
+          381,
+          92,
+          48,
+          62
+        ],
+        [
+          432,
+          92,
+          57,
+          63
+        ],
+        [
+          489,
+          91,
+          47,
+          63
+        ]
+      ],
+      "foregroundSHA256": "35db1f9cbf08890b8944f7ec433d16f285bb286224942f68de87521b0f02511d",
+      "originalLetteringMaskSHA256": "1a344b3ac45fe6e625bea6d73bd54b7a82428e09237fd618ed6768e78c5560d9",
+      "deterministicLetteringBounds": [
+        89,
+        91,
+        538,
+        155
+      ]
+    },
+    {
+      "name": "combinations/covers/lilac-tee--blue-jeans--charcoal",
+      "path": "editorial/brand/v1/lilac-tee--blue-jeans--charcoal.webp",
+      "source": {
+        "path": "public/editorial/combinations/covers/lilac-tee--blue-jeans--charcoal.webp",
+        "sha256": "fa4063f259837ab5fe1a8b1e9a5a054791fcbbd4fa2a69084df24d33187d1d21"
+      },
+      "sha256": "823259390150d70595e998881c589c136fe900c0493f53c66888e0984ee54913",
+      "width": 600,
+      "height": 800,
+      "wordRegion": [
+        83,
+        87,
+        493,
+        148
+      ],
+      "outsideRegionDifferingPixels": 0,
+      "sourceGlyphs": [
+        [
+          86,
+          89,
+          49,
+          58
+        ],
+        [
+          139,
+          90,
+          51,
+          55
+        ],
+        [
+          190,
+          90,
+          50,
+          55
+        ],
+        [
+          242,
+          90,
+          25,
+          46
+        ],
+        [
+          302,
+          90,
+          45,
+          55
+        ],
+        [
+          350,
+          90,
+          41,
+          55
+        ],
+        [
+          394,
+          90,
+          51,
+          56
+        ],
+        [
+          446,
+          90,
+          42,
+          55
+        ]
+      ],
+      "foregroundSHA256": "9f97d5922d777de375653073f28d50dc61da14933a77c3233d089c25021ac803",
+      "originalLetteringMaskSHA256": "1f3471288633813d5dbf3c7f76182d3574e52c54b1b1cb7be45d569887a2dc96",
+      "deterministicLetteringBounds": [
+        88,
+        89,
+        489,
+        146
+      ]
+    },
+    {
+      "name": "combinations/covers/lilac-tee--blue-jeans--cloud-white",
+      "path": "editorial/brand/v1/lilac-tee--blue-jeans--cloud-white.webp",
+      "source": {
+        "path": "public/editorial/combinations/covers/lilac-tee--blue-jeans--cloud-white.webp",
+        "sha256": "a3d4afa3e9377262ddab628b7fdb79a5188a939b0907719b62cf50abd9de13b1"
+      },
+      "sha256": "47ff9072f9e0ef42ff46dddc9f52cb093149eb7cbf1fb9984ef5a31fcfa7e827",
+      "width": 600,
+      "height": 800,
+      "wordRegion": [
+        73,
+        89,
+        526,
+        154
+      ],
+      "outsideRegionDifferingPixels": 0,
+      "sourceGlyphs": [
+        [
+          77,
+          91,
+          54,
+          62
+        ],
+        [
+          248,
+          92,
+          64,
+          59
+        ],
+        [
+          316,
+          91,
+          49,
+          60
+        ],
+        [
+          368,
+          92,
+          46,
+          59
+        ],
+        [
+          417,
+          92,
+          56,
+          60
+        ],
+        [
+          475,
+          92,
+          47,
+          59
+        ]
+      ],
+      "foregroundSHA256": "fbde8045b1910fcfb785d07dc56e4f6b5184e9a340adbcb7d6e938194a1a0091",
+      "originalLetteringMaskSHA256": "7c8eb2addc68eff2b57fbbcf618c8cb71104dda9f9d3074271194810e5515078",
+      "deterministicLetteringBounds": [
+        78,
+        91,
+        522,
+        151
+      ]
+    },
+    {
+      "name": "combinations/covers/lilac-tee--blue-jeans--tucked",
+      "path": "editorial/brand/v1/lilac-tee--blue-jeans--tucked.webp",
+      "source": {
+        "path": "public/editorial/combinations/covers/lilac-tee--blue-jeans--tucked.webp",
+        "sha256": "eadae6bf68875ce7fd840c1c1af3ccab53c9307924d09a6db346f08bbaa1781b"
+      },
+      "sha256": "4141390db92a88c625f42ef1a38e89131b0b3a3049a72e134e77e6c3fa1d5626",
+      "width": 600,
+      "height": 800,
+      "wordRegion": [
+        72,
+        90,
+        535,
+        158
+      ],
+      "outsideRegionDifferingPixels": 0,
+      "sourceGlyphs": [
+        [
+          253,
+          93,
+          33,
+          40
+        ],
+        [
+          289,
+          93,
+          31,
+          49
+        ],
+        [
+          322,
+          93,
+          55,
+          62
+        ],
+        [
+          376,
+          93,
+          48,
+          62
+        ],
+        [
+          426,
+          93,
+          58,
+          64
+        ],
+        [
+          482,
+          93,
+          53,
+          62
+        ]
+      ],
+      "foregroundSHA256": "97396aba018de5bc42c0930b9018d958fa03bfb623152f08991b620ff7112f0a",
+      "originalLetteringMaskSHA256": "a1e64126e3b3602bf89d55d9493b93b5405d04d3191669553f6db2ca12f08377",
+      "deterministicLetteringBounds": [
+        77,
+        92,
+        531,
+        156
+      ]
+    },
+    {
+      "name": "combinations/covers/lilac-tee--blue-jeans--untucked",
+      "retainedCorrectEdition": {
+        "path": "editorial/quality/v1/pastel-cover.webp",
+        "sha256": "2bb32f4f1bfb5f61d2176f1ba1bc788f5febd8c7f46b790f6d4055b70ae804de",
+        "width": 1086,
+        "height": 1448
+      }
+    },
+    {
+      "name": "combinations/covers/olive-half-sleeve--black-cargos--tucked",
+      "path": "editorial/brand/v1/olive-half-sleeve--black-cargos--tucked.webp",
+      "source": {
+        "path": "public/editorial/combinations/covers/olive-half-sleeve--black-cargos--tucked.webp",
+        "sha256": "b30cf73ff4f1c3b7a901dc175adf212d5035c0f309f0b5d97a5d7f2929a83755"
+      },
+      "sha256": "fa7c2ef8554008384400351b12cb1adadf066c9ff220b54ec0f1d662cef754fe",
+      "width": 600,
+      "height": 800,
+      "wordRegion": [
+        84,
+        87,
+        542,
+        153
+      ],
+      "outsideRegionDifferingPixels": 0,
+      "sourceGlyphs": [
+        [
+          88,
+          87,
+          55,
+          64
+        ],
+        [
+          327,
+          87,
+          52,
+          62
+        ],
+        [
+          380,
+          88,
+          48,
+          61
+        ],
+        [
+          431,
+          87,
+          58,
+          64
+        ],
+        [
+          488,
+          87,
+          54,
+          63
+        ]
+      ],
+      "foregroundSHA256": "b2f42a2f04eea6895a4d1ef5fc645cf211dbc9676f2705a70828f86d97953c44",
+      "originalLetteringMaskSHA256": "c6107af1eaf0f991ca6d330314751181613f610b1b10675f4c6c1b82b23366ed",
+      "deterministicLetteringBounds": [
+        89,
+        89,
+        538,
+        151
+      ]
+    },
+    {
+      "name": "combinations/covers/olive-half-sleeve--black-cargos--untucked",
+      "path": "editorial/brand/v1/olive-half-sleeve--black-cargos--untucked.webp",
+      "source": {
+        "path": "public/editorial/combinations/covers/olive-half-sleeve--black-cargos--untucked.webp",
+        "sha256": "2cdc7ef9dad024423c39f7935894325959a1ed65a327054763cc89db33a2424b"
+      },
+      "sha256": "78822ebfbee8773d90a6bcc36689676c4d9139723d2ed549fbe83ca6f86998e4",
+      "width": 600,
+      "height": 800,
+      "wordRegion": [
+        84,
+        88,
+        542,
+        155
+      ],
+      "outsideRegionDifferingPixels": 0,
+      "sourceGlyphs": [
+        [
+          89,
+          90,
+          54,
+          64
+        ],
+        [
+          147,
+          91,
+          58,
+          61
+        ],
+        [
+          327,
+          91,
+          51,
+          61
+        ],
+        [
+          381,
+          91,
+          47,
+          61
+        ],
+        [
+          431,
+          91,
+          58,
+          63
+        ],
+        [
+          489,
+          91,
+          47,
+          61
+        ]
+      ],
+      "foregroundSHA256": "5968ed130a0d5da94fe1e670d349b3ea7a13bf7de1fe54866c55ee35956f8d09",
+      "originalLetteringMaskSHA256": "8b6df5c394d5974dc19096462d86b1684cc69ee02e8f470f2ec59102e15bd215",
+      "deterministicLetteringBounds": [
+        89,
+        90,
+        538,
+        152
+      ]
+    },
+    {
+      "name": "combinations/covers/olive-half-sleeve--blue-jeans--tucked",
+      "path": "editorial/brand/v1/olive-half-sleeve--blue-jeans--tucked.webp",
+      "source": {
+        "path": "public/editorial/combinations/covers/olive-half-sleeve--blue-jeans--tucked.webp",
+        "sha256": "a8c25d4b0c0f7daa001f9782334b21d35f7a69fc05c2f1a7f6c4477d7507a649"
+      },
+      "sha256": "9c8d90a7b6f15a926c1ce0a770d84f04218225ffab5d16ce0bff88ba7df2aca2",
+      "width": 600,
+      "height": 800,
+      "wordRegion": [
+        72,
+        87,
+        535,
+        152
+      ],
+      "outsideRegionDifferingPixels": 0,
+      "sourceGlyphs": [
+        [
+          76,
+          87,
+          56,
+          64
+        ],
+        [
+          249,
+          88,
+          33,
+          61
+        ],
+        [
+          319,
+          88,
+          51,
+          61
+        ],
+        [
+          371,
+          88,
+          47,
+          61
+        ],
+        [
+          421,
+          88,
+          56,
+          62
+        ],
+        [
+          477,
+          87,
+          48,
+          62
+        ]
+      ],
+      "foregroundSHA256": "d42a0c4e582878d5ae908c2810039553399fe4fbf6602fcd10a68943fbf782b2",
+      "originalLetteringMaskSHA256": "2bd7d374e5fd847d58dfcbdb29e9f3f1645fac824b194a8c9c16716825e3bc8b",
+      "deterministicLetteringBounds": [
+        77,
+        89,
+        531,
+        149
+      ]
+    },
+    {
+      "name": "combinations/covers/olive-half-sleeve--blue-jeans--untucked",
+      "path": "editorial/brand/v1/olive-half-sleeve--blue-jeans--untucked.webp",
+      "source": {
+        "path": "public/editorial/combinations/covers/olive-half-sleeve--blue-jeans--untucked.webp",
+        "sha256": "0e271ea9cf77a7e22ec64ebd6fb5d01004478b44e7fc2c789c34cedae80b0af4"
+      },
+      "sha256": "454ef6d073a112d575120fef9367281e1634ae89e1ed6f7a7adeeb3b802d659b",
+      "width": 600,
+      "height": 800,
+      "wordRegion": [
+        72,
+        88,
+        535,
+        155
+      ],
+      "outsideRegionDifferingPixels": 0,
+      "sourceGlyphs": [
+        [
+          77,
+          90,
+          55,
+          64
+        ],
+        [
+          477,
+          90,
+          48,
+          63
+        ],
+        [
+          249,
+          91,
+          66,
+          61
+        ],
+        [
+          317,
+          91,
+          51,
+          61
+        ],
+        [
+          370,
+          91,
+          47,
+          61
+        ],
+        [
+          420,
+          91,
+          58,
+          62
+        ]
+      ],
+      "foregroundSHA256": "17f9ca718b85176d5d62359a3b52381515d0151aaa650b789fbb1b498b9d0fec",
+      "originalLetteringMaskSHA256": "f95a52bb304f92a4eb1a3c4a59dd538adec5c7492ff3b625988f9163f052c07e",
+      "deterministicLetteringBounds": [
+        77,
+        90,
+        531,
+        152
+      ]
+    },
+    {
+      "name": "combinations/covers/red-tee--black-cargos--charcoal",
+      "path": "editorial/brand/v1/red-tee--black-cargos--charcoal.webp",
+      "source": {
+        "path": "public/editorial/combinations/covers/red-tee--black-cargos--charcoal.webp",
+        "sha256": "9b2b35be1a060a9f0d6c598c6da63bb57bdf2509a4872fb3aa26b654d56c7ab6"
+      },
+      "sha256": "5e863dbc0cd3024e9f02a1d30316729f2ffe75dfba28b607676a29eb88492cdc",
+      "width": 600,
+      "height": 800,
+      "wordRegion": [
+        76,
+        89,
+        495,
+        150
+      ],
+      "outsideRegionDifferingPixels": 0,
+      "sourceGlyphs": [
+        [
+          79,
+          91,
+          49,
+          57
+        ],
+        [
+          133,
+          92,
+          52,
+          55
+        ],
+        [
+          185,
+          91,
+          51,
+          56
+        ],
+        [
+          238,
+          92,
+          59,
+          55
+        ],
+        [
+          300,
+          92,
+          45,
+          55
+        ],
+        [
+          348,
+          92,
+          42,
+          55
+        ],
+        [
+          396,
+          92,
+          49,
+          55
+        ],
+        [
+          446,
+          92,
+          42,
+          55
+        ]
+      ],
+      "foregroundSHA256": "714e05961b6151a2365ff99699a2a883f327c71a04ccf27fb8340cd6b2d135ca",
+      "originalLetteringMaskSHA256": "1946a6dd9060155a48cff4e3cf6141aa45982bedbff3664f702a33b2899ec2a8",
+      "deterministicLetteringBounds": [
+        81,
+        91,
+        491,
+        148
+      ]
+    },
+    {
+      "name": "combinations/covers/red-tee--black-cargos--tucked",
+      "path": "editorial/brand/v1/red-tee--black-cargos--tucked.webp",
+      "source": {
+        "path": "public/editorial/combinations/covers/red-tee--black-cargos--tucked.webp",
+        "sha256": "9beac8586b5bee882e8462d3088f3ddbe1af565ed2a910e91f37a69c80ccd75c"
+      },
+      "sha256": "18fc1c75920956be357fd2df4ea014a2a92d9e3c0420962a75809b176727c909",
+      "width": 600,
+      "height": 800,
+      "wordRegion": [
+        84,
+        87,
+        542,
+        154
+      ],
+      "outsideRegionDifferingPixels": 0,
+      "sourceGlyphs": [
+        [
+          88,
+          90,
+          54,
+          63
+        ],
+        [
+          146,
+          90,
+          58,
+          61
+        ],
+        [
+          205,
+          90,
+          53,
+          61
+        ],
+        [
+          327,
+          90,
+          52,
+          61
+        ],
+        [
+          488,
+          90,
+          48,
+          61
+        ],
+        [
+          258,
+          91,
+          66,
+          60
+        ],
+        [
+          381,
+          91,
+          47,
+          60
+        ],
+        [
+          432,
+          91,
+          56,
+          62
+        ]
+      ],
+      "foregroundSHA256": "19902a0b800e35ad57a19e795c98fad0cbcf9cbd978a36e3a408f70cdb6b2275",
+      "originalLetteringMaskSHA256": "ec111708b27d73ee73c2de9413d13b837ebbcc1c46dcc5f59505f2d7b0f0db78",
+      "deterministicLetteringBounds": [
+        89,
+        89,
+        538,
+        151
+      ]
+    },
+    {
+      "name": "combinations/covers/red-tee--black-cargos--untucked",
+      "path": "editorial/brand/v1/red-tee--black-cargos--untucked.webp",
+      "source": {
+        "path": "public/editorial/combinations/covers/red-tee--black-cargos--untucked.webp",
+        "sha256": "d12f888c05d776024e3231cbb0a9b049fb4de13f5258db93819f4ccce5df09ae"
+      },
+      "sha256": "c7ef6126eb39f072eec1cbcdf7f976495941171f572aa1ad803bd37b43d5403f",
+      "width": 600,
+      "height": 800,
+      "wordRegion": [
+        84,
+        87,
+        542,
+        153
+      ],
+      "outsideRegionDifferingPixels": 0,
+      "sourceGlyphs": [
+        [
+          88,
+          87,
+          54,
+          65
+        ],
+        [
+          146,
+          88,
+          58,
+          62
+        ],
+        [
+          205,
+          87,
+          54,
+          63
+        ],
+        [
+          259,
+          88,
+          65,
+          62
+        ],
+        [
+          327,
+          88,
+          52,
+          62
+        ],
+        [
+          381,
+          88,
+          48,
+          62
+        ],
+        [
+          432,
+          88,
+          57,
+          63
+        ],
+        [
+          489,
+          88,
+          48,
+          62
+        ]
+      ],
+      "foregroundSHA256": "dfe6e69e61c201ad90d86b242d39bb06accbd440b893409b683464753686cf1b",
+      "originalLetteringMaskSHA256": "44394e7ae4432413838b9c9dda4f075866e4fbea14cf53b532283bd218f2b252",
+      "deterministicLetteringBounds": [
+        89,
+        89,
+        538,
+        151
+      ]
+    },
+    {
+      "name": "combinations/covers/red-tee--blue-jeans--charcoal",
+      "path": "editorial/brand/v1/red-tee--blue-jeans--charcoal.webp",
+      "source": {
+        "path": "public/editorial/combinations/covers/red-tee--blue-jeans--charcoal.webp",
+        "sha256": "c4c9df786464924c1d777fc3e0d9f458630cc4492d80011620a520b84bef2ad7"
+      },
+      "sha256": "193c86b059903844ad116e8647ca3319672beadf0d6d0c2d5960981bc838bf4d",
+      "width": 600,
+      "height": 800,
+      "wordRegion": [
+        83,
+        89,
+        493,
+        149
+      ],
+      "outsideRegionDifferingPixels": 0,
+      "sourceGlyphs": [
+        [
+          87,
+          91,
+          49,
+          57
+        ],
+        [
+          140,
+          92,
+          51,
+          55
+        ],
+        [
+          191,
+          91,
+          43,
+          55
+        ],
+        [
+          244,
+          92,
+          55,
+          54
+        ],
+        [
+          303,
+          92,
+          44,
+          54
+        ],
+        [
+          350,
+          92,
+          41,
+          54
+        ],
+        [
+          395,
+          92,
+          51,
+          55
+        ],
+        [
+          446,
+          92,
+          42,
+          54
+        ]
+      ],
+      "foregroundSHA256": "142edb4b392bc588b958179917dff24e3ff42d6adadbdcd009e7b6c3294de28f",
+      "originalLetteringMaskSHA256": "97201beaabac19f5c7379b01184a52cab9b151631ccdf01d14676e6d8263568a",
+      "deterministicLetteringBounds": [
+        88,
+        92,
+        489,
+        147
+      ]
+    },
+    {
+      "name": "combinations/covers/red-tee--blue-jeans--tucked",
+      "path": "editorial/brand/v1/red-tee--blue-jeans--tucked.webp",
+      "source": {
+        "path": "public/editorial/combinations/covers/red-tee--blue-jeans--tucked.webp",
+        "sha256": "87e058550996edf649f62397a46b719a7d68b74b7eb81f8dc49e7619b959432d"
+      },
+      "sha256": "13be7d772cc37faab34d0ad33cb9a65c89c0df4acdfc1beb092b12bca1a6e3ab",
+      "width": 600,
+      "height": 800,
+      "wordRegion": [
+        72,
+        87,
+        535,
+        155
+      ],
+      "outsideRegionDifferingPixels": 0,
+      "sourceGlyphs": [
+        [
+          81,
+          89,
+          56,
+          65
+        ],
+        [
+          140,
+          90,
+          57,
+          62
+        ],
+        [
+          198,
+          90,
+          44,
+          62
+        ],
+        [
+          251,
+          90,
+          68,
+          62
+        ],
+        [
+          322,
+          90,
+          52,
+          62
+        ],
+        [
+          426,
+          90,
+          57,
+          63
+        ],
+        [
+          483,
+          90,
+          48,
+          62
+        ],
+        [
+          375,
+          91,
+          48,
+          61
+        ]
+      ],
+      "foregroundSHA256": "18b86d9b1c74ee6658fc23c1aa22dc58c010d49f23d185e7c735d6bfa9faa861",
+      "originalLetteringMaskSHA256": "545d6494a0325db38a5cded1daa3bdc59e1e3a6b3529f53c2227b73a00d2484a",
+      "deterministicLetteringBounds": [
+        77,
+        89,
+        531,
+        153
+      ]
+    },
+    {
+      "name": "combinations/covers/red-tee--blue-jeans--untucked",
+      "path": "editorial/brand/v1/red-tee--blue-jeans--untucked.webp",
+      "source": {
+        "path": "public/editorial/combinations/covers/red-tee--blue-jeans--untucked.webp",
+        "sha256": "e90b146c652b2506210d663a9eb6ea071160a1e26eba34273a657a04a92576b3"
+      },
+      "sha256": "abb05ed7ebf1acfaa5d2ab3045a657599ce9528bbcf02073c171be8857ff0a3e",
+      "width": 600,
+      "height": 800,
+      "wordRegion": [
+        72,
+        87,
+        535,
+        153
+      ],
+      "outsideRegionDifferingPixels": 0,
+      "sourceGlyphs": [
+        [
+          80,
+          87,
+          56,
+          65
+        ],
+        [
+          141,
+          88,
+          57,
+          62
+        ],
+        [
+          198,
+          88,
+          54,
+          61
+        ],
+        [
+          252,
+          88,
+          33,
+          61
+        ],
+        [
+          323,
+          88,
+          52,
+          62
+        ],
+        [
+          377,
+          89,
+          46,
+          60
+        ],
+        [
+          426,
+          89,
+          57,
+          62
+        ],
+        [
+          483,
+          89,
+          52,
+          61
+        ]
+      ],
+      "foregroundSHA256": "53d34d90e7587950da839aee2ffd246fa557e84b147254d0244a9cb11b99c4e2",
+      "originalLetteringMaskSHA256": "13b1065325d28e65f8bc23fcfa5706a077e4470bdc1af15c393de4f1f4c85594",
+      "deterministicLetteringBounds": [
+        77,
+        89,
+        531,
+        151
+      ]
+    },
+    {
+      "name": "combinations/covers/sand-tee--black-cargos--charcoal",
+      "path": "editorial/brand/v1/sand-tee--black-cargos--charcoal.webp",
+      "source": {
+        "path": "public/editorial/combinations/covers/sand-tee--black-cargos--charcoal.webp",
+        "sha256": "8eb32c2c57ccf7dbd7938f724348c7b1ebb7c6d45603e33d326bf80d8f176a1a"
+      },
+      "sha256": "11fe3cdd768d7d04e34f9a65f867e9dacddead8e9bab0d104a7e094b42202ffb",
+      "width": 600,
+      "height": 800,
+      "wordRegion": [
+        76,
+        88,
+        495,
+        149
+      ],
+      "outsideRegionDifferingPixels": 0,
+      "sourceGlyphs": [
+        [
+          79,
+          90,
+          49,
+          58
+        ],
+        [
+          301,
+          91,
+          45,
+          53
+        ],
+        [
+          349,
+          91,
+          42,
+          55
+        ],
+        [
+          395,
+          91,
+          51,
+          56
+        ],
+        [
+          446,
+          91,
+          44,
+          55
+        ]
+      ],
+      "foregroundSHA256": "57f8da15ecff3e1fbd094976faec474d9737141b36b223303ba59c3e5249367b",
+      "originalLetteringMaskSHA256": "3efb3d5c272b13a89d109c2c4f1aeecb957d3cf9dabae9b1fe92991399c94356",
+      "deterministicLetteringBounds": [
+        81,
+        90,
+        491,
+        147
+      ]
+    },
+    {
+      "name": "combinations/covers/sand-tee--black-cargos--tucked",
+      "path": "editorial/brand/v1/sand-tee--black-cargos--tucked.webp",
+      "source": {
+        "path": "public/editorial/combinations/covers/sand-tee--black-cargos--tucked.webp",
+        "sha256": "d82e948eaffd7167c027aedfa81f51a82ba75c466fc64b76c2d43f69ea009b1f"
+      },
+      "sha256": "65c0ef40478873e81957dc3ef5d0d1efcf8eed25f662ad0612d2370a13f33f99",
+      "width": 600,
+      "height": 800,
+      "wordRegion": [
+        84,
+        87,
+        542,
+        156
+      ],
+      "outsideRegionDifferingPixels": 0,
+      "sourceGlyphs": [
+        [
+          88,
+          90,
+          55,
+          64
+        ],
+        [
+          207,
+          90,
+          53,
+          62
+        ],
+        [
+          329,
+          90,
+          52,
+          62
+        ],
+        [
+          491,
+          90,
+          48,
+          63
+        ],
+        [
+          148,
+          91,
+          58,
+          62
+        ],
+        [
+          261,
+          91,
+          65,
+          62
+        ],
+        [
+          382,
+          91,
+          48,
+          62
+        ],
+        [
+          433,
+          91,
+          57,
+          63
+        ]
+      ],
+      "foregroundSHA256": "76e02096d22fccbd5ce5ed1e78dd8b7df087b00392473683ae555275f49e385b",
+      "originalLetteringMaskSHA256": "44092c9db3f06bdb917daa52f2cd07084968098c9a1297dabca2888979796f43",
+      "deterministicLetteringBounds": [
+        89,
+        89,
+        538,
+        154
+      ]
+    },
+    {
+      "name": "combinations/covers/sand-tee--black-cargos--untucked",
+      "path": "editorial/brand/v1/sand-tee--black-cargos--untucked.webp",
+      "source": {
+        "path": "public/editorial/combinations/covers/sand-tee--black-cargos--untucked.webp",
+        "sha256": "df1dee78ddbe5c1b3d5b7e532cd74ee6ae6407a8412343d379c9bf0a460d7057"
+      },
+      "sha256": "869add5a4a108f933d5f6978ad19077cf19fa6eb35205da4130a4531f0adf8a3",
+      "width": 600,
+      "height": 800,
+      "wordRegion": [
+        84,
+        87,
+        542,
+        152
+      ],
+      "outsideRegionDifferingPixels": 0,
+      "sourceGlyphs": [
+        [
+          90,
+          87,
+          54,
+          64
+        ],
+        [
+          148,
+          87,
+          58,
+          62
+        ],
+        [
+          207,
+          87,
+          54,
+          62
+        ],
+        [
+          261,
+          87,
+          66,
+          62
+        ],
+        [
+          329,
+          87,
+          52,
+          62
+        ],
+        [
+          382,
+          87,
+          48,
+          62
+        ],
+        [
+          433,
+          87,
+          57,
+          63
+        ],
+        [
+          490,
+          87,
+          49,
+          63
+        ]
+      ],
+      "foregroundSHA256": "af7956e0a5de30f7c68b5f21740b00397c8871c0c0db9f1d2c65950740e98d74",
+      "originalLetteringMaskSHA256": "2292ce23a8b5cfd2d917faa77b5932106d1b883d49f8320b337569a4879f3194",
+      "deterministicLetteringBounds": [
+        89,
+        89,
+        538,
+        149
+      ]
+    },
+    {
+      "name": "combinations/covers/sand-tee--blue-jeans--charcoal",
+      "path": "editorial/brand/v1/sand-tee--blue-jeans--charcoal.webp",
+      "source": {
+        "path": "public/editorial/combinations/covers/sand-tee--blue-jeans--charcoal.webp",
+        "sha256": "d4d02b2a83baa42bcbcbb03db3d80ca2aeb68a76f603f165f84cecf9961d3493"
+      },
+      "sha256": "13ce8de75e2e6ed6214cc84d5a49bc16403fd320451323871dae307c5a973342",
+      "width": 600,
+      "height": 800,
+      "wordRegion": [
+        83,
+        88,
+        493,
+        149
+      ],
+      "outsideRegionDifferingPixels": 0,
+      "sourceGlyphs": [
+        [
+          88,
+          90,
+          49,
+          58
+        ],
+        [
+          304,
+          91,
+          44,
+          55
+        ],
+        [
+          351,
+          91,
+          42,
+          55
+        ],
+        [
+          395,
+          91,
+          51,
+          56
+        ],
+        [
+          446,
+          91,
+          43,
+          55
+        ]
+      ],
+      "foregroundSHA256": "da994bec20a5038d8694fa574fac1cd2c285bbe6eeef89e1d6a17776555d8b27",
+      "originalLetteringMaskSHA256": "46284d3009c78cdcee379a9d104d38f18327facf310b574a8a17030097e69084",
+      "deterministicLetteringBounds": [
+        88,
+        90,
+        489,
+        147
+      ]
+    },
+    {
+      "name": "combinations/covers/sand-tee--blue-jeans--tucked",
+      "path": "editorial/brand/v1/sand-tee--blue-jeans--tucked.webp",
+      "source": {
+        "path": "public/editorial/combinations/covers/sand-tee--blue-jeans--tucked.webp",
+        "sha256": "e37c07ac6c2d4a1d8a4b361f23c5dfc873576ba7f7f89b808f17f9d222b01a09"
+      },
+      "sha256": "838df06230666811b417a3d7f0bc677ad2b4b18a0e881aeecf1b373c26a7180e",
+      "width": 600,
+      "height": 800,
+      "wordRegion": [
+        72,
+        87,
+        535,
+        156
+      ],
+      "outsideRegionDifferingPixels": 0,
+      "sourceGlyphs": [
+        [
+          79,
+          90,
+          54,
+          64
+        ],
+        [
+          137,
+          90,
+          58,
+          63
+        ],
+        [
+          197,
+          90,
+          43,
+          63
+        ],
+        [
+          374,
+          90,
+          47,
+          63
+        ],
+        [
+          424,
+          90,
+          57,
+          64
+        ],
+        [
+          482,
+          90,
+          47,
+          63
+        ],
+        [
+          250,
+          91,
+          67,
+          62
+        ],
+        [
+          320,
+          91,
+          53,
+          62
+        ]
+      ],
+      "foregroundSHA256": "98bfdeb54e8b59dd412a58ea158b7b3caab00fcedd9f6ec4a398192fdada5216",
+      "originalLetteringMaskSHA256": "81960526d68c1d638211e9e67814779e0f7e96281c62a02b9441c3883fefa009",
+      "deterministicLetteringBounds": [
+        77,
+        89,
+        531,
+        154
+      ]
+    },
+    {
+      "name": "combinations/covers/sand-tee--blue-jeans--untucked",
+      "path": "editorial/brand/v1/sand-tee--blue-jeans--untucked.webp",
+      "source": {
+        "path": "public/editorial/combinations/covers/sand-tee--blue-jeans--untucked.webp",
+        "sha256": "be946c66fc516e373cf7d96383b048012cfb768463b69f9ee37dfdba7bb2bae4"
+      },
+      "sha256": "ef1d57aeb442d60eed86ca87e98566043ed7ea341bbb2f45bc6693f11d811809",
+      "width": 600,
+      "height": 800,
+      "wordRegion": [
+        72,
+        87,
+        535,
+        152
+      ],
+      "outsideRegionDifferingPixels": 0,
+      "sourceGlyphs": [
+        [
+          77,
+          87,
+          56,
+          64
+        ],
+        [
+          138,
+          87,
+          58,
+          62
+        ],
+        [
+          196,
+          87,
+          55,
+          62
+        ],
+        [
+          250,
+          87,
+          35,
+          62
+        ],
+        [
+          286,
+          87,
+          31,
+          41
+        ],
+        [
+          321,
+          87,
+          53,
+          62
+        ],
+        [
+          374,
+          87,
+          47,
+          62
+        ],
+        [
+          424,
+          87,
+          56,
+          63
+        ],
+        [
+          481,
+          87,
+          48,
+          63
+        ]
+      ],
+      "foregroundSHA256": "ca5efe383b2e2c6b943c437552321e3e3b2223960c9ae8c1b0adf9d88b722f87",
+      "originalLetteringMaskSHA256": "6eee564ad21937aaaef4c45f23143a754376ad9a2faa1e52dc5f5976dfdaa665",
+      "deterministicLetteringBounds": [
+        77,
+        89,
+        531,
+        149
+      ]
+    },
+    {
+      "name": "combinations/covers/white-half-sleeve--black-cargos--tucked",
+      "path": "editorial/brand/v1/white-half-sleeve--black-cargos--tucked.webp",
+      "source": {
+        "path": "public/editorial/combinations/covers/white-half-sleeve--black-cargos--tucked.webp",
+        "sha256": "8cca20cf97d43284da80c96e6d2e024230f42535f6884d187f407df6211ab49a"
+      },
+      "sha256": "b373a4b8c8f687b4d2c8f2ad4b83d18961a6581e54b1d6e207523de621aba52e",
+      "width": 600,
+      "height": 800,
+      "wordRegion": [
+        84,
+        87,
+        542,
+        152
+      ],
+      "outsideRegionDifferingPixels": 0,
+      "sourceGlyphs": [
+        [
+          89,
+          87,
+          55,
+          64
+        ],
+        [
+          147,
+          88,
+          58,
+          62
+        ],
+        [
+          205,
+          87,
+          52,
+          62
+        ],
+        [
+          260,
+          88,
+          66,
+          61
+        ],
+        [
+          328,
+          88,
+          51,
+          61
+        ],
+        [
+          381,
+          88,
+          49,
+          61
+        ],
+        [
+          433,
+          88,
+          56,
+          63
+        ],
+        [
+          490,
+          88,
+          47,
+          61
+        ]
+      ],
+      "foregroundSHA256": "8087d9ed0586dcdeb3233ab2f89962615eac63629d22691f4b7bde26c340935d",
+      "originalLetteringMaskSHA256": "ccd26e73723fe7d1ef6e42b7e3bb05df43c95702bf47e57c24e4b625dbe11c98",
+      "deterministicLetteringBounds": [
+        89,
+        89,
+        538,
+        149
+      ]
+    },
+    {
+      "name": "combinations/covers/white-half-sleeve--black-cargos--untucked",
+      "path": "editorial/brand/v1/white-half-sleeve--black-cargos--untucked.webp",
+      "source": {
+        "path": "public/editorial/combinations/covers/white-half-sleeve--black-cargos--untucked.webp",
+        "sha256": "c32941e97dd4fa90882c6e95fd0a695ccd32176af063a250f8678accf822f5ff"
+      },
+      "sha256": "450e395c60ddff96e06cf8c365225cff4ff33c4a09c260af17d5fd54be672e2f",
+      "width": 600,
+      "height": 800,
+      "wordRegion": [
+        84,
+        88,
+        542,
+        155
+      ],
+      "outsideRegionDifferingPixels": 0,
+      "sourceGlyphs": [
+        [
+          90,
+          91,
+          54,
+          62
+        ],
+        [
+          148,
+          91,
+          57,
+          61
+        ],
+        [
+          206,
+          91,
+          69,
+          61
+        ],
+        [
+          260,
+          91,
+          45,
+          60
+        ],
+        [
+          301,
+          91,
+          25,
+          61
+        ],
+        [
+          328,
+          91,
+          50,
+          61
+        ],
+        [
+          381,
+          91,
+          48,
+          61
+        ],
+        [
+          432,
+          91,
+          57,
+          63
+        ],
+        [
+          488,
+          91,
+          48,
+          61
+        ]
+      ],
+      "foregroundSHA256": "7cc5c23b8a3856fe40f5f6f67470011b13cf68392853a27313af9e727e1d2ccd",
+      "originalLetteringMaskSHA256": "f36574b7e3c5ddf536c78ce32f4a0c0a7495a125a952d4e752d0d6d259854a63",
+      "deterministicLetteringBounds": [
+        89,
+        90,
+        538,
+        152
+      ]
+    },
+    {
+      "name": "combinations/covers/white-half-sleeve--blue-jeans--tucked",
+      "path": "editorial/brand/v1/white-half-sleeve--blue-jeans--tucked.webp",
+      "source": {
+        "path": "public/editorial/combinations/covers/white-half-sleeve--blue-jeans--tucked.webp",
+        "sha256": "8e87acf17b3fcb4844170e09835919299c397c3dbf57c43287112135dde09161"
+      },
+      "sha256": "f5b04c8dabed73c8956a88e58e97c7b88ade4f09856f166e1a8309a774525a52",
+      "width": 600,
+      "height": 800,
+      "wordRegion": [
+        72,
+        87,
+        535,
+        153
+      ],
+      "outsideRegionDifferingPixels": 0,
+      "sourceGlyphs": [
+        [
+          76,
+          87,
+          56,
+          64
+        ],
+        [
+          136,
+          88,
+          57,
+          62
+        ],
+        [
+          193,
+          88,
+          55,
+          62
+        ],
+        [
+          249,
+          88,
+          31,
+          61
+        ],
+        [
+          321,
+          88,
+          50,
+          61
+        ],
+        [
+          372,
+          88,
+          47,
+          61
+        ],
+        [
+          422,
+          88,
+          56,
+          62
+        ],
+        [
+          478,
+          87,
+          54,
+          63
+        ]
+      ],
+      "foregroundSHA256": "f9a9d668aabddddaf7d51f6a8e77978f7f38b03bb50394105416bf7a2e07dacf",
+      "originalLetteringMaskSHA256": "06890bb595024fcc875696e1439d1d9b22155f9c7b60593c799095044102e461",
+      "deterministicLetteringBounds": [
+        77,
+        89,
+        531,
+        151
+      ]
+    },
+    {
+      "name": "combinations/covers/white-half-sleeve--blue-jeans--untucked",
+      "path": "editorial/brand/v1/white-half-sleeve--blue-jeans--untucked.webp",
+      "source": {
+        "path": "public/editorial/combinations/covers/white-half-sleeve--blue-jeans--untucked.webp",
+        "sha256": "6f69455e477af1d0f756b64027dde9221e8cc3b7937e78a85e48f421c61f5385"
+      },
+      "sha256": "e6e17337a0eb4471ea106b57873e0b41e4ce4cc5c7a8540ed402d11013ecc9f8",
+      "width": 600,
+      "height": 800,
+      "wordRegion": [
+        72,
+        88,
+        535,
+        155
+      ],
+      "outsideRegionDifferingPixels": 0,
+      "sourceGlyphs": [
+        [
+          77,
+          90,
+          55,
+          63
+        ],
+        [
+          476,
+          90,
+          49,
+          62
+        ],
+        [
+          246,
+          91,
+          67,
+          61
+        ],
+        [
+          316,
+          91,
+          51,
+          61
+        ],
+        [
+          369,
+          91,
+          48,
+          60
+        ],
+        [
+          420,
+          91,
+          57,
+          61
+        ]
+      ],
+      "foregroundSHA256": "6fc7990b7a0f5ef2a6315b89f239b01afbd81540bbcb6d63cada498e8004949e",
+      "originalLetteringMaskSHA256": "18fcc533c968d35d8aa568a2661a133702d56d7c8e8f99d990b3af7799d2528f",
+      "deterministicLetteringBounds": [
+        77,
+        90,
+        531,
+        152
+      ]
+    },
+    {
+      "name": "combinations/covers/white-tee--black-cargos--charcoal",
+      "path": "editorial/brand/v1/white-tee--black-cargos--charcoal.webp",
+      "source": {
+        "path": "public/editorial/combinations/covers/white-tee--black-cargos--charcoal.webp",
+        "sha256": "f0444911f5c2da0c624e5a14c86174b93440c5227787f30d03930f698714641f"
+      },
+      "sha256": "8b9e22d4091067bc2990000cd845fea486755aec6b1ee79ea4f3f152d76bec75",
+      "width": 600,
+      "height": 800,
+      "wordRegion": [
+        76,
+        89,
+        495,
+        149
+      ],
+      "outsideRegionDifferingPixels": 0,
+      "sourceGlyphs": [
+        [
+          79,
+          91,
+          49,
+          57
+        ],
+        [
+          132,
+          92,
+          22,
+          54
+        ],
+        [
+          151,
+          92,
+          33,
+          54
+        ],
+        [
+          184,
+          91,
+          52,
+          55
+        ],
+        [
+          238,
+          92,
+          59,
+          54
+        ],
+        [
+          300,
+          92,
+          45,
+          54
+        ],
+        [
+          347,
+          92,
+          43,
+          54
+        ],
+        [
+          393,
+          92,
+          52,
+          55
+        ],
+        [
+          445,
+          92,
+          43,
+          54
+        ]
+      ],
+      "foregroundSHA256": "24749b7d6f285779b798a75353992eef9b07be1f2d105c907874d50bf63d0fd3",
+      "originalLetteringMaskSHA256": "1b9f53e8d0870df67104c9eaf567fb889de9941b15ea022458c61d578430d8a3",
+      "deterministicLetteringBounds": [
+        81,
+        92,
+        491,
+        147
+      ]
+    },
+    {
+      "name": "combinations/covers/white-tee--black-cargos--light-olive",
+      "path": "editorial/brand/v1/white-tee--black-cargos--light-olive.webp",
+      "source": {
+        "path": "public/editorial/combinations/covers/white-tee--black-cargos--light-olive.webp",
+        "sha256": "6b02f0ed1374d9a587b28fe6ed29e6e4e1714af3126f3b2f9c2b0b850d3f16f0"
+      },
+      "sha256": "ca1184488c74e198b17580690ec7ca14b23bad1b39aadd88562370bf7ac5f8d7",
+      "width": 600,
+      "height": 800,
+      "wordRegion": [
+        76,
+        87,
+        495,
+        147
+      ],
+      "outsideRegionDifferingPixels": 0,
+      "sourceGlyphs": [
+        [
+          78,
+          89,
+          50,
+          56
+        ],
+        [
+          133,
+          90,
+          52,
+          54
+        ],
+        [
+          185,
+          89,
+          52,
+          55
+        ],
+        [
+          238,
+          90,
+          60,
+          54
+        ],
+        [
+          301,
+          90,
+          45,
+          54
+        ],
+        [
+          349,
+          90,
+          43,
+          54
+        ],
+        [
+          395,
+          90,
+          51,
+          55
+        ],
+        [
+          447,
+          90,
+          43,
+          54
+        ]
+      ],
+      "foregroundSHA256": "6fcaf68e82c2e623171db15eb8bd0143a879f0bc4395d3c20150435aac475730",
+      "originalLetteringMaskSHA256": "b8bc653f985b0924e196d962967ce70efd5a0d6182b2d6f095326a1559a5bd52",
+      "deterministicLetteringBounds": [
+        81,
+        90,
+        491,
+        145
+      ]
+    },
+    {
+      "name": "combinations/covers/white-tee--black-cargos--tucked",
+      "path": "editorial/brand/v1/white-tee--black-cargos--tucked.webp",
+      "source": {
+        "path": "public/editorial/combinations/covers/white-tee--black-cargos--tucked.webp",
+        "sha256": "4d7841b996350aa6826260bf90767b87082f23cb284512be79ea81a93eee241f"
+      },
+      "sha256": "3707e8510bc9c641842ff7cae4f276df311ca19c3f552906635cbf027669a838",
+      "width": 600,
+      "height": 800,
+      "wordRegion": [
+        84,
+        87,
+        542,
+        155
+      ],
+      "outsideRegionDifferingPixels": 0,
+      "sourceGlyphs": [
+        [
+          88,
+          90,
+          54,
+          64
+        ],
+        [
+          205,
+          90,
+          54,
+          62
+        ],
+        [
+          380,
+          90,
+          48,
+          62
+        ],
+        [
+          488,
+          90,
+          48,
+          62
+        ],
+        [
+          146,
+          91,
+          58,
+          61
+        ],
+        [
+          259,
+          91,
+          65,
+          61
+        ],
+        [
+          327,
+          91,
+          52,
+          61
+        ],
+        [
+          431,
+          91,
+          57,
+          62
+        ]
+      ],
+      "foregroundSHA256": "244636ec21b4489f807a5f7f12155c19f94d3738934527669fe333ef5e4f37eb",
+      "originalLetteringMaskSHA256": "6fdee82b567880613b80007f241c0e7e99151b036c6141d050f74610b2f225d7",
+      "deterministicLetteringBounds": [
+        89,
+        89,
+        538,
+        153
+      ]
+    },
+    {
+      "name": "combinations/covers/white-tee--black-cargos--untucked",
+      "path": "editorial/brand/v1/white-tee--black-cargos--untucked.webp",
+      "source": {
+        "path": "public/editorial/combinations/covers/white-tee--black-cargos--untucked.webp",
+        "sha256": "369ea0d114734c137d3affb8be35b1c9e4d404fe99a321706303d74fa33ed6ce"
+      },
+      "sha256": "04d266d79c4a383700b531cabf376a0f3125cfffc5accf7b37e836707766bf93",
+      "width": 600,
+      "height": 800,
+      "wordRegion": [
+        84,
+        87,
+        542,
+        153
+      ],
+      "outsideRegionDifferingPixels": 0,
+      "sourceGlyphs": [
+        [
+          88,
+          87,
+          55,
+          65
+        ],
+        [
+          146,
+          88,
+          59,
+          62
+        ],
+        [
+          205,
+          88,
+          54,
+          62
+        ],
+        [
+          260,
+          88,
+          65,
+          62
+        ],
+        [
+          327,
+          88,
+          53,
+          62
+        ],
+        [
+          381,
+          88,
+          48,
+          62
+        ],
+        [
+          432,
+          88,
+          56,
+          63
+        ],
+        [
+          489,
+          88,
+          48,
+          62
+        ]
+      ],
+      "foregroundSHA256": "976ca3183c344b702ebb769bf651497958b3c4abaf1ccd15a18d9f74e7c73543",
+      "originalLetteringMaskSHA256": "8026055d7f278ee97c527daeac72f1f4b0764d15dbd615f01278b0d024f26e96",
+      "deterministicLetteringBounds": [
+        89,
+        89,
+        538,
+        151
+      ]
+    },
+    {
+      "name": "combinations/covers/white-tee--blue-jeans--charcoal",
+      "path": "editorial/brand/v1/white-tee--blue-jeans--charcoal.webp",
+      "source": {
+        "path": "public/editorial/combinations/covers/white-tee--blue-jeans--charcoal.webp",
+        "sha256": "b0a36df811920813fc27687a23f20f032a5a32fcc5edd64b1ecb52b881a3cb1f"
+      },
+      "sha256": "40a0916d0a5c0bb95f776104bcddb810327878748f1d1c3de037ab896feb062e",
+      "width": 600,
+      "height": 800,
+      "wordRegion": [
+        83,
+        89,
+        493,
+        149
+      ],
+      "outsideRegionDifferingPixels": 0,
+      "sourceGlyphs": [
+        [
+          87,
+          91,
+          49,
+          56
+        ],
+        [
+          142,
+          92,
+          18,
+          54
+        ],
+        [
+          158,
+          91,
+          76,
+          55
+        ],
+        [
+          244,
+          92,
+          38,
+          50
+        ],
+        [
+          279,
+          92,
+          18,
+          54
+        ],
+        [
+          305,
+          92,
+          42,
+          54
+        ],
+        [
+          350,
+          92,
+          42,
+          54
+        ],
+        [
+          396,
+          92,
+          46,
+          55
+        ],
+        [
+          446,
+          92,
+          43,
+          54
+        ]
+      ],
+      "foregroundSHA256": "a39a352173503ebd728b9ec7980f0f804d868d8af0193ba1289a99bd834dc0ff",
+      "originalLetteringMaskSHA256": "fdae8eb583cb07baf32c5c1b828c8649faeee34718b512240be89dd2cf7535e7",
+      "deterministicLetteringBounds": [
+        88,
+        92,
+        489,
+        147
+      ]
+    },
+    {
+      "name": "combinations/covers/white-tee--blue-jeans--light-olive",
+      "path": "editorial/brand/v1/white-tee--blue-jeans--light-olive.webp",
+      "source": {
+        "path": "public/editorial/combinations/covers/white-tee--blue-jeans--light-olive.webp",
+        "sha256": "b7bf1fdb0fb255986a9feebb924dc3c807e2f4ce638f243f69eeefe2cbd729d9"
+      },
+      "sha256": "1fc5864dc2188f98875f0a744fad0d0abf2db40036354673315bf7fa9d2a2f75",
+      "width": 600,
+      "height": 800,
+      "wordRegion": [
+        83,
+        87,
+        493,
+        147
+      ],
+      "outsideRegionDifferingPixels": 0,
+      "sourceGlyphs": [
+        [
+          86,
+          88,
+          50,
+          57
+        ],
+        [
+          242,
+          90,
+          26,
+          49
+        ],
+        [
+          303,
+          90,
+          45,
+          54
+        ],
+        [
+          350,
+          90,
+          41,
+          54
+        ],
+        [
+          395,
+          90,
+          50,
+          55
+        ],
+        [
+          446,
+          90,
+          43,
+          54
+        ]
+      ],
+      "foregroundSHA256": "92d53b470b9b6c9d1c6c321e7f02cda2159deb44fc60de2f5056159a7a3d1b56",
+      "originalLetteringMaskSHA256": "fe1ede640932c77765e545c29ed5c32f9b8f1c203ce235de97339908e900232c",
+      "deterministicLetteringBounds": [
+        88,
+        90,
+        489,
+        145
+      ]
+    },
+    {
+      "name": "combinations/covers/white-tee--blue-jeans--tucked",
+      "path": "editorial/brand/v1/white-tee--blue-jeans--tucked.webp",
+      "source": {
+        "path": "public/editorial/combinations/covers/white-tee--blue-jeans--tucked.webp",
+        "sha256": "2ae9f2f9a1e7bd5f095c197d442309b766bff7c62f3a7d2b3ed65e9bc131b805"
+      },
+      "sha256": "e8499deb32ee738eea43f0f90bc30253ff7b8ba1d557a4f9611ee3d763ea2ba0",
+      "width": 600,
+      "height": 800,
+      "wordRegion": [
+        72,
+        87,
+        535,
+        155
+      ],
+      "outsideRegionDifferingPixels": 0,
+      "sourceGlyphs": [
+        [
+          81,
+          89,
+          55,
+          65
+        ],
+        [
+          140,
+          90,
+          58,
+          62
+        ],
+        [
+          198,
+          90,
+          44,
+          62
+        ],
+        [
+          253,
+          90,
+          66,
+          62
+        ],
+        [
+          322,
+          90,
+          52,
+          62
+        ],
+        [
+          375,
+          90,
+          48,
+          62
+        ],
+        [
+          426,
+          90,
+          57,
+          63
+        ],
+        [
+          483,
+          90,
+          48,
+          62
+        ]
+      ],
+      "foregroundSHA256": "cfd9bc746c3f9baa5b0b928b1bb306c460a550b294fa4520828f2e85c5bd423f",
+      "originalLetteringMaskSHA256": "4df06e768b3944309592ed5a13daa756fc2480a6df9128a026e2c1e00ba443f2",
+      "deterministicLetteringBounds": [
+        77,
+        89,
+        531,
+        153
+      ]
+    },
+    {
+      "name": "combinations/covers/white-tee--blue-jeans--untucked",
+      "path": "editorial/brand/v1/white-tee--blue-jeans--untucked.webp",
+      "source": {
+        "path": "public/editorial/combinations/covers/white-tee--blue-jeans--untucked.webp",
+        "sha256": "ee9331f54702c4d83eca94475f08709cfe70b952303c74fbd9d2cba66834e995"
+      },
+      "sha256": "c70ea128a55af340b3401322c9bd04f9ebec813c2f28fd4d6d047c6abfc33d88",
+      "width": 600,
+      "height": 800,
+      "wordRegion": [
+        72,
+        87,
+        535,
+        153
+      ],
+      "outsideRegionDifferingPixels": 0,
+      "sourceGlyphs": [
+        [
+          79,
+          87,
+          57,
+          65
+        ],
+        [
+          253,
+          88,
+          32,
+          62
+        ],
+        [
+          323,
+          88,
+          53,
+          62
+        ],
+        [
+          376,
+          88,
+          47,
+          62
+        ],
+        [
+          426,
+          88,
+          56,
+          63
+        ]
+      ],
+      "foregroundSHA256": "df66b2b92852bc8c2e697e8f3f91d5711bd4b9c46a12adaa7f14e90198c634af",
+      "originalLetteringMaskSHA256": "8d7c38693f597832c4097e42e441038951e58cf49111a327bcb6ffba9dc59217",
+      "deterministicLetteringBounds": [
+        77,
+        89,
+        531,
+        151
+      ]
+    }
+  ]
+}

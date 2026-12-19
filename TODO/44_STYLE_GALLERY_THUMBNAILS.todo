@@ -1,0 +1,23 @@
+# Owner-selected style overview photographs
+
+Status: DONE
+Milestone: Distinct Skater and full-sleeve front cards using the specified existing photographs
+Dependencies: Existing clean editorial assets and style-first gallery
+Purpose: Replace the two white-led family overviews with the owner's explicit choices without changing variant controls, worn outfits or saved preferences.
+Tasks:
+- Use sand long sleeves under charcoal with black cargos for the Skater overview.
+- Use lilac long sleeves with black cargos for the Full-sleeve casual overview.
+- Retain white waffle over lilac and blue denim in the existing Skater denim option.
+- Make overview choices explicit presentation metadata, independent of mutable variant and outfit state.
+- Verify isolation, browsing/reload behavior and local delivery; maintain source documentation and actual issue/Project mirror.
+Acceptance criteria:
+- The two front cards use the exact corresponding existing clean editorial assets.
+- Browsing other shirt/outer choices, applying white full sleeves and reloading do not replace the authored overview photographs.
+- The white-over-lilac denim option retains its existing accurate image and selection semantics.
+- No new garment, generated art, assessment, private-key migration or public release is inferred.
+Completion evidence: Candidate build/62 domain/full98 Edge cases pass. The three supplied PNGs are pixel-identical to their existing decoded clean assets. Exact three-file promotion and the original5173 focused case pass. Following the expanded-layout promotion, root build/62 domain and six live5173 photo/layout cases pass. The first new test incorrectly assumed the current charcoal layer selected the white-denim preset; it now explicitly selects that existing option instead of changing restored outfit behavior. No public release or owner acceptance is inferred.
+Completion log:
+- 2026-12-18,14:03 IST - Owner supplies exact Skater and Full-sleeve casual front images and retains the white-over-lilac image as a Skater denim option.
+- 2026-12-18,14:31 IST - Exact photographs delivered locally; final root/live checks pass. Preserve the separate representative/variant boundary and corrected fixture.
+
+GitHub issue: https://github.com/Zanark/Valet-de-chambre/issues/43

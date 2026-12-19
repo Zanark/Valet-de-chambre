@@ -159,7 +159,7 @@ test('untucked Henley has its own image, rating and save and survives diary, cal
     await click(page, card); await click(page, page.locator('#combination-preview'));
     await expect(current(page)).toHaveAttribute('data-personal-rating', `${base}${index ? '--untucked' : ''}`);
     await expect(page.locator('#look-photo img')).toHaveAttribute('src',
-      new RegExp(`combinations/covers/${base}--${index ? 'untucked' : 'tucked'}\\.webp`));
+      new RegExp(`editorial/brand/v1/${base}--${index ? 'untucked' : 'tucked'}\\.webp`));
     await click(page, current(page)); await rate(page, index ? 5 : 1);
     await click(page, page.locator('#save-look'));
   }
@@ -234,7 +234,7 @@ test('confirmed charcoal half sleeves keep their owned score, rating and diary s
   await expect(card.locator('.fashion-score')).toHaveAttribute('data-score-basis', 'owned');
   const image = await card.locator('img').getAttribute('src');
   await click(page, page.locator('#combination-preview'));
-  await expect(page.locator('#look-photo img')).toHaveAttribute('src', /covers\/charcoal-half-sleeve--blue-jeans--untucked\.webp\?v=[a-f0-9]{12}$/);
+  await expect(page.locator('#look-photo img')).toHaveAttribute('src', /brand\/v1\/charcoal-half-sleeve--blue-jeans--untucked\.webp\?v=[a-f0-9]{12}$/);
   await expect(current(page)).toHaveAttribute('data-personal-rating', key);
   await click(page, current(page)); await rate(page, 5);
   await click(page, page.locator('#save-look'));
@@ -248,7 +248,7 @@ test('confirmed charcoal half sleeves keep their owned score, rating and diary s
   await expect(current(page)).toHaveAttribute('data-personal-rating', key);
   await click(page, card);
   await click(page, page.locator('#combination-preview'));
-  await expect(page.locator('#look-photo img')).toHaveAttribute('src', /covers\/charcoal-half-sleeve--blue-jeans--tucked\.webp\?v=[a-f0-9]{12}$/);
+  await expect(page.locator('#look-photo img')).toHaveAttribute('src', /brand\/v1\/charcoal-half-sleeve--blue-jeans--tucked\.webp\?v=[a-f0-9]{12}$/);
   await expect(current(page)).toHaveAttribute('data-personal-rating', tuckedKey!);
   await click(page, current(page)); await rate(page, 1);
   await click(page, page.locator('#save-look'));
@@ -289,7 +289,7 @@ test('confirmed charcoal half sleeves keep their owned score, rating and diary s
     look.mode === 'short' && !look.fashionAssessment.reference)).toBe(true);
   expect(owned.filter((look: { artworkAvailable: boolean }) => !look.artworkAvailable)).toHaveLength(6);
   expect(owned.filter((look: { artworkAvailable: boolean }) => !look.artworkAvailable)
-    .every((look: { fashionAssessment: unknown }) => look.fashionAssessment === null)).toBe(true);
+    .every((look: { fashionAssessment: { reference: boolean } }) => look.fashionAssessment?.reference === false)).toBe(true);
   await page.getByRole('button', { name: 'Close export', exact: true }).click();
   await page.reload(); await enter(page); await page.locator('[data-nav=saved]').click();
   await expect(page.locator(`#saved-grid button[data-personal-rating="${key}"]`)).toContainText('5/5');
@@ -319,7 +319,7 @@ test('shared pictures keep separate personal ratings and private backups validat
   await click(page, page.locator('#save-look')); await page.locator('[data-nav=saved]').click();
   const other = page.locator(`.saved-card button[data-personal-rating="${charcoal}"]`);
   await expect(other).toContainText('Rate outfit');
-  expect(image).toMatch(/covers\/grey-ribbed--black-cargos--charcoal\.webp\?v=[a-f0-9]{12}$/);
+  expect(image).toMatch(/brand\/v1\/grey-ribbed--black-cargos--charcoal\.webp\?v=[a-f0-9]{12}$/);
   await expect(other.locator('xpath=ancestor::article').locator('img')).toHaveAttribute('src', /editorial\/grey-ribbed--black-cargos--charcoal\.webp\?v=[a-f0-9]{12}$/);
   await click(page, other); await rate(page, 4);
   await page.locator('[data-nav=tools]').click();

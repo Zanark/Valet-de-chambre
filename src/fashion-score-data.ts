@@ -1,11 +1,11 @@
 import type { ShortSleeveColor } from './wardrobe';
 
 export const scoreEdition = {
-  version: 'valet-fashion-v8-white-waffle-editorials',
-  reviewed: '2026-12-18',
+  version: 'valet-fashion-v9-context-and-colour',
+  reviewed: '2026-12-19',
   reviewer: 'Copilot / gpt-6.1-sol',
-  evidence: 'The owner supplied a white waffle half sleeve, confirmed all supplied half sleeves have waffle texture, and requested white over lilac for the blue-denim gallery lead instead of dark tops over denim. Exactly that new layer and four standalone white hem/trouser options receive new authored assessments; historical component points remain unchanged. Paired clean/cover scenes use a distinct fictional Indian adult model per style family. Application qualification and deployment observation remain owner-deferred. Set lighting, scenery, typography and model appearance earn no points. No exact garment reconstruction or actual-wear fit evidence.',
-  source: 'Historical component reviews originate in f44213d45f98a0f2b8a7d0b3ae62e4013d732b7f and later hem/cloth corrections. editorial-scenes.json records the earlier 52 rooms; editorial-covers.json records 57 recreated clean/cover pairs, including five new white-waffle compositions. Earlier points remain unchanged; four standalone white hem/trouser reviews and one white-over-lilac denim review are new subjective assessments. Models, sets and typography earn no points. No personal rating or saved key is migrated.',
+  evidence: 'Metadata-led reassessment of every current supported composition and hem, including held and historical reference identities and all five owned trouser colours. No new image inspection or personal skin/fit assessment. The casual edit now explicitly reserves cocoa brown with washed blue after the owner correction; research does not establish a universal incompatibility. Each numeric tuple is authored, not generated from RGB distance, an old score, a skin label or a hidden penalty. Equal scores can remain after reconsideration. Missing artwork remains missing.',
+  source: 'Current reviews are currentReviewRows below; the preceding v8 tables remain historical audit data, not active results. Sources and contextual synthesis: src/colour-guide.ts and docs/COLOUR-GUIDE.md. Permanent Style capsule/tailoring/formality articles, Healthline undertone guidance and the explicitly limited MR PORTER indexed extract inform the explanation, not numerical truth. Existing illustration identities, recommendation ranks, eligibility and private ratings are unchanged.',
 } as const;
 
 export const scoreRubric = [
@@ -22,6 +22,7 @@ type Pair = { black: Entry; denim: Entry };
 type Eight<T> = readonly [T, T, T, T, T, T, T, T];
 type HistoricalColor = Exclude<ShortSleeveColor, 'light-olive' | 'cloud-white'>;
 
+// Retained v8 assessments; active v9 assessments are currentReviewRows below.
 export const whiteLilacDenimReview: Entry = [[27, 16, 18, 14, 13],
   'White waffle makes the outer a light focal field rather than the dark-over-denim combination the owner dislikes. Lilac long sleeves introduce a restrained accent, with washed blue continuing the cool palette. The pale fields have limited value separation; the fine waffle surface and sleeve layering supply structure without a loud print. An oversized outer and wide-leg jeans read as relaxed skater styling, but actual layer bulk, sleeve length and fit are unknown. This is an authored assessment, not an inferred personal rating; the set, pose and model earn no points.'];
 
@@ -279,4 +280,408 @@ export const layeredReviews: Record<HistoricalColor, { black: Eight<Rating>; den
       'Grey over grey retains cuff texture but erases much of the sleeve/torso value boundary; the extra layer has limited visual payoff.',
     ],
   },
+};
+
+export const reviewBottomOrder = ['black-cargos', 'blue-jeans', 'deep-charcoal-cargos', 'olive-cargos', 'light-grey-jeans'] as const;
+type ReviewBottom = typeof reviewBottomOrder[number];
+type CurrentRow = readonly [
+  readonly [Rating | null, Rating | null, Rating | null, Rating | null, Rating | null],
+  string,
+  Partial<Record<ReviewBottom, string>>?,
+];
+
+// Column order is reviewBottomOrder. Every tuple is an authored whole-outfit
+// judgment; no column is calculated from another trouser's assessment.
+export const currentReviewRows: Record<string, CurrentRow> = {
+  'long:charcoal:tucked': [
+    [[20,7,16,7,6],[23,12,16,8,8],[20,6,16,7,6],[24,12,16,8,10],[25,17,16,8,10]],
+    'Smooth charcoal keeps the upper field quiet. A tuck articulates the waist, but cannot create missing colour or surface hierarchy; actual blousing and shirt length are unknown.',
+  ],
+  'long:white:tucked': [
+    [[28,19,17,10,12],[27,17,17,10,12],[28,18,17,10,12],[28,17,17,10,13],[25,11,16,10,10]],
+    'Cloud white supplies a light upper focal field. Tucking clarifies the waistband without making a relaxed crew neck formal; smooth fabric gives limited texture and fit is not verified.',
+  ],
+  'long:sand:tucked': [
+    [[27,18,17,10,13],[29,17,17,11,13],[27,16,17,10,12],[24,12,16,10,10],[26,14,17,10,11]],
+    'Golden sand is lighter and more yellow than the cocoa Henley. Its warm field can lead over a quieter base, but neighbouring earth tones or pale trousers reduce separation. Tucked bulk is unknown.',
+  ],
+  'long:lilac:tucked': [
+    [[27,18,16,9,12],[23,10,16,8,9],[27,17,16,9,12],[22,13,16,9,9],[23,10,16,9,9]],
+    'Lilac is a soft cool accent, not inherently unsuitable on deeper skin. A tucked waistband gives structure; the smooth pale surface still needs a deliberate value hierarchy and actual fit check.',
+  ],
+  'long:red:tucked': [
+    [[28,18,17,11,14],[27,16,17,10,13],[28,17,17,11,13],[23,13,16,10,10],[27,17,17,10,13]],
+    'Brick red should lead rather than share equal emphasis with another coloured field. The tuck frames the waist; strong colour and cargo detail can compete, and physical fabric and fit are unknown.',
+  ],
+  'long:brown:tucked': [
+    [[24,12,16,13,11],[22,13,16,10,4],[24,10,16,13,10],[25,12,16,12,11],[26,16,16,13,12]],
+    'Cocoa waffle and a Henley neckline bring tactile casual character, not tailored elegance. Tucking exposes the waistband but can gather textured cloth. Unknown real drape prevents a fit claim.',
+    { 'blue-jeans': 'Cocoa plus washed blue is conditional in this casual edit: the requested palette preference outweighs the old texture-led92. This65 is not evidence that brown/blue cannot work elsewhere; a suit/shirt example is a different outfit.' },
+  ],
+  'long:olive:tucked': [
+    [[27,16,17,13,13],[27,16,17,12,12],[26,14,17,12,12],[23,9,16,12,9],[27,17,17,12,12]],
+    'This dark olive ribbed long sleeve is a withdrawn historical reference, not inventory. Fine ribs give quiet structure, while similar earth-coloured fields need a clearer waist boundary. Actual fit is unknown.',
+  ],
+  'long:grey:tucked': [
+    [[27,18,17,13,12],[23,10,16,9,8],[27,17,17,12,12],[26,15,17,12,12],[22,7,16,11,8]],
+    'Pale silver ribs provide fine texture without a vivid hue. Tucking offers a waist break, but close pale fields remain low-definition; surface detail is not an automatic cure for that tradeoff.',
+  ],
+  'long:charcoal:untucked': [
+    [[20,7,15,7,7],[23,12,16,8,9],[20,6,15,7,7],[24,12,16,8,10],[25,16,16,8,10]],
+    'An untucked hem keeps smooth charcoal relaxed, but similar dark fields can merge. Contrast elsewhere can clarify the free outline; exact hem length and wide-leg balance remain unverified.',
+  ],
+  'long:white:untucked': [
+    [[28,19,17,10,12],[27,17,16,10,12],[28,18,17,10,12],[28,17,17,10,13],[25,11,16,10,10]],
+    'The free white hem creates an easy casual upper field with little competing detail. It must not swallow the trouser structure; close light values and unknown garment length limit certainty.',
+  ],
+  'long:sand:untucked': [
+    [[27,18,17,10,13],[29,17,16,11,13],[27,16,17,10,12],[24,12,16,10,10],[26,14,16,10,11]],
+    'Muted sand can be one warm focal field with a free upper-hip hem. Pale or earthy neighbours soften that boundary; a relaxed shirt and broad trousers need a real length check, not an assumed fit benefit.',
+  ],
+  'long:lilac:untucked': [
+    [[27,18,16,9,12],[23,10,15,8,9],[27,17,16,9,12],[22,13,15,9,9],[23,10,15,9,9]],
+    'A hanging lilac hem supports soft casual dressing but adds no missing colour depth. Pale lower fields reduce its outline; actual shirt length and the desired degree of softness need checking.',
+  ],
+  'long:red:untucked': [
+    [[28,18,17,11,14],[27,16,16,10,13],[28,17,17,11,13],[23,13,16,10,10],[27,17,16,10,13]],
+    'An untucked brick-red top supplies one clear accent. Keep its actual hem from concealing useful trouser detail; a coloured base or broad volume on both halves makes the composition less restrained.',
+  ],
+  'long:brown:untucked': [
+    [[24,12,17,13,12],[22,13,17,10,4],[24,10,17,13,11],[25,12,17,12,12],[26,16,17,13,12]],
+    'Cocoa waffle and the short Henley placket retain rugged casual character with the hem worn out. Texture is a strength, not a reason to ignore the full palette or unknown real hem length.',
+    { 'blue-jeans': 'The brown/washed-blue casual reservation now makes this66 conditional rather than an automatic92. Wearing the hem out supports casual coherence but does not erase the stated palette preference. Brown/blue tailoring is a separate example.' },
+  ],
+  'long:grey:untucked': [
+    [[27,18,17,13,12],[23,10,15,9,8],[27,17,17,12,12],[26,15,16,12,12],[22,7,15,11,8]],
+    'Fine silver ribs give a free casual hem tactile detail. They cannot guarantee definition against another pale field; keeping the line simple and checking real length matters more than a generated pose.',
+  ],
+  'owned-short:charcoal:untucked': [
+    [[24,11,17,13,12],[26,16,17,13,12],[23,8,17,13,11],[26,13,17,13,12],[27,18,17,13,12]],
+    'The owned charcoal oversized tee has fine waffle and a V collar seam, not a V-neck opening. A free untucked hem and relaxed lower shape are coherent; close values can still obscure the waist and actual drape is unknown.',
+  ],
+  'owned-short:charcoal:tucked': [
+    [[24,13,17,13,12],[26,17,17,13,12],[23,10,16,13,11],[26,14,16,13,12],[27,18,16,13,12]],
+    'Fine charcoal waffle and crossed collar stitching keep one quiet upper field. A visible waistband makes tucked blousing legible, but interrupted tee length and real oversized-cloth bulk are tradeoffs, not automatic tuck bonuses.',
+  ],
+  'owned-short:olive:untucked': [
+    [[27,16,17,13,13],[28,17,17,13,13],[27,14,17,13,12],[23,9,17,13,10],[28,17,17,13,13]],
+    'Muted khaki olive, fine waffle and crossed collar stitching give the free oversized tee restrained utility character. This is not the cocoa Henley colour; similar earth tones can merge and actual length is unknown.',
+  ],
+  'owned-short:olive:tucked': [
+    [[27,17,16,13,13],[28,18,16,13,13],[27,15,16,13,12],[23,11,16,13,10],[28,18,16,13,13]],
+    'Tucked khaki-olive waffle exposes the waistband and creates blousing. That improves articulation, not necessarily the relaxed silhouette; similar earthy depths and unknown fabric bulk remain limitations.',
+  ],
+  'owned-short:white:untucked': [
+    [[28,19,17,14,12],[27,17,17,14,12],[28,18,17,14,12],[28,17,17,14,13],[25,11,17,13,10]],
+    'White fine waffle and small crossed collar stitching add quiet texture to a free oversized silhouette. A light upper field need not be vivid to lead; pale trousers soften the boundary and actual hem length remains unknown.',
+  ],
+  'owned-short:white:tucked': [
+    [[28,19,16,14,12],[27,18,16,14,12],[28,18,16,14,12],[28,18,16,14,13],[25,12,16,13,10]],
+    'A visible waistband sharpens the tucked white waffle boundary without making it tailored clothing. Oversized cloth can gather at the waist, and pale lower fields remain softer than dark ones; fit is not verified.',
+  ],
+  'reference-short:charcoal': [
+    [[20,7,17,8,7],[24,13,17,10,10],[20,6,17,8,7],[24,12,17,9,10],[25,17,17,9,10]],
+    'A plain charcoal reference tee gives relaxed proportions but no confirmed waffle texture. Dark tonal dressing can be intentional; weak waist separation and unknown construction make this a provisional assessment.',
+  ],
+  'reference-short:white': [
+    [[28,19,18,11,12],[27,17,18,11,12],[28,18,18,11,12],[28,17,18,11,13],[25,11,17,10,10]],
+    'The historical white tee reference makes a simple light upper field. Material and ownership are unconfirmed, so it cannot borrow the owned white waffle texture; pale neighbours have less definition.',
+  ],
+  'reference-short:sand': [
+    [[27,18,18,10,13],[28,17,18,11,13],[27,16,18,10,12],[24,12,17,10,10],[26,14,17,10,11]],
+    'A muted golden-sand reference tee offers a warm focal field and relaxed shape. It is not the cocoa Henley; similar earth tones or light values need care and no personal fit is established.',
+  ],
+  'reference-short:lilac': [
+    [[27,18,17,10,12],[23,10,17,9,9],[27,17,17,10,12],[22,13,17,9,9],[23,10,17,9,9]],
+    'The lilac reference is a soft accent with unconfirmed surface detail. A clear darker frame gives it definition; soft lower fields make it a quieter, conditional choice rather than a universal clash.',
+  ],
+  'reference-short:red': [
+    [[28,18,18,11,14],[27,16,18,11,13],[28,17,18,11,13],[23,13,17,10,10],[27,17,18,11,13]],
+    'Brick red supplies the reference outfit with a dominant warm field. Other coloured areas can compete; actual fabric, fit and ownership remain unconfirmed rather than earning statement points by assumption.',
+  ],
+  'reference-short:brown': [
+    [[24,10,17,9,9],[22,13,17,9,4],[24,8,17,9,9],[25,12,17,10,10],[26,16,17,10,11]],
+    'The plain brown short-sleeve reference cannot borrow the owned long Henley waffle. A warm torso can be deliberate, but low separation and the casual washed-blue reservation make the whole context important.',
+    { 'blue-jeans': 'This65 is conditional in the requested casual edit. General brown/blue compatibility is documented, but does not justify a high score for this unconfirmed plain tee and washed denim.' },
+  ],
+  'reference-short:olive': [
+    [[27,15,18,11,13],[27,16,18,11,12],[26,13,18,10,12],[23,8,17,10,9],[27,17,18,11,12]],
+    'A darker olive reference tee supports muted utility dressing. This colour is not the separately owned khaki-olive waffle; similar green fields have little separation and actual construction is unconfirmed.',
+  ],
+  'reference-short:grey': [
+    [[27,18,18,11,12],[23,10,17,9,9],[27,17,18,11,12],[26,15,18,10,12],[22,7,17,9,8]],
+    'A plain pale-grey reference creates a quiet upper field. It has no confirmed ribs, and another pale field can erase the focal hierarchy; ownership and actual fit remain unconfirmed.',
+  ],
+  'layered:charcoal:charcoal': [
+    [[20,7,17,10,7],[23,12,17,11,9],[20,6,17,10,7],[24,11,17,10,10],[25,16,17,11,11]],
+    'The owned charcoal waffle outer covers smooth charcoal, so matching dark sleeves hide the reason for layering. Fine outer texture helps but cannot guarantee a clear boundary; real double-tee bulk is unknown.',
+  ],
+  'layered:charcoal:white': [
+    [[28,19,18,11,14],[27,18,18,12,13],[28,18,18,11,13],[27,16,18,11,12],[25,13,17,11,10]],
+    'The historical plain white outer frames charcoal sleeves graphically. The light torso leads but hides the inner front; it is not the owned white waffle and actual layering bulk remains unconfirmed.',
+  ],
+  'layered:charcoal:sand': [
+    [[27,18,18,11,13],[28,17,18,12,13],[27,16,18,11,12],[24,12,17,10,10],[26,15,18,11,11]],
+    'Warm sand leads inside a dark charcoal sleeve frame. This gives the reference outer a clear role, but similar earth or pale trouser fields need care and hidden inner material earns no extra texture credit.',
+  ],
+  'layered:charcoal:lilac': [
+    [[25,17,17,10,12],[23,12,17,10,10],[25,16,17,10,11],[21,12,16,10,8],[23,11,17,10,9]],
+    'A lilac reference torso and dark sleeves give a readable pastel frame. The palette needs a quiet base; an extra coloured or similarly pale field can distract, and material and actual bulk are unknown.',
+  ],
+  'layered:charcoal:red': [
+    [[26,15,18,10,13],[25,14,18,11,12],[26,14,18,10,12],[22,11,17,10,9],[26,17,18,11,12]],
+    'Brick red is the clear reference torso accent between dark sleeves. Another coloured area competes more easily than a neutral; the inner is mostly concealed and garment weight is unconfirmed.',
+  ],
+  'layered:charcoal:brown': [
+    [[23,9,17,9,9],[21,12,17,9,5],[23,8,17,9,8],[24,10,17,10,9],[25,15,17,10,10]],
+    'A plain brown reference outer and charcoal sleeves have a heavy, close-depth upper field. The added tee has limited visible payoff; brown with washed blue also remains conditional in this casual edit.',
+  ],
+  'layered:charcoal:olive': [
+    [[24,11,18,10,11],[25,14,18,11,11],[24,10,18,10,10],[22,8,17,10,8],[26,16,18,11,12]],
+    'Dark olive reference cloth and charcoal sleeves keep utility colours quiet but close in value. A second green field can weaken hierarchy; neither unconfirmed outer texture nor actual fit is assumed.',
+  ],
+  'layered:charcoal:grey': [
+    [[27,18,18,11,13],[25,16,18,11,12],[27,17,18,11,12],[26,14,18,11,12],[23,10,17,10,9]],
+    'Pale-grey reference cloth outlines the charcoal sleeves without a strong hue contest. Its plain surface cannot borrow ribbing; a similarly pale lower field makes the composition less decisive.',
+  ],
+  'layered:white:charcoal': [
+    [[28,19,19,12,13],[27,18,19,13,13],[28,18,19,12,13],[27,16,19,12,12],[27,17,18,12,12]],
+    'Owned charcoal waffle over white gives the preferred half-over-full silhouette a crisp sleeve outline. The outer texture is known, but two layers plus relaxed trousers still need real length and bulk checks.',
+  ],
+  'layered:white:white': [
+    [[25,14,17,10,10],[25,13,17,11,10],[25,13,17,10,10],[26,14,17,10,11],[22,7,16,10,8]],
+    'A historical white reference outer on white sleeves is clean but largely erases the visible layering boundary. Extra cloth is not a silhouette bonus, and this outer has no confirmed waffle construction.',
+  ],
+  'layered:white:sand': [
+    [[28,18,19,11,14],[28,17,19,12,13],[28,17,19,11,13],[24,12,18,10,10],[26,13,18,11,11]],
+    'Muted sand has a clear lighter white sleeve frame. The warm torso should lead; another earth or pale field can soften that hierarchy, while unknown reference cloth and double-tee bulk limit certainty.',
+  ],
+  'layered:white:lilac': [
+    [[25,16,18,10,12],[23,11,18,10,10],[25,15,18,10,11],[21,11,17,10,8],[23,9,17,10,9]],
+    'Lilac and white form soft reference upper blocks. Darker trousers give the clearest outline; a third pale or coloured field reduces focus and the reference outer cannot claim owned texture.',
+  ],
+  'layered:white:red': [
+    [[28,18,19,11,14],[27,17,19,12,13],[28,17,19,11,13],[23,12,18,10,10],[27,17,19,11,13]],
+    'White sleeves give brick red one dominant reference torso field. The accent works best with quieter support; a coloured base can compete and actual layer weight remains unconfirmed.',
+  ],
+  'layered:white:brown': [
+    [[28,18,18,11,13],[23,15,18,10,5],[28,17,18,11,12],[25,13,18,11,11],[27,17,18,11,12]],
+    'White sleeves separate a plain brown reference torso from the face and frame the layer. Brown/washed-blue remains conditional for the casual brief; clear sleeves do not automatically make it an elegant tailored outfit.',
+  ],
+  'layered:white:olive': [
+    [[28,18,19,11,14],[27,17,19,12,13],[28,17,19,11,13],[23,10,18,10,9],[27,17,19,11,13]],
+    'White sleeves make a darker olive reference torso readable. Muted utility colour has purpose, but a second olive field can erase hierarchy; this is not the separately owned khaki waffle.',
+  ],
+  'layered:white:grey': [
+    [[25,14,18,10,11],[24,12,18,10,10],[25,13,18,10,10],[25,13,18,10,11],[22,7,17,10,8]],
+    'Pale-grey reference cloth and white sleeves keep the layer quiet but close in value. A matching pale base gives little outline; material and true double-tee comfort are not established.',
+  ],
+  'layered:sand:charcoal': [
+    [[28,18,19,12,13],[28,17,19,13,13],[28,17,19,12,12],[25,13,18,12,11],[28,17,19,12,12]],
+    'The owned charcoal waffle outer gives warm sand sleeves a controlled accent role. Much inner cloth is hidden, so the sleeve colour and outer texture must justify the layer; actual bulk is unknown.',
+  ],
+  'layered:sand:white': [
+    [[27,17,18,11,12],[27,16,18,12,12],[27,16,18,11,11],[24,12,17,10,10],[24,10,17,10,9]],
+    'White reference cloth over sand sleeves is a restrained light/warm layer. There is less upper depth than a dark outer, and another pale or earth field can leave the hierarchy unresolved.',
+  ],
+  'layered:sand:sand': [
+    [[25,12,17,10,10],[26,13,17,11,11],[25,11,17,10,9],[22,8,16,10,8],[25,12,17,10,10]],
+    'Sand on sand gives a consistent warm field but hides sleeve separation. Without a verified texture difference, the extra reference outer adds bulk rather than a clear layering purpose.',
+  ],
+  'layered:sand:lilac': [
+    [[20,12,17,9,9],[20,10,17,9,8],[20,11,17,9,8],[18,8,16,9,6],[20,9,16,9,7]],
+    'A lilac reference torso and sand sleeves make two soft coloured claims without a decisive lead. Another pale or earthy field complicates them; colour compatibility alone does not establish a coherent layered edit.',
+  ],
+  'layered:sand:red': [
+    [[24,14,18,10,11],[23,13,18,10,10],[24,13,18,10,10],[20,9,17,9,7],[24,15,18,10,11]],
+    'Brick red and golden sand share warmth, but torso and sleeves can compete. A quiet base helps; an additional earth colour needs more control than a colour-wheel shortcut or hidden inner texture can provide.',
+  ],
+  'layered:sand:brown': [
+    [[27,15,18,11,12],[22,13,18,10,5],[27,14,18,11,11],[24,10,17,11,9],[27,16,18,11,12]],
+    'A darker brown reference torso gives sand sleeves an earth-tone order. It relies on value difference, not matching dyes; washed-blue casual styling retains the requested reservation and true fabric is unconfirmed.',
+  ],
+  'layered:sand:olive': [
+    [[28,16,19,11,13],[28,16,19,12,13],[28,15,19,11,12],[23,9,17,10,8],[28,16,19,11,12]],
+    'Olive reference cloth and sand sleeves can express muted earth/utility layering. The sleeves provide the lighter break; another olive field can merge with the torso, and actual fit is not established.',
+  ],
+  'layered:sand:grey': [
+    [[26,16,18,11,12],[26,15,18,12,11],[26,15,18,11,11],[23,11,17,10,9],[23,9,17,10,8]],
+    'A pale-grey reference torso cools the sand sleeves. Neither upper field is very deep, so lower value separation matters; the outer has no confirmed rib texture and layers may feel bulky.',
+  ],
+  'layered:lilac:charcoal': [
+    [[26,18,19,12,13],[24,15,19,12,11],[26,17,19,12,12],[22,12,18,11,9],[25,16,19,12,11]],
+    'Owned charcoal waffle contains lilac in the sleeves, creating one controlled cool accent. A further coloured field can distract; texture is known but actual sleeve length and layered bulk are not.',
+  ],
+  'layered:lilac:white': [
+    [[25,16,18,10,12],[23,11,18,10,10],[25,15,18,10,11],[21,11,17,10,8],[22,8,17,10,8]],
+    'The historical white outer makes a soft lilac sleeve frame. These pale upper blocks have limited depth, especially with a pale base; it is not the separately owned white-waffle composition.',
+  ],
+  'layered:lilac:sand': [
+    [[20,12,17,9,9],[20,10,17,9,8],[20,11,17,9,8],[18,8,16,9,6],[19,8,16,9,7]],
+    'Sand reference cloth and lilac sleeves mix soft warm and cool blocks without a clear lead. Adding pale or green trousers makes the edit harder to resolve; unconfirmed material cannot supply an assumed bridge.',
+  ],
+  'layered:lilac:lilac': [
+    [[24,12,17,10,10],[23,10,17,10,9],[24,11,17,10,9],[21,10,16,9,8],[21,7,16,9,7]],
+    'Lilac on lilac is a deliberate pastel field but largely conceals the layer boundary. The reference outer adds little visible structure, and a pale base leaves weak focal hierarchy.',
+  ],
+  'layered:lilac:red': [
+    [[18,10,17,9,8],[18,9,17,9,7],[18,9,17,9,7],[16,7,16,8,5],[18,10,17,9,7]],
+    'Brick-red reference cloth and lilac sleeves ask for two different colour accents. Without a quiet upper anchor, a further coloured base feels busy; texture or a polished photograph cannot fix that composition automatically.',
+  ],
+  'layered:lilac:brown': [
+    [[21,13,17,10,10],[19,10,17,9,5],[21,12,17,10,9],[20,9,16,10,8],[22,13,17,10,9]],
+    'A brown reference torso and pastel lilac sleeves are a harder earth/cool split to unify. There is no confirmed material bridge; washed-blue casual styling adds the stated reservation rather than earning elegance points.',
+  ],
+  'layered:lilac:olive': [
+    [[22,14,18,10,11],[21,11,18,10,9],[22,13,18,10,10],[19,8,17,9,7],[22,13,18,10,10]],
+    'Olive reference cloth and lilac sleeves can be expressive, but the earth/pastel split needs intention. Another green or pale field weakens the simple-accent hierarchy; real cloth and fit are unknown.',
+  ],
+  'layered:lilac:grey': [
+    [[25,15,18,11,12],[23,10,18,10,9],[25,14,18,11,11],[22,11,17,10,9],[21,7,17,10,7]],
+    'Pale grey and lilac form a soft cool reference layer. Similar values make the sleeve boundary subtle, especially over a pale base; this can be intentional but is not a crisp-contrast default.',
+  ],
+  'layered:red:charcoal': [
+    [[28,18,19,12,13],[26,16,19,13,13],[28,17,19,12,12],[23,12,18,11,9],[27,17,19,12,12]],
+    'Owned charcoal waffle keeps brick red in the sleeves as one accent. The known outer texture gives quiet interest, but a coloured trouser can compete and real two-top bulk is not verified.',
+  ],
+  'layered:red:white': [
+    [[27,18,19,11,13],[26,16,19,12,12],[27,17,19,11,12],[22,12,18,10,9],[25,14,18,10,10]],
+    'White reference cloth gives red sleeves a clear graphic role. The sleeve accent is stronger than neutral layering, so a coloured lower field can become excessive; ownership and outer texture are unconfirmed.',
+  ],
+  'layered:red:sand': [
+    [[23,14,18,10,10],[22,12,18,10,9],[23,13,18,10,9],[19,8,17,9,6],[23,13,17,10,9]],
+    'Sand reference cloth and red sleeves keep warmth together but create two noticeable upper fields. Another earth colour makes the hierarchy harder; hidden inner surface and unknown reference fabric earn no extra credit.',
+  ],
+  'layered:red:lilac': [
+    [[18,11,17,9,8],[18,9,17,9,7],[18,10,17,9,7],[16,7,16,8,5],[18,9,17,9,7]],
+    'Lilac reference cloth and brick-red sleeves compete for colour attention without a quiet torso anchor. Adding a third coloured or pale field does not resolve that split; actual fabric is unconfirmed.',
+  ],
+  'layered:red:red': [
+    [[24,12,17,10,10],[23,11,17,11,9],[24,11,17,10,9],[20,9,16,9,7],[24,13,17,10,10]],
+    'Red on red can be a deliberate statement, but it hides the sleeve boundary and leaves little tonal relief. A second coloured base increases visual activity; this reference outer is not a known owned garment.',
+  ],
+  'layered:red:brown': [
+    [[24,13,18,11,11],[21,11,18,10,5],[24,12,18,11,10],[22,9,17,10,8],[25,14,18,11,11]],
+    'A brown reference torso and brick-red sleeves share earthy warmth but make a heavy upper half. Clearer values help; washed-blue casual styling is reserved in this edit and actual outer texture is unknown.',
+  ],
+  'layered:red:olive': [
+    [[22,13,18,10,10],[21,11,18,10,9],[22,12,18,10,9],[18,8,17,9,6],[23,13,18,10,10]],
+    'Olive reference cloth against red sleeves creates a pronounced two-colour statement. Neither fine detail nor another green field makes it restrained; it needs more intentional hierarchy than a neutral outer.',
+  ],
+  'layered:red:grey': [
+    [[27,17,19,11,13],[25,15,19,11,12],[27,16,19,11,12],[23,11,18,10,9],[24,11,18,10,9]],
+    'A pale-grey reference torso gives red sleeves a neutral frame. A quiet base helps preserve one accent; another pale field softens the layer shape and actual cloth and fit remain unknown.',
+  ],
+  'layered:brown:charcoal': [
+    [[24,11,18,13,11],[23,14,18,12,8],[24,10,18,13,10],[25,12,18,12,11],[26,16,18,13,12]],
+    'Owned charcoal waffle hides most of the brown Henley front; visible brown sleeves are a smaller accent than a whole brown torso. Two textured tops can add bulk, and washed blue remains a more cautious casual choice here.',
+  ],
+  'layered:brown:white': [
+    [[28,18,19,13,14],[25,15,19,12,9],[28,17,19,13,13],[26,14,18,12,12],[25,12,18,12,10]],
+    'A historical white outer frames the warm waffle sleeves clearly, but conceals the Henley front. A neutral torso moderates the brown accent; that does not make washed-blue casual dressing equivalent to tailored blue/brown.',
+  ],
+  'layered:brown:sand': [
+    [[28,16,19,13,13],[25,14,19,12,7],[28,15,19,13,12],[24,10,18,12,9],[28,16,19,13,12]],
+    'A sand reference torso and cocoa waffle sleeves make an earth-tone order with visible cuff texture. They hide the Henley neckline and can feel heavy; the washed-blue casual reservation still applies.',
+  ],
+  'layered:brown:lilac': [
+    [[21,13,17,11,10],[19,10,17,10,5],[21,12,17,11,9],[20,9,16,10,8],[22,12,17,11,9]],
+    'A lilac reference torso over cocoa waffle sleeves mixes pastel and earth without an obvious lead. Cuff texture helps but cannot unify every colour split, and the interesting Henley front is concealed.',
+  ],
+  'layered:brown:red': [
+    [[24,14,18,12,11],[21,11,18,11,6],[24,13,18,12,10],[21,9,17,11,8],[25,14,18,12,11]],
+    'Brick-red reference cloth and cocoa waffle sleeves share warmth but make a dense upper field. More coloured areas compete and the outer hides the Henley; actual double-texture bulk is unverified.',
+  ],
+  'layered:brown:brown': [
+    [[25,11,17,12,10],[21,11,17,10,4],[25,10,17,12,9],[24,9,17,11,8],[26,15,17,12,11]],
+    'Plain brown over brown waffle is tactile but close in value and hides the Henley front. More cloth is not an improvement by itself; brown with washed blue is especially conditional for this casual brief.',
+  ],
+  'layered:brown:olive': [
+    [[27,14,19,13,13],[24,13,19,12,8],[27,13,19,13,12],[22,8,17,12,8],[28,16,19,13,12]],
+    'Olive reference cloth and brown waffle sleeves share an earthy utility direction. Similar depths and a third earth field can become muddy; the brown accent is smaller than a torso but washed blue still needs care.',
+  ],
+  'layered:brown:grey': [
+    [[27,17,19,13,13],[25,14,19,12,9],[27,16,19,13,12],[26,13,18,12,11],[24,10,18,12,9]],
+    'A pale-grey reference torso frames warm waffle sleeves with value and surface contrast. The Henley front remains hidden and pale lower fields can dilute the frame; no fit or outer texture is assumed.',
+  ],
+  'layered:olive:charcoal': [
+    [[25,12,19,13,12],[26,15,19,13,12],[25,11,19,12,11],[22,8,18,12,8],[27,17,19,13,12]],
+    'Owned charcoal waffle and withdrawn olive-ribbed sleeves form a quiet historical utility study. Close upper depths need cuff texture to separate them; the withdrawn inner is not restored to inventory by this score.',
+  ],
+  'layered:olive:white': [
+    [[28,18,19,13,14],[27,17,19,13,13],[28,17,19,13,13],[23,10,18,12,9],[25,12,18,12,10]],
+    'A historical white outer frames withdrawn dark-olive ribbed sleeves. Most inner texture is concealed, and a similar green lower field weakens hierarchy; neither garment ownership nor real fit is inferred.',
+  ],
+  'layered:olive:sand': [
+    [[28,16,19,13,13],[28,16,19,13,13],[28,15,19,12,12],[23,9,18,12,8],[28,16,19,12,12]],
+    'A sand reference torso and withdrawn olive ribs make restrained earth layering with lighter sleeve contrast. Another green field can blur the structure; the score is historical/reference, not an owned recommendation.',
+  ],
+  'layered:olive:lilac': [
+    [[22,14,18,11,11],[21,11,18,11,9],[22,13,18,11,10],[19,8,17,10,7],[22,12,18,11,9]],
+    'Lilac reference cloth and withdrawn olive sleeves give an unusual pastel/earth split. It is less immediately unified than a neutral torso, and another olive field adds complexity rather than a skin-tone rule.',
+  ],
+  'layered:olive:red': [
+    [[22,13,18,11,10],[21,11,18,11,9],[22,12,18,11,9],[18,8,17,10,6],[23,13,18,11,10]],
+    'A red reference torso and withdrawn olive ribs both claim colour attention. Fine sleeve texture cannot quiet the opposition automatically; a further green field makes this historical study more demanding.',
+  ],
+  'layered:olive:brown': [
+    [[27,14,19,12,12],[23,12,18,11,5],[27,13,19,12,11],[22,8,17,11,8],[28,16,19,12,12]],
+    'Brown reference cloth and withdrawn olive ribs support earthy layering but share close depth. The actual inner is not owned, and the brown/washed-blue casual reservation prevents a generic warm-cool bonus.',
+  ],
+  'layered:olive:olive': [
+    [[25,11,18,12,11],[26,13,18,12,11],[25,10,18,12,10],[21,6,17,11,7],[27,16,18,12,12]],
+    'Olive over withdrawn olive ribs makes a consistent but indistinct upper field. Matching torso and sleeves hide the reason for layering; similar green trousers further reduce separation and ownership stays historical.',
+  ],
+  'layered:olive:grey': [
+    [[28,17,19,13,13],[27,16,19,13,12],[28,16,19,12,12],[24,11,18,12,9],[24,10,18,12,9]],
+    'A pale-grey reference torso frames darker withdrawn olive sleeves. Cuff texture supports the quiet palette, but a pale base softens the outline and neither current ownership nor actual fit is established.',
+  ],
+  'layered:grey:charcoal': [
+    [[28,19,19,14,13],[26,16,19,14,12],[28,18,19,13,12],[26,14,19,13,12],[26,15,18,13,11]],
+    'Owned charcoal waffle and pale ribbed sleeves make a clear near-achromatic outline. Much inner ribbing is hidden, so the visible cuffs and outer texture must justify extra bulk; real dimensions remain unknown.',
+  ],
+  'layered:grey:white': [
+    [[25,14,18,12,11],[24,11,18,11,9],[25,13,18,12,10],[25,13,18,11,11],[22,7,17,11,8]],
+    'Historical white cloth and silver ribs are refined but close in value. Fine sleeve texture does more work than a colour break, especially over pale trousers; the reference outer is not owned white waffle.',
+  ],
+  'layered:grey:sand': [
+    [[27,16,19,12,12],[26,14,19,12,11],[27,15,19,12,11],[23,10,18,11,9],[24,10,18,11,9]],
+    'Warm sand reference cloth gains cool pale ribbed sleeves. Both upper fields stay restrained, but a pale or neighbouring earth base reduces depth and much of the inner surface is concealed.',
+  ],
+  'layered:grey:lilac': [
+    [[25,14,18,11,11],[23,10,18,11,9],[25,13,18,11,10],[21,10,17,10,8],[21,7,17,10,7]],
+    'Lilac reference cloth and silver ribs make a soft cool layer. Similar upper values need a definite supporting base; pale or extra coloured trousers weaken focus and actual layer bulk is unverified.',
+  ],
+  'layered:grey:red': [
+    [[28,18,19,12,14],[26,15,19,12,12],[28,17,19,12,13],[23,11,18,11,9],[25,13,18,11,10]],
+    'Brick-red reference cloth is framed by pale ribbed sleeves, keeping one upper accent. A coloured base can compete and pale trousers can dilute the frame; the inner front is mostly hidden.',
+  ],
+  'layered:grey:brown': [
+    [[27,17,19,12,13],[23,13,19,11,5],[27,16,19,12,12],[25,12,18,11,10],[25,13,18,11,10]],
+    'Brown reference cloth gains a lighter silver sleeve boundary. Its warm/cool contrast is deliberate, but hidden ribs earn limited credit and washed-blue casual styling retains the stated brown reservation.',
+  ],
+  'layered:grey:olive': [
+    [[28,17,19,12,13],[27,16,19,12,12],[28,16,19,12,12],[23,9,18,11,8],[25,13,18,11,10]],
+    'Olive reference cloth with silver ribs is a readable earth-and-light-sleeve construction. Another olive field can merge with the torso and a pale base softens the frame; actual fit remains unknown.',
+  ],
+  'layered:grey:grey': [
+    [[24,12,17,12,10],[23,10,17,11,9],[24,11,17,12,9],[24,11,17,11,10],[21,6,16,11,7]],
+    'Grey reference cloth on silver ribs retains cuff texture but erases much of the sleeve boundary. An extra layer has limited visible payoff, especially with pale trousers; known inner ribs do not prove outer texture.',
+  ],
+  'layered:white:light-olive': [
+    [[28,18,19,13,13],[27,17,19,13,12],[28,17,19,13,12],[23,10,18,12,9],[27,17,19,13,12]],
+    'The owned muted khaki-olive waffle outer and white sleeves make readable utility layering. Crossed V stitching is a small detail below a crew neck, not a V-neck opening. Similar green fields and actual layer bulk need care.',
+  ],
+  'layered:lilac:cloud-white': [
+    [null,[27,16,18,14,13],null,null,[24,10,17,13,9]],
+    'Owned white waffle leads over lilac sleeves, not a historical plain-white reference. The light sleeve/torso palette has limited value separation; pale denim can make it softer still and actual fabric bulk is unknown.',
+  ],
+};
+
+export const reviewBottomNotes: Record<ReviewBottom, string> = {
+  'black-cargos': 'Black straight-leg utility trousers supply a dark base and pocket detail; do not score invented extra model pockets or assume formal construction.',
+  'blue-jeans': 'Washed blue wide-leg denim is a lighter, cool casual field, not navy tailored wool. Wash, real hem length and volume matter; a generic warm-cool label is not sufficient.',
+  'deep-charcoal-cargos': 'The same cargo design is lighter very dark grey, not black. This exact colour can merge with charcoal or cocoa above; its utility construction remains casual and the artwork is not created.',
+  'olive-cargos': 'The muted olive-green cargo base is a separate mid-depth coloured field. Earthy upper colours can merge and red/pastel accents can compete; actual cloth and construction are approximate and the artwork is not created.',
+  'light-grey-jeans': 'Light-grey plain denim is pale and low in saturation, not washed blue. It can frame dark accents but soften white/pastel boundaries; fabric and fit remain unknown and the artwork is not created.',
 };

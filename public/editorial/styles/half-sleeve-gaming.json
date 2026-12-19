@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2026-12-19T00:51:16.812751+05:30",
+  "role": "style-overview-only",
+  "styleId": "oversized-half-sleeve",
+  "outfit": {
+    "topId": "charcoal-half-sleeve",
+    "bottomId": "black-cargos",
+    "tuck": "tucked"
+  },
+  "image": "editorial/styles/half-sleeve-gaming.webp",
+  "size": [
+    600,
+    800
+  ],
+  "bytes": 128714,
+  "sha256": "3f17c01504a3522418d7ad9b63cc07a3ac1fc89d40521b89f3eadc87557dc9bf",
+  "clothingReferenceSHA256": "cc6ad9d7919446e999516c3950d3f5d746eb95774c251115cbe60e27caeb08a1",
+  "generatedOriginalSHA256": "d1344e76a7bc6394a1ed1afa83959daf095d5bffddc71c5d0efc8bc14d8bfe39",
+  "method": "Reference-conditioned generation from existing canonical outfit; whole 3:4 frame downsampled without cropping or added typography.",
+  "review": "Seated on couch, both hands holding an Xbox-style controller; entire model and shoes visible. Controller proportions/buttons approximate. Automatic tool output inspected, not exhaustive catalogue review or owner acceptance.",
+  "limits": "Generated approximation, not exact garment construction, actual owner photograph, likeness or fit. Props are not owned inventory. Canonical clean/cover pair unchanged. Cargo fabric retains approximate crease/crackle texture from reference."
+}
