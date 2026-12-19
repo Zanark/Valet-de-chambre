@@ -114,13 +114,24 @@ action is inside the viewport. All three focused cases pass. The final build,
 85 domains and renewed complete browser qualification follow these corrections;
 workstream69 and actual issue68 record local/public delivery after observation.
 
-The final candidate passes the build,85 domain cases and all155 exact listed
-browser identities in six sequential bounded Edge groups:41/26/16/36/28/8,
-without retries, skips or flakes. The final census again covers833 surface
-visits and reports zero declared defects. All650 candidate files are verified
-and promoted to actual localhost without restarting its owner, preserving682
-older non-entry resources. Actual-local workflow and public delivery checks
-remain pending at this source checkpoint.
+The final candidate passes the build, 85 domain cases and all 155 exact listed
+browser identities in six sequential bounded Edge groups: 41/26/16/36/28/8,
+without retries, skips or flakes. Its census covers 833 surface visits and
+reports zero declared defects. All 650 files are verified and promoted to
+actual localhost without restarting its owner, preserving 682 older resources.
+
+Published application `104c6a7fd24cf442d2b1ce8c26eb388dd989c1f0` completes
+exact Pages run `50481007296`, including 85 domains and all 155 hosted Chromium
+cases in 21.6 minutes. Twelve exact affected workflows pass on actual localhost
+and twelve on public HTTPS, each including the 833-visit census; no retries,
+skips or flakes. Public entry bytes match after CR normalization, and both
+compiled bundles match exactly. This verifies three canonical resources and
+the declared public workflows, not the whole hosted artifact or full public
+155-case suite.
+
+The owned preview is stopped. Its 650-file duplicate is removed only after
+complete equality with the protected serving copy and reparse-point checks,
+reclaiming 140,353,594 bytes. The owner's process and browser remain untouched.
 
 No new garment/model images have been generated or viewed. The session's
 image-view allowance is exhausted; DOM geometry, CSS review and decoded-image
