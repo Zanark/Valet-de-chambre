@@ -18,6 +18,53 @@ import brandEdition from '../src/editorial-brand.json';
 import { colourContexts, colourGuideView, colourPalettes, colourSources } from '../src/colour-guide';
 import { currentReviewRows } from '../src/fashion-score-data';
 import { boardForOutfit, outfitBoard, outfitBoardRecipes } from '../src/outfit-boards';
+import { combinationRating, effectiveRatings, outfitCatalogue } from '../src/outfit-catalogue';
+import { rateCombination } from '../src/life';
+
+describe('one garment combination with hem variants', () => {
+  it('groups every ordered owned set once and keeps exact art and private aliases', () => {
+    const catalogue = outfitCatalogue();
+    expect(catalogue).toHaveLength(155);
+    expect(catalogue.reduce((count, group) => count + group.variants.length, 0)).toBe(205);
+    const base = catalogue.find(group => group.key === 'white-tee--black-cargos')!;
+    expect(base.variants.map(variant => variant.hem)).toEqual(['tucked', 'untucked']);
+    expect(base.variants.every(variant => variant.garmentIds.join('--') === base.key)).toBe(true);
+    expect(catalogue.flatMap(group => group.variants).filter(variant => variant.images)).toHaveLength(57);
+    expect(catalogue.every(group => !group.key.includes('reference') && !group.key.includes('olive-ribbed'))).toBe(true);
+  });
+  it('recognises any legacy variant rating without rewriting conflicting values', () => {
+    const group = outfitCatalogue().find(group => group.key === 'brown-waffle--blue-jeans')!;
+    const ratings = { 'brown-waffle--blue-jeans': 1, 'brown-waffle--blue-jeans--untucked': 5 };
+    expect(combinationRating(group, {})).toBeUndefined();
+    expect(combinationRating(group, { 'brown-waffle--blue-jeans--untucked': 5 })).toBe(5);
+    expect(combinationRating(group, ratings)).toBe(1);
+    expect(combinationRating(group, ratings, { [group.key]: 4 })).toBe(4);
+    expect(ratings).toEqual({ 'brown-waffle--blue-jeans': 1, 'brown-waffle--blue-jeans--untucked': 5 });
+  });
+  it('rates board-only layers, round-trips old backups and validates exact combination keys', () => {
+    const old = initialLife();
+    const { combinationRatings: omitted, ...backup } = old;
+    expect(omitted).toEqual({});
+    const state = validateLife(backup);
+    state.ratings['brown-waffle--blue-jeans'] = 1;
+    rateCombination(state, 'red-tee--white-half-sleeve--black-cargos', 5);
+    rateCombination(state, 'brown-waffle--blue-jeans', 4);
+    expect(validateLife(JSON.parse(JSON.stringify(state)))).toEqual(state);
+    const handoff = preferenceExport({ preferences: initialPreferences(), privateData: state, session: {}, storageWarnings: [] });
+    expect(handoff.combinationChoices).toHaveLength(155);
+    expect(handoff.combinationChoices.find(group => group.key === 'red-tee--white-half-sleeve--black-cargos')?.personalRating).toBe(5);
+    expect(effectiveRatings(state.ratings, state.combinationRatings)['brown-waffle--blue-jeans']).toBe(4);
+    expect(state.ratings['brown-waffle--blue-jeans']).toBe(1);
+    rateCombination(state, 'brown-waffle--blue-jeans');
+    expect(effectiveRatings(state.ratings, state.combinationRatings)['brown-waffle--blue-jeans']).toBe(1);
+    for (const key of ['reference-short-tee--black-cargos', 'black-cargos--white-half-sleeve--red-tee', 'white-tee--black-cargos--untucked']) {
+      expect(() => rateCombination(state, key, 5)).toThrow('owned garment combination');
+      expect(() => validateLife({ ...state, combinationRatings: { [key]: 5 } })).toThrow();
+    }
+    expect(() => rateCombination(state, 'white-tee--black-cargos', 0)).toThrow();
+    expect(() => rateCombination(state, 'white-tee--black-cargos', 2.5)).toThrow();
+  });
+});
 
 describe('complete reusable photographic outfit boards', () => {
   it('covers every styled owned recipe with exact ordered product assets without increasing editorial coverage', () => {
@@ -38,7 +85,7 @@ describe('complete reusable photographic outfit boards', () => {
       }
     }
     expect(paths.size).toBe(15);
-    expect(coverage.boardCoverage).toMatchObject({ availableBoards: 205, missingBoards: 0, generatedImagesPerBoard: 0, storedRasterFilesPerBoard: 0 });
+    expect(coverage.boardCoverage).toMatchObject({ availableBoards: 155, stylingVariants: 205, missingBoards: 0, generatedImagesPerBoard: 0, storedRasterFilesPerBoard: 0 });
     expect(coverage.summary).toMatchObject({ availablePhotos: 57, missingPhotos: 148, requiresAppSupport: 63 });
   });
   it('keeps hems, layer order, legacy keys and private photo overrides distinct from fabricated worn images', () => {

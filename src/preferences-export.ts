@@ -3,6 +3,7 @@ import { validateLife, type LifeState } from './life';
 import { downloadJson } from './private-store';
 import type { Preferences } from './storage';
 import { outfitImageCoverage } from './outfit-image-coverage';
+import { combinationRating, garmentCombinationKey, outfitCatalogue } from './outfit-catalogue';
 import { describeOutfit, hasOutfitArtwork, outfitCombinations, outfitKey, outfitLabel, outfitMode, wardrobe } from './wardrobe';
 
 export type PreferenceExportInput = {
@@ -49,6 +50,7 @@ export function preferenceExport(input: PreferenceExportInput, includePhotos = f
       'Includes private notes and history. Review and remove private content before any public commit.',
       'Tool forms contain current or last-seen values, not proof of submission or approval. Pending file contents are not included.',
       'This handoff is not an in-app restore file. Keep the separate private tools backup for restore.',
+      'Garment combinations count once; tucked and untucked are variants. Explicit combination ratings take priority on both hems without replacing original exact variant ratings. Artwork availability and reviewed status are independent.',
       'Personal ratings (1-5), authored fashion scores (0-100) and authored ranks (0-12) remain separate. Automatic tools use owned clothes and ratings; shared-piece inference is tentative, not a predicted rating. Today’s Pick excludes personal 1-2-star looks, favours likes among equally fresh choices and uses issued-suggestion history, never inferred actual wear. Legacy diary, laundry, blocks and plans are preserved but do not guide automatic suggestions.',
     ],
     storageWarnings: [...input.storageWarnings],
@@ -59,12 +61,19 @@ export function preferenceExport(input: PreferenceExportInput, includePhotos = f
     assessmentEdition: structuredClone(scoreEdition),
     assessmentRubric: structuredClone(scoreRubric),
     imageCoverage: outfitImageCoverage(),
+    combinationChoices: outfitCatalogue().map(group => ({
+      key: group.key, variants: group.variants.map(variant => variant.key),
+      personalRating: combinationRating(group, privateData.ratings, privateData.combinationRatings) ?? null,
+      explicitCombinationRating: privateData.combinationRatings[group.key] ?? null,
+    })),
     outfitChoices: outfitCombinations().map(outfit => {
       const key = outfitKey(outfit), recommendation = describeOutfit(outfit);
       return {
         key, outfit, label: outfitLabel(outfit), mode: outfitMode(outfit), artworkAvailable: hasOutfitArtwork(outfit),
         saved: saved.has(key),
         personalRating: privateData.ratings[key] ?? null,
+        combinationKey: garmentCombinationKey(outfit),
+        effectivePersonalRating: privateData.combinationRatings[garmentCombinationKey(outfit)] ?? privateData.ratings[key] ?? null,
         favoriteWearEntryIds: privateData.diary.filter(entry => entry.favorite && outfitKey(entry) === key).map(entry => entry.id),
         blocked: privateData.blocked.includes(key),
         fashionAssessment: fashionReview(outfit),

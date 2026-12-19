@@ -2,6 +2,7 @@ import { editorialAsset } from './editorial-assets';
 import { garmentImageName } from './garment-art';
 import { outfitImageCoverage } from './outfit-image-coverage';
 import { getGarment, outfitGarmentIds, outfitTuck, type Outfit } from './wardrobe';
+import { outfitCatalogue } from './outfit-catalogue';
 
 export type OutfitBoardRecipe = ReturnType<typeof outfitImageCoverage>['combinations'][number];
 
@@ -36,18 +37,22 @@ export class OutfitBoards {
     private readonly use: (recipe: OutfitBoardRecipe, editorial: boolean) => void) {
     const garments = outfitImageCoverage().inventory;
     root.innerHTML = `<header class="boards-heading"><p class="eyebrow">EVERY COMBINATION. NO NEW GENERATIONS.</p><h2 id="boards-title">Your complete <em>outfit boards.</em></h2>
-      <p>${this.recipes.length} styling cards / ${new Set(this.recipes.map(recipe => recipe.garmentIds.join('--'))).size} garment sets / ${garments.garments} reusable garment images. Existing model editorials remain separate.</p>
-      <p class="boards-limit">Photographic garment boards, not worn-fit photographs. Tucked and untucked cards reuse the same garment images: the hem is an instruction, not a simulated drape. Generated products are approximations; local photo overrides stay private.</p></header>
+      <p>${outfitCatalogue().length} combinations / ${this.recipes.length} styling variants / ${garments.garments} reusable garment images. Existing model editorials remain separate.</p>
+      <p class="boards-limit">One card per garment combination. Switch tucked/untucked inside its board; the hem is an instruction, not a simulated drape. Generated products are approximations; local photo overrides stay private.</p></header>
       <div class="boards-filters"><label>Include a piece<select id="board-garment"><option value="">All owned pieces</option>${[...new Set(this.recipes.flatMap(recipe => recipe.garmentIds))].map(id => `<option value="${id}">${getGarment(id).name}</option>`).join('')}</select></label>
       <label>Composition<select id="board-mode"><option value="">All compositions</option><option value="long">Full sleeves</option><option value="short">Half sleeves</option><option value="layered">Layered</option></select></label>
       <label>Hem<select id="board-hem"><option value="">All styling</option><option value="tucked">Tucked</option><option value="untucked">Untucked</option><option value="layered">Layered convention</option></select></label>
       <label>Model editorial<select id="board-editorial"><option value="">All boards</option><option value="available">With a model editorial</option><option value="missing">Board only</option></select></label></div>
       <p id="boards-count" role="status"></p><div id="board-grid" role="region" aria-label="Complete outfit board gallery" tabindex="0"></div>
       <nav class="boards-pages" aria-label="Outfit board pages"><button id="boards-previous" class="secondary-button">Previous</button><label>Page<select id="boards-page"></select></label><button id="boards-next" class="secondary-button">Next</button></nav>
-      <dialog id="board-dialog" aria-labelledby="board-title"><button id="board-close" class="secondary-button" autofocus>Close board</button><p class="eyebrow">REUSABLE GARMENT BOARD / NOT A TRY-ON</p><h2 id="board-title"></h2><div id="board-detail"></div><p id="board-explanation"></p><div class="board-actions"><button id="board-use" class="primary-button">Use these pieces</button><button id="board-model" class="secondary-button">View model editorial</button></div></dialog>`;
+      <dialog id="board-dialog" aria-labelledby="board-title"><button id="board-close" class="secondary-button" autofocus>Close board</button><p class="eyebrow">REUSABLE GARMENT BOARD / NOT A TRY-ON</p><h2 id="board-title"></h2><label id="board-variant-label">Styling variant<select id="board-variant"></select></label><div id="board-detail"></div><p id="board-explanation"></p><div class="board-actions"><button id="board-use" class="primary-button">Use these pieces</button><button id="board-model" class="secondary-button">View model editorial</button></div></dialog>`;
     root.addEventListener('change', event => {
       const select = event.target;
       if (!(select instanceof HTMLSelectElement)) return;
+      if (select.id === 'board-variant') {
+        this.selected = this.recipes.find(recipe => recipe.key === select.value)!;
+        this.renderDetail(); return;
+      }
       this.page = select.id === 'boards-page' ? Number(select.value) : 0;
       this.refresh();
     });
@@ -80,13 +85,19 @@ export class OutfitBoards {
 
   refresh(): void {
     const value = (id: string) => this.root.querySelector<HTMLSelectElement>(`#${id}`)!.value;
-    const filtered = this.recipes.filter(recipe => (!value('board-garment') || recipe.garmentIds.includes(value('board-garment')))
+    const variants = this.recipes.filter(recipe => (!value('board-garment') || recipe.garmentIds.includes(value('board-garment')))
       && (!value('board-mode') || recipe.mode === value('board-mode'))
       && (!value('board-hem') || (recipe.hem ?? 'layered') === value('board-hem'))
       && (!value('board-editorial') || recipe.imageStatus === value('board-editorial')));
+    const grouped = new Map<string, OutfitBoardRecipe>();
+    for (const recipe of variants) {
+      const key = recipe.garmentIds.join('--');
+      if (!grouped.has(key) || (!grouped.get(key)!.images && recipe.images)) grouped.set(key, recipe);
+    }
+    const filtered = [...grouped.values()];
     const pages = Math.max(1, Math.ceil(filtered.length / this.pageSize));
     this.page = Math.max(0, Math.min(this.page, pages - 1));
-    this.root.querySelector('#boards-count')!.textContent = `${filtered.length} of ${this.recipes.length} styling boards. ${filtered.filter(recipe => recipe.images).length} also have a model editorial. Page ${this.page + 1} of ${pages}.`;
+    this.root.querySelector('#boards-count')!.textContent = `${filtered.length} of ${outfitCatalogue().length} combinations. ${filtered.filter(recipe => recipe.images).length} have a model editorial in the selected variants. Page ${this.page + 1} of ${pages}.`;
     this.root.querySelector('#board-grid')!.innerHTML = filtered.length ? filtered.slice(this.page * this.pageSize, (this.page + 1) * this.pageSize).map(recipe =>
       `<button class="board-card" data-open-board="${recipe.key}" aria-haspopup="dialog">${outfitBoard(recipe, this.photoFor, true)}<strong>${recipe.garments.map(garment => garment.name).join(' + ')}</strong><span>${recipe.images ? 'Board + model editorial' : 'Complete garment board / no model editorial'}</span></button>`).join('')
       : '<p class="empty-state">No boards match these filters. Choose another piece or composition.</p>';
@@ -100,6 +111,11 @@ export class OutfitBoards {
   }
 
   private renderDetail(): void {
+    const variants = this.recipes.filter(recipe => recipe.garmentIds.join('--') === this.selected.garmentIds.join('--'));
+    this.root.querySelector<HTMLElement>('#board-variant-label')!.hidden = variants.length < 2;
+    const select = this.root.querySelector<HTMLSelectElement>('#board-variant')!;
+    select.innerHTML = variants.map(recipe => `<option value="${recipe.key}">${recipe.hem ?? 'Layered convention'}</option>`).join('');
+    select.value = this.selected.key;
     this.root.querySelector('#board-title')!.textContent = this.selected.garments.map(garment => garment.name).join(' + ');
     this.root.querySelector('#board-detail')!.innerHTML = outfitBoard(this.selected, this.photoFor);
     this.root.querySelector('#board-explanation')!.textContent =

@@ -6,7 +6,13 @@ Read [the last reviewed offline HTML edition](editions/v2-magazine/index.html) o
 [printable PDF](editions/v2-magazine/wardrobe-engineering.pdf). The
 [original V1 edition](editions/v1-reviewed/index.html) remains unchanged.
 
-The latest maintained-source addition in Chapter5/S94 follows the renewed
+The latest maintained-source addition in Chapter5/S95 teaches the corrected
+combination unit:155 ordered garment sets, with205 exact styling variants
+retained underneath. Its conflicting-rating example and board-only retry
+separate grouping from destructive migration, and rating from missing artwork.
+The living source is maintained; frozen PDF/HTML editions remain unchanged.
+
+The earlier maintained-source addition in Chapter5/S94 follows the renewed
 light-theme heading/logo readability correction through missing selector
 boundaries and a weaker navbar override. Its worked shared-token/unchanged-frame
 check and changed-font retry distinguish real display roles from normal text.

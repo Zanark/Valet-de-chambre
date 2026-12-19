@@ -8,6 +8,14 @@ questionnaire, trip budget, inspiration brief or proposed-purchase form.
 
 ## What the tools do
 
+**20 December addition:** **Unrated outfits** lists all155 garment combinations
+once, including board-only layers, and accepts one personal rating for both
+hem variants. Legacy exact ratings are preserved; the new combination rating
+takes priority on supported automatic suggestions. Artwork availability is
+not rating status. [Read the grouping/recovery contract](UNRATED-COMBINATIONS.md).
+The earlier exact-hem heuristic described below remains the fallback where
+no combination rating has been explicitly saved.
+
 **For you** immediately ranks supported owned combinations. Explicit5-star
 looks precede4, then3, then unrated discoveries. With no ratings, the existing
 authored styling rank provides a starting edit. **Your taste** keeps low-rated
@@ -26,8 +34,9 @@ stopping at four pieces or no improvement. Counts distinguish garment sets
 from styling options such as hems. This is a bounded mix-and-match heuristic,
 not an optimal-trip proof, forecast or wear-budget calculation.
 
-**Wardrobe insights** shows actual inventory, photographic-board coverage
-and unrated supported combinations, not shopping requirements. The existing
+**Wardrobe insights** shows actual inventory,155 garment combinations and
+their rated/unrated counts, including board-only layers, not shopping
+requirements. The existing
 **Colour guide** retains its researched contextual advice. **Outfit board**
 shows the complete current composition, including inner/outer layers, without
 requiring a name, positioning task or extra save.

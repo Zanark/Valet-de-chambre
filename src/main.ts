@@ -19,6 +19,7 @@ import { outfitImageCoverage } from './outfit-image-coverage';
 import { OutfitBoards, boardForOutfit, outfitBoard, outfitBoardRecipes } from './outfit-boards';
 import './outfit-boards.css';
 import { OutfitComparison } from './outfit-compare';
+import { garmentCombinationKey } from './outfit-catalogue';
 import './outfit-compare.css';
 import './todays-pick.css';
 import './saved-outfits.css';
@@ -29,6 +30,8 @@ const sessionStartedAt = new Date().toISOString();
 let tools: WardrobeTools | undefined;
 let boards: OutfitBoards | undefined;
 let comparison: OutfitComparison | undefined;
+const savedVariants = new Map<string, string>();
+const savedCombinationKey = (look: Outfit): string => outfitUsesReference(look) ? outfitKey(look) : garmentCombinationKey(look);
 const personalBadge = (look: Outfit, interactive = true): string => personalRatingBadge(look, tools?.ratingFor(look), interactive);
 const scores = (look: Outfit, interactive = false): string =>
   `<div class="score-pair">${scoreBadge(look, interactive)}${personalBadge(look)}</div>`;
@@ -241,7 +244,7 @@ app.innerHTML = `
   <div class="toast" id="toast" role="status" hidden></div>
   <dialog id="about-dialog" aria-labelledby="about-title"><button class="close-dialog" aria-label="Close information">&times;</button><div id="about-pages" role="region" aria-label="Editor's note pages" tabindex="0"><p class="eyebrow">A NOTE FROM THE EDITOR</p><h2 id="about-title">Your wardrobe.<br><em>A new perspective.</em></h2>
     <p>${wardrobe.length} owned pieces: ${wardrobe.filter(item => item.model === 'long-sleeve').length} long sleeves, white, charcoal and khaki-olive oversized waffle half sleeves, washed-blue and light-grey plain denim, black and olive-green cargos. The original five tops are L; subsequent tops and all lower sizes are unknown. Individual pieces have generated realistic garment-only product images, not actual garment photographs. The new trouser colours' complete outfit photographs and fashion assessments are not created yet. The previously inferred olive-green full sleeve remains withdrawn; that is not the owned olive half sleeve or trousers. Older private records remain readable.</p>
-    <p>${fashionDirections.length} directions: ${fashionDirections.map(style => style.name).join(', ')}. Colour, trouser and tucked/untucked changes are variants, not new styles. ${pairingCount} of ${topCount * bottomCount} owned base pairs are current colour-reviewed picks; the others remain manual choices, not universally wrong outfits. Untucked variants have separate previews, assessments and personal ratings. Ranking, AI assessment and personal taste are independent; none is a scientific attractiveness measurement.</p>
+    <p>${fashionDirections.length} directions: ${fashionDirections.map(style => style.name).join(', ')}. Tucked and untucked are variants of one garment combination. ${pairingCount} of ${topCount * bottomCount} owned base pairs are current colour-reviewed picks; the others remain manual choices, not universally wrong outfits. Variant previews and assessments remain separate; old variant ratings are preserved. Your tools / Unrated outfits lists all combinations and lets you rate each once. Ranking, AI assessment and personal taste are independent; none is a scientific attractiveness measurement.</p>
     <p>Today's Pick uses owned catalogue looks and your outfit ratings, including manual studies, both hems and owned layers. Personal 1–2-star ratings exclude a look; unrated and 3–5-star looks stay eligible. Fresh looks take priority over those shown today or in the previous three calendar days, then higher personal ratings lead. If every eligible choice was shown recently, the least-recent day is preferred and a repeat is labelled. Issued suggestions are not wear records. No laundry, calendar or wear logging is required; legacy records remain in private backups but no longer guide suggestions. Other historical colours and withdrawn ownership remain references. AI scores and saved looks are not rewritten.</p>
     <p>Fashion scores are current AI-authored editorial assessments made in Copilot using a five-part 100-point rubric, not live inference or attractiveness percentages. Open the score on the outfit desk or random pick for the breakdown. Reference-only scores assess historical pictured studies, not proof that their outer was supplied. Scores do not automatically change recommendation eligibility or historical records.</p>
     <p>Each of the four style families has a distinct fictional adult Indian male model, not a personal likeness. The 57 owned compositions have paired 3:4 room photographs: a lettered magazine cover in the main preview and a clean photograph in galleries, Saved and Today's Pick. Supplied shirt references guide construction, including waffle texture on every half sleeve. Generated edits can change small details; colours, fabric, proportions and fit remain approximations, not photographs of your actual garments or try-ons. Shoes and furnishings are styling, not inventory. Historical unowned studies retain earlier art. Changing an outfit makes no generation calls. Source production used an image-generation tool, not local inference or verified free credits.</p>
@@ -629,9 +632,17 @@ function wear(outfit: Outfit, keepCollectionSelection = false): void {
 }
 
 function renderSaved(): void {
-  document.querySelector('#saved-count')!.textContent = String(preferences.saved.length);
+  const groups = new Map<string, Preferences['saved']>();
+  for (const look of preferences.saved) {
+    const key = savedCombinationKey(look), variants = groups.get(key) ?? [];
+    variants.push(look); groups.set(key, variants);
+  }
+  document.querySelector('#saved-count')!.textContent = String(groups.size);
   document.querySelector<HTMLButtonElement>('#export-looks')!.disabled = preferences.saved.length === 0;
-  document.querySelector('#saved-grid')!.innerHTML = preferences.saved.length ? preferences.saved.map((look) => `<article class="saved-card" data-outfit-key="${look.id}"><div class="saved-art">${hasOutfitArtwork(look) ? photograph(outfitImage(look), outfitLabel(look), 'loading="lazy"') : '<span class="style-preview-pending">Editorial preview not created</span>'}</div><div class="saved-actions"><h3>${describeOutfit(look).title}</h3><button class="secondary-button" data-wear-saved="${look.id}" aria-label="Use this outfit" title="Use this outfit"><span class="saved-use-label">Use this outfit</span><span aria-hidden="true">&rarr;</span></button><button class="remove-button" data-remove="${look.id}" aria-label="Remove ${describeOutfit(look).title} from saved outfits">&times;</button></div></article>`).join('')
+  document.querySelector('#saved-grid')!.innerHTML = preferences.saved.length ? [...groups.entries()].map(([key, variants]) => {
+    const look = variants.find(variant => variant.id === savedVariants.get(key)) ?? variants[0];
+    return `<article class="saved-card" data-outfit-key="${look.id}" data-saved-combination="${key}"><div class="saved-art">${hasOutfitArtwork(look) ? photograph(outfitImage(look), outfitLabel(look), 'loading="lazy"') : '<span class="style-preview-pending">Editorial preview not created</span>'}</div>${variants.length > 1 ? `<label class="saved-variant">Saved styling variant<select data-saved-variant="${key}" aria-label="Saved styling variant">${variants.map(variant => `<option value="${variant.id}"${variant.id === look.id ? ' selected' : ''}>${outfitTuck(variant) ?? 'Layered'} styling</option>`).join('')}</select></label>` : ''}<div class="saved-actions"><h3>${describeOutfit(look).title}</h3><button class="secondary-button" data-wear-saved="${look.id}" aria-label="Use this outfit" title="Use this outfit"><span class="saved-use-label">Use this outfit</span><span aria-hidden="true">&rarr;</span></button><button class="remove-button" data-remove="${look.id}" aria-label="Remove ${describeOutfit(look).title} and its saved variants from saved outfits">&times;</button></div></article>`;
+  }).join('')
     : '<div class="saved-empty"><p class="eyebrow">AN ARCHIVE OF YOUR OWN</p><h3>A good outfit is<br><em>worth remembering.</em></h3><p>Build a pairing, then save it for another day.</p><button class="primary-button" data-nav="studio">Explore your wardrobe &rarr;</button></div>';
 }
 
@@ -726,8 +737,10 @@ app.addEventListener('click', (event) => {
     if (look) { wear(look); navigate('studio'); notify('Your saved pairing is on the outfit desk.'); }
   }
   if (button.dataset.remove) {
-    const index = preferences.saved.findIndex(look => look.id === button.dataset.remove);
-    preferences.saved = preferences.saved.filter((look) => look.id !== button.dataset.remove);
+    const index = [...document.querySelectorAll<HTMLButtonElement>('#saved-grid [data-remove]')].indexOf(button);
+    const selected = preferences.saved.find(look => look.id === button.dataset.remove);
+    if (!selected) throw new Error('Saved combination is no longer available.');
+    preferences.saved = preferences.saved.filter(look => savedCombinationKey(look) !== savedCombinationKey(selected));
     persist();
     renderSaved();
     renderOutfit();
@@ -740,6 +753,14 @@ app.addEventListener('click', (event) => {
 app.addEventListener('change', event => {
   const select = event.target;
   if (!(select instanceof HTMLSelectElement)) return;
+  if (select.dataset.savedVariant) {
+    const look = preferences.saved.find(variant => variant.id === select.value);
+    if (!look || savedCombinationKey(look) !== select.dataset.savedVariant) throw new Error('Choose an existing saved variant.');
+    savedVariants.set(select.dataset.savedVariant, look.id);
+    renderSaved();
+    document.querySelector<HTMLSelectElement>(`[data-saved-variant="${CSS.escape(select.dataset.savedVariant)}"]`)!.focus({ preventScroll: true });
+    return;
+  }
   if (select.id === 'looks-garment') {
     exploredGarment = select.value;
     renderGarmentLooks();
@@ -845,6 +866,7 @@ document.querySelector('#save-look')!.addEventListener('click', () => {
   }
   if (preferences.saved.some((look) => outfitKey(look) === outfitKey(preferences.outfit))) return;
   preferences.saved.push({ ...preferences.outfit, id: outfitKey(preferences.outfit) });
+  savedVariants.set(savedCombinationKey(preferences.outfit), outfitKey(preferences.outfit));
   persist();
   renderSaved();
   renderOutfit();

@@ -1,0 +1,21 @@
+# One combination, not two hems
+
+Status: IN_PROGRESS
+Milestone: Complete owned-combination review queue and grouped boards
+Dependencies: Existing garment rasters, private tools storage and variant coverage
+Purpose: Make every owned outfit combination browsable and rateable without creating new AI images or treating hem variants as outfits.
+Tasks:
+- Add an Unrated outfits Tools tab with all/unrated filters, garment photographs, honest code placeholders and one personal rating per combination.
+- Group All outfits, Compare and Saved by ordered garment set; retain exact hem previews, saved records, local photos and historical variant ratings.
+- Validate rating/storage failure and backup compatibility, responsive keyboard controls and exact coverage; maintain book, journal and verified deployment.
+Acceptance criteria:
+- All155 scoped owned garment combinations are listed once; tucked and untucked toggle inside one card.
+- Every combination can receive a rating, including board-only layers; missing image status is not conflated with unrated status.
+- Existing private ratings and saves are not silently migrated or erased; legacy conflicting ratings are explained.
+- Build, domain and full browser checks pass; actual Pages delivery is verified.
+Completion evidence: Build and88 domain cases pass. All162 exact compiled browser cases pass together in759.648s, with no retries/skips/flakes.650 qualified files are promoted asset-first without restarting the protected runtime, preserving690 earlier resources. Twelve affected actual-local cases pass89.671s and match the qualification's exact IDs. Actual hosted/Pages/public delivery is still pending. No new image generation or owner acceptance claimed.
+Completion log:
+- 2026-12-20T00:10:16.889+05:30 - User corrects combination identity: tucked and untucked are one outfit, with variants.
+- 2026-12-20T00:59:16.6049754+05:30 - Complete compiled qualification and actual-local workflows pass; exact650-file candidate promoted00:57:27.301274. Publication remains the next gate.
+
+GitHub issue: https://github.com/Zanark/Valet-de-chambre/issues/71

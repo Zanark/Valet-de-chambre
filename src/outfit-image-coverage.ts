@@ -70,6 +70,7 @@ export function outfitImageCoverage() {
     format: 'valet-outfit-image-coverage',
     version: 1,
     scope: [
+      'A combination is one ordered garment set. Tucked and untucked are variants of that combination, not additional outfits. Styled photo/file targets below count variant artwork, not combinations.',
       'Owned garments only: one top and one bottom, tucked and untucked, or one long-sleeve inner plus one owned half-sleeve outer and one bottom.',
       'Layered styling uses the existing tucked-inner/untucked-outer convention; other layer orders, multiple bottoms, accessories and arbitrary garment subsets are not counted.',
       'Prospective owned layerings are included even when the current app cannot select them; this ledger does not add runtime support or recommend those combinations.',
@@ -92,7 +93,8 @@ export function outfitImageCoverage() {
       missingDeliverableFiles: combinations.length * 2 - availableFiles,
     },
     boardCoverage: {
-      availableBoards: combinations.length,
+      availableBoards: new Set(combinations.map(item => compositionKey(item.garmentIds))).size,
+      stylingVariants: combinations.length,
       missingBoards: 0,
       reusableGarmentImages: wardrobe.length,
       generatedImagesPerBoard: 0,
@@ -114,5 +116,8 @@ export function outfitImageCoverage() {
       }];
     }),
     combinations,
+    garmentCombinations: [...new Set(combinations.map(item => compositionKey(item.garmentIds)))].map(key => ({
+      key, variants: combinations.filter(item => compositionKey(item.garmentIds) === key).map(item => item.key),
+    })),
   };
 }

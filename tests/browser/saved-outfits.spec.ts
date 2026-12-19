@@ -1,6 +1,28 @@
 import { expect, test, type Page } from '@playwright/test';
 import { bounds, enter, setTheme } from './viewport-helpers';
 
+test('Saved combines two legacy hem records into one card with an exact keyboard variant switch', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('valet-wardrobe-v1', JSON.stringify({
+    outfit: { topId: 'white-tee', bottomId: 'black-cargos' }, theme: 'light',
+    saved: [
+      { topId: 'white-tee', bottomId: 'black-cargos', id: 'white-tee--black-cargos' },
+      { topId: 'white-tee', bottomId: 'black-cargos', tuck: 'untucked', id: 'white-tee--black-cargos--untucked' },
+    ],
+  })));
+  await page.goto('./'); await enter(page); await page.locator('[data-nav=saved]').click();
+  await expect(page.locator('.saved-card')).toHaveCount(1);
+  const before = await page.evaluate(() => localStorage.getItem('valet-wardrobe-v1'));
+  const variant = page.locator('[data-saved-variant]');
+  await variant.focus(); await variant.selectOption('white-tee--black-cargos--untucked');
+  await expect(variant).toBeFocused();
+  await expect(page.locator('.saved-card img')).toHaveAttribute('src', /white-tee--black-cargos--untucked\.webp/);
+  await expect(page.locator('[data-wear-saved]')).toHaveAttribute('data-wear-saved', 'white-tee--black-cargos--untucked');
+  expect(await page.evaluate(() => localStorage.getItem('valet-wardrobe-v1'))).toBe(before);
+  await page.locator('.saved-card [data-remove]').click();
+  await expect(page.locator('.saved-card')).toHaveCount(0);
+  expect(await page.evaluate(() => JSON.parse(localStorage.getItem('valet-wardrobe-v1')!).saved)).toEqual([]);
+});
+
 async function savedWardrobe(page: Page): Promise<void> {
   await page.addInitScript(() => {
     if (localStorage.getItem('valet-wardrobe-v1')) return;

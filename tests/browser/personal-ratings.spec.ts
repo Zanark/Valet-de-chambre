@@ -1,12 +1,14 @@
 import { expect, test, type Page } from '@playwright/test';
 import { readFile } from 'node:fs/promises';
-import { bounds, click, enter, openOptions, openStyle, screen, tool } from './viewport-helpers';
+import { bounds, click, enter, openOptions, openStyle, screen, select, tool } from './viewport-helpers';
 import { restoreLegacyOutfit } from './private-fixtures';
 
 const current = (page: Page) => page.locator('#look-rating button.personal-rating');
 const dialog = (page: Page) => page.locator('#personal-rating-dialog');
 async function useSaved(page: Page, key: string): Promise<void> {
   await page.locator('[data-nav=saved]').click();
+  const variant = page.locator(`select[data-saved-variant]:has(option[value="${key}"])`);
+  if (await variant.count()) await select(page, variant, key);
   await click(page, page.locator(`[data-wear-saved="${key}"]`));
   await expect(current(page)).toHaveAttribute('data-personal-rating', key);
 }
@@ -183,6 +185,8 @@ test('untucked Henley keeps its exact image, rating and save while legacy record
   expect(result.inventory.some((g: { id: string }) => g.id === 'olive-ribbed')).toBe(false);
   await page.getByRole('button', { name: 'Close export', exact: true }).click();
   await page.reload(); await enter(page); await page.locator('[data-nav=saved]').click();
+  await expect(page.locator('#saved-grid .saved-card')).toHaveCount(1);
+  await expect(page.locator('#saved-count')).toHaveText('1');
   await useSaved(page, base); await expect(current(page)).toContainText('1/5');
   await useSaved(page, `${base}--untucked`); await expect(current(page)).toContainText('5/5');
 });
@@ -300,6 +304,8 @@ test('shared pictures keep separate personal ratings and private backups validat
   await click(page, page.locator('#save-look')); await page.locator('[data-nav=saved]').click();
   const other = page.locator(`.saved-card[data-outfit-key="${charcoal}"]`);
   expect(image).toMatch(/brand\/v1\/grey-ribbed--black-cargos--charcoal\.webp\?v=[a-f0-9]{12}$/);
+  await expect(page.locator('.saved-card')).toHaveCount(1);
+  await select(page, page.locator('[data-saved-variant]'), charcoal);
   await expect(other.locator('img')).toHaveAttribute('src', /editorial\/grey-ribbed--black-cargos--charcoal\.webp\?v=[a-f0-9]{12}$/);
   await useSaved(page, charcoal); await expect(current(page)).toContainText('Rate outfit');
   await click(page, current(page)); await rate(page, 4);
@@ -325,7 +331,7 @@ test('shared pictures keep separate personal ratings and private backups validat
     await expect(current(page)).toContainText(kind === 'older' ? 'Rate outfit' : '4/5');
     await useSaved(page, unknown);
     await expect(current(page)).toContainText(kind === 'older' ? 'Rate outfit' : '1/5');
-    await expect(page.locator('.saved-card')).toHaveCount(2);
+    await expect(page.locator('.saved-card')).toHaveCount(1);
     await page.locator('[data-nav=tools]').click();
   }
 });

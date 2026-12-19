@@ -7,8 +7,15 @@ wardrobe inventory. This is implementation authority, not appearance approval.
 
 ## What to open
 
+**20 December correction:** **All outfits** now shows155 combination cards.
+Tucked/untucked are variants inside the same board, not separate outfits.
+The205 rows described in the original delivery below remain exact
+artwork/styling variants only. **Your tools / Unrated outfits** adds one
+reviewable card and rating per combination; see
+[the identity and private-data contract](UNRATED-COMBINATIONS.md).
+
 Enter the magazine, then choose **All outfits** in the wardrobe panel tabs.
-There are 205 styling cards for 155 distinct garment sets: 100 single-top hem
+The original19 December delivery had205 styling cards for155 distinct garment sets:100 single-top hem
 variants and 105 long-inner/short-outer/bottom recipes. Filters narrow by any
 owned garment, full/half/layered composition, hem or model-editorial presence.
 Twelve cards are mounted per page; native page selection exposes the entire
@@ -51,7 +58,7 @@ become drawings, an unrelated model photo or another colour of trousers.
 
 `outfitImageCoverage` remains the canonical enumeration. Each entry now adds
 a `board` descriptor with ordered reusable image references; `boardCoverage`
-reports 205 available boards, zero missing boards and 15 image resources.
+now reports155 available combination boards,205 styling variants, zero missing boards and15 image resources.
 The existing photographic summary still reports 57 available/148 missing
 model photographs and 63 unsupported legacy compositions. Both data exports
 carry the additive descriptors without image bytes or private overrides.

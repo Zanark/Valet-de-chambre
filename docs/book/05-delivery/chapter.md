@@ -7,6 +7,52 @@ This release chapter connects build output, hosting and evidence. You should be
 able to release a small inventory change without publishing private references
 or mistaking a green local build for a public website.
 
+## Change the unit, not the history
+
+The owner corrects a catalogue assumption: a tucked and an untucked version
+of the same clothes is one outfit. The previous205 styled rows contain155
+ordered garment combinations. Deleting fifty records would shorten the list
+but could also discard private ratings, exact artwork and saved variants.
+Instead, group presentation by ordered garment IDs and retain exact variants
+underneath. [S95]
+
+```mermaid
+flowchart TB
+  A[Owned garment combinations] --> B[One combination card]
+  B --> C[Exact hem variants]
+  C --> D[Existing product images and optional model art]
+  B --> E[Explicit combination rating]
+  F[Retained exact variant ratings] --> G[Reviewed status and conservative fallback]
+  E --> H[Priority on both supported hems]
+  G --> H
+```
+
+For a worked example, a brown top and blue jeans have old ratings1 tucked
+and5 untucked. The queue considers that combination already reviewed and
+discloses conflicting values; it displays the conservative1 without changing
+either stored value. Saving a new4 writes one combination-level value. It
+takes priority on both supported hems. Removing the4 reveals the earlier
+variant ratings rather than silently destroying them.
+
+Retry with a board-only layer that has no valid legacy outfit identity.
+The catalogue still has its ordered garment set, so it can receive a personal
+combination rating and show an honest image-not-created card. That does not
+invent an authored fashion score, a worn-fit picture or a Saved outfit. Rating,
+artwork coverage and runtime selection support are separate dimensions.
+
+<a id="q5-combination-history"></a>
+**Predict [q5-combination-history]:** Why is a missing editorial insufficient
+evidence that an outfit combination is unrated?
+[Check the reasoning](#a5-combination-history).
+
+<a id="a5-combination-history"></a>
+**Answer [a5-combination-history]:** A visitor can judge the garment arrangement
+without model artwork, and an older hem rating can already exist. Compute
+reviewed status from private ratings, not image presence. When private data
+cannot be read, display unavailable status instead of an invented unrated
+count. Old backups initialize the additive combination map as empty, not the
+old rating map. [Return to the question](#q5-combination-history).
+
 ## A shadow must reach the right letters
 
 The larger navbar name introduces a different question: can a visitor read its

@@ -1,0 +1,34 @@
+import { outfitImageCoverage } from './outfit-image-coverage';
+import { outfitGarmentIds, type Outfit } from './wardrobe';
+
+export const garmentCombinationKey = (look: Outfit): string => outfitGarmentIds(look).join('--');
+const variants = outfitImageCoverage().combinations;
+export type OutfitVariant = typeof variants[number];
+export type OutfitCombination = { key: string; variants: OutfitVariant[] };
+const groups = new Map<string, OutfitCombination>();
+for (const variant of variants) {
+  const key = variant.garmentIds.join('--');
+  const group = groups.get(key) ?? { key, variants: [] };
+  group.variants.push(variant);
+  groups.set(key, group);
+}
+export const outfitCatalogue = (): OutfitCombination[] => [...groups.values()];
+export const combinationKeys: ReadonlySet<string> = new Set(groups.keys());
+
+export function combinationRating(group: OutfitCombination, ratings: Readonly<Record<string, number>>,
+  combinationRatings: Readonly<Record<string, number>> = {}): number | undefined {
+  if (combinationRatings[group.key] !== undefined) return combinationRatings[group.key];
+  const values = group.variants.flatMap(variant => variant.privateOutfitKeys)
+    .map(key => ratings[key]).filter(value => value !== undefined);
+  return values.length ? Math.min(...values) : undefined;
+}
+
+export function effectiveRatings(ratings: Readonly<Record<string, number>>, combinationRatings: Readonly<Record<string, number>>): Record<string, number> {
+  const result = { ...ratings };
+  for (const group of groups.values()) {
+    const value = combinationRatings[group.key];
+    if (value === undefined) continue;
+    for (const variant of group.variants) for (const key of variant.privateOutfitKeys) result[key] = value;
+  }
+  return result;
+}

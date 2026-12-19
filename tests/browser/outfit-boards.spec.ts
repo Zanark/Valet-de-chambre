@@ -1,11 +1,12 @@
 import { expect, test } from '@playwright/test';
 import { bounds, enter, setTheme } from './viewport-helpers';
+import { outfitCatalogue } from '../../src/outfit-catalogue';
 
-test('all205 outfit boards decode every exact garment using only15 reusable raster resources', async ({ page }) => {
+test('all155 combination boards decode every exact garment using only15 reusable raster resources', async ({ page }) => {
   test.setTimeout(120000);
   await page.goto('./'); await enter(page);
   await page.getByRole('button', { name: 'All outfits', exact: true }).click();
-  await expect(page.locator('#boards-count')).toContainText('205 of 205');
+  await expect(page.locator('#boards-count')).toContainText('155 of 155');
   const keys = new Set<string>(), resources = new Set<string>();
   const pages = await page.locator('#boards-page option').count();
   for (let index = 0; index < pages; index++) {
@@ -30,11 +31,11 @@ test('all205 outfit boards decode every exact garment using only15 reusable rast
       }
     }
   }
-  expect(keys.size).toBe(205); expect(resources.size).toBe(15);
+  expect(keys.size).toBe(155); expect(resources.size).toBe(15);
   await page.locator('#board-editorial').selectOption('available');
-  await expect(page.locator('#boards-count')).toContainText('57 of 205');
+  await expect(page.locator('#boards-count')).toContainText(`${outfitCatalogue().filter(group => group.variants.some(variant => variant.images)).length} of 155`);
   await page.locator('#board-editorial').selectOption('missing');
-  await expect(page.locator('#boards-count')).toContainText('148 of 205');
+  await expect(page.locator('#boards-count')).toContainText(`${outfitCatalogue().filter(group => group.variants.some(variant => !variant.images)).length} of 155`);
 });
 
 test('a previously unsupported layer has a complete board and opens its exact unsaved pieces without overwriting private outfit state', async ({ page }) => {
