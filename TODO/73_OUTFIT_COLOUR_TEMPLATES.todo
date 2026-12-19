@@ -1,6 +1,6 @@
 # Outfit colour templates and deliberate garment exploration
 
-Status: IN_PROGRESS
+Status: DONE
 Milestone: Reusable photographic colour previews and aligned piece selection
 Dependencies:155 combination catalogue, private combination ratings and product photographs
 Purpose: Review approximate outfit colours/textures without generating every human image; preserve the liked export workflow.
@@ -21,8 +21,9 @@ Acceptance criteria:
 - Empty selection has no populated related looks; dropdown choice populates selected pieces and clearing/removal cannot leave stale results.
 - Existing export request remains usable, clearly explains eligibility, and does not upload or generate anything.
 - Required build, domain and full browser checks pass; actual Pages delivery is verified.
-Completion evidence: Build89 domains/full168 exact compiled-production cases pass without retries/skips/flakes.666 candidate files verified; protected5173 entry switched asset-first with692 old resources unchanged; nine exact qualified actual-local journeys44.6s pass. Public delivery pending. No new AI images requested.
+Completion evidence: Application1f0cfee2191a2aa37ccaef8968d92335bb76fc9f/Pages50542247458 deployed. Build89 domains/full168 exact production782.8s and hosted89/full168 Chromium19.5m pass.666 candidate files verified; protected5173 entry switched asset-first with692 old resources unchanged; nine exact actual-local44.6s/nine actual-public53.0s journeys pass without retries/skips/flakes. Canonical public entry matches after CR normalization and both bundles are byte-identical. Owned4188 preview stopped/closure verified. No new AI images, fresh human image review or frozen-edition renewal.
 Completion log:
+- 2026-12-20,03:24:49.8735574+05:30 - Exact application1f0cfee/Pages50542247458 build and deployment verified;89 domains/full168 hosted Chromium19.5m pass. Canonical public entry/bundles match within three-resource scope; nine exact actual-public journeys53.0s match qualified/local identities. Close workstream only after these checks. Preserved historical98 journal scenes,17 paused showcase files, original local process and old resources; no new AI or human acceptance claimed.
 - Complete photographic candidate passes all168 exact cases782.8s. Promote666 verified files atomically to both localhost aliases, preserving692 old non-entry resources and the original31620 process/browser. Nine actual-local cases44.6s pass. The first runtime guard compared a rounded timestamp to its fractional creation time and stops before any switch; exact ISO identity is read back and verified before promotion.
 - Owner rejects the drawn mannequin, specifies photographic masked recolouring with different style/hem bases, removes previews from All outfits grid cards and requires enlarged equal detail frames. Supersede the running drawn-model candidate.
 - Reuse16 existing photographic bases and original garment masks, adding16 small trouser masks/registry rather than new AI or per-combination raster images. First replacement focus8/9 finds the old700px cap; stronger scoped rules fix it. Build89 domains/nine affected cases59.4s pass; full168 photographic candidate is running.

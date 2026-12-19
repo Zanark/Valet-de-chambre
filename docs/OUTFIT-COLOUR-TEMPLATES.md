@@ -96,8 +96,14 @@ cases, without retries, skips or flakes (782.8s). All666 candidate files
 are verified. An asset-first atomic switch updates both localhost aliases
 without restarting PID31620 or the owner's browser and preserves all692
 old non-entry files. Nine exact qualified actual-local journeys pass
-(44.6s). Public delivery remains pending until the exact application
-commit, hosted Chromium run and actual HTTPS workflows are verified.
+(44.6s). Application `1f0cfee2191a2aa37ccaef8968d92335bb76fc9f` deploys
+through [Pages50542247458](https://github.com/Zanark/Valet-de-chambre/actions/runs/50542247458).
+Authenticated exact-run metadata/logs verify89 domains/full168 Chromium
+(19.5m), build and deployment. Nine exact actual-public HTTPS journeys pass
+(53.0s) and match the qualified/local identities. The canonical public
+entry matches after CR normalization; both compiled bundles are byte-identical.
+This is a three-resource public identity check, not a whole hosted-artifact
+audit. The owned4188 preview is stopped; updated5173 remains responsive.
 
 No new AI images or fresh human image review are claimed. Historical bases
 are reused, not relabelled as newly reviewed native masters. Frozen book and

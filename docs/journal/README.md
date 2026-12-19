@@ -18,7 +18,10 @@ The first replacement check finds a winning700px CSS cap; the correction
 passes89 domains and nine affected journeys59.4s. The complete photographic
 candidate then passes168 exact cases;666 verified files reach protected
 localhost without restarting its owner, preserving692 old resources.
-Nine exact actual-local journeys pass44.6s. Public delivery remains pending.
+Nine exact actual-local journeys pass44.6s. Application1f0cfee then deploys
+through Pages50542247458;89 domains/full168 hosted Chromium19.5m and nine
+exact actual-public journeys53.0s pass. Canonical entry/bundles match within
+the recorded three-resource scope. Owned4188 closes; updated5173 stays live.
 All98 earlier scenes and frozen editions remain unchanged.
 
 The historical source description below remains dated to its own milestone.
