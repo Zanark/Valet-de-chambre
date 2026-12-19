@@ -1,6 +1,6 @@
 # Current release and historical README qualification
 
-## 19 December: Tools candidate is qualified locally
+## 19 December: Tools are deployed
 
 Tools now preserves form/result grouping in native keyboard-scroll workspaces,
 with bounded navigation and controls, a larger garment board, complete stacked
@@ -11,11 +11,19 @@ attempts are retained in workstream66 and [the Tools guide](TOOLS-WORKSPACES.md)
 
 Atomic11:46:08.303213+05:30 local promotion preserves31620/all675 older
 non-entry files and verifies650 files/six HTTP identities. Actual-local21
-cases pass1.4 minutes; public still serves the Saved release below.
+cases pass1.4 minutes.
 First hosted run50453653459 passes145/146 and does not deploy. The diary
 test now awaits its completed Favourite result before scrolling controls
 replaced by the asynchronous save. Three actual-local repetitions pass;
-application bytes are unchanged and renewed full hosted qualification is pending.
+application bytes are unchanged. Renewed application
+`5fb19f4fea2107c6786ed2ded428bf5620dae514` succeeds through Pages
+[50455517423](https://github.com/Zanark/Valet-de-chambre/actions/runs/50455517423).
+Exact hosted logs verify77 domains/full146 Chromium,10.8 minutes for browsers.
+21 actual-public HTTPS Edge cases pass91.7s. Canonical public HTML matches
+after CR normalization, both compiled bundles exactly. Public entry SHA256:
+`ee5f84257702f2bf88d4ae16a5a826ab10fc631e8a1264a9d7e06f7190744750`.
+This is three-resource identity/bounded public functionality, not a whole
+artifact/full public146-case audit.
 Local entry SHA256:
 `0c305917d691203b52f928b1583b9a2eb45f20fbfab17026769bf301b94c745d`;
 JS `index-DpSIf9Sl.js`:
@@ -24,6 +32,15 @@ CSS `index-me_ZsQ2s.css`:
 `6d5fd0a2ad4355471b017ff4aca00aeb8321ed2dc84d9d4bc45a6474b3b57c3a`.
 No new image views/generation, human appearance acceptance or frozen-edition/
 paused-showcase renewal is claimed.
+Workstream66 is DONE after actual delivery. Only the owned4181 helper is
+stopped; its exact650-file duplicate is removed after checking every file
+against the protected served copy/no reparse points.31620/localhost remains
+responsive. The Saved release below is retained history.
+
+Independent readback verifies issue65's entire mirrored body/hash/backlink,
+CLOSED/COMPLETED and exact Project22 item
+`PVTI_lAHOAe2wCs4Bv-E2zhS8utE` Done. Source maintenance and this delivery
+receipt do not renew the frozen book/journal editions or paused showcase.
 
 ## 19 December: Saved cards are deployed
 

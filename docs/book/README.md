@@ -10,7 +10,9 @@ The latest maintained-source addition in Chapter5/S88 traces the Tools pager's
 flattening through lost form/grid relationships into the rejected full-width
 view. Its worked card/painted-image example and short-window retry distinguish
 native control/result grouping from shrinking every picture. Workstream66
-records qualification/delivery; frozen editions remain unchanged.
+records the initial hosted145/146 asynchronous-diary race and stronger
+completed-action postcondition. Application5fb19f4/Pages50455517423 then
+passes full146 hosted and21 actual-public cases; frozen editions remain unchanged.
 
 The preceding maintained-source addition in Chapter5/S87 distinguishes a quiet
 archive from an inspector. A portrait-width Saved card keeps only its name

@@ -70,7 +70,8 @@ Earlier reports remain evidence, not a clean initial qualification.
 
 Atomic11:46:08.303213+05:30 local promotion preserves31620/all675 older
 non-entry files and verifies650 files/six HTTP identities. The actual-local
-21-case check passes1.4 minutes; public delivery remains pending in workstream66.
+21-case check passes1.4 minutes. At that checkpoint, public delivery is
+still pending in workstream66.
 
 The first hosted run50453653459 passes145/146 in15.1 minutes and does not
 deploy. Its diary case begins scrolling the favourites checkbox immediately
@@ -79,7 +80,19 @@ node while Playwright waits for stable geometry. Await the actual
 `Unfavourite` result before continuing. This adds a postcondition rather than
 a delay, scroll retry or relaxed filter/photo/edit/persistence assertion.
 Three fresh actual-local repetitions pass22.7s. Application bytes are
-unchanged; a new full hosted qualification is required.
+unchanged; full hosted qualification has to run again.
+
+That renewed gate succeeds for application
+`5fb19f4fea2107c6786ed2ded428bf5620dae514` through exact Pages
+[50455517423](https://github.com/Zanark/Valet-de-chambre/actions/runs/50455517423).
+Hosted77 domains/full146 Chromium pass,10.8 minutes for browsers.
+Canonical public HTML matches the candidate after CR normalization, and both
+compiled bundles match exactly.21 actual-public HTTPS Edge cases pass91.7s.
+This is three-resource identity/bounded public functionality, not a whole
+artifact/full public146-case audit or human appearance acceptance.
+The owned4181 helper is stopped. Its exact650-file duplicate is removed only
+after every file matches the protected served copy and no reparse points
+exist;31620/localhost stays responsive. Workstream66 is DONE after delivery.
 
 Existing dependent checks now traverse native disclosures/scrolling instead
 of insisting on removed Tools screens. Horizontal bounds remain strict;

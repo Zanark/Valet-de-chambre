@@ -16,7 +16,9 @@ all146 production cases pass56/61/29 with no retries/skips/flakes, followed
 by21 actual-local cases after the protected atomic switch. First hosted
 145/146 does not deploy: await the diary's asynchronous Favourite result
 before scrolling replacement controls. Three fresh local repetitions pass;
-renewed hosted/public delivery remains pending. Frozen editions stay unchanged.
+application5fb19f4 then passes full146 hosted through Pages50455517423 and
+21 actual-public HTTPS Edge cases. Canonical public entry/bundles match the
+candidate within the recorded scope. Frozen editions stay unchanged.
 
 The preceding ninety-entry source was edition
 v72-an-archive-not-an-inspector. The new scene follows the explicit reduction
