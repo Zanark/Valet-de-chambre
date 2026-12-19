@@ -75,3 +75,17 @@ skips or flakes. The650-file candidate is promoted asset-first at00:57:27,
 preserving690 prior resources and the running local server. Twelve affected
 journeys pass89.671 seconds on the actual local website and match those
 qualified IDs. Hosted deployment and actual public checks are still pending.
+
+The01:26 delivery closes that later gate. Exact application
+`3414c0ea56e434c9b6e084c2fc91fb2f3b3e2f47` completes
+[Pages50530075120](https://github.com/Zanark/Valet-de-chambre/actions/runs/50530075120);
+authenticated metadata/logs verify88 domain cases, all162 hosted Chromium
+cases in21.4 minutes and successful deployment. Twelve actual-public journeys
+pass118.537 seconds with the same exact IDs as the local/compiled cases,
+without retries, skips or flakes. The canonical public entry matches after
+removing CR bytes and both compiled bundles match exactly; this is a bounded
+three-resource check, not a full hosted-artifact or public162-case audit.
+The agent-owned4187 preview is stopped and port closure verified. The owner's
+local runtime is not restarted. No duplicate candidate or new images are
+created; original private records, paused showcase work and frozen editions
+remain intact.
