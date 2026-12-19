@@ -10,7 +10,9 @@ The latest maintained-source addition in Chapter5/S87 distinguishes a quiet
 archive from an inspector. A portrait-width Saved card keeps only its name
 and actions, while exact reopened identities retain assessments and private
 ratings. The short-screen retry tests real scrolling rather than smaller
-photographs. Workstream65 records qualification; frozen editions are unchanged.
+photographs. Workstream65 records actual local/public delivery through
+application883d069/Pages50447508457, full144 hosted and eleven actual-public
+cases; frozen editions are unchanged.
 
 The preceding maintained-source addition in Chapter5/S86 distinguishes painted
 photograph size from an oversized contain-fitted frame. Today's Pick's

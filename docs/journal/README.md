@@ -11,8 +11,10 @@ of Saved cards to portrait/name/actions, retaining exact reopened ratings and
 saved identities. It keeps the first native-scroll helper-contract failure
 and eleven affected passes. All144 distinct production cases pass in56/61/27
 shards with no retries/skips/flakes; eleven actual-local cases pass1.4m after
-the protected atomic switch. Public delivery remains separate. Frozen
-editions stay unchanged.
+the protected atomic switch. Application883d069/Pages50447508457 then passes
+full144 hosted Chromium and eleven actual-public HTTPS Edge cases; canonical
+public entry/both bundles match the candidate within the recorded scope.
+Frozen editions stay unchanged.
 
 The preceding eighty-nine-entry source was edition
 v71-a-recommendation-needs-room. The newest scene follows the small-photo/

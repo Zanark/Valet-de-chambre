@@ -38,6 +38,17 @@ reload and failed-image behavior. Build77 domains/all144 distinct production
 cases pass in56/61/27 sequential fresh-browser shards, with zero retries,
 skips or flakes. Atomic10:38:47.491611+05:30 local promotion preserves31620
 and all673 old non-entry files, verifying650 candidate files/six HTTP
-identities. Eleven actual-local cases pass1.4 minutes. Hosted/public delivery
-remains pending in workstream65. No human
-appearance acceptance or new image inspection is claimed.
+identities. Eleven actual-local cases pass1.4 minutes.
+
+Application `883d0698b85804834343f9801e71609567ba39da` is delivered through
+successful Pages
+[50447508457](https://github.com/Zanark/Valet-de-chambre/actions/runs/50447508457).
+Exact hosted logs verify77 domains/full144 Chromium cases,10.3 minutes for
+browsers. Eleven actual-public HTTPS Edge cases pass1.5 minutes. Canonical
+public HTML matches candidate after CR normalization and both bundles match
+exactly. Public entry SHA256 is
+`b6bab7856ae4c018beeeb79e330f75b4d00b372f5dddd1d54925a05309c7e634`.
+This is a three-resource identity check and bounded public functionality,
+not a whole-artifact audit or full public144-case run. Workstream65 records
+the delivery. No human appearance acceptance or new output-image inspection
+is claimed; frozen editions and the paused showcase remain separate.

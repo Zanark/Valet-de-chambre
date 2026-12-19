@@ -1,6 +1,6 @@
 # Current release and historical README qualification
 
-## 19 December: Saved cards qualified locally
+## 19 December: Saved cards are deployed
 
 Saved now uses bounded380px portrait cards with16px padding and one
 name/Use/remove row. Complete existing photographs, exact saved identities,
@@ -19,9 +19,26 @@ JS `index-qyHaHHRm.js`:
 `830e88d3fd913a879ca44a36e46ed0baf7483fbc045c0836201ef71ddbb82c58`;
 CSS `index-Dd__U79I.css`:
 `66b14d0cc1f32429cc0853d236f6608ce54441c8a58b275d2d6f2f3a98d14eed`.
-Public delivery remains pending; the Today's Pick release below is still
-the public application. No new image views/generation, owner appearance
-acceptance or paused showcase/frozen-edition renewal is claimed.
+Application `883d0698b85804834343f9801e71609567ba39da` is public through
+successful Pages
+[50447508457](https://github.com/Zanark/Valet-de-chambre/actions/runs/50447508457).
+Exact hosted logs verify77 domains/full144 Chromium cases,10.3 minutes for
+browsers. Eleven actual-public HTTPS Edge cases pass1.5 minutes. Canonical
+public HTML matches candidate after CR normalization, both compiled bundles
+exactly. Public entry SHA256:
+`b6bab7856ae4c018beeeb79e330f75b4d00b372f5dddd1d54925a05309c7e634`.
+This is a three-resource identity check and bounded eleven-case public
+functionality, not a whole artifact/full public144-case run.
+Workstream65 is DONE after actual delivery. No new image views/generation,
+owner appearance acceptance or paused showcase/frozen-edition renewal is
+claimed. The Today's Pick release below is retained history.
+
+Independent readback verifies issue64's entire mirrored body/hash/backlink,
+CLOSED/COMPLETED and exact Project22 item
+`PVTI_lAHOAe2wCs4Bv-E2zhS8X2I` Done. Only the owned4181 helper is stopped.
+Its exact650-file duplicate candidate is removed after checking every file
+against the protected served copy; evidence and served assets remain.
+Protected31620/localhost remains responsive with the Saved entry.
 
 ## 19 December: Today's Pick is deployed
 

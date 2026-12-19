@@ -1,6 +1,6 @@
 # Image-proportioned Saved outfit cards
 
-Status: IN_PROGRESS
+Status: DONE
 Milestone: Replace stretched archive cards with complete portraits and a single padded name/action row
 Dependencies: Existing saved identities, personal ratings, image failure handling and protected local server
 Purpose: Address the owner's19 December10:21:28.033+05:30 screenshot: the card is too wide and should contain only the outfit, name, Use this outfit and cross button, with elegant padding.
@@ -16,8 +16,9 @@ Acceptance criteria:
 - Use and remove share the name row; phone icon action retains its accessible Use this outfit name and44px target.
 - Keyboard scrolling/actions and removal focus work at320px width and short landscape in both themes.
 - Saved content/private ratings/export identities remain unchanged; required application and actual delivery gates are recorded.
-Completion evidence: Build77 domains/eleven affected/all144 distinct production cases pass in56/61/27 sequential fresh-browser shards, zero retries/skips/flakes. First focused7/8 helper-contract failure retained; explicit auto-scroll/tabindex contract keeps horizontal/viewport bounds. Atomic10:38:47.491611+05:30 local switch preserves31620/all673 old non-entry files, verifies650 files/six HTTP identities. Eleven actual-local cases pass1.4m. Public delivery pending.
+Completion evidence: Build77 domains/eleven affected/all144 distinct production cases pass in56/61/27 sequential fresh-browser shards, zero retries/skips/flakes. First focused7/8 helper-contract failure retained; explicit auto-scroll/tabindex contract keeps horizontal/viewport bounds. Atomic10:38:47.491611+05:30 local switch preserves31620/all673 old non-entry files, verifies650 files/six HTTP identities. Eleven actual-local cases pass1.4m. Application883d0698b85804834343f9801e71609567ba39da/Pages50447508457 SUCCESS; exact hosted logs77 domains/full144 Chromium,10.3m browsers. Eleven actual-public HTTPS Edge cases pass1.5m. Canonical public HTML matches candidate after CR normalization, JS/CSS exactly. Three-resource/bounded-public scope, not whole artifact/full public suite or human appearance acceptance.
 Completion log:
+- 2026-12-19,10:56:04.1627123+05:30 - Exact-source hosted144 and eleven actual-public cases pass; public entryb6bab7856ae4c018beeeb79e330f75b4d00b372f5dddd1d54925a05309c7e634 and both compiled bundles verified against candidate. Saved cards are delivered at both actual addresses; source bookS87/90-scene journalv72 updated, frozen editions/showcase remain separate.
 - 2026-12-19,10:40:33.2912619+05:30 - All144 distinct production cases pass in three bounded shards. Atomic local switch retains protected runtime/older assets; eleven actual-local cases pass. Entry69896217b38527e613d7bbae5536b5048a93842367f193cf0d6f4143e0181dab, JS index-qyHaHHRm.js, CSS index-Dd__U79I.css. Public remains pending; no human appearance acceptance.
 - 2026-12-19,10:21:28.033+05:30 - Owner rejects overwide Saved card and redundant detail. Implement bounded portrait cards, one title/action row, unchanged exact saved keys and native keyboard scrolling. No new images or private schema. Existing rating tests now reopen saved outfits to verify their unchanged assessments in the studio rather than requiring removed card controls.
 
