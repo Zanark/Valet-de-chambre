@@ -514,10 +514,23 @@ selector. Ordinary paragraphs, labels, navigation and inputs remain sharp.
 The new case first fails the unchanged compiled site at the unshadowed entrance
 masthead. Final compiled focused qualification passes all three selected cases
 in13.988s, including the prior eighteen-size/both-theme navbar matrix. Build
-and85 domain cases pass. Full production, protected-local and actual-public
-qualification are pending at this source checkpoint. No fresh image inspection,
-WCAG certification, owner appearance approval or renewed frozen edition is
-claimed. Workstream50/actual issue49 is reopened, not duplicated.
+and85 domain cases pass. The complete production invocation subsequently passes
+all157 exact cases together in779.658s, retaining833 census visits and zero
+retries, skips or flakes. A guarded650-file local switch preserves688 old
+resources and the active listener; three actual-local cases pass in13.420s.
+
+Application `d730f28d1f4917283322a2485ee4b91446ad81f8` and exact Pages run
+`50498185783` then pass authenticated hosted85-domain/full157-Chromium
+verification in16.5m and deployment. Three actual-public HTTPS cases pass
+in15.163s with the same qualified identities. The canonical public entry
+CR-normalizes to the local entry; both compiled bundles match exactly.
+JavaScript bytes remain unchanged. This establishes those three resources
+and affected public cases, not a full public157-case or hosted-artifact audit.
+The owned preview is stopped and its equal650-file duplicate removed after
+the delivery gates, reclaiming140354732 bytes while retaining reports and the
+protected runtime. Workstream50/actual issue49 is completed, not duplicated.
+No fresh image inspection, WCAG certification, owner appearance approval or
+renewed frozen edition is claimed.
 
 ## Faster colour, two different kinds of texture
 

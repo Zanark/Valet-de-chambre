@@ -34,6 +34,7 @@ their explicit role included.
 <a id="q5-display-shadow"></a>
 **Predict [q5-display-shadow]:** Why can a shadow-exists check pass while the logo
 still has a much weaker treatment than the adjacent heading?
+[Check the reasoning](#a5-display-shadow).
 
 <a id="a5-display-shadow"></a>
 **Answer [a5-display-shadow]:** A more specific component rule can override the

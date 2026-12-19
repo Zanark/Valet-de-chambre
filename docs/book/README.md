@@ -10,8 +10,10 @@ The latest maintained-source addition in Chapter5/S94 follows the renewed
 light-theme heading/logo readability correction through missing selector
 boundaries and a weaker navbar override. Its worked shared-token/unchanged-frame
 check and changed-font retry distinguish real display roles from normal text.
-Build85 domains/three compiled focused cases pass; full/local/public qualification
-is pending at this checkpoint. Frozen PDF/HTML editions remain unchanged.
+Build85 domains/all157 production together, exact hosted85/full157 Chromium/
+Pages50498185783 and three actual-local/three actual-public cases pass. Canonical
+public entry/bundles match within the declared scope, not a full public suite or
+fresh appearance acceptance. Frozen PDF/HTML editions remain unchanged.
 
 The earlier maintained-source addition in Chapter5/S89 treats the owner's
 two-input limit as an architecture contract. Inventory and explicit ratings
