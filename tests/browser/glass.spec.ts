@@ -171,7 +171,7 @@ test('wallpaper samples actual preview pixels, interpolates colours and reuses c
   expect((await material(page)).filter).toContain('blur(24px)');
 });
 
-test('outfit transitions never flash final palette colours through clear garment backgrounds', async ({ page }) => {
+for (const theme of ['dark', 'light'] as const) test(`outfit transitions never flash final palette colours through clear garment backgrounds in ${theme}`, async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem('valet-wardrobe-v1', JSON.stringify({
     outfit: { topId: 'sand-tee', bottomId: 'black-cargos', layered: true },
     saved: [], theme: 'dark', garmentTransparency: 100,
@@ -189,46 +189,44 @@ test('outfit transitions never flash final palette colours through clear garment
     contentType: 'image/png',
     body: Buffer.from(png[route.request().url().includes('white-tee--') ? 1 : 0]!, 'base64'),
   }));
-  for (const theme of ['dark', 'light'] as const) {
-    await setTheme(page, theme);
-    const observation = page.evaluate(async () => {
-      const wallpaper = document.querySelector<HTMLElement>('.ambient-wallpaper')!;
-      const properties = ['--preview-a', '--preview-b', '--preview-c'];
-      const mismatches: { frame: number; property: string; source: string; copy: string }[] = [];
-      let comparisons = 0, transitions = 0;
-      for (let frame = 0; frame < 180; frame++) {
-        await new Promise(requestAnimationFrame);
-        const source = getComputedStyle(wallpaper);
-        if (wallpaper.getAnimations().some(animation => animation instanceof CSSTransition)) transitions++;
-        for (const field of document.querySelectorAll<HTMLElement>('.garment-wallpaper')) {
-          if (!field.checkVisibility()) continue;
-          const copy = getComputedStyle(field);
-          for (const property of properties) {
-            const a = source.getPropertyValue(property), b = copy.getPropertyValue(property);
-            const channels = (color: string) => color.match(/[\d.]+/g)!.slice(0, 3).map(Number);
-            comparisons++;
-            if (channels(a).some((value, i) => Math.abs(value - channels(b)[i]!) > 1) && mismatches.length < 12) {
-              mismatches.push({ frame, property, source: a, copy: b });
-            }
+  await setTheme(page, theme);
+  const observation = page.evaluate(async () => {
+    const wallpaper = document.querySelector<HTMLElement>('.ambient-wallpaper')!;
+    const properties = ['--preview-a', '--preview-b', '--preview-c'];
+    const mismatches: { frame: number; property: string; source: string; copy: string }[] = [];
+    let comparisons = 0, transitions = 0;
+    for (let frame = 0; frame < 180; frame++) {
+      await new Promise(requestAnimationFrame);
+      const source = getComputedStyle(wallpaper);
+      if (wallpaper.getAnimations().some(animation => animation instanceof CSSTransition)) transitions++;
+      for (const field of document.querySelectorAll<HTMLElement>('.garment-wallpaper')) {
+        if (!field.checkVisibility()) continue;
+        const copy = getComputedStyle(field);
+        for (const property of properties) {
+          const a = source.getPropertyValue(property), b = copy.getPropertyValue(property);
+          const channels = (color: string) => color.match(/[\d.]+/g)!.slice(0, 3).map(Number);
+          comparisons++;
+          if (channels(a).some((value, i) => Math.abs(value - channels(b)[i]!) > 1) && mismatches.length < 12) {
+            mismatches.push({ frame, property, source: a, copy: b });
           }
         }
       }
-      return { mismatches, comparisons, transitions };
-    });
-    await page.evaluate(() => new Promise<void>(resolve => requestAnimationFrame(() => {
-      const shell = document.querySelector<HTMLElement>('#issue')!;
-      for (const name of ['a', 'b', 'c']) shell.style.setProperty(`--preview-target-${name}`, '#00ff00');
-      resolve();
-    })));
-    await choosePieces(page, 'red-tee', 'black-cargos');
-    await expect(page.locator('.ambient-wallpaper')).toHaveAttribute('data-source', /red-tee--black-cargos/);
-    await choosePieces(page, 'white-tee', 'black-cargos');
-    await expect(page.locator('.ambient-wallpaper')).toHaveAttribute('data-source', /white-tee--black-cargos/);
-    const result = await observation;
-    expect(result.comparisons).toBeGreaterThan(100);
-    expect(result.transitions).toBeGreaterThan(30);
-    expect(result.mismatches).toEqual([]);
-  }
+    }
+    return { mismatches, comparisons, transitions };
+  });
+  await page.evaluate(() => new Promise<void>(resolve => requestAnimationFrame(() => {
+    const shell = document.querySelector<HTMLElement>('#issue')!;
+    for (const name of ['a', 'b', 'c']) shell.style.setProperty(`--preview-target-${name}`, '#00ff00');
+    resolve();
+  })));
+  await choosePieces(page, 'red-tee', 'black-cargos');
+  await expect(page.locator('.ambient-wallpaper')).toHaveAttribute('data-source', /red-tee--black-cargos/);
+  await choosePieces(page, 'white-tee', 'black-cargos');
+  await expect(page.locator('.ambient-wallpaper')).toHaveAttribute('data-source', /white-tee--black-cargos/);
+  const result = await observation;
+  expect(result.comparisons).toBeGreaterThan(100);
+  expect(result.transitions).toBeGreaterThan(30);
+  expect(result.mismatches).toEqual([]);
 });
 
 test('a late decode cannot recolour a newer preview and empty selections restore the default', async ({ page }) => {
