@@ -483,6 +483,13 @@
       "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhS_zLY",
       "bodyHash": "1e7f6d36d2d034805a2bc534656013ab883bbd1a30f1afebb87ca55e072a90e5",
       "status": "Done"
+    },
+    "71_NAVBAR_LOGO_SCALE.todo": {
+      "issue": "https://github.com/Zanark/Valet-de-chambre/issues/70",
+      "number": 70,
+      "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhTAV-s",
+      "bodyHash": "53444e8884cd111b21718670520dcc31a2aef5c68f7c82d3a0d4f213a510e679",
+      "status": "In Progress"
     }
   },
   "project": {

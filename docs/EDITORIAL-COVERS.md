@@ -1,5 +1,70 @@
 # Two editions of one outfit
 
+## Larger navbar logo, same outer frame
+
+The19 December18:14:59.427+05:30 request explicitly enlarges the navbar
+logo by1.5 without enlarging the bar. This supersedes the earlier modest
+28px treatment below, not the photographic cover artwork or exact spelling.
+The single-line wordmark now uses42px instead of28px,27px instead of18px
+in short windows, and `clamp(18px,5.7vw,30px)` instead of
+`clamp(12px,3.8vw,20px)` on phones. Every term is multiplied by1.5;
+the letters are not horizontally squashed or transformed.
+
+The available space does not grow with the lettering. The two-row header
+arrangement therefore starts at1280px, but retains92px above the existing
+1050px breakpoint. Intermediate, phone and short-window heights remain
+86,88 and64px respectively. The intermediate brand row uses tighter leading;
+the outer frame and the navigation's44px targets stay unchanged.
+
+Narrow and short headers keep a44px theme button around the complete
+sun/moon scene, uniformly scaled to42 by24px. The redundant visual theme
+label is hidden there; its accessible switch label remains, and forced
+colours retain the visible text alternative. The menu keeps its44px target.
+Only the header's inner inset reduces to8px at400px and below, avoiding a
+logo/control collision at320px without changing the bar's width or the
+other surfaces' padding. Short windows at760px and below also use a
+fluid inner header inset, zero inter-control gaps and normal tracking
+with wrapped labels. The wardrobe label has a50px minimum target: its
+actual45.19px longest word does not fit the generic44px target with
+padding. All other targets retain at least44px; no font is reduced.
+
+A transform-only logo enlargement would leave its old layout allocation
+and cover neighbouring controls. A disposable prototype instead measures
+the actual enlarged font and responsive arrangement. The regression checks
+eighteen viewport/breakpoint boundaries in both themes, including568x320,
+exact font ratio, unchanged bar bounds, complete lettering and every
+navigation text fragment, nonoverlap and44px controls.
+The previous keyboard/navigation/padding case remains, with only its
+superseded small-logo assertions deliberately updated.
+
+Build and85 domain cases pass. Both final affected compiled-candidate
+browser cases pass together11.910s. The new assertion fails the actual old local
+build at2457px: expected42px, received28px. The first attempt passed a
+Windows path to Playwright's regular-expression file selector and selected
+zero tests; that is retained as a harness error, not a regression result.
+The first fifteen-size pass missed a600px landscape collision. Stop its
+superseded full run rather than keep testing stale output; expand the
+matrix before correcting the layout. Label-range checks then expose the
+longest word even after control boxes fit. Preserve both failed focused
+results and the disposable probe's invalid media-query syntax, rather than
+weakening the label assertion or mistaking ignored CSS for a valid repair.
+The corrected media rule and measured50px target pass the expanded matrix.
+The final full invocation passes156/157 in774.614s. The remaining case
+cannot create Edge's page context before its body starts; the cause is
+unproven, not attributed to the logo or to a warning in the launch log.
+That exact unchanged case passes in a fresh4.330s invocation. Qualification
+independently matches all157 successful case identities across both retained
+reports, with one worker each and no automatic retries/skips/flakes; this
+is not described as one completely green local invocation. The original
+833-visit census remains intact.
+
+At18:56:33.501929,650 verified files are promoted assets-first before the
+atomic local entry switch, preserving686 older resources and owner31620.
+Both local hostnames match entryc7e7336a, JS60517163 and CSS0ba8e6c1.
+Both affected actual-local cases pass11.761s. Hosted and actual-public
+qualification remain pending. No new image inspection, owner acceptance or frozen book/journal
+edition is claimed; maintained bookS93/journalv78 are separate sources.
+
 ## Current correction: the word changes, not the photograph
 
 The renewed19 December request is implemented as56 immutable, word-local
@@ -244,10 +309,11 @@ keyboard actions and existing dialogs retain their actual handlers.
 The cover sheet can scroll if its text outgrows the reserved space; narrow
 layouts place the bar below the rail/photo row, not over the model.
 
-The earlier75px desktop logo was rejected. The replacement is28px versus the
+The earlier75px desktop logo was rejected. At that checkpoint the replacement was28px versus the
 original25px, inside fixed92px desktop,86px intermediate,88px phone and64px
 short-window header tracks. Shared inner gutters remain; the change does not
-reintroduce cramped surfaces or alter the glass slider/theme control.
+reintroduce cramped surfaces or alter the glass slider/theme control. The
+later explicit1.5x request above supersedes this historical logo size.
 
 ## Attempts and evidence boundary
 

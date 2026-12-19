@@ -56,6 +56,7 @@ FILES.append("67_TWO_INPUT_AUTOMATION.todo")
 FILES.append("68_UNPICTURED_PREVIEW_LAYOUT.todo")
 FILES.append("69_COMPLETE_UI_FORMATTING.todo")
 FILES.append("70_COMPARE_FULL_PHOTOGRAPHS.todo")
+FILES.append("71_NAVBAR_LOGO_SCALE.todo")
 
 
 def gh(*arguments):

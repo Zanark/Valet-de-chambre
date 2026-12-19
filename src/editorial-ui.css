@@ -62,7 +62,7 @@
 
 .editorial-ui .topbar a.wordmark {
   grid-area: brand;
-  font-size: 28px;
+  font-size: 42px;
   line-height: 1.1;
   padding: 0;
   max-width: 100%;
@@ -140,19 +140,29 @@
   max-height: calc(100dvh - 2 * var(--editorial-gutter));
 }
 
-@media (max-width: 1050px) and (min-height: 501px) {
+@media (max-width: 1280px) and (min-height: 501px) {
   .editorial-ui .topbar {
-    flex-basis: 86px;
-    height: 86px;
     grid-template-columns: minmax(0, 1fr) auto;
-    grid-template-rows: 42px 44px;
+    grid-template-rows: 48px 44px;
     grid-template-areas: "brand tools" "navigation navigation";
     gap: 0;
+  }
+
+  .editorial-ui .topbar a.wordmark {
+    line-height: .8;
   }
 
   .editorial-ui .topbar .tabs {
     justify-content: space-between;
     gap: 8px !important;
+  }
+}
+
+@media (max-width: 1050px) and (min-height: 501px) {
+  .editorial-ui .topbar {
+    flex-basis: 86px;
+    height: 86px;
+    grid-template-rows: 42px 44px;
   }
 }
 
@@ -165,7 +175,8 @@
   }
 
   .editorial-ui .topbar a.wordmark {
-    font-size: clamp(12px, 3.8vw, 20px);
+    font-size: clamp(18px, 5.7vw, 30px);
+    line-height: 1.1;
   }
 
   .editorial-ui .topbar .tabs button {
@@ -192,7 +203,65 @@
   }
 
   .editorial-ui .topbar a.wordmark {
-    font-size: 18px;
+    font-size: 27px;
+  }
+
+  .editorial-ui .topbar .tabs {
+    gap: 8px !important;
+  }
+}
+
+@media (max-width: 400px) {
+  .editorial-ui .topbar {
+    padding-inline: 8px;
+  }
+}
+
+@media (max-width: 760px), (max-height: 500px) {
+  .editorial-ui .topbar .header-tools {
+    gap: 0;
+  }
+
+  .editorial-ui .topbar .sunrise-toggle {
+    width: 44px;
+    padding: 0;
+    gap: 0;
+  }
+
+  .editorial-ui .topbar .sunrise-toggle .theme-toggle-label {
+    display: none;
+  }
+
+  .editorial-ui .topbar .sunrise-toggle .theme-scene {
+    flex-shrink: 0;
+    transform: scale(.75);
+  }
+}
+
+@media (forced-colors: active) {
+  .editorial-ui .topbar .sunrise-toggle .theme-toggle-label {
+    display: inline;
+  }
+}
+
+@media (max-width: 760px) and (max-height: 500px) {
+  .editorial-ui .topbar {
+    padding-inline: clamp(1px, calc(50vw - 284px), 20px);
+    gap: 0;
+  }
+
+  .editorial-ui .topbar .tabs {
+    gap: 0 !important;
+  }
+
+  .editorial-ui .topbar .tabs button {
+    padding: 6px 2px !important;
+    letter-spacing: 0 !important;
+    white-space: normal;
+  }
+
+  #app.editorial-ui .topbar .tabs button[data-nav=studio] {
+    min-width: 50px;
   }
 }
 

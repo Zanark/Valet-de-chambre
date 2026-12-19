@@ -1,0 +1,34 @@
+# Larger logo, unchanged navbar
+
+Status: IN_PROGRESS
+Milestone: Exact1.5x masthead with unchanged responsive navbar bounds
+Dependencies: Existing single-line identity, native navigation and theme controls
+Purpose: Enlarge the owner's navbar logo without enlarging the bar or covering controls.
+Tasks:
+- Multiply the actual wordmark fonts by1.5 at the existing desktop, phone and short-window breakpoints.
+- Preserve bar width/height, complete single-line lettering and44px controls; adapt only header spacing and responsive arrangement.
+- Regress actual old build, qualify responsive/theme/keyboard behavior and maintain the book, story journal and actual delivery evidence.
+Acceptance criteria:
+- Exact VALET de CHAMBRE lettering is1.5x its preceding font size without stretching or clipping.
+- Existing92/86/88/64px bar heights and outer width remain unchanged; logo, navigation and tools do not overlap.
+- Sun/moon, forced-colour text, keyboard navigation and existing wardrobe workflows remain usable.
+- Build, domains, full browser suite and observed authorized deployment pass; no fresh human image acceptance inferred.
+Completion evidence: Build/85 domains/two focused11.910s pass. Full156/157 in774.614s retains one pre-context Edge closure/cause unproven; fresh exact case4.330s passes, all157 successful identities independently matched across reports, not one fully green invocation. Original833-visit census retained.650-file atomic promotion preserves686 resources/owner31620; two actual-local11.761s pass. Hosted/public delivery pending.
+Completion log:
+- 2026-12-19,18:56:47.6856663+05:30 - All157 distinct production identities
+  have successful results across full156/157 and one fresh exact case.
+  Preserve original pre-context Edge closure, cause unknown; no automatic
+  retries/skips/flakes, no claim of one fully green invocation.
+  Guarded650-file switch18:56:33.501929 preserves686 resources/owner31620;
+  entryc7e7336a/JS60517163/CSS0ba8e6c1 match both local hostnames.
+  Two actual-local cases pass11.761s. Hosted/public pending.
+- 2026-12-19,18:41:46.8044111+05:30 - Final expanded matrix passes.
+  First fifteen-size pass misses600px landscape collision; stop its
+  superseded full run and expand coverage. Actual label ranges expose
+  the45.19px longest word, which needs50px target allocation rather than
+  smaller text or weaker assertions. Preserve failed label attempts and
+  invalid media-query prototype. Final18-size/both-theme case and retained
+  native keyboard workflow pass11.910s; full157 running on final candidate.
+- 2026-12-19,18:21:36.6445719+05:30 - Actual CSS-only disposable prototype covers eighteen viewport boundaries without logo/control collisions. A literal font multiplication needs a wider two-row breakpoint and compact complete theme artwork on narrow headers; transformed wordmark overlap is rejected. No application deployment yet.
+
+GitHub issue: https://github.com/Zanark/Valet-de-chambre/issues/70

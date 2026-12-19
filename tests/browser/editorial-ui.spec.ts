@@ -152,7 +152,7 @@ test('options support keyboard entry, Escape, outside dismissal and dialog retur
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
 });
 
-test('the modest masthead keeps a fixed navbar and balanced breathing room without covering navigation', async ({ page }) => {
+test('the enlarged masthead keeps a fixed navbar and balanced breathing room without covering navigation', async ({ page }) => {
   await page.goto('./'); await enter(page);
   for (const viewport of [
     { width: 1440, height: 900 }, { width: 390, height: 844 },
@@ -173,10 +173,12 @@ test('the modest masthead keeps a fixed navbar and balanced breathing room witho
         brandWidth: brand.width, brandScrollWidth: node.querySelector('.wordmark')!.scrollWidth,
       };
     });
-    expect(header.left).toBeGreaterThanOrEqual(19);
-    expect(header.right).toBeGreaterThanOrEqual(19);
+    const headerInset = viewport.width <= 400 ? 8 : 19;
+    expect(header.left).toBeGreaterThanOrEqual(headerInset);
+    expect(header.right).toBeGreaterThanOrEqual(headerInset);
     expect(header.height).toBe(viewport.height <= 500 ? 64 : viewport.width <= 600 ? 88 : 92);
-    expect(header.fontSize).toBeLessThanOrEqual(28);
+    const previousFont = viewport.height <= 500 ? 18 : viewport.width <= 600 ? Math.min(20, Math.max(12, viewport.width * .038)) : 28;
+    expect(header.fontSize).toBeCloseTo(previousFont * 1.5, 2);
     expect(header.top).toBeGreaterThanOrEqual(0);
     expect(header.bottom).toBeGreaterThanOrEqual(0);
     expect(header.brandScrollWidth).toBeLessThanOrEqual(header.brandWidth + 1);
@@ -214,6 +216,83 @@ test('the modest masthead keeps a fixed navbar and balanced breathing room witho
     await page.keyboard.press('Escape');
     await page.locator('.topbar [data-nav=studio]').click();
   }
+});
+
+test('the 1.5x logo preserves navbar dimensions and clear controls at responsive boundaries in both themes', async ({ page }) => {
+  test.setTimeout(90_000);
+  await page.goto('./'); await enter(page);
+  for (const theme of ['light', 'dark'] as const) {
+    await setTheme(page, theme);
+    for (const viewport of [
+      { width: 2457, height: 1100 }, { width: 1440, height: 900 },
+      { width: 1281, height: 900 }, { width: 1280, height: 900 },
+      { width: 1051, height: 768 }, { width: 1050, height: 768 },
+      { width: 768, height: 1024 }, { width: 760, height: 1024 },
+      { width: 601, height: 844 }, { width: 600, height: 844 },
+      { width: 401, height: 844 }, { width: 400, height: 844 },
+      { width: 390, height: 844 }, { width: 320, height: 568 },
+      { width: 844, height: 390 },
+      { width: 600, height: 390 }, { width: 640, height: 390 },
+      { width: 568, height: 320 },
+    ]) {
+      await page.setViewportSize(viewport);
+      await page.evaluate(() => document.fonts.ready);
+      const header = await page.locator('.topbar').evaluate(node => {
+        const rect = (element: Element) => {
+          const box = element.getBoundingClientRect();
+          return { left: box.left, right: box.right, top: box.top, bottom: box.bottom, width: box.width, height: box.height };
+        };
+        const brand = node.querySelector('.wordmark')!;
+        const controls = [...node.querySelectorAll('button')].map(rect).filter(box => box.width > 0 && box.height > 0);
+        const box = rect(node), logo = rect(brand);
+        const overlaps = (a: typeof box, b: typeof box) =>
+          a.left < b.right - 1 && a.right > b.left + 1 && a.top < b.bottom - 1 && a.bottom > b.top + 1;
+        const labelsFit = [...node.querySelectorAll('.tabs button')].every(button => {
+          const target = rect(button);
+          const walker = document.createTreeWalker(button, NodeFilter.SHOW_TEXT);
+          for (let text = walker.nextNode(); text; text = walker.nextNode()) {
+            const range = document.createRange();
+            range.selectNodeContents(text);
+            if ([...range.getClientRects()].some(label => label.width > 0 && label.height > 0 &&
+              (label.left < target.left - 1 || label.right > target.right + 1 ||
+                label.top < target.top - 1 || label.bottom > target.bottom + 1))) return false;
+          }
+          return true;
+        });
+        return {
+          box, logo, controls, labelsFit, font: parseFloat(getComputedStyle(brand).fontSize),
+          text: brand.textContent!.replace(/\s/g, ''), transform: getComputedStyle(brand).transform,
+          collisions: controls.some(control => overlaps(logo, control)) ||
+            controls.some((control, index) => controls.slice(index + 1).some(other => overlaps(control, other))),
+        };
+      });
+      const label = `${theme} ${viewport.width}x${viewport.height}`;
+      const previousFont = viewport.height <= 500 ? 18 : viewport.width <= 600 ? Math.min(20, Math.max(12, viewport.width * .038)) : 28;
+      const gutter = Math.min(40, Math.max(20, viewport.width * .024));
+      expect(header.font, label).toBeCloseTo(previousFont * 1.5, 2);
+      expect(header.box.height, label).toBe(viewport.height <= 500 ? 64 : viewport.width <= 600 ? 88 : viewport.width <= 1050 ? 86 : 92);
+      expect(header.box.left, label).toBeCloseTo(gutter, 1);
+      expect(header.box.width, label).toBeCloseTo(viewport.width - 2 * gutter, 1);
+      expect(header.text, label).toBe('VALETdeCHAMBRE');
+      expect(header.transform, label).toBe('none');
+      expect(header.collisions, label).toBe(false);
+      expect(header.labelsFit, label).toBe(true);
+      for (const box of [header.logo, ...header.controls]) {
+        expect(box.left, label).toBeGreaterThanOrEqual(header.box.left - 1);
+        expect(box.right, label).toBeLessThanOrEqual(header.box.right + 1);
+        expect(box.top, label).toBeGreaterThanOrEqual(header.box.top - 1);
+        expect(box.bottom, label).toBeLessThanOrEqual(header.box.bottom + 1);
+      }
+      for (const control of header.controls) {
+        expect(control.width, label).toBeGreaterThanOrEqual(44);
+        expect(control.height, label).toBeGreaterThanOrEqual(44);
+      }
+      await expect(page.locator('.topbar .theme-sun')).toHaveCount(1);
+      await expect(page.locator('.topbar .theme-moon')).toHaveCount(1);
+    }
+  }
+  await page.emulateMedia({ forcedColors: 'active' });
+  await expect(page.locator('.topbar .theme-toggle-label')).toBeVisible();
 });
 
 test('0%, default 100% and 200% change only glass strength and survive reloads in both themes', async ({ page }) => {

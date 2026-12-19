@@ -7,6 +7,46 @@ This release chapter connects build output, hosting and evidence. You should be
 able to release a small inventory change without publishing private references
 or mistaking a green local build for a public website.
 
+## Enlarge the content without enlarging its frame
+
+The owner's masthead request has two independent requirements: make the logo
+1.5 times larger and leave the navbar's size unchanged. Increasing the bar
+to fit would satisfy only the first. Keeping its old font on a phone would
+satisfy only the second. Multiplying the desktop size and both ends of the
+phone clamp preserves the requested ratio; layout must then solve the
+remaining space problem. [S93]
+
+At320px, the previous logo occupied about115px. The new one needs about173px,
+but the existing inner header has only240px shared with124px of tools.
+A visual transform cannot create the missing width: it simply paints into
+the controls. Instead, compact the theme artwork without shrinking its44px
+hit target, reduce only the narrow header's inner inset, and retain the
+complete single-line name. At a changed width of1051px, do not accidentally
+adopt the86px tablet height: a two-row arrangement can still occupy the
+existing92px desktop frame. Arrangement and outer dimensions are different
+contracts.
+
+Retry at600px in a short landscape window. The first implementation's
+control boxes collide; after their gaps are corrected, the longest label
+still extends past its own target. An8px font does not imply a short word:
+the measured uppercase wardrobe word is45.19px wide before padding.
+Allocate a50px target for it rather than reducing the font or weakening
+the text assertion. The expanded eighteen-size matrix checks individual
+text ranges as well as button rectangles. A CSS prototype is evidence
+only if its media query actually parses and applies.
+
+<a id="q5-logo-frame"></a>
+**Predict [q5-logo-frame]:** Why can a1.5x transform pass a navbar-height
+check yet make the menu unusable?
+
+<a id="a5-logo-frame"></a>
+**Answer [a5-logo-frame]:** A transform changes painted size without allocating
+more layout space. The logo can cover a correctly sized menu while the bar
+stays exactly the same height. Verify the actual font ratio and both outer
+dimensions, then compare the logo with every visible control at breakpoint
+edges in both themes. Retain the native keyboard checks.
+[Return to the question](#q5-logo-frame).
+
 ## A formatting audit needs a state model
 
 Repairing one rejected preview does not qualify its neighbours. The next owner

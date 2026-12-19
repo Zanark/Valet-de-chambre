@@ -1,10 +1,11 @@
 # Valet de chambre workstreams
 
 Status: IN_PROGRESS
-Milestone: Workstream70 DONE: complete bounded Compare photos delivered0dace69/Pages50486432478;85 domains/full156 production/hosted and five actual-public cases pass. Workstream69 remains historical, not proof of the previously untested image framing. Existing28 cargo pairs/global pose review and paused README/frozen editions remain separate
+Milestone: Workstream71 IN_PROGRESS: exact1.5x/fixed-navbar local delivery, all157 successful production identities across retained full156/157 plus fresh exact case; pre-context Edge closure retained. Build/85 domains/two actual-local pass, hosted/public pending. Workstream70 Compare remains delivered0dace69/Pages50486432478. Existing28 cargo pairs/global pose review and paused README/frozen editions remain separate
 Dependencies: None
 Purpose: Keep delivery, evidence and unfinished work visible.
 Tasks:
+- 71_NAVBAR_LOGO_SCALE.todo - Exact1.5x single-line logo, unchanged navbar bounds and clear responsive controls.
 - 70_COMPARE_FULL_PHOTOGRAPHS.todo - Complete bounded model photographs side by side, with actual inner-image containment regression.
 - 69_COMPLETE_UI_FORMATTING.todo - Complete current interface census, responsive/theme formatting audit, measured fixes and verified delivery; fresh image inspection remains unavailable.
 - 68_UNPICTURED_PREVIEW_LAYOUT.todo - Repair collapsed garment pictures/overlapping labels and replace the empty portrait fallback with content-led responsive reading.
