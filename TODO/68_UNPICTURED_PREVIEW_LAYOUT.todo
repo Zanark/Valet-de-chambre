@@ -1,0 +1,24 @@
+# Readable garment previews for unpictured combinations
+
+Status: IN_PROGRESS
+Milestone: Repair the missing-editorial preview rejected in the owner's screenshot
+Dependencies: Exact reusable garment boards, protected runtime, private photo and outfit-state compatibility
+Purpose: Restore visible garment pictures, separate labels and a content-led preview instead of overlapping pieces inside an oversized empty portrait frame.
+Tasks:
+- Isolate reusable photographic garment layout from the legacy draggable-board positioning rules.
+- Size garment photographs by their real product aspect ratio and keep labels in normal flow.
+- Give missing-editorial content a padded responsive hierarchy without changing model-editorial covers.
+- Check the exact white/grey tucked selection and an unsupported three-piece layer across narrow, short and desktop screens in both themes.
+- Maintain documentation and actual issue/Project tracking; qualify and publish the exact repair.
+Acceptance criteria:
+- All selected garments have visible decoded raster images, non-overlapping labels and reachable export actions.
+- The missing-editorial stage follows content height rather than reserving a blank photograph-shaped frame.
+- Exact garments, hems, scores, local-photo overrides, export behavior and last catalogue preference remain intact.
+- Existing model-editorial covers and required application gates remain intact.
+- Local, hosted and public delivery evidence is separate from visual inspection and owner acceptance.
+Completion evidence: Build85 domains/all147 distinct production identities pass41/26/16/36/28, one worker and zero retries/skips/flakes. Entry693782a6f6e3fda0e67bdac3cb62a4547b54d62f2464adf705f60c4579dc948f atomically promoted15:23:22.910773+05:30 after650-file qualification, preserving680 older non-entry files and protected31620. Both local hostnames match entry/bundles;12 actual-local cases pass11/1. First full145/147 real4px rail and pre-context Edge closure, first landscape-size/theme-fixture failures retained. Hosted/public delivery pending; no new images, human appearance acceptance or frozen-edition renewal.
+Completion log:
+- 2026-12-19,14:50:00.982+05:30 - Owner supplies the white long-sleeve/light-grey denim tucked preview and rejects its formatting. No additional image generation or inventory changes requested.
+- 2026-12-19,15:25:03.5977144+05:30 - Complete final147-case production identity verification and12 actual-local cases pass after protected atomic promotion, without restarting the owner process. Hosted/public delivery still pending.
+
+GitHub issue: https://github.com/Zanark/Valet-de-chambre/issues/67

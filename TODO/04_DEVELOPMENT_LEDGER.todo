@@ -9,6 +9,21 @@ Tasks:
 Acceptance criteria: Evidence and human approval stay separate.
 Completion evidence: This ledger is perpetual, excluded from feature issue sync.
 Completion log:
+- 2026-12-19,15:25:03.5977144+05:30 - Corrected preview build/85 domains/
+  all147 exact production identities pass41/26/16/36/28 with no retries,
+  skips or flakes. Qualified650-file candidate promoted15:23:22.910773
+  without restarting31620, preserving680 older non-entry files. Both local
+  hostnames match693782a6 entry and compiled bundles;12 actual-local
+  cases pass11/1. Hosted/public qualification pending; no image generation
+  or appearance acceptance. First failed/superseded receipts retained.
+- 2026-12-19,15:12:22.2559858+05:30 - Workstream68/actual issue67:
+  reproduce collapsed unpictured product layout from legacy draggable class.
+  Two old-build cases fail; first candidate reveals real43.83px landscape
+  pictures plus a theme-fixture mistake. Container stacking fixes size.
+  First full145/147 catches real4px selected rail plus pre-context Edge
+  closure of unknown cause. Restore340px minimum while allowing growth and
+  keep theme-aware ink; three affected cases/85 domains pass. Renewed full
+  production/delivery pending, not owner appearance acceptance.
 - 2026-12-19,14:46:04.291323+05:30 - Deliver automatic wardrobe application
   14b55de045ef01f48a8e2da8ff029e45c8c4cb86 through Pages50468111114.
   Exact logs verify85 domains/full145 hosted Chromium10.5m;43 actual-public

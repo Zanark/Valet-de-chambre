@@ -1,10 +1,11 @@
 # Valet de chambre workstreams
 
 Status: IN_PROGRESS
-Milestone: Workstream67 DONE: clothes-and-ratings-only automatic tools delivered as14b55de/Pages50468111114,85 domains/full145 hosted and43 actual-public cases. Workstream66 layout remains preserved. Existing28 cargo pairs/global pose review and paused README/frozen editions remain separate
+Milestone: Workstream68 IN PROGRESS: readable unpictured garment previews pass85 domains/all147 production/12 actual-local after protected atomic promotion; hosted/public pending. Workstream67 automatic tools remain delivered. Existing28 cargo pairs/global pose review and paused README/frozen editions remain separate
 Dependencies: None
 Purpose: Keep delivery, evidence and unfinished work visible.
 Tasks:
+- 68_UNPICTURED_PREVIEW_LAYOUT.todo - Repair collapsed garment pictures/overlapping labels and replace the empty portrait fallback with content-led responsive reading.
 - 67_TWO_INPUT_AUTOMATION.todo - Automatic suggestions, rotation, taste, small capsule and wardrobe insights from clothes/ratings only; no fabricated wear history.
 - 66_TOOLS_VISUAL_HIERARCHY.todo - Bounded controls/navigation, garment/palette-led results and native keyboard workspaces across Tools.
 - 65_SAVED_OUTFIT_CARDS.todo - Portrait-width Saved cards with one padded name/action row and native keyboard scrolling.

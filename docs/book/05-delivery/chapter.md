@@ -7,6 +7,41 @@ This release chapter connects build output, hosting and evidence. You should be
 able to release a small inventory change without publishing private references
 or mistaking a green local build for a public website.
 
+## A loaded image is not necessarily a visible garment
+
+The unpictured white/grey tucked selection had valid product URLs, decoded
+images and the correct piece count. It still showed overlapping labels and
+almost no clothing. A legacy draggable-board class supplied absolute
+positioning and44% dimensions to the new photographic board's pieces.
+Both pieces left grid flow and occupied the same location. Counting nodes or
+decoding every catalogue image could not detect that failure. [S90]
+
+The component boundary now includes layout: direct garment children remain
+in normal grid/flex flow, while their product frames derive height from the
+3:4 image shape. The main unpictured preview separately follows its content,
+not the fixed portrait ratio used by model editorials. These are distinct
+representations even when they describe the same outfit.
+
+The changed-condition retry matters. A three-piece board can still become
+unreadable after absolute positioning is removed: an844-pixel-wide landscape
+window leaves only a narrow middle preview between two side sections.
+Stacking according to that actual container, not just the viewport breakpoint,
+keeps the pictures useful. Native scrolling reaches the later pieces and the
+export action without inventing a model photograph.
+
+<a id="q5-visible-board"></a>
+**Predict [q5-visible-board]:** Every product decodes at600x800 and the board
+has three children. What evidence is still missing before calling its layout
+usable? Try the case before reading [the explanation](#a5-visible-board).
+
+<a id="a5-visible-board"></a>
+**Answer [a5-visible-board]:** Measure displayed image dimensions, separate
+piece rectangles, roles/names below their own images, containment and actual
+scroll reachability at narrow and short sizes. Decoding establishes resource
+availability, not painted size or reading order. Even passing those checks
+does not establish human visual acceptance; the current image-view allowance
+is exhausted and no additional human image inspection is claimed.
+
 ## An input budget is an architecture boundary
 
 A beautifully laid-out diary still fails if its owner will never maintain it.

@@ -69,6 +69,66 @@ historical media are not deleted: avoiding new files is not a safe-delete audit.
 
 ## Qualification and release boundary
 
+### A decoded photograph can still be an invisible preview
+
+The owner's19 December14:50:00.982+05:30 screenshot rejects the white
+long-sleeve/light-grey denim tucked preview: labels overlap while the garment
+pictures disappear inside a largely empty portrait frame. Disposable Edge
+measurement establishes a shared CSS collision, not missing image files.
+Legacy `.board-piece` styling absolutely positions draggable pieces at44%
+width/height with a centring transform. The reusable photographic board used
+the same class without resetting those properties. Both pieces consequently
+occupied the same coordinates; their measured pictures were only19.33px high.
+
+The reusable component now owns its direct children's normal-flow geometry.
+Its product frames use automatic height and the3:4 product aspect ratio,
+instead of inheriting a percentage image-frame height. This shared correction
+also protects All outfits, Styles and Compare. The unpictured main selection
+gets a separate content-height, padded glass surface with smaller supporting
+type; it no longer borrows the model editorial's fixed portrait stage.
+Actual model-editorial cover composition is unchanged. Container queries stack
+pieces when the actual preview column is too narrow, including short landscape
+windows where a large viewport does not imply a wide middle column.
+
+Two new regressions exercise that exact two-piece selection and an unsupported
+three-piece layer at1440x1100,320x640 and844x390 in both themes. They decode the
+actual raster images, measure their displayed aspect ratio and minimum width,
+check separate contained roles/names, exclude overlapping piece rectangles and
+reach every photograph and export action by native scrolling. They preserve
+the last catalogue preference. Both fail against the previous protected build
+and pass against the corrected isolated candidate. The first corrected run
+also exposed a real43.83px three-piece landscape picture, fixed with container
+stacking; its other failure was a fixture comparing preferences before and
+after an intentional theme change. That fixture now starts in the same final
+theme, without weakening the catalogue-state assertion.
+
+The first full run passes145 of147 cases. One real regression leaves the
+selected-garment rail only4px high for a narrow incomplete selection: a
+content-height empty state still needs the old340px minimum first row.
+Restoring that minimum while allowing growth fixes the existing rail/removal
+case. The new transparent board also uses the current theme's foreground
+instead of the old solid board's fixed dark ink. Three directly affected cases
+then pass. The other full-run failure is an Edge closure before browser-context
+creation; its cause is unknown, not attributed to the application. The original
+run is retained, and complete qualification restarts in sequential bounded
+groups against rebuilt immutable candidate bytes.
+
+The rebuilt final candidate passes85 domains and all147 exact production
+browser identities in five sequential groups41/26/16/36/28, with one worker
+and no retries, skips or flakes. Its650-file candidate is atomically promoted
+at15:23:22.910773+05:30 without restarting protected process31620 or removing
+the680 older non-entry resources that open tabs may need. Twelve affected
+cases pass against that actual localhost, including Compare and the existing
+rail/removal path. Both local hostnames match the entry and compiled bundles.
+The JavaScript filename changes but its body remains byte-identical; this is
+a CSS-only runtime correction, not a change to inventory or recommendation data.
+
+Workstream68 records hosted and public outcomes only after observed.
+These are decode/geometry/workflow checks, not new human image inspection,
+new garment photography or owner appearance acceptance. No image credits,
+inventory changes or new board rasters are involved. Frozen book/journal
+editions and the paused showcase remain separate.
+
 Unit checks enumerate all 205 exact recipes and verify actual WebP resources,
 ordered pieces, separate hems, private override routing and unchanged
 photographic counts. A bounded browser audit visits every page and decodes

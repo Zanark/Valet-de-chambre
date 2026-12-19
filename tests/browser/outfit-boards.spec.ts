@@ -74,6 +74,75 @@ test('an exact hem keeps its model editorial and keyboard dismissal returns to t
   await expect(page.locator('.workspace')).toHaveAttribute('data-panel', 'preview');
 });
 
+for (const selection of [
+  { key: 'white-tee--light-grey-jeans--tucked', garment: 'white-tee', mode: 'long', hem: 'tucked', pieces: 2 },
+  { key: 'red-tee--white-half-sleeve--black-cargos--layered', garment: 'red-tee', mode: 'layered', hem: '', pieces: 3 },
+]) {
+  test(`unpictured preview keeps ${selection.key} images and labels in normal readable flow`, async ({ page }) => {
+    test.setTimeout(120000);
+    await page.goto('./'); await enter(page);
+    await setTheme(page, 'dark');
+    const previous = await page.evaluate(() => localStorage.getItem('valet-wardrobe-v1'));
+    await page.getByRole('button', { name: 'All outfits', exact: true }).click();
+    await page.locator('#board-garment').selectOption(selection.garment);
+    await page.locator('#board-mode').selectOption(selection.mode);
+    await page.locator('#board-hem').selectOption(selection.hem);
+    await page.locator(`[data-open-board="${selection.key}"]`).click();
+    await page.locator('#board-use').click();
+    const board = page.locator('#selection-board .outfit-board');
+    await expect(board.locator('[data-board-piece]')).toHaveCount(selection.pieces);
+    for (const viewport of [{ width: 1440, height: 1100 }, { width: 320, height: 640 }, { width: 844, height: 390 }]) {
+      await page.setViewportSize(viewport);
+      for (const theme of ['light', 'dark'] as const) {
+        await setTheme(page, theme);
+        const layout = await board.evaluate(async element => {
+          const rect = (node: Element) => {
+            const r = node.getBoundingClientRect();
+            return { x: r.x, y: r.y, right: r.right, bottom: r.bottom, width: r.width, height: r.height };
+          };
+          const pieces = await Promise.all([...element.querySelectorAll<HTMLElement>('[data-board-piece]')].map(async piece => {
+            const image = piece.querySelector('img')!;
+            image.loading = 'eager'; await image.decode();
+            return { box: rect(piece), image: rect(image), role: rect(piece.querySelector('.board-piece-role')!),
+              label: rect(piece.querySelector('strong')!), position: getComputedStyle(piece).position };
+          }));
+          const scene = element.closest('.studio-scene')!;
+          const content = scene.querySelector('.combination-empty')!;
+          return { board: rect(element), scene: rect(scene), content: rect(content), flow: getComputedStyle(content).position,
+            ink: getComputedStyle(element).color, headingInk: getComputedStyle(scene.querySelector('h3')!).color, pieces };
+        });
+        expect(layout.flow).toBe('static');
+        expect(layout.ink).toBe(layout.headingInk);
+        expect(Math.abs(layout.scene.height - layout.content.height)).toBeLessThan(2);
+        for (const piece of layout.pieces) {
+          expect(piece.position).toBe('static');
+          expect(piece.image.width).toBeGreaterThan(70);
+          expect(piece.image.height / piece.image.width).toBeCloseTo(4 / 3, 1);
+          expect(piece.role.y).toBeGreaterThanOrEqual(piece.image.bottom - 1);
+          expect(piece.label.y).toBeGreaterThanOrEqual(piece.role.bottom - 1);
+          expect(piece.label.bottom).toBeLessThanOrEqual(piece.box.bottom + 1);
+          expect(piece.box.x).toBeGreaterThanOrEqual(layout.board.x - 1);
+          expect(piece.box.right).toBeLessThanOrEqual(layout.board.right + 1);
+        }
+        for (let i = 0; i < layout.pieces.length; i++) {
+          for (let j = i + 1; j < layout.pieces.length; j++) {
+            const a = layout.pieces[i]!.box, b = layout.pieces[j]!.box;
+            expect(a.right <= b.x + 1 || b.right <= a.x + 1 || a.bottom <= b.y + 1 || b.bottom <= a.y + 1).toBe(true);
+          }
+        }
+        for (const image of await board.locator('img').all()) {
+          await image.scrollIntoViewIfNeeded();
+          await expect(image).toBeInViewport();
+        }
+        await page.locator('#export-combination').scrollIntoViewIfNeeded();
+        await expect(page.locator('#export-combination')).toBeInViewport();
+        await bounds(page);
+      }
+    }
+    expect(await page.evaluate(() => localStorage.getItem('valet-wardrobe-v1'))).toBe(previous);
+  });
+}
+
 test('board filters, details and empty states remain reachable on narrow, short and wide screens in both themes', async ({ page }) => {
   await page.goto('./'); await enter(page);
   for (const viewport of [{ width: 1440, height: 1100 }, { width: 320, height: 640 }, { width: 844, height: 390 }]) {
