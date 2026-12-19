@@ -504,6 +504,13 @@
       "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhTFTrI",
       "bodyHash": "f4ffb789143a1888684c6002e8c9460250a69a361b46c58c78d4750db3b3e6ef",
       "status": "Done"
+    },
+    "74_WALLPAPER_COMPOSITOR_FLICKER.todo": {
+      "issue": "https://github.com/Zanark/Valet-de-chambre/issues/73",
+      "number": 73,
+      "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhTGhWw",
+      "bodyHash": "c9034165bb22d63f5f35aac1ee20604a5ccdabc2de055cda6ed1c92c126798be",
+      "status": "In Progress"
     }
   },
   "project": {

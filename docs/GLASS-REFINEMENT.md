@@ -1,5 +1,56 @@
 # Glass must look like glass
 
+## Recurring flicker: inspect the painted background, not only its clocks
+
+The 20 December correction reports persistent background flickering and supplies
+a local recording. All 667 frames can be decoded privately; abrupt edge-region
+changes and short reversals establish a background symptom independently of
+ordinary outfit-photo replacement. The recording and captures remain private.
+No fresh human image review or replay on the owner's hardware is claimed.
+
+The earlier repairs synchronize drift and colour clocks. Those tests remain
+valuable, but matching computed colours do not prove that the browser painted
+the gradient on every frame. A disposable Edge reproduction at 2552x1250 catches
+a flat-grey background patch: the sampled change is 21.46 RGB units, followed
+by a 21.42-unit recovery in the next captured frame.
+
+The wallpaper is a clipped fixed host with a moving gradient and soft-light
+texture children. It also sits behind independently frosted interface surfaces.
+Its normal painting now has explicit boundaries: `isolation:isolate`
+keeps blending within the wallpaper scene, `contain:paint` bounds descendant
+painting to that scene, and an identity `translateZ(0)` gives the fixed ambient
+host an explicit transform boundary. The exact browser-internal compositor
+failure is not established by these captures. The ambient host paints at `z-index:0`,
+not behind the isolated issue's root. It is prepended before the positioned
+main content at the same index; the header remains above both at index 2.
+This preserves the background/content relationship without a negative ambient
+layer. No gradient, Gaussian grain, Perlin, blur,
+palette transition or drift animation is removed. Garment windows keep their
+existing geometry and clock synchronization.
+
+An initial isolation-only A/B capture looks promising, but the first new
+both-theme regression still fails at 21 and 76.65 units. Preserve that result:
+one successful trace was insufficient. The host-contained candidate passes six
+independent captures in both themes, totaling 1193 frames; the largest adjacent
+sampled change is 7.08 units. The regression requires more than 80 closely spaced
+frame pairs and a maximum below 12 units, rather than accepting an empty or
+sparsely captured stream. Missing capture timestamps fail explicitly.
+
+The first full 170-case run still catches both painted-frame failures, despite
+those six successful captures; its other 168 cases pass. Promoting only the
+moving gradient leaves a light-theme failure and is discarded. The revised
+nonnegative ambient stacking boundary then passes all 17 glass cases, including
+both painted checks, and a fresh two-case run with an explicit stack invariant.
+Complete final-source and actual-delivery qualification remain separate gates.
+
+Four small exposed-background patches are sampled from actual JPEG screencast
+frames. The limit allows gradual palette movement and compression variation;
+it is not a whole-screen perceptual metric, an FPS promise or qualification of
+every GPU. The existing material, texture, readiness, reduced-motion,
+reduced-transparency and forced-colour checks remain independent. Workstream 74
+records complete production, protected-local and exact public delivery only
+when those gates actually pass.
+
 ## Performance: keep the material, stop repeating its preparation
 
 The19 December07:08:42.565+05:30 request reports a laggy website. Production

@@ -7,6 +7,68 @@ This release chapter connects build output, hosting and evidence. You should be
 able to release a small inventory change without publishing private references
 or mistaking a green local build for a public website.
 
+## Matching clocks do not prove a continuously painted background
+
+The next recording exposes a gap in the earlier wallpaper checks. The source
+and garment windows can report matching colours and drift clocks while an
+exposed background region briefly turns flat grey. The owner experiences the
+painted page, not the agreement between JavaScript and computed CSS. [S97]
+
+Follow the rendering boundary as well as the data flow. The wallpaper host
+contains a moving gradient, static Gaussian grain and adjustable Perlin.
+Frosted surfaces sample the scene above it. Explicit isolation keeps soft-light
+blending inside the wallpaper; paint containment bounds its descendant painting;
+an identity three-dimensional transform gives the fixed ambient host an explicit
+transform boundary. The captures do not identify the browser's internal defect.
+The host also uses a nonnegative index within the isolated
+issue. It is prepended before the main content at index 0; the header stays above
+both at index 2. This changes layer ownership, not the requested gradient,
+texture strength, colour interpolation, drift or garment pixels.
+
+Work through the actual qualification. A disposable Edge capture at the
+recording's desktop width catches a 21.46-channel background jump followed by
+a 21.42-channel recovery. An isolation-only comparison looks quieter, yet the
+first new dark/light regression still fails. Do not promote a successful
+experiment into a completed fix. The final paint-contained source must satisfy
+the same pixel limit, not a relaxed one; six independent captures then pass.
+Even those are insufficient: the full run catches both painted failures while
+the other 168 cases pass. Moving-gradient hints do not resolve the light case
+and are removed. After correcting the ambient stacking boundary, all 17 glass
+cases pass. Full final-source and actual-delivery checks are still independent.
+
+The regression decodes actual screencast frames and averages four small
+exposed-background patches. Closely spaced frames must change by less than
+12 RGB units, with more than 80 valid adjacent pairs. A missing timestamp is an
+error, not an excuse to drop a troublesome frame. Gradual palette changes and
+JPEG variation remain possible, so this is a bounded continuity check rather
+than a perceptual score or a promise about every browser and GPU.
+
+Changed-condition retry: keep the colour clocks correct but expose the wallpaper
+to rapid garment selection and gallery repainting in the other theme. A clock
+assertion can still pass; the painted-frame check must remain. Conversely,
+continuous background pixels do not establish readable glass, correct
+garment-window alignment or accessibility. Retain those independent checks and
+repeat the affected journeys on the actual promoted and public builds.
+
+<a id="q5-painted-background"></a>
+**Predict [q5-painted-background]:** The source and every local copy agree within
+2ms, but the recording shows a short grey flash. Which evidence is missing, and
+why is one successful isolation probe insufficient?
+
+<a id="a5-painted-background"></a>
+**Answer [a5-painted-background]:** Clock agreement describes animation state,
+not rasterization or compositing. Sample actual painted background frames during
+the interaction, require enough adjacent pairs, and distinguish ordinary palette
+movement from a brief loss and recovery. One passing probe cannot exclude the
+intermittent failure that the first expanded run actually catches. The final
+source needs fresh qualification with unchanged limits and separate material,
+accessibility and delivery checks.
+[Return to the question](#q5-painted-background).
+
+The [living glass guide](../../GLASS-REFINEMENT.md) preserves failed attempts,
+the bounded pixel observations and the private-recording boundary. No fresh
+human image review or replay on the owner's hardware is implied.
+
 ## A recoloured photograph is evidence of colours, not evidence of fit
 
 The next request keeps the155 combinations but changes how the owner can

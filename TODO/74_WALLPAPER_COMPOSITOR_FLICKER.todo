@@ -1,0 +1,31 @@
+# Wallpaper compositor flicker
+
+Status: IN_PROGRESS
+Milestone: Continuous painted wallpaper during outfit changes
+Dependencies: Existing palette clocks, glass surfaces and protected local runtime
+Purpose: Fix the owner's recurring background flash without removing the gradient, grain, drift, transparency or photographic previews.
+Tasks:
+- Analyze the supplied local recording without publishing private captures.
+- Reproduce actual painted-frame flashes in disposable Edge, not only computed colour-clock agreement.
+- Isolate wallpaper blending, contain its painting and give the fixed wallpaper a stable compositor boundary.
+- Cover actual painted continuity at the recording's desktop width in both themes, retaining existing motion, transparency and failure checks.
+- Run required build/domain/full browser checks, update localhost safely, deploy and independently verify the exact public version.
+- Maintain teaching/journal sources and actual issue/Project tracking; preserve paused showcase work and private state.
+Acceptance criteria:
+- No flat-grey background flash in the controlled outfit-switch reproduction; ordinary gradual palette changes remain.
+- Gradient, grain, Perlin, drift, garment transparency and readable glass remain intact.
+- Reduced motion, reduced transparency, forced colours and visible failures retain their independent behavior.
+- Tests inspect real painted frames, not just matching CSS animation clocks.
+- Protected localhost/browser stay running; verified candidate is promoted asset-first.
+- Exact application deployment and live workflows are verified before completion.
+Completion evidence: Pending. CSS compositor correction implemented after controlled A/B reproduction; no fresh human image review claimed.
+Completion log:
+- Owner reports persistent flicker and supplies a local 22.23-second/667-frame recording. Numeric analysis finds abrupt background-region changes, including short reversals, not just changing outfit pixels.
+- Disposable Edge at 2552x1250 reproduces a flat-grey frame: 217 captured baseline frames, maximum sampled edge change 21.46 RGB units, followed by 21.42 recovery. The same reproduction with isolated wallpaper blending and a fixed compositor boundary captures 222 frames, maximum 3.42 units. This is a bounded pixel observation, not exhaustive hardware or human visual approval.
+- Add actual-painted continuity cases in both themes; preserve existing palette readiness/visibility tests. Local/public delivery remains pending.
+- Initial build catches optional CDP timestamps; handle missing metadata explicitly. The first selector invocation finds no tests because a filesystem path is a runner regex; use the exact filename pattern. Build and all 89 domain cases then pass.
+- The first two-theme painted run still fails at 21/76.65 RGB units despite the encouraging isolation probe. A diagnostic run passes but does not erase those failures. Add paint containment to the final source rather than weakening the 12-unit limit.
+- Six independent host-contained captures pass 1193 frames, peak 7.08, but the first full 170-case run still catches both painted failures while the other 168 pass. Preserve this failed candidate; do not assemble a passing release from earlier focused captures.
+- Moving-gradient compositor hints still leave a light-theme failure and are removed. Correct the ambient host to nonnegative index 0, prepended before main at index 0 and below header at index 2. Build/89 domains/all 17 glass cases and a fresh two-case stack/pixel check pass. Final full qualification is running; localhost/public delivery remain separate.
+
+GitHub issue: https://github.com/Zanark/Valet-de-chambre/issues/73

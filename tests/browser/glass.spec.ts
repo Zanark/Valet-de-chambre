@@ -274,6 +274,75 @@ for (const theme of ['dark', 'light'] as const) test(`outfit transitions never f
   expect(result.mismatches).toEqual([]);
 });
 
+for (const theme of ['dark', 'light'] as const) test(`painted wallpaper stays continuous during outfit changes at desktop recording size in ${theme}`, async ({ page, context }) => {
+  test.setTimeout(90000);
+  await page.setViewportSize({ width: 2552, height: 1250 });
+  await page.addInitScript(theme => localStorage.setItem('valet-wardrobe-v1', JSON.stringify({
+    outfit: { topId: 'sand-tee', bottomId: 'black-cargos' },
+    saved: [], theme, garmentTransparency: 100,
+  })), theme);
+  await page.goto('./'); await enter(page);
+  await expect(page.locator('.ambient-wallpaper')).toHaveAttribute('data-source', /editorial/);
+  const boundary = await page.locator('.ambient-wallpaper').evaluate(node => ({
+    isolation: getComputedStyle(node).isolation,
+    transform: getComputedStyle(node).transform,
+    zIndex: getComputedStyle(node).zIndex,
+  }));
+  expect(boundary.isolation).toBe('isolate');
+  expect(boundary.transform).not.toBe('none');
+  expect(boundary.zIndex).toBe('0');
+  const session = await context.newCDPSession(page);
+  const frames: { data: string; timestamp: number | undefined }[] = [];
+  const acknowledgements: Promise<unknown>[] = [];
+  session.on('Page.screencastFrame', frame => {
+    frames.push({ data: frame.data, timestamp: frame.metadata.timestamp });
+    acknowledgements.push(session.send('Page.screencastFrameAck', { sessionId: frame.sessionId }));
+  });
+  await session.send('Page.startScreencast', {
+    format: 'jpeg', quality: 70, maxWidth: 1280, maxHeight: 700, everyNthFrame: 1,
+  });
+  try {
+    for (const top of ['white-tee', 'red-tee', 'lilac-tee', 'charcoal-tee', 'sand-tee']) {
+      await choosePieces(page, top, 'black-cargos');
+      await page.waitForTimeout(700);
+    }
+    await page.waitForTimeout(3000);
+  } finally {
+    await session.send('Page.stopScreencast');
+    await Promise.all(acknowledgements);
+  }
+  const samples = await page.evaluate(async frames => {
+    const canvas = document.createElement('canvas');
+    const context = canvas.getContext('2d')!;
+    const result: { timestamp: number; colours: number[] }[] = [];
+    for (const frame of frames) {
+      if (frame.timestamp === undefined) throw new Error('Painted frame has no capture timestamp');
+      const image = new Image(); image.src = `data:image/jpeg;base64,${frame.data}`;
+      await image.decode();
+      canvas.width = image.naturalWidth; canvas.height = image.naturalHeight;
+      context.drawImage(image, 0, 0);
+      const colours = [100, 250, 400, 550].flatMap(y => {
+        const pixels = context.getImageData(2, y, 4, 12).data;
+        return [0, 1, 2].map(channel => {
+          let sum = 0;
+          for (let index = channel; index < pixels.length; index += 4) sum += pixels[index]!;
+          return sum / 48;
+        });
+      });
+      result.push({ timestamp: frame.timestamp, colours });
+    }
+    return result;
+  }, frames);
+  await test.info().attach('painted-wallpaper-samples', { body: JSON.stringify(samples), contentType: 'application/json' });
+  const adjacent = samples.slice(1).flatMap((sample, index) => {
+    const previous = samples[index]!;
+    return sample.timestamp - previous.timestamp <= .1
+      ? [Math.max(...sample.colours.map((value, channel) => Math.abs(value - previous.colours[channel]!)))] : [];
+  });
+  expect(adjacent.length).toBeGreaterThan(80);
+  expect(Math.max(...adjacent)).toBeLessThan(12);
+});
+
 test('a pending palette copy rejoins its current source clock after becoming ready', async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem('valet-wardrobe-v1', JSON.stringify({
     outfit: { topId: 'white-tee', bottomId: 'black-cargos' },
