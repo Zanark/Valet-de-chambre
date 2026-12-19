@@ -1,6 +1,6 @@
 # Complete photographs in Compare
 
-Status: IN_PROGRESS
+Status: DONE
 Milestone: Two complete, comfortably scaled photographs visible side by side
 Dependencies: Existing Compare selectors, editorial routing and photographic boards
 Purpose: Correct the owner's rejected zoomed-in Compare photos without generating new images or changing either outfit.
@@ -14,8 +14,18 @@ Acceptance criteria:
 - Wide, tablet, phone and short-window comparisons keep left/right columns and proportionate pictures.
 - Existing selectors, Swap, model/board display and failure recovery remain usable.
 - Build, domain tests, browser suite and observed delivery pass; automated geometry is not fresh human image review.
-Completion evidence: Local qualified: build/85 domains/all156 exact production together774.143s and five actual-local Compare51.380s pass, zero retries/skips/flakes. Original833-visit census retained; new inner-image assertion fails actual old build.650 files atomically promoted preserving684 resources/owner31620. Hosted/public delivery pending; no fresh image inspection or owner acceptance.
+Completion evidence: Published0dace69ad7d0363b87af36b1d95f907c8d1bbb75/Pages50486432478 delivered. Build/85 domains/all156 exact production together774.143s, hosted85/full156 Chromium18.8m, five actual-local51.380s and five actual-public53.874s pass, zero retries/skips/flakes. Original833-visit census retained; new inner-image assertion fails actual old build.650 files promoted preserving684 resources/owner31620; canonical public entry/bundles match within bounded three-resource scope. Owned preview stopped/verified140353706-byte duplicate removed. No fresh image inspection, full public156/artifact audit or owner acceptance.
 Completion log:
+- 2026-12-19,18:10:22.3325964+05:30 - Actual delivery verified before DONE.
+  Published0dace69/Pages50486432478 succeeds; independent authenticated
+  logs verify85 domains/full156 Chromium18.8m and successful build/deploy.
+  Five exact actual-public Compare cases pass53.874s, matching qualified
+  and actual-local identities without retries/skips/flakes. Canonical
+  public entry058fc32a CR-normalizes to local0821a278; JS60517163 and
+  CSS5b4c789c match, bounded three-resource scope. Stop owned4184 and
+  remove650 fully matched files/no reparse points,140353706 bytes.
+  Protected31620/browser untouched. Actual issue/Project reconciliation
+  follows; no owner appearance acceptance inferred.
 - 2026-12-19,17:46:47.7675589+05:30 - Full156 exact identities pass together
   774.143s, one worker/no retries/skips/flakes.650-file guarded atomic
   switch17:45:07.818545 preserves684 resources/owner31620; both hostnames

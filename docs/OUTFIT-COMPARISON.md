@@ -160,3 +160,23 @@ Actual hosted/public delivery remains pending at this source checkpoint.
 Workstream70 records those outcomes only after observed.
 No new raster, source-photo edit, generation credit or owner appearance
 acceptance is implied.
+
+### Public correction release
+
+Application `0dace69ad7d0363b87af36b1d95f907c8d1bbb75` completes exact Pages
+run `50486432478`:85 domain cases and all156 hosted Chromium cases pass in
+18.8 minutes, followed by successful deployment. Five actual-public HTTPS
+Compare cases pass53.874 seconds and independently match the same five
+qualified identities as actual localhost; zero retries, skips or flakes.
+This includes complete framing across seven sizes/both themes, independent
+choices/Swap/no persistence, private-photo boards, failure recovery and narrow
+keyboard access. It is not a full156-case public run or new human image review.
+
+Canonical public entry `058fc32a...` matches the candidate after CR
+normalization; unchanged JS content `60517163...` and corrected CSS
+`5b4c789c...` match exactly. This is a bounded three-resource readback, not a
+whole hosted-artifact audit. The owned preview is stopped and its650-file
+duplicate removed after full protected-copy equality/no-reparse checks,
+reclaiming140,353,706 bytes. Protected process31620 and the owner's browser
+remain untouched. Workstream70 is complete after these actual outcomes;
+frozen book/journal editions, paused showcase and owner acceptance stay separate.
