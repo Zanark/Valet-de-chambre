@@ -3,12 +3,13 @@
   "title": "A wardrobe, not a shopping list",
   "subtitle": "From a fitting room to a single-screen wardrobe",
   "author": "Valet de chambre development notebook",
-  "edition": "v78-a-larger-name-in-the-same-frame",
+  "edition": "v79-the-letters-needed-a-little-depth",
   "audience": "private-local",
   "displayOffset": "+05:30",
-  "cutoff": "2026-12-19T19:24:05.7341715+05:30",
-  "scopeNote": "The seventy-eighth maintained source has96 scenes. Include the actual18:14:59.427 request for a1.5x logo/fixed navbar, measured space/word constraints, retained bar bounds/controls and18-size/both-theme label matrix. Preserve zero-test/invalid-media errors, missed600px collision, stopped superseded full run and label failures. Build85 domains/two focused11.910s pass. Initial full156/157 in774.614s retains pre-context Edge closure/cause unproven; fresh exact case4.330s passes, all157 successful production identities matched across reports, not one green local invocation;833 census visits retained. Published1b66021/Pages50493221773 hosted85/full157 Chromium22.2m/deploy succeeds. Two actual-local11.761s/two actual-public13.335s match exact IDs.650-file promotion preserves686 resources/31620; canonical public entry/bundles match within bounded scope. Owned preview stopped/verified140354739-byte duplicate removed. Preserve95 earlier scenes/history; no new images, owner acceptance, frozen editions, paused showcase or unrelated cargo/pose repair.",
+  "cutoff": "2026-12-19T19:46:23.1991171+05:30",
+  "scopeNote": "The seventy-ninth maintained source has97 scenes. Include the actual19:33:51.807 fancy-heading/logo light-theme shadow request, explicit ordinary-text exclusion, missing entrance/dialog coverage and weak navbar override. Preserve the actual old-build failure and obsolete Styles font-role assumption; computed-font audit identifies serif insight numerals. Final build85 domains/three compiled focused13.988s pass, including preceding fixed-frame navbar matrix. Full157 production running; local/hosted/public delivery not yet qualified. Preserve96 earlier scenes/history. No new image views/generation, owner appearance acceptance, WCAG certification, renewed frozen editions or unrelated paused work.",
   "sources": [
+    {"id": "display-shadows", "path": "docs/GLASS-REFINEMENT.md", "description": "Explicit fancy-only light-theme heading/logo shadow request; current role/cascade boundaries, missing entrance/dialog coverage, shared theme-aware paint, actual font-role correction and qualification limits."},
     {"id": "navbar-logo", "path": "docs/EDITORIAL-COVERS.md", "description": "Explicit1.5x/fixed-navbar request, measured responsive width conflict, native font scaling, retained bar dimensions and44px controls, complete compact sun/moon scene and forced-colour text; actual qualification boundaries."},
     {"id": "interface-formatting", "path": "docs/INTERFACE-FORMATTING.md", "description": "Explicit whole-interface request, state inventory, shared comfortable controls, component-responsive imagery, real cascade failure and distinction between clipped text and permitted serif ink; final qualification boundaries."},
     {"id": "unpictured-layout", "path": "docs/OUTFIT-BOARDS.md", "description": "Explicit broken missing-editorial preview; measured legacy draggable CSS collision, normal-flow product frames, content-height reading and container-responsive stacking; failures and actual qualification boundaries."},
@@ -71,6 +72,7 @@
     {"id": "layered", "path": "docs/LAYERED-COLLECTION.md", "description": "Three owned textured tops, layered styling, actual source/mask attempts, capacity fixes, future casting and bounded qualification."}
   ],
   "coverage": [
+    {"sourceId": "display-shadows", "locator": "19 December: one treatment for the actual display roles; workstream50; bookS94", "entryIds": ["vdc-the-letters-needed-a-little-depth"], "note": "Include actual19:33:51.807 request, existing weaker/partial shadow scope, unchanged typography/frame and ordinary/dark/forced-colour exclusions. Preserve initial unshadowed-cover regression and Inter Styles-label correction; capture actual computed-font audit and qualifier state without inventing image/owner acceptance or future delivery."},
     {"sourceId": "navbar-logo", "locator": "Larger navbar logo, same outer frame; workstream71; bookS93", "entryIds": ["vdc-a-larger-name-in-the-same-frame"], "note": "Include actual18:14:59.427 request, space budget rather than arbitrary font cap, unchanged frame/earlier reflow and retained native accessibility. Preserve zero-test harness error and actual old-font failure. Record complete/local/hosted/public results only after observed; no fresh image acceptance or frozen editions."},
     {"sourceId": "outfit-comparison", "locator": "A complete photograph, not a cropped grid track; workstream70; bookS92", "entryIds": ["vdc-a-full-outfit-not-a-close-up"], "note": "Include actual17:22:37.978 owner rejection, genuine gap in prior general formatting proof, image/grid1464.66px inside660px clipping ancestor despite contain, bounded complete portrait allocation and centred two-column workspace. Preserve initial wrong-entrance probe and first30-second matrix budget failure. Record actual complete/local/hosted/public results only after observed; no new images, human appearance acceptance or renewed frozen editions."},
     {"sourceId": "interface-formatting", "locator": "Audit the states, not only the first screen; Keep a failed measurement honest; workstream69", "entryIds": ["vdc-not-just-the-card-in-the-screenshot"], "note": "Include actual15:47:26.342 whole-UI request, repeated small controls and cramped hierarchy,125 baseline states/693 occurrences rather than unique bugs, fixture mistakes, phone cascade failure and overbroad vertical probe. Record actual complete/local/hosted/public outcomes only after observed. No fresh image views, human acceptance or frozen-edition renewal."},
@@ -159,6 +161,23 @@
     {"sourceId": "layered", "locator": "What changed; images and actual attempts; state and capacity; qualification; publication", "entryIds": ["vdc-layered-live", "vdc-layered-collection"], "note": "Include unknown new sizes, inner/outer ownership distinction, four actual generation calls, lost brown sleeves, dark chroma holes, corrected fixtures, enlarged private capacities, new model preference, local qualification and later exact-source publication. Preserve the earlier entry's uncertainty and distinguish owner acceptance."}
   ],
   "entries": [
+    {
+      "id": "vdc-the-letters-needed-a-little-depth",
+      "when": "2026-12-19T19:33:51.807+05:30",
+      "heading": "The letters needed a little depth",
+      "paragraphs": [
+        "The larger navigation name was on the site, but size was not the only obstacle to reading it. The owner asked for shadows on the fancy headings and logos because the light background made them difficult to read. Normal text was explicitly outside the request.",
+        "There was already a small shadow inside the issue, which made it tempting to treat this as a request that had somehow been completed before. Its boundary mattered: the entrance and top-level dialogs were outside it. The newer navbar also used a separate, much weaker shadow. Having some shadow somewhere was not the same as giving the decorative lettering a consistent treatment.",
+        "The correction gives the actual display roles one light-theme treatment: a tight dark edge with a short soft shadow behind it. The italic connector and upright logo words inherit the same value. Dark mode and forced colours remove it. Nothing changes the fonts, their sizes, the photograph pixels or the newly protected navigation-bar dimensions.",
+        "The first expanded check fails on an assumption about the old Styles selector. Those labels now use ordinary Inter, not the serif display face. Changing their typography to make the test pass would violate the request. They are excluded instead. A computed-font check across the wardrobe and all seven tools also finds the large serif wardrobe-insight numbers, which do belong with the fancy lettering.",
+        "The unchanged compiled site fails the new entrance check before the correction. Afterwards the build, all eighty-five domain cases and the three compiled focused cases pass, including the preceding responsive logo checks. The full production run and actual local and public delivery are still pending at this checkpoint. These are checks of paint, scope and geometry, not a new image review or the owner's acceptance of the appearance."
+      ],
+      "evidence": [{"sourceId": "display-shadows", "locator": "19 December: one treatment for the actual display roles"}],
+      "capabilities": [
+        {"state": "implemented", "text": "Shared light-theme shadows for actual display headings, logos and serif numeric roles, with ordinary text/dark/forced-colour exclusions and unchanged font/layout/image pixels."},
+        {"state": "verified", "text": "Unchanged compiled site fails the entrance assertion; first expanded font-role failure retained and corrected without typography changes. Build85 domains/three compiled focused13.988s pass. Full/local/public qualification pending; no fresh image or owner acceptance."}
+      ]
+    },
     {
       "id": "vdc-a-larger-name-in-the-same-frame",
       "when": "2026-12-19T18:14:59.427+05:30",

@@ -641,9 +641,6 @@ button.personal-rating:disabled{opacity:.6;cursor:wait}
 :root{--glass-fill:rgb(244 240 232 / .64);--glass-edge:rgb(255 255 255 / .18);--glass-sheen:rgb(255 255 255 / .08);--glass-card:rgb(255 255 255 / .1);--glass-control:rgb(255 255 255 / .18);--glass-action:rgb(255 255 255 / .3);--glass-selected:rgb(120 59 59 / .12);--ambient-base:#dbe4e0;--ambient-depth:#dcd5e7;--ambient-moss:#85b9a2a6;--ambient-stone:#e4b997b3;--ambient-lilac:#ab9dd6a6;--muted:#30322c}
 [data-theme=dark]{--glass-fill:rgb(23 23 21 / .68);--glass-edge:rgb(244 240 232 / .1);--glass-sheen:rgb(255 255 255 / .018);--glass-card:rgb(244 240 232 / .035);--glass-control:rgb(244 240 232 / .06);--glass-action:rgb(244 240 232 / .13);--glass-selected:rgb(212 169 160 / .14);--ambient-base:#17252b;--ambient-depth:#292336;--ambient-moss:#3e8b7799;--ambient-stone:#b478566b;--ambient-lilac:#8872b38c;--muted:#f2ebe1}
 .issue-shell{isolation:isolate}
-:root{--editorial-text-shadow:0 1px 1px rgb(35 28 24 / .28)}
-[data-theme=dark]{--editorial-text-shadow:none}
-.issue-shell :is(.wordmark,h2,h3,h4,h2 em,h3 em,.garment-info strong,.style-info>strong,.garment-look-copy strong,.tool-details summary,.footer-wordmark,#random-photo>p){text-shadow:var(--editorial-text-shadow)}
 @property --preview-a{syntax:"<color>";inherits:true;initial-value:#85b9a2}
 @property --preview-b{syntax:"<color>";inherits:true;initial-value:#ab9dd6}
 @property --preview-c{syntax:"<color>";inherits:true;initial-value:#e4b997}
@@ -774,7 +771,7 @@ dialog::backdrop,#fashion-dialog::backdrop,#personal-rating-dialog::backdrop{bac
  dialog::backdrop,#fashion-dialog::backdrop,#personal-rating-dialog::backdrop{-webkit-backdrop-filter:none;backdrop-filter:none;background:#171715}
 }
 @media(forced-colors:active){
- :root{--page:Canvas;--panel:Canvas;--ink:CanvasText;--muted:CanvasText;--line:CanvasText;--accent:Highlight;--editorial-text-shadow:none}
+ :root{--page:Canvas;--panel:Canvas;--ink:CanvasText;--muted:CanvasText;--line:CanvasText;--accent:Highlight}
  .ambient-wallpaper{display:none}
  .wardrobe,.stylist,.combinations,.saved-view,#tools-view,#random-view,.panel-tabs,.topbar,.outfit-desk,.outfit-desk[data-bottom=blue-jeans],dialog[open],#fashion-dialog,#personal-rating-dialog,.toast{background:Canvas;color:CanvasText;box-shadow:none;outline:1px solid CanvasText;outline-offset:-1px;-webkit-backdrop-filter:none;backdrop-filter:none}
  .garment-card,.style-card,.saved-card,.tool-card,.rating-choices label,.tool-callout,.tool-message,.notice,.tool-error{background:Canvas}

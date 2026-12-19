@@ -7,6 +7,42 @@ This release chapter connects build output, hosting and evidence. You should be
 able to release a small inventory change without publishing private references
 or mistaking a green local build for a public website.
 
+## A shadow must reach the right letters
+
+The larger navbar name introduces a different question: can a visitor read its
+fine strokes against a light background? The owner asks for shadows on fancy
+headings and logos, not ordinary copy. A previous shadow rule already exists,
+but its issue-only boundary misses the entrance and top-level dialogs. The
+navbar has also acquired its own weaker treatment. A non-`none` assertion alone
+cannot detect that split. [S94]
+
+Put the paint decision in one theme token and apply it to actual display roles.
+The current light treatment combines a tight warm-dark edge with a short soft
+shadow. Children inherit it, so the small italic connector and upright words
+remain one logo. Dark mode and forced colours remove the token's paint rather
+than trying to hide it with another colour. Text shadows do not allocate space:
+font metrics, line breaks and the existing1.5x/fixed-navbar contract remain.
+
+For the worked check, compare the computed shadow on a wardrobe heading, logo
+and dialog title. They must match. Disable the token temporarily and compare
+their rectangles; the paint changes, the geometry must not. The changed-condition
+retry is a Styles card. Its historical selector sounds like display type, but
+its current computed font is Inter. Leave that ordinary label unshadowed.
+Conversely, the wardrobe-insight numbers really are large Bodoni text and need
+their explicit role included.
+
+<a id="q5-display-shadow"></a>
+**Predict [q5-display-shadow]:** Why can a shadow-exists check pass while the logo
+still has a much weaker treatment than the adjacent heading?
+
+<a id="a5-display-shadow"></a>
+**Answer [a5-display-shadow]:** A more specific component rule can override the
+shared value with any nonempty shadow. Compare the resolved treatments, verify
+the ordinary-text exclusions, and repeat in dark mode and forced colours.
+Geometry and computed-style checks qualify this declared mechanism, not the
+owner's perceived readability or a contrast certification.
+[Return to the question](#q5-display-shadow).
+
 ## Enlarge the content without enlarging its frame
 
 The owner's masthead request has two independent requirements: make the logo
@@ -887,7 +923,8 @@ already difficult to read in the light theme. The owner's examples name the
 italic wardrobe title, garment labels and masthead. These share Bodoni
 lettering, not one HTML tag: applying a shadow to every `em` would miss regular
 garment names and also catch unrelated score labels. Target the actual display
-roles within the issue instead. [S68]
+roles within the issue instead. [S68] This is the historical18 December
+treatment; S94 above supersedes its issue-only scope and single-shadow strength.
 
 The small single shadow paints behind each glyph without changing its layout.
 This keeps the existing line breaks, column widths, colours and photographs.

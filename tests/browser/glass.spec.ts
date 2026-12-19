@@ -489,15 +489,27 @@ test('Collection is three columns where comfortable and panel labels share the n
   }
 });
 
-test('light editorial lettering gains a restrained shadow without changing ordinary text, geometry or dark mode', async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.goto('./'); await enter(page);
-  const targets = ['.wardrobe h2 em', '.garment-info strong', '.topbar .brand-valet', '.topbar .brand-chambre'];
+test('light display headings and logos share readable shadows without changing ordinary text, geometry or dark mode', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce', colorScheme: 'light' });
+  await page.goto('./');
+  await page.evaluate(() => document.fonts.ready);
+  for (const selector of ['#cover-title', '#cover-title small', '.cover-lines h2 em', '.cover-deck']) {
+    expect(await page.locator(selector).evaluate(element => getComputedStyle(element).textShadow), selector).not.toBe('none');
+  }
+  await bounds(page);
+  await enter(page);
+  const targets = [
+    '.wardrobe h2', '.wardrobe h2 em', '.garment-info strong', '.section-number',
+    '.topbar .wordmark', '.topbar .brand-valet', '.topbar .brand-chambre', '.topbar .wordmark small',
+    '#current-title', '#selection-title', '.footer-wordmark',
+    '#cover-title', '#cover-title small', '.cover-lines h2 em', '.cover-deck',
+    '#about-title', '#about-title em', '#fashion-title',
+  ];
   for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 }]) {
     await page.setViewportSize(viewport);
     await setTheme(page, 'light');
     const result = await page.evaluate(selectors => {
-      const issue = document.querySelector<HTMLElement>('#issue')!;
+      const root = document.querySelector<HTMLElement>('#app')!;
       const letters = selectors.map(selector => document.querySelector<HTMLElement>(selector)!);
       const measure = () => letters.map(element => {
         const box = element.getBoundingClientRect();
@@ -507,29 +519,48 @@ test('light editorial lettering gains a restrained shadow without changing ordin
         const style = getComputedStyle(element);
         return { shadow: style.textShadow, family: style.fontFamily, filter: style.filter, opacity: style.opacity };
       });
+      const reference = getComputedStyle(document.querySelector('.wardrobe h2')!).textShadow;
       const withShadow = measure();
-      issue.style.setProperty('--editorial-text-shadow', 'none');
+      root.style.setProperty('--editorial-text-shadow', 'none');
       const withoutShadow = measure();
-      issue.style.removeProperty('--editorial-text-shadow');
+      const disabled = letters.map(element => getComputedStyle(element).textShadow);
+      root.style.removeProperty('--editorial-text-shadow');
       return {
-        styles, withShadow, withoutShadow,
-        ordinary: ['.tabs button', '#search', '#collection-status'].map(selector => getComputedStyle(document.querySelector(selector)!).textShadow),
+        styles, reference, disabled, withShadow, withoutShadow,
+        ordinary: ['.tabs button', '#search', '#collection-status', '.cover-lines .eyebrow', '.cover-enter', '#about-pages>p:not(.eyebrow)', '.style-info>strong']
+          .map(selector => getComputedStyle(document.querySelector(selector)!).textShadow),
       };
     }, targets);
+    expect(result.reference).not.toBe('none');
     for (const style of result.styles) {
-      expect(style.shadow).not.toBe('none');
+      expect(style.shadow).toBe(result.reference);
       expect(style.family).toContain('Bodoni Moda');
       expect(style.filter).toBe('none'); expect(style.opacity).toBe('1');
     }
+    expect(result.disabled).toEqual(targets.map(() => 'none'));
     expect(result.withShadow).toEqual(result.withoutShadow);
-    expect(result.ordinary).toEqual(['none', 'none', 'none']);
+    expect(result.ordinary).toEqual(Array(7).fill('none'));
     await bounds(page);
     await setTheme(page, 'dark');
     for (const selector of targets) expect(await page.locator(selector).first().evaluate(element => getComputedStyle(element).textShadow)).toBe('none');
   }
   await setTheme(page, 'light');
+  await page.locator('[data-nav=tools]').click();
+  await expect(page.locator('#tools-view')).toHaveAttribute('aria-busy', 'false');
+  if (await page.locator('#tool-picker').isVisible()) await page.locator('#tool-picker').selectOption('purchase');
+  else await page.locator('[data-tool=purchase]').click();
+  const statistics = page.locator('.automatic-stats strong');
+  await expect(statistics.first()).toBeVisible();
+  for (const element of await statistics.all()) {
+    const style = await element.evaluate(node => ({ shadow: getComputedStyle(node).textShadow, font: getComputedStyle(node).fontFamily }));
+    expect(style.shadow).not.toBe('none'); expect(style.font).toContain('Bodoni Moda');
+  }
+  await setTheme(page, 'dark');
+  for (const element of await statistics.all()) expect(await element.evaluate(node => getComputedStyle(node).textShadow)).toBe('none');
+  await setTheme(page, 'light');
   await page.emulateMedia({ forcedColors: 'active' });
   for (const selector of targets) expect(await page.locator(selector).first().evaluate(element => getComputedStyle(element).textShadow)).toBe('none');
+  for (const element of await statistics.all()) expect(await element.evaluate(node => getComputedStyle(node).textShadow)).toBe('none');
 });
 
 test('cards, controls and preview use the same material without extra opaque frames', async ({ page }) => {

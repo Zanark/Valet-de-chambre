@@ -10,6 +10,13 @@
   --glass-action: rgb(255 255 255 / clamp(0, calc(.3 * var(--editorial-surface-strength, 1)), 1));
   --glass-selected: rgb(120 59 59 / clamp(0, calc(.12 * var(--editorial-surface-strength, 1)), 1));
   --editorial-shadow: 0 8px 26px rgb(23 23 21 / .07);
+  --editorial-text-shadow: 0 1px 1px rgb(35 28 24 / .32), 0 3px 6px rgb(35 28 24 / .18);
+}
+
+.editorial-ui :is(h1, h2, h3, h4, .wordmark, .cover-deck, .section-number,
+  .garment-info strong, .garment-look-copy strong, .automatic-stats strong,
+  .tool-details summary, .footer-wordmark, #random-photo > p) {
+  text-shadow: var(--editorial-text-shadow);
 }
 
 .editorial-ui select { color-scheme: light; }
@@ -301,6 +308,7 @@
   --glass-action: rgb(244 240 232 / clamp(0, calc(.13 * var(--editorial-surface-strength, 1)), 1));
   --glass-selected: rgb(212 169 160 / clamp(0, calc(.14 * var(--editorial-surface-strength, 1)), 1));
   --editorial-shadow: 0 8px 26px rgb(0 0 0 / .14);
+  --editorial-text-shadow: none;
 }
 
 .editorial-ui :is(.panel-tabs, .wardrobe, .combinations, .stylist) {
@@ -321,7 +329,6 @@
   gap: .14em;
   width: max-content;
   white-space: nowrap;
-  text-shadow: 0 1px 5px rgb(23 23 21 / .09);
 }
 
 .editorial-ui .topbar .wordmark > .brand-word {
@@ -627,6 +634,7 @@
     --glass-control: ButtonFace;
     --glass-action: ButtonFace;
     --glass-selected: Canvas;
+    --editorial-text-shadow: none;
   }
 
   .editorial-ui :is(.wardrobe, .combinations, .stylist, .outfit-desk, .editorial-menu-panel) {

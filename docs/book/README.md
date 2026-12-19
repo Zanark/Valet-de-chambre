@@ -6,7 +6,14 @@ Read [the last reviewed offline HTML edition](editions/v2-magazine/index.html) o
 [printable PDF](editions/v2-magazine/wardrobe-engineering.pdf). The
 [original V1 edition](editions/v1-reviewed/index.html) remains unchanged.
 
-The latest maintained-source addition in Chapter5/S89 treats the owner's
+The latest maintained-source addition in Chapter5/S94 follows the renewed
+light-theme heading/logo readability correction through missing selector
+boundaries and a weaker navbar override. Its worked shared-token/unchanged-frame
+check and changed-font retry distinguish real display roles from normal text.
+Build85 domains/three compiled focused cases pass; full/local/public qualification
+is pending at this checkpoint. Frozen PDF/HTML editions remain unchanged.
+
+The earlier maintained-source addition in Chapter5/S89 treats the owner's
 two-input limit as an architecture contract. Inventory and explicit ratings
 drive suggestions, while legacy chores remain preserved but inactive. A
 worked hem-rating case, advancing rotation, data-boundary diagram and

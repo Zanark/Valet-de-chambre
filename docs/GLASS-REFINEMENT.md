@@ -465,6 +465,9 @@ inspection, human appearance acceptance or public deployment is implied.
 
 ## Give the fine editorial lettering a little backing
 
+The following is the18 December treatment; the19 December refinement below
+supersedes its shadow strength and issue-only coverage.
+
 The owner's next light-theme correction narrowed the problem to "Only te
 cursive ones". The three supplied examples include the italic wardrobe title,
 regular thin garment names and the masthead. Here the affected category is the
@@ -485,6 +488,36 @@ element corrects the test without changing the product. Workstream50 records
 the final production and actual-serving qualification separately from human
 appearance acceptance. Existing frozen readers/PDFs and README captures remain
 their previous editions.
+
+### 19 December: one treatment for the actual display roles
+
+The owner again requests shadows on fancy headings and logos, explicitly not
+normal text. The old issue-only selector misses the entrance and top-level
+dialogs. The newer navbar also carries a separate, weaker nine-percent shadow.
+Checking merely that a shadow exists would accept that inconsistency.
+
+`editorial-ui.css` now owns one light-theme token: a short one-pixel edge at
+32% warm-dark opacity and a soft three-pixel-down/six-pixel-blur shadow at18%.
+Display headings, entrance/navbar/footer wordmarks, serif garment names,
+section numerals, disclosure titles and large serif insight figures share it.
+The dark and forced-colour branches set that same token to `none`. There is
+no filter on a card or photograph, text stroke, new animation, font/colour
+change or layout allocation; the preceding1.5x logo/frame contract remains.
+
+The first expanded case catches a role mistake: today's Styles labels are
+Inter, despite their historical display selector. Keep them unshadowed rather
+than changing their font to satisfy the test. A computed-font audit of the
+Collection, Today's Pick, Saved and all seven tools also finds the large
+wardrobe-insight numerals; their explicit display role belongs in the shared
+selector. Ordinary paragraphs, labels, navigation and inputs remain sharp.
+
+The new case first fails the unchanged compiled site at the unshadowed entrance
+masthead. Final compiled focused qualification passes all three selected cases
+in13.988s, including the prior eighteen-size/both-theme navbar matrix. Build
+and85 domain cases pass. Full production, protected-local and actual-public
+qualification are pending at this source checkpoint. No fresh image inspection,
+WCAG certification, owner appearance approval or renewed frozen edition is
+claimed. Workstream50/actual issue49 is reopened, not duplicated.
 
 ## Faster colour, two different kinds of texture
 

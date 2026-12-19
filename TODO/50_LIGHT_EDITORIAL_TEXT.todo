@@ -1,10 +1,13 @@
 # Light-theme editorial lettering
 
-Status: DONE
-Milestone: Subtle backing for the fine editorial lettering in the owner's examples
+Status: IN_PROGRESS
+Milestone: Reopened19December after the owner again reports difficult light-theme headings/logos; strengthen shared decorative-only shadows and repair missing entrance/dialog coverage without changing type or navbar dimensions
 Dependencies: Existing editorial typography and workstream49 static local snapshot
 Purpose: Improve the thin light-theme heading, garment-name and masthead lettering without shadowing ordinary interface text or redesigning the website.
 Tasks:
+- Reconcile the current navbar's weaker hard-coded shadow with the shared light/dark/forced-colour token.
+- Include entrance masthead, display deck, section numerals and dialog headings; do not shadow normal paragraphs, labels or controls.
+- Requalify the current production build and actual deployment; preserve the preceding completed delivery below as history.
 - Scope a restrained static text shadow to the issue's editorial/display lettering.
 - Preserve fonts, sizes, colours, geometry, photographs, inventory and private state.
 - Keep ordinary interface text, dark mode and forced colours unshadowed.
@@ -18,6 +21,8 @@ Acceptance criteria:
 - The qualified build is actually served locally without restarting the active host or touching the owner's browser.
 Completion evidence: Final combined build67 domain/11 affected production Edge pass. Complete production invocation passes110/111; the aggregate four-viewport Styles case times out. Preserve all its assertions and default motion, isolate each viewport instead of raising timeouts: all four pass. This covers the resulting114 cases across invocations, not one green114-case run. All12 actual5173 affected cases pass. All558 candidate files and actual HTTP entry/JS/CSS match after atomic same-process local publication retaining old assets. Light-only backing uses one warm one-pixel shadow. Ordinary/dark/forced-colour exclusions and identical geometry pass. No new image inspection, owner acceptance, renewed frozen PDF, commit/push or public release.
 Completion log:
+- 2026-12-19,19:46:23.1991171+05:30 - Unchanged compiled build fails the expanded regression at the entrance masthead. Consolidate the shared token in editorial-ui.css, remove the weaker navbar override and issue-only legacy rule, retain no-paint dark/forced colours. First expanded run catches ordinary Inter Styles labels; exclude them rather than changing typography. Actual-font audit across Collection, Today's Pick, Saved/seven tools finds serif insight numerals. Final build85 domains/three compiled focused cases13.988s pass, including unchanged18-size/both-theme navbar contract. Full157 production running; actual delivery pending. Guide/bookS94/journalv79 source maintained; frozen editions/image acceptance unrenewed.
+- 2026-12-19,19:33:51.807+05:30 - Owner asks for shadows on fancy headers/logos because light-background/light-theme lettering is hard to read, explicitly excluding ordinary text. Reopen this existing workstream/issue49 instead of creating a duplicate. Current source has a weaker hard-coded navbar treatment and issue-only coverage excludes the entrance and top-level dialogs. Qualification/publication pending; no fresh image review or aesthetic acceptance claimed.
 - 2026-12-18,17:16 IST - Owner requests shadows for difficult light-theme text, then narrows it to cursive lettering. Three supplied examples also show thin regular Bodoni garment labels and masthead; apply the same restrained editorial treatment, leaving ordinary UI alone.
 - 2026-12-18,17:20 IST - Build65 domain and focused light/dark/forced-colour, unchanged-geometry and ordinary-text checks pass. Initial test failure is the nonexistent inventory-hint selector, not product behavior. Full109-case production suite is in progress; no local publication or human acceptance claimed.
 - 2026-12-18,17:56 IST - Combined later wallpaper controls and single-shadow candidate qualified and served at the same local origin/listener33564. Full110 plus four isolated unweakened Styles cases and12 actual local cases pass; one full green114 invocation is not claimed. A first viewport refactor exposed a duplicate block-local variable; give the restored group its own name before executing all four successfully. Temporary4179 helper stopped; bookS68/S69 and journal75/v58 sources maintained, previous frozen editions unchanged.
