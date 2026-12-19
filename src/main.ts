@@ -22,6 +22,7 @@ import { OutfitComparison } from './outfit-compare';
 import './outfit-compare.css';
 import './todays-pick.css';
 import './saved-outfits.css';
+import './tools-layout.css';
 
 const app = document.querySelector<HTMLDivElement>('#app')!;
 const sessionStartedAt = new Date().toISOString();

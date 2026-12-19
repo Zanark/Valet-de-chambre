@@ -51,6 +51,7 @@ FILES.append("62_WEBSITE_PERFORMANCE.todo")
 FILES.append("63_OUTFIT_COMPARISON.todo")
 FILES.append("64_TODAYS_PICK_LAYOUT.todo")
 FILES.append("65_SAVED_OUTFIT_CARDS.todo")
+FILES.append("66_TOOLS_VISUAL_HIERARCHY.todo")
 
 
 def gh(*arguments):

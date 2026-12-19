@@ -26,6 +26,11 @@ export async function screen(page: Page, locator: Locator): Promise<Locator> {
     return details && !details.open && !element.closest('summary') ? details.dataset.styleFamily : undefined;
   });
   if (family) await page.locator(`[data-style-family="${family}"]>summary`).click();
+  if (await locator.evaluate(element => !!element.closest('.tool-content'))) {
+    for (const summary of (await locator.locator('xpath=ancestor::details[not(@open)]/summary').all()).reverse()) {
+      await summary.click();
+    }
+  }
   const place = await locator.evaluate(element => {
     const unit = element.closest<HTMLElement>('[data-screen]');
     const host = unit?.closest('#garments,#saved-grid,#stylist-pages,#about-pages,.tool-content');
@@ -37,7 +42,7 @@ export async function screen(page: Page, locator: Locator): Promise<Locator> {
   });
   if (place) await page.locator(`${place.navigation} select`).selectOption(place.page);
   await expect(locator).toBeVisible();
-  if (await locator.evaluate(element => !!element.closest('#garments,#combination-pages'))) await locator.scrollIntoViewIfNeeded();
+  if (await locator.evaluate(element => !!element.closest('#garments,#combination-pages,.tool-content'))) await locator.scrollIntoViewIfNeeded();
   return locator;
 }
 
@@ -97,7 +102,8 @@ export async function bounds(page: Page): Promise<void> {
       if (box.left < -1 || box.right > innerWidth + 1
         || (!scrolls && (box.top < -1 || box.bottom > innerHeight + 1))) return `${root.id || root.className}: outside viewport`;
       const galleryScroll = ['garments', 'combination-pages'].includes(root.id)
-        || (root.id === 'saved-grid' && getComputedStyle(root).overflowY === 'auto' && root.tabIndex === 0);
+        || ((root.id === 'saved-grid' || root.classList.contains('tool-content'))
+          && getComputedStyle(root).overflowY === 'auto' && root.tabIndex === 0);
       if ((!galleryScroll && root.scrollHeight > root.clientHeight + 1) || root.scrollWidth > root.clientWidth + 1) return `${root.id || root.className}: ${root.scrollWidth}x${root.scrollHeight} exceeds ${root.clientWidth}x${root.clientHeight}`;
     }
     return '';

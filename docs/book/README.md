@@ -6,7 +6,13 @@ Read [the last reviewed offline HTML edition](editions/v2-magazine/index.html) o
 [printable PDF](editions/v2-magazine/wardrobe-engineering.pdf). The
 [original V1 edition](editions/v1-reviewed/index.html) remains unchanged.
 
-The latest maintained-source addition in Chapter5/S87 distinguishes a quiet
+The latest maintained-source addition in Chapter5/S88 traces the Tools pager's
+flattening through lost form/grid relationships into the rejected full-width
+view. Its worked card/painted-image example and short-window retry distinguish
+native control/result grouping from shrinking every picture. Workstream66
+records qualification/delivery; frozen editions remain unchanged.
+
+The preceding maintained-source addition in Chapter5/S87 distinguishes a quiet
 archive from an inspector. A portrait-width Saved card keeps only its name
 and actions, while exact reopened identities retain assessments and private
 ratings. The short-screen retry tests real scrolling rather than smaller

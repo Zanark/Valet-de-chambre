@@ -5,7 +5,18 @@ It preserves the actual brief, attempts, failures, decisions and limits as a
 readable project story for later video-script research.
 
 Canonical editable input: [manuscript.json](manuscript.json).
-The working manuscript now contains ninety entries, edition
+The working manuscript now contains ninety-one entries, edition
+v73-controls-support-the-pictures. The newest scene follows the explicit
+Tools-wide rejection: the pager removed form/grid relationships, so fields
+stretched while images stayed small. It records the Tools-only native
+workspace, bounded controls, garment/palette emphasis and strengthened painted
+image checks. It retains the helper-scope failure, unproven pre-context Edge
+closure and real179.402px product-size failure/correction. Final77 domains/
+all146 production cases pass56/61/29 with no retries/skips/flakes, followed
+by21 actual-local cases after the protected atomic switch. Hosted/public
+delivery remains separate. Frozen editions stay unchanged.
+
+The preceding ninety-entry source was edition
 v72-an-archive-not-an-inspector. The new scene follows the explicit reduction
 of Saved cards to portrait/name/actions, retaining exact reopened ratings and
 saved identities. It keeps the first native-scroll helper-contract failure

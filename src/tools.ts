@@ -4,7 +4,6 @@ import { personalRatingBadge } from './personal-ratings';
 import { addWear, assessPurchase, buildCapsule, dailyLooks, initialLife, matchInspiration, outfitKey, pickForToday, rateOutfit, recordTodayPick, today, todayPickCandidates, validDate, validateLife, type LifeState, type WearEntry } from './life';
 import { downloadJson, preparePhoto, readLife, verifyBackupPhotos, writeLife } from './private-store';
 import './tools.css';
-import { ScreenPager } from './screen-pager';
 import { captureFormDrafts } from './preferences-export';
 import { editorialAsset } from './editorial-assets';
 import { garmentImageName } from './garment-art';
@@ -47,8 +46,6 @@ export class WardrobeTools {
   private candidate = { category: 'top' as 'top' | 'bottom', color: '#eeeef0', model: 'long-sleeve' };
   private pointer?: { id: number; piece: number };
   private resetForms = new Set<string>();
-  private pager?: ScreenPager;
-  private screen = 0;
   private exportDrafts: ReturnType<typeof captureFormDrafts> = {};
 
   constructor(private root: HTMLElement, private current: () => Outfit,
@@ -58,10 +55,15 @@ export class WardrobeTools {
       if (!target || this.busy) return;
       if (target.hasAttribute('data-open-backup')) {
         const heading = this.root.querySelector<HTMLElement>('#backup-heading');
-        if (heading) this.pager?.reveal(heading);
+        const details = heading?.closest('details');
+        if (heading && details) {
+          details.open = true;
+          heading.scrollIntoView({ block: 'start' });
+          heading.focus({ preventScroll: true });
+        }
         return;
       }
-      if (target.dataset.tool && target.dataset.tool in tabs) { this.tab = target.dataset.tool as Tab; this.screen = 0; this.render(); }
+      if (target.dataset.tool && target.dataset.tool in tabs) { this.tab = target.dataset.tool as Tab; this.render(); }
       if (target.dataset.action) void this.run(() => this.act(target.dataset.action!, target.dataset.id ?? ''));
     });
     root.addEventListener('submit', event => {
@@ -72,7 +74,7 @@ export class WardrobeTools {
         (element instanceof HTMLInputElement || element instanceof HTMLSelectElement || element instanceof HTMLTextAreaElement)
         && element.willValidate && !element.validity.valid);
       if (invalid) {
-        this.pager?.reveal(invalid); invalid.focus({ preventScroll: true }); invalid.reportValidity(); return;
+        invalid.scrollIntoView({ block: 'center' }); invalid.focus({ preventScroll: true }); invalid.reportValidity(); return;
       }
       const data = new FormData(form);
       void this.run(() => this.submit(form.id, data));
@@ -80,10 +82,10 @@ export class WardrobeTools {
     root.addEventListener('change', event => {
       const input = event.target as HTMLInputElement;
       if (input.id === 'tool-picker' && input.value in tabs) {
-        this.tab = input.value as Tab; this.screen = 0; this.render(); return;
+        this.tab = input.value as Tab; this.render(); return;
       }
       if (input.id === 'colour-context' && input.value in colourContexts) {
-        this.colourContext = input.value as ColourContext; this.screen = 0; this.render(); return;
+        this.colourContext = input.value as ColourContext; this.render(); return;
       }
       if (input.dataset.laundry) void this.run(async () => {
         const next = structuredClone(this.state), id = input.dataset.laundry!;
@@ -324,7 +326,7 @@ export class WardrobeTools {
     return `<p class="eyebrow">07 / BUY LESS, CONSIDER MORE</p><h3>Does it earn its place?</h3><p>Compare a potential top or trousers before buying. This is a local colour/cut check, not an aesthetic score, shopping advert or financial recommendation. Candidates never enter the owned inventory.</p><form id="purchase-form" class="tool-form tool-fields"><label>Potential category<select name="category"><option value="top" ${this.candidate.category === 'top' ? 'selected' : ''}>Top (not owned)</option><option value="bottom" ${this.candidate.category === 'bottom' ? 'selected' : ''}>Trousers (not owned)</option></select></label><label>Candidate colour<input name="color" type="color" value="${this.candidate.color}"></label><label>Candidate cut<select name="model">${[['long-sleeve', 'Long-sleeve top'], ['jeans', 'Wide-leg denim'], ['cargo', 'Cargo trousers'], ['unknown', 'Other / unverified cut']].map(([v, label]) => `<option value="${v}" ${v === this.candidate.model ? 'selected' : ''}>${label}</option>`).join('')}</select></label><label>Candidate photo (optional, local only)<input name="photo" type="file" accept="image/jpeg,image/png,image/webp"></label><button class="primary-button">Compare before buying</button></form>${this.purchase ? `<div class="tool-callout"><strong>${this.purchase.verdict}</strong><p>${this.purchase.duplicates.length ? `Near-duplicates: ${this.purchase.duplicates.map(g => g.name).join(', ')}.` : 'No near-duplicate colour-and-cut match under this simple rule.'}</p><p>${this.purchase.partners.length} owned opposite-category pieces are listed for manual comparison, not curated recommendations or proven flattering looks. A new SKU does not automatically create a new styling direction.</p></div>${this.state.photos.candidate ? `<figure class="candidate-photo"><img src="${this.state.photos.candidate}" alt="Your local potential-purchase photograph, not owned"><figcaption>Considered purchase only. Not owned.</figcaption>${action('remove-photo', 'Remove candidate photo', 'candidate')}</figure>` : ''}<h4>Owned inventory for manual comparison</h4><div class="tool-card-grid">${this.purchase.partners.map(g => `<figure class="tool-card">${this.photo(g.id, g.name)}<figcaption>${g.name} / owned</figcaption><p>Check this pairing in person; comfort, construction and fabric are unknown.</p></figure>`).join('')}</div>` : ''}`;
   }
   private render(): void {
-    this.pager?.dispose();
+    const scrollTop = this.root.querySelector<HTMLElement>(`#tool-${this.tab}`)?.scrollTop ?? 0;
     Object.assign(this.exportDrafts, captureFormDrafts(this.root));
     const active = document.activeElement instanceof HTMLElement && this.root.contains(document.activeElement) ? document.activeElement.id : '';
     const drafts = [...this.root.querySelectorAll<HTMLFormElement>('form')].filter(f => !this.resetForms.has(f.id)).map(form => ({
@@ -359,15 +361,54 @@ export class WardrobeTools {
     backupButton.textContent = 'Backup & restore'; backupButton.setAttribute('data-open-backup', '');
     this.root.querySelector('.tool-tabs')!.append(backupButton);
     const contentHost = this.root.querySelector<HTMLElement>('.tool-content')!;
+    contentHost.tabIndex = 0;
+    contentHost.setAttribute('role', 'region');
+    contentHost.setAttribute('aria-label', `${tabs[this.tab]} workspace`);
+    const body = document.createElement('div'); body.className = 'tool-body';
+    body.append(...contentHost.childNodes); contentHost.append(body);
+    this.arrangeWorkspace(body);
     const backup = this.root.querySelector<HTMLElement>(':scope > details')!;
     backup.querySelector('summary')!.id = 'backup-heading';
     backup.querySelector('summary')!.insertAdjacentHTML('afterend', '<p>Personal 1-5 outfit ratings are included in this private backup. Restoring replaces them too; an older backup without ratings restores an unrated wardrobe. Ratings do not alter AI scores or automatically block recommendations.</p>');
-    contentHost.append(backup);
-    const navigation = document.createElement('nav'); navigation.className = 'screen-pager';
-    navigation.setAttribute('aria-label', 'Tool screens'); this.root.append(navigation);
+    body.append(backup);
     this.root.querySelectorAll('form').forEach(form => { form.noValidate = true; });
     if (active) this.root.querySelector<HTMLElement>(`#${CSS.escape(active)}`)?.focus({ preventScroll: true });
-    this.pager = new ScreenPager(contentHost, navigation, { flatten: true, page: this.screen, changed: page => { this.screen = page; } });
+    contentHost.scrollTop = scrollTop;
+  }
+  private arrangeWorkspace(body: HTMLElement): void {
+    if (!this.ready || this.tab === 'colour') return;
+    const board = body.querySelector<HTMLElement>('.tool-spread');
+    const editor = board?.querySelector<HTMLElement>(':scope > section');
+    if (board && editor) {
+      board.className = 'board-layout';
+      const controls = document.createElement('section'); controls.className = 'tool-controls';
+      controls.setAttribute('aria-label', 'Board controls');
+      for (const selector of ['.tool-fields', '#board-form', '#board-position']) {
+        controls.append(editor.querySelector(selector)!);
+      }
+      const workbench = document.createElement('div'); workbench.className = 'tool-workbench';
+      workbench.append(controls, editor.querySelector('.board-stage')!);
+      editor.append(workbench);
+      return;
+    }
+    const forms = {
+      diary: ['diary-form'], daily: ['daily-form'],
+      inspiration: ['reference-form', 'inspiration-form'],
+      capsule: ['capsule-form'], purchase: ['purchase-form'],
+    } as const;
+    if (!(this.tab in forms)) return;
+    const intro = document.createElement('header'); intro.className = 'tool-intro';
+    intro.append(...[...body.children].slice(0, 3));
+    const controls = document.createElement('section'); controls.className = 'tool-controls';
+    controls.setAttribute('aria-label', `${tabs[this.tab]} controls`);
+    if (this.tab === 'inspiration') controls.append(body.querySelector(':scope > .tool-actions')!);
+    for (const id of forms[this.tab as keyof typeof forms]) controls.append(body.querySelector(`#${id}`)!);
+    if (this.tab === 'daily') controls.append(body.querySelector(':scope > .tool-callout')!);
+    const results = document.createElement('section'); results.className = 'tool-results';
+    results.setAttribute('aria-label', `${tabs[this.tab]} results`);
+    results.append(...body.childNodes);
+    const workbench = document.createElement('div'); workbench.className = 'tool-workbench';
+    workbench.append(controls, results); body.append(intro, workbench);
   }
   private movePiece(piece: number): void {
     for (const axis of [0, 1]) this.positions[piece * 2 + axis] = Math.max(22, Math.min(78, this.positions[piece * 2 + axis]));

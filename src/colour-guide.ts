@@ -69,17 +69,17 @@ const citations = (ids: readonly string[]) => ids.map(id => {
 
 export function colourGuideView(context: ColourContext): string {
   const palettes = colourPalettes.filter(palette => context === 'all' || palette.context === context);
-  return `<p class="eyebrow">08 / COLOUR, NOT COLOUR RULES</p><h3>Colour, with context.</h3>
+  return `<header class="tool-intro"><p class="eyebrow">08 / COLOUR, NOT COLOUR RULES</p><h3>Colour, with context.</h3>
     <p>A menswear starting guide for medium-to-deep complexions, including what is often called dusky skin in India. Indian men do not share one skin tone or undertone. No skin, ethnicity or body is scored here.</p>
-    <p>These are researched editorial starting points, not every possible good combination. Undertone, clothing contrast, saturation, cloth and occasion matter. Your taste wins; no photograph is uploaded or skin analysis performed.</p>
+    <p>These are researched editorial starting points, not every possible good combination. Undertone, clothing contrast, saturation, cloth and occasion matter. Your taste wins; no photograph is uploaded or skin analysis performed.</p></header>
     <label class="colour-context">Dress context<select id="colour-context">${Object.entries(colourContexts).map(([id, label]) => `<option value="${id}"${context === id ? ' selected' : ''}>${label}</option>`).join('')}</select></label>
     <h4>Start with these ${palettes.length} palettes</h4>
     <div class="colour-palettes">${palettes.map(palette => `<article class="colour-palette" data-palette="${palette.id}">
       <h4>${palette.title}</h4><div class="swatches">${palette.colours.map(([label, colour]) => `<span><i style="background:${colour}" aria-hidden="true"></i>${label}</span>`).join('')}</div>
-      <p><strong>Why try it:</strong> ${palette.why}</p><p><strong>Watch for:</strong> ${palette.watch}</p>
+      <p><strong>Why try it:</strong> ${palette.why}</p>
       ${palette.outfit ? `<p>Exact owned selection / current casual editorial assessment</p>${scoreBadge(palette.outfit, true)}` : '<p>Illustrative palette / not an owned outfit / no garment score</p>'}
-      <p class="colour-citations">Research basis, not endorsement of this exact outfit: ${citations(palette.sources)}</p></article>`).join('')}</div>
-    <h4>Brown and blue: context, not a ban</h4>
+      <details class="tool-details"><summary>Styling notes &amp; sources</summary><p><strong>Watch for:</strong> ${palette.watch}</p><p class="colour-citations">Research basis, not endorsement of this exact outfit: ${citations(palette.sources)}</p></details></article>`).join('')}</div>
+    <details class="tool-details"><summary>Colour notes, scoring &amp; research</summary><h4>Brown and blue: context, not a ban</h4>
     <p>This wardrobe edit treats cocoa brown with washed blue as conditional for casual wear after the requested correction. The older 92/100 Henley rating was too confident for that brief. The current score reflects the casual reservation, not a claim that the hues cannot coexist.</p>
     <p>Research also documents mid-blue jeans with brown and blue/brown tailoring. Shade, wash, texture and cut change the result. Brown tailoring with a pale blue shirt is not equivalent to a brown Henley with washed denim. ${citations(['capsule', 'tailoring'])}</p>
     <h4>When a palette needs more care</h4>
@@ -93,5 +93,5 @@ export function colourGuideView(context: ColourContext): string {
     <p>Scores are subjective metadata-led judgments, not scientifically accurate percentages or skin-specific predictions. Similar numbers are not meaningful precision. Your 1-5 ratings, saved keys, ownership and recommendation eligibility are separate and unchanged.</p>
     <h4>Sources and limits / reviewed 19 December 2026</h4>
     ${colourSources.map(source => `<p><a href="${source.url}" target="_blank" rel="noopener noreferrer">${source.title}</a> / ${source.date}. ${source.scope}</p>`).join('')}
-    <p>The palette recipes and current component scores are VALET editorial synthesis, not numbers supplied or validated by these sources. No exact personal colouring or actual-wear review is claimed.</p>`;
+    <p>The palette recipes and current component scores are VALET editorial synthesis, not numbers supplied or validated by these sources. No exact personal colouring or actual-wear review is claimed.</p></details>`;
 }

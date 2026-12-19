@@ -7,6 +7,51 @@ This release chapter connects build output, hosting and evidence. You should be
 able to release a small inventory change without publishing private references
 or mistaking a green local build for a public website.
 
+## Preserve the relationships a layout is meant to teach
+
+Tools had valid controls and photographs, yet the owner's next screenshot
+showed a poor interface: full-display fields interrupted a small outfit board.
+The shared pager recursively flattened grids and forms into independent
+screen units. Its `display:contents` wrappers removed the very relationships
+the view needed to communicate. This is a layout contract, not simply a
+request for a different button colour. [S88]
+
+Follow the boundary from `WardrobeTools.render` to `ScreenPager.collect` and
+the `paged-flow` rule. Then compare the new Tools-only native workspace:
+existing form nodes live in a bounded control column; garment/result cards
+occupy the larger neighbouring column. A1440px maximum aligns navigation
+with content rather than stretching both to a2457px viewport. Other views
+keep their existing pagers.
+
+Worked example: a380px result card with20px padding does not give each of
+two side-by-side products much width. Stacking the photographs lets each use
+the inner track. Still compute actual painted width from natural dimensions:
+a tall empty frame alone is not a successful retry. At844x390, the560px
+stack yields179.402px-wide products even with the correct `contain` mode.
+Keep the180px check and enlarge the stack to600px rather than rounding away
+the failed requirement. Both hierarchy cases pass after that correction;
+the complete candidate still needs independent qualification. Palette cards need a
+different focal element, so their swatches become large colour fields while
+supporting research lives in disclosures.
+
+Changed-condition retry: reduce the viewport to320px wide or390px tall.
+Stack the control/results columns, retain native keyboard scrolling and let
+focus reveal real form controls. A smaller window is not a reason to flatten
+each label into an unrelated page, shrink every photograph or clip a warning.
+Private form drafts, exact ratings, backup restoration and failure behavior
+must still be exercised through the regrouped nodes.
+
+<a id="q5-tools-flattening"></a>
+**Q5-tools-flattening:** Why would adding padding to a form not fix this
+particular full-width Tools view? [Try first.](#a5-tools-flattening)
+
+<a id="a5-tools-flattening"></a>
+**A5-tools-flattening:** The pager had removed the form/grid layout boxes
+through `display:contents`. Fix the ownership of grouping first, then bound
+controls and qualify the actual images, text and keyboard return routes.
+Padding alone cannot recreate a missing layout relationship.
+[Return to the question.](#q5-tools-flattening)
+
 ## Let an archive card be an archive card
 
 After Today's Pick, the owner rejected the same mismatch in Saved: a narrow

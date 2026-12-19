@@ -108,7 +108,7 @@ test('unconfirmed layered references survive boards, diary edits and calendar re
   await expect(page.locator('[data-action=delete-plan]').locator('..').locator('.fashion-score')).toHaveAttribute('data-score-basis', 'reference');
 });
 
-test('board arrangement, comparisons and actual garment photos persist across paginated screens', async ({ page }) => {
+test('board arrangement, comparisons and actual garment photos persist across tool workspaces', async ({ page }) => {
   await openTools(page);
   const piece = page.locator('[data-piece="0"]');
   await expect(piece.locator('img')).toHaveAttribute('src', /\/editorial\/garments\/transparent\/sand-tee\.webp\?v=[a-f0-9]{12}$/);
@@ -140,34 +140,27 @@ test('board arrangement, comparisons and actual garment photos persist across pa
   await expect(page.locator('#board-detail [data-board-piece=sand-tee] img')).toHaveAttribute('src', /^data:image\/jpeg;base64,/);
 });
 
-test('a late image layout does not return to a focused field on a hidden tool screen', async ({ page }) => {
+test('a late image load does not reset native tool scrolling or steal keyboard focus', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 640 });
   await openTools(page); await tool(page, 'diary');
   const result = await page.evaluate(() => {
     const source = document.querySelector<HTMLInputElement>('#diary-form [name=date]')!;
     const target = [...document.querySelectorAll<HTMLButtonElement>('#diary-form button')]
       .find(button => button.textContent === 'Log this wear')!;
-    const navigation = document.querySelector<HTMLSelectElement>('#tools-view .screen-pager select')!;
-    const sourcePage = source.closest<HTMLElement>('[data-screen]')!.dataset.screen!;
-    const targetPage = target.closest<HTMLElement>('[data-screen]')!.dataset.screen!;
-    navigation.value = sourcePage;
-    navigation.dispatchEvent(new Event('change', { bubbles: true }));
+    const host = document.querySelector<HTMLElement>('.tool-content')!;
     source.focus();
-    navigation.value = targetPage;
-    navigation.dispatchEvent(new Event('change', { bubbles: true }));
-    const before = target.checkVisibility();
-    const hiddenFocus = document.activeElement === source && !source.checkVisibility();
+    target.scrollIntoView({ block: 'center' });
+    const before = host.scrollTop;
     const image = document.createElement('img');
     image.hidden = true;
     document.querySelector('.tool-content')!.append(image);
     image.dispatchEvent(new Event('load'));
     image.remove();
-    return { sourcePage, targetPage, before, hiddenFocus, after: target.checkVisibility() };
+    return { before, after: host.scrollTop, focusRetained: document.activeElement === source };
   });
-  expect(result.sourcePage).not.toBe(result.targetPage);
-  expect(result.before).toBe(true);
-  expect(result.hiddenFocus).toBe(true);
-  expect(result.after).toBe(true);
+  expect(result.before).toBeGreaterThan(0);
+  expect(result.after).toBe(result.before);
+  expect(result.focusRetained).toBe(true);
   await bounds(page);
 });
 
@@ -200,7 +193,7 @@ test('diary forms retain fields across screens, escape notes, edit favourites an
   await expect(page.locator('[data-entry] .wear-photo')).toHaveCount(2);
 });
 
-test('long unbroken diary notes and photographed comparisons remain fully reachable without scrolling', async ({ page }) => {
+test('long unbroken diary notes and photographed comparisons remain reachable by native scrolling', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 640 });
   await openTools(page); await tool(page, 'diary');
   const note = 'x'.repeat(1199) + 'z';
@@ -218,9 +211,9 @@ test('long unbroken diary notes and photographed comparisons remain fully reacha
     await screen(page, page.locator('#compare-entry-0'));
     await page.locator('.actual-comparison img').evaluateAll(images => Promise.all(images.map(image => (image as HTMLImageElement).decode())));
     await bounds(page);
-    const navigation = page.locator('#tools-view .screen-pager select');
-    const count = await navigation.locator('option').count();
-    for (let index = 0; index < count; index++) { await navigation.selectOption(String(index)); await bounds(page); }
+    await page.locator('.tool-content').focus(); await page.keyboard.press('End');
+    expect(await page.locator('.tool-content').evaluate(element => element.scrollTop)).toBeGreaterThan(0);
+    await bounds(page);
   }
 });
 
@@ -333,15 +326,15 @@ test('a stale second tab cannot overwrite a committed first-tab board', async ({
   await click(other, other.locator('#board-form button')); await expect(other.locator('#tools-view .notice')).toContainText('Another tab changed');
 });
 
-test('required fields reveal their screen and next-screen keyboard focus is retained', async ({ page }) => {
+test('required fields are revealed and backup navigation retains keyboard focus', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 640 }); await openTools(page);
   await fill(page, page.locator('#board-form input'), '');
   await click(page, page.locator('#board-form button'));
   await expect(page.locator('#board-form input')).toBeFocused();
   await expect(page.locator('.tool-message')).toBeHidden();
-  const next = page.locator('#tools-view .screen-pager [data-page-step="1"]');
-  await next.focus(); await page.keyboard.press('Enter');
-  await expect(next).toBeFocused(); await bounds(page);
+  await page.locator('.tool-picker [data-open-backup]').focus(); await page.keyboard.press('Enter');
+  await expect(page.locator('#backup-heading')).toBeFocused();
+  await expect(page.locator('#restore-form')).toBeVisible(); await bounds(page);
 });
 
 test('corrupt private state is not replaced by an unsaved paginated edit', async ({ page }) => {
@@ -370,16 +363,15 @@ test('corrupt private state is not replaced by an unsaved paginated edit', async
 });
 
 for (const size of [{ width: 320, height: 640 }, { width: 844, height: 390 }]) {
-  test(`every tool screen remains reachable without scrolling at ${size.width}x${size.height}`, async ({ page }) => {
+  test(`every tool workspace remains keyboard scrollable at ${size.width}x${size.height}`, async ({ page }) => {
     await page.setViewportSize(size); await openTools(page);
     for (const id of ['board', 'diary', 'daily', 'inspiration', 'capsule', 'purchase', 'colour']) {
       await tool(page, id);
-      await expect.poll(() => page.locator('#tools-view .screen-pager option').count()).toBeGreaterThan(0);
-      const count = await page.locator('#tools-view .screen-pager option').count();
-      for (let index = 0; index < count; index++) {
-        await page.locator('#tools-view .screen-pager select').selectOption(String(index));
-        await bounds(page);
-      }
+      const workspace = page.locator(`#tool-${id}`);
+      await expect(workspace).toHaveAttribute('tabindex', '0');
+      await bounds(page); await workspace.focus(); await page.keyboard.press('End');
+      await expect.poll(() => workspace.evaluate(element => element.scrollTop)).toBeGreaterThan(0);
+      await bounds(page);
     }
     await page.mouse.wheel(200, 800); expect(await page.evaluate(() => [scrollX, scrollY])).toEqual([0, 0]);
   });

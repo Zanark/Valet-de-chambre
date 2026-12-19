@@ -1,0 +1,25 @@
+# Tools workspaces: controls support the pictures
+
+Status: IN_PROGRESS
+Milestone: Replace stretched Tools forms with bounded, image-led workspaces
+Dependencies: Existing private tools, exact outfit identities, photo overrides and protected local runtime
+Purpose: Address the owner's19 December11:01:41.427+05:30 screenshot and explicit correction across every Tools tab: proper buttons, padding and text hierarchy, with garment images or colours receiving attention instead of full-width fields.
+Tasks:
+- Remove only Tools' flattening screen pager; preserve semantic forms, card grids and disclosures.
+- Bound desktop content/navigation to1440px; use compact44px actions and readable control/result columns.
+- Enlarge the interactive board and actual garment images, cap result cards at380px, and foreground palette swatches.
+- Preserve board positioning, diary/photos, ratings, daily exclusions/calendar, reference matching, capsules, purchase checks and backups.
+- Verify desktop/phone/both-theme geometry, actual painted imagery, native keyboard scrolling, failures, private round trips and actual delivery.
+- Maintain book/journal source and independently verify issue/Project completion after public delivery.
+Acceptance criteria:
+- No Tools form or action stretches across a very wide display.
+- Every tool has intentional grouping, readable text and functional native scrolling on small/short screens.
+- Garment images remain complete raster products or actual local photos, never substituted drawings; palette swatches lead their cards.
+- Exact outfit/private keys, drafts, saved data, errors, backup/restore and keyboard navigation remain functional.
+- Required build/domain/full-browser gates and actual local/public identities are recorded separately from human appearance acceptance.
+Completion evidence: Initial77 domains/19 private flows/two hierarchy cases pass. Superseded partial run and first55/56 disclosure-helper failure retained; scope helper to Tools without changing style assertion. Subsequent56/56,60/61,28/29 distinguish one pre-context Edge closure (unchanged fresh case passes, cause unknown) from a real painted-size failure:844x390/dark, contain mode,179.402px below180 minimum. Increase two-photo stage560 to600px without weakening check; rebuilt77 domains/both hierarchy cases/all146 distinct production cases pass56/61/29, zero retries/skips/flakes. Atomic11:46:08.303213+05:30 local promotion verifies650 files/six HTTP identities and preserves31620/all675 old non-entry files.21 actual-local cases pass81.4s; public remains Saved883d069 until hosted/public delivery.
+Completion log:
+- 2026-12-19,11:47:50.2715165+05:30 - Final77 domains/all146 production cases pass56/61/29 without retries/skips/flakes. Atomic11:46:08 local promotion preserves31620/all675 older non-entry files, verifies650 files/six HTTP identities;21 actual-local cases pass81.4s. Hosted/public delivery remains pending; not human appearance acceptance.
+- 2026-12-19,11:01:41.427+05:30 - Owner rejects stretched Tools UI and asks for garment/colour-first hierarchy across tabs. Read actual ScreenPager flattening and display:contents rules; preserve other pagers, private behavior and existing art. No new images or owner acceptance.
+
+GitHub issue: https://github.com/Zanark/Valet-de-chambre/issues/65

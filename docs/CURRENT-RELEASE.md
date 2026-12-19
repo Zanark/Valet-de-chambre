@@ -1,5 +1,26 @@
 # Current release and historical README qualification
 
+## 19 December: Tools candidate is qualified locally
+
+Tools now preserves form/result grouping in native keyboard-scroll workspaces,
+with bounded navigation and controls, a larger garment board, complete stacked
+product images and large colour fields. Private behavior and existing art remain.
+Build77 domains/all146 distinct production cases pass56/61/29 sequential
+fresh-browser shards with zero retries/skips/flakes. Initial failed/superseded
+attempts are retained in workstream66 and [the Tools guide](TOOLS-WORKSPACES.md).
+
+Atomic11:46:08.303213+05:30 local promotion preserves31620/all675 older
+non-entry files and verifies650 files/six HTTP identities. Actual-local21
+cases pass1.4 minutes; public still serves the Saved release below.
+Local entry SHA256:
+`0c305917d691203b52f928b1583b9a2eb45f20fbfab17026769bf301b94c745d`;
+JS `index-DpSIf9Sl.js`:
+`d76bfd9f71f77315bd4fb6e65946921e722e4fef8d352b916d3201f3d5669a2c`;
+CSS `index-me_ZsQ2s.css`:
+`6d5fd0a2ad4355471b017ff4aca00aeb8321ed2dc84d9d4bc45a6474b3b57c3a`.
+No new image views/generation, human appearance acceptance or frozen-edition/
+paused-showcase renewal is claimed.
+
 ## 19 December: Saved cards are deployed
 
 Saved now uses bounded380px portrait cards with16px padding and one

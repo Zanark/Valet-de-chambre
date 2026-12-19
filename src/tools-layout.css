@@ -1,0 +1,125 @@
+#tools-view {
+  padding: clamp(16px, 2.4vw, 36px);
+  gap: 20px;
+}
+#tools-view .tool-tabs {
+  width: min(100%, 1440px);
+  align-self: center;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  gap: 8px;
+  border: 0;
+  padding: 0 0 12px;
+  border-bottom: 1px solid var(--glass-edge, var(--line));
+}
+#tools-view .tool-tabs button,
+#tools-view .tool-picker button,
+#tools-view .tool-content :is(.primary-button, .secondary-button) {
+  width: fit-content;
+  min-height: 44px;
+  padding: 12px 18px;
+  border: 1px solid var(--glass-edge, var(--line));
+  border-radius: 9px;
+  font: 500 12px/1.5 var(--font-body);
+  letter-spacing: .01em;
+  text-align: center;
+  align-self: start;
+  justify-self: start;
+}
+#tools-view .tool-tabs button[aria-pressed=true] {
+  background: var(--glass-control, var(--panel));
+  color: var(--ink);
+  border-color: var(--accent);
+}
+#tools-view > :is(.notice, .tool-error, .tool-message) { width: min(100%, 1440px); align-self: center; }
+#tools-view .tool-content {
+  display: block;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  padding: 4px 8px 24px 4px;
+}
+#tools-view .tool-body {
+  width: min(100%, 1440px);
+  margin-inline: auto;
+  display: grid;
+  gap: 28px;
+  align-content: start;
+}
+#tools-view :is(.tool-intro, .board-layout > section) { display: grid; gap: 16px; min-width: 0; }
+#tools-view .tool-content :is(h3, h4, p, figure) { margin: 0; }
+#tools-view .tool-content h3 { font-size: clamp(30px, 3.2vw, 46px); line-height: 1.15; }
+#tools-view .tool-content h4 { font-size: 25px; line-height: 1.25; }
+#tools-view .tool-content p { max-width: 72ch; font-size: 14px; line-height: 1.75; }
+#tools-view .tool-workbench {
+  display: grid;
+  grid-template-columns: minmax(260px, 340px) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(24px, 3.5vw, 56px);
+}
+#tools-view :is(.tool-controls, .tool-results) { display: grid; align-content: start; gap: 24px; min-width: 0; }
+#tools-view :is(.tool-fields, .tool-form.tool-fields) { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+#tools-view .tool-controls :is(.tool-fields, .tool-form.tool-fields) { grid-template-columns: 1fr; }
+#tools-view .tool-form { margin: 0; gap: 20px; width: min(100%, 42rem); }
+#tools-view .tool-content label { gap: 8px; line-height: 1.6; }
+#tools-view .tool-content :is(input:not([type=checkbox]):not([type=hidden]), select, textarea) {
+  min-height: 44px;
+  padding: 11px 12px;
+  font: 14px/1.5 var(--font-body);
+}
+#tools-view .tool-content textarea { height: 100px; min-height: 100px; resize: vertical; }
+#tools-view .tool-content input[type=color] { height: 84px; padding: 6px; cursor: pointer; }
+#tools-view .tool-check { padding: 8px 0; }
+#tools-view .tool-callout { padding: 18px; font-size: 13px; line-height: 1.7; }
+#tools-view .board-layout { display: grid; gap: 48px; }
+#tools-view .board-stage { width: min(100%, 720px); height: auto; max-height: none; aspect-ratio: 1; margin: 0; justify-self: center; }
+#tools-view .board-piece { border: 0; }
+#tools-view .board-comparison { height: auto; min-height: 380px; gap: 24px; }
+#tools-view .board-comparison > div { gap: 16px; }
+#tools-view .tool-look { width: 100%; height: 320px; min-height: 0; gap: 14px; }
+#tools-view .board-comparison .tool-look { height: 380px; flex: none; }
+#tools-view .tool-card-grid { margin: 0; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 380px)); align-items: start; gap: 24px; }
+#tools-view .tool-card { display: grid; gap: 16px; margin: 0; padding: 20px; width: 100%; max-width: 380px; }
+#tools-view .tool-card .tool-look { grid-template-columns: 1fr; grid-template-rows: repeat(2, minmax(0, 1fr)); height: 600px; }
+#tools-view .tool-card .tool-image { max-height: none; }
+#tools-view .tool-actions { margin: 0; gap: 10px; }
+#tools-view .tool-row { max-width: 52rem; gap: 12px; }
+#tools-view .tool-row > button { justify-self: start; }
+#tools-view .tool-details { margin: 0; padding: 24px 0 0; }
+#tools-view .tool-details[open] > :not(summary) { margin-top: 20px; }
+#tools-view .tool-details summary { font-size: 22px; min-height: 44px; }
+#tools-view :is(.wear-photo, .reference-study > img) { height: auto; max-height: 560px; }
+#tools-view .actual-comparison .wear-photo { height: auto; max-height: 520px; }
+#tools-view .reference-study { grid-template-columns: minmax(0, 1fr); margin: 0; }
+#tools-view .reference-study > img { max-height: 520px; }
+#tools-view .candidate-photo { max-width: 480px; }
+#tools-view .candidate-photo img { max-height: 520px; }
+#tools-view .swatches { gap: 12px; }
+#tools-view .swatches i { width: 64px; height: 64px; }
+#tools-view .colour-palettes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr)); gap: 28px; align-items: start; }
+#tools-view .colour-palette { display: grid; gap: 16px; padding: 20px; border: 1px solid var(--glass-edge, var(--line)); border-radius: 12px; }
+#tools-view .colour-palette .swatches { display: flex; flex-wrap: nowrap; }
+#tools-view .colour-palette .swatches span { flex: 1; min-width: 0; max-width: none; font: 12px/1.5 var(--font-body); }
+#tools-view .colour-palette .swatches i { width: 100%; height: 112px; border-radius: 8px; }
+#tools-view .colour-palette p { font-size: 13px; line-height: 1.7; }
+#tools-view .colour-palette .colour-citations { font-size: 11px; }
+@media (max-width: 1000px) {
+  #tools-view .tool-workbench { grid-template-columns: 1fr; }
+  #tools-view .tool-controls { max-width: 42rem; }
+  #tools-view .tool-controls :is(.tool-fields, .tool-form.tool-fields) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #tools-view .board-stage { width: min(100%, 600px); }
+}
+@media (max-width: 700px) {
+  #tools-view { padding: 16px; gap: 12px; }
+  #tools-view .tool-tabs { display: none; }
+  #tools-view .tool-picker { display: flex; gap: 10px; }
+  #tools-view .tool-picker select { min-height: 44px; font-size: 13px; }
+  #tools-view .tool-picker button { padding: 10px 12px; font-size: 11px; }
+  #tools-view .tool-body { gap: 24px; }
+  #tools-view .tool-controls :is(.tool-fields, .tool-form.tool-fields) { grid-template-columns: 1fr; }
+  #tools-view .tool-card-grid { grid-template-columns: 1fr; }
+  #tools-view .board-comparison { grid-template-columns: 1fr; }
+  #tools-view .board-comparison .tool-look { height: 560px; grid-template-columns: 1fr; grid-template-rows: repeat(2, minmax(0, 1fr)); }
+  #tools-view .tool-details summary { font-size: 20px; }
+}
