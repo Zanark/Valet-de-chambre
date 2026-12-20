@@ -1,5 +1,23 @@
 # Current release and historical README qualification
 
+## 20 December: Explicit locally qualified deployment path
+
+The renewed owner request is to deploy. The manual
+`Deploy locally qualified wallpaper release` workflow rebuilds the immutable
+application revision `e125162114340fb4c96bd6301106f7a6c93307eb`, runs the
+89 domain tests again and rejects any artifact that differs from the
+666 locally qualified files. Its public-safe qualification manifest records
+the complete 170-case local invocation and both strict default-density painted
+capture results. Only the entry HTML permits CRLF/LF normalization, as in
+the existing independent-public verifier; other artifact bytes remain exact.
+
+This is a deliberate manual release gate based on the complete local
+qualification, not a successful hosted native-capture result. The original
+`Verify and deploy wardrobe` workflow and its strict tests remain unchanged.
+Hosted cadence limitations, public readback and actual-public journeys are
+separate evidence; publication is pending until those delivery checks finish.
+Private captures and original reports stay ignored in `.local`.
+
 ## 20 December: Background work is locally qualified, not publicly deployed
 
 The painted gradient owns its palette interpolation; garment-window copies
