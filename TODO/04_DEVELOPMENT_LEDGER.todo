@@ -9,6 +9,12 @@ Tasks:
 Acceptance criteria: Evidence and human approval stay separate.
 Completion evidence: This ledger is perpetual, excluded from feature issue sync.
 Completion log:
+- 2026-12-20,05:47:13.5352767+05:30 - First complete leaf source9c1f840
+ passes169/170888.243s, including both painted cases. Remaining
+ garment-corner fixture compares unanimated parents/searches no descendants.
+ Read actual source/copy leaves and traverse source animations; retain
+ shell-only exclusion. Exact case passes Edge12.922s/Chromium13.820s.
+ Cancel superseded50557370213; fresh full/current-local/public still pending.
 - 2026-12-20,05:31:17.1059635+05:30 - Exact hosted50550719191 fails
  both new JPEG decoders/168 old cases pass20.4m/deployment skipped.
  Preserve failed PNG/gradient/intermittent probes, including the100MiB

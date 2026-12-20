@@ -98,6 +98,15 @@ material, geometry and delayed-ready clocks. Painted peaks are1.10/2.02 under
 the unchanged12-unit bound. Build/all89 domains pass; fresh full170, actual
 current-source localhost and hosted/public qualification remain separate gates.
 
+The first full leaf invocation passes169/170 in888.243s, including both painted
+cases. The remaining garment-corner regression still compares unanimated parent
+colours and searches only the parent for a transition. Read both actual
+`::before` colours and include source descendants in animation discovery.
+Keep the parent-only issue lookup: the shell itself must not animate.
+That exact case then passes in disposable Edge12.922s and CI-compatible
+Chromium13.820s. Superseded hosted50557370213 is cancelled; a new complete
+qualification and exact hosted/public delivery remain necessary.
+
 Four small exposed-background patches are now sampled from lossless PNG screencast
 frames; the earlier JPEG observations remain history. The unchanged limit allows gradual palette movement;
 it is not a whole-screen perceptual metric, an FPS promise or qualification of

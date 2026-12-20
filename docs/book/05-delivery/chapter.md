@@ -75,6 +75,16 @@ missing lookups. After correcting them, all17 Chromium glass cases pass135.613s
 with painted peaks1.10/2.02 and unchanged limits. Fresh full/local/public gates
 still remain at this checkpoint.
 
+The first complete leaf run passes169/170, including both painted cases, but
+another garment-corner fixture still inspects the old parent. Its colour-equality
+check reports success precisely because both parents are now unanimated; its
+transition lookup reports none. Move that comparison to the actual source/copy
+`::before` leaves and include descendants when discovering the source effect.
+Retain the issue's parent-only lookup to prove the shell is not animated.
+The exact case then passes in both Edge and CI-compatible Chromium. These
+focused results repair the missed contract; they do not turn169/170 into a
+complete release or replace a fresh full invocation.
+
 <a id="q5-palette-leaf"></a>
 **Predict [q5-palette-leaf]:** Interpolation moves from the host to its gradient
 pseudo-element. Why can an unchanged parent animation lookup report no transition,
@@ -93,8 +103,9 @@ static parent-value assertion.
 The regression decodes actual screencast frames and averages four small
 exposed-background patches. Closely spaced frames must change by less than
 12 RGB units, with more than 80 valid adjacent pairs. A missing timestamp is an
-error, not an excuse to drop a troublesome frame. Gradual palette changes and
-JPEG variation remain possible, so this is a bounded continuity check rather
+error, not an excuse to drop a troublesome frame. Current sampling uses lossless
+PNG; earlier JPEG observations stay historical. Gradual palette changes remain
+possible, so this is a bounded continuity check rather
 than a perceptual score or a promise about every browser and GPU.
 
 Changed-condition retry: keep the colour clocks correct but expose the wallpaper

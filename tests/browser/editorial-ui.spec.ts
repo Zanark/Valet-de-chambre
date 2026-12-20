@@ -481,8 +481,8 @@ test('clear garment corners show the viewport wallpaper through opaque cards whi
     const source = document.querySelector<HTMLElement>('.ambient-wallpaper')!;
     const window = node.querySelector<HTMLElement>('.garment-wallpaper')!;
     return {
-      synchronized: getComputedStyle(source).getPropertyValue('--preview-a') === getComputedStyle(window).getPropertyValue('--preview-a'),
-      sourceRunning: source.getAnimations().some(animation => animation instanceof CSSTransition && animation.transitionProperty === '--preview-a'),
+      synchronized: getComputedStyle(source, '::before').getPropertyValue('--preview-a') === getComputedStyle(window, '::before').getPropertyValue('--preview-a'),
+      sourceRunning: source.getAnimations({ subtree: true }).some(animation => animation instanceof CSSTransition && animation.transitionProperty === '--preview-a'),
       shellRunning: source.parentElement!.getAnimations().some(animation => animation instanceof CSSTransition && animation.transitionProperty === '--preview-a'),
     };
   })).toEqual({ synchronized: true, sourceRunning: true, shellRunning: false });
