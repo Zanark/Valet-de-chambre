@@ -6,36 +6,48 @@ import sys
 
 
 SOURCE = "e125162114340fb4c96bd6301106f7a6c93307eb"
-LF_STATIC_FILES = (
-    "editorial/quality/v1/render.json",
-    "fonts/Inter-LICENSE.txt",
-    "fonts/OFL.txt",
-)
+QUALIFIED_SOURCES = {
+    SOURCE: (170, 666),
+    "3de92232fc77d0b3d8e4c6d7e5bfa75722595a9a": (173, 685),
+}
+
+
+def release_identity(receipt):
+    source = receipt["source"]
+    if source not in QUALIFIED_SOURCES:
+        raise ValueError("Release source has no reviewed qualification contract")
+    return source, *QUALIFIED_SOURCES[source]
 
 
 def prepare(root, manifest):
     receipt = json.loads(manifest.read_text(encoding="utf-8"))
-    if receipt["source"] != SOURCE:
-        raise ValueError("Release source is not the qualified wallpaper revision")
-    for name in LF_STATIC_FILES:
-        data = subprocess.check_output(["git", "-C", str(root), "show", f"{SOURCE}:public/{name}"])
-        if hashlib.sha256(data).hexdigest() != receipt["artifactFiles"][name]:
-            raise ValueError(f"Canonical static input is not the qualified file: {name}")
+    source, _, _ = release_identity(receipt)
+    restored = 0
+    for name, expected in receipt["artifactFiles"].items():
         path = root / "public" / name
-        if path.read_bytes().replace(b"\r\n", b"\n") != data:
+        if path.suffix not in {".json", ".txt", ".svg", ".html", ".css", ".js"} or not path.is_file():
+            continue
+        data = subprocess.check_output(["git", "-C", str(root), "show", f"{source}:public/{name}"])
+        canonical = data.replace(b"\r\n", b"\n")
+        candidates = (data, canonical, canonical.replace(b"\n", b"\r\n"))
+        qualified = next((candidate for candidate in candidates
+                          if hashlib.sha256(candidate).hexdigest() == expected), None)
+        if qualified is None:
+            raise ValueError(f"Qualified static input differs from canonical source: {name}")
+        if path.read_bytes().replace(b"\r\n", b"\n") != canonical:
             raise ValueError(f"Static input differs beyond checkout line endings: {name}")
-        path.write_bytes(data)
-    print("Restored canonical LF bytes for three qualified static inputs before building")
+        path.write_bytes(qualified)
+        restored += 1
+    print(f"Restored exact qualified line endings for {restored} static inputs before building")
 
 
 def verify(root, dist, manifest):
     receipt = json.loads(manifest.read_text(encoding="utf-8"))
-    if receipt["source"] != SOURCE:
-        raise ValueError("Release source is not the qualified wallpaper revision")
+    source, expected_cases, expected_count = release_identity(receipt)
     qualification = receipt["localQualification"]
     cases = qualification["caseIds"]
-    if len(cases) != 170 or len(set(cases)) != 170:
-        raise ValueError("Expected 170 distinct locally qualified browser cases")
+    if len(cases) != expected_cases or len(set(cases)) != expected_cases:
+        raise ValueError(f"Expected {expected_cases} distinct locally qualified browser cases")
     if any(qualification[key] != 0 for key in ("failures", "skips", "flakes", "retries")):
         raise ValueError("Local qualification contains failures, skips, flakes or retries")
     captures = qualification["paintedCaptures"]
@@ -47,7 +59,7 @@ def verify(root, dist, manifest):
         if capture["pixelRatio"] != 1 or capture["raster"] != [1280, 627]:
             raise ValueError("Local qualification must use the default-density desktop capture")
     subprocess.run(
-        ["git", "-C", str(root), "diff", "--exit-code", SOURCE, "--",
+        ["git", "-C", str(root), "diff", "--exit-code", source, "--",
          "src", "public", "tests", "package.json", "package-lock.json",
          "index.html", "vite.config.ts", "tsconfig.json", "playwright.config.ts"],
         check=True,
@@ -58,8 +70,8 @@ def verify(root, dist, manifest):
             raise ValueError(f"Qualified source differs: {name}")
     expected_files = receipt["artifactFiles"]
     actual_files = {path.relative_to(dist).as_posix() for path in dist.rglob("*") if path.is_file()}
-    if len(expected_files) != 666 or actual_files != set(expected_files):
-        raise ValueError("Built artifact must contain exactly the 666 qualified files")
+    if len(expected_files) != expected_count or actual_files != set(expected_files):
+        raise ValueError(f"Built artifact must contain exactly the {expected_count} qualified files")
     for name, expected in expected_files.items():
         path = dist / name
         if path.is_symlink():
@@ -69,7 +81,7 @@ def verify(root, dist, manifest):
             data = data.replace(b"\r\n", b"\n")
         if hashlib.sha256(data).hexdigest() != expected:
             raise ValueError(f"Built artifact differs from local qualification: {name}")
-    print(f"Verified {SOURCE}: 170 locally qualified browser cases; 666 matching artifact files")
+    print(f"Verified {source}: {expected_cases} locally qualified browser cases; {expected_count} matching artifact files")
     print("Hosted screencast cadence remains unqualified; this is the explicit manual release path.")
 
 

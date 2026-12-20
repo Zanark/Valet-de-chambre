@@ -1,4 +1,4 @@
-name: Deploy locally qualified wallpaper release
+name: Deploy locally qualified wardrobe release
 
 on:
   workflow_dispatch:
@@ -21,20 +21,20 @@ jobs:
           persist-credentials: false
       - uses: actions/checkout@v4
         with:
-          ref: e125162114340fb4c96bd6301106f7a6c93307eb
+          ref: 3de92232fc77d0b3d8e4c6d7e5bfa75722595a9a
           path: app
           persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
       - name: Restore qualified static-input line endings
-        run: python receipt\scripts\verify-qualified-release.py prepare app receipt\docs\releases\wallpaper-e125162.json
+        run: python receipt\scripts\verify-qualified-release.py prepare app receipt\docs\releases\garment-3de9223.json
       - run: npm ci --no-fund --no-audit
         working-directory: app
       - run: npm run build && npm test
         working-directory: app
       - name: Verify locally qualified source and complete artifact
-        run: python receipt\scripts\verify-qualified-release.py app app\dist receipt\docs\releases\wallpaper-e125162.json
+        run: python receipt\scripts\verify-qualified-release.py app app\dist receipt\docs\releases\garment-3de9223.json
       - uses: actions/upload-pages-artifact@v3
         with:
           path: app/dist
