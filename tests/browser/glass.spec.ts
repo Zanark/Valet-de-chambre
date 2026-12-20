@@ -293,6 +293,24 @@ for (const theme of ['dark', 'light'] as const) test(`painted wallpaper stays co
   expect(boundary.transform).not.toBe('none');
   expect(boundary.zIndex).toBe('0');
   const session = await context.newCDPSession(page);
+  if (process.env.CI) {
+    const layout = () => page.evaluate(() => ({
+      width: innerWidth, height: innerHeight,
+      ambient: document.querySelector('.ambient-wallpaper')!.getBoundingClientRect().toJSON(),
+    }));
+    const before = await layout();
+    // Render at the capture's pixel density without changing the desktop CSS layout.
+    await session.send('Emulation.setDeviceMetricsOverride', {
+      width: 2552, height: 1250, deviceScaleFactor: 1280 / 2552, mobile: false,
+    });
+    expect(await layout()).toEqual(before);
+  }
+  await test.info().attach('painted-wallpaper-capture-profile', {
+    body: JSON.stringify(await page.evaluate(() => ({
+      width: innerWidth, height: innerHeight, pixelRatio: devicePixelRatio,
+    }))),
+    contentType: 'application/json',
+  });
   const frames: { data: string; timestamp: number | undefined }[] = [];
   const acknowledgements: Promise<unknown>[] = [];
   session.on('Page.screencastFrame', frame => {
@@ -316,7 +334,7 @@ for (const theme of ['dark', 'light'] as const) test(`painted wallpaper stays co
   const samples = frames.map(frame => {
     if (frame.timestamp === undefined) throw new Error('Painted frame has no capture timestamp');
     const image = jpeg.decode(Buffer.from(frame.data, 'base64'), { useTArray: true, tolerantDecoding: false });
-    if (image.width < 6 || image.height < 562) throw new Error('Painted frame does not contain every sample patch');
+    if (image.width !== 1280 || image.height !== 627) throw new Error(`Painted frame dimensions ${image.width}x${image.height} differ from the desktop capture`);
     const colours = [100, 250, 400, 550].flatMap(y => [0, 1, 2].map(channel => {
       let sum = 0;
       for (let row = y; row < y + 12; row++) for (let x = 2; x < 6; x++) {

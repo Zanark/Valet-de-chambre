@@ -165,6 +165,26 @@ environment rather than claiming Linux passed or assuming every GPU is fixed.
 The owned-photo fixture includes the brand directory already verified earlier
 in that same test, alongside combinations and quality editorials.
 
+Windows run50567170758 also rejects the capture environment:324/314 frames
+arrive, but even the minimum155/160ms gaps exceed100ms. Its room-photo case
+passes; the full suite and deployment are correctly skipped.
+
+An original-bounds density probe differs from the rejected enlarged-output
+probe. Rendering at the capture's density,1280/2552, retains the2552x1250 CSS
+scene and the original1280x700 capture bounds. CI now explicitly calibrates
+that physical rendering density, asserts unchanged inner dimensions and
+ambient geometry, and requires every decoded frame to be exactly1280x627.
+The application's runtime and default-density local/public checks do not change.
+This is a disclosed qualification profile, not unchanged physical resolution.
+
+The exact current-source Chromium focus passes all three cases in75.204s:
+dark381 frames/379 close pairs/peak2.29, light398/396/2.44. Build and89 domain
+cases pass. Every strict JPEG, patch, native100ms,80-pair,12-unit and90s gate
+remains. A matching old-host calibrated control rejects dark67.625 but does
+not reproduce the light flash, peak3.85; do not claim both controls fail.
+The earlier full-density strict control independently failed both themes.
+Fresh complete and exact hosted/public qualification still remain necessary.
+
 Four small exposed-background patches are sampled from actual native screencast
 frames; lossless PNG and earlier JPEG observations remain history. The unchanged limit allows gradual palette movement and compression variation;
 it is not a whole-screen perceptual metric, an FPS promise or qualification of

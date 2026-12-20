@@ -121,6 +121,15 @@ lane can attempt the original native scene and every unchanged gate, with
 Ubuntu still deploying the static artifact. That is another named qualification
 environment, not evidence that the rejected Linux lane passed. [S101]
 
+Windows also supplies frames too slowly. Calibrate CI rendering explicitly
+to the native capture's density1280/2552, while asserting unchanged2552x1250
+CSS layout and ambient geometry and requiring every raster to be1280x627.
+The original capture bounds, patches, strict decoder and every temporal/pixel
+gate stay intact; local/public Edge remains at its default density. The
+current-source three-case focus passes, but only a fresh complete and exact
+hosted/public run can qualify delivery. A calibrated old-host dark failure
+retains sensitivity; its light nonreproduction is not hidden. [S102]
+
 <a id="q5-palette-leaf"></a>
 **Predict [q5-palette-leaf]:** Interpolation moves from the host to its gradient
 pseudo-element. Why can an unchanged parent animation lookup report no transition,
