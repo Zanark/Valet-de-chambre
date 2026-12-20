@@ -3,12 +3,13 @@
   "title": "A wardrobe, not a shopping list",
   "subtitle": "From a fitting room to a single-screen wardrobe",
   "author": "Valet de chambre development notebook",
-  "edition": "v86-one-shirt-six-photographs",
+  "edition": "v87-the-outline-belongs-to-the-shirt",
   "audience": "private-local",
   "displayOffset": "+05:30",
-  "cutoff": "2026-12-20T18:38:29.5327906+05:30",
-  "scopeNote": "The eighty-sixth maintained source has102 scenes, preserving all101 earlier scenes unchanged. The17:54:46.720+05:30 six-photo garment/complete-skill request introduces one owned warm-sand half sleeve,40 ordered sets and45 independently assessed variants. Current build passes;90/92 domains pass with two required product-asset failures. All95 previous assessment rows remain identical. Private product candidates are unreviewed; no new editorial, image acceptance, garment deployment or frozen-edition renewal is claimed. The owner later requests an immediate checkpoint push before restarting, deferring wallpaper checks; that does not turn the unfinished garment into a qualified release.",
+  "cutoff": "2026-12-20T20:20:58.559+05:30",
+  "scopeNote": "The eighty-seventh maintained source has103 scenes, preserving all102 earlier scenes unchanged. The20:20:58.559+05:30 correction requires smoother white garment contours; a later rejection adds stronger silhouette regularisation, round expansion and a soft object shadow. Actual image tools succeed, superseding the earlier unverified numerical-allowance blocker. All6 sand references and16 final products are inspected; build and92 domains pass. Full browser/delivery and source-bound library publication remain separate receipts. Original95 assessment rows, historical imagery and private overrides are preserved. No new unrated model editorial, owner acceptance or frozen-edition renewal is claimed.",
   "sources": [
+    {"id": "garment-white-contours", "path": "docs/GARMENT-ONBOARDING.md", "description": "Actual successful image inspection supersedes an unsupported numerical-quota claim. Owner requests smooth white garment edges; separate16-product source-bound edition preserves originals, fabric and private photos."},
     {"id": "sand-half-sleeve-regression", "path": "docs/GARMENT-ONBOARDING.md", "description": "Six photographs of one owned garment, complete skill refresh, exact new combinations/assessments/templates/private exports and explicitly incomplete product/release gates."},
     {"id": "qualified-wallpaper-release", "path": "docs/CURRENT-RELEASE.md", "description": "Renewed deployment request, explicit immutable local qualification gate, rejected static-input line endings, successful Pages/public resource verification and unresolved actual-public optical checks."},
     {"id": "wallpaper-flicker", "path": "docs/GLASS-REFINEMENT.md", "description": "Recurring background-flash correction, private numeric analysis, actual painted reproduction, failed host/full/decoder/PNG/gradient candidates, leaf-owned interpolation and preserved material, with separately qualified historical local/current pending delivery."},
@@ -77,6 +78,7 @@
     {"id": "layered", "path": "docs/LAYERED-COLLECTION.md", "description": "Three owned textured tops, layered styling, actual source/mask attempts, capacity fixes, future casting and bounded qualification."}
   ],
   "coverage": [
+    {"sourceId": "garment-white-contours", "locator": "20 December smooth white contours, actual review; workstream75; bookS106", "entryIds": ["vdc-the-outline-belongs-to-the-shirt"], "note": "Exact20:20:58.559+05:30 request and supplied jagged-edge example. Preserve the earlier mistaken quota claim, successful actual image tools, all-six-reference/16-product review, offline alpha-only correction and separate pending qualification/delivery. Older102 scenes remain unchanged."},
     {"sourceId": "sand-half-sleeve-regression", "locator": "20 December warm-sand six-photo regression; workstream75; bookS105", "entryIds": ["vdc-one-shirt-six-photographs"], "note": "Preserve the exact17:54:46.720+05:30 request and one-item correction, real fixture failures,90/92 domain result and exhausted image-review boundary. Record immediate checkpoint direction without fabricating its timestamp or equating it with deployment."},
     {"sourceId": "qualified-wallpaper-release", "locator": "20 December: Qualified wallpaper build deployed; live checks remain open; workstream74; bookS104", "entryIds": ["vdc-the-qualified-build-reaches-pages"], "note": "Exact renewed request17:23:23.157+05:30. Separate complete local qualification, successful hash-verified manual release, public resource identities and21/24 actual-public success. Preserve the first static-input failure and three live failures; no weaker gate, private capture publication or frozen-edition renewal."},
     {"sourceId": "wallpaper-flicker", "locator": "Recurring flicker: inspect the painted background, not only its clocks; The palette must belong to the painted leaf; workstream74; bookS97/S99", "entryIds": ["vdc-the-background-still-flashed"], "note": "Exact request20 December03:32:07.235+05:30. Preserve all clock/paint/isolation/full/decoder/PNG/gradient/control failures and remaining editorial-parent correction. Source642d33f full170/protected-local24 passes; exact50558650493 rejects PNG capture/decode/168 other cases pass/deploy skipped. Native fast JPEG/Node decoding passes both cases in both browsers without weakening limits; old-host control rejects101.56/102.42. Fresh full/native hosted/public and owner acceptance remain separate. Private recording/captures excluded."},
@@ -171,6 +173,23 @@
     {"sourceId": "layered", "locator": "What changed; images and actual attempts; state and capacity; qualification; publication", "entryIds": ["vdc-layered-live", "vdc-layered-collection"], "note": "Include unknown new sizes, inner/outer ownership distinction, four actual generation calls, lost brown sleeves, dark chroma holes, corrected fixtures, enlarged private capacities, new model preference, local qualification and later exact-source publication. Preserve the earlier entry's uncertainty and distinguish owner acceptance."}
   ],
   "entries": [
+    {
+      "id": "vdc-the-outline-belongs-to-the-shirt",
+      "when": "2026-12-20T20:20:58.559+05:30",
+      "heading": "The outline belongs to the shirt",
+      "paragraphs": [
+        "The owner returns through a fork and asks whether image review can continue. A real attempt succeeds: the original reference and both prepared product images open without a quota or access error. The earlier claim of an exhausted platform allowance was overstated. The owner's thirty-to-forty-image guideline is a sensible review scope, not a measured service limit.",
+        "The next correction is visible in a small screenshot. The shirt's extracted edge looks choppy against the dark background. The owner asks for smoother edges and a nice white outline on every garment, then for the paused onboarding skill to be completed and published in both repositories. The outline must follow the garment, not the rectangular image card.",
+        "The first outline still follows bumps in the extraction and the owner rejects it, asking for a smoother line and a shadow that makes the whole object pop out. Stronger silhouette regularisation and round rather than square expansion produce the revised contour. A soft downward shadow separates it from the background. Waffle texture, denim washes, seams and folds stay photographic rather than being blurred to conceal the extraction. Sixteen separate lossless product rasters form a new edition. The old opaque and transparent references stay intact; the owner's local photographs are not rewritten.",
+        "The complete garment contact sheet and all six supplied sand-shirt references are finally inspected. The new product is a warm-sand oversized crew-neck half sleeve with approximate waffle construction. Its tiny side tag and collar stitching are not exact replicas. That limitation is carried honestly; the preview is not a photograph of the actual owned shirt or a fit prediction.",
+        "The shared product resolver brings the same outlined references into Collection, selected pieces, garment boards and exported requests. The build and all ninety-two domain tests pass. Browser qualification initially exposes test-navigation mistakes: a grouped card chooses the tucked variant, and the desired layer sits on another page. Those are corrected without dropping the real hem, layer-order or export requirements. Publication still needs its own recorded result."
+      ],
+      "capabilities": [
+        {"label": "Sixteen source-bound smoothed white-contour garment references", "state": "implemented", "note": "Agent visual review and successful build/domain checks; original source rasters and local photo overrides preserved."},
+        {"label": "Completed qualified delivery and canonical library publication", "state": "planned", "note": "Actual full-browser and remote release receipts remain distinct from source authoring."}
+      ],
+      "evidence": [{"sourceId": "garment-white-contours", "locator": "Smooth white contours, actual review"}]
+    },
     {
       "id": "vdc-one-shirt-six-photographs",
       "when": "2026-12-20T17:54:46.720+05:30",

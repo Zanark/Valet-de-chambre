@@ -12,7 +12,8 @@ import { fileURLToPath } from 'node:url';
 import { initialLife, rateOutfit, todayPickCandidates, validateLife } from '../src/life';
 import { preferenceExport } from '../src/preferences-export';
 import { outfitImageCoverage } from '../src/outfit-image-coverage';
-import { editorialAsset, editorialPath } from '../src/editorial-assets';
+import { editorialAsset, editorialPath, editorialRevision } from '../src/editorial-assets';
+import { garmentImageName } from '../src/garment-art';
 import qualityEdition from '../src/editorial-quality.json';
 import brandEdition from '../src/editorial-brand.json';
 import { colourContexts, colourGuideView, colourPalettes, colourSources } from '../src/colour-guide';
@@ -79,7 +80,7 @@ describe('warm sand half-sleeve onboarding', () => {
     const request = combinationRequest(ids, 'https://example.com/Valet-de-chambre/', '2026-12-20T12:30:00Z', group.variants[0].outfit!);
     expect(request.selection.garmentIds).toEqual(ids);
     expect(request.selection.pieces.find(piece => piece.id === 'sand-half-sleeve')?.reference.repositoryPath)
-      .toBe('public/editorial/garments/transparent/sand-half-sleeve.webp');
+      .toBe('public/editorial/garments/outlined/sand-half-sleeve.webp');
     const handoff = preferenceExport({ preferences: initialPreferences(), privateData: restored, session: {}, storageWarnings: [] });
     expect(handoff.combinationChoices.find(choice => choice.key === group.key)?.personalRating).toBe(4);
     expect(handoff.imageCoverage.summary.garmentCombinations).toBe(195);
@@ -347,6 +348,7 @@ describe('realistic garment-only product assets', () => {
     const root = new URL('../public/editorial/garments/', import.meta.url);
     const manifest = JSON.parse(readFileSync(new URL('manifest.json', root), 'utf8'));
     const cutouts = JSON.parse(readFileSync(new URL('transparent/manifest.json', root), 'utf8'));
+    const outlined = JSON.parse(readFileSync(new URL('outlined/manifest.json', root), 'utf8'));
     expect(manifest.schemaVersion).toBe(1);
     expect(manifest.method).toBeTruthy();
     expect(manifest.limits).toBeTruthy();
@@ -364,9 +366,14 @@ describe('realistic garment-only product assets', () => {
       const cutoutBytes = readFileSync(new URL(`transparent/${cutout.path}`, root));
       expect(createHash('sha256').update(cutoutBytes).digest('hex')).toBe(cutout.sha256);
       expect(cutout.opaqueSourceSHA256).toBe(entry.sha256);
+      const outline = outlined.garments.find((image: { id: string }) => image.id === piece.id);
+      expect(outline.sourceSHA256).toBe(cutout.sha256);
+      const outlineBytes = readFileSync(new URL(`outlined/${outline.path}`, root));
+      expect(createHash('sha256').update(outlineBytes).digest('hex')).toBe(outline.sha256);
+      expect(editorialRevision(garmentImageName(piece.id))).toBe(outline.sha256.slice(0, 12));
       expect(manifest.sources.some((source: { path: string }) => source.path === entry.source)).toBe(true);
-      expect(piece.reference.repositoryPath).toBe(`public/editorial/garments/transparent/${piece.id}.webp`);
-      expect(piece.reference.url).toBe(`https://example.com/Valet-de-chambre/editorial/garments/transparent/${piece.id}.webp`);
+      expect(piece.reference.repositoryPath).toBe(`public/editorial/garments/outlined/${piece.id}.webp`);
+      expect(piece.reference.url).toBe(`https://example.com/Valet-de-chambre/editorial/garments/outlined/${piece.id}.webp`);
       expect(piece.reference.kind).toContain('not an actual garment photograph');
     }
     for (const source of manifest.sources) {
@@ -415,8 +422,8 @@ describe('trouser type and exact colour', () => {
       expect(recommendations().some(item => item.bottomId === bottomId)).toBe(false);
       const request = combinationRequest(ownedPieces(look), 'https://example.com/Valet-de-chambre/', '2030-01-01T00:00:00Z', look);
       expect(request.selection.requestedHem).toBe('untucked');
-      expect(request.selection.pieces[1].reference.repositoryPath).toBe(`public/editorial/garments/transparent/${bottomId}.webp`);
-      expect(request.selection.pieces[1].reference.url).toBe(`https://example.com/Valet-de-chambre/editorial/garments/transparent/${bottomId}.webp`);
+      expect(request.selection.pieces[1].reference.repositoryPath).toBe(`public/editorial/garments/outlined/${bottomId}.webp`);
+      expect(request.selection.pieces[1].reference.url).toBe(`https://example.com/Valet-de-chambre/editorial/garments/outlined/${bottomId}.webp`);
       expect(request.assessment).toEqual(fashionReview(look));
     }
     expect(hasOutfitArtwork(fashionOutfit(fashionDirections[0].variants[1], false, 'cloud-white'))).toBe(true);

@@ -1,0 +1,159 @@
+{
+  "schemaVersion": 1,
+  "method": "17px median / 3px Gaussian silhouette regularisation with a72..184 alpha ramp; round4px Gaussian white-contour expansion with a0..24 ramp; soft black shadow at30% alpha,9px blur and10px vertical offset, all at native600x800. Fabric RGB unchanged; contour and shadow composited beneath. Lossless WebP.",
+  "limits": [
+    "Generated garment-only photographic approximations, not actual owned-garment photographs.",
+    "Contour is a presentation treatment, not garment piping, construction, extra fabric or sizing.",
+    "Historical opaque and transparent rasters remain unchanged; private photo overrides bypass this derivative."
+  ],
+  "garments": [
+    {
+      "id": "charcoal-tee",
+      "path": "charcoal-tee.webp",
+      "width": 600,
+      "height": 800,
+      "sha256": "5b964571495540c2b39c3947549c4eb647ff955cf31cef6a6485a47c0103fb78",
+      "source": "../transparent/charcoal-tee.webp",
+      "sourceSHA256": "5d519d436d2134db5698b592f2463b1595baa2bc88ec09857cb735b0379272ac"
+    },
+    {
+      "id": "white-tee",
+      "path": "white-tee.webp",
+      "width": 600,
+      "height": 800,
+      "sha256": "77a8f598f35a4d37b88346f2fec01f60edba1a0d318a01744e5c31a5b6db7df2",
+      "source": "../transparent/white-tee.webp",
+      "sourceSHA256": "1420e9c7a03487aa1739cc896a8f048c0203bb42314474398ec658f8adda99e6"
+    },
+    {
+      "id": "sand-tee",
+      "path": "sand-tee.webp",
+      "width": 600,
+      "height": 800,
+      "sha256": "0792c229474f496142e320ed3fb996b01f3ae81146f0d3c086849ea143ed95cb",
+      "source": "../transparent/sand-tee.webp",
+      "sourceSHA256": "83c595b2ac4dd6e6cd359f9a32ac998c0f0eea0331fc35a884d19b809e4c310a"
+    },
+    {
+      "id": "lilac-tee",
+      "path": "lilac-tee.webp",
+      "width": 600,
+      "height": 800,
+      "sha256": "051ed428aca2cd4dd973a2f3bd2c382d022cd6aa2c6089b5dc74e525fbdbebf3",
+      "source": "../transparent/lilac-tee.webp",
+      "sourceSHA256": "f9a1db50be6dcbb8b556cef8bd119549f945629a74712fe5419ac6b8eec90b02"
+    },
+    {
+      "id": "red-tee",
+      "path": "red-tee.webp",
+      "width": 600,
+      "height": 800,
+      "sha256": "75fb237693f67c0669160a7325d9c47f9677a54964421a9995fb2d60167f2fce",
+      "source": "../transparent/red-tee.webp",
+      "sourceSHA256": "b61bb70634ce402f5201233bbb08eb0eed5171569667d7839bfbe3c329e3ac75"
+    },
+    {
+      "id": "brown-waffle",
+      "path": "brown-waffle.webp",
+      "width": 600,
+      "height": 800,
+      "sha256": "b3df54470bc05261b0eb74828cbbbde9739e6802a460950e07457378767068d4",
+      "source": "../transparent/brown-waffle.webp",
+      "sourceSHA256": "8fb078b89d02242981d7d2da31e08f5f593529744dcccbdbc10c55fc654fcf93"
+    },
+    {
+      "id": "grey-ribbed",
+      "path": "grey-ribbed.webp",
+      "width": 600,
+      "height": 800,
+      "sha256": "b3dbe9c7a100413f3e6db9e17adbe26ad8927a5fc4acb086db7539a0010375b4",
+      "source": "../transparent/grey-ribbed.webp",
+      "sourceSHA256": "69e1bd5704952e1bedacb6cc5263f2663a69de5d11d8d6754c79c70f44d33497"
+    },
+    {
+      "id": "charcoal-half-sleeve",
+      "path": "charcoal-half-sleeve.webp",
+      "width": 600,
+      "height": 800,
+      "sha256": "1bac1c6a0a29d8eff6221193f5784846fccee1ed891377643fd8cb482f71f15f",
+      "source": "../transparent/charcoal-half-sleeve.webp",
+      "sourceSHA256": "10eba8d5dc7e31032d349bdd9a8118f6d33ff740bb27379ccd5f057a5a0689d8"
+    },
+    {
+      "id": "olive-half-sleeve",
+      "path": "olive-half-sleeve.webp",
+      "width": 600,
+      "height": 800,
+      "sha256": "3adc6e7ab21ab256d146584449563b6381d30289feebc2b6d2e28c2701766428",
+      "source": "../transparent/olive-half-sleeve.webp",
+      "sourceSHA256": "80e1e217a179dd15342ca65171be79f923064780d812c746749f779b99284350"
+    },
+    {
+      "id": "white-half-sleeve",
+      "path": "white-half-sleeve.webp",
+      "width": 600,
+      "height": 800,
+      "sha256": "563073dfba393ee8173c9aa1f7a8f36fd0305c5b33016f8edd8ed0ea844d6b3f",
+      "source": "../transparent/white-half-sleeve.webp",
+      "sourceSHA256": "dd8429ba184f477aa059f06b624a98910cdea1236dbb63f4f0089e4506067b75"
+    },
+    {
+      "id": "blue-jeans",
+      "path": "blue-jeans.webp",
+      "width": 600,
+      "height": 800,
+      "sha256": "d7cfdcf6cce9cd256f0dabb865878e8ddb63dca269dd5ec69a7acff53760c13c",
+      "source": "../transparent/blue-jeans.webp",
+      "sourceSHA256": "9f52f74f4374b920def581b872fe58f3fc2c4eff0b2fa09dbba4b0c2724c75fd"
+    },
+    {
+      "id": "black-cargos",
+      "path": "black-cargos.webp",
+      "width": 600,
+      "height": 800,
+      "sha256": "8f9afb04ee9a3f9815a8d9ae0135b89216bc18e62a48fbadac5d4882c0a96dd0",
+      "source": "../transparent/black-cargos.webp",
+      "sourceSHA256": "fd942c6081feed1dad62aea7236806f934a1bc6dd9a2ce02b3add8a3b77c3834"
+    },
+    {
+      "id": "deep-charcoal-cargos",
+      "path": "deep-charcoal-cargos.webp",
+      "width": 600,
+      "height": 800,
+      "sha256": "291af40fbbfd0ce14c7cdc5034a22d72828fb8d0ca227769e4da35bddaa53215",
+      "source": "../transparent/deep-charcoal-cargos.webp",
+      "sourceSHA256": "29b11ba2b032128824c8d0118b12744ff01c3e7ae155aef63f3bd8c38e3bf8ed"
+    },
+    {
+      "id": "olive-cargos",
+      "path": "olive-cargos.webp",
+      "width": 600,
+      "height": 800,
+      "sha256": "bf91f3cd9b11822913fc8ce2dc7452521edecf0079d1e45994079475fc5b26fb",
+      "source": "../transparent/olive-cargos.webp",
+      "sourceSHA256": "518ac7c2d4b92900528696ac51bdf5adad12b85e01fd75fc023cb2c0f831e800"
+    },
+    {
+      "id": "light-grey-jeans",
+      "path": "light-grey-jeans.webp",
+      "width": 600,
+      "height": 800,
+      "sha256": "00afef7c6cf18ba71d655919108974d415dd982b6a3f992b37859031419598d4",
+      "source": "../transparent/light-grey-jeans.webp",
+      "sourceSHA256": "157a2d118982d7a42edca8f93cbbc434634714797cccd04df7e057266855284b"
+    },
+    {
+      "id": "sand-half-sleeve",
+      "path": "sand-half-sleeve.webp",
+      "width": 600,
+      "height": 800,
+      "sha256": "f80d10ea2d9dffeae6d6d9b836d54bd048c9d449b7034bb6561b1bb73d8187ea",
+      "source": "../transparent/sand-half-sleeve.webp",
+      "sourceSHA256": "d8193fd65d9110552ff23949b5590bc3700d275c4303fbe2d37447e925b82908"
+    }
+  ],
+  "review": {
+    "date": "2026-12-20",
+    "scope": "All16 complete output garments inspected against dark background; full sand output reviewed on light and dark backgrounds after owner rejected first white-contour candidate. Round-contour regularisation removes stepped extraction bumps; soft whole-object shadow adds separation. All6 supplied sand references inspected. Agent review, not owner acceptance."
+  }
+}

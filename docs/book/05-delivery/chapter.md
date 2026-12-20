@@ -9,6 +9,38 @@ or mistaking a green local build for a public website.
 
 ## A new colour needs a new qualification
 
+### A contour is presentation, not new fabric
+
+The warm-sand onboarding reveals a second boundary: removing a photographic
+background can leave a stair-stepped garment silhouette. The owner's correction
+is specific: smooth that edge and give every garment a white outline. Blurring
+the whole picture would hide the waffle texture; adding a rectangular border
+would outline the card rather than the shirt.
+
+The first contour still follows extraction bumps and the owner rejects it.
+The offline renderer therefore regularises alpha with a17px median,3px Gaussian
+and bounded alpha ramp at native600x800. Round Gaussian expansion replaces
+square-kernel dilation; the white contour sits beneath unchanged fabric RGB.
+A30%-alpha black shadow, blurred9px and offset10px downward, separates the whole
+object from its background. The saved lossless raster does not require a new
+runtime canvas or animated filter. This is a product-image treatment, not white
+garment piping.
+
+The original opaque and transparent references keep their URLs and hashes.
+Sixteen new outlined rasters form a separate edition, each bound to its actual
+transparent source. The shared `garmentImageName()` resolver carries that
+edition into Collection, selected pieces, reusable boards and both exports.
+A private photo remains the owner's own photo; it bypasses this generated
+derivative rather than receiving an inappropriate outline around its rectangle.
+
+The changed-condition check is to inspect the *downloaded* product reference:
+does its path resolve to the same reviewed white-contour garment as the card?
+Then break that request in a disposable browser. The visible failure must stay
+a failure; a model photograph or another shirt would be a misleading repair.
+Domain hash checks establish byte identity. Native browser decoding establishes
+usable image data. Actual light/dark review establishes the contour's appearance;
+none of those checks establishes exact fit, colour calibration or owner approval.
+
 Six supplied views can describe one shirt, not six inventory entries. The
 warm-sand onboarding candidate demonstrates why that identity decision comes
 before rendering. A short sleeve and the already owned smooth sand long

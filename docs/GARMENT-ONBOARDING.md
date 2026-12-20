@@ -117,15 +117,49 @@ combinations get complete metadata and review routes, not new AI editorials.
 Producing a dedicated editorial requires a real durably saved personal
 combination rating of at least3/5 and separate production authority.
 
-Two boundaries matter in this test. The chat's image-review allowance is
-exhausted, so the required new product image cannot yet be visually qualified.
+Two boundaries were recorded in the first checkpoint. An assumed exhausted
+image allowance stopped review; later actual tool calls succeeded, so that
+was not a verified platform block.
 The previous qualified manual release pins e125162 and cannot deploy changed
 inventory unchanged; its successful Pages delivery also left three live
 optical checks failing. Neither boundary is hidden. The new garment,
 localhost promotion and application publication remain incomplete pending new
-product review and fresh source/artifact qualification. The existing wallpaper
+fresh source/artifact qualification. The existing wallpaper
 checks stay open independently. Skill-library registration and publication have their own
 source/hash/installer/payload receipt, independent of website deployment.
 
 Book and newest-first journal sources are maintained for this workflow.
 Earlier frozen PDF/reader editions remain unchanged, not newly reviewed.
+
+## 20 December: smooth white contours, actual review
+
+The owner points to jagged cutout edges and asks for smoother white outlines
+on every garment. The correction treats the alpha silhouette, not the fabric
+or a rectangular photo frame. The owner rejects the first white outline too:
+it still follows extraction bumps. The final treatment uses a17px median,
+3px Gaussian and bounded alpha ramp to regularise the native600x800 silhouette.
+A round4px Gaussian expansion creates the white contour without square-kernel
+corners. A30%-alpha black shadow has9px blur and10px downward offset.
+Photographic fabric RGB is retained. Lossless WebPs are prepared offline; there
+is no live canvas/filter cost for ordinary product cards.
+
+All16 final products were inspected together against a dark contact sheet,
+including the new sand half sleeve. All six supplied photographs and its two
+complete product sources were inspected too. Crew neckline, dropped shoulders,
+waffle fabric and warm-sand colour remain photographic approximations; the
+crossed/V collar stitching and tiny side tag are not exact reproductions.
+The full revised sand product was also inspected against light and dark
+backgrounds for contour continuity and whole-object shadow. Agent review is not
+owner acceptance or calibrated colour/fit evidence.
+
+The new `outlined` edition has source/output hashes and cache revisions. The
+shared garment resolver routes Collection, selected pieces, boards, tools and
+both exports there. Original opaque/transparent rasters retain their historical
+URLs and bytes, and private photo overrides are untouched. Build and92 domain
+tests pass after promotion; browser qualification and delivery are recorded
+separately rather than inferred from that result.
+
+The skill also records the owner's future pose direction: extravagant,
+surprising, sometimes funny or wildly theatrical, while preserving readable
+clothing, plausible anatomy, distinct full-body poses and complete faces/shoes.
+Unrated outfits still receive templates and metadata, not new editorials.

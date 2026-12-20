@@ -1,6 +1,9 @@
 # One garment, complete workflow
 
 Status: IN_PROGRESS
+Issue: https://github.com/Zanark/Valet-de-chambre/issues/74
+Project: https://github.com/users/Zanark/projects/22
+Project item: PVTI_lAHOAe2wCs4Bv-E2zhTPUDA
 Milestone: Incorporate the explicitly owned warm-sand oversized waffle half sleeve and publish a complete reusable onboarding skill in both authorized repositories.
 Dependencies: Existing wardrobe identity, photographic-template and publication contracts.
 Purpose: Exercise every current garment-onboarding workflow with the six supplied views of one shirt, without double-counting pictures, borrowing assessments or falsely claiming delivery.
@@ -10,8 +13,9 @@ Tasks:
 - [x] Add five standalone sets/ten hems and thirty-five owned layers, with exact metadata, photographic-template routes and forty-five new authored assessments.
 - [x] Preserve historical sand reference identities, previous assessments and independent private ratings.
 - [x] Refresh the skill, source map, acceptance cases, receipt, automatic tools, All Outfits/Compare, both exports and actual delivery/library gates.
-- [x] Prepare an ignored code-derived garment-only raster candidate with authentic source/hash and zero alpha/outside-mask changes; output is unreviewed.
-- [ ] Visually qualify the required product asset in a fresh chat; promote exact opaque/transparent files, provenance and revisions.
+- [x] Prepare a code-derived photographic garment-only product with authentic source/hash; no private photo upload or invented ownership.
+- [x] Inspect all six supplied references, promote the reviewed approximate opaque/transparent product and truthful provenance/revisions.
+- [x] Correct jagged outlines with silhouette regularisation and round white contours; add soft whole-object shadows across sixteen reviewed products, retaining original rasters and private overrides.
 - [ ] Pass build, full domain and full browser gates; exercise new UI/private/exports and measure actual growth.
 - [ ] Qualify a fresh source/artifact, update protected localhost safely, publish and read back the new website assets.
 - [ ] Publish and verify exact canonical skill-library support bytes, registration, discovery, installer and portable payload.
@@ -24,8 +28,10 @@ Acceptance criteria:
 - Actual website source, deployment, asset readback and library publication are independently verified before end-to-end completion.
 Completion evidence:
 - Local candidate uses sand-half-sleeve/warm-sand. Three new domain regressions cover exact sets, scores/templates and private/export records.
-- Private raster receipt: .local/garment-onboarding/sand-half-sleeve/product-candidate.json; no image inspection or promotion.
-- Product visual qualification is blocked by the exhausted current-chat image allowance; the older pinned e125162 release cannot deploy the new inventory.
+- All six supplied photographs and full opaque/transparent sand products inspected. Sixteen final outlined products reviewed on a dark contact sheet and full sand product on light/dark backgrounds after the owner's first-outline rejection.
+- Actual image tools succeed. The earlier numerical allowance blocker was unverified; the skill now distinguishes real errors from the owner's review-scope guideline.
+- Current build and92 domain tests pass. Full production Edge invocation is running against an isolated candidate; original source rasters/revisions remain identical.
+- New product images preserve approximate geometry/fabric; crossed/V stitching and tiny side tag are not exact construction reproductions.
 - Existing wallpaper actual-public21/24 result and open workstream74 remain separate; no weaker gate or hidden failure.
 - No new garment deployment or end-to-end acceptance is claimed.
 Completion log:

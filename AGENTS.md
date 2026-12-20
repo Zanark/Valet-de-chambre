@@ -54,6 +54,11 @@ references. See `docs/OUTFIT-COLOUR-TEMPLATES.md`.
 Every distinct pictured outfit needs a visibly different pose from all other
 outfits. Head-angle changes, recolouring and mirroring do not establish a new
 pose. Review the actual full catalogue, not only pose labels or file hashes.
+Future dedicated editorials use extravagant, surprising model poses, including
+funny and wildly theatrical options. Keep clothing readable, anatomy plausible,
+and faces and complete shoes visible. Reused style templates remain previews;
+this direction neither authorizes unrated production nor requires replacing
+existing editorials.
 The clean photograph and cover of the same outfit may share its pose; showing
 that same outfit elsewhere in the UI is not a second outfit.
 

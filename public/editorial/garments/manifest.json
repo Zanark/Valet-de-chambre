@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "createdAt": "2026-12-18",
-  "method": "Three new image_generation photorealistic garment-only source sheets; manually inspected item-specific source crops, aspect-preserving Lanczos containment on opaque 600x800 off-white cards; original blank perimeter floor extrapolated into card margins, with 12-source-pixel perimeter-only background feather; WebP quality 94. No garment recolouring.",
+  "method": "Original fifteen photographic source-sheet assets retain their recorded original method. New warm-sand garment uses the per-entry linear-light photographic recolouring method; all products remain approximations.",
   "limits": [
     "AI-generated photographic-style approximations, not photographs of the owner's actual garments.",
     "Colours, exact stitching, pocket geometry, fabric weave and folds are approximate; not calibrated colour or construction verification against private originals.",
@@ -46,6 +46,14 @@
       "references": [],
       "promptSummary": "Washed blue wide-leg denim; black, very dark charcoal and olive utility-pocket cargos; light-grey plain denim.",
       "provenance": "New text-to-image generated public-safe garment-only flat lay; no private photographs, source editorial images or SVGs used."
+    },
+    {
+      "path": "transparent/white-half-sleeve.webp",
+      "width": 600,
+      "height": 800,
+      "sha256": "dd8429ba184f477aa059f06b624a98910cdea1236dbb63f4f0089e4506067b75",
+      "tool": "existing AI-derived raster / local Pillow recolouring",
+      "provenance": "Local linear-light luminance-preserving recolour of the existing AI-derived white oversized waffle garment-only raster. Source alpha and outside-mask pixels retained; opaque 600x800 product card composited locally. No new AI generation, private-photo upload, human/model crop or vector clothing."
     }
   ],
   "garments": [
@@ -348,6 +356,21 @@
         "width": 344,
         "height": 736
       }
+    },
+    {
+      "id": "sand-half-sleeve",
+      "path": "sand-half-sleeve.webp",
+      "width": 600,
+      "height": 800,
+      "sha256": "6744c282a1974306994e6e60c50886f2ff0085a828c35832e88cf18285068f65",
+      "source": "transparent/white-half-sleeve.webp",
+      "crop": [
+        0,
+        0,
+        600,
+        800
+      ],
+      "method": "Local linear-light luminance-preserving recolour of the existing AI-derived white oversized waffle garment-only raster. Source alpha and outside-mask pixels retained; opaque 600x800 product card composited locally. No new AI generation, private-photo upload, human/model crop or vector clothing."
     }
   ],
   "visualReview": {
@@ -376,5 +399,13 @@
       "No runtime integration, user-browser reload, human acceptance, deployment or publication performed by the asset author."
     ],
     "humanAcceptance": "Not requested or inferred; parent integration qualification and user acceptance remain separate."
-  }
+  },
+  "historicalMethod": "Three new image_generation photorealistic garment-only source sheets; manually inspected item-specific source crops, aspect-preserving Lanczos containment on opaque 600x800 off-white cards; original blank perimeter floor extrapolated into card margins, with 12-source-pixel perimeter-only background feather; WebP quality 94. No garment recolouring.",
+  "additions": [
+    {
+      "garmentId": "sand-half-sleeve",
+      "reviewedAt": "2026-12-20",
+      "scope": "Six supplied references and both complete product outputs inspected. Crew neckline, oversized half sleeves, warm-sand palette and waffle construction reviewed as approximate. Crossed/V stitching and tiny side tag are not exact reproductions; no fit or calibrated colour claim."
+    }
+  ]
 }

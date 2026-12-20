@@ -302,7 +302,7 @@ test('Collection shows garments without models while outfit editorials keep thei
 });
 
 test('a failed garment photograph stays visibly unavailable instead of reverting to a drawing', async ({ page }) => {
-  await page.route('**/editorial/garments/transparent/charcoal-tee.webp*', route => route.abort());
+  await page.route('**/editorial/garments/outlined/charcoal-tee.webp*', route => route.abort());
   await page.goto('./'); await enter(page);
   const card = page.locator('[data-garment=charcoal-tee]');
   await screen(page, card);

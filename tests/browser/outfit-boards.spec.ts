@@ -25,7 +25,7 @@ test('all195 combination boards decode every exact garment using only16 reusable
       expect(board.pieces.join('--')).toBe(board.key.replace(/--(?:tucked|untucked|layered)$/, ''));
       expect(board.images).toHaveLength(board.pieces.length);
       for (const [position, image] of board.images.entries()) {
-        expect(image.src).toContain(`/editorial/garments/transparent/${board.pieces[position]}.webp`);
+        expect(image.src).toContain(`/editorial/garments/outlined/${board.pieces[position]}.webp`);
         expect([image.width, image.height]).toEqual([600, 800]);
         resources.add(image.src);
       }
@@ -169,7 +169,7 @@ test('board filters, details and empty states remain reachable on narrow, short 
 });
 
 test('a failed board image is explicit and never replaced with a model, drawing or different garment', async ({ page }) => {
-  await page.route('**/editorial/garments/transparent/charcoal-tee.webp*', route => route.abort());
+  await page.route('**/editorial/garments/outlined/charcoal-tee.webp*', route => route.abort());
   await page.goto('./'); await enter(page);
   await page.getByRole('button', { name: 'All outfits', exact: true }).click();
   const piece = page.locator('#board-grid [data-board-piece="charcoal-tee"]').first();
