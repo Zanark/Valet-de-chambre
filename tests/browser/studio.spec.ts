@@ -583,7 +583,7 @@ test('historical cutout lighting stays interactive while owned room photographs 
   await expect(page.locator('#random-pick')).toBeEnabled();
   await expect(page.locator('#random-image .studio-shadow')).toBeHidden();
   await expect(page.locator('#random-image')).toHaveAttribute('data-photograph', 'true');
-  await expect(page.locator('#random-photo img')).toHaveAttribute('src', /combinations\/editorial\//);
+  await expect(page.locator('#random-photo img')).toHaveAttribute('src', /(?:combinations\/editorial|editorial\/quality\/v1)\//);
 });
 
 test('the full subject stays above readable caption and save controls at every preview size', async ({ page }) => {

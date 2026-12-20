@@ -104,6 +104,16 @@ Disable tolerant JPEG repair as well: malformed captures must fail explicitly.
 The fresh strict pair passes while its old-host control still fails20.81/35.88.
 Fresh complete/hosted/public checks remain a separate gate.
 
+The native correction subsequently passes all170 compiled Edge cases and the
+same24 actual-local journeys. Hosted qualification still returns zero close
+pairs in both themes, alongside a random-photo fixture that excludes a valid
+quality editorial. Inspect the actual server: CI was testing development while
+uploading the compiled artifact. Use compiled preview in that lane, report
+native capture gaps on failure and run the three affected cases early before
+the full suite. Their local Chromium pass corrects the qualification contract;
+it does not establish why the hosted frame stream was sparse or claim delivery.
+[S100]
+
 <a id="q5-palette-leaf"></a>
 **Predict [q5-palette-leaf]:** Interpolation moves from the host to its gradient
 pseudo-element. Why can an unchanged parent animation lookup report no transition,

@@ -130,6 +130,24 @@ Strict decoding disables tolerant JPEG repair: the fresh Chromium pair passes
 79.994s at2.83/3.33, and its exact old-host control still fails20.81/35.88,
 with168/218 close pairs. Malformed frame data fails rather than being repaired.
 
+Native source0df1b01 then passes all170 compiled Edge cases together884.511s,
+with dark218 frames/213 close pairs/peak2.65 and light217/185/4.79.
+All666 application bytes match the already-qualified protected runtime;
+reuse preserves714 resources and the same process without another entry switch.
+All24 actual-local journeys pass164.672s, painted peaks2.90/4.21.
+Hosted50562332731 still reports zero close pairs in both themes. A separate
+random-photo fixture also rejects a valid quality editorial because it assumes
+only the older combinations directory;167 cases pass20.5m/deployment is skipped.
+
+The hosted runner was serving Vite development while qualifying a built artifact.
+CI now serves compiled preview and checks the three affected cases before the
+complete suite. The capture-count failure reports native timestamp gaps, not
+only an empty adjacency count. The room-photo fixture accepts both actual
+editorial directories without relaxing its photograph/no-synthetic-light checks.
+These exact three cases pass in local compiled Chromium. Development serving
+is a corrected delivery-test mismatch, not an established cause of the missing
+hosted frames. Fresh complete and exact hosted/public qualification remain gates.
+
 Four small exposed-background patches are sampled from actual native screencast
 frames; lossless PNG and earlier JPEG observations remain history. The unchanged limit allows gradual palette movement and compression variation;
 it is not a whole-screen perceptual metric, an FPS promise or qualification of

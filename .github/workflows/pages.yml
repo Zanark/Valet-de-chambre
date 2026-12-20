@@ -23,6 +23,7 @@ jobs:
       - run: npm ci --no-fund --no-audit
       - run: npm run build && npm test
       - run: npx playwright install --with-deps chromium
+      - run: npx playwright test glass.spec.ts studio.spec.ts --grep 'painted wallpaper stays|historical cutout lighting'
       - run: npm run test:e2e
       - uses: actions/upload-pages-artifact@v3
         with:

@@ -332,7 +332,13 @@ for (const theme of ['dark', 'light'] as const) test(`painted wallpaper stays co
     return Math.abs(sample.timestamp - previous.timestamp) <= .1
       ? [Math.max(...sample.colours.map((value, channel) => Math.abs(value - previous.colours[channel]!)))] : [];
   });
-  expect(adjacent.length).toBeGreaterThan(80);
+  const gaps = samples.slice(1).map((sample, index) => sample.timestamp - samples[index]!.timestamp);
+  expect(adjacent.length, JSON.stringify({
+    capturedFrames: samples.length,
+    firstGaps: gaps.slice(0, 8),
+    minimumGap: Math.min(...gaps.map(Math.abs)),
+    maximumGap: Math.max(...gaps.map(Math.abs)),
+  })).toBeGreaterThan(80);
   expect(Math.max(...adjacent)).toBeLessThan(12);
 });
 

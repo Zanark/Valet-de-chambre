@@ -1,7 +1,7 @@
 # Valet de chambre workstreams
 
 Status: IN_PROGRESS
-Milestone: Workstream74 leaf-owned wallpaper fix passes full170/protected-local24; hosted PNG capture/decode is rejected, so native fast capture/off-renderer decoding is under fresh qualification. Public delivery remains pending. Workstream73 photographic previews remain delivered1f0cfee/Pages50542247458. Earlier deliveries and existing28 cargo pairs/global pose review/paused README/frozen editions remain separate
+Milestone: Workstream74 native leaf fix passes full170/protected-local24; hosted50562332731 still has zero close pairs and one valid-directory fixture failure. Qualify the built CI artifact rather than the development server, with early exact cases/native-gap diagnostics. Public delivery remains pending. Workstream73 photographic previews remain delivered1f0cfee/Pages50542247458. Earlier deliveries and existing28 cargo pairs/global pose review/paused README/frozen editions remain separate
 Dependencies: None
 Purpose: Keep delivery, evidence and unfinished work visible.
 Tasks:

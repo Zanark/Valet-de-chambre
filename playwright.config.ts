@@ -13,7 +13,9 @@ export default defineConfig({
     screenshot: 'only-on-failure',
   },
   webServer: process.env.LIVE_URL ? undefined : {
-    command: 'npm run dev -- --port 4178 --strictPort',
+    command: process.env.CI
+      ? 'npm run preview -- --port 4178 --strictPort'
+      : 'npm run dev -- --port 4178 --strictPort',
     url: 'http://127.0.0.1:4178/Valet-de-chambre/',
     reuseExistingServer: false,
   },

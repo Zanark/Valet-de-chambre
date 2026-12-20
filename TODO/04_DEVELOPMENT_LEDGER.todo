@@ -9,6 +9,15 @@ Tasks:
 Acceptance criteria: Evidence and human approval stay separate.
 Completion evidence: This ledger is perpetual, excluded from feature issue sync.
 Completion log:
+- 2026-12-20 - Native0df full170884.511s/protected-local24
+ 164.672s pass, with unchanged666 application bytes and no new switch.
+ Hosted50562332731 still has zero close pairs in both themes plus one
+ random-photo directory fixture failure;167 pass20.5m/deploy skipped.
+ CI used the development server rather than the built artifact. Switch
+ that validation lane to compiled preview, qualify three cases early,
+ report actual native capture gaps and retain both valid room-photo
+ directories. Exact compiled Chromium three-case check passes; no cause
+ for zero hosted pairs or public success is inferred from that result.
 - 2026-12-20,06:26:46.0255792+05:30 - Strict test-only JPEG decoding
  rejects malformed captures rather than repairing them. Fresh Chromium
  pair passes79.994s/peaks2.83/3.33; exact old-host control rejects20.81/
