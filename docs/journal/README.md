@@ -5,7 +5,12 @@ It preserves the actual brief, attempts, failures, decisions and limits as a
 readable project story for later video-script research.
 
 Canonical editable input: [manuscript.json](manuscript.json).
-The current source is **v81-review-the-colours-first**, with99 scenes.
+The current source is **v87-the-outline-belongs-to-the-shirt**, with103 scenes.
+The newest scene follows the owner's rejected jagged outline, round silhouette
+regularisation and whole-object shadow. It records actual review of all sixteen
+products and the complete sand garment on both backgrounds, without claiming
+owner acceptance, exact construction or completed deployment. Earlier frozen
+editions remain unchanged. The preceding v81 source had99 scenes.
 Its date-only20 December entry follows the reusable mannequin idea,
 retained padded export and empty garment-selector correction. It records
 the draw-before-visible defect, keyboard-scroll and lazy-image fixture

@@ -6,6 +6,13 @@ Read [the last reviewed offline HTML edition](editions/v2-magazine/index.html) o
 [printable PDF](editions/v2-magazine/wardrobe-engineering.pdf). The
 [original V1 edition](editions/v1-reviewed/index.html) remains unchanged.
 
+The latest maintained-source addition in Chapter5/S106 explains smooth white
+garment contours as a presentation layer, not garment piping. Sixteen reviewed
+product derivatives use rounded alpha regularisation and soft object shadows,
+while original rasters, private photographs, exact boards and exports retain
+their distinct identities. The warm-sand half sleeve adds forty ordered groups
+and forty-five variants. Frozen PDF/HTML editions remain unchanged.
+
 The latest maintained-source addition in Chapter5/S96 teaches reusable
 photographic templates with masked recolouring beside unchanged garment photographs. The shared
 quick look uses exact existing AI editorials first, templates only for gaps,
