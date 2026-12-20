@@ -130,6 +130,13 @@ current-source three-case focus passes, but only a fresh complete and exact
 hosted/public run can qualify delivery. A calibrated old-host dark failure
 retains sensitivity; its light nonreproduction is not hidden. [S102]
 
+The exact calibrated hosted run still rejects cadence, despite a fresh full
+default-density Edge170 pass and actual-local24 pass. Private headless-shell
+and software-driver probes do not solve it; WARP additionally exceeds the
+pixel limit. Keep failed counterexamples and all original gates. A successful
+local repair, enabled compositor features and a qualified public deployment
+are three different claims. Public delivery remains blocked. [S103]
+
 <a id="q5-palette-leaf"></a>
 **Predict [q5-palette-leaf]:** Interpolation moves from the host to its gradient
 pseudo-element. Why can an unchanged parent animation lookup report no transition,

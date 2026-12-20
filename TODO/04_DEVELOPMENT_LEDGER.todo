@@ -9,6 +9,13 @@ Tasks:
 Acceptance criteria: Evidence and human approval stay separate.
 Completion evidence: This ledger is perpetual, excluded from feature issue sync.
 Completion log:
+- 2026-12-20 - Exact e125162 full170879.238s and actual-local24
+ 182.448s pass;666 identical files/714 preserved resources/31620/no switch.
+ Hosted50569081265 still rejects310/320 frames/min158/163ms/zero close
+ pairs; room-photo passes, full/deploy skip. Calibration did not solve
+ cadence. Private shell/SwiftShader/WARP also fail; WARP76/58 pairs
+ exceed12 at29.21/31.44. No driver profile is shipped or gate weakened.
+ Workstream74/issue73/Project22 stay In Progress; public remains blocked.
 - 2026-12-20 - Windows50567170758 rejects cadence too:324/314 frames,
  minimum155/160ms; room-photo passes, full/deploy skipped. CI capture
  rendering now explicitly matches1280/2552 density, with unchanged CSS

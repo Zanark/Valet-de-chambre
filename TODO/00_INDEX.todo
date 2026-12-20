@@ -1,7 +1,7 @@
 # Valet de chambre workstreams
 
 Status: IN_PROGRESS
-Milestone: Workstream74 leaf fix passes native full170/protected-local24 and fresh compiled Edge170. Linux50565067349 and Windows50567170758 cannot qualify100ms capture cadence. Explicit CI capture-density calibration preserves CSS/raster/count/time/pixel gates; current Chromium3/build89 pass. Fresh complete/exact hosted/public delivery remains pending. Workstream73 photographic previews remain delivered1f0cfee/Pages50542247458. Earlier deliveries and existing28 cargo pairs/global pose review/paused README/frozen editions remain separate
+Milestone: Workstream74 e125162 full170879.238s/actual-local24182.448s pass;666 identical files/714 preserved resources/31620. Hosted50569081265 still rejects capture cadence and skips full/deploy; density and private software profiles do not solve it. Public remains blocked, issue73/Project22 In Progress; no weaker gate or skipped test. Workstream73 photographic previews remain delivered1f0cfee/Pages50542247458. Earlier deliveries and existing28 cargo pairs/global pose review/paused README/frozen editions remain separate
 Dependencies: None
 Purpose: Keep delivery, evidence and unfinished work visible.
 Tasks:

@@ -1,5 +1,28 @@
 # Current release and historical README qualification
 
+## 20 December: Background work is locally qualified, not publicly deployed
+
+The painted gradient owns its palette interpolation; garment-window copies
+preserve the pseudo-element target and source clocks. Gradient, Gaussian grain,
+Perlin, motion, glass and photographic previews remain.
+
+Application/test source `e125162114340fb4c96bd6301106f7a6c93307eb` passes
+build89 domains and one complete default-density Edge170 run in879.238s.
+Actual-local24 passes182.448s. Reuse verifies666 identical application files,
+714 preserved resources and the same protected31620 process without another
+entry switch. These are bounded technical checks, not every-hardware or
+owner appearance acceptance.
+
+Exact hosted
+[50569081265](https://github.com/Zanark/Valet-de-chambre/actions/runs/50569081265)
+still cannot qualify native capture cadence; its room-photo case passes,
+full/deploy skip. Density, headless-shell and software-driver experiments
+do not solve it and no test gate is weakened. Canonical public HTML remains
+different from the candidate on independent readback. Workstream74/issue73/
+Project22 remain In Progress. [The glass guide](GLASS-REFINEMENT.md) and
+newest journal scene preserve the complete failed-attempt history.
+Frozen editions, paused showcase and human image review are not renewed.
+
 ## 19 December: Tools are deployed
 
 Tools now preserves form/result grouping in native keyboard-scroll workspaces,

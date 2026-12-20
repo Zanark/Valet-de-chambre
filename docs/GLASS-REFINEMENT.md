@@ -185,6 +185,28 @@ not reproduce the light flash, peak3.85; do not claim both controls fail.
 The earlier full-density strict control independently failed both themes.
 Fresh complete and exact hosted/public qualification still remain necessary.
 
+That fresh default-density Edge run for e125162 passes all170 in879.238s,
+dark205 frames/165 close pairs/peak2.90 and light209/170/4.00. Protected
+reuse verifies666 identical files,714 preserved resources and the same31620
+process without another switch. Actual-local24 passes182.448s, peaks2.98/4.33.
+However, exact hosted50569081265 still rejects both themes:310/320 frames,
+minimum158/163ms, zero admissible pairs. The room-photo case passes; full
+and deployment are skipped. Density calibration did not solve hosted cadence.
+
+Further private software-renderer probes are also rejected. Bundled headless
+shell has194/179 frames, minimum222/203ms and zero close pairs. An explicit
+SwiftShader driver enables compositor features but both cases time out.
+Windows WARP exposes76/58 close pairs and29.21/31.44-unit excursions: these
+are additional failed measurements, not just a claim of missing samples.
+Neither GPU feature flags nor local success justify shipping those profiles.
+No unsafe WebGL fallback, weakened count/time/pixel gate or test skip is used.
+The actual hosted GPU configuration and an every-hardware fix remain unproved.
+
+Public deployment remains blocked, not completed. The current local fix keeps
+the requested material and photographs; this bounded qualification cannot
+promise that every software renderer is free of flicker. Frozen editions and
+human image review are not renewed.
+
 Four small exposed-background patches are sampled from actual native screencast
 frames; lossless PNG and earlier JPEG observations remain history. The unchanged limit allows gradual palette movement and compression variation;
 it is not a whole-screen perceptual metric, an FPS promise or qualification of
