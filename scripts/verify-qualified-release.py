@@ -6,6 +6,26 @@ import sys
 
 
 SOURCE = "e125162114340fb4c96bd6301106f7a6c93307eb"
+LF_STATIC_FILES = (
+    "editorial/quality/v1/render.json",
+    "fonts/Inter-LICENSE.txt",
+    "fonts/OFL.txt",
+)
+
+
+def prepare(root, manifest):
+    receipt = json.loads(manifest.read_text(encoding="utf-8"))
+    if receipt["source"] != SOURCE:
+        raise ValueError("Release source is not the qualified wallpaper revision")
+    for name in LF_STATIC_FILES:
+        data = subprocess.check_output(["git", "-C", str(root), "show", f"{SOURCE}:public/{name}"])
+        if hashlib.sha256(data).hexdigest() != receipt["artifactFiles"][name]:
+            raise ValueError(f"Canonical static input is not the qualified file: {name}")
+        path = root / "public" / name
+        if path.read_bytes().replace(b"\r\n", b"\n") != data:
+            raise ValueError(f"Static input differs beyond checkout line endings: {name}")
+        path.write_bytes(data)
+    print("Restored canonical LF bytes for three qualified static inputs before building")
 
 
 def verify(root, dist, manifest):
@@ -55,5 +75,8 @@ def verify(root, dist, manifest):
 
 if __name__ == "__main__":
     if len(sys.argv) != 4:
-        raise SystemExit("Usage: verify-qualified-release.py ROOT DIST MANIFEST")
-    verify(*(Path(value) for value in sys.argv[1:]))
+        raise SystemExit("Usage: verify-qualified-release.py ROOT DIST MANIFEST | prepare ROOT MANIFEST")
+    if sys.argv[1] == "prepare":
+        prepare(Path(sys.argv[2]), Path(sys.argv[3]))
+    else:
+        verify(*(Path(value) for value in sys.argv[1:]))

@@ -27,6 +27,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Restore qualified static-input line endings
+        run: python receipt\scripts\verify-qualified-release.py prepare app receipt\docs\releases\wallpaper-e125162.json
       - run: npm ci --no-fund --no-audit
         working-directory: app
       - run: npm run build && npm test

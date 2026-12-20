@@ -18,6 +18,14 @@ Hosted cadence limitations, public readback and actual-public journeys are
 separate evidence; publication is pending until those delivery checks finish.
 Private captures and original reports stay ignored in `.local`.
 
+The first manual run `50622401562` builds and passes the domain tests, then
+correctly rejects copied static metadata with different checkout line endings.
+Three qualified public inputs retain canonical LF bytes: the quality render
+receipt and two font licences. Preparation restores those immutable Git bytes
+before building, after verifying their qualification hashes and that the
+checkout differs only in line endings. All 666 final artifact hashes remain
+mandatory; this does not normalize or forgive mismatched output.
+
 ## 20 December: Background work is locally qualified, not publicly deployed
 
 The painted gradient owns its palette interpolation; garment-window copies
