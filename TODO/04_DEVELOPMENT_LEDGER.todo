@@ -9,6 +9,7 @@ Tasks:
 Acceptance criteria: Evidence and human approval stay separate.
 Completion evidence: This ledger is perpetual, excluded from feature issue sync.
 Completion log:
+- 2026-12-20 - Renewed deploy request publishes qualified e125162 through manual50622830017/workflow c58ab59: fresh89 domains/all666 hashes/Pages succeed; public HTML/CSS/JS independently match. First manual50622401562 rejects checkout line endings, corrected by restoring only three immutable hash-verified LF inputs before build. Actual-public24 run once290.058s,21 pass/3 fail; corner54 and insufficient19/18 native pairs keep wallpaper acceptance/issue73/Project22 In Progress. Original hosted capture gate is unchanged. Protected5173/31620/all666 files remain healthy, without restart or another entry switch.
 - 2026-12-20 - Exact e125162 full170879.238s and actual-local24
  182.448s pass;666 identical files/714 preserved resources/31620/no switch.
  Hosted50569081265 still rejects310/320 frames/min158/163ms/zero close

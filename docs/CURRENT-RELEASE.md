@@ -1,6 +1,6 @@
 # Current release and historical README qualification
 
-## 20 December: Explicit locally qualified deployment path
+## 20 December: Qualified wallpaper build deployed; live checks remain open
 
 The renewed owner request is to deploy. The manual
 `Deploy locally qualified wallpaper release` workflow rebuilds the immutable
@@ -15,7 +15,11 @@ This is a deliberate manual release gate based on the complete local
 qualification, not a successful hosted native-capture result. The original
 `Verify and deploy wardrobe` workflow and its strict tests remain unchanged.
 Hosted cadence limitations, public readback and actual-public journeys are
-separate evidence; publication is pending until those delivery checks finish.
+separate evidence. Exact [50622830017](https://github.com/Zanark/Valet-de-chambre/actions/runs/50622830017)
+build/deploy succeeds for workflow `c58ab59` and application `e125162`.
+Canonical public HTML and its actual CSS/JS independently match the qualified
+build. Protected localhost retains the same 666 files and process without
+a restart or entry switch.
 Private captures and original reports stay ignored in `.local`.
 
 The first manual run `50622401562` builds and passes the domain tests, then
@@ -26,7 +30,15 @@ before building, after verifying their qualification hashes and that the
 checkout differs only in line endings. All 666 final artifact hashes remain
 mandatory; this does not normalize or forgive mismatched output.
 
-## 20 December: Background work is locally qualified, not publicly deployed
+The exact 24 actual-public Edge journeys run once in 290.058s: 21 pass and
+three fail, with no retries, skips or flakes. The garment-corner comparison
+differs by 54 against its three-unit bound. Native dark/light captures supply
+118/108 frames but only 19/18 admissible adjacent pairs, below the unchanged
+80-pair requirement; they do not qualify painted continuity. Deployment is
+verified, but the flicker workstream and issue remain In Progress. No sparse
+capture is declared a successful optical check or proof of a flash.
+
+## Earlier 20 December: Locally qualified, public deployment blocked
 
 The painted gradient owns its palette interpolation; garment-window copies
 preserve the pseudo-element target and source clocks. Gradient, Gaussian grain,

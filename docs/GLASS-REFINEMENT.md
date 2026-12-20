@@ -1,5 +1,27 @@
 # Glass must look like glass
 
+## 20 December: Deploy the qualified build without inventing a clean ending
+
+The renewed owner request is to deploy. The explicit manual release pins
+application `e125162`, rebuilds it, reruns all 89 domain cases and requires
+all 666 files to match the complete local 170-case qualification. The original
+hosted capture workflow and its strict thresholds remain unchanged.
+
+First manual `50622401562` correctly stops on copied metadata line endings.
+Restoring only three known LF-only static inputs from hash-verified immutable
+Git bytes reproduces the qualified artifact without forgiving any output hash.
+Corrected `50622830017` succeeds build/deploy; independent canonical public
+HTML and its real CSS/JS match. Protected localhost remains byte-identical and
+responsive with the same process; no browser or server restart occurs.
+
+The actual-public 24-case attempt nevertheless passes only 21 in 290.058s.
+A garment-corner comparison differs by 54 against its three-unit bound.
+Both painted captures contain frames, but only 19/18 admissible pairs from
+118/108 frames, below the existing 80-pair gate. This cannot qualify continuity
+or prove a flash. Do not retry until lucky, drop the three failures or label
+the full public regression successful. The site is deployed; optical
+acceptance remains open. Private frames and original reports stay in `.local`.
+
 ## Recurring flicker: inspect the painted background, not only its clocks
 
 The 20 December correction reports persistent background flickering and supplies

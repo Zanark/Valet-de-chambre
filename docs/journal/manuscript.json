@@ -3,12 +3,13 @@
   "title": "A wardrobe, not a shopping list",
   "subtitle": "From a fitting room to a single-screen wardrobe",
   "author": "Valet de chambre development notebook",
-  "edition": "v84-the-background-still-flashed",
+  "edition": "v85-the-qualified-build-reaches-pages",
   "audience": "private-local",
   "displayOffset": "+05:30",
-  "cutoff": "2026-12-20T08:16:00.8471581+05:30",
-  "scopeNote": "The eighty-fourth maintained source has100 scenes, preserving all99 earlier scenes. The03:32:07.235+05:30 request reports recurring background flicker after photographic delivery. Preserve all isolation/full/decoder/PNG/gradient/control failures and parent-only fixture corrections. Exact e125162 full170879.238s and actual-local24182.448s pass;666 identical files/714 preserved resources/31620/no new switch. Hosted50569081265 still rejects310/320 frames/min158/163ms/zero admissible pairs; room-photo passes, full/deploy skip. Density calibration does not solve hosted cadence. Private shell/SwiftShader/WARP also fail; WARP76/58 pairs exceed12 at29.21/31.44. No software-driver profile, unsafe fallback, weaker gate or skipped test is shipped. Canonical public entry is independently still different from the candidate. Public delivery/every-hardware qualification remain blocked. Existing pictures, inventory and private state stay intact. No private capture publication, fresh human image review, owner acceptance or frozen-edition renewal.",
+  "cutoff": "2026-12-20T17:47:07.538995+05:30",
+  "scopeNote": "The eighty-fifth maintained source has101 scenes, preserving all100 earlier scenes unchanged. The17:23:23.157+05:30 renewed deploy request leads to an explicit hash-bound manual release of the complete locally qualified e125162 build. First50622401562 rejects static-input checkout line endings; corrected50622830017 reruns89 domains, verifies all666 files and deploys successfully. Public HTML/CSS/JS independently match. Actual-public24 run once290.058s:21 pass/3 fail, so optical acceptance remains open. Original hosted native-capture gate is unchanged and unqualified. Protected localhost/process/all666 bytes remain unchanged. Preserve earlier failures and contemporaneous uncertainty; no private capture publication, fresh human image review, every-GPU guarantee, owner acceptance or frozen-edition renewal.",
   "sources": [
+    {"id": "qualified-wallpaper-release", "path": "docs/CURRENT-RELEASE.md", "description": "Renewed deployment request, explicit immutable local qualification gate, rejected static-input line endings, successful Pages/public resource verification and unresolved actual-public optical checks."},
     {"id": "wallpaper-flicker", "path": "docs/GLASS-REFINEMENT.md", "description": "Recurring background-flash correction, private numeric analysis, actual painted reproduction, failed host/full/decoder/PNG/gradient candidates, leaf-owned interpolation and preserved material, with separately qualified historical local/current pending delivery."},
     {"id": "colour-templates", "path": "docs/OUTFIT-COLOUR-TEMPLATES.md", "description": "Original mannequin idea and explicit photographic correction, style/hem masks, garment-only grid/enlarged matched detail, prospective durable3/5 gate, retained export, empty exploration, actual failures and qualified localhost/public boundary."},
     {"id": "unrated-combinations", "path": "docs/UNRATED-COMBINATIONS.md", "description": "Explicit one-combination/two-hem correction, complete155-set review queue, existing garment images/code placeholders, additive personal ratings, preserved exact legacy records and qualification boundaries."},
@@ -75,6 +76,7 @@
     {"id": "layered", "path": "docs/LAYERED-COLLECTION.md", "description": "Three owned textured tops, layered styling, actual source/mask attempts, capacity fixes, future casting and bounded qualification."}
   ],
   "coverage": [
+    {"sourceId": "qualified-wallpaper-release", "locator": "20 December: Qualified wallpaper build deployed; live checks remain open; workstream74; bookS104", "entryIds": ["vdc-the-qualified-build-reaches-pages"], "note": "Exact renewed request17:23:23.157+05:30. Separate complete local qualification, successful hash-verified manual release, public resource identities and21/24 actual-public success. Preserve the first static-input failure and three live failures; no weaker gate, private capture publication or frozen-edition renewal."},
     {"sourceId": "wallpaper-flicker", "locator": "Recurring flicker: inspect the painted background, not only its clocks; The palette must belong to the painted leaf; workstream74; bookS97/S99", "entryIds": ["vdc-the-background-still-flashed"], "note": "Exact request20 December03:32:07.235+05:30. Preserve all clock/paint/isolation/full/decoder/PNG/gradient/control failures and remaining editorial-parent correction. Source642d33f full170/protected-local24 passes; exact50558650493 rejects PNG capture/decode/168 other cases pass/deploy skipped. Native fast JPEG/Node decoding passes both cases in both browsers without weakening limits; old-host control rejects101.56/102.42. Fresh full/native hosted/public and owner acceptance remain separate. Private recording/captures excluded."},
     {"sourceId": "colour-templates", "locator": "Review the colours before requesting a photograph; workstream73; bookS96", "entryIds": ["vdc-review-the-colours-first"], "note": "Date-only20 December request time; distinguish schematic rendering, retained product photography, durable personal eligibility, metadata export and actual production. Preserve real integration and fixture corrections; full/public delivery remains pending."},
     {"sourceId": "unrated-combinations", "locator": "One outfit, two hems; workstream72; bookS95", "entryIds": ["vdc-one-outfit-two-hems"], "note": "The user corrects catalogue counting, not garment ownership. Preserve conflicting old variant ratings and missing artwork versus personal-review distinction; qualification and deployment remain separately recorded."},
@@ -167,6 +169,25 @@
     {"sourceId": "layered", "locator": "What changed; images and actual attempts; state and capacity; qualification; publication", "entryIds": ["vdc-layered-live", "vdc-layered-collection"], "note": "Include unknown new sizes, inner/outer ownership distinction, four actual generation calls, lost brown sleeves, dark chroma holes, corrected fixtures, enlarged private capacities, new model preference, local qualification and later exact-source publication. Preserve the earlier entry's uncertainty and distinguish owner acceptance."}
   ],
   "entries": [
+    {
+      "id": "vdc-the-qualified-build-reaches-pages",
+      "when": "2026-12-20T17:23:23.157+05:30",
+      "heading": "The qualified build reaches Pages",
+      "paragraphs": [
+        "The owner returns with one word: \"deploy\". The background correction is already running on localhost, but repeated hosted capture failures have kept it off the public website. The application has not changed since its complete local qualification. This request calls for delivery, not another claim that a failed hosted run somehow succeeded.",
+        "The new route makes that choice explicit. A manual workflow checks out the exact locally qualified application, rebuilds it and compares every output file with the saved build. It runs the domain tests again, but uses the earlier complete browser invocation as its browser qualification. The original hosted continuity tests stay unchanged; their limitation is not quietly removed from the project's history.",
+        "Even this narrower route finds a real difference. Its first run passes the build and domain tests, then rejects a copied metadata file. Windows checkout has changed line endings in three files that the qualified build kept in their original LF form. Restoring only those hash-verified Git bytes before building reproduces the original artifact. The comparison remains strict instead of being relaxed to get the upload through.",
+        "The corrected run finally publishes the qualified build. All 666 files match, and the actual Pages job succeeds. An independent read of the public entry and its real stylesheet and script matches the candidate too. Localhost still serves the same files from the same process; the owner's open browser has not been restarted or driven.",
+        "Publication does not produce a tidy ending to the flicker investigation. The full selected public check runs once: twenty-one cases pass and three fail. A garment-corner comparison disagrees, while both painted continuity checks receive too few sufficiently close frames to qualify. Those failures stay in the record. The website is now deployed, but the remaining optical checks still prevent calling the flicker fully resolved."
+      ],
+      "evidence": [
+        {"sourceId": "qualified-wallpaper-release", "locator": "Qualified manual50622830017/workflow c58ab59/application e125162; independent public resources; actual-public24/21 pass/3 fail"}
+      ],
+      "capabilities": [
+        {"state": "verified", "text": "Immutable e125162 is deployed through explicit manual50622830017 after fresh89 domains and666 matching artifact hashes. Canonical public HTML/CSS/JS match; protected localhost/process/all666 files remain unchanged."},
+        {"state": "implemented", "text": "The original hosted continuity gate remains unchanged and unqualified. Actual-public24 run once290.058s,21 pass/3 fail: corner54 exceeds3 and native118/108 frames supply only19/18 close pairs. Optical acceptance stays open; no private captures, every-GPU guarantee, human acceptance or frozen-edition renewal."}
+      ]
+    },
     {
       "id": "vdc-the-background-still-flashed",
       "when": "2026-12-20T03:32:07.235+05:30",

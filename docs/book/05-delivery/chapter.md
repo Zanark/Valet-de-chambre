@@ -7,6 +7,38 @@ This release chapter connects build output, hosting and evidence. You should be
 able to release a small inventory change without publishing private references
 or mistaking a green local build for a public website.
 
+## An explicit release can reuse a complete local qualification
+
+The renewed request is simply to deploy. The corrected application has already
+passed all 170 production-browser cases in one default-density Edge invocation,
+but hosted native screencasting still cannot supply sufficiently close frames.
+These are different facts. The manual release path does not pretend that the
+hosted regression passed or alter its original pixel, count or time limits.
+It deliberately uses the complete local qualification as the browser gate. [S104]
+
+Follow the artifact through that alternative path. Checkout the immutable
+qualified application, rebuild it, rerun the 89 domain cases and compare every
+one of its 666 files against the saved qualification. A checkout can change
+static text line endings before the build copies them. The first manual run
+therefore stops on a metadata hash mismatch. Restore only the three known
+LF-only inputs from their hash-verified Git bytes before building; do not
+normalize arbitrary output or ignore the mismatch.
+
+An artifact match establishes continuity with the tested build, not delivery.
+The actual Pages job must succeed. Then compare the public entry and its real
+CSS/JS and run the exact 24 glass, photographic-template and garment-corner
+journeys in disposable Edge contexts against the public address. This separates
+local browser qualification, hosted build verification and visitor delivery.
+It still does not establish every-GPU behavior or owner appearance acceptance.
+
+The executed alternative illustrates that distinction. Pages deployment and
+all 666 artifact comparisons succeed; public HTML and its actual CSS/JS match.
+Yet the complete 24-case public attempt passes only 21. A garment-corner pixel
+comparison fails, and both native continuity cases have too few close frame
+pairs. Keep the website's successful publication and the unresolved optical
+acceptance as separate outcomes, rather than quietly dropping the three cases
+or refusing to acknowledge the actual deployment. [S104]
+
 ## Matching clocks do not prove a continuously painted background
 
 The next recording exposes a gap in the earlier wallpaper checks. The source
