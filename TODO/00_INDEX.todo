@@ -5,6 +5,7 @@ Milestone: Workstream74 application e125162 deployed by qualified manual Pages50
 Dependencies: None
 Purpose: Keep delivery, evidence and unfinished work visible.
 Tasks:
+- 75_SAND_HALF_SLEEVE_ONBOARDING.todo - One explicitly owned warm-sand waffle colour, complete combinations/templates/assessments and reusable library workflow; product review and fresh delivery remain gated.
 - 74_WALLPAPER_COMPOSITOR_FLICKER.todo - Reproduce actual background flashes, isolate/contain wallpaper painting, retain the existing material and verify protected-local/public delivery.
 - 73_OUTFIT_COLOUR_TEMPLATES.todo - Recoloured style photographs, garment-only grid/enlarged matched detail, preserved export with a saved3/5 new-image gate, and empty/synchronized garment exploration.
 - 72_UNRATED_COMBINATIONS.todo - All155 owned combinations, unrated review queue, grouped hem toggles and preserved private variants.

@@ -22,16 +22,17 @@ Evidence: `src\wardrobe.ts` inventory, `outfitOuter()`, `validOutfit()`,
 
 Input scenario: the current deep-charcoal cargo record, observed as an existing
 case rather than re-added. Its actual implementation has independent inventory
-and private identity but pending exact outfit artwork and assessment.
+and private identity, current exact fashion assessments, and pending dedicated
+outfit artwork.
 
 Expected: do not call it fully onboarded under this skill's stronger asset
 contract. It must not borrow black-cargo images, old component points or stars.
-Creating the skill does not backfill it. A future explicit completion request
-would enumerate every current owned top and legal hem/layer with this bottom,
-author its exact coverage and extend lookup support deliberately.
+Creating the skill does not generate its missing editorials. A future explicit
+completion request would enumerate the actual coverage, retain its existing
+five-bottom assessments and apply the saved personal-rating/production gate.
 
 Evidence: `reviewedTrouser()`, `hasOutfitArtwork()`, `describeOutfit()` in
-`src\wardrobe.ts`; pending guard in `src\fashion-score.ts`; independent
+`src\wardrobe.ts`; current-row guard in `src\fashion-score.ts`; independent
 deep-charcoal private-key regression in `tests\wardrobe.test.ts`.
 
 ## A fourth owned half sleeve must not become charcoal
@@ -40,7 +41,7 @@ Hypothetical input: an explicitly owned additional half sleeve, with enough
 reference evidence. This item is not inserted by the acceptance walkthrough.
 
 Expected: new stable ID; every current owned bottom and both legal hems in
-the plan; explicit score lookup rather than the current final charcoal branch;
+the plan; explicit new `currentReviewRows` entries rather than copied points;
 garment-only Collection/public export reference; complete colour-template
 coverage and paired reviewed art only when the saved3/5 gate and separate
 production authority permit new images; unique
@@ -49,12 +50,34 @@ overview style per colour. Do not automatically make it a layering outer.
 If it has waffle but no crossed stitch, its realistic product photo must not
 invent that stitch. Reject flat vector/cartoon clothing, people, neighboring
 panels, clipped cuffs/hems and stretched crops. A decoded WebP alone does not
-prove photographic appearance. If its partners include pending trouser colours, review
-the new exact rows without globally unlocking old unassessed rows.
+prove photographic appearance. If its partners include unpictured trouser colours, review the new exact rows
+without borrowing an old image or changing curation eligibility.
 
 Evidence: short-sleeve enumeration in `outfitCombinations()`, owned-short
 branch in `src\fashion-score.ts`, `halfSleeveColours()` in `src\fashion.ts`,
 `src\garment-art.ts`, `combinationRequest()` in `src\collection-builder.ts`.
+
+## The requested six-photo warm-sand regression
+
+The20 December owner request identifies all six supplied photographs as one
+new oversized half-sleeve colour. The integration uses `sand-half-sleeve`,
+with unknown size and approximate warm peach-beige colour; `sand-tee` remains
+a different smooth long sleeve, and historical outer `sand` remains unowned.
+An owned layering token must be separate (`warm-sand`), with explicit legal
+inners, mappings, score rows, selectors, labels and private keys.
+
+The planned delta is five standalone combinations with two hems plus
+thirty-five long-inner/outer/bottom combinations:40 ordered sets and45 exact
+variants. Derive and verify it from current source rather than treating this
+example's counts as permanent. New unrated combinations require product
+references, photographic templates and rating/export routes, not new AI
+editorials. Do not manufacture stars or count the model's trousers as owned.
+
+This is a requested regression, not a completed acceptance receipt. The
+private item receipt must record actual implementation, asset inspection,
+tests, localhost, website delivery and canonical-library publication.
+An exhausted image-review allowance or a failed release gate keeps the
+appropriate completion column blocked.
 
 ## A missing generator is a blocked deliverable
 
@@ -83,3 +106,8 @@ Check YAML name/description, relative support links, referenced repository
 paths/symbols and actual CLI repository discovery. Read the cases above
 against current source. This qualifies instructions and discovery, not a
 new garment's generated art, application integration or human acceptance.
+
+Also verify the canonical skill-library copy's exact support bytes,
+source-commit/hash registration, documentation profile, navigation,
+installer/discovery and portable payload. Neither that validation nor the
+website skill's publication proves the new garment has reached Pages.

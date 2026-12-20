@@ -89,14 +89,14 @@ test('one private handoff preserves exact ratings, saves, legacy collections, se
   expect(Object.keys(result.session.tools.formDrafts).sort()).toEqual(['garment-photo-form', 'restore-form']);
   expect(result.outfitChoices.find((look: { key: string }) => look.key === a)).toMatchObject({ personalRating: 1, saved: true, favoriteWearEntryIds: ['wear-fixture'] });
   expect(result.outfitChoices.find((look: { key: string }) => look.key === b)).toMatchObject({ personalRating: 4, saved: true, favoriteWearEntryIds: [] });
-  expect(result.outfitChoices).toHaveLength(517);
+  expect(result.outfitChoices).toHaveLength(562);
   expect(result.outfitChoices.find((look: { key: string }) => look.key === a).fashionAssessment.reference).toBe(false);
   expect(result.assessmentRubric).toHaveLength(5);
   expect(result.imageCoverage.summary).toMatchObject({
-    styledPhotoTarget: 205, availablePhotos: 57, missingPhotos: 148,
-    supportedStyledCombinations: 142, missingWithinApp: 85, requiresAppSupport: 63,
+    styledPhotoTarget: 250, availablePhotos: 57, missingPhotos: 193,
+    supportedStyledCombinations: 187, missingWithinApp: 130, requiresAppSupport: 63,
   });
-  expect(result.imageCoverage.combinations).toHaveLength(205);
+  expect(result.imageCoverage.combinations).toHaveLength(250);
   expect(result.imageCoverage.styleOverviewImages).toHaveLength(4);
   expect(result.imageCoverage.styleOverviewImages).toEqual(expect.arrayContaining([
     expect.objectContaining({

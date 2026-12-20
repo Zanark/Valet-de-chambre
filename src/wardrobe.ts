@@ -28,6 +28,7 @@ export const wardrobe: Garment[] = [
   { id: 'charcoal-half-sleeve', name: 'Charcoal oversized half sleeve', category: 'top', color: '#484848', family: 'charcoal', detail: 'Oversized · Crew neck · Fine waffle/grid texture · Crossed V stitching below collar', size: null, model: 'short-sleeve', texture: 'waffle' },
   { id: 'olive-half-sleeve', name: 'Olive oversized half sleeve', category: 'top', color: '#71664f', family: 'olive', detail: 'Muted khaki olive · Oversized · Crew neck · Fine waffle/grid texture · Crossed V stitching below collar', size: null, model: 'short-sleeve', texture: 'waffle' },
   { id: 'white-half-sleeve', name: 'White oversized half sleeve', category: 'top', color: '#f0efeb', family: 'white', detail: 'Cloud white · Oversized · Crew neck · Fine waffle texture · Crossed V stitching below collar', size: null, model: 'short-sleeve', texture: 'waffle' },
+  { id: 'sand-half-sleeve', name: 'Warm sand oversized half sleeve', category: 'top', color: '#d9b58e', family: 'sand', detail: 'Warm peach-beige / sand · Oversized · Dropped shoulders · Crew neck · Fine waffle/grid texture · V stitching below collar · Straight hem', size: null, model: 'short-sleeve', texture: 'waffle', neckline: 'crew' },
   { id: 'blue-jeans', name: 'Washed blue jeans', category: 'bottom', color: '#7890a8', family: 'denim', detail: 'Washed denim · Wide leg', size: null, model: 'jeans' },
   { id: 'black-cargos', name: 'Black cargo trousers', category: 'bottom', color: '#292b2c', family: 'black', detail: 'Utility pockets · Straight leg', size: null, model: 'cargo' },
   { id: 'deep-charcoal-cargos', name: 'Deep charcoal cargo trousers', category: 'bottom', color: '#444444', family: 'charcoal', detail: 'Very dark grey · Lighter than black · Same utility-pocket, straight-leg design as black cargo trousers', size: null, model: 'cargo' },
@@ -42,7 +43,7 @@ export const historicalGarments: Garment[] = [
 
 export const layeredStyling = {
   description: 'Long-sleeve inner tucked in; oversized charcoal short-sleeve outer untucked.',
-  ownership: 'Charcoal, muted khaki-olive and white waffle half sleeves are owned. White-over-lilac denim uses its own owned key; historical white and other outer colours remain references. Shoes and set furnishings are not inventory.',
+  ownership: 'Charcoal, muted khaki-olive, white and warm sand waffle half sleeves are owned. White-over-lilac denim and warm sand layers use their own owned keys; historical white, sand and other outer colours remain references. Shoes and set furnishings are not inventory.',
 };
 
 export const shortSleeveReference: Garment = {
@@ -62,6 +63,7 @@ export const shortSleeveColors = [
   { id: 'grey', name: 'Silver grey', color: '#c9cbcd' },
   { id: 'light-olive', name: 'Olive green', color: '#71664f' },
   { id: 'cloud-white', name: 'Owned white waffle', color: '#f0efeb' },
+  { id: 'warm-sand', name: 'Owned warm sand waffle', color: '#d9b58e' },
 ] as const;
 export type ShortSleeveColor = typeof shortSleeveColors[number]['id'];
 export type Outfit = { topId: string; bottomId: string; layered?: boolean; shortSleeveColor?: ShortSleeveColor; tuck?: 'untucked' | 'tucked' };
@@ -162,6 +164,7 @@ export function validOutfit(value: unknown): value is Outfit {
     && (outfit.shortSleeveColor === undefined || shortSleeveColors.some(color => color.id === outfit.shortSleeveColor))
     && (outfit.shortSleeveColor !== 'light-olive' || (outfit.topId === 'white-tee' && outfit.layered === true))
     && (outfit.shortSleeveColor !== 'cloud-white' || (outfit.topId === 'lilac-tee' && wardrobe.some(g => g.id === outfit.bottomId && g.model === 'jeans') && outfit.layered === true))
+    && (outfit.shortSleeveColor !== 'warm-sand' || (outfit.layered === true && wardrobe.some(g => g.id === outfit.topId && g.model === 'long-sleeve')))
     && (!ownedShort || (outfit.layered !== true && outfit.shortSleeveColor === undefined))
     && (outfit.tuck === undefined || (ownedShort && (outfit.tuck === 'tucked' || outfit.tuck === 'untucked'))
       || (outfit.tuck === 'untucked' && !outfit.layered
@@ -182,7 +185,8 @@ export function outfitOuter(outfit: Outfit): Garment | undefined {
   const color = outfit.shortSleeveColor ?? 'charcoal';
   return color === 'charcoal' ? getGarment('charcoal-half-sleeve')
     : color === 'light-olive' ? getGarment('olive-half-sleeve')
-    : color === 'cloud-white' ? getGarment('white-half-sleeve') : undefined;
+    : color === 'cloud-white' ? getGarment('white-half-sleeve')
+    : color === 'warm-sand' ? getGarment('sand-half-sleeve') : undefined;
 }
 
 export function outfitGarmentIds(outfit: Outfit): string[] {
@@ -247,7 +251,7 @@ export function outfitCombinations(): Outfit[] {
     ...[...wardrobe, ...historicalGarments].filter(g => g.model === 'long-sleeve').flatMap(top => [
       { topId: top.id, bottomId: bottom.id },
       { topId: top.id, bottomId: bottom.id, layered: true as const },
-      ...shortSleeveColors.filter(color => color.id !== 'light-olive' && color.id !== 'cloud-white').map(color => ({ topId: top.id, bottomId: bottom.id, shortSleeveColor: color.id })),
+      ...shortSleeveColors.filter(color => color.id !== 'light-olive' && color.id !== 'cloud-white' && color.id !== 'warm-sand').map(color => ({ topId: top.id, bottomId: bottom.id, shortSleeveColor: color.id })),
     ]),
     ...wardrobe.filter(g => g.model === 'long-sleeve').map(top => ({
       topId: top.id, bottomId: bottom.id, tuck: 'untucked' as const,
@@ -256,7 +260,10 @@ export function outfitCombinations(): Outfit[] {
       { topId: top.id, bottomId: bottom.id },
       { topId: top.id, bottomId: bottom.id, tuck: 'tucked' as const },
     ]),
-    ...shortSleeveColors.filter(color => color.id !== 'light-olive' && color.id !== 'cloud-white').map(color => ({ topId: shortSleeveReference.id, bottomId: bottom.id, shortSleeveColor: color.id })),
+    ...shortSleeveColors.filter(color => color.id !== 'light-olive' && color.id !== 'cloud-white' && color.id !== 'warm-sand').map(color => ({ topId: shortSleeveReference.id, bottomId: bottom.id, shortSleeveColor: color.id })),
+    ...wardrobe.filter(g => g.model === 'long-sleeve').map(top => ({
+      topId: top.id, bottomId: bottom.id, layered: true as const, shortSleeveColor: 'warm-sand' as const,
+    })),
     { topId: shortSleeveReference.id, bottomId: bottom.id, layered: false },
     { topId: 'white-tee', bottomId: bottom.id, layered: true, shortSleeveColor: 'light-olive' },
     ...(bottom.model === 'jeans' ? [{ topId: 'lilac-tee', bottomId: bottom.id, layered: true as const, shortSleeveColor: 'cloud-white' as const }] : []),
@@ -283,6 +290,19 @@ export function randomRecommendation(previous?: Outfit, random = Math.random): R
 
 export function describeOutfit(outfit: Outfit): Recommendation {
   if (!validOutfit(outfit)) throw new Error('Outfit must contain known top selections and one known bottom.');
+  if (outfit.topId === 'sand-half-sleeve' || outfit.shortSleeveColor === 'warm-sand') {
+    const layered = outfitMode(outfit) === 'layered';
+    return {
+      ...outfit,
+      title: layered
+        ? `Warm sand over ${getGarment(outfit.topId).name.toLowerCase()} / ${getGarment(outfit.bottomId).name.toLowerCase()}`
+        : `Warm sand / ${getGarment(outfit.bottomId).name.toLowerCase()} / ${outfitTuck(outfit)}`,
+      mood: 'everyday', score: 0, status: 'held',
+      principle: 'A warm waffle focal field with independently assessed partners',
+      focalPoint: 'The peach-beige waffle and crew-collar stitching',
+      reason: `Your warm sand oversized waffle half sleeve ${layered ? `over ${getGarment(outfit.topId).name.toLowerCase()}` : `worn ${outfitTuck(outfit)}`} with ${getGarment(outfit.bottomId).name.toLowerCase()}. The stitched V sits below a round crew collar, not a V-neck opening. This exact composition has a metadata-led fashion assessment and a photographic colour-template route; its dedicated editorial has not been created. It stays outside the curated automatic edit without borrowing another garment's art, recommendation rank or personal rating. Colour, garment length, material and actual fit remain unverified.`,
+    };
+  }
   const trouser = reviewedTrouser(outfit.bottomId);
   if (!trouser) return {
     ...outfit, title: `${getGarment(outfit.topId).name} / ${getGarment(outfit.bottomId).name}`,

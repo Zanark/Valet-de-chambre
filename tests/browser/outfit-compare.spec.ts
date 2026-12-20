@@ -13,7 +13,7 @@ test('Compare sits between The look and Styles and changes only the chosen side 
   const previous = await page.evaluate(() => localStorage.getItem('valet-wardrobe-v1'));
   await page.getByRole('button', { name: 'Compare', exact: true }).click();
   await expect(page.locator('#compare-left')).toHaveValue('white-tee--black-cargos--tucked');
-  await expect(page.locator('#compare-left option')).toHaveCount(155);
+  await expect(page.locator('#compare-left option')).toHaveCount(195);
   const leftImage = (await page.locator('#compare-left-result img').elementHandle())!;
   await page.locator('#compare-right').selectOption('lilac-tee--blue-jeans--tucked');
   expect(await leftImage.evaluate(node => node.isConnected &&

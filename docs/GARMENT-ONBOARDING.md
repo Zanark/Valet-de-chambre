@@ -13,7 +13,7 @@ new account, runtime upload service or remote AI integration is required.
 The skill executes the authorized authoring work: establish garment facts,
 avoid duplicates, enumerate all supported owned pairings/hems/layers, update
 inventory and every dependent selector/validator/export, create garment-only
-Collection art and fictional-model clean/cover pairs, author exact fashion
+Collection art and eligible fictional-model clean/cover pairs, author exact fashion
 reviews, preserve private identities, exercise the application and maintain
 documentation/tracking. Publication remains conditional on current authority.
 
@@ -28,9 +28,12 @@ and missing generation from successful completion.
 ## Why adding a row is insufficient
 
 Inventory-derived controls grow automatically in some places, but others
-contain explicit branches. The current score lookup's final owned-short
-branch uses charcoal tables; the reviewed-trouser gate recognizes only two
-old bottoms; the paired exporter has fixed batches/casting assumptions.
+contain explicit branches. Current fashion scores dispatch through
+`currentReviewRows` and all five `reviewBottomOrder` entries, with explicit
+missing-review errors. The old final-charcoal fallback is historical.
+`reviewedTrouser` still limits the separate curated recommendation edit to
+two bottoms; it does not define current fashion-score availability.
+The paired exporter retains fixed historical batch/casting assumptions.
 Collection and downloaded requests must resolve to the same realistic
 garment-only public product assets. The packing search grows
 exponentially and uses finite-width bit shifts. The skill requires examining
@@ -88,6 +91,41 @@ are part of creating it. A future onboarding is complete only after its
 required supported rows, assets, assessments, compatibility and actual gates
 are finished; missing image generation is a blocker, not "art pending" success.
 The current website's release remains recorded in `CURRENT-RELEASE.md`.
+
+## 20 December: one shirt, six views, a stricter workflow
+
+The new request explicitly identifies all six photographs as one owned
+oversized half-sleeve colour and asks to test the whole workflow, then publish
+the website and canonical skill-library. The local candidate identifies it as
+`sand-half-sleeve`, a warm peach-beige waffle crew neck with stitching beneath
+the collar. Size, fibre, dimensions and actual fit remain unknown; the model's
+trousers and accessories do not enter inventory. The existing smooth
+`sand-tee` and historical unowned outer `sand` remain separate identities.
+
+The candidate adds five standalone combinations with two hems and35 owned
+long-inner/outer/bottom layers using `warm-sand`:40 ordered sets /45 exact
+variants. Complete catalogue targets become195 sets /250 variants, distinct
+from legal selections and existing photographs. Nine new explicit assessment
+rows contain45 authored tuples; prior points and review dates are retained.
+These are local implementation facts, not a claim that the item is deployed.
+
+The updated skill covers photographic style/hem templates, exact existing
+editorial priority, garment-only grid cards, enlarged matched detail,
+full-view Compare, empty/null garment exploration, automatic inventory-and-
+ratings-only tools, private compatibility and both exports. Unrated new
+combinations get complete metadata and review routes, not new AI editorials.
+Producing a dedicated editorial requires a real durably saved personal
+combination rating of at least3/5 and separate production authority.
+
+Two boundaries matter in this test. The chat's image-review allowance is
+exhausted, so the required new product image cannot yet be visually qualified.
+The previous qualified manual release pins e125162 and cannot deploy changed
+inventory unchanged; its successful Pages delivery also left three live
+optical checks failing. Neither boundary is hidden. The new garment,
+localhost promotion and application publication remain incomplete pending new
+product review and fresh source/artifact qualification. The existing wallpaper
+checks stay open independently. Skill-library registration and publication have their own
+source/hash/installer/payload receipt, independent of website deployment.
 
 Book and newest-first journal sources are maintained for this workflow.
 Earlier frozen PDF/reader editions remain unchanged, not newly reviewed.

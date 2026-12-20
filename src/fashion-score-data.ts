@@ -8,6 +8,20 @@ export const scoreEdition = {
   source: 'Current reviews are currentReviewRows below; the preceding v8 tables remain historical audit data, not active results. Sources and contextual synthesis: src/colour-guide.ts and docs/COLOUR-GUIDE.md. Permanent Style capsule/tailoring/formality articles, Healthline undertone guidance and the explicitly limited MR PORTER indexed extract inform the explanation, not numerical truth. Existing illustration identities, recommendation ranks, eligibility and private ratings are unchanged.',
 } as const;
 
+export const scoreReviewAdditions = [{
+  version: 'valet-fashion-v10-sand-half-sleeve',
+  reviewed: '2026-12-20',
+  reviewer: 'Copilot / gpt-6.1-sol',
+  evidence: 'Metadata-led new-item review using the six supplied views of one warm peach-beige oversized waffle half sleeve and existing owned garment descriptions. Colour is approximate; size, fibre, dimensions and physical fit are unknown. No new product/output image inspection or personal ratings are claimed. Existing v9 tuples retain their original review date and values.',
+  rows: [
+    'owned-short:sand:untucked', 'owned-short:sand:tucked',
+    'layered:charcoal:warm-sand', 'layered:white:warm-sand',
+    'layered:sand:warm-sand', 'layered:lilac:warm-sand',
+    'layered:red:warm-sand', 'layered:brown:warm-sand',
+    'layered:grey:warm-sand',
+  ],
+}] as const;
+
 export const scoreRubric = [
   { name: 'Colour relationship', maximum: 30 },
   { name: 'Value & focal hierarchy', maximum: 20 },
@@ -20,7 +34,7 @@ export type Rating = readonly [number, number, number, number, number];
 type Entry = readonly [Rating, string];
 type Pair = { black: Entry; denim: Entry };
 type Eight<T> = readonly [T, T, T, T, T, T, T, T];
-type HistoricalColor = Exclude<ShortSleeveColor, 'light-olive' | 'cloud-white'>;
+type HistoricalColor = Exclude<ShortSleeveColor, 'light-olive' | 'cloud-white' | 'warm-sand'>;
 
 // Retained v8 assessments; active v9 assessments are currentReviewRows below.
 export const whiteLilacDenimReview: Entry = [[27, 16, 18, 14, 13],
@@ -293,6 +307,42 @@ type CurrentRow = readonly [
 // Column order is reviewBottomOrder. Every tuple is an authored whole-outfit
 // judgment; no column is calculated from another trouser's assessment.
 export const currentReviewRows: Record<string, CurrentRow> = {
+  'owned-short:sand:untucked': [
+    [[28,18,17,13,13],[29,17,17,13,14],[28,16,17,13,12],[25,11,17,13,12],[27,10,17,13,11]],
+    'The new owned half sleeve is warm peach-beige waffle, not the darker smooth sand long sleeve or historical sand reference. Its free oversized hem makes a relaxed warm focal field; olive and pale grey soften the boundary. Crew-collar V stitching is detail, not a V-neck. Colour, length and actual drape are unverified.',
+  ],
+  'owned-short:sand:tucked': [
+    [[28,18,16,13,13],[29,18,16,13,14],[28,16,16,13,12],[25,12,15,13,11],[27,11,16,13,11]],
+    'Tucking the warm peach-beige waffle shows a waistband and can articulate the relaxed tee against muted trousers. It may gather oversized cloth and interrupt the free shape, so it is not an automatic silhouette improvement. Close olive or pale-grey fields remain softer; neither bulk nor actual fit is known.',
+  ],
+  'layered:charcoal:warm-sand': [
+    [[28,18,18,13,13],[28,16,18,13,13],[28,17,18,13,12],[25,13,17,13,11],[27,16,18,13,12]],
+    'Warm sand waffle leads over dark charcoal sleeves and collar, making the half-over-full construction readable without a vivid second accent. Dark or grey trousers frame that warm centre; olive adds another earth tone. The outer conceals most smooth inner cloth, and real sleeve length and layered bulk are unknown.',
+  ],
+  'layered:white:warm-sand': [
+    [[28,18,18,14,13],[29,17,18,14,14],[28,17,18,14,13],[26,14,17,14,12],[27,12,17,14,12]],
+    'Cloud-white sleeves brighten the edges of the warm sand waffle outer while washed blue supplies muted cool support or dark cargos a firm frame. This is a light, textured half-over-full palette, not the existing white outer. Pale trousers soften its outline; actual collar overlap and garment bulk require real-wear evidence.',
+  ],
+  'layered:sand:warm-sand': [
+    [[25,13,16,12,10],[27,14,16,12,11],[25,12,16,12,10],[22,9,15,12,9],[24,9,16,12,9]],
+    'The smooth golden-sand inner and lighter peach-beige waffle outer form neighbouring warm fields. Surface contrast helps, but similar sleeve and torso colours weaken the reason for layering; most inner texture is concealed. Blue or dark trousers provide a clearer frame than olive or pale grey. Exact dyes and layer lengths are not verified.',
+  ],
+  'layered:lilac:warm-sand': [
+    [[26,16,17,13,12],[25,13,17,13,11],[26,15,17,13,12],[22,12,16,12,9],[24,10,16,13,10]],
+    'Soft lilac sleeves add a cool accent around a warm peach-beige waffle torso. A dark lower frame keeps the two pale colours intentional; faded blue, olive or pale grey make the hierarchy less decisive. Neither colour is a calibrated dye sample, and adding a second top does not establish better proportions or personal fit.',
+  ],
+  'layered:red:warm-sand': [
+    [[25,17,17,12,12],[24,14,17,12,11],[25,16,17,12,11],[21,11,16,12,9],[25,16,17,12,11]],
+    'Brick-red sleeves are more saturated than the warm sand waffle torso and can become the focal accent rather than quiet support. Neutral trousers restrain that competition; olive or blue adds another coloured field. The partly concealed smooth inner earns no invented texture benefit, and actual collar, sleeve and hem balance is unknown.',
+  ],
+  'layered:brown:warm-sand': [
+    [[26,16,17,12,12],[25,14,17,11,10],[26,14,17,12,11],[23,10,16,11,9],[27,15,17,12,12]],
+    'Cocoa Henley sleeves frame a lighter peach-beige waffle outer in a warm tonal palette. Much of the Henley placket and inner waffle is concealed, so two textures are not an automatic bonus. Dark or pale-grey trousers give useful separation; olive compresses the earth tones and washed blue retains the casual reservation. Physical bulk is unknown.',
+  ],
+  'layered:grey:warm-sand': [
+    [[27,17,18,14,12],[27,15,17,13,12],[27,16,18,14,12],[25,12,17,13,11],[23,8,16,13,9]],
+    'Pale silver ribbed sleeves give fine surface detail around the warm sand waffle outer. Dark cargos clarify the pale upper layers; washed blue is softer and light-grey denim can merge with the sleeves. Only visible inner ribs count, not concealed cloth or photographic polish. The approximate palette does not verify dimensions, layering bulk or fit.',
+  ],
   'long:charcoal:tucked': [
     [[20,7,16,7,6],[23,12,16,8,8],[20,6,16,7,6],[24,12,16,8,10],[25,17,16,8,10]],
     'Smooth charcoal keeps the upper field quiet. A tuck articulates the waist, but cannot create missing colour or surface hierarchy; actual blousing and shirt length are unknown.',

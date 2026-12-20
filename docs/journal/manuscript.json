@@ -3,12 +3,13 @@
   "title": "A wardrobe, not a shopping list",
   "subtitle": "From a fitting room to a single-screen wardrobe",
   "author": "Valet de chambre development notebook",
-  "edition": "v85-the-qualified-build-reaches-pages",
+  "edition": "v86-one-shirt-six-photographs",
   "audience": "private-local",
   "displayOffset": "+05:30",
-  "cutoff": "2026-12-20T17:47:07.538995+05:30",
-  "scopeNote": "The eighty-fifth maintained source has101 scenes, preserving all100 earlier scenes unchanged. The17:23:23.157+05:30 renewed deploy request leads to an explicit hash-bound manual release of the complete locally qualified e125162 build. First50622401562 rejects static-input checkout line endings; corrected50622830017 reruns89 domains, verifies all666 files and deploys successfully. Public HTML/CSS/JS independently match. Actual-public24 run once290.058s:21 pass/3 fail, so optical acceptance remains open. Original hosted native-capture gate is unchanged and unqualified. Protected localhost/process/all666 bytes remain unchanged. Preserve earlier failures and contemporaneous uncertainty; no private capture publication, fresh human image review, every-GPU guarantee, owner acceptance or frozen-edition renewal.",
+  "cutoff": "2026-12-20T18:38:29.5327906+05:30",
+  "scopeNote": "The eighty-sixth maintained source has102 scenes, preserving all101 earlier scenes unchanged. The17:54:46.720+05:30 six-photo garment/complete-skill request introduces one owned warm-sand half sleeve,40 ordered sets and45 independently assessed variants. Current build passes;90/92 domains pass with two required product-asset failures. All95 previous assessment rows remain identical. Private product candidates are unreviewed; no new editorial, image acceptance, garment deployment or frozen-edition renewal is claimed. The owner later requests an immediate checkpoint push before restarting, deferring wallpaper checks; that does not turn the unfinished garment into a qualified release.",
   "sources": [
+    {"id": "sand-half-sleeve-regression", "path": "docs/GARMENT-ONBOARDING.md", "description": "Six photographs of one owned garment, complete skill refresh, exact new combinations/assessments/templates/private exports and explicitly incomplete product/release gates."},
     {"id": "qualified-wallpaper-release", "path": "docs/CURRENT-RELEASE.md", "description": "Renewed deployment request, explicit immutable local qualification gate, rejected static-input line endings, successful Pages/public resource verification and unresolved actual-public optical checks."},
     {"id": "wallpaper-flicker", "path": "docs/GLASS-REFINEMENT.md", "description": "Recurring background-flash correction, private numeric analysis, actual painted reproduction, failed host/full/decoder/PNG/gradient candidates, leaf-owned interpolation and preserved material, with separately qualified historical local/current pending delivery."},
     {"id": "colour-templates", "path": "docs/OUTFIT-COLOUR-TEMPLATES.md", "description": "Original mannequin idea and explicit photographic correction, style/hem masks, garment-only grid/enlarged matched detail, prospective durable3/5 gate, retained export, empty exploration, actual failures and qualified localhost/public boundary."},
@@ -76,6 +77,7 @@
     {"id": "layered", "path": "docs/LAYERED-COLLECTION.md", "description": "Three owned textured tops, layered styling, actual source/mask attempts, capacity fixes, future casting and bounded qualification."}
   ],
   "coverage": [
+    {"sourceId": "sand-half-sleeve-regression", "locator": "20 December warm-sand six-photo regression; workstream75; bookS105", "entryIds": ["vdc-one-shirt-six-photographs"], "note": "Preserve the exact17:54:46.720+05:30 request and one-item correction, real fixture failures,90/92 domain result and exhausted image-review boundary. Record immediate checkpoint direction without fabricating its timestamp or equating it with deployment."},
     {"sourceId": "qualified-wallpaper-release", "locator": "20 December: Qualified wallpaper build deployed; live checks remain open; workstream74; bookS104", "entryIds": ["vdc-the-qualified-build-reaches-pages"], "note": "Exact renewed request17:23:23.157+05:30. Separate complete local qualification, successful hash-verified manual release, public resource identities and21/24 actual-public success. Preserve the first static-input failure and three live failures; no weaker gate, private capture publication or frozen-edition renewal."},
     {"sourceId": "wallpaper-flicker", "locator": "Recurring flicker: inspect the painted background, not only its clocks; The palette must belong to the painted leaf; workstream74; bookS97/S99", "entryIds": ["vdc-the-background-still-flashed"], "note": "Exact request20 December03:32:07.235+05:30. Preserve all clock/paint/isolation/full/decoder/PNG/gradient/control failures and remaining editorial-parent correction. Source642d33f full170/protected-local24 passes; exact50558650493 rejects PNG capture/decode/168 other cases pass/deploy skipped. Native fast JPEG/Node decoding passes both cases in both browsers without weakening limits; old-host control rejects101.56/102.42. Fresh full/native hosted/public and owner acceptance remain separate. Private recording/captures excluded."},
     {"sourceId": "colour-templates", "locator": "Review the colours before requesting a photograph; workstream73; bookS96", "entryIds": ["vdc-review-the-colours-first"], "note": "Date-only20 December request time; distinguish schematic rendering, retained product photography, durable personal eligibility, metadata export and actual production. Preserve real integration and fixture corrections; full/public delivery remains pending."},
@@ -169,6 +171,23 @@
     {"sourceId": "layered", "locator": "What changed; images and actual attempts; state and capacity; qualification; publication", "entryIds": ["vdc-layered-live", "vdc-layered-collection"], "note": "Include unknown new sizes, inner/outer ownership distinction, four actual generation calls, lost brown sleeves, dark chroma holes, corrected fixtures, enlarged private capacities, new model preference, local qualification and later exact-source publication. Preserve the earlier entry's uncertainty and distinguish owner acceptance."}
   ],
   "entries": [
+    {
+      "id": "vdc-one-shirt-six-photographs",
+      "when": "2026-12-20T17:54:46.720+05:30",
+      "heading": "One shirt, six photographs",
+      "paragraphs": [
+        "The next request tests whether the wardrobe's workflow can really be trusted. The owner supplies six photographs, explicitly says they show the same shirt, and asks for every new onboarding step to be captured in the skill. The pictures are evidence for one garment, not permission to multiply inventory or borrow the reference model's accessories.",
+        "The new piece is an oversized warm-sand waffle half sleeve. Its crew collar and stitched V detail must not become a V-neck, and its size stays unknown. A separate owned identity keeps it distinct from the existing smooth sand long sleeve and historical sand reference layers. Across five bottoms and seven owned long inners, it adds forty ordered garment sets and forty-five styled variants; tucked and untucked remain two ways to wear one combination.",
+        "The local integration carries those identities into authored fashion assessments, style-specific photographic templates, selection controls and private rating/export round trips. It does not manufacture personal stars or generate forty-five new model photographs. Existing exact editorials keep priority, while prospective image production still needs a real saved personal rating and its own review.",
+        "The checks expose both harness assumptions and genuine missing work. New tests first use the wrong grouping field and export argument, and older counts and a first-layer selector need correction. The current build passes and ninety of ninety-two domain tests pass. The two remaining failures require the new garment's public product assets and manifest. All ninety-five earlier assessment rows remain unchanged.",
+        "A locally recoloured garment-only product candidate preserves the existing mask and unmasked pixels, but those measurements are not visual approval. The chat's image-review allowance is exhausted. The candidates therefore stay in ignored staging, and the new garment has not reached localhost or Pages. The owner asks to push the work before restarting and return through a fresh fork; the appropriate checkpoint preserves these unresolved gates instead of disguising them as completion."
+      ],
+      "capabilities": [
+        {"label": "One owned warm-sand garment and45 local styled variants", "state": "implemented", "note": "Inventory, selections, authored assessments, templates and private/export regressions are local candidate source."},
+        {"label": "Reviewed product assets and full garment release", "state": "planned", "note": "Two domain gates and fresh visual/full-browser/source-bound delivery remain incomplete."}
+      ],
+      "evidence": [{"sourceId": "sand-half-sleeve-regression", "locator": "20 December regression and explicit qualification boundary"}]
+    },
     {
       "id": "vdc-the-qualified-build-reaches-pages",
       "when": "2026-12-20T17:23:23.157+05:30",

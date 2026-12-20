@@ -814,7 +814,7 @@ for (const [index, viewport] of [
       }
       await bounds(page);
     }
-    expect(seen.size).toBe(15);
+    expect(seen.size).toBe(16);
     const gallery = page.locator('#garments');
     expect(await gallery.evaluate(node => node.scrollTop)).toBeGreaterThan(0);
     await gallery.focus(); await page.keyboard.press('Home');

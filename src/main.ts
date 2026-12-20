@@ -1,5 +1,5 @@
 import './style.css';
-import { wardrobe, historicalGarments, getGarment, recommendations, describeOutfit, hasOutfitArtwork, outfitImage, outfitCoverImage, outfitEditorialTitle, outfitKey, outfitLabel, outfitMode, outfitTuck, outfitUsesReference, outfitGarmentIds, shortSleeveReference, type Category, type Mood, type Outfit } from './wardrobe';
+import { wardrobe, historicalGarments, getGarment, recommendations, describeOutfit, hasOutfitArtwork, outfitImage, outfitCoverImage, outfitEditorialTitle, outfitKey, outfitLabel, outfitMode, outfitOuter, outfitTuck, outfitUsesReference, outfitGarmentIds, shortSleeveReference, type Category, type Mood, type Outfit } from './wardrobe';
 import { fashionDirections, fashionOutfit, fashionShirts, trouserColours, trouserKind, type TrouserKind, type FashionDirection, type FashionVariant, type GalleryOuter } from './fashion';
 import { scoreBadge, scoreBreakdown } from './fashion-score';
 import { personalRatingBadge, setupPersonalRatings } from './personal-ratings';
@@ -78,6 +78,7 @@ const galleryBottoms: Record<string, Partial<Record<TrouserKind, string>>> = {};
 const galleryShirts: Record<string, string> = {};
 let galleryOuter: GalleryOuter = preferences.outfit.shortSleeveColor === 'light-olive' ? 'light-olive'
   : preferences.outfit.shortSleeveColor === 'cloud-white' ? 'cloud-white'
+  : preferences.outfit.shortSleeveColor === 'warm-sand' ? 'warm-sand'
   : outfitMode(preferences.outfit) === 'layered' ? 'charcoal' : 'cloud-white';
 for (const style of fashionDirections) {
   galleryShirts[style.id] = outfitMode(style.variants[0].outfit) === outfitMode(preferences.outfit)
@@ -106,7 +107,7 @@ function galleryLook(styleId: string, variant: FashionVariant): Outfit {
 }
 
 function galleryShirtChoices(style: FashionDirection) {
-  const fixed = style.id === 'grunge' && galleryOuter !== 'charcoal'
+  const fixed = style.id === 'grunge' && (galleryOuter === 'cloud-white' || galleryOuter === 'light-olive')
     ? galleryOuter === 'cloud-white' ? 'lilac-tee' : 'white-tee' : undefined;
   return fashionShirts(style).filter(garment => fixed === undefined || garment.id === fixed);
 }
@@ -122,7 +123,7 @@ function fashionVariantControls(style: FashionDirection): string {
 
 function fashionTuckControls(style: FashionDirection): string {
   if (style.id === 'grunge') {
-    return `<div class="gallery-tuck-options" role="group" aria-label="Skater fashion outer colour"><button data-gallery-outer="cloud-white" aria-pressed="${galleryOuter === 'cloud-white'}">White over lilac / denim</button><button data-gallery-outer="charcoal" aria-pressed="${galleryOuter === 'charcoal'}">Charcoal</button><button data-gallery-outer="light-olive" aria-pressed="${galleryOuter === 'light-olive'}">Olive green</button></div>`;
+    return `<div class="gallery-tuck-options" role="group" aria-label="Skater fashion outer colour"><button data-gallery-outer="cloud-white" aria-pressed="${galleryOuter === 'cloud-white'}">White over lilac / denim</button><button data-gallery-outer="charcoal" aria-pressed="${galleryOuter === 'charcoal'}">Charcoal</button><button data-gallery-outer="light-olive" aria-pressed="${galleryOuter === 'light-olive'}">Olive green</button><button data-gallery-outer="warm-sand" aria-pressed="${galleryOuter === 'warm-sand'}">Warm sand</button></div>`;
   }
   if (!(style.id in galleryUntucked)) return '';
   return `<div class="gallery-tuck-options" role="group" aria-label="${style.name} shirt styling"><button data-style-group="${style.id}" data-gallery-tuck="tucked" aria-pressed="${!galleryUntucked[style.id]}">Tucked</button><button data-style-group="${style.id}" data-gallery-tuck="untucked" aria-pressed="${galleryUntucked[style.id]}">Untucked</button></div>`;
@@ -131,12 +132,12 @@ function fashionTuckControls(style: FashionDirection): string {
 function fashionCardLabel(style: FashionDirection, variant: FashionVariant, outfit: Outfit): string {
   const composition = outfitMode(outfit) === 'layered' ? `${outfitLabel(outfit)}. Three owned pieces.`
     : `${getGarment(outfit.topId).name}, ${outfitTuck(outfit)}.`;
-  return `${style.name}. ${variant.name}. ${getGarment(outfit.bottomId).name}. ${composition} ${hasOutfitArtwork(outfit) ? style.note : 'Editorial preview and fashion assessment not created yet.'}`;
+  return `${style.name}. ${variant.name}. ${getGarment(outfit.bottomId).name}. ${composition} ${hasOutfitArtwork(outfit) ? style.note : 'Dedicated editorial not created yet. Garment board and authored fashion assessment available.'}`;
 }
 
 function fashionCardContent(style: FashionDirection, variant: FashionVariant, outfit: Outfit): string {
   const mode = outfitMode(outfit);
-  const composition = mode === 'layered' ? `${outfit.shortSleeveColor === 'cloud-white' ? 'White waffle' : outfit.shortSleeveColor === 'light-olive' ? 'Olive' : 'Charcoal'} over ${getGarment(outfit.topId).name}`
+  const composition = mode === 'layered' ? `${outfit.shortSleeveColor === 'cloud-white' ? 'White waffle' : outfitOuter(outfit)?.name.replace(' oversized half sleeve', '') ?? 'Historical reference outer'} over ${getGarment(outfit.topId).name}`
     : `${getGarment(outfit.topId).name} ${outfitTuck(outfit)}`;
   const picture = hasOutfitArtwork(outfit)
     ? photograph(outfitImage(outfit), `Fictional ${style.name}, ${variant.name.toLowerCase()} illustration. ${composition}.`, 'loading="lazy" width="600" height="800"')
@@ -616,7 +617,7 @@ function wear(outfit: Outfit, keepCollectionSelection = false): void {
     requestedLook = undefined;
   }
   if (outfitMode(outfit) === 'layered' && !outfitUsesReference(outfit)) {
-    galleryOuter = outfit.shortSleeveColor === 'cloud-white' ? 'cloud-white' : outfit.shortSleeveColor === 'light-olive' ? 'light-olive' : 'charcoal';
+    galleryOuter = outfit.shortSleeveColor === 'cloud-white' ? 'cloud-white' : outfit.shortSleeveColor === 'light-olive' ? 'light-olive' : outfit.shortSleeveColor === 'warm-sand' ? 'warm-sand' : 'charcoal';
   }
   for (const style of fashionDirections) {
     if (outfitMode(style.variants[0].outfit) === outfitMode(outfit)
@@ -755,7 +756,7 @@ app.addEventListener('click', (event) => {
     galleryUntucked[button.dataset.styleGroup] = button.dataset.galleryTuck === 'untucked';
     renderCombinations();
   }
-  if (button.dataset.galleryOuter === 'charcoal' || button.dataset.galleryOuter === 'light-olive' || button.dataset.galleryOuter === 'cloud-white') {
+  if (button.dataset.galleryOuter === 'charcoal' || button.dataset.galleryOuter === 'light-olive' || button.dataset.galleryOuter === 'cloud-white' || button.dataset.galleryOuter === 'warm-sand') {
     galleryOuter = button.dataset.galleryOuter;
     renderCombinations();
   }

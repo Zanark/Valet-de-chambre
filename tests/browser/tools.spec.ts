@@ -54,7 +54,7 @@ test('all tools work without questionnaires and only optional garment or recover
   }
   await tool(page, 'purchase');
   await expect(page.locator('#tool-purchase')).toContainText('not evidence that you need to buy anything');
-  await expect(page.locator('.automatic-stats')).toContainText('155');
+  await expect(page.locator('.automatic-stats')).toContainText('195');
   expect((await privateState(page)).diary).toEqual([]);
 });
 

@@ -1,8 +1,11 @@
 # Integration runbook
 
 Read this alongside the skill, not instead of current source. This map was
-traced against the source at `a1bf7c63080ecbd79f8e7e8c99fbf9495815b7f5`.
-It identifies extension traps, not permanent enum values or catalogue totals.
+refreshed against the20 December checkout, including the current score-row
+dispatch, grouped catalogue and photographic templates. The former
+`a1bf7c63080ecbd79f8e7e8c99fbf9495815b7f5` map is historical, not current evidence.
+Recheck the actual source before every integration; these are extension traps,
+not permanent enum values, counts or a garment-completion receipt.
 
 ## Current production gate
 
@@ -92,20 +95,25 @@ must not be promoted by a global switch.
 | `src\wardrobe.ts` / `pairings`, `describeOutfit`, `recommendations`, `randomRecommendation` | Authored eligibility, mood, reason and small recommendation rank. This rank is not the 100-point fashion assessment. |
 | `src\life.ts` / `todayPickCandidates`, packing | Daily-pick eligibility differs from the original curated standalone recommendation list. Trace both before claiming the item is recommended everywhere. |
 
-**Short-sleeve fallthrough:** `fashionReview()` explicitly handles white and
-olive owned shorts, then uses the charcoal tables for other owned shorts.
-Adding a fourth short without changing lookup would falsely inherit points.
-Introduce an explicit reviewed entry/mapping and a missing-review guard.
-Similarly, a shared long-top colour family is not evidence that different
-cloth, neckline or silhouette deserves the same component assessment.
+**Current score dispatch:** `fashionReview()` uses `currentReviewRows` and
+`reviewBottomOrder`, covering all five owned bottoms. Row keys are
+`owned-short:<family>:<hem>`, `long:<family>:<hem>`,
+`layered:<inner-family>:<outer-token>` and `reference-short:<token>`.
+Missing/invalid tuples throw; there is no current final-charcoal fallback.
+Author new exact rows and explanations, and preserve all old tuples. Sharing a
+colour family does not establish equivalent cloth, neckline or silhouette.
 
-**Two-trouser gate:** `reviewedTrouser()` currently recognizes only black
-cargos and blue jeans; score tables use `Pair` with black/denim keys.
-Do not map olive, grey or deep charcoal to either branch. If adding reviews
-only for the new garment against an existing pending bottom, use exact-outfit
-assessment availability; do not globally mark that bottom reviewed and make
-unrelated unassessed outfits fail or borrow scores. Keep old numbers and
-provenance unchanged during a directly needed lookup refactor.
+**Historical tables versus current rows:** the older `Pair`, `shortReviews`
+and related v8 records remain audit history, not active dispatch. Keep
+`HistoricalColor` exclusions consistent when adding an owned-only outer token
+so it does not become another unowned reference study.
+
+**Two-trouser curation gate:** `reviewedTrouser()` still recognizes black
+cargos and blue jeans for the separate curated recommendation edit. That does
+not mean other current bottoms lack authored fashion assessments. Their
+missing dedicated images, selectable support and recommendation eligibility
+are separate conditions. Never unlock a curation branch just to add a score,
+borrow black/denim art, or describe an assessed row as unassessed.
 
 Recommendation decisions require an actual rationale and evidence. A valid,
 pictured, assessed outfit may remain held; it is not automatically a top pick.
@@ -116,11 +124,14 @@ An owner dislike guides the authored edit without creating fake private stars.
 | Source | Required route |
 |---|---|
 | `src\garment-art.ts` / `garmentImageName` | Resolve owned items to reviewed realistic garment-only WebPs under `editorial/garments`; historical references keep their old identity. No vector renderer or drawn fallback. |
-| `src\editorial-assets.ts` | Public path and cache revision resolution. Add `garments/<id>` revisions without changing historical or outfit image entries. |
+| `src\editorial-assets.ts` | Public path and cache revision resolution. Owned cards resolve `garments/transparent/<id>`; register that actual asset's hash prefix without changing old revisions. |
 | `src\fashion.ts` | `trouserKind`, `trouserColours`, `halfSleeveColours`, `shirtsFor`, `fashionDirections`, `fashionOutfit`; new colours stay inside existing family/type variants. |
 | `src\main.ts` | `garmentPhoto`, Collection filters/search/selection, style controls, hard-coded outer labels/buttons, current preview, facts/about copy and image failure UI. |
 | `src\collection-builder.ts` | `selectedGarments`, `ownedPieces`, whole-set `matchCollection`, exact-hem export via `combinationRequest`. |
-| `src\tools.ts` | Planner/diary/laundry/packing selectors, restricted-layer sanitization, photo overrides and tool images. |
+| `src\tools.ts` | Automatic tools, optional legacy planner/diary/laundry/packing selectors, restricted-layer sanitization, photo overrides and tool images. Do not require logging or questionnaires. |
+| `src\outfit-catalogue.ts`, `outfit-image-coverage.ts` | One ordered garment set per combination; separate hem variants, complete prospective catalogue versus legal outfits, exact ratings/aliases and truthful photo/file counts. |
+| `src\outfit-boards.ts`, `outfit-template.ts` | Reusable product boards; exact existing editorial priority;16 style/hem/trouser photographic bases, bounded cache, masked linear-light recolouring and unchanged outside-mask pixels. A new colour normally reuses a base. |
+| `src\outfit-compare.ts`, `preferences-export.ts` | Complete combination choices, full-view photographic comparison, exact assessments, product URLs and coverage in the separate preference export. |
 
 Inspect actual photographic fabric, construction and framing, not just file
 extensions or successful decoding. Current owned waffle half sleeves have
@@ -134,6 +145,10 @@ A correct-looking Collection card alone does not qualify downloaded URLs.
 Maintain `public\editorial\garments\manifest.json`, source/crop/output hashes,
 600x800 opaque framing and per-asset revisions. A flat SVG or cropped human
 torso is not an acceptable replacement when generation fails; surface failure.
+Also maintain `public\editorial\garments\transparent\manifest.json`, its
+opaque-source binding and transparent output hash. Existing reviewed source
+art does not certify a newly recoloured product. Preserve old source/output
+bytes and receipts; label a derivative's actual method and unresolved review.
 
 Keep overview styles distinct: crew full sleeves (including ribbed), Henley,
 Skater layering and oversized half sleeves. Use actual current identifiers,
@@ -270,9 +285,9 @@ alter small details; never claim it is pixel-identical or an actual-wear photo.
 ## Tests and completion evidence
 
 Use existing suites, adding behavioral cases to their actual executed entry
-points. `npm test` currently runs `tests\wardrobe.test.ts` and
-`tests\life.test.ts` explicitly; a new standalone test file is not necessarily
-executed by that command. Inspect configuration before placing a regression.
+points. `npm test` currently explicitly runs `tests\wardrobe.test.ts`,
+`tests\life.test.ts` and `tests\wardrobe-insights.test.ts`; a new standalone
+file is not necessarily executed. Inspect configuration before adding a test.
 
 | Evidence | Required checks |
 |---|---|
@@ -298,3 +313,26 @@ runner as Zanark, intended reviewed changes only and actual-session trailers.
 Verify issue/Project/backlinks, source SHA, exact Actions checks, deployment and
 new default public assets against the real artifact. If release is not
 authorized, deliver the verified local integration with that boundary explicit.
+
+## Source-bound delivery and library synchronization
+
+Read `.github\workflows\pages.yml`, `deploy-qualified.yml`,
+`scripts\verify-qualified-release.py` and the actual qualification manifest.
+The manual qualified workflow currently rebuilds pinned `e125162`, not whatever
+inventory happens to be on main. Its170 cases and666 artifact files belong to
+that historical qualification; a new garment needs a new exact source/artifact
+receipt and required gates, not edited denominators or a reused green run.
+The successful older deployment did not pass all live optical checks.
+Preserve that failure evidence and the open wallpaper workstream.
+
+Record the protected localhost PID/start time/served directory and complete
+candidate hashes. Qualify in a disposable test lane. Do not restart the user
+server, overwrite resources it can load mid-build or invoke an obsolete
+promotion helper. Verify actual served bytes after an authorized switch.
+
+If the task requests skill-library publication, use its current registration,
+documentation profile and portable-payload generator/validators. Copy exact
+instruction/support bytes, bind to the real website source commit, and protect
+unrelated dirty files. Check canonical discovery, both repositories' remote
+heads and asset delivery separately. No private garment originals, receipts,
+context stores or credentials belong in the library payload.

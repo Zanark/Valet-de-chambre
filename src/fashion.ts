@@ -1,6 +1,6 @@
 import { getGarment, outfitMode, outfitUsesReference, wardrobe, type Outfit } from './wardrobe';
 
-export type GalleryOuter = 'charcoal' | 'light-olive' | 'cloud-white';
+export type GalleryOuter = 'charcoal' | 'light-olive' | 'cloud-white' | 'warm-sand';
 export type TrouserKind = 'cargo' | 'jeans';
 
 export function trouserKind(bottomId: string): TrouserKind {
@@ -85,6 +85,9 @@ export function fashionOutfit(variant: FashionVariant, untucked: boolean, outer:
   }
   if (outfit.layered && outer === 'light-olive') {
     return { ...outfit, topId: 'white-tee', shortSleeveColor: outer };
+  }
+  if (outfit.layered && outer === 'warm-sand') {
+    return { ...outfit, shortSleeveColor: outer };
   }
   if (outfitMode(outfit) === 'short' && !outfitUsesReference(outfit)) {
     const { tuck: _, ...base } = outfit;

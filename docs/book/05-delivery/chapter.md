@@ -7,6 +7,60 @@ This release chapter connects build output, hosting and evidence. You should be
 able to release a small inventory change without publishing private references
 or mistaking a green local build for a public website.
 
+## A new colour needs a new qualification
+
+Six supplied views can describe one shirt, not six inventory entries. The
+warm-sand onboarding candidate demonstrates why that identity decision comes
+before rendering. A short sleeve and the already owned smooth sand long
+sleeve are different garments; the historical illustrated outer named sand
+is a different kind of record again. Reusing a colour name must not merge their
+private keys, ownership or assessments. [S105]
+
+The new item joins five bottoms in two hems. It can also be the outer over
+seven owned long sleeves with five bottoms. That gives five plus thirty-five
+ordered garment sets, but ten plus thirty-five exact variants. All Outfits
+groups the sets; legal selection, prospective catalogue coverage and eligible
+new editorial production remain separate joins.
+
+```mermaid
+flowchart TD
+  A[Six views of one owned garment] --> B[Stable garment ID and explicit outer identity]
+  B --> C[Ordered sets and legal hem/layer variants]
+  C --> D[Product references and photographic colour templates]
+  C --> E[Exact authored assessments and private keys]
+  D --> F[Asset visual review and application qualification]
+  E --> F
+  F --> G[Fresh source-bound artifact and actual delivery]
+  C --> H[Readable saved rating at least three and production authority]
+  H --> I[Eligible dedicated editorials only]
+```
+
+*A colour addition expands metadata and review routes without automatically
+authorizing new model photographs. Every delivery arrow requires its own
+evidence; the diagram is an explanation, not a completion receipt.*
+
+The candidate's nine new assessment rows contain forty-five individually
+authored component tuples. They do not borrow the smooth sand top's points.
+Unrated combinations use existing style/hem photographs recoloured inside
+garment masks; an exact existing editorial still wins over a template. A
+required product raster, however, must itself be visually qualified. Preserved
+alpha and a successful decode are useful checks, not evidence of garment
+fidelity. The current private product candidate has not passed that review.
+
+Now change the condition: suppose the next six views are merely more
+photographs of the already owned white half sleeve. Do we add forty sets?
+No. Resolve the existing garment first, record any justified correction and
+leave its identity and historical white-reference decoding intact. More
+pictures do not establish another physical garment.
+
+The old qualified manual release is deliberately pinned to e125162. Running
+it unchanged after this addition would rebuild the old wardrobe, even if the
+run were green. A changed application needs fresh qualification of its exact
+source and artifact, plus real new-asset readback. The existing wallpaper
+optical failures remain open independently. Publishing the workflow in
+skill-library is another delivery, not proof that the new shirt reached the
+website. The candidate remains incomplete at this checkpoint. [S104, S105]
+
 ## An explicit release can reuse a complete local qualification
 
 The renewed request is simply to deploy. The corrected application has already

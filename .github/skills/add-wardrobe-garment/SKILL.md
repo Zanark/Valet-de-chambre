@@ -1,6 +1,6 @@
 ---
 name: add-wardrobe-garment
-description: Add an explicitly owned garment to Valet de chambre from supplied product or garment pictures, end to end. Use for new clothing inventory, onboarding garment photos, or integrating another shirt or bottom with all compatible pairings, garment-only art, fictional Indian-model editorials, unique magazine covers, authored fashion assessments, style variants, private-data compatibility, tests and documentation. Verify deployment when publication is authorized. Not a request to add clothing merely because this skill is being created or edited.
+description: Integrate one explicitly owned garment into Valet de chambre end to end: inventory, all ordered combinations and hem variants, photographic colour templates, garment-only product assets, authored assessments, personal-rating-gated editorials, Styles, Compare, automatic tools, private compatibility, both exports, tests, documentation and source-bound deployment. Use for adding clothing or another colour from supplied garment pictures. Report unmet completion gates explicitly and synchronize the skill-library when requested. Skill maintenance alone never authorizes adding a garment.
 ---
 
 # Add a wardrobe garment, not just an inventory row
@@ -14,6 +14,19 @@ prompt pack, an inventory record or one attractive sample picture. Read the
 This is an agent-driven authoring workflow, not an upload feature, image
 recognition service or runtime AI. It cannot grant image-tool access,
 publication permission or ownership of an item.
+
+Execute only in the verified `Zanark/Valet-de-chambre` checkout. A copy installed
+from skill-library supplies instructions, not the application or its assets.
+If relative support files are absent beside an installed instruction, read
+them under
+`C:\devdesk\homedesk\skill-library\skills\add-wardrobe-garment`;
+the library installer rebases that support prefix to its actual checkout.
+Missing support is a blocker, not permission to omit the runbook or receipt.
+Use current source as authority; do not treat a historical runbook count,
+successful earlier deployment or this skill's name as completion evidence.
+The workflow must either finish all required gates or identify the exact
+unfinished deliverables. Never promise unconditional completion despite
+missing tools, exhausted image review, failed checks or absent authority.
 
 The owner's20 December colour-template correction governs **new outfit
 editorial production** throughout this workflow: require a readable,
@@ -56,6 +69,10 @@ below; garment-only product photographs remain required. Read
 - With no-questions instructions, continue using conservative documented
   unknowns. If ownership, essential construction or required tool permission
   cannot be established, mark the affected work blocked; do not invent facts.
+- Preflight the remaining image-review allowance and required production tools.
+  An exhausted chat budget is a real visual-review blocker: save source paths,
+  hashes and decisions for an actual fresh chat. Compaction or delegation does
+  not silently renew the allowance. Do not publish an unreviewed derivative.
 
 ## 2. Build the coverage plan before changing inventory
 
@@ -80,6 +97,12 @@ and separate magazine cover only when new image production is eligible and
 authorized; record intentional ineligibility separately from a failed tool.
 Include all existing owned partner colours, not just black cargos/blue jeans.
 Keep unrelated pre-existing pending identities pending and unchanged.
+
+Plan three separate sets: the complete owned All Outfits catalogue, legal
+selectable exact outfits, and artwork-eligible outfits. Prospective layers can
+appear in the catalogue without being legal selections. Group by ordered
+garment IDs; two hems are variants, not two combinations. Test actual missing
+and unexpected identities, not only matching totals.
 
 ## 3. Integrate every dependent layer
 
@@ -106,6 +129,20 @@ Use the runbook's source map. In particular:
 - Preserve Saved, diary/plans, laundry, photos, ratings, Today history,
   preference export, private backup/restore and old reference decoding.
   Check both capacity and packing-search cost as inventory grows.
+- All Outfits and Compare must include the new ordered sets and variants.
+  Keep garment-only grid cards, exact-key rating controls and combination-request
+  export. Opened details use the photographic quick look at the enlarged,
+  matched garment-board size; compare photographs show the complete outfit.
+  Selecting Explore a garment selects that piece; the default is null and
+  empty Pieces must not populate Looks with this piece.
+- Automatic Today/capsule/packing/style-insight tools remain driven by owned
+  inventory and saved ratings. Do not introduce mandatory wear logging,
+  questionnaires, accounts, remote AI or new user inputs. Distinguish their
+  actual eligibility from curation rank and picture-production eligibility.
+- Verify both `combinationRequest()` and `preferenceExport()`: exact ordered
+  garment IDs, hem/outer/private keys, template and image-coverage metadata,
+  assessments, existing ratings and hash-revisioned public product URLs.
+  A working card does not prove an exported reference is deployed.
 
 ## 4. Produce and review the eligible asset set
 
@@ -175,6 +212,11 @@ blocker. An intentionally unrated/below-threshold template is not that failure.
   further heavy inspection, rather than silently skipping review.
 
 An unreviewed output or placeholder is not a finished catalogue asset.
+Code recolouring of an existing realistic product raster, if appropriate to
+the new construction, must retain its real source/provenance and undergo new
+garment-fidelity review. It is neither a new AI generation nor a photograph of
+the actual owned garment. Never relabel a colour variant as inspected just
+because its source was previously approved.
 
 ## 5. Verify, document and deliver
 
@@ -205,6 +247,47 @@ trailers. For authorized release, identify the exact source and Actions run,
 watch checks/deployment, verify the live Pages path `/Valet-de-chambre/`, fetch
 new default asset URLs and compare bytes/hashes with the actual deployed
 artifact. Local success or an old green run is not deployment verification.
+
+Protect localhost's actual process, start time and served directory. Prepare
+and qualify a complete isolated candidate, then use the project's authorized
+promotion method without restarting or driving the owner's browser. Merely
+building `dist` does not update a server serving another directory.
+
+Inspect `.github\workflows\pages.yml`, `deploy-qualified.yml` and their
+verifier before choosing delivery. The qualified manual route pins an older
+immutable source and artifact manifest: dispatching it unchanged after adding
+inventory deploys the old site. A changed application needs fresh qualification
+bound to its exact source and artifact. Never reuse old counts/hashes, weaken
+the hosted gate, hide failed public optical checks or equate a push with Pages
+delivery. Preserve existing unresolved workstreams independently.
+
+## 6. Synchronize the skill-library when requested
+
+Verify the separately authorized `Zanark/skill-library` checkout and its dirty
+paths. Update this repository skill and its runbook, acceptance cases and
+receipt first; copy their exact reviewed bytes into the canonical library
+skill. Register its real source commit/hash and documentation profile, maintain
+README/catalogue navigation and rebuild the public portable-file inventory
+using the library's existing tools. Do not package website runtime, pictures,
+private receipts, context stores or credentials with instruction support.
+
+Run the library's instruction/link/hash, installer and portable-payload checks
+in a clean intended-change snapshot when unrelated dirty files would otherwise
+contaminate evidence. Preserve those files byte-for-byte. Review and push only
+authorized intended changes with the scoped Zanark runner and actual session
+trailers. Verify both remote revisions and the copied support hashes. Library
+publication, website-source publication and deployment are separate receipts;
+completing one never proves the others.
+
+## 7. Completion is an evidence matrix
+
+Record implementation/metadata, product-asset visual qualification,
+photographic-template validation, eligible-editorial production, private/UI
+regressions, documentation, localhost promotion, website delivery and library
+publication separately. Intentional unrated-editorial ineligibility can be
+complete without new outfit art; a missing required product image, exhausted
+review allowance or failed release gate cannot. Keep actual human acceptance
+distinct from technical/visual review.
 
 Finish with the garment ID/name, complete coverage counts, actual evidence
 receipt path, meaningful exclusions and actual publication state. Give full

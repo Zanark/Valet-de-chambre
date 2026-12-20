@@ -28,7 +28,7 @@ describe('inventory-and-ratings insights', () => {
   it('handles conflicting legacy aliases conservatively without changing either exact rating', () => {
     const ratings = { 'grey-ribbed--black-cargos--reference': 1, 'grey-ribbed--black-cargos--charcoal': 5 };
     const entry = wardrobeInsights(ratings).find(entry => entry.look.topId === 'grey-ribbed'
-      && entry.look.bottomId === 'black-cargos' && entry.garmentIds.length === 3)!;
+      && entry.look.bottomId === 'black-cargos' && entry.garmentIds.includes('charcoal-half-sleeve'))!;
     expect(entry.rating).toBe(1);
     expect(entry.excluded).toBe(true);
     expect(ratings).toEqual({ 'grey-ribbed--black-cargos--reference': 1, 'grey-ribbed--black-cargos--charcoal': 5 });

@@ -11,6 +11,7 @@ This is a work receipt, not another public technical book or diary.
 - Garment ID / duplicate check / confirmed ownership evidence:
 - Authorized actions: implementation / image generation / commit / push / deploy:
 - Protected active runtime and disposable test lane:
+- Image-production tool/authority and remaining current-chat review allowance:
 - Required scope and explicit exclusions:
 
 ## Garment facts
@@ -47,14 +48,20 @@ Excluded rows need a real incompatibility/scope reason, not missing time/tools.
   eligibility and production authority; distinguish intentional image
   ineligibility from a blocked eligible generation:
 - Expected supported set / actual set / missing / unexpected:
+- Complete ordered catalogue / legal selectable outfits / prospective-only
+  layers / eligible new editorial set, each derived independently:
 - New versus unchanged historical/reference aliases:
 - New-item partner coverage, including previously pending trouser colours:
 - Recommendation rank/reason versus fashion-score components:
 - Explicit review availability; unrelated pending outfits remain pending:
+- All Outfits/Compare garment-only cards, full-view detail, null Explore default,
+  selected-piece synchronization, empty Pieces and exact exported requests:
+- Automatic inventory/rating-only tools and deliberate eligibility exclusions:
 
 ## Asset and assessment evidence
 
 - Generation authorization/tool, actual prompts and public-safe references:
+- New AI generation versus code-derived existing raster; retained source method:
 - Family casting and distinct-model reference:
 - Source/retained paths, input/retained SHA256, dimensions and editions:
 - Source-specific reviewed rectangles and actual output content bounds:
@@ -74,6 +81,7 @@ Excluded rows need a real incompatibility/scope reason, not missing time/tools.
 - Capacity and actual capsule computation/growth evidence:
 - Focused cases and actual results:
 - Build / domain / full browser results, source and environment:
+- Existing failed local/hosted/public checks retained, not overwritten or hidden:
 - Desktop/mobile/keyboard/reduced-motion/failure-path results:
 - Visual inspection versus unverified human acceptance:
 - Numbered TODO / actual issue+Project/backlink / ledger:
@@ -86,5 +94,10 @@ Excluded rows need a real incompatibility/scope reason, not missing time/tools.
 - Garment-only assets / clean photos / covers / exact assessments:
 - Local-only, committed, pushed or deployed; do not conflate these:
 - If authorized: commit, exact run, live URL and actual artifact/readback hashes:
+- Actual localhost PID/start time/served directory and promoted-candidate hashes:
+- Fresh release source/artifact binding; old pinned qualification not reused:
+- Canonical skill-library checkout/source commit/support-byte hashes, registration,
+  discovery/installer/portable checks, protected dirty files and remote revision:
+- Website source push / Pages delivery / library push recorded independently:
 - Full absolute receipt/artifact paths:
 - Remaining blocker and next concrete action, or evidence-backed completion:
