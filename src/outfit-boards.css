@@ -59,9 +59,17 @@
 .selection-board .board-piece-photo{background:var(--glass-card);border-radius:6px;overflow:hidden}
 .combination-empty p.selection-board-note{font-size:11px;line-height:1.6;margin-top:12px}
 @media(max-width:700px){
- .editorial-ui .workspace[data-panel=preview] .outfit-desk[data-mode=selection]{grid-template-rows:minmax(340px,auto) auto auto 360px}
- .outfit-desk[data-mode=selection] .cover-sheet>.studio-scene{width:calc(100% - 24px)}
  .outfit-desk[data-mode=selection] .combination-empty{padding:12px}
+}
+.outfit-desk[data-mode=selection] .cover-sheet>.studio-scene{container-type:normal;overflow:visible}
+@media(max-width:700px){
+ .editorial-ui .workspace[data-panel=preview] .outfit-desk[data-mode=selection]{grid-template-columns:minmax(0,1fr);grid-template-rows:min-content min-content auto auto 360px}
+ .editorial-ui .workspace[data-panel=preview] .outfit-desk[data-mode=selection]>.selection-rail{grid-column:1/-1;border-right:0;border-bottom:1px solid var(--glass-edge)}
+ .outfit-desk[data-mode=selection] #selected-look{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));flex:none;overflow:visible}
+ .editorial-ui .workspace[data-panel=preview] .outfit-desk[data-mode=selection] .cover-sheet>.studio-scene{grid-column:1/-1;grid-row:2;align-self:start;width:calc(100% - 32px);justify-self:center}
+ .editorial-ui .workspace[data-panel=preview] .outfit-desk[data-mode=selection] .cover-sheet>.outfit-caption{grid-row:3}
+ .editorial-ui .workspace[data-panel=preview] .outfit-desk[data-mode=selection] .cover-sheet>.look-bottom{grid-row:4}
+ .editorial-ui .workspace[data-panel=preview] .outfit-desk[data-mode=selection]>.garment-looks{grid-row:5}
 }
 @container(max-width:280px){.selection-board .outfit-board{grid-template-columns:1fr}}
 @container(max-width:400px){.selection-board .outfit-board[data-piece-count="3"]{grid-template-columns:1fr}}

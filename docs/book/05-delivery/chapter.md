@@ -2066,3 +2066,42 @@ boundary identifies whether the issue is publication, build or source.
 Evidence: S07-S09. V1 facts live in `docs/DELIVERY.md`; magazine facts live in
 `docs/MAGAZINE-EDITION.md`, not in
 an undated claim inside this chapter.
+
+## When a passing box is still a misaligned picture
+
+A visual review asks a different question from a bounds census: do related
+pieces actually line up? In the20 December alignment review, both Compare
+cards fit their container, but a hidden hem control lifted one image by68px.
+Five shared grid tracks express the intended relationship. The crucial retry
+was not another height constant: removing inline-size containment from the
+subgrid side changed its computed rows from `none` to `subgrid`. Containment
+remains on the art frame for its existing narrow-board queries.
+
+The phone selection revealed the other half of the lesson. A scene could be
+over2400px tall while its grid track was zero, because the parent allocated
+space independently of that content. Increasing selector specificity did not
+fix it. Intrinsic tracks and a full-width owned-piece rail let the complete
+preview push the caption down. These are project-specific observations, not
+a rule to remove containment or use intrinsic tracks everywhere.
+
+Use three layers of evidence: inspect native pixels across the declared
+states; assert the relationship that failed; then bind a complete successful
+run to the immutable source and published artifact. Load completion alone is
+not painted-image evidence, and a screenshot alone is not a successful
+deployment. Source S108 and `docs/INTERFACE-FORMATTING.md` retain the failed
+attempts and the independent publication/appearance limits.
+
+<a id="ch05-q03"></a>
+**CH05-Q03.** Two Compare cards have equal widths and fit the viewport, but
+their images start on different lines. What should the next assertion measure,
+and why might a declared subgrid still be insufficient?
+[Check the explanation after attempting it.](#ch05-a03)
+
+<a id="ch05-a03"></a>
+**CH05-A03.** Measure both result/art tops while one side has a visible hem
+control and the other legitimately hides it; repeat after swapping sides.
+Inspect the computed grid relationship as well. In this implementation,
+side-level size containment prevented subgrid participation even though the
+stylesheet and browser syntax supported it. Move that containment to the
+descendant that actually owns the container query, then verify native output.
+[Return to CH05-Q03.](#ch05-q03)

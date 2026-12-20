@@ -107,9 +107,37 @@
 }
 
 .editorial-ui .panel-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   padding: 8px var(--editorial-gutter);
-  gap: var(--editorial-gap);
-  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.editorial-ui .panel-tabs button {
+  text-align: center;
+}
+
+.editorial-ui .style-family:not([open]) > .style-overview {
+  height: 100%;
+  grid-template-rows: auto 1fr;
+}
+
+.editorial-ui .style-family:not([open]) > .style-overview > .style-info > strong {
+  min-height: 3em;
+}
+
+.editorial-ui .style-family:not([open]) .style-variants-link {
+  margin-top: auto;
+}
+
+@media (min-width: 1850px) {
+  .editorial-ui .panel-tabs { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+}
+
+@media (min-width: 701px) {
+  .editorial-ui .workspace:is([data-panel=boards], [data-panel=compare]) > .panel-tabs {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
 }
 
 .editorial-ui :is(.wardrobe, .combinations, .stylist, .saved-view, #tools-view, #random-view) {
@@ -577,9 +605,9 @@
 
 @supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
   .editorial-ui .editorial-menu-panel {
-    background: linear-gradient(135deg, var(--glass-sheen), transparent 48%), var(--glass-fill);
-    -webkit-backdrop-filter: blur(24px) saturate(.9);
-    backdrop-filter: blur(24px) saturate(.9);
+    background: linear-gradient(135deg, var(--glass-sheen), transparent 48%), var(--page);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
   }
 }
 
@@ -592,7 +620,7 @@
 .editorial-ui[data-editorial-surface-clear=true] :is(
   .panel-tabs, .topbar, .wardrobe, .combinations, .stylist,
   .saved-view, #tools-view, #random-view, .outfit-desk,
-  dialog[open], .toast, .editorial-menu-panel
+  dialog[open], .toast
 ) {
   background: var(--glass-fill);
   -webkit-backdrop-filter: none;

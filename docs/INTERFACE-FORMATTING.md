@@ -154,3 +154,48 @@ clipping parent, even with `object-fit:contain`. Workstream70 introduces
 bounded portrait frames and an old-build-failing inner-containment regression.
 See [the Compare correction](OUTFIT-COMPARISON.md#a-complete-photograph-not-a-cropped-grid-track)
 for the cause, changed condition, actual checks and release boundary.
+
+## 20 December: visual review, not just a bounds census
+
+The renewed request is to inspect every feature and window, correct card/text
+alignment and publish without interrupting the owner's browser. The review
+covers entrance, both themes, six wardrobe panels, every tool, opened style
+families, board/rating/score/export/information dialogs, pagination, empty
+states and visible storage/image/restore/export failures. Desktop and phone
+native captures complement the seven-size automated matrix; native scrolling
+can legitimately clip content at a viewport edge.
+
+The corrections belong to their actual layout owners. Wardrobe navigation
+uses balanced three-plus-three rows, or six columns when the panel is wide.
+The options menu has an opaque readable surface without removing the rest of
+the glass treatment. Compare shares five grid rows, so a hidden irrelevant hem
+control no longer raises one photograph. Its size-query containment moves
+from the subgrid side to the art frame: the former computed as `none` despite
+a declared `subgrid`. The regression checks both resolved layout and image
+starts, not merely matching outer cards.
+
+Saved keeps comfortable icon actions and the exact accessible name
+"Use this outfit", leaving room for the outfit title. Palette and closed-style
+cards reserve title space and align their disclosure/action baselines.
+Unpictured phone selections show the complete owned-piece rail above a
+full-width preview, then caption, actions and Pairings. Intrinsic preview
+tracks matter: a selector-only change still allocated a zero-height row while
+its scene overflowed into the caption. `min-content` makes that actual content
+participate in sizing; shrinking the portrait would conceal the cause.
+
+The first full run passed169/173 and exposed a superseded vertical-only phone
+rail assertion, a four-unit corner sample against its unchanged three-unit
+bound, the menu's clear-surface filter and the then-unbuilt Compare correction.
+These failures remain evidence. The final focused four cases and decoded
+three-case visual capture pass; an additional two-case capture qualifies the
+last closed-style alignment correction. A superseded full run was stopped
+when that visible defect changed the candidate. A fresh complete invocation
+and source-bound delivery remain separate gates, not inferred from screenshots.
+
+Early black overview captures were a capture-readiness problem, not evidence
+of a missing runtime photograph. Awaiting visible loads, template readiness,
+image decoding and paint boundaries produces actual photographs in the final
+inspected sheets. Failed editorials still show their explicit failure instead
+of silently falling back to another image. Private captures remain ignored;
+human appearance acceptance and the historical hosted wallpaper sampler are
+not renewed by this alignment review.

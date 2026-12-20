@@ -539,7 +539,7 @@ test('empty, incomplete and missing drafts never overwrite the last catalogue lo
   await expect(page.locator('#look-photo img')).toHaveAttribute('src', image!);
 });
 
-test('the vertical rail, keyboard removal and export remain reachable in narrow and short previews', async ({ page }) => {
+test('the responsive piece rail, keyboard removal and export remain reachable in narrow and short previews', async ({ page }) => {
   for (const [width, height] of [[1440, 900], [390, 844], [320, 568], [844, 390]]) {
     await page.setViewportSize({ width, height });
     await page.goto('./'); await enter(page);
@@ -550,10 +550,15 @@ test('the vertical rail, keyboard removal and export remain reachable in narrow 
     const rail = page.locator('#selected-look');
     expect(await rail.evaluate(node => node.clientHeight)).toBeGreaterThan(30);
     const order = await rail.locator('figure').evaluateAll(nodes => nodes.map(node => {
-      const box = node.getBoundingClientRect(); return { x: box.x, y: box.y, bottom: box.bottom };
+      const box = node.getBoundingClientRect(); return { x: box.x, y: box.y, right: box.right, bottom: box.bottom };
     }));
-    expect(order[1].y).toBeGreaterThan(order[0].bottom);
-    expect(order[1].x).toBeCloseTo(order[0].x, 0);
+    if (width <= 700) {
+      expect(order[1].x).toBeGreaterThan(order[0].right);
+      expect(order[1].y).toBeCloseTo(order[0].y, 0);
+    } else {
+      expect(order[1].y).toBeGreaterThan(order[0].bottom);
+      expect(order[1].x).toBeCloseTo(order[0].x, 0);
+    }
     const remove = page.locator('[data-remove-piece=red-tee]');
     await remove.scrollIntoViewIfNeeded(); await remove.focus(); await page.keyboard.press('Space');
     await expect(page.locator('#look-photo img')).toHaveCount(1);

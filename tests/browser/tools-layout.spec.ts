@@ -30,6 +30,17 @@ test('Tools give bounded controls and visual results distinct space rather than 
         if (id === 'colour') {
           expect(geometry.swatches.length).toBeGreaterThan(0);
           expect(geometry.swatches.every(height => height >= 100)).toBe(true);
+          const cards = await page.locator('.colour-palette').evaluateAll(cards => cards.map(card => ({
+            row: Math.round(card.getBoundingClientRect().top),
+            summary: card.querySelector('summary')!.getBoundingClientRect().top,
+            swatches: card.querySelector('.swatches')!.getBoundingClientRect().top,
+          })));
+          for (const row of new Set(cards.map(card => card.row))) {
+            const siblings = cards.filter(card => card.row === row);
+            for (const key of ['summary', 'swatches'] as const) {
+              expect(Math.max(...siblings.map(card => card[key])) - Math.min(...siblings.map(card => card[key]))).toBeLessThan(1);
+            }
+          }
         }
         await bounds(page);
       }

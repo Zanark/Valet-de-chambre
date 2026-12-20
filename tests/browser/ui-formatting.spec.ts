@@ -4,6 +4,39 @@ import { click, enter, openOptions, openStyle, screen, setTheme, tool } from './
 type Census = { surface: string; elements: number; controls: number; issues: string[] };
 
 async function inspect(page: Page, surface: string): Promise<Census> {
+  if (process.env.VISUAL_AUDIT === '1') {
+    await page.evaluate(() => document.fonts.ready);
+    await page.evaluate(() => new Promise<void>(resolve => requestAnimationFrame(() => resolve())));
+    await page.waitForFunction(() => {
+      const root = document.querySelector('dialog[open]') ?? document.querySelector('#issue:not([hidden])') ?? document.querySelector('#cover')!;
+      const inView = (element: Element): boolean => {
+        if (!element.checkVisibility()) return false;
+        let box = element.getBoundingClientRect();
+        let left = Math.max(0, box.left), right = Math.min(innerWidth, box.right);
+        let top = Math.max(0, box.top), bottom = Math.min(innerHeight, box.bottom);
+        for (let parent = element.parentElement; parent; parent = parent.parentElement) {
+          const style = getComputedStyle(parent);
+          box = parent.getBoundingClientRect();
+          if (style.overflowX !== 'visible') { left = Math.max(left, box.left); right = Math.min(right, box.right); }
+          if (style.overflowY !== 'visible') { top = Math.max(top, box.top); bottom = Math.min(bottom, box.bottom); }
+        }
+        return right > left && bottom > top;
+      };
+      return [...root.querySelectorAll('img')].filter(inView).every(image => image.complete)
+        && [...root.querySelectorAll<HTMLElement>('[data-template-key]')].filter(inView)
+          .every(element => element.dataset.templateReady === 'true' || element.dataset.templateReady === 'failed');
+    });
+    await page.locator('img').evaluateAll(async images => {
+      await Promise.all(images.filter((image): image is HTMLImageElement =>
+        image instanceof HTMLImageElement && image.complete && image.naturalWidth > 0 && image.checkVisibility())
+        .map(image => image.decode()));
+      await new Promise<void>(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve())));
+    });
+    await page.screenshot({
+      path: test.info().outputPath('visual', `${surface.replace(/[^a-zA-Z0-9-]/g, '-')}.png`),
+      animations: 'disabled',
+    });
+  }
   return page.evaluate(surface => {
     const root = document.querySelector('dialog[open]') ?? document.querySelector('#issue:not([hidden])') ?? document.querySelector('#cover')!;
     const visible = (element: Element): element is HTMLElement =>
@@ -32,6 +65,14 @@ async function inspect(page: Page, surface: string): Promise<Census> {
     }
     for (const parent of elements.filter(element => element.matches('nav,.rating-actions,.board-actions,.selection-actions,.saved-actions,.recommendation-actions,.gallery-tuck-options'))) {
       const children = [...parent.children].filter(visible);
+      if (parent.matches('.panel-tabs')) {
+        const rows = new Map<number, number>();
+        children.forEach(child => {
+          const top = Math.round(child.getBoundingClientRect().top);
+          rows.set(top, (rows.get(top) ?? 0) + 1);
+        });
+        if (new Set(rows.values()).size > 1) issues.add('Uneven wardrobe navigation rows');
+      }
       for (let i = 0; i < children.length; i++) for (let j = i + 1; j < children.length; j++) {
         const a = children[i].getBoundingClientRect(), b = children[j].getBoundingClientRect();
         if (Math.min(a.right, b.right) - Math.max(a.left, b.left) > 1
@@ -39,6 +80,23 @@ async function inspect(page: Page, surface: string): Promise<Census> {
           issues.add(`Overlapping siblings ${name(children[i])} / ${name(children[j])}`);
         }
       }
+    }
+    const scene = root.querySelector('.outfit-desk[data-mode=selection] .studio-scene');
+    if (scene?.checkVisibility()) {
+      const caption = root.querySelector('.outfit-desk[data-mode=selection] .outfit-caption')!;
+      const board = scene.querySelector('.selection-board')!;
+      if (board.getBoundingClientRect().bottom > scene.getBoundingClientRect().bottom + 1) issues.add('Selection board spills beyond its scene');
+      if (scene.getBoundingClientRect().bottom > caption.getBoundingClientRect().top + 1) issues.add(`Selection scene overlaps its caption: scene bottom ${scene.getBoundingClientRect().bottom}, caption top ${caption.getBoundingClientRect().top}`);
+    }
+    const styleRows = new Map<number, number[]>();
+    for (const overview of root.querySelectorAll('.style-family:not([open]) > .style-overview')) {
+      if (!overview.checkVisibility()) continue;
+      const top = Math.round(overview.getBoundingClientRect().top);
+      const link = overview.querySelector('.style-variants-link')!;
+      styleRows.set(top, [...styleRows.get(top) ?? [], link.getBoundingClientRect().top]);
+    }
+    for (const links of styleRows.values()) {
+      if (Math.max(...links) - Math.min(...links) > 1) issues.add('Uneven style-card action baselines');
     }
     if (document.documentElement.scrollWidth > innerWidth + 1) issues.add('Horizontal viewport overflow');
     return { surface, elements: elements.length, controls: controls.length, issues: [...issues] };

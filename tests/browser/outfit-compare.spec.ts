@@ -134,6 +134,16 @@ test('comparison shows complete uncropped photographs at a bounded scale on wide
       expect(frames[0].frame.right).toBeLessThan(frames[1].frame.left);
       expect(frames[0].frame.top).toBeCloseTo(frames[1].frame.top);
       expect((await page.locator('#outfit-compare').boundingBox())!.width).toBeLessThanOrEqual(1200);
+      await page.locator('#compare-right').selectOption('red-tee--white-half-sleeve--black-cargos--layered');
+      await expect(page.locator('#compare-right-hem-label')).toBeHidden();
+      await expect(page.locator('#compare-left-hem-label')).toBeVisible();
+      const leftResult = (await page.locator('#compare-left-result').boundingBox())!;
+      const rightResult = (await page.locator('#compare-right-result').boundingBox())!;
+      expect(leftResult.y).toBeCloseTo(rightResult.y);
+      expect((await page.locator('#compare-left-result .compare-art').boundingBox())!.y)
+        .toBeCloseTo((await page.locator('#compare-right-result .compare-art').boundingBox())!.y);
+      expect(await page.locator('[data-compare-side=left]').evaluate(element => getComputedStyle(element).gridTemplateRows)).toContain('subgrid');
+      await page.locator('#compare-right').selectOption('lilac-tee--blue-jeans--tucked');
     }
   }
 });

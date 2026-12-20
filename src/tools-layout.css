@@ -97,8 +97,10 @@
 #tools-view .candidate-photo img { max-height: 520px; }
 #tools-view .swatches { gap: 12px; }
 #tools-view .swatches i { width: 64px; height: 64px; }
-#tools-view .colour-palettes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr)); gap: 28px; align-items: start; }
-#tools-view .colour-palette { display: grid; gap: 16px; padding: 20px; border: 1px solid var(--glass-edge, var(--line)); border-radius: 12px; }
+#tools-view .colour-palettes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr)); gap: 28px; align-items: stretch; }
+#tools-view .colour-palette { display: flex; flex-direction: column; gap: 16px; padding: 20px; border: 1px solid var(--glass-edge, var(--line)); border-radius: 12px; }
+#tools-view .colour-palette > h4 { min-height: 2.5em; }
+#tools-view .colour-palette > .tool-details { margin-top: auto; }
 #tools-view .colour-palette .swatches { display: flex; flex-wrap: nowrap; }
 #tools-view .colour-palette .swatches span { flex: 1; min-width: 0; max-width: none; font: 12px/1.5 var(--font-body); }
 #tools-view .colour-palette .swatches i { width: 100%; height: 112px; border-radius: 8px; }
