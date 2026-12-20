@@ -21,20 +21,20 @@ jobs:
           persist-credentials: false
       - uses: actions/checkout@v4
         with:
-          ref: 3de92232fc77d0b3d8e4c6d7e5bfa75722595a9a
+          ref: 7660dd1acc5290b98ea1933498ece52e888f5b4c
           path: app
           persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
       - name: Restore qualified static-input line endings
-        run: python receipt\scripts\verify-qualified-release.py prepare app receipt\docs\releases\garment-3de9223.json
+        run: python receipt\scripts\verify-qualified-release.py prepare app receipt\docs\releases\alignment-7660dd1.json
       - run: npm ci --no-fund --no-audit
         working-directory: app
       - run: npm run build && npm test
         working-directory: app
       - name: Verify locally qualified source and complete artifact
-        run: python receipt\scripts\verify-qualified-release.py app app\dist receipt\docs\releases\garment-3de9223.json
+        run: python receipt\scripts\verify-qualified-release.py app app\dist receipt\docs\releases\alignment-7660dd1.json
       - uses: actions/upload-pages-artifact@v3
         with:
           path: app/dist

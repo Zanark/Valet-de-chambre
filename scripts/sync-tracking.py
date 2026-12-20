@@ -60,6 +60,8 @@ FILES.append("71_NAVBAR_LOGO_SCALE.todo")
 FILES.append("72_UNRATED_COMBINATIONS.todo")
 FILES.append("73_OUTFIT_COLOUR_TEMPLATES.todo")
 FILES.append("74_WALLPAPER_COMPOSITOR_FLICKER.todo")
+FILES.append("75_SAND_HALF_SLEEVE_ONBOARDING.todo")
+FILES.append("76_VISUAL_ALIGNMENT_REVIEW.todo")
 
 
 def gh(*arguments):
@@ -86,7 +88,9 @@ def fingerprint(text):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--apply", action="store_true", help="Permit documented remote mutations.")
-    apply = parser.parse_args().apply
+    parser.add_argument("--only", action="append", choices=FILES, help="Sync only explicitly selected workstreams.")
+    arguments = parser.parse_args()
+    apply = arguments.apply
     identity = gh("api", "user")
     if identity["login"] != "Zanark":
         raise RuntimeError("Credential account must be Zanark. Global login is not changed.")
@@ -120,7 +124,7 @@ def main():
         raise RuntimeError("Actual Project Status options do not match the adopted mapping.")
     issues = gh("api", "--paginate", f"repos/{REPO}/issues?state=all&per_page=100", "--slurp")
     issues = [i for page in issues for i in page if "pull_request" not in i]
-    for filename in FILES:
+    for filename in arguments.only or FILES:
         path = ROOT / "TODO" / filename
         text = path.read_text(encoding="utf-8")
         title = text.splitlines()[0].removeprefix("# ")

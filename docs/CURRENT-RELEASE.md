@@ -1,5 +1,32 @@
 # Current release and historical README qualification
 
+## 20 December: alignment qualified and localhost updated
+
+Application `7660dd1acc5290b98ea1933498ece52e888f5b4c` follows actual
+desktop/mobile review of every declared feature/window. It balances navigation,
+makes options readable, aligns mixed Compare results and Saved/palette/style
+actions, and gives complete phone selection images intrinsic full-width tracks.
+Matching independent wallpaper/foreground compositing preserves transparent
+corners and original cloth across backing settings. No garment raster,
+editorial, rating, private-photo or inventory identity changes.
+
+Build/92 domains and one complete 173-case production Edge invocation pass
+in 902.302s, with no failures, skips, flakes or retries. The fresh
+[release receipt](releases/alignment-7660dd1.json) binds 76 source files and
+685 artifact hashes. Strict native captures retain default pixel density:
+dark 210 frames/192 close pairs/2.292 peak, light 212/196/3.875, 1280x627.
+The earlier 169/173, 171/173 and changed-input stopped runs remain historical,
+not stitched qualification. 682 existing artifact resources are unchanged.
+
+The protected localhost keeps its running server. Resources arrive before an
+atomic entry switch; all 685 files match and 52 historical paths remain available.
+The actual HTTP entry matches the candidate. All 13 selected actual-local
+disposable-context journeys pass in 241.567s, with zero failures/skips/flakes
+or root errors. Exact public deployment/readback is the next separate boundary.
+The original hosted native sampler remains unchanged and unqualified by this
+local receipt. 39 reviewed contact sheets are agent visual evidence, not human
+acceptance, all-hardware proof or a renewed frozen book/journal edition.
+
 ## 20 December: warm-sand garment and outlined products deployed
 
 Application `3de92232fc77d0b3d8e4c6d7e5bfa75722595a9a` adds the owned

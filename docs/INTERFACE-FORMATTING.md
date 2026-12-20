@@ -217,3 +217,17 @@ Neither the original raster nor its alpha changes. The correction preserves the
 gradient, grain, Perlin, opacity controls and all existing optical thresholds.
 It is not a claim about every GPU or a qualification of the original hosted
 sampler. A fresh complete source-bound invocation remains necessary.
+
+### Exact final qualification
+
+Application 7660dd1 passes one complete 173-case production Edge invocation
+in 902.302s, with zero failures/skips/flakes/retries and no root runner errors.
+Build/92 domains also pass. The fresh receipt binds 76 normalized source hashes
+and 685 artifact hashes; 682 older artifact resources are unchanged.
+Strict default-density native wallpaper captures pass: dark 192 close pairs
+with 2.292 peak, light 196 with 3.875, both 1280x627. No threshold changes.
+The protected localhost retains its server and 52 historical URLs while all 685
+candidate files and the actual HTTP entry match. All 13 selected actual-local
+journeys pass in 241.567s, with zero failures/skips/flakes or root errors.
+Public journeys and deployment are still separate at this checkpoint; the original
+hosted sampler and human appearance acceptance are not renewed.
