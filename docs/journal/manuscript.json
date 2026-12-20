@@ -3,11 +3,11 @@
   "title": "A wardrobe, not a shopping list",
   "subtitle": "From a fitting room to a single-screen wardrobe",
   "author": "Valet de chambre development notebook",
-  "edition": "v89-a-box-is-not-a-line",
+  "edition": "v90-the-pixels-had-to-agree",
   "audience": "private-local",
   "displayOffset": "+05:30",
-  "cutoff": "2026-12-20T23:06:47.086754+05:30",
-  "scopeNote": "The eighty-ninth maintained source has105 scenes, preserving all104 earlier scenes unchanged. The new scene follows the renewed whole-interface visual review, actual misalignment despite passing outer bounds, failed specificity-only mobile repair, nonparticipating Compare subgrid, capture readiness and final native style-card correction. Build92 domains, four focused cases, three decoded visual journeys and two final style journeys pass. Final complete qualification and publication remain separate pending receipts at this cutoff. Preserve photographs, private state, human acceptance, original hosted wallpaper limits and blocked shared context publication. No new frozen edition is claimed.",
+  "cutoff": "2026-12-20T23:29:14.4442300+05:30",
+  "scopeNote": "The ninetieth maintained source has106 scenes, preserving all105 earlier scenes unchanged. The new scene follows the final171/173 failure, equal coordinates but different composited grain, the first foreground-pixel regression and separate foreground boundary. Build92 domains and both focused native cases pass without changing thresholds. Complete source-bound qualification and public delivery remain pending at this cutoff. Preserve photographs, private state, human acceptance, original hosted wallpaper limits and blocked shared context publication. No new frozen edition is claimed.",
   "sources": [
     {"id": "visual-alignment-review", "path": "docs/INTERFACE-FORMATTING.md", "description": "Actual renewed desktop/mobile feature/window inspection, geometry-versus-visual alignment, seven layout-owner corrections, first169/173 result, final native capture readiness and separate complete qualification/publication."},
     {"id": "garment-complete-delivery", "path": "docs/CURRENT-RELEASE.md", "description": "Actual native-discovery correction, source3de9223/full173/685-file qualification, protected localhost promotion, successful Pages50648262988 and exact public/library readback, with independent hosted/optical limits."},
@@ -80,6 +80,7 @@
     {"id": "layered", "path": "docs/LAYERED-COLLECTION.md", "description": "Three owned textured tops, layered styling, actual source/mask attempts, capacity fixes, future casting and bounded qualification."}
   ],
   "coverage": [
+    {"sourceId": "visual-alignment-review", "locator": "Equal coordinates do not guarantee equal painted texture", "entryIds": ["vdc-the-pixels-had-to-agree"], "note": "Preserve171/173 and the pre-context Edge exit without inventing its cause. Direct native probes distinguish wallpaper-copy and foreground compositing; the first copy-only correction fails the unchanged cloth gate. Both focused cases and92 domains pass after independent foreground compositing. Complete qualification/public delivery remain pending at this cutoff; no source raster, optical threshold or human approval changes."},
     {"sourceId": "visual-alignment-review", "locator": "20 December: visual review, not just a bounds census; workstream76; bookS108", "entryIds": ["vdc-a-box-is-not-a-line"], "note": "The owner requests no questions and public-site review. Include actual native visual scope, selector-only failure, zero-height track, containment preventing subgrid and decoding before painted captures. Complete final source-bound delivery remains pending at the scene cutoff; no invented approval or image failure."},
     {"sourceId": "garment-complete-delivery", "locator": "20 December: warm-sand garment and outlined products deployed; workstream75; bookS107", "entryIds": ["vdc-the-instruction-had-to-work-too"], "note": "Actual closeout evidence21:56:16.876389+05:30. Preserve the CRLF mirror rejection, malformed YAML despite zero-exit/hash validation, first153/173 fixtures/cadence failures, corrected full173, stale PID now conhost, actual local/public journeys and hashes, exact Pages/library publication and unchanged hosted-native failure. No invented owner acceptance, automatic host reload, private reference publication or frozen-edition renewal."},
     {"sourceId": "garment-white-contours", "locator": "20 December smooth white contours, actual review; workstream75; bookS106", "entryIds": ["vdc-the-outline-belongs-to-the-shirt"], "note": "Exact20:20:58.559+05:30 request and supplied jagged-edge example. Preserve the earlier mistaken quota claim, successful actual image tools, all-six-reference/16-product review, offline alpha-only correction and separate pending qualification/delivery. Older102 scenes remain unchanged."},
@@ -177,6 +178,18 @@
     {"sourceId": "layered", "locator": "What changed; images and actual attempts; state and capacity; qualification; publication", "entryIds": ["vdc-layered-live", "vdc-layered-collection"], "note": "Include unknown new sizes, inner/outer ownership distinction, four actual generation calls, lost brown sleeves, dark chroma holes, corrected fixtures, enlarged private capacities, new model preference, local qualification and later exact-source publication. Preserve the earlier entry's uncertainty and distinguish owner acceptance."}
   ],
   "entries": [
+    {
+      "id": "vdc-the-pixels-had-to-agree",
+      "when": "2026-12-20T23:29:14.4442300+05:30",
+      "heading": "The pixels had to agree",
+      "paragraphs": [
+        "The aligned cards were not yet a delivered website. The final complete run passed171 of173 cases, including the reviewed layout changes, but a transparent garment corner differed from the wallpaper by four units where the existing test allowed three. A later Edge context failed before opening. That process log was retained without claiming a cause.",
+        "The corner looked like a geometry problem until a direct probe measured both fields at the same viewport origin and dimensions. Their grain pixels still differed. The main wallpaper already had its own composited boundary; the garment-window copy did not. Giving the copy that same boundary made the sampled corner channels identical in both themes. Removing the grain or widening the test would have avoided the question rather than answered it.",
+        "The first repair then failed another part of the same test. An opaque cloth pixel changed by two units when its backing disappeared. Separately compositing the photograph preserved the original cloth sample through clear, half and opaque backing while retaining identical corner samples. The original product bytes and alpha were untouched. Build92 domain tests and both focused native journeys passed, including the explicit missing-image and blocked-storage case. A fresh complete invocation and public delivery still had to follow; the earlier171-case result was not stitched into a qualification."
+      ],
+      "evidence": [{"sourceId": "visual-alignment-review", "locator": "Equal coordinates do not guarantee equal painted texture"}],
+      "capabilities": [{"state": "verified", "text": "Native corner and unchanged-cloth checks pass after matching independent compositing boundaries; full source-bound publication is pending."}]
+    },
     {
       "id": "vdc-a-box-is-not-a-line",
       "when": "2026-12-20T23:06:47.086754+05:30",

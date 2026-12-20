@@ -30,6 +30,7 @@
 .editorial-ui .image-frame.garment-product,
 .editorial-ui #selected-look .image-frame.garment-product { background: transparent; }
 .editorial-ui .garment-product { position: relative; isolation: isolate; overflow: hidden; }
+.editorial-ui .garment-product img { transform: translateZ(0); }
 .editorial-ui .garment-product::before {
   content: "";
   position: absolute;

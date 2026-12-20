@@ -2105,3 +2105,13 @@ side-level size containment prevented subgrid participation even though the
 stylesheet and browser syntax supported it. Move that containment to the
 descendant that actually owns the container query, then verify native output.
 [Return to CH05-Q03.](#ch05-q03)
+
+The follow-up adds a paint boundary to the same debugging route. Equal
+viewport coordinates still produced different random-grain pixels between
+the main wallpaper and a garment-window copy. A controlled change gave the
+copy the main field's existing compositing transform and made the sampled
+channels identical. The cloth gate then caught a two-unit foreground change;
+giving the unchanged image its own boundary preserved that sample across
+the backing settings. Both focused cases passed. Retain the three-unit gate and full qualification rather
+than weakening the bound or calling a sometimes-passing sample sufficient.
+This result is narrower than a browser-internal diagnosis or every-GPU proof.

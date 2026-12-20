@@ -199,3 +199,21 @@ inspected sheets. Failed editorials still show their explicit failure instead
 of silently falling back to another image. Private captures remain ignored;
 human appearance acceptance and the historical hosted wallpaper sampler are
 not renewed by this alignment review.
+
+### Equal coordinates do not guarantee equal painted texture
+
+The next complete invocation passes 171/173: the corner check again finds four
+units against the unchanged three-unit bound, followed by an Edge exit before
+a later context opens. That process exit does not establish a runtime defect.
+A direct native probe finds the garment-window field and main wallpaper both
+at 0,0 with equal viewport dimensions, yet their sampled textures differ.
+The main field is already composited with `translateZ(0)`; its copy is not.
+Applying the same boundary to the copy makes all nine sampled channels exactly
+equal in both themes in that controlled probe. The focused test then catches
+a two-unit change in an opaque cloth sample when the backing is removed.
+Compositing the foreground image separately preserves its original sample
+through all three backing settings while retaining exact corner matches.
+Neither the original raster nor its alpha changes. The correction preserves the
+gradient, grain, Perlin, opacity controls and all existing optical thresholds.
+It is not a claim about every GPU or a qualification of the original hosted
+sampler. A fresh complete source-bound invocation remains necessary.

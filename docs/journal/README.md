@@ -5,14 +5,20 @@ It preserves the actual brief, attempts, failures, decisions and limits as a
 readable project story for later video-script research.
 
 Canonical editable input: [manuscript.json](manuscript.json).
-The current source is **v89-a-box-is-not-a-line**, with105 scenes.
-The newest scene follows the whole-interface visual review, real alignment
+The current source is **v90-the-pixels-had-to-agree**, with106 scenes.
+The newest scene follows the retained171/173 result, equal coordinates with
+different painted grain, the copy-only foreground regression and separate
+compositing of the unchanged photograph. Both focused cases pass; complete
+source-bound qualification and public delivery remain pending at its cutoff.
+All105 earlier scenes and frozen editions remain unchanged.
+The preceding source is **v89-a-box-is-not-a-line**, with105 scenes.
+That scene follows the whole-interface visual review, real alignment
 defects despite passing outer bounds, intrinsic phone tracks, Compare subgrid
 containment and decoded-image capture readiness. Its cutoff preserves the
 pending complete final qualification/publication boundary. All104 earlier
 scenes and frozen editions remain unchanged.
 The preceding source is **v88-the-instruction-had-to-work-too**, with104 scenes.
-The newest scene follows the rejected CRLF mirror and malformed YAML that
+That preceding scene follows the rejected CRLF mirror and malformed YAML that
 hid the skill despite passing hash/link validation. Corrected full173
 qualification, actual localhost ownership checks and Pages/library delivery
 close their own boundaries; original hosted wallpaper and shared context
