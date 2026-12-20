@@ -6,7 +6,15 @@ Read [the last reviewed offline HTML edition](editions/v2-magazine/index.html) o
 [printable PDF](editions/v2-magazine/wardrobe-engineering.pdf). The
 [original V1 edition](editions/v1-reviewed/index.html) remains unchanged.
 
-The latest maintained-source addition in Chapter5/S106 explains smooth white
+The latest maintained-source addition in Chapter5/S107 follows a correct hash
+to an unusable YAML description, requires native catalogue discovery and
+separates immutable source/artifact qualification from actual public delivery.
+Its changed-condition question and explained answer distinguish a zero command
+exit from the exact enabled entry. Build92/full173, exact685-file Pages
+qualification, three actual-local/three actual-public journeys and24 resource
+hashes are bounded evidence, not owner approval or renewed frozen editions.
+
+The preceding maintained-source addition in Chapter5/S106 explains smooth white
 garment contours as a presentation layer, not garment piping. Sixteen reviewed
 product derivatives use rounded alpha regularisation and soft object shadows,
 while original rasters, private photographs, exact boards and exports retain

@@ -163,3 +163,44 @@ The skill also records the owner's future pose direction: extravagant,
 surprising, sometimes funny or wildly theatrical, while preserving readable
 clothing, plausible anatomy, distinct full-body poses and complete faces/shoes.
 Unrated outfits still receive templates and metadata, not new editorials.
+
+## 20 December: complete source-bound delivery
+
+The warm-sand shirt is now incorporated and delivered, not just staged.
+Inventory has16 garments; All Outfits has195 ordered groups and250 styling
+variants. The new shirt contributes40 groups/45 variants and45 independently
+authored assessments. No new unrated model editorial is generated.
+
+Build/92 domains and one complete173-case production Edge run pass, with no
+retries/skips/flakes. The first153/173 run remains recorded: stale inventory
+counts and image paths, an attempted theme click behind a modal dialog, and
+two insufficient-cadence captures. Corrected fixtures preserve their assertions.
+The final unchanged painted gates pass at default density: dark151 close
+pairs/2.46 peak, light127/4.25, against the existing80-pair/12-unit limits.
+
+Application3de9223 is bound to76 source hashes and685 artifact hashes.
+Resources precede an atomic localhost entry switch, preserving50 older paths.
+The stale PID is now an unrelated console host, with no5173 listener or HTTP
+response; it is not restarted or stopped. A separate qualified instance serves
+the existing stable directory. Three actual-local journeys and24 HTTP hashes
+pass. The owner's browser and private storage are not driven.
+
+Exact [Pages50648262988](https://github.com/Zanark/Valet-de-chambre/actions/runs/50648262988)
+uses workflow5cb11ed to rebuild3de9223, rerun92 domains and verify all685
+artifact hashes before deployment. Three actual-public journeys and24 HTTPS
+hashes pass, including every outlined garment, the new product sources and
+manifests, entry and bundles. This is bounded public qualification, not a
+full173-case public invocation or owner appearance acceptance.
+
+Native Copilot discovery exposed invalid unquoted YAML in the skill even
+though hash/link checks passed and its listing returned zero. The folded
+description now produces the exact enabled project entry. Canonical library
+main17a6847 preserves four exact Git blobs from websitef550ae7, with42
+definitions,12 portability tests and508 intended public files verified.
+Current-host reload and canonical source publication remain distinct.
+
+The original hosted-native gate is unchanged:50648263074 captures251/250
+frames but zero admissible close pairs. Earlier actual-public wallpaper
+failures remain independent; the manual route does not claim those passed.
+Private references and review sheets stay ignored. Frozen books/journals and
+human acceptance are not renewed.

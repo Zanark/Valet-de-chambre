@@ -5,8 +5,15 @@ It preserves the actual brief, attempts, failures, decisions and limits as a
 readable project story for later video-script research.
 
 Canonical editable input: [manuscript.json](manuscript.json).
-The current source is **v87-the-outline-belongs-to-the-shirt**, with103 scenes.
-The newest scene follows the owner's rejected jagged outline, round silhouette
+The current source is **v88-the-instruction-had-to-work-too**, with104 scenes.
+The newest scene follows the rejected CRLF mirror and malformed YAML that
+hid the skill despite passing hash/link validation. Corrected full173
+qualification, actual localhost ownership checks and Pages/library delivery
+close their own boundaries; original hosted wallpaper and shared context
+publication remain separate. All103 earlier scenes and frozen editions stay
+unchanged.
+The preceding v87 source had103 scenes.
+That preceding scene follows the owner's rejected jagged outline, round silhouette
 regularisation and whole-object shadow. It records actual review of all sixteen
 products and the complete sand garment on both backgrounds, without claiming
 owner acceptance, exact construction or completed deployment. Earlier frozen

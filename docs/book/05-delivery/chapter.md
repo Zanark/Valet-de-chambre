@@ -40,6 +40,8 @@ a failure; a model photograph or another shirt would be a misleading repair.
 Domain hash checks establish byte identity. Native browser decoding establishes
 usable image data. Actual light/dark review establishes the contour's appearance;
 none of those checks establishes exact fit, colour calibration or owner approval.
+The complete16-product review and source-bound delivery are recorded separately
+in S106/S107.
 
 Six supplied views can describe one shirt, not six inventory entries. The
 warm-sand onboarding candidate demonstrates why that identity decision comes
@@ -77,7 +79,8 @@ Unrated combinations use existing style/hem photographs recoloured inside
 garment masks; an exact existing editorial still wins over a template. A
 required product raster, however, must itself be visually qualified. Preserved
 alpha and a successful decode are useful checks, not evidence of garment
-fidelity. The current private product candidate has not passed that review.
+fidelity. At the earlier recovery checkpoint, the private product candidate
+had not passed that review; S106 records the later complete inspection.
 
 Now change the condition: suppose the next six views are merely more
 photographs of the already owned white half sleeve. Do we add forty sets?
@@ -85,15 +88,67 @@ No. Resolve the existing garment first, record any justified correction and
 leave its identity and historical white-reference decoding intact. More
 pictures do not establish another physical garment.
 
-The old qualified manual release is deliberately pinned to e125162. Running
+At that checkpoint the old qualified manual release is pinned to e125162. Running
 it unchanged after this addition would rebuild the old wardrobe, even if the
 run were green. A changed application needs fresh qualification of its exact
 source and artifact, plus real new-asset readback. The existing wallpaper
 optical failures remain open independently. Publishing the workflow in
 skill-library is another delivery, not proof that the new shirt reached the
-website. The candidate remains incomplete at this checkpoint. [S104, S105]
+website. The candidate remains incomplete at that checkpoint. [S104, S105]
 
-## An explicit release can reuse a complete local qualification
+### A correct hash can describe an invisible skill
+
+The next check must use the consuming tool. The copied instruction and its
+links pass the library validator, but native `copilot skill list --json` omits
+the garment skill. Its description contains an unquoted colon followed by a
+space: YAML treats that as a mapping boundary. The CLI reports the parser
+failure on stderr yet returns zero with the remaining skills.
+
+A folded description preserves the sentence as one string:
+
+```yaml
+name: add-wardrobe-garment
+description: >-
+  Add one owned garment: verify its actual delivery.
+```
+
+Assert the exact project entry, enabled state and expected directory, not only
+the command's exit code. Then copy canonical committed Git blobs into the
+library and bind their real source commit/hash. A CRLF working-copy mirror can
+have different bytes; successful link checks establish neither canonical byte
+identity nor frontmatter parsing. Catalogue discovery also does not reload an
+already-running host. [S107]
+
+<a id="ch05-q04"></a>
+**CH05-Q04.** The file hash matches and the CLI returns zero, but the new skill
+is absent from its JSON. Is onboarding instruction delivery verified?
+[Try before reading the explanation.](#ch05-a04)
+
+### Close each delivery boundary with its own evidence
+
+The completed garment candidate passes92 domains and one full173-case Edge
+invocation. Its immutable3de9223 receipt has76 source hashes and685 artifact
+hashes. Manual workflow5cb11ed rebuilds that exact source, restores only reviewed
+source-equivalent text line endings and verifies every output before Pages
+50648262988 deploys. The old170/666 receipt is retained, not relabelled.
+
+Three actual-local and three actual-public journeys verify the new inventory,
+separate hems, layered template, matched frames and exact export.24 fetched
+resources include all16 outlined products, the new sources/manifests and actual
+entry/bundles. Library publication has its own four-file source binding and
+508-file portable snapshot. The original hosted-native capture failure and
+older actual-public wallpaper failures remain separate. This evidence proves
+the named delivery scope, not owner appearance approval or a new frozen book.
+[S107]
+
+<a id="ch05-a04"></a>
+**CH05-A04.** No. A hash identifies bytes, and zero may mean that listing the
+other skills succeeded. Inspect the parser diagnostic and require the exact
+enabled project entry. On retry, change the YAML encoding rather than removing
+the discovery assertion or fixing unrelated personal skills.
+[Return to CH05-Q04.](#ch05-q04)
+
+## Historical: an explicit release can reuse a complete local qualification
 
 The renewed request is simply to deploy. The corrected application has already
 passed all 170 production-browser cases in one default-density Edge invocation,

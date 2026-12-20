@@ -1,6 +1,6 @@
 # One garment, complete workflow
 
-Status: IN_PROGRESS
+Status: DONE
 Issue: https://github.com/Zanark/Valet-de-chambre/issues/74
 Project: https://github.com/users/Zanark/projects/22
 Project item: PVTI_lAHOAe2wCs4Bv-E2zhTPUDA
@@ -16,10 +16,10 @@ Tasks:
 - [x] Prepare a code-derived photographic garment-only product with authentic source/hash; no private photo upload or invented ownership.
 - [x] Inspect all six supplied references, promote the reviewed approximate opaque/transparent product and truthful provenance/revisions.
 - [x] Correct jagged outlines with silhouette regularisation and round white contours; add soft whole-object shadows across sixteen reviewed products, retaining original rasters and private overrides.
-- [ ] Pass build, full domain and full browser gates; exercise new UI/private/exports and measure actual growth.
-- [ ] Qualify a fresh source/artifact, update protected localhost safely, publish and read back the new website assets.
-- [ ] Publish and verify exact canonical skill-library support bytes, registration, discovery, installer and portable payload.
-- [ ] Maintain issue/Project backlinks, book/source register, separate newest-first journal and owned continuity.
+- [x] Pass build, full domain and full browser gates; exercise new UI/private/exports and measure actual growth.
+- [x] Qualify a fresh source/artifact, update protected localhost safely, publish and read back the new website assets.
+- [x] Publish and verify exact canonical skill-library support bytes, registration, discovery, installer and portable payload.
+- [x] Maintain issue/Project backlinks, book/source register, separate newest-first journal and owned continuity.
 Acceptance criteria:
 - Exactly one new garment; forty new ordered combinations and forty-five exact variants, with no missing/unexpected new owned identities.
 - All required product assets visually qualified; exact photographic bases, authored assessments and private/export routes work.
@@ -30,9 +30,15 @@ Completion evidence:
 - Local candidate uses sand-half-sleeve/warm-sand. Three new domain regressions cover exact sets, scores/templates and private/export records.
 - All six supplied photographs and full opaque/transparent sand products inspected. Sixteen final outlined products reviewed on a dark contact sheet and full sand product on light/dark backgrounds after the owner's first-outline rejection.
 - Actual image tools succeed. The earlier numerical allowance blocker was unverified; the skill now distinguishes real errors from the owner's review-scope guideline.
-- Current build and92 domain tests pass. Full production Edge invocation is running against an isolated candidate; original source rasters/revisions remain identical.
+- Build/92 domains and all173 distinct production Edge cases pass in912.548s, without retries/skips/flakes. Preserve the first153/173 run, stale count/path fixtures, modal-theme mistake and insufficient-cadence captures.
+- Source3de9223 has76 source hashes and685 exact artifact hashes. Full default-density captures pass: dark202 frames/151 close pairs/2.46 peak, light189/127/4.25.
+- Protected local resources are promoted before an atomic entry switch, retaining50 older paths. The old PID is now unrelated conhost and no5173 server responds; a separate qualified instance is started without restarting another process. Three actual-local cases and24 HTTP hashes pass.
+- Workflow5cb11ed/Pages50648262988 rebuilds exact3de9223, passes92 domains and all685 hashes, then deploys. Three actual-public cases and24 exact HTTPS resources pass, including all16 outlined products, new sources/manifests and entry/bundles.
+- Canonical skill-library main17a6847 retains exact four-file source binding to websitef550ae7;42-definition/12-test/508-file qualification and remote readback pass. Native discovery catches and fixes invalid YAML that hash/link validation missed; the exact enabled project entry is verified.
 - New product images preserve approximate geometry/fabric; crossed/V stitching and tiny side tag are not exact construction reproductions.
 - Existing wallpaper actual-public21/24 result and open workstream74 remain separate; no weaker gate or hidden failure.
-- No new garment deployment or end-to-end acceptance is claimed.
+- The unchanged hosted-native run50648263074 has251/250 frames but zero admissible close pairs; its failure is not hidden or called a successful optical check. The explicit manual gate retains all strict local requirements.
+- End-to-end technical delivery is verified; owner appearance acceptance, older wallpaper optical acceptance, fresh frozen editions and shared context publication are separate. The latter remains blocked; no context or private reference is packaged.
 Completion log:
 - 2026-12-20 - Began the owner's explicit six-photo/one-shirt regression and complete skill-library refresh. Corrected new test-harness assumptions and current-count fixtures; retained missing-product failures rather than accepting a placeholder.
+- 2026-12-20 - Completed reviewed contours/shadows, native skill discovery, full source-bound qualification, actual localhost/Pages journeys and hashes, both repository publications and maintained evidence. Preserve unrelated showcase/context-mesh work and original private/photographic records.

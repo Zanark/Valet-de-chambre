@@ -1,5 +1,42 @@
 # Current release and historical README qualification
 
+## 20 December: warm-sand garment and outlined products deployed
+
+Application `3de92232fc77d0b3d8e4c6d7e5bfa75722595a9a` adds the owned
+warm-sand oversized half sleeve and routes all16 default product references
+through reviewed rounded white contours and soft whole-object shadows.
+Original rasters, private photo overrides and57 existing model editorials
+remain separate. All Outfits now has195 ordered groups/250 styling variants;
+the new item contributes40 groups/45 variants without generating unrated art.
+
+Build/92 domains and one complete173-case Edge run pass in912.548s, with no
+retries/skips/flakes. The fresh receipt binds76 source files and685 artifact
+hashes; unchanged strict default-density captures pass in both themes.
+Workflow `5cb11ed` and exact
+[Pages50648262988](https://github.com/Zanark/Valet-de-chambre/actions/runs/50648262988)
+rebuild the immutable source, rerun92 domains and verify every artifact hash
+before successful build/deploy.32 static text inputs retain their exact
+qualified line endings; substantive differences remain errors.
+
+Three actual-local and three actual-public journeys pass.24 HTTP/HTTPS
+resources independently match, including all16 outlined products, the new
+product sources/manifests, entry and bundles. Local promotion copies resources
+before the atomic entry and retains50 older paths. The old PID has become an
+unrelated console host and no server is listening; a new qualified instance
+starts without stopping/restarting it or driving the owner's browser.
+
+Canonical skill-library main `17a6847` and four remote support blobs are
+verified against website `f550ae7`. Native discovery corrects invalid YAML
+that hash/link validation missed;42 definitions,12 portability tests and508
+intended payload files pass.
+
+The original hosted-native run50648263074 still fails:251/250 captured frames
+have zero admissible close pairs. No threshold, pixel density or retry policy
+is weakened. Older wallpaper optical acceptance remains open independently.
+This is exact source/artifact delivery and bounded public behavior, not full
+public173, every-hardware flicker proof, human image approval or renewed frozen
+documentation editions.
+
 ## 20 December: Qualified wallpaper build deployed; live checks remain open
 
 The renewed owner request is to deploy. The manual
