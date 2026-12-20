@@ -9,6 +9,17 @@ Tasks:
 Acceptance criteria: Evidence and human approval stay separate.
 Completion evidence: This ledger is perpetual, excluded from feature issue sync.
 Completion log:
+- 2026-12-20,06:26:46.0255792+05:30 - Strict test-only JPEG decoding
+ rejects malformed captures rather than repairing them. Fresh Chromium
+ pair passes79.994s/peaks2.83/3.33; exact old-host control rejects20.81/
+ 35.88 with168/218 close pairs. Single pinned dev dependency only.
+- 2026-12-20,06:22:25.4629390+05:30 - Source642d33f passes89/full170
+ Edge870.376s, lossless1.85/3.04; protected666-file switch preserves712
+ resources/31620. Actual24 local157.838s pass. Hosted50558650493 rejects
+ PNG capture/decode/168 pass20.0m/deploy skipped. Native95-quality JPEG/
+ test-only Node decoding passes exact two cases in both browsers without
+ changing count/viewport/time/12-unit limits. Restored old-host control
+ fails101.56/102.42. Fresh full/native hosted/public gates remain pending.
 - 2026-12-20,05:47:13.5352767+05:30 - First complete leaf source9c1f840
  passes169/170888.243s, including both painted cases. Remaining
  garment-corner fixture compares unanimated parents/searches no descendants.

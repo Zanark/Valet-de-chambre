@@ -828,6 +828,11 @@ CSS gradients need no wallpaper image or repeating texture, and the paint
 does not animate. Their purpose is gentle colour variation through the tint,
 not fine detail competing with the clothes.
 
+This is the initial static S54 background, not the current animated wallpaper.
+The later [painted-leaf boundary](../05-delivery/chapter.md#q5-palette-leaf)
+keeps its host inside the isolated issue, before the main content, with palette
+interpolation on the gradient rather than texture siblings. [S99]
+
 The fixed ambient layer is noninteractive and behind the isolated issue
 shell. Its scope is the interior interface: the separately blurred butler
 entrance keeps its own photographic surround. One backdrop filter belongs

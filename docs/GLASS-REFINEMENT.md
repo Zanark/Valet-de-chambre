@@ -107,8 +107,31 @@ That exact case then passes in disposable Edge12.922s and CI-compatible
 Chromium13.820s. Superseded hosted50557370213 is cancelled; a new complete
 qualification and exact hosted/public delivery remain necessary.
 
-Four small exposed-background patches are now sampled from lossless PNG screencast
-frames; the earlier JPEG observations remain history. The unchanged limit allows gradual palette movement;
+The next exact source642d33f passes all170 Edge cases together870.376s.
+Its lossless dark/light captures contain201/205 frames,163/172 close pairs,
+peaks1.85/3.04. At06:05:19.045273+05:30, all666 candidate files are promoted
+asset-first, preserving712 old resources and node31620/exact start.
+All24 actual-local glass/template/corner cases pass157.838s.
+Hosted50558650493 nevertheless rejects PNG instrumentation: dark has zero
+qualifying adjacent pairs; light times out while decoding at90s. Its other168
+cases pass20.0m and deployment is skipped. Neither is a measured wallpaper jump.
+
+Use native95-quality JPEG capture and decode every frame in the Node test
+process, outside the browser renderer. This avoids large browser-evaluation
+messages and renderer bitmap work, while preserving1280x700 capture bounds,
+the2552x1250 viewport, native timestamps, every-frame collection, four patches,
+more than80 pairs within100ms and the12-unit limit. Timestamp closeness uses
+absolute difference because delivered metadata can reverse by a few milliseconds.
+The exact cases pass Edge58.381s/Chromium74.417s with peaks2.88/3.21 and2.06/2.83.
+Restoring pre-fix host palette ownership/stacking in the same test fails101.56/
+102.42, with353/365 close pairs. The test-only decoder changes no browser runtime.
+Fresh complete and hosted/public gates still remain; keep the lossless evidence.
+Strict decoding disables tolerant JPEG repair: the fresh Chromium pair passes
+79.994s at2.83/3.33, and its exact old-host control still fails20.81/35.88,
+with168/218 close pairs. Malformed frame data fails rather than being repaired.
+
+Four small exposed-background patches are sampled from actual native screencast
+frames; lossless PNG and earlier JPEG observations remain history. The unchanged limit allows gradual palette movement and compression variation;
 it is not a whole-screen perceptual metric, an FPS promise or qualification of
 every GPU. The existing material, texture, readiness, reduced-motion,
 reduced-transparency and forced-colour checks remain independent. Workstream 74

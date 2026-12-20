@@ -85,6 +85,25 @@ The exact case then passes in both Edge and CI-compatible Chromium. These
 focused results repair the missed contract; they do not turn169/170 into a
 complete release or replace a fresh full invocation.
 
+The revised complete source passes170/170 in870.376s, and an asset-first
+localhost promotion preserves712 old resources and the running process.
+All24 actual-local glass/template/corner cases pass. Hosted qualification still
+rejects the instrumentation: PNG yields no close pairs in dark, and light
+times out in browser decoding. Its other168 cases pass; deployment is skipped.
+Zero samples cannot establish continuous painting or prove a wallpaper defect.
+
+Keep the same scene, native frame timestamps and every-frame capture, but use
+95-quality JPEG encoding and decode every frame in Node rather than the renderer.
+The viewport,1280x700 capture bounds, four patches,100ms/80-pair requirements and
+12-unit limit remain. Absolute timestamp difference accommodates small metadata
+reversals without admitting distant pairs. Both cases pass in Edge and Chromium.
+Restore the pre-fix host palette/stacking in the same fixture: it still rejects
+101.56/102.42-unit jumps, so the new transport has not made the old defect pass.
+The decoder is a test-only dependency; the application's material does not change.
+Disable tolerant JPEG repair as well: malformed captures must fail explicitly.
+The fresh strict pair passes while its old-host control still fails20.81/35.88.
+Fresh complete/hosted/public checks remain a separate gate.
+
 <a id="q5-palette-leaf"></a>
 **Predict [q5-palette-leaf]:** Interpolation moves from the host to its gradient
 pseudo-element. Why can an unchanged parent animation lookup report no transition,
@@ -103,8 +122,9 @@ static parent-value assertion.
 The regression decodes actual screencast frames and averages four small
 exposed-background patches. Closely spaced frames must change by less than
 12 RGB units, with more than 80 valid adjacent pairs. A missing timestamp is an
-error, not an excuse to drop a troublesome frame. Current sampling uses lossless
-PNG; earlier JPEG observations stay historical. Gradual palette changes remain
+error, not an excuse to drop a troublesome frame. Current sampling decodes native
+95-quality JPEG in Node; lossless PNG remains independent local evidence.
+Gradual palette changes and compression variation remain
 possible, so this is a bounded continuity check rather
 than a perceptual score or a promise about every browser and GPU.
 
@@ -810,7 +830,8 @@ override, error and exact-editorial tests check different promises.
 
 What does “synchronized” mean when the user can see every intermediate frame?
 VALET paints matching wallpaper inside transparent garment cards. The main
-field owns the colour transition; its windows copy that transition rather than
+field's gradient leaf now owns the colour transition; its windows copy that
+same pseudo-element target rather than
 animate inherited properties on the entire interface. Geometry can wait for
 one requested frame. A palette copy cannot always wait that long. [S80]
 
@@ -824,8 +845,8 @@ the owner has seen the flash.
 ```mermaid
 flowchart TD
   A[Preview publishes new palette targets] --> B[Settings mutation callback before paint]
-  B --> C[Read actual source transitions]
-  C --> D[Copy keyframes with held current time and fill]
+  B --> C[Read actual gradient-leaf transitions]
+  C --> D[Copy keyframes and pseudo-element target with held time and fill]
   D --> E[Paint matching interpolated fields]
   B --> F[Request batched geometry update]
   F --> G[Align existing and newly created windows]
@@ -1154,8 +1175,9 @@ against0.932 on the prior build, and the full run had four timeouts among119
 cases. That failed attempt matters: one animation is not necessarily cheaper
 when its changing properties inherit through a large tree. [S74]
 
-The shell now publishes static targets. Colours transition on the original
-wallpaper; visible fields copy the source transition's actual keyframes,
+The shell publishes static targets. The S74 release put colour transitions on
+the original wallpaper; S99 narrows that ownership to its gradient leaf.
+Visible fields copy the source transition's actual pseudo-element target, keyframes,
 timing and clock. New windows also adopt the existing drift clock rather than
 starting an independent54-second cycle. A separate local observation measured
 1.217 seconds of style recalculation, not a universal performance guarantee.

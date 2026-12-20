@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
+import jpeg from 'jpeg-js';
 import { bounds, choosePieces, click, enter, openOptions, screen, setTheme } from './viewport-helpers';
 
 async function material(page: Page) {
@@ -299,7 +300,7 @@ for (const theme of ['dark', 'light'] as const) test(`painted wallpaper stays co
     acknowledgements.push(session.send('Page.screencastFrameAck', { sessionId: frame.sessionId }));
   });
   await session.send('Page.startScreencast', {
-    format: 'png', maxWidth: 1280, maxHeight: 700, everyNthFrame: 1,
+    format: 'jpeg', quality: 95, maxWidth: 1280, maxHeight: 700, everyNthFrame: 1,
   });
   try {
     for (const top of ['white-tee', 'red-tee', 'lilac-tee', 'charcoal-tee', 'sand-tee']) {
@@ -311,43 +312,24 @@ for (const theme of ['dark', 'light'] as const) test(`painted wallpaper stays co
     await session.send('Page.stopScreencast');
     await Promise.all(acknowledgements);
   }
-  const samples: { timestamp: number; colours: number[]; width: number; height: number }[] = [];
-  // Keep lossless-frame batches below the DevTools pipe's 100MiB message limit.
-  for (let offset = 0; offset < frames.length; offset += 16) {
-    const batch = await page.evaluate(async frames => {
-      const canvas = document.createElement('canvas');
-      const context = canvas.getContext('2d')!;
-      const result: { timestamp: number; colours: number[]; width: number; height: number }[] = [];
-      for (const frame of frames) {
-        if (frame.timestamp === undefined) throw new Error('Painted frame has no capture timestamp');
-        const blob = await (await fetch(`data:image/png;base64,${frame.data}`)).blob();
-        const image = await createImageBitmap(blob);
-        try {
-          if (canvas.width !== image.width) canvas.width = image.width;
-          if (canvas.height !== image.height) canvas.height = image.height;
-          context.drawImage(image, 0, 0);
-          const colours = [100, 250, 400, 550].flatMap(y => {
-            const pixels = context.getImageData(2, y, 4, 12).data;
-            return [0, 1, 2].map(channel => {
-              let sum = 0;
-              for (let index = channel; index < pixels.length; index += 4) sum += pixels[index]!;
-              return sum / 48;
-            });
-          });
-          result.push({ timestamp: frame.timestamp, colours, width: image.width, height: image.height });
-        } finally {
-          image.close();
-        }
+  // Fast capture preserves adjacent frames; decode outside the browser's renderer.
+  const samples = frames.map(frame => {
+    if (frame.timestamp === undefined) throw new Error('Painted frame has no capture timestamp');
+    const image = jpeg.decode(Buffer.from(frame.data, 'base64'), { useTArray: true, tolerantDecoding: false });
+    if (image.width < 6 || image.height < 562) throw new Error('Painted frame does not contain every sample patch');
+    const colours = [100, 250, 400, 550].flatMap(y => [0, 1, 2].map(channel => {
+      let sum = 0;
+      for (let row = y; row < y + 12; row++) for (let x = 2; x < 6; x++) {
+        sum += image.data[(row * image.width + x) * 4 + channel]!;
       }
-      canvas.width = canvas.height = 0;
-      return result;
-    }, frames.slice(offset, offset + 16));
-    samples.push(...batch);
-  }
+      return sum / 48;
+    }));
+    return { timestamp: frame.timestamp, colours, width: image.width, height: image.height };
+  });
   await test.info().attach('painted-wallpaper-samples', { body: JSON.stringify(samples), contentType: 'application/json' });
   const adjacent = samples.slice(1).flatMap((sample, index) => {
     const previous = samples[index]!;
-    return sample.timestamp - previous.timestamp <= .1
+    return Math.abs(sample.timestamp - previous.timestamp) <= .1
       ? [Math.max(...sample.colours.map((value, channel) => Math.abs(value - previous.colours[channel]!)))] : [];
   });
   expect(adjacent.length).toBeGreaterThan(80);
