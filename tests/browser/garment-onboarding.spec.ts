@@ -61,7 +61,10 @@ for (const viewport of [{ width: 1440, height: 1100 }, { width: 390, height: 844
     await expect(template).toHaveAttribute('data-template-ready', 'true');
     await expect(page.locator('#board-detail .board-piece')).toHaveCount(3);
     for (const theme of ['light', 'dark'] as const) {
+      await click(page, page.locator('#board-close'));
       await setTheme(page, theme);
+      await click(page, page.locator('[data-open-board="lilac-tee--sand-half-sleeve--black-cargos--layered"]'));
+      await expect(template).toHaveAttribute('data-template-ready', 'true');
       const frames = await page.locator('#board-detail').evaluate(root => {
         const rect = (selector: string) => {
           const bounds = root.querySelector(selector)!.getBoundingClientRect();

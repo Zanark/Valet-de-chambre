@@ -60,7 +60,7 @@ test('failed comparison images stay explicit and garment boards remain available
   await page.unroute('**/editorial/**');
   await page.locator('#compare-display').selectOption('board');
   await expect(page.locator('#compare-left-result [data-board-piece]')).toHaveCount(2);
-  await expect(page.locator('#compare-left-result [data-board-piece=white-tee] img')).toHaveAttribute('src', /transparent\/white-tee\.webp/);
+  await expect(page.locator('#compare-left-result [data-board-piece=white-tee] img')).toHaveAttribute('src', /outlined\/white-tee\.webp/);
   await expect(page.locator('#compare-left-result svg,#compare-left-result canvas')).toHaveCount(0);
 });
 

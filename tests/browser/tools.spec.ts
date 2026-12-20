@@ -115,7 +115,7 @@ test('current photographic board includes every owned layer without naming or sa
   })));
   await openTools(page); await tool(page, 'board');
   await expect(page.locator('.automatic-board [data-board-piece]')).toHaveCount(3);
-  await expect(page.locator('.automatic-board [data-board-piece=olive-half-sleeve] img')).toHaveAttribute('src', /garments\/transparent\/olive-half-sleeve\.webp/);
+  await expect(page.locator('.automatic-board [data-board-piece=olive-half-sleeve] img')).toHaveAttribute('src', /garments\/outlined\/olive-half-sleeve\.webp/);
   await expect(page.locator('.automatic-board .board-piece-role')).toHaveText(['Inner', 'Outer', 'Trousers']);
   await expect(page.locator('#board-form')).toHaveCount(0);
   await bounds(page);

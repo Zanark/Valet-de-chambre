@@ -216,10 +216,10 @@ test('the garment rail includes unpictured combinations and keeps the selected e
   await page.locator('.panel-tabs [data-panel=preview]').click();
   await page.locator('#looks-garment').selectOption('deep-charcoal-cargos');
   const list = page.locator('#garment-looks-list');
-  await expect(list.locator('[data-garment-look]')).toHaveCount(28);
-  await expect(list.locator('.outfit-board')).toHaveCount(28);
+  await expect(list.locator('[data-garment-look]')).toHaveCount(37);
+  await expect(list.locator('.outfit-board')).toHaveCount(37);
   await expect(list.locator('img:not([src*="/garments/"])')).toHaveCount(0);
-  await expect(page.locator('#garment-looks-count')).toHaveText('28 looks / 0 with editorials');
+  await expect(page.locator('#garment-looks-count')).toHaveText('37 looks / 0 with editorials');
   const look = list.locator('[data-garment-look="brown-waffle--deep-charcoal-cargos--untucked"]');
   await look.scrollIntoViewIfNeeded(); await look.click();
   await expect(look).toHaveAttribute('aria-pressed', 'true');
@@ -269,11 +269,11 @@ for (const width of [390, 700]) {
 test('Collection shows garments without models while outfit editorials keep their model photographs', async ({ page }) => {
   await page.goto('./'); await enter(page);
   const garments = page.locator('#garments .garment-card img');
-  await expect(garments).toHaveCount(15);
+  await expect(garments).toHaveCount(16);
   await garments.evaluateAll(images => images.forEach(image => { (image as HTMLImageElement).loading = 'eager'; }));
   for (const image of await garments.all()) {
-    await expect(image).toHaveAttribute('src', /\/editorial\/garments\/transparent\/[a-z-]+\.webp\?v=[a-f0-9]{12}$/);
-    await expect(image).toHaveAttribute('alt', /^Generated realistic garment-only product image: /);
+    await expect(image).toHaveAttribute('src', /\/editorial\/garments\/outlined\/[a-z-]+\.webp\?v=[a-f0-9]{12}$/);
+    await expect(image).toHaveAttribute('alt', /^Generated (?:realistic garment-only product image|product approximation): /);
     await expect.poll(() => image.evaluate(node => {
       const photo = node as HTMLImageElement;
       return [photo.naturalWidth, photo.naturalHeight];
@@ -282,7 +282,7 @@ test('Collection shows garments without models while outfit editorials keep thei
   await choosePieces(page, 'grey-ribbed', 'black-cargos');
   await expect(page.locator('#selected-look img')).toHaveCount(2);
   for (const image of await page.locator('#selected-look img').all()) {
-    await expect(image).toHaveAttribute('src', /\/editorial\/garments\/transparent\/(?:grey-ribbed|black-cargos)\.webp\?v=[a-f0-9]{12}$/);
+    await expect(image).toHaveAttribute('src', /\/editorial\/garments\/outlined\/(?:grey-ribbed|black-cargos)\.webp\?v=[a-f0-9]{12}$/);
   }
   await expect(page.locator('#look-photo img')).toHaveAttribute('src', /brand\/v1\/grey-ribbed--black-cargos--(?:tucked|untucked)\.webp/);
   await page.locator('.panel-tabs [data-panel=combinations]').click();
@@ -308,7 +308,7 @@ test('a failed garment photograph stays visibly unavailable instead of reverting
   await screen(page, card);
   await expect(card.locator('.image-failure')).toBeVisible();
   await expect(card.locator('.image-failure')).toContainText('Image unavailable');
-  await expect(card.locator('img')).toHaveAttribute('src', /\/editorial\/garments\/transparent\/charcoal-tee\.webp/);
+  await expect(card.locator('img')).toHaveAttribute('src', /\/editorial\/garments\/outlined\/charcoal-tee\.webp/);
   await expect(card.locator('svg,img[src^="data:"]')).toHaveCount(0);
 });
 
@@ -402,7 +402,7 @@ test('trouser colours stay inside each family and type, with honest pending sele
   await (await screen(page, cargo)).selectOption('deep-charcoal-cargos');
   await expect(page.locator('.style-overview')).toHaveCount(4);
   await expect(page.locator('[data-style=half-cargos]')).toContainText('Deep charcoal cargo trousers');
-  await expect(page.locator('[data-style=half-cargos] [data-board-piece=deep-charcoal-cargos] img')).toHaveAttribute('src', /\/editorial\/garments\/transparent\/deep-charcoal-cargos\.webp\?v=[a-f0-9]{12}$/);
+  await expect(page.locator('[data-style=half-cargos] [data-board-piece=deep-charcoal-cargos] img')).toHaveAttribute('src', /\/editorial\/garments\/outlined\/deep-charcoal-cargos\.webp\?v=[a-f0-9]{12}$/);
   await expect(page.locator('[data-style=half-cargos] .fashion-score')).toHaveAttribute('data-score-basis', 'owned');
   await click(page, page.locator('[data-style=half-cargos]'));
   await expect(page.locator('#selected-look [data-selected-piece=deep-charcoal-cargos]')).toHaveCount(1);
