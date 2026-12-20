@@ -92,7 +92,7 @@ test('preview wallpaper moves slowly within its clipped frame without filtering 
         return {
           image: style.backgroundImage, position: host.position,
           pointerEvents: host.pointerEvents, animation: style.animationName,
-          duration: style.animationDuration, transition: host.transitionDuration,
+          duration: style.animationDuration, transition: style.transitionDuration,
           filter: style.filter, overflow: host.overflow,
           grain: getComputedStyle(element, '::after').backgroundImage,
           grainOpacity: getComputedStyle(element, '::after').opacity,
@@ -188,9 +188,9 @@ test('wallpaper samples actual preview pixels, interpolates colours and reuses c
   await page.locator('[data-nav=saved]').first().click();
   await expect(wallpaper).toHaveAttribute('data-source', 'default');
   const fade = await wallpaper.evaluate(element => {
-    const animation = element.getAnimations().find(animation => animation instanceof CSSTransition && animation.transitionProperty === '--preview-a')!;
+    const animation = element.getAnimations({ subtree: true }).find(animation => animation instanceof CSSTransition && animation.transitionProperty === '--preview-a')!;
     animation.pause();
-    const color = () => getComputedStyle(element).getPropertyValue('--preview-a');
+    const color = () => getComputedStyle(element, '::before').getPropertyValue('--preview-a');
     animation.currentTime = 0; const start = color();
     const duration = Number(animation.effect!.getTiming().duration);
     animation.currentTime = duration / 2; const middle = color();
@@ -212,7 +212,7 @@ test('wallpaper samples actual preview pixels, interpolates colours and reuses c
   expect(movement.middle).not.toBe(movement.start);
   await page.emulateMedia({ reducedMotion: 'reduce' });
   expect(await wallpaper.evaluate(element => getComputedStyle(element, '::before').animationName)).toBe('none');
-  expect(await wallpaper.evaluate(element => getComputedStyle(element).transitionDuration)).toBe('0s');
+  expect(await wallpaper.evaluate(element => getComputedStyle(element, '::before').transitionDuration)).toBe('0s');
   expect((await material(page)).filter).toContain('blur(24px)');
 });
 
@@ -242,11 +242,11 @@ for (const theme of ['dark', 'light'] as const) test(`outfit transitions never f
     let comparisons = 0, transitions = 0;
     for (let frame = 0; frame < 180; frame++) {
       await new Promise(requestAnimationFrame);
-      const source = getComputedStyle(wallpaper);
-      if (wallpaper.getAnimations().some(animation => animation instanceof CSSTransition)) transitions++;
+      const source = getComputedStyle(wallpaper, '::before');
+      if (wallpaper.getAnimations({ subtree: true }).some(animation => animation instanceof CSSTransition)) transitions++;
       for (const field of document.querySelectorAll<HTMLElement>('.garment-wallpaper')) {
         if (!field.checkVisibility()) continue;
-        const copy = getComputedStyle(field);
+        const copy = getComputedStyle(field, '::before');
         for (const property of properties) {
           const a = source.getPropertyValue(property), b = copy.getPropertyValue(property);
           const channels = (color: string) => color.match(/[\d.]+/g)!.slice(0, 3).map(Number);
@@ -299,7 +299,7 @@ for (const theme of ['dark', 'light'] as const) test(`painted wallpaper stays co
     acknowledgements.push(session.send('Page.screencastFrameAck', { sessionId: frame.sessionId }));
   });
   await session.send('Page.startScreencast', {
-    format: 'jpeg', quality: 70, maxWidth: 1280, maxHeight: 700, everyNthFrame: 1,
+    format: 'png', maxWidth: 1280, maxHeight: 700, everyNthFrame: 1,
   });
   try {
     for (const top of ['white-tee', 'red-tee', 'lilac-tee', 'charcoal-tee', 'sand-tee']) {
@@ -311,28 +311,39 @@ for (const theme of ['dark', 'light'] as const) test(`painted wallpaper stays co
     await session.send('Page.stopScreencast');
     await Promise.all(acknowledgements);
   }
-  const samples = await page.evaluate(async frames => {
-    const canvas = document.createElement('canvas');
-    const context = canvas.getContext('2d')!;
-    const result: { timestamp: number; colours: number[] }[] = [];
-    for (const frame of frames) {
-      if (frame.timestamp === undefined) throw new Error('Painted frame has no capture timestamp');
-      const image = new Image(); image.src = `data:image/jpeg;base64,${frame.data}`;
-      await image.decode();
-      canvas.width = image.naturalWidth; canvas.height = image.naturalHeight;
-      context.drawImage(image, 0, 0);
-      const colours = [100, 250, 400, 550].flatMap(y => {
-        const pixels = context.getImageData(2, y, 4, 12).data;
-        return [0, 1, 2].map(channel => {
-          let sum = 0;
-          for (let index = channel; index < pixels.length; index += 4) sum += pixels[index]!;
-          return sum / 48;
-        });
-      });
-      result.push({ timestamp: frame.timestamp, colours });
-    }
-    return result;
-  }, frames);
+  const samples: { timestamp: number; colours: number[]; width: number; height: number }[] = [];
+  // Keep lossless-frame batches below the DevTools pipe's 100MiB message limit.
+  for (let offset = 0; offset < frames.length; offset += 16) {
+    const batch = await page.evaluate(async frames => {
+      const canvas = document.createElement('canvas');
+      const context = canvas.getContext('2d')!;
+      const result: { timestamp: number; colours: number[]; width: number; height: number }[] = [];
+      for (const frame of frames) {
+        if (frame.timestamp === undefined) throw new Error('Painted frame has no capture timestamp');
+        const blob = await (await fetch(`data:image/png;base64,${frame.data}`)).blob();
+        const image = await createImageBitmap(blob);
+        try {
+          if (canvas.width !== image.width) canvas.width = image.width;
+          if (canvas.height !== image.height) canvas.height = image.height;
+          context.drawImage(image, 0, 0);
+          const colours = [100, 250, 400, 550].flatMap(y => {
+            const pixels = context.getImageData(2, y, 4, 12).data;
+            return [0, 1, 2].map(channel => {
+              let sum = 0;
+              for (let index = channel; index < pixels.length; index += 4) sum += pixels[index]!;
+              return sum / 48;
+            });
+          });
+          result.push({ timestamp: frame.timestamp, colours, width: image.width, height: image.height });
+        } finally {
+          image.close();
+        }
+      }
+      canvas.width = canvas.height = 0;
+      return result;
+    }, frames.slice(offset, offset + 16));
+    samples.push(...batch);
+  }
   await test.info().attach('painted-wallpaper-samples', { body: JSON.stringify(samples), contentType: 'application/json' });
   const adjacent = samples.slice(1).flatMap((sample, index) => {
     const previous = samples[index]!;
@@ -358,7 +369,7 @@ test('a pending palette copy rejoins its current source clock after becoming rea
       const local = animate.call(this, keyframes, options);
       if (this.matches('#garments .garment-wallpaper') &&
         Array.isArray(keyframes) && keyframes.some(frame => '--preview-a' in frame)) {
-        const source = document.querySelector('.ambient-wallpaper')!.getAnimations()
+        const source = document.querySelector('.ambient-wallpaper')!.getAnimations({ subtree: true })
           .find(animation => animation instanceof CSSTransition && animation.transitionProperty === '--preview-a')!;
         Object.defineProperty(local, 'ready', { value: Promise.all([source.ready, local.ready]).then(() =>
           new Promise<Animation>(resolve => setTimeout(() => {
@@ -376,9 +387,9 @@ test('a pending palette copy rejoins its current source clock after becoming rea
   await page.locator('#issue').evaluate(node => node.style.setProperty('--preview-target-a', '#ff0022'));
   await expect(page.locator('html')).toHaveAttribute('data-delayed-palette-start', 'injected');
   await expect.poll(() => page.locator('#garments .garment-wallpaper').evaluate(field => {
-    const source = document.querySelector('.ambient-wallpaper')!.getAnimations()
+    const source = document.querySelector('.ambient-wallpaper')!.getAnimations({ subtree: true })
       .find(animation => animation instanceof CSSTransition && animation.transitionProperty === '--preview-a');
-    const local = field.getAnimations().find(animation => animation.effect instanceof KeyframeEffect &&
+    const local = field.getAnimations({ subtree: true }).find(animation => animation.effect instanceof KeyframeEffect &&
       animation.effect.getKeyframes().some(frame => '--preview-a' in frame));
     return source?.playState === 'running' && local?.playState === 'running'
       ? Math.abs(Number(source.currentTime) - Number(local.currentTime)) : Infinity;

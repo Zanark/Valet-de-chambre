@@ -31,7 +31,7 @@ function garmentWallpaperWindows(shell: HTMLElement, wallpaper: HTMLElement): vo
   };
   const paletteClocks = new WeakMap<Animation, { sourceReady: Promise<Animation>; localReady: Promise<Animation> }>();
   function synchronizePalette(): void {
-    const palette = wallpaper.getAnimations().filter((item): item is CSSTransition =>
+    const palette = wallpaper.getAnimations({ subtree: true }).filter((item): item is CSSTransition =>
       item instanceof CSSTransition && /^--preview-[abc]$/.test(item.transitionProperty));
     const fields = [...windows].map(([frame, entry]) => ({
       ...entry, active: visible.has(frame) && getComputedStyle(entry.field).display !== 'none',
@@ -44,7 +44,9 @@ function garmentWallpaperWindows(shell: HTMLElement, wallpaper: HTMLElement): vo
         if (!(source.effect instanceof KeyframeEffect)) continue;
         let copy = copies.get(source);
         if (!copy) {
-          copy = field.animate(source.effect.getKeyframes(), { ...source.effect.getTiming(), fill: 'both' });
+          copy = field.animate(source.effect.getKeyframes(), {
+            ...source.effect.getTiming(), fill: 'both', pseudoElement: source.effect.pseudoElement,
+          });
           copies.set(source, copy);
         }
         // Hold the source colour even while a new transition is waiting for its first timeline tick.
@@ -57,7 +59,7 @@ function garmentWallpaperWindows(shell: HTMLElement, wallpaper: HTMLElement): vo
           paletteClocks.set(local, clocks);
           void Promise.all([sourceReady, localReady]).then(() => {
             if (paletteClocks.get(local) === clocks && copies.get(source) === local &&
-              field.isConnected && wallpaper.getAnimations().includes(source)) {
+              field.isConnected && wallpaper.getAnimations({ subtree: true }).includes(source)) {
               alignClock(source, local);
               if (source.playState === 'paused') local.pause();
             }

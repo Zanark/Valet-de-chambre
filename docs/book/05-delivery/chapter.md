@@ -25,6 +25,11 @@ issue. It is prepended before the main content at index 0; the header stays abov
 both at index 2. This changes layer ownership, not the requested gradient,
 texture strength, colour interpolation, drift or garment pixels.
 
+Keep this boundary on the intended two-dimensional background. Isolation and
+paint containment are grouping properties that require flattened descendants,
+even when a CSS three-dimensional parent requests `preserve-3d`. They are not
+universal performance hints to copy onto an unrelated physical scene. [S98]
+
 Work through the actual qualification. A disposable Edge capture at the
 recording's desktop width catches a 21.46-channel background jump followed by
 a 21.42-channel recovery. An isolation-only comparison looks quieter, yet the
@@ -34,7 +39,56 @@ the same pixel limit, not a relaxed one; six independent captures then pass.
 Even those are insufficient: the full run catches both painted failures while
 the other 168 cases pass. Moving-gradient hints do not resolve the light case
 and are removed. After correcting the ambient stacking boundary, all 17 glass
-cases pass. Full final-source and actual-delivery checks are still independent.
+cases pass. The complete revised invocation then passes all 170 in 855.390s,
+with no retries, skips or flakes. A qualified asset-first localhost switch
+preserves the existing process and old resources; all 23 actual-local glass
+and photographic-template cases pass. The exact hosted run then rejects both new
+tests during JPEG decoding, before either reaches its pixel comparison; the
+other168 cases pass and deployment is skipped. This is a test-resource boundary,
+not evidence of a hosted wallpaper jump or permission to bypass publication gates.
+
+The original decoder creates a new data-URI image for every frame. The follow-up
+decodes Blob-backed ImageBitmaps, closes each in `finally` after sampling and
+reuses canvas dimensions. Capture geometry, adjacency requirements and the pixel
+limit remain unchanged. Fresh decoder/hosted/public checks are still required.
+The exact browser-internal decoding cause is not established. These are
+independent layers of evidence, not interchangeable ways to call a release complete.
+
+The lossless follow-up also needs a transport boundary: sending every PNG in one
+evaluation exceeds the browser pipe's100MiB limit. Decode sixteen-frame batches
+and release each bitmap, rather than skipping frames or relaxing the assertion.
+A matching PNG control with pre-fix host styles fails20.52/75.85 units. One
+corrected-stack run passes, but another light capture still jumps91.58. The
+earlier full Edge result is not every-browser qualification. [S99]
+
+Move the palette to the surface that actually uses it. The three colour values
+and their4.666667s transitions now belong to the moving `::before` gradient.
+Grain and Perlin remain static siblings rather than inheriting animated values
+from their host. Their appearance, the54s drift and original clipping/stacking
+boundaries remain. This narrows style propagation without claiming a diagnosis
+of the browser's internal rasterizer.
+
+The garment copy must follow that ownership change. Copy the source effect's
+pseudo-element target and traverse source/copy animations with `subtree:true`;
+read current colours from `::before`. The first12/17 result catches these real
+missing lookups. After correcting them, all17 Chromium glass cases pass135.613s
+with painted peaks1.10/2.02 and unchanged limits. Fresh full/local/public gates
+still remain at this checkpoint.
+
+<a id="q5-palette-leaf"></a>
+**Predict [q5-palette-leaf]:** Interpolation moves from the host to its gradient
+pseudo-element. Why can an unchanged parent animation lookup report no transition,
+and why must the garment copy preserve more than duration?
+[Check the explained answer](#a5-palette-leaf).
+
+<a id="a5-palette-leaf"></a>
+**Answer [a5-palette-leaf]:** The animated target is now the pseudo-element.
+Traverse its animations with `subtree:true`, copy its pseudo-element target and
+check readiness against that same current source. Copying only timing could
+animate the parent while the painted gradient uses a different value. Continue
+measuring actual leaf colours and painted frames; do not replace either with a
+static parent-value assertion.
+[Return to the question](#q5-palette-leaf).
 
 The regression decodes actual screencast frames and averages four small
 exposed-background patches. Closely spaced frames must change by less than
@@ -54,6 +108,7 @@ repeat the affected journeys on the actual promoted and public builds.
 **Predict [q5-painted-background]:** The source and every local copy agree within
 2ms, but the recording shows a short grey flash. Which evidence is missing, and
 why is one successful isolation probe insufficient?
+[Check the explained answer](#a5-painted-background).
 
 <a id="a5-painted-background"></a>
 **Answer [a5-painted-background]:** Clock agreement describes animation state,

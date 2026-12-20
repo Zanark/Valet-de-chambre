@@ -9,6 +9,23 @@ Tasks:
 Acceptance criteria: Evidence and human approval stay separate.
 Completion evidence: This ledger is perpetual, excluded from feature issue sync.
 Completion log:
+- 2026-12-20,05:31:17.1059635+05:30 - Exact hosted50550719191 fails
+ both new JPEG decoders/168 old cases pass20.4m/deployment skipped.
+ Preserve failed PNG/gradient/intermittent probes, including the100MiB
+ pipe limit and pre-fix PNG control20.52/75.85. Palette interpolation now
+ belongs to the painted leaf; source/copies retain pseudo-element targets
+ and subtree traversal. Build89/all17 Chromium135.613s pass, painted
+ peaks1.10/2.02 under unchanged12. Fresh full170 Edge runs separately;
+ current promotion/hosted/public pending. Node22.24.0/private browser
+ cache restore succeeds after the owned Node26 installer stalls; original
+ installer GC removed obsolete shared Playwright caches. Protected Edge/
+ node31620 are not restarted. All17 paused showcase paths unchanged.
+- 2026-12-20,04:37:22.0365920+05:30 - Application0f85458 complete
+ compiled170 passes855.390s; painted peaks3.42/6.10. Protected5173
+ switches666 verified files asset-first/preserves710 old resources/same
+ node31620/exact start. All23 actual-local cases132.469s pass, painted
+ peaks4/5.75. Exact hosted50550719191/public checks remain pending;
+ no fresh image or owner acceptance. Original17 showcase files untouched.
 - 2026-12-20,04:21:56.0595345+05:30 - Host containment alone fails
  both new cases in the complete170 run while168 earlier cases pass;
  preserve the six earlier successful captures rather than claiming delivery.

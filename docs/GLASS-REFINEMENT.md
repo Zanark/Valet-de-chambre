@@ -20,13 +20,18 @@ Its normal painting now has explicit boundaries: `isolation:isolate`
 keeps blending within the wallpaper scene, `contain:paint` bounds descendant
 painting to that scene, and an identity `translateZ(0)` gives the fixed ambient
 host an explicit transform boundary. The exact browser-internal compositor
-failure is not established by these captures. The ambient host paints at `z-index:0`,
-not behind the isolated issue's root. It is prepended before the positioned
+failure is not established by these captures. The ambient host paints at `z-index:0`
+instead of a negative child index. It is prepended before the positioned
 main content at the same index; the header remains above both at index 2.
 This preserves the background/content relationship without a negative ambient
 layer. No gradient, Gaussian grain, Perlin, blur,
 palette transition or drift animation is removed. Garment windows keep their
 existing geometry and clock synchronization.
+
+Keep these grouping properties on the intended two-dimensional wallpaper host.
+They are not blanket hints for CSS three-dimensional scenes: isolation and paint
+containment can force a flattened representation even with `preserve-3d`.
+See [MDN's grouping-property explanation](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/transform-style#description).
 
 An initial isolation-only A/B capture looks promising, but the first new
 both-theme regression still fails at 21 and 76.65 units. Preserve that result:
@@ -41,10 +46,60 @@ those six successful captures; its other 168 cases pass. Promoting only the
 moving gradient leaves a light-theme failure and is discarded. The revised
 nonnegative ambient stacking boundary then passes all 17 glass cases, including
 both painted checks, and a fresh two-case run with an explicit stack invariant.
-Complete final-source and actual-delivery qualification remain separate gates.
+The revised source then passes all 170 exact compiled-production cases together
+in 855.390s, without retries, skips, flakes or runner errors. Its dark capture
+contains 182 frames/131 close pairs, peak 3.42; light contains 185/135, peak 6.10.
+These results belong to pushed application `0f854586f9577ea3898278766d1009c319f32812`,
+not the rejected host-only candidate.
 
-Four small exposed-background patches are sampled from actual JPEG screencast
-frames. The limit allows gradual palette movement and compression variation;
+At 04:32:33.664788+05:30, protected localhost receives all 666 verified candidate
+files asset-first, preserving 710 actual old resources and the same running
+process. All 23 actual-local glass/photographic-template cases pass in 132.469s,
+with the same qualified IDs and no retries, skips or flakes. Both painted cases
+pass again at peaks 4/5.75. Exact hosted run 50550719191 then fails both new tests
+before pixel comparison: dark times out during JPEG decoding at 90s, while light
+reports an undecodable image. Its other 168 cases pass in 20.4 minutes; deployment
+is skipped. This does not establish a hosted pixel excursion or public delivery.
+
+The original test creates a separate data-URI image for every captured frame,
+without explicit decoded-resource release. The follow-up uses Blob-backed
+ImageBitmaps and closes each bitmap in `finally` after reading the same patches.
+It also reuses the canvas dimensions. The capture, adjacency count and twelve-unit
+limit stay unchanged. Fresh decoder and hosted/public qualification are required;
+the exact browser-internal decoding cause is not proved.
+
+### The palette must belong to the painted leaf
+
+The more reliable decoder does not make the first stack candidate complete.
+Chromium's JPEG capture still exposes abrupt jumps; adding a moving-gradient hint
+does not fix them and is removed. Lossless PNG avoids JPEG ambiguity, but one
+large evaluation exceeds the browser pipe's100MiB message limit. Sixteen-frame
+batches, native Blob decoding and explicit bitmap release keep that transport
+bounded without dropping frames or weakening the pixel assertion.
+
+A matching lossless control restores the pre-fix host styles and fails at20.52/
+75.85 units. One corrected-stack PNG run passes, yet a fresh light capture fails
+at91.58. Keep that counterexample: even a complete Edge qualification cannot
+stand in for the other browser's actual painting.
+
+The follow-up puts the three palette values and their4.666667s interpolation on
+the moving `::before` gradient itself. Grain and Perlin are siblings; they no
+longer inherit changing palette values from an animated host. Their textures,
+strengths and soft-light blending remain, as do the54s drift, nonnegative ambient
+stack and clipping/isolation boundaries. This is a narrower style-propagation
+boundary, not a claim to have identified Chromium's internal defect.
+
+Garment windows copy the source animation's pseudo-element target as well as its
+timing. `getAnimations({subtree:true})` is required for both source discovery and
+readiness checks; the first leaf candidate's12/17 result exposes the missing
+traversal. Checks now read the actual gradient leaf, not an unanimated parent.
+All17 Chromium143 glass cases then pass in135.613s, including reduced motion,
+material, geometry and delayed-ready clocks. Painted peaks are1.10/2.02 under
+the unchanged12-unit bound. Build/all89 domains pass; fresh full170, actual
+current-source localhost and hosted/public qualification remain separate gates.
+
+Four small exposed-background patches are now sampled from lossless PNG screencast
+frames; the earlier JPEG observations remain history. The unchanged limit allows gradual palette movement;
 it is not a whole-screen perceptual metric, an FPS promise or qualification of
 every GPU. The existing material, texture, readiness, reduced-motion,
 reduced-transparency and forced-colour checks remain independent. Workstream 74
