@@ -1,6 +1,6 @@
 # Renewed complete visual alignment review
 
-Status: IN_PROGRESS
+Status: DONE
 Milestone: Visually reviewed cards, typography and windows on the actual current website
 Dependencies: Delivered warm-sand inventory and existing complete interface census
 Purpose: Follow the owner's20December22:14:10.294+05:30 request to review every feature/window, fix necessary card/text alignment and publish without questions or driving the owner's browser.
@@ -10,15 +10,16 @@ Tasks:
 - [x] Fix observed defects in owning styles/components, preserving photographic identity, full images, private records and feature behavior.
 - [x] Add focused regressions and retain before/after visual evidence with explicit scope and remaining limits.
 - [x] Pass build, domains and complete production-browser gates; qualify a fresh exact source/artifact and safely update localhost.
-- [ ] Publish and review the actual public website; synchronize the finite issue/Project, book/journal and owned continuity.
+- [x] Publish and review the actual public website; synchronize the finite issue/Project, book/journal and owned continuity.
 Acceptance criteria:
 - Every declared feature/window has actual visual evidence, not merely passing DOM bounds.
 - No observed unintended card/text overlap, inconsistent alignment, clipped text or unreachable actions remain in the reviewed matrix.
 - Existing image proportions and enlarged model/garment detail frames are preserved; nothing is replaced with drawings or silently hidden.
 - Browser contexts are disposable; the stable localhost instance and unrelated dirty showcase files remain protected.
 - Actual source-bound public delivery and human appearance acceptance remain distinct.
-Completion evidence: Application7660dd1 passes build92 domains and one complete173-case production Edge invocation902.302s, with zero failures/skips/flakes/retries. The fresh receipt binds76 source/685 artifact hashes and both strict native captures. All685 files and actual localhost entry match; the same server retains52 historical paths. All13 selected actual-local journeys pass241.567s, with zero failures/skips/flakes or root errors.39 contact sheets have actual visual review. Public delivery and human acceptance remain separate.
+Completion evidence: Application7660dd1 passes build92 domains and one complete173-case production Edge invocation902.302s, with zero failures/skips/flakes/retries. The fresh receipt binds76 source/685 artifact hashes and both strict native captures. Actual-local13 pass241.567s; the same server retains52 historical paths. Qualified Pages50662989465/workflow76d85df succeeds; actual-public13 pass396.477s and all685 HTTP resources match.40 contact sheets have actual agent review, plus bounded scrolled-template pixels. BookS110/journalv91/107 sources are maintained. Original hosted50662990135 still fails269/218/zero pairs; older optical, human/PDF acceptance and shared-context publication remain separate.
 Completion log:
+- 2026-12-21T00:34:58.8353474+05:30 - Publish exact7660dd1 through qualified Pages50662989465. All13 actual-public cases pass once,396.477s, zero root errors/skips/flakes/retries; all685 public resources match. First HTTP checker misses the existing index-only LF contract; raw entry also matches local. Final target sheet brings review to40; bounded native-scroll pixels avoid inventing a photo failure from a viewport crop. Original50662990135 fails zero-pair cadence independently. Maintain book/journal sources, not renewed frozen editions or owner approval.
 - 2026-12-20 - Fresh7660dd1 full173 passes902.302s, no root errors/skips/flakes/retries. Dark192 pairs/2.292 peak and light196/3.875 retain all strict defaults. Verify76 source/685 artifact hashes and safely promote to the same localhost server, resources first/atomic entry last, retaining52 historical paths. Actual-local journeys and public delivery have their own later receipts.
 - 2026-12-20T23:35:29.9100976+05:30 - Preserve final171/173 and the pre-context Edge exit. Equal wallpaper coordinates still differ in painted grain; copy-only compositing then fails the unchanged cloth gate. Separate copy/foreground boundaries pass both focused native cases and92 domains. Commit7660dd1; one fresh complete173-case production invocation runs with unchanged thresholds and retries0. Owned continuity separately records actual thread reading, knowledge capture and its publication blocker; no private context or capture is published.
 - 2026-12-20 - Inspect18 baseline sheets,16 corrected desktop/mobile sheets, two failure sheets and three final targeted sheets. Correct navigation, Compare, menu, Saved, palette, closed-style and intrinsic phone-selection layout. Preserve selector-only/containment/capture failures and first169/173 full result; final build92 domains/four focused/three decoded capture/two style cases pass. Fresh complete qualification and exact delivery are pending, not inferred.

@@ -229,5 +229,14 @@ with 2.292 peak, light 196 with 3.875, both 1280x627. No threshold changes.
 The protected localhost retains its server and 52 historical URLs while all 685
 candidate files and the actual HTTP entry match. All 13 selected actual-local
 journeys pass in 241.567s, with zero failures/skips/flakes or root errors.
-Public journeys and deployment are still separate at this checkpoint; the original
-hosted sampler and human appearance acceptance are not renewed.
+Qualified Pages run `50662989465` rebuilds this exact source and verifies every artifact.
+All 13 actual-public journeys pass in 396.477s with zero failures/skips/flakes/retries
+or root errors, covering seven viewport shapes, both themes and the declared
+feature/window matrix. All 685 public resources match; the existing index-only
+LF normalization is retained, with its raw body also matching local output.
+The first raw-only HTTP checker is corrected, not used to weaken the contract.
+The final public sheet brings actual views to 40; its phone crops are viewport
+evidence, not complete photographs. A native-scroll check confirms the drawn
+template and four actual displayed samples within one channel unit.
+Original hosted run `50662990135` still lacks close pairs: 269/218 frames, zero pairs; neither its
+full suite, wallpaper optical acceptance nor human appearance approval is renewed.

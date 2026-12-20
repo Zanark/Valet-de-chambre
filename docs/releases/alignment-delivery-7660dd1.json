@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "source": "7660dd1acc5290b98ea1933498ece52e888f5b4c",
+  "verifiedAt": "2026-12-21T00:34:58.8353474+05:30",
+  "url": "https://zanark.github.io/Valet-de-chambre/",
+  "qualificationReceipt": "alignment-7660dd1.json",
+  "qualificationReceiptSha256": "fa3f6d7132d5b7bb1ed8eb1e94e1e6cc321e50775cd1bc25b6730311a4318938",
+  "qualifiedDeployment": {
+    "runId": 50662989465,
+    "workflowSource": "76d85dfd1b34edab432813b320941517eaa66faf",
+    "conclusion": "success",
+    "buildConclusion": "success",
+    "deployConclusion": "success",
+    "completedAt": "2026-12-20T18:34:23Z"
+  },
+  "actualLocal": {
+    "url": "http://localhost:5173/Valet-de-chambre/",
+    "caseCount": 13,
+    "durationMilliseconds": 241566.953,
+    "failures": 0,
+    "skips": 0,
+    "flakes": 0,
+    "retries": 0,
+    "workers": 1,
+    "rootErrors": 0,
+    "reportSha256": "5540bc4cc5c2977fd78e6da3b1c22be54b7e26fe3d28ca07738dd2f45d148194",
+    "caseIdsMatchActualPublic": true,
+    "historicalPathsRetained": 52,
+    "serverRestarted": false
+  },
+  "actualPublic": {
+    "caseCount": 13,
+    "durationMilliseconds": 396477.452,
+    "failures": 0,
+    "skips": 0,
+    "flakes": 0,
+    "retries": 0,
+    "workers": 1,
+    "rootErrors": 0,
+    "reportSha256": "ce0e07279c9b688eceee334c3f591021a265651e62be59567f1d19228342f91e",
+    "scope": "Seven viewport shapes, both themes, complete declared feature/window census, affected controls and deliberate failure states; not a full 173-case public invocation.",
+    "caseIds": [
+      "0a4fac81e158f6b9b1bc-11923ced61907011b37b",
+      "0a4fac81e158f6b9b1bc-264f4f2001498e8a0449",
+      "0a4fac81e158f6b9b1bc-60fffecc9602d0aa7b39",
+      "0a4fac81e158f6b9b1bc-646d6d4ed8a8497da684",
+      "0a4fac81e158f6b9b1bc-a28fc92b3177f03704ef",
+      "0a4fac81e158f6b9b1bc-abfc0babf5055a11aa0b",
+      "0a4fac81e158f6b9b1bc-d8f1e3317764237d5e98",
+      "0a4fac81e158f6b9b1bc-e60597b340df17286fdb",
+      "0aec73762ab37bef155b-ee8e88a094a1d00d6137",
+      "2d4e7d8b3a22ce4e17e8-180ed26f167759953258",
+      "50d4e6aa2779c4ff8ed8-351d44e956b95d7c7ebe",
+      "ea6d0e89992e439291e9-4e413dd17524f8423766",
+      "fd49af1beeab719ae8f5-4f27ef96e5dfd24c84f3"
+    ]
+  },
+  "publicResources": {
+    "verifiedAt": "2026-12-21T00:08:17.486449+05:30",
+    "count": 685,
+    "totalBytes": 143219166,
+    "readbackReceiptSha256": "f2d8f19ef0e89915fca5da299242d88a280cccfdccf4c030cbf949c98f5df575",
+    "rawIndexSha256": "2c102d0f305242e056ef768db3eba4a6acb257412fd6419e4ada002224025e84",
+    "normalizedIndexSha256": "5bb3652205e026aa3c9d31e872ed3604d3c100949f693740d8456aa0b8217558",
+    "rawIndexMatchesLocalArtifact": true,
+    "contract": "Existing verifier normalizes CRLF only in index.html. All other resource hashes are byte-exact; no gate changed."
+  },
+  "agentVisualReview": {
+    "contactSheetViews": 40,
+    "publicTargetSheetSha256": "595e22b93b18297ffe0abb896de9378f1d0d1e90af6bc7fe2a644549494e7808",
+    "scope": "39 baseline/corrected/failure/final local sheets and one public target sheet: five complete desktop captures and two phone viewport captures.",
+    "phoneTemplateCheck": "After native scrolling, the photographic canvas is ready with 480000 opaque pixels; four displayed samples match canvas source within one channel unit. This is a bounded pixel check, not full-image visual acceptance.",
+    "humanAcceptance": "not claimed"
+  },
+  "separateHostedGate": {
+    "runId": 50662990135,
+    "conclusion": "failure",
+    "capturedFrames": [269, 218],
+    "admissibleClosePairs": [0, 0],
+    "fullSuite": "skipped",
+    "deployment": "skipped",
+    "note": "The original hosted sampler remains unchanged and independently unqualified."
+  },
+  "documentation": "Book and journal sources maintained; no frozen PDF edition or every-hardware qualification renewed."
+}

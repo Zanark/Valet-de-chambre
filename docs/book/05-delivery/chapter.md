@@ -2115,3 +2115,17 @@ giving the unchanged image its own boundary preserved that sample across
 the backing settings. Both focused cases passed. Retain the three-unit gate and full qualification rather
 than weakening the bound or calling a sometimes-passing sample sufficient.
 This result is narrower than a browser-internal diagnosis or every-GPU proof.
+
+The next boundary is delivery, not another interpretation of those focused
+pixels. One complete 173-case production invocation qualifies `7660dd1`, then 13
+actual-local and 13 actual-public journeys exercise seven viewport shapes,
+both themes and the declared windows. The immutable Pages workflow rebuilds
+the source and checks all 685 artifacts; an independent HTTP readback checks
+every deployed resource too. Its first checker incorrectly treats the existing
+index-only line-ending normalization as a raw-byte mismatch. Use the established
+contract and retain the raw body hash, rather than quietly forgiving other
+resources. Here that raw entry also matches the local output. A cropped phone
+viewport prompts a native-scroll pixel check, not an invented image failure.
+The original hosted sampler nevertheless has zero close pairs in 269/218
+frames. These are distinct evidence layers; public delivery does not renew
+hosted cadence, full-public 173, physical-device or owner acceptance. [S110]

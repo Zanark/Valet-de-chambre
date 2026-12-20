@@ -1,6 +1,18 @@
 # Current release and historical README qualification
 
-## 20 December: alignment qualified and localhost updated
+## 21 December: reviewed alignment delivered
+
+The reviewed application is live at
+[VALET de CHAMBRE](https://zanark.github.io/Valet-de-chambre/).
+Qualified Pages run `50662989465` uses workflow `76d85df` and immutable
+application `7660dd1`,
+reruns build/92 domains and verifies every artifact before deployment.
+All 13 actual-public journeys pass in 396.477s, with no failures, skips, flakes,
+retries or root errors. They cover seven viewport shapes, both themes and
+every declared feature/window, plus affected controls and deliberate failures.
+The [delivery receipt](releases/alignment-delivery-7660dd1.json) preserves exact
+identities and the narrower visual/public scope; this is not full 173-case public
+qualification or owner approval.
 
 Application `7660dd1acc5290b98ea1933498ece52e888f5b4c` follows actual
 desktop/mobile review of every declared feature/window. It balances navigation,
@@ -22,10 +34,21 @@ The protected localhost keeps its running server. Resources arrive before an
 atomic entry switch; all 685 files match and 52 historical paths remain available.
 The actual HTTP entry matches the candidate. All 13 selected actual-local
 disposable-context journeys pass in 241.567s, with zero failures/skips/flakes
-or root errors. Exact public deployment/readback is the next separate boundary.
-The original hosted native sampler remains unchanged and unqualified by this
-local receipt. 39 reviewed contact sheets are agent visual evidence, not human
-acceptance, all-hardware proof or a renewed frozen book/journal edition.
+or root errors. All 685 public HTTP resources independently match the same
+contract, 143,219,166 bytes. Only index.html uses the existing CRLF-to-LF
+normalization; its raw public body also matches the local artifact. The first
+raw-only checker missed that established exception, not a deployment defect.
+40 contact sheets have agent review: 39 local/baseline/failure/final sheets and
+one public target sheet. A phone viewport crop also prompted a native-scroll
+check; the photographic canvas is drawn and four displayed samples agree
+within one channel unit. No image failure or replacement is invented.
+
+The original hosted run `50662990135` independently fails: 269/218 frames have zero
+admissible close pairs; its full suite and automatic deployment skip. Its
+native gate is unchanged, not relabelled green by the successful manual release.
+Older wallpaper optical acceptance remains open. Book S110 and journal v91/107
+sources are maintained; frozen editions, human acceptance, all-hardware proof
+and shared-context publication remain separate.
 
 ## 20 December: warm-sand garment and outlined products deployed
 

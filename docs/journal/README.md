@@ -5,8 +5,15 @@ It preserves the actual brief, attempts, failures, decisions and limits as a
 readable project story for later video-script research.
 
 Canonical editable input: [manuscript.json](manuscript.json).
-The current source is **v90-the-pixels-had-to-agree**, with106 scenes.
-The newest scene follows the retained171/173 result, equal coordinates with
+The current source is **v91-the-same-wardrobe-at-both-addresses**, with 107 scenes.
+The new scene follows one complete 173-case qualification, protected localhost
+promotion, exact Pages delivery, thirteen journeys at each actual address and
+all 685 public resources. It retains the first entry-hash checker mistake,
+bounded scrolled-template pixel check and original hosted zero-pair failure.
+All 106 earlier scenes and frozen editions remain unchanged. Its cutoff is
+21 December 00:34:58.8353474+05:30; no new PDF edition or owner acceptance is claimed.
+The preceding source is **v90-the-pixels-had-to-agree**, with106 scenes.
+The v90 scene follows the retained171/173 result, equal coordinates with
 different painted grain, the copy-only foreground regression and separate
 compositing of the unchanged photograph. Both focused cases pass; complete
 source-bound qualification and public delivery remain pending at its cutoff.
