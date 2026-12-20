@@ -114,6 +114,13 @@ the full suite. Their local Chromium pass corrects the qualification contract;
 it does not establish why the hosted frame stream was sparse or claim delivery.
 [S100]
 
+The early compiled Linux run provides320/360 frames, but none is close enough:
+even its minimum intervals exceed168ms. Do not call this zero frames or relax
+the100ms rule. Full Edge170 passes independently. A Windows hosted Chromium
+lane can attempt the original native scene and every unchanged gate, with
+Ubuntu still deploying the static artifact. That is another named qualification
+environment, not evidence that the rejected Linux lane passed. [S101]
+
 <a id="q5-palette-leaf"></a>
 **Predict [q5-palette-leaf]:** Interpolation moves from the host to its gradient
 pseudo-element. Why can an unchanged parent animation lookup report no transition,

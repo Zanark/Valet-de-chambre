@@ -148,6 +148,23 @@ These exact three cases pass in local compiled Chromium. Development serving
 is a corrected delivery-test mismatch, not an established cause of the missing
 hosted frames. Fresh complete and exact hosted/public qualification remain gates.
 
+The early compiled Linux run50565067349 makes the limitation measurable:
+320/360 frames arrive, but the shortest gaps are175/169ms, outside the unchanged
+100ms bound. The random-photo check passes. The complete compiled Edge88cc758
+run separately passes all170 in936.190s. This is not missing frame data or a
+proved application flash; the hosted capture lane cannot qualify the required
+temporal sample density.
+
+Private clipping experiments cannot retain all four original patches; fractional
+density changes the output coordinates, and a screenshot/bracket probe supplies
+too few admissible pairs. None replaces the regression or lowers its limits.
+The next CI qualification uses a Windows hosted build/test runner, retaining
+Chromium, the original full native capture, CSS viewport, raster bounds and all
+170 cases. The deployment job stays on Ubuntu. This qualifies another explicit
+environment rather than claiming Linux passed or assuming every GPU is fixed.
+The owned-photo fixture includes the brand directory already verified earlier
+in that same test, alongside combinations and quality editorials.
+
 Four small exposed-background patches are sampled from actual native screencast
 frames; lossless PNG and earlier JPEG observations remain history. The unchanged limit allows gradual palette movement and compression variation;
 it is not a whole-screen perceptual metric, an FPS promise or qualification of

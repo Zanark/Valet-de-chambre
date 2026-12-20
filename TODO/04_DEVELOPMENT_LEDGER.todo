@@ -9,6 +9,12 @@ Tasks:
 Acceptance criteria: Evidence and human approval stay separate.
 Completion evidence: This ledger is perpetual, excluded from feature issue sync.
 Completion log:
+- 2026-12-20 - Early compiled Linux50565067349 supplies320/360 frames,
+ but shortest175/169ms gaps cannot qualify the100ms bound; one room-photo
+ case passes. Full Edge88cc758 passes170 in936.190s. Rejected private
+ clipping/density/screenshot probes never replace the original regression.
+ Next exact CI uses Windows hosted Chromium; native capture/170 cases/
+ all thresholds remain, and deployment stays Ubuntu. Public remains pending.
 - 2026-12-20 - Native0df full170884.511s/protected-local24
  164.672s pass, with unchanged666 application bytes and no new switch.
  Hosted50562332731 still has zero close pairs in both themes plus one
