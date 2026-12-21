@@ -1,40 +1,40 @@
 {
-  "renderedAt": "2026-12-18T00:34:39.780Z",
-  "browser": "Installed Microsoft Edge 159.0.4402.55; disposable context",
+  "renderedAt": "2026-12-18T19:44:41.522Z",
+  "browser": "Installed Microsoft Edge 159.0.4402.70; disposable context",
   "method": "Local HTML/CSS editorial pages containing fresh production UI captures; Pillow WebP encoding; no image-generation calls",
   "source": "docs/readme/magazine.html",
   "inputs": {
     "docs/assets/readme/screens/collection.webp": {
-      "bytes": 136238,
-      "sha256": "f432f4ed04fd5983d74a174c8ce6421af8cd5797ac9fa79c45cb39c88f1fe773"
+      "bytes": 152568,
+      "sha256": "ea283df0b0d6de8f03ae2e16038812503f4552f92285fdd64c77267f5d2bf04f"
     },
     "docs/assets/readme/screens/entrance.webp": {
-      "bytes": 96816,
-      "sha256": "5652a925aeaadb1e5339db414b3e7e4b3735ab54bb3435a46f54b3389504b1c1"
+      "bytes": 96836,
+      "sha256": "1d93ec142938b334e13965174e3af06dfd34daabce22efc604473a7ffed91fb5"
     },
     "docs/assets/readme/screens/mobile.webp": {
-      "bytes": 39422,
-      "sha256": "437fba875b621a6fb56a052e9765049eb79638c9a53b6ffa48922ef89368c1de"
+      "bytes": 41762,
+      "sha256": "691a9a3cdec861b46e7bcbb20b4f662fad50c47979dd80d744d49b502054a010"
     },
     "docs/assets/readme/screens/pending.webp": {
-      "bytes": 79858,
-      "sha256": "7aced6231f7412c35747bc83316a90e33121a0e85bfc534179e69ad94dbd337d"
+      "bytes": 61100,
+      "sha256": "2310c7cd862c859102d6f7c3165677f0535a09b98a45ff816552f28d7053a4ea"
     },
     "docs/assets/readme/screens/styles.webp": {
-      "bytes": 167422,
-      "sha256": "cabda84e1e44baf3f98b20c0e7e1d9eaca649055305335e1d4e8f488c5156d7a"
+      "bytes": 203440,
+      "sha256": "07da41e00cdd6b184cfef48f551fd359ced7a12335870d0de27e984c6fa65a66"
     },
     "docs/assets/readme/screens/tools.webp": {
-      "bytes": 41480,
-      "sha256": "3b995e4753d0f64af71e1ca87a97cd4869625388a9508b86c20c2ba8994ed95e"
+      "bytes": 41622,
+      "sha256": "6132fe8cd398607fde3ffc3c57546e56b5e7650be379354c5607fe15ad246b38"
     },
     "docs/assets/readme/screens/variants.webp": {
-      "bytes": 141982,
-      "sha256": "31d21842a7bcbda7591223becfa8c0e8a256a98e272733943e6b48ff3e014d9f"
+      "bytes": 136610,
+      "sha256": "b8462a15b40ff919645511dd9b9b9567cbe4db7093dc8bfaf17d5cb486cd9ab5"
     },
     "docs/readme/magazine.html": {
-      "bytes": 8560,
-      "sha256": "e9e4335dd6bc34768603f816a28e6973b8b3c06bf0ad5a999d1a4b8f44eef96f"
+      "bytes": 8711,
+      "sha256": "aece9ec2d02e9e5499b93f44619f5642fb95424bcfc9248f3da3d017c2321321"
     },
     "public/fonts/bodoni-moda-italic.woff2": {
       "bytes": 16376,
@@ -50,36 +50,36 @@
       "path": "docs/assets/readme/01-cover.webp",
       "width": 900,
       "height": 1350,
-      "bytes": 74682,
-      "sha256": "2a84dd3b452565a1e6cb19aed8a626169aebfa7a9c6b4d073896f9787627d40b"
+      "bytes": 75756,
+      "sha256": "b7b6742025dcb8c06a347144e4394307e35857d2282394dbc0963d4047813bd3"
     },
     {
       "path": "docs/assets/readme/02-collection.webp",
       "width": 900,
       "height": 1350,
-      "bytes": 112834,
-      "sha256": "938af7ef1c528a7a9320be9b7fc6ab563ac4a9ed0c3201ab3790ddf7411076e9"
+      "bytes": 115324,
+      "sha256": "3899c17fc52fba034e75e7cc46e6894d11df7f4f4b63c4911635944d6de8a0d2"
     },
     {
       "path": "docs/assets/readme/03-lookbook.webp",
       "width": 900,
       "height": 1350,
-      "bytes": 131584,
-      "sha256": "9e867d4240b99a71c5808ece03da09eea8a534ae4e7e98fc83cff8a6a348d1ed"
+      "bytes": 140460,
+      "sha256": "6c7c4aa962c66cc6a7f116b6b4d9b906f722d0d8698d910ee40b4205f97283ed"
     },
     {
       "path": "docs/assets/readme/04-rituals.webp",
       "width": 900,
       "height": 1350,
-      "bytes": 105196,
-      "sha256": "a416de1720ad515c71102524dbdc3b3573490c310354db4588ca70b640ba5721"
+      "bytes": 101138,
+      "sha256": "47477395c071ebd2daeb6812df6ec8c9686d7a3253f604c41d84f7207f3bd590"
     },
     {
       "path": "docs/assets/readme/05-atelier.webp",
       "width": 900,
       "height": 1350,
-      "bytes": 99570,
-      "sha256": "6374e96f2d1f06eb90ba304ad1185ffc77485750c60a5fe05e2aac3c3834c9f2"
+      "bytes": 99944,
+      "sha256": "9b4e10659a2907e0073fc317aa1adac54fa48d3a4574b2fb1b13768a5e44a241"
     }
   ]
 }

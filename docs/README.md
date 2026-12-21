@@ -2,6 +2,26 @@
 
 The [engineering book](book/README.md) teaches the product and implementation.
 The [development journal](journal/README.md) tells the separate chronological story.
+The [current release](CURRENT-RELEASE.md) records the delivered application:
+16 owned garments, 195 ordered groups and 250 styling variants. Existing
+editorials, photographic recolouring previews and garment boards remain
+separate kinds of coverage.
+
+The retained README magazine and its seven source captures are dated
+18 December in [their capture receipt](readme/captures.json). Their fifteen-
+garment inventory and earlier tools are historical, not today's product
+contract or a fresh visual qualification. Publishing those pending files
+does not change the deployed application or renew image/PDF acceptance.
+
+## Earlier documentation map
+
+The [owned outfit image audit](OUTFIT-IMAGE-COVERAGE.md) records the earlier155 garment
+sets,205 styled photo targets,57 covered/148 missing and then-current app-support
+gaps. Both comprehensive and Saved-outfit exports include the complete ledger;
+storage projections are not image-credit prices or all-time generation counts.
+The [garment onboarding skill](GARMENT-ONBOARDING.md) carries a supplied owned
+item through exact pairings, complete art/reviews, selectors/private data and
+authorized delivery. Skill creation changes no inventory or deployed runtime.
 The [current README and release](CURRENT-RELEASE.md) supersedes the earlier
 qualification pause: the owner explicitly requested fresh images, push,
 deployment and monitoring on18 December. Earlier authoring-only notes below
@@ -19,8 +39,14 @@ restores the blurred butler background behind the sharp front cover only;
 interior outfit previews retain their close-fitting, unblurred framing.
 The [Collection builder](COLLECTION-BUILDER.md) explains multi-selection, the
 vertical piece gallery, exact catalogue matches and missing-combination requests.
-Individual cards now default to approximate garment-only illustrations, not
-human models; complete outfit editorials and private photo overrides remain.
+Its [garment-first explorer](COLLECTION-BUILDER.md#explore-every-look-containing-one-piece)
+reuses the full preview's right side for every supported look containing
+one pinned garment. Choose a piece in the selector or click a selected-piece
+photograph; activating a row replaces the exact outfit, not just its top.
+Unpictured combinations remain marked, and the list moves below on phones.
+Individual cards now use generated realistic garment-only product images,
+not SVG/cartoon drawings or human models. They remain approximations rather
+than actual garment photographs; outfit editorials and private overrides remain.
 Current application qualification is recorded in the release receipt;
 owner appearance acceptance and new frozen PDF editions remain separate.
 The current [paired editorial covers](EDITORIAL-COVERS.md) provide57 clean
@@ -30,7 +56,7 @@ Fifteen owned garments form fifty standalone base pairs; ten remain curated.
 The [trouser-colour controls](TROUSER-COLOURS.md) keep cargo and plain-denim
 colours inside existing style families. Deep charcoal cargos share the black
 cargo design in a lighter very dark grey. They, olive cargos and light-grey denim are
-selectable with approximate flat illustrations, but their outfit photographs
+selectable with realistic garment-only product images, but their outfit photographs
 and assessments remain explicitly pending rather than borrowing black/blue art.
 Styles now shows **one overview per style**. Open **View variants** for
 shirt/texture, trousers and hem; ribbed full sleeves sit with other regular
@@ -108,6 +134,11 @@ The [render manifest](readme/manifest.json) records actual inputs and outputs.
 README-page inspection does not resume the explicitly deferred book/PDF review.
 
 ## Documentation contract
+
+The current [Colour guide](COLOUR-GUIDE.md) documents the researched seventh
+Your Tools tab, contextual brown/blue correction and independent v9 reviews
+for every supported outfit identity. It is not a skin analysis or objective
+fashion-accuracy claim. Workstream59 holds actual delivery evidence.
 
 Reader: a new contributor who knows basic JavaScript but not 3D rendering.
 Outcomes: add a garment safely, explain the recommendation algorithm, trace

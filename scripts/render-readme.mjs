@@ -88,6 +88,7 @@ async function captureApplication(browser) {
     await expect(app.locator('#cover')).toBeHidden();
     await choose('charcoal-half-sleeve', 'black-cargos');
     await theme(false);
+    await app.locator('#garments').evaluate(gallery => { gallery.scrollTop = 0; });
     await shoot('collection', 'Light Collection; garment-only cards; Carbon and cargo, untucked; no personal rating.');
     await theme(true);
     await app.locator('.panel-tabs [data-panel=combinations]').click();

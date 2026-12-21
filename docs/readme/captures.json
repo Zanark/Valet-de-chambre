@@ -1,19 +1,19 @@
 {
-  "capturedAt": "2026-12-18T00:26:02.968Z",
-  "browser": "Installed Microsoft Edge 159.0.4402.55",
-  "sourceCommit": "24cec373c5bb7b0279c4126ae0e31ce3e32119a3",
+  "capturedAt": "2026-12-18T19:44:32.949Z",
+  "browser": "Installed Microsoft Edge 159.0.4402.70",
+  "sourceCommit": "a1bf7c63080ecbd79f8e7e8c99fbf9495815b7f5",
   "dirtySource": true,
   "method": "Production preview; disposable empty browser storage; visible images eagerly decoded; PNG to WebP, no retouching or generated UI.",
   "build": {
-    "indexSHA256": "f8320e8b1578beda28758229d4cae4d7593cb089ea769eb33f9a18e26a9a1985",
+    "indexSHA256": "3d38d76ce3b925eda7f2e90c76caecd5ebf271452bd861d3938db3f59eb5e655",
     "assets": [
       {
-        "path": "assets/index-BO6YakPW.js",
-        "sha256": "dbc397882f850cf2a0fd4361f5f53de59d47dd8785327e65e411ecc0c02c189d"
+        "path": "assets/index-ClpvNou6.js",
+        "sha256": "a642e1dc3faf5b1dfd2c26d8ae5324e672e774554aed13c8f0d6b8978b3af822"
       },
       {
-        "path": "assets/index-CettaI8-.css",
-        "sha256": "aad32a23809bbcfb01eae1d6610b015eb4b245f0d1c15f2568e9f35f41d89261"
+        "path": "assets/index-mOSsP7lb.css",
+        "sha256": "c8d4150a4737a09a7c8775e27dcfeb0dac4f5c96810541040aa0406a55af7392"
       }
     ]
   },
@@ -23,56 +23,56 @@
       "state": "Desktop entrance; original sharp cover and restored blurred surround.",
       "width": 1440,
       "height": 1100,
-      "bytes": 96816,
-      "sha256": "5652a925aeaadb1e5339db414b3e7e4b3735ab54bb3435a46f54b3389504b1c1"
+      "bytes": 96836,
+      "sha256": "1d93ec142938b334e13965174e3af06dfd34daabce22efc604473a7ffed91fb5"
     },
     {
       "path": "docs/assets/readme/screens/collection.webp",
       "state": "Light Collection; garment-only cards; Carbon and cargo, untucked; no personal rating.",
       "width": 1440,
       "height": 1100,
-      "bytes": 136238,
-      "sha256": "f432f4ed04fd5983d74a174c8ce6421af8cd5797ac9fa79c45cb39c88f1fe773"
+      "bytes": 152568,
+      "sha256": "ea283df0b0d6de8f03ae2e16038812503f4552f92285fdd64c77267f5d2bf04f"
     },
     {
       "path": "docs/assets/readme/screens/styles.webp",
       "state": "Dark Styles; all four native disclosures closed; no selection change.",
       "width": 1440,
       "height": 1100,
-      "bytes": 167422,
-      "sha256": "cabda84e1e44baf3f98b20c0e7e1d9eaca649055305335e1d4e8f488c5156d7a"
+      "bytes": 203440,
+      "sha256": "07da41e00cdd6b184cfef48f551fd359ced7a12335870d0de27e984c6fa65a66"
     },
     {
       "path": "docs/assets/readme/screens/variants.webp",
       "state": "Dark oversized-half-sleeve disclosure; owned white waffle, denim and shirt/hem/colour controls.",
       "width": 1440,
       "height": 1100,
-      "bytes": 141982,
-      "sha256": "31d21842a7bcbda7591223becfa8c0e8a256a98e272733943e6b48ff3e014d9f"
+      "bytes": 136610,
+      "sha256": "b8462a15b40ff919645511dd9b9b9567cbe4db7093dc8bfaf17d5cb486cd9ab5"
     },
     {
       "path": "docs/assets/readme/screens/pending.webp",
       "state": "Light deep-charcoal cargo selection; exact image and authored assessment unavailable, request export offered.",
       "width": 1440,
       "height": 1100,
-      "bytes": 79858,
-      "sha256": "7aced6231f7412c35747bc83316a90e33121a0e85bfc534179e69ad94dbd337d"
+      "bytes": 61100,
+      "sha256": "2310c7cd862c859102d6f7c3165677f0535a09b98a45ff816552f28d7053a4ea"
     },
     {
       "path": "docs/assets/readme/screens/tools.webp",
       "state": "Private-tools photo-board workspace; empty disposable data, no user photographs or diary.",
       "width": 1440,
       "height": 1100,
-      "bytes": 41480,
-      "sha256": "3b995e4753d0f64af71e1ca87a97cd4869625388a9508b86c20c2ba8994ed95e"
+      "bytes": 41622,
+      "sha256": "6132fe8cd398607fde3ffc3c57546e56b5e7650be379354c5607fe15ad246b38"
     },
     {
       "path": "docs/assets/readme/screens/mobile.webp",
       "state": "Light phone-layout preview; white waffle and blue denim; no personal rating.",
       "width": 390,
       "height": 844,
-      "bytes": 39422,
-      "sha256": "437fba875b621a6fb56a052e9765049eb79638c9a53b6ffa48922ef89368c1de"
+      "bytes": 41762,
+      "sha256": "691a9a3cdec861b46e7bcbb20b4f662fad50c47979dd80d744d49b502054a010"
     }
   ]
 }
