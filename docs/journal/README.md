@@ -5,13 +5,16 @@ It preserves the actual brief, attempts, failures, decisions and limits as a
 readable project story for later video-script research.
 
 Canonical editable input: [manuscript.json](manuscript.json).
-The current source is **v100-a-package-not-another-hand-edit**, with116 scenes.
+The current source is **v101-the-shirt-was-pushed-the-site-was-not**, with117 scenes.
 The Actions experiment takes a reviewed public-safe package rather than
 repeating manual inventory edits. The deep-black waffle test covers65
 compositions. The story preserves the active-mask overwrite, provenance/npm
 entry-point defects and stale count failures; local build,101 domains and12
-scoped browser cases pass. Hosted execution and the separate skill publication
-remain pending at this source cutoff. All115 previous scenes and frozen
+scoped browser cases pass. Hosted Actions actually publishes the garment, then
+fails after push because a receipt reads another job's missing dist. Explicit
+recovery deploys the original qualified artifact without repeating garment work;
+the public entry/module and separate canonical skill publication are verified.
+The first failed run and repair remain on their named clocks. All116 previous scenes and frozen
 editions are preserved; no new PDF review or human acceptance is claimed.
 
 The preceding source is **v99-three-colours-one-clock**, with115 scenes.

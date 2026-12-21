@@ -4,7 +4,9 @@ This is the owner's **separate onboarding experiment**, routed by
 `.github\skills\onboard-garment-action\SKILL.md`. It does not replace or alter
 `add-wardrobe-garment`. Instructions/library publication is not website
 qualification, a successful hosted run, or Pages verification. The first hosted
-run is pending at this documentation checkpoint.
+run qualified and published source but failed before deployment on2026-12-21.
+That is first-attempt history; current delivery and subsequent recovery are
+recorded separately in the [repository delivery evidence](releases/actions-deep-black-oversized-tee.json).
 
 ## Implemented contract
 
@@ -133,7 +135,9 @@ The workflow uses Node22, Python3.12 and pinned onboarding dependencies:
    SHA, **without rebuilding or reintegrating**. Refuses changed qualified
    inputs, unexpected paths or remote main advancement; stages only allowlisted
    integration files, commits under Zanark with session trailers, pushes
-   normally and reads back the remote SHA.
+   normally and reads back the remote SHA. Distribution hashes are captured
+   during qualification while `dist` exists; the publisher consumes that
+   manifest without rebuilding or enumerating absent distribution files.
 5. **deploy** uses `actions/deploy-pages@v4` directly on the qualified artifact
    after source publication. It does not rely on an Actions-token push to
    trigger another Pages workflow.
@@ -173,7 +177,42 @@ exact-source deployment initiation. Report these separately:
 
 Queued/started is not completed; a source push is not a deployment. Public
 readback is separate follow-up and must never be invented from local tests.
-No hosted result is asserted by this documentation.
+The partial hosted result below does not establish a successful deployment.
+
+## Recover after source publication without repeating image/UI work
+
+Hosted run
+[50850602903](https://github.com/Zanark/Valet-de-chambre/actions/runs/50850602903)
+passed preparation and scoped validation and pushed garment commit
+`2643dcbec16d723cba9b82e847e75bac8eede6db`. The publisher then failed reading
+missing `dist` for its receipt; deployment was skipped. The overall run failed
+despite its real source push. Job results, commit parent and exact
+`Onboarding-Run` trailer were read back on2026-12-21.
+
+Use the recovery-capable workflow only with explicit deployment authority:
+manual dispatch on trusted main, `publish=true`,
+`recover_run_id=50850602903`, full
+`published_sha=2643dcbec16d723cba9b82e847e75bac8eede6db`, and empty `request`.
+This is not another garment addition or permission to repeat image/UI work.
+
+The recovery job verifies the original same-repository/main onboarding
+workflow's completed failure, successful validation and failed publisher;
+checks frozen source tree equals that published commit, exact planned parent,
+qualified nonrehearsal receipt/IDs and originating run trailer; then requires
+current main to be a safe descendant with built application/assets unchanged.
+Only explicitly allowlisted maintenance differences are permitted.
+
+It reuses the **original run's** frozen qualification and `github-pages`
+artifact, validates bounded safe tar extraction and `index.html`, and reuploads
+those original static files for direct Pages deployment. No rebuild,
+integration, source commit, image generation/review or UI rerun is performed.
+Remote main is rechecked before deploy. Drift, unavailable/expired artifacts
+or failed trust/tree checks block recovery; never silently rebuild or substitute
+an unrelated artifact. The skipped deployment described above is the dated
+first-attempt result, not a timeless status. Consult the
+[repository delivery evidence](releases/actions-deep-black-oversized-tee.json)
+for subsequent recovery/deployment and independent public readback; none is
+inferred merely from the successful original validation.
 
 ## Preserve product and editorial policy
 

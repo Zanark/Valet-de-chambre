@@ -34,6 +34,22 @@ remain unchanged. Explicit recovery reuses the original qualified Pages
 artifact, rather than charging the garment for another image/browser run.
 Its actual deployment outcome is recorded separately.
 
+Recovery[50854523882](https://github.com/Zanark/Valet-de-chambre/actions/runs/50854523882)
+succeeds from17:09:49Z to17:10:49Z: **60 seconds**, with37 seconds in recovery
+and15 in Pages deployment. Preparation, validation and publication are skipped;
+the original qualified artifact is reused without rebuilding. The public entry
+and compiled `index-CipOIkjK.js` independently contain the new garment at
+22:41:57.7061087+05:30. This is a bounded HTTP readback, not a full public
+browser/optical audit. The [delivery receipt](releases/actions-deep-black-oversized-tee.json)
+keeps application2643dcb, recovery control2237820 and canonical skill09b014e
+distinct.
+
+From the first hosted start to successful recovery completion is **1240
+seconds,20m40s**, including the failure and repair. This named interval excludes
+initial implementation/asset preparation and subsequent documentation. Neither
+the failed7m42s attempt nor the one-minute artifact-only recovery proves the
+owner's ten-minute end-to-end target. The original failed run remains failed.
+
 ## Current correction: stop making a garment pay for unrelated release work
 
 On21 December the owner explicitly changes the routine completion boundary:

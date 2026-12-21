@@ -48,6 +48,33 @@ against the updated inventory. Parallelism does not create missing judgment.
 Source publication, successful Pages deployment and independent public
 readback remain three different observations.
 
+### Recover the release, not the garment
+
+The first hosted example made this distinction concrete (S120). Preparation
+and qualification passed, and the publisher actually pushed2643dcb. Its final
+receipt then enumerated `dist` on a worker that had never downloaded it.
+The red job therefore meant **published source, not deployed website**.
+Repeating garment preparation would have charged the owner for work that was
+already qualified without repairing the missing cross-job contract.
+
+Distribution hashes now cross that boundary in the qualification receipt,
+and publication rejects their absence before a commit or push. A real isolated
+Git regression proves publication without a local `dist`; its changed-condition
+case removes the manifest and proves neither local nor remote source moves.
+Explicit recovery separately verifies the original trusted-main run, successful
+qualification, frozen tree against the published commit and original run
+trailer. It permits only narrow unbuilt control/test/documentation changes.
+For `package.json`, only the test invocation may differ: dependencies and build
+scripts must remain identical. An ancestry check alone would miss a changed app.
+
+Recovery50854523882 deploys the original Pages artifact without rebuilding,
+image preparation or browser qualification. It succeeds in60 seconds; the
+first failed attempt remains462 seconds, and the whole first-hosted-start to
+recovered deployment interval is1240 seconds. A one-minute recovery is not a
+one-minute garment onboarding benchmark. Bounded public HTML/JavaScript
+readback confirms the new identifier; human appearance acceptance and frozen
+documentation editions remain independent.
+
 ## A new colour needs a new qualification
 
 ### Change the construction without inheriting its assumptions

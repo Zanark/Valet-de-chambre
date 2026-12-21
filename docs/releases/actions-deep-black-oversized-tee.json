@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "garmentId": "deep-black-oversized-tee",
+  "applicationSource": "2643dcbec16d723cba9b82e847e75bac8eede6db",
+  "recoveryControlSource": "2237820545c8511906873cdcbf1142cb02d7d6c6",
+  "canonicalSkillSource": "09b014ed260e8dcf632cafd6432525ea7015275d",
+  "sourceSynchronizationObservedAt": "2026-12-21T22:46:26.5767975+05:30",
+  "supportedNewCompositions": 65,
+  "firstHostedAttempt": {
+    "runId": 50850602903,
+    "url": "https://github.com/Zanark/Valet-de-chambre/actions/runs/50850602903",
+    "createdAt": "2026-12-21T16:50:09Z",
+    "completedAt": "2026-12-21T16:57:51Z",
+    "wallSeconds": 462,
+    "conclusion": "failure",
+    "preparation": "success",
+    "qualification": "success",
+    "sourcePublication": "2643dcbec16d723cba9b82e847e75bac8eede6db",
+    "publicationJob": "failure after push: receipt enumerated absent publisher-local dist",
+    "deployment": "skipped"
+  },
+  "artifactRecovery": {
+    "runId": 50854523882,
+    "url": "https://github.com/Zanark/Valet-de-chambre/actions/runs/50854523882",
+    "createdAt": "2026-12-21T17:09:49Z",
+    "completedAt": "2026-12-21T17:10:49Z",
+    "wallSeconds": 60,
+    "recoveryJobSeconds": 37,
+    "deploymentJobSeconds": 15,
+    "conclusion": "success",
+    "deployment": "success",
+    "rebuild": false,
+    "repeatedGarmentPreparationOrQualification": false,
+    "sourceMutation": false,
+    "artifact": "Original qualified github-pages artifact from run50850602903",
+    "binding": "Original trusted-main workflow and successful qualification; frozen source tree equals published commit with original run trailer; current main permits only guarded unbuilt control/test/documentation differences."
+  },
+  "publicReadback": {
+    "observedAt": "2026-12-21T22:41:57.7061087+05:30",
+    "url": "https://zanark.github.io/Valet-de-chambre/",
+    "entryStatus": 200,
+    "compiledModule": "/Valet-de-chambre/assets/index-CipOIkjK.js",
+    "newGarmentIdentifierPresent": true,
+    "scope": "Entry and its actual compiled JavaScript only; not exhaustive resource hashing, a public browser/optical suite or human acceptance."
+  },
+  "performanceLimit": "First hosted start to successful recovery completion is1240 seconds, including failure and repair. Neither the failed462-second attempt nor60-second artifact-only recovery proves ten-minute end-to-end garment throughput. Initial asset/pipeline implementation and final documentation are outside this named interval.",
+  "editorialLimit": "Existing57 dedicated editorials unchanged; no personal ratings or unrated new dedicated outfit editorials generated.",
+  "documentationLimit": "Living book/journal sources maintained; historical frozen PDF editions and human acceptance are not renewed."
+}
