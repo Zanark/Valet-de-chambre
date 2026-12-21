@@ -3,12 +3,13 @@
   "title": "A wardrobe, not a shopping list",
   "subtitle": "From a fitting room to a single-screen wardrobe",
   "author": "Valet de chambre development notebook",
-  "edition": "v102-a-door-to-the-source",
+  "edition": "v103-three-routes-not-three-copies",
   "audience": "private-local",
   "displayOffset": "+05:30",
-  "cutoff": "2026-12-21T22:54:32.7985089+05:30",
-  "scopeNote": "The102nd maintained source has118 scenes and preserves all117 preceding scenes unchanged. The owner asks for a repository link inside the burger menu. A native GitHub anchor reuses existing action alignment and opens an isolated new tab; build101 domains and two focused production Edge cases pass, with desktop/phone and both themes. External navigation is locally intercepted, not a live GitHub audit. Hosted publication, owner acceptance and frozen PDF editions remain separate.",
+  "cutoff": "2026-12-21T23:06:04.1340103+05:30",
+  "scopeNote": "The103rd maintained source has119 scenes and preserves all118 preceding scenes unchanged. The owner cannot distinguish three similarly named Actions workflows. Rename only their display titles to distinguish ordinary latest-code deployment, new-clothing preparation/integration and manual rollback to fixed approved Henley816331d. Every other workflow line is unchanged and17 existing action/recovery guards pass. This does not consolidate jobs, change release gates or establish a new deployed application/PDF edition.",
   "sources": [
+    {"id": "workflow-display-names", "path": "TODO/03_DEPLOYMENT.todo", "description": "Owner's screenshot and workflow-name clarification; three actual route purposes, fixed Henley rollback boundary, name-only comparison and unchanged action/recovery guards."},
     {"id": "repository-menu-link", "path": "TODO/81_REPOSITORY_MENU_LINK.todo", "description": "Explicit owner menu-link request, native isolated repository navigation, shared action alignment, scoped desktop/phone/light/dark keyboard qualification and separate deployment status."},
     {"id": "actions-garment-recovery", "path": "docs/releases/actions-deep-black-oversized-tee.json", "description": "Original hosted source publication and post-push receipt failure; explicit trusted artifact-only recovery, native job outcomes/timings, distinct source/control/library identities and bounded actual-public entry/module readback."},
     {"id": "actions-garment-experiment", "path": "docs/book/05-delivery/chapter.md", "description": "Owner's Actions experiment and separate-skill boundary; reviewed65-composition deep-black waffle package, deterministic preparation, active-mask/provenance corrections, scoped local qualification and frozen source/dist publication design. Hosted outcomes are not assumed."},
@@ -89,6 +90,7 @@
     {"id": "layered", "path": "docs/LAYERED-COLLECTION.md", "description": "Three owned textured tops, layered styling, actual source/mask attempts, capacity fixes, future casting and bounded qualification."}
   ],
   "coverage": [
+    {"sourceId": "workflow-display-names", "locator": "Three routes, not three copies", "entryIds": ["vdc-three-routes-not-three-copies"], "note": "Include the owner's inability to distinguish workflow purposes, ordinary-update versus new-clothing boundaries and the manual route's fixed older source. Preserve actual behavior and workflow paths; names alone are not consolidation or a new release."},
     {"sourceId": "repository-menu-link", "locator": "A door to the source; native menu anchor and isolated new-tab regression", "entryIds": ["vdc-a-door-to-the-source"], "note": "Include the small owner-requested menu addition, preserved current wardrobe tab, shared44px alignment and actual focused production qualification. Do not claim a live GitHub-page audit, hosted deployment or new PDF review."},
     {"sourceId": "actions-garment-recovery", "locator": "Published source is not deployed output; first hosted failure and explicit original-artifact recovery", "entryIds": ["vdc-the-shirt-was-pushed-the-site-was-not"], "note": "Include the owner's actual missing-dist failure report, published2643dcb despite red publisher, pre-mutation manifest repair and real isolated-Git regressions. Recover original qualified Pages artifact without repeating garment work; retain failed462-second and successful60-second runs,1240-second combined named interval, separate new skill8bd0a63 and bounded public readback. Do not invent ten-minute throughput, a full public audit or human approval."},
     {"sourceId": "actions-garment-experiment", "locator": "Let a reviewed package cross the release boundary", "entryIds": ["vdc-a-package-not-another-hand-edit"], "note": "Include the actual owner experiment, separate skill rather than modifying the existing flow, public-safe photographic product,65 exact arrangements, active-mask overwrite, provenance and npm-entry corrections, stale count repair, passing local scope and not-yet-executed hosted boundary. Preserve earlier latency failure; no private references or invented ratings/editorials."},
@@ -197,6 +199,17 @@
     {"sourceId": "layered", "locator": "What changed; images and actual attempts; state and capacity; qualification; publication", "entryIds": ["vdc-layered-live", "vdc-layered-collection"], "note": "Include unknown new sizes, inner/outer ownership distinction, four actual generation calls, lost brown sleeves, dark chroma holes, corrected fixtures, enlarged private capacities, new model preference, local qualification and later exact-source publication. Preserve the earlier entry's uncertainty and distinguish owner acceptance."}
   ],
   "entries": [
+    {
+      "id": "vdc-three-routes-not-three-copies",
+      "when": "2026-12-21T23:06:04.1340103+05:30",
+      "heading": "Three routes, not three copies",
+      "paragraphs": [
+        "The owner sent the Actions sidebar back: every workflow sounded as though it did the same work. The names talked about preparing, qualifying, publishing and deploying, but did not make the decision clear. Ordinary website changes needed the full-test route. A new garment needed the reviewed-request route that also prepared previews and added inventory.",
+        "The third label hid the most important distinction. That manual workflow was pinned to the older approved Henley build816331d, not whichever source happened to be current. Naming it as a manual rollback made that limitation visible before a click. Only the three display-name lines changed; filenames and every other workflow line stayed intact, and all seventeen existing action/recovery guards passed. Clearer labels did not mean the workflows had been merged or that another website release had already succeeded."
+      ],
+      "evidence": [{"sourceId": "workflow-display-names", "locator": "Actual workflow triggers, pinned application revision, display-only diff and17 passing action guards"}],
+      "capabilities": [{"state": "verified", "text": "Three purpose-specific workflow labels with unchanged triggers, jobs, permissions, source bindings and deployment behavior."}]
+    },
     {
       "id": "vdc-a-door-to-the-source",
       "when": "2026-12-21T22:54:32.7985089+05:30",

@@ -7,6 +7,21 @@ This release chapter connects build output, hosting and evidence. You should be
 able to release a small inventory change without publishing private references
 or mistaking a green local build for a public website.
 
+### Choose the workflow by the work it owns
+
+The Actions sidebar now names three different routes explicitly (S122):
+
+| Workflow label | Actual purpose |
+|---|---|
+| Website updates - full tests and deploy latest code | Test ordinary changes on main and publish the resulting website. |
+| Add clothing - create previews, update inventory and deploy | Consume reviewed garment requests, prepare photographic previews, integrate inventory and publish the qualified result; manual rehearsals still do not publish. |
+| Manual rollback - restore Henley build (816331d) | Manually rebuild and deploy that fixed older approved snapshot, not today's latest main. |
+
+These are display-name changes, not a merger or a change to release gates.
+Workflow filenames stay stable so existing dispatches and recovery provenance
+continue to identify the same workflows. The explicit older-build label matters:
+the manual route must not be mistaken for a shortcut to publish current edits.
+
 The hamburger menu's **GitHub repository** link is a native anchor to the
 public source (S121). It opens a new tab so the current wardrobe stays in place;
 `noopener noreferrer` prevents the external tab from receiving an opener.

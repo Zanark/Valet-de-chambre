@@ -1,4 +1,4 @@
-name: Verify and deploy wardrobe
+name: Website updates - full tests and deploy latest code
 on:
   push:
     branches: [main]

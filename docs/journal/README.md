@@ -5,11 +5,10 @@ It preserves the actual brief, attempts, failures, decisions and limits as a
 readable project story for later video-script research.
 
 Canonical editable input: [manuscript.json](manuscript.json).
-The current source is **v102-a-door-to-the-source**, with118 scenes.
-The newest scene adds the owner's hamburger-menu repository link, preserving
-the current wardrobe tab and checking actual keyboard/new-tab behavior across
-desktop/phone and both themes. All117 preceding scenes remain unchanged.
-Local qualification is not an assumed deployment or new PDF review.
+The current source is **v103-three-routes-not-three-copies**, with119 scenes.
+The newest scene clarifies the three Actions workflow names, especially the
+manual route's fixed older Henley source. Only display labels change; all118
+preceding scenes, application behavior and frozen editions remain unchanged.
 
 The preceding milestone remains part of that preserved history:
 The Actions experiment takes a reviewed public-safe package rather than

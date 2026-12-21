@@ -1,4 +1,4 @@
-name: Deploy locally qualified wardrobe release
+name: Manual rollback - restore Henley build (816331d)
 
 on:
   workflow_dispatch:

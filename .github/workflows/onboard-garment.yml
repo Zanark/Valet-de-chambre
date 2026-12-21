@@ -1,4 +1,4 @@
-name: Prepare, qualify and publish garment requests
+name: Add clothing - create previews, update inventory and deploy
 
 on:
   push:

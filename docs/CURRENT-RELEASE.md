@@ -135,7 +135,9 @@ the existing independent-public verifier; other artifact bytes remain exact.
 
 This is a deliberate manual release gate based on the complete local
 qualification, not a successful hosted native-capture result. The original
-`Verify and deploy wardrobe` workflow and its strict tests remain unchanged.
+`pages.yml` workflow and its strict tests remain unchanged. Its display name is
+now `Website updates - full tests and deploy latest code`; older runs retain
+the historical `Verify and deploy wardrobe` label.
 Hosted cadence limitations, public readback and actual-public journeys are
 separate evidence. Exact [50622830017](https://github.com/Zanark/Valet-de-chambre/actions/runs/50622830017)
 build/deploy succeeds for workflow `c58ab59` and application `e125162`.

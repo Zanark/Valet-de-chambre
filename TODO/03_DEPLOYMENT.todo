@@ -17,8 +17,10 @@ context stores, dependencies or test scratch files are deployed.
 Completion evidence: Successful Pages run 49608168962 for fc7c009; all six public
 browser cases passed. Public asset comparison and review scope are recorded in
 docs/DELIVERY.md. Three finite workstreams map to issues and Project 22 items.
-Completion log: 2026-12-15 - Public V1 verified after pinning a supported hosted
-runner. Additional documentation/test commits pass the same deployment gate;
-the first verified launch remains immutable historical evidence.
+Completion log:
+- 2026-12-21T23:06:04.1340103+05:30 - Rename the three Actions display titles to distinguish latest-code website updates, new-clothing preparation/integration and manual rollback to the fixed approved Henley build816331d. Every other workflow line remains identical;17 existing action/recovery guards pass. File paths, triggers, jobs, permissions and deployment behavior are unchanged. Existing menu-link deployment remains a separate run, not a result of these label checks.
+- 2026-12-15 - Public V1 verified after pinning a supported hosted
+  runner. Additional documentation/test commits pass the same deployment gate;
+  the first verified launch remains immutable historical evidence.
 
 GitHub issue: https://github.com/Zanark/Valet-de-chambre/issues/3
