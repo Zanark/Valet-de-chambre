@@ -7,7 +7,62 @@ dusky blue. The owner explicitly reports that onboarding takes too long.
 Failed work, the colour correction and release verification remain on the
 original clock.
 
-## Latest checkpoint: two hours, still blocked
+## Implemented: a short correction loop, then one complete qualification
+
+The21 December optimization request now has executable tooling, not just
+process advice:
+
+```powershell
+npm run onboarding:check -- --garment navy-half-sleeve
+npm run onboarding:check -- --garment navy-half-sleeve --full
+```
+
+Use the first command during corrections; use the second once the actual
+rendered garment and scope are stable. Both stop at the first failed stage.
+The full mode still requires **one unfiltered complete invocation**; it
+does not stitch a release from focused fragments. Successful releases pay
+for the preflight as well as that complete suite. This change targets wasted
+failed iterations and feedback latency, not a faster clean full suite.
+
+The first production-lane preflight passes build,95 domain cases, three
+native optical/storage cases and eight inventory/new-item cases. Its gates
+finish **169.864s =2m49.864s** after the automatic receipt starts, when the
+complete invocation begins at19:22:29.894+05:30. This is measured focused
+feedback, **not** a completed onboarding or a comparable full-suite speedup.
+Build takes8.789s, domain8.213s, environment70.274s and garment81.120s,
+including child startup/teardown; initial input hashing and orchestration
+explain the remaining interval. Five new runner guard cases pass separately.
+The full invocation's actual result must be recorded independently.
+
+The source of avoidable time is more specific than the earlier prose implied.
+The first failed full report records its **first assertion failure45.536s**
+after test start, but the invocation continues to1217.050s. The final old
+full run first fails at305.705s and continues to1177.258s. Thus those reports
+contain1171.514s and871.553s respectively **after an already failed case**.
+Earlier references to discovering the counts "at the end" describe the
+eventual report handback, not when the assertion actually failed.
+`test:e2e` now uses `--max-failures=1`, preventing that continued test work.
+These are retained-report intervals, not a claim that a new run's teardown
+will take zero time or a measured identical-input replay.
+
+The runner uses compiled preview locally as well as in CI, not a second
+development watcher. It refuses to reuse a server or follow inherited
+`LIVE_URL`, and Playwright owns/cleans its disposable contexts and preview.
+It preserves the installed Edge/CI Chromium choice and all optical thresholds.
+Exact-ID coverage is mandatory, including actual rendered-colour/export
+assertions; unrelated inventory cases cannot silently qualify a mistyped ID.
+Empty, skipped, retried and expected-failed reports are not passes. Input
+fingerprints reject a successful run whose application/assets/tests/build
+inputs changed during execution. Nothing here automatically generates art,
+updates personal ratings, promotes localhost or deploys.
+
+Per-run evidence is saved automatically under ignored
+`.local\garment-onboarding\<stable-id>\checks\<UTC timestamp>-<PID>\`.
+The receipt contains each phase's start/duration/exit/result and explicit
+`fullSuitePassed`/`deliveryVerified` boundaries, with separate browser JSON.
+Old receipts are retained. The CLI's orchestration guard tests run in CI.
+
+## Historical blocked checkpoint: two hours
 
 At **2026-12-21T19:07:50.207139+05:30**, the original request has taken
 **7229.674s =2h00m29.674s**, without verified delivery. The four complete/
@@ -103,7 +158,7 @@ known reads/coverage joins, and independent documentation/library work while
 one stable full qualification runs. It must not repeat an unchanged passing
 suite or launch competing heavy captures without a concrete reason.
 
-Those are process corrections, **not an already measured speedup**. Another
+At that checkpoint these were process corrections, **not a measured speedup**. Another
 comparable completed sample is needed to quantify improvement. No CPU,
 monetary cost or general garments-per-hour estimate is inferred. Required
 visual, private-data, browser and release gates are not reduced.

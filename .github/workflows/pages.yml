@@ -21,6 +21,7 @@ jobs:
         with:
           node-version: '22'
       - run: npm ci --no-fund --no-audit
+      - run: npm run test:onboarding
       - run: npm run build && npm test
       - run: npx playwright install --with-deps chromium
       - run: npx playwright test glass.spec.ts studio.spec.ts --grep 'painted wallpaper stays|historical cutout lighting'

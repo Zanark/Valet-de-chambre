@@ -1,0 +1,154 @@
+import { createHash } from 'node:crypto';
+import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { dirname, join, relative, sep } from 'node:path';
+import { spawnSync } from 'node:child_process';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import { parseArgs } from 'node:util';
+
+const root = dirname(dirname(fileURLToPath(import.meta.url)));
+
+export function options(args) {
+  const { values } = parseArgs({
+    args,
+    options: { garment: { type: 'string' }, full: { type: 'boolean', default: false } },
+  });
+  if (!values.garment || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(values.garment)) {
+    throw new Error('Use npm run onboarding:check -- --garment <stable-id> [--full].');
+  }
+  return values;
+}
+
+export function plan({ garment, full }) {
+  const stages = [
+    { name: 'build', npm: ['run', 'build'] },
+    { name: 'domain', npm: ['test'] },
+    { name: 'environment', grep: '@onboarding-environment' },
+    { name: 'garment', grep: `@onboarding-inventory|(?:^|\\s)${garment} onboarding\\b` },
+  ];
+  if (full) stages.push({ name: 'complete' });
+  return stages;
+}
+
+function specs(suite) {
+  return [...(suite.specs ?? []), ...(suite.suites ?? []).flatMap(specs)];
+}
+
+export function verifyReport(report, garment) {
+  const selected = specs(report);
+  const tests = selected.flatMap(spec => spec.tests);
+  if (report.errors?.length || !tests.length || tests.some(test =>
+    test.expectedStatus !== 'passed' || test.results.length !== 1 ||
+    test.results[0].status !== 'passed' || test.results[0].retry !== 0)) {
+    throw new Error('Browser report is missing, incomplete, failed, skipped or retried; qualification is blocked.');
+  }
+  if (garment && !selected.some(spec => spec.title.startsWith(`${garment} onboarding `))) {
+    throw new Error(`No exact ${garment} onboarding case ran. Add its focused regression before qualification.`);
+  }
+  return tests.length;
+}
+
+export function runStages(stages, execute, save) {
+  for (const stage of stages) {
+    stage.startedAt = new Date().toISOString();
+    const start = performance.now();
+    stage.status = 'running';
+    save();
+    try {
+      execute(stage);
+      stage.status = 'passed';
+    } catch (error) {
+      stage.status = 'failed';
+      stage.error = String(error);
+      throw error;
+    } finally {
+      stage.durationMs = performance.now() - start;
+      save();
+    }
+  }
+}
+
+function fingerprint() {
+  const files = [];
+  function collect(directory) {
+    for (const entry of readdirSync(directory, { withFileTypes: true })) {
+      const path = join(directory, entry.name);
+      if (entry.isDirectory()) collect(path);
+      else if (entry.isFile()) files.push(path);
+      else throw new Error(`Unexpected non-file qualification input: ${path}`);
+    }
+  }
+  for (const directory of ['src', 'tests', 'public', 'scripts']) collect(join(root, directory));
+  for (const name of readdirSync(root)) {
+    if (/^(package(-lock)?\.json|playwright\.config\..+|vite\.config\..+|tsconfig.*\.json|index\.html)$/.test(name)) {
+      files.push(join(root, name));
+    }
+  }
+  const hash = createHash('sha256');
+  for (const path of files.sort()) {
+    const name = relative(root, path).split(sep).join('/');
+    const digest = createHash('sha256').update(readFileSync(path)).digest('hex');
+    hash.update(`${name}\0${digest}\n`);
+  }
+  return hash.digest('hex');
+}
+
+function main(args) {
+  const settings = options(args);
+  if (!process.env.npm_execpath) throw new Error('Invoke through npm run onboarding:check.');
+  const run = join(root, '.local', 'garment-onboarding', settings.garment, 'checks',
+    `${new Date().toISOString().replace(/[:.]/g, '-')}-${process.pid}`);
+  mkdirSync(run, { recursive: true });
+  const receipt = {
+    schemaVersion: 1, garment: settings.garment, mode: settings.full ? 'full' : 'preflight',
+    startedAt: new Date().toISOString(), status: 'running', fullSuitePassed: false,
+    deliveryVerified: false, node: process.version, browser: process.env.CI ? 'chromium' : 'msedge',
+    inputSha256: fingerprint(),
+    stages: plan(settings).map(stage => ({ ...stage, status: 'not-run' })),
+  };
+  const start = performance.now();
+  const save = () => writeFileSync(join(run, 'receipt.json'), `${JSON.stringify(receipt, null, 2)}\n`);
+  // Never reuse an unrelated server or let LIVE_URL redirect source qualification.
+  const env = { ...process.env, LIVE_URL: '', VALET_TEST_BUILD: '1' };
+  try {
+    runStages(receipt.stages, stage => {
+      console.log(`\nOnboarding: ${stage.name}`);
+      const report = join(run, `${stage.name}.json`);
+      const args = stage.npm
+        ? [process.env.npm_execpath, ...stage.npm]
+        : [join(root, 'node_modules', '@playwright', 'test', 'cli.js'), 'test',
+          '--max-failures=1', '--reporter=line,json',
+          ...(stage.grep ? ['--grep', stage.grep] : [])];
+      const result = spawnSync(process.execPath, args, {
+        cwd: root, stdio: 'inherit',
+        env: { ...env, PLAYWRIGHT_JSON_OUTPUT_FILE: report },
+      });
+      stage.exitCode = result.status;
+      if (result.error) throw result.error;
+      if (result.status !== 0) throw new Error(`${stage.name} exited ${result.status}; later stages were not run.`);
+      if (!stage.npm) {
+        stage.tests = verifyReport(JSON.parse(readFileSync(report, 'utf8')),
+          stage.name === 'garment' ? settings.garment : undefined);
+      }
+    }, save);
+    if (fingerprint() !== receipt.inputSha256) {
+      throw new Error('Qualification inputs changed during this run. Do not reuse its pass.');
+    }
+    receipt.status = settings.full ? 'full-suite-passed' : 'preflight-passed';
+    receipt.fullSuitePassed = settings.full;
+  } catch (error) {
+    receipt.status = 'failed';
+    receipt.error = String(error);
+    console.error(receipt.error);
+    process.exitCode = 1;
+  } finally {
+    receipt.finishedAt = new Date().toISOString();
+    receipt.durationMs = performance.now() - start;
+    save();
+    console.log(`\n${receipt.status}; receipt: ${join(run, 'receipt.json')}`);
+    if (!settings.full) console.log('Preflight only: the complete browser suite and delivery are NOT qualified.');
+  }
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  main(process.argv.slice(2));
+}

@@ -3,11 +3,11 @@
   "title": "A wardrobe, not a shopping list",
   "subtitle": "From a fitting room to a single-screen wardrobe",
   "author": "Valet de chambre development notebook",
-  "edition": "v95-the-wait-was-not-a-pass",
+  "edition": "v96-a-short-loop-before-the-long-gate",
   "audience": "private-local",
   "displayOffset": "+05:30",
-  "cutoff": "2026-12-21T19:07:50.207139+05:30",
-  "scopeNote": "The ninety-fifth maintained source has111 scenes and preserves all110 preceding scenes unchanged. The measured onboarding reaches2h00m30s while release remains blocked. Four nonoverlapping full/superseded attempts account for74m21s. Preserve174/175 and172/175, optical71/62 insufficient pairs, recurring pre-context Edge closure, separately passing export/context pair and rejected3/4 isolation experiment. No invented cause, weaker gate, stitched qualification, completed delivery, human acceptance or renewed frozen edition.",
+  "cutoff": "2026-12-21T19:25:59.9149436+05:30",
+  "scopeNote": "The ninety-sixth maintained source has112 scenes and preserves all111 preceding scenes unchanged. The owner's request for actual optimization produces executable production preflight, automatic separate phase receipts, exact-ID/report guards and a fail-fast unfiltered full path. The first preflight gates pass at169.864s; the complete invocation remains running at this cutoff. Historical first-failure timestamps correct earlier final-report-handback wording. No end-to-end speedup, complete release, browser-internal cause, human acceptance or renewed frozen edition is invented.",
   "sources": [
     {"id": "garment-performance", "path": "docs/GARMENT-ONBOARDING-PERFORMANCE.md", "description": "Explicit owner latency request; actual87m13s unfinished snapshot, failed/stopped/focused run times, native tool-count/envelope limitations and workflow prevention changes without weakened qualification."},
     {"id": "dusky-blue-correction", "path": "docs/GARMENT-ONBOARDING.md", "description": "Explicit owner colour correction, construction-base versus actual-preview distinction, muted product/metadata/export chain, stable private identities, scoped v12 fashion review and actual qualification limits."},
@@ -84,6 +84,7 @@
     {"id": "layered", "path": "docs/LAYERED-COLLECTION.md", "description": "Three owned textured tops, layered styling, actual source/mask attempts, capacity fixes, future casting and bounded qualification."}
   ],
   "coverage": [
+    {"sourceId": "garment-performance", "locator": "Implemented short correction loop and retained first-failure timestamps; bookS115", "entryIds": ["vdc-a-short-loop-before-the-long-gate"], "note": "The owner wants actual optimization, not another report. Record the executable production preflight, measured169.864s to completed gates, five runner guards and automatic separate receipts. Distinguish shorter focused feedback from unchanged full-suite coverage/cost and actual delivery. Correct first-failure versus final-handback interpretation without rewriting earlier scenes; preserve the pending complete invocation at this cutoff."},
     {"sourceId": "dusky-blue-correction", "locator": "21 December colour correction; workstream77; bookS112", "entryIds": ["vdc-the-blue-had-to-be-dusky"], "note": "Include the owner's dusky-blue correction, eight actual rendered routes rather than original bright bases, retained generated master, 45 reconsidered assessments and the stopped changed-input run. Preserve private Windows checker/import mistakes and the isolated watcher failure. Distinguish two focused production passes from full source qualification, live delivery, updated library publication and human acceptance."},
     {"sourceId": "navy-material-regression", "locator": "21 December smooth-navy regression; workstream77; bookS111", "entryIds": ["vdc-not-another-waffle-shirt"], "note": "The owner wants the reusable skill tested on one owned smooth oversized shirt for tucked/untucked and skater styles. Include actual construction/unknowns, new product rather than waffle recolouring, all45 exact compositions and old-key preservation. Record incorrect test assumptions and the real unversioned export URL correction; do not turn no image-tool error into proof of a quota reset or mistake Today eligibility for the rating gate. Full source-bound browser/public/library delivery remains pending at this cutoff."},
     {"sourceId": "alignment-delivery", "locator": "Application7660dd1; Pages50662989465; actual-local/public and independent HTTP readback", "entryIds": ["vdc-the-same-wardrobe-at-both-addresses"], "note": "Complete173 production cases are one source-bound invocation, not stitched169/171 attempts. Include resources-first protected-local promotion, actual13/13 journeys, all685 public resources, the entry-only LF contract missed by the first checker and native-scroll pixels prompted by a cropped phone capture. Preserve original hosted269/218/zero pairs, separate human acceptance, unchanged106 older scenes and frozen editions."},
@@ -185,6 +186,19 @@
     {"sourceId": "layered", "locator": "What changed; images and actual attempts; state and capacity; qualification; publication", "entryIds": ["vdc-layered-live", "vdc-layered-collection"], "note": "Include unknown new sizes, inner/outer ownership distinction, four actual generation calls, lost brown sleeves, dark chroma holes, corrected fixtures, enlarged private capacities, new model preference, local qualification and later exact-source publication. Preserve the earlier entry's uncertainty and distinguish owner acceptance."}
   ],
   "entries": [
+    {
+      "id": "vdc-a-short-loop-before-the-long-gate",
+      "when": "2026-12-21T19:25:59.9149436+05:30",
+      "heading": "A short loop before the long gate",
+      "paragraphs": [
+        "The owner did not want another explanation of why onboarding was slow. They wanted it changed, saying the wait made them not want to run the process again. The earlier timing requirements had exposed the problem without giving the next correction a shorter route. This time the result needed to be an executable command.",
+        "The new correction loop builds the production site, runs its domain checks, then tests native wallpaper sampling and visible storage failures before exercising the shared inventory assertions and the exact new garment. It rejects a garment ID without its own focused case; passing unrelated cards cannot stand in for the new shirt. Five small guard tests check the stop-on-failure and report boundaries. Per-run timings and browser reports are written automatically rather than reconstructed through another long series of tool calls.",
+        "The first actual loop passed the build,95 domain cases, three environment cases and eight inventory or dusky-blue journeys. Those preflight gates finished in two minutes and fifty seconds. That was useful earlier feedback, not the same coverage as a twenty-minute complete suite. Full mode still launches every browser case together after the gates pass, and it was running at this cutoff while documentation work continued independently.",
+        "A closer reading of the old reports made the waste more concrete. The first stale-count assertion had failed after45.536 seconds, but its complete invocation carried on to1217.050 seconds. Earlier wording about discovering counts at the end described receiving the final report, not when the assertion failed. The default browser command now stops on its first failure instead of continuing that work. A clean full run still costs a clean full run; no threshold, retry or release requirement was reduced to manufacture a faster number."
+      ],
+      "evidence": [{"sourceId": "garment-performance", "locator": "169.864s actual preflight handoff, automatic per-stage reports and retained45.536s/305.705s first-failure timestamps"}],
+      "capabilities": [{"state": "verified", "text": "Executable production preflight passes build/95 domains/three environment/eight inventory-exact-item checks, with five runner guards, automatic receipts and fail-fast full path. Full qualification and deployment remain separate; no measured end-to-end speedup or owner acceptance."}]
+    },
     {
       "id": "vdc-the-wait-was-not-a-pass",
       "when": "2026-12-21T19:07:50.207139+05:30",

@@ -905,7 +905,7 @@ for (const size of [{ width: 1440, height: 900 }, { width: 390, height: 844 }, {
   });
 }
 
-test('filters, keyboard selection, locked recommendations and export remain available through screens', async ({ page }) => {
+test('filters, keyboard selection, locked recommendations and export remain available through screens', { tag: '@onboarding-inventory' }, async ({ page }) => {
   await page.goto('./'); await enter(page);
   await click(page, page.locator('[data-style=minimal]'));
   await click(page, page.locator('[data-garment=white-tee]'));
@@ -922,7 +922,7 @@ test('filters, keyboard selection, locked recommendations and export remain avai
   expect((await pending).suggestedFilename()).toBe('valet-saved-outfits.json');
 });
 
-test('missing raster assets and blocked legacy storage remain explicit and usable', async ({ page }) => {
+test('missing raster assets and blocked legacy storage remain explicit and usable', { tag: '@onboarding-environment' }, async ({ page }) => {
   await page.addInitScript(() => { Storage.prototype.setItem = () => { throw new DOMException('Blocked', 'SecurityError'); }; });
   await page.route('**/editorial/combinations/**', route => route.abort());
   await page.route('**/editorial/brand/**', route => route.abort());

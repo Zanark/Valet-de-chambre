@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 import { bounds, click, enter, openTools, select, setTheme, tool } from './viewport-helpers';
 import { privateState, restorePrivate } from './private-fixtures';
 
-test('unrated catalogue lists all combinations once, toggles hems and saves one rating without generating images', async ({ page }) => {
+test('unrated catalogue lists all combinations once, toggles hems and saves one rating without generating images', { tag: '@onboarding-inventory' }, async ({ page }) => {
   await openTools(page); await tool(page, 'combinations');
   await expect(page.locator('#combination-count')).toContainText('235 combinations / 235 not yet rated');
   await expect(page.locator('.combination-card')).toHaveCount(6);
@@ -30,7 +30,7 @@ test('unrated catalogue lists all combinations once, toggles hems and saves one 
   await expect(page.locator('#combination-count')).toContainText('234 not yet rated');
 });
 
-test('legacy conflicting hem ratings remain reviewed and intact, and a board-only combination is rateable', async ({ page }) => {
+test('legacy conflicting hem ratings remain reviewed and intact, and a board-only combination is rateable', { tag: '@onboarding-inventory' }, async ({ page }) => {
   await openTools(page);
   const data = await privateState(page);
   data.ratings = { 'red-tee--black-cargos': 1, 'red-tee--black-cargos--untucked': 5 };

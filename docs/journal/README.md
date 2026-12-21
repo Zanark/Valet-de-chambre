@@ -5,7 +5,16 @@ It preserves the actual brief, attempts, failures, decisions and limits as a
 readable project story for later video-script research.
 
 Canonical editable input: [manuscript.json](manuscript.json).
-The current source is **v95-the-wait-was-not-a-pass**, with111 scenes.
+The current source is **v96-a-short-loop-before-the-long-gate**, with112 scenes.
+The owner requests actual optimization rather than another timing report.
+The new production preflight gates pass build/95 domains/three environment/
+eight inventory-exact-item cases in169.864s before the full invocation starts.
+Five runner guards and automatic phase receipts preserve failures and exact-ID
+coverage. Historical first-failure timestamps correct final-handback wording.
+All111 earlier scenes and frozen editions remain unchanged; at this source's
+19:25:59.9149436+05:30 cutoff the complete run is still pending. Shorter focused
+feedback is not full-suite equivalence, completed delivery or owner acceptance.
+The preceding source is **v95-the-wait-was-not-a-pass**, with111 scenes.
 At its19:07:50.207139+05:30 cutoff, measured elapsed time is2h00m30s and
 actual delivery remains blocked. It preserves174/175 and172/175, insufficient
 native optical pairs, recurring context closure, separate focused successes

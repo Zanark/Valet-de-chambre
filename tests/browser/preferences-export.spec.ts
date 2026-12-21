@@ -25,7 +25,7 @@ async function stored(page: Page): Promise<LifeState> {
   }));
 }
 
-test('one private handoff preserves exact ratings, saves, legacy collections, settings and optional garment-photo drafts', async ({ page }) => {
+test('one private handoff preserves exact ratings, saves, legacy collections, settings and optional garment-photo drafts', { tag: '@onboarding-inventory' }, async ({ page }) => {
   const unknown = { topId: 'grey-ribbed', bottomId: 'black-cargos', layered: true };
   const charcoal = { ...unknown, shortSleeveColor: 'charcoal' as const };
   const a = 'grey-ribbed--black-cargos--reference', b = 'grey-ribbed--black-cargos--charcoal';

@@ -40,6 +40,35 @@ the context failure and is removed. The correct conclusion is an explicit
 release blocker, not an unmeasured browser diagnosis, weaker assertion or
 another unchanged expensive retry (S114).
 
+### Fail early without pretending a short run is the release
+
+The next change turns advice into an executable correction loop:
+`npm run onboarding:check -- --garment navy-half-sleeve`. It builds the
+production artifact, runs domain checks, checks native sampling/storage,
+then exercises inventory-sensitive and exact-item journeys. The measured
+preflight gates finish in2m49.864s; the expensive full invocation starts only
+after they pass. Missing exact-ID coverage and incomplete/skipped/retried
+reports are failures, not permission to accept unrelated passing cases.
+
+The retained first full report also corrects the phrase "at the end":
+the first count assertion actually fails at45.536s, while the invocation
+continues until1217.050s. Automatic `--max-failures=1` stops after failure
+instead of spending the remaining test work. It does not remove any case
+from a successful complete invocation (S115).
+
+Add `--full` only after the short correction loop and actual visual review
+are stable. It runs one unfiltered complete browser suite after preflight;
+no fragments are stitched together. Successful release therefore still pays
+the full-suite cost. This is a trade: a small up-front cost catches expensive
+rework earlier, rather than claiming that fewer checks prove the same thing.
+Source fingerprints reject changed-input success; source verification,
+human acceptance and actual delivery remain distinct.
+
+Changed-condition retry: a new garment ID has no focused test but all shared
+inventory checks pass. Should the runner accept it? No: those checks cannot
+prove that item's colour, hems or exports. Add its actual construction-aware
+regression, rather than aliasing another garment or weakening the guard.
+
 ### A different material is not just another swatch
 
 The owner later corrects this same tee's colour to **dusky blue**. This

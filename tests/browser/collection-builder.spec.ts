@@ -211,7 +211,7 @@ test('garment look rail browses independently and opens an exact layered outfit 
   await bounds(page);
 });
 
-test('the garment rail includes unpictured combinations and keeps the selected exact hem in the agent request', async ({ page }) => {
+test('the garment rail includes unpictured combinations and keeps the selected exact hem in the agent request', { tag: '@onboarding-inventory' }, async ({ page }) => {
   await page.goto('./'); await enter(page);
   await page.locator('.panel-tabs [data-panel=preview]').click();
   await page.locator('#looks-garment').selectOption('deep-charcoal-cargos');

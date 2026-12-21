@@ -8,7 +8,9 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview --host 127.0.0.1",
     "test": "vitest run --dir tests wardrobe.test.ts life.test.ts wardrobe-insights.test.ts",
-    "test:e2e": "playwright test",
+    "test:e2e": "playwright test --max-failures=1",
+    "onboarding:check": "node scripts/check-garment-onboarding.mjs",
+    "test:onboarding": "node --test tests/onboarding-check.test.mjs",
     "docs": "node scripts/build-book.mjs"
   },
   "dependencies": {

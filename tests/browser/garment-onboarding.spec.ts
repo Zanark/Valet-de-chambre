@@ -33,7 +33,7 @@ async function expectDuskyBlue(template: Locator): Promise<void> {
   expect(samples.blue).toBeLessThan(140);
 }
 
-test('all owned default garment references have antialiased white contours and transparent margins', async ({ page }) => {
+test('all owned default garment references have antialiased white contours and transparent margins', { tag: '@onboarding-inventory' }, async ({ page }) => {
   test.setTimeout(90000);
   await page.goto('./'); await enter(page);
   const references = await page.locator('#garments [data-garment] img').evaluateAll(images =>

@@ -275,7 +275,7 @@ for (const theme of ['dark', 'light'] as const) test(`outfit transitions never f
   expect(result.mismatches).toEqual([]);
 });
 
-for (const theme of ['dark', 'light'] as const) test(`painted wallpaper stays continuous during outfit changes at desktop recording size in ${theme}`, async ({ page, context }) => {
+for (const theme of ['dark', 'light'] as const) test(`painted wallpaper stays continuous during outfit changes at desktop recording size in ${theme}`, { tag: '@onboarding-environment' }, async ({ page, context }) => {
   test.setTimeout(90000);
   await page.setViewportSize({ width: 2552, height: 1250 });
   await page.addInitScript(theme => localStorage.setItem('valet-wardrobe-v1', JSON.stringify({
