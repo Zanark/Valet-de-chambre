@@ -163,6 +163,20 @@
       "width": 600,
       "height": 800,
       "method": "Colour-only derivative of existing public-safe generated grey-ribbed transparent product, source sha256:69e1bd5704952e1bedacb6cc5263f2663a69de5d11d8d6754c79c70f44d33497. Linear-light recolouring preserves its alpha, silhouette, visible vertical-rib shading and folds. Approximate colour, rib spacing and cut; not a new AI generation, a model crop or a photograph of the actual owned garment. No commercial references or people included."
+    },
+    {
+      "path": "sources/baby-pink-long-sleeve-product.png",
+      "sha256": "9960d6e685479a9e85e8aba330c2fbccfc235ecf67549161d543643dd72d22ab",
+      "width": 600,
+      "height": 800,
+      "method": "Colour-only linear-light derivative of the existing public-safe generated smooth white-tee transparent product, source sha256:1420e9c7a03487aa1739cc896a8f048c0203bb42314474398ec658f8adda99e6. Alpha, broad crew silhouette, smooth shading and folds are preserved. Approximate colour and oversized geometry, not an actual owned-garment photograph, commercial model crop, exact fit or a new AI generation."
+    },
+    {
+      "path": "sources/navy-blue-long-sleeve-product.png",
+      "sha256": "c967ac61d93b0af7bd9a8a195186b9438ddc6befe32ab3ac0d2abf85147540e2",
+      "width": 600,
+      "height": 800,
+      "method": "Colour-only linear-light derivative of the existing public-safe generated smooth white-tee transparent product, source sha256:1420e9c7a03487aa1739cc896a8f048c0203bb42314474398ec658f8adda99e6. Alpha, broad crew silhouette, smooth shading and folds are preserved. Approximate colour and oversized geometry, not an actual owned-garment photograph, commercial model crop, exact fit or a new AI generation."
     }
   ],
   "garments": [
@@ -610,6 +624,28 @@
       "sourceSHA256": "f31bf0d99fb37335bd6d0e9c5b347e0f75190b2a516d03a9fa4d8c820667522e",
       "method": "Colour-only derivative of existing public-safe generated grey-ribbed transparent product, source sha256:69e1bd5704952e1bedacb6cc5263f2663a69de5d11d8d6754c79c70f44d33497. Linear-light recolouring preserves its alpha, silhouette, visible vertical-rib shading and folds. Approximate colour, rib spacing and cut; not a new AI generation, a model crop or a photograph of the actual owned garment. No commercial references or people included.",
       "onboardingRequest": "onboarding/requests/olive-green-ribbed/manifest.json"
+    },
+    {
+      "id": "baby-pink-long-sleeve",
+      "path": "baby-pink-long-sleeve.webp",
+      "sha256": "407b49e6c8282f3189ec457199bebc2f8a488b2e41377ed71bc1ebe622757afa",
+      "width": 600,
+      "height": 800,
+      "source": "sources/baby-pink-long-sleeve-product.png",
+      "sourceSHA256": "9960d6e685479a9e85e8aba330c2fbccfc235ecf67549161d543643dd72d22ab",
+      "method": "Colour-only linear-light derivative of the existing public-safe generated smooth white-tee transparent product, source sha256:1420e9c7a03487aa1739cc896a8f048c0203bb42314474398ec658f8adda99e6. Alpha, broad crew silhouette, smooth shading and folds are preserved. Approximate colour and oversized geometry, not an actual owned-garment photograph, commercial model crop, exact fit or a new AI generation.",
+      "onboardingRequest": "onboarding/requests/baby-pink-long-sleeve/manifest.json"
+    },
+    {
+      "id": "navy-blue-long-sleeve",
+      "path": "navy-blue-long-sleeve.webp",
+      "sha256": "24006bb42f46d17c4026226c1327cfdb5c1c28563b42bf981b701b80ea0b6f2f",
+      "width": 600,
+      "height": 800,
+      "source": "sources/navy-blue-long-sleeve-product.png",
+      "sourceSHA256": "c967ac61d93b0af7bd9a8a195186b9438ddc6befe32ab3ac0d2abf85147540e2",
+      "method": "Colour-only linear-light derivative of the existing public-safe generated smooth white-tee transparent product, source sha256:1420e9c7a03487aa1739cc896a8f048c0203bb42314474398ec658f8adda99e6. Alpha, broad crew silhouette, smooth shading and folds are preserved. Approximate colour and oversized geometry, not an actual owned-garment photograph, commercial model crop, exact fit or a new AI generation.",
+      "onboardingRequest": "onboarding/requests/navy-blue-long-sleeve/manifest.json"
     }
   ],
   "visualReview": {

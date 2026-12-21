@@ -250,6 +250,28 @@
       "sourceSHA256": "112f32bf1a22092a3aa12871e26aa7cf417d4c9c52001650a326deb8b7754844",
       "method": "Colour-only derivative of existing public-safe generated grey-ribbed transparent product, source sha256:69e1bd5704952e1bedacb6cc5263f2663a69de5d11d8d6754c79c70f44d33497. Linear-light recolouring preserves its alpha, silhouette, visible vertical-rib shading and folds. Approximate colour, rib spacing and cut; not a new AI generation, a model crop or a photograph of the actual owned garment. No commercial references or people included.",
       "onboardingRequest": "onboarding/requests/olive-green-ribbed/manifest.json"
+    },
+    {
+      "id": "baby-pink-long-sleeve",
+      "path": "baby-pink-long-sleeve.webp",
+      "sha256": "3f10a4da1c74749413ebc0720259801917553cb286349fc1de43938868a33207",
+      "width": 600,
+      "height": 800,
+      "source": "../transparent/baby-pink-long-sleeve.webp",
+      "sourceSHA256": "f9eae611125d5bc8c57e264ced0a4d6fccac5ec035333090ba081cf570589804",
+      "method": "Colour-only linear-light derivative of the existing public-safe generated smooth white-tee transparent product, source sha256:1420e9c7a03487aa1739cc896a8f048c0203bb42314474398ec658f8adda99e6. Alpha, broad crew silhouette, smooth shading and folds are preserved. Approximate colour and oversized geometry, not an actual owned-garment photograph, commercial model crop, exact fit or a new AI generation.",
+      "onboardingRequest": "onboarding/requests/baby-pink-long-sleeve/manifest.json"
+    },
+    {
+      "id": "navy-blue-long-sleeve",
+      "path": "navy-blue-long-sleeve.webp",
+      "sha256": "36a1eb2fb86f15e4387d193794e0659389b063e434601bd1d3a938aa791a0cfb",
+      "width": 600,
+      "height": 800,
+      "source": "../transparent/navy-blue-long-sleeve.webp",
+      "sourceSHA256": "0152c133d8ddf48c45286ee37b8b1dd7a7275af109a84790bd489836719e7ce8",
+      "method": "Colour-only linear-light derivative of the existing public-safe generated smooth white-tee transparent product, source sha256:1420e9c7a03487aa1739cc896a8f048c0203bb42314474398ec658f8adda99e6. Alpha, broad crew silhouette, smooth shading and folds are preserved. Approximate colour and oversized geometry, not an actual owned-garment photograph, commercial model crop, exact fit or a new AI generation.",
+      "onboardingRequest": "onboarding/requests/navy-blue-long-sleeve/manifest.json"
     }
   ],
   "review": {

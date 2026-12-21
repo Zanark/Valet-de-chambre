@@ -1,0 +1,940 @@
+{
+  "schemaVersion": 1,
+  "garmentId": "baby-pink-long-sleeve",
+  "method": "Registered style/hem photographic bases; garment-only linear-light masked recolouring matching the browser. Unmasked RGBA unchanged.",
+  "limits": "Reused fictional model photographs, approximate colour/base fabric and cut, not new dedicated editorials or exact worn fit. No new board rasters stored on the website.",
+  "pillow": "12.2.0",
+  "numpy": "2.3.5",
+  "compositions": [
+    {
+      "key": "baby-pink-long-sleeve--blue-jeans",
+      "garmentIds": [
+        "baby-pink-long-sleeve",
+        "blue-jeans"
+      ],
+      "hem": "tucked",
+      "template": "full-tucked-jeans",
+      "photo": "editorial/combinations/sources/long--smooth--blue-jeans.webp",
+      "photoSHA256": "3b329f05f6aa809faa4b88ea7118140f83e39d7d12710a3fc0fdfee566b085bb",
+      "masks": {
+        "top": {
+          "path": "editorial/combinations/sources/long--smooth--blue-jeans-cloth.png",
+          "sha256": "c5a85b601b9e5759a0a67c9266a0ebb53820cf1b08351825bd99836e2c6bc51b"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/full-tucked-jeans-bottom.png",
+          "sha256": "a622633478288130cc390cf2d18982cc87f69a0c0396e60bc4aa518bca2b6458"
+        }
+      },
+      "previewSHA256": "491b9c88f84688564f4e6fa56f9ca41bff0f2280fc6fed565cdb3fc0f699fea8",
+      "limits": "Reused historical fictional model; masked colour approximation. Base fabric, pose and geometry are retained, not an exact garment or fit prediction."
+    },
+    {
+      "key": "baby-pink-long-sleeve--blue-jeans--untucked",
+      "garmentIds": [
+        "baby-pink-long-sleeve",
+        "blue-jeans"
+      ],
+      "hem": "untucked",
+      "template": "full-untucked-jeans",
+      "photo": "editorial/combinations/sources/untucked--smooth--blue-jeans.webp",
+      "photoSHA256": "ae51de4c04fadb91cde7003f57339136ff6e84f8318aad05f3a91516c41fcf19",
+      "masks": {
+        "top": {
+          "path": "editorial/combinations/sources/untucked--smooth--blue-jeans-cloth.png",
+          "sha256": "38d416bca54d336a43a4476bf3de989ef194422692b9cb8c6dbba85778cc93a2"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/full-untucked-jeans-bottom.png",
+          "sha256": "84909f04ce38d20910b6b777318ba0b544895d250071c2093e4e3d025fba3e60"
+        }
+      },
+      "previewSHA256": "274ca774dcb217ab94a196ec10a8670683f4b220dbbb704eb68d60f0aad886fc",
+      "limits": "Reused historical fictional model; masked colour approximation. Base fabric, pose and geometry are retained, not an exact garment or fit prediction."
+    },
+    {
+      "key": "baby-pink-long-sleeve--blue-jeans--reference",
+      "garmentIds": [
+        "baby-pink-long-sleeve",
+        "charcoal-half-sleeve",
+        "blue-jeans"
+      ],
+      "hem": null,
+      "template": "skater-jeans",
+      "photo": "editorial/combinations/sources/layered--smooth--blue-jeans.webp",
+      "photoSHA256": "76b5131e26aa6b445bff085bb89baef4856f22fb8af8da33a7f8198a278d4b06",
+      "masks": {
+        "top": {
+          "path": "editorial/combinations/sources/layered--smooth--blue-jeans-inner.png",
+          "sha256": "fd2ccadb3903a265ed748280b760e5777d28c1ea3d81534e57ca3570a15d42b9"
+        },
+        "outer": {
+          "path": "editorial/combinations/sources/layered--smooth--blue-jeans-outer.png",
+          "sha256": "a7cb3a6571ed554cd74c8e36686e9ae7d30c1806ac605ace822e790b9f847ed0"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/skater-jeans-bottom.png",
+          "sha256": "55001ed2ef88bdbb4266869fa97f21fbc666cd3ebf461f653684c7b824c1e449"
+        }
+      },
+      "previewSHA256": "d2ee8af70ad0c67bb950d3b1aec21d5b71ead51fe065d53ceae978b238d762f8",
+      "limits": "Reused historical fictional model; masked colour approximation. Base fabric, pose and geometry are retained, not an exact garment or fit prediction."
+    },
+    {
+      "key": "baby-pink-long-sleeve--blue-jeans--charcoal",
+      "garmentIds": [
+        "baby-pink-long-sleeve",
+        "charcoal-half-sleeve",
+        "blue-jeans"
+      ],
+      "hem": null,
+      "template": "skater-jeans",
+      "photo": "editorial/combinations/sources/layered--smooth--blue-jeans.webp",
+      "photoSHA256": "76b5131e26aa6b445bff085bb89baef4856f22fb8af8da33a7f8198a278d4b06",
+      "masks": {
+        "top": {
+          "path": "editorial/combinations/sources/layered--smooth--blue-jeans-inner.png",
+          "sha256": "fd2ccadb3903a265ed748280b760e5777d28c1ea3d81534e57ca3570a15d42b9"
+        },
+        "outer": {
+          "path": "editorial/combinations/sources/layered--smooth--blue-jeans-outer.png",
+          "sha256": "a7cb3a6571ed554cd74c8e36686e9ae7d30c1806ac605ace822e790b9f847ed0"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/skater-jeans-bottom.png",
+          "sha256": "55001ed2ef88bdbb4266869fa97f21fbc666cd3ebf461f653684c7b824c1e449"
+        }
+      },
+      "previewSHA256": "d2ee8af70ad0c67bb950d3b1aec21d5b71ead51fe065d53ceae978b238d762f8",
+      "limits": "Reused historical fictional model; masked colour approximation. Base fabric, pose and geometry are retained, not an exact garment or fit prediction."
+    },
+    {
+      "key": "baby-pink-long-sleeve--blue-jeans--warm-sand",
+      "garmentIds": [
+        "baby-pink-long-sleeve",
+        "sand-half-sleeve",
+        "blue-jeans"
+      ],
+      "hem": null,
+      "template": "skater-jeans",
+      "photo": "editorial/combinations/sources/layered--smooth--blue-jeans.webp",
+      "photoSHA256": "76b5131e26aa6b445bff085bb89baef4856f22fb8af8da33a7f8198a278d4b06",
+      "masks": {
+        "top": {
+          "path": "editorial/combinations/sources/layered--smooth--blue-jeans-inner.png",
+          "sha256": "fd2ccadb3903a265ed748280b760e5777d28c1ea3d81534e57ca3570a15d42b9"
+        },
+        "outer": {
+          "path": "editorial/combinations/sources/layered--smooth--blue-jeans-outer.png",
+          "sha256": "a7cb3a6571ed554cd74c8e36686e9ae7d30c1806ac605ace822e790b9f847ed0"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/skater-jeans-bottom.png",
+          "sha256": "55001ed2ef88bdbb4266869fa97f21fbc666cd3ebf461f653684c7b824c1e449"
+        }
+      },
+      "previewSHA256": "dd29a582b247535ccbaa5ce48d723941c15d159daa6dac19540ee30240fcdcad",
+      "limits": "Reused historical fictional model; masked colour approximation. Base fabric, pose and geometry are retained, not an exact garment or fit prediction."
+    },
+    {
+      "key": "baby-pink-long-sleeve--blue-jeans--navy-blue",
+      "garmentIds": [
+        "baby-pink-long-sleeve",
+        "navy-half-sleeve",
+        "blue-jeans"
+      ],
+      "hem": null,
+      "template": "skater-jeans",
+      "photo": "editorial/combinations/sources/layered--smooth--blue-jeans.webp",
+      "photoSHA256": "76b5131e26aa6b445bff085bb89baef4856f22fb8af8da33a7f8198a278d4b06",
+      "masks": {
+        "top": {
+          "path": "editorial/combinations/sources/layered--smooth--blue-jeans-inner.png",
+          "sha256": "fd2ccadb3903a265ed748280b760e5777d28c1ea3d81534e57ca3570a15d42b9"
+        },
+        "outer": {
+          "path": "editorial/combinations/sources/layered--smooth--blue-jeans-outer.png",
+          "sha256": "a7cb3a6571ed554cd74c8e36686e9ae7d30c1806ac605ace822e790b9f847ed0"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/skater-jeans-bottom.png",
+          "sha256": "55001ed2ef88bdbb4266869fa97f21fbc666cd3ebf461f653684c7b824c1e449"
+        }
+      },
+      "previewSHA256": "12a29f5d88d6e3bf9ebcc2de2283ceae6c2c26388d30ab55f92bbff2b9556dda",
+      "limits": "Reused historical fictional model; masked colour approximation. Base fabric, pose and geometry are retained, not an exact garment or fit prediction."
+    },
+    {
+      "key": "baby-pink-long-sleeve--blue-jeans--owned-deep-black-oversized-tee",
+      "garmentIds": [
+        "baby-pink-long-sleeve",
+        "deep-black-oversized-tee",
+        "blue-jeans"
+      ],
+      "hem": null,
+      "template": "skater-jeans",
+      "photo": "editorial/combinations/sources/layered--smooth--blue-jeans.webp",
+      "photoSHA256": "76b5131e26aa6b445bff085bb89baef4856f22fb8af8da33a7f8198a278d4b06",
+      "masks": {
+        "top": {
+          "path": "editorial/combinations/sources/layered--smooth--blue-jeans-inner.png",
+          "sha256": "fd2ccadb3903a265ed748280b760e5777d28c1ea3d81534e57ca3570a15d42b9"
+        },
+        "outer": {
+          "path": "editorial/combinations/sources/layered--smooth--blue-jeans-outer.png",
+          "sha256": "a7cb3a6571ed554cd74c8e36686e9ae7d30c1806ac605ace822e790b9f847ed0"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/skater-jeans-bottom.png",
+          "sha256": "55001ed2ef88bdbb4266869fa97f21fbc666cd3ebf461f653684c7b824c1e449"
+        }
+      },
+      "previewSHA256": "e0852e45dda504e77a3911879fe8d41a1da688f6e9aac8a8b223e4f737def628",
+      "limits": "Reused historical fictional model; masked colour approximation. Base fabric, pose and geometry are retained, not an exact garment or fit prediction."
+    },
+    {
+      "key": "baby-pink-long-sleeve--black-cargos",
+      "garmentIds": [
+        "baby-pink-long-sleeve",
+        "black-cargos"
+      ],
+      "hem": "tucked",
+      "template": "full-tucked-cargo",
+      "photo": "editorial/combinations/sources/long--smooth--black-cargos.webp",
+      "photoSHA256": "822830eb5376f5632a49ceeeacfaa137d4e7c127417981c88534a9333d8d9c98",
+      "masks": {
+        "top": {
+          "path": "editorial/combinations/sources/long--smooth--black-cargos-cloth.png",
+          "sha256": "7e424b71d8010a5e5ca8c835e51f7c9fd6835afa2679473815d202f8ffd98f03"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/full-tucked-cargo-bottom.png",
+          "sha256": "4e32b7f106de68713d24eeaff4b04cbadcaf206cddabb2b6149fcc2aaf4b3fe9"
+        }
+      },
+      "previewSHA256": "0bc1cc7b8146f3cf8f859659ad0b812401bbceab87cc26c515aebc010ccee1b5",
+      "limits": "Reused historical fictional model; masked colour approximation. Base fabric, pose and geometry are retained, not an exact garment or fit prediction."
+    },
+    {
+      "key": "baby-pink-long-sleeve--black-cargos--untucked",
+      "garmentIds": [
+        "baby-pink-long-sleeve",
+        "black-cargos"
+      ],
+      "hem": "untucked",
+      "template": "full-untucked-cargo",
+      "photo": "editorial/combinations/sources/untucked--smooth--black-cargos.webp",
+      "photoSHA256": "474546a61a201e328143d58efdcf425a01076befea8b4711ee2284e2e22f0845",
+      "masks": {
+        "top": {
+          "path": "editorial/combinations/sources/untucked--smooth--black-cargos-cloth.png",
+          "sha256": "72cf74f0b460afc13b3306bb2ec4b962888b1e6bd6ace040aab77d88755c3393"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/full-untucked-cargo-bottom.png",
+          "sha256": "2cba9692995c6908c08c30cfdc24e4ce49e6bcf4c946cb446293c6f0faebfbca"
+        }
+      },
+      "previewSHA256": "2a05b1571b6e10672d86bf2b5557bb171b0c8a1718d527dda72379117c79a802",
+      "limits": "Reused historical fictional model; masked colour approximation. Base fabric, pose and geometry are retained, not an exact garment or fit prediction."
+    },
+    {
+      "key": "baby-pink-long-sleeve--black-cargos--reference",
+      "garmentIds": [
+        "baby-pink-long-sleeve",
+        "charcoal-half-sleeve",
+        "black-cargos"
+      ],
+      "hem": null,
+      "template": "skater-cargo",
+      "photo": "editorial/combinations/sources/layered--smooth--black-cargos.webp",
+      "photoSHA256": "b1d39b8bfe23ea40893986244c59d3d2e3dc1564fad1481cd30289ad80e1cacf",
+      "masks": {
+        "top": {
+          "path": "editorial/combinations/sources/layered--smooth--black-cargos-inner.png",
+          "sha256": "ccdba2ae91299a12c6f960751255b527e4853371f429a4ce1a1377c56285f142"
+        },
+        "outer": {
+          "path": "editorial/combinations/sources/layered--smooth--black-cargos-outer.png",
+          "sha256": "b5b61a6cb2e3b9c1623a4aa764ff759acf7d5e31c03ce64550324fe5f3d1651f"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/skater-cargo-bottom.png",
+          "sha256": "fe977705885ac92f32dce7fcef7d10e39b26063136b74207ffc9b24f1ecdde4a"
+        }
+      },
+      "previewSHA256": "60b0674eed6a5a06627d7724bea96facff2f412215179a9bc9ae9ee7205713e6",
+      "limits": "Reused historical fictional model; masked colour approximation. Base fabric, pose and geometry are retained, not an exact garment or fit prediction."
+    },
+    {
+      "key": "baby-pink-long-sleeve--black-cargos--charcoal",
+      "garmentIds": [
+        "baby-pink-long-sleeve",
+        "charcoal-half-sleeve",
+        "black-cargos"
+      ],
+      "hem": null,
+      "template": "skater-cargo",
+      "photo": "editorial/combinations/sources/layered--smooth--black-cargos.webp",
+      "photoSHA256": "b1d39b8bfe23ea40893986244c59d3d2e3dc1564fad1481cd30289ad80e1cacf",
+      "masks": {
+        "top": {
+          "path": "editorial/combinations/sources/layered--smooth--black-cargos-inner.png",
+          "sha256": "ccdba2ae91299a12c6f960751255b527e4853371f429a4ce1a1377c56285f142"
+        },
+        "outer": {
+          "path": "editorial/combinations/sources/layered--smooth--black-cargos-outer.png",
+          "sha256": "b5b61a6cb2e3b9c1623a4aa764ff759acf7d5e31c03ce64550324fe5f3d1651f"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/skater-cargo-bottom.png",
+          "sha256": "fe977705885ac92f32dce7fcef7d10e39b26063136b74207ffc9b24f1ecdde4a"
+        }
+      },
+      "previewSHA256": "60b0674eed6a5a06627d7724bea96facff2f412215179a9bc9ae9ee7205713e6",
+      "limits": "Reused historical fictional model; masked colour approximation. Base fabric, pose and geometry are retained, not an exact garment or fit prediction."
+    },
+    {
+      "key": "baby-pink-long-sleeve--black-cargos--warm-sand",
+      "garmentIds": [
+        "baby-pink-long-sleeve",
+        "sand-half-sleeve",
+        "black-cargos"
+      ],
+      "hem": null,
+      "template": "skater-cargo",
+      "photo": "editorial/combinations/sources/layered--smooth--black-cargos.webp",
+      "photoSHA256": "b1d39b8bfe23ea40893986244c59d3d2e3dc1564fad1481cd30289ad80e1cacf",
+      "masks": {
+        "top": {
+          "path": "editorial/combinations/sources/layered--smooth--black-cargos-inner.png",
+          "sha256": "ccdba2ae91299a12c6f960751255b527e4853371f429a4ce1a1377c56285f142"
+        },
+        "outer": {
+          "path": "editorial/combinations/sources/layered--smooth--black-cargos-outer.png",
+          "sha256": "b5b61a6cb2e3b9c1623a4aa764ff759acf7d5e31c03ce64550324fe5f3d1651f"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/skater-cargo-bottom.png",
+          "sha256": "fe977705885ac92f32dce7fcef7d10e39b26063136b74207ffc9b24f1ecdde4a"
+        }
+      },
+      "previewSHA256": "7c62f3520a7f74fa19a2f2fb4704d66acd72326931b362705cb0cbc31186d16a",
+      "limits": "Reused historical fictional model; masked colour approximation. Base fabric, pose and geometry are retained, not an exact garment or fit prediction."
+    },
+    {
+      "key": "baby-pink-long-sleeve--black-cargos--navy-blue",
+      "garmentIds": [
+        "baby-pink-long-sleeve",
+        "navy-half-sleeve",
+        "black-cargos"
+      ],
+      "hem": null,
+      "template": "skater-cargo",
+      "photo": "editorial/combinations/sources/layered--smooth--black-cargos.webp",
+      "photoSHA256": "b1d39b8bfe23ea40893986244c59d3d2e3dc1564fad1481cd30289ad80e1cacf",
+      "masks": {
+        "top": {
+          "path": "editorial/combinations/sources/layered--smooth--black-cargos-inner.png",
+          "sha256": "ccdba2ae91299a12c6f960751255b527e4853371f429a4ce1a1377c56285f142"
+        },
+        "outer": {
+          "path": "editorial/combinations/sources/layered--smooth--black-cargos-outer.png",
+          "sha256": "b5b61a6cb2e3b9c1623a4aa764ff759acf7d5e31c03ce64550324fe5f3d1651f"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/skater-cargo-bottom.png",
+          "sha256": "fe977705885ac92f32dce7fcef7d10e39b26063136b74207ffc9b24f1ecdde4a"
+        }
+      },
+      "previewSHA256": "4d558100557f7a8660fcf9c187983b5f7e012af0095773cf8d733dce2f0952b7",
+      "limits": "Reused historical fictional model; masked colour approximation. Base fabric, pose and geometry are retained, not an exact garment or fit prediction."
+    },
+    {
+      "key": "baby-pink-long-sleeve--black-cargos--owned-deep-black-oversized-tee",
+      "garmentIds": [
+        "baby-pink-long-sleeve",
+        "deep-black-oversized-tee",
+        "black-cargos"
+      ],
+      "hem": null,
+      "template": "skater-cargo",
+      "photo": "editorial/combinations/sources/layered--smooth--black-cargos.webp",
+      "photoSHA256": "b1d39b8bfe23ea40893986244c59d3d2e3dc1564fad1481cd30289ad80e1cacf",
+      "masks": {
+        "top": {
+          "path": "editorial/combinations/sources/layered--smooth--black-cargos-inner.png",
+          "sha256": "ccdba2ae91299a12c6f960751255b527e4853371f429a4ce1a1377c56285f142"
+        },
+        "outer": {
+          "path": "editorial/combinations/sources/layered--smooth--black-cargos-outer.png",
+          "sha256": "b5b61a6cb2e3b9c1623a4aa764ff759acf7d5e31c03ce64550324fe5f3d1651f"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/skater-cargo-bottom.png",
+          "sha256": "fe977705885ac92f32dce7fcef7d10e39b26063136b74207ffc9b24f1ecdde4a"
+        }
+      },
+      "previewSHA256": "3ecad49401e8db9281e25451a07c8fe0cb5bfd7daa4a5a643da5ba0b0a94154c",
+      "limits": "Reused historical fictional model; masked colour approximation. Base fabric, pose and geometry are retained, not an exact garment or fit prediction."
+    },
+    {
+      "key": "baby-pink-long-sleeve--deep-charcoal-cargos",
+      "garmentIds": [
+        "baby-pink-long-sleeve",
+        "deep-charcoal-cargos"
+      ],
+      "hem": "tucked",
+      "template": "full-tucked-cargo",
+      "photo": "editorial/combinations/sources/long--smooth--black-cargos.webp",
+      "photoSHA256": "822830eb5376f5632a49ceeeacfaa137d4e7c127417981c88534a9333d8d9c98",
+      "masks": {
+        "top": {
+          "path": "editorial/combinations/sources/long--smooth--black-cargos-cloth.png",
+          "sha256": "7e424b71d8010a5e5ca8c835e51f7c9fd6835afa2679473815d202f8ffd98f03"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/full-tucked-cargo-bottom.png",
+          "sha256": "4e32b7f106de68713d24eeaff4b04cbadcaf206cddabb2b6149fcc2aaf4b3fe9"
+        }
+      },
+      "previewSHA256": "f045ba1c64e0286ad9bac1f1cbedcc7c43b91db49157e57f131fdd9e7de444f2",
+      "limits": "Reused historical fictional model; masked colour approximation. Base fabric, pose and geometry are retained, not an exact garment or fit prediction."
+    },
+    {
+      "key": "baby-pink-long-sleeve--deep-charcoal-cargos--untucked",
+      "garmentIds": [
+        "baby-pink-long-sleeve",
+        "deep-charcoal-cargos"
+      ],
+      "hem": "untucked",
+      "template": "full-untucked-cargo",
+      "photo": "editorial/combinations/sources/untucked--smooth--black-cargos.webp",
+      "photoSHA256": "474546a61a201e328143d58efdcf425a01076befea8b4711ee2284e2e22f0845",
+      "masks": {
+        "top": {
+          "path": "editorial/combinations/sources/untucked--smooth--black-cargos-cloth.png",
+          "sha256": "72cf74f0b460afc13b3306bb2ec4b962888b1e6bd6ace040aab77d88755c3393"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/full-untucked-cargo-bottom.png",
+          "sha256": "2cba9692995c6908c08c30cfdc24e4ce49e6bcf4c946cb446293c6f0faebfbca"
+        }
+      },
+      "previewSHA256": "a9afc411259de32c0a30fdda789abb01d2ed4d64c22a586e7a7e6ce9cca66062",
+      "limits": "Reused historical fictional model; masked colour approximation. Base fabric, pose and geometry are retained, not an exact garment or fit prediction."
+    },
+    {
+      "key": "baby-pink-long-sleeve--deep-charcoal-cargos--reference",
+      "garmentIds": [
+        "baby-pink-long-sleeve",
+        "charcoal-half-sleeve",
+        "deep-charcoal-cargos"
+      ],
+      "hem": null,
+      "template": "skater-cargo",
+      "photo": "editorial/combinations/sources/layered--smooth--black-cargos.webp",
+      "photoSHA256": "b1d39b8bfe23ea40893986244c59d3d2e3dc1564fad1481cd30289ad80e1cacf",
+      "masks": {
+        "top": {
+          "path": "editorial/combinations/sources/layered--smooth--black-cargos-inner.png",
+          "sha256": "ccdba2ae91299a12c6f960751255b527e4853371f429a4ce1a1377c56285f142"
+        },
+        "outer": {
+          "path": "editorial/combinations/sources/layered--smooth--black-cargos-outer.png",
+          "sha256": "b5b61a6cb2e3b9c1623a4aa764ff759acf7d5e31c03ce64550324fe5f3d1651f"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/skater-cargo-bottom.png",
+          "sha256": "fe977705885ac92f32dce7fcef7d10e39b26063136b74207ffc9b24f1ecdde4a"
+        }
+      },
+      "previewSHA256": "3c256acc32939cfa3ba31efbf753e939181dd8ddebdc5a3614d45e8e37110d3c",
+      "limits": "Reused historical fictional model; masked colour approximation. Base fabric, pose and geometry are retained, not an exact garment or fit prediction."
+    },
+    {
+      "key": "baby-pink-long-sleeve--deep-charcoal-cargos--charcoal",
+      "garmentIds": [
+        "baby-pink-long-sleeve",
+        "charcoal-half-sleeve",
+        "deep-charcoal-cargos"
+      ],
+      "hem": null,
+      "template": "skater-cargo",
+      "photo": "editorial/combinations/sources/layered--smooth--black-cargos.webp",
+      "photoSHA256": "b1d39b8bfe23ea40893986244c59d3d2e3dc1564fad1481cd30289ad80e1cacf",
+      "masks": {
+        "top": {
+          "path": "editorial/combinations/sources/layered--smooth--black-cargos-inner.png",
+          "sha256": "ccdba2ae91299a12c6f960751255b527e4853371f429a4ce1a1377c56285f142"
+        },
+        "outer": {
+          "path": "editorial/combinations/sources/layered--smooth--black-cargos-outer.png",
+          "sha256": "b5b61a6cb2e3b9c1623a4aa764ff759acf7d5e31c03ce64550324fe5f3d1651f"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/skater-cargo-bottom.png",
+          "sha256": "fe977705885ac92f32dce7fcef7d10e39b26063136b74207ffc9b24f1ecdde4a"
+        }
+      },
+      "previewSHA256": "3c256acc32939cfa3ba31efbf753e939181dd8ddebdc5a3614d45e8e37110d3c",
+      "limits": "Reused historical fictional model; masked colour approximation. Base fabric, pose and geometry are retained, not an exact garment or fit prediction."
+    },
+    {
+      "key": "baby-pink-long-sleeve--deep-charcoal-cargos--warm-sand",
+      "garmentIds": [
+        "baby-pink-long-sleeve",
+        "sand-half-sleeve",
+        "deep-charcoal-cargos"
+      ],
+      "hem": null,
+      "template": "skater-cargo",
+      "photo": "editorial/combinations/sources/layered--smooth--black-cargos.webp",
+      "photoSHA256": "b1d39b8bfe23ea40893986244c59d3d2e3dc1564fad1481cd30289ad80e1cacf",
+      "masks": {
+        "top": {
+          "path": "editorial/combinations/sources/layered--smooth--black-cargos-inner.png",
+          "sha256": "ccdba2ae91299a12c6f960751255b527e4853371f429a4ce1a1377c56285f142"
+        },
+        "outer": {
+          "path": "editorial/combinations/sources/layered--smooth--black-cargos-outer.png",
+          "sha256": "b5b61a6cb2e3b9c1623a4aa764ff759acf7d5e31c03ce64550324fe5f3d1651f"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/skater-cargo-bottom.png",
+          "sha256": "fe977705885ac92f32dce7fcef7d10e39b26063136b74207ffc9b24f1ecdde4a"
+        }
+      },
+      "previewSHA256": "9dac71cd1b950decd26453a023644f540049a3ce5b3121e71e58ddb83fbfcb60",
+      "limits": "Reused historical fictional model; masked colour approximation. Base fabric, pose and geometry are retained, not an exact garment or fit prediction."
+    },
+    {
+      "key": "baby-pink-long-sleeve--deep-charcoal-cargos--navy-blue",
+      "garmentIds": [
+        "baby-pink-long-sleeve",
+        "navy-half-sleeve",
+        "deep-charcoal-cargos"
+      ],
+      "hem": null,
+      "template": "skater-cargo",
+      "photo": "editorial/combinations/sources/layered--smooth--black-cargos.webp",
+      "photoSHA256": "b1d39b8bfe23ea40893986244c59d3d2e3dc1564fad1481cd30289ad80e1cacf",
+      "masks": {
+        "top": {
+          "path": "editorial/combinations/sources/layered--smooth--black-cargos-inner.png",
+          "sha256": "ccdba2ae91299a12c6f960751255b527e4853371f429a4ce1a1377c56285f142"
+        },
+        "outer": {
+          "path": "editorial/combinations/sources/layered--smooth--black-cargos-outer.png",
+          "sha256": "b5b61a6cb2e3b9c1623a4aa764ff759acf7d5e31c03ce64550324fe5f3d1651f"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/skater-cargo-bottom.png",
+          "sha256": "fe977705885ac92f32dce7fcef7d10e39b26063136b74207ffc9b24f1ecdde4a"
+        }
+      },
+      "previewSHA256": "e8a43456a7ce93b4e33983f6af5ffe0568daeededef6a8754f70bce9ecc7b838",
+      "limits": "Reused historical fictional model; masked colour approximation. Base fabric, pose and geometry are retained, not an exact garment or fit prediction."
+    },
+    {
+      "key": "baby-pink-long-sleeve--deep-charcoal-cargos--owned-deep-black-oversized-tee",
+      "garmentIds": [
+        "baby-pink-long-sleeve",
+        "deep-black-oversized-tee",
+        "deep-charcoal-cargos"
+      ],
+      "hem": null,
+      "template": "skater-cargo",
+      "photo": "editorial/combinations/sources/layered--smooth--black-cargos.webp",
+      "photoSHA256": "b1d39b8bfe23ea40893986244c59d3d2e3dc1564fad1481cd30289ad80e1cacf",
+      "masks": {
+        "top": {
+          "path": "editorial/combinations/sources/layered--smooth--black-cargos-inner.png",
+          "sha256": "ccdba2ae91299a12c6f960751255b527e4853371f429a4ce1a1377c56285f142"
+        },
+        "outer": {
+          "path": "editorial/combinations/sources/layered--smooth--black-cargos-outer.png",
+          "sha256": "b5b61a6cb2e3b9c1623a4aa764ff759acf7d5e31c03ce64550324fe5f3d1651f"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/skater-cargo-bottom.png",
+          "sha256": "fe977705885ac92f32dce7fcef7d10e39b26063136b74207ffc9b24f1ecdde4a"
+        }
+      },
+      "previewSHA256": "87914dcf3b1090720a7263163a2b4fa39d3af80114d39212ad82ab57e7ad0efa",
+      "limits": "Reused historical fictional model; masked colour approximation. Base fabric, pose and geometry are retained, not an exact garment or fit prediction."
+    },
+    {
+      "key": "baby-pink-long-sleeve--olive-cargos",
+      "garmentIds": [
+        "baby-pink-long-sleeve",
+        "olive-cargos"
+      ],
+      "hem": "tucked",
+      "template": "full-tucked-cargo",
+      "photo": "editorial/combinations/sources/long--smooth--black-cargos.webp",
+      "photoSHA256": "822830eb5376f5632a49ceeeacfaa137d4e7c127417981c88534a9333d8d9c98",
+      "masks": {
+        "top": {
+          "path": "editorial/combinations/sources/long--smooth--black-cargos-cloth.png",
+          "sha256": "7e424b71d8010a5e5ca8c835e51f7c9fd6835afa2679473815d202f8ffd98f03"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/full-tucked-cargo-bottom.png",
+          "sha256": "4e32b7f106de68713d24eeaff4b04cbadcaf206cddabb2b6149fcc2aaf4b3fe9"
+        }
+      },
+      "previewSHA256": "70871eff1ea02179de3e793dfdff7f7224fdbc724659a2c20f10c50f8caf5562",
+      "limits": "Reused historical fictional model; masked colour approximation. Base fabric, pose and geometry are retained, not an exact garment or fit prediction."
+    },
+    {
+      "key": "baby-pink-long-sleeve--olive-cargos--untucked",
+      "garmentIds": [
+        "baby-pink-long-sleeve",
+        "olive-cargos"
+      ],
+      "hem": "untucked",
+      "template": "full-untucked-cargo",
+      "photo": "editorial/combinations/sources/untucked--smooth--black-cargos.webp",
+      "photoSHA256": "474546a61a201e328143d58efdcf425a01076befea8b4711ee2284e2e22f0845",
+      "masks": {
+        "top": {
+          "path": "editorial/combinations/sources/untucked--smooth--black-cargos-cloth.png",
+          "sha256": "72cf74f0b460afc13b3306bb2ec4b962888b1e6bd6ace040aab77d88755c3393"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/full-untucked-cargo-bottom.png",
+          "sha256": "2cba9692995c6908c08c30cfdc24e4ce49e6bcf4c946cb446293c6f0faebfbca"
+        }
+      },
+      "previewSHA256": "c98242f497393bc4c3ddbbe2417e4c8b5f2c3ce110fcb0e888fea7f7c322678e",
+      "limits": "Reused historical fictional model; masked colour approximation. Base fabric, pose and geometry are retained, not an exact garment or fit prediction."
+    },
+    {
+      "key": "baby-pink-long-sleeve--olive-cargos--reference",
+      "garmentIds": [
+        "baby-pink-long-sleeve",
+        "charcoal-half-sleeve",
+        "olive-cargos"
+      ],
+      "hem": null,
+      "template": "skater-cargo",
+      "photo": "editorial/combinations/sources/layered--smooth--black-cargos.webp",
+      "photoSHA256": "b1d39b8bfe23ea40893986244c59d3d2e3dc1564fad1481cd30289ad80e1cacf",
+      "masks": {
+        "top": {
+          "path": "editorial/combinations/sources/layered--smooth--black-cargos-inner.png",
+          "sha256": "ccdba2ae91299a12c6f960751255b527e4853371f429a4ce1a1377c56285f142"
+        },
+        "outer": {
+          "path": "editorial/combinations/sources/layered--smooth--black-cargos-outer.png",
+          "sha256": "b5b61a6cb2e3b9c1623a4aa764ff759acf7d5e31c03ce64550324fe5f3d1651f"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/skater-cargo-bottom.png",
+          "sha256": "fe977705885ac92f32dce7fcef7d10e39b26063136b74207ffc9b24f1ecdde4a"
+        }
+      },
+      "previewSHA256": "abb6549fe57791a65927a3679b55af59f1291b74cf474330040e19a279bdf1b1",
+      "limits": "Reused historical fictional model; masked colour approximation. Base fabric, pose and geometry are retained, not an exact garment or fit prediction."
+    },
+    {
+      "key": "baby-pink-long-sleeve--olive-cargos--charcoal",
+      "garmentIds": [
+        "baby-pink-long-sleeve",
+        "charcoal-half-sleeve",
+        "olive-cargos"
+      ],
+      "hem": null,
+      "template": "skater-cargo",
+      "photo": "editorial/combinations/sources/layered--smooth--black-cargos.webp",
+      "photoSHA256": "b1d39b8bfe23ea40893986244c59d3d2e3dc1564fad1481cd30289ad80e1cacf",
+      "masks": {
+        "top": {
+          "path": "editorial/combinations/sources/layered--smooth--black-cargos-inner.png",
+          "sha256": "ccdba2ae91299a12c6f960751255b527e4853371f429a4ce1a1377c56285f142"
+        },
+        "outer": {
+          "path": "editorial/combinations/sources/layered--smooth--black-cargos-outer.png",
+          "sha256": "b5b61a6cb2e3b9c1623a4aa764ff759acf7d5e31c03ce64550324fe5f3d1651f"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/skater-cargo-bottom.png",
+          "sha256": "fe977705885ac92f32dce7fcef7d10e39b26063136b74207ffc9b24f1ecdde4a"
+        }
+      },
+      "previewSHA256": "abb6549fe57791a65927a3679b55af59f1291b74cf474330040e19a279bdf1b1",
+      "limits": "Reused historical fictional model; masked colour approximation. Base fabric, pose and geometry are retained, not an exact garment or fit prediction."
+    },
+    {
+      "key": "baby-pink-long-sleeve--olive-cargos--warm-sand",
+      "garmentIds": [
+        "baby-pink-long-sleeve",
+        "sand-half-sleeve",
+        "olive-cargos"
+      ],
+      "hem": null,
+      "template": "skater-cargo",
+      "photo": "editorial/combinations/sources/layered--smooth--black-cargos.webp",
+      "photoSHA256": "b1d39b8bfe23ea40893986244c59d3d2e3dc1564fad1481cd30289ad80e1cacf",
+      "masks": {
+        "top": {
+          "path": "editorial/combinations/sources/layered--smooth--black-cargos-inner.png",
+          "sha256": "ccdba2ae91299a12c6f960751255b527e4853371f429a4ce1a1377c56285f142"
+        },
+        "outer": {
+          "path": "editorial/combinations/sources/layered--smooth--black-cargos-outer.png",
+          "sha256": "b5b61a6cb2e3b9c1623a4aa764ff759acf7d5e31c03ce64550324fe5f3d1651f"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/skater-cargo-bottom.png",
+          "sha256": "fe977705885ac92f32dce7fcef7d10e39b26063136b74207ffc9b24f1ecdde4a"
+        }
+      },
+      "previewSHA256": "f7d68d016a703261421d85225198fcad0e09957d40adedc4f299a78b4dee4e56",
+      "limits": "Reused historical fictional model; masked colour approximation. Base fabric, pose and geometry are retained, not an exact garment or fit prediction."
+    },
+    {
+      "key": "baby-pink-long-sleeve--olive-cargos--navy-blue",
+      "garmentIds": [
+        "baby-pink-long-sleeve",
+        "navy-half-sleeve",
+        "olive-cargos"
+      ],
+      "hem": null,
+      "template": "skater-cargo",
+      "photo": "editorial/combinations/sources/layered--smooth--black-cargos.webp",
+      "photoSHA256": "b1d39b8bfe23ea40893986244c59d3d2e3dc1564fad1481cd30289ad80e1cacf",
+      "masks": {
+        "top": {
+          "path": "editorial/combinations/sources/layered--smooth--black-cargos-inner.png",
+          "sha256": "ccdba2ae91299a12c6f960751255b527e4853371f429a4ce1a1377c56285f142"
+        },
+        "outer": {
+          "path": "editorial/combinations/sources/layered--smooth--black-cargos-outer.png",
+          "sha256": "b5b61a6cb2e3b9c1623a4aa764ff759acf7d5e31c03ce64550324fe5f3d1651f"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/skater-cargo-bottom.png",
+          "sha256": "fe977705885ac92f32dce7fcef7d10e39b26063136b74207ffc9b24f1ecdde4a"
+        }
+      },
+      "previewSHA256": "1b356137471625cb09d60f43fb60c428e4fbf69d75567bea6d2747b6a5cfdc10",
+      "limits": "Reused historical fictional model; masked colour approximation. Base fabric, pose and geometry are retained, not an exact garment or fit prediction."
+    },
+    {
+      "key": "baby-pink-long-sleeve--olive-cargos--owned-deep-black-oversized-tee",
+      "garmentIds": [
+        "baby-pink-long-sleeve",
+        "deep-black-oversized-tee",
+        "olive-cargos"
+      ],
+      "hem": null,
+      "template": "skater-cargo",
+      "photo": "editorial/combinations/sources/layered--smooth--black-cargos.webp",
+      "photoSHA256": "b1d39b8bfe23ea40893986244c59d3d2e3dc1564fad1481cd30289ad80e1cacf",
+      "masks": {
+        "top": {
+          "path": "editorial/combinations/sources/layered--smooth--black-cargos-inner.png",
+          "sha256": "ccdba2ae91299a12c6f960751255b527e4853371f429a4ce1a1377c56285f142"
+        },
+        "outer": {
+          "path": "editorial/combinations/sources/layered--smooth--black-cargos-outer.png",
+          "sha256": "b5b61a6cb2e3b9c1623a4aa764ff759acf7d5e31c03ce64550324fe5f3d1651f"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/skater-cargo-bottom.png",
+          "sha256": "fe977705885ac92f32dce7fcef7d10e39b26063136b74207ffc9b24f1ecdde4a"
+        }
+      },
+      "previewSHA256": "5396e52d6d55b302e46fd9b002b2a5831baeb7ae324ccd1cfb710abf827091f1",
+      "limits": "Reused historical fictional model; masked colour approximation. Base fabric, pose and geometry are retained, not an exact garment or fit prediction."
+    },
+    {
+      "key": "baby-pink-long-sleeve--light-grey-jeans",
+      "garmentIds": [
+        "baby-pink-long-sleeve",
+        "light-grey-jeans"
+      ],
+      "hem": "tucked",
+      "template": "full-tucked-jeans",
+      "photo": "editorial/combinations/sources/long--smooth--blue-jeans.webp",
+      "photoSHA256": "3b329f05f6aa809faa4b88ea7118140f83e39d7d12710a3fc0fdfee566b085bb",
+      "masks": {
+        "top": {
+          "path": "editorial/combinations/sources/long--smooth--blue-jeans-cloth.png",
+          "sha256": "c5a85b601b9e5759a0a67c9266a0ebb53820cf1b08351825bd99836e2c6bc51b"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/full-tucked-jeans-bottom.png",
+          "sha256": "a622633478288130cc390cf2d18982cc87f69a0c0396e60bc4aa518bca2b6458"
+        }
+      },
+      "previewSHA256": "d8b3f7706d75f3b392449e17918c24971124b40dc96763d9010ebdb93fe65e12",
+      "limits": "Reused historical fictional model; masked colour approximation. Base fabric, pose and geometry are retained, not an exact garment or fit prediction."
+    },
+    {
+      "key": "baby-pink-long-sleeve--light-grey-jeans--untucked",
+      "garmentIds": [
+        "baby-pink-long-sleeve",
+        "light-grey-jeans"
+      ],
+      "hem": "untucked",
+      "template": "full-untucked-jeans",
+      "photo": "editorial/combinations/sources/untucked--smooth--blue-jeans.webp",
+      "photoSHA256": "ae51de4c04fadb91cde7003f57339136ff6e84f8318aad05f3a91516c41fcf19",
+      "masks": {
+        "top": {
+          "path": "editorial/combinations/sources/untucked--smooth--blue-jeans-cloth.png",
+          "sha256": "38d416bca54d336a43a4476bf3de989ef194422692b9cb8c6dbba85778cc93a2"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/full-untucked-jeans-bottom.png",
+          "sha256": "84909f04ce38d20910b6b777318ba0b544895d250071c2093e4e3d025fba3e60"
+        }
+      },
+      "previewSHA256": "888c4da23b9fba1b91a27102e0fa5ea699a2f48579b504bc5526ac4e92f0b9d1",
+      "limits": "Reused historical fictional model; masked colour approximation. Base fabric, pose and geometry are retained, not an exact garment or fit prediction."
+    },
+    {
+      "key": "baby-pink-long-sleeve--light-grey-jeans--reference",
+      "garmentIds": [
+        "baby-pink-long-sleeve",
+        "charcoal-half-sleeve",
+        "light-grey-jeans"
+      ],
+      "hem": null,
+      "template": "skater-jeans",
+      "photo": "editorial/combinations/sources/layered--smooth--blue-jeans.webp",
+      "photoSHA256": "76b5131e26aa6b445bff085bb89baef4856f22fb8af8da33a7f8198a278d4b06",
+      "masks": {
+        "top": {
+          "path": "editorial/combinations/sources/layered--smooth--blue-jeans-inner.png",
+          "sha256": "fd2ccadb3903a265ed748280b760e5777d28c1ea3d81534e57ca3570a15d42b9"
+        },
+        "outer": {
+          "path": "editorial/combinations/sources/layered--smooth--blue-jeans-outer.png",
+          "sha256": "a7cb3a6571ed554cd74c8e36686e9ae7d30c1806ac605ace822e790b9f847ed0"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/skater-jeans-bottom.png",
+          "sha256": "55001ed2ef88bdbb4266869fa97f21fbc666cd3ebf461f653684c7b824c1e449"
+        }
+      },
+      "previewSHA256": "b0eb44d55493fd9a1a8661103a84b590fea7a7adc78cd57904df1594fba4bb36",
+      "limits": "Reused historical fictional model; masked colour approximation. Base fabric, pose and geometry are retained, not an exact garment or fit prediction."
+    },
+    {
+      "key": "baby-pink-long-sleeve--light-grey-jeans--charcoal",
+      "garmentIds": [
+        "baby-pink-long-sleeve",
+        "charcoal-half-sleeve",
+        "light-grey-jeans"
+      ],
+      "hem": null,
+      "template": "skater-jeans",
+      "photo": "editorial/combinations/sources/layered--smooth--blue-jeans.webp",
+      "photoSHA256": "76b5131e26aa6b445bff085bb89baef4856f22fb8af8da33a7f8198a278d4b06",
+      "masks": {
+        "top": {
+          "path": "editorial/combinations/sources/layered--smooth--blue-jeans-inner.png",
+          "sha256": "fd2ccadb3903a265ed748280b760e5777d28c1ea3d81534e57ca3570a15d42b9"
+        },
+        "outer": {
+          "path": "editorial/combinations/sources/layered--smooth--blue-jeans-outer.png",
+          "sha256": "a7cb3a6571ed554cd74c8e36686e9ae7d30c1806ac605ace822e790b9f847ed0"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/skater-jeans-bottom.png",
+          "sha256": "55001ed2ef88bdbb4266869fa97f21fbc666cd3ebf461f653684c7b824c1e449"
+        }
+      },
+      "previewSHA256": "b0eb44d55493fd9a1a8661103a84b590fea7a7adc78cd57904df1594fba4bb36",
+      "limits": "Reused historical fictional model; masked colour approximation. Base fabric, pose and geometry are retained, not an exact garment or fit prediction."
+    },
+    {
+      "key": "baby-pink-long-sleeve--light-grey-jeans--warm-sand",
+      "garmentIds": [
+        "baby-pink-long-sleeve",
+        "sand-half-sleeve",
+        "light-grey-jeans"
+      ],
+      "hem": null,
+      "template": "skater-jeans",
+      "photo": "editorial/combinations/sources/layered--smooth--blue-jeans.webp",
+      "photoSHA256": "76b5131e26aa6b445bff085bb89baef4856f22fb8af8da33a7f8198a278d4b06",
+      "masks": {
+        "top": {
+          "path": "editorial/combinations/sources/layered--smooth--blue-jeans-inner.png",
+          "sha256": "fd2ccadb3903a265ed748280b760e5777d28c1ea3d81534e57ca3570a15d42b9"
+        },
+        "outer": {
+          "path": "editorial/combinations/sources/layered--smooth--blue-jeans-outer.png",
+          "sha256": "a7cb3a6571ed554cd74c8e36686e9ae7d30c1806ac605ace822e790b9f847ed0"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/skater-jeans-bottom.png",
+          "sha256": "55001ed2ef88bdbb4266869fa97f21fbc666cd3ebf461f653684c7b824c1e449"
+        }
+      },
+      "previewSHA256": "60fb3f7542be4c8f35f3e81d998e9d6c053b11eb5c196fe837b5e93af207076e",
+      "limits": "Reused historical fictional model; masked colour approximation. Base fabric, pose and geometry are retained, not an exact garment or fit prediction."
+    },
+    {
+      "key": "baby-pink-long-sleeve--light-grey-jeans--navy-blue",
+      "garmentIds": [
+        "baby-pink-long-sleeve",
+        "navy-half-sleeve",
+        "light-grey-jeans"
+      ],
+      "hem": null,
+      "template": "skater-jeans",
+      "photo": "editorial/combinations/sources/layered--smooth--blue-jeans.webp",
+      "photoSHA256": "76b5131e26aa6b445bff085bb89baef4856f22fb8af8da33a7f8198a278d4b06",
+      "masks": {
+        "top": {
+          "path": "editorial/combinations/sources/layered--smooth--blue-jeans-inner.png",
+          "sha256": "fd2ccadb3903a265ed748280b760e5777d28c1ea3d81534e57ca3570a15d42b9"
+        },
+        "outer": {
+          "path": "editorial/combinations/sources/layered--smooth--blue-jeans-outer.png",
+          "sha256": "a7cb3a6571ed554cd74c8e36686e9ae7d30c1806ac605ace822e790b9f847ed0"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/skater-jeans-bottom.png",
+          "sha256": "55001ed2ef88bdbb4266869fa97f21fbc666cd3ebf461f653684c7b824c1e449"
+        }
+      },
+      "previewSHA256": "1202142bbdf65e77dd3204345a7af94b22fc54f626d97f11d971f40fa2b593d4",
+      "limits": "Reused historical fictional model; masked colour approximation. Base fabric, pose and geometry are retained, not an exact garment or fit prediction."
+    },
+    {
+      "key": "baby-pink-long-sleeve--light-grey-jeans--owned-deep-black-oversized-tee",
+      "garmentIds": [
+        "baby-pink-long-sleeve",
+        "deep-black-oversized-tee",
+        "light-grey-jeans"
+      ],
+      "hem": null,
+      "template": "skater-jeans",
+      "photo": "editorial/combinations/sources/layered--smooth--blue-jeans.webp",
+      "photoSHA256": "76b5131e26aa6b445bff085bb89baef4856f22fb8af8da33a7f8198a278d4b06",
+      "masks": {
+        "top": {
+          "path": "editorial/combinations/sources/layered--smooth--blue-jeans-inner.png",
+          "sha256": "fd2ccadb3903a265ed748280b760e5777d28c1ea3d81534e57ca3570a15d42b9"
+        },
+        "outer": {
+          "path": "editorial/combinations/sources/layered--smooth--blue-jeans-outer.png",
+          "sha256": "a7cb3a6571ed554cd74c8e36686e9ae7d30c1806ac605ace822e790b9f847ed0"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/skater-jeans-bottom.png",
+          "sha256": "55001ed2ef88bdbb4266869fa97f21fbc666cd3ebf461f653684c7b824c1e449"
+        }
+      },
+      "previewSHA256": "12cb437f236ee046a98327724882d7b834f20faa4dc06b2ad75c736714622fdd",
+      "limits": "Reused historical fictional model; masked colour approximation. Base fabric, pose and geometry are retained, not an exact garment or fit prediction."
+    }
+  ]
+}
