@@ -5,7 +5,14 @@ It preserves the actual brief, attempts, failures, decisions and limits as a
 readable project story for later video-script research.
 
 Canonical editable input: [manuscript.json](manuscript.json).
-The current source is **v94-the-clock-did-not-restart**, with110 scenes.
+The current source is **v95-the-wait-was-not-a-pass**, with111 scenes.
+At its19:07:50.207139+05:30 cutoff, measured elapsed time is2h00m30s and
+actual delivery remains blocked. It preserves174/175 and172/175, insufficient
+native optical pairs, recurring context closure, separate focused successes
+and an unsuccessful isolation experiment that is removed. All110 earlier
+scenes and frozen editions remain unchanged; no internal browser diagnosis,
+weaker gate, full pass or owner acceptance is invented.
+The preceding source is **v94-the-clock-did-not-restart**, with110 scenes.
 The new scene records the owner's explicit latency concern and a measured
 unfinished87m13s sample, preserved failed/superseded browser attempts and
 tool-round-trip overhead. It separates scope correction from defect rework

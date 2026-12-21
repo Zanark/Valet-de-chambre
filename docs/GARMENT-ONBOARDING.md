@@ -1,9 +1,11 @@
 # From garment pictures to a complete wardrobe entry
 
 The owner's explicit performance review is recorded separately in the
-[measured onboarding ledger](GARMENT-ONBOARDING-PERFORMANCE.md). Its first
-snapshot is an unfinished87m13s, not an end-to-end completion claim; failed
-and superseded browser runs remain on the clock.
+[measured onboarding ledger](GARMENT-ONBOARDING-PERFORMANCE.md). The latest
+checkpoint is an unfinished2h00m30s, including74m21s of full qualification
+attempts. The earlier87m13s snapshot is retained. The corrected application
+and canonical skill are pushed, but actual delivery is blocked by failed
+complete qualification; neither isolated passes nor new thresholds replace it.
 
 ## 21 December: the owner corrects the colour to dusky blue
 

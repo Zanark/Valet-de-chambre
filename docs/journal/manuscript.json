@@ -3,11 +3,11 @@
   "title": "A wardrobe, not a shopping list",
   "subtitle": "From a fitting room to a single-screen wardrobe",
   "author": "Valet de chambre development notebook",
-  "edition": "v94-the-clock-did-not-restart",
+  "edition": "v95-the-wait-was-not-a-pass",
   "audience": "private-local",
   "displayOffset": "+05:30",
-  "cutoff": "2026-12-21T18:34:33.635245+05:30",
-  "scopeNote": "The ninety-fourth maintained source has110 scenes and preserves all109 preceding scenes unchanged. The owner explicitly asks to measure the slow onboarding. Actual original-request/tool timestamps and browser reports establish an unfinished87m13s sample, a20m17s first full attempt with five stale-count failures, a13m superseded run and substantial round-trip overhead; the image-generation invocation itself is19.698s. Preserve failed/stopped attempts and distinguish overlapping intervals, scope correction, pending delivery and unmeasured improvement. No newly frozen documentation edition or owner acceptance is claimed.",
+  "cutoff": "2026-12-21T19:07:50.207139+05:30",
+  "scopeNote": "The ninety-fifth maintained source has111 scenes and preserves all110 preceding scenes unchanged. The measured onboarding reaches2h00m30s while release remains blocked. Four nonoverlapping full/superseded attempts account for74m21s. Preserve174/175 and172/175, optical71/62 insufficient pairs, recurring pre-context Edge closure, separately passing export/context pair and rejected3/4 isolation experiment. No invented cause, weaker gate, stitched qualification, completed delivery, human acceptance or renewed frozen edition.",
   "sources": [
     {"id": "garment-performance", "path": "docs/GARMENT-ONBOARDING-PERFORMANCE.md", "description": "Explicit owner latency request; actual87m13s unfinished snapshot, failed/stopped/focused run times, native tool-count/envelope limitations and workflow prevention changes without weakened qualification."},
     {"id": "dusky-blue-correction", "path": "docs/GARMENT-ONBOARDING.md", "description": "Explicit owner colour correction, construction-base versus actual-preview distinction, muted product/metadata/export chain, stable private identities, scoped v12 fashion review and actual qualification limits."},
@@ -185,6 +185,19 @@
     {"sourceId": "layered", "locator": "What changed; images and actual attempts; state and capacity; qualification; publication", "entryIds": ["vdc-layered-live", "vdc-layered-collection"], "note": "Include unknown new sizes, inner/outer ownership distinction, four actual generation calls, lost brown sleeves, dark chroma holes, corrected fixtures, enlarged private capacities, new model preference, local qualification and later exact-source publication. Preserve the earlier entry's uncertainty and distinguish owner acceptance."}
   ],
   "entries": [
+    {
+      "id": "vdc-the-wait-was-not-a-pass",
+      "when": "2026-12-21T19:07:50.207139+05:30",
+      "heading": "The wait was not a pass",
+      "paragraphs": [
+        "The performance clock reached two hours and thirty seconds without a delivered shirt. Four complete or superseded qualification intervals accounted for seventy-four minutes and twenty-one seconds of that wait. There was still work outside those intervals, but it would have been misleading to assign every remaining minute to coding or image generation. The native record now contained417 tool starts and226 assistant turns.",
+        "The corrected full run ended174 out of175: Edge closed before the remaining case could create a browser context. That exact case passed when run alone. A fresh complete attempt was worse, at172 out of175. Both wallpaper recordings lacked enough closely spaced samples, and the same context failure recurred. Separate successful fragments were useful clues, not one successful full invocation.",
+        "I checked the export immediately before the failing context; the pair passed together. I then tried bounded browser isolation by specification file. Both optical cases passed, but the context problem remained, so the configuration change was removed. It had not earned the claim of a fix. The evidence did not establish the browser's internal cause, and another unchanged twenty-minute retry would not be a diagnosis.",
+        "The dusky-blue application and performance-aware skill were committed and pushed, including the separately verified canonical library. The actual website stayed on its earlier qualified release. That distinction was the unresolved outcome: the timing record and process lessons were real, but the onboarding was not yet an end-to-end release pass. Neither lowering the gate nor describing the wait as completion would have respected the owner's request."
+      ],
+      "evidence": [{"sourceId": "garment-performance", "locator": "19:07:50.207139+05:30 blocked checkpoint, nonoverlapping attempt intervals, retained failure reports and removed isolation experiment"}],
+      "capabilities": [{"state": "verified", "text": "Actual elapsed/attempt-union measurements and canonical performance-aware skill publication; failed complete qualification remains an explicit release blocker. No final delivery or measured speedup."}]
+    },
     {
       "id": "vdc-the-clock-did-not-restart",
       "when": "2026-12-21T18:34:33.635245+05:30",

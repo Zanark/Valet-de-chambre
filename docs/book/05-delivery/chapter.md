@@ -32,6 +32,14 @@ and keep background execution separate from a tool's initial response.
 Likewise, an unfinished87-minute sample is a lower bound, not a measured
 onboarding completion time or a general garments-per-hour estimate.
 
+The next checkpoint reaches2h00m30s without delivery. Four nonoverlapping
+full/superseded qualification intervals account for74m21s. Two corrected
+complete attempts finish174/175 and172/175; focused successes do not turn
+either into a pass. A per-file browser-lifetime experiment still reproduces
+the context failure and is removed. The correct conclusion is an explicit
+release blocker, not an unmeasured browser diagnosis, weaker assertion or
+another unchanged expensive retry (S114).
+
 ### A different material is not just another swatch
 
 The owner later corrects this same tee's colour to **dusky blue**. This
