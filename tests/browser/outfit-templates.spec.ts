@@ -26,7 +26,7 @@ test('garment exploration starts empty, populates The Pieces and cannot survive 
   await page.locator('#looks-garment').selectOption('charcoal-half-sleeve');
   await expect(page.locator('#selected-look [data-selected-piece]')).toHaveCount(1);
   await expect(page.locator('#selected-look [data-selected-piece="charcoal-half-sleeve"]')).toHaveCount(1);
-  await expect(page.locator('[data-garment-look]')).toHaveCount(45);
+  await expect(page.locator('[data-garment-look]')).toHaveCount(65);
   await page.locator('#looks-garment').selectOption('');
   await expect(page.locator('[data-garment-look]')).toHaveCount(0);
   await expect(page.locator('#selected-look [data-selected-piece]')).toHaveCount(1);

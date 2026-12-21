@@ -525,6 +525,20 @@
       "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhTd2b0",
       "bodyHash": "d8d540fc3aba0963eb165121ff0f9d1557b2526010da6c19708e2adba6aad336",
       "status": "Done"
+    },
+    "78_SMOOTH_BLACK_HENLEY.todo": {
+      "issue": "https://github.com/Zanark/Valet-de-chambre/issues/77",
+      "number": 77,
+      "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhThE-E",
+      "bodyHash": "07e81dbe58878de18fb230b9f75e906c52c7b8d4f291b7752b4fd1be5924b2f7",
+      "status": "In Progress"
+    },
+    "79_HENLEY_COLOUR_BATCH.todo": {
+      "issue": "https://github.com/Zanark/Valet-de-chambre/issues/78",
+      "number": 78,
+      "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhTh2Ok",
+      "bodyHash": "794bbd7bcacb15aa18291f020481c5e7ed7b16d0a616dfbdba0c9bc4b535c5b7",
+      "status": "In Progress"
     }
   },
   "project": {

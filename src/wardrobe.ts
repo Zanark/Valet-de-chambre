@@ -8,7 +8,7 @@ export type Garment = {
   name: string;
   category: Category;
   color: string;
-  family: 'charcoal' | 'white' | 'sand' | 'lilac' | 'red' | 'brown' | 'olive' | 'grey' | 'navy' | 'denim' | 'black';
+  family: 'charcoal' | 'white' | 'sand' | 'lilac' | 'red' | 'brown' | 'olive' | 'grey' | 'navy' | 'denim' | 'black' | 'maroon' | 'green';
   detail: string;
   size: string | null;
   model: 'long-sleeve' | 'short-sleeve' | 'jeans' | 'cargo';
@@ -24,6 +24,10 @@ export const wardrobe: Garment[] = [
   { id: 'lilac-tee', name: 'Lilac long sleeve', category: 'top', color: '#d3bfdd', family: 'lilac', detail: 'Relaxed fit · Crew neck', size: 'L', model: 'long-sleeve' },
   { id: 'red-tee', name: 'Brick red long sleeve', category: 'top', color: '#b73540', family: 'red', detail: 'Relaxed fit · Crew neck', size: 'L', model: 'long-sleeve' },
   { id: 'brown-waffle', name: 'Brown waffle long sleeve', category: 'top', color: '#65503e', family: 'brown', detail: 'Waffle grid texture · Henley neckline', size: null, model: 'long-sleeve', texture: 'waffle', neckline: 'henley' },
+  { id: 'black-henley', name: 'Black smooth Henley', category: 'top', color: '#242526', family: 'black', detail: 'Smooth uniform fabric, not waffle · Long sleeves · Round Henley neckline · Four dark buttons · No chest pocket', size: null, model: 'long-sleeve', neckline: 'henley' },
+  { id: 'maroon-henley', name: 'Maroon smooth Henley', category: 'top', color: '#672c40', family: 'maroon', detail: 'Smooth uniform fabric, not waffle · Long sleeves · Round Henley neckline · Four-button placket · Size, fibre and fit unknown', size: null, model: 'long-sleeve', neckline: 'henley' },
+  { id: 'green-henley', name: 'Green smooth Henley', category: 'top', color: '#2e4234', family: 'green', detail: 'Smooth uniform fabric, not waffle · Long sleeves · Round Henley neckline · Four-button placket · Size, fibre and fit unknown', size: null, model: 'long-sleeve', neckline: 'henley' },
+  { id: 'white-henley', name: 'White smooth Henley', category: 'top', color: '#eeeae6', family: 'white', detail: 'Smooth uniform fabric, not waffle · Long sleeves · Round Henley neckline · Four-button placket · Size, fibre and fit unknown', size: null, model: 'long-sleeve', neckline: 'henley' },
   { id: 'grey-ribbed', name: 'Grey-white ribbed long sleeve', category: 'top', color: '#c9cbcd', family: 'grey', detail: 'Silver-grey / greyish white · Fine vertical ribs', size: null, model: 'long-sleeve', texture: 'vertical-rib' },
   { id: 'charcoal-half-sleeve', name: 'Charcoal oversized half sleeve', category: 'top', color: '#484848', family: 'charcoal', detail: 'Oversized · Crew neck · Fine waffle/grid texture · Crossed V stitching below collar', size: null, model: 'short-sleeve', texture: 'waffle' },
   { id: 'olive-half-sleeve', name: 'Olive oversized half sleeve', category: 'top', color: '#71664f', family: 'olive', detail: 'Muted khaki olive · Oversized · Crew neck · Fine waffle/grid texture · Crossed V stitching below collar', size: null, model: 'short-sleeve', texture: 'waffle' },
@@ -155,6 +159,11 @@ export function getGarment(id: string): Garment {
   return garment;
 }
 
+export function isSmoothHenley(id: string): boolean {
+  const garment = getGarment(id);
+  return garment.neckline === 'henley' && garment.texture === undefined;
+}
+
 export function validOutfit(value: unknown): value is Outfit {
   if (!value || typeof value !== 'object') return false;
   const outfit = value as Record<string, unknown>;
@@ -164,6 +173,8 @@ export function validOutfit(value: unknown): value is Outfit {
     && (outfit.layered === undefined || outfit.layered === false || (outfit.layered === true && outfit.topId !== shortSleeveReference.id))
     && (outfit.layered !== false || outfit.topId === shortSleeveReference.id || outfit.shortSleeveColor === undefined)
     && (outfit.shortSleeveColor === undefined || shortSleeveColors.some(color => color.id === outfit.shortSleeveColor))
+    && (!isSmoothHenley(String(outfit.topId)) || !(outfit.layered || outfit.shortSleeveColor)
+      || ['charcoal', 'warm-sand', 'navy-blue'].includes(String(outfit.shortSleeveColor ?? 'charcoal')))
     && (outfit.shortSleeveColor !== 'light-olive' || (outfit.topId === 'white-tee' && outfit.layered === true))
     && (outfit.shortSleeveColor !== 'cloud-white' || (outfit.topId === 'lilac-tee' && wardrobe.some(g => g.id === outfit.bottomId && g.model === 'jeans') && outfit.layered === true))
     && (!['warm-sand', 'navy-blue'].includes(String(outfit.shortSleeveColor)) || (outfit.layered === true && wardrobe.some(g => g.id === outfit.topId && g.model === 'long-sleeve')))
@@ -254,7 +265,8 @@ export function outfitCombinations(): Outfit[] {
     ...[...wardrobe, ...historicalGarments].filter(g => g.model === 'long-sleeve').flatMap(top => [
       { topId: top.id, bottomId: bottom.id },
       { topId: top.id, bottomId: bottom.id, layered: true as const },
-      ...shortSleeveColors.filter(color => color.id !== 'light-olive' && color.id !== 'cloud-white' && color.id !== 'warm-sand' && color.id !== 'navy-blue').map(color => ({ topId: top.id, bottomId: bottom.id, shortSleeveColor: color.id })),
+      ...shortSleeveColors.filter(color => color.id !== 'light-olive' && color.id !== 'cloud-white' && color.id !== 'warm-sand' && color.id !== 'navy-blue'
+        && (!isSmoothHenley(top.id) || color.id === 'charcoal')).map(color => ({ topId: top.id, bottomId: bottom.id, shortSleeveColor: color.id })),
     ]),
     ...wardrobe.filter(g => g.model === 'long-sleeve').map(top => ({
       topId: top.id, bottomId: bottom.id, tuck: 'untucked' as const,
@@ -296,6 +308,20 @@ export function randomRecommendation(previous?: Outfit, random = Math.random): R
 
 export function describeOutfit(outfit: Outfit): Recommendation {
   if (!validOutfit(outfit)) throw new Error('Outfit must contain known top selections and one known bottom.');
+  if (isSmoothHenley(outfit.topId)) {
+    const outer = outfitOuter(outfit);
+    const top = getGarment(outfit.topId);
+    return {
+      ...outfit,
+      title: outer
+        ? `${outer.name} over ${top.name.toLowerCase()} / ${getGarment(outfit.bottomId).name.toLowerCase()}`
+        : `${top.name} button line / ${getGarment(outfit.bottomId).name.toLowerCase()} / ${outfitTuck(outfit)}`,
+      mood: 'minimal', score: 0, status: 'held',
+      principle: outer ? 'A smooth sleeve frame around the selected outer' : 'A smooth colour field with a short buttoned neckline',
+      focalPoint: outer ? 'The torso-to-sleeve boundary' : 'The four-button Henley placket',
+      reason: `Your ${top.name.toLowerCase()} ${outer ? `under ${outer.name.toLowerCase()}` : `worn ${outfitTuck(outfit)}`} with ${getGarment(outfit.bottomId).name.toLowerCase()}. The owner confirms its fabric is uniform, not waffle; the short four-button neckline is not a crew-neck V stitch. ${outer ? 'Most of the placket is concealed by the outer; visible sleeves carry the inner colour.' : 'The neckline provides restrained detail.'} Each supported composition has an independently authored assessment and a reused photographic preview, not a dedicated editorial. Existing Henley bases retain their brown-waffle construction and do not reproduce this smooth fabric exactly. It remains outside the curated automatic edit; saved personal ratings separately guide private tools. The existing preference for light tops over blue denim remains unchanged. Size, fibre, dimensions and actual fit are unknown.`,
+    };
+  }
   if (outfit.topId === 'navy-half-sleeve' || outfit.shortSleeveColor === 'navy-blue') {
     const layered = outfitMode(outfit) === 'layered';
     return {

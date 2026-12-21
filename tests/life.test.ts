@@ -127,7 +127,7 @@ describe('transparent inspiration and purchase checks', () => {
   });
   it('reports a near-duplicate rather than calling every proposed SKU a new outfit', () => {
     const result = assessPurchase('top', '#eeeef0', 'long-sleeve');
-    expect(result.duplicates.map(g => g.id)).toEqual(['white-tee']);
+    expect(result.duplicates.map(g => g.id)).toEqual(['white-tee', 'white-henley']);
     expect(result.partners.map(garment => garment.id)).toEqual([
       'blue-jeans', 'black-cargos', 'deep-charcoal-cargos', 'olive-cargos', 'light-grey-jeans',
     ]);

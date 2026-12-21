@@ -2,11 +2,11 @@ import { expect, test } from '@playwright/test';
 import { bounds, enter, setTheme } from './viewport-helpers';
 import { outfitCatalogue } from '../../src/outfit-catalogue';
 
-test('all235 combination boards decode every exact garment using only17 reusable raster resources', async ({ page }) => {
+test('all355 combination boards decode every exact garment using only21 reusable raster resources', { tag: '@onboarding-inventory' }, async ({ page }) => {
   test.setTimeout(120000);
   await page.goto('./'); await enter(page);
   await page.getByRole('button', { name: 'All outfits', exact: true }).click();
-  await expect(page.locator('#boards-count')).toContainText('235 of 235');
+  await expect(page.locator('#boards-count')).toContainText('355 of 355');
   const keys = new Set<string>(), resources = new Set<string>();
   const pages = await page.locator('#boards-page option').count();
   for (let index = 0; index < pages; index++) {
@@ -31,11 +31,11 @@ test('all235 combination boards decode every exact garment using only17 reusable
       }
     }
   }
-  expect(keys.size).toBe(235); expect(resources.size).toBe(17);
+  expect(keys.size).toBe(355); expect(resources.size).toBe(21);
   await page.locator('#board-editorial').selectOption('available');
-  await expect(page.locator('#boards-count')).toContainText(`${outfitCatalogue().filter(group => group.variants.some(variant => variant.images)).length} of 235`);
+  await expect(page.locator('#boards-count')).toContainText(`${outfitCatalogue().filter(group => group.variants.some(variant => variant.images)).length} of 355`);
   await page.locator('#board-editorial').selectOption('missing');
-  await expect(page.locator('#boards-count')).toContainText(`${outfitCatalogue().filter(group => group.variants.some(variant => !variant.images)).length} of 235`);
+  await expect(page.locator('#boards-count')).toContainText(`${outfitCatalogue().filter(group => group.variants.some(variant => !variant.images)).length} of 355`);
 });
 
 test('a previously unsupported layer has a complete board and opens its exact unsaved pieces without overwriting private outfit state', async ({ page }) => {

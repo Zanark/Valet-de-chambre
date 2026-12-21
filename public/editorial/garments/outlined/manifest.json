@@ -159,6 +159,42 @@
       "sha256": "7c05c01af9a6a9a4a84284b111eeba036aaa16b3401af8a3e65bf5f049396ef5",
       "source": "../transparent/navy-half-sleeve.webp",
       "sourceSHA256": "a8b687ba0403558bbe46d41c35a607f1e35cfc1096314b6f3a2aa431401569fa"
+    },
+    {
+      "id": "black-henley",
+      "path": "black-henley.webp",
+      "width": 600,
+      "height": 800,
+      "sha256": "a8287f80552a6d903bbe81bcf5411b4bc2fb4bcb7b7491106ec9ad5657eba2ff",
+      "source": "../transparent/black-henley.webp",
+      "sourceSHA256": "14680b9a6053d8e0ddb78080bfb0cb3a3ce4c8ddc0715d79714152d840c65d08"
+    },
+    {
+      "id": "maroon-henley",
+      "path": "maroon-henley.webp",
+      "width": 600,
+      "height": 800,
+      "sha256": "ab183ed343f98b87ad0f8df684de6fb97c12723bb02abb33df55f55bbfb31a41",
+      "source": "../transparent/maroon-henley.webp",
+      "sourceSHA256": "460184469c914976e7233096f72542d7ca4df4d1c2e11ba0785202c60a73b215"
+    },
+    {
+      "id": "green-henley",
+      "path": "green-henley.webp",
+      "width": 600,
+      "height": 800,
+      "sha256": "6845169c97441fdd68685372f2a60555f02b6d8d8d2445f6d369c3b706f1cfb3",
+      "source": "../transparent/green-henley.webp",
+      "sourceSHA256": "3bfa47e66e11eb193c23fea903e56650e3a7a721ddab9432dc9b02de5dc1712d"
+    },
+    {
+      "id": "white-henley",
+      "path": "white-henley.webp",
+      "width": 600,
+      "height": 800,
+      "sha256": "63910b1af7aa7322935cc8f54e877ec721e8cee40add1066445c33e2d22450b2",
+      "source": "../transparent/white-henley.webp",
+      "sourceSHA256": "bb0cac51acdd1775d323090eaf6e76806ec699f2c91db98a691d41b02d9c25cc"
     }
   ],
   "review": {

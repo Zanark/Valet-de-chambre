@@ -1,10 +1,10 @@
-import { getGarment, outfitImage } from './wardrobe';
+import { getGarment, isSmoothHenley, outfitImage } from './wardrobe';
 import { outfitCatalogue, type OutfitVariant } from './outfit-catalogue';
 import { editorialAsset } from './editorial-assets';
 import registeredTemplates from './outfit-photo-templates.json' with { type: 'json' };
 import './outfit-template.css';
 
-type PhotoBase = { family: string; photo: string; sha256: string; masks: { top?: string; outer?: string; bottom: string }; limits: string };
+type PhotoBase = { family: string; photo: string; sha256: string; masks: { top?: string; outer?: string; bottom: string }; smoothHenleyTopMask?: string; limits: string };
 type PreparedBase = { pixels: ImageData; masks: { role: 'top' | 'outer' | 'bottom'; pixels: Uint8ClampedArray; reference: number }[] };
 const templates: Record<string, PhotoBase> = registeredTemplates;
 const variants = new Map(outfitCatalogue().flatMap(group => group.variants.map(variant => [variant.key, variant] as const)));
@@ -20,6 +20,10 @@ export function photoTemplateFor(recipe: OutfitVariant): PhotoBase {
     : `${top.model === 'short-sleeve' ? 'half' : top.neckline === 'henley' ? 'henley' : 'full'}-${hem}`;
   const base = templates[`${family}-${bottom.model === 'jeans' ? 'jeans' : 'cargo'}`];
   if (!base) throw new Error('No registered photographic base for this style.');
+  if (isSmoothHenley(top.id)) {
+    if (!base.smoothHenleyTopMask) throw new Error('No registered smooth Henley shirt mask.');
+    return { ...base, masks: { ...base.masks, top: base.smoothHenleyTopMask } };
+  }
   return base;
 }
 
@@ -36,7 +40,7 @@ export function outfitTemplate(recipe: OutfitVariant): string {
   const base = photoTemplateFor(recipe);
   return `<span class="outfit-template" data-template-key="${recipe.key}" data-template-family="${base.family}" data-template-photo="${base.photo}">
     <canvas width="600" height="800" role="img" aria-label="Recoloured photographic template: ${recipe.garments.map(garment => garment.name).join(' + ')}. Reused fictional model, approximate colours and base fabric, not exact fit.">Photographic outfit colour preview.</canvas>
-    <span class="template-label">RECOLOURED PHOTO / REUSED STYLE BASE${recipe.garmentIds.includes('navy-half-sleeve') ? '<br>BASE TEXTURE RETAINED / NOT EXACT SMOOTH FABRIC' : ''}</span>
+    <span class="template-label">RECOLOURED PHOTO / REUSED STYLE BASE${recipe.garmentIds.some(id => id === 'navy-half-sleeve' || isSmoothHenley(id)) ? '<br>BASE TEXTURE RETAINED / NOT EXACT SMOOTH FABRIC' : ''}</span>
     <span class="template-error" role="status" hidden>Photographic preview unavailable. The garment photographs and names remain available.</span>
   </span>`;
 }
@@ -74,11 +78,12 @@ async function prepare(base: PhotoBase): Promise<PreparedBase> {
 
 async function draw(canvas: HTMLCanvasElement, recipe: OutfitVariant): Promise<void> {
   const base = photoTemplateFor(recipe);
-  let prepared = bases.get(base.photo);
+  const cacheKey = `${base.photo}|${base.masks.top ?? ''}`;
+  let prepared = bases.get(cacheKey);
   if (!prepared) {
     prepared = prepare(base);
     if (bases.size >= 6) bases.delete(bases.keys().next().value!);
-    bases.set(base.photo, prepared);
+    bases.set(cacheKey, prepared);
   }
   const source = await prepared;
   if (!canvas.isConnected) return;

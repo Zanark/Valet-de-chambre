@@ -12,13 +12,56 @@ QUALIFIED_SOURCES = {
     "7660dd1acc5290b98ea1933498ece52e888f5b4c": (173, 685),
     "d0a44ff18827bbb36a587943d962c8cb9ea9b16d": (175, 690),
 }
+GARMENT_RELEASES = {}
 
 
 def release_identity(receipt):
     source = receipt["source"]
+    if source in GARMENT_RELEASES:
+        contract = GARMENT_RELEASES[source]
+        return source, contract["cases"], contract["artifacts"]
     if source not in QUALIFIED_SOURCES:
         raise ValueError("Release source has no reviewed qualification contract")
     return source, *QUALIFIED_SOURCES[source]
+
+
+def verify_local_qualification(receipt):
+    source, expected_cases, _ = release_identity(receipt)
+    qualification = receipt["localQualification"]
+    cases = qualification["caseIds"]
+    if len(cases) != expected_cases or len(set(cases)) != expected_cases:
+        raise ValueError(f"Expected {expected_cases} distinct locally qualified browser cases")
+    if any(qualification[key] != 0 for key in ("failures", "skips", "flakes", "retries")):
+        raise ValueError("Local qualification contains failures, skips, flakes or retries")
+    if source in GARMENT_RELEASES:
+        if qualification.get("scope") != "garment-integration":
+            raise ValueError("Garment release must explicitly declare its narrower qualification scope")
+        titles = qualification["caseTitles"]
+        if set(titles) != set(cases):
+            raise ValueError("Every scoped case must retain its qualified title")
+        for garment in GARMENT_RELEASES[source]["garments"]:
+            matching = [title for title in titles.values() if title.startswith(f"{garment} onboarding ")]
+            if len(matching) != 2 or not all(any(title.endswith(f"{width}px") for title in matching)
+                                            for width in (1440, 390)):
+                raise ValueError(f"Missing responsive exact-ID qualification: {garment}")
+        inventory = qualification["inventoryCaseIds"]
+        if len(inventory) != 9 or len(set(inventory)) != 9 or not set(inventory) <= set(cases):
+            raise ValueError("Expected nine distinct inventory-sensitive scoped cases")
+        if "missing raster assets and blocked legacy storage remain explicit and usable" not in titles.values():
+            raise ValueError("Missing raster/storage failure qualification")
+        if qualification.get("paintedCaptures") != []:
+            raise ValueError("Scoped garment receipt must not imply wallpaper optical qualification")
+        return
+    if qualification.get("scope", "complete") != "complete":
+        raise ValueError("Historical full release cannot use a scoped garment qualification")
+    captures = qualification["paintedCaptures"]
+    if {capture["theme"] for capture in captures} != {"dark", "light"} or len(captures) != 2:
+        raise ValueError("Both painted wallpaper themes must be qualified")
+    for capture in captures:
+        if capture["closePairs"] <= 80 or not 0 <= capture["peak"] < 12:
+            raise ValueError("Painted wallpaper qualification exceeds the existing strict gate")
+        if capture["pixelRatio"] != 1 or capture["raster"] != [1280, 627]:
+            raise ValueError("Local qualification must use the default-density desktop capture")
 
 
 def prepare(root, manifest):
@@ -46,20 +89,7 @@ def prepare(root, manifest):
 def verify(root, dist, manifest):
     receipt = json.loads(manifest.read_text(encoding="utf-8"))
     source, expected_cases, expected_count = release_identity(receipt)
-    qualification = receipt["localQualification"]
-    cases = qualification["caseIds"]
-    if len(cases) != expected_cases or len(set(cases)) != expected_cases:
-        raise ValueError(f"Expected {expected_cases} distinct locally qualified browser cases")
-    if any(qualification[key] != 0 for key in ("failures", "skips", "flakes", "retries")):
-        raise ValueError("Local qualification contains failures, skips, flakes or retries")
-    captures = qualification["paintedCaptures"]
-    if {capture["theme"] for capture in captures} != {"dark", "light"} or len(captures) != 2:
-        raise ValueError("Both painted wallpaper themes must be qualified")
-    for capture in captures:
-        if capture["closePairs"] <= 80 or not 0 <= capture["peak"] < 12:
-            raise ValueError("Painted wallpaper qualification exceeds the existing strict gate")
-        if capture["pixelRatio"] != 1 or capture["raster"] != [1280, 627]:
-            raise ValueError("Local qualification must use the default-density desktop capture")
+    verify_local_qualification(receipt)
     subprocess.run(
         ["git", "-C", str(root), "diff", "--exit-code", source, "--",
          "src", "public", "tests", "package.json", "package-lock.json",
@@ -84,7 +114,10 @@ def verify(root, dist, manifest):
         if hashlib.sha256(data).hexdigest() != expected:
             raise ValueError(f"Built artifact differs from local qualification: {name}")
     print(f"Verified {source}: {expected_cases} locally qualified browser cases; {expected_count} matching artifact files")
-    print("Hosted screencast cadence remains unqualified; this is the explicit manual release path.")
+    if source in GARMENT_RELEASES:
+        print("Scope: garment integration. Wallpaper optical and actual-public verification are separate follow-ups.")
+    else:
+        print("Hosted screencast cadence remains unqualified; this is the explicit manual release path.")
 
 
 if __name__ == "__main__":

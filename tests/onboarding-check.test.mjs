@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { join } from 'node:path';
 import { test } from 'node:test';
-import { browserArgs, options, plan, runStages, verifyReport } from '../scripts/check-garment-onboarding.mjs';
+import { browserArgs, createReceipt, options, plan, runDirectory, runStages, toolsTitle, verifyReport } from '../scripts/check-garment-onboarding.mjs';
 
 function report(title = 'navy-half-sleeve onboarding exact export at 390px') {
   return { errors: [], suites: [{ specs: [{
@@ -9,15 +9,17 @@ function report(title = 'navy-half-sleeve onboarding exact export at 390px') {
   }] }] };
 }
 
-test('full qualification follows preflight without filtering the complete invocation', () => {
+test('optional full audit follows local integration without filtering the complete invocation', () => {
   const stages = plan(options(['--garment', 'navy-half-sleeve', '--full']));
-  assert.deepEqual(stages.map(stage => stage.name), ['build', 'domain', 'environment', 'garment', 'complete']);
+  assert.deepEqual(stages.map(stage => stage.name), ['build', 'domain', 'environment', 'garment', 'tools', 'complete']);
   assert.equal(stages.at(-1).grep, undefined);
-  assert.equal(plan(options(['--garment', 'navy-half-sleeve'])).length, 4);
+  assert.equal(plan(options(['--garment', 'navy-half-sleeve'])).length, 5);
 });
 
 test('bad IDs and unknown options cannot silently qualify the wrong scope', () => {
-  for (const args of [[], ['--garment', '../other'], ['--garment', 'navy', '--skip-environment']]) {
+  for (const args of [[], ['--garment', '../other'], ['--garment', 'navy', '--skip-environment'],
+    ['--garment', 'black-henley', '--garment', '../bad'],
+    ['--garment', 'black-henley', '--garment', 'black-henley']]) {
     assert.throws(() => options(args));
   }
 });
@@ -25,16 +27,96 @@ test('bad IDs and unknown options cannot silently qualify the wrong scope', () =
 test('browser commands retain stage-specific failure artifacts without filtering the full invocation', () => {
   const run = join(process.cwd(), '.local', 'example-run');
   const full = browserArgs({ name: 'complete' }, run);
+  assert.deepEqual(full.slice(0, 3), ['run', 'test:e2e', '--']);
   assert.ok(full.includes('--max-failures=1'));
   assert.ok(!full.includes('--grep'));
+  assert.ok(!full.includes('--grep-invert'));
   assert.equal(full[full.indexOf('--output') + 1], join(run, 'complete-artifacts'));
   const focused = browserArgs({ name: 'garment', grep: '@onboarding-inventory' }, run);
   assert.equal(focused[focused.indexOf('--grep') + 1], '@onboarding-inventory');
   assert.equal(focused[focused.indexOf('--output') + 1], join(run, 'garment-artifacts'));
 });
 
+const batch = ['black-henley', 'maroon-henley', 'green-henley', 'white-henley'];
+
+test('batch integrates every requested exact ID with one build/domain/browser stage each', () => {
+  const settings = options(batch.flatMap(id => ['--garment', id]));
+  assert.deepEqual(settings.garment, batch);
+  const stages = plan(settings);
+  assert.deepEqual(stages.map(stage => stage.name), ['build', 'domain', 'environment', 'garment', 'tools']);
+  const grep = new RegExp(stages.find(stage => stage.name === 'garment').grep);
+  for (const id of batch) {
+    assert.ok(grep.test(`${id} onboarding exact export`));
+    assert.ok(!grep.test(`dark-${id} onboarding exact export`));
+    assert.ok(!grep.test(`${id}-other onboarding exact export`));
+  }
+  assert.ok(grep.test('inventory @onboarding-inventory'));
+  const environment = new RegExp(stages[2].grep);
+  assert.ok(environment.test('missing raster assets and blocked legacy storage remain explicit and usable'));
+  assert.ok(!environment.test('painted wallpaper stays continuous @onboarding-environment'));
+});
+
+test('Tools inventory moves exclusively into its own required fresh-process stage without lost coverage', () => {
+  const stages = plan({ garment: batch });
+  const garment = stages.find(stage => stage.name === 'garment');
+  const tools = stages.find(stage => stage.name === 'tools');
+  const selected = (stage, title) => new RegExp(stage.grep).test(title) &&
+    !(stage.grepInvert && new RegExp(stage.grepInvert).test(title));
+  const cases = [
+    ...Array.from({ length: 8 }, (_, index) => `inventory ${index} @onboarding-inventory`),
+    ...batch.flatMap(id => [390, 1280].map(width => `${id} onboarding at ${width}px`)),
+    `${toolsTitle} @onboarding-inventory`,
+  ];
+  assert.equal(cases.filter(title => selected(garment, title)).length, 16);
+  assert.equal(cases.filter(title => selected(tools, title)).length, 1);
+  for (const title of cases) assert.equal(Number(!!selected(garment, title)) + Number(!!selected(tools, title)), 1);
+  assert.equal(tools.requiredTitle, toolsTitle);
+  assert.equal(verifyReport(report(toolsTitle), undefined, tools.requiredTitle), 1);
+  assert.throws(() => verifyReport(report('unrelated inventory'), undefined, tools.requiredTitle), /Required browser case/);
+  const args = browserArgs(garment, process.cwd());
+  assert.equal(args[args.indexOf('--grep-invert') + 1], garment.grepInvert);
+  assert.ok(!browserArgs(tools, process.cwd()).includes('--grep-invert'));
+});
+
+test('every batched ID needs an actual passed exact-ID case, not a matching inventory tag', () => {
+  const value = report('inventory @onboarding-inventory');
+  for (const id of batch) {
+    assert.throws(() => verifyReport(value, batch), /No exact/);
+    value.suites[0].specs.push(...report(`${id} onboarding exact export`).suites[0].specs);
+  }
+  assert.equal(verifyReport(value, batch), 5);
+  const missing = structuredClone(value);
+  missing.suites[0].specs[1].tests = [];
+  assert.throws(() => verifyReport(missing, batch), /incomplete/);
+});
+
+test('receipt distinguishes local scope, batch identity, optional audit and unverified publication', () => {
+  const settings = options(batch.flatMap(id => ['--garment', id]));
+  const receipt = createReceipt(settings, 'input-hash', '2026-12-21T15:23:03Z');
+  assert.equal(receipt.schemaVersion, 2);
+  assert.equal(receipt.garment, null);
+  assert.deepEqual(receipt.garments, batch);
+  assert.equal(receipt.scope, 'garment-integration');
+  assert.equal(receipt.mode, 'local');
+  assert.equal(receipt.inputSha256, 'input-hash');
+  for (const field of ['localIntegrationPassed', 'fullSuitePassed', 'deliveryVerified',
+    'sourcePublished', 'deploymentTriggered', 'publicSiteVerified']) assert.equal(receipt[field], false);
+  assert.ok(receipt.stages.every(stage => stage.status === 'not-run'));
+  const single = createReceipt(options(['--garment', 'black-henley', '--full']), 'hash');
+  assert.equal(single.garment, 'black-henley');
+  assert.equal(single.mode, 'full-audit');
+  assert.equal(single.stages.at(-1).grep, undefined);
+});
+
+test('single and batch run directories remain private and unique without overwriting failures', () => {
+  const first = runDirectory(batch), second = runDirectory(batch);
+  assert.notEqual(first, second);
+  assert.ok(first.includes(join('.local', 'garment-onboarding', `batch-${batch.join('-')}`, 'checks')));
+  assert.ok(runDirectory(['black-henley']).includes(join('.local', 'garment-onboarding', 'black-henley', 'checks')));
+});
+
 test('the garment selector distinguishes exact stable IDs', () => {
-  const grep = new RegExp(plan({ garment: 'navy-half-sleeve' }).at(-1).grep);
+  const grep = new RegExp(plan({ garment: 'navy-half-sleeve' }).find(stage => stage.name === 'garment').grep);
   assert.ok(grep.test('garment-onboarding.spec.ts navy-half-sleeve onboarding at 390px'));
   assert.ok(grep.test('other.spec.ts export @onboarding-inventory'));
   assert.ok(!grep.test('garment-onboarding.spec.ts dark-navy-half-sleeve onboarding at 390px'));
@@ -58,17 +140,17 @@ test('missing target, skips, expected failures, retries and runner errors never 
   }
 });
 
-test('a failed environment run prevents all later expensive work and retains the failure', () => {
+test('a failed relevant storage/raster run prevents later work and retains the failure', () => {
   const stages = plan({ garment: 'navy-half-sleeve', full: true })
     .map(stage => ({ ...stage, status: 'not-run' }));
   const visited = [], snapshots = [];
   assert.throws(() => runStages(stages, stage => {
     visited.push(stage.name);
-    if (stage.name === 'environment') throw new Error('native capture failed');
-  }, () => snapshots.push(structuredClone(stages))), /native capture failed/);
+    if (stage.name === 'environment') throw new Error('storage/raster check failed');
+  }, () => snapshots.push(structuredClone(stages))), /storage\/raster check failed/);
   assert.deepEqual(visited, ['build', 'domain', 'environment']);
-  assert.deepEqual(stages.map(stage => stage.status), ['passed', 'passed', 'failed', 'not-run', 'not-run']);
-  assert.match(stages[2].error, /native capture failed/);
+  assert.deepEqual(stages.map(stage => stage.status), ['passed', 'passed', 'failed', 'not-run', 'not-run', 'not-run']);
+  assert.match(stages[2].error, /storage\/raster check failed/);
   assert.ok(stages[2].durationMs >= 0);
   assert.equal(snapshots.at(-1)[2].status, 'failed');
 });

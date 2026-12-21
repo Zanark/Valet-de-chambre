@@ -210,9 +210,10 @@ export function buildCapsule(state: LifeState, options: CapsuleOptions): { garme
     throw new Error(`Use 1-14 days/wears and a garment limit of 2-${wardrobe.length}.`);
   }
   const looks = available(state, mood);
+  const candidates = wardrobe.filter(g => looks.some(look => look.topId === g.id || look.bottomId === g.id));
   let best = { garments: [] as string[], outfits: [] as Outfit[], possible: 0, requested: days };
-  for (let mask = 1; mask < 1 << wardrobe.length; mask++) {
-    const garments = wardrobe.filter((_, i) => mask & (1 << i)).map(g => g.id);
+  for (let mask = 1; mask < 1 << candidates.length; mask++) {
+    const garments = candidates.filter((_, i) => mask & (1 << i)).map(g => g.id);
     if (garments.length > limit) continue;
     const choices = looks.filter(l => garments.includes(l.topId) && garments.includes(l.bottomId));
     if (!choices.length) continue;

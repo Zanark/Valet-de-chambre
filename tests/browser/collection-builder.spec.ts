@@ -191,7 +191,7 @@ test('garment look rail browses independently and opens an exact layered outfit 
   await expect(page.locator('#look-photo img')).toHaveAttribute('src', image!);
   await page.locator('#looks-garment').selectOption('charcoal-half-sleeve');
   const list = page.locator('#garment-looks-list');
-  await expect(list.locator('[data-garment-look]')).toHaveCount(45);
+  await expect(list.locator('[data-garment-look]')).toHaveCount(65);
   await expect(list.locator('[data-garment-look="charcoal-half-sleeve--olive-cargos--tucked"]')).toHaveCount(1);
   const layered = list.locator('[data-garment-look="sand-tee--black-cargos--charcoal"]');
   await layered.scrollIntoViewIfNeeded();
@@ -216,10 +216,10 @@ test('the garment rail includes unpictured combinations and keeps the selected e
   await page.locator('.panel-tabs [data-panel=preview]').click();
   await page.locator('#looks-garment').selectOption('deep-charcoal-cargos');
   const list = page.locator('#garment-looks-list');
-  await expect(list.locator('[data-garment-look]')).toHaveCount(46);
-  await expect(list.locator('.outfit-board')).toHaveCount(46);
+  await expect(list.locator('[data-garment-look]')).toHaveCount(66);
+  await expect(list.locator('.outfit-board')).toHaveCount(66);
   await expect(list.locator('img:not([src*="/garments/"])')).toHaveCount(0);
-  await expect(page.locator('#garment-looks-count')).toHaveText('46 looks / 0 with editorials');
+  await expect(page.locator('#garment-looks-count')).toHaveText('66 looks / 0 with editorials');
   const look = list.locator('[data-garment-look="brown-waffle--deep-charcoal-cargos--untucked"]');
   await look.scrollIntoViewIfNeeded(); await look.click();
   await expect(look).toHaveAttribute('aria-pressed', 'true');
@@ -269,7 +269,7 @@ for (const width of [390, 700]) {
 test('Collection shows garments without models while outfit editorials keep their model photographs', async ({ page }) => {
   await page.goto('./'); await enter(page);
   const garments = page.locator('#garments .garment-card img');
-  await expect(garments).toHaveCount(17);
+  await expect(garments).toHaveCount(21);
   await garments.evaluateAll(images => images.forEach(image => { (image as HTMLImageElement).loading = 'eager'; }));
   for (const image of await garments.all()) {
     await expect(image).toHaveAttribute('src', /\/editorial\/garments\/outlined\/[a-z-]+\.webp\?v=[a-f0-9]{12}$/);

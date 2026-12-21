@@ -1,10 +1,126 @@
 # From garment pictures to a complete wardrobe entry
 
 The owner's explicit performance review and actual optimization are recorded
-in the [measured ledger](GARMENT-ONBOARDING-PERFORMANCE.md). The new executable
-correction loop returns focused evidence in2m49.864s; full release still needs
-one unfiltered complete invocation. Earlier87m13s/two-hour blocked checkpoints
-and failed/superseded reports remain historical, not stitched qualification.
+in the [measured ledger](GARMENT-ONBOARDING-PERFORMANCE.md). The21 December
+scope correction makes local garment integration, authorized push and an
+exact-source deployment trigger the routine skill boundary. Public-site
+verification is follow-up. Unrelated wallpaper/native captures and an
+unfiltered full-site audit are optional, not garment blockers. Their original
+assertions and historical failures remain unchanged.
+
+## 21 December: three colours, one bounded integration
+
+The final single frozen batch passes build,101 domains, the storage/raster
+case,16 inventory/exact-ID cases and the separately isolated unchanged Tools
+case: **18 distinct browser cases, no retries/skips/flakes**. Eleven runner
+guards and four release-scope guards pass. This qualifies local integration,
+not the optional complete optical suite or an updated public website.
+
+The owner supplies fourteen views of three explicitly owned Henleys with
+the black shirt's same smooth construction: **Maroon** `maroon-henley`
+(`#672c40`), **Green** `green-henley` (`#2e4234`) and **White** `white-henley`
+(`#eeeae6`). None has waffle texture. Long sleeves, a rounded collarless neck
+and short four-button placket are observed; sizes, fibre and actual fit remain
+unknown. Accessories and trousers in the references are not new inventory.
+
+The three products reuse the reviewed black garment-only photograph's
+construction, alpha and photographic shading through explicitly recorded
+local colour derivatives. All nine opaque/transparent/outlined editions were
+actually inspected together. They are neither new image-model generations
+nor photographs of the owner's actual garments. The white product retains
+deep original fold occlusion. Existing source photographs are not overwritten.
+All colours share the six reviewed inner-shirt masks; brown-waffle rendering
+is unchanged. Model previews still visibly disclose the retained base fabric.
+
+Each colour adds30 ordered catalogue groups/35 variants,20 legal groups/25
+variants and30 private aliases. Together with black, the planned total is21
+garments/355 groups/435 variants. White Henley's assessment identity must
+remain distinct from the white crew shirt. Personal ratings are not inferred,
+and no unrated outfit editorials are commissioned.
+
+All30 actual new-colour rendered previews were inspected together: standalone
+tucked/untucked over cargos/denim plus each compatible outer over both.
+Rendered hue, shading and exact unchanged pixels outside masks are asserted.
+Independent preservation checks retain17 prior inventory records,607 reviews,
+113 assessment rows and675 historical image files. The legacy packing subset
+search now excludes pieces absent from available pairings; this preserves its
+flow/budget/tie behavior without enumerating irrelevant new garments.
+
+One command accepts all four smooth IDs with one build/domain pass and scoped
+storage/raster, inventory and exact-ID browser stages. Separate before/after
+fingerprints reject changed-input evidence. The owner explicitly budgets
+10 minutes per new colour/30 minutes total, measured from the recorded
+20:53:03.617 execution start without restarting the clock after corrections.
+The receipt distinguishes local completion, pushed source and deployment
+trigger from any later actual-public verification.
+
+## 21 December: a smooth black Henley, not another waffle shirt
+
+The owner supplies five views of one new **Black smooth Henley**
+(`black-henley`) and explicitly confirms no waffle texture. The long sleeves,
+rounded collarless neckline and short four-dark-button placket distinguish it
+from the separately owned brown waffle Henley. Its size, fibre, dimensions,
+weight and actual fit remain unknown; pictured trousers/accessories are not
+added. The approximate black swatch is `#242526`; absent `texture` means smooth.
+
+All five owned bottoms have tucked and untucked standalone recipes. Existing
+charcoal, warm-sand and dusky-blue outer compatibility adds fifteen exact
+layerings: **20 supported ordered groups /25 variants**. Default/explicit
+charcoal aliases give30 new private keys, without any new historical unowned
+outer studies. The full catalogue also retains ten prospective olive/white
+outer recipes under its existing restrictions: **30 new groups /35 variants**
+overall, reaching265 groups/330 variants across18 garments. Those ten
+prospective boards are not selectable looks or invented fashion assessments.
+
+Twenty-five independently authored v13 assessments cover the legal new
+compositions. All607 earlier reviews, private identities, the curated edit
+and57 existing editorials remain unchanged. The new shirt belongs within
+Henley casual and legal Skater choices, not a fifth style or the crew family.
+Personal ratings remain private and are never inferred from authored points.
+Today still requires existing exact artwork; other inventory/rating tools
+retain their own eligibility.
+
+A new reference-conditioned garment-only product master and its three
+opaque/transparent/outlined editions were actually inspected. Smooth cloth,
+four buttons, complete cuffs/hem, white contour and shadow remain photographic
+approximations, not actual owned-garment photographs. Manifests/revisions join
+the exact same outlined bytes into Collection, boards, tools and both exports.
+Photographic Henley templates retain brown-waffle construction: recolouring
+does not remove it. A visible **BASE TEXTURE RETAINED / NOT EXACT SMOOTH FABRIC**
+notice accompanies affected previews. No new unrated editorials are produced.
+
+The first cheap domain check exposes stale counts and an invalid blanket
+smooth-long-sleeve-equals-L assumption. The corrected test asserts the exact
+original five L IDs instead. A first preflight stops at a mask-payload type
+error, before any expensive browser phase. The next focused run reveals a real
+missing capability: the old Henley bases had trouser/outer masks, but no inner
+shirt mask because only brown had needed them. Six additive source-bound masks
+now recolour **only this black Henley**. Original photographs, old masks and
+brown rendering remain unchanged. Prepared-image caching includes the shirt-mask
+identity, so loading a brown preview cannot make black inherit its mask set.
+`scripts/prepare-henley-masks.py` reproduces this scoped addition after any
+deliberate baseline-template regeneration.
+
+The actual ten-preview sheet covers both hems over original cargos/denim,
+plus each legal outer over both. Black remains near-black, outer colours stay
+distinct and all pixels outside the effective garment masks remain exact.
+The existing waffle construction is visible and disclosed, not smoothed away.
+The two desktop/phone exact-item cases pass in31.4s after fixing real catalogue
+paging, a retained composition filter and explicit Styles-panel navigation in
+the new tests.
+
+An independent join verifies all17 preceding inventory records,607 reviews,
+113 assessment rows and675 old public editorial files unchanged; only the
+three additive product manifests are excluded from byte comparison. One cold
+14-day/nine-piece legacy packing call produces ten outfits in1349.354ms;
+that single measurement is not a responsiveness guarantee.
+
+Build and97 domains pass. Full-mode attempts stop **before** the unfiltered
+suite at the unchanged native wallpaper gate: light has66 close pairs and the
+next dark attempt24, below the required greater-than80. No sample threshold,
+capture density, retry count or qualification rule is changed. Full/local/public
+qualification and delivery remain blocked; the live wardrobe is still the
+separately qualified dusky-blue release below.
 
 ## 21 December: optimized workflow and dusky-blue garment delivered
 

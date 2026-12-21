@@ -2,7 +2,7 @@ import path from 'node:path';
 import { expect, test } from '@playwright/test';
 import { bounds, click, enter, screen, select, setTheme } from './viewport-helpers';
 
-test('Compare sits between The look and Styles and changes only the chosen side without saving an outfit', async ({ page }) => {
+test('Compare sits between The look and Styles and changes only the chosen side without saving an outfit', { tag: '@onboarding-inventory' }, async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem('valet-wardrobe-v1', JSON.stringify({
     outfit: { topId: 'white-tee', bottomId: 'black-cargos' }, saved: [], theme: 'dark',
   })));
@@ -13,7 +13,7 @@ test('Compare sits between The look and Styles and changes only the chosen side 
   const previous = await page.evaluate(() => localStorage.getItem('valet-wardrobe-v1'));
   await page.getByRole('button', { name: 'Compare', exact: true }).click();
   await expect(page.locator('#compare-left')).toHaveValue('white-tee--black-cargos--tucked');
-  await expect(page.locator('#compare-left option')).toHaveCount(235);
+  await expect(page.locator('#compare-left option')).toHaveCount(355);
   const leftImage = (await page.locator('#compare-left-result img').elementHandle())!;
   await page.locator('#compare-right').selectOption('lilac-tee--blue-jeans--tucked');
   expect(await leftImage.evaluate(node => node.isConnected &&

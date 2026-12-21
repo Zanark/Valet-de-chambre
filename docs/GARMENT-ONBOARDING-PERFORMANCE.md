@@ -1,5 +1,42 @@
 # Garment onboarding: measured performance
 
+## Current correction: stop making a garment pay for unrelated release work
+
+On21 December the owner explicitly changes the routine completion boundary:
+validate the actual garment end to end locally, commit/push and initiate its
+deployment. Checking that the public site actually updated is separate
+follow-up. Unrelated wallpaper/native optical tests and an unfiltered full
+audit remain available, with unchanged assertions, but are no longer routine
+garment blockers. Earlier failures are not relabelled passes.
+
+The new three-colour request sets a hard10-minute/item,30-minute/batch target.
+Its recorded execution start is **2026-12-21T20:53:03.6173227+05:30**; the
+exact user-message timestamp is not established by that tool timestamp.
+The batch shares one reviewed black product construction, six photographic
+masks, one build/domain pass and one scoped browser sequence. Two concurrent
+agents implement workflow guards and runtime/assessment integration; the
+parent handles products, actual visual review, browser journeys and publication.
+Overlapping phase times are not summed as elapsed wall time.
+
+Final local/publication/trigger endpoints and any overrun must be recorded
+from actual results. This is a new bounded sample, not a claim that the older
+complete optical/public verification became faster.
+
+The batch retains three real failed attempts: a47.997s first run stops at an
+old51-versus66 trouser-look fixture; the next passes16/17 garment cases but
+cannot open the last Tools context after Edge closes; a later run stops when
+legacy packing exceeds its unchanged five-second domain timeout. The browser
+cause remains unproven. The same coherent runner now isolates unchanged Tools
+in a fresh process, with separate JSON and the same before/after fingerprint.
+Packing had enumerated all2^21 wardrobe subsets even though many pieces could
+not occur in its available curated pairings. Restricting candidate pieces to
+those actual pairings preserves capacities, subset order and optimal tie
+rules. The next observed17-case life suite takes128ms and all101 domains pass;
+that suite timing is not a controlled single-call benchmark or CPU measure.
+No optical assertion, retry count or domain timeout was relaxed.
+
+## Historical full-public-verification sample
+
 This is a measurement of one real onboarding, not a throughput promise.
 The owner's21 December request concerns one smooth oversized tee:
 40 ordered garment groups/45 exact variants, followed by a correction to

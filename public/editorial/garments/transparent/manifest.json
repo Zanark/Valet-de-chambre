@@ -69,6 +69,57 @@
       "derivedFrom": "../sources/navy-half-sleeve.png",
       "derivedFromSHA256": "973d8ee92d2763fcab8fdbb5b5474300450c1f0c1d945c9ea3a31ebbbb03b79b",
       "provenance": "Local colour-only correction of the retained image_generation smooth garment master after the owner's dusky-blue correction. Linear-light luminance shading is retained; the original matte, crop, placement, smooth fabric, collar and silhouette are unchanged. Not a new AI generation or a photograph of the actual garment. Approximate muted slate-blue palette, not calibrated dye."
+    },
+    {
+      "path": "../sources/black-henley.png",
+      "sha256": "dc79c6cdaff6f0dc6252214ea85e919aea00984a30ee515d1a4458427c946333",
+      "width": 1086,
+      "height": 1448,
+      "tool": "image_generation",
+      "imageId": "sha256:dc79c6cdaff6f0dc6252214ea85e919aea00984a30ee515d1a4458427c946333",
+      "provenance": "New reference-conditioned image_generation garment-only smooth black long-sleeve four-button Henley. No waffle, ribs, person or worn-torso crop. Local luminance-based background extraction, aspect-preserving placement and reviewed white-contour/shadow renderer; fabric RGB is not blurred or recoloured.",
+      "references": [
+        "Owner-supplied commercial product references; originals retained privately."
+      ]
+    },
+    {
+      "path": "../sources/maroon-henley.png",
+      "sha256": "a7e64e1c960104aa79d23107cb187a09395a366180f7ad8c30da377b7d037680",
+      "width": 600,
+      "height": 800,
+      "tool": "local-photographic-colour-derivative",
+      "provenance": "Linear-light luminance-preserving local colour derivative of the reviewed smooth black Henley photographic product; same construction confirmed by owner. Original alpha, smooth fabric and four-button placket retained. Not a new AI generation or actual owned-garment photograph.",
+      "parentSource": "../transparent/black-henley.webp",
+      "parentSHA256": "14680b9a6053d8e0ddb78080bfb0cb3a3ce4c8ddc0715d79714152d840c65d08",
+      "references": [
+        "Owner-supplied commercial product views retained privately."
+      ]
+    },
+    {
+      "path": "../sources/green-henley.png",
+      "sha256": "950e8c3f4b1165d638d3ccb069bffde2d8890d8f5a460f5b6ca94a49f6564192",
+      "width": 600,
+      "height": 800,
+      "tool": "local-photographic-colour-derivative",
+      "provenance": "Linear-light luminance-preserving local colour derivative of the reviewed smooth black Henley photographic product; same construction confirmed by owner. Original alpha, smooth fabric and four-button placket retained. Not a new AI generation or actual owned-garment photograph.",
+      "parentSource": "../transparent/black-henley.webp",
+      "parentSHA256": "14680b9a6053d8e0ddb78080bfb0cb3a3ce4c8ddc0715d79714152d840c65d08",
+      "references": [
+        "Owner-supplied commercial product views retained privately."
+      ]
+    },
+    {
+      "path": "../sources/white-henley.png",
+      "sha256": "027389d41a10e229775d55bd5a93368c18ea8101795152a91154f6888a2c485e",
+      "width": 600,
+      "height": 800,
+      "tool": "local-photographic-colour-derivative",
+      "provenance": "Linear-light luminance-preserving local colour derivative of the reviewed smooth black Henley photographic product; same construction confirmed by owner. Original alpha, smooth fabric and four-button placket retained. Not a new AI generation or actual owned-garment photograph.",
+      "parentSource": "../transparent/black-henley.webp",
+      "parentSHA256": "14680b9a6053d8e0ddb78080bfb0cb3a3ce4c8ddc0715d79714152d840c65d08",
+      "references": [
+        "Owner-supplied commercial product views retained privately."
+      ]
     }
   ],
   "garments": [
@@ -423,6 +474,50 @@
       "alphaSource": "../sources/navy-half-sleeve-dusky-blue.png",
       "alphaSourceSHA256": "4fa258ebc111dd9410f254f7c07f486db95c9a602b74d697cdecefefed143e0c",
       "method": "Local colour-only correction of the retained image_generation smooth garment master after the owner's dusky-blue correction. Linear-light luminance shading is retained; the original matte, crop, placement, smooth fabric, collar and silhouette are unchanged. Not a new AI generation or a photograph of the actual garment. Approximate muted slate-blue palette, not calibrated dye."
+    },
+    {
+      "id": "black-henley",
+      "path": "black-henley.webp",
+      "width": 600,
+      "height": 800,
+      "sha256": "14680b9a6053d8e0ddb78080bfb0cb3a3ce4c8ddc0715d79714152d840c65d08",
+      "opaqueSourceSHA256": "db7009cebeb46b8e0f9ad6df761293152b2fa83890c520629d836897f4b9c583",
+      "alphaSource": "../sources/black-henley.png",
+      "alphaSourceSHA256": "dc79c6cdaff6f0dc6252214ea85e919aea00984a30ee515d1a4458427c946333",
+      "method": "New reference-conditioned image_generation garment-only smooth black long-sleeve four-button Henley. No waffle, ribs, person or worn-torso crop. Local luminance-based background extraction, aspect-preserving placement and reviewed white-contour/shadow renderer; fabric RGB is not blurred or recoloured."
+    },
+    {
+      "id": "maroon-henley",
+      "path": "maroon-henley.webp",
+      "width": 600,
+      "height": 800,
+      "sha256": "460184469c914976e7233096f72542d7ca4df4d1c2e11ba0785202c60a73b215",
+      "opaqueSourceSHA256": "bdda9d2d7551f8aba3e3fd9414074133b83d1be64789e7692bcc35982c28c8e9",
+      "alphaSource": "../sources/maroon-henley.png",
+      "alphaSourceSHA256": "a7e64e1c960104aa79d23107cb187a09395a366180f7ad8c30da377b7d037680",
+      "method": "Linear-light luminance-preserving local colour derivative of the reviewed smooth black Henley photographic product; same construction confirmed by owner. Original alpha, smooth fabric and four-button placket retained. Not a new AI generation or actual owned-garment photograph."
+    },
+    {
+      "id": "green-henley",
+      "path": "green-henley.webp",
+      "width": 600,
+      "height": 800,
+      "sha256": "3bfa47e66e11eb193c23fea903e56650e3a7a721ddab9432dc9b02de5dc1712d",
+      "opaqueSourceSHA256": "0e5c27b25c347fec83ef11a1871a1777af47149034582775c6449a926f00d55a",
+      "alphaSource": "../sources/green-henley.png",
+      "alphaSourceSHA256": "950e8c3f4b1165d638d3ccb069bffde2d8890d8f5a460f5b6ca94a49f6564192",
+      "method": "Linear-light luminance-preserving local colour derivative of the reviewed smooth black Henley photographic product; same construction confirmed by owner. Original alpha, smooth fabric and four-button placket retained. Not a new AI generation or actual owned-garment photograph."
+    },
+    {
+      "id": "white-henley",
+      "path": "white-henley.webp",
+      "width": 600,
+      "height": 800,
+      "sha256": "bb0cac51acdd1775d323090eaf6e76806ec699f2c91db98a691d41b02d9c25cc",
+      "opaqueSourceSHA256": "9ef47ab0586adcdf4bd850874fa6e6fcacfd8b2750116762e852671d07cdd295",
+      "alphaSource": "../sources/white-henley.png",
+      "alphaSourceSHA256": "027389d41a10e229775d55bd5a93368c18ea8101795152a91154f6888a2c485e",
+      "method": "Linear-light luminance-preserving local colour derivative of the reviewed smooth black Henley photographic product; same construction confirmed by owner. Original alpha, smooth fabric and four-button placket retained. Not a new AI generation or actual owned-garment photograph."
     }
   ],
   "visualReview": {

@@ -46,7 +46,8 @@
     "masks": {
       "bottom": "editorial/template-masks/henley-tucked-jeans-bottom.png"
     },
-    "limits": "Reused historical fictional model; masked colour approximation. Base fabric, pose and geometry are retained, not an exact garment or fit prediction."
+    "limits": "Reused historical fictional model; masked colour approximation. Base fabric, pose and geometry are retained, not an exact garment or fit prediction.",
+    "smoothHenleyTopMask": "editorial/template-masks/henley-tucked-jeans-black-henley-top.png"
   },
   "henley-tucked-cargo": {
     "family": "henley-tucked",
@@ -55,7 +56,8 @@
     "masks": {
       "bottom": "editorial/template-masks/henley-tucked-cargo-bottom.png"
     },
-    "limits": "Reused historical fictional model; masked colour approximation. Base fabric, pose and geometry are retained, not an exact garment or fit prediction."
+    "limits": "Reused historical fictional model; masked colour approximation. Base fabric, pose and geometry are retained, not an exact garment or fit prediction.",
+    "smoothHenleyTopMask": "editorial/template-masks/henley-tucked-cargo-black-henley-top.png"
   },
   "henley-untucked-jeans": {
     "family": "henley-untucked",
@@ -64,7 +66,8 @@
     "masks": {
       "bottom": "editorial/template-masks/henley-untucked-jeans-bottom.png"
     },
-    "limits": "Reused historical fictional model; masked colour approximation. Base fabric, pose and geometry are retained, not an exact garment or fit prediction."
+    "limits": "Reused historical fictional model; masked colour approximation. Base fabric, pose and geometry are retained, not an exact garment or fit prediction.",
+    "smoothHenleyTopMask": "editorial/template-masks/henley-untucked-jeans-black-henley-top.png"
   },
   "henley-untucked-cargo": {
     "family": "henley-untucked",
@@ -73,7 +76,8 @@
     "masks": {
       "bottom": "editorial/template-masks/henley-untucked-cargo-bottom.png"
     },
-    "limits": "Reused historical fictional model; masked colour approximation. Base fabric, pose and geometry are retained, not an exact garment or fit prediction."
+    "limits": "Reused historical fictional model; masked colour approximation. Base fabric, pose and geometry are retained, not an exact garment or fit prediction.",
+    "smoothHenleyTopMask": "editorial/template-masks/henley-untucked-cargo-black-henley-top.png"
   },
   "half-tucked-jeans": {
     "family": "half-tucked",
@@ -145,7 +149,8 @@
       "outer": "editorial/combinations/sources/layered--brown-waffle--blue-jeans-outer.png",
       "bottom": "editorial/template-masks/skater-henley-jeans-bottom.png"
     },
-    "limits": "Reused historical fictional model; masked colour approximation. Base fabric, pose and geometry are retained, not an exact garment or fit prediction."
+    "limits": "Reused historical fictional model; masked colour approximation. Base fabric, pose and geometry are retained, not an exact garment or fit prediction.",
+    "smoothHenleyTopMask": "editorial/template-masks/skater-henley-jeans-black-henley-top.png"
   },
   "skater-henley-cargo": {
     "family": "skater-henley",
@@ -155,6 +160,7 @@
       "outer": "editorial/combinations/sources/layered--brown-waffle--black-cargos-outer.png",
       "bottom": "editorial/template-masks/skater-henley-cargo-bottom.png"
     },
-    "limits": "Reused historical fictional model; masked colour approximation. Base fabric, pose and geometry are retained, not an exact garment or fit prediction."
+    "limits": "Reused historical fictional model; masked colour approximation. Base fabric, pose and geometry are retained, not an exact garment or fit prediction.",
+    "smoothHenleyTopMask": "editorial/template-masks/skater-henley-cargo-black-henley-top.png"
   }
 }

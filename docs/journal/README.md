@@ -5,7 +5,26 @@ It preserves the actual brief, attempts, failures, decisions and limits as a
 readable project story for later video-script research.
 
 Canonical editable input: [manuscript.json](manuscript.json).
-The current source is **v97-a-short-loop-and-a-real-delivery**, with113 scenes.
+The current source is **v99-three-colours-one-clock**, with115 scenes.
+The owner prioritizes local garment validation, push and deployment initiation,
+with actual-public verification as follow-up. Maroon, green and white smooth
+Henleys share reviewed photographic construction and masks. The story retains
+the30-minute target, stale count, browser-context closure and packing timeout;
+the candidate-search reduction preserves budgets without extending timeouts.
+All114 earlier scenes and frozen editions remain unchanged. The source cutoff
+precedes final scoped browser/publication results; their actual receipts are
+separate.
+
+The preceding source is **v98-the-shirt-had-no-mask**, with114 scenes.
+The new smooth black Henley exposes missing inner-shirt masks on the old
+Henley photographs. Six additive masks and mask-aware caching correct black
+without changing brown. Three product editions/ten actual rendered previews
+are reviewed; build97 domains/two new responsive cases pass. Both full-mode
+attempts stop before the unfiltered suite at insufficient native capture.
+All113 earlier scenes and frozen editions remain unchanged; the live site
+has not been replaced by an unqualified candidate.
+
+The preceding source is **v97-a-short-loop-and-a-real-delivery**, with113 scenes.
 The guarded full175-case production invocation passes; immutable d0a44ff
 reaches Pages50820327838. Actual-local/public two garment journeys each and
 all690 resource/versioned-product hashes verify. Canonicalb206d51 matches

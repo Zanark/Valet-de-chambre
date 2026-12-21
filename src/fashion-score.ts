@@ -8,10 +8,11 @@ export function fashionReview(outfit: Outfit) {
   const mode = outfitMode(outfit);
   const outer = outfit.shortSleeveColor ?? 'charcoal';
   const family = getGarment(outfit.topId).family;
+  const reviewFamily = ['maroon-henley', 'green-henley', 'white-henley'].includes(outfit.topId) ? outfit.topId : family;
   const rowKey = mode === 'short'
     ? outfitUsesReference(outfit) ? `reference-short:${outer}` : `owned-short:${family}:${outfitTuck(outfit)}`
-    : mode === 'long' ? `long:${family}:${outfit.tuck === 'untucked' ? 'untucked' : 'tucked'}`
-    : `layered:${family}:${outer}`;
+    : mode === 'long' ? `long:${reviewFamily}:${outfit.tuck === 'untucked' ? 'untucked' : 'tucked'}`
+    : `layered:${reviewFamily}:${outer}`;
   const row = currentReviewRows[rowKey];
   const bottomIndex = reviewBottomOrder.findIndex(id => id === outfit.bottomId);
   const bottomId = reviewBottomOrder[bottomIndex];

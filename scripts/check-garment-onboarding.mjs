@@ -1,4 +1,4 @@
-import { createHash } from 'node:crypto';
+import { createHash, randomUUID } from 'node:crypto';
 import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative, sep } from 'node:path';
 import { spawnSync } from 'node:child_process';
@@ -6,51 +6,80 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { parseArgs } from 'node:util';
 
 const root = dirname(dirname(fileURLToPath(import.meta.url)));
+export const toolsTitle = 'all tools work without questionnaires and only optional garment or recovery forms remain';
+const toolsGrep = `(?:^|\\s)${toolsTitle}(?:\\s@|$)`;
 
 export function options(args) {
   const { values } = parseArgs({
     args,
-    options: { garment: { type: 'string' }, full: { type: 'boolean', default: false } },
+    options: { garment: { type: 'string', multiple: true }, full: { type: 'boolean', default: false } },
   });
-  if (!values.garment || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(values.garment)) {
-    throw new Error('Use npm run onboarding:check -- --garment <stable-id> [--full].');
+  if (!values.garment?.length || values.garment.some(id => !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id)) ||
+      new Set(values.garment).size !== values.garment.length) {
+    throw new Error('Use npm run onboarding:check -- --garment <stable-id> [--garment <stable-id> ...] [--full]; IDs must be unique.');
   }
   return values;
 }
 
 export function plan({ garment, full }) {
+  const garments = Array.isArray(garment) ? garment : [garment];
   const stages = [
     { name: 'build', npm: ['run', 'build'] },
     { name: 'domain', npm: ['test'] },
-    { name: 'environment', grep: '@onboarding-environment' },
-    { name: 'garment', grep: `@onboarding-inventory|(?:^|\\s)${garment} onboarding\\b` },
+    { name: 'environment', grep: 'missing raster assets and blocked legacy storage remain explicit and usable' },
+    { name: 'garment', grep: `@onboarding-inventory|(?:^|\\s)(?:${garments.join('|')}) onboarding\\b`, grepInvert: toolsGrep },
+    { name: 'tools', grep: toolsGrep, requiredTitle: toolsTitle },
   ];
   if (full) stages.push({ name: 'complete' });
   return stages;
 }
 
 export function browserArgs(stage, run) {
-  return ['test', '--max-failures=1', '--reporter=line,json',
+  return ['run', 'test:e2e', '--', '--max-failures=1', '--reporter=line,json',
     '--output', join(run, `${stage.name}-artifacts`),
-    ...(stage.grep ? ['--grep', stage.grep] : [])];
+    ...(stage.grep ? ['--grep', stage.grep] : []),
+    ...(stage.grepInvert ? ['--grep-invert', stage.grepInvert] : [])];
 }
 
 function specs(suite) {
   return [...(suite.specs ?? []), ...(suite.suites ?? []).flatMap(specs)];
 }
 
-export function verifyReport(report, garment) {
+export function verifyReport(report, garment, requiredTitle) {
   const selected = specs(report);
-  const tests = selected.flatMap(spec => spec.tests);
-  if (report.errors?.length || !tests.length || tests.some(test =>
-    test.expectedStatus !== 'passed' || test.results.length !== 1 ||
+  const tests = selected.flatMap(spec => spec.tests ?? []);
+  if (report.errors?.length || !tests.length || selected.some(spec => !spec.tests?.length) || tests.some(test =>
+    test.expectedStatus !== 'passed' || test.results?.length !== 1 ||
     test.results[0].status !== 'passed' || test.results[0].retry !== 0)) {
     throw new Error('Browser report is missing, incomplete, failed, skipped or retried; qualification is blocked.');
   }
-  if (garment && !selected.some(spec => spec.title.startsWith(`${garment} onboarding `))) {
-    throw new Error(`No exact ${garment} onboarding case ran. Add its focused regression before qualification.`);
+  for (const id of garment ? (Array.isArray(garment) ? garment : [garment]) : []) {
+    if (!selected.some(spec => spec.title.startsWith(`${id} onboarding `))) {
+      throw new Error(`No exact ${id} onboarding case ran. Add its focused regression before qualification.`);
+    }
+  }
+  if (requiredTitle && !selected.some(spec => spec.title === requiredTitle)) {
+    throw new Error(`Required browser case did not run: ${requiredTitle}`);
   }
   return tests.length;
+}
+
+export function createReceipt(settings, inputSha256, startedAt = new Date().toISOString()) {
+  return {
+    schemaVersion: 2, garment: settings.garment.length === 1 ? settings.garment[0] : null,
+    garments: [...settings.garment], scope: 'garment-integration',
+    mode: settings.full ? 'full-audit' : 'local', startedAt, status: 'running',
+    localIntegrationPassed: false, fullSuitePassed: false,
+    deliveryVerified: false, sourcePublished: false, deploymentTriggered: false, publicSiteVerified: false,
+    node: process.version, browser: process.env.CI ? 'chromium' : 'msedge',
+    inputSha256, stages: plan(settings).map(stage => ({ ...stage, status: 'not-run' })),
+  };
+}
+
+export function runDirectory(garments) {
+  const scope = garments.length === 1 ? garments[0] : `batch-${garments.join('-')}`;
+  return join(root, '.local', 'garment-onboarding', scope, 'checks',
+    `${new Date().toISOString().replace(/[:.]/g, '-')}-${process.pid}-${randomUUID()}`);
 }
 
 export function runStages(stages, execute, save) {
@@ -103,16 +132,9 @@ function main(args) {
   if (!process.env.npm_execpath) throw new Error('Invoke through npm run onboarding:check.');
   const start = performance.now();
   const startedAt = new Date().toISOString();
-  const run = join(root, '.local', 'garment-onboarding', settings.garment, 'checks',
-    `${new Date().toISOString().replace(/[:.]/g, '-')}-${process.pid}`);
+  const run = runDirectory(settings.garment);
   mkdirSync(run, { recursive: true });
-  const receipt = {
-    schemaVersion: 1, garment: settings.garment, mode: settings.full ? 'full' : 'preflight',
-    startedAt, status: 'running', fullSuitePassed: false,
-    deliveryVerified: false, node: process.version, browser: process.env.CI ? 'chromium' : 'msedge',
-    inputSha256: fingerprint(),
-    stages: plan(settings).map(stage => ({ ...stage, status: 'not-run' })),
-  };
+  const receipt = createReceipt(settings, fingerprint(), startedAt);
   const save = () => writeFileSync(join(run, 'receipt.json'), `${JSON.stringify(receipt, null, 2)}\n`);
   // Never reuse an unrelated server or let LIVE_URL redirect source qualification.
   const env = { ...process.env, LIVE_URL: '', VALET_TEST_BUILD: '1' };
@@ -120,9 +142,11 @@ function main(args) {
     runStages(receipt.stages, stage => {
       console.log(`\nOnboarding: ${stage.name}`);
       const report = join(run, `${stage.name}.json`);
-      const args = stage.npm
-        ? [process.env.npm_execpath, ...stage.npm]
-        : [join(root, 'node_modules', '@playwright', 'test', 'cli.js'), ...browserArgs(stage, run)];
+      if (!stage.npm) {
+        stage.report = report;
+        stage.artifacts = join(run, `${stage.name}-artifacts`);
+      }
+      const args = [process.env.npm_execpath, ...(stage.npm ?? browserArgs(stage, run))];
       const result = spawnSync(process.execPath, args, {
         cwd: root, stdio: 'inherit',
         env: { ...env, PLAYWRIGHT_JSON_OUTPUT_FILE: report },
@@ -132,13 +156,14 @@ function main(args) {
       if (result.status !== 0) throw new Error(`${stage.name} exited ${result.status}; later stages were not run.`);
       if (!stage.npm) {
         stage.tests = verifyReport(JSON.parse(readFileSync(report, 'utf8')),
-          stage.name === 'garment' ? settings.garment : undefined);
+          stage.name === 'garment' ? settings.garment : undefined, stage.requiredTitle);
       }
     }, save);
     if (fingerprint() !== receipt.inputSha256) {
       throw new Error('Qualification inputs changed during this run. Do not reuse its pass.');
     }
-    receipt.status = settings.full ? 'full-suite-passed' : 'preflight-passed';
+    receipt.status = settings.full ? 'full-suite-passed' : 'local-integration-passed';
+    receipt.localIntegrationPassed = true;
     receipt.fullSuitePassed = settings.full;
   } catch (error) {
     receipt.status = 'failed';
@@ -150,7 +175,8 @@ function main(args) {
     receipt.durationMs = performance.now() - start;
     save();
     console.log(`\n${receipt.status}; receipt: ${join(run, 'receipt.json')}`);
-    if (!settings.full) console.log('Preflight only: the complete browser suite and delivery are NOT qualified.');
+    console.log('Local evidence only. Authorized commit/push and deployment trigger are separate; public-site verification is follow-up.');
+    if (!settings.full) console.log('Optional broad audit (--full) was not run; unrelated wallpaper/native optical checks do not block routine garment integration.');
   }
 }
 

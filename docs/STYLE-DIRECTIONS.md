@@ -1,5 +1,22 @@
 # Fashion directions for this wardrobe
 
+## A second Henley, with a different fabric claim
+
+The explicitly owned **Black smooth Henley** has ordinary long sleeves and a
+four-button collarless placket; no waffle texture or size is inferred.
+It joins the existing Henley casual selector rather than ordinary crew shirts.
+Both standalone hems and charcoal/warm-sand/dusky-blue Skater layers have
+independent v13 assessments across all five bottoms. Ten restricted olive/white
+outer boards remain prospective, not selectable additions.
+
+Its own generated garment-only product is smooth. Reused Henley model bases
+still contain brown-waffle construction: six additive inner masks correct black
+colour without changing the existing brown previews, while the visible retained-
+texture notice prevents an exact-smooth-fabric claim. No new unrated editorials,
+personal ratings or changes to the ten-look curated edit are implied.
+See the [onboarding guide](GARMENT-ONBOARDING.md) for actual qualification and
+delivery state; these source changes are not proof that the live site changed.
+
 ## Colour is contextual
 
 The19 December researched [Colour guide](COLOUR-GUIDE.md) adds14 curated

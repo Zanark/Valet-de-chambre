@@ -33,12 +33,64 @@ async function expectDuskyBlue(template: Locator): Promise<void> {
   expect(samples.blue).toBeLessThan(140);
 }
 
+async function expectSmoothHenley(template: Locator, garmentId: string): Promise<void> {
+  const photo = await template.getAttribute('data-template-photo');
+  const base = Object.values(registeredTemplates).find(candidate => candidate.photo === photo);
+  if (!base || !('smoothHenleyTopMask' in base)) throw new Error('No Henley photographic base and inner mask.');
+  const result = await template.evaluate(async (element, registered) => {
+    const read = async (path: string) => {
+      const image = new Image(); image.src = new URL(path, location.href).href; await image.decode();
+      const surface = document.createElement('canvas'); surface.width = 600; surface.height = 800;
+      const context = surface.getContext('2d')!; context.drawImage(image, 0, 0);
+      return context.getImageData(0, 0, 600, 800).data;
+    };
+    const original = await read(registered.photo);
+    const masks = await Promise.all(registered.maskPaths.map(read));
+    const top = await read(registered.top);
+    const actual = element.querySelector('canvas')!.getContext('2d')!.getImageData(0, 0, 600, 800).data;
+    let outsideChanged = 0;
+    const brightness: number[] = [], chroma: number[] = [];
+    const red: number[] = [], green: number[] = [], blue: number[] = [];
+    for (let offset = 0; offset < actual.length; offset += 4) {
+      if (masks.every(mask => mask[offset] === 0)
+        && [0, 1, 2, 3].some(channel => actual[offset + channel] !== original[offset + channel])) outsideChanged++;
+      if (top[offset] < 250) continue;
+      const channels = [actual[offset], actual[offset + 1], actual[offset + 2]];
+      brightness.push(Math.max(...channels));
+      chroma.push(Math.max(...channels) - Math.min(...channels));
+      red.push(channels[0]); green.push(channels[1]); blue.push(channels[2]);
+    }
+    brightness.sort((a, b) => a - b); chroma.sort((a, b) => a - b);
+    const middle = (values: number[]) => values.sort((a, b) => a - b)[Math.floor(values.length / 2)];
+    return { outsideChanged, count: brightness.length, median: brightness[Math.floor(brightness.length / 2)],
+      red: middle(red), green: middle(green), blue: middle(blue),
+      chroma: chroma[Math.floor(chroma.length / 2)], shades: new Set(brightness).size };
+  }, { photo: base.photo, maskPaths: [...Object.values(base.masks), base.smoothHenleyTopMask], top: base.smoothHenleyTopMask });
+  expect(result.outsideChanged).toBe(0);
+  expect(result.count).toBeGreaterThan(1000);
+  if (garmentId === 'black-henley') {
+    expect(result.median).toBeLessThan(60);
+    expect(result.chroma).toBeLessThan(8);
+  } else if (garmentId === 'white-henley') {
+    expect(result.median).toBeGreaterThan(140);
+    expect(result.chroma).toBeLessThan(30);
+  } else if (garmentId === 'maroon-henley') {
+    expect(result.red).toBeGreaterThan(result.green * 1.25);
+    expect(result.red).toBeGreaterThan(result.blue * 1.15);
+    expect(result.blue).toBeGreaterThan(result.green * 1.1);
+  } else if (garmentId === 'green-henley') {
+    expect(result.green).toBeGreaterThan(result.red * 1.1);
+    expect(result.green).toBeGreaterThan(result.blue * 1.05);
+  } else throw new Error(`Unregistered smooth Henley colour: ${garmentId}`);
+  expect(result.shades).toBeGreaterThan(15);
+}
+
 test('all owned default garment references have antialiased white contours and transparent margins', { tag: '@onboarding-inventory' }, async ({ page }) => {
   test.setTimeout(90000);
   await page.goto('./'); await enter(page);
   const references = await page.locator('#garments [data-garment] img').evaluateAll(images =>
     images.map(image => (image as HTMLImageElement).src));
-  expect(references).toHaveLength(17);
+  expect(references).toHaveLength(21);
   for (const src of references) {
     expect(src).toContain('/editorial/garments/outlined/');
     const pixels = await page.evaluate(async path => {
@@ -59,8 +111,93 @@ test('all owned default garment references have antialiased white contours and t
   }
 });
 
+for (const garmentId of ['black-henley', 'maroon-henley', 'green-henley', 'white-henley']) for (const viewport of [{ width: 1440, height: 1100 }, { width: 390, height: 844 }]) {
+  test(`${garmentId} onboarding preserves smooth product, Henley styles, both hems and exact owned-layer export at ${viewport.width}px`, async ({ page }, testInfo) => {
+    test.setTimeout(90000);
+    await page.setViewportSize(viewport);
+    await page.goto('./'); await enter(page);
+    await click(page, page.locator('#selection-clear'));
+    await page.locator('.panel-tabs [data-panel=preview]').click();
+    await page.locator('#looks-garment').selectOption(garmentId);
+    await expect(page.locator(`#selected-look [data-selected-piece="${garmentId}"]`)).toHaveCount(1);
+    await expect(page.locator('[data-garment-look]')).toHaveCount(25);
+    await page.getByRole('button', { name: 'All outfits', exact: true }).click();
+    await page.locator('#board-garment').selectOption('brown-waffle');
+    await page.locator('#board-mode').selectOption('long');
+    await click(page, page.locator('[data-open-board="brown-waffle--olive-cargos--tucked"]'));
+    await expect(page.locator('#board-detail [data-template-key]')).toHaveAttribute('data-template-ready', 'true');
+    await click(page, page.locator('#board-close'));
+    await page.locator('#board-mode').selectOption('');
+    await page.locator('#board-garment').selectOption(garmentId);
+    await expect(page.locator('#boards-count')).toContainText('30 of 355 combinations');
+    await page.locator('#board-mode').selectOption('long');
+    await expect(page.locator('#board-grid .board-card')).toHaveCount(5);
+    await expect(page.locator('#board-grid canvas')).toHaveCount(0);
+    await click(page, page.locator(`[data-open-board="${garmentId}--black-cargos--tucked"]`));
+    const template = page.locator('#board-detail [data-template-key]');
+    await expect(template).toHaveAttribute('data-template-ready', 'true');
+    await expectSmoothHenley(template, garmentId);
+    if (viewport.width === 1440) await template.screenshot({ path: testInfo.outputPath('henley-cargo-tucked.png') });
+    await expect(template).toHaveAttribute('data-template-family', 'henley-tucked');
+    await expect(template).toContainText('BASE TEXTURE RETAINED / NOT EXACT SMOOTH FABRIC');
+    const tuckedPhoto = await template.getAttribute('data-template-photo');
+    await page.locator('#board-variant').selectOption(`${garmentId}--black-cargos--untucked`);
+    await expect(template).toHaveAttribute('data-template-ready', 'true');
+    await expectSmoothHenley(template, garmentId);
+    if (viewport.width === 1440) await template.screenshot({ path: testInfo.outputPath('henley-cargo-untucked.png') });
+    expect(await template.getAttribute('data-template-photo')).not.toBe(tuckedPhoto);
+    for (const theme of ['light', 'dark'] as const) {
+      await click(page, page.locator('#board-close'));
+      await setTheme(page, theme);
+      await page.locator('#board-mode').selectOption('layered');
+      await page.locator('#boards-page').selectOption('1');
+      await click(page, page.locator(`[data-open-board="${garmentId}--sand-half-sleeve--black-cargos--layered"]`));
+      await expect(template).toHaveAttribute('data-template-ready', 'true');
+      await expect(template).toHaveAttribute('data-template-family', 'skater-henley');
+      await expectSmoothHenley(template, garmentId);
+      await expect(page.locator('#board-detail .board-piece')).toHaveCount(3);
+    }
+    const pending = page.waitForEvent('download');
+    await click(page, page.locator('#board-export'));
+    const download = await pending;
+    const request = JSON.parse(await readFile((await download.path())!, 'utf8'));
+    expect(request.selection.garmentIds).toEqual([garmentId, 'sand-half-sleeve', 'black-cargos']);
+    expect(request.selection.pieces[0].reference.repositoryPath).toBe(`public/editorial/garments/outlined/${garmentId}.webp`);
+    expect(request.imageGeneration).toMatchObject({ eligible: false, personalRating: null, automaticGeneration: false });
+    await click(page, page.locator('#board-close'));
+    if (viewport.width === 1440) {
+      for (const bottom of ['blue-jeans', 'black-cargos']) {
+        await page.locator('#board-mode').selectOption('long');
+        if (bottom === 'blue-jeans') for (const hem of ['tucked', 'untucked']) {
+          await click(page, page.locator(`[data-open-board="${garmentId}--${bottom}--tucked"]`));
+          await page.locator('#board-variant').selectOption(`${garmentId}--${bottom}--${hem}`);
+          await expect(template).toHaveAttribute('data-template-ready', 'true');
+          await expectSmoothHenley(template, garmentId);
+          await template.screenshot({ path: testInfo.outputPath(`henley-denim-${hem}.png`) });
+          await click(page, page.locator('#board-close'));
+        }
+        await page.locator('#board-mode').selectOption('layered');
+        for (const outer of ['charcoal-half-sleeve', 'sand-half-sleeve', 'navy-half-sleeve']) {
+          await page.locator('#boards-page').selectOption(outer === 'charcoal-half-sleeve' ? '0' : '1');
+          await click(page, page.locator(`[data-open-board="${garmentId}--${outer}--${bottom}--layered"]`));
+          await expect(template).toHaveAttribute('data-template-ready', 'true');
+          await expectSmoothHenley(template, garmentId);
+          await template.screenshot({ path: testInfo.outputPath(`henley-${outer}-${bottom}.png`) });
+          await click(page, page.locator('#board-close'));
+        }
+      }
+    }
+    await page.locator('#board-mode').selectOption('');
+    await page.getByRole('button', { name: 'Styles', exact: true }).click();
+    await click(page, page.locator('[data-style-family="texture"] summary'));
+    await page.getByRole('combobox', { name: 'Henley casual shirt', exact: true }).selectOption(garmentId);
+    await expect(page.getByRole('combobox', { name: 'Henley casual shirt', exact: true })).toHaveValue(garmentId);
+    await expect(page.locator(`[data-gallery-shirt="minimal"] option[value="${garmentId}"]`)).toHaveCount(0);
+  });
+}
+
 for (const garmentId of ['sand-half-sleeve', 'navy-half-sleeve']) for (const viewport of [{ width: 1440, height: 1100 }, { width: 390, height: 844 }]) {
-  test(`${garmentId} onboarding keeps forty groups, both hems, layered templates and exact export at ${viewport.width}px`, async ({ page }) => {
+  test(`${garmentId} onboarding keeps sixty groups, both hems, layered templates and exact export at ${viewport.width}px`, async ({ page }) => {
     test.setTimeout(90000);
     await page.setViewportSize(viewport);
     await page.goto('./'); await enter(page);
@@ -69,10 +206,10 @@ for (const garmentId of ['sand-half-sleeve', 'navy-half-sleeve']) for (const vie
     await expect(page.locator('#looks-garment')).toHaveValue('');
     await page.locator('#looks-garment').selectOption(garmentId);
     await expect(page.locator(`#selected-look [data-selected-piece="${garmentId}"]`)).toHaveCount(1);
-    await expect(page.locator('[data-garment-look]')).toHaveCount(45);
+    await expect(page.locator('[data-garment-look]')).toHaveCount(65);
     await page.getByRole('button', { name: 'All outfits', exact: true }).click();
     await page.locator('#board-garment').selectOption(garmentId);
-    await expect(page.locator('#boards-count')).toContainText('40 of 235 combinations');
+    await expect(page.locator('#boards-count')).toContainText('60 of 355 combinations');
     await page.locator('#board-mode').selectOption('short');
     await expect(page.locator('#board-grid .board-card')).toHaveCount(5);
     await expect(page.locator('#board-grid canvas')).toHaveCount(0);

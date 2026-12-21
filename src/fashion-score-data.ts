@@ -33,6 +33,23 @@ export const scoreReviewAdditions = [{
     'layered:red:navy-blue', 'layered:brown:navy-blue',
     'layered:grey:navy-blue',
   ],
+}, {
+  version: 'valet-fashion-v13-smooth-black-henley',
+  reviewed: '2026-12-21',
+  reviewer: 'Copilot / gpt-6.1-sol',
+  evidence: 'Metadata-led assessment of the newly owned smooth black long-sleeve four-button Henley from five supplied commercial product views and the owner statement that it has no waffle texture. Both standalone hems and legal charcoal, warm-sand and dusky-blue owned layers are independently considered with all five bottoms: 25 exact compositions, with retained default/explicit charcoal private-key aliases. No new historical unowned outer studies, personal ratings, fit assumptions or dedicated editorials are introduced. All 607 earlier exact-key reviews retain their points, notes and editions. Approximate black dye, unknown size, fibre, dimensions and drape; photographic Henley templates retain existing waffle construction rather than proving this garment is waffle.',
+  rows: ['long:black:tucked', 'long:black:untucked', 'layered:black:charcoal',
+    'layered:black:warm-sand', 'layered:black:navy-blue'],
+}, {
+  version: 'valet-fashion-v14-smooth-colour-henleys',
+  reviewed: '2026-12-21',
+  reviewer: 'Copilot / model identity unavailable in this delegated session',
+  evidence: 'Metadata-led assessment from owner-confirmed maroon #672c40, green #2e4234 and white #eeeae6 smooth four-button long-sleeve Henleys of the same construction. No photographs inspected for this review. Size, fibre, fit, dimensions and drape are unknown; no waffle is inferred. Seventy-five exact compositions are individually authored across both standalone hems, charcoal/warm-sand/dusky-blue owned outers and five bottoms. Default/explicit charcoal aliases share their exact composition review. All 607 prior reviews and 30 black-Henley private keys retain their original assessments and editions. No personal ratings, historical unowned outer studies or new editorials are introduced.',
+  rows: [
+    'long:maroon-henley:tucked', 'long:maroon-henley:untucked', 'layered:maroon-henley:charcoal', 'layered:maroon-henley:warm-sand', 'layered:maroon-henley:navy-blue',
+    'long:green-henley:tucked', 'long:green-henley:untucked', 'layered:green-henley:charcoal', 'layered:green-henley:warm-sand', 'layered:green-henley:navy-blue',
+    'long:white-henley:tucked', 'long:white-henley:untucked', 'layered:white-henley:charcoal', 'layered:white-henley:warm-sand', 'layered:white-henley:navy-blue',
+  ],
 }] as const;
 
 export const scoreRubric = [
@@ -320,6 +337,171 @@ type CurrentRow = readonly [
 // Column order is reviewBottomOrder. Every tuple is an authored whole-outfit
 // judgment; no column is calculated from another trouser's assessment.
 export const currentReviewRows: Record<string, CurrentRow> = {
+  'long:maroon-henley:tucked': [
+    [[28,17,17,10,13],[27,16,17,10,12],[28,15,17,10,12],[25,14,17,10,12],[29,19,17,11,14]],
+    'Deep wine-maroon leads through colour rather than waffle texture; the four-button placket gives restrained detail. A tuck exposes the waist but may gather cloth of unknown weight.',
+    {
+      'black-cargos': 'Black anchors the wine accent and utility pockets; close dark values keep this less graphic than white over black.',
+      'blue-jeans': 'Muted washed blue separates the warm wine torso, though a dark top is not the preferred light-over-denim lead.',
+      'deep-charcoal-cargos': 'Charcoal softens the coloured-to-neutral boundary; the visible waistband helps but does not make the close values bright.',
+      'olive-cargos': 'Muted olive and wine create earthy character; two coloured fields need restraint and are less focused than a neutral base.',
+      'light-grey-jeans': 'Pale grey gives the wine field its clearest frame, with the placket a small upper focus rather than another print.',
+    },
+  ],
+  'long:maroon-henley:untucked': [
+    [[28,16,17,10,13],[27,15,16,10,12],[28,13,17,10,12],[25,13,16,10,11],[29,18,17,11,14]],
+    'The free smooth maroon hem supports an easy collarless casual line. The short buttoned opening adds detail, not imagined texture; actual length and fit remain unknown.',
+    {
+      'black-cargos': 'Wine remains the only coloured focal field, but its hanging dark hem separates less decisively from black than a waistband.',
+      'blue-jeans': 'Cool washed denim clarifies the warm dark upper shape; a free hem with wide legs needs a real length check.',
+      'deep-charcoal-cargos': 'Dark grey and wine approach in depth; buttons cannot rescue the soft unarticulated waist boundary.',
+      'olive-cargos': 'Earthy green and wine can coexist, but a long hem over utility pockets adds volume to an already two-colour composition.',
+      'light-grey-jeans': 'Pale denim outlines the wine hem clearly, preserving one strong colour; unknown hem length is the remaining silhouette reservation.',
+    },
+  ],
+  'layered:maroon-henley:charcoal': [
+    [[27,14,18,12,13],[25,14,18,12,11],[26,11,18,12,11],[24,12,17,12,11],[28,18,18,12,13]],
+    'Charcoal waffle dominates the torso while smooth maroon sleeves supply a restrained wine accent. The covered placket earns no exposed-detail credit; real sleeve and hem lengths remain unknown.',
+    {
+      'black-cargos': 'Black grounds the dark charcoal centre and wine sleeve edges, but the upper and lower value steps remain quiet.',
+      'blue-jeans': 'Lighter blue opens the dark upper arrangement, while wine adds another muted hue and the dark-over-blue preference remains.',
+      'deep-charcoal-cargos': 'Torso and trousers nearly repeat, leaving wine sleeves as the main distinction rather than a clear waist hierarchy.',
+      'olive-cargos': 'Olive introduces a third muted field; utility coherence helps but the wine accent no longer has a neutral-only frame.',
+      'light-grey-jeans': 'Pale grey cleanly separates the charcoal torso and lets the wine sleeves remain the sole hue; layering bulk is still unverified.',
+    },
+  ],
+  'layered:maroon-henley:warm-sand': [
+    [[28,18,18,13,14],[27,16,18,13,13],[28,17,18,13,13],[24,13,17,12,11],[27,15,18,13,12]],
+    'Warm peach-beige waffle is lighter than the smooth wine sleeves, giving a warm centre and deeper coloured frame. The half-over-full silhouette is intentional, but collar overlap and bulk are unverified.',
+    {
+      'black-cargos': 'Black anchors the pale warm torso and wine edges, keeping one dominant light field rather than three equal accents.',
+      'blue-jeans': 'Washed blue provides cool support under a light torso; wine sleeves complicate but do not overwhelm the muted palette.',
+      'deep-charcoal-cargos': 'Dark grey is a gentler lower anchor than black, retaining the sand focal field without erasing wine sleeves.',
+      'olive-cargos': 'Sand, wine and olive create several earthy accents; the layered construction is legible but focal simplicity is reduced.',
+      'light-grey-jeans': 'Pale legs approach the sand value, so wine sleeves carry more of the outline and the waist is less decisive.',
+    },
+  ],
+  'layered:maroon-henley:navy-blue': [
+    [[27,15,18,10,13],[23,11,17,10,10],[26,12,18,10,11],[23,12,17,10,10],[28,18,18,10,13]],
+    'Smooth dusky blue leads above wine sleeves as a muted cool-warm pairing, not exact complementary colours. Both plain surfaces and the concealed placket limit detail; dimensions remain unknown.',
+    {
+      'black-cargos': 'Black contains the two muted upper hues; close values leave a quieter hierarchy than sand over wine.',
+      'blue-jeans': 'The washed-blue legs echo the torso and wine adds a third field, weakening the lower boundary and light-top preference.',
+      'deep-charcoal-cargos': 'Charcoal approaches the blue torso in depth, so the sleeve colour alone cannot supply whole-outfit separation.',
+      'olive-cargos': 'Olive introduces another coloured area beside wine and blue; restrained saturation helps but does not establish one clear leader.',
+      'light-grey-jeans': 'Pale neutral legs separate the blue torso and let the wine sleeve accent remain controlled; plain fabric still supplies little texture.',
+    },
+  ],
+  'long:green-henley:tucked': [
+    [[27,14,17,10,12],[27,16,17,10,12],[26,11,17,10,11],[25,12,17,10,11],[28,18,17,11,13]],
+    'Deep muted green gives the smooth four-button Henley quiet utility character. Tucking clarifies the waist without claiming tailored fit; weight, fibre and dimensions remain unknown.',
+    {
+      'black-cargos': 'Black supports one restrained green field; the button line adds modest detail but the dark waist contrast is limited.',
+      'blue-jeans': 'Washed blue separates from forest-green depth and keeps saturation low, though the dark upper is not the preferred denim lead.',
+      'deep-charcoal-cargos': 'Charcoal and green are close in value; the waistband helps while the plain cloth leaves little surface separation.',
+      'olive-cargos': 'Deep green above lighter yellow-olive makes a tonal utility palette; similar hues risk looking accidental rather than sharply framed.',
+      'light-grey-jeans': 'Pale grey provides clean separation and lets the green placket area lead; novelty remains deliberately restrained.',
+    },
+  ],
+  'long:green-henley:untucked': [
+    [[27,12,17,10,12],[27,15,16,10,12],[26,9,17,10,10],[25,11,16,10,11],[28,17,17,11,13]],
+    'A free deep-green hem keeps the smooth Henley relaxed, with four buttons as its only specified small-scale detail. No oversized cut or real drape is inferred from this construction.',
+    {
+      'black-cargos': 'Muted green remains legible as a hue but the dark free hem has less value definition against black utility trousers.',
+      'blue-jeans': 'The blue wash separates the hem; loose length and wide legs need checking rather than assuming an improved silhouette.',
+      'deep-charcoal-cargos': 'Very dark grey nearly meets the green depth, and a hanging hem removes the useful waistband break.',
+      'olive-cargos': 'Two greens support utility styling but a free hem can crowd the pockets and leaves the tonal boundary soft.',
+      'light-grey-jeans': 'Light denim cleanly outlines the dark green, keeping the relaxed hem readable; exact length remains unknown.',
+    },
+  ],
+  'layered:green-henley:charcoal': [
+    [[26,12,18,12,12],[25,13,18,12,11],[25,9,18,12,10],[25,12,18,12,12],[27,17,18,12,12]],
+    'Charcoal waffle over deeper smooth green sleeves makes a quiet utility layer rather than a graphic contrast. Most Henley buttons are concealed; known outer texture counts, invented inner ribs do not.',
+    {
+      'black-cargos': 'Black anchors a muted charcoal-and-green upper field, but no large light area clarifies the close dark values.',
+      'blue-jeans': 'Washed denim breaks up the dark upper layers, although the green edges remain subtle and this is not light-over-blue.',
+      'deep-charcoal-cargos': 'Matching torso and trouser depths leave only quiet green sleeves; the extra layer cannot automatically supply hierarchy.',
+      'olive-cargos': 'Olive legs echo the green sleeves around a neutral torso, giving utility continuity at the cost of a decisive single accent.',
+      'light-grey-jeans': 'Pale denim creates the strongest lower break and lets the green sleeves read, while bulk and upper-value separation remain reservations.',
+    },
+  ],
+  'layered:green-henley:warm-sand': [
+    [[29,18,18,13,14],[28,17,18,13,13],[28,17,18,13,13],[25,13,17,13,11],[27,15,18,13,12]],
+    'Peach-beige waffle forms a lighter warm centre within deep green smooth sleeves. The temperature and value hierarchy makes layering readable; the hidden placket adds no bonus and physical bulk is unknown.',
+    {
+      'black-cargos': 'Black anchors the green frame and lets the pale sand torso lead, with controlled earthy character rather than competing bright colours.',
+      'blue-jeans': 'Muted blue supports a light warm torso and dark green sleeve edge; three hues remain restrained, though not as simple as neutral legs.',
+      'deep-charcoal-cargos': 'Dark grey is a softer neutral base, preserving sand as the focal field while reducing the sharpness of the lower frame.',
+      'olive-cargos': 'Olive echoes the sleeve family and sand adds warmth, but several earth tones blur which secondary field should lead.',
+      'light-grey-jeans': 'Pale legs repeat the light torso value; green sleeves outline the centre but the waist is softer than with dark cargos.',
+    },
+  ],
+  'layered:green-henley:navy-blue': [
+    [[26,12,18,10,11],[23,10,17,10,9],[25,10,18,10,10],[24,12,17,10,10],[27,17,18,10,12]],
+    'Dusky blue and deep green form neighbouring muted cool fields, with the oversized outer lighter than the smooth sleeves. Covered buttons and two plain fabrics limit detail; layer proportions remain unverified.',
+    {
+      'black-cargos': 'Black grounds the cool upper fields but their close values keep the result quieter than the sand outer alternative.',
+      'blue-jeans': 'Blue torso and washed-blue legs approach while green adds a low-value edge; this lacks the preferred light-over-denim clarity.',
+      'deep-charcoal-cargos': 'Charcoal and dusky blue have a soft boundary and the deeper green sleeve frame does not fully resolve the waist.',
+      'olive-cargos': 'Olive repeats the green family beneath blue, producing utility colour continuity but a less decisive focal order.',
+      'light-grey-jeans': 'Pale neutral legs separate the cool dark layers and allow the blue centre to lead, though surface character stays modest.',
+    },
+  ],
+  'long:white-henley:tucked': [
+    [[29,19,17,11,13],[28,17,17,11,13],[29,18,17,11,13],[28,17,17,11,13],[25,11,17,10,10]],
+    'Warm off-white smooth cloth and a four-button placket identify this Henley, not the existing cloud-white crew. Tucking exposes the waistband; neither fibre nor actual blousing is known.',
+    {
+      'black-cargos': 'Black creates graphic light-dark structure and utility pockets balance the restrained button line; little hue variety is intentional.',
+      'blue-jeans': 'Light off-white above muted washed blue follows the light-top direction; the placket adds detail without claiming waffle texture.',
+      'deep-charcoal-cargos': 'Charcoal gives a gentler dark frame than black but still establishes a clear light torso and visible waistband.',
+      'olive-cargos': 'Muted olive supplies one earthy hue below a pale neutral Henley; cargo details and buttons need no invented accessory.',
+      'light-grey-jeans': 'Two pale fields weaken waist hierarchy; the tuck and buttons help articulation but do not create strong value contrast.',
+    },
+  ],
+  'long:white-henley:untucked': [
+    [[29,18,17,11,13],[28,16,16,11,13],[29,17,17,11,13],[28,16,17,11,13],[25,9,16,10,10]],
+    'The warm off-white Henley wears its smooth hem free, retaining a distinct four-button neckline rather than inheriting the crew review. Exact hem length and physical fit are unknown.',
+    {
+      'black-cargos': 'The pale hem remains clearly framed by black cargos, while the loose line is casual rather than automatically oversized.',
+      'blue-jeans': 'Off-white keeps a light focal upper field over washed blue; free shirt length and wide legs make actual proportion a reservation.',
+      'deep-charcoal-cargos': 'Dark grey provides a readable neutral border; the free hem is softer than an exposed waistband without losing its outline.',
+      'olive-cargos': 'Olive grounds the warm pale upper shape and adds quiet utility colour, though a long hem could conceal pocket structure.',
+      'light-grey-jeans': 'Pale denim merges most readily with the hanging off-white hem, leaving the button line too small to establish whole-outfit hierarchy.',
+    },
+  ],
+  'layered:white-henley:charcoal': [
+    [[28,18,19,13,14],[27,16,18,13,13],[28,17,19,13,13],[28,17,18,13,13],[27,15,18,12,12]],
+    'Warm off-white smooth sleeves frame a charcoal waffle torso with a clear light edge. The concealed four-button placket does not earn crew or exposed-Henley detail points; actual collar overlap is unknown.',
+    {
+      'black-cargos': 'Pale sleeves, charcoal torso and black cargos give a legible stepped hierarchy; outer waffle and pockets supply restrained detail.',
+      'blue-jeans': 'Pale sleeves lighten the dark torso above washed blue, but this remains a charcoal-led denim layer rather than a light outer.',
+      'deep-charcoal-cargos': 'The sleeves clarify layering while torso and cargos nearly repeat, making the waist softer than the black-cargo arrangement.',
+      'olive-cargos': 'Olive supplies a single earthy lower hue beneath neutral layers, with the pale sleeves keeping the construction readable.',
+      'light-grey-jeans': 'Light legs echo the sleeves and frame the dark centre; repeating pale areas competes slightly with the torso focus.',
+    },
+  ],
+  'layered:white-henley:warm-sand': [
+    [[28,17,18,13,13],[28,16,18,13,13],[28,16,18,13,12],[26,13,17,13,11],[25,10,17,12,10]],
+    'Warm off-white sleeves and peach-beige waffle form a soft warm upper palette. The smooth inner is a distinct Henley whose covered buttons add no visible detail; similar pale values soften layering.',
+    {
+      'black-cargos': 'Black anchors both light upper fields, giving the sand torso a clear lower edge even when sleeve contrast is gentle.',
+      'blue-jeans': 'Cool washed blue supports the light warm layers and the preferred denim direction; close sleeve and torso values stay understated.',
+      'deep-charcoal-cargos': 'Dark grey frames the pale warm upper arrangement without the graphic force of black, leaving a quiet rather than dramatic focus.',
+      'olive-cargos': 'Olive adds another earth tone near the sand value; the pale sleeves help but the three-part hierarchy remains soft.',
+      'light-grey-jeans': 'Pale legs join the pale sleeves and sand torso in a compressed value range; texture alone does not establish a strong focal order.',
+    },
+  ],
+  'layered:white-henley:navy-blue': [
+    [[29,18,19,11,14],[26,15,18,11,12],[28,17,19,11,13],[29,17,18,11,14],[27,16,18,10,12]],
+    'Warm off-white smooth sleeves give the dusky blue torso a light frame; both fabrics are plain, not waffle. The hidden Henley placket is not an extra neckline accent; dimensions and bulk remain unknown.',
+    {
+      'black-cargos': 'Pale sleeves, muted blue torso and black legs establish the clearest cool-centred hierarchy, with limited texture as the tradeoff.',
+      'blue-jeans': 'The washed-blue lower field repeats the dusky torso while off-white sleeves clarify construction; the waist remains softer than dark neutral legs.',
+      'deep-charcoal-cargos': 'Dark grey is a gentler anchor under muted blue, and the pale sleeves keep the layer readable despite a softer waist.',
+      'olive-cargos': 'Olive adds a restrained earthy counterpoint to blue while pale sleeves keep the top structured; three fields require muted saturation.',
+      'light-grey-jeans': 'Pale legs repeat the off-white sleeve frame around a blue centre, giving an intentional but less decisively grounded arrangement.',
+    },
+  ],
   'owned-short:navy:untucked': [
     [[27,16,17,8,12],[23,11,17,9,10],[25,12,17,8,10],[28,16,17,10,13],[28,18,17,10,13]],
     'The corrected smooth dusky blue is a muted middle-dark field, not royal blue or near-black navy. Its free oversized hem separates more clearly from black cargos than the previous dark approximation; deep charcoal remains closer in value. Olive gives restrained warm/cool character and light-grey denim a clear light frame. Washed blue is a softer near-tonal pairing with less waist definition, not the owner-directed light-over-denim lead. Plain cloth contributes no invented waffle detail; length, weight and drape are unknown.',
@@ -391,6 +573,61 @@ export const currentReviewRows: Record<string, CurrentRow> = {
   'layered:grey:warm-sand': [
     [[27,17,18,14,12],[27,15,17,13,12],[27,16,18,14,12],[25,12,17,13,11],[23,8,16,13,9]],
     'Pale silver ribbed sleeves give fine surface detail around the warm sand waffle outer. Dark cargos clarify the pale upper layers; washed blue is softer and light-grey denim can merge with the sleeves. Only visible inner ribs count, not concealed cloth or photographic polish. The approximate palette does not verify dimensions, layering bulk or fit.',
+  ],
+  'long:black:tucked': [
+    [[24,10,17,10,10],[25,16,17,10,10],[25,12,17,10,11],[27,16,17,10,12],[28,19,17,10,13]],
+    'The smooth black Henley concentrates quiet detail in its short four-button placket. Tucking defines the waistband but does not make a casual collarless shirt tailored; cloth bulk and actual fit are unknown. This plain surface earns no waffle-texture credit.',
+    {
+      'black-cargos': 'Black on black has a weak waist boundary; the small placket and cargo shapes provide modest interest rather than a strong focal colour.',
+      'blue-jeans': 'Washed blue separates clearly from black, although this dark-over-blue option is held under the existing light-top preference, not banned or privately rated.',
+      'deep-charcoal-cargos': 'Very dark grey is slightly lighter than the black top, giving a quiet tonal step rather than the graphic separation of pale denim.',
+      'olive-cargos': 'Muted green is the sole coloured field; black keeps the upper half restrained and the tuck distinguishes its utility waistband.',
+      'light-grey-jeans': 'Pale grey creates the clearest achromatic waist break and lets the dark buttoned neckline lead without a second hue.',
+    },
+  ],
+  'long:black:untucked': [
+    [[24,8,17,10,10],[25,15,17,10,11],[25,10,17,10,10],[27,15,17,10,12],[28,18,17,10,13]],
+    'A free hem keeps the smooth black long sleeve casual and lets the short Henley placket remain the upper detail. Shirt length and actual drape are unknown, so relaxed presentation is not an oversized-fit claim. No waffle or hidden accessory earns points.',
+    {
+      'black-cargos': 'The hanging black hem merges most readily with black cargos; pockets and buttons do not create a strong waist boundary.',
+      'blue-jeans': 'The lighter washed-blue legs separate from the dark hem, but the owner-directed light-over-blue reservation remains and the wide legs need a real length check.',
+      'deep-charcoal-cargos': 'The dark-grey lower field provides only a small tonal step; removing the tuck reduces the visible waist articulation.',
+      'olive-cargos': 'Muted olive adds controlled utility colour below a quiet black torso; a long free hem could cover part of the pocket area.',
+      'light-grey-jeans': 'Light-grey denim gives a clean dark-to-light outline; the free hem is softer than the tucked version without needing a contrived score difference.',
+    },
+  ],
+  'layered:black:charcoal': [
+    [[25,12,18,12,11],[24,13,18,12,10],[24,9,18,12,10],[26,13,18,12,12],[27,17,18,12,12]],
+    'Charcoal waffle sits over smooth black Henley sleeves in a restrained tonal skater composition. The grey torso is lighter than the cuffs, but the difference is modest; most of the button placket is covered and earns no exposed-neckline bonus. Existing half-over-full proportions are intentional while actual layer bulk is unknown.',
+    {
+      'black-cargos': 'The charcoal torso has a subtle frame from black sleeves and trousers, not the graphic clarity of a white outer.',
+      'blue-jeans': 'Washed denim breaks up the dark upper layers, although the dark-over-blue preference keeps this a supported held option.',
+      'deep-charcoal-cargos': 'Charcoal torso and very dark-grey cargos sit close together; darker cuffs alone cannot establish a decisive whole-outfit hierarchy.',
+      'olive-cargos': 'Olive introduces one muted utility colour while waffle and cargo pockets supply distinct but restrained surface detail.',
+      'light-grey-jeans': 'Pale denim separates the lower field most clearly, keeping the dark sleeve frame readable without another coloured accent.',
+    },
+  ],
+  'layered:black:warm-sand': [
+    [[28,18,18,13,13],[27,16,18,13,12],[28,17,18,13,13],[25,13,17,12,11],[27,16,18,13,12]],
+    'Warm peach-beige waffle leads inside smooth black long sleeves, giving an explicit light torso/dark sleeve hierarchy. The Henley placket is mostly concealed, so the visible contribution is the plain dark frame rather than another texture or decorative neckline. A second top adds real bulk uncertainty, not automatic style points.',
+    {
+      'black-cargos': 'Black sleeves and cargos bracket one warm lighter torso; the repeated dark frame supports the clearest focal arrangement in this small batch.',
+      'blue-jeans': 'Washed blue adds muted cool support below the warm outer; this is a light-over-denim composition, not the black standalone palette.',
+      'deep-charcoal-cargos': 'The very dark-grey base is a slightly softer frame than black but retains the warm outer as the single dominant field.',
+      'olive-cargos': 'Olive adds another earth-coloured field near the sand torso; black sleeves help, but the three-part hierarchy is less immediate.',
+      'light-grey-jeans': 'Pale-grey legs keep the overall palette light while black sleeves define its edges; lower value contrast is softer than the black-cargo arrangement.',
+    },
+  ],
+  'layered:black:navy-blue': [
+    [[25,12,18,11,11],[23,10,18,11,9],[25,10,18,11,10],[26,13,18,11,12],[27,17,18,11,12]],
+    'The smooth dusky blue oversized torso sits above darker smooth black sleeves. Muted blue, not bright royal blue, supplies the quiet colour; both plain surfaces give limited texture contrast and the covered Henley placket is not an extra focal point. Layer lengths, collar overlap and physical fit remain unknown.',
+    {
+      'black-cargos': 'Black sleeves and cargos form a restrained frame but the muted dark torso keeps the value hierarchy subdued.',
+      'blue-jeans': 'Two cool blue fields plus black sleeves create a muted but low-definition composition; the dark-over-denim reservation remains explicit.',
+      'deep-charcoal-cargos': 'Dark-grey legs are close in depth to the dusky torso, so the sleeve boundary cannot fully separate the outfit.',
+      'olive-cargos': 'Muted olive supplies a controlled warm-leaning utility counterpoint to slate-blue while black sleeves hold the edge.',
+      'light-grey-jeans': 'Pale neutral denim supplies the clearest lower separation and lets the muted blue torso lead without a competing colour.',
+    },
   ],
   'long:charcoal:tucked': [
     [[20,7,16,7,6],[23,12,16,8,8],[20,6,16,7,6],[24,12,16,8,10],[25,17,16,8,10]],

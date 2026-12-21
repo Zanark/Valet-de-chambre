@@ -9,6 +9,60 @@ or mistaking a green local build for a public website.
 
 ## A new colour needs a new qualification
 
+### Change the construction without inheriting its assumptions
+
+The next garment is a smooth black four-button Henley, not a recolouring of
+the brown waffle product. Reuse its **style** identity, not its material
+claim: a new garment-only generation represents smooth cloth, while reused
+model photographs visibly disclose retained base texture (S117). The subsequent
+same-construction Henley batch reuses that reviewed boundary, rather than
+commissioning another product generation for each colour (S118). A mask can
+change black dye without removing a waffle grid or changing a neckline.
+
+The first rendered-colour check finds a deeper distinction: the old Henley
+bases did not even have an inner-shirt mask, because the only Henley was brown.
+Add six source-bound masks for black alone, keep brown's old masks and key the
+prepared-image cache by **photo plus shirt mask**. Otherwise visiting brown
+first can silently reuse the wrong prepared data for black on the same photo.
+Ten actual rendered previews and an outside-mask pixel comparison qualify the
+bounded colour work; they do not prove smooth model fabric.
+
+Work the coverage join before extending a loop. Five bottoms and two hems
+give ten standalone variants; three compatible owned outers add fifteen
+layerings. The catalogue separately keeps ten prospective restricted
+olive/white outer recipes. Thus35 new catalogue variants do not imply35
+selectable or assessed looks. Default/explicit charcoal aliases increase
+private-key count without producing more photographs.
+
+Changed-condition question: a new smooth long sleeve has no size evidence.
+Can the old test infer L because the five original smooth long sleeves were L?
+No: assert those five exact IDs and leave the new size unknown. The same
+discipline excludes new unowned reference studies and preserves all607 old
+assessments. Cheap count/type checks fail before the full browser gate rather
+than consuming another complete invocation.
+
+### A release gate must answer the actual delivery question
+
+The owner next rejects making a garment wait for unrelated wallpaper
+recordings. The corrected routine contract is local garment integration,
+authorized commit/push and an exact-source deployment trigger. Actual-public
+readback is follow-up (S118). Keep the old recording assertions and failures:
+changing scope transparently is different from changing a threshold or
+pretending a smaller test set proves the complete website.
+
+Three same-construction Henley colours illustrate the useful shared work.
+Derive separately reviewed photographic product colours from the reviewed
+smooth black product, reuse the six appropriate masks, build once and test
+each stable ID on desktop and phone. A white Henley must still have its own
+assessment identity: the existing white crew's review cannot stand in for
+another neckline simply because their dye is similar.
+
+Changed-condition retry: every requested garment case passes, but the
+deployment workflow still checks out yesterday's immutable commit. Has this
+onboarding delivered the addition? No. Bind the new locally qualified source
+and complete artifact hashes into the deployment route, then record its actual
+trigger. Do not equate that trigger with a verified updated public website.
+
 ### The owner's clock does not restart after a failed run
 
 Correct output can still arrive unacceptably slowly. The owner's explicit

@@ -6,7 +6,13 @@ Read [the last reviewed offline HTML edition](editions/v2-magazine/index.html) o
 [printable PDF](editions/v2-magazine/wardrobe-engineering.pdf). The
 [original V1 edition](editions/v1-reviewed/index.html) remains unchanged.
 
-The latest maintained-source addition in Chapter5/S107 follows a correct hash
+Chapter5/S117 uses the new smooth black Henley to teach construction-specific
+evidence, exact-five size assertions and the difference between25 supported
+variants,35 catalogue variants and30 private keys. Smooth garment photographs
+and retained-waffle model bases make different claims. Qualification/delivery
+are recorded separately; frozen editions are not relabelled as refreshed.
+
+The preceding maintained-source addition in Chapter5/S107 follows a correct hash
 to an unusable YAML description, requires native catalogue discovery and
 separates immutable source/artifact qualification from actual public delivery.
 Its changed-condition question and explained answer distinguish a zero command
