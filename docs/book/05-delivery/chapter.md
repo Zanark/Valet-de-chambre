@@ -63,6 +63,9 @@ the full-suite cost. This is a trade: a small up-front cost catches expensive
 rework earlier, rather than claiming that fewer checks prove the same thing.
 Source fingerprints reject changed-input success; source verification,
 human acceptance and actual delivery remain distinct.
+Retain the files a report links to as well as its JSON. The runner's
+`browserArgs` puts each stage's screenshots/attachments in its unique run
+directory; otherwise the next correction could erase the original evidence.
 
 Changed-condition retry: a new garment ID has no focused test but all shared
 inventory checks pass. Should the runner accept it? No: those checks cannot

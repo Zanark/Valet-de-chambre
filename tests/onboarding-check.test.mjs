@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
+import { join } from 'node:path';
 import { test } from 'node:test';
-import { options, plan, runStages, verifyReport } from '../scripts/check-garment-onboarding.mjs';
+import { browserArgs, options, plan, runStages, verifyReport } from '../scripts/check-garment-onboarding.mjs';
 
 function report(title = 'navy-half-sleeve onboarding exact export at 390px') {
   return { errors: [], suites: [{ specs: [{
@@ -19,6 +20,17 @@ test('bad IDs and unknown options cannot silently qualify the wrong scope', () =
   for (const args of [[], ['--garment', '../other'], ['--garment', 'navy', '--skip-environment']]) {
     assert.throws(() => options(args));
   }
+});
+
+test('browser commands retain stage-specific failure artifacts without filtering the full invocation', () => {
+  const run = join(process.cwd(), '.local', 'example-run');
+  const full = browserArgs({ name: 'complete' }, run);
+  assert.ok(full.includes('--max-failures=1'));
+  assert.ok(!full.includes('--grep'));
+  assert.equal(full[full.indexOf('--output') + 1], join(run, 'complete-artifacts'));
+  const focused = browserArgs({ name: 'garment', grep: '@onboarding-inventory' }, run);
+  assert.equal(focused[focused.indexOf('--grep') + 1], '@onboarding-inventory');
+  assert.equal(focused[focused.indexOf('--output') + 1], join(run, 'garment-artifacts'));
 });
 
 test('the garment selector distinguishes exact stable IDs', () => {

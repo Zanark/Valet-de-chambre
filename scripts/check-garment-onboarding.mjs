@@ -29,6 +29,12 @@ export function plan({ garment, full }) {
   return stages;
 }
 
+export function browserArgs(stage, run) {
+  return ['test', '--max-failures=1', '--reporter=line,json',
+    '--output', join(run, `${stage.name}-artifacts`),
+    ...(stage.grep ? ['--grep', stage.grep] : [])];
+}
+
 function specs(suite) {
   return [...(suite.specs ?? []), ...(suite.suites ?? []).flatMap(specs)];
 }
@@ -95,17 +101,18 @@ function fingerprint() {
 function main(args) {
   const settings = options(args);
   if (!process.env.npm_execpath) throw new Error('Invoke through npm run onboarding:check.');
+  const start = performance.now();
+  const startedAt = new Date().toISOString();
   const run = join(root, '.local', 'garment-onboarding', settings.garment, 'checks',
     `${new Date().toISOString().replace(/[:.]/g, '-')}-${process.pid}`);
   mkdirSync(run, { recursive: true });
   const receipt = {
     schemaVersion: 1, garment: settings.garment, mode: settings.full ? 'full' : 'preflight',
-    startedAt: new Date().toISOString(), status: 'running', fullSuitePassed: false,
+    startedAt, status: 'running', fullSuitePassed: false,
     deliveryVerified: false, node: process.version, browser: process.env.CI ? 'chromium' : 'msedge',
     inputSha256: fingerprint(),
     stages: plan(settings).map(stage => ({ ...stage, status: 'not-run' })),
   };
-  const start = performance.now();
   const save = () => writeFileSync(join(run, 'receipt.json'), `${JSON.stringify(receipt, null, 2)}\n`);
   // Never reuse an unrelated server or let LIVE_URL redirect source qualification.
   const env = { ...process.env, LIVE_URL: '', VALET_TEST_BUILD: '1' };
@@ -115,9 +122,7 @@ function main(args) {
       const report = join(run, `${stage.name}.json`);
       const args = stage.npm
         ? [process.env.npm_execpath, ...stage.npm]
-        : [join(root, 'node_modules', '@playwright', 'test', 'cli.js'), 'test',
-          '--max-failures=1', '--reporter=line,json',
-          ...(stage.grep ? ['--grep', stage.grep] : [])];
+        : [join(root, 'node_modules', '@playwright', 'test', 'cli.js'), ...browserArgs(stage, run)];
       const result = spawnSync(process.execPath, args, {
         cwd: root, stdio: 'inherit',
         env: { ...env, PLAYWRIGHT_JSON_OUTPUT_FILE: report },

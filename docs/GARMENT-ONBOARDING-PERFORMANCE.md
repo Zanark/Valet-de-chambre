@@ -16,7 +16,7 @@ with no skips, flakes, retries or root errors. Both strict default-density
 optical checks pass: dark179 close pairs/2.229 peak; light188/3.5.
 No browser-internal cause or every-run reliability fix is inferred.
 
-The full pipeline's ISO endpoints span **1302.727s =21m42.727s** including
+The qualified `d0a44ff` pipeline's ISO endpoints span **1302.727s =21m42.727s** including
 input hashing, preflight and full qualification. Its monotonic `durationMs`
 starts after the initial input fingerprint and is1.463s shorter; use the ISO
 endpoints for whole-run wall time, not that phase clock. The clean full suite
@@ -97,6 +97,11 @@ Per-run evidence is saved automatically under ignored
 The receipt contains each phase's start/duration/exit/result and explicit
 `fullSuitePassed`/`deliveryVerified` boundaries, with separate browser JSON.
 Old receipts are retained. The CLI's orchestration guard tests run in CI.
+Post-delivery runner maintenance also gives each stage its own screenshot/
+attachment output directory, so a later attempt cannot erase the failed
+run's linked images. Its clock now starts before the initial fingerprint.
+Six focused runner guards pass; these tooling-only corrections do not
+rewrite the immutable `d0a44ff` qualification or its original measurements.
 
 ## Historical blocked checkpoint: two hours
 
