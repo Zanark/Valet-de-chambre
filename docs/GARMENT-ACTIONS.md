@@ -1,0 +1,195 @@
+# Reviewed garment onboarding through GitHub Actions
+
+This is the owner's **separate onboarding experiment**, routed by
+`.github\skills\onboard-garment-action\SKILL.md`. It does not replace or alter
+`add-wardrobe-garment`. Instructions/library publication is not website
+qualification, a successful hosted run, or Pages verification. The first hosted
+run is pending at this documentation checkpoint.
+
+## Implemented contract
+
+Read the current implementation before execution:
+
+- `scripts\onboard-garment.mjs`: literal inventory plus onboarding registry,
+  exact recipes, strict manifest/request/batch validation, integration,
+  npm-environment qualification and frozen-source publisher.
+- `scripts\prepare-garment-package.py`: three product derivatives, registered
+  photographic masked recolouring, complete review material and hash binding.
+- `scripts\check-garment-onboarding.mjs`: one build/domain pass, scoped
+  environment/garment desktop+phone/isolated tools browser checks.
+- `.github\workflows\onboard-garment.yml`: trusted-main plan, parallel Windows
+  prepare, single validate/freeze, source publisher and direct Pages deployment.
+
+Only explicitly owned, known `category: top` constructions are supported:
+`long-sleeve`/`short-sleeve`, optional `waffle`/`vertical-rib` texture and
+`crew`/`henley` neckline (no short-sleeve henley), within the validator's known
+palette. Matching enum values do not make arbitrary new geometry or cut
+faithfully represented. New bottoms, jackets or other unsupported construction
+need separate implementation authority, not relabelling.
+
+**Never promise an arbitrary mixed long+short batch.** The planner/integrator
+rejects new long- and short-sleeve additions together. Complete one run, update
+inventory, then derive and review the second run's cross-layer combinations
+against it. Same-construction pending additions may share a run. Rehearsal
+`verify-existing` must match an existing garment exactly and cannot mix with
+`add` or publish.
+
+## Public request and exact authored coverage
+
+Each `onboarding\requests\<id>` contains `manifest.json` and `product.png`.
+Manifest v1 declares `mode`, full `garment`, explicit `ownership`, `publicSafe:
+true`, actual preparing-session UUID, source `product` path/hash/provenance,
+actual visual `review` and all exact `compositions`.
+
+The product is a reviewed 600x800 RGBA garment-only raster with transparent
+margins/corners and opaque fabric; generated references are labelled
+approximations, not actual owned-garment photographs. No people, private
+reference photographs/captures, secrets, URLs or arbitrary outside files enter
+the request or Actions artifacts. Private originals stay ignored in `.local`.
+
+Derive recipe keys from `recipes` in the entrypoint, not a manually assumed
+count. Every exact ordered top/inner/outer/bottom/hem has:
+
+- Separate recommendation: title, mood, reason, rank score0..100, recommended/
+  held status, principle and focal point.
+- Authored assessment: five integer components capped at30/20/20/15/15,
+  specific note, version, reviewer, date and evidence. Follow the
+  `fashion-scoring` skill; no browser AI or personal rating is generated.
+
+The recorded 2026-12-21 real request `deep-black-oversized-tee` requires
+**65 compositions**: five bottoms x (untucked + tucked + eleven long-sleeve
+inners). Its size remains unknown; reused photographs approximate the owner's
+oversized waffle cut. That count is inventory-specific, not a universal rule
+or evidence that its hosted run succeeded.
+
+## Draft then actual visual review
+
+Even draft preparation invokes complete manifest validation. Bootstrap a new
+draft with temporary syntactically valid all-zero output hashes and explicitly
+unreviewed notes; those are not approval or a publishable request.
+
+```powershell
+python scripts\prepare-garment-package.py --id deep-black-oversized-tee --output .local\onboarding-draft\deep-black-oversized-tee --draft
+```
+
+Inspect actual `opaque.webp`, `transparent.webp`, `outlined.webp`, `review.png`
+and the complete distinct photographic previews, opening native details when
+needed. Verify colour, texture/neckline/hem/sleeves, alpha, smooth outline,
+layer order and approximation limits; hashes or file counts alone are not
+visual review. The preparation asserts unchanged unmasked RGBA. Save truthful
+reviewer/date/findings and the four measured output hashes (`opaque`,
+`transparent`, `outlined`, `templates`) into the manifest.
+
+Then reproduce final bytes without `--draft`:
+
+```powershell
+python scripts\prepare-garment-package.py --id deep-black-oversized-tee --output .local\prepared\deep-black-oversized-tee
+node scripts\onboard-garment.mjs plan --request deep-black-oversized-tee
+```
+
+This creates `prepared.json` with `status: reviewed`, the **final** manifest
+hash, counts and output hashes. The earlier draft receipt is unreviewed and
+stale after manifest edits. Never hand-edit its status or rewrite approved
+hashes to hide changed bytes. Dependency/version drift requires genuine
+reproduction/review.
+
+Hash-bound `onboarding/**/*.json` and garment-source `*-templates.json` use
+Git `eol=lf`; preparation explicitly writes template JSON with `newline='\n'`.
+A newline-only metadata correction requires its actual metadata hash to be
+regenerated/reviewed, not changed raster hashes.
+
+## Qualification and hosted stages
+
+For local qualification use an isolated intended snapshot, not another
+session's dirty checkout. Keep only the selected request subdirectories in
+the prepared root:
+
+```powershell
+node scripts\onboard-garment.mjs integrate --prepared .local\prepared
+npm run onboarding:action -- check --prepared .local\prepared
+```
+
+The npm environment (`npm_execpath`) is required; bare Node check is rejected.
+This covers `npm run build`, `npm test` and scoped `npm run test:e2e` once per
+batch. All selected exact garment tests and automatic tools must actually pass;
+missing/skipped/retried/empty cases fail qualification. Edge is used locally,
+Chromium in CI. Qualification sets `VALET_ONBOARDING_IDS` to the requested
+prepared IDs: only those IDs run golden-image E2E; unrelated full-suite runs do
+not require historical ignored `.local` previews.
+Unrelated full-suite wallpaper/native optical gates are
+optional follow-up, not routine publication prerequisites.
+
+The workflow uses Node22, Python3.12 and pinned onboarding dependencies:
+
+1. **plan** checks trusted repository/main and the exact event SHA, validates
+   request selection and rejects mixed constructions/rehearsals.
+2. **prepare** runs per request on Windows, at most four concurrently with
+   fail-fast false; non-draft outputs must equal reviewed hashes.
+3. **validate** tests package/workflow/Python guards, merges packages,
+   integrates once, verifies exact planned IDs/base and runs the scoped npm
+   check. Freezes allowed source bytes, source tree, diff and asset hashes.
+   Uploads publication inputs and qualified `dist` artifact; retains diagnostics.
+4. **publish** restores and verifies that frozen tree at the original planned
+   SHA, **without rebuilding or reintegrating**. Refuses changed qualified
+   inputs, unexpected paths or remote main advancement; stages only allowlisted
+   integration files, commits under Zanark with session trailers, pushes
+   normally and reads back the remote SHA.
+5. **deploy** uses `actions/deploy-pages@v4` directly on the qualified artifact
+   after source publication. It does not rely on an Actions-token push to
+   trigger another Pages workflow.
+
+All runs share noncancelling `wardrobe-pages` concurrency. Public-safe package,
+validation and publication artifacts retain seven days, including partial
+failure diagnostics where available. `.local` is never deployed. A stale
+main requires fresh planning/preparation/review/qualification; never force.
+
+The ordinary `pages.yml` ignores pushes containing only request packages,
+this skill, docs, TODO or its specified tracking script, avoiding duplicate full
+audits for that scope. A bootstrap also changing application/workflow code
+still triggers it. The publisher must handle only that exact competing run
+and inspect any current stale-source guard; this documentation does not claim
+that cancellation or guard qualification has occurred.
+
+## Publication authority and honest completion
+
+A push to `main` changing `onboarding/requests/**` initiates publication
+automatically. Do not push an unreviewed draft to obtain a hosted preview.
+Manual `workflow_dispatch` accepts `request` (empty means all pending) and
+`publish` (default false); use true only with authority. Do not duplicate a run
+already started by the request-path push.
+
+Use the development manual's scoped credential runner as Zanark for authorized
+local GitHub operations; verify `gh api user` first, keep credentials private
+and use per-command Git identity rather than shared/global changes.
+
+The owner prioritizes validated integration plus authorized commit/push and
+exact-source deployment initiation. Report these separately:
+
+- Request/source commit and actual push result.
+- Qualification receipt and actual run URL/current stage.
+- Publisher's verified integration SHA.
+- Pages initiation/result.
+- Independent public-site readback: not performed, pending, or specific evidence.
+
+Queued/started is not completed; a source push is not a deployment. Public
+readback is separate follow-up and must never be invented from local tests.
+No hosted result is asserted by this documentation.
+
+## Preserve product and editorial policy
+
+Collection/private cards remain realistic garment-only products with local
+photo overrides. Grid cards remain garment arrangements, not per-combination
+new rasters; photographic model previews appear after opening. Existing exact
+AI editorials always retain priority, even below future production thresholds,
+and their failures remain visible without silent template substitution.
+
+Template recolouring preserves shading/unmasked pixels and intentionally
+reuses style-specific photographs and distinct standalone hem bases. Reused
+poses are labelled previews, not new dedicated editorials or exact fit,
+likeness, cloth simulation or proof of wear.
+
+**New dedicated editorials remain zero here.** That exact ordered outfit must
+have a readable durably saved personal rating>=3/5 and separate production
+authority before new dedicated imagery. Authored rubric totals, temporary/
+unavailable ratings and template coverage do not qualify. No private references
+or new unrated dedicated editorials are added by this experiment.
