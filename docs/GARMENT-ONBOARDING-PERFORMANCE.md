@@ -1,5 +1,56 @@
 # Garment onboarding: measured performance
 
+## Three ribbed colours: keep preparation and deferred delivery separate
+
+The olive-green, charcoal and camel request arrives at
+**2026-12-21T23:43:45.022+05:30**. The first complete visual-review observation is
+**23:53:59.7423926+05:30**, an elapsed **614.720 seconds**: three native product
+derivatives, nine product editions and90 distinct photographic previews.
+That is draft imagery, not completed onboarding: authored assessments,
+non-draft byte reproduction, real integrated preflight and the request push
+still follow. Dividing this interval by three would not establish per-garment
+latency because the same-construction work runs concurrently.
+
+All105 exact judgments and12 output hashes subsequently reproduce. Actual
+isolated integration first catches another old colour-wide ban (100/101),
+then passes101 domains and the production build at
+**2026-12-22T00:02:22.9178045+05:30**: **1117.896 seconds** after the original
+request, including that failure and correction. This is the three-item batch's
+local-ready checkpoint, not a hosted/deployed result or individual garment time.
+
+The owner explicitly defers individual Actions outcome checks to a later batch.
+Record the actual request push and started run without holding the conversation
+for deployment. Until that later review, no end-to-end throughput, successful
+Pages deployment, public readback or ten-minute target is claimed. Scope and
+the current evidence belong to
+[workstream83](../TODO/83_RIBBED_COLOUR_ACTIONS_BATCH.todo).
+
+## Light-blue full sleeve: baseline tests were not an integrated preflight
+
+The owner requests the new smooth full-sleeve colour at
+**2026-12-21T23:09:13.020+05:30**. The first reviewed request starts hosted
+run50861938464 at23:18:27: **553.980 seconds before the hosted run**, not zero
+preparation time. It reproduces all product/template hashes but fails domains:
+85 pass and16 fail. Publication/deployment are skipped. The **408-second failed
+run remains failed**; it is not successful onboarding throughput.
+
+The new long sleeve exposes old navy/sand counts and historical-review assertions
+that incorrectly include newly authored compositions. Separately, the manifest's
+recommended statuses accidentally expand the established curated edit. Correct
+that policy expansion to held/rank0 without changing the garment, image hashes
+or authored rubric points. Derive growing inventory counts; retain exact old
+review checks within their original composition scope. Real isolated integration
+then passes101 domain cases and both desktop/phone pixel/export/Styles journeys.
+The authoritative hosted retry is50865076236, not a relabelled first pass.
+
+The cheap prevention is an integrated domain preflight when extending pipeline
+coverage. Running baseline-only tests cannot qualify the not-yet-integrated
+garment. This does not justify adding repeated local browser/full-site suites
+to every ordinary Actions request. Hosted setup, qualification, publication and
+deployment times and the original request-to-delivery interval remain pending
+the owner's deferred batch outcome review; no final release receipt is claimed.
+Neither failed setup nor repair time leaves that original clock.
+
 ## Actions experiment: retain the failed first measurement
 
 The first real hosted request is the deep-black oversized waffle half sleeve.

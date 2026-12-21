@@ -1,0 +1,21 @@
+# Olive green, charcoal and camel ribbed full sleeves through Actions
+
+Status: IN_PROGRESS
+Milestone: Publish three owner-confirmed vertical-rib crew-neck long sleeves as one compatible Actions batch
+Dependencies: Reviewed garment packages and serialized Actions source publication
+Purpose: Add the three explicitly owned colours without duplicating historical identities, inventing sizes or blocking the queued work on hosted outcomes.
+Tasks:
+- [x] Record olive-green-ribbed, charcoal-ribbed and camel-ribbed as distinct requested identities with unknown sizes.
+- [x] Author every exact ordered recipe and both standalone hems, preserving curated eligibility and personal ratings.
+- [x] Inspect realistic garment-only products and all supported photographic previews; reproduce reviewed hashes.
+- [ ] Push one compatible request batch and capture the actual Actions invocation without watching it.
+- [ ] Review hosted integration/publication/deployment with the later batch of outcomes.
+Acceptance criteria: All three additions retain vertical ribs, full sleeves and crew necks; the old withdrawn olive-ribbed stays historical with its private records unchanged. Hosted scoped qualification must precede source publication and deployment. No new dedicated editorials, personal ratings or appearance acceptance are inferred.
+Completion evidence: Owner supplies five commercial views for each colour; native inspection covers one front view per colour. Three native products, nine editions and all90 distinct previews are inspected. All105 exact recipe judgments are authored/final-reviewed and all12 product/template output hashes reproduce. Actual isolated integration contains26 owned garments and passes101 domains plus the production build. Hosted scoped browser/publication/deployment outcomes remain pending; no owner appearance acceptance is inferred.
+Completion log:
+- 2026-12-22T00:02:22.9178045+05:30 - After narrowing the additional obsolete colour-wide assertion, actual isolated integration passes all101 domains and the production TypeScript/Vite build. Requests remain additive source packets; generated inventory integration is left to Actions. No duplicate local full/browser/wallpaper gate is added.
+- 2026-12-22T00:00:57.3503191+05:30 - All105 exact recipe judgments are authored/final-reviewed and all12 product/template output hashes reproduce in non-draft preparation. Actual isolated integration exposes one additional historical half-sleeve test that still prohibits every olive long sleeve:100/101 pass. Narrow it to the old unowned light-olive/olive-ribbed IDs; do not change the newly confirmed olive garment to satisfy the obsolete ban.
+- 2026-12-21T23:53:59.7423926+05:30 - Three native600x800 products, all nine product editions and all90 distinct photographic previews inspected. Reuse preserves rib shading and alpha, not exact rib spacing/cuffs/cut. Actual base now includes hosted blue source dc1dcb0; Pages/public outcomes are intentionally not checked. Draft imagery is not yet a qualified request or completed onboarding.
+- 2026-12-21T23:43:45.022+05:30 - Owner requests three colours through the Actions route under the explicit nonblocking/no-questions policy. Preserve the withdrawn historical olive identity rather than transferring its records to the new confirmed olive-green-ribbed.
+
+GitHub issue: https://github.com/Zanark/Valet-de-chambre/issues/82

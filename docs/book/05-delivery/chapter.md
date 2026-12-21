@@ -45,9 +45,58 @@ templates. They are review artifacts, not65 stored catalogue-board photographs
 or65 newly produced dedicated editorials. Website boards still assemble the
 same three reusable product editions.
 
+The light-blue full sleeve exercises a different extension boundary (S123).
+Its smooth crew-neck construction already has a garment-only photographic
+source and separate tucked/untucked model bases. Recolouring that public-safe
+smooth product preserves its silhouette and shading without generating a new
+shape or publishing the commercial reference photographs. Size remains unknown.
+The inventory and request validator add a genuine `blue` family: calling this
+pale shirt navy would satisfy an old enum at the cost of a false garment fact.
+
+Five bottoms give ten standalone hem compositions and twenty supported owned
+half-over-full layers: charcoal, warm sand, dusky blue and deep black. Five
+default-charcoal aliases bring the request to35 saved recipe identities, not35
+different pictures. The agent reviews all30 distinct previews and three product
+editions before binding hashes. The request commit leaves inventory integration
+to Actions; its source publication, Pages result and measured timing belong in
+the separate source-bound receipt, not in an assumed success from preparation.
+
+**Predict:** Can a passing baseline test run qualify a garment that has not yet
+been integrated? No. The first light-blue hosted attempt reproduced the images
+but failed16 domain cases: old navy/sand assertions assumed a fixed inner set,
+and the new request accidentally promoted unpictured looks into the curated
+edit. An isolated integration exposes those conditions cheaply. Growing-count
+assertions now derive their scope; historical-review assertions retain their
+original scope. The request keeps its clothing points and imagery while
+restoring held/rank0 eligibility. This is a targeted extension preflight, not
+permission to make every garment repeat unrelated local and hosted full suites.
+
 Preparation first runs in draft mode. The agent actually inspects the product
 editions and the complete preview sheet, then records exact reviewed output
 hashes. Parallel Windows jobs must reproduce those bytes before integration.
+The next three-colour request makes compatibility concrete (S124): olive green,
+charcoal and camel are all vertical-rib crew-neck long sleeves. Their new
+inners cannot create a missing layer with one another, so they can share one
+request push and scoped qualification while preparation fans out. Each still
+needs its own authored colour/hem/layer judgments and reviewed product hashes.
+Reusing grey-ribbed garment photography preserves visible rib shading, not a
+claim that the precise rib spacing or dimensions match the actual garments.
+
+The olive identity is a separate boundary. Earlier inferred `olive-ribbed`
+was withdrawn but must remain readable in private history. The newly supplied
+`olive-green-ribbed` confirms ownership without transferring those old records
+or ratings. A historical test must forbid the withdrawn ID, not every future
+olive long sleeve. That broader colour ban would turn a legitimate owner update
+into a regression. Reference copy likewise describes the old withdrawal rather
+than asserting that the owner still has no green full sleeves.
+
+The owner explicitly defers per-run outcome checks. Capture the started Action,
+then continue queued work; do not make a watcher the garment's final task.
+Nonblocking does not remove source serialization: this batch's publication
+boundary first incorporates the actual prior blue integration dc1dcb0. Source
+presence does not itself verify the prior Pages deployment. Final hosted and
+public results are collected together later, without changing failed timings.
+
 The first sheet exposed an important composition bug: applying a bottom mask
 reassigned every pixel from the original image, undoing the already recoloured
 top. Writing only active-mask pixels preserves earlier roles and unmasked

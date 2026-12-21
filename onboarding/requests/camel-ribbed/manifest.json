@@ -1,0 +1,915 @@
+{
+  "schemaVersion": 1,
+  "mode": "add",
+  "garment": {
+    "id": "camel-ribbed",
+    "name": "Camel ribbed full sleeve",
+    "category": "top",
+    "color": "#cdbb9d",
+    "family": "sand",
+    "detail": "Vertical rib texture, not waffle; full sleeves; round crew neck; straight hem. Size, fibre, dimensions and personal fit unknown.",
+    "size": null,
+    "model": "long-sleeve",
+    "texture": "vertical-rib",
+    "neckline": "crew"
+  },
+  "ownership": {
+    "confirmed": true,
+    "evidence": "Owner explicitly requests this camel ribbed full sleeve among three new owned colours, supplying five commercial reference views per colour. Size is not confirmed. Olive-green-ribbed is a new confirmed identity, not restoration of the earlier inferred and withdrawn olive-ribbed."
+  },
+  "publicSafe": true,
+  "sessionId": "35878f05-4b2c-4ea9-9b25-2670919ad3b3",
+  "product": {
+    "path": "onboarding/requests/camel-ribbed/product.png",
+    "sha256": "8beef3c8974e96e7dabb17911661fbd9107498a69f561316b97303dcc3dcaa32",
+    "provenance": "Colour-only derivative of existing public-safe generated grey-ribbed transparent product, source sha256:69e1bd5704952e1bedacb6cc5263f2663a69de5d11d8d6754c79c70f44d33497. Linear-light recolouring preserves its alpha, silhouette, visible vertical-rib shading and folds. Approximate colour, rib spacing and cut; not a new AI generation, a model crop or a photograph of the actual owned garment. No commercial references or people included."
+  },
+  "review": {
+    "reviewer": "Copilot / gpt-6.1-sol",
+    "reviewed": "2026-12-21",
+    "notes": "Copilot inspected the native600x800 camel-ribbed product, all three product editions and all30 distinct previews on its complete labelled sheet. Bounded owner-reference review is one native front view per colour, not all15 supplied views. The garment-only product retains vertical rib shading, full sleeves, crew neck and straight hem; its colour, rib spacing, cuffs and cut remain approximate derivatives of grey-ribbed, not an actual owned-garment photograph. Standalone tucked and untucked compositions and all four supported owned outers across five bottoms were inspected. Sleeve/outer order and trouser colours remain legible; close charcoal layers intentionally have low separation. Reused model poses and approximate base cloth are photographic colour previews, not dedicated editorials, personal fit or owner appearance acceptance. Source commercial model photographs, accessories and personal ratings are not published or created. Five default-charcoal aliases give35 exact recipe keys.",
+    "outputs": {
+      "opaque": "3cf4e4dfc45cf2f007d1834e894abf15ac12d0bda7e53c1c74b04f9ee51a60c1",
+      "transparent": "844fe267fcd13938fe8190fd8b4cec5f6d7e61ae3d4c4ff31cb6554df683e8d0",
+      "outlined": "cf98d285bd152a4d4cf872bc170b45637eca090fb8025f99c78e35471ec81664",
+      "templates": "48137c0630be808324d2f0d5fb2efb7daea9177bad5d4548f19360bc75825d1a"
+    }
+  },
+  "compositions": {
+    "camel-ribbed--blue-jeans": {
+      "recommendation": {
+        "title": "Camel ribbed crew / Tucked single top / Washed blue jeans",
+        "mood": "everyday",
+        "reason": "Held at recommendation rank 0 to preserve the existing curated edit; five-component AI editorial points are separate from personal ratings. Pale muted camel ribs are warmer and lighter than washed-blue wide-leg denim, giving a clear light-over-blue torso. Tucking exposes the waistband and stops vertical texture above broad legs. Character stays restrained rather than vivid, while unknown ribbed fabric bulk prevents a claim of a reliably clean actual tuck.",
+        "score": 0,
+        "status": "held",
+        "principle": "Visible rib texture, described hem and exact trouser hierarchy",
+        "focalPoint": "Camel ribbed crew torso against washed blue jeans"
+      },
+      "assessment": {
+        "points": [
+          27,
+          17,
+          17,
+          14,
+          13
+        ],
+        "note": "Pale muted camel ribs are warmer and lighter than washed-blue wide-leg denim, giving a clear light-over-blue torso. Tucking exposes the waistband and stops vertical texture above broad legs. Character stays restrained rather than vivid, while unknown ribbed fabric bulk prevents a claim of a reliably clean actual tuck. The crew is worn alone with its straight hem tucked; torso and sleeve ribs remain exposed, but the hem edge itself is concealed. Dimensions, fibre and personal fit are unknown.",
+        "version": "valet-fashion-v17-ribbed-colours",
+        "reviewed": "2026-12-21",
+        "reviewer": "Copilot / gpt-6.1-sol (final editorial review; delegated draft model unavailable)",
+        "evidence": "Metadata-led draft by delegated Copilot, whose model identity was unavailable. Final editorial review by Copilot / gpt-6.1-sol after reading all90 distinct authored notes and component judgments. Bounded native review covers three owner-supplied front views, one per colour, three garment-only products and all90 distinct photographic preview tiles. Camel ribbed full sleeve is explicitly owned with vertical ribs, full sleeves, crew neck and straight hem. Current canonical inventory/recipes define exact hem and layer order. Colours, rib spacing, cuffs, fabric and geometry remain approximate; fibre, dimensions, drape and personal fit are unknown. Historical olive-ribbed stays withdrawn under a different identity. Default and explicit charcoal aliases share their exact composition. AI clothing points are not personal ratings or recommendation ranks. No new dedicated editorial or wear evidence."
+      }
+    },
+    "camel-ribbed--blue-jeans--untucked": {
+      "recommendation": {
+        "title": "Camel ribbed crew / Untucked single top / Washed blue jeans",
+        "mood": "everyday",
+        "reason": "Held at recommendation rank 0 to preserve the existing curated edit; five-component AI editorial points are separate from personal ratings. Pale camel's free straight hem stays warmer and lighter than washed-blue wide-leg denim, with full-torso ribs providing fine structure. The light-over-blue relationship is clear. Leaving the hem out softens waist articulation beside broad legs, so unknown shirt length matters despite the convincing palette.",
+        "score": 0,
+        "status": "held",
+        "principle": "Visible rib texture, described hem and exact trouser hierarchy",
+        "focalPoint": "Camel ribbed crew torso against washed blue jeans"
+      },
+      "assessment": {
+        "points": [
+          27,
+          17,
+          16,
+          14,
+          13
+        ],
+        "note": "Pale camel's free straight hem stays warmer and lighter than washed-blue wide-leg denim, with full-torso ribs providing fine structure. The light-over-blue relationship is clear. Leaving the hem out softens waist articulation beside broad legs, so unknown shirt length matters despite the convincing palette. The crew is worn alone with its straight hem untucked; torso and sleeve ribs remain exposed. Dimensions, fibre and personal fit are unknown.",
+        "version": "valet-fashion-v17-ribbed-colours",
+        "reviewed": "2026-12-21",
+        "reviewer": "Copilot / gpt-6.1-sol (final editorial review; delegated draft model unavailable)",
+        "evidence": "Metadata-led draft by delegated Copilot, whose model identity was unavailable. Final editorial review by Copilot / gpt-6.1-sol after reading all90 distinct authored notes and component judgments. Bounded native review covers three owner-supplied front views, one per colour, three garment-only products and all90 distinct photographic preview tiles. Camel ribbed full sleeve is explicitly owned with vertical ribs, full sleeves, crew neck and straight hem. Current canonical inventory/recipes define exact hem and layer order. Colours, rib spacing, cuffs, fabric and geometry remain approximate; fibre, dimensions, drape and personal fit are unknown. Historical olive-ribbed stays withdrawn under a different identity. Default and explicit charcoal aliases share their exact composition. AI clothing points are not personal ratings or recommendation ranks. No new dedicated editorial or wear evidence."
+      }
+    },
+    "camel-ribbed--blue-jeans--reference": {
+      "recommendation": {
+        "title": "Camel ribbed crew / Charcoal waffle outer / Washed blue jeans",
+        "mood": "everyday",
+        "reason": "Held at recommendation rank 0 to preserve the existing curated edit; five-component AI editorial points are separate from personal ratings. Charcoal waffle makes a dark torso framed by pale camel ribbed sleeves above washed-blue wide legs. Warm arms explain layer order clearly, but most camel ribs are hidden and the dark-over-blue torso still conflicts with the lighter-torso preference. This is not equivalent to standalone camel over denim.",
+        "score": 0,
+        "status": "held",
+        "principle": "Owned half-over-full order, exposed sleeve ribs and whole-palette hierarchy",
+        "focalPoint": "Charcoal oversized half sleeve framed by camel ribbed crew sleeves above washed blue jeans"
+      },
+      "assessment": {
+        "points": [
+          24,
+          16,
+          18,
+          12,
+          12
+        ],
+        "note": "Charcoal waffle makes a dark torso framed by pale camel ribbed sleeves above washed-blue wide legs. Warm arms explain layer order clearly, but most camel ribs are hidden and the dark-over-blue torso still conflicts with the lighter-torso preference. This is not equivalent to standalone camel over denim. The ribbed crew is the tucked long-sleeve inner beneath the untucked oversized owned half-sleeve outer. Most torso ribs and the inner straight hem are hidden; visible inner ribs occur only on exposed sleeve areas. Collar overlap is unverified. Dimensions, fibre and personal fit are unknown.",
+        "version": "valet-fashion-v17-ribbed-colours",
+        "reviewed": "2026-12-21",
+        "reviewer": "Copilot / gpt-6.1-sol (final editorial review; delegated draft model unavailable)",
+        "evidence": "Metadata-led draft by delegated Copilot, whose model identity was unavailable. Final editorial review by Copilot / gpt-6.1-sol after reading all90 distinct authored notes and component judgments. Bounded native review covers three owner-supplied front views, one per colour, three garment-only products and all90 distinct photographic preview tiles. Camel ribbed full sleeve is explicitly owned with vertical ribs, full sleeves, crew neck and straight hem. Current canonical inventory/recipes define exact hem and layer order. Colours, rib spacing, cuffs, fabric and geometry remain approximate; fibre, dimensions, drape and personal fit are unknown. Historical olive-ribbed stays withdrawn under a different identity. Default and explicit charcoal aliases share their exact composition. AI clothing points are not personal ratings or recommendation ranks. No new dedicated editorial or wear evidence."
+      }
+    },
+    "camel-ribbed--blue-jeans--charcoal": {
+      "recommendation": {
+        "title": "Camel ribbed crew / Charcoal waffle outer / Washed blue jeans",
+        "mood": "everyday",
+        "reason": "Held at recommendation rank 0 to preserve the existing curated edit; five-component AI editorial points are separate from personal ratings. Charcoal waffle makes a dark torso framed by pale camel ribbed sleeves above washed-blue wide legs. Warm arms explain layer order clearly, but most camel ribs are hidden and the dark-over-blue torso still conflicts with the lighter-torso preference. This is not equivalent to standalone camel over denim.",
+        "score": 0,
+        "status": "held",
+        "principle": "Owned half-over-full order, exposed sleeve ribs and whole-palette hierarchy",
+        "focalPoint": "Charcoal oversized half sleeve framed by camel ribbed crew sleeves above washed blue jeans"
+      },
+      "assessment": {
+        "points": [
+          24,
+          16,
+          18,
+          12,
+          12
+        ],
+        "note": "Charcoal waffle makes a dark torso framed by pale camel ribbed sleeves above washed-blue wide legs. Warm arms explain layer order clearly, but most camel ribs are hidden and the dark-over-blue torso still conflicts with the lighter-torso preference. This is not equivalent to standalone camel over denim. The ribbed crew is the tucked long-sleeve inner beneath the untucked oversized owned half-sleeve outer. Most torso ribs and the inner straight hem are hidden; visible inner ribs occur only on exposed sleeve areas. Collar overlap is unverified. Dimensions, fibre and personal fit are unknown.",
+        "version": "valet-fashion-v17-ribbed-colours",
+        "reviewed": "2026-12-21",
+        "reviewer": "Copilot / gpt-6.1-sol (final editorial review; delegated draft model unavailable)",
+        "evidence": "Metadata-led draft by delegated Copilot, whose model identity was unavailable. Final editorial review by Copilot / gpt-6.1-sol after reading all90 distinct authored notes and component judgments. Bounded native review covers three owner-supplied front views, one per colour, three garment-only products and all90 distinct photographic preview tiles. Camel ribbed full sleeve is explicitly owned with vertical ribs, full sleeves, crew neck and straight hem. Current canonical inventory/recipes define exact hem and layer order. Colours, rib spacing, cuffs, fabric and geometry remain approximate; fibre, dimensions, drape and personal fit are unknown. Historical olive-ribbed stays withdrawn under a different identity. Default and explicit charcoal aliases share their exact composition. AI clothing points are not personal ratings or recommendation ranks. No new dedicated editorial or wear evidence."
+      }
+    },
+    "camel-ribbed--blue-jeans--warm-sand": {
+      "recommendation": {
+        "title": "Camel ribbed crew / Warm-sand waffle outer / Washed blue jeans",
+        "mood": "everyday",
+        "reason": "Held at recommendation rank 0 to preserve the existing curated edit; five-component AI editorial points are separate from personal ratings. Warm peach-sand waffle and paler camel ribbed sleeves form a related warm upper field over washed-blue wide legs. Cool denim counters the warmth and the lighter torso fits the owner's direction. Close upper values leave sleeve order dependent partly on grid versus ribs rather than clear contrast.",
+        "score": 0,
+        "status": "held",
+        "principle": "Owned half-over-full order, exposed sleeve ribs and whole-palette hierarchy",
+        "focalPoint": "Warm sand oversized half sleeve framed by camel ribbed crew sleeves above washed blue jeans"
+      },
+      "assessment": {
+        "points": [
+          25,
+          15,
+          18,
+          12,
+          12
+        ],
+        "note": "Warm peach-sand waffle and paler camel ribbed sleeves form a related warm upper field over washed-blue wide legs. Cool denim counters the warmth and the lighter torso fits the owner's direction. Close upper values leave sleeve order dependent partly on grid versus ribs rather than clear contrast. The ribbed crew is the tucked long-sleeve inner beneath the untucked oversized owned half-sleeve outer. Most torso ribs and the inner straight hem are hidden; visible inner ribs occur only on exposed sleeve areas. Collar overlap is unverified. Dimensions, fibre and personal fit are unknown.",
+        "version": "valet-fashion-v17-ribbed-colours",
+        "reviewed": "2026-12-21",
+        "reviewer": "Copilot / gpt-6.1-sol (final editorial review; delegated draft model unavailable)",
+        "evidence": "Metadata-led draft by delegated Copilot, whose model identity was unavailable. Final editorial review by Copilot / gpt-6.1-sol after reading all90 distinct authored notes and component judgments. Bounded native review covers three owner-supplied front views, one per colour, three garment-only products and all90 distinct photographic preview tiles. Camel ribbed full sleeve is explicitly owned with vertical ribs, full sleeves, crew neck and straight hem. Current canonical inventory/recipes define exact hem and layer order. Colours, rib spacing, cuffs, fabric and geometry remain approximate; fibre, dimensions, drape and personal fit are unknown. Historical olive-ribbed stays withdrawn under a different identity. Default and explicit charcoal aliases share their exact composition. AI clothing points are not personal ratings or recommendation ranks. No new dedicated editorial or wear evidence."
+      }
+    },
+    "camel-ribbed--blue-jeans--navy-blue": {
+      "recommendation": {
+        "title": "Camel ribbed crew / Smooth dusky-blue outer / Washed blue jeans",
+        "mood": "everyday",
+        "reason": "Held at recommendation rank 0 to preserve the existing curated edit; five-component AI editorial points are separate from personal ratings. Smooth slate blue and washed-blue wide legs frame pale camel ribbed arms in a clear warm/cool arrangement. Sleeve contrast reveals layering while the smooth chest avoids grid competition. The dominant torso remains dark-over-denim rather than the owner's lighter-torso preference; strong arms do not remove that contextual reservation.",
+        "score": 0,
+        "status": "held",
+        "principle": "Owned half-over-full order, exposed sleeve ribs and whole-palette hierarchy",
+        "focalPoint": "Dusky blue oversized half sleeve framed by camel ribbed crew sleeves above washed blue jeans"
+      },
+      "assessment": {
+        "points": [
+          27,
+          17,
+          18,
+          13,
+          13
+        ],
+        "note": "Smooth slate blue and washed-blue wide legs frame pale camel ribbed arms in a clear warm/cool arrangement. Sleeve contrast reveals layering while the smooth chest avoids grid competition. The dominant torso remains dark-over-denim rather than the owner's lighter-torso preference; strong arms do not remove that contextual reservation. The ribbed crew is the tucked long-sleeve inner beneath the untucked oversized owned half-sleeve outer. Most torso ribs and the inner straight hem are hidden; visible inner ribs occur only on exposed sleeve areas. Collar overlap is unverified. Dimensions, fibre and personal fit are unknown.",
+        "version": "valet-fashion-v17-ribbed-colours",
+        "reviewed": "2026-12-21",
+        "reviewer": "Copilot / gpt-6.1-sol (final editorial review; delegated draft model unavailable)",
+        "evidence": "Metadata-led draft by delegated Copilot, whose model identity was unavailable. Final editorial review by Copilot / gpt-6.1-sol after reading all90 distinct authored notes and component judgments. Bounded native review covers three owner-supplied front views, one per colour, three garment-only products and all90 distinct photographic preview tiles. Camel ribbed full sleeve is explicitly owned with vertical ribs, full sleeves, crew neck and straight hem. Current canonical inventory/recipes define exact hem and layer order. Colours, rib spacing, cuffs, fabric and geometry remain approximate; fibre, dimensions, drape and personal fit are unknown. Historical olive-ribbed stays withdrawn under a different identity. Default and explicit charcoal aliases share their exact composition. AI clothing points are not personal ratings or recommendation ranks. No new dedicated editorial or wear evidence."
+      }
+    },
+    "camel-ribbed--blue-jeans--owned-deep-black-oversized-tee": {
+      "recommendation": {
+        "title": "Camel ribbed crew / Deep-black waffle outer / Washed blue jeans",
+        "mood": "everyday",
+        "reason": "Held at recommendation rank 0 to preserve the existing curated edit; five-component AI editorial points are separate from personal ratings. Deep-black waffle is crisply framed by pale camel ribbed sleeves above washed-blue wide legs. Warm arm strips reveal layering and differ materially from torso grid. The outer remains dark-over-blue, not the lighter-torso preference, and the covered camel chest prevents equivalence with the standalone light camel pairing.",
+        "score": 0,
+        "status": "held",
+        "principle": "Owned half-over-full order, exposed sleeve ribs and whole-palette hierarchy",
+        "focalPoint": "Deep black oversized waffle T-shirt framed by camel ribbed crew sleeves above washed blue jeans"
+      },
+      "assessment": {
+        "points": [
+          25,
+          17,
+          18,
+          13,
+          13
+        ],
+        "note": "Deep-black waffle is crisply framed by pale camel ribbed sleeves above washed-blue wide legs. Warm arm strips reveal layering and differ materially from torso grid. The outer remains dark-over-blue, not the lighter-torso preference, and the covered camel chest prevents equivalence with the standalone light camel pairing. The ribbed crew is the tucked long-sleeve inner beneath the untucked oversized owned half-sleeve outer. Most torso ribs and the inner straight hem are hidden; visible inner ribs occur only on exposed sleeve areas. Collar overlap is unverified. Dimensions, fibre and personal fit are unknown.",
+        "version": "valet-fashion-v17-ribbed-colours",
+        "reviewed": "2026-12-21",
+        "reviewer": "Copilot / gpt-6.1-sol (final editorial review; delegated draft model unavailable)",
+        "evidence": "Metadata-led draft by delegated Copilot, whose model identity was unavailable. Final editorial review by Copilot / gpt-6.1-sol after reading all90 distinct authored notes and component judgments. Bounded native review covers three owner-supplied front views, one per colour, three garment-only products and all90 distinct photographic preview tiles. Camel ribbed full sleeve is explicitly owned with vertical ribs, full sleeves, crew neck and straight hem. Current canonical inventory/recipes define exact hem and layer order. Colours, rib spacing, cuffs, fabric and geometry remain approximate; fibre, dimensions, drape and personal fit are unknown. Historical olive-ribbed stays withdrawn under a different identity. Default and explicit charcoal aliases share their exact composition. AI clothing points are not personal ratings or recommendation ranks. No new dedicated editorial or wear evidence."
+      }
+    },
+    "camel-ribbed--black-cargos": {
+      "recommendation": {
+        "title": "Camel ribbed crew / Tucked single top / Black cargo trousers",
+        "mood": "everyday",
+        "reason": "Held at recommendation rank 0 to preserve the existing curated edit; five-component AI editorial points are separate from personal ratings. Pale camel ribs form a clear warm focal torso against black straight-leg utility trousers. Tucking sharpens the waist and separates lower pocket detail from ribs. This is a particularly convincing graphic warm-neutral pair, though character is quiet and a neat practical tuck is not established by metadata.",
+        "score": 0,
+        "status": "held",
+        "principle": "Visible rib texture, described hem and exact trouser hierarchy",
+        "focalPoint": "Camel ribbed crew torso against black cargo trousers"
+      },
+      "assessment": {
+        "points": [
+          28,
+          19,
+          17,
+          14,
+          13
+        ],
+        "note": "Pale camel ribs form a clear warm focal torso against black straight-leg utility trousers. Tucking sharpens the waist and separates lower pocket detail from ribs. This is a particularly convincing graphic warm-neutral pair, though character is quiet and a neat practical tuck is not established by metadata. The crew is worn alone with its straight hem tucked; torso and sleeve ribs remain exposed, but the hem edge itself is concealed. Dimensions, fibre and personal fit are unknown.",
+        "version": "valet-fashion-v17-ribbed-colours",
+        "reviewed": "2026-12-21",
+        "reviewer": "Copilot / gpt-6.1-sol (final editorial review; delegated draft model unavailable)",
+        "evidence": "Metadata-led draft by delegated Copilot, whose model identity was unavailable. Final editorial review by Copilot / gpt-6.1-sol after reading all90 distinct authored notes and component judgments. Bounded native review covers three owner-supplied front views, one per colour, three garment-only products and all90 distinct photographic preview tiles. Camel ribbed full sleeve is explicitly owned with vertical ribs, full sleeves, crew neck and straight hem. Current canonical inventory/recipes define exact hem and layer order. Colours, rib spacing, cuffs, fabric and geometry remain approximate; fibre, dimensions, drape and personal fit are unknown. Historical olive-ribbed stays withdrawn under a different identity. Default and explicit charcoal aliases share their exact composition. AI clothing points are not personal ratings or recommendation ranks. No new dedicated editorial or wear evidence."
+      }
+    },
+    "camel-ribbed--black-cargos--untucked": {
+      "recommendation": {
+        "title": "Camel ribbed crew / Untucked single top / Black cargo trousers",
+        "mood": "everyday",
+        "reason": "Held at recommendation rank 0 to preserve the existing curated edit; five-component AI editorial points are separate from personal ratings. A free pale camel straight hem remains legible over black straight-leg cargos, letting exposed ribs carry the warm upper focus. Crew and utility base stay controlled without needing a tuck for contrast. Possible pocket overlap and unknown hanging length remain the tradeoff, not presumed perfect proportions.",
+        "score": 0,
+        "status": "held",
+        "principle": "Visible rib texture, described hem and exact trouser hierarchy",
+        "focalPoint": "Camel ribbed crew torso against black cargo trousers"
+      },
+      "assessment": {
+        "points": [
+          28,
+          18,
+          17,
+          14,
+          13
+        ],
+        "note": "A free pale camel straight hem remains legible over black straight-leg cargos, letting exposed ribs carry the warm upper focus. Crew and utility base stay controlled without needing a tuck for contrast. Possible pocket overlap and unknown hanging length remain the tradeoff, not presumed perfect proportions. The crew is worn alone with its straight hem untucked; torso and sleeve ribs remain exposed. Dimensions, fibre and personal fit are unknown.",
+        "version": "valet-fashion-v17-ribbed-colours",
+        "reviewed": "2026-12-21",
+        "reviewer": "Copilot / gpt-6.1-sol (final editorial review; delegated draft model unavailable)",
+        "evidence": "Metadata-led draft by delegated Copilot, whose model identity was unavailable. Final editorial review by Copilot / gpt-6.1-sol after reading all90 distinct authored notes and component judgments. Bounded native review covers three owner-supplied front views, one per colour, three garment-only products and all90 distinct photographic preview tiles. Camel ribbed full sleeve is explicitly owned with vertical ribs, full sleeves, crew neck and straight hem. Current canonical inventory/recipes define exact hem and layer order. Colours, rib spacing, cuffs, fabric and geometry remain approximate; fibre, dimensions, drape and personal fit are unknown. Historical olive-ribbed stays withdrawn under a different identity. Default and explicit charcoal aliases share their exact composition. AI clothing points are not personal ratings or recommendation ranks. No new dedicated editorial or wear evidence."
+      }
+    },
+    "camel-ribbed--black-cargos--reference": {
+      "recommendation": {
+        "title": "Camel ribbed crew / Charcoal waffle outer / Black cargo trousers",
+        "mood": "everyday",
+        "reason": "Held at recommendation rank 0 to preserve the existing curated edit; five-component AI editorial points are separate from personal ratings. Charcoal waffle and black straight-leg cargos make a close-dark column interrupted by pale warm camel ribbed sleeves. The arm frame gives layering a clear purpose. The waist remains subdued, however, and most pale inner fabric is concealed; grid, arm ribs and pockets need a hierarchy rather than equal emphasis.",
+        "score": 0,
+        "status": "held",
+        "principle": "Owned half-over-full order, exposed sleeve ribs and whole-palette hierarchy",
+        "focalPoint": "Charcoal oversized half sleeve framed by camel ribbed crew sleeves above black cargo trousers"
+      },
+      "assessment": {
+        "points": [
+          27,
+          17,
+          18,
+          13,
+          13
+        ],
+        "note": "Charcoal waffle and black straight-leg cargos make a close-dark column interrupted by pale warm camel ribbed sleeves. The arm frame gives layering a clear purpose. The waist remains subdued, however, and most pale inner fabric is concealed; grid, arm ribs and pockets need a hierarchy rather than equal emphasis. The ribbed crew is the tucked long-sleeve inner beneath the untucked oversized owned half-sleeve outer. Most torso ribs and the inner straight hem are hidden; visible inner ribs occur only on exposed sleeve areas. Collar overlap is unverified. Dimensions, fibre and personal fit are unknown.",
+        "version": "valet-fashion-v17-ribbed-colours",
+        "reviewed": "2026-12-21",
+        "reviewer": "Copilot / gpt-6.1-sol (final editorial review; delegated draft model unavailable)",
+        "evidence": "Metadata-led draft by delegated Copilot, whose model identity was unavailable. Final editorial review by Copilot / gpt-6.1-sol after reading all90 distinct authored notes and component judgments. Bounded native review covers three owner-supplied front views, one per colour, three garment-only products and all90 distinct photographic preview tiles. Camel ribbed full sleeve is explicitly owned with vertical ribs, full sleeves, crew neck and straight hem. Current canonical inventory/recipes define exact hem and layer order. Colours, rib spacing, cuffs, fabric and geometry remain approximate; fibre, dimensions, drape and personal fit are unknown. Historical olive-ribbed stays withdrawn under a different identity. Default and explicit charcoal aliases share their exact composition. AI clothing points are not personal ratings or recommendation ranks. No new dedicated editorial or wear evidence."
+      }
+    },
+    "camel-ribbed--black-cargos--charcoal": {
+      "recommendation": {
+        "title": "Camel ribbed crew / Charcoal waffle outer / Black cargo trousers",
+        "mood": "everyday",
+        "reason": "Held at recommendation rank 0 to preserve the existing curated edit; five-component AI editorial points are separate from personal ratings. Charcoal waffle and black straight-leg cargos make a close-dark column interrupted by pale warm camel ribbed sleeves. The arm frame gives layering a clear purpose. The waist remains subdued, however, and most pale inner fabric is concealed; grid, arm ribs and pockets need a hierarchy rather than equal emphasis.",
+        "score": 0,
+        "status": "held",
+        "principle": "Owned half-over-full order, exposed sleeve ribs and whole-palette hierarchy",
+        "focalPoint": "Charcoal oversized half sleeve framed by camel ribbed crew sleeves above black cargo trousers"
+      },
+      "assessment": {
+        "points": [
+          27,
+          17,
+          18,
+          13,
+          13
+        ],
+        "note": "Charcoal waffle and black straight-leg cargos make a close-dark column interrupted by pale warm camel ribbed sleeves. The arm frame gives layering a clear purpose. The waist remains subdued, however, and most pale inner fabric is concealed; grid, arm ribs and pockets need a hierarchy rather than equal emphasis. The ribbed crew is the tucked long-sleeve inner beneath the untucked oversized owned half-sleeve outer. Most torso ribs and the inner straight hem are hidden; visible inner ribs occur only on exposed sleeve areas. Collar overlap is unverified. Dimensions, fibre and personal fit are unknown.",
+        "version": "valet-fashion-v17-ribbed-colours",
+        "reviewed": "2026-12-21",
+        "reviewer": "Copilot / gpt-6.1-sol (final editorial review; delegated draft model unavailable)",
+        "evidence": "Metadata-led draft by delegated Copilot, whose model identity was unavailable. Final editorial review by Copilot / gpt-6.1-sol after reading all90 distinct authored notes and component judgments. Bounded native review covers three owner-supplied front views, one per colour, three garment-only products and all90 distinct photographic preview tiles. Camel ribbed full sleeve is explicitly owned with vertical ribs, full sleeves, crew neck and straight hem. Current canonical inventory/recipes define exact hem and layer order. Colours, rib spacing, cuffs, fabric and geometry remain approximate; fibre, dimensions, drape and personal fit are unknown. Historical olive-ribbed stays withdrawn under a different identity. Default and explicit charcoal aliases share their exact composition. AI clothing points are not personal ratings or recommendation ranks. No new dedicated editorial or wear evidence."
+      }
+    },
+    "camel-ribbed--black-cargos--warm-sand": {
+      "recommendation": {
+        "title": "Camel ribbed crew / Warm-sand waffle outer / Black cargo trousers",
+        "mood": "everyday",
+        "reason": "Held at recommendation rank 0 to preserve the existing curated edit; five-component AI editorial points are separate from personal ratings. Warm-sand waffle and pale camel ribbed sleeves make a soft tonal upper mass over black straight-leg cargos. Black establishes a clear lower boundary. Near-light upper values separate less decisively than sand over charcoal, however; most camel ribs are covered and added volume is not automatically beneficial.",
+        "score": 0,
+        "status": "held",
+        "principle": "Owned half-over-full order, exposed sleeve ribs and whole-palette hierarchy",
+        "focalPoint": "Warm sand oversized half sleeve framed by camel ribbed crew sleeves above black cargo trousers"
+      },
+      "assessment": {
+        "points": [
+          26,
+          16,
+          18,
+          12,
+          12
+        ],
+        "note": "Warm-sand waffle and pale camel ribbed sleeves make a soft tonal upper mass over black straight-leg cargos. Black establishes a clear lower boundary. Near-light upper values separate less decisively than sand over charcoal, however; most camel ribs are covered and added volume is not automatically beneficial. The ribbed crew is the tucked long-sleeve inner beneath the untucked oversized owned half-sleeve outer. Most torso ribs and the inner straight hem are hidden; visible inner ribs occur only on exposed sleeve areas. Collar overlap is unverified. Dimensions, fibre and personal fit are unknown.",
+        "version": "valet-fashion-v17-ribbed-colours",
+        "reviewed": "2026-12-21",
+        "reviewer": "Copilot / gpt-6.1-sol (final editorial review; delegated draft model unavailable)",
+        "evidence": "Metadata-led draft by delegated Copilot, whose model identity was unavailable. Final editorial review by Copilot / gpt-6.1-sol after reading all90 distinct authored notes and component judgments. Bounded native review covers three owner-supplied front views, one per colour, three garment-only products and all90 distinct photographic preview tiles. Camel ribbed full sleeve is explicitly owned with vertical ribs, full sleeves, crew neck and straight hem. Current canonical inventory/recipes define exact hem and layer order. Colours, rib spacing, cuffs, fabric and geometry remain approximate; fibre, dimensions, drape and personal fit are unknown. Historical olive-ribbed stays withdrawn under a different identity. Default and explicit charcoal aliases share their exact composition. AI clothing points are not personal ratings or recommendation ranks. No new dedicated editorial or wear evidence."
+      }
+    },
+    "camel-ribbed--black-cargos--navy-blue": {
+      "recommendation": {
+        "title": "Camel ribbed crew / Smooth dusky-blue outer / Black cargo trousers",
+        "mood": "everyday",
+        "reason": "Held at recommendation rank 0 to preserve the existing curated edit; five-component AI editorial points are separate from personal ratings. Smooth dusky blue is the coloured torso, pale camel ribbed arms supply a light warm frame, and black straight-leg cargos stay quiet. Layer order is clear without a grid/rib chest contest. The free outer hem remains close-dark against black, so sleeves supply most graphic definition.",
+        "score": 0,
+        "status": "held",
+        "principle": "Owned half-over-full order, exposed sleeve ribs and whole-palette hierarchy",
+        "focalPoint": "Dusky blue oversized half sleeve framed by camel ribbed crew sleeves above black cargo trousers"
+      },
+      "assessment": {
+        "points": [
+          28,
+          18,
+          18,
+          13,
+          13
+        ],
+        "note": "Smooth dusky blue is the coloured torso, pale camel ribbed arms supply a light warm frame, and black straight-leg cargos stay quiet. Layer order is clear without a grid/rib chest contest. The free outer hem remains close-dark against black, so sleeves supply most graphic definition. The ribbed crew is the tucked long-sleeve inner beneath the untucked oversized owned half-sleeve outer. Most torso ribs and the inner straight hem are hidden; visible inner ribs occur only on exposed sleeve areas. Collar overlap is unverified. Dimensions, fibre and personal fit are unknown.",
+        "version": "valet-fashion-v17-ribbed-colours",
+        "reviewed": "2026-12-21",
+        "reviewer": "Copilot / gpt-6.1-sol (final editorial review; delegated draft model unavailable)",
+        "evidence": "Metadata-led draft by delegated Copilot, whose model identity was unavailable. Final editorial review by Copilot / gpt-6.1-sol after reading all90 distinct authored notes and component judgments. Bounded native review covers three owner-supplied front views, one per colour, three garment-only products and all90 distinct photographic preview tiles. Camel ribbed full sleeve is explicitly owned with vertical ribs, full sleeves, crew neck and straight hem. Current canonical inventory/recipes define exact hem and layer order. Colours, rib spacing, cuffs, fabric and geometry remain approximate; fibre, dimensions, drape and personal fit are unknown. Historical olive-ribbed stays withdrawn under a different identity. Default and explicit charcoal aliases share their exact composition. AI clothing points are not personal ratings or recommendation ranks. No new dedicated editorial or wear evidence."
+      }
+    },
+    "camel-ribbed--black-cargos--owned-deep-black-oversized-tee": {
+      "recommendation": {
+        "title": "Camel ribbed crew / Deep-black waffle outer / Black cargo trousers",
+        "mood": "everyday",
+        "reason": "Held at recommendation rank 0 to preserve the existing curated edit; five-component AI editorial points are separate from personal ratings. Deep-black waffle and black straight-leg cargos make a dark column interrupted by pale camel ribbed sleeves. The warm arm frame gives utility layering focus without another hue. The free black hem still lacks a strong waist break; most ribbing is hidden and actual doubled fabric bulk remains unknown.",
+        "score": 0,
+        "status": "held",
+        "principle": "Owned half-over-full order, exposed sleeve ribs and whole-palette hierarchy",
+        "focalPoint": "Deep black oversized waffle T-shirt framed by camel ribbed crew sleeves above black cargo trousers"
+      },
+      "assessment": {
+        "points": [
+          27,
+          18,
+          18,
+          13,
+          13
+        ],
+        "note": "Deep-black waffle and black straight-leg cargos make a dark column interrupted by pale camel ribbed sleeves. The warm arm frame gives utility layering focus without another hue. The free black hem still lacks a strong waist break; most ribbing is hidden and actual doubled fabric bulk remains unknown. The ribbed crew is the tucked long-sleeve inner beneath the untucked oversized owned half-sleeve outer. Most torso ribs and the inner straight hem are hidden; visible inner ribs occur only on exposed sleeve areas. Collar overlap is unverified. Dimensions, fibre and personal fit are unknown.",
+        "version": "valet-fashion-v17-ribbed-colours",
+        "reviewed": "2026-12-21",
+        "reviewer": "Copilot / gpt-6.1-sol (final editorial review; delegated draft model unavailable)",
+        "evidence": "Metadata-led draft by delegated Copilot, whose model identity was unavailable. Final editorial review by Copilot / gpt-6.1-sol after reading all90 distinct authored notes and component judgments. Bounded native review covers three owner-supplied front views, one per colour, three garment-only products and all90 distinct photographic preview tiles. Camel ribbed full sleeve is explicitly owned with vertical ribs, full sleeves, crew neck and straight hem. Current canonical inventory/recipes define exact hem and layer order. Colours, rib spacing, cuffs, fabric and geometry remain approximate; fibre, dimensions, drape and personal fit are unknown. Historical olive-ribbed stays withdrawn under a different identity. Default and explicit charcoal aliases share their exact composition. AI clothing points are not personal ratings or recommendation ranks. No new dedicated editorial or wear evidence."
+      }
+    },
+    "camel-ribbed--deep-charcoal-cargos": {
+      "recommendation": {
+        "title": "Camel ribbed crew / Tucked single top / Deep charcoal cargo trousers",
+        "mood": "everyday",
+        "reason": "Held at recommendation rank 0 to preserve the existing curated edit; five-component AI editorial points are separate from personal ratings. Pale camel ribs lead above deep-charcoal straight-leg cargos, balancing a warm upper field with a dark cool-neutral base. The tucked waist gives the torso a definite end. Contrast is softer than camel over black and style character restrained; actual tuck bulk remains unknown.",
+        "score": 0,
+        "status": "held",
+        "principle": "Visible rib texture, described hem and exact trouser hierarchy",
+        "focalPoint": "Camel ribbed crew torso against deep charcoal cargo trousers"
+      },
+      "assessment": {
+        "points": [
+          27,
+          18,
+          17,
+          14,
+          12
+        ],
+        "note": "Pale camel ribs lead above deep-charcoal straight-leg cargos, balancing a warm upper field with a dark cool-neutral base. The tucked waist gives the torso a definite end. Contrast is softer than camel over black and style character restrained; actual tuck bulk remains unknown. The crew is worn alone with its straight hem tucked; torso and sleeve ribs remain exposed, but the hem edge itself is concealed. Dimensions, fibre and personal fit are unknown.",
+        "version": "valet-fashion-v17-ribbed-colours",
+        "reviewed": "2026-12-21",
+        "reviewer": "Copilot / gpt-6.1-sol (final editorial review; delegated draft model unavailable)",
+        "evidence": "Metadata-led draft by delegated Copilot, whose model identity was unavailable. Final editorial review by Copilot / gpt-6.1-sol after reading all90 distinct authored notes and component judgments. Bounded native review covers three owner-supplied front views, one per colour, three garment-only products and all90 distinct photographic preview tiles. Camel ribbed full sleeve is explicitly owned with vertical ribs, full sleeves, crew neck and straight hem. Current canonical inventory/recipes define exact hem and layer order. Colours, rib spacing, cuffs, fabric and geometry remain approximate; fibre, dimensions, drape and personal fit are unknown. Historical olive-ribbed stays withdrawn under a different identity. Default and explicit charcoal aliases share their exact composition. AI clothing points are not personal ratings or recommendation ranks. No new dedicated editorial or wear evidence."
+      }
+    },
+    "camel-ribbed--deep-charcoal-cargos--untucked": {
+      "recommendation": {
+        "title": "Camel ribbed crew / Untucked single top / Deep charcoal cargo trousers",
+        "mood": "everyday",
+        "reason": "Held at recommendation rank 0 to preserve the existing curated edit; five-component AI editorial points are separate from personal ratings. An untucked pale camel ribbed crew gives deep-charcoal cargos a clear lighter torso and easy single-top outline. The hem stays readable, but is softer than an exposed waistband and can cover upper pocket detail. Warm-neutral character is deliberately restrained, with real hem length unresolved.",
+        "score": 0,
+        "status": "held",
+        "principle": "Visible rib texture, described hem and exact trouser hierarchy",
+        "focalPoint": "Camel ribbed crew torso against deep charcoal cargo trousers"
+      },
+      "assessment": {
+        "points": [
+          27,
+          17,
+          17,
+          14,
+          12
+        ],
+        "note": "An untucked pale camel ribbed crew gives deep-charcoal cargos a clear lighter torso and easy single-top outline. The hem stays readable, but is softer than an exposed waistband and can cover upper pocket detail. Warm-neutral character is deliberately restrained, with real hem length unresolved. The crew is worn alone with its straight hem untucked; torso and sleeve ribs remain exposed. Dimensions, fibre and personal fit are unknown.",
+        "version": "valet-fashion-v17-ribbed-colours",
+        "reviewed": "2026-12-21",
+        "reviewer": "Copilot / gpt-6.1-sol (final editorial review; delegated draft model unavailable)",
+        "evidence": "Metadata-led draft by delegated Copilot, whose model identity was unavailable. Final editorial review by Copilot / gpt-6.1-sol after reading all90 distinct authored notes and component judgments. Bounded native review covers three owner-supplied front views, one per colour, three garment-only products and all90 distinct photographic preview tiles. Camel ribbed full sleeve is explicitly owned with vertical ribs, full sleeves, crew neck and straight hem. Current canonical inventory/recipes define exact hem and layer order. Colours, rib spacing, cuffs, fabric and geometry remain approximate; fibre, dimensions, drape and personal fit are unknown. Historical olive-ribbed stays withdrawn under a different identity. Default and explicit charcoal aliases share their exact composition. AI clothing points are not personal ratings or recommendation ranks. No new dedicated editorial or wear evidence."
+      }
+    },
+    "camel-ribbed--deep-charcoal-cargos--reference": {
+      "recommendation": {
+        "title": "Camel ribbed crew / Charcoal waffle outer / Deep charcoal cargo trousers",
+        "mood": "everyday",
+        "reason": "Held at recommendation rank 0 to preserve the existing curated edit; five-component AI editorial points are separate from personal ratings. Pale camel ribbed sleeves sharply identify charcoal waffle above nearly equal-depth deep-charcoal cargos. The arm frame supplies a useful focal device missing from same-grey layers. Outer and trousers still merge at the waist; covered camel ribs cannot add an imaginary second textured chest.",
+        "score": 0,
+        "status": "held",
+        "principle": "Owned half-over-full order, exposed sleeve ribs and whole-palette hierarchy",
+        "focalPoint": "Charcoal oversized half sleeve framed by camel ribbed crew sleeves above deep charcoal cargo trousers"
+      },
+      "assessment": {
+        "points": [
+          25,
+          15,
+          18,
+          12,
+          12
+        ],
+        "note": "Pale camel ribbed sleeves sharply identify charcoal waffle above nearly equal-depth deep-charcoal cargos. The arm frame supplies a useful focal device missing from same-grey layers. Outer and trousers still merge at the waist; covered camel ribs cannot add an imaginary second textured chest. The ribbed crew is the tucked long-sleeve inner beneath the untucked oversized owned half-sleeve outer. Most torso ribs and the inner straight hem are hidden; visible inner ribs occur only on exposed sleeve areas. Collar overlap is unverified. Dimensions, fibre and personal fit are unknown.",
+        "version": "valet-fashion-v17-ribbed-colours",
+        "reviewed": "2026-12-21",
+        "reviewer": "Copilot / gpt-6.1-sol (final editorial review; delegated draft model unavailable)",
+        "evidence": "Metadata-led draft by delegated Copilot, whose model identity was unavailable. Final editorial review by Copilot / gpt-6.1-sol after reading all90 distinct authored notes and component judgments. Bounded native review covers three owner-supplied front views, one per colour, three garment-only products and all90 distinct photographic preview tiles. Camel ribbed full sleeve is explicitly owned with vertical ribs, full sleeves, crew neck and straight hem. Current canonical inventory/recipes define exact hem and layer order. Colours, rib spacing, cuffs, fabric and geometry remain approximate; fibre, dimensions, drape and personal fit are unknown. Historical olive-ribbed stays withdrawn under a different identity. Default and explicit charcoal aliases share their exact composition. AI clothing points are not personal ratings or recommendation ranks. No new dedicated editorial or wear evidence."
+      }
+    },
+    "camel-ribbed--deep-charcoal-cargos--charcoal": {
+      "recommendation": {
+        "title": "Camel ribbed crew / Charcoal waffle outer / Deep charcoal cargo trousers",
+        "mood": "everyday",
+        "reason": "Held at recommendation rank 0 to preserve the existing curated edit; five-component AI editorial points are separate from personal ratings. Pale camel ribbed sleeves sharply identify charcoal waffle above nearly equal-depth deep-charcoal cargos. The arm frame supplies a useful focal device missing from same-grey layers. Outer and trousers still merge at the waist; covered camel ribs cannot add an imaginary second textured chest.",
+        "score": 0,
+        "status": "held",
+        "principle": "Owned half-over-full order, exposed sleeve ribs and whole-palette hierarchy",
+        "focalPoint": "Charcoal oversized half sleeve framed by camel ribbed crew sleeves above deep charcoal cargo trousers"
+      },
+      "assessment": {
+        "points": [
+          25,
+          15,
+          18,
+          12,
+          12
+        ],
+        "note": "Pale camel ribbed sleeves sharply identify charcoal waffle above nearly equal-depth deep-charcoal cargos. The arm frame supplies a useful focal device missing from same-grey layers. Outer and trousers still merge at the waist; covered camel ribs cannot add an imaginary second textured chest. The ribbed crew is the tucked long-sleeve inner beneath the untucked oversized owned half-sleeve outer. Most torso ribs and the inner straight hem are hidden; visible inner ribs occur only on exposed sleeve areas. Collar overlap is unverified. Dimensions, fibre and personal fit are unknown.",
+        "version": "valet-fashion-v17-ribbed-colours",
+        "reviewed": "2026-12-21",
+        "reviewer": "Copilot / gpt-6.1-sol (final editorial review; delegated draft model unavailable)",
+        "evidence": "Metadata-led draft by delegated Copilot, whose model identity was unavailable. Final editorial review by Copilot / gpt-6.1-sol after reading all90 distinct authored notes and component judgments. Bounded native review covers three owner-supplied front views, one per colour, three garment-only products and all90 distinct photographic preview tiles. Camel ribbed full sleeve is explicitly owned with vertical ribs, full sleeves, crew neck and straight hem. Current canonical inventory/recipes define exact hem and layer order. Colours, rib spacing, cuffs, fabric and geometry remain approximate; fibre, dimensions, drape and personal fit are unknown. Historical olive-ribbed stays withdrawn under a different identity. Default and explicit charcoal aliases share their exact composition. AI clothing points are not personal ratings or recommendation ranks. No new dedicated editorial or wear evidence."
+      }
+    },
+    "camel-ribbed--deep-charcoal-cargos--warm-sand": {
+      "recommendation": {
+        "title": "Camel ribbed crew / Warm-sand waffle outer / Deep charcoal cargo trousers",
+        "mood": "everyday",
+        "reason": "Held at recommendation rank 0 to preserve the existing curated edit; five-component AI editorial points are separate from personal ratings. Warm-sand waffle and paler camel ribbed arms sit coherently above deep-charcoal cargos, whose dark field preserves the free outer hem. Upper neutrals have limited value separation and unverified dye relationships, so layering adds volume more readily than a clear arm focal point; concealed chest ribs earn no visible credit.",
+        "score": 0,
+        "status": "held",
+        "principle": "Owned half-over-full order, exposed sleeve ribs and whole-palette hierarchy",
+        "focalPoint": "Warm sand oversized half sleeve framed by camel ribbed crew sleeves above deep charcoal cargo trousers"
+      },
+      "assessment": {
+        "points": [
+          25,
+          15,
+          18,
+          12,
+          11
+        ],
+        "note": "Warm-sand waffle and paler camel ribbed arms sit coherently above deep-charcoal cargos, whose dark field preserves the free outer hem. Upper neutrals have limited value separation and unverified dye relationships, so layering adds volume more readily than a clear arm focal point; concealed chest ribs earn no visible credit. The ribbed crew is the tucked long-sleeve inner beneath the untucked oversized owned half-sleeve outer. Most torso ribs and the inner straight hem are hidden; visible inner ribs occur only on exposed sleeve areas. Collar overlap is unverified. Dimensions, fibre and personal fit are unknown.",
+        "version": "valet-fashion-v17-ribbed-colours",
+        "reviewed": "2026-12-21",
+        "reviewer": "Copilot / gpt-6.1-sol (final editorial review; delegated draft model unavailable)",
+        "evidence": "Metadata-led draft by delegated Copilot, whose model identity was unavailable. Final editorial review by Copilot / gpt-6.1-sol after reading all90 distinct authored notes and component judgments. Bounded native review covers three owner-supplied front views, one per colour, three garment-only products and all90 distinct photographic preview tiles. Camel ribbed full sleeve is explicitly owned with vertical ribs, full sleeves, crew neck and straight hem. Current canonical inventory/recipes define exact hem and layer order. Colours, rib spacing, cuffs, fabric and geometry remain approximate; fibre, dimensions, drape and personal fit are unknown. Historical olive-ribbed stays withdrawn under a different identity. Default and explicit charcoal aliases share their exact composition. AI clothing points are not personal ratings or recommendation ranks. No new dedicated editorial or wear evidence."
+      }
+    },
+    "camel-ribbed--deep-charcoal-cargos--navy-blue": {
+      "recommendation": {
+        "title": "Camel ribbed crew / Smooth dusky-blue outer / Deep charcoal cargo trousers",
+        "mood": "everyday",
+        "reason": "Held at recommendation rank 0 to preserve the existing curated edit; five-component AI editorial points are separate from personal ratings. Slate-blue smooth cloth is framed by pale camel ribbed sleeves over deep-charcoal utility trousers. Camel gives the strongest value accent and the neutral base supports the warm/cool upper relationship. Blue and charcoal stay close-dark at the free hem; arms carry more hierarchy than the waist and chest ribs remain concealed.",
+        "score": 0,
+        "status": "held",
+        "principle": "Owned half-over-full order, exposed sleeve ribs and whole-palette hierarchy",
+        "focalPoint": "Dusky blue oversized half sleeve framed by camel ribbed crew sleeves above deep charcoal cargo trousers"
+      },
+      "assessment": {
+        "points": [
+          27,
+          17,
+          18,
+          13,
+          12
+        ],
+        "note": "Slate-blue smooth cloth is framed by pale camel ribbed sleeves over deep-charcoal utility trousers. Camel gives the strongest value accent and the neutral base supports the warm/cool upper relationship. Blue and charcoal stay close-dark at the free hem; arms carry more hierarchy than the waist and chest ribs remain concealed. The ribbed crew is the tucked long-sleeve inner beneath the untucked oversized owned half-sleeve outer. Most torso ribs and the inner straight hem are hidden; visible inner ribs occur only on exposed sleeve areas. Collar overlap is unverified. Dimensions, fibre and personal fit are unknown.",
+        "version": "valet-fashion-v17-ribbed-colours",
+        "reviewed": "2026-12-21",
+        "reviewer": "Copilot / gpt-6.1-sol (final editorial review; delegated draft model unavailable)",
+        "evidence": "Metadata-led draft by delegated Copilot, whose model identity was unavailable. Final editorial review by Copilot / gpt-6.1-sol after reading all90 distinct authored notes and component judgments. Bounded native review covers three owner-supplied front views, one per colour, three garment-only products and all90 distinct photographic preview tiles. Camel ribbed full sleeve is explicitly owned with vertical ribs, full sleeves, crew neck and straight hem. Current canonical inventory/recipes define exact hem and layer order. Colours, rib spacing, cuffs, fabric and geometry remain approximate; fibre, dimensions, drape and personal fit are unknown. Historical olive-ribbed stays withdrawn under a different identity. Default and explicit charcoal aliases share their exact composition. AI clothing points are not personal ratings or recommendation ranks. No new dedicated editorial or wear evidence."
+      }
+    },
+    "camel-ribbed--deep-charcoal-cargos--owned-deep-black-oversized-tee": {
+      "recommendation": {
+        "title": "Camel ribbed crew / Deep-black waffle outer / Deep charcoal cargo trousers",
+        "mood": "everyday",
+        "reason": "Held at recommendation rank 0 to preserve the existing curated edit; five-component AI editorial points are separate from personal ratings. Deep-black waffle is darker than deep-charcoal cargos, while pale camel ribbed sleeves provide a warm light frame. Both tonal waist step and arm contrast make construction clearer than charcoal over this base. Detail remains controlled, but this is still a dark torso and hidden ribs earn no extra visible-texture credit.",
+        "score": 0,
+        "status": "held",
+        "principle": "Owned half-over-full order, exposed sleeve ribs and whole-palette hierarchy",
+        "focalPoint": "Deep black oversized waffle T-shirt framed by camel ribbed crew sleeves above deep charcoal cargo trousers"
+      },
+      "assessment": {
+        "points": [
+          27,
+          18,
+          18,
+          13,
+          13
+        ],
+        "note": "Deep-black waffle is darker than deep-charcoal cargos, while pale camel ribbed sleeves provide a warm light frame. Both tonal waist step and arm contrast make construction clearer than charcoal over this base. Detail remains controlled, but this is still a dark torso and hidden ribs earn no extra visible-texture credit. The ribbed crew is the tucked long-sleeve inner beneath the untucked oversized owned half-sleeve outer. Most torso ribs and the inner straight hem are hidden; visible inner ribs occur only on exposed sleeve areas. Collar overlap is unverified. Dimensions, fibre and personal fit are unknown.",
+        "version": "valet-fashion-v17-ribbed-colours",
+        "reviewed": "2026-12-21",
+        "reviewer": "Copilot / gpt-6.1-sol (final editorial review; delegated draft model unavailable)",
+        "evidence": "Metadata-led draft by delegated Copilot, whose model identity was unavailable. Final editorial review by Copilot / gpt-6.1-sol after reading all90 distinct authored notes and component judgments. Bounded native review covers three owner-supplied front views, one per colour, three garment-only products and all90 distinct photographic preview tiles. Camel ribbed full sleeve is explicitly owned with vertical ribs, full sleeves, crew neck and straight hem. Current canonical inventory/recipes define exact hem and layer order. Colours, rib spacing, cuffs, fabric and geometry remain approximate; fibre, dimensions, drape and personal fit are unknown. Historical olive-ribbed stays withdrawn under a different identity. Default and explicit charcoal aliases share their exact composition. AI clothing points are not personal ratings or recommendation ranks. No new dedicated editorial or wear evidence."
+      }
+    },
+    "camel-ribbed--olive-cargos": {
+      "recommendation": {
+        "title": "Camel ribbed crew / Tucked single top / Olive-green cargo trousers",
+        "mood": "everyday",
+        "reason": "Held at recommendation rank 0 to preserve the existing curated edit; five-component AI editorial points are separate from personal ratings. Light muted camel ribs and olive-green cargos give an earthy hierarchy with the torso leading. Tucking separates vertical texture from utility pockets and makes the warm/green boundary deliberate. Approximate olive dye and incomplete trouser construction leave temperature balance and real proportions less certain than on black cargos.",
+        "score": 0,
+        "status": "held",
+        "principle": "Visible rib texture, described hem and exact trouser hierarchy",
+        "focalPoint": "Camel ribbed crew torso against olive-green cargo trousers"
+      },
+      "assessment": {
+        "points": [
+          27,
+          17,
+          17,
+          14,
+          14
+        ],
+        "note": "Light muted camel ribs and olive-green cargos give an earthy hierarchy with the torso leading. Tucking separates vertical texture from utility pockets and makes the warm/green boundary deliberate. Approximate olive dye and incomplete trouser construction leave temperature balance and real proportions less certain than on black cargos. The crew is worn alone with its straight hem tucked; torso and sleeve ribs remain exposed, but the hem edge itself is concealed. Dimensions, fibre and personal fit are unknown.",
+        "version": "valet-fashion-v17-ribbed-colours",
+        "reviewed": "2026-12-21",
+        "reviewer": "Copilot / gpt-6.1-sol (final editorial review; delegated draft model unavailable)",
+        "evidence": "Metadata-led draft by delegated Copilot, whose model identity was unavailable. Final editorial review by Copilot / gpt-6.1-sol after reading all90 distinct authored notes and component judgments. Bounded native review covers three owner-supplied front views, one per colour, three garment-only products and all90 distinct photographic preview tiles. Camel ribbed full sleeve is explicitly owned with vertical ribs, full sleeves, crew neck and straight hem. Current canonical inventory/recipes define exact hem and layer order. Colours, rib spacing, cuffs, fabric and geometry remain approximate; fibre, dimensions, drape and personal fit are unknown. Historical olive-ribbed stays withdrawn under a different identity. Default and explicit charcoal aliases share their exact composition. AI clothing points are not personal ratings or recommendation ranks. No new dedicated editorial or wear evidence."
+      }
+    },
+    "camel-ribbed--olive-cargos--untucked": {
+      "recommendation": {
+        "title": "Camel ribbed crew / Untucked single top / Olive-green cargo trousers",
+        "mood": "everyday",
+        "reason": "Held at recommendation rank 0 to preserve the existing curated edit; five-component AI editorial points are separate from personal ratings. Pale camel ribs over olive cargos retain an earthy light-torso focus, while a free straight hem keeps rib direction uninterrupted. Avoiding a tuck does not guarantee better fit: the softer waist may overlap pockets, and approximate cargo cut makes interaction with unknown shirt length uncertain.",
+        "score": 0,
+        "status": "held",
+        "principle": "Visible rib texture, described hem and exact trouser hierarchy",
+        "focalPoint": "Camel ribbed crew torso against olive-green cargo trousers"
+      },
+      "assessment": {
+        "points": [
+          27,
+          16,
+          16,
+          14,
+          13
+        ],
+        "note": "Pale camel ribs over olive cargos retain an earthy light-torso focus, while a free straight hem keeps rib direction uninterrupted. Avoiding a tuck does not guarantee better fit: the softer waist may overlap pockets, and approximate cargo cut makes interaction with unknown shirt length uncertain. The crew is worn alone with its straight hem untucked; torso and sleeve ribs remain exposed. Dimensions, fibre and personal fit are unknown.",
+        "version": "valet-fashion-v17-ribbed-colours",
+        "reviewed": "2026-12-21",
+        "reviewer": "Copilot / gpt-6.1-sol (final editorial review; delegated draft model unavailable)",
+        "evidence": "Metadata-led draft by delegated Copilot, whose model identity was unavailable. Final editorial review by Copilot / gpt-6.1-sol after reading all90 distinct authored notes and component judgments. Bounded native review covers three owner-supplied front views, one per colour, three garment-only products and all90 distinct photographic preview tiles. Camel ribbed full sleeve is explicitly owned with vertical ribs, full sleeves, crew neck and straight hem. Current canonical inventory/recipes define exact hem and layer order. Colours, rib spacing, cuffs, fabric and geometry remain approximate; fibre, dimensions, drape and personal fit are unknown. Historical olive-ribbed stays withdrawn under a different identity. Default and explicit charcoal aliases share their exact composition. AI clothing points are not personal ratings or recommendation ranks. No new dedicated editorial or wear evidence."
+      }
+    },
+    "camel-ribbed--olive-cargos--reference": {
+      "recommendation": {
+        "title": "Camel ribbed crew / Charcoal waffle outer / Olive-green cargo trousers",
+        "mood": "everyday",
+        "reason": "Held at recommendation rank 0 to preserve the existing curated edit; five-component AI editorial points are separate from personal ratings. A dark charcoal waffle centre, light camel ribbed arm frame and olive utility base have distinct muted roles. Camel warms the palette and pockets support the relaxed shell. Three detail areas require restraint; hidden chest ribs and approximate cargo cut prevent claims of extra visible texture or precisely balanced volume.",
+        "score": 0,
+        "status": "held",
+        "principle": "Owned half-over-full order, exposed sleeve ribs and whole-palette hierarchy",
+        "focalPoint": "Charcoal oversized half sleeve framed by camel ribbed crew sleeves above olive-green cargo trousers"
+      },
+      "assessment": {
+        "points": [
+          26,
+          17,
+          18,
+          13,
+          14
+        ],
+        "note": "A dark charcoal waffle centre, light camel ribbed arm frame and olive utility base have distinct muted roles. Camel warms the palette and pockets support the relaxed shell. Three detail areas require restraint; hidden chest ribs and approximate cargo cut prevent claims of extra visible texture or precisely balanced volume. The ribbed crew is the tucked long-sleeve inner beneath the untucked oversized owned half-sleeve outer. Most torso ribs and the inner straight hem are hidden; visible inner ribs occur only on exposed sleeve areas. Collar overlap is unverified. Dimensions, fibre and personal fit are unknown.",
+        "version": "valet-fashion-v17-ribbed-colours",
+        "reviewed": "2026-12-21",
+        "reviewer": "Copilot / gpt-6.1-sol (final editorial review; delegated draft model unavailable)",
+        "evidence": "Metadata-led draft by delegated Copilot, whose model identity was unavailable. Final editorial review by Copilot / gpt-6.1-sol after reading all90 distinct authored notes and component judgments. Bounded native review covers three owner-supplied front views, one per colour, three garment-only products and all90 distinct photographic preview tiles. Camel ribbed full sleeve is explicitly owned with vertical ribs, full sleeves, crew neck and straight hem. Current canonical inventory/recipes define exact hem and layer order. Colours, rib spacing, cuffs, fabric and geometry remain approximate; fibre, dimensions, drape and personal fit are unknown. Historical olive-ribbed stays withdrawn under a different identity. Default and explicit charcoal aliases share their exact composition. AI clothing points are not personal ratings or recommendation ranks. No new dedicated editorial or wear evidence."
+      }
+    },
+    "camel-ribbed--olive-cargos--charcoal": {
+      "recommendation": {
+        "title": "Camel ribbed crew / Charcoal waffle outer / Olive-green cargo trousers",
+        "mood": "everyday",
+        "reason": "Held at recommendation rank 0 to preserve the existing curated edit; five-component AI editorial points are separate from personal ratings. A dark charcoal waffle centre, light camel ribbed arm frame and olive utility base have distinct muted roles. Camel warms the palette and pockets support the relaxed shell. Three detail areas require restraint; hidden chest ribs and approximate cargo cut prevent claims of extra visible texture or precisely balanced volume.",
+        "score": 0,
+        "status": "held",
+        "principle": "Owned half-over-full order, exposed sleeve ribs and whole-palette hierarchy",
+        "focalPoint": "Charcoal oversized half sleeve framed by camel ribbed crew sleeves above olive-green cargo trousers"
+      },
+      "assessment": {
+        "points": [
+          26,
+          17,
+          18,
+          13,
+          14
+        ],
+        "note": "A dark charcoal waffle centre, light camel ribbed arm frame and olive utility base have distinct muted roles. Camel warms the palette and pockets support the relaxed shell. Three detail areas require restraint; hidden chest ribs and approximate cargo cut prevent claims of extra visible texture or precisely balanced volume. The ribbed crew is the tucked long-sleeve inner beneath the untucked oversized owned half-sleeve outer. Most torso ribs and the inner straight hem are hidden; visible inner ribs occur only on exposed sleeve areas. Collar overlap is unverified. Dimensions, fibre and personal fit are unknown.",
+        "version": "valet-fashion-v17-ribbed-colours",
+        "reviewed": "2026-12-21",
+        "reviewer": "Copilot / gpt-6.1-sol (final editorial review; delegated draft model unavailable)",
+        "evidence": "Metadata-led draft by delegated Copilot, whose model identity was unavailable. Final editorial review by Copilot / gpt-6.1-sol after reading all90 distinct authored notes and component judgments. Bounded native review covers three owner-supplied front views, one per colour, three garment-only products and all90 distinct photographic preview tiles. Camel ribbed full sleeve is explicitly owned with vertical ribs, full sleeves, crew neck and straight hem. Current canonical inventory/recipes define exact hem and layer order. Colours, rib spacing, cuffs, fabric and geometry remain approximate; fibre, dimensions, drape and personal fit are unknown. Historical olive-ribbed stays withdrawn under a different identity. Default and explicit charcoal aliases share their exact composition. AI clothing points are not personal ratings or recommendation ranks. No new dedicated editorial or wear evidence."
+      }
+    },
+    "camel-ribbed--olive-cargos--warm-sand": {
+      "recommendation": {
+        "title": "Camel ribbed crew / Warm-sand waffle outer / Olive-green cargo trousers",
+        "mood": "everyday",
+        "reason": "Held at recommendation rank 0 to preserve the existing curated edit; five-component AI editorial points are separate from personal ratings. Peach-sand waffle, pale camel ribbed arms and olive cargos make a coherent earthy composition, with the lighter upper mass above green. Close sand/camel values soften sleeve separation and may read near-matched rather than intentional; the lower boundary does more work than the arms, and most ribs are hidden.",
+        "score": 0,
+        "status": "held",
+        "principle": "Owned half-over-full order, exposed sleeve ribs and whole-palette hierarchy",
+        "focalPoint": "Warm sand oversized half sleeve framed by camel ribbed crew sleeves above olive-green cargo trousers"
+      },
+      "assessment": {
+        "points": [
+          26,
+          15,
+          18,
+          12,
+          13
+        ],
+        "note": "Peach-sand waffle, pale camel ribbed arms and olive cargos make a coherent earthy composition, with the lighter upper mass above green. Close sand/camel values soften sleeve separation and may read near-matched rather than intentional; the lower boundary does more work than the arms, and most ribs are hidden. The ribbed crew is the tucked long-sleeve inner beneath the untucked oversized owned half-sleeve outer. Most torso ribs and the inner straight hem are hidden; visible inner ribs occur only on exposed sleeve areas. Collar overlap is unverified. Dimensions, fibre and personal fit are unknown.",
+        "version": "valet-fashion-v17-ribbed-colours",
+        "reviewed": "2026-12-21",
+        "reviewer": "Copilot / gpt-6.1-sol (final editorial review; delegated draft model unavailable)",
+        "evidence": "Metadata-led draft by delegated Copilot, whose model identity was unavailable. Final editorial review by Copilot / gpt-6.1-sol after reading all90 distinct authored notes and component judgments. Bounded native review covers three owner-supplied front views, one per colour, three garment-only products and all90 distinct photographic preview tiles. Camel ribbed full sleeve is explicitly owned with vertical ribs, full sleeves, crew neck and straight hem. Current canonical inventory/recipes define exact hem and layer order. Colours, rib spacing, cuffs, fabric and geometry remain approximate; fibre, dimensions, drape and personal fit are unknown. Historical olive-ribbed stays withdrawn under a different identity. Default and explicit charcoal aliases share their exact composition. AI clothing points are not personal ratings or recommendation ranks. No new dedicated editorial or wear evidence."
+      }
+    },
+    "camel-ribbed--olive-cargos--navy-blue": {
+      "recommendation": {
+        "title": "Camel ribbed crew / Smooth dusky-blue outer / Olive-green cargo trousers",
+        "mood": "everyday",
+        "reason": "Held at recommendation rank 0 to preserve the existing curated edit; five-component AI editorial points are separate from personal ratings. Smooth dusky blue leads above olive cargos, with pale camel ribbed sleeves bridging cool torso and earthy base. Three muted fields have distinct roles and the oversized shell supports utility character. The tradeoff is greater palette complexity than camel alone, with approximate olive dye and no visible second ribbed chest.",
+        "score": 0,
+        "status": "held",
+        "principle": "Owned half-over-full order, exposed sleeve ribs and whole-palette hierarchy",
+        "focalPoint": "Dusky blue oversized half sleeve framed by camel ribbed crew sleeves above olive-green cargo trousers"
+      },
+      "assessment": {
+        "points": [
+          27,
+          17,
+          18,
+          13,
+          14
+        ],
+        "note": "Smooth dusky blue leads above olive cargos, with pale camel ribbed sleeves bridging cool torso and earthy base. Three muted fields have distinct roles and the oversized shell supports utility character. The tradeoff is greater palette complexity than camel alone, with approximate olive dye and no visible second ribbed chest. The ribbed crew is the tucked long-sleeve inner beneath the untucked oversized owned half-sleeve outer. Most torso ribs and the inner straight hem are hidden; visible inner ribs occur only on exposed sleeve areas. Collar overlap is unverified. Dimensions, fibre and personal fit are unknown.",
+        "version": "valet-fashion-v17-ribbed-colours",
+        "reviewed": "2026-12-21",
+        "reviewer": "Copilot / gpt-6.1-sol (final editorial review; delegated draft model unavailable)",
+        "evidence": "Metadata-led draft by delegated Copilot, whose model identity was unavailable. Final editorial review by Copilot / gpt-6.1-sol after reading all90 distinct authored notes and component judgments. Bounded native review covers three owner-supplied front views, one per colour, three garment-only products and all90 distinct photographic preview tiles. Camel ribbed full sleeve is explicitly owned with vertical ribs, full sleeves, crew neck and straight hem. Current canonical inventory/recipes define exact hem and layer order. Colours, rib spacing, cuffs, fabric and geometry remain approximate; fibre, dimensions, drape and personal fit are unknown. Historical olive-ribbed stays withdrawn under a different identity. Default and explicit charcoal aliases share their exact composition. AI clothing points are not personal ratings or recommendation ranks. No new dedicated editorial or wear evidence."
+      }
+    },
+    "camel-ribbed--olive-cargos--owned-deep-black-oversized-tee": {
+      "recommendation": {
+        "title": "Camel ribbed crew / Deep-black waffle outer / Olive-green cargo trousers",
+        "mood": "everyday",
+        "reason": "Held at recommendation rank 0 to preserve the existing curated edit; five-component AI editorial points are separate from personal ratings. Deep-black waffle, pale camel ribbed sleeves and olive utility trousers have a decisive hierarchy: dark shell, light warm arm frame and quieter earthy base. The layered outline has strong character without brightness. Grid, ribs and pockets also add complexity, with approximate cargo cut and concealed chest texture keeping claims bounded.",
+        "score": 0,
+        "status": "held",
+        "principle": "Owned half-over-full order, exposed sleeve ribs and whole-palette hierarchy",
+        "focalPoint": "Deep black oversized waffle T-shirt framed by camel ribbed crew sleeves above olive-green cargo trousers"
+      },
+      "assessment": {
+        "points": [
+          28,
+          18,
+          18,
+          13,
+          14
+        ],
+        "note": "Deep-black waffle, pale camel ribbed sleeves and olive utility trousers have a decisive hierarchy: dark shell, light warm arm frame and quieter earthy base. The layered outline has strong character without brightness. Grid, ribs and pockets also add complexity, with approximate cargo cut and concealed chest texture keeping claims bounded. The ribbed crew is the tucked long-sleeve inner beneath the untucked oversized owned half-sleeve outer. Most torso ribs and the inner straight hem are hidden; visible inner ribs occur only on exposed sleeve areas. Collar overlap is unverified. Dimensions, fibre and personal fit are unknown.",
+        "version": "valet-fashion-v17-ribbed-colours",
+        "reviewed": "2026-12-21",
+        "reviewer": "Copilot / gpt-6.1-sol (final editorial review; delegated draft model unavailable)",
+        "evidence": "Metadata-led draft by delegated Copilot, whose model identity was unavailable. Final editorial review by Copilot / gpt-6.1-sol after reading all90 distinct authored notes and component judgments. Bounded native review covers three owner-supplied front views, one per colour, three garment-only products and all90 distinct photographic preview tiles. Camel ribbed full sleeve is explicitly owned with vertical ribs, full sleeves, crew neck and straight hem. Current canonical inventory/recipes define exact hem and layer order. Colours, rib spacing, cuffs, fabric and geometry remain approximate; fibre, dimensions, drape and personal fit are unknown. Historical olive-ribbed stays withdrawn under a different identity. Default and explicit charcoal aliases share their exact composition. AI clothing points are not personal ratings or recommendation ranks. No new dedicated editorial or wear evidence."
+      }
+    },
+    "camel-ribbed--light-grey-jeans": {
+      "recommendation": {
+        "title": "Camel ribbed crew / Tucked single top / Light-grey plain denim",
+        "mood": "everyday",
+        "reason": "Held at recommendation rank 0 to preserve the existing curated edit; five-component AI editorial points are separate from personal ratings. Pale camel ribs and light-grey plain denim make a soft warm/cool neutral pair with a useful tucked waist. The exposed torso texture creates interest, but similar light values leave the waistband carrying much of the separation; the gentle hierarchy is underpowered for this stronger-character edit.",
+        "score": 0,
+        "status": "held",
+        "principle": "Visible rib texture, described hem and exact trouser hierarchy",
+        "focalPoint": "Camel ribbed crew torso against light-grey plain denim"
+      },
+      "assessment": {
+        "points": [
+          24,
+          11,
+          17,
+          13,
+          10
+        ],
+        "note": "Pale camel ribs and light-grey plain denim make a soft warm/cool neutral pair with a useful tucked waist. The exposed torso texture creates interest, but similar light values leave the waistband carrying much of the separation; the gentle hierarchy is underpowered for this stronger-character edit. The crew is worn alone with its straight hem tucked; torso and sleeve ribs remain exposed, but the hem edge itself is concealed. Dimensions, fibre and personal fit are unknown.",
+        "version": "valet-fashion-v17-ribbed-colours",
+        "reviewed": "2026-12-21",
+        "reviewer": "Copilot / gpt-6.1-sol (final editorial review; delegated draft model unavailable)",
+        "evidence": "Metadata-led draft by delegated Copilot, whose model identity was unavailable. Final editorial review by Copilot / gpt-6.1-sol after reading all90 distinct authored notes and component judgments. Bounded native review covers three owner-supplied front views, one per colour, three garment-only products and all90 distinct photographic preview tiles. Camel ribbed full sleeve is explicitly owned with vertical ribs, full sleeves, crew neck and straight hem. Current canonical inventory/recipes define exact hem and layer order. Colours, rib spacing, cuffs, fabric and geometry remain approximate; fibre, dimensions, drape and personal fit are unknown. Historical olive-ribbed stays withdrawn under a different identity. Default and explicit charcoal aliases share their exact composition. AI clothing points are not personal ratings or recommendation ranks. No new dedicated editorial or wear evidence."
+      }
+    },
+    "camel-ribbed--light-grey-jeans--untucked": {
+      "recommendation": {
+        "title": "Camel ribbed crew / Untucked single top / Light-grey plain denim",
+        "mood": "everyday",
+        "reason": "Held at recommendation rank 0 to preserve the existing curated edit; five-component AI editorial points are separate from personal ratings. A free pale camel hem meets light-grey plain denim at a soft warm/neutral boundary. The exposed ribbed torso adds genuine interest, but without an exposed waistband the already close light fields lack a decisive break. Unknown hanging length can further blur this gentle composition.",
+        "score": 0,
+        "status": "held",
+        "principle": "Visible rib texture, described hem and exact trouser hierarchy",
+        "focalPoint": "Camel ribbed crew torso against light-grey plain denim"
+      },
+      "assessment": {
+        "points": [
+          24,
+          10,
+          16,
+          13,
+          10
+        ],
+        "note": "A free pale camel hem meets light-grey plain denim at a soft warm/neutral boundary. The exposed ribbed torso adds genuine interest, but without an exposed waistband the already close light fields lack a decisive break. Unknown hanging length can further blur this gentle composition. The crew is worn alone with its straight hem untucked; torso and sleeve ribs remain exposed. Dimensions, fibre and personal fit are unknown.",
+        "version": "valet-fashion-v17-ribbed-colours",
+        "reviewed": "2026-12-21",
+        "reviewer": "Copilot / gpt-6.1-sol (final editorial review; delegated draft model unavailable)",
+        "evidence": "Metadata-led draft by delegated Copilot, whose model identity was unavailable. Final editorial review by Copilot / gpt-6.1-sol after reading all90 distinct authored notes and component judgments. Bounded native review covers three owner-supplied front views, one per colour, three garment-only products and all90 distinct photographic preview tiles. Camel ribbed full sleeve is explicitly owned with vertical ribs, full sleeves, crew neck and straight hem. Current canonical inventory/recipes define exact hem and layer order. Colours, rib spacing, cuffs, fabric and geometry remain approximate; fibre, dimensions, drape and personal fit are unknown. Historical olive-ribbed stays withdrawn under a different identity. Default and explicit charcoal aliases share their exact composition. AI clothing points are not personal ratings or recommendation ranks. No new dedicated editorial or wear evidence."
+      }
+    },
+    "camel-ribbed--light-grey-jeans--reference": {
+      "recommendation": {
+        "title": "Camel ribbed crew / Charcoal waffle outer / Light-grey plain denim",
+        "mood": "everyday",
+        "reason": "Held at recommendation rank 0 to preserve the existing curated edit; five-component AI editorial points are separate from personal ratings. Charcoal waffle stands between pale camel ribbed sleeves and light-grey plain denim as a dark central anchor. Warm arms keep the grey frame from feeling flat and clarify layer order. Pale arms and trousers can also bracket the torso competitively; focus is less spare than a light top on black.",
+        "score": 0,
+        "status": "held",
+        "principle": "Owned half-over-full order, exposed sleeve ribs and whole-palette hierarchy",
+        "focalPoint": "Charcoal oversized half sleeve framed by camel ribbed crew sleeves above light-grey plain denim"
+      },
+      "assessment": {
+        "points": [
+          26,
+          18,
+          18,
+          12,
+          12
+        ],
+        "note": "Charcoal waffle stands between pale camel ribbed sleeves and light-grey plain denim as a dark central anchor. Warm arms keep the grey frame from feeling flat and clarify layer order. Pale arms and trousers can also bracket the torso competitively; focus is less spare than a light top on black. The ribbed crew is the tucked long-sleeve inner beneath the untucked oversized owned half-sleeve outer. Most torso ribs and the inner straight hem are hidden; visible inner ribs occur only on exposed sleeve areas. Collar overlap is unverified. Dimensions, fibre and personal fit are unknown.",
+        "version": "valet-fashion-v17-ribbed-colours",
+        "reviewed": "2026-12-21",
+        "reviewer": "Copilot / gpt-6.1-sol (final editorial review; delegated draft model unavailable)",
+        "evidence": "Metadata-led draft by delegated Copilot, whose model identity was unavailable. Final editorial review by Copilot / gpt-6.1-sol after reading all90 distinct authored notes and component judgments. Bounded native review covers three owner-supplied front views, one per colour, three garment-only products and all90 distinct photographic preview tiles. Camel ribbed full sleeve is explicitly owned with vertical ribs, full sleeves, crew neck and straight hem. Current canonical inventory/recipes define exact hem and layer order. Colours, rib spacing, cuffs, fabric and geometry remain approximate; fibre, dimensions, drape and personal fit are unknown. Historical olive-ribbed stays withdrawn under a different identity. Default and explicit charcoal aliases share their exact composition. AI clothing points are not personal ratings or recommendation ranks. No new dedicated editorial or wear evidence."
+      }
+    },
+    "camel-ribbed--light-grey-jeans--charcoal": {
+      "recommendation": {
+        "title": "Camel ribbed crew / Charcoal waffle outer / Light-grey plain denim",
+        "mood": "everyday",
+        "reason": "Held at recommendation rank 0 to preserve the existing curated edit; five-component AI editorial points are separate from personal ratings. Charcoal waffle stands between pale camel ribbed sleeves and light-grey plain denim as a dark central anchor. Warm arms keep the grey frame from feeling flat and clarify layer order. Pale arms and trousers can also bracket the torso competitively; focus is less spare than a light top on black.",
+        "score": 0,
+        "status": "held",
+        "principle": "Owned half-over-full order, exposed sleeve ribs and whole-palette hierarchy",
+        "focalPoint": "Charcoal oversized half sleeve framed by camel ribbed crew sleeves above light-grey plain denim"
+      },
+      "assessment": {
+        "points": [
+          26,
+          18,
+          18,
+          12,
+          12
+        ],
+        "note": "Charcoal waffle stands between pale camel ribbed sleeves and light-grey plain denim as a dark central anchor. Warm arms keep the grey frame from feeling flat and clarify layer order. Pale arms and trousers can also bracket the torso competitively; focus is less spare than a light top on black. The ribbed crew is the tucked long-sleeve inner beneath the untucked oversized owned half-sleeve outer. Most torso ribs and the inner straight hem are hidden; visible inner ribs occur only on exposed sleeve areas. Collar overlap is unverified. Dimensions, fibre and personal fit are unknown.",
+        "version": "valet-fashion-v17-ribbed-colours",
+        "reviewed": "2026-12-21",
+        "reviewer": "Copilot / gpt-6.1-sol (final editorial review; delegated draft model unavailable)",
+        "evidence": "Metadata-led draft by delegated Copilot, whose model identity was unavailable. Final editorial review by Copilot / gpt-6.1-sol after reading all90 distinct authored notes and component judgments. Bounded native review covers three owner-supplied front views, one per colour, three garment-only products and all90 distinct photographic preview tiles. Camel ribbed full sleeve is explicitly owned with vertical ribs, full sleeves, crew neck and straight hem. Current canonical inventory/recipes define exact hem and layer order. Colours, rib spacing, cuffs, fabric and geometry remain approximate; fibre, dimensions, drape and personal fit are unknown. Historical olive-ribbed stays withdrawn under a different identity. Default and explicit charcoal aliases share their exact composition. AI clothing points are not personal ratings or recommendation ranks. No new dedicated editorial or wear evidence."
+      }
+    },
+    "camel-ribbed--light-grey-jeans--warm-sand": {
+      "recommendation": {
+        "title": "Camel ribbed crew / Warm-sand waffle outer / Light-grey plain denim",
+        "mood": "everyday",
+        "reason": "Held at recommendation rank 0 to preserve the existing curated edit; five-component AI editorial points are separate from personal ratings. Warm-sand waffle, pale camel ribbed sleeves and light-grey plain denim form a coherent but very pale muted palette. Grid and exposed ribs offer material interest, but broad fields have little value separation or decisive focus. Concealed chest texture cannot rescue this gentler, less resolved hierarchy.",
+        "score": 0,
+        "status": "held",
+        "principle": "Owned half-over-full order, exposed sleeve ribs and whole-palette hierarchy",
+        "focalPoint": "Warm sand oversized half sleeve framed by camel ribbed crew sleeves above light-grey plain denim"
+      },
+      "assessment": {
+        "points": [
+          23,
+          9,
+          17,
+          11,
+          9
+        ],
+        "note": "Warm-sand waffle, pale camel ribbed sleeves and light-grey plain denim form a coherent but very pale muted palette. Grid and exposed ribs offer material interest, but broad fields have little value separation or decisive focus. Concealed chest texture cannot rescue this gentler, less resolved hierarchy. The ribbed crew is the tucked long-sleeve inner beneath the untucked oversized owned half-sleeve outer. Most torso ribs and the inner straight hem are hidden; visible inner ribs occur only on exposed sleeve areas. Collar overlap is unverified. Dimensions, fibre and personal fit are unknown.",
+        "version": "valet-fashion-v17-ribbed-colours",
+        "reviewed": "2026-12-21",
+        "reviewer": "Copilot / gpt-6.1-sol (final editorial review; delegated draft model unavailable)",
+        "evidence": "Metadata-led draft by delegated Copilot, whose model identity was unavailable. Final editorial review by Copilot / gpt-6.1-sol after reading all90 distinct authored notes and component judgments. Bounded native review covers three owner-supplied front views, one per colour, three garment-only products and all90 distinct photographic preview tiles. Camel ribbed full sleeve is explicitly owned with vertical ribs, full sleeves, crew neck and straight hem. Current canonical inventory/recipes define exact hem and layer order. Colours, rib spacing, cuffs, fabric and geometry remain approximate; fibre, dimensions, drape and personal fit are unknown. Historical olive-ribbed stays withdrawn under a different identity. Default and explicit charcoal aliases share their exact composition. AI clothing points are not personal ratings or recommendation ranks. No new dedicated editorial or wear evidence."
+      }
+    },
+    "camel-ribbed--light-grey-jeans--navy-blue": {
+      "recommendation": {
+        "title": "Camel ribbed crew / Smooth dusky-blue outer / Light-grey plain denim",
+        "mood": "everyday",
+        "reason": "Held at recommendation rank 0 to preserve the existing curated edit; five-component AI editorial points are separate from personal ratings. Smooth dusky blue becomes a darker central focus between pale camel ribbed sleeves and light-grey plain denim. Warm arms distinguish the pairing and smooth/rib surface contrast is economical. Two pale supporting areas can split attention around the torso, however, while approximate denim cut limits silhouette certainty.",
+        "score": 0,
+        "status": "held",
+        "principle": "Owned half-over-full order, exposed sleeve ribs and whole-palette hierarchy",
+        "focalPoint": "Dusky blue oversized half sleeve framed by camel ribbed crew sleeves above light-grey plain denim"
+      },
+      "assessment": {
+        "points": [
+          26,
+          16,
+          18,
+          13,
+          12
+        ],
+        "note": "Smooth dusky blue becomes a darker central focus between pale camel ribbed sleeves and light-grey plain denim. Warm arms distinguish the pairing and smooth/rib surface contrast is economical. Two pale supporting areas can split attention around the torso, however, while approximate denim cut limits silhouette certainty. The ribbed crew is the tucked long-sleeve inner beneath the untucked oversized owned half-sleeve outer. Most torso ribs and the inner straight hem are hidden; visible inner ribs occur only on exposed sleeve areas. Collar overlap is unverified. Dimensions, fibre and personal fit are unknown.",
+        "version": "valet-fashion-v17-ribbed-colours",
+        "reviewed": "2026-12-21",
+        "reviewer": "Copilot / gpt-6.1-sol (final editorial review; delegated draft model unavailable)",
+        "evidence": "Metadata-led draft by delegated Copilot, whose model identity was unavailable. Final editorial review by Copilot / gpt-6.1-sol after reading all90 distinct authored notes and component judgments. Bounded native review covers three owner-supplied front views, one per colour, three garment-only products and all90 distinct photographic preview tiles. Camel ribbed full sleeve is explicitly owned with vertical ribs, full sleeves, crew neck and straight hem. Current canonical inventory/recipes define exact hem and layer order. Colours, rib spacing, cuffs, fabric and geometry remain approximate; fibre, dimensions, drape and personal fit are unknown. Historical olive-ribbed stays withdrawn under a different identity. Default and explicit charcoal aliases share their exact composition. AI clothing points are not personal ratings or recommendation ranks. No new dedicated editorial or wear evidence."
+      }
+    },
+    "camel-ribbed--light-grey-jeans--owned-deep-black-oversized-tee": {
+      "recommendation": {
+        "title": "Camel ribbed crew / Deep-black waffle outer / Light-grey plain denim",
+        "mood": "everyday",
+        "reason": "Held at recommendation rank 0 to preserve the existing curated edit; five-component AI editorial points are separate from personal ratings. Deep-black waffle is anchored between light-grey plain denim and pale camel ribbed sleeves. A warm arm frame clarifies the layers while a neutral base limits hue competition. Pale supporting fields can bracket the torso theatrically rather than sparely; only exposed sleeve ribs count and actual proportions are unknown.",
+        "score": 0,
+        "status": "held",
+        "principle": "Owned half-over-full order, exposed sleeve ribs and whole-palette hierarchy",
+        "focalPoint": "Deep black oversized waffle T-shirt framed by camel ribbed crew sleeves above light-grey plain denim"
+      },
+      "assessment": {
+        "points": [
+          27,
+          18,
+          18,
+          13,
+          12
+        ],
+        "note": "Deep-black waffle is anchored between light-grey plain denim and pale camel ribbed sleeves. A warm arm frame clarifies the layers while a neutral base limits hue competition. Pale supporting fields can bracket the torso theatrically rather than sparely; only exposed sleeve ribs count and actual proportions are unknown. The ribbed crew is the tucked long-sleeve inner beneath the untucked oversized owned half-sleeve outer. Most torso ribs and the inner straight hem are hidden; visible inner ribs occur only on exposed sleeve areas. Collar overlap is unverified. Dimensions, fibre and personal fit are unknown.",
+        "version": "valet-fashion-v17-ribbed-colours",
+        "reviewed": "2026-12-21",
+        "reviewer": "Copilot / gpt-6.1-sol (final editorial review; delegated draft model unavailable)",
+        "evidence": "Metadata-led draft by delegated Copilot, whose model identity was unavailable. Final editorial review by Copilot / gpt-6.1-sol after reading all90 distinct authored notes and component judgments. Bounded native review covers three owner-supplied front views, one per colour, three garment-only products and all90 distinct photographic preview tiles. Camel ribbed full sleeve is explicitly owned with vertical ribs, full sleeves, crew neck and straight hem. Current canonical inventory/recipes define exact hem and layer order. Colours, rib spacing, cuffs, fabric and geometry remain approximate; fibre, dimensions, drape and personal fit are unknown. Historical olive-ribbed stays withdrawn under a different identity. Default and explicit charcoal aliases share their exact composition. AI clothing points are not personal ratings or recommendation ranks. No new dedicated editorial or wear evidence."
+      }
+    }
+  }
+}

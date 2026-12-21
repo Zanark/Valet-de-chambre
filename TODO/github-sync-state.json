@@ -560,6 +560,13 @@
       "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhTkLXI",
       "bodyHash": "be6d2faf96e86051ad10db98cb3f731507982dd57a17ceeb8ba39c9e44c657f0",
       "status": "In Progress"
+    },
+    "83_RIBBED_COLOUR_ACTIONS_BATCH.todo": {
+      "issue": "https://github.com/Zanark/Valet-de-chambre/issues/82",
+      "number": 82,
+      "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhTks38",
+      "bodyHash": "2ef606a557c0c102399562bc3ce1ebfa3424df9c10963e3635a8e4d8f782fd81",
+      "status": "In Progress"
     }
   },
   "project": {

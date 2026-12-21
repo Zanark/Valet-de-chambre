@@ -1,0 +1,915 @@
+{
+  "schemaVersion": 1,
+  "mode": "add",
+  "garment": {
+    "id": "charcoal-ribbed",
+    "name": "Charcoal ribbed full sleeve",
+    "category": "top",
+    "color": "#484a49",
+    "family": "charcoal",
+    "detail": "Vertical rib texture, not waffle; full sleeves; round crew neck; straight hem. Size, fibre, dimensions and personal fit unknown.",
+    "size": null,
+    "model": "long-sleeve",
+    "texture": "vertical-rib",
+    "neckline": "crew"
+  },
+  "ownership": {
+    "confirmed": true,
+    "evidence": "Owner explicitly requests this charcoal ribbed full sleeve among three new owned colours, supplying five commercial reference views per colour. Size is not confirmed. Olive-green-ribbed is a new confirmed identity, not restoration of the earlier inferred and withdrawn olive-ribbed."
+  },
+  "publicSafe": true,
+  "sessionId": "35878f05-4b2c-4ea9-9b25-2670919ad3b3",
+  "product": {
+    "path": "onboarding/requests/charcoal-ribbed/product.png",
+    "sha256": "c5e5533b2db7e38f9aea15514b1f6c967ff0bc3821e95ea611bbdd8c9ed09509",
+    "provenance": "Colour-only derivative of existing public-safe generated grey-ribbed transparent product, source sha256:69e1bd5704952e1bedacb6cc5263f2663a69de5d11d8d6754c79c70f44d33497. Linear-light recolouring preserves its alpha, silhouette, visible vertical-rib shading and folds. Approximate colour, rib spacing and cut; not a new AI generation, a model crop or a photograph of the actual owned garment. No commercial references or people included."
+  },
+  "review": {
+    "reviewer": "Copilot / gpt-6.1-sol",
+    "reviewed": "2026-12-21",
+    "notes": "Copilot inspected the native600x800 charcoal-ribbed product, all three product editions and all30 distinct previews on its complete labelled sheet. Bounded owner-reference review is one native front view per colour, not all15 supplied views. The garment-only product retains vertical rib shading, full sleeves, crew neck and straight hem; its colour, rib spacing, cuffs and cut remain approximate derivatives of grey-ribbed, not an actual owned-garment photograph. Standalone tucked and untucked compositions and all four supported owned outers across five bottoms were inspected. Sleeve/outer order and trouser colours remain legible; close charcoal layers intentionally have low separation. Reused model poses and approximate base cloth are photographic colour previews, not dedicated editorials, personal fit or owner appearance acceptance. Source commercial model photographs, accessories and personal ratings are not published or created. Five default-charcoal aliases give35 exact recipe keys.",
+    "outputs": {
+      "opaque": "0ec2daa852ffb873cf777e1c94c3a0824791cc8a07fbfacb689b06407cd64f0f",
+      "transparent": "ed2255269aebdbc7a355af862446adfc24af29139adf23eba379a25482c29aed",
+      "outlined": "0b734d32f3dfd38f2583ecca55abf0f1af878a2d6186deb4997e3f29f5bf8226",
+      "templates": "bdd6786c86e2974d85922f22f1ea267416d5f015ce301af7f1e53126b27564ef"
+    }
+  },
+  "compositions": {
+    "charcoal-ribbed--blue-jeans": {
+      "recommendation": {
+        "title": "Charcoal ribbed crew / Tucked single top / Washed blue jeans",
+        "mood": "everyday",
+        "reason": "Held at recommendation rank 0 to preserve the existing curated edit; five-component AI editorial points are separate from personal ratings. Charcoal torso ribs sit darker than washed-blue wide legs, and the tucked waistband gives vertical texture a clear end. This adds material interest absent from smooth charcoal, but neutral restraint and a dark-over-blue torso remain less aligned with the owner's light-top emphasis.",
+        "score": 0,
+        "status": "held",
+        "principle": "Visible rib texture, described hem and exact trouser hierarchy",
+        "focalPoint": "Charcoal ribbed crew torso against washed blue jeans"
+      },
+      "assessment": {
+        "points": [
+          24,
+          15,
+          17,
+          13,
+          11
+        ],
+        "note": "Charcoal torso ribs sit darker than washed-blue wide legs, and the tucked waistband gives vertical texture a clear end. This adds material interest absent from smooth charcoal, but neutral restraint and a dark-over-blue torso remain less aligned with the owner's light-top emphasis. The crew is worn alone with its straight hem tucked; torso and sleeve ribs remain exposed, but the hem edge itself is concealed. Dimensions, fibre and personal fit are unknown.",
+        "version": "valet-fashion-v17-ribbed-colours",
+        "reviewed": "2026-12-21",
+        "reviewer": "Copilot / gpt-6.1-sol (final editorial review; delegated draft model unavailable)",
+        "evidence": "Metadata-led draft by delegated Copilot, whose model identity was unavailable. Final editorial review by Copilot / gpt-6.1-sol after reading all90 distinct authored notes and component judgments. Bounded native review covers three owner-supplied front views, one per colour, three garment-only products and all90 distinct photographic preview tiles. Charcoal ribbed full sleeve is explicitly owned with vertical ribs, full sleeves, crew neck and straight hem. Current canonical inventory/recipes define exact hem and layer order. Colours, rib spacing, cuffs, fabric and geometry remain approximate; fibre, dimensions, drape and personal fit are unknown. Historical olive-ribbed stays withdrawn under a different identity. Default and explicit charcoal aliases share their exact composition. AI clothing points are not personal ratings or recommendation ranks. No new dedicated editorial or wear evidence."
+      }
+    },
+    "charcoal-ribbed--blue-jeans--untucked": {
+      "recommendation": {
+        "title": "Charcoal ribbed crew / Untucked single top / Washed blue jeans",
+        "mood": "everyday",
+        "reason": "Held at recommendation rank 0 to preserve the existing curated edit; five-component AI editorial points are separate from personal ratings. A free straight charcoal hem over washed-blue wide legs keeps the ribbed torso exposed and the two-piece outline easy. Material direction improves on smooth charcoal, but waist articulation softens beside broad legs and the dominant dark-over-blue arrangement remains a reservation in this edit.",
+        "score": 0,
+        "status": "held",
+        "principle": "Visible rib texture, described hem and exact trouser hierarchy",
+        "focalPoint": "Charcoal ribbed crew torso against washed blue jeans"
+      },
+      "assessment": {
+        "points": [
+          24,
+          15,
+          16,
+          13,
+          11
+        ],
+        "note": "A free straight charcoal hem over washed-blue wide legs keeps the ribbed torso exposed and the two-piece outline easy. Material direction improves on smooth charcoal, but waist articulation softens beside broad legs and the dominant dark-over-blue arrangement remains a reservation in this edit. The crew is worn alone with its straight hem untucked; torso and sleeve ribs remain exposed. Dimensions, fibre and personal fit are unknown.",
+        "version": "valet-fashion-v17-ribbed-colours",
+        "reviewed": "2026-12-21",
+        "reviewer": "Copilot / gpt-6.1-sol (final editorial review; delegated draft model unavailable)",
+        "evidence": "Metadata-led draft by delegated Copilot, whose model identity was unavailable. Final editorial review by Copilot / gpt-6.1-sol after reading all90 distinct authored notes and component judgments. Bounded native review covers three owner-supplied front views, one per colour, three garment-only products and all90 distinct photographic preview tiles. Charcoal ribbed full sleeve is explicitly owned with vertical ribs, full sleeves, crew neck and straight hem. Current canonical inventory/recipes define exact hem and layer order. Colours, rib spacing, cuffs, fabric and geometry remain approximate; fibre, dimensions, drape and personal fit are unknown. Historical olive-ribbed stays withdrawn under a different identity. Default and explicit charcoal aliases share their exact composition. AI clothing points are not personal ratings or recommendation ranks. No new dedicated editorial or wear evidence."
+      }
+    },
+    "charcoal-ribbed--blue-jeans--reference": {
+      "recommendation": {
+        "title": "Charcoal ribbed crew / Charcoal waffle outer / Washed blue jeans",
+        "mood": "everyday",
+        "reason": "Held at recommendation rank 0 to preserve the existing curated edit; five-component AI editorial points are separate from personal ratings. Charcoal waffle and nearly matching charcoal ribbed sleeves make a single dark upper field above washed-blue wide legs. Grid-to-rib change gives some interest, but hides most inner texture and leaves weak arm separation. More clothing does not automatically improve the full-torso ribbed single or its dark-over-blue reservation.",
+        "score": 0,
+        "status": "held",
+        "principle": "Owned half-over-full order, exposed sleeve ribs and whole-palette hierarchy",
+        "focalPoint": "Charcoal oversized half sleeve framed by charcoal ribbed crew sleeves above washed blue jeans"
+      },
+      "assessment": {
+        "points": [
+          21,
+          12,
+          17,
+          11,
+          10
+        ],
+        "note": "Charcoal waffle and nearly matching charcoal ribbed sleeves make a single dark upper field above washed-blue wide legs. Grid-to-rib change gives some interest, but hides most inner texture and leaves weak arm separation. More clothing does not automatically improve the full-torso ribbed single or its dark-over-blue reservation. The ribbed crew is the tucked long-sleeve inner beneath the untucked oversized owned half-sleeve outer. Most torso ribs and the inner straight hem are hidden; visible inner ribs occur only on exposed sleeve areas. Collar overlap is unverified. Dimensions, fibre and personal fit are unknown.",
+        "version": "valet-fashion-v17-ribbed-colours",
+        "reviewed": "2026-12-21",
+        "reviewer": "Copilot / gpt-6.1-sol (final editorial review; delegated draft model unavailable)",
+        "evidence": "Metadata-led draft by delegated Copilot, whose model identity was unavailable. Final editorial review by Copilot / gpt-6.1-sol after reading all90 distinct authored notes and component judgments. Bounded native review covers three owner-supplied front views, one per colour, three garment-only products and all90 distinct photographic preview tiles. Charcoal ribbed full sleeve is explicitly owned with vertical ribs, full sleeves, crew neck and straight hem. Current canonical inventory/recipes define exact hem and layer order. Colours, rib spacing, cuffs, fabric and geometry remain approximate; fibre, dimensions, drape and personal fit are unknown. Historical olive-ribbed stays withdrawn under a different identity. Default and explicit charcoal aliases share their exact composition. AI clothing points are not personal ratings or recommendation ranks. No new dedicated editorial or wear evidence."
+      }
+    },
+    "charcoal-ribbed--blue-jeans--charcoal": {
+      "recommendation": {
+        "title": "Charcoal ribbed crew / Charcoal waffle outer / Washed blue jeans",
+        "mood": "everyday",
+        "reason": "Held at recommendation rank 0 to preserve the existing curated edit; five-component AI editorial points are separate from personal ratings. Charcoal waffle and nearly matching charcoal ribbed sleeves make a single dark upper field above washed-blue wide legs. Grid-to-rib change gives some interest, but hides most inner texture and leaves weak arm separation. More clothing does not automatically improve the full-torso ribbed single or its dark-over-blue reservation.",
+        "score": 0,
+        "status": "held",
+        "principle": "Owned half-over-full order, exposed sleeve ribs and whole-palette hierarchy",
+        "focalPoint": "Charcoal oversized half sleeve framed by charcoal ribbed crew sleeves above washed blue jeans"
+      },
+      "assessment": {
+        "points": [
+          21,
+          12,
+          17,
+          11,
+          10
+        ],
+        "note": "Charcoal waffle and nearly matching charcoal ribbed sleeves make a single dark upper field above washed-blue wide legs. Grid-to-rib change gives some interest, but hides most inner texture and leaves weak arm separation. More clothing does not automatically improve the full-torso ribbed single or its dark-over-blue reservation. The ribbed crew is the tucked long-sleeve inner beneath the untucked oversized owned half-sleeve outer. Most torso ribs and the inner straight hem are hidden; visible inner ribs occur only on exposed sleeve areas. Collar overlap is unverified. Dimensions, fibre and personal fit are unknown.",
+        "version": "valet-fashion-v17-ribbed-colours",
+        "reviewed": "2026-12-21",
+        "reviewer": "Copilot / gpt-6.1-sol (final editorial review; delegated draft model unavailable)",
+        "evidence": "Metadata-led draft by delegated Copilot, whose model identity was unavailable. Final editorial review by Copilot / gpt-6.1-sol after reading all90 distinct authored notes and component judgments. Bounded native review covers three owner-supplied front views, one per colour, three garment-only products and all90 distinct photographic preview tiles. Charcoal ribbed full sleeve is explicitly owned with vertical ribs, full sleeves, crew neck and straight hem. Current canonical inventory/recipes define exact hem and layer order. Colours, rib spacing, cuffs, fabric and geometry remain approximate; fibre, dimensions, drape and personal fit are unknown. Historical olive-ribbed stays withdrawn under a different identity. Default and explicit charcoal aliases share their exact composition. AI clothing points are not personal ratings or recommendation ranks. No new dedicated editorial or wear evidence."
+      }
+    },
+    "charcoal-ribbed--blue-jeans--warm-sand": {
+      "recommendation": {
+        "title": "Charcoal ribbed crew / Warm-sand waffle outer / Washed blue jeans",
+        "mood": "everyday",
+        "reason": "Held at recommendation rank 0 to preserve the existing curated edit; five-component AI editorial points are separate from personal ratings. Warm peach-sand waffle becomes the light torso over dark charcoal ribbed forearms and washed-blue wide legs. This reveals sleeve order and serves the light-over-blue preference. Extra layers add unknown bulk, however; torso grid and arm ribs should support sand, not count as two fully exposed textured fronts.",
+        "score": 0,
+        "status": "held",
+        "principle": "Owned half-over-full order, exposed sleeve ribs and whole-palette hierarchy",
+        "focalPoint": "Warm sand oversized half sleeve framed by charcoal ribbed crew sleeves above washed blue jeans"
+      },
+      "assessment": {
+        "points": [
+          27,
+          17,
+          18,
+          13,
+          13
+        ],
+        "note": "Warm peach-sand waffle becomes the light torso over dark charcoal ribbed forearms and washed-blue wide legs. This reveals sleeve order and serves the light-over-blue preference. Extra layers add unknown bulk, however; torso grid and arm ribs should support sand, not count as two fully exposed textured fronts. The ribbed crew is the tucked long-sleeve inner beneath the untucked oversized owned half-sleeve outer. Most torso ribs and the inner straight hem are hidden; visible inner ribs occur only on exposed sleeve areas. Collar overlap is unverified. Dimensions, fibre and personal fit are unknown.",
+        "version": "valet-fashion-v17-ribbed-colours",
+        "reviewed": "2026-12-21",
+        "reviewer": "Copilot / gpt-6.1-sol (final editorial review; delegated draft model unavailable)",
+        "evidence": "Metadata-led draft by delegated Copilot, whose model identity was unavailable. Final editorial review by Copilot / gpt-6.1-sol after reading all90 distinct authored notes and component judgments. Bounded native review covers three owner-supplied front views, one per colour, three garment-only products and all90 distinct photographic preview tiles. Charcoal ribbed full sleeve is explicitly owned with vertical ribs, full sleeves, crew neck and straight hem. Current canonical inventory/recipes define exact hem and layer order. Colours, rib spacing, cuffs, fabric and geometry remain approximate; fibre, dimensions, drape and personal fit are unknown. Historical olive-ribbed stays withdrawn under a different identity. Default and explicit charcoal aliases share their exact composition. AI clothing points are not personal ratings or recommendation ranks. No new dedicated editorial or wear evidence."
+      }
+    },
+    "charcoal-ribbed--blue-jeans--navy-blue": {
+      "recommendation": {
+        "title": "Charcoal ribbed crew / Smooth dusky-blue outer / Washed blue jeans",
+        "mood": "everyday",
+        "reason": "Held at recommendation rank 0 to preserve the existing curated edit; five-component AI editorial points are separate from personal ratings. Smooth dusky blue and washed-blue wide-leg denim frame charcoal ribbed forearms in a muted cool palette. Smooth chest against exposed ribs gives a material rationale. Slate blue and charcoal remain close-dark, however, and the dark-over-denim torso is less aligned with the lighter-torso preference than sand.",
+        "score": 0,
+        "status": "held",
+        "principle": "Owned half-over-full order, exposed sleeve ribs and whole-palette hierarchy",
+        "focalPoint": "Dusky blue oversized half sleeve framed by charcoal ribbed crew sleeves above washed blue jeans"
+      },
+      "assessment": {
+        "points": [
+          23,
+          13,
+          18,
+          12,
+          11
+        ],
+        "note": "Smooth dusky blue and washed-blue wide-leg denim frame charcoal ribbed forearms in a muted cool palette. Smooth chest against exposed ribs gives a material rationale. Slate blue and charcoal remain close-dark, however, and the dark-over-denim torso is less aligned with the lighter-torso preference than sand. The ribbed crew is the tucked long-sleeve inner beneath the untucked oversized owned half-sleeve outer. Most torso ribs and the inner straight hem are hidden; visible inner ribs occur only on exposed sleeve areas. Collar overlap is unverified. Dimensions, fibre and personal fit are unknown.",
+        "version": "valet-fashion-v17-ribbed-colours",
+        "reviewed": "2026-12-21",
+        "reviewer": "Copilot / gpt-6.1-sol (final editorial review; delegated draft model unavailable)",
+        "evidence": "Metadata-led draft by delegated Copilot, whose model identity was unavailable. Final editorial review by Copilot / gpt-6.1-sol after reading all90 distinct authored notes and component judgments. Bounded native review covers three owner-supplied front views, one per colour, three garment-only products and all90 distinct photographic preview tiles. Charcoal ribbed full sleeve is explicitly owned with vertical ribs, full sleeves, crew neck and straight hem. Current canonical inventory/recipes define exact hem and layer order. Colours, rib spacing, cuffs, fabric and geometry remain approximate; fibre, dimensions, drape and personal fit are unknown. Historical olive-ribbed stays withdrawn under a different identity. Default and explicit charcoal aliases share their exact composition. AI clothing points are not personal ratings or recommendation ranks. No new dedicated editorial or wear evidence."
+      }
+    },
+    "charcoal-ribbed--blue-jeans--owned-deep-black-oversized-tee": {
+      "recommendation": {
+        "title": "Charcoal ribbed crew / Deep-black waffle outer / Washed blue jeans",
+        "mood": "everyday",
+        "reason": "Held at recommendation rank 0 to preserve the existing curated edit; five-component AI editorial points are separate from personal ratings. Deep-black waffle is darker than charcoal ribbed sleeves above washed-blue wide legs, explaining the sleeve frame more clearly than charcoal over charcoal. Limited grid/rib variety adds character, but the torso stays dark-led over blue and most ribs are covered rather than doubling visible texture.",
+        "score": 0,
+        "status": "held",
+        "principle": "Owned half-over-full order, exposed sleeve ribs and whole-palette hierarchy",
+        "focalPoint": "Deep black oversized waffle T-shirt framed by charcoal ribbed crew sleeves above washed blue jeans"
+      },
+      "assessment": {
+        "points": [
+          24,
+          15,
+          18,
+          13,
+          12
+        ],
+        "note": "Deep-black waffle is darker than charcoal ribbed sleeves above washed-blue wide legs, explaining the sleeve frame more clearly than charcoal over charcoal. Limited grid/rib variety adds character, but the torso stays dark-led over blue and most ribs are covered rather than doubling visible texture. The ribbed crew is the tucked long-sleeve inner beneath the untucked oversized owned half-sleeve outer. Most torso ribs and the inner straight hem are hidden; visible inner ribs occur only on exposed sleeve areas. Collar overlap is unverified. Dimensions, fibre and personal fit are unknown.",
+        "version": "valet-fashion-v17-ribbed-colours",
+        "reviewed": "2026-12-21",
+        "reviewer": "Copilot / gpt-6.1-sol (final editorial review; delegated draft model unavailable)",
+        "evidence": "Metadata-led draft by delegated Copilot, whose model identity was unavailable. Final editorial review by Copilot / gpt-6.1-sol after reading all90 distinct authored notes and component judgments. Bounded native review covers three owner-supplied front views, one per colour, three garment-only products and all90 distinct photographic preview tiles. Charcoal ribbed full sleeve is explicitly owned with vertical ribs, full sleeves, crew neck and straight hem. Current canonical inventory/recipes define exact hem and layer order. Colours, rib spacing, cuffs, fabric and geometry remain approximate; fibre, dimensions, drape and personal fit are unknown. Historical olive-ribbed stays withdrawn under a different identity. Default and explicit charcoal aliases share their exact composition. AI clothing points are not personal ratings or recommendation ranks. No new dedicated editorial or wear evidence."
+      }
+    },
+    "charcoal-ribbed--black-cargos": {
+      "recommendation": {
+        "title": "Charcoal ribbed crew / Tucked single top / Black cargo trousers",
+        "mood": "everyday",
+        "reason": "Held at recommendation rank 0 to preserve the existing curated edit; five-component AI editorial points are separate from personal ratings. Charcoal ribs above black straight-leg cargos sustain a deliberate textured dark pairing. Tucking separates upper and lower masses and leaves the ribbed chest visible. Close values still limit graphic hierarchy; pockets and ribs add utility interest without becoming a light or coloured accent.",
+        "score": 0,
+        "status": "held",
+        "principle": "Visible rib texture, described hem and exact trouser hierarchy",
+        "focalPoint": "Charcoal ribbed crew torso against black cargo trousers"
+      },
+      "assessment": {
+        "points": [
+          24,
+          12,
+          17,
+          14,
+          12
+        ],
+        "note": "Charcoal ribs above black straight-leg cargos sustain a deliberate textured dark pairing. Tucking separates upper and lower masses and leaves the ribbed chest visible. Close values still limit graphic hierarchy; pockets and ribs add utility interest without becoming a light or coloured accent. The crew is worn alone with its straight hem tucked; torso and sleeve ribs remain exposed, but the hem edge itself is concealed. Dimensions, fibre and personal fit are unknown.",
+        "version": "valet-fashion-v17-ribbed-colours",
+        "reviewed": "2026-12-21",
+        "reviewer": "Copilot / gpt-6.1-sol (final editorial review; delegated draft model unavailable)",
+        "evidence": "Metadata-led draft by delegated Copilot, whose model identity was unavailable. Final editorial review by Copilot / gpt-6.1-sol after reading all90 distinct authored notes and component judgments. Bounded native review covers three owner-supplied front views, one per colour, three garment-only products and all90 distinct photographic preview tiles. Charcoal ribbed full sleeve is explicitly owned with vertical ribs, full sleeves, crew neck and straight hem. Current canonical inventory/recipes define exact hem and layer order. Colours, rib spacing, cuffs, fabric and geometry remain approximate; fibre, dimensions, drape and personal fit are unknown. Historical olive-ribbed stays withdrawn under a different identity. Default and explicit charcoal aliases share their exact composition. AI clothing points are not personal ratings or recommendation ranks. No new dedicated editorial or wear evidence."
+      }
+    },
+    "charcoal-ribbed--black-cargos--untucked": {
+      "recommendation": {
+        "title": "Charcoal ribbed crew / Untucked single top / Black cargo trousers",
+        "mood": "everyday",
+        "reason": "Held at recommendation rank 0 to preserve the existing curated edit; five-component AI editorial points are separate from personal ratings. The untucked charcoal ribbed crew gives black straight-leg cargos a texture-led utility partner. Torso ribs and lower pockets have distinct roles. The hanging dark hem is less legible than the tucked waistband and can overlap pocket detail; texture does not manufacture graphic contrast.",
+        "score": 0,
+        "status": "held",
+        "principle": "Visible rib texture, described hem and exact trouser hierarchy",
+        "focalPoint": "Charcoal ribbed crew torso against black cargo trousers"
+      },
+      "assessment": {
+        "points": [
+          24,
+          11,
+          17,
+          14,
+          12
+        ],
+        "note": "The untucked charcoal ribbed crew gives black straight-leg cargos a texture-led utility partner. Torso ribs and lower pockets have distinct roles. The hanging dark hem is less legible than the tucked waistband and can overlap pocket detail; texture does not manufacture graphic contrast. The crew is worn alone with its straight hem untucked; torso and sleeve ribs remain exposed. Dimensions, fibre and personal fit are unknown.",
+        "version": "valet-fashion-v17-ribbed-colours",
+        "reviewed": "2026-12-21",
+        "reviewer": "Copilot / gpt-6.1-sol (final editorial review; delegated draft model unavailable)",
+        "evidence": "Metadata-led draft by delegated Copilot, whose model identity was unavailable. Final editorial review by Copilot / gpt-6.1-sol after reading all90 distinct authored notes and component judgments. Bounded native review covers three owner-supplied front views, one per colour, three garment-only products and all90 distinct photographic preview tiles. Charcoal ribbed full sleeve is explicitly owned with vertical ribs, full sleeves, crew neck and straight hem. Current canonical inventory/recipes define exact hem and layer order. Colours, rib spacing, cuffs, fabric and geometry remain approximate; fibre, dimensions, drape and personal fit are unknown. Historical olive-ribbed stays withdrawn under a different identity. Default and explicit charcoal aliases share their exact composition. AI clothing points are not personal ratings or recommendation ranks. No new dedicated editorial or wear evidence."
+      }
+    },
+    "charcoal-ribbed--black-cargos--reference": {
+      "recommendation": {
+        "title": "Charcoal ribbed crew / Charcoal waffle outer / Black cargo trousers",
+        "mood": "everyday",
+        "reason": "Held at recommendation rank 0 to preserve the existing curated edit; five-component AI editorial points are separate from personal ratings. Charcoal waffle over charcoal ribbed forearms and black straight-leg cargos has coherent utility construction. The half-sleeve outline explains the order, but same-depth torso and arms suppress the reason for layering and black gives little hem relief. Covered chest ribs cannot rescue the compressed dark hierarchy.",
+        "score": 0,
+        "status": "held",
+        "principle": "Owned half-over-full order, exposed sleeve ribs and whole-palette hierarchy",
+        "focalPoint": "Charcoal oversized half sleeve framed by charcoal ribbed crew sleeves above black cargo trousers"
+      },
+      "assessment": {
+        "points": [
+          20,
+          7,
+          17,
+          11,
+          9
+        ],
+        "note": "Charcoal waffle over charcoal ribbed forearms and black straight-leg cargos has coherent utility construction. The half-sleeve outline explains the order, but same-depth torso and arms suppress the reason for layering and black gives little hem relief. Covered chest ribs cannot rescue the compressed dark hierarchy. The ribbed crew is the tucked long-sleeve inner beneath the untucked oversized owned half-sleeve outer. Most torso ribs and the inner straight hem are hidden; visible inner ribs occur only on exposed sleeve areas. Collar overlap is unverified. Dimensions, fibre and personal fit are unknown.",
+        "version": "valet-fashion-v17-ribbed-colours",
+        "reviewed": "2026-12-21",
+        "reviewer": "Copilot / gpt-6.1-sol (final editorial review; delegated draft model unavailable)",
+        "evidence": "Metadata-led draft by delegated Copilot, whose model identity was unavailable. Final editorial review by Copilot / gpt-6.1-sol after reading all90 distinct authored notes and component judgments. Bounded native review covers three owner-supplied front views, one per colour, three garment-only products and all90 distinct photographic preview tiles. Charcoal ribbed full sleeve is explicitly owned with vertical ribs, full sleeves, crew neck and straight hem. Current canonical inventory/recipes define exact hem and layer order. Colours, rib spacing, cuffs, fabric and geometry remain approximate; fibre, dimensions, drape and personal fit are unknown. Historical olive-ribbed stays withdrawn under a different identity. Default and explicit charcoal aliases share their exact composition. AI clothing points are not personal ratings or recommendation ranks. No new dedicated editorial or wear evidence."
+      }
+    },
+    "charcoal-ribbed--black-cargos--charcoal": {
+      "recommendation": {
+        "title": "Charcoal ribbed crew / Charcoal waffle outer / Black cargo trousers",
+        "mood": "everyday",
+        "reason": "Held at recommendation rank 0 to preserve the existing curated edit; five-component AI editorial points are separate from personal ratings. Charcoal waffle over charcoal ribbed forearms and black straight-leg cargos has coherent utility construction. The half-sleeve outline explains the order, but same-depth torso and arms suppress the reason for layering and black gives little hem relief. Covered chest ribs cannot rescue the compressed dark hierarchy.",
+        "score": 0,
+        "status": "held",
+        "principle": "Owned half-over-full order, exposed sleeve ribs and whole-palette hierarchy",
+        "focalPoint": "Charcoal oversized half sleeve framed by charcoal ribbed crew sleeves above black cargo trousers"
+      },
+      "assessment": {
+        "points": [
+          20,
+          7,
+          17,
+          11,
+          9
+        ],
+        "note": "Charcoal waffle over charcoal ribbed forearms and black straight-leg cargos has coherent utility construction. The half-sleeve outline explains the order, but same-depth torso and arms suppress the reason for layering and black gives little hem relief. Covered chest ribs cannot rescue the compressed dark hierarchy. The ribbed crew is the tucked long-sleeve inner beneath the untucked oversized owned half-sleeve outer. Most torso ribs and the inner straight hem are hidden; visible inner ribs occur only on exposed sleeve areas. Collar overlap is unverified. Dimensions, fibre and personal fit are unknown.",
+        "version": "valet-fashion-v17-ribbed-colours",
+        "reviewed": "2026-12-21",
+        "reviewer": "Copilot / gpt-6.1-sol (final editorial review; delegated draft model unavailable)",
+        "evidence": "Metadata-led draft by delegated Copilot, whose model identity was unavailable. Final editorial review by Copilot / gpt-6.1-sol after reading all90 distinct authored notes and component judgments. Bounded native review covers three owner-supplied front views, one per colour, three garment-only products and all90 distinct photographic preview tiles. Charcoal ribbed full sleeve is explicitly owned with vertical ribs, full sleeves, crew neck and straight hem. Current canonical inventory/recipes define exact hem and layer order. Colours, rib spacing, cuffs, fabric and geometry remain approximate; fibre, dimensions, drape and personal fit are unknown. Historical olive-ribbed stays withdrawn under a different identity. Default and explicit charcoal aliases share their exact composition. AI clothing points are not personal ratings or recommendation ranks. No new dedicated editorial or wear evidence."
+      }
+    },
+    "charcoal-ribbed--black-cargos--warm-sand": {
+      "recommendation": {
+        "title": "Charcoal ribbed crew / Warm-sand waffle outer / Black cargo trousers",
+        "mood": "everyday",
+        "reason": "Held at recommendation rank 0 to preserve the existing curated edit; five-component AI editorial points are separate from personal ratings. Warm-sand waffle leads between charcoal ribbed sleeves and black straight-leg cargos. The dark arm frame and quiet base establish particularly strong light-torso hierarchy. Charcoal and black remain close-dark supports rather than separate accents, and the concealed ribbed chest contributes no visible texture or actual-fit evidence.",
+        "score": 0,
+        "status": "held",
+        "principle": "Owned half-over-full order, exposed sleeve ribs and whole-palette hierarchy",
+        "focalPoint": "Warm sand oversized half sleeve framed by charcoal ribbed crew sleeves above black cargo trousers"
+      },
+      "assessment": {
+        "points": [
+          28,
+          19,
+          18,
+          13,
+          13
+        ],
+        "note": "Warm-sand waffle leads between charcoal ribbed sleeves and black straight-leg cargos. The dark arm frame and quiet base establish particularly strong light-torso hierarchy. Charcoal and black remain close-dark supports rather than separate accents, and the concealed ribbed chest contributes no visible texture or actual-fit evidence. The ribbed crew is the tucked long-sleeve inner beneath the untucked oversized owned half-sleeve outer. Most torso ribs and the inner straight hem are hidden; visible inner ribs occur only on exposed sleeve areas. Collar overlap is unverified. Dimensions, fibre and personal fit are unknown.",
+        "version": "valet-fashion-v17-ribbed-colours",
+        "reviewed": "2026-12-21",
+        "reviewer": "Copilot / gpt-6.1-sol (final editorial review; delegated draft model unavailable)",
+        "evidence": "Metadata-led draft by delegated Copilot, whose model identity was unavailable. Final editorial review by Copilot / gpt-6.1-sol after reading all90 distinct authored notes and component judgments. Bounded native review covers three owner-supplied front views, one per colour, three garment-only products and all90 distinct photographic preview tiles. Charcoal ribbed full sleeve is explicitly owned with vertical ribs, full sleeves, crew neck and straight hem. Current canonical inventory/recipes define exact hem and layer order. Colours, rib spacing, cuffs, fabric and geometry remain approximate; fibre, dimensions, drape and personal fit are unknown. Historical olive-ribbed stays withdrawn under a different identity. Default and explicit charcoal aliases share their exact composition. AI clothing points are not personal ratings or recommendation ranks. No new dedicated editorial or wear evidence."
+      }
+    },
+    "charcoal-ribbed--black-cargos--navy-blue": {
+      "recommendation": {
+        "title": "Charcoal ribbed crew / Smooth dusky-blue outer / Black cargo trousers",
+        "mood": "everyday",
+        "reason": "Held at recommendation rank 0 to preserve the existing curated edit; five-component AI editorial points are separate from personal ratings. Smooth slate blue adds a muted hue above black straight-leg cargos, with charcoal ribbed forearms linking dark supports. Surface change reveals layering without grid-on-rib busyness, but slate, charcoal and black compress arm and hem hierarchy. Concealed inner ribs are not a second visible textured torso.",
+        "score": 0,
+        "status": "held",
+        "principle": "Owned half-over-full order, exposed sleeve ribs and whole-palette hierarchy",
+        "focalPoint": "Dusky blue oversized half sleeve framed by charcoal ribbed crew sleeves above black cargo trousers"
+      },
+      "assessment": {
+        "points": [
+          24,
+          11,
+          18,
+          12,
+          11
+        ],
+        "note": "Smooth slate blue adds a muted hue above black straight-leg cargos, with charcoal ribbed forearms linking dark supports. Surface change reveals layering without grid-on-rib busyness, but slate, charcoal and black compress arm and hem hierarchy. Concealed inner ribs are not a second visible textured torso. The ribbed crew is the tucked long-sleeve inner beneath the untucked oversized owned half-sleeve outer. Most torso ribs and the inner straight hem are hidden; visible inner ribs occur only on exposed sleeve areas. Collar overlap is unverified. Dimensions, fibre and personal fit are unknown.",
+        "version": "valet-fashion-v17-ribbed-colours",
+        "reviewed": "2026-12-21",
+        "reviewer": "Copilot / gpt-6.1-sol (final editorial review; delegated draft model unavailable)",
+        "evidence": "Metadata-led draft by delegated Copilot, whose model identity was unavailable. Final editorial review by Copilot / gpt-6.1-sol after reading all90 distinct authored notes and component judgments. Bounded native review covers three owner-supplied front views, one per colour, three garment-only products and all90 distinct photographic preview tiles. Charcoal ribbed full sleeve is explicitly owned with vertical ribs, full sleeves, crew neck and straight hem. Current canonical inventory/recipes define exact hem and layer order. Colours, rib spacing, cuffs, fabric and geometry remain approximate; fibre, dimensions, drape and personal fit are unknown. Historical olive-ribbed stays withdrawn under a different identity. Default and explicit charcoal aliases share their exact composition. AI clothing points are not personal ratings or recommendation ranks. No new dedicated editorial or wear evidence."
+      }
+    },
+    "charcoal-ribbed--black-cargos--owned-deep-black-oversized-tee": {
+      "recommendation": {
+        "title": "Charcoal ribbed crew / Deep-black waffle outer / Black cargo trousers",
+        "mood": "everyday",
+        "reason": "Held at recommendation rank 0 to preserve the existing curated edit; five-component AI editorial points are separate from personal ratings. Deep-black waffle and black straight-leg cargos form a dark column interrupted by slightly lighter charcoal ribbed forearms. That tonal frame gives layering purpose, but the free black hem has little waist contrast. Covered chest ribs cannot claim stronger all-over material separation.",
+        "score": 0,
+        "status": "held",
+        "principle": "Owned half-over-full order, exposed sleeve ribs and whole-palette hierarchy",
+        "focalPoint": "Deep black oversized waffle T-shirt framed by charcoal ribbed crew sleeves above black cargo trousers"
+      },
+      "assessment": {
+        "points": [
+          23,
+          10,
+          18,
+          13,
+          12
+        ],
+        "note": "Deep-black waffle and black straight-leg cargos form a dark column interrupted by slightly lighter charcoal ribbed forearms. That tonal frame gives layering purpose, but the free black hem has little waist contrast. Covered chest ribs cannot claim stronger all-over material separation. The ribbed crew is the tucked long-sleeve inner beneath the untucked oversized owned half-sleeve outer. Most torso ribs and the inner straight hem are hidden; visible inner ribs occur only on exposed sleeve areas. Collar overlap is unverified. Dimensions, fibre and personal fit are unknown.",
+        "version": "valet-fashion-v17-ribbed-colours",
+        "reviewed": "2026-12-21",
+        "reviewer": "Copilot / gpt-6.1-sol (final editorial review; delegated draft model unavailable)",
+        "evidence": "Metadata-led draft by delegated Copilot, whose model identity was unavailable. Final editorial review by Copilot / gpt-6.1-sol after reading all90 distinct authored notes and component judgments. Bounded native review covers three owner-supplied front views, one per colour, three garment-only products and all90 distinct photographic preview tiles. Charcoal ribbed full sleeve is explicitly owned with vertical ribs, full sleeves, crew neck and straight hem. Current canonical inventory/recipes define exact hem and layer order. Colours, rib spacing, cuffs, fabric and geometry remain approximate; fibre, dimensions, drape and personal fit are unknown. Historical olive-ribbed stays withdrawn under a different identity. Default and explicit charcoal aliases share their exact composition. AI clothing points are not personal ratings or recommendation ranks. No new dedicated editorial or wear evidence."
+      }
+    },
+    "charcoal-ribbed--deep-charcoal-cargos": {
+      "recommendation": {
+        "title": "Charcoal ribbed crew / Tucked single top / Deep charcoal cargo trousers",
+        "mood": "everyday",
+        "reason": "Held at recommendation rank 0 to preserve the existing curated edit; five-component AI editorial points are separate from personal ratings. Charcoal ribs and deep-charcoal straight-leg cargos form a near-same-value column, with the tucked waist as a useful construction break. Visible ribs differ from pockets, but neither hue nor broad value creates a strong focus; approximate greys are not proof of a matched outfit.",
+        "score": 0,
+        "status": "held",
+        "principle": "Visible rib texture, described hem and exact trouser hierarchy",
+        "focalPoint": "Charcoal ribbed crew torso against deep charcoal cargo trousers"
+      },
+      "assessment": {
+        "points": [
+          21,
+          7,
+          17,
+          13,
+          10
+        ],
+        "note": "Charcoal ribs and deep-charcoal straight-leg cargos form a near-same-value column, with the tucked waist as a useful construction break. Visible ribs differ from pockets, but neither hue nor broad value creates a strong focus; approximate greys are not proof of a matched outfit. The crew is worn alone with its straight hem tucked; torso and sleeve ribs remain exposed, but the hem edge itself is concealed. Dimensions, fibre and personal fit are unknown.",
+        "version": "valet-fashion-v17-ribbed-colours",
+        "reviewed": "2026-12-21",
+        "reviewer": "Copilot / gpt-6.1-sol (final editorial review; delegated draft model unavailable)",
+        "evidence": "Metadata-led draft by delegated Copilot, whose model identity was unavailable. Final editorial review by Copilot / gpt-6.1-sol after reading all90 distinct authored notes and component judgments. Bounded native review covers three owner-supplied front views, one per colour, three garment-only products and all90 distinct photographic preview tiles. Charcoal ribbed full sleeve is explicitly owned with vertical ribs, full sleeves, crew neck and straight hem. Current canonical inventory/recipes define exact hem and layer order. Colours, rib spacing, cuffs, fabric and geometry remain approximate; fibre, dimensions, drape and personal fit are unknown. Historical olive-ribbed stays withdrawn under a different identity. Default and explicit charcoal aliases share their exact composition. AI clothing points are not personal ratings or recommendation ranks. No new dedicated editorial or wear evidence."
+      }
+    },
+    "charcoal-ribbed--deep-charcoal-cargos--untucked": {
+      "recommendation": {
+        "title": "Charcoal ribbed crew / Untucked single top / Deep charcoal cargo trousers",
+        "mood": "everyday",
+        "reason": "Held at recommendation rank 0 to preserve the existing curated edit; five-component AI editorial points are separate from personal ratings. A free charcoal ribbed hem merges into deep-charcoal utility trousers with almost no broad value break. The uncovered torso supplies genuine texture, but losing the waistband weakens an already quiet hierarchy. This is the least resolved standalone charcoal option, not automatic elegance from neutral matching.",
+        "score": 0,
+        "status": "held",
+        "principle": "Visible rib texture, described hem and exact trouser hierarchy",
+        "focalPoint": "Charcoal ribbed crew torso against deep charcoal cargo trousers"
+      },
+      "assessment": {
+        "points": [
+          21,
+          6,
+          16,
+          13,
+          9
+        ],
+        "note": "A free charcoal ribbed hem merges into deep-charcoal utility trousers with almost no broad value break. The uncovered torso supplies genuine texture, but losing the waistband weakens an already quiet hierarchy. This is the least resolved standalone charcoal option, not automatic elegance from neutral matching. The crew is worn alone with its straight hem untucked; torso and sleeve ribs remain exposed. Dimensions, fibre and personal fit are unknown.",
+        "version": "valet-fashion-v17-ribbed-colours",
+        "reviewed": "2026-12-21",
+        "reviewer": "Copilot / gpt-6.1-sol (final editorial review; delegated draft model unavailable)",
+        "evidence": "Metadata-led draft by delegated Copilot, whose model identity was unavailable. Final editorial review by Copilot / gpt-6.1-sol after reading all90 distinct authored notes and component judgments. Bounded native review covers three owner-supplied front views, one per colour, three garment-only products and all90 distinct photographic preview tiles. Charcoal ribbed full sleeve is explicitly owned with vertical ribs, full sleeves, crew neck and straight hem. Current canonical inventory/recipes define exact hem and layer order. Colours, rib spacing, cuffs, fabric and geometry remain approximate; fibre, dimensions, drape and personal fit are unknown. Historical olive-ribbed stays withdrawn under a different identity. Default and explicit charcoal aliases share their exact composition. AI clothing points are not personal ratings or recommendation ranks. No new dedicated editorial or wear evidence."
+      }
+    },
+    "charcoal-ribbed--deep-charcoal-cargos--reference": {
+      "recommendation": {
+        "title": "Charcoal ribbed crew / Charcoal waffle outer / Deep charcoal cargo trousers",
+        "mood": "everyday",
+        "reason": "Held at recommendation rank 0 to preserve the existing curated edit; five-component AI editorial points are separate from personal ratings. Charcoal waffle, charcoal ribbed sleeves and deep-charcoal cargos crowd one dark-grey register. Grid, ribs and pockets are distinct descriptions, but most ribbing is hidden and the free shell merges with the trousers. With neither sleeve frame nor waist break, detail accumulates without a decisive focal field.",
+        "score": 0,
+        "status": "held",
+        "principle": "Owned half-over-full order, exposed sleeve ribs and whole-palette hierarchy",
+        "focalPoint": "Charcoal oversized half sleeve framed by charcoal ribbed crew sleeves above deep charcoal cargo trousers"
+      },
+      "assessment": {
+        "points": [
+          18,
+          4,
+          16,
+          10,
+          8
+        ],
+        "note": "Charcoal waffle, charcoal ribbed sleeves and deep-charcoal cargos crowd one dark-grey register. Grid, ribs and pockets are distinct descriptions, but most ribbing is hidden and the free shell merges with the trousers. With neither sleeve frame nor waist break, detail accumulates without a decisive focal field. The ribbed crew is the tucked long-sleeve inner beneath the untucked oversized owned half-sleeve outer. Most torso ribs and the inner straight hem are hidden; visible inner ribs occur only on exposed sleeve areas. Collar overlap is unverified. Dimensions, fibre and personal fit are unknown.",
+        "version": "valet-fashion-v17-ribbed-colours",
+        "reviewed": "2026-12-21",
+        "reviewer": "Copilot / gpt-6.1-sol (final editorial review; delegated draft model unavailable)",
+        "evidence": "Metadata-led draft by delegated Copilot, whose model identity was unavailable. Final editorial review by Copilot / gpt-6.1-sol after reading all90 distinct authored notes and component judgments. Bounded native review covers three owner-supplied front views, one per colour, three garment-only products and all90 distinct photographic preview tiles. Charcoal ribbed full sleeve is explicitly owned with vertical ribs, full sleeves, crew neck and straight hem. Current canonical inventory/recipes define exact hem and layer order. Colours, rib spacing, cuffs, fabric and geometry remain approximate; fibre, dimensions, drape and personal fit are unknown. Historical olive-ribbed stays withdrawn under a different identity. Default and explicit charcoal aliases share their exact composition. AI clothing points are not personal ratings or recommendation ranks. No new dedicated editorial or wear evidence."
+      }
+    },
+    "charcoal-ribbed--deep-charcoal-cargos--charcoal": {
+      "recommendation": {
+        "title": "Charcoal ribbed crew / Charcoal waffle outer / Deep charcoal cargo trousers",
+        "mood": "everyday",
+        "reason": "Held at recommendation rank 0 to preserve the existing curated edit; five-component AI editorial points are separate from personal ratings. Charcoal waffle, charcoal ribbed sleeves and deep-charcoal cargos crowd one dark-grey register. Grid, ribs and pockets are distinct descriptions, but most ribbing is hidden and the free shell merges with the trousers. With neither sleeve frame nor waist break, detail accumulates without a decisive focal field.",
+        "score": 0,
+        "status": "held",
+        "principle": "Owned half-over-full order, exposed sleeve ribs and whole-palette hierarchy",
+        "focalPoint": "Charcoal oversized half sleeve framed by charcoal ribbed crew sleeves above deep charcoal cargo trousers"
+      },
+      "assessment": {
+        "points": [
+          18,
+          4,
+          16,
+          10,
+          8
+        ],
+        "note": "Charcoal waffle, charcoal ribbed sleeves and deep-charcoal cargos crowd one dark-grey register. Grid, ribs and pockets are distinct descriptions, but most ribbing is hidden and the free shell merges with the trousers. With neither sleeve frame nor waist break, detail accumulates without a decisive focal field. The ribbed crew is the tucked long-sleeve inner beneath the untucked oversized owned half-sleeve outer. Most torso ribs and the inner straight hem are hidden; visible inner ribs occur only on exposed sleeve areas. Collar overlap is unverified. Dimensions, fibre and personal fit are unknown.",
+        "version": "valet-fashion-v17-ribbed-colours",
+        "reviewed": "2026-12-21",
+        "reviewer": "Copilot / gpt-6.1-sol (final editorial review; delegated draft model unavailable)",
+        "evidence": "Metadata-led draft by delegated Copilot, whose model identity was unavailable. Final editorial review by Copilot / gpt-6.1-sol after reading all90 distinct authored notes and component judgments. Bounded native review covers three owner-supplied front views, one per colour, three garment-only products and all90 distinct photographic preview tiles. Charcoal ribbed full sleeve is explicitly owned with vertical ribs, full sleeves, crew neck and straight hem. Current canonical inventory/recipes define exact hem and layer order. Colours, rib spacing, cuffs, fabric and geometry remain approximate; fibre, dimensions, drape and personal fit are unknown. Historical olive-ribbed stays withdrawn under a different identity. Default and explicit charcoal aliases share their exact composition. AI clothing points are not personal ratings or recommendation ranks. No new dedicated editorial or wear evidence."
+      }
+    },
+    "charcoal-ribbed--deep-charcoal-cargos--warm-sand": {
+      "recommendation": {
+        "title": "Charcoal ribbed crew / Warm-sand waffle outer / Deep charcoal cargo trousers",
+        "mood": "everyday",
+        "reason": "Held at recommendation rank 0 to preserve the existing curated edit; five-component AI editorial points are separate from personal ratings. Warm-sand waffle stands above deep-charcoal cargos while charcoal ribbed forearms echo the base, containing the palette around one light torso. The dark supports have little separation from each other; the outer resolves hierarchy, not contrast everywhere. Visible ribs are restricted to sleeve areas.",
+        "score": 0,
+        "status": "held",
+        "principle": "Owned half-over-full order, exposed sleeve ribs and whole-palette hierarchy",
+        "focalPoint": "Warm sand oversized half sleeve framed by charcoal ribbed crew sleeves above deep charcoal cargo trousers"
+      },
+      "assessment": {
+        "points": [
+          27,
+          18,
+          18,
+          13,
+          12
+        ],
+        "note": "Warm-sand waffle stands above deep-charcoal cargos while charcoal ribbed forearms echo the base, containing the palette around one light torso. The dark supports have little separation from each other; the outer resolves hierarchy, not contrast everywhere. Visible ribs are restricted to sleeve areas. The ribbed crew is the tucked long-sleeve inner beneath the untucked oversized owned half-sleeve outer. Most torso ribs and the inner straight hem are hidden; visible inner ribs occur only on exposed sleeve areas. Collar overlap is unverified. Dimensions, fibre and personal fit are unknown.",
+        "version": "valet-fashion-v17-ribbed-colours",
+        "reviewed": "2026-12-21",
+        "reviewer": "Copilot / gpt-6.1-sol (final editorial review; delegated draft model unavailable)",
+        "evidence": "Metadata-led draft by delegated Copilot, whose model identity was unavailable. Final editorial review by Copilot / gpt-6.1-sol after reading all90 distinct authored notes and component judgments. Bounded native review covers three owner-supplied front views, one per colour, three garment-only products and all90 distinct photographic preview tiles. Charcoal ribbed full sleeve is explicitly owned with vertical ribs, full sleeves, crew neck and straight hem. Current canonical inventory/recipes define exact hem and layer order. Colours, rib spacing, cuffs, fabric and geometry remain approximate; fibre, dimensions, drape and personal fit are unknown. Historical olive-ribbed stays withdrawn under a different identity. Default and explicit charcoal aliases share their exact composition. AI clothing points are not personal ratings or recommendation ranks. No new dedicated editorial or wear evidence."
+      }
+    },
+    "charcoal-ribbed--deep-charcoal-cargos--navy-blue": {
+      "recommendation": {
+        "title": "Charcoal ribbed crew / Smooth dusky-blue outer / Deep charcoal cargo trousers",
+        "mood": "everyday",
+        "reason": "Held at recommendation rank 0 to preserve the existing curated edit; five-component AI editorial points are separate from personal ratings. Dusky blue is the sole muted hue among charcoal ribbed sleeves and deep-charcoal cargos. Smooth torso versus exposed ribs has construction logic, but the dark values and continuous sleeve/trouser echo offer little focus. The free outer hem remains much quieter than on light grey.",
+        "score": 0,
+        "status": "held",
+        "principle": "Owned half-over-full order, exposed sleeve ribs and whole-palette hierarchy",
+        "focalPoint": "Dusky blue oversized half sleeve framed by charcoal ribbed crew sleeves above deep charcoal cargo trousers"
+      },
+      "assessment": {
+        "points": [
+          22,
+          8,
+          17,
+          11,
+          10
+        ],
+        "note": "Dusky blue is the sole muted hue among charcoal ribbed sleeves and deep-charcoal cargos. Smooth torso versus exposed ribs has construction logic, but the dark values and continuous sleeve/trouser echo offer little focus. The free outer hem remains much quieter than on light grey. The ribbed crew is the tucked long-sleeve inner beneath the untucked oversized owned half-sleeve outer. Most torso ribs and the inner straight hem are hidden; visible inner ribs occur only on exposed sleeve areas. Collar overlap is unverified. Dimensions, fibre and personal fit are unknown.",
+        "version": "valet-fashion-v17-ribbed-colours",
+        "reviewed": "2026-12-21",
+        "reviewer": "Copilot / gpt-6.1-sol (final editorial review; delegated draft model unavailable)",
+        "evidence": "Metadata-led draft by delegated Copilot, whose model identity was unavailable. Final editorial review by Copilot / gpt-6.1-sol after reading all90 distinct authored notes and component judgments. Bounded native review covers three owner-supplied front views, one per colour, three garment-only products and all90 distinct photographic preview tiles. Charcoal ribbed full sleeve is explicitly owned with vertical ribs, full sleeves, crew neck and straight hem. Current canonical inventory/recipes define exact hem and layer order. Colours, rib spacing, cuffs, fabric and geometry remain approximate; fibre, dimensions, drape and personal fit are unknown. Historical olive-ribbed stays withdrawn under a different identity. Default and explicit charcoal aliases share their exact composition. AI clothing points are not personal ratings or recommendation ranks. No new dedicated editorial or wear evidence."
+      }
+    },
+    "charcoal-ribbed--deep-charcoal-cargos--owned-deep-black-oversized-tee": {
+      "recommendation": {
+        "title": "Charcoal ribbed crew / Deep-black waffle outer / Deep charcoal cargo trousers",
+        "mood": "everyday",
+        "reason": "Held at recommendation rank 0 to preserve the existing curated edit; five-component AI editorial points are separate from personal ratings. Deep-black waffle sits darker than charcoal ribbed sleeves and deep-charcoal cargos, making the shell a more deliberate focus than charcoal-on-charcoal. Supporting charcoal repetition contains the palette. It remains close-dark rather than graphic; exposed ribs and pockets supply restrained detail, with actual surface separation unverified.",
+        "score": 0,
+        "status": "held",
+        "principle": "Owned half-over-full order, exposed sleeve ribs and whole-palette hierarchy",
+        "focalPoint": "Deep black oversized waffle T-shirt framed by charcoal ribbed crew sleeves above deep charcoal cargo trousers"
+      },
+      "assessment": {
+        "points": [
+          24,
+          13,
+          18,
+          13,
+          12
+        ],
+        "note": "Deep-black waffle sits darker than charcoal ribbed sleeves and deep-charcoal cargos, making the shell a more deliberate focus than charcoal-on-charcoal. Supporting charcoal repetition contains the palette. It remains close-dark rather than graphic; exposed ribs and pockets supply restrained detail, with actual surface separation unverified. The ribbed crew is the tucked long-sleeve inner beneath the untucked oversized owned half-sleeve outer. Most torso ribs and the inner straight hem are hidden; visible inner ribs occur only on exposed sleeve areas. Collar overlap is unverified. Dimensions, fibre and personal fit are unknown.",
+        "version": "valet-fashion-v17-ribbed-colours",
+        "reviewed": "2026-12-21",
+        "reviewer": "Copilot / gpt-6.1-sol (final editorial review; delegated draft model unavailable)",
+        "evidence": "Metadata-led draft by delegated Copilot, whose model identity was unavailable. Final editorial review by Copilot / gpt-6.1-sol after reading all90 distinct authored notes and component judgments. Bounded native review covers three owner-supplied front views, one per colour, three garment-only products and all90 distinct photographic preview tiles. Charcoal ribbed full sleeve is explicitly owned with vertical ribs, full sleeves, crew neck and straight hem. Current canonical inventory/recipes define exact hem and layer order. Colours, rib spacing, cuffs, fabric and geometry remain approximate; fibre, dimensions, drape and personal fit are unknown. Historical olive-ribbed stays withdrawn under a different identity. Default and explicit charcoal aliases share their exact composition. AI clothing points are not personal ratings or recommendation ranks. No new dedicated editorial or wear evidence."
+      }
+    },
+    "charcoal-ribbed--olive-cargos": {
+      "recommendation": {
+        "title": "Charcoal ribbed crew / Tucked single top / Olive-green cargo trousers",
+        "mood": "everyday",
+        "reason": "Held at recommendation rank 0 to preserve the existing curated edit; five-component AI editorial points are separate from personal ratings. Dark charcoal ribs let lighter olive cargos supply the only broad earthy hue. Tucking ends the ribbed torso above utility detail, creating distinct upper/lower roles. Much colour character consequently sits in the trousers rather than the top, and the cargo cut remains approximate.",
+        "score": 0,
+        "status": "held",
+        "principle": "Visible rib texture, described hem and exact trouser hierarchy",
+        "focalPoint": "Charcoal ribbed crew torso against olive-green cargo trousers"
+      },
+      "assessment": {
+        "points": [
+          25,
+          15,
+          17,
+          14,
+          13
+        ],
+        "note": "Dark charcoal ribs let lighter olive cargos supply the only broad earthy hue. Tucking ends the ribbed torso above utility detail, creating distinct upper/lower roles. Much colour character consequently sits in the trousers rather than the top, and the cargo cut remains approximate. The crew is worn alone with its straight hem tucked; torso and sleeve ribs remain exposed, but the hem edge itself is concealed. Dimensions, fibre and personal fit are unknown.",
+        "version": "valet-fashion-v17-ribbed-colours",
+        "reviewed": "2026-12-21",
+        "reviewer": "Copilot / gpt-6.1-sol (final editorial review; delegated draft model unavailable)",
+        "evidence": "Metadata-led draft by delegated Copilot, whose model identity was unavailable. Final editorial review by Copilot / gpt-6.1-sol after reading all90 distinct authored notes and component judgments. Bounded native review covers three owner-supplied front views, one per colour, three garment-only products and all90 distinct photographic preview tiles. Charcoal ribbed full sleeve is explicitly owned with vertical ribs, full sleeves, crew neck and straight hem. Current canonical inventory/recipes define exact hem and layer order. Colours, rib spacing, cuffs, fabric and geometry remain approximate; fibre, dimensions, drape and personal fit are unknown. Historical olive-ribbed stays withdrawn under a different identity. Default and explicit charcoal aliases share their exact composition. AI clothing points are not personal ratings or recommendation ranks. No new dedicated editorial or wear evidence."
+      }
+    },
+    "charcoal-ribbed--olive-cargos--untucked": {
+      "recommendation": {
+        "title": "Charcoal ribbed crew / Untucked single top / Olive-green cargo trousers",
+        "mood": "everyday",
+        "reason": "Held at recommendation rank 0 to preserve the existing curated edit; five-component AI editorial points are separate from personal ratings. Charcoal ribs hang above lighter olive cargos, leaving the trouser hue as the broad coloured field without a competing accent. The free straight hem supports casual ease, but softens the waist and can hide pockets; approximate cargo construction leaves total volume uncertain rather than inherently balanced.",
+        "score": 0,
+        "status": "held",
+        "principle": "Visible rib texture, described hem and exact trouser hierarchy",
+        "focalPoint": "Charcoal ribbed crew torso against olive-green cargo trousers"
+      },
+      "assessment": {
+        "points": [
+          25,
+          14,
+          16,
+          14,
+          12
+        ],
+        "note": "Charcoal ribs hang above lighter olive cargos, leaving the trouser hue as the broad coloured field without a competing accent. The free straight hem supports casual ease, but softens the waist and can hide pockets; approximate cargo construction leaves total volume uncertain rather than inherently balanced. The crew is worn alone with its straight hem untucked; torso and sleeve ribs remain exposed. Dimensions, fibre and personal fit are unknown.",
+        "version": "valet-fashion-v17-ribbed-colours",
+        "reviewed": "2026-12-21",
+        "reviewer": "Copilot / gpt-6.1-sol (final editorial review; delegated draft model unavailable)",
+        "evidence": "Metadata-led draft by delegated Copilot, whose model identity was unavailable. Final editorial review by Copilot / gpt-6.1-sol after reading all90 distinct authored notes and component judgments. Bounded native review covers three owner-supplied front views, one per colour, three garment-only products and all90 distinct photographic preview tiles. Charcoal ribbed full sleeve is explicitly owned with vertical ribs, full sleeves, crew neck and straight hem. Current canonical inventory/recipes define exact hem and layer order. Colours, rib spacing, cuffs, fabric and geometry remain approximate; fibre, dimensions, drape and personal fit are unknown. Historical olive-ribbed stays withdrawn under a different identity. Default and explicit charcoal aliases share their exact composition. AI clothing points are not personal ratings or recommendation ranks. No new dedicated editorial or wear evidence."
+      }
+    },
+    "charcoal-ribbed--olive-cargos--reference": {
+      "recommendation": {
+        "title": "Charcoal ribbed crew / Charcoal waffle outer / Olive-green cargo trousers",
+        "mood": "everyday",
+        "reason": "Held at recommendation rank 0 to preserve the existing curated edit; five-component AI editorial points are separate from personal ratings. Olive cargos supply a lighter earthy field below same-depth charcoal waffle and ribbed sleeves, giving utility layering more purpose than a grey base. The upper limitation remains: charcoal-on-charcoal relies on construction and small surface differences, with most ribbing concealed rather than forming a strong sleeve frame.",
+        "score": 0,
+        "status": "held",
+        "principle": "Owned half-over-full order, exposed sleeve ribs and whole-palette hierarchy",
+        "focalPoint": "Charcoal oversized half sleeve framed by charcoal ribbed crew sleeves above olive-green cargo trousers"
+      },
+      "assessment": {
+        "points": [
+          23,
+          12,
+          18,
+          12,
+          11
+        ],
+        "note": "Olive cargos supply a lighter earthy field below same-depth charcoal waffle and ribbed sleeves, giving utility layering more purpose than a grey base. The upper limitation remains: charcoal-on-charcoal relies on construction and small surface differences, with most ribbing concealed rather than forming a strong sleeve frame. The ribbed crew is the tucked long-sleeve inner beneath the untucked oversized owned half-sleeve outer. Most torso ribs and the inner straight hem are hidden; visible inner ribs occur only on exposed sleeve areas. Collar overlap is unverified. Dimensions, fibre and personal fit are unknown.",
+        "version": "valet-fashion-v17-ribbed-colours",
+        "reviewed": "2026-12-21",
+        "reviewer": "Copilot / gpt-6.1-sol (final editorial review; delegated draft model unavailable)",
+        "evidence": "Metadata-led draft by delegated Copilot, whose model identity was unavailable. Final editorial review by Copilot / gpt-6.1-sol after reading all90 distinct authored notes and component judgments. Bounded native review covers three owner-supplied front views, one per colour, three garment-only products and all90 distinct photographic preview tiles. Charcoal ribbed full sleeve is explicitly owned with vertical ribs, full sleeves, crew neck and straight hem. Current canonical inventory/recipes define exact hem and layer order. Colours, rib spacing, cuffs, fabric and geometry remain approximate; fibre, dimensions, drape and personal fit are unknown. Historical olive-ribbed stays withdrawn under a different identity. Default and explicit charcoal aliases share their exact composition. AI clothing points are not personal ratings or recommendation ranks. No new dedicated editorial or wear evidence."
+      }
+    },
+    "charcoal-ribbed--olive-cargos--charcoal": {
+      "recommendation": {
+        "title": "Charcoal ribbed crew / Charcoal waffle outer / Olive-green cargo trousers",
+        "mood": "everyday",
+        "reason": "Held at recommendation rank 0 to preserve the existing curated edit; five-component AI editorial points are separate from personal ratings. Olive cargos supply a lighter earthy field below same-depth charcoal waffle and ribbed sleeves, giving utility layering more purpose than a grey base. The upper limitation remains: charcoal-on-charcoal relies on construction and small surface differences, with most ribbing concealed rather than forming a strong sleeve frame.",
+        "score": 0,
+        "status": "held",
+        "principle": "Owned half-over-full order, exposed sleeve ribs and whole-palette hierarchy",
+        "focalPoint": "Charcoal oversized half sleeve framed by charcoal ribbed crew sleeves above olive-green cargo trousers"
+      },
+      "assessment": {
+        "points": [
+          23,
+          12,
+          18,
+          12,
+          11
+        ],
+        "note": "Olive cargos supply a lighter earthy field below same-depth charcoal waffle and ribbed sleeves, giving utility layering more purpose than a grey base. The upper limitation remains: charcoal-on-charcoal relies on construction and small surface differences, with most ribbing concealed rather than forming a strong sleeve frame. The ribbed crew is the tucked long-sleeve inner beneath the untucked oversized owned half-sleeve outer. Most torso ribs and the inner straight hem are hidden; visible inner ribs occur only on exposed sleeve areas. Collar overlap is unverified. Dimensions, fibre and personal fit are unknown.",
+        "version": "valet-fashion-v17-ribbed-colours",
+        "reviewed": "2026-12-21",
+        "reviewer": "Copilot / gpt-6.1-sol (final editorial review; delegated draft model unavailable)",
+        "evidence": "Metadata-led draft by delegated Copilot, whose model identity was unavailable. Final editorial review by Copilot / gpt-6.1-sol after reading all90 distinct authored notes and component judgments. Bounded native review covers three owner-supplied front views, one per colour, three garment-only products and all90 distinct photographic preview tiles. Charcoal ribbed full sleeve is explicitly owned with vertical ribs, full sleeves, crew neck and straight hem. Current canonical inventory/recipes define exact hem and layer order. Colours, rib spacing, cuffs, fabric and geometry remain approximate; fibre, dimensions, drape and personal fit are unknown. Historical olive-ribbed stays withdrawn under a different identity. Default and explicit charcoal aliases share their exact composition. AI clothing points are not personal ratings or recommendation ranks. No new dedicated editorial or wear evidence."
+      }
+    },
+    "charcoal-ribbed--olive-cargos--warm-sand": {
+      "recommendation": {
+        "title": "Charcoal ribbed crew / Warm-sand waffle outer / Olive-green cargo trousers",
+        "mood": "everyday",
+        "reason": "Held at recommendation rank 0 to preserve the existing curated edit; five-component AI editorial points are separate from personal ratings. Warm-sand waffle and olive utility trousers create an earthy relationship, with dark charcoal ribbed arms making the sleeve join decisive. The torso leads and olive supports. Grid, ribs and pockets already form a detailed construction; hidden chest texture and approximate cargo cut must not inflate claims.",
+        "score": 0,
+        "status": "held",
+        "principle": "Owned half-over-full order, exposed sleeve ribs and whole-palette hierarchy",
+        "focalPoint": "Warm sand oversized half sleeve framed by charcoal ribbed crew sleeves above olive-green cargo trousers"
+      },
+      "assessment": {
+        "points": [
+          27,
+          17,
+          18,
+          13,
+          14
+        ],
+        "note": "Warm-sand waffle and olive utility trousers create an earthy relationship, with dark charcoal ribbed arms making the sleeve join decisive. The torso leads and olive supports. Grid, ribs and pockets already form a detailed construction; hidden chest texture and approximate cargo cut must not inflate claims. The ribbed crew is the tucked long-sleeve inner beneath the untucked oversized owned half-sleeve outer. Most torso ribs and the inner straight hem are hidden; visible inner ribs occur only on exposed sleeve areas. Collar overlap is unverified. Dimensions, fibre and personal fit are unknown.",
+        "version": "valet-fashion-v17-ribbed-colours",
+        "reviewed": "2026-12-21",
+        "reviewer": "Copilot / gpt-6.1-sol (final editorial review; delegated draft model unavailable)",
+        "evidence": "Metadata-led draft by delegated Copilot, whose model identity was unavailable. Final editorial review by Copilot / gpt-6.1-sol after reading all90 distinct authored notes and component judgments. Bounded native review covers three owner-supplied front views, one per colour, three garment-only products and all90 distinct photographic preview tiles. Charcoal ribbed full sleeve is explicitly owned with vertical ribs, full sleeves, crew neck and straight hem. Current canonical inventory/recipes define exact hem and layer order. Colours, rib spacing, cuffs, fabric and geometry remain approximate; fibre, dimensions, drape and personal fit are unknown. Historical olive-ribbed stays withdrawn under a different identity. Default and explicit charcoal aliases share their exact composition. AI clothing points are not personal ratings or recommendation ranks. No new dedicated editorial or wear evidence."
+      }
+    },
+    "charcoal-ribbed--olive-cargos--navy-blue": {
+      "recommendation": {
+        "title": "Charcoal ribbed crew / Smooth dusky-blue outer / Olive-green cargo trousers",
+        "mood": "everyday",
+        "reason": "Held at recommendation rank 0 to preserve the existing curated edit; five-component AI editorial points are separate from personal ratings. Slate-blue smooth cloth and olive cargos create a muted cool/earth relationship, with charcoal ribbed sleeves as a neutral bridge rather than another colour accent. The utility outline is coherent, but slate and charcoal values stay close and the cargo cut is approximate; only exposed arms contribute rib texture.",
+        "score": 0,
+        "status": "held",
+        "principle": "Owned half-over-full order, exposed sleeve ribs and whole-palette hierarchy",
+        "focalPoint": "Dusky blue oversized half sleeve framed by charcoal ribbed crew sleeves above olive-green cargo trousers"
+      },
+      "assessment": {
+        "points": [
+          25,
+          14,
+          18,
+          12,
+          12
+        ],
+        "note": "Slate-blue smooth cloth and olive cargos create a muted cool/earth relationship, with charcoal ribbed sleeves as a neutral bridge rather than another colour accent. The utility outline is coherent, but slate and charcoal values stay close and the cargo cut is approximate; only exposed arms contribute rib texture. The ribbed crew is the tucked long-sleeve inner beneath the untucked oversized owned half-sleeve outer. Most torso ribs and the inner straight hem are hidden; visible inner ribs occur only on exposed sleeve areas. Collar overlap is unverified. Dimensions, fibre and personal fit are unknown.",
+        "version": "valet-fashion-v17-ribbed-colours",
+        "reviewed": "2026-12-21",
+        "reviewer": "Copilot / gpt-6.1-sol (final editorial review; delegated draft model unavailable)",
+        "evidence": "Metadata-led draft by delegated Copilot, whose model identity was unavailable. Final editorial review by Copilot / gpt-6.1-sol after reading all90 distinct authored notes and component judgments. Bounded native review covers three owner-supplied front views, one per colour, three garment-only products and all90 distinct photographic preview tiles. Charcoal ribbed full sleeve is explicitly owned with vertical ribs, full sleeves, crew neck and straight hem. Current canonical inventory/recipes define exact hem and layer order. Colours, rib spacing, cuffs, fabric and geometry remain approximate; fibre, dimensions, drape and personal fit are unknown. Historical olive-ribbed stays withdrawn under a different identity. Default and explicit charcoal aliases share their exact composition. AI clothing points are not personal ratings or recommendation ranks. No new dedicated editorial or wear evidence."
+      }
+    },
+    "charcoal-ribbed--olive-cargos--owned-deep-black-oversized-tee": {
+      "recommendation": {
+        "title": "Charcoal ribbed crew / Deep-black waffle outer / Olive-green cargo trousers",
+        "mood": "everyday",
+        "reason": "Held at recommendation rank 0 to preserve the existing curated edit; five-component AI editorial points are separate from personal ratings. Deep-black waffle anchors the torso, olive cargos supply the earthy hue, and charcoal ribbed forearms bridge neutrally. The black/charcoal arm step gives layering intent. Much colour character remains in the trousers, while covered chest ribs and approximate cargo construction limit texture and silhouette claims.",
+        "score": 0,
+        "status": "held",
+        "principle": "Owned half-over-full order, exposed sleeve ribs and whole-palette hierarchy",
+        "focalPoint": "Deep black oversized waffle T-shirt framed by charcoal ribbed crew sleeves above olive-green cargo trousers"
+      },
+      "assessment": {
+        "points": [
+          25,
+          16,
+          18,
+          13,
+          13
+        ],
+        "note": "Deep-black waffle anchors the torso, olive cargos supply the earthy hue, and charcoal ribbed forearms bridge neutrally. The black/charcoal arm step gives layering intent. Much colour character remains in the trousers, while covered chest ribs and approximate cargo construction limit texture and silhouette claims. The ribbed crew is the tucked long-sleeve inner beneath the untucked oversized owned half-sleeve outer. Most torso ribs and the inner straight hem are hidden; visible inner ribs occur only on exposed sleeve areas. Collar overlap is unverified. Dimensions, fibre and personal fit are unknown.",
+        "version": "valet-fashion-v17-ribbed-colours",
+        "reviewed": "2026-12-21",
+        "reviewer": "Copilot / gpt-6.1-sol (final editorial review; delegated draft model unavailable)",
+        "evidence": "Metadata-led draft by delegated Copilot, whose model identity was unavailable. Final editorial review by Copilot / gpt-6.1-sol after reading all90 distinct authored notes and component judgments. Bounded native review covers three owner-supplied front views, one per colour, three garment-only products and all90 distinct photographic preview tiles. Charcoal ribbed full sleeve is explicitly owned with vertical ribs, full sleeves, crew neck and straight hem. Current canonical inventory/recipes define exact hem and layer order. Colours, rib spacing, cuffs, fabric and geometry remain approximate; fibre, dimensions, drape and personal fit are unknown. Historical olive-ribbed stays withdrawn under a different identity. Default and explicit charcoal aliases share their exact composition. AI clothing points are not personal ratings or recommendation ranks. No new dedicated editorial or wear evidence."
+      }
+    },
+    "charcoal-ribbed--light-grey-jeans": {
+      "recommendation": {
+        "title": "Charcoal ribbed crew / Tucked single top / Light-grey plain denim",
+        "mood": "everyday",
+        "reason": "Held at recommendation rank 0 to preserve the existing curated edit; five-component AI editorial points are separate from personal ratings. Charcoal ribs lead above light-grey plain denim in a clean dark-to-light hierarchy. The tucked waist articulates upper texture without another hue or neckline detail. Character is restrained rather than adventurous, and unknown denim cut and ribbed fabric bulk limit silhouette precision.",
+        "score": 0,
+        "status": "held",
+        "principle": "Visible rib texture, described hem and exact trouser hierarchy",
+        "focalPoint": "Charcoal ribbed crew torso against light-grey plain denim"
+      },
+      "assessment": {
+        "points": [
+          27,
+          18,
+          17,
+          14,
+          12
+        ],
+        "note": "Charcoal ribs lead above light-grey plain denim in a clean dark-to-light hierarchy. The tucked waist articulates upper texture without another hue or neckline detail. Character is restrained rather than adventurous, and unknown denim cut and ribbed fabric bulk limit silhouette precision. The crew is worn alone with its straight hem tucked; torso and sleeve ribs remain exposed, but the hem edge itself is concealed. Dimensions, fibre and personal fit are unknown.",
+        "version": "valet-fashion-v17-ribbed-colours",
+        "reviewed": "2026-12-21",
+        "reviewer": "Copilot / gpt-6.1-sol (final editorial review; delegated draft model unavailable)",
+        "evidence": "Metadata-led draft by delegated Copilot, whose model identity was unavailable. Final editorial review by Copilot / gpt-6.1-sol after reading all90 distinct authored notes and component judgments. Bounded native review covers three owner-supplied front views, one per colour, three garment-only products and all90 distinct photographic preview tiles. Charcoal ribbed full sleeve is explicitly owned with vertical ribs, full sleeves, crew neck and straight hem. Current canonical inventory/recipes define exact hem and layer order. Colours, rib spacing, cuffs, fabric and geometry remain approximate; fibre, dimensions, drape and personal fit are unknown. Historical olive-ribbed stays withdrawn under a different identity. Default and explicit charcoal aliases share their exact composition. AI clothing points are not personal ratings or recommendation ranks. No new dedicated editorial or wear evidence."
+      }
+    },
+    "charcoal-ribbed--light-grey-jeans--untucked": {
+      "recommendation": {
+        "title": "Charcoal ribbed crew / Untucked single top / Light-grey plain denim",
+        "mood": "everyday",
+        "reason": "Held at recommendation rank 0 to preserve the existing curated edit; five-component AI editorial points are separate from personal ratings. Light-grey plain denim makes the free dark-charcoal straight hem readable, with full-torso ribs as a quiet upper focus. It ties the tucked version because an uninterrupted top line offsets less waist articulation here. Limited hue character is deliberate, and real lengths remain unknown.",
+        "score": 0,
+        "status": "held",
+        "principle": "Visible rib texture, described hem and exact trouser hierarchy",
+        "focalPoint": "Charcoal ribbed crew torso against light-grey plain denim"
+      },
+      "assessment": {
+        "points": [
+          27,
+          18,
+          17,
+          14,
+          12
+        ],
+        "note": "Light-grey plain denim makes the free dark-charcoal straight hem readable, with full-torso ribs as a quiet upper focus. It ties the tucked version because an uninterrupted top line offsets less waist articulation here. Limited hue character is deliberate, and real lengths remain unknown. The crew is worn alone with its straight hem untucked; torso and sleeve ribs remain exposed. Dimensions, fibre and personal fit are unknown.",
+        "version": "valet-fashion-v17-ribbed-colours",
+        "reviewed": "2026-12-21",
+        "reviewer": "Copilot / gpt-6.1-sol (final editorial review; delegated draft model unavailable)",
+        "evidence": "Metadata-led draft by delegated Copilot, whose model identity was unavailable. Final editorial review by Copilot / gpt-6.1-sol after reading all90 distinct authored notes and component judgments. Bounded native review covers three owner-supplied front views, one per colour, three garment-only products and all90 distinct photographic preview tiles. Charcoal ribbed full sleeve is explicitly owned with vertical ribs, full sleeves, crew neck and straight hem. Current canonical inventory/recipes define exact hem and layer order. Colours, rib spacing, cuffs, fabric and geometry remain approximate; fibre, dimensions, drape and personal fit are unknown. Historical olive-ribbed stays withdrawn under a different identity. Default and explicit charcoal aliases share their exact composition. AI clothing points are not personal ratings or recommendation ranks. No new dedicated editorial or wear evidence."
+      }
+    },
+    "charcoal-ribbed--light-grey-jeans--reference": {
+      "recommendation": {
+        "title": "Charcoal ribbed crew / Charcoal waffle outer / Light-grey plain denim",
+        "mood": "everyday",
+        "reason": "Held at recommendation rank 0 to preserve the existing curated edit; five-component AI editorial points are separate from personal ratings. Light-grey plain denim separates the dark charcoal upper mass from the base. Waffle torso and exposed ribbed sleeves add restrained material change, but little hue or value distinguishes the tops; the covered inner earns less texture emphasis than the standalone full-torso ribbed crew.",
+        "score": 0,
+        "status": "held",
+        "principle": "Owned half-over-full order, exposed sleeve ribs and whole-palette hierarchy",
+        "focalPoint": "Charcoal oversized half sleeve framed by charcoal ribbed crew sleeves above light-grey plain denim"
+      },
+      "assessment": {
+        "points": [
+          25,
+          17,
+          18,
+          12,
+          11
+        ],
+        "note": "Light-grey plain denim separates the dark charcoal upper mass from the base. Waffle torso and exposed ribbed sleeves add restrained material change, but little hue or value distinguishes the tops; the covered inner earns less texture emphasis than the standalone full-torso ribbed crew. The ribbed crew is the tucked long-sleeve inner beneath the untucked oversized owned half-sleeve outer. Most torso ribs and the inner straight hem are hidden; visible inner ribs occur only on exposed sleeve areas. Collar overlap is unverified. Dimensions, fibre and personal fit are unknown.",
+        "version": "valet-fashion-v17-ribbed-colours",
+        "reviewed": "2026-12-21",
+        "reviewer": "Copilot / gpt-6.1-sol (final editorial review; delegated draft model unavailable)",
+        "evidence": "Metadata-led draft by delegated Copilot, whose model identity was unavailable. Final editorial review by Copilot / gpt-6.1-sol after reading all90 distinct authored notes and component judgments. Bounded native review covers three owner-supplied front views, one per colour, three garment-only products and all90 distinct photographic preview tiles. Charcoal ribbed full sleeve is explicitly owned with vertical ribs, full sleeves, crew neck and straight hem. Current canonical inventory/recipes define exact hem and layer order. Colours, rib spacing, cuffs, fabric and geometry remain approximate; fibre, dimensions, drape and personal fit are unknown. Historical olive-ribbed stays withdrawn under a different identity. Default and explicit charcoal aliases share their exact composition. AI clothing points are not personal ratings or recommendation ranks. No new dedicated editorial or wear evidence."
+      }
+    },
+    "charcoal-ribbed--light-grey-jeans--charcoal": {
+      "recommendation": {
+        "title": "Charcoal ribbed crew / Charcoal waffle outer / Light-grey plain denim",
+        "mood": "everyday",
+        "reason": "Held at recommendation rank 0 to preserve the existing curated edit; five-component AI editorial points are separate from personal ratings. Light-grey plain denim separates the dark charcoal upper mass from the base. Waffle torso and exposed ribbed sleeves add restrained material change, but little hue or value distinguishes the tops; the covered inner earns less texture emphasis than the standalone full-torso ribbed crew.",
+        "score": 0,
+        "status": "held",
+        "principle": "Owned half-over-full order, exposed sleeve ribs and whole-palette hierarchy",
+        "focalPoint": "Charcoal oversized half sleeve framed by charcoal ribbed crew sleeves above light-grey plain denim"
+      },
+      "assessment": {
+        "points": [
+          25,
+          17,
+          18,
+          12,
+          11
+        ],
+        "note": "Light-grey plain denim separates the dark charcoal upper mass from the base. Waffle torso and exposed ribbed sleeves add restrained material change, but little hue or value distinguishes the tops; the covered inner earns less texture emphasis than the standalone full-torso ribbed crew. The ribbed crew is the tucked long-sleeve inner beneath the untucked oversized owned half-sleeve outer. Most torso ribs and the inner straight hem are hidden; visible inner ribs occur only on exposed sleeve areas. Collar overlap is unverified. Dimensions, fibre and personal fit are unknown.",
+        "version": "valet-fashion-v17-ribbed-colours",
+        "reviewed": "2026-12-21",
+        "reviewer": "Copilot / gpt-6.1-sol (final editorial review; delegated draft model unavailable)",
+        "evidence": "Metadata-led draft by delegated Copilot, whose model identity was unavailable. Final editorial review by Copilot / gpt-6.1-sol after reading all90 distinct authored notes and component judgments. Bounded native review covers three owner-supplied front views, one per colour, three garment-only products and all90 distinct photographic preview tiles. Charcoal ribbed full sleeve is explicitly owned with vertical ribs, full sleeves, crew neck and straight hem. Current canonical inventory/recipes define exact hem and layer order. Colours, rib spacing, cuffs, fabric and geometry remain approximate; fibre, dimensions, drape and personal fit are unknown. Historical olive-ribbed stays withdrawn under a different identity. Default and explicit charcoal aliases share their exact composition. AI clothing points are not personal ratings or recommendation ranks. No new dedicated editorial or wear evidence."
+      }
+    },
+    "charcoal-ribbed--light-grey-jeans--warm-sand": {
+      "recommendation": {
+        "title": "Charcoal ribbed crew / Warm-sand waffle outer / Light-grey plain denim",
+        "mood": "everyday",
+        "reason": "Held at recommendation rank 0 to preserve the existing curated edit; five-component AI editorial points are separate from personal ratings. Warm-sand waffle over charcoal ribbed arms and light-grey plain denim makes a soft warm/neutral arrangement with dark sleeve accents. Layer order is clear at the arms, but broad sand and grey fields have limited separation, shifting focus into narrow sleeves rather than a firm torso-to-trouser hierarchy.",
+        "score": 0,
+        "status": "held",
+        "principle": "Owned half-over-full order, exposed sleeve ribs and whole-palette hierarchy",
+        "focalPoint": "Warm sand oversized half sleeve framed by charcoal ribbed crew sleeves above light-grey plain denim"
+      },
+      "assessment": {
+        "points": [
+          25,
+          15,
+          17,
+          13,
+          11
+        ],
+        "note": "Warm-sand waffle over charcoal ribbed arms and light-grey plain denim makes a soft warm/neutral arrangement with dark sleeve accents. Layer order is clear at the arms, but broad sand and grey fields have limited separation, shifting focus into narrow sleeves rather than a firm torso-to-trouser hierarchy. The ribbed crew is the tucked long-sleeve inner beneath the untucked oversized owned half-sleeve outer. Most torso ribs and the inner straight hem are hidden; visible inner ribs occur only on exposed sleeve areas. Collar overlap is unverified. Dimensions, fibre and personal fit are unknown.",
+        "version": "valet-fashion-v17-ribbed-colours",
+        "reviewed": "2026-12-21",
+        "reviewer": "Copilot / gpt-6.1-sol (final editorial review; delegated draft model unavailable)",
+        "evidence": "Metadata-led draft by delegated Copilot, whose model identity was unavailable. Final editorial review by Copilot / gpt-6.1-sol after reading all90 distinct authored notes and component judgments. Bounded native review covers three owner-supplied front views, one per colour, three garment-only products and all90 distinct photographic preview tiles. Charcoal ribbed full sleeve is explicitly owned with vertical ribs, full sleeves, crew neck and straight hem. Current canonical inventory/recipes define exact hem and layer order. Colours, rib spacing, cuffs, fabric and geometry remain approximate; fibre, dimensions, drape and personal fit are unknown. Historical olive-ribbed stays withdrawn under a different identity. Default and explicit charcoal aliases share their exact composition. AI clothing points are not personal ratings or recommendation ranks. No new dedicated editorial or wear evidence."
+      }
+    },
+    "charcoal-ribbed--light-grey-jeans--navy-blue": {
+      "recommendation": {
+        "title": "Charcoal ribbed crew / Smooth dusky-blue outer / Light-grey plain denim",
+        "mood": "everyday",
+        "reason": "Held at recommendation rank 0 to preserve the existing curated edit; five-component AI editorial points are separate from personal ratings. Smooth dusky blue over light-grey plain denim has a clean lower value break, while charcoal ribbed sleeves add restrained surface contrast. The plain base keeps detail controlled. Close-dark slate and charcoal still read more as one upper mass than a strongly contrasting sleeve study, and chest ribs remain hidden.",
+        "score": 0,
+        "status": "held",
+        "principle": "Owned half-over-full order, exposed sleeve ribs and whole-palette hierarchy",
+        "focalPoint": "Dusky blue oversized half sleeve framed by charcoal ribbed crew sleeves above light-grey plain denim"
+      },
+      "assessment": {
+        "points": [
+          26,
+          17,
+          18,
+          12,
+          12
+        ],
+        "note": "Smooth dusky blue over light-grey plain denim has a clean lower value break, while charcoal ribbed sleeves add restrained surface contrast. The plain base keeps detail controlled. Close-dark slate and charcoal still read more as one upper mass than a strongly contrasting sleeve study, and chest ribs remain hidden. The ribbed crew is the tucked long-sleeve inner beneath the untucked oversized owned half-sleeve outer. Most torso ribs and the inner straight hem are hidden; visible inner ribs occur only on exposed sleeve areas. Collar overlap is unverified. Dimensions, fibre and personal fit are unknown.",
+        "version": "valet-fashion-v17-ribbed-colours",
+        "reviewed": "2026-12-21",
+        "reviewer": "Copilot / gpt-6.1-sol (final editorial review; delegated draft model unavailable)",
+        "evidence": "Metadata-led draft by delegated Copilot, whose model identity was unavailable. Final editorial review by Copilot / gpt-6.1-sol after reading all90 distinct authored notes and component judgments. Bounded native review covers three owner-supplied front views, one per colour, three garment-only products and all90 distinct photographic preview tiles. Charcoal ribbed full sleeve is explicitly owned with vertical ribs, full sleeves, crew neck and straight hem. Current canonical inventory/recipes define exact hem and layer order. Colours, rib spacing, cuffs, fabric and geometry remain approximate; fibre, dimensions, drape and personal fit are unknown. Historical olive-ribbed stays withdrawn under a different identity. Default and explicit charcoal aliases share their exact composition. AI clothing points are not personal ratings or recommendation ranks. No new dedicated editorial or wear evidence."
+      }
+    },
+    "charcoal-ribbed--light-grey-jeans--owned-deep-black-oversized-tee": {
+      "recommendation": {
+        "title": "Charcoal ribbed crew / Deep-black waffle outer / Light-grey plain denim",
+        "mood": "everyday",
+        "reason": "Held at recommendation rank 0 to preserve the existing curated edit; five-component AI editorial points are separate from personal ratings. Deep-black waffle above light-grey plain denim makes a particularly clear graphic lower boundary. Slightly lighter charcoal ribbed arms retain a tonal frame without another hue. Arm contrast is subtler than trouser contrast and most ribs stay hidden; the strong neutral arrangement does not validate every dark layered option.",
+        "score": 0,
+        "status": "held",
+        "principle": "Owned half-over-full order, exposed sleeve ribs and whole-palette hierarchy",
+        "focalPoint": "Deep black oversized waffle T-shirt framed by charcoal ribbed crew sleeves above light-grey plain denim"
+      },
+      "assessment": {
+        "points": [
+          27,
+          19,
+          18,
+          13,
+          13
+        ],
+        "note": "Deep-black waffle above light-grey plain denim makes a particularly clear graphic lower boundary. Slightly lighter charcoal ribbed arms retain a tonal frame without another hue. Arm contrast is subtler than trouser contrast and most ribs stay hidden; the strong neutral arrangement does not validate every dark layered option. The ribbed crew is the tucked long-sleeve inner beneath the untucked oversized owned half-sleeve outer. Most torso ribs and the inner straight hem are hidden; visible inner ribs occur only on exposed sleeve areas. Collar overlap is unverified. Dimensions, fibre and personal fit are unknown.",
+        "version": "valet-fashion-v17-ribbed-colours",
+        "reviewed": "2026-12-21",
+        "reviewer": "Copilot / gpt-6.1-sol (final editorial review; delegated draft model unavailable)",
+        "evidence": "Metadata-led draft by delegated Copilot, whose model identity was unavailable. Final editorial review by Copilot / gpt-6.1-sol after reading all90 distinct authored notes and component judgments. Bounded native review covers three owner-supplied front views, one per colour, three garment-only products and all90 distinct photographic preview tiles. Charcoal ribbed full sleeve is explicitly owned with vertical ribs, full sleeves, crew neck and straight hem. Current canonical inventory/recipes define exact hem and layer order. Colours, rib spacing, cuffs, fabric and geometry remain approximate; fibre, dimensions, drape and personal fit are unknown. Historical olive-ribbed stays withdrawn under a different identity. Default and explicit charcoal aliases share their exact composition. AI clothing points are not personal ratings or recommendation ranks. No new dedicated editorial or wear evidence."
+      }
+    }
+  }
+}

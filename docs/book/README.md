@@ -6,6 +6,12 @@ Read [the last reviewed offline HTML edition](editions/v2-magazine/index.html) o
 [printable PDF](editions/v2-magazine/wardrobe-engineering.pdf). The
 [original V1 edition](editions/v1-reviewed/index.html) remains unchanged.
 
+Chapter5/S123-S124 explains an actual integrated-domain preflight failure and
+the owner's nonblocking three-colour Actions batch. Same-construction product
+derivatives do not merge garment identities or transfer historical olive
+ratings. Source publication, deployment and deferred public checks remain
+separate; frozen editions below are not refreshed by these manuscript updates.
+
 Chapter5/S117 uses the new smooth black Henley to teach construction-specific
 evidence, exact-five size assertions and the difference between25 supported
 variants,35 catalogue variants and30 private keys. Smooth garment photographs

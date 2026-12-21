@@ -396,7 +396,7 @@ export function describeOutfit(outfit: Outfit): Recommendation {
   if (historicalGarments.some(g => g.id === top.id)) return {
     ...outfit, title: 'Withdrawn garment reference', mood: 'everyday', score: 0, status: 'unconfirmed',
     principle: 'Ownership withdrawn', focalPoint: 'Historical illustration, not an owned outfit',
-    reason: 'You said you own no green full sleeves. The previously inferred olive piece is no longer inventory or a recommendation; its identity remains only so existing private records still open.',
+    reason: 'The previously inferred olive piece was withdrawn from inventory and recommendations; its identity remains only so existing private records still open. Separately confirmed garments have their own identities and do not inherit these historical keys.',
   };
   const result = pairings[top.family]?.[trouser];
   if (!result) throw new Error('Outfit must contain one known top and one known bottom.');

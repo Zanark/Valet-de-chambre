@@ -5,10 +5,12 @@ It preserves the actual brief, attempts, failures, decisions and limits as a
 readable project story for later video-script research.
 
 Canonical editable input: [manuscript.json](manuscript.json).
-The current source is **v103-three-routes-not-three-copies**, with119 scenes.
-The newest scene clarifies the three Actions workflow names, especially the
-manual route's fixed older Henley source. Only display labels change; all118
-preceding scenes, application behavior and frozen editions remain unchanged.
+The current source is **v104-a-queue-not-a-waiting-room**, with121 scenes.
+Two new scenes retain the actual light-blue integration failure and correction,
+then the owner's nonblocking Actions queue and three ribbed full-sleeve colours.
+The new olive identity does not inherit withdrawn historical records. All119
+preceding scenes and frozen editions remain unchanged. The source cutoff is
+before the new batch trigger; hosted and public outcomes remain separate.
 
 The preceding milestone remains part of that preserved history:
 The Actions experiment takes a reviewed public-safe package rather than

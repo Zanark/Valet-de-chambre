@@ -856,7 +856,7 @@ describe('owned inventory and pairings', () => {
   });
   it('withdraws inferred green ownership without destroying historical keys or personal records', () => {
     const old = { topId: 'olive-ribbed', bottomId: 'black-cargos' };
-    expect(wardrobe.some(g => g.id === old.topId || (g.family === 'olive' && g.model === 'long-sleeve'))).toBe(false);
+    expect(wardrobe.some(g => g.id === old.topId)).toBe(false);
     expect(recommendations().some(o => o.topId === old.topId)).toBe(false);
     expect(fashionDirections.flatMap(d => d.variants).some(v => v.outfit.topId === old.topId)).toBe(false);
     expect(validOutfit(old)).toBe(true);
@@ -1262,7 +1262,7 @@ describe('Copilot-authored fashion reviews', () => {
     expect(outfitOuter(historic)).toBeUndefined();
     expect(outfitImage(historic)).toBe('combinations/layered/white-tee--black-cargos--olive');
     expect(outfitGarmentIds(historic)).toEqual(['white-tee', 'reference-short-tee', 'black-cargos']);
-    expect(wardrobe.some(g => g.id === 'light-olive' || (g.family === 'olive' && g.model === 'long-sleeve'))).toBe(false);
+    expect(wardrobe.some(g => g.id === 'light-olive' || g.id === 'olive-ribbed')).toBe(false);
   });
   it('covers every supported identity including unpictured colours with bounded explained component scores', () => {
     const looks = outfitCombinations(), reviews = looks.map(fashionReview);
