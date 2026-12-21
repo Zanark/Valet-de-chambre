@@ -18,7 +18,7 @@ test('unrated catalogue lists all combinations once, toggles hems and saves one 
   await select(page, card.locator('[name=rating]'), '5');
   await click(page, card.getByRole('button', { name: 'Save rating' }));
   await expect(card).toHaveCount(0);
-  await expect(page.locator('#combination-count')).toContainText('194 not yet rated');
+  await expect(page.locator('#combination-count')).toContainText('234 not yet rated');
   const after = await privateState(page);
   expect(after.combinationRatings).toEqual({ 'white-tee--blue-jeans': 5 });
   expect(after.ratings).toEqual(before.ratings);
@@ -27,7 +27,7 @@ test('unrated catalogue lists all combinations once, toggles hems and saves one 
   await expect(card).toContainText('YOUR RATING / 5 OF 5');
   await page.reload(); await enter(page);
   await page.locator('.topbar [data-nav=tools]').click(); await tool(page, 'combinations');
-  await expect(page.locator('#combination-count')).toContainText('194 not yet rated');
+  await expect(page.locator('#combination-count')).toContainText('234 not yet rated');
 });
 
 test('legacy conflicting hem ratings remain reviewed and intact, and a board-only combination is rateable', async ({ page }) => {
@@ -35,7 +35,7 @@ test('legacy conflicting hem ratings remain reviewed and intact, and a board-onl
   const data = await privateState(page);
   data.ratings = { 'red-tee--black-cargos': 1, 'red-tee--black-cargos--untucked': 5 };
   await restorePrivate(page, data); await tool(page, 'combinations');
-  await expect(page.locator('#combination-count')).toContainText('194 not yet rated');
+  await expect(page.locator('#combination-count')).toContainText('234 not yet rated');
   await select(page, page.locator('#combination-garment'), 'red-tee');
   await expect(page.locator('[data-combination="red-tee--black-cargos"]')).toHaveCount(0);
   await select(page, page.locator('#combination-filter'), 'all');

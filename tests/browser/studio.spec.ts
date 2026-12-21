@@ -910,7 +910,7 @@ test('filters, keyboard selection, locked recommendations and export remain avai
   await click(page, page.locator('[data-style=minimal]'));
   await click(page, page.locator('[data-garment=white-tee]'));
   await page.locator('button[data-panel=wardrobe]').click();
-  await page.locator('[data-category=top]').click(); await expect(page.locator('.garment-card')).toHaveCount(11);
+  await page.locator('[data-category=top]').click(); await expect(page.locator('.garment-card')).toHaveCount(12);
   await page.locator('#search').fill('lilac'); await expect(page.locator('.garment-card')).toHaveCount(1);
   await (await screen(page, page.locator('[data-garment=lilac-tee]'))).focus(); await page.keyboard.press('Enter');
   await expect(page.locator('#current-title')).toHaveText('Lilac, sharply framed');

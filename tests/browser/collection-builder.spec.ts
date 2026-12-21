@@ -216,10 +216,10 @@ test('the garment rail includes unpictured combinations and keeps the selected e
   await page.locator('.panel-tabs [data-panel=preview]').click();
   await page.locator('#looks-garment').selectOption('deep-charcoal-cargos');
   const list = page.locator('#garment-looks-list');
-  await expect(list.locator('[data-garment-look]')).toHaveCount(37);
-  await expect(list.locator('.outfit-board')).toHaveCount(37);
+  await expect(list.locator('[data-garment-look]')).toHaveCount(46);
+  await expect(list.locator('.outfit-board')).toHaveCount(46);
   await expect(list.locator('img:not([src*="/garments/"])')).toHaveCount(0);
-  await expect(page.locator('#garment-looks-count')).toHaveText('37 looks / 0 with editorials');
+  await expect(page.locator('#garment-looks-count')).toHaveText('46 looks / 0 with editorials');
   const look = list.locator('[data-garment-look="brown-waffle--deep-charcoal-cargos--untucked"]');
   await look.scrollIntoViewIfNeeded(); await look.click();
   await expect(look).toHaveAttribute('aria-pressed', 'true');

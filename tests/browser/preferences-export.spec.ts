@@ -89,12 +89,12 @@ test('one private handoff preserves exact ratings, saves, legacy collections, se
   expect(Object.keys(result.session.tools.formDrafts).sort()).toEqual(['garment-photo-form', 'restore-form']);
   expect(result.outfitChoices.find((look: { key: string }) => look.key === a)).toMatchObject({ personalRating: 1, saved: true, favoriteWearEntryIds: ['wear-fixture'] });
   expect(result.outfitChoices.find((look: { key: string }) => look.key === b)).toMatchObject({ personalRating: 4, saved: true, favoriteWearEntryIds: [] });
-  expect(result.outfitChoices).toHaveLength(562);
+  expect(result.outfitChoices).toHaveLength(607);
   expect(result.outfitChoices.find((look: { key: string }) => look.key === a).fashionAssessment.reference).toBe(false);
   expect(result.assessmentRubric).toHaveLength(5);
   expect(result.imageCoverage.summary).toMatchObject({
     styledPhotoTarget: 295, availablePhotos: 57, missingPhotos: 238,
-    supportedStyledCombinations: 187, missingWithinApp: 130, requiresAppSupport: 63,
+    supportedStyledCombinations: 232, missingWithinApp: 175, requiresAppSupport: 63,
   });
   expect(result.imageCoverage.combinations).toHaveLength(295);
   expect(result.imageCoverage.styleOverviewImages).toHaveLength(4);
