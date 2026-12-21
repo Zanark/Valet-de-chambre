@@ -1,0 +1,102 @@
+{
+  "schemaVersion": 1,
+  "garmentId": "pink-oversized-hoodie",
+  "method": "Registered style/hem photographic bases; garment-only linear-light masked recolouring matching the browser. Unmasked RGBA unchanged.",
+  "limits": "Reused fictional model photographs, approximate colour/base fabric and cut, not new dedicated editorials or exact worn fit. No new board rasters stored on the website.",
+  "pillow": "12.2.0",
+  "numpy": "2.3.5",
+  "compositions": [
+    {
+      "key": "pink-oversized-hoodie--black-cargo-joggers",
+      "garmentIds": [
+        "pink-oversized-hoodie",
+        "black-cargo-joggers"
+      ],
+      "hem": "untucked",
+      "template": "hoodie-untucked-cargo-jogger",
+      "photo": "editorial/template-photos/hoodie-joggers.webp",
+      "photoSHA256": "21781df0b5c9168681e7b063802c34008fafc73013349e57d097f86631de1652",
+      "masks": {
+        "top": {
+          "path": "editorial/template-masks/hoodie-joggers-top.png",
+          "sha256": "bdc33fca8ed316346c8bbcff89c8d84bd8137d09b3ff05337995a54182a050a2"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/hoodie-joggers-bottom.png",
+          "sha256": "20d419bd86bc571ec22d07c744d710b5ef15dc15d3d636ff7fbae6e11ecde3a5"
+        }
+      },
+      "previewSHA256": "c48bdfc855300c86a89b7a0a98879ea0cf0b4531ea7361a4d4bafab292de6bd1",
+      "limits": "Reusable fictional adult Indian male in a relaxed standing pose; untucked oversized pullover hoodie and heavy-duty baggy cargo joggers with gathered cuffs. Two stacked cargo pockets on one leg and one on the opposite leg. Original folds, face, hands, shoes and set retained. Source-specific top and bottom masks recolour clothing only. Silhouette, cloth and colour are approximations, not personal fit or a new dedicated exact-outfit editorial. Chunky shoes are styling references, not inventory. Native3:4 composition preserves the complete figure. Owner selected the normal standing direction after rejecting breakdance."
+    },
+    {
+      "key": "pink-oversized-hoodie--grey-cargo-joggers",
+      "garmentIds": [
+        "pink-oversized-hoodie",
+        "grey-cargo-joggers"
+      ],
+      "hem": "untucked",
+      "template": "hoodie-untucked-cargo-jogger",
+      "photo": "editorial/template-photos/hoodie-joggers.webp",
+      "photoSHA256": "21781df0b5c9168681e7b063802c34008fafc73013349e57d097f86631de1652",
+      "masks": {
+        "top": {
+          "path": "editorial/template-masks/hoodie-joggers-top.png",
+          "sha256": "bdc33fca8ed316346c8bbcff89c8d84bd8137d09b3ff05337995a54182a050a2"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/hoodie-joggers-bottom.png",
+          "sha256": "20d419bd86bc571ec22d07c744d710b5ef15dc15d3d636ff7fbae6e11ecde3a5"
+        }
+      },
+      "previewSHA256": "b70547344a03ff24125d47cbb7e3e92b5c302e69d05ca7420a86b9a8dc41e93b",
+      "limits": "Reusable fictional adult Indian male in a relaxed standing pose; untucked oversized pullover hoodie and heavy-duty baggy cargo joggers with gathered cuffs. Two stacked cargo pockets on one leg and one on the opposite leg. Original folds, face, hands, shoes and set retained. Source-specific top and bottom masks recolour clothing only. Silhouette, cloth and colour are approximations, not personal fit or a new dedicated exact-outfit editorial. Chunky shoes are styling references, not inventory. Native3:4 composition preserves the complete figure. Owner selected the normal standing direction after rejecting breakdance."
+    },
+    {
+      "key": "pink-oversized-hoodie--beige-cargo-joggers",
+      "garmentIds": [
+        "pink-oversized-hoodie",
+        "beige-cargo-joggers"
+      ],
+      "hem": "untucked",
+      "template": "hoodie-untucked-cargo-jogger",
+      "photo": "editorial/template-photos/hoodie-joggers.webp",
+      "photoSHA256": "21781df0b5c9168681e7b063802c34008fafc73013349e57d097f86631de1652",
+      "masks": {
+        "top": {
+          "path": "editorial/template-masks/hoodie-joggers-top.png",
+          "sha256": "bdc33fca8ed316346c8bbcff89c8d84bd8137d09b3ff05337995a54182a050a2"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/hoodie-joggers-bottom.png",
+          "sha256": "20d419bd86bc571ec22d07c744d710b5ef15dc15d3d636ff7fbae6e11ecde3a5"
+        }
+      },
+      "previewSHA256": "beed09bb8326e7d5a8a6120874fb92151742d2dd9a3f85741de2176a73dd05fd",
+      "limits": "Reusable fictional adult Indian male in a relaxed standing pose; untucked oversized pullover hoodie and heavy-duty baggy cargo joggers with gathered cuffs. Two stacked cargo pockets on one leg and one on the opposite leg. Original folds, face, hands, shoes and set retained. Source-specific top and bottom masks recolour clothing only. Silhouette, cloth and colour are approximations, not personal fit or a new dedicated exact-outfit editorial. Chunky shoes are styling references, not inventory. Native3:4 composition preserves the complete figure. Owner selected the normal standing direction after rejecting breakdance."
+    },
+    {
+      "key": "pink-oversized-hoodie--brown-cargo-joggers",
+      "garmentIds": [
+        "pink-oversized-hoodie",
+        "brown-cargo-joggers"
+      ],
+      "hem": "untucked",
+      "template": "hoodie-untucked-cargo-jogger",
+      "photo": "editorial/template-photos/hoodie-joggers.webp",
+      "photoSHA256": "21781df0b5c9168681e7b063802c34008fafc73013349e57d097f86631de1652",
+      "masks": {
+        "top": {
+          "path": "editorial/template-masks/hoodie-joggers-top.png",
+          "sha256": "bdc33fca8ed316346c8bbcff89c8d84bd8137d09b3ff05337995a54182a050a2"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/hoodie-joggers-bottom.png",
+          "sha256": "20d419bd86bc571ec22d07c744d710b5ef15dc15d3d636ff7fbae6e11ecde3a5"
+        }
+      },
+      "previewSHA256": "ddfb96416bf682e8db54314f903aab94a3abdfadd9a480b31ec3e4a717970e21",
+      "limits": "Reusable fictional adult Indian male in a relaxed standing pose; untucked oversized pullover hoodie and heavy-duty baggy cargo joggers with gathered cuffs. Two stacked cargo pockets on one leg and one on the opposite leg. Original folds, face, hands, shoes and set retained. Source-specific top and bottom masks recolour clothing only. Silhouette, cloth and colour are approximations, not personal fit or a new dedicated exact-outfit editorial. Chunky shoes are styling references, not inventory. Native3:4 composition preserves the complete figure. Owner selected the normal standing direction after rejecting breakdance."
+    }
+  ]
+}

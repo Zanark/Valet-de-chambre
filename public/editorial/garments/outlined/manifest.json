@@ -283,6 +283,94 @@
       "sourceSHA256": "7839d9b486f16a2c2b3aaa431b426f3ef7cce7114dc70e77df98b16b759b022a",
       "method": "New reference-conditioned generated garment-only navy corduroy shacket, master sha256:f556c159f0a4a0a16985d876073f11117297efc90089af004c9c36a825d79d29. Genuine transparent master resized without stretching onto600x800 canvas. Spread collar, two flap chest pockets, full cuffs and fine wales retained. Generated approximation, not an actual owned-garment photograph or a commercial model crop. No person, logo, label or added accessory.",
       "onboardingRequest": "onboarding/requests/navy-corduroy-shacket/manifest.json"
+    },
+    {
+      "id": "beige-cargo-joggers",
+      "path": "beige-cargo-joggers.webp",
+      "sha256": "633c8816341c2aedf2364018495d85517348823570373a587f986602e5051cef",
+      "width": 600,
+      "height": 800,
+      "source": "../transparent/beige-cargo-joggers.webp",
+      "sourceSHA256": "c6e540714071dd851b68b2bb4f79bc1cddbf67af45229a6161c75aac99f37ca8",
+      "method": "Reference-conditioned generated garment-only black cargo jogger master sha256:d61259bc4704482b05af559995581f7ed8e66b93905a8d2a6051c1518d56725c. Locally extracted background and recoloured same-construction derivative for this explicitly owned colour; preserved photographic shading and hardware,600x800 RGBA transparent margins. FINAL corrected asymmetrical2+1 cargo-pocket layout, baggy lower legs and gathered cuffs retained; earlier2+2 and2+0 masters rejected. Generated approximation, not a photo of the actual garment or a commercial-model crop.",
+      "onboardingRequest": "onboarding/requests/beige-cargo-joggers/manifest.json"
+    },
+    {
+      "id": "black-cargo-joggers",
+      "path": "black-cargo-joggers.webp",
+      "sha256": "221e29efb21d4c27e2d7b1182de451ba365add9303e0db54333ad86e47d6ac14",
+      "width": 600,
+      "height": 800,
+      "source": "../transparent/black-cargo-joggers.webp",
+      "sourceSHA256": "cad46ea3c0649bccb95ac2b175387e55a44012aaeae54b82bb4672678eaa9a3d",
+      "method": "Reference-conditioned generated garment-only black cargo jogger master sha256:d61259bc4704482b05af559995581f7ed8e66b93905a8d2a6051c1518d56725c. Locally extracted background and recoloured same-construction derivative for this explicitly owned colour; preserved photographic shading and hardware,600x800 RGBA transparent margins. FINAL corrected asymmetrical2+1 cargo-pocket layout, baggy lower legs and gathered cuffs retained; earlier2+2 and2+0 masters rejected. Generated approximation, not a photo of the actual garment or a commercial-model crop.",
+      "onboardingRequest": "onboarding/requests/black-cargo-joggers/manifest.json"
+    },
+    {
+      "id": "black-oversized-hoodie",
+      "path": "black-oversized-hoodie.webp",
+      "sha256": "777db5b4b7f2621e08fc922f730f8499b6bc7f457f465b4d73e851b3317f3e2d",
+      "width": 600,
+      "height": 800,
+      "source": "../transparent/black-oversized-hoodie.webp",
+      "sourceSHA256": "1aad97e48d6ee37e37f47bb75eaeb1587bdb0a0b68440b8069f7fd34c730d219",
+      "method": "Reference-conditioned generated garment-only black hoodie master sha256:089dc9e0db48cdf7c5ca19b4c8ac3d9b00a0c5738143683193bae93f957c6eaa. Locally extracted background and recoloured same-construction derivative for this explicitly owned colour; preserved photographic shading and hardware,600x800 RGBA transparent margins. Hood, drawstrings, kangaroo pocket and ribs retained. Generated approximation, not a photo of the actual garment or a commercial-model crop.",
+      "onboardingRequest": "onboarding/requests/black-oversized-hoodie/manifest.json"
+    },
+    {
+      "id": "brown-cargo-joggers",
+      "path": "brown-cargo-joggers.webp",
+      "sha256": "c102f5692878e220ebb23dcaf49a9ca150c9a173abbe317e6780f39ad67950e7",
+      "width": 600,
+      "height": 800,
+      "source": "../transparent/brown-cargo-joggers.webp",
+      "sourceSHA256": "51cc8ff5df3e27fdec7b1e61d4a31c3a3da38cc03ad9f3c476a40a2bbdbd0d9e",
+      "method": "Reference-conditioned generated garment-only black cargo jogger master sha256:d61259bc4704482b05af559995581f7ed8e66b93905a8d2a6051c1518d56725c. Locally extracted background and recoloured same-construction derivative for this explicitly owned colour; preserved photographic shading and hardware,600x800 RGBA transparent margins. FINAL corrected asymmetrical2+1 cargo-pocket layout, baggy lower legs and gathered cuffs retained; earlier2+2 and2+0 masters rejected. Generated approximation, not a photo of the actual garment or a commercial-model crop.",
+      "onboardingRequest": "onboarding/requests/brown-cargo-joggers/manifest.json"
+    },
+    {
+      "id": "green-oversized-hoodie",
+      "path": "green-oversized-hoodie.webp",
+      "sha256": "ce7d155310ce0e5e66f707b3a16026d51b0fb260de84e008bfb75b7782541c51",
+      "width": 600,
+      "height": 800,
+      "source": "../transparent/green-oversized-hoodie.webp",
+      "sourceSHA256": "84f3e9726865e331bc0078affbd678e1d897bf7d613c5eb2b8c4239d5c2e99e5",
+      "method": "Reference-conditioned generated garment-only black hoodie master sha256:089dc9e0db48cdf7c5ca19b4c8ac3d9b00a0c5738143683193bae93f957c6eaa. Locally extracted background and recoloured same-construction derivative for this explicitly owned colour; preserved photographic shading and hardware,600x800 RGBA transparent margins. Hood, drawstrings, kangaroo pocket and ribs retained. Generated approximation, not a photo of the actual garment or a commercial-model crop.",
+      "onboardingRequest": "onboarding/requests/green-oversized-hoodie/manifest.json"
+    },
+    {
+      "id": "grey-cargo-joggers",
+      "path": "grey-cargo-joggers.webp",
+      "sha256": "a1966288f51dfddf0b4763bcf53c058e722e11b487f979c45c9677b4e6bf5199",
+      "width": 600,
+      "height": 800,
+      "source": "../transparent/grey-cargo-joggers.webp",
+      "sourceSHA256": "cc1b6f447bc6acd7b89bdb471aa5125b544177c9382c9461c1727c1e2ebcb138",
+      "method": "Reference-conditioned generated garment-only black cargo jogger master sha256:d61259bc4704482b05af559995581f7ed8e66b93905a8d2a6051c1518d56725c. Locally extracted background and recoloured same-construction derivative for this explicitly owned colour; preserved photographic shading and hardware,600x800 RGBA transparent margins. FINAL corrected asymmetrical2+1 cargo-pocket layout, baggy lower legs and gathered cuffs retained; earlier2+2 and2+0 masters rejected. Generated approximation, not a photo of the actual garment or a commercial-model crop.",
+      "onboardingRequest": "onboarding/requests/grey-cargo-joggers/manifest.json"
+    },
+    {
+      "id": "light-blue-oversized-hoodie",
+      "path": "light-blue-oversized-hoodie.webp",
+      "sha256": "d7c63b7e8d85c582cb694a761ac9fed99dad35a02b57c10f350894a803f1e6f6",
+      "width": 600,
+      "height": 800,
+      "source": "../transparent/light-blue-oversized-hoodie.webp",
+      "sourceSHA256": "f50436e78c24cddc2630aee3b42f41b84601c481812b71695a413f6328f2704e",
+      "method": "Reference-conditioned generated garment-only black hoodie master sha256:089dc9e0db48cdf7c5ca19b4c8ac3d9b00a0c5738143683193bae93f957c6eaa. Locally extracted background and recoloured same-construction derivative for this explicitly owned colour; preserved photographic shading and hardware,600x800 RGBA transparent margins. Hood, drawstrings, kangaroo pocket and ribs retained. Generated approximation, not a photo of the actual garment or a commercial-model crop.",
+      "onboardingRequest": "onboarding/requests/light-blue-oversized-hoodie/manifest.json"
+    },
+    {
+      "id": "pink-oversized-hoodie",
+      "path": "pink-oversized-hoodie.webp",
+      "sha256": "a440db3e0694e8c1836ed573b40face69124c676c2814a148f0f693848ef0d0d",
+      "width": 600,
+      "height": 800,
+      "source": "../transparent/pink-oversized-hoodie.webp",
+      "sourceSHA256": "e50f35898060416ed82e028200dbab8fe401a25a2cc2a0214317caf7a8adbb9b",
+      "method": "Reference-conditioned generated garment-only black hoodie master sha256:089dc9e0db48cdf7c5ca19b4c8ac3d9b00a0c5738143683193bae93f957c6eaa. Locally extracted background and recoloured same-construction derivative for this explicitly owned colour; preserved photographic shading and hardware,600x800 RGBA transparent margins. Hood, drawstrings, kangaroo pocket and ribs retained. Generated approximation, not a photo of the actual garment or a commercial-model crop.",
+      "onboardingRequest": "onboarding/requests/pink-oversized-hoodie/manifest.json"
     }
   ],
   "review": {
