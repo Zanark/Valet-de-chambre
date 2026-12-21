@@ -217,6 +217,39 @@
       "sourceSHA256": "f0b3316b6de6945adbb7ec5ba90053ad864f5e6967d017a55c2ea143c90153ac",
       "method": "Colour-only derivative of the existing public-safe generated cloud-white smooth full-sleeve crew-neck product. Its alpha, silhouette, smooth knit shading and folds are preserved; locally recoloured to approximate light sky blue. Not a new AI generation, a worn-torso crop or a photograph of the actual owned garment. No private references or people included.",
       "onboardingRequest": "onboarding/requests/light-blue-long-sleeve/manifest.json"
+    },
+    {
+      "id": "camel-ribbed",
+      "path": "camel-ribbed.webp",
+      "sha256": "cf98d285bd152a4d4cf872bc170b45637eca090fb8025f99c78e35471ec81664",
+      "width": 600,
+      "height": 800,
+      "source": "../transparent/camel-ribbed.webp",
+      "sourceSHA256": "844fe267fcd13938fe8190fd8b4cec5f6d7e61ae3d4c4ff31cb6554df683e8d0",
+      "method": "Colour-only derivative of existing public-safe generated grey-ribbed transparent product, source sha256:69e1bd5704952e1bedacb6cc5263f2663a69de5d11d8d6754c79c70f44d33497. Linear-light recolouring preserves its alpha, silhouette, visible vertical-rib shading and folds. Approximate colour, rib spacing and cut; not a new AI generation, a model crop or a photograph of the actual owned garment. No commercial references or people included.",
+      "onboardingRequest": "onboarding/requests/camel-ribbed/manifest.json"
+    },
+    {
+      "id": "charcoal-ribbed",
+      "path": "charcoal-ribbed.webp",
+      "sha256": "0b734d32f3dfd38f2583ecca55abf0f1af878a2d6186deb4997e3f29f5bf8226",
+      "width": 600,
+      "height": 800,
+      "source": "../transparent/charcoal-ribbed.webp",
+      "sourceSHA256": "ed2255269aebdbc7a355af862446adfc24af29139adf23eba379a25482c29aed",
+      "method": "Colour-only derivative of existing public-safe generated grey-ribbed transparent product, source sha256:69e1bd5704952e1bedacb6cc5263f2663a69de5d11d8d6754c79c70f44d33497. Linear-light recolouring preserves its alpha, silhouette, visible vertical-rib shading and folds. Approximate colour, rib spacing and cut; not a new AI generation, a model crop or a photograph of the actual owned garment. No commercial references or people included.",
+      "onboardingRequest": "onboarding/requests/charcoal-ribbed/manifest.json"
+    },
+    {
+      "id": "olive-green-ribbed",
+      "path": "olive-green-ribbed.webp",
+      "sha256": "4abe10fd945731f951ae0d62a99ea77a8b9c7e45dc0a6873c9e4ed6b9b154e05",
+      "width": 600,
+      "height": 800,
+      "source": "../transparent/olive-green-ribbed.webp",
+      "sourceSHA256": "112f32bf1a22092a3aa12871e26aa7cf417d4c9c52001650a326deb8b7754844",
+      "method": "Colour-only derivative of existing public-safe generated grey-ribbed transparent product, source sha256:69e1bd5704952e1bedacb6cc5263f2663a69de5d11d8d6754c79c70f44d33497. Linear-light recolouring preserves its alpha, silhouette, visible vertical-rib shading and folds. Approximate colour, rib spacing and cut; not a new AI generation, a model crop or a photograph of the actual owned garment. No commercial references or people included.",
+      "onboardingRequest": "onboarding/requests/olive-green-ribbed/manifest.json"
     }
   ],
   "review": {

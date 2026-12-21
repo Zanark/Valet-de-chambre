@@ -1,0 +1,940 @@
+{
+  "schemaVersion": 1,
+  "garmentId": "charcoal-ribbed",
+  "method": "Registered style/hem photographic bases; garment-only linear-light masked recolouring matching the browser. Unmasked RGBA unchanged.",
+  "limits": "Reused fictional model photographs, approximate colour/base fabric and cut, not new dedicated editorials or exact worn fit. No new board rasters stored on the website.",
+  "pillow": "12.2.0",
+  "numpy": "2.3.5",
+  "compositions": [
+    {
+      "key": "charcoal-ribbed--blue-jeans",
+      "garmentIds": [
+        "charcoal-ribbed",
+        "blue-jeans"
+      ],
+      "hem": "tucked",
+      "template": "full-tucked-jeans",
+      "photo": "editorial/combinations/sources/long--smooth--blue-jeans.webp",
+      "photoSHA256": "3b329f05f6aa809faa4b88ea7118140f83e39d7d12710a3fc0fdfee566b085bb",
+      "masks": {
+        "top": {
+          "path": "editorial/combinations/sources/long--smooth--blue-jeans-cloth.png",
+          "sha256": "c5a85b601b9e5759a0a67c9266a0ebb53820cf1b08351825bd99836e2c6bc51b"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/full-tucked-jeans-bottom.png",
+          "sha256": "a622633478288130cc390cf2d18982cc87f69a0c0396e60bc4aa518bca2b6458"
+        }
+      },
+      "previewSHA256": "62437b499175af11e689c0527ee15db2272c0ec3db711fe84712d90407a2dfac",
+      "limits": "Reused historical fictional model; masked colour approximation. Base fabric, pose and geometry are retained, not an exact garment or fit prediction."
+    },
+    {
+      "key": "charcoal-ribbed--blue-jeans--untucked",
+      "garmentIds": [
+        "charcoal-ribbed",
+        "blue-jeans"
+      ],
+      "hem": "untucked",
+      "template": "full-untucked-jeans",
+      "photo": "editorial/combinations/sources/untucked--smooth--blue-jeans.webp",
+      "photoSHA256": "ae51de4c04fadb91cde7003f57339136ff6e84f8318aad05f3a91516c41fcf19",
+      "masks": {
+        "top": {
+          "path": "editorial/combinations/sources/untucked--smooth--blue-jeans-cloth.png",
+          "sha256": "38d416bca54d336a43a4476bf3de989ef194422692b9cb8c6dbba85778cc93a2"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/full-untucked-jeans-bottom.png",
+          "sha256": "84909f04ce38d20910b6b777318ba0b544895d250071c2093e4e3d025fba3e60"
+        }
+      },
+      "previewSHA256": "cb956c180a5f92e76028a216ffb0853d5cc18137bbc69c4ffa0b8ee61b64c9df",
+      "limits": "Reused historical fictional model; masked colour approximation. Base fabric, pose and geometry are retained, not an exact garment or fit prediction."
+    },
+    {
+      "key": "charcoal-ribbed--blue-jeans--reference",
+      "garmentIds": [
+        "charcoal-ribbed",
+        "charcoal-half-sleeve",
+        "blue-jeans"
+      ],
+      "hem": null,
+      "template": "skater-jeans",
+      "photo": "editorial/combinations/sources/layered--smooth--blue-jeans.webp",
+      "photoSHA256": "76b5131e26aa6b445bff085bb89baef4856f22fb8af8da33a7f8198a278d4b06",
+      "masks": {
+        "top": {
+          "path": "editorial/combinations/sources/layered--smooth--blue-jeans-inner.png",
+          "sha256": "fd2ccadb3903a265ed748280b760e5777d28c1ea3d81534e57ca3570a15d42b9"
+        },
+        "outer": {
+          "path": "editorial/combinations/sources/layered--smooth--blue-jeans-outer.png",
+          "sha256": "a7cb3a6571ed554cd74c8e36686e9ae7d30c1806ac605ace822e790b9f847ed0"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/skater-jeans-bottom.png",
+          "sha256": "55001ed2ef88bdbb4266869fa97f21fbc666cd3ebf461f653684c7b824c1e449"
+        }
+      },
+      "previewSHA256": "85ebddb333b984c4bea8e120e4dcb3b00c28d210853d9c7cc30eb88c2d81a7e3",
+      "limits": "Reused historical fictional model; masked colour approximation. Base fabric, pose and geometry are retained, not an exact garment or fit prediction."
+    },
+    {
+      "key": "charcoal-ribbed--blue-jeans--charcoal",
+      "garmentIds": [
+        "charcoal-ribbed",
+        "charcoal-half-sleeve",
+        "blue-jeans"
+      ],
+      "hem": null,
+      "template": "skater-jeans",
+      "photo": "editorial/combinations/sources/layered--smooth--blue-jeans.webp",
+      "photoSHA256": "76b5131e26aa6b445bff085bb89baef4856f22fb8af8da33a7f8198a278d4b06",
+      "masks": {
+        "top": {
+          "path": "editorial/combinations/sources/layered--smooth--blue-jeans-inner.png",
+          "sha256": "fd2ccadb3903a265ed748280b760e5777d28c1ea3d81534e57ca3570a15d42b9"
+        },
+        "outer": {
+          "path": "editorial/combinations/sources/layered--smooth--blue-jeans-outer.png",
+          "sha256": "a7cb3a6571ed554cd74c8e36686e9ae7d30c1806ac605ace822e790b9f847ed0"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/skater-jeans-bottom.png",
+          "sha256": "55001ed2ef88bdbb4266869fa97f21fbc666cd3ebf461f653684c7b824c1e449"
+        }
+      },
+      "previewSHA256": "85ebddb333b984c4bea8e120e4dcb3b00c28d210853d9c7cc30eb88c2d81a7e3",
+      "limits": "Reused historical fictional model; masked colour approximation. Base fabric, pose and geometry are retained, not an exact garment or fit prediction."
+    },
+    {
+      "key": "charcoal-ribbed--blue-jeans--warm-sand",
+      "garmentIds": [
+        "charcoal-ribbed",
+        "sand-half-sleeve",
+        "blue-jeans"
+      ],
+      "hem": null,
+      "template": "skater-jeans",
+      "photo": "editorial/combinations/sources/layered--smooth--blue-jeans.webp",
+      "photoSHA256": "76b5131e26aa6b445bff085bb89baef4856f22fb8af8da33a7f8198a278d4b06",
+      "masks": {
+        "top": {
+          "path": "editorial/combinations/sources/layered--smooth--blue-jeans-inner.png",
+          "sha256": "fd2ccadb3903a265ed748280b760e5777d28c1ea3d81534e57ca3570a15d42b9"
+        },
+        "outer": {
+          "path": "editorial/combinations/sources/layered--smooth--blue-jeans-outer.png",
+          "sha256": "a7cb3a6571ed554cd74c8e36686e9ae7d30c1806ac605ace822e790b9f847ed0"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/skater-jeans-bottom.png",
+          "sha256": "55001ed2ef88bdbb4266869fa97f21fbc666cd3ebf461f653684c7b824c1e449"
+        }
+      },
+      "previewSHA256": "5f23c57ba814339b6f3ec3d0c4b21e5ab3190e4f27dfe7ccf74623484ff456e2",
+      "limits": "Reused historical fictional model; masked colour approximation. Base fabric, pose and geometry are retained, not an exact garment or fit prediction."
+    },
+    {
+      "key": "charcoal-ribbed--blue-jeans--navy-blue",
+      "garmentIds": [
+        "charcoal-ribbed",
+        "navy-half-sleeve",
+        "blue-jeans"
+      ],
+      "hem": null,
+      "template": "skater-jeans",
+      "photo": "editorial/combinations/sources/layered--smooth--blue-jeans.webp",
+      "photoSHA256": "76b5131e26aa6b445bff085bb89baef4856f22fb8af8da33a7f8198a278d4b06",
+      "masks": {
+        "top": {
+          "path": "editorial/combinations/sources/layered--smooth--blue-jeans-inner.png",
+          "sha256": "fd2ccadb3903a265ed748280b760e5777d28c1ea3d81534e57ca3570a15d42b9"
+        },
+        "outer": {
+          "path": "editorial/combinations/sources/layered--smooth--blue-jeans-outer.png",
+          "sha256": "a7cb3a6571ed554cd74c8e36686e9ae7d30c1806ac605ace822e790b9f847ed0"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/skater-jeans-bottom.png",
+          "sha256": "55001ed2ef88bdbb4266869fa97f21fbc666cd3ebf461f653684c7b824c1e449"
+        }
+      },
+      "previewSHA256": "8f4a1c66bc3feb4582c932ad586240a55c8d83a1e325e20d0106c6e64e566f63",
+      "limits": "Reused historical fictional model; masked colour approximation. Base fabric, pose and geometry are retained, not an exact garment or fit prediction."
+    },
+    {
+      "key": "charcoal-ribbed--blue-jeans--owned-deep-black-oversized-tee",
+      "garmentIds": [
+        "charcoal-ribbed",
+        "deep-black-oversized-tee",
+        "blue-jeans"
+      ],
+      "hem": null,
+      "template": "skater-jeans",
+      "photo": "editorial/combinations/sources/layered--smooth--blue-jeans.webp",
+      "photoSHA256": "76b5131e26aa6b445bff085bb89baef4856f22fb8af8da33a7f8198a278d4b06",
+      "masks": {
+        "top": {
+          "path": "editorial/combinations/sources/layered--smooth--blue-jeans-inner.png",
+          "sha256": "fd2ccadb3903a265ed748280b760e5777d28c1ea3d81534e57ca3570a15d42b9"
+        },
+        "outer": {
+          "path": "editorial/combinations/sources/layered--smooth--blue-jeans-outer.png",
+          "sha256": "a7cb3a6571ed554cd74c8e36686e9ae7d30c1806ac605ace822e790b9f847ed0"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/skater-jeans-bottom.png",
+          "sha256": "55001ed2ef88bdbb4266869fa97f21fbc666cd3ebf461f653684c7b824c1e449"
+        }
+      },
+      "previewSHA256": "da154f594658fbc408408e0bb4f7908dc1182d01ef580e2c1f212dd4c4cc6016",
+      "limits": "Reused historical fictional model; masked colour approximation. Base fabric, pose and geometry are retained, not an exact garment or fit prediction."
+    },
+    {
+      "key": "charcoal-ribbed--black-cargos",
+      "garmentIds": [
+        "charcoal-ribbed",
+        "black-cargos"
+      ],
+      "hem": "tucked",
+      "template": "full-tucked-cargo",
+      "photo": "editorial/combinations/sources/long--smooth--black-cargos.webp",
+      "photoSHA256": "822830eb5376f5632a49ceeeacfaa137d4e7c127417981c88534a9333d8d9c98",
+      "masks": {
+        "top": {
+          "path": "editorial/combinations/sources/long--smooth--black-cargos-cloth.png",
+          "sha256": "7e424b71d8010a5e5ca8c835e51f7c9fd6835afa2679473815d202f8ffd98f03"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/full-tucked-cargo-bottom.png",
+          "sha256": "4e32b7f106de68713d24eeaff4b04cbadcaf206cddabb2b6149fcc2aaf4b3fe9"
+        }
+      },
+      "previewSHA256": "2eb25ce1e6ea65a105c4365a5adf6a01557e05c4b228e7deeafe932a289f6fc5",
+      "limits": "Reused historical fictional model; masked colour approximation. Base fabric, pose and geometry are retained, not an exact garment or fit prediction."
+    },
+    {
+      "key": "charcoal-ribbed--black-cargos--untucked",
+      "garmentIds": [
+        "charcoal-ribbed",
+        "black-cargos"
+      ],
+      "hem": "untucked",
+      "template": "full-untucked-cargo",
+      "photo": "editorial/combinations/sources/untucked--smooth--black-cargos.webp",
+      "photoSHA256": "474546a61a201e328143d58efdcf425a01076befea8b4711ee2284e2e22f0845",
+      "masks": {
+        "top": {
+          "path": "editorial/combinations/sources/untucked--smooth--black-cargos-cloth.png",
+          "sha256": "72cf74f0b460afc13b3306bb2ec4b962888b1e6bd6ace040aab77d88755c3393"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/full-untucked-cargo-bottom.png",
+          "sha256": "2cba9692995c6908c08c30cfdc24e4ce49e6bcf4c946cb446293c6f0faebfbca"
+        }
+      },
+      "previewSHA256": "5b91953266ffadc29570d9cef707936278e052838fd771a04afff0c00c6d4275",
+      "limits": "Reused historical fictional model; masked colour approximation. Base fabric, pose and geometry are retained, not an exact garment or fit prediction."
+    },
+    {
+      "key": "charcoal-ribbed--black-cargos--reference",
+      "garmentIds": [
+        "charcoal-ribbed",
+        "charcoal-half-sleeve",
+        "black-cargos"
+      ],
+      "hem": null,
+      "template": "skater-cargo",
+      "photo": "editorial/combinations/sources/layered--smooth--black-cargos.webp",
+      "photoSHA256": "b1d39b8bfe23ea40893986244c59d3d2e3dc1564fad1481cd30289ad80e1cacf",
+      "masks": {
+        "top": {
+          "path": "editorial/combinations/sources/layered--smooth--black-cargos-inner.png",
+          "sha256": "ccdba2ae91299a12c6f960751255b527e4853371f429a4ce1a1377c56285f142"
+        },
+        "outer": {
+          "path": "editorial/combinations/sources/layered--smooth--black-cargos-outer.png",
+          "sha256": "b5b61a6cb2e3b9c1623a4aa764ff759acf7d5e31c03ce64550324fe5f3d1651f"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/skater-cargo-bottom.png",
+          "sha256": "fe977705885ac92f32dce7fcef7d10e39b26063136b74207ffc9b24f1ecdde4a"
+        }
+      },
+      "previewSHA256": "52806ddd1b05ade48cbd5c0f3a7d2b21f71ab1d55e63f525b7f50761e139825b",
+      "limits": "Reused historical fictional model; masked colour approximation. Base fabric, pose and geometry are retained, not an exact garment or fit prediction."
+    },
+    {
+      "key": "charcoal-ribbed--black-cargos--charcoal",
+      "garmentIds": [
+        "charcoal-ribbed",
+        "charcoal-half-sleeve",
+        "black-cargos"
+      ],
+      "hem": null,
+      "template": "skater-cargo",
+      "photo": "editorial/combinations/sources/layered--smooth--black-cargos.webp",
+      "photoSHA256": "b1d39b8bfe23ea40893986244c59d3d2e3dc1564fad1481cd30289ad80e1cacf",
+      "masks": {
+        "top": {
+          "path": "editorial/combinations/sources/layered--smooth--black-cargos-inner.png",
+          "sha256": "ccdba2ae91299a12c6f960751255b527e4853371f429a4ce1a1377c56285f142"
+        },
+        "outer": {
+          "path": "editorial/combinations/sources/layered--smooth--black-cargos-outer.png",
+          "sha256": "b5b61a6cb2e3b9c1623a4aa764ff759acf7d5e31c03ce64550324fe5f3d1651f"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/skater-cargo-bottom.png",
+          "sha256": "fe977705885ac92f32dce7fcef7d10e39b26063136b74207ffc9b24f1ecdde4a"
+        }
+      },
+      "previewSHA256": "52806ddd1b05ade48cbd5c0f3a7d2b21f71ab1d55e63f525b7f50761e139825b",
+      "limits": "Reused historical fictional model; masked colour approximation. Base fabric, pose and geometry are retained, not an exact garment or fit prediction."
+    },
+    {
+      "key": "charcoal-ribbed--black-cargos--warm-sand",
+      "garmentIds": [
+        "charcoal-ribbed",
+        "sand-half-sleeve",
+        "black-cargos"
+      ],
+      "hem": null,
+      "template": "skater-cargo",
+      "photo": "editorial/combinations/sources/layered--smooth--black-cargos.webp",
+      "photoSHA256": "b1d39b8bfe23ea40893986244c59d3d2e3dc1564fad1481cd30289ad80e1cacf",
+      "masks": {
+        "top": {
+          "path": "editorial/combinations/sources/layered--smooth--black-cargos-inner.png",
+          "sha256": "ccdba2ae91299a12c6f960751255b527e4853371f429a4ce1a1377c56285f142"
+        },
+        "outer": {
+          "path": "editorial/combinations/sources/layered--smooth--black-cargos-outer.png",
+          "sha256": "b5b61a6cb2e3b9c1623a4aa764ff759acf7d5e31c03ce64550324fe5f3d1651f"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/skater-cargo-bottom.png",
+          "sha256": "fe977705885ac92f32dce7fcef7d10e39b26063136b74207ffc9b24f1ecdde4a"
+        }
+      },
+      "previewSHA256": "61e7b2874f1f606857ce8f5db013a6e1bac19fbed52692d8cec6b87d1f5b1ae3",
+      "limits": "Reused historical fictional model; masked colour approximation. Base fabric, pose and geometry are retained, not an exact garment or fit prediction."
+    },
+    {
+      "key": "charcoal-ribbed--black-cargos--navy-blue",
+      "garmentIds": [
+        "charcoal-ribbed",
+        "navy-half-sleeve",
+        "black-cargos"
+      ],
+      "hem": null,
+      "template": "skater-cargo",
+      "photo": "editorial/combinations/sources/layered--smooth--black-cargos.webp",
+      "photoSHA256": "b1d39b8bfe23ea40893986244c59d3d2e3dc1564fad1481cd30289ad80e1cacf",
+      "masks": {
+        "top": {
+          "path": "editorial/combinations/sources/layered--smooth--black-cargos-inner.png",
+          "sha256": "ccdba2ae91299a12c6f960751255b527e4853371f429a4ce1a1377c56285f142"
+        },
+        "outer": {
+          "path": "editorial/combinations/sources/layered--smooth--black-cargos-outer.png",
+          "sha256": "b5b61a6cb2e3b9c1623a4aa764ff759acf7d5e31c03ce64550324fe5f3d1651f"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/skater-cargo-bottom.png",
+          "sha256": "fe977705885ac92f32dce7fcef7d10e39b26063136b74207ffc9b24f1ecdde4a"
+        }
+      },
+      "previewSHA256": "58d5f16caac3042528f033ea6f3c57fdf754ccfe1c260cf1fdbb698fe8aff270",
+      "limits": "Reused historical fictional model; masked colour approximation. Base fabric, pose and geometry are retained, not an exact garment or fit prediction."
+    },
+    {
+      "key": "charcoal-ribbed--black-cargos--owned-deep-black-oversized-tee",
+      "garmentIds": [
+        "charcoal-ribbed",
+        "deep-black-oversized-tee",
+        "black-cargos"
+      ],
+      "hem": null,
+      "template": "skater-cargo",
+      "photo": "editorial/combinations/sources/layered--smooth--black-cargos.webp",
+      "photoSHA256": "b1d39b8bfe23ea40893986244c59d3d2e3dc1564fad1481cd30289ad80e1cacf",
+      "masks": {
+        "top": {
+          "path": "editorial/combinations/sources/layered--smooth--black-cargos-inner.png",
+          "sha256": "ccdba2ae91299a12c6f960751255b527e4853371f429a4ce1a1377c56285f142"
+        },
+        "outer": {
+          "path": "editorial/combinations/sources/layered--smooth--black-cargos-outer.png",
+          "sha256": "b5b61a6cb2e3b9c1623a4aa764ff759acf7d5e31c03ce64550324fe5f3d1651f"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/skater-cargo-bottom.png",
+          "sha256": "fe977705885ac92f32dce7fcef7d10e39b26063136b74207ffc9b24f1ecdde4a"
+        }
+      },
+      "previewSHA256": "758dd0eaf953a6afc4ea1766d3f864072224955ad1aa95634c68acc44cd3c6d6",
+      "limits": "Reused historical fictional model; masked colour approximation. Base fabric, pose and geometry are retained, not an exact garment or fit prediction."
+    },
+    {
+      "key": "charcoal-ribbed--deep-charcoal-cargos",
+      "garmentIds": [
+        "charcoal-ribbed",
+        "deep-charcoal-cargos"
+      ],
+      "hem": "tucked",
+      "template": "full-tucked-cargo",
+      "photo": "editorial/combinations/sources/long--smooth--black-cargos.webp",
+      "photoSHA256": "822830eb5376f5632a49ceeeacfaa137d4e7c127417981c88534a9333d8d9c98",
+      "masks": {
+        "top": {
+          "path": "editorial/combinations/sources/long--smooth--black-cargos-cloth.png",
+          "sha256": "7e424b71d8010a5e5ca8c835e51f7c9fd6835afa2679473815d202f8ffd98f03"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/full-tucked-cargo-bottom.png",
+          "sha256": "4e32b7f106de68713d24eeaff4b04cbadcaf206cddabb2b6149fcc2aaf4b3fe9"
+        }
+      },
+      "previewSHA256": "d7da1436e7acd395fd61d21a3dd46632bc0614425b89d123a4d4f344630c5b85",
+      "limits": "Reused historical fictional model; masked colour approximation. Base fabric, pose and geometry are retained, not an exact garment or fit prediction."
+    },
+    {
+      "key": "charcoal-ribbed--deep-charcoal-cargos--untucked",
+      "garmentIds": [
+        "charcoal-ribbed",
+        "deep-charcoal-cargos"
+      ],
+      "hem": "untucked",
+      "template": "full-untucked-cargo",
+      "photo": "editorial/combinations/sources/untucked--smooth--black-cargos.webp",
+      "photoSHA256": "474546a61a201e328143d58efdcf425a01076befea8b4711ee2284e2e22f0845",
+      "masks": {
+        "top": {
+          "path": "editorial/combinations/sources/untucked--smooth--black-cargos-cloth.png",
+          "sha256": "72cf74f0b460afc13b3306bb2ec4b962888b1e6bd6ace040aab77d88755c3393"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/full-untucked-cargo-bottom.png",
+          "sha256": "2cba9692995c6908c08c30cfdc24e4ce49e6bcf4c946cb446293c6f0faebfbca"
+        }
+      },
+      "previewSHA256": "0cacc07be5c9222b1f61059136090210b27eba13e0be546fc15bf3b8f1669f12",
+      "limits": "Reused historical fictional model; masked colour approximation. Base fabric, pose and geometry are retained, not an exact garment or fit prediction."
+    },
+    {
+      "key": "charcoal-ribbed--deep-charcoal-cargos--reference",
+      "garmentIds": [
+        "charcoal-ribbed",
+        "charcoal-half-sleeve",
+        "deep-charcoal-cargos"
+      ],
+      "hem": null,
+      "template": "skater-cargo",
+      "photo": "editorial/combinations/sources/layered--smooth--black-cargos.webp",
+      "photoSHA256": "b1d39b8bfe23ea40893986244c59d3d2e3dc1564fad1481cd30289ad80e1cacf",
+      "masks": {
+        "top": {
+          "path": "editorial/combinations/sources/layered--smooth--black-cargos-inner.png",
+          "sha256": "ccdba2ae91299a12c6f960751255b527e4853371f429a4ce1a1377c56285f142"
+        },
+        "outer": {
+          "path": "editorial/combinations/sources/layered--smooth--black-cargos-outer.png",
+          "sha256": "b5b61a6cb2e3b9c1623a4aa764ff759acf7d5e31c03ce64550324fe5f3d1651f"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/skater-cargo-bottom.png",
+          "sha256": "fe977705885ac92f32dce7fcef7d10e39b26063136b74207ffc9b24f1ecdde4a"
+        }
+      },
+      "previewSHA256": "d789f8eedb7a1a60f62cab8980c7de940c3c6f5721d03a7ba8631e945493058c",
+      "limits": "Reused historical fictional model; masked colour approximation. Base fabric, pose and geometry are retained, not an exact garment or fit prediction."
+    },
+    {
+      "key": "charcoal-ribbed--deep-charcoal-cargos--charcoal",
+      "garmentIds": [
+        "charcoal-ribbed",
+        "charcoal-half-sleeve",
+        "deep-charcoal-cargos"
+      ],
+      "hem": null,
+      "template": "skater-cargo",
+      "photo": "editorial/combinations/sources/layered--smooth--black-cargos.webp",
+      "photoSHA256": "b1d39b8bfe23ea40893986244c59d3d2e3dc1564fad1481cd30289ad80e1cacf",
+      "masks": {
+        "top": {
+          "path": "editorial/combinations/sources/layered--smooth--black-cargos-inner.png",
+          "sha256": "ccdba2ae91299a12c6f960751255b527e4853371f429a4ce1a1377c56285f142"
+        },
+        "outer": {
+          "path": "editorial/combinations/sources/layered--smooth--black-cargos-outer.png",
+          "sha256": "b5b61a6cb2e3b9c1623a4aa764ff759acf7d5e31c03ce64550324fe5f3d1651f"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/skater-cargo-bottom.png",
+          "sha256": "fe977705885ac92f32dce7fcef7d10e39b26063136b74207ffc9b24f1ecdde4a"
+        }
+      },
+      "previewSHA256": "d789f8eedb7a1a60f62cab8980c7de940c3c6f5721d03a7ba8631e945493058c",
+      "limits": "Reused historical fictional model; masked colour approximation. Base fabric, pose and geometry are retained, not an exact garment or fit prediction."
+    },
+    {
+      "key": "charcoal-ribbed--deep-charcoal-cargos--warm-sand",
+      "garmentIds": [
+        "charcoal-ribbed",
+        "sand-half-sleeve",
+        "deep-charcoal-cargos"
+      ],
+      "hem": null,
+      "template": "skater-cargo",
+      "photo": "editorial/combinations/sources/layered--smooth--black-cargos.webp",
+      "photoSHA256": "b1d39b8bfe23ea40893986244c59d3d2e3dc1564fad1481cd30289ad80e1cacf",
+      "masks": {
+        "top": {
+          "path": "editorial/combinations/sources/layered--smooth--black-cargos-inner.png",
+          "sha256": "ccdba2ae91299a12c6f960751255b527e4853371f429a4ce1a1377c56285f142"
+        },
+        "outer": {
+          "path": "editorial/combinations/sources/layered--smooth--black-cargos-outer.png",
+          "sha256": "b5b61a6cb2e3b9c1623a4aa764ff759acf7d5e31c03ce64550324fe5f3d1651f"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/skater-cargo-bottom.png",
+          "sha256": "fe977705885ac92f32dce7fcef7d10e39b26063136b74207ffc9b24f1ecdde4a"
+        }
+      },
+      "previewSHA256": "1ba6930961e346095ee703fad15de87fc741bd0a220d5d31889d25484b10f68a",
+      "limits": "Reused historical fictional model; masked colour approximation. Base fabric, pose and geometry are retained, not an exact garment or fit prediction."
+    },
+    {
+      "key": "charcoal-ribbed--deep-charcoal-cargos--navy-blue",
+      "garmentIds": [
+        "charcoal-ribbed",
+        "navy-half-sleeve",
+        "deep-charcoal-cargos"
+      ],
+      "hem": null,
+      "template": "skater-cargo",
+      "photo": "editorial/combinations/sources/layered--smooth--black-cargos.webp",
+      "photoSHA256": "b1d39b8bfe23ea40893986244c59d3d2e3dc1564fad1481cd30289ad80e1cacf",
+      "masks": {
+        "top": {
+          "path": "editorial/combinations/sources/layered--smooth--black-cargos-inner.png",
+          "sha256": "ccdba2ae91299a12c6f960751255b527e4853371f429a4ce1a1377c56285f142"
+        },
+        "outer": {
+          "path": "editorial/combinations/sources/layered--smooth--black-cargos-outer.png",
+          "sha256": "b5b61a6cb2e3b9c1623a4aa764ff759acf7d5e31c03ce64550324fe5f3d1651f"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/skater-cargo-bottom.png",
+          "sha256": "fe977705885ac92f32dce7fcef7d10e39b26063136b74207ffc9b24f1ecdde4a"
+        }
+      },
+      "previewSHA256": "4c26e8e02d4d6d1d8d02db0d7a7c682b24334260ded24f4c1eaa153a9a78cd3c",
+      "limits": "Reused historical fictional model; masked colour approximation. Base fabric, pose and geometry are retained, not an exact garment or fit prediction."
+    },
+    {
+      "key": "charcoal-ribbed--deep-charcoal-cargos--owned-deep-black-oversized-tee",
+      "garmentIds": [
+        "charcoal-ribbed",
+        "deep-black-oversized-tee",
+        "deep-charcoal-cargos"
+      ],
+      "hem": null,
+      "template": "skater-cargo",
+      "photo": "editorial/combinations/sources/layered--smooth--black-cargos.webp",
+      "photoSHA256": "b1d39b8bfe23ea40893986244c59d3d2e3dc1564fad1481cd30289ad80e1cacf",
+      "masks": {
+        "top": {
+          "path": "editorial/combinations/sources/layered--smooth--black-cargos-inner.png",
+          "sha256": "ccdba2ae91299a12c6f960751255b527e4853371f429a4ce1a1377c56285f142"
+        },
+        "outer": {
+          "path": "editorial/combinations/sources/layered--smooth--black-cargos-outer.png",
+          "sha256": "b5b61a6cb2e3b9c1623a4aa764ff759acf7d5e31c03ce64550324fe5f3d1651f"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/skater-cargo-bottom.png",
+          "sha256": "fe977705885ac92f32dce7fcef7d10e39b26063136b74207ffc9b24f1ecdde4a"
+        }
+      },
+      "previewSHA256": "3847529ee9acc8f2667b5f42ca9db1f0b9174cfe167038906fe03d3fddb9cfc6",
+      "limits": "Reused historical fictional model; masked colour approximation. Base fabric, pose and geometry are retained, not an exact garment or fit prediction."
+    },
+    {
+      "key": "charcoal-ribbed--olive-cargos",
+      "garmentIds": [
+        "charcoal-ribbed",
+        "olive-cargos"
+      ],
+      "hem": "tucked",
+      "template": "full-tucked-cargo",
+      "photo": "editorial/combinations/sources/long--smooth--black-cargos.webp",
+      "photoSHA256": "822830eb5376f5632a49ceeeacfaa137d4e7c127417981c88534a9333d8d9c98",
+      "masks": {
+        "top": {
+          "path": "editorial/combinations/sources/long--smooth--black-cargos-cloth.png",
+          "sha256": "7e424b71d8010a5e5ca8c835e51f7c9fd6835afa2679473815d202f8ffd98f03"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/full-tucked-cargo-bottom.png",
+          "sha256": "4e32b7f106de68713d24eeaff4b04cbadcaf206cddabb2b6149fcc2aaf4b3fe9"
+        }
+      },
+      "previewSHA256": "bc3ffbca2d0cc7c7020bceeb287434469cbe56304756d80caed73c0db3677906",
+      "limits": "Reused historical fictional model; masked colour approximation. Base fabric, pose and geometry are retained, not an exact garment or fit prediction."
+    },
+    {
+      "key": "charcoal-ribbed--olive-cargos--untucked",
+      "garmentIds": [
+        "charcoal-ribbed",
+        "olive-cargos"
+      ],
+      "hem": "untucked",
+      "template": "full-untucked-cargo",
+      "photo": "editorial/combinations/sources/untucked--smooth--black-cargos.webp",
+      "photoSHA256": "474546a61a201e328143d58efdcf425a01076befea8b4711ee2284e2e22f0845",
+      "masks": {
+        "top": {
+          "path": "editorial/combinations/sources/untucked--smooth--black-cargos-cloth.png",
+          "sha256": "72cf74f0b460afc13b3306bb2ec4b962888b1e6bd6ace040aab77d88755c3393"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/full-untucked-cargo-bottom.png",
+          "sha256": "2cba9692995c6908c08c30cfdc24e4ce49e6bcf4c946cb446293c6f0faebfbca"
+        }
+      },
+      "previewSHA256": "c6a0f579d135138a6ea979ca71367794e9c28ae563c6d556a5ab06a03ab2202f",
+      "limits": "Reused historical fictional model; masked colour approximation. Base fabric, pose and geometry are retained, not an exact garment or fit prediction."
+    },
+    {
+      "key": "charcoal-ribbed--olive-cargos--reference",
+      "garmentIds": [
+        "charcoal-ribbed",
+        "charcoal-half-sleeve",
+        "olive-cargos"
+      ],
+      "hem": null,
+      "template": "skater-cargo",
+      "photo": "editorial/combinations/sources/layered--smooth--black-cargos.webp",
+      "photoSHA256": "b1d39b8bfe23ea40893986244c59d3d2e3dc1564fad1481cd30289ad80e1cacf",
+      "masks": {
+        "top": {
+          "path": "editorial/combinations/sources/layered--smooth--black-cargos-inner.png",
+          "sha256": "ccdba2ae91299a12c6f960751255b527e4853371f429a4ce1a1377c56285f142"
+        },
+        "outer": {
+          "path": "editorial/combinations/sources/layered--smooth--black-cargos-outer.png",
+          "sha256": "b5b61a6cb2e3b9c1623a4aa764ff759acf7d5e31c03ce64550324fe5f3d1651f"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/skater-cargo-bottom.png",
+          "sha256": "fe977705885ac92f32dce7fcef7d10e39b26063136b74207ffc9b24f1ecdde4a"
+        }
+      },
+      "previewSHA256": "c4c3f2e2bc557aee7066a8ebad5d03c49df13f670e34ac185cf0e982e84841fa",
+      "limits": "Reused historical fictional model; masked colour approximation. Base fabric, pose and geometry are retained, not an exact garment or fit prediction."
+    },
+    {
+      "key": "charcoal-ribbed--olive-cargos--charcoal",
+      "garmentIds": [
+        "charcoal-ribbed",
+        "charcoal-half-sleeve",
+        "olive-cargos"
+      ],
+      "hem": null,
+      "template": "skater-cargo",
+      "photo": "editorial/combinations/sources/layered--smooth--black-cargos.webp",
+      "photoSHA256": "b1d39b8bfe23ea40893986244c59d3d2e3dc1564fad1481cd30289ad80e1cacf",
+      "masks": {
+        "top": {
+          "path": "editorial/combinations/sources/layered--smooth--black-cargos-inner.png",
+          "sha256": "ccdba2ae91299a12c6f960751255b527e4853371f429a4ce1a1377c56285f142"
+        },
+        "outer": {
+          "path": "editorial/combinations/sources/layered--smooth--black-cargos-outer.png",
+          "sha256": "b5b61a6cb2e3b9c1623a4aa764ff759acf7d5e31c03ce64550324fe5f3d1651f"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/skater-cargo-bottom.png",
+          "sha256": "fe977705885ac92f32dce7fcef7d10e39b26063136b74207ffc9b24f1ecdde4a"
+        }
+      },
+      "previewSHA256": "c4c3f2e2bc557aee7066a8ebad5d03c49df13f670e34ac185cf0e982e84841fa",
+      "limits": "Reused historical fictional model; masked colour approximation. Base fabric, pose and geometry are retained, not an exact garment or fit prediction."
+    },
+    {
+      "key": "charcoal-ribbed--olive-cargos--warm-sand",
+      "garmentIds": [
+        "charcoal-ribbed",
+        "sand-half-sleeve",
+        "olive-cargos"
+      ],
+      "hem": null,
+      "template": "skater-cargo",
+      "photo": "editorial/combinations/sources/layered--smooth--black-cargos.webp",
+      "photoSHA256": "b1d39b8bfe23ea40893986244c59d3d2e3dc1564fad1481cd30289ad80e1cacf",
+      "masks": {
+        "top": {
+          "path": "editorial/combinations/sources/layered--smooth--black-cargos-inner.png",
+          "sha256": "ccdba2ae91299a12c6f960751255b527e4853371f429a4ce1a1377c56285f142"
+        },
+        "outer": {
+          "path": "editorial/combinations/sources/layered--smooth--black-cargos-outer.png",
+          "sha256": "b5b61a6cb2e3b9c1623a4aa764ff759acf7d5e31c03ce64550324fe5f3d1651f"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/skater-cargo-bottom.png",
+          "sha256": "fe977705885ac92f32dce7fcef7d10e39b26063136b74207ffc9b24f1ecdde4a"
+        }
+      },
+      "previewSHA256": "c137c20abc8efa4d661acac9e4f6055ab57e3c77e68820f2fbcc0c4f364f8e25",
+      "limits": "Reused historical fictional model; masked colour approximation. Base fabric, pose and geometry are retained, not an exact garment or fit prediction."
+    },
+    {
+      "key": "charcoal-ribbed--olive-cargos--navy-blue",
+      "garmentIds": [
+        "charcoal-ribbed",
+        "navy-half-sleeve",
+        "olive-cargos"
+      ],
+      "hem": null,
+      "template": "skater-cargo",
+      "photo": "editorial/combinations/sources/layered--smooth--black-cargos.webp",
+      "photoSHA256": "b1d39b8bfe23ea40893986244c59d3d2e3dc1564fad1481cd30289ad80e1cacf",
+      "masks": {
+        "top": {
+          "path": "editorial/combinations/sources/layered--smooth--black-cargos-inner.png",
+          "sha256": "ccdba2ae91299a12c6f960751255b527e4853371f429a4ce1a1377c56285f142"
+        },
+        "outer": {
+          "path": "editorial/combinations/sources/layered--smooth--black-cargos-outer.png",
+          "sha256": "b5b61a6cb2e3b9c1623a4aa764ff759acf7d5e31c03ce64550324fe5f3d1651f"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/skater-cargo-bottom.png",
+          "sha256": "fe977705885ac92f32dce7fcef7d10e39b26063136b74207ffc9b24f1ecdde4a"
+        }
+      },
+      "previewSHA256": "39634fb46382f55b7ccb46b4e4a97d180dcc30e6881f9286c12a6fd46c76e96d",
+      "limits": "Reused historical fictional model; masked colour approximation. Base fabric, pose and geometry are retained, not an exact garment or fit prediction."
+    },
+    {
+      "key": "charcoal-ribbed--olive-cargos--owned-deep-black-oversized-tee",
+      "garmentIds": [
+        "charcoal-ribbed",
+        "deep-black-oversized-tee",
+        "olive-cargos"
+      ],
+      "hem": null,
+      "template": "skater-cargo",
+      "photo": "editorial/combinations/sources/layered--smooth--black-cargos.webp",
+      "photoSHA256": "b1d39b8bfe23ea40893986244c59d3d2e3dc1564fad1481cd30289ad80e1cacf",
+      "masks": {
+        "top": {
+          "path": "editorial/combinations/sources/layered--smooth--black-cargos-inner.png",
+          "sha256": "ccdba2ae91299a12c6f960751255b527e4853371f429a4ce1a1377c56285f142"
+        },
+        "outer": {
+          "path": "editorial/combinations/sources/layered--smooth--black-cargos-outer.png",
+          "sha256": "b5b61a6cb2e3b9c1623a4aa764ff759acf7d5e31c03ce64550324fe5f3d1651f"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/skater-cargo-bottom.png",
+          "sha256": "fe977705885ac92f32dce7fcef7d10e39b26063136b74207ffc9b24f1ecdde4a"
+        }
+      },
+      "previewSHA256": "5b32f82445b0d2d0f046be8c4d37918a86b655ad7a3b4dd6461e5a57877ee89a",
+      "limits": "Reused historical fictional model; masked colour approximation. Base fabric, pose and geometry are retained, not an exact garment or fit prediction."
+    },
+    {
+      "key": "charcoal-ribbed--light-grey-jeans",
+      "garmentIds": [
+        "charcoal-ribbed",
+        "light-grey-jeans"
+      ],
+      "hem": "tucked",
+      "template": "full-tucked-jeans",
+      "photo": "editorial/combinations/sources/long--smooth--blue-jeans.webp",
+      "photoSHA256": "3b329f05f6aa809faa4b88ea7118140f83e39d7d12710a3fc0fdfee566b085bb",
+      "masks": {
+        "top": {
+          "path": "editorial/combinations/sources/long--smooth--blue-jeans-cloth.png",
+          "sha256": "c5a85b601b9e5759a0a67c9266a0ebb53820cf1b08351825bd99836e2c6bc51b"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/full-tucked-jeans-bottom.png",
+          "sha256": "a622633478288130cc390cf2d18982cc87f69a0c0396e60bc4aa518bca2b6458"
+        }
+      },
+      "previewSHA256": "14fbc46156ac0381796668d552c53863fbe47bf0225dd16dc87f6149eaeacdd4",
+      "limits": "Reused historical fictional model; masked colour approximation. Base fabric, pose and geometry are retained, not an exact garment or fit prediction."
+    },
+    {
+      "key": "charcoal-ribbed--light-grey-jeans--untucked",
+      "garmentIds": [
+        "charcoal-ribbed",
+        "light-grey-jeans"
+      ],
+      "hem": "untucked",
+      "template": "full-untucked-jeans",
+      "photo": "editorial/combinations/sources/untucked--smooth--blue-jeans.webp",
+      "photoSHA256": "ae51de4c04fadb91cde7003f57339136ff6e84f8318aad05f3a91516c41fcf19",
+      "masks": {
+        "top": {
+          "path": "editorial/combinations/sources/untucked--smooth--blue-jeans-cloth.png",
+          "sha256": "38d416bca54d336a43a4476bf3de989ef194422692b9cb8c6dbba85778cc93a2"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/full-untucked-jeans-bottom.png",
+          "sha256": "84909f04ce38d20910b6b777318ba0b544895d250071c2093e4e3d025fba3e60"
+        }
+      },
+      "previewSHA256": "520f1fd590906bfd7385ea0f8b8309cd9bdf60c643556eb73fe0664545f8023a",
+      "limits": "Reused historical fictional model; masked colour approximation. Base fabric, pose and geometry are retained, not an exact garment or fit prediction."
+    },
+    {
+      "key": "charcoal-ribbed--light-grey-jeans--reference",
+      "garmentIds": [
+        "charcoal-ribbed",
+        "charcoal-half-sleeve",
+        "light-grey-jeans"
+      ],
+      "hem": null,
+      "template": "skater-jeans",
+      "photo": "editorial/combinations/sources/layered--smooth--blue-jeans.webp",
+      "photoSHA256": "76b5131e26aa6b445bff085bb89baef4856f22fb8af8da33a7f8198a278d4b06",
+      "masks": {
+        "top": {
+          "path": "editorial/combinations/sources/layered--smooth--blue-jeans-inner.png",
+          "sha256": "fd2ccadb3903a265ed748280b760e5777d28c1ea3d81534e57ca3570a15d42b9"
+        },
+        "outer": {
+          "path": "editorial/combinations/sources/layered--smooth--blue-jeans-outer.png",
+          "sha256": "a7cb3a6571ed554cd74c8e36686e9ae7d30c1806ac605ace822e790b9f847ed0"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/skater-jeans-bottom.png",
+          "sha256": "55001ed2ef88bdbb4266869fa97f21fbc666cd3ebf461f653684c7b824c1e449"
+        }
+      },
+      "previewSHA256": "6d4aa1ed586a20705f5f8f6825dcff6e0173be353c32d4d86033af1db40ee420",
+      "limits": "Reused historical fictional model; masked colour approximation. Base fabric, pose and geometry are retained, not an exact garment or fit prediction."
+    },
+    {
+      "key": "charcoal-ribbed--light-grey-jeans--charcoal",
+      "garmentIds": [
+        "charcoal-ribbed",
+        "charcoal-half-sleeve",
+        "light-grey-jeans"
+      ],
+      "hem": null,
+      "template": "skater-jeans",
+      "photo": "editorial/combinations/sources/layered--smooth--blue-jeans.webp",
+      "photoSHA256": "76b5131e26aa6b445bff085bb89baef4856f22fb8af8da33a7f8198a278d4b06",
+      "masks": {
+        "top": {
+          "path": "editorial/combinations/sources/layered--smooth--blue-jeans-inner.png",
+          "sha256": "fd2ccadb3903a265ed748280b760e5777d28c1ea3d81534e57ca3570a15d42b9"
+        },
+        "outer": {
+          "path": "editorial/combinations/sources/layered--smooth--blue-jeans-outer.png",
+          "sha256": "a7cb3a6571ed554cd74c8e36686e9ae7d30c1806ac605ace822e790b9f847ed0"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/skater-jeans-bottom.png",
+          "sha256": "55001ed2ef88bdbb4266869fa97f21fbc666cd3ebf461f653684c7b824c1e449"
+        }
+      },
+      "previewSHA256": "6d4aa1ed586a20705f5f8f6825dcff6e0173be353c32d4d86033af1db40ee420",
+      "limits": "Reused historical fictional model; masked colour approximation. Base fabric, pose and geometry are retained, not an exact garment or fit prediction."
+    },
+    {
+      "key": "charcoal-ribbed--light-grey-jeans--warm-sand",
+      "garmentIds": [
+        "charcoal-ribbed",
+        "sand-half-sleeve",
+        "light-grey-jeans"
+      ],
+      "hem": null,
+      "template": "skater-jeans",
+      "photo": "editorial/combinations/sources/layered--smooth--blue-jeans.webp",
+      "photoSHA256": "76b5131e26aa6b445bff085bb89baef4856f22fb8af8da33a7f8198a278d4b06",
+      "masks": {
+        "top": {
+          "path": "editorial/combinations/sources/layered--smooth--blue-jeans-inner.png",
+          "sha256": "fd2ccadb3903a265ed748280b760e5777d28c1ea3d81534e57ca3570a15d42b9"
+        },
+        "outer": {
+          "path": "editorial/combinations/sources/layered--smooth--blue-jeans-outer.png",
+          "sha256": "a7cb3a6571ed554cd74c8e36686e9ae7d30c1806ac605ace822e790b9f847ed0"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/skater-jeans-bottom.png",
+          "sha256": "55001ed2ef88bdbb4266869fa97f21fbc666cd3ebf461f653684c7b824c1e449"
+        }
+      },
+      "previewSHA256": "af561363a3ea94ca6beac9520f7ec3ef5193fd982df995c644166c5773da70d3",
+      "limits": "Reused historical fictional model; masked colour approximation. Base fabric, pose and geometry are retained, not an exact garment or fit prediction."
+    },
+    {
+      "key": "charcoal-ribbed--light-grey-jeans--navy-blue",
+      "garmentIds": [
+        "charcoal-ribbed",
+        "navy-half-sleeve",
+        "light-grey-jeans"
+      ],
+      "hem": null,
+      "template": "skater-jeans",
+      "photo": "editorial/combinations/sources/layered--smooth--blue-jeans.webp",
+      "photoSHA256": "76b5131e26aa6b445bff085bb89baef4856f22fb8af8da33a7f8198a278d4b06",
+      "masks": {
+        "top": {
+          "path": "editorial/combinations/sources/layered--smooth--blue-jeans-inner.png",
+          "sha256": "fd2ccadb3903a265ed748280b760e5777d28c1ea3d81534e57ca3570a15d42b9"
+        },
+        "outer": {
+          "path": "editorial/combinations/sources/layered--smooth--blue-jeans-outer.png",
+          "sha256": "a7cb3a6571ed554cd74c8e36686e9ae7d30c1806ac605ace822e790b9f847ed0"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/skater-jeans-bottom.png",
+          "sha256": "55001ed2ef88bdbb4266869fa97f21fbc666cd3ebf461f653684c7b824c1e449"
+        }
+      },
+      "previewSHA256": "ccc53e488752abc0318a6da8fd23265acdf7b5387cd891eaadc154a9a7a1c571",
+      "limits": "Reused historical fictional model; masked colour approximation. Base fabric, pose and geometry are retained, not an exact garment or fit prediction."
+    },
+    {
+      "key": "charcoal-ribbed--light-grey-jeans--owned-deep-black-oversized-tee",
+      "garmentIds": [
+        "charcoal-ribbed",
+        "deep-black-oversized-tee",
+        "light-grey-jeans"
+      ],
+      "hem": null,
+      "template": "skater-jeans",
+      "photo": "editorial/combinations/sources/layered--smooth--blue-jeans.webp",
+      "photoSHA256": "76b5131e26aa6b445bff085bb89baef4856f22fb8af8da33a7f8198a278d4b06",
+      "masks": {
+        "top": {
+          "path": "editorial/combinations/sources/layered--smooth--blue-jeans-inner.png",
+          "sha256": "fd2ccadb3903a265ed748280b760e5777d28c1ea3d81534e57ca3570a15d42b9"
+        },
+        "outer": {
+          "path": "editorial/combinations/sources/layered--smooth--blue-jeans-outer.png",
+          "sha256": "a7cb3a6571ed554cd74c8e36686e9ae7d30c1806ac605ace822e790b9f847ed0"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/skater-jeans-bottom.png",
+          "sha256": "55001ed2ef88bdbb4266869fa97f21fbc666cd3ebf461f653684c7b824c1e449"
+        }
+      },
+      "previewSHA256": "53e6634a0724d1ab96c1e228cf617dacc464ac0b50bbd1c5b2f10145cc3f024f",
+      "limits": "Reused historical fictional model; masked colour approximation. Base fabric, pose and geometry are retained, not an exact garment or fit prediction."
+    }
+  ]
+}
