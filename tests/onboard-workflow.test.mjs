@@ -6,6 +6,21 @@ import { dirname, join, resolve } from 'node:path';
 import { test } from 'node:test';
 
 const workflow = readFileSync(new URL('../.github/workflows/onboard-garment.yml', import.meta.url), 'utf8').replace(/\r\n/g, '\n');
+test('website releases exclude explicit local visual audits and retain the other browser checks', () => {
+  const pages = readFileSync(new URL('../.github/workflows/pages.yml', import.meta.url), 'utf8').replace(/\r\n/g, '\n');
+  assert.match(pages, /npm run build && npm test/);
+  assert.match(pages, /run: npm run test:e2e -- --grep-invert '@local-visual-audit'/);
+  assert.doesNotMatch(pages, /run: npx playwright test/);
+  const glass = readFileSync(new URL('./browser/glass.spec.ts', import.meta.url), 'utf8');
+  assert.match(glass, /painted wallpaper stays continuous during outfit changes/);
+  assert.match(glass, /toBeGreaterThan\(80\)/);
+  assert.match(glass, /Math\.max\(\.\.\.adjacent\)\)\.toBeLessThan\(12\)/);
+  assert.match(glass, /tag: \['@onboarding-environment', '@local-visual-audit'\]/);
+  assert.match(glass, /same material without extra opaque frames', \{ tag: '@local-visual-audit' \}/);
+  const scripts = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8')).scripts;
+  assert.equal(scripts['test:e2e'], 'playwright test --max-failures=1');
+  assert.equal(scripts['test:visual'], 'playwright test --max-failures=1 --grep @local-visual-audit');
+});
 const job = name => {
   const value = workflow.match(new RegExp(`^  ${name}:\\n([\\s\\S]*?)(?=^  [a-z]+:|$(?![\\s\\S]))`, 'm'));
   assert.ok(value, `Missing ${name} job`);

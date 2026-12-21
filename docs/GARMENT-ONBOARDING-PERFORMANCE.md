@@ -1,5 +1,50 @@
 # Garment onboarding: measured performance
 
+## Hoodie Fever: an eight-garment construction and image-direction batch
+
+Original hoodie request: **2026-12-22T02:14:23.308+05:30**. Four owned
+heavy-duty baggy cargo joggers join the four oversized hoodies during the
+same request. This is not a colour-only sample: it adds two constructions,
+a style, closed pending-partner dependencies and sixteen shared assessments.
+Pocket corrections2+2 ->2+0 ->2+1, rejected robot/airborne/inverted poses,
+black-jogger/anatomy corrections and the final normal-standing direction all
+remain on that original clock.
+
+Review covers all24 actual product editions, sixteen actual palettes, two
+mask overlays and the base; the active pose sheet contains67 tiles. Corrected
+blue sleeve-edge masking receives a complete second sheet review. Eight
+non-draft packages reproduce their bound hashes. One guard invocation ran
+while manifests were being rebound and saw conflicting intermediate evidence;
+it is retained as a failed sequencing attempt, not a persistent pair mismatch.
+The stable final guard passes.
+
+First actual37-garment qualification builds, then passes115/116 domains:
+the legacy purchase helper offered new joggers to unsupported ordinary tops.
+Correct its construction boundary and add a focused regression; do not broaden
+the old expected partners. The next invocation passes117 domains, the
+storage/raster case and twenty inventory/exact-ID cases (including every
+new garment at desktop and phone) before a new browser fixture assumes owner
+colour order instead of registry installation order. Correct that set assertion,
+not the user's inventory or the UI order. Final local completion,
+publication/trigger and public review are separately measured endpoints.
+
+The final actual37-garment invocation completes at
+**2026-12-22T03:10:51.431+05:30**: build,117 domains, one environment case,
+25 inventory/exact-ID cases and one isolated automatic-tools case pass.
+All24 package/publication/workflow guards also pass against registered
+inventory. The original request-to-local-ready interval is
+**3388.123 seconds =56m28.123s**, including the new constructions, imagery,
+owner-directed pose changes, mask correction and all failed attempts.
+The final scoped invocation takes255.770s; it is not the whole request
+duration, a full-site audit or a ten-minute success. Source push, run
+initiation and deferred hosted/public outcomes remain separate.
+
+The owner separately reports failed website run50894212677, then explicitly
+makes native wallpaper and other nonessential cosmetic checks local-only.
+This is a release-priority correction, not an optical pass or a throughput
+improvement. No completed speedup or cost/CPU claim is inferred from this
+still-evolving sample.
+
 ## A new construction: navy corduroy shacket
 
 Original request: **2026-12-22T00:31:46.403+05:30**. This changes the garment

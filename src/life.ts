@@ -262,8 +262,12 @@ export function assessPurchase(category: 'top' | 'bottom', color: string, model:
   const duplicates = wardrobe.filter(g => g.category === category && g.model === model && distance(g.color, color) < 40);
   return {
     duplicates,
-    partners: wardrobe.filter(g => (category === 'top' && g.category === 'bottom')
-      || (category === 'bottom' && g.category === 'top')),
+    partners: wardrobe.filter(g => {
+      if (!((category === 'top' && g.category === 'bottom') || (category === 'bottom' && g.category === 'top'))) return false;
+      const hoodie = category === 'top' ? model === 'hoodie' : g.model === 'hoodie';
+      const cargoJogger = category === 'bottom' ? model === 'cargo-jogger' : g.model === 'cargo-jogger';
+      return hoodie === cargoJogger;
+    }),
     verdict: duplicates.length
       ? 'Probably skip: a similar colour and cut is already owned. A replacement need could change that decision.'
       : 'Consider, not a buy instruction: this colour/cut differs from the closest owned pieces. Verify fabric, comfort and a real need first.',

@@ -6,6 +6,7 @@ export const collectionTypes = [
   { id: 'ribbed-full-sleeves', label: 'Ribbed full sleeves', category: 'top' },
   { id: 'henley', label: 'Henley', category: 'top' },
   { id: 'oversized-half-sleeves', label: 'Oversized half sleeves', category: 'top' },
+  { id: 'hoodies', label: 'Hoodies', category: 'top' },
   { id: 'shackets', label: 'Shackets', category: 'top' },
   { id: 'jackets', label: 'Jackets', category: 'top' },
   { id: 'cosplay', label: 'Cosplay', category: 'top' },
@@ -23,11 +24,13 @@ export type CollectionType = typeof collectionTypes[number]['id'];
 
 export function garmentCollectionType(garment: Garment): CollectionType {
   switch (garment.model) {
+    case 'hoodie': return 'hoodies';
     case 'shacket': return 'shackets';
     case 'short-sleeve': return 'oversized-half-sleeves';
     case 'long-sleeve': return garment.neckline === 'henley' ? 'henley'
       : garment.texture === 'vertical-rib' ? 'ribbed-full-sleeves' : 'oversized-full-sleeves';
     case 'cargo': return 'cargo-trousers';
+    case 'cargo-jogger': return 'cargo-joggers';
     case 'jeans': return ['blue-jeans', 'light-grey-jeans'].includes(garment.id) ? 'straight-fit-jeans' : 'other-jeans';
   }
 }

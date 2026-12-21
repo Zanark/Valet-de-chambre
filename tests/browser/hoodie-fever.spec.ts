@@ -1,0 +1,65 @@
+import { expect, test } from '@playwright/test';
+import style from '../../src/hoodie-style.json' with { type: 'json' };
+import { wardrobe } from '../../src/wardrobe';
+import { choosePieces, click, enter, openStyle } from './viewport-helpers';
+
+test('black-oversized-hoodie onboarding keeps Hoodie Fever controls jogger-only and rejects unsupported mixed styles', async ({ page }) => {
+  test.skip(![...style.garmentIds, ...style.bottomIds].every(id => wardrobe.some(garment => garment.id === id)),
+    'The eight reviewed Hoodie Fever Actions entries have not all been installed.');
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('./'); await enter(page);
+  await click(page, page.locator('[data-category="top"]'));
+  await click(page, page.locator('[data-collection-type="hoodies"]'));
+  expect(await page.locator('#garments [data-garment]').evaluateAll(cards => cards.map(card => (card as HTMLElement).dataset.garment).sort()))
+    .toEqual([...style.garmentIds].sort());
+  await expect(page.locator('#garments')).toContainText('Oversized pullover hoodie');
+  await expect(page.locator('[data-collection-type="cargo-joggers"]')).toHaveCount(0);
+  await page.locator('.panel-tabs [data-panel=combinations]').click();
+  const family = await openStyle(page, 'hoodie-fever');
+  await expect(family.locator('summary img')).toHaveAttribute('src', /styles\/hoodie-fever-freeze\.webp/);
+  await expect(family.locator('[data-gallery-tuck],[data-gallery-outer]')).toHaveCount(0);
+  await expect(family.locator('.style-card')).toHaveCount(1);
+  const shirt = family.locator('[data-gallery-shirt]');
+  const bottom = family.locator('[data-gallery-bottom]');
+  expect(await shirt.locator('option').evaluateAll(options => options.map(option => (option as HTMLOptionElement).value).sort()))
+    .toEqual([...style.garmentIds].sort());
+  expect(await bottom.locator('option').evaluateAll(options => options.map(option => (option as HTMLOptionElement).value).sort()))
+    .toEqual([...style.bottomIds].sort());
+  await expect(bottom).toHaveAttribute('data-trouser-kind', 'cargo-jogger');
+  await shirt.selectOption('pink-oversized-hoodie');
+  await bottom.selectOption('beige-cargo-joggers');
+  const key = 'pink-oversized-hoodie--beige-cargo-joggers';
+  await expect(family.locator('.style-card')).toHaveAttribute('data-outfit-key', key);
+  await click(page, family.locator('.style-card'));
+  await page.locator('.panel-tabs [data-panel=preview]').click();
+  await expect(page.locator('.outfit-desk')).toHaveAttribute('data-mode', 'hoodie');
+  await expect(page.locator('#current-description')).toContainText('untucked');
+  await expect(page.locator('#selected-look [data-selected-piece]')).toHaveCount(2);
+  await expect(page.locator('#look-photo [data-template-key]')).toHaveAttribute('data-template-family', 'hoodie-untucked');
+  await expect(page.locator('#look-photo [data-template-key]')).toHaveAttribute('data-template-ready', 'true');
+  await click(page, page.locator('#save-look'));
+  await page.reload(); await enter(page);
+  const restored = await openStyle(page, 'hoodie-fever');
+  await expect(restored.locator('[data-gallery-shirt]')).toHaveValue('pink-oversized-hoodie');
+  await expect(restored.locator('[data-gallery-bottom]')).toHaveValue('beige-cargo-joggers');
+  const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('valet-wardrobe-v1')!));
+  expect(saved.outfit).toEqual({ topId: 'pink-oversized-hoodie', bottomId: 'beige-cargo-joggers' });
+  expect(saved.saved).toContainEqual({ ...saved.outfit, id: key });
+  await page.locator('.topbar [data-nav=saved]').click();
+  await expect(page.locator(`#saved-grid [data-saved-combination="${key}"] [data-board-piece]`)).toHaveCount(2);
+  await page.locator('.topbar [data-nav=studio]').click();
+
+  await page.getByRole('button', { name: 'Compare', exact: true }).click();
+  expect(await page.locator('#compare-left optgroup[label=Hoodies] option').count()).toBe(16);
+  await page.locator('#compare-left').selectOption(`${key}--untucked`);
+  await expect(page.locator('#compare-left-hem-label')).toBeHidden();
+  await expect(page.locator('#compare-left-result [data-board-piece]')).toHaveCount(2);
+  await expect(page.locator('#compare-left-result')).toContainText('Untucked styling');
+  await choosePieces(page, 'white-tee', 'grey-cargo-joggers');
+  await page.locator('.panel-tabs [data-panel=preview]').click();
+  await expect(page.locator('#combination-empty-message')).toContainText('outside the supported styles');
+  await expect(page.locator('#selection-board canvas,#look-rating [data-fashion-score]')).toHaveCount(0);
+  await expect(page.locator('#save-look')).toBeHidden();
+  expect(await page.evaluate(() => JSON.parse(localStorage.getItem('valet-wardrobe-v1')!).outfit)).toEqual(saved.outfit);
+});

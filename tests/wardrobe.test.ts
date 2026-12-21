@@ -121,7 +121,7 @@ describe('smooth black Henley onboarding', () => {
     expect(getGarment('black-henley')).toMatchObject({ model: 'long-sleeve', neckline: 'henley', family: 'black', size: null });
     expect(getGarment('black-henley').texture).toBeUndefined();
     const looks = outfitCombinations().filter(look => look.topId === 'black-henley' && baselineOutfit(look));
-    const expected = wardrobe.filter(item => item.category === 'bottom').flatMap(bottom =>
+    const expected = wardrobe.filter(item => item.category === 'bottom' && item.model !== 'cargo-jogger').flatMap(bottom =>
       ['', '--untucked', '--reference', '--charcoal', '--warm-sand', '--navy-blue'].map(suffix => `black-henley--${bottom.id}${suffix}`));
     expect(looks.map(outfitKey).sort()).toEqual(expected.sort());
     expect(looks.every(look => validOutfit(look) && !outfitUsesReference(look) && !hasOutfitArtwork(look))).toBe(true);
@@ -181,7 +181,7 @@ describe('smooth navy half-sleeve onboarding', () => {
     expect(garment.texture).toBeUndefined();
     expect(garment.detail).toContain('Smooth uniform fabric, not waffle');
     const looks = outfitCombinations().filter(look => outfitGarmentIds(look).includes(garment.id));
-    const expected = wardrobe.filter(item => item.category === 'bottom').flatMap(bottom => [
+    const expected = wardrobe.filter(item => item.category === 'bottom' && item.model !== 'cargo-jogger').flatMap(bottom => [
       `navy-half-sleeve--${bottom.id}`, `navy-half-sleeve--${bottom.id}--tucked`,
       ...wardrobe.filter(item => item.model === 'long-sleeve').map(inner => `${inner.id}--${bottom.id}--navy-blue`),
     ]);
@@ -260,7 +260,7 @@ describe('warm sand half-sleeve onboarding', () => {
       expect.objectContaining({ family: 'sand', model: 'short-sleeve', texture: 'waffle', neckline: 'crew', size: null }),
     ]);
     const looks = outfitCombinations().filter(look => outfitGarmentIds(look).includes('sand-half-sleeve'));
-    const expected = wardrobe.filter(garment => garment.category === 'bottom').flatMap(bottom => [
+    const expected = wardrobe.filter(garment => garment.category === 'bottom' && garment.model !== 'cargo-jogger').flatMap(bottom => [
       `sand-half-sleeve--${bottom.id}`, `sand-half-sleeve--${bottom.id}--tucked`,
       ...wardrobe.filter(garment => garment.model === 'long-sleeve').map(inner => `${inner.id}--${bottom.id}--warm-sand`),
     ]);
@@ -331,6 +331,7 @@ describe('one garment combination with hem variants', () => {
       'full-tucked', 'full-untucked', 'henley-tucked', 'henley-untucked',
       'half-tucked', 'half-untucked', 'skater', 'skater-henley',
       ...(wardrobe.some(garment => garment.category === 'outerwear' && garment.model === 'shacket') ? ['shacket'] : []),
+      ...(wardrobeCounts.hoodies ? ['hoodie-untucked'] : []),
     ]));
     for (const base of bases.values()) {
       const photograph = readFileSync(new URL(`../public/${base.photo}`, import.meta.url));
@@ -477,7 +478,7 @@ describe('owned outfit image coverage', () => {
     const coverage = outfitImageCoverage();
     expect(coverage.styleOverviewImages).toHaveLength(wardrobeCounts.styleFamilies);
     expect(coverage.styleOverviewImages[0].coverageKey).toBe('sand-tee--charcoal-half-sleeve--black-cargos--layered');
-    for (const overview of coverage.styleOverviewImages.filter(overview => !overview.outfit.outerId)) {
+    for (const overview of coverage.styleOverviewImages.filter(overview => hasOutfitArtwork(overview.outfit))) {
     const canonical = coverage.combinations.find(item => item.key === overview.coverageKey)!;
     expect(canonical.images!.clean.webPath).toBe(`editorial/${outfitImage(overview.outfit)}.webp`);
     expect(overview.image.webPath).not.toBe(canonical.images!.clean.webPath);
@@ -722,7 +723,7 @@ describe('style-first clothing options', () => {
         keys.add(outfitKey(look));
       }
     }
-    expect(keys.size).toBe(wardrobeCounts.longSleeves * wardrobe.filter(garment => garment.category === 'bottom').length * 2);
+    expect(keys.size).toBe(wardrobeCounts.longSleeves * wardrobe.filter(garment => garment.category === 'bottom' && garment.model !== 'cargo-jogger').length * 2);
     expect(() => fashionOutfit(full.variants[0], true, 'charcoal', 'black-cargos', 'brown-waffle')).toThrow('neckline');
     const ribbed = fashionOutfit(full.variants[0], true, 'charcoal', 'black-cargos', 'grey-ribbed');
     expect(outfitImage(ribbed)).toBe('combinations/editorial/grey-ribbed--black-cargos--untucked');
@@ -805,7 +806,7 @@ describe('owned inventory and pairings', () => {
         expect(validOutfit({ ...owned, ...unsupported })).toBe(false);
       }
     }
-    expect(ownedCombinations()).toHaveLength(wardrobeCounts.tops * 5);
+    expect(ownedCombinations()).toHaveLength((wardrobeCounts.tops - wardrobeCounts.hoodies) * 5 + wardrobeCounts.hoodies * (wardrobeCounts.bottoms - 5));
   });
   it('preserves the original owned-short free hem and adds a real, independent tucked composition for each bottom', () => {
     const looks = ['black-cargos', 'blue-jeans'].flatMap(bottomId => {
@@ -924,7 +925,7 @@ describe('owned inventory and pairings', () => {
     expect(getGarment('black-henley').size).toBeNull();
     expect(wardrobe.filter((g) => g.model === 'short-sleeve').every((g) => g.size === null)).toBe(true);
     expect(wardrobe.filter((g) => g.texture).every((g) => g.size === null)).toBe(true);
-    expect(wardrobe.filter((g) => g.category === 'bottom')).toHaveLength(5);
+    expect(wardrobe.filter((g) => g.category === 'bottom')).toHaveLength(wardrobeCounts.bottoms);
     expect(wardrobe.filter((g) => g.category === 'bottom').every((g) => g.size === null)).toBe(true);
   });
   it('recommends only reviewed pairs with an explicit colour principle and focal point', () => {
@@ -963,7 +964,8 @@ describe('owned inventory and pairings', () => {
       expect(outfits.every(validOutfit)).toBe(true);
     }
     expect(fashionDirections.map(d => d.name)).toEqual(['Skater fashion', 'Full-sleeve casual', 'Henley casual', 'Oversized Half Sleeve',
-      ...(wardrobeCounts.styleFamilies > 4 ? ['Autumn shacket'] : [])]);
+      ...(wardrobe.some(garment => garment.model === 'shacket') ? ['Autumn shacket'] : []),
+      ...(wardrobeCounts.hoodies ? ['Hoodie Fever'] : [])]);
     expect(fashionShirts(fashionDirections[1]).some(shirt => shirt.id === 'grey-ribbed')).toBe(true);
     expect(fashionShirts(fashionDirections[2]).some(shirt => shirt.id === 'brown-waffle')).toBe(true);
   });
@@ -975,7 +977,7 @@ describe('owned inventory and pairings', () => {
       const tucked = fashionOutfit(variant, false), untucked = fashionOutfit(variant, true);
       expect(validOutfit(tucked) && validOutfit(untucked)).toBe(true);
       expect(variant.outfit.tuck).toBeUndefined();
-      if (outfitMode(variant.outfit) === 'layered') expect(untucked).toEqual(tucked);
+      if (outfitMode(variant.outfit) === 'layered' || outfitMode(variant.outfit) === 'hoodie') expect(untucked).toEqual(tucked);
       else if (outfitMode(variant.outfit) === 'short') {
         expect(untucked).toEqual(variant.outfit);
         expect(outfitKey(tucked)).toBe(`${outfitKey(variant.outfit)}--tucked`);

@@ -586,7 +586,21 @@
       "issue": "https://github.com/Zanark/Valet-de-chambre/issues/85",
       "number": 85,
       "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhTm18g",
-      "bodyHash": "16d86b3fdf69c15ae56a0b7d6458f4f2c726e0a3318666e35e7e258aa3667b48",
+      "bodyHash": "61068c5ea1cb05cafc48e296f0058e6372dc85ad2ff5433b28bd85333c783698",
+      "status": "In Progress"
+    },
+    "87_HOODIE_FEVER_ACTIONS.todo": {
+      "issue": "https://github.com/Zanark/Valet-de-chambre/issues/86",
+      "number": 86,
+      "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhTnurA",
+      "bodyHash": "8fde9baeeedc850381f7002353074950dd9fe37f2294e08c62c96641c20e62c0",
+      "status": "In Progress"
+    },
+    "88_WEBSITE_RELEASE_GATES.todo": {
+      "issue": "https://github.com/Zanark/Valet-de-chambre/issues/87",
+      "number": 87,
+      "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhTnuyk",
+      "bodyHash": "28621c60de41276c99f26a0994bbe3c45da83b55f4c6c0e3b8f3ad91afddc2ca",
       "status": "In Progress"
     }
   },

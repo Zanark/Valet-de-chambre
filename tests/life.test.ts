@@ -4,6 +4,14 @@ import { historicalGarments, outfitImage, ownedCombinations, recommendations, wa
 import { fashionReview } from '../src/fashion-score';
 
 describe('personal outfit ratings', () => {
+  it('keeps new purchase partners inside the supported hoodie and cargo-jogger construction boundary', () => {
+    expect(assessPurchase('top', '#171719', 'hoodie').partners.map(garment => garment.id).sort())
+      .toEqual(wardrobe.filter(garment => garment.model === 'cargo-jogger').map(garment => garment.id).sort());
+    expect(assessPurchase('bottom', '#202326', 'cargo-jogger').partners.map(garment => garment.id).sort())
+      .toEqual(wardrobe.filter(garment => garment.model === 'hoodie').map(garment => garment.id).sort());
+    expect(assessPurchase('top', '#eeeef0', 'long-sleeve').partners.some(garment => garment.model === 'cargo-jogger')).toBe(false);
+    expect(assessPurchase('bottom', '#202326', 'cargo').partners.some(garment => garment.model === 'hoodie')).toBe(false);
+  });
   it('uses ratings and issued-suggestion freshness, not legacy chores, for automatic picks', () => {
     const state = initialLife(), original = todayPickCandidates(state);
     state.laundry = wardrobe.map(garment => garment.id);

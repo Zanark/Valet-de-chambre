@@ -1,7 +1,8 @@
-import { getGarment, outfitMode, outfitUsesReference, shacketInners, shacketOuters, validOutfit, wardrobe, type Outfit } from './wardrobe';
+import { getGarment, hoodieBottoms, hoodieTops, outfitMode, outfitUsesReference, shacketInners, shacketOuters, validOutfit, wardrobe, type Outfit } from './wardrobe';
+import hoodieStyle from './hoodie-style.json' with { type: 'json' };
 
 export type GalleryOuter = 'charcoal' | 'light-olive' | 'cloud-white' | 'warm-sand' | 'navy-blue' | `owned-${string}`;
-export type TrouserKind = 'cargo' | 'jeans';
+export type TrouserKind = 'cargo' | 'jeans' | 'cargo-jogger';
 
 export function isGalleryOuter(value: unknown): value is GalleryOuter {
   return typeof value === 'string' && (['charcoal', 'light-olive', 'cloud-white', 'warm-sand', 'navy-blue'].includes(value)
@@ -10,10 +11,10 @@ export function isGalleryOuter(value: unknown): value is GalleryOuter {
 
 export function trouserKind(bottomId: string): TrouserKind {
   const garment = getGarment(bottomId);
-  if (garment.category !== 'bottom' || (garment.model !== 'cargo' && garment.model !== 'jeans')) {
-    throw new Error('Choose a known cargo trouser or plain denim garment.');
+  if (garment.category !== 'bottom' || !['cargo', 'jeans', 'cargo-jogger'].includes(garment.model)) {
+    throw new Error('Choose known cargo trousers, cargo joggers or plain denim.');
   }
-  return garment.model;
+  return garment.model as TrouserKind;
 }
 
 export function trouserColours(kind: TrouserKind) {
@@ -27,6 +28,7 @@ export function halfSleeveColours() {
 function shirtsFor(outfit: Outfit) {
   if (outfit.outerId) return shacketInners();
   const top = getGarment(outfit.topId);
+  if (top.model === 'hoodie') return hoodieTops();
   return wardrobe.filter(garment => garment.category === 'top' && garment.model === top.model
     && (outfit.layered || top.model !== 'long-sleeve'
       || (garment.neckline ?? 'crew') === (top.neckline ?? 'crew')));
@@ -36,12 +38,17 @@ export function fashionShirts(style: FashionDirection) {
   return shirtsFor(style.variants[0].outfit);
 }
 
+export function fashionTrouserColours(style: FashionDirection, kind: TrouserKind) {
+  return style.id === hoodieStyle.styleId ? hoodieBottoms().filter(bottom => bottom.model === kind)
+    : kind === 'cargo-jogger' ? [] : trouserColours(kind);
+}
+
 export type FashionVariant = { id: string; name: string; outfit: Outfit };
 export type FashionDirection = {
   id: string; name: string; note: string; variants: FashionVariant[];
   overviewOutfit?: Outfit;
   overviewArt?: { name: string; alt: string };
-  plannedVariants?: { id: string; name: string; note: string }[];
+  plannedVariants?: { id: string; name: string; note: string; owned?: boolean }[];
 };
 
 export const fashionDirections: FashionDirection[] = [
@@ -72,7 +79,11 @@ export const fashionDirections: FashionDirection[] = [
       { id: 'half-denim', name: 'Denim variant', outfit: { topId: 'charcoal-half-sleeve', bottomId: 'blue-jeans' } },
     ],
     plannedVariants: [
-      { id: 'cargo-joggers', name: 'Cargo jogger variant', note: 'Thick everyday fabric, not military or tactical styling. No owned pair, colour or garment reference has been supplied yet.' },
+      { id: 'cargo-joggers', name: 'Cargo jogger variant',
+        owned: hoodieBottoms().length > 0,
+        note: hoodieBottoms().length > 0
+          ? 'Thick everyday fabric, not military or tactical styling. The owned baggy cargo joggers are currently scoped to Hoodie Fever only. This half-sleeve style has no supported jogger template or assessment.'
+          : 'Thick everyday fabric, not military or tactical styling. No owned pair, colour or garment reference has been supplied yet.' },
     ] },
   ...shacketOuters().slice(0, 1).map(outer => ({
     id: 'autumn-shacket', name: 'Autumn shacket',
@@ -84,16 +95,30 @@ export const fashionDirections: FashionDirection[] = [
       { id: 'shacket-denim', name: 'Denim variant', outfit: { topId: 'white-tee', bottomId: 'blue-jeans', outerId: outer.id } },
     ],
   })),
+  ...hoodieTops().filter(() => hoodieBottoms().length > 0).slice(0, 1).map(top => ({
+    id: hoodieStyle.styleId, name: 'Hoodie Fever',
+    note: 'An oversized smooth pullover hoodie, always untucked, with owned heavy-duty baggy cargo joggers, wide through the ankles with gathered cuffs. Two stacked flap cargo pockets sit on one leg and one cargo pocket on the opposite leg: three cargo pockets total, plus ordinary hip pockets. Both straight-fit denims and the old straight cargo trousers are excluded from this style. Other tops with these joggers are unsupported, not universally incompatible. Chunky shoes are styling references only, not inventory.',
+    overviewOutfit: { topId: hoodieTops().find(garment => garment.id === 'light-blue-oversized-hoodie')?.id ?? top.id,
+      bottomId: hoodieBottoms().find(garment => garment.id === 'black-cargo-joggers')?.id ?? hoodieBottoms()[0].id },
+    overviewArt: { name: 'styles/hoodie-fever-freeze', alt: 'Hoodie Fever style preview: a fictional adult Indian male standing relaxed and upright in a concrete studio, wearing a light-blue hoodie and black baggy cargo joggers with two stacked cargo pockets on one leg and one on the opposite leg. His right hand holds a hoodie drawstring at his chest, his left hand rests in a hip pocket, and both feet are grounded; complete face and shoes are visible. Chunky shoes are styling references, not owned inventory. Reused style preview, not a dedicated outfit editorial.' },
+    variants: [
+      { id: 'hoodie-cargo', name: 'Cargo jogger variant', outfit: { topId: top.id, bottomId: hoodieBottoms()[0].id } },
+    ],
+  })),
 ];
 
 export function fashionOutfit(variant: FashionVariant, untucked: boolean, outer: GalleryOuter = 'charcoal', bottomId = variant.outfit.bottomId, shirtId?: string): Outfit {
   if (trouserKind(bottomId) !== trouserKind(variant.outfit.bottomId)) {
-    throw new Error('A trouser colour must stay within the card\'s cargo or denim type.');
+    throw new Error('A trouser colour must stay within the card\'s cargo or denim type, or its scoped cargo-jogger type.');
   }
   if (shirtId !== undefined && !shirtsFor(variant.outfit).some(garment => garment.id === shirtId)) {
     throw new Error('Choose an owned shirt in the card\'s sleeve type and neckline.');
   }
   const outfit = { ...variant.outfit, topId: shirtId ?? variant.outfit.topId, bottomId };
+  if (getGarment(outfit.topId).model === 'hoodie') {
+    if (!validOutfit(outfit)) throw new Error('Choose an owned hoodie and supported baggy cargo joggers for Hoodie Fever.');
+    return outfit;
+  }
   if (outfit.outerId) {
     if (!validOutfit(outfit)) throw new Error('Choose an owned smooth crew inner and supported trousers for the open shacket style.');
     return outfit;

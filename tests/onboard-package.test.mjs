@@ -12,6 +12,51 @@ const shacket = {
   color: '#161827', family: 'navy', model: 'shacket', texture: 'corduroy', neckline: 'spread',
   detail: 'Open oversized corduroy outer with two flap pockets. Size and fit unknown.', size: null,
 };
+const hoodieStyle = JSON.parse(readFileSync(new URL('../src/hoodie-style.json', import.meta.url), 'utf8'));
+const hoodieRequests = [...hoodieStyle.garmentIds, ...hoodieStyle.bottomIds].map(id =>
+  JSON.parse(readFileSync(new URL(`../onboarding/requests/${id}/manifest.json`, import.meta.url), 'utf8')));
+const preHoodieInventory = inventory().filter(item =>
+  ![...hoodieStyle.garmentIds, ...hoodieStyle.bottomIds].includes(item.id));
+
+test('Hoodie Fever closes the eight-request dependency set and agrees on all sixteen exact pairs', () => {
+  const garments = hoodieRequests.map(value => value.garment);
+  const pairs = new Set();
+  for (const value of hoodieRequests) {
+    const expected = validateManifest(value, [...preHoodieInventory, ...garments.filter(item => item.id !== value.garment.id)]);
+    assert.equal(expected.length, 4);
+    for (const recipe of expected) {
+      pairs.add(recipe.key);
+      assert.equal(recipe.hem, 'untucked');
+      assert.equal(recipe.template, 'hoodie-untucked-cargo-jogger');
+      assert.deepEqual(recipe.garmentIds, recipe.key.split('--'));
+      assert.equal(recipe.outfit.tuck, undefined);
+      assert.equal(recipe.outfit.outerId, undefined);
+    }
+  }
+  assert.deepEqual([...pairs].sort(), hoodieStyle.garmentIds.flatMap(top =>
+    hoodieStyle.bottomIds.map(bottom => `${top}--${bottom}`)).sort());
+  const packages = hoodieRequests.map(manifest => ({ manifest }));
+  assert.doesNotThrow(() => validateBatch(packages, preHoodieInventory));
+  assert.throws(() => validateBatch(packages.slice(1), preHoodieInventory), /Incomplete Hoodie Fever batch/);
+  assert.doesNotThrow(() => validateBatch(packages.slice(1), [...preHoodieInventory, ...garments]));
+  const conflict = structuredClone(packages);
+  Object.values(conflict[0].manifest.compositions)[0].assessment.points[0]--;
+  assert.throws(() => validateBatch(conflict, preHoodieInventory), /Conflicting shared/);
+});
+
+test('Hoodie Fever rejects construction aliases, missing partners and invented colours without expanding legacy recipes', () => {
+  const garments = hoodieRequests.map(value => value.garment);
+  const value = hoodieRequests[0];
+  const current = [...preHoodieInventory, ...garments.filter(item => item.id !== value.garment.id)];
+  for (const change of [{ id: 'invented-hoodie' }, { color: '#ffffff' }, { family: 'white' },
+    { texture: 'vertical-rib' }, { neckline: 'crew' }, { category: 'bottom' }]) {
+    assert.throws(() => validateManifest({ ...value, garment: { ...value.garment, ...change } }, current), /Unsupported/);
+  }
+  assert.throws(() => validateManifest(value, preHoodieInventory), /every explicitly owned partner/);
+  for (const garment of inventory().filter(item => ['long-sleeve', 'short-sleeve', 'shacket'].includes(item.model))) {
+    assert.deepEqual(recipes(garment, [...inventory(), ...garments]), recipes(garment, inventory()));
+  }
+});
 
 test('shacket recipes preserve explicit outer order and exclude joggers, ribs and Henleys', () => {
   const current = inventory().filter(item => item.id !== shacket.id);

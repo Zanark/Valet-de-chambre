@@ -17,8 +17,8 @@ export class OutfitComparison {
       right: this.recipes.find(recipe => recipe.images && recipe.garmentIds.join('--') !== left.garmentIds.join('--'))!,
     };
     const combinations = outfitCatalogue().map(group => group.variants.find(recipe => recipe.images) ?? group.variants[0]);
-    const options = (['long', 'short', 'layered'] as const).map(mode =>
-      `<optgroup label="${mode === 'long' ? 'Full sleeves' : mode === 'short' ? 'Half sleeves' : 'Layered'}">${combinations.filter(recipe => recipe.mode === mode).map(recipe =>
+    const options = (['long', 'short', 'hoodie', 'layered'] as const).map(mode =>
+      `<optgroup label="${mode === 'long' ? 'Full sleeves' : mode === 'short' ? 'Half sleeves' : mode === 'hoodie' ? 'Hoodies' : 'Layered'}">${combinations.filter(recipe => recipe.mode === mode).map(recipe =>
         `<option value="${recipe.key}">${recipe.garments.map(garment => garment.name).join(' + ')} / ${recipe.hem ?? 'layered'}</option>`).join('')}</optgroup>`).join('');
     root.innerHTML = `<header class="compare-heading"><p class="eyebrow">TWO OUTFITS. ONE VIEW.</p><h2 id="compare-title">Make the <em>comparison.</em></h2>
       <p>Choose each side independently. All ${combinations.length} garment combinations are available; tucked and untucked are variants, not separate outfits.</p></header>

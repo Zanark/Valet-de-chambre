@@ -5,7 +5,17 @@ It preserves the actual brief, attempts, failures, decisions and limits as a
 readable project story for later video-script research.
 
 Canonical editable input: [manuscript.json](manuscript.json).
-The current source is **v107-buttons-not-a-scrolling-strip**, with124 scenes.
+The current source is **v108-a-normal-pose-and-a-release-that-can-move**, with125 scenes.
+Four hoodies and four heavy-duty baggy cargo joggers require genuine domain
+types, sixteen shared exact judgments and final2+1 pockets. The story retains
+rejected breakdance directions, the owner's normal-standing choice, actual
+sleeve-mask/purchase-partner corrections and his explicit decision that native
+wallpaper/cosmetic-material audits must not block releases. All124 preceding
+scenes and frozen editions remain unchanged. Final qualification passes build117 domains/27 scoped browser cases and24 package/
+publication guards against37 garments. Source push, Actions initiation and
+hosted/public delivery have separate receipts.
+
+The preceding source is **v107-buttons-not-a-scrolling-strip**, with124 scenes.
 The newest scene adds contextual rectangular Collection buttons without a
 scrolling strip and corrects both owner-confirmed straight-fit denims. It
 preserves the expanding-gallery, selector and count failures and an unchanged

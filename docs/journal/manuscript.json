@@ -3,12 +3,17 @@
   "title": "A wardrobe, not a shopping list",
   "subtitle": "From a fitting room to a single-screen wardrobe",
   "author": "Valet de chambre development notebook",
-  "edition": "v107-buttons-not-a-scrolling-strip",
+  "edition": "v108-a-normal-pose-and-a-release-that-can-move",
   "audience": "private-local",
   "displayOffset": "+05:30",
-  "cutoff": "2026-12-22T02:06:03.503261+05:30",
-  "scopeNote": "The107th maintained source has124 scenes and preserves all123 preceding scenes unchanged. Contextual Collection types wrap as rectangular square-cornered buttons, shackets remain genuine outerwear and both owner-confirmed denim cuts are straight fit. Includes actual selector/gallery/count corrections and the unchanged-limit board-test timeout before final local qualification. Source/Actions/public outcomes remain separate; frozen editions and human acceptance are not renewed.",
+  "cutoff": "2026-12-22T03:10:51.431+05:30",
+  "scopeNote": "The108th maintained source has125 scenes and preserves all124 preceding scenes unchanged. Four hoodies/four heavy-duty baggy joggers form16 reviewed untucked Hoodie Fever pairs with final2+1 pockets. Includes rejected robot/airborne/inverted poses, owner-selected normal standing direction, actual sleeve-mask and purchase-partner corrections, and explicit removal of native wallpaper/cosmetic material audits from website release gates. Final local qualification, source push, Actions initiation and hosted/public outcomes have separate receipts. Frozen editions are not renewed.",
   "sources": [
+    {
+      "id": "hoodie-fever-and-release-priority",
+      "path": "TODO/87_HOODIE_FEVER_ACTIONS.todo",
+      "description": "Owned hoodie/jogger batch, pocket and pose corrections, actual preflight failures and the owner's explicit nonblocking visual-audit release policy; see also workstream88."
+    },
     {"id": "collection-subcategories", "path": "TODO/86_COLLECTION_SUBCATEGORIES.todo", "description": "Owner's contextual Collection buttons, global hidden-scrollbar requirement and subsequent square-cornered button/straight-fit denim corrections, with actual scoped qualification and retained failures."},
     {
       "id": "corduroy-shacket-actions",
@@ -103,6 +108,14 @@
     {"id": "layered", "path": "docs/LAYERED-COLLECTION.md", "description": "Three owned textured tops, layered styling, actual source/mask attempts, capacity fixes, future casting and bounded qualification."}
   ],
   "coverage": [
+    {
+      "sourceId": "hoodie-fever-and-release-priority",
+      "locator": "Pocket/pose supersession, closed dependency batch, actual visual and integrated-preflight failures, release priority",
+      "entryIds": [
+        "vdc-a-normal-pose-and-a-release-that-can-move"
+      ],
+      "note": "Preserve every rejected direction and explicit owner's final normal-pose choice, unknown sizes/fit, restricted first-style scope and separate public delivery;124 older scenes remain unchanged."
+    },
     {"sourceId": "collection-subcategories", "locator": "Owner navigation and denim corrections; actual gallery/selector/count failures; scoped local qualification", "entryIds": ["vdc-buttons-not-a-scrolling-strip"], "note": "Preserve actual parent-scoped wrapping requirement, later rectangular correction and both confirmed straight denim cuts. Explain browsing versus outerwear identity, honest zero groups, native scrolling, explicit gallery starting size, first ambiguous selector, changed Tops count and one5203ms timeout without relaxed limits. Record source/hosted/public delivery separately; no new garments, imagery, ratings or frozen edition."},
     {
       "sourceId": "corduroy-shacket-actions",
@@ -229,6 +242,32 @@
     {"sourceId": "layered", "locator": "What changed; images and actual attempts; state and capacity; qualification; publication", "entryIds": ["vdc-layered-live", "vdc-layered-collection"], "note": "Include unknown new sizes, inner/outer ownership distinction, four actual generation calls, lost brown sleeves, dark chroma holes, corrected fixtures, enlarged private capacities, new model preference, local qualification and later exact-source publication. Preserve the earlier entry's uncertainty and distinguish owner acceptance."}
   ],
   "entries": [
+    {
+      "id": "vdc-a-normal-pose-and-a-release-that-can-move",
+      "when": "2026-12-22T02:14:23.308+05:30",
+      "heading": "A normal pose, and a release that can move",
+      "paragraphs": [
+        "Hoodie Fever began with four colours and a clear silhouette: an oversized pullover above generous joggers, not the straight-fit jeans already in the wardrobe. The owner then supplied four colours of his heavy-duty cargo joggers and clarified that they were baggy even at the ankles. The useful first edit became sixteen hoodie-and-jogger pairs. Shoes stayed styling references, and none of these new garments inherited the original shirts' L sizes.",
+        "The pockets needed an exact correction. My first interpretation put two cargo pockets on each leg. The next correction removed too much; the owner's final instruction was two stacked pockets on one leg and one on the other. The corrected garment-only master became the source for all four jogger colours. The record keeps those rejected attempts rather than describing the final shape as though it had been right from the start.",
+        "The thumbnail took a longer detour. A static robot stance was rejected, then an airborne breakdance pose. The owner supplied a drawing of an inverted one-handed freeze and asked for a flowing hoodie, black joggers and believable feet. The generated inversion also exposed an arm mistakenly wearing trouser-like material. Corrections did not turn the experiments into approval: the owner ultimately said to stop breakdancing and use a normal pose. The final standing model holds a drawstring with one hand and rests the other at a hip pocket, both shoes grounded. 'perfect now continue' selected that direction, not every recoloured preview or the website.",
+        "The code needed the same refusal to disguise things. Hoodies became hoodies and cargo joggers became cargo joggers. A closed eight-request contract lets each item read its pending partners' confirmed facts, but integration requires the complete missing set. Each exact pair appears in two request packages; the authored assessments must agree before either can install it. Sixteen five-component clothing judgments remain distinct from held recommendation rank and personal stars. No dedicated exact-outfit editorial or personal rating is manufactured.",
+        "A labelled sheet put all twenty-four product editions beside the sixteen actual palettes, the standing base and both masks. It exposed a residual blue strip at the sleeve boundary. The cloth mask was corrected and the complete sheet reviewed again before eight non-draft packages reproduced their hashes. The actual thirty-seven-garment preflight then found an older purchase helper offering unsupported joggers to ordinary tops. Its construction boundary was fixed instead of changing the old expectation to accept those partners.",
+        "While that work continued, the owner pointed to a failed Website updates job. The failure was not compilation: hundreds of captured wallpaper frames contained no adjacent pairs close enough for the native optical assertion. Earlier Linux and Windows experiments had already failed that cadence boundary. The owner's response changed the release policy rather than the test's truth: wallpaper was the lowest priority and must not hold up the website. Two unchanged native cases and one cosmetic material check became explicit local visual audits; keyboard, storage, masks, imagery, inventory and exact exports remained release checks.",
+        "The next rehearsal reached every new garment on desktop and phone before a new fixture confused the owner's colour list with alphabetical installation order. Comparing the exact sets corrected the fixture without rearranging his wardrobe. At03:10:51 the full scoped thirty-seven-garment rehearsal passed its build,117 domain checks and27 browser journeys, alongside24 package and publication guards. That local readiness arrived56 minutes28 seconds after the original request, with the discarded poses and failures still on the clock. Source push, Actions initiation and eventual public delivery remained separate evidence, not rewards supplied by a passing rehearsal."
+      ],
+      "evidence": [
+        {
+          "sourceId": "hoodie-fever-and-release-priority",
+          "locator": "Owner request/corrections, workstreams87/88, actual reviewed products/previews and failed native run50894212677"
+        }
+      ],
+      "capabilities": [
+        {
+          "state": "verified",
+          "text": "Genuine eight-garment Hoodie Fever package and sixteen exact identities, owner-selected standing preview, corrected2+1 pockets, bounded visual review and explicit local-only visual audit policy. Actual37-garment build117 domains/27 scoped browser cases and24 package/publication guards pass locally. Source push and hosted/public delivery remain separate outcomes."
+        }
+      ]
+    },
     {
       "id": "vdc-buttons-not-a-scrolling-strip",
       "when": "2026-12-22T01:42:23.479+05:30",

@@ -16,11 +16,16 @@ const srgb = (value: number): number => Math.round(255 * (value <= .0031308 ? 12
 export function photoTemplateFor(recipe: OutfitVariant): PhotoBase {
   const top = getGarment(recipe.garmentIds[0]);
   const bottom = getGarment(recipe.garmentIds[recipe.garmentIds.length - 1]);
+  if ((top.model === 'hoodie' || bottom.model === 'cargo-jogger')
+    && (top.model !== 'hoodie' || bottom.model !== 'cargo-jogger' || recipe.hem !== 'untucked'
+      || recipe.garmentIds.length !== 2)) {
+    throw new Error('Hoodie Fever supports an untucked hoodie with cargo joggers only.');
+  }
   const hem = recipe.hem === 'untucked' ? 'untucked' : 'tucked';
   const shacket = recipe.garmentIds.length === 3 && getGarment(recipe.garmentIds[1]).model === 'shacket';
-  const family = shacket ? 'shacket' : recipe.mode === 'layered' ? (top.neckline === 'henley' ? 'skater-henley' : 'skater')
+  const family = top.model === 'hoodie' ? 'hoodie-untucked' : shacket ? 'shacket' : recipe.mode === 'layered' ? (top.neckline === 'henley' ? 'skater-henley' : 'skater')
     : `${top.model === 'short-sleeve' ? 'half' : top.neckline === 'henley' ? 'henley' : 'full'}-${hem}`;
-  const base = templates[`${family}-${bottom.model === 'jeans' ? 'jeans' : 'cargo'}`];
+  const base = templates[`${family}-${bottom.model === 'cargo-jogger' ? 'cargo-jogger' : bottom.model === 'jeans' ? 'jeans' : 'cargo'}`];
   if (!base) throw new Error('No registered photographic base for this style.');
   if (isSmoothHenley(top.id)) {
     if (!base.smoothHenleyTopMask) throw new Error('No registered smooth Henley shirt mask.');

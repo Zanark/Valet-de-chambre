@@ -276,7 +276,7 @@ for (const theme of ['dark', 'light'] as const) test(`outfit transitions never f
   expect(result.mismatches).toEqual([]);
 });
 
-for (const theme of ['dark', 'light'] as const) test(`painted wallpaper stays continuous during outfit changes at desktop recording size in ${theme}`, { tag: '@onboarding-environment' }, async ({ page, context }) => {
+for (const theme of ['dark', 'light'] as const) test(`painted wallpaper stays continuous during outfit changes at desktop recording size in ${theme}`, { tag: ['@onboarding-environment', '@local-visual-audit'] }, async ({ page, context }) => {
   test.setTimeout(90000);
   await page.setViewportSize({ width: 2552, height: 1250 });
   await page.addInitScript(theme => localStorage.setItem('valet-wardrobe-v1', JSON.stringify({
@@ -650,7 +650,7 @@ test('light display headings and logos share readable shadows without changing o
   for (const element of await statistics.all()) expect(await element.evaluate(node => getComputedStyle(node).textShadow)).toBe('none');
 });
 
-test('cards, controls and preview use the same material without extra opaque frames', async ({ page }) => {
+test('cards, controls and preview use the same material without extra opaque frames', { tag: '@local-visual-audit' }, async ({ page }) => {
   await page.goto('./'); await enter(page);
   for (const theme of ['light', 'dark'] as const) {
     await setTheme(page, theme);

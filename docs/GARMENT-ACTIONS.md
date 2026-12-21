@@ -48,6 +48,28 @@ against it. Same-construction pending additions may share a run. Rehearsal
 
 ## Public request and exact authored coverage
 
+The separately qualified Hoodie Fever exception is a **closed dependency batch**.
+`src/hoodie-style.json` names four exact oversized hoodie IDs and four exact
+cargo-jogger IDs. Fixed colour/family/construction checks reject aliases. A
+request may read its explicitly confirmed pending partner facts without adding
+them to inventory; integration requires every missing partner in the same
+batch. Four partners per garment yield sixteen shared untucked pairs, not
+thirty-two distinct outfits. Both endpoint manifests must agree byte-for-byte
+on each shared assessment. No tucked/layered routes or straight-fit jeans are
+added; other tops/new joggers remain outside this first style edit, not declared
+universally incompatible. Products retain final2+1 cargo pockets and baggy
+ankles; the owner chose a normal standing preview instead of breakdance.
+
+Website updates and Add clothing are separately qualified workflows, but share
+the `wardrobe-pages` concurrency group to serialize publication/deployment.
+Website releases now exclude `@local-visual-audit`: two native wallpaper
+captures and one uniform-material styling check. Run `npm run test:visual`
+locally; default `npm run test:e2e` still includes them. All other release checks,
+including historical lighting, asset failures, keyboard access and private
+exports, remain. This is the owner's explicit priority change after run
+50894212677 lacked sufficient closely spaced captured frames, not a claim that
+the old optical failure passed.
+
 Each `onboarding\requests\<id>` contains `manifest.json` and `product.png`.
 Manifest v1 declares `mode`, full `garment`, explicit `ownership`, `publicSafe:
 true`, actual preparing-session UUID, source `product` path/hash/provenance,

@@ -15,6 +15,25 @@ const ledgerPath = 'onboarding/registry.json';
 const fail = message => { throw new Error(message); };
 const idPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const hashPattern = /^[a-f0-9]{64}$/;
+const hoodieStyle = read(join(root, 'src/hoodie-style.json'));
+const hoodieColours = {
+  'black-oversized-hoodie': ['#171719', 'black'],
+  'pink-oversized-hoodie': ['#cb969b', 'pink'],
+  'green-oversized-hoodie': ['#153f36', 'green'],
+  'light-blue-oversized-hoodie': ['#5f8fb3', 'blue'],
+  'black-cargo-joggers': ['#202326', 'black'],
+  'grey-cargo-joggers': ['#788589', 'grey'],
+  'beige-cargo-joggers': ['#d8cbb5', 'sand'],
+  'brown-cargo-joggers': ['#493b35', 'brown'],
+};
+function qualifiedHoodieConstruction(garment) {
+  const colour = hoodieColours[garment.id];
+  if (!colour || garment.color !== colour[0] || garment.family !== colour[1] || garment.texture !== undefined) return false;
+  return hoodieStyle.garmentIds.includes(garment.id)
+    ? garment.category === 'top' && garment.model === 'hoodie' && garment.neckline === 'hooded'
+    : hoodieStyle.bottomIds.includes(garment.id) && garment.category === 'bottom'
+      && garment.model === 'cargo-jogger' && garment.neckline === undefined;
+}
 const fields = (value, names, label) => {
   if (!value || typeof value !== 'object' || Array.isArray(value) || Object.keys(value).some(key => !names.includes(key))) fail(`Invalid ${label} fields.`);
 };
@@ -47,7 +66,17 @@ export function inventory(base = root) {
 }
 export function recipes(garment, owned) {
   const all = [...owned.filter(item => item.id !== garment.id), garment];
-  const bottoms = all.filter(item => item.category === 'bottom');
+  if (garment.model === 'hoodie' || garment.model === 'cargo-jogger') {
+    if (!qualifiedHoodieConstruction(garment)) fail('Unsupported Hoodie Fever construction.');
+    return all.filter(top => hoodieStyle.garmentIds.includes(top.id) && qualifiedHoodieConstruction(top))
+      .flatMap(top => all.filter(bottom => hoodieStyle.bottomIds.includes(bottom.id)
+        && qualifiedHoodieConstruction(bottom)).map(bottom => ({
+        key: `${top.id}--${bottom.id}`,
+        outfit: { topId: top.id, bottomId: bottom.id }, hem: 'untucked',
+        template: 'hoodie-untucked-cargo-jogger', garmentIds: [top.id, bottom.id], smoothHenley: false,
+      }))).filter(recipe => recipe.garmentIds.includes(garment.id));
+  }
+  const bottoms = all.filter(item => item.category === 'bottom' && ['jeans', 'cargo'].includes(item.model));
   const shacketStyle = read(join(root, 'src/shacket-style.json'));
   const shacketBottoms = bottoms.filter(bottom => shacketStyle.bottomIds.includes(bottom.id)
     && ['jeans', 'cargo'].includes(bottom.model));
@@ -105,13 +134,15 @@ export function validateManifest(manifest, owned) {
   fields(manifest.garment, ['id', 'name', 'category', 'color', 'family', 'detail', 'size', 'model', 'texture', 'neckline'], 'garment');
   const garment = manifest.garment;
   const shacket = garment.model === 'shacket';
+  const hoodie = garment.model === 'hoodie' || garment.model === 'cargo-jogger';
   if (!idPattern.test(garment.id) || (shacket
     ? garment.category !== 'outerwear' || garment.id !== 'navy-corduroy-shacket' || garment.family !== 'navy' || garment.color !== '#161827'
       || garment.texture !== 'corduroy' || garment.neckline !== 'spread'
-    : garment.category !== 'top' || !['long-sleeve', 'short-sleeve'].includes(garment.model))
+    : hoodie ? !qualifiedHoodieConstruction(garment)
+      : garment.category !== 'top' || !['long-sleeve', 'short-sleeve'].includes(garment.model))
     || !/^#[a-f0-9]{6}$/i.test(garment.color) || !['charcoal', 'white', 'sand', 'lilac', 'red', 'pink', 'brown', 'olive', 'grey', 'navy', 'blue', 'denim', 'black', 'maroon', 'green'].includes(garment.family)
-    || (!shacket && garment.texture !== undefined && !['waffle', 'vertical-rib'].includes(garment.texture))
-    || (!shacket && garment.neckline !== undefined && !['crew', 'henley'].includes(garment.neckline))
+    || (!shacket && !hoodie && garment.texture !== undefined && !['waffle', 'vertical-rib'].includes(garment.texture))
+    || (!shacket && !hoodie && garment.neckline !== undefined && !['crew', 'henley'].includes(garment.neckline))
     || (garment.model === 'short-sleeve' && garment.neckline === 'henley')) fail('Unsupported garment construction/palette. Never disguise a new garment type as an existing one.');
   for (const key of ['name', 'detail']) text(garment[key], key);
   if (garment.size !== null) text(garment.size, 'explicitly confirmed size');
@@ -133,6 +164,9 @@ export function validateManifest(manifest, owned) {
   fields(manifest.review.outputs, ['opaque', 'transparent', 'outlined', 'templates'], 'reviewed output hashes');
   for (const name of ['opaque', 'transparent', 'outlined', 'templates']) if (!hashPattern.test(manifest.review.outputs[name])) fail(`Actual reviewed ${name} output hash is required; run draft preparation first.`);
   const expected = recipes(garment, owned);
+  if (hoodie && expected.length !== (garment.model === 'hoodie' ? hoodieStyle.bottomIds : hoodieStyle.garmentIds).length) {
+    fail('Hoodie Fever requires every explicitly owned partner in the same reviewed batch or registered inventory.');
+  }
   fields(manifest.compositions, expected.map(recipe => recipe.key), 'exact composition');
   if (Object.keys(manifest.compositions).length !== expected.length) fail('Missing exact hem/inner/outer/bottom assessments.');
   for (const recipe of expected) {
@@ -156,12 +190,27 @@ export function request(id, base = root) {
   if (!idPattern.test(id)) fail('Invalid request ID.');
   const path = join(base, 'onboarding/requests', id, 'manifest.json');
   const manifest = read(path);
-  const owned = inventory(base);
+  let owned = inventory(base);
   const ledger = read(join(base, ledgerPath));
   const registered = ledger.entries.find(entry => entry.garment.id === id);
   if (registered) {
     if (registered.manifestSha256 !== digest(readFileSync(path))) fail('A published request is immutable; its source has changed.');
     return { manifest, registered, inventory: owned, recipes: recipes(manifest.garment, owned), manifestSha256: registered.manifestSha256 };
+  }
+  if (['hoodie', 'cargo-jogger'].includes(manifest.garment.model)) {
+    const pending = [...hoodieStyle.garmentIds, ...hoodieStyle.bottomIds]
+      .filter(partner => partner !== id && !owned.some(item => item.id === partner))
+      .map(partner => {
+        const path = join(base, 'onboarding/requests', partner, 'manifest.json');
+        if (!existsSync(path)) fail(`Missing explicitly owned Hoodie Fever partner request: ${partner}.`);
+        const value = read(path);
+        if (value.garment?.id !== partner || value.mode !== 'add' || value.publicSafe !== true
+          || value.ownership?.confirmed !== true || !qualifiedHoodieConstruction(value.garment)) {
+          fail(`Unsupported or unconfirmed Hoodie Fever partner request: ${partner}.`);
+        }
+        return value.garment;
+      });
+    owned = [...owned, ...pending];
   }
   const expected = validateManifest(manifest, owned);
   if (manifest.garment.id !== id) fail('Request folder and garment ID differ.');
@@ -191,10 +240,23 @@ function preparedEntries(directory) {
     return { ...current, directory: directoryPath, prepared };
   });
 }
-export function validateBatch(packages) {
+export function validateBatch(packages, owned = inventory()) {
   const constructions = new Set(packages.filter(entry => !entry.registered && entry.manifest.mode === 'add')
     .map(entry => entry.manifest.garment.model));
-  if (constructions.size > 1) fail('New garment constructions require separate runs so their cross-layer assessments can be reviewed against the updated inventory.');
+  const hoodieBatch = [...constructions].every(model => ['hoodie', 'cargo-jogger'].includes(model));
+  if (constructions.size > 1 && !hoodieBatch) fail('New garment constructions require separate runs so their cross-layer assessments can be reviewed against the updated inventory.');
+  if (hoodieBatch && constructions.size) {
+    const available = new Set([...owned.map(item => item.id), ...packages.map(entry => entry.manifest.garment.id)]);
+    if ([...hoodieStyle.garmentIds, ...hoodieStyle.bottomIds].some(id => !available.has(id))) {
+      fail('Incomplete Hoodie Fever batch: all new hoodie and jogger partner requests must be selected together.');
+    }
+    const compositions = new Map();
+    for (const { manifest } of packages) for (const [key, composition] of Object.entries(manifest.compositions)) {
+      const previous = compositions.get(key);
+      if (previous && previous !== JSON.stringify(composition)) fail(`Conflicting shared Hoodie Fever assessment: ${key}.`);
+      compositions.set(key, JSON.stringify(composition));
+    }
+  }
 }
 export function integrate(directory) {
   const packages = preparedEntries(directory);

@@ -31,7 +31,8 @@ export function garmentLooks(id: string): Outfit[] {
 export function matchCollection(ids: readonly string[], current?: Outfit): Outfit | undefined {
   const pieces = selectedGarments(ids);
   if (pieces.length < 2 || pieces.filter(item => item.category === 'bottom').length !== 1) return undefined;
-  const matches = outfitCombinations().filter(outfit => !outfitUsesReference(outfit) && (hasOutfitArtwork(outfit) || outfit.outerId)
+  const matches = outfitCombinations().filter(outfit => !outfitUsesReference(outfit)
+    && (hasOutfitArtwork(outfit) || outfit.outerId || wardrobe.some(g => g.id === outfit.topId && g.model === 'hoodie'))
     && outfitGarmentIds(outfit).length === pieces.length
     && outfitGarmentIds(outfit).every(id => ids.includes(id)));
   if (current) {

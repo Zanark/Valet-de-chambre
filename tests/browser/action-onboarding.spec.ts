@@ -10,6 +10,7 @@ const requested = new Set((process.env.VALET_ONBOARDING_IDS ?? '').split(',').fi
 for (const entry of onboardedEntries.filter(entry => requested.has(entry.garment.id))) for (const width of [1440, 390]) {
   const id = entry.garment.id;
   const shacket = entry.garment.category === 'outerwear' && entry.garment.model === 'shacket';
+  const hoodieFever = entry.garment.model === 'hoodie' || entry.garment.model === 'cargo-jogger';
   test(`${id} onboarding reproduces every reviewed template and exports its exact owned pieces at ${width}px`, async ({ page }, testInfo) => {
     test.setTimeout(180000);
     await page.setViewportSize({ width, height: width === 390 ? 844 : 1100 });
@@ -19,6 +20,10 @@ for (const entry of onboardedEntries.filter(entry => requested.has(entry.garment
     if (shacket) {
       await click(page, page.locator('[data-category="top"]'));
       await click(page, page.locator('[data-collection-type="shackets"]'));
+      await expect(page.locator(`#garments [data-garment="${id}"]`)).toBeVisible();
+    } else if (hoodieFever) {
+      await click(page, page.locator(`[data-category="${entry.garment.model === 'hoodie' ? 'top' : 'bottom'}"]`));
+      await click(page, page.locator(`[data-collection-type="${entry.garment.model === 'hoodie' ? 'hoodies' : 'cargo-joggers'}"]`));
       await expect(page.locator(`#garments [data-garment="${id}"]`)).toBeVisible();
     }
     await page.getByRole('button', { name: 'All outfits', exact: true }).click();
@@ -34,8 +39,16 @@ for (const entry of onboardedEntries.filter(entry => requested.has(entry.garment
       expect(variant.hem).toBeNull();
       expect(variant.privateOutfitKeys).toEqual([`${variant.outfit!.topId}--${variant.outfit!.bottomId}--outer-${id}`]);
     }
-    const selected = width === 1440 ? variants : variants.filter(variant => variant.garmentIds.at(-1) === 'black-cargos'
+    if (hoodieFever) for (const variant of variants) {
+      expect(variant.hem).toBe('untucked');
+      expect(variant.outfit?.outerId).toBeUndefined();
+      expect(variant.privateOutfitKeys).toEqual([`${variant.garmentIds[0]}--${variant.garmentIds[1]}`]);
+      expect(variant.garmentIds[0]).toMatch(/-oversized-hoodie$/);
+      expect(variant.garmentIds[1]).toMatch(/-cargo-joggers$/);
+    }
+    const selected = width === 1440 ? variants : hoodieFever ? variants.slice(0, 1) : variants.filter(variant => variant.garmentIds.at(-1) === 'black-cargos'
       && (variant.hem !== null || variant.garmentIds[0] === id || variant.garmentIds[0] === 'white-tee' || variant.garmentIds[0] === 'black-henley'));
+    expect(selected.length).toBeGreaterThan(0);
     for (const variant of selected) {
       const groupIndex = groups.findIndex(group => group.variants.some(candidate => candidate.key === variant.key));
       const group = groups[groupIndex];
@@ -100,6 +113,19 @@ for (const entry of onboardedEntries.filter(entry => requested.has(entry.garment
       await page.reload(); await enter(page);
       await page.locator('.panel-tabs [data-panel=preview]').click();
       await expect(page.locator('#combine-outer')).toHaveValue(id);
+    } else if (hoodieFever) {
+      const hoodieId = entry.garment.model === 'hoodie' ? id : 'light-blue-oversized-hoodie';
+      const joggerId = entry.garment.model === 'cargo-jogger' ? id : 'black-cargo-joggers';
+      const family = await openStyle(page, 'hoodie-fever');
+      await expect(family.locator('summary img')).toHaveAttribute('src', /styles\/hoodie-fever-freeze\.webp\?v=/);
+      await family.locator('[data-gallery-shirt="hoodie-fever"]').selectOption(hoodieId);
+      await family.locator('[data-gallery-bottom="hoodie-fever"]').selectOption(joggerId);
+      await expect(family.locator('[data-gallery-tuck],[data-gallery-outer]')).toHaveCount(0);
+      await click(page, family.locator('[data-style="hoodie-cargo"]'));
+      await page.locator('.panel-tabs [data-panel=preview]').click();
+      await expect(page.locator('#combine-outer')).toHaveValue('');
+      await expect(page.locator('#look-rating [data-personal-rating]'))
+        .toHaveAttribute('data-personal-rating', `${hoodieId}--${joggerId}`);
     } else if (entry.garment.model === 'short-sleeve') {
       await click(page, page.locator('[data-style-family="oversized-half-sleeve"] summary'));
       await page.getByRole('combobox', { name: 'Oversized Half Sleeve shirt', exact: true }).selectOption(id);

@@ -7,6 +7,84 @@ This release chapter connects build output, hosting and evidence. You should be
 able to release a small inventory change without publishing private references
 or mistaking a green local build for a public website.
 
+## One batch can contain two constructions without becoming arbitrary
+
+Hoodie Fever introduces a real hooded pullover and real cargo joggers, not
+aliases for crew shirts and jeans. The owner supplies four colours of each and
+wants them paired together. A controller that permits every mixture of new
+models would lose the very cross-dependency reviews its earlier separate-run
+rule protected. Instead, a small explicit contract names these eight garments
+and sixteen legal untucked pairs. [S128]
+
+```mermaid
+flowchart TD
+  A[Four owned hoodies and four owned joggers] --> B[Strict construction and ownership checks]
+  B --> C[Read missing partner request facts]
+  C --> D[Four reviewed pairs per request]
+  D --> E[Close dependency set and compare shared assessments]
+  E --> F[Install eight garments once]
+  F --> G[Qualify sixteen exact identities and exports]
+```
+
+Consider black hoodie with beige joggers. It appears in both endpoint
+requests, but is one outfit, with private key
+`black-oversized-hoodie--beige-cargo-joggers`. The board appends `--untucked`
+for its explicit styling variant. Both requests must contain the same authored
+judgment; otherwise matrix completion order could decide which score survives.
+A pending manifest supplies candidate facts only, never installed inventory.
+Missing partners or conflicting reviews fail before integration.
+
+Changed-condition retry: submit only the black hoodie while its four joggers
+are still pending. Knowing their filenames is not enough: reject the incomplete
+batch. If all partners were already registered, the same request could proceed
+against that durable inventory. This closed exception does not admit a future
+jacket by changing its enum. Existing crews keep their old denim/cargo recipes;
+the first Hoodie Fever edit excludes other top/jogger combinations explicitly,
+not because every such outfit is aesthetically impossible.
+
+Images expose another boundary. The owner corrects asymmetric cargo pockets to
+two stacked on one leg and one on the other, then replaces several breakdance
+experiments with a normal standing photograph. All colour previews reuse that
+style pose intentionally; they are not sixteen new dedicated editorials.
+Inspect actual recoloured output: a correct base and valid hash did not prevent
+a narrow blue sleeve edge surviving the first mask. Expanding the reviewed
+cloth region corrected it without changing skin or background.
+
+<a id="q5-shared-pair"></a>
+**Q5-shared-pair:** Why compare the complete shared assessment instead of
+accepting whichever endpoint the integrator sees first?
+[Attempt before reading.](#a5-shared-pair)
+
+<a id="a5-shared-pair"></a>
+**A5-shared-pair:** Both packages describe the same ordered clothes. Choosing
+by arrival order would make source truth depend on scheduling. Equality turns
+that accidental overwrite into a visible review conflict before installation.
+[Return to the question.](#q5-shared-pair)
+
+## A release gate is a product decision, not a list of every test
+
+Run50894212677 did not fail compilation. Its native wallpaper audit captured
+hundreds of frames but none close enough in time to satisfy the unchanged
+100ms comparison rule. That is insufficient optical evidence, not proof of
+either a good animation or a new flash. Earlier runner experiments had already
+failed, so repeating an unsupported environment guess would not establish a
+fix. The owner instead explicitly makes wallpaper the lowest release priority.
+[S129]
+
+Website updates now runs the functional suite excluding the explicit
+`@local-visual-audit` tag. The two native wallpaper cases and one cosmetic
+uniform-material check carry it. `npm run test:visual` still runs their original
+assertions locally; default `npm run test:e2e` remains unfiltered. Keyboard
+access, storage failures, reduced motion/transparency, image decoding, masks,
+historical lighting, inventory and exact exports stay in the release gate.
+The filter is deliberately narrower than excluding an entire visual-heavy
+test file, which would silently remove essential user journeys.
+
+Changed-condition retry: an export test fails while wallpaper looks perfect.
+The release must still stop. Tagging that export as visual would change the
+product's safety boundary, not fix its failure. Separate release eligibility
+from the continuing local optical investigation and from actual Pages delivery.
+
 ## Browse by cut without rewriting a garment
 
 The Collection hierarchy is a projection for browsing, not the domain's

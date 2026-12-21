@@ -1,0 +1,10 @@
+{
+  "garmentIds": [
+    "black-oversized-hoodie",
+    "pink-oversized-hoodie",
+    "green-oversized-hoodie",
+    "light-blue-oversized-hoodie"
+  ],
+  "bottomIds": ["black-cargo-joggers", "grey-cargo-joggers", "beige-cargo-joggers", "brown-cargo-joggers"],
+  "styleId": "hoodie-fever"
+}

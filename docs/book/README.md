@@ -2,6 +2,13 @@
 
 **A small engineering book about a photographic wardrobe on a static foundation.**
 
+Chapter5/S128-S129 teaches the closed eight-request Hoodie Fever dependency
+batch, shared exact-pair assessment conflicts and why release eligibility is a
+product priority decision. The owner-selected standing preview replaces rejected
+breakdance experiments; local optical audits retain their original assertions
+without blocking website releases. Functional/accessibility/private-export
+checks remain. Frozen editions below are unchanged.
+
 Chapter5/S127 distinguishes browsing type from actual garment role. Contextual
 square-cornered buttons wrap without a scrolling strip; the owner's two denims
 are both straight fit. The worked example keeps search, subtype reset and

@@ -10,7 +10,7 @@ export function fashionReview(outfit: Outfit) {
   const outer = outfit.shortSleeveColor ?? 'charcoal';
   const family = getGarment(outfit.topId).family;
   const reviewFamily = ['maroon-henley', 'green-henley', 'white-henley'].includes(outfit.topId) ? outfit.topId : family;
-  const rowKey = mode === 'short'
+  const rowKey = mode === 'hoodie' ? `hoodie:${outfit.topId}:untucked` : mode === 'short'
     ? outfitUsesReference(outfit) ? `reference-short:${outer}` : `owned-short:${family}:${outfitTuck(outfit)}`
     : mode === 'long' ? `long:${reviewFamily}:${outfit.tuck === 'untucked' ? 'untucked' : 'tucked'}`
     : `layered:${reviewFamily}:${outer}`;
@@ -18,11 +18,11 @@ export function fashionReview(outfit: Outfit) {
   const onboarded = onboardedEntries.find(entry => entry.compositions[outfitKey(outfit)])
     ?? onboardedEntries.find(entry => entry.garment.id === outfit.outerId || entry.garment.id === outfit.topId || `owned-${entry.garment.id}` === outfit.shortSleeveColor);
   const authored = onboarded?.compositions[outfitKey(outfit)]?.assessment;
-  if ((onboarded || outfit.outerId !== undefined) && !authored) throw new Error('The onboarded garment needs an exact authored assessment.');
+  if ((onboarded || outfit.outerId !== undefined || mode === 'hoodie') && !authored) throw new Error('The onboarded garment needs an exact authored assessment.');
   const bottomIndex = reviewBottomOrder.findIndex(id => id === outfit.bottomId);
   const bottomId = reviewBottomOrder[bottomIndex];
   const points = authored?.points ?? row?.[0][bottomIndex];
-  if (!points || points.length !== scoreRubric.length || !(authored?.note ?? row?.[1]) || !bottomId
+  if (!points || points.length !== scoreRubric.length || !(authored?.note ?? row?.[1]) || (!authored && !bottomId)
     || points.some((value, i) => !Number.isInteger(value) || value < 0 || value > scoreRubric[i].maximum)) {
     throw new Error('Fashion review is missing or outside its reviewed rubric. A new Copilot assessment is required.');
   }
@@ -48,7 +48,7 @@ export function fashionReview(outfit: Outfit) {
       ? outer === 'light-olive'
         ? 'Scores the product-reference muted khaki-olive outer with crossed V stitching over white sleeves and the selected trousers. Olive ownership, calibrated cloth colour and actual fit are not confirmed; historical darker olive identities are unchanged.'
         : `Scores the illustrated ${outer} short sleeve${mode === 'layered' ? ' over the selected long sleeve' : ''}, not a confirmed owned garment identity. The separately owned charcoal half sleeve does not convert this historical reference selection into inventory or establish its actual construction.`
-      : `Scores the described owned ${outfit.outerId ? 'smooth crew inner tucked beneath an open untucked corduroy shacket and trousers' : mode === 'layered' ? 'inner, half-sleeve outer and trousers' : 'top and trousers'}${mode === 'short' ? ` with the half sleeve ${outfitTuck(outfit)}` : outfitTuck(outfit) === 'untucked' ? ' with a free untucked hem' : ''}, not personal fit, exact fabric, footwear, set lighting or the model.`) + cutCorrection,
+      : `Scores the described owned ${outfit.outerId ? 'smooth crew inner tucked beneath an open untucked corduroy shacket and trousers' : mode === 'hoodie' ? 'smooth oversized pullover hoodie and heavy-duty baggy cargo joggers, wide through the ankles with gathered cuffs, two stacked flap cargo pockets on one leg and one cargo pocket on the opposite leg (three total), plus ordinary hip pockets, without layers, denim or straight cargos' : mode === 'layered' ? 'inner, half-sleeve outer and trousers' : 'top and trousers'}${mode === 'short' ? ` with the half sleeve ${outfitTuck(outfit)}` : outfitTuck(outfit) === 'untucked' ? ' with a free untucked hem' : ''}, not personal fit, exact fabric, footwear, set lighting or the model.`) + cutCorrection,
   };
 }
 

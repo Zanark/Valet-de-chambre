@@ -419,7 +419,7 @@ test('trouser colours stay inside each family and type, with honest pending sele
   await expect(cargo).toBeFocused();
 });
 
-test('one half-sleeve gallery changes shirt colour inside two type cards and keeps joggers explicitly unowned', async ({ page }) => {
+test('one half-sleeve gallery changes shirt colour inside two type cards and keeps jogger style support explicit', async ({ page }) => {
   await page.goto('./'); await enter(page);
   await page.locator('.panel-tabs [data-panel=combinations]').click();
   const family = await openStyle(page, 'oversized-half-sleeve');
@@ -428,7 +428,8 @@ test('one half-sleeve gallery changes shirt colour inside two type cards and kee
   await expect(family.locator('.style-card')).toHaveCount(2);
   const planned = family.locator('[data-planned-variant=cargo-joggers]');
   await expect(planned).toContainText('Thick everyday fabric');
-  await expect(planned).toContainText('Not in inventory');
+  await expect(planned).toContainText(wardrobe.some(garment => garment.model === 'cargo-jogger')
+    ? 'Owned pieces / unsupported pairing' : 'Not in inventory');
   await expect(planned.locator('button,input,select,img,[data-style],.fashion-score,.personal-rating')).toHaveCount(0);
   const original = await page.locator('#look-photo img').getAttribute('src');
   await (await screen(page, shirt)).selectOption('white-half-sleeve');

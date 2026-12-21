@@ -1,0 +1,139 @@
+{
+  "schemaVersion": 1,
+  "mode": "add",
+  "garment": {
+    "id": "green-oversized-hoodie",
+    "name": "Green oversized hoodie",
+    "category": "top",
+    "color": "#153f36",
+    "family": "green",
+    "size": null,
+    "model": "hoodie",
+    "detail": "Oversized pullover hoodie; dropped shoulders; full sleeves; hood and drawstrings; kangaroo pocket; ribbed cuffs and untucked hem; plain smooth-face fabric. Size, fibre, weight, dimensions and personal fit unknown.",
+    "neckline": "hooded"
+  },
+  "ownership": {
+    "confirmed": true,
+    "evidence": "Owner explicitly supplies this new owned hoodie colour in the Hoodie Fever request. Oversized pullover construction is supplied; size is not confirmed. Model accessories are not inventory."
+  },
+  "publicSafe": true,
+  "sessionId": "35878f05-4b2c-4ea9-9b25-2670919ad3b3",
+  "product": {
+    "path": "onboarding/requests/green-oversized-hoodie/product.png",
+    "sha256": "0ae8ea4d73d737bcc09ab7d7b171e39e8fab7e4ac4b41f52e23200c44c66b8a5",
+    "provenance": "Reference-conditioned generated garment-only black hoodie master sha256:089dc9e0db48cdf7c5ca19b4c8ac3d9b00a0c5738143683193bae93f957c6eaa. Locally extracted background and recoloured same-construction derivative for this explicitly owned colour; preserved photographic shading and hardware,600x800 RGBA transparent margins. Hood, drawstrings, kangaroo pocket and ribs retained. Generated approximation, not a photo of the actual garment or a commercial-model crop."
+  },
+  "review": {
+    "reviewer": "Copilot / gpt-6.1-sol",
+    "reviewed": "2026-12-22",
+    "notes": "Agent inspected a labelled43-tile sheet: all24 actual opaque/transparent/outlined product editions, all16 actual rendered palettes, normal standing base and both mask overlays; separately compared the67-tile active editorial/style pose catalogue. Corrected residual blue on the sleeve edge and reviewed the complete new sheet again. Products show a hood, kangaroo pocket and cuffs, or baggy gathered joggers with final2+1 cargo pockets. Full face, both complete grounded shoes, natural standing anatomy, shading and background retained. Generated product and reused model previews are approximations, not personal fit or actual garment photos. Owner selected the normal standing thumbnail with 'perfect now continue'; this does not accept every recoloured preview or the application. No new dedicated exact-outfit editorials or personal ratings.",
+    "outputs": {
+      "opaque": "4fe6afbab89ee43df0ea4a5612800af0e1f617cdf1c895498707216c8fcead5f",
+      "transparent": "84f3e9726865e331bc0078affbd678e1d897bf7d613c5eb2b8c4239d5c2e99e5",
+      "outlined": "ce7d155310ce0e5e66f707b3a16026d51b0fb260de84e008bfb75b7782541c51",
+      "templates": "058a03a3c192fa36cfb7c812109a55304c6d0b2da78d63237b65e6dd64a2b35f"
+    }
+  },
+  "compositions": {
+    "green-oversized-hoodie--black-cargo-joggers": {
+      "recommendation": {
+        "title": "Forest after dark",
+        "mood": "everyday",
+        "reason": "Deep green against near-black joggers expresses a restrained utility palette. The green upper hue is visible but both pieces are dark, so the loose hem boundary depends partly on folds and construction rather than a strong value change. Roomy gathered jogger legs answer the oversized hoodie well within the stated style. Dark pocket flaps may disappear at a glance; fabric weight in grams and personal dimensions remain unknown. This exact pair remains held at rank0 pending the personal edit, independently of its authored rubric total.",
+        "score": 0,
+        "status": "held",
+        "principle": "A deliberate palette across oversized hoodie and owner-confirmed baggy utility legs",
+        "focalPoint": "Green oversized hoodie against black heavy-duty baggy cargo joggers"
+      },
+      "assessment": {
+        "points": [
+          25,
+          14,
+          18,
+          12,
+          13
+        ],
+        "note": "Deep green against near-black joggers expresses a restrained utility palette. The green upper hue is visible but both pieces are dark, so the loose hem boundary depends partly on folds and construction rather than a strong value change. Roomy gathered jogger legs answer the oversized hoodie well within the stated style. Dark pocket flaps may disappear at a glance; fabric weight in grams and personal dimensions remain unknown.",
+        "version": "valet-fashion-v20-hoodie-joggers",
+        "reviewed": "2026-12-22",
+        "reviewer": "Copilot / gpt-6.1-sol",
+        "evidence": "Metadata-led editorial judgments by Copilot / gpt-6.1-sol, rubric30/20/20/15/15. Owner explicitly owns four oversized plain pullover hoodies and four heavy-duty cargo joggers, reports the joggers baggy even near the ankles, and finally clarifies TWO stacked cargo pockets on one leg and ONE on the opposite leg. Both hip pockets remain. References show hood, drawstrings, kangaroo pocket, ribbed hoodie cuffs/hem, elastic drawstring jogger waist and gathered cuffs. Fibre, grams, sizes, dimensions and measured drape unknown. Untucked standalone Hoodie Fever scope; straight-fit jeans and shackets excluded by owner direction. Shoes/accessories are references, not inventory or score inputs. AI components, held recommendation rank0 and personal ratings remain separate. No new personal ratings or dedicated exact-outfit editorials are created. Products and actual colour previews received the separately recorded bounded contact-sheet review; clothing scores remain metadata-led."
+      }
+    },
+    "green-oversized-hoodie--grey-cargo-joggers": {
+      "recommendation": {
+        "title": "Forest and mineral grey",
+        "mood": "everyday",
+        "reason": "The forest-green hoodie stands apart from the lighter grey cargo joggers through both hue and value. Cool grey supports rather than repeats the green, with the hood above and asymmetrical cargo pockets below giving the roomy silhouette a readable structure. The lower half is substantial and relatively bright, so it can compete for attention with the intended green focus; there is no measured fit claim. This exact pair remains held at rank0 pending the personal edit, independently of its authored rubric total.",
+        "score": 0,
+        "status": "held",
+        "principle": "A deliberate palette across oversized hoodie and owner-confirmed baggy utility legs",
+        "focalPoint": "Green oversized hoodie against grey heavy-duty baggy cargo joggers"
+      },
+      "assessment": {
+        "points": [
+          26,
+          17,
+          18,
+          12,
+          13
+        ],
+        "note": "The forest-green hoodie stands apart from the lighter grey cargo joggers through both hue and value. Cool grey supports rather than repeats the green, with the hood above and asymmetrical cargo pockets below giving the roomy silhouette a readable structure. The lower half is substantial and relatively bright, so it can compete for attention with the intended green focus; there is no measured fit claim.",
+        "version": "valet-fashion-v20-hoodie-joggers",
+        "reviewed": "2026-12-22",
+        "reviewer": "Copilot / gpt-6.1-sol",
+        "evidence": "Metadata-led editorial judgments by Copilot / gpt-6.1-sol, rubric30/20/20/15/15. Owner explicitly owns four oversized plain pullover hoodies and four heavy-duty cargo joggers, reports the joggers baggy even near the ankles, and finally clarifies TWO stacked cargo pockets on one leg and ONE on the opposite leg. Both hip pockets remain. References show hood, drawstrings, kangaroo pocket, ribbed hoodie cuffs/hem, elastic drawstring jogger waist and gathered cuffs. Fibre, grams, sizes, dimensions and measured drape unknown. Untucked standalone Hoodie Fever scope; straight-fit jeans and shackets excluded by owner direction. Shoes/accessories are references, not inventory or score inputs. AI components, held recommendation rank0 and personal ratings remain separate. No new personal ratings or dedicated exact-outfit editorials are created. Products and actual colour previews received the separately recorded bounded contact-sheet review; clothing scores remain metadata-led."
+      }
+    },
+    "green-oversized-hoodie--beige-cargo-joggers": {
+      "recommendation": {
+        "title": "Forest over warm sand",
+        "mood": "everyday",
+        "reason": "Deep muted green over warm beige has especially clear value order and an intentional grounded outdoor-utility character in this small set. A dark oversized upper field balances broad lighter jogger legs, while smooth hoodie cloth leaves the asymmetrical pockets as the main detail. This is strong by the clothing brief, not because of the generated backdrop or model. Actual length, dye and drape remain approximations. This exact pair remains held at rank0 pending the personal edit, independently of its authored rubric total.",
+        "score": 0,
+        "status": "held",
+        "principle": "A deliberate palette across oversized hoodie and owner-confirmed baggy utility legs",
+        "focalPoint": "Green oversized hoodie against beige heavy-duty baggy cargo joggers"
+      },
+      "assessment": {
+        "points": [
+          28,
+          18,
+          18,
+          12,
+          14
+        ],
+        "note": "Deep muted green over warm beige has especially clear value order and an intentional grounded outdoor-utility character in this small set. A dark oversized upper field balances broad lighter jogger legs, while smooth hoodie cloth leaves the asymmetrical pockets as the main detail. This is strong by the clothing brief, not because of the generated backdrop or model. Actual length, dye and drape remain approximations.",
+        "version": "valet-fashion-v20-hoodie-joggers",
+        "reviewed": "2026-12-22",
+        "reviewer": "Copilot / gpt-6.1-sol",
+        "evidence": "Metadata-led editorial judgments by Copilot / gpt-6.1-sol, rubric30/20/20/15/15. Owner explicitly owns four oversized plain pullover hoodies and four heavy-duty cargo joggers, reports the joggers baggy even near the ankles, and finally clarifies TWO stacked cargo pockets on one leg and ONE on the opposite leg. Both hip pockets remain. References show hood, drawstrings, kangaroo pocket, ribbed hoodie cuffs/hem, elastic drawstring jogger waist and gathered cuffs. Fibre, grams, sizes, dimensions and measured drape unknown. Untucked standalone Hoodie Fever scope; straight-fit jeans and shackets excluded by owner direction. Shoes/accessories are references, not inventory or score inputs. AI components, held recommendation rank0 and personal ratings remain separate. No new personal ratings or dedicated exact-outfit editorials are created. Products and actual colour previews received the separately recorded bounded contact-sheet review; clothing scores remain metadata-led."
+      }
+    },
+    "green-oversized-hoodie--brown-cargo-joggers": {
+      "recommendation": {
+        "title": "Forest and earth",
+        "mood": "everyday",
+        "reason": "Deep green with brown creates a deliberate earthy relationship rather than two unrelated accents. Both colours are dark enough that the oversized hoodie can merge into the top of the baggy trousers, reducing waist definition. Pocket construction and gathered ankle volume give the look its casual utility character, but restrained value separation makes this more conditional than green with beige. No footwear contributes points. This exact pair remains held at rank0 pending the personal edit, independently of its authored rubric total.",
+        "score": 0,
+        "status": "held",
+        "principle": "A deliberate palette across oversized hoodie and owner-confirmed baggy utility legs",
+        "focalPoint": "Green oversized hoodie against brown heavy-duty baggy cargo joggers"
+      },
+      "assessment": {
+        "points": [
+          25,
+          14,
+          18,
+          12,
+          13
+        ],
+        "note": "Deep green with brown creates a deliberate earthy relationship rather than two unrelated accents. Both colours are dark enough that the oversized hoodie can merge into the top of the baggy trousers, reducing waist definition. Pocket construction and gathered ankle volume give the look its casual utility character, but restrained value separation makes this more conditional than green with beige. No footwear contributes points.",
+        "version": "valet-fashion-v20-hoodie-joggers",
+        "reviewed": "2026-12-22",
+        "reviewer": "Copilot / gpt-6.1-sol",
+        "evidence": "Metadata-led editorial judgments by Copilot / gpt-6.1-sol, rubric30/20/20/15/15. Owner explicitly owns four oversized plain pullover hoodies and four heavy-duty cargo joggers, reports the joggers baggy even near the ankles, and finally clarifies TWO stacked cargo pockets on one leg and ONE on the opposite leg. Both hip pockets remain. References show hood, drawstrings, kangaroo pocket, ribbed hoodie cuffs/hem, elastic drawstring jogger waist and gathered cuffs. Fibre, grams, sizes, dimensions and measured drape unknown. Untucked standalone Hoodie Fever scope; straight-fit jeans and shackets excluded by owner direction. Shoes/accessories are references, not inventory or score inputs. AI components, held recommendation rank0 and personal ratings remain separate. No new personal ratings or dedicated exact-outfit editorials are created. Products and actual colour previews received the separately recorded bounded contact-sheet review; clothing scores remain metadata-led."
+      }
+    }
+  }
+}
