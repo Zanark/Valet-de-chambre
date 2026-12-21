@@ -1,5 +1,10 @@
 {
   "outerId": "navy-corduroy-shacket",
+  "denimOuter": {
+    "id": "blue-denim-shacket",
+    "color": "#284565",
+    "family": "denim"
+  },
   "innerIds": [
     "charcoal-tee",
     "white-tee",

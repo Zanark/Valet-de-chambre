@@ -55,6 +55,32 @@ describe('checked open cotton outers', () => {
   });
 });
 
+describe('owned blue denim shacket', () => {
+  it('keeps forty solid-colour outer identities, material provenance and photo limitations separate from cotton checks', () => {
+    for (const outer of wardrobe.filter(garment => garment.id === 'blue-denim-shacket')) {
+      expect(outer).toMatchObject({ category: 'outerwear', model: 'shacket', texture: 'denim', family: 'denim', size: null });
+      expect(outer.detail).toContain('60% polyester / 40% cotton');
+      expect(outer.detail).toContain('per listing');
+      const looks = outfitCombinations().filter(look => look.outerId === outer.id);
+      expect(looks).toHaveLength(40);
+      expect(new Set(looks.map(outfitKey)).size).toBe(40);
+      expect(checkedColour(outer.id, 0, 0)).toBeUndefined();
+      for (const look of looks) {
+        expect(validOutfit(look)).toBe(true);
+        expect(outfitGarmentIds(look)).toEqual([look.topId, outer.id, look.bottomId]);
+        expect(outfitTuck(look)).toBeNull();
+        expect(fashionReview(look).edition).toBe('valet-fashion-v23-blue-denim-shacket');
+        expect(fashionReview(look).scope).not.toContain('cotton outer');
+        const base = photoTemplateFor(boardForOutfit(look)!);
+        expect(base.family).toBe('shacket-denim');
+        expect(base.masks.outer).toBeDefined();
+        expect(base.limits).toContain('Original corduroy weave, two chest pockets');
+      }
+      expect(validOutfit({ topId: outer.id, bottomId: 'black-cargos' })).toBe(false);
+    }
+  });
+});
+
 const baselineOutfit = (look: Parameters<typeof outfitGarmentIds>[0]) =>
   !outfitGarmentIds(look).some(id => onboardedEntries.some(entry => entry.garment.id === id));
 const baselineRecipe = (recipe: { garmentIds: string[] }) =>
@@ -353,7 +379,7 @@ describe('one garment combination with hem variants', () => {
     const bases = new Map<string, ReturnType<typeof photoTemplateFor>>();
     for (const recipe of outfitCatalogue().flatMap(group => group.variants)) {
       const base = photoTemplateFor(recipe);
-      bases.set(`${base.photo}|${JSON.stringify(base.masks)}`, base);
+      bases.set(`${base.family}|${base.photo}|${JSON.stringify(base.masks)}`, base);
       if (recipe.mode !== 'layered') expect(base.family).toContain(recipe.hem ?? 'tucked');
     }
     expect(new Set([...bases.values()].map(base => base.family))).toEqual(new Set([
@@ -361,6 +387,7 @@ describe('one garment combination with hem variants', () => {
       'half-tucked', 'half-untucked', 'skater', 'skater-henley',
       ...(wardrobe.some(garment => garment.category === 'outerwear' && garment.model === 'shacket') ? ['shacket'] : []),
       ...(wardrobe.some(garment => garment.category === 'outerwear' && garment.texture === 'checks') ? ['shacket-checks'] : []),
+      ...(wardrobe.some(garment => garment.id === 'blue-denim-shacket') ? ['shacket-denim'] : []),
       ...(wardrobeCounts.hoodies ? ['hoodie-untucked'] : []),
     ]));
     for (const base of bases.values()) {

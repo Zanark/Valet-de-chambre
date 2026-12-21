@@ -3,12 +3,17 @@
   "title": "A wardrobe, not a shopping list",
   "subtitle": "From a fitting room to a single-screen wardrobe",
   "author": "Valet de chambre development notebook",
-  "edition": "v110-two-checks-three-kinds-of-evidence",
+  "edition": "v111-blue-is-not-a-fibre",
   "audience": "private-local",
   "displayOffset": "+05:30",
-  "cutoff": "2026-12-22T04:26:09.625699+05:30",
-  "scopeNote": "Two explicitly owned checked cotton pieces: different fits and owner-reported feels, conflicting listing pockets,80 exact open layers and reviewed garment-only/patterned photo references. Retains initial missing-fixture dependency, single-outer assumptions and actual980-channel browser mismatch; qualification/publication outcomes have separate receipts. All126 previous scenes and frozen editions remain unchanged.",
+  "cutoff": "2026-12-22T04:48:26.608710+05:30",
+  "scopeNote": "Blue denim shacket from six listing views: attributed60/40 blend, oversized listing cut, observed asymmetric pockets,40 authored open layers and reviewed garment-only/photo-colour references. Includes actual private preview-fixture path failure; local/source/Actions/public outcomes remain separate.127 prior scenes/frozen editions unchanged.",
   "sources": [
+    {
+      "id": "blue-denim-shacket",
+      "path": "TODO/91_BLUE_DENIM_SHACKET.todo",
+      "description": "Explicit ownership/six listing views, attributed material and unknowns, reviewed product/palettes, exact40 judgments, preview-family routing and actual isolated fixture failure."
+    },
     {
       "id": "checked-cotton-outers",
       "path": "TODO/90_CHECKED_COTTON_OUTERS.todo",
@@ -118,6 +123,14 @@
     {"id": "layered", "path": "docs/LAYERED-COLLECTION.md", "description": "Three owned textured tops, layered styling, actual source/mask attempts, capacity fixes, future casting and bounded qualification."}
   ],
   "coverage": [
+    {
+      "sourceId": "blue-denim-shacket",
+      "locator": "Material evidence, asymmetric pockets, shared pixels and private fixture correction",
+      "entryIds": [
+        "vdc-blue-is-not-a-fibre"
+      ],
+      "note": "Unknown feel/size, open-layer-only support and visible retained-corduroy/pocket limits. No personal stars, new dedicated editorial, public success or renewed PDF inferred."
+    },
     {
       "sourceId": "checked-cotton-outers",
       "locator": "Different fits, tactile evidence, pocket conflict and photo-mask precedence",
@@ -268,6 +281,35 @@
     {"sourceId": "layered", "locator": "What changed; images and actual attempts; state and capacity; qualification; publication", "entryIds": ["vdc-layered-live", "vdc-layered-collection"], "note": "Include unknown new sizes, inner/outer ownership distinction, four actual generation calls, lost brown sleeves, dark chroma holes, corrected fixtures, enlarged private capacities, new model preference, local qualification and later exact-source publication. Preserve the earlier entry's uncertainty and distinguish owner acceptance."}
   ],
   "entries": [
+    {
+      "id": "vdc-blue-is-not-a-fibre",
+      "when": "2026-12-22T04:34:44.268+05:30",
+      "heading": "Blue is not a fibre",
+      "paragraphs": [
+        "Another shacket arrived immediately after the two checks: blue denim, with a large chest pocket and a smaller pocket lower down on the opposite panel. Pale stitching traced the edges and a small stitched slit sat near the lower pocket's top. The listing called the fit oversized and the fabric sixty percent polyester, forty percent cotton. That was a different kind of evidence from the owner's rough and soft cotton descriptions, and it needed to stay attributed to the listing. Looking like denim did not make it pure cotton or establish how it felt.",
+        "A new garment-only reference kept the asymmetric pockets, little beige-brown buttons, collar, full cuffs and curved hem. It was generated from a garment-detail reference and the observed construction, not cut from the listing model's torso. Three product editions and forty actual colour previews were reviewed. Neither the commercial model's bag nor the other pictured clothing became new inventory.",
+        "The autumn route again supplied eight smooth tucked inners and five ordinary bottoms, forty open arrangements in all. White inside the blue frame with black cargos had a clear centre; sand brought a warmer alternative. Blue jeans made a deliberate darker-outer, lighter-trouser double-denim study rather than a promised matching set. Every arrangement received its own five-part judgment, but none acquired a personal rating or a place in the old curated order merely because its score was strong.",
+        "The photographs posed a quieter trap than the check pattern had. The same source photo and garment masks could prepare both checked and solid-blue previews. That made shared pixel preparation sensible, but a template inventory keyed only by photo and masks could overwrite one family with the other. The test needed family identity because it was counting different routes, not caching identical pixels. Planning from the new outer and planning backwards from an existing inner also had to choose the same denim template; otherwise one route would quietly leave the old navy outer unmasked.",
+        "A blue colour guide still was not a new denim garment photograph. The original corduroy, two chest pockets, buttons and oversized pose remained in the reused model base. A visible notice said so, while the separate product reference showed the new pockets. Closed-shirt and standalone wear were not implemented in this open-layer edit. New dedicated outfit editorials still needed a saved qualifying rating and separate authority; no rating was invented to make those pictures eligible.",
+        "The first complete forty-one-garment rehearsal built successfully and passed one hundred twenty domain tests plus the missing-image and blocked-storage journey. Its first exact browser case then stopped before comparing pixels: the private helper had put the reviewed PNGs in a denim-specific folder while the actual test and hosted workflow expected the ordinary prepared-package folder. Moving the disposable fixture to the real contract was the fix, not changing expected pixels or adding timeouts. The failed receipt stayed on the original clock. The corrected candidate passed the same build and domain checks and fourteen production-browser journeys, including all forty palettes at desktop and phone widths, private ratings and both exports. Local readiness took fourteen minutes fifty-five seconds from the request, including that failed attempt and recording overhead. Source push, workflow start and public result still had to earn their own evidence."
+      ],
+      "evidence": [
+        {
+          "sourceId": "blue-denim-shacket",
+          "locator": "Six supplied views, attributed listing claims, actual product/palette review, direct/reverse routes and initial missing-fixture browser failure"
+        }
+      ],
+      "capabilities": [
+        {
+          "state": "verified",
+          "text": "Reviewed realistic garment-only reference/three derivatives,40 authored exact open layers, solid masked preview route and explicit retained-base limits. Corrected isolated41-garment gate passes build120 domains/14 production Edge journeys.26 package/publication guards,11 runner guards and3 Python regressions pass; first fixture failure retained. Local readiness894.949517s after the original request."
+        },
+        {
+          "state": "planned",
+          "text": "Safe source push and one exact automatic Add clothing initiation. Public outcome, physical fit and human acceptance remain separate; frozen PDFs unchanged."
+        }
+      ]
+    },
     {
       "id": "vdc-two-checks-three-kinds-of-evidence",
       "when": "2026-12-22T03:52:55.471+05:30",

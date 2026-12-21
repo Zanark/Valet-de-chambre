@@ -1,5 +1,29 @@
 # Corduroy, with room for an opening
 
+## Blue denim: a different surface and pocket arrangement
+
+The later blue denim shacket is explicitly owned. Its six listing views show
+a spread collar, dropped shoulders, light contrast stitching, small beige-brown
+buttons, full buttoned cuffs and a curved hem. There is one wearer-left chest
+patch pocket and an opposite lower patch pocket with a small stitched slit;
+the slit is not verified as a separate functional pocket. Oversized fit and
+**60% polyester / 40% cotton** are listing claims, not tactile or laboratory
+observations. Size, actual feel, weight and personal fit remain unknown.
+
+It adds forty exact open arrangements with the same eight smooth tucked crews
+and five ordinary bottoms. White/black gives a strong clear opening; sand/black
+adds restrained warmth. Blue jeans make a held double-denim study with the
+outer darker, not a promised matching set. All forty arrangements have their
+own v23 five-component judgment, independently of personal ratings and rank.
+Closed/standalone wear and joggers remain outside this edit.
+
+Its reviewed garment-only reference shows the observed asymmetric pockets.
+The model colour guide instead reuses the existing source-specific outer masks
+and autumn photo: original corduroy, two chest pockets, buttons and pose remain,
+with a visible warning. Recolouring does not reconstruct denim twill or seams.
+No new dedicated outfit editorial is produced without the saved-rating and
+separate production-authority gates.
+
 The owner's navy shacket is actual outerwear: an oversized, full-sleeve
 spread-collar shirt jacket with two flapped chest patch pockets and fine
 vertical corduroy wales. Corduroy is not the knitted vertical-rib texture

@@ -22,7 +22,12 @@ for (const width of [1440, 390]) {
     await expect(page.locator('.wardrobe')).toBeVisible();
     if (width === 390) await expect(page.locator('.outfit-desk')).toBeHidden();
     const garment = page.locator(`[data-garment="${outer}"]`);
-    await expect(garment).toContainText(outer === 'navy-corduroy-shacket' ? 'Corduroy shacket' : 'Checked cotton');
+    await expect(garment).toContainText(outer === 'navy-corduroy-shacket' ? 'Corduroy shacket'
+      : outer === 'blue-denim-shacket' ? 'Denim-look shacket' : 'Checked cotton');
+    if (outer === 'blue-denim-shacket') {
+      await expect(garment).toContainText('60% polyester / 40% cotton');
+      await expect(garment).toContainText('feel unknown');
+    }
     await expect(garment.locator('img')).toHaveAttribute('src', new RegExp(`garments/outlined/${outer}\\.webp\\?v=`));
     await click(page, garment);
     await expect(page.locator(`[data-selected-piece="${outer}"]`)).toHaveCount(1);

@@ -2,6 +2,14 @@
 
 **A small engineering book about a photographic wardrobe on a static foundation.**
 
+Chapter5/S132 follows the blue denim shacket through attributed60/40 listing
+facts, asymmetric-pocket products and forty exact open layers. Direct/reverse
+planning must choose the same masked template. A worked double-denim retry
+and explained cache/export question separate semantic family inventory,
+reusable pixel preparation and actual construction evidence. The first
+rehearsal's misplaced preview fixtures remain part of the story. Frozen
+editions below are not renewed by these manuscript changes.
+
 Chapter5/S131 follows two checked cotton additions where explicit pocket
 descriptions conflict with listing photos. It separates tactile reports,
 open-layer support and retained-base geometry, then teaches why shared photo

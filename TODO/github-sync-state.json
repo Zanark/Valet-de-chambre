@@ -614,7 +614,14 @@
       "issue": "https://github.com/Zanark/Valet-de-chambre/issues/89",
       "number": 89,
       "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhTpFLA",
-      "bodyHash": "c0d76e808345b327b2e67231da276762dc7af770c5ab7a881f81abde3479e4d8",
+      "bodyHash": "8785835cc83c621ddfe3c093e52bcc9e84a0dec2fcfa2986d13d7a0d4c2c0cae",
+      "status": "In Progress"
+    },
+    "91_BLUE_DENIM_SHACKET.todo": {
+      "issue": "https://github.com/Zanark/Valet-de-chambre/issues/90",
+      "number": 90,
+      "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhTphdk",
+      "bodyHash": "a2ff0cb07eab744c1806dd093e7146b387dec0760fad80928f85bdffb911abf8",
       "status": "In Progress"
     }
   },

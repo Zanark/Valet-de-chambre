@@ -17,12 +17,17 @@ const idPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const hashPattern = /^[a-f0-9]{64}$/;
 const hoodieStyle = read(join(root, 'src/hoodie-style.json'));
 const checkedOvershirts = read(join(root, 'src/checked-overshirts.json'));
+const shacketStyle = read(join(root, 'src/shacket-style.json'));
+const shacketFamily = id => id === shacketStyle.denimOuter.id ? 'shacket-denim'
+  : checkedOvershirts[id] ? 'shacket-checks' : 'shacket';
 function qualifiedShacket(garment) {
   const checked = checkedOvershirts[garment.id];
   return garment.category === 'outerwear' && garment.model === 'shacket' && garment.neckline === 'spread'
     && (checked ? garment.texture === 'checks' && garment.color === checked.color && garment.family === checked.family
-      : garment.id === 'navy-corduroy-shacket' && garment.family === 'navy'
-        && garment.color === '#161827' && garment.texture === 'corduroy');
+      : garment.id === shacketStyle.denimOuter.id
+        ? garment.texture === 'denim' && garment.color === shacketStyle.denimOuter.color && garment.family === shacketStyle.denimOuter.family
+        : garment.id === 'navy-corduroy-shacket' && garment.family === 'navy'
+          && garment.color === '#161827' && garment.texture === 'corduroy');
 }
 const hoodieColours = {
   'black-oversized-hoodie': ['#171719', 'black'],
@@ -85,7 +90,6 @@ export function recipes(garment, owned) {
       }))).filter(recipe => recipe.garmentIds.includes(garment.id));
   }
   const bottoms = all.filter(item => item.category === 'bottom' && ['jeans', 'cargo'].includes(item.model));
-  const shacketStyle = read(join(root, 'src/shacket-style.json'));
   const shacketBottoms = bottoms.filter(bottom => shacketStyle.bottomIds.includes(bottom.id)
     && ['jeans', 'cargo'].includes(bottom.model));
   if (garment.model === 'shacket') return shacketBottoms.flatMap(bottom =>
@@ -93,7 +97,7 @@ export function recipes(garment, owned) {
       && inner.model === 'long-sleeve' && !inner.texture && (inner.neckline ?? 'crew') === 'crew').map(inner => ({
       key: `${inner.id}--${bottom.id}--outer-${garment.id}`,
       outfit: { topId: inner.id, bottomId: bottom.id, outerId: garment.id },
-      hem: null, template: `shacket${checkedOvershirts[garment.id] ? '-checks' : ''}-${bottom.model === 'jeans' ? 'jeans' : 'cargo'}`,
+      hem: null, template: `${shacketFamily(garment.id)}-${bottom.model === 'jeans' ? 'jeans' : 'cargo'}`,
       garmentIds: [inner.id, garment.id, bottom.id], smoothHenley: false,
     })));
   const looks = [];
@@ -128,7 +132,7 @@ export function recipes(garment, owned) {
     const hem = layered ? null : outfit.tuck ?? (top.model === 'short-sleeve' ? 'untucked' : 'tucked');
     const suffix = outfit.outerId ? `outer-${outfit.outerId}` : layered ? outfit.shortSleeveColor ?? 'reference' : outfit.tuck ? outfit.tuck : '';
     const key = `${top.id}--${bottom.id}${suffix ? `--${suffix}` : ''}`;
-    const family = outfit.outerId ? 'shacket' : layered ? top.neckline === 'henley' ? 'skater-henley' : 'skater'
+    const family = outfit.outerId ? shacketFamily(outfit.outerId) : layered ? top.neckline === 'henley' ? 'skater-henley' : 'skater'
       : `${top.model === 'short-sleeve' ? 'half' : top.neckline === 'henley' ? 'henley' : 'full'}-${hem}`;
     const outerId = outfit.outerId ?? (layered ? ({ charcoal: 'charcoal-half-sleeve', 'warm-sand': 'sand-half-sleeve', 'navy-blue': 'navy-half-sleeve' }[outfit.shortSleeveColor ?? 'charcoal']
       ?? outfit.shortSleeveColor.slice('owned-'.length)) : undefined);

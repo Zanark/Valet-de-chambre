@@ -116,6 +116,27 @@ test('checked cotton outers retain their own forty exact three-piece assessments
   assert.equal(keys.size, 80);
 });
 
+test('blue denim shacket admits only its exact construction and agrees on reverse-inner preview routes', () => {
+  const value = JSON.parse(readFileSync(new URL('../onboarding/requests/blue-denim-shacket/manifest.json', import.meta.url), 'utf8'));
+  const current = inventory().filter(item => item.id !== value.garment.id);
+  const expected = validateManifest(value, current);
+  assert.equal(expected.length, 40);
+  assert.equal(value.garment.texture, 'denim');
+  assert.equal(value.garment.size, null);
+  assert.match(value.garment.detail, /60% polyester \/ 40% cotton per listing/);
+  assert.match(value.garment.detail, /opposite lower patch pocket/);
+  assert(expected.every(recipe => recipe.garmentIds[1] === value.garment.id
+    && recipe.template.startsWith('shacket-denim-') && recipe.hem === null));
+  const inner = current.find(garment => garment.id === 'white-tee');
+  const reverse = recipes(inner, [...current.filter(garment => garment.id !== inner.id), value.garment])
+    .filter(recipe => recipe.outfit.outerId === value.garment.id);
+  assert.deepEqual(reverse, expected.filter(recipe => recipe.outfit.topId === inner.id));
+  for (const change of [{ id: 'invented-denim-shacket' }, { texture: 'corduroy' }, { texture: 'checks' },
+    { family: 'navy' }, { color: '#ffffff' }, { neckline: 'crew' }, { category: 'top' }]) {
+    assert.throws(() => validateManifest({ ...value, garment: { ...value.garment, ...change } }, current), /Unsupported/);
+  }
+});
+
 test('mixed new sleeve constructions fail before integration instead of omitting cross-layer reviews', () => {
   const short = { manifest };
   const long = { manifest: { ...manifest, garment: { ...manifest.garment, model: 'long-sleeve' } } };

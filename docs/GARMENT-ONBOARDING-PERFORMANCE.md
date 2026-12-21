@@ -1,5 +1,36 @@
 # Garment onboarding: measured performance
 
+## Blue denim: reuse pixels, not material claims
+
+Original request: **2026-12-22T04:34:44.268+05:30**. One explicitly owned
+blue denim-look shacket retains listing-attributed oversized fit and60%
+polyester/40% cotton, unknown actual feel/size and observed chest/opposite-lower
+pockets. One new native garment-only product, all three derivatives and forty
+actual open-layer palettes receive bounded review; non-draft preparation
+reproduces all four reviewed output hashes. Existing source photographs and
+outer masks remain unchanged; the visible retained-corduroy/pocket warning
+does not pretend colour replacement rebuilds denim weave.
+
+Strict admission, direct/reverse template-family agreement and family-aware
+template-inventory evidence prevent borrowing checked-cotton facts or an
+unmasked navy route. All26 actual package/publication/workflow guards,
+eleven orchestrator guards and three Python image regressions pass.
+The first isolated41-garment build120 domains/environment pass, then its first
+exact browser fails because the private helper placed expected PNGs under
+`denim-prepared`, while the real contract reads `.local/prepared`. Correct
+only that fixture location and retain the failed receipt, original request
+clock and unchanged browser assertions. The corrected full local endpoint,
+source push and exact automatic initiation have separate receipts; no result
+or performance improvement is inferred from preparation alone.
+
+Corrected isolated41-garment local readiness is
+**2026-12-22T04:49:39.217517+05:30**, **894.949517s** after the original
+request, including the failed fixture attempt and recording overhead.
+The final gate takes179.8442842s and passes build120 domains/14 scoped
+production Edge journeys (environment,12 garment/inventory, automatic tools).
+Protected5173 and the owner browser remain untouched. This is one completed
+local sample, not a general throughput or CPU/cost claim.
+
 ## Checked cotton: overlap is a real rendering boundary
 
 The original two-piece request starts **2026-12-22T03:52:55.471+05:30**.
@@ -46,6 +77,18 @@ application/test inputs equal the successful lane. Source push, automatic
 Actions initiation and optional public verification are still separate
 endpoints. No hosted outcome is watched and the protected localhost is not
 promoted by these source operations.
+
+Reviewed source`5e50fb77d490940ee7359354b194bc9482026ef7` is committed,
+pushed and read back exactly. Automatic Add clothing`50920169912` starts
+**2026-12-22T04:29:28+05:30** and is captured pending04:29:59.973067IST:
+**2192.529s =36m32.529s** after the original request. The additional295.797s
+after local readiness is tracking/documentation/source-publication overhead,
+not another browser qualification. The first immediate initiation lookup
+was not indexed yet; the later exact-SHA lookup finds the one automatic run,
+without duplicate dispatch or outcome watching. Cancellation is requested only
+for the own same-SHA Website duplicate`50920169854`; no final cancellation,
+Pages-job or public-site outcome is claimed. This post-trigger note remains
+local/issue-persisted until the next safe source boundary.
 
 ## A smooth maroon half sleeve: current scope, not a copied old count
 

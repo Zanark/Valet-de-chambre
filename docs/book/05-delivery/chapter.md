@@ -7,6 +7,82 @@ This release chapter connects build output, hosting and evidence. You should be
 able to release a small inventory change without publishing private references
 or mistaking a green local build for a public website.
 
+## A blue surface is not a cotton claim
+
+The next shacket looks like denim, but its listing says **60% polyester /
+40% cotton**. That is a useful product claim with a named source, not a
+reason to inherit the checked shirts'100% cotton description or invent how
+the cloth feels. Its chest pocket and opposite lower pocket also differ from
+the original coffee photograph's two chest pockets. Separate the garment
+record, the generated garment-only reference and the reused colour guide.
+They answer different questions. [S132]
+
+```mermaid
+flowchart TD
+  A[Owner supplies blue denim shacket] --> B[Attributed listing facts and unknowns]
+  B --> C[Garment-only pocket and seam reference]
+  B --> D[Eight smooth inners x five ordinary bottoms]
+  D --> E[Forty exact ordered keys and authored judgments]
+  E --> F[Solid outer-mask colour guide]
+  F --> G[Visible retained corduroy and pocket limits]
+  E --> H[Private ratings and both exact-key exports]
+```
+
+The reference explains **construction**; the colour guide explains a
+bounded **palette**. Recolouring the latter preserves the original
+corduroy wales, buttons and pocket placement. Its visible notice prevents
+the viewer from treating a convincing blue colour as reconstructed denim.
+The actual listing's lower slit is recorded as a stitched detail, not counted
+as a verified functional third pocket. Neither input establishes size,
+personal clearance or a new saved rating.
+
+### Worked example: one ordered outfit, two routes to the same template
+
+Choose the white smooth long-sleeve inner, blue-denim-shacket and black cargos. The private key
+is `white-tee--black-cargos--outer-blue-denim-shacket`; the product order is
+inner/outer/bottom, the inner is tucked and the open outer is untucked.
+Planning from the new outer and planning from the existing inner must both
+select `shacket-denim-cargo`. If the reverse path falls back to `shacket-cargo`,
+it leaves the outer unmasked and silently shows the old navy construction.
+The regression compares both complete recipe objects, not just their totals.
+
+**Changed-condition retry:** replace black cargos with washed-blue straight
+jeans. The template changes to `shacket-denim-jeans`; the arrangement becomes
+a darker-outer/lighter-lower double-denim study. It gets its own five-part
+v23 judgment, not copied black-cargo points or a matching-wash claim.
+All forty arrangements remain held at curation rank zero; a considered or
+strong fashion score neither creates a personal star nor authorizes imagery.
+
+### One cache key does not answer every inventory question
+
+Checked and denim colour guides can share the same source photograph and
+outer mask. Caching prepared source pixels by photo/masks is correct because
+the palette is applied later. Counting semantic template families by that
+same key is wrong: the last family overwrites the first in a map. The complete
+template-inventory test includes family identity as well as photo/masks;
+the rendering cache does not needlessly duplicate identical prepared pixels.
+This is a distinction between the question a key answers, not a universal
+instruction to add every field to every cache.
+
+<a id="q132"></a>
+**Predict:** Would adding `family` only to the rendering cache prove that the
+export describes the new garment's actual pockets? Try before reading
+[the explanation](#a132).
+
+<a id="a132"></a>
+**Explanation:** No. Cache identity concerns reusable pixel preparation.
+Exported garment metadata and its revisioned product reference identify the
+asymmetric-pocket shacket; the reused model template still has old pockets.
+Both references need their own honest limits. Return to [the question](#q132).
+
+The first isolated41-garment build passes120 domains and the storage/raster
+case, then a browser cannot find its reviewed PNGs: the private helper put
+them under `denim-prepared`, not the actual `.local/prepared` contract.
+Correct the disposable fixture location and retain the failed receipt.
+Do not change expected pixels, timeouts or the browser's real contract to
+make the rehearsal appear successful. Qualification, source publication,
+workflow initiation and public delivery remain separate observations.
+
 ## When the description and photograph disagree
 
 Two checked cotton additions reveal three different kinds of evidence.

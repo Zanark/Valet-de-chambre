@@ -5,7 +5,21 @@ It preserves the actual brief, attempts, failures, decisions and limits as a
 readable project story for later video-script research.
 
 Canonical editable input: [manuscript.json](manuscript.json).
-The current source is **v110-two-checks-three-kinds-of-evidence**, with127 scenes.
+The current source is **v111-blue-is-not-a-fibre**, with128 scenes.
+The newest scene follows the blue denim shacket's listing-attributed60/40
+blend and oversized cut, asymmetric pockets, new garment-only reference and
+forty exact open layers. Shared pixels do not merge template families; reused
+corduroy/pockets remain visibly limited. The first isolated qualification's
+missing preview fixture and its private-path correction remain in the story,
+not relabelled as an application pixel defect. All127 older scenes and frozen
+editions remain unchanged. Closed/standalone wear, actual feel, physical fit,
+new dedicated editorials and public deployment are not inferred.
+The corrected isolated41-garment candidate passes build120 domains/14 scoped
+production Edge journeys,26 package/publication guards and3 Python regressions.
+Local readiness takes14m54.950s from the original request, including the first
+failed fixture attempt and recording overhead; final gate179.8442842s.
+
+The preceding source is **v110-two-checks-three-kinds-of-evidence**, with127 scenes.
 The newest scene follows red oversized/rough-feel and grey regular/soft-feel
 cotton checks, conflicting listing pockets and eighty open-layer arrangements.
 It preserves the real fixture/domain failures and the browser mismatch caused
