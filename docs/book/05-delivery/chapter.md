@@ -9,6 +9,29 @@ or mistaking a green local build for a public website.
 
 ## A new colour needs a new qualification
 
+### The owner's clock does not restart after a failed run
+
+Correct output can still arrive unacceptably slowly. The owner's explicit
+performance request makes onboarding latency an observable product concern:
+measure from the original garment request to verified delivery, not merely
+the last successful test command. At one unfinished checkpoint,87m13s have
+elapsed. The first complete browser attempt costs20m17s and discovers five
+inventory-count fixtures only at the end; a second attempt runs13m before
+the colour correction supersedes it. Image generation's measured request
+takes about20s, which does not explain that elapsed wait (S113).
+
+Run the new-item and inventory-sensitive focused assertions before freezing
+the long qualification's inputs. Inspect actual rendered colour before
+that freeze too. Then use the single full run's waiting time for independent
+documentation/library work. Required visual, private-data and release checks
+remain intact; reducing evidence or changing thresholds is not optimization.
+
+Changed-condition retry: two independent tools each take30s concurrently.
+Their combined wall-time contribution is not60s. Merge measured intervals
+and keep background execution separate from a tool's initial response.
+Likewise, an unfinished87-minute sample is a lower bound, not a measured
+onboarding completion time or a general garments-per-hour estimate.
+
 ### A different material is not just another swatch
 
 The owner later corrects this same tee's colour to **dusky blue**. This

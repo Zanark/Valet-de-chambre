@@ -1,5 +1,10 @@
 # From garment pictures to a complete wardrobe entry
 
+The owner's explicit performance review is recorded separately in the
+[measured onboarding ledger](GARMENT-ONBOARDING-PERFORMANCE.md). Its first
+snapshot is an unfinished87m13s, not an end-to-end completion claim; failed
+and superseded browser runs remain on the clock.
+
 ## 21 December: the owner corrects the colour to dusky blue
 
 The owner identifies this same smooth oversized tee as **dusky blue**, not

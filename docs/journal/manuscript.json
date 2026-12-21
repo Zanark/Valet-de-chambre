@@ -3,12 +3,13 @@
   "title": "A wardrobe, not a shopping list",
   "subtitle": "From a fitting room to a single-screen wardrobe",
   "author": "Valet de chambre development notebook",
-  "edition": "v93-the-blue-had-to-be-dusky",
+  "edition": "v94-the-clock-did-not-restart",
   "audience": "private-local",
   "displayOffset": "+05:30",
-  "cutoff": "2026-12-21T18:15:31.7277975+05:30",
-  "scopeNote": "The ninety-third maintained source has 109 scenes and preserves all 108 earlier scenes unchanged. The owner corrects the smooth tee to dusky blue after seeing bright original model bases. Distinguish construction references from actual recoloured previews, preserve saved identities and the generated original, and record a muted product correction, eight actual rendered routes, scoped v12 review and passing build/95 domains/two production journeys. Preserve the Windows-only private checker and JSON-import corrections plus isolated watcher EBUSY. The superseded full run was stopped; fresh full/local/public and renewed library delivery remain pending at this cutoff. No owner acceptance or newly frozen documentation edition is claimed.",
+  "cutoff": "2026-12-21T18:34:33.635245+05:30",
+  "scopeNote": "The ninety-fourth maintained source has110 scenes and preserves all109 preceding scenes unchanged. The owner explicitly asks to measure the slow onboarding. Actual original-request/tool timestamps and browser reports establish an unfinished87m13s sample, a20m17s first full attempt with five stale-count failures, a13m superseded run and substantial round-trip overhead; the image-generation invocation itself is19.698s. Preserve failed/stopped attempts and distinguish overlapping intervals, scope correction, pending delivery and unmeasured improvement. No newly frozen documentation edition or owner acceptance is claimed.",
   "sources": [
+    {"id": "garment-performance", "path": "docs/GARMENT-ONBOARDING-PERFORMANCE.md", "description": "Explicit owner latency request; actual87m13s unfinished snapshot, failed/stopped/focused run times, native tool-count/envelope limitations and workflow prevention changes without weakened qualification."},
     {"id": "dusky-blue-correction", "path": "docs/GARMENT-ONBOARDING.md", "description": "Explicit owner colour correction, construction-base versus actual-preview distinction, muted product/metadata/export chain, stable private identities, scoped v12 fashion review and actual qualification limits."},
     {"id": "navy-material-regression", "path": "docs/GARMENT-ONBOARDING.md", "description": "Four views of one explicitly smooth navy oversized tee,40 groups/45 variants, independent v11 assessments, retained-template limitations, product review, exact old identities/resources, corrected test assumptions and revisioned export references; separate unfinished delivery gates."},
     {"id": "alignment-delivery", "path": "docs/releases/alignment-delivery-7660dd1.json", "description": "Exact qualified Pages/source identity, independent13-case localhost/public journeys, all685 public resource hashes,40-sheet agent scope, bounded scrolled-template pixels and separately failed original hosted capture."},
@@ -184,6 +185,19 @@
     {"sourceId": "layered", "locator": "What changed; images and actual attempts; state and capacity; qualification; publication", "entryIds": ["vdc-layered-live", "vdc-layered-collection"], "note": "Include unknown new sizes, inner/outer ownership distinction, four actual generation calls, lost brown sleeves, dark chroma holes, corrected fixtures, enlarged private capacities, new model preference, local qualification and later exact-source publication. Preserve the earlier entry's uncertainty and distinguish owner acceptance."}
   ],
   "entries": [
+    {
+      "id": "vdc-the-clock-did-not-restart",
+      "when": "2026-12-21T18:34:33.635245+05:30",
+      "heading": "The clock did not restart",
+      "paragraphs": [
+        "The owner asked for a performance record because adding one shirt was taking far too long. By the first measured checkpoint,87 minutes and13 seconds had passed since the original garment request, and the website delivery was still unfinished. Timing only the next successful command would have hidden the experience they were describing.",
+        "The saved reports explained part of the wait. The first complete browser run took20 minutes17 seconds and found five old inventory-count assertions at its end. Correcting those five took less than a minute of focused testing. A second full attempt had already run for13 minutes when the owner corrected the shirt to dusky blue. That was a real scope correction; it still consumed real elapsed time. The corrected final qualification was another running interval, not a reason to erase the earlier ones.",
+        "Image generation was not the main explanation supported by these measurements: its actual tool request took about20 seconds. The broader workflow had337 tool starts, including150 file views, and179 assistant turns. Those numbers exposed a chatty execution pattern as well as expensive testing. Tool responses and background commands overlapped, so their durations could not honestly be added into one neat total.",
+        "I made the timing receipt part of the garment skill and moved prevention earlier: inspect the actual rendered colour, check inventory-sensitive assertions before the long run, freeze its application inputs, and use that one run's waiting time for independent documentation and library work. These were process changes, not a measured speedup yet. Another comparable completed sample would be needed. At this cutoff the final qualification and actual delivery remained pending; neither the quality gates nor the owner's clock had been reset."
+      ],
+      "evidence": [{"sourceId": "garment-performance", "locator": "Original request through18:34:33.635245+05:30 measurement; actual native metadata and retained Playwright reports"}],
+      "capabilities": [{"state": "verified", "text": "Measured unfinished onboarding wall time and preserved failed/stopped/focused attempt timings; explicit concurrency limitations and workflow prevention rules. No completed throughput or measured future speedup."}]
+    },
     {
       "id": "vdc-the-blue-had-to-be-dusky",
       "when": "2026-12-21T18:15:31.7277975+05:30",

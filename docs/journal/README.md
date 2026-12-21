@@ -5,7 +5,14 @@ It preserves the actual brief, attempts, failures, decisions and limits as a
 readable project story for later video-script research.
 
 Canonical editable input: [manuscript.json](manuscript.json).
-The current source is **v93-the-blue-had-to-be-dusky**, with 109 scenes.
+The current source is **v94-the-clock-did-not-restart**, with110 scenes.
+The new scene records the owner's explicit latency concern and a measured
+unfinished87m13s sample, preserved failed/superseded browser attempts and
+tool-round-trip overhead. It separates scope correction from defect rework
+and intended prevention from an unmeasured future speedup. All109 previous
+scenes and frozen editions remain unchanged; its18:34:33.635245+05:30 cutoff
+does not claim actual delivery, a new PDF or owner acceptance.
+The preceding source is **v93-the-blue-had-to-be-dusky**, with 109 scenes.
 The new scene follows the owner's explicit dusky-blue correction, the
 difference between original model bases and actual rendered previews,
 retained private identities/master, scoped v12 review and passing build,
