@@ -1,0 +1,2600 @@
+{
+  "schemaVersion": 1,
+  "garmentId": "maroon-oversized-tee",
+  "method": "Registered style/hem photographic bases; garment-only linear-light masked recolouring matching the browser. Unmasked RGBA unchanged.",
+  "limits": "Reused fictional model photographs, approximate colour/base fabric and cut, not new dedicated editorials or exact worn fit. No new board rasters stored on the website.",
+  "pillow": "12.2.0",
+  "numpy": "2.3.5",
+  "compositions": [
+    {
+      "key": "maroon-oversized-tee--blue-jeans",
+      "garmentIds": [
+        "maroon-oversized-tee",
+        "blue-jeans"
+      ],
+      "hem": "untucked",
+      "template": "half-untucked-jeans",
+      "photo": "editorial/combinations/sources/short--smooth--blue-jeans.webp",
+      "photoSHA256": "d0d7c34afcfcec554ea5c4842807c06ac82785929779cd4277e2f22e111189ab",
+      "masks": {
+        "top": {
+          "path": "editorial/combinations/sources/short--smooth--blue-jeans-cloth.png",
+          "sha256": "04fa47bd2fe42ca19d474b29167762d0eac98b02d26f04444f39b83a7cccce3b"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/half-untucked-jeans-bottom.png",
+          "sha256": "1a4dd3169c813e5e5736cd6ef4441d2924fe90ed25b9f207cca872c03fdef7ee"
+        }
+      },
+      "previewSHA256": "5a749a2a45b0c50f2ead199f4654e9e0c2d90da0b8b208aa4025892ea399d096",
+      "limits": "Reused historical fictional model; masked colour approximation. Base fabric, pose and geometry are retained, not an exact garment or fit prediction."
+    },
+    {
+      "key": "maroon-oversized-tee--blue-jeans--tucked",
+      "garmentIds": [
+        "maroon-oversized-tee",
+        "blue-jeans"
+      ],
+      "hem": "tucked",
+      "template": "half-tucked-jeans",
+      "photo": "editorial/combinations/sources/short-tucked--charcoal-half-sleeve--blue-jeans.webp",
+      "photoSHA256": "5b2d92f023e44fcad0c9cba92b429127891ae26775107c354d495d2cb3b76333",
+      "masks": {
+        "top": {
+          "path": "editorial/combinations/sources/short-tucked--charcoal-half-sleeve--blue-jeans-cloth.png",
+          "sha256": "3c85d9381dddc94a7537555f6c1ff07010f4a1967ac3561d84c0387859d2747d"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/half-tucked-jeans-bottom.png",
+          "sha256": "4b5c133a84b7280423b9bedccdf266e7f98f02cc1014c18ccc80f6812355ea78"
+        }
+      },
+      "previewSHA256": "b4357ca2f58045b6f13499f30450bf7ccf94bceeaa76001dbd4865447ad83b84",
+      "limits": "Reused historical fictional model; masked colour approximation. Base fabric, pose and geometry are retained, not an exact garment or fit prediction."
+    },
+    {
+      "key": "charcoal-tee--blue-jeans--owned-maroon-oversized-tee",
+      "garmentIds": [
+        "charcoal-tee",
+        "maroon-oversized-tee",
+        "blue-jeans"
+      ],
+      "hem": null,
+      "template": "skater-jeans",
+      "photo": "editorial/combinations/sources/layered--smooth--blue-jeans.webp",
+      "photoSHA256": "76b5131e26aa6b445bff085bb89baef4856f22fb8af8da33a7f8198a278d4b06",
+      "masks": {
+        "top": {
+          "path": "editorial/combinations/sources/layered--smooth--blue-jeans-inner.png",
+          "sha256": "fd2ccadb3903a265ed748280b760e5777d28c1ea3d81534e57ca3570a15d42b9"
+        },
+        "outer": {
+          "path": "editorial/combinations/sources/layered--smooth--blue-jeans-outer.png",
+          "sha256": "a7cb3a6571ed554cd74c8e36686e9ae7d30c1806ac605ace822e790b9f847ed0"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/skater-jeans-bottom.png",
+          "sha256": "55001ed2ef88bdbb4266869fa97f21fbc666cd3ebf461f653684c7b824c1e449"
+        }
+      },
+      "previewSHA256": "91d68080cd1bb88fda31a00dd87cc446dfb8f9fdd42aea63093fc279a5d3d659",
+      "limits": "Reused historical fictional model; masked colour approximation. Base fabric, pose and geometry are retained, not an exact garment or fit prediction."
+    },
+    {
+      "key": "white-tee--blue-jeans--owned-maroon-oversized-tee",
+      "garmentIds": [
+        "white-tee",
+        "maroon-oversized-tee",
+        "blue-jeans"
+      ],
+      "hem": null,
+      "template": "skater-jeans",
+      "photo": "editorial/combinations/sources/layered--smooth--blue-jeans.webp",
+      "photoSHA256": "76b5131e26aa6b445bff085bb89baef4856f22fb8af8da33a7f8198a278d4b06",
+      "masks": {
+        "top": {
+          "path": "editorial/combinations/sources/layered--smooth--blue-jeans-inner.png",
+          "sha256": "fd2ccadb3903a265ed748280b760e5777d28c1ea3d81534e57ca3570a15d42b9"
+        },
+        "outer": {
+          "path": "editorial/combinations/sources/layered--smooth--blue-jeans-outer.png",
+          "sha256": "a7cb3a6571ed554cd74c8e36686e9ae7d30c1806ac605ace822e790b9f847ed0"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/skater-jeans-bottom.png",
+          "sha256": "55001ed2ef88bdbb4266869fa97f21fbc666cd3ebf461f653684c7b824c1e449"
+        }
+      },
+      "previewSHA256": "a611f6dde8e40a416fe6abea8f509ca010e5676476009e72ebe9a3c6746c89d1",
+      "limits": "Reused historical fictional model; masked colour approximation. Base fabric, pose and geometry are retained, not an exact garment or fit prediction."
+    },
+    {
+      "key": "sand-tee--blue-jeans--owned-maroon-oversized-tee",
+      "garmentIds": [
+        "sand-tee",
+        "maroon-oversized-tee",
+        "blue-jeans"
+      ],
+      "hem": null,
+      "template": "skater-jeans",
+      "photo": "editorial/combinations/sources/layered--smooth--blue-jeans.webp",
+      "photoSHA256": "76b5131e26aa6b445bff085bb89baef4856f22fb8af8da33a7f8198a278d4b06",
+      "masks": {
+        "top": {
+          "path": "editorial/combinations/sources/layered--smooth--blue-jeans-inner.png",
+          "sha256": "fd2ccadb3903a265ed748280b760e5777d28c1ea3d81534e57ca3570a15d42b9"
+        },
+        "outer": {
+          "path": "editorial/combinations/sources/layered--smooth--blue-jeans-outer.png",
+          "sha256": "a7cb3a6571ed554cd74c8e36686e9ae7d30c1806ac605ace822e790b9f847ed0"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/skater-jeans-bottom.png",
+          "sha256": "55001ed2ef88bdbb4266869fa97f21fbc666cd3ebf461f653684c7b824c1e449"
+        }
+      },
+      "previewSHA256": "dfc5e2504163906b62cbf6d5db450d9b6ad76444d8b3f23d51d852046399705d",
+      "limits": "Reused historical fictional model; masked colour approximation. Base fabric, pose and geometry are retained, not an exact garment or fit prediction."
+    },
+    {
+      "key": "lilac-tee--blue-jeans--owned-maroon-oversized-tee",
+      "garmentIds": [
+        "lilac-tee",
+        "maroon-oversized-tee",
+        "blue-jeans"
+      ],
+      "hem": null,
+      "template": "skater-jeans",
+      "photo": "editorial/combinations/sources/layered--smooth--blue-jeans.webp",
+      "photoSHA256": "76b5131e26aa6b445bff085bb89baef4856f22fb8af8da33a7f8198a278d4b06",
+      "masks": {
+        "top": {
+          "path": "editorial/combinations/sources/layered--smooth--blue-jeans-inner.png",
+          "sha256": "fd2ccadb3903a265ed748280b760e5777d28c1ea3d81534e57ca3570a15d42b9"
+        },
+        "outer": {
+          "path": "editorial/combinations/sources/layered--smooth--blue-jeans-outer.png",
+          "sha256": "a7cb3a6571ed554cd74c8e36686e9ae7d30c1806ac605ace822e790b9f847ed0"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/skater-jeans-bottom.png",
+          "sha256": "55001ed2ef88bdbb4266869fa97f21fbc666cd3ebf461f653684c7b824c1e449"
+        }
+      },
+      "previewSHA256": "276b6c9689815479c141ec4bd73267560863b700581fe3ecfb0d6d4721b0901c",
+      "limits": "Reused historical fictional model; masked colour approximation. Base fabric, pose and geometry are retained, not an exact garment or fit prediction."
+    },
+    {
+      "key": "red-tee--blue-jeans--owned-maroon-oversized-tee",
+      "garmentIds": [
+        "red-tee",
+        "maroon-oversized-tee",
+        "blue-jeans"
+      ],
+      "hem": null,
+      "template": "skater-jeans",
+      "photo": "editorial/combinations/sources/layered--smooth--blue-jeans.webp",
+      "photoSHA256": "76b5131e26aa6b445bff085bb89baef4856f22fb8af8da33a7f8198a278d4b06",
+      "masks": {
+        "top": {
+          "path": "editorial/combinations/sources/layered--smooth--blue-jeans-inner.png",
+          "sha256": "fd2ccadb3903a265ed748280b760e5777d28c1ea3d81534e57ca3570a15d42b9"
+        },
+        "outer": {
+          "path": "editorial/combinations/sources/layered--smooth--blue-jeans-outer.png",
+          "sha256": "a7cb3a6571ed554cd74c8e36686e9ae7d30c1806ac605ace822e790b9f847ed0"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/skater-jeans-bottom.png",
+          "sha256": "55001ed2ef88bdbb4266869fa97f21fbc666cd3ebf461f653684c7b824c1e449"
+        }
+      },
+      "previewSHA256": "5b6cb2a6e7b0471367b6038a7237243e1488df94f9ac9da8aa705d861aa76ffb",
+      "limits": "Reused historical fictional model; masked colour approximation. Base fabric, pose and geometry are retained, not an exact garment or fit prediction."
+    },
+    {
+      "key": "brown-waffle--blue-jeans--owned-maroon-oversized-tee",
+      "garmentIds": [
+        "brown-waffle",
+        "maroon-oversized-tee",
+        "blue-jeans"
+      ],
+      "hem": null,
+      "template": "skater-henley-jeans",
+      "photo": "editorial/combinations/sources/layered--brown-waffle--blue-jeans.webp",
+      "photoSHA256": "67a8b065ac6c426e79a102304330d4dd88bb81b8d3b1647e0dddab49a8cd1677",
+      "masks": {
+        "outer": {
+          "path": "editorial/combinations/sources/layered--brown-waffle--blue-jeans-outer.png",
+          "sha256": "9ad492043d0618d02b26b69fe13990289705a4bf3ee1292975e600b1b105a3ba"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/skater-henley-jeans-bottom.png",
+          "sha256": "cf1aed232559339dcda0193aa8c880c5c47179a8c48efdefd2d222db04a1163a"
+        }
+      },
+      "previewSHA256": "abfa61271c6a22cbe88c0a0f140a197008a302fdd97028ffaaad23ca38421a98",
+      "limits": "Reused historical fictional model; masked colour approximation. Base fabric, pose and geometry are retained, not an exact garment or fit prediction."
+    },
+    {
+      "key": "black-henley--blue-jeans--owned-maroon-oversized-tee",
+      "garmentIds": [
+        "black-henley",
+        "maroon-oversized-tee",
+        "blue-jeans"
+      ],
+      "hem": null,
+      "template": "skater-henley-jeans",
+      "photo": "editorial/combinations/sources/layered--brown-waffle--blue-jeans.webp",
+      "photoSHA256": "67a8b065ac6c426e79a102304330d4dd88bb81b8d3b1647e0dddab49a8cd1677",
+      "masks": {
+        "outer": {
+          "path": "editorial/combinations/sources/layered--brown-waffle--blue-jeans-outer.png",
+          "sha256": "9ad492043d0618d02b26b69fe13990289705a4bf3ee1292975e600b1b105a3ba"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/skater-henley-jeans-bottom.png",
+          "sha256": "cf1aed232559339dcda0193aa8c880c5c47179a8c48efdefd2d222db04a1163a"
+        },
+        "top": {
+          "path": "editorial/template-masks/skater-henley-jeans-black-henley-top.png",
+          "sha256": "12c0689c80a2cc72e275ffbdc7c3145c4b920b73a70fd2274ff1eb3fd4b2d09c"
+        }
+      },
+      "previewSHA256": "8ba2c3c345bb735bb46ed14558eae98dd713cf785f64bffef3c5ca5fef4e582f",
+      "limits": "Reused historical fictional model; masked colour approximation. Base fabric, pose and geometry are retained, not an exact garment or fit prediction."
+    },
+    {
+      "key": "maroon-henley--blue-jeans--owned-maroon-oversized-tee",
+      "garmentIds": [
+        "maroon-henley",
+        "maroon-oversized-tee",
+        "blue-jeans"
+      ],
+      "hem": null,
+      "template": "skater-henley-jeans",
+      "photo": "editorial/combinations/sources/layered--brown-waffle--blue-jeans.webp",
+      "photoSHA256": "67a8b065ac6c426e79a102304330d4dd88bb81b8d3b1647e0dddab49a8cd1677",
+      "masks": {
+        "outer": {
+          "path": "editorial/combinations/sources/layered--brown-waffle--blue-jeans-outer.png",
+          "sha256": "9ad492043d0618d02b26b69fe13990289705a4bf3ee1292975e600b1b105a3ba"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/skater-henley-jeans-bottom.png",
+          "sha256": "cf1aed232559339dcda0193aa8c880c5c47179a8c48efdefd2d222db04a1163a"
+        },
+        "top": {
+          "path": "editorial/template-masks/skater-henley-jeans-black-henley-top.png",
+          "sha256": "12c0689c80a2cc72e275ffbdc7c3145c4b920b73a70fd2274ff1eb3fd4b2d09c"
+        }
+      },
+      "previewSHA256": "5c693ec86f723f770c264d6615f1ade5439a611b655904ecc42ba17508514887",
+      "limits": "Reused historical fictional model; masked colour approximation. Base fabric, pose and geometry are retained, not an exact garment or fit prediction."
+    },
+    {
+      "key": "green-henley--blue-jeans--owned-maroon-oversized-tee",
+      "garmentIds": [
+        "green-henley",
+        "maroon-oversized-tee",
+        "blue-jeans"
+      ],
+      "hem": null,
+      "template": "skater-henley-jeans",
+      "photo": "editorial/combinations/sources/layered--brown-waffle--blue-jeans.webp",
+      "photoSHA256": "67a8b065ac6c426e79a102304330d4dd88bb81b8d3b1647e0dddab49a8cd1677",
+      "masks": {
+        "outer": {
+          "path": "editorial/combinations/sources/layered--brown-waffle--blue-jeans-outer.png",
+          "sha256": "9ad492043d0618d02b26b69fe13990289705a4bf3ee1292975e600b1b105a3ba"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/skater-henley-jeans-bottom.png",
+          "sha256": "cf1aed232559339dcda0193aa8c880c5c47179a8c48efdefd2d222db04a1163a"
+        },
+        "top": {
+          "path": "editorial/template-masks/skater-henley-jeans-black-henley-top.png",
+          "sha256": "12c0689c80a2cc72e275ffbdc7c3145c4b920b73a70fd2274ff1eb3fd4b2d09c"
+        }
+      },
+      "previewSHA256": "e4f2eac2c603101d46c95f355a0feec016ce5f876da3fc38fda374c0a3541e10",
+      "limits": "Reused historical fictional model; masked colour approximation. Base fabric, pose and geometry are retained, not an exact garment or fit prediction."
+    },
+    {
+      "key": "white-henley--blue-jeans--owned-maroon-oversized-tee",
+      "garmentIds": [
+        "white-henley",
+        "maroon-oversized-tee",
+        "blue-jeans"
+      ],
+      "hem": null,
+      "template": "skater-henley-jeans",
+      "photo": "editorial/combinations/sources/layered--brown-waffle--blue-jeans.webp",
+      "photoSHA256": "67a8b065ac6c426e79a102304330d4dd88bb81b8d3b1647e0dddab49a8cd1677",
+      "masks": {
+        "outer": {
+          "path": "editorial/combinations/sources/layered--brown-waffle--blue-jeans-outer.png",
+          "sha256": "9ad492043d0618d02b26b69fe13990289705a4bf3ee1292975e600b1b105a3ba"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/skater-henley-jeans-bottom.png",
+          "sha256": "cf1aed232559339dcda0193aa8c880c5c47179a8c48efdefd2d222db04a1163a"
+        },
+        "top": {
+          "path": "editorial/template-masks/skater-henley-jeans-black-henley-top.png",
+          "sha256": "12c0689c80a2cc72e275ffbdc7c3145c4b920b73a70fd2274ff1eb3fd4b2d09c"
+        }
+      },
+      "previewSHA256": "9677804fb42cdb6ebce08af70b058121413422e4153d5f474d67db5b3f7e7d42",
+      "limits": "Reused historical fictional model; masked colour approximation. Base fabric, pose and geometry are retained, not an exact garment or fit prediction."
+    },
+    {
+      "key": "grey-ribbed--blue-jeans--owned-maroon-oversized-tee",
+      "garmentIds": [
+        "grey-ribbed",
+        "maroon-oversized-tee",
+        "blue-jeans"
+      ],
+      "hem": null,
+      "template": "skater-jeans",
+      "photo": "editorial/combinations/sources/layered--smooth--blue-jeans.webp",
+      "photoSHA256": "76b5131e26aa6b445bff085bb89baef4856f22fb8af8da33a7f8198a278d4b06",
+      "masks": {
+        "top": {
+          "path": "editorial/combinations/sources/layered--smooth--blue-jeans-inner.png",
+          "sha256": "fd2ccadb3903a265ed748280b760e5777d28c1ea3d81534e57ca3570a15d42b9"
+        },
+        "outer": {
+          "path": "editorial/combinations/sources/layered--smooth--blue-jeans-outer.png",
+          "sha256": "a7cb3a6571ed554cd74c8e36686e9ae7d30c1806ac605ace822e790b9f847ed0"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/skater-jeans-bottom.png",
+          "sha256": "55001ed2ef88bdbb4266869fa97f21fbc666cd3ebf461f653684c7b824c1e449"
+        }
+      },
+      "previewSHA256": "103e9ff623a52a64646cbd74982dffa8b7192c11a24abe041da18c25145a3baf",
+      "limits": "Reused historical fictional model; masked colour approximation. Base fabric, pose and geometry are retained, not an exact garment or fit prediction."
+    },
+    {
+      "key": "light-blue-long-sleeve--blue-jeans--owned-maroon-oversized-tee",
+      "garmentIds": [
+        "light-blue-long-sleeve",
+        "maroon-oversized-tee",
+        "blue-jeans"
+      ],
+      "hem": null,
+      "template": "skater-jeans",
+      "photo": "editorial/combinations/sources/layered--smooth--blue-jeans.webp",
+      "photoSHA256": "76b5131e26aa6b445bff085bb89baef4856f22fb8af8da33a7f8198a278d4b06",
+      "masks": {
+        "top": {
+          "path": "editorial/combinations/sources/layered--smooth--blue-jeans-inner.png",
+          "sha256": "fd2ccadb3903a265ed748280b760e5777d28c1ea3d81534e57ca3570a15d42b9"
+        },
+        "outer": {
+          "path": "editorial/combinations/sources/layered--smooth--blue-jeans-outer.png",
+          "sha256": "a7cb3a6571ed554cd74c8e36686e9ae7d30c1806ac605ace822e790b9f847ed0"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/skater-jeans-bottom.png",
+          "sha256": "55001ed2ef88bdbb4266869fa97f21fbc666cd3ebf461f653684c7b824c1e449"
+        }
+      },
+      "previewSHA256": "79f06988c513c450cf86f02ea5d53fc8ec0398d148eb38689a9817928d8adf58",
+      "limits": "Reused historical fictional model; masked colour approximation. Base fabric, pose and geometry are retained, not an exact garment or fit prediction."
+    },
+    {
+      "key": "camel-ribbed--blue-jeans--owned-maroon-oversized-tee",
+      "garmentIds": [
+        "camel-ribbed",
+        "maroon-oversized-tee",
+        "blue-jeans"
+      ],
+      "hem": null,
+      "template": "skater-jeans",
+      "photo": "editorial/combinations/sources/layered--smooth--blue-jeans.webp",
+      "photoSHA256": "76b5131e26aa6b445bff085bb89baef4856f22fb8af8da33a7f8198a278d4b06",
+      "masks": {
+        "top": {
+          "path": "editorial/combinations/sources/layered--smooth--blue-jeans-inner.png",
+          "sha256": "fd2ccadb3903a265ed748280b760e5777d28c1ea3d81534e57ca3570a15d42b9"
+        },
+        "outer": {
+          "path": "editorial/combinations/sources/layered--smooth--blue-jeans-outer.png",
+          "sha256": "a7cb3a6571ed554cd74c8e36686e9ae7d30c1806ac605ace822e790b9f847ed0"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/skater-jeans-bottom.png",
+          "sha256": "55001ed2ef88bdbb4266869fa97f21fbc666cd3ebf461f653684c7b824c1e449"
+        }
+      },
+      "previewSHA256": "4dd13f6a95030b68821040440022088301560b8f6ad07660ad1f5cbfa25f38c1",
+      "limits": "Reused historical fictional model; masked colour approximation. Base fabric, pose and geometry are retained, not an exact garment or fit prediction."
+    },
+    {
+      "key": "charcoal-ribbed--blue-jeans--owned-maroon-oversized-tee",
+      "garmentIds": [
+        "charcoal-ribbed",
+        "maroon-oversized-tee",
+        "blue-jeans"
+      ],
+      "hem": null,
+      "template": "skater-jeans",
+      "photo": "editorial/combinations/sources/layered--smooth--blue-jeans.webp",
+      "photoSHA256": "76b5131e26aa6b445bff085bb89baef4856f22fb8af8da33a7f8198a278d4b06",
+      "masks": {
+        "top": {
+          "path": "editorial/combinations/sources/layered--smooth--blue-jeans-inner.png",
+          "sha256": "fd2ccadb3903a265ed748280b760e5777d28c1ea3d81534e57ca3570a15d42b9"
+        },
+        "outer": {
+          "path": "editorial/combinations/sources/layered--smooth--blue-jeans-outer.png",
+          "sha256": "a7cb3a6571ed554cd74c8e36686e9ae7d30c1806ac605ace822e790b9f847ed0"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/skater-jeans-bottom.png",
+          "sha256": "55001ed2ef88bdbb4266869fa97f21fbc666cd3ebf461f653684c7b824c1e449"
+        }
+      },
+      "previewSHA256": "06c88d53cbf80d8824b695f9b9cdadaacb4a8bde19bc338eee2aac4b2053acc3",
+      "limits": "Reused historical fictional model; masked colour approximation. Base fabric, pose and geometry are retained, not an exact garment or fit prediction."
+    },
+    {
+      "key": "olive-green-ribbed--blue-jeans--owned-maroon-oversized-tee",
+      "garmentIds": [
+        "olive-green-ribbed",
+        "maroon-oversized-tee",
+        "blue-jeans"
+      ],
+      "hem": null,
+      "template": "skater-jeans",
+      "photo": "editorial/combinations/sources/layered--smooth--blue-jeans.webp",
+      "photoSHA256": "76b5131e26aa6b445bff085bb89baef4856f22fb8af8da33a7f8198a278d4b06",
+      "masks": {
+        "top": {
+          "path": "editorial/combinations/sources/layered--smooth--blue-jeans-inner.png",
+          "sha256": "fd2ccadb3903a265ed748280b760e5777d28c1ea3d81534e57ca3570a15d42b9"
+        },
+        "outer": {
+          "path": "editorial/combinations/sources/layered--smooth--blue-jeans-outer.png",
+          "sha256": "a7cb3a6571ed554cd74c8e36686e9ae7d30c1806ac605ace822e790b9f847ed0"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/skater-jeans-bottom.png",
+          "sha256": "55001ed2ef88bdbb4266869fa97f21fbc666cd3ebf461f653684c7b824c1e449"
+        }
+      },
+      "previewSHA256": "4939928262ae9a53541bf5610ef04743b80e2479a8b839616d0439572b646719",
+      "limits": "Reused historical fictional model; masked colour approximation. Base fabric, pose and geometry are retained, not an exact garment or fit prediction."
+    },
+    {
+      "key": "baby-pink-long-sleeve--blue-jeans--owned-maroon-oversized-tee",
+      "garmentIds": [
+        "baby-pink-long-sleeve",
+        "maroon-oversized-tee",
+        "blue-jeans"
+      ],
+      "hem": null,
+      "template": "skater-jeans",
+      "photo": "editorial/combinations/sources/layered--smooth--blue-jeans.webp",
+      "photoSHA256": "76b5131e26aa6b445bff085bb89baef4856f22fb8af8da33a7f8198a278d4b06",
+      "masks": {
+        "top": {
+          "path": "editorial/combinations/sources/layered--smooth--blue-jeans-inner.png",
+          "sha256": "fd2ccadb3903a265ed748280b760e5777d28c1ea3d81534e57ca3570a15d42b9"
+        },
+        "outer": {
+          "path": "editorial/combinations/sources/layered--smooth--blue-jeans-outer.png",
+          "sha256": "a7cb3a6571ed554cd74c8e36686e9ae7d30c1806ac605ace822e790b9f847ed0"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/skater-jeans-bottom.png",
+          "sha256": "55001ed2ef88bdbb4266869fa97f21fbc666cd3ebf461f653684c7b824c1e449"
+        }
+      },
+      "previewSHA256": "306a71f1421a43ada761b75c3349e5cde5036d588d3f9fc2641d6a6a1361cac9",
+      "limits": "Reused historical fictional model; masked colour approximation. Base fabric, pose and geometry are retained, not an exact garment or fit prediction."
+    },
+    {
+      "key": "navy-blue-long-sleeve--blue-jeans--owned-maroon-oversized-tee",
+      "garmentIds": [
+        "navy-blue-long-sleeve",
+        "maroon-oversized-tee",
+        "blue-jeans"
+      ],
+      "hem": null,
+      "template": "skater-jeans",
+      "photo": "editorial/combinations/sources/layered--smooth--blue-jeans.webp",
+      "photoSHA256": "76b5131e26aa6b445bff085bb89baef4856f22fb8af8da33a7f8198a278d4b06",
+      "masks": {
+        "top": {
+          "path": "editorial/combinations/sources/layered--smooth--blue-jeans-inner.png",
+          "sha256": "fd2ccadb3903a265ed748280b760e5777d28c1ea3d81534e57ca3570a15d42b9"
+        },
+        "outer": {
+          "path": "editorial/combinations/sources/layered--smooth--blue-jeans-outer.png",
+          "sha256": "a7cb3a6571ed554cd74c8e36686e9ae7d30c1806ac605ace822e790b9f847ed0"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/skater-jeans-bottom.png",
+          "sha256": "55001ed2ef88bdbb4266869fa97f21fbc666cd3ebf461f653684c7b824c1e449"
+        }
+      },
+      "previewSHA256": "2cefefe99e6e2dee4cfd576dd9fd8543a523dbb4e74abc0e0f55d6a97e4ed8d7",
+      "limits": "Reused historical fictional model; masked colour approximation. Base fabric, pose and geometry are retained, not an exact garment or fit prediction."
+    },
+    {
+      "key": "maroon-oversized-tee--black-cargos",
+      "garmentIds": [
+        "maroon-oversized-tee",
+        "black-cargos"
+      ],
+      "hem": "untucked",
+      "template": "half-untucked-cargo",
+      "photo": "editorial/combinations/sources/short--smooth--black-cargos.webp",
+      "photoSHA256": "0b64bef772a56c9a8a5a9bcf3c2900e1c7f170c7540cf185714847b10e038d13",
+      "masks": {
+        "top": {
+          "path": "editorial/combinations/sources/short--smooth--black-cargos-cloth.png",
+          "sha256": "237f233fb30310054ad26487607154bde7c4902cf188a0c6c59befeeb5bc9826"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/half-untucked-cargo-bottom.png",
+          "sha256": "9e37a35a3a3c9b1f3a42302fec707cd58c54c310e7ab020aae2537cab36e88fe"
+        }
+      },
+      "previewSHA256": "3dc536cbc722b22d2b3088464662535dd28eff68da69e221548ce4ea5c885336",
+      "limits": "Reused historical fictional model; masked colour approximation. Base fabric, pose and geometry are retained, not an exact garment or fit prediction."
+    },
+    {
+      "key": "maroon-oversized-tee--black-cargos--tucked",
+      "garmentIds": [
+        "maroon-oversized-tee",
+        "black-cargos"
+      ],
+      "hem": "tucked",
+      "template": "half-tucked-cargo",
+      "photo": "editorial/combinations/sources/short-tucked--charcoal-half-sleeve--black-cargos.webp",
+      "photoSHA256": "7bb40e5f7ecea654b5dd5b03af07f6032d712dc3a4642e9ba7f4eac2f57f753f",
+      "masks": {
+        "top": {
+          "path": "editorial/combinations/sources/short-tucked--charcoal-half-sleeve--black-cargos-cloth.png",
+          "sha256": "0ec20a477ec262b7a7d0bdf085cdaab6d03efe71d077c00c0b68fa212139ca34"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/half-tucked-cargo-bottom.png",
+          "sha256": "b9ca3610ff19561734245675bcceae4d3b22c9658cdc798c9ba59f38afdb68fa"
+        }
+      },
+      "previewSHA256": "8eb886614b88419857967066561142d5d5787eb6a9d816c6af24b052d274dcc5",
+      "limits": "Reused historical fictional model; masked colour approximation. Base fabric, pose and geometry are retained, not an exact garment or fit prediction."
+    },
+    {
+      "key": "charcoal-tee--black-cargos--owned-maroon-oversized-tee",
+      "garmentIds": [
+        "charcoal-tee",
+        "maroon-oversized-tee",
+        "black-cargos"
+      ],
+      "hem": null,
+      "template": "skater-cargo",
+      "photo": "editorial/combinations/sources/layered--smooth--black-cargos.webp",
+      "photoSHA256": "b1d39b8bfe23ea40893986244c59d3d2e3dc1564fad1481cd30289ad80e1cacf",
+      "masks": {
+        "top": {
+          "path": "editorial/combinations/sources/layered--smooth--black-cargos-inner.png",
+          "sha256": "ccdba2ae91299a12c6f960751255b527e4853371f429a4ce1a1377c56285f142"
+        },
+        "outer": {
+          "path": "editorial/combinations/sources/layered--smooth--black-cargos-outer.png",
+          "sha256": "b5b61a6cb2e3b9c1623a4aa764ff759acf7d5e31c03ce64550324fe5f3d1651f"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/skater-cargo-bottom.png",
+          "sha256": "fe977705885ac92f32dce7fcef7d10e39b26063136b74207ffc9b24f1ecdde4a"
+        }
+      },
+      "previewSHA256": "978547533d709afd2673624f16d11dc467a9d383cbcdde5aca576112a85aabfd",
+      "limits": "Reused historical fictional model; masked colour approximation. Base fabric, pose and geometry are retained, not an exact garment or fit prediction."
+    },
+    {
+      "key": "white-tee--black-cargos--owned-maroon-oversized-tee",
+      "garmentIds": [
+        "white-tee",
+        "maroon-oversized-tee",
+        "black-cargos"
+      ],
+      "hem": null,
+      "template": "skater-cargo",
+      "photo": "editorial/combinations/sources/layered--smooth--black-cargos.webp",
+      "photoSHA256": "b1d39b8bfe23ea40893986244c59d3d2e3dc1564fad1481cd30289ad80e1cacf",
+      "masks": {
+        "top": {
+          "path": "editorial/combinations/sources/layered--smooth--black-cargos-inner.png",
+          "sha256": "ccdba2ae91299a12c6f960751255b527e4853371f429a4ce1a1377c56285f142"
+        },
+        "outer": {
+          "path": "editorial/combinations/sources/layered--smooth--black-cargos-outer.png",
+          "sha256": "b5b61a6cb2e3b9c1623a4aa764ff759acf7d5e31c03ce64550324fe5f3d1651f"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/skater-cargo-bottom.png",
+          "sha256": "fe977705885ac92f32dce7fcef7d10e39b26063136b74207ffc9b24f1ecdde4a"
+        }
+      },
+      "previewSHA256": "ead59577a8cc2d276c4c362a8f96724271a2c2f4502edd56b634fdb65dd3556b",
+      "limits": "Reused historical fictional model; masked colour approximation. Base fabric, pose and geometry are retained, not an exact garment or fit prediction."
+    },
+    {
+      "key": "sand-tee--black-cargos--owned-maroon-oversized-tee",
+      "garmentIds": [
+        "sand-tee",
+        "maroon-oversized-tee",
+        "black-cargos"
+      ],
+      "hem": null,
+      "template": "skater-cargo",
+      "photo": "editorial/combinations/sources/layered--smooth--black-cargos.webp",
+      "photoSHA256": "b1d39b8bfe23ea40893986244c59d3d2e3dc1564fad1481cd30289ad80e1cacf",
+      "masks": {
+        "top": {
+          "path": "editorial/combinations/sources/layered--smooth--black-cargos-inner.png",
+          "sha256": "ccdba2ae91299a12c6f960751255b527e4853371f429a4ce1a1377c56285f142"
+        },
+        "outer": {
+          "path": "editorial/combinations/sources/layered--smooth--black-cargos-outer.png",
+          "sha256": "b5b61a6cb2e3b9c1623a4aa764ff759acf7d5e31c03ce64550324fe5f3d1651f"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/skater-cargo-bottom.png",
+          "sha256": "fe977705885ac92f32dce7fcef7d10e39b26063136b74207ffc9b24f1ecdde4a"
+        }
+      },
+      "previewSHA256": "364b7f2defba8f7254f9909e33c067a1d3fe27d7c106a0de9448666fca28dccb",
+      "limits": "Reused historical fictional model; masked colour approximation. Base fabric, pose and geometry are retained, not an exact garment or fit prediction."
+    },
+    {
+      "key": "lilac-tee--black-cargos--owned-maroon-oversized-tee",
+      "garmentIds": [
+        "lilac-tee",
+        "maroon-oversized-tee",
+        "black-cargos"
+      ],
+      "hem": null,
+      "template": "skater-cargo",
+      "photo": "editorial/combinations/sources/layered--smooth--black-cargos.webp",
+      "photoSHA256": "b1d39b8bfe23ea40893986244c59d3d2e3dc1564fad1481cd30289ad80e1cacf",
+      "masks": {
+        "top": {
+          "path": "editorial/combinations/sources/layered--smooth--black-cargos-inner.png",
+          "sha256": "ccdba2ae91299a12c6f960751255b527e4853371f429a4ce1a1377c56285f142"
+        },
+        "outer": {
+          "path": "editorial/combinations/sources/layered--smooth--black-cargos-outer.png",
+          "sha256": "b5b61a6cb2e3b9c1623a4aa764ff759acf7d5e31c03ce64550324fe5f3d1651f"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/skater-cargo-bottom.png",
+          "sha256": "fe977705885ac92f32dce7fcef7d10e39b26063136b74207ffc9b24f1ecdde4a"
+        }
+      },
+      "previewSHA256": "32e62e57be45d6af994141a7b965ad928f43b729cde43b7f9de96459515c8e8a",
+      "limits": "Reused historical fictional model; masked colour approximation. Base fabric, pose and geometry are retained, not an exact garment or fit prediction."
+    },
+    {
+      "key": "red-tee--black-cargos--owned-maroon-oversized-tee",
+      "garmentIds": [
+        "red-tee",
+        "maroon-oversized-tee",
+        "black-cargos"
+      ],
+      "hem": null,
+      "template": "skater-cargo",
+      "photo": "editorial/combinations/sources/layered--smooth--black-cargos.webp",
+      "photoSHA256": "b1d39b8bfe23ea40893986244c59d3d2e3dc1564fad1481cd30289ad80e1cacf",
+      "masks": {
+        "top": {
+          "path": "editorial/combinations/sources/layered--smooth--black-cargos-inner.png",
+          "sha256": "ccdba2ae91299a12c6f960751255b527e4853371f429a4ce1a1377c56285f142"
+        },
+        "outer": {
+          "path": "editorial/combinations/sources/layered--smooth--black-cargos-outer.png",
+          "sha256": "b5b61a6cb2e3b9c1623a4aa764ff759acf7d5e31c03ce64550324fe5f3d1651f"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/skater-cargo-bottom.png",
+          "sha256": "fe977705885ac92f32dce7fcef7d10e39b26063136b74207ffc9b24f1ecdde4a"
+        }
+      },
+      "previewSHA256": "719ad6a580fbdf125e6aaf0a0d57419d45e3a0bf2696cba96b95dd37f1f6bdb5",
+      "limits": "Reused historical fictional model; masked colour approximation. Base fabric, pose and geometry are retained, not an exact garment or fit prediction."
+    },
+    {
+      "key": "brown-waffle--black-cargos--owned-maroon-oversized-tee",
+      "garmentIds": [
+        "brown-waffle",
+        "maroon-oversized-tee",
+        "black-cargos"
+      ],
+      "hem": null,
+      "template": "skater-henley-cargo",
+      "photo": "editorial/combinations/sources/layered--brown-waffle--black-cargos.webp",
+      "photoSHA256": "287dd41416ae79c6b3f68b1156662b638acbd22cd4daee564dba7f627be53b83",
+      "masks": {
+        "outer": {
+          "path": "editorial/combinations/sources/layered--brown-waffle--black-cargos-outer.png",
+          "sha256": "0d19663a34352ec2ee7a822bbd4c6d40b7743f8c3b06ccde83a6f278e372170f"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/skater-henley-cargo-bottom.png",
+          "sha256": "b9b0cd12d282c06355b356fa6d0b6986a3bcef7a3fbcf75d7ae707d235f398cc"
+        }
+      },
+      "previewSHA256": "951236e36011a3ceee236d63f23562fb3b7d8c8f6900b52c842352da84e6d502",
+      "limits": "Reused historical fictional model; masked colour approximation. Base fabric, pose and geometry are retained, not an exact garment or fit prediction."
+    },
+    {
+      "key": "black-henley--black-cargos--owned-maroon-oversized-tee",
+      "garmentIds": [
+        "black-henley",
+        "maroon-oversized-tee",
+        "black-cargos"
+      ],
+      "hem": null,
+      "template": "skater-henley-cargo",
+      "photo": "editorial/combinations/sources/layered--brown-waffle--black-cargos.webp",
+      "photoSHA256": "287dd41416ae79c6b3f68b1156662b638acbd22cd4daee564dba7f627be53b83",
+      "masks": {
+        "outer": {
+          "path": "editorial/combinations/sources/layered--brown-waffle--black-cargos-outer.png",
+          "sha256": "0d19663a34352ec2ee7a822bbd4c6d40b7743f8c3b06ccde83a6f278e372170f"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/skater-henley-cargo-bottom.png",
+          "sha256": "b9b0cd12d282c06355b356fa6d0b6986a3bcef7a3fbcf75d7ae707d235f398cc"
+        },
+        "top": {
+          "path": "editorial/template-masks/skater-henley-cargo-black-henley-top.png",
+          "sha256": "96300bcc9e47925f432fc2f4971ac88ae8422eadd7343a9b55dac7cc15ea6f36"
+        }
+      },
+      "previewSHA256": "ee86879182e0b84987def54da0988624c41a88f0dc07b64c08c994a58f4c5f60",
+      "limits": "Reused historical fictional model; masked colour approximation. Base fabric, pose and geometry are retained, not an exact garment or fit prediction."
+    },
+    {
+      "key": "maroon-henley--black-cargos--owned-maroon-oversized-tee",
+      "garmentIds": [
+        "maroon-henley",
+        "maroon-oversized-tee",
+        "black-cargos"
+      ],
+      "hem": null,
+      "template": "skater-henley-cargo",
+      "photo": "editorial/combinations/sources/layered--brown-waffle--black-cargos.webp",
+      "photoSHA256": "287dd41416ae79c6b3f68b1156662b638acbd22cd4daee564dba7f627be53b83",
+      "masks": {
+        "outer": {
+          "path": "editorial/combinations/sources/layered--brown-waffle--black-cargos-outer.png",
+          "sha256": "0d19663a34352ec2ee7a822bbd4c6d40b7743f8c3b06ccde83a6f278e372170f"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/skater-henley-cargo-bottom.png",
+          "sha256": "b9b0cd12d282c06355b356fa6d0b6986a3bcef7a3fbcf75d7ae707d235f398cc"
+        },
+        "top": {
+          "path": "editorial/template-masks/skater-henley-cargo-black-henley-top.png",
+          "sha256": "96300bcc9e47925f432fc2f4971ac88ae8422eadd7343a9b55dac7cc15ea6f36"
+        }
+      },
+      "previewSHA256": "669ba853414fa298cf160694737f1b909a382474bbe52acfc1e5d13edb4780e7",
+      "limits": "Reused historical fictional model; masked colour approximation. Base fabric, pose and geometry are retained, not an exact garment or fit prediction."
+    },
+    {
+      "key": "green-henley--black-cargos--owned-maroon-oversized-tee",
+      "garmentIds": [
+        "green-henley",
+        "maroon-oversized-tee",
+        "black-cargos"
+      ],
+      "hem": null,
+      "template": "skater-henley-cargo",
+      "photo": "editorial/combinations/sources/layered--brown-waffle--black-cargos.webp",
+      "photoSHA256": "287dd41416ae79c6b3f68b1156662b638acbd22cd4daee564dba7f627be53b83",
+      "masks": {
+        "outer": {
+          "path": "editorial/combinations/sources/layered--brown-waffle--black-cargos-outer.png",
+          "sha256": "0d19663a34352ec2ee7a822bbd4c6d40b7743f8c3b06ccde83a6f278e372170f"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/skater-henley-cargo-bottom.png",
+          "sha256": "b9b0cd12d282c06355b356fa6d0b6986a3bcef7a3fbcf75d7ae707d235f398cc"
+        },
+        "top": {
+          "path": "editorial/template-masks/skater-henley-cargo-black-henley-top.png",
+          "sha256": "96300bcc9e47925f432fc2f4971ac88ae8422eadd7343a9b55dac7cc15ea6f36"
+        }
+      },
+      "previewSHA256": "ba882ca05329fd7de20c484e7310a7a6003a914b7a2627c29720dbf5fc714f0a",
+      "limits": "Reused historical fictional model; masked colour approximation. Base fabric, pose and geometry are retained, not an exact garment or fit prediction."
+    },
+    {
+      "key": "white-henley--black-cargos--owned-maroon-oversized-tee",
+      "garmentIds": [
+        "white-henley",
+        "maroon-oversized-tee",
+        "black-cargos"
+      ],
+      "hem": null,
+      "template": "skater-henley-cargo",
+      "photo": "editorial/combinations/sources/layered--brown-waffle--black-cargos.webp",
+      "photoSHA256": "287dd41416ae79c6b3f68b1156662b638acbd22cd4daee564dba7f627be53b83",
+      "masks": {
+        "outer": {
+          "path": "editorial/combinations/sources/layered--brown-waffle--black-cargos-outer.png",
+          "sha256": "0d19663a34352ec2ee7a822bbd4c6d40b7743f8c3b06ccde83a6f278e372170f"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/skater-henley-cargo-bottom.png",
+          "sha256": "b9b0cd12d282c06355b356fa6d0b6986a3bcef7a3fbcf75d7ae707d235f398cc"
+        },
+        "top": {
+          "path": "editorial/template-masks/skater-henley-cargo-black-henley-top.png",
+          "sha256": "96300bcc9e47925f432fc2f4971ac88ae8422eadd7343a9b55dac7cc15ea6f36"
+        }
+      },
+      "previewSHA256": "4fcb5e3285a44b471a78d9c0652cb026f7c78e76a27aa72c86af0906df843d5e",
+      "limits": "Reused historical fictional model; masked colour approximation. Base fabric, pose and geometry are retained, not an exact garment or fit prediction."
+    },
+    {
+      "key": "grey-ribbed--black-cargos--owned-maroon-oversized-tee",
+      "garmentIds": [
+        "grey-ribbed",
+        "maroon-oversized-tee",
+        "black-cargos"
+      ],
+      "hem": null,
+      "template": "skater-cargo",
+      "photo": "editorial/combinations/sources/layered--smooth--black-cargos.webp",
+      "photoSHA256": "b1d39b8bfe23ea40893986244c59d3d2e3dc1564fad1481cd30289ad80e1cacf",
+      "masks": {
+        "top": {
+          "path": "editorial/combinations/sources/layered--smooth--black-cargos-inner.png",
+          "sha256": "ccdba2ae91299a12c6f960751255b527e4853371f429a4ce1a1377c56285f142"
+        },
+        "outer": {
+          "path": "editorial/combinations/sources/layered--smooth--black-cargos-outer.png",
+          "sha256": "b5b61a6cb2e3b9c1623a4aa764ff759acf7d5e31c03ce64550324fe5f3d1651f"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/skater-cargo-bottom.png",
+          "sha256": "fe977705885ac92f32dce7fcef7d10e39b26063136b74207ffc9b24f1ecdde4a"
+        }
+      },
+      "previewSHA256": "71338d2da416e9df758f946a05aa771828fe55fa704bfa157b683882e0874302",
+      "limits": "Reused historical fictional model; masked colour approximation. Base fabric, pose and geometry are retained, not an exact garment or fit prediction."
+    },
+    {
+      "key": "light-blue-long-sleeve--black-cargos--owned-maroon-oversized-tee",
+      "garmentIds": [
+        "light-blue-long-sleeve",
+        "maroon-oversized-tee",
+        "black-cargos"
+      ],
+      "hem": null,
+      "template": "skater-cargo",
+      "photo": "editorial/combinations/sources/layered--smooth--black-cargos.webp",
+      "photoSHA256": "b1d39b8bfe23ea40893986244c59d3d2e3dc1564fad1481cd30289ad80e1cacf",
+      "masks": {
+        "top": {
+          "path": "editorial/combinations/sources/layered--smooth--black-cargos-inner.png",
+          "sha256": "ccdba2ae91299a12c6f960751255b527e4853371f429a4ce1a1377c56285f142"
+        },
+        "outer": {
+          "path": "editorial/combinations/sources/layered--smooth--black-cargos-outer.png",
+          "sha256": "b5b61a6cb2e3b9c1623a4aa764ff759acf7d5e31c03ce64550324fe5f3d1651f"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/skater-cargo-bottom.png",
+          "sha256": "fe977705885ac92f32dce7fcef7d10e39b26063136b74207ffc9b24f1ecdde4a"
+        }
+      },
+      "previewSHA256": "dbd8c9b5a043e0f8f32c905b1183093d716133dd3f90d1eff12dd5f84fb42bd2",
+      "limits": "Reused historical fictional model; masked colour approximation. Base fabric, pose and geometry are retained, not an exact garment or fit prediction."
+    },
+    {
+      "key": "camel-ribbed--black-cargos--owned-maroon-oversized-tee",
+      "garmentIds": [
+        "camel-ribbed",
+        "maroon-oversized-tee",
+        "black-cargos"
+      ],
+      "hem": null,
+      "template": "skater-cargo",
+      "photo": "editorial/combinations/sources/layered--smooth--black-cargos.webp",
+      "photoSHA256": "b1d39b8bfe23ea40893986244c59d3d2e3dc1564fad1481cd30289ad80e1cacf",
+      "masks": {
+        "top": {
+          "path": "editorial/combinations/sources/layered--smooth--black-cargos-inner.png",
+          "sha256": "ccdba2ae91299a12c6f960751255b527e4853371f429a4ce1a1377c56285f142"
+        },
+        "outer": {
+          "path": "editorial/combinations/sources/layered--smooth--black-cargos-outer.png",
+          "sha256": "b5b61a6cb2e3b9c1623a4aa764ff759acf7d5e31c03ce64550324fe5f3d1651f"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/skater-cargo-bottom.png",
+          "sha256": "fe977705885ac92f32dce7fcef7d10e39b26063136b74207ffc9b24f1ecdde4a"
+        }
+      },
+      "previewSHA256": "ac0a6080f033da086bbba30d711469e2842b990a9e889f2f41fbd8ef1ff41071",
+      "limits": "Reused historical fictional model; masked colour approximation. Base fabric, pose and geometry are retained, not an exact garment or fit prediction."
+    },
+    {
+      "key": "charcoal-ribbed--black-cargos--owned-maroon-oversized-tee",
+      "garmentIds": [
+        "charcoal-ribbed",
+        "maroon-oversized-tee",
+        "black-cargos"
+      ],
+      "hem": null,
+      "template": "skater-cargo",
+      "photo": "editorial/combinations/sources/layered--smooth--black-cargos.webp",
+      "photoSHA256": "b1d39b8bfe23ea40893986244c59d3d2e3dc1564fad1481cd30289ad80e1cacf",
+      "masks": {
+        "top": {
+          "path": "editorial/combinations/sources/layered--smooth--black-cargos-inner.png",
+          "sha256": "ccdba2ae91299a12c6f960751255b527e4853371f429a4ce1a1377c56285f142"
+        },
+        "outer": {
+          "path": "editorial/combinations/sources/layered--smooth--black-cargos-outer.png",
+          "sha256": "b5b61a6cb2e3b9c1623a4aa764ff759acf7d5e31c03ce64550324fe5f3d1651f"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/skater-cargo-bottom.png",
+          "sha256": "fe977705885ac92f32dce7fcef7d10e39b26063136b74207ffc9b24f1ecdde4a"
+        }
+      },
+      "previewSHA256": "395b5a43d798443e3e69e1998e27d072501a197a6c6344e0022f623066cedb27",
+      "limits": "Reused historical fictional model; masked colour approximation. Base fabric, pose and geometry are retained, not an exact garment or fit prediction."
+    },
+    {
+      "key": "olive-green-ribbed--black-cargos--owned-maroon-oversized-tee",
+      "garmentIds": [
+        "olive-green-ribbed",
+        "maroon-oversized-tee",
+        "black-cargos"
+      ],
+      "hem": null,
+      "template": "skater-cargo",
+      "photo": "editorial/combinations/sources/layered--smooth--black-cargos.webp",
+      "photoSHA256": "b1d39b8bfe23ea40893986244c59d3d2e3dc1564fad1481cd30289ad80e1cacf",
+      "masks": {
+        "top": {
+          "path": "editorial/combinations/sources/layered--smooth--black-cargos-inner.png",
+          "sha256": "ccdba2ae91299a12c6f960751255b527e4853371f429a4ce1a1377c56285f142"
+        },
+        "outer": {
+          "path": "editorial/combinations/sources/layered--smooth--black-cargos-outer.png",
+          "sha256": "b5b61a6cb2e3b9c1623a4aa764ff759acf7d5e31c03ce64550324fe5f3d1651f"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/skater-cargo-bottom.png",
+          "sha256": "fe977705885ac92f32dce7fcef7d10e39b26063136b74207ffc9b24f1ecdde4a"
+        }
+      },
+      "previewSHA256": "590632d9cb1b28b7e6b695d18dceb827a152cf03e3903837c77ffe121d2fef40",
+      "limits": "Reused historical fictional model; masked colour approximation. Base fabric, pose and geometry are retained, not an exact garment or fit prediction."
+    },
+    {
+      "key": "baby-pink-long-sleeve--black-cargos--owned-maroon-oversized-tee",
+      "garmentIds": [
+        "baby-pink-long-sleeve",
+        "maroon-oversized-tee",
+        "black-cargos"
+      ],
+      "hem": null,
+      "template": "skater-cargo",
+      "photo": "editorial/combinations/sources/layered--smooth--black-cargos.webp",
+      "photoSHA256": "b1d39b8bfe23ea40893986244c59d3d2e3dc1564fad1481cd30289ad80e1cacf",
+      "masks": {
+        "top": {
+          "path": "editorial/combinations/sources/layered--smooth--black-cargos-inner.png",
+          "sha256": "ccdba2ae91299a12c6f960751255b527e4853371f429a4ce1a1377c56285f142"
+        },
+        "outer": {
+          "path": "editorial/combinations/sources/layered--smooth--black-cargos-outer.png",
+          "sha256": "b5b61a6cb2e3b9c1623a4aa764ff759acf7d5e31c03ce64550324fe5f3d1651f"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/skater-cargo-bottom.png",
+          "sha256": "fe977705885ac92f32dce7fcef7d10e39b26063136b74207ffc9b24f1ecdde4a"
+        }
+      },
+      "previewSHA256": "23df8b7b5ff4c554e7c792787541fcf0cae6ac04bc09782916bd3af4cfe877ad",
+      "limits": "Reused historical fictional model; masked colour approximation. Base fabric, pose and geometry are retained, not an exact garment or fit prediction."
+    },
+    {
+      "key": "navy-blue-long-sleeve--black-cargos--owned-maroon-oversized-tee",
+      "garmentIds": [
+        "navy-blue-long-sleeve",
+        "maroon-oversized-tee",
+        "black-cargos"
+      ],
+      "hem": null,
+      "template": "skater-cargo",
+      "photo": "editorial/combinations/sources/layered--smooth--black-cargos.webp",
+      "photoSHA256": "b1d39b8bfe23ea40893986244c59d3d2e3dc1564fad1481cd30289ad80e1cacf",
+      "masks": {
+        "top": {
+          "path": "editorial/combinations/sources/layered--smooth--black-cargos-inner.png",
+          "sha256": "ccdba2ae91299a12c6f960751255b527e4853371f429a4ce1a1377c56285f142"
+        },
+        "outer": {
+          "path": "editorial/combinations/sources/layered--smooth--black-cargos-outer.png",
+          "sha256": "b5b61a6cb2e3b9c1623a4aa764ff759acf7d5e31c03ce64550324fe5f3d1651f"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/skater-cargo-bottom.png",
+          "sha256": "fe977705885ac92f32dce7fcef7d10e39b26063136b74207ffc9b24f1ecdde4a"
+        }
+      },
+      "previewSHA256": "5ae1b095c93eb1c7d307892e7f8a791061867d68b9ffeda82704c2adb7ef822b",
+      "limits": "Reused historical fictional model; masked colour approximation. Base fabric, pose and geometry are retained, not an exact garment or fit prediction."
+    },
+    {
+      "key": "maroon-oversized-tee--deep-charcoal-cargos",
+      "garmentIds": [
+        "maroon-oversized-tee",
+        "deep-charcoal-cargos"
+      ],
+      "hem": "untucked",
+      "template": "half-untucked-cargo",
+      "photo": "editorial/combinations/sources/short--smooth--black-cargos.webp",
+      "photoSHA256": "0b64bef772a56c9a8a5a9bcf3c2900e1c7f170c7540cf185714847b10e038d13",
+      "masks": {
+        "top": {
+          "path": "editorial/combinations/sources/short--smooth--black-cargos-cloth.png",
+          "sha256": "237f233fb30310054ad26487607154bde7c4902cf188a0c6c59befeeb5bc9826"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/half-untucked-cargo-bottom.png",
+          "sha256": "9e37a35a3a3c9b1f3a42302fec707cd58c54c310e7ab020aae2537cab36e88fe"
+        }
+      },
+      "previewSHA256": "c9572661c1c2cfc12225548c5ad4c7f40350bb67cb171548541c6d93e8d45d2d",
+      "limits": "Reused historical fictional model; masked colour approximation. Base fabric, pose and geometry are retained, not an exact garment or fit prediction."
+    },
+    {
+      "key": "maroon-oversized-tee--deep-charcoal-cargos--tucked",
+      "garmentIds": [
+        "maroon-oversized-tee",
+        "deep-charcoal-cargos"
+      ],
+      "hem": "tucked",
+      "template": "half-tucked-cargo",
+      "photo": "editorial/combinations/sources/short-tucked--charcoal-half-sleeve--black-cargos.webp",
+      "photoSHA256": "7bb40e5f7ecea654b5dd5b03af07f6032d712dc3a4642e9ba7f4eac2f57f753f",
+      "masks": {
+        "top": {
+          "path": "editorial/combinations/sources/short-tucked--charcoal-half-sleeve--black-cargos-cloth.png",
+          "sha256": "0ec20a477ec262b7a7d0bdf085cdaab6d03efe71d077c00c0b68fa212139ca34"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/half-tucked-cargo-bottom.png",
+          "sha256": "b9ca3610ff19561734245675bcceae4d3b22c9658cdc798c9ba59f38afdb68fa"
+        }
+      },
+      "previewSHA256": "f6bd3b87315d8345b29c58db30039b15e923fc67e2e2544526ae500cba292811",
+      "limits": "Reused historical fictional model; masked colour approximation. Base fabric, pose and geometry are retained, not an exact garment or fit prediction."
+    },
+    {
+      "key": "charcoal-tee--deep-charcoal-cargos--owned-maroon-oversized-tee",
+      "garmentIds": [
+        "charcoal-tee",
+        "maroon-oversized-tee",
+        "deep-charcoal-cargos"
+      ],
+      "hem": null,
+      "template": "skater-cargo",
+      "photo": "editorial/combinations/sources/layered--smooth--black-cargos.webp",
+      "photoSHA256": "b1d39b8bfe23ea40893986244c59d3d2e3dc1564fad1481cd30289ad80e1cacf",
+      "masks": {
+        "top": {
+          "path": "editorial/combinations/sources/layered--smooth--black-cargos-inner.png",
+          "sha256": "ccdba2ae91299a12c6f960751255b527e4853371f429a4ce1a1377c56285f142"
+        },
+        "outer": {
+          "path": "editorial/combinations/sources/layered--smooth--black-cargos-outer.png",
+          "sha256": "b5b61a6cb2e3b9c1623a4aa764ff759acf7d5e31c03ce64550324fe5f3d1651f"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/skater-cargo-bottom.png",
+          "sha256": "fe977705885ac92f32dce7fcef7d10e39b26063136b74207ffc9b24f1ecdde4a"
+        }
+      },
+      "previewSHA256": "1b591b2af14d2b79e4a851ca83ef6bb7601953f9383cdb1d2a2cb587f66445b8",
+      "limits": "Reused historical fictional model; masked colour approximation. Base fabric, pose and geometry are retained, not an exact garment or fit prediction."
+    },
+    {
+      "key": "white-tee--deep-charcoal-cargos--owned-maroon-oversized-tee",
+      "garmentIds": [
+        "white-tee",
+        "maroon-oversized-tee",
+        "deep-charcoal-cargos"
+      ],
+      "hem": null,
+      "template": "skater-cargo",
+      "photo": "editorial/combinations/sources/layered--smooth--black-cargos.webp",
+      "photoSHA256": "b1d39b8bfe23ea40893986244c59d3d2e3dc1564fad1481cd30289ad80e1cacf",
+      "masks": {
+        "top": {
+          "path": "editorial/combinations/sources/layered--smooth--black-cargos-inner.png",
+          "sha256": "ccdba2ae91299a12c6f960751255b527e4853371f429a4ce1a1377c56285f142"
+        },
+        "outer": {
+          "path": "editorial/combinations/sources/layered--smooth--black-cargos-outer.png",
+          "sha256": "b5b61a6cb2e3b9c1623a4aa764ff759acf7d5e31c03ce64550324fe5f3d1651f"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/skater-cargo-bottom.png",
+          "sha256": "fe977705885ac92f32dce7fcef7d10e39b26063136b74207ffc9b24f1ecdde4a"
+        }
+      },
+      "previewSHA256": "a06a8ac5803cf79bda667d0c49ca39497f9b8c7e2271c8783d8299a6fecd3640",
+      "limits": "Reused historical fictional model; masked colour approximation. Base fabric, pose and geometry are retained, not an exact garment or fit prediction."
+    },
+    {
+      "key": "sand-tee--deep-charcoal-cargos--owned-maroon-oversized-tee",
+      "garmentIds": [
+        "sand-tee",
+        "maroon-oversized-tee",
+        "deep-charcoal-cargos"
+      ],
+      "hem": null,
+      "template": "skater-cargo",
+      "photo": "editorial/combinations/sources/layered--smooth--black-cargos.webp",
+      "photoSHA256": "b1d39b8bfe23ea40893986244c59d3d2e3dc1564fad1481cd30289ad80e1cacf",
+      "masks": {
+        "top": {
+          "path": "editorial/combinations/sources/layered--smooth--black-cargos-inner.png",
+          "sha256": "ccdba2ae91299a12c6f960751255b527e4853371f429a4ce1a1377c56285f142"
+        },
+        "outer": {
+          "path": "editorial/combinations/sources/layered--smooth--black-cargos-outer.png",
+          "sha256": "b5b61a6cb2e3b9c1623a4aa764ff759acf7d5e31c03ce64550324fe5f3d1651f"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/skater-cargo-bottom.png",
+          "sha256": "fe977705885ac92f32dce7fcef7d10e39b26063136b74207ffc9b24f1ecdde4a"
+        }
+      },
+      "previewSHA256": "f0dfffa70e1f01fe40a62dd86ad51e2cad2733fa3934710231ec2c732298960c",
+      "limits": "Reused historical fictional model; masked colour approximation. Base fabric, pose and geometry are retained, not an exact garment or fit prediction."
+    },
+    {
+      "key": "lilac-tee--deep-charcoal-cargos--owned-maroon-oversized-tee",
+      "garmentIds": [
+        "lilac-tee",
+        "maroon-oversized-tee",
+        "deep-charcoal-cargos"
+      ],
+      "hem": null,
+      "template": "skater-cargo",
+      "photo": "editorial/combinations/sources/layered--smooth--black-cargos.webp",
+      "photoSHA256": "b1d39b8bfe23ea40893986244c59d3d2e3dc1564fad1481cd30289ad80e1cacf",
+      "masks": {
+        "top": {
+          "path": "editorial/combinations/sources/layered--smooth--black-cargos-inner.png",
+          "sha256": "ccdba2ae91299a12c6f960751255b527e4853371f429a4ce1a1377c56285f142"
+        },
+        "outer": {
+          "path": "editorial/combinations/sources/layered--smooth--black-cargos-outer.png",
+          "sha256": "b5b61a6cb2e3b9c1623a4aa764ff759acf7d5e31c03ce64550324fe5f3d1651f"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/skater-cargo-bottom.png",
+          "sha256": "fe977705885ac92f32dce7fcef7d10e39b26063136b74207ffc9b24f1ecdde4a"
+        }
+      },
+      "previewSHA256": "2d8659a586170cc99ef761ec0ea4cf62a4e1c55edd93275d299783dd20008f98",
+      "limits": "Reused historical fictional model; masked colour approximation. Base fabric, pose and geometry are retained, not an exact garment or fit prediction."
+    },
+    {
+      "key": "red-tee--deep-charcoal-cargos--owned-maroon-oversized-tee",
+      "garmentIds": [
+        "red-tee",
+        "maroon-oversized-tee",
+        "deep-charcoal-cargos"
+      ],
+      "hem": null,
+      "template": "skater-cargo",
+      "photo": "editorial/combinations/sources/layered--smooth--black-cargos.webp",
+      "photoSHA256": "b1d39b8bfe23ea40893986244c59d3d2e3dc1564fad1481cd30289ad80e1cacf",
+      "masks": {
+        "top": {
+          "path": "editorial/combinations/sources/layered--smooth--black-cargos-inner.png",
+          "sha256": "ccdba2ae91299a12c6f960751255b527e4853371f429a4ce1a1377c56285f142"
+        },
+        "outer": {
+          "path": "editorial/combinations/sources/layered--smooth--black-cargos-outer.png",
+          "sha256": "b5b61a6cb2e3b9c1623a4aa764ff759acf7d5e31c03ce64550324fe5f3d1651f"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/skater-cargo-bottom.png",
+          "sha256": "fe977705885ac92f32dce7fcef7d10e39b26063136b74207ffc9b24f1ecdde4a"
+        }
+      },
+      "previewSHA256": "9164e6513117977f155280d0a3e251cb8c04cd8f7a1ce97f663d4c8a64db1a74",
+      "limits": "Reused historical fictional model; masked colour approximation. Base fabric, pose and geometry are retained, not an exact garment or fit prediction."
+    },
+    {
+      "key": "brown-waffle--deep-charcoal-cargos--owned-maroon-oversized-tee",
+      "garmentIds": [
+        "brown-waffle",
+        "maroon-oversized-tee",
+        "deep-charcoal-cargos"
+      ],
+      "hem": null,
+      "template": "skater-henley-cargo",
+      "photo": "editorial/combinations/sources/layered--brown-waffle--black-cargos.webp",
+      "photoSHA256": "287dd41416ae79c6b3f68b1156662b638acbd22cd4daee564dba7f627be53b83",
+      "masks": {
+        "outer": {
+          "path": "editorial/combinations/sources/layered--brown-waffle--black-cargos-outer.png",
+          "sha256": "0d19663a34352ec2ee7a822bbd4c6d40b7743f8c3b06ccde83a6f278e372170f"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/skater-henley-cargo-bottom.png",
+          "sha256": "b9b0cd12d282c06355b356fa6d0b6986a3bcef7a3fbcf75d7ae707d235f398cc"
+        }
+      },
+      "previewSHA256": "aefdde74b04bb0dafd94bd5fd8de02cfde9d54d3c9c3dc5976924ac0f944d0fa",
+      "limits": "Reused historical fictional model; masked colour approximation. Base fabric, pose and geometry are retained, not an exact garment or fit prediction."
+    },
+    {
+      "key": "black-henley--deep-charcoal-cargos--owned-maroon-oversized-tee",
+      "garmentIds": [
+        "black-henley",
+        "maroon-oversized-tee",
+        "deep-charcoal-cargos"
+      ],
+      "hem": null,
+      "template": "skater-henley-cargo",
+      "photo": "editorial/combinations/sources/layered--brown-waffle--black-cargos.webp",
+      "photoSHA256": "287dd41416ae79c6b3f68b1156662b638acbd22cd4daee564dba7f627be53b83",
+      "masks": {
+        "outer": {
+          "path": "editorial/combinations/sources/layered--brown-waffle--black-cargos-outer.png",
+          "sha256": "0d19663a34352ec2ee7a822bbd4c6d40b7743f8c3b06ccde83a6f278e372170f"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/skater-henley-cargo-bottom.png",
+          "sha256": "b9b0cd12d282c06355b356fa6d0b6986a3bcef7a3fbcf75d7ae707d235f398cc"
+        },
+        "top": {
+          "path": "editorial/template-masks/skater-henley-cargo-black-henley-top.png",
+          "sha256": "96300bcc9e47925f432fc2f4971ac88ae8422eadd7343a9b55dac7cc15ea6f36"
+        }
+      },
+      "previewSHA256": "0ddb072fe0838389c0a586f88e994b1edb4ec6c79b40788aadbed545b76dbc0e",
+      "limits": "Reused historical fictional model; masked colour approximation. Base fabric, pose and geometry are retained, not an exact garment or fit prediction."
+    },
+    {
+      "key": "maroon-henley--deep-charcoal-cargos--owned-maroon-oversized-tee",
+      "garmentIds": [
+        "maroon-henley",
+        "maroon-oversized-tee",
+        "deep-charcoal-cargos"
+      ],
+      "hem": null,
+      "template": "skater-henley-cargo",
+      "photo": "editorial/combinations/sources/layered--brown-waffle--black-cargos.webp",
+      "photoSHA256": "287dd41416ae79c6b3f68b1156662b638acbd22cd4daee564dba7f627be53b83",
+      "masks": {
+        "outer": {
+          "path": "editorial/combinations/sources/layered--brown-waffle--black-cargos-outer.png",
+          "sha256": "0d19663a34352ec2ee7a822bbd4c6d40b7743f8c3b06ccde83a6f278e372170f"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/skater-henley-cargo-bottom.png",
+          "sha256": "b9b0cd12d282c06355b356fa6d0b6986a3bcef7a3fbcf75d7ae707d235f398cc"
+        },
+        "top": {
+          "path": "editorial/template-masks/skater-henley-cargo-black-henley-top.png",
+          "sha256": "96300bcc9e47925f432fc2f4971ac88ae8422eadd7343a9b55dac7cc15ea6f36"
+        }
+      },
+      "previewSHA256": "841cb916b583508cfc2e96817b45355aee020abd96b0ee4c05f29968cbd5807a",
+      "limits": "Reused historical fictional model; masked colour approximation. Base fabric, pose and geometry are retained, not an exact garment or fit prediction."
+    },
+    {
+      "key": "green-henley--deep-charcoal-cargos--owned-maroon-oversized-tee",
+      "garmentIds": [
+        "green-henley",
+        "maroon-oversized-tee",
+        "deep-charcoal-cargos"
+      ],
+      "hem": null,
+      "template": "skater-henley-cargo",
+      "photo": "editorial/combinations/sources/layered--brown-waffle--black-cargos.webp",
+      "photoSHA256": "287dd41416ae79c6b3f68b1156662b638acbd22cd4daee564dba7f627be53b83",
+      "masks": {
+        "outer": {
+          "path": "editorial/combinations/sources/layered--brown-waffle--black-cargos-outer.png",
+          "sha256": "0d19663a34352ec2ee7a822bbd4c6d40b7743f8c3b06ccde83a6f278e372170f"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/skater-henley-cargo-bottom.png",
+          "sha256": "b9b0cd12d282c06355b356fa6d0b6986a3bcef7a3fbcf75d7ae707d235f398cc"
+        },
+        "top": {
+          "path": "editorial/template-masks/skater-henley-cargo-black-henley-top.png",
+          "sha256": "96300bcc9e47925f432fc2f4971ac88ae8422eadd7343a9b55dac7cc15ea6f36"
+        }
+      },
+      "previewSHA256": "b68c708d4945d04099dbd8835280dcb318b78c21a974e3d3c0c22cd75754b133",
+      "limits": "Reused historical fictional model; masked colour approximation. Base fabric, pose and geometry are retained, not an exact garment or fit prediction."
+    },
+    {
+      "key": "white-henley--deep-charcoal-cargos--owned-maroon-oversized-tee",
+      "garmentIds": [
+        "white-henley",
+        "maroon-oversized-tee",
+        "deep-charcoal-cargos"
+      ],
+      "hem": null,
+      "template": "skater-henley-cargo",
+      "photo": "editorial/combinations/sources/layered--brown-waffle--black-cargos.webp",
+      "photoSHA256": "287dd41416ae79c6b3f68b1156662b638acbd22cd4daee564dba7f627be53b83",
+      "masks": {
+        "outer": {
+          "path": "editorial/combinations/sources/layered--brown-waffle--black-cargos-outer.png",
+          "sha256": "0d19663a34352ec2ee7a822bbd4c6d40b7743f8c3b06ccde83a6f278e372170f"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/skater-henley-cargo-bottom.png",
+          "sha256": "b9b0cd12d282c06355b356fa6d0b6986a3bcef7a3fbcf75d7ae707d235f398cc"
+        },
+        "top": {
+          "path": "editorial/template-masks/skater-henley-cargo-black-henley-top.png",
+          "sha256": "96300bcc9e47925f432fc2f4971ac88ae8422eadd7343a9b55dac7cc15ea6f36"
+        }
+      },
+      "previewSHA256": "047e09ec24587e68731645e915dd2fa9d778e586a1f847a2a43f84e8b76b8009",
+      "limits": "Reused historical fictional model; masked colour approximation. Base fabric, pose and geometry are retained, not an exact garment or fit prediction."
+    },
+    {
+      "key": "grey-ribbed--deep-charcoal-cargos--owned-maroon-oversized-tee",
+      "garmentIds": [
+        "grey-ribbed",
+        "maroon-oversized-tee",
+        "deep-charcoal-cargos"
+      ],
+      "hem": null,
+      "template": "skater-cargo",
+      "photo": "editorial/combinations/sources/layered--smooth--black-cargos.webp",
+      "photoSHA256": "b1d39b8bfe23ea40893986244c59d3d2e3dc1564fad1481cd30289ad80e1cacf",
+      "masks": {
+        "top": {
+          "path": "editorial/combinations/sources/layered--smooth--black-cargos-inner.png",
+          "sha256": "ccdba2ae91299a12c6f960751255b527e4853371f429a4ce1a1377c56285f142"
+        },
+        "outer": {
+          "path": "editorial/combinations/sources/layered--smooth--black-cargos-outer.png",
+          "sha256": "b5b61a6cb2e3b9c1623a4aa764ff759acf7d5e31c03ce64550324fe5f3d1651f"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/skater-cargo-bottom.png",
+          "sha256": "fe977705885ac92f32dce7fcef7d10e39b26063136b74207ffc9b24f1ecdde4a"
+        }
+      },
+      "previewSHA256": "0c9cdfd234120f189b3ec3bfd81d0e59ac503d9191c293bed8dc96603f8ae251",
+      "limits": "Reused historical fictional model; masked colour approximation. Base fabric, pose and geometry are retained, not an exact garment or fit prediction."
+    },
+    {
+      "key": "light-blue-long-sleeve--deep-charcoal-cargos--owned-maroon-oversized-tee",
+      "garmentIds": [
+        "light-blue-long-sleeve",
+        "maroon-oversized-tee",
+        "deep-charcoal-cargos"
+      ],
+      "hem": null,
+      "template": "skater-cargo",
+      "photo": "editorial/combinations/sources/layered--smooth--black-cargos.webp",
+      "photoSHA256": "b1d39b8bfe23ea40893986244c59d3d2e3dc1564fad1481cd30289ad80e1cacf",
+      "masks": {
+        "top": {
+          "path": "editorial/combinations/sources/layered--smooth--black-cargos-inner.png",
+          "sha256": "ccdba2ae91299a12c6f960751255b527e4853371f429a4ce1a1377c56285f142"
+        },
+        "outer": {
+          "path": "editorial/combinations/sources/layered--smooth--black-cargos-outer.png",
+          "sha256": "b5b61a6cb2e3b9c1623a4aa764ff759acf7d5e31c03ce64550324fe5f3d1651f"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/skater-cargo-bottom.png",
+          "sha256": "fe977705885ac92f32dce7fcef7d10e39b26063136b74207ffc9b24f1ecdde4a"
+        }
+      },
+      "previewSHA256": "fdb8867f1d209bbdc4968dabb6b600a2072ddd9acff8e02861e5267293ef468f",
+      "limits": "Reused historical fictional model; masked colour approximation. Base fabric, pose and geometry are retained, not an exact garment or fit prediction."
+    },
+    {
+      "key": "camel-ribbed--deep-charcoal-cargos--owned-maroon-oversized-tee",
+      "garmentIds": [
+        "camel-ribbed",
+        "maroon-oversized-tee",
+        "deep-charcoal-cargos"
+      ],
+      "hem": null,
+      "template": "skater-cargo",
+      "photo": "editorial/combinations/sources/layered--smooth--black-cargos.webp",
+      "photoSHA256": "b1d39b8bfe23ea40893986244c59d3d2e3dc1564fad1481cd30289ad80e1cacf",
+      "masks": {
+        "top": {
+          "path": "editorial/combinations/sources/layered--smooth--black-cargos-inner.png",
+          "sha256": "ccdba2ae91299a12c6f960751255b527e4853371f429a4ce1a1377c56285f142"
+        },
+        "outer": {
+          "path": "editorial/combinations/sources/layered--smooth--black-cargos-outer.png",
+          "sha256": "b5b61a6cb2e3b9c1623a4aa764ff759acf7d5e31c03ce64550324fe5f3d1651f"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/skater-cargo-bottom.png",
+          "sha256": "fe977705885ac92f32dce7fcef7d10e39b26063136b74207ffc9b24f1ecdde4a"
+        }
+      },
+      "previewSHA256": "51c3b161e9f5ac2dd9726307f8cf7668bfc137b79fddf56d9f1a358dfbcf26aa",
+      "limits": "Reused historical fictional model; masked colour approximation. Base fabric, pose and geometry are retained, not an exact garment or fit prediction."
+    },
+    {
+      "key": "charcoal-ribbed--deep-charcoal-cargos--owned-maroon-oversized-tee",
+      "garmentIds": [
+        "charcoal-ribbed",
+        "maroon-oversized-tee",
+        "deep-charcoal-cargos"
+      ],
+      "hem": null,
+      "template": "skater-cargo",
+      "photo": "editorial/combinations/sources/layered--smooth--black-cargos.webp",
+      "photoSHA256": "b1d39b8bfe23ea40893986244c59d3d2e3dc1564fad1481cd30289ad80e1cacf",
+      "masks": {
+        "top": {
+          "path": "editorial/combinations/sources/layered--smooth--black-cargos-inner.png",
+          "sha256": "ccdba2ae91299a12c6f960751255b527e4853371f429a4ce1a1377c56285f142"
+        },
+        "outer": {
+          "path": "editorial/combinations/sources/layered--smooth--black-cargos-outer.png",
+          "sha256": "b5b61a6cb2e3b9c1623a4aa764ff759acf7d5e31c03ce64550324fe5f3d1651f"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/skater-cargo-bottom.png",
+          "sha256": "fe977705885ac92f32dce7fcef7d10e39b26063136b74207ffc9b24f1ecdde4a"
+        }
+      },
+      "previewSHA256": "d3612b63bf57d62cb942626a60f397964bbc4d5adb8401f7bfecf43eddfc2565",
+      "limits": "Reused historical fictional model; masked colour approximation. Base fabric, pose and geometry are retained, not an exact garment or fit prediction."
+    },
+    {
+      "key": "olive-green-ribbed--deep-charcoal-cargos--owned-maroon-oversized-tee",
+      "garmentIds": [
+        "olive-green-ribbed",
+        "maroon-oversized-tee",
+        "deep-charcoal-cargos"
+      ],
+      "hem": null,
+      "template": "skater-cargo",
+      "photo": "editorial/combinations/sources/layered--smooth--black-cargos.webp",
+      "photoSHA256": "b1d39b8bfe23ea40893986244c59d3d2e3dc1564fad1481cd30289ad80e1cacf",
+      "masks": {
+        "top": {
+          "path": "editorial/combinations/sources/layered--smooth--black-cargos-inner.png",
+          "sha256": "ccdba2ae91299a12c6f960751255b527e4853371f429a4ce1a1377c56285f142"
+        },
+        "outer": {
+          "path": "editorial/combinations/sources/layered--smooth--black-cargos-outer.png",
+          "sha256": "b5b61a6cb2e3b9c1623a4aa764ff759acf7d5e31c03ce64550324fe5f3d1651f"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/skater-cargo-bottom.png",
+          "sha256": "fe977705885ac92f32dce7fcef7d10e39b26063136b74207ffc9b24f1ecdde4a"
+        }
+      },
+      "previewSHA256": "1a133a198957c9569525d126c1c1687ec7a7cfd26716506728c17f69f9f5da11",
+      "limits": "Reused historical fictional model; masked colour approximation. Base fabric, pose and geometry are retained, not an exact garment or fit prediction."
+    },
+    {
+      "key": "baby-pink-long-sleeve--deep-charcoal-cargos--owned-maroon-oversized-tee",
+      "garmentIds": [
+        "baby-pink-long-sleeve",
+        "maroon-oversized-tee",
+        "deep-charcoal-cargos"
+      ],
+      "hem": null,
+      "template": "skater-cargo",
+      "photo": "editorial/combinations/sources/layered--smooth--black-cargos.webp",
+      "photoSHA256": "b1d39b8bfe23ea40893986244c59d3d2e3dc1564fad1481cd30289ad80e1cacf",
+      "masks": {
+        "top": {
+          "path": "editorial/combinations/sources/layered--smooth--black-cargos-inner.png",
+          "sha256": "ccdba2ae91299a12c6f960751255b527e4853371f429a4ce1a1377c56285f142"
+        },
+        "outer": {
+          "path": "editorial/combinations/sources/layered--smooth--black-cargos-outer.png",
+          "sha256": "b5b61a6cb2e3b9c1623a4aa764ff759acf7d5e31c03ce64550324fe5f3d1651f"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/skater-cargo-bottom.png",
+          "sha256": "fe977705885ac92f32dce7fcef7d10e39b26063136b74207ffc9b24f1ecdde4a"
+        }
+      },
+      "previewSHA256": "97e78e4d07984a8e6c0debbb9a453278a834613be5285982cb447a20f77bb5df",
+      "limits": "Reused historical fictional model; masked colour approximation. Base fabric, pose and geometry are retained, not an exact garment or fit prediction."
+    },
+    {
+      "key": "navy-blue-long-sleeve--deep-charcoal-cargos--owned-maroon-oversized-tee",
+      "garmentIds": [
+        "navy-blue-long-sleeve",
+        "maroon-oversized-tee",
+        "deep-charcoal-cargos"
+      ],
+      "hem": null,
+      "template": "skater-cargo",
+      "photo": "editorial/combinations/sources/layered--smooth--black-cargos.webp",
+      "photoSHA256": "b1d39b8bfe23ea40893986244c59d3d2e3dc1564fad1481cd30289ad80e1cacf",
+      "masks": {
+        "top": {
+          "path": "editorial/combinations/sources/layered--smooth--black-cargos-inner.png",
+          "sha256": "ccdba2ae91299a12c6f960751255b527e4853371f429a4ce1a1377c56285f142"
+        },
+        "outer": {
+          "path": "editorial/combinations/sources/layered--smooth--black-cargos-outer.png",
+          "sha256": "b5b61a6cb2e3b9c1623a4aa764ff759acf7d5e31c03ce64550324fe5f3d1651f"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/skater-cargo-bottom.png",
+          "sha256": "fe977705885ac92f32dce7fcef7d10e39b26063136b74207ffc9b24f1ecdde4a"
+        }
+      },
+      "previewSHA256": "d22f3ce24876858632f3d28e3e97502dab548c815d54b92069f73dc77a99fdcd",
+      "limits": "Reused historical fictional model; masked colour approximation. Base fabric, pose and geometry are retained, not an exact garment or fit prediction."
+    },
+    {
+      "key": "maroon-oversized-tee--olive-cargos",
+      "garmentIds": [
+        "maroon-oversized-tee",
+        "olive-cargos"
+      ],
+      "hem": "untucked",
+      "template": "half-untucked-cargo",
+      "photo": "editorial/combinations/sources/short--smooth--black-cargos.webp",
+      "photoSHA256": "0b64bef772a56c9a8a5a9bcf3c2900e1c7f170c7540cf185714847b10e038d13",
+      "masks": {
+        "top": {
+          "path": "editorial/combinations/sources/short--smooth--black-cargos-cloth.png",
+          "sha256": "237f233fb30310054ad26487607154bde7c4902cf188a0c6c59befeeb5bc9826"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/half-untucked-cargo-bottom.png",
+          "sha256": "9e37a35a3a3c9b1f3a42302fec707cd58c54c310e7ab020aae2537cab36e88fe"
+        }
+      },
+      "previewSHA256": "d3017123a5a5d73191905a4d7d192fdc201584d60419b96056d43ddb13e4951e",
+      "limits": "Reused historical fictional model; masked colour approximation. Base fabric, pose and geometry are retained, not an exact garment or fit prediction."
+    },
+    {
+      "key": "maroon-oversized-tee--olive-cargos--tucked",
+      "garmentIds": [
+        "maroon-oversized-tee",
+        "olive-cargos"
+      ],
+      "hem": "tucked",
+      "template": "half-tucked-cargo",
+      "photo": "editorial/combinations/sources/short-tucked--charcoal-half-sleeve--black-cargos.webp",
+      "photoSHA256": "7bb40e5f7ecea654b5dd5b03af07f6032d712dc3a4642e9ba7f4eac2f57f753f",
+      "masks": {
+        "top": {
+          "path": "editorial/combinations/sources/short-tucked--charcoal-half-sleeve--black-cargos-cloth.png",
+          "sha256": "0ec20a477ec262b7a7d0bdf085cdaab6d03efe71d077c00c0b68fa212139ca34"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/half-tucked-cargo-bottom.png",
+          "sha256": "b9ca3610ff19561734245675bcceae4d3b22c9658cdc798c9ba59f38afdb68fa"
+        }
+      },
+      "previewSHA256": "2db1ddc35e684d0838c9465af3c8c253f65c88876972451cc10b26af2bd77f64",
+      "limits": "Reused historical fictional model; masked colour approximation. Base fabric, pose and geometry are retained, not an exact garment or fit prediction."
+    },
+    {
+      "key": "charcoal-tee--olive-cargos--owned-maroon-oversized-tee",
+      "garmentIds": [
+        "charcoal-tee",
+        "maroon-oversized-tee",
+        "olive-cargos"
+      ],
+      "hem": null,
+      "template": "skater-cargo",
+      "photo": "editorial/combinations/sources/layered--smooth--black-cargos.webp",
+      "photoSHA256": "b1d39b8bfe23ea40893986244c59d3d2e3dc1564fad1481cd30289ad80e1cacf",
+      "masks": {
+        "top": {
+          "path": "editorial/combinations/sources/layered--smooth--black-cargos-inner.png",
+          "sha256": "ccdba2ae91299a12c6f960751255b527e4853371f429a4ce1a1377c56285f142"
+        },
+        "outer": {
+          "path": "editorial/combinations/sources/layered--smooth--black-cargos-outer.png",
+          "sha256": "b5b61a6cb2e3b9c1623a4aa764ff759acf7d5e31c03ce64550324fe5f3d1651f"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/skater-cargo-bottom.png",
+          "sha256": "fe977705885ac92f32dce7fcef7d10e39b26063136b74207ffc9b24f1ecdde4a"
+        }
+      },
+      "previewSHA256": "de1aa47f4273a346d2a7c5e2a2973ef5ac89cd2989cd23af64ff803b5be6da46",
+      "limits": "Reused historical fictional model; masked colour approximation. Base fabric, pose and geometry are retained, not an exact garment or fit prediction."
+    },
+    {
+      "key": "white-tee--olive-cargos--owned-maroon-oversized-tee",
+      "garmentIds": [
+        "white-tee",
+        "maroon-oversized-tee",
+        "olive-cargos"
+      ],
+      "hem": null,
+      "template": "skater-cargo",
+      "photo": "editorial/combinations/sources/layered--smooth--black-cargos.webp",
+      "photoSHA256": "b1d39b8bfe23ea40893986244c59d3d2e3dc1564fad1481cd30289ad80e1cacf",
+      "masks": {
+        "top": {
+          "path": "editorial/combinations/sources/layered--smooth--black-cargos-inner.png",
+          "sha256": "ccdba2ae91299a12c6f960751255b527e4853371f429a4ce1a1377c56285f142"
+        },
+        "outer": {
+          "path": "editorial/combinations/sources/layered--smooth--black-cargos-outer.png",
+          "sha256": "b5b61a6cb2e3b9c1623a4aa764ff759acf7d5e31c03ce64550324fe5f3d1651f"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/skater-cargo-bottom.png",
+          "sha256": "fe977705885ac92f32dce7fcef7d10e39b26063136b74207ffc9b24f1ecdde4a"
+        }
+      },
+      "previewSHA256": "4ad4e3a242264632f0398dd938867ef4c9ea10e7b017e0c5c850e23bbeeb1b66",
+      "limits": "Reused historical fictional model; masked colour approximation. Base fabric, pose and geometry are retained, not an exact garment or fit prediction."
+    },
+    {
+      "key": "sand-tee--olive-cargos--owned-maroon-oversized-tee",
+      "garmentIds": [
+        "sand-tee",
+        "maroon-oversized-tee",
+        "olive-cargos"
+      ],
+      "hem": null,
+      "template": "skater-cargo",
+      "photo": "editorial/combinations/sources/layered--smooth--black-cargos.webp",
+      "photoSHA256": "b1d39b8bfe23ea40893986244c59d3d2e3dc1564fad1481cd30289ad80e1cacf",
+      "masks": {
+        "top": {
+          "path": "editorial/combinations/sources/layered--smooth--black-cargos-inner.png",
+          "sha256": "ccdba2ae91299a12c6f960751255b527e4853371f429a4ce1a1377c56285f142"
+        },
+        "outer": {
+          "path": "editorial/combinations/sources/layered--smooth--black-cargos-outer.png",
+          "sha256": "b5b61a6cb2e3b9c1623a4aa764ff759acf7d5e31c03ce64550324fe5f3d1651f"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/skater-cargo-bottom.png",
+          "sha256": "fe977705885ac92f32dce7fcef7d10e39b26063136b74207ffc9b24f1ecdde4a"
+        }
+      },
+      "previewSHA256": "7ec6ec9df102c82d4b82f1df0eed44124179e37f1ce698477ead4dc7fe9f4e8e",
+      "limits": "Reused historical fictional model; masked colour approximation. Base fabric, pose and geometry are retained, not an exact garment or fit prediction."
+    },
+    {
+      "key": "lilac-tee--olive-cargos--owned-maroon-oversized-tee",
+      "garmentIds": [
+        "lilac-tee",
+        "maroon-oversized-tee",
+        "olive-cargos"
+      ],
+      "hem": null,
+      "template": "skater-cargo",
+      "photo": "editorial/combinations/sources/layered--smooth--black-cargos.webp",
+      "photoSHA256": "b1d39b8bfe23ea40893986244c59d3d2e3dc1564fad1481cd30289ad80e1cacf",
+      "masks": {
+        "top": {
+          "path": "editorial/combinations/sources/layered--smooth--black-cargos-inner.png",
+          "sha256": "ccdba2ae91299a12c6f960751255b527e4853371f429a4ce1a1377c56285f142"
+        },
+        "outer": {
+          "path": "editorial/combinations/sources/layered--smooth--black-cargos-outer.png",
+          "sha256": "b5b61a6cb2e3b9c1623a4aa764ff759acf7d5e31c03ce64550324fe5f3d1651f"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/skater-cargo-bottom.png",
+          "sha256": "fe977705885ac92f32dce7fcef7d10e39b26063136b74207ffc9b24f1ecdde4a"
+        }
+      },
+      "previewSHA256": "3d161e5ff4cd4c4a7ee52fc1544d17b0a63c9c36066c912cbb297727cde3c2a5",
+      "limits": "Reused historical fictional model; masked colour approximation. Base fabric, pose and geometry are retained, not an exact garment or fit prediction."
+    },
+    {
+      "key": "red-tee--olive-cargos--owned-maroon-oversized-tee",
+      "garmentIds": [
+        "red-tee",
+        "maroon-oversized-tee",
+        "olive-cargos"
+      ],
+      "hem": null,
+      "template": "skater-cargo",
+      "photo": "editorial/combinations/sources/layered--smooth--black-cargos.webp",
+      "photoSHA256": "b1d39b8bfe23ea40893986244c59d3d2e3dc1564fad1481cd30289ad80e1cacf",
+      "masks": {
+        "top": {
+          "path": "editorial/combinations/sources/layered--smooth--black-cargos-inner.png",
+          "sha256": "ccdba2ae91299a12c6f960751255b527e4853371f429a4ce1a1377c56285f142"
+        },
+        "outer": {
+          "path": "editorial/combinations/sources/layered--smooth--black-cargos-outer.png",
+          "sha256": "b5b61a6cb2e3b9c1623a4aa764ff759acf7d5e31c03ce64550324fe5f3d1651f"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/skater-cargo-bottom.png",
+          "sha256": "fe977705885ac92f32dce7fcef7d10e39b26063136b74207ffc9b24f1ecdde4a"
+        }
+      },
+      "previewSHA256": "e046e0f1444ffb5cbca0ee5f4f41f9b64c1cf5ecf7e71749ee9b44256afc5cb5",
+      "limits": "Reused historical fictional model; masked colour approximation. Base fabric, pose and geometry are retained, not an exact garment or fit prediction."
+    },
+    {
+      "key": "brown-waffle--olive-cargos--owned-maroon-oversized-tee",
+      "garmentIds": [
+        "brown-waffle",
+        "maroon-oversized-tee",
+        "olive-cargos"
+      ],
+      "hem": null,
+      "template": "skater-henley-cargo",
+      "photo": "editorial/combinations/sources/layered--brown-waffle--black-cargos.webp",
+      "photoSHA256": "287dd41416ae79c6b3f68b1156662b638acbd22cd4daee564dba7f627be53b83",
+      "masks": {
+        "outer": {
+          "path": "editorial/combinations/sources/layered--brown-waffle--black-cargos-outer.png",
+          "sha256": "0d19663a34352ec2ee7a822bbd4c6d40b7743f8c3b06ccde83a6f278e372170f"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/skater-henley-cargo-bottom.png",
+          "sha256": "b9b0cd12d282c06355b356fa6d0b6986a3bcef7a3fbcf75d7ae707d235f398cc"
+        }
+      },
+      "previewSHA256": "1a84b0ef271824038b564dd12b549a77aef209bc80dcb70cd88f7517393da9ef",
+      "limits": "Reused historical fictional model; masked colour approximation. Base fabric, pose and geometry are retained, not an exact garment or fit prediction."
+    },
+    {
+      "key": "black-henley--olive-cargos--owned-maroon-oversized-tee",
+      "garmentIds": [
+        "black-henley",
+        "maroon-oversized-tee",
+        "olive-cargos"
+      ],
+      "hem": null,
+      "template": "skater-henley-cargo",
+      "photo": "editorial/combinations/sources/layered--brown-waffle--black-cargos.webp",
+      "photoSHA256": "287dd41416ae79c6b3f68b1156662b638acbd22cd4daee564dba7f627be53b83",
+      "masks": {
+        "outer": {
+          "path": "editorial/combinations/sources/layered--brown-waffle--black-cargos-outer.png",
+          "sha256": "0d19663a34352ec2ee7a822bbd4c6d40b7743f8c3b06ccde83a6f278e372170f"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/skater-henley-cargo-bottom.png",
+          "sha256": "b9b0cd12d282c06355b356fa6d0b6986a3bcef7a3fbcf75d7ae707d235f398cc"
+        },
+        "top": {
+          "path": "editorial/template-masks/skater-henley-cargo-black-henley-top.png",
+          "sha256": "96300bcc9e47925f432fc2f4971ac88ae8422eadd7343a9b55dac7cc15ea6f36"
+        }
+      },
+      "previewSHA256": "26f1917f188c0d2787a26d304c794b23d30de224d06b707a5d4b340bf4982166",
+      "limits": "Reused historical fictional model; masked colour approximation. Base fabric, pose and geometry are retained, not an exact garment or fit prediction."
+    },
+    {
+      "key": "maroon-henley--olive-cargos--owned-maroon-oversized-tee",
+      "garmentIds": [
+        "maroon-henley",
+        "maroon-oversized-tee",
+        "olive-cargos"
+      ],
+      "hem": null,
+      "template": "skater-henley-cargo",
+      "photo": "editorial/combinations/sources/layered--brown-waffle--black-cargos.webp",
+      "photoSHA256": "287dd41416ae79c6b3f68b1156662b638acbd22cd4daee564dba7f627be53b83",
+      "masks": {
+        "outer": {
+          "path": "editorial/combinations/sources/layered--brown-waffle--black-cargos-outer.png",
+          "sha256": "0d19663a34352ec2ee7a822bbd4c6d40b7743f8c3b06ccde83a6f278e372170f"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/skater-henley-cargo-bottom.png",
+          "sha256": "b9b0cd12d282c06355b356fa6d0b6986a3bcef7a3fbcf75d7ae707d235f398cc"
+        },
+        "top": {
+          "path": "editorial/template-masks/skater-henley-cargo-black-henley-top.png",
+          "sha256": "96300bcc9e47925f432fc2f4971ac88ae8422eadd7343a9b55dac7cc15ea6f36"
+        }
+      },
+      "previewSHA256": "49e1f9b1f22a63aaeae0144c704739a55ef823dbe8c030d29b7c259773561e68",
+      "limits": "Reused historical fictional model; masked colour approximation. Base fabric, pose and geometry are retained, not an exact garment or fit prediction."
+    },
+    {
+      "key": "green-henley--olive-cargos--owned-maroon-oversized-tee",
+      "garmentIds": [
+        "green-henley",
+        "maroon-oversized-tee",
+        "olive-cargos"
+      ],
+      "hem": null,
+      "template": "skater-henley-cargo",
+      "photo": "editorial/combinations/sources/layered--brown-waffle--black-cargos.webp",
+      "photoSHA256": "287dd41416ae79c6b3f68b1156662b638acbd22cd4daee564dba7f627be53b83",
+      "masks": {
+        "outer": {
+          "path": "editorial/combinations/sources/layered--brown-waffle--black-cargos-outer.png",
+          "sha256": "0d19663a34352ec2ee7a822bbd4c6d40b7743f8c3b06ccde83a6f278e372170f"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/skater-henley-cargo-bottom.png",
+          "sha256": "b9b0cd12d282c06355b356fa6d0b6986a3bcef7a3fbcf75d7ae707d235f398cc"
+        },
+        "top": {
+          "path": "editorial/template-masks/skater-henley-cargo-black-henley-top.png",
+          "sha256": "96300bcc9e47925f432fc2f4971ac88ae8422eadd7343a9b55dac7cc15ea6f36"
+        }
+      },
+      "previewSHA256": "c6e64e29f4b246ff481dfe8f0a55f30bc7dc733858a77e682fbfc7caa096d7a9",
+      "limits": "Reused historical fictional model; masked colour approximation. Base fabric, pose and geometry are retained, not an exact garment or fit prediction."
+    },
+    {
+      "key": "white-henley--olive-cargos--owned-maroon-oversized-tee",
+      "garmentIds": [
+        "white-henley",
+        "maroon-oversized-tee",
+        "olive-cargos"
+      ],
+      "hem": null,
+      "template": "skater-henley-cargo",
+      "photo": "editorial/combinations/sources/layered--brown-waffle--black-cargos.webp",
+      "photoSHA256": "287dd41416ae79c6b3f68b1156662b638acbd22cd4daee564dba7f627be53b83",
+      "masks": {
+        "outer": {
+          "path": "editorial/combinations/sources/layered--brown-waffle--black-cargos-outer.png",
+          "sha256": "0d19663a34352ec2ee7a822bbd4c6d40b7743f8c3b06ccde83a6f278e372170f"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/skater-henley-cargo-bottom.png",
+          "sha256": "b9b0cd12d282c06355b356fa6d0b6986a3bcef7a3fbcf75d7ae707d235f398cc"
+        },
+        "top": {
+          "path": "editorial/template-masks/skater-henley-cargo-black-henley-top.png",
+          "sha256": "96300bcc9e47925f432fc2f4971ac88ae8422eadd7343a9b55dac7cc15ea6f36"
+        }
+      },
+      "previewSHA256": "980c3a90d1d21446775726fdbf75d9331b9fe00edecd7e0a2c009aeec1bbb742",
+      "limits": "Reused historical fictional model; masked colour approximation. Base fabric, pose and geometry are retained, not an exact garment or fit prediction."
+    },
+    {
+      "key": "grey-ribbed--olive-cargos--owned-maroon-oversized-tee",
+      "garmentIds": [
+        "grey-ribbed",
+        "maroon-oversized-tee",
+        "olive-cargos"
+      ],
+      "hem": null,
+      "template": "skater-cargo",
+      "photo": "editorial/combinations/sources/layered--smooth--black-cargos.webp",
+      "photoSHA256": "b1d39b8bfe23ea40893986244c59d3d2e3dc1564fad1481cd30289ad80e1cacf",
+      "masks": {
+        "top": {
+          "path": "editorial/combinations/sources/layered--smooth--black-cargos-inner.png",
+          "sha256": "ccdba2ae91299a12c6f960751255b527e4853371f429a4ce1a1377c56285f142"
+        },
+        "outer": {
+          "path": "editorial/combinations/sources/layered--smooth--black-cargos-outer.png",
+          "sha256": "b5b61a6cb2e3b9c1623a4aa764ff759acf7d5e31c03ce64550324fe5f3d1651f"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/skater-cargo-bottom.png",
+          "sha256": "fe977705885ac92f32dce7fcef7d10e39b26063136b74207ffc9b24f1ecdde4a"
+        }
+      },
+      "previewSHA256": "fe383be7184ae995f713af1a8e01a1dfc0b2f1426420d2f9546ad2c4a2c7eb15",
+      "limits": "Reused historical fictional model; masked colour approximation. Base fabric, pose and geometry are retained, not an exact garment or fit prediction."
+    },
+    {
+      "key": "light-blue-long-sleeve--olive-cargos--owned-maroon-oversized-tee",
+      "garmentIds": [
+        "light-blue-long-sleeve",
+        "maroon-oversized-tee",
+        "olive-cargos"
+      ],
+      "hem": null,
+      "template": "skater-cargo",
+      "photo": "editorial/combinations/sources/layered--smooth--black-cargos.webp",
+      "photoSHA256": "b1d39b8bfe23ea40893986244c59d3d2e3dc1564fad1481cd30289ad80e1cacf",
+      "masks": {
+        "top": {
+          "path": "editorial/combinations/sources/layered--smooth--black-cargos-inner.png",
+          "sha256": "ccdba2ae91299a12c6f960751255b527e4853371f429a4ce1a1377c56285f142"
+        },
+        "outer": {
+          "path": "editorial/combinations/sources/layered--smooth--black-cargos-outer.png",
+          "sha256": "b5b61a6cb2e3b9c1623a4aa764ff759acf7d5e31c03ce64550324fe5f3d1651f"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/skater-cargo-bottom.png",
+          "sha256": "fe977705885ac92f32dce7fcef7d10e39b26063136b74207ffc9b24f1ecdde4a"
+        }
+      },
+      "previewSHA256": "10f7f26dd007ea07dbfac2a40073fff6dbc61458b6e65f977758bc409690b009",
+      "limits": "Reused historical fictional model; masked colour approximation. Base fabric, pose and geometry are retained, not an exact garment or fit prediction."
+    },
+    {
+      "key": "camel-ribbed--olive-cargos--owned-maroon-oversized-tee",
+      "garmentIds": [
+        "camel-ribbed",
+        "maroon-oversized-tee",
+        "olive-cargos"
+      ],
+      "hem": null,
+      "template": "skater-cargo",
+      "photo": "editorial/combinations/sources/layered--smooth--black-cargos.webp",
+      "photoSHA256": "b1d39b8bfe23ea40893986244c59d3d2e3dc1564fad1481cd30289ad80e1cacf",
+      "masks": {
+        "top": {
+          "path": "editorial/combinations/sources/layered--smooth--black-cargos-inner.png",
+          "sha256": "ccdba2ae91299a12c6f960751255b527e4853371f429a4ce1a1377c56285f142"
+        },
+        "outer": {
+          "path": "editorial/combinations/sources/layered--smooth--black-cargos-outer.png",
+          "sha256": "b5b61a6cb2e3b9c1623a4aa764ff759acf7d5e31c03ce64550324fe5f3d1651f"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/skater-cargo-bottom.png",
+          "sha256": "fe977705885ac92f32dce7fcef7d10e39b26063136b74207ffc9b24f1ecdde4a"
+        }
+      },
+      "previewSHA256": "ee06842a7b8acc0918575fa76b6563c44ed6f1ba0e08c375d8d6396c10928be4",
+      "limits": "Reused historical fictional model; masked colour approximation. Base fabric, pose and geometry are retained, not an exact garment or fit prediction."
+    },
+    {
+      "key": "charcoal-ribbed--olive-cargos--owned-maroon-oversized-tee",
+      "garmentIds": [
+        "charcoal-ribbed",
+        "maroon-oversized-tee",
+        "olive-cargos"
+      ],
+      "hem": null,
+      "template": "skater-cargo",
+      "photo": "editorial/combinations/sources/layered--smooth--black-cargos.webp",
+      "photoSHA256": "b1d39b8bfe23ea40893986244c59d3d2e3dc1564fad1481cd30289ad80e1cacf",
+      "masks": {
+        "top": {
+          "path": "editorial/combinations/sources/layered--smooth--black-cargos-inner.png",
+          "sha256": "ccdba2ae91299a12c6f960751255b527e4853371f429a4ce1a1377c56285f142"
+        },
+        "outer": {
+          "path": "editorial/combinations/sources/layered--smooth--black-cargos-outer.png",
+          "sha256": "b5b61a6cb2e3b9c1623a4aa764ff759acf7d5e31c03ce64550324fe5f3d1651f"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/skater-cargo-bottom.png",
+          "sha256": "fe977705885ac92f32dce7fcef7d10e39b26063136b74207ffc9b24f1ecdde4a"
+        }
+      },
+      "previewSHA256": "6c7cf30a66b90ebe4c1950616cb5f944710589ea27ae235757bdd33120629cf8",
+      "limits": "Reused historical fictional model; masked colour approximation. Base fabric, pose and geometry are retained, not an exact garment or fit prediction."
+    },
+    {
+      "key": "olive-green-ribbed--olive-cargos--owned-maroon-oversized-tee",
+      "garmentIds": [
+        "olive-green-ribbed",
+        "maroon-oversized-tee",
+        "olive-cargos"
+      ],
+      "hem": null,
+      "template": "skater-cargo",
+      "photo": "editorial/combinations/sources/layered--smooth--black-cargos.webp",
+      "photoSHA256": "b1d39b8bfe23ea40893986244c59d3d2e3dc1564fad1481cd30289ad80e1cacf",
+      "masks": {
+        "top": {
+          "path": "editorial/combinations/sources/layered--smooth--black-cargos-inner.png",
+          "sha256": "ccdba2ae91299a12c6f960751255b527e4853371f429a4ce1a1377c56285f142"
+        },
+        "outer": {
+          "path": "editorial/combinations/sources/layered--smooth--black-cargos-outer.png",
+          "sha256": "b5b61a6cb2e3b9c1623a4aa764ff759acf7d5e31c03ce64550324fe5f3d1651f"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/skater-cargo-bottom.png",
+          "sha256": "fe977705885ac92f32dce7fcef7d10e39b26063136b74207ffc9b24f1ecdde4a"
+        }
+      },
+      "previewSHA256": "efe2696e418b1636b3b0a2968d7b7afaee2195fbf157685f326ccd73df5efac7",
+      "limits": "Reused historical fictional model; masked colour approximation. Base fabric, pose and geometry are retained, not an exact garment or fit prediction."
+    },
+    {
+      "key": "baby-pink-long-sleeve--olive-cargos--owned-maroon-oversized-tee",
+      "garmentIds": [
+        "baby-pink-long-sleeve",
+        "maroon-oversized-tee",
+        "olive-cargos"
+      ],
+      "hem": null,
+      "template": "skater-cargo",
+      "photo": "editorial/combinations/sources/layered--smooth--black-cargos.webp",
+      "photoSHA256": "b1d39b8bfe23ea40893986244c59d3d2e3dc1564fad1481cd30289ad80e1cacf",
+      "masks": {
+        "top": {
+          "path": "editorial/combinations/sources/layered--smooth--black-cargos-inner.png",
+          "sha256": "ccdba2ae91299a12c6f960751255b527e4853371f429a4ce1a1377c56285f142"
+        },
+        "outer": {
+          "path": "editorial/combinations/sources/layered--smooth--black-cargos-outer.png",
+          "sha256": "b5b61a6cb2e3b9c1623a4aa764ff759acf7d5e31c03ce64550324fe5f3d1651f"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/skater-cargo-bottom.png",
+          "sha256": "fe977705885ac92f32dce7fcef7d10e39b26063136b74207ffc9b24f1ecdde4a"
+        }
+      },
+      "previewSHA256": "778400671dda5a2daf42415a9ad8d37213c34a4b665228c199447675c387e645",
+      "limits": "Reused historical fictional model; masked colour approximation. Base fabric, pose and geometry are retained, not an exact garment or fit prediction."
+    },
+    {
+      "key": "navy-blue-long-sleeve--olive-cargos--owned-maroon-oversized-tee",
+      "garmentIds": [
+        "navy-blue-long-sleeve",
+        "maroon-oversized-tee",
+        "olive-cargos"
+      ],
+      "hem": null,
+      "template": "skater-cargo",
+      "photo": "editorial/combinations/sources/layered--smooth--black-cargos.webp",
+      "photoSHA256": "b1d39b8bfe23ea40893986244c59d3d2e3dc1564fad1481cd30289ad80e1cacf",
+      "masks": {
+        "top": {
+          "path": "editorial/combinations/sources/layered--smooth--black-cargos-inner.png",
+          "sha256": "ccdba2ae91299a12c6f960751255b527e4853371f429a4ce1a1377c56285f142"
+        },
+        "outer": {
+          "path": "editorial/combinations/sources/layered--smooth--black-cargos-outer.png",
+          "sha256": "b5b61a6cb2e3b9c1623a4aa764ff759acf7d5e31c03ce64550324fe5f3d1651f"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/skater-cargo-bottom.png",
+          "sha256": "fe977705885ac92f32dce7fcef7d10e39b26063136b74207ffc9b24f1ecdde4a"
+        }
+      },
+      "previewSHA256": "affa35fb0f90f7e02d1b2471d6ef8c72c2a68fb23f0dd3fc7a127945966e3b5b",
+      "limits": "Reused historical fictional model; masked colour approximation. Base fabric, pose and geometry are retained, not an exact garment or fit prediction."
+    },
+    {
+      "key": "maroon-oversized-tee--light-grey-jeans",
+      "garmentIds": [
+        "maroon-oversized-tee",
+        "light-grey-jeans"
+      ],
+      "hem": "untucked",
+      "template": "half-untucked-jeans",
+      "photo": "editorial/combinations/sources/short--smooth--blue-jeans.webp",
+      "photoSHA256": "d0d7c34afcfcec554ea5c4842807c06ac82785929779cd4277e2f22e111189ab",
+      "masks": {
+        "top": {
+          "path": "editorial/combinations/sources/short--smooth--blue-jeans-cloth.png",
+          "sha256": "04fa47bd2fe42ca19d474b29167762d0eac98b02d26f04444f39b83a7cccce3b"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/half-untucked-jeans-bottom.png",
+          "sha256": "1a4dd3169c813e5e5736cd6ef4441d2924fe90ed25b9f207cca872c03fdef7ee"
+        }
+      },
+      "previewSHA256": "4aeb056720136e924135728cdf2ee6f308b532b65fb9aa83b176841479163f29",
+      "limits": "Reused historical fictional model; masked colour approximation. Base fabric, pose and geometry are retained, not an exact garment or fit prediction."
+    },
+    {
+      "key": "maroon-oversized-tee--light-grey-jeans--tucked",
+      "garmentIds": [
+        "maroon-oversized-tee",
+        "light-grey-jeans"
+      ],
+      "hem": "tucked",
+      "template": "half-tucked-jeans",
+      "photo": "editorial/combinations/sources/short-tucked--charcoal-half-sleeve--blue-jeans.webp",
+      "photoSHA256": "5b2d92f023e44fcad0c9cba92b429127891ae26775107c354d495d2cb3b76333",
+      "masks": {
+        "top": {
+          "path": "editorial/combinations/sources/short-tucked--charcoal-half-sleeve--blue-jeans-cloth.png",
+          "sha256": "3c85d9381dddc94a7537555f6c1ff07010f4a1967ac3561d84c0387859d2747d"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/half-tucked-jeans-bottom.png",
+          "sha256": "4b5c133a84b7280423b9bedccdf266e7f98f02cc1014c18ccc80f6812355ea78"
+        }
+      },
+      "previewSHA256": "7120f04b44e0a6488585c0350e38660621ab84e2324d626f9f18759fb90fbe30",
+      "limits": "Reused historical fictional model; masked colour approximation. Base fabric, pose and geometry are retained, not an exact garment or fit prediction."
+    },
+    {
+      "key": "charcoal-tee--light-grey-jeans--owned-maroon-oversized-tee",
+      "garmentIds": [
+        "charcoal-tee",
+        "maroon-oversized-tee",
+        "light-grey-jeans"
+      ],
+      "hem": null,
+      "template": "skater-jeans",
+      "photo": "editorial/combinations/sources/layered--smooth--blue-jeans.webp",
+      "photoSHA256": "76b5131e26aa6b445bff085bb89baef4856f22fb8af8da33a7f8198a278d4b06",
+      "masks": {
+        "top": {
+          "path": "editorial/combinations/sources/layered--smooth--blue-jeans-inner.png",
+          "sha256": "fd2ccadb3903a265ed748280b760e5777d28c1ea3d81534e57ca3570a15d42b9"
+        },
+        "outer": {
+          "path": "editorial/combinations/sources/layered--smooth--blue-jeans-outer.png",
+          "sha256": "a7cb3a6571ed554cd74c8e36686e9ae7d30c1806ac605ace822e790b9f847ed0"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/skater-jeans-bottom.png",
+          "sha256": "55001ed2ef88bdbb4266869fa97f21fbc666cd3ebf461f653684c7b824c1e449"
+        }
+      },
+      "previewSHA256": "804c2ff6acc653dc55a2c86e77b24db7ad5466edebb7ca6ba5b7027e16893289",
+      "limits": "Reused historical fictional model; masked colour approximation. Base fabric, pose and geometry are retained, not an exact garment or fit prediction."
+    },
+    {
+      "key": "white-tee--light-grey-jeans--owned-maroon-oversized-tee",
+      "garmentIds": [
+        "white-tee",
+        "maroon-oversized-tee",
+        "light-grey-jeans"
+      ],
+      "hem": null,
+      "template": "skater-jeans",
+      "photo": "editorial/combinations/sources/layered--smooth--blue-jeans.webp",
+      "photoSHA256": "76b5131e26aa6b445bff085bb89baef4856f22fb8af8da33a7f8198a278d4b06",
+      "masks": {
+        "top": {
+          "path": "editorial/combinations/sources/layered--smooth--blue-jeans-inner.png",
+          "sha256": "fd2ccadb3903a265ed748280b760e5777d28c1ea3d81534e57ca3570a15d42b9"
+        },
+        "outer": {
+          "path": "editorial/combinations/sources/layered--smooth--blue-jeans-outer.png",
+          "sha256": "a7cb3a6571ed554cd74c8e36686e9ae7d30c1806ac605ace822e790b9f847ed0"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/skater-jeans-bottom.png",
+          "sha256": "55001ed2ef88bdbb4266869fa97f21fbc666cd3ebf461f653684c7b824c1e449"
+        }
+      },
+      "previewSHA256": "d731f6036db1cbfe0973f536239ebc4b762c3468b2ec3f2c1012f17b3938e189",
+      "limits": "Reused historical fictional model; masked colour approximation. Base fabric, pose and geometry are retained, not an exact garment or fit prediction."
+    },
+    {
+      "key": "sand-tee--light-grey-jeans--owned-maroon-oversized-tee",
+      "garmentIds": [
+        "sand-tee",
+        "maroon-oversized-tee",
+        "light-grey-jeans"
+      ],
+      "hem": null,
+      "template": "skater-jeans",
+      "photo": "editorial/combinations/sources/layered--smooth--blue-jeans.webp",
+      "photoSHA256": "76b5131e26aa6b445bff085bb89baef4856f22fb8af8da33a7f8198a278d4b06",
+      "masks": {
+        "top": {
+          "path": "editorial/combinations/sources/layered--smooth--blue-jeans-inner.png",
+          "sha256": "fd2ccadb3903a265ed748280b760e5777d28c1ea3d81534e57ca3570a15d42b9"
+        },
+        "outer": {
+          "path": "editorial/combinations/sources/layered--smooth--blue-jeans-outer.png",
+          "sha256": "a7cb3a6571ed554cd74c8e36686e9ae7d30c1806ac605ace822e790b9f847ed0"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/skater-jeans-bottom.png",
+          "sha256": "55001ed2ef88bdbb4266869fa97f21fbc666cd3ebf461f653684c7b824c1e449"
+        }
+      },
+      "previewSHA256": "63b963aef39ffc736e8e36ad5eff32317e36777efd3b803864e65e8fca6b2085",
+      "limits": "Reused historical fictional model; masked colour approximation. Base fabric, pose and geometry are retained, not an exact garment or fit prediction."
+    },
+    {
+      "key": "lilac-tee--light-grey-jeans--owned-maroon-oversized-tee",
+      "garmentIds": [
+        "lilac-tee",
+        "maroon-oversized-tee",
+        "light-grey-jeans"
+      ],
+      "hem": null,
+      "template": "skater-jeans",
+      "photo": "editorial/combinations/sources/layered--smooth--blue-jeans.webp",
+      "photoSHA256": "76b5131e26aa6b445bff085bb89baef4856f22fb8af8da33a7f8198a278d4b06",
+      "masks": {
+        "top": {
+          "path": "editorial/combinations/sources/layered--smooth--blue-jeans-inner.png",
+          "sha256": "fd2ccadb3903a265ed748280b760e5777d28c1ea3d81534e57ca3570a15d42b9"
+        },
+        "outer": {
+          "path": "editorial/combinations/sources/layered--smooth--blue-jeans-outer.png",
+          "sha256": "a7cb3a6571ed554cd74c8e36686e9ae7d30c1806ac605ace822e790b9f847ed0"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/skater-jeans-bottom.png",
+          "sha256": "55001ed2ef88bdbb4266869fa97f21fbc666cd3ebf461f653684c7b824c1e449"
+        }
+      },
+      "previewSHA256": "b9fd5b9a4d6660eca7b0e7f035f460eb5adeab23da10408d3fc70fbb111f8042",
+      "limits": "Reused historical fictional model; masked colour approximation. Base fabric, pose and geometry are retained, not an exact garment or fit prediction."
+    },
+    {
+      "key": "red-tee--light-grey-jeans--owned-maroon-oversized-tee",
+      "garmentIds": [
+        "red-tee",
+        "maroon-oversized-tee",
+        "light-grey-jeans"
+      ],
+      "hem": null,
+      "template": "skater-jeans",
+      "photo": "editorial/combinations/sources/layered--smooth--blue-jeans.webp",
+      "photoSHA256": "76b5131e26aa6b445bff085bb89baef4856f22fb8af8da33a7f8198a278d4b06",
+      "masks": {
+        "top": {
+          "path": "editorial/combinations/sources/layered--smooth--blue-jeans-inner.png",
+          "sha256": "fd2ccadb3903a265ed748280b760e5777d28c1ea3d81534e57ca3570a15d42b9"
+        },
+        "outer": {
+          "path": "editorial/combinations/sources/layered--smooth--blue-jeans-outer.png",
+          "sha256": "a7cb3a6571ed554cd74c8e36686e9ae7d30c1806ac605ace822e790b9f847ed0"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/skater-jeans-bottom.png",
+          "sha256": "55001ed2ef88bdbb4266869fa97f21fbc666cd3ebf461f653684c7b824c1e449"
+        }
+      },
+      "previewSHA256": "f06d5a93c10df249812e21c31167f35173a6e9df6184a5c08285dbe9d9580b13",
+      "limits": "Reused historical fictional model; masked colour approximation. Base fabric, pose and geometry are retained, not an exact garment or fit prediction."
+    },
+    {
+      "key": "brown-waffle--light-grey-jeans--owned-maroon-oversized-tee",
+      "garmentIds": [
+        "brown-waffle",
+        "maroon-oversized-tee",
+        "light-grey-jeans"
+      ],
+      "hem": null,
+      "template": "skater-henley-jeans",
+      "photo": "editorial/combinations/sources/layered--brown-waffle--blue-jeans.webp",
+      "photoSHA256": "67a8b065ac6c426e79a102304330d4dd88bb81b8d3b1647e0dddab49a8cd1677",
+      "masks": {
+        "outer": {
+          "path": "editorial/combinations/sources/layered--brown-waffle--blue-jeans-outer.png",
+          "sha256": "9ad492043d0618d02b26b69fe13990289705a4bf3ee1292975e600b1b105a3ba"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/skater-henley-jeans-bottom.png",
+          "sha256": "cf1aed232559339dcda0193aa8c880c5c47179a8c48efdefd2d222db04a1163a"
+        }
+      },
+      "previewSHA256": "c8a9ee12b72581b19ad488fb041349892346206a7b37a4e1eb615a5e45a4fcff",
+      "limits": "Reused historical fictional model; masked colour approximation. Base fabric, pose and geometry are retained, not an exact garment or fit prediction."
+    },
+    {
+      "key": "black-henley--light-grey-jeans--owned-maroon-oversized-tee",
+      "garmentIds": [
+        "black-henley",
+        "maroon-oversized-tee",
+        "light-grey-jeans"
+      ],
+      "hem": null,
+      "template": "skater-henley-jeans",
+      "photo": "editorial/combinations/sources/layered--brown-waffle--blue-jeans.webp",
+      "photoSHA256": "67a8b065ac6c426e79a102304330d4dd88bb81b8d3b1647e0dddab49a8cd1677",
+      "masks": {
+        "outer": {
+          "path": "editorial/combinations/sources/layered--brown-waffle--blue-jeans-outer.png",
+          "sha256": "9ad492043d0618d02b26b69fe13990289705a4bf3ee1292975e600b1b105a3ba"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/skater-henley-jeans-bottom.png",
+          "sha256": "cf1aed232559339dcda0193aa8c880c5c47179a8c48efdefd2d222db04a1163a"
+        },
+        "top": {
+          "path": "editorial/template-masks/skater-henley-jeans-black-henley-top.png",
+          "sha256": "12c0689c80a2cc72e275ffbdc7c3145c4b920b73a70fd2274ff1eb3fd4b2d09c"
+        }
+      },
+      "previewSHA256": "bfa94dd5d962a59a7d7f6a28a47077aa1e4d307feea5ae6bb887bab5b67ed726",
+      "limits": "Reused historical fictional model; masked colour approximation. Base fabric, pose and geometry are retained, not an exact garment or fit prediction."
+    },
+    {
+      "key": "maroon-henley--light-grey-jeans--owned-maroon-oversized-tee",
+      "garmentIds": [
+        "maroon-henley",
+        "maroon-oversized-tee",
+        "light-grey-jeans"
+      ],
+      "hem": null,
+      "template": "skater-henley-jeans",
+      "photo": "editorial/combinations/sources/layered--brown-waffle--blue-jeans.webp",
+      "photoSHA256": "67a8b065ac6c426e79a102304330d4dd88bb81b8d3b1647e0dddab49a8cd1677",
+      "masks": {
+        "outer": {
+          "path": "editorial/combinations/sources/layered--brown-waffle--blue-jeans-outer.png",
+          "sha256": "9ad492043d0618d02b26b69fe13990289705a4bf3ee1292975e600b1b105a3ba"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/skater-henley-jeans-bottom.png",
+          "sha256": "cf1aed232559339dcda0193aa8c880c5c47179a8c48efdefd2d222db04a1163a"
+        },
+        "top": {
+          "path": "editorial/template-masks/skater-henley-jeans-black-henley-top.png",
+          "sha256": "12c0689c80a2cc72e275ffbdc7c3145c4b920b73a70fd2274ff1eb3fd4b2d09c"
+        }
+      },
+      "previewSHA256": "1c694077630f7073ac4d73346814469129502d728b5878decef5039ff76612f0",
+      "limits": "Reused historical fictional model; masked colour approximation. Base fabric, pose and geometry are retained, not an exact garment or fit prediction."
+    },
+    {
+      "key": "green-henley--light-grey-jeans--owned-maroon-oversized-tee",
+      "garmentIds": [
+        "green-henley",
+        "maroon-oversized-tee",
+        "light-grey-jeans"
+      ],
+      "hem": null,
+      "template": "skater-henley-jeans",
+      "photo": "editorial/combinations/sources/layered--brown-waffle--blue-jeans.webp",
+      "photoSHA256": "67a8b065ac6c426e79a102304330d4dd88bb81b8d3b1647e0dddab49a8cd1677",
+      "masks": {
+        "outer": {
+          "path": "editorial/combinations/sources/layered--brown-waffle--blue-jeans-outer.png",
+          "sha256": "9ad492043d0618d02b26b69fe13990289705a4bf3ee1292975e600b1b105a3ba"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/skater-henley-jeans-bottom.png",
+          "sha256": "cf1aed232559339dcda0193aa8c880c5c47179a8c48efdefd2d222db04a1163a"
+        },
+        "top": {
+          "path": "editorial/template-masks/skater-henley-jeans-black-henley-top.png",
+          "sha256": "12c0689c80a2cc72e275ffbdc7c3145c4b920b73a70fd2274ff1eb3fd4b2d09c"
+        }
+      },
+      "previewSHA256": "0aeab7d958b48bdefa857dea45934003ef8250d1f1c09f879eb0e95227acc826",
+      "limits": "Reused historical fictional model; masked colour approximation. Base fabric, pose and geometry are retained, not an exact garment or fit prediction."
+    },
+    {
+      "key": "white-henley--light-grey-jeans--owned-maroon-oversized-tee",
+      "garmentIds": [
+        "white-henley",
+        "maroon-oversized-tee",
+        "light-grey-jeans"
+      ],
+      "hem": null,
+      "template": "skater-henley-jeans",
+      "photo": "editorial/combinations/sources/layered--brown-waffle--blue-jeans.webp",
+      "photoSHA256": "67a8b065ac6c426e79a102304330d4dd88bb81b8d3b1647e0dddab49a8cd1677",
+      "masks": {
+        "outer": {
+          "path": "editorial/combinations/sources/layered--brown-waffle--blue-jeans-outer.png",
+          "sha256": "9ad492043d0618d02b26b69fe13990289705a4bf3ee1292975e600b1b105a3ba"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/skater-henley-jeans-bottom.png",
+          "sha256": "cf1aed232559339dcda0193aa8c880c5c47179a8c48efdefd2d222db04a1163a"
+        },
+        "top": {
+          "path": "editorial/template-masks/skater-henley-jeans-black-henley-top.png",
+          "sha256": "12c0689c80a2cc72e275ffbdc7c3145c4b920b73a70fd2274ff1eb3fd4b2d09c"
+        }
+      },
+      "previewSHA256": "f816d64a75440e636c95890d43ad033c791e38c47ac7b2ee624b4bf22d081be9",
+      "limits": "Reused historical fictional model; masked colour approximation. Base fabric, pose and geometry are retained, not an exact garment or fit prediction."
+    },
+    {
+      "key": "grey-ribbed--light-grey-jeans--owned-maroon-oversized-tee",
+      "garmentIds": [
+        "grey-ribbed",
+        "maroon-oversized-tee",
+        "light-grey-jeans"
+      ],
+      "hem": null,
+      "template": "skater-jeans",
+      "photo": "editorial/combinations/sources/layered--smooth--blue-jeans.webp",
+      "photoSHA256": "76b5131e26aa6b445bff085bb89baef4856f22fb8af8da33a7f8198a278d4b06",
+      "masks": {
+        "top": {
+          "path": "editorial/combinations/sources/layered--smooth--blue-jeans-inner.png",
+          "sha256": "fd2ccadb3903a265ed748280b760e5777d28c1ea3d81534e57ca3570a15d42b9"
+        },
+        "outer": {
+          "path": "editorial/combinations/sources/layered--smooth--blue-jeans-outer.png",
+          "sha256": "a7cb3a6571ed554cd74c8e36686e9ae7d30c1806ac605ace822e790b9f847ed0"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/skater-jeans-bottom.png",
+          "sha256": "55001ed2ef88bdbb4266869fa97f21fbc666cd3ebf461f653684c7b824c1e449"
+        }
+      },
+      "previewSHA256": "966f95d51e3e06b1a6cf8c2982ef675b293efcb5c6062b0560e2291edda10ad2",
+      "limits": "Reused historical fictional model; masked colour approximation. Base fabric, pose and geometry are retained, not an exact garment or fit prediction."
+    },
+    {
+      "key": "light-blue-long-sleeve--light-grey-jeans--owned-maroon-oversized-tee",
+      "garmentIds": [
+        "light-blue-long-sleeve",
+        "maroon-oversized-tee",
+        "light-grey-jeans"
+      ],
+      "hem": null,
+      "template": "skater-jeans",
+      "photo": "editorial/combinations/sources/layered--smooth--blue-jeans.webp",
+      "photoSHA256": "76b5131e26aa6b445bff085bb89baef4856f22fb8af8da33a7f8198a278d4b06",
+      "masks": {
+        "top": {
+          "path": "editorial/combinations/sources/layered--smooth--blue-jeans-inner.png",
+          "sha256": "fd2ccadb3903a265ed748280b760e5777d28c1ea3d81534e57ca3570a15d42b9"
+        },
+        "outer": {
+          "path": "editorial/combinations/sources/layered--smooth--blue-jeans-outer.png",
+          "sha256": "a7cb3a6571ed554cd74c8e36686e9ae7d30c1806ac605ace822e790b9f847ed0"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/skater-jeans-bottom.png",
+          "sha256": "55001ed2ef88bdbb4266869fa97f21fbc666cd3ebf461f653684c7b824c1e449"
+        }
+      },
+      "previewSHA256": "bb5f2827f6c2073611cd394cd92e5325d077a741fc2d915f3ba27c96ddda20e9",
+      "limits": "Reused historical fictional model; masked colour approximation. Base fabric, pose and geometry are retained, not an exact garment or fit prediction."
+    },
+    {
+      "key": "camel-ribbed--light-grey-jeans--owned-maroon-oversized-tee",
+      "garmentIds": [
+        "camel-ribbed",
+        "maroon-oversized-tee",
+        "light-grey-jeans"
+      ],
+      "hem": null,
+      "template": "skater-jeans",
+      "photo": "editorial/combinations/sources/layered--smooth--blue-jeans.webp",
+      "photoSHA256": "76b5131e26aa6b445bff085bb89baef4856f22fb8af8da33a7f8198a278d4b06",
+      "masks": {
+        "top": {
+          "path": "editorial/combinations/sources/layered--smooth--blue-jeans-inner.png",
+          "sha256": "fd2ccadb3903a265ed748280b760e5777d28c1ea3d81534e57ca3570a15d42b9"
+        },
+        "outer": {
+          "path": "editorial/combinations/sources/layered--smooth--blue-jeans-outer.png",
+          "sha256": "a7cb3a6571ed554cd74c8e36686e9ae7d30c1806ac605ace822e790b9f847ed0"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/skater-jeans-bottom.png",
+          "sha256": "55001ed2ef88bdbb4266869fa97f21fbc666cd3ebf461f653684c7b824c1e449"
+        }
+      },
+      "previewSHA256": "8ee12f2e974b7b89aedf4378dca4d7448da30a48181408965be6bf9bef93ff8b",
+      "limits": "Reused historical fictional model; masked colour approximation. Base fabric, pose and geometry are retained, not an exact garment or fit prediction."
+    },
+    {
+      "key": "charcoal-ribbed--light-grey-jeans--owned-maroon-oversized-tee",
+      "garmentIds": [
+        "charcoal-ribbed",
+        "maroon-oversized-tee",
+        "light-grey-jeans"
+      ],
+      "hem": null,
+      "template": "skater-jeans",
+      "photo": "editorial/combinations/sources/layered--smooth--blue-jeans.webp",
+      "photoSHA256": "76b5131e26aa6b445bff085bb89baef4856f22fb8af8da33a7f8198a278d4b06",
+      "masks": {
+        "top": {
+          "path": "editorial/combinations/sources/layered--smooth--blue-jeans-inner.png",
+          "sha256": "fd2ccadb3903a265ed748280b760e5777d28c1ea3d81534e57ca3570a15d42b9"
+        },
+        "outer": {
+          "path": "editorial/combinations/sources/layered--smooth--blue-jeans-outer.png",
+          "sha256": "a7cb3a6571ed554cd74c8e36686e9ae7d30c1806ac605ace822e790b9f847ed0"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/skater-jeans-bottom.png",
+          "sha256": "55001ed2ef88bdbb4266869fa97f21fbc666cd3ebf461f653684c7b824c1e449"
+        }
+      },
+      "previewSHA256": "8ae92f3e949caf63e331331aabd2b74f0046a292a2097990471d740da8535cd3",
+      "limits": "Reused historical fictional model; masked colour approximation. Base fabric, pose and geometry are retained, not an exact garment or fit prediction."
+    },
+    {
+      "key": "olive-green-ribbed--light-grey-jeans--owned-maroon-oversized-tee",
+      "garmentIds": [
+        "olive-green-ribbed",
+        "maroon-oversized-tee",
+        "light-grey-jeans"
+      ],
+      "hem": null,
+      "template": "skater-jeans",
+      "photo": "editorial/combinations/sources/layered--smooth--blue-jeans.webp",
+      "photoSHA256": "76b5131e26aa6b445bff085bb89baef4856f22fb8af8da33a7f8198a278d4b06",
+      "masks": {
+        "top": {
+          "path": "editorial/combinations/sources/layered--smooth--blue-jeans-inner.png",
+          "sha256": "fd2ccadb3903a265ed748280b760e5777d28c1ea3d81534e57ca3570a15d42b9"
+        },
+        "outer": {
+          "path": "editorial/combinations/sources/layered--smooth--blue-jeans-outer.png",
+          "sha256": "a7cb3a6571ed554cd74c8e36686e9ae7d30c1806ac605ace822e790b9f847ed0"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/skater-jeans-bottom.png",
+          "sha256": "55001ed2ef88bdbb4266869fa97f21fbc666cd3ebf461f653684c7b824c1e449"
+        }
+      },
+      "previewSHA256": "36ca3dbf0153772a4f79f6afde1967e2940ae722c5290a1a51e8f6ad5aa98bff",
+      "limits": "Reused historical fictional model; masked colour approximation. Base fabric, pose and geometry are retained, not an exact garment or fit prediction."
+    },
+    {
+      "key": "baby-pink-long-sleeve--light-grey-jeans--owned-maroon-oversized-tee",
+      "garmentIds": [
+        "baby-pink-long-sleeve",
+        "maroon-oversized-tee",
+        "light-grey-jeans"
+      ],
+      "hem": null,
+      "template": "skater-jeans",
+      "photo": "editorial/combinations/sources/layered--smooth--blue-jeans.webp",
+      "photoSHA256": "76b5131e26aa6b445bff085bb89baef4856f22fb8af8da33a7f8198a278d4b06",
+      "masks": {
+        "top": {
+          "path": "editorial/combinations/sources/layered--smooth--blue-jeans-inner.png",
+          "sha256": "fd2ccadb3903a265ed748280b760e5777d28c1ea3d81534e57ca3570a15d42b9"
+        },
+        "outer": {
+          "path": "editorial/combinations/sources/layered--smooth--blue-jeans-outer.png",
+          "sha256": "a7cb3a6571ed554cd74c8e36686e9ae7d30c1806ac605ace822e790b9f847ed0"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/skater-jeans-bottom.png",
+          "sha256": "55001ed2ef88bdbb4266869fa97f21fbc666cd3ebf461f653684c7b824c1e449"
+        }
+      },
+      "previewSHA256": "a51fb849ad6eb3b7c5255725fd942ca00c9ce253ea3befb6266afaa7378f36ca",
+      "limits": "Reused historical fictional model; masked colour approximation. Base fabric, pose and geometry are retained, not an exact garment or fit prediction."
+    },
+    {
+      "key": "navy-blue-long-sleeve--light-grey-jeans--owned-maroon-oversized-tee",
+      "garmentIds": [
+        "navy-blue-long-sleeve",
+        "maroon-oversized-tee",
+        "light-grey-jeans"
+      ],
+      "hem": null,
+      "template": "skater-jeans",
+      "photo": "editorial/combinations/sources/layered--smooth--blue-jeans.webp",
+      "photoSHA256": "76b5131e26aa6b445bff085bb89baef4856f22fb8af8da33a7f8198a278d4b06",
+      "masks": {
+        "top": {
+          "path": "editorial/combinations/sources/layered--smooth--blue-jeans-inner.png",
+          "sha256": "fd2ccadb3903a265ed748280b760e5777d28c1ea3d81534e57ca3570a15d42b9"
+        },
+        "outer": {
+          "path": "editorial/combinations/sources/layered--smooth--blue-jeans-outer.png",
+          "sha256": "a7cb3a6571ed554cd74c8e36686e9ae7d30c1806ac605ace822e790b9f847ed0"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/skater-jeans-bottom.png",
+          "sha256": "55001ed2ef88bdbb4266869fa97f21fbc666cd3ebf461f653684c7b824c1e449"
+        }
+      },
+      "previewSHA256": "17cf1d201c622ebf4de408148f8832f25c4a5706924cabe18d98f4a513a6c066",
+      "limits": "Reused historical fictional model; masked colour approximation. Base fabric, pose and geometry are retained, not an exact garment or fit prediction."
+    }
+  ]
+}

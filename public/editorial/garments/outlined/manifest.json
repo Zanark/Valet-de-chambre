@@ -371,6 +371,17 @@
       "sourceSHA256": "e50f35898060416ed82e028200dbab8fe401a25a2cc2a0214317caf7a8adbb9b",
       "method": "Reference-conditioned generated garment-only black hoodie master sha256:089dc9e0db48cdf7c5ca19b4c8ac3d9b00a0c5738143683193bae93f957c6eaa. Locally extracted background and recoloured same-construction derivative for this explicitly owned colour; preserved photographic shading and hardware,600x800 RGBA transparent margins. Hood, drawstrings, kangaroo pocket and ribs retained. Generated approximation, not a photo of the actual garment or a commercial-model crop.",
       "onboardingRequest": "onboarding/requests/pink-oversized-hoodie/manifest.json"
+    },
+    {
+      "id": "maroon-oversized-tee",
+      "path": "maroon-oversized-tee.webp",
+      "sha256": "e87ad9fb8c57f3d87b6c8bc1cde9e358289010bd97464e9074111c6afc4bd872",
+      "width": 600,
+      "height": 800,
+      "source": "../transparent/maroon-oversized-tee.webp",
+      "sourceSHA256": "29fda301443ce22978d142d608e044f4693003c13bfb7c11f821286d5b63700c",
+      "method": "Local colour-only linear-light derivative of the existing public-safe smooth dusky-blue oversized half-sleeve realistic garment-only raster, public/editorial/garments/transparent/navy-half-sleeve.webp, sha256:a8b687ba0403558bbe46d41c35a607f1e35cfc1096314b6f3a2aa431401569fa. Reused broad half sleeves, dropped shoulders, ordinary crew, straight hem, alpha and photographic shading; no waffle raster, commercial model crop, person or accessories. The owner explicitly identifies the same material reference. Approximate wine-maroon #5e2437, not calibrated dye, exact geometry, actual owned-garment photography or a new AI generation.",
+      "onboardingRequest": "onboarding/requests/maroon-oversized-tee/manifest.json"
     }
   ],
   "review": {

@@ -8916,5 +8916,2395 @@ export const onboardedEntries: OnboardedEntry[] = [
         }
       }
     }
+  },
+  {
+    "garment": {
+      "id": "maroon-oversized-tee",
+      "name": "Maroon oversized half sleeve",
+      "category": "top",
+      "color": "#5e2437",
+      "family": "maroon",
+      "detail": "Oversized dropped-shoulder cut; smooth uniform fabric matching the owner-confirmed dusky-blue half sleeve, not waffle; round crew neck, broad half sleeves and straight hem. Size, fibre, dimensions and personal fit unknown.",
+      "size": null,
+      "model": "short-sleeve",
+      "neckline": "crew"
+    },
+    "compositions": {
+      "maroon-oversized-tee--blue-jeans": {
+        "recommendation": {
+          "title": "Wine, untucked / washed blue jeans",
+          "mood": "everyday",
+          "reason": "Deep wine leads above cooler, lighter washed denim. The straight-fit jeans balance the broad free hem without pretending to be baggy; the smooth top supplies little surface contrast.",
+          "score": 0,
+          "status": "held",
+          "principle": "A reasoned wine-maroon colour hierarchy with the exact owned pieces and hem",
+          "focalPoint": "The maroon torso, with the stated sleeve and trouser contrast"
+        },
+        "assessment": {
+          "points": [
+            26,
+            17,
+            17,
+            11,
+            13
+          ],
+          "note": "Deep wine leads above cooler, lighter washed denim. The straight-fit jeans balance the broad free hem without pretending to be baggy; the smooth top supplies little surface contrast. The owner confirms smooth uniform material like the dusky-blue tee, not waffle. A round crew and broad dropped-shoulder half sleeves keep this a simple casual colour block.",
+          "version": "valet-fashion-v21-maroon-smooth-half",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led exact-composition assessment by Copilot / gpt-6.1-sol using both owner-supplied maroon product-reference views, the explicit same-material-as-dusky-blue statement and current owned construction facts. Component tuples and bottom-specific judgments are individually authored; assembly performs no colour-distance scoring or automatic layer bonus. Washed-blue and light-grey denims are straight fit. Unknown size, fibre, measurements, actual drape and layer clearance. Approximate #5e2437 wine palette is not calibrated dye. Photographic quick looks retain their original base fabric/cut, including legacy waffle in some templates, rather than proving exact smooth or rib construction. No body, accessories, backdrop or model quality is scored. Held recommendation rank0 preserves the old curated edit; rubric totals are not personal stars. No durable eligible personal rating or new dedicated editorial is asserted."
+        }
+      },
+      "maroon-oversized-tee--blue-jeans--tucked": {
+        "recommendation": {
+          "title": "Wine, tucked / washed blue jeans",
+          "mood": "everyday",
+          "reason": "The visible washed-blue waistband clarifies the wine-to-denim break. Tucking this explicitly oversized tee may gather unknown fabric at the waist, so definition does not establish a cleaner personal fit.",
+          "score": 0,
+          "status": "held",
+          "principle": "A reasoned wine-maroon colour hierarchy with the exact owned pieces and hem",
+          "focalPoint": "The maroon torso, with the stated sleeve and trouser contrast"
+        },
+        "assessment": {
+          "points": [
+            26,
+            18,
+            15,
+            11,
+            12
+          ],
+          "note": "The visible washed-blue waistband clarifies the wine-to-denim break. Tucking this explicitly oversized tee may gather unknown fabric at the waist, so definition does not establish a cleaner personal fit. The owner confirms smooth uniform material like the dusky-blue tee, not waffle. A round crew and broad dropped-shoulder half sleeves keep this a simple casual colour block.",
+          "version": "valet-fashion-v21-maroon-smooth-half",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led exact-composition assessment by Copilot / gpt-6.1-sol using both owner-supplied maroon product-reference views, the explicit same-material-as-dusky-blue statement and current owned construction facts. Component tuples and bottom-specific judgments are individually authored; assembly performs no colour-distance scoring or automatic layer bonus. Washed-blue and light-grey denims are straight fit. Unknown size, fibre, measurements, actual drape and layer clearance. Approximate #5e2437 wine palette is not calibrated dye. Photographic quick looks retain their original base fabric/cut, including legacy waffle in some templates, rather than proving exact smooth or rib construction. No body, accessories, backdrop or model quality is scored. Held recommendation rank0 preserves the old curated edit; rubric totals are not personal stars. No durable eligible personal rating or new dedicated editorial is asserted."
+        }
+      },
+      "charcoal-tee--blue-jeans--owned-maroon-oversized-tee": {
+        "recommendation": {
+          "title": "Wine over charcoal long sleeve / washed blue jeans",
+          "mood": "everyday",
+          "reason": "Washed blue separates the burgundy/charcoal upper layers from the legs, but the charcoal cuffs sit close in depth to the outer.",
+          "score": 0,
+          "status": "held",
+          "principle": "A reasoned wine-maroon colour hierarchy with the exact owned pieces and hem",
+          "focalPoint": "The maroon torso, with the stated sleeve and trouser contrast"
+        },
+        "assessment": {
+          "points": [
+            25,
+            17,
+            17,
+            11,
+            13
+          ],
+          "note": "Washed blue separates the burgundy/charcoal upper layers from the legs, but the charcoal cuffs sit close in depth to the outer. The long inner is tucked beneath the free oversized maroon crew; visible full sleeves establish the preferred half-over-full construction, but exact sleeve clearance and added bulk are unknown. Smooth exposed cuffs add colour rather than an invented fabric texture.",
+          "version": "valet-fashion-v21-maroon-smooth-half",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led exact-composition assessment by Copilot / gpt-6.1-sol using both owner-supplied maroon product-reference views, the explicit same-material-as-dusky-blue statement and current owned construction facts. Component tuples and bottom-specific judgments are individually authored; assembly performs no colour-distance scoring or automatic layer bonus. Washed-blue and light-grey denims are straight fit. Unknown size, fibre, measurements, actual drape and layer clearance. Approximate #5e2437 wine palette is not calibrated dye. Photographic quick looks retain their original base fabric/cut, including legacy waffle in some templates, rather than proving exact smooth or rib construction. No body, accessories, backdrop or model quality is scored. Held recommendation rank0 preserves the old curated edit; rubric totals are not personal stars. No durable eligible personal rating or new dedicated editorial is asserted."
+        }
+      },
+      "white-tee--blue-jeans--owned-maroon-oversized-tee": {
+        "recommendation": {
+          "title": "Wine over cloud white long sleeve / washed blue jeans",
+          "mood": "everyday",
+          "reason": "Bright white sleeves outline the wine torso above muted blue denim; two light supporting areas keep the dark outer central.",
+          "score": 0,
+          "status": "held",
+          "principle": "A reasoned wine-maroon colour hierarchy with the exact owned pieces and hem",
+          "focalPoint": "The maroon torso, with the stated sleeve and trouser contrast"
+        },
+        "assessment": {
+          "points": [
+            28,
+            19,
+            18,
+            11,
+            14
+          ],
+          "note": "Bright white sleeves outline the wine torso above muted blue denim; two light supporting areas keep the dark outer central. The long inner is tucked beneath the free oversized maroon crew; visible full sleeves establish the preferred half-over-full construction, but exact sleeve clearance and added bulk are unknown. Smooth exposed cuffs add colour rather than an invented fabric texture.",
+          "version": "valet-fashion-v21-maroon-smooth-half",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led exact-composition assessment by Copilot / gpt-6.1-sol using both owner-supplied maroon product-reference views, the explicit same-material-as-dusky-blue statement and current owned construction facts. Component tuples and bottom-specific judgments are individually authored; assembly performs no colour-distance scoring or automatic layer bonus. Washed-blue and light-grey denims are straight fit. Unknown size, fibre, measurements, actual drape and layer clearance. Approximate #5e2437 wine palette is not calibrated dye. Photographic quick looks retain their original base fabric/cut, including legacy waffle in some templates, rather than proving exact smooth or rib construction. No body, accessories, backdrop or model quality is scored. Held recommendation rank0 preserves the old curated edit; rubric totals are not personal stars. No durable eligible personal rating or new dedicated editorial is asserted."
+        }
+      },
+      "sand-tee--blue-jeans--owned-maroon-oversized-tee": {
+        "recommendation": {
+          "title": "Wine over sand long sleeve / washed blue jeans",
+          "mood": "everyday",
+          "reason": "Warm sand sleeves and wine contrast with cool washed blue; the sleeves are supporting accents, not a second saturated colour.",
+          "score": 0,
+          "status": "held",
+          "principle": "A reasoned wine-maroon colour hierarchy with the exact owned pieces and hem",
+          "focalPoint": "The maroon torso, with the stated sleeve and trouser contrast"
+        },
+        "assessment": {
+          "points": [
+            26,
+            18,
+            17,
+            11,
+            13
+          ],
+          "note": "Warm sand sleeves and wine contrast with cool washed blue; the sleeves are supporting accents, not a second saturated colour. The long inner is tucked beneath the free oversized maroon crew; visible full sleeves establish the preferred half-over-full construction, but exact sleeve clearance and added bulk are unknown. Smooth exposed cuffs add colour rather than an invented fabric texture.",
+          "version": "valet-fashion-v21-maroon-smooth-half",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led exact-composition assessment by Copilot / gpt-6.1-sol using both owner-supplied maroon product-reference views, the explicit same-material-as-dusky-blue statement and current owned construction facts. Component tuples and bottom-specific judgments are individually authored; assembly performs no colour-distance scoring or automatic layer bonus. Washed-blue and light-grey denims are straight fit. Unknown size, fibre, measurements, actual drape and layer clearance. Approximate #5e2437 wine palette is not calibrated dye. Photographic quick looks retain their original base fabric/cut, including legacy waffle in some templates, rather than proving exact smooth or rib construction. No body, accessories, backdrop or model quality is scored. Held recommendation rank0 preserves the old curated edit; rubric totals are not personal stars. No durable eligible personal rating or new dedicated editorial is asserted."
+        }
+      },
+      "lilac-tee--blue-jeans--owned-maroon-oversized-tee": {
+        "recommendation": {
+          "title": "Wine over lilac long sleeve / washed blue jeans",
+          "mood": "everyday",
+          "reason": "Pale lilac sleeves relate to the red-violet wine while muted blue adds cool support; three colours soften the graphic edge.",
+          "score": 0,
+          "status": "held",
+          "principle": "A reasoned wine-maroon colour hierarchy with the exact owned pieces and hem",
+          "focalPoint": "The maroon torso, with the stated sleeve and trouser contrast"
+        },
+        "assessment": {
+          "points": [
+            25,
+            17,
+            17,
+            11,
+            13
+          ],
+          "note": "Pale lilac sleeves relate to the red-violet wine while muted blue adds cool support; three colours soften the graphic edge. The long inner is tucked beneath the free oversized maroon crew; visible full sleeves establish the preferred half-over-full construction, but exact sleeve clearance and added bulk are unknown. Smooth exposed cuffs add colour rather than an invented fabric texture.",
+          "version": "valet-fashion-v21-maroon-smooth-half",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led exact-composition assessment by Copilot / gpt-6.1-sol using both owner-supplied maroon product-reference views, the explicit same-material-as-dusky-blue statement and current owned construction facts. Component tuples and bottom-specific judgments are individually authored; assembly performs no colour-distance scoring or automatic layer bonus. Washed-blue and light-grey denims are straight fit. Unknown size, fibre, measurements, actual drape and layer clearance. Approximate #5e2437 wine palette is not calibrated dye. Photographic quick looks retain their original base fabric/cut, including legacy waffle in some templates, rather than proving exact smooth or rib construction. No body, accessories, backdrop or model quality is scored. Held recommendation rank0 preserves the old curated edit; rubric totals are not personal stars. No durable eligible personal rating or new dedicated editorial is asserted."
+        }
+      },
+      "red-tee--blue-jeans--owned-maroon-oversized-tee": {
+        "recommendation": {
+          "title": "Wine over brick red long sleeve / washed blue jeans",
+          "mood": "everyday",
+          "reason": "Brick-red sleeves are brighter than wine and washed blue adds another hue; the sleeve accents can overtake the outer.",
+          "score": 0,
+          "status": "held",
+          "principle": "A reasoned wine-maroon colour hierarchy with the exact owned pieces and hem",
+          "focalPoint": "The maroon torso, with the stated sleeve and trouser contrast"
+        },
+        "assessment": {
+          "points": [
+            23,
+            16,
+            16,
+            11,
+            12
+          ],
+          "note": "Brick-red sleeves are brighter than wine and washed blue adds another hue; the sleeve accents can overtake the outer. The long inner is tucked beneath the free oversized maroon crew; visible full sleeves establish the preferred half-over-full construction, but exact sleeve clearance and added bulk are unknown. Smooth exposed cuffs add colour rather than an invented fabric texture.",
+          "version": "valet-fashion-v21-maroon-smooth-half",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led exact-composition assessment by Copilot / gpt-6.1-sol using both owner-supplied maroon product-reference views, the explicit same-material-as-dusky-blue statement and current owned construction facts. Component tuples and bottom-specific judgments are individually authored; assembly performs no colour-distance scoring or automatic layer bonus. Washed-blue and light-grey denims are straight fit. Unknown size, fibre, measurements, actual drape and layer clearance. Approximate #5e2437 wine palette is not calibrated dye. Photographic quick looks retain their original base fabric/cut, including legacy waffle in some templates, rather than proving exact smooth or rib construction. No body, accessories, backdrop or model quality is scored. Held recommendation rank0 preserves the old curated edit; rubric totals are not personal stars. No durable eligible personal rating or new dedicated editorial is asserted."
+        }
+      },
+      "brown-waffle--blue-jeans--owned-maroon-oversized-tee": {
+        "recommendation": {
+          "title": "Wine over brown waffle long sleeve / washed blue jeans",
+          "mood": "everyday",
+          "reason": "Brown waffle sleeves, wine and washed blue make an earthy/cool palette, but this owner-directed casual edit reserves brown/blue rather than treating it as an automatic success.",
+          "score": 0,
+          "status": "held",
+          "principle": "A reasoned wine-maroon colour hierarchy with the exact owned pieces and hem",
+          "focalPoint": "The maroon torso, with the stated sleeve and trouser contrast"
+        },
+        "assessment": {
+          "points": [
+            22,
+            15,
+            16,
+            12,
+            11
+          ],
+          "note": "Brown waffle sleeves, wine and washed blue make an earthy/cool palette, but this owner-directed casual edit reserves brown/blue rather than treating it as an automatic success. The long inner is tucked beneath the free oversized maroon crew; visible full sleeves establish the preferred half-over-full construction, but exact sleeve clearance and added bulk are unknown. Only exposed waffle sleeves contribute texture; the outer hides most torso texture and the Henley placket.",
+          "version": "valet-fashion-v21-maroon-smooth-half",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led exact-composition assessment by Copilot / gpt-6.1-sol using both owner-supplied maroon product-reference views, the explicit same-material-as-dusky-blue statement and current owned construction facts. Component tuples and bottom-specific judgments are individually authored; assembly performs no colour-distance scoring or automatic layer bonus. Washed-blue and light-grey denims are straight fit. Unknown size, fibre, measurements, actual drape and layer clearance. Approximate #5e2437 wine palette is not calibrated dye. Photographic quick looks retain their original base fabric/cut, including legacy waffle in some templates, rather than proving exact smooth or rib construction. No body, accessories, backdrop or model quality is scored. Held recommendation rank0 preserves the old curated edit; rubric totals are not personal stars. No durable eligible personal rating or new dedicated editorial is asserted."
+        }
+      },
+      "black-henley--blue-jeans--owned-maroon-oversized-tee": {
+        "recommendation": {
+          "title": "Wine over black smooth henley / washed blue jeans",
+          "mood": "everyday",
+          "reason": "Black sleeves frame wine above lighter washed blue; the button placket is largely concealed, so it earns no extra focal credit.",
+          "score": 0,
+          "status": "held",
+          "principle": "A reasoned wine-maroon colour hierarchy with the exact owned pieces and hem",
+          "focalPoint": "The maroon torso, with the stated sleeve and trouser contrast"
+        },
+        "assessment": {
+          "points": [
+            25,
+            17,
+            17,
+            11,
+            13
+          ],
+          "note": "Black sleeves frame wine above lighter washed blue; the button placket is largely concealed, so it earns no extra focal credit. The long inner is tucked beneath the free oversized maroon crew; visible full sleeves establish the preferred half-over-full construction, but exact sleeve clearance and added bulk are unknown. The owned inner is smooth, not waffle; its button placket is mostly hidden.",
+          "version": "valet-fashion-v21-maroon-smooth-half",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led exact-composition assessment by Copilot / gpt-6.1-sol using both owner-supplied maroon product-reference views, the explicit same-material-as-dusky-blue statement and current owned construction facts. Component tuples and bottom-specific judgments are individually authored; assembly performs no colour-distance scoring or automatic layer bonus. Washed-blue and light-grey denims are straight fit. Unknown size, fibre, measurements, actual drape and layer clearance. Approximate #5e2437 wine palette is not calibrated dye. Photographic quick looks retain their original base fabric/cut, including legacy waffle in some templates, rather than proving exact smooth or rib construction. No body, accessories, backdrop or model quality is scored. Held recommendation rank0 preserves the old curated edit; rubric totals are not personal stars. No durable eligible personal rating or new dedicated editorial is asserted."
+        }
+      },
+      "maroon-henley--blue-jeans--owned-maroon-oversized-tee": {
+        "recommendation": {
+          "title": "Wine over maroon smooth henley / washed blue jeans",
+          "mood": "everyday",
+          "reason": "Nearly matching maroon sleeves extend the outer over washed blue; the extra layer has little visible colour purpose and hidden buttons do not rescue it.",
+          "score": 0,
+          "status": "held",
+          "principle": "A reasoned wine-maroon colour hierarchy with the exact owned pieces and hem",
+          "focalPoint": "The maroon torso, with the stated sleeve and trouser contrast"
+        },
+        "assessment": {
+          "points": [
+            24,
+            16,
+            16,
+            11,
+            12
+          ],
+          "note": "Nearly matching maroon sleeves extend the outer over washed blue; the extra layer has little visible colour purpose and hidden buttons do not rescue it. The long inner is tucked beneath the free oversized maroon crew; visible full sleeves establish the preferred half-over-full construction, but exact sleeve clearance and added bulk are unknown. The owned inner is smooth, not waffle; its button placket is mostly hidden.",
+          "version": "valet-fashion-v21-maroon-smooth-half",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led exact-composition assessment by Copilot / gpt-6.1-sol using both owner-supplied maroon product-reference views, the explicit same-material-as-dusky-blue statement and current owned construction facts. Component tuples and bottom-specific judgments are individually authored; assembly performs no colour-distance scoring or automatic layer bonus. Washed-blue and light-grey denims are straight fit. Unknown size, fibre, measurements, actual drape and layer clearance. Approximate #5e2437 wine palette is not calibrated dye. Photographic quick looks retain their original base fabric/cut, including legacy waffle in some templates, rather than proving exact smooth or rib construction. No body, accessories, backdrop or model quality is scored. Held recommendation rank0 preserves the old curated edit; rubric totals are not personal stars. No durable eligible personal rating or new dedicated editorial is asserted."
+        }
+      },
+      "green-henley--blue-jeans--owned-maroon-oversized-tee": {
+        "recommendation": {
+          "title": "Wine over green smooth henley / washed blue jeans",
+          "mood": "everyday",
+          "reason": "Dark green cuffs add a third muted hue to wine and blue; both upper colours are deep and no imagined shiny buttons are counted.",
+          "score": 0,
+          "status": "held",
+          "principle": "A reasoned wine-maroon colour hierarchy with the exact owned pieces and hem",
+          "focalPoint": "The maroon torso, with the stated sleeve and trouser contrast"
+        },
+        "assessment": {
+          "points": [
+            23,
+            16,
+            16,
+            11,
+            12
+          ],
+          "note": "Dark green cuffs add a third muted hue to wine and blue; both upper colours are deep and no imagined shiny buttons are counted. The long inner is tucked beneath the free oversized maroon crew; visible full sleeves establish the preferred half-over-full construction, but exact sleeve clearance and added bulk are unknown. The owned inner is smooth, not waffle; its button placket is mostly hidden.",
+          "version": "valet-fashion-v21-maroon-smooth-half",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led exact-composition assessment by Copilot / gpt-6.1-sol using both owner-supplied maroon product-reference views, the explicit same-material-as-dusky-blue statement and current owned construction facts. Component tuples and bottom-specific judgments are individually authored; assembly performs no colour-distance scoring or automatic layer bonus. Washed-blue and light-grey denims are straight fit. Unknown size, fibre, measurements, actual drape and layer clearance. Approximate #5e2437 wine palette is not calibrated dye. Photographic quick looks retain their original base fabric/cut, including legacy waffle in some templates, rather than proving exact smooth or rib construction. No body, accessories, backdrop or model quality is scored. Held recommendation rank0 preserves the old curated edit; rubric totals are not personal stars. No durable eligible personal rating or new dedicated editorial is asserted."
+        }
+      },
+      "white-henley--blue-jeans--owned-maroon-oversized-tee": {
+        "recommendation": {
+          "title": "Wine over white smooth henley / washed blue jeans",
+          "mood": "everyday",
+          "reason": "Off-white sleeves outline wine against washed blue; the hidden placket is not an extra detail bonus over the ordinary white crew.",
+          "score": 0,
+          "status": "held",
+          "principle": "A reasoned wine-maroon colour hierarchy with the exact owned pieces and hem",
+          "focalPoint": "The maroon torso, with the stated sleeve and trouser contrast"
+        },
+        "assessment": {
+          "points": [
+            28,
+            19,
+            18,
+            11,
+            14
+          ],
+          "note": "Off-white sleeves outline wine against washed blue; the hidden placket is not an extra detail bonus over the ordinary white crew. The long inner is tucked beneath the free oversized maroon crew; visible full sleeves establish the preferred half-over-full construction, but exact sleeve clearance and added bulk are unknown. The owned inner is smooth, not waffle; its button placket is mostly hidden.",
+          "version": "valet-fashion-v21-maroon-smooth-half",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led exact-composition assessment by Copilot / gpt-6.1-sol using both owner-supplied maroon product-reference views, the explicit same-material-as-dusky-blue statement and current owned construction facts. Component tuples and bottom-specific judgments are individually authored; assembly performs no colour-distance scoring or automatic layer bonus. Washed-blue and light-grey denims are straight fit. Unknown size, fibre, measurements, actual drape and layer clearance. Approximate #5e2437 wine palette is not calibrated dye. Photographic quick looks retain their original base fabric/cut, including legacy waffle in some templates, rather than proving exact smooth or rib construction. No body, accessories, backdrop or model quality is scored. Held recommendation rank0 preserves the old curated edit; rubric totals are not personal stars. No durable eligible personal rating or new dedicated editorial is asserted."
+        }
+      },
+      "grey-ribbed--blue-jeans--owned-maroon-oversized-tee": {
+        "recommendation": {
+          "title": "Wine over grey-white ribbed long sleeve / washed blue jeans",
+          "mood": "everyday",
+          "reason": "Pale silver ribs make the wine sleeves legible above washed blue; denim and narrow rib lines support one smooth dark centre.",
+          "score": 0,
+          "status": "held",
+          "principle": "A reasoned wine-maroon colour hierarchy with the exact owned pieces and hem",
+          "focalPoint": "The maroon torso, with the stated sleeve and trouser contrast"
+        },
+        "assessment": {
+          "points": [
+            27,
+            18,
+            17,
+            13,
+            14
+          ],
+          "note": "Pale silver ribs make the wine sleeves legible above washed blue; denim and narrow rib lines support one smooth dark centre. The long inner is tucked beneath the free oversized maroon crew; visible full sleeves establish the preferred half-over-full construction, but exact sleeve clearance and added bulk are unknown. Only the exposed sleeve ribs contribute; the smooth outer hides most of the ribbed torso.",
+          "version": "valet-fashion-v21-maroon-smooth-half",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led exact-composition assessment by Copilot / gpt-6.1-sol using both owner-supplied maroon product-reference views, the explicit same-material-as-dusky-blue statement and current owned construction facts. Component tuples and bottom-specific judgments are individually authored; assembly performs no colour-distance scoring or automatic layer bonus. Washed-blue and light-grey denims are straight fit. Unknown size, fibre, measurements, actual drape and layer clearance. Approximate #5e2437 wine palette is not calibrated dye. Photographic quick looks retain their original base fabric/cut, including legacy waffle in some templates, rather than proving exact smooth or rib construction. No body, accessories, backdrop or model quality is scored. Held recommendation rank0 preserves the old curated edit; rubric totals are not personal stars. No durable eligible personal rating or new dedicated editorial is asserted."
+        }
+      },
+      "light-blue-long-sleeve--blue-jeans--owned-maroon-oversized-tee": {
+        "recommendation": {
+          "title": "Wine over light blue smooth long sleeve / washed blue jeans",
+          "mood": "everyday",
+          "reason": "Light-blue arms repeat washed denim at a paler value around wine; that blue frame is readable but has two large cool supporting areas.",
+          "score": 0,
+          "status": "held",
+          "principle": "A reasoned wine-maroon colour hierarchy with the exact owned pieces and hem",
+          "focalPoint": "The maroon torso, with the stated sleeve and trouser contrast"
+        },
+        "assessment": {
+          "points": [
+            25,
+            17,
+            17,
+            11,
+            13
+          ],
+          "note": "Light-blue arms repeat washed denim at a paler value around wine; that blue frame is readable but has two large cool supporting areas. The long inner is tucked beneath the free oversized maroon crew; visible full sleeves establish the preferred half-over-full construction, but exact sleeve clearance and added bulk are unknown. Smooth exposed cuffs add colour rather than an invented fabric texture.",
+          "version": "valet-fashion-v21-maroon-smooth-half",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led exact-composition assessment by Copilot / gpt-6.1-sol using both owner-supplied maroon product-reference views, the explicit same-material-as-dusky-blue statement and current owned construction facts. Component tuples and bottom-specific judgments are individually authored; assembly performs no colour-distance scoring or automatic layer bonus. Washed-blue and light-grey denims are straight fit. Unknown size, fibre, measurements, actual drape and layer clearance. Approximate #5e2437 wine palette is not calibrated dye. Photographic quick looks retain their original base fabric/cut, including legacy waffle in some templates, rather than proving exact smooth or rib construction. No body, accessories, backdrop or model quality is scored. Held recommendation rank0 preserves the old curated edit; rubric totals are not personal stars. No durable eligible personal rating or new dedicated editorial is asserted."
+        }
+      },
+      "camel-ribbed--blue-jeans--owned-maroon-oversized-tee": {
+        "recommendation": {
+          "title": "Wine over camel ribbed full sleeve / washed blue jeans",
+          "mood": "everyday",
+          "reason": "Camel rib sleeves warm wine against washed blue; exposed narrow ribs give a modest material contrast to smooth cloth and denim.",
+          "score": 0,
+          "status": "held",
+          "principle": "A reasoned wine-maroon colour hierarchy with the exact owned pieces and hem",
+          "focalPoint": "The maroon torso, with the stated sleeve and trouser contrast"
+        },
+        "assessment": {
+          "points": [
+            26,
+            18,
+            17,
+            13,
+            13
+          ],
+          "note": "Camel rib sleeves warm wine against washed blue; exposed narrow ribs give a modest material contrast to smooth cloth and denim. The long inner is tucked beneath the free oversized maroon crew; visible full sleeves establish the preferred half-over-full construction, but exact sleeve clearance and added bulk are unknown. Only the exposed sleeve ribs contribute; the smooth outer hides most of the ribbed torso.",
+          "version": "valet-fashion-v21-maroon-smooth-half",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led exact-composition assessment by Copilot / gpt-6.1-sol using both owner-supplied maroon product-reference views, the explicit same-material-as-dusky-blue statement and current owned construction facts. Component tuples and bottom-specific judgments are individually authored; assembly performs no colour-distance scoring or automatic layer bonus. Washed-blue and light-grey denims are straight fit. Unknown size, fibre, measurements, actual drape and layer clearance. Approximate #5e2437 wine palette is not calibrated dye. Photographic quick looks retain their original base fabric/cut, including legacy waffle in some templates, rather than proving exact smooth or rib construction. No body, accessories, backdrop or model quality is scored. Held recommendation rank0 preserves the old curated edit; rubric totals are not personal stars. No durable eligible personal rating or new dedicated editorial is asserted."
+        }
+      },
+      "charcoal-ribbed--blue-jeans--owned-maroon-oversized-tee": {
+        "recommendation": {
+          "title": "Wine over charcoal ribbed full sleeve / washed blue jeans",
+          "mood": "everyday",
+          "reason": "Charcoal ribs give close wine/grey sleeves some separation above washed blue; only exposed arms, not a whole ribbed torso, contribute.",
+          "score": 0,
+          "status": "held",
+          "principle": "A reasoned wine-maroon colour hierarchy with the exact owned pieces and hem",
+          "focalPoint": "The maroon torso, with the stated sleeve and trouser contrast"
+        },
+        "assessment": {
+          "points": [
+            25,
+            17,
+            17,
+            12,
+            13
+          ],
+          "note": "Charcoal ribs give close wine/grey sleeves some separation above washed blue; only exposed arms, not a whole ribbed torso, contribute. The long inner is tucked beneath the free oversized maroon crew; visible full sleeves establish the preferred half-over-full construction, but exact sleeve clearance and added bulk are unknown. Only the exposed sleeve ribs contribute; the smooth outer hides most of the ribbed torso.",
+          "version": "valet-fashion-v21-maroon-smooth-half",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led exact-composition assessment by Copilot / gpt-6.1-sol using both owner-supplied maroon product-reference views, the explicit same-material-as-dusky-blue statement and current owned construction facts. Component tuples and bottom-specific judgments are individually authored; assembly performs no colour-distance scoring or automatic layer bonus. Washed-blue and light-grey denims are straight fit. Unknown size, fibre, measurements, actual drape and layer clearance. Approximate #5e2437 wine palette is not calibrated dye. Photographic quick looks retain their original base fabric/cut, including legacy waffle in some templates, rather than proving exact smooth or rib construction. No body, accessories, backdrop or model quality is scored. Held recommendation rank0 preserves the old curated edit; rubric totals are not personal stars. No durable eligible personal rating or new dedicated editorial is asserted."
+        }
+      },
+      "olive-green-ribbed--blue-jeans--owned-maroon-oversized-tee": {
+        "recommendation": {
+          "title": "Wine over olive green ribbed full sleeve / washed blue jeans",
+          "mood": "everyday",
+          "reason": "Dark olive rib arms add texture to wine over washed blue, but the three muted hues have a less direct hierarchy.",
+          "score": 0,
+          "status": "held",
+          "principle": "A reasoned wine-maroon colour hierarchy with the exact owned pieces and hem",
+          "focalPoint": "The maroon torso, with the stated sleeve and trouser contrast"
+        },
+        "assessment": {
+          "points": [
+            23,
+            16,
+            16,
+            12,
+            12
+          ],
+          "note": "Dark olive rib arms add texture to wine over washed blue, but the three muted hues have a less direct hierarchy. The long inner is tucked beneath the free oversized maroon crew; visible full sleeves establish the preferred half-over-full construction, but exact sleeve clearance and added bulk are unknown. Only the exposed sleeve ribs contribute; the smooth outer hides most of the ribbed torso.",
+          "version": "valet-fashion-v21-maroon-smooth-half",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led exact-composition assessment by Copilot / gpt-6.1-sol using both owner-supplied maroon product-reference views, the explicit same-material-as-dusky-blue statement and current owned construction facts. Component tuples and bottom-specific judgments are individually authored; assembly performs no colour-distance scoring or automatic layer bonus. Washed-blue and light-grey denims are straight fit. Unknown size, fibre, measurements, actual drape and layer clearance. Approximate #5e2437 wine palette is not calibrated dye. Photographic quick looks retain their original base fabric/cut, including legacy waffle in some templates, rather than proving exact smooth or rib construction. No body, accessories, backdrop or model quality is scored. Held recommendation rank0 preserves the old curated edit; rubric totals are not personal stars. No durable eligible personal rating or new dedicated editorial is asserted."
+        }
+      },
+      "baby-pink-long-sleeve--blue-jeans--owned-maroon-oversized-tee": {
+        "recommendation": {
+          "title": "Wine over baby pink oversized full sleeve / washed blue jeans",
+          "mood": "everyday",
+          "reason": "Baby-pink sleeves relate softly to wine over cool washed blue; pink is lighter rather than a second saturated red.",
+          "score": 0,
+          "status": "held",
+          "principle": "A reasoned wine-maroon colour hierarchy with the exact owned pieces and hem",
+          "focalPoint": "The maroon torso, with the stated sleeve and trouser contrast"
+        },
+        "assessment": {
+          "points": [
+            27,
+            18,
+            17,
+            11,
+            14
+          ],
+          "note": "Baby-pink sleeves relate softly to wine over cool washed blue; pink is lighter rather than a second saturated red. The long inner is tucked beneath the free oversized maroon crew; visible full sleeves establish the preferred half-over-full construction, but exact sleeve clearance and added bulk are unknown. Smooth exposed cuffs add colour rather than an invented fabric texture.",
+          "version": "valet-fashion-v21-maroon-smooth-half",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led exact-composition assessment by Copilot / gpt-6.1-sol using both owner-supplied maroon product-reference views, the explicit same-material-as-dusky-blue statement and current owned construction facts. Component tuples and bottom-specific judgments are individually authored; assembly performs no colour-distance scoring or automatic layer bonus. Washed-blue and light-grey denims are straight fit. Unknown size, fibre, measurements, actual drape and layer clearance. Approximate #5e2437 wine palette is not calibrated dye. Photographic quick looks retain their original base fabric/cut, including legacy waffle in some templates, rather than proving exact smooth or rib construction. No body, accessories, backdrop or model quality is scored. Held recommendation rank0 preserves the old curated edit; rubric totals are not personal stars. No durable eligible personal rating or new dedicated editorial is asserted."
+        }
+      },
+      "navy-blue-long-sleeve--blue-jeans--owned-maroon-oversized-tee": {
+        "recommendation": {
+          "title": "Wine over navy blue oversized full sleeve / washed blue jeans",
+          "mood": "everyday",
+          "reason": "Deep navy sleeves repeat blue denim at a darker value around wine; dark upper fields and blue legs give a restrained three-depth study.",
+          "score": 0,
+          "status": "held",
+          "principle": "A reasoned wine-maroon colour hierarchy with the exact owned pieces and hem",
+          "focalPoint": "The maroon torso, with the stated sleeve and trouser contrast"
+        },
+        "assessment": {
+          "points": [
+            24,
+            16,
+            16,
+            11,
+            12
+          ],
+          "note": "Deep navy sleeves repeat blue denim at a darker value around wine; dark upper fields and blue legs give a restrained three-depth study. The long inner is tucked beneath the free oversized maroon crew; visible full sleeves establish the preferred half-over-full construction, but exact sleeve clearance and added bulk are unknown. Smooth exposed cuffs add colour rather than an invented fabric texture.",
+          "version": "valet-fashion-v21-maroon-smooth-half",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led exact-composition assessment by Copilot / gpt-6.1-sol using both owner-supplied maroon product-reference views, the explicit same-material-as-dusky-blue statement and current owned construction facts. Component tuples and bottom-specific judgments are individually authored; assembly performs no colour-distance scoring or automatic layer bonus. Washed-blue and light-grey denims are straight fit. Unknown size, fibre, measurements, actual drape and layer clearance. Approximate #5e2437 wine palette is not calibrated dye. Photographic quick looks retain their original base fabric/cut, including legacy waffle in some templates, rather than proving exact smooth or rib construction. No body, accessories, backdrop or model quality is scored. Held recommendation rank0 preserves the old curated edit; rubric totals are not personal stars. No durable eligible personal rating or new dedicated editorial is asserted."
+        }
+      },
+      "maroon-oversized-tee--black-cargos": {
+        "recommendation": {
+          "title": "Wine, untucked / black cargo trousers",
+          "mood": "everyday",
+          "reason": "Black cargo pockets ground the rich maroon field. The free oversized hem supports a relaxed utility outline, though two dark surfaces leave the waist boundary quiet.",
+          "score": 0,
+          "status": "held",
+          "principle": "A reasoned wine-maroon colour hierarchy with the exact owned pieces and hem",
+          "focalPoint": "The maroon torso, with the stated sleeve and trouser contrast"
+        },
+        "assessment": {
+          "points": [
+            27,
+            16,
+            18,
+            12,
+            14
+          ],
+          "note": "Black cargo pockets ground the rich maroon field. The free oversized hem supports a relaxed utility outline, though two dark surfaces leave the waist boundary quiet. The owner confirms smooth uniform material like the dusky-blue tee, not waffle. A round crew and broad dropped-shoulder half sleeves keep this a simple casual colour block.",
+          "version": "valet-fashion-v21-maroon-smooth-half",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led exact-composition assessment by Copilot / gpt-6.1-sol using both owner-supplied maroon product-reference views, the explicit same-material-as-dusky-blue statement and current owned construction facts. Component tuples and bottom-specific judgments are individually authored; assembly performs no colour-distance scoring or automatic layer bonus. Washed-blue and light-grey denims are straight fit. Unknown size, fibre, measurements, actual drape and layer clearance. Approximate #5e2437 wine palette is not calibrated dye. Photographic quick looks retain their original base fabric/cut, including legacy waffle in some templates, rather than proving exact smooth or rib construction. No body, accessories, backdrop or model quality is scored. Held recommendation rank0 preserves the old curated edit; rubric totals are not personal stars. No durable eligible personal rating or new dedicated editorial is asserted."
+        }
+      },
+      "maroon-oversized-tee--black-cargos--tucked": {
+        "recommendation": {
+          "title": "Wine, tucked / black cargo trousers",
+          "mood": "everyday",
+          "reason": "A tucked wine block exposes the black cargo waistband and its utility structure. The darker lower field supports one coloured focus, but the broad tee may bunch and the two dark values remain close.",
+          "score": 0,
+          "status": "held",
+          "principle": "A reasoned wine-maroon colour hierarchy with the exact owned pieces and hem",
+          "focalPoint": "The maroon torso, with the stated sleeve and trouser contrast"
+        },
+        "assessment": {
+          "points": [
+            27,
+            17,
+            16,
+            12,
+            13
+          ],
+          "note": "A tucked wine block exposes the black cargo waistband and its utility structure. The darker lower field supports one coloured focus, but the broad tee may bunch and the two dark values remain close. The owner confirms smooth uniform material like the dusky-blue tee, not waffle. A round crew and broad dropped-shoulder half sleeves keep this a simple casual colour block.",
+          "version": "valet-fashion-v21-maroon-smooth-half",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led exact-composition assessment by Copilot / gpt-6.1-sol using both owner-supplied maroon product-reference views, the explicit same-material-as-dusky-blue statement and current owned construction facts. Component tuples and bottom-specific judgments are individually authored; assembly performs no colour-distance scoring or automatic layer bonus. Washed-blue and light-grey denims are straight fit. Unknown size, fibre, measurements, actual drape and layer clearance. Approximate #5e2437 wine palette is not calibrated dye. Photographic quick looks retain their original base fabric/cut, including legacy waffle in some templates, rather than proving exact smooth or rib construction. No body, accessories, backdrop or model quality is scored. Held recommendation rank0 preserves the old curated edit; rubric totals are not personal stars. No durable eligible personal rating or new dedicated editorial is asserted."
+        }
+      },
+      "charcoal-tee--black-cargos--owned-maroon-oversized-tee": {
+        "recommendation": {
+          "title": "Wine over charcoal long sleeve / black cargo trousers",
+          "mood": "everyday",
+          "reason": "Black trousers continue a very dark base beneath wine and charcoal; pockets help, but sleeve-to-outer separation is weak.",
+          "score": 0,
+          "status": "held",
+          "principle": "A reasoned wine-maroon colour hierarchy with the exact owned pieces and hem",
+          "focalPoint": "The maroon torso, with the stated sleeve and trouser contrast"
+        },
+        "assessment": {
+          "points": [
+            24,
+            14,
+            17,
+            12,
+            12
+          ],
+          "note": "Black trousers continue a very dark base beneath wine and charcoal; pockets help, but sleeve-to-outer separation is weak. The long inner is tucked beneath the free oversized maroon crew; visible full sleeves establish the preferred half-over-full construction, but exact sleeve clearance and added bulk are unknown. Smooth exposed cuffs add colour rather than an invented fabric texture.",
+          "version": "valet-fashion-v21-maroon-smooth-half",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led exact-composition assessment by Copilot / gpt-6.1-sol using both owner-supplied maroon product-reference views, the explicit same-material-as-dusky-blue statement and current owned construction facts. Component tuples and bottom-specific judgments are individually authored; assembly performs no colour-distance scoring or automatic layer bonus. Washed-blue and light-grey denims are straight fit. Unknown size, fibre, measurements, actual drape and layer clearance. Approximate #5e2437 wine palette is not calibrated dye. Photographic quick looks retain their original base fabric/cut, including legacy waffle in some templates, rather than proving exact smooth or rib construction. No body, accessories, backdrop or model quality is scored. Held recommendation rank0 preserves the old curated edit; rubric totals are not personal stars. No durable eligible personal rating or new dedicated editorial is asserted."
+        }
+      },
+      "white-tee--black-cargos--owned-maroon-oversized-tee": {
+        "recommendation": {
+          "title": "Wine over cloud white long sleeve / black cargo trousers",
+          "mood": "everyday",
+          "reason": "White sleeves visibly bracket the wine torso and black cargos ground it, producing the strongest three-field hierarchy.",
+          "score": 0,
+          "status": "held",
+          "principle": "A reasoned wine-maroon colour hierarchy with the exact owned pieces and hem",
+          "focalPoint": "The maroon torso, with the stated sleeve and trouser contrast"
+        },
+        "assessment": {
+          "points": [
+            29,
+            19,
+            18,
+            12,
+            14
+          ],
+          "note": "White sleeves visibly bracket the wine torso and black cargos ground it, producing the strongest three-field hierarchy. The long inner is tucked beneath the free oversized maroon crew; visible full sleeves establish the preferred half-over-full construction, but exact sleeve clearance and added bulk are unknown. Smooth exposed cuffs add colour rather than an invented fabric texture.",
+          "version": "valet-fashion-v21-maroon-smooth-half",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led exact-composition assessment by Copilot / gpt-6.1-sol using both owner-supplied maroon product-reference views, the explicit same-material-as-dusky-blue statement and current owned construction facts. Component tuples and bottom-specific judgments are individually authored; assembly performs no colour-distance scoring or automatic layer bonus. Washed-blue and light-grey denims are straight fit. Unknown size, fibre, measurements, actual drape and layer clearance. Approximate #5e2437 wine palette is not calibrated dye. Photographic quick looks retain their original base fabric/cut, including legacy waffle in some templates, rather than proving exact smooth or rib construction. No body, accessories, backdrop or model quality is scored. Held recommendation rank0 preserves the old curated edit; rubric totals are not personal stars. No durable eligible personal rating or new dedicated editorial is asserted."
+        }
+      },
+      "sand-tee--black-cargos--owned-maroon-oversized-tee": {
+        "recommendation": {
+          "title": "Wine over sand long sleeve / black cargo trousers",
+          "mood": "everyday",
+          "reason": "Sand cuffs lift the dark wine/black composition and the cargo pockets provide quiet structure below.",
+          "score": 0,
+          "status": "held",
+          "principle": "A reasoned wine-maroon colour hierarchy with the exact owned pieces and hem",
+          "focalPoint": "The maroon torso, with the stated sleeve and trouser contrast"
+        },
+        "assessment": {
+          "points": [
+            28,
+            18,
+            18,
+            12,
+            14
+          ],
+          "note": "Sand cuffs lift the dark wine/black composition and the cargo pockets provide quiet structure below. The long inner is tucked beneath the free oversized maroon crew; visible full sleeves establish the preferred half-over-full construction, but exact sleeve clearance and added bulk are unknown. Smooth exposed cuffs add colour rather than an invented fabric texture.",
+          "version": "valet-fashion-v21-maroon-smooth-half",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led exact-composition assessment by Copilot / gpt-6.1-sol using both owner-supplied maroon product-reference views, the explicit same-material-as-dusky-blue statement and current owned construction facts. Component tuples and bottom-specific judgments are individually authored; assembly performs no colour-distance scoring or automatic layer bonus. Washed-blue and light-grey denims are straight fit. Unknown size, fibre, measurements, actual drape and layer clearance. Approximate #5e2437 wine palette is not calibrated dye. Photographic quick looks retain their original base fabric/cut, including legacy waffle in some templates, rather than proving exact smooth or rib construction. No body, accessories, backdrop or model quality is scored. Held recommendation rank0 preserves the old curated edit; rubric totals are not personal stars. No durable eligible personal rating or new dedicated editorial is asserted."
+        }
+      },
+      "lilac-tee--black-cargos--owned-maroon-oversized-tee": {
+        "recommendation": {
+          "title": "Wine over lilac long sleeve / black cargo trousers",
+          "mood": "everyday",
+          "reason": "Lilac sleeves make the darker wine feel deliberate rather than flat and black cargos suppress a third colour.",
+          "score": 0,
+          "status": "held",
+          "principle": "A reasoned wine-maroon colour hierarchy with the exact owned pieces and hem",
+          "focalPoint": "The maroon torso, with the stated sleeve and trouser contrast"
+        },
+        "assessment": {
+          "points": [
+            28,
+            19,
+            18,
+            12,
+            14
+          ],
+          "note": "Lilac sleeves make the darker wine feel deliberate rather than flat and black cargos suppress a third colour. The long inner is tucked beneath the free oversized maroon crew; visible full sleeves establish the preferred half-over-full construction, but exact sleeve clearance and added bulk are unknown. Smooth exposed cuffs add colour rather than an invented fabric texture.",
+          "version": "valet-fashion-v21-maroon-smooth-half",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led exact-composition assessment by Copilot / gpt-6.1-sol using both owner-supplied maroon product-reference views, the explicit same-material-as-dusky-blue statement and current owned construction facts. Component tuples and bottom-specific judgments are individually authored; assembly performs no colour-distance scoring or automatic layer bonus. Washed-blue and light-grey denims are straight fit. Unknown size, fibre, measurements, actual drape and layer clearance. Approximate #5e2437 wine palette is not calibrated dye. Photographic quick looks retain their original base fabric/cut, including legacy waffle in some templates, rather than proving exact smooth or rib construction. No body, accessories, backdrop or model quality is scored. Held recommendation rank0 preserves the old curated edit; rubric totals are not personal stars. No durable eligible personal rating or new dedicated editorial is asserted."
+        }
+      },
+      "red-tee--black-cargos--owned-maroon-oversized-tee": {
+        "recommendation": {
+          "title": "Wine over brick red long sleeve / black cargo trousers",
+          "mood": "everyday",
+          "reason": "Black cargos contain the red/wine tonal study; the red arms still compete with the intended dark-maroon centre.",
+          "score": 0,
+          "status": "held",
+          "principle": "A reasoned wine-maroon colour hierarchy with the exact owned pieces and hem",
+          "focalPoint": "The maroon torso, with the stated sleeve and trouser contrast"
+        },
+        "assessment": {
+          "points": [
+            25,
+            17,
+            17,
+            12,
+            13
+          ],
+          "note": "Black cargos contain the red/wine tonal study; the red arms still compete with the intended dark-maroon centre. The long inner is tucked beneath the free oversized maroon crew; visible full sleeves establish the preferred half-over-full construction, but exact sleeve clearance and added bulk are unknown. Smooth exposed cuffs add colour rather than an invented fabric texture.",
+          "version": "valet-fashion-v21-maroon-smooth-half",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led exact-composition assessment by Copilot / gpt-6.1-sol using both owner-supplied maroon product-reference views, the explicit same-material-as-dusky-blue statement and current owned construction facts. Component tuples and bottom-specific judgments are individually authored; assembly performs no colour-distance scoring or automatic layer bonus. Washed-blue and light-grey denims are straight fit. Unknown size, fibre, measurements, actual drape and layer clearance. Approximate #5e2437 wine palette is not calibrated dye. Photographic quick looks retain their original base fabric/cut, including legacy waffle in some templates, rather than proving exact smooth or rib construction. No body, accessories, backdrop or model quality is scored. Held recommendation rank0 preserves the old curated edit; rubric totals are not personal stars. No durable eligible personal rating or new dedicated editorial is asserted."
+        }
+      },
+      "brown-waffle--black-cargos--owned-maroon-oversized-tee": {
+        "recommendation": {
+          "title": "Wine over brown waffle long sleeve / black cargo trousers",
+          "mood": "everyday",
+          "reason": "Black cargo structure supports wine and cocoa waffle; their close dark values make visible sleeve texture carry the separation.",
+          "score": 0,
+          "status": "held",
+          "principle": "A reasoned wine-maroon colour hierarchy with the exact owned pieces and hem",
+          "focalPoint": "The maroon torso, with the stated sleeve and trouser contrast"
+        },
+        "assessment": {
+          "points": [
+            24,
+            15,
+            17,
+            12,
+            12
+          ],
+          "note": "Black cargo structure supports wine and cocoa waffle; their close dark values make visible sleeve texture carry the separation. The long inner is tucked beneath the free oversized maroon crew; visible full sleeves establish the preferred half-over-full construction, but exact sleeve clearance and added bulk are unknown. Only exposed waffle sleeves contribute texture; the outer hides most torso texture and the Henley placket.",
+          "version": "valet-fashion-v21-maroon-smooth-half",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led exact-composition assessment by Copilot / gpt-6.1-sol using both owner-supplied maroon product-reference views, the explicit same-material-as-dusky-blue statement and current owned construction facts. Component tuples and bottom-specific judgments are individually authored; assembly performs no colour-distance scoring or automatic layer bonus. Washed-blue and light-grey denims are straight fit. Unknown size, fibre, measurements, actual drape and layer clearance. Approximate #5e2437 wine palette is not calibrated dye. Photographic quick looks retain their original base fabric/cut, including legacy waffle in some templates, rather than proving exact smooth or rib construction. No body, accessories, backdrop or model quality is scored. Held recommendation rank0 preserves the old curated edit; rubric totals are not personal stars. No durable eligible personal rating or new dedicated editorial is asserted."
+        }
+      },
+      "black-henley--black-cargos--owned-maroon-oversized-tee": {
+        "recommendation": {
+          "title": "Wine over black smooth henley / black cargo trousers",
+          "mood": "everyday",
+          "reason": "Black arms repeat the cargos around a wine torso. The repeated neutral is coherent, but a very dark palette needs the colour difference to remain legible.",
+          "score": 0,
+          "status": "held",
+          "principle": "A reasoned wine-maroon colour hierarchy with the exact owned pieces and hem",
+          "focalPoint": "The maroon torso, with the stated sleeve and trouser contrast"
+        },
+        "assessment": {
+          "points": [
+            25,
+            15,
+            17,
+            12,
+            13
+          ],
+          "note": "Black arms repeat the cargos around a wine torso. The repeated neutral is coherent, but a very dark palette needs the colour difference to remain legible. The long inner is tucked beneath the free oversized maroon crew; visible full sleeves establish the preferred half-over-full construction, but exact sleeve clearance and added bulk are unknown. The owned inner is smooth, not waffle; its button placket is mostly hidden.",
+          "version": "valet-fashion-v21-maroon-smooth-half",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led exact-composition assessment by Copilot / gpt-6.1-sol using both owner-supplied maroon product-reference views, the explicit same-material-as-dusky-blue statement and current owned construction facts. Component tuples and bottom-specific judgments are individually authored; assembly performs no colour-distance scoring or automatic layer bonus. Washed-blue and light-grey denims are straight fit. Unknown size, fibre, measurements, actual drape and layer clearance. Approximate #5e2437 wine palette is not calibrated dye. Photographic quick looks retain their original base fabric/cut, including legacy waffle in some templates, rather than proving exact smooth or rib construction. No body, accessories, backdrop or model quality is scored. Held recommendation rank0 preserves the old curated edit; rubric totals are not personal stars. No durable eligible personal rating or new dedicated editorial is asserted."
+        }
+      },
+      "maroon-henley--black-cargos--owned-maroon-oversized-tee": {
+        "recommendation": {
+          "title": "Wine over maroon smooth henley / black cargo trousers",
+          "mood": "everyday",
+          "reason": "A near-continuous wine upper field sits on black cargos. It is an intentional tonal option, but smooth same-colour layering adds bulk without a strong sleeve distinction.",
+          "score": 0,
+          "status": "held",
+          "principle": "A reasoned wine-maroon colour hierarchy with the exact owned pieces and hem",
+          "focalPoint": "The maroon torso, with the stated sleeve and trouser contrast"
+        },
+        "assessment": {
+          "points": [
+            25,
+            15,
+            16,
+            12,
+            12
+          ],
+          "note": "A near-continuous wine upper field sits on black cargos. It is an intentional tonal option, but smooth same-colour layering adds bulk without a strong sleeve distinction. The long inner is tucked beneath the free oversized maroon crew; visible full sleeves establish the preferred half-over-full construction, but exact sleeve clearance and added bulk are unknown. The owned inner is smooth, not waffle; its button placket is mostly hidden.",
+          "version": "valet-fashion-v21-maroon-smooth-half",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led exact-composition assessment by Copilot / gpt-6.1-sol using both owner-supplied maroon product-reference views, the explicit same-material-as-dusky-blue statement and current owned construction facts. Component tuples and bottom-specific judgments are individually authored; assembly performs no colour-distance scoring or automatic layer bonus. Washed-blue and light-grey denims are straight fit. Unknown size, fibre, measurements, actual drape and layer clearance. Approximate #5e2437 wine palette is not calibrated dye. Photographic quick looks retain their original base fabric/cut, including legacy waffle in some templates, rather than proving exact smooth or rib construction. No body, accessories, backdrop or model quality is scored. Held recommendation rank0 preserves the old curated edit; rubric totals are not personal stars. No durable eligible personal rating or new dedicated editorial is asserted."
+        }
+      },
+      "green-henley--black-cargos--owned-maroon-oversized-tee": {
+        "recommendation": {
+          "title": "Wine over green smooth henley / black cargo trousers",
+          "mood": "everyday",
+          "reason": "Black trousers quieten the deep wine/forest-green contrast; dark sleeve values restrain its festive association but also reduce separation.",
+          "score": 0,
+          "status": "held",
+          "principle": "A reasoned wine-maroon colour hierarchy with the exact owned pieces and hem",
+          "focalPoint": "The maroon torso, with the stated sleeve and trouser contrast"
+        },
+        "assessment": {
+          "points": [
+            26,
+            16,
+            17,
+            12,
+            13
+          ],
+          "note": "Black trousers quieten the deep wine/forest-green contrast; dark sleeve values restrain its festive association but also reduce separation. The long inner is tucked beneath the free oversized maroon crew; visible full sleeves establish the preferred half-over-full construction, but exact sleeve clearance and added bulk are unknown. The owned inner is smooth, not waffle; its button placket is mostly hidden.",
+          "version": "valet-fashion-v21-maroon-smooth-half",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led exact-composition assessment by Copilot / gpt-6.1-sol using both owner-supplied maroon product-reference views, the explicit same-material-as-dusky-blue statement and current owned construction facts. Component tuples and bottom-specific judgments are individually authored; assembly performs no colour-distance scoring or automatic layer bonus. Washed-blue and light-grey denims are straight fit. Unknown size, fibre, measurements, actual drape and layer clearance. Approximate #5e2437 wine palette is not calibrated dye. Photographic quick looks retain their original base fabric/cut, including legacy waffle in some templates, rather than proving exact smooth or rib construction. No body, accessories, backdrop or model quality is scored. Held recommendation rank0 preserves the old curated edit; rubric totals are not personal stars. No durable eligible personal rating or new dedicated editorial is asserted."
+        }
+      },
+      "white-henley--black-cargos--owned-maroon-oversized-tee": {
+        "recommendation": {
+          "title": "Wine over white smooth henley / black cargo trousers",
+          "mood": "everyday",
+          "reason": "Off-white arms, wine torso and black cargo structure give a graphic hierarchy; largely hidden Henley buttons do not raise the score.",
+          "score": 0,
+          "status": "held",
+          "principle": "A reasoned wine-maroon colour hierarchy with the exact owned pieces and hem",
+          "focalPoint": "The maroon torso, with the stated sleeve and trouser contrast"
+        },
+        "assessment": {
+          "points": [
+            29,
+            19,
+            18,
+            12,
+            14
+          ],
+          "note": "Off-white arms, wine torso and black cargo structure give a graphic hierarchy; largely hidden Henley buttons do not raise the score. The long inner is tucked beneath the free oversized maroon crew; visible full sleeves establish the preferred half-over-full construction, but exact sleeve clearance and added bulk are unknown. The owned inner is smooth, not waffle; its button placket is mostly hidden.",
+          "version": "valet-fashion-v21-maroon-smooth-half",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led exact-composition assessment by Copilot / gpt-6.1-sol using both owner-supplied maroon product-reference views, the explicit same-material-as-dusky-blue statement and current owned construction facts. Component tuples and bottom-specific judgments are individually authored; assembly performs no colour-distance scoring or automatic layer bonus. Washed-blue and light-grey denims are straight fit. Unknown size, fibre, measurements, actual drape and layer clearance. Approximate #5e2437 wine palette is not calibrated dye. Photographic quick looks retain their original base fabric/cut, including legacy waffle in some templates, rather than proving exact smooth or rib construction. No body, accessories, backdrop or model quality is scored. Held recommendation rank0 preserves the old curated edit; rubric totals are not personal stars. No durable eligible personal rating or new dedicated editorial is asserted."
+        }
+      },
+      "grey-ribbed--black-cargos--owned-maroon-oversized-tee": {
+        "recommendation": {
+          "title": "Wine over grey-white ribbed long sleeve / black cargo trousers",
+          "mood": "everyday",
+          "reason": "Silver rib sleeves sharply separate from wine and black cargos. Visible ribs add a modest surface role instead of an automatic texture bonus.",
+          "score": 0,
+          "status": "held",
+          "principle": "A reasoned wine-maroon colour hierarchy with the exact owned pieces and hem",
+          "focalPoint": "The maroon torso, with the stated sleeve and trouser contrast"
+        },
+        "assessment": {
+          "points": [
+            28,
+            19,
+            18,
+            13,
+            14
+          ],
+          "note": "Silver rib sleeves sharply separate from wine and black cargos. Visible ribs add a modest surface role instead of an automatic texture bonus. The long inner is tucked beneath the free oversized maroon crew; visible full sleeves establish the preferred half-over-full construction, but exact sleeve clearance and added bulk are unknown. Only the exposed sleeve ribs contribute; the smooth outer hides most of the ribbed torso.",
+          "version": "valet-fashion-v21-maroon-smooth-half",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led exact-composition assessment by Copilot / gpt-6.1-sol using both owner-supplied maroon product-reference views, the explicit same-material-as-dusky-blue statement and current owned construction facts. Component tuples and bottom-specific judgments are individually authored; assembly performs no colour-distance scoring or automatic layer bonus. Washed-blue and light-grey denims are straight fit. Unknown size, fibre, measurements, actual drape and layer clearance. Approximate #5e2437 wine palette is not calibrated dye. Photographic quick looks retain their original base fabric/cut, including legacy waffle in some templates, rather than proving exact smooth or rib construction. No body, accessories, backdrop or model quality is scored. Held recommendation rank0 preserves the old curated edit; rubric totals are not personal stars. No durable eligible personal rating or new dedicated editorial is asserted."
+        }
+      },
+      "light-blue-long-sleeve--black-cargos--owned-maroon-oversized-tee": {
+        "recommendation": {
+          "title": "Wine over light blue smooth long sleeve / black cargo trousers",
+          "mood": "everyday",
+          "reason": "Pale sky-blue sleeves lift wine against black cargos, with the neutral lower field keeping warm/cool contrast focused.",
+          "score": 0,
+          "status": "held",
+          "principle": "A reasoned wine-maroon colour hierarchy with the exact owned pieces and hem",
+          "focalPoint": "The maroon torso, with the stated sleeve and trouser contrast"
+        },
+        "assessment": {
+          "points": [
+            27,
+            19,
+            18,
+            12,
+            14
+          ],
+          "note": "Pale sky-blue sleeves lift wine against black cargos, with the neutral lower field keeping warm/cool contrast focused. The long inner is tucked beneath the free oversized maroon crew; visible full sleeves establish the preferred half-over-full construction, but exact sleeve clearance and added bulk are unknown. Smooth exposed cuffs add colour rather than an invented fabric texture.",
+          "version": "valet-fashion-v21-maroon-smooth-half",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led exact-composition assessment by Copilot / gpt-6.1-sol using both owner-supplied maroon product-reference views, the explicit same-material-as-dusky-blue statement and current owned construction facts. Component tuples and bottom-specific judgments are individually authored; assembly performs no colour-distance scoring or automatic layer bonus. Washed-blue and light-grey denims are straight fit. Unknown size, fibre, measurements, actual drape and layer clearance. Approximate #5e2437 wine palette is not calibrated dye. Photographic quick looks retain their original base fabric/cut, including legacy waffle in some templates, rather than proving exact smooth or rib construction. No body, accessories, backdrop or model quality is scored. Held recommendation rank0 preserves the old curated edit; rubric totals are not personal stars. No durable eligible personal rating or new dedicated editorial is asserted."
+        }
+      },
+      "camel-ribbed--black-cargos--owned-maroon-oversized-tee": {
+        "recommendation": {
+          "title": "Wine over camel ribbed full sleeve / black cargo trousers",
+          "mood": "everyday",
+          "reason": "Light camel ribs lift wine over black utility trousers, separating both sleeves and torso without a bright competing hue.",
+          "score": 0,
+          "status": "held",
+          "principle": "A reasoned wine-maroon colour hierarchy with the exact owned pieces and hem",
+          "focalPoint": "The maroon torso, with the stated sleeve and trouser contrast"
+        },
+        "assessment": {
+          "points": [
+            28,
+            19,
+            18,
+            13,
+            14
+          ],
+          "note": "Light camel ribs lift wine over black utility trousers, separating both sleeves and torso without a bright competing hue. The long inner is tucked beneath the free oversized maroon crew; visible full sleeves establish the preferred half-over-full construction, but exact sleeve clearance and added bulk are unknown. Only the exposed sleeve ribs contribute; the smooth outer hides most of the ribbed torso.",
+          "version": "valet-fashion-v21-maroon-smooth-half",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led exact-composition assessment by Copilot / gpt-6.1-sol using both owner-supplied maroon product-reference views, the explicit same-material-as-dusky-blue statement and current owned construction facts. Component tuples and bottom-specific judgments are individually authored; assembly performs no colour-distance scoring or automatic layer bonus. Washed-blue and light-grey denims are straight fit. Unknown size, fibre, measurements, actual drape and layer clearance. Approximate #5e2437 wine palette is not calibrated dye. Photographic quick looks retain their original base fabric/cut, including legacy waffle in some templates, rather than proving exact smooth or rib construction. No body, accessories, backdrop or model quality is scored. Held recommendation rank0 preserves the old curated edit; rubric totals are not personal stars. No durable eligible personal rating or new dedicated editorial is asserted."
+        }
+      },
+      "charcoal-ribbed--black-cargos--owned-maroon-oversized-tee": {
+        "recommendation": {
+          "title": "Wine over charcoal ribbed full sleeve / black cargo trousers",
+          "mood": "everyday",
+          "reason": "Charcoal rib arms and black cargo pockets frame wine through detail rather than strong value contrast.",
+          "score": 0,
+          "status": "held",
+          "principle": "A reasoned wine-maroon colour hierarchy with the exact owned pieces and hem",
+          "focalPoint": "The maroon torso, with the stated sleeve and trouser contrast"
+        },
+        "assessment": {
+          "points": [
+            25,
+            15,
+            17,
+            13,
+            13
+          ],
+          "note": "Charcoal rib arms and black cargo pockets frame wine through detail rather than strong value contrast. The long inner is tucked beneath the free oversized maroon crew; visible full sleeves establish the preferred half-over-full construction, but exact sleeve clearance and added bulk are unknown. Only the exposed sleeve ribs contribute; the smooth outer hides most of the ribbed torso.",
+          "version": "valet-fashion-v21-maroon-smooth-half",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led exact-composition assessment by Copilot / gpt-6.1-sol using both owner-supplied maroon product-reference views, the explicit same-material-as-dusky-blue statement and current owned construction facts. Component tuples and bottom-specific judgments are individually authored; assembly performs no colour-distance scoring or automatic layer bonus. Washed-blue and light-grey denims are straight fit. Unknown size, fibre, measurements, actual drape and layer clearance. Approximate #5e2437 wine palette is not calibrated dye. Photographic quick looks retain their original base fabric/cut, including legacy waffle in some templates, rather than proving exact smooth or rib construction. No body, accessories, backdrop or model quality is scored. Held recommendation rank0 preserves the old curated edit; rubric totals are not personal stars. No durable eligible personal rating or new dedicated editorial is asserted."
+        }
+      },
+      "olive-green-ribbed--black-cargos--owned-maroon-oversized-tee": {
+        "recommendation": {
+          "title": "Wine over olive green ribbed full sleeve / black cargo trousers",
+          "mood": "everyday",
+          "reason": "Black cargo structure grounds wine and olive ribs. Sleeve texture helps separate the two dark coloured fields.",
+          "score": 0,
+          "status": "held",
+          "principle": "A reasoned wine-maroon colour hierarchy with the exact owned pieces and hem",
+          "focalPoint": "The maroon torso, with the stated sleeve and trouser contrast"
+        },
+        "assessment": {
+          "points": [
+            26,
+            16,
+            17,
+            13,
+            13
+          ],
+          "note": "Black cargo structure grounds wine and olive ribs. Sleeve texture helps separate the two dark coloured fields. The long inner is tucked beneath the free oversized maroon crew; visible full sleeves establish the preferred half-over-full construction, but exact sleeve clearance and added bulk are unknown. Only the exposed sleeve ribs contribute; the smooth outer hides most of the ribbed torso.",
+          "version": "valet-fashion-v21-maroon-smooth-half",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led exact-composition assessment by Copilot / gpt-6.1-sol using both owner-supplied maroon product-reference views, the explicit same-material-as-dusky-blue statement and current owned construction facts. Component tuples and bottom-specific judgments are individually authored; assembly performs no colour-distance scoring or automatic layer bonus. Washed-blue and light-grey denims are straight fit. Unknown size, fibre, measurements, actual drape and layer clearance. Approximate #5e2437 wine palette is not calibrated dye. Photographic quick looks retain their original base fabric/cut, including legacy waffle in some templates, rather than proving exact smooth or rib construction. No body, accessories, backdrop or model quality is scored. Held recommendation rank0 preserves the old curated edit; rubric totals are not personal stars. No durable eligible personal rating or new dedicated editorial is asserted."
+        }
+      },
+      "baby-pink-long-sleeve--black-cargos--owned-maroon-oversized-tee": {
+        "recommendation": {
+          "title": "Wine over baby pink oversized full sleeve / black cargo trousers",
+          "mood": "everyday",
+          "reason": "Black cargos contain a deliberate pink-to-wine progression. Pale sleeves clearly outline the dark outer without becoming a separate vivid accent.",
+          "score": 0,
+          "status": "held",
+          "principle": "A reasoned wine-maroon colour hierarchy with the exact owned pieces and hem",
+          "focalPoint": "The maroon torso, with the stated sleeve and trouser contrast"
+        },
+        "assessment": {
+          "points": [
+            29,
+            19,
+            18,
+            12,
+            14
+          ],
+          "note": "Black cargos contain a deliberate pink-to-wine progression. Pale sleeves clearly outline the dark outer without becoming a separate vivid accent. The long inner is tucked beneath the free oversized maroon crew; visible full sleeves establish the preferred half-over-full construction, but exact sleeve clearance and added bulk are unknown. Smooth exposed cuffs add colour rather than an invented fabric texture.",
+          "version": "valet-fashion-v21-maroon-smooth-half",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led exact-composition assessment by Copilot / gpt-6.1-sol using both owner-supplied maroon product-reference views, the explicit same-material-as-dusky-blue statement and current owned construction facts. Component tuples and bottom-specific judgments are individually authored; assembly performs no colour-distance scoring or automatic layer bonus. Washed-blue and light-grey denims are straight fit. Unknown size, fibre, measurements, actual drape and layer clearance. Approximate #5e2437 wine palette is not calibrated dye. Photographic quick looks retain their original base fabric/cut, including legacy waffle in some templates, rather than proving exact smooth or rib construction. No body, accessories, backdrop or model quality is scored. Held recommendation rank0 preserves the old curated edit; rubric totals are not personal stars. No durable eligible personal rating or new dedicated editorial is asserted."
+        }
+      },
+      "navy-blue-long-sleeve--black-cargos--owned-maroon-oversized-tee": {
+        "recommendation": {
+          "title": "Wine over navy blue oversized full sleeve / black cargo trousers",
+          "mood": "everyday",
+          "reason": "Deep navy, wine and black cargos form a close dark palette; sleeve length is readable but colour separation is limited.",
+          "score": 0,
+          "status": "held",
+          "principle": "A reasoned wine-maroon colour hierarchy with the exact owned pieces and hem",
+          "focalPoint": "The maroon torso, with the stated sleeve and trouser contrast"
+        },
+        "assessment": {
+          "points": [
+            24,
+            14,
+            17,
+            12,
+            12
+          ],
+          "note": "Deep navy, wine and black cargos form a close dark palette; sleeve length is readable but colour separation is limited. The long inner is tucked beneath the free oversized maroon crew; visible full sleeves establish the preferred half-over-full construction, but exact sleeve clearance and added bulk are unknown. Smooth exposed cuffs add colour rather than an invented fabric texture.",
+          "version": "valet-fashion-v21-maroon-smooth-half",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led exact-composition assessment by Copilot / gpt-6.1-sol using both owner-supplied maroon product-reference views, the explicit same-material-as-dusky-blue statement and current owned construction facts. Component tuples and bottom-specific judgments are individually authored; assembly performs no colour-distance scoring or automatic layer bonus. Washed-blue and light-grey denims are straight fit. Unknown size, fibre, measurements, actual drape and layer clearance. Approximate #5e2437 wine palette is not calibrated dye. Photographic quick looks retain their original base fabric/cut, including legacy waffle in some templates, rather than proving exact smooth or rib construction. No body, accessories, backdrop or model quality is scored. Held recommendation rank0 preserves the old curated edit; rubric totals are not personal stars. No durable eligible personal rating or new dedicated editorial is asserted."
+        }
+      },
+      "maroon-oversized-tee--deep-charcoal-cargos": {
+        "recommendation": {
+          "title": "Wine, untucked / deep charcoal cargo trousers",
+          "mood": "everyday",
+          "reason": "Charcoal is lighter than black but remains close to deep wine. Utility pockets provide structure under the loose smooth top; subdued value separation limits the focal clarity.",
+          "score": 0,
+          "status": "held",
+          "principle": "A reasoned wine-maroon colour hierarchy with the exact owned pieces and hem",
+          "focalPoint": "The maroon torso, with the stated sleeve and trouser contrast"
+        },
+        "assessment": {
+          "points": [
+            25,
+            15,
+            17,
+            12,
+            12
+          ],
+          "note": "Charcoal is lighter than black but remains close to deep wine. Utility pockets provide structure under the loose smooth top; subdued value separation limits the focal clarity. The owner confirms smooth uniform material like the dusky-blue tee, not waffle. A round crew and broad dropped-shoulder half sleeves keep this a simple casual colour block.",
+          "version": "valet-fashion-v21-maroon-smooth-half",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led exact-composition assessment by Copilot / gpt-6.1-sol using both owner-supplied maroon product-reference views, the explicit same-material-as-dusky-blue statement and current owned construction facts. Component tuples and bottom-specific judgments are individually authored; assembly performs no colour-distance scoring or automatic layer bonus. Washed-blue and light-grey denims are straight fit. Unknown size, fibre, measurements, actual drape and layer clearance. Approximate #5e2437 wine palette is not calibrated dye. Photographic quick looks retain their original base fabric/cut, including legacy waffle in some templates, rather than proving exact smooth or rib construction. No body, accessories, backdrop or model quality is scored. Held recommendation rank0 preserves the old curated edit; rubric totals are not personal stars. No durable eligible personal rating or new dedicated editorial is asserted."
+        }
+      },
+      "maroon-oversized-tee--deep-charcoal-cargos--tucked": {
+        "recommendation": {
+          "title": "Wine, tucked / deep charcoal cargo trousers",
+          "mood": "everyday",
+          "reason": "An exposed charcoal waistband gives the restrained burgundy/grey composition a boundary. Smooth colour fields still have modest contrast, and tucking the generous cut creates an unresolved bulk tradeoff.",
+          "score": 0,
+          "status": "held",
+          "principle": "A reasoned wine-maroon colour hierarchy with the exact owned pieces and hem",
+          "focalPoint": "The maroon torso, with the stated sleeve and trouser contrast"
+        },
+        "assessment": {
+          "points": [
+            25,
+            16,
+            15,
+            12,
+            11
+          ],
+          "note": "An exposed charcoal waistband gives the restrained burgundy/grey composition a boundary. Smooth colour fields still have modest contrast, and tucking the generous cut creates an unresolved bulk tradeoff. The owner confirms smooth uniform material like the dusky-blue tee, not waffle. A round crew and broad dropped-shoulder half sleeves keep this a simple casual colour block.",
+          "version": "valet-fashion-v21-maroon-smooth-half",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led exact-composition assessment by Copilot / gpt-6.1-sol using both owner-supplied maroon product-reference views, the explicit same-material-as-dusky-blue statement and current owned construction facts. Component tuples and bottom-specific judgments are individually authored; assembly performs no colour-distance scoring or automatic layer bonus. Washed-blue and light-grey denims are straight fit. Unknown size, fibre, measurements, actual drape and layer clearance. Approximate #5e2437 wine palette is not calibrated dye. Photographic quick looks retain their original base fabric/cut, including legacy waffle in some templates, rather than proving exact smooth or rib construction. No body, accessories, backdrop or model quality is scored. Held recommendation rank0 preserves the old curated edit; rubric totals are not personal stars. No durable eligible personal rating or new dedicated editorial is asserted."
+        }
+      },
+      "charcoal-tee--deep-charcoal-cargos--owned-maroon-oversized-tee": {
+        "recommendation": {
+          "title": "Wine over charcoal long sleeve / deep charcoal cargo trousers",
+          "mood": "everyday",
+          "reason": "Charcoal sleeves echo the charcoal cargos and bracket the wine torso; the repeated grey is intentional but value changes are modest.",
+          "score": 0,
+          "status": "held",
+          "principle": "A reasoned wine-maroon colour hierarchy with the exact owned pieces and hem",
+          "focalPoint": "The maroon torso, with the stated sleeve and trouser contrast"
+        },
+        "assessment": {
+          "points": [
+            24,
+            14,
+            17,
+            12,
+            11
+          ],
+          "note": "Charcoal sleeves echo the charcoal cargos and bracket the wine torso; the repeated grey is intentional but value changes are modest. The long inner is tucked beneath the free oversized maroon crew; visible full sleeves establish the preferred half-over-full construction, but exact sleeve clearance and added bulk are unknown. Smooth exposed cuffs add colour rather than an invented fabric texture.",
+          "version": "valet-fashion-v21-maroon-smooth-half",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led exact-composition assessment by Copilot / gpt-6.1-sol using both owner-supplied maroon product-reference views, the explicit same-material-as-dusky-blue statement and current owned construction facts. Component tuples and bottom-specific judgments are individually authored; assembly performs no colour-distance scoring or automatic layer bonus. Washed-blue and light-grey denims are straight fit. Unknown size, fibre, measurements, actual drape and layer clearance. Approximate #5e2437 wine palette is not calibrated dye. Photographic quick looks retain their original base fabric/cut, including legacy waffle in some templates, rather than proving exact smooth or rib construction. No body, accessories, backdrop or model quality is scored. Held recommendation rank0 preserves the old curated edit; rubric totals are not personal stars. No durable eligible personal rating or new dedicated editorial is asserted."
+        }
+      },
+      "white-tee--deep-charcoal-cargos--owned-maroon-oversized-tee": {
+        "recommendation": {
+          "title": "Wine over cloud white long sleeve / deep charcoal cargo trousers",
+          "mood": "everyday",
+          "reason": "White cuffs separate clearly from wine while charcoal cargo structure supports the dark centre without matching it exactly.",
+          "score": 0,
+          "status": "held",
+          "principle": "A reasoned wine-maroon colour hierarchy with the exact owned pieces and hem",
+          "focalPoint": "The maroon torso, with the stated sleeve and trouser contrast"
+        },
+        "assessment": {
+          "points": [
+            28,
+            19,
+            18,
+            12,
+            13
+          ],
+          "note": "White cuffs separate clearly from wine while charcoal cargo structure supports the dark centre without matching it exactly. The long inner is tucked beneath the free oversized maroon crew; visible full sleeves establish the preferred half-over-full construction, but exact sleeve clearance and added bulk are unknown. Smooth exposed cuffs add colour rather than an invented fabric texture.",
+          "version": "valet-fashion-v21-maroon-smooth-half",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led exact-composition assessment by Copilot / gpt-6.1-sol using both owner-supplied maroon product-reference views, the explicit same-material-as-dusky-blue statement and current owned construction facts. Component tuples and bottom-specific judgments are individually authored; assembly performs no colour-distance scoring or automatic layer bonus. Washed-blue and light-grey denims are straight fit. Unknown size, fibre, measurements, actual drape and layer clearance. Approximate #5e2437 wine palette is not calibrated dye. Photographic quick looks retain their original base fabric/cut, including legacy waffle in some templates, rather than proving exact smooth or rib construction. No body, accessories, backdrop or model quality is scored. Held recommendation rank0 preserves the old curated edit; rubric totals are not personal stars. No durable eligible personal rating or new dedicated editorial is asserted."
+        }
+      },
+      "sand-tee--deep-charcoal-cargos--owned-maroon-oversized-tee": {
+        "recommendation": {
+          "title": "Wine over sand long sleeve / deep charcoal cargo trousers",
+          "mood": "everyday",
+          "reason": "Sand arms brighten close wine and charcoal values, while the neutral lower field avoids another hue.",
+          "score": 0,
+          "status": "held",
+          "principle": "A reasoned wine-maroon colour hierarchy with the exact owned pieces and hem",
+          "focalPoint": "The maroon torso, with the stated sleeve and trouser contrast"
+        },
+        "assessment": {
+          "points": [
+            26,
+            17,
+            17,
+            12,
+            13
+          ],
+          "note": "Sand arms brighten close wine and charcoal values, while the neutral lower field avoids another hue. The long inner is tucked beneath the free oversized maroon crew; visible full sleeves establish the preferred half-over-full construction, but exact sleeve clearance and added bulk are unknown. Smooth exposed cuffs add colour rather than an invented fabric texture.",
+          "version": "valet-fashion-v21-maroon-smooth-half",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led exact-composition assessment by Copilot / gpt-6.1-sol using both owner-supplied maroon product-reference views, the explicit same-material-as-dusky-blue statement and current owned construction facts. Component tuples and bottom-specific judgments are individually authored; assembly performs no colour-distance scoring or automatic layer bonus. Washed-blue and light-grey denims are straight fit. Unknown size, fibre, measurements, actual drape and layer clearance. Approximate #5e2437 wine palette is not calibrated dye. Photographic quick looks retain their original base fabric/cut, including legacy waffle in some templates, rather than proving exact smooth or rib construction. No body, accessories, backdrop or model quality is scored. Held recommendation rank0 preserves the old curated edit; rubric totals are not personal stars. No durable eligible personal rating or new dedicated editorial is asserted."
+        }
+      },
+      "lilac-tee--deep-charcoal-cargos--owned-maroon-oversized-tee": {
+        "recommendation": {
+          "title": "Wine over lilac long sleeve / deep charcoal cargo trousers",
+          "mood": "everyday",
+          "reason": "Charcoal grounds the wine/lilac family relationship, but the dark torso and trousers retain a quiet boundary.",
+          "score": 0,
+          "status": "held",
+          "principle": "A reasoned wine-maroon colour hierarchy with the exact owned pieces and hem",
+          "focalPoint": "The maroon torso, with the stated sleeve and trouser contrast"
+        },
+        "assessment": {
+          "points": [
+            26,
+            17,
+            17,
+            12,
+            13
+          ],
+          "note": "Charcoal grounds the wine/lilac family relationship, but the dark torso and trousers retain a quiet boundary. The long inner is tucked beneath the free oversized maroon crew; visible full sleeves establish the preferred half-over-full construction, but exact sleeve clearance and added bulk are unknown. Smooth exposed cuffs add colour rather than an invented fabric texture.",
+          "version": "valet-fashion-v21-maroon-smooth-half",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led exact-composition assessment by Copilot / gpt-6.1-sol using both owner-supplied maroon product-reference views, the explicit same-material-as-dusky-blue statement and current owned construction facts. Component tuples and bottom-specific judgments are individually authored; assembly performs no colour-distance scoring or automatic layer bonus. Washed-blue and light-grey denims are straight fit. Unknown size, fibre, measurements, actual drape and layer clearance. Approximate #5e2437 wine palette is not calibrated dye. Photographic quick looks retain their original base fabric/cut, including legacy waffle in some templates, rather than proving exact smooth or rib construction. No body, accessories, backdrop or model quality is scored. Held recommendation rank0 preserves the old curated edit; rubric totals are not personal stars. No durable eligible personal rating or new dedicated editorial is asserted."
+        }
+      },
+      "red-tee--deep-charcoal-cargos--owned-maroon-oversized-tee": {
+        "recommendation": {
+          "title": "Wine over brick red long sleeve / deep charcoal cargo trousers",
+          "mood": "everyday",
+          "reason": "Charcoal pockets support the two reds but do not resolve which upper colour should lead.",
+          "score": 0,
+          "status": "held",
+          "principle": "A reasoned wine-maroon colour hierarchy with the exact owned pieces and hem",
+          "focalPoint": "The maroon torso, with the stated sleeve and trouser contrast"
+        },
+        "assessment": {
+          "points": [
+            24,
+            16,
+            16,
+            12,
+            12
+          ],
+          "note": "Charcoal pockets support the two reds but do not resolve which upper colour should lead. The long inner is tucked beneath the free oversized maroon crew; visible full sleeves establish the preferred half-over-full construction, but exact sleeve clearance and added bulk are unknown. Smooth exposed cuffs add colour rather than an invented fabric texture.",
+          "version": "valet-fashion-v21-maroon-smooth-half",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led exact-composition assessment by Copilot / gpt-6.1-sol using both owner-supplied maroon product-reference views, the explicit same-material-as-dusky-blue statement and current owned construction facts. Component tuples and bottom-specific judgments are individually authored; assembly performs no colour-distance scoring or automatic layer bonus. Washed-blue and light-grey denims are straight fit. Unknown size, fibre, measurements, actual drape and layer clearance. Approximate #5e2437 wine palette is not calibrated dye. Photographic quick looks retain their original base fabric/cut, including legacy waffle in some templates, rather than proving exact smooth or rib construction. No body, accessories, backdrop or model quality is scored. Held recommendation rank0 preserves the old curated edit; rubric totals are not personal stars. No durable eligible personal rating or new dedicated editorial is asserted."
+        }
+      },
+      "brown-waffle--deep-charcoal-cargos--owned-maroon-oversized-tee": {
+        "recommendation": {
+          "title": "Wine over brown waffle long sleeve / deep charcoal cargo trousers",
+          "mood": "everyday",
+          "reason": "Charcoal cargos add another dark neutral beneath wine and cocoa; exposed waffle prevents complete flatness but the hierarchy remains subdued.",
+          "score": 0,
+          "status": "held",
+          "principle": "A reasoned wine-maroon colour hierarchy with the exact owned pieces and hem",
+          "focalPoint": "The maroon torso, with the stated sleeve and trouser contrast"
+        },
+        "assessment": {
+          "points": [
+            23,
+            14,
+            16,
+            12,
+            11
+          ],
+          "note": "Charcoal cargos add another dark neutral beneath wine and cocoa; exposed waffle prevents complete flatness but the hierarchy remains subdued. The long inner is tucked beneath the free oversized maroon crew; visible full sleeves establish the preferred half-over-full construction, but exact sleeve clearance and added bulk are unknown. Only exposed waffle sleeves contribute texture; the outer hides most torso texture and the Henley placket.",
+          "version": "valet-fashion-v21-maroon-smooth-half",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led exact-composition assessment by Copilot / gpt-6.1-sol using both owner-supplied maroon product-reference views, the explicit same-material-as-dusky-blue statement and current owned construction facts. Component tuples and bottom-specific judgments are individually authored; assembly performs no colour-distance scoring or automatic layer bonus. Washed-blue and light-grey denims are straight fit. Unknown size, fibre, measurements, actual drape and layer clearance. Approximate #5e2437 wine palette is not calibrated dye. Photographic quick looks retain their original base fabric/cut, including legacy waffle in some templates, rather than proving exact smooth or rib construction. No body, accessories, backdrop or model quality is scored. Held recommendation rank0 preserves the old curated edit; rubric totals are not personal stars. No durable eligible personal rating or new dedicated editorial is asserted."
+        }
+      },
+      "black-henley--deep-charcoal-cargos--owned-maroon-oversized-tee": {
+        "recommendation": {
+          "title": "Wine over black smooth henley / deep charcoal cargo trousers",
+          "mood": "everyday",
+          "reason": "Black sleeves, charcoal pockets and wine form three close dark depths with clear construction but limited value contrast.",
+          "score": 0,
+          "status": "held",
+          "principle": "A reasoned wine-maroon colour hierarchy with the exact owned pieces and hem",
+          "focalPoint": "The maroon torso, with the stated sleeve and trouser contrast"
+        },
+        "assessment": {
+          "points": [
+            24,
+            15,
+            17,
+            12,
+            12
+          ],
+          "note": "Black sleeves, charcoal pockets and wine form three close dark depths with clear construction but limited value contrast. The long inner is tucked beneath the free oversized maroon crew; visible full sleeves establish the preferred half-over-full construction, but exact sleeve clearance and added bulk are unknown. The owned inner is smooth, not waffle; its button placket is mostly hidden.",
+          "version": "valet-fashion-v21-maroon-smooth-half",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led exact-composition assessment by Copilot / gpt-6.1-sol using both owner-supplied maroon product-reference views, the explicit same-material-as-dusky-blue statement and current owned construction facts. Component tuples and bottom-specific judgments are individually authored; assembly performs no colour-distance scoring or automatic layer bonus. Washed-blue and light-grey denims are straight fit. Unknown size, fibre, measurements, actual drape and layer clearance. Approximate #5e2437 wine palette is not calibrated dye. Photographic quick looks retain their original base fabric/cut, including legacy waffle in some templates, rather than proving exact smooth or rib construction. No body, accessories, backdrop or model quality is scored. Held recommendation rank0 preserves the old curated edit; rubric totals are not personal stars. No durable eligible personal rating or new dedicated editorial is asserted."
+        }
+      },
+      "maroon-henley--deep-charcoal-cargos--owned-maroon-oversized-tee": {
+        "recommendation": {
+          "title": "Wine over maroon smooth henley / deep charcoal cargo trousers",
+          "mood": "everyday",
+          "reason": "Close maroons above charcoal keep the whole composition low-contrast; utility structure helps more than the largely concealed Henley detail.",
+          "score": 0,
+          "status": "held",
+          "principle": "A reasoned wine-maroon colour hierarchy with the exact owned pieces and hem",
+          "focalPoint": "The maroon torso, with the stated sleeve and trouser contrast"
+        },
+        "assessment": {
+          "points": [
+            24,
+            14,
+            16,
+            12,
+            11
+          ],
+          "note": "Close maroons above charcoal keep the whole composition low-contrast; utility structure helps more than the largely concealed Henley detail. The long inner is tucked beneath the free oversized maroon crew; visible full sleeves establish the preferred half-over-full construction, but exact sleeve clearance and added bulk are unknown. The owned inner is smooth, not waffle; its button placket is mostly hidden.",
+          "version": "valet-fashion-v21-maroon-smooth-half",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led exact-composition assessment by Copilot / gpt-6.1-sol using both owner-supplied maroon product-reference views, the explicit same-material-as-dusky-blue statement and current owned construction facts. Component tuples and bottom-specific judgments are individually authored; assembly performs no colour-distance scoring or automatic layer bonus. Washed-blue and light-grey denims are straight fit. Unknown size, fibre, measurements, actual drape and layer clearance. Approximate #5e2437 wine palette is not calibrated dye. Photographic quick looks retain their original base fabric/cut, including legacy waffle in some templates, rather than proving exact smooth or rib construction. No body, accessories, backdrop or model quality is scored. Held recommendation rank0 preserves the old curated edit; rubric totals are not personal stars. No durable eligible personal rating or new dedicated editorial is asserted."
+        }
+      },
+      "green-henley--deep-charcoal-cargos--owned-maroon-oversized-tee": {
+        "recommendation": {
+          "title": "Wine over green smooth henley / deep charcoal cargo trousers",
+          "mood": "everyday",
+          "reason": "Charcoal supports two deep coloured upper fields, giving a deliberate muted palette with limited light/dark structure.",
+          "score": 0,
+          "status": "held",
+          "principle": "A reasoned wine-maroon colour hierarchy with the exact owned pieces and hem",
+          "focalPoint": "The maroon torso, with the stated sleeve and trouser contrast"
+        },
+        "assessment": {
+          "points": [
+            24,
+            15,
+            16,
+            12,
+            12
+          ],
+          "note": "Charcoal supports two deep coloured upper fields, giving a deliberate muted palette with limited light/dark structure. The long inner is tucked beneath the free oversized maroon crew; visible full sleeves establish the preferred half-over-full construction, but exact sleeve clearance and added bulk are unknown. The owned inner is smooth, not waffle; its button placket is mostly hidden.",
+          "version": "valet-fashion-v21-maroon-smooth-half",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led exact-composition assessment by Copilot / gpt-6.1-sol using both owner-supplied maroon product-reference views, the explicit same-material-as-dusky-blue statement and current owned construction facts. Component tuples and bottom-specific judgments are individually authored; assembly performs no colour-distance scoring or automatic layer bonus. Washed-blue and light-grey denims are straight fit. Unknown size, fibre, measurements, actual drape and layer clearance. Approximate #5e2437 wine palette is not calibrated dye. Photographic quick looks retain their original base fabric/cut, including legacy waffle in some templates, rather than proving exact smooth or rib construction. No body, accessories, backdrop or model quality is scored. Held recommendation rank0 preserves the old curated edit; rubric totals are not personal stars. No durable eligible personal rating or new dedicated editorial is asserted."
+        }
+      },
+      "white-henley--deep-charcoal-cargos--owned-maroon-oversized-tee": {
+        "recommendation": {
+          "title": "Wine over white smooth henley / deep charcoal cargo trousers",
+          "mood": "everyday",
+          "reason": "Warm off-white cuffs brighten wine above charcoal cargo pockets, retaining one coloured focal area.",
+          "score": 0,
+          "status": "held",
+          "principle": "A reasoned wine-maroon colour hierarchy with the exact owned pieces and hem",
+          "focalPoint": "The maroon torso, with the stated sleeve and trouser contrast"
+        },
+        "assessment": {
+          "points": [
+            28,
+            19,
+            18,
+            12,
+            13
+          ],
+          "note": "Warm off-white cuffs brighten wine above charcoal cargo pockets, retaining one coloured focal area. The long inner is tucked beneath the free oversized maroon crew; visible full sleeves establish the preferred half-over-full construction, but exact sleeve clearance and added bulk are unknown. The owned inner is smooth, not waffle; its button placket is mostly hidden.",
+          "version": "valet-fashion-v21-maroon-smooth-half",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led exact-composition assessment by Copilot / gpt-6.1-sol using both owner-supplied maroon product-reference views, the explicit same-material-as-dusky-blue statement and current owned construction facts. Component tuples and bottom-specific judgments are individually authored; assembly performs no colour-distance scoring or automatic layer bonus. Washed-blue and light-grey denims are straight fit. Unknown size, fibre, measurements, actual drape and layer clearance. Approximate #5e2437 wine palette is not calibrated dye. Photographic quick looks retain their original base fabric/cut, including legacy waffle in some templates, rather than proving exact smooth or rib construction. No body, accessories, backdrop or model quality is scored. Held recommendation rank0 preserves the old curated edit; rubric totals are not personal stars. No durable eligible personal rating or new dedicated editorial is asserted."
+        }
+      },
+      "grey-ribbed--deep-charcoal-cargos--owned-maroon-oversized-tee": {
+        "recommendation": {
+          "title": "Wine over grey-white ribbed long sleeve / deep charcoal cargo trousers",
+          "mood": "everyday",
+          "reason": "Pale ribs and charcoal pockets echo grey at distinct depths around wine; detail stays subordinate to the outer.",
+          "score": 0,
+          "status": "held",
+          "principle": "A reasoned wine-maroon colour hierarchy with the exact owned pieces and hem",
+          "focalPoint": "The maroon torso, with the stated sleeve and trouser contrast"
+        },
+        "assessment": {
+          "points": [
+            27,
+            18,
+            17,
+            13,
+            13
+          ],
+          "note": "Pale ribs and charcoal pockets echo grey at distinct depths around wine; detail stays subordinate to the outer. The long inner is tucked beneath the free oversized maroon crew; visible full sleeves establish the preferred half-over-full construction, but exact sleeve clearance and added bulk are unknown. Only the exposed sleeve ribs contribute; the smooth outer hides most of the ribbed torso.",
+          "version": "valet-fashion-v21-maroon-smooth-half",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led exact-composition assessment by Copilot / gpt-6.1-sol using both owner-supplied maroon product-reference views, the explicit same-material-as-dusky-blue statement and current owned construction facts. Component tuples and bottom-specific judgments are individually authored; assembly performs no colour-distance scoring or automatic layer bonus. Washed-blue and light-grey denims are straight fit. Unknown size, fibre, measurements, actual drape and layer clearance. Approximate #5e2437 wine palette is not calibrated dye. Photographic quick looks retain their original base fabric/cut, including legacy waffle in some templates, rather than proving exact smooth or rib construction. No body, accessories, backdrop or model quality is scored. Held recommendation rank0 preserves the old curated edit; rubric totals are not personal stars. No durable eligible personal rating or new dedicated editorial is asserted."
+        }
+      },
+      "light-blue-long-sleeve--deep-charcoal-cargos--owned-maroon-oversized-tee": {
+        "recommendation": {
+          "title": "Wine over light blue smooth long sleeve / deep charcoal cargo trousers",
+          "mood": "everyday",
+          "reason": "Sky-blue cuffs brighten the wine/charcoal block; the dark trouser boundary remains less crisp than with pale denim.",
+          "score": 0,
+          "status": "held",
+          "principle": "A reasoned wine-maroon colour hierarchy with the exact owned pieces and hem",
+          "focalPoint": "The maroon torso, with the stated sleeve and trouser contrast"
+        },
+        "assessment": {
+          "points": [
+            26,
+            18,
+            17,
+            12,
+            13
+          ],
+          "note": "Sky-blue cuffs brighten the wine/charcoal block; the dark trouser boundary remains less crisp than with pale denim. The long inner is tucked beneath the free oversized maroon crew; visible full sleeves establish the preferred half-over-full construction, but exact sleeve clearance and added bulk are unknown. Smooth exposed cuffs add colour rather than an invented fabric texture.",
+          "version": "valet-fashion-v21-maroon-smooth-half",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led exact-composition assessment by Copilot / gpt-6.1-sol using both owner-supplied maroon product-reference views, the explicit same-material-as-dusky-blue statement and current owned construction facts. Component tuples and bottom-specific judgments are individually authored; assembly performs no colour-distance scoring or automatic layer bonus. Washed-blue and light-grey denims are straight fit. Unknown size, fibre, measurements, actual drape and layer clearance. Approximate #5e2437 wine palette is not calibrated dye. Photographic quick looks retain their original base fabric/cut, including legacy waffle in some templates, rather than proving exact smooth or rib construction. No body, accessories, backdrop or model quality is scored. Held recommendation rank0 preserves the old curated edit; rubric totals are not personal stars. No durable eligible personal rating or new dedicated editorial is asserted."
+        }
+      },
+      "camel-ribbed--deep-charcoal-cargos--owned-maroon-oversized-tee": {
+        "recommendation": {
+          "title": "Wine over camel ribbed full sleeve / deep charcoal cargo trousers",
+          "mood": "everyday",
+          "reason": "Camel arms clarify wine and charcoal values; the visible rib detail remains quieter than the cargo silhouette.",
+          "score": 0,
+          "status": "held",
+          "principle": "A reasoned wine-maroon colour hierarchy with the exact owned pieces and hem",
+          "focalPoint": "The maroon torso, with the stated sleeve and trouser contrast"
+        },
+        "assessment": {
+          "points": [
+            26,
+            18,
+            17,
+            13,
+            13
+          ],
+          "note": "Camel arms clarify wine and charcoal values; the visible rib detail remains quieter than the cargo silhouette. The long inner is tucked beneath the free oversized maroon crew; visible full sleeves establish the preferred half-over-full construction, but exact sleeve clearance and added bulk are unknown. Only the exposed sleeve ribs contribute; the smooth outer hides most of the ribbed torso.",
+          "version": "valet-fashion-v21-maroon-smooth-half",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led exact-composition assessment by Copilot / gpt-6.1-sol using both owner-supplied maroon product-reference views, the explicit same-material-as-dusky-blue statement and current owned construction facts. Component tuples and bottom-specific judgments are individually authored; assembly performs no colour-distance scoring or automatic layer bonus. Washed-blue and light-grey denims are straight fit. Unknown size, fibre, measurements, actual drape and layer clearance. Approximate #5e2437 wine palette is not calibrated dye. Photographic quick looks retain their original base fabric/cut, including legacy waffle in some templates, rather than proving exact smooth or rib construction. No body, accessories, backdrop or model quality is scored. Held recommendation rank0 preserves the old curated edit; rubric totals are not personal stars. No durable eligible personal rating or new dedicated editorial is asserted."
+        }
+      },
+      "charcoal-ribbed--deep-charcoal-cargos--owned-maroon-oversized-tee": {
+        "recommendation": {
+          "title": "Wine over charcoal ribbed full sleeve / deep charcoal cargo trousers",
+          "mood": "everyday",
+          "reason": "Charcoal sleeves echo charcoal trousers; small rib lines distinguish the supports from a smooth wine centre without making the dark palette graphic.",
+          "score": 0,
+          "status": "held",
+          "principle": "A reasoned wine-maroon colour hierarchy with the exact owned pieces and hem",
+          "focalPoint": "The maroon torso, with the stated sleeve and trouser contrast"
+        },
+        "assessment": {
+          "points": [
+            25,
+            15,
+            17,
+            13,
+            12
+          ],
+          "note": "Charcoal sleeves echo charcoal trousers; small rib lines distinguish the supports from a smooth wine centre without making the dark palette graphic. The long inner is tucked beneath the free oversized maroon crew; visible full sleeves establish the preferred half-over-full construction, but exact sleeve clearance and added bulk are unknown. Only the exposed sleeve ribs contribute; the smooth outer hides most of the ribbed torso.",
+          "version": "valet-fashion-v21-maroon-smooth-half",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led exact-composition assessment by Copilot / gpt-6.1-sol using both owner-supplied maroon product-reference views, the explicit same-material-as-dusky-blue statement and current owned construction facts. Component tuples and bottom-specific judgments are individually authored; assembly performs no colour-distance scoring or automatic layer bonus. Washed-blue and light-grey denims are straight fit. Unknown size, fibre, measurements, actual drape and layer clearance. Approximate #5e2437 wine palette is not calibrated dye. Photographic quick looks retain their original base fabric/cut, including legacy waffle in some templates, rather than proving exact smooth or rib construction. No body, accessories, backdrop or model quality is scored. Held recommendation rank0 preserves the old curated edit; rubric totals are not personal stars. No durable eligible personal rating or new dedicated editorial is asserted."
+        }
+      },
+      "olive-green-ribbed--deep-charcoal-cargos--owned-maroon-oversized-tee": {
+        "recommendation": {
+          "title": "Wine over olive green ribbed full sleeve / deep charcoal cargo trousers",
+          "mood": "everyday",
+          "reason": "Charcoal pockets and dark olive ribs keep wine restrained; mostly deep values limit the clarity of each layer.",
+          "score": 0,
+          "status": "held",
+          "principle": "A reasoned wine-maroon colour hierarchy with the exact owned pieces and hem",
+          "focalPoint": "The maroon torso, with the stated sleeve and trouser contrast"
+        },
+        "assessment": {
+          "points": [
+            25,
+            15,
+            16,
+            13,
+            12
+          ],
+          "note": "Charcoal pockets and dark olive ribs keep wine restrained; mostly deep values limit the clarity of each layer. The long inner is tucked beneath the free oversized maroon crew; visible full sleeves establish the preferred half-over-full construction, but exact sleeve clearance and added bulk are unknown. Only the exposed sleeve ribs contribute; the smooth outer hides most of the ribbed torso.",
+          "version": "valet-fashion-v21-maroon-smooth-half",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led exact-composition assessment by Copilot / gpt-6.1-sol using both owner-supplied maroon product-reference views, the explicit same-material-as-dusky-blue statement and current owned construction facts. Component tuples and bottom-specific judgments are individually authored; assembly performs no colour-distance scoring or automatic layer bonus. Washed-blue and light-grey denims are straight fit. Unknown size, fibre, measurements, actual drape and layer clearance. Approximate #5e2437 wine palette is not calibrated dye. Photographic quick looks retain their original base fabric/cut, including legacy waffle in some templates, rather than proving exact smooth or rib construction. No body, accessories, backdrop or model quality is scored. Held recommendation rank0 preserves the old curated edit; rubric totals are not personal stars. No durable eligible personal rating or new dedicated editorial is asserted."
+        }
+      },
+      "baby-pink-long-sleeve--deep-charcoal-cargos--owned-maroon-oversized-tee": {
+        "recommendation": {
+          "title": "Wine over baby pink oversized full sleeve / deep charcoal cargo trousers",
+          "mood": "everyday",
+          "reason": "Pink cuffs brighten wine against charcoal cargo pockets; the deeper lower field keeps the soft colour relationship grounded.",
+          "score": 0,
+          "status": "held",
+          "principle": "A reasoned wine-maroon colour hierarchy with the exact owned pieces and hem",
+          "focalPoint": "The maroon torso, with the stated sleeve and trouser contrast"
+        },
+        "assessment": {
+          "points": [
+            27,
+            18,
+            17,
+            12,
+            13
+          ],
+          "note": "Pink cuffs brighten wine against charcoal cargo pockets; the deeper lower field keeps the soft colour relationship grounded. The long inner is tucked beneath the free oversized maroon crew; visible full sleeves establish the preferred half-over-full construction, but exact sleeve clearance and added bulk are unknown. Smooth exposed cuffs add colour rather than an invented fabric texture.",
+          "version": "valet-fashion-v21-maroon-smooth-half",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led exact-composition assessment by Copilot / gpt-6.1-sol using both owner-supplied maroon product-reference views, the explicit same-material-as-dusky-blue statement and current owned construction facts. Component tuples and bottom-specific judgments are individually authored; assembly performs no colour-distance scoring or automatic layer bonus. Washed-blue and light-grey denims are straight fit. Unknown size, fibre, measurements, actual drape and layer clearance. Approximate #5e2437 wine palette is not calibrated dye. Photographic quick looks retain their original base fabric/cut, including legacy waffle in some templates, rather than proving exact smooth or rib construction. No body, accessories, backdrop or model quality is scored. Held recommendation rank0 preserves the old curated edit; rubric totals are not personal stars. No durable eligible personal rating or new dedicated editorial is asserted."
+        }
+      },
+      "navy-blue-long-sleeve--deep-charcoal-cargos--owned-maroon-oversized-tee": {
+        "recommendation": {
+          "title": "Wine over navy blue oversized full sleeve / deep charcoal cargo trousers",
+          "mood": "everyday",
+          "reason": "Charcoal trousers add a third deep value beneath navy and wine. Quiet utility structure cannot create the missing light focal support.",
+          "score": 0,
+          "status": "held",
+          "principle": "A reasoned wine-maroon colour hierarchy with the exact owned pieces and hem",
+          "focalPoint": "The maroon torso, with the stated sleeve and trouser contrast"
+        },
+        "assessment": {
+          "points": [
+            24,
+            14,
+            16,
+            12,
+            11
+          ],
+          "note": "Charcoal trousers add a third deep value beneath navy and wine. Quiet utility structure cannot create the missing light focal support. The long inner is tucked beneath the free oversized maroon crew; visible full sleeves establish the preferred half-over-full construction, but exact sleeve clearance and added bulk are unknown. Smooth exposed cuffs add colour rather than an invented fabric texture.",
+          "version": "valet-fashion-v21-maroon-smooth-half",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led exact-composition assessment by Copilot / gpt-6.1-sol using both owner-supplied maroon product-reference views, the explicit same-material-as-dusky-blue statement and current owned construction facts. Component tuples and bottom-specific judgments are individually authored; assembly performs no colour-distance scoring or automatic layer bonus. Washed-blue and light-grey denims are straight fit. Unknown size, fibre, measurements, actual drape and layer clearance. Approximate #5e2437 wine palette is not calibrated dye. Photographic quick looks retain their original base fabric/cut, including legacy waffle in some templates, rather than proving exact smooth or rib construction. No body, accessories, backdrop or model quality is scored. Held recommendation rank0 preserves the old curated edit; rubric totals are not personal stars. No durable eligible personal rating or new dedicated editorial is asserted."
+        }
+      },
+      "maroon-oversized-tee--olive-cargos": {
+        "recommendation": {
+          "title": "Wine, untucked / olive-green cargo trousers",
+          "mood": "everyday",
+          "reason": "Muted olive lightens and cools the burgundy upper field without becoming a vivid red-green contest. Broad half sleeves and utility pockets read casual; several dark muted areas need daylight to remain distinct.",
+          "score": 0,
+          "status": "held",
+          "principle": "A reasoned wine-maroon colour hierarchy with the exact owned pieces and hem",
+          "focalPoint": "The maroon torso, with the stated sleeve and trouser contrast"
+        },
+        "assessment": {
+          "points": [
+            25,
+            17,
+            17,
+            12,
+            13
+          ],
+          "note": "Muted olive lightens and cools the burgundy upper field without becoming a vivid red-green contest. Broad half sleeves and utility pockets read casual; several dark muted areas need daylight to remain distinct. The owner confirms smooth uniform material like the dusky-blue tee, not waffle. A round crew and broad dropped-shoulder half sleeves keep this a simple casual colour block.",
+          "version": "valet-fashion-v21-maroon-smooth-half",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led exact-composition assessment by Copilot / gpt-6.1-sol using both owner-supplied maroon product-reference views, the explicit same-material-as-dusky-blue statement and current owned construction facts. Component tuples and bottom-specific judgments are individually authored; assembly performs no colour-distance scoring or automatic layer bonus. Washed-blue and light-grey denims are straight fit. Unknown size, fibre, measurements, actual drape and layer clearance. Approximate #5e2437 wine palette is not calibrated dye. Photographic quick looks retain their original base fabric/cut, including legacy waffle in some templates, rather than proving exact smooth or rib construction. No body, accessories, backdrop or model quality is scored. Held recommendation rank0 preserves the old curated edit; rubric totals are not personal stars. No durable eligible personal rating or new dedicated editorial is asserted."
+        }
+      },
+      "maroon-oversized-tee--olive-cargos--tucked": {
+        "recommendation": {
+          "title": "Wine, tucked / olive-green cargo trousers",
+          "mood": "everyday",
+          "reason": "Tucking divides rich maroon from lighter muted olive and reveals the utility waist. Temperature contrast is deliberate but restrained; unknown oversized cloth gathering offsets the clearer boundary.",
+          "score": 0,
+          "status": "held",
+          "principle": "A reasoned wine-maroon colour hierarchy with the exact owned pieces and hem",
+          "focalPoint": "The maroon torso, with the stated sleeve and trouser contrast"
+        },
+        "assessment": {
+          "points": [
+            25,
+            18,
+            15,
+            12,
+            12
+          ],
+          "note": "Tucking divides rich maroon from lighter muted olive and reveals the utility waist. Temperature contrast is deliberate but restrained; unknown oversized cloth gathering offsets the clearer boundary. The owner confirms smooth uniform material like the dusky-blue tee, not waffle. A round crew and broad dropped-shoulder half sleeves keep this a simple casual colour block.",
+          "version": "valet-fashion-v21-maroon-smooth-half",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led exact-composition assessment by Copilot / gpt-6.1-sol using both owner-supplied maroon product-reference views, the explicit same-material-as-dusky-blue statement and current owned construction facts. Component tuples and bottom-specific judgments are individually authored; assembly performs no colour-distance scoring or automatic layer bonus. Washed-blue and light-grey denims are straight fit. Unknown size, fibre, measurements, actual drape and layer clearance. Approximate #5e2437 wine palette is not calibrated dye. Photographic quick looks retain their original base fabric/cut, including legacy waffle in some templates, rather than proving exact smooth or rib construction. No body, accessories, backdrop or model quality is scored. Held recommendation rank0 preserves the old curated edit; rubric totals are not personal stars. No durable eligible personal rating or new dedicated editorial is asserted."
+        }
+      },
+      "charcoal-tee--olive-cargos--owned-maroon-oversized-tee": {
+        "recommendation": {
+          "title": "Wine over charcoal long sleeve / olive-green cargo trousers",
+          "mood": "everyday",
+          "reason": "Olive pockets introduce a third muted field below charcoal sleeves and wine; the hierarchy is less direct than a neutral trouser.",
+          "score": 0,
+          "status": "held",
+          "principle": "A reasoned wine-maroon colour hierarchy with the exact owned pieces and hem",
+          "focalPoint": "The maroon torso, with the stated sleeve and trouser contrast"
+        },
+        "assessment": {
+          "points": [
+            23,
+            16,
+            16,
+            12,
+            11
+          ],
+          "note": "Olive pockets introduce a third muted field below charcoal sleeves and wine; the hierarchy is less direct than a neutral trouser. The long inner is tucked beneath the free oversized maroon crew; visible full sleeves establish the preferred half-over-full construction, but exact sleeve clearance and added bulk are unknown. Smooth exposed cuffs add colour rather than an invented fabric texture.",
+          "version": "valet-fashion-v21-maroon-smooth-half",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led exact-composition assessment by Copilot / gpt-6.1-sol using both owner-supplied maroon product-reference views, the explicit same-material-as-dusky-blue statement and current owned construction facts. Component tuples and bottom-specific judgments are individually authored; assembly performs no colour-distance scoring or automatic layer bonus. Washed-blue and light-grey denims are straight fit. Unknown size, fibre, measurements, actual drape and layer clearance. Approximate #5e2437 wine palette is not calibrated dye. Photographic quick looks retain their original base fabric/cut, including legacy waffle in some templates, rather than proving exact smooth or rib construction. No body, accessories, backdrop or model quality is scored. Held recommendation rank0 preserves the old curated edit; rubric totals are not personal stars. No durable eligible personal rating or new dedicated editorial is asserted."
+        }
+      },
+      "white-tee--olive-cargos--owned-maroon-oversized-tee": {
+        "recommendation": {
+          "title": "Wine over cloud white long sleeve / olive-green cargo trousers",
+          "mood": "everyday",
+          "reason": "White sleeves clarify the deep wine/olive relationship, though bright arms and utility pockets share attention.",
+          "score": 0,
+          "status": "held",
+          "principle": "A reasoned wine-maroon colour hierarchy with the exact owned pieces and hem",
+          "focalPoint": "The maroon torso, with the stated sleeve and trouser contrast"
+        },
+        "assessment": {
+          "points": [
+            26,
+            18,
+            17,
+            12,
+            13
+          ],
+          "note": "White sleeves clarify the deep wine/olive relationship, though bright arms and utility pockets share attention. The long inner is tucked beneath the free oversized maroon crew; visible full sleeves establish the preferred half-over-full construction, but exact sleeve clearance and added bulk are unknown. Smooth exposed cuffs add colour rather than an invented fabric texture.",
+          "version": "valet-fashion-v21-maroon-smooth-half",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led exact-composition assessment by Copilot / gpt-6.1-sol using both owner-supplied maroon product-reference views, the explicit same-material-as-dusky-blue statement and current owned construction facts. Component tuples and bottom-specific judgments are individually authored; assembly performs no colour-distance scoring or automatic layer bonus. Washed-blue and light-grey denims are straight fit. Unknown size, fibre, measurements, actual drape and layer clearance. Approximate #5e2437 wine palette is not calibrated dye. Photographic quick looks retain their original base fabric/cut, including legacy waffle in some templates, rather than proving exact smooth or rib construction. No body, accessories, backdrop or model quality is scored. Held recommendation rank0 preserves the old curated edit; rubric totals are not personal stars. No durable eligible personal rating or new dedicated editorial is asserted."
+        }
+      },
+      "sand-tee--olive-cargos--owned-maroon-oversized-tee": {
+        "recommendation": {
+          "title": "Wine over sand long sleeve / olive-green cargo trousers",
+          "mood": "everyday",
+          "reason": "Sand sleeves, wine torso and olive pockets form an earthy but three-colour composition with a less singular focus.",
+          "score": 0,
+          "status": "held",
+          "principle": "A reasoned wine-maroon colour hierarchy with the exact owned pieces and hem",
+          "focalPoint": "The maroon torso, with the stated sleeve and trouser contrast"
+        },
+        "assessment": {
+          "points": [
+            24,
+            16,
+            16,
+            12,
+            12
+          ],
+          "note": "Sand sleeves, wine torso and olive pockets form an earthy but three-colour composition with a less singular focus. The long inner is tucked beneath the free oversized maroon crew; visible full sleeves establish the preferred half-over-full construction, but exact sleeve clearance and added bulk are unknown. Smooth exposed cuffs add colour rather than an invented fabric texture.",
+          "version": "valet-fashion-v21-maroon-smooth-half",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led exact-composition assessment by Copilot / gpt-6.1-sol using both owner-supplied maroon product-reference views, the explicit same-material-as-dusky-blue statement and current owned construction facts. Component tuples and bottom-specific judgments are individually authored; assembly performs no colour-distance scoring or automatic layer bonus. Washed-blue and light-grey denims are straight fit. Unknown size, fibre, measurements, actual drape and layer clearance. Approximate #5e2437 wine palette is not calibrated dye. Photographic quick looks retain their original base fabric/cut, including legacy waffle in some templates, rather than proving exact smooth or rib construction. No body, accessories, backdrop or model quality is scored. Held recommendation rank0 preserves the old curated edit; rubric totals are not personal stars. No durable eligible personal rating or new dedicated editorial is asserted."
+        }
+      },
+      "lilac-tee--olive-cargos--owned-maroon-oversized-tee": {
+        "recommendation": {
+          "title": "Wine over lilac long sleeve / olive-green cargo trousers",
+          "mood": "everyday",
+          "reason": "Lilac arms compete with olive pockets around wine; the muted palette is workable but has several separate accents.",
+          "score": 0,
+          "status": "held",
+          "principle": "A reasoned wine-maroon colour hierarchy with the exact owned pieces and hem",
+          "focalPoint": "The maroon torso, with the stated sleeve and trouser contrast"
+        },
+        "assessment": {
+          "points": [
+            23,
+            16,
+            16,
+            12,
+            11
+          ],
+          "note": "Lilac arms compete with olive pockets around wine; the muted palette is workable but has several separate accents. The long inner is tucked beneath the free oversized maroon crew; visible full sleeves establish the preferred half-over-full construction, but exact sleeve clearance and added bulk are unknown. Smooth exposed cuffs add colour rather than an invented fabric texture.",
+          "version": "valet-fashion-v21-maroon-smooth-half",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led exact-composition assessment by Copilot / gpt-6.1-sol using both owner-supplied maroon product-reference views, the explicit same-material-as-dusky-blue statement and current owned construction facts. Component tuples and bottom-specific judgments are individually authored; assembly performs no colour-distance scoring or automatic layer bonus. Washed-blue and light-grey denims are straight fit. Unknown size, fibre, measurements, actual drape and layer clearance. Approximate #5e2437 wine palette is not calibrated dye. Photographic quick looks retain their original base fabric/cut, including legacy waffle in some templates, rather than proving exact smooth or rib construction. No body, accessories, backdrop or model quality is scored. Held recommendation rank0 preserves the old curated edit; rubric totals are not personal stars. No durable eligible personal rating or new dedicated editorial is asserted."
+        }
+      },
+      "red-tee--olive-cargos--owned-maroon-oversized-tee": {
+        "recommendation": {
+          "title": "Wine over brick red long sleeve / olive-green cargo trousers",
+          "mood": "everyday",
+          "reason": "Brick red, wine and olive create several warm/green accents; the muted cargos help but no single colour commands the composition.",
+          "score": 0,
+          "status": "held",
+          "principle": "A reasoned wine-maroon colour hierarchy with the exact owned pieces and hem",
+          "focalPoint": "The maroon torso, with the stated sleeve and trouser contrast"
+        },
+        "assessment": {
+          "points": [
+            21,
+            14,
+            15,
+            12,
+            10
+          ],
+          "note": "Brick red, wine and olive create several warm/green accents; the muted cargos help but no single colour commands the composition. The long inner is tucked beneath the free oversized maroon crew; visible full sleeves establish the preferred half-over-full construction, but exact sleeve clearance and added bulk are unknown. Smooth exposed cuffs add colour rather than an invented fabric texture.",
+          "version": "valet-fashion-v21-maroon-smooth-half",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led exact-composition assessment by Copilot / gpt-6.1-sol using both owner-supplied maroon product-reference views, the explicit same-material-as-dusky-blue statement and current owned construction facts. Component tuples and bottom-specific judgments are individually authored; assembly performs no colour-distance scoring or automatic layer bonus. Washed-blue and light-grey denims are straight fit. Unknown size, fibre, measurements, actual drape and layer clearance. Approximate #5e2437 wine palette is not calibrated dye. Photographic quick looks retain their original base fabric/cut, including legacy waffle in some templates, rather than proving exact smooth or rib construction. No body, accessories, backdrop or model quality is scored. Held recommendation rank0 preserves the old curated edit; rubric totals are not personal stars. No durable eligible personal rating or new dedicated editorial is asserted."
+        }
+      },
+      "brown-waffle--olive-cargos--owned-maroon-oversized-tee": {
+        "recommendation": {
+          "title": "Wine over brown waffle long sleeve / olive-green cargo trousers",
+          "mood": "everyday",
+          "reason": "Cocoa waffle and olive utility pockets surround wine with earth colours and detail; partly hidden texture does not justify added complexity.",
+          "score": 0,
+          "status": "held",
+          "principle": "A reasoned wine-maroon colour hierarchy with the exact owned pieces and hem",
+          "focalPoint": "The maroon torso, with the stated sleeve and trouser contrast"
+        },
+        "assessment": {
+          "points": [
+            22,
+            15,
+            15,
+            11,
+            11
+          ],
+          "note": "Cocoa waffle and olive utility pockets surround wine with earth colours and detail; partly hidden texture does not justify added complexity. The long inner is tucked beneath the free oversized maroon crew; visible full sleeves establish the preferred half-over-full construction, but exact sleeve clearance and added bulk are unknown. Only exposed waffle sleeves contribute texture; the outer hides most torso texture and the Henley placket.",
+          "version": "valet-fashion-v21-maroon-smooth-half",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led exact-composition assessment by Copilot / gpt-6.1-sol using both owner-supplied maroon product-reference views, the explicit same-material-as-dusky-blue statement and current owned construction facts. Component tuples and bottom-specific judgments are individually authored; assembly performs no colour-distance scoring or automatic layer bonus. Washed-blue and light-grey denims are straight fit. Unknown size, fibre, measurements, actual drape and layer clearance. Approximate #5e2437 wine palette is not calibrated dye. Photographic quick looks retain their original base fabric/cut, including legacy waffle in some templates, rather than proving exact smooth or rib construction. No body, accessories, backdrop or model quality is scored. Held recommendation rank0 preserves the old curated edit; rubric totals are not personal stars. No durable eligible personal rating or new dedicated editorial is asserted."
+        }
+      },
+      "black-henley--olive-cargos--owned-maroon-oversized-tee": {
+        "recommendation": {
+          "title": "Wine over black smooth henley / olive-green cargo trousers",
+          "mood": "everyday",
+          "reason": "Black sleeves quietly border wine and olive, yet the utility lower field becomes a second coloured area.",
+          "score": 0,
+          "status": "held",
+          "principle": "A reasoned wine-maroon colour hierarchy with the exact owned pieces and hem",
+          "focalPoint": "The maroon torso, with the stated sleeve and trouser contrast"
+        },
+        "assessment": {
+          "points": [
+            24,
+            16,
+            16,
+            12,
+            12
+          ],
+          "note": "Black sleeves quietly border wine and olive, yet the utility lower field becomes a second coloured area. The long inner is tucked beneath the free oversized maroon crew; visible full sleeves establish the preferred half-over-full construction, but exact sleeve clearance and added bulk are unknown. The owned inner is smooth, not waffle; its button placket is mostly hidden.",
+          "version": "valet-fashion-v21-maroon-smooth-half",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led exact-composition assessment by Copilot / gpt-6.1-sol using both owner-supplied maroon product-reference views, the explicit same-material-as-dusky-blue statement and current owned construction facts. Component tuples and bottom-specific judgments are individually authored; assembly performs no colour-distance scoring or automatic layer bonus. Washed-blue and light-grey denims are straight fit. Unknown size, fibre, measurements, actual drape and layer clearance. Approximate #5e2437 wine palette is not calibrated dye. Photographic quick looks retain their original base fabric/cut, including legacy waffle in some templates, rather than proving exact smooth or rib construction. No body, accessories, backdrop or model quality is scored. Held recommendation rank0 preserves the old curated edit; rubric totals are not personal stars. No durable eligible personal rating or new dedicated editorial is asserted."
+        }
+      },
+      "maroon-henley--olive-cargos--owned-maroon-oversized-tee": {
+        "recommendation": {
+          "title": "Wine over maroon smooth henley / olive-green cargo trousers",
+          "mood": "everyday",
+          "reason": "Olive separates a near-unified wine upper half from the legs, but the two smooth maroon layers still have weak sleeve definition.",
+          "score": 0,
+          "status": "held",
+          "principle": "A reasoned wine-maroon colour hierarchy with the exact owned pieces and hem",
+          "focalPoint": "The maroon torso, with the stated sleeve and trouser contrast"
+        },
+        "assessment": {
+          "points": [
+            24,
+            16,
+            16,
+            12,
+            12
+          ],
+          "note": "Olive separates a near-unified wine upper half from the legs, but the two smooth maroon layers still have weak sleeve definition. The long inner is tucked beneath the free oversized maroon crew; visible full sleeves establish the preferred half-over-full construction, but exact sleeve clearance and added bulk are unknown. The owned inner is smooth, not waffle; its button placket is mostly hidden.",
+          "version": "valet-fashion-v21-maroon-smooth-half",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led exact-composition assessment by Copilot / gpt-6.1-sol using both owner-supplied maroon product-reference views, the explicit same-material-as-dusky-blue statement and current owned construction facts. Component tuples and bottom-specific judgments are individually authored; assembly performs no colour-distance scoring or automatic layer bonus. Washed-blue and light-grey denims are straight fit. Unknown size, fibre, measurements, actual drape and layer clearance. Approximate #5e2437 wine palette is not calibrated dye. Photographic quick looks retain their original base fabric/cut, including legacy waffle in some templates, rather than proving exact smooth or rib construction. No body, accessories, backdrop or model quality is scored. Held recommendation rank0 preserves the old curated edit; rubric totals are not personal stars. No durable eligible personal rating or new dedicated editorial is asserted."
+        }
+      },
+      "green-henley--olive-cargos--owned-maroon-oversized-tee": {
+        "recommendation": {
+          "title": "Wine over green smooth henley / olive-green cargo trousers",
+          "mood": "everyday",
+          "reason": "Forest sleeves and olive cargos repeat green at different depths around wine; the echo works but the coloured sleeve/trouser frame is busy.",
+          "score": 0,
+          "status": "held",
+          "principle": "A reasoned wine-maroon colour hierarchy with the exact owned pieces and hem",
+          "focalPoint": "The maroon torso, with the stated sleeve and trouser contrast"
+        },
+        "assessment": {
+          "points": [
+            23,
+            15,
+            16,
+            12,
+            11
+          ],
+          "note": "Forest sleeves and olive cargos repeat green at different depths around wine; the echo works but the coloured sleeve/trouser frame is busy. The long inner is tucked beneath the free oversized maroon crew; visible full sleeves establish the preferred half-over-full construction, but exact sleeve clearance and added bulk are unknown. The owned inner is smooth, not waffle; its button placket is mostly hidden.",
+          "version": "valet-fashion-v21-maroon-smooth-half",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led exact-composition assessment by Copilot / gpt-6.1-sol using both owner-supplied maroon product-reference views, the explicit same-material-as-dusky-blue statement and current owned construction facts. Component tuples and bottom-specific judgments are individually authored; assembly performs no colour-distance scoring or automatic layer bonus. Washed-blue and light-grey denims are straight fit. Unknown size, fibre, measurements, actual drape and layer clearance. Approximate #5e2437 wine palette is not calibrated dye. Photographic quick looks retain their original base fabric/cut, including legacy waffle in some templates, rather than proving exact smooth or rib construction. No body, accessories, backdrop or model quality is scored. Held recommendation rank0 preserves the old curated edit; rubric totals are not personal stars. No durable eligible personal rating or new dedicated editorial is asserted."
+        }
+      },
+      "white-henley--olive-cargos--owned-maroon-oversized-tee": {
+        "recommendation": {
+          "title": "Wine over white smooth henley / olive-green cargo trousers",
+          "mood": "everyday",
+          "reason": "Off-white sleeves clarify wine/olive layers, but the lighter arms and utility pockets divide attention slightly.",
+          "score": 0,
+          "status": "held",
+          "principle": "A reasoned wine-maroon colour hierarchy with the exact owned pieces and hem",
+          "focalPoint": "The maroon torso, with the stated sleeve and trouser contrast"
+        },
+        "assessment": {
+          "points": [
+            26,
+            18,
+            17,
+            12,
+            13
+          ],
+          "note": "Off-white sleeves clarify wine/olive layers, but the lighter arms and utility pockets divide attention slightly. The long inner is tucked beneath the free oversized maroon crew; visible full sleeves establish the preferred half-over-full construction, but exact sleeve clearance and added bulk are unknown. The owned inner is smooth, not waffle; its button placket is mostly hidden.",
+          "version": "valet-fashion-v21-maroon-smooth-half",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led exact-composition assessment by Copilot / gpt-6.1-sol using both owner-supplied maroon product-reference views, the explicit same-material-as-dusky-blue statement and current owned construction facts. Component tuples and bottom-specific judgments are individually authored; assembly performs no colour-distance scoring or automatic layer bonus. Washed-blue and light-grey denims are straight fit. Unknown size, fibre, measurements, actual drape and layer clearance. Approximate #5e2437 wine palette is not calibrated dye. Photographic quick looks retain their original base fabric/cut, including legacy waffle in some templates, rather than proving exact smooth or rib construction. No body, accessories, backdrop or model quality is scored. Held recommendation rank0 preserves the old curated edit; rubric totals are not personal stars. No durable eligible personal rating or new dedicated editorial is asserted."
+        }
+      },
+      "grey-ribbed--olive-cargos--owned-maroon-oversized-tee": {
+        "recommendation": {
+          "title": "Wine over grey-white ribbed long sleeve / olive-green cargo trousers",
+          "mood": "everyday",
+          "reason": "Silver ribs lighten wine and olive, but rib lines and cargo pockets compete more than plain cuffs would.",
+          "score": 0,
+          "status": "held",
+          "principle": "A reasoned wine-maroon colour hierarchy with the exact owned pieces and hem",
+          "focalPoint": "The maroon torso, with the stated sleeve and trouser contrast"
+        },
+        "assessment": {
+          "points": [
+            25,
+            17,
+            16,
+            12,
+            12
+          ],
+          "note": "Silver ribs lighten wine and olive, but rib lines and cargo pockets compete more than plain cuffs would. The long inner is tucked beneath the free oversized maroon crew; visible full sleeves establish the preferred half-over-full construction, but exact sleeve clearance and added bulk are unknown. Only the exposed sleeve ribs contribute; the smooth outer hides most of the ribbed torso.",
+          "version": "valet-fashion-v21-maroon-smooth-half",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led exact-composition assessment by Copilot / gpt-6.1-sol using both owner-supplied maroon product-reference views, the explicit same-material-as-dusky-blue statement and current owned construction facts. Component tuples and bottom-specific judgments are individually authored; assembly performs no colour-distance scoring or automatic layer bonus. Washed-blue and light-grey denims are straight fit. Unknown size, fibre, measurements, actual drape and layer clearance. Approximate #5e2437 wine palette is not calibrated dye. Photographic quick looks retain their original base fabric/cut, including legacy waffle in some templates, rather than proving exact smooth or rib construction. No body, accessories, backdrop or model quality is scored. Held recommendation rank0 preserves the old curated edit; rubric totals are not personal stars. No durable eligible personal rating or new dedicated editorial is asserted."
+        }
+      },
+      "light-blue-long-sleeve--olive-cargos--owned-maroon-oversized-tee": {
+        "recommendation": {
+          "title": "Wine over light blue smooth long sleeve / olive-green cargo trousers",
+          "mood": "everyday",
+          "reason": "Sky blue, wine and olive spread three distinct colours around the body; muted pockets help without creating a single clear accent.",
+          "score": 0,
+          "status": "held",
+          "principle": "A reasoned wine-maroon colour hierarchy with the exact owned pieces and hem",
+          "focalPoint": "The maroon torso, with the stated sleeve and trouser contrast"
+        },
+        "assessment": {
+          "points": [
+            23,
+            16,
+            16,
+            12,
+            11
+          ],
+          "note": "Sky blue, wine and olive spread three distinct colours around the body; muted pockets help without creating a single clear accent. The long inner is tucked beneath the free oversized maroon crew; visible full sleeves establish the preferred half-over-full construction, but exact sleeve clearance and added bulk are unknown. Smooth exposed cuffs add colour rather than an invented fabric texture.",
+          "version": "valet-fashion-v21-maroon-smooth-half",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led exact-composition assessment by Copilot / gpt-6.1-sol using both owner-supplied maroon product-reference views, the explicit same-material-as-dusky-blue statement and current owned construction facts. Component tuples and bottom-specific judgments are individually authored; assembly performs no colour-distance scoring or automatic layer bonus. Washed-blue and light-grey denims are straight fit. Unknown size, fibre, measurements, actual drape and layer clearance. Approximate #5e2437 wine palette is not calibrated dye. Photographic quick looks retain their original base fabric/cut, including legacy waffle in some templates, rather than proving exact smooth or rib construction. No body, accessories, backdrop or model quality is scored. Held recommendation rank0 preserves the old curated edit; rubric totals are not personal stars. No durable eligible personal rating or new dedicated editorial is asserted."
+        }
+      },
+      "camel-ribbed--olive-cargos--owned-maroon-oversized-tee": {
+        "recommendation": {
+          "title": "Wine over camel ribbed full sleeve / olive-green cargo trousers",
+          "mood": "everyday",
+          "reason": "Camel ribs, wine and olive make an earthy three-colour study, with pockets and sleeve lines adding competing detail.",
+          "score": 0,
+          "status": "held",
+          "principle": "A reasoned wine-maroon colour hierarchy with the exact owned pieces and hem",
+          "focalPoint": "The maroon torso, with the stated sleeve and trouser contrast"
+        },
+        "assessment": {
+          "points": [
+            24,
+            16,
+            16,
+            12,
+            12
+          ],
+          "note": "Camel ribs, wine and olive make an earthy three-colour study, with pockets and sleeve lines adding competing detail. The long inner is tucked beneath the free oversized maroon crew; visible full sleeves establish the preferred half-over-full construction, but exact sleeve clearance and added bulk are unknown. Only the exposed sleeve ribs contribute; the smooth outer hides most of the ribbed torso.",
+          "version": "valet-fashion-v21-maroon-smooth-half",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led exact-composition assessment by Copilot / gpt-6.1-sol using both owner-supplied maroon product-reference views, the explicit same-material-as-dusky-blue statement and current owned construction facts. Component tuples and bottom-specific judgments are individually authored; assembly performs no colour-distance scoring or automatic layer bonus. Washed-blue and light-grey denims are straight fit. Unknown size, fibre, measurements, actual drape and layer clearance. Approximate #5e2437 wine palette is not calibrated dye. Photographic quick looks retain their original base fabric/cut, including legacy waffle in some templates, rather than proving exact smooth or rib construction. No body, accessories, backdrop or model quality is scored. Held recommendation rank0 preserves the old curated edit; rubric totals are not personal stars. No durable eligible personal rating or new dedicated editorial is asserted."
+        }
+      },
+      "charcoal-ribbed--olive-cargos--owned-maroon-oversized-tee": {
+        "recommendation": {
+          "title": "Wine over charcoal ribbed full sleeve / olive-green cargo trousers",
+          "mood": "everyday",
+          "reason": "Dark ribs, wine and olive remain muted but divide attention between sleeve detail, torso hue and utility pockets.",
+          "score": 0,
+          "status": "held",
+          "principle": "A reasoned wine-maroon colour hierarchy with the exact owned pieces and hem",
+          "focalPoint": "The maroon torso, with the stated sleeve and trouser contrast"
+        },
+        "assessment": {
+          "points": [
+            24,
+            16,
+            16,
+            12,
+            12
+          ],
+          "note": "Dark ribs, wine and olive remain muted but divide attention between sleeve detail, torso hue and utility pockets. The long inner is tucked beneath the free oversized maroon crew; visible full sleeves establish the preferred half-over-full construction, but exact sleeve clearance and added bulk are unknown. Only the exposed sleeve ribs contribute; the smooth outer hides most of the ribbed torso.",
+          "version": "valet-fashion-v21-maroon-smooth-half",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led exact-composition assessment by Copilot / gpt-6.1-sol using both owner-supplied maroon product-reference views, the explicit same-material-as-dusky-blue statement and current owned construction facts. Component tuples and bottom-specific judgments are individually authored; assembly performs no colour-distance scoring or automatic layer bonus. Washed-blue and light-grey denims are straight fit. Unknown size, fibre, measurements, actual drape and layer clearance. Approximate #5e2437 wine palette is not calibrated dye. Photographic quick looks retain their original base fabric/cut, including legacy waffle in some templates, rather than proving exact smooth or rib construction. No body, accessories, backdrop or model quality is scored. Held recommendation rank0 preserves the old curated edit; rubric totals are not personal stars. No durable eligible personal rating or new dedicated editorial is asserted."
+        }
+      },
+      "olive-green-ribbed--olive-cargos--owned-maroon-oversized-tee": {
+        "recommendation": {
+          "title": "Wine over olive green ribbed full sleeve / olive-green cargo trousers",
+          "mood": "everyday",
+          "reason": "Olive sleeves echo the lighter olive cargos around wine. That frame is intentional, but ribs and pockets make the supporting greens detailed.",
+          "score": 0,
+          "status": "held",
+          "principle": "A reasoned wine-maroon colour hierarchy with the exact owned pieces and hem",
+          "focalPoint": "The maroon torso, with the stated sleeve and trouser contrast"
+        },
+        "assessment": {
+          "points": [
+            24,
+            16,
+            16,
+            12,
+            12
+          ],
+          "note": "Olive sleeves echo the lighter olive cargos around wine. That frame is intentional, but ribs and pockets make the supporting greens detailed. The long inner is tucked beneath the free oversized maroon crew; visible full sleeves establish the preferred half-over-full construction, but exact sleeve clearance and added bulk are unknown. Only the exposed sleeve ribs contribute; the smooth outer hides most of the ribbed torso.",
+          "version": "valet-fashion-v21-maroon-smooth-half",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led exact-composition assessment by Copilot / gpt-6.1-sol using both owner-supplied maroon product-reference views, the explicit same-material-as-dusky-blue statement and current owned construction facts. Component tuples and bottom-specific judgments are individually authored; assembly performs no colour-distance scoring or automatic layer bonus. Washed-blue and light-grey denims are straight fit. Unknown size, fibre, measurements, actual drape and layer clearance. Approximate #5e2437 wine palette is not calibrated dye. Photographic quick looks retain their original base fabric/cut, including legacy waffle in some templates, rather than proving exact smooth or rib construction. No body, accessories, backdrop or model quality is scored. Held recommendation rank0 preserves the old curated edit; rubric totals are not personal stars. No durable eligible personal rating or new dedicated editorial is asserted."
+        }
+      },
+      "baby-pink-long-sleeve--olive-cargos--owned-maroon-oversized-tee": {
+        "recommendation": {
+          "title": "Wine over baby pink oversized full sleeve / olive-green cargo trousers",
+          "mood": "everyday",
+          "reason": "Pink, wine and olive offer an interesting muted contrast, but the pale arms and coloured cargo legs compete for secondary attention.",
+          "score": 0,
+          "status": "held",
+          "principle": "A reasoned wine-maroon colour hierarchy with the exact owned pieces and hem",
+          "focalPoint": "The maroon torso, with the stated sleeve and trouser contrast"
+        },
+        "assessment": {
+          "points": [
+            24,
+            16,
+            16,
+            12,
+            12
+          ],
+          "note": "Pink, wine and olive offer an interesting muted contrast, but the pale arms and coloured cargo legs compete for secondary attention. The long inner is tucked beneath the free oversized maroon crew; visible full sleeves establish the preferred half-over-full construction, but exact sleeve clearance and added bulk are unknown. Smooth exposed cuffs add colour rather than an invented fabric texture.",
+          "version": "valet-fashion-v21-maroon-smooth-half",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led exact-composition assessment by Copilot / gpt-6.1-sol using both owner-supplied maroon product-reference views, the explicit same-material-as-dusky-blue statement and current owned construction facts. Component tuples and bottom-specific judgments are individually authored; assembly performs no colour-distance scoring or automatic layer bonus. Washed-blue and light-grey denims are straight fit. Unknown size, fibre, measurements, actual drape and layer clearance. Approximate #5e2437 wine palette is not calibrated dye. Photographic quick looks retain their original base fabric/cut, including legacy waffle in some templates, rather than proving exact smooth or rib construction. No body, accessories, backdrop or model quality is scored. Held recommendation rank0 preserves the old curated edit; rubric totals are not personal stars. No durable eligible personal rating or new dedicated editorial is asserted."
+        }
+      },
+      "navy-blue-long-sleeve--olive-cargos--owned-maroon-oversized-tee": {
+        "recommendation": {
+          "title": "Wine over navy blue oversized full sleeve / olive-green cargo trousers",
+          "mood": "everyday",
+          "reason": "Navy cuffs, wine torso and olive cargos create three subdued coloured areas with no clear light anchor.",
+          "score": 0,
+          "status": "held",
+          "principle": "A reasoned wine-maroon colour hierarchy with the exact owned pieces and hem",
+          "focalPoint": "The maroon torso, with the stated sleeve and trouser contrast"
+        },
+        "assessment": {
+          "points": [
+            22,
+            15,
+            15,
+            12,
+            10
+          ],
+          "note": "Navy cuffs, wine torso and olive cargos create three subdued coloured areas with no clear light anchor. The long inner is tucked beneath the free oversized maroon crew; visible full sleeves establish the preferred half-over-full construction, but exact sleeve clearance and added bulk are unknown. Smooth exposed cuffs add colour rather than an invented fabric texture.",
+          "version": "valet-fashion-v21-maroon-smooth-half",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led exact-composition assessment by Copilot / gpt-6.1-sol using both owner-supplied maroon product-reference views, the explicit same-material-as-dusky-blue statement and current owned construction facts. Component tuples and bottom-specific judgments are individually authored; assembly performs no colour-distance scoring or automatic layer bonus. Washed-blue and light-grey denims are straight fit. Unknown size, fibre, measurements, actual drape and layer clearance. Approximate #5e2437 wine palette is not calibrated dye. Photographic quick looks retain their original base fabric/cut, including legacy waffle in some templates, rather than proving exact smooth or rib construction. No body, accessories, backdrop or model quality is scored. Held recommendation rank0 preserves the old curated edit; rubric totals are not personal stars. No durable eligible personal rating or new dedicated editorial is asserted."
+        }
+      },
+      "maroon-oversized-tee--light-grey-jeans": {
+        "recommendation": {
+          "title": "Wine, untucked / light-grey plain denim",
+          "mood": "everyday",
+          "reason": "Pale grey straight-fit denim gives the dark maroon top the clearest value boundary. The free hem stays relaxed rather than shaped at the waist; simple smooth fabric makes colour the principal interest.",
+          "score": 0,
+          "status": "held",
+          "principle": "A reasoned wine-maroon colour hierarchy with the exact owned pieces and hem",
+          "focalPoint": "The maroon torso, with the stated sleeve and trouser contrast"
+        },
+        "assessment": {
+          "points": [
+            28,
+            19,
+            17,
+            11,
+            14
+          ],
+          "note": "Pale grey straight-fit denim gives the dark maroon top the clearest value boundary. The free hem stays relaxed rather than shaped at the waist; simple smooth fabric makes colour the principal interest. The owner confirms smooth uniform material like the dusky-blue tee, not waffle. A round crew and broad dropped-shoulder half sleeves keep this a simple casual colour block.",
+          "version": "valet-fashion-v21-maroon-smooth-half",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led exact-composition assessment by Copilot / gpt-6.1-sol using both owner-supplied maroon product-reference views, the explicit same-material-as-dusky-blue statement and current owned construction facts. Component tuples and bottom-specific judgments are individually authored; assembly performs no colour-distance scoring or automatic layer bonus. Washed-blue and light-grey denims are straight fit. Unknown size, fibre, measurements, actual drape and layer clearance. Approximate #5e2437 wine palette is not calibrated dye. Photographic quick looks retain their original base fabric/cut, including legacy waffle in some templates, rather than proving exact smooth or rib construction. No body, accessories, backdrop or model quality is scored. Held recommendation rank0 preserves the old curated edit; rubric totals are not personal stars. No durable eligible personal rating or new dedicated editorial is asserted."
+        }
+      },
+      "maroon-oversized-tee--light-grey-jeans--tucked": {
+        "recommendation": {
+          "title": "Wine, tucked / light-grey plain denim",
+          "mood": "everyday",
+          "reason": "Light-grey denim sharply frames the deep maroon above a visible waist. This is a strong graphic colour relationship, not proof that the tucked broad cut avoids bunching.",
+          "score": 0,
+          "status": "held",
+          "principle": "A reasoned wine-maroon colour hierarchy with the exact owned pieces and hem",
+          "focalPoint": "The maroon torso, with the stated sleeve and trouser contrast"
+        },
+        "assessment": {
+          "points": [
+            28,
+            19,
+            16,
+            11,
+            13
+          ],
+          "note": "Light-grey denim sharply frames the deep maroon above a visible waist. This is a strong graphic colour relationship, not proof that the tucked broad cut avoids bunching. The owner confirms smooth uniform material like the dusky-blue tee, not waffle. A round crew and broad dropped-shoulder half sleeves keep this a simple casual colour block.",
+          "version": "valet-fashion-v21-maroon-smooth-half",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led exact-composition assessment by Copilot / gpt-6.1-sol using both owner-supplied maroon product-reference views, the explicit same-material-as-dusky-blue statement and current owned construction facts. Component tuples and bottom-specific judgments are individually authored; assembly performs no colour-distance scoring or automatic layer bonus. Washed-blue and light-grey denims are straight fit. Unknown size, fibre, measurements, actual drape and layer clearance. Approximate #5e2437 wine palette is not calibrated dye. Photographic quick looks retain their original base fabric/cut, including legacy waffle in some templates, rather than proving exact smooth or rib construction. No body, accessories, backdrop or model quality is scored. Held recommendation rank0 preserves the old curated edit; rubric totals are not personal stars. No durable eligible personal rating or new dedicated editorial is asserted."
+        }
+      },
+      "charcoal-tee--light-grey-jeans--owned-maroon-oversized-tee": {
+        "recommendation": {
+          "title": "Wine over charcoal long sleeve / light-grey plain denim",
+          "mood": "everyday",
+          "reason": "Light-grey denim clearly anchors the close wine/charcoal layers; the dark sleeve break still needs careful reading.",
+          "score": 0,
+          "status": "held",
+          "principle": "A reasoned wine-maroon colour hierarchy with the exact owned pieces and hem",
+          "focalPoint": "The maroon torso, with the stated sleeve and trouser contrast"
+        },
+        "assessment": {
+          "points": [
+            26,
+            18,
+            17,
+            11,
+            13
+          ],
+          "note": "Light-grey denim clearly anchors the close wine/charcoal layers; the dark sleeve break still needs careful reading. The long inner is tucked beneath the free oversized maroon crew; visible full sleeves establish the preferred half-over-full construction, but exact sleeve clearance and added bulk are unknown. Smooth exposed cuffs add colour rather than an invented fabric texture.",
+          "version": "valet-fashion-v21-maroon-smooth-half",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led exact-composition assessment by Copilot / gpt-6.1-sol using both owner-supplied maroon product-reference views, the explicit same-material-as-dusky-blue statement and current owned construction facts. Component tuples and bottom-specific judgments are individually authored; assembly performs no colour-distance scoring or automatic layer bonus. Washed-blue and light-grey denims are straight fit. Unknown size, fibre, measurements, actual drape and layer clearance. Approximate #5e2437 wine palette is not calibrated dye. Photographic quick looks retain their original base fabric/cut, including legacy waffle in some templates, rather than proving exact smooth or rib construction. No body, accessories, backdrop or model quality is scored. Held recommendation rank0 preserves the old curated edit; rubric totals are not personal stars. No durable eligible personal rating or new dedicated editorial is asserted."
+        }
+      },
+      "white-tee--light-grey-jeans--owned-maroon-oversized-tee": {
+        "recommendation": {
+          "title": "Wine over cloud white long sleeve / light-grey plain denim",
+          "mood": "everyday",
+          "reason": "White sleeves and pale-grey denim surround one dark wine torso; their small temperature difference keeps the outer dominant.",
+          "score": 0,
+          "status": "held",
+          "principle": "A reasoned wine-maroon colour hierarchy with the exact owned pieces and hem",
+          "focalPoint": "The maroon torso, with the stated sleeve and trouser contrast"
+        },
+        "assessment": {
+          "points": [
+            28,
+            19,
+            18,
+            11,
+            14
+          ],
+          "note": "White sleeves and pale-grey denim surround one dark wine torso; their small temperature difference keeps the outer dominant. The long inner is tucked beneath the free oversized maroon crew; visible full sleeves establish the preferred half-over-full construction, but exact sleeve clearance and added bulk are unknown. Smooth exposed cuffs add colour rather than an invented fabric texture.",
+          "version": "valet-fashion-v21-maroon-smooth-half",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led exact-composition assessment by Copilot / gpt-6.1-sol using both owner-supplied maroon product-reference views, the explicit same-material-as-dusky-blue statement and current owned construction facts. Component tuples and bottom-specific judgments are individually authored; assembly performs no colour-distance scoring or automatic layer bonus. Washed-blue and light-grey denims are straight fit. Unknown size, fibre, measurements, actual drape and layer clearance. Approximate #5e2437 wine palette is not calibrated dye. Photographic quick looks retain their original base fabric/cut, including legacy waffle in some templates, rather than proving exact smooth or rib construction. No body, accessories, backdrop or model quality is scored. Held recommendation rank0 preserves the old curated edit; rubric totals are not personal stars. No durable eligible personal rating or new dedicated editorial is asserted."
+        }
+      },
+      "sand-tee--light-grey-jeans--owned-maroon-oversized-tee": {
+        "recommendation": {
+          "title": "Wine over sand long sleeve / light-grey plain denim",
+          "mood": "everyday",
+          "reason": "Sand sleeves warm the wine/pale-grey pairing; both lighter supports frame the outer, with a mild warm/cool split.",
+          "score": 0,
+          "status": "held",
+          "principle": "A reasoned wine-maroon colour hierarchy with the exact owned pieces and hem",
+          "focalPoint": "The maroon torso, with the stated sleeve and trouser contrast"
+        },
+        "assessment": {
+          "points": [
+            27,
+            18,
+            17,
+            11,
+            13
+          ],
+          "note": "Sand sleeves warm the wine/pale-grey pairing; both lighter supports frame the outer, with a mild warm/cool split. The long inner is tucked beneath the free oversized maroon crew; visible full sleeves establish the preferred half-over-full construction, but exact sleeve clearance and added bulk are unknown. Smooth exposed cuffs add colour rather than an invented fabric texture.",
+          "version": "valet-fashion-v21-maroon-smooth-half",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led exact-composition assessment by Copilot / gpt-6.1-sol using both owner-supplied maroon product-reference views, the explicit same-material-as-dusky-blue statement and current owned construction facts. Component tuples and bottom-specific judgments are individually authored; assembly performs no colour-distance scoring or automatic layer bonus. Washed-blue and light-grey denims are straight fit. Unknown size, fibre, measurements, actual drape and layer clearance. Approximate #5e2437 wine palette is not calibrated dye. Photographic quick looks retain their original base fabric/cut, including legacy waffle in some templates, rather than proving exact smooth or rib construction. No body, accessories, backdrop or model quality is scored. Held recommendation rank0 preserves the old curated edit; rubric totals are not personal stars. No durable eligible personal rating or new dedicated editorial is asserted."
+        }
+      },
+      "lilac-tee--light-grey-jeans--owned-maroon-oversized-tee": {
+        "recommendation": {
+          "title": "Wine over lilac long sleeve / light-grey plain denim",
+          "mood": "everyday",
+          "reason": "Pale lilac and grey denim frame wine with a restrained cool surround; the sleeves are coloured without challenging the torso.",
+          "score": 0,
+          "status": "held",
+          "principle": "A reasoned wine-maroon colour hierarchy with the exact owned pieces and hem",
+          "focalPoint": "The maroon torso, with the stated sleeve and trouser contrast"
+        },
+        "assessment": {
+          "points": [
+            28,
+            19,
+            18,
+            11,
+            14
+          ],
+          "note": "Pale lilac and grey denim frame wine with a restrained cool surround; the sleeves are coloured without challenging the torso. The long inner is tucked beneath the free oversized maroon crew; visible full sleeves establish the preferred half-over-full construction, but exact sleeve clearance and added bulk are unknown. Smooth exposed cuffs add colour rather than an invented fabric texture.",
+          "version": "valet-fashion-v21-maroon-smooth-half",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led exact-composition assessment by Copilot / gpt-6.1-sol using both owner-supplied maroon product-reference views, the explicit same-material-as-dusky-blue statement and current owned construction facts. Component tuples and bottom-specific judgments are individually authored; assembly performs no colour-distance scoring or automatic layer bonus. Washed-blue and light-grey denims are straight fit. Unknown size, fibre, measurements, actual drape and layer clearance. Approximate #5e2437 wine palette is not calibrated dye. Photographic quick looks retain their original base fabric/cut, including legacy waffle in some templates, rather than proving exact smooth or rib construction. No body, accessories, backdrop or model quality is scored. Held recommendation rank0 preserves the old curated edit; rubric totals are not personal stars. No durable eligible personal rating or new dedicated editorial is asserted."
+        }
+      },
+      "red-tee--light-grey-jeans--owned-maroon-oversized-tee": {
+        "recommendation": {
+          "title": "Wine over brick red long sleeve / light-grey plain denim",
+          "mood": "everyday",
+          "reason": "Pale-grey denim separates the two red depths cleanly from the legs, while the brighter sleeves remain a competing focus.",
+          "score": 0,
+          "status": "held",
+          "principle": "A reasoned wine-maroon colour hierarchy with the exact owned pieces and hem",
+          "focalPoint": "The maroon torso, with the stated sleeve and trouser contrast"
+        },
+        "assessment": {
+          "points": [
+            25,
+            18,
+            16,
+            11,
+            12
+          ],
+          "note": "Pale-grey denim separates the two red depths cleanly from the legs, while the brighter sleeves remain a competing focus. The long inner is tucked beneath the free oversized maroon crew; visible full sleeves establish the preferred half-over-full construction, but exact sleeve clearance and added bulk are unknown. Smooth exposed cuffs add colour rather than an invented fabric texture.",
+          "version": "valet-fashion-v21-maroon-smooth-half",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led exact-composition assessment by Copilot / gpt-6.1-sol using both owner-supplied maroon product-reference views, the explicit same-material-as-dusky-blue statement and current owned construction facts. Component tuples and bottom-specific judgments are individually authored; assembly performs no colour-distance scoring or automatic layer bonus. Washed-blue and light-grey denims are straight fit. Unknown size, fibre, measurements, actual drape and layer clearance. Approximate #5e2437 wine palette is not calibrated dye. Photographic quick looks retain their original base fabric/cut, including legacy waffle in some templates, rather than proving exact smooth or rib construction. No body, accessories, backdrop or model quality is scored. Held recommendation rank0 preserves the old curated edit; rubric totals are not personal stars. No durable eligible personal rating or new dedicated editorial is asserted."
+        }
+      },
+      "brown-waffle--light-grey-jeans--owned-maroon-oversized-tee": {
+        "recommendation": {
+          "title": "Wine over brown waffle long sleeve / light-grey plain denim",
+          "mood": "everyday",
+          "reason": "Pale-grey denim gives the dark wine/cocoa pair a lower boundary; the small exposed waffle areas supply restrained texture.",
+          "score": 0,
+          "status": "held",
+          "principle": "A reasoned wine-maroon colour hierarchy with the exact owned pieces and hem",
+          "focalPoint": "The maroon torso, with the stated sleeve and trouser contrast"
+        },
+        "assessment": {
+          "points": [
+            25,
+            17,
+            16,
+            12,
+            12
+          ],
+          "note": "Pale-grey denim gives the dark wine/cocoa pair a lower boundary; the small exposed waffle areas supply restrained texture. The long inner is tucked beneath the free oversized maroon crew; visible full sleeves establish the preferred half-over-full construction, but exact sleeve clearance and added bulk are unknown. Only exposed waffle sleeves contribute texture; the outer hides most torso texture and the Henley placket.",
+          "version": "valet-fashion-v21-maroon-smooth-half",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led exact-composition assessment by Copilot / gpt-6.1-sol using both owner-supplied maroon product-reference views, the explicit same-material-as-dusky-blue statement and current owned construction facts. Component tuples and bottom-specific judgments are individually authored; assembly performs no colour-distance scoring or automatic layer bonus. Washed-blue and light-grey denims are straight fit. Unknown size, fibre, measurements, actual drape and layer clearance. Approximate #5e2437 wine palette is not calibrated dye. Photographic quick looks retain their original base fabric/cut, including legacy waffle in some templates, rather than proving exact smooth or rib construction. No body, accessories, backdrop or model quality is scored. Held recommendation rank0 preserves the old curated edit; rubric totals are not personal stars. No durable eligible personal rating or new dedicated editorial is asserted."
+        }
+      },
+      "black-henley--light-grey-jeans--owned-maroon-oversized-tee": {
+        "recommendation": {
+          "title": "Wine over black smooth henley / light-grey plain denim",
+          "mood": "everyday",
+          "reason": "Grey denim lightens the wine/black upper block and keeps the sleeve outline readable without inventing visible buttons.",
+          "score": 0,
+          "status": "held",
+          "principle": "A reasoned wine-maroon colour hierarchy with the exact owned pieces and hem",
+          "focalPoint": "The maroon torso, with the stated sleeve and trouser contrast"
+        },
+        "assessment": {
+          "points": [
+            27,
+            18,
+            17,
+            11,
+            13
+          ],
+          "note": "Grey denim lightens the wine/black upper block and keeps the sleeve outline readable without inventing visible buttons. The long inner is tucked beneath the free oversized maroon crew; visible full sleeves establish the preferred half-over-full construction, but exact sleeve clearance and added bulk are unknown. The owned inner is smooth, not waffle; its button placket is mostly hidden.",
+          "version": "valet-fashion-v21-maroon-smooth-half",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led exact-composition assessment by Copilot / gpt-6.1-sol using both owner-supplied maroon product-reference views, the explicit same-material-as-dusky-blue statement and current owned construction facts. Component tuples and bottom-specific judgments are individually authored; assembly performs no colour-distance scoring or automatic layer bonus. Washed-blue and light-grey denims are straight fit. Unknown size, fibre, measurements, actual drape and layer clearance. Approximate #5e2437 wine palette is not calibrated dye. Photographic quick looks retain their original base fabric/cut, including legacy waffle in some templates, rather than proving exact smooth or rib construction. No body, accessories, backdrop or model quality is scored. Held recommendation rank0 preserves the old curated edit; rubric totals are not personal stars. No durable eligible personal rating or new dedicated editorial is asserted."
+        }
+      },
+      "maroon-henley--light-grey-jeans--owned-maroon-oversized-tee": {
+        "recommendation": {
+          "title": "Wine over maroon smooth henley / light-grey plain denim",
+          "mood": "everyday",
+          "reason": "Pale-grey denim gives the near-monochrome maroon top a strong boundary; the layered sleeve construction remains visually subtle.",
+          "score": 0,
+          "status": "held",
+          "principle": "A reasoned wine-maroon colour hierarchy with the exact owned pieces and hem",
+          "focalPoint": "The maroon torso, with the stated sleeve and trouser contrast"
+        },
+        "assessment": {
+          "points": [
+            26,
+            18,
+            16,
+            11,
+            13
+          ],
+          "note": "Pale-grey denim gives the near-monochrome maroon top a strong boundary; the layered sleeve construction remains visually subtle. The long inner is tucked beneath the free oversized maroon crew; visible full sleeves establish the preferred half-over-full construction, but exact sleeve clearance and added bulk are unknown. The owned inner is smooth, not waffle; its button placket is mostly hidden.",
+          "version": "valet-fashion-v21-maroon-smooth-half",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led exact-composition assessment by Copilot / gpt-6.1-sol using both owner-supplied maroon product-reference views, the explicit same-material-as-dusky-blue statement and current owned construction facts. Component tuples and bottom-specific judgments are individually authored; assembly performs no colour-distance scoring or automatic layer bonus. Washed-blue and light-grey denims are straight fit. Unknown size, fibre, measurements, actual drape and layer clearance. Approximate #5e2437 wine palette is not calibrated dye. Photographic quick looks retain their original base fabric/cut, including legacy waffle in some templates, rather than proving exact smooth or rib construction. No body, accessories, backdrop or model quality is scored. Held recommendation rank0 preserves the old curated edit; rubric totals are not personal stars. No durable eligible personal rating or new dedicated editorial is asserted."
+        }
+      },
+      "green-henley--light-grey-jeans--owned-maroon-oversized-tee": {
+        "recommendation": {
+          "title": "Wine over green smooth henley / light-grey plain denim",
+          "mood": "everyday",
+          "reason": "Light-grey denim anchors the dark wine/green pair with a clean value break; the two upper hues stay muted rather than vivid opposites.",
+          "score": 0,
+          "status": "held",
+          "principle": "A reasoned wine-maroon colour hierarchy with the exact owned pieces and hem",
+          "focalPoint": "The maroon torso, with the stated sleeve and trouser contrast"
+        },
+        "assessment": {
+          "points": [
+            26,
+            18,
+            17,
+            11,
+            13
+          ],
+          "note": "Light-grey denim anchors the dark wine/green pair with a clean value break; the two upper hues stay muted rather than vivid opposites. The long inner is tucked beneath the free oversized maroon crew; visible full sleeves establish the preferred half-over-full construction, but exact sleeve clearance and added bulk are unknown. The owned inner is smooth, not waffle; its button placket is mostly hidden.",
+          "version": "valet-fashion-v21-maroon-smooth-half",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led exact-composition assessment by Copilot / gpt-6.1-sol using both owner-supplied maroon product-reference views, the explicit same-material-as-dusky-blue statement and current owned construction facts. Component tuples and bottom-specific judgments are individually authored; assembly performs no colour-distance scoring or automatic layer bonus. Washed-blue and light-grey denims are straight fit. Unknown size, fibre, measurements, actual drape and layer clearance. Approximate #5e2437 wine palette is not calibrated dye. Photographic quick looks retain their original base fabric/cut, including legacy waffle in some templates, rather than proving exact smooth or rib construction. No body, accessories, backdrop or model quality is scored. Held recommendation rank0 preserves the old curated edit; rubric totals are not personal stars. No durable eligible personal rating or new dedicated editorial is asserted."
+        }
+      },
+      "white-henley--light-grey-jeans--owned-maroon-oversized-tee": {
+        "recommendation": {
+          "title": "Wine over white smooth henley / light-grey plain denim",
+          "mood": "everyday",
+          "reason": "Off-white sleeves and grey denim surround a dark wine centre. The visible colour relationship matches the white-crew idea without claiming an identical dye.",
+          "score": 0,
+          "status": "held",
+          "principle": "A reasoned wine-maroon colour hierarchy with the exact owned pieces and hem",
+          "focalPoint": "The maroon torso, with the stated sleeve and trouser contrast"
+        },
+        "assessment": {
+          "points": [
+            28,
+            19,
+            18,
+            11,
+            14
+          ],
+          "note": "Off-white sleeves and grey denim surround a dark wine centre. The visible colour relationship matches the white-crew idea without claiming an identical dye. The long inner is tucked beneath the free oversized maroon crew; visible full sleeves establish the preferred half-over-full construction, but exact sleeve clearance and added bulk are unknown. The owned inner is smooth, not waffle; its button placket is mostly hidden.",
+          "version": "valet-fashion-v21-maroon-smooth-half",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led exact-composition assessment by Copilot / gpt-6.1-sol using both owner-supplied maroon product-reference views, the explicit same-material-as-dusky-blue statement and current owned construction facts. Component tuples and bottom-specific judgments are individually authored; assembly performs no colour-distance scoring or automatic layer bonus. Washed-blue and light-grey denims are straight fit. Unknown size, fibre, measurements, actual drape and layer clearance. Approximate #5e2437 wine palette is not calibrated dye. Photographic quick looks retain their original base fabric/cut, including legacy waffle in some templates, rather than proving exact smooth or rib construction. No body, accessories, backdrop or model quality is scored. Held recommendation rank0 preserves the old curated edit; rubric totals are not personal stars. No durable eligible personal rating or new dedicated editorial is asserted."
+        }
+      },
+      "grey-ribbed--light-grey-jeans--owned-maroon-oversized-tee": {
+        "recommendation": {
+          "title": "Wine over grey-white ribbed long sleeve / light-grey plain denim",
+          "mood": "everyday",
+          "reason": "Pale ribs echo light-grey denim around wine. The light frame is convincing, while similar greys leave texture rather than hue to distinguish the supports.",
+          "score": 0,
+          "status": "held",
+          "principle": "A reasoned wine-maroon colour hierarchy with the exact owned pieces and hem",
+          "focalPoint": "The maroon torso, with the stated sleeve and trouser contrast"
+        },
+        "assessment": {
+          "points": [
+            28,
+            19,
+            17,
+            12,
+            14
+          ],
+          "note": "Pale ribs echo light-grey denim around wine. The light frame is convincing, while similar greys leave texture rather than hue to distinguish the supports. The long inner is tucked beneath the free oversized maroon crew; visible full sleeves establish the preferred half-over-full construction, but exact sleeve clearance and added bulk are unknown. Only the exposed sleeve ribs contribute; the smooth outer hides most of the ribbed torso.",
+          "version": "valet-fashion-v21-maroon-smooth-half",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led exact-composition assessment by Copilot / gpt-6.1-sol using both owner-supplied maroon product-reference views, the explicit same-material-as-dusky-blue statement and current owned construction facts. Component tuples and bottom-specific judgments are individually authored; assembly performs no colour-distance scoring or automatic layer bonus. Washed-blue and light-grey denims are straight fit. Unknown size, fibre, measurements, actual drape and layer clearance. Approximate #5e2437 wine palette is not calibrated dye. Photographic quick looks retain their original base fabric/cut, including legacy waffle in some templates, rather than proving exact smooth or rib construction. No body, accessories, backdrop or model quality is scored. Held recommendation rank0 preserves the old curated edit; rubric totals are not personal stars. No durable eligible personal rating or new dedicated editorial is asserted."
+        }
+      },
+      "light-blue-long-sleeve--light-grey-jeans--owned-maroon-oversized-tee": {
+        "recommendation": {
+          "title": "Wine over light blue smooth long sleeve / light-grey plain denim",
+          "mood": "everyday",
+          "reason": "Pale blue arms and grey denim give a cool light frame to wine; smooth surfaces make this a colour-led rather than texture-led look.",
+          "score": 0,
+          "status": "held",
+          "principle": "A reasoned wine-maroon colour hierarchy with the exact owned pieces and hem",
+          "focalPoint": "The maroon torso, with the stated sleeve and trouser contrast"
+        },
+        "assessment": {
+          "points": [
+            27,
+            19,
+            17,
+            11,
+            13
+          ],
+          "note": "Pale blue arms and grey denim give a cool light frame to wine; smooth surfaces make this a colour-led rather than texture-led look. The long inner is tucked beneath the free oversized maroon crew; visible full sleeves establish the preferred half-over-full construction, but exact sleeve clearance and added bulk are unknown. Smooth exposed cuffs add colour rather than an invented fabric texture.",
+          "version": "valet-fashion-v21-maroon-smooth-half",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led exact-composition assessment by Copilot / gpt-6.1-sol using both owner-supplied maroon product-reference views, the explicit same-material-as-dusky-blue statement and current owned construction facts. Component tuples and bottom-specific judgments are individually authored; assembly performs no colour-distance scoring or automatic layer bonus. Washed-blue and light-grey denims are straight fit. Unknown size, fibre, measurements, actual drape and layer clearance. Approximate #5e2437 wine palette is not calibrated dye. Photographic quick looks retain their original base fabric/cut, including legacy waffle in some templates, rather than proving exact smooth or rib construction. No body, accessories, backdrop or model quality is scored. Held recommendation rank0 preserves the old curated edit; rubric totals are not personal stars. No durable eligible personal rating or new dedicated editorial is asserted."
+        }
+      },
+      "camel-ribbed--light-grey-jeans--owned-maroon-oversized-tee": {
+        "recommendation": {
+          "title": "Wine over camel ribbed full sleeve / light-grey plain denim",
+          "mood": "everyday",
+          "reason": "Camel rib sleeves warm the wine/pale-grey pairing; the light support is coherent but divided between different temperatures.",
+          "score": 0,
+          "status": "held",
+          "principle": "A reasoned wine-maroon colour hierarchy with the exact owned pieces and hem",
+          "focalPoint": "The maroon torso, with the stated sleeve and trouser contrast"
+        },
+        "assessment": {
+          "points": [
+            27,
+            18,
+            17,
+            12,
+            13
+          ],
+          "note": "Camel rib sleeves warm the wine/pale-grey pairing; the light support is coherent but divided between different temperatures. The long inner is tucked beneath the free oversized maroon crew; visible full sleeves establish the preferred half-over-full construction, but exact sleeve clearance and added bulk are unknown. Only the exposed sleeve ribs contribute; the smooth outer hides most of the ribbed torso.",
+          "version": "valet-fashion-v21-maroon-smooth-half",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led exact-composition assessment by Copilot / gpt-6.1-sol using both owner-supplied maroon product-reference views, the explicit same-material-as-dusky-blue statement and current owned construction facts. Component tuples and bottom-specific judgments are individually authored; assembly performs no colour-distance scoring or automatic layer bonus. Washed-blue and light-grey denims are straight fit. Unknown size, fibre, measurements, actual drape and layer clearance. Approximate #5e2437 wine palette is not calibrated dye. Photographic quick looks retain their original base fabric/cut, including legacy waffle in some templates, rather than proving exact smooth or rib construction. No body, accessories, backdrop or model quality is scored. Held recommendation rank0 preserves the old curated edit; rubric totals are not personal stars. No durable eligible personal rating or new dedicated editorial is asserted."
+        }
+      },
+      "charcoal-ribbed--light-grey-jeans--owned-maroon-oversized-tee": {
+        "recommendation": {
+          "title": "Wine over charcoal ribbed full sleeve / light-grey plain denim",
+          "mood": "everyday",
+          "reason": "Grey denim anchors wine and dark charcoal ribs with a lighter leg field; close upper values remain a deliberate limitation.",
+          "score": 0,
+          "status": "held",
+          "principle": "A reasoned wine-maroon colour hierarchy with the exact owned pieces and hem",
+          "focalPoint": "The maroon torso, with the stated sleeve and trouser contrast"
+        },
+        "assessment": {
+          "points": [
+            27,
+            18,
+            17,
+            12,
+            13
+          ],
+          "note": "Grey denim anchors wine and dark charcoal ribs with a lighter leg field; close upper values remain a deliberate limitation. The long inner is tucked beneath the free oversized maroon crew; visible full sleeves establish the preferred half-over-full construction, but exact sleeve clearance and added bulk are unknown. Only the exposed sleeve ribs contribute; the smooth outer hides most of the ribbed torso.",
+          "version": "valet-fashion-v21-maroon-smooth-half",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led exact-composition assessment by Copilot / gpt-6.1-sol using both owner-supplied maroon product-reference views, the explicit same-material-as-dusky-blue statement and current owned construction facts. Component tuples and bottom-specific judgments are individually authored; assembly performs no colour-distance scoring or automatic layer bonus. Washed-blue and light-grey denims are straight fit. Unknown size, fibre, measurements, actual drape and layer clearance. Approximate #5e2437 wine palette is not calibrated dye. Photographic quick looks retain their original base fabric/cut, including legacy waffle in some templates, rather than proving exact smooth or rib construction. No body, accessories, backdrop or model quality is scored. Held recommendation rank0 preserves the old curated edit; rubric totals are not personal stars. No durable eligible personal rating or new dedicated editorial is asserted."
+        }
+      },
+      "olive-green-ribbed--light-grey-jeans--owned-maroon-oversized-tee": {
+        "recommendation": {
+          "title": "Wine over olive green ribbed full sleeve / light-grey plain denim",
+          "mood": "everyday",
+          "reason": "Pale-grey denim lifts the wine/olive rib pair and leaves the torso as the dominant deep colour; the upper values still sit close.",
+          "score": 0,
+          "status": "held",
+          "principle": "A reasoned wine-maroon colour hierarchy with the exact owned pieces and hem",
+          "focalPoint": "The maroon torso, with the stated sleeve and trouser contrast"
+        },
+        "assessment": {
+          "points": [
+            26,
+            18,
+            17,
+            12,
+            13
+          ],
+          "note": "Pale-grey denim lifts the wine/olive rib pair and leaves the torso as the dominant deep colour; the upper values still sit close. The long inner is tucked beneath the free oversized maroon crew; visible full sleeves establish the preferred half-over-full construction, but exact sleeve clearance and added bulk are unknown. Only the exposed sleeve ribs contribute; the smooth outer hides most of the ribbed torso.",
+          "version": "valet-fashion-v21-maroon-smooth-half",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led exact-composition assessment by Copilot / gpt-6.1-sol using both owner-supplied maroon product-reference views, the explicit same-material-as-dusky-blue statement and current owned construction facts. Component tuples and bottom-specific judgments are individually authored; assembly performs no colour-distance scoring or automatic layer bonus. Washed-blue and light-grey denims are straight fit. Unknown size, fibre, measurements, actual drape and layer clearance. Approximate #5e2437 wine palette is not calibrated dye. Photographic quick looks retain their original base fabric/cut, including legacy waffle in some templates, rather than proving exact smooth or rib construction. No body, accessories, backdrop or model quality is scored. Held recommendation rank0 preserves the old curated edit; rubric totals are not personal stars. No durable eligible personal rating or new dedicated editorial is asserted."
+        }
+      },
+      "baby-pink-long-sleeve--light-grey-jeans--owned-maroon-oversized-tee": {
+        "recommendation": {
+          "title": "Wine over baby pink oversized full sleeve / light-grey plain denim",
+          "mood": "everyday",
+          "reason": "Pink arms and grey denim form a light surround for wine; the related upper hues are coherent without asserting matching dyes.",
+          "score": 0,
+          "status": "held",
+          "principle": "A reasoned wine-maroon colour hierarchy with the exact owned pieces and hem",
+          "focalPoint": "The maroon torso, with the stated sleeve and trouser contrast"
+        },
+        "assessment": {
+          "points": [
+            28,
+            19,
+            18,
+            11,
+            14
+          ],
+          "note": "Pink arms and grey denim form a light surround for wine; the related upper hues are coherent without asserting matching dyes. The long inner is tucked beneath the free oversized maroon crew; visible full sleeves establish the preferred half-over-full construction, but exact sleeve clearance and added bulk are unknown. Smooth exposed cuffs add colour rather than an invented fabric texture.",
+          "version": "valet-fashion-v21-maroon-smooth-half",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led exact-composition assessment by Copilot / gpt-6.1-sol using both owner-supplied maroon product-reference views, the explicit same-material-as-dusky-blue statement and current owned construction facts. Component tuples and bottom-specific judgments are individually authored; assembly performs no colour-distance scoring or automatic layer bonus. Washed-blue and light-grey denims are straight fit. Unknown size, fibre, measurements, actual drape and layer clearance. Approximate #5e2437 wine palette is not calibrated dye. Photographic quick looks retain their original base fabric/cut, including legacy waffle in some templates, rather than proving exact smooth or rib construction. No body, accessories, backdrop or model quality is scored. Held recommendation rank0 preserves the old curated edit; rubric totals are not personal stars. No durable eligible personal rating or new dedicated editorial is asserted."
+        }
+      },
+      "navy-blue-long-sleeve--light-grey-jeans--owned-maroon-oversized-tee": {
+        "recommendation": {
+          "title": "Wine over navy blue oversized full sleeve / light-grey plain denim",
+          "mood": "everyday",
+          "reason": "Pale-grey denim gives the close navy/wine upper fields a decisive lower boundary, though the sleeve colours remain dark and subtle.",
+          "score": 0,
+          "status": "held",
+          "principle": "A reasoned wine-maroon colour hierarchy with the exact owned pieces and hem",
+          "focalPoint": "The maroon torso, with the stated sleeve and trouser contrast"
+        },
+        "assessment": {
+          "points": [
+            26,
+            18,
+            17,
+            11,
+            13
+          ],
+          "note": "Pale-grey denim gives the close navy/wine upper fields a decisive lower boundary, though the sleeve colours remain dark and subtle. The long inner is tucked beneath the free oversized maroon crew; visible full sleeves establish the preferred half-over-full construction, but exact sleeve clearance and added bulk are unknown. Smooth exposed cuffs add colour rather than an invented fabric texture.",
+          "version": "valet-fashion-v21-maroon-smooth-half",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led exact-composition assessment by Copilot / gpt-6.1-sol using both owner-supplied maroon product-reference views, the explicit same-material-as-dusky-blue statement and current owned construction facts. Component tuples and bottom-specific judgments are individually authored; assembly performs no colour-distance scoring or automatic layer bonus. Washed-blue and light-grey denims are straight fit. Unknown size, fibre, measurements, actual drape and layer clearance. Approximate #5e2437 wine palette is not calibrated dye. Photographic quick looks retain their original base fabric/cut, including legacy waffle in some templates, rather than proving exact smooth or rib construction. No body, accessories, backdrop or model quality is scored. Held recommendation rank0 preserves the old curated edit; rubric totals are not personal stars. No durable eligible personal rating or new dedicated editorial is asserted."
+        }
+      }
+    }
   }
 ];
