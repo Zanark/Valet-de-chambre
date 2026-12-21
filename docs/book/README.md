@@ -2,6 +2,14 @@
 
 **A small engineering book about a photographic wardrobe on a static foundation.**
 
+Chapter5/S130 follows a smooth maroon half sleeve through construction-aware
+product reuse, current95-recipe derivation and exact-identity preservation.
+The changed-condition exercise distinguishes a new ordinary inner from an
+unrelated hoodie; the actual stale all-short-sleeves-are-waffle assertion
+demonstrates why tests must preserve confirmed facts rather than invent a
+material restriction. Local/source/Actions/public outcomes stay separate;
+frozen editions below are not renewed.
+
 Chapter5/S128-S129 teaches the closed eight-request Hoodie Fever dependency
 batch, shared exact-pair assessment conflicts and why release eligibility is a
 product priority decision. The owner-selected standing preview replaces rejected

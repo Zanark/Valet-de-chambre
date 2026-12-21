@@ -5,7 +5,20 @@ It preserves the actual brief, attempts, failures, decisions and limits as a
 readable project story for later video-script research.
 
 Canonical editable input: [manuscript.json](manuscript.json).
-The current source is **v108-a-normal-pose-and-a-release-that-can-move**, with125 scenes.
+The current source is **v109-the-same-cloth-not-the-same-shirt**, with126 scenes.
+One smooth maroon oversized half sleeve reuses the owner's dusty-blue material
+reference without merging garment identities or personal ratings. The new scene
+follows95 current exact outfits, honest colour-only product provenance, all
+three product editions/95 actual palette reviews and the stale universal-waffle
+assertion caught by the integrated rehearsal. All125 preceding scenes and frozen
+editions remain unchanged; corrected local qualification, safe source push,
+Actions initiation and public delivery have separate receipts.
+The corrected38-garment invocation passes build117 domains/twelve scoped
+browser journeys;24 package/publication guards pass separately. Actual
+local readiness takes17m02.094s from the original request, retaining the
+failed material assertion, not a ten-minute success.
+
+The preceding source is **v108-a-normal-pose-and-a-release-that-can-move**, with125 scenes.
 Four hoodies and four heavy-duty baggy cargo joggers require genuine domain
 types, sixteen shared exact judgments and final2+1 pockets. The story retains
 rejected breakdance directions, the owner's normal-standing choice, actual

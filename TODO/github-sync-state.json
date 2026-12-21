@@ -593,14 +593,21 @@
       "issue": "https://github.com/Zanark/Valet-de-chambre/issues/86",
       "number": 86,
       "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhTnurA",
-      "bodyHash": "8fde9baeeedc850381f7002353074950dd9fe37f2294e08c62c96641c20e62c0",
+      "bodyHash": "23ae4d94b15e90fd02263ac88204064df165ae4418bd716fa21fd3723a994a46",
       "status": "In Progress"
     },
     "88_WEBSITE_RELEASE_GATES.todo": {
       "issue": "https://github.com/Zanark/Valet-de-chambre/issues/87",
       "number": 87,
       "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhTnuyk",
-      "bodyHash": "28621c60de41276c99f26a0994bbe3c45da83b55f4c6c0e3b8f3ad91afddc2ca",
+      "bodyHash": "68d717c9454dde52615b61f991a2baf022ab6066e0b03da3c22b3f1ffeb3b5fa",
+      "status": "In Progress"
+    },
+    "89_MAROON_OVERSIZED_TEE.todo": {
+      "issue": "https://github.com/Zanark/Valet-de-chambre/issues/88",
+      "number": 88,
+      "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhTogkg",
+      "bodyHash": "0a73afa9a9cdc1db5479fbfde151fcda83b84be88eb07fafa5a59db7a79c8683",
       "status": "In Progress"
     }
   },

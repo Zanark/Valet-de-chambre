@@ -1281,8 +1281,8 @@ describe('owned inventory and pairings', () => {
     const state = initialLife();
     rateOutfit(state, historical, 1); rateOutfit(state, layer, 5);
     expect(validateLife(JSON.parse(JSON.stringify(state)))).toEqual(state);
-    for (const garment of wardrobe.filter(item => item.model === 'short-sleeve' && item.id !== 'navy-half-sleeve')) {
-      expect(garment.texture).toBe('waffle');
+    for (const id of ['charcoal-half-sleeve', 'olive-half-sleeve', 'white-half-sleeve', 'sand-half-sleeve']) {
+      expect(getGarment(id).texture).toBe('waffle');
     }
     const white = wardrobe.find(item => item.id === 'white-half-sleeve')!;
     expect(white.size).toBeNull();

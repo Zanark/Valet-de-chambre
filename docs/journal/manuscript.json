@@ -3,12 +3,17 @@
   "title": "A wardrobe, not a shopping list",
   "subtitle": "From a fitting room to a single-screen wardrobe",
   "author": "Valet de chambre development notebook",
-  "edition": "v108-a-normal-pose-and-a-release-that-can-move",
+  "edition": "v109-the-same-cloth-not-the-same-shirt",
   "audience": "private-local",
   "displayOffset": "+05:30",
-  "cutoff": "2026-12-22T03:10:51.431+05:30",
-  "scopeNote": "The108th maintained source has125 scenes and preserves all124 preceding scenes unchanged. Four hoodies/four heavy-duty baggy joggers form16 reviewed untucked Hoodie Fever pairs with final2+1 pockets. Includes rejected robot/airborne/inverted poses, owner-selected normal standing direction, actual sleeve-mask and purchase-partner corrections, and explicit removal of native wallpaper/cosmetic material audits from website release gates. Final local qualification, source push, Actions initiation and hosted/public outcomes have separate receipts. Frozen editions are not renewed.",
+  "cutoff": "2026-12-22T03:44:15.840463+05:30",
+  "scopeNote": "The109th maintained source has126 scenes and preserves all125 preceding scenes unchanged. One explicitly owned smooth maroon oversized half sleeve uses the owner's dusky-blue material reference, a documented colour-only realistic product derivative and95 individually authored exact outfit assessments. Includes complete six-sheet product/palette review and the actual stale all-short-sleeves-are-waffle domain failure; final isolated qualification, source push, Actions initiation and public outcomes have separate receipts. Frozen editions are not renewed.",
   "sources": [
+    {
+      "id": "maroon-oversized-tee",
+      "path": "TODO/89_MAROON_OVERSIZED_TEE.todo",
+      "description": "Owner's maroon garment and explicit dusty-blue material comparison; actual95-recipe plan, reviewed product/palettes, stale material assertion and separately recorded qualification/publication boundaries."
+    },
     {
       "id": "hoodie-fever-and-release-priority",
       "path": "TODO/87_HOODIE_FEVER_ACTIONS.todo",
@@ -108,6 +113,14 @@
     {"id": "layered", "path": "docs/LAYERED-COLLECTION.md", "description": "Three owned textured tops, layered styling, actual source/mask attempts, capacity fixes, future casting and bounded qualification."}
   ],
   "coverage": [
+    {
+      "sourceId": "maroon-oversized-tee",
+      "locator": "One new colour, current partners, construction-aware reuse and an old material assumption",
+      "entryIds": [
+        "vdc-the-same-cloth-not-the-same-shirt"
+      ],
+      "note": "Preserve unknown size/fibre/fit, distinct maroon Henley versus half-sleeve IDs, stable dusty-blue keys,95 exact outfits/90 sets/all17 inners/five bottoms, three products and95 actual palette review, no new unrated editorials, first116/117 domain result and no source push beneath a preceding publisher. Later final local/source/Actions/public outcomes are separate receipts."
+    },
     {
       "sourceId": "hoodie-fever-and-release-priority",
       "locator": "Pocket/pose supersession, closed dependency batch, actual visual and integrated-preflight failures, release priority",
@@ -242,6 +255,35 @@
     {"sourceId": "layered", "locator": "What changed; images and actual attempts; state and capacity; qualification; publication", "entryIds": ["vdc-layered-live", "vdc-layered-collection"], "note": "Include unknown new sizes, inner/outer ownership distinction, four actual generation calls, lost brown sleeves, dark chroma holes, corrected fixtures, enlarged private capacities, new model preference, local qualification and later exact-source publication. Preserve the earlier entry's uncertainty and distinguish owner acceptance."}
   ],
   "entries": [
+    {
+      "id": "vdc-the-same-cloth-not-the-same-shirt",
+      "when": "2026-12-22T03:23:32.519+05:30",
+      "heading": "The same cloth, not the same shirt",
+      "paragraphs": [
+        "The next addition looked smaller than Hoodie Fever: one maroon oversized half sleeve, with two reference pictures and a useful comparison. The owner said its texture and cloth material were like the dusty-blue oversized tee already in the wardrobe. That meant smooth cloth, a plain round crew and broad dropped sleeves, not another waffle shirt. It did not supply a size or a fibre label, and the watches, chains and trousers in the model pictures still belonged outside the inventory.",
+        "There was no reason to invent a new product silhouette just to change its colour. The existing realistic garment-only dusky-blue product already had the relevant construction. A local wine-colour derivative preserved its alpha, folds and photographic shading and recorded its actual parent hash. It remained an approximation, not a fresh AI generation or a photograph of the owner's tee. The neutral reference looked more purple-wine than the warm outdoor picture; choosing an approximate maroon did not turn either lighting condition into calibrated dye.",
+        "The small addition had a larger present-day reach. Five jeans/cargo bottoms, two standalone hems and seventeen owned long-sleeve inners produced ninety ordered garment sets and ninety-five exact outfit identities. Copying an older sixty-five-look package would have missed newer shirts. Both standalone hems and every layer received authored component points and a real colour tradeoff. Pink or pale sleeves could frame wine, close maroon sleeves could nearly disappear, and brown with washed blue stayed conditional in this owner's casual edit. Those judgments did not create personal ratings or change the old curated order.",
+        "Six labelled sheets showed all three product editions and all ninety-five actual recoloured previews, followed by native inspection of the product and a dark Henley/cargo layer. The photos still reused their existing fabric, geometry and poses, including some legacy waffle and wider denim bases. The interface's visible retained-base limitation mattered: correct metadata was not a licence to call those pictures exact smooth cloth, straight-fit denim or personal fit. No dedicated editorial was produced for an unrated combination.",
+        "The isolated thirty-eight-garment rehearsal included the pending hoodie/jogger batch without putting its joggers into half-sleeve recipes. Its first build reached a stale test: every short sleeve except dusty blue was expected to be waffle. One hundred sixteen of one hundred seventeen domain checks passed. The correction named the four genuinely confirmed waffle garments instead of giving the new tee a false texture or deleting the older white/reference-identity checks.",
+        "The corrected thirty-eight-garment rehearsal finished at03:40:34.613: build,117 domain checks and twelve scoped browser journeys passed, including every exact desktop palette/export, the phone paths and automatic tools. Twenty-four package/publication guards passed separately. That local endpoint was seventeen minutes two seconds after the original request, not the ten-minute target and not merely the final three-minute check. At the next real source boundary, the preceding publisher had registered its eight garments as6d021d6; the maroon request could now be the only pending package. Local readiness, an authorized source push, an Actions start and a public website were still four different events, not four names for a generated product picture."
+      ],
+      "evidence": [
+        {
+          "sourceId": "maroon-oversized-tee",
+          "locator": "Owner reference/material statement, workstream89, six complete image sheets and the first isolated domain receipt"
+        }
+      ],
+      "capabilities": [
+        {
+          "state": "verified",
+          "text": "Reviewed realistic same-construction colour derivative, all three product editions,95 actual palettes/95 authored exact assessments,90 ordered sets and a reproduced non-draft request. Corrected38-garment build117 domains/twelve scoped browser journeys and24 package/publication guards pass; prior publisher source6d021d6 is observed. No new personal ratings or dedicated editorials."
+        },
+        {
+          "state": "planned",
+          "text": "Safe source publication and exact Actions initiation; hosted/public outcomes and human appearance acceptance remain separate."
+        }
+      ]
+    },
     {
       "id": "vdc-a-normal-pose-and-a-release-that-can-move",
       "when": "2026-12-22T02:14:23.308+05:30",

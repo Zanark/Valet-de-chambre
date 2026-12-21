@@ -1,5 +1,39 @@
 # Garment onboarding: measured performance
 
+## A smooth maroon half sleeve: current scope, not a copied old count
+
+The original request starts **2026-12-22T03:23:32.519+05:30**.
+One owned unknown-size tee has the owner's explicit dusky-blue-like smooth
+material reference. The existing matching realistic garment-only raster
+supplies an honestly attributed local colour derivative, not a new generation
+or a commercial-model crop. Five supported bottoms, two standalone hems and17
+owned long inners produce90 ordered sets/**95 exact outfit identities**.
+Three product editions and all95 actual photographic palettes are inspected
+on six complete labelled sheets, with native product/dark-layer inspection.
+Four bound output hashes reproduce in non-draft preparation.
+
+The first actual38-garment rehearsal builds, then passes116/117 domains:
+an old assertion wrongly expects every non-dusky-blue half sleeve to be
+waffle. Correct its scope to the four confirmed waffle garments; preserve
+the historical white/reference checks, material facts and existing timeouts.
+The corrected invocation passes build117 domains, one environment case,
+ten inventory/exact-ID cases and one automatic-tools case. Every desktop
+maroon canvas/export is exercised, with separate phone paths.
+All24 package/publication/workflow guards pass against installed inventory.
+
+Local readiness is **2026-12-22T03:40:34.613+05:30**:
+**1022.094s =17m02.094s** from the original request, including the failed
+attempt, authoring, review and correction. The final gate alone is184.664s,
+not the complete request or a ten-minute success. Documentation/publication
+overhead continues after that endpoint; no CPU, cost or general throughput
+claim is inferred. At the next real publication boundary, actual source
+`6d021d6` contains the preceding eight hoodie/jogger registrations. Its prior
+entries/assets match the isolated qualification and its current maroon recipe
+set is unchanged. No individual hosted-run outcome watcher is used.
+Authorized source push, exact Actions initiation and optional public review
+remain separate endpoints; the protected5173/browser and frozen PDF editions
+are not changed by this qualification.
+
 ## Hoodie Fever: an eight-garment construction and image-direction batch
 
 Original hoodie request: **2026-12-22T02:14:23.308+05:30**. Four owned
@@ -38,6 +72,15 @@ owner-directed pose changes, mask correction and all failed attempts.
 The final scoped invocation takes255.770s; it is not the whole request
 duration, a full-site audit or a ten-minute success. Source push, run
 initiation and deferred hosted/public outcomes remain separate.
+
+Source`0b2db4428ae87d1d9dd76876b20868b286eab1de` is pushed and independently
+read back. Add clothing`50906422639` and Website updates`50906422543` are
+created at **2026-12-22T03:14:39+05:30**, **3615.692s** after the original
+request, and captured pending/in-progress at03:14:59.5232276IST.
+They share publication/deployment serialization; no individual outcome watcher
+or successful hosted/public result is claimed. Separate canonical Actions
+skill`2604f2e` is also pushed after isolated validation. This post-trigger
+note stays local/issue-persisted until a safe next source boundary.
 
 The owner separately reports failed website run50894212677, then explicitly
 makes native wallpaper and other nonessential cosmetic checks local-only.

@@ -7,6 +7,69 @@ This release chapter connects build output, hosting and evidence. You should be
 able to release a small inventory change without publishing private references
 or mistaking a green local build for a public website.
 
+## Reuse a construction, not an ownership identity
+
+The next garment is a maroon oversized half sleeve. Its useful evidence is
+not merely that two pictures look red: the owner explicitly identifies the
+same texture and material as his smooth dusky-blue half sleeve. Both show a
+plain round crew, dropped shoulders, broad sleeves and a straight hem. That
+makes a colour-only derivative of the existing realistic smooth product a
+reasonable approximation. Recolouring the waffle product would preserve the
+wrong construction; cropping the commercial model would preserve a person
+where the interface promises a garment-only reference. [S130]
+
+```mermaid
+flowchart TD
+  A[Owner confirms a new maroon garment and same material] --> B[Inspect matching smooth product construction]
+  B --> C[Colour-only raster derivative with source provenance]
+  C --> D[Derive current exact recipes from owned inventory]
+  D --> E[Author judgments and render actual palettes]
+  E --> F[Inspect products and every rendered preview]
+  F --> G[Bind hashes and qualify an isolated integrated inventory]
+```
+
+The new identity is `maroon-oversized-tee`, not the existing
+`maroon-henley`. Similar colour does not transfer ownership records,
+personal ratings or a four-button neckline. The new tee has unknown size;
+the original five L shirts do not size it. Likewise the dusky-blue garment's
+`navy-half-sleeve` and `navy-blue` saved keys remain unchanged.
+
+The current recipe join produces five supported bottoms multiplied by two
+standalone hems plus seventeen long-sleeve inners:95 exact identities in90
+ordered garment sets. Those are current derived counts, not a copied
+historical65-outfit template. Registering the four hoodies and four joggers
+does not enlarge this scope: hoodies are not long-sleeve inners, and joggers
+remain closed to Hoodie Fever. Every new row receives authored rubric points
+and a concrete palette tradeoff; a high clothing score does not manufacture
+personal stars, promote an old curated rank or authorize a new editorial.
+
+Changed-condition retry: a new ordinary long sleeve arrives before this
+package is installed. There are now five more required layers, so reject
+stale coverage and author them. A hoodie arriving instead leaves the ordinary
+half-sleeve recipe set unchanged. Both checks depend on construction and
+identity, not the inventory total.
+
+The actual rehearsal exposes a stale test asserting that every half sleeve
+except dusky blue must be waffle. Restrict that assertion to the four garments
+whose waffle construction is confirmed. Do not mislabel the new smooth tee
+or remove the historical white/reference-key assertions to obtain a pass.
+Model-template fabric is a separate boundary: reused photographs still retain
+their original cloth and geometry, with visible limitations rather than a
+false exact-smooth or straight-denim-fit claim.
+
+<a id="q5-material-identity"></a>
+**Q5-material-identity:** Why can the blue product's geometry be reused without
+reusing its saved identity or personal rating?
+[Attempt before reading.](#a5-material-identity)
+
+<a id="a5-material-identity"></a>
+**A5-material-identity:** A documented construction match supports an
+approximate public raster derivative. Ownership and taste belong to the
+distinct exact garment/outfit keys; neither follows from shared geometry.
+Preserve provenance and inspect the new colour rather than treating an old
+approval or hash as a review of the derivative.
+[Return to the question.](#q5-material-identity)
+
 ## One batch can contain two constructions without becoming arbitrary
 
 Hoodie Fever introduces a real hooded pullover and real cargo joggers, not

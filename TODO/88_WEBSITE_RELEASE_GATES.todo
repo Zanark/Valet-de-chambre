@@ -10,11 +10,12 @@ Tasks:
 - [x] Keep native time/count/pixel assertions unchanged and provide npm run test:visual locally.
 - [x] Move only the uniform-material cosmetic check alongside the two native wallpaper cases; retain all other browser checks.
 - [x] Verify workflow guards and actual selected test identities.
-- [ ] Synchronize issue/Project, publish the fix before the wardrobe request and capture its run.
+- [x] Synchronize issue/Project, publish the fix with the wardrobe request source and capture its run.
 - [ ] Inspect hosted outcomes later without claiming initiation is a successful release.
 Acceptance criteria: Website updates runs build/domain and every untagged browser check. Only two native painted-wallpaper tests and one uniform-material presentation test are local visual audits. Historical photo lighting, assets, masks, reduced motion/transparency, keyboard access, storage failures, inventory and exact exports remain release checks. Default npm run test:e2e still includes every test.
 Completion evidence: Actual failed job captured305 dark/285 light frames but zero pairs within100ms; this is insufficient optical evidence, not a TypeScript build failure or proof of a new application flash. Earlier Linux/Windows/software-renderer failures are preserved; no repeat speculative runner switch or relaxed threshold is introduced. Add clothing performs its own scoped qualification/direct deployment and shares the wardrobe-pages serialization group with Website updates.
 Completion log:
+- 2026-12-22T03:14:59.5232276+05:30 - Fix is included in source0b2db4428ae87d1d9dd76876b20868b286eab1de before either workflow starts. Website updates50906422543 is created03:14:39IST and captured in progress: https://github.com/Zanark/Valet-de-chambre/actions/runs/50906422543 . Add clothing50906422639 is captured pending under the shared serialization group. Both exact head SHAs match. Hosted/deployment results remain deferred; no additional website push is made beneath the publisher's planned-source guard.
 - 2026-12-22 - All24 package/publication/workflow guards pass, including the release-policy guard. Actual Playwright discovery selects exactly the two native wallpaper cases and one uniform-material case for the local audit. Default browser invocation remains unfiltered; the integrated wardrobe separately passes all27 scoped browser cases. This is not a new successful optical capture or hosted release.
 - 2026-12-22 - Owner explicitly requests removal of the wallpaper test from website release gates and permits moving other nonblocking tests. The selected additional case tests transparent-material styling, not an essential workflow. Tests remain callable locally and are not deleted or silently weakened.
 
