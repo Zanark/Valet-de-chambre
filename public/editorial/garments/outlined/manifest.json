@@ -404,6 +404,17 @@
       "sourceSHA256": "54149a6c3e596537d3f8f8301efffc89c1c3b21474079dba59df0b4b3b1f4f16",
       "method": "New reference-conditioned generated garment-only product, native master SHA256 ce5da28f21210858fd8dd4c55b8b6184fdbb57a3a89777687504fbf609ccf6d7. Full transparent master contained without stretching on600x800. One chest pocket follows the explicit owner statement despite extra pockets in commercial references. No person, private photo, commercial-model crop, logo or accessory. Approximation, not a photograph of the actual owned garment.",
       "onboardingRequest": "onboarding/requests/red-grey-checked-shacket/manifest.json"
+    },
+    {
+      "id": "blue-denim-shacket",
+      "path": "blue-denim-shacket.webp",
+      "sha256": "bfa9aff2fbd7985defb5b05fa1b7dfa5971fc7e423c676dc9b760da0f7f80089",
+      "width": 600,
+      "height": 800,
+      "source": "../transparent/blue-denim-shacket.webp",
+      "sourceSHA256": "3e3225fc01a868f924cbb66c89f4e1a8c22c2fb8f3f1c3925a2bd8da226fe8ef",
+      "method": "New reference-conditioned generated garment-only product using only a garment-detail closeup for twill and stitching; full construction follows supplied listing views. Native transparent master SHA256 d2bd56bec2b53b6112057f23998763430703f73eab28a02ca8a81740d91a7dd5. Contained without stretching on600x800. One chest/opposite-lower patch pocket with a small stitched slit, spread collar, full cuffs and curved hem. No person, private photo, commercial-model crop, brand or accessory. Approximation, not a photograph of the actual owned garment.",
+      "onboardingRequest": "onboarding/requests/blue-denim-shacket/manifest.json"
     }
   ],
   "review": {

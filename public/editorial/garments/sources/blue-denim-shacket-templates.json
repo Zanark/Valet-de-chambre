@@ -1,0 +1,1130 @@
+{
+  "schemaVersion": 1,
+  "garmentId": "blue-denim-shacket",
+  "method": "Registered style/hem photographic bases; garment-only linear-light masked recolouring matching the browser. Unmasked RGBA unchanged.",
+  "limits": "Reused fictional model photographs, approximate colour/base fabric and cut, not new dedicated editorials or exact worn fit. No new board rasters stored on the website.",
+  "pillow": "12.2.0",
+  "numpy": "2.3.5",
+  "compositions": [
+    {
+      "key": "charcoal-tee--blue-jeans--outer-blue-denim-shacket",
+      "garmentIds": [
+        "charcoal-tee",
+        "blue-denim-shacket",
+        "blue-jeans"
+      ],
+      "hem": null,
+      "template": "shacket-denim-jeans",
+      "photo": "editorial/template-photos/shacket-jeans.webp",
+      "photoSHA256": "9422ecb55395175a46bfd13eb32e75ce44985abacdc2b579888d6ed6523ee0e0",
+      "masks": {
+        "top": {
+          "path": "editorial/template-masks/shacket-jeans-top.png",
+          "sha256": "f5cc19d88b3949289d5fbfeef0eadae954e2838187e56292046bb8aee1ea5cbf"
+        },
+        "outer": {
+          "path": "editorial/template-masks/shacket-checks-jeans-outer.png",
+          "sha256": "726acce655c6c302ac60a931f3946970d9961f4cc706d7c96e46c7327693c2e7"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/shacket-jeans-bottom.png",
+          "sha256": "6054ecb2deec1ec47859fa50734d8c4c1b9daeec4ad6b1b3525d8b6cc440c0fd"
+        }
+      },
+      "previewSHA256": "f491049d6534ff828a963963fee812b3120aea09f82359440fc376ca66b27cad",
+      "limits": "Blue denim-colour interpretation using the existing source-specific outer mask. Original corduroy weave, two chest pockets, buttons, oversized cut and coffee pose remain: this does NOT reconstruct denim twill, contrast stitching, the actual chest/opposite-lower pocket layout or personal fit. Inner tucked; outer open and untucked. All unmasked pixels and alpha remain unchanged. The separate garment-only reference shows the observed denim-look construction. Reused style preview, not a new dedicated editorial."
+    },
+    {
+      "key": "white-tee--blue-jeans--outer-blue-denim-shacket",
+      "garmentIds": [
+        "white-tee",
+        "blue-denim-shacket",
+        "blue-jeans"
+      ],
+      "hem": null,
+      "template": "shacket-denim-jeans",
+      "photo": "editorial/template-photos/shacket-jeans.webp",
+      "photoSHA256": "9422ecb55395175a46bfd13eb32e75ce44985abacdc2b579888d6ed6523ee0e0",
+      "masks": {
+        "top": {
+          "path": "editorial/template-masks/shacket-jeans-top.png",
+          "sha256": "f5cc19d88b3949289d5fbfeef0eadae954e2838187e56292046bb8aee1ea5cbf"
+        },
+        "outer": {
+          "path": "editorial/template-masks/shacket-checks-jeans-outer.png",
+          "sha256": "726acce655c6c302ac60a931f3946970d9961f4cc706d7c96e46c7327693c2e7"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/shacket-jeans-bottom.png",
+          "sha256": "6054ecb2deec1ec47859fa50734d8c4c1b9daeec4ad6b1b3525d8b6cc440c0fd"
+        }
+      },
+      "previewSHA256": "10a839cc83e3f908fd047baf56d7763cba8b018a3713b45a2eb2482ec9945a5a",
+      "limits": "Blue denim-colour interpretation using the existing source-specific outer mask. Original corduroy weave, two chest pockets, buttons, oversized cut and coffee pose remain: this does NOT reconstruct denim twill, contrast stitching, the actual chest/opposite-lower pocket layout or personal fit. Inner tucked; outer open and untucked. All unmasked pixels and alpha remain unchanged. The separate garment-only reference shows the observed denim-look construction. Reused style preview, not a new dedicated editorial."
+    },
+    {
+      "key": "sand-tee--blue-jeans--outer-blue-denim-shacket",
+      "garmentIds": [
+        "sand-tee",
+        "blue-denim-shacket",
+        "blue-jeans"
+      ],
+      "hem": null,
+      "template": "shacket-denim-jeans",
+      "photo": "editorial/template-photos/shacket-jeans.webp",
+      "photoSHA256": "9422ecb55395175a46bfd13eb32e75ce44985abacdc2b579888d6ed6523ee0e0",
+      "masks": {
+        "top": {
+          "path": "editorial/template-masks/shacket-jeans-top.png",
+          "sha256": "f5cc19d88b3949289d5fbfeef0eadae954e2838187e56292046bb8aee1ea5cbf"
+        },
+        "outer": {
+          "path": "editorial/template-masks/shacket-checks-jeans-outer.png",
+          "sha256": "726acce655c6c302ac60a931f3946970d9961f4cc706d7c96e46c7327693c2e7"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/shacket-jeans-bottom.png",
+          "sha256": "6054ecb2deec1ec47859fa50734d8c4c1b9daeec4ad6b1b3525d8b6cc440c0fd"
+        }
+      },
+      "previewSHA256": "b4014812b46049054c04a45f4e47cb33eb4f1872b3e661229ee4516b0dfc4195",
+      "limits": "Blue denim-colour interpretation using the existing source-specific outer mask. Original corduroy weave, two chest pockets, buttons, oversized cut and coffee pose remain: this does NOT reconstruct denim twill, contrast stitching, the actual chest/opposite-lower pocket layout or personal fit. Inner tucked; outer open and untucked. All unmasked pixels and alpha remain unchanged. The separate garment-only reference shows the observed denim-look construction. Reused style preview, not a new dedicated editorial."
+    },
+    {
+      "key": "lilac-tee--blue-jeans--outer-blue-denim-shacket",
+      "garmentIds": [
+        "lilac-tee",
+        "blue-denim-shacket",
+        "blue-jeans"
+      ],
+      "hem": null,
+      "template": "shacket-denim-jeans",
+      "photo": "editorial/template-photos/shacket-jeans.webp",
+      "photoSHA256": "9422ecb55395175a46bfd13eb32e75ce44985abacdc2b579888d6ed6523ee0e0",
+      "masks": {
+        "top": {
+          "path": "editorial/template-masks/shacket-jeans-top.png",
+          "sha256": "f5cc19d88b3949289d5fbfeef0eadae954e2838187e56292046bb8aee1ea5cbf"
+        },
+        "outer": {
+          "path": "editorial/template-masks/shacket-checks-jeans-outer.png",
+          "sha256": "726acce655c6c302ac60a931f3946970d9961f4cc706d7c96e46c7327693c2e7"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/shacket-jeans-bottom.png",
+          "sha256": "6054ecb2deec1ec47859fa50734d8c4c1b9daeec4ad6b1b3525d8b6cc440c0fd"
+        }
+      },
+      "previewSHA256": "0f8eb7ee52dd7d1bca6bd7eecfa1277c193abb4d628ce4e0273ded2db1464320",
+      "limits": "Blue denim-colour interpretation using the existing source-specific outer mask. Original corduroy weave, two chest pockets, buttons, oversized cut and coffee pose remain: this does NOT reconstruct denim twill, contrast stitching, the actual chest/opposite-lower pocket layout or personal fit. Inner tucked; outer open and untucked. All unmasked pixels and alpha remain unchanged. The separate garment-only reference shows the observed denim-look construction. Reused style preview, not a new dedicated editorial."
+    },
+    {
+      "key": "red-tee--blue-jeans--outer-blue-denim-shacket",
+      "garmentIds": [
+        "red-tee",
+        "blue-denim-shacket",
+        "blue-jeans"
+      ],
+      "hem": null,
+      "template": "shacket-denim-jeans",
+      "photo": "editorial/template-photos/shacket-jeans.webp",
+      "photoSHA256": "9422ecb55395175a46bfd13eb32e75ce44985abacdc2b579888d6ed6523ee0e0",
+      "masks": {
+        "top": {
+          "path": "editorial/template-masks/shacket-jeans-top.png",
+          "sha256": "f5cc19d88b3949289d5fbfeef0eadae954e2838187e56292046bb8aee1ea5cbf"
+        },
+        "outer": {
+          "path": "editorial/template-masks/shacket-checks-jeans-outer.png",
+          "sha256": "726acce655c6c302ac60a931f3946970d9961f4cc706d7c96e46c7327693c2e7"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/shacket-jeans-bottom.png",
+          "sha256": "6054ecb2deec1ec47859fa50734d8c4c1b9daeec4ad6b1b3525d8b6cc440c0fd"
+        }
+      },
+      "previewSHA256": "b0735dcfe2f32eda8f19d2948711ad2d184e3d19d84f6430c2233b89af6c8205",
+      "limits": "Blue denim-colour interpretation using the existing source-specific outer mask. Original corduroy weave, two chest pockets, buttons, oversized cut and coffee pose remain: this does NOT reconstruct denim twill, contrast stitching, the actual chest/opposite-lower pocket layout or personal fit. Inner tucked; outer open and untucked. All unmasked pixels and alpha remain unchanged. The separate garment-only reference shows the observed denim-look construction. Reused style preview, not a new dedicated editorial."
+    },
+    {
+      "key": "light-blue-long-sleeve--blue-jeans--outer-blue-denim-shacket",
+      "garmentIds": [
+        "light-blue-long-sleeve",
+        "blue-denim-shacket",
+        "blue-jeans"
+      ],
+      "hem": null,
+      "template": "shacket-denim-jeans",
+      "photo": "editorial/template-photos/shacket-jeans.webp",
+      "photoSHA256": "9422ecb55395175a46bfd13eb32e75ce44985abacdc2b579888d6ed6523ee0e0",
+      "masks": {
+        "top": {
+          "path": "editorial/template-masks/shacket-jeans-top.png",
+          "sha256": "f5cc19d88b3949289d5fbfeef0eadae954e2838187e56292046bb8aee1ea5cbf"
+        },
+        "outer": {
+          "path": "editorial/template-masks/shacket-checks-jeans-outer.png",
+          "sha256": "726acce655c6c302ac60a931f3946970d9961f4cc706d7c96e46c7327693c2e7"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/shacket-jeans-bottom.png",
+          "sha256": "6054ecb2deec1ec47859fa50734d8c4c1b9daeec4ad6b1b3525d8b6cc440c0fd"
+        }
+      },
+      "previewSHA256": "3701eabdc69645bf667919ea9f16633e2898acd570e7689e760e9f3e42cac34a",
+      "limits": "Blue denim-colour interpretation using the existing source-specific outer mask. Original corduroy weave, two chest pockets, buttons, oversized cut and coffee pose remain: this does NOT reconstruct denim twill, contrast stitching, the actual chest/opposite-lower pocket layout or personal fit. Inner tucked; outer open and untucked. All unmasked pixels and alpha remain unchanged. The separate garment-only reference shows the observed denim-look construction. Reused style preview, not a new dedicated editorial."
+    },
+    {
+      "key": "baby-pink-long-sleeve--blue-jeans--outer-blue-denim-shacket",
+      "garmentIds": [
+        "baby-pink-long-sleeve",
+        "blue-denim-shacket",
+        "blue-jeans"
+      ],
+      "hem": null,
+      "template": "shacket-denim-jeans",
+      "photo": "editorial/template-photos/shacket-jeans.webp",
+      "photoSHA256": "9422ecb55395175a46bfd13eb32e75ce44985abacdc2b579888d6ed6523ee0e0",
+      "masks": {
+        "top": {
+          "path": "editorial/template-masks/shacket-jeans-top.png",
+          "sha256": "f5cc19d88b3949289d5fbfeef0eadae954e2838187e56292046bb8aee1ea5cbf"
+        },
+        "outer": {
+          "path": "editorial/template-masks/shacket-checks-jeans-outer.png",
+          "sha256": "726acce655c6c302ac60a931f3946970d9961f4cc706d7c96e46c7327693c2e7"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/shacket-jeans-bottom.png",
+          "sha256": "6054ecb2deec1ec47859fa50734d8c4c1b9daeec4ad6b1b3525d8b6cc440c0fd"
+        }
+      },
+      "previewSHA256": "19e5ec5383f5073dfb6acb76cbcb6b8b0e190c1e8670cc10847367b3d9be4270",
+      "limits": "Blue denim-colour interpretation using the existing source-specific outer mask. Original corduroy weave, two chest pockets, buttons, oversized cut and coffee pose remain: this does NOT reconstruct denim twill, contrast stitching, the actual chest/opposite-lower pocket layout or personal fit. Inner tucked; outer open and untucked. All unmasked pixels and alpha remain unchanged. The separate garment-only reference shows the observed denim-look construction. Reused style preview, not a new dedicated editorial."
+    },
+    {
+      "key": "navy-blue-long-sleeve--blue-jeans--outer-blue-denim-shacket",
+      "garmentIds": [
+        "navy-blue-long-sleeve",
+        "blue-denim-shacket",
+        "blue-jeans"
+      ],
+      "hem": null,
+      "template": "shacket-denim-jeans",
+      "photo": "editorial/template-photos/shacket-jeans.webp",
+      "photoSHA256": "9422ecb55395175a46bfd13eb32e75ce44985abacdc2b579888d6ed6523ee0e0",
+      "masks": {
+        "top": {
+          "path": "editorial/template-masks/shacket-jeans-top.png",
+          "sha256": "f5cc19d88b3949289d5fbfeef0eadae954e2838187e56292046bb8aee1ea5cbf"
+        },
+        "outer": {
+          "path": "editorial/template-masks/shacket-checks-jeans-outer.png",
+          "sha256": "726acce655c6c302ac60a931f3946970d9961f4cc706d7c96e46c7327693c2e7"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/shacket-jeans-bottom.png",
+          "sha256": "6054ecb2deec1ec47859fa50734d8c4c1b9daeec4ad6b1b3525d8b6cc440c0fd"
+        }
+      },
+      "previewSHA256": "af80b5db1f8849894bf83c8b33f6ba042245a168c1eebcfe9e2aa80eae79b2d3",
+      "limits": "Blue denim-colour interpretation using the existing source-specific outer mask. Original corduroy weave, two chest pockets, buttons, oversized cut and coffee pose remain: this does NOT reconstruct denim twill, contrast stitching, the actual chest/opposite-lower pocket layout or personal fit. Inner tucked; outer open and untucked. All unmasked pixels and alpha remain unchanged. The separate garment-only reference shows the observed denim-look construction. Reused style preview, not a new dedicated editorial."
+    },
+    {
+      "key": "charcoal-tee--black-cargos--outer-blue-denim-shacket",
+      "garmentIds": [
+        "charcoal-tee",
+        "blue-denim-shacket",
+        "black-cargos"
+      ],
+      "hem": null,
+      "template": "shacket-denim-cargo",
+      "photo": "editorial/template-photos/shacket-cargo.webp",
+      "photoSHA256": "4e70a9f48ebf55560ad76fb298d3b8da5202bfa5c4d8109fab7b55bfff07b5ed",
+      "masks": {
+        "top": {
+          "path": "editorial/template-masks/shacket-cargo-top.png",
+          "sha256": "42652efa0ee8e8d4f66bd2a2514f166052d7e0feb0c6019041fbe75ec66ce9a1"
+        },
+        "outer": {
+          "path": "editorial/template-masks/shacket-checks-cargo-outer.png",
+          "sha256": "3087e8bc126073f0029cba162d43a5fb5938863643193fe4db9b9b65a92e69e7"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/shacket-cargo-bottom.png",
+          "sha256": "a05d567157f843f030e7c345f8af5e6c3cbe03ee449e6930f214af0b35d3f72f"
+        }
+      },
+      "previewSHA256": "0cb17138cfea51f3decb16c0c276157ac0e3c959775f135d9f714e2c7a366a52",
+      "limits": "Blue denim-colour interpretation using the existing source-specific outer mask. Original corduroy weave, two chest pockets, buttons, oversized cut and coffee pose remain: this does NOT reconstruct denim twill, contrast stitching, the actual chest/opposite-lower pocket layout or personal fit. Inner tucked; outer open and untucked. All unmasked pixels and alpha remain unchanged. The separate garment-only reference shows the observed denim-look construction. Reused style preview, not a new dedicated editorial."
+    },
+    {
+      "key": "white-tee--black-cargos--outer-blue-denim-shacket",
+      "garmentIds": [
+        "white-tee",
+        "blue-denim-shacket",
+        "black-cargos"
+      ],
+      "hem": null,
+      "template": "shacket-denim-cargo",
+      "photo": "editorial/template-photos/shacket-cargo.webp",
+      "photoSHA256": "4e70a9f48ebf55560ad76fb298d3b8da5202bfa5c4d8109fab7b55bfff07b5ed",
+      "masks": {
+        "top": {
+          "path": "editorial/template-masks/shacket-cargo-top.png",
+          "sha256": "42652efa0ee8e8d4f66bd2a2514f166052d7e0feb0c6019041fbe75ec66ce9a1"
+        },
+        "outer": {
+          "path": "editorial/template-masks/shacket-checks-cargo-outer.png",
+          "sha256": "3087e8bc126073f0029cba162d43a5fb5938863643193fe4db9b9b65a92e69e7"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/shacket-cargo-bottom.png",
+          "sha256": "a05d567157f843f030e7c345f8af5e6c3cbe03ee449e6930f214af0b35d3f72f"
+        }
+      },
+      "previewSHA256": "df55c8d8c6d9064c9a139992a6ce3779b23eb16f508428ca84200ffbb75f9f79",
+      "limits": "Blue denim-colour interpretation using the existing source-specific outer mask. Original corduroy weave, two chest pockets, buttons, oversized cut and coffee pose remain: this does NOT reconstruct denim twill, contrast stitching, the actual chest/opposite-lower pocket layout or personal fit. Inner tucked; outer open and untucked. All unmasked pixels and alpha remain unchanged. The separate garment-only reference shows the observed denim-look construction. Reused style preview, not a new dedicated editorial."
+    },
+    {
+      "key": "sand-tee--black-cargos--outer-blue-denim-shacket",
+      "garmentIds": [
+        "sand-tee",
+        "blue-denim-shacket",
+        "black-cargos"
+      ],
+      "hem": null,
+      "template": "shacket-denim-cargo",
+      "photo": "editorial/template-photos/shacket-cargo.webp",
+      "photoSHA256": "4e70a9f48ebf55560ad76fb298d3b8da5202bfa5c4d8109fab7b55bfff07b5ed",
+      "masks": {
+        "top": {
+          "path": "editorial/template-masks/shacket-cargo-top.png",
+          "sha256": "42652efa0ee8e8d4f66bd2a2514f166052d7e0feb0c6019041fbe75ec66ce9a1"
+        },
+        "outer": {
+          "path": "editorial/template-masks/shacket-checks-cargo-outer.png",
+          "sha256": "3087e8bc126073f0029cba162d43a5fb5938863643193fe4db9b9b65a92e69e7"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/shacket-cargo-bottom.png",
+          "sha256": "a05d567157f843f030e7c345f8af5e6c3cbe03ee449e6930f214af0b35d3f72f"
+        }
+      },
+      "previewSHA256": "13e0a95b374745f57e9439351850b53c7f460aac9b9a1eb12a02247a4f125aca",
+      "limits": "Blue denim-colour interpretation using the existing source-specific outer mask. Original corduroy weave, two chest pockets, buttons, oversized cut and coffee pose remain: this does NOT reconstruct denim twill, contrast stitching, the actual chest/opposite-lower pocket layout or personal fit. Inner tucked; outer open and untucked. All unmasked pixels and alpha remain unchanged. The separate garment-only reference shows the observed denim-look construction. Reused style preview, not a new dedicated editorial."
+    },
+    {
+      "key": "lilac-tee--black-cargos--outer-blue-denim-shacket",
+      "garmentIds": [
+        "lilac-tee",
+        "blue-denim-shacket",
+        "black-cargos"
+      ],
+      "hem": null,
+      "template": "shacket-denim-cargo",
+      "photo": "editorial/template-photos/shacket-cargo.webp",
+      "photoSHA256": "4e70a9f48ebf55560ad76fb298d3b8da5202bfa5c4d8109fab7b55bfff07b5ed",
+      "masks": {
+        "top": {
+          "path": "editorial/template-masks/shacket-cargo-top.png",
+          "sha256": "42652efa0ee8e8d4f66bd2a2514f166052d7e0feb0c6019041fbe75ec66ce9a1"
+        },
+        "outer": {
+          "path": "editorial/template-masks/shacket-checks-cargo-outer.png",
+          "sha256": "3087e8bc126073f0029cba162d43a5fb5938863643193fe4db9b9b65a92e69e7"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/shacket-cargo-bottom.png",
+          "sha256": "a05d567157f843f030e7c345f8af5e6c3cbe03ee449e6930f214af0b35d3f72f"
+        }
+      },
+      "previewSHA256": "33bbe05407c0363fc0b949faa98af145d3413df2398f32fc05dd52134c5f1a63",
+      "limits": "Blue denim-colour interpretation using the existing source-specific outer mask. Original corduroy weave, two chest pockets, buttons, oversized cut and coffee pose remain: this does NOT reconstruct denim twill, contrast stitching, the actual chest/opposite-lower pocket layout or personal fit. Inner tucked; outer open and untucked. All unmasked pixels and alpha remain unchanged. The separate garment-only reference shows the observed denim-look construction. Reused style preview, not a new dedicated editorial."
+    },
+    {
+      "key": "red-tee--black-cargos--outer-blue-denim-shacket",
+      "garmentIds": [
+        "red-tee",
+        "blue-denim-shacket",
+        "black-cargos"
+      ],
+      "hem": null,
+      "template": "shacket-denim-cargo",
+      "photo": "editorial/template-photos/shacket-cargo.webp",
+      "photoSHA256": "4e70a9f48ebf55560ad76fb298d3b8da5202bfa5c4d8109fab7b55bfff07b5ed",
+      "masks": {
+        "top": {
+          "path": "editorial/template-masks/shacket-cargo-top.png",
+          "sha256": "42652efa0ee8e8d4f66bd2a2514f166052d7e0feb0c6019041fbe75ec66ce9a1"
+        },
+        "outer": {
+          "path": "editorial/template-masks/shacket-checks-cargo-outer.png",
+          "sha256": "3087e8bc126073f0029cba162d43a5fb5938863643193fe4db9b9b65a92e69e7"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/shacket-cargo-bottom.png",
+          "sha256": "a05d567157f843f030e7c345f8af5e6c3cbe03ee449e6930f214af0b35d3f72f"
+        }
+      },
+      "previewSHA256": "15ff8099cfc20a5484cac90cf3f1e56f1f323a7bc4bb4ff90214925355afaa81",
+      "limits": "Blue denim-colour interpretation using the existing source-specific outer mask. Original corduroy weave, two chest pockets, buttons, oversized cut and coffee pose remain: this does NOT reconstruct denim twill, contrast stitching, the actual chest/opposite-lower pocket layout or personal fit. Inner tucked; outer open and untucked. All unmasked pixels and alpha remain unchanged. The separate garment-only reference shows the observed denim-look construction. Reused style preview, not a new dedicated editorial."
+    },
+    {
+      "key": "light-blue-long-sleeve--black-cargos--outer-blue-denim-shacket",
+      "garmentIds": [
+        "light-blue-long-sleeve",
+        "blue-denim-shacket",
+        "black-cargos"
+      ],
+      "hem": null,
+      "template": "shacket-denim-cargo",
+      "photo": "editorial/template-photos/shacket-cargo.webp",
+      "photoSHA256": "4e70a9f48ebf55560ad76fb298d3b8da5202bfa5c4d8109fab7b55bfff07b5ed",
+      "masks": {
+        "top": {
+          "path": "editorial/template-masks/shacket-cargo-top.png",
+          "sha256": "42652efa0ee8e8d4f66bd2a2514f166052d7e0feb0c6019041fbe75ec66ce9a1"
+        },
+        "outer": {
+          "path": "editorial/template-masks/shacket-checks-cargo-outer.png",
+          "sha256": "3087e8bc126073f0029cba162d43a5fb5938863643193fe4db9b9b65a92e69e7"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/shacket-cargo-bottom.png",
+          "sha256": "a05d567157f843f030e7c345f8af5e6c3cbe03ee449e6930f214af0b35d3f72f"
+        }
+      },
+      "previewSHA256": "936d56b1b477d0fed7e81d44afee924c55f80def4d20cfb59892249b1675d0f4",
+      "limits": "Blue denim-colour interpretation using the existing source-specific outer mask. Original corduroy weave, two chest pockets, buttons, oversized cut and coffee pose remain: this does NOT reconstruct denim twill, contrast stitching, the actual chest/opposite-lower pocket layout or personal fit. Inner tucked; outer open and untucked. All unmasked pixels and alpha remain unchanged. The separate garment-only reference shows the observed denim-look construction. Reused style preview, not a new dedicated editorial."
+    },
+    {
+      "key": "baby-pink-long-sleeve--black-cargos--outer-blue-denim-shacket",
+      "garmentIds": [
+        "baby-pink-long-sleeve",
+        "blue-denim-shacket",
+        "black-cargos"
+      ],
+      "hem": null,
+      "template": "shacket-denim-cargo",
+      "photo": "editorial/template-photos/shacket-cargo.webp",
+      "photoSHA256": "4e70a9f48ebf55560ad76fb298d3b8da5202bfa5c4d8109fab7b55bfff07b5ed",
+      "masks": {
+        "top": {
+          "path": "editorial/template-masks/shacket-cargo-top.png",
+          "sha256": "42652efa0ee8e8d4f66bd2a2514f166052d7e0feb0c6019041fbe75ec66ce9a1"
+        },
+        "outer": {
+          "path": "editorial/template-masks/shacket-checks-cargo-outer.png",
+          "sha256": "3087e8bc126073f0029cba162d43a5fb5938863643193fe4db9b9b65a92e69e7"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/shacket-cargo-bottom.png",
+          "sha256": "a05d567157f843f030e7c345f8af5e6c3cbe03ee449e6930f214af0b35d3f72f"
+        }
+      },
+      "previewSHA256": "1b7cc8a9514ca0cb8be2957083844c3193398099f62c0bcb926a923a10d4954e",
+      "limits": "Blue denim-colour interpretation using the existing source-specific outer mask. Original corduroy weave, two chest pockets, buttons, oversized cut and coffee pose remain: this does NOT reconstruct denim twill, contrast stitching, the actual chest/opposite-lower pocket layout or personal fit. Inner tucked; outer open and untucked. All unmasked pixels and alpha remain unchanged. The separate garment-only reference shows the observed denim-look construction. Reused style preview, not a new dedicated editorial."
+    },
+    {
+      "key": "navy-blue-long-sleeve--black-cargos--outer-blue-denim-shacket",
+      "garmentIds": [
+        "navy-blue-long-sleeve",
+        "blue-denim-shacket",
+        "black-cargos"
+      ],
+      "hem": null,
+      "template": "shacket-denim-cargo",
+      "photo": "editorial/template-photos/shacket-cargo.webp",
+      "photoSHA256": "4e70a9f48ebf55560ad76fb298d3b8da5202bfa5c4d8109fab7b55bfff07b5ed",
+      "masks": {
+        "top": {
+          "path": "editorial/template-masks/shacket-cargo-top.png",
+          "sha256": "42652efa0ee8e8d4f66bd2a2514f166052d7e0feb0c6019041fbe75ec66ce9a1"
+        },
+        "outer": {
+          "path": "editorial/template-masks/shacket-checks-cargo-outer.png",
+          "sha256": "3087e8bc126073f0029cba162d43a5fb5938863643193fe4db9b9b65a92e69e7"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/shacket-cargo-bottom.png",
+          "sha256": "a05d567157f843f030e7c345f8af5e6c3cbe03ee449e6930f214af0b35d3f72f"
+        }
+      },
+      "previewSHA256": "fc8bc36f648dcaf3cbb58b091bbeeb297cc8a39d28f13b698086ae0b19e0ea7d",
+      "limits": "Blue denim-colour interpretation using the existing source-specific outer mask. Original corduroy weave, two chest pockets, buttons, oversized cut and coffee pose remain: this does NOT reconstruct denim twill, contrast stitching, the actual chest/opposite-lower pocket layout or personal fit. Inner tucked; outer open and untucked. All unmasked pixels and alpha remain unchanged. The separate garment-only reference shows the observed denim-look construction. Reused style preview, not a new dedicated editorial."
+    },
+    {
+      "key": "charcoal-tee--deep-charcoal-cargos--outer-blue-denim-shacket",
+      "garmentIds": [
+        "charcoal-tee",
+        "blue-denim-shacket",
+        "deep-charcoal-cargos"
+      ],
+      "hem": null,
+      "template": "shacket-denim-cargo",
+      "photo": "editorial/template-photos/shacket-cargo.webp",
+      "photoSHA256": "4e70a9f48ebf55560ad76fb298d3b8da5202bfa5c4d8109fab7b55bfff07b5ed",
+      "masks": {
+        "top": {
+          "path": "editorial/template-masks/shacket-cargo-top.png",
+          "sha256": "42652efa0ee8e8d4f66bd2a2514f166052d7e0feb0c6019041fbe75ec66ce9a1"
+        },
+        "outer": {
+          "path": "editorial/template-masks/shacket-checks-cargo-outer.png",
+          "sha256": "3087e8bc126073f0029cba162d43a5fb5938863643193fe4db9b9b65a92e69e7"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/shacket-cargo-bottom.png",
+          "sha256": "a05d567157f843f030e7c345f8af5e6c3cbe03ee449e6930f214af0b35d3f72f"
+        }
+      },
+      "previewSHA256": "63ece3eec675fd18f585fe3c0a57080ca5a896b4ec88e790bf35758f775edf0c",
+      "limits": "Blue denim-colour interpretation using the existing source-specific outer mask. Original corduroy weave, two chest pockets, buttons, oversized cut and coffee pose remain: this does NOT reconstruct denim twill, contrast stitching, the actual chest/opposite-lower pocket layout or personal fit. Inner tucked; outer open and untucked. All unmasked pixels and alpha remain unchanged. The separate garment-only reference shows the observed denim-look construction. Reused style preview, not a new dedicated editorial."
+    },
+    {
+      "key": "white-tee--deep-charcoal-cargos--outer-blue-denim-shacket",
+      "garmentIds": [
+        "white-tee",
+        "blue-denim-shacket",
+        "deep-charcoal-cargos"
+      ],
+      "hem": null,
+      "template": "shacket-denim-cargo",
+      "photo": "editorial/template-photos/shacket-cargo.webp",
+      "photoSHA256": "4e70a9f48ebf55560ad76fb298d3b8da5202bfa5c4d8109fab7b55bfff07b5ed",
+      "masks": {
+        "top": {
+          "path": "editorial/template-masks/shacket-cargo-top.png",
+          "sha256": "42652efa0ee8e8d4f66bd2a2514f166052d7e0feb0c6019041fbe75ec66ce9a1"
+        },
+        "outer": {
+          "path": "editorial/template-masks/shacket-checks-cargo-outer.png",
+          "sha256": "3087e8bc126073f0029cba162d43a5fb5938863643193fe4db9b9b65a92e69e7"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/shacket-cargo-bottom.png",
+          "sha256": "a05d567157f843f030e7c345f8af5e6c3cbe03ee449e6930f214af0b35d3f72f"
+        }
+      },
+      "previewSHA256": "dcc986f4df4e759ad6a9021b19d229f385ea38f06075c9c14dcb75d21b53ebbc",
+      "limits": "Blue denim-colour interpretation using the existing source-specific outer mask. Original corduroy weave, two chest pockets, buttons, oversized cut and coffee pose remain: this does NOT reconstruct denim twill, contrast stitching, the actual chest/opposite-lower pocket layout or personal fit. Inner tucked; outer open and untucked. All unmasked pixels and alpha remain unchanged. The separate garment-only reference shows the observed denim-look construction. Reused style preview, not a new dedicated editorial."
+    },
+    {
+      "key": "sand-tee--deep-charcoal-cargos--outer-blue-denim-shacket",
+      "garmentIds": [
+        "sand-tee",
+        "blue-denim-shacket",
+        "deep-charcoal-cargos"
+      ],
+      "hem": null,
+      "template": "shacket-denim-cargo",
+      "photo": "editorial/template-photos/shacket-cargo.webp",
+      "photoSHA256": "4e70a9f48ebf55560ad76fb298d3b8da5202bfa5c4d8109fab7b55bfff07b5ed",
+      "masks": {
+        "top": {
+          "path": "editorial/template-masks/shacket-cargo-top.png",
+          "sha256": "42652efa0ee8e8d4f66bd2a2514f166052d7e0feb0c6019041fbe75ec66ce9a1"
+        },
+        "outer": {
+          "path": "editorial/template-masks/shacket-checks-cargo-outer.png",
+          "sha256": "3087e8bc126073f0029cba162d43a5fb5938863643193fe4db9b9b65a92e69e7"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/shacket-cargo-bottom.png",
+          "sha256": "a05d567157f843f030e7c345f8af5e6c3cbe03ee449e6930f214af0b35d3f72f"
+        }
+      },
+      "previewSHA256": "8d2d3e0abacdd96c9a07d6f73a3f0e7fb7964c73d285133b7e0731b11e5ee4a6",
+      "limits": "Blue denim-colour interpretation using the existing source-specific outer mask. Original corduroy weave, two chest pockets, buttons, oversized cut and coffee pose remain: this does NOT reconstruct denim twill, contrast stitching, the actual chest/opposite-lower pocket layout or personal fit. Inner tucked; outer open and untucked. All unmasked pixels and alpha remain unchanged. The separate garment-only reference shows the observed denim-look construction. Reused style preview, not a new dedicated editorial."
+    },
+    {
+      "key": "lilac-tee--deep-charcoal-cargos--outer-blue-denim-shacket",
+      "garmentIds": [
+        "lilac-tee",
+        "blue-denim-shacket",
+        "deep-charcoal-cargos"
+      ],
+      "hem": null,
+      "template": "shacket-denim-cargo",
+      "photo": "editorial/template-photos/shacket-cargo.webp",
+      "photoSHA256": "4e70a9f48ebf55560ad76fb298d3b8da5202bfa5c4d8109fab7b55bfff07b5ed",
+      "masks": {
+        "top": {
+          "path": "editorial/template-masks/shacket-cargo-top.png",
+          "sha256": "42652efa0ee8e8d4f66bd2a2514f166052d7e0feb0c6019041fbe75ec66ce9a1"
+        },
+        "outer": {
+          "path": "editorial/template-masks/shacket-checks-cargo-outer.png",
+          "sha256": "3087e8bc126073f0029cba162d43a5fb5938863643193fe4db9b9b65a92e69e7"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/shacket-cargo-bottom.png",
+          "sha256": "a05d567157f843f030e7c345f8af5e6c3cbe03ee449e6930f214af0b35d3f72f"
+        }
+      },
+      "previewSHA256": "30c1b968fe19b5dae31c4a4512f1f07e6e1406233f5a7d5144e3121a0937305b",
+      "limits": "Blue denim-colour interpretation using the existing source-specific outer mask. Original corduroy weave, two chest pockets, buttons, oversized cut and coffee pose remain: this does NOT reconstruct denim twill, contrast stitching, the actual chest/opposite-lower pocket layout or personal fit. Inner tucked; outer open and untucked. All unmasked pixels and alpha remain unchanged. The separate garment-only reference shows the observed denim-look construction. Reused style preview, not a new dedicated editorial."
+    },
+    {
+      "key": "red-tee--deep-charcoal-cargos--outer-blue-denim-shacket",
+      "garmentIds": [
+        "red-tee",
+        "blue-denim-shacket",
+        "deep-charcoal-cargos"
+      ],
+      "hem": null,
+      "template": "shacket-denim-cargo",
+      "photo": "editorial/template-photos/shacket-cargo.webp",
+      "photoSHA256": "4e70a9f48ebf55560ad76fb298d3b8da5202bfa5c4d8109fab7b55bfff07b5ed",
+      "masks": {
+        "top": {
+          "path": "editorial/template-masks/shacket-cargo-top.png",
+          "sha256": "42652efa0ee8e8d4f66bd2a2514f166052d7e0feb0c6019041fbe75ec66ce9a1"
+        },
+        "outer": {
+          "path": "editorial/template-masks/shacket-checks-cargo-outer.png",
+          "sha256": "3087e8bc126073f0029cba162d43a5fb5938863643193fe4db9b9b65a92e69e7"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/shacket-cargo-bottom.png",
+          "sha256": "a05d567157f843f030e7c345f8af5e6c3cbe03ee449e6930f214af0b35d3f72f"
+        }
+      },
+      "previewSHA256": "db566dca5fce9ff4727e47fcc9c6baaa216389d48698d63e6cce38f2e870d015",
+      "limits": "Blue denim-colour interpretation using the existing source-specific outer mask. Original corduroy weave, two chest pockets, buttons, oversized cut and coffee pose remain: this does NOT reconstruct denim twill, contrast stitching, the actual chest/opposite-lower pocket layout or personal fit. Inner tucked; outer open and untucked. All unmasked pixels and alpha remain unchanged. The separate garment-only reference shows the observed denim-look construction. Reused style preview, not a new dedicated editorial."
+    },
+    {
+      "key": "light-blue-long-sleeve--deep-charcoal-cargos--outer-blue-denim-shacket",
+      "garmentIds": [
+        "light-blue-long-sleeve",
+        "blue-denim-shacket",
+        "deep-charcoal-cargos"
+      ],
+      "hem": null,
+      "template": "shacket-denim-cargo",
+      "photo": "editorial/template-photos/shacket-cargo.webp",
+      "photoSHA256": "4e70a9f48ebf55560ad76fb298d3b8da5202bfa5c4d8109fab7b55bfff07b5ed",
+      "masks": {
+        "top": {
+          "path": "editorial/template-masks/shacket-cargo-top.png",
+          "sha256": "42652efa0ee8e8d4f66bd2a2514f166052d7e0feb0c6019041fbe75ec66ce9a1"
+        },
+        "outer": {
+          "path": "editorial/template-masks/shacket-checks-cargo-outer.png",
+          "sha256": "3087e8bc126073f0029cba162d43a5fb5938863643193fe4db9b9b65a92e69e7"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/shacket-cargo-bottom.png",
+          "sha256": "a05d567157f843f030e7c345f8af5e6c3cbe03ee449e6930f214af0b35d3f72f"
+        }
+      },
+      "previewSHA256": "e4abbd130b8360aad3b0c5d84050a938ae0c6cbfe7350dfbbfd2c65ad501e6ac",
+      "limits": "Blue denim-colour interpretation using the existing source-specific outer mask. Original corduroy weave, two chest pockets, buttons, oversized cut and coffee pose remain: this does NOT reconstruct denim twill, contrast stitching, the actual chest/opposite-lower pocket layout or personal fit. Inner tucked; outer open and untucked. All unmasked pixels and alpha remain unchanged. The separate garment-only reference shows the observed denim-look construction. Reused style preview, not a new dedicated editorial."
+    },
+    {
+      "key": "baby-pink-long-sleeve--deep-charcoal-cargos--outer-blue-denim-shacket",
+      "garmentIds": [
+        "baby-pink-long-sleeve",
+        "blue-denim-shacket",
+        "deep-charcoal-cargos"
+      ],
+      "hem": null,
+      "template": "shacket-denim-cargo",
+      "photo": "editorial/template-photos/shacket-cargo.webp",
+      "photoSHA256": "4e70a9f48ebf55560ad76fb298d3b8da5202bfa5c4d8109fab7b55bfff07b5ed",
+      "masks": {
+        "top": {
+          "path": "editorial/template-masks/shacket-cargo-top.png",
+          "sha256": "42652efa0ee8e8d4f66bd2a2514f166052d7e0feb0c6019041fbe75ec66ce9a1"
+        },
+        "outer": {
+          "path": "editorial/template-masks/shacket-checks-cargo-outer.png",
+          "sha256": "3087e8bc126073f0029cba162d43a5fb5938863643193fe4db9b9b65a92e69e7"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/shacket-cargo-bottom.png",
+          "sha256": "a05d567157f843f030e7c345f8af5e6c3cbe03ee449e6930f214af0b35d3f72f"
+        }
+      },
+      "previewSHA256": "b184a15b11a919163c416cdc8158543d7c5ef694cef555fbe9e7264072794f07",
+      "limits": "Blue denim-colour interpretation using the existing source-specific outer mask. Original corduroy weave, two chest pockets, buttons, oversized cut and coffee pose remain: this does NOT reconstruct denim twill, contrast stitching, the actual chest/opposite-lower pocket layout or personal fit. Inner tucked; outer open and untucked. All unmasked pixels and alpha remain unchanged. The separate garment-only reference shows the observed denim-look construction. Reused style preview, not a new dedicated editorial."
+    },
+    {
+      "key": "navy-blue-long-sleeve--deep-charcoal-cargos--outer-blue-denim-shacket",
+      "garmentIds": [
+        "navy-blue-long-sleeve",
+        "blue-denim-shacket",
+        "deep-charcoal-cargos"
+      ],
+      "hem": null,
+      "template": "shacket-denim-cargo",
+      "photo": "editorial/template-photos/shacket-cargo.webp",
+      "photoSHA256": "4e70a9f48ebf55560ad76fb298d3b8da5202bfa5c4d8109fab7b55bfff07b5ed",
+      "masks": {
+        "top": {
+          "path": "editorial/template-masks/shacket-cargo-top.png",
+          "sha256": "42652efa0ee8e8d4f66bd2a2514f166052d7e0feb0c6019041fbe75ec66ce9a1"
+        },
+        "outer": {
+          "path": "editorial/template-masks/shacket-checks-cargo-outer.png",
+          "sha256": "3087e8bc126073f0029cba162d43a5fb5938863643193fe4db9b9b65a92e69e7"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/shacket-cargo-bottom.png",
+          "sha256": "a05d567157f843f030e7c345f8af5e6c3cbe03ee449e6930f214af0b35d3f72f"
+        }
+      },
+      "previewSHA256": "62a77b2b5fea0e52836552d240f78a1cc0d1fc9a21a92627ddba1612c7a1e750",
+      "limits": "Blue denim-colour interpretation using the existing source-specific outer mask. Original corduroy weave, two chest pockets, buttons, oversized cut and coffee pose remain: this does NOT reconstruct denim twill, contrast stitching, the actual chest/opposite-lower pocket layout or personal fit. Inner tucked; outer open and untucked. All unmasked pixels and alpha remain unchanged. The separate garment-only reference shows the observed denim-look construction. Reused style preview, not a new dedicated editorial."
+    },
+    {
+      "key": "charcoal-tee--olive-cargos--outer-blue-denim-shacket",
+      "garmentIds": [
+        "charcoal-tee",
+        "blue-denim-shacket",
+        "olive-cargos"
+      ],
+      "hem": null,
+      "template": "shacket-denim-cargo",
+      "photo": "editorial/template-photos/shacket-cargo.webp",
+      "photoSHA256": "4e70a9f48ebf55560ad76fb298d3b8da5202bfa5c4d8109fab7b55bfff07b5ed",
+      "masks": {
+        "top": {
+          "path": "editorial/template-masks/shacket-cargo-top.png",
+          "sha256": "42652efa0ee8e8d4f66bd2a2514f166052d7e0feb0c6019041fbe75ec66ce9a1"
+        },
+        "outer": {
+          "path": "editorial/template-masks/shacket-checks-cargo-outer.png",
+          "sha256": "3087e8bc126073f0029cba162d43a5fb5938863643193fe4db9b9b65a92e69e7"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/shacket-cargo-bottom.png",
+          "sha256": "a05d567157f843f030e7c345f8af5e6c3cbe03ee449e6930f214af0b35d3f72f"
+        }
+      },
+      "previewSHA256": "e99010d075295cee9790bf05f95e511ade7edd4e33108ba05a7f2f52a4a9c840",
+      "limits": "Blue denim-colour interpretation using the existing source-specific outer mask. Original corduroy weave, two chest pockets, buttons, oversized cut and coffee pose remain: this does NOT reconstruct denim twill, contrast stitching, the actual chest/opposite-lower pocket layout or personal fit. Inner tucked; outer open and untucked. All unmasked pixels and alpha remain unchanged. The separate garment-only reference shows the observed denim-look construction. Reused style preview, not a new dedicated editorial."
+    },
+    {
+      "key": "white-tee--olive-cargos--outer-blue-denim-shacket",
+      "garmentIds": [
+        "white-tee",
+        "blue-denim-shacket",
+        "olive-cargos"
+      ],
+      "hem": null,
+      "template": "shacket-denim-cargo",
+      "photo": "editorial/template-photos/shacket-cargo.webp",
+      "photoSHA256": "4e70a9f48ebf55560ad76fb298d3b8da5202bfa5c4d8109fab7b55bfff07b5ed",
+      "masks": {
+        "top": {
+          "path": "editorial/template-masks/shacket-cargo-top.png",
+          "sha256": "42652efa0ee8e8d4f66bd2a2514f166052d7e0feb0c6019041fbe75ec66ce9a1"
+        },
+        "outer": {
+          "path": "editorial/template-masks/shacket-checks-cargo-outer.png",
+          "sha256": "3087e8bc126073f0029cba162d43a5fb5938863643193fe4db9b9b65a92e69e7"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/shacket-cargo-bottom.png",
+          "sha256": "a05d567157f843f030e7c345f8af5e6c3cbe03ee449e6930f214af0b35d3f72f"
+        }
+      },
+      "previewSHA256": "7fc1b076fffd557cc95416bdd1360b895290887781619a64acec1829f33e23fb",
+      "limits": "Blue denim-colour interpretation using the existing source-specific outer mask. Original corduroy weave, two chest pockets, buttons, oversized cut and coffee pose remain: this does NOT reconstruct denim twill, contrast stitching, the actual chest/opposite-lower pocket layout or personal fit. Inner tucked; outer open and untucked. All unmasked pixels and alpha remain unchanged. The separate garment-only reference shows the observed denim-look construction. Reused style preview, not a new dedicated editorial."
+    },
+    {
+      "key": "sand-tee--olive-cargos--outer-blue-denim-shacket",
+      "garmentIds": [
+        "sand-tee",
+        "blue-denim-shacket",
+        "olive-cargos"
+      ],
+      "hem": null,
+      "template": "shacket-denim-cargo",
+      "photo": "editorial/template-photos/shacket-cargo.webp",
+      "photoSHA256": "4e70a9f48ebf55560ad76fb298d3b8da5202bfa5c4d8109fab7b55bfff07b5ed",
+      "masks": {
+        "top": {
+          "path": "editorial/template-masks/shacket-cargo-top.png",
+          "sha256": "42652efa0ee8e8d4f66bd2a2514f166052d7e0feb0c6019041fbe75ec66ce9a1"
+        },
+        "outer": {
+          "path": "editorial/template-masks/shacket-checks-cargo-outer.png",
+          "sha256": "3087e8bc126073f0029cba162d43a5fb5938863643193fe4db9b9b65a92e69e7"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/shacket-cargo-bottom.png",
+          "sha256": "a05d567157f843f030e7c345f8af5e6c3cbe03ee449e6930f214af0b35d3f72f"
+        }
+      },
+      "previewSHA256": "a5e98f5d2a13d9c545992bf4adac86917e095253843934b6b14758a294ccd2dd",
+      "limits": "Blue denim-colour interpretation using the existing source-specific outer mask. Original corduroy weave, two chest pockets, buttons, oversized cut and coffee pose remain: this does NOT reconstruct denim twill, contrast stitching, the actual chest/opposite-lower pocket layout or personal fit. Inner tucked; outer open and untucked. All unmasked pixels and alpha remain unchanged. The separate garment-only reference shows the observed denim-look construction. Reused style preview, not a new dedicated editorial."
+    },
+    {
+      "key": "lilac-tee--olive-cargos--outer-blue-denim-shacket",
+      "garmentIds": [
+        "lilac-tee",
+        "blue-denim-shacket",
+        "olive-cargos"
+      ],
+      "hem": null,
+      "template": "shacket-denim-cargo",
+      "photo": "editorial/template-photos/shacket-cargo.webp",
+      "photoSHA256": "4e70a9f48ebf55560ad76fb298d3b8da5202bfa5c4d8109fab7b55bfff07b5ed",
+      "masks": {
+        "top": {
+          "path": "editorial/template-masks/shacket-cargo-top.png",
+          "sha256": "42652efa0ee8e8d4f66bd2a2514f166052d7e0feb0c6019041fbe75ec66ce9a1"
+        },
+        "outer": {
+          "path": "editorial/template-masks/shacket-checks-cargo-outer.png",
+          "sha256": "3087e8bc126073f0029cba162d43a5fb5938863643193fe4db9b9b65a92e69e7"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/shacket-cargo-bottom.png",
+          "sha256": "a05d567157f843f030e7c345f8af5e6c3cbe03ee449e6930f214af0b35d3f72f"
+        }
+      },
+      "previewSHA256": "62ec42b5e71aaab0a7c994811346adebd6798c1983dcd7d91e55800d9934d396",
+      "limits": "Blue denim-colour interpretation using the existing source-specific outer mask. Original corduroy weave, two chest pockets, buttons, oversized cut and coffee pose remain: this does NOT reconstruct denim twill, contrast stitching, the actual chest/opposite-lower pocket layout or personal fit. Inner tucked; outer open and untucked. All unmasked pixels and alpha remain unchanged. The separate garment-only reference shows the observed denim-look construction. Reused style preview, not a new dedicated editorial."
+    },
+    {
+      "key": "red-tee--olive-cargos--outer-blue-denim-shacket",
+      "garmentIds": [
+        "red-tee",
+        "blue-denim-shacket",
+        "olive-cargos"
+      ],
+      "hem": null,
+      "template": "shacket-denim-cargo",
+      "photo": "editorial/template-photos/shacket-cargo.webp",
+      "photoSHA256": "4e70a9f48ebf55560ad76fb298d3b8da5202bfa5c4d8109fab7b55bfff07b5ed",
+      "masks": {
+        "top": {
+          "path": "editorial/template-masks/shacket-cargo-top.png",
+          "sha256": "42652efa0ee8e8d4f66bd2a2514f166052d7e0feb0c6019041fbe75ec66ce9a1"
+        },
+        "outer": {
+          "path": "editorial/template-masks/shacket-checks-cargo-outer.png",
+          "sha256": "3087e8bc126073f0029cba162d43a5fb5938863643193fe4db9b9b65a92e69e7"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/shacket-cargo-bottom.png",
+          "sha256": "a05d567157f843f030e7c345f8af5e6c3cbe03ee449e6930f214af0b35d3f72f"
+        }
+      },
+      "previewSHA256": "bcbdc08893395f5963c509d675826f8d4212395270cff99415d1e511c70e2724",
+      "limits": "Blue denim-colour interpretation using the existing source-specific outer mask. Original corduroy weave, two chest pockets, buttons, oversized cut and coffee pose remain: this does NOT reconstruct denim twill, contrast stitching, the actual chest/opposite-lower pocket layout or personal fit. Inner tucked; outer open and untucked. All unmasked pixels and alpha remain unchanged. The separate garment-only reference shows the observed denim-look construction. Reused style preview, not a new dedicated editorial."
+    },
+    {
+      "key": "light-blue-long-sleeve--olive-cargos--outer-blue-denim-shacket",
+      "garmentIds": [
+        "light-blue-long-sleeve",
+        "blue-denim-shacket",
+        "olive-cargos"
+      ],
+      "hem": null,
+      "template": "shacket-denim-cargo",
+      "photo": "editorial/template-photos/shacket-cargo.webp",
+      "photoSHA256": "4e70a9f48ebf55560ad76fb298d3b8da5202bfa5c4d8109fab7b55bfff07b5ed",
+      "masks": {
+        "top": {
+          "path": "editorial/template-masks/shacket-cargo-top.png",
+          "sha256": "42652efa0ee8e8d4f66bd2a2514f166052d7e0feb0c6019041fbe75ec66ce9a1"
+        },
+        "outer": {
+          "path": "editorial/template-masks/shacket-checks-cargo-outer.png",
+          "sha256": "3087e8bc126073f0029cba162d43a5fb5938863643193fe4db9b9b65a92e69e7"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/shacket-cargo-bottom.png",
+          "sha256": "a05d567157f843f030e7c345f8af5e6c3cbe03ee449e6930f214af0b35d3f72f"
+        }
+      },
+      "previewSHA256": "faf570326c055b67fee46b2f0030eb5ac466d2839089a965f88b74e3f7945b79",
+      "limits": "Blue denim-colour interpretation using the existing source-specific outer mask. Original corduroy weave, two chest pockets, buttons, oversized cut and coffee pose remain: this does NOT reconstruct denim twill, contrast stitching, the actual chest/opposite-lower pocket layout or personal fit. Inner tucked; outer open and untucked. All unmasked pixels and alpha remain unchanged. The separate garment-only reference shows the observed denim-look construction. Reused style preview, not a new dedicated editorial."
+    },
+    {
+      "key": "baby-pink-long-sleeve--olive-cargos--outer-blue-denim-shacket",
+      "garmentIds": [
+        "baby-pink-long-sleeve",
+        "blue-denim-shacket",
+        "olive-cargos"
+      ],
+      "hem": null,
+      "template": "shacket-denim-cargo",
+      "photo": "editorial/template-photos/shacket-cargo.webp",
+      "photoSHA256": "4e70a9f48ebf55560ad76fb298d3b8da5202bfa5c4d8109fab7b55bfff07b5ed",
+      "masks": {
+        "top": {
+          "path": "editorial/template-masks/shacket-cargo-top.png",
+          "sha256": "42652efa0ee8e8d4f66bd2a2514f166052d7e0feb0c6019041fbe75ec66ce9a1"
+        },
+        "outer": {
+          "path": "editorial/template-masks/shacket-checks-cargo-outer.png",
+          "sha256": "3087e8bc126073f0029cba162d43a5fb5938863643193fe4db9b9b65a92e69e7"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/shacket-cargo-bottom.png",
+          "sha256": "a05d567157f843f030e7c345f8af5e6c3cbe03ee449e6930f214af0b35d3f72f"
+        }
+      },
+      "previewSHA256": "9a8b7c146fb46e7fe15eda47625ef776022518486d8374620b877102cf216837",
+      "limits": "Blue denim-colour interpretation using the existing source-specific outer mask. Original corduroy weave, two chest pockets, buttons, oversized cut and coffee pose remain: this does NOT reconstruct denim twill, contrast stitching, the actual chest/opposite-lower pocket layout or personal fit. Inner tucked; outer open and untucked. All unmasked pixels and alpha remain unchanged. The separate garment-only reference shows the observed denim-look construction. Reused style preview, not a new dedicated editorial."
+    },
+    {
+      "key": "navy-blue-long-sleeve--olive-cargos--outer-blue-denim-shacket",
+      "garmentIds": [
+        "navy-blue-long-sleeve",
+        "blue-denim-shacket",
+        "olive-cargos"
+      ],
+      "hem": null,
+      "template": "shacket-denim-cargo",
+      "photo": "editorial/template-photos/shacket-cargo.webp",
+      "photoSHA256": "4e70a9f48ebf55560ad76fb298d3b8da5202bfa5c4d8109fab7b55bfff07b5ed",
+      "masks": {
+        "top": {
+          "path": "editorial/template-masks/shacket-cargo-top.png",
+          "sha256": "42652efa0ee8e8d4f66bd2a2514f166052d7e0feb0c6019041fbe75ec66ce9a1"
+        },
+        "outer": {
+          "path": "editorial/template-masks/shacket-checks-cargo-outer.png",
+          "sha256": "3087e8bc126073f0029cba162d43a5fb5938863643193fe4db9b9b65a92e69e7"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/shacket-cargo-bottom.png",
+          "sha256": "a05d567157f843f030e7c345f8af5e6c3cbe03ee449e6930f214af0b35d3f72f"
+        }
+      },
+      "previewSHA256": "eb764d36d9f47aa85425d02502450ff3c35e36f51166b1a8c4552049d8f28188",
+      "limits": "Blue denim-colour interpretation using the existing source-specific outer mask. Original corduroy weave, two chest pockets, buttons, oversized cut and coffee pose remain: this does NOT reconstruct denim twill, contrast stitching, the actual chest/opposite-lower pocket layout or personal fit. Inner tucked; outer open and untucked. All unmasked pixels and alpha remain unchanged. The separate garment-only reference shows the observed denim-look construction. Reused style preview, not a new dedicated editorial."
+    },
+    {
+      "key": "charcoal-tee--light-grey-jeans--outer-blue-denim-shacket",
+      "garmentIds": [
+        "charcoal-tee",
+        "blue-denim-shacket",
+        "light-grey-jeans"
+      ],
+      "hem": null,
+      "template": "shacket-denim-jeans",
+      "photo": "editorial/template-photos/shacket-jeans.webp",
+      "photoSHA256": "9422ecb55395175a46bfd13eb32e75ce44985abacdc2b579888d6ed6523ee0e0",
+      "masks": {
+        "top": {
+          "path": "editorial/template-masks/shacket-jeans-top.png",
+          "sha256": "f5cc19d88b3949289d5fbfeef0eadae954e2838187e56292046bb8aee1ea5cbf"
+        },
+        "outer": {
+          "path": "editorial/template-masks/shacket-checks-jeans-outer.png",
+          "sha256": "726acce655c6c302ac60a931f3946970d9961f4cc706d7c96e46c7327693c2e7"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/shacket-jeans-bottom.png",
+          "sha256": "6054ecb2deec1ec47859fa50734d8c4c1b9daeec4ad6b1b3525d8b6cc440c0fd"
+        }
+      },
+      "previewSHA256": "08cd9e2cec3cf5b67d00e8246b8525c5030b7403c4e62d047f66b6c0704599bc",
+      "limits": "Blue denim-colour interpretation using the existing source-specific outer mask. Original corduroy weave, two chest pockets, buttons, oversized cut and coffee pose remain: this does NOT reconstruct denim twill, contrast stitching, the actual chest/opposite-lower pocket layout or personal fit. Inner tucked; outer open and untucked. All unmasked pixels and alpha remain unchanged. The separate garment-only reference shows the observed denim-look construction. Reused style preview, not a new dedicated editorial."
+    },
+    {
+      "key": "white-tee--light-grey-jeans--outer-blue-denim-shacket",
+      "garmentIds": [
+        "white-tee",
+        "blue-denim-shacket",
+        "light-grey-jeans"
+      ],
+      "hem": null,
+      "template": "shacket-denim-jeans",
+      "photo": "editorial/template-photos/shacket-jeans.webp",
+      "photoSHA256": "9422ecb55395175a46bfd13eb32e75ce44985abacdc2b579888d6ed6523ee0e0",
+      "masks": {
+        "top": {
+          "path": "editorial/template-masks/shacket-jeans-top.png",
+          "sha256": "f5cc19d88b3949289d5fbfeef0eadae954e2838187e56292046bb8aee1ea5cbf"
+        },
+        "outer": {
+          "path": "editorial/template-masks/shacket-checks-jeans-outer.png",
+          "sha256": "726acce655c6c302ac60a931f3946970d9961f4cc706d7c96e46c7327693c2e7"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/shacket-jeans-bottom.png",
+          "sha256": "6054ecb2deec1ec47859fa50734d8c4c1b9daeec4ad6b1b3525d8b6cc440c0fd"
+        }
+      },
+      "previewSHA256": "b5b94d8bfff2cf416f85af563a3724bf3cfdffee787d4dcf33fc0519af638150",
+      "limits": "Blue denim-colour interpretation using the existing source-specific outer mask. Original corduroy weave, two chest pockets, buttons, oversized cut and coffee pose remain: this does NOT reconstruct denim twill, contrast stitching, the actual chest/opposite-lower pocket layout or personal fit. Inner tucked; outer open and untucked. All unmasked pixels and alpha remain unchanged. The separate garment-only reference shows the observed denim-look construction. Reused style preview, not a new dedicated editorial."
+    },
+    {
+      "key": "sand-tee--light-grey-jeans--outer-blue-denim-shacket",
+      "garmentIds": [
+        "sand-tee",
+        "blue-denim-shacket",
+        "light-grey-jeans"
+      ],
+      "hem": null,
+      "template": "shacket-denim-jeans",
+      "photo": "editorial/template-photos/shacket-jeans.webp",
+      "photoSHA256": "9422ecb55395175a46bfd13eb32e75ce44985abacdc2b579888d6ed6523ee0e0",
+      "masks": {
+        "top": {
+          "path": "editorial/template-masks/shacket-jeans-top.png",
+          "sha256": "f5cc19d88b3949289d5fbfeef0eadae954e2838187e56292046bb8aee1ea5cbf"
+        },
+        "outer": {
+          "path": "editorial/template-masks/shacket-checks-jeans-outer.png",
+          "sha256": "726acce655c6c302ac60a931f3946970d9961f4cc706d7c96e46c7327693c2e7"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/shacket-jeans-bottom.png",
+          "sha256": "6054ecb2deec1ec47859fa50734d8c4c1b9daeec4ad6b1b3525d8b6cc440c0fd"
+        }
+      },
+      "previewSHA256": "6225ae293ecfa864018c75bf0c308ef68b08309a270d4c853c3b1a86a0a96d41",
+      "limits": "Blue denim-colour interpretation using the existing source-specific outer mask. Original corduroy weave, two chest pockets, buttons, oversized cut and coffee pose remain: this does NOT reconstruct denim twill, contrast stitching, the actual chest/opposite-lower pocket layout or personal fit. Inner tucked; outer open and untucked. All unmasked pixels and alpha remain unchanged. The separate garment-only reference shows the observed denim-look construction. Reused style preview, not a new dedicated editorial."
+    },
+    {
+      "key": "lilac-tee--light-grey-jeans--outer-blue-denim-shacket",
+      "garmentIds": [
+        "lilac-tee",
+        "blue-denim-shacket",
+        "light-grey-jeans"
+      ],
+      "hem": null,
+      "template": "shacket-denim-jeans",
+      "photo": "editorial/template-photos/shacket-jeans.webp",
+      "photoSHA256": "9422ecb55395175a46bfd13eb32e75ce44985abacdc2b579888d6ed6523ee0e0",
+      "masks": {
+        "top": {
+          "path": "editorial/template-masks/shacket-jeans-top.png",
+          "sha256": "f5cc19d88b3949289d5fbfeef0eadae954e2838187e56292046bb8aee1ea5cbf"
+        },
+        "outer": {
+          "path": "editorial/template-masks/shacket-checks-jeans-outer.png",
+          "sha256": "726acce655c6c302ac60a931f3946970d9961f4cc706d7c96e46c7327693c2e7"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/shacket-jeans-bottom.png",
+          "sha256": "6054ecb2deec1ec47859fa50734d8c4c1b9daeec4ad6b1b3525d8b6cc440c0fd"
+        }
+      },
+      "previewSHA256": "c51466674ced26ae4b296efba1f073e3e267ffa07d0268d29caa79a966175585",
+      "limits": "Blue denim-colour interpretation using the existing source-specific outer mask. Original corduroy weave, two chest pockets, buttons, oversized cut and coffee pose remain: this does NOT reconstruct denim twill, contrast stitching, the actual chest/opposite-lower pocket layout or personal fit. Inner tucked; outer open and untucked. All unmasked pixels and alpha remain unchanged. The separate garment-only reference shows the observed denim-look construction. Reused style preview, not a new dedicated editorial."
+    },
+    {
+      "key": "red-tee--light-grey-jeans--outer-blue-denim-shacket",
+      "garmentIds": [
+        "red-tee",
+        "blue-denim-shacket",
+        "light-grey-jeans"
+      ],
+      "hem": null,
+      "template": "shacket-denim-jeans",
+      "photo": "editorial/template-photos/shacket-jeans.webp",
+      "photoSHA256": "9422ecb55395175a46bfd13eb32e75ce44985abacdc2b579888d6ed6523ee0e0",
+      "masks": {
+        "top": {
+          "path": "editorial/template-masks/shacket-jeans-top.png",
+          "sha256": "f5cc19d88b3949289d5fbfeef0eadae954e2838187e56292046bb8aee1ea5cbf"
+        },
+        "outer": {
+          "path": "editorial/template-masks/shacket-checks-jeans-outer.png",
+          "sha256": "726acce655c6c302ac60a931f3946970d9961f4cc706d7c96e46c7327693c2e7"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/shacket-jeans-bottom.png",
+          "sha256": "6054ecb2deec1ec47859fa50734d8c4c1b9daeec4ad6b1b3525d8b6cc440c0fd"
+        }
+      },
+      "previewSHA256": "77526a5e725b253d121de17247ad43c73065eac602da38a8f44ff8c774e24cd1",
+      "limits": "Blue denim-colour interpretation using the existing source-specific outer mask. Original corduroy weave, two chest pockets, buttons, oversized cut and coffee pose remain: this does NOT reconstruct denim twill, contrast stitching, the actual chest/opposite-lower pocket layout or personal fit. Inner tucked; outer open and untucked. All unmasked pixels and alpha remain unchanged. The separate garment-only reference shows the observed denim-look construction. Reused style preview, not a new dedicated editorial."
+    },
+    {
+      "key": "light-blue-long-sleeve--light-grey-jeans--outer-blue-denim-shacket",
+      "garmentIds": [
+        "light-blue-long-sleeve",
+        "blue-denim-shacket",
+        "light-grey-jeans"
+      ],
+      "hem": null,
+      "template": "shacket-denim-jeans",
+      "photo": "editorial/template-photos/shacket-jeans.webp",
+      "photoSHA256": "9422ecb55395175a46bfd13eb32e75ce44985abacdc2b579888d6ed6523ee0e0",
+      "masks": {
+        "top": {
+          "path": "editorial/template-masks/shacket-jeans-top.png",
+          "sha256": "f5cc19d88b3949289d5fbfeef0eadae954e2838187e56292046bb8aee1ea5cbf"
+        },
+        "outer": {
+          "path": "editorial/template-masks/shacket-checks-jeans-outer.png",
+          "sha256": "726acce655c6c302ac60a931f3946970d9961f4cc706d7c96e46c7327693c2e7"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/shacket-jeans-bottom.png",
+          "sha256": "6054ecb2deec1ec47859fa50734d8c4c1b9daeec4ad6b1b3525d8b6cc440c0fd"
+        }
+      },
+      "previewSHA256": "233388eb2b45dde9d38a773791e3a9a58cf1f42c04b35bdadbd450e080b38871",
+      "limits": "Blue denim-colour interpretation using the existing source-specific outer mask. Original corduroy weave, two chest pockets, buttons, oversized cut and coffee pose remain: this does NOT reconstruct denim twill, contrast stitching, the actual chest/opposite-lower pocket layout or personal fit. Inner tucked; outer open and untucked. All unmasked pixels and alpha remain unchanged. The separate garment-only reference shows the observed denim-look construction. Reused style preview, not a new dedicated editorial."
+    },
+    {
+      "key": "baby-pink-long-sleeve--light-grey-jeans--outer-blue-denim-shacket",
+      "garmentIds": [
+        "baby-pink-long-sleeve",
+        "blue-denim-shacket",
+        "light-grey-jeans"
+      ],
+      "hem": null,
+      "template": "shacket-denim-jeans",
+      "photo": "editorial/template-photos/shacket-jeans.webp",
+      "photoSHA256": "9422ecb55395175a46bfd13eb32e75ce44985abacdc2b579888d6ed6523ee0e0",
+      "masks": {
+        "top": {
+          "path": "editorial/template-masks/shacket-jeans-top.png",
+          "sha256": "f5cc19d88b3949289d5fbfeef0eadae954e2838187e56292046bb8aee1ea5cbf"
+        },
+        "outer": {
+          "path": "editorial/template-masks/shacket-checks-jeans-outer.png",
+          "sha256": "726acce655c6c302ac60a931f3946970d9961f4cc706d7c96e46c7327693c2e7"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/shacket-jeans-bottom.png",
+          "sha256": "6054ecb2deec1ec47859fa50734d8c4c1b9daeec4ad6b1b3525d8b6cc440c0fd"
+        }
+      },
+      "previewSHA256": "9677913528ba0f94d290f40e661025e161ec935c4429e710091fe8dcffb549cd",
+      "limits": "Blue denim-colour interpretation using the existing source-specific outer mask. Original corduroy weave, two chest pockets, buttons, oversized cut and coffee pose remain: this does NOT reconstruct denim twill, contrast stitching, the actual chest/opposite-lower pocket layout or personal fit. Inner tucked; outer open and untucked. All unmasked pixels and alpha remain unchanged. The separate garment-only reference shows the observed denim-look construction. Reused style preview, not a new dedicated editorial."
+    },
+    {
+      "key": "navy-blue-long-sleeve--light-grey-jeans--outer-blue-denim-shacket",
+      "garmentIds": [
+        "navy-blue-long-sleeve",
+        "blue-denim-shacket",
+        "light-grey-jeans"
+      ],
+      "hem": null,
+      "template": "shacket-denim-jeans",
+      "photo": "editorial/template-photos/shacket-jeans.webp",
+      "photoSHA256": "9422ecb55395175a46bfd13eb32e75ce44985abacdc2b579888d6ed6523ee0e0",
+      "masks": {
+        "top": {
+          "path": "editorial/template-masks/shacket-jeans-top.png",
+          "sha256": "f5cc19d88b3949289d5fbfeef0eadae954e2838187e56292046bb8aee1ea5cbf"
+        },
+        "outer": {
+          "path": "editorial/template-masks/shacket-checks-jeans-outer.png",
+          "sha256": "726acce655c6c302ac60a931f3946970d9961f4cc706d7c96e46c7327693c2e7"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/shacket-jeans-bottom.png",
+          "sha256": "6054ecb2deec1ec47859fa50734d8c4c1b9daeec4ad6b1b3525d8b6cc440c0fd"
+        }
+      },
+      "previewSHA256": "9ee36a3864da1954c9e73f50bc0943c73577c4d65ea9ef47738b70cf14766ffd",
+      "limits": "Blue denim-colour interpretation using the existing source-specific outer mask. Original corduroy weave, two chest pockets, buttons, oversized cut and coffee pose remain: this does NOT reconstruct denim twill, contrast stitching, the actual chest/opposite-lower pocket layout or personal fit. Inner tucked; outer open and untucked. All unmasked pixels and alpha remain unchanged. The separate garment-only reference shows the observed denim-look construction. Reused style preview, not a new dedicated editorial."
+    }
+  ]
+}

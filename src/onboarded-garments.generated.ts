@@ -13338,5 +13338,1021 @@ export const onboardedEntries: OnboardedEntry[] = [
         }
       }
     }
+  },
+  {
+    "garment": {
+      "id": "blue-denim-shacket",
+      "name": "Blue denim oversized shacket",
+      "category": "outerwear",
+      "color": "#284565",
+      "family": "denim",
+      "model": "shacket",
+      "texture": "denim",
+      "neckline": "spread",
+      "size": null,
+      "detail": "Deep washed blue denim-look full-sleeve button-down shacket. Oversized fit and 60% polyester / 40% cotton per listing, not independently verified. Spread collar, dropped shoulders, light contrast stitching, small beige-brown buttons, buttoned cuffs and curved hem. One large wearer-left chest patch pocket and an opposite lower patch pocket with a small horizontal stitched slit, as pictured; slit function unverified. Size, actual feel, weight, dimensions and personal fit unknown. Used open and untucked over a smooth tucked crew in this existing outer-layer edit; closed-shirt and standalone hems are outside its supported scope."
+    },
+    "compositions": {
+      "charcoal-tee--blue-jeans--outer-blue-denim-shacket": {
+        "recommendation": {
+          "title": "Indigo utility / charcoal / blue jeans",
+          "mood": "everyday",
+          "reason": "Charcoal gives deep blue a quiet dark centre; contrast stitching must do more work because the opening stays low in value. Washed-blue straight jeans make a double-denim study with the outer visibly darker. Similar blue families and two twills reduce separation; no matching-wash claim is made. Held at rank zero, independently of personal ratings.",
+          "score": 0,
+          "status": "held",
+          "principle": "A blue workwear frame needs a deliberate centre and lower value",
+          "focalPoint": "The exposed smooth inner framed by stitched blue panels"
+        },
+        "assessment": {
+          "points": [
+            23,
+            14,
+            17,
+            11,
+            11
+          ],
+          "note": "Charcoal gives deep blue a quiet dark centre; contrast stitching must do more work because the opening stays low in value. Washed-blue straight jeans make a double-denim study with the outer visibly darker. Similar blue families and two twills reduce separation; no matching-wash claim is made. The oversized open outer and tucked smooth inner have a coherent relaxed role, but actual lengths and clearance remain unknown. Smooth visible inner fabric gives the denim-look seams and asymmetric pockets room; most inner sleeves are hidden. The60/40 listing claim earns no automatic quality points.",
+          "version": "valet-fashion-v23-blue-denim-shacket",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led individual Copilot / gpt-6.1-sol menswear editorial assessment,22 December2026. Owner explicitly supplies a blue denim shacket in six commercial listing views. Listing, not physical inspection, supplies oversized fit and60% polyester/40% cotton. Observed spread collar, contrast stitching, curved hem, chest/opposite-lower pocket and stitched lower slit; slit function, actual feel, size, weight and personal fit unknown. Eight existing smooth tucked crews/five ordinary bottoms belong to the supported open outer edit. Both plain denims are owner-confirmed straight fit. Scores evaluate these named garments and described cuts, not the wider photographic trouser base or exact layering clearance. Reused photo retains original corduroy, two chest pockets, buttons, oversized cut and coffee pose, visibly disclosed; only garment masks are recoloured. Separate reference-conditioned garment-only product is a generated approximation, not an actual garment photograph. No points for accessories, pose, background or assumed fibre quality; no new personal ratings or unrated dedicated editorials. Held rank zero preserves curation."
+        }
+      },
+      "white-tee--blue-jeans--outer-blue-denim-shacket": {
+        "recommendation": {
+          "title": "Indigo utility / white / blue jeans",
+          "mood": "everyday",
+          "reason": "Cloud white opens a clear pale centre against deep blue and echoes the light stitching without adding another hue. Washed-blue straight jeans make a double-denim study with the outer visibly darker. Similar blue families and two twills reduce separation; no matching-wash claim is made. Held at rank zero, independently of personal ratings.",
+          "score": 0,
+          "status": "held",
+          "principle": "A blue workwear frame needs a deliberate centre and lower value",
+          "focalPoint": "The exposed smooth inner framed by stitched blue panels"
+        },
+        "assessment": {
+          "points": [
+            27,
+            18,
+            17,
+            12,
+            13
+          ],
+          "note": "Cloud white opens a clear pale centre against deep blue and echoes the light stitching without adding another hue. Washed-blue straight jeans make a double-denim study with the outer visibly darker. Similar blue families and two twills reduce separation; no matching-wash claim is made. The oversized open outer and tucked smooth inner have a coherent relaxed role, but actual lengths and clearance remain unknown. Smooth visible inner fabric gives the denim-look seams and asymmetric pockets room; most inner sleeves are hidden. The60/40 listing claim earns no automatic quality points.",
+          "version": "valet-fashion-v23-blue-denim-shacket",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led individual Copilot / gpt-6.1-sol menswear editorial assessment,22 December2026. Owner explicitly supplies a blue denim shacket in six commercial listing views. Listing, not physical inspection, supplies oversized fit and60% polyester/40% cotton. Observed spread collar, contrast stitching, curved hem, chest/opposite-lower pocket and stitched lower slit; slit function, actual feel, size, weight and personal fit unknown. Eight existing smooth tucked crews/five ordinary bottoms belong to the supported open outer edit. Both plain denims are owner-confirmed straight fit. Scores evaluate these named garments and described cuts, not the wider photographic trouser base or exact layering clearance. Reused photo retains original corduroy, two chest pockets, buttons, oversized cut and coffee pose, visibly disclosed; only garment masks are recoloured. Separate reference-conditioned garment-only product is a generated approximation, not an actual garment photograph. No points for accessories, pose, background or assumed fibre quality; no new personal ratings or unrated dedicated editorials. Held rank zero preserves curation."
+        }
+      },
+      "sand-tee--blue-jeans--outer-blue-denim-shacket": {
+        "recommendation": {
+          "title": "Indigo utility / sand / blue jeans",
+          "mood": "everyday",
+          "reason": "Sand brings one muted warm centre to the cool blue frame; its warmth leads without needing another coloured layer. Washed-blue straight jeans make a double-denim study with the outer visibly darker. Similar blue families and two twills reduce separation; no matching-wash claim is made. Held at rank zero, independently of personal ratings.",
+          "score": 0,
+          "status": "held",
+          "principle": "A blue workwear frame needs a deliberate centre and lower value",
+          "focalPoint": "The exposed smooth inner framed by stitched blue panels"
+        },
+        "assessment": {
+          "points": [
+            26,
+            17,
+            17,
+            12,
+            13
+          ],
+          "note": "Sand brings one muted warm centre to the cool blue frame; its warmth leads without needing another coloured layer. Washed-blue straight jeans make a double-denim study with the outer visibly darker. Similar blue families and two twills reduce separation; no matching-wash claim is made. The oversized open outer and tucked smooth inner have a coherent relaxed role, but actual lengths and clearance remain unknown. Smooth visible inner fabric gives the denim-look seams and asymmetric pockets room; most inner sleeves are hidden. The60/40 listing claim earns no automatic quality points.",
+          "version": "valet-fashion-v23-blue-denim-shacket",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led individual Copilot / gpt-6.1-sol menswear editorial assessment,22 December2026. Owner explicitly supplies a blue denim shacket in six commercial listing views. Listing, not physical inspection, supplies oversized fit and60% polyester/40% cotton. Observed spread collar, contrast stitching, curved hem, chest/opposite-lower pocket and stitched lower slit; slit function, actual feel, size, weight and personal fit unknown. Eight existing smooth tucked crews/five ordinary bottoms belong to the supported open outer edit. Both plain denims are owner-confirmed straight fit. Scores evaluate these named garments and described cuts, not the wider photographic trouser base or exact layering clearance. Reused photo retains original corduroy, two chest pockets, buttons, oversized cut and coffee pose, visibly disclosed; only garment masks are recoloured. Separate reference-conditioned garment-only product is a generated approximation, not an actual garment photograph. No points for accessories, pose, background or assumed fibre quality; no new personal ratings or unrated dedicated editorials. Held rank zero preserves curation."
+        }
+      },
+      "lilac-tee--blue-jeans--outer-blue-denim-shacket": {
+        "recommendation": {
+          "title": "Indigo utility / lilac / blue jeans",
+          "mood": "everyday",
+          "reason": "Lilac gives the indigo a softer pale neighbour; the pastel centre is deliberate but less graphic than cloud white. Washed-blue straight jeans make a double-denim study with the outer visibly darker. Similar blue families and two twills reduce separation; no matching-wash claim is made. Held at rank zero, independently of personal ratings.",
+          "score": 0,
+          "status": "held",
+          "principle": "A blue workwear frame needs a deliberate centre and lower value",
+          "focalPoint": "The exposed smooth inner framed by stitched blue panels"
+        },
+        "assessment": {
+          "points": [
+            24,
+            16,
+            17,
+            11,
+            12
+          ],
+          "note": "Lilac gives the indigo a softer pale neighbour; the pastel centre is deliberate but less graphic than cloud white. Washed-blue straight jeans make a double-denim study with the outer visibly darker. Similar blue families and two twills reduce separation; no matching-wash claim is made. The oversized open outer and tucked smooth inner have a coherent relaxed role, but actual lengths and clearance remain unknown. Smooth visible inner fabric gives the denim-look seams and asymmetric pockets room; most inner sleeves are hidden. The60/40 listing claim earns no automatic quality points.",
+          "version": "valet-fashion-v23-blue-denim-shacket",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led individual Copilot / gpt-6.1-sol menswear editorial assessment,22 December2026. Owner explicitly supplies a blue denim shacket in six commercial listing views. Listing, not physical inspection, supplies oversized fit and60% polyester/40% cotton. Observed spread collar, contrast stitching, curved hem, chest/opposite-lower pocket and stitched lower slit; slit function, actual feel, size, weight and personal fit unknown. Eight existing smooth tucked crews/five ordinary bottoms belong to the supported open outer edit. Both plain denims are owner-confirmed straight fit. Scores evaluate these named garments and described cuts, not the wider photographic trouser base or exact layering clearance. Reused photo retains original corduroy, two chest pockets, buttons, oversized cut and coffee pose, visibly disclosed; only garment masks are recoloured. Separate reference-conditioned garment-only product is a generated approximation, not an actual garment photograph. No points for accessories, pose, background or assumed fibre quality; no new personal ratings or unrated dedicated editorials. Held rank zero preserves curation."
+        }
+      },
+      "red-tee--blue-jeans--outer-blue-denim-shacket": {
+        "recommendation": {
+          "title": "Indigo utility / red / blue jeans",
+          "mood": "statement",
+          "reason": "Brick red becomes the single warm saturated accent inside the muted blue; the outer must frame rather than compete with that centre. Washed-blue straight jeans make a double-denim study with the outer visibly darker. Similar blue families and two twills reduce separation; no matching-wash claim is made. Held at rank zero, independently of personal ratings.",
+          "score": 0,
+          "status": "held",
+          "principle": "A blue workwear frame needs a deliberate centre and lower value",
+          "focalPoint": "The exposed smooth inner framed by stitched blue panels"
+        },
+        "assessment": {
+          "points": [
+            25,
+            17,
+            17,
+            11,
+            13
+          ],
+          "note": "Brick red becomes the single warm saturated accent inside the muted blue; the outer must frame rather than compete with that centre. Washed-blue straight jeans make a double-denim study with the outer visibly darker. Similar blue families and two twills reduce separation; no matching-wash claim is made. The oversized open outer and tucked smooth inner have a coherent relaxed role, but actual lengths and clearance remain unknown. Smooth visible inner fabric gives the denim-look seams and asymmetric pockets room; most inner sleeves are hidden. The60/40 listing claim earns no automatic quality points.",
+          "version": "valet-fashion-v23-blue-denim-shacket",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led individual Copilot / gpt-6.1-sol menswear editorial assessment,22 December2026. Owner explicitly supplies a blue denim shacket in six commercial listing views. Listing, not physical inspection, supplies oversized fit and60% polyester/40% cotton. Observed spread collar, contrast stitching, curved hem, chest/opposite-lower pocket and stitched lower slit; slit function, actual feel, size, weight and personal fit unknown. Eight existing smooth tucked crews/five ordinary bottoms belong to the supported open outer edit. Both plain denims are owner-confirmed straight fit. Scores evaluate these named garments and described cuts, not the wider photographic trouser base or exact layering clearance. Reused photo retains original corduroy, two chest pockets, buttons, oversized cut and coffee pose, visibly disclosed; only garment masks are recoloured. Separate reference-conditioned garment-only product is a generated approximation, not an actual garment photograph. No points for accessories, pose, background or assumed fibre quality; no new personal ratings or unrated dedicated editorials. Held rank zero preserves curation."
+        }
+      },
+      "light-blue-long-sleeve--blue-jeans--outer-blue-denim-shacket": {
+        "recommendation": {
+          "title": "Indigo utility / light blue / blue jeans",
+          "mood": "everyday",
+          "reason": "Light blue makes a pale-to-deep blue sequence with a readable centre; this is tonal hierarchy, not identical fabric or dye. Washed-blue straight jeans make a double-denim study with the outer visibly darker. Similar blue families and two twills reduce separation; no matching-wash claim is made. Held at rank zero, independently of personal ratings.",
+          "score": 0,
+          "status": "held",
+          "principle": "A blue workwear frame needs a deliberate centre and lower value",
+          "focalPoint": "The exposed smooth inner framed by stitched blue panels"
+        },
+        "assessment": {
+          "points": [
+            25,
+            17,
+            17,
+            12,
+            12
+          ],
+          "note": "Light blue makes a pale-to-deep blue sequence with a readable centre; this is tonal hierarchy, not identical fabric or dye. Washed-blue straight jeans make a double-denim study with the outer visibly darker. Similar blue families and two twills reduce separation; no matching-wash claim is made. The oversized open outer and tucked smooth inner have a coherent relaxed role, but actual lengths and clearance remain unknown. Smooth visible inner fabric gives the denim-look seams and asymmetric pockets room; most inner sleeves are hidden. The60/40 listing claim earns no automatic quality points.",
+          "version": "valet-fashion-v23-blue-denim-shacket",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led individual Copilot / gpt-6.1-sol menswear editorial assessment,22 December2026. Owner explicitly supplies a blue denim shacket in six commercial listing views. Listing, not physical inspection, supplies oversized fit and60% polyester/40% cotton. Observed spread collar, contrast stitching, curved hem, chest/opposite-lower pocket and stitched lower slit; slit function, actual feel, size, weight and personal fit unknown. Eight existing smooth tucked crews/five ordinary bottoms belong to the supported open outer edit. Both plain denims are owner-confirmed straight fit. Scores evaluate these named garments and described cuts, not the wider photographic trouser base or exact layering clearance. Reused photo retains original corduroy, two chest pockets, buttons, oversized cut and coffee pose, visibly disclosed; only garment masks are recoloured. Separate reference-conditioned garment-only product is a generated approximation, not an actual garment photograph. No points for accessories, pose, background or assumed fibre quality; no new personal ratings or unrated dedicated editorials. Held rank zero preserves curation."
+        }
+      },
+      "baby-pink-long-sleeve--blue-jeans--outer-blue-denim-shacket": {
+        "recommendation": {
+          "title": "Indigo utility / baby pink / blue jeans",
+          "mood": "everyday",
+          "reason": "Baby pink adds a light warm contrast to the blue outer; its gentle character trades away the edge of white or brick. Washed-blue straight jeans make a double-denim study with the outer visibly darker. Similar blue families and two twills reduce separation; no matching-wash claim is made. Held at rank zero, independently of personal ratings.",
+          "score": 0,
+          "status": "held",
+          "principle": "A blue workwear frame needs a deliberate centre and lower value",
+          "focalPoint": "The exposed smooth inner framed by stitched blue panels"
+        },
+        "assessment": {
+          "points": [
+            24,
+            16,
+            17,
+            11,
+            12
+          ],
+          "note": "Baby pink adds a light warm contrast to the blue outer; its gentle character trades away the edge of white or brick. Washed-blue straight jeans make a double-denim study with the outer visibly darker. Similar blue families and two twills reduce separation; no matching-wash claim is made. The oversized open outer and tucked smooth inner have a coherent relaxed role, but actual lengths and clearance remain unknown. Smooth visible inner fabric gives the denim-look seams and asymmetric pockets room; most inner sleeves are hidden. The60/40 listing claim earns no automatic quality points.",
+          "version": "valet-fashion-v23-blue-denim-shacket",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led individual Copilot / gpt-6.1-sol menswear editorial assessment,22 December2026. Owner explicitly supplies a blue denim shacket in six commercial listing views. Listing, not physical inspection, supplies oversized fit and60% polyester/40% cotton. Observed spread collar, contrast stitching, curved hem, chest/opposite-lower pocket and stitched lower slit; slit function, actual feel, size, weight and personal fit unknown. Eight existing smooth tucked crews/five ordinary bottoms belong to the supported open outer edit. Both plain denims are owner-confirmed straight fit. Scores evaluate these named garments and described cuts, not the wider photographic trouser base or exact layering clearance. Reused photo retains original corduroy, two chest pockets, buttons, oversized cut and coffee pose, visibly disclosed; only garment masks are recoloured. Separate reference-conditioned garment-only product is a generated approximation, not an actual garment photograph. No points for accessories, pose, background or assumed fibre quality; no new personal ratings or unrated dedicated editorials. Held rank zero preserves curation."
+        }
+      },
+      "navy-blue-long-sleeve--blue-jeans--outer-blue-denim-shacket": {
+        "recommendation": {
+          "title": "Indigo utility / navy blue / blue jeans",
+          "mood": "everyday",
+          "reason": "Navy makes the opening very close to the blue frame; pale seams and different surfaces help, but shadow can merge the two. Washed-blue straight jeans make a double-denim study with the outer visibly darker. Similar blue families and two twills reduce separation; no matching-wash claim is made. Held at rank zero, independently of personal ratings.",
+          "score": 0,
+          "status": "held",
+          "principle": "A blue workwear frame needs a deliberate centre and lower value",
+          "focalPoint": "The exposed smooth inner framed by stitched blue panels"
+        },
+        "assessment": {
+          "points": [
+            23,
+            13,
+            17,
+            12,
+            11
+          ],
+          "note": "Navy makes the opening very close to the blue frame; pale seams and different surfaces help, but shadow can merge the two. Washed-blue straight jeans make a double-denim study with the outer visibly darker. Similar blue families and two twills reduce separation; no matching-wash claim is made. The oversized open outer and tucked smooth inner have a coherent relaxed role, but actual lengths and clearance remain unknown. Smooth visible inner fabric gives the denim-look seams and asymmetric pockets room; most inner sleeves are hidden. The60/40 listing claim earns no automatic quality points.",
+          "version": "valet-fashion-v23-blue-denim-shacket",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led individual Copilot / gpt-6.1-sol menswear editorial assessment,22 December2026. Owner explicitly supplies a blue denim shacket in six commercial listing views. Listing, not physical inspection, supplies oversized fit and60% polyester/40% cotton. Observed spread collar, contrast stitching, curved hem, chest/opposite-lower pocket and stitched lower slit; slit function, actual feel, size, weight and personal fit unknown. Eight existing smooth tucked crews/five ordinary bottoms belong to the supported open outer edit. Both plain denims are owner-confirmed straight fit. Scores evaluate these named garments and described cuts, not the wider photographic trouser base or exact layering clearance. Reused photo retains original corduroy, two chest pockets, buttons, oversized cut and coffee pose, visibly disclosed; only garment masks are recoloured. Separate reference-conditioned garment-only product is a generated approximation, not an actual garment photograph. No points for accessories, pose, background or assumed fibre quality; no new personal ratings or unrated dedicated editorials. Held rank zero preserves curation."
+        }
+      },
+      "charcoal-tee--black-cargos--outer-blue-denim-shacket": {
+        "recommendation": {
+          "title": "Indigo utility / charcoal / black cargos",
+          "mood": "everyday",
+          "reason": "Charcoal gives deep blue a quiet dark centre; contrast stitching must do more work because the opening stays low in value. Black straight cargos anchor the blue frame decisively, though their utility pockets compete with the shacket's asymmetric pockets. Held at rank zero, independently of personal ratings.",
+          "score": 0,
+          "status": "held",
+          "principle": "A blue workwear frame needs a deliberate centre and lower value",
+          "focalPoint": "The exposed smooth inner framed by stitched blue panels"
+        },
+        "assessment": {
+          "points": [
+            25,
+            15,
+            18,
+            11,
+            12
+          ],
+          "note": "Charcoal gives deep blue a quiet dark centre; contrast stitching must do more work because the opening stays low in value. Black straight cargos anchor the blue frame decisively, though their utility pockets compete with the shacket's asymmetric pockets. The oversized open outer and tucked smooth inner have a coherent relaxed role, but actual lengths and clearance remain unknown. Smooth visible inner fabric gives the denim-look seams and asymmetric pockets room; most inner sleeves are hidden. The60/40 listing claim earns no automatic quality points.",
+          "version": "valet-fashion-v23-blue-denim-shacket",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led individual Copilot / gpt-6.1-sol menswear editorial assessment,22 December2026. Owner explicitly supplies a blue denim shacket in six commercial listing views. Listing, not physical inspection, supplies oversized fit and60% polyester/40% cotton. Observed spread collar, contrast stitching, curved hem, chest/opposite-lower pocket and stitched lower slit; slit function, actual feel, size, weight and personal fit unknown. Eight existing smooth tucked crews/five ordinary bottoms belong to the supported open outer edit. Both plain denims are owner-confirmed straight fit. Scores evaluate these named garments and described cuts, not the wider photographic trouser base or exact layering clearance. Reused photo retains original corduroy, two chest pockets, buttons, oversized cut and coffee pose, visibly disclosed; only garment masks are recoloured. Separate reference-conditioned garment-only product is a generated approximation, not an actual garment photograph. No points for accessories, pose, background or assumed fibre quality; no new personal ratings or unrated dedicated editorials. Held rank zero preserves curation."
+        }
+      },
+      "white-tee--black-cargos--outer-blue-denim-shacket": {
+        "recommendation": {
+          "title": "Indigo utility / white / black cargos",
+          "mood": "everyday",
+          "reason": "Cloud white opens a clear pale centre against deep blue and echoes the light stitching without adding another hue. Black straight cargos anchor the blue frame decisively, though their utility pockets compete with the shacket's asymmetric pockets. Held at rank zero, independently of personal ratings.",
+          "score": 0,
+          "status": "held",
+          "principle": "A blue workwear frame needs a deliberate centre and lower value",
+          "focalPoint": "The exposed smooth inner framed by stitched blue panels"
+        },
+        "assessment": {
+          "points": [
+            29,
+            19,
+            18,
+            12,
+            14
+          ],
+          "note": "Cloud white opens a clear pale centre against deep blue and echoes the light stitching without adding another hue. Black straight cargos anchor the blue frame decisively, though their utility pockets compete with the shacket's asymmetric pockets. The oversized open outer and tucked smooth inner have a coherent relaxed role, but actual lengths and clearance remain unknown. Smooth visible inner fabric gives the denim-look seams and asymmetric pockets room; most inner sleeves are hidden. The60/40 listing claim earns no automatic quality points.",
+          "version": "valet-fashion-v23-blue-denim-shacket",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led individual Copilot / gpt-6.1-sol menswear editorial assessment,22 December2026. Owner explicitly supplies a blue denim shacket in six commercial listing views. Listing, not physical inspection, supplies oversized fit and60% polyester/40% cotton. Observed spread collar, contrast stitching, curved hem, chest/opposite-lower pocket and stitched lower slit; slit function, actual feel, size, weight and personal fit unknown. Eight existing smooth tucked crews/five ordinary bottoms belong to the supported open outer edit. Both plain denims are owner-confirmed straight fit. Scores evaluate these named garments and described cuts, not the wider photographic trouser base or exact layering clearance. Reused photo retains original corduroy, two chest pockets, buttons, oversized cut and coffee pose, visibly disclosed; only garment masks are recoloured. Separate reference-conditioned garment-only product is a generated approximation, not an actual garment photograph. No points for accessories, pose, background or assumed fibre quality; no new personal ratings or unrated dedicated editorials. Held rank zero preserves curation."
+        }
+      },
+      "sand-tee--black-cargos--outer-blue-denim-shacket": {
+        "recommendation": {
+          "title": "Indigo utility / sand / black cargos",
+          "mood": "everyday",
+          "reason": "Sand brings one muted warm centre to the cool blue frame; its warmth leads without needing another coloured layer. Black straight cargos anchor the blue frame decisively, though their utility pockets compete with the shacket's asymmetric pockets. Held at rank zero, independently of personal ratings.",
+          "score": 0,
+          "status": "held",
+          "principle": "A blue workwear frame needs a deliberate centre and lower value",
+          "focalPoint": "The exposed smooth inner framed by stitched blue panels"
+        },
+        "assessment": {
+          "points": [
+            28,
+            18,
+            18,
+            12,
+            14
+          ],
+          "note": "Sand brings one muted warm centre to the cool blue frame; its warmth leads without needing another coloured layer. Black straight cargos anchor the blue frame decisively, though their utility pockets compete with the shacket's asymmetric pockets. The oversized open outer and tucked smooth inner have a coherent relaxed role, but actual lengths and clearance remain unknown. Smooth visible inner fabric gives the denim-look seams and asymmetric pockets room; most inner sleeves are hidden. The60/40 listing claim earns no automatic quality points.",
+          "version": "valet-fashion-v23-blue-denim-shacket",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led individual Copilot / gpt-6.1-sol menswear editorial assessment,22 December2026. Owner explicitly supplies a blue denim shacket in six commercial listing views. Listing, not physical inspection, supplies oversized fit and60% polyester/40% cotton. Observed spread collar, contrast stitching, curved hem, chest/opposite-lower pocket and stitched lower slit; slit function, actual feel, size, weight and personal fit unknown. Eight existing smooth tucked crews/five ordinary bottoms belong to the supported open outer edit. Both plain denims are owner-confirmed straight fit. Scores evaluate these named garments and described cuts, not the wider photographic trouser base or exact layering clearance. Reused photo retains original corduroy, two chest pockets, buttons, oversized cut and coffee pose, visibly disclosed; only garment masks are recoloured. Separate reference-conditioned garment-only product is a generated approximation, not an actual garment photograph. No points for accessories, pose, background or assumed fibre quality; no new personal ratings or unrated dedicated editorials. Held rank zero preserves curation."
+        }
+      },
+      "lilac-tee--black-cargos--outer-blue-denim-shacket": {
+        "recommendation": {
+          "title": "Indigo utility / lilac / black cargos",
+          "mood": "everyday",
+          "reason": "Lilac gives the indigo a softer pale neighbour; the pastel centre is deliberate but less graphic than cloud white. Black straight cargos anchor the blue frame decisively, though their utility pockets compete with the shacket's asymmetric pockets. Held at rank zero, independently of personal ratings.",
+          "score": 0,
+          "status": "held",
+          "principle": "A blue workwear frame needs a deliberate centre and lower value",
+          "focalPoint": "The exposed smooth inner framed by stitched blue panels"
+        },
+        "assessment": {
+          "points": [
+            27,
+            18,
+            18,
+            11,
+            13
+          ],
+          "note": "Lilac gives the indigo a softer pale neighbour; the pastel centre is deliberate but less graphic than cloud white. Black straight cargos anchor the blue frame decisively, though their utility pockets compete with the shacket's asymmetric pockets. The oversized open outer and tucked smooth inner have a coherent relaxed role, but actual lengths and clearance remain unknown. Smooth visible inner fabric gives the denim-look seams and asymmetric pockets room; most inner sleeves are hidden. The60/40 listing claim earns no automatic quality points.",
+          "version": "valet-fashion-v23-blue-denim-shacket",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led individual Copilot / gpt-6.1-sol menswear editorial assessment,22 December2026. Owner explicitly supplies a blue denim shacket in six commercial listing views. Listing, not physical inspection, supplies oversized fit and60% polyester/40% cotton. Observed spread collar, contrast stitching, curved hem, chest/opposite-lower pocket and stitched lower slit; slit function, actual feel, size, weight and personal fit unknown. Eight existing smooth tucked crews/five ordinary bottoms belong to the supported open outer edit. Both plain denims are owner-confirmed straight fit. Scores evaluate these named garments and described cuts, not the wider photographic trouser base or exact layering clearance. Reused photo retains original corduroy, two chest pockets, buttons, oversized cut and coffee pose, visibly disclosed; only garment masks are recoloured. Separate reference-conditioned garment-only product is a generated approximation, not an actual garment photograph. No points for accessories, pose, background or assumed fibre quality; no new personal ratings or unrated dedicated editorials. Held rank zero preserves curation."
+        }
+      },
+      "red-tee--black-cargos--outer-blue-denim-shacket": {
+        "recommendation": {
+          "title": "Indigo utility / red / black cargos",
+          "mood": "statement",
+          "reason": "Brick red becomes the single warm saturated accent inside the muted blue; the outer must frame rather than compete with that centre. Black straight cargos anchor the blue frame decisively, though their utility pockets compete with the shacket's asymmetric pockets. Held at rank zero, independently of personal ratings.",
+          "score": 0,
+          "status": "held",
+          "principle": "A blue workwear frame needs a deliberate centre and lower value",
+          "focalPoint": "The exposed smooth inner framed by stitched blue panels"
+        },
+        "assessment": {
+          "points": [
+            27,
+            18,
+            18,
+            11,
+            14
+          ],
+          "note": "Brick red becomes the single warm saturated accent inside the muted blue; the outer must frame rather than compete with that centre. Black straight cargos anchor the blue frame decisively, though their utility pockets compete with the shacket's asymmetric pockets. The oversized open outer and tucked smooth inner have a coherent relaxed role, but actual lengths and clearance remain unknown. Smooth visible inner fabric gives the denim-look seams and asymmetric pockets room; most inner sleeves are hidden. The60/40 listing claim earns no automatic quality points.",
+          "version": "valet-fashion-v23-blue-denim-shacket",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led individual Copilot / gpt-6.1-sol menswear editorial assessment,22 December2026. Owner explicitly supplies a blue denim shacket in six commercial listing views. Listing, not physical inspection, supplies oversized fit and60% polyester/40% cotton. Observed spread collar, contrast stitching, curved hem, chest/opposite-lower pocket and stitched lower slit; slit function, actual feel, size, weight and personal fit unknown. Eight existing smooth tucked crews/five ordinary bottoms belong to the supported open outer edit. Both plain denims are owner-confirmed straight fit. Scores evaluate these named garments and described cuts, not the wider photographic trouser base or exact layering clearance. Reused photo retains original corduroy, two chest pockets, buttons, oversized cut and coffee pose, visibly disclosed; only garment masks are recoloured. Separate reference-conditioned garment-only product is a generated approximation, not an actual garment photograph. No points for accessories, pose, background or assumed fibre quality; no new personal ratings or unrated dedicated editorials. Held rank zero preserves curation."
+        }
+      },
+      "light-blue-long-sleeve--black-cargos--outer-blue-denim-shacket": {
+        "recommendation": {
+          "title": "Indigo utility / light blue / black cargos",
+          "mood": "everyday",
+          "reason": "Light blue makes a pale-to-deep blue sequence with a readable centre; this is tonal hierarchy, not identical fabric or dye. Black straight cargos anchor the blue frame decisively, though their utility pockets compete with the shacket's asymmetric pockets. Held at rank zero, independently of personal ratings.",
+          "score": 0,
+          "status": "held",
+          "principle": "A blue workwear frame needs a deliberate centre and lower value",
+          "focalPoint": "The exposed smooth inner framed by stitched blue panels"
+        },
+        "assessment": {
+          "points": [
+            27,
+            18,
+            18,
+            12,
+            13
+          ],
+          "note": "Light blue makes a pale-to-deep blue sequence with a readable centre; this is tonal hierarchy, not identical fabric or dye. Black straight cargos anchor the blue frame decisively, though their utility pockets compete with the shacket's asymmetric pockets. The oversized open outer and tucked smooth inner have a coherent relaxed role, but actual lengths and clearance remain unknown. Smooth visible inner fabric gives the denim-look seams and asymmetric pockets room; most inner sleeves are hidden. The60/40 listing claim earns no automatic quality points.",
+          "version": "valet-fashion-v23-blue-denim-shacket",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led individual Copilot / gpt-6.1-sol menswear editorial assessment,22 December2026. Owner explicitly supplies a blue denim shacket in six commercial listing views. Listing, not physical inspection, supplies oversized fit and60% polyester/40% cotton. Observed spread collar, contrast stitching, curved hem, chest/opposite-lower pocket and stitched lower slit; slit function, actual feel, size, weight and personal fit unknown. Eight existing smooth tucked crews/five ordinary bottoms belong to the supported open outer edit. Both plain denims are owner-confirmed straight fit. Scores evaluate these named garments and described cuts, not the wider photographic trouser base or exact layering clearance. Reused photo retains original corduroy, two chest pockets, buttons, oversized cut and coffee pose, visibly disclosed; only garment masks are recoloured. Separate reference-conditioned garment-only product is a generated approximation, not an actual garment photograph. No points for accessories, pose, background or assumed fibre quality; no new personal ratings or unrated dedicated editorials. Held rank zero preserves curation."
+        }
+      },
+      "baby-pink-long-sleeve--black-cargos--outer-blue-denim-shacket": {
+        "recommendation": {
+          "title": "Indigo utility / baby pink / black cargos",
+          "mood": "everyday",
+          "reason": "Baby pink adds a light warm contrast to the blue outer; its gentle character trades away the edge of white or brick. Black straight cargos anchor the blue frame decisively, though their utility pockets compete with the shacket's asymmetric pockets. Held at rank zero, independently of personal ratings.",
+          "score": 0,
+          "status": "held",
+          "principle": "A blue workwear frame needs a deliberate centre and lower value",
+          "focalPoint": "The exposed smooth inner framed by stitched blue panels"
+        },
+        "assessment": {
+          "points": [
+            27,
+            18,
+            18,
+            11,
+            13
+          ],
+          "note": "Baby pink adds a light warm contrast to the blue outer; its gentle character trades away the edge of white or brick. Black straight cargos anchor the blue frame decisively, though their utility pockets compete with the shacket's asymmetric pockets. The oversized open outer and tucked smooth inner have a coherent relaxed role, but actual lengths and clearance remain unknown. Smooth visible inner fabric gives the denim-look seams and asymmetric pockets room; most inner sleeves are hidden. The60/40 listing claim earns no automatic quality points.",
+          "version": "valet-fashion-v23-blue-denim-shacket",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led individual Copilot / gpt-6.1-sol menswear editorial assessment,22 December2026. Owner explicitly supplies a blue denim shacket in six commercial listing views. Listing, not physical inspection, supplies oversized fit and60% polyester/40% cotton. Observed spread collar, contrast stitching, curved hem, chest/opposite-lower pocket and stitched lower slit; slit function, actual feel, size, weight and personal fit unknown. Eight existing smooth tucked crews/five ordinary bottoms belong to the supported open outer edit. Both plain denims are owner-confirmed straight fit. Scores evaluate these named garments and described cuts, not the wider photographic trouser base or exact layering clearance. Reused photo retains original corduroy, two chest pockets, buttons, oversized cut and coffee pose, visibly disclosed; only garment masks are recoloured. Separate reference-conditioned garment-only product is a generated approximation, not an actual garment photograph. No points for accessories, pose, background or assumed fibre quality; no new personal ratings or unrated dedicated editorials. Held rank zero preserves curation."
+        }
+      },
+      "navy-blue-long-sleeve--black-cargos--outer-blue-denim-shacket": {
+        "recommendation": {
+          "title": "Indigo utility / navy blue / black cargos",
+          "mood": "everyday",
+          "reason": "Navy makes the opening very close to the blue frame; pale seams and different surfaces help, but shadow can merge the two. Black straight cargos anchor the blue frame decisively, though their utility pockets compete with the shacket's asymmetric pockets. Held at rank zero, independently of personal ratings.",
+          "score": 0,
+          "status": "held",
+          "principle": "A blue workwear frame needs a deliberate centre and lower value",
+          "focalPoint": "The exposed smooth inner framed by stitched blue panels"
+        },
+        "assessment": {
+          "points": [
+            25,
+            14,
+            18,
+            12,
+            12
+          ],
+          "note": "Navy makes the opening very close to the blue frame; pale seams and different surfaces help, but shadow can merge the two. Black straight cargos anchor the blue frame decisively, though their utility pockets compete with the shacket's asymmetric pockets. The oversized open outer and tucked smooth inner have a coherent relaxed role, but actual lengths and clearance remain unknown. Smooth visible inner fabric gives the denim-look seams and asymmetric pockets room; most inner sleeves are hidden. The60/40 listing claim earns no automatic quality points.",
+          "version": "valet-fashion-v23-blue-denim-shacket",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led individual Copilot / gpt-6.1-sol menswear editorial assessment,22 December2026. Owner explicitly supplies a blue denim shacket in six commercial listing views. Listing, not physical inspection, supplies oversized fit and60% polyester/40% cotton. Observed spread collar, contrast stitching, curved hem, chest/opposite-lower pocket and stitched lower slit; slit function, actual feel, size, weight and personal fit unknown. Eight existing smooth tucked crews/five ordinary bottoms belong to the supported open outer edit. Both plain denims are owner-confirmed straight fit. Scores evaluate these named garments and described cuts, not the wider photographic trouser base or exact layering clearance. Reused photo retains original corduroy, two chest pockets, buttons, oversized cut and coffee pose, visibly disclosed; only garment masks are recoloured. Separate reference-conditioned garment-only product is a generated approximation, not an actual garment photograph. No points for accessories, pose, background or assumed fibre quality; no new personal ratings or unrated dedicated editorials. Held rank zero preserves curation."
+        }
+      },
+      "charcoal-tee--deep-charcoal-cargos--outer-blue-denim-shacket": {
+        "recommendation": {
+          "title": "Indigo utility / charcoal / deep charcoal cargos",
+          "mood": "everyday",
+          "reason": "Charcoal gives deep blue a quiet dark centre; contrast stitching must do more work because the opening stays low in value. Deep-charcoal straight cargos give quieter dark grounding than black; close lower values need the light seams and inner opening for structure. Held at rank zero, independently of personal ratings.",
+          "score": 0,
+          "status": "held",
+          "principle": "A blue workwear frame needs a deliberate centre and lower value",
+          "focalPoint": "The exposed smooth inner framed by stitched blue panels"
+        },
+        "assessment": {
+          "points": [
+            24,
+            14,
+            18,
+            11,
+            11
+          ],
+          "note": "Charcoal gives deep blue a quiet dark centre; contrast stitching must do more work because the opening stays low in value. Deep-charcoal straight cargos give quieter dark grounding than black; close lower values need the light seams and inner opening for structure. The oversized open outer and tucked smooth inner have a coherent relaxed role, but actual lengths and clearance remain unknown. Smooth visible inner fabric gives the denim-look seams and asymmetric pockets room; most inner sleeves are hidden. The60/40 listing claim earns no automatic quality points.",
+          "version": "valet-fashion-v23-blue-denim-shacket",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led individual Copilot / gpt-6.1-sol menswear editorial assessment,22 December2026. Owner explicitly supplies a blue denim shacket in six commercial listing views. Listing, not physical inspection, supplies oversized fit and60% polyester/40% cotton. Observed spread collar, contrast stitching, curved hem, chest/opposite-lower pocket and stitched lower slit; slit function, actual feel, size, weight and personal fit unknown. Eight existing smooth tucked crews/five ordinary bottoms belong to the supported open outer edit. Both plain denims are owner-confirmed straight fit. Scores evaluate these named garments and described cuts, not the wider photographic trouser base or exact layering clearance. Reused photo retains original corduroy, two chest pockets, buttons, oversized cut and coffee pose, visibly disclosed; only garment masks are recoloured. Separate reference-conditioned garment-only product is a generated approximation, not an actual garment photograph. No points for accessories, pose, background or assumed fibre quality; no new personal ratings or unrated dedicated editorials. Held rank zero preserves curation."
+        }
+      },
+      "white-tee--deep-charcoal-cargos--outer-blue-denim-shacket": {
+        "recommendation": {
+          "title": "Indigo utility / white / deep charcoal cargos",
+          "mood": "everyday",
+          "reason": "Cloud white opens a clear pale centre against deep blue and echoes the light stitching without adding another hue. Deep-charcoal straight cargos give quieter dark grounding than black; close lower values need the light seams and inner opening for structure. Held at rank zero, independently of personal ratings.",
+          "score": 0,
+          "status": "held",
+          "principle": "A blue workwear frame needs a deliberate centre and lower value",
+          "focalPoint": "The exposed smooth inner framed by stitched blue panels"
+        },
+        "assessment": {
+          "points": [
+            28,
+            18,
+            18,
+            12,
+            13
+          ],
+          "note": "Cloud white opens a clear pale centre against deep blue and echoes the light stitching without adding another hue. Deep-charcoal straight cargos give quieter dark grounding than black; close lower values need the light seams and inner opening for structure. The oversized open outer and tucked smooth inner have a coherent relaxed role, but actual lengths and clearance remain unknown. Smooth visible inner fabric gives the denim-look seams and asymmetric pockets room; most inner sleeves are hidden. The60/40 listing claim earns no automatic quality points.",
+          "version": "valet-fashion-v23-blue-denim-shacket",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led individual Copilot / gpt-6.1-sol menswear editorial assessment,22 December2026. Owner explicitly supplies a blue denim shacket in six commercial listing views. Listing, not physical inspection, supplies oversized fit and60% polyester/40% cotton. Observed spread collar, contrast stitching, curved hem, chest/opposite-lower pocket and stitched lower slit; slit function, actual feel, size, weight and personal fit unknown. Eight existing smooth tucked crews/five ordinary bottoms belong to the supported open outer edit. Both plain denims are owner-confirmed straight fit. Scores evaluate these named garments and described cuts, not the wider photographic trouser base or exact layering clearance. Reused photo retains original corduroy, two chest pockets, buttons, oversized cut and coffee pose, visibly disclosed; only garment masks are recoloured. Separate reference-conditioned garment-only product is a generated approximation, not an actual garment photograph. No points for accessories, pose, background or assumed fibre quality; no new personal ratings or unrated dedicated editorials. Held rank zero preserves curation."
+        }
+      },
+      "sand-tee--deep-charcoal-cargos--outer-blue-denim-shacket": {
+        "recommendation": {
+          "title": "Indigo utility / sand / deep charcoal cargos",
+          "mood": "everyday",
+          "reason": "Sand brings one muted warm centre to the cool blue frame; its warmth leads without needing another coloured layer. Deep-charcoal straight cargos give quieter dark grounding than black; close lower values need the light seams and inner opening for structure. Held at rank zero, independently of personal ratings.",
+          "score": 0,
+          "status": "held",
+          "principle": "A blue workwear frame needs a deliberate centre and lower value",
+          "focalPoint": "The exposed smooth inner framed by stitched blue panels"
+        },
+        "assessment": {
+          "points": [
+            27,
+            17,
+            18,
+            12,
+            13
+          ],
+          "note": "Sand brings one muted warm centre to the cool blue frame; its warmth leads without needing another coloured layer. Deep-charcoal straight cargos give quieter dark grounding than black; close lower values need the light seams and inner opening for structure. The oversized open outer and tucked smooth inner have a coherent relaxed role, but actual lengths and clearance remain unknown. Smooth visible inner fabric gives the denim-look seams and asymmetric pockets room; most inner sleeves are hidden. The60/40 listing claim earns no automatic quality points.",
+          "version": "valet-fashion-v23-blue-denim-shacket",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led individual Copilot / gpt-6.1-sol menswear editorial assessment,22 December2026. Owner explicitly supplies a blue denim shacket in six commercial listing views. Listing, not physical inspection, supplies oversized fit and60% polyester/40% cotton. Observed spread collar, contrast stitching, curved hem, chest/opposite-lower pocket and stitched lower slit; slit function, actual feel, size, weight and personal fit unknown. Eight existing smooth tucked crews/five ordinary bottoms belong to the supported open outer edit. Both plain denims are owner-confirmed straight fit. Scores evaluate these named garments and described cuts, not the wider photographic trouser base or exact layering clearance. Reused photo retains original corduroy, two chest pockets, buttons, oversized cut and coffee pose, visibly disclosed; only garment masks are recoloured. Separate reference-conditioned garment-only product is a generated approximation, not an actual garment photograph. No points for accessories, pose, background or assumed fibre quality; no new personal ratings or unrated dedicated editorials. Held rank zero preserves curation."
+        }
+      },
+      "lilac-tee--deep-charcoal-cargos--outer-blue-denim-shacket": {
+        "recommendation": {
+          "title": "Indigo utility / lilac / deep charcoal cargos",
+          "mood": "everyday",
+          "reason": "Lilac gives the indigo a softer pale neighbour; the pastel centre is deliberate but less graphic than cloud white. Deep-charcoal straight cargos give quieter dark grounding than black; close lower values need the light seams and inner opening for structure. Held at rank zero, independently of personal ratings.",
+          "score": 0,
+          "status": "held",
+          "principle": "A blue workwear frame needs a deliberate centre and lower value",
+          "focalPoint": "The exposed smooth inner framed by stitched blue panels"
+        },
+        "assessment": {
+          "points": [
+            26,
+            17,
+            18,
+            11,
+            12
+          ],
+          "note": "Lilac gives the indigo a softer pale neighbour; the pastel centre is deliberate but less graphic than cloud white. Deep-charcoal straight cargos give quieter dark grounding than black; close lower values need the light seams and inner opening for structure. The oversized open outer and tucked smooth inner have a coherent relaxed role, but actual lengths and clearance remain unknown. Smooth visible inner fabric gives the denim-look seams and asymmetric pockets room; most inner sleeves are hidden. The60/40 listing claim earns no automatic quality points.",
+          "version": "valet-fashion-v23-blue-denim-shacket",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led individual Copilot / gpt-6.1-sol menswear editorial assessment,22 December2026. Owner explicitly supplies a blue denim shacket in six commercial listing views. Listing, not physical inspection, supplies oversized fit and60% polyester/40% cotton. Observed spread collar, contrast stitching, curved hem, chest/opposite-lower pocket and stitched lower slit; slit function, actual feel, size, weight and personal fit unknown. Eight existing smooth tucked crews/five ordinary bottoms belong to the supported open outer edit. Both plain denims are owner-confirmed straight fit. Scores evaluate these named garments and described cuts, not the wider photographic trouser base or exact layering clearance. Reused photo retains original corduroy, two chest pockets, buttons, oversized cut and coffee pose, visibly disclosed; only garment masks are recoloured. Separate reference-conditioned garment-only product is a generated approximation, not an actual garment photograph. No points for accessories, pose, background or assumed fibre quality; no new personal ratings or unrated dedicated editorials. Held rank zero preserves curation."
+        }
+      },
+      "red-tee--deep-charcoal-cargos--outer-blue-denim-shacket": {
+        "recommendation": {
+          "title": "Indigo utility / red / deep charcoal cargos",
+          "mood": "statement",
+          "reason": "Brick red becomes the single warm saturated accent inside the muted blue; the outer must frame rather than compete with that centre. Deep-charcoal straight cargos give quieter dark grounding than black; close lower values need the light seams and inner opening for structure. Held at rank zero, independently of personal ratings.",
+          "score": 0,
+          "status": "held",
+          "principle": "A blue workwear frame needs a deliberate centre and lower value",
+          "focalPoint": "The exposed smooth inner framed by stitched blue panels"
+        },
+        "assessment": {
+          "points": [
+            26,
+            17,
+            18,
+            11,
+            13
+          ],
+          "note": "Brick red becomes the single warm saturated accent inside the muted blue; the outer must frame rather than compete with that centre. Deep-charcoal straight cargos give quieter dark grounding than black; close lower values need the light seams and inner opening for structure. The oversized open outer and tucked smooth inner have a coherent relaxed role, but actual lengths and clearance remain unknown. Smooth visible inner fabric gives the denim-look seams and asymmetric pockets room; most inner sleeves are hidden. The60/40 listing claim earns no automatic quality points.",
+          "version": "valet-fashion-v23-blue-denim-shacket",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led individual Copilot / gpt-6.1-sol menswear editorial assessment,22 December2026. Owner explicitly supplies a blue denim shacket in six commercial listing views. Listing, not physical inspection, supplies oversized fit and60% polyester/40% cotton. Observed spread collar, contrast stitching, curved hem, chest/opposite-lower pocket and stitched lower slit; slit function, actual feel, size, weight and personal fit unknown. Eight existing smooth tucked crews/five ordinary bottoms belong to the supported open outer edit. Both plain denims are owner-confirmed straight fit. Scores evaluate these named garments and described cuts, not the wider photographic trouser base or exact layering clearance. Reused photo retains original corduroy, two chest pockets, buttons, oversized cut and coffee pose, visibly disclosed; only garment masks are recoloured. Separate reference-conditioned garment-only product is a generated approximation, not an actual garment photograph. No points for accessories, pose, background or assumed fibre quality; no new personal ratings or unrated dedicated editorials. Held rank zero preserves curation."
+        }
+      },
+      "light-blue-long-sleeve--deep-charcoal-cargos--outer-blue-denim-shacket": {
+        "recommendation": {
+          "title": "Indigo utility / light blue / deep charcoal cargos",
+          "mood": "everyday",
+          "reason": "Light blue makes a pale-to-deep blue sequence with a readable centre; this is tonal hierarchy, not identical fabric or dye. Deep-charcoal straight cargos give quieter dark grounding than black; close lower values need the light seams and inner opening for structure. Held at rank zero, independently of personal ratings.",
+          "score": 0,
+          "status": "held",
+          "principle": "A blue workwear frame needs a deliberate centre and lower value",
+          "focalPoint": "The exposed smooth inner framed by stitched blue panels"
+        },
+        "assessment": {
+          "points": [
+            26,
+            17,
+            18,
+            12,
+            12
+          ],
+          "note": "Light blue makes a pale-to-deep blue sequence with a readable centre; this is tonal hierarchy, not identical fabric or dye. Deep-charcoal straight cargos give quieter dark grounding than black; close lower values need the light seams and inner opening for structure. The oversized open outer and tucked smooth inner have a coherent relaxed role, but actual lengths and clearance remain unknown. Smooth visible inner fabric gives the denim-look seams and asymmetric pockets room; most inner sleeves are hidden. The60/40 listing claim earns no automatic quality points.",
+          "version": "valet-fashion-v23-blue-denim-shacket",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led individual Copilot / gpt-6.1-sol menswear editorial assessment,22 December2026. Owner explicitly supplies a blue denim shacket in six commercial listing views. Listing, not physical inspection, supplies oversized fit and60% polyester/40% cotton. Observed spread collar, contrast stitching, curved hem, chest/opposite-lower pocket and stitched lower slit; slit function, actual feel, size, weight and personal fit unknown. Eight existing smooth tucked crews/five ordinary bottoms belong to the supported open outer edit. Both plain denims are owner-confirmed straight fit. Scores evaluate these named garments and described cuts, not the wider photographic trouser base or exact layering clearance. Reused photo retains original corduroy, two chest pockets, buttons, oversized cut and coffee pose, visibly disclosed; only garment masks are recoloured. Separate reference-conditioned garment-only product is a generated approximation, not an actual garment photograph. No points for accessories, pose, background or assumed fibre quality; no new personal ratings or unrated dedicated editorials. Held rank zero preserves curation."
+        }
+      },
+      "baby-pink-long-sleeve--deep-charcoal-cargos--outer-blue-denim-shacket": {
+        "recommendation": {
+          "title": "Indigo utility / baby pink / deep charcoal cargos",
+          "mood": "everyday",
+          "reason": "Baby pink adds a light warm contrast to the blue outer; its gentle character trades away the edge of white or brick. Deep-charcoal straight cargos give quieter dark grounding than black; close lower values need the light seams and inner opening for structure. Held at rank zero, independently of personal ratings.",
+          "score": 0,
+          "status": "held",
+          "principle": "A blue workwear frame needs a deliberate centre and lower value",
+          "focalPoint": "The exposed smooth inner framed by stitched blue panels"
+        },
+        "assessment": {
+          "points": [
+            26,
+            17,
+            18,
+            11,
+            12
+          ],
+          "note": "Baby pink adds a light warm contrast to the blue outer; its gentle character trades away the edge of white or brick. Deep-charcoal straight cargos give quieter dark grounding than black; close lower values need the light seams and inner opening for structure. The oversized open outer and tucked smooth inner have a coherent relaxed role, but actual lengths and clearance remain unknown. Smooth visible inner fabric gives the denim-look seams and asymmetric pockets room; most inner sleeves are hidden. The60/40 listing claim earns no automatic quality points.",
+          "version": "valet-fashion-v23-blue-denim-shacket",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led individual Copilot / gpt-6.1-sol menswear editorial assessment,22 December2026. Owner explicitly supplies a blue denim shacket in six commercial listing views. Listing, not physical inspection, supplies oversized fit and60% polyester/40% cotton. Observed spread collar, contrast stitching, curved hem, chest/opposite-lower pocket and stitched lower slit; slit function, actual feel, size, weight and personal fit unknown. Eight existing smooth tucked crews/five ordinary bottoms belong to the supported open outer edit. Both plain denims are owner-confirmed straight fit. Scores evaluate these named garments and described cuts, not the wider photographic trouser base or exact layering clearance. Reused photo retains original corduroy, two chest pockets, buttons, oversized cut and coffee pose, visibly disclosed; only garment masks are recoloured. Separate reference-conditioned garment-only product is a generated approximation, not an actual garment photograph. No points for accessories, pose, background or assumed fibre quality; no new personal ratings or unrated dedicated editorials. Held rank zero preserves curation."
+        }
+      },
+      "navy-blue-long-sleeve--deep-charcoal-cargos--outer-blue-denim-shacket": {
+        "recommendation": {
+          "title": "Indigo utility / navy blue / deep charcoal cargos",
+          "mood": "everyday",
+          "reason": "Navy makes the opening very close to the blue frame; pale seams and different surfaces help, but shadow can merge the two. Deep-charcoal straight cargos give quieter dark grounding than black; close lower values need the light seams and inner opening for structure. Held at rank zero, independently of personal ratings.",
+          "score": 0,
+          "status": "held",
+          "principle": "A blue workwear frame needs a deliberate centre and lower value",
+          "focalPoint": "The exposed smooth inner framed by stitched blue panels"
+        },
+        "assessment": {
+          "points": [
+            24,
+            13,
+            18,
+            12,
+            11
+          ],
+          "note": "Navy makes the opening very close to the blue frame; pale seams and different surfaces help, but shadow can merge the two. Deep-charcoal straight cargos give quieter dark grounding than black; close lower values need the light seams and inner opening for structure. The oversized open outer and tucked smooth inner have a coherent relaxed role, but actual lengths and clearance remain unknown. Smooth visible inner fabric gives the denim-look seams and asymmetric pockets room; most inner sleeves are hidden. The60/40 listing claim earns no automatic quality points.",
+          "version": "valet-fashion-v23-blue-denim-shacket",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led individual Copilot / gpt-6.1-sol menswear editorial assessment,22 December2026. Owner explicitly supplies a blue denim shacket in six commercial listing views. Listing, not physical inspection, supplies oversized fit and60% polyester/40% cotton. Observed spread collar, contrast stitching, curved hem, chest/opposite-lower pocket and stitched lower slit; slit function, actual feel, size, weight and personal fit unknown. Eight existing smooth tucked crews/five ordinary bottoms belong to the supported open outer edit. Both plain denims are owner-confirmed straight fit. Scores evaluate these named garments and described cuts, not the wider photographic trouser base or exact layering clearance. Reused photo retains original corduroy, two chest pockets, buttons, oversized cut and coffee pose, visibly disclosed; only garment masks are recoloured. Separate reference-conditioned garment-only product is a generated approximation, not an actual garment photograph. No points for accessories, pose, background or assumed fibre quality; no new personal ratings or unrated dedicated editorials. Held rank zero preserves curation."
+        }
+      },
+      "charcoal-tee--olive-cargos--outer-blue-denim-shacket": {
+        "recommendation": {
+          "title": "Indigo utility / charcoal / olive cargos",
+          "mood": "everyday",
+          "reason": "Charcoal gives deep blue a quiet dark centre; contrast stitching must do more work because the opening stays low in value. Olive cargos add a muted earthy lower hue beside the cool blue. Their utility detail and any coloured centre need restraint to avoid a crowded workwear reading. Held at rank zero, independently of personal ratings.",
+          "score": 0,
+          "status": "held",
+          "principle": "A blue workwear frame needs a deliberate centre and lower value",
+          "focalPoint": "The exposed smooth inner framed by stitched blue panels"
+        },
+        "assessment": {
+          "points": [
+            24,
+            14,
+            16,
+            10,
+            12
+          ],
+          "note": "Charcoal gives deep blue a quiet dark centre; contrast stitching must do more work because the opening stays low in value. Olive cargos add a muted earthy lower hue beside the cool blue. Their utility detail and any coloured centre need restraint to avoid a crowded workwear reading. The oversized open outer and tucked smooth inner have a coherent relaxed role, but actual lengths and clearance remain unknown. Smooth visible inner fabric gives the denim-look seams and asymmetric pockets room; most inner sleeves are hidden. The60/40 listing claim earns no automatic quality points.",
+          "version": "valet-fashion-v23-blue-denim-shacket",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led individual Copilot / gpt-6.1-sol menswear editorial assessment,22 December2026. Owner explicitly supplies a blue denim shacket in six commercial listing views. Listing, not physical inspection, supplies oversized fit and60% polyester/40% cotton. Observed spread collar, contrast stitching, curved hem, chest/opposite-lower pocket and stitched lower slit; slit function, actual feel, size, weight and personal fit unknown. Eight existing smooth tucked crews/five ordinary bottoms belong to the supported open outer edit. Both plain denims are owner-confirmed straight fit. Scores evaluate these named garments and described cuts, not the wider photographic trouser base or exact layering clearance. Reused photo retains original corduroy, two chest pockets, buttons, oversized cut and coffee pose, visibly disclosed; only garment masks are recoloured. Separate reference-conditioned garment-only product is a generated approximation, not an actual garment photograph. No points for accessories, pose, background or assumed fibre quality; no new personal ratings or unrated dedicated editorials. Held rank zero preserves curation."
+        }
+      },
+      "white-tee--olive-cargos--outer-blue-denim-shacket": {
+        "recommendation": {
+          "title": "Indigo utility / white / olive cargos",
+          "mood": "everyday",
+          "reason": "Cloud white opens a clear pale centre against deep blue and echoes the light stitching without adding another hue. Olive cargos add a muted earthy lower hue beside the cool blue. Their utility detail and any coloured centre need restraint to avoid a crowded workwear reading. Held at rank zero, independently of personal ratings.",
+          "score": 0,
+          "status": "held",
+          "principle": "A blue workwear frame needs a deliberate centre and lower value",
+          "focalPoint": "The exposed smooth inner framed by stitched blue panels"
+        },
+        "assessment": {
+          "points": [
+            27,
+            18,
+            16,
+            11,
+            13
+          ],
+          "note": "Cloud white opens a clear pale centre against deep blue and echoes the light stitching without adding another hue. Olive cargos add a muted earthy lower hue beside the cool blue. Their utility detail and any coloured centre need restraint to avoid a crowded workwear reading. The oversized open outer and tucked smooth inner have a coherent relaxed role, but actual lengths and clearance remain unknown. Smooth visible inner fabric gives the denim-look seams and asymmetric pockets room; most inner sleeves are hidden. The60/40 listing claim earns no automatic quality points.",
+          "version": "valet-fashion-v23-blue-denim-shacket",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led individual Copilot / gpt-6.1-sol menswear editorial assessment,22 December2026. Owner explicitly supplies a blue denim shacket in six commercial listing views. Listing, not physical inspection, supplies oversized fit and60% polyester/40% cotton. Observed spread collar, contrast stitching, curved hem, chest/opposite-lower pocket and stitched lower slit; slit function, actual feel, size, weight and personal fit unknown. Eight existing smooth tucked crews/five ordinary bottoms belong to the supported open outer edit. Both plain denims are owner-confirmed straight fit. Scores evaluate these named garments and described cuts, not the wider photographic trouser base or exact layering clearance. Reused photo retains original corduroy, two chest pockets, buttons, oversized cut and coffee pose, visibly disclosed; only garment masks are recoloured. Separate reference-conditioned garment-only product is a generated approximation, not an actual garment photograph. No points for accessories, pose, background or assumed fibre quality; no new personal ratings or unrated dedicated editorials. Held rank zero preserves curation."
+        }
+      },
+      "sand-tee--olive-cargos--outer-blue-denim-shacket": {
+        "recommendation": {
+          "title": "Indigo utility / sand / olive cargos",
+          "mood": "everyday",
+          "reason": "Sand brings one muted warm centre to the cool blue frame; its warmth leads without needing another coloured layer. Olive cargos add a muted earthy lower hue beside the cool blue. Their utility detail and any coloured centre need restraint to avoid a crowded workwear reading. Held at rank zero, independently of personal ratings.",
+          "score": 0,
+          "status": "held",
+          "principle": "A blue workwear frame needs a deliberate centre and lower value",
+          "focalPoint": "The exposed smooth inner framed by stitched blue panels"
+        },
+        "assessment": {
+          "points": [
+            26,
+            17,
+            16,
+            11,
+            12
+          ],
+          "note": "Sand brings one muted warm centre to the cool blue frame; its warmth leads without needing another coloured layer. Olive cargos add a muted earthy lower hue beside the cool blue. Their utility detail and any coloured centre need restraint to avoid a crowded workwear reading. The oversized open outer and tucked smooth inner have a coherent relaxed role, but actual lengths and clearance remain unknown. Smooth visible inner fabric gives the denim-look seams and asymmetric pockets room; most inner sleeves are hidden. The60/40 listing claim earns no automatic quality points.",
+          "version": "valet-fashion-v23-blue-denim-shacket",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led individual Copilot / gpt-6.1-sol menswear editorial assessment,22 December2026. Owner explicitly supplies a blue denim shacket in six commercial listing views. Listing, not physical inspection, supplies oversized fit and60% polyester/40% cotton. Observed spread collar, contrast stitching, curved hem, chest/opposite-lower pocket and stitched lower slit; slit function, actual feel, size, weight and personal fit unknown. Eight existing smooth tucked crews/five ordinary bottoms belong to the supported open outer edit. Both plain denims are owner-confirmed straight fit. Scores evaluate these named garments and described cuts, not the wider photographic trouser base or exact layering clearance. Reused photo retains original corduroy, two chest pockets, buttons, oversized cut and coffee pose, visibly disclosed; only garment masks are recoloured. Separate reference-conditioned garment-only product is a generated approximation, not an actual garment photograph. No points for accessories, pose, background or assumed fibre quality; no new personal ratings or unrated dedicated editorials. Held rank zero preserves curation."
+        }
+      },
+      "lilac-tee--olive-cargos--outer-blue-denim-shacket": {
+        "recommendation": {
+          "title": "Indigo utility / lilac / olive cargos",
+          "mood": "everyday",
+          "reason": "Lilac gives the indigo a softer pale neighbour; the pastel centre is deliberate but less graphic than cloud white. Olive cargos add a muted earthy lower hue beside the cool blue. Their utility detail and any coloured centre need restraint to avoid a crowded workwear reading. Held at rank zero, independently of personal ratings.",
+          "score": 0,
+          "status": "held",
+          "principle": "A blue workwear frame needs a deliberate centre and lower value",
+          "focalPoint": "The exposed smooth inner framed by stitched blue panels"
+        },
+        "assessment": {
+          "points": [
+            23,
+            16,
+            16,
+            10,
+            11
+          ],
+          "note": "Lilac gives the indigo a softer pale neighbour; the pastel centre is deliberate but less graphic than cloud white. Olive cargos add a muted earthy lower hue beside the cool blue. Their utility detail and any coloured centre need restraint to avoid a crowded workwear reading. The oversized open outer and tucked smooth inner have a coherent relaxed role, but actual lengths and clearance remain unknown. Smooth visible inner fabric gives the denim-look seams and asymmetric pockets room; most inner sleeves are hidden. The60/40 listing claim earns no automatic quality points.",
+          "version": "valet-fashion-v23-blue-denim-shacket",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led individual Copilot / gpt-6.1-sol menswear editorial assessment,22 December2026. Owner explicitly supplies a blue denim shacket in six commercial listing views. Listing, not physical inspection, supplies oversized fit and60% polyester/40% cotton. Observed spread collar, contrast stitching, curved hem, chest/opposite-lower pocket and stitched lower slit; slit function, actual feel, size, weight and personal fit unknown. Eight existing smooth tucked crews/five ordinary bottoms belong to the supported open outer edit. Both plain denims are owner-confirmed straight fit. Scores evaluate these named garments and described cuts, not the wider photographic trouser base or exact layering clearance. Reused photo retains original corduroy, two chest pockets, buttons, oversized cut and coffee pose, visibly disclosed; only garment masks are recoloured. Separate reference-conditioned garment-only product is a generated approximation, not an actual garment photograph. No points for accessories, pose, background or assumed fibre quality; no new personal ratings or unrated dedicated editorials. Held rank zero preserves curation."
+        }
+      },
+      "red-tee--olive-cargos--outer-blue-denim-shacket": {
+        "recommendation": {
+          "title": "Indigo utility / red / olive cargos",
+          "mood": "statement",
+          "reason": "Brick red becomes the single warm saturated accent inside the muted blue; the outer must frame rather than compete with that centre. Olive cargos add a muted earthy lower hue beside the cool blue. Their utility detail and any coloured centre need restraint to avoid a crowded workwear reading. Held at rank zero, independently of personal ratings.",
+          "score": 0,
+          "status": "held",
+          "principle": "A blue workwear frame needs a deliberate centre and lower value",
+          "focalPoint": "The exposed smooth inner framed by stitched blue panels"
+        },
+        "assessment": {
+          "points": [
+            23,
+            16,
+            16,
+            10,
+            11
+          ],
+          "note": "Brick red becomes the single warm saturated accent inside the muted blue; the outer must frame rather than compete with that centre. Olive cargos add a muted earthy lower hue beside the cool blue. Their utility detail and any coloured centre need restraint to avoid a crowded workwear reading. The oversized open outer and tucked smooth inner have a coherent relaxed role, but actual lengths and clearance remain unknown. Smooth visible inner fabric gives the denim-look seams and asymmetric pockets room; most inner sleeves are hidden. The60/40 listing claim earns no automatic quality points.",
+          "version": "valet-fashion-v23-blue-denim-shacket",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led individual Copilot / gpt-6.1-sol menswear editorial assessment,22 December2026. Owner explicitly supplies a blue denim shacket in six commercial listing views. Listing, not physical inspection, supplies oversized fit and60% polyester/40% cotton. Observed spread collar, contrast stitching, curved hem, chest/opposite-lower pocket and stitched lower slit; slit function, actual feel, size, weight and personal fit unknown. Eight existing smooth tucked crews/five ordinary bottoms belong to the supported open outer edit. Both plain denims are owner-confirmed straight fit. Scores evaluate these named garments and described cuts, not the wider photographic trouser base or exact layering clearance. Reused photo retains original corduroy, two chest pockets, buttons, oversized cut and coffee pose, visibly disclosed; only garment masks are recoloured. Separate reference-conditioned garment-only product is a generated approximation, not an actual garment photograph. No points for accessories, pose, background or assumed fibre quality; no new personal ratings or unrated dedicated editorials. Held rank zero preserves curation."
+        }
+      },
+      "light-blue-long-sleeve--olive-cargos--outer-blue-denim-shacket": {
+        "recommendation": {
+          "title": "Indigo utility / light blue / olive cargos",
+          "mood": "everyday",
+          "reason": "Light blue makes a pale-to-deep blue sequence with a readable centre; this is tonal hierarchy, not identical fabric or dye. Olive cargos add a muted earthy lower hue beside the cool blue. Their utility detail and any coloured centre need restraint to avoid a crowded workwear reading. Held at rank zero, independently of personal ratings.",
+          "score": 0,
+          "status": "held",
+          "principle": "A blue workwear frame needs a deliberate centre and lower value",
+          "focalPoint": "The exposed smooth inner framed by stitched blue panels"
+        },
+        "assessment": {
+          "points": [
+            25,
+            17,
+            16,
+            11,
+            12
+          ],
+          "note": "Light blue makes a pale-to-deep blue sequence with a readable centre; this is tonal hierarchy, not identical fabric or dye. Olive cargos add a muted earthy lower hue beside the cool blue. Their utility detail and any coloured centre need restraint to avoid a crowded workwear reading. The oversized open outer and tucked smooth inner have a coherent relaxed role, but actual lengths and clearance remain unknown. Smooth visible inner fabric gives the denim-look seams and asymmetric pockets room; most inner sleeves are hidden. The60/40 listing claim earns no automatic quality points.",
+          "version": "valet-fashion-v23-blue-denim-shacket",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led individual Copilot / gpt-6.1-sol menswear editorial assessment,22 December2026. Owner explicitly supplies a blue denim shacket in six commercial listing views. Listing, not physical inspection, supplies oversized fit and60% polyester/40% cotton. Observed spread collar, contrast stitching, curved hem, chest/opposite-lower pocket and stitched lower slit; slit function, actual feel, size, weight and personal fit unknown. Eight existing smooth tucked crews/five ordinary bottoms belong to the supported open outer edit. Both plain denims are owner-confirmed straight fit. Scores evaluate these named garments and described cuts, not the wider photographic trouser base or exact layering clearance. Reused photo retains original corduroy, two chest pockets, buttons, oversized cut and coffee pose, visibly disclosed; only garment masks are recoloured. Separate reference-conditioned garment-only product is a generated approximation, not an actual garment photograph. No points for accessories, pose, background or assumed fibre quality; no new personal ratings or unrated dedicated editorials. Held rank zero preserves curation."
+        }
+      },
+      "baby-pink-long-sleeve--olive-cargos--outer-blue-denim-shacket": {
+        "recommendation": {
+          "title": "Indigo utility / baby pink / olive cargos",
+          "mood": "everyday",
+          "reason": "Baby pink adds a light warm contrast to the blue outer; its gentle character trades away the edge of white or brick. Olive cargos add a muted earthy lower hue beside the cool blue. Their utility detail and any coloured centre need restraint to avoid a crowded workwear reading. Held at rank zero, independently of personal ratings.",
+          "score": 0,
+          "status": "held",
+          "principle": "A blue workwear frame needs a deliberate centre and lower value",
+          "focalPoint": "The exposed smooth inner framed by stitched blue panels"
+        },
+        "assessment": {
+          "points": [
+            23,
+            16,
+            16,
+            10,
+            11
+          ],
+          "note": "Baby pink adds a light warm contrast to the blue outer; its gentle character trades away the edge of white or brick. Olive cargos add a muted earthy lower hue beside the cool blue. Their utility detail and any coloured centre need restraint to avoid a crowded workwear reading. The oversized open outer and tucked smooth inner have a coherent relaxed role, but actual lengths and clearance remain unknown. Smooth visible inner fabric gives the denim-look seams and asymmetric pockets room; most inner sleeves are hidden. The60/40 listing claim earns no automatic quality points.",
+          "version": "valet-fashion-v23-blue-denim-shacket",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led individual Copilot / gpt-6.1-sol menswear editorial assessment,22 December2026. Owner explicitly supplies a blue denim shacket in six commercial listing views. Listing, not physical inspection, supplies oversized fit and60% polyester/40% cotton. Observed spread collar, contrast stitching, curved hem, chest/opposite-lower pocket and stitched lower slit; slit function, actual feel, size, weight and personal fit unknown. Eight existing smooth tucked crews/five ordinary bottoms belong to the supported open outer edit. Both plain denims are owner-confirmed straight fit. Scores evaluate these named garments and described cuts, not the wider photographic trouser base or exact layering clearance. Reused photo retains original corduroy, two chest pockets, buttons, oversized cut and coffee pose, visibly disclosed; only garment masks are recoloured. Separate reference-conditioned garment-only product is a generated approximation, not an actual garment photograph. No points for accessories, pose, background or assumed fibre quality; no new personal ratings or unrated dedicated editorials. Held rank zero preserves curation."
+        }
+      },
+      "navy-blue-long-sleeve--olive-cargos--outer-blue-denim-shacket": {
+        "recommendation": {
+          "title": "Indigo utility / navy blue / olive cargos",
+          "mood": "everyday",
+          "reason": "Navy makes the opening very close to the blue frame; pale seams and different surfaces help, but shadow can merge the two. Olive cargos add a muted earthy lower hue beside the cool blue. Their utility detail and any coloured centre need restraint to avoid a crowded workwear reading. Held at rank zero, independently of personal ratings.",
+          "score": 0,
+          "status": "held",
+          "principle": "A blue workwear frame needs a deliberate centre and lower value",
+          "focalPoint": "The exposed smooth inner framed by stitched blue panels"
+        },
+        "assessment": {
+          "points": [
+            24,
+            14,
+            16,
+            11,
+            12
+          ],
+          "note": "Navy makes the opening very close to the blue frame; pale seams and different surfaces help, but shadow can merge the two. Olive cargos add a muted earthy lower hue beside the cool blue. Their utility detail and any coloured centre need restraint to avoid a crowded workwear reading. The oversized open outer and tucked smooth inner have a coherent relaxed role, but actual lengths and clearance remain unknown. Smooth visible inner fabric gives the denim-look seams and asymmetric pockets room; most inner sleeves are hidden. The60/40 listing claim earns no automatic quality points.",
+          "version": "valet-fashion-v23-blue-denim-shacket",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led individual Copilot / gpt-6.1-sol menswear editorial assessment,22 December2026. Owner explicitly supplies a blue denim shacket in six commercial listing views. Listing, not physical inspection, supplies oversized fit and60% polyester/40% cotton. Observed spread collar, contrast stitching, curved hem, chest/opposite-lower pocket and stitched lower slit; slit function, actual feel, size, weight and personal fit unknown. Eight existing smooth tucked crews/five ordinary bottoms belong to the supported open outer edit. Both plain denims are owner-confirmed straight fit. Scores evaluate these named garments and described cuts, not the wider photographic trouser base or exact layering clearance. Reused photo retains original corduroy, two chest pockets, buttons, oversized cut and coffee pose, visibly disclosed; only garment masks are recoloured. Separate reference-conditioned garment-only product is a generated approximation, not an actual garment photograph. No points for accessories, pose, background or assumed fibre quality; no new personal ratings or unrated dedicated editorials. Held rank zero preserves curation."
+        }
+      },
+      "charcoal-tee--light-grey-jeans--outer-blue-denim-shacket": {
+        "recommendation": {
+          "title": "Indigo utility / charcoal / light grey jeans",
+          "mood": "everyday",
+          "reason": "Charcoal gives deep blue a quiet dark centre; contrast stitching must do more work because the opening stays low in value. Light-grey straight jeans clearly separate from the deep blue and simplify lower pocket detail. The pale lower block can compete with a pale centre. Held at rank zero, independently of personal ratings.",
+          "score": 0,
+          "status": "held",
+          "principle": "A blue workwear frame needs a deliberate centre and lower value",
+          "focalPoint": "The exposed smooth inner framed by stitched blue panels"
+        },
+        "assessment": {
+          "points": [
+            26,
+            17,
+            17,
+            12,
+            12
+          ],
+          "note": "Charcoal gives deep blue a quiet dark centre; contrast stitching must do more work because the opening stays low in value. Light-grey straight jeans clearly separate from the deep blue and simplify lower pocket detail. The pale lower block can compete with a pale centre. The oversized open outer and tucked smooth inner have a coherent relaxed role, but actual lengths and clearance remain unknown. Smooth visible inner fabric gives the denim-look seams and asymmetric pockets room; most inner sleeves are hidden. The60/40 listing claim earns no automatic quality points.",
+          "version": "valet-fashion-v23-blue-denim-shacket",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led individual Copilot / gpt-6.1-sol menswear editorial assessment,22 December2026. Owner explicitly supplies a blue denim shacket in six commercial listing views. Listing, not physical inspection, supplies oversized fit and60% polyester/40% cotton. Observed spread collar, contrast stitching, curved hem, chest/opposite-lower pocket and stitched lower slit; slit function, actual feel, size, weight and personal fit unknown. Eight existing smooth tucked crews/five ordinary bottoms belong to the supported open outer edit. Both plain denims are owner-confirmed straight fit. Scores evaluate these named garments and described cuts, not the wider photographic trouser base or exact layering clearance. Reused photo retains original corduroy, two chest pockets, buttons, oversized cut and coffee pose, visibly disclosed; only garment masks are recoloured. Separate reference-conditioned garment-only product is a generated approximation, not an actual garment photograph. No points for accessories, pose, background or assumed fibre quality; no new personal ratings or unrated dedicated editorials. Held rank zero preserves curation."
+        }
+      },
+      "white-tee--light-grey-jeans--outer-blue-denim-shacket": {
+        "recommendation": {
+          "title": "Indigo utility / white / light grey jeans",
+          "mood": "everyday",
+          "reason": "Cloud white opens a clear pale centre against deep blue and echoes the light stitching without adding another hue. Light-grey straight jeans clearly separate from the deep blue and simplify lower pocket detail. The pale lower block can compete with a pale centre. Held at rank zero, independently of personal ratings.",
+          "score": 0,
+          "status": "held",
+          "principle": "A blue workwear frame needs a deliberate centre and lower value",
+          "focalPoint": "The exposed smooth inner framed by stitched blue panels"
+        },
+        "assessment": {
+          "points": [
+            27,
+            17,
+            17,
+            13,
+            13
+          ],
+          "note": "Cloud white opens a clear pale centre against deep blue and echoes the light stitching without adding another hue. Light-grey straight jeans clearly separate from the deep blue and simplify lower pocket detail. The pale lower block can compete with a pale centre. The oversized open outer and tucked smooth inner have a coherent relaxed role, but actual lengths and clearance remain unknown. Smooth visible inner fabric gives the denim-look seams and asymmetric pockets room; most inner sleeves are hidden. The60/40 listing claim earns no automatic quality points.",
+          "version": "valet-fashion-v23-blue-denim-shacket",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led individual Copilot / gpt-6.1-sol menswear editorial assessment,22 December2026. Owner explicitly supplies a blue denim shacket in six commercial listing views. Listing, not physical inspection, supplies oversized fit and60% polyester/40% cotton. Observed spread collar, contrast stitching, curved hem, chest/opposite-lower pocket and stitched lower slit; slit function, actual feel, size, weight and personal fit unknown. Eight existing smooth tucked crews/five ordinary bottoms belong to the supported open outer edit. Both plain denims are owner-confirmed straight fit. Scores evaluate these named garments and described cuts, not the wider photographic trouser base or exact layering clearance. Reused photo retains original corduroy, two chest pockets, buttons, oversized cut and coffee pose, visibly disclosed; only garment masks are recoloured. Separate reference-conditioned garment-only product is a generated approximation, not an actual garment photograph. No points for accessories, pose, background or assumed fibre quality; no new personal ratings or unrated dedicated editorials. Held rank zero preserves curation."
+        }
+      },
+      "sand-tee--light-grey-jeans--outer-blue-denim-shacket": {
+        "recommendation": {
+          "title": "Indigo utility / sand / light grey jeans",
+          "mood": "everyday",
+          "reason": "Sand brings one muted warm centre to the cool blue frame; its warmth leads without needing another coloured layer. Light-grey straight jeans clearly separate from the deep blue and simplify lower pocket detail. The pale lower block can compete with a pale centre. Held at rank zero, independently of personal ratings.",
+          "score": 0,
+          "status": "held",
+          "principle": "A blue workwear frame needs a deliberate centre and lower value",
+          "focalPoint": "The exposed smooth inner framed by stitched blue panels"
+        },
+        "assessment": {
+          "points": [
+            26,
+            17,
+            17,
+            13,
+            13
+          ],
+          "note": "Sand brings one muted warm centre to the cool blue frame; its warmth leads without needing another coloured layer. Light-grey straight jeans clearly separate from the deep blue and simplify lower pocket detail. The pale lower block can compete with a pale centre. The oversized open outer and tucked smooth inner have a coherent relaxed role, but actual lengths and clearance remain unknown. Smooth visible inner fabric gives the denim-look seams and asymmetric pockets room; most inner sleeves are hidden. The60/40 listing claim earns no automatic quality points.",
+          "version": "valet-fashion-v23-blue-denim-shacket",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led individual Copilot / gpt-6.1-sol menswear editorial assessment,22 December2026. Owner explicitly supplies a blue denim shacket in six commercial listing views. Listing, not physical inspection, supplies oversized fit and60% polyester/40% cotton. Observed spread collar, contrast stitching, curved hem, chest/opposite-lower pocket and stitched lower slit; slit function, actual feel, size, weight and personal fit unknown. Eight existing smooth tucked crews/five ordinary bottoms belong to the supported open outer edit. Both plain denims are owner-confirmed straight fit. Scores evaluate these named garments and described cuts, not the wider photographic trouser base or exact layering clearance. Reused photo retains original corduroy, two chest pockets, buttons, oversized cut and coffee pose, visibly disclosed; only garment masks are recoloured. Separate reference-conditioned garment-only product is a generated approximation, not an actual garment photograph. No points for accessories, pose, background or assumed fibre quality; no new personal ratings or unrated dedicated editorials. Held rank zero preserves curation."
+        }
+      },
+      "lilac-tee--light-grey-jeans--outer-blue-denim-shacket": {
+        "recommendation": {
+          "title": "Indigo utility / lilac / light grey jeans",
+          "mood": "everyday",
+          "reason": "Lilac gives the indigo a softer pale neighbour; the pastel centre is deliberate but less graphic than cloud white. Light-grey straight jeans clearly separate from the deep blue and simplify lower pocket detail. The pale lower block can compete with a pale centre. Held at rank zero, independently of personal ratings.",
+          "score": 0,
+          "status": "held",
+          "principle": "A blue workwear frame needs a deliberate centre and lower value",
+          "focalPoint": "The exposed smooth inner framed by stitched blue panels"
+        },
+        "assessment": {
+          "points": [
+            25,
+            17,
+            17,
+            12,
+            12
+          ],
+          "note": "Lilac gives the indigo a softer pale neighbour; the pastel centre is deliberate but less graphic than cloud white. Light-grey straight jeans clearly separate from the deep blue and simplify lower pocket detail. The pale lower block can compete with a pale centre. The oversized open outer and tucked smooth inner have a coherent relaxed role, but actual lengths and clearance remain unknown. Smooth visible inner fabric gives the denim-look seams and asymmetric pockets room; most inner sleeves are hidden. The60/40 listing claim earns no automatic quality points.",
+          "version": "valet-fashion-v23-blue-denim-shacket",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led individual Copilot / gpt-6.1-sol menswear editorial assessment,22 December2026. Owner explicitly supplies a blue denim shacket in six commercial listing views. Listing, not physical inspection, supplies oversized fit and60% polyester/40% cotton. Observed spread collar, contrast stitching, curved hem, chest/opposite-lower pocket and stitched lower slit; slit function, actual feel, size, weight and personal fit unknown. Eight existing smooth tucked crews/five ordinary bottoms belong to the supported open outer edit. Both plain denims are owner-confirmed straight fit. Scores evaluate these named garments and described cuts, not the wider photographic trouser base or exact layering clearance. Reused photo retains original corduroy, two chest pockets, buttons, oversized cut and coffee pose, visibly disclosed; only garment masks are recoloured. Separate reference-conditioned garment-only product is a generated approximation, not an actual garment photograph. No points for accessories, pose, background or assumed fibre quality; no new personal ratings or unrated dedicated editorials. Held rank zero preserves curation."
+        }
+      },
+      "red-tee--light-grey-jeans--outer-blue-denim-shacket": {
+        "recommendation": {
+          "title": "Indigo utility / red / light grey jeans",
+          "mood": "statement",
+          "reason": "Brick red becomes the single warm saturated accent inside the muted blue; the outer must frame rather than compete with that centre. Light-grey straight jeans clearly separate from the deep blue and simplify lower pocket detail. The pale lower block can compete with a pale centre. Held at rank zero, independently of personal ratings.",
+          "score": 0,
+          "status": "held",
+          "principle": "A blue workwear frame needs a deliberate centre and lower value",
+          "focalPoint": "The exposed smooth inner framed by stitched blue panels"
+        },
+        "assessment": {
+          "points": [
+            26,
+            18,
+            17,
+            12,
+            13
+          ],
+          "note": "Brick red becomes the single warm saturated accent inside the muted blue; the outer must frame rather than compete with that centre. Light-grey straight jeans clearly separate from the deep blue and simplify lower pocket detail. The pale lower block can compete with a pale centre. The oversized open outer and tucked smooth inner have a coherent relaxed role, but actual lengths and clearance remain unknown. Smooth visible inner fabric gives the denim-look seams and asymmetric pockets room; most inner sleeves are hidden. The60/40 listing claim earns no automatic quality points.",
+          "version": "valet-fashion-v23-blue-denim-shacket",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led individual Copilot / gpt-6.1-sol menswear editorial assessment,22 December2026. Owner explicitly supplies a blue denim shacket in six commercial listing views. Listing, not physical inspection, supplies oversized fit and60% polyester/40% cotton. Observed spread collar, contrast stitching, curved hem, chest/opposite-lower pocket and stitched lower slit; slit function, actual feel, size, weight and personal fit unknown. Eight existing smooth tucked crews/five ordinary bottoms belong to the supported open outer edit. Both plain denims are owner-confirmed straight fit. Scores evaluate these named garments and described cuts, not the wider photographic trouser base or exact layering clearance. Reused photo retains original corduroy, two chest pockets, buttons, oversized cut and coffee pose, visibly disclosed; only garment masks are recoloured. Separate reference-conditioned garment-only product is a generated approximation, not an actual garment photograph. No points for accessories, pose, background or assumed fibre quality; no new personal ratings or unrated dedicated editorials. Held rank zero preserves curation."
+        }
+      },
+      "light-blue-long-sleeve--light-grey-jeans--outer-blue-denim-shacket": {
+        "recommendation": {
+          "title": "Indigo utility / light blue / light grey jeans",
+          "mood": "everyday",
+          "reason": "Light blue makes a pale-to-deep blue sequence with a readable centre; this is tonal hierarchy, not identical fabric or dye. Light-grey straight jeans clearly separate from the deep blue and simplify lower pocket detail. The pale lower block can compete with a pale centre. Held at rank zero, independently of personal ratings.",
+          "score": 0,
+          "status": "held",
+          "principle": "A blue workwear frame needs a deliberate centre and lower value",
+          "focalPoint": "The exposed smooth inner framed by stitched blue panels"
+        },
+        "assessment": {
+          "points": [
+            26,
+            17,
+            17,
+            13,
+            12
+          ],
+          "note": "Light blue makes a pale-to-deep blue sequence with a readable centre; this is tonal hierarchy, not identical fabric or dye. Light-grey straight jeans clearly separate from the deep blue and simplify lower pocket detail. The pale lower block can compete with a pale centre. The oversized open outer and tucked smooth inner have a coherent relaxed role, but actual lengths and clearance remain unknown. Smooth visible inner fabric gives the denim-look seams and asymmetric pockets room; most inner sleeves are hidden. The60/40 listing claim earns no automatic quality points.",
+          "version": "valet-fashion-v23-blue-denim-shacket",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led individual Copilot / gpt-6.1-sol menswear editorial assessment,22 December2026. Owner explicitly supplies a blue denim shacket in six commercial listing views. Listing, not physical inspection, supplies oversized fit and60% polyester/40% cotton. Observed spread collar, contrast stitching, curved hem, chest/opposite-lower pocket and stitched lower slit; slit function, actual feel, size, weight and personal fit unknown. Eight existing smooth tucked crews/five ordinary bottoms belong to the supported open outer edit. Both plain denims are owner-confirmed straight fit. Scores evaluate these named garments and described cuts, not the wider photographic trouser base or exact layering clearance. Reused photo retains original corduroy, two chest pockets, buttons, oversized cut and coffee pose, visibly disclosed; only garment masks are recoloured. Separate reference-conditioned garment-only product is a generated approximation, not an actual garment photograph. No points for accessories, pose, background or assumed fibre quality; no new personal ratings or unrated dedicated editorials. Held rank zero preserves curation."
+        }
+      },
+      "baby-pink-long-sleeve--light-grey-jeans--outer-blue-denim-shacket": {
+        "recommendation": {
+          "title": "Indigo utility / baby pink / light grey jeans",
+          "mood": "everyday",
+          "reason": "Baby pink adds a light warm contrast to the blue outer; its gentle character trades away the edge of white or brick. Light-grey straight jeans clearly separate from the deep blue and simplify lower pocket detail. The pale lower block can compete with a pale centre. Held at rank zero, independently of personal ratings.",
+          "score": 0,
+          "status": "held",
+          "principle": "A blue workwear frame needs a deliberate centre and lower value",
+          "focalPoint": "The exposed smooth inner framed by stitched blue panels"
+        },
+        "assessment": {
+          "points": [
+            25,
+            17,
+            17,
+            12,
+            12
+          ],
+          "note": "Baby pink adds a light warm contrast to the blue outer; its gentle character trades away the edge of white or brick. Light-grey straight jeans clearly separate from the deep blue and simplify lower pocket detail. The pale lower block can compete with a pale centre. The oversized open outer and tucked smooth inner have a coherent relaxed role, but actual lengths and clearance remain unknown. Smooth visible inner fabric gives the denim-look seams and asymmetric pockets room; most inner sleeves are hidden. The60/40 listing claim earns no automatic quality points.",
+          "version": "valet-fashion-v23-blue-denim-shacket",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led individual Copilot / gpt-6.1-sol menswear editorial assessment,22 December2026. Owner explicitly supplies a blue denim shacket in six commercial listing views. Listing, not physical inspection, supplies oversized fit and60% polyester/40% cotton. Observed spread collar, contrast stitching, curved hem, chest/opposite-lower pocket and stitched lower slit; slit function, actual feel, size, weight and personal fit unknown. Eight existing smooth tucked crews/five ordinary bottoms belong to the supported open outer edit. Both plain denims are owner-confirmed straight fit. Scores evaluate these named garments and described cuts, not the wider photographic trouser base or exact layering clearance. Reused photo retains original corduroy, two chest pockets, buttons, oversized cut and coffee pose, visibly disclosed; only garment masks are recoloured. Separate reference-conditioned garment-only product is a generated approximation, not an actual garment photograph. No points for accessories, pose, background or assumed fibre quality; no new personal ratings or unrated dedicated editorials. Held rank zero preserves curation."
+        }
+      },
+      "navy-blue-long-sleeve--light-grey-jeans--outer-blue-denim-shacket": {
+        "recommendation": {
+          "title": "Indigo utility / navy blue / light grey jeans",
+          "mood": "everyday",
+          "reason": "Navy makes the opening very close to the blue frame; pale seams and different surfaces help, but shadow can merge the two. Light-grey straight jeans clearly separate from the deep blue and simplify lower pocket detail. The pale lower block can compete with a pale centre. Held at rank zero, independently of personal ratings.",
+          "score": 0,
+          "status": "held",
+          "principle": "A blue workwear frame needs a deliberate centre and lower value",
+          "focalPoint": "The exposed smooth inner framed by stitched blue panels"
+        },
+        "assessment": {
+          "points": [
+            26,
+            17,
+            17,
+            13,
+            12
+          ],
+          "note": "Navy makes the opening very close to the blue frame; pale seams and different surfaces help, but shadow can merge the two. Light-grey straight jeans clearly separate from the deep blue and simplify lower pocket detail. The pale lower block can compete with a pale centre. The oversized open outer and tucked smooth inner have a coherent relaxed role, but actual lengths and clearance remain unknown. Smooth visible inner fabric gives the denim-look seams and asymmetric pockets room; most inner sleeves are hidden. The60/40 listing claim earns no automatic quality points.",
+          "version": "valet-fashion-v23-blue-denim-shacket",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led individual Copilot / gpt-6.1-sol menswear editorial assessment,22 December2026. Owner explicitly supplies a blue denim shacket in six commercial listing views. Listing, not physical inspection, supplies oversized fit and60% polyester/40% cotton. Observed spread collar, contrast stitching, curved hem, chest/opposite-lower pocket and stitched lower slit; slit function, actual feel, size, weight and personal fit unknown. Eight existing smooth tucked crews/five ordinary bottoms belong to the supported open outer edit. Both plain denims are owner-confirmed straight fit. Scores evaluate these named garments and described cuts, not the wider photographic trouser base or exact layering clearance. Reused photo retains original corduroy, two chest pockets, buttons, oversized cut and coffee pose, visibly disclosed; only garment masks are recoloured. Separate reference-conditioned garment-only product is a generated approximation, not an actual garment photograph. No points for accessories, pose, background or assumed fibre quality; no new personal ratings or unrated dedicated editorials. Held rank zero preserves curation."
+        }
+      }
+    }
   }
 ];

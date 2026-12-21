@@ -261,6 +261,13 @@
       "width": 600,
       "height": 800,
       "method": "New reference-conditioned generated garment-only product, native master SHA256 ce5da28f21210858fd8dd4c55b8b6184fdbb57a3a89777687504fbf609ccf6d7. Full transparent master contained without stretching on600x800. One chest pocket follows the explicit owner statement despite extra pockets in commercial references. No person, private photo, commercial-model crop, logo or accessory. Approximation, not a photograph of the actual owned garment."
+    },
+    {
+      "path": "sources/blue-denim-shacket-product.png",
+      "sha256": "1b7a09f15950e25a788460a325dd74dd061c6a66f326120a96527995d6cbcff5",
+      "width": 600,
+      "height": 800,
+      "method": "New reference-conditioned generated garment-only product using only a garment-detail closeup for twill and stitching; full construction follows supplied listing views. Native transparent master SHA256 d2bd56bec2b53b6112057f23998763430703f73eab28a02ca8a81740d91a7dd5. Contained without stretching on600x800. One chest/opposite-lower patch pocket with a small stitched slit, spread collar, full cuffs and curved hem. No person, private photo, commercial-model crop, brand or accessory. Approximation, not a photograph of the actual owned garment."
     }
   ],
   "garments": [
@@ -862,6 +869,17 @@
       "sourceSHA256": "3da94770d0c38b216a2f5b5f4f093a45eb5994c9dee2a70413d8993a92cec993",
       "method": "New reference-conditioned generated garment-only product, native master SHA256 ce5da28f21210858fd8dd4c55b8b6184fdbb57a3a89777687504fbf609ccf6d7. Full transparent master contained without stretching on600x800. One chest pocket follows the explicit owner statement despite extra pockets in commercial references. No person, private photo, commercial-model crop, logo or accessory. Approximation, not a photograph of the actual owned garment.",
       "onboardingRequest": "onboarding/requests/red-grey-checked-shacket/manifest.json"
+    },
+    {
+      "id": "blue-denim-shacket",
+      "path": "blue-denim-shacket.webp",
+      "sha256": "533053772bdd0d7a39875ac3a20f5f2e061e0ef060e8b54ea622c059ec14badf",
+      "width": 600,
+      "height": 800,
+      "source": "sources/blue-denim-shacket-product.png",
+      "sourceSHA256": "1b7a09f15950e25a788460a325dd74dd061c6a66f326120a96527995d6cbcff5",
+      "method": "New reference-conditioned generated garment-only product using only a garment-detail closeup for twill and stitching; full construction follows supplied listing views. Native transparent master SHA256 d2bd56bec2b53b6112057f23998763430703f73eab28a02ca8a81740d91a7dd5. Contained without stretching on600x800. One chest/opposite-lower patch pocket with a small stitched slit, spread collar, full cuffs and curved hem. No person, private photo, commercial-model crop, brand or accessory. Approximation, not a photograph of the actual owned garment.",
+      "onboardingRequest": "onboarding/requests/blue-denim-shacket/manifest.json"
     }
   ],
   "visualReview": {
