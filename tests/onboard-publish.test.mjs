@@ -15,7 +15,7 @@ function fixture() {
     writeFileSync(join(work, path), contents);
   };
   mkdirSync(work);
-  for (const path of ['scripts/onboard-garment.mjs', 'src/wardrobe.ts', 'src/garment-detail-corrections.json', 'src/shacket-style.json', 'src/hoodie-style.json',
+  for (const path of ['scripts/onboard-garment.mjs', 'src/wardrobe.ts', 'src/garment-detail-corrections.json', 'src/shacket-style.json', 'src/hoodie-style.json', 'src/checked-overshirts.json',
     'onboarding/requests/deep-black-oversized-tee/manifest.json']) put(path, readFileSync(join(root, path)));
   const ledger = JSON.parse(readFileSync(join(root, 'onboarding/registry.json'), 'utf8'));
   put('onboarding/registry.json', JSON.stringify({ schemaVersion: 1,

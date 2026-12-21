@@ -192,5 +192,27 @@
       "bottom": "editorial/template-masks/hoodie-joggers-bottom.png"
     },
     "limits": "Reusable fictional adult Indian male in a relaxed standing pose; untucked oversized pullover hoodie and heavy-duty baggy cargo joggers with gathered cuffs. Two stacked cargo pockets on one leg and one on the opposite leg. Original folds, face, hands, shoes and set retained. Source-specific top and bottom masks recolour clothing only. Silhouette, cloth and colour are approximations, not personal fit or a new dedicated exact-outfit editorial. Chunky shoes are styling references, not inventory. Native3:4 composition preserves the complete figure. Owner selected the normal standing direction after rejecting breakdance."
+  },
+  "shacket-checks-jeans": {
+    "family": "shacket-checks",
+    "photo": "editorial/template-photos/shacket-jeans.webp",
+    "sha256": "9422ecb55395175a46bfd13eb32e75ce44985abacdc2b579888d6ed6523ee0e0",
+    "masks": {
+      "top": "editorial/template-masks/shacket-jeans-top.png",
+      "bottom": "editorial/template-masks/shacket-jeans-bottom.png",
+      "outer": "editorial/template-masks/shacket-checks-jeans-outer.png"
+    },
+    "limits": "Reused navy corduroy autumn photograph. Source-specific garment mask interprets checked palettes while retaining photographic folds, corduroy texture, two base chest pockets, oversized cut and pose. Check scale, alignment, pocket construction, cotton weave and regular-fit clearance are NOT reproduced. Inner tucked, outer open and untucked. Complete face, hands, shoes and all unmasked pixels remain unchanged. Actual garment-only products and owner facts are separate. A reused preview, not a new dedicated editorial or personal fit."
+  },
+  "shacket-checks-cargo": {
+    "family": "shacket-checks",
+    "photo": "editorial/template-photos/shacket-cargo.webp",
+    "sha256": "4e70a9f48ebf55560ad76fb298d3b8da5202bfa5c4d8109fab7b55bfff07b5ed",
+    "masks": {
+      "top": "editorial/template-masks/shacket-cargo-top.png",
+      "bottom": "editorial/template-masks/shacket-cargo-bottom.png",
+      "outer": "editorial/template-masks/shacket-checks-cargo-outer.png"
+    },
+    "limits": "Reused navy corduroy autumn photograph. Source-specific garment mask interprets checked palettes while retaining photographic folds, corduroy texture, two base chest pockets, oversized cut and pose. Check scale, alignment, pocket construction, cotton weave and regular-fit clearance are NOT reproduced. Inner tucked, outer open and untucked. Complete face, hands, shoes and all unmasked pixels remain unchanged. Actual garment-only products and owner facts are separate. A reused preview, not a new dedicated editorial or personal fit."
   }
 }

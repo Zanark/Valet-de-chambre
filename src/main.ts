@@ -1,5 +1,6 @@
 import './style.css';
-import { wardrobe, historicalGarments, getGarment, recommendations, describeOutfit, hasOutfitArtwork, outfitImage, outfitCoverImage, outfitEditorialTitle, outfitKey, outfitLabel, outfitMode, outfitOuter, outfitTuck, outfitUsesReference, outfitGarmentIds, shacketInners, validOutfit, shortSleeveReference, type Category, type Mood, type Outfit } from './wardrobe';
+import { wardrobe, historicalGarments, getGarment, recommendations, describeOutfit, hasOutfitArtwork, outfitImage, outfitCoverImage, outfitEditorialTitle, outfitKey, outfitLabel, outfitMode, outfitOuter, outfitTuck, outfitUsesReference, outfitGarmentIds, shacketInners, shacketOuters, validOutfit, shortSleeveReference, type Category, type Mood, type Outfit } from './wardrobe';
+import checkedOvershirts from './checked-overshirts.json' with { type: 'json' };
 import { fashionDirections, fashionOutfit, fashionShirts, fashionTrouserColours, isGalleryOuter, trouserKind, type TrouserKind, type FashionDirection, type FashionVariant, type GalleryOuter } from './fashion';
 import { onboardedEntries } from './onboarded-garments.generated';
 import { scoreBadge, scoreBreakdown } from './fashion-score';
@@ -80,9 +81,14 @@ let stylistPage = 0;
 const galleryUntucked: Record<string, boolean> = {};
 const galleryBottoms: Record<string, Partial<Record<TrouserKind, string>>> = {};
 const galleryShirts: Record<string, string> = {};
+const checkedFacts: Record<string, { fit: string; feel: string }> = checkedOvershirts;
+const galleryOuterwear: Record<string, string> = {};
 let galleryOuter: GalleryOuter = isGalleryOuter(preferences.outfit.shortSleeveColor) ? preferences.outfit.shortSleeveColor
   : outfitMode(preferences.outfit) === 'layered' ? 'charcoal' : 'cloud-white';
 for (const style of fashionDirections) {
+  if (style.variants[0].outfit.outerId) galleryOuterwear[style.id] =
+    shacketOuters().some(outer => outer.id === preferences.outfit.outerId)
+      ? preferences.outfit.outerId! : style.variants[0].outfit.outerId;
   galleryShirts[style.id] = styleMatchesOutfit(style, preferences.outfit)
     ? preferences.outfit.topId : style.variants[0].outfit.topId;
   galleryBottoms[style.id] = {};
@@ -102,7 +108,8 @@ for (const style of fashionDirections) {
 }
 
 function galleryLook(styleId: string, variant: FashionVariant): Outfit {
-  return fashionOutfit(variant, galleryUntucked[styleId] === true, galleryOuter,
+  const selected = variant.outfit.outerId ? { ...variant, outfit: { ...variant.outfit, outerId: galleryOuterwear[styleId] } } : variant;
+  return fashionOutfit(selected, galleryUntucked[styleId] === true, galleryOuter,
     galleryBottoms[styleId][trouserKind(variant.outfit.bottomId)],
     galleryShirts[styleId]);
 }
@@ -123,7 +130,8 @@ function fashionVariantControls(style: FashionDirection): string {
   const kinds = [...new Set(style.variants.map(variant => trouserKind(variant.outfit.bottomId)))];
   const shirt = `<label><span>${style.id === 'autumn-shacket' ? 'Smooth crew-neck inner' : style.id === 'grunge' ? 'Full-sleeve inner' : 'Shirt colour / texture'}</span><select data-gallery-shirt="${style.id}" aria-label="${style.name} ${style.id === 'autumn-shacket' ? 'inner' : 'shirt'}"${style.id === 'oversized-half-sleeve' ? ' data-gallery-half-sleeve' : ''}>${galleryShirtChoices(style).map(garment =>
     `<option value="${garment.id}"${galleryShirts[style.id] === garment.id ? ' selected' : ''}>${garment.name}${garment.texture === 'vertical-rib' ? ' (rib texture)' : ''}</option>`).join('')}</select></label>`;
-  return `<div class="gallery-trouser-options">${shirt}${kinds.map(kind =>
+  const outer = style.variants[0].outfit.outerId ? `<label><span>Open outer / fit</span><select data-gallery-outerwear="${style.id}" aria-label="${style.name} outer">${shacketOuters().map(garment => `<option value="${garment.id}"${galleryOuterwear[style.id] === garment.id ? ' selected' : ''}>${garment.name}</option>`).join('')}</select></label>` : '';
+  return `<div class="gallery-trouser-options">${shirt}${outer}${kinds.map(kind =>
     `<label><span>${kind === 'cargo-jogger' ? 'Baggy cargo joggers' : kind === 'cargo' ? 'Cargo trousers' : 'Plain denim'}</span><select data-gallery-bottom="${style.id}" data-trouser-kind="${kind}" aria-label="${style.name} ${kind === 'cargo-jogger' ? 'cargo jogger' : kind === 'cargo' ? 'cargo' : 'denim'} colour">${fashionTrouserColours(style, kind).map(garment =>
       `<option value="${garment.id}"${galleryBottoms[style.id][kind] === garment.id ? ' selected' : ''}>${garment.name}</option>`).join('')}</select></label>`).join('')}</div>`;
 }
@@ -161,7 +169,7 @@ function plannedFashionCards(style: FashionDirection): string {
 
 function fashionFamily(style: FashionDirection): string {
   const hero = style.overviewOutfit ?? fashionOutfit(style.variants[0], false);
-  const description = hero.outerId ? 'Open corduroy shacket. Smooth crew-neck inner.'
+  const description = hero.outerId ? 'Open outer. Smooth crew-neck inner.'
     : outfitMode(hero) === 'hoodie' ? 'Oversized pullover hoodie. Untucked over baggy cargo joggers.'
     : outfitMode(hero) === 'layered' ? 'Half sleeves over full sleeves.'
     : outfitMode(hero) === 'long' ? style.id === 'texture' ? 'The buttoned Henley neckline.' : 'Full sleeves. Smooth or ribbed.'
@@ -261,7 +269,7 @@ app.innerHTML = `
     <p>${fashionDirections.length} directions: ${fashionDirections.map(style => style.name).join(', ')}. Tucked and untucked are variants of one garment combination. ${pairingCount} of ${topCount * bottomCount} owned base pairs are current colour-reviewed picks; the others remain manual choices, not universally wrong outfits. Variant previews and assessments remain separate; old variant ratings are preserved. Your tools / Unrated outfits lists all combinations and lets you rate each once. Ranking, AI assessment and personal taste are independent; none is a scientific attractiveness measurement.</p>
     <p>Today's Pick uses owned catalogue looks and your outfit ratings, including manual studies, both hems and owned layers. Personal 1–2-star ratings exclude a look; unrated and 3–5-star looks stay eligible. Fresh looks take priority over those shown today or in the previous three calendar days, then higher personal ratings lead. If every eligible choice was shown recently, the least-recent day is preferred and a repeat is labelled. Issued suggestions are not wear records. No laundry, calendar or wear logging is required; legacy records remain in private backups but no longer guide suggestions. Other historical colours and withdrawn ownership remain references. AI scores and saved looks are not rewritten.</p>
     <p>Fashion scores are current AI-authored editorial assessments made in Copilot using a five-part 100-point rubric, not live inference or attractiveness percentages. Open the score on the outfit desk or random pick for the breakdown. Reference-only scores assess historical pictured studies, not proof that their outer was supplied. Scores do not automatically change recommendation eligibility or historical records.</p>
-    <p>Style families use fictional adult Indian male models, not personal likenesses. The 57 existing owned compositions have paired 3:4 room photographs: a lettered magazine cover in the main preview and a clean photograph in galleries, Saved and Today's Pick. Supplied shirt references guide construction: charcoal, olive, white and warm sand half sleeves are waffle; the navy half sleeve has smooth uniform fabric. Recoloured previews reuse a style photograph and retain its base fabric and geometry, not exact garment construction. ${outerwear.length ? 'Autumn shacket styling uses an open untucked corduroy outer over a tucked smooth crew, with jeans or cargos. Joggers are excluded from this particular style, not declared universally wrong. ' : ''}Generated edits can change small details; colours, fabric, proportions and fit remain approximations, not photographs of your actual garments or try-ons. Shoes and furnishings are styling, not inventory. Historical unowned studies retain earlier art. Changing an outfit makes no generation calls. Source production used an image-generation tool, not local inference or verified free credits.</p>
+    <p>Style families use fictional adult Indian male models, not personal likenesses. The 57 existing owned compositions have paired 3:4 room photographs: a lettered magazine cover in the main preview and a clean photograph in galleries, Saved and Today's Pick. Supplied shirt references guide construction: charcoal, olive, white and warm sand half sleeves are waffle; the navy half sleeve has smooth uniform fabric. Recoloured previews reuse a style photograph and retain its base fabric and geometry, not exact garment construction. ${outerwear.length ? 'Autumn styling uses an open untucked owned outer over a tucked smooth crew, with jeans or cargos. Navy corduroy, oversized red checks and regular-fit grey checks keep separate identities. Checked previews retain the navy base cut and pockets; closed-shirt wear is not supported in this edit. Joggers are excluded from this particular style, not declared universally wrong. ' : ''}Generated edits can change small details; colours, fabric, proportions and fit remain approximations, not photographs of your actual garments or try-ons. Shoes and furnishings are styling, not inventory. Historical unowned studies retain earlier art. Changing an outfit makes no generation calls. Source production used an image-generation tool, not local inference or verified free credits.</p>
     <p>3D remains parked. Colours, texture, cut and proportions are approximate; sizing remains deferred. Add actual garment photographs in Your tools for faithful references.</p>
     <p>Styles shows one example card per direction. Open View variants for clothing choices; ribbed and smooth crew-neck full sleeves share Full-sleeve casual. Henley keeps the distinct neckline style previously requested. Shirt colours, rib texture and trouser types do not create more overview cards. Inside Oversized Half Sleeve, cargo joggers remain a planned thick-fabric direction, not military styling or an invented owned pair.</p>
     <p>Collection builds an exact selection: choose several pieces, select again or use Remove to take one out, and Clear all to start fresh. The vertical gallery lists every piece. Styles groups trouser colours inside cargo and plain-denim types, without duplicating style families. Colour browsing changes only gallery cards; choose a card to select its pieces. An exact published combination shows its model image; otherwise the preview explains that artwork and an assessment are not created yet and offers an agent-request JSON. It never substitutes another trouser colour. Drafts stay during this visit; export to keep the selection and explicitly chosen styling. The narrow request omits private photos, ratings and history, and creates nothing automatically.</p>
@@ -392,7 +400,8 @@ function renderGarments(resetScroll = false): void {
     ? (document.activeElement as HTMLElement).closest<HTMLButtonElement>('[data-garment]')?.dataset.garment : undefined;
   document.querySelector('#garments')!.innerHTML = items.length ? items.map((item, index) => {
     const selected = (collectionSelection ?? ownedPieces(preferences.outfit)).includes(item.id);
-    return `<button class="garment-card ${selected ? 'is-wearing' : ''}" data-garment="${item.id}" aria-pressed="${selected}" aria-label="Select ${item.name}"><span class="garment-art">${garmentPhoto(item.id)}<span class="garment-number">${String(index + 1).padStart(2, '0')}</span>${selected ? '<span class="selected-check">SELECTED</span>' : ''}</span><span class="garment-info"><strong>${item.name}</strong><span>${item.category === 'outerwear' ? `Corduroy shacket / ${item.size ?? 'Size unknown'}` : item.category === 'top' ? `${item.model === 'hoodie' ? 'Oversized pullover hoodie' : item.model === 'short-sleeve' ? 'Oversized half sleeve' : item.texture === 'waffle' ? 'Waffle' : item.texture === 'vertical-rib' ? 'Vertical rib' : 'Long sleeve'} / ${item.size ?? 'Size unknown'}` : item.model === 'jeans' ? `${garmentCollectionType(item) === 'straight-fit-jeans' ? 'Straight fit denim' : 'Denim / cut unspecified'} / Size unknown` : item.model === 'cargo-jogger' ? 'Heavy-duty baggy cargo jogger / Size unknown' : 'Utility trouser / Size unknown'}</span></span></button>`;
+    const checked = checkedFacts[item.id];
+    return `<button class="garment-card ${selected ? 'is-wearing' : ''}" data-garment="${item.id}" aria-pressed="${selected}" aria-label="Select ${item.name}"><span class="garment-art">${garmentPhoto(item.id)}<span class="garment-number">${String(index + 1).padStart(2, '0')}</span>${selected ? '<span class="selected-check">SELECTED</span>' : ''}</span><span class="garment-info"><strong>${item.name}</strong><span>${item.category === 'outerwear' ? `${checked ? 'Checked cotton' : 'Corduroy shacket'} / ${item.size ?? 'Size unknown'}` : item.category === 'top' ? `${item.model === 'hoodie' ? 'Oversized pullover hoodie' : item.model === 'short-sleeve' ? 'Oversized half sleeve' : item.texture === 'waffle' ? 'Waffle' : item.texture === 'vertical-rib' ? 'Vertical rib' : 'Long sleeve'} / ${item.size ?? 'Size unknown'}` : item.model === 'jeans' ? `${garmentCollectionType(item) === 'straight-fit-jeans' ? 'Straight fit denim' : 'Denim / cut unspecified'} / Size unknown` : item.model === 'cargo-jogger' ? 'Heavy-duty baggy cargo jogger / Size unknown' : 'Utility trouser / Size unknown'}</span>${checked ? `<span>${checked.fit} fit / 100% cotton, owner-reported. ${checked.feel}. Single-pocket description; listing photos differ.</span>` : ''}</span></button>`;
   }).join('') : '<p class="empty-state">No pieces match. Try another search or filter.</p>';
   renderedGarments = next;
   gallery.scrollTop = scrollTop;
@@ -578,7 +587,7 @@ function renderOutfit(): void {
   document.querySelector<HTMLInputElement>('#lock-piece')!.disabled = look.topId === shortSleeveReference.id;
   document.querySelector('#current-title')!.textContent = outfitEditorialTitle(look);
   document.querySelector('#look-rating')!.innerHTML = scores(look, true);
-  document.querySelector('#current-description')!.textContent = look.outerId ? 'Smooth crew tucked. Corduroy shacket open and untucked.'
+  document.querySelector('#current-description')!.textContent = look.outerId ? 'Smooth crew tucked. Outer open and untucked.'
     : mode === 'hoodie' ? 'Oversized pullover hoodie, untucked. Baggy cargo joggers. No layers.'
     : mode === 'layered' ? 'Half sleeve over full sleeve.'
     : outfitUsesReference(look) ? outfitLabel(look) : `${outfitTuck(look) === 'untucked' ? 'Untucked' : 'Tucked'}. Effortlessly yours.`;
@@ -667,7 +676,10 @@ function wear(outfit: Outfit, keepCollectionSelection = false): void {
     galleryOuter = isGalleryOuter(outfit.shortSleeveColor) ? outfit.shortSleeveColor : 'charcoal';
   }
   for (const style of fashionDirections) {
-    if (styleMatchesOutfit(style, outfit)) galleryShirts[style.id] = outfit.topId;
+    if (styleMatchesOutfit(style, outfit)) {
+      galleryShirts[style.id] = outfit.topId;
+      if (outfit.outerId) galleryOuterwear[style.id] = outfit.outerId;
+    }
     if (style.variants.some(variant => galleryLook(style.id, variant).topId === outfit.topId
       && outfitMode(variant.outfit) === outfitMode(outfit)
       && Boolean(variant.outfit.outerId) === Boolean(outfit.outerId)
@@ -842,6 +854,15 @@ app.addEventListener('click', (event) => {
 app.addEventListener('change', event => {
   const select = event.target;
   if (!(select instanceof HTMLSelectElement)) return;
+  if (select.dataset.galleryOuterwear) {
+    const style = fashionDirections.find(item => item.id === select.dataset.galleryOuterwear);
+    if (!style?.variants[0].outfit.outerId || !shacketOuters().some(outer => outer.id === select.value)) {
+      throw new Error('Choose a supported owned open outer.');
+    }
+    galleryOuterwear[style.id] = select.value;
+    renderCombinations();
+    return;
+  }
   if (select.id === 'combine-outer') {
     const current = requestedLook ?? preferences.outfit;
     const pieces = collectionSelection ? selectedGarments(collectionSelection) : [];

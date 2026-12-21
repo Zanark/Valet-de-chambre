@@ -1,16 +1,16 @@
 import { readFile } from 'node:fs/promises';
 import { expect, test } from '@playwright/test';
-import { wardrobe } from '../../src/wardrobe';
+import { wardrobe, shacketOuters } from '../../src/wardrobe';
 import { outfitCatalogue } from '../../src/outfit-catalogue';
 import { bounds, choosePieces, click, enter, openOptions, openStyle, screen } from './viewport-helpers';
 
-const outer = 'navy-corduroy-shacket';
+for (const outer of shacketOuters().map(garment => garment.id)) {
 const key = `white-tee--black-cargos--outer-${outer}`;
 const ordered = ['white-tee', outer, 'black-cargos'];
 const combination = ordered.join('--');
 
 for (const width of [1440, 390]) {
-  test(`navy-corduroy-shacket onboarding preserves genuine outer identity, ratings and exports at ${width}px`, async ({ page }) => {
+  test(`${outer} onboarding preserves genuine outer identity, ratings and exports at ${width}px`, async ({ page }) => {
     test.skip(!wardrobe.some(garment => garment.id === outer), 'The reviewed shacket Actions package has not been installed.');
     test.setTimeout(90000);
     await page.setViewportSize({ width, height: width === 390 ? 844 : 1100 });
@@ -22,8 +22,8 @@ for (const width of [1440, 390]) {
     await expect(page.locator('.wardrobe')).toBeVisible();
     if (width === 390) await expect(page.locator('.outfit-desk')).toBeHidden();
     const garment = page.locator(`[data-garment="${outer}"]`);
-    await expect(garment).toContainText('Corduroy shacket');
-    await expect(garment.locator('img')).toHaveAttribute('src', /garments\/outlined\/navy-corduroy-shacket\.webp\?v=/);
+    await expect(garment).toContainText(outer === 'navy-corduroy-shacket' ? 'Corduroy shacket' : 'Checked cotton');
+    await expect(garment.locator('img')).toHaveAttribute('src', new RegExp(`garments/outlined/${outer}\\.webp\\?v=`));
     await click(page, garment);
     await expect(page.locator(`[data-selected-piece="${outer}"]`)).toHaveCount(1);
     await page.locator('.panel-tabs [data-panel=combinations]').click();
@@ -32,6 +32,7 @@ for (const width of [1440, 390]) {
     await expect(thumbnail).toHaveAttribute('src', /styles\/shacket-autumn-coffee\.webp\?v=/);
     await expect.poll(() => thumbnail.evaluate((image: HTMLImageElement) => image.complete && image.naturalWidth > 0)).toBe(true);
     await expect(family.locator('[data-gallery-outer],[data-gallery-tuck]')).toHaveCount(0);
+    await family.locator('[data-gallery-outerwear="autumn-shacket"]').selectOption(outer);
     const inner = family.locator('[data-gallery-shirt="autumn-shacket"]');
     const options = await inner.locator('option').evaluateAll(elements => elements.map(element => (element as HTMLOptionElement).value));
     expect(options).toContain('white-tee');
@@ -113,4 +114,5 @@ for (const width of [1440, 390]) {
     await expect(rating).toHaveAttribute('data-personal-rating', `white-tee--blue-jeans--outer-${outer}`);
     await expect(page.locator('#selected-look [data-selected-piece=black-henley]')).toHaveCount(0);
   });
+}
 }

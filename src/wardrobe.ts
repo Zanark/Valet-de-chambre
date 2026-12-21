@@ -3,6 +3,7 @@ import { onboardedEntries } from './onboarded-garments.generated';
 import garmentDetailCorrections from './garment-detail-corrections.json' with { type: 'json' };
 import shacketStyle from './shacket-style.json' with { type: 'json' };
 import hoodieStyle from './hoodie-style.json' with { type: 'json' };
+import checkedOvershirts from './checked-overshirts.json' with { type: 'json' };
 
 const coverTitles: Record<string, string> = publishedCoverTitles;
 const detailCorrections: Record<string, string> = garmentDetailCorrections;
@@ -17,7 +18,7 @@ export type Garment = {
   detail: string;
   size: string | null;
   model: 'long-sleeve' | 'short-sleeve' | 'hoodie' | 'jeans' | 'cargo' | 'cargo-jogger' | 'shacket';
-  texture?: 'waffle' | 'vertical-rib' | 'corduroy';
+  texture?: 'waffle' | 'vertical-rib' | 'corduroy' | 'checks';
   neckline?: 'crew' | 'henley' | 'hooded' | 'spread';
 };
 
@@ -194,8 +195,9 @@ export function shacketInners(): Garment[] {
 }
 
 export function shacketOuters(): Garment[] {
-  return wardrobe.filter(garment => garment.id === shacketStyle.outerId && garment.category === 'outerwear' && garment.model === 'shacket'
-    && garment.texture === 'corduroy' && garment.neckline === 'spread');
+  return wardrobe.filter(garment => garment.category === 'outerwear' && garment.model === 'shacket'
+    && garment.neckline === 'spread' && (garment.id === shacketStyle.outerId && garment.texture === 'corduroy'
+      || garment.id in checkedOvershirts && garment.texture === 'checks'));
 }
 
 export function shacketBottoms(): Garment[] {

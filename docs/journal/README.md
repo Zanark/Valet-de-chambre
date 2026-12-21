@@ -5,7 +5,20 @@ It preserves the actual brief, attempts, failures, decisions and limits as a
 readable project story for later video-script research.
 
 Canonical editable input: [manuscript.json](manuscript.json).
-The current source is **v109-the-same-cloth-not-the-same-shirt**, with126 scenes.
+The current source is **v110-two-checks-three-kinds-of-evidence**, with127 scenes.
+The newest scene follows red oversized/rough-feel and grey regular/soft-feel
+cotton checks, conflicting listing pockets and eighty open-layer arrangements.
+It preserves the real fixture/domain failures and the browser mismatch caused
+by different mask precedence, rather than treating a contact sheet as runtime
+proof. All126 old scenes and frozen editions remain unchanged. Closed-shirt
+wear, exact fabric/cut and public deployment are not claimed.
+The corrected40-garment candidate passes build119 domains/18 scoped
+production Edge journeys,25 package/publication guards and3 Python image
+regressions. Local readiness is recorded31m36.732s after the original request,
+including failed attempts and receipt recording. Source push, Actions initiation
+and hosted/public outcomes remain distinct; no frozen PDF is newly rendered.
+
+The preceding source is **v109-the-same-cloth-not-the-same-shirt**, with126 scenes.
 One smooth maroon oversized half sleeve reuses the owner's dusty-blue material
 reference without merging garment identities or personal ratings. The new scene
 follows95 current exact outfits, honest colour-only product provenance, all

@@ -3,12 +3,17 @@
   "title": "A wardrobe, not a shopping list",
   "subtitle": "From a fitting room to a single-screen wardrobe",
   "author": "Valet de chambre development notebook",
-  "edition": "v109-the-same-cloth-not-the-same-shirt",
+  "edition": "v110-two-checks-three-kinds-of-evidence",
   "audience": "private-local",
   "displayOffset": "+05:30",
-  "cutoff": "2026-12-22T03:44:15.840463+05:30",
-  "scopeNote": "The109th maintained source has126 scenes and preserves all125 preceding scenes unchanged. One explicitly owned smooth maroon oversized half sleeve uses the owner's dusky-blue material reference, a documented colour-only realistic product derivative and95 individually authored exact outfit assessments. Includes complete six-sheet product/palette review and the actual stale all-short-sleeves-are-waffle domain failure; final isolated qualification, source push, Actions initiation and public outcomes have separate receipts. Frozen editions are not renewed.",
+  "cutoff": "2026-12-22T04:26:09.625699+05:30",
+  "scopeNote": "Two explicitly owned checked cotton pieces: different fits and owner-reported feels, conflicting listing pockets,80 exact open layers and reviewed garment-only/patterned photo references. Retains initial missing-fixture dependency, single-outer assumptions and actual980-channel browser mismatch; qualification/publication outcomes have separate receipts. All126 previous scenes and frozen editions remain unchanged.",
   "sources": [
+    {
+      "id": "checked-cotton-outers",
+      "path": "TODO/90_CHECKED_COTTON_OUTERS.todo",
+      "description": "Owner's two descriptions/twelve references, exact80-recipe plan, product/palette review, real integration failures and separate local/source/Actions/public outcomes."
+    },
     {
       "id": "maroon-oversized-tee",
       "path": "TODO/89_MAROON_OVERSIZED_TEE.todo",
@@ -113,6 +118,14 @@
     {"id": "layered", "path": "docs/LAYERED-COLLECTION.md", "description": "Three owned textured tops, layered styling, actual source/mask attempts, capacity fixes, future casting and bounded qualification."}
   ],
   "coverage": [
+    {
+      "sourceId": "checked-cotton-outers",
+      "locator": "Different fits, tactile evidence, pocket conflict and photo-mask precedence",
+      "entryIds": [
+        "vdc-two-checks-three-kinds-of-evidence"
+      ],
+      "note": "Unknown sizes, explicitly open-layer-only support, retained navy-base geometry,80 authored judgments, no new unrated editorials. Original failures and request clock retained; no public success or owner appearance approval inferred."
+    },
     {
       "sourceId": "maroon-oversized-tee",
       "locator": "One new colour, current partners, construction-aware reuse and an old material assumption",
@@ -255,6 +268,36 @@
     {"sourceId": "layered", "locator": "What changed; images and actual attempts; state and capacity; qualification; publication", "entryIds": ["vdc-layered-live", "vdc-layered-collection"], "note": "Include unknown new sizes, inner/outer ownership distinction, four actual generation calls, lost brown sleeves, dark chroma holes, corrected fixtures, enlarged private capacities, new model preference, local qualification and later exact-source publication. Preserve the earlier entry's uncertainty and distinguish owner acceptance."}
   ],
   "entries": [
+    {
+      "id": "vdc-two-checks-three-kinds-of-evidence",
+      "when": "2026-12-22T03:52:55.471+05:30",
+      "heading": "Two checks, three kinds of evidence",
+      "paragraphs": [
+        "After the smooth maroon tee came two checks that needed more than a new colour name. The owner described red with grey highlights as an oversized cotton shacket with a slightly rough feel. Grey with red highlights was a regular-fit casual shirt, also cotton, but soft on skin. Those tactile differences came from the owner, not a texture detector. Neither description supplied a size.",
+        "The pictures complicated the pocket story. Both written descriptions said single pocket, while the red listing showed two chest pockets and grey showed a chest pocket plus two lower ones. Quietly choosing the photograph would have contradicted the supplied facts; quietly choosing the text without mentioning the pictures would have concealed the uncertainty. The two generated garment-only products followed the explicit single-pocket descriptions, and the discrepancy stayed visible in Collection. The physical garments were not independently inspected.",
+        "The existing autumn direction supplied a useful but bounded home. Eight smooth crew inners and five denim or cargo bottoms gave forty open arrangements per piece. The regular shirt kept its actual name and fit, but the shared implementation treated it as an open outer over a tucked inner. Closed-shirt and standalone hems were not implemented in this edit. That was a limitation of the current route, not a claim that the owner could never wear the shirt that way.",
+        "Solid recolouring would have erased the most recognisable feature. A new outer mask put approximate checks onto the existing autumn photograph while preserving its shading and untouched surroundings. That did not create exact woven cloth: the original oversized navy cut and two chest pockets were still there, including on the regular-fit preview. The visible explanation mattered as much as the new palette. The garment-only references and the reused model interpretation were different kinds of evidence, not competing claims about exact personal fit.",
+        "The first rehearsal exposed assumptions left behind by a one-shacket wardrobe. Two publication fixtures had not copied the controller's new configuration. Four domain failures treated every outer as the old navy fixture or collapsed different mask sets because their photograph was shared. Copying the real dependency, preserving the navy-only assertions and giving masks their own identity repaired those assumptions. None called for a silent default, a borrowed assessment or a weaker release gate.",
+        "Then the first browser comparison found something the contact sheets had not: nine hundred eighty colour channels disagreed beyond the existing tolerance. Python painted the outer after the trousers because it followed JSON key order; the browser painted trousers last. A few hundred overlapping waist pixels made the difference. Giving both renderers the same top/outer/bottom order, and testing reversed dictionary insertion explicitly, fixed the actual boundary rather than hiding it inside a low average error. The corrected palettes needed a fresh review before another qualification.",
+        "This time the complete forty-garment candidate passed. All eighty arrangements survived the same browser colour and alpha checks, alongside phone, private-rating and export journeys. Local readiness was recorded thirty-one minutes and thirty-seven seconds after the original request, including the failed attempts and recording overhead; the final qualification itself took just over four minutes. Even the receipt needed a small correction when Windows path enumeration missed its deeply nested file. The preceding maroon registration then supplied a safe source boundary without changing old garment references. That earned local completion, not a public-site claim: the source push, an Actions start and the eventual hosted result still had different receipts."
+      ],
+      "evidence": [
+        {
+          "sourceId": "checked-cotton-outers",
+          "locator": "Owner descriptions, bounded product/palette inspection, actual package/domain/browser failures and source-specific mask overlap"
+        }
+      ],
+      "capabilities": [
+        {
+          "state": "verified",
+          "text": "Two reviewed garment-only references,80 authored exact open-layer judgments, visible fit/feel/pocket limits and additive patterned photographic routing. Isolated40-garment build,119 domains,18 production Edge cases,25 package/publication guards and3 Python image regressions pass. Actual failed qualification attempts remain on the original request clock."
+        },
+        {
+          "state": "planned",
+          "text": "Authorized source push and exact Add clothing initiation; hosted/public outcomes and human appearance acceptance remain separate. Existing frozen PDF editions are not refreshed by this manuscript update."
+        }
+      ]
+    },
     {
       "id": "vdc-the-same-cloth-not-the-same-shirt",
       "when": "2026-12-22T03:23:32.519+05:30",

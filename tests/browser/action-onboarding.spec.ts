@@ -104,6 +104,7 @@ for (const entry of onboardedEntries.filter(entry => requested.has(entry.garment
       await expect(family.locator('[data-gallery-outer],[data-gallery-tuck]')).toHaveCount(0);
       const inners = family.locator('[data-gallery-shirt="autumn-shacket"]');
       await inners.selectOption('white-tee');
+      await family.locator('[data-gallery-outerwear="autumn-shacket"]').selectOption(id);
       await expect(inners.locator(`option[value="${id}"]`)).toHaveCount(0);
       await expect(family.locator('[data-style="shacket-cargo"]')).toHaveAttribute('data-outfit-key', `white-tee--black-cargos--outer-${id}`);
       await click(page, family.locator('[data-style="shacket-cargo"]'));

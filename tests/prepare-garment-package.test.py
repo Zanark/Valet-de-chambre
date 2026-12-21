@@ -29,6 +29,15 @@ class PhotographicRecolouring(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Too few"):
             module.recolour(photo, {"top": Image.new("RGB", (80, 80))}, {"top": "#171819"})
 
+    def test_outer_bottom_overlap_matches_browser_precedence_not_json_key_order(self):
+        photo = Image.new("RGBA", (80, 80), (120, 130, 140, 255))
+        mask = Image.new("RGB", photo.size, "white")
+        colours = {"bottom": "#eeeeee", "outer": "#171819"}
+        expected = np.asarray(module.recolour(photo, {"bottom": mask}, colours))
+        for roles in [("bottom", "outer"), ("outer", "bottom")]:
+            actual = np.asarray(module.recolour(photo, dict.fromkeys(roles, mask), colours))
+            self.assertTrue(np.array_equal(actual, expected))
+
 
 if __name__ == "__main__":
     unittest.main()

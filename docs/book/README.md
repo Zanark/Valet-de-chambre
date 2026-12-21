@@ -2,6 +2,13 @@
 
 **A small engineering book about a photographic wardrobe on a static foundation.**
 
+Chapter5/S131 follows two checked cotton additions where explicit pocket
+descriptions conflict with listing photos. It separates tactile reports,
+open-layer support and retained-base geometry, then teaches why shared photo
+bytes need mask-aware cache identity and matching Python/browser overlap
+precedence. A worked exact-key example, changed-condition retry and explained
+prediction connect image evidence to publication. Frozen editions remain older.
+
 Chapter5/S130 follows a smooth maroon half sleeve through construction-aware
 product reuse, current95-recipe derivation and exact-identity preservation.
 The changed-condition exercise distinguishes a new ordinary inner from an

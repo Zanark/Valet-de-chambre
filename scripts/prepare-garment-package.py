@@ -27,12 +27,15 @@ def linear(value):
     return np.where(value <= .04045, value / 12.92, ((value + .055) / 1.055) ** 2.4)
 
 
-def recolour(photo, masks, colours):
+def recolour(photo, masks, colours, checked=None):
     original = np.asarray(photo.convert("RGBA"))
     output = original.copy()
     luminance = linear(original[:, :, :3].astype(float) / 255) @ np.array([.2126, .7152, .0722])
     union = np.zeros(original.shape[:2], dtype=bool)
-    for role, mask in masks.items():
+    for role in ("top", "outer", "bottom"):
+        if role not in masks:
+            continue
+        mask = masks[role]
         weight = np.asarray(mask.convert("RGB"))[:, :, 0].astype(float) / 255
         samples = luminance[weight > 128 / 255]
         if samples.size < 1000:
@@ -42,6 +45,17 @@ def recolour(photo, masks, colours):
             raise ValueError(f"Unusable photographic exposure: {role}")
         colour = colours[role]
         target = linear(np.array([int(colour[index:index + 2], 16) for index in (1, 3, 5)]) / 255) * .68
+        if role == "outer" and checked:
+            identity, palette = checked
+            y, x = np.indices(luminance.shape)
+            column, row = x // 23 % 4, y // 23 % 4
+            if identity == "grey-red-checked-shirt":
+                index = np.where((x % 46 < 2) | (y % 46 < 2), 3,
+                                 np.where(column % 2 == row % 2, np.where(column % 2 == 1, 2, 1), 0))
+            else:
+                index = np.where(column == row, 0, np.where((column + row) % 3 == 0, 2,
+                                 np.where(column % 2 == row % 2, 3, 1)))
+            target = linear(np.array([[int(value[i:i + 2], 16) for i in (1, 3, 5)] for value in palette]) / 255)[index] * .68
         shading = (luminance / reference) ** .7
         replacement = np.clip(target * shading[:, :, None] / (1 + target * (shading[:, :, None] - 1)), 0, 1)
         srgb = np.floor(255 * np.where(replacement <= .0031308, replacement * 12.92, 1.055 * replacement ** (1 / 2.4) - .055) + .5)
@@ -71,6 +85,7 @@ def prepare(request, output, draft=False):
     owned = {item["id"]: item for item in request["inventory"]}
     owned[manifest["garment"]["id"]] = manifest["garment"]
     registered = json.loads((ROOT / "src/outfit-photo-templates.json").read_text(encoding="utf-8"))
+    checks = json.loads((ROOT / "src/checked-overshirts.json").read_text(encoding="utf-8"))
     rendered = {}
     metadata = []
     preview_root = output / "previews"
@@ -97,7 +112,9 @@ def prepare(request, output, draft=False):
                     masks[role] = image.copy()
             ids = recipe["garmentIds"]
             colours = {role: owned[ids[-1 if role == "bottom" else 1 if role == "outer" else 0]]["color"] for role in masks}
-            result = recolour(photo, masks, colours)
+            outer_id = ids[1] if len(ids) == 3 else None
+            result = recolour(photo, masks, colours,
+                              (outer_id, checks[outer_id]["palette"]) if outer_id in checks else None)
             path = preview_root / f"{composition}.png"
             result.save(path, "PNG")
             rendered[composition] = (result, path)

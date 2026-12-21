@@ -4,6 +4,7 @@ import { editorialAsset } from './editorial-assets';
 import registeredTemplates from './outfit-photo-templates.json' with { type: 'json' };
 import './outfit-template.css';
 import { onboardedEntries } from './onboarded-garments.generated';
+import { checkedColour, checkedPattern } from './checked-pattern';
 
 type PhotoBase = { family: string; photo: string; sha256: string; masks: { top?: string; outer?: string; bottom: string }; smoothHenleyTopMask?: string; limits: string };
 type PreparedBase = { pixels: ImageData; masks: { role: 'top' | 'outer' | 'bottom'; pixels: Uint8ClampedArray; reference: number }[] };
@@ -23,7 +24,8 @@ export function photoTemplateFor(recipe: OutfitVariant): PhotoBase {
   }
   const hem = recipe.hem === 'untucked' ? 'untucked' : 'tucked';
   const shacket = recipe.garmentIds.length === 3 && getGarment(recipe.garmentIds[1]).model === 'shacket';
-  const family = top.model === 'hoodie' ? 'hoodie-untucked' : shacket ? 'shacket' : recipe.mode === 'layered' ? (top.neckline === 'henley' ? 'skater-henley' : 'skater')
+  const family = top.model === 'hoodie' ? 'hoodie-untucked' : shacket
+    ? checkedPattern(recipe.garmentIds[1]) ? 'shacket-checks' : 'shacket' : recipe.mode === 'layered' ? (top.neckline === 'henley' ? 'skater-henley' : 'skater')
     : `${top.model === 'short-sleeve' ? 'half' : top.neckline === 'henley' ? 'henley' : 'full'}-${hem}`;
   const base = templates[`${family}-${bottom.model === 'cargo-jogger' ? 'cargo-jogger' : bottom.model === 'jeans' ? 'jeans' : 'cargo'}`];
   if (!base) throw new Error('No registered photographic base for this style.');
@@ -47,7 +49,7 @@ export function outfitTemplate(recipe: OutfitVariant): string {
   const base = photoTemplateFor(recipe);
   return `<span class="outfit-template" data-template-key="${recipe.key}" data-template-family="${base.family}" data-template-photo="${base.photo}">
     <canvas width="600" height="800" role="img" aria-label="Recoloured photographic template: ${recipe.garments.map(garment => garment.name).join(' + ')}. Reused fictional model, approximate colours and base fabric, not exact fit.">Photographic outfit colour preview.</canvas>
-    <span class="template-label">RECOLOURED PHOTO / REUSED STYLE BASE${onboardedEntries.some(entry => recipe.garmentIds.includes(entry.garment.id)) ? '<br>BASE FABRIC AND CUT RETAINED / NOT EXACT GARMENT' : recipe.garmentIds.some(id => id === 'navy-half-sleeve' || isSmoothHenley(id)) ? '<br>BASE TEXTURE RETAINED / NOT EXACT SMOOTH FABRIC' : ''}</span>
+    <span class="template-label">RECOLOURED PHOTO / REUSED STYLE BASE${onboardedEntries.some(entry => recipe.garmentIds.includes(entry.garment.id)) ? '<br>BASE FABRIC AND CUT RETAINED / NOT EXACT GARMENT' : recipe.garmentIds.some(id => id === 'navy-half-sleeve' || isSmoothHenley(id)) ? '<br>BASE TEXTURE RETAINED / NOT EXACT SMOOTH FABRIC' : ''}${recipe.garmentIds.some(id => checkedPattern(id)) ? '<br>CHECK PLACEMENT APPROXIMATE / NAVY BASE POCKETS AND CUT RETAINED' : ''}</span>
     <span class="template-error" role="status" hidden>Photographic preview unavailable. The garment photographs and names remain available.</span>
   </span>`;
 }
@@ -85,7 +87,7 @@ async function prepare(base: PhotoBase): Promise<PreparedBase> {
 
 async function draw(canvas: HTMLCanvasElement, recipe: OutfitVariant): Promise<void> {
   const base = photoTemplateFor(recipe);
-  const cacheKey = `${base.photo}|${base.masks.top ?? ''}`;
+  const cacheKey = `${base.photo}|${base.masks.top ?? ''}|${base.masks.outer ?? ''}`;
   let prepared = bases.get(cacheKey);
   if (!prepared) {
     prepared = prepare(base);
@@ -102,9 +104,12 @@ async function draw(canvas: HTMLCanvasElement, recipe: OutfitVariant): Promise<v
     for (let offset = 0; offset < output.data.length; offset += 4) {
       const weight = mask.pixels[offset] / 255;
       if (!weight) continue;
+      const pattern = mask.role === 'outer' ? checkedColour(id, (offset / 4) % 600, Math.floor(offset / 2400)) : undefined;
+      const pixelTarget = pattern
+        ? [1, 3, 5].map(index => linear(parseInt(pattern.slice(index, index + 2), 16) / 255) * .68) : target;
       const shading = (luminance(source.pixels.data, offset) / mask.reference) ** .7;
       for (let channel = 0; channel < 3; channel++) {
-        const replacement = target[channel] * shading / (1 + target[channel] * (shading - 1));
+        const replacement = pixelTarget[channel] * shading / (1 + pixelTarget[channel] * (shading - 1));
         output.data[offset + channel] = Math.round(source.pixels.data[offset + channel] * (1 - weight) + srgb(Math.max(0, Math.min(1, replacement))) * weight);
       }
     }

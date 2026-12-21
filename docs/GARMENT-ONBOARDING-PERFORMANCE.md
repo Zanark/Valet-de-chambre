@@ -1,5 +1,52 @@
 # Garment onboarding: measured performance
 
+## Checked cotton: overlap is a real rendering boundary
+
+The original two-piece request starts **2026-12-22T03:52:55.471+05:30**.
+Two native garment-only products, six derivatives and eighty exact open
+arrangements retain different oversized/regular fits and owner-reported
+rough/soft cotton. Single-pocket descriptions conflict with listing views;
+the visible discrepancy is not resolved by generated product imagery.
+The existing navy photographic cut/pockets remain explicit preview limits.
+
+The first action guards pass22/24; two isolated fixtures omit a newly required
+configuration. Copy it rather than silently defaulting runtime input.
+The first forty-garment gate builds and passes115/119 domains: tests assumed
+one outer and collapsed different masks sharing one photograph. Preserve
+navy's own fixture assertions while correcting the actual inventory join.
+The next119-domain/environment pass reaches a genuine browser mismatch:
+**980 channels** differ beyond the unchanged tolerance. There are346 denim
+and39 cargo pixels shared by outer/bottom masks. Python follows JSON
+top/bottom/outer, unlike browser top/outer/bottom. Explicit shared precedence
+and a reversed-insertion-order regression repair the mechanism; the original
+mean/large-error/alpha gates remain unchanged.
+
+Both corrected complete43-tile sheets are actually re-inspected before
+rebinding/reproducing the two non-draft packages. Three Python image cases
+pass independently. The final complete local endpoint, exact-source
+publication and workflow initiation are recorded separately; earlier failed
+receipts and all rework remain part of the original request clock.
+This is not a ten-minute result or a general throughput benchmark.
+
+Local readiness is recorded **2026-12-22T04:24:32.202763+05:30**:
+**1896.731763s =31m36.732s** from the original request, including failures,
+rework and receipt recording. The final gate alone is259.4378984s: build,
+119 domains and18 production Edge cases pass;25 package/publication guards
+and3 Python image regressions also pass. All80 rendered palettes keep the
+unchanged pixel and alpha assertions. The receipt recorder initially missed
+its over260-character Windows path; explicit long-path enumeration fixes
+recording, without repeating the passed application qualification.
+
+The safe source boundary finds the preceding maroon registration in
+`bd1f3c40c07d29f7fb0814bc72a896e6123c3864`:38 baseline garments become40
+in the qualified lane.807 retained public files agree; three text files have
+checkout-only LF/CRLF differences, not changed raster bytes or JSON content.
+Old registry entries, product metadata and revisions remain equal; current
+application/test inputs equal the successful lane. Source push, automatic
+Actions initiation and optional public verification are still separate
+endpoints. No hosted outcome is watched and the protected localhost is not
+promoted by these source operations.
+
 ## A smooth maroon half sleeve: current scope, not a copied old count
 
 The original request starts **2026-12-22T03:23:32.519+05:30**.
@@ -33,6 +80,18 @@ set is unchanged. No individual hosted-run outcome watcher is used.
 Authorized source push, exact Actions initiation and optional public review
 remain separate endpoints; the protected5173/browser and frozen PDF editions
 are not changed by this qualification.
+
+Source`bb4d769c7d06485edf61a9dee7eaa5db7c82a648` is pushed/readback verified.
+Add clothing`50912506136` is created **2026-12-22T03:47:03+05:30** and
+captured pending03:47:58.920695IST: **1410.481s =23m30.481s** after the
+original request. The additional388.387s after local readiness includes
+documentation, issue/Project verification, source reconciliation and publication;
+it is not extra browser time. Only the exact same-SHA ordinary duplicate
+`50912506067` receives a cancellation request, leaving Add clothing to qualify
+and deploy the integrated candidate. Submission is not a watched cancellation
+outcome. No duplicate workflow dispatch, actual Pages-job result or hosted/public
+success is claimed. This post-trigger note stays local/issue-persisted until
+the next safe source boundary.
 
 ## Hoodie Fever: an eight-garment construction and image-direction batch
 

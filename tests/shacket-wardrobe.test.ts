@@ -35,7 +35,7 @@ vi.mock('../src/onboarded-garments.generated', async importOriginal => {
 import style from '../src/shacket-style.json';
 import { describeOutfit, getGarment, outfitCombinations, outfitGarmentIds, outfitImage, outfitKey, outfitLabel,
   outfitMode, outfitOuter, outfitTuck, outfitUsesReference, shacketBottoms, shacketCombinations,
-  shacketInners, validOutfit, wardrobe } from '../src/wardrobe';
+  shacketInners, shacketOuters, validOutfit, wardrobe } from '../src/wardrobe';
 import { fashionDirections, fashionOutfit, fashionShirts } from '../src/fashion';
 import { fashionReview } from '../src/fashion-score';
 import { initialPreferences, loadPreferences, savePreferences } from '../src/storage';
@@ -70,7 +70,7 @@ describe('owned full-sleeve outerwear domain', () => {
   it('limits the first style to its currently owned smooth crews and five actual trousers', () => {
     expect(shacketInners().map(inner => inner.id)).toEqual(style.innerIds.filter(id => wardrobe.some(g => g.id === id)));
     expect(shacketBottoms().map(bottom => bottom.id)).toEqual(style.bottomIds);
-    expect(shacketCombinations()).toHaveLength(shacketInners().length * 5);
+    expect(shacketCombinations()).toHaveLength(shacketOuters().length * shacketInners().length * 5);
     expect(shacketCombinations().every(validOutfit)).toBe(true);
     expect(outfitCombinations().filter(outfit => outfit.outerId)).toEqual(shacketCombinations());
     for (const topId of ['brown-waffle', 'black-henley', 'grey-ribbed', 'white-half-sleeve', 'unowned-yellow-tee', look.outerId!]) {
@@ -87,7 +87,7 @@ describe('owned full-sleeve outerwear domain', () => {
   it('dispatches only exact generated assessments, without the old-cut warning or a fallback score', () => {
     const entry = onboardedEntries.find(candidate => candidate.garment.id === look.outerId)!;
     expect(Object.keys(entry.compositions)).toHaveLength(40);
-    for (const outfit of shacketCombinations()) {
+    for (const outfit of shacketCombinations().filter(outfit => outfit.outerId === look.outerId)) {
       expect(describeOutfit(outfit)).toMatchObject({ status: 'held', score: 0 });
       expect(fashionReview(outfit)).toMatchObject({ edition: 'valet-fashion-v19-shacket-fixture', reference: false });
       expect(fashionReview(outfit).scope).toContain('open untucked corduroy shacket');
@@ -127,7 +127,7 @@ describe('owned full-sleeve outerwear domain', () => {
       .toContain('Inner tucked / outer open, untucked');
     const coverage = outfitImageCoverage();
     expect(coverage.combinations.filter(candidate => candidate.outerId))
-      .toHaveLength(shacketInners().length * 5);
+      .toHaveLength(shacketOuters().length * shacketInners().length * 5);
     expect(coverage.inventory.garments).toBe(wardrobeCounts.garments);
     expect(coverage.summary).toMatchObject({
       garmentCombinations: wardrobeCounts.groups, styledPhotoTarget: wardrobeCounts.variants,

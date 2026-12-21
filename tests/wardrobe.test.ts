@@ -25,6 +25,35 @@ import { rateCombination } from '../src/life';
 import { photoTemplateFor } from '../src/outfit-template';
 import { compositionIdentity, wardrobeInsights } from '../src/wardrobe-insights';
 import { onboardedEntries } from '../src/onboarded-garments.generated';
+import { checkedColour } from '../src/checked-pattern';
+
+describe('checked open cotton outers', () => {
+  it('distinguishes dominant red checks from grey checks with fine red lines without colouring other garments', () => {
+    expect(checkedColour('grey-red-checked-shirt', 0, 10)).toBe('#79353d');
+    expect(checkedColour('grey-red-checked-shirt', 8, 8)).toBe('#dedbd5');
+    expect(checkedColour('grey-red-checked-shirt', 30, 30)).toBe('#282729');
+    expect(checkedColour('red-grey-checked-shacket', 8, 8)).toBe('#762e36');
+    expect(checkedColour('navy-corduroy-shacket', 8, 8)).toBeUndefined();
+  });
+  it('preserves ordered open-layer identities and distinct reviewed products for each registered checked piece', () => {
+    for (const id of ['red-grey-checked-shacket', 'grey-red-checked-shirt'].filter(id => wardrobe.some(g => g.id === id))) {
+      const looks = outfitCombinations().filter(look => look.outerId === id);
+      expect(looks).toHaveLength(40);
+      expect(new Set(looks.map(outfitKey)).size).toBe(40);
+      expect(getGarment(id)).toMatchObject({ category: 'outerwear', model: 'shacket', texture: 'checks', size: null });
+      for (const look of looks) {
+        expect(validOutfit(look)).toBe(true);
+        expect(outfitGarmentIds(look)).toEqual([look.topId, id, look.bottomId]);
+        expect(fashionReview(look).edition).toBe('valet-fashion-v22-checked-cotton-outers');
+        expect(outfitTuck(look)).toBeNull();
+        const recipe = boardForOutfit(look)!;
+        expect(photoTemplateFor(recipe).family).toBe('shacket-checks');
+        expect(photoTemplateFor(recipe).masks.outer).toContain('shacket-checks-');
+      }
+      expect(validOutfit({ topId: id, bottomId: 'black-cargos' })).toBe(false);
+    }
+  });
+});
 
 const baselineOutfit = (look: Parameters<typeof outfitGarmentIds>[0]) =>
   !outfitGarmentIds(look).some(id => onboardedEntries.some(entry => entry.garment.id === id));
@@ -324,13 +353,14 @@ describe('one garment combination with hem variants', () => {
     const bases = new Map<string, ReturnType<typeof photoTemplateFor>>();
     for (const recipe of outfitCatalogue().flatMap(group => group.variants)) {
       const base = photoTemplateFor(recipe);
-      bases.set(base.photo, base);
+      bases.set(`${base.photo}|${JSON.stringify(base.masks)}`, base);
       if (recipe.mode !== 'layered') expect(base.family).toContain(recipe.hem ?? 'tucked');
     }
     expect(new Set([...bases.values()].map(base => base.family))).toEqual(new Set([
       'full-tucked', 'full-untucked', 'henley-tucked', 'henley-untucked',
       'half-tucked', 'half-untucked', 'skater', 'skater-henley',
       ...(wardrobe.some(garment => garment.category === 'outerwear' && garment.model === 'shacket') ? ['shacket'] : []),
+      ...(wardrobe.some(garment => garment.category === 'outerwear' && garment.texture === 'checks') ? ['shacket-checks'] : []),
       ...(wardrobeCounts.hoodies ? ['hoodie-untucked'] : []),
     ]));
     for (const base of bases.values()) {

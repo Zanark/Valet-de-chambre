@@ -1,0 +1,16 @@
+{
+  "red-grey-checked-shacket": {
+    "color": "#762e36",
+    "family": "red",
+    "fit": "Oversized",
+    "feel": "Owner reports a slightly rough feel",
+    "palette": ["#762e36", "#beb9b2", "#282729", "#e0dcd2"]
+  },
+  "grey-red-checked-shirt": {
+    "color": "#888789",
+    "family": "grey",
+    "fit": "Regular",
+    "feel": "Owner reports a soft feel",
+    "palette": ["#888789", "#dedbd5", "#282729", "#79353d"]
+  }
+}

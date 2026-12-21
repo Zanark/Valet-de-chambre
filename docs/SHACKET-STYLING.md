@@ -8,6 +8,25 @@ over an oversized inner remain unknown.
 
 ## What informs this first edit
 
+### Later checked cotton additions
+
+The22December edit adds red-primary/grey-highlight oversized cotton checks
+and grey-primary/red-highlight regular-fit cotton checks. Slightly rough
+versus soft are the owner's tactile descriptions. Both single-pocket
+descriptions conflict with extra pockets in their listing views; generated
+products follow the text and Collection retains the discrepancy visibly.
+Sizes, actual dimensions and regular-shirt clearance remain unknown.
+
+Each has forty open arrangements with the same eight scoped crews/five
+bottoms. The regular casual shirt shares the open-layer role only; it is not
+renamed an oversized shacket and standalone/closed wear is not supported.
+Its checked preview reuses the navy walking photograph with garment masks,
+retaining the original oversized cut, surface and chest pockets. Visible
+limitations distinguish that interpretation from the garment-only product.
+Navy's original unmasked outer and exact private keys remain unchanged.
+The owner's later straight-fit confirmation for both plain denim pieces
+supersedes the original metadata uncertainty below, not the wider photo cut.
+
 [Reiss's overshirt guide](https://www.reiss.com/ch/en/the-guide/mens-overshirts)
 describes open overshirts with plain tees and jeans, including navy/white
 relationships. [MR PORTER's layering guide](https://www.mrporter.com/en-au/journal/fashion/how-to-layer-clothes-25105698)

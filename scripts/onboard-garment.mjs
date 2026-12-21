@@ -16,6 +16,14 @@ const fail = message => { throw new Error(message); };
 const idPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const hashPattern = /^[a-f0-9]{64}$/;
 const hoodieStyle = read(join(root, 'src/hoodie-style.json'));
+const checkedOvershirts = read(join(root, 'src/checked-overshirts.json'));
+function qualifiedShacket(garment) {
+  const checked = checkedOvershirts[garment.id];
+  return garment.category === 'outerwear' && garment.model === 'shacket' && garment.neckline === 'spread'
+    && (checked ? garment.texture === 'checks' && garment.color === checked.color && garment.family === checked.family
+      : garment.id === 'navy-corduroy-shacket' && garment.family === 'navy'
+        && garment.color === '#161827' && garment.texture === 'corduroy');
+}
 const hoodieColours = {
   'black-oversized-hoodie': ['#171719', 'black'],
   'pink-oversized-hoodie': ['#cb969b', 'pink'],
@@ -85,7 +93,7 @@ export function recipes(garment, owned) {
       && inner.model === 'long-sleeve' && !inner.texture && (inner.neckline ?? 'crew') === 'crew').map(inner => ({
       key: `${inner.id}--${bottom.id}--outer-${garment.id}`,
       outfit: { topId: inner.id, bottomId: bottom.id, outerId: garment.id },
-      hem: null, template: `shacket-${bottom.model === 'jeans' ? 'jeans' : 'cargo'}`,
+      hem: null, template: `shacket${checkedOvershirts[garment.id] ? '-checks' : ''}-${bottom.model === 'jeans' ? 'jeans' : 'cargo'}`,
       garmentIds: [inner.id, garment.id, bottom.id], smoothHenley: false,
     })));
   const looks = [];
@@ -136,8 +144,7 @@ export function validateManifest(manifest, owned) {
   const shacket = garment.model === 'shacket';
   const hoodie = garment.model === 'hoodie' || garment.model === 'cargo-jogger';
   if (!idPattern.test(garment.id) || (shacket
-    ? garment.category !== 'outerwear' || garment.id !== 'navy-corduroy-shacket' || garment.family !== 'navy' || garment.color !== '#161827'
-      || garment.texture !== 'corduroy' || garment.neckline !== 'spread'
+    ? !qualifiedShacket(garment)
     : hoodie ? !qualifiedHoodieConstruction(garment)
       : garment.category !== 'top' || !['long-sleeve', 'short-sleeve'].includes(garment.model))
     || !/^#[a-f0-9]{6}$/i.test(garment.color) || !['charcoal', 'white', 'sand', 'lilac', 'red', 'pink', 'brown', 'olive', 'grey', 'navy', 'blue', 'denim', 'black', 'maroon', 'green'].includes(garment.family)

@@ -7,6 +7,87 @@ This release chapter connects build output, hosting and evidence. You should be
 able to release a small inventory change without publishing private references
 or mistaking a green local build for a public website.
 
+## When the description and photograph disagree
+
+Two checked cotton additions reveal three different kinds of evidence.
+The owner supplies a red-primary **oversized shacket with a slightly rough
+feel** and a grey-primary **regular-fit casual shirt with a soft feel**.
+Both are described as100% cotton and single-pocket. The listing photographs
+instead show two chest pockets on red, and one chest plus two lower pockets
+on grey. A photograph cannot disprove a tactile report or establish which
+listing view matches the delivered item. Keep both statements attributed;
+do not quietly count extra pictured pockets as confirmed construction. [S131]
+
+The generated garment-only references follow the explicit one-pocket text.
+The Collection presents the two fits and owner-reported feels separately,
+alongside the unresolved listing discrepancy. Neither size nor actual sleeve
+clearance is inferred. The shared `shacket` model here means an **open-layer
+role**: this first edit does not implement buttoned/standalone shirt hems.
+That scope matters particularly for the regular shirt; it is not permission
+to rename it oversized or to claim every way of wearing it is supported.
+
+```mermaid
+flowchart TD
+  A[Owner facts and conflicting listing views] --> B[Distinct garment IDs and attributed limits]
+  B --> C[Garment-only products follow explicit description]
+  B --> D[Eight smooth inners and five scoped bottoms]
+  D --> E[Forty exact arrangements for each outer]
+  C --> F[Product boards and revisioned exports]
+  E --> F
+  E --> G[Patterned photograph with separate outer mask]
+  G --> H[Visible retained-base cut and pocket limits]
+```
+
+### A photograph is not the whole cache identity
+
+Navy corduroy deliberately leaves its outer unmasked. The checked pieces reuse
+the same photographic source with a new outer mask. Caching by photo and inner
+mask would return the navy preparation for a checked look. `draw()` therefore
+includes the outer-mask path in its prepared-base key; the template regression
+also distinguishes the complete mask set instead of collapsing both to one
+photo. The pattern palette is deterministic rendering, not automatic fashion
+scoring. Its checks preserve photographic shading, not exact woven placement,
+cut, pocket geometry or cloth drape. All eighty clothing judgments are authored
+separately, with regular-layer clearance explicitly uncertain. [S131]
+
+**Worked example.** White inner, red checked outer, black cargos becomes
+`white-tee--black-cargos--outer-red-grey-checked-shacket`. The ordered export
+is white/red/black, with no hem variant and no new dedicated editorial.
+Changing only the outer to grey changes its exact key, product, assessment
+and private rating identity, even though the reusable walking pose is shared.
+The preview still shows the oversized navy photo's two pockets; the adjacent
+limitation prevents that from masquerading as the single-pocket product.
+
+### Why the first browser comparison failed
+
+Preparation originally followed JSON mask order, top/bottom/outer. The browser
+followed top/outer/bottom. Those are equivalent only when masks never overlap.
+At the denim boundary346 pixels belonged to both bottom and outer; the first
+exact check reported980 channels outside the existing four-unit tolerance.
+Fixing the iteration order, rather than relaxing that test, makes both engines
+give trousers the same final precedence. The Python regression deliberately
+reverses dictionary insertion order and verifies identical output.
+Unmasked RGBA and alpha remain protected; a low mean error alone was not enough.
+
+<a id="q-checked-mask-order"></a>
+**Predict before reading the answer.** If the two masks become disjoint, does
+the first matching preview prove order no longer matters for every future
+garment? What changes if a later sleeve crosses the trouser mask?
+
+<a id="a-checked-mask-order"></a>
+**Answer.** No. Disjoint masks only remove the dependency for those particular
+inputs. A later overlapping mask revives the precedence boundary. Retain the
+named role order and the overlap regression, then compare actual browser
+pixels against the reviewed preparation again.
+[Return to the question](#q-checked-mask-order).
+
+**Changed-condition retry.** Suppose the owner later confirms two physical
+chest pockets. Correct that garment's fact/product and review its affected
+outputs; do not change another garment, overwrite old private keys or infer
+that a reused photo now establishes exact regular fit. A changed fact can
+require new authored reasoning without granting dedicated-image authority.
+This connects the evidence boundary to the exact-source release boundary below.
+
 ## Reuse a construction, not an ownership identity
 
 The next garment is a maroon oversized half sleeve. Its useful evidence is

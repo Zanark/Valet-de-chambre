@@ -607,7 +607,14 @@
       "issue": "https://github.com/Zanark/Valet-de-chambre/issues/88",
       "number": 88,
       "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhTogkg",
-      "bodyHash": "0a73afa9a9cdc1db5479fbfde151fcda83b84be88eb07fafa5a59db7a79c8683",
+      "bodyHash": "d053fa7c1420baeef6abbaec3e8d6305feb7a124cc300babf54f40393b5caff6",
+      "status": "In Progress"
+    },
+    "90_CHECKED_COTTON_OUTERS.todo": {
+      "issue": "https://github.com/Zanark/Valet-de-chambre/issues/89",
+      "number": 89,
+      "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhTpFLA",
+      "bodyHash": "c0d76e808345b327b2e67231da276762dc7af770c5ab7a881f81abde3479e4d8",
       "status": "In Progress"
     }
   },

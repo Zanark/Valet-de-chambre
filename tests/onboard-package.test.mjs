@@ -89,6 +89,33 @@ test('shacket admission requires the qualified navy corduroy spread-collar const
   }
 });
 
+test('checked cotton outers retain their own forty exact three-piece assessments and palette admission', () => {
+  const keys = new Set();
+  for (const id of ['red-grey-checked-shacket', 'grey-red-checked-shirt']) {
+    const value = JSON.parse(readFileSync(new URL(`../onboarding/requests/${id}/manifest.json`, import.meta.url), 'utf8'));
+    const current = inventory().filter(item => item.id !== id);
+    const expected = validateManifest(value, current);
+    assert.equal(expected.length, 40);
+    assert.equal(value.garment.texture, 'checks');
+    assert.equal(value.garment.size, null);
+    assert.match(value.garment.detail, /100% cotton/);
+    assert.match(value.garment.detail, /physical pocket layout remains unverified/);
+    for (const recipe of expected) {
+      assert(!keys.has(recipe.key));
+      keys.add(recipe.key);
+      assert.equal(recipe.outfit.outerId, id);
+      assert.equal(recipe.garmentIds[1], id);
+      assert.equal(recipe.hem, null);
+      assert.match(recipe.template, /^shacket-checks-/);
+      assert.equal(value.compositions[recipe.key].assessment.version, 'valet-fashion-v22-checked-cotton-outers');
+    }
+    for (const change of [{ color: '#ffffff' }, { texture: 'corduroy' }, { neckline: 'crew' }, { category: 'top' }]) {
+      assert.throws(() => validateManifest({ ...value, garment: { ...value.garment, ...change } }, current), /Unsupported/);
+    }
+  }
+  assert.equal(keys.size, 80);
+});
+
 test('mixed new sleeve constructions fail before integration instead of omitting cross-layer reviews', () => {
   const short = { manifest };
   const long = { manifest: { ...manifest, garment: { ...manifest.garment, model: 'long-sleeve' } } };
