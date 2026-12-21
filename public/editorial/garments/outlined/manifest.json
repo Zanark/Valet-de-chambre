@@ -206,6 +206,17 @@
       "sourceSHA256": "88e27057ff332f4d81a2bee6866f06c789e37d7ce9294e5bd546bffa09ef7b48",
       "method": "Reference-conditioned garment-only AI generation sha256:6f1f53961d629bd6b70a8459730e046061fcb91724d69d90651c0a6ecac89597 from three supplied commercial product views; locally extracted and aspect-preserving resized to transparent 600x800. Generated approximation, not an actual owned-garment photograph. No people or original reference photographs are in this public request.",
       "onboardingRequest": "onboarding/requests/deep-black-oversized-tee/manifest.json"
+    },
+    {
+      "id": "light-blue-long-sleeve",
+      "path": "light-blue-long-sleeve.webp",
+      "sha256": "3e6ec57f3c8720e5c6470a5c89e8ef0f26f3b4de98265a2a6d3e9b5ae4dcbc7b",
+      "width": 600,
+      "height": 800,
+      "source": "../transparent/light-blue-long-sleeve.webp",
+      "sourceSHA256": "f0b3316b6de6945adbb7ec5ba90053ad864f5e6967d017a55c2ea143c90153ac",
+      "method": "Colour-only derivative of the existing public-safe generated cloud-white smooth full-sleeve crew-neck product. Its alpha, silhouette, smooth knit shading and folds are preserved; locally recoloured to approximate light sky blue. Not a new AI generation, a worn-torso crop or a photograph of the actual owned garment. No private references or people included.",
+      "onboardingRequest": "onboarding/requests/light-blue-long-sleeve/manifest.json"
     }
   ],
   "review": {

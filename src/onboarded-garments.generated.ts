@@ -1641,5 +1641,895 @@ export const onboardedEntries: OnboardedEntry[] = [
         }
       }
     }
+  },
+  {
+    "garment": {
+      "id": "light-blue-long-sleeve",
+      "name": "Light blue smooth long sleeve",
+      "category": "top",
+      "color": "#9bc6dc",
+      "family": "blue",
+      "detail": "Light sky blue · Smooth uniform knit, not waffle or vertical ribs · Full sleeves · Round crew neck · Straight hem · Size and personal fit unknown",
+      "size": null,
+      "model": "long-sleeve",
+      "neckline": "crew"
+    },
+    "compositions": {
+      "light-blue-long-sleeve--blue-jeans": {
+        "recommendation": {
+          "title": "Light blue tucked / washed blue jeans",
+          "mood": "everyday",
+          "reason": "Pale blue above washed blue makes a soft tonal outfit, with the lighter smooth top leading over the medium-value denim; the hue repetition is intentional rather than a strong contrast. The tucked straight hem clarifies the waist against the trouser volume; actual fabric bulk and individual fit are not established. The plain crew neck and smooth uniform knit provide restraint, not waffle or ribbed detail. Metadata-led clothing judgment with approximate colour and construction, not a body, sizing or actual-wear assessment. Footwear, model accessories and background earn no points. This newly supported look remains outside the existing curated automatic edit; a photographic colour preview and an AI assessment do not supply a dedicated editorial or personal rating. Private outfit tools can still use the owner's actual saved ratings.",
+          "score": 0,
+          "status": "held",
+          "principle": "A pale cool-blue focal area balanced against the exact trouser",
+          "focalPoint": "The smooth light-blue upper half"
+        },
+        "assessment": {
+          "points": [
+            25,
+            15,
+            17,
+            11,
+            12
+          ],
+          "note": "Pale blue above washed blue makes a soft tonal outfit, with the lighter smooth top leading over the medium-value denim; the hue repetition is intentional rather than a strong contrast. The tucked straight hem clarifies the waist against the trouser volume; actual fabric bulk and individual fit are not established. The plain crew neck and smooth uniform knit provide restraint, not waffle or ribbed detail. Metadata-led clothing judgment with approximate colour and construction, not a body, sizing or actual-wear assessment. Footwear, model accessories and background earn no points.",
+          "version": "valet-fashion-v16-light-blue-long-sleeve",
+          "reviewed": "2026-12-21",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Bounded review of five owner-supplied commercial garment views: light-blue smooth full-sleeve crew neck and straight hem. Joined to current owned garment metadata and exact supported layer order. Size, fibre percentage, personal fit and calibrated dye unknown. No personal rating or new dedicated editorial."
+        }
+      },
+      "light-blue-long-sleeve--blue-jeans--untucked": {
+        "recommendation": {
+          "title": "Light blue untucked / washed blue jeans",
+          "mood": "everyday",
+          "reason": "Pale blue and washed denim repeat a cool, muted family. The free straight hem supports an easy casual outline, though similar hues and wide trousers can soften the waist boundary. The straight hem stays untucked; this is a regular full sleeve rather than an oversized short sleeve, and exact hem placement is unknown. The plain crew neck and smooth uniform knit provide restraint, not waffle or ribbed detail. Metadata-led clothing judgment with approximate colour and construction, not a body, sizing or actual-wear assessment. Footwear, model accessories and background earn no points. This newly supported look remains outside the existing curated automatic edit; a photographic colour preview and an AI assessment do not supply a dedicated editorial or personal rating. Private outfit tools can still use the owner's actual saved ratings.",
+          "score": 0,
+          "status": "held",
+          "principle": "A pale cool-blue focal area balanced against the exact trouser",
+          "focalPoint": "The smooth light-blue upper half"
+        },
+        "assessment": {
+          "points": [
+            25,
+            15,
+            16,
+            11,
+            12
+          ],
+          "note": "Pale blue and washed denim repeat a cool, muted family. The free straight hem supports an easy casual outline, though similar hues and wide trousers can soften the waist boundary. The straight hem stays untucked; this is a regular full sleeve rather than an oversized short sleeve, and exact hem placement is unknown. The plain crew neck and smooth uniform knit provide restraint, not waffle or ribbed detail. Metadata-led clothing judgment with approximate colour and construction, not a body, sizing or actual-wear assessment. Footwear, model accessories and background earn no points.",
+          "version": "valet-fashion-v16-light-blue-long-sleeve",
+          "reviewed": "2026-12-21",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Bounded review of five owner-supplied commercial garment views: light-blue smooth full-sleeve crew neck and straight hem. Joined to current owned garment metadata and exact supported layer order. Size, fibre percentage, personal fit and calibrated dye unknown. No personal rating or new dedicated editorial."
+        }
+      },
+      "light-blue-long-sleeve--blue-jeans--reference": {
+        "recommendation": {
+          "title": "Charcoal oversized half sleeve over light blue / washed blue jeans",
+          "mood": "everyday",
+          "reason": "Pale-blue sleeves frame a charcoal waffle torso while washed denim repeats the cooler blue below. The torso is the dark anchor, with sleeve contrast explaining the layer. The smooth full-sleeve inner is tucked beneath the free oversized short-sleeve outer. Layer bulk and sleeve lengths remain unknown. The outer conceals most of the new smooth crew-neck body; only the visible sleeves and any collar edge are credited. Metadata-led clothing judgment with approximate colour and construction, not a body, sizing or actual-wear assessment. Footwear, model accessories and background earn no points. This newly supported look remains outside the existing curated automatic edit; a photographic colour preview and an AI assessment do not supply a dedicated editorial or personal rating. Private outfit tools can still use the owner's actual saved ratings.",
+          "score": 0,
+          "status": "held",
+          "principle": "Visible sleeve hierarchy within an owned half-over-full layer",
+          "focalPoint": "The pale-blue sleeve frame and its relationship to the selected outer"
+        },
+        "assessment": {
+          "points": [
+            25,
+            17,
+            18,
+            12,
+            13
+          ],
+          "note": "Pale-blue sleeves frame a charcoal waffle torso while washed denim repeats the cooler blue below. The torso is the dark anchor, with sleeve contrast explaining the layer. The smooth full-sleeve inner is tucked beneath the free oversized short-sleeve outer. Layer bulk and sleeve lengths remain unknown. The outer conceals most of the new smooth crew-neck body; only the visible sleeves and any collar edge are credited. Metadata-led clothing judgment with approximate colour and construction, not a body, sizing or actual-wear assessment. Footwear, model accessories and background earn no points.",
+          "version": "valet-fashion-v16-light-blue-long-sleeve",
+          "reviewed": "2026-12-21",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Bounded review of five owner-supplied commercial garment views: light-blue smooth full-sleeve crew neck and straight hem. Joined to current owned garment metadata and exact supported layer order. Size, fibre percentage, personal fit and calibrated dye unknown. No personal rating or new dedicated editorial."
+        }
+      },
+      "light-blue-long-sleeve--blue-jeans--charcoal": {
+        "recommendation": {
+          "title": "Charcoal oversized half sleeve over light blue / washed blue jeans",
+          "mood": "everyday",
+          "reason": "Pale-blue sleeves frame a charcoal waffle torso while washed denim repeats the cooler blue below. The torso is the dark anchor, with sleeve contrast explaining the layer. The smooth full-sleeve inner is tucked beneath the free oversized short-sleeve outer. Layer bulk and sleeve lengths remain unknown. The outer conceals most of the new smooth crew-neck body; only the visible sleeves and any collar edge are credited. Metadata-led clothing judgment with approximate colour and construction, not a body, sizing or actual-wear assessment. Footwear, model accessories and background earn no points. This newly supported look remains outside the existing curated automatic edit; a photographic colour preview and an AI assessment do not supply a dedicated editorial or personal rating. Private outfit tools can still use the owner's actual saved ratings.",
+          "score": 0,
+          "status": "held",
+          "principle": "Visible sleeve hierarchy within an owned half-over-full layer",
+          "focalPoint": "The pale-blue sleeve frame and its relationship to the selected outer"
+        },
+        "assessment": {
+          "points": [
+            25,
+            17,
+            18,
+            12,
+            13
+          ],
+          "note": "Pale-blue sleeves frame a charcoal waffle torso while washed denim repeats the cooler blue below. The torso is the dark anchor, with sleeve contrast explaining the layer. The smooth full-sleeve inner is tucked beneath the free oversized short-sleeve outer. Layer bulk and sleeve lengths remain unknown. The outer conceals most of the new smooth crew-neck body; only the visible sleeves and any collar edge are credited. Metadata-led clothing judgment with approximate colour and construction, not a body, sizing or actual-wear assessment. Footwear, model accessories and background earn no points.",
+          "version": "valet-fashion-v16-light-blue-long-sleeve",
+          "reviewed": "2026-12-21",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Bounded review of five owner-supplied commercial garment views: light-blue smooth full-sleeve crew neck and straight hem. Joined to current owned garment metadata and exact supported layer order. Size, fibre percentage, personal fit and calibrated dye unknown. No personal rating or new dedicated editorial."
+        }
+      },
+      "light-blue-long-sleeve--blue-jeans--warm-sand": {
+        "recommendation": {
+          "title": "Warm sand oversized half sleeve over light blue / washed blue jeans",
+          "mood": "everyday",
+          "reason": "Warm peach-sand waffle sits between pale-blue sleeves and washed-blue trousers. The warm torso is a readable focus, but medium-to-light values make this gentler than the black-cargo alternative. The smooth full-sleeve inner is tucked beneath the free oversized short-sleeve outer. Layer bulk and sleeve lengths remain unknown. The outer conceals most of the new smooth crew-neck body; only the visible sleeves and any collar edge are credited. Metadata-led clothing judgment with approximate colour and construction, not a body, sizing or actual-wear assessment. Footwear, model accessories and background earn no points. This newly supported look remains outside the existing curated automatic edit; a photographic colour preview and an AI assessment do not supply a dedicated editorial or personal rating. Private outfit tools can still use the owner's actual saved ratings.",
+          "score": 0,
+          "status": "held",
+          "principle": "Visible sleeve hierarchy within an owned half-over-full layer",
+          "focalPoint": "The pale-blue sleeve frame and its relationship to the selected outer"
+        },
+        "assessment": {
+          "points": [
+            26,
+            16,
+            18,
+            12,
+            13
+          ],
+          "note": "Warm peach-sand waffle sits between pale-blue sleeves and washed-blue trousers. The warm torso is a readable focus, but medium-to-light values make this gentler than the black-cargo alternative. The smooth full-sleeve inner is tucked beneath the free oversized short-sleeve outer. Layer bulk and sleeve lengths remain unknown. The outer conceals most of the new smooth crew-neck body; only the visible sleeves and any collar edge are credited. Metadata-led clothing judgment with approximate colour and construction, not a body, sizing or actual-wear assessment. Footwear, model accessories and background earn no points.",
+          "version": "valet-fashion-v16-light-blue-long-sleeve",
+          "reviewed": "2026-12-21",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Bounded review of five owner-supplied commercial garment views: light-blue smooth full-sleeve crew neck and straight hem. Joined to current owned garment metadata and exact supported layer order. Size, fibre percentage, personal fit and calibrated dye unknown. No personal rating or new dedicated editorial."
+        }
+      },
+      "light-blue-long-sleeve--blue-jeans--navy-blue": {
+        "recommendation": {
+          "title": "Dusky blue oversized half sleeve over light blue / washed blue jeans",
+          "mood": "everyday",
+          "reason": "Dusky-blue torso, pale-blue sleeves and washed-blue denim make three intentional blue depths. The sleeves are clearly lightest, although related mid-blues can merge in uncalibrated lighting. The smooth full-sleeve inner is tucked beneath the free oversized short-sleeve outer. Layer bulk and sleeve lengths remain unknown. The outer conceals most of the new smooth crew-neck body; only the visible sleeves and any collar edge are credited. Metadata-led clothing judgment with approximate colour and construction, not a body, sizing or actual-wear assessment. Footwear, model accessories and background earn no points. This newly supported look remains outside the existing curated automatic edit; a photographic colour preview and an AI assessment do not supply a dedicated editorial or personal rating. Private outfit tools can still use the owner's actual saved ratings.",
+          "score": 0,
+          "status": "held",
+          "principle": "Visible sleeve hierarchy within an owned half-over-full layer",
+          "focalPoint": "The pale-blue sleeve frame and its relationship to the selected outer"
+        },
+        "assessment": {
+          "points": [
+            25,
+            16,
+            18,
+            11,
+            12
+          ],
+          "note": "Dusky-blue torso, pale-blue sleeves and washed-blue denim make three intentional blue depths. The sleeves are clearly lightest, although related mid-blues can merge in uncalibrated lighting. The smooth full-sleeve inner is tucked beneath the free oversized short-sleeve outer. Layer bulk and sleeve lengths remain unknown. The outer conceals most of the new smooth crew-neck body; only the visible sleeves and any collar edge are credited. Metadata-led clothing judgment with approximate colour and construction, not a body, sizing or actual-wear assessment. Footwear, model accessories and background earn no points.",
+          "version": "valet-fashion-v16-light-blue-long-sleeve",
+          "reviewed": "2026-12-21",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Bounded review of five owner-supplied commercial garment views: light-blue smooth full-sleeve crew neck and straight hem. Joined to current owned garment metadata and exact supported layer order. Size, fibre percentage, personal fit and calibrated dye unknown. No personal rating or new dedicated editorial."
+        }
+      },
+      "light-blue-long-sleeve--blue-jeans--owned-deep-black-oversized-tee": {
+        "recommendation": {
+          "title": "Deep black oversized waffle T-shirt over light blue / washed blue jeans",
+          "mood": "everyday",
+          "reason": "Deep-black waffle frames pale-blue sleeves over washed denim. Repeated blue connects sleeves and trousers, while the black torso and fine waffle make a definite focal structure. The smooth full-sleeve inner is tucked beneath the free oversized short-sleeve outer. Layer bulk and sleeve lengths remain unknown. The outer conceals most of the new smooth crew-neck body; only the visible sleeves and any collar edge are credited. Metadata-led clothing judgment with approximate colour and construction, not a body, sizing or actual-wear assessment. Footwear, model accessories and background earn no points. This newly supported look remains outside the existing curated automatic edit; a photographic colour preview and an AI assessment do not supply a dedicated editorial or personal rating. Private outfit tools can still use the owner's actual saved ratings.",
+          "score": 0,
+          "status": "held",
+          "principle": "Visible sleeve hierarchy within an owned half-over-full layer",
+          "focalPoint": "The pale-blue sleeve frame and its relationship to the selected outer"
+        },
+        "assessment": {
+          "points": [
+            26,
+            18,
+            18,
+            13,
+            13
+          ],
+          "note": "Deep-black waffle frames pale-blue sleeves over washed denim. Repeated blue connects sleeves and trousers, while the black torso and fine waffle make a definite focal structure. The smooth full-sleeve inner is tucked beneath the free oversized short-sleeve outer. Layer bulk and sleeve lengths remain unknown. The outer conceals most of the new smooth crew-neck body; only the visible sleeves and any collar edge are credited. Metadata-led clothing judgment with approximate colour and construction, not a body, sizing or actual-wear assessment. Footwear, model accessories and background earn no points.",
+          "version": "valet-fashion-v16-light-blue-long-sleeve",
+          "reviewed": "2026-12-21",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Bounded review of five owner-supplied commercial garment views: light-blue smooth full-sleeve crew neck and straight hem. Joined to current owned garment metadata and exact supported layer order. Size, fibre percentage, personal fit and calibrated dye unknown. No personal rating or new dedicated editorial."
+        }
+      },
+      "light-blue-long-sleeve--black-cargos": {
+        "recommendation": {
+          "title": "Light blue tucked / black cargos",
+          "mood": "minimal",
+          "reason": "Black utility trousers clearly frame the pale cool-blue top. The pockets add casual structure while the single coloured upper half remains the focus. The tucked straight hem clarifies the waist against the trouser volume; actual fabric bulk and individual fit are not established. The plain crew neck and smooth uniform knit provide restraint, not waffle or ribbed detail. Metadata-led clothing judgment with approximate colour and construction, not a body, sizing or actual-wear assessment. Footwear, model accessories and background earn no points. This newly supported look remains outside the existing curated automatic edit; a photographic colour preview and an AI assessment do not supply a dedicated editorial or personal rating. Private outfit tools can still use the owner's actual saved ratings.",
+          "score": 0,
+          "status": "held",
+          "principle": "A pale cool-blue focal area balanced against the exact trouser",
+          "focalPoint": "The smooth light-blue upper half"
+        },
+        "assessment": {
+          "points": [
+            27,
+            18,
+            18,
+            11,
+            13
+          ],
+          "note": "Black utility trousers clearly frame the pale cool-blue top. The pockets add casual structure while the single coloured upper half remains the focus. The tucked straight hem clarifies the waist against the trouser volume; actual fabric bulk and individual fit are not established. The plain crew neck and smooth uniform knit provide restraint, not waffle or ribbed detail. Metadata-led clothing judgment with approximate colour and construction, not a body, sizing or actual-wear assessment. Footwear, model accessories and background earn no points.",
+          "version": "valet-fashion-v16-light-blue-long-sleeve",
+          "reviewed": "2026-12-21",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Bounded review of five owner-supplied commercial garment views: light-blue smooth full-sleeve crew neck and straight hem. Joined to current owned garment metadata and exact supported layer order. Size, fibre percentage, personal fit and calibrated dye unknown. No personal rating or new dedicated editorial."
+        }
+      },
+      "light-blue-long-sleeve--black-cargos--untucked": {
+        "recommendation": {
+          "title": "Light blue untucked / black cargos",
+          "mood": "minimal",
+          "reason": "Pale blue stays distinct against black cargos even with the straight hem left free. Cargo structure balances the plain top; unknown shirt length limits any claim about the final proportions. The straight hem stays untucked; this is a regular full sleeve rather than an oversized short sleeve, and exact hem placement is unknown. The plain crew neck and smooth uniform knit provide restraint, not waffle or ribbed detail. Metadata-led clothing judgment with approximate colour and construction, not a body, sizing or actual-wear assessment. Footwear, model accessories and background earn no points. This newly supported look remains outside the existing curated automatic edit; a photographic colour preview and an AI assessment do not supply a dedicated editorial or personal rating. Private outfit tools can still use the owner's actual saved ratings.",
+          "score": 0,
+          "status": "held",
+          "principle": "A pale cool-blue focal area balanced against the exact trouser",
+          "focalPoint": "The smooth light-blue upper half"
+        },
+        "assessment": {
+          "points": [
+            27,
+            18,
+            17,
+            11,
+            13
+          ],
+          "note": "Pale blue stays distinct against black cargos even with the straight hem left free. Cargo structure balances the plain top; unknown shirt length limits any claim about the final proportions. The straight hem stays untucked; this is a regular full sleeve rather than an oversized short sleeve, and exact hem placement is unknown. The plain crew neck and smooth uniform knit provide restraint, not waffle or ribbed detail. Metadata-led clothing judgment with approximate colour and construction, not a body, sizing or actual-wear assessment. Footwear, model accessories and background earn no points.",
+          "version": "valet-fashion-v16-light-blue-long-sleeve",
+          "reviewed": "2026-12-21",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Bounded review of five owner-supplied commercial garment views: light-blue smooth full-sleeve crew neck and straight hem. Joined to current owned garment metadata and exact supported layer order. Size, fibre percentage, personal fit and calibrated dye unknown. No personal rating or new dedicated editorial."
+        }
+      },
+      "light-blue-long-sleeve--black-cargos--reference": {
+        "recommendation": {
+          "title": "Charcoal oversized half sleeve over light blue / black cargos",
+          "mood": "everyday",
+          "reason": "Charcoal waffle and black cargos form a close dark column, broken deliberately by the light-blue smooth sleeves. Waffle against smooth knit supplies local surface separation. The smooth full-sleeve inner is tucked beneath the free oversized short-sleeve outer. Layer bulk and sleeve lengths remain unknown. The outer conceals most of the new smooth crew-neck body; only the visible sleeves and any collar edge are credited. Metadata-led clothing judgment with approximate colour and construction, not a body, sizing or actual-wear assessment. Footwear, model accessories and background earn no points. This newly supported look remains outside the existing curated automatic edit; a photographic colour preview and an AI assessment do not supply a dedicated editorial or personal rating. Private outfit tools can still use the owner's actual saved ratings.",
+          "score": 0,
+          "status": "held",
+          "principle": "Visible sleeve hierarchy within an owned half-over-full layer",
+          "focalPoint": "The pale-blue sleeve frame and its relationship to the selected outer"
+        },
+        "assessment": {
+          "points": [
+            25,
+            17,
+            18,
+            12,
+            13
+          ],
+          "note": "Charcoal waffle and black cargos form a close dark column, broken deliberately by the light-blue smooth sleeves. Waffle against smooth knit supplies local surface separation. The smooth full-sleeve inner is tucked beneath the free oversized short-sleeve outer. Layer bulk and sleeve lengths remain unknown. The outer conceals most of the new smooth crew-neck body; only the visible sleeves and any collar edge are credited. Metadata-led clothing judgment with approximate colour and construction, not a body, sizing or actual-wear assessment. Footwear, model accessories and background earn no points.",
+          "version": "valet-fashion-v16-light-blue-long-sleeve",
+          "reviewed": "2026-12-21",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Bounded review of five owner-supplied commercial garment views: light-blue smooth full-sleeve crew neck and straight hem. Joined to current owned garment metadata and exact supported layer order. Size, fibre percentage, personal fit and calibrated dye unknown. No personal rating or new dedicated editorial."
+        }
+      },
+      "light-blue-long-sleeve--black-cargos--charcoal": {
+        "recommendation": {
+          "title": "Charcoal oversized half sleeve over light blue / black cargos",
+          "mood": "everyday",
+          "reason": "Charcoal waffle and black cargos form a close dark column, broken deliberately by the light-blue smooth sleeves. Waffle against smooth knit supplies local surface separation. The smooth full-sleeve inner is tucked beneath the free oversized short-sleeve outer. Layer bulk and sleeve lengths remain unknown. The outer conceals most of the new smooth crew-neck body; only the visible sleeves and any collar edge are credited. Metadata-led clothing judgment with approximate colour and construction, not a body, sizing or actual-wear assessment. Footwear, model accessories and background earn no points. This newly supported look remains outside the existing curated automatic edit; a photographic colour preview and an AI assessment do not supply a dedicated editorial or personal rating. Private outfit tools can still use the owner's actual saved ratings.",
+          "score": 0,
+          "status": "held",
+          "principle": "Visible sleeve hierarchy within an owned half-over-full layer",
+          "focalPoint": "The pale-blue sleeve frame and its relationship to the selected outer"
+        },
+        "assessment": {
+          "points": [
+            25,
+            17,
+            18,
+            12,
+            13
+          ],
+          "note": "Charcoal waffle and black cargos form a close dark column, broken deliberately by the light-blue smooth sleeves. Waffle against smooth knit supplies local surface separation. The smooth full-sleeve inner is tucked beneath the free oversized short-sleeve outer. Layer bulk and sleeve lengths remain unknown. The outer conceals most of the new smooth crew-neck body; only the visible sleeves and any collar edge are credited. Metadata-led clothing judgment with approximate colour and construction, not a body, sizing or actual-wear assessment. Footwear, model accessories and background earn no points.",
+          "version": "valet-fashion-v16-light-blue-long-sleeve",
+          "reviewed": "2026-12-21",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Bounded review of five owner-supplied commercial garment views: light-blue smooth full-sleeve crew neck and straight hem. Joined to current owned garment metadata and exact supported layer order. Size, fibre percentage, personal fit and calibrated dye unknown. No personal rating or new dedicated editorial."
+        }
+      },
+      "light-blue-long-sleeve--black-cargos--warm-sand": {
+        "recommendation": {
+          "title": "Warm sand oversized half sleeve over light blue / black cargos",
+          "mood": "everyday",
+          "reason": "Warm sand and pale-blue sleeves make a restrained temperature contrast above black cargos. The dark base grounds both lighter colours and lets the waffle torso lead. The smooth full-sleeve inner is tucked beneath the free oversized short-sleeve outer. Layer bulk and sleeve lengths remain unknown. The outer conceals most of the new smooth crew-neck body; only the visible sleeves and any collar edge are credited. Metadata-led clothing judgment with approximate colour and construction, not a body, sizing or actual-wear assessment. Footwear, model accessories and background earn no points. This newly supported look remains outside the existing curated automatic edit; a photographic colour preview and an AI assessment do not supply a dedicated editorial or personal rating. Private outfit tools can still use the owner's actual saved ratings.",
+          "score": 0,
+          "status": "held",
+          "principle": "Visible sleeve hierarchy within an owned half-over-full layer",
+          "focalPoint": "The pale-blue sleeve frame and its relationship to the selected outer"
+        },
+        "assessment": {
+          "points": [
+            27,
+            18,
+            18,
+            12,
+            13
+          ],
+          "note": "Warm sand and pale-blue sleeves make a restrained temperature contrast above black cargos. The dark base grounds both lighter colours and lets the waffle torso lead. The smooth full-sleeve inner is tucked beneath the free oversized short-sleeve outer. Layer bulk and sleeve lengths remain unknown. The outer conceals most of the new smooth crew-neck body; only the visible sleeves and any collar edge are credited. Metadata-led clothing judgment with approximate colour and construction, not a body, sizing or actual-wear assessment. Footwear, model accessories and background earn no points.",
+          "version": "valet-fashion-v16-light-blue-long-sleeve",
+          "reviewed": "2026-12-21",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Bounded review of five owner-supplied commercial garment views: light-blue smooth full-sleeve crew neck and straight hem. Joined to current owned garment metadata and exact supported layer order. Size, fibre percentage, personal fit and calibrated dye unknown. No personal rating or new dedicated editorial."
+        }
+      },
+      "light-blue-long-sleeve--black-cargos--navy-blue": {
+        "recommendation": {
+          "title": "Dusky blue oversized half sleeve over light blue / black cargos",
+          "mood": "everyday",
+          "reason": "Black cargos ground a dusky-blue torso framed by light-blue sleeves. A clear light sleeve band explains the otherwise close dark torso-and-trouser values. The smooth full-sleeve inner is tucked beneath the free oversized short-sleeve outer. Layer bulk and sleeve lengths remain unknown. The outer conceals most of the new smooth crew-neck body; only the visible sleeves and any collar edge are credited. Metadata-led clothing judgment with approximate colour and construction, not a body, sizing or actual-wear assessment. Footwear, model accessories and background earn no points. This newly supported look remains outside the existing curated automatic edit; a photographic colour preview and an AI assessment do not supply a dedicated editorial or personal rating. Private outfit tools can still use the owner's actual saved ratings.",
+          "score": 0,
+          "status": "held",
+          "principle": "Visible sleeve hierarchy within an owned half-over-full layer",
+          "focalPoint": "The pale-blue sleeve frame and its relationship to the selected outer"
+        },
+        "assessment": {
+          "points": [
+            26,
+            18,
+            18,
+            11,
+            13
+          ],
+          "note": "Black cargos ground a dusky-blue torso framed by light-blue sleeves. A clear light sleeve band explains the otherwise close dark torso-and-trouser values. The smooth full-sleeve inner is tucked beneath the free oversized short-sleeve outer. Layer bulk and sleeve lengths remain unknown. The outer conceals most of the new smooth crew-neck body; only the visible sleeves and any collar edge are credited. Metadata-led clothing judgment with approximate colour and construction, not a body, sizing or actual-wear assessment. Footwear, model accessories and background earn no points.",
+          "version": "valet-fashion-v16-light-blue-long-sleeve",
+          "reviewed": "2026-12-21",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Bounded review of five owner-supplied commercial garment views: light-blue smooth full-sleeve crew neck and straight hem. Joined to current owned garment metadata and exact supported layer order. Size, fibre percentage, personal fit and calibrated dye unknown. No personal rating or new dedicated editorial."
+        }
+      },
+      "light-blue-long-sleeve--black-cargos--owned-deep-black-oversized-tee": {
+        "recommendation": {
+          "title": "Deep black oversized waffle T-shirt over light blue / black cargos",
+          "mood": "everyday",
+          "reason": "Black waffle and black cargos make a dark column with pale-blue sleeves as the deliberate colour break. Waffle and utility details distinguish the dark surfaces rather than adding automatic texture points. The smooth full-sleeve inner is tucked beneath the free oversized short-sleeve outer. Layer bulk and sleeve lengths remain unknown. The outer conceals most of the new smooth crew-neck body; only the visible sleeves and any collar edge are credited. Metadata-led clothing judgment with approximate colour and construction, not a body, sizing or actual-wear assessment. Footwear, model accessories and background earn no points. This newly supported look remains outside the existing curated automatic edit; a photographic colour preview and an AI assessment do not supply a dedicated editorial or personal rating. Private outfit tools can still use the owner's actual saved ratings.",
+          "score": 0,
+          "status": "held",
+          "principle": "Visible sleeve hierarchy within an owned half-over-full layer",
+          "focalPoint": "The pale-blue sleeve frame and its relationship to the selected outer"
+        },
+        "assessment": {
+          "points": [
+            26,
+            18,
+            18,
+            13,
+            13
+          ],
+          "note": "Black waffle and black cargos make a dark column with pale-blue sleeves as the deliberate colour break. Waffle and utility details distinguish the dark surfaces rather than adding automatic texture points. The smooth full-sleeve inner is tucked beneath the free oversized short-sleeve outer. Layer bulk and sleeve lengths remain unknown. The outer conceals most of the new smooth crew-neck body; only the visible sleeves and any collar edge are credited. Metadata-led clothing judgment with approximate colour and construction, not a body, sizing or actual-wear assessment. Footwear, model accessories and background earn no points.",
+          "version": "valet-fashion-v16-light-blue-long-sleeve",
+          "reviewed": "2026-12-21",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Bounded review of five owner-supplied commercial garment views: light-blue smooth full-sleeve crew neck and straight hem. Joined to current owned garment metadata and exact supported layer order. Size, fibre percentage, personal fit and calibrated dye unknown. No personal rating or new dedicated editorial."
+        }
+      },
+      "light-blue-long-sleeve--deep-charcoal-cargos": {
+        "recommendation": {
+          "title": "Light blue tucked / deep-charcoal cargos",
+          "mood": "minimal",
+          "reason": "Deep charcoal anchors the pale sky-blue top without the starkest black-white contrast. Smooth cloth and cargo detail keep the restrained palette legible. The tucked straight hem clarifies the waist against the trouser volume; actual fabric bulk and individual fit are not established. The plain crew neck and smooth uniform knit provide restraint, not waffle or ribbed detail. Metadata-led clothing judgment with approximate colour and construction, not a body, sizing or actual-wear assessment. Footwear, model accessories and background earn no points. This newly supported look remains outside the existing curated automatic edit; a photographic colour preview and an AI assessment do not supply a dedicated editorial or personal rating. Private outfit tools can still use the owner's actual saved ratings.",
+          "score": 0,
+          "status": "held",
+          "principle": "A pale cool-blue focal area balanced against the exact trouser",
+          "focalPoint": "The smooth light-blue upper half"
+        },
+        "assessment": {
+          "points": [
+            26,
+            17,
+            18,
+            11,
+            13
+          ],
+          "note": "Deep charcoal anchors the pale sky-blue top without the starkest black-white contrast. Smooth cloth and cargo detail keep the restrained palette legible. The tucked straight hem clarifies the waist against the trouser volume; actual fabric bulk and individual fit are not established. The plain crew neck and smooth uniform knit provide restraint, not waffle or ribbed detail. Metadata-led clothing judgment with approximate colour and construction, not a body, sizing or actual-wear assessment. Footwear, model accessories and background earn no points.",
+          "version": "valet-fashion-v16-light-blue-long-sleeve",
+          "reviewed": "2026-12-21",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Bounded review of five owner-supplied commercial garment views: light-blue smooth full-sleeve crew neck and straight hem. Joined to current owned garment metadata and exact supported layer order. Size, fibre percentage, personal fit and calibrated dye unknown. No personal rating or new dedicated editorial."
+        }
+      },
+      "light-blue-long-sleeve--deep-charcoal-cargos--untucked": {
+        "recommendation": {
+          "title": "Light blue untucked / deep-charcoal cargos",
+          "mood": "minimal",
+          "reason": "Deep-charcoal cargos give the pale blue a quiet dark anchor. An untucked smooth top keeps the direction relaxed rather than crisp; its actual hem length is unknown. The straight hem stays untucked; this is a regular full sleeve rather than an oversized short sleeve, and exact hem placement is unknown. The plain crew neck and smooth uniform knit provide restraint, not waffle or ribbed detail. Metadata-led clothing judgment with approximate colour and construction, not a body, sizing or actual-wear assessment. Footwear, model accessories and background earn no points. This newly supported look remains outside the existing curated automatic edit; a photographic colour preview and an AI assessment do not supply a dedicated editorial or personal rating. Private outfit tools can still use the owner's actual saved ratings.",
+          "score": 0,
+          "status": "held",
+          "principle": "A pale cool-blue focal area balanced against the exact trouser",
+          "focalPoint": "The smooth light-blue upper half"
+        },
+        "assessment": {
+          "points": [
+            26,
+            17,
+            17,
+            11,
+            13
+          ],
+          "note": "Deep-charcoal cargos give the pale blue a quiet dark anchor. An untucked smooth top keeps the direction relaxed rather than crisp; its actual hem length is unknown. The straight hem stays untucked; this is a regular full sleeve rather than an oversized short sleeve, and exact hem placement is unknown. The plain crew neck and smooth uniform knit provide restraint, not waffle or ribbed detail. Metadata-led clothing judgment with approximate colour and construction, not a body, sizing or actual-wear assessment. Footwear, model accessories and background earn no points.",
+          "version": "valet-fashion-v16-light-blue-long-sleeve",
+          "reviewed": "2026-12-21",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Bounded review of five owner-supplied commercial garment views: light-blue smooth full-sleeve crew neck and straight hem. Joined to current owned garment metadata and exact supported layer order. Size, fibre percentage, personal fit and calibrated dye unknown. No personal rating or new dedicated editorial."
+        }
+      },
+      "light-blue-long-sleeve--deep-charcoal-cargos--reference": {
+        "recommendation": {
+          "title": "Charcoal oversized half sleeve over light blue / deep-charcoal cargos",
+          "mood": "everyday",
+          "reason": "Charcoal torso and deep-charcoal cargos are intentionally close in depth; the pale-blue sleeves must carry the focal hierarchy. It is coherent but quieter through the centre than a light-trouser version. The smooth full-sleeve inner is tucked beneath the free oversized short-sleeve outer. Layer bulk and sleeve lengths remain unknown. The outer conceals most of the new smooth crew-neck body; only the visible sleeves and any collar edge are credited. Metadata-led clothing judgment with approximate colour and construction, not a body, sizing or actual-wear assessment. Footwear, model accessories and background earn no points. This newly supported look remains outside the existing curated automatic edit; a photographic colour preview and an AI assessment do not supply a dedicated editorial or personal rating. Private outfit tools can still use the owner's actual saved ratings.",
+          "score": 0,
+          "status": "held",
+          "principle": "Visible sleeve hierarchy within an owned half-over-full layer",
+          "focalPoint": "The pale-blue sleeve frame and its relationship to the selected outer"
+        },
+        "assessment": {
+          "points": [
+            24,
+            16,
+            18,
+            12,
+            12
+          ],
+          "note": "Charcoal torso and deep-charcoal cargos are intentionally close in depth; the pale-blue sleeves must carry the focal hierarchy. It is coherent but quieter through the centre than a light-trouser version. The smooth full-sleeve inner is tucked beneath the free oversized short-sleeve outer. Layer bulk and sleeve lengths remain unknown. The outer conceals most of the new smooth crew-neck body; only the visible sleeves and any collar edge are credited. Metadata-led clothing judgment with approximate colour and construction, not a body, sizing or actual-wear assessment. Footwear, model accessories and background earn no points.",
+          "version": "valet-fashion-v16-light-blue-long-sleeve",
+          "reviewed": "2026-12-21",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Bounded review of five owner-supplied commercial garment views: light-blue smooth full-sleeve crew neck and straight hem. Joined to current owned garment metadata and exact supported layer order. Size, fibre percentage, personal fit and calibrated dye unknown. No personal rating or new dedicated editorial."
+        }
+      },
+      "light-blue-long-sleeve--deep-charcoal-cargos--charcoal": {
+        "recommendation": {
+          "title": "Charcoal oversized half sleeve over light blue / deep-charcoal cargos",
+          "mood": "everyday",
+          "reason": "Charcoal torso and deep-charcoal cargos are intentionally close in depth; the pale-blue sleeves must carry the focal hierarchy. It is coherent but quieter through the centre than a light-trouser version. The smooth full-sleeve inner is tucked beneath the free oversized short-sleeve outer. Layer bulk and sleeve lengths remain unknown. The outer conceals most of the new smooth crew-neck body; only the visible sleeves and any collar edge are credited. Metadata-led clothing judgment with approximate colour and construction, not a body, sizing or actual-wear assessment. Footwear, model accessories and background earn no points. This newly supported look remains outside the existing curated automatic edit; a photographic colour preview and an AI assessment do not supply a dedicated editorial or personal rating. Private outfit tools can still use the owner's actual saved ratings.",
+          "score": 0,
+          "status": "held",
+          "principle": "Visible sleeve hierarchy within an owned half-over-full layer",
+          "focalPoint": "The pale-blue sleeve frame and its relationship to the selected outer"
+        },
+        "assessment": {
+          "points": [
+            24,
+            16,
+            18,
+            12,
+            12
+          ],
+          "note": "Charcoal torso and deep-charcoal cargos are intentionally close in depth; the pale-blue sleeves must carry the focal hierarchy. It is coherent but quieter through the centre than a light-trouser version. The smooth full-sleeve inner is tucked beneath the free oversized short-sleeve outer. Layer bulk and sleeve lengths remain unknown. The outer conceals most of the new smooth crew-neck body; only the visible sleeves and any collar edge are credited. Metadata-led clothing judgment with approximate colour and construction, not a body, sizing or actual-wear assessment. Footwear, model accessories and background earn no points.",
+          "version": "valet-fashion-v16-light-blue-long-sleeve",
+          "reviewed": "2026-12-21",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Bounded review of five owner-supplied commercial garment views: light-blue smooth full-sleeve crew neck and straight hem. Joined to current owned garment metadata and exact supported layer order. Size, fibre percentage, personal fit and calibrated dye unknown. No personal rating or new dedicated editorial."
+        }
+      },
+      "light-blue-long-sleeve--deep-charcoal-cargos--warm-sand": {
+        "recommendation": {
+          "title": "Warm sand oversized half sleeve over light blue / deep-charcoal cargos",
+          "mood": "everyday",
+          "reason": "Deep-charcoal cargos anchor warm-sand waffle and pale-blue smooth sleeves. The coloured upper zones remain distinct without making the lower half another competing accent. The smooth full-sleeve inner is tucked beneath the free oversized short-sleeve outer. Layer bulk and sleeve lengths remain unknown. The outer conceals most of the new smooth crew-neck body; only the visible sleeves and any collar edge are credited. Metadata-led clothing judgment with approximate colour and construction, not a body, sizing or actual-wear assessment. Footwear, model accessories and background earn no points. This newly supported look remains outside the existing curated automatic edit; a photographic colour preview and an AI assessment do not supply a dedicated editorial or personal rating. Private outfit tools can still use the owner's actual saved ratings.",
+          "score": 0,
+          "status": "held",
+          "principle": "Visible sleeve hierarchy within an owned half-over-full layer",
+          "focalPoint": "The pale-blue sleeve frame and its relationship to the selected outer"
+        },
+        "assessment": {
+          "points": [
+            26,
+            17,
+            18,
+            12,
+            13
+          ],
+          "note": "Deep-charcoal cargos anchor warm-sand waffle and pale-blue smooth sleeves. The coloured upper zones remain distinct without making the lower half another competing accent. The smooth full-sleeve inner is tucked beneath the free oversized short-sleeve outer. Layer bulk and sleeve lengths remain unknown. The outer conceals most of the new smooth crew-neck body; only the visible sleeves and any collar edge are credited. Metadata-led clothing judgment with approximate colour and construction, not a body, sizing or actual-wear assessment. Footwear, model accessories and background earn no points.",
+          "version": "valet-fashion-v16-light-blue-long-sleeve",
+          "reviewed": "2026-12-21",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Bounded review of five owner-supplied commercial garment views: light-blue smooth full-sleeve crew neck and straight hem. Joined to current owned garment metadata and exact supported layer order. Size, fibre percentage, personal fit and calibrated dye unknown. No personal rating or new dedicated editorial."
+        }
+      },
+      "light-blue-long-sleeve--deep-charcoal-cargos--navy-blue": {
+        "recommendation": {
+          "title": "Dusky blue oversized half sleeve over light blue / deep-charcoal cargos",
+          "mood": "everyday",
+          "reason": "Dusky blue and deep charcoal sit fairly close in depth while pale-blue sleeves supply the main break. Both tops are smooth, so the look relies on value and sleeve geometry rather than imagined texture. The smooth full-sleeve inner is tucked beneath the free oversized short-sleeve outer. Layer bulk and sleeve lengths remain unknown. The outer conceals most of the new smooth crew-neck body; only the visible sleeves and any collar edge are credited. Metadata-led clothing judgment with approximate colour and construction, not a body, sizing or actual-wear assessment. Footwear, model accessories and background earn no points. This newly supported look remains outside the existing curated automatic edit; a photographic colour preview and an AI assessment do not supply a dedicated editorial or personal rating. Private outfit tools can still use the owner's actual saved ratings.",
+          "score": 0,
+          "status": "held",
+          "principle": "Visible sleeve hierarchy within an owned half-over-full layer",
+          "focalPoint": "The pale-blue sleeve frame and its relationship to the selected outer"
+        },
+        "assessment": {
+          "points": [
+            25,
+            17,
+            18,
+            11,
+            12
+          ],
+          "note": "Dusky blue and deep charcoal sit fairly close in depth while pale-blue sleeves supply the main break. Both tops are smooth, so the look relies on value and sleeve geometry rather than imagined texture. The smooth full-sleeve inner is tucked beneath the free oversized short-sleeve outer. Layer bulk and sleeve lengths remain unknown. The outer conceals most of the new smooth crew-neck body; only the visible sleeves and any collar edge are credited. Metadata-led clothing judgment with approximate colour and construction, not a body, sizing or actual-wear assessment. Footwear, model accessories and background earn no points.",
+          "version": "valet-fashion-v16-light-blue-long-sleeve",
+          "reviewed": "2026-12-21",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Bounded review of five owner-supplied commercial garment views: light-blue smooth full-sleeve crew neck and straight hem. Joined to current owned garment metadata and exact supported layer order. Size, fibre percentage, personal fit and calibrated dye unknown. No personal rating or new dedicated editorial."
+        }
+      },
+      "light-blue-long-sleeve--deep-charcoal-cargos--owned-deep-black-oversized-tee": {
+        "recommendation": {
+          "title": "Deep black oversized waffle T-shirt over light blue / deep-charcoal cargos",
+          "mood": "everyday",
+          "reason": "Deep-black waffle is subtly darker than the charcoal cargos, while pale-blue sleeves give the clearest separation. The dark-on-dark base depends on its actual texture and pocket structure. The smooth full-sleeve inner is tucked beneath the free oversized short-sleeve outer. Layer bulk and sleeve lengths remain unknown. The outer conceals most of the new smooth crew-neck body; only the visible sleeves and any collar edge are credited. Metadata-led clothing judgment with approximate colour and construction, not a body, sizing or actual-wear assessment. Footwear, model accessories and background earn no points. This newly supported look remains outside the existing curated automatic edit; a photographic colour preview and an AI assessment do not supply a dedicated editorial or personal rating. Private outfit tools can still use the owner's actual saved ratings.",
+          "score": 0,
+          "status": "held",
+          "principle": "Visible sleeve hierarchy within an owned half-over-full layer",
+          "focalPoint": "The pale-blue sleeve frame and its relationship to the selected outer"
+        },
+        "assessment": {
+          "points": [
+            25,
+            18,
+            18,
+            13,
+            13
+          ],
+          "note": "Deep-black waffle is subtly darker than the charcoal cargos, while pale-blue sleeves give the clearest separation. The dark-on-dark base depends on its actual texture and pocket structure. The smooth full-sleeve inner is tucked beneath the free oversized short-sleeve outer. Layer bulk and sleeve lengths remain unknown. The outer conceals most of the new smooth crew-neck body; only the visible sleeves and any collar edge are credited. Metadata-led clothing judgment with approximate colour and construction, not a body, sizing or actual-wear assessment. Footwear, model accessories and background earn no points.",
+          "version": "valet-fashion-v16-light-blue-long-sleeve",
+          "reviewed": "2026-12-21",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Bounded review of five owner-supplied commercial garment views: light-blue smooth full-sleeve crew neck and straight hem. Joined to current owned garment metadata and exact supported layer order. Size, fibre percentage, personal fit and calibrated dye unknown. No personal rating or new dedicated editorial."
+        }
+      },
+      "light-blue-long-sleeve--olive-cargos": {
+        "recommendation": {
+          "title": "Light blue tucked / olive cargos",
+          "mood": "everyday",
+          "reason": "Muted olive gives the cool light-blue top an earthy supporting colour. Light-over-medium value order is clear; neither approximate dye is treated as an exact colour-wheel complement. The tucked straight hem clarifies the waist against the trouser volume; actual fabric bulk and individual fit are not established. The plain crew neck and smooth uniform knit provide restraint, not waffle or ribbed detail. Metadata-led clothing judgment with approximate colour and construction, not a body, sizing or actual-wear assessment. Footwear, model accessories and background earn no points. This newly supported look remains outside the existing curated automatic edit; a photographic colour preview and an AI assessment do not supply a dedicated editorial or personal rating. Private outfit tools can still use the owner's actual saved ratings.",
+          "score": 0,
+          "status": "held",
+          "principle": "A pale cool-blue focal area balanced against the exact trouser",
+          "focalPoint": "The smooth light-blue upper half"
+        },
+        "assessment": {
+          "points": [
+            26,
+            17,
+            17,
+            12,
+            13
+          ],
+          "note": "Muted olive gives the cool light-blue top an earthy supporting colour. Light-over-medium value order is clear; neither approximate dye is treated as an exact colour-wheel complement. The tucked straight hem clarifies the waist against the trouser volume; actual fabric bulk and individual fit are not established. The plain crew neck and smooth uniform knit provide restraint, not waffle or ribbed detail. Metadata-led clothing judgment with approximate colour and construction, not a body, sizing or actual-wear assessment. Footwear, model accessories and background earn no points.",
+          "version": "valet-fashion-v16-light-blue-long-sleeve",
+          "reviewed": "2026-12-21",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Bounded review of five owner-supplied commercial garment views: light-blue smooth full-sleeve crew neck and straight hem. Joined to current owned garment metadata and exact supported layer order. Size, fibre percentage, personal fit and calibrated dye unknown. No personal rating or new dedicated editorial."
+        }
+      },
+      "light-blue-long-sleeve--olive-cargos--untucked": {
+        "recommendation": {
+          "title": "Light blue untucked / olive cargos",
+          "mood": "everyday",
+          "reason": "Light blue and muted olive make a restrained cool-and-earth palette. A straight free hem and utility pockets read casual, with less waist definition than the tucked alternative. The straight hem stays untucked; this is a regular full sleeve rather than an oversized short sleeve, and exact hem placement is unknown. The plain crew neck and smooth uniform knit provide restraint, not waffle or ribbed detail. Metadata-led clothing judgment with approximate colour and construction, not a body, sizing or actual-wear assessment. Footwear, model accessories and background earn no points. This newly supported look remains outside the existing curated automatic edit; a photographic colour preview and an AI assessment do not supply a dedicated editorial or personal rating. Private outfit tools can still use the owner's actual saved ratings.",
+          "score": 0,
+          "status": "held",
+          "principle": "A pale cool-blue focal area balanced against the exact trouser",
+          "focalPoint": "The smooth light-blue upper half"
+        },
+        "assessment": {
+          "points": [
+            26,
+            17,
+            17,
+            12,
+            13
+          ],
+          "note": "Light blue and muted olive make a restrained cool-and-earth palette. A straight free hem and utility pockets read casual, with less waist definition than the tucked alternative. The straight hem stays untucked; this is a regular full sleeve rather than an oversized short sleeve, and exact hem placement is unknown. The plain crew neck and smooth uniform knit provide restraint, not waffle or ribbed detail. Metadata-led clothing judgment with approximate colour and construction, not a body, sizing or actual-wear assessment. Footwear, model accessories and background earn no points.",
+          "version": "valet-fashion-v16-light-blue-long-sleeve",
+          "reviewed": "2026-12-21",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Bounded review of five owner-supplied commercial garment views: light-blue smooth full-sleeve crew neck and straight hem. Joined to current owned garment metadata and exact supported layer order. Size, fibre percentage, personal fit and calibrated dye unknown. No personal rating or new dedicated editorial."
+        }
+      },
+      "light-blue-long-sleeve--olive-cargos--reference": {
+        "recommendation": {
+          "title": "Charcoal oversized half sleeve over light blue / olive cargos",
+          "mood": "everyday",
+          "reason": "Charcoal grounds pale-blue sleeves and muted olive trousers. Both coloured zones stay restrained, though they divide attention more than the neutral-trouser arrangements. The smooth full-sleeve inner is tucked beneath the free oversized short-sleeve outer. Layer bulk and sleeve lengths remain unknown. The outer conceals most of the new smooth crew-neck body; only the visible sleeves and any collar edge are credited. Metadata-led clothing judgment with approximate colour and construction, not a body, sizing or actual-wear assessment. Footwear, model accessories and background earn no points. This newly supported look remains outside the existing curated automatic edit; a photographic colour preview and an AI assessment do not supply a dedicated editorial or personal rating. Private outfit tools can still use the owner's actual saved ratings.",
+          "score": 0,
+          "status": "held",
+          "principle": "Visible sleeve hierarchy within an owned half-over-full layer",
+          "focalPoint": "The pale-blue sleeve frame and its relationship to the selected outer"
+        },
+        "assessment": {
+          "points": [
+            24,
+            16,
+            18,
+            12,
+            12
+          ],
+          "note": "Charcoal grounds pale-blue sleeves and muted olive trousers. Both coloured zones stay restrained, though they divide attention more than the neutral-trouser arrangements. The smooth full-sleeve inner is tucked beneath the free oversized short-sleeve outer. Layer bulk and sleeve lengths remain unknown. The outer conceals most of the new smooth crew-neck body; only the visible sleeves and any collar edge are credited. Metadata-led clothing judgment with approximate colour and construction, not a body, sizing or actual-wear assessment. Footwear, model accessories and background earn no points.",
+          "version": "valet-fashion-v16-light-blue-long-sleeve",
+          "reviewed": "2026-12-21",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Bounded review of five owner-supplied commercial garment views: light-blue smooth full-sleeve crew neck and straight hem. Joined to current owned garment metadata and exact supported layer order. Size, fibre percentage, personal fit and calibrated dye unknown. No personal rating or new dedicated editorial."
+        }
+      },
+      "light-blue-long-sleeve--olive-cargos--charcoal": {
+        "recommendation": {
+          "title": "Charcoal oversized half sleeve over light blue / olive cargos",
+          "mood": "everyday",
+          "reason": "Charcoal grounds pale-blue sleeves and muted olive trousers. Both coloured zones stay restrained, though they divide attention more than the neutral-trouser arrangements. The smooth full-sleeve inner is tucked beneath the free oversized short-sleeve outer. Layer bulk and sleeve lengths remain unknown. The outer conceals most of the new smooth crew-neck body; only the visible sleeves and any collar edge are credited. Metadata-led clothing judgment with approximate colour and construction, not a body, sizing or actual-wear assessment. Footwear, model accessories and background earn no points. This newly supported look remains outside the existing curated automatic edit; a photographic colour preview and an AI assessment do not supply a dedicated editorial or personal rating. Private outfit tools can still use the owner's actual saved ratings.",
+          "score": 0,
+          "status": "held",
+          "principle": "Visible sleeve hierarchy within an owned half-over-full layer",
+          "focalPoint": "The pale-blue sleeve frame and its relationship to the selected outer"
+        },
+        "assessment": {
+          "points": [
+            24,
+            16,
+            18,
+            12,
+            12
+          ],
+          "note": "Charcoal grounds pale-blue sleeves and muted olive trousers. Both coloured zones stay restrained, though they divide attention more than the neutral-trouser arrangements. The smooth full-sleeve inner is tucked beneath the free oversized short-sleeve outer. Layer bulk and sleeve lengths remain unknown. The outer conceals most of the new smooth crew-neck body; only the visible sleeves and any collar edge are credited. Metadata-led clothing judgment with approximate colour and construction, not a body, sizing or actual-wear assessment. Footwear, model accessories and background earn no points.",
+          "version": "valet-fashion-v16-light-blue-long-sleeve",
+          "reviewed": "2026-12-21",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Bounded review of five owner-supplied commercial garment views: light-blue smooth full-sleeve crew neck and straight hem. Joined to current owned garment metadata and exact supported layer order. Size, fibre percentage, personal fit and calibrated dye unknown. No personal rating or new dedicated editorial."
+        }
+      },
+      "light-blue-long-sleeve--olive-cargos--warm-sand": {
+        "recommendation": {
+          "title": "Warm sand oversized half sleeve over light blue / olive cargos",
+          "mood": "everyday",
+          "reason": "Sand waffle, pale-blue sleeves and olive utility trousers create three muted coloured zones. Warm earth tones relate, but the olive lower half competes slightly with the warm torso. The smooth full-sleeve inner is tucked beneath the free oversized short-sleeve outer. Layer bulk and sleeve lengths remain unknown. The outer conceals most of the new smooth crew-neck body; only the visible sleeves and any collar edge are credited. Metadata-led clothing judgment with approximate colour and construction, not a body, sizing or actual-wear assessment. Footwear, model accessories and background earn no points. This newly supported look remains outside the existing curated automatic edit; a photographic colour preview and an AI assessment do not supply a dedicated editorial or personal rating. Private outfit tools can still use the owner's actual saved ratings.",
+          "score": 0,
+          "status": "held",
+          "principle": "Visible sleeve hierarchy within an owned half-over-full layer",
+          "focalPoint": "The pale-blue sleeve frame and its relationship to the selected outer"
+        },
+        "assessment": {
+          "points": [
+            24,
+            15,
+            18,
+            12,
+            12
+          ],
+          "note": "Sand waffle, pale-blue sleeves and olive utility trousers create three muted coloured zones. Warm earth tones relate, but the olive lower half competes slightly with the warm torso. The smooth full-sleeve inner is tucked beneath the free oversized short-sleeve outer. Layer bulk and sleeve lengths remain unknown. The outer conceals most of the new smooth crew-neck body; only the visible sleeves and any collar edge are credited. Metadata-led clothing judgment with approximate colour and construction, not a body, sizing or actual-wear assessment. Footwear, model accessories and background earn no points.",
+          "version": "valet-fashion-v16-light-blue-long-sleeve",
+          "reviewed": "2026-12-21",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Bounded review of five owner-supplied commercial garment views: light-blue smooth full-sleeve crew neck and straight hem. Joined to current owned garment metadata and exact supported layer order. Size, fibre percentage, personal fit and calibrated dye unknown. No personal rating or new dedicated editorial."
+        }
+      },
+      "light-blue-long-sleeve--olive-cargos--navy-blue": {
+        "recommendation": {
+          "title": "Dusky blue oversized half sleeve over light blue / olive cargos",
+          "mood": "everyday",
+          "reason": "Light-blue sleeves repeat the dusky outer hue, with muted olive adding a quiet earthy base. The cool upper family stays unified, though the green introduces a second colour area. The smooth full-sleeve inner is tucked beneath the free oversized short-sleeve outer. Layer bulk and sleeve lengths remain unknown. The outer conceals most of the new smooth crew-neck body; only the visible sleeves and any collar edge are credited. Metadata-led clothing judgment with approximate colour and construction, not a body, sizing or actual-wear assessment. Footwear, model accessories and background earn no points. This newly supported look remains outside the existing curated automatic edit; a photographic colour preview and an AI assessment do not supply a dedicated editorial or personal rating. Private outfit tools can still use the owner's actual saved ratings.",
+          "score": 0,
+          "status": "held",
+          "principle": "Visible sleeve hierarchy within an owned half-over-full layer",
+          "focalPoint": "The pale-blue sleeve frame and its relationship to the selected outer"
+        },
+        "assessment": {
+          "points": [
+            25,
+            17,
+            18,
+            11,
+            13
+          ],
+          "note": "Light-blue sleeves repeat the dusky outer hue, with muted olive adding a quiet earthy base. The cool upper family stays unified, though the green introduces a second colour area. The smooth full-sleeve inner is tucked beneath the free oversized short-sleeve outer. Layer bulk and sleeve lengths remain unknown. The outer conceals most of the new smooth crew-neck body; only the visible sleeves and any collar edge are credited. Metadata-led clothing judgment with approximate colour and construction, not a body, sizing or actual-wear assessment. Footwear, model accessories and background earn no points.",
+          "version": "valet-fashion-v16-light-blue-long-sleeve",
+          "reviewed": "2026-12-21",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Bounded review of five owner-supplied commercial garment views: light-blue smooth full-sleeve crew neck and straight hem. Joined to current owned garment metadata and exact supported layer order. Size, fibre percentage, personal fit and calibrated dye unknown. No personal rating or new dedicated editorial."
+        }
+      },
+      "light-blue-long-sleeve--olive-cargos--owned-deep-black-oversized-tee": {
+        "recommendation": {
+          "title": "Deep black oversized waffle T-shirt over light blue / olive cargos",
+          "mood": "everyday",
+          "reason": "A deep-black waffle torso separates light-blue sleeves from olive cargos. Both coloured areas stay muted, but the earthy lower half adds more complexity than a grey trouser would. The smooth full-sleeve inner is tucked beneath the free oversized short-sleeve outer. Layer bulk and sleeve lengths remain unknown. The outer conceals most of the new smooth crew-neck body; only the visible sleeves and any collar edge are credited. Metadata-led clothing judgment with approximate colour and construction, not a body, sizing or actual-wear assessment. Footwear, model accessories and background earn no points. This newly supported look remains outside the existing curated automatic edit; a photographic colour preview and an AI assessment do not supply a dedicated editorial or personal rating. Private outfit tools can still use the owner's actual saved ratings.",
+          "score": 0,
+          "status": "held",
+          "principle": "Visible sleeve hierarchy within an owned half-over-full layer",
+          "focalPoint": "The pale-blue sleeve frame and its relationship to the selected outer"
+        },
+        "assessment": {
+          "points": [
+            25,
+            17,
+            18,
+            13,
+            13
+          ],
+          "note": "A deep-black waffle torso separates light-blue sleeves from olive cargos. Both coloured areas stay muted, but the earthy lower half adds more complexity than a grey trouser would. The smooth full-sleeve inner is tucked beneath the free oversized short-sleeve outer. Layer bulk and sleeve lengths remain unknown. The outer conceals most of the new smooth crew-neck body; only the visible sleeves and any collar edge are credited. Metadata-led clothing judgment with approximate colour and construction, not a body, sizing or actual-wear assessment. Footwear, model accessories and background earn no points.",
+          "version": "valet-fashion-v16-light-blue-long-sleeve",
+          "reviewed": "2026-12-21",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Bounded review of five owner-supplied commercial garment views: light-blue smooth full-sleeve crew neck and straight hem. Joined to current owned garment metadata and exact supported layer order. Size, fibre percentage, personal fit and calibrated dye unknown. No personal rating or new dedicated editorial."
+        }
+      },
+      "light-blue-long-sleeve--light-grey-jeans": {
+        "recommendation": {
+          "title": "Light blue tucked / light-grey denim",
+          "mood": "everyday",
+          "reason": "Light-grey denim and pale blue form a deliberately quiet, light palette. Blue supplies the colour focus, but the small value break has less definition than the dark cargo alternatives. The tucked straight hem clarifies the waist against the trouser volume; actual fabric bulk and individual fit are not established. The plain crew neck and smooth uniform knit provide restraint, not waffle or ribbed detail. Metadata-led clothing judgment with approximate colour and construction, not a body, sizing or actual-wear assessment. Footwear, model accessories and background earn no points. This newly supported look remains outside the existing curated automatic edit; a photographic colour preview and an AI assessment do not supply a dedicated editorial or personal rating. Private outfit tools can still use the owner's actual saved ratings.",
+          "score": 0,
+          "status": "held",
+          "principle": "A pale cool-blue focal area balanced against the exact trouser",
+          "focalPoint": "The smooth light-blue upper half"
+        },
+        "assessment": {
+          "points": [
+            25,
+            14,
+            17,
+            11,
+            12
+          ],
+          "note": "Light-grey denim and pale blue form a deliberately quiet, light palette. Blue supplies the colour focus, but the small value break has less definition than the dark cargo alternatives. The tucked straight hem clarifies the waist against the trouser volume; actual fabric bulk and individual fit are not established. The plain crew neck and smooth uniform knit provide restraint, not waffle or ribbed detail. Metadata-led clothing judgment with approximate colour and construction, not a body, sizing or actual-wear assessment. Footwear, model accessories and background earn no points.",
+          "version": "valet-fashion-v16-light-blue-long-sleeve",
+          "reviewed": "2026-12-21",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Bounded review of five owner-supplied commercial garment views: light-blue smooth full-sleeve crew neck and straight hem. Joined to current owned garment metadata and exact supported layer order. Size, fibre percentage, personal fit and calibrated dye unknown. No personal rating or new dedicated editorial."
+        }
+      },
+      "light-blue-long-sleeve--light-grey-jeans--untucked": {
+        "recommendation": {
+          "title": "Light blue untucked / light-grey denim",
+          "mood": "everyday",
+          "reason": "A free pale-blue hem above light-grey denim gives the softest outline here. The blue remains the only colour accent, but low value separation and unknown lengths make the silhouette less resolved. The straight hem stays untucked; this is a regular full sleeve rather than an oversized short sleeve, and exact hem placement is unknown. The plain crew neck and smooth uniform knit provide restraint, not waffle or ribbed detail. Metadata-led clothing judgment with approximate colour and construction, not a body, sizing or actual-wear assessment. Footwear, model accessories and background earn no points. This newly supported look remains outside the existing curated automatic edit; a photographic colour preview and an AI assessment do not supply a dedicated editorial or personal rating. Private outfit tools can still use the owner's actual saved ratings.",
+          "score": 0,
+          "status": "held",
+          "principle": "A pale cool-blue focal area balanced against the exact trouser",
+          "focalPoint": "The smooth light-blue upper half"
+        },
+        "assessment": {
+          "points": [
+            25,
+            14,
+            16,
+            11,
+            12
+          ],
+          "note": "A free pale-blue hem above light-grey denim gives the softest outline here. The blue remains the only colour accent, but low value separation and unknown lengths make the silhouette less resolved. The straight hem stays untucked; this is a regular full sleeve rather than an oversized short sleeve, and exact hem placement is unknown. The plain crew neck and smooth uniform knit provide restraint, not waffle or ribbed detail. Metadata-led clothing judgment with approximate colour and construction, not a body, sizing or actual-wear assessment. Footwear, model accessories and background earn no points.",
+          "version": "valet-fashion-v16-light-blue-long-sleeve",
+          "reviewed": "2026-12-21",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Bounded review of five owner-supplied commercial garment views: light-blue smooth full-sleeve crew neck and straight hem. Joined to current owned garment metadata and exact supported layer order. Size, fibre percentage, personal fit and calibrated dye unknown. No personal rating or new dedicated editorial."
+        }
+      },
+      "light-blue-long-sleeve--light-grey-jeans--reference": {
+        "recommendation": {
+          "title": "Charcoal oversized half sleeve over light blue / light-grey denim",
+          "mood": "everyday",
+          "reason": "A charcoal waffle torso links the grey trousers while pale-blue sleeves add a clear cool accent. The dark middle and lighter lower half make the layer order readable. The smooth full-sleeve inner is tucked beneath the free oversized short-sleeve outer. Layer bulk and sleeve lengths remain unknown. The outer conceals most of the new smooth crew-neck body; only the visible sleeves and any collar edge are credited. Metadata-led clothing judgment with approximate colour and construction, not a body, sizing or actual-wear assessment. Footwear, model accessories and background earn no points. This newly supported look remains outside the existing curated automatic edit; a photographic colour preview and an AI assessment do not supply a dedicated editorial or personal rating. Private outfit tools can still use the owner's actual saved ratings.",
+          "score": 0,
+          "status": "held",
+          "principle": "Visible sleeve hierarchy within an owned half-over-full layer",
+          "focalPoint": "The pale-blue sleeve frame and its relationship to the selected outer"
+        },
+        "assessment": {
+          "points": [
+            25,
+            17,
+            18,
+            12,
+            13
+          ],
+          "note": "A charcoal waffle torso links the grey trousers while pale-blue sleeves add a clear cool accent. The dark middle and lighter lower half make the layer order readable. The smooth full-sleeve inner is tucked beneath the free oversized short-sleeve outer. Layer bulk and sleeve lengths remain unknown. The outer conceals most of the new smooth crew-neck body; only the visible sleeves and any collar edge are credited. Metadata-led clothing judgment with approximate colour and construction, not a body, sizing or actual-wear assessment. Footwear, model accessories and background earn no points.",
+          "version": "valet-fashion-v16-light-blue-long-sleeve",
+          "reviewed": "2026-12-21",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Bounded review of five owner-supplied commercial garment views: light-blue smooth full-sleeve crew neck and straight hem. Joined to current owned garment metadata and exact supported layer order. Size, fibre percentage, personal fit and calibrated dye unknown. No personal rating or new dedicated editorial."
+        }
+      },
+      "light-blue-long-sleeve--light-grey-jeans--charcoal": {
+        "recommendation": {
+          "title": "Charcoal oversized half sleeve over light blue / light-grey denim",
+          "mood": "everyday",
+          "reason": "A charcoal waffle torso links the grey trousers while pale-blue sleeves add a clear cool accent. The dark middle and lighter lower half make the layer order readable. The smooth full-sleeve inner is tucked beneath the free oversized short-sleeve outer. Layer bulk and sleeve lengths remain unknown. The outer conceals most of the new smooth crew-neck body; only the visible sleeves and any collar edge are credited. Metadata-led clothing judgment with approximate colour and construction, not a body, sizing or actual-wear assessment. Footwear, model accessories and background earn no points. This newly supported look remains outside the existing curated automatic edit; a photographic colour preview and an AI assessment do not supply a dedicated editorial or personal rating. Private outfit tools can still use the owner's actual saved ratings.",
+          "score": 0,
+          "status": "held",
+          "principle": "Visible sleeve hierarchy within an owned half-over-full layer",
+          "focalPoint": "The pale-blue sleeve frame and its relationship to the selected outer"
+        },
+        "assessment": {
+          "points": [
+            25,
+            17,
+            18,
+            12,
+            13
+          ],
+          "note": "A charcoal waffle torso links the grey trousers while pale-blue sleeves add a clear cool accent. The dark middle and lighter lower half make the layer order readable. The smooth full-sleeve inner is tucked beneath the free oversized short-sleeve outer. Layer bulk and sleeve lengths remain unknown. The outer conceals most of the new smooth crew-neck body; only the visible sleeves and any collar edge are credited. Metadata-led clothing judgment with approximate colour and construction, not a body, sizing or actual-wear assessment. Footwear, model accessories and background earn no points.",
+          "version": "valet-fashion-v16-light-blue-long-sleeve",
+          "reviewed": "2026-12-21",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Bounded review of five owner-supplied commercial garment views: light-blue smooth full-sleeve crew neck and straight hem. Joined to current owned garment metadata and exact supported layer order. Size, fibre percentage, personal fit and calibrated dye unknown. No personal rating or new dedicated editorial."
+        }
+      },
+      "light-blue-long-sleeve--light-grey-jeans--warm-sand": {
+        "recommendation": {
+          "title": "Warm sand oversized half sleeve over light blue / light-grey denim",
+          "mood": "everyday",
+          "reason": "Sand and pale blue supply a soft warm-cool contrast with light-grey denim. All zones are comparatively light, so colour rather than a strong dark anchor must organize the outfit. The smooth full-sleeve inner is tucked beneath the free oversized short-sleeve outer. Layer bulk and sleeve lengths remain unknown. The outer conceals most of the new smooth crew-neck body; only the visible sleeves and any collar edge are credited. Metadata-led clothing judgment with approximate colour and construction, not a body, sizing or actual-wear assessment. Footwear, model accessories and background earn no points. This newly supported look remains outside the existing curated automatic edit; a photographic colour preview and an AI assessment do not supply a dedicated editorial or personal rating. Private outfit tools can still use the owner's actual saved ratings.",
+          "score": 0,
+          "status": "held",
+          "principle": "Visible sleeve hierarchy within an owned half-over-full layer",
+          "focalPoint": "The pale-blue sleeve frame and its relationship to the selected outer"
+        },
+        "assessment": {
+          "points": [
+            25,
+            15,
+            18,
+            12,
+            12
+          ],
+          "note": "Sand and pale blue supply a soft warm-cool contrast with light-grey denim. All zones are comparatively light, so colour rather than a strong dark anchor must organize the outfit. The smooth full-sleeve inner is tucked beneath the free oversized short-sleeve outer. Layer bulk and sleeve lengths remain unknown. The outer conceals most of the new smooth crew-neck body; only the visible sleeves and any collar edge are credited. Metadata-led clothing judgment with approximate colour and construction, not a body, sizing or actual-wear assessment. Footwear, model accessories and background earn no points.",
+          "version": "valet-fashion-v16-light-blue-long-sleeve",
+          "reviewed": "2026-12-21",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Bounded review of five owner-supplied commercial garment views: light-blue smooth full-sleeve crew neck and straight hem. Joined to current owned garment metadata and exact supported layer order. Size, fibre percentage, personal fit and calibrated dye unknown. No personal rating or new dedicated editorial."
+        }
+      },
+      "light-blue-long-sleeve--light-grey-jeans--navy-blue": {
+        "recommendation": {
+          "title": "Dusky blue oversized half sleeve over light blue / light-grey denim",
+          "mood": "everyday",
+          "reason": "A dusky-blue torso is clearly darker than pale-blue sleeves and light-grey denim. The blue family remains focused while grey keeps the lower half neutral. The smooth full-sleeve inner is tucked beneath the free oversized short-sleeve outer. Layer bulk and sleeve lengths remain unknown. The outer conceals most of the new smooth crew-neck body; only the visible sleeves and any collar edge are credited. Metadata-led clothing judgment with approximate colour and construction, not a body, sizing or actual-wear assessment. Footwear, model accessories and background earn no points. This newly supported look remains outside the existing curated automatic edit; a photographic colour preview and an AI assessment do not supply a dedicated editorial or personal rating. Private outfit tools can still use the owner's actual saved ratings.",
+          "score": 0,
+          "status": "held",
+          "principle": "Visible sleeve hierarchy within an owned half-over-full layer",
+          "focalPoint": "The pale-blue sleeve frame and its relationship to the selected outer"
+        },
+        "assessment": {
+          "points": [
+            26,
+            18,
+            18,
+            11,
+            13
+          ],
+          "note": "A dusky-blue torso is clearly darker than pale-blue sleeves and light-grey denim. The blue family remains focused while grey keeps the lower half neutral. The smooth full-sleeve inner is tucked beneath the free oversized short-sleeve outer. Layer bulk and sleeve lengths remain unknown. The outer conceals most of the new smooth crew-neck body; only the visible sleeves and any collar edge are credited. Metadata-led clothing judgment with approximate colour and construction, not a body, sizing or actual-wear assessment. Footwear, model accessories and background earn no points.",
+          "version": "valet-fashion-v16-light-blue-long-sleeve",
+          "reviewed": "2026-12-21",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Bounded review of five owner-supplied commercial garment views: light-blue smooth full-sleeve crew neck and straight hem. Joined to current owned garment metadata and exact supported layer order. Size, fibre percentage, personal fit and calibrated dye unknown. No personal rating or new dedicated editorial."
+        }
+      },
+      "light-blue-long-sleeve--light-grey-jeans--owned-deep-black-oversized-tee": {
+        "recommendation": {
+          "title": "Deep black oversized waffle T-shirt over light blue / light-grey denim",
+          "mood": "everyday",
+          "reason": "Light-grey denim and pale-blue sleeves surround a distinctly dark black-waffle torso. The neutral lower half lets the blue sleeve frame and fine waffle remain readable together. The smooth full-sleeve inner is tucked beneath the free oversized short-sleeve outer. Layer bulk and sleeve lengths remain unknown. The outer conceals most of the new smooth crew-neck body; only the visible sleeves and any collar edge are credited. Metadata-led clothing judgment with approximate colour and construction, not a body, sizing or actual-wear assessment. Footwear, model accessories and background earn no points. This newly supported look remains outside the existing curated automatic edit; a photographic colour preview and an AI assessment do not supply a dedicated editorial or personal rating. Private outfit tools can still use the owner's actual saved ratings.",
+          "score": 0,
+          "status": "held",
+          "principle": "Visible sleeve hierarchy within an owned half-over-full layer",
+          "focalPoint": "The pale-blue sleeve frame and its relationship to the selected outer"
+        },
+        "assessment": {
+          "points": [
+            27,
+            18,
+            18,
+            13,
+            13
+          ],
+          "note": "Light-grey denim and pale-blue sleeves surround a distinctly dark black-waffle torso. The neutral lower half lets the blue sleeve frame and fine waffle remain readable together. The smooth full-sleeve inner is tucked beneath the free oversized short-sleeve outer. Layer bulk and sleeve lengths remain unknown. The outer conceals most of the new smooth crew-neck body; only the visible sleeves and any collar edge are credited. Metadata-led clothing judgment with approximate colour and construction, not a body, sizing or actual-wear assessment. Footwear, model accessories and background earn no points.",
+          "version": "valet-fashion-v16-light-blue-long-sleeve",
+          "reviewed": "2026-12-21",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Bounded review of five owner-supplied commercial garment views: light-blue smooth full-sleeve crew neck and straight hem. Joined to current owned garment metadata and exact supported layer order. Size, fibre percentage, personal fit and calibrated dye unknown. No personal rating or new dedicated editorial."
+        }
+      }
+    }
   }
 ];
