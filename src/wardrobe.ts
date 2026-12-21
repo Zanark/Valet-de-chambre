@@ -1,7 +1,9 @@
 import publishedCoverTitles from './editorial-cover-catalogue.json' with { type: 'json' };
 import { onboardedEntries } from './onboarded-garments.generated';
+import garmentDetailCorrections from './garment-detail-corrections.json' with { type: 'json' };
 
 const coverTitles: Record<string, string> = publishedCoverTitles;
+const detailCorrections: Record<string, string> = garmentDetailCorrections;
 
 export type Category = 'top' | 'bottom';
 export type Garment = {
@@ -9,7 +11,7 @@ export type Garment = {
   name: string;
   category: Category;
   color: string;
-  family: 'charcoal' | 'white' | 'sand' | 'lilac' | 'red' | 'brown' | 'olive' | 'grey' | 'navy' | 'blue' | 'denim' | 'black' | 'maroon' | 'green';
+  family: 'charcoal' | 'white' | 'sand' | 'lilac' | 'red' | 'pink' | 'brown' | 'olive' | 'grey' | 'navy' | 'blue' | 'denim' | 'black' | 'maroon' | 'green';
   detail: string;
   size: string | null;
   model: 'long-sleeve' | 'short-sleeve' | 'jeans' | 'cargo';
@@ -19,11 +21,11 @@ export type Garment = {
 
 // Only the garments identified by the owner are inventory, not the models' accessories.
 export const wardrobe: Garment[] = [
-  { id: 'charcoal-tee', name: 'Charcoal long sleeve', category: 'top', color: '#474944', family: 'charcoal', detail: 'Relaxed fit · Crew neck', size: 'L', model: 'long-sleeve' },
-  { id: 'white-tee', name: 'Cloud white long sleeve', category: 'top', color: '#eeeef0', family: 'white', detail: 'Relaxed fit · Crew neck', size: 'L', model: 'long-sleeve' },
-  { id: 'sand-tee', name: 'Sand long sleeve', category: 'top', color: '#c4a16d', family: 'sand', detail: 'Relaxed fit · Crew neck', size: 'L', model: 'long-sleeve' },
-  { id: 'lilac-tee', name: 'Lilac long sleeve', category: 'top', color: '#d3bfdd', family: 'lilac', detail: 'Relaxed fit · Crew neck', size: 'L', model: 'long-sleeve' },
-  { id: 'red-tee', name: 'Brick red long sleeve', category: 'top', color: '#b73540', family: 'red', detail: 'Relaxed fit · Crew neck', size: 'L', model: 'long-sleeve' },
+  { id: 'charcoal-tee', name: 'Charcoal long sleeve', category: 'top', color: '#474944', family: 'charcoal', detail: 'Oversized design · Smooth fabric · Crew neck · Exact dimensions and personal fit unknown', size: 'L', model: 'long-sleeve' },
+  { id: 'white-tee', name: 'Cloud white long sleeve', category: 'top', color: '#eeeef0', family: 'white', detail: 'Oversized design · Smooth fabric · Crew neck · Exact dimensions and personal fit unknown', size: 'L', model: 'long-sleeve' },
+  { id: 'sand-tee', name: 'Sand long sleeve', category: 'top', color: '#c4a16d', family: 'sand', detail: 'Oversized design · Smooth fabric · Crew neck · Exact dimensions and personal fit unknown', size: 'L', model: 'long-sleeve' },
+  { id: 'lilac-tee', name: 'Lilac long sleeve', category: 'top', color: '#d3bfdd', family: 'lilac', detail: 'Oversized design · Smooth fabric · Crew neck · Exact dimensions and personal fit unknown', size: 'L', model: 'long-sleeve' },
+  { id: 'red-tee', name: 'Brick red long sleeve', category: 'top', color: '#b73540', family: 'red', detail: 'Oversized design · Smooth fabric · Crew neck · Exact dimensions and personal fit unknown', size: 'L', model: 'long-sleeve' },
   { id: 'brown-waffle', name: 'Brown waffle long sleeve', category: 'top', color: '#65503e', family: 'brown', detail: 'Waffle grid texture · Henley neckline', size: null, model: 'long-sleeve', texture: 'waffle', neckline: 'henley' },
   { id: 'black-henley', name: 'Black smooth Henley', category: 'top', color: '#242526', family: 'black', detail: 'Smooth uniform fabric, not waffle · Long sleeves · Round Henley neckline · Four dark buttons · No chest pocket', size: null, model: 'long-sleeve', neckline: 'henley' },
   { id: 'maroon-henley', name: 'Maroon smooth Henley', category: 'top', color: '#672c40', family: 'maroon', detail: 'Smooth uniform fabric, not waffle · Long sleeves · Round Henley neckline · Four-button placket · Size, fibre and fit unknown', size: null, model: 'long-sleeve', neckline: 'henley' },
@@ -40,7 +42,7 @@ export const wardrobe: Garment[] = [
   { id: 'deep-charcoal-cargos', name: 'Deep charcoal cargo trousers', category: 'bottom', color: '#444444', family: 'charcoal', detail: 'Very dark grey · Lighter than black · Same utility-pocket, straight-leg design as black cargo trousers', size: null, model: 'cargo' },
   { id: 'olive-cargos', name: 'Olive-green cargo trousers', category: 'bottom', color: '#737653', family: 'olive', detail: 'Olive green · Cargo trousers · Construction approximate', size: null, model: 'cargo' },
   { id: 'light-grey-jeans', name: 'Light-grey plain denim', category: 'bottom', color: '#b8b9b7', family: 'grey', detail: 'Light grey · Plain denim · Construction approximate', size: null, model: 'jeans' },
-  ...onboardedEntries.map(entry => entry.garment),
+  ...onboardedEntries.map(({ garment }) => ({ ...garment, detail: detailCorrections[garment.id] ?? garment.detail })),
 ];
 
 // Decode old private records without continuing to assert withdrawn ownership.

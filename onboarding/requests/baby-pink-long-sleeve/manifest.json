@@ -1,0 +1,914 @@
+{
+  "schemaVersion": 1,
+  "mode": "add",
+  "garment": {
+    "id": "baby-pink-long-sleeve",
+    "name": "Baby pink oversized full sleeve",
+    "category": "top",
+    "color": "#edc7d2",
+    "family": "pink",
+    "detail": "Oversized design, dropped shoulders; smooth uniform fabric, not waffle or vertical ribs; full sleeves; round crew neck; straight hem. Size, fibre, dimensions and personal fit unknown.",
+    "size": null,
+    "model": "long-sleeve",
+    "neckline": "crew"
+  },
+  "ownership": {
+    "confirmed": true,
+    "evidence": "Owner explicitly adds baby pink oversized full sleeve with commercial reference views and confirms all smooth non-ribbed full-sleeve crews have an oversized design. Size is not confirmed. No pictured trousers or accessories are added."
+  },
+  "publicSafe": true,
+  "sessionId": "35878f05-4b2c-4ea9-9b25-2670919ad3b3",
+  "product": {
+    "path": "onboarding/requests/baby-pink-long-sleeve/product.png",
+    "sha256": "9960d6e685479a9e85e8aba330c2fbccfc235ecf67549161d543643dd72d22ab",
+    "provenance": "Colour-only linear-light derivative of the existing public-safe generated smooth white-tee transparent product, source sha256:1420e9c7a03487aa1739cc896a8f048c0203bb42314474398ec658f8adda99e6. Alpha, broad crew silhouette, smooth shading and folds are preserved. Approximate colour and oversized geometry, not an actual owned-garment photograph, commercial model crop, exact fit or a new AI generation."
+  },
+  "review": {
+    "reviewer": "Copilot / gpt-6.1-sol",
+    "reviewed": "2026-12-22",
+    "notes": "Inspected both native600x800 garment-only products, all six product editions and all60 distinct photographic preview tiles on two complete labelled sheets; additionally inspected the native navy/black-cargo tucked preview to verify full head and shoes beyond the displayed contact-sheet crop. Products show smooth crew necks, full sleeves and straight hems without ribs or waffle. Pale pink stays distinct from lilac; muted model-template colour differs from the product under its retained lighting. All five bottoms, both standalone hems and four supported owned outers remain legible. Reused bases approximate cut and fabric rather than depicting exact drop-shoulder fit, tuck bulk or layer clearance. All unmasked model pixels are preserved by the existing masks. Five charcoal aliases give35 exact identities from30 pictures. No commercial references, accessories, personal ratings or dedicated editorials are published or created. This is agent review, not owner appearance acceptance.",
+    "outputs": {
+      "opaque": "407b49e6c8282f3189ec457199bebc2f8a488b2e41377ed71bc1ebe622757afa",
+      "transparent": "f9eae611125d5bc8c57e264ced0a4d6fccac5ec035333090ba081cf570589804",
+      "outlined": "3f10a4da1c74749413ebc0720259801917553cb286349fc1de43938868a33207",
+      "templates": "ef022b32213755b871c78eb0a3c9f1a7271b5320ed70fb1ceb3bba5801ff0911"
+    }
+  },
+  "compositions": {
+    "baby-pink-long-sleeve--blue-jeans": {
+      "recommendation": {
+        "title": "Pink tucked / washed blue",
+        "mood": "everyday",
+        "reason": "Held at rank 0; editorial points do not change curation or personal ratings.",
+        "score": 0,
+        "status": "held",
+        "principle": "Smooth oversized crew, tucked waist boundary and wide denim",
+        "focalPoint": "Light pink torso above washed-blue wide legs"
+      },
+      "assessment": {
+        "points": [
+          27,
+          17,
+          15,
+          12,
+          13
+        ],
+        "note": "Pale baby pink leads softly above cooler washed-blue wide-leg denim. Tucking conceals the straight hem and separates oversized dropped shoulders from broad legs; surplus cloth may gather rather than form a crisp waist. Smooth fabric against washed denim supports relaxed colour-led casualwear without extra detail. Size, fibre, dimensions, drape and personal fit are unknown.",
+        "version": "valet-fashion-v18-smooth-oversized-colours",
+        "reviewed": "2026-12-22",
+        "reviewer": "Copilot / gpt-6.1-sol (final editorial review; delegated draft model unavailable)",
+        "evidence": "Metadata-led delegated draft; child model identity unavailable. Final review by Copilot / gpt-6.1-sol reads all60 distinct notes and component judgments across the two-colour batch, both native products, six product editions and60 distinct photographic preview tiles. Owner-supplied commercial views establish smooth oversized full-sleeve crews; no fibre, size, exact dimensions, drape or personal fit is confirmed. Reused model bases preserve photographic shading, not exact oversized geometry or tuck/outer clearance. Canonical recipes preserve actual hems and ordered layers. This navy long sleeve is not the dusky-blue short sleeve. Default and explicit charcoal aliases share their exact composition. AI points are not personal ratings or recommendation ranks; no new dedicated editorial or wear evidence."
+      }
+    },
+    "baby-pink-long-sleeve--blue-jeans--untucked": {
+      "recommendation": {
+        "title": "Pink loose hem / washed blue",
+        "mood": "everyday",
+        "reason": "Held at rank 0; editorial points do not change curation or personal ratings.",
+        "score": 0,
+        "status": "held",
+        "principle": "Exposed straight hem and oversized volume over wide denim",
+        "focalPoint": "Broad pale-pink field above washed blue"
+      },
+      "assessment": {
+        "points": [
+          27,
+          16,
+          15,
+          12,
+          13
+        ],
+        "note": "Pale pink and washed blue form a gentle cool-leaning palette with pink the lightest field. The exposed untucked straight hem preserves the oversized dropped-shoulder silhouette, but wide denim creates generous volume at both ends. Denim supplies surface interest against smooth fabric; unknown top length limits confidence in this deliberately loose casual outline. Size, fibre, dimensions and personal fit remain unknown.",
+        "version": "valet-fashion-v18-smooth-oversized-colours",
+        "reviewed": "2026-12-22",
+        "reviewer": "Copilot / gpt-6.1-sol (final editorial review; delegated draft model unavailable)",
+        "evidence": "Metadata-led delegated draft; child model identity unavailable. Final review by Copilot / gpt-6.1-sol reads all60 distinct notes and component judgments across the two-colour batch, both native products, six product editions and60 distinct photographic preview tiles. Owner-supplied commercial views establish smooth oversized full-sleeve crews; no fibre, size, exact dimensions, drape or personal fit is confirmed. Reused model bases preserve photographic shading, not exact oversized geometry or tuck/outer clearance. Canonical recipes preserve actual hems and ordered layers. This navy long sleeve is not the dusky-blue short sleeve. Default and explicit charcoal aliases share their exact composition. AI points are not personal ratings or recommendation ranks; no new dedicated editorial or wear evidence."
+      }
+    },
+    "baby-pink-long-sleeve--blue-jeans--reference": {
+      "recommendation": {
+        "title": "Charcoal / pink / washed blue",
+        "mood": "statement",
+        "reason": "Held at rank 0; editorial points do not change curation or personal ratings.",
+        "score": 0,
+        "status": "held",
+        "principle": "Owned charcoal outer, pink sleeve accents and wide denim",
+        "focalPoint": "Pink full sleeves beside the charcoal torso"
+      },
+      "assessment": {
+        "points": [
+          26,
+          17,
+          13,
+          13,
+          12
+        ],
+        "note": "The full-sleeve inner is tucked; the half-sleeve outer stays untucked. Charcoal waffle anchors pale-pink sleeves above washed-blue wide legs. Pink adds character but not a light torso: the oversized outer conceals the smooth inner torso. Waffle, smooth sleeves and washed denim support half-over-full casualwear, though two oversized dropped-shoulder tops over wide legs create uncertain mass. Outer straight hem is known; tucked waist bulk and actual outer clearance or layering bulk are unknown, not proven defects.",
+        "version": "valet-fashion-v18-smooth-oversized-colours",
+        "reviewed": "2026-12-22",
+        "reviewer": "Copilot / gpt-6.1-sol (final editorial review; delegated draft model unavailable)",
+        "evidence": "Metadata-led delegated draft; child model identity unavailable. Final review by Copilot / gpt-6.1-sol reads all60 distinct notes and component judgments across the two-colour batch, both native products, six product editions and60 distinct photographic preview tiles. Owner-supplied commercial views establish smooth oversized full-sleeve crews; no fibre, size, exact dimensions, drape or personal fit is confirmed. Reused model bases preserve photographic shading, not exact oversized geometry or tuck/outer clearance. Canonical recipes preserve actual hems and ordered layers. This navy long sleeve is not the dusky-blue short sleeve. Default and explicit charcoal aliases share their exact composition. AI points are not personal ratings or recommendation ranks; no new dedicated editorial or wear evidence."
+      }
+    },
+    "baby-pink-long-sleeve--blue-jeans--charcoal": {
+      "recommendation": {
+        "title": "Charcoal / pink / washed blue",
+        "mood": "statement",
+        "reason": "Held at rank 0; editorial points do not change curation or personal ratings.",
+        "score": 0,
+        "status": "held",
+        "principle": "Owned charcoal outer, pink sleeve accents and wide denim",
+        "focalPoint": "Pink full sleeves beside the charcoal torso"
+      },
+      "assessment": {
+        "points": [
+          26,
+          17,
+          13,
+          13,
+          12
+        ],
+        "note": "The full-sleeve inner is tucked; the half-sleeve outer stays untucked. Charcoal waffle anchors pale-pink sleeves above washed-blue wide legs. Pink adds character but not a light torso: the oversized outer conceals the smooth inner torso. Waffle, smooth sleeves and washed denim support half-over-full casualwear, though two oversized dropped-shoulder tops over wide legs create uncertain mass. Outer straight hem is known; tucked waist bulk and actual outer clearance or layering bulk are unknown, not proven defects.",
+        "version": "valet-fashion-v18-smooth-oversized-colours",
+        "reviewed": "2026-12-22",
+        "reviewer": "Copilot / gpt-6.1-sol (final editorial review; delegated draft model unavailable)",
+        "evidence": "Metadata-led delegated draft; child model identity unavailable. Final review by Copilot / gpt-6.1-sol reads all60 distinct notes and component judgments across the two-colour batch, both native products, six product editions and60 distinct photographic preview tiles. Owner-supplied commercial views establish smooth oversized full-sleeve crews; no fibre, size, exact dimensions, drape or personal fit is confirmed. Reused model bases preserve photographic shading, not exact oversized geometry or tuck/outer clearance. Canonical recipes preserve actual hems and ordered layers. This navy long sleeve is not the dusky-blue short sleeve. Default and explicit charcoal aliases share their exact composition. AI points are not personal ratings or recommendation ranks; no new dedicated editorial or wear evidence."
+      }
+    },
+    "baby-pink-long-sleeve--blue-jeans--warm-sand": {
+      "recommendation": {
+        "title": "Peach sand / pink / washed blue",
+        "mood": "everyday",
+        "reason": "Held at rank 0; editorial points do not change curation or personal ratings.",
+        "score": 0,
+        "status": "held",
+        "principle": "Soft related upper colours against cooler wide denim",
+        "focalPoint": "Peach-sand waffle torso with quiet pink sleeves"
+      },
+      "assessment": {
+        "points": [
+          25,
+          15,
+          13,
+          13,
+          12
+        ],
+        "note": "The full-sleeve inner is tucked; the half-sleeve outer stays untucked. Warm peach-beige waffle and pale-pink sleeves form a softly related upper, cooled by washed-blue wide-leg denim. Sand leads by area, but the pale sleeve boundary is quiet. Waffle separates smooth pink from sand and supports relaxed layering. The oversized outer conceals the inner torso; two oversized tops over wide legs need unverified clearance. Outer straight hem is known; tucked waist bulk, fabric weight and actual bulk are unknown.",
+        "version": "valet-fashion-v18-smooth-oversized-colours",
+        "reviewed": "2026-12-22",
+        "reviewer": "Copilot / gpt-6.1-sol (final editorial review; delegated draft model unavailable)",
+        "evidence": "Metadata-led delegated draft; child model identity unavailable. Final review by Copilot / gpt-6.1-sol reads all60 distinct notes and component judgments across the two-colour batch, both native products, six product editions and60 distinct photographic preview tiles. Owner-supplied commercial views establish smooth oversized full-sleeve crews; no fibre, size, exact dimensions, drape or personal fit is confirmed. Reused model bases preserve photographic shading, not exact oversized geometry or tuck/outer clearance. Canonical recipes preserve actual hems and ordered layers. This navy long sleeve is not the dusky-blue short sleeve. Default and explicit charcoal aliases share their exact composition. AI points are not personal ratings or recommendation ranks; no new dedicated editorial or wear evidence."
+      }
+    },
+    "baby-pink-long-sleeve--blue-jeans--navy-blue": {
+      "recommendation": {
+        "title": "Dusky blue / pink / washed denim",
+        "mood": "statement",
+        "reason": "Held at rank 0; editorial points do not change curation or personal ratings.",
+        "score": 0,
+        "status": "held",
+        "principle": "Blue-family torso and lower with pale sleeve accent",
+        "focalPoint": "Pink sleeves against muted slate-navy"
+      },
+      "assessment": {
+        "points": [
+          28,
+          17,
+          13,
+          12,
+          14
+        ],
+        "note": "The full-sleeve inner is tucked; the half-sleeve outer stays untucked. Muted slate-navy torso and washed-blue wide legs establish a blue family, punctuated by pale-pink sleeves. Darker blue above lighter denim gives useful ordering. Both tops are smooth; denim supplies the main surface change for clean layered casualwear. The oversized outer conceals the pink torso. This strong palette does not resolve two oversized dropped-shoulder tops over wide legs: outer clearance, bulk and actual tucked waist bulk remain unknown despite known straight hems.",
+        "version": "valet-fashion-v18-smooth-oversized-colours",
+        "reviewed": "2026-12-22",
+        "reviewer": "Copilot / gpt-6.1-sol (final editorial review; delegated draft model unavailable)",
+        "evidence": "Metadata-led delegated draft; child model identity unavailable. Final review by Copilot / gpt-6.1-sol reads all60 distinct notes and component judgments across the two-colour batch, both native products, six product editions and60 distinct photographic preview tiles. Owner-supplied commercial views establish smooth oversized full-sleeve crews; no fibre, size, exact dimensions, drape or personal fit is confirmed. Reused model bases preserve photographic shading, not exact oversized geometry or tuck/outer clearance. Canonical recipes preserve actual hems and ordered layers. This navy long sleeve is not the dusky-blue short sleeve. Default and explicit charcoal aliases share their exact composition. AI points are not personal ratings or recommendation ranks; no new dedicated editorial or wear evidence."
+      }
+    },
+    "baby-pink-long-sleeve--blue-jeans--owned-deep-black-oversized-tee": {
+      "recommendation": {
+        "title": "Deep black / pink / washed denim",
+        "mood": "statement",
+        "reason": "Held at rank 0; editorial points do not change curation or personal ratings.",
+        "score": 0,
+        "status": "held",
+        "principle": "Graphic pink sleeves, deep-black waffle and wide denim",
+        "focalPoint": "Light pink against the deep-black torso"
+      },
+      "assessment": {
+        "points": [
+          26,
+          18,
+          13,
+          13,
+          13
+        ],
+        "note": "The full-sleeve inner is tucked; the half-sleeve outer stays untucked. Deep-black waffle gives pale-pink sleeves a sharper graphic edge than charcoal; washed-blue wide legs lighten the lower half. Waffle, smooth sleeves and denim make the casual layering readable, but the black-pastel jump is less gentle than dusky blue. The oversized outer conceals the pink torso. Both tops are oversized; actual clearance and bulk remain unknown. Straight outer hem is known, not actual tucked waist bulk.",
+        "version": "valet-fashion-v18-smooth-oversized-colours",
+        "reviewed": "2026-12-22",
+        "reviewer": "Copilot / gpt-6.1-sol (final editorial review; delegated draft model unavailable)",
+        "evidence": "Metadata-led delegated draft; child model identity unavailable. Final review by Copilot / gpt-6.1-sol reads all60 distinct notes and component judgments across the two-colour batch, both native products, six product editions and60 distinct photographic preview tiles. Owner-supplied commercial views establish smooth oversized full-sleeve crews; no fibre, size, exact dimensions, drape or personal fit is confirmed. Reused model bases preserve photographic shading, not exact oversized geometry or tuck/outer clearance. Canonical recipes preserve actual hems and ordered layers. This navy long sleeve is not the dusky-blue short sleeve. Default and explicit charcoal aliases share their exact composition. AI points are not personal ratings or recommendation ranks; no new dedicated editorial or wear evidence."
+      }
+    },
+    "baby-pink-long-sleeve--black-cargos": {
+      "recommendation": {
+        "title": "Pink tucked / black utility",
+        "mood": "minimal",
+        "reason": "Held at rank 0; editorial points do not change curation or personal ratings.",
+        "score": 0,
+        "status": "held",
+        "principle": "Light torso, tucked oversized crew and straight dark lower",
+        "focalPoint": "Pale-pink torso over black cargos"
+      },
+      "assessment": {
+        "points": [
+          27,
+          19,
+          15,
+          12,
+          13
+        ],
+        "note": "Pale-pink smooth torso over black straight-leg cargos gives the clearest light-over-dark hierarchy here. Tucking conceals the straight hem and establishes a boundary beneath oversized dropped shoulders, but surplus material may gather rather than fit neatly. Utility pockets supply restrained lower detail against the plain crew. Graphic soft-colour casualwear is the strength, not intricate texture. Size, fibre, dimensions, drape and personal fit are unknown.",
+        "version": "valet-fashion-v18-smooth-oversized-colours",
+        "reviewed": "2026-12-22",
+        "reviewer": "Copilot / gpt-6.1-sol (final editorial review; delegated draft model unavailable)",
+        "evidence": "Metadata-led delegated draft; child model identity unavailable. Final review by Copilot / gpt-6.1-sol reads all60 distinct notes and component judgments across the two-colour batch, both native products, six product editions and60 distinct photographic preview tiles. Owner-supplied commercial views establish smooth oversized full-sleeve crews; no fibre, size, exact dimensions, drape or personal fit is confirmed. Reused model bases preserve photographic shading, not exact oversized geometry or tuck/outer clearance. Canonical recipes preserve actual hems and ordered layers. This navy long sleeve is not the dusky-blue short sleeve. Default and explicit charcoal aliases share their exact composition. AI points are not personal ratings or recommendation ranks; no new dedicated editorial or wear evidence."
+      }
+    },
+    "baby-pink-long-sleeve--black-cargos--untucked": {
+      "recommendation": {
+        "title": "Pink loose hem / black utility",
+        "mood": "everyday",
+        "reason": "Held at rank 0; editorial points do not change curation or personal ratings.",
+        "score": 0,
+        "status": "held",
+        "principle": "Broad light upper balanced by known straight dark cargos",
+        "focalPoint": "Exposed pink straight hem against black"
+      },
+      "assessment": {
+        "points": [
+          27,
+          18,
+          16,
+          12,
+          13
+        ],
+        "note": "The exposed untucked pale-pink straight hem makes one broad light block above black straight-leg cargos. Dark utility trousers anchor the oversized dropped-shoulder top without adding known wide-leg volume. Smooth pink against pocket detail keeps casualwear focused, though an unknown long hem could obscure upper pocket detail or reduce visible leg length. This is deliberately roomy, not regular fit. Size, fibre, dimensions, drape and personal fit remain unknown.",
+        "version": "valet-fashion-v18-smooth-oversized-colours",
+        "reviewed": "2026-12-22",
+        "reviewer": "Copilot / gpt-6.1-sol (final editorial review; delegated draft model unavailable)",
+        "evidence": "Metadata-led delegated draft; child model identity unavailable. Final review by Copilot / gpt-6.1-sol reads all60 distinct notes and component judgments across the two-colour batch, both native products, six product editions and60 distinct photographic preview tiles. Owner-supplied commercial views establish smooth oversized full-sleeve crews; no fibre, size, exact dimensions, drape or personal fit is confirmed. Reused model bases preserve photographic shading, not exact oversized geometry or tuck/outer clearance. Canonical recipes preserve actual hems and ordered layers. This navy long sleeve is not the dusky-blue short sleeve. Default and explicit charcoal aliases share their exact composition. AI points are not personal ratings or recommendation ranks; no new dedicated editorial or wear evidence."
+      }
+    },
+    "baby-pink-long-sleeve--black-cargos--reference": {
+      "recommendation": {
+        "title": "Charcoal utility / pink sleeves",
+        "mood": "statement",
+        "reason": "Held at rank 0; editorial points do not change curation or personal ratings.",
+        "score": 0,
+        "status": "held",
+        "principle": "Dark utility column with light sleeve interruptions",
+        "focalPoint": "Pink sleeves rather than a light torso"
+      },
+      "assessment": {
+        "points": [
+          26,
+          16,
+          14,
+          13,
+          12
+        ],
+        "note": "The full-sleeve inner is tucked; the half-sleeve outer stays untucked. Charcoal waffle and black straight-leg cargos form a dark utility column broken by pale-pink sleeves. Pink supplies character but cannot deliver a light torso; the oversized outer conceals the smooth inner torso and the dark garments remain close in depth. Waffle and pockets provide detail separation. Straight legs moderate two oversized tops, but outer clearance and bulk are unverified. Outer straight hem is known; tucked waist bulk is unspecified.",
+        "version": "valet-fashion-v18-smooth-oversized-colours",
+        "reviewed": "2026-12-22",
+        "reviewer": "Copilot / gpt-6.1-sol (final editorial review; delegated draft model unavailable)",
+        "evidence": "Metadata-led delegated draft; child model identity unavailable. Final review by Copilot / gpt-6.1-sol reads all60 distinct notes and component judgments across the two-colour batch, both native products, six product editions and60 distinct photographic preview tiles. Owner-supplied commercial views establish smooth oversized full-sleeve crews; no fibre, size, exact dimensions, drape or personal fit is confirmed. Reused model bases preserve photographic shading, not exact oversized geometry or tuck/outer clearance. Canonical recipes preserve actual hems and ordered layers. This navy long sleeve is not the dusky-blue short sleeve. Default and explicit charcoal aliases share their exact composition. AI points are not personal ratings or recommendation ranks; no new dedicated editorial or wear evidence."
+      }
+    },
+    "baby-pink-long-sleeve--black-cargos--charcoal": {
+      "recommendation": {
+        "title": "Charcoal utility / pink sleeves",
+        "mood": "statement",
+        "reason": "Held at rank 0; editorial points do not change curation or personal ratings.",
+        "score": 0,
+        "status": "held",
+        "principle": "Dark utility column with light sleeve interruptions",
+        "focalPoint": "Pink sleeves rather than a light torso"
+      },
+      "assessment": {
+        "points": [
+          26,
+          16,
+          14,
+          13,
+          12
+        ],
+        "note": "The full-sleeve inner is tucked; the half-sleeve outer stays untucked. Charcoal waffle and black straight-leg cargos form a dark utility column broken by pale-pink sleeves. Pink supplies character but cannot deliver a light torso; the oversized outer conceals the smooth inner torso and the dark garments remain close in depth. Waffle and pockets provide detail separation. Straight legs moderate two oversized tops, but outer clearance and bulk are unverified. Outer straight hem is known; tucked waist bulk is unspecified.",
+        "version": "valet-fashion-v18-smooth-oversized-colours",
+        "reviewed": "2026-12-22",
+        "reviewer": "Copilot / gpt-6.1-sol (final editorial review; delegated draft model unavailable)",
+        "evidence": "Metadata-led delegated draft; child model identity unavailable. Final review by Copilot / gpt-6.1-sol reads all60 distinct notes and component judgments across the two-colour batch, both native products, six product editions and60 distinct photographic preview tiles. Owner-supplied commercial views establish smooth oversized full-sleeve crews; no fibre, size, exact dimensions, drape or personal fit is confirmed. Reused model bases preserve photographic shading, not exact oversized geometry or tuck/outer clearance. Canonical recipes preserve actual hems and ordered layers. This navy long sleeve is not the dusky-blue short sleeve. Default and explicit charcoal aliases share their exact composition. AI points are not personal ratings or recommendation ranks; no new dedicated editorial or wear evidence."
+      }
+    },
+    "baby-pink-long-sleeve--black-cargos--warm-sand": {
+      "recommendation": {
+        "title": "Warm sand / pink / black utility",
+        "mood": "everyday",
+        "reason": "Held at rank 0; editorial points do not change curation or personal ratings.",
+        "score": 0,
+        "status": "held",
+        "principle": "Soft warm upper grouping anchored by black straight legs",
+        "focalPoint": "Peach-sand torso with subordinate pink sleeves"
+      },
+      "assessment": {
+        "points": [
+          26,
+          17,
+          14,
+          13,
+          12
+        ],
+        "note": "The full-sleeve inner is tucked; the half-sleeve outer stays untucked. Peach-beige waffle and pale-pink sleeves group softly above black straight-leg cargos, whose darkness anchors the similar-lightness upper. Smooth sleeves, waffle torso and utility pockets have readable casual roles, although sand can absorb the pink accent. The oversized outer conceals the pink torso. Two oversized shoulder cuts require unverified clearance; actual bulk is unknown, not a confirmed flaw. Straight outer hem is known; tucked waist bulk is unspecified.",
+        "version": "valet-fashion-v18-smooth-oversized-colours",
+        "reviewed": "2026-12-22",
+        "reviewer": "Copilot / gpt-6.1-sol (final editorial review; delegated draft model unavailable)",
+        "evidence": "Metadata-led delegated draft; child model identity unavailable. Final review by Copilot / gpt-6.1-sol reads all60 distinct notes and component judgments across the two-colour batch, both native products, six product editions and60 distinct photographic preview tiles. Owner-supplied commercial views establish smooth oversized full-sleeve crews; no fibre, size, exact dimensions, drape or personal fit is confirmed. Reused model bases preserve photographic shading, not exact oversized geometry or tuck/outer clearance. Canonical recipes preserve actual hems and ordered layers. This navy long sleeve is not the dusky-blue short sleeve. Default and explicit charcoal aliases share their exact composition. AI points are not personal ratings or recommendation ranks; no new dedicated editorial or wear evidence."
+      }
+    },
+    "baby-pink-long-sleeve--black-cargos--navy-blue": {
+      "recommendation": {
+        "title": "Dusky blue utility / pink sleeves",
+        "mood": "statement",
+        "reason": "Held at rank 0; editorial points do not change curation or personal ratings.",
+        "score": 0,
+        "status": "held",
+        "principle": "Smooth dark palette with a single soft light accent",
+        "focalPoint": "Pale-pink sleeves beside slate-navy"
+      },
+      "assessment": {
+        "points": [
+          27,
+          16,
+          14,
+          12,
+          13
+        ],
+        "note": "The full-sleeve inner is tucked; the half-sleeve outer stays untucked. Dusky slate-navy and black straight-leg cargos carry a restrained dark palette; pale-pink sleeves are the single light accent. Navy differs by hue but the torso-to-trouser value break is modest. Smooth tops and utility pockets support clean layered casualwear. The oversized outer conceals the pink torso, sacrificing a light chest. Two oversized tops need unknown outer clearance; bulk and actual tucked waist bulk remain unverified despite known straight hems.",
+        "version": "valet-fashion-v18-smooth-oversized-colours",
+        "reviewed": "2026-12-22",
+        "reviewer": "Copilot / gpt-6.1-sol (final editorial review; delegated draft model unavailable)",
+        "evidence": "Metadata-led delegated draft; child model identity unavailable. Final review by Copilot / gpt-6.1-sol reads all60 distinct notes and component judgments across the two-colour batch, both native products, six product editions and60 distinct photographic preview tiles. Owner-supplied commercial views establish smooth oversized full-sleeve crews; no fibre, size, exact dimensions, drape or personal fit is confirmed. Reused model bases preserve photographic shading, not exact oversized geometry or tuck/outer clearance. Canonical recipes preserve actual hems and ordered layers. This navy long sleeve is not the dusky-blue short sleeve. Default and explicit charcoal aliases share their exact composition. AI points are not personal ratings or recommendation ranks; no new dedicated editorial or wear evidence."
+      }
+    },
+    "baby-pink-long-sleeve--black-cargos--owned-deep-black-oversized-tee": {
+      "recommendation": {
+        "title": "Black column / pink sleeves",
+        "mood": "statement",
+        "reason": "Held at rank 0; editorial points do not change curation or personal ratings.",
+        "score": 0,
+        "status": "held",
+        "principle": "Near-black column punctuated by pale full sleeves",
+        "focalPoint": "Graphic pale-pink sleeve accents"
+      },
+      "assessment": {
+        "points": [
+          27,
+          17,
+          14,
+          13,
+          13
+        ],
+        "note": "The full-sleeve inner is tucked; the half-sleeve outer stays untucked. Deep-black waffle and black straight-leg cargos create an intentional near-black column punctuated by pale-pink sleeves. Their contrast supplies a strong accent, not a light torso; exact black dye separation cannot be assumed. Waffle, smooth sleeves and pockets give street-casual detail. The oversized outer conceals the pink torso. Both tops are oversized: clearance and actual bulk are unknown. Straight outer hem is known, but actual tucked waist bulk is not.",
+        "version": "valet-fashion-v18-smooth-oversized-colours",
+        "reviewed": "2026-12-22",
+        "reviewer": "Copilot / gpt-6.1-sol (final editorial review; delegated draft model unavailable)",
+        "evidence": "Metadata-led delegated draft; child model identity unavailable. Final review by Copilot / gpt-6.1-sol reads all60 distinct notes and component judgments across the two-colour batch, both native products, six product editions and60 distinct photographic preview tiles. Owner-supplied commercial views establish smooth oversized full-sleeve crews; no fibre, size, exact dimensions, drape or personal fit is confirmed. Reused model bases preserve photographic shading, not exact oversized geometry or tuck/outer clearance. Canonical recipes preserve actual hems and ordered layers. This navy long sleeve is not the dusky-blue short sleeve. Default and explicit charcoal aliases share their exact composition. AI points are not personal ratings or recommendation ranks; no new dedicated editorial or wear evidence."
+      }
+    },
+    "baby-pink-long-sleeve--deep-charcoal-cargos": {
+      "recommendation": {
+        "title": "Pink tucked / charcoal utility",
+        "mood": "minimal",
+        "reason": "Held at rank 0; editorial points do not change curation or personal ratings.",
+        "score": 0,
+        "status": "held",
+        "principle": "Soft dark anchor beneath a tucked light oversized crew",
+        "focalPoint": "Pale-pink torso and defined waist boundary"
+      },
+      "assessment": {
+        "points": [
+          27,
+          18,
+          15,
+          12,
+          13
+        ],
+        "note": "Pale pink above deep-charcoal straight-leg cargos retains strong light-torso hierarchy with a softer dark anchor than black. Tucking conceals the straight hem and marks a waist beneath oversized dropped shoulders; unknown surplus cloth may complicate that line. The smooth crew leaves utility pockets to carry detail, giving restrained casual character without much texture. Size, fibre, dimensions, drape and personal fit are unknown.",
+        "version": "valet-fashion-v18-smooth-oversized-colours",
+        "reviewed": "2026-12-22",
+        "reviewer": "Copilot / gpt-6.1-sol (final editorial review; delegated draft model unavailable)",
+        "evidence": "Metadata-led delegated draft; child model identity unavailable. Final review by Copilot / gpt-6.1-sol reads all60 distinct notes and component judgments across the two-colour batch, both native products, six product editions and60 distinct photographic preview tiles. Owner-supplied commercial views establish smooth oversized full-sleeve crews; no fibre, size, exact dimensions, drape or personal fit is confirmed. Reused model bases preserve photographic shading, not exact oversized geometry or tuck/outer clearance. Canonical recipes preserve actual hems and ordered layers. This navy long sleeve is not the dusky-blue short sleeve. Default and explicit charcoal aliases share their exact composition. AI points are not personal ratings or recommendation ranks; no new dedicated editorial or wear evidence."
+      }
+    },
+    "baby-pink-long-sleeve--deep-charcoal-cargos--untucked": {
+      "recommendation": {
+        "title": "Pink loose line / charcoal utility",
+        "mood": "everyday",
+        "reason": "Held at rank 0; editorial points do not change curation or personal ratings.",
+        "score": 0,
+        "status": "held",
+        "principle": "Loose pink straight hem over a controlled dark lower",
+        "focalPoint": "Soft light torso against deep charcoal"
+      },
+      "assessment": {
+        "points": [
+          27,
+          17,
+          16,
+          12,
+          13
+        ],
+        "note": "The untucked pale-pink smooth straight hem meets deep-charcoal straight-leg cargos, giving the broad upper a clear darker base. Dropped shoulders and an oversized torso read deliberately relaxed, while utility pockets stop the quiet palette becoming entirely featureless. The softer contrast works, but unmeasured hem length could cover useful trouser detail. Size, fibre, dimensions, drape and personal fit remain unknown; no regular fit is assumed.",
+        "version": "valet-fashion-v18-smooth-oversized-colours",
+        "reviewed": "2026-12-22",
+        "reviewer": "Copilot / gpt-6.1-sol (final editorial review; delegated draft model unavailable)",
+        "evidence": "Metadata-led delegated draft; child model identity unavailable. Final review by Copilot / gpt-6.1-sol reads all60 distinct notes and component judgments across the two-colour batch, both native products, six product editions and60 distinct photographic preview tiles. Owner-supplied commercial views establish smooth oversized full-sleeve crews; no fibre, size, exact dimensions, drape or personal fit is confirmed. Reused model bases preserve photographic shading, not exact oversized geometry or tuck/outer clearance. Canonical recipes preserve actual hems and ordered layers. This navy long sleeve is not the dusky-blue short sleeve. Default and explicit charcoal aliases share their exact composition. AI points are not personal ratings or recommendation ranks; no new dedicated editorial or wear evidence."
+      }
+    },
+    "baby-pink-long-sleeve--deep-charcoal-cargos--reference": {
+      "recommendation": {
+        "title": "Charcoal tonal stack / pink sleeves",
+        "mood": "statement",
+        "reason": "Held at rank 0; editorial points do not change curation or personal ratings.",
+        "score": 0,
+        "status": "held",
+        "principle": "Close charcoal values need the sleeve and texture distinction",
+        "focalPoint": "Pink sleeves interrupting an otherwise dark column"
+      },
+      "assessment": {
+        "points": [
+          25,
+          14,
+          14,
+          13,
+          11
+        ],
+        "note": "The full-sleeve inner is tucked; the half-sleeve outer stays untucked. Charcoal waffle and almost same-depth charcoal straight-leg cargos form a low-separation column, with pale-pink sleeves the only clear light break. Waffle and pockets provide distinction but cannot restore a light torso. The oversized outer conceals the smooth pink chest; tonal flatness limits this half-over-full edit despite its sleeve character. Both tops are oversized; outer clearance, bulk and tucked waist bulk are unknown. Outer straight hem is known.",
+        "version": "valet-fashion-v18-smooth-oversized-colours",
+        "reviewed": "2026-12-22",
+        "reviewer": "Copilot / gpt-6.1-sol (final editorial review; delegated draft model unavailable)",
+        "evidence": "Metadata-led delegated draft; child model identity unavailable. Final review by Copilot / gpt-6.1-sol reads all60 distinct notes and component judgments across the two-colour batch, both native products, six product editions and60 distinct photographic preview tiles. Owner-supplied commercial views establish smooth oversized full-sleeve crews; no fibre, size, exact dimensions, drape or personal fit is confirmed. Reused model bases preserve photographic shading, not exact oversized geometry or tuck/outer clearance. Canonical recipes preserve actual hems and ordered layers. This navy long sleeve is not the dusky-blue short sleeve. Default and explicit charcoal aliases share their exact composition. AI points are not personal ratings or recommendation ranks; no new dedicated editorial or wear evidence."
+      }
+    },
+    "baby-pink-long-sleeve--deep-charcoal-cargos--charcoal": {
+      "recommendation": {
+        "title": "Charcoal tonal stack / pink sleeves",
+        "mood": "statement",
+        "reason": "Held at rank 0; editorial points do not change curation or personal ratings.",
+        "score": 0,
+        "status": "held",
+        "principle": "Close charcoal values need the sleeve and texture distinction",
+        "focalPoint": "Pink sleeves interrupting an otherwise dark column"
+      },
+      "assessment": {
+        "points": [
+          25,
+          14,
+          14,
+          13,
+          11
+        ],
+        "note": "The full-sleeve inner is tucked; the half-sleeve outer stays untucked. Charcoal waffle and almost same-depth charcoal straight-leg cargos form a low-separation column, with pale-pink sleeves the only clear light break. Waffle and pockets provide distinction but cannot restore a light torso. The oversized outer conceals the smooth pink chest; tonal flatness limits this half-over-full edit despite its sleeve character. Both tops are oversized; outer clearance, bulk and tucked waist bulk are unknown. Outer straight hem is known.",
+        "version": "valet-fashion-v18-smooth-oversized-colours",
+        "reviewed": "2026-12-22",
+        "reviewer": "Copilot / gpt-6.1-sol (final editorial review; delegated draft model unavailable)",
+        "evidence": "Metadata-led delegated draft; child model identity unavailable. Final review by Copilot / gpt-6.1-sol reads all60 distinct notes and component judgments across the two-colour batch, both native products, six product editions and60 distinct photographic preview tiles. Owner-supplied commercial views establish smooth oversized full-sleeve crews; no fibre, size, exact dimensions, drape or personal fit is confirmed. Reused model bases preserve photographic shading, not exact oversized geometry or tuck/outer clearance. Canonical recipes preserve actual hems and ordered layers. This navy long sleeve is not the dusky-blue short sleeve. Default and explicit charcoal aliases share their exact composition. AI points are not personal ratings or recommendation ranks; no new dedicated editorial or wear evidence."
+      }
+    },
+    "baby-pink-long-sleeve--deep-charcoal-cargos--warm-sand": {
+      "recommendation": {
+        "title": "Sand pink upper / charcoal lower",
+        "mood": "everyday",
+        "reason": "Held at rank 0; editorial points do not change curation or personal ratings.",
+        "score": 0,
+        "status": "held",
+        "principle": "Light related upper anchored by deep-charcoal straight legs",
+        "focalPoint": "Warm sand torso with supporting pink sleeves"
+      },
+      "assessment": {
+        "points": [
+          26,
+          17,
+          14,
+          13,
+          12
+        ],
+        "note": "The full-sleeve inner is tucked; the half-sleeve outer stays untucked. Peach-sand waffle and soft-pink sleeves group above deep-charcoal straight-leg cargos as a light-upper/dark-lower arrangement. Sand dominates by area; waffle and utility detail give smooth sleeves context, although the pale warm hues can blur at the seam. The oversized outer conceals the pink torso. Two oversized tops require unknown clearance despite the controlled lower. Actual bulk and tucked waist bulk are unverified; outer straight hem is known.",
+        "version": "valet-fashion-v18-smooth-oversized-colours",
+        "reviewed": "2026-12-22",
+        "reviewer": "Copilot / gpt-6.1-sol (final editorial review; delegated draft model unavailable)",
+        "evidence": "Metadata-led delegated draft; child model identity unavailable. Final review by Copilot / gpt-6.1-sol reads all60 distinct notes and component judgments across the two-colour batch, both native products, six product editions and60 distinct photographic preview tiles. Owner-supplied commercial views establish smooth oversized full-sleeve crews; no fibre, size, exact dimensions, drape or personal fit is confirmed. Reused model bases preserve photographic shading, not exact oversized geometry or tuck/outer clearance. Canonical recipes preserve actual hems and ordered layers. This navy long sleeve is not the dusky-blue short sleeve. Default and explicit charcoal aliases share their exact composition. AI points are not personal ratings or recommendation ranks; no new dedicated editorial or wear evidence."
+      }
+    },
+    "baby-pink-long-sleeve--deep-charcoal-cargos--navy-blue": {
+      "recommendation": {
+        "title": "Slate blue / pink / charcoal",
+        "mood": "statement",
+        "reason": "Held at rank 0; editorial points do not change curation or personal ratings.",
+        "score": 0,
+        "status": "held",
+        "principle": "Hue-led dark separation with one light sleeve accent",
+        "focalPoint": "Pink sleeves beside dusky blue"
+      },
+      "assessment": {
+        "points": [
+          27,
+          15,
+          14,
+          12,
+          13
+        ],
+        "note": "The full-sleeve inner is tucked; the half-sleeve outer stays untucked. Dusky blue torso, pale-pink sleeves and deep-charcoal straight-leg cargos establish a muted cool palette. Navy-to-charcoal separation is hue-led, not a bold value break. Smooth upper surfaces and cargo pockets support clean layered character, but the centre remains dark. The oversized outer conceals the pink torso. Both tops are oversized; actual outer clearance, bulk and tucked waist bulk remain unknown despite their known straight hems.",
+        "version": "valet-fashion-v18-smooth-oversized-colours",
+        "reviewed": "2026-12-22",
+        "reviewer": "Copilot / gpt-6.1-sol (final editorial review; delegated draft model unavailable)",
+        "evidence": "Metadata-led delegated draft; child model identity unavailable. Final review by Copilot / gpt-6.1-sol reads all60 distinct notes and component judgments across the two-colour batch, both native products, six product editions and60 distinct photographic preview tiles. Owner-supplied commercial views establish smooth oversized full-sleeve crews; no fibre, size, exact dimensions, drape or personal fit is confirmed. Reused model bases preserve photographic shading, not exact oversized geometry or tuck/outer clearance. Canonical recipes preserve actual hems and ordered layers. This navy long sleeve is not the dusky-blue short sleeve. Default and explicit charcoal aliases share their exact composition. AI points are not personal ratings or recommendation ranks; no new dedicated editorial or wear evidence."
+      }
+    },
+    "baby-pink-long-sleeve--deep-charcoal-cargos--owned-deep-black-oversized-tee": {
+      "recommendation": {
+        "title": "Deep black / pink / charcoal utility",
+        "mood": "statement",
+        "reason": "Held at rank 0; editorial points do not change curation or personal ratings.",
+        "score": 0,
+        "status": "held",
+        "principle": "Dark-to-less-dark column with smooth pale sleeve accents",
+        "focalPoint": "Pink sleeves framing deep-black waffle"
+      },
+      "assessment": {
+        "points": [
+          26,
+          17,
+          14,
+          13,
+          12
+        ],
+        "note": "The full-sleeve inner is tucked; the half-sleeve outer stays untucked. Deep-black waffle is darker than charcoal straight-leg cargos, giving more central separation than the charcoal outer; pale-pink sleeves remain brightest. Waffle, smooth sleeves and utility pockets support intentional casual detail, but a dark-to-less-dark centre still yields no light torso. The oversized outer conceals the pink chest. Both tops are oversized, not a slim inner stack: clearance and bulk are unknown. Outer straight hem is known, tucked waist bulk is not.",
+        "version": "valet-fashion-v18-smooth-oversized-colours",
+        "reviewed": "2026-12-22",
+        "reviewer": "Copilot / gpt-6.1-sol (final editorial review; delegated draft model unavailable)",
+        "evidence": "Metadata-led delegated draft; child model identity unavailable. Final review by Copilot / gpt-6.1-sol reads all60 distinct notes and component judgments across the two-colour batch, both native products, six product editions and60 distinct photographic preview tiles. Owner-supplied commercial views establish smooth oversized full-sleeve crews; no fibre, size, exact dimensions, drape or personal fit is confirmed. Reused model bases preserve photographic shading, not exact oversized geometry or tuck/outer clearance. Canonical recipes preserve actual hems and ordered layers. This navy long sleeve is not the dusky-blue short sleeve. Default and explicit charcoal aliases share their exact composition. AI points are not personal ratings or recommendation ranks; no new dedicated editorial or wear evidence."
+      }
+    },
+    "baby-pink-long-sleeve--olive-cargos": {
+      "recommendation": {
+        "title": "Pink tucked / muted olive",
+        "mood": "everyday",
+        "reason": "Held at rank 0; editorial points do not change curation or personal ratings.",
+        "score": 0,
+        "status": "held",
+        "principle": "Soft pink versus earthy lower with a tucked boundary",
+        "focalPoint": "Light pink torso over muted olive"
+      },
+      "assessment": {
+        "points": [
+          26,
+          17,
+          14,
+          12,
+          13
+        ],
+        "note": "Pale pink and muted olive make a purposeful soft-colour/earthy contrast, with the lighter smooth torso leading. Tucking conceals the straight hem and defines a boundary under oversized dropped shoulders. Cargo utility detail adds character without invented ribbing, but olive trouser volume is unconfirmed and tucked surplus may bunch. The colour-led casual idea is clearer than its physical proportions. Size, fibre, dimensions, drape and personal fit remain unknown.",
+        "version": "valet-fashion-v18-smooth-oversized-colours",
+        "reviewed": "2026-12-22",
+        "reviewer": "Copilot / gpt-6.1-sol (final editorial review; delegated draft model unavailable)",
+        "evidence": "Metadata-led delegated draft; child model identity unavailable. Final review by Copilot / gpt-6.1-sol reads all60 distinct notes and component judgments across the two-colour batch, both native products, six product editions and60 distinct photographic preview tiles. Owner-supplied commercial views establish smooth oversized full-sleeve crews; no fibre, size, exact dimensions, drape or personal fit is confirmed. Reused model bases preserve photographic shading, not exact oversized geometry or tuck/outer clearance. Canonical recipes preserve actual hems and ordered layers. This navy long sleeve is not the dusky-blue short sleeve. Default and explicit charcoal aliases share their exact composition. AI points are not personal ratings or recommendation ranks; no new dedicated editorial or wear evidence."
+      }
+    },
+    "baby-pink-long-sleeve--olive-cargos--untucked": {
+      "recommendation": {
+        "title": "Pink loose block / muted olive",
+        "mood": "everyday",
+        "reason": "Held at rank 0; editorial points do not change curation or personal ratings.",
+        "score": 0,
+        "status": "held",
+        "principle": "Exposed pink hem and earthy utility lower",
+        "focalPoint": "Broad soft-pink field above olive"
+      },
+      "assessment": {
+        "points": [
+          26,
+          16,
+          15,
+          12,
+          13
+        ],
+        "note": "The broad pale-pink smooth torso and exposed untucked straight hem contrast gently with muted olive cargos. Pink leads in lightness while olive grounds the look through an earthy field and utility identity. Oversized dropped shoulders make the casual line deliberate, but unknown lower-leg shape and top length prevent a confirmed balanced loose outline. Plain fabric usefully leaves the colour pairing in charge. Size, fibre, dimensions and personal fit remain unknown.",
+        "version": "valet-fashion-v18-smooth-oversized-colours",
+        "reviewed": "2026-12-22",
+        "reviewer": "Copilot / gpt-6.1-sol (final editorial review; delegated draft model unavailable)",
+        "evidence": "Metadata-led delegated draft; child model identity unavailable. Final review by Copilot / gpt-6.1-sol reads all60 distinct notes and component judgments across the two-colour batch, both native products, six product editions and60 distinct photographic preview tiles. Owner-supplied commercial views establish smooth oversized full-sleeve crews; no fibre, size, exact dimensions, drape or personal fit is confirmed. Reused model bases preserve photographic shading, not exact oversized geometry or tuck/outer clearance. Canonical recipes preserve actual hems and ordered layers. This navy long sleeve is not the dusky-blue short sleeve. Default and explicit charcoal aliases share their exact composition. AI points are not personal ratings or recommendation ranks; no new dedicated editorial or wear evidence."
+      }
+    },
+    "baby-pink-long-sleeve--olive-cargos--reference": {
+      "recommendation": {
+        "title": "Charcoal / pink / olive utility",
+        "mood": "statement",
+        "reason": "Held at rank 0; editorial points do not change curation or personal ratings.",
+        "score": 0,
+        "status": "held",
+        "principle": "Dark torso, pale sleeve accent and earthy lower",
+        "focalPoint": "Pale-pink sleeves against charcoal"
+      },
+      "assessment": {
+        "points": [
+          25,
+          16,
+          13,
+          13,
+          12
+        ],
+        "note": "The full-sleeve inner is tucked; the half-sleeve outer stays untucked. Charcoal waffle torso, pale-pink sleeves and muted olive cargos give dark anchor, light accent and earthy lower distinct roles. Waffle and utility detail strengthen half-over-full character, although olive introduces another hue beside an already explicit sleeve contrast. The oversized outer conceals the smooth pink torso. Unknown cargo volume compounds the two oversized tops: actual clearance and bulk are unverified. Outer straight hem is known; tucked waist bulk is unspecified.",
+        "version": "valet-fashion-v18-smooth-oversized-colours",
+        "reviewed": "2026-12-22",
+        "reviewer": "Copilot / gpt-6.1-sol (final editorial review; delegated draft model unavailable)",
+        "evidence": "Metadata-led delegated draft; child model identity unavailable. Final review by Copilot / gpt-6.1-sol reads all60 distinct notes and component judgments across the two-colour batch, both native products, six product editions and60 distinct photographic preview tiles. Owner-supplied commercial views establish smooth oversized full-sleeve crews; no fibre, size, exact dimensions, drape or personal fit is confirmed. Reused model bases preserve photographic shading, not exact oversized geometry or tuck/outer clearance. Canonical recipes preserve actual hems and ordered layers. This navy long sleeve is not the dusky-blue short sleeve. Default and explicit charcoal aliases share their exact composition. AI points are not personal ratings or recommendation ranks; no new dedicated editorial or wear evidence."
+      }
+    },
+    "baby-pink-long-sleeve--olive-cargos--charcoal": {
+      "recommendation": {
+        "title": "Charcoal / pink / olive utility",
+        "mood": "statement",
+        "reason": "Held at rank 0; editorial points do not change curation or personal ratings.",
+        "score": 0,
+        "status": "held",
+        "principle": "Dark torso, pale sleeve accent and earthy lower",
+        "focalPoint": "Pale-pink sleeves against charcoal"
+      },
+      "assessment": {
+        "points": [
+          25,
+          16,
+          13,
+          13,
+          12
+        ],
+        "note": "The full-sleeve inner is tucked; the half-sleeve outer stays untucked. Charcoal waffle torso, pale-pink sleeves and muted olive cargos give dark anchor, light accent and earthy lower distinct roles. Waffle and utility detail strengthen half-over-full character, although olive introduces another hue beside an already explicit sleeve contrast. The oversized outer conceals the smooth pink torso. Unknown cargo volume compounds the two oversized tops: actual clearance and bulk are unverified. Outer straight hem is known; tucked waist bulk is unspecified.",
+        "version": "valet-fashion-v18-smooth-oversized-colours",
+        "reviewed": "2026-12-22",
+        "reviewer": "Copilot / gpt-6.1-sol (final editorial review; delegated draft model unavailable)",
+        "evidence": "Metadata-led delegated draft; child model identity unavailable. Final review by Copilot / gpt-6.1-sol reads all60 distinct notes and component judgments across the two-colour batch, both native products, six product editions and60 distinct photographic preview tiles. Owner-supplied commercial views establish smooth oversized full-sleeve crews; no fibre, size, exact dimensions, drape or personal fit is confirmed. Reused model bases preserve photographic shading, not exact oversized geometry or tuck/outer clearance. Canonical recipes preserve actual hems and ordered layers. This navy long sleeve is not the dusky-blue short sleeve. Default and explicit charcoal aliases share their exact composition. AI points are not personal ratings or recommendation ranks; no new dedicated editorial or wear evidence."
+      }
+    },
+    "baby-pink-long-sleeve--olive-cargos--warm-sand": {
+      "recommendation": {
+        "title": "Sand pink / olive soft utility",
+        "mood": "everyday",
+        "reason": "Held at rank 0; editorial points do not change curation or personal ratings.",
+        "score": 0,
+        "status": "held",
+        "principle": "Soft earthy palette needs clearer focus",
+        "focalPoint": "Peach-sand torso with a quiet pink accent"
+      },
+      "assessment": {
+        "points": [
+          23,
+          14,
+          13,
+          13,
+          11
+        ],
+        "note": "The full-sleeve inner is tucked; the half-sleeve outer stays untucked. Peach-sand waffle and pale-pink sleeves above muted olive cargos make a soft earthy palette, but no field provides a decisive dark anchor and sand can obscure pink. Waffle versus smooth sleeves gives texture distinction; utility detail adds character at the cost of a busier colour story. The oversized outer conceals the pink torso. Two oversized tops and unknown cargo shape leave clearance and bulk unresolved. Outer straight hem is known; tucked waist bulk is not.",
+        "version": "valet-fashion-v18-smooth-oversized-colours",
+        "reviewed": "2026-12-22",
+        "reviewer": "Copilot / gpt-6.1-sol (final editorial review; delegated draft model unavailable)",
+        "evidence": "Metadata-led delegated draft; child model identity unavailable. Final review by Copilot / gpt-6.1-sol reads all60 distinct notes and component judgments across the two-colour batch, both native products, six product editions and60 distinct photographic preview tiles. Owner-supplied commercial views establish smooth oversized full-sleeve crews; no fibre, size, exact dimensions, drape or personal fit is confirmed. Reused model bases preserve photographic shading, not exact oversized geometry or tuck/outer clearance. Canonical recipes preserve actual hems and ordered layers. This navy long sleeve is not the dusky-blue short sleeve. Default and explicit charcoal aliases share their exact composition. AI points are not personal ratings or recommendation ranks; no new dedicated editorial or wear evidence."
+      }
+    },
+    "baby-pink-long-sleeve--olive-cargos--navy-blue": {
+      "recommendation": {
+        "title": "Dusky blue / pink / olive",
+        "mood": "statement",
+        "reason": "Held at rank 0; editorial points do not change curation or personal ratings.",
+        "score": 0,
+        "status": "held",
+        "principle": "Blue-earth relationship with a single light sleeve colour",
+        "focalPoint": "Pink sleeves beside muted slate-navy"
+      },
+      "assessment": {
+        "points": [
+          26,
+          16,
+          13,
+          12,
+          13
+        ],
+        "note": "The full-sleeve inner is tucked; the half-sleeve outer stays untucked. Muted slate-navy and olive cargos establish a quiet blue-earth relationship with pale-pink sleeves lightest. Navy leads by area and depth, but pink at both arms and coloured trousers share attention. Smooth upper fabric avoids extra texture competition while cargo detail supports casual character. The oversized outer conceals the pink torso. Both tops are oversized and olive trouser volume is unknown; outer clearance, actual bulk and tucked waist bulk remain unverified despite known straight hems.",
+        "version": "valet-fashion-v18-smooth-oversized-colours",
+        "reviewed": "2026-12-22",
+        "reviewer": "Copilot / gpt-6.1-sol (final editorial review; delegated draft model unavailable)",
+        "evidence": "Metadata-led delegated draft; child model identity unavailable. Final review by Copilot / gpt-6.1-sol reads all60 distinct notes and component judgments across the two-colour batch, both native products, six product editions and60 distinct photographic preview tiles. Owner-supplied commercial views establish smooth oversized full-sleeve crews; no fibre, size, exact dimensions, drape or personal fit is confirmed. Reused model bases preserve photographic shading, not exact oversized geometry or tuck/outer clearance. Canonical recipes preserve actual hems and ordered layers. This navy long sleeve is not the dusky-blue short sleeve. Default and explicit charcoal aliases share their exact composition. AI points are not personal ratings or recommendation ranks; no new dedicated editorial or wear evidence."
+      }
+    },
+    "baby-pink-long-sleeve--olive-cargos--owned-deep-black-oversized-tee": {
+      "recommendation": {
+        "title": "Black / pink / olive utility",
+        "mood": "statement",
+        "reason": "Held at rank 0; editorial points do not change curation or personal ratings.",
+        "score": 0,
+        "status": "held",
+        "principle": "Deep dark anchor and pastel sleeve accents above earthy cargos",
+        "focalPoint": "Pale-pink sleeves framing black waffle"
+      },
+      "assessment": {
+        "points": [
+          25,
+          17,
+          13,
+          13,
+          12
+        ],
+        "note": "The full-sleeve inner is tucked; the half-sleeve outer stays untucked. Deep-black waffle separates firmly from muted olive cargos while pale-pink sleeves punctuate the sides. Black anchors the three-colour palette, although its pastel edge is sharper than the earthy lower suggests. Waffle and utility detail reinforce robust casual character against smooth pink. The oversized outer conceals the pink torso. Two oversized tops may make a heavy stack; unknown cargo shape, actual outer clearance and bulk limit confidence. Outer straight hem is known; tucked waist bulk is not.",
+        "version": "valet-fashion-v18-smooth-oversized-colours",
+        "reviewed": "2026-12-22",
+        "reviewer": "Copilot / gpt-6.1-sol (final editorial review; delegated draft model unavailable)",
+        "evidence": "Metadata-led delegated draft; child model identity unavailable. Final review by Copilot / gpt-6.1-sol reads all60 distinct notes and component judgments across the two-colour batch, both native products, six product editions and60 distinct photographic preview tiles. Owner-supplied commercial views establish smooth oversized full-sleeve crews; no fibre, size, exact dimensions, drape or personal fit is confirmed. Reused model bases preserve photographic shading, not exact oversized geometry or tuck/outer clearance. Canonical recipes preserve actual hems and ordered layers. This navy long sleeve is not the dusky-blue short sleeve. Default and explicit charcoal aliases share their exact composition. AI points are not personal ratings or recommendation ranks; no new dedicated editorial or wear evidence."
+      }
+    },
+    "baby-pink-long-sleeve--light-grey-jeans": {
+      "recommendation": {
+        "title": "Pink tucked / light grey denim",
+        "mood": "minimal",
+        "reason": "Held at rank 0; editorial points do not change curation or personal ratings.",
+        "score": 0,
+        "status": "held",
+        "principle": "Tucked boundary distinguishes close light fields",
+        "focalPoint": "Pink hue rather than strong value contrast"
+      },
+      "assessment": {
+        "points": [
+          26,
+          14,
+          14,
+          11,
+          12
+        ],
+        "note": "Pale pink with light-grey plain denim gives a restrained soft palette; hue distinguishes the top more than value. Tucking conceals the straight hem and introduces a boundary beneath oversized dropped shoulders, but surplus cloth may weaken its crispness. Plain denim beside uniform smooth fabric keeps the edit clean with little textural drama. Unknown trouser shape makes this gentler and less defined than pink over black. Size, fibre, dimensions, drape and personal fit remain unknown.",
+        "version": "valet-fashion-v18-smooth-oversized-colours",
+        "reviewed": "2026-12-22",
+        "reviewer": "Copilot / gpt-6.1-sol (final editorial review; delegated draft model unavailable)",
+        "evidence": "Metadata-led delegated draft; child model identity unavailable. Final review by Copilot / gpt-6.1-sol reads all60 distinct notes and component judgments across the two-colour batch, both native products, six product editions and60 distinct photographic preview tiles. Owner-supplied commercial views establish smooth oversized full-sleeve crews; no fibre, size, exact dimensions, drape or personal fit is confirmed. Reused model bases preserve photographic shading, not exact oversized geometry or tuck/outer clearance. Canonical recipes preserve actual hems and ordered layers. This navy long sleeve is not the dusky-blue short sleeve. Default and explicit charcoal aliases share their exact composition. AI points are not personal ratings or recommendation ranks; no new dedicated editorial or wear evidence."
+      }
+    },
+    "baby-pink-long-sleeve--light-grey-jeans--untucked": {
+      "recommendation": {
+        "title": "Pink loose hem / light grey denim",
+        "mood": "minimal",
+        "reason": "Held at rank 0; editorial points do not change curation or personal ratings.",
+        "score": 0,
+        "status": "held",
+        "principle": "Low-contrast soft blocks with an exposed loose hem",
+        "focalPoint": "Pale-pink oversized torso"
+      },
+      "assessment": {
+        "points": [
+          26,
+          13,
+          14,
+          11,
+          12
+        ],
+        "note": "Pale-pink smooth fabric and light-grey plain denim create an airy low-contrast composition rather than graphic separation. The exposed untucked straight hem gives the oversized dropped-shoulder top an honest loose outline, but close values weaken the torso-to-leg boundary. With no pronounced known texture or confirmed denim leg shape, character rests on pink and the roomy upper. Actual lengths must establish distinction. Size, fibre, dimensions, drape and personal fit are unknown.",
+        "version": "valet-fashion-v18-smooth-oversized-colours",
+        "reviewed": "2026-12-22",
+        "reviewer": "Copilot / gpt-6.1-sol (final editorial review; delegated draft model unavailable)",
+        "evidence": "Metadata-led delegated draft; child model identity unavailable. Final review by Copilot / gpt-6.1-sol reads all60 distinct notes and component judgments across the two-colour batch, both native products, six product editions and60 distinct photographic preview tiles. Owner-supplied commercial views establish smooth oversized full-sleeve crews; no fibre, size, exact dimensions, drape or personal fit is confirmed. Reused model bases preserve photographic shading, not exact oversized geometry or tuck/outer clearance. Canonical recipes preserve actual hems and ordered layers. This navy long sleeve is not the dusky-blue short sleeve. Default and explicit charcoal aliases share their exact composition. AI points are not personal ratings or recommendation ranks; no new dedicated editorial or wear evidence."
+      }
+    },
+    "baby-pink-long-sleeve--light-grey-jeans--reference": {
+      "recommendation": {
+        "title": "Charcoal / pink / light grey denim",
+        "mood": "statement",
+        "reason": "Held at rank 0; editorial points do not change curation or personal ratings.",
+        "score": 0,
+        "status": "held",
+        "principle": "Dark torso separates light sleeves and lower",
+        "focalPoint": "Charcoal anchor framed by pale pink"
+      },
+      "assessment": {
+        "points": [
+          26,
+          18,
+          13,
+          13,
+          12
+        ],
+        "note": "The full-sleeve inner is tucked; the half-sleeve outer stays untucked. Charcoal waffle anchors pale-pink sleeves and light-grey denim, restoring the value break absent from the single pale top. Waffle against smooth sleeves and plain denim gives surface differentiation, although two light regions divide attention. The oversized outer conceals the pink torso, making dark-centred layered casualwear rather than a light-torso look. Two oversized tops and unspecified denim volume leave clearance and bulk unverified. Outer straight hem is known; tucked waist bulk is not.",
+        "version": "valet-fashion-v18-smooth-oversized-colours",
+        "reviewed": "2026-12-22",
+        "reviewer": "Copilot / gpt-6.1-sol (final editorial review; delegated draft model unavailable)",
+        "evidence": "Metadata-led delegated draft; child model identity unavailable. Final review by Copilot / gpt-6.1-sol reads all60 distinct notes and component judgments across the two-colour batch, both native products, six product editions and60 distinct photographic preview tiles. Owner-supplied commercial views establish smooth oversized full-sleeve crews; no fibre, size, exact dimensions, drape or personal fit is confirmed. Reused model bases preserve photographic shading, not exact oversized geometry or tuck/outer clearance. Canonical recipes preserve actual hems and ordered layers. This navy long sleeve is not the dusky-blue short sleeve. Default and explicit charcoal aliases share their exact composition. AI points are not personal ratings or recommendation ranks; no new dedicated editorial or wear evidence."
+      }
+    },
+    "baby-pink-long-sleeve--light-grey-jeans--charcoal": {
+      "recommendation": {
+        "title": "Charcoal / pink / light grey denim",
+        "mood": "statement",
+        "reason": "Held at rank 0; editorial points do not change curation or personal ratings.",
+        "score": 0,
+        "status": "held",
+        "principle": "Dark torso separates light sleeves and lower",
+        "focalPoint": "Charcoal anchor framed by pale pink"
+      },
+      "assessment": {
+        "points": [
+          26,
+          18,
+          13,
+          13,
+          12
+        ],
+        "note": "The full-sleeve inner is tucked; the half-sleeve outer stays untucked. Charcoal waffle anchors pale-pink sleeves and light-grey denim, restoring the value break absent from the single pale top. Waffle against smooth sleeves and plain denim gives surface differentiation, although two light regions divide attention. The oversized outer conceals the pink torso, making dark-centred layered casualwear rather than a light-torso look. Two oversized tops and unspecified denim volume leave clearance and bulk unverified. Outer straight hem is known; tucked waist bulk is not.",
+        "version": "valet-fashion-v18-smooth-oversized-colours",
+        "reviewed": "2026-12-22",
+        "reviewer": "Copilot / gpt-6.1-sol (final editorial review; delegated draft model unavailable)",
+        "evidence": "Metadata-led delegated draft; child model identity unavailable. Final review by Copilot / gpt-6.1-sol reads all60 distinct notes and component judgments across the two-colour batch, both native products, six product editions and60 distinct photographic preview tiles. Owner-supplied commercial views establish smooth oversized full-sleeve crews; no fibre, size, exact dimensions, drape or personal fit is confirmed. Reused model bases preserve photographic shading, not exact oversized geometry or tuck/outer clearance. Canonical recipes preserve actual hems and ordered layers. This navy long sleeve is not the dusky-blue short sleeve. Default and explicit charcoal aliases share their exact composition. AI points are not personal ratings or recommendation ranks; no new dedicated editorial or wear evidence."
+      }
+    },
+    "baby-pink-long-sleeve--light-grey-jeans--warm-sand": {
+      "recommendation": {
+        "title": "Sand pink / light grey denim",
+        "mood": "everyday",
+        "reason": "Held at rank 0; editorial points do not change curation or personal ratings.",
+        "score": 0,
+        "status": "held",
+        "principle": "Soft warm upper and light neutral lower need definition",
+        "focalPoint": "Peach-sand waffle torso"
+      },
+      "assessment": {
+        "points": [
+          24,
+          14,
+          13,
+          12,
+          11
+        ],
+        "note": "The full-sleeve inner is tucked; the half-sleeve outer stays untucked. Peach-sand waffle, pale-pink sleeves and light-grey plain denim form a gentle warm-over-neutral palette. Sand has modest depth separation from the lower; pink is a quiet support rather than firm focus. Waffle supplies the main surface distinction against smooth sleeves and plain denim, but this casual edit is under-defined. The oversized outer conceals the pink torso. Two oversized tops, unknown denim shape, outer clearance and actual bulk limit confidence. Outer straight hem is known; tucked waist bulk is not.",
+        "version": "valet-fashion-v18-smooth-oversized-colours",
+        "reviewed": "2026-12-22",
+        "reviewer": "Copilot / gpt-6.1-sol (final editorial review; delegated draft model unavailable)",
+        "evidence": "Metadata-led delegated draft; child model identity unavailable. Final review by Copilot / gpt-6.1-sol reads all60 distinct notes and component judgments across the two-colour batch, both native products, six product editions and60 distinct photographic preview tiles. Owner-supplied commercial views establish smooth oversized full-sleeve crews; no fibre, size, exact dimensions, drape or personal fit is confirmed. Reused model bases preserve photographic shading, not exact oversized geometry or tuck/outer clearance. Canonical recipes preserve actual hems and ordered layers. This navy long sleeve is not the dusky-blue short sleeve. Default and explicit charcoal aliases share their exact composition. AI points are not personal ratings or recommendation ranks; no new dedicated editorial or wear evidence."
+      }
+    },
+    "baby-pink-long-sleeve--light-grey-jeans--navy-blue": {
+      "recommendation": {
+        "title": "Dusky blue / pink / grey denim",
+        "mood": "statement",
+        "reason": "Held at rank 0; editorial points do not change curation or personal ratings.",
+        "score": 0,
+        "status": "held",
+        "principle": "Dark blue anchor, neutral lower and controlled sleeve colour",
+        "focalPoint": "Pink sleeve accents beside dusky blue"
+      },
+      "assessment": {
+        "points": [
+          28,
+          18,
+          13,
+          12,
+          14
+        ],
+        "note": "The full-sleeve inner is tucked; the half-sleeve outer stays untucked. Dusky slate-navy supplies a clear dark torso above light-grey plain denim, with pale-pink sleeves adding one controlled soft hue. Grey focuses the blue-pink relationship instead of introducing a third coloured field. Smooth tops and plain denim suit clean colour-blocked casual layering but give limited texture distinction. The oversized outer conceals the pink torso. Strong ordering cannot resolve two oversized tops, unknown denim shape, outer clearance or actual bulk. Straight hems are known, actual tucked waist bulk is not.",
+        "version": "valet-fashion-v18-smooth-oversized-colours",
+        "reviewed": "2026-12-22",
+        "reviewer": "Copilot / gpt-6.1-sol (final editorial review; delegated draft model unavailable)",
+        "evidence": "Metadata-led delegated draft; child model identity unavailable. Final review by Copilot / gpt-6.1-sol reads all60 distinct notes and component judgments across the two-colour batch, both native products, six product editions and60 distinct photographic preview tiles. Owner-supplied commercial views establish smooth oversized full-sleeve crews; no fibre, size, exact dimensions, drape or personal fit is confirmed. Reused model bases preserve photographic shading, not exact oversized geometry or tuck/outer clearance. Canonical recipes preserve actual hems and ordered layers. This navy long sleeve is not the dusky-blue short sleeve. Default and explicit charcoal aliases share their exact composition. AI points are not personal ratings or recommendation ranks; no new dedicated editorial or wear evidence."
+      }
+    },
+    "baby-pink-long-sleeve--light-grey-jeans--owned-deep-black-oversized-tee": {
+      "recommendation": {
+        "title": "Black waffle / pink / grey denim",
+        "mood": "statement",
+        "reason": "Held at rank 0; editorial points do not change curation or personal ratings.",
+        "score": 0,
+        "status": "held",
+        "principle": "Graphic dark torso frames two lighter fields",
+        "focalPoint": "Deep-black waffle and pale-pink sleeve boundary"
+      },
+      "assessment": {
+        "points": [
+          26,
+          18,
+          13,
+          13,
+          13
+        ],
+        "note": "The full-sleeve inner is tucked; the half-sleeve outer stays untucked. Deep-black waffle above light-grey denim gives pale-pink sleeves a decisive graphic frame. Pink and grey are both light, so the sleeve accent is less isolated than with black cargos, but black retains upper dominance. Waffle against smooth pink and plain denim gives tactile casual character. The oversized outer conceals the pink torso, sacrificing a light chest. Two oversized tops and unknown denim shape leave clearance and actual bulk unverified. Outer straight hem is known; tucked waist bulk is not.",
+        "version": "valet-fashion-v18-smooth-oversized-colours",
+        "reviewed": "2026-12-22",
+        "reviewer": "Copilot / gpt-6.1-sol (final editorial review; delegated draft model unavailable)",
+        "evidence": "Metadata-led delegated draft; child model identity unavailable. Final review by Copilot / gpt-6.1-sol reads all60 distinct notes and component judgments across the two-colour batch, both native products, six product editions and60 distinct photographic preview tiles. Owner-supplied commercial views establish smooth oversized full-sleeve crews; no fibre, size, exact dimensions, drape or personal fit is confirmed. Reused model bases preserve photographic shading, not exact oversized geometry or tuck/outer clearance. Canonical recipes preserve actual hems and ordered layers. This navy long sleeve is not the dusky-blue short sleeve. Default and explicit charcoal aliases share their exact composition. AI points are not personal ratings or recommendation ranks; no new dedicated editorial or wear evidence."
+      }
+    }
+  }
+}

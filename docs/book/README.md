@@ -2,6 +2,12 @@
 
 **A small engineering book about a photographic wardrobe on a static foundation.**
 
+Chapter5/S125 now distinguishes current oversized smooth-crew facts from
+immutable request history and pre-correction fashion points. Pink/navy use
+new oversized-aware judgments; the original five retain L and existing
+scores carry an explicit cut-reassessment limitation. Frozen editions below
+are unchanged by this source maintenance.
+
 Read [the last reviewed offline HTML edition](editions/v2-magazine/index.html) or the
 [printable PDF](editions/v2-magazine/wardrobe-engineering.pdf). The
 [original V1 edition](editions/v1-reviewed/index.html) remains unchanged.

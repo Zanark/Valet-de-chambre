@@ -1,0 +1,914 @@
+{
+  "schemaVersion": 1,
+  "mode": "add",
+  "garment": {
+    "id": "navy-blue-long-sleeve",
+    "name": "Navy blue oversized full sleeve",
+    "category": "top",
+    "color": "#292f3e",
+    "family": "navy",
+    "detail": "Oversized design, dropped shoulders; smooth uniform fabric, not waffle or vertical ribs; full sleeves; round crew neck; straight hem. Size, fibre, dimensions and personal fit unknown.",
+    "size": null,
+    "model": "long-sleeve",
+    "neckline": "crew"
+  },
+  "ownership": {
+    "confirmed": true,
+    "evidence": "Owner explicitly adds navy blue oversized full sleeve with commercial reference views and confirms all smooth non-ribbed full-sleeve crews have an oversized design. Size is not confirmed. No pictured trousers or accessories are added."
+  },
+  "publicSafe": true,
+  "sessionId": "35878f05-4b2c-4ea9-9b25-2670919ad3b3",
+  "product": {
+    "path": "onboarding/requests/navy-blue-long-sleeve/product.png",
+    "sha256": "c967ac61d93b0af7bd9a8a195186b9438ddc6befe32ab3ac0d2abf85147540e2",
+    "provenance": "Colour-only linear-light derivative of the existing public-safe generated smooth white-tee transparent product, source sha256:1420e9c7a03487aa1739cc896a8f048c0203bb42314474398ec658f8adda99e6. Alpha, broad crew silhouette, smooth shading and folds are preserved. Approximate colour and oversized geometry, not an actual owned-garment photograph, commercial model crop, exact fit or a new AI generation."
+  },
+  "review": {
+    "reviewer": "Copilot / gpt-6.1-sol",
+    "reviewed": "2026-12-22",
+    "notes": "Inspected both native600x800 garment-only products, all six product editions and all60 distinct photographic preview tiles on two complete labelled sheets; additionally inspected the native navy/black-cargo tucked preview to verify full head and shoes beyond the displayed contact-sheet crop. Products show smooth crew necks, full sleeves and straight hems without ribs or waffle. Deep navy remains distinct from the existing lighter dusky-blue half sleeve; navy/black layers intentionally have low separation. All five bottoms, both standalone hems and four supported owned outers remain legible. Reused bases approximate cut and fabric rather than depicting exact drop-shoulder fit, tuck bulk or layer clearance. All unmasked model pixels are preserved by the existing masks. Five charcoal aliases give35 exact identities from30 pictures. No commercial references, accessories, personal ratings or dedicated editorials are published or created. This is agent review, not owner appearance acceptance.",
+    "outputs": {
+      "opaque": "24006bb42f46d17c4026226c1327cfdb5c1c28563b42bf981b701b80ea0b6f2f",
+      "transparent": "0152c133d8ddf48c45286ee37b8b1dd7a7275af109a84790bd489836719e7ce8",
+      "outlined": "36a1eb2fb86f15e4387d193794e0659389b063e434601bd1d3a938aa791a0cfb",
+      "templates": "c85580e90829d0f0b9e4915596f47da6bac5c88c902c63973440c624eb307fa2"
+    }
+  },
+  "compositions": {
+    "navy-blue-long-sleeve--blue-jeans": {
+      "recommendation": {
+        "title": "Deep navy, defined denim waist",
+        "mood": "everyday",
+        "reason": "A legible blue value progression; the tucked oversized top may gather at the waistband.",
+        "score": 0,
+        "status": "held",
+        "principle": "Dark blue above lighter washed blue",
+        "focalPoint": "The navy upper field and exposed denim waist"
+      },
+      "assessment": {
+        "points": [
+          25,
+          17,
+          15,
+          11,
+          12
+        ],
+        "note": "Deep neutral-cool navy over lighter washed blue makes a coherent tonal casual pairing, with the dark crew field leading rather than a bright accent. Tucking the oversized dropped-shoulder top exposes the wide-leg denim waistband and gives the broad volumes a boundary, but gathers unknown cloth at the waist. Smooth fabric against washed denim supplies modest surface contrast, not waffle interest. Readable and relaxed, though blue-on-blue is restrained rather than especially characterful.",
+        "version": "valet-fashion-v18-smooth-oversized-colours",
+        "reviewed": "2026-12-22",
+        "reviewer": "Copilot / gpt-6.1-sol (final editorial review; delegated draft model unavailable)",
+        "evidence": "Metadata-led delegated draft; child model identity unavailable. Final review by Copilot / gpt-6.1-sol reads all60 distinct notes and component judgments across the two-colour batch, both native products, six product editions and60 distinct photographic preview tiles. Owner-supplied commercial views establish smooth oversized full-sleeve crews; no fibre, size, exact dimensions, drape or personal fit is confirmed. Reused model bases preserve photographic shading, not exact oversized geometry or tuck/outer clearance. Canonical recipes preserve actual hems and ordered layers. This navy long sleeve is not the dusky-blue short sleeve. Default and explicit charcoal aliases share their exact composition. AI points are not personal ratings or recommendation ranks; no new dedicated editorial or wear evidence."
+      }
+    },
+    "navy-blue-long-sleeve--blue-jeans--untucked": {
+      "recommendation": {
+        "title": "Loose navy over washed blue",
+        "mood": "everyday",
+        "reason": "The straight free hem supports relaxed wide-leg denim, with a less articulated waist.",
+        "score": 0,
+        "status": "held",
+        "principle": "Tonal blue with a free oversized silhouette",
+        "focalPoint": "The dark navy block above the washed jeans"
+      },
+      "assessment": {
+        "points": [
+          25,
+          16,
+          17,
+          11,
+          12
+        ],
+        "note": "Deep navy and washed blue form a controlled dark-to-light blue sequence without claiming identical dyes. The untucked straight hem lets the oversized dropped shoulders and wide-leg jeans read as deliberately loose casual volumes; it also conceals the waistband and weakens the central break. Smooth navy leaves denim wash as the main surface variation. This hem better expresses the described oversized construction than a forced neat fit, but its actual length and drape remain unknown.",
+        "version": "valet-fashion-v18-smooth-oversized-colours",
+        "reviewed": "2026-12-22",
+        "reviewer": "Copilot / gpt-6.1-sol (final editorial review; delegated draft model unavailable)",
+        "evidence": "Metadata-led delegated draft; child model identity unavailable. Final review by Copilot / gpt-6.1-sol reads all60 distinct notes and component judgments across the two-colour batch, both native products, six product editions and60 distinct photographic preview tiles. Owner-supplied commercial views establish smooth oversized full-sleeve crews; no fibre, size, exact dimensions, drape or personal fit is confirmed. Reused model bases preserve photographic shading, not exact oversized geometry or tuck/outer clearance. Canonical recipes preserve actual hems and ordered layers. This navy long sleeve is not the dusky-blue short sleeve. Default and explicit charcoal aliases share their exact composition. AI points are not personal ratings or recommendation ranks; no new dedicated editorial or wear evidence."
+      }
+    },
+    "navy-blue-long-sleeve--blue-jeans--reference": {
+      "recommendation": {
+        "title": "Charcoal waffle over navy and denim",
+        "mood": "everyday",
+        "reason": "Waffle and lighter denim distinguish the dark layers, but the sleeve contrast is quiet.",
+        "score": 0,
+        "status": "held",
+        "principle": "Textured charcoal torso with deep navy sleeves",
+        "focalPoint": "The charcoal waffle field above washed denim"
+      },
+      "assessment": {
+        "points": [
+          22,
+          14,
+          13,
+          13,
+          11
+        ],
+        "note": "The untucked owned charcoal waffle outer hides the tucked oversized navy torso, leaving deep navy full sleeves against a slightly lighter neutral torso and washed blue wide-leg jeans. Denim gives the clearest value break; the charcoal-to-navy sleeve junction stays subdued. Waffle against smooth sleeves adds real surface distinction and a skater reading, but the broad layered upper and wide legs need proportion control. Oversized inner bulk and outer shoulder/sleeve clearance are unverified, not evidence of a bad fit.",
+        "version": "valet-fashion-v18-smooth-oversized-colours",
+        "reviewed": "2026-12-22",
+        "reviewer": "Copilot / gpt-6.1-sol (final editorial review; delegated draft model unavailable)",
+        "evidence": "Metadata-led delegated draft; child model identity unavailable. Final review by Copilot / gpt-6.1-sol reads all60 distinct notes and component judgments across the two-colour batch, both native products, six product editions and60 distinct photographic preview tiles. Owner-supplied commercial views establish smooth oversized full-sleeve crews; no fibre, size, exact dimensions, drape or personal fit is confirmed. Reused model bases preserve photographic shading, not exact oversized geometry or tuck/outer clearance. Canonical recipes preserve actual hems and ordered layers. This navy long sleeve is not the dusky-blue short sleeve. Default and explicit charcoal aliases share their exact composition. AI points are not personal ratings or recommendation ranks; no new dedicated editorial or wear evidence."
+      }
+    },
+    "navy-blue-long-sleeve--blue-jeans--charcoal": {
+      "recommendation": {
+        "title": "Charcoal waffle over navy and denim",
+        "mood": "everyday",
+        "reason": "Waffle and lighter denim distinguish the dark layers, but the sleeve contrast is quiet.",
+        "score": 0,
+        "status": "held",
+        "principle": "Textured charcoal torso with deep navy sleeves",
+        "focalPoint": "The charcoal waffle field above washed denim"
+      },
+      "assessment": {
+        "points": [
+          22,
+          14,
+          13,
+          13,
+          11
+        ],
+        "note": "The untucked owned charcoal waffle outer hides the tucked oversized navy torso, leaving deep navy full sleeves against a slightly lighter neutral torso and washed blue wide-leg jeans. Denim gives the clearest value break; the charcoal-to-navy sleeve junction stays subdued. Waffle against smooth sleeves adds real surface distinction and a skater reading, but the broad layered upper and wide legs need proportion control. Oversized inner bulk and outer shoulder/sleeve clearance are unverified, not evidence of a bad fit.",
+        "version": "valet-fashion-v18-smooth-oversized-colours",
+        "reviewed": "2026-12-22",
+        "reviewer": "Copilot / gpt-6.1-sol (final editorial review; delegated draft model unavailable)",
+        "evidence": "Metadata-led delegated draft; child model identity unavailable. Final review by Copilot / gpt-6.1-sol reads all60 distinct notes and component judgments across the two-colour batch, both native products, six product editions and60 distinct photographic preview tiles. Owner-supplied commercial views establish smooth oversized full-sleeve crews; no fibre, size, exact dimensions, drape or personal fit is confirmed. Reused model bases preserve photographic shading, not exact oversized geometry or tuck/outer clearance. Canonical recipes preserve actual hems and ordered layers. This navy long sleeve is not the dusky-blue short sleeve. Default and explicit charcoal aliases share their exact composition. AI points are not personal ratings or recommendation ranks; no new dedicated editorial or wear evidence."
+      }
+    },
+    "navy-blue-long-sleeve--blue-jeans--warm-sand": {
+      "recommendation": {
+        "title": "Warm sand framed by deep navy",
+        "mood": "statement",
+        "reason": "Peach-beige waffle leads between dark navy sleeves and washed blue wide legs; clearance is unknown.",
+        "score": 0,
+        "status": "held",
+        "principle": "Warm focal torso within a cool blue frame",
+        "focalPoint": "The warm sand waffle outer"
+      },
+      "assessment": {
+        "points": [
+          28,
+          18,
+          13,
+          13,
+          14
+        ],
+        "note": "Untucked warm peach-beige waffle hides the tucked oversized navy torso, making the outer the warm focal field while deep navy sleeves and lighter washed-blue jeans provide cool support. The sleeve boundary is decisive without three competing accents. Waffle, smooth sleeves and washed denim have distinct roles, giving the preferred half-over-full silhouette character. The broad outer and wide-leg jeans are intentionally relaxed, but an already oversized dropped-shoulder inner can add hidden bulk; outer clearance is unknown.",
+        "version": "valet-fashion-v18-smooth-oversized-colours",
+        "reviewed": "2026-12-22",
+        "reviewer": "Copilot / gpt-6.1-sol (final editorial review; delegated draft model unavailable)",
+        "evidence": "Metadata-led delegated draft; child model identity unavailable. Final review by Copilot / gpt-6.1-sol reads all60 distinct notes and component judgments across the two-colour batch, both native products, six product editions and60 distinct photographic preview tiles. Owner-supplied commercial views establish smooth oversized full-sleeve crews; no fibre, size, exact dimensions, drape or personal fit is confirmed. Reused model bases preserve photographic shading, not exact oversized geometry or tuck/outer clearance. Canonical recipes preserve actual hems and ordered layers. This navy long sleeve is not the dusky-blue short sleeve. Default and explicit charcoal aliases share their exact composition. AI points are not personal ratings or recommendation ranks; no new dedicated editorial or wear evidence."
+      }
+    },
+    "navy-blue-long-sleeve--blue-jeans--navy-blue": {
+      "recommendation": {
+        "title": "Three blue depths, smooth layers",
+        "mood": "everyday",
+        "reason": "Dusky-blue torso, deeper navy sleeves and washed jeans form a quiet progression, not strong texture contrast.",
+        "score": 0,
+        "status": "held",
+        "principle": "Related blues separated by depth",
+        "focalPoint": "The mid-depth dusky-blue outer between darker sleeves and lighter denim"
+      },
+      "assessment": {
+        "points": [
+          24,
+          15,
+          13,
+          10,
+          12
+        ],
+        "note": "The untucked smooth dusky-blue short sleeve hides the tucked deep-navy oversized torso; these are different garments and blue depths, not a matching navy set. Dark full sleeves, mid-depth slate-blue torso and lighter washed wide-leg jeans create a readable tonal sequence, though the sleeve break is restrained. Both shirts are smooth, so only denim adds marked surface variation. Half-over-full styling remains legible but adds limited character for its extra volume; oversized inner bulk and outer clearance are unknown.",
+        "version": "valet-fashion-v18-smooth-oversized-colours",
+        "reviewed": "2026-12-22",
+        "reviewer": "Copilot / gpt-6.1-sol (final editorial review; delegated draft model unavailable)",
+        "evidence": "Metadata-led delegated draft; child model identity unavailable. Final review by Copilot / gpt-6.1-sol reads all60 distinct notes and component judgments across the two-colour batch, both native products, six product editions and60 distinct photographic preview tiles. Owner-supplied commercial views establish smooth oversized full-sleeve crews; no fibre, size, exact dimensions, drape or personal fit is confirmed. Reused model bases preserve photographic shading, not exact oversized geometry or tuck/outer clearance. Canonical recipes preserve actual hems and ordered layers. This navy long sleeve is not the dusky-blue short sleeve. Default and explicit charcoal aliases share their exact composition. AI points are not personal ratings or recommendation ranks; no new dedicated editorial or wear evidence."
+      }
+    },
+    "navy-blue-long-sleeve--blue-jeans--owned-deep-black-oversized-tee": {
+      "recommendation": {
+        "title": "Black waffle, navy sleeves, washed legs",
+        "mood": "everyday",
+        "reason": "A black textured torso anchors washed denim, while dark navy sleeves remain a subtle secondary layer.",
+        "score": 0,
+        "status": "held",
+        "principle": "Dark textured top over a lighter denim base",
+        "focalPoint": "The black waffle torso and its denim boundary"
+      },
+      "assessment": {
+        "points": [
+          25,
+          17,
+          13,
+          13,
+          13
+        ],
+        "note": "Untucked deep-black waffle hides the tucked oversized navy torso, with navy full sleeves supplying a quiet cool step between black and washed-blue wide-leg jeans. The light denim makes a firm lower boundary; the dark sleeve junction is less emphatic. Waffle and collar stitching distinguish the outer from smooth navy without inventing inner texture. This is a more graphic skater structure than charcoal over the same base, though oversized-under-oversized bulk and actual arm/shoulder clearance remain unknown.",
+        "version": "valet-fashion-v18-smooth-oversized-colours",
+        "reviewed": "2026-12-22",
+        "reviewer": "Copilot / gpt-6.1-sol (final editorial review; delegated draft model unavailable)",
+        "evidence": "Metadata-led delegated draft; child model identity unavailable. Final review by Copilot / gpt-6.1-sol reads all60 distinct notes and component judgments across the two-colour batch, both native products, six product editions and60 distinct photographic preview tiles. Owner-supplied commercial views establish smooth oversized full-sleeve crews; no fibre, size, exact dimensions, drape or personal fit is confirmed. Reused model bases preserve photographic shading, not exact oversized geometry or tuck/outer clearance. Canonical recipes preserve actual hems and ordered layers. This navy long sleeve is not the dusky-blue short sleeve. Default and explicit charcoal aliases share their exact composition. AI points are not personal ratings or recommendation ranks; no new dedicated editorial or wear evidence."
+      }
+    },
+    "navy-blue-long-sleeve--black-cargos": {
+      "recommendation": {
+        "title": "A tucked near-dark utility study",
+        "mood": "minimal",
+        "reason": "The waist and cargo pockets organise close navy-black values; colour alone gives little separation.",
+        "score": 0,
+        "status": "held",
+        "principle": "Close dark colours structured by waist and pockets",
+        "focalPoint": "The tucked waist and cargo-pocket geometry"
+      },
+      "assessment": {
+        "points": [
+          21,
+          11,
+          15,
+          11,
+          10
+        ],
+        "note": "Deep neutral-cool navy and black straight-leg cargos sit close in value, so the top-to-trouser colour boundary is weak rather than automatically sophisticated. Tucking the oversized crew exposes a waistband and gives dropped shoulders a narrower reference, with possible gathered bulk. Smooth fabric keeps the upper quiet while utility pockets supply most of the detail. The restrained utility reading is coherent but under-resolved for this contrast-and-character edit; neither fabric sheen nor personal fit is assumed.",
+        "version": "valet-fashion-v18-smooth-oversized-colours",
+        "reviewed": "2026-12-22",
+        "reviewer": "Copilot / gpt-6.1-sol (final editorial review; delegated draft model unavailable)",
+        "evidence": "Metadata-led delegated draft; child model identity unavailable. Final review by Copilot / gpt-6.1-sol reads all60 distinct notes and component judgments across the two-colour batch, both native products, six product editions and60 distinct photographic preview tiles. Owner-supplied commercial views establish smooth oversized full-sleeve crews; no fibre, size, exact dimensions, drape or personal fit is confirmed. Reused model bases preserve photographic shading, not exact oversized geometry or tuck/outer clearance. Canonical recipes preserve actual hems and ordered layers. This navy long sleeve is not the dusky-blue short sleeve. Default and explicit charcoal aliases share their exact composition. AI points are not personal ratings or recommendation ranks; no new dedicated editorial or wear evidence."
+      }
+    },
+    "navy-blue-long-sleeve--black-cargos--untucked": {
+      "recommendation": {
+        "title": "Free navy hem, quiet black utility",
+        "mood": "minimal",
+        "reason": "An oversized upper over straight cargos is relaxed, but the free dark hem has little value definition.",
+        "score": 0,
+        "status": "held",
+        "principle": "Low-contrast dark blocks with utility detail",
+        "focalPoint": "The broad navy upper and black cargo pockets"
+      },
+      "assessment": {
+        "points": [
+          21,
+          10,
+          16,
+          11,
+          11
+        ],
+        "note": "Untucked deep navy over black cargos makes a continuous near-dark field, with little colour-led focal hierarchy. The straight free hem preserves the oversized dropped-shoulder character above known straight legs, but hides the waistband that could separate the blocks. Smooth navy leaves cargo pockets as the principal detail and keeps the minimal utility direction readable. The relaxed construction has some intent; the visually quiet hem and unknown garment length limit its definition without proving an actual fit problem.",
+        "version": "valet-fashion-v18-smooth-oversized-colours",
+        "reviewed": "2026-12-22",
+        "reviewer": "Copilot / gpt-6.1-sol (final editorial review; delegated draft model unavailable)",
+        "evidence": "Metadata-led delegated draft; child model identity unavailable. Final review by Copilot / gpt-6.1-sol reads all60 distinct notes and component judgments across the two-colour batch, both native products, six product editions and60 distinct photographic preview tiles. Owner-supplied commercial views establish smooth oversized full-sleeve crews; no fibre, size, exact dimensions, drape or personal fit is confirmed. Reused model bases preserve photographic shading, not exact oversized geometry or tuck/outer clearance. Canonical recipes preserve actual hems and ordered layers. This navy long sleeve is not the dusky-blue short sleeve. Default and explicit charcoal aliases share their exact composition. AI points are not personal ratings or recommendation ranks; no new dedicated editorial or wear evidence."
+      }
+    },
+    "navy-blue-long-sleeve--black-cargos--reference": {
+      "recommendation": {
+        "title": "Charcoal torso between navy and black",
+        "mood": "minimal",
+        "reason": "A lighter waffle torso brings a modest focus to dark sleeves and straight black cargos.",
+        "score": 0,
+        "status": "held",
+        "principle": "A textured mid-dark torso inside a darker frame",
+        "focalPoint": "The charcoal waffle torso"
+      },
+      "assessment": {
+        "points": [
+          22,
+          13,
+          12,
+          13,
+          11
+        ],
+        "note": "Untucked owned charcoal waffle hides the tucked oversized navy torso; the visible dark navy sleeves and black straight-leg cargos frame a modestly lighter torso. That central lift helps more than an all-flat dark stack, but the palette remains subdued. Waffle and restrained collar stitching give surface purpose alongside cargo pockets. The half-over-full construction is readable, yet two oversized shirts above straight legs may concentrate volume high; inner bulk and outer clearance cannot be established from metadata.",
+        "version": "valet-fashion-v18-smooth-oversized-colours",
+        "reviewed": "2026-12-22",
+        "reviewer": "Copilot / gpt-6.1-sol (final editorial review; delegated draft model unavailable)",
+        "evidence": "Metadata-led delegated draft; child model identity unavailable. Final review by Copilot / gpt-6.1-sol reads all60 distinct notes and component judgments across the two-colour batch, both native products, six product editions and60 distinct photographic preview tiles. Owner-supplied commercial views establish smooth oversized full-sleeve crews; no fibre, size, exact dimensions, drape or personal fit is confirmed. Reused model bases preserve photographic shading, not exact oversized geometry or tuck/outer clearance. Canonical recipes preserve actual hems and ordered layers. This navy long sleeve is not the dusky-blue short sleeve. Default and explicit charcoal aliases share their exact composition. AI points are not personal ratings or recommendation ranks; no new dedicated editorial or wear evidence."
+      }
+    },
+    "navy-blue-long-sleeve--black-cargos--charcoal": {
+      "recommendation": {
+        "title": "Charcoal torso between navy and black",
+        "mood": "minimal",
+        "reason": "A lighter waffle torso brings a modest focus to dark sleeves and straight black cargos.",
+        "score": 0,
+        "status": "held",
+        "principle": "A textured mid-dark torso inside a darker frame",
+        "focalPoint": "The charcoal waffle torso"
+      },
+      "assessment": {
+        "points": [
+          22,
+          13,
+          12,
+          13,
+          11
+        ],
+        "note": "Untucked owned charcoal waffle hides the tucked oversized navy torso; the visible dark navy sleeves and black straight-leg cargos frame a modestly lighter torso. That central lift helps more than an all-flat dark stack, but the palette remains subdued. Waffle and restrained collar stitching give surface purpose alongside cargo pockets. The half-over-full construction is readable, yet two oversized shirts above straight legs may concentrate volume high; inner bulk and outer clearance cannot be established from metadata.",
+        "version": "valet-fashion-v18-smooth-oversized-colours",
+        "reviewed": "2026-12-22",
+        "reviewer": "Copilot / gpt-6.1-sol (final editorial review; delegated draft model unavailable)",
+        "evidence": "Metadata-led delegated draft; child model identity unavailable. Final review by Copilot / gpt-6.1-sol reads all60 distinct notes and component judgments across the two-colour batch, both native products, six product editions and60 distinct photographic preview tiles. Owner-supplied commercial views establish smooth oversized full-sleeve crews; no fibre, size, exact dimensions, drape or personal fit is confirmed. Reused model bases preserve photographic shading, not exact oversized geometry or tuck/outer clearance. Canonical recipes preserve actual hems and ordered layers. This navy long sleeve is not the dusky-blue short sleeve. Default and explicit charcoal aliases share their exact composition. AI points are not personal ratings or recommendation ranks; no new dedicated editorial or wear evidence."
+      }
+    },
+    "navy-blue-long-sleeve--black-cargos--warm-sand": {
+      "recommendation": {
+        "title": "Sand leads a dark utility frame",
+        "mood": "statement",
+        "reason": "One warm waffle torso leads over deep navy sleeves and black cargos; the oversized layer stack stays conditional.",
+        "score": 0,
+        "status": "held",
+        "principle": "A warm light focal block on a dark base",
+        "focalPoint": "The peach-beige waffle outer"
+      },
+      "assessment": {
+        "points": [
+          28,
+          19,
+          13,
+          13,
+          14
+        ],
+        "note": "The untucked warm-sand waffle outer hides the tucked oversized navy torso and becomes one clear warm focal block. Deep navy full sleeves and black straight-leg cargos stay dark and supporting rather than competing for colour attention. Waffle and subtle collar detail give the torso substance while utility pockets anchor the casual reading. This contrast-led layer is unusually convincing within the scoped palette, not a fit claim: oversized inner shoulders, tucked bulk and outer clearance remain unknown.",
+        "version": "valet-fashion-v18-smooth-oversized-colours",
+        "reviewed": "2026-12-22",
+        "reviewer": "Copilot / gpt-6.1-sol (final editorial review; delegated draft model unavailable)",
+        "evidence": "Metadata-led delegated draft; child model identity unavailable. Final review by Copilot / gpt-6.1-sol reads all60 distinct notes and component judgments across the two-colour batch, both native products, six product editions and60 distinct photographic preview tiles. Owner-supplied commercial views establish smooth oversized full-sleeve crews; no fibre, size, exact dimensions, drape or personal fit is confirmed. Reused model bases preserve photographic shading, not exact oversized geometry or tuck/outer clearance. Canonical recipes preserve actual hems and ordered layers. This navy long sleeve is not the dusky-blue short sleeve. Default and explicit charcoal aliases share their exact composition. AI points are not personal ratings or recommendation ranks; no new dedicated editorial or wear evidence."
+      }
+    },
+    "navy-blue-long-sleeve--black-cargos--navy-blue": {
+      "recommendation": {
+        "title": "Dusky blue above a near-dark base",
+        "mood": "minimal",
+        "reason": "The lighter blue outer lifts the dark navy-black frame, but smooth layers supply little tactile separation.",
+        "score": 0,
+        "status": "held",
+        "principle": "A muted blue torso within navy and black",
+        "focalPoint": "The dusky-blue short-sleeve torso"
+      },
+      "assessment": {
+        "points": [
+          25,
+          15,
+          12,
+          10,
+          12
+        ],
+        "note": "Untucked smooth dusky blue hides the tucked oversized deep-navy torso, leaving darker full sleeves beside a lighter blue centre and black straight cargos. This creates a controlled focal torso without a bright accent, though navy sleeves approach the trouser depth. The shirts are both smooth; cargo pockets carry more detail than the layer surfaces. A restrained half-over-full utility look is coherent, but earns no automatic bonus for another shirt; oversized inner bulk and outer shoulder/arm clearance are unknown.",
+        "version": "valet-fashion-v18-smooth-oversized-colours",
+        "reviewed": "2026-12-22",
+        "reviewer": "Copilot / gpt-6.1-sol (final editorial review; delegated draft model unavailable)",
+        "evidence": "Metadata-led delegated draft; child model identity unavailable. Final review by Copilot / gpt-6.1-sol reads all60 distinct notes and component judgments across the two-colour batch, both native products, six product editions and60 distinct photographic preview tiles. Owner-supplied commercial views establish smooth oversized full-sleeve crews; no fibre, size, exact dimensions, drape or personal fit is confirmed. Reused model bases preserve photographic shading, not exact oversized geometry or tuck/outer clearance. Canonical recipes preserve actual hems and ordered layers. This navy long sleeve is not the dusky-blue short sleeve. Default and explicit charcoal aliases share their exact composition. AI points are not personal ratings or recommendation ranks; no new dedicated editorial or wear evidence."
+      }
+    },
+    "navy-blue-long-sleeve--black-cargos--owned-deep-black-oversized-tee": {
+      "recommendation": {
+        "title": "Black waffle and quiet navy sleeves",
+        "mood": "minimal",
+        "reason": "Texture and pockets organise a very dark stack whose colour hierarchy remains limited.",
+        "score": 0,
+        "status": "held",
+        "principle": "Near-black layers distinguished mainly by surface",
+        "focalPoint": "The black waffle texture and sleeve junction"
+      },
+      "assessment": {
+        "points": [
+          22,
+          11,
+          12,
+          13,
+          11
+        ],
+        "note": "The untucked deep-black waffle outer hides the tucked oversized navy torso, with deep navy sleeves only subtly lighter and cooler than the outer. Black straight cargos continue the dark mass, so there is no strong waist or colour focal point. Waffle, collar stitching and utility pockets supply credible dark-utility character without inventing gloss or ribs. Their surface interest does not fully resolve the low-value hierarchy or justify extra shirt volume; oversized inner bulk and outer clearance remain unknown.",
+        "version": "valet-fashion-v18-smooth-oversized-colours",
+        "reviewed": "2026-12-22",
+        "reviewer": "Copilot / gpt-6.1-sol (final editorial review; delegated draft model unavailable)",
+        "evidence": "Metadata-led delegated draft; child model identity unavailable. Final review by Copilot / gpt-6.1-sol reads all60 distinct notes and component judgments across the two-colour batch, both native products, six product editions and60 distinct photographic preview tiles. Owner-supplied commercial views establish smooth oversized full-sleeve crews; no fibre, size, exact dimensions, drape or personal fit is confirmed. Reused model bases preserve photographic shading, not exact oversized geometry or tuck/outer clearance. Canonical recipes preserve actual hems and ordered layers. This navy long sleeve is not the dusky-blue short sleeve. Default and explicit charcoal aliases share their exact composition. AI points are not personal ratings or recommendation ranks; no new dedicated editorial or wear evidence."
+      }
+    },
+    "navy-blue-long-sleeve--deep-charcoal-cargos": {
+      "recommendation": {
+        "title": "Navy tucked into lifted charcoal",
+        "mood": "minimal",
+        "reason": "Charcoal is lighter than the navy top, but this remains a quiet tonal utility pairing.",
+        "score": 0,
+        "status": "held",
+        "principle": "A dark cool top over slightly lighter neutral trousers",
+        "focalPoint": "The defined charcoal waistband and pocket structure"
+      },
+      "assessment": {
+        "points": [
+          23,
+          13,
+          15,
+          11,
+          11
+        ],
+        "note": "The deep navy crew is darker and cooler than the deep-charcoal straight cargos, giving more separation than navy with black without becoming graphic. Tucking the oversized dropped-shoulder top reveals the trouser waist and organises the upper width, while gathered cloth may soften that definition. Smooth navy and plain cargo structure avoid competing detail; pockets provide the main character. The result is a considered dark utility study, limited by a modest tonal focal point rather than by neutrality itself.",
+        "version": "valet-fashion-v18-smooth-oversized-colours",
+        "reviewed": "2026-12-22",
+        "reviewer": "Copilot / gpt-6.1-sol (final editorial review; delegated draft model unavailable)",
+        "evidence": "Metadata-led delegated draft; child model identity unavailable. Final review by Copilot / gpt-6.1-sol reads all60 distinct notes and component judgments across the two-colour batch, both native products, six product editions and60 distinct photographic preview tiles. Owner-supplied commercial views establish smooth oversized full-sleeve crews; no fibre, size, exact dimensions, drape or personal fit is confirmed. Reused model bases preserve photographic shading, not exact oversized geometry or tuck/outer clearance. Canonical recipes preserve actual hems and ordered layers. This navy long sleeve is not the dusky-blue short sleeve. Default and explicit charcoal aliases share their exact composition. AI points are not personal ratings or recommendation ranks; no new dedicated editorial or wear evidence."
+      }
+    },
+    "navy-blue-long-sleeve--deep-charcoal-cargos--untucked": {
+      "recommendation": {
+        "title": "Free navy over charcoal utility",
+        "mood": "minimal",
+        "reason": "A broad dark upper and straighter lighter legs are coherent, with an intentionally quiet hem boundary.",
+        "score": 0,
+        "status": "held",
+        "principle": "Subtle cool-neutral depth separation",
+        "focalPoint": "The oversized navy upper above charcoal cargo detail"
+      },
+      "assessment": {
+        "points": [
+          23,
+          12,
+          16,
+          11,
+          11
+        ],
+        "note": "An untucked straight navy hem sits above slightly lighter deep-charcoal cargos, preserving a soft cool-neutral distinction rather than a crisp waist line. Oversized dropped shoulders against known straight legs give a readable broad-upper silhouette without assuming a slim lower fit. Smooth fabric keeps utility pockets as the main detail, so the casual direction is controlled but not especially expressive. The free hem suits the cut yet removes the tucked version's waist cue; actual length and drape are unknown.",
+        "version": "valet-fashion-v18-smooth-oversized-colours",
+        "reviewed": "2026-12-22",
+        "reviewer": "Copilot / gpt-6.1-sol (final editorial review; delegated draft model unavailable)",
+        "evidence": "Metadata-led delegated draft; child model identity unavailable. Final review by Copilot / gpt-6.1-sol reads all60 distinct notes and component judgments across the two-colour batch, both native products, six product editions and60 distinct photographic preview tiles. Owner-supplied commercial views establish smooth oversized full-sleeve crews; no fibre, size, exact dimensions, drape or personal fit is confirmed. Reused model bases preserve photographic shading, not exact oversized geometry or tuck/outer clearance. Canonical recipes preserve actual hems and ordered layers. This navy long sleeve is not the dusky-blue short sleeve. Default and explicit charcoal aliases share their exact composition. AI points are not personal ratings or recommendation ranks; no new dedicated editorial or wear evidence."
+      }
+    },
+    "navy-blue-long-sleeve--deep-charcoal-cargos--reference": {
+      "recommendation": {
+        "title": "Close charcoal blocks, navy sleeves",
+        "mood": "minimal",
+        "reason": "Waffle distinguishes the torso, but the near-matching charcoal outer and trousers weaken the main boundary.",
+        "score": 0,
+        "status": "held",
+        "principle": "A restrained navy accent within charcoal",
+        "focalPoint": "The waffle surface rather than a strong colour break"
+      },
+      "assessment": {
+        "points": [
+          21,
+          10,
+          12,
+          13,
+          10
+        ],
+        "note": "Untucked owned charcoal waffle hides the tucked oversized navy torso and sits very close in value to deep-charcoal straight cargos. Navy full sleeves add cool depth, but cannot create a clear torso-to-leg boundary; the central charcoal field remains broad. Waffle against smooth sleeves and cargo pockets supplies some intentional utility detail. This is not a rejection of charcoal in principle: here the extra oversized layer yields little added hierarchy, while hidden inner bulk and outer clearance are still unverified.",
+        "version": "valet-fashion-v18-smooth-oversized-colours",
+        "reviewed": "2026-12-22",
+        "reviewer": "Copilot / gpt-6.1-sol (final editorial review; delegated draft model unavailable)",
+        "evidence": "Metadata-led delegated draft; child model identity unavailable. Final review by Copilot / gpt-6.1-sol reads all60 distinct notes and component judgments across the two-colour batch, both native products, six product editions and60 distinct photographic preview tiles. Owner-supplied commercial views establish smooth oversized full-sleeve crews; no fibre, size, exact dimensions, drape or personal fit is confirmed. Reused model bases preserve photographic shading, not exact oversized geometry or tuck/outer clearance. Canonical recipes preserve actual hems and ordered layers. This navy long sleeve is not the dusky-blue short sleeve. Default and explicit charcoal aliases share their exact composition. AI points are not personal ratings or recommendation ranks; no new dedicated editorial or wear evidence."
+      }
+    },
+    "navy-blue-long-sleeve--deep-charcoal-cargos--charcoal": {
+      "recommendation": {
+        "title": "Close charcoal blocks, navy sleeves",
+        "mood": "minimal",
+        "reason": "Waffle distinguishes the torso, but the near-matching charcoal outer and trousers weaken the main boundary.",
+        "score": 0,
+        "status": "held",
+        "principle": "A restrained navy accent within charcoal",
+        "focalPoint": "The waffle surface rather than a strong colour break"
+      },
+      "assessment": {
+        "points": [
+          21,
+          10,
+          12,
+          13,
+          10
+        ],
+        "note": "Untucked owned charcoal waffle hides the tucked oversized navy torso and sits very close in value to deep-charcoal straight cargos. Navy full sleeves add cool depth, but cannot create a clear torso-to-leg boundary; the central charcoal field remains broad. Waffle against smooth sleeves and cargo pockets supplies some intentional utility detail. This is not a rejection of charcoal in principle: here the extra oversized layer yields little added hierarchy, while hidden inner bulk and outer clearance are still unverified.",
+        "version": "valet-fashion-v18-smooth-oversized-colours",
+        "reviewed": "2026-12-22",
+        "reviewer": "Copilot / gpt-6.1-sol (final editorial review; delegated draft model unavailable)",
+        "evidence": "Metadata-led delegated draft; child model identity unavailable. Final review by Copilot / gpt-6.1-sol reads all60 distinct notes and component judgments across the two-colour batch, both native products, six product editions and60 distinct photographic preview tiles. Owner-supplied commercial views establish smooth oversized full-sleeve crews; no fibre, size, exact dimensions, drape or personal fit is confirmed. Reused model bases preserve photographic shading, not exact oversized geometry or tuck/outer clearance. Canonical recipes preserve actual hems and ordered layers. This navy long sleeve is not the dusky-blue short sleeve. Default and explicit charcoal aliases share their exact composition. AI points are not personal ratings or recommendation ranks; no new dedicated editorial or wear evidence."
+      }
+    },
+    "navy-blue-long-sleeve--deep-charcoal-cargos--warm-sand": {
+      "recommendation": {
+        "title": "Peach-beige waffle, charcoal foundation",
+        "mood": "statement",
+        "reason": "Warm sand leads clearly above charcoal, with navy sleeve framing and conditional oversized layer clearance.",
+        "score": 0,
+        "status": "held",
+        "principle": "Warm light torso over subdued charcoal utility",
+        "focalPoint": "The warm sand waffle outer"
+      },
+      "assessment": {
+        "points": [
+          28,
+          18,
+          13,
+          13,
+          13
+        ],
+        "note": "Untucked warm-sand waffle hides the tucked oversized navy torso; the visible navy sleeves deepen the sides of a warm light centre above deep-charcoal straight cargos. Charcoal is quieter and less graphically dark than black, but still gives the outer a clear focal role. Waffle, smooth sleeves and cargo pockets integrate as restrained casual details. Half-over-full styling has purpose here, though the softened lower contrast is less emphatic than black; oversized inner bulk and outer clearance remain unknown.",
+        "version": "valet-fashion-v18-smooth-oversized-colours",
+        "reviewed": "2026-12-22",
+        "reviewer": "Copilot / gpt-6.1-sol (final editorial review; delegated draft model unavailable)",
+        "evidence": "Metadata-led delegated draft; child model identity unavailable. Final review by Copilot / gpt-6.1-sol reads all60 distinct notes and component judgments across the two-colour batch, both native products, six product editions and60 distinct photographic preview tiles. Owner-supplied commercial views establish smooth oversized full-sleeve crews; no fibre, size, exact dimensions, drape or personal fit is confirmed. Reused model bases preserve photographic shading, not exact oversized geometry or tuck/outer clearance. Canonical recipes preserve actual hems and ordered layers. This navy long sleeve is not the dusky-blue short sleeve. Default and explicit charcoal aliases share their exact composition. AI points are not personal ratings or recommendation ranks; no new dedicated editorial or wear evidence."
+      }
+    },
+    "navy-blue-long-sleeve--deep-charcoal-cargos--navy-blue": {
+      "recommendation": {
+        "title": "Muted slate-blue and charcoal layers",
+        "mood": "minimal",
+        "reason": "Dark navy sleeves mark the layer, but similar outer-trouser depths and smooth surfaces make the centre quiet.",
+        "score": 0,
+        "status": "held",
+        "principle": "Low-saturation blue-grey fields with deeper sleeves",
+        "focalPoint": "The dark navy sleeve edges"
+      },
+      "assessment": {
+        "points": [
+          24,
+          13,
+          12,
+          10,
+          11
+        ],
+        "note": "Untucked smooth dusky blue hides the tucked oversized navy torso, with deep navy full sleeves below a lighter slate-blue outer and deep-charcoal straight cargos. The cool hues relate, but similar mid-dark outer and trouser depths weaken the main block division. Both shirts are smooth, so cargo pockets rather than tactile layering supply detail. This quiet skater-utility interpretation is workable, not a tonal triumph; it introduces oversized inner bulk with unknown outer shoulder and sleeve clearance for a restrained visual gain.",
+        "version": "valet-fashion-v18-smooth-oversized-colours",
+        "reviewed": "2026-12-22",
+        "reviewer": "Copilot / gpt-6.1-sol (final editorial review; delegated draft model unavailable)",
+        "evidence": "Metadata-led delegated draft; child model identity unavailable. Final review by Copilot / gpt-6.1-sol reads all60 distinct notes and component judgments across the two-colour batch, both native products, six product editions and60 distinct photographic preview tiles. Owner-supplied commercial views establish smooth oversized full-sleeve crews; no fibre, size, exact dimensions, drape or personal fit is confirmed. Reused model bases preserve photographic shading, not exact oversized geometry or tuck/outer clearance. Canonical recipes preserve actual hems and ordered layers. This navy long sleeve is not the dusky-blue short sleeve. Default and explicit charcoal aliases share their exact composition. AI points are not personal ratings or recommendation ranks; no new dedicated editorial or wear evidence."
+      }
+    },
+    "navy-blue-long-sleeve--deep-charcoal-cargos--owned-deep-black-oversized-tee": {
+      "recommendation": {
+        "title": "Black waffle above charcoal cargos",
+        "mood": "minimal",
+        "reason": "The black torso separates from lighter charcoal legs; navy sleeves remain understated.",
+        "score": 0,
+        "status": "held",
+        "principle": "Deep black torso over a lifted neutral base",
+        "focalPoint": "The black waffle outer and charcoal hem boundary"
+      },
+      "assessment": {
+        "points": [
+          25,
+          14,
+          12,
+          13,
+          12
+        ],
+        "note": "The untucked deep-black waffle outer hides the tucked oversized navy torso, while navy full sleeves make a subtle cooler bridge to lighter deep-charcoal straight cargos. Black above charcoal restores a lower boundary that charcoal-on-charcoal lacks, without making this a bright look. Waffle and collar stitching cooperate with cargo pockets for a deliberate dark utility reading. Navy sleeve contrast remains modest, and the extra oversized inner brings unmeasured bulk; actual outer arm and shoulder clearance are unknown.",
+        "version": "valet-fashion-v18-smooth-oversized-colours",
+        "reviewed": "2026-12-22",
+        "reviewer": "Copilot / gpt-6.1-sol (final editorial review; delegated draft model unavailable)",
+        "evidence": "Metadata-led delegated draft; child model identity unavailable. Final review by Copilot / gpt-6.1-sol reads all60 distinct notes and component judgments across the two-colour batch, both native products, six product editions and60 distinct photographic preview tiles. Owner-supplied commercial views establish smooth oversized full-sleeve crews; no fibre, size, exact dimensions, drape or personal fit is confirmed. Reused model bases preserve photographic shading, not exact oversized geometry or tuck/outer clearance. Canonical recipes preserve actual hems and ordered layers. This navy long sleeve is not the dusky-blue short sleeve. Default and explicit charcoal aliases share their exact composition. AI points are not personal ratings or recommendation ranks; no new dedicated editorial or wear evidence."
+      }
+    },
+    "navy-blue-long-sleeve--olive-cargos": {
+      "recommendation": {
+        "title": "Tucked navy with muted olive utility",
+        "mood": "everyday",
+        "reason": "Cool deep navy and lighter earthy olive have distinct roles, while an oversized tuck remains bulk-sensitive.",
+        "score": 0,
+        "status": "held",
+        "principle": "Muted warm-cool contrast with a defined waist",
+        "focalPoint": "The deep navy upper against the olive waist"
+      },
+      "assessment": {
+        "points": [
+          27,
+          17,
+          15,
+          11,
+          13
+        ],
+        "note": "Deep neutral-cool navy and lighter muted olive cargos make an intentional cool-earthy relationship, with the darker upper containing rather than competing with the trouser colour. Tucking the oversized dropped-shoulder crew exposes a clear olive waistband, though surplus fabric may gather. Smooth navy lets the cargo character lead the detail without invented ribs or extra pockets. This has more colour personality than navy-charcoal; olive trouser cut and drape remain approximate, so balanced real proportions cannot be promised.",
+        "version": "valet-fashion-v18-smooth-oversized-colours",
+        "reviewed": "2026-12-22",
+        "reviewer": "Copilot / gpt-6.1-sol (final editorial review; delegated draft model unavailable)",
+        "evidence": "Metadata-led delegated draft; child model identity unavailable. Final review by Copilot / gpt-6.1-sol reads all60 distinct notes and component judgments across the two-colour batch, both native products, six product editions and60 distinct photographic preview tiles. Owner-supplied commercial views establish smooth oversized full-sleeve crews; no fibre, size, exact dimensions, drape or personal fit is confirmed. Reused model bases preserve photographic shading, not exact oversized geometry or tuck/outer clearance. Canonical recipes preserve actual hems and ordered layers. This navy long sleeve is not the dusky-blue short sleeve. Default and explicit charcoal aliases share their exact composition. AI points are not personal ratings or recommendation ranks; no new dedicated editorial or wear evidence."
+      }
+    },
+    "navy-blue-long-sleeve--olive-cargos--untucked": {
+      "recommendation": {
+        "title": "Loose navy and earthy olive",
+        "mood": "everyday",
+        "reason": "The free oversized hem retains cool-earthy contrast but gives up the visible waistband.",
+        "score": 0,
+        "status": "held",
+        "principle": "A dark cool block over a muted earthy base",
+        "focalPoint": "The navy-to-olive hem transition"
+      },
+      "assessment": {
+        "points": [
+          27,
+          16,
+          16,
+          11,
+          13
+        ],
+        "note": "The untucked straight navy hem makes a broad dark-cool block above lighter earthy olive cargos, keeping a clear hue relationship without a loud accent. Dropped shoulders and an oversized body give the casual utility idea room, but the concealed waist makes the volumes less articulated than the tuck. Smooth upper fabric avoids competing with cargo details. Colour supplies the character rather than an invented tactile feature; unknown olive leg shape and top length limit any stronger claim about silhouette balance.",
+        "version": "valet-fashion-v18-smooth-oversized-colours",
+        "reviewed": "2026-12-22",
+        "reviewer": "Copilot / gpt-6.1-sol (final editorial review; delegated draft model unavailable)",
+        "evidence": "Metadata-led delegated draft; child model identity unavailable. Final review by Copilot / gpt-6.1-sol reads all60 distinct notes and component judgments across the two-colour batch, both native products, six product editions and60 distinct photographic preview tiles. Owner-supplied commercial views establish smooth oversized full-sleeve crews; no fibre, size, exact dimensions, drape or personal fit is confirmed. Reused model bases preserve photographic shading, not exact oversized geometry or tuck/outer clearance. Canonical recipes preserve actual hems and ordered layers. This navy long sleeve is not the dusky-blue short sleeve. Default and explicit charcoal aliases share their exact composition. AI points are not personal ratings or recommendation ranks; no new dedicated editorial or wear evidence."
+      }
+    },
+    "navy-blue-long-sleeve--olive-cargos--reference": {
+      "recommendation": {
+        "title": "Charcoal waffle with navy and olive",
+        "mood": "everyday",
+        "reason": "An earthy lower field lifts the dark layered upper, though the outer becomes a quiet neutral centre.",
+        "score": 0,
+        "status": "held",
+        "principle": "Muted olive against a textured dark upper",
+        "focalPoint": "The olive trousers and charcoal waffle contrast"
+      },
+      "assessment": {
+        "points": [
+          25,
+          16,
+          12,
+          13,
+          12
+        ],
+        "note": "Untucked owned charcoal waffle hides the tucked oversized navy torso, leaving cool deep-navy full sleeves beside a neutral dark torso and lighter earthy olive cargos. Olive supplies most of the colour character; the charcoal centre does not rival it, but the sleeve boundary is quiet. Waffle against smooth sleeves gives the upper texture-led purpose alongside cargo detail. This reads as restrained layered utility, with less upper focus than warm sand; oversized inner bulk, outer clearance and olive trouser proportions are unknown.",
+        "version": "valet-fashion-v18-smooth-oversized-colours",
+        "reviewed": "2026-12-22",
+        "reviewer": "Copilot / gpt-6.1-sol (final editorial review; delegated draft model unavailable)",
+        "evidence": "Metadata-led delegated draft; child model identity unavailable. Final review by Copilot / gpt-6.1-sol reads all60 distinct notes and component judgments across the two-colour batch, both native products, six product editions and60 distinct photographic preview tiles. Owner-supplied commercial views establish smooth oversized full-sleeve crews; no fibre, size, exact dimensions, drape or personal fit is confirmed. Reused model bases preserve photographic shading, not exact oversized geometry or tuck/outer clearance. Canonical recipes preserve actual hems and ordered layers. This navy long sleeve is not the dusky-blue short sleeve. Default and explicit charcoal aliases share their exact composition. AI points are not personal ratings or recommendation ranks; no new dedicated editorial or wear evidence."
+      }
+    },
+    "navy-blue-long-sleeve--olive-cargos--charcoal": {
+      "recommendation": {
+        "title": "Charcoal waffle with navy and olive",
+        "mood": "everyday",
+        "reason": "An earthy lower field lifts the dark layered upper, though the outer becomes a quiet neutral centre.",
+        "score": 0,
+        "status": "held",
+        "principle": "Muted olive against a textured dark upper",
+        "focalPoint": "The olive trousers and charcoal waffle contrast"
+      },
+      "assessment": {
+        "points": [
+          25,
+          16,
+          12,
+          13,
+          12
+        ],
+        "note": "Untucked owned charcoal waffle hides the tucked oversized navy torso, leaving cool deep-navy full sleeves beside a neutral dark torso and lighter earthy olive cargos. Olive supplies most of the colour character; the charcoal centre does not rival it, but the sleeve boundary is quiet. Waffle against smooth sleeves gives the upper texture-led purpose alongside cargo detail. This reads as restrained layered utility, with less upper focus than warm sand; oversized inner bulk, outer clearance and olive trouser proportions are unknown.",
+        "version": "valet-fashion-v18-smooth-oversized-colours",
+        "reviewed": "2026-12-22",
+        "reviewer": "Copilot / gpt-6.1-sol (final editorial review; delegated draft model unavailable)",
+        "evidence": "Metadata-led delegated draft; child model identity unavailable. Final review by Copilot / gpt-6.1-sol reads all60 distinct notes and component judgments across the two-colour batch, both native products, six product editions and60 distinct photographic preview tiles. Owner-supplied commercial views establish smooth oversized full-sleeve crews; no fibre, size, exact dimensions, drape or personal fit is confirmed. Reused model bases preserve photographic shading, not exact oversized geometry or tuck/outer clearance. Canonical recipes preserve actual hems and ordered layers. This navy long sleeve is not the dusky-blue short sleeve. Default and explicit charcoal aliases share their exact composition. AI points are not personal ratings or recommendation ranks; no new dedicated editorial or wear evidence."
+      }
+    },
+    "navy-blue-long-sleeve--olive-cargos--warm-sand": {
+      "recommendation": {
+        "title": "Sand, navy and earthy olive",
+        "mood": "everyday",
+        "reason": "Navy sleeves frame a warm outer over olive, but two earthy fields share attention.",
+        "score": 0,
+        "status": "held",
+        "principle": "A cool sleeve frame around two muted warm-earthy fields",
+        "focalPoint": "The warm sand torso against deep navy sleeves"
+      },
+      "assessment": {
+        "points": [
+          25,
+          16,
+          12,
+          13,
+          12
+        ],
+        "note": "Untucked warm-sand waffle hides the tucked oversized navy torso, placing peach-beige at the centre, deep navy on the full sleeves and muted olive below. Dark sleeves frame the light outer well, but sand and olive both carry earthy colour, so the hierarchy is less singular than sand with black. Waffle and cargo details give coherent casual utility without making extra texture a prize. The three-part palette is workable; oversized inner bulk, outer clearance and approximate olive trouser shape keep the layered silhouette conditional.",
+        "version": "valet-fashion-v18-smooth-oversized-colours",
+        "reviewed": "2026-12-22",
+        "reviewer": "Copilot / gpt-6.1-sol (final editorial review; delegated draft model unavailable)",
+        "evidence": "Metadata-led delegated draft; child model identity unavailable. Final review by Copilot / gpt-6.1-sol reads all60 distinct notes and component judgments across the two-colour batch, both native products, six product editions and60 distinct photographic preview tiles. Owner-supplied commercial views establish smooth oversized full-sleeve crews; no fibre, size, exact dimensions, drape or personal fit is confirmed. Reused model bases preserve photographic shading, not exact oversized geometry or tuck/outer clearance. Canonical recipes preserve actual hems and ordered layers. This navy long sleeve is not the dusky-blue short sleeve. Default and explicit charcoal aliases share their exact composition. AI points are not personal ratings or recommendation ranks; no new dedicated editorial or wear evidence."
+      }
+    },
+    "navy-blue-long-sleeve--olive-cargos--navy-blue": {
+      "recommendation": {
+        "title": "Blue sleeves and torso, olive utility",
+        "mood": "everyday",
+        "reason": "Related muted blues act as one upper family against olive, with limited shirt-to-shirt texture distinction.",
+        "score": 0,
+        "status": "held",
+        "principle": "A cool tonal upper over an earthy coloured base",
+        "focalPoint": "The dusky-blue outer against olive cargos"
+      },
+      "assessment": {
+        "points": [
+          27,
+          16,
+          12,
+          10,
+          13
+        ],
+        "note": "Untucked smooth dusky blue hides the tucked oversized deep-navy torso, so the upper reads as a related blue family with darker full sleeves rather than three independent colour accents. Lighter muted olive cargos introduce an earthy counterpoint and a clearer lower break. Both shirts are smooth, leaving cargo details to supply surface character. The tonal upper gives this utility composition focus, but the visible sleeve gain is subtle for the added oversized bulk; outer clearance and olive leg proportions remain unknown.",
+        "version": "valet-fashion-v18-smooth-oversized-colours",
+        "reviewed": "2026-12-22",
+        "reviewer": "Copilot / gpt-6.1-sol (final editorial review; delegated draft model unavailable)",
+        "evidence": "Metadata-led delegated draft; child model identity unavailable. Final review by Copilot / gpt-6.1-sol reads all60 distinct notes and component judgments across the two-colour batch, both native products, six product editions and60 distinct photographic preview tiles. Owner-supplied commercial views establish smooth oversized full-sleeve crews; no fibre, size, exact dimensions, drape or personal fit is confirmed. Reused model bases preserve photographic shading, not exact oversized geometry or tuck/outer clearance. Canonical recipes preserve actual hems and ordered layers. This navy long sleeve is not the dusky-blue short sleeve. Default and explicit charcoal aliases share their exact composition. AI points are not personal ratings or recommendation ranks; no new dedicated editorial or wear evidence."
+      }
+    },
+    "navy-blue-long-sleeve--olive-cargos--owned-deep-black-oversized-tee": {
+      "recommendation": {
+        "title": "Black waffle anchors navy and olive",
+        "mood": "everyday",
+        "reason": "A dark textured torso anchors the earthy trousers while navy sleeves remain a restrained cool transition.",
+        "score": 0,
+        "status": "held",
+        "principle": "A deep neutral upper anchor for muted olive",
+        "focalPoint": "The black waffle torso above olive cargos"
+      },
+      "assessment": {
+        "points": [
+          26,
+          17,
+          12,
+          13,
+          13
+        ],
+        "note": "The untucked deep-black waffle outer hides the tucked oversized navy torso, letting dark navy full sleeves stay subordinate to a black upper anchor and lighter olive cargos. Olive carries colour while black establishes a decisive torso-to-leg value break. Waffle, collar stitching and cargo details support an intentional utility-skater direction without requiring a second bright accent. The sleeves are still low-contrast against black, and oversized inner bulk plus unknown outer clearance limit silhouette confidence; olive trouser construction is only approximate.",
+        "version": "valet-fashion-v18-smooth-oversized-colours",
+        "reviewed": "2026-12-22",
+        "reviewer": "Copilot / gpt-6.1-sol (final editorial review; delegated draft model unavailable)",
+        "evidence": "Metadata-led delegated draft; child model identity unavailable. Final review by Copilot / gpt-6.1-sol reads all60 distinct notes and component judgments across the two-colour batch, both native products, six product editions and60 distinct photographic preview tiles. Owner-supplied commercial views establish smooth oversized full-sleeve crews; no fibre, size, exact dimensions, drape or personal fit is confirmed. Reused model bases preserve photographic shading, not exact oversized geometry or tuck/outer clearance. Canonical recipes preserve actual hems and ordered layers. This navy long sleeve is not the dusky-blue short sleeve. Default and explicit charcoal aliases share their exact composition. AI points are not personal ratings or recommendation ranks; no new dedicated editorial or wear evidence."
+      }
+    },
+    "navy-blue-long-sleeve--light-grey-jeans": {
+      "recommendation": {
+        "title": "Deep navy at a light-grey waist",
+        "mood": "minimal",
+        "reason": "A dark cool top and pale neutral denim have a crisp boundary, conditional on oversized tuck bulk.",
+        "score": 0,
+        "status": "held",
+        "principle": "Dark navy against a light neutral base",
+        "focalPoint": "The navy upper and clearly exposed grey waistband"
+      },
+      "assessment": {
+        "points": [
+          27,
+          19,
+          15,
+          11,
+          13
+        ],
+        "note": "Deep navy over light-grey plain denim gives a crisp dark-to-light division without relying on a bright hue. Tucking the oversized dropped-shoulder crew exposes the pale waistband and deliberately defines the large upper field, though surplus cloth may gather there. Smooth navy and plain denim keep detail restrained rather than tactile, making graphic colour placement the source of character. This is a strong minimal composition, not proof of tailored proportions: the light-grey jean cut, fabric weight and actual drape are unknown.",
+        "version": "valet-fashion-v18-smooth-oversized-colours",
+        "reviewed": "2026-12-22",
+        "reviewer": "Copilot / gpt-6.1-sol (final editorial review; delegated draft model unavailable)",
+        "evidence": "Metadata-led delegated draft; child model identity unavailable. Final review by Copilot / gpt-6.1-sol reads all60 distinct notes and component judgments across the two-colour batch, both native products, six product editions and60 distinct photographic preview tiles. Owner-supplied commercial views establish smooth oversized full-sleeve crews; no fibre, size, exact dimensions, drape or personal fit is confirmed. Reused model bases preserve photographic shading, not exact oversized geometry or tuck/outer clearance. Canonical recipes preserve actual hems and ordered layers. This navy long sleeve is not the dusky-blue short sleeve. Default and explicit charcoal aliases share their exact composition. AI points are not personal ratings or recommendation ranks; no new dedicated editorial or wear evidence."
+      }
+    },
+    "navy-blue-long-sleeve--light-grey-jeans--untucked": {
+      "recommendation": {
+        "title": "Free navy block over pale denim",
+        "mood": "minimal",
+        "reason": "A straight free hem gives clear navy-grey contrast without a waist tuck, but length and lower shape are unknown.",
+        "score": 0,
+        "status": "held",
+        "principle": "Graphic depth contrast with a relaxed upper block",
+        "focalPoint": "The dark navy silhouette above light-grey denim"
+      },
+      "assessment": {
+        "points": [
+          27,
+          18,
+          16,
+          11,
+          13
+        ],
+        "note": "An untucked straight navy hem gives a clear dark block against light-grey denim, with the pale trousers supporting rather than competing with the top. Oversized dropped shoulders remain expressed without gathering at a waistband, though the covered waist reduces articulation. Smooth navy and plain denim keep this deliberately simple; its character comes from the broad graphic upper, not invented surface detail. Unknown top length and approximate jean construction prevent a claim that the relaxed volumes balance perfectly, despite the persuasive palette.",
+        "version": "valet-fashion-v18-smooth-oversized-colours",
+        "reviewed": "2026-12-22",
+        "reviewer": "Copilot / gpt-6.1-sol (final editorial review; delegated draft model unavailable)",
+        "evidence": "Metadata-led delegated draft; child model identity unavailable. Final review by Copilot / gpt-6.1-sol reads all60 distinct notes and component judgments across the two-colour batch, both native products, six product editions and60 distinct photographic preview tiles. Owner-supplied commercial views establish smooth oversized full-sleeve crews; no fibre, size, exact dimensions, drape or personal fit is confirmed. Reused model bases preserve photographic shading, not exact oversized geometry or tuck/outer clearance. Canonical recipes preserve actual hems and ordered layers. This navy long sleeve is not the dusky-blue short sleeve. Default and explicit charcoal aliases share their exact composition. AI points are not personal ratings or recommendation ranks; no new dedicated editorial or wear evidence."
+      }
+    },
+    "navy-blue-long-sleeve--light-grey-jeans--reference": {
+      "recommendation": {
+        "title": "Charcoal waffle above pale denim",
+        "mood": "minimal",
+        "reason": "Light-grey legs clearly separate the dark upper; navy sleeves add only a quiet cool accent.",
+        "score": 0,
+        "status": "held",
+        "principle": "A textured dark upper over a light neutral base",
+        "focalPoint": "The charcoal waffle torso and pale denim boundary"
+      },
+      "assessment": {
+        "points": [
+          25,
+          18,
+          13,
+          13,
+          12
+        ],
+        "note": "Untucked owned charcoal waffle hides the tucked oversized navy torso, creating a mid-dark neutral centre with deeper cool full sleeves over light-grey plain denim. The pale legs give the upper a clear graphic boundary, while charcoal-to-navy remains a quiet secondary division. Waffle and collar stitching supply concentrated upper detail without competing pockets on the plain jeans. The layered casual direction is legible, but less singular than the one-top graphic study; oversized inner bulk, outer clearance and the actual jean shape remain unknown.",
+        "version": "valet-fashion-v18-smooth-oversized-colours",
+        "reviewed": "2026-12-22",
+        "reviewer": "Copilot / gpt-6.1-sol (final editorial review; delegated draft model unavailable)",
+        "evidence": "Metadata-led delegated draft; child model identity unavailable. Final review by Copilot / gpt-6.1-sol reads all60 distinct notes and component judgments across the two-colour batch, both native products, six product editions and60 distinct photographic preview tiles. Owner-supplied commercial views establish smooth oversized full-sleeve crews; no fibre, size, exact dimensions, drape or personal fit is confirmed. Reused model bases preserve photographic shading, not exact oversized geometry or tuck/outer clearance. Canonical recipes preserve actual hems and ordered layers. This navy long sleeve is not the dusky-blue short sleeve. Default and explicit charcoal aliases share their exact composition. AI points are not personal ratings or recommendation ranks; no new dedicated editorial or wear evidence."
+      }
+    },
+    "navy-blue-long-sleeve--light-grey-jeans--charcoal": {
+      "recommendation": {
+        "title": "Charcoal waffle above pale denim",
+        "mood": "minimal",
+        "reason": "Light-grey legs clearly separate the dark upper; navy sleeves add only a quiet cool accent.",
+        "score": 0,
+        "status": "held",
+        "principle": "A textured dark upper over a light neutral base",
+        "focalPoint": "The charcoal waffle torso and pale denim boundary"
+      },
+      "assessment": {
+        "points": [
+          25,
+          18,
+          13,
+          13,
+          12
+        ],
+        "note": "Untucked owned charcoal waffle hides the tucked oversized navy torso, creating a mid-dark neutral centre with deeper cool full sleeves over light-grey plain denim. The pale legs give the upper a clear graphic boundary, while charcoal-to-navy remains a quiet secondary division. Waffle and collar stitching supply concentrated upper detail without competing pockets on the plain jeans. The layered casual direction is legible, but less singular than the one-top graphic study; oversized inner bulk, outer clearance and the actual jean shape remain unknown.",
+        "version": "valet-fashion-v18-smooth-oversized-colours",
+        "reviewed": "2026-12-22",
+        "reviewer": "Copilot / gpt-6.1-sol (final editorial review; delegated draft model unavailable)",
+        "evidence": "Metadata-led delegated draft; child model identity unavailable. Final review by Copilot / gpt-6.1-sol reads all60 distinct notes and component judgments across the two-colour batch, both native products, six product editions and60 distinct photographic preview tiles. Owner-supplied commercial views establish smooth oversized full-sleeve crews; no fibre, size, exact dimensions, drape or personal fit is confirmed. Reused model bases preserve photographic shading, not exact oversized geometry or tuck/outer clearance. Canonical recipes preserve actual hems and ordered layers. This navy long sleeve is not the dusky-blue short sleeve. Default and explicit charcoal aliases share their exact composition. AI points are not personal ratings or recommendation ranks; no new dedicated editorial or wear evidence."
+      }
+    },
+    "navy-blue-long-sleeve--light-grey-jeans--warm-sand": {
+      "recommendation": {
+        "title": "Sand and pale grey with navy edges",
+        "mood": "everyday",
+        "reason": "Dark full sleeves clarify two lighter fields, but the soft sand-grey boundary divides attention.",
+        "score": 0,
+        "status": "held",
+        "principle": "Deep cool sleeves framing a soft warm-neutral arrangement",
+        "focalPoint": "The warm sand torso against the deep navy sleeves"
+      },
+      "assessment": {
+        "points": [
+          26,
+          17,
+          13,
+          13,
+          12
+        ],
+        "note": "Untucked warm-sand waffle hides the tucked oversized navy torso, making dark full sleeves the strongest edges around a peach-beige centre and light-grey plain jeans. Warm sand gives the torso colour priority, but the two lighter main fields have a softer boundary than sand over black. Waffle stands out against smooth sleeves and plain denim for gentle casual character. The preferred sleeve layering is evident, yet adds unmeasured oversized inner bulk; outer clearance and actual grey-jean shape remain unknown.",
+        "version": "valet-fashion-v18-smooth-oversized-colours",
+        "reviewed": "2026-12-22",
+        "reviewer": "Copilot / gpt-6.1-sol (final editorial review; delegated draft model unavailable)",
+        "evidence": "Metadata-led delegated draft; child model identity unavailable. Final review by Copilot / gpt-6.1-sol reads all60 distinct notes and component judgments across the two-colour batch, both native products, six product editions and60 distinct photographic preview tiles. Owner-supplied commercial views establish smooth oversized full-sleeve crews; no fibre, size, exact dimensions, drape or personal fit is confirmed. Reused model bases preserve photographic shading, not exact oversized geometry or tuck/outer clearance. Canonical recipes preserve actual hems and ordered layers. This navy long sleeve is not the dusky-blue short sleeve. Default and explicit charcoal aliases share their exact composition. AI points are not personal ratings or recommendation ranks; no new dedicated editorial or wear evidence."
+      }
+    },
+    "navy-blue-long-sleeve--light-grey-jeans--navy-blue": {
+      "recommendation": {
+        "title": "Two blue depths over light grey",
+        "mood": "minimal",
+        "reason": "Pale denim separates the tonal blue upper cleanly; smooth shirt surfaces leave the sleeve contrast understated.",
+        "score": 0,
+        "status": "held",
+        "principle": "Related cool blues against pale neutral denim",
+        "focalPoint": "The blue upper silhouette above light-grey legs"
+      },
+      "assessment": {
+        "points": [
+          27,
+          18,
+          13,
+          10,
+          13
+        ],
+        "note": "The untucked smooth dusky-blue outer hides the tucked oversized deep-navy torso, leaving darker full sleeves within a coherent cool blue upper above light-grey plain jeans. Pale legs establish the clear main boundary, while the related blue sleeve junction supplies a quieter secondary rhythm. Both shirts are smooth, so layering does not create tactile richness. The result has controlled minimal character, but is not stronger than navy alone merely for adding a garment; oversized inner bulk, outer clearance and grey-jean proportions remain unknown.",
+        "version": "valet-fashion-v18-smooth-oversized-colours",
+        "reviewed": "2026-12-22",
+        "reviewer": "Copilot / gpt-6.1-sol (final editorial review; delegated draft model unavailable)",
+        "evidence": "Metadata-led delegated draft; child model identity unavailable. Final review by Copilot / gpt-6.1-sol reads all60 distinct notes and component judgments across the two-colour batch, both native products, six product editions and60 distinct photographic preview tiles. Owner-supplied commercial views establish smooth oversized full-sleeve crews; no fibre, size, exact dimensions, drape or personal fit is confirmed. Reused model bases preserve photographic shading, not exact oversized geometry or tuck/outer clearance. Canonical recipes preserve actual hems and ordered layers. This navy long sleeve is not the dusky-blue short sleeve. Default and explicit charcoal aliases share their exact composition. AI points are not personal ratings or recommendation ranks; no new dedicated editorial or wear evidence."
+      }
+    },
+    "navy-blue-long-sleeve--light-grey-jeans--owned-deep-black-oversized-tee": {
+      "recommendation": {
+        "title": "Black waffle, navy edges, pale denim",
+        "mood": "minimal",
+        "reason": "Pale jeans give the black textured torso a decisive boundary; navy sleeves stay deliberately quiet.",
+        "score": 0,
+        "status": "held",
+        "principle": "A graphic black upper with subordinate navy sleeves",
+        "focalPoint": "The black waffle torso against light-grey denim"
+      },
+      "assessment": {
+        "points": [
+          27,
+          19,
+          13,
+          13,
+          13
+        ],
+        "note": "Untucked deep-black waffle hides the tucked oversized navy torso, with deep navy full sleeves reading as a restrained cool variation within the dark upper. Light-grey plain jeans give that upper a decisive graphic boundary and keep the torso dominant. Waffle and collar stitching add focused detail without competition from decorated trousers. This is a convincing minimal skater arrangement, not a guaranteed improvement on the simpler navy pairing: oversized inner bulk and outer clearance are unverified, and the grey denim silhouette is only approximate.",
+        "version": "valet-fashion-v18-smooth-oversized-colours",
+        "reviewed": "2026-12-22",
+        "reviewer": "Copilot / gpt-6.1-sol (final editorial review; delegated draft model unavailable)",
+        "evidence": "Metadata-led delegated draft; child model identity unavailable. Final review by Copilot / gpt-6.1-sol reads all60 distinct notes and component judgments across the two-colour batch, both native products, six product editions and60 distinct photographic preview tiles. Owner-supplied commercial views establish smooth oversized full-sleeve crews; no fibre, size, exact dimensions, drape or personal fit is confirmed. Reused model bases preserve photographic shading, not exact oversized geometry or tuck/outer clearance. Canonical recipes preserve actual hems and ordered layers. This navy long sleeve is not the dusky-blue short sleeve. Default and explicit charcoal aliases share their exact composition. AI points are not personal ratings or recommendation ranks; no new dedicated editorial or wear evidence."
+      }
+    }
+  }
+}

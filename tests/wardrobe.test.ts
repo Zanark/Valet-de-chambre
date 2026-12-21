@@ -31,6 +31,48 @@ const baselineOutfit = (look: Parameters<typeof outfitGarmentIds>[0]) =>
 const baselineRecipe = (recipe: { garmentIds: string[] }) =>
   !recipe.garmentIds.some(id => onboardedEntries.some(entry => entry.garment.id === id));
 
+describe('owner-confirmed oversized smooth crews', () => {
+  it('keeps the original five sizes and applies only the blue detail correction without mutating its archive', () => {
+    for (const id of ['charcoal-tee', 'white-tee', 'sand-tee', 'lilac-tee', 'red-tee']) {
+      expect(getGarment(id)).toMatchObject({ size: 'L', model: 'long-sleeve' });
+      expect(getGarment(id).detail).toContain('Oversized design · Smooth fabric');
+    }
+    const archived = onboardedEntries.find(entry => entry.garment.id === 'light-blue-long-sleeve')!.garment;
+    expect(archived.detail).toContain('Size and personal fit unknown');
+    expect(archived.detail).not.toContain('Oversized');
+    const current = getGarment(archived.id);
+    expect(current).toEqual({ ...archived, detail: expect.stringContaining('Oversized design') });
+    expect(current.detail).toContain('Size, exact dimensions and personal fit unknown');
+    expect(current).not.toBe(archived);
+  });
+  it('discloses the old-cut scoring limitation without changing historical component points or unrelated reviews', () => {
+    const oldPoints: Record<string, number[]> = {
+      'charcoal-tee': [20, 7, 16, 7, 6],
+      'white-tee': [28, 19, 17, 10, 12],
+      'sand-tee': [27, 18, 17, 10, 13],
+      'lilac-tee': [27, 18, 16, 9, 12],
+      'red-tee': [28, 18, 17, 11, 14],
+      'light-blue-long-sleeve': onboardedEntries.find(entry => entry.garment.id === 'light-blue-long-sleeve')!
+        .compositions['light-blue-long-sleeve--black-cargos'].assessment.points,
+    };
+    for (const [topId, points] of Object.entries(oldPoints)) {
+      const review = fashionReview({ topId, bottomId: 'black-cargos' });
+      expect(review.points).toEqual(points);
+      expect(review.scope).toMatch(/oversized/i);
+      expect(review.scope).toMatch(/not.*(?:recalibrat|reassess)/i);
+      expect(review.scope).toMatch(/bulk|clearance/i);
+    }
+    for (const topId of ['grey-ribbed', 'brown-waffle', 'black-henley', 'maroon-henley', 'green-henley', 'white-henley']) {
+      expect(fashionReview({ topId, bottomId: 'black-cargos' }).scope).not.toMatch(/(?:recalibrat|reassess)/i);
+    }
+    for (const entry of onboardedEntries) for (const [key, composition] of Object.entries(entry.compositions)) {
+      if (!/v18/.test(composition.assessment.version)) continue;
+      const look = outfitCombinations().find(outfit => outfitKey(outfit) === key)!;
+      expect(fashionReview(look).scope).not.toMatch(/(?:recalibrat|reassess)/i);
+    }
+  });
+});
+
 describe('smooth colour Henley identities', () => {
   it.each(['maroon-henley', 'green-henley', 'white-henley'])('reviews and preserves every exact %s composition without crew or historical aliases', topId => {
     const garment = getGarment(topId);
@@ -1290,7 +1332,7 @@ describe('Copilot-authored fashion reviews', () => {
     expect(fashionReview(unknown)).toMatchObject({ total: 91, reference: false });
     expect(fashionReview(unknown)).toEqual(fashionReview(old));
     expect(outfitKey(unknown)).not.toBe(outfitKey(old));
-    expect(scoreBreakdown(outfitImage(unknown))).toContain('Owned pairing / AI editorial');
+    expect(scoreBreakdown(outfitImage(unknown))).toContain('Owned pairing / cut reassessment pending');
     expect(scoreBreakdown(outfitImage(unknown))).not.toContain('not confirmed inventory');
     expect(describeOutfit(unknown)).toMatchObject({ score: 0, status: 'held' });
     const reference = { ...base, shortSleeveColor: 'white' as const };

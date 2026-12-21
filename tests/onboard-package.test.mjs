@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { readFileSync } from 'node:fs';
-import { inventory, recipes, validateBatch, validateManifest } from '../scripts/onboard-garment.mjs';
+import { inventory, recipes, request, validateBatch, validateManifest } from '../scripts/onboard-garment.mjs';
 
 const manifest = JSON.parse(readFileSync(new URL('../onboarding/requests/deep-black-oversized-tee/manifest.json', import.meta.url), 'utf8'));
 const registered = new Set(JSON.parse(readFileSync(new URL('../onboarding/registry.json', import.meta.url), 'utf8')).entries.map(entry => entry.garment.id));
@@ -37,13 +37,38 @@ test('rejects duplicate ownership, partial scores, path traversal and unsupporte
   const unowned = copy(); unowned.ownership.confirmed = false;
   assert.throws(() => validateManifest(unowned, owned), /ownership/);
 });
-test('light blue is a supported colour family without accepting arbitrary palette values', () => {
+test('light blue and pink are supported colour families without accepting arbitrary palette values', () => {
   const blue = copy();
   blue.garment.color = '#9bc6dc';
   blue.garment.family = 'blue';
   assert.doesNotThrow(() => validateManifest(blue, owned));
+  blue.garment.color = '#d99dac';
+  blue.garment.family = 'pink';
+  assert.doesNotThrow(() => validateManifest(blue, owned));
   blue.garment.family = 'unregistered-colour';
   assert.throws(() => validateManifest(blue, owned), /palette/);
+});
+test('current oversized crew details preserve sizes and the published blue request and registry', () => {
+  const current = inventory();
+  for (const id of ['charcoal-tee', 'white-tee', 'sand-tee', 'lilac-tee', 'red-tee']) {
+    const garment = current.find(item => item.id === id);
+    assert.equal(garment.size, 'L');
+    assert.match(garment.detail, /Oversized design · Smooth fabric/);
+  }
+  const path = new URL('../onboarding/requests/light-blue-long-sleeve/manifest.json', import.meta.url);
+  const registryPath = new URL('../onboarding/registry.json', import.meta.url);
+  const originalRequest = readFileSync(path, 'utf8');
+  const originalRegistry = readFileSync(registryPath, 'utf8');
+  const archived = JSON.parse(originalRequest).garment;
+  const corrections = JSON.parse(readFileSync(new URL('../src/garment-detail-corrections.json', import.meta.url), 'utf8'));
+  const blue = current.find(item => item.id === archived.id);
+  assert.deepEqual(blue, { ...archived, detail: corrections[archived.id] });
+  assert.match(blue.detail, /Oversized design/);
+  assert.match(blue.detail, /Size, exact dimensions and personal fit unknown/);
+  assert.deepEqual(request(archived.id).manifest.garment, archived);
+  assert.deepEqual(JSON.parse(originalRegistry).entries.find(entry => entry.garment.id === archived.id).garment, archived);
+  assert.equal(readFileSync(path, 'utf8'), originalRequest);
+  assert.equal(readFileSync(registryPath, 'utf8'), originalRegistry);
 });
 test('plain and Henley full sleeves receive owned layers only, including the new owned outer', () => {
   for (const neckline of ['crew', 'henley']) {

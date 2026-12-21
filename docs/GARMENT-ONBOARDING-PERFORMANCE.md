@@ -1,5 +1,28 @@
 # Garment onboarding: measured performance
 
+## Two smooth colours and an existing-cut correction
+
+The request begins at **2026-12-22T00:08:34.928+05:30**. Both native garment
+products, six product editions and60 distinct previews are inspected;70 exact
+identities receive oversized-aware judgments, including ten charcoal aliases.
+All eight product/template hashes reproduce through non-draft preparation.
+Three bounded parallel tasks author the two palettes and implement the existing
+smooth-crew fact correction while product work proceeds independently.
+
+The actual isolated28-garment integration first passes102/103 domains: an old
+assertion still expects the prior score-basis label. The corrected label now
+discloses pending reassessment of the old cut assumptions; changing that test
+does not change garments or historical points. The next invocation passes103
+domains and the production build at **2026-12-22T00:25:12.3185313+05:30**,
+**997.391 seconds (16m37s)** after the request, retaining the failed attempt.
+Nineteen package/workflow/publication guards also pass. This is batch local
+readiness, not an individual garment latency or a hosted deployment duration.
+
+The next source boundary incorporates actual ribbed integration `7fdcd8f`,
+without checking its Pages outcome. Push/initiation and the later batched
+hosted/public review remain separate. No per-run watcher, unrelated wallpaper
+gate or duplicate local browser qualification is added.
+
 ## Three ribbed colours: keep preparation and deferred delivery separate
 
 The olive-green, charcoal and camel request arrives at

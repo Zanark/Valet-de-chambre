@@ -31,19 +31,23 @@ export function fashionReview(outfit: Outfit) {
   const withdrawn = historicalGarments.some(g => g.id === outfit.topId);
   const reference = outfitUsesReference(outfit);
   const edition = authored ?? scoreReviewAdditions.find(addition => addition.rows.some(key => key === rowKey)) ?? scoreEdition;
+  const cutCorrection = ['charcoal-tee', 'white-tee', 'sand-tee', 'lilac-tee', 'red-tee', 'light-blue-long-sleeve'].includes(outfit.topId)
+    ? ` Owner correction, 22 December 2026: this smooth full-sleeve crew has an oversized cut. The existing component points and reasoning are the pre-correction snapshot, not recalibrated scores.${mode === 'layered' ? ' Oversized inner bulk and clearance beneath the half-sleeve outer need reassessment; the outer still conceals most inner fabric.' : outfitTuck(outfit) === 'untucked' ? ' The loose straight hem and its actual length need reassessment against the selected trousers.' : ' Tucked oversized fabric can add waist bulk; actual tuck clearance needs reassessment.'} Exact dimensions and personal fit remain unknown; older regular-fit wording is not the current garment fact.`
+    : '';
   return {
     edition: edition.version, reviewed: edition.reviewed, reviewer: edition.reviewer, evidence: edition.evidence,
     total, points, note, reference, image: outfitImage(outfit),
     band: total >= 90 ? 'Exceptional in this edit' : total >= 80 ? 'Strong pairing'
       : total >= 70 ? 'Considered pairing' : total >= 60 ? 'Conditional pairing' : 'Needs refinement',
-    basis: withdrawn ? 'Historical reference / ownership withdrawn' : reference ? 'Provisional / pictured reference' : 'Owned pairing / AI editorial',
-    scope: withdrawn
-      ? 'The owner withdrew green full-sleeve ownership. This current metadata-led assessment describes a historical reference, not an owned outfit or current recommendation. Any short-sleeve outer has its own ownership status; no real fit is established.'
+    basis: withdrawn ? 'Historical reference / ownership withdrawn' : reference ? 'Provisional / pictured reference'
+      : cutCorrection ? 'Owned pairing / cut reassessment pending' : 'Owned pairing / AI editorial',
+    scope: (withdrawn
+      ? 'The earlier inferred olive reference was withdrawn. Separately confirmed olive garments have different identities. This metadata-led assessment describes the historical reference, not an owned outfit or current recommendation. Any short-sleeve outer has its own ownership status; no real fit is established.'
       : reference
       ? outer === 'light-olive'
         ? 'Scores the product-reference muted khaki-olive outer with crossed V stitching over white sleeves and the selected trousers. Olive ownership, calibrated cloth colour and actual fit are not confirmed; historical darker olive identities are unchanged.'
         : `Scores the illustrated ${outer} short sleeve${mode === 'layered' ? ' over the selected long sleeve' : ''}, not a confirmed owned garment identity. The separately owned charcoal half sleeve does not convert this historical reference selection into inventory or establish its actual construction.`
-      : `Scores the described owned ${mode === 'layered' ? 'inner, half-sleeve outer and trousers' : 'top and trousers'}${mode === 'short' ? ` with the half sleeve ${outfitTuck(outfit)}` : outfitTuck(outfit) === 'untucked' ? ' with a free untucked hem' : ''}, not personal fit, exact fabric, footwear, set lighting or the model.`,
+      : `Scores the described owned ${mode === 'layered' ? 'inner, half-sleeve outer and trousers' : 'top and trousers'}${mode === 'short' ? ` with the half sleeve ${outfitTuck(outfit)}` : outfitTuck(outfit) === 'untucked' ? ' with a free untucked hem' : ''}, not personal fit, exact fabric, footwear, set lighting or the model.`) + cutCorrection,
   };
 }
 

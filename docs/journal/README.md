@@ -5,12 +5,13 @@ It preserves the actual brief, attempts, failures, decisions and limits as a
 readable project story for later video-script research.
 
 Canonical editable input: [manuscript.json](manuscript.json).
-The current source is **v104-a-queue-not-a-waiting-room**, with121 scenes.
-Two new scenes retain the actual light-blue integration failure and correction,
-then the owner's nonblocking Actions queue and three ribbed full-sleeve colours.
-The new olive identity does not inherit withdrawn historical records. All119
-preceding scenes and frozen editions remain unchanged. The source cutoff is
-before the new batch trigger; hosted and public outcomes remain separate.
+The current source is **v105-two-colours-and-an-old-assumption**, with122 scenes.
+The newest scene adds smooth pink/navy full sleeves and the owner's oversized
+correction, without rewriting old request archives or inventing regraded points.
+It preserves the ambiguous draft hem wording and obsolete score-label test
+that were corrected before qualification. All121 preceding scenes and frozen
+editions remain unchanged. The source cutoff is before the new batch trigger;
+hosted and public outcomes remain separate.
 
 The preceding milestone remains part of that preserved history:
 The Actions experiment takes a reviewed public-safe package rather than

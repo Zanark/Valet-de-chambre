@@ -565,7 +565,14 @@
       "issue": "https://github.com/Zanark/Valet-de-chambre/issues/82",
       "number": 82,
       "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhTks38",
-      "bodyHash": "2ef606a557c0c102399562bc3ce1ebfa3424df9c10963e3635a8e4d8f782fd81",
+      "bodyHash": "14176f9c0609ba9fabc1d71da44fc3d1c71b7455820e6ea191de120f39748db8",
+      "status": "In Progress"
+    },
+    "84_SMOOTH_OVERSIZED_COLOUR_ACTIONS.todo": {
+      "issue": "https://github.com/Zanark/Valet-de-chambre/issues/83",
+      "number": 83,
+      "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhTlHDs",
+      "bodyHash": "6fb709add49119e9733d3960cc0a660a93d163c64db586c228abcaaa5536ffcd",
       "status": "In Progress"
     }
   },

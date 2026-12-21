@@ -102,6 +102,40 @@ reassigned every pixel from the original image, undoing the already recoloured
 top. Writing only active-mask pixels preserves earlier roles and unmasked
 photographic pixels; a two-role regression makes that failure observable.
 
+### Correct today's facts without rewriting yesterday's request
+
+The baby-pink and navy smooth full sleeves add a different challenge (S125).
+The owner also corrects the cut of all smooth non-ribbed full-sleeve crews:
+they are oversized. This covers the original five and light blue, not ribbed
+shirts or Henleys. The original five retain their confirmed L labels; later
+sizes remain unknown. Navy's new full-sleeve identity must not replace the
+existing lighter dusky-blue half sleeve, and pale pink needs an honest `pink`
+palette family rather than a convenient lilac alias.
+
+Published request hashes are historical evidence. Editing the registered blue
+manifest would invalidate its archive, while editing only generated output
+would lose the correction at the next integration. A tiny explicit detail
+correction is therefore shared by the runtime wardrobe and the Actions inventory
+reader. The literal original inventory stays parseable; the generated archive
+stays untouched. Its isolated publisher fixture must carry the new shared file
+too: production imports and test fixtures have the same dependency boundary.
+
+Changing the description does not magically review its old fashion points.
+Existing original-five/blue scores keep their authored values and versions,
+but visibly disclose the oversized correction and pending cut reassessment.
+Old regular-fit wording is historical, not today's garment fact. New pink/navy
+judgments account for tucked bulk, loose hems and unknown outer clearance
+from the outset. Neither numeric adjustment by heuristic nor changing a photo
+to satisfy an old test is an acceptable substitute.
+
+**Changed condition:** Does an oversized label prove that a recoloured model
+base has the owner's exact dropped shoulder or tucked waist volume? No. The
+smooth product derivative and reused photographic bases remain approximate.
+The correction improves metadata and honest score scope, not fit simulation.
+At the next publication boundary, actual ribbed source integration `7fdcd8f`
+is incorporated before preparing this compatible two-long-sleeve request.
+That observation does not assert the previous run's deployment outcome.
+
 Integration appends the canonical registry and typed runtime ledger without
 rewriting historical wardrobe identities. It records source-product, cutout
 and outline provenance separately. One scoped qualification covers build,

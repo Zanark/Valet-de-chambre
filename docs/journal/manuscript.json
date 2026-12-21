@@ -3,12 +3,17 @@
   "title": "A wardrobe, not a shopping list",
   "subtitle": "From a fitting room to a single-screen wardrobe",
   "author": "Valet de chambre development notebook",
-  "edition": "v104-a-queue-not-a-waiting-room",
+  "edition": "v105-two-colours-and-an-old-assumption",
   "audience": "private-local",
   "displayOffset": "+05:30",
-  "cutoff": "2026-12-22T00:02:22.9178045+05:30",
-  "scopeNote": "The104th maintained source has121 scenes and preserves all119 preceding scenes unchanged. The light-blue request exposes baseline-only testing and unintended recommendation promotion; corrected isolated qualification and the real failed408-second run remain distinct. The owner defers per-run outcome checks and supplies three ribbed full-sleeve colours. All105 exact judgments,90 distinct preview reviews and12 reproduced hashes are complete. Real isolated integration catches one additional obsolete colour-wide ban, then passes101 domains/build; hosted batch initiation/results remain pending at this source cutoff. Prior blue source integration dc1dcb0 is observed at the next publication boundary, not a claim about Pages. No frozen PDF edition or appearance approval is renewed.",
+  "cutoff": "2026-12-22T00:25:12.3185313+05:30",
+  "scopeNote": "The105th maintained source has122 scenes and preserves all121 preceding scenes unchanged. Smooth baby-pink/navy oversized full sleeves add70 exact judgments/60 distinct previews and eight reproduced hashes. The owner's oversized correction updates the original five and light blue without changing sizes, archives, eligibility or old component points; old scores explicitly disclose pending cut reassessment. Parent review corrects ambiguous pink-layer hem wording. Actual isolated28-garment integration catches an obsolete label assertion, then passes103 domains/build. Ribbed source7fdcd8f is observed at the next boundary, not a Pages result. New request push/initiation and hosted/public outcomes remain pending at this source cutoff. No frozen PDF edition or appearance approval is renewed.",
   "sources": [
+    {
+      "id": "smooth-oversized-colour-actions",
+      "path": "TODO/84_SMOOTH_OVERSIZED_COLOUR_ACTIONS.todo",
+      "description": "Owner's22 December pink/navy request, oversized smooth-crew correction, reviewed requests and actual isolated qualification; delivery outcomes deferred."
+    },
     {"id": "ribbed-colour-actions-batch", "path": "TODO/83_RIBBED_COLOUR_ACTIONS_BATCH.todo", "description": "Explicit olive-green, charcoal and camel vertical-rib ownership, unknown sizes, new identities, bounded native front-view/product review and nonblocking Actions batch authority."},
     {"id": "light-blue-actions", "path": "TODO/82_LIGHT_BLUE_ACTIONS_ONBOARDING.todo", "description": "Original smooth light-blue request, initial408-second hosted failure, corrected historical/count assertions and curated eligibility, isolated qualification and retry; deferred batch outcome review."},
     {"id": "workflow-display-names", "path": "TODO/03_DEPLOYMENT.todo", "description": "Owner's screenshot and workflow-name clarification; three actual route purposes, fixed Henley rollback boundary, name-only comparison and unchanged action/recovery guards."},
@@ -92,6 +97,12 @@
     {"id": "layered", "path": "docs/LAYERED-COLLECTION.md", "description": "Three owned textured tops, layered styling, actual source/mask attempts, capacity fixes, future casting and bounded qualification."}
   ],
   "coverage": [
+    {
+      "sourceId": "smooth-oversized-colour-actions",
+      "locator": "Owner request; distinct identities; exact hem correction; immutable historical points; actual integrated preflight",
+      "entryIds": ["vdc-two-colours-and-an-old-assumption"],
+      "note": "Include original-five L versus unknown later sizes, smooth versus ribbed/Henley boundaries, two metadata-led delegated drafts with unavailable child models, parent final review,70 exact keys/60 pictures/eight hashes, ambiguous inner-hem wording corrected before publication,102/103 obsolete label assertion then103/build, and pending hosted outcomes."
+    },
     {"sourceId": "ribbed-colour-actions-batch", "locator": "One construction, three colours, no inherited identity", "entryIds": ["vdc-a-queue-not-a-waiting-room"], "note": "Include the owner's explicit nonblocking Actions preference, three actual ribbed colours, existing photographic construction and preserved withdrawn olive identity. Do not equate drafted imagery, a run trigger or a source commit with successful deployment."},
     {"sourceId": "light-blue-actions", "locator": "A baseline is not the new wardrobe", "entryIds": ["vdc-the-baseline-was-not-the-new-wardrobe"], "note": "Retain the first failed run, initial accidental promotion, legitimate scope repair and corrected101 domains/two production journeys. The owner stops per-run waiting. Observed next-base integration is not a Pages/public verification."},
     {"sourceId": "workflow-display-names", "locator": "Three routes, not three copies", "entryIds": ["vdc-three-routes-not-three-copies"], "note": "Include the owner's inability to distinguish workflow purposes, ordinary-update versus new-clothing boundaries and the manual route's fixed older source. Preserve actual behavior and workflow paths; names alone are not consolidation or a new release."},
@@ -203,6 +214,24 @@
     {"sourceId": "layered", "locator": "What changed; images and actual attempts; state and capacity; qualification; publication", "entryIds": ["vdc-layered-live", "vdc-layered-collection"], "note": "Include unknown new sizes, inner/outer ownership distinction, four actual generation calls, lost brown sleeves, dark chroma holes, corrected fixtures, enlarged private capacities, new model preference, local qualification and later exact-source publication. Preserve the earlier entry's uncertainty and distinguish owner acceptance."}
   ],
   "entries": [
+    {
+      "id": "vdc-two-colours-and-an-old-assumption",
+      "when": "2026-12-22T00:08:34.928+05:30",
+      "heading": "Two colours and an old assumption",
+      "paragraphs": [
+        "Baby pink and navy arrived with a correction bigger than either swatch: all the smooth non-ribbed full-sleeve crews were oversized. That included the original charcoal, white, sand, lilac and red shirts and the later light blue. It did not turn ribbed shirts into the same construction or alter the Henleys. The original five kept their confirmed L labels; the later shirts still had unknown sizes.",
+        "The two additions could reuse the public-safe smooth white product photograph, recoloured without replacing its outline or fabric shading. Pink needed its own colour family, while navy needed a new long-sleeve identity distinct from the existing lighter dusky-blue half sleeve. Each supplied thirty different photographic previews and thirty-five exact saved identities, with five intentional charcoal aliases. Neither the derivative products nor the reused model bases established the owner's exact dropped shoulder, tuck volume or personal fit.",
+        "Separate draft reviewers considered the two palettes while another bounded task corrected the existing metadata. Their model identities were unavailable, so the final review did not invent them. Reading every distinct note caught a real ambiguity: the pink draft described the inner tuck as unknown even though the supported layered recipe specifies a tucked inner beneath an untucked outer. That wording was corrected before publication. Unknown waist bulk and outer clearance remained real limitations, not a reason to manufacture new points.",
+        "The old blue request had already been published. Rewriting it would break the evidence identifying what Actions had consumed; changing generated output alone would lose the correction later. A small shared current-detail correction served both the website and the request inventory reader. Older fashion points stayed intact, with a visible warning that their cut assumptions had not been reassessed. Correcting a garment fact was not presented as a fresh numerical fashion review.",
+        "All eight reviewed image/template hashes reproduced. The actual twenty-eight-garment integration then passed102 of103 domain checks: an old assertion still expected the old score-basis label. The test was updated to the honest pending-reassessment label rather than changing the garment to satisfy it. The next run passed103 domains and the production build, sixteen minutes thirty-seven seconds after the request. That was the two-item local-ready checkpoint, not completed deployment. Actual ribbed source was incorporated at the publication boundary; its public outcome and the new batch's hosted results remained for the later combined check."
+      ],
+      "evidence": [
+        {"sourceId": "smooth-oversized-colour-actions", "locator": "Explicit request/cut correction; reviewed public-safe packets;103-domain/build qualification"}
+      ],
+      "capabilities": [
+        {"state": "verified", "text": "Two reviewed smooth oversized colour requests with70 exact identities,60 distinct previews and eight reproduced output hashes; actual isolated28-garment integration passes103 domains/build. Existing sizes, archives, points and curated eligibility are preserved with explicit old-cut limitations. Push and hosted/public outcomes remain pending at this source cutoff."}
+      ]
+    },
     {
       "id": "vdc-a-queue-not-a-waiting-room",
       "when": "2026-12-21T23:43:45.022+05:30",
