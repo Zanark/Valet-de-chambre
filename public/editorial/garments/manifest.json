@@ -67,6 +67,16 @@
       ],
       "promptSummary": "One plain smooth dark-navy oversized crew-neck short sleeve, dropped shoulders, broad sleeves, straight hem. No waffle, crossed-V stitching, person, logo or accessories.",
       "provenance": "New reference-conditioned image_generation garment-only smooth navy flat lay, not a recoloured waffle raster or crop of a worn torso. White-background extraction and aspect-preserving placement on a 600x800 canvas performed locally; no fabric smoothing or generated clothing geometry added locally."
+    },
+    {
+      "path": "sources/navy-half-sleeve-dusky-blue.png",
+      "sha256": "4fa258ebc111dd9410f254f7c07f486db95c9a602b74d697cdecefefed143e0c",
+      "width": 1145,
+      "height": 1374,
+      "tool": "local-palette-correction",
+      "derivedFrom": "sources/navy-half-sleeve.png",
+      "derivedFromSHA256": "973d8ee92d2763fcab8fdbb5b5474300450c1f0c1d945c9ea3a31ebbbb03b79b",
+      "provenance": "Local colour-only correction of the retained image_generation smooth garment master after the owner's dusky-blue correction. Linear-light luminance shading is retained; the original matte, crop, placement, smooth fabric, collar and silhouette are unchanged. Not a new AI generation or a photograph of the actual garment. Approximate muted slate-blue palette, not calibrated dye."
     }
   ],
   "garments": [
@@ -390,15 +400,15 @@
       "path": "navy-half-sleeve.webp",
       "width": 600,
       "height": 800,
-      "sha256": "ce58fa886b2621db5048fca5c582598be8a7742f14d7cbde21d4a8267aef5cb9",
-      "source": "sources/navy-half-sleeve.png",
+      "sha256": "e3280c1ebffe681229056ded1f5ba6652362be74daddbac92d640128956aed3d",
+      "source": "sources/navy-half-sleeve-dusky-blue.png",
       "crop": [
         19,
         168,
         1128,
         1187
       ],
-      "method": "New reference-conditioned image_generation garment-only smooth navy flat lay, not a recoloured waffle raster or crop of a worn torso. White-background extraction and aspect-preserving placement on a 600x800 canvas performed locally; no fabric smoothing or generated clothing geometry added locally."
+      "method": "Local colour-only correction of the retained image_generation smooth garment master after the owner's dusky-blue correction. Linear-light luminance shading is retained; the original matte, crop, placement, smooth fabric, collar and silhouette are unchanged. Not a new AI generation or a photograph of the actual garment. Approximate muted slate-blue palette, not calibrated dye."
     }
   ],
   "visualReview": {

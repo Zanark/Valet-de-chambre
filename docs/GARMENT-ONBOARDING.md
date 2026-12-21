@@ -1,5 +1,31 @@
 # From garment pictures to a complete wardrobe entry
 
+## 21 December: the owner corrects the colour to dusky blue
+
+The owner identifies this same smooth oversized tee as **dusky blue**, not
+the vivid blue shown in the construction-reference sheet. That sheet
+included original, unrecoloured model bases; it was not evidence that the
+new garment's final colour had been reviewed on those models.
+
+The inventory and outer swatches now share a muted slate-blue approximation,
+`#40536b`, with the visible name **Dusky blue oversized half sleeve**.
+The existing `navy-half-sleeve` and `navy-blue` identities remain unchanged
+for private records, exact combinations and exports. Three product rasters
+receive an inspected colour-only correction and fresh cache revisions;
+the original generated PNG is retained, and the corrected source explicitly
+records local derivation rather than a fictitious new generation.
+
+One actual consolidated review covers all three corrected products and
+eight **rendered** model routes: both hems and trouser families, plus
+crew/Henley layers. Every unmasked pixel remains unchanged in all eight.
+The 45 affected assessments are reconsidered as v12; the other 562 exact
+reviews, personal stars and recommendation ranks remain unchanged.
+Build and all 95 domain cases pass, followed by both corrected desktop/mobile
+onboarding journeys, including muted-pixel checks and revisioned exports.
+The preceding complete run was stopped when this colour correction changed
+its inputs; it is not reused as final qualification. Fresh complete and
+actual local/public delivery gates remain pending at this checkpoint.
+
 ## 21 December: the first explicitly smooth oversized half sleeve
 
 Four supplied views identify **one** new owned navy oversized crew-neck
@@ -45,6 +71,24 @@ browser qualification, actual address delivery and canonical-library
 publication remain separate pending gates at this source checkpoint.
 The private receipt is `.local\garment-onboarding\navy-half-sleeve\receipt.md`;
 private references and captures are not public assets.
+
+The first full production run finishes at170/175 in1217.050s, with five
+stale-count assertions, not a release qualification. Corrected source
+`ac89dd2` expects46 deep-charcoal looks,234 remaining unrated groups,
+607 exported exact identities,232 supported image states/175 missing, and
+12 tops. All five focused cases then pass56.054s. A38-state actual
+desktop/mobile Styles probe checks both hems, all seven inners with both
+trouser families and an explicit durable-fixture restore. Its own first
+reload assumption is corrected: unpictured card choices are visit-only
+drafts; they must not silently overwrite the durable outfit. A fresh complete
+175-case invocation, not the two reports stitched together, is required.
+
+The canonical library is independently published as `e99ded7`. Its four
+support files are exact Git blobs from website source `d542bdd`, also unchanged
+in `ac89dd2`;42 definitions,12 portability/installer cases and508 public
+payload files qualify in an intended-change snapshot. The three unrelated
+dirty context-mesh paths remain byte-for-byte unchanged. That publication does
+not yet prove the garment is on Pages.
 
 The owner asked for a reusable skill that handles all the details of adding
 another clothing item, not just its inventory record. The repository skill

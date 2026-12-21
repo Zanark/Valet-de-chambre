@@ -11,6 +11,30 @@ or mistaking a green local build for a public website.
 
 ### A different material is not just another swatch
 
+The owner later corrects this same tee's colour to **dusky blue**. This
+exposes a second review boundary: a sheet of original photographic bases
+can establish construction limitations but cannot qualify the final
+recoloured garment. Review the actual exact-recipe canvases, not the bright
+blue cloth retained in those source photographs. All eight corrected routes
+now use the same muted palette as the product references; every pixel
+outside the registered garment masks remains unchanged (S112).
+
+Visible names may change while saved identity must not. The label becomes
+Dusky blue oversized half sleeve, but `navy-half-sleeve` and `navy-blue`
+continue decoding the same garment and its layers. Product URLs receive new
+content revisions; the generated original remains retained beside a
+separately attributed local colour correction. Because the clothing palette
+itself changed, its 45 assessments are explicitly reconsidered as v12,
+rather than leaving dark-navy explanations attached to a lighter muted top.
+This does not rewrite personal stars or the other 562 reviews.
+
+Changed-condition retry: suppose only the review sheet's background gets
+lighter. That alone does not justify a new clothing assessment. Suppose
+instead the owner corrects the garment's blue: revise the garment/product/
+rendered-preview chain and scoped fashion review, then qualify the new
+source again. Neither a source swatch nor the superseded run is proof of
+the changed rendered result.
+
 The navy regression changes a condition that the warm-sand example did not:
 the owner explicitly says this oversized tee is smooth, not waffle. An
 inventory row with the right colour could still select a waffle product,

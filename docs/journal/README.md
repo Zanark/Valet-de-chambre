@@ -5,7 +5,15 @@ It preserves the actual brief, attempts, failures, decisions and limits as a
 readable project story for later video-script research.
 
 Canonical editable input: [manuscript.json](manuscript.json).
-The current source is **v92-not-another-waffle-shirt**, with108 scenes.
+The current source is **v93-the-blue-had-to-be-dusky**, with 109 scenes.
+The new scene follows the owner's explicit dusky-blue correction, the
+difference between original model bases and actual rendered previews,
+retained private identities/master, scoped v12 review and passing build,
+95 domains and two production onboarding journeys. All 108 earlier scenes
+remain unchanged. Its 21 December 18:15:31.7277975+05:30 cutoff retains fresh
+complete qualification, live delivery and renewed library publication as
+pending; no new PDF or owner acceptance is claimed.
+The preceding source is **v92-not-another-waffle-shirt**, with108 scenes.
 The new scene tests the skill on one explicitly smooth navy oversized tee,
 not a recoloured waffle garment:40 groups/45 exact variants, new product
 references, retained-template material limits and a real revisioned-export

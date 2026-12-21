@@ -29,7 +29,7 @@ export const wardrobe: Garment[] = [
   { id: 'olive-half-sleeve', name: 'Olive oversized half sleeve', category: 'top', color: '#71664f', family: 'olive', detail: 'Muted khaki olive · Oversized · Crew neck · Fine waffle/grid texture · Crossed V stitching below collar', size: null, model: 'short-sleeve', texture: 'waffle' },
   { id: 'white-half-sleeve', name: 'White oversized half sleeve', category: 'top', color: '#f0efeb', family: 'white', detail: 'Cloud white · Oversized · Crew neck · Fine waffle texture · Crossed V stitching below collar', size: null, model: 'short-sleeve', texture: 'waffle' },
   { id: 'sand-half-sleeve', name: 'Warm sand oversized half sleeve', category: 'top', color: '#d9b58e', family: 'sand', detail: 'Warm peach-beige / sand · Oversized · Dropped shoulders · Crew neck · Fine waffle/grid texture · V stitching below collar · Straight hem', size: null, model: 'short-sleeve', texture: 'waffle', neckline: 'crew' },
-  { id: 'navy-half-sleeve', name: 'Navy oversized half sleeve', category: 'top', color: '#192748', family: 'navy', detail: 'Dark navy · Oversized · Dropped shoulders · Round crew neck · Smooth uniform fabric, not waffle · Straight hem', size: null, model: 'short-sleeve', neckline: 'crew' },
+  { id: 'navy-half-sleeve', name: 'Dusky blue oversized half sleeve', category: 'top', color: '#40536b', family: 'navy', detail: 'Dusky blue / muted slate-navy · Oversized · Dropped shoulders · Round crew neck · Smooth uniform fabric, not waffle · Straight hem', size: null, model: 'short-sleeve', neckline: 'crew' },
   { id: 'blue-jeans', name: 'Washed blue jeans', category: 'bottom', color: '#7890a8', family: 'denim', detail: 'Washed denim · Wide leg', size: null, model: 'jeans' },
   { id: 'black-cargos', name: 'Black cargo trousers', category: 'bottom', color: '#292b2c', family: 'black', detail: 'Utility pockets · Straight leg', size: null, model: 'cargo' },
   { id: 'deep-charcoal-cargos', name: 'Deep charcoal cargo trousers', category: 'bottom', color: '#444444', family: 'charcoal', detail: 'Very dark grey · Lighter than black · Same utility-pocket, straight-leg design as black cargo trousers', size: null, model: 'cargo' },
@@ -65,7 +65,7 @@ export const shortSleeveColors = [
   { id: 'light-olive', name: 'Olive green', color: '#71664f' },
   { id: 'cloud-white', name: 'Owned white waffle', color: '#f0efeb' },
   { id: 'warm-sand', name: 'Owned warm sand waffle', color: '#d9b58e' },
-  { id: 'navy-blue', name: 'Owned smooth navy', color: '#192748' },
+  { id: 'navy-blue', name: 'Owned smooth dusky blue', color: '#40536b' },
 ] as const;
 export type ShortSleeveColor = typeof shortSleeveColors[number]['id'];
 export type Outfit = { topId: string; bottomId: string; layered?: boolean; shortSleeveColor?: ShortSleeveColor; tuck?: 'untucked' | 'tucked' };
@@ -301,12 +301,12 @@ export function describeOutfit(outfit: Outfit): Recommendation {
     return {
       ...outfit,
       title: layered
-        ? `Navy over ${getGarment(outfit.topId).name.toLowerCase()} / ${getGarment(outfit.bottomId).name.toLowerCase()}`
-        : `Navy / ${getGarment(outfit.bottomId).name.toLowerCase()} / ${outfitTuck(outfit)}`,
+        ? `Dusky blue over ${getGarment(outfit.topId).name.toLowerCase()} / ${getGarment(outfit.bottomId).name.toLowerCase()}`
+        : `Dusky blue / ${getGarment(outfit.bottomId).name.toLowerCase()} / ${outfitTuck(outfit)}`,
       mood: 'everyday', score: 0, status: 'held',
-      principle: 'A smooth navy focal field with independently assessed partners',
-      focalPoint: layered ? 'The navy torso and visible inner sleeves' : 'The plain navy oversized silhouette',
-      reason: `Your smooth navy oversized half sleeve ${layered ? `over ${getGarment(outfit.topId).name.toLowerCase()}` : `worn ${outfitTuck(outfit)}`} with ${getGarment(outfit.bottomId).name.toLowerCase()}. Its fabric is uniform, not waffle, with an ordinary round crew collar and no crossed-V detail. This exact composition has its own metadata-led assessment and a reused photographic preview, not a dedicated editorial. It remains outside the curated automatic edit; saved personal ratings separately guide private tools. The owner prefers light tops over blue denim, but this supported navy pairing remains available. Colour, fabric weight, dimensions and actual fit are unknown.`,
+      principle: 'A smooth dusky blue focal field with independently assessed partners',
+      focalPoint: layered ? 'The muted blue torso and visible inner sleeves' : 'The plain dusky blue oversized silhouette',
+      reason: `Your smooth dusky blue oversized half sleeve ${layered ? `over ${getGarment(outfit.topId).name.toLowerCase()}` : `worn ${outfitTuck(outfit)}`} with ${getGarment(outfit.bottomId).name.toLowerCase()}. Its fabric is uniform, not waffle, with an ordinary round crew collar and no crossed-V detail. The owner corrected its colour to dusky blue; the swatch and recoloured preview are muted approximations, not bright royal blue or calibrated dye measurements. This exact composition has its own metadata-led assessment and a reused photographic preview, not a dedicated editorial. It remains outside the curated automatic edit; saved personal ratings separately guide private tools. The owner prefers light tops over blue denim, but this supported pairing remains available. Fabric weight, dimensions and actual fit are unknown.`,
     };
   }
   if (outfit.topId === 'sand-half-sleeve' || outfit.shortSleeveColor === 'warm-sand') {

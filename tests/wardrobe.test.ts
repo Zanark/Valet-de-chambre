@@ -52,9 +52,9 @@ describe('smooth navy half-sleeve onboarding', () => {
       expect(variant.supportedByApp).toBe(true);
       const outfit = variant.outfit!;
       expect(fashionReview(outfit)).toMatchObject({
-        reviewed: '2026-12-21', edition: 'valet-fashion-v11-smooth-navy-half-sleeve', reference: false,
+        reviewed: '2026-12-21', edition: 'valet-fashion-v12-dusky-blue-correction', reference: false,
       });
-      expect(fashionReview(outfit).note).toMatch(/smooth.*navy|navy.*smooth/i);
+      expect(fashionReview(outfit).note).toContain('dusky blue');
       expect(describeOutfit(outfit)).toMatchObject({ score: 0, status: 'held' });
       expect(describeOutfit(outfit).reason).toContain('uniform, not waffle');
       expect(photoTemplateFor(variant).family).toBe(variant.mode === 'short' ? `half-${variant.hem}`
