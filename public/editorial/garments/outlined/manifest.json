@@ -382,6 +382,28 @@
       "sourceSHA256": "29fda301443ce22978d142d608e044f4693003c13bfb7c11f821286d5b63700c",
       "method": "Local colour-only linear-light derivative of the existing public-safe smooth dusky-blue oversized half-sleeve realistic garment-only raster, public/editorial/garments/transparent/navy-half-sleeve.webp, sha256:a8b687ba0403558bbe46d41c35a607f1e35cfc1096314b6f3a2aa431401569fa. Reused broad half sleeves, dropped shoulders, ordinary crew, straight hem, alpha and photographic shading; no waffle raster, commercial model crop, person or accessories. The owner explicitly identifies the same material reference. Approximate wine-maroon #5e2437, not calibrated dye, exact geometry, actual owned-garment photography or a new AI generation.",
       "onboardingRequest": "onboarding/requests/maroon-oversized-tee/manifest.json"
+    },
+    {
+      "id": "grey-red-checked-shirt",
+      "path": "grey-red-checked-shirt.webp",
+      "sha256": "c951dc8ed9a2abbc7a6cf79954f8bce240af1894154a6d48311aa31231223c09",
+      "width": 600,
+      "height": 800,
+      "source": "../transparent/grey-red-checked-shirt.webp",
+      "sourceSHA256": "c63d7606d1b357d28b66b36b5e207dfe6a0de1570b7942e7f9b07ba1902eeaab",
+      "method": "New reference-conditioned generated garment-only product, native master SHA256 23d519af7550d6fe317d35db1ab8eb1e430893178472fea5eb8c15d0be50c220. Full transparent master contained without stretching on600x800. One chest pocket follows the explicit owner statement despite extra pockets in commercial references. No person, private photo, commercial-model crop, logo or accessory. Approximation, not a photograph of the actual owned garment.",
+      "onboardingRequest": "onboarding/requests/grey-red-checked-shirt/manifest.json"
+    },
+    {
+      "id": "red-grey-checked-shacket",
+      "path": "red-grey-checked-shacket.webp",
+      "sha256": "92a4683f18983760572a28841d77e58b361bcf515b29328b45fab3d9af6c3f88",
+      "width": 600,
+      "height": 800,
+      "source": "../transparent/red-grey-checked-shacket.webp",
+      "sourceSHA256": "54149a6c3e596537d3f8f8301efffc89c1c3b21474079dba59df0b4b3b1f4f16",
+      "method": "New reference-conditioned generated garment-only product, native master SHA256 ce5da28f21210858fd8dd4c55b8b6184fdbb57a3a89777687504fbf609ccf6d7. Full transparent master contained without stretching on600x800. One chest pocket follows the explicit owner statement despite extra pockets in commercial references. No person, private photo, commercial-model crop, logo or accessory. Approximation, not a photograph of the actual owned garment.",
+      "onboardingRequest": "onboarding/requests/red-grey-checked-shacket/manifest.json"
     }
   ],
   "review": {

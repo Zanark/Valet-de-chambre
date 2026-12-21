@@ -11306,5 +11306,2037 @@ export const onboardedEntries: OnboardedEntry[] = [
         }
       }
     }
+  },
+  {
+    "garment": {
+      "id": "grey-red-checked-shirt",
+      "name": "Grey/red checked regular-fit shirt",
+      "category": "outerwear",
+      "color": "#888789",
+      "family": "grey",
+      "model": "shacket",
+      "texture": "checks",
+      "neckline": "spread",
+      "size": null,
+      "detail": "Grey primary with black/off-white checks and fine red highlights. Regular-fit full-sleeve spread-collar casual button-down shirt, not an oversized or corduroy jacket. Owner reports 100% cotton and a soft feel on skin. Owner specifies one chest pocket; commercial references instead show one chest and two lower pockets. Generated product follows the owner's single-pocket description; physical pocket layout remains unverified. Size, dimensions, weight and personal fit unknown. Used open and untucked over a smooth tucked crew in this existing outer-layer edit; closed-shirt and standalone hems are outside its supported scope."
+    },
+    "compositions": {
+      "charcoal-tee--blue-jeans--outer-grey-red-checked-shirt": {
+        "recommendation": {
+          "title": "Soft grey checks / charcoal / blue jeans",
+          "mood": "everyday",
+          "reason": "Charcoal repeats the dark check and leaves fine red lines as the small accent; centre definition stays restrained. Washed-blue straight jeans bring one muted cool lower block to the monochrome checks without additional utility motifs. Held at rank zero; not a personal rating.",
+          "score": 0,
+          "status": "held",
+          "principle": "A patterned outer needs a quiet centre and deliberate lower value",
+          "focalPoint": "Grey checks with fine red highlights"
+        },
+        "assessment": {
+          "points": [
+            25,
+            15,
+            15,
+            12,
+            12
+          ],
+          "note": "Charcoal repeats the dark check and leaves fine red lines as the small accent; centre definition stays restrained. Washed-blue straight jeans bring one muted cool lower block to the monochrome checks without additional utility motifs. The regular-fit grey shirt offers a narrower frame than the oversized inner; actual layering clearance is unknown, so no effortless-fit claim is credited. The smooth exposed centre gives the checks negative space; most inner fabric and sleeves are hidden. Cotton feel is owner-reported, not something a photograph proves.",
+          "version": "valet-fashion-v22-checked-cotton-outers",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led Copilot / gpt-6.1-sol individual five-component editorial judgment, 22 December 2026. Owner supplies twelve commercial views for two explicitly owned cotton garments, independently describes fit and tactile feel. Size unknown; no L inherited. Single-pocket owner descriptions conflict with visible listing pockets; the products intentionally follow the explicit owner descriptions, not an asserted physical inspection. Eight existing smooth crew inners and five current jeans/cargo bottoms belong to the existing open outer edit. Both denims are owner-confirmed straight fit. Oversized inner bulk and clearance under the regular shirt are unverified, not fitted body evidence. Shacket model is the existing open button-down outer-layer role, not a claim that the regular casual shirt is oversized or heavy. Photographic previews reuse the navy base pose, oversized cut, two chest pockets and corduroy surface; only garment masks change, with an approximate check interpretation. Garment-only products are separate reference-conditioned generated approximations. No accessories, personal stars or new dedicated outfit editorials. Held rank zero preserves curation separately from component points."
+        }
+      },
+      "white-tee--blue-jeans--outer-grey-red-checked-shirt": {
+        "recommendation": {
+          "title": "Soft grey checks / white / blue jeans",
+          "mood": "everyday",
+          "reason": "Cloud white repeats the light check and creates a readable chest opening while the fine red lines supply character. Washed-blue straight jeans bring one muted cool lower block to the monochrome checks without additional utility motifs. Held at rank zero; not a personal rating.",
+          "score": 0,
+          "status": "held",
+          "principle": "A patterned outer needs a quiet centre and deliberate lower value",
+          "focalPoint": "Grey checks with fine red highlights"
+        },
+        "assessment": {
+          "points": [
+            27,
+            18,
+            15,
+            13,
+            13
+          ],
+          "note": "Cloud white repeats the light check and creates a readable chest opening while the fine red lines supply character. Washed-blue straight jeans bring one muted cool lower block to the monochrome checks without additional utility motifs. The regular-fit grey shirt offers a narrower frame than the oversized inner; actual layering clearance is unknown, so no effortless-fit claim is credited. The smooth exposed centre gives the checks negative space; most inner fabric and sleeves are hidden. Cotton feel is owner-reported, not something a photograph proves.",
+          "version": "valet-fashion-v22-checked-cotton-outers",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led Copilot / gpt-6.1-sol individual five-component editorial judgment, 22 December 2026. Owner supplies twelve commercial views for two explicitly owned cotton garments, independently describes fit and tactile feel. Size unknown; no L inherited. Single-pocket owner descriptions conflict with visible listing pockets; the products intentionally follow the explicit owner descriptions, not an asserted physical inspection. Eight existing smooth crew inners and five current jeans/cargo bottoms belong to the existing open outer edit. Both denims are owner-confirmed straight fit. Oversized inner bulk and clearance under the regular shirt are unverified, not fitted body evidence. Shacket model is the existing open button-down outer-layer role, not a claim that the regular casual shirt is oversized or heavy. Photographic previews reuse the navy base pose, oversized cut, two chest pockets and corduroy surface; only garment masks change, with an approximate check interpretation. Garment-only products are separate reference-conditioned generated approximations. No accessories, personal stars or new dedicated outfit editorials. Held rank zero preserves curation separately from component points."
+        }
+      },
+      "sand-tee--blue-jeans--outer-grey-red-checked-shirt": {
+        "recommendation": {
+          "title": "Soft grey checks / sand / blue jeans",
+          "mood": "everyday",
+          "reason": "Sand warms the grey-black check; its golden centre introduces a second warm note beyond the fine red highlights. Washed-blue straight jeans bring one muted cool lower block to the monochrome checks without additional utility motifs. Held at rank zero; not a personal rating.",
+          "score": 0,
+          "status": "held",
+          "principle": "A patterned outer needs a quiet centre and deliberate lower value",
+          "focalPoint": "Grey checks with fine red highlights"
+        },
+        "assessment": {
+          "points": [
+            25,
+            16,
+            15,
+            12,
+            12
+          ],
+          "note": "Sand warms the grey-black check; its golden centre introduces a second warm note beyond the fine red highlights. Washed-blue straight jeans bring one muted cool lower block to the monochrome checks without additional utility motifs. The regular-fit grey shirt offers a narrower frame than the oversized inner; actual layering clearance is unknown, so no effortless-fit claim is credited. The smooth exposed centre gives the checks negative space; most inner fabric and sleeves are hidden. Cotton feel is owner-reported, not something a photograph proves.",
+          "version": "valet-fashion-v22-checked-cotton-outers",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led Copilot / gpt-6.1-sol individual five-component editorial judgment, 22 December 2026. Owner supplies twelve commercial views for two explicitly owned cotton garments, independently describes fit and tactile feel. Size unknown; no L inherited. Single-pocket owner descriptions conflict with visible listing pockets; the products intentionally follow the explicit owner descriptions, not an asserted physical inspection. Eight existing smooth crew inners and five current jeans/cargo bottoms belong to the existing open outer edit. Both denims are owner-confirmed straight fit. Oversized inner bulk and clearance under the regular shirt are unverified, not fitted body evidence. Shacket model is the existing open button-down outer-layer role, not a claim that the regular casual shirt is oversized or heavy. Photographic previews reuse the navy base pose, oversized cut, two chest pockets and corduroy surface; only garment masks change, with an approximate check interpretation. Garment-only products are separate reference-conditioned generated approximations. No accessories, personal stars or new dedicated outfit editorials. Held rank zero preserves curation separately from component points."
+        }
+      },
+      "lilac-tee--blue-jeans--outer-grey-red-checked-shirt": {
+        "recommendation": {
+          "title": "Soft grey checks / lilac / blue jeans",
+          "mood": "everyday",
+          "reason": "Lilac adds a subtle cool hue against grey checks; the red lines mean this is not a two-neutral composition. Washed-blue straight jeans bring one muted cool lower block to the monochrome checks without additional utility motifs. Held at rank zero; not a personal rating.",
+          "score": 0,
+          "status": "held",
+          "principle": "A patterned outer needs a quiet centre and deliberate lower value",
+          "focalPoint": "Grey checks with fine red highlights"
+        },
+        "assessment": {
+          "points": [
+            24,
+            16,
+            15,
+            11,
+            12
+          ],
+          "note": "Lilac adds a subtle cool hue against grey checks; the red lines mean this is not a two-neutral composition. Washed-blue straight jeans bring one muted cool lower block to the monochrome checks without additional utility motifs. The regular-fit grey shirt offers a narrower frame than the oversized inner; actual layering clearance is unknown, so no effortless-fit claim is credited. The smooth exposed centre gives the checks negative space; most inner fabric and sleeves are hidden. Cotton feel is owner-reported, not something a photograph proves.",
+          "version": "valet-fashion-v22-checked-cotton-outers",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led Copilot / gpt-6.1-sol individual five-component editorial judgment, 22 December 2026. Owner supplies twelve commercial views for two explicitly owned cotton garments, independently describes fit and tactile feel. Size unknown; no L inherited. Single-pocket owner descriptions conflict with visible listing pockets; the products intentionally follow the explicit owner descriptions, not an asserted physical inspection. Eight existing smooth crew inners and five current jeans/cargo bottoms belong to the existing open outer edit. Both denims are owner-confirmed straight fit. Oversized inner bulk and clearance under the regular shirt are unverified, not fitted body evidence. Shacket model is the existing open button-down outer-layer role, not a claim that the regular casual shirt is oversized or heavy. Photographic previews reuse the navy base pose, oversized cut, two chest pockets and corduroy surface; only garment masks change, with an approximate check interpretation. Garment-only products are separate reference-conditioned generated approximations. No accessories, personal stars or new dedicated outfit editorials. Held rank zero preserves curation separately from component points."
+        }
+      },
+      "red-tee--blue-jeans--outer-grey-red-checked-shirt": {
+        "recommendation": {
+          "title": "Soft grey checks / red / blue jeans",
+          "mood": "statement",
+          "reason": "Brick red deliberately echoes and magnifies the fine red grid; the inner becomes the stronger accent rather than the grey checks. Washed-blue straight jeans bring one muted cool lower block to the monochrome checks without additional utility motifs. Held at rank zero; not a personal rating.",
+          "score": 0,
+          "status": "held",
+          "principle": "A patterned outer needs a quiet centre and deliberate lower value",
+          "focalPoint": "Grey checks with fine red highlights"
+        },
+        "assessment": {
+          "points": [
+            25,
+            17,
+            15,
+            11,
+            13
+          ],
+          "note": "Brick red deliberately echoes and magnifies the fine red grid; the inner becomes the stronger accent rather than the grey checks. Washed-blue straight jeans bring one muted cool lower block to the monochrome checks without additional utility motifs. The regular-fit grey shirt offers a narrower frame than the oversized inner; actual layering clearance is unknown, so no effortless-fit claim is credited. The smooth exposed centre gives the checks negative space; most inner fabric and sleeves are hidden. Cotton feel is owner-reported, not something a photograph proves.",
+          "version": "valet-fashion-v22-checked-cotton-outers",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led Copilot / gpt-6.1-sol individual five-component editorial judgment, 22 December 2026. Owner supplies twelve commercial views for two explicitly owned cotton garments, independently describes fit and tactile feel. Size unknown; no L inherited. Single-pocket owner descriptions conflict with visible listing pockets; the products intentionally follow the explicit owner descriptions, not an asserted physical inspection. Eight existing smooth crew inners and five current jeans/cargo bottoms belong to the existing open outer edit. Both denims are owner-confirmed straight fit. Oversized inner bulk and clearance under the regular shirt are unverified, not fitted body evidence. Shacket model is the existing open button-down outer-layer role, not a claim that the regular casual shirt is oversized or heavy. Photographic previews reuse the navy base pose, oversized cut, two chest pockets and corduroy surface; only garment masks change, with an approximate check interpretation. Garment-only products are separate reference-conditioned generated approximations. No accessories, personal stars or new dedicated outfit editorials. Held rank zero preserves curation separately from component points."
+        }
+      },
+      "light-blue-long-sleeve--blue-jeans--outer-grey-red-checked-shirt": {
+        "recommendation": {
+          "title": "Soft grey checks / light blue / blue jeans",
+          "mood": "everyday",
+          "reason": "Pale blue provides cool separation inside grey checks, leaving the red lines as a modest counter-accent. Washed-blue straight jeans bring one muted cool lower block to the monochrome checks without additional utility motifs. Held at rank zero; not a personal rating.",
+          "score": 0,
+          "status": "held",
+          "principle": "A patterned outer needs a quiet centre and deliberate lower value",
+          "focalPoint": "Grey checks with fine red highlights"
+        },
+        "assessment": {
+          "points": [
+            26,
+            17,
+            15,
+            12,
+            13
+          ],
+          "note": "Pale blue provides cool separation inside grey checks, leaving the red lines as a modest counter-accent. Washed-blue straight jeans bring one muted cool lower block to the monochrome checks without additional utility motifs. The regular-fit grey shirt offers a narrower frame than the oversized inner; actual layering clearance is unknown, so no effortless-fit claim is credited. The smooth exposed centre gives the checks negative space; most inner fabric and sleeves are hidden. Cotton feel is owner-reported, not something a photograph proves.",
+          "version": "valet-fashion-v22-checked-cotton-outers",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led Copilot / gpt-6.1-sol individual five-component editorial judgment, 22 December 2026. Owner supplies twelve commercial views for two explicitly owned cotton garments, independently describes fit and tactile feel. Size unknown; no L inherited. Single-pocket owner descriptions conflict with visible listing pockets; the products intentionally follow the explicit owner descriptions, not an asserted physical inspection. Eight existing smooth crew inners and five current jeans/cargo bottoms belong to the existing open outer edit. Both denims are owner-confirmed straight fit. Oversized inner bulk and clearance under the regular shirt are unverified, not fitted body evidence. Shacket model is the existing open button-down outer-layer role, not a claim that the regular casual shirt is oversized or heavy. Photographic previews reuse the navy base pose, oversized cut, two chest pockets and corduroy surface; only garment masks change, with an approximate check interpretation. Garment-only products are separate reference-conditioned generated approximations. No accessories, personal stars or new dedicated outfit editorials. Held rank zero preserves curation separately from component points."
+        }
+      },
+      "baby-pink-long-sleeve--blue-jeans--outer-grey-red-checked-shirt": {
+        "recommendation": {
+          "title": "Soft grey checks / baby pink / blue jeans",
+          "mood": "everyday",
+          "reason": "Baby pink gives a softer echo of the red lines; its pale centre offers less edge than white and less colour authority than brick. Washed-blue straight jeans bring one muted cool lower block to the monochrome checks without additional utility motifs. Held at rank zero; not a personal rating.",
+          "score": 0,
+          "status": "held",
+          "principle": "A patterned outer needs a quiet centre and deliberate lower value",
+          "focalPoint": "Grey checks with fine red highlights"
+        },
+        "assessment": {
+          "points": [
+            24,
+            16,
+            15,
+            11,
+            12
+          ],
+          "note": "Baby pink gives a softer echo of the red lines; its pale centre offers less edge than white and less colour authority than brick. Washed-blue straight jeans bring one muted cool lower block to the monochrome checks without additional utility motifs. The regular-fit grey shirt offers a narrower frame than the oversized inner; actual layering clearance is unknown, so no effortless-fit claim is credited. The smooth exposed centre gives the checks negative space; most inner fabric and sleeves are hidden. Cotton feel is owner-reported, not something a photograph proves.",
+          "version": "valet-fashion-v22-checked-cotton-outers",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led Copilot / gpt-6.1-sol individual five-component editorial judgment, 22 December 2026. Owner supplies twelve commercial views for two explicitly owned cotton garments, independently describes fit and tactile feel. Size unknown; no L inherited. Single-pocket owner descriptions conflict with visible listing pockets; the products intentionally follow the explicit owner descriptions, not an asserted physical inspection. Eight existing smooth crew inners and five current jeans/cargo bottoms belong to the existing open outer edit. Both denims are owner-confirmed straight fit. Oversized inner bulk and clearance under the regular shirt are unverified, not fitted body evidence. Shacket model is the existing open button-down outer-layer role, not a claim that the regular casual shirt is oversized or heavy. Photographic previews reuse the navy base pose, oversized cut, two chest pockets and corduroy surface; only garment masks change, with an approximate check interpretation. Garment-only products are separate reference-conditioned generated approximations. No accessories, personal stars or new dedicated outfit editorials. Held rank zero preserves curation separately from component points."
+        }
+      },
+      "navy-blue-long-sleeve--blue-jeans--outer-grey-red-checked-shirt": {
+        "recommendation": {
+          "title": "Soft grey checks / navy blue / blue jeans",
+          "mood": "everyday",
+          "reason": "Navy deepens the grey checked frame with a cool dark opening; the shirt panels rather than the centre carry the contrast. Washed-blue straight jeans bring one muted cool lower block to the monochrome checks without additional utility motifs. Held at rank zero; not a personal rating.",
+          "score": 0,
+          "status": "held",
+          "principle": "A patterned outer needs a quiet centre and deliberate lower value",
+          "focalPoint": "Grey checks with fine red highlights"
+        },
+        "assessment": {
+          "points": [
+            25,
+            15,
+            15,
+            12,
+            12
+          ],
+          "note": "Navy deepens the grey checked frame with a cool dark opening; the shirt panels rather than the centre carry the contrast. Washed-blue straight jeans bring one muted cool lower block to the monochrome checks without additional utility motifs. The regular-fit grey shirt offers a narrower frame than the oversized inner; actual layering clearance is unknown, so no effortless-fit claim is credited. The smooth exposed centre gives the checks negative space; most inner fabric and sleeves are hidden. Cotton feel is owner-reported, not something a photograph proves.",
+          "version": "valet-fashion-v22-checked-cotton-outers",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led Copilot / gpt-6.1-sol individual five-component editorial judgment, 22 December 2026. Owner supplies twelve commercial views for two explicitly owned cotton garments, independently describes fit and tactile feel. Size unknown; no L inherited. Single-pocket owner descriptions conflict with visible listing pockets; the products intentionally follow the explicit owner descriptions, not an asserted physical inspection. Eight existing smooth crew inners and five current jeans/cargo bottoms belong to the existing open outer edit. Both denims are owner-confirmed straight fit. Oversized inner bulk and clearance under the regular shirt are unverified, not fitted body evidence. Shacket model is the existing open button-down outer-layer role, not a claim that the regular casual shirt is oversized or heavy. Photographic previews reuse the navy base pose, oversized cut, two chest pockets and corduroy surface; only garment masks change, with an approximate check interpretation. Garment-only products are separate reference-conditioned generated approximations. No accessories, personal stars or new dedicated outfit editorials. Held rank zero preserves curation separately from component points."
+        }
+      },
+      "charcoal-tee--black-cargos--outer-grey-red-checked-shirt": {
+        "recommendation": {
+          "title": "Soft grey checks / charcoal / black cargos",
+          "mood": "everyday",
+          "reason": "Charcoal repeats the dark check and leaves fine red lines as the small accent; centre definition stays restrained. Black straight cargos sharply anchor the light grey check; their utility pockets add detail to an already patterned shirt. Held at rank zero; not a personal rating.",
+          "score": 0,
+          "status": "held",
+          "principle": "A patterned outer needs a quiet centre and deliberate lower value",
+          "focalPoint": "Grey checks with fine red highlights"
+        },
+        "assessment": {
+          "points": [
+            26,
+            16,
+            16,
+            11,
+            12
+          ],
+          "note": "Charcoal repeats the dark check and leaves fine red lines as the small accent; centre definition stays restrained. Black straight cargos sharply anchor the light grey check; their utility pockets add detail to an already patterned shirt. The regular-fit grey shirt offers a narrower frame than the oversized inner; actual layering clearance is unknown, so no effortless-fit claim is credited. The smooth exposed centre gives the checks negative space; most inner fabric and sleeves are hidden. Cotton feel is owner-reported, not something a photograph proves.",
+          "version": "valet-fashion-v22-checked-cotton-outers",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led Copilot / gpt-6.1-sol individual five-component editorial judgment, 22 December 2026. Owner supplies twelve commercial views for two explicitly owned cotton garments, independently describes fit and tactile feel. Size unknown; no L inherited. Single-pocket owner descriptions conflict with visible listing pockets; the products intentionally follow the explicit owner descriptions, not an asserted physical inspection. Eight existing smooth crew inners and five current jeans/cargo bottoms belong to the existing open outer edit. Both denims are owner-confirmed straight fit. Oversized inner bulk and clearance under the regular shirt are unverified, not fitted body evidence. Shacket model is the existing open button-down outer-layer role, not a claim that the regular casual shirt is oversized or heavy. Photographic previews reuse the navy base pose, oversized cut, two chest pockets and corduroy surface; only garment masks change, with an approximate check interpretation. Garment-only products are separate reference-conditioned generated approximations. No accessories, personal stars or new dedicated outfit editorials. Held rank zero preserves curation separately from component points."
+        }
+      },
+      "white-tee--black-cargos--outer-grey-red-checked-shirt": {
+        "recommendation": {
+          "title": "Soft grey checks / white / black cargos",
+          "mood": "everyday",
+          "reason": "Cloud white repeats the light check and creates a readable chest opening while the fine red lines supply character. Black straight cargos sharply anchor the light grey check; their utility pockets add detail to an already patterned shirt. Held at rank zero; not a personal rating.",
+          "score": 0,
+          "status": "held",
+          "principle": "A patterned outer needs a quiet centre and deliberate lower value",
+          "focalPoint": "Grey checks with fine red highlights"
+        },
+        "assessment": {
+          "points": [
+            28,
+            19,
+            16,
+            12,
+            14
+          ],
+          "note": "Cloud white repeats the light check and creates a readable chest opening while the fine red lines supply character. Black straight cargos sharply anchor the light grey check; their utility pockets add detail to an already patterned shirt. The regular-fit grey shirt offers a narrower frame than the oversized inner; actual layering clearance is unknown, so no effortless-fit claim is credited. The smooth exposed centre gives the checks negative space; most inner fabric and sleeves are hidden. Cotton feel is owner-reported, not something a photograph proves.",
+          "version": "valet-fashion-v22-checked-cotton-outers",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led Copilot / gpt-6.1-sol individual five-component editorial judgment, 22 December 2026. Owner supplies twelve commercial views for two explicitly owned cotton garments, independently describes fit and tactile feel. Size unknown; no L inherited. Single-pocket owner descriptions conflict with visible listing pockets; the products intentionally follow the explicit owner descriptions, not an asserted physical inspection. Eight existing smooth crew inners and five current jeans/cargo bottoms belong to the existing open outer edit. Both denims are owner-confirmed straight fit. Oversized inner bulk and clearance under the regular shirt are unverified, not fitted body evidence. Shacket model is the existing open button-down outer-layer role, not a claim that the regular casual shirt is oversized or heavy. Photographic previews reuse the navy base pose, oversized cut, two chest pockets and corduroy surface; only garment masks change, with an approximate check interpretation. Garment-only products are separate reference-conditioned generated approximations. No accessories, personal stars or new dedicated outfit editorials. Held rank zero preserves curation separately from component points."
+        }
+      },
+      "sand-tee--black-cargos--outer-grey-red-checked-shirt": {
+        "recommendation": {
+          "title": "Soft grey checks / sand / black cargos",
+          "mood": "everyday",
+          "reason": "Sand warms the grey-black check; its golden centre introduces a second warm note beyond the fine red highlights. Black straight cargos sharply anchor the light grey check; their utility pockets add detail to an already patterned shirt. Held at rank zero; not a personal rating.",
+          "score": 0,
+          "status": "held",
+          "principle": "A patterned outer needs a quiet centre and deliberate lower value",
+          "focalPoint": "Grey checks with fine red highlights"
+        },
+        "assessment": {
+          "points": [
+            26,
+            17,
+            16,
+            11,
+            13
+          ],
+          "note": "Sand warms the grey-black check; its golden centre introduces a second warm note beyond the fine red highlights. Black straight cargos sharply anchor the light grey check; their utility pockets add detail to an already patterned shirt. The regular-fit grey shirt offers a narrower frame than the oversized inner; actual layering clearance is unknown, so no effortless-fit claim is credited. The smooth exposed centre gives the checks negative space; most inner fabric and sleeves are hidden. Cotton feel is owner-reported, not something a photograph proves.",
+          "version": "valet-fashion-v22-checked-cotton-outers",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led Copilot / gpt-6.1-sol individual five-component editorial judgment, 22 December 2026. Owner supplies twelve commercial views for two explicitly owned cotton garments, independently describes fit and tactile feel. Size unknown; no L inherited. Single-pocket owner descriptions conflict with visible listing pockets; the products intentionally follow the explicit owner descriptions, not an asserted physical inspection. Eight existing smooth crew inners and five current jeans/cargo bottoms belong to the existing open outer edit. Both denims are owner-confirmed straight fit. Oversized inner bulk and clearance under the regular shirt are unverified, not fitted body evidence. Shacket model is the existing open button-down outer-layer role, not a claim that the regular casual shirt is oversized or heavy. Photographic previews reuse the navy base pose, oversized cut, two chest pockets and corduroy surface; only garment masks change, with an approximate check interpretation. Garment-only products are separate reference-conditioned generated approximations. No accessories, personal stars or new dedicated outfit editorials. Held rank zero preserves curation separately from component points."
+        }
+      },
+      "lilac-tee--black-cargos--outer-grey-red-checked-shirt": {
+        "recommendation": {
+          "title": "Soft grey checks / lilac / black cargos",
+          "mood": "everyday",
+          "reason": "Lilac adds a subtle cool hue against grey checks; the red lines mean this is not a two-neutral composition. Black straight cargos sharply anchor the light grey check; their utility pockets add detail to an already patterned shirt. Held at rank zero; not a personal rating.",
+          "score": 0,
+          "status": "held",
+          "principle": "A patterned outer needs a quiet centre and deliberate lower value",
+          "focalPoint": "Grey checks with fine red highlights"
+        },
+        "assessment": {
+          "points": [
+            26,
+            18,
+            16,
+            11,
+            13
+          ],
+          "note": "Lilac adds a subtle cool hue against grey checks; the red lines mean this is not a two-neutral composition. Black straight cargos sharply anchor the light grey check; their utility pockets add detail to an already patterned shirt. The regular-fit grey shirt offers a narrower frame than the oversized inner; actual layering clearance is unknown, so no effortless-fit claim is credited. The smooth exposed centre gives the checks negative space; most inner fabric and sleeves are hidden. Cotton feel is owner-reported, not something a photograph proves.",
+          "version": "valet-fashion-v22-checked-cotton-outers",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led Copilot / gpt-6.1-sol individual five-component editorial judgment, 22 December 2026. Owner supplies twelve commercial views for two explicitly owned cotton garments, independently describes fit and tactile feel. Size unknown; no L inherited. Single-pocket owner descriptions conflict with visible listing pockets; the products intentionally follow the explicit owner descriptions, not an asserted physical inspection. Eight existing smooth crew inners and five current jeans/cargo bottoms belong to the existing open outer edit. Both denims are owner-confirmed straight fit. Oversized inner bulk and clearance under the regular shirt are unverified, not fitted body evidence. Shacket model is the existing open button-down outer-layer role, not a claim that the regular casual shirt is oversized or heavy. Photographic previews reuse the navy base pose, oversized cut, two chest pockets and corduroy surface; only garment masks change, with an approximate check interpretation. Garment-only products are separate reference-conditioned generated approximations. No accessories, personal stars or new dedicated outfit editorials. Held rank zero preserves curation separately from component points."
+        }
+      },
+      "red-tee--black-cargos--outer-grey-red-checked-shirt": {
+        "recommendation": {
+          "title": "Soft grey checks / red / black cargos",
+          "mood": "statement",
+          "reason": "Brick red deliberately echoes and magnifies the fine red grid; the inner becomes the stronger accent rather than the grey checks. Black straight cargos sharply anchor the light grey check; their utility pockets add detail to an already patterned shirt. Held at rank zero; not a personal rating.",
+          "score": 0,
+          "status": "held",
+          "principle": "A patterned outer needs a quiet centre and deliberate lower value",
+          "focalPoint": "Grey checks with fine red highlights"
+        },
+        "assessment": {
+          "points": [
+            27,
+            18,
+            16,
+            11,
+            14
+          ],
+          "note": "Brick red deliberately echoes and magnifies the fine red grid; the inner becomes the stronger accent rather than the grey checks. Black straight cargos sharply anchor the light grey check; their utility pockets add detail to an already patterned shirt. The regular-fit grey shirt offers a narrower frame than the oversized inner; actual layering clearance is unknown, so no effortless-fit claim is credited. The smooth exposed centre gives the checks negative space; most inner fabric and sleeves are hidden. Cotton feel is owner-reported, not something a photograph proves.",
+          "version": "valet-fashion-v22-checked-cotton-outers",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led Copilot / gpt-6.1-sol individual five-component editorial judgment, 22 December 2026. Owner supplies twelve commercial views for two explicitly owned cotton garments, independently describes fit and tactile feel. Size unknown; no L inherited. Single-pocket owner descriptions conflict with visible listing pockets; the products intentionally follow the explicit owner descriptions, not an asserted physical inspection. Eight existing smooth crew inners and five current jeans/cargo bottoms belong to the existing open outer edit. Both denims are owner-confirmed straight fit. Oversized inner bulk and clearance under the regular shirt are unverified, not fitted body evidence. Shacket model is the existing open button-down outer-layer role, not a claim that the regular casual shirt is oversized or heavy. Photographic previews reuse the navy base pose, oversized cut, two chest pockets and corduroy surface; only garment masks change, with an approximate check interpretation. Garment-only products are separate reference-conditioned generated approximations. No accessories, personal stars or new dedicated outfit editorials. Held rank zero preserves curation separately from component points."
+        }
+      },
+      "light-blue-long-sleeve--black-cargos--outer-grey-red-checked-shirt": {
+        "recommendation": {
+          "title": "Soft grey checks / light blue / black cargos",
+          "mood": "everyday",
+          "reason": "Pale blue provides cool separation inside grey checks, leaving the red lines as a modest counter-accent. Black straight cargos sharply anchor the light grey check; their utility pockets add detail to an already patterned shirt. Held at rank zero; not a personal rating.",
+          "score": 0,
+          "status": "held",
+          "principle": "A patterned outer needs a quiet centre and deliberate lower value",
+          "focalPoint": "Grey checks with fine red highlights"
+        },
+        "assessment": {
+          "points": [
+            27,
+            18,
+            16,
+            11,
+            13
+          ],
+          "note": "Pale blue provides cool separation inside grey checks, leaving the red lines as a modest counter-accent. Black straight cargos sharply anchor the light grey check; their utility pockets add detail to an already patterned shirt. The regular-fit grey shirt offers a narrower frame than the oversized inner; actual layering clearance is unknown, so no effortless-fit claim is credited. The smooth exposed centre gives the checks negative space; most inner fabric and sleeves are hidden. Cotton feel is owner-reported, not something a photograph proves.",
+          "version": "valet-fashion-v22-checked-cotton-outers",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led Copilot / gpt-6.1-sol individual five-component editorial judgment, 22 December 2026. Owner supplies twelve commercial views for two explicitly owned cotton garments, independently describes fit and tactile feel. Size unknown; no L inherited. Single-pocket owner descriptions conflict with visible listing pockets; the products intentionally follow the explicit owner descriptions, not an asserted physical inspection. Eight existing smooth crew inners and five current jeans/cargo bottoms belong to the existing open outer edit. Both denims are owner-confirmed straight fit. Oversized inner bulk and clearance under the regular shirt are unverified, not fitted body evidence. Shacket model is the existing open button-down outer-layer role, not a claim that the regular casual shirt is oversized or heavy. Photographic previews reuse the navy base pose, oversized cut, two chest pockets and corduroy surface; only garment masks change, with an approximate check interpretation. Garment-only products are separate reference-conditioned generated approximations. No accessories, personal stars or new dedicated outfit editorials. Held rank zero preserves curation separately from component points."
+        }
+      },
+      "baby-pink-long-sleeve--black-cargos--outer-grey-red-checked-shirt": {
+        "recommendation": {
+          "title": "Soft grey checks / baby pink / black cargos",
+          "mood": "everyday",
+          "reason": "Baby pink gives a softer echo of the red lines; its pale centre offers less edge than white and less colour authority than brick. Black straight cargos sharply anchor the light grey check; their utility pockets add detail to an already patterned shirt. Held at rank zero; not a personal rating.",
+          "score": 0,
+          "status": "held",
+          "principle": "A patterned outer needs a quiet centre and deliberate lower value",
+          "focalPoint": "Grey checks with fine red highlights"
+        },
+        "assessment": {
+          "points": [
+            26,
+            18,
+            16,
+            11,
+            13
+          ],
+          "note": "Baby pink gives a softer echo of the red lines; its pale centre offers less edge than white and less colour authority than brick. Black straight cargos sharply anchor the light grey check; their utility pockets add detail to an already patterned shirt. The regular-fit grey shirt offers a narrower frame than the oversized inner; actual layering clearance is unknown, so no effortless-fit claim is credited. The smooth exposed centre gives the checks negative space; most inner fabric and sleeves are hidden. Cotton feel is owner-reported, not something a photograph proves.",
+          "version": "valet-fashion-v22-checked-cotton-outers",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led Copilot / gpt-6.1-sol individual five-component editorial judgment, 22 December 2026. Owner supplies twelve commercial views for two explicitly owned cotton garments, independently describes fit and tactile feel. Size unknown; no L inherited. Single-pocket owner descriptions conflict with visible listing pockets; the products intentionally follow the explicit owner descriptions, not an asserted physical inspection. Eight existing smooth crew inners and five current jeans/cargo bottoms belong to the existing open outer edit. Both denims are owner-confirmed straight fit. Oversized inner bulk and clearance under the regular shirt are unverified, not fitted body evidence. Shacket model is the existing open button-down outer-layer role, not a claim that the regular casual shirt is oversized or heavy. Photographic previews reuse the navy base pose, oversized cut, two chest pockets and corduroy surface; only garment masks change, with an approximate check interpretation. Garment-only products are separate reference-conditioned generated approximations. No accessories, personal stars or new dedicated outfit editorials. Held rank zero preserves curation separately from component points."
+        }
+      },
+      "navy-blue-long-sleeve--black-cargos--outer-grey-red-checked-shirt": {
+        "recommendation": {
+          "title": "Soft grey checks / navy blue / black cargos",
+          "mood": "everyday",
+          "reason": "Navy deepens the grey checked frame with a cool dark opening; the shirt panels rather than the centre carry the contrast. Black straight cargos sharply anchor the light grey check; their utility pockets add detail to an already patterned shirt. Held at rank zero; not a personal rating.",
+          "score": 0,
+          "status": "held",
+          "principle": "A patterned outer needs a quiet centre and deliberate lower value",
+          "focalPoint": "Grey checks with fine red highlights"
+        },
+        "assessment": {
+          "points": [
+            26,
+            16,
+            16,
+            11,
+            13
+          ],
+          "note": "Navy deepens the grey checked frame with a cool dark opening; the shirt panels rather than the centre carry the contrast. Black straight cargos sharply anchor the light grey check; their utility pockets add detail to an already patterned shirt. The regular-fit grey shirt offers a narrower frame than the oversized inner; actual layering clearance is unknown, so no effortless-fit claim is credited. The smooth exposed centre gives the checks negative space; most inner fabric and sleeves are hidden. Cotton feel is owner-reported, not something a photograph proves.",
+          "version": "valet-fashion-v22-checked-cotton-outers",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led Copilot / gpt-6.1-sol individual five-component editorial judgment, 22 December 2026. Owner supplies twelve commercial views for two explicitly owned cotton garments, independently describes fit and tactile feel. Size unknown; no L inherited. Single-pocket owner descriptions conflict with visible listing pockets; the products intentionally follow the explicit owner descriptions, not an asserted physical inspection. Eight existing smooth crew inners and five current jeans/cargo bottoms belong to the existing open outer edit. Both denims are owner-confirmed straight fit. Oversized inner bulk and clearance under the regular shirt are unverified, not fitted body evidence. Shacket model is the existing open button-down outer-layer role, not a claim that the regular casual shirt is oversized or heavy. Photographic previews reuse the navy base pose, oversized cut, two chest pockets and corduroy surface; only garment masks change, with an approximate check interpretation. Garment-only products are separate reference-conditioned generated approximations. No accessories, personal stars or new dedicated outfit editorials. Held rank zero preserves curation separately from component points."
+        }
+      },
+      "charcoal-tee--deep-charcoal-cargos--outer-grey-red-checked-shirt": {
+        "recommendation": {
+          "title": "Soft grey checks / charcoal / deep charcoal cargos",
+          "mood": "everyday",
+          "reason": "Charcoal repeats the dark check and leaves fine red lines as the small accent; centre definition stays restrained. Deep-charcoal straight cargos extend the checked greys; the lower edge is quieter and needs the pale checks for definition. Held at rank zero; not a personal rating.",
+          "score": 0,
+          "status": "held",
+          "principle": "A patterned outer needs a quiet centre and deliberate lower value",
+          "focalPoint": "Grey checks with fine red highlights"
+        },
+        "assessment": {
+          "points": [
+            25,
+            14,
+            16,
+            11,
+            11
+          ],
+          "note": "Charcoal repeats the dark check and leaves fine red lines as the small accent; centre definition stays restrained. Deep-charcoal straight cargos extend the checked greys; the lower edge is quieter and needs the pale checks for definition. The regular-fit grey shirt offers a narrower frame than the oversized inner; actual layering clearance is unknown, so no effortless-fit claim is credited. The smooth exposed centre gives the checks negative space; most inner fabric and sleeves are hidden. Cotton feel is owner-reported, not something a photograph proves.",
+          "version": "valet-fashion-v22-checked-cotton-outers",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led Copilot / gpt-6.1-sol individual five-component editorial judgment, 22 December 2026. Owner supplies twelve commercial views for two explicitly owned cotton garments, independently describes fit and tactile feel. Size unknown; no L inherited. Single-pocket owner descriptions conflict with visible listing pockets; the products intentionally follow the explicit owner descriptions, not an asserted physical inspection. Eight existing smooth crew inners and five current jeans/cargo bottoms belong to the existing open outer edit. Both denims are owner-confirmed straight fit. Oversized inner bulk and clearance under the regular shirt are unverified, not fitted body evidence. Shacket model is the existing open button-down outer-layer role, not a claim that the regular casual shirt is oversized or heavy. Photographic previews reuse the navy base pose, oversized cut, two chest pockets and corduroy surface; only garment masks change, with an approximate check interpretation. Garment-only products are separate reference-conditioned generated approximations. No accessories, personal stars or new dedicated outfit editorials. Held rank zero preserves curation separately from component points."
+        }
+      },
+      "white-tee--deep-charcoal-cargos--outer-grey-red-checked-shirt": {
+        "recommendation": {
+          "title": "Soft grey checks / white / deep charcoal cargos",
+          "mood": "everyday",
+          "reason": "Cloud white repeats the light check and creates a readable chest opening while the fine red lines supply character. Deep-charcoal straight cargos extend the checked greys; the lower edge is quieter and needs the pale checks for definition. Held at rank zero; not a personal rating.",
+          "score": 0,
+          "status": "held",
+          "principle": "A patterned outer needs a quiet centre and deliberate lower value",
+          "focalPoint": "Grey checks with fine red highlights"
+        },
+        "assessment": {
+          "points": [
+            27,
+            18,
+            16,
+            12,
+            13
+          ],
+          "note": "Cloud white repeats the light check and creates a readable chest opening while the fine red lines supply character. Deep-charcoal straight cargos extend the checked greys; the lower edge is quieter and needs the pale checks for definition. The regular-fit grey shirt offers a narrower frame than the oversized inner; actual layering clearance is unknown, so no effortless-fit claim is credited. The smooth exposed centre gives the checks negative space; most inner fabric and sleeves are hidden. Cotton feel is owner-reported, not something a photograph proves.",
+          "version": "valet-fashion-v22-checked-cotton-outers",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led Copilot / gpt-6.1-sol individual five-component editorial judgment, 22 December 2026. Owner supplies twelve commercial views for two explicitly owned cotton garments, independently describes fit and tactile feel. Size unknown; no L inherited. Single-pocket owner descriptions conflict with visible listing pockets; the products intentionally follow the explicit owner descriptions, not an asserted physical inspection. Eight existing smooth crew inners and five current jeans/cargo bottoms belong to the existing open outer edit. Both denims are owner-confirmed straight fit. Oversized inner bulk and clearance under the regular shirt are unverified, not fitted body evidence. Shacket model is the existing open button-down outer-layer role, not a claim that the regular casual shirt is oversized or heavy. Photographic previews reuse the navy base pose, oversized cut, two chest pockets and corduroy surface; only garment masks change, with an approximate check interpretation. Garment-only products are separate reference-conditioned generated approximations. No accessories, personal stars or new dedicated outfit editorials. Held rank zero preserves curation separately from component points."
+        }
+      },
+      "sand-tee--deep-charcoal-cargos--outer-grey-red-checked-shirt": {
+        "recommendation": {
+          "title": "Soft grey checks / sand / deep charcoal cargos",
+          "mood": "everyday",
+          "reason": "Sand warms the grey-black check; its golden centre introduces a second warm note beyond the fine red highlights. Deep-charcoal straight cargos extend the checked greys; the lower edge is quieter and needs the pale checks for definition. Held at rank zero; not a personal rating.",
+          "score": 0,
+          "status": "held",
+          "principle": "A patterned outer needs a quiet centre and deliberate lower value",
+          "focalPoint": "Grey checks with fine red highlights"
+        },
+        "assessment": {
+          "points": [
+            25,
+            16,
+            16,
+            11,
+            12
+          ],
+          "note": "Sand warms the grey-black check; its golden centre introduces a second warm note beyond the fine red highlights. Deep-charcoal straight cargos extend the checked greys; the lower edge is quieter and needs the pale checks for definition. The regular-fit grey shirt offers a narrower frame than the oversized inner; actual layering clearance is unknown, so no effortless-fit claim is credited. The smooth exposed centre gives the checks negative space; most inner fabric and sleeves are hidden. Cotton feel is owner-reported, not something a photograph proves.",
+          "version": "valet-fashion-v22-checked-cotton-outers",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led Copilot / gpt-6.1-sol individual five-component editorial judgment, 22 December 2026. Owner supplies twelve commercial views for two explicitly owned cotton garments, independently describes fit and tactile feel. Size unknown; no L inherited. Single-pocket owner descriptions conflict with visible listing pockets; the products intentionally follow the explicit owner descriptions, not an asserted physical inspection. Eight existing smooth crew inners and five current jeans/cargo bottoms belong to the existing open outer edit. Both denims are owner-confirmed straight fit. Oversized inner bulk and clearance under the regular shirt are unverified, not fitted body evidence. Shacket model is the existing open button-down outer-layer role, not a claim that the regular casual shirt is oversized or heavy. Photographic previews reuse the navy base pose, oversized cut, two chest pockets and corduroy surface; only garment masks change, with an approximate check interpretation. Garment-only products are separate reference-conditioned generated approximations. No accessories, personal stars or new dedicated outfit editorials. Held rank zero preserves curation separately from component points."
+        }
+      },
+      "lilac-tee--deep-charcoal-cargos--outer-grey-red-checked-shirt": {
+        "recommendation": {
+          "title": "Soft grey checks / lilac / deep charcoal cargos",
+          "mood": "everyday",
+          "reason": "Lilac adds a subtle cool hue against grey checks; the red lines mean this is not a two-neutral composition. Deep-charcoal straight cargos extend the checked greys; the lower edge is quieter and needs the pale checks for definition. Held at rank zero; not a personal rating.",
+          "score": 0,
+          "status": "held",
+          "principle": "A patterned outer needs a quiet centre and deliberate lower value",
+          "focalPoint": "Grey checks with fine red highlights"
+        },
+        "assessment": {
+          "points": [
+            25,
+            17,
+            16,
+            11,
+            12
+          ],
+          "note": "Lilac adds a subtle cool hue against grey checks; the red lines mean this is not a two-neutral composition. Deep-charcoal straight cargos extend the checked greys; the lower edge is quieter and needs the pale checks for definition. The regular-fit grey shirt offers a narrower frame than the oversized inner; actual layering clearance is unknown, so no effortless-fit claim is credited. The smooth exposed centre gives the checks negative space; most inner fabric and sleeves are hidden. Cotton feel is owner-reported, not something a photograph proves.",
+          "version": "valet-fashion-v22-checked-cotton-outers",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led Copilot / gpt-6.1-sol individual five-component editorial judgment, 22 December 2026. Owner supplies twelve commercial views for two explicitly owned cotton garments, independently describes fit and tactile feel. Size unknown; no L inherited. Single-pocket owner descriptions conflict with visible listing pockets; the products intentionally follow the explicit owner descriptions, not an asserted physical inspection. Eight existing smooth crew inners and five current jeans/cargo bottoms belong to the existing open outer edit. Both denims are owner-confirmed straight fit. Oversized inner bulk and clearance under the regular shirt are unverified, not fitted body evidence. Shacket model is the existing open button-down outer-layer role, not a claim that the regular casual shirt is oversized or heavy. Photographic previews reuse the navy base pose, oversized cut, two chest pockets and corduroy surface; only garment masks change, with an approximate check interpretation. Garment-only products are separate reference-conditioned generated approximations. No accessories, personal stars or new dedicated outfit editorials. Held rank zero preserves curation separately from component points."
+        }
+      },
+      "red-tee--deep-charcoal-cargos--outer-grey-red-checked-shirt": {
+        "recommendation": {
+          "title": "Soft grey checks / red / deep charcoal cargos",
+          "mood": "statement",
+          "reason": "Brick red deliberately echoes and magnifies the fine red grid; the inner becomes the stronger accent rather than the grey checks. Deep-charcoal straight cargos extend the checked greys; the lower edge is quieter and needs the pale checks for definition. Held at rank zero; not a personal rating.",
+          "score": 0,
+          "status": "held",
+          "principle": "A patterned outer needs a quiet centre and deliberate lower value",
+          "focalPoint": "Grey checks with fine red highlights"
+        },
+        "assessment": {
+          "points": [
+            26,
+            17,
+            16,
+            11,
+            13
+          ],
+          "note": "Brick red deliberately echoes and magnifies the fine red grid; the inner becomes the stronger accent rather than the grey checks. Deep-charcoal straight cargos extend the checked greys; the lower edge is quieter and needs the pale checks for definition. The regular-fit grey shirt offers a narrower frame than the oversized inner; actual layering clearance is unknown, so no effortless-fit claim is credited. The smooth exposed centre gives the checks negative space; most inner fabric and sleeves are hidden. Cotton feel is owner-reported, not something a photograph proves.",
+          "version": "valet-fashion-v22-checked-cotton-outers",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led Copilot / gpt-6.1-sol individual five-component editorial judgment, 22 December 2026. Owner supplies twelve commercial views for two explicitly owned cotton garments, independently describes fit and tactile feel. Size unknown; no L inherited. Single-pocket owner descriptions conflict with visible listing pockets; the products intentionally follow the explicit owner descriptions, not an asserted physical inspection. Eight existing smooth crew inners and five current jeans/cargo bottoms belong to the existing open outer edit. Both denims are owner-confirmed straight fit. Oversized inner bulk and clearance under the regular shirt are unverified, not fitted body evidence. Shacket model is the existing open button-down outer-layer role, not a claim that the regular casual shirt is oversized or heavy. Photographic previews reuse the navy base pose, oversized cut, two chest pockets and corduroy surface; only garment masks change, with an approximate check interpretation. Garment-only products are separate reference-conditioned generated approximations. No accessories, personal stars or new dedicated outfit editorials. Held rank zero preserves curation separately from component points."
+        }
+      },
+      "light-blue-long-sleeve--deep-charcoal-cargos--outer-grey-red-checked-shirt": {
+        "recommendation": {
+          "title": "Soft grey checks / light blue / deep charcoal cargos",
+          "mood": "everyday",
+          "reason": "Pale blue provides cool separation inside grey checks, leaving the red lines as a modest counter-accent. Deep-charcoal straight cargos extend the checked greys; the lower edge is quieter and needs the pale checks for definition. Held at rank zero; not a personal rating.",
+          "score": 0,
+          "status": "held",
+          "principle": "A patterned outer needs a quiet centre and deliberate lower value",
+          "focalPoint": "Grey checks with fine red highlights"
+        },
+        "assessment": {
+          "points": [
+            26,
+            17,
+            16,
+            11,
+            12
+          ],
+          "note": "Pale blue provides cool separation inside grey checks, leaving the red lines as a modest counter-accent. Deep-charcoal straight cargos extend the checked greys; the lower edge is quieter and needs the pale checks for definition. The regular-fit grey shirt offers a narrower frame than the oversized inner; actual layering clearance is unknown, so no effortless-fit claim is credited. The smooth exposed centre gives the checks negative space; most inner fabric and sleeves are hidden. Cotton feel is owner-reported, not something a photograph proves.",
+          "version": "valet-fashion-v22-checked-cotton-outers",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led Copilot / gpt-6.1-sol individual five-component editorial judgment, 22 December 2026. Owner supplies twelve commercial views for two explicitly owned cotton garments, independently describes fit and tactile feel. Size unknown; no L inherited. Single-pocket owner descriptions conflict with visible listing pockets; the products intentionally follow the explicit owner descriptions, not an asserted physical inspection. Eight existing smooth crew inners and five current jeans/cargo bottoms belong to the existing open outer edit. Both denims are owner-confirmed straight fit. Oversized inner bulk and clearance under the regular shirt are unverified, not fitted body evidence. Shacket model is the existing open button-down outer-layer role, not a claim that the regular casual shirt is oversized or heavy. Photographic previews reuse the navy base pose, oversized cut, two chest pockets and corduroy surface; only garment masks change, with an approximate check interpretation. Garment-only products are separate reference-conditioned generated approximations. No accessories, personal stars or new dedicated outfit editorials. Held rank zero preserves curation separately from component points."
+        }
+      },
+      "baby-pink-long-sleeve--deep-charcoal-cargos--outer-grey-red-checked-shirt": {
+        "recommendation": {
+          "title": "Soft grey checks / baby pink / deep charcoal cargos",
+          "mood": "everyday",
+          "reason": "Baby pink gives a softer echo of the red lines; its pale centre offers less edge than white and less colour authority than brick. Deep-charcoal straight cargos extend the checked greys; the lower edge is quieter and needs the pale checks for definition. Held at rank zero; not a personal rating.",
+          "score": 0,
+          "status": "held",
+          "principle": "A patterned outer needs a quiet centre and deliberate lower value",
+          "focalPoint": "Grey checks with fine red highlights"
+        },
+        "assessment": {
+          "points": [
+            25,
+            17,
+            16,
+            11,
+            12
+          ],
+          "note": "Baby pink gives a softer echo of the red lines; its pale centre offers less edge than white and less colour authority than brick. Deep-charcoal straight cargos extend the checked greys; the lower edge is quieter and needs the pale checks for definition. The regular-fit grey shirt offers a narrower frame than the oversized inner; actual layering clearance is unknown, so no effortless-fit claim is credited. The smooth exposed centre gives the checks negative space; most inner fabric and sleeves are hidden. Cotton feel is owner-reported, not something a photograph proves.",
+          "version": "valet-fashion-v22-checked-cotton-outers",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led Copilot / gpt-6.1-sol individual five-component editorial judgment, 22 December 2026. Owner supplies twelve commercial views for two explicitly owned cotton garments, independently describes fit and tactile feel. Size unknown; no L inherited. Single-pocket owner descriptions conflict with visible listing pockets; the products intentionally follow the explicit owner descriptions, not an asserted physical inspection. Eight existing smooth crew inners and five current jeans/cargo bottoms belong to the existing open outer edit. Both denims are owner-confirmed straight fit. Oversized inner bulk and clearance under the regular shirt are unverified, not fitted body evidence. Shacket model is the existing open button-down outer-layer role, not a claim that the regular casual shirt is oversized or heavy. Photographic previews reuse the navy base pose, oversized cut, two chest pockets and corduroy surface; only garment masks change, with an approximate check interpretation. Garment-only products are separate reference-conditioned generated approximations. No accessories, personal stars or new dedicated outfit editorials. Held rank zero preserves curation separately from component points."
+        }
+      },
+      "navy-blue-long-sleeve--deep-charcoal-cargos--outer-grey-red-checked-shirt": {
+        "recommendation": {
+          "title": "Soft grey checks / navy blue / deep charcoal cargos",
+          "mood": "everyday",
+          "reason": "Navy deepens the grey checked frame with a cool dark opening; the shirt panels rather than the centre carry the contrast. Deep-charcoal straight cargos extend the checked greys; the lower edge is quieter and needs the pale checks for definition. Held at rank zero; not a personal rating.",
+          "score": 0,
+          "status": "held",
+          "principle": "A patterned outer needs a quiet centre and deliberate lower value",
+          "focalPoint": "Grey checks with fine red highlights"
+        },
+        "assessment": {
+          "points": [
+            25,
+            15,
+            16,
+            11,
+            12
+          ],
+          "note": "Navy deepens the grey checked frame with a cool dark opening; the shirt panels rather than the centre carry the contrast. Deep-charcoal straight cargos extend the checked greys; the lower edge is quieter and needs the pale checks for definition. The regular-fit grey shirt offers a narrower frame than the oversized inner; actual layering clearance is unknown, so no effortless-fit claim is credited. The smooth exposed centre gives the checks negative space; most inner fabric and sleeves are hidden. Cotton feel is owner-reported, not something a photograph proves.",
+          "version": "valet-fashion-v22-checked-cotton-outers",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led Copilot / gpt-6.1-sol individual five-component editorial judgment, 22 December 2026. Owner supplies twelve commercial views for two explicitly owned cotton garments, independently describes fit and tactile feel. Size unknown; no L inherited. Single-pocket owner descriptions conflict with visible listing pockets; the products intentionally follow the explicit owner descriptions, not an asserted physical inspection. Eight existing smooth crew inners and five current jeans/cargo bottoms belong to the existing open outer edit. Both denims are owner-confirmed straight fit. Oversized inner bulk and clearance under the regular shirt are unverified, not fitted body evidence. Shacket model is the existing open button-down outer-layer role, not a claim that the regular casual shirt is oversized or heavy. Photographic previews reuse the navy base pose, oversized cut, two chest pockets and corduroy surface; only garment masks change, with an approximate check interpretation. Garment-only products are separate reference-conditioned generated approximations. No accessories, personal stars or new dedicated outfit editorials. Held rank zero preserves curation separately from component points."
+        }
+      },
+      "charcoal-tee--olive-cargos--outer-grey-red-checked-shirt": {
+        "recommendation": {
+          "title": "Soft grey checks / charcoal / olive cargos",
+          "mood": "everyday",
+          "reason": "Charcoal repeats the dark check and leaves fine red lines as the small accent; centre definition stays restrained. Olive cargos add a third colour note alongside fine red lines; cargo construction is approximate and can compete with the check. Held at rank zero; not a personal rating.",
+          "score": 0,
+          "status": "held",
+          "principle": "A patterned outer needs a quiet centre and deliberate lower value",
+          "focalPoint": "Grey checks with fine red highlights"
+        },
+        "assessment": {
+          "points": [
+            24,
+            15,
+            14,
+            10,
+            11
+          ],
+          "note": "Charcoal repeats the dark check and leaves fine red lines as the small accent; centre definition stays restrained. Olive cargos add a third colour note alongside fine red lines; cargo construction is approximate and can compete with the check. The regular-fit grey shirt offers a narrower frame than the oversized inner; actual layering clearance is unknown, so no effortless-fit claim is credited. The smooth exposed centre gives the checks negative space; most inner fabric and sleeves are hidden. Cotton feel is owner-reported, not something a photograph proves.",
+          "version": "valet-fashion-v22-checked-cotton-outers",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led Copilot / gpt-6.1-sol individual five-component editorial judgment, 22 December 2026. Owner supplies twelve commercial views for two explicitly owned cotton garments, independently describes fit and tactile feel. Size unknown; no L inherited. Single-pocket owner descriptions conflict with visible listing pockets; the products intentionally follow the explicit owner descriptions, not an asserted physical inspection. Eight existing smooth crew inners and five current jeans/cargo bottoms belong to the existing open outer edit. Both denims are owner-confirmed straight fit. Oversized inner bulk and clearance under the regular shirt are unverified, not fitted body evidence. Shacket model is the existing open button-down outer-layer role, not a claim that the regular casual shirt is oversized or heavy. Photographic previews reuse the navy base pose, oversized cut, two chest pockets and corduroy surface; only garment masks change, with an approximate check interpretation. Garment-only products are separate reference-conditioned generated approximations. No accessories, personal stars or new dedicated outfit editorials. Held rank zero preserves curation separately from component points."
+        }
+      },
+      "white-tee--olive-cargos--outer-grey-red-checked-shirt": {
+        "recommendation": {
+          "title": "Soft grey checks / white / olive cargos",
+          "mood": "everyday",
+          "reason": "Cloud white repeats the light check and creates a readable chest opening while the fine red lines supply character. Olive cargos add a third colour note alongside fine red lines; cargo construction is approximate and can compete with the check. Held at rank zero; not a personal rating.",
+          "score": 0,
+          "status": "held",
+          "principle": "A patterned outer needs a quiet centre and deliberate lower value",
+          "focalPoint": "Grey checks with fine red highlights"
+        },
+        "assessment": {
+          "points": [
+            26,
+            17,
+            14,
+            11,
+            12
+          ],
+          "note": "Cloud white repeats the light check and creates a readable chest opening while the fine red lines supply character. Olive cargos add a third colour note alongside fine red lines; cargo construction is approximate and can compete with the check. The regular-fit grey shirt offers a narrower frame than the oversized inner; actual layering clearance is unknown, so no effortless-fit claim is credited. The smooth exposed centre gives the checks negative space; most inner fabric and sleeves are hidden. Cotton feel is owner-reported, not something a photograph proves.",
+          "version": "valet-fashion-v22-checked-cotton-outers",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led Copilot / gpt-6.1-sol individual five-component editorial judgment, 22 December 2026. Owner supplies twelve commercial views for two explicitly owned cotton garments, independently describes fit and tactile feel. Size unknown; no L inherited. Single-pocket owner descriptions conflict with visible listing pockets; the products intentionally follow the explicit owner descriptions, not an asserted physical inspection. Eight existing smooth crew inners and five current jeans/cargo bottoms belong to the existing open outer edit. Both denims are owner-confirmed straight fit. Oversized inner bulk and clearance under the regular shirt are unverified, not fitted body evidence. Shacket model is the existing open button-down outer-layer role, not a claim that the regular casual shirt is oversized or heavy. Photographic previews reuse the navy base pose, oversized cut, two chest pockets and corduroy surface; only garment masks change, with an approximate check interpretation. Garment-only products are separate reference-conditioned generated approximations. No accessories, personal stars or new dedicated outfit editorials. Held rank zero preserves curation separately from component points."
+        }
+      },
+      "sand-tee--olive-cargos--outer-grey-red-checked-shirt": {
+        "recommendation": {
+          "title": "Soft grey checks / sand / olive cargos",
+          "mood": "everyday",
+          "reason": "Sand warms the grey-black check; its golden centre introduces a second warm note beyond the fine red highlights. Olive cargos add a third colour note alongside fine red lines; cargo construction is approximate and can compete with the check. Held at rank zero; not a personal rating.",
+          "score": 0,
+          "status": "held",
+          "principle": "A patterned outer needs a quiet centre and deliberate lower value",
+          "focalPoint": "Grey checks with fine red highlights"
+        },
+        "assessment": {
+          "points": [
+            24,
+            15,
+            14,
+            10,
+            11
+          ],
+          "note": "Sand warms the grey-black check; its golden centre introduces a second warm note beyond the fine red highlights. Olive cargos add a third colour note alongside fine red lines; cargo construction is approximate and can compete with the check. The regular-fit grey shirt offers a narrower frame than the oversized inner; actual layering clearance is unknown, so no effortless-fit claim is credited. The smooth exposed centre gives the checks negative space; most inner fabric and sleeves are hidden. Cotton feel is owner-reported, not something a photograph proves.",
+          "version": "valet-fashion-v22-checked-cotton-outers",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led Copilot / gpt-6.1-sol individual five-component editorial judgment, 22 December 2026. Owner supplies twelve commercial views for two explicitly owned cotton garments, independently describes fit and tactile feel. Size unknown; no L inherited. Single-pocket owner descriptions conflict with visible listing pockets; the products intentionally follow the explicit owner descriptions, not an asserted physical inspection. Eight existing smooth crew inners and five current jeans/cargo bottoms belong to the existing open outer edit. Both denims are owner-confirmed straight fit. Oversized inner bulk and clearance under the regular shirt are unverified, not fitted body evidence. Shacket model is the existing open button-down outer-layer role, not a claim that the regular casual shirt is oversized or heavy. Photographic previews reuse the navy base pose, oversized cut, two chest pockets and corduroy surface; only garment masks change, with an approximate check interpretation. Garment-only products are separate reference-conditioned generated approximations. No accessories, personal stars or new dedicated outfit editorials. Held rank zero preserves curation separately from component points."
+        }
+      },
+      "lilac-tee--olive-cargos--outer-grey-red-checked-shirt": {
+        "recommendation": {
+          "title": "Soft grey checks / lilac / olive cargos",
+          "mood": "everyday",
+          "reason": "Lilac adds a subtle cool hue against grey checks; the red lines mean this is not a two-neutral composition. Olive cargos add a third colour note alongside fine red lines; cargo construction is approximate and can compete with the check. Held at rank zero; not a personal rating.",
+          "score": 0,
+          "status": "held",
+          "principle": "A patterned outer needs a quiet centre and deliberate lower value",
+          "focalPoint": "Grey checks with fine red highlights"
+        },
+        "assessment": {
+          "points": [
+            22,
+            15,
+            14,
+            9,
+            10
+          ],
+          "note": "Lilac adds a subtle cool hue against grey checks; the red lines mean this is not a two-neutral composition. Olive cargos add a third colour note alongside fine red lines; cargo construction is approximate and can compete with the check. The regular-fit grey shirt offers a narrower frame than the oversized inner; actual layering clearance is unknown, so no effortless-fit claim is credited. The smooth exposed centre gives the checks negative space; most inner fabric and sleeves are hidden. Cotton feel is owner-reported, not something a photograph proves.",
+          "version": "valet-fashion-v22-checked-cotton-outers",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led Copilot / gpt-6.1-sol individual five-component editorial judgment, 22 December 2026. Owner supplies twelve commercial views for two explicitly owned cotton garments, independently describes fit and tactile feel. Size unknown; no L inherited. Single-pocket owner descriptions conflict with visible listing pockets; the products intentionally follow the explicit owner descriptions, not an asserted physical inspection. Eight existing smooth crew inners and five current jeans/cargo bottoms belong to the existing open outer edit. Both denims are owner-confirmed straight fit. Oversized inner bulk and clearance under the regular shirt are unverified, not fitted body evidence. Shacket model is the existing open button-down outer-layer role, not a claim that the regular casual shirt is oversized or heavy. Photographic previews reuse the navy base pose, oversized cut, two chest pockets and corduroy surface; only garment masks change, with an approximate check interpretation. Garment-only products are separate reference-conditioned generated approximations. No accessories, personal stars or new dedicated outfit editorials. Held rank zero preserves curation separately from component points."
+        }
+      },
+      "red-tee--olive-cargos--outer-grey-red-checked-shirt": {
+        "recommendation": {
+          "title": "Soft grey checks / red / olive cargos",
+          "mood": "statement",
+          "reason": "Brick red deliberately echoes and magnifies the fine red grid; the inner becomes the stronger accent rather than the grey checks. Olive cargos add a third colour note alongside fine red lines; cargo construction is approximate and can compete with the check. Held at rank zero; not a personal rating.",
+          "score": 0,
+          "status": "held",
+          "principle": "A patterned outer needs a quiet centre and deliberate lower value",
+          "focalPoint": "Grey checks with fine red highlights"
+        },
+        "assessment": {
+          "points": [
+            23,
+            16,
+            14,
+            9,
+            11
+          ],
+          "note": "Brick red deliberately echoes and magnifies the fine red grid; the inner becomes the stronger accent rather than the grey checks. Olive cargos add a third colour note alongside fine red lines; cargo construction is approximate and can compete with the check. The regular-fit grey shirt offers a narrower frame than the oversized inner; actual layering clearance is unknown, so no effortless-fit claim is credited. The smooth exposed centre gives the checks negative space; most inner fabric and sleeves are hidden. Cotton feel is owner-reported, not something a photograph proves.",
+          "version": "valet-fashion-v22-checked-cotton-outers",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led Copilot / gpt-6.1-sol individual five-component editorial judgment, 22 December 2026. Owner supplies twelve commercial views for two explicitly owned cotton garments, independently describes fit and tactile feel. Size unknown; no L inherited. Single-pocket owner descriptions conflict with visible listing pockets; the products intentionally follow the explicit owner descriptions, not an asserted physical inspection. Eight existing smooth crew inners and five current jeans/cargo bottoms belong to the existing open outer edit. Both denims are owner-confirmed straight fit. Oversized inner bulk and clearance under the regular shirt are unverified, not fitted body evidence. Shacket model is the existing open button-down outer-layer role, not a claim that the regular casual shirt is oversized or heavy. Photographic previews reuse the navy base pose, oversized cut, two chest pockets and corduroy surface; only garment masks change, with an approximate check interpretation. Garment-only products are separate reference-conditioned generated approximations. No accessories, personal stars or new dedicated outfit editorials. Held rank zero preserves curation separately from component points."
+        }
+      },
+      "light-blue-long-sleeve--olive-cargos--outer-grey-red-checked-shirt": {
+        "recommendation": {
+          "title": "Soft grey checks / light blue / olive cargos",
+          "mood": "everyday",
+          "reason": "Pale blue provides cool separation inside grey checks, leaving the red lines as a modest counter-accent. Olive cargos add a third colour note alongside fine red lines; cargo construction is approximate and can compete with the check. Held at rank zero; not a personal rating.",
+          "score": 0,
+          "status": "held",
+          "principle": "A patterned outer needs a quiet centre and deliberate lower value",
+          "focalPoint": "Grey checks with fine red highlights"
+        },
+        "assessment": {
+          "points": [
+            24,
+            16,
+            14,
+            10,
+            11
+          ],
+          "note": "Pale blue provides cool separation inside grey checks, leaving the red lines as a modest counter-accent. Olive cargos add a third colour note alongside fine red lines; cargo construction is approximate and can compete with the check. The regular-fit grey shirt offers a narrower frame than the oversized inner; actual layering clearance is unknown, so no effortless-fit claim is credited. The smooth exposed centre gives the checks negative space; most inner fabric and sleeves are hidden. Cotton feel is owner-reported, not something a photograph proves.",
+          "version": "valet-fashion-v22-checked-cotton-outers",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led Copilot / gpt-6.1-sol individual five-component editorial judgment, 22 December 2026. Owner supplies twelve commercial views for two explicitly owned cotton garments, independently describes fit and tactile feel. Size unknown; no L inherited. Single-pocket owner descriptions conflict with visible listing pockets; the products intentionally follow the explicit owner descriptions, not an asserted physical inspection. Eight existing smooth crew inners and five current jeans/cargo bottoms belong to the existing open outer edit. Both denims are owner-confirmed straight fit. Oversized inner bulk and clearance under the regular shirt are unverified, not fitted body evidence. Shacket model is the existing open button-down outer-layer role, not a claim that the regular casual shirt is oversized or heavy. Photographic previews reuse the navy base pose, oversized cut, two chest pockets and corduroy surface; only garment masks change, with an approximate check interpretation. Garment-only products are separate reference-conditioned generated approximations. No accessories, personal stars or new dedicated outfit editorials. Held rank zero preserves curation separately from component points."
+        }
+      },
+      "baby-pink-long-sleeve--olive-cargos--outer-grey-red-checked-shirt": {
+        "recommendation": {
+          "title": "Soft grey checks / baby pink / olive cargos",
+          "mood": "everyday",
+          "reason": "Baby pink gives a softer echo of the red lines; its pale centre offers less edge than white and less colour authority than brick. Olive cargos add a third colour note alongside fine red lines; cargo construction is approximate and can compete with the check. Held at rank zero; not a personal rating.",
+          "score": 0,
+          "status": "held",
+          "principle": "A patterned outer needs a quiet centre and deliberate lower value",
+          "focalPoint": "Grey checks with fine red highlights"
+        },
+        "assessment": {
+          "points": [
+            22,
+            15,
+            14,
+            9,
+            10
+          ],
+          "note": "Baby pink gives a softer echo of the red lines; its pale centre offers less edge than white and less colour authority than brick. Olive cargos add a third colour note alongside fine red lines; cargo construction is approximate and can compete with the check. The regular-fit grey shirt offers a narrower frame than the oversized inner; actual layering clearance is unknown, so no effortless-fit claim is credited. The smooth exposed centre gives the checks negative space; most inner fabric and sleeves are hidden. Cotton feel is owner-reported, not something a photograph proves.",
+          "version": "valet-fashion-v22-checked-cotton-outers",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led Copilot / gpt-6.1-sol individual five-component editorial judgment, 22 December 2026. Owner supplies twelve commercial views for two explicitly owned cotton garments, independently describes fit and tactile feel. Size unknown; no L inherited. Single-pocket owner descriptions conflict with visible listing pockets; the products intentionally follow the explicit owner descriptions, not an asserted physical inspection. Eight existing smooth crew inners and five current jeans/cargo bottoms belong to the existing open outer edit. Both denims are owner-confirmed straight fit. Oversized inner bulk and clearance under the regular shirt are unverified, not fitted body evidence. Shacket model is the existing open button-down outer-layer role, not a claim that the regular casual shirt is oversized or heavy. Photographic previews reuse the navy base pose, oversized cut, two chest pockets and corduroy surface; only garment masks change, with an approximate check interpretation. Garment-only products are separate reference-conditioned generated approximations. No accessories, personal stars or new dedicated outfit editorials. Held rank zero preserves curation separately from component points."
+        }
+      },
+      "navy-blue-long-sleeve--olive-cargos--outer-grey-red-checked-shirt": {
+        "recommendation": {
+          "title": "Soft grey checks / navy blue / olive cargos",
+          "mood": "everyday",
+          "reason": "Navy deepens the grey checked frame with a cool dark opening; the shirt panels rather than the centre carry the contrast. Olive cargos add a third colour note alongside fine red lines; cargo construction is approximate and can compete with the check. Held at rank zero; not a personal rating.",
+          "score": 0,
+          "status": "held",
+          "principle": "A patterned outer needs a quiet centre and deliberate lower value",
+          "focalPoint": "Grey checks with fine red highlights"
+        },
+        "assessment": {
+          "points": [
+            24,
+            15,
+            14,
+            10,
+            11
+          ],
+          "note": "Navy deepens the grey checked frame with a cool dark opening; the shirt panels rather than the centre carry the contrast. Olive cargos add a third colour note alongside fine red lines; cargo construction is approximate and can compete with the check. The regular-fit grey shirt offers a narrower frame than the oversized inner; actual layering clearance is unknown, so no effortless-fit claim is credited. The smooth exposed centre gives the checks negative space; most inner fabric and sleeves are hidden. Cotton feel is owner-reported, not something a photograph proves.",
+          "version": "valet-fashion-v22-checked-cotton-outers",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led Copilot / gpt-6.1-sol individual five-component editorial judgment, 22 December 2026. Owner supplies twelve commercial views for two explicitly owned cotton garments, independently describes fit and tactile feel. Size unknown; no L inherited. Single-pocket owner descriptions conflict with visible listing pockets; the products intentionally follow the explicit owner descriptions, not an asserted physical inspection. Eight existing smooth crew inners and five current jeans/cargo bottoms belong to the existing open outer edit. Both denims are owner-confirmed straight fit. Oversized inner bulk and clearance under the regular shirt are unverified, not fitted body evidence. Shacket model is the existing open button-down outer-layer role, not a claim that the regular casual shirt is oversized or heavy. Photographic previews reuse the navy base pose, oversized cut, two chest pockets and corduroy surface; only garment masks change, with an approximate check interpretation. Garment-only products are separate reference-conditioned generated approximations. No accessories, personal stars or new dedicated outfit editorials. Held rank zero preserves curation separately from component points."
+        }
+      },
+      "charcoal-tee--light-grey-jeans--outer-grey-red-checked-shirt": {
+        "recommendation": {
+          "title": "Soft grey checks / charcoal / light grey jeans",
+          "mood": "everyday",
+          "reason": "Charcoal repeats the dark check and leaves fine red lines as the small accent; centre definition stays restrained. Light-grey straight jeans repeat the shirt's grey field; near values can flatten the silhouette despite the dark checks. Held at rank zero; not a personal rating.",
+          "score": 0,
+          "status": "held",
+          "principle": "A patterned outer needs a quiet centre and deliberate lower value",
+          "focalPoint": "Grey checks with fine red highlights"
+        },
+        "assessment": {
+          "points": [
+            24,
+            14,
+            15,
+            12,
+            11
+          ],
+          "note": "Charcoal repeats the dark check and leaves fine red lines as the small accent; centre definition stays restrained. Light-grey straight jeans repeat the shirt's grey field; near values can flatten the silhouette despite the dark checks. The regular-fit grey shirt offers a narrower frame than the oversized inner; actual layering clearance is unknown, so no effortless-fit claim is credited. The smooth exposed centre gives the checks negative space; most inner fabric and sleeves are hidden. Cotton feel is owner-reported, not something a photograph proves.",
+          "version": "valet-fashion-v22-checked-cotton-outers",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led Copilot / gpt-6.1-sol individual five-component editorial judgment, 22 December 2026. Owner supplies twelve commercial views for two explicitly owned cotton garments, independently describes fit and tactile feel. Size unknown; no L inherited. Single-pocket owner descriptions conflict with visible listing pockets; the products intentionally follow the explicit owner descriptions, not an asserted physical inspection. Eight existing smooth crew inners and five current jeans/cargo bottoms belong to the existing open outer edit. Both denims are owner-confirmed straight fit. Oversized inner bulk and clearance under the regular shirt are unverified, not fitted body evidence. Shacket model is the existing open button-down outer-layer role, not a claim that the regular casual shirt is oversized or heavy. Photographic previews reuse the navy base pose, oversized cut, two chest pockets and corduroy surface; only garment masks change, with an approximate check interpretation. Garment-only products are separate reference-conditioned generated approximations. No accessories, personal stars or new dedicated outfit editorials. Held rank zero preserves curation separately from component points."
+        }
+      },
+      "white-tee--light-grey-jeans--outer-grey-red-checked-shirt": {
+        "recommendation": {
+          "title": "Soft grey checks / white / light grey jeans",
+          "mood": "everyday",
+          "reason": "Cloud white repeats the light check and creates a readable chest opening while the fine red lines supply character. Light-grey straight jeans repeat the shirt's grey field; near values can flatten the silhouette despite the dark checks. Held at rank zero; not a personal rating.",
+          "score": 0,
+          "status": "held",
+          "principle": "A patterned outer needs a quiet centre and deliberate lower value",
+          "focalPoint": "Grey checks with fine red highlights"
+        },
+        "assessment": {
+          "points": [
+            26,
+            16,
+            15,
+            13,
+            12
+          ],
+          "note": "Cloud white repeats the light check and creates a readable chest opening while the fine red lines supply character. Light-grey straight jeans repeat the shirt's grey field; near values can flatten the silhouette despite the dark checks. The regular-fit grey shirt offers a narrower frame than the oversized inner; actual layering clearance is unknown, so no effortless-fit claim is credited. The smooth exposed centre gives the checks negative space; most inner fabric and sleeves are hidden. Cotton feel is owner-reported, not something a photograph proves.",
+          "version": "valet-fashion-v22-checked-cotton-outers",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led Copilot / gpt-6.1-sol individual five-component editorial judgment, 22 December 2026. Owner supplies twelve commercial views for two explicitly owned cotton garments, independently describes fit and tactile feel. Size unknown; no L inherited. Single-pocket owner descriptions conflict with visible listing pockets; the products intentionally follow the explicit owner descriptions, not an asserted physical inspection. Eight existing smooth crew inners and five current jeans/cargo bottoms belong to the existing open outer edit. Both denims are owner-confirmed straight fit. Oversized inner bulk and clearance under the regular shirt are unverified, not fitted body evidence. Shacket model is the existing open button-down outer-layer role, not a claim that the regular casual shirt is oversized or heavy. Photographic previews reuse the navy base pose, oversized cut, two chest pockets and corduroy surface; only garment masks change, with an approximate check interpretation. Garment-only products are separate reference-conditioned generated approximations. No accessories, personal stars or new dedicated outfit editorials. Held rank zero preserves curation separately from component points."
+        }
+      },
+      "sand-tee--light-grey-jeans--outer-grey-red-checked-shirt": {
+        "recommendation": {
+          "title": "Soft grey checks / sand / light grey jeans",
+          "mood": "everyday",
+          "reason": "Sand warms the grey-black check; its golden centre introduces a second warm note beyond the fine red highlights. Light-grey straight jeans repeat the shirt's grey field; near values can flatten the silhouette despite the dark checks. Held at rank zero; not a personal rating.",
+          "score": 0,
+          "status": "held",
+          "principle": "A patterned outer needs a quiet centre and deliberate lower value",
+          "focalPoint": "Grey checks with fine red highlights"
+        },
+        "assessment": {
+          "points": [
+            24,
+            15,
+            15,
+            12,
+            11
+          ],
+          "note": "Sand warms the grey-black check; its golden centre introduces a second warm note beyond the fine red highlights. Light-grey straight jeans repeat the shirt's grey field; near values can flatten the silhouette despite the dark checks. The regular-fit grey shirt offers a narrower frame than the oversized inner; actual layering clearance is unknown, so no effortless-fit claim is credited. The smooth exposed centre gives the checks negative space; most inner fabric and sleeves are hidden. Cotton feel is owner-reported, not something a photograph proves.",
+          "version": "valet-fashion-v22-checked-cotton-outers",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led Copilot / gpt-6.1-sol individual five-component editorial judgment, 22 December 2026. Owner supplies twelve commercial views for two explicitly owned cotton garments, independently describes fit and tactile feel. Size unknown; no L inherited. Single-pocket owner descriptions conflict with visible listing pockets; the products intentionally follow the explicit owner descriptions, not an asserted physical inspection. Eight existing smooth crew inners and five current jeans/cargo bottoms belong to the existing open outer edit. Both denims are owner-confirmed straight fit. Oversized inner bulk and clearance under the regular shirt are unverified, not fitted body evidence. Shacket model is the existing open button-down outer-layer role, not a claim that the regular casual shirt is oversized or heavy. Photographic previews reuse the navy base pose, oversized cut, two chest pockets and corduroy surface; only garment masks change, with an approximate check interpretation. Garment-only products are separate reference-conditioned generated approximations. No accessories, personal stars or new dedicated outfit editorials. Held rank zero preserves curation separately from component points."
+        }
+      },
+      "lilac-tee--light-grey-jeans--outer-grey-red-checked-shirt": {
+        "recommendation": {
+          "title": "Soft grey checks / lilac / light grey jeans",
+          "mood": "everyday",
+          "reason": "Lilac adds a subtle cool hue against grey checks; the red lines mean this is not a two-neutral composition. Light-grey straight jeans repeat the shirt's grey field; near values can flatten the silhouette despite the dark checks. Held at rank zero; not a personal rating.",
+          "score": 0,
+          "status": "held",
+          "principle": "A patterned outer needs a quiet centre and deliberate lower value",
+          "focalPoint": "Grey checks with fine red highlights"
+        },
+        "assessment": {
+          "points": [
+            24,
+            15,
+            15,
+            11,
+            11
+          ],
+          "note": "Lilac adds a subtle cool hue against grey checks; the red lines mean this is not a two-neutral composition. Light-grey straight jeans repeat the shirt's grey field; near values can flatten the silhouette despite the dark checks. The regular-fit grey shirt offers a narrower frame than the oversized inner; actual layering clearance is unknown, so no effortless-fit claim is credited. The smooth exposed centre gives the checks negative space; most inner fabric and sleeves are hidden. Cotton feel is owner-reported, not something a photograph proves.",
+          "version": "valet-fashion-v22-checked-cotton-outers",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led Copilot / gpt-6.1-sol individual five-component editorial judgment, 22 December 2026. Owner supplies twelve commercial views for two explicitly owned cotton garments, independently describes fit and tactile feel. Size unknown; no L inherited. Single-pocket owner descriptions conflict with visible listing pockets; the products intentionally follow the explicit owner descriptions, not an asserted physical inspection. Eight existing smooth crew inners and five current jeans/cargo bottoms belong to the existing open outer edit. Both denims are owner-confirmed straight fit. Oversized inner bulk and clearance under the regular shirt are unverified, not fitted body evidence. Shacket model is the existing open button-down outer-layer role, not a claim that the regular casual shirt is oversized or heavy. Photographic previews reuse the navy base pose, oversized cut, two chest pockets and corduroy surface; only garment masks change, with an approximate check interpretation. Garment-only products are separate reference-conditioned generated approximations. No accessories, personal stars or new dedicated outfit editorials. Held rank zero preserves curation separately from component points."
+        }
+      },
+      "red-tee--light-grey-jeans--outer-grey-red-checked-shirt": {
+        "recommendation": {
+          "title": "Soft grey checks / red / light grey jeans",
+          "mood": "statement",
+          "reason": "Brick red deliberately echoes and magnifies the fine red grid; the inner becomes the stronger accent rather than the grey checks. Light-grey straight jeans repeat the shirt's grey field; near values can flatten the silhouette despite the dark checks. Held at rank zero; not a personal rating.",
+          "score": 0,
+          "status": "held",
+          "principle": "A patterned outer needs a quiet centre and deliberate lower value",
+          "focalPoint": "Grey checks with fine red highlights"
+        },
+        "assessment": {
+          "points": [
+            25,
+            17,
+            15,
+            11,
+            12
+          ],
+          "note": "Brick red deliberately echoes and magnifies the fine red grid; the inner becomes the stronger accent rather than the grey checks. Light-grey straight jeans repeat the shirt's grey field; near values can flatten the silhouette despite the dark checks. The regular-fit grey shirt offers a narrower frame than the oversized inner; actual layering clearance is unknown, so no effortless-fit claim is credited. The smooth exposed centre gives the checks negative space; most inner fabric and sleeves are hidden. Cotton feel is owner-reported, not something a photograph proves.",
+          "version": "valet-fashion-v22-checked-cotton-outers",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led Copilot / gpt-6.1-sol individual five-component editorial judgment, 22 December 2026. Owner supplies twelve commercial views for two explicitly owned cotton garments, independently describes fit and tactile feel. Size unknown; no L inherited. Single-pocket owner descriptions conflict with visible listing pockets; the products intentionally follow the explicit owner descriptions, not an asserted physical inspection. Eight existing smooth crew inners and five current jeans/cargo bottoms belong to the existing open outer edit. Both denims are owner-confirmed straight fit. Oversized inner bulk and clearance under the regular shirt are unverified, not fitted body evidence. Shacket model is the existing open button-down outer-layer role, not a claim that the regular casual shirt is oversized or heavy. Photographic previews reuse the navy base pose, oversized cut, two chest pockets and corduroy surface; only garment masks change, with an approximate check interpretation. Garment-only products are separate reference-conditioned generated approximations. No accessories, personal stars or new dedicated outfit editorials. Held rank zero preserves curation separately from component points."
+        }
+      },
+      "light-blue-long-sleeve--light-grey-jeans--outer-grey-red-checked-shirt": {
+        "recommendation": {
+          "title": "Soft grey checks / light blue / light grey jeans",
+          "mood": "everyday",
+          "reason": "Pale blue provides cool separation inside grey checks, leaving the red lines as a modest counter-accent. Light-grey straight jeans repeat the shirt's grey field; near values can flatten the silhouette despite the dark checks. Held at rank zero; not a personal rating.",
+          "score": 0,
+          "status": "held",
+          "principle": "A patterned outer needs a quiet centre and deliberate lower value",
+          "focalPoint": "Grey checks with fine red highlights"
+        },
+        "assessment": {
+          "points": [
+            25,
+            16,
+            15,
+            12,
+            12
+          ],
+          "note": "Pale blue provides cool separation inside grey checks, leaving the red lines as a modest counter-accent. Light-grey straight jeans repeat the shirt's grey field; near values can flatten the silhouette despite the dark checks. The regular-fit grey shirt offers a narrower frame than the oversized inner; actual layering clearance is unknown, so no effortless-fit claim is credited. The smooth exposed centre gives the checks negative space; most inner fabric and sleeves are hidden. Cotton feel is owner-reported, not something a photograph proves.",
+          "version": "valet-fashion-v22-checked-cotton-outers",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led Copilot / gpt-6.1-sol individual five-component editorial judgment, 22 December 2026. Owner supplies twelve commercial views for two explicitly owned cotton garments, independently describes fit and tactile feel. Size unknown; no L inherited. Single-pocket owner descriptions conflict with visible listing pockets; the products intentionally follow the explicit owner descriptions, not an asserted physical inspection. Eight existing smooth crew inners and five current jeans/cargo bottoms belong to the existing open outer edit. Both denims are owner-confirmed straight fit. Oversized inner bulk and clearance under the regular shirt are unverified, not fitted body evidence. Shacket model is the existing open button-down outer-layer role, not a claim that the regular casual shirt is oversized or heavy. Photographic previews reuse the navy base pose, oversized cut, two chest pockets and corduroy surface; only garment masks change, with an approximate check interpretation. Garment-only products are separate reference-conditioned generated approximations. No accessories, personal stars or new dedicated outfit editorials. Held rank zero preserves curation separately from component points."
+        }
+      },
+      "baby-pink-long-sleeve--light-grey-jeans--outer-grey-red-checked-shirt": {
+        "recommendation": {
+          "title": "Soft grey checks / baby pink / light grey jeans",
+          "mood": "everyday",
+          "reason": "Baby pink gives a softer echo of the red lines; its pale centre offers less edge than white and less colour authority than brick. Light-grey straight jeans repeat the shirt's grey field; near values can flatten the silhouette despite the dark checks. Held at rank zero; not a personal rating.",
+          "score": 0,
+          "status": "held",
+          "principle": "A patterned outer needs a quiet centre and deliberate lower value",
+          "focalPoint": "Grey checks with fine red highlights"
+        },
+        "assessment": {
+          "points": [
+            24,
+            15,
+            15,
+            11,
+            11
+          ],
+          "note": "Baby pink gives a softer echo of the red lines; its pale centre offers less edge than white and less colour authority than brick. Light-grey straight jeans repeat the shirt's grey field; near values can flatten the silhouette despite the dark checks. The regular-fit grey shirt offers a narrower frame than the oversized inner; actual layering clearance is unknown, so no effortless-fit claim is credited. The smooth exposed centre gives the checks negative space; most inner fabric and sleeves are hidden. Cotton feel is owner-reported, not something a photograph proves.",
+          "version": "valet-fashion-v22-checked-cotton-outers",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led Copilot / gpt-6.1-sol individual five-component editorial judgment, 22 December 2026. Owner supplies twelve commercial views for two explicitly owned cotton garments, independently describes fit and tactile feel. Size unknown; no L inherited. Single-pocket owner descriptions conflict with visible listing pockets; the products intentionally follow the explicit owner descriptions, not an asserted physical inspection. Eight existing smooth crew inners and five current jeans/cargo bottoms belong to the existing open outer edit. Both denims are owner-confirmed straight fit. Oversized inner bulk and clearance under the regular shirt are unverified, not fitted body evidence. Shacket model is the existing open button-down outer-layer role, not a claim that the regular casual shirt is oversized or heavy. Photographic previews reuse the navy base pose, oversized cut, two chest pockets and corduroy surface; only garment masks change, with an approximate check interpretation. Garment-only products are separate reference-conditioned generated approximations. No accessories, personal stars or new dedicated outfit editorials. Held rank zero preserves curation separately from component points."
+        }
+      },
+      "navy-blue-long-sleeve--light-grey-jeans--outer-grey-red-checked-shirt": {
+        "recommendation": {
+          "title": "Soft grey checks / navy blue / light grey jeans",
+          "mood": "everyday",
+          "reason": "Navy deepens the grey checked frame with a cool dark opening; the shirt panels rather than the centre carry the contrast. Light-grey straight jeans repeat the shirt's grey field; near values can flatten the silhouette despite the dark checks. Held at rank zero; not a personal rating.",
+          "score": 0,
+          "status": "held",
+          "principle": "A patterned outer needs a quiet centre and deliberate lower value",
+          "focalPoint": "Grey checks with fine red highlights"
+        },
+        "assessment": {
+          "points": [
+            26,
+            17,
+            15,
+            12,
+            12
+          ],
+          "note": "Navy deepens the grey checked frame with a cool dark opening; the shirt panels rather than the centre carry the contrast. Light-grey straight jeans repeat the shirt's grey field; near values can flatten the silhouette despite the dark checks. The regular-fit grey shirt offers a narrower frame than the oversized inner; actual layering clearance is unknown, so no effortless-fit claim is credited. The smooth exposed centre gives the checks negative space; most inner fabric and sleeves are hidden. Cotton feel is owner-reported, not something a photograph proves.",
+          "version": "valet-fashion-v22-checked-cotton-outers",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led Copilot / gpt-6.1-sol individual five-component editorial judgment, 22 December 2026. Owner supplies twelve commercial views for two explicitly owned cotton garments, independently describes fit and tactile feel. Size unknown; no L inherited. Single-pocket owner descriptions conflict with visible listing pockets; the products intentionally follow the explicit owner descriptions, not an asserted physical inspection. Eight existing smooth crew inners and five current jeans/cargo bottoms belong to the existing open outer edit. Both denims are owner-confirmed straight fit. Oversized inner bulk and clearance under the regular shirt are unverified, not fitted body evidence. Shacket model is the existing open button-down outer-layer role, not a claim that the regular casual shirt is oversized or heavy. Photographic previews reuse the navy base pose, oversized cut, two chest pockets and corduroy surface; only garment masks change, with an approximate check interpretation. Garment-only products are separate reference-conditioned generated approximations. No accessories, personal stars or new dedicated outfit editorials. Held rank zero preserves curation separately from component points."
+        }
+      }
+    }
+  },
+  {
+    "garment": {
+      "id": "red-grey-checked-shacket",
+      "name": "Red/grey checked oversized shacket",
+      "category": "outerwear",
+      "color": "#762e36",
+      "family": "red",
+      "model": "shacket",
+      "texture": "checks",
+      "neckline": "spread",
+      "size": null,
+      "detail": "Red primary with grey, off-white and black checks. Oversized full-sleeve button-down shacket. Owner reports 100% cotton and a slightly rough feel on skin. Owner specifies one chest pocket; commercial references instead show two chest pockets. Generated product follows the owner's single-pocket description; physical pocket layout remains unverified. Size, dimensions, weight and personal fit unknown. Used open and untucked over a smooth tucked crew in this existing outer-layer edit; closed-shirt and standalone hems are outside its supported scope."
+    },
+    "compositions": {
+      "charcoal-tee--blue-jeans--outer-red-grey-checked-shacket": {
+        "recommendation": {
+          "title": "Rough red checks / charcoal / blue jeans",
+          "mood": "statement",
+          "reason": "Charcoal gives the coarse red check a quiet dark centre; it deliberately forgoes a bright chest focal point. Washed-blue straight jeans cool the red and avoid more utility pockets; their actual straight cut, not the wider photographic base, is scored. Held at rank zero; not a personal rating.",
+          "score": 0,
+          "status": "held",
+          "principle": "A patterned outer needs a quiet centre and deliberate lower value",
+          "focalPoint": "The red checked outer"
+        },
+        "assessment": {
+          "points": [
+            24,
+            15,
+            16,
+            11,
+            12
+          ],
+          "note": "Charcoal gives the coarse red check a quiet dark centre; it deliberately forgoes a bright chest focal point. Washed-blue straight jeans cool the red and avoid more utility pockets; their actual straight cut, not the wider photographic base, is scored. The open oversized red outer continues the relaxed inner silhouette, but tuck bulk and length are unknown. The smooth exposed centre gives the checks negative space; most inner fabric and sleeves are hidden. Cotton feel is owner-reported, not something a photograph proves.",
+          "version": "valet-fashion-v22-checked-cotton-outers",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led Copilot / gpt-6.1-sol individual five-component editorial judgment, 22 December 2026. Owner supplies twelve commercial views for two explicitly owned cotton garments, independently describes fit and tactile feel. Size unknown; no L inherited. Single-pocket owner descriptions conflict with visible listing pockets; the products intentionally follow the explicit owner descriptions, not an asserted physical inspection. Eight existing smooth crew inners and five current jeans/cargo bottoms belong to the existing open outer edit. Both denims are owner-confirmed straight fit. Oversized inner bulk and clearance under the regular shirt are unverified, not fitted body evidence. Shacket model is the existing open button-down outer-layer role, not a claim that the regular casual shirt is oversized or heavy. Photographic previews reuse the navy base pose, oversized cut, two chest pockets and corduroy surface; only garment masks change, with an approximate check interpretation. Garment-only products are separate reference-conditioned generated approximations. No accessories, personal stars or new dedicated outfit editorials. Held rank zero preserves curation separately from component points."
+        }
+      },
+      "white-tee--blue-jeans--outer-red-grey-checked-shacket": {
+        "recommendation": {
+          "title": "Rough red checks / white / blue jeans",
+          "mood": "statement",
+          "reason": "Cloud white repeats the pale check and opens a clear centre without adding another coloured accent. Washed-blue straight jeans cool the red and avoid more utility pockets; their actual straight cut, not the wider photographic base, is scored. Held at rank zero; not a personal rating.",
+          "score": 0,
+          "status": "held",
+          "principle": "A patterned outer needs a quiet centre and deliberate lower value",
+          "focalPoint": "The red checked outer"
+        },
+        "assessment": {
+          "points": [
+            27,
+            18,
+            16,
+            12,
+            14
+          ],
+          "note": "Cloud white repeats the pale check and opens a clear centre without adding another coloured accent. Washed-blue straight jeans cool the red and avoid more utility pockets; their actual straight cut, not the wider photographic base, is scored. The open oversized red outer continues the relaxed inner silhouette, but tuck bulk and length are unknown. The smooth exposed centre gives the checks negative space; most inner fabric and sleeves are hidden. Cotton feel is owner-reported, not something a photograph proves.",
+          "version": "valet-fashion-v22-checked-cotton-outers",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led Copilot / gpt-6.1-sol individual five-component editorial judgment, 22 December 2026. Owner supplies twelve commercial views for two explicitly owned cotton garments, independently describes fit and tactile feel. Size unknown; no L inherited. Single-pocket owner descriptions conflict with visible listing pockets; the products intentionally follow the explicit owner descriptions, not an asserted physical inspection. Eight existing smooth crew inners and five current jeans/cargo bottoms belong to the existing open outer edit. Both denims are owner-confirmed straight fit. Oversized inner bulk and clearance under the regular shirt are unverified, not fitted body evidence. Shacket model is the existing open button-down outer-layer role, not a claim that the regular casual shirt is oversized or heavy. Photographic previews reuse the navy base pose, oversized cut, two chest pockets and corduroy surface; only garment masks change, with an approximate check interpretation. Garment-only products are separate reference-conditioned generated approximations. No accessories, personal stars or new dedicated outfit editorials. Held rank zero preserves curation separately from component points."
+        }
+      },
+      "sand-tee--blue-jeans--outer-red-grey-checked-shacket": {
+        "recommendation": {
+          "title": "Rough red checks / sand / blue jeans",
+          "mood": "statement",
+          "reason": "Warm sand softens the red-grey check; beige warmth must remain subordinate to the busier outer. Washed-blue straight jeans cool the red and avoid more utility pockets; their actual straight cut, not the wider photographic base, is scored. Held at rank zero; not a personal rating.",
+          "score": 0,
+          "status": "held",
+          "principle": "A patterned outer needs a quiet centre and deliberate lower value",
+          "focalPoint": "The red checked outer"
+        },
+        "assessment": {
+          "points": [
+            25,
+            17,
+            16,
+            11,
+            13
+          ],
+          "note": "Warm sand softens the red-grey check; beige warmth must remain subordinate to the busier outer. Washed-blue straight jeans cool the red and avoid more utility pockets; their actual straight cut, not the wider photographic base, is scored. The open oversized red outer continues the relaxed inner silhouette, but tuck bulk and length are unknown. The smooth exposed centre gives the checks negative space; most inner fabric and sleeves are hidden. Cotton feel is owner-reported, not something a photograph proves.",
+          "version": "valet-fashion-v22-checked-cotton-outers",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led Copilot / gpt-6.1-sol individual five-component editorial judgment, 22 December 2026. Owner supplies twelve commercial views for two explicitly owned cotton garments, independently describes fit and tactile feel. Size unknown; no L inherited. Single-pocket owner descriptions conflict with visible listing pockets; the products intentionally follow the explicit owner descriptions, not an asserted physical inspection. Eight existing smooth crew inners and five current jeans/cargo bottoms belong to the existing open outer edit. Both denims are owner-confirmed straight fit. Oversized inner bulk and clearance under the regular shirt are unverified, not fitted body evidence. Shacket model is the existing open button-down outer-layer role, not a claim that the regular casual shirt is oversized or heavy. Photographic previews reuse the navy base pose, oversized cut, two chest pockets and corduroy surface; only garment masks change, with an approximate check interpretation. Garment-only products are separate reference-conditioned generated approximations. No accessories, personal stars or new dedicated outfit editorials. Held rank zero preserves curation separately from component points."
+        }
+      },
+      "lilac-tee--blue-jeans--outer-red-grey-checked-shacket": {
+        "recommendation": {
+          "title": "Rough red checks / lilac / blue jeans",
+          "mood": "statement",
+          "reason": "Lilac adds a cool pale centre beside wine red; this is a deliberate extra hue, not an automatically harmonious neutral. Washed-blue straight jeans cool the red and avoid more utility pockets; their actual straight cut, not the wider photographic base, is scored. Held at rank zero; not a personal rating.",
+          "score": 0,
+          "status": "held",
+          "principle": "A patterned outer needs a quiet centre and deliberate lower value",
+          "focalPoint": "The red checked outer"
+        },
+        "assessment": {
+          "points": [
+            23,
+            16,
+            16,
+            10,
+            12
+          ],
+          "note": "Lilac adds a cool pale centre beside wine red; this is a deliberate extra hue, not an automatically harmonious neutral. Washed-blue straight jeans cool the red and avoid more utility pockets; their actual straight cut, not the wider photographic base, is scored. The open oversized red outer continues the relaxed inner silhouette, but tuck bulk and length are unknown. The smooth exposed centre gives the checks negative space; most inner fabric and sleeves are hidden. Cotton feel is owner-reported, not something a photograph proves.",
+          "version": "valet-fashion-v22-checked-cotton-outers",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led Copilot / gpt-6.1-sol individual five-component editorial judgment, 22 December 2026. Owner supplies twelve commercial views for two explicitly owned cotton garments, independently describes fit and tactile feel. Size unknown; no L inherited. Single-pocket owner descriptions conflict with visible listing pockets; the products intentionally follow the explicit owner descriptions, not an asserted physical inspection. Eight existing smooth crew inners and five current jeans/cargo bottoms belong to the existing open outer edit. Both denims are owner-confirmed straight fit. Oversized inner bulk and clearance under the regular shirt are unverified, not fitted body evidence. Shacket model is the existing open button-down outer-layer role, not a claim that the regular casual shirt is oversized or heavy. Photographic previews reuse the navy base pose, oversized cut, two chest pockets and corduroy surface; only garment masks change, with an approximate check interpretation. Garment-only products are separate reference-conditioned generated approximations. No accessories, personal stars or new dedicated outfit editorials. Held rank zero preserves curation separately from component points."
+        }
+      },
+      "red-tee--blue-jeans--outer-red-grey-checked-shacket": {
+        "recommendation": {
+          "title": "Rough red checks / red / blue jeans",
+          "mood": "statement",
+          "reason": "Brick red repeats the outer's warm family but can collapse the opening into a broad red field. Washed-blue straight jeans cool the red and avoid more utility pockets; their actual straight cut, not the wider photographic base, is scored. Held at rank zero; not a personal rating.",
+          "score": 0,
+          "status": "held",
+          "principle": "A patterned outer needs a quiet centre and deliberate lower value",
+          "focalPoint": "The red checked outer"
+        },
+        "assessment": {
+          "points": [
+            22,
+            14,
+            16,
+            10,
+            11
+          ],
+          "note": "Brick red repeats the outer's warm family but can collapse the opening into a broad red field. Washed-blue straight jeans cool the red and avoid more utility pockets; their actual straight cut, not the wider photographic base, is scored. The open oversized red outer continues the relaxed inner silhouette, but tuck bulk and length are unknown. The smooth exposed centre gives the checks negative space; most inner fabric and sleeves are hidden. Cotton feel is owner-reported, not something a photograph proves.",
+          "version": "valet-fashion-v22-checked-cotton-outers",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led Copilot / gpt-6.1-sol individual five-component editorial judgment, 22 December 2026. Owner supplies twelve commercial views for two explicitly owned cotton garments, independently describes fit and tactile feel. Size unknown; no L inherited. Single-pocket owner descriptions conflict with visible listing pockets; the products intentionally follow the explicit owner descriptions, not an asserted physical inspection. Eight existing smooth crew inners and five current jeans/cargo bottoms belong to the existing open outer edit. Both denims are owner-confirmed straight fit. Oversized inner bulk and clearance under the regular shirt are unverified, not fitted body evidence. Shacket model is the existing open button-down outer-layer role, not a claim that the regular casual shirt is oversized or heavy. Photographic previews reuse the navy base pose, oversized cut, two chest pockets and corduroy surface; only garment masks change, with an approximate check interpretation. Garment-only products are separate reference-conditioned generated approximations. No accessories, personal stars or new dedicated outfit editorials. Held rank zero preserves curation separately from component points."
+        }
+      },
+      "light-blue-long-sleeve--blue-jeans--outer-red-grey-checked-shacket": {
+        "recommendation": {
+          "title": "Rough red checks / light blue / blue jeans",
+          "mood": "statement",
+          "reason": "Light blue gives the warm red check a cool pale opening; pale blue must not become a second dominant coloured block. Washed-blue straight jeans cool the red and avoid more utility pockets; their actual straight cut, not the wider photographic base, is scored. Held at rank zero; not a personal rating.",
+          "score": 0,
+          "status": "held",
+          "principle": "A patterned outer needs a quiet centre and deliberate lower value",
+          "focalPoint": "The red checked outer"
+        },
+        "assessment": {
+          "points": [
+            24,
+            17,
+            16,
+            11,
+            12
+          ],
+          "note": "Light blue gives the warm red check a cool pale opening; pale blue must not become a second dominant coloured block. Washed-blue straight jeans cool the red and avoid more utility pockets; their actual straight cut, not the wider photographic base, is scored. The open oversized red outer continues the relaxed inner silhouette, but tuck bulk and length are unknown. The smooth exposed centre gives the checks negative space; most inner fabric and sleeves are hidden. Cotton feel is owner-reported, not something a photograph proves.",
+          "version": "valet-fashion-v22-checked-cotton-outers",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led Copilot / gpt-6.1-sol individual five-component editorial judgment, 22 December 2026. Owner supplies twelve commercial views for two explicitly owned cotton garments, independently describes fit and tactile feel. Size unknown; no L inherited. Single-pocket owner descriptions conflict with visible listing pockets; the products intentionally follow the explicit owner descriptions, not an asserted physical inspection. Eight existing smooth crew inners and five current jeans/cargo bottoms belong to the existing open outer edit. Both denims are owner-confirmed straight fit. Oversized inner bulk and clearance under the regular shirt are unverified, not fitted body evidence. Shacket model is the existing open button-down outer-layer role, not a claim that the regular casual shirt is oversized or heavy. Photographic previews reuse the navy base pose, oversized cut, two chest pockets and corduroy surface; only garment masks change, with an approximate check interpretation. Garment-only products are separate reference-conditioned generated approximations. No accessories, personal stars or new dedicated outfit editorials. Held rank zero preserves curation separately from component points."
+        }
+      },
+      "baby-pink-long-sleeve--blue-jeans--outer-red-grey-checked-shacket": {
+        "recommendation": {
+          "title": "Rough red checks / baby pink / blue jeans",
+          "mood": "statement",
+          "reason": "Baby pink picks up a softer red-family note while keeping a light centre; the result is sweeter and less graphic than white. Washed-blue straight jeans cool the red and avoid more utility pockets; their actual straight cut, not the wider photographic base, is scored. Held at rank zero; not a personal rating.",
+          "score": 0,
+          "status": "held",
+          "principle": "A patterned outer needs a quiet centre and deliberate lower value",
+          "focalPoint": "The red checked outer"
+        },
+        "assessment": {
+          "points": [
+            24,
+            17,
+            16,
+            10,
+            12
+          ],
+          "note": "Baby pink picks up a softer red-family note while keeping a light centre; the result is sweeter and less graphic than white. Washed-blue straight jeans cool the red and avoid more utility pockets; their actual straight cut, not the wider photographic base, is scored. The open oversized red outer continues the relaxed inner silhouette, but tuck bulk and length are unknown. The smooth exposed centre gives the checks negative space; most inner fabric and sleeves are hidden. Cotton feel is owner-reported, not something a photograph proves.",
+          "version": "valet-fashion-v22-checked-cotton-outers",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led Copilot / gpt-6.1-sol individual five-component editorial judgment, 22 December 2026. Owner supplies twelve commercial views for two explicitly owned cotton garments, independently describes fit and tactile feel. Size unknown; no L inherited. Single-pocket owner descriptions conflict with visible listing pockets; the products intentionally follow the explicit owner descriptions, not an asserted physical inspection. Eight existing smooth crew inners and five current jeans/cargo bottoms belong to the existing open outer edit. Both denims are owner-confirmed straight fit. Oversized inner bulk and clearance under the regular shirt are unverified, not fitted body evidence. Shacket model is the existing open button-down outer-layer role, not a claim that the regular casual shirt is oversized or heavy. Photographic previews reuse the navy base pose, oversized cut, two chest pockets and corduroy surface; only garment masks change, with an approximate check interpretation. Garment-only products are separate reference-conditioned generated approximations. No accessories, personal stars or new dedicated outfit editorials. Held rank zero preserves curation separately from component points."
+        }
+      },
+      "navy-blue-long-sleeve--blue-jeans--outer-red-grey-checked-shacket": {
+        "recommendation": {
+          "title": "Rough red checks / navy blue / blue jeans",
+          "mood": "statement",
+          "reason": "Navy makes a quiet cool centre inside the rough wine check; shadow can hide the opening's boundary. Washed-blue straight jeans cool the red and avoid more utility pockets; their actual straight cut, not the wider photographic base, is scored. Held at rank zero; not a personal rating.",
+          "score": 0,
+          "status": "held",
+          "principle": "A patterned outer needs a quiet centre and deliberate lower value",
+          "focalPoint": "The red checked outer"
+        },
+        "assessment": {
+          "points": [
+            23,
+            14,
+            16,
+            11,
+            12
+          ],
+          "note": "Navy makes a quiet cool centre inside the rough wine check; shadow can hide the opening's boundary. Washed-blue straight jeans cool the red and avoid more utility pockets; their actual straight cut, not the wider photographic base, is scored. The open oversized red outer continues the relaxed inner silhouette, but tuck bulk and length are unknown. The smooth exposed centre gives the checks negative space; most inner fabric and sleeves are hidden. Cotton feel is owner-reported, not something a photograph proves.",
+          "version": "valet-fashion-v22-checked-cotton-outers",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led Copilot / gpt-6.1-sol individual five-component editorial judgment, 22 December 2026. Owner supplies twelve commercial views for two explicitly owned cotton garments, independently describes fit and tactile feel. Size unknown; no L inherited. Single-pocket owner descriptions conflict with visible listing pockets; the products intentionally follow the explicit owner descriptions, not an asserted physical inspection. Eight existing smooth crew inners and five current jeans/cargo bottoms belong to the existing open outer edit. Both denims are owner-confirmed straight fit. Oversized inner bulk and clearance under the regular shirt are unverified, not fitted body evidence. Shacket model is the existing open button-down outer-layer role, not a claim that the regular casual shirt is oversized or heavy. Photographic previews reuse the navy base pose, oversized cut, two chest pockets and corduroy surface; only garment masks change, with an approximate check interpretation. Garment-only products are separate reference-conditioned generated approximations. No accessories, personal stars or new dedicated outfit editorials. Held rank zero preserves curation separately from component points."
+        }
+      },
+      "charcoal-tee--black-cargos--outer-red-grey-checked-shacket": {
+        "recommendation": {
+          "title": "Rough red checks / charcoal / black cargos",
+          "mood": "statement",
+          "reason": "Charcoal gives the coarse red check a quiet dark centre; it deliberately forgoes a bright chest focal point. Black straight cargos ground the red checks sharply, but cargo pockets compete with the chest detail. Held at rank zero; not a personal rating.",
+          "score": 0,
+          "status": "held",
+          "principle": "A patterned outer needs a quiet centre and deliberate lower value",
+          "focalPoint": "The red checked outer"
+        },
+        "assessment": {
+          "points": [
+            26,
+            17,
+            17,
+            10,
+            13
+          ],
+          "note": "Charcoal gives the coarse red check a quiet dark centre; it deliberately forgoes a bright chest focal point. Black straight cargos ground the red checks sharply, but cargo pockets compete with the chest detail. The open oversized red outer continues the relaxed inner silhouette, but tuck bulk and length are unknown. The smooth exposed centre gives the checks negative space; most inner fabric and sleeves are hidden. Cotton feel is owner-reported, not something a photograph proves.",
+          "version": "valet-fashion-v22-checked-cotton-outers",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led Copilot / gpt-6.1-sol individual five-component editorial judgment, 22 December 2026. Owner supplies twelve commercial views for two explicitly owned cotton garments, independently describes fit and tactile feel. Size unknown; no L inherited. Single-pocket owner descriptions conflict with visible listing pockets; the products intentionally follow the explicit owner descriptions, not an asserted physical inspection. Eight existing smooth crew inners and five current jeans/cargo bottoms belong to the existing open outer edit. Both denims are owner-confirmed straight fit. Oversized inner bulk and clearance under the regular shirt are unverified, not fitted body evidence. Shacket model is the existing open button-down outer-layer role, not a claim that the regular casual shirt is oversized or heavy. Photographic previews reuse the navy base pose, oversized cut, two chest pockets and corduroy surface; only garment masks change, with an approximate check interpretation. Garment-only products are separate reference-conditioned generated approximations. No accessories, personal stars or new dedicated outfit editorials. Held rank zero preserves curation separately from component points."
+        }
+      },
+      "white-tee--black-cargos--outer-red-grey-checked-shacket": {
+        "recommendation": {
+          "title": "Rough red checks / white / black cargos",
+          "mood": "statement",
+          "reason": "Cloud white repeats the pale check and opens a clear centre without adding another coloured accent. Black straight cargos ground the red checks sharply, but cargo pockets compete with the chest detail. Held at rank zero; not a personal rating.",
+          "score": 0,
+          "status": "held",
+          "principle": "A patterned outer needs a quiet centre and deliberate lower value",
+          "focalPoint": "The red checked outer"
+        },
+        "assessment": {
+          "points": [
+            28,
+            19,
+            17,
+            11,
+            14
+          ],
+          "note": "Cloud white repeats the pale check and opens a clear centre without adding another coloured accent. Black straight cargos ground the red checks sharply, but cargo pockets compete with the chest detail. The open oversized red outer continues the relaxed inner silhouette, but tuck bulk and length are unknown. The smooth exposed centre gives the checks negative space; most inner fabric and sleeves are hidden. Cotton feel is owner-reported, not something a photograph proves.",
+          "version": "valet-fashion-v22-checked-cotton-outers",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led Copilot / gpt-6.1-sol individual five-component editorial judgment, 22 December 2026. Owner supplies twelve commercial views for two explicitly owned cotton garments, independently describes fit and tactile feel. Size unknown; no L inherited. Single-pocket owner descriptions conflict with visible listing pockets; the products intentionally follow the explicit owner descriptions, not an asserted physical inspection. Eight existing smooth crew inners and five current jeans/cargo bottoms belong to the existing open outer edit. Both denims are owner-confirmed straight fit. Oversized inner bulk and clearance under the regular shirt are unverified, not fitted body evidence. Shacket model is the existing open button-down outer-layer role, not a claim that the regular casual shirt is oversized or heavy. Photographic previews reuse the navy base pose, oversized cut, two chest pockets and corduroy surface; only garment masks change, with an approximate check interpretation. Garment-only products are separate reference-conditioned generated approximations. No accessories, personal stars or new dedicated outfit editorials. Held rank zero preserves curation separately from component points."
+        }
+      },
+      "sand-tee--black-cargos--outer-red-grey-checked-shacket": {
+        "recommendation": {
+          "title": "Rough red checks / sand / black cargos",
+          "mood": "statement",
+          "reason": "Warm sand softens the red-grey check; beige warmth must remain subordinate to the busier outer. Black straight cargos ground the red checks sharply, but cargo pockets compete with the chest detail. Held at rank zero; not a personal rating.",
+          "score": 0,
+          "status": "held",
+          "principle": "A patterned outer needs a quiet centre and deliberate lower value",
+          "focalPoint": "The red checked outer"
+        },
+        "assessment": {
+          "points": [
+            26,
+            18,
+            17,
+            10,
+            13
+          ],
+          "note": "Warm sand softens the red-grey check; beige warmth must remain subordinate to the busier outer. Black straight cargos ground the red checks sharply, but cargo pockets compete with the chest detail. The open oversized red outer continues the relaxed inner silhouette, but tuck bulk and length are unknown. The smooth exposed centre gives the checks negative space; most inner fabric and sleeves are hidden. Cotton feel is owner-reported, not something a photograph proves.",
+          "version": "valet-fashion-v22-checked-cotton-outers",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led Copilot / gpt-6.1-sol individual five-component editorial judgment, 22 December 2026. Owner supplies twelve commercial views for two explicitly owned cotton garments, independently describes fit and tactile feel. Size unknown; no L inherited. Single-pocket owner descriptions conflict with visible listing pockets; the products intentionally follow the explicit owner descriptions, not an asserted physical inspection. Eight existing smooth crew inners and five current jeans/cargo bottoms belong to the existing open outer edit. Both denims are owner-confirmed straight fit. Oversized inner bulk and clearance under the regular shirt are unverified, not fitted body evidence. Shacket model is the existing open button-down outer-layer role, not a claim that the regular casual shirt is oversized or heavy. Photographic previews reuse the navy base pose, oversized cut, two chest pockets and corduroy surface; only garment masks change, with an approximate check interpretation. Garment-only products are separate reference-conditioned generated approximations. No accessories, personal stars or new dedicated outfit editorials. Held rank zero preserves curation separately from component points."
+        }
+      },
+      "lilac-tee--black-cargos--outer-red-grey-checked-shacket": {
+        "recommendation": {
+          "title": "Rough red checks / lilac / black cargos",
+          "mood": "statement",
+          "reason": "Lilac adds a cool pale centre beside wine red; this is a deliberate extra hue, not an automatically harmonious neutral. Black straight cargos ground the red checks sharply, but cargo pockets compete with the chest detail. Held at rank zero; not a personal rating.",
+          "score": 0,
+          "status": "held",
+          "principle": "A patterned outer needs a quiet centre and deliberate lower value",
+          "focalPoint": "The red checked outer"
+        },
+        "assessment": {
+          "points": [
+            25,
+            18,
+            17,
+            10,
+            13
+          ],
+          "note": "Lilac adds a cool pale centre beside wine red; this is a deliberate extra hue, not an automatically harmonious neutral. Black straight cargos ground the red checks sharply, but cargo pockets compete with the chest detail. The open oversized red outer continues the relaxed inner silhouette, but tuck bulk and length are unknown. The smooth exposed centre gives the checks negative space; most inner fabric and sleeves are hidden. Cotton feel is owner-reported, not something a photograph proves.",
+          "version": "valet-fashion-v22-checked-cotton-outers",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led Copilot / gpt-6.1-sol individual five-component editorial judgment, 22 December 2026. Owner supplies twelve commercial views for two explicitly owned cotton garments, independently describes fit and tactile feel. Size unknown; no L inherited. Single-pocket owner descriptions conflict with visible listing pockets; the products intentionally follow the explicit owner descriptions, not an asserted physical inspection. Eight existing smooth crew inners and five current jeans/cargo bottoms belong to the existing open outer edit. Both denims are owner-confirmed straight fit. Oversized inner bulk and clearance under the regular shirt are unverified, not fitted body evidence. Shacket model is the existing open button-down outer-layer role, not a claim that the regular casual shirt is oversized or heavy. Photographic previews reuse the navy base pose, oversized cut, two chest pockets and corduroy surface; only garment masks change, with an approximate check interpretation. Garment-only products are separate reference-conditioned generated approximations. No accessories, personal stars or new dedicated outfit editorials. Held rank zero preserves curation separately from component points."
+        }
+      },
+      "red-tee--black-cargos--outer-red-grey-checked-shacket": {
+        "recommendation": {
+          "title": "Rough red checks / red / black cargos",
+          "mood": "statement",
+          "reason": "Brick red repeats the outer's warm family but can collapse the opening into a broad red field. Black straight cargos ground the red checks sharply, but cargo pockets compete with the chest detail. Held at rank zero; not a personal rating.",
+          "score": 0,
+          "status": "held",
+          "principle": "A patterned outer needs a quiet centre and deliberate lower value",
+          "focalPoint": "The red checked outer"
+        },
+        "assessment": {
+          "points": [
+            24,
+            16,
+            17,
+            9,
+            12
+          ],
+          "note": "Brick red repeats the outer's warm family but can collapse the opening into a broad red field. Black straight cargos ground the red checks sharply, but cargo pockets compete with the chest detail. The open oversized red outer continues the relaxed inner silhouette, but tuck bulk and length are unknown. The smooth exposed centre gives the checks negative space; most inner fabric and sleeves are hidden. Cotton feel is owner-reported, not something a photograph proves.",
+          "version": "valet-fashion-v22-checked-cotton-outers",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led Copilot / gpt-6.1-sol individual five-component editorial judgment, 22 December 2026. Owner supplies twelve commercial views for two explicitly owned cotton garments, independently describes fit and tactile feel. Size unknown; no L inherited. Single-pocket owner descriptions conflict with visible listing pockets; the products intentionally follow the explicit owner descriptions, not an asserted physical inspection. Eight existing smooth crew inners and five current jeans/cargo bottoms belong to the existing open outer edit. Both denims are owner-confirmed straight fit. Oversized inner bulk and clearance under the regular shirt are unverified, not fitted body evidence. Shacket model is the existing open button-down outer-layer role, not a claim that the regular casual shirt is oversized or heavy. Photographic previews reuse the navy base pose, oversized cut, two chest pockets and corduroy surface; only garment masks change, with an approximate check interpretation. Garment-only products are separate reference-conditioned generated approximations. No accessories, personal stars or new dedicated outfit editorials. Held rank zero preserves curation separately from component points."
+        }
+      },
+      "light-blue-long-sleeve--black-cargos--outer-red-grey-checked-shacket": {
+        "recommendation": {
+          "title": "Rough red checks / light blue / black cargos",
+          "mood": "statement",
+          "reason": "Light blue gives the warm red check a cool pale opening; pale blue must not become a second dominant coloured block. Black straight cargos ground the red checks sharply, but cargo pockets compete with the chest detail. Held at rank zero; not a personal rating.",
+          "score": 0,
+          "status": "held",
+          "principle": "A patterned outer needs a quiet centre and deliberate lower value",
+          "focalPoint": "The red checked outer"
+        },
+        "assessment": {
+          "points": [
+            26,
+            18,
+            17,
+            10,
+            13
+          ],
+          "note": "Light blue gives the warm red check a cool pale opening; pale blue must not become a second dominant coloured block. Black straight cargos ground the red checks sharply, but cargo pockets compete with the chest detail. The open oversized red outer continues the relaxed inner silhouette, but tuck bulk and length are unknown. The smooth exposed centre gives the checks negative space; most inner fabric and sleeves are hidden. Cotton feel is owner-reported, not something a photograph proves.",
+          "version": "valet-fashion-v22-checked-cotton-outers",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led Copilot / gpt-6.1-sol individual five-component editorial judgment, 22 December 2026. Owner supplies twelve commercial views for two explicitly owned cotton garments, independently describes fit and tactile feel. Size unknown; no L inherited. Single-pocket owner descriptions conflict with visible listing pockets; the products intentionally follow the explicit owner descriptions, not an asserted physical inspection. Eight existing smooth crew inners and five current jeans/cargo bottoms belong to the existing open outer edit. Both denims are owner-confirmed straight fit. Oversized inner bulk and clearance under the regular shirt are unverified, not fitted body evidence. Shacket model is the existing open button-down outer-layer role, not a claim that the regular casual shirt is oversized or heavy. Photographic previews reuse the navy base pose, oversized cut, two chest pockets and corduroy surface; only garment masks change, with an approximate check interpretation. Garment-only products are separate reference-conditioned generated approximations. No accessories, personal stars or new dedicated outfit editorials. Held rank zero preserves curation separately from component points."
+        }
+      },
+      "baby-pink-long-sleeve--black-cargos--outer-red-grey-checked-shacket": {
+        "recommendation": {
+          "title": "Rough red checks / baby pink / black cargos",
+          "mood": "statement",
+          "reason": "Baby pink picks up a softer red-family note while keeping a light centre; the result is sweeter and less graphic than white. Black straight cargos ground the red checks sharply, but cargo pockets compete with the chest detail. Held at rank zero; not a personal rating.",
+          "score": 0,
+          "status": "held",
+          "principle": "A patterned outer needs a quiet centre and deliberate lower value",
+          "focalPoint": "The red checked outer"
+        },
+        "assessment": {
+          "points": [
+            26,
+            18,
+            17,
+            10,
+            13
+          ],
+          "note": "Baby pink picks up a softer red-family note while keeping a light centre; the result is sweeter and less graphic than white. Black straight cargos ground the red checks sharply, but cargo pockets compete with the chest detail. The open oversized red outer continues the relaxed inner silhouette, but tuck bulk and length are unknown. The smooth exposed centre gives the checks negative space; most inner fabric and sleeves are hidden. Cotton feel is owner-reported, not something a photograph proves.",
+          "version": "valet-fashion-v22-checked-cotton-outers",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led Copilot / gpt-6.1-sol individual five-component editorial judgment, 22 December 2026. Owner supplies twelve commercial views for two explicitly owned cotton garments, independently describes fit and tactile feel. Size unknown; no L inherited. Single-pocket owner descriptions conflict with visible listing pockets; the products intentionally follow the explicit owner descriptions, not an asserted physical inspection. Eight existing smooth crew inners and five current jeans/cargo bottoms belong to the existing open outer edit. Both denims are owner-confirmed straight fit. Oversized inner bulk and clearance under the regular shirt are unverified, not fitted body evidence. Shacket model is the existing open button-down outer-layer role, not a claim that the regular casual shirt is oversized or heavy. Photographic previews reuse the navy base pose, oversized cut, two chest pockets and corduroy surface; only garment masks change, with an approximate check interpretation. Garment-only products are separate reference-conditioned generated approximations. No accessories, personal stars or new dedicated outfit editorials. Held rank zero preserves curation separately from component points."
+        }
+      },
+      "navy-blue-long-sleeve--black-cargos--outer-red-grey-checked-shacket": {
+        "recommendation": {
+          "title": "Rough red checks / navy blue / black cargos",
+          "mood": "statement",
+          "reason": "Navy makes a quiet cool centre inside the rough wine check; shadow can hide the opening's boundary. Black straight cargos ground the red checks sharply, but cargo pockets compete with the chest detail. Held at rank zero; not a personal rating.",
+          "score": 0,
+          "status": "held",
+          "principle": "A patterned outer needs a quiet centre and deliberate lower value",
+          "focalPoint": "The red checked outer"
+        },
+        "assessment": {
+          "points": [
+            25,
+            16,
+            17,
+            10,
+            13
+          ],
+          "note": "Navy makes a quiet cool centre inside the rough wine check; shadow can hide the opening's boundary. Black straight cargos ground the red checks sharply, but cargo pockets compete with the chest detail. The open oversized red outer continues the relaxed inner silhouette, but tuck bulk and length are unknown. The smooth exposed centre gives the checks negative space; most inner fabric and sleeves are hidden. Cotton feel is owner-reported, not something a photograph proves.",
+          "version": "valet-fashion-v22-checked-cotton-outers",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led Copilot / gpt-6.1-sol individual five-component editorial judgment, 22 December 2026. Owner supplies twelve commercial views for two explicitly owned cotton garments, independently describes fit and tactile feel. Size unknown; no L inherited. Single-pocket owner descriptions conflict with visible listing pockets; the products intentionally follow the explicit owner descriptions, not an asserted physical inspection. Eight existing smooth crew inners and five current jeans/cargo bottoms belong to the existing open outer edit. Both denims are owner-confirmed straight fit. Oversized inner bulk and clearance under the regular shirt are unverified, not fitted body evidence. Shacket model is the existing open button-down outer-layer role, not a claim that the regular casual shirt is oversized or heavy. Photographic previews reuse the navy base pose, oversized cut, two chest pockets and corduroy surface; only garment masks change, with an approximate check interpretation. Garment-only products are separate reference-conditioned generated approximations. No accessories, personal stars or new dedicated outfit editorials. Held rank zero preserves curation separately from component points."
+        }
+      },
+      "charcoal-tee--deep-charcoal-cargos--outer-red-grey-checked-shacket": {
+        "recommendation": {
+          "title": "Rough red checks / charcoal / deep charcoal cargos",
+          "mood": "statement",
+          "reason": "Charcoal gives the coarse red check a quiet dark centre; it deliberately forgoes a bright chest focal point. Deep-charcoal straight cargos echo the grey check for quieter grounding; utility pockets still add visual activity. Held at rank zero; not a personal rating.",
+          "score": 0,
+          "status": "held",
+          "principle": "A patterned outer needs a quiet centre and deliberate lower value",
+          "focalPoint": "The red checked outer"
+        },
+        "assessment": {
+          "points": [
+            25,
+            15,
+            17,
+            10,
+            12
+          ],
+          "note": "Charcoal gives the coarse red check a quiet dark centre; it deliberately forgoes a bright chest focal point. Deep-charcoal straight cargos echo the grey check for quieter grounding; utility pockets still add visual activity. The open oversized red outer continues the relaxed inner silhouette, but tuck bulk and length are unknown. The smooth exposed centre gives the checks negative space; most inner fabric and sleeves are hidden. Cotton feel is owner-reported, not something a photograph proves.",
+          "version": "valet-fashion-v22-checked-cotton-outers",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led Copilot / gpt-6.1-sol individual five-component editorial judgment, 22 December 2026. Owner supplies twelve commercial views for two explicitly owned cotton garments, independently describes fit and tactile feel. Size unknown; no L inherited. Single-pocket owner descriptions conflict with visible listing pockets; the products intentionally follow the explicit owner descriptions, not an asserted physical inspection. Eight existing smooth crew inners and five current jeans/cargo bottoms belong to the existing open outer edit. Both denims are owner-confirmed straight fit. Oversized inner bulk and clearance under the regular shirt are unverified, not fitted body evidence. Shacket model is the existing open button-down outer-layer role, not a claim that the regular casual shirt is oversized or heavy. Photographic previews reuse the navy base pose, oversized cut, two chest pockets and corduroy surface; only garment masks change, with an approximate check interpretation. Garment-only products are separate reference-conditioned generated approximations. No accessories, personal stars or new dedicated outfit editorials. Held rank zero preserves curation separately from component points."
+        }
+      },
+      "white-tee--deep-charcoal-cargos--outer-red-grey-checked-shacket": {
+        "recommendation": {
+          "title": "Rough red checks / white / deep charcoal cargos",
+          "mood": "statement",
+          "reason": "Cloud white repeats the pale check and opens a clear centre without adding another coloured accent. Deep-charcoal straight cargos echo the grey check for quieter grounding; utility pockets still add visual activity. Held at rank zero; not a personal rating.",
+          "score": 0,
+          "status": "held",
+          "principle": "A patterned outer needs a quiet centre and deliberate lower value",
+          "focalPoint": "The red checked outer"
+        },
+        "assessment": {
+          "points": [
+            27,
+            18,
+            17,
+            11,
+            14
+          ],
+          "note": "Cloud white repeats the pale check and opens a clear centre without adding another coloured accent. Deep-charcoal straight cargos echo the grey check for quieter grounding; utility pockets still add visual activity. The open oversized red outer continues the relaxed inner silhouette, but tuck bulk and length are unknown. The smooth exposed centre gives the checks negative space; most inner fabric and sleeves are hidden. Cotton feel is owner-reported, not something a photograph proves.",
+          "version": "valet-fashion-v22-checked-cotton-outers",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led Copilot / gpt-6.1-sol individual five-component editorial judgment, 22 December 2026. Owner supplies twelve commercial views for two explicitly owned cotton garments, independently describes fit and tactile feel. Size unknown; no L inherited. Single-pocket owner descriptions conflict with visible listing pockets; the products intentionally follow the explicit owner descriptions, not an asserted physical inspection. Eight existing smooth crew inners and five current jeans/cargo bottoms belong to the existing open outer edit. Both denims are owner-confirmed straight fit. Oversized inner bulk and clearance under the regular shirt are unverified, not fitted body evidence. Shacket model is the existing open button-down outer-layer role, not a claim that the regular casual shirt is oversized or heavy. Photographic previews reuse the navy base pose, oversized cut, two chest pockets and corduroy surface; only garment masks change, with an approximate check interpretation. Garment-only products are separate reference-conditioned generated approximations. No accessories, personal stars or new dedicated outfit editorials. Held rank zero preserves curation separately from component points."
+        }
+      },
+      "sand-tee--deep-charcoal-cargos--outer-red-grey-checked-shacket": {
+        "recommendation": {
+          "title": "Rough red checks / sand / deep charcoal cargos",
+          "mood": "statement",
+          "reason": "Warm sand softens the red-grey check; beige warmth must remain subordinate to the busier outer. Deep-charcoal straight cargos echo the grey check for quieter grounding; utility pockets still add visual activity. Held at rank zero; not a personal rating.",
+          "score": 0,
+          "status": "held",
+          "principle": "A patterned outer needs a quiet centre and deliberate lower value",
+          "focalPoint": "The red checked outer"
+        },
+        "assessment": {
+          "points": [
+            25,
+            17,
+            17,
+            10,
+            12
+          ],
+          "note": "Warm sand softens the red-grey check; beige warmth must remain subordinate to the busier outer. Deep-charcoal straight cargos echo the grey check for quieter grounding; utility pockets still add visual activity. The open oversized red outer continues the relaxed inner silhouette, but tuck bulk and length are unknown. The smooth exposed centre gives the checks negative space; most inner fabric and sleeves are hidden. Cotton feel is owner-reported, not something a photograph proves.",
+          "version": "valet-fashion-v22-checked-cotton-outers",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led Copilot / gpt-6.1-sol individual five-component editorial judgment, 22 December 2026. Owner supplies twelve commercial views for two explicitly owned cotton garments, independently describes fit and tactile feel. Size unknown; no L inherited. Single-pocket owner descriptions conflict with visible listing pockets; the products intentionally follow the explicit owner descriptions, not an asserted physical inspection. Eight existing smooth crew inners and five current jeans/cargo bottoms belong to the existing open outer edit. Both denims are owner-confirmed straight fit. Oversized inner bulk and clearance under the regular shirt are unverified, not fitted body evidence. Shacket model is the existing open button-down outer-layer role, not a claim that the regular casual shirt is oversized or heavy. Photographic previews reuse the navy base pose, oversized cut, two chest pockets and corduroy surface; only garment masks change, with an approximate check interpretation. Garment-only products are separate reference-conditioned generated approximations. No accessories, personal stars or new dedicated outfit editorials. Held rank zero preserves curation separately from component points."
+        }
+      },
+      "lilac-tee--deep-charcoal-cargos--outer-red-grey-checked-shacket": {
+        "recommendation": {
+          "title": "Rough red checks / lilac / deep charcoal cargos",
+          "mood": "statement",
+          "reason": "Lilac adds a cool pale centre beside wine red; this is a deliberate extra hue, not an automatically harmonious neutral. Deep-charcoal straight cargos echo the grey check for quieter grounding; utility pockets still add visual activity. Held at rank zero; not a personal rating.",
+          "score": 0,
+          "status": "held",
+          "principle": "A patterned outer needs a quiet centre and deliberate lower value",
+          "focalPoint": "The red checked outer"
+        },
+        "assessment": {
+          "points": [
+            24,
+            17,
+            17,
+            10,
+            12
+          ],
+          "note": "Lilac adds a cool pale centre beside wine red; this is a deliberate extra hue, not an automatically harmonious neutral. Deep-charcoal straight cargos echo the grey check for quieter grounding; utility pockets still add visual activity. The open oversized red outer continues the relaxed inner silhouette, but tuck bulk and length are unknown. The smooth exposed centre gives the checks negative space; most inner fabric and sleeves are hidden. Cotton feel is owner-reported, not something a photograph proves.",
+          "version": "valet-fashion-v22-checked-cotton-outers",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led Copilot / gpt-6.1-sol individual five-component editorial judgment, 22 December 2026. Owner supplies twelve commercial views for two explicitly owned cotton garments, independently describes fit and tactile feel. Size unknown; no L inherited. Single-pocket owner descriptions conflict with visible listing pockets; the products intentionally follow the explicit owner descriptions, not an asserted physical inspection. Eight existing smooth crew inners and five current jeans/cargo bottoms belong to the existing open outer edit. Both denims are owner-confirmed straight fit. Oversized inner bulk and clearance under the regular shirt are unverified, not fitted body evidence. Shacket model is the existing open button-down outer-layer role, not a claim that the regular casual shirt is oversized or heavy. Photographic previews reuse the navy base pose, oversized cut, two chest pockets and corduroy surface; only garment masks change, with an approximate check interpretation. Garment-only products are separate reference-conditioned generated approximations. No accessories, personal stars or new dedicated outfit editorials. Held rank zero preserves curation separately from component points."
+        }
+      },
+      "red-tee--deep-charcoal-cargos--outer-red-grey-checked-shacket": {
+        "recommendation": {
+          "title": "Rough red checks / red / deep charcoal cargos",
+          "mood": "statement",
+          "reason": "Brick red repeats the outer's warm family but can collapse the opening into a broad red field. Deep-charcoal straight cargos echo the grey check for quieter grounding; utility pockets still add visual activity. Held at rank zero; not a personal rating.",
+          "score": 0,
+          "status": "held",
+          "principle": "A patterned outer needs a quiet centre and deliberate lower value",
+          "focalPoint": "The red checked outer"
+        },
+        "assessment": {
+          "points": [
+            23,
+            15,
+            17,
+            9,
+            11
+          ],
+          "note": "Brick red repeats the outer's warm family but can collapse the opening into a broad red field. Deep-charcoal straight cargos echo the grey check for quieter grounding; utility pockets still add visual activity. The open oversized red outer continues the relaxed inner silhouette, but tuck bulk and length are unknown. The smooth exposed centre gives the checks negative space; most inner fabric and sleeves are hidden. Cotton feel is owner-reported, not something a photograph proves.",
+          "version": "valet-fashion-v22-checked-cotton-outers",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led Copilot / gpt-6.1-sol individual five-component editorial judgment, 22 December 2026. Owner supplies twelve commercial views for two explicitly owned cotton garments, independently describes fit and tactile feel. Size unknown; no L inherited. Single-pocket owner descriptions conflict with visible listing pockets; the products intentionally follow the explicit owner descriptions, not an asserted physical inspection. Eight existing smooth crew inners and five current jeans/cargo bottoms belong to the existing open outer edit. Both denims are owner-confirmed straight fit. Oversized inner bulk and clearance under the regular shirt are unverified, not fitted body evidence. Shacket model is the existing open button-down outer-layer role, not a claim that the regular casual shirt is oversized or heavy. Photographic previews reuse the navy base pose, oversized cut, two chest pockets and corduroy surface; only garment masks change, with an approximate check interpretation. Garment-only products are separate reference-conditioned generated approximations. No accessories, personal stars or new dedicated outfit editorials. Held rank zero preserves curation separately from component points."
+        }
+      },
+      "light-blue-long-sleeve--deep-charcoal-cargos--outer-red-grey-checked-shacket": {
+        "recommendation": {
+          "title": "Rough red checks / light blue / deep charcoal cargos",
+          "mood": "statement",
+          "reason": "Light blue gives the warm red check a cool pale opening; pale blue must not become a second dominant coloured block. Deep-charcoal straight cargos echo the grey check for quieter grounding; utility pockets still add visual activity. Held at rank zero; not a personal rating.",
+          "score": 0,
+          "status": "held",
+          "principle": "A patterned outer needs a quiet centre and deliberate lower value",
+          "focalPoint": "The red checked outer"
+        },
+        "assessment": {
+          "points": [
+            25,
+            17,
+            17,
+            10,
+            12
+          ],
+          "note": "Light blue gives the warm red check a cool pale opening; pale blue must not become a second dominant coloured block. Deep-charcoal straight cargos echo the grey check for quieter grounding; utility pockets still add visual activity. The open oversized red outer continues the relaxed inner silhouette, but tuck bulk and length are unknown. The smooth exposed centre gives the checks negative space; most inner fabric and sleeves are hidden. Cotton feel is owner-reported, not something a photograph proves.",
+          "version": "valet-fashion-v22-checked-cotton-outers",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led Copilot / gpt-6.1-sol individual five-component editorial judgment, 22 December 2026. Owner supplies twelve commercial views for two explicitly owned cotton garments, independently describes fit and tactile feel. Size unknown; no L inherited. Single-pocket owner descriptions conflict with visible listing pockets; the products intentionally follow the explicit owner descriptions, not an asserted physical inspection. Eight existing smooth crew inners and five current jeans/cargo bottoms belong to the existing open outer edit. Both denims are owner-confirmed straight fit. Oversized inner bulk and clearance under the regular shirt are unverified, not fitted body evidence. Shacket model is the existing open button-down outer-layer role, not a claim that the regular casual shirt is oversized or heavy. Photographic previews reuse the navy base pose, oversized cut, two chest pockets and corduroy surface; only garment masks change, with an approximate check interpretation. Garment-only products are separate reference-conditioned generated approximations. No accessories, personal stars or new dedicated outfit editorials. Held rank zero preserves curation separately from component points."
+        }
+      },
+      "baby-pink-long-sleeve--deep-charcoal-cargos--outer-red-grey-checked-shacket": {
+        "recommendation": {
+          "title": "Rough red checks / baby pink / deep charcoal cargos",
+          "mood": "statement",
+          "reason": "Baby pink picks up a softer red-family note while keeping a light centre; the result is sweeter and less graphic than white. Deep-charcoal straight cargos echo the grey check for quieter grounding; utility pockets still add visual activity. Held at rank zero; not a personal rating.",
+          "score": 0,
+          "status": "held",
+          "principle": "A patterned outer needs a quiet centre and deliberate lower value",
+          "focalPoint": "The red checked outer"
+        },
+        "assessment": {
+          "points": [
+            25,
+            17,
+            17,
+            10,
+            12
+          ],
+          "note": "Baby pink picks up a softer red-family note while keeping a light centre; the result is sweeter and less graphic than white. Deep-charcoal straight cargos echo the grey check for quieter grounding; utility pockets still add visual activity. The open oversized red outer continues the relaxed inner silhouette, but tuck bulk and length are unknown. The smooth exposed centre gives the checks negative space; most inner fabric and sleeves are hidden. Cotton feel is owner-reported, not something a photograph proves.",
+          "version": "valet-fashion-v22-checked-cotton-outers",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led Copilot / gpt-6.1-sol individual five-component editorial judgment, 22 December 2026. Owner supplies twelve commercial views for two explicitly owned cotton garments, independently describes fit and tactile feel. Size unknown; no L inherited. Single-pocket owner descriptions conflict with visible listing pockets; the products intentionally follow the explicit owner descriptions, not an asserted physical inspection. Eight existing smooth crew inners and five current jeans/cargo bottoms belong to the existing open outer edit. Both denims are owner-confirmed straight fit. Oversized inner bulk and clearance under the regular shirt are unverified, not fitted body evidence. Shacket model is the existing open button-down outer-layer role, not a claim that the regular casual shirt is oversized or heavy. Photographic previews reuse the navy base pose, oversized cut, two chest pockets and corduroy surface; only garment masks change, with an approximate check interpretation. Garment-only products are separate reference-conditioned generated approximations. No accessories, personal stars or new dedicated outfit editorials. Held rank zero preserves curation separately from component points."
+        }
+      },
+      "navy-blue-long-sleeve--deep-charcoal-cargos--outer-red-grey-checked-shacket": {
+        "recommendation": {
+          "title": "Rough red checks / navy blue / deep charcoal cargos",
+          "mood": "statement",
+          "reason": "Navy makes a quiet cool centre inside the rough wine check; shadow can hide the opening's boundary. Deep-charcoal straight cargos echo the grey check for quieter grounding; utility pockets still add visual activity. Held at rank zero; not a personal rating.",
+          "score": 0,
+          "status": "held",
+          "principle": "A patterned outer needs a quiet centre and deliberate lower value",
+          "focalPoint": "The red checked outer"
+        },
+        "assessment": {
+          "points": [
+            24,
+            15,
+            17,
+            10,
+            12
+          ],
+          "note": "Navy makes a quiet cool centre inside the rough wine check; shadow can hide the opening's boundary. Deep-charcoal straight cargos echo the grey check for quieter grounding; utility pockets still add visual activity. The open oversized red outer continues the relaxed inner silhouette, but tuck bulk and length are unknown. The smooth exposed centre gives the checks negative space; most inner fabric and sleeves are hidden. Cotton feel is owner-reported, not something a photograph proves.",
+          "version": "valet-fashion-v22-checked-cotton-outers",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led Copilot / gpt-6.1-sol individual five-component editorial judgment, 22 December 2026. Owner supplies twelve commercial views for two explicitly owned cotton garments, independently describes fit and tactile feel. Size unknown; no L inherited. Single-pocket owner descriptions conflict with visible listing pockets; the products intentionally follow the explicit owner descriptions, not an asserted physical inspection. Eight existing smooth crew inners and five current jeans/cargo bottoms belong to the existing open outer edit. Both denims are owner-confirmed straight fit. Oversized inner bulk and clearance under the regular shirt are unverified, not fitted body evidence. Shacket model is the existing open button-down outer-layer role, not a claim that the regular casual shirt is oversized or heavy. Photographic previews reuse the navy base pose, oversized cut, two chest pockets and corduroy surface; only garment masks change, with an approximate check interpretation. Garment-only products are separate reference-conditioned generated approximations. No accessories, personal stars or new dedicated outfit editorials. Held rank zero preserves curation separately from component points."
+        }
+      },
+      "charcoal-tee--olive-cargos--outer-red-grey-checked-shacket": {
+        "recommendation": {
+          "title": "Rough red checks / charcoal / olive cargos",
+          "mood": "statement",
+          "reason": "Charcoal gives the coarse red check a quiet dark centre; it deliberately forgoes a bright chest focal point. Olive cargos add a muted green counter-colour to the red outer; check density and approximate cargo construction make this the busiest option. Held at rank zero; not a personal rating.",
+          "score": 0,
+          "status": "held",
+          "principle": "A patterned outer needs a quiet centre and deliberate lower value",
+          "focalPoint": "The red checked outer"
+        },
+        "assessment": {
+          "points": [
+            22,
+            14,
+            15,
+            9,
+            11
+          ],
+          "note": "Charcoal gives the coarse red check a quiet dark centre; it deliberately forgoes a bright chest focal point. Olive cargos add a muted green counter-colour to the red outer; check density and approximate cargo construction make this the busiest option. The open oversized red outer continues the relaxed inner silhouette, but tuck bulk and length are unknown. The smooth exposed centre gives the checks negative space; most inner fabric and sleeves are hidden. Cotton feel is owner-reported, not something a photograph proves.",
+          "version": "valet-fashion-v22-checked-cotton-outers",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led Copilot / gpt-6.1-sol individual five-component editorial judgment, 22 December 2026. Owner supplies twelve commercial views for two explicitly owned cotton garments, independently describes fit and tactile feel. Size unknown; no L inherited. Single-pocket owner descriptions conflict with visible listing pockets; the products intentionally follow the explicit owner descriptions, not an asserted physical inspection. Eight existing smooth crew inners and five current jeans/cargo bottoms belong to the existing open outer edit. Both denims are owner-confirmed straight fit. Oversized inner bulk and clearance under the regular shirt are unverified, not fitted body evidence. Shacket model is the existing open button-down outer-layer role, not a claim that the regular casual shirt is oversized or heavy. Photographic previews reuse the navy base pose, oversized cut, two chest pockets and corduroy surface; only garment masks change, with an approximate check interpretation. Garment-only products are separate reference-conditioned generated approximations. No accessories, personal stars or new dedicated outfit editorials. Held rank zero preserves curation separately from component points."
+        }
+      },
+      "white-tee--olive-cargos--outer-red-grey-checked-shacket": {
+        "recommendation": {
+          "title": "Rough red checks / white / olive cargos",
+          "mood": "statement",
+          "reason": "Cloud white repeats the pale check and opens a clear centre without adding another coloured accent. Olive cargos add a muted green counter-colour to the red outer; check density and approximate cargo construction make this the busiest option. Held at rank zero; not a personal rating.",
+          "score": 0,
+          "status": "held",
+          "principle": "A patterned outer needs a quiet centre and deliberate lower value",
+          "focalPoint": "The red checked outer"
+        },
+        "assessment": {
+          "points": [
+            24,
+            17,
+            15,
+            10,
+            12
+          ],
+          "note": "Cloud white repeats the pale check and opens a clear centre without adding another coloured accent. Olive cargos add a muted green counter-colour to the red outer; check density and approximate cargo construction make this the busiest option. The open oversized red outer continues the relaxed inner silhouette, but tuck bulk and length are unknown. The smooth exposed centre gives the checks negative space; most inner fabric and sleeves are hidden. Cotton feel is owner-reported, not something a photograph proves.",
+          "version": "valet-fashion-v22-checked-cotton-outers",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led Copilot / gpt-6.1-sol individual five-component editorial judgment, 22 December 2026. Owner supplies twelve commercial views for two explicitly owned cotton garments, independently describes fit and tactile feel. Size unknown; no L inherited. Single-pocket owner descriptions conflict with visible listing pockets; the products intentionally follow the explicit owner descriptions, not an asserted physical inspection. Eight existing smooth crew inners and five current jeans/cargo bottoms belong to the existing open outer edit. Both denims are owner-confirmed straight fit. Oversized inner bulk and clearance under the regular shirt are unverified, not fitted body evidence. Shacket model is the existing open button-down outer-layer role, not a claim that the regular casual shirt is oversized or heavy. Photographic previews reuse the navy base pose, oversized cut, two chest pockets and corduroy surface; only garment masks change, with an approximate check interpretation. Garment-only products are separate reference-conditioned generated approximations. No accessories, personal stars or new dedicated outfit editorials. Held rank zero preserves curation separately from component points."
+        }
+      },
+      "sand-tee--olive-cargos--outer-red-grey-checked-shacket": {
+        "recommendation": {
+          "title": "Rough red checks / sand / olive cargos",
+          "mood": "statement",
+          "reason": "Warm sand softens the red-grey check; beige warmth must remain subordinate to the busier outer. Olive cargos add a muted green counter-colour to the red outer; check density and approximate cargo construction make this the busiest option. Held at rank zero; not a personal rating.",
+          "score": 0,
+          "status": "held",
+          "principle": "A patterned outer needs a quiet centre and deliberate lower value",
+          "focalPoint": "The red checked outer"
+        },
+        "assessment": {
+          "points": [
+            23,
+            16,
+            15,
+            9,
+            11
+          ],
+          "note": "Warm sand softens the red-grey check; beige warmth must remain subordinate to the busier outer. Olive cargos add a muted green counter-colour to the red outer; check density and approximate cargo construction make this the busiest option. The open oversized red outer continues the relaxed inner silhouette, but tuck bulk and length are unknown. The smooth exposed centre gives the checks negative space; most inner fabric and sleeves are hidden. Cotton feel is owner-reported, not something a photograph proves.",
+          "version": "valet-fashion-v22-checked-cotton-outers",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led Copilot / gpt-6.1-sol individual five-component editorial judgment, 22 December 2026. Owner supplies twelve commercial views for two explicitly owned cotton garments, independently describes fit and tactile feel. Size unknown; no L inherited. Single-pocket owner descriptions conflict with visible listing pockets; the products intentionally follow the explicit owner descriptions, not an asserted physical inspection. Eight existing smooth crew inners and five current jeans/cargo bottoms belong to the existing open outer edit. Both denims are owner-confirmed straight fit. Oversized inner bulk and clearance under the regular shirt are unverified, not fitted body evidence. Shacket model is the existing open button-down outer-layer role, not a claim that the regular casual shirt is oversized or heavy. Photographic previews reuse the navy base pose, oversized cut, two chest pockets and corduroy surface; only garment masks change, with an approximate check interpretation. Garment-only products are separate reference-conditioned generated approximations. No accessories, personal stars or new dedicated outfit editorials. Held rank zero preserves curation separately from component points."
+        }
+      },
+      "lilac-tee--olive-cargos--outer-red-grey-checked-shacket": {
+        "recommendation": {
+          "title": "Rough red checks / lilac / olive cargos",
+          "mood": "statement",
+          "reason": "Lilac adds a cool pale centre beside wine red; this is a deliberate extra hue, not an automatically harmonious neutral. Olive cargos add a muted green counter-colour to the red outer; check density and approximate cargo construction make this the busiest option. Held at rank zero; not a personal rating.",
+          "score": 0,
+          "status": "held",
+          "principle": "A patterned outer needs a quiet centre and deliberate lower value",
+          "focalPoint": "The red checked outer"
+        },
+        "assessment": {
+          "points": [
+            20,
+            15,
+            15,
+            8,
+            10
+          ],
+          "note": "Lilac adds a cool pale centre beside wine red; this is a deliberate extra hue, not an automatically harmonious neutral. Olive cargos add a muted green counter-colour to the red outer; check density and approximate cargo construction make this the busiest option. The open oversized red outer continues the relaxed inner silhouette, but tuck bulk and length are unknown. The smooth exposed centre gives the checks negative space; most inner fabric and sleeves are hidden. Cotton feel is owner-reported, not something a photograph proves.",
+          "version": "valet-fashion-v22-checked-cotton-outers",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led Copilot / gpt-6.1-sol individual five-component editorial judgment, 22 December 2026. Owner supplies twelve commercial views for two explicitly owned cotton garments, independently describes fit and tactile feel. Size unknown; no L inherited. Single-pocket owner descriptions conflict with visible listing pockets; the products intentionally follow the explicit owner descriptions, not an asserted physical inspection. Eight existing smooth crew inners and five current jeans/cargo bottoms belong to the existing open outer edit. Both denims are owner-confirmed straight fit. Oversized inner bulk and clearance under the regular shirt are unverified, not fitted body evidence. Shacket model is the existing open button-down outer-layer role, not a claim that the regular casual shirt is oversized or heavy. Photographic previews reuse the navy base pose, oversized cut, two chest pockets and corduroy surface; only garment masks change, with an approximate check interpretation. Garment-only products are separate reference-conditioned generated approximations. No accessories, personal stars or new dedicated outfit editorials. Held rank zero preserves curation separately from component points."
+        }
+      },
+      "red-tee--olive-cargos--outer-red-grey-checked-shacket": {
+        "recommendation": {
+          "title": "Rough red checks / red / olive cargos",
+          "mood": "statement",
+          "reason": "Brick red repeats the outer's warm family but can collapse the opening into a broad red field. Olive cargos add a muted green counter-colour to the red outer; check density and approximate cargo construction make this the busiest option. Held at rank zero; not a personal rating.",
+          "score": 0,
+          "status": "held",
+          "principle": "A patterned outer needs a quiet centre and deliberate lower value",
+          "focalPoint": "The red checked outer"
+        },
+        "assessment": {
+          "points": [
+            20,
+            13,
+            15,
+            8,
+            10
+          ],
+          "note": "Brick red repeats the outer's warm family but can collapse the opening into a broad red field. Olive cargos add a muted green counter-colour to the red outer; check density and approximate cargo construction make this the busiest option. The open oversized red outer continues the relaxed inner silhouette, but tuck bulk and length are unknown. The smooth exposed centre gives the checks negative space; most inner fabric and sleeves are hidden. Cotton feel is owner-reported, not something a photograph proves.",
+          "version": "valet-fashion-v22-checked-cotton-outers",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led Copilot / gpt-6.1-sol individual five-component editorial judgment, 22 December 2026. Owner supplies twelve commercial views for two explicitly owned cotton garments, independently describes fit and tactile feel. Size unknown; no L inherited. Single-pocket owner descriptions conflict with visible listing pockets; the products intentionally follow the explicit owner descriptions, not an asserted physical inspection. Eight existing smooth crew inners and five current jeans/cargo bottoms belong to the existing open outer edit. Both denims are owner-confirmed straight fit. Oversized inner bulk and clearance under the regular shirt are unverified, not fitted body evidence. Shacket model is the existing open button-down outer-layer role, not a claim that the regular casual shirt is oversized or heavy. Photographic previews reuse the navy base pose, oversized cut, two chest pockets and corduroy surface; only garment masks change, with an approximate check interpretation. Garment-only products are separate reference-conditioned generated approximations. No accessories, personal stars or new dedicated outfit editorials. Held rank zero preserves curation separately from component points."
+        }
+      },
+      "light-blue-long-sleeve--olive-cargos--outer-red-grey-checked-shacket": {
+        "recommendation": {
+          "title": "Rough red checks / light blue / olive cargos",
+          "mood": "statement",
+          "reason": "Light blue gives the warm red check a cool pale opening; pale blue must not become a second dominant coloured block. Olive cargos add a muted green counter-colour to the red outer; check density and approximate cargo construction make this the busiest option. Held at rank zero; not a personal rating.",
+          "score": 0,
+          "status": "held",
+          "principle": "A patterned outer needs a quiet centre and deliberate lower value",
+          "focalPoint": "The red checked outer"
+        },
+        "assessment": {
+          "points": [
+            22,
+            16,
+            15,
+            9,
+            11
+          ],
+          "note": "Light blue gives the warm red check a cool pale opening; pale blue must not become a second dominant coloured block. Olive cargos add a muted green counter-colour to the red outer; check density and approximate cargo construction make this the busiest option. The open oversized red outer continues the relaxed inner silhouette, but tuck bulk and length are unknown. The smooth exposed centre gives the checks negative space; most inner fabric and sleeves are hidden. Cotton feel is owner-reported, not something a photograph proves.",
+          "version": "valet-fashion-v22-checked-cotton-outers",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led Copilot / gpt-6.1-sol individual five-component editorial judgment, 22 December 2026. Owner supplies twelve commercial views for two explicitly owned cotton garments, independently describes fit and tactile feel. Size unknown; no L inherited. Single-pocket owner descriptions conflict with visible listing pockets; the products intentionally follow the explicit owner descriptions, not an asserted physical inspection. Eight existing smooth crew inners and five current jeans/cargo bottoms belong to the existing open outer edit. Both denims are owner-confirmed straight fit. Oversized inner bulk and clearance under the regular shirt are unverified, not fitted body evidence. Shacket model is the existing open button-down outer-layer role, not a claim that the regular casual shirt is oversized or heavy. Photographic previews reuse the navy base pose, oversized cut, two chest pockets and corduroy surface; only garment masks change, with an approximate check interpretation. Garment-only products are separate reference-conditioned generated approximations. No accessories, personal stars or new dedicated outfit editorials. Held rank zero preserves curation separately from component points."
+        }
+      },
+      "baby-pink-long-sleeve--olive-cargos--outer-red-grey-checked-shacket": {
+        "recommendation": {
+          "title": "Rough red checks / baby pink / olive cargos",
+          "mood": "statement",
+          "reason": "Baby pink picks up a softer red-family note while keeping a light centre; the result is sweeter and less graphic than white. Olive cargos add a muted green counter-colour to the red outer; check density and approximate cargo construction make this the busiest option. Held at rank zero; not a personal rating.",
+          "score": 0,
+          "status": "held",
+          "principle": "A patterned outer needs a quiet centre and deliberate lower value",
+          "focalPoint": "The red checked outer"
+        },
+        "assessment": {
+          "points": [
+            21,
+            15,
+            15,
+            8,
+            10
+          ],
+          "note": "Baby pink picks up a softer red-family note while keeping a light centre; the result is sweeter and less graphic than white. Olive cargos add a muted green counter-colour to the red outer; check density and approximate cargo construction make this the busiest option. The open oversized red outer continues the relaxed inner silhouette, but tuck bulk and length are unknown. The smooth exposed centre gives the checks negative space; most inner fabric and sleeves are hidden. Cotton feel is owner-reported, not something a photograph proves.",
+          "version": "valet-fashion-v22-checked-cotton-outers",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led Copilot / gpt-6.1-sol individual five-component editorial judgment, 22 December 2026. Owner supplies twelve commercial views for two explicitly owned cotton garments, independently describes fit and tactile feel. Size unknown; no L inherited. Single-pocket owner descriptions conflict with visible listing pockets; the products intentionally follow the explicit owner descriptions, not an asserted physical inspection. Eight existing smooth crew inners and five current jeans/cargo bottoms belong to the existing open outer edit. Both denims are owner-confirmed straight fit. Oversized inner bulk and clearance under the regular shirt are unverified, not fitted body evidence. Shacket model is the existing open button-down outer-layer role, not a claim that the regular casual shirt is oversized or heavy. Photographic previews reuse the navy base pose, oversized cut, two chest pockets and corduroy surface; only garment masks change, with an approximate check interpretation. Garment-only products are separate reference-conditioned generated approximations. No accessories, personal stars or new dedicated outfit editorials. Held rank zero preserves curation separately from component points."
+        }
+      },
+      "navy-blue-long-sleeve--olive-cargos--outer-red-grey-checked-shacket": {
+        "recommendation": {
+          "title": "Rough red checks / navy blue / olive cargos",
+          "mood": "statement",
+          "reason": "Navy makes a quiet cool centre inside the rough wine check; shadow can hide the opening's boundary. Olive cargos add a muted green counter-colour to the red outer; check density and approximate cargo construction make this the busiest option. Held at rank zero; not a personal rating.",
+          "score": 0,
+          "status": "held",
+          "principle": "A patterned outer needs a quiet centre and deliberate lower value",
+          "focalPoint": "The red checked outer"
+        },
+        "assessment": {
+          "points": [
+            22,
+            14,
+            15,
+            9,
+            11
+          ],
+          "note": "Navy makes a quiet cool centre inside the rough wine check; shadow can hide the opening's boundary. Olive cargos add a muted green counter-colour to the red outer; check density and approximate cargo construction make this the busiest option. The open oversized red outer continues the relaxed inner silhouette, but tuck bulk and length are unknown. The smooth exposed centre gives the checks negative space; most inner fabric and sleeves are hidden. Cotton feel is owner-reported, not something a photograph proves.",
+          "version": "valet-fashion-v22-checked-cotton-outers",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led Copilot / gpt-6.1-sol individual five-component editorial judgment, 22 December 2026. Owner supplies twelve commercial views for two explicitly owned cotton garments, independently describes fit and tactile feel. Size unknown; no L inherited. Single-pocket owner descriptions conflict with visible listing pockets; the products intentionally follow the explicit owner descriptions, not an asserted physical inspection. Eight existing smooth crew inners and five current jeans/cargo bottoms belong to the existing open outer edit. Both denims are owner-confirmed straight fit. Oversized inner bulk and clearance under the regular shirt are unverified, not fitted body evidence. Shacket model is the existing open button-down outer-layer role, not a claim that the regular casual shirt is oversized or heavy. Photographic previews reuse the navy base pose, oversized cut, two chest pockets and corduroy surface; only garment masks change, with an approximate check interpretation. Garment-only products are separate reference-conditioned generated approximations. No accessories, personal stars or new dedicated outfit editorials. Held rank zero preserves curation separately from component points."
+        }
+      },
+      "charcoal-tee--light-grey-jeans--outer-red-grey-checked-shacket": {
+        "recommendation": {
+          "title": "Rough red checks / charcoal / light grey jeans",
+          "mood": "statement",
+          "reason": "Charcoal gives the coarse red check a quiet dark centre; it deliberately forgoes a bright chest focal point. Light-grey straight jeans repeat the pale-grey check and simplify pocket activity; the bright lower block can rival the torso. Held at rank zero; not a personal rating.",
+          "score": 0,
+          "status": "held",
+          "principle": "A patterned outer needs a quiet centre and deliberate lower value",
+          "focalPoint": "The red checked outer"
+        },
+        "assessment": {
+          "points": [
+            25,
+            16,
+            16,
+            11,
+            12
+          ],
+          "note": "Charcoal gives the coarse red check a quiet dark centre; it deliberately forgoes a bright chest focal point. Light-grey straight jeans repeat the pale-grey check and simplify pocket activity; the bright lower block can rival the torso. The open oversized red outer continues the relaxed inner silhouette, but tuck bulk and length are unknown. The smooth exposed centre gives the checks negative space; most inner fabric and sleeves are hidden. Cotton feel is owner-reported, not something a photograph proves.",
+          "version": "valet-fashion-v22-checked-cotton-outers",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led Copilot / gpt-6.1-sol individual five-component editorial judgment, 22 December 2026. Owner supplies twelve commercial views for two explicitly owned cotton garments, independently describes fit and tactile feel. Size unknown; no L inherited. Single-pocket owner descriptions conflict with visible listing pockets; the products intentionally follow the explicit owner descriptions, not an asserted physical inspection. Eight existing smooth crew inners and five current jeans/cargo bottoms belong to the existing open outer edit. Both denims are owner-confirmed straight fit. Oversized inner bulk and clearance under the regular shirt are unverified, not fitted body evidence. Shacket model is the existing open button-down outer-layer role, not a claim that the regular casual shirt is oversized or heavy. Photographic previews reuse the navy base pose, oversized cut, two chest pockets and corduroy surface; only garment masks change, with an approximate check interpretation. Garment-only products are separate reference-conditioned generated approximations. No accessories, personal stars or new dedicated outfit editorials. Held rank zero preserves curation separately from component points."
+        }
+      },
+      "white-tee--light-grey-jeans--outer-red-grey-checked-shacket": {
+        "recommendation": {
+          "title": "Rough red checks / white / light grey jeans",
+          "mood": "statement",
+          "reason": "Cloud white repeats the pale check and opens a clear centre without adding another coloured accent. Light-grey straight jeans repeat the pale-grey check and simplify pocket activity; the bright lower block can rival the torso. Held at rank zero; not a personal rating.",
+          "score": 0,
+          "status": "held",
+          "principle": "A patterned outer needs a quiet centre and deliberate lower value",
+          "focalPoint": "The red checked outer"
+        },
+        "assessment": {
+          "points": [
+            26,
+            17,
+            16,
+            12,
+            13
+          ],
+          "note": "Cloud white repeats the pale check and opens a clear centre without adding another coloured accent. Light-grey straight jeans repeat the pale-grey check and simplify pocket activity; the bright lower block can rival the torso. The open oversized red outer continues the relaxed inner silhouette, but tuck bulk and length are unknown. The smooth exposed centre gives the checks negative space; most inner fabric and sleeves are hidden. Cotton feel is owner-reported, not something a photograph proves.",
+          "version": "valet-fashion-v22-checked-cotton-outers",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led Copilot / gpt-6.1-sol individual five-component editorial judgment, 22 December 2026. Owner supplies twelve commercial views for two explicitly owned cotton garments, independently describes fit and tactile feel. Size unknown; no L inherited. Single-pocket owner descriptions conflict with visible listing pockets; the products intentionally follow the explicit owner descriptions, not an asserted physical inspection. Eight existing smooth crew inners and five current jeans/cargo bottoms belong to the existing open outer edit. Both denims are owner-confirmed straight fit. Oversized inner bulk and clearance under the regular shirt are unverified, not fitted body evidence. Shacket model is the existing open button-down outer-layer role, not a claim that the regular casual shirt is oversized or heavy. Photographic previews reuse the navy base pose, oversized cut, two chest pockets and corduroy surface; only garment masks change, with an approximate check interpretation. Garment-only products are separate reference-conditioned generated approximations. No accessories, personal stars or new dedicated outfit editorials. Held rank zero preserves curation separately from component points."
+        }
+      },
+      "sand-tee--light-grey-jeans--outer-red-grey-checked-shacket": {
+        "recommendation": {
+          "title": "Rough red checks / sand / light grey jeans",
+          "mood": "statement",
+          "reason": "Warm sand softens the red-grey check; beige warmth must remain subordinate to the busier outer. Light-grey straight jeans repeat the pale-grey check and simplify pocket activity; the bright lower block can rival the torso. Held at rank zero; not a personal rating.",
+          "score": 0,
+          "status": "held",
+          "principle": "A patterned outer needs a quiet centre and deliberate lower value",
+          "focalPoint": "The red checked outer"
+        },
+        "assessment": {
+          "points": [
+            24,
+            16,
+            16,
+            11,
+            12
+          ],
+          "note": "Warm sand softens the red-grey check; beige warmth must remain subordinate to the busier outer. Light-grey straight jeans repeat the pale-grey check and simplify pocket activity; the bright lower block can rival the torso. The open oversized red outer continues the relaxed inner silhouette, but tuck bulk and length are unknown. The smooth exposed centre gives the checks negative space; most inner fabric and sleeves are hidden. Cotton feel is owner-reported, not something a photograph proves.",
+          "version": "valet-fashion-v22-checked-cotton-outers",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led Copilot / gpt-6.1-sol individual five-component editorial judgment, 22 December 2026. Owner supplies twelve commercial views for two explicitly owned cotton garments, independently describes fit and tactile feel. Size unknown; no L inherited. Single-pocket owner descriptions conflict with visible listing pockets; the products intentionally follow the explicit owner descriptions, not an asserted physical inspection. Eight existing smooth crew inners and five current jeans/cargo bottoms belong to the existing open outer edit. Both denims are owner-confirmed straight fit. Oversized inner bulk and clearance under the regular shirt are unverified, not fitted body evidence. Shacket model is the existing open button-down outer-layer role, not a claim that the regular casual shirt is oversized or heavy. Photographic previews reuse the navy base pose, oversized cut, two chest pockets and corduroy surface; only garment masks change, with an approximate check interpretation. Garment-only products are separate reference-conditioned generated approximations. No accessories, personal stars or new dedicated outfit editorials. Held rank zero preserves curation separately from component points."
+        }
+      },
+      "lilac-tee--light-grey-jeans--outer-red-grey-checked-shacket": {
+        "recommendation": {
+          "title": "Rough red checks / lilac / light grey jeans",
+          "mood": "statement",
+          "reason": "Lilac adds a cool pale centre beside wine red; this is a deliberate extra hue, not an automatically harmonious neutral. Light-grey straight jeans repeat the pale-grey check and simplify pocket activity; the bright lower block can rival the torso. Held at rank zero; not a personal rating.",
+          "score": 0,
+          "status": "held",
+          "principle": "A patterned outer needs a quiet centre and deliberate lower value",
+          "focalPoint": "The red checked outer"
+        },
+        "assessment": {
+          "points": [
+            23,
+            16,
+            16,
+            10,
+            11
+          ],
+          "note": "Lilac adds a cool pale centre beside wine red; this is a deliberate extra hue, not an automatically harmonious neutral. Light-grey straight jeans repeat the pale-grey check and simplify pocket activity; the bright lower block can rival the torso. The open oversized red outer continues the relaxed inner silhouette, but tuck bulk and length are unknown. The smooth exposed centre gives the checks negative space; most inner fabric and sleeves are hidden. Cotton feel is owner-reported, not something a photograph proves.",
+          "version": "valet-fashion-v22-checked-cotton-outers",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led Copilot / gpt-6.1-sol individual five-component editorial judgment, 22 December 2026. Owner supplies twelve commercial views for two explicitly owned cotton garments, independently describes fit and tactile feel. Size unknown; no L inherited. Single-pocket owner descriptions conflict with visible listing pockets; the products intentionally follow the explicit owner descriptions, not an asserted physical inspection. Eight existing smooth crew inners and five current jeans/cargo bottoms belong to the existing open outer edit. Both denims are owner-confirmed straight fit. Oversized inner bulk and clearance under the regular shirt are unverified, not fitted body evidence. Shacket model is the existing open button-down outer-layer role, not a claim that the regular casual shirt is oversized or heavy. Photographic previews reuse the navy base pose, oversized cut, two chest pockets and corduroy surface; only garment masks change, with an approximate check interpretation. Garment-only products are separate reference-conditioned generated approximations. No accessories, personal stars or new dedicated outfit editorials. Held rank zero preserves curation separately from component points."
+        }
+      },
+      "red-tee--light-grey-jeans--outer-red-grey-checked-shacket": {
+        "recommendation": {
+          "title": "Rough red checks / red / light grey jeans",
+          "mood": "statement",
+          "reason": "Brick red repeats the outer's warm family but can collapse the opening into a broad red field. Light-grey straight jeans repeat the pale-grey check and simplify pocket activity; the bright lower block can rival the torso. Held at rank zero; not a personal rating.",
+          "score": 0,
+          "status": "held",
+          "principle": "A patterned outer needs a quiet centre and deliberate lower value",
+          "focalPoint": "The red checked outer"
+        },
+        "assessment": {
+          "points": [
+            23,
+            15,
+            16,
+            10,
+            11
+          ],
+          "note": "Brick red repeats the outer's warm family but can collapse the opening into a broad red field. Light-grey straight jeans repeat the pale-grey check and simplify pocket activity; the bright lower block can rival the torso. The open oversized red outer continues the relaxed inner silhouette, but tuck bulk and length are unknown. The smooth exposed centre gives the checks negative space; most inner fabric and sleeves are hidden. Cotton feel is owner-reported, not something a photograph proves.",
+          "version": "valet-fashion-v22-checked-cotton-outers",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led Copilot / gpt-6.1-sol individual five-component editorial judgment, 22 December 2026. Owner supplies twelve commercial views for two explicitly owned cotton garments, independently describes fit and tactile feel. Size unknown; no L inherited. Single-pocket owner descriptions conflict with visible listing pockets; the products intentionally follow the explicit owner descriptions, not an asserted physical inspection. Eight existing smooth crew inners and five current jeans/cargo bottoms belong to the existing open outer edit. Both denims are owner-confirmed straight fit. Oversized inner bulk and clearance under the regular shirt are unverified, not fitted body evidence. Shacket model is the existing open button-down outer-layer role, not a claim that the regular casual shirt is oversized or heavy. Photographic previews reuse the navy base pose, oversized cut, two chest pockets and corduroy surface; only garment masks change, with an approximate check interpretation. Garment-only products are separate reference-conditioned generated approximations. No accessories, personal stars or new dedicated outfit editorials. Held rank zero preserves curation separately from component points."
+        }
+      },
+      "light-blue-long-sleeve--light-grey-jeans--outer-red-grey-checked-shacket": {
+        "recommendation": {
+          "title": "Rough red checks / light blue / light grey jeans",
+          "mood": "statement",
+          "reason": "Light blue gives the warm red check a cool pale opening; pale blue must not become a second dominant coloured block. Light-grey straight jeans repeat the pale-grey check and simplify pocket activity; the bright lower block can rival the torso. Held at rank zero; not a personal rating.",
+          "score": 0,
+          "status": "held",
+          "principle": "A patterned outer needs a quiet centre and deliberate lower value",
+          "focalPoint": "The red checked outer"
+        },
+        "assessment": {
+          "points": [
+            24,
+            17,
+            16,
+            11,
+            12
+          ],
+          "note": "Light blue gives the warm red check a cool pale opening; pale blue must not become a second dominant coloured block. Light-grey straight jeans repeat the pale-grey check and simplify pocket activity; the bright lower block can rival the torso. The open oversized red outer continues the relaxed inner silhouette, but tuck bulk and length are unknown. The smooth exposed centre gives the checks negative space; most inner fabric and sleeves are hidden. Cotton feel is owner-reported, not something a photograph proves.",
+          "version": "valet-fashion-v22-checked-cotton-outers",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led Copilot / gpt-6.1-sol individual five-component editorial judgment, 22 December 2026. Owner supplies twelve commercial views for two explicitly owned cotton garments, independently describes fit and tactile feel. Size unknown; no L inherited. Single-pocket owner descriptions conflict with visible listing pockets; the products intentionally follow the explicit owner descriptions, not an asserted physical inspection. Eight existing smooth crew inners and five current jeans/cargo bottoms belong to the existing open outer edit. Both denims are owner-confirmed straight fit. Oversized inner bulk and clearance under the regular shirt are unverified, not fitted body evidence. Shacket model is the existing open button-down outer-layer role, not a claim that the regular casual shirt is oversized or heavy. Photographic previews reuse the navy base pose, oversized cut, two chest pockets and corduroy surface; only garment masks change, with an approximate check interpretation. Garment-only products are separate reference-conditioned generated approximations. No accessories, personal stars or new dedicated outfit editorials. Held rank zero preserves curation separately from component points."
+        }
+      },
+      "baby-pink-long-sleeve--light-grey-jeans--outer-red-grey-checked-shacket": {
+        "recommendation": {
+          "title": "Rough red checks / baby pink / light grey jeans",
+          "mood": "statement",
+          "reason": "Baby pink picks up a softer red-family note while keeping a light centre; the result is sweeter and less graphic than white. Light-grey straight jeans repeat the pale-grey check and simplify pocket activity; the bright lower block can rival the torso. Held at rank zero; not a personal rating.",
+          "score": 0,
+          "status": "held",
+          "principle": "A patterned outer needs a quiet centre and deliberate lower value",
+          "focalPoint": "The red checked outer"
+        },
+        "assessment": {
+          "points": [
+            24,
+            16,
+            16,
+            10,
+            12
+          ],
+          "note": "Baby pink picks up a softer red-family note while keeping a light centre; the result is sweeter and less graphic than white. Light-grey straight jeans repeat the pale-grey check and simplify pocket activity; the bright lower block can rival the torso. The open oversized red outer continues the relaxed inner silhouette, but tuck bulk and length are unknown. The smooth exposed centre gives the checks negative space; most inner fabric and sleeves are hidden. Cotton feel is owner-reported, not something a photograph proves.",
+          "version": "valet-fashion-v22-checked-cotton-outers",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led Copilot / gpt-6.1-sol individual five-component editorial judgment, 22 December 2026. Owner supplies twelve commercial views for two explicitly owned cotton garments, independently describes fit and tactile feel. Size unknown; no L inherited. Single-pocket owner descriptions conflict with visible listing pockets; the products intentionally follow the explicit owner descriptions, not an asserted physical inspection. Eight existing smooth crew inners and five current jeans/cargo bottoms belong to the existing open outer edit. Both denims are owner-confirmed straight fit. Oversized inner bulk and clearance under the regular shirt are unverified, not fitted body evidence. Shacket model is the existing open button-down outer-layer role, not a claim that the regular casual shirt is oversized or heavy. Photographic previews reuse the navy base pose, oversized cut, two chest pockets and corduroy surface; only garment masks change, with an approximate check interpretation. Garment-only products are separate reference-conditioned generated approximations. No accessories, personal stars or new dedicated outfit editorials. Held rank zero preserves curation separately from component points."
+        }
+      },
+      "navy-blue-long-sleeve--light-grey-jeans--outer-red-grey-checked-shacket": {
+        "recommendation": {
+          "title": "Rough red checks / navy blue / light grey jeans",
+          "mood": "statement",
+          "reason": "Navy makes a quiet cool centre inside the rough wine check; shadow can hide the opening's boundary. Light-grey straight jeans repeat the pale-grey check and simplify pocket activity; the bright lower block can rival the torso. Held at rank zero; not a personal rating.",
+          "score": 0,
+          "status": "held",
+          "principle": "A patterned outer needs a quiet centre and deliberate lower value",
+          "focalPoint": "The red checked outer"
+        },
+        "assessment": {
+          "points": [
+            25,
+            17,
+            16,
+            11,
+            12
+          ],
+          "note": "Navy makes a quiet cool centre inside the rough wine check; shadow can hide the opening's boundary. Light-grey straight jeans repeat the pale-grey check and simplify pocket activity; the bright lower block can rival the torso. The open oversized red outer continues the relaxed inner silhouette, but tuck bulk and length are unknown. The smooth exposed centre gives the checks negative space; most inner fabric and sleeves are hidden. Cotton feel is owner-reported, not something a photograph proves.",
+          "version": "valet-fashion-v22-checked-cotton-outers",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led Copilot / gpt-6.1-sol individual five-component editorial judgment, 22 December 2026. Owner supplies twelve commercial views for two explicitly owned cotton garments, independently describes fit and tactile feel. Size unknown; no L inherited. Single-pocket owner descriptions conflict with visible listing pockets; the products intentionally follow the explicit owner descriptions, not an asserted physical inspection. Eight existing smooth crew inners and five current jeans/cargo bottoms belong to the existing open outer edit. Both denims are owner-confirmed straight fit. Oversized inner bulk and clearance under the regular shirt are unverified, not fitted body evidence. Shacket model is the existing open button-down outer-layer role, not a claim that the regular casual shirt is oversized or heavy. Photographic previews reuse the navy base pose, oversized cut, two chest pockets and corduroy surface; only garment masks change, with an approximate check interpretation. Garment-only products are separate reference-conditioned generated approximations. No accessories, personal stars or new dedicated outfit editorials. Held rank zero preserves curation separately from component points."
+        }
+      }
+    }
   }
 ];

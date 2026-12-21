@@ -1,0 +1,1130 @@
+{
+  "schemaVersion": 1,
+  "garmentId": "grey-red-checked-shirt",
+  "method": "Registered style/hem photographic bases; garment-only linear-light masked recolouring matching the browser. Unmasked RGBA unchanged.",
+  "limits": "Reused fictional model photographs, approximate colour/base fabric and cut, not new dedicated editorials or exact worn fit. No new board rasters stored on the website.",
+  "pillow": "12.2.0",
+  "numpy": "2.3.5",
+  "compositions": [
+    {
+      "key": "charcoal-tee--blue-jeans--outer-grey-red-checked-shirt",
+      "garmentIds": [
+        "charcoal-tee",
+        "grey-red-checked-shirt",
+        "blue-jeans"
+      ],
+      "hem": null,
+      "template": "shacket-checks-jeans",
+      "photo": "editorial/template-photos/shacket-jeans.webp",
+      "photoSHA256": "9422ecb55395175a46bfd13eb32e75ce44985abacdc2b579888d6ed6523ee0e0",
+      "masks": {
+        "top": {
+          "path": "editorial/template-masks/shacket-jeans-top.png",
+          "sha256": "f5cc19d88b3949289d5fbfeef0eadae954e2838187e56292046bb8aee1ea5cbf"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/shacket-jeans-bottom.png",
+          "sha256": "6054ecb2deec1ec47859fa50734d8c4c1b9daeec4ad6b1b3525d8b6cc440c0fd"
+        },
+        "outer": {
+          "path": "editorial/template-masks/shacket-checks-jeans-outer.png",
+          "sha256": "726acce655c6c302ac60a931f3946970d9961f4cc706d7c96e46c7327693c2e7"
+        }
+      },
+      "previewSHA256": "729f5fc7d79e38fa3537f9ab7e6784ccbe796989a67d7518dbe34d40d0f72f1e",
+      "limits": "Reused navy corduroy autumn photograph. Source-specific garment mask interprets checked palettes while retaining photographic folds, corduroy texture, two base chest pockets, oversized cut and pose. Check scale, alignment, pocket construction, cotton weave and regular-fit clearance are NOT reproduced. Inner tucked, outer open and untucked. Complete face, hands, shoes and all unmasked pixels remain unchanged. Actual garment-only products and owner facts are separate. A reused preview, not a new dedicated editorial or personal fit."
+    },
+    {
+      "key": "white-tee--blue-jeans--outer-grey-red-checked-shirt",
+      "garmentIds": [
+        "white-tee",
+        "grey-red-checked-shirt",
+        "blue-jeans"
+      ],
+      "hem": null,
+      "template": "shacket-checks-jeans",
+      "photo": "editorial/template-photos/shacket-jeans.webp",
+      "photoSHA256": "9422ecb55395175a46bfd13eb32e75ce44985abacdc2b579888d6ed6523ee0e0",
+      "masks": {
+        "top": {
+          "path": "editorial/template-masks/shacket-jeans-top.png",
+          "sha256": "f5cc19d88b3949289d5fbfeef0eadae954e2838187e56292046bb8aee1ea5cbf"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/shacket-jeans-bottom.png",
+          "sha256": "6054ecb2deec1ec47859fa50734d8c4c1b9daeec4ad6b1b3525d8b6cc440c0fd"
+        },
+        "outer": {
+          "path": "editorial/template-masks/shacket-checks-jeans-outer.png",
+          "sha256": "726acce655c6c302ac60a931f3946970d9961f4cc706d7c96e46c7327693c2e7"
+        }
+      },
+      "previewSHA256": "4fd24f9fa162a9bb345df7e17541e955443cfad293d3772bff754628c0e33ff8",
+      "limits": "Reused navy corduroy autumn photograph. Source-specific garment mask interprets checked palettes while retaining photographic folds, corduroy texture, two base chest pockets, oversized cut and pose. Check scale, alignment, pocket construction, cotton weave and regular-fit clearance are NOT reproduced. Inner tucked, outer open and untucked. Complete face, hands, shoes and all unmasked pixels remain unchanged. Actual garment-only products and owner facts are separate. A reused preview, not a new dedicated editorial or personal fit."
+    },
+    {
+      "key": "sand-tee--blue-jeans--outer-grey-red-checked-shirt",
+      "garmentIds": [
+        "sand-tee",
+        "grey-red-checked-shirt",
+        "blue-jeans"
+      ],
+      "hem": null,
+      "template": "shacket-checks-jeans",
+      "photo": "editorial/template-photos/shacket-jeans.webp",
+      "photoSHA256": "9422ecb55395175a46bfd13eb32e75ce44985abacdc2b579888d6ed6523ee0e0",
+      "masks": {
+        "top": {
+          "path": "editorial/template-masks/shacket-jeans-top.png",
+          "sha256": "f5cc19d88b3949289d5fbfeef0eadae954e2838187e56292046bb8aee1ea5cbf"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/shacket-jeans-bottom.png",
+          "sha256": "6054ecb2deec1ec47859fa50734d8c4c1b9daeec4ad6b1b3525d8b6cc440c0fd"
+        },
+        "outer": {
+          "path": "editorial/template-masks/shacket-checks-jeans-outer.png",
+          "sha256": "726acce655c6c302ac60a931f3946970d9961f4cc706d7c96e46c7327693c2e7"
+        }
+      },
+      "previewSHA256": "8be638eac890417a0f14ca92ac209ab86fdbf29dfee1cb7e52b36b60b450dd1b",
+      "limits": "Reused navy corduroy autumn photograph. Source-specific garment mask interprets checked palettes while retaining photographic folds, corduroy texture, two base chest pockets, oversized cut and pose. Check scale, alignment, pocket construction, cotton weave and regular-fit clearance are NOT reproduced. Inner tucked, outer open and untucked. Complete face, hands, shoes and all unmasked pixels remain unchanged. Actual garment-only products and owner facts are separate. A reused preview, not a new dedicated editorial or personal fit."
+    },
+    {
+      "key": "lilac-tee--blue-jeans--outer-grey-red-checked-shirt",
+      "garmentIds": [
+        "lilac-tee",
+        "grey-red-checked-shirt",
+        "blue-jeans"
+      ],
+      "hem": null,
+      "template": "shacket-checks-jeans",
+      "photo": "editorial/template-photos/shacket-jeans.webp",
+      "photoSHA256": "9422ecb55395175a46bfd13eb32e75ce44985abacdc2b579888d6ed6523ee0e0",
+      "masks": {
+        "top": {
+          "path": "editorial/template-masks/shacket-jeans-top.png",
+          "sha256": "f5cc19d88b3949289d5fbfeef0eadae954e2838187e56292046bb8aee1ea5cbf"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/shacket-jeans-bottom.png",
+          "sha256": "6054ecb2deec1ec47859fa50734d8c4c1b9daeec4ad6b1b3525d8b6cc440c0fd"
+        },
+        "outer": {
+          "path": "editorial/template-masks/shacket-checks-jeans-outer.png",
+          "sha256": "726acce655c6c302ac60a931f3946970d9961f4cc706d7c96e46c7327693c2e7"
+        }
+      },
+      "previewSHA256": "3ebc6d12b3b817902551a451652c166e32a237d97aebf68d808ab54c1cedb3b4",
+      "limits": "Reused navy corduroy autumn photograph. Source-specific garment mask interprets checked palettes while retaining photographic folds, corduroy texture, two base chest pockets, oversized cut and pose. Check scale, alignment, pocket construction, cotton weave and regular-fit clearance are NOT reproduced. Inner tucked, outer open and untucked. Complete face, hands, shoes and all unmasked pixels remain unchanged. Actual garment-only products and owner facts are separate. A reused preview, not a new dedicated editorial or personal fit."
+    },
+    {
+      "key": "red-tee--blue-jeans--outer-grey-red-checked-shirt",
+      "garmentIds": [
+        "red-tee",
+        "grey-red-checked-shirt",
+        "blue-jeans"
+      ],
+      "hem": null,
+      "template": "shacket-checks-jeans",
+      "photo": "editorial/template-photos/shacket-jeans.webp",
+      "photoSHA256": "9422ecb55395175a46bfd13eb32e75ce44985abacdc2b579888d6ed6523ee0e0",
+      "masks": {
+        "top": {
+          "path": "editorial/template-masks/shacket-jeans-top.png",
+          "sha256": "f5cc19d88b3949289d5fbfeef0eadae954e2838187e56292046bb8aee1ea5cbf"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/shacket-jeans-bottom.png",
+          "sha256": "6054ecb2deec1ec47859fa50734d8c4c1b9daeec4ad6b1b3525d8b6cc440c0fd"
+        },
+        "outer": {
+          "path": "editorial/template-masks/shacket-checks-jeans-outer.png",
+          "sha256": "726acce655c6c302ac60a931f3946970d9961f4cc706d7c96e46c7327693c2e7"
+        }
+      },
+      "previewSHA256": "526de6ade5138c1c6e8e43dc5d38b813415641d7c99e53674576f9eb7c2589aa",
+      "limits": "Reused navy corduroy autumn photograph. Source-specific garment mask interprets checked palettes while retaining photographic folds, corduroy texture, two base chest pockets, oversized cut and pose. Check scale, alignment, pocket construction, cotton weave and regular-fit clearance are NOT reproduced. Inner tucked, outer open and untucked. Complete face, hands, shoes and all unmasked pixels remain unchanged. Actual garment-only products and owner facts are separate. A reused preview, not a new dedicated editorial or personal fit."
+    },
+    {
+      "key": "light-blue-long-sleeve--blue-jeans--outer-grey-red-checked-shirt",
+      "garmentIds": [
+        "light-blue-long-sleeve",
+        "grey-red-checked-shirt",
+        "blue-jeans"
+      ],
+      "hem": null,
+      "template": "shacket-checks-jeans",
+      "photo": "editorial/template-photos/shacket-jeans.webp",
+      "photoSHA256": "9422ecb55395175a46bfd13eb32e75ce44985abacdc2b579888d6ed6523ee0e0",
+      "masks": {
+        "top": {
+          "path": "editorial/template-masks/shacket-jeans-top.png",
+          "sha256": "f5cc19d88b3949289d5fbfeef0eadae954e2838187e56292046bb8aee1ea5cbf"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/shacket-jeans-bottom.png",
+          "sha256": "6054ecb2deec1ec47859fa50734d8c4c1b9daeec4ad6b1b3525d8b6cc440c0fd"
+        },
+        "outer": {
+          "path": "editorial/template-masks/shacket-checks-jeans-outer.png",
+          "sha256": "726acce655c6c302ac60a931f3946970d9961f4cc706d7c96e46c7327693c2e7"
+        }
+      },
+      "previewSHA256": "05670e6b0cae17bddcec081e829d807dfc979e3baba49794fa83b91145393e35",
+      "limits": "Reused navy corduroy autumn photograph. Source-specific garment mask interprets checked palettes while retaining photographic folds, corduroy texture, two base chest pockets, oversized cut and pose. Check scale, alignment, pocket construction, cotton weave and regular-fit clearance are NOT reproduced. Inner tucked, outer open and untucked. Complete face, hands, shoes and all unmasked pixels remain unchanged. Actual garment-only products and owner facts are separate. A reused preview, not a new dedicated editorial or personal fit."
+    },
+    {
+      "key": "baby-pink-long-sleeve--blue-jeans--outer-grey-red-checked-shirt",
+      "garmentIds": [
+        "baby-pink-long-sleeve",
+        "grey-red-checked-shirt",
+        "blue-jeans"
+      ],
+      "hem": null,
+      "template": "shacket-checks-jeans",
+      "photo": "editorial/template-photos/shacket-jeans.webp",
+      "photoSHA256": "9422ecb55395175a46bfd13eb32e75ce44985abacdc2b579888d6ed6523ee0e0",
+      "masks": {
+        "top": {
+          "path": "editorial/template-masks/shacket-jeans-top.png",
+          "sha256": "f5cc19d88b3949289d5fbfeef0eadae954e2838187e56292046bb8aee1ea5cbf"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/shacket-jeans-bottom.png",
+          "sha256": "6054ecb2deec1ec47859fa50734d8c4c1b9daeec4ad6b1b3525d8b6cc440c0fd"
+        },
+        "outer": {
+          "path": "editorial/template-masks/shacket-checks-jeans-outer.png",
+          "sha256": "726acce655c6c302ac60a931f3946970d9961f4cc706d7c96e46c7327693c2e7"
+        }
+      },
+      "previewSHA256": "13490aa84ac7a7808feee64e3b253401baaa4d6cdb389c3a6de84ee72fd69a2a",
+      "limits": "Reused navy corduroy autumn photograph. Source-specific garment mask interprets checked palettes while retaining photographic folds, corduroy texture, two base chest pockets, oversized cut and pose. Check scale, alignment, pocket construction, cotton weave and regular-fit clearance are NOT reproduced. Inner tucked, outer open and untucked. Complete face, hands, shoes and all unmasked pixels remain unchanged. Actual garment-only products and owner facts are separate. A reused preview, not a new dedicated editorial or personal fit."
+    },
+    {
+      "key": "navy-blue-long-sleeve--blue-jeans--outer-grey-red-checked-shirt",
+      "garmentIds": [
+        "navy-blue-long-sleeve",
+        "grey-red-checked-shirt",
+        "blue-jeans"
+      ],
+      "hem": null,
+      "template": "shacket-checks-jeans",
+      "photo": "editorial/template-photos/shacket-jeans.webp",
+      "photoSHA256": "9422ecb55395175a46bfd13eb32e75ce44985abacdc2b579888d6ed6523ee0e0",
+      "masks": {
+        "top": {
+          "path": "editorial/template-masks/shacket-jeans-top.png",
+          "sha256": "f5cc19d88b3949289d5fbfeef0eadae954e2838187e56292046bb8aee1ea5cbf"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/shacket-jeans-bottom.png",
+          "sha256": "6054ecb2deec1ec47859fa50734d8c4c1b9daeec4ad6b1b3525d8b6cc440c0fd"
+        },
+        "outer": {
+          "path": "editorial/template-masks/shacket-checks-jeans-outer.png",
+          "sha256": "726acce655c6c302ac60a931f3946970d9961f4cc706d7c96e46c7327693c2e7"
+        }
+      },
+      "previewSHA256": "33d57f617d26f47052503465e6adb4434fc0c09a69bd9d591ec809e99d9e629f",
+      "limits": "Reused navy corduroy autumn photograph. Source-specific garment mask interprets checked palettes while retaining photographic folds, corduroy texture, two base chest pockets, oversized cut and pose. Check scale, alignment, pocket construction, cotton weave and regular-fit clearance are NOT reproduced. Inner tucked, outer open and untucked. Complete face, hands, shoes and all unmasked pixels remain unchanged. Actual garment-only products and owner facts are separate. A reused preview, not a new dedicated editorial or personal fit."
+    },
+    {
+      "key": "charcoal-tee--black-cargos--outer-grey-red-checked-shirt",
+      "garmentIds": [
+        "charcoal-tee",
+        "grey-red-checked-shirt",
+        "black-cargos"
+      ],
+      "hem": null,
+      "template": "shacket-checks-cargo",
+      "photo": "editorial/template-photos/shacket-cargo.webp",
+      "photoSHA256": "4e70a9f48ebf55560ad76fb298d3b8da5202bfa5c4d8109fab7b55bfff07b5ed",
+      "masks": {
+        "top": {
+          "path": "editorial/template-masks/shacket-cargo-top.png",
+          "sha256": "42652efa0ee8e8d4f66bd2a2514f166052d7e0feb0c6019041fbe75ec66ce9a1"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/shacket-cargo-bottom.png",
+          "sha256": "a05d567157f843f030e7c345f8af5e6c3cbe03ee449e6930f214af0b35d3f72f"
+        },
+        "outer": {
+          "path": "editorial/template-masks/shacket-checks-cargo-outer.png",
+          "sha256": "3087e8bc126073f0029cba162d43a5fb5938863643193fe4db9b9b65a92e69e7"
+        }
+      },
+      "previewSHA256": "b813102de85f8ee57a94507b7b12b614ad7cc62228fa7ebecefb46165d57e24f",
+      "limits": "Reused navy corduroy autumn photograph. Source-specific garment mask interprets checked palettes while retaining photographic folds, corduroy texture, two base chest pockets, oversized cut and pose. Check scale, alignment, pocket construction, cotton weave and regular-fit clearance are NOT reproduced. Inner tucked, outer open and untucked. Complete face, hands, shoes and all unmasked pixels remain unchanged. Actual garment-only products and owner facts are separate. A reused preview, not a new dedicated editorial or personal fit."
+    },
+    {
+      "key": "white-tee--black-cargos--outer-grey-red-checked-shirt",
+      "garmentIds": [
+        "white-tee",
+        "grey-red-checked-shirt",
+        "black-cargos"
+      ],
+      "hem": null,
+      "template": "shacket-checks-cargo",
+      "photo": "editorial/template-photos/shacket-cargo.webp",
+      "photoSHA256": "4e70a9f48ebf55560ad76fb298d3b8da5202bfa5c4d8109fab7b55bfff07b5ed",
+      "masks": {
+        "top": {
+          "path": "editorial/template-masks/shacket-cargo-top.png",
+          "sha256": "42652efa0ee8e8d4f66bd2a2514f166052d7e0feb0c6019041fbe75ec66ce9a1"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/shacket-cargo-bottom.png",
+          "sha256": "a05d567157f843f030e7c345f8af5e6c3cbe03ee449e6930f214af0b35d3f72f"
+        },
+        "outer": {
+          "path": "editorial/template-masks/shacket-checks-cargo-outer.png",
+          "sha256": "3087e8bc126073f0029cba162d43a5fb5938863643193fe4db9b9b65a92e69e7"
+        }
+      },
+      "previewSHA256": "8e8c67b262c18e16cdf74ef66f8528e0936d1672745a82f39ccfe8ab22b396fb",
+      "limits": "Reused navy corduroy autumn photograph. Source-specific garment mask interprets checked palettes while retaining photographic folds, corduroy texture, two base chest pockets, oversized cut and pose. Check scale, alignment, pocket construction, cotton weave and regular-fit clearance are NOT reproduced. Inner tucked, outer open and untucked. Complete face, hands, shoes and all unmasked pixels remain unchanged. Actual garment-only products and owner facts are separate. A reused preview, not a new dedicated editorial or personal fit."
+    },
+    {
+      "key": "sand-tee--black-cargos--outer-grey-red-checked-shirt",
+      "garmentIds": [
+        "sand-tee",
+        "grey-red-checked-shirt",
+        "black-cargos"
+      ],
+      "hem": null,
+      "template": "shacket-checks-cargo",
+      "photo": "editorial/template-photos/shacket-cargo.webp",
+      "photoSHA256": "4e70a9f48ebf55560ad76fb298d3b8da5202bfa5c4d8109fab7b55bfff07b5ed",
+      "masks": {
+        "top": {
+          "path": "editorial/template-masks/shacket-cargo-top.png",
+          "sha256": "42652efa0ee8e8d4f66bd2a2514f166052d7e0feb0c6019041fbe75ec66ce9a1"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/shacket-cargo-bottom.png",
+          "sha256": "a05d567157f843f030e7c345f8af5e6c3cbe03ee449e6930f214af0b35d3f72f"
+        },
+        "outer": {
+          "path": "editorial/template-masks/shacket-checks-cargo-outer.png",
+          "sha256": "3087e8bc126073f0029cba162d43a5fb5938863643193fe4db9b9b65a92e69e7"
+        }
+      },
+      "previewSHA256": "209df88caa21b476048e5cdbe96b0a51b299e83f112251b235163b0805434bc3",
+      "limits": "Reused navy corduroy autumn photograph. Source-specific garment mask interprets checked palettes while retaining photographic folds, corduroy texture, two base chest pockets, oversized cut and pose. Check scale, alignment, pocket construction, cotton weave and regular-fit clearance are NOT reproduced. Inner tucked, outer open and untucked. Complete face, hands, shoes and all unmasked pixels remain unchanged. Actual garment-only products and owner facts are separate. A reused preview, not a new dedicated editorial or personal fit."
+    },
+    {
+      "key": "lilac-tee--black-cargos--outer-grey-red-checked-shirt",
+      "garmentIds": [
+        "lilac-tee",
+        "grey-red-checked-shirt",
+        "black-cargos"
+      ],
+      "hem": null,
+      "template": "shacket-checks-cargo",
+      "photo": "editorial/template-photos/shacket-cargo.webp",
+      "photoSHA256": "4e70a9f48ebf55560ad76fb298d3b8da5202bfa5c4d8109fab7b55bfff07b5ed",
+      "masks": {
+        "top": {
+          "path": "editorial/template-masks/shacket-cargo-top.png",
+          "sha256": "42652efa0ee8e8d4f66bd2a2514f166052d7e0feb0c6019041fbe75ec66ce9a1"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/shacket-cargo-bottom.png",
+          "sha256": "a05d567157f843f030e7c345f8af5e6c3cbe03ee449e6930f214af0b35d3f72f"
+        },
+        "outer": {
+          "path": "editorial/template-masks/shacket-checks-cargo-outer.png",
+          "sha256": "3087e8bc126073f0029cba162d43a5fb5938863643193fe4db9b9b65a92e69e7"
+        }
+      },
+      "previewSHA256": "5c2dd5932e9388a50e411561eb4a95eb9eb1ec1c353e940515369ad176b14ee6",
+      "limits": "Reused navy corduroy autumn photograph. Source-specific garment mask interprets checked palettes while retaining photographic folds, corduroy texture, two base chest pockets, oversized cut and pose. Check scale, alignment, pocket construction, cotton weave and regular-fit clearance are NOT reproduced. Inner tucked, outer open and untucked. Complete face, hands, shoes and all unmasked pixels remain unchanged. Actual garment-only products and owner facts are separate. A reused preview, not a new dedicated editorial or personal fit."
+    },
+    {
+      "key": "red-tee--black-cargos--outer-grey-red-checked-shirt",
+      "garmentIds": [
+        "red-tee",
+        "grey-red-checked-shirt",
+        "black-cargos"
+      ],
+      "hem": null,
+      "template": "shacket-checks-cargo",
+      "photo": "editorial/template-photos/shacket-cargo.webp",
+      "photoSHA256": "4e70a9f48ebf55560ad76fb298d3b8da5202bfa5c4d8109fab7b55bfff07b5ed",
+      "masks": {
+        "top": {
+          "path": "editorial/template-masks/shacket-cargo-top.png",
+          "sha256": "42652efa0ee8e8d4f66bd2a2514f166052d7e0feb0c6019041fbe75ec66ce9a1"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/shacket-cargo-bottom.png",
+          "sha256": "a05d567157f843f030e7c345f8af5e6c3cbe03ee449e6930f214af0b35d3f72f"
+        },
+        "outer": {
+          "path": "editorial/template-masks/shacket-checks-cargo-outer.png",
+          "sha256": "3087e8bc126073f0029cba162d43a5fb5938863643193fe4db9b9b65a92e69e7"
+        }
+      },
+      "previewSHA256": "8e94ed111ec81da4939086136eea807d159f17150eba25160ad090a2f0bbdf19",
+      "limits": "Reused navy corduroy autumn photograph. Source-specific garment mask interprets checked palettes while retaining photographic folds, corduroy texture, two base chest pockets, oversized cut and pose. Check scale, alignment, pocket construction, cotton weave and regular-fit clearance are NOT reproduced. Inner tucked, outer open and untucked. Complete face, hands, shoes and all unmasked pixels remain unchanged. Actual garment-only products and owner facts are separate. A reused preview, not a new dedicated editorial or personal fit."
+    },
+    {
+      "key": "light-blue-long-sleeve--black-cargos--outer-grey-red-checked-shirt",
+      "garmentIds": [
+        "light-blue-long-sleeve",
+        "grey-red-checked-shirt",
+        "black-cargos"
+      ],
+      "hem": null,
+      "template": "shacket-checks-cargo",
+      "photo": "editorial/template-photos/shacket-cargo.webp",
+      "photoSHA256": "4e70a9f48ebf55560ad76fb298d3b8da5202bfa5c4d8109fab7b55bfff07b5ed",
+      "masks": {
+        "top": {
+          "path": "editorial/template-masks/shacket-cargo-top.png",
+          "sha256": "42652efa0ee8e8d4f66bd2a2514f166052d7e0feb0c6019041fbe75ec66ce9a1"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/shacket-cargo-bottom.png",
+          "sha256": "a05d567157f843f030e7c345f8af5e6c3cbe03ee449e6930f214af0b35d3f72f"
+        },
+        "outer": {
+          "path": "editorial/template-masks/shacket-checks-cargo-outer.png",
+          "sha256": "3087e8bc126073f0029cba162d43a5fb5938863643193fe4db9b9b65a92e69e7"
+        }
+      },
+      "previewSHA256": "2f43e496a7ac4ba404fce01116ec7c852959653da1691989df34636931ed581c",
+      "limits": "Reused navy corduroy autumn photograph. Source-specific garment mask interprets checked palettes while retaining photographic folds, corduroy texture, two base chest pockets, oversized cut and pose. Check scale, alignment, pocket construction, cotton weave and regular-fit clearance are NOT reproduced. Inner tucked, outer open and untucked. Complete face, hands, shoes and all unmasked pixels remain unchanged. Actual garment-only products and owner facts are separate. A reused preview, not a new dedicated editorial or personal fit."
+    },
+    {
+      "key": "baby-pink-long-sleeve--black-cargos--outer-grey-red-checked-shirt",
+      "garmentIds": [
+        "baby-pink-long-sleeve",
+        "grey-red-checked-shirt",
+        "black-cargos"
+      ],
+      "hem": null,
+      "template": "shacket-checks-cargo",
+      "photo": "editorial/template-photos/shacket-cargo.webp",
+      "photoSHA256": "4e70a9f48ebf55560ad76fb298d3b8da5202bfa5c4d8109fab7b55bfff07b5ed",
+      "masks": {
+        "top": {
+          "path": "editorial/template-masks/shacket-cargo-top.png",
+          "sha256": "42652efa0ee8e8d4f66bd2a2514f166052d7e0feb0c6019041fbe75ec66ce9a1"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/shacket-cargo-bottom.png",
+          "sha256": "a05d567157f843f030e7c345f8af5e6c3cbe03ee449e6930f214af0b35d3f72f"
+        },
+        "outer": {
+          "path": "editorial/template-masks/shacket-checks-cargo-outer.png",
+          "sha256": "3087e8bc126073f0029cba162d43a5fb5938863643193fe4db9b9b65a92e69e7"
+        }
+      },
+      "previewSHA256": "b6c7d45c54bda20da79eaab3121bb4ef9e6a075ac2fe9321d68101bdb226cc9f",
+      "limits": "Reused navy corduroy autumn photograph. Source-specific garment mask interprets checked palettes while retaining photographic folds, corduroy texture, two base chest pockets, oversized cut and pose. Check scale, alignment, pocket construction, cotton weave and regular-fit clearance are NOT reproduced. Inner tucked, outer open and untucked. Complete face, hands, shoes and all unmasked pixels remain unchanged. Actual garment-only products and owner facts are separate. A reused preview, not a new dedicated editorial or personal fit."
+    },
+    {
+      "key": "navy-blue-long-sleeve--black-cargos--outer-grey-red-checked-shirt",
+      "garmentIds": [
+        "navy-blue-long-sleeve",
+        "grey-red-checked-shirt",
+        "black-cargos"
+      ],
+      "hem": null,
+      "template": "shacket-checks-cargo",
+      "photo": "editorial/template-photos/shacket-cargo.webp",
+      "photoSHA256": "4e70a9f48ebf55560ad76fb298d3b8da5202bfa5c4d8109fab7b55bfff07b5ed",
+      "masks": {
+        "top": {
+          "path": "editorial/template-masks/shacket-cargo-top.png",
+          "sha256": "42652efa0ee8e8d4f66bd2a2514f166052d7e0feb0c6019041fbe75ec66ce9a1"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/shacket-cargo-bottom.png",
+          "sha256": "a05d567157f843f030e7c345f8af5e6c3cbe03ee449e6930f214af0b35d3f72f"
+        },
+        "outer": {
+          "path": "editorial/template-masks/shacket-checks-cargo-outer.png",
+          "sha256": "3087e8bc126073f0029cba162d43a5fb5938863643193fe4db9b9b65a92e69e7"
+        }
+      },
+      "previewSHA256": "3cc9752a3ef71909ab5e4767c6fdc07f8f2deb28695ba47c02075fb039f9a4ef",
+      "limits": "Reused navy corduroy autumn photograph. Source-specific garment mask interprets checked palettes while retaining photographic folds, corduroy texture, two base chest pockets, oversized cut and pose. Check scale, alignment, pocket construction, cotton weave and regular-fit clearance are NOT reproduced. Inner tucked, outer open and untucked. Complete face, hands, shoes and all unmasked pixels remain unchanged. Actual garment-only products and owner facts are separate. A reused preview, not a new dedicated editorial or personal fit."
+    },
+    {
+      "key": "charcoal-tee--deep-charcoal-cargos--outer-grey-red-checked-shirt",
+      "garmentIds": [
+        "charcoal-tee",
+        "grey-red-checked-shirt",
+        "deep-charcoal-cargos"
+      ],
+      "hem": null,
+      "template": "shacket-checks-cargo",
+      "photo": "editorial/template-photos/shacket-cargo.webp",
+      "photoSHA256": "4e70a9f48ebf55560ad76fb298d3b8da5202bfa5c4d8109fab7b55bfff07b5ed",
+      "masks": {
+        "top": {
+          "path": "editorial/template-masks/shacket-cargo-top.png",
+          "sha256": "42652efa0ee8e8d4f66bd2a2514f166052d7e0feb0c6019041fbe75ec66ce9a1"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/shacket-cargo-bottom.png",
+          "sha256": "a05d567157f843f030e7c345f8af5e6c3cbe03ee449e6930f214af0b35d3f72f"
+        },
+        "outer": {
+          "path": "editorial/template-masks/shacket-checks-cargo-outer.png",
+          "sha256": "3087e8bc126073f0029cba162d43a5fb5938863643193fe4db9b9b65a92e69e7"
+        }
+      },
+      "previewSHA256": "037a9c84f9c3e87dd1e01463b66b01d5df6237b3f82174aa7387546b70ceb435",
+      "limits": "Reused navy corduroy autumn photograph. Source-specific garment mask interprets checked palettes while retaining photographic folds, corduroy texture, two base chest pockets, oversized cut and pose. Check scale, alignment, pocket construction, cotton weave and regular-fit clearance are NOT reproduced. Inner tucked, outer open and untucked. Complete face, hands, shoes and all unmasked pixels remain unchanged. Actual garment-only products and owner facts are separate. A reused preview, not a new dedicated editorial or personal fit."
+    },
+    {
+      "key": "white-tee--deep-charcoal-cargos--outer-grey-red-checked-shirt",
+      "garmentIds": [
+        "white-tee",
+        "grey-red-checked-shirt",
+        "deep-charcoal-cargos"
+      ],
+      "hem": null,
+      "template": "shacket-checks-cargo",
+      "photo": "editorial/template-photos/shacket-cargo.webp",
+      "photoSHA256": "4e70a9f48ebf55560ad76fb298d3b8da5202bfa5c4d8109fab7b55bfff07b5ed",
+      "masks": {
+        "top": {
+          "path": "editorial/template-masks/shacket-cargo-top.png",
+          "sha256": "42652efa0ee8e8d4f66bd2a2514f166052d7e0feb0c6019041fbe75ec66ce9a1"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/shacket-cargo-bottom.png",
+          "sha256": "a05d567157f843f030e7c345f8af5e6c3cbe03ee449e6930f214af0b35d3f72f"
+        },
+        "outer": {
+          "path": "editorial/template-masks/shacket-checks-cargo-outer.png",
+          "sha256": "3087e8bc126073f0029cba162d43a5fb5938863643193fe4db9b9b65a92e69e7"
+        }
+      },
+      "previewSHA256": "fca9802d655a624861549930ae8e81ade13b0a12cfcf291a22980508ac31b058",
+      "limits": "Reused navy corduroy autumn photograph. Source-specific garment mask interprets checked palettes while retaining photographic folds, corduroy texture, two base chest pockets, oversized cut and pose. Check scale, alignment, pocket construction, cotton weave and regular-fit clearance are NOT reproduced. Inner tucked, outer open and untucked. Complete face, hands, shoes and all unmasked pixels remain unchanged. Actual garment-only products and owner facts are separate. A reused preview, not a new dedicated editorial or personal fit."
+    },
+    {
+      "key": "sand-tee--deep-charcoal-cargos--outer-grey-red-checked-shirt",
+      "garmentIds": [
+        "sand-tee",
+        "grey-red-checked-shirt",
+        "deep-charcoal-cargos"
+      ],
+      "hem": null,
+      "template": "shacket-checks-cargo",
+      "photo": "editorial/template-photos/shacket-cargo.webp",
+      "photoSHA256": "4e70a9f48ebf55560ad76fb298d3b8da5202bfa5c4d8109fab7b55bfff07b5ed",
+      "masks": {
+        "top": {
+          "path": "editorial/template-masks/shacket-cargo-top.png",
+          "sha256": "42652efa0ee8e8d4f66bd2a2514f166052d7e0feb0c6019041fbe75ec66ce9a1"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/shacket-cargo-bottom.png",
+          "sha256": "a05d567157f843f030e7c345f8af5e6c3cbe03ee449e6930f214af0b35d3f72f"
+        },
+        "outer": {
+          "path": "editorial/template-masks/shacket-checks-cargo-outer.png",
+          "sha256": "3087e8bc126073f0029cba162d43a5fb5938863643193fe4db9b9b65a92e69e7"
+        }
+      },
+      "previewSHA256": "9ab027463b73491e1fe4bc15a83ffef3839f3ec4ca987a22307619024c8b20ba",
+      "limits": "Reused navy corduroy autumn photograph. Source-specific garment mask interprets checked palettes while retaining photographic folds, corduroy texture, two base chest pockets, oversized cut and pose. Check scale, alignment, pocket construction, cotton weave and regular-fit clearance are NOT reproduced. Inner tucked, outer open and untucked. Complete face, hands, shoes and all unmasked pixels remain unchanged. Actual garment-only products and owner facts are separate. A reused preview, not a new dedicated editorial or personal fit."
+    },
+    {
+      "key": "lilac-tee--deep-charcoal-cargos--outer-grey-red-checked-shirt",
+      "garmentIds": [
+        "lilac-tee",
+        "grey-red-checked-shirt",
+        "deep-charcoal-cargos"
+      ],
+      "hem": null,
+      "template": "shacket-checks-cargo",
+      "photo": "editorial/template-photos/shacket-cargo.webp",
+      "photoSHA256": "4e70a9f48ebf55560ad76fb298d3b8da5202bfa5c4d8109fab7b55bfff07b5ed",
+      "masks": {
+        "top": {
+          "path": "editorial/template-masks/shacket-cargo-top.png",
+          "sha256": "42652efa0ee8e8d4f66bd2a2514f166052d7e0feb0c6019041fbe75ec66ce9a1"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/shacket-cargo-bottom.png",
+          "sha256": "a05d567157f843f030e7c345f8af5e6c3cbe03ee449e6930f214af0b35d3f72f"
+        },
+        "outer": {
+          "path": "editorial/template-masks/shacket-checks-cargo-outer.png",
+          "sha256": "3087e8bc126073f0029cba162d43a5fb5938863643193fe4db9b9b65a92e69e7"
+        }
+      },
+      "previewSHA256": "9646a9a4740059976cb1d45c499e90c3c3156931ef7b0507979311f885d562b5",
+      "limits": "Reused navy corduroy autumn photograph. Source-specific garment mask interprets checked palettes while retaining photographic folds, corduroy texture, two base chest pockets, oversized cut and pose. Check scale, alignment, pocket construction, cotton weave and regular-fit clearance are NOT reproduced. Inner tucked, outer open and untucked. Complete face, hands, shoes and all unmasked pixels remain unchanged. Actual garment-only products and owner facts are separate. A reused preview, not a new dedicated editorial or personal fit."
+    },
+    {
+      "key": "red-tee--deep-charcoal-cargos--outer-grey-red-checked-shirt",
+      "garmentIds": [
+        "red-tee",
+        "grey-red-checked-shirt",
+        "deep-charcoal-cargos"
+      ],
+      "hem": null,
+      "template": "shacket-checks-cargo",
+      "photo": "editorial/template-photos/shacket-cargo.webp",
+      "photoSHA256": "4e70a9f48ebf55560ad76fb298d3b8da5202bfa5c4d8109fab7b55bfff07b5ed",
+      "masks": {
+        "top": {
+          "path": "editorial/template-masks/shacket-cargo-top.png",
+          "sha256": "42652efa0ee8e8d4f66bd2a2514f166052d7e0feb0c6019041fbe75ec66ce9a1"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/shacket-cargo-bottom.png",
+          "sha256": "a05d567157f843f030e7c345f8af5e6c3cbe03ee449e6930f214af0b35d3f72f"
+        },
+        "outer": {
+          "path": "editorial/template-masks/shacket-checks-cargo-outer.png",
+          "sha256": "3087e8bc126073f0029cba162d43a5fb5938863643193fe4db9b9b65a92e69e7"
+        }
+      },
+      "previewSHA256": "4af96087e7a1bcb3cd719a83918dd513379c4185cb119634b16ab74a4384105b",
+      "limits": "Reused navy corduroy autumn photograph. Source-specific garment mask interprets checked palettes while retaining photographic folds, corduroy texture, two base chest pockets, oversized cut and pose. Check scale, alignment, pocket construction, cotton weave and regular-fit clearance are NOT reproduced. Inner tucked, outer open and untucked. Complete face, hands, shoes and all unmasked pixels remain unchanged. Actual garment-only products and owner facts are separate. A reused preview, not a new dedicated editorial or personal fit."
+    },
+    {
+      "key": "light-blue-long-sleeve--deep-charcoal-cargos--outer-grey-red-checked-shirt",
+      "garmentIds": [
+        "light-blue-long-sleeve",
+        "grey-red-checked-shirt",
+        "deep-charcoal-cargos"
+      ],
+      "hem": null,
+      "template": "shacket-checks-cargo",
+      "photo": "editorial/template-photos/shacket-cargo.webp",
+      "photoSHA256": "4e70a9f48ebf55560ad76fb298d3b8da5202bfa5c4d8109fab7b55bfff07b5ed",
+      "masks": {
+        "top": {
+          "path": "editorial/template-masks/shacket-cargo-top.png",
+          "sha256": "42652efa0ee8e8d4f66bd2a2514f166052d7e0feb0c6019041fbe75ec66ce9a1"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/shacket-cargo-bottom.png",
+          "sha256": "a05d567157f843f030e7c345f8af5e6c3cbe03ee449e6930f214af0b35d3f72f"
+        },
+        "outer": {
+          "path": "editorial/template-masks/shacket-checks-cargo-outer.png",
+          "sha256": "3087e8bc126073f0029cba162d43a5fb5938863643193fe4db9b9b65a92e69e7"
+        }
+      },
+      "previewSHA256": "e161a1123fb19d6481721c6b342dfd205c6e73ed92bce2d44fd2d0a63ce730a7",
+      "limits": "Reused navy corduroy autumn photograph. Source-specific garment mask interprets checked palettes while retaining photographic folds, corduroy texture, two base chest pockets, oversized cut and pose. Check scale, alignment, pocket construction, cotton weave and regular-fit clearance are NOT reproduced. Inner tucked, outer open and untucked. Complete face, hands, shoes and all unmasked pixels remain unchanged. Actual garment-only products and owner facts are separate. A reused preview, not a new dedicated editorial or personal fit."
+    },
+    {
+      "key": "baby-pink-long-sleeve--deep-charcoal-cargos--outer-grey-red-checked-shirt",
+      "garmentIds": [
+        "baby-pink-long-sleeve",
+        "grey-red-checked-shirt",
+        "deep-charcoal-cargos"
+      ],
+      "hem": null,
+      "template": "shacket-checks-cargo",
+      "photo": "editorial/template-photos/shacket-cargo.webp",
+      "photoSHA256": "4e70a9f48ebf55560ad76fb298d3b8da5202bfa5c4d8109fab7b55bfff07b5ed",
+      "masks": {
+        "top": {
+          "path": "editorial/template-masks/shacket-cargo-top.png",
+          "sha256": "42652efa0ee8e8d4f66bd2a2514f166052d7e0feb0c6019041fbe75ec66ce9a1"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/shacket-cargo-bottom.png",
+          "sha256": "a05d567157f843f030e7c345f8af5e6c3cbe03ee449e6930f214af0b35d3f72f"
+        },
+        "outer": {
+          "path": "editorial/template-masks/shacket-checks-cargo-outer.png",
+          "sha256": "3087e8bc126073f0029cba162d43a5fb5938863643193fe4db9b9b65a92e69e7"
+        }
+      },
+      "previewSHA256": "3c70a0f0ae4ac91127e89711512e58a34a5f5732262e7e99fdac4e4c8982e9a7",
+      "limits": "Reused navy corduroy autumn photograph. Source-specific garment mask interprets checked palettes while retaining photographic folds, corduroy texture, two base chest pockets, oversized cut and pose. Check scale, alignment, pocket construction, cotton weave and regular-fit clearance are NOT reproduced. Inner tucked, outer open and untucked. Complete face, hands, shoes and all unmasked pixels remain unchanged. Actual garment-only products and owner facts are separate. A reused preview, not a new dedicated editorial or personal fit."
+    },
+    {
+      "key": "navy-blue-long-sleeve--deep-charcoal-cargos--outer-grey-red-checked-shirt",
+      "garmentIds": [
+        "navy-blue-long-sleeve",
+        "grey-red-checked-shirt",
+        "deep-charcoal-cargos"
+      ],
+      "hem": null,
+      "template": "shacket-checks-cargo",
+      "photo": "editorial/template-photos/shacket-cargo.webp",
+      "photoSHA256": "4e70a9f48ebf55560ad76fb298d3b8da5202bfa5c4d8109fab7b55bfff07b5ed",
+      "masks": {
+        "top": {
+          "path": "editorial/template-masks/shacket-cargo-top.png",
+          "sha256": "42652efa0ee8e8d4f66bd2a2514f166052d7e0feb0c6019041fbe75ec66ce9a1"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/shacket-cargo-bottom.png",
+          "sha256": "a05d567157f843f030e7c345f8af5e6c3cbe03ee449e6930f214af0b35d3f72f"
+        },
+        "outer": {
+          "path": "editorial/template-masks/shacket-checks-cargo-outer.png",
+          "sha256": "3087e8bc126073f0029cba162d43a5fb5938863643193fe4db9b9b65a92e69e7"
+        }
+      },
+      "previewSHA256": "516355f4f38e22942333e8542d1422abb7ba46b4d6c7ccfbf82df32e7a86268f",
+      "limits": "Reused navy corduroy autumn photograph. Source-specific garment mask interprets checked palettes while retaining photographic folds, corduroy texture, two base chest pockets, oversized cut and pose. Check scale, alignment, pocket construction, cotton weave and regular-fit clearance are NOT reproduced. Inner tucked, outer open and untucked. Complete face, hands, shoes and all unmasked pixels remain unchanged. Actual garment-only products and owner facts are separate. A reused preview, not a new dedicated editorial or personal fit."
+    },
+    {
+      "key": "charcoal-tee--olive-cargos--outer-grey-red-checked-shirt",
+      "garmentIds": [
+        "charcoal-tee",
+        "grey-red-checked-shirt",
+        "olive-cargos"
+      ],
+      "hem": null,
+      "template": "shacket-checks-cargo",
+      "photo": "editorial/template-photos/shacket-cargo.webp",
+      "photoSHA256": "4e70a9f48ebf55560ad76fb298d3b8da5202bfa5c4d8109fab7b55bfff07b5ed",
+      "masks": {
+        "top": {
+          "path": "editorial/template-masks/shacket-cargo-top.png",
+          "sha256": "42652efa0ee8e8d4f66bd2a2514f166052d7e0feb0c6019041fbe75ec66ce9a1"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/shacket-cargo-bottom.png",
+          "sha256": "a05d567157f843f030e7c345f8af5e6c3cbe03ee449e6930f214af0b35d3f72f"
+        },
+        "outer": {
+          "path": "editorial/template-masks/shacket-checks-cargo-outer.png",
+          "sha256": "3087e8bc126073f0029cba162d43a5fb5938863643193fe4db9b9b65a92e69e7"
+        }
+      },
+      "previewSHA256": "e703a10dafb7e06b2433dd2f3c797016a45d28141c976629899b12178c0c4598",
+      "limits": "Reused navy corduroy autumn photograph. Source-specific garment mask interprets checked palettes while retaining photographic folds, corduroy texture, two base chest pockets, oversized cut and pose. Check scale, alignment, pocket construction, cotton weave and regular-fit clearance are NOT reproduced. Inner tucked, outer open and untucked. Complete face, hands, shoes and all unmasked pixels remain unchanged. Actual garment-only products and owner facts are separate. A reused preview, not a new dedicated editorial or personal fit."
+    },
+    {
+      "key": "white-tee--olive-cargos--outer-grey-red-checked-shirt",
+      "garmentIds": [
+        "white-tee",
+        "grey-red-checked-shirt",
+        "olive-cargos"
+      ],
+      "hem": null,
+      "template": "shacket-checks-cargo",
+      "photo": "editorial/template-photos/shacket-cargo.webp",
+      "photoSHA256": "4e70a9f48ebf55560ad76fb298d3b8da5202bfa5c4d8109fab7b55bfff07b5ed",
+      "masks": {
+        "top": {
+          "path": "editorial/template-masks/shacket-cargo-top.png",
+          "sha256": "42652efa0ee8e8d4f66bd2a2514f166052d7e0feb0c6019041fbe75ec66ce9a1"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/shacket-cargo-bottom.png",
+          "sha256": "a05d567157f843f030e7c345f8af5e6c3cbe03ee449e6930f214af0b35d3f72f"
+        },
+        "outer": {
+          "path": "editorial/template-masks/shacket-checks-cargo-outer.png",
+          "sha256": "3087e8bc126073f0029cba162d43a5fb5938863643193fe4db9b9b65a92e69e7"
+        }
+      },
+      "previewSHA256": "664de5aea839021385c527285292b68ab5910504982de349e7e1095ef40ee92e",
+      "limits": "Reused navy corduroy autumn photograph. Source-specific garment mask interprets checked palettes while retaining photographic folds, corduroy texture, two base chest pockets, oversized cut and pose. Check scale, alignment, pocket construction, cotton weave and regular-fit clearance are NOT reproduced. Inner tucked, outer open and untucked. Complete face, hands, shoes and all unmasked pixels remain unchanged. Actual garment-only products and owner facts are separate. A reused preview, not a new dedicated editorial or personal fit."
+    },
+    {
+      "key": "sand-tee--olive-cargos--outer-grey-red-checked-shirt",
+      "garmentIds": [
+        "sand-tee",
+        "grey-red-checked-shirt",
+        "olive-cargos"
+      ],
+      "hem": null,
+      "template": "shacket-checks-cargo",
+      "photo": "editorial/template-photos/shacket-cargo.webp",
+      "photoSHA256": "4e70a9f48ebf55560ad76fb298d3b8da5202bfa5c4d8109fab7b55bfff07b5ed",
+      "masks": {
+        "top": {
+          "path": "editorial/template-masks/shacket-cargo-top.png",
+          "sha256": "42652efa0ee8e8d4f66bd2a2514f166052d7e0feb0c6019041fbe75ec66ce9a1"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/shacket-cargo-bottom.png",
+          "sha256": "a05d567157f843f030e7c345f8af5e6c3cbe03ee449e6930f214af0b35d3f72f"
+        },
+        "outer": {
+          "path": "editorial/template-masks/shacket-checks-cargo-outer.png",
+          "sha256": "3087e8bc126073f0029cba162d43a5fb5938863643193fe4db9b9b65a92e69e7"
+        }
+      },
+      "previewSHA256": "2e0fa4e9f70a8873d353ed2e6b69bb2168363d0816cc9bb4243cac2df3387f6b",
+      "limits": "Reused navy corduroy autumn photograph. Source-specific garment mask interprets checked palettes while retaining photographic folds, corduroy texture, two base chest pockets, oversized cut and pose. Check scale, alignment, pocket construction, cotton weave and regular-fit clearance are NOT reproduced. Inner tucked, outer open and untucked. Complete face, hands, shoes and all unmasked pixels remain unchanged. Actual garment-only products and owner facts are separate. A reused preview, not a new dedicated editorial or personal fit."
+    },
+    {
+      "key": "lilac-tee--olive-cargos--outer-grey-red-checked-shirt",
+      "garmentIds": [
+        "lilac-tee",
+        "grey-red-checked-shirt",
+        "olive-cargos"
+      ],
+      "hem": null,
+      "template": "shacket-checks-cargo",
+      "photo": "editorial/template-photos/shacket-cargo.webp",
+      "photoSHA256": "4e70a9f48ebf55560ad76fb298d3b8da5202bfa5c4d8109fab7b55bfff07b5ed",
+      "masks": {
+        "top": {
+          "path": "editorial/template-masks/shacket-cargo-top.png",
+          "sha256": "42652efa0ee8e8d4f66bd2a2514f166052d7e0feb0c6019041fbe75ec66ce9a1"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/shacket-cargo-bottom.png",
+          "sha256": "a05d567157f843f030e7c345f8af5e6c3cbe03ee449e6930f214af0b35d3f72f"
+        },
+        "outer": {
+          "path": "editorial/template-masks/shacket-checks-cargo-outer.png",
+          "sha256": "3087e8bc126073f0029cba162d43a5fb5938863643193fe4db9b9b65a92e69e7"
+        }
+      },
+      "previewSHA256": "b0608bb53b8ce7409d12492486bbc7f0fdeb9a522891090ad0143f6c4030bc6d",
+      "limits": "Reused navy corduroy autumn photograph. Source-specific garment mask interprets checked palettes while retaining photographic folds, corduroy texture, two base chest pockets, oversized cut and pose. Check scale, alignment, pocket construction, cotton weave and regular-fit clearance are NOT reproduced. Inner tucked, outer open and untucked. Complete face, hands, shoes and all unmasked pixels remain unchanged. Actual garment-only products and owner facts are separate. A reused preview, not a new dedicated editorial or personal fit."
+    },
+    {
+      "key": "red-tee--olive-cargos--outer-grey-red-checked-shirt",
+      "garmentIds": [
+        "red-tee",
+        "grey-red-checked-shirt",
+        "olive-cargos"
+      ],
+      "hem": null,
+      "template": "shacket-checks-cargo",
+      "photo": "editorial/template-photos/shacket-cargo.webp",
+      "photoSHA256": "4e70a9f48ebf55560ad76fb298d3b8da5202bfa5c4d8109fab7b55bfff07b5ed",
+      "masks": {
+        "top": {
+          "path": "editorial/template-masks/shacket-cargo-top.png",
+          "sha256": "42652efa0ee8e8d4f66bd2a2514f166052d7e0feb0c6019041fbe75ec66ce9a1"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/shacket-cargo-bottom.png",
+          "sha256": "a05d567157f843f030e7c345f8af5e6c3cbe03ee449e6930f214af0b35d3f72f"
+        },
+        "outer": {
+          "path": "editorial/template-masks/shacket-checks-cargo-outer.png",
+          "sha256": "3087e8bc126073f0029cba162d43a5fb5938863643193fe4db9b9b65a92e69e7"
+        }
+      },
+      "previewSHA256": "2d1af3571c4a860eaab249007ab6b429aeb4b099d58d157ba642e812ff413028",
+      "limits": "Reused navy corduroy autumn photograph. Source-specific garment mask interprets checked palettes while retaining photographic folds, corduroy texture, two base chest pockets, oversized cut and pose. Check scale, alignment, pocket construction, cotton weave and regular-fit clearance are NOT reproduced. Inner tucked, outer open and untucked. Complete face, hands, shoes and all unmasked pixels remain unchanged. Actual garment-only products and owner facts are separate. A reused preview, not a new dedicated editorial or personal fit."
+    },
+    {
+      "key": "light-blue-long-sleeve--olive-cargos--outer-grey-red-checked-shirt",
+      "garmentIds": [
+        "light-blue-long-sleeve",
+        "grey-red-checked-shirt",
+        "olive-cargos"
+      ],
+      "hem": null,
+      "template": "shacket-checks-cargo",
+      "photo": "editorial/template-photos/shacket-cargo.webp",
+      "photoSHA256": "4e70a9f48ebf55560ad76fb298d3b8da5202bfa5c4d8109fab7b55bfff07b5ed",
+      "masks": {
+        "top": {
+          "path": "editorial/template-masks/shacket-cargo-top.png",
+          "sha256": "42652efa0ee8e8d4f66bd2a2514f166052d7e0feb0c6019041fbe75ec66ce9a1"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/shacket-cargo-bottom.png",
+          "sha256": "a05d567157f843f030e7c345f8af5e6c3cbe03ee449e6930f214af0b35d3f72f"
+        },
+        "outer": {
+          "path": "editorial/template-masks/shacket-checks-cargo-outer.png",
+          "sha256": "3087e8bc126073f0029cba162d43a5fb5938863643193fe4db9b9b65a92e69e7"
+        }
+      },
+      "previewSHA256": "bce56d20e7bc03b060607424e692af9162a1214368b657f24eee798b05eb1f9b",
+      "limits": "Reused navy corduroy autumn photograph. Source-specific garment mask interprets checked palettes while retaining photographic folds, corduroy texture, two base chest pockets, oversized cut and pose. Check scale, alignment, pocket construction, cotton weave and regular-fit clearance are NOT reproduced. Inner tucked, outer open and untucked. Complete face, hands, shoes and all unmasked pixels remain unchanged. Actual garment-only products and owner facts are separate. A reused preview, not a new dedicated editorial or personal fit."
+    },
+    {
+      "key": "baby-pink-long-sleeve--olive-cargos--outer-grey-red-checked-shirt",
+      "garmentIds": [
+        "baby-pink-long-sleeve",
+        "grey-red-checked-shirt",
+        "olive-cargos"
+      ],
+      "hem": null,
+      "template": "shacket-checks-cargo",
+      "photo": "editorial/template-photos/shacket-cargo.webp",
+      "photoSHA256": "4e70a9f48ebf55560ad76fb298d3b8da5202bfa5c4d8109fab7b55bfff07b5ed",
+      "masks": {
+        "top": {
+          "path": "editorial/template-masks/shacket-cargo-top.png",
+          "sha256": "42652efa0ee8e8d4f66bd2a2514f166052d7e0feb0c6019041fbe75ec66ce9a1"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/shacket-cargo-bottom.png",
+          "sha256": "a05d567157f843f030e7c345f8af5e6c3cbe03ee449e6930f214af0b35d3f72f"
+        },
+        "outer": {
+          "path": "editorial/template-masks/shacket-checks-cargo-outer.png",
+          "sha256": "3087e8bc126073f0029cba162d43a5fb5938863643193fe4db9b9b65a92e69e7"
+        }
+      },
+      "previewSHA256": "4a829bbfef175d42a8f463c0ee145b1b59ed241c124125dc5d173f858dfbcf16",
+      "limits": "Reused navy corduroy autumn photograph. Source-specific garment mask interprets checked palettes while retaining photographic folds, corduroy texture, two base chest pockets, oversized cut and pose. Check scale, alignment, pocket construction, cotton weave and regular-fit clearance are NOT reproduced. Inner tucked, outer open and untucked. Complete face, hands, shoes and all unmasked pixels remain unchanged. Actual garment-only products and owner facts are separate. A reused preview, not a new dedicated editorial or personal fit."
+    },
+    {
+      "key": "navy-blue-long-sleeve--olive-cargos--outer-grey-red-checked-shirt",
+      "garmentIds": [
+        "navy-blue-long-sleeve",
+        "grey-red-checked-shirt",
+        "olive-cargos"
+      ],
+      "hem": null,
+      "template": "shacket-checks-cargo",
+      "photo": "editorial/template-photos/shacket-cargo.webp",
+      "photoSHA256": "4e70a9f48ebf55560ad76fb298d3b8da5202bfa5c4d8109fab7b55bfff07b5ed",
+      "masks": {
+        "top": {
+          "path": "editorial/template-masks/shacket-cargo-top.png",
+          "sha256": "42652efa0ee8e8d4f66bd2a2514f166052d7e0feb0c6019041fbe75ec66ce9a1"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/shacket-cargo-bottom.png",
+          "sha256": "a05d567157f843f030e7c345f8af5e6c3cbe03ee449e6930f214af0b35d3f72f"
+        },
+        "outer": {
+          "path": "editorial/template-masks/shacket-checks-cargo-outer.png",
+          "sha256": "3087e8bc126073f0029cba162d43a5fb5938863643193fe4db9b9b65a92e69e7"
+        }
+      },
+      "previewSHA256": "5a243351d68c942d93441516e75ca358f50304dcab98af33d5fc2143bddcb4df",
+      "limits": "Reused navy corduroy autumn photograph. Source-specific garment mask interprets checked palettes while retaining photographic folds, corduroy texture, two base chest pockets, oversized cut and pose. Check scale, alignment, pocket construction, cotton weave and regular-fit clearance are NOT reproduced. Inner tucked, outer open and untucked. Complete face, hands, shoes and all unmasked pixels remain unchanged. Actual garment-only products and owner facts are separate. A reused preview, not a new dedicated editorial or personal fit."
+    },
+    {
+      "key": "charcoal-tee--light-grey-jeans--outer-grey-red-checked-shirt",
+      "garmentIds": [
+        "charcoal-tee",
+        "grey-red-checked-shirt",
+        "light-grey-jeans"
+      ],
+      "hem": null,
+      "template": "shacket-checks-jeans",
+      "photo": "editorial/template-photos/shacket-jeans.webp",
+      "photoSHA256": "9422ecb55395175a46bfd13eb32e75ce44985abacdc2b579888d6ed6523ee0e0",
+      "masks": {
+        "top": {
+          "path": "editorial/template-masks/shacket-jeans-top.png",
+          "sha256": "f5cc19d88b3949289d5fbfeef0eadae954e2838187e56292046bb8aee1ea5cbf"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/shacket-jeans-bottom.png",
+          "sha256": "6054ecb2deec1ec47859fa50734d8c4c1b9daeec4ad6b1b3525d8b6cc440c0fd"
+        },
+        "outer": {
+          "path": "editorial/template-masks/shacket-checks-jeans-outer.png",
+          "sha256": "726acce655c6c302ac60a931f3946970d9961f4cc706d7c96e46c7327693c2e7"
+        }
+      },
+      "previewSHA256": "c148bf0a8275831e93329ace2a60311db924ec1ed85c1fba0e7127ab71d1fe8b",
+      "limits": "Reused navy corduroy autumn photograph. Source-specific garment mask interprets checked palettes while retaining photographic folds, corduroy texture, two base chest pockets, oversized cut and pose. Check scale, alignment, pocket construction, cotton weave and regular-fit clearance are NOT reproduced. Inner tucked, outer open and untucked. Complete face, hands, shoes and all unmasked pixels remain unchanged. Actual garment-only products and owner facts are separate. A reused preview, not a new dedicated editorial or personal fit."
+    },
+    {
+      "key": "white-tee--light-grey-jeans--outer-grey-red-checked-shirt",
+      "garmentIds": [
+        "white-tee",
+        "grey-red-checked-shirt",
+        "light-grey-jeans"
+      ],
+      "hem": null,
+      "template": "shacket-checks-jeans",
+      "photo": "editorial/template-photos/shacket-jeans.webp",
+      "photoSHA256": "9422ecb55395175a46bfd13eb32e75ce44985abacdc2b579888d6ed6523ee0e0",
+      "masks": {
+        "top": {
+          "path": "editorial/template-masks/shacket-jeans-top.png",
+          "sha256": "f5cc19d88b3949289d5fbfeef0eadae954e2838187e56292046bb8aee1ea5cbf"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/shacket-jeans-bottom.png",
+          "sha256": "6054ecb2deec1ec47859fa50734d8c4c1b9daeec4ad6b1b3525d8b6cc440c0fd"
+        },
+        "outer": {
+          "path": "editorial/template-masks/shacket-checks-jeans-outer.png",
+          "sha256": "726acce655c6c302ac60a931f3946970d9961f4cc706d7c96e46c7327693c2e7"
+        }
+      },
+      "previewSHA256": "cba2d2ee137f222a573b47bced0e2e9809f0fdd7d659f27f33876daf63e68095",
+      "limits": "Reused navy corduroy autumn photograph. Source-specific garment mask interprets checked palettes while retaining photographic folds, corduroy texture, two base chest pockets, oversized cut and pose. Check scale, alignment, pocket construction, cotton weave and regular-fit clearance are NOT reproduced. Inner tucked, outer open and untucked. Complete face, hands, shoes and all unmasked pixels remain unchanged. Actual garment-only products and owner facts are separate. A reused preview, not a new dedicated editorial or personal fit."
+    },
+    {
+      "key": "sand-tee--light-grey-jeans--outer-grey-red-checked-shirt",
+      "garmentIds": [
+        "sand-tee",
+        "grey-red-checked-shirt",
+        "light-grey-jeans"
+      ],
+      "hem": null,
+      "template": "shacket-checks-jeans",
+      "photo": "editorial/template-photos/shacket-jeans.webp",
+      "photoSHA256": "9422ecb55395175a46bfd13eb32e75ce44985abacdc2b579888d6ed6523ee0e0",
+      "masks": {
+        "top": {
+          "path": "editorial/template-masks/shacket-jeans-top.png",
+          "sha256": "f5cc19d88b3949289d5fbfeef0eadae954e2838187e56292046bb8aee1ea5cbf"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/shacket-jeans-bottom.png",
+          "sha256": "6054ecb2deec1ec47859fa50734d8c4c1b9daeec4ad6b1b3525d8b6cc440c0fd"
+        },
+        "outer": {
+          "path": "editorial/template-masks/shacket-checks-jeans-outer.png",
+          "sha256": "726acce655c6c302ac60a931f3946970d9961f4cc706d7c96e46c7327693c2e7"
+        }
+      },
+      "previewSHA256": "efe06d46d970f13803add9480ae8a05429f45922a39733308718c5f908b1c5e5",
+      "limits": "Reused navy corduroy autumn photograph. Source-specific garment mask interprets checked palettes while retaining photographic folds, corduroy texture, two base chest pockets, oversized cut and pose. Check scale, alignment, pocket construction, cotton weave and regular-fit clearance are NOT reproduced. Inner tucked, outer open and untucked. Complete face, hands, shoes and all unmasked pixels remain unchanged. Actual garment-only products and owner facts are separate. A reused preview, not a new dedicated editorial or personal fit."
+    },
+    {
+      "key": "lilac-tee--light-grey-jeans--outer-grey-red-checked-shirt",
+      "garmentIds": [
+        "lilac-tee",
+        "grey-red-checked-shirt",
+        "light-grey-jeans"
+      ],
+      "hem": null,
+      "template": "shacket-checks-jeans",
+      "photo": "editorial/template-photos/shacket-jeans.webp",
+      "photoSHA256": "9422ecb55395175a46bfd13eb32e75ce44985abacdc2b579888d6ed6523ee0e0",
+      "masks": {
+        "top": {
+          "path": "editorial/template-masks/shacket-jeans-top.png",
+          "sha256": "f5cc19d88b3949289d5fbfeef0eadae954e2838187e56292046bb8aee1ea5cbf"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/shacket-jeans-bottom.png",
+          "sha256": "6054ecb2deec1ec47859fa50734d8c4c1b9daeec4ad6b1b3525d8b6cc440c0fd"
+        },
+        "outer": {
+          "path": "editorial/template-masks/shacket-checks-jeans-outer.png",
+          "sha256": "726acce655c6c302ac60a931f3946970d9961f4cc706d7c96e46c7327693c2e7"
+        }
+      },
+      "previewSHA256": "174c6910d9b46a2bc205c96c16efbe9d7b80e448dd3b68b7bdae81f670348112",
+      "limits": "Reused navy corduroy autumn photograph. Source-specific garment mask interprets checked palettes while retaining photographic folds, corduroy texture, two base chest pockets, oversized cut and pose. Check scale, alignment, pocket construction, cotton weave and regular-fit clearance are NOT reproduced. Inner tucked, outer open and untucked. Complete face, hands, shoes and all unmasked pixels remain unchanged. Actual garment-only products and owner facts are separate. A reused preview, not a new dedicated editorial or personal fit."
+    },
+    {
+      "key": "red-tee--light-grey-jeans--outer-grey-red-checked-shirt",
+      "garmentIds": [
+        "red-tee",
+        "grey-red-checked-shirt",
+        "light-grey-jeans"
+      ],
+      "hem": null,
+      "template": "shacket-checks-jeans",
+      "photo": "editorial/template-photos/shacket-jeans.webp",
+      "photoSHA256": "9422ecb55395175a46bfd13eb32e75ce44985abacdc2b579888d6ed6523ee0e0",
+      "masks": {
+        "top": {
+          "path": "editorial/template-masks/shacket-jeans-top.png",
+          "sha256": "f5cc19d88b3949289d5fbfeef0eadae954e2838187e56292046bb8aee1ea5cbf"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/shacket-jeans-bottom.png",
+          "sha256": "6054ecb2deec1ec47859fa50734d8c4c1b9daeec4ad6b1b3525d8b6cc440c0fd"
+        },
+        "outer": {
+          "path": "editorial/template-masks/shacket-checks-jeans-outer.png",
+          "sha256": "726acce655c6c302ac60a931f3946970d9961f4cc706d7c96e46c7327693c2e7"
+        }
+      },
+      "previewSHA256": "e181dbd308784fd7e4c32b1bf894d99925f69f4c442f81f2ea650754a8afe488",
+      "limits": "Reused navy corduroy autumn photograph. Source-specific garment mask interprets checked palettes while retaining photographic folds, corduroy texture, two base chest pockets, oversized cut and pose. Check scale, alignment, pocket construction, cotton weave and regular-fit clearance are NOT reproduced. Inner tucked, outer open and untucked. Complete face, hands, shoes and all unmasked pixels remain unchanged. Actual garment-only products and owner facts are separate. A reused preview, not a new dedicated editorial or personal fit."
+    },
+    {
+      "key": "light-blue-long-sleeve--light-grey-jeans--outer-grey-red-checked-shirt",
+      "garmentIds": [
+        "light-blue-long-sleeve",
+        "grey-red-checked-shirt",
+        "light-grey-jeans"
+      ],
+      "hem": null,
+      "template": "shacket-checks-jeans",
+      "photo": "editorial/template-photos/shacket-jeans.webp",
+      "photoSHA256": "9422ecb55395175a46bfd13eb32e75ce44985abacdc2b579888d6ed6523ee0e0",
+      "masks": {
+        "top": {
+          "path": "editorial/template-masks/shacket-jeans-top.png",
+          "sha256": "f5cc19d88b3949289d5fbfeef0eadae954e2838187e56292046bb8aee1ea5cbf"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/shacket-jeans-bottom.png",
+          "sha256": "6054ecb2deec1ec47859fa50734d8c4c1b9daeec4ad6b1b3525d8b6cc440c0fd"
+        },
+        "outer": {
+          "path": "editorial/template-masks/shacket-checks-jeans-outer.png",
+          "sha256": "726acce655c6c302ac60a931f3946970d9961f4cc706d7c96e46c7327693c2e7"
+        }
+      },
+      "previewSHA256": "519d982bebcf240629ec9188b19c8f7b581c01a8ffc828b7263b364782ed6a6c",
+      "limits": "Reused navy corduroy autumn photograph. Source-specific garment mask interprets checked palettes while retaining photographic folds, corduroy texture, two base chest pockets, oversized cut and pose. Check scale, alignment, pocket construction, cotton weave and regular-fit clearance are NOT reproduced. Inner tucked, outer open and untucked. Complete face, hands, shoes and all unmasked pixels remain unchanged. Actual garment-only products and owner facts are separate. A reused preview, not a new dedicated editorial or personal fit."
+    },
+    {
+      "key": "baby-pink-long-sleeve--light-grey-jeans--outer-grey-red-checked-shirt",
+      "garmentIds": [
+        "baby-pink-long-sleeve",
+        "grey-red-checked-shirt",
+        "light-grey-jeans"
+      ],
+      "hem": null,
+      "template": "shacket-checks-jeans",
+      "photo": "editorial/template-photos/shacket-jeans.webp",
+      "photoSHA256": "9422ecb55395175a46bfd13eb32e75ce44985abacdc2b579888d6ed6523ee0e0",
+      "masks": {
+        "top": {
+          "path": "editorial/template-masks/shacket-jeans-top.png",
+          "sha256": "f5cc19d88b3949289d5fbfeef0eadae954e2838187e56292046bb8aee1ea5cbf"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/shacket-jeans-bottom.png",
+          "sha256": "6054ecb2deec1ec47859fa50734d8c4c1b9daeec4ad6b1b3525d8b6cc440c0fd"
+        },
+        "outer": {
+          "path": "editorial/template-masks/shacket-checks-jeans-outer.png",
+          "sha256": "726acce655c6c302ac60a931f3946970d9961f4cc706d7c96e46c7327693c2e7"
+        }
+      },
+      "previewSHA256": "59e57bf5b4478f8cadc7ba41720d930e2e071f1e3ed61973436d38bc93c50121",
+      "limits": "Reused navy corduroy autumn photograph. Source-specific garment mask interprets checked palettes while retaining photographic folds, corduroy texture, two base chest pockets, oversized cut and pose. Check scale, alignment, pocket construction, cotton weave and regular-fit clearance are NOT reproduced. Inner tucked, outer open and untucked. Complete face, hands, shoes and all unmasked pixels remain unchanged. Actual garment-only products and owner facts are separate. A reused preview, not a new dedicated editorial or personal fit."
+    },
+    {
+      "key": "navy-blue-long-sleeve--light-grey-jeans--outer-grey-red-checked-shirt",
+      "garmentIds": [
+        "navy-blue-long-sleeve",
+        "grey-red-checked-shirt",
+        "light-grey-jeans"
+      ],
+      "hem": null,
+      "template": "shacket-checks-jeans",
+      "photo": "editorial/template-photos/shacket-jeans.webp",
+      "photoSHA256": "9422ecb55395175a46bfd13eb32e75ce44985abacdc2b579888d6ed6523ee0e0",
+      "masks": {
+        "top": {
+          "path": "editorial/template-masks/shacket-jeans-top.png",
+          "sha256": "f5cc19d88b3949289d5fbfeef0eadae954e2838187e56292046bb8aee1ea5cbf"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/shacket-jeans-bottom.png",
+          "sha256": "6054ecb2deec1ec47859fa50734d8c4c1b9daeec4ad6b1b3525d8b6cc440c0fd"
+        },
+        "outer": {
+          "path": "editorial/template-masks/shacket-checks-jeans-outer.png",
+          "sha256": "726acce655c6c302ac60a931f3946970d9961f4cc706d7c96e46c7327693c2e7"
+        }
+      },
+      "previewSHA256": "21b97ca5fbb97d6094710ee8b7c56e780c731513a7ad149a5e0a48e9f4b6c3ff",
+      "limits": "Reused navy corduroy autumn photograph. Source-specific garment mask interprets checked palettes while retaining photographic folds, corduroy texture, two base chest pockets, oversized cut and pose. Check scale, alignment, pocket construction, cotton weave and regular-fit clearance are NOT reproduced. Inner tucked, outer open and untucked. Complete face, hands, shoes and all unmasked pixels remain unchanged. Actual garment-only products and owner facts are separate. A reused preview, not a new dedicated editorial or personal fit."
+    }
+  ]
+}
