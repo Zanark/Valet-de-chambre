@@ -38,11 +38,11 @@ export const wardrobe: Garment[] = [
   { id: 'white-half-sleeve', name: 'White oversized half sleeve', category: 'top', color: '#f0efeb', family: 'white', detail: 'Cloud white · Oversized · Crew neck · Fine waffle texture · Crossed V stitching below collar', size: null, model: 'short-sleeve', texture: 'waffle' },
   { id: 'sand-half-sleeve', name: 'Warm sand oversized half sleeve', category: 'top', color: '#d9b58e', family: 'sand', detail: 'Warm peach-beige / sand · Oversized · Dropped shoulders · Crew neck · Fine waffle/grid texture · V stitching below collar · Straight hem', size: null, model: 'short-sleeve', texture: 'waffle', neckline: 'crew' },
   { id: 'navy-half-sleeve', name: 'Dusky blue oversized half sleeve', category: 'top', color: '#40536b', family: 'navy', detail: 'Dusky blue / muted slate-navy · Oversized · Dropped shoulders · Round crew neck · Smooth uniform fabric, not waffle · Straight hem', size: null, model: 'short-sleeve', neckline: 'crew' },
-  { id: 'blue-jeans', name: 'Washed blue jeans', category: 'bottom', color: '#7890a8', family: 'denim', detail: 'Washed denim · Wide leg', size: null, model: 'jeans' },
+  { id: 'blue-jeans', name: 'Washed blue jeans', category: 'bottom', color: '#7890a8', family: 'denim', detail: 'Washed denim · Straight fit', size: null, model: 'jeans' },
   { id: 'black-cargos', name: 'Black cargo trousers', category: 'bottom', color: '#292b2c', family: 'black', detail: 'Utility pockets · Straight leg', size: null, model: 'cargo' },
   { id: 'deep-charcoal-cargos', name: 'Deep charcoal cargo trousers', category: 'bottom', color: '#444444', family: 'charcoal', detail: 'Very dark grey · Lighter than black · Same utility-pocket, straight-leg design as black cargo trousers', size: null, model: 'cargo' },
   { id: 'olive-cargos', name: 'Olive-green cargo trousers', category: 'bottom', color: '#737653', family: 'olive', detail: 'Olive green · Cargo trousers · Construction approximate', size: null, model: 'cargo' },
-  { id: 'light-grey-jeans', name: 'Light-grey plain denim', category: 'bottom', color: '#b8b9b7', family: 'grey', detail: 'Light grey · Plain denim · Construction approximate', size: null, model: 'jeans' },
+  { id: 'light-grey-jeans', name: 'Light-grey plain denim', category: 'bottom', color: '#b8b9b7', family: 'grey', detail: 'Light grey · Plain denim · Straight fit · Construction approximate', size: null, model: 'jeans' },
   ...onboardedEntries.map(({ garment }) => ({ ...garment, detail: detailCorrections[garment.id] ?? garment.detail })),
 ];
 

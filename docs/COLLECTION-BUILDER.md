@@ -1,5 +1,45 @@
 # Collection: an exact selection, not an invented outfit
 
+## 22 December: browse by garment type, without a scrolling tab strip
+
+All pieces, Tops and Bottoms now have a second row of contextual **rectangular,
+square-cornered buttons**. They wrap onto as many normal-flow lines as needed;
+the buttons have no horizontally or vertically scrolling strip. Tops contains
+oversized full sleeves, ribbed full sleeves, Henleys, oversized half sleeves,
+shackets, jackets and cosplay. Bottoms contains the trouser/denim/shorts types.
+All pieces shows both sets. Counts describe owned inventory, not search hits;
+requested types with no owned pieces remain visibly zero.
+
+The owner explicitly corrected both washed-blue and light-grey denims to
+**straight fit**. Their existing inventory details, card captions and Straight
+fit jeans classification now agree. Wide-leg jeans and Jeans / cut unspecified
+have no current members. Cargo trousers are not relabelled as cargo jeans or
+joggers without supporting ownership/construction facts.
+
+Choosing a new parent resets the subtype to All types, retaining the search.
+Search intersects both filters. These are browsing controls: they do not
+change selected pieces, the current outfit, private photos or personal ratings.
+Shackets appear under browsing Tops but retain actual `outerwear`/`outerId`
+domain identities. The small classifier in `src/collection-filters.ts` keeps
+these two concepts separate.
+
+Scrollbar **paint and reserved gutters** are hidden throughout application
+content, including native-scrolling workspaces and dialogs. Scrolling itself
+is not disabled: wheel, touch and keyboard continue through native overflow.
+On small screens the workspace can scroll normally to fit the wrapped
+controls and a usable gallery; the button group itself never becomes a
+scrolling viewport. An explicit gallery starting size prevents its intrinsic
+content height from expanding the entire Collection row.
+
+Build and111 domains pass. Nine affected production Edge journeys cover both
+themes at1440x1100,390x844,320x568 and844x390, parent scoping, zero groups,
+search/reset, keyboard gallery scrolling, square corners, selection retention,
+all workspace scrollbar styles and the existing shacket identity/export flow.
+The first ambiguous test selector, expanding gallery, changed Tops browsing
+count and one5000ms board-test timeout remain recorded in workstream86; no
+timeout or optical gate was weakened. This is scoped local qualification,
+not the complete hosted suite, successful Pages delivery or owner acceptance.
+
 ## 20 December: deliberate exploration and a colour study
 
 The garment selector now defaults to an empty **Choose a garment** option.

@@ -5,7 +5,15 @@ It preserves the actual brief, attempts, failures, decisions and limits as a
 readable project story for later video-script research.
 
 Canonical editable input: [manuscript.json](manuscript.json).
-The current source is **v106-a-shacket-needs-its-own-name**, with123 scenes.
+The current source is **v107-buttons-not-a-scrolling-strip**, with124 scenes.
+The newest scene adds contextual rectangular Collection buttons without a
+scrolling strip and corrects both owner-confirmed straight-fit denims. It
+preserves the expanding-gallery, selector and count failures and an unchanged
+five-second board-test timeout before final build111 domains/nine affected
+Edge journeys. All123 preceding scenes and frozen editions remain unchanged;
+source handoff, hosted/public delivery and owner acceptance stay separate.
+
+The preceding source is **v106-a-shacket-needs-its-own-name**, with123 scenes.
 The newest scene introduces genuine navy corduroy outerwear, forty open
 arrangements and the autumn park coffee style. It preserves research retrieval
 limits, actual mask corrections, the inverse-category partner defect and

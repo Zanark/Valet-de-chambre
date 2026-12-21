@@ -1,4 +1,5 @@
 import { wardrobeCounts } from '../wardrobe-counts';
+import { wardrobe } from '../../src/wardrobe';
 import { fashionDirections } from '../../src/fashion';
 import { expect, test } from '@playwright/test';
 import { bounds, choosePieces, click, enter, openOptions, openStyle, screen, setTheme } from './viewport-helpers';
@@ -912,7 +913,7 @@ test('filters, keyboard selection, locked recommendations and export remain avai
   await click(page, page.locator('[data-style=minimal]'));
   await click(page, page.locator('[data-garment=white-tee]'));
   await page.locator('button[data-panel=wardrobe]').click();
-  await page.locator('[data-category=top]').click(); await expect(page.locator('.garment-card')).toHaveCount(wardrobeCounts.tops);
+  await page.locator('[data-category=top]').click(); await expect(page.locator('.garment-card')).toHaveCount(wardrobe.filter(item => item.category !== 'bottom').length);
   await page.locator('#search').fill('lilac'); await expect(page.locator('.garment-card')).toHaveCount(1);
   await (await screen(page, page.locator('[data-garment=lilac-tee]'))).focus(); await page.keyboard.press('Enter');
   await expect(page.locator('#current-title')).toHaveText('Lilac, sharply framed');

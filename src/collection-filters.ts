@@ -1,0 +1,38 @@
+import type { Garment } from './wardrobe';
+
+export type CollectionCategory = 'all' | 'top' | 'bottom';
+export const collectionTypes = [
+  { id: 'oversized-full-sleeves', label: 'Oversized full sleeves', category: 'top' },
+  { id: 'ribbed-full-sleeves', label: 'Ribbed full sleeves', category: 'top' },
+  { id: 'henley', label: 'Henley', category: 'top' },
+  { id: 'oversized-half-sleeves', label: 'Oversized half sleeves', category: 'top' },
+  { id: 'shackets', label: 'Shackets', category: 'top' },
+  { id: 'jackets', label: 'Jackets', category: 'top' },
+  { id: 'cosplay', label: 'Cosplay', category: 'top' },
+  { id: 'cargo-joggers', label: 'Cargo joggers', category: 'bottom' },
+  { id: 'cargo-jeans', label: 'Cargo jeans', category: 'bottom' },
+  { id: 'cargo-trousers', label: 'Cargo trousers', category: 'bottom' },
+  { id: 'straight-joggers', label: 'Straight joggers', category: 'bottom' },
+  { id: 'painters-jeans', label: 'Painters jeans', category: 'bottom' },
+  { id: 'wide-leg-jeans', label: 'Wide-leg jeans', category: 'bottom' },
+  { id: 'straight-fit-jeans', label: 'Straight fit jeans', category: 'bottom' },
+  { id: 'other-jeans', label: 'Jeans / cut unspecified', category: 'bottom' },
+  { id: 'shorts', label: 'Shorts', category: 'bottom' },
+] as const;
+export type CollectionType = typeof collectionTypes[number]['id'];
+
+export function garmentCollectionType(garment: Garment): CollectionType {
+  switch (garment.model) {
+    case 'shacket': return 'shackets';
+    case 'short-sleeve': return 'oversized-half-sleeves';
+    case 'long-sleeve': return garment.neckline === 'henley' ? 'henley'
+      : garment.texture === 'vertical-rib' ? 'ribbed-full-sleeves' : 'oversized-full-sleeves';
+    case 'cargo': return 'cargo-trousers';
+    case 'jeans': return ['blue-jeans', 'light-grey-jeans'].includes(garment.id) ? 'straight-fit-jeans' : 'other-jeans';
+  }
+}
+
+export function matchesCollection(garment: Garment, category: CollectionCategory, type: CollectionType | 'all'): boolean {
+  const section = garment.category === 'bottom' ? 'bottom' : 'top';
+  return (category === 'all' || section === category) && (type === 'all' || garmentCollectionType(garment) === type);
+}

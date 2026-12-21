@@ -379,16 +379,17 @@
   margin: 0 .08em;
 }
 
-.editorial-ui :is(.issue-shell main, #garments, #combination-pages, #selected-look) {
-  scrollbar-width: none;
-  scrollbar-gutter: auto;
-  -ms-overflow-style: none;
+/* Keep native scrolling, without reserving or painting scrollbar chrome. */
+*, *::before, *::after {
+  scrollbar-width: none !important;
+  scrollbar-gutter: auto !important;
+  -ms-overflow-style: none !important;
 }
 
-.editorial-ui :is(.issue-shell main, #garments, #combination-pages, #selected-look)::-webkit-scrollbar {
-  display: none;
-  width: 0;
-  height: 0;
+*::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
 }
 
 .editorial-ui .editorial-menu {
@@ -525,6 +526,40 @@
 #app.editorial-ui .search input { padding-block: 10px; }
 #app.editorial-ui .filters { flex-wrap: wrap; gap: 8px 20px; }
 #app.editorial-ui .filters button { padding: 10px 2px; }
+#app.editorial-ui .collection-types {
+  display: flex;
+  flex: 0 0 auto;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-width: 0;
+  overflow: visible;
+}
+#app.editorial-ui .collection-types button {
+  max-width: 100%;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 0;
+  background: var(--glass-control);
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.5;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+#app.editorial-ui .collection-types button[aria-pressed=true] {
+  border-color: var(--accent);
+  background: var(--glass-selected);
+  color: var(--ink);
+}
+#app.editorial-ui .collection-types span { margin-left: 5px; font-variant-numeric: tabular-nums; }
+.editorial-ui .issue-shell main:has(#studio-view:not([hidden]) .workspace[data-panel=wardrobe]) {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.editorial-ui #studio-view:has(.workspace[data-panel=wardrobe]) { flex-shrink: 0; }
+.editorial-ui .workspace[data-panel=wardrobe] { grid-template-rows: auto minmax(min-content, 1fr); }
+.editorial-ui .workspace[data-panel=wardrobe] > .wardrobe { min-height: min-content; height: auto; }
+.editorial-ui .workspace[data-panel=wardrobe] #garments { height: 260px; min-height: 260px; flex-basis: 260px; }
 .editorial-ui .combine-outer-control {
   display: grid;
   flex: 0 0 100%;

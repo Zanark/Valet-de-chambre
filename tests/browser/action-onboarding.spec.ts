@@ -17,7 +17,8 @@ for (const entry of onboardedEntries.filter(entry => requested.has(entry.garment
     await page.goto('./'); await enter(page);
     await expect(page.locator(`#garments [data-garment="${id}"] img`)).toHaveAttribute('src', new RegExp(`/garments/outlined/${id}\\.webp\\?v=`));
     if (shacket) {
-      await click(page, page.locator('[data-category="outerwear"]'));
+      await click(page, page.locator('[data-category="top"]'));
+      await click(page, page.locator('[data-collection-type="shackets"]'));
       await expect(page.locator(`#garments [data-garment="${id}"]`)).toBeVisible();
     }
     await page.getByRole('button', { name: 'All outfits', exact: true }).click();

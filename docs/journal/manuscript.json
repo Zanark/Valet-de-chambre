@@ -3,12 +3,13 @@
   "title": "A wardrobe, not a shopping list",
   "subtitle": "From a fitting room to a single-screen wardrobe",
   "author": "Valet de chambre development notebook",
-  "edition": "v106-a-shacket-needs-its-own-name",
+  "edition": "v107-buttons-not-a-scrolling-strip",
   "audience": "private-local",
   "displayOffset": "+05:30",
-  "cutoff": "2026-12-22T01:28:43.249000+05:30",
-  "scopeNote": "The106th maintained source has123 scenes and preserves all122 preceding scenes unchanged. Genuine navy corduroy outerwear adds40 exact open-shacket arrangements and a new autumn coffee style, not a relabelled short sleeve. Includes indexed research limits, unknown layer clearance, corrected trouser/inner-waist masks, exact authored judgments and failed actual29-garment preflights. Final corrected qualification, push/initiation and deferred hosted/public outcomes remain separate receipts. Frozen editions and human acceptance are not renewed.",
+  "cutoff": "2026-12-22T02:06:03.503261+05:30",
+  "scopeNote": "The107th maintained source has124 scenes and preserves all123 preceding scenes unchanged. Contextual Collection types wrap as rectangular square-cornered buttons, shackets remain genuine outerwear and both owner-confirmed denim cuts are straight fit. Includes actual selector/gallery/count corrections and the unchanged-limit board-test timeout before final local qualification. Source/Actions/public outcomes remain separate; frozen editions and human acceptance are not renewed.",
   "sources": [
+    {"id": "collection-subcategories", "path": "TODO/86_COLLECTION_SUBCATEGORIES.todo", "description": "Owner's contextual Collection buttons, global hidden-scrollbar requirement and subsequent square-cornered button/straight-fit denim corrections, with actual scoped qualification and retained failures."},
     {
       "id": "corduroy-shacket-actions",
       "path": "TODO/85_CORDUROY_SHACKET_ACTIONS.todo",
@@ -102,6 +103,7 @@
     {"id": "layered", "path": "docs/LAYERED-COLLECTION.md", "description": "Three owned textured tops, layered styling, actual source/mask attempts, capacity fixes, future casting and bounded qualification."}
   ],
   "coverage": [
+    {"sourceId": "collection-subcategories", "locator": "Owner navigation and denim corrections; actual gallery/selector/count failures; scoped local qualification", "entryIds": ["vdc-buttons-not-a-scrolling-strip"], "note": "Preserve actual parent-scoped wrapping requirement, later rectangular correction and both confirmed straight denim cuts. Explain browsing versus outerwear identity, honest zero groups, native scrolling, explicit gallery starting size, first ambiguous selector, changed Tops count and one5203ms timeout without relaxed limits. Record source/hosted/public delivery separately; no new garments, imagery, ratings or frozen edition."},
     {
       "sourceId": "corduroy-shacket-actions",
       "locator": "Owner facts, new outer schema, actual mask and integrated-test failures",
@@ -227,6 +229,21 @@
     {"sourceId": "layered", "locator": "What changed; images and actual attempts; state and capacity; qualification; publication", "entryIds": ["vdc-layered-live", "vdc-layered-collection"], "note": "Include unknown new sizes, inner/outer ownership distinction, four actual generation calls, lost brown sleeves, dark chroma holes, corrected fixtures, enlarged private capacities, new model preference, local qualification and later exact-source publication. Preserve the earlier entry's uncertainty and distinguish owner acceptance."}
   ],
   "entries": [
+    {
+      "id": "vdc-buttons-not-a-scrolling-strip",
+      "when": "2026-12-22T01:42:23.479+05:30",
+      "heading": "Buttons, not a scrolling strip",
+      "paragraphs": [
+        "The wardrobe had grown to twenty-nine pieces. The owner wanted a smaller decision underneath the main Collection tabs: choose Tops and see sleeve types, Henleys and shackets; choose Bottoms and see trouser and denim types. All pieces should show the whole set of types. There was one emphatic condition: no scrolling tab strip, and no visible scrollbar anywhere on the website. Content still needed to move; the controls should not disappear sideways.",
+        "The first implementation used wrapping buttons and visible owned counts. Jackets, cosplay and other requested future types could honestly show zero rather than collecting invented garments. A shacket could appear beneath Tops for browsing without losing the actual outerwear identity just established in the previous addition. Filtering was a view over the wardrobe, not a way to rewrite which piece an outfit wore.",
+        "Two later corrections made the presentation more specific. The buttons should be rectangular, with no rounded edges. And both washed-blue and light-grey denims were straight fit. The earlier wide-leg label on blue and unspecified cut on grey were corrected in current inventory, card captions and the new type filter. Those facts did not reshape old photographs, change saved identities or pretend to reassess every historical fashion score.",
+        "The browser caught a less visible sizing mistake. Letting the row use its entire intrinsic content height made the gallery expand around every garment; PageDown no longer scrolled the gallery. An explicit starting height restored a useful bounded gallery while the workspace could still scroll naturally around the wrapped controls on a small phone. Hiding scrollbar paint and gutters was enough. Disabling overflow would have hidden the problem along with the controls.",
+        "The checks preserved their own rough edges: an ambiguous selector matched both a workspace and its Collection button; an old Tops count omitted the newly included browsing shacket; an old ribbed search expectation still assumed one shirt. The assertions were brought into line with the intended interface rather than weakening selection or export behavior. One board-enumeration check also exceeded its unchanged five-second limit at5203 milliseconds. The next unmodified domain invocation passed; the record did not invent a proven machine-level explanation.",
+        "The final local build and111 domain checks passed, followed by nine affected production Edge journeys. Desktop, phone, tiny portrait and short landscape exercised both themes, square corners, wrapped bounds, search and parent reset, honest empty groups and native keyboard scrolling. Existing garment-image retention and shacket identity, ratings and exports still worked. A compact sheet kept visual review bounded. The next step was a reviewed source handoff into the ordinary website pipeline, not waiting on another individual deployment or declaring the public page already changed."
+      ],
+      "evidence": [{"sourceId": "collection-subcategories", "locator": "Owner hierarchy request and later square-corner/straight-denim clarifications; source classifier, scoped local checks and workstream86"}],
+      "capabilities": [{"state": "verified", "text": "Contextual wrapping square-cornered Collection buttons, both confirmed straight-fit denims and global hidden scrollbar chrome preserve native scrolling and private outfit identity. Final local build111 domains/nine affected responsive Edge journeys pass. Source publication, hosted/public outcomes and human acceptance remain separate; no new garments or image production."}]
+    },
     {
       "id": "vdc-a-shacket-needs-its-own-name",
       "when": "2026-12-22T00:31:46.403+05:30",

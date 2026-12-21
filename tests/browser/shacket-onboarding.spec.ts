@@ -17,7 +17,8 @@ for (const width of [1440, 390]) {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto('./'); await enter(page);
     if (width === 390) await expect(page.locator('.wardrobe')).toBeHidden();
-    await click(page, page.locator('[data-category=outerwear]'));
+    await click(page, page.locator('[data-category=top]'));
+    await click(page, page.locator('[data-collection-type=shackets]'));
     await expect(page.locator('.wardrobe')).toBeVisible();
     if (width === 390) await expect(page.locator('.outfit-desk')).toBeHidden();
     const garment = page.locator(`[data-garment="${outer}"]`);

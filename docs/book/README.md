@@ -2,6 +2,13 @@
 
 **A small engineering book about a photographic wardrobe on a static foundation.**
 
+Chapter5/S127 distinguishes browsing type from actual garment role. Contextual
+square-cornered buttons wrap without a scrolling strip; the owner's two denims
+are both straight fit. The worked example keeps search, subtype reset and
+private selection separate, while the actual keyboard check distinguishes
+hidden scrollbar chrome from disabled or non-scrolling content. Frozen
+editions below remain unchanged.
+
 Chapter5/S126 adds genuine shacket outer identity and teaches why inverse
 category filtering fails when a two-category union grows. Forty arrangements
 reuse two autumn photographs with unmasked navy corduroy. The changed-condition

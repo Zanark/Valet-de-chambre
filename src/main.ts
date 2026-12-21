@@ -9,6 +9,7 @@ import { WardrobeTools } from './tools';
 import { ScreenPager } from './screen-pager';
 import { setupPreferenceExport } from './preferences-export';
 import { combinationRequest, garmentLooks, matchCollection, ownedPieces, selectedGarments } from './collection-builder';
+import { collectionTypes, garmentCollectionType, matchesCollection, type CollectionCategory, type CollectionType } from './collection-filters';
 import { downloadJson } from './private-store';
 import './viewport.css';
 import { setupEditorialUI } from './editorial-ui';
@@ -60,7 +61,8 @@ try {
   preferences = initialPreferences();
   storageNotice = 'Your saved wardrobe could not be read. Showing the starter outfit; saving will replace unreadable data.';
 }
-let category: 'all' | Category = 'all';
+let category: CollectionCategory = 'all';
+let collectionType: CollectionType | 'all' = 'all';
 let mood: Mood = 'all';
 let search = '';
 let collectionSelection: string[] | undefined;
@@ -201,7 +203,8 @@ app.innerHTML = `
           <section class="wardrobe" id="wardrobe" tabindex="-1" aria-labelledby="wardrobe-title">
             <div class="section-heading"><div><p class="eyebrow">THE ${wardrobe.length}-PIECE COLLECTION</p><h2 id="wardrobe-title">Your <em>wardrobe.</em></h2></div><span class="section-number">${String(wardrobe.length).padStart(2, '0')}</span></div>
             <label class="search"><span aria-hidden="true">&rarr;</span><input id="search" type="search" placeholder="Find a piece..." aria-label="Search wardrobe"></label>
-            <div class="filters" role="group" aria-label="Filter garments"><button data-category="all" aria-pressed="true">All pieces <span>${wardrobe.length}</span></button><button data-category="top" aria-pressed="false">Tops <span>${topCount}</span></button>${outerwear.length ? `<button data-category="outerwear" aria-pressed="false">Outerwear <span>${outerwear.length}</span></button>` : ''}<button data-category="bottom" aria-pressed="false">Bottoms <span>${bottomCount}</span></button></div>
+            <div class="filters" role="group" aria-label="Filter garments"><button data-category="all" aria-pressed="true">All pieces <span>${wardrobe.length}</span></button><button data-category="top" aria-pressed="false">Tops <span>${topCount + outerwear.length}</span></button><button data-category="bottom" aria-pressed="false">Bottoms <span>${bottomCount}</span></button></div>
+            <div id="collection-types" class="collection-types" role="group" aria-label="Filter by garment type">${collectionTypeButtons()}</div>
             <p class="collection-status" id="collection-status" role="status">Choose pieces together. Select again to remove.</p>
             <div class="garment-grid" id="garments" role="region" aria-label="Scrollable clothing gallery" tabindex="0"></div>
             <p class="inventory-footer">ONLY WHAT YOU OWN. GENERATED PRODUCT IMAGES ARE APPROXIMATE.</p>
@@ -358,9 +361,15 @@ function persist(): void {
 }
 
 let renderedGarments: { id: string; photo: string | undefined }[] = [];
+function collectionTypeButtons(): string {
+  const types = collectionTypes.filter(type => category === 'all' || type.category === category);
+  return `<button data-collection-type="all" aria-pressed="true">All types <span>${wardrobe.filter(item => matchesCollection(item, category, 'all')).length}</span></button>`
+    + types.map(type => `<button data-collection-type="${type.id}" aria-pressed="false">${type.label} <span>${wardrobe.filter(item => matchesCollection(item, category, type.id)).length}</span></button>`).join('');
+}
+
 function renderGarments(resetScroll = false): void {
   const gallery = document.querySelector<HTMLElement>('#garments')!;
-  const items = wardrobe.filter((item) => (category === 'all' || item.category === category)
+  const items = wardrobe.filter((item) => matchesCollection(item, category, collectionType)
     && `${item.name} ${item.detail}`.toLowerCase().includes(search.toLowerCase()));
   const next = items.map(item => ({ id: item.id, photo: tools?.photoFor(item.id) }));
   if (next.length && next.length === renderedGarments.length && next.every((item, index) =>
@@ -381,7 +390,7 @@ function renderGarments(resetScroll = false): void {
     ? (document.activeElement as HTMLElement).closest<HTMLButtonElement>('[data-garment]')?.dataset.garment : undefined;
   document.querySelector('#garments')!.innerHTML = items.length ? items.map((item, index) => {
     const selected = (collectionSelection ?? ownedPieces(preferences.outfit)).includes(item.id);
-    return `<button class="garment-card ${selected ? 'is-wearing' : ''}" data-garment="${item.id}" aria-pressed="${selected}" aria-label="Select ${item.name}"><span class="garment-art">${garmentPhoto(item.id)}<span class="garment-number">${String(index + 1).padStart(2, '0')}</span>${selected ? '<span class="selected-check">SELECTED</span>' : ''}</span><span class="garment-info"><strong>${item.name}</strong><span>${item.category === 'outerwear' ? `Corduroy shacket / ${item.size ?? 'Size unknown'}` : item.category === 'top' ? `${item.model === 'short-sleeve' ? 'Oversized half sleeve' : item.texture === 'waffle' ? 'Waffle' : item.texture === 'vertical-rib' ? 'Vertical rib' : 'Long sleeve'} / ${item.size ?? 'Size unknown'}` : item.model === 'jeans' ? 'Wide-leg denim / Size unknown' : 'Utility trouser / Size unknown'}</span></span></button>`;
+    return `<button class="garment-card ${selected ? 'is-wearing' : ''}" data-garment="${item.id}" aria-pressed="${selected}" aria-label="Select ${item.name}"><span class="garment-art">${garmentPhoto(item.id)}<span class="garment-number">${String(index + 1).padStart(2, '0')}</span>${selected ? '<span class="selected-check">SELECTED</span>' : ''}</span><span class="garment-info"><strong>${item.name}</strong><span>${item.category === 'outerwear' ? `Corduroy shacket / ${item.size ?? 'Size unknown'}` : item.category === 'top' ? `${item.model === 'short-sleeve' ? 'Oversized half sleeve' : item.texture === 'waffle' ? 'Waffle' : item.texture === 'vertical-rib' ? 'Vertical rib' : 'Long sleeve'} / ${item.size ?? 'Size unknown'}` : item.model === 'jeans' ? `${garmentCollectionType(item) === 'straight-fit-jeans' ? 'Straight fit denim' : 'Denim / cut unspecified'} / Size unknown` : 'Utility trouser / Size unknown'}</span></span></button>`;
   }).join('') : '<p class="empty-state">No pieces match. Try another search or filter.</p>';
   renderedGarments = next;
   gallery.scrollTop = scrollTop;
@@ -741,7 +750,17 @@ app.addEventListener('click', (event) => {
   }
   if (button.dataset.category) {
     category = button.dataset.category as typeof category;
+    collectionType = 'all';
     document.querySelectorAll<HTMLButtonElement>('[data-category]').forEach((filter) => filter.setAttribute('aria-pressed', String(filter.dataset.category === category)));
+    document.querySelector('#collection-types')!.innerHTML = collectionTypeButtons();
+    renderGarments(true);
+  }
+  if (button.dataset.collectionType) {
+    const type = collectionTypes.find(type => type.id === button.dataset.collectionType);
+    if (button.dataset.collectionType !== 'all' && !type) throw new Error('Choose an existing garment type.');
+    collectionType = type?.id ?? 'all';
+    document.querySelectorAll<HTMLButtonElement>('[data-collection-type]').forEach(filter =>
+      filter.setAttribute('aria-pressed', String(filter.dataset.collectionType === collectionType)));
     renderGarments(true);
   }
   if (button.dataset.garment) {

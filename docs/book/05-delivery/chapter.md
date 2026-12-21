@@ -7,6 +7,67 @@ This release chapter connects build output, hosting and evidence. You should be
 able to release a small inventory change without publishing private references
 or mistaking a green local build for a public website.
 
+## Browse by cut without rewriting a garment
+
+The Collection hierarchy is a projection for browsing, not the domain's
+definition of a top. A navy shacket belongs under the owner's Tops button,
+but remains `outerwear` when assembling or exporting an outfit. Moving the
+domain category to satisfy a filter would undo the identity boundary taught
+below. Instead, a small pure classifier chooses a browsing type and a parent
+predicate intersects it with the current search. [S127]
+
+```mermaid
+flowchart TD
+  A[Owner-confirmed inventory facts] --> B[One browsing type per owned garment]
+  C[All pieces Tops or Bottoms] --> D[Parent and subtype intersection]
+  B --> D
+  E[Search text] --> F[Visible garment cards]
+  D --> F
+  G[Selected pieces outfit and private ratings] --> H[Unchanged by browsing]
+```
+
+Work through Bottoms, then Straight fit jeans. The washed-blue and light-grey
+garments both remain, because the owner explicitly corrected both cuts.
+Searching for grey leaves the light-grey pair. This corrects current details
+and captions, not saved IDs, photo geometry or historical assessment points.
+Cargo pockets alone do not prove cargo denim or jogger cuffs. Requested but
+empty types show zero rather than acquiring invented inventory.
+
+Changed-condition retry: switch the parent to Tops while that search remains.
+Reset the subtype to All types, or the hidden straight-jean selection would
+intersect Tops into a misleading empty view. Keep the search, however: a
+parent change is not permission to erase a separate user input. Neither
+operation changes the selected outfit. For a fixed number of types, filtering
+visits each owned garment once; the chip counts are independent inventory
+counts rather than a second interpretation of search results.
+
+The owner also rejects scrolling tab strips and later specifies rectangular
+buttons without rounded corners. Wrapping44px controls satisfy that navigation
+contract; hiding overflow would merely conceal the controls. Hide scrollbar
+chrome instead, preserving native content scrolling. A real PageDown check
+catches a different failure: an intrinsic-height gallery grows to fit all
+cards and no longer scrolls. Give the gallery an explicit260px starting size
+while allowing available-space growth and normal workspace overflow. The
+correction retains the selected-piece and photographic-preview columns.
+
+<a id="q5-browsing-category"></a>
+**Q5-browsing-category:** Why not change the shacket's inventory category to
+`top` so both filters and exports can reuse it?
+[Attempt before reading.](#a5-browsing-category)
+
+<a id="a5-browsing-category"></a>
+**A5-browsing-category:** Because browsing membership is not garment role.
+That shortcut would teach validators and exporters that an outer can replace
+the inner, losing the ordered `outerId` identity. A separate projection
+satisfies the owner's navigation without changing outfit semantics.
+[Return to the question.](#q5-browsing-category)
+
+The actual final local build,111 domains and nine affected responsive Edge
+journeys pass. A5203ms board-enumeration timeout in an earlier invocation
+remains part of the evidence; the next unmodified domain gate passes without
+raising its5000ms limit. Local qualification, a source push, hosted tests and
+public delivery remain distinct. Frozen book editions are not renewed.
+
 ## An outer is an identity, not another shirt colour
 
 The first shacket changes the shape of the data, not merely its palette.
