@@ -10,6 +10,7 @@ QUALIFIED_SOURCES = {
     SOURCE: (170, 666),
     "3de92232fc77d0b3d8e4c6d7e5bfa75722595a9a": (173, 685),
     "7660dd1acc5290b98ea1933498ece52e888f5b4c": (173, 685),
+    "d0a44ff18827bbb36a587943d962c8cb9ea9b16d": (175, 690),
 }
 
 
