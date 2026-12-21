@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "createdAt": "2026-12-18",
-  "method": "Original fifteen photographic source-sheet assets retain their recorded original method. New warm-sand garment uses the per-entry linear-light photographic recolouring method; all products remain approximations.",
+  "method": "Original fifteen photographic source-sheet assets retain their recorded original method. New warm-sand garment uses the per-entry linear-light photographic recolouring method; all products remain approximations. New smooth navy uses its own reference-conditioned garment-only generation and recorded local extraction, not waffle recolouring.",
   "limits": [
     "AI-generated photographic-style approximations, not photographs of the owner's actual garments.",
     "Colours, exact stitching, pocket geometry, fabric weave and folds are approximate; not calibrated colour or construction verification against private originals.",
@@ -54,6 +54,19 @@
       "sha256": "dd8429ba184f477aa059f06b624a98910cdea1236dbb63f4f0089e4506067b75",
       "tool": "existing AI-derived raster / local Pillow recolouring",
       "provenance": "Local linear-light luminance-preserving recolour of the existing AI-derived white oversized waffle garment-only raster. Source alpha and outside-mask pixels retained; opaque 600x800 product card composited locally. No new AI generation, private-photo upload, human/model crop or vector clothing."
+    },
+    {
+      "path": "sources/navy-half-sleeve.png",
+      "sha256": "973d8ee92d2763fcab8fdbb5b5474300450c1f0c1d945c9ea3a31ebbbb03b79b",
+      "width": 1145,
+      "height": 1374,
+      "tool": "image_generation",
+      "imageId": "sha256:973d8ee92d2763fcab8fdbb5b5474300450c1f0c1d945c9ea3a31ebbbb03b79b",
+      "references": [
+        "Non-identifying garment-only reference crop, retained privately"
+      ],
+      "promptSummary": "One plain smooth dark-navy oversized crew-neck short sleeve, dropped shoulders, broad sleeves, straight hem. No waffle, crossed-V stitching, person, logo or accessories.",
+      "provenance": "New reference-conditioned image_generation garment-only smooth navy flat lay, not a recoloured waffle raster or crop of a worn torso. White-background extraction and aspect-preserving placement on a 600x800 canvas performed locally; no fabric smoothing or generated clothing geometry added locally."
     }
   ],
   "garments": [
@@ -371,6 +384,21 @@
         800
       ],
       "method": "Local linear-light luminance-preserving recolour of the existing AI-derived white oversized waffle garment-only raster. Source alpha and outside-mask pixels retained; opaque 600x800 product card composited locally. No new AI generation, private-photo upload, human/model crop or vector clothing."
+    },
+    {
+      "id": "navy-half-sleeve",
+      "path": "navy-half-sleeve.webp",
+      "width": 600,
+      "height": 800,
+      "sha256": "ce58fa886b2621db5048fca5c582598be8a7742f14d7cbde21d4a8267aef5cb9",
+      "source": "sources/navy-half-sleeve.png",
+      "crop": [
+        19,
+        168,
+        1128,
+        1187
+      ],
+      "method": "New reference-conditioned image_generation garment-only smooth navy flat lay, not a recoloured waffle raster or crop of a worn torso. White-background extraction and aspect-preserving placement on a 600x800 canvas performed locally; no fabric smoothing or generated clothing geometry added locally."
     }
   ],
   "visualReview": {

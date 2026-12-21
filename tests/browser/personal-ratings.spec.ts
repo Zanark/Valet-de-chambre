@@ -266,6 +266,7 @@ test('confirmed charcoal half sleeves keep owned scores, ratings and preserved l
     expect.objectContaining({ id: 'olive-half-sleeve', size: null }),
     expect.objectContaining({ id: 'white-half-sleeve', size: null }),
     expect.objectContaining({ id: 'sand-half-sleeve', size: null }),
+    expect.objectContaining({ id: 'navy-half-sleeve', size: null }),
   ]);
   const owned = result.outfitChoices.filter((look: { outfit: { topId: string } }) => look.outfit.topId === 'charcoal-half-sleeve');
   expect(owned).toHaveLength(10);

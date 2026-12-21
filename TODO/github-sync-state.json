@@ -518,6 +518,13 @@
       "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhTQlDc",
       "bodyHash": "d83fa915a09e339a947dc752f77133814bb87b2e450d3ddbcb8804e9cc85d855",
       "status": "Done"
+    },
+    "77_SMOOTH_NAVY_ONBOARDING.todo": {
+      "issue": "https://github.com/Zanark/Valet-de-chambre/issues/76",
+      "number": 76,
+      "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhTd2b0",
+      "bodyHash": "59e1c9fa45a40feb7127d38c5a59beef2ad272b2344bc46b6782cdc626537583",
+      "status": "In Progress"
     }
   },
   "project": {

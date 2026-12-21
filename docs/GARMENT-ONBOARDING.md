@@ -1,5 +1,51 @@
 # From garment pictures to a complete wardrobe entry
 
+## 21 December: the first explicitly smooth oversized half sleeve
+
+Four supplied views identify **one** new owned navy oversized crew-neck
+T-shirt, with uniform smooth fabric, not waffle. The new ID is
+`navy-half-sleeve`; its owned layer token is `navy-blue`. Size, fibre, actual
+fit and calibrated dye are unknown. Reference-model accessories are not
+inventory. Smooth fabric is represented by absent `texture`, not by size L.
+
+The candidate adds five standalone garment sets with two hems and35 skater
+sets using all seven owned long-sleeve inners: **40 groups /45 variants**.
+The complete catalogue is17 garments,235 groups and295 styling variants;
+57 existing editorials/114 paired files stay unchanged. All45 new variants
+have independently authored v11 assessments, exact private identities,
+product boards and photographic-template routes. No stars are invented;
+new dedicated model editorials remain ineligible without a readable durable
+rating of at least3/5 and separate production authority.
+
+This case exposes two old assumptions. A smooth new half sleeve must not
+inherit the waffle group's crossed-V collar copy or a recoloured waffle
+product. Its new garment-only generated master depicts plain navy fabric,
+an ordinary round crew collar, dropped shoulders and a straight hem.
+Opaque/transparent/outlined600x800 derivatives retain an explicit source/hash
+chain. One bounded review sheet inspects all three outputs and the eight
+retained hem/trouser/crew-Henley photographic bases. The smooth white contour
+and soft object shadow are presentation, not garment construction.
+Templates preserve base fabric and geometry rather than reconstructing the
+new tee; that limit is visibly repeated beside navy colour previews.
+
+The second trap is an unversioned combination-request product URL. Exported
+references now carry the actual outlined-image revision, matching the UI.
+The regression checks both exports, old reference ratings, distinct navy
+hems, layered identities and selected skater inners. Inventory/rating insights
+include45 new compositions, while Today still requires an existing exact
+editorial; no eligibility gate is loosened to make a test pass.
+
+Build and all95 domain cases pass. An independent before/after join preserves
+562 previous keys and assessments,16 inventory records and679 old public
+resources byte-for-byte; only the three intended product manifests change
+among old public files. The legacy17-item packing search takes95.52ms in one
+local sample, not a general performance guarantee. Native CLI discovery finds
+the enabled project skill at its exact expected path. Complete production
+browser qualification, actual address delivery and canonical-library
+publication remain separate pending gates at this source checkpoint.
+The private receipt is `.local\garment-onboarding\navy-half-sleeve\receipt.md`;
+private references and captures are not public assets.
+
 The owner asked for a reusable skill that handles all the details of adding
 another clothing item, not just its inventory record. The repository skill
 is `add-wardrobe-garment`, discovered from

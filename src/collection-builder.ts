@@ -1,5 +1,5 @@
 import { hasOutfitArtwork, outfitCombinations, outfitGarmentIds, outfitImage, outfitKey, outfitTuck, outfitUsesReference, validOutfit, wardrobe, type Garment, type Outfit } from './wardrobe';
-import { editorialPath } from './editorial-assets';
+import { editorialPath, editorialRevision } from './editorial-assets';
 import { garmentImageName } from './garment-art';
 import { fashionReview } from './fashion-score';
 
@@ -59,15 +59,21 @@ export function combinationRequest(ids: readonly string[], sourceSite: string, e
       matchedOutfitKey: match ? outfitKey(match) : null,
       requestedHem: styling ? outfitTuck(styling) : 'unspecified',
       layerOrder: styling ? outfitGarmentIds(styling).filter(id => id !== styling.bottomId) : 'unspecified',
-      pieces: pieces.map(garment => ({
-        ...garment,
-        ownership: 'confirmed',
-        reference: {
-          repositoryPath: `public/${editorialPath(garmentImageName(garment.id))}`,
-          url: new URL(editorialPath(garmentImageName(garment.id)), sourceSite).href,
-          kind: 'AI-generated realistic garment-only product image; approximate, not an actual garment photograph.',
-        },
-      })),
+      pieces: pieces.map(garment => {
+        const name = garmentImageName(garment.id), revision = editorialRevision(name);
+        const url = new URL(editorialPath(name), sourceSite);
+        if (revision) url.searchParams.set('v', revision);
+        return {
+          ...garment,
+          ownership: 'confirmed',
+          reference: {
+            repositoryPath: `public/${editorialPath(name)}`,
+            url: url.href,
+            revision: revision ?? null,
+            kind: 'AI-generated realistic garment-only product image; approximate, not an actual garment photograph.',
+          },
+        };
+      }),
     },
     assessment: styling ? fashionReview(styling) : null,
     privacy: 'Only these selected inventory details and illustrative reference paths are included. No personal photos, ratings, saved looks, diary or account data.',

@@ -35,8 +35,9 @@ Charcoal, muted khaki-olive and white oversized waffle half sleeves are owned,
 with unknown sizes. Resolve their exact IDs and owned layer mappings from the
 current inventory; historical colour tokens do not become owned aliases.
 In particular, owned white uses `cloud-white`, not historical `white`.
-All half sleeves supplied so far are waffle; future references need their own
-construction evidence. Shoes, watches, belts and model accessories are not
+The navy oversized half sleeve has owner-confirmed smooth uniform fabric and
+an ordinary round crew collar; the charcoal/olive/white/warm-sand half sleeves
+are waffle. Establish each future item's construction independently. Shoes, watches, belts and model accessories are not
 inventory and do not earn points.
 
 ## 2. Define what is being scored

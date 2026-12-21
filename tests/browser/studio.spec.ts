@@ -786,7 +786,7 @@ for (const [index, viewport] of [
     await page.evaluate(() => new Promise<void>(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve()))));
     const seen = new Set<string>();
     await expect(page.locator('#inventory-pages')).toHaveCount(0);
-    await expect(page.locator('.garment-card')).toHaveCount(16);
+    await expect(page.locator('.garment-card')).toHaveCount(17);
     let dimensions: { width: number; height: number } | undefined;
     for (const garment of await page.locator('.garment-card').all()) {
       await garment.scrollIntoViewIfNeeded();
@@ -814,7 +814,7 @@ for (const [index, viewport] of [
       }
       await bounds(page);
     }
-    expect(seen.size).toBe(16);
+    expect(seen.size).toBe(17);
     const gallery = page.locator('#garments');
     expect(await gallery.evaluate(node => node.scrollTop)).toBeGreaterThan(0);
     await gallery.focus(); await page.keyboard.press('Home');

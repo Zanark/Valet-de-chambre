@@ -150,6 +150,15 @@
       "sha256": "f80d10ea2d9dffeae6d6d9b836d54bd048c9d449b7034bb6561b1bb73d8187ea",
       "source": "../transparent/sand-half-sleeve.webp",
       "sourceSHA256": "d8193fd65d9110552ff23949b5590bc3700d275c4303fbe2d37447e925b82908"
+    },
+    {
+      "id": "navy-half-sleeve",
+      "path": "navy-half-sleeve.webp",
+      "width": 600,
+      "height": 800,
+      "sha256": "f56709092605e0c23df1e759a7ecbd08ba80a991257986f6cc196fd7d94c46d2",
+      "source": "../transparent/navy-half-sleeve.webp",
+      "sourceSHA256": "c734b5647051beed1f1c477ce8f85d1b118c84442756c423fa10e9b8e2ffc200"
     }
   ],
   "review": {

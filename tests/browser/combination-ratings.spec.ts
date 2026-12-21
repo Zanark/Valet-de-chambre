@@ -4,7 +4,7 @@ import { privateState, restorePrivate } from './private-fixtures';
 
 test('unrated catalogue lists all combinations once, toggles hems and saves one rating without generating images', async ({ page }) => {
   await openTools(page); await tool(page, 'combinations');
-  await expect(page.locator('#combination-count')).toContainText('195 combinations / 195 not yet rated');
+  await expect(page.locator('#combination-count')).toContainText('235 combinations / 235 not yet rated');
   await expect(page.locator('.combination-card')).toHaveCount(6);
   await select(page, page.locator('#combination-garment'), 'white-tee');
   const card = page.locator('[data-combination="white-tee--blue-jeans"]');

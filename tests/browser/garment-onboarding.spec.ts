@@ -7,7 +7,7 @@ test('all owned default garment references have antialiased white contours and t
   await page.goto('./'); await enter(page);
   const references = await page.locator('#garments [data-garment] img').evaluateAll(images =>
     images.map(image => (image as HTMLImageElement).src));
-  expect(references).toHaveLength(16);
+  expect(references).toHaveLength(17);
   for (const src of references) {
     expect(src).toContain('/editorial/garments/outlined/');
     const pixels = await page.evaluate(async path => {
@@ -28,42 +28,43 @@ test('all owned default garment references have antialiased white contours and t
   }
 });
 
-for (const viewport of [{ width: 1440, height: 1100 }, { width: 390, height: 844 }]) {
-  test(`warm-sand onboarding keeps forty groups, both hems, layered templates and exact export at ${viewport.width}px`, async ({ page }) => {
+for (const garmentId of ['sand-half-sleeve', 'navy-half-sleeve']) for (const viewport of [{ width: 1440, height: 1100 }, { width: 390, height: 844 }]) {
+  test(`${garmentId} onboarding keeps forty groups, both hems, layered templates and exact export at ${viewport.width}px`, async ({ page }) => {
     test.setTimeout(90000);
     await page.setViewportSize(viewport);
     await page.goto('./'); await enter(page);
     await click(page, page.locator('#selection-clear'));
     await page.locator('.panel-tabs [data-panel=preview]').click();
     await expect(page.locator('#looks-garment')).toHaveValue('');
-    await page.locator('#looks-garment').selectOption('sand-half-sleeve');
-    await expect(page.locator('#selected-look [data-selected-piece="sand-half-sleeve"]')).toHaveCount(1);
+    await page.locator('#looks-garment').selectOption(garmentId);
+    await expect(page.locator(`#selected-look [data-selected-piece="${garmentId}"]`)).toHaveCount(1);
     await expect(page.locator('[data-garment-look]')).toHaveCount(45);
     await page.getByRole('button', { name: 'All outfits', exact: true }).click();
-    await page.locator('#board-garment').selectOption('sand-half-sleeve');
-    await expect(page.locator('#boards-count')).toContainText('40 of 195 combinations');
+    await page.locator('#board-garment').selectOption(garmentId);
+    await expect(page.locator('#boards-count')).toContainText('40 of 235 combinations');
     await page.locator('#board-mode').selectOption('short');
     await expect(page.locator('#board-grid .board-card')).toHaveCount(5);
     await expect(page.locator('#board-grid canvas')).toHaveCount(0);
     await page.locator('#board-hem').selectOption('untucked');
-    await click(page, page.locator('[data-open-board="sand-half-sleeve--black-cargos--untucked"]'));
+    await click(page, page.locator(`[data-open-board="${garmentId}--black-cargos--untucked"]`));
     const template = page.locator('#board-detail [data-template-key]');
     await expect(template).toHaveAttribute('data-template-ready', 'true');
+    if (garmentId === 'navy-half-sleeve') await expect(template).toContainText('BASE TEXTURE RETAINED / NOT EXACT SMOOTH FABRIC');
     const untucked = await template.getAttribute('data-template-photo');
-    await page.locator('#board-variant').selectOption('sand-half-sleeve--black-cargos--tucked');
+    await page.locator('#board-variant').selectOption(`${garmentId}--black-cargos--tucked`);
     await expect(template).toHaveAttribute('data-template-ready', 'true');
     expect(await template.getAttribute('data-template-photo')).not.toEqual(untucked);
     await click(page, page.locator('#board-close'));
     await page.locator('#board-hem').selectOption('');
     await page.locator('#board-mode').selectOption('layered');
     await page.locator('#boards-page').selectOption('1');
-    await click(page, page.locator('[data-open-board="lilac-tee--sand-half-sleeve--black-cargos--layered"]'));
+    await click(page, page.locator(`[data-open-board="lilac-tee--${garmentId}--black-cargos--layered"]`));
     await expect(template).toHaveAttribute('data-template-ready', 'true');
     await expect(page.locator('#board-detail .board-piece')).toHaveCount(3);
     for (const theme of ['light', 'dark'] as const) {
       await click(page, page.locator('#board-close'));
       await setTheme(page, theme);
-      await click(page, page.locator('[data-open-board="lilac-tee--sand-half-sleeve--black-cargos--layered"]'));
+      await click(page, page.locator(`[data-open-board="lilac-tee--${garmentId}--black-cargos--layered"]`));
       await expect(template).toHaveAttribute('data-template-ready', 'true');
       const frames = await page.locator('#board-detail').evaluate(root => {
         const rect = (selector: string) => {
@@ -79,8 +80,8 @@ for (const viewport of [{ width: 1440, height: 1100 }, { width: 390, height: 844
     await click(page, page.locator('#board-export'));
     const download = await pending;
     const request = JSON.parse(await readFile((await download.path())!, 'utf8'));
-    expect(request.selection.garmentIds).toEqual(['lilac-tee', 'sand-half-sleeve', 'black-cargos']);
-    expect(request.selection.pieces[1].reference.repositoryPath).toBe('public/editorial/garments/outlined/sand-half-sleeve.webp');
+    expect(request.selection.garmentIds).toEqual(['lilac-tee', garmentId, 'black-cargos']);
+    expect(request.selection.pieces[1].reference.repositoryPath).toBe(`public/editorial/garments/outlined/${garmentId}.webp`);
     expect(request.template.generatedImageFiles).toBe(0);
     expect(request.imageGeneration).toMatchObject({ eligible: false, personalRating: null, automaticGeneration: false });
   });

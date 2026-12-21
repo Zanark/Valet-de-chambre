@@ -5,7 +5,16 @@ It preserves the actual brief, attempts, failures, decisions and limits as a
 readable project story for later video-script research.
 
 Canonical editable input: [manuscript.json](manuscript.json).
-The current source is **v91-the-same-wardrobe-at-both-addresses**, with 107 scenes.
+The current source is **v92-not-another-waffle-shirt**, with108 scenes.
+The new scene tests the skill on one explicitly smooth navy oversized tee,
+not a recoloured waffle garment:40 groups/45 exact variants, new product
+references, retained-template material limits and a real revisioned-export
+omission. It keeps corrected size/Saved/Today test assumptions in the story.
+Build and95 domains pass; the full browser/local/public/library gates remain
+separate pending work at its21 December17:30:51.2320331+05:30 cutoff.
+All107 earlier scenes and frozen editions remain unchanged; no new PDF or
+owner acceptance is claimed.
+The preceding source is **v91-the-same-wardrobe-at-both-addresses**, with107 scenes.
 The new scene follows one complete 173-case qualification, protected localhost
 promotion, exact Pages delivery, thirteen journeys at each actual address and
 all 685 public resources. It retains the first entry-hash checker mistake,

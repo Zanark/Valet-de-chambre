@@ -93,10 +93,10 @@ test('one private handoff preserves exact ratings, saves, legacy collections, se
   expect(result.outfitChoices.find((look: { key: string }) => look.key === a).fashionAssessment.reference).toBe(false);
   expect(result.assessmentRubric).toHaveLength(5);
   expect(result.imageCoverage.summary).toMatchObject({
-    styledPhotoTarget: 250, availablePhotos: 57, missingPhotos: 193,
+    styledPhotoTarget: 295, availablePhotos: 57, missingPhotos: 238,
     supportedStyledCombinations: 187, missingWithinApp: 130, requiresAppSupport: 63,
   });
-  expect(result.imageCoverage.combinations).toHaveLength(250);
+  expect(result.imageCoverage.combinations).toHaveLength(295);
   expect(result.imageCoverage.styleOverviewImages).toHaveLength(4);
   expect(result.imageCoverage.styleOverviewImages).toEqual(expect.arrayContaining([
     expect.objectContaining({

@@ -20,6 +20,18 @@ export const scoreReviewAdditions = [{
     'layered:red:warm-sand', 'layered:brown:warm-sand',
     'layered:grey:warm-sand',
   ],
+}, {
+  version: 'valet-fashion-v11-smooth-navy-half-sleeve',
+  reviewed: '2026-12-21',
+  reviewer: 'Copilot / gpt-6.1-sol',
+  evidence: 'Metadata-led assessment of the newly owned dark navy oversized crew-neck half sleeve using the owner-confirmed uniform non-waffle fabric, four supplied reference views and existing owned garment descriptions. Both standalone hems and seven owned inner colours are judged with all five bottoms. The garment-only generated reference is an approximation, not fit evidence or a dedicated outfit editorial. Size, fibre, dimensions and calibrated dyes are unknown. All prior rows, dates, recommendation ranks and personal ratings remain unchanged.',
+  rows: [
+    'owned-short:navy:untucked', 'owned-short:navy:tucked',
+    'layered:charcoal:navy-blue', 'layered:white:navy-blue',
+    'layered:sand:navy-blue', 'layered:lilac:navy-blue',
+    'layered:red:navy-blue', 'layered:brown:navy-blue',
+    'layered:grey:navy-blue',
+  ],
 }] as const;
 
 export const scoreRubric = [
@@ -34,7 +46,7 @@ export type Rating = readonly [number, number, number, number, number];
 type Entry = readonly [Rating, string];
 type Pair = { black: Entry; denim: Entry };
 type Eight<T> = readonly [T, T, T, T, T, T, T, T];
-type HistoricalColor = Exclude<ShortSleeveColor, 'light-olive' | 'cloud-white' | 'warm-sand'>;
+type HistoricalColor = Exclude<ShortSleeveColor, 'light-olive' | 'cloud-white' | 'warm-sand' | 'navy-blue'>;
 
 // Retained v8 assessments; active v9 assessments are currentReviewRows below.
 export const whiteLilacDenimReview: Entry = [[27, 16, 18, 14, 13],
@@ -307,6 +319,42 @@ type CurrentRow = readonly [
 // Column order is reviewBottomOrder. Every tuple is an authored whole-outfit
 // judgment; no column is calculated from another trouser's assessment.
 export const currentReviewRows: Record<string, CurrentRow> = {
+  'owned-short:navy:untucked': [
+    [[24,9,17,8,10],[25,14,17,9,10],[23,8,17,8,9],[28,16,17,10,13],[28,18,17,10,13]],
+    'A smooth dark navy oversized torso and free straight hem make a quiet, broad upper field. Black or deep charcoal compresses the waist boundary without waffle or a collar gusset to separate it; olive brings muted warm/cool character and light-grey denim gives the clearest value frame. Washed blue is a readable tonal casual option, but not the owner-directed light-over-blue lead. Real length, weight and drape are unknown.',
+  ],
+  'owned-short:navy:tucked': [
+    [[24,11,16,8,10],[25,15,16,9,10],[23,9,16,8,9],[28,17,16,10,12],[28,19,16,10,12]],
+    'Tucking the plain navy oversized tee reveals a waistband, helping separate its dark smooth field from black or charcoal. It also gathers generous cloth and interrupts the free boxy line; a clearer waist is not automatically a better silhouette. Olive gives restrained colour contrast and pale-grey denim a strong dark/light division; washed blue stays a quieter tonal study rather than the preferred gallery lead. Physical bulk and fit are not known.',
+  ],
+  'layered:charcoal:navy-blue': [
+    [[23,9,17,8,10],[25,13,18,9,11],[22,7,17,8,9],[27,14,18,10,12],[27,17,18,10,12]],
+    'Dark charcoal sleeves under smooth navy give a restrained cool tonal upper half, but their close values weaken the visible reason for two tops. Black and deep-charcoal cargos further compress the fields; olive or pale-grey trousers establish a more intentional frame. Washed blue supplies some lower separation without meeting the light-top-over-denim preference. No waffle, crossed-V seam or concealed-inner detail is credited to the navy outer; actual sleeve and hem lengths remain unknown.',
+  ],
+  'layered:white:navy-blue': [
+    [[28,19,19,11,14],[27,17,19,11,13],[28,18,19,11,14],[29,18,18,11,14],[27,16,18,10,12]],
+    'White long sleeves outline the smooth dark navy torso clearly and make the requested half-over-full silhouette immediately readable. Dark cargos hold a graphic three-field hierarchy; olive introduces a restrained earthy counterpoint. Washed blue echoes navy with a softer lower break, and pale-grey denim repeats the light sleeves so the centre rather than the legs leads. The plain outer supplies no invented waffle texture; collar overlap, bulk and exact fit are unknown.',
+  ],
+  'layered:sand:navy-blue': [
+    [[28,17,18,10,13],[27,15,18,10,12],[28,16,18,10,13],[26,14,17,10,11],[28,18,18,10,13]],
+    'Golden-sand long sleeves give warm, lighter edges to the plain cool navy torso. Black or charcoal lets that sleeve/torso relationship lead, while light-grey denim creates a clean lower boundary. Olive adds a second earthy field that competes mildly with sand, and washed blue repeats the outer hue with less decisive hierarchy. Most smooth inner cloth is concealed; neither extra fabric nor an imagined surface pattern earns a bonus. Real layering bulk is unknown.',
+  ],
+  'layered:lilac:navy-blue': [
+    [[29,18,19,11,14],[26,15,18,10,12],[28,17,19,11,13],[25,14,17,10,11],[28,17,18,10,13]],
+    'Pale lilac sleeves frame a smooth navy centre with a distinct but restrained cool accent. Black and deep-charcoal cargos keep the lilac/navy relationship focused; light-grey denim is a softer light frame. Washed blue adds a third cool field and olive introduces a competing earth tone, so neither is automatically strengthened by layering. The navy collar is an ordinary round crew, not a crossed-V waffle detail. Exact dyes, collar overlap and physical proportions remain approximate.',
+  ],
+  'layered:red:navy-blue': [
+    [[27,17,18,10,13],[24,13,17,10,11],[26,15,18,10,12],[23,12,17,10,10],[27,18,18,10,13]],
+    'Brick-red sleeves become the saturated accent around a quieter smooth navy torso. Black or light-grey trousers give that warm/cool relationship a neutral frame; deep charcoal offers less value separation. Washed blue adds another blue field and olive another coloured region, making the sleeve accents less contained. Red and blue are not an exact complementary pair, and no model, footwear or background contributes points. Real collar, sleeve and hem balance is unknown.',
+  ],
+  'layered:brown:navy-blue': [
+    [[24,10,17,9,10],[23,11,17,9,9],[23,8,17,9,9],[24,11,16,9,10],[27,16,17,10,12]],
+    'Cocoa waffle Henley sleeves add warm surface detail to the smooth navy outer, but both tops are dark and much of the placket and textured torso is hidden. Pale-grey denim supplies a useful lower frame; black and deep-charcoal cargos leave the upper layers subdued. Olive compresses the earthy side and washed blue retains the owner-directed reservation about casual brown/blue rather than borrowing a tailored example. Two tops do not guarantee better proportions, and actual bulk is unknown.',
+  ],
+  'layered:grey:navy-blue': [
+    [[28,18,19,12,14],[27,16,18,12,13],[28,17,19,12,13],[28,17,18,12,13],[26,14,18,11,11]],
+    'Pale silver-grey ribbed sleeves separate cleanly from the smooth navy torso, with visible fine ribs supplying controlled detail rather than an invented waffle outer. Dark cargos make the sleeve boundary crisp; olive gives a quiet warm/cool counterpoint. Washed blue is softer, while light-grey denim repeats the sleeves and reduces lower focal separation. Most inner ribs are concealed, so only visible detail counts. The approximate palette does not establish fibre, garment weight or actual fit.',
+  ],
   'owned-short:sand:untucked': [
     [[28,18,17,13,13],[29,17,17,13,14],[28,16,17,13,12],[25,11,17,13,12],[27,10,17,13,11]],
     'The new owned half sleeve is warm peach-beige waffle, not the darker smooth sand long sleeve or historical sand reference. Its free oversized hem makes a relaxed warm focal field; olive and pale grey soften the boundary. Crew-collar V stitching is detail, not a V-neck. Colour, length and actual drape are unverified.',

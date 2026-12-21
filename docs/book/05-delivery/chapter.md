@@ -9,6 +9,43 @@ or mistaking a green local build for a public website.
 
 ## A new colour needs a new qualification
 
+### A different material is not just another swatch
+
+The navy regression changes a condition that the warm-sand example did not:
+the owner explicitly says this oversized tee is smooth, not waffle. An
+inventory row with the right colour could still select a waffle product,
+describe a crossed-V collar that is absent, or assign size L simply because
+the original smooth long sleeves were L. The stable item identity therefore
+travels with construction evidence and explicit unknowns, not just RGB.
+
+`navy-half-sleeve` has a new garment-only photographic approximation rather
+than a recoloured waffle reference. `navy-blue` is a distinct owned layer
+token and is excluded from historical reference loops. All seven selectable
+long-sleeve inners survive switching the Skater outer to navy. The two
+standalone hems keep separate keys and photographic sources; both reference
+the same garment-only product because a board is an arrangement, not proof
+that a hem was worn.
+
+Recolouring a model base cannot change its weave, collar or cut. The navy
+preview makes that retained-base limitation visible rather than blurring
+cloth or generating an unrated dedicated editorial. This is the boundary
+between useful colour exploration and an unsupported fabric-reproduction
+claim. Product fidelity and template limitations have separate evidence.
+
+The release check also follows the image out of the browser. A correct
+product path with no revision can return older cached bytes in a downloaded
+request. `combinationRequest()` now records `editorialRevision()` and appends
+it to the URL, while the preference export's board references retain the
+same shared revision source. Tests compare against the real outlined hash.
+
+**Changed-condition retry:** give the navy tucked variant one star and its
+skater layer five stars in a disposable fixture. They remain independent
+private ratings; neither rating creates an image. Insights can rank the
+layer, but Today still excludes it until an exact editorial exists. This is
+not the same gate as the old curated recommendation rank, which stays held.
+The45 new rows bring the catalogue to235 groups/295 variants without
+changing562 prior assessed identities (S111).
+
 ### A contour is presentation, not new fabric
 
 The warm-sand onboarding reveals a second boundary: removing a photographic

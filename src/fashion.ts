@@ -1,6 +1,6 @@
 import { getGarment, outfitMode, outfitUsesReference, wardrobe, type Outfit } from './wardrobe';
 
-export type GalleryOuter = 'charcoal' | 'light-olive' | 'cloud-white' | 'warm-sand';
+export type GalleryOuter = 'charcoal' | 'light-olive' | 'cloud-white' | 'warm-sand' | 'navy-blue';
 export type TrouserKind = 'cargo' | 'jeans';
 
 export function trouserKind(bottomId: string): TrouserKind {
@@ -59,7 +59,7 @@ export const fashionDirections: FashionDirection[] = [
       { id: 'tonal', name: 'Cargo variant', outfit: { topId: 'brown-waffle', bottomId: 'black-cargos' } },
       { id: 'texture', name: 'Denim variant', outfit: { topId: 'brown-waffle', bottomId: 'blue-jeans' } },
     ] },
-  { id: 'oversized-half-sleeve', name: 'Oversized Half Sleeve', note: 'Choose your waffle shirt colour, trouser colour and hem. One card per trouser type.',
+  { id: 'oversized-half-sleeve', name: 'Oversized Half Sleeve', note: 'Choose an owned smooth or waffle shirt, trouser colour and hem. One card per trouser type.',
     overviewArt: { name: 'styles/half-sleeve-gaming-cargo-v2', alt: 'Fictional adult Indian model sitting on a couch gaming with an Xbox controller held in both hands. Full body and both shoes visible; charcoal oversized waffle half sleeves, black cargos with a single outer-thigh pocket per leg and plain lower legs, and white sneakers. Controller and furnishings are styling props, not inventory.' },
     variants: [
       { id: 'half-cargos', name: 'Cargo variant', outfit: { topId: 'charcoal-half-sleeve', bottomId: 'black-cargos' } },
@@ -86,7 +86,7 @@ export function fashionOutfit(variant: FashionVariant, untucked: boolean, outer:
   if (outfit.layered && outer === 'light-olive') {
     return { ...outfit, topId: 'white-tee', shortSleeveColor: outer };
   }
-  if (outfit.layered && outer === 'warm-sand') {
+  if (outfit.layered && (outer === 'warm-sand' || outer === 'navy-blue')) {
     return { ...outfit, shortSleeveColor: outer };
   }
   if (outfitMode(outfit) === 'short' && !outfitUsesReference(outfit)) {

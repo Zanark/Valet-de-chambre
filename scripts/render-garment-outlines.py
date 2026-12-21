@@ -40,9 +40,10 @@ def outlined_product(source):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, required=True)
-    args = parser.parse_args()
     root = Path(__file__).resolve().parents[1]
-    source_root = root / "public" / "editorial" / "garments" / "transparent"
+    parser.add_argument("--source", type=Path, default=root / "public" / "editorial" / "garments" / "transparent")
+    args = parser.parse_args()
+    source_root = args.source
     manifest = json.loads((source_root / "manifest.json").read_text(encoding="utf-8"))
     args.output.mkdir(parents=True, exist_ok=True)
     entries = []

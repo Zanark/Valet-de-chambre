@@ -89,7 +89,7 @@ export function colourGuideView(context: ColourContext): string {
     <h4>A useful daylight comparison</h4>
     <p>Hold white and off-white, then a muted warm and cool colour, near your face in the same indirect daylight. Decide which effect you prefer. This is a practical comparison, not a reliable undertone diagnosis; phone white balance and room lighting can mislead. ${citations(['undertone'])}</p>
     <h4>What the refreshed scores cover</h4>
-    <p>${outfitCombinations().length} selectable and historical outfit identities are reviewed in ${scoreEdition.version}. Five authored components assess colour, value, silhouette, texture and casual coherence. New trouser colours receive their own points; missing artwork is still missing.</p>
+    <p>${outfitCombinations().length} selectable and historical outfit identities have versioned assessments: the base review is ${scoreEdition.version}, with separately dated new-garment additions shown in each breakdown. Five authored components assess colour, value, silhouette, texture and casual coherence. New trouser colours receive their own points; missing artwork is still missing.</p>
     <p>Scores are subjective metadata-led judgments, not scientifically accurate percentages or skin-specific predictions. Similar numbers are not meaningful precision. Your 1-5 ratings, saved keys, ownership and recommendation eligibility are separate and unchanged.</p>
     <h4>Sources and limits / reviewed 19 December 2026</h4>
     ${colourSources.map(source => `<p><a href="${source.url}" target="_blank" rel="noopener noreferrer">${source.title}</a> / ${source.date}. ${source.scope}</p>`).join('')}

@@ -36,7 +36,7 @@ export function outfitTemplate(recipe: OutfitVariant): string {
   const base = photoTemplateFor(recipe);
   return `<span class="outfit-template" data-template-key="${recipe.key}" data-template-family="${base.family}" data-template-photo="${base.photo}">
     <canvas width="600" height="800" role="img" aria-label="Recoloured photographic template: ${recipe.garments.map(garment => garment.name).join(' + ')}. Reused fictional model, approximate colours and base fabric, not exact fit.">Photographic outfit colour preview.</canvas>
-    <span class="template-label">RECOLOURED PHOTO / REUSED STYLE BASE</span>
+    <span class="template-label">RECOLOURED PHOTO / REUSED STYLE BASE${recipe.garmentIds.includes('navy-half-sleeve') ? '<br>BASE TEXTURE RETAINED / NOT EXACT SMOOTH FABRIC' : ''}</span>
     <span class="template-error" role="status" hidden>Photographic preview unavailable. The garment photographs and names remain available.</span>
   </span>`;
 }
