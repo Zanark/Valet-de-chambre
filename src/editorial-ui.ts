@@ -46,8 +46,15 @@ export function setupEditorialUI(root: HTMLElement, options: EditorialOptions): 
 
   const actions = document.createElement('div');
   actions.className = 'editorial-menu-actions';
+  const repository = document.createElement('a');
+  repository.id = 'repository-link';
+  repository.href = 'https://github.com/Zanark/Valet-de-chambre';
+  repository.target = '_blank';
+  repository.rel = 'noopener noreferrer';
+  repository.textContent = 'GitHub repository';
+  repository.setAttribute('aria-label', 'GitHub repository (opens in a new tab)');
   // Move the original controls rather than replacing their attached handlers.
-  actions.append(about, exportData);
+  actions.append(about, exportData, repository);
   const strength = document.createElement('div');
   strength.className = 'editorial-surface-setting editorial-glass-setting';
   const rangeId = `${panel.id}-strength`;

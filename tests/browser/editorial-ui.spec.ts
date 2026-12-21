@@ -152,6 +152,37 @@ test('options support keyboard entry, Escape, outside dismissal and dialog retur
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
 });
 
+test('options open the GitHub repository in an isolated new tab from desktop and phone keyboards', async ({ page, context }) => {
+  const repositoryUrl = 'https://github.com/Zanark/Valet-de-chambre';
+  await context.route(repositoryUrl, route => route.fulfill({
+    contentType: 'text/html', body: '<title>Repository navigation fixture</title>',
+  }));
+  await page.goto('./'); await enter(page);
+  for (const viewport of [{ width: 1440, height: 1100 }, { width: 390, height: 844 }]) {
+    await page.setViewportSize(viewport);
+    for (const theme of ['light', 'dark'] as const) {
+      await setTheme(page, theme);
+      const toggle = page.getByRole('button', { name: /^(Open|Close) options menu$/ });
+      await toggle.focus(); await page.keyboard.press('ArrowDown');
+      await page.keyboard.press('Tab'); await page.keyboard.press('Tab');
+      const repository = page.getByRole('link', { name: 'GitHub repository (opens in a new tab)' });
+      await expect(repository).toBeFocused();
+      await expect(repository).toHaveAttribute('href', repositoryUrl);
+      const linkBox = await repository.boundingBox();
+      const actionBox = await page.locator('#about-button').boundingBox();
+      expect(linkBox!.height).toBeGreaterThanOrEqual(44);
+      expect(linkBox!.x).toBeCloseTo(actionBox!.x, 0);
+      const opened = context.waitForEvent('page');
+      await page.keyboard.press('Enter');
+      const tab = await opened;
+      await tab.waitForURL(repositoryUrl);
+      expect(await tab.evaluate(() => window.opener === null)).toBe(true);
+      await tab.close();
+      await page.keyboard.press('Escape');
+    }
+  }
+});
+
 test('the enlarged masthead keeps a fixed navbar and balanced breathing room without covering navigation', async ({ page }) => {
   await page.goto('./'); await enter(page);
   for (const viewport of [

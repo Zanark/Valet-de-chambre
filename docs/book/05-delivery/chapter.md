@@ -7,6 +7,13 @@ This release chapter connects build output, hosting and evidence. You should be
 able to release a small inventory change without publishing private references
 or mistaking a green local build for a public website.
 
+The hamburger menu's **GitHub repository** link is a native anchor to the
+public source (S121). It opens a new tab so the current wardrobe stays in place;
+`noopener noreferrer` prevents the external tab from receiving an opener.
+Reusing the existing action-row styles preserves alignment and44px targets.
+The browser regression intercepts the external request, verifying real keyboard
+navigation and the isolated tab without depending on GitHub availability.
+
 ## Let a reviewed package cross the release boundary
 
 The Actions experiment separates editorial judgment from repeatable mechanics

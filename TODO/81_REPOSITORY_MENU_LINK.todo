@@ -1,0 +1,18 @@
+# Open the source repository from the options menu
+
+Status: DONE
+Milestone: Expose the public GitHub repository inside the existing hamburger menu
+Dependencies: Existing editorial options menu and keyboard dismissal
+Purpose: Let visitors open the source without leaving their current wardrobe page.
+Tasks:
+- [x] Add a native, labelled GitHub link with isolated new-tab navigation.
+- [x] Reuse action-row alignment and44px target size without moving other controls.
+- [x] Verify desktop/phone keyboards, both themes, existing dismissal and application checks.
+- [x] Maintain teaching/journal sources and synchronize the workstream to GitHub.
+Acceptance criteria: The menu opens https://github.com/Zanark/Valet-de-chambre in a new tab with no opener; existing controls, focus and wardrobe state remain intact.
+Completion evidence: Build and101 domain cases pass. Two production Edge cases pass, covering the new link on desktop/phone in both themes and existing menu keyboard/dismissal/dialog behavior. Repository navigation is intercepted locally: the real new tab reaches the exact URL with window.opener null, without contacting GitHub. Application publication remains a separate CI outcome.
+Completion log:
+- 2026-12-21T22:54:32.7985089+05:30 - Focused production qualification passes; preserve existing action handlers and shared row alignment/44px targets. Record implementation separately from hosted deployment or human acceptance.
+- 2026-12-21T22:50:13.105+05:30 - Owner requests a repository link in the burger-icon section; implement in the existing action group.
+
+GitHub issue: https://github.com/Zanark/Valet-de-chambre/issues/80

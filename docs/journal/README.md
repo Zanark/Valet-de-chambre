@@ -5,7 +5,13 @@ It preserves the actual brief, attempts, failures, decisions and limits as a
 readable project story for later video-script research.
 
 Canonical editable input: [manuscript.json](manuscript.json).
-The current source is **v101-the-shirt-was-pushed-the-site-was-not**, with117 scenes.
+The current source is **v102-a-door-to-the-source**, with118 scenes.
+The newest scene adds the owner's hamburger-menu repository link, preserving
+the current wardrobe tab and checking actual keyboard/new-tab behavior across
+desktop/phone and both themes. All117 preceding scenes remain unchanged.
+Local qualification is not an assumed deployment or new PDF review.
+
+The preceding milestone remains part of that preserved history:
 The Actions experiment takes a reviewed public-safe package rather than
 repeating manual inventory edits. The deep-black waffle test covers65
 compositions. The story preserves the active-mask overwrite, provenance/npm

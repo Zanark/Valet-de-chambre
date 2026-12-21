@@ -3,12 +3,13 @@
   "title": "A wardrobe, not a shopping list",
   "subtitle": "From a fitting room to a single-screen wardrobe",
   "author": "Valet de chambre development notebook",
-  "edition": "v101-the-shirt-was-pushed-the-site-was-not",
+  "edition": "v102-a-door-to-the-source",
   "audience": "private-local",
   "displayOffset": "+05:30",
-  "cutoff": "2026-12-21T22:46:26.5767975+05:30",
-  "scopeNote": "The101st maintained source has117 scenes and preserves all116 preceding scenes unchanged. Hosted Actions actually integrates and publishes the deep-black waffle shirt, then its receipt fails after push on missing publisher-local dist. Preserve the owner's failure report and native failed462-second run. Distribution hashes now cross the qualification/publication boundary;17 focused guards include real publication without dist and rejection before mutation. Explicit artifact-only recovery successfully deploys the original qualified build in60 seconds; bounded public HTML/JavaScript readback and separate canonical skill publication are observed.1240 seconds from first hosted start to recovered deployment is not ten-minute end-to-end throughput. Frozen editions, earlier overruns and human acceptance remain distinct.",
+  "cutoff": "2026-12-21T22:54:32.7985089+05:30",
+  "scopeNote": "The102nd maintained source has118 scenes and preserves all117 preceding scenes unchanged. The owner asks for a repository link inside the burger menu. A native GitHub anchor reuses existing action alignment and opens an isolated new tab; build101 domains and two focused production Edge cases pass, with desktop/phone and both themes. External navigation is locally intercepted, not a live GitHub audit. Hosted publication, owner acceptance and frozen PDF editions remain separate.",
   "sources": [
+    {"id": "repository-menu-link", "path": "TODO/81_REPOSITORY_MENU_LINK.todo", "description": "Explicit owner menu-link request, native isolated repository navigation, shared action alignment, scoped desktop/phone/light/dark keyboard qualification and separate deployment status."},
     {"id": "actions-garment-recovery", "path": "docs/releases/actions-deep-black-oversized-tee.json", "description": "Original hosted source publication and post-push receipt failure; explicit trusted artifact-only recovery, native job outcomes/timings, distinct source/control/library identities and bounded actual-public entry/module readback."},
     {"id": "actions-garment-experiment", "path": "docs/book/05-delivery/chapter.md", "description": "Owner's Actions experiment and separate-skill boundary; reviewed65-composition deep-black waffle package, deterministic preparation, active-mask/provenance corrections, scoped local qualification and frozen source/dist publication design. Hosted outcomes are not assumed."},
     {"id": "henley-colour-batch", "path": "docs/GARMENT-ONBOARDING-PERFORMANCE.md", "description": "Explicit owner scope correction: locally validated garment integration, push and deployment trigger rather than unrelated wallpaper/full/public gates. Three smooth same-construction colours and30-minute batch limit; shared photographic derivatives/masks, actual count/browser/packing failures and distinct elapsed endpoints."},
@@ -88,6 +89,7 @@
     {"id": "layered", "path": "docs/LAYERED-COLLECTION.md", "description": "Three owned textured tops, layered styling, actual source/mask attempts, capacity fixes, future casting and bounded qualification."}
   ],
   "coverage": [
+    {"sourceId": "repository-menu-link", "locator": "A door to the source; native menu anchor and isolated new-tab regression", "entryIds": ["vdc-a-door-to-the-source"], "note": "Include the small owner-requested menu addition, preserved current wardrobe tab, shared44px alignment and actual focused production qualification. Do not claim a live GitHub-page audit, hosted deployment or new PDF review."},
     {"sourceId": "actions-garment-recovery", "locator": "Published source is not deployed output; first hosted failure and explicit original-artifact recovery", "entryIds": ["vdc-the-shirt-was-pushed-the-site-was-not"], "note": "Include the owner's actual missing-dist failure report, published2643dcb despite red publisher, pre-mutation manifest repair and real isolated-Git regressions. Recover original qualified Pages artifact without repeating garment work; retain failed462-second and successful60-second runs,1240-second combined named interval, separate new skill8bd0a63 and bounded public readback. Do not invent ten-minute throughput, a full public audit or human approval."},
     {"sourceId": "actions-garment-experiment", "locator": "Let a reviewed package cross the release boundary", "entryIds": ["vdc-a-package-not-another-hand-edit"], "note": "Include the actual owner experiment, separate skill rather than modifying the existing flow, public-safe photographic product,65 exact arrangements, active-mask overwrite, provenance and npm-entry corrections, stale count repair, passing local scope and not-yet-executed hosted boundary. Preserve earlier latency failure; no private references or invented ratings/editorials."},
     {"sourceId": "henley-colour-batch", "locator": "Current correction: stop making a garment pay for unrelated release work", "entryIds": ["vdc-three-colours-one-clock"], "note": "Include the owner's explicit scope correction and hard30-minute batch target, three actual smooth owned colours/14 views and honest same-construction derivatives, not three new AI generations. Preserve concurrent ownership, independent white-Henley review identity, actual stale count failure, pre-context browser closure and packing timeout. Keep unchanged optical assertions; reducing irrelevant packing candidates preserves capacity/rerouting semantics. Publication and final scoped validation remain underway at the cutoff."},
@@ -195,6 +197,17 @@
     {"sourceId": "layered", "locator": "What changed; images and actual attempts; state and capacity; qualification; publication", "entryIds": ["vdc-layered-live", "vdc-layered-collection"], "note": "Include unknown new sizes, inner/outer ownership distinction, four actual generation calls, lost brown sleeves, dark chroma holes, corrected fixtures, enlarged private capacities, new model preference, local qualification and later exact-source publication. Preserve the earlier entry's uncertainty and distinguish owner acceptance."}
   ],
   "entries": [
+    {
+      "id": "vdc-a-door-to-the-source",
+      "when": "2026-12-21T22:54:32.7985089+05:30",
+      "heading": "A door to the source",
+      "paragraphs": [
+        "After the garment pipeline recovery, the next request was deliberately small: put a link to the Git repository inside the burger menu. The existing action group gained a plain GitHub repository link. It opens another tab, leaving the current wardrobe in place, and reuses the same row alignment and touch target as About and Export.",
+        "The check followed the action rather than merely reading its address. Keyboard navigation reached the link on desktop and phone in both themes, opened the expected URL in a new tab and confirmed that the external page received no opener. The request itself was intercepted in the disposable test context, so this did not depend on GitHub loading. Build and101 domain cases passed alongside the two focused menu journeys. Deployment remained a separate observation, not something inferred from the working link."
+      ],
+      "evidence": [{"sourceId": "repository-menu-link", "locator": "Native anchor and exact keyboard/new-tab behavior; build/domain and focused production checks"}],
+      "capabilities": [{"state": "verified", "text": "Hamburger-menu repository link with isolated new-tab navigation; desktop/phone/light/dark keyboard and existing menu regressions pass locally."}]
+    },
     {
       "id": "vdc-the-shirt-was-pushed-the-site-was-not",
       "when": "2026-12-21T22:46:26.5767975+05:30",

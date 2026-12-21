@@ -544,8 +544,15 @@
       "issue": "https://github.com/Zanark/Valet-de-chambre/issues/79",
       "number": 79,
       "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhTjFmU",
-      "bodyHash": "5ca554659880dbf9cece16a910e57339d85a0f09783d8c0ea516e50a613ec0a4",
-      "status": "In Progress"
+      "bodyHash": "41002d840451e7e6e72ec29c762fc1ec38ecb51186d8883129485076e7684c1d",
+      "status": "Done"
+    },
+    "81_REPOSITORY_MENU_LINK.todo": {
+      "issue": "https://github.com/Zanark/Valet-de-chambre/issues/80",
+      "number": 80,
+      "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhTj2rA",
+      "bodyHash": "6296c905bc5c977b15052f15ea0e160cea7e3d80277d9c23c134ccaa1bd58765",
+      "status": "Done"
     }
   },
   "project": {

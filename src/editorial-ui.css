@@ -440,7 +440,7 @@
   gap: 4px;
 }
 
-.editorial-ui .editorial-menu-panel :is(#about-button, #export-data) {
+.editorial-ui .editorial-menu-panel :is(#about-button, #export-data, #repository-link) {
   display: flex;
   justify-content: space-between;
   align-items: center;
