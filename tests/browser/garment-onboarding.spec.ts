@@ -207,7 +207,7 @@ for (const garmentId of ['sand-half-sleeve', 'navy-half-sleeve']) for (const vie
     await expect(page.locator('#looks-garment')).toHaveValue('');
     await page.locator('#looks-garment').selectOption(garmentId);
     await expect(page.locator(`#selected-look [data-selected-piece="${garmentId}"]`)).toHaveCount(1);
-    await expect(page.locator('[data-garment-look]')).toHaveCount(65);
+    await expect(page.locator('[data-garment-look]')).toHaveCount(wardrobeCounts.unrestrictedOuterGroups + 5);
     await page.getByRole('button', { name: 'All outfits', exact: true }).click();
     await page.locator('#board-garment').selectOption(garmentId);
     await expect(page.locator('#boards-count')).toContainText(`${wardrobeCounts.unrestrictedOuterGroups} of ${wardrobeCounts.groups} combinations`);

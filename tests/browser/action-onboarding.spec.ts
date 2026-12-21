@@ -22,7 +22,7 @@ for (const entry of onboardedEntries.filter(entry => requested.has(entry.garment
     const actualKeys = new Set(variants.flatMap(variant => variant.privateOutfitKeys));
     expect([...actualKeys].sort()).toEqual(Object.keys(entry.compositions).sort());
     const selected = width === 1440 ? variants : variants.filter(variant => variant.garmentIds.at(-1) === 'black-cargos'
-      && (variant.hem !== null || variant.garmentIds[0] === 'white-tee' || variant.garmentIds[0] === 'black-henley'));
+      && (variant.hem !== null || variant.garmentIds[0] === id || variant.garmentIds[0] === 'white-tee' || variant.garmentIds[0] === 'black-henley'));
     for (const variant of selected) {
       const groupIndex = groups.findIndex(group => group.variants.some(candidate => candidate.key === variant.key));
       const group = groups[groupIndex];
@@ -73,6 +73,12 @@ for (const entry of onboardedEntries.filter(entry => requested.has(entry.garment
       await click(page, page.locator('[data-style-family="grunge"] summary'));
       await click(page, page.locator(`[data-gallery-outer="owned-${id}"]`));
       await expect(page.locator(`[data-gallery-outer="owned-${id}"]`)).toHaveAttribute('aria-pressed', 'true');
+    } else {
+      const family = entry.garment.neckline === 'henley' ? 'texture' : 'minimal';
+      await click(page, page.locator(`[data-style-family="${family}"] summary`));
+      const shirts = page.locator(`[data-gallery-shirt="${family}"]`);
+      await shirts.selectOption(id);
+      await expect(shirts).toHaveValue(id);
     }
   });
 }
