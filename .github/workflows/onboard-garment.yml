@@ -16,6 +16,14 @@ on:
         required: false
         type: boolean
         default: false
+      recover_run_id:
+        description: Failed onboarding run whose successful qualification artifacts should be recovered
+        required: false
+        type: string
+      published_sha:
+        description: Exact 40-character source commit already pushed by that run (recovery only)
+        required: false
+        type: string
 
 permissions:
   contents: read
@@ -26,7 +34,7 @@ concurrency:
 
 jobs:
   plan:
-    if: github.repository == 'Zanark/Valet-de-chambre' && github.ref == 'refs/heads/main'
+    if: github.repository == 'Zanark/Valet-de-chambre' && github.ref == 'refs/heads/main' && !inputs.recover_run_id && !inputs.published_sha
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     outputs:
@@ -304,9 +312,163 @@ jobs:
         run: |
           "## Source publication`n- Verified remote commit: $env:SOURCE_SHA`n- Pages deployment is a separate job; the public site has not been independently verified." >> $env:GITHUB_STEP_SUMMARY
 
+  recover:
+    if: github.repository == 'Zanark/Valet-de-chambre' && github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch' && inputs.publish == true && (inputs.recover_run_id != '' || inputs.published_sha != '')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      actions: read
+    outputs:
+      source_sha: ${{ steps.origin.outputs.published_sha }}
+      main_sha: ${{ steps.verify.outputs.main_sha }}
+    steps:
+      - name: Validate the failed originating run and exact recovery inputs
+        id: origin
+        uses: actions/github-script@v7
+        env:
+          RECOVER_RUN_ID: ${{ inputs.recover_run_id }}
+          PUBLISHED_SHA: ${{ inputs.published_sha }}
+          REQUEST_ID: ${{ inputs.request }}
+        with:
+          script: |
+            const assert = require('node:assert/strict');
+            assert.match(process.env.RECOVER_RUN_ID, /^[1-9][0-9]{0,15}$/);
+            assert.match(process.env.PUBLISHED_SHA, /^[a-f0-9]{40}$/);
+            assert.equal(process.env.REQUEST_ID, '', 'Recovery cannot also select new garment requests.');
+            const { owner, repo } = context.repo;
+            assert.equal(`${owner}/${repo}`, 'Zanark/Valet-de-chambre');
+            const run_id = Number(process.env.RECOVER_RUN_ID);
+            assert.ok(Number.isSafeInteger(run_id) && run_id !== context.runId);
+            const { data: run } = await github.rest.actions.getWorkflowRun({ owner, repo, run_id });
+            const { data: workflow } = await github.rest.actions.getWorkflow({ owner, repo, workflow_id: 'onboard-garment.yml' });
+            assert.equal(run.repository.full_name, `${owner}/${repo}`);
+            assert.equal(run.head_repository.full_name, `${owner}/${repo}`);
+            assert.equal(run.workflow_id, workflow.id);
+            assert.equal(run.path, '.github/workflows/onboard-garment.yml');
+            assert.equal(run.head_branch, 'main');
+            assert.ok(['push', 'workflow_dispatch'].includes(run.event));
+            assert.equal(run.status, 'completed');
+            assert.equal(run.conclusion, 'failure');
+            const { data: jobs } = await github.rest.actions.listJobsForWorkflowRun({ owner, repo, run_id, filter: 'latest', per_page: 100 });
+            assert.ok(jobs.total_count <= 100, 'Unexpectedly large originating run.');
+            assert.ok(jobs.jobs.some(job => job.name === 'validate' && job.status === 'completed' && job.conclusion === 'success'));
+            assert.ok(jobs.jobs.some(job => job.name === 'publish' && job.conclusion === 'failure'));
+            const { data: comparison } = await github.rest.repos.compareCommitsWithBasehead({
+              owner, repo, basehead: `${process.env.PUBLISHED_SHA}...${context.sha}`, per_page: 1,
+            });
+            assert.ok(['ahead', 'identical'].includes(comparison.status));
+            assert.equal(comparison.merge_base_commit.sha, process.env.PUBLISHED_SHA);
+            core.setOutput('run_id', String(run_id));
+            core.setOutput('published_sha', process.env.PUBLISHED_SHA);
+            core.setOutput('planned_sha', run.head_sha);
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 1
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Download the originating frozen qualification
+        uses: actions/download-artifact@v4
+        with:
+          name: onboarding-publication-inputs
+          path: .local/recovery-source
+          github-token: ${{ github.token }}
+          repository: ${{ github.repository }}
+          run-id: ${{ steps.origin.outputs.run_id }}
+      - name: Download the original qualified Pages tar
+        uses: actions/download-artifact@v4
+        with:
+          name: github-pages
+          path: .local/recovery-pages
+          github-token: ${{ github.token }}
+          repository: ${{ github.repository }}
+          run-id: ${{ steps.origin.outputs.run_id }}
+      - name: Verify published tree, originating receipt and safe descendant main
+        id: verify
+        env:
+          PUBLISHED_SHA: ${{ steps.origin.outputs.published_sha }}
+          ORIGIN_RUN_ID: ${{ steps.origin.outputs.run_id }}
+          PLANNED_SHA: ${{ steps.origin.outputs.planned_sha }}
+        shell: bash
+        run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import { execFileSync } from 'node:child_process';
+          import { appendFileSync, readFileSync } from 'node:fs';
+          const git = (...args) => execFileSync('git', args, { encoding: 'utf8' }).trim();
+          const source = JSON.parse(readFileSync('.local/recovery-source/onboarding-source.json', 'utf8'));
+          const integration = JSON.parse(readFileSync('.local/recovery-source/onboarding-integration.json', 'utf8'));
+          const published = process.env.PUBLISHED_SHA;
+          const main = process.env.GITHUB_SHA;
+          assert.equal(git('rev-parse', 'HEAD'), main);
+          git('fetch', '--no-tags', '--depth=1', 'origin', published);
+          const parents = git('cat-file', '-p', published).split('\n\n')[0].split('\n')
+            .filter(line => line.startsWith('parent ')).map(line => line.slice(7));
+          assert.deepEqual(parents, [process.env.PLANNED_SHA]);
+          assert.equal(source.sourceTree, git('rev-parse', `${published}^{tree}`));
+          assert.equal(source.plannedSha, process.env.PLANNED_SHA);
+          assert.equal(integration.baseSha, source.plannedSha);
+          assert.equal(integration.qualified, true);
+          assert.equal(integration.rehearsal, false);
+          assert.deepEqual(integration.ids, source.ids);
+          const trailer = `Onboarding-Run: https://github.com/Zanark/Valet-de-chambre/actions/runs/${process.env.ORIGIN_RUN_ID}`;
+          assert.ok(git('show', '-s', '--format=%B', published).split('\n').includes(trailer));
+          assert.equal(git('ls-remote', 'origin', 'refs/heads/main').split(/\s/)[0], main);
+          const changed = execFileSync('git', ['diff', '--no-renames', '--name-only', '-z', published, main], { encoding: 'utf8' }).split('\0').filter(Boolean);
+          if (changed.includes('package.json')) {
+            const original = JSON.parse(git('show', `${published}:package.json`));
+            const current = JSON.parse(git('show', `${main}:package.json`));
+            delete original.scripts['test:action'];
+            delete current.scripts['test:action'];
+            assert.deepEqual(current, original, 'Recovery may change only package.json scripts.test:action.');
+          }
+          const safe = /^(?:\.github\/workflows\/[^/]+\.ya?ml|\.github\/skills\/onboard-garment-action\/.+|docs\/.+|TODO\/.+|tests\/.+|scripts\/(?:onboard-garment\.mjs|sync-tracking\.py))$/;
+          const allowed = path => path === 'package.json' || safe.test(path);
+          assert.ok(changed.every(allowed), `Unqualified runtime or asset changes on main: ${changed.filter(path => !allowed(path)).join(', ')}`);
+          appendFileSync(process.env.GITHUB_OUTPUT, `main_sha=${main}\n`);
+          JS
+      - name: Extract the original Pages files without running package code
+        shell: bash
+        run: |
+          python - <<'PY'
+          from pathlib import Path, PurePosixPath
+          import tarfile
+          target = Path('.local/recovered-dist')
+          target.mkdir(parents=True, exist_ok=False)
+          with tarfile.open('.local/recovery-pages/artifact.tar', 'r:') as archive:
+              members = archive.getmembers()
+              if len(members) > 20000 or sum(item.size for item in members) > 2 * 1024**3:
+                  raise ValueError('Recovery Pages artifact exceeds the bounded static-site limits.')
+              for item in members:
+                  path = PurePosixPath(item.name)
+                  if path.is_absolute() or '..' in path.parts or '\\' in item.name or not (item.isfile() or item.isdir()):
+                      raise ValueError('Recovery Pages artifact contains an unsafe entry.')
+              archive.extractall(target, members=members, filter='data')
+          if not (target / 'index.html').is_file():
+              raise ValueError('Recovery artifact has no static-site entry point.')
+          PY
+      - name: Reupload only the original qualified site for this run
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: .local/recovered-dist
+          retention-days: 7
+      - name: Report artifact recovery without claiming deployment
+        env:
+          SOURCE_SHA: ${{ steps.origin.outputs.published_sha }}
+          ORIGIN_RUN_ID: ${{ steps.origin.outputs.run_id }}
+        shell: bash
+        run: |
+          printf '## Qualified artifact recovery\n- Original run: %s\n- Already-published source: %s\n- No build, source mutation or image generation performed.\n- Deployment requires publish=true; public-site verification is not performed.\n' "$ORIGIN_RUN_ID" "$SOURCE_SHA" >> "$GITHUB_STEP_SUMMARY"
+
   deploy:
-    needs: [plan, publish]
-    if: needs.plan.outputs.rehearsal == 'false' && needs.publish.outputs.source_sha != '' && (github.event_name == 'push' || inputs.publish == true)
+    needs: [plan, publish, recover]
+    if: always() && !cancelled() && ((needs.recover.result == 'success' && inputs.publish == true) || (needs.publish.result == 'success' && needs.plan.outputs.rehearsal == 'false' && needs.publish.outputs.source_sha != '' && (github.event_name == 'push' || inputs.publish == true)))
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     permissions:
@@ -316,12 +478,23 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      - name: Reject main drift after recovery verification
+        if: needs.recover.result == 'success'
+        env:
+          EXPECTED_MAIN: ${{ needs.recover.outputs.main_sha }}
+        shell: bash
+        run: |
+          current_sha="$(git ls-remote https://github.com/Zanark/Valet-de-chambre.git refs/heads/main | cut -f1)"
+          if [ "$current_sha" != "$EXPECTED_MAIN" ]; then
+            echo "main changed after recovery qualification; refusing deployment."
+            exit 1
+          fi
       - name: Deploy the already-qualified artifact directly
         id: deployment
         uses: actions/deploy-pages@v4
       - name: Report deployment, not independent public-site verification
         env:
-          SOURCE_SHA: ${{ needs.publish.outputs.source_sha }}
+          SOURCE_SHA: ${{ needs.publish.outputs.source_sha || needs.recover.outputs.source_sha }}
           PAGE_URL: ${{ steps.deployment.outputs.page_url }}
         shell: bash
         run: |

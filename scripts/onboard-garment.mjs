@@ -253,6 +253,8 @@ function main(args) {
     integration.qualified = true;
     integration.diff = digest(git(['diff', '--binary', 'HEAD']));
     integration.assets = Object.fromEntries(integration.paths.map(path => [path, digest(readFileSync(join(root, path)))]));
+    integration.artifactFiles = Object.fromEntries(files(join(root, 'dist')).map(path =>
+      [relative(join(root, 'dist'), path).split(sep).join('/'), digest(readFileSync(path))]));
     save(join(root, '.local/onboarding-integration.json'), integration); return;
   }
   if (command === 'publish') {
@@ -262,6 +264,9 @@ function main(args) {
     if (!integration.qualified || integration.rehearsal || integration.baseSha !== git(['rev-parse', 'HEAD'])
       || integration.diff !== digest(git(['diff', '--binary', 'HEAD']))
       || Object.entries(integration.assets).some(([path, hash]) => digest(readFileSync(join(root, path))) !== hash)) fail('Publication requires unchanged qualified integration.');
+    if (!integration.artifactFiles?.['index.html'] || Object.values(integration.artifactFiles).some(hash => !hashPattern.test(hash))) {
+      fail('Publication requires the qualified distribution manifest captured before source publication.');
+    }
     const auth = ['-c', 'credential.helper=', '-c', 'credential.helper=!gh auth git-credential'];
     const remote = git([...auth, 'ls-remote', 'origin', 'refs/heads/main']).split(/\s/)[0];
     if (remote !== integration.baseSha) fail('main advanced during preparation; rerun against current main. No force push or stale deployment.');
@@ -277,7 +282,7 @@ function main(args) {
     output({ source_sha: sourceSha });
     save(join(root, '.local/onboarding-publication.json'), { schemaVersion: 1, sourceSha, ids: integration.ids, sourcePublished: true,
       deploymentTriggered: false, publicSiteVerified: false, run: process.env.GITHUB_RUN_ID,
-      artifactFiles: Object.fromEntries(files(join(root, 'dist')).map(path => [relative(join(root, 'dist'), path).split(sep).join('/'), digest(readFileSync(path))])) });
+      artifactFiles: integration.artifactFiles });
     console.log(`Published ${sourceSha}; Pages deployment is a separate job.`); return;
   }
   fail(`Unknown onboarding command: ${command}`);

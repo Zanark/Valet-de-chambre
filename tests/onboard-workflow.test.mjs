@@ -53,13 +53,13 @@ test('rehearsals and manual dry runs cannot upload Pages, push source or deploy'
   const gates = [
     step(job('validate'), 'Upload only the qualified static site'),
     job('publish'),
-    job('deploy'),
   ];
   for (const gate of gates) {
     assert.match(gate, /if: needs\.plan\.outputs\.rehearsal == 'false' &&/);
     assert.match(gate, /github\.event_name == 'push' \|\| inputs\.publish == true/);
   }
-  assert.match(job('deploy'), /needs: \[plan, publish\]/);
+  assert.match(job('deploy'), /needs: \[plan, publish, recover\]/);
+  assert.match(job('deploy'), /needs\.publish\.result == 'success' && needs\.plan\.outputs\.rehearsal == 'false'/);
   assert.match(job('deploy'), /needs\.publish\.outputs\.source_sha != ''/);
   assert.match(workflow, /concurrency:\n  group: wardrobe-pages\n  cancel-in-progress: false/);
 });
@@ -135,6 +135,127 @@ test('legacy Pages rejects stale deployments and ignores package-only publicatio
   assert.match(guard, /if \[ "\$current_sha" != "\$GITHUB_SHA" \]; then[\s\S]*exit 1/);
   assert.doesNotMatch(guard, /continue-on-error:|if:|exit 0/);
   assert.match(deploy, /exit 1\n          fi\n      - uses: actions\/deploy-pages@v4/);
+});
+
+test('explicit recovery validates original qualification and cannot mutate or rebuild source', () => {
+  for (const input of ['recover_run_id', 'published_sha']) {
+    assert.match(workflow, new RegExp(`^      ${input}:\\n[\\s\\S]*?required: false\\n        type: string`, 'm'));
+  }
+  assert.match(job('plan'), /!inputs\.recover_run_id && !inputs\.published_sha/);
+  const recovery = job('recover');
+  assert.match(recovery, /github\.repository == 'Zanark\/Valet-de-chambre' && github\.ref == 'refs\/heads\/main' && github\.event_name == 'workflow_dispatch'/);
+  assert.match(recovery, /github\.event_name == 'workflow_dispatch' && inputs\.publish == true &&/);
+  assert.match(recovery, /permissions:\n      contents: read\n      actions: read/);
+  assert.match(recovery, /assert\.match\(process\.env\.PUBLISHED_SHA, \/\^\[a-f0-9\]\{40\}\$\/\)/);
+  assert.match(recovery, /assert\.equal\(run\.workflow_id, workflow\.id\)/);
+  assert.match(recovery, /assert\.equal\(run\.head_branch, 'main'\)/);
+  assert.match(recovery, /job\.name === 'validate' && job\.status === 'completed' && job\.conclusion === 'success'/);
+  assert.match(recovery, /job\.name === 'publish' && job\.conclusion === 'failure'/);
+  assert.match(recovery, /ref: \$\{\{ github\.sha \}\}\n          fetch-depth: 1/);
+  assert.doesNotMatch(recovery, /fetch-depth: 0|--unshallow/);
+  for (const name of ['onboarding-publication-inputs', 'github-pages']) {
+    assert.match(recovery, new RegExp(`name: ${name}\\n[\\s\\S]*?run-id: \\$\\{\\{ steps\\.origin\\.outputs\\.run_id \\}\\}`));
+  }
+  assert.match(recovery, /assert\.equal\(source\.sourceTree, git\('rev-parse', `\$\{published\}\^\{tree\}`\)\)/);
+  assert.match(recovery, /Onboarding-Run: https:\/\/github\.com\/Zanark\/Valet-de-chambre\/actions\/runs\/\$\{process\.env\.ORIGIN_RUN_ID\}/);
+  assert.match(recovery, /compareCommitsWithBasehead/);
+  assert.match(recovery, /assert\.equal\(comparison\.merge_base_commit\.sha, process\.env\.PUBLISHED_SHA\)/);
+  assert.match(recovery, /git\('fetch', '--no-tags', '--depth=1', 'origin', published\)/);
+  assert.match(recovery, /assert\.deepEqual\(parents, \[process\.env\.PLANNED_SHA\]\)/);
+  assert.match(recovery, /\['diff', '--no-renames', '--name-only', '-z', published, main\]/);
+  assert.match(recovery, /delete original\.scripts\['test:action'\]/);
+  assert.match(recovery, /delete current\.scripts\['test:action'\]/);
+  assert.match(recovery, /assert\.deepEqual\(current, original,/);
+  assert.match(recovery, /changed\.every\(allowed\)/);
+  assert.match(recovery, /archive\.extractall\(target, members=members, filter='data'\)/);
+  assert.match(recovery, /uses: actions\/upload-pages-artifact@v3\n        with:\n          path: \.local\/recovered-dist/);
+  assert.doesNotMatch(recovery, /contents: write|pages: write|id-token: write|npm |pip |playwright|onboard-garment\.mjs (?:check|integrate|publish)|git\('(?:add|commit|push|reset)'/);
+  assert.match(job('deploy'), /needs\.recover\.result == 'success' && inputs\.publish == true/);
+  const drift = step(job('deploy'), 'Reject main drift after recovery verification');
+  assert.match(drift, /EXPECTED_MAIN: \$\{\{ needs\.recover\.outputs\.main_sha \}\}/);
+  assert.match(drift, /if \[ "\$current_sha" != "\$EXPECTED_MAIN" \]; then[\s\S]*exit 1/);
+});
+
+test('recovery tree verification accepts controller-only descendants and rejects unrelated or changed runtime', () => {
+  const local = resolve('.local');
+  mkdirSync(local, { recursive: true });
+  const fixture = mkdtempSync(join(local, 'onboarding-recovery-test-'));
+  const work = join(fixture, 'work');
+  const remote = join(fixture, 'origin.git');
+  mkdirSync(work);
+  const git = (...args) => execFileSync('git', args, { cwd: work, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }).trim();
+  const save = (path, value) => {
+    const target = join(work, path);
+    mkdirSync(dirname(target), { recursive: true });
+    writeFileSync(target, value);
+  };
+  const commit = message => {
+    git('add', '--all');
+    git('-c', 'user.name=Workflow fixture', '-c', 'user.email=fixture@example.invalid', 'commit', '--quiet', '-m', message);
+    return git('rev-parse', 'HEAD');
+  };
+  const code = step(job('recover'), 'Verify published tree, originating receipt and safe descendant main')
+    .match(/node --input-type=module <<'JS'\n([\s\S]*?)^          JS/m)[1].replace(/^          /gm, '');
+  const execute = env => spawnSync(process.execPath, ['--input-type=module'], {
+    cwd: work, input: code, encoding: 'utf8', env: { ...process.env, ...env },
+  });
+  try {
+    git('init', '--quiet');
+    git('init', '--bare', '--quiet', remote);
+    git('config', '--local', 'core.autocrlf', 'false');
+    save('.gitignore', '.local/\n');
+    save('src/wardrobe.ts', 'export const piece = "before";\n');
+    const manifest = { scripts: { build: 'vite build', 'test:action': 'node --test tests/onboard-package.test.mjs' }, dependencies: { three: '0.180.0' } };
+    save('package.json', JSON.stringify(manifest));
+    const base = commit('Baseline');
+    save('src/wardrobe.ts', 'export const piece = "qualified";\n');
+    const published = commit('Qualified garment\n\nOnboarding-Run: https://github.com/Zanark/Valet-de-chambre/actions/runs/777');
+    const source = { sourceTree: git('rev-parse', 'HEAD^{tree}'), plannedSha: base, ids: ['new-piece'] };
+    save('.local/recovery-source/onboarding-source.json', JSON.stringify(source));
+    save('.local/recovery-source/onboarding-integration.json', JSON.stringify({
+      qualified: true, rehearsal: false, baseSha: base, ids: source.ids,
+    }));
+    save('scripts/onboard-garment.mjs', '// Receipt-only controller repair.\n');
+    const regressionManifest = structuredClone(manifest);
+    regressionManifest.scripts['test:action'] += ' tests/onboard-publish.test.mjs';
+    save('package.json', JSON.stringify(regressionManifest));
+    const repaired = commit('Controller repair');
+    git('remote', 'add', 'origin', remote);
+    git('push', '--quiet', 'origin', 'HEAD:refs/heads/main');
+    const env = {
+      PUBLISHED_SHA: published, ORIGIN_RUN_ID: '777', PLANNED_SHA: base,
+      GITHUB_SHA: repaired,
+      GITHUB_OUTPUT: join(work, '.local', 'outputs'),
+    };
+    const accepted = execute(env);
+    assert.equal(accepted.status, 0, accepted.stderr);
+    assert.match(readFileSync(env.GITHUB_OUTPUT, 'utf8'), new RegExp(`main_sha=${repaired}`));
+    assert.equal(git('rev-parse', 'HEAD'), repaired);
+    assert.equal(git('status', '--porcelain'), '');
+    const unrelated = execute({ ...env, ORIGIN_RUN_ID: '778' });
+    assert.notEqual(unrelated.status, 0, 'Another run cannot claim this published commit');
+    save('.local/recovery-source/onboarding-source.json', JSON.stringify({ ...source, sourceTree: 'f'.repeat(40) }));
+    assert.notEqual(execute(env).status, 0, 'A different source tree must fail recovery');
+    save('.local/recovery-source/onboarding-source.json', JSON.stringify(source));
+    git('checkout', '--quiet', '--detach', repaired);
+    const dependencyChange = structuredClone(regressionManifest);
+    dependencyChange.dependencies.three = '0.181.0';
+    save('package.json', JSON.stringify(dependencyChange));
+    const changedDependency = commit('Unqualified dependency update');
+    git('push', '--quiet', 'origin', 'HEAD:refs/heads/main');
+    const dependencyResult = execute({ ...env, GITHUB_SHA: changedDependency });
+    assert.notEqual(dependencyResult.status, 0);
+    assert.match(dependencyResult.stderr, /Recovery may change only package.json scripts.test:action/);
+    save('package.json', JSON.stringify(regressionManifest));
+    save('src/wardrobe.ts', 'export const piece = "unqualified";\n');
+    const changedMain = commit('Later runtime change');
+    git('push', '--quiet', 'origin', 'HEAD:refs/heads/main');
+    const changed = execute({ ...env, GITHUB_SHA: changedMain });
+    assert.notEqual(changed.status, 0);
+    assert.match(changed.stderr, /Unqualified runtime or asset changes on main/);
+  } finally {
+    rmSync(fixture, { recursive: true, force: true });
+  }
 });
 
 test('frozen handoff preserves qualified tracked bytes and new binary assets, rejecting altered assets', () => {

@@ -12,7 +12,7 @@
     "onboarding:check": "node scripts/check-garment-onboarding.mjs",
     "test:onboarding": "node --test tests/onboarding-check.test.mjs",
     "onboarding:action": "node scripts/onboard-garment.mjs",
-    "test:action": "node --test tests/onboard-package.test.mjs tests/onboard-workflow.test.mjs",
+    "test:action": "node --test tests/onboard-package.test.mjs tests/onboard-publish.test.mjs tests/onboard-workflow.test.mjs",
     "docs": "node scripts/build-book.mjs"
   },
   "dependencies": {

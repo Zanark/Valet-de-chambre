@@ -1,5 +1,39 @@
 # Garment onboarding: measured performance
 
+## Actions experiment: retain the failed first measurement
+
+The first real hosted request is the deep-black oversized waffle half sleeve.
+Run[50850602903](https://github.com/Zanark/Valet-de-chambre/actions/runs/50850602903)
+starts at16:50:09Z on21 December and finishes at16:57:51Z: **462 seconds,
+7m42s, with a failure**, not completed onboarding throughput.
+
+| Hosted job | Native wall time | Outcome |
+|---|---:|---|
+| Plan |15s| Passed |
+| Prepare one reviewed package |87s| Passed |
+| Scoped build/domain/browser qualification and artifacts |273s| Passed |
+| Source publisher |44s| Failed after source push |
+| Pages deployment |0s| Skipped |
+
+These intervals include each job's setup/dependencies and can overlap in a
+multi-item batch; do not describe them as isolated image-processing or CPU
+times. The overall interval also includes queue/job-transition time. Copilot
+asset preparation, first-time pipeline implementation and later recovery are
+outside that462-second interval. The exact separate garment-message receipt
+time is not established, so this is not a request-to-delivery measurement or
+proof of the owner's ten-minute end-to-end target.
+
+Preparation reproduced all reviewed raster/metadata hashes. Qualification
+passed, and the runner actually published2643dcb. Its final receipt then tried
+to enumerate `dist` in a different worker that had never downloaded it; Pages
+correctly remained skipped. The repair captures distribution hashes during
+qualification and rejects a missing manifest before committing or pushing.
+A real isolated-Git regression now publishes successfully with **no local
+dist**, while the missing-manifest case proves both local and remote source
+remain unchanged. Explicit recovery reuses the original qualified Pages
+artifact, rather than charging the garment for another image/browser run.
+Its actual deployment outcome is recorded separately.
+
 ## Current correction: stop making a garment pay for unrelated release work
 
 On21 December the owner explicitly changes the routine completion boundary:

@@ -9,8 +9,9 @@ Tasks:
 - [x] Prepare and actually inspect the deep-black waffle product and all65 reused photographic previews; no new unrated dedicated editorials.
 - [x] Implement parallel preparation, scoped qualification, frozen binary/source transfer, guarded source publication and direct Pages deployment.
 - [x] Correct role-mask recolouring, provenance chaining and stale inventory fixtures without changing the owner's garment.
-- [ ] Complete local qualification, commit/push the pipeline and request, then execute the real hosted onboarding/deployment.
-- [ ] Publish a separate synchronized Actions skill; leave the existing add-wardrobe-garment skill unchanged.
+- [x] Complete local qualification, commit/push the pipeline/request and execute real hosted preparation, qualification and source onboarding.
+- [ ] Recover deployment from the original frozen qualified artifact after the publisher's post-push receipt failure.
+- [x] Publish a separate synchronized Actions skill; leave the existing add-wardrobe-garment skill unchanged.
 - [ ] Record actual run identity, timings, publication/deployment outcomes and final source synchronization.
 Acceptance criteria:
 - One owned deep-black waffle crew-neck oversized half sleeve, both hems and skater layering; size, fibre, actual fit and likeness remain unknown.
@@ -18,8 +19,9 @@ Acceptance criteria:
 - Hosted Actions performs the actual additive inventory/product/template integration, qualifies it, publishes it and deploys that frozen build; no local integration disguised as hosted work.
 - Mixed new long-/short-sleeve batches fail explicitly until their cross-layer reviews can be authored against updated inventory.
 - No private references, credentials, personal ratings, new unrated model editorials or unrelated wallpaper/full-site gate expansion.
-Completion evidence: Corrected local integration passes101 domains; first desktop/phone exact-package journeys pass. Initial scoped run fails on stale354-unrated expectation, not garment colour or fabric. Final local and hosted receipts remain separate.
+Completion evidence: Local build101 domains/12 scoped browser cases pass. Hosted50850602903 reproduces reviewed assets, qualifies and publishes2643dcb; final receipt fails on absent publisher-local dist and deploy skips.462-second failed hosted interval is not completed throughput. The repaired publisher's actual isolated-Git tests cover no-dist success and rejection before source mutation; trusted artifact recovery is pending.
 Completion log:
+- 2026-12-21T22:36:59.0373620+05:30 - Record the actual462-second hosted failure, published2643dcb and skipped deployment. Capture distribution hashes before source publication;17 focused tests pass including real isolated push/readback without dist and immutable-source recovery checks. Preserve first-run evidence and recover the original qualified artifact without repeating garment work.
 - 2026-12-21T22:06:18+05:30 - Corrected provenance and historical fixture scopes pass101 domains; rerun the scoped build/browser sequence after fixing the stale combination-count subtraction.
 
 GitHub issue: https://github.com/Zanark/Valet-de-chambre/issues/79
