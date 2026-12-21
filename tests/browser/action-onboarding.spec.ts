@@ -1,0 +1,78 @@
+import { readFile } from 'node:fs/promises';
+import { join } from 'node:path';
+import { expect, test } from '@playwright/test';
+import { onboardedEntries } from '../../src/onboarded-garments.generated';
+import { outfitCatalogue } from '../../src/outfit-catalogue';
+import { outfitKey } from '../../src/wardrobe';
+import { click, enter } from './viewport-helpers';
+
+const requested = new Set((process.env.VALET_ONBOARDING_IDS ?? '').split(',').filter(Boolean));
+for (const entry of onboardedEntries.filter(entry => requested.has(entry.garment.id))) for (const width of [1440, 390]) {
+  const id = entry.garment.id;
+  test(`${id} onboarding reproduces every reviewed template and exports its exact owned pieces at ${width}px`, async ({ page }, testInfo) => {
+    test.setTimeout(180000);
+    await page.setViewportSize({ width, height: width === 390 ? 844 : 1100 });
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('./'); await enter(page);
+    await expect(page.locator(`#garments [data-garment="${id}"] img`)).toHaveAttribute('src', new RegExp(`/garments/outlined/${id}\\.webp\\?v=`));
+    await page.getByRole('button', { name: 'All outfits', exact: true }).click();
+    await page.locator('#board-garment').selectOption(id);
+    const groups = outfitCatalogue().filter(group => group.variants.some(variant => variant.garmentIds.includes(id)));
+    const variants = groups.flatMap(group => group.variants.filter(variant => variant.supportedByApp));
+    const actualKeys = new Set(variants.flatMap(variant => variant.privateOutfitKeys));
+    expect([...actualKeys].sort()).toEqual(Object.keys(entry.compositions).sort());
+    const selected = width === 1440 ? variants : variants.filter(variant => variant.garmentIds.at(-1) === 'black-cargos'
+      && (variant.hem !== null || variant.garmentIds[0] === 'white-tee' || variant.garmentIds[0] === 'black-henley'));
+    for (const variant of selected) {
+      const groupIndex = groups.findIndex(group => group.variants.some(candidate => candidate.key === variant.key));
+      const group = groups[groupIndex];
+      await page.locator('#boards-page').selectOption(String(Math.floor(groupIndex / 12)));
+      await click(page, page.locator(`[data-open-board="${group.variants[0].key}"]`));
+      if (group.variants.length > 1) await page.locator('#board-variant').selectOption(variant.key);
+      const template = page.locator('#board-detail [data-template-key]');
+      await expect(template).toHaveAttribute('data-template-key', variant.key);
+      await expect(template).toHaveAttribute('data-template-ready', 'true');
+      const expected = await readFile(join('.local', 'prepared', id, 'previews', `${variant.key}.png`));
+      const difference = await template.locator('canvas').evaluate(async (canvas: HTMLCanvasElement, encoded) => {
+        const reference = new Image(); reference.src = `data:image/png;base64,${encoded}`; await reference.decode();
+        const comparison = document.createElement('canvas'); comparison.width = 600; comparison.height = 800;
+        const context = comparison.getContext('2d')!; context.drawImage(reference, 0, 0);
+        const wanted = context.getImageData(0, 0, 600, 800).data;
+        const actual = canvas.getContext('2d')!.getImageData(0, 0, 600, 800).data;
+        let error = 0, changedAlpha = 0, largeErrors = 0;
+        for (let offset = 0; offset < actual.length; offset++) {
+          if (offset % 4 === 3) { if (actual[offset] !== wanted[offset]) changedAlpha++; }
+          else {
+            const delta = Math.abs(actual[offset] - wanted[offset]); error += delta;
+            if (delta > 4) largeErrors++;
+          }
+        }
+        return { mean: error / (600 * 800 * 3), changedAlpha, largeErrors };
+      }, expected.toString('base64'));
+      expect(difference.changedAlpha).toBe(0);
+      expect(difference.mean).toBeLessThan(.25);
+      expect(difference.largeErrors).toBe(0);
+      await expect(page.locator('#board-detail')).toContainText('BASE FABRIC AND CUT RETAINED');
+      if (variant.hem !== null || variant.garmentIds[0] === 'black-henley') {
+        await template.screenshot({ path: testInfo.outputPath(`${variant.key}.png`) });
+      }
+      const pending = page.waitForEvent('download');
+      await click(page, page.locator('#board-export'));
+      const request = JSON.parse(await readFile((await (await pending).path())!, 'utf8'));
+      expect(request.selection.garmentIds).toEqual(variant.garmentIds);
+      expect(request.imageGeneration).toMatchObject({ eligible: false, personalRating: null, automaticGeneration: false });
+      expect(request.selection.pieces.find((piece: { id: string }) => piece.id === id).reference.repositoryPath)
+        .toBe(`public/editorial/garments/outlined/${id}.webp`);
+      expect(entry.compositions[outfitKey(variant.outfit!)]).toBeDefined();
+      await click(page, page.locator('#board-close'));
+    }
+    await page.getByRole('button', { name: 'Styles', exact: true }).click();
+    if (entry.garment.model === 'short-sleeve') {
+      await click(page, page.locator('[data-style-family="oversized-half-sleeve"] summary'));
+      await page.getByRole('combobox', { name: 'Oversized Half Sleeve shirt', exact: true }).selectOption(id);
+      await click(page, page.locator('[data-style-family="grunge"] summary'));
+      await click(page, page.locator(`[data-gallery-outer="owned-${id}"]`));
+      await expect(page.locator(`[data-gallery-outer="owned-${id}"]`)).toHaveAttribute('aria-pressed', 'true');
+    }
+  });
+}

@@ -1,3 +1,4 @@
+import { wardrobeCounts } from '../wardrobe-counts';
 import { expect, test } from '@playwright/test';
 import path from 'node:path';
 import { readFile } from 'node:fs/promises';
@@ -54,7 +55,7 @@ test('all tools work without questionnaires and only optional garment or recover
   }
   await tool(page, 'purchase');
   await expect(page.locator('#tool-purchase')).toContainText('not evidence that you need to buy anything');
-  await expect(page.locator('.automatic-stats')).toContainText('355');
+  await expect(page.locator('.automatic-stats')).toContainText(String(wardrobeCounts.groups));
   expect((await privateState(page)).diary).toEqual([]);
 });
 

@@ -2,6 +2,12 @@ name: Verify and deploy wardrobe
 on:
   push:
     branches: [main]
+    paths-ignore:
+      - 'onboarding/requests/**'
+      - '.github/skills/onboard-garment-action/**'
+      - 'docs/**'
+      - 'TODO/**'
+      - 'scripts/sync-tracking.py'
   workflow_dispatch:
 
 permissions:
@@ -39,5 +45,12 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      - name: Reject stale source before deployment
+        run: |
+          current_sha="$(git ls-remote https://github.com/Zanark/Valet-de-chambre.git refs/heads/main | cut -f1)"
+          if [ "$current_sha" != "$GITHUB_SHA" ]; then
+            echo "Refusing to deploy an older snapshot over newer main."
+            exit 1
+          fi
       - uses: actions/deploy-pages@v4
         id: deployment

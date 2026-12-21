@@ -1,3 +1,4 @@
+import { wardrobeCounts } from './wardrobe-counts';
 import { describe, expect, it } from 'vitest';
 import { getGarment, describeOutfit, hasOutfitArtwork, outfitCombinations, outfitCoverImage, outfitEditorialTitle, outfitGarmentIds, outfitImage, outfitKey, outfitLabel, outfitMode, outfitOuter, outfitTuck, outfitUsesReference, ownedCombinations, randomRecommendation, recommendations, reviewedTrouser, shortSleeveReference, validOutfit, wardrobe } from '../src/wardrobe';
 import { fashionDirections, fashionOutfit, fashionShirts, halfSleeveColours, trouserColours, trouserKind } from '../src/fashion';
@@ -23,13 +24,19 @@ import { combinationRating, effectiveRatings, outfitCatalogue } from '../src/out
 import { rateCombination } from '../src/life';
 import { photoTemplateFor } from '../src/outfit-template';
 import { compositionIdentity, wardrobeInsights } from '../src/wardrobe-insights';
+import { onboardedEntries } from '../src/onboarded-garments.generated';
+
+const baselineOutfit = (look: Parameters<typeof outfitGarmentIds>[0]) =>
+  !outfitGarmentIds(look).some(id => onboardedEntries.some(entry => entry.garment.id === id));
+const baselineRecipe = (recipe: { garmentIds: string[] }) =>
+  !recipe.garmentIds.some(id => onboardedEntries.some(entry => entry.garment.id === id));
 
 describe('smooth colour Henley identities', () => {
   it.each(['maroon-henley', 'green-henley', 'white-henley'])('reviews and preserves every exact %s composition without crew or historical aliases', topId => {
     const garment = getGarment(topId);
     expect(garment).toMatchObject({ model: 'long-sleeve', neckline: 'henley', size: null });
     expect(garment.texture).toBeUndefined();
-    const looks = outfitCombinations().filter(look => look.topId === topId);
+    const looks = outfitCombinations().filter(look => look.topId === topId && baselineOutfit(look));
     expect(looks).toHaveLength(30);
     expect(new Set(looks.map(outfitImage)).size).toBe(25);
     expect(new Set(looks.map(outfitEditorialTitle)).size).toBe(25);
@@ -37,7 +44,7 @@ describe('smooth colour Henley identities', () => {
     for (const shortSleeveColor of ['white', 'sand', 'brown', 'olive', 'light-olive', 'cloud-white'] as const) {
       expect(validOutfit({ topId, bottomId: 'blue-jeans', layered: true, shortSleeveColor })).toBe(false);
     }
-    const recipes = outfitCatalogue().flatMap(group => group.variants).filter(recipe => recipe.garmentIds[0] === topId);
+    const recipes = outfitCatalogue().flatMap(group => group.variants).filter(recipe => recipe.garmentIds[0] === topId && baselineRecipe(recipe));
     expect(recipes).toHaveLength(35);
     expect(recipes.filter(recipe => recipe.supportedByApp)).toHaveLength(25);
     for (const recipe of recipes) {
@@ -52,7 +59,7 @@ describe('smooth colour Henley identities', () => {
     const preferences = { ...initialPreferences(), outfit: saved[0], saved: saved.map(look => ({ ...look, id: outfitKey(look) })) };
     expect(loadPreferences({ getItem: () => JSON.stringify(preferences) })).toEqual(preferences);
     const exported = preferenceExport({ preferences, privateData: restored, session: {}, storageWarnings: [] });
-    expect(exported.outfitChoices.filter(choice => choice.outfit.topId === topId)).toHaveLength(30);
+    expect(exported.outfitChoices.filter(choice => choice.outfit.topId === topId && baselineOutfit(choice.outfit))).toHaveLength(30);
     const request = combinationRequest(outfitGarmentIds(saved[0]), 'https://example.com/Valet-de-chambre/', '2026-12-21T15:00:00Z', saved[0]);
     expect(request.selection.pieces[0].reference.repositoryPath).toBe(`public/editorial/garments/outlined/${topId}.webp`);
     expect(todayPickCandidates(restored).some(look => look.topId === topId)).toBe(false);
@@ -60,7 +67,7 @@ describe('smooth colour Henley identities', () => {
   it('preserves all 607 earlier exact-key reviews and all black Henley rows byte-for-byte', () => {
     const previousRows = Object.fromEntries(Object.entries(currentReviewRows).filter(([key]) => !/(maroon|green|white)-henley/.test(key)));
     expect(createHash('sha256').update(JSON.stringify(previousRows)).digest('hex')).toBe('7da6d1d7afdf9bd5e2b378a16f0970634e03b1799c7e9fdca83d68017ba14a57');
-    expect(outfitCombinations().filter(look => !['maroon-henley', 'green-henley', 'white-henley', 'black-henley'].includes(look.topId))).toHaveLength(607);
+    expect(outfitCombinations().filter(look => baselineOutfit(look) && !['maroon-henley', 'green-henley', 'white-henley', 'black-henley'].includes(look.topId))).toHaveLength(607);
     const white = fashionReview({ topId: 'white-henley', bottomId: 'black-cargos' });
     expect(white.points).not.toEqual(fashionReview({ topId: 'white-tee', bottomId: 'black-cargos' }).points);
     expect(white.note).toContain('four-button');
@@ -71,7 +78,7 @@ describe('smooth black Henley onboarding', () => {
   it('adds every legal hem/layer and no historical unowned outer studies', () => {
     expect(getGarment('black-henley')).toMatchObject({ model: 'long-sleeve', neckline: 'henley', family: 'black', size: null });
     expect(getGarment('black-henley').texture).toBeUndefined();
-    const looks = outfitCombinations().filter(look => look.topId === 'black-henley');
+    const looks = outfitCombinations().filter(look => look.topId === 'black-henley' && baselineOutfit(look));
     const expected = wardrobe.filter(item => item.category === 'bottom').flatMap(bottom =>
       ['', '--untucked', '--reference', '--charcoal', '--warm-sand', '--navy-blue'].map(suffix => `black-henley--${bottom.id}${suffix}`));
     expect(looks.map(outfitKey).sort()).toEqual(expected.sort());
@@ -79,7 +86,7 @@ describe('smooth black Henley onboarding', () => {
     for (const shortSleeveColor of ['white', 'sand', 'brown', 'light-olive', 'cloud-white'] as const) {
       expect(validOutfit({ topId: 'black-henley', bottomId: 'blue-jeans', layered: true, shortSleeveColor })).toBe(false);
     }
-    const recipes = outfitCatalogue().flatMap(group => group.variants).filter(recipe => recipe.garmentIds.includes('black-henley'));
+    const recipes = outfitCatalogue().flatMap(group => group.variants).filter(recipe => recipe.garmentIds.includes('black-henley') && baselineRecipe(recipe));
     expect(recipes).toHaveLength(35);
     expect(recipes.filter(recipe => recipe.supportedByApp)).toHaveLength(25);
     expect(recipes.filter(recipe => !recipe.supportedByApp)).toHaveLength(10);
@@ -92,7 +99,8 @@ describe('smooth black Henley onboarding', () => {
     const brown = outfitCatalogue().flatMap(group => group.variants).find(recipe =>
       recipe.garmentIds[0] === 'brown-waffle' && recipe.mode === 'long')!;
     expect(photoTemplateFor(brown).masks.top).toBeUndefined();
-    expect(fashionShirts(fashionDirections[2]).map(item => item.id)).toEqual(['brown-waffle', 'black-henley', 'maroon-henley', 'green-henley', 'white-henley']);
+    expect(fashionShirts(fashionDirections[2]).map(item => item.id)).toEqual(['brown-waffle', 'black-henley', 'maroon-henley', 'green-henley', 'white-henley',
+      ...onboardedEntries.filter(entry => entry.garment.neckline === 'henley').map(entry => entry.garment.id)]);
     expect(fashionShirts(fashionDirections[1]).some(item => item.id === 'black-henley')).toBe(false);
     for (const variant of fashionDirections[2].variants) {
       expect(fashionOutfit(variant, true, 'charcoal', variant.outfit.bottomId, 'black-henley'))
@@ -119,8 +127,8 @@ describe('smooth black Henley onboarding', () => {
     const exported = preferenceExport({ preferences, privateData: restored, session: {}, storageWarnings: [] });
     expect(exported.preferences.saved).toEqual(preferences.saved);
     expect(exported.privateTools.ratings).toEqual(restored.ratings);
-    expect(exported.imageCoverage.combinations.filter(recipe => recipe.garmentIds.includes('black-henley'))).toHaveLength(35);
-    expect(exported.outfitChoices.filter(choice => choice.outfit.topId === 'black-henley')).toHaveLength(30);
+    expect(exported.imageCoverage.combinations.filter(recipe => recipe.garmentIds.includes('black-henley') && baselineRecipe(recipe))).toHaveLength(35);
+    expect(exported.outfitChoices.filter(choice => choice.outfit.topId === 'black-henley' && baselineOutfit(choice.outfit))).toHaveLength(30);
   });
 });
 
@@ -265,7 +273,7 @@ describe('warm sand half-sleeve onboarding', () => {
       .toBe('public/editorial/garments/outlined/sand-half-sleeve.webp');
     const handoff = preferenceExport({ preferences: initialPreferences(), privateData: restored, session: {}, storageWarnings: [] });
     expect(handoff.combinationChoices.find(choice => choice.key === group.key)?.personalRating).toBe(4);
-    expect(handoff.imageCoverage.summary.garmentCombinations).toBe(355);
+    expect(handoff.imageCoverage.summary.garmentCombinations).toBe(wardrobeCounts.groups);
   });
 });
 
@@ -289,8 +297,8 @@ describe('one garment combination with hem variants', () => {
   });
   it('groups every ordered owned set once and keeps exact art and private aliases', () => {
     const catalogue = outfitCatalogue();
-    expect(catalogue).toHaveLength(355);
-    expect(catalogue.reduce((count, group) => count + group.variants.length, 0)).toBe(435);
+    expect(catalogue).toHaveLength(wardrobeCounts.groups);
+    expect(catalogue.reduce((count, group) => count + group.variants.length, 0)).toBe(wardrobeCounts.variants);
     const base = catalogue.find(group => group.key === 'white-tee--black-cargos')!;
     expect(base.variants.map(variant => variant.hem)).toEqual(['tucked', 'untucked']);
     expect(base.variants.every(variant => variant.garmentIds.join('--') === base.key)).toBe(true);
@@ -316,7 +324,7 @@ describe('one garment combination with hem variants', () => {
     rateCombination(state, 'brown-waffle--blue-jeans', 4);
     expect(validateLife(JSON.parse(JSON.stringify(state)))).toEqual(state);
     const handoff = preferenceExport({ preferences: initialPreferences(), privateData: state, session: {}, storageWarnings: [] });
-    expect(handoff.combinationChoices).toHaveLength(355);
+    expect(handoff.combinationChoices).toHaveLength(wardrobeCounts.groups);
     expect(handoff.combinationChoices.find(group => group.key === 'red-tee--white-half-sleeve--black-cargos')?.personalRating).toBe(5);
     expect(effectiveRatings(state.ratings, state.combinationRatings)['brown-waffle--blue-jeans']).toBe(4);
     expect(state.ratings['brown-waffle--blue-jeans']).toBe(1);
@@ -334,8 +342,8 @@ describe('one garment combination with hem variants', () => {
 describe('complete reusable photographic outfit boards', () => {
   it('covers every styled owned recipe with exact ordered product assets without increasing editorial coverage', () => {
     const coverage = outfitImageCoverage(), recipes = outfitBoardRecipes();
-    expect(recipes).toHaveLength(435);
-    expect(new Set(recipes.map(recipe => recipe.key)).size).toBe(435);
+    expect(recipes).toHaveLength(wardrobeCounts.variants);
+    expect(new Set(recipes.map(recipe => recipe.key)).size).toBe(wardrobeCounts.variants);
     const paths = new Set<string>();
     for (const recipe of recipes) {
       expect(recipe.board.pieces.map(piece => piece.garmentId)).toEqual(recipe.garmentIds);
@@ -349,9 +357,9 @@ describe('complete reusable photographic outfit boards', () => {
         expect(html).toContain(`data-board-piece="${piece.garmentId}"`);
       }
     }
-    expect(paths.size).toBe(21);
-    expect(coverage.boardCoverage).toMatchObject({ availableBoards: 355, stylingVariants: 435, missingBoards: 0, generatedImagesPerBoard: 0, storedRasterFilesPerBoard: 0 });
-    expect(coverage.summary).toMatchObject({ availablePhotos: 57, missingPhotos: 378, requiresAppSupport: 103 });
+    expect(paths.size).toBe(wardrobeCounts.garments);
+    expect(coverage.boardCoverage).toMatchObject({ availableBoards: wardrobeCounts.groups, stylingVariants: wardrobeCounts.variants, missingBoards: 0, generatedImagesPerBoard: 0, storedRasterFilesPerBoard: 0 });
+    expect(coverage.summary).toMatchObject({ availablePhotos: 57, missingPhotos: wardrobeCounts.missingPhotos, requiresAppSupport: wardrobeCounts.prospective });
   });
   it('keeps hems, layer order, legacy keys and private photo overrides distinct from fabricated worn images', () => {
     const tucked = boardForOutfit({ topId: 'white-tee', bottomId: 'black-cargos' })!;
@@ -386,7 +394,7 @@ describe('contextual colour guide', () => {
         .toBe(context === 'all' || context === palette.context);
       expect(html).toContain('No skin, ethnicity or body is scored');
       expect(html).toContain('not a claim that the hues cannot coexist');
-      expect(html).toContain('727 selectable and historical outfit identities');
+      expect(html).toContain(`${wardrobeCounts.privateKeys} selectable and historical outfit identities`);
     }
   });
   it('contains authored five-bottom rows rather than inferred scores, including the restricted white layer', () => {
@@ -441,16 +449,16 @@ describe('owned outfit image coverage', () => {
     }
     }
     expect(wardrobe.some(garment => /skateboard|controller|spectacles|book|bouquet/i.test(garment.name))).toBe(false);
-    expect(coverage.summary).toMatchObject({ styledPhotoTarget: 435, availablePhotos: 57, missingPhotos: 378, availableFiles: 114 });
+    expect(coverage.summary).toMatchObject({ styledPhotoTarget: wardrobeCounts.variants, availablePhotos: 57, missingPhotos: wardrobeCounts.missingPhotos, availableFiles: 114 });
   });
   it('enumerates every scoped owned composition and hem without counting private aliases or references as extra photos', () => {
     const coverage = outfitImageCoverage();
     expect(coverage.summary).toEqual({
-      garmentCombinations: 355, styledPhotoTarget: 435, availablePhotos: 57, missingPhotos: 378,
-      supportedStyledCombinations: 332, missingWithinApp: 275, requiresAppSupport: 103,
-      pairedDeliverableTarget: 870, availableFiles: 114, missingDeliverableFiles: 756,
+      garmentCombinations: wardrobeCounts.groups, styledPhotoTarget: wardrobeCounts.variants, availablePhotos: 57, missingPhotos: wardrobeCounts.missingPhotos,
+      supportedStyledCombinations: wardrobeCounts.supported, missingWithinApp: wardrobeCounts.missingSupported, requiresAppSupport: wardrobeCounts.prospective,
+      pairedDeliverableTarget: wardrobeCounts.variants * 2, availableFiles: 114, missingDeliverableFiles: wardrobeCounts.missingPhotos * 2,
     });
-    expect(new Set(coverage.combinations.map(item => item.key)).size).toBe(435);
+    expect(new Set(coverage.combinations.map(item => item.key)).size).toBe(wardrobeCounts.variants);
     expect(coverage.combinations.every(item => item.garmentIds.every(id => wardrobe.some(g => g.id === id)))).toBe(true);
     const layer = coverage.combinations.find(item => item.key === 'grey-ribbed--charcoal-half-sleeve--black-cargos--layered')!;
     expect(layer).toMatchObject({ supportedByApp: true, imageStatus: 'available', hem: null });
@@ -639,10 +647,10 @@ describe('consolidated oversized half sleeves', () => {
       expect(validOutfit(look)).toBe(true);
       expect(outfitKey(look)).toBe(`${shirt.id}--${variant.outfit.bottomId}${untucked ? '' : '--tucked'}`);
       expect(outfitImage(look)).toBe(`combinations/editorial/${shirt.id}--${variant.outfit.bottomId}--${untucked ? 'untucked' : 'tucked'}`);
-      expect(hasOutfitArtwork(look)).toBe(!['sand-half-sleeve', 'navy-half-sleeve'].includes(shirt.id));
+      expect(hasOutfitArtwork(look)).toBe(['charcoal-half-sleeve', 'olive-half-sleeve', 'white-half-sleeve'].includes(shirt.id));
       identities.add(outfitKey(look));
     }
-    expect(identities.size).toBe(20);
+    expect(identities.size).toBe(wardrobeCounts.halfSleeves * 4);
     const cargo = family.variants[0];
     expect(fashionOutfit(cargo, true, 'charcoal', 'olive-cargos', 'white-half-sleeve')).toEqual({
       topId: 'white-half-sleeve', bottomId: 'olive-cargos',
@@ -751,7 +759,7 @@ describe('owned inventory and pairings', () => {
         expect(validOutfit({ ...owned, ...unsupported })).toBe(false);
       }
     }
-    expect(ownedCombinations()).toHaveLength(80);
+    expect(ownedCombinations()).toHaveLength(wardrobeCounts.tops * 5);
   });
   it('preserves the original owned-short free hem and adds a real, independent tucked composition for each bottom', () => {
     const looks = ['black-cargos', 'blue-jeans'].flatMap(bottomId => {
@@ -862,10 +870,10 @@ describe('owned inventory and pairings', () => {
     expect(validateLife(JSON.parse(JSON.stringify(state)))).toEqual(state);
   });
   it('retains the original five L tops without inventing sizes or extra styling inventory', () => {
-    expect(wardrobe).toHaveLength(21);
-    expect(wardrobe.filter((g) => g.category === 'top')).toHaveLength(16);
-    expect(wardrobe.filter((g) => g.model === 'long-sleeve')).toHaveLength(11);
-    expect(wardrobe.filter((g) => g.model === 'short-sleeve')).toHaveLength(5);
+    expect(wardrobe).toHaveLength(wardrobeCounts.garments);
+    expect(wardrobe.filter((g) => g.category === 'top')).toHaveLength(wardrobeCounts.tops);
+    expect(wardrobe.filter((g) => g.model === 'long-sleeve')).toHaveLength(wardrobeCounts.longSleeves);
+    expect(wardrobe.filter((g) => g.model === 'short-sleeve')).toHaveLength(wardrobeCounts.halfSleeves);
     expect(wardrobe.filter(g => g.size === 'L').map(g => g.id)).toEqual(['charcoal-tee', 'white-tee', 'sand-tee', 'lilac-tee', 'red-tee']);
     expect(getGarment('black-henley').size).toBeNull();
     expect(wardrobe.filter((g) => g.model === 'short-sleeve').every((g) => g.size === null)).toBe(true);
@@ -969,7 +977,7 @@ describe('owned inventory and pairings', () => {
     expect(describeOutfit(short).reason).toContain('bare forearms');
     expect(validOutfit({ ...single, shortSleeveColor: 'unowned-blue' })).toBe(false);
     expect(recommendations().every(look => outfitMode(look) === 'long')).toBe(true);
-    expect(wardrobe).toHaveLength(21);
+    expect(wardrobe).toHaveLength(wardrobeCounts.garments);
   });
   it('maps historical charcoal layer aliases to the confirmed outer without merging their private keys', () => {
     const single = { topId: 'grey-ribbed', bottomId: 'black-cargos' };
@@ -1047,7 +1055,7 @@ describe('owned inventory and pairings', () => {
     const current = new Map(rooms.outputs.map(output => [output.path, output]));
     replacements.forEach((output, path) => current.set(path, output));
     const combinations = outfitCombinations();
-    expect(new Set(combinations.map(outfitKey)).size).toBe(727);
+    expect(new Set(combinations.map(outfitKey)).size).toBe(wardrobeCounts.privateKeys);
     expect(manifest.outputs).toHaveLength(178);
     expect(rooms.outputs).toHaveLength(52);
     expect(Object.keys(rooms.batches)).toHaveLength(13);
@@ -1258,9 +1266,9 @@ describe('Copilot-authored fashion reviews', () => {
   });
   it('covers every supported identity including unpictured colours with bounded explained component scores', () => {
     const looks = outfitCombinations(), reviews = looks.map(fashionReview);
-    expect(looks).toHaveLength(727);
-    expect(looks.filter(look => reviewedTrouser(look.bottomId))).toHaveLength(291);
-    expect(new Set(looks.filter(look => reviewedTrouser(look.bottomId)).map(outfitImage)).size).toBe(265);
+    expect(looks).toHaveLength(wardrobeCounts.privateKeys);
+    expect(looks.filter(look => reviewedTrouser(look.bottomId))).toHaveLength(wardrobeCounts.legacyTrouserKeys);
+    expect(new Set(looks.filter(look => reviewedTrouser(look.bottomId)).map(outfitImage)).size).toBe(wardrobeCounts.legacyTrouserImages);
     for (const [i, review] of reviews.entries()) {
       expect(review.points).toHaveLength(5);
       review.points.forEach((value, part) => {

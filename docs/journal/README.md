@@ -5,7 +5,16 @@ It preserves the actual brief, attempts, failures, decisions and limits as a
 readable project story for later video-script research.
 
 Canonical editable input: [manuscript.json](manuscript.json).
-The current source is **v99-three-colours-one-clock**, with115 scenes.
+The current source is **v100-a-package-not-another-hand-edit**, with116 scenes.
+The Actions experiment takes a reviewed public-safe package rather than
+repeating manual inventory edits. The deep-black waffle test covers65
+compositions. The story preserves the active-mask overwrite, provenance/npm
+entry-point defects and stale count failures; local build,101 domains and12
+scoped browser cases pass. Hosted execution and the separate skill publication
+remain pending at this source cutoff. All115 previous scenes and frozen
+editions are preserved; no new PDF review or human acceptance is claimed.
+
+The preceding source is **v99-three-colours-one-clock**, with115 scenes.
 The owner prioritizes local garment validation, push and deployment initiation,
 with actual-public verification as follow-up. Maroon, green and white smooth
 Henleys share reviewed photographic construction and masks. The story retains

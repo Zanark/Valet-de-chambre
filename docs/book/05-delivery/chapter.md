@@ -7,6 +7,47 @@ This release chapter connects build output, hosting and evidence. You should be
 able to release a small inventory change without publishing private references
 or mistaking a green local build for a public website.
 
+## Let a reviewed package cross the release boundary
+
+The Actions experiment separates editorial judgment from repeatable mechanics
+(S119). Copilot supplies one explicitly owned garment, a public-safe realistic
+product raster, exact ordered compositions and independently authored clothing
+assessments. The hosted runner does not have this conversation's image generator
+and does not invent ownership, personal ratings or a missing score. A package
+requiring a new unsupported construction fails instead of borrowing another cut.
+
+The deep-black oversized waffle T-shirt is the worked example. Five bottoms
+and two hems give ten standalone previews; eleven owned long-sleeve inners add
+fifty-five skater compositions. These65 previews recolour existing photographic
+templates. They are review artifacts, not65 stored catalogue-board photographs
+or65 newly produced dedicated editorials. Website boards still assemble the
+same three reusable product editions.
+
+Preparation first runs in draft mode. The agent actually inspects the product
+editions and the complete preview sheet, then records exact reviewed output
+hashes. Parallel Windows jobs must reproduce those bytes before integration.
+The first sheet exposed an important composition bug: applying a bottom mask
+reassigned every pixel from the original image, undoing the already recoloured
+top. Writing only active-mask pixels preserves earlier roles and unmasked
+photographic pixels; a two-role regression makes that failure observable.
+
+Integration appends the canonical registry and typed runtime ledger without
+rewriting historical wardrobe identities. It records source-product, cutout
+and outline provenance separately. One scoped qualification covers build,
+domain rules, storage/image failures, inventory-sensitive journeys and the
+new exact garment on desktop/phone. Frozen allowlisted source bytes, new binary
+files and that same compiled distribution then cross into publication. Remote
+main must still equal the qualified base; otherwise rerun, never force-push.
+Deployment consumes the frozen distribution without a second build.
+
+Changed-condition question: can a new long sleeve and a new half sleeve be
+prepared independently in one batch? Not yet: each would miss their new mutual
+layer's authored assessment. The current planner rejects mixed-construction
+additions explicitly. Publish one construction first, then author the other
+against the updated inventory. Parallelism does not create missing judgment.
+Source publication, successful Pages deployment and independent public
+readback remain three different observations.
+
 ## A new colour needs a new qualification
 
 ### Change the construction without inheriting its assumptions

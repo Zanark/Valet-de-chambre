@@ -137,7 +137,7 @@ function main(args) {
   const receipt = createReceipt(settings, fingerprint(), startedAt);
   const save = () => writeFileSync(join(run, 'receipt.json'), `${JSON.stringify(receipt, null, 2)}\n`);
   // Never reuse an unrelated server or let LIVE_URL redirect source qualification.
-  const env = { ...process.env, LIVE_URL: '', VALET_TEST_BUILD: '1' };
+  const env = { ...process.env, LIVE_URL: '', VALET_TEST_BUILD: '1', VALET_ONBOARDING_IDS: settings.garment.join(',') };
   try {
     runStages(receipt.stages, stage => {
       console.log(`\nOnboarding: ${stage.name}`);

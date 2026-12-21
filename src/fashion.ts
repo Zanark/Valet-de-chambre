@@ -1,7 +1,12 @@
 import { getGarment, outfitMode, outfitUsesReference, wardrobe, type Outfit } from './wardrobe';
 
-export type GalleryOuter = 'charcoal' | 'light-olive' | 'cloud-white' | 'warm-sand' | 'navy-blue';
+export type GalleryOuter = 'charcoal' | 'light-olive' | 'cloud-white' | 'warm-sand' | 'navy-blue' | `owned-${string}`;
 export type TrouserKind = 'cargo' | 'jeans';
+
+export function isGalleryOuter(value: unknown): value is GalleryOuter {
+  return typeof value === 'string' && (['charcoal', 'light-olive', 'cloud-white', 'warm-sand', 'navy-blue'].includes(value)
+    || wardrobe.some(garment => garment.model === 'short-sleeve' && `owned-${garment.id}` === value));
+}
 
 export function trouserKind(bottomId: string): TrouserKind {
   const garment = getGarment(bottomId);
@@ -86,7 +91,7 @@ export function fashionOutfit(variant: FashionVariant, untucked: boolean, outer:
   if (outfit.layered && outer === 'light-olive') {
     return { ...outfit, topId: 'white-tee', shortSleeveColor: outer };
   }
-  if (outfit.layered && (outer === 'warm-sand' || outer === 'navy-blue')) {
+  if (outfit.layered && (outer === 'warm-sand' || outer === 'navy-blue' || outer.startsWith('owned-'))) {
     return { ...outfit, shortSleeveColor: outer };
   }
   if (outfitMode(outfit) === 'short' && !outfitUsesReference(outfit)) {

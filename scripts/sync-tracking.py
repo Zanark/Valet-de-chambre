@@ -65,6 +65,7 @@ FILES.append("76_VISUAL_ALIGNMENT_REVIEW.todo")
 FILES.append("77_SMOOTH_NAVY_ONBOARDING.todo")
 FILES.append("78_SMOOTH_BLACK_HENLEY.todo")
 FILES.append("79_HENLEY_COLOUR_BATCH.todo")
+FILES.append("80_ACTIONS_GARMENT_ONBOARDING.todo")
 
 
 def gh(*arguments):

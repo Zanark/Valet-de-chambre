@@ -6,3 +6,6 @@ public/editorial/combinations/sources/editorial-covers.json -text whitespace=cr-
 # The withdrawn-renderer receipt also hashes this guard's exact source bytes.
 scripts/render-editorial-brand.py -text whitespace=cr-at-eol
 docs/readme/magazine.html text eol=lf
+# Hash-bound onboarding JSON must survive Windows checkout unchanged.
+onboarding/**/*.json text eol=lf
+public/editorial/garments/sources/*-templates.json text eol=lf

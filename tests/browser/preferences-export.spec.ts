@@ -1,3 +1,4 @@
+import { wardrobeCounts } from '../wardrobe-counts';
 import { expect, test, type Page } from '@playwright/test';
 import { readFile } from 'node:fs/promises';
 import { initialLife, today, type LifeState } from '../../src/life';
@@ -89,14 +90,14 @@ test('one private handoff preserves exact ratings, saves, legacy collections, se
   expect(Object.keys(result.session.tools.formDrafts).sort()).toEqual(['garment-photo-form', 'restore-form']);
   expect(result.outfitChoices.find((look: { key: string }) => look.key === a)).toMatchObject({ personalRating: 1, saved: true, favoriteWearEntryIds: ['wear-fixture'] });
   expect(result.outfitChoices.find((look: { key: string }) => look.key === b)).toMatchObject({ personalRating: 4, saved: true, favoriteWearEntryIds: [] });
-  expect(result.outfitChoices).toHaveLength(727);
+  expect(result.outfitChoices).toHaveLength(wardrobeCounts.privateKeys);
   expect(result.outfitChoices.find((look: { key: string }) => look.key === a).fashionAssessment.reference).toBe(false);
   expect(result.assessmentRubric).toHaveLength(5);
   expect(result.imageCoverage.summary).toMatchObject({
-    styledPhotoTarget: 435, availablePhotos: 57, missingPhotos: 378,
-    supportedStyledCombinations: 332, missingWithinApp: 275, requiresAppSupport: 103,
+    styledPhotoTarget: wardrobeCounts.variants, availablePhotos: 57, missingPhotos: wardrobeCounts.missingPhotos,
+    supportedStyledCombinations: wardrobeCounts.supported, missingWithinApp: wardrobeCounts.missingSupported, requiresAppSupport: wardrobeCounts.prospective,
   });
-  expect(result.imageCoverage.combinations).toHaveLength(435);
+  expect(result.imageCoverage.combinations).toHaveLength(wardrobeCounts.variants);
   expect(result.imageCoverage.styleOverviewImages).toHaveLength(4);
   expect(result.imageCoverage.styleOverviewImages).toEqual(expect.arrayContaining([
     expect.objectContaining({

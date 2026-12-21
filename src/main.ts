@@ -1,6 +1,7 @@
 import './style.css';
 import { wardrobe, historicalGarments, getGarment, recommendations, describeOutfit, hasOutfitArtwork, outfitImage, outfitCoverImage, outfitEditorialTitle, outfitKey, outfitLabel, outfitMode, outfitOuter, outfitTuck, outfitUsesReference, outfitGarmentIds, shortSleeveReference, type Category, type Mood, type Outfit } from './wardrobe';
-import { fashionDirections, fashionOutfit, fashionShirts, trouserColours, trouserKind, type TrouserKind, type FashionDirection, type FashionVariant, type GalleryOuter } from './fashion';
+import { fashionDirections, fashionOutfit, fashionShirts, isGalleryOuter, trouserColours, trouserKind, type TrouserKind, type FashionDirection, type FashionVariant, type GalleryOuter } from './fashion';
+import { onboardedEntries } from './onboarded-garments.generated';
 import { scoreBadge, scoreBreakdown } from './fashion-score';
 import { personalRatingBadge, setupPersonalRatings } from './personal-ratings';
 import { initialPreferences, loadPreferences, savePreferences, type Preferences } from './storage';
@@ -76,10 +77,7 @@ let stylistPage = 0;
 const galleryUntucked: Record<string, boolean> = {};
 const galleryBottoms: Record<string, Partial<Record<TrouserKind, string>>> = {};
 const galleryShirts: Record<string, string> = {};
-let galleryOuter: GalleryOuter = preferences.outfit.shortSleeveColor === 'light-olive' ? 'light-olive'
-  : preferences.outfit.shortSleeveColor === 'cloud-white' ? 'cloud-white'
-  : preferences.outfit.shortSleeveColor === 'warm-sand' ? 'warm-sand'
-  : preferences.outfit.shortSleeveColor === 'navy-blue' ? 'navy-blue'
+let galleryOuter: GalleryOuter = isGalleryOuter(preferences.outfit.shortSleeveColor) ? preferences.outfit.shortSleeveColor
   : outfitMode(preferences.outfit) === 'layered' ? 'charcoal' : 'cloud-white';
 for (const style of fashionDirections) {
   galleryShirts[style.id] = outfitMode(style.variants[0].outfit) === outfitMode(preferences.outfit)
@@ -124,7 +122,7 @@ function fashionVariantControls(style: FashionDirection): string {
 
 function fashionTuckControls(style: FashionDirection): string {
   if (style.id === 'grunge') {
-    return `<div class="gallery-tuck-options" role="group" aria-label="Skater fashion outer colour"><button data-gallery-outer="cloud-white" aria-pressed="${galleryOuter === 'cloud-white'}">White over lilac / denim</button><button data-gallery-outer="charcoal" aria-pressed="${galleryOuter === 'charcoal'}">Charcoal</button><button data-gallery-outer="light-olive" aria-pressed="${galleryOuter === 'light-olive'}">Olive green</button><button data-gallery-outer="warm-sand" aria-pressed="${galleryOuter === 'warm-sand'}">Warm sand</button><button data-gallery-outer="navy-blue" aria-pressed="${galleryOuter === 'navy-blue'}">Dusky blue</button></div>`;
+    return `<div class="gallery-tuck-options" role="group" aria-label="Skater fashion outer colour"><button data-gallery-outer="cloud-white" aria-pressed="${galleryOuter === 'cloud-white'}">White over lilac / denim</button><button data-gallery-outer="charcoal" aria-pressed="${galleryOuter === 'charcoal'}">Charcoal</button><button data-gallery-outer="light-olive" aria-pressed="${galleryOuter === 'light-olive'}">Olive green</button><button data-gallery-outer="warm-sand" aria-pressed="${galleryOuter === 'warm-sand'}">Warm sand</button><button data-gallery-outer="navy-blue" aria-pressed="${galleryOuter === 'navy-blue'}">Dusky blue</button>${onboardedEntries.filter(entry => entry.garment.model === 'short-sleeve').map(({ garment }) => `<button data-gallery-outer="owned-${garment.id}" aria-pressed="${galleryOuter === `owned-${garment.id}`}">${garment.name}</button>`).join('')}</div>`;
   }
   if (!(style.id in galleryUntucked)) return '';
   return `<div class="gallery-tuck-options" role="group" aria-label="${style.name} shirt styling"><button data-style-group="${style.id}" data-gallery-tuck="tucked" aria-pressed="${!galleryUntucked[style.id]}">Tucked</button><button data-style-group="${style.id}" data-gallery-tuck="untucked" aria-pressed="${galleryUntucked[style.id]}">Untucked</button></div>`;
@@ -618,7 +616,7 @@ function wear(outfit: Outfit, keepCollectionSelection = false): void {
     requestedLook = undefined;
   }
   if (outfitMode(outfit) === 'layered' && !outfitUsesReference(outfit)) {
-    galleryOuter = outfit.shortSleeveColor === 'cloud-white' ? 'cloud-white' : outfit.shortSleeveColor === 'light-olive' ? 'light-olive' : outfit.shortSleeveColor === 'warm-sand' ? 'warm-sand' : outfit.shortSleeveColor === 'navy-blue' ? 'navy-blue' : 'charcoal';
+    galleryOuter = isGalleryOuter(outfit.shortSleeveColor) ? outfit.shortSleeveColor : 'charcoal';
   }
   for (const style of fashionDirections) {
     if (outfitMode(style.variants[0].outfit) === outfitMode(outfit)
@@ -757,7 +755,7 @@ app.addEventListener('click', (event) => {
     galleryUntucked[button.dataset.styleGroup] = button.dataset.galleryTuck === 'untucked';
     renderCombinations();
   }
-  if (button.dataset.galleryOuter === 'charcoal' || button.dataset.galleryOuter === 'light-olive' || button.dataset.galleryOuter === 'cloud-white' || button.dataset.galleryOuter === 'warm-sand' || button.dataset.galleryOuter === 'navy-blue') {
+  if (isGalleryOuter(button.dataset.galleryOuter)) {
     galleryOuter = button.dataset.galleryOuter;
     renderCombinations();
   }

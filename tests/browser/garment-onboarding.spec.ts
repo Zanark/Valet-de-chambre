@@ -1,3 +1,4 @@
+import { wardrobeCounts } from '../wardrobe-counts';
 import { readFile } from 'node:fs/promises';
 import { expect, test, type Locator } from '@playwright/test';
 import registeredTemplates from '../../src/outfit-photo-templates.json' with { type: 'json' };
@@ -90,7 +91,7 @@ test('all owned default garment references have antialiased white contours and t
   await page.goto('./'); await enter(page);
   const references = await page.locator('#garments [data-garment] img').evaluateAll(images =>
     images.map(image => (image as HTMLImageElement).src));
-  expect(references).toHaveLength(21);
+  expect(references).toHaveLength(wardrobeCounts.garments);
   for (const src of references) {
     expect(src).toContain('/editorial/garments/outlined/');
     const pixels = await page.evaluate(async path => {
@@ -120,7 +121,7 @@ for (const garmentId of ['black-henley', 'maroon-henley', 'green-henley', 'white
     await page.locator('.panel-tabs [data-panel=preview]').click();
     await page.locator('#looks-garment').selectOption(garmentId);
     await expect(page.locator(`#selected-look [data-selected-piece="${garmentId}"]`)).toHaveCount(1);
-    await expect(page.locator('[data-garment-look]')).toHaveCount(25);
+    await expect(page.locator('[data-garment-look]')).toHaveCount(wardrobeCounts.existingHenleyLooks);
     await page.getByRole('button', { name: 'All outfits', exact: true }).click();
     await page.locator('#board-garment').selectOption('brown-waffle');
     await page.locator('#board-mode').selectOption('long');
@@ -129,7 +130,7 @@ for (const garmentId of ['black-henley', 'maroon-henley', 'green-henley', 'white
     await click(page, page.locator('#board-close'));
     await page.locator('#board-mode').selectOption('');
     await page.locator('#board-garment').selectOption(garmentId);
-    await expect(page.locator('#boards-count')).toContainText('30 of 355 combinations');
+    await expect(page.locator('#boards-count')).toContainText(`${wardrobeCounts.existingHenleyGroups} of ${wardrobeCounts.groups} combinations`);
     await page.locator('#board-mode').selectOption('long');
     await expect(page.locator('#board-grid .board-card')).toHaveCount(5);
     await expect(page.locator('#board-grid canvas')).toHaveCount(0);
@@ -209,7 +210,7 @@ for (const garmentId of ['sand-half-sleeve', 'navy-half-sleeve']) for (const vie
     await expect(page.locator('[data-garment-look]')).toHaveCount(65);
     await page.getByRole('button', { name: 'All outfits', exact: true }).click();
     await page.locator('#board-garment').selectOption(garmentId);
-    await expect(page.locator('#boards-count')).toContainText('60 of 355 combinations');
+    await expect(page.locator('#boards-count')).toContainText(`${wardrobeCounts.unrestrictedOuterGroups} of ${wardrobeCounts.groups} combinations`);
     await page.locator('#board-mode').selectOption('short');
     await expect(page.locator('#board-grid .board-card')).toHaveCount(5);
     await expect(page.locator('#board-grid canvas')).toHaveCount(0);

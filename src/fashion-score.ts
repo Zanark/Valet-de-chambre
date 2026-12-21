@@ -1,5 +1,6 @@
-import { getGarment, historicalGarments, outfitCombinations, outfitImage, outfitKey, outfitMode, outfitTuck, outfitUsesReference, validOutfit, type Outfit, type ShortSleeveColor } from './wardrobe';
+import { getGarment, historicalGarments, outfitCombinations, outfitImage, outfitKey, outfitMode, outfitTuck, outfitUsesReference, shortSleeveColors, validOutfit, type Outfit, type ShortSleeveColor } from './wardrobe';
 import { currentReviewRows, reviewBottomNotes, reviewBottomOrder, scoreEdition, scoreReviewAdditions, scoreRubric } from './fashion-score-data';
+import { onboardedEntries } from './onboarded-garments.generated';
 
 export { scoreEdition, scoreRubric };
 
@@ -14,18 +15,22 @@ export function fashionReview(outfit: Outfit) {
     : mode === 'long' ? `long:${reviewFamily}:${outfit.tuck === 'untucked' ? 'untucked' : 'tucked'}`
     : `layered:${reviewFamily}:${outer}`;
   const row = currentReviewRows[rowKey];
+  const onboarded = onboardedEntries.find(entry => entry.compositions[outfitKey(outfit)])
+    ?? onboardedEntries.find(entry => entry.garment.id === outfit.topId || `owned-${entry.garment.id}` === outfit.shortSleeveColor);
+  const authored = onboarded?.compositions[outfitKey(outfit)]?.assessment;
+  if (onboarded && !authored) throw new Error('The onboarded garment needs an exact authored assessment.');
   const bottomIndex = reviewBottomOrder.findIndex(id => id === outfit.bottomId);
   const bottomId = reviewBottomOrder[bottomIndex];
-  const points = row?.[0][bottomIndex];
-  if (!points || points.length !== scoreRubric.length || !row[1] || !bottomId
+  const points = authored?.points ?? row?.[0][bottomIndex];
+  if (!points || points.length !== scoreRubric.length || !(authored?.note ?? row?.[1]) || !bottomId
     || points.some((value, i) => !Number.isInteger(value) || value < 0 || value > scoreRubric[i].maximum)) {
     throw new Error('Fashion review is missing or outside its reviewed rubric. A new Copilot assessment is required.');
   }
-  const note = `${row[1]} ${reviewBottomNotes[bottomId]}${row[2]?.[bottomId] ? ` ${row[2][bottomId]}` : ''}`;
+  const note = authored?.note ?? `${row[1]} ${reviewBottomNotes[bottomId]}${row[2]?.[bottomId] ? ` ${row[2][bottomId]}` : ''}`;
   const total = points.reduce((sum, value) => sum + value, 0);
   const withdrawn = historicalGarments.some(g => g.id === outfit.topId);
   const reference = outfitUsesReference(outfit);
-  const edition = scoreReviewAdditions.find(addition => addition.rows.some(key => key === rowKey)) ?? scoreEdition;
+  const edition = authored ?? scoreReviewAdditions.find(addition => addition.rows.some(key => key === rowKey)) ?? scoreEdition;
   return {
     edition: edition.version, reviewed: edition.reviewed, reviewer: edition.reviewer, evidence: edition.evidence,
     total, points, note, reference, image: outfitImage(outfit),
@@ -61,6 +66,6 @@ export function scoreBreakdown(identity: string | Outfit): string {
   if (!outfit) throw new Error('No reviewed fashion score exists for this illustration.');
   const review = fashionReview(outfit);
   const withdrawn = historicalGarments.some(g => g.id === outfit.topId);
-  const paletteName = (color: ShortSleeveColor): string => ({ charcoal: 'charcoal', white: 'white', sand: 'sand', lilac: 'lilac', red: 'brick red', brown: 'brown', olive: 'olive', grey: 'silver grey', 'light-olive': 'muted khaki olive', 'cloud-white': 'owned white waffle', 'warm-sand': 'owned warm sand waffle', 'navy-blue': 'owned smooth dusky blue' })[color];
+  const paletteName = (color: ShortSleeveColor): string => shortSleeveColors.find(candidate => candidate.id === color)!.name;
   return `<p class="score-total">${review.total}<small>/100</small><span>${review.band}</span></p><p class="score-basis">${review.basis}</p><p>${review.scope}</p><dl class="score-components">${scoreRubric.map((part, i) => `<div><dt>${part.name}</dt><dd>${review.points[i]}<span>/${part.maximum}</span></dd></div>`).join('')}</dl><h3>The reasoning</h3><p>${review.note}</p>${review.reference && !withdrawn ? `<p>The ${paletteName(outfit.shortSleeveColor ?? 'charcoal')} short-sleeve colour belongs to the pictured study, not confirmed inventory.${outfitMode(outfit) === 'layered' ? ` The owned inner/trouser base separately scores ${fashionReview({ topId: outfit.topId, bottomId: outfit.bottomId }).total}/100.` : ''}</p>` : ''}<p class="score-method">AI-authored editorial judgment, not a fit prediction or measured percentage. No runtime AI requests.</p><details class="score-provenance"><summary>Assessment method and review limits</summary><p class="score-method">${review.reviewer} applied rubric ${review.edition} on ${review.reviewed}. ${review.evidence} Points are a subjective current editorial judgment, not a measured percentage of attractiveness or scientific colour accuracy. Model appearance, lighting and backdrop earn no points. No AI request occurs when you open or change a look. Historical records remain readable; eligibility follows current ownership and the authored recommendation edit.</p></details>`;
 }

@@ -1,0 +1,295 @@
+import { createHash } from 'node:crypto';
+import { appendFileSync, copyFileSync, existsSync, lstatSync, mkdirSync, readFileSync, readdirSync, realpathSync, writeFileSync } from 'node:fs';
+import { dirname, join, relative, resolve, sep } from 'node:path';
+import { spawnSync } from 'node:child_process';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import { parseArgs } from 'node:util';
+import ts from 'typescript';
+
+export const root = dirname(dirname(fileURLToPath(import.meta.url)));
+const read = path => JSON.parse(readFileSync(path, 'utf8'));
+export const digest = bytes => createHash('sha256').update(bytes).digest('hex');
+const save = (path, value) => { mkdirSync(dirname(path), { recursive: true }); writeFileSync(path, `${JSON.stringify(value, null, 2)}\n`); };
+const generatedPath = 'src/onboarded-garments.generated.ts';
+const ledgerPath = 'onboarding/registry.json';
+const fail = message => { throw new Error(message); };
+const idPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+const hashPattern = /^[a-f0-9]{64}$/;
+const fields = (value, names, label) => {
+  if (!value || typeof value !== 'object' || Array.isArray(value) || Object.keys(value).some(key => !names.includes(key))) fail(`Invalid ${label} fields.`);
+};
+const text = (value, label) => {
+  if (typeof value !== 'string' || !value.trim() || value.length > 5000 || /[<>&"`\u0000-\u001f]/.test(value)) fail(`Invalid public-safe text: ${label}.`);
+};
+function literal(node) {
+  if (ts.isStringLiteral(node)) return node.text;
+  if (node.kind === ts.SyntaxKind.NullKeyword) return null;
+  fail('Inventory reader accepts literal strings/null only; extend it deliberately for a new construction.');
+}
+export function inventory(base = root) {
+  const source = ts.createSourceFile('wardrobe.ts', readFileSync(join(base, 'src/wardrobe.ts'), 'utf8'), ts.ScriptTarget.Latest, true);
+  let garments;
+  function visit(node) {
+    if (ts.isVariableDeclaration(node) && node.name.getText(source) === 'wardrobe' && ts.isArrayLiteralExpression(node.initializer)) {
+      garments = node.initializer.elements.filter(ts.isObjectLiteralExpression).map(object => Object.fromEntries(object.properties.map(property => {
+        if (!ts.isPropertyAssignment(property)) fail('Unsupported inventory property.');
+        return [property.name.getText(source).replace(/^['"]|['"]$/g, ''), literal(property.initializer)];
+      })));
+    }
+    ts.forEachChild(node, visit);
+  }
+  visit(source);
+  if (!garments?.length) fail('No literal owned inventory found.');
+  return [...garments, ...read(join(base, ledgerPath)).entries.map(entry => entry.garment)];
+}
+export function recipes(garment, owned) {
+  const all = [...owned.filter(item => item.id !== garment.id), garment];
+  const bottoms = all.filter(item => item.category === 'bottom');
+  const looks = [];
+  for (const bottom of bottoms) {
+    looks.push({ topId: garment.id, bottomId: bottom.id }, {
+      topId: garment.id, bottomId: bottom.id, tuck: garment.model === 'short-sleeve' ? 'tucked' : 'untucked',
+    });
+    if (garment.model === 'short-sleeve') {
+      for (const inner of all.filter(item => item.model === 'long-sleeve')) looks.push({
+        topId: inner.id, bottomId: bottom.id, layered: true, shortSleeveColor: `owned-${garment.id}`,
+      });
+    } else {
+      looks.push({ topId: garment.id, bottomId: bottom.id, layered: true });
+      for (const color of ['charcoal', 'warm-sand', 'navy-blue', ...all.filter(item => item.model === 'short-sleeve'
+        && !['charcoal-half-sleeve', 'olive-half-sleeve', 'white-half-sleeve', 'sand-half-sleeve', 'navy-half-sleeve'].includes(item.id)).map(item => `owned-${item.id}`)]) {
+        looks.push({ topId: garment.id, bottomId: bottom.id, layered: true, shortSleeveColor: color });
+      }
+    }
+  }
+  return looks.map(outfit => {
+    const top = all.find(item => item.id === outfit.topId);
+    const bottom = all.find(item => item.id === outfit.bottomId);
+    const layered = outfit.layered === true;
+    const hem = layered ? null : outfit.tuck ?? (top.model === 'short-sleeve' ? 'untucked' : 'tucked');
+    const suffix = layered ? outfit.shortSleeveColor ?? 'reference' : outfit.tuck ? outfit.tuck : '';
+    const key = `${top.id}--${bottom.id}${suffix ? `--${suffix}` : ''}`;
+    const family = layered ? top.neckline === 'henley' ? 'skater-henley' : 'skater'
+      : `${top.model === 'short-sleeve' ? 'half' : top.neckline === 'henley' ? 'henley' : 'full'}-${hem}`;
+    const outerId = layered ? ({ charcoal: 'charcoal-half-sleeve', 'warm-sand': 'sand-half-sleeve', 'navy-blue': 'navy-half-sleeve' }[outfit.shortSleeveColor ?? 'charcoal']
+      ?? outfit.shortSleeveColor.slice('owned-'.length)) : undefined;
+    return { key, outfit, hem, template: `${family}-${bottom.model === 'jeans' ? 'jeans' : 'cargo'}`,
+      garmentIds: [top.id, ...(outerId ? [outerId] : []), bottom.id], smoothHenley: top.neckline === 'henley' && !top.texture };
+  });
+}
+export function validateManifest(manifest, owned) {
+  fields(manifest, ['schemaVersion', 'mode', 'garment', 'ownership', 'publicSafe', 'sessionId', 'product', 'review', 'compositions'], 'manifest');
+  if (manifest.schemaVersion !== 1 || !['add', 'verify-existing'].includes(manifest.mode) || manifest.publicSafe !== true) fail('An explicit v1 public-safe add or verify-existing request is required.');
+  fields(manifest.garment, ['id', 'name', 'category', 'color', 'family', 'detail', 'size', 'model', 'texture', 'neckline'], 'garment');
+  const garment = manifest.garment;
+  if (!idPattern.test(garment.id) || garment.category !== 'top' || !['long-sleeve', 'short-sleeve'].includes(garment.model)
+    || !/^#[a-f0-9]{6}$/i.test(garment.color) || !['charcoal', 'white', 'sand', 'lilac', 'red', 'brown', 'olive', 'grey', 'navy', 'denim', 'black', 'maroon', 'green'].includes(garment.family)
+    || (garment.texture !== undefined && !['waffle', 'vertical-rib'].includes(garment.texture))
+    || (garment.neckline !== undefined && !['crew', 'henley'].includes(garment.neckline))
+    || (garment.model === 'short-sleeve' && garment.neckline === 'henley')) fail('Unsupported garment construction/palette. Never disguise a new garment type as an existing one.');
+  for (const key of ['name', 'detail']) text(garment[key], key);
+  if (garment.size !== null) text(garment.size, 'explicitly confirmed size');
+  fields(manifest.ownership, ['confirmed', 'evidence'], 'ownership');
+  if (manifest.ownership.confirmed !== true) fail('Explicit ownership is required.');
+  text(manifest.ownership.evidence, 'ownership evidence');
+  if (!/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i.test(manifest.sessionId)) fail('Actual preparing-session UUID is required.');
+  const existing = owned.find(item => item.id === garment.id);
+  if (manifest.mode === 'add' && existing) fail(`Duplicate owned garment: ${garment.id}.`);
+  if (manifest.mode === 'verify-existing' && (!existing || JSON.stringify(existing) !== JSON.stringify(garment))) fail('Rehearsal must match the existing garment exactly.');
+  fields(manifest.product, ['path', 'sha256', 'provenance'], 'product');
+  if (!hashPattern.test(manifest.product.sha256)) fail('Missing product source hash.');
+  text(manifest.product.provenance, 'real product provenance');
+  const allowed = `onboarding/requests/${garment.id}/product.png`;
+  if (manifest.product.path !== allowed && !(manifest.mode === 'verify-existing' && manifest.product.path === `public/editorial/garments/transparent/${garment.id}.webp`)) fail('Product must be the exact local public-safe request raster, not a URL or arbitrary path.');
+  fields(manifest.review, ['reviewer', 'reviewed', 'notes', 'outputs'], 'visual review');
+  text(manifest.review.reviewer, 'visual reviewer'); text(manifest.review.notes, 'visual findings');
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(manifest.review.reviewed)) fail('Review date is required.');
+  fields(manifest.review.outputs, ['opaque', 'transparent', 'outlined', 'templates'], 'reviewed output hashes');
+  for (const name of ['opaque', 'transparent', 'outlined', 'templates']) if (!hashPattern.test(manifest.review.outputs[name])) fail(`Actual reviewed ${name} output hash is required; run draft preparation first.`);
+  const expected = recipes(garment, owned);
+  fields(manifest.compositions, expected.map(recipe => recipe.key), 'exact composition');
+  if (Object.keys(manifest.compositions).length !== expected.length) fail('Missing exact hem/inner/outer/bottom assessments.');
+  for (const recipe of expected) {
+    const composition = manifest.compositions[recipe.key];
+    fields(composition, ['recommendation', 'assessment'], recipe.key);
+    fields(composition.recommendation, ['title', 'mood', 'reason', 'score', 'status', 'principle', 'focalPoint'], 'recommendation');
+    const recommendation = composition.recommendation;
+    if (!['everyday', 'minimal', 'statement'].includes(recommendation.mood) || !['recommended', 'held'].includes(recommendation.status)
+      || !Number.isInteger(recommendation.score) || recommendation.score < 0 || recommendation.score > 100) fail('Invalid separate recommendation disposition/rank.');
+    for (const key of ['title', 'reason', 'principle', 'focalPoint']) text(recommendation[key], key);
+    const assessment = composition.assessment;
+    fields(assessment, ['points', 'note', 'version', 'reviewed', 'reviewer', 'evidence'], 'authored assessment');
+    if (!Array.isArray(assessment.points) || assessment.points.length !== 5
+      || assessment.points.some((point, index) => !Number.isInteger(point) || point < 0 || point > [30, 20, 20, 15, 15][index])) fail('Five authored rubric components are required.');
+    for (const key of ['note', 'version', 'reviewer', 'evidence']) text(assessment[key], key);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(assessment.reviewed)) fail('Assessment review date is required.');
+  }
+  return expected;
+}
+export function request(id, base = root) {
+  if (!idPattern.test(id)) fail('Invalid request ID.');
+  const path = join(base, 'onboarding/requests', id, 'manifest.json');
+  const manifest = read(path);
+  const owned = inventory(base);
+  const ledger = read(join(base, ledgerPath));
+  const registered = ledger.entries.find(entry => entry.garment.id === id);
+  if (registered) {
+    if (registered.manifestSha256 !== digest(readFileSync(path))) fail('A published request is immutable; its source has changed.');
+    return { manifest, registered, inventory: owned, recipes: recipes(manifest.garment, owned), manifestSha256: registered.manifestSha256 };
+  }
+  const expected = validateManifest(manifest, owned);
+  if (manifest.garment.id !== id) fail('Request folder and garment ID differ.');
+  const product = join(base, manifest.product.path);
+  if (!realpathSync(product).startsWith(`${realpathSync(base)}${sep}`) || lstatSync(product).isSymbolicLink()
+    || digest(readFileSync(product)) !== manifest.product.sha256) fail('Product source escaped its checkout or changed.');
+  return { manifest, inventory: owned, recipes: expected, manifestSha256: digest(readFileSync(path)) };
+}
+function output(values) {
+  for (const [key, value] of Object.entries(values)) if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, `${key}=${typeof value === 'string' ? value : JSON.stringify(value)}\n`);
+}
+function git(args, options = {}) {
+  const result = spawnSync('git', args, { cwd: root, encoding: 'utf8', ...options });
+  if (result.status !== 0) fail(`git ${args[0]} failed: ${result.stderr || result.error}`);
+  return result.stdout.trimEnd();
+}
+function preparedEntries(directory) {
+  return readdirSync(directory, { withFileTypes: true }).filter(entry => entry.isDirectory()).map(entry => {
+    const directoryPath = join(directory, entry.name);
+    const prepared = read(join(directoryPath, 'prepared.json'));
+    const current = request(entry.name);
+    if (prepared.status !== 'reviewed' || prepared.manifestSha256 !== current.manifestSha256) fail('Prepared package is unreviewed or belongs to different request bytes.');
+    for (const [name, hash] of Object.entries(current.manifest.review.outputs)) {
+      const file = name === 'templates' ? 'templates.json' : `${name}.webp`;
+      if (digest(readFileSync(join(directoryPath, file))) !== hash) fail(`Prepared ${name} differs from reviewed bytes.`);
+    }
+    return { ...current, directory: directoryPath, prepared };
+  });
+}
+export function validateBatch(packages) {
+  const constructions = new Set(packages.filter(entry => !entry.registered && entry.manifest.mode === 'add')
+    .map(entry => entry.manifest.garment.model));
+  if (constructions.size > 1) fail('New long- and short-sleeve garments require separate runs so their cross-layer assessments can be reviewed against the updated inventory.');
+}
+export function integrate(directory) {
+  const packages = preparedEntries(directory);
+  validateBatch(packages);
+  const ledger = read(join(root, ledgerPath));
+  const revisions = read(join(root, 'src/editorial-image-revisions.json'));
+  const products = ['opaque', 'transparent', 'outlined'].map(kind => ({
+    kind, path: kind === 'opaque' ? 'public/editorial/garments' : `public/editorial/garments/${kind}`,
+  })).map(item => ({ ...item, manifest: read(join(root, item.path, 'manifest.json')) }));
+  const changedPaths = [ledgerPath, generatedPath, 'src/editorial-image-revisions.json'];
+  for (const entry of packages) {
+    if (entry.registered || entry.manifest.mode === 'verify-existing') continue;
+    const id = entry.manifest.garment.id;
+    const metadataPath = `public/editorial/garments/sources/${id}-templates.json`;
+    if (existsSync(join(root, metadataPath))) fail('Refusing to overwrite an existing template receipt.');
+    copyFileSync(join(entry.directory, 'templates.json'), join(root, metadataPath));
+    changedPaths.push(metadataPath);
+    const sourcePath = `public/editorial/garments/sources/${id}-product.png`;
+    if (existsSync(join(root, sourcePath))) fail('Refusing to overwrite an existing product source.');
+    copyFileSync(join(root, entry.manifest.product.path), join(root, sourcePath));
+    changedPaths.push(sourcePath);
+    for (const product of products) {
+      const target = `${product.path}/${id}.webp`;
+      if (existsSync(join(root, target)) || product.manifest.garments.some(item => item.id === id)) fail('Refusing to overwrite historical product imagery.');
+      copyFileSync(join(entry.directory, `${product.kind}.webp`), join(root, target));
+      const hash = entry.manifest.review.outputs[product.kind];
+      const source = product.kind === 'outlined' ? `../transparent/${id}.webp`
+        : `${product.kind === 'opaque' ? '' : '../'}sources/${id}-product.png`;
+      product.manifest.garments.push({ id, path: `${id}.webp`, sha256: hash, width: 600, height: 800,
+        source, sourceSHA256: product.kind === 'outlined' ? entry.manifest.review.outputs.transparent : entry.manifest.product.sha256,
+        ...(product.kind === 'transparent' ? { opaqueSourceSHA256: entry.manifest.review.outputs.opaque } : {}),
+        method: entry.manifest.product.provenance, onboardingRequest: `onboarding/requests/${id}/manifest.json` });
+      if (product.kind !== 'outlined') product.manifest.sources.push({
+        path: source, sha256: entry.manifest.product.sha256, width: 600, height: 800,
+        method: entry.manifest.product.provenance,
+      });
+      revisions[`garments/${product.kind === 'opaque' ? '' : `${product.kind}/`}${id}`] = hash.slice(0, 12);
+      changedPaths.push(target, `${product.path}/manifest.json`);
+    }
+    ledger.entries.push({ garment: entry.manifest.garment, compositions: entry.manifest.compositions,
+      manifestSha256: entry.manifestSha256, sessionId: entry.manifest.sessionId });
+  }
+  if (packages.some(entry => !entry.registered && entry.manifest.mode === 'add')) {
+    save(join(root, ledgerPath), ledger); save(join(root, 'src/editorial-image-revisions.json'), revisions);
+    for (const product of products) save(join(root, product.path, 'manifest.json'), product.manifest);
+    writeFileSync(join(root, generatedPath), `import type { OnboardedEntry } from './garment-onboarding';\n\nexport const onboardedEntries: OnboardedEntry[] = ${JSON.stringify(ledger.entries.map(({ garment, compositions }) => ({ garment, compositions })), null, 2)};\n`);
+  }
+  save(join(root, '.local/onboarding-integration.json'), { schemaVersion: 1, baseSha: git(['rev-parse', 'HEAD']),
+    ids: packages.map(entry => entry.manifest.garment.id), paths: [...new Set(changedPaths)],
+    rehearsal: packages.every(entry => entry.manifest.mode === 'verify-existing') });
+  return packages;
+}
+function main(args) {
+  const [command, ...rest] = args;
+  const { values } = parseArgs({ args: rest, options: { request: { type: 'string' }, prepared: { type: 'string' } } });
+  if (command === 'describe') {
+    console.log(JSON.stringify(request(values.request))); return;
+  }
+  if (command === 'plan') {
+    const ids = values.request ? [values.request] : readdirSync(join(root, 'onboarding/requests'), { withFileTypes: true }).filter(entry => entry.isDirectory()).map(entry => entry.name);
+    const pending = ids.map(id => request(id)).filter(entry => !entry.registered);
+    validateBatch(pending);
+    const selected = pending.map(entry => entry.manifest.garment.id);
+    const rehearsal = pending.length > 0 && pending.every(entry => entry.manifest.mode === 'verify-existing');
+    if (pending.some(entry => entry.manifest.mode === 'verify-existing') && !rehearsal) fail('Do not mix rehearsal and publication packages.');
+    output({ matrix: { id: selected }, ids: selected, has_requests: String(selected.length > 0), rehearsal: String(rehearsal) });
+    console.log(JSON.stringify({ ids: selected, rehearsal, baseSha: git(['rev-parse', 'HEAD']) })); return;
+  }
+  if (!values.prepared) fail('--prepared is required.');
+  const directory = resolve(values.prepared);
+  if (command === 'integrate') {
+    console.log(JSON.stringify({ integrated: integrate(directory).map(entry => entry.manifest.garment.id) })); return;
+  }
+  const packages = preparedEntries(directory);
+  if (!packages.length) fail('No prepared packages.');
+  if (command === 'check') {
+    if (!process.env.npm_execpath) fail('Invoke qualification through npm run onboarding:action -- check --prepared <directory>.');
+    const ids = packages.map(entry => entry.manifest.garment.id);
+    const child = spawnSync(process.execPath, [join(root, 'scripts/check-garment-onboarding.mjs'), ...ids.flatMap(id => ['--garment', id])], { cwd: root, stdio: 'inherit' });
+    if (child.status !== 0) fail('Scoped garment qualification failed.');
+    const integration = read(join(root, '.local/onboarding-integration.json'));
+    integration.qualified = true;
+    integration.diff = digest(git(['diff', '--binary', 'HEAD']));
+    integration.assets = Object.fromEntries(integration.paths.map(path => [path, digest(readFileSync(join(root, path)))]));
+    save(join(root, '.local/onboarding-integration.json'), integration); return;
+  }
+  if (command === 'publish') {
+    if (process.env.GITHUB_ACTIONS !== 'true' || process.env.GITHUB_REPOSITORY !== 'Zanark/Valet-de-chambre'
+      || process.env.GITHUB_REF !== 'refs/heads/main') fail('Publishing is restricted to this repository trusted-main Actions run.');
+    const integration = read(join(root, '.local/onboarding-integration.json'));
+    if (!integration.qualified || integration.rehearsal || integration.baseSha !== git(['rev-parse', 'HEAD'])
+      || integration.diff !== digest(git(['diff', '--binary', 'HEAD']))
+      || Object.entries(integration.assets).some(([path, hash]) => digest(readFileSync(join(root, path))) !== hash)) fail('Publication requires unchanged qualified integration.');
+    const auth = ['-c', 'credential.helper=', '-c', 'credential.helper=!gh auth git-credential'];
+    const remote = git([...auth, 'ls-remote', 'origin', 'refs/heads/main']).split(/\s/)[0];
+    if (remote !== integration.baseSha) fail('main advanced during preparation; rerun against current main. No force push or stale deployment.');
+    const changed = git(['status', '--porcelain', '--untracked-files=all']).split('\n').filter(Boolean).map(line => line.slice(3).replaceAll('\\', '/'));
+    if (changed.some(path => !integration.paths.includes(path))) fail('Unexpected changed files; refusing broad staging.');
+    git(['add', '--', ...integration.paths]);
+    const sessions = [...new Set(packages.map(entry => entry.manifest.sessionId))];
+    const message = `Onboard ${integration.ids.join(', ')} through reviewed asset packages\n\nCo-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>\n${sessions.map(id => `Copilot-Session: ${id}`).join('\n')}\nOnboarding-Run: https://github.com/${process.env.GITHUB_REPOSITORY}/actions/runs/${process.env.GITHUB_RUN_ID}`;
+    git(['-c', 'user.name=Zanark', '-c', 'user.email=zanarkdev@gmail.com', 'commit', '-m', message]);
+    git([...auth, 'push', 'origin', 'HEAD:refs/heads/main']);
+    const sourceSha = git(['rev-parse', 'HEAD']);
+    if (git([...auth, 'ls-remote', 'origin', 'refs/heads/main']).split(/\s/)[0] !== sourceSha) fail('Published source readback differs.');
+    output({ source_sha: sourceSha });
+    save(join(root, '.local/onboarding-publication.json'), { schemaVersion: 1, sourceSha, ids: integration.ids, sourcePublished: true,
+      deploymentTriggered: false, publicSiteVerified: false, run: process.env.GITHUB_RUN_ID,
+      artifactFiles: Object.fromEntries(files(join(root, 'dist')).map(path => [relative(join(root, 'dist'), path).split(sep).join('/'), digest(readFileSync(path))])) });
+    console.log(`Published ${sourceSha}; Pages deployment is a separate job.`); return;
+  }
+  fail(`Unknown onboarding command: ${command}`);
+}
+function files(directory) {
+  return readdirSync(directory, { withFileTypes: true }).flatMap(entry => {
+    const path = join(directory, entry.name);
+    if (entry.isSymbolicLink()) fail('Artifact symlinks are not allowed.');
+    return entry.isDirectory() ? files(path) : [path];
+  });
+}
+if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
+  try { main(process.argv.slice(2)); }
+  catch (error) { console.error(error.message); process.exitCode = 1; }
+}

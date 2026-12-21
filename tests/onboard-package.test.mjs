@@ -1,0 +1,56 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import { readFileSync } from 'node:fs';
+import { inventory, recipes, validateBatch, validateManifest } from '../scripts/onboard-garment.mjs';
+
+const manifest = JSON.parse(readFileSync(new URL('../onboarding/requests/deep-black-oversized-tee/manifest.json', import.meta.url), 'utf8'));
+const registered = new Set(JSON.parse(readFileSync(new URL('../onboarding/registry.json', import.meta.url), 'utf8')).entries.map(entry => entry.garment.id));
+const owned = inventory().filter(item => !registered.has(item.id) && item.id !== manifest.garment.id);
+const copy = () => structuredClone(manifest);
+
+test('mixed new sleeve constructions fail before integration instead of omitting cross-layer reviews', () => {
+  const short = { manifest };
+  const long = { manifest: { ...manifest, garment: { ...manifest.garment, model: 'long-sleeve' } } };
+  assert.throws(() => validateBatch([short, long]), /separate runs/);
+  assert.doesNotThrow(() => validateBatch([short, { ...long, registered: true }]));
+  assert.doesNotThrow(() => validateBatch([short, short]));
+});
+
+test('new oversized outer has exact both-hem and every owned long-inner/trouser identity', () => {
+  const expected = validateManifest(manifest, owned);
+  assert.equal(expected.length, 2 * 5 + owned.filter(item => item.model === 'long-sleeve').length * 5);
+  assert.equal(new Set(expected.map(recipe => recipe.key)).size, expected.length);
+  assert.equal(expected.filter(recipe => recipe.hem === 'untucked').length, 5);
+  assert.equal(expected.filter(recipe => recipe.hem === 'tucked').length, 5);
+  assert(expected.every(recipe => recipe.garmentIds.includes(manifest.garment.id)));
+});
+test('rejects duplicate ownership, partial scores, path traversal and unsupported constructions', () => {
+  assert.throws(() => validateManifest(manifest, [...owned, manifest.garment]), /Duplicate/);
+  const missing = copy(); delete missing.compositions[Object.keys(missing.compositions)[0]];
+  assert.throws(() => validateManifest(missing, owned), /Missing exact/);
+  const points = copy(); Object.values(points.compositions)[0].assessment.points[0] = 31;
+  assert.throws(() => validateManifest(points, owned), /rubric/);
+  const path = copy(); path.product.path = '../../private.png';
+  assert.throws(() => validateManifest(path, owned), /exact local/);
+  const type = copy(); type.garment.model = 'jacket';
+  assert.throws(() => validateManifest(type, owned), /Unsupported/);
+  const unowned = copy(); unowned.ownership.confirmed = false;
+  assert.throws(() => validateManifest(unowned, owned), /ownership/);
+});
+test('plain and Henley full sleeves receive owned layers only, including the new owned outer', () => {
+  for (const neckline of ['crew', 'henley']) {
+    const garment = { ...owned[0], id: `test-${neckline}`, neckline };
+    const expected = recipes(garment, [...owned, manifest.garment]);
+    assert.equal(expected.length, 35);
+    assert.equal(expected.filter(recipe => recipe.outfit.shortSleeveColor === `owned-${manifest.garment.id}`).length, 5);
+    assert(!expected.some(recipe => ['white', 'sand', 'red', 'olive', 'grey'].includes(recipe.outfit.shortSleeveColor)));
+  }
+});
+test('markup and executable request fields are rejected, not inserted into browser HTML', () => {
+  const markup = copy(); markup.garment.name = '<script>alert(1)</script>';
+  assert.throws(() => validateManifest(markup, owned), /public-safe/);
+  const command = copy(); command.run = 'arbitrary script';
+  assert.throws(() => validateManifest(command, owned), /manifest fields/);
+  const unknown = copy(); unknown.compositions['unrelated--outfit'] = Object.values(unknown.compositions)[0];
+  assert.throws(() => validateManifest(unknown, owned), /composition/);
+});

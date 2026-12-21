@@ -1,3 +1,4 @@
+import { wardrobeCounts } from '../wardrobe-counts';
 import { readFile } from 'node:fs/promises';
 import { expect, test } from '@playwright/test';
 import { bounds, choosePieces, click, enter, openStyle, screen, setTheme } from './viewport-helpers';
@@ -216,10 +217,10 @@ test('the garment rail includes unpictured combinations and keeps the selected e
   await page.locator('.panel-tabs [data-panel=preview]').click();
   await page.locator('#looks-garment').selectOption('deep-charcoal-cargos');
   const list = page.locator('#garment-looks-list');
-  await expect(list.locator('[data-garment-look]')).toHaveCount(66);
-  await expect(list.locator('.outfit-board')).toHaveCount(66);
+  await expect(list.locator('[data-garment-look]')).toHaveCount(wardrobeCounts.trouserLooks);
+  await expect(list.locator('.outfit-board')).toHaveCount(wardrobeCounts.trouserLooks);
   await expect(list.locator('img:not([src*="/garments/"])')).toHaveCount(0);
-  await expect(page.locator('#garment-looks-count')).toHaveText('66 looks / 0 with editorials');
+  await expect(page.locator('#garment-looks-count')).toHaveText(`${wardrobeCounts.trouserLooks} looks / 0 with editorials`);
   const look = list.locator('[data-garment-look="brown-waffle--deep-charcoal-cargos--untucked"]');
   await look.scrollIntoViewIfNeeded(); await look.click();
   await expect(look).toHaveAttribute('aria-pressed', 'true');
@@ -269,7 +270,7 @@ for (const width of [390, 700]) {
 test('Collection shows garments without models while outfit editorials keep their model photographs', async ({ page }) => {
   await page.goto('./'); await enter(page);
   const garments = page.locator('#garments .garment-card img');
-  await expect(garments).toHaveCount(21);
+  await expect(garments).toHaveCount(wardrobeCounts.garments);
   await garments.evaluateAll(images => images.forEach(image => { (image as HTMLImageElement).loading = 'eager'; }));
   for (const image of await garments.all()) {
     await expect(image).toHaveAttribute('src', /\/editorial\/garments\/outlined\/[a-z-]+\.webp\?v=[a-f0-9]{12}$/);
