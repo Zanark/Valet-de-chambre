@@ -5,13 +5,15 @@ It preserves the actual brief, attempts, failures, decisions and limits as a
 readable project story for later video-script research.
 
 Canonical editable input: [manuscript.json](manuscript.json).
-The current source is **v105-two-colours-and-an-old-assumption**, with122 scenes.
-The newest scene adds smooth pink/navy full sleeves and the owner's oversized
-correction, without rewriting old request archives or inventing regraded points.
-It preserves the ambiguous draft hem wording and obsolete score-label test
-that were corrected before qualification. All121 preceding scenes and frozen
-editions remain unchanged. The source cutoff is before the new batch trigger;
-hosted and public outcomes remain separate.
+The current source is **v106-a-shacket-needs-its-own-name**, with123 scenes.
+The newest scene introduces genuine navy corduroy outerwear, forty open
+arrangements and the autumn park coffee style. It preserves research retrieval
+limits, actual mask corrections, the inverse-category partner defect and
+missing thumbnail revision caught by actual integration. All122 preceding
+scenes and frozen editions remain unchanged. The phone filter/gallery and
+outer-removal identity corrections lead to actual29-garment local qualification:
+build,108 domains and14 scoped browser cases. The original clock includes all
+five attempts. Request push and hosted/public outcomes have separate receipts.
 
 The preceding milestone remains part of that preserved history:
 The Actions experiment takes a reviewed public-safe package rather than

@@ -37,10 +37,10 @@ const list = (v: unknown, max: number, check: (v: unknown) => boolean): boolean 
 const supportedGarments = [...wardrobe, ...historicalGarments];
 const garmentId = (v: unknown): v is string => supportedGarments.some(g => g.id === v);
 const pairKeys = new Set(outfitCombinations().map(outfitKey));
-// Historical base capsules stay valid; owned short hems can be retained explicitly.
-const ownedPairKeys = new Set(outfitCombinations().filter(o => outfitMode(o) !== 'layered'
+// Historical base capsules stay valid; explicit owned shacket compositions retain all three pieces.
+const ownedPairKeys = new Set(outfitCombinations().filter(o => o.outerId || (outfitMode(o) !== 'layered'
   && o.topId !== 'reference-short-tee' && (!o.tuck || (outfitMode(o) === 'short' && o.tuck === 'tucked'))
-  && !o.shortSleeveColor).map(outfitKey));
+  && !o.shortSleeveColor)).map(outfitKey));
 const hex = (v: unknown): v is string => typeof v === 'string' && /^#[\da-f]{6}$/i.test(v);
 export const photoData = (v: unknown): v is string => typeof v === 'string' && v.length <= 900_000
   && /^data:image\/(?:jpeg|png|webp);base64,[A-Za-z0-9+/]+={0,2}$/.test(v);
@@ -74,7 +74,7 @@ export function validateLife(value: unknown): LifeState {
       && v.outfits.length > 0 && v.outfits.length <= Number(v.requested)
       && new Set(v.outfits.filter(validOutfit).map(outfitKey)).size <= Number(v.possible)
       && v.outfits.every(o => validOutfit(o) && o.shortSleeveColor === undefined && ownedPairKeys.has(outfitKey(o))
-        && Array.isArray(v.garments) && v.garments.includes(o.topId) && v.garments.includes(o.bottomId)))) {
+        && Array.isArray(v.garments) && outfitGarmentIds(o).every(id => (v.garments as unknown[]).includes(id))))) {
     throw new Error('Private wardrobe data is invalid or from an unsupported version. Existing data was not replaced.');
   }
   const state = value as LifeState;
@@ -165,8 +165,8 @@ export function recordTodayPick(state: LifeState, date: string, look: Outfit): v
 }
 
 export function available(state: LifeState, mood: Mood = 'all'): Recommendation[] {
-  return recommendations(mood).filter(l => !state.laundry.includes(l.topId)
-    && !state.laundry.includes(l.bottomId) && !state.blocked.includes(outfitKey(l)));
+  return recommendations(mood).filter(l => outfitGarmentIds(l).every(id => !state.laundry.includes(id))
+    && !state.blocked.includes(outfitKey(l)));
 }
 export function dailyLooks(state: LifeState, date: string, mood: Mood, avoidLast: boolean): Recommendation[] {
   if (!validDate(date)) throw new Error('Choose a valid date.');
@@ -254,14 +254,16 @@ export function buildCapsule(state: LifeState, options: CapsuleOptions): { garme
   return best;
 }
 
-export function assessPurchase(category: Garment['category'], color: string, model: string): {
+export function assessPurchase(category: 'top' | 'bottom', color: string, model: string): {
   duplicates: Garment[]; partners: Garment[]; verdict: string;
 } {
+  if (category !== 'top' && category !== 'bottom') throw new Error('Purchase comparison supports only tops and bottoms.');
   rgb(color);
   const duplicates = wardrobe.filter(g => g.category === category && g.model === model && distance(g.color, color) < 40);
   return {
     duplicates,
-    partners: wardrobe.filter(g => g.category !== category),
+    partners: wardrobe.filter(g => (category === 'top' && g.category === 'bottom')
+      || (category === 'bottom' && g.category === 'top')),
     verdict: duplicates.length
       ? 'Probably skip: a similar colour and cut is already owned. A replacement need could change that decision.'
       : 'Consider, not a buy instruction: this colour/cut differs from the closest owned pieces. Verify fabric, comfort and a real need first.',

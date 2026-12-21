@@ -17,7 +17,8 @@ export function photoTemplateFor(recipe: OutfitVariant): PhotoBase {
   const top = getGarment(recipe.garmentIds[0]);
   const bottom = getGarment(recipe.garmentIds[recipe.garmentIds.length - 1]);
   const hem = recipe.hem === 'untucked' ? 'untucked' : 'tucked';
-  const family = recipe.mode === 'layered' ? (top.neckline === 'henley' ? 'skater-henley' : 'skater')
+  const shacket = recipe.garmentIds.length === 3 && getGarment(recipe.garmentIds[1]).model === 'shacket';
+  const family = shacket ? 'shacket' : recipe.mode === 'layered' ? (top.neckline === 'henley' ? 'skater-henley' : 'skater')
     : `${top.model === 'short-sleeve' ? 'half' : top.neckline === 'henley' ? 'henley' : 'full'}-${hem}`;
   const base = templates[`${family}-${bottom.model === 'jeans' ? 'jeans' : 'cargo'}`];
   if (!base) throw new Error('No registered photographic base for this style.');

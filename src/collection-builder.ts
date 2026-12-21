@@ -10,7 +10,10 @@ export function selectedGarments(ids: readonly string[]): Garment[] {
     const garment = wardrobe.find(item => item.id === id);
     if (!garment) throw new Error(`Not an owned collection piece: ${id}`);
     return garment;
-  }).sort((a, b) => Number(a.category === 'bottom') - Number(b.category === 'bottom'));
+  }).sort((a, b) => {
+    const order = { top: 0, outerwear: 1, bottom: 2 };
+    return order[a.category] - order[b.category];
+  });
 }
 
 export function ownedPieces(outfit: Outfit): string[] {
@@ -28,7 +31,7 @@ export function garmentLooks(id: string): Outfit[] {
 export function matchCollection(ids: readonly string[], current?: Outfit): Outfit | undefined {
   const pieces = selectedGarments(ids);
   if (pieces.length < 2 || pieces.filter(item => item.category === 'bottom').length !== 1) return undefined;
-  const matches = outfitCombinations().filter(outfit => !outfitUsesReference(outfit) && hasOutfitArtwork(outfit)
+  const matches = outfitCombinations().filter(outfit => !outfitUsesReference(outfit) && (hasOutfitArtwork(outfit) || outfit.outerId)
     && outfitGarmentIds(outfit).length === pieces.length
     && outfitGarmentIds(outfit).every(id => ids.includes(id)));
   if (current) {
@@ -57,6 +60,8 @@ export function combinationRequest(ids: readonly string[], sourceSite: string, e
       garmentIds: pieces.map(item => item.id),
       status: match ? 'catalogued' : 'missing',
       matchedOutfitKey: match ? outfitKey(match) : null,
+      ...(styling?.outerId ? { outerId: styling.outerId, requestedOutfitKey: outfitKey(styling),
+        outerStyling: 'Open and untucked; smooth crew-neck inner tucked.' } : {}),
       requestedHem: styling ? outfitTuck(styling) : 'unspecified',
       layerOrder: styling ? outfitGarmentIds(styling).filter(id => id !== styling.bottomId) : 'unspecified',
       pieces: pieces.map(garment => {

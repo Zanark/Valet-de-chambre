@@ -1,4 +1,4 @@
-import { getGarment, outfitMode, outfitUsesReference, wardrobe, type Outfit } from './wardrobe';
+import { getGarment, outfitMode, outfitUsesReference, shacketInners, shacketOuters, validOutfit, wardrobe, type Outfit } from './wardrobe';
 
 export type GalleryOuter = 'charcoal' | 'light-olive' | 'cloud-white' | 'warm-sand' | 'navy-blue' | `owned-${string}`;
 export type TrouserKind = 'cargo' | 'jeans';
@@ -25,6 +25,7 @@ export function halfSleeveColours() {
 }
 
 function shirtsFor(outfit: Outfit) {
+  if (outfit.outerId) return shacketInners();
   const top = getGarment(outfit.topId);
   return wardrobe.filter(garment => garment.category === 'top' && garment.model === top.model
     && (outfit.layered || top.model !== 'long-sleeve'
@@ -73,6 +74,16 @@ export const fashionDirections: FashionDirection[] = [
     plannedVariants: [
       { id: 'cargo-joggers', name: 'Cargo jogger variant', note: 'Thick everyday fabric, not military or tactical styling. No owned pair, colour or garment reference has been supplied yet.' },
     ] },
+  ...shacketOuters().slice(0, 1).map(outer => ({
+    id: 'autumn-shacket', name: 'Autumn shacket',
+    note: 'A smooth full-sleeve crew inner, tucked beneath an open untucked corduroy shacket. This first style excludes other inner constructions; it does not declare them universally incompatible.',
+    overviewOutfit: { topId: 'white-tee', bottomId: 'blue-jeans', outerId: outer.id },
+    overviewArt: { name: 'styles/shacket-autumn-coffee', alt: 'Style preview: a fictional adult Indian male walking and drinking coffee in a cold autumn park, wearing an open navy corduroy shacket over a tucked white smooth full-sleeve crew and wide washed-blue jeans. Coffee and accessories are styling props, not owned inventory. Reused style preview, not a dedicated outfit editorial.' },
+    variants: [
+      { id: 'shacket-cargo', name: 'Cargo variant', outfit: { topId: 'white-tee', bottomId: 'black-cargos', outerId: outer.id } },
+      { id: 'shacket-denim', name: 'Denim variant', outfit: { topId: 'white-tee', bottomId: 'blue-jeans', outerId: outer.id } },
+    ],
+  })),
 ];
 
 export function fashionOutfit(variant: FashionVariant, untucked: boolean, outer: GalleryOuter = 'charcoal', bottomId = variant.outfit.bottomId, shirtId?: string): Outfit {
@@ -83,6 +94,10 @@ export function fashionOutfit(variant: FashionVariant, untucked: boolean, outer:
     throw new Error('Choose an owned shirt in the card\'s sleeve type and neckline.');
   }
   const outfit = { ...variant.outfit, topId: shirtId ?? variant.outfit.topId, bottomId };
+  if (outfit.outerId) {
+    if (!validOutfit(outfit)) throw new Error('Choose an owned smooth crew inner and supported trousers for the open shacket style.');
+    return outfit;
+  }
   if (outfit.layered && outer === 'cloud-white') {
     return trouserKind(bottomId) === 'jeans'
       ? { topId: 'lilac-tee', bottomId, layered: true, shortSleeveColor: 'cloud-white' }

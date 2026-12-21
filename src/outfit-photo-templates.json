@@ -162,5 +162,25 @@
     },
     "limits": "Reused historical fictional model; masked colour approximation. Base fabric, pose and geometry are retained, not an exact garment or fit prediction.",
     "smoothHenleyTopMask": "editorial/template-masks/skater-henley-cargo-black-henley-top.png"
+  },
+  "shacket-jeans": {
+    "family": "shacket",
+    "photo": "editorial/template-photos/shacket-jeans.webp",
+    "sha256": "9422ecb55395175a46bfd13eb32e75ce44985abacdc2b579888d6ed6523ee0e0",
+    "masks": {
+      "top": "editorial/template-masks/shacket-jeans-top.png",
+      "bottom": "editorial/template-masks/shacket-jeans-bottom.png"
+    },
+    "limits": "New reusable fictional-adult autumn park coffee style photograph. Open navy corduroy outer remains unmasked; only smooth tucked inner centre and trousers are recoloured. Corduroy, pose, face, coffee and park are retained. The oversized cut, garment lengths, cargo/denim construction, colour and layer clearance are approximate, not personal fit or a dedicated exact-outfit editorial. Side background is reflected to preserve the complete head and shoes in the3:4 preview."
+  },
+  "shacket-cargo": {
+    "family": "shacket",
+    "photo": "editorial/template-photos/shacket-cargo.webp",
+    "sha256": "4e70a9f48ebf55560ad76fb298d3b8da5202bfa5c4d8109fab7b55bfff07b5ed",
+    "masks": {
+      "top": "editorial/template-masks/shacket-cargo-top.png",
+      "bottom": "editorial/template-masks/shacket-cargo-bottom.png"
+    },
+    "limits": "New reusable fictional-adult autumn park coffee style photograph. Open navy corduroy outer remains unmasked; only smooth tucked inner centre and trousers are recoloured. Corduroy, pose, face, coffee and park are retained. The oversized cut, garment lengths, cargo/denim construction, colour and layer clearance are approximate, not personal fit or a dedicated exact-outfit editorial. Side background is reflected to preserve the complete head and shoes in the3:4 preview."
   }
 }

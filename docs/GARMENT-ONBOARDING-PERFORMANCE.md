@@ -1,5 +1,52 @@
 # Garment onboarding: measured performance
 
+## A new construction: navy corduroy shacket
+
+Original request: **2026-12-22T00:31:46.403+05:30**. This changes the garment
+category, canonical layer identity, interface and reusable photographic bases;
+it is not a colour-only throughput sample. Three bounded tasks handle domain,
+UI and40 individual assessment drafts while product/mask work proceeds.
+
+All40 final palette previews, three product editions and four mask overlays
+are reviewed on complete sheets. A native olive-cargo inspection exposes
+uncoloured leg strips; corrected boundaries and the inner waist edge are
+reviewed before four output hashes reproduce. Failed masks remain part of
+elapsed time. No unrelated wallpaper/native optical audit is added.
+
+The actual29-garment isolated preflight at01:00-01:01 passes106/108 domains.
+A legacy inverse-category partner helper incorrectly treats new outerwear as
+a bottom; fix its implementation. The old eight-photo-family assertion gains
+the legitimate ninth family without changing garments. The next invocation
+passes108 domains and the storage/raster environment case, then rejects the
+unrevisioned thumbnail. Adding its real source hash preserves that assertion.
+The third attempt passes the desktop40-preview/export route but the new
+fourth Collection category is obstructed at390px; its180-second click timeout
+and failed attempt remain on the request clock. No increased timeout or forced
+click is accepted as a correction.
+
+Correcting phone Collection visibility and the collapsed Combine gallery lets
+both desktop and phone exact-preview routes pass on the fourth attempt.
+The dedicated identity journey then stops on a separate boundary: removing
+the shacket updates the garment board while the main personal-rating button
+still identifies the three-piece look. Tracing confirms an invalid plain-long
+identity, not an intentional draft/application distinction. Both removal paths
+now restore the valid tucked base; `wear()` validates before changing UI state.
+The existing application semantics and assertions remain intact. The failed
+attempt stays on the clock.
+
+Twenty-two package/publication/runner guards pass. Final corrected local
+completion, request publication, Actions initiation and optional public review
+are separate endpoints below; no overlapping task durations are summed.
+
+The fifth actual29-garment scoped invocation passes the build,108 domains,
+one environment case,12 inventory/exact-garment cases and one automatic-tools
+case at **2026-12-22T01:28:43.249000+05:30**. Original request-to-local-ready:
+**3416.846 seconds =56m56.846s**, including the new construction, image/mask
+work and every failed attempt. This is
+not a colour-only route comparison, hosted deployment duration or a
+ten-minute onboarding success. Request push/initiation and deferred hosted/
+public outcomes remain separate; no unchanged successful suite is repeated.
+
 ## Two smooth colours and an existing-cut correction
 
 The request begins at **2026-12-22T00:08:34.928+05:30**. Both native garment

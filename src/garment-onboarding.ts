@@ -1,7 +1,7 @@
 import type { Garment, Outfit, Recommendation } from './wardrobe';
 
 export type OnboardedEntry = {
-  garment: Garment & { category: 'top' };
+  garment: Garment & { category: 'top' | 'outerwear' };
   compositions: Record<string, {
     recommendation: Omit<Recommendation, keyof Outfit>;
     assessment: {

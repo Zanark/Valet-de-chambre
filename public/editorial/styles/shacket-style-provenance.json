@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "reviewed": "2026-12-22",
+  "kind": "reusable fictional-adult style bases, not dedicated outfit editorials",
+  "productSourceSha256": "f556c159f0a4a0a16985d876073f11117297efc90089af004c9c36a825d79d29",
+  "productRequestSha256": "15a21a0a80a83b67c6d04d28b0357ff7ca5124a0dd756b8cf6eadceaaa6ecd1f",
+  "method": "Authorized reference-conditioned generation; references supplied only for shacket construction, not person identity. Cargo style base is a generated trouser-variant edit of the new denim style base. Native masters retained;3:4 adaptations preserve the full figure with narrow reflected side background. No AI lettering.",
+  "limits": "Generated garment/product approximations; no sizing inference from reference labels. Coffee, park, shoes and model are presentation, not owned inventory or weather requirements.",
+  "bases": [
+    {
+      "kind": "jeans",
+      "nativeSha256": "f2b3363af5e5fa6199e531c3c2456a9433e82c498ff4736a92f692ac9ec17ac5",
+      "photoSha256": "9422ecb55395175a46bfd13eb32e75ce44985abacdc2b579888d6ed6523ee0e0",
+      "masks": {
+        "top": "f5cc19d88b3949289d5fbfeef0eadae954e2838187e56292046bb8aee1ea5cbf",
+        "bottom": "6054ecb2deec1ec47859fa50734d8c4c1b9daeec4ad6b1b3525d8b6cc440c0fd"
+      }
+    },
+    {
+      "kind": "cargo",
+      "nativeSha256": "d1243789498b18635780f8f28bb961df9c535eb204223d358291612f2c8901c0",
+      "photoSha256": "4e70a9f48ebf55560ad76fb298d3b8da5202bfa5c4d8109fab7b55bfff07b5ed",
+      "masks": {
+        "top": "42652efa0ee8e8d4f66bd2a2514f166052d7e0feb0c6019041fbe75ec66ce9a1",
+        "bottom": "a05d567157f843f030e7c345f8af5e6c3cbe03ee449e6930f214af0b35d3f72f"
+      }
+    }
+  ]
+}

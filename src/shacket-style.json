@@ -1,0 +1,20 @@
+{
+  "outerId": "navy-corduroy-shacket",
+  "innerIds": [
+    "charcoal-tee",
+    "white-tee",
+    "sand-tee",
+    "lilac-tee",
+    "red-tee",
+    "light-blue-long-sleeve",
+    "baby-pink-long-sleeve",
+    "navy-blue-long-sleeve"
+  ],
+  "bottomIds": [
+    "blue-jeans",
+    "black-cargos",
+    "deep-charcoal-cargos",
+    "olive-cargos",
+    "light-grey-jeans"
+  ]
+}

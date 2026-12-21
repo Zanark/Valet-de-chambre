@@ -48,6 +48,17 @@ export function inventory(base = root) {
 export function recipes(garment, owned) {
   const all = [...owned.filter(item => item.id !== garment.id), garment];
   const bottoms = all.filter(item => item.category === 'bottom');
+  const shacketStyle = read(join(root, 'src/shacket-style.json'));
+  const shacketBottoms = bottoms.filter(bottom => shacketStyle.bottomIds.includes(bottom.id)
+    && ['jeans', 'cargo'].includes(bottom.model));
+  if (garment.model === 'shacket') return shacketBottoms.flatMap(bottom =>
+    all.filter(inner => shacketStyle.innerIds.includes(inner.id) && inner.category === 'top'
+      && inner.model === 'long-sleeve' && !inner.texture && (inner.neckline ?? 'crew') === 'crew').map(inner => ({
+      key: `${inner.id}--${bottom.id}--outer-${garment.id}`,
+      outfit: { topId: inner.id, bottomId: bottom.id, outerId: garment.id },
+      hem: null, template: `shacket-${bottom.model === 'jeans' ? 'jeans' : 'cargo'}`,
+      garmentIds: [inner.id, garment.id, bottom.id], smoothHenley: false,
+    })));
   const looks = [];
   for (const bottom of bottoms) {
     looks.push({ topId: garment.id, bottomId: bottom.id }, {
@@ -65,17 +76,25 @@ export function recipes(garment, owned) {
       }
     }
   }
+  if (garment.model === 'long-sleeve' && shacketStyle.innerIds.includes(garment.id)
+    && !garment.texture && (garment.neckline ?? 'crew') === 'crew') {
+    for (const outer of all.filter(item => item.category === 'outerwear' && item.model === 'shacket')) {
+      for (const bottom of shacketBottoms) {
+        looks.push({ topId: garment.id, bottomId: bottom.id, outerId: outer.id });
+      }
+    }
+  }
   return looks.map(outfit => {
     const top = all.find(item => item.id === outfit.topId);
     const bottom = all.find(item => item.id === outfit.bottomId);
-    const layered = outfit.layered === true;
+    const layered = outfit.layered === true || outfit.outerId !== undefined;
     const hem = layered ? null : outfit.tuck ?? (top.model === 'short-sleeve' ? 'untucked' : 'tucked');
-    const suffix = layered ? outfit.shortSleeveColor ?? 'reference' : outfit.tuck ? outfit.tuck : '';
+    const suffix = outfit.outerId ? `outer-${outfit.outerId}` : layered ? outfit.shortSleeveColor ?? 'reference' : outfit.tuck ? outfit.tuck : '';
     const key = `${top.id}--${bottom.id}${suffix ? `--${suffix}` : ''}`;
-    const family = layered ? top.neckline === 'henley' ? 'skater-henley' : 'skater'
+    const family = outfit.outerId ? 'shacket' : layered ? top.neckline === 'henley' ? 'skater-henley' : 'skater'
       : `${top.model === 'short-sleeve' ? 'half' : top.neckline === 'henley' ? 'henley' : 'full'}-${hem}`;
-    const outerId = layered ? ({ charcoal: 'charcoal-half-sleeve', 'warm-sand': 'sand-half-sleeve', 'navy-blue': 'navy-half-sleeve' }[outfit.shortSleeveColor ?? 'charcoal']
-      ?? outfit.shortSleeveColor.slice('owned-'.length)) : undefined;
+    const outerId = outfit.outerId ?? (layered ? ({ charcoal: 'charcoal-half-sleeve', 'warm-sand': 'sand-half-sleeve', 'navy-blue': 'navy-half-sleeve' }[outfit.shortSleeveColor ?? 'charcoal']
+      ?? outfit.shortSleeveColor.slice('owned-'.length)) : undefined);
     return { key, outfit, hem, template: `${family}-${bottom.model === 'jeans' ? 'jeans' : 'cargo'}`,
       garmentIds: [top.id, ...(outerId ? [outerId] : []), bottom.id], smoothHenley: top.neckline === 'henley' && !top.texture };
   });
@@ -85,10 +104,14 @@ export function validateManifest(manifest, owned) {
   if (manifest.schemaVersion !== 1 || !['add', 'verify-existing'].includes(manifest.mode) || manifest.publicSafe !== true) fail('An explicit v1 public-safe add or verify-existing request is required.');
   fields(manifest.garment, ['id', 'name', 'category', 'color', 'family', 'detail', 'size', 'model', 'texture', 'neckline'], 'garment');
   const garment = manifest.garment;
-  if (!idPattern.test(garment.id) || garment.category !== 'top' || !['long-sleeve', 'short-sleeve'].includes(garment.model)
+  const shacket = garment.model === 'shacket';
+  if (!idPattern.test(garment.id) || (shacket
+    ? garment.category !== 'outerwear' || garment.id !== 'navy-corduroy-shacket' || garment.family !== 'navy' || garment.color !== '#161827'
+      || garment.texture !== 'corduroy' || garment.neckline !== 'spread'
+    : garment.category !== 'top' || !['long-sleeve', 'short-sleeve'].includes(garment.model))
     || !/^#[a-f0-9]{6}$/i.test(garment.color) || !['charcoal', 'white', 'sand', 'lilac', 'red', 'pink', 'brown', 'olive', 'grey', 'navy', 'blue', 'denim', 'black', 'maroon', 'green'].includes(garment.family)
-    || (garment.texture !== undefined && !['waffle', 'vertical-rib'].includes(garment.texture))
-    || (garment.neckline !== undefined && !['crew', 'henley'].includes(garment.neckline))
+    || (!shacket && garment.texture !== undefined && !['waffle', 'vertical-rib'].includes(garment.texture))
+    || (!shacket && garment.neckline !== undefined && !['crew', 'henley'].includes(garment.neckline))
     || (garment.model === 'short-sleeve' && garment.neckline === 'henley')) fail('Unsupported garment construction/palette. Never disguise a new garment type as an existing one.');
   for (const key of ['name', 'detail']) text(garment[key], key);
   if (garment.size !== null) text(garment.size, 'explicitly confirmed size');
@@ -171,7 +194,7 @@ function preparedEntries(directory) {
 export function validateBatch(packages) {
   const constructions = new Set(packages.filter(entry => !entry.registered && entry.manifest.mode === 'add')
     .map(entry => entry.manifest.garment.model));
-  if (constructions.size > 1) fail('New long- and short-sleeve garments require separate runs so their cross-layer assessments can be reviewed against the updated inventory.');
+  if (constructions.size > 1) fail('New garment constructions require separate runs so their cross-layer assessments can be reviewed against the updated inventory.');
 }
 export function integrate(directory) {
   const packages = preparedEntries(directory);

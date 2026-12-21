@@ -4,7 +4,7 @@ import { downloadJson } from './private-store';
 import type { Preferences } from './storage';
 import { outfitImageCoverage } from './outfit-image-coverage';
 import { combinationRating, garmentCombinationKey, outfitCatalogue } from './outfit-catalogue';
-import { describeOutfit, hasOutfitArtwork, outfitCombinations, outfitKey, outfitLabel, outfitMode, wardrobe } from './wardrobe';
+import { describeOutfit, hasOutfitArtwork, outfitCombinations, outfitGarmentIds, outfitKey, outfitLabel, outfitMode, wardrobe } from './wardrobe';
 
 export type PreferenceExportInput = {
   preferences: Preferences;
@@ -69,7 +69,7 @@ export function preferenceExport(input: PreferenceExportInput, includePhotos = f
     outfitChoices: outfitCombinations().map(outfit => {
       const key = outfitKey(outfit), recommendation = describeOutfit(outfit);
       return {
-        key, outfit, label: outfitLabel(outfit), mode: outfitMode(outfit), artworkAvailable: hasOutfitArtwork(outfit),
+        key, outfit, garmentIds: outfitGarmentIds(outfit), label: outfitLabel(outfit), mode: outfitMode(outfit), artworkAvailable: hasOutfitArtwork(outfit),
         saved: saved.has(key),
         personalRating: privateData.ratings[key] ?? null,
         combinationKey: garmentCombinationKey(outfit),

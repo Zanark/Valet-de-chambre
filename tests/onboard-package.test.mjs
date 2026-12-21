@@ -7,6 +7,42 @@ const manifest = JSON.parse(readFileSync(new URL('../onboarding/requests/deep-bl
 const registered = new Set(JSON.parse(readFileSync(new URL('../onboarding/registry.json', import.meta.url), 'utf8')).entries.map(entry => entry.garment.id));
 const owned = inventory().filter(item => !registered.has(item.id) && item.id !== manifest.garment.id);
 const copy = () => structuredClone(manifest);
+const shacket = {
+  id: 'navy-corduroy-shacket', name: 'Navy corduroy shacket', category: 'outerwear',
+  color: '#161827', family: 'navy', model: 'shacket', texture: 'corduroy', neckline: 'spread',
+  detail: 'Open oversized corduroy outer with two flap pockets. Size and fit unknown.', size: null,
+};
+
+test('shacket recipes preserve explicit outer order and exclude joggers, ribs and Henleys', () => {
+  const current = inventory().filter(item => item.id !== shacket.id);
+  const partners = [...current, { ...current.find(item => item.model === 'cargo'), id: 'test-joggers', model: 'jogger' }];
+  const expected = recipes(shacket, partners);
+  assert.equal(expected.length, 40);
+  assert.equal(new Set(expected.map(recipe => recipe.key)).size, 40);
+  assert(expected.every(recipe => recipe.outfit.outerId === shacket.id && recipe.hem === null
+    && recipe.garmentIds[1] === shacket.id && recipe.template.startsWith('shacket-')
+    && recipe.key.endsWith(`--outer-${shacket.id}`)));
+  assert(!expected.some(recipe => recipe.garmentIds.includes('test-joggers')
+    || /henley|ribbed/.test(recipe.garmentIds[0])));
+  const inner = current.find(item => item.id === 'white-tee');
+  const reverse = recipes(inner, [...current.filter(item => item.id !== inner.id), shacket]);
+  assert.equal(reverse.filter(recipe => recipe.outfit.outerId === shacket.id).length, 5);
+  assert.equal(new Set(reverse.map(recipe => recipe.key)).size, reverse.length);
+});
+
+test('shacket admission requires the qualified navy corduroy spread-collar construction', () => {
+  const current = inventory().filter(item => item.id !== shacket.id);
+  const value = copy();
+  value.garment = shacket;
+  value.product.path = `onboarding/requests/${shacket.id}/product.png`;
+  value.compositions = Object.fromEntries(recipes(shacket, current).map(recipe =>
+    [recipe.key, structuredClone(Object.values(manifest.compositions)[0])]));
+  assert.equal(validateManifest(value, current).length, 40);
+  for (const change of [{ category: 'top' }, { texture: 'vertical-rib' }, { neckline: 'crew' },
+    { id: 'red-shacket', color: '#aa2233' }, { color: '#aa2233' }]) {
+    assert.throws(() => validateManifest({ ...value, garment: { ...shacket, ...change } }, current), /Unsupported/);
+  }
+});
 
 test('mixed new sleeve constructions fail before integration instead of omitting cross-layer reviews', () => {
   const short = { manifest };

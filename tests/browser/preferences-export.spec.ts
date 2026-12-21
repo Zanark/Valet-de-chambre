@@ -1,4 +1,5 @@
 import { wardrobeCounts } from '../wardrobe-counts';
+import { fashionDirections } from '../../src/fashion';
 import { expect, test, type Page } from '@playwright/test';
 import { readFile } from 'node:fs/promises';
 import { initialLife, today, type LifeState } from '../../src/life';
@@ -98,7 +99,7 @@ test('one private handoff preserves exact ratings, saves, legacy collections, se
     supportedStyledCombinations: wardrobeCounts.supported, missingWithinApp: wardrobeCounts.missingSupported, requiresAppSupport: wardrobeCounts.prospective,
   });
   expect(result.imageCoverage.combinations).toHaveLength(wardrobeCounts.variants);
-  expect(result.imageCoverage.styleOverviewImages).toHaveLength(4);
+  expect(result.imageCoverage.styleOverviewImages).toHaveLength(fashionDirections.length);
   expect(result.imageCoverage.styleOverviewImages).toEqual(expect.arrayContaining([
     expect.objectContaining({
       styleId: 'grunge',

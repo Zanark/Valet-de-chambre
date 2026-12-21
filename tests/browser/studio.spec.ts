@@ -1,4 +1,5 @@
 import { wardrobeCounts } from '../wardrobe-counts';
+import { fashionDirections } from '../../src/fashion';
 import { expect, test } from '@playwright/test';
 import { bounds, choosePieces, click, enter, openOptions, openStyle, screen, setTheme } from './viewport-helpers';
 
@@ -189,7 +190,7 @@ test('Combine is one wheel and keyboard-scrollable gallery with aligned portrait
     await page.setViewportSize({ width, height });
     await page.locator('.panel-tabs [data-panel=combinations]').click();
     const gallery = page.getByRole('region', { name: 'Scrollable style gallery' });
-    await expect(gallery.locator('.style-overview')).toHaveCount(4);
+    await expect(gallery.locator('.style-overview')).toHaveCount(fashionDirections.length);
     await expect(gallery.locator('[data-screen]')).toHaveCount(0);
     await openStyle(page, 'minimal');
     await expect(page.locator('.combinations .screen-pager')).toHaveCount(0);
@@ -350,7 +351,7 @@ test('style-heading hem toggles change only their own cards and preserve exact s
   await expect(half.locator('img')).toHaveAttribute('src', /editorial\/charcoal-half-sleeve--blue-jeans--untucked/);
   await expect(page.locator('#look-photo img')).toHaveAttribute('src', /brand\/v1\/white-tee--black-cargos--untucked/);
   expect(await skater.locator('img').evaluateAll(images => images.map(image => image.getAttribute('src')))).toEqual(skaterImages);
-  await expect(page.locator('.style-overview')).toHaveCount(4);
+  await expect(page.locator('.style-overview')).toHaveCount(fashionDirections.length);
   await expect(page.locator('.style-card button')).toHaveCount(0);
   for (const viewport of [{ width: 320, height: 640 }, { width: 844, height: 390 }]) {
     await page.setViewportSize(viewport);

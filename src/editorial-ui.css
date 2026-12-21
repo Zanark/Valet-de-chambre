@@ -107,6 +107,10 @@
   column-gap: var(--editorial-gap);
 }
 
+.editorial-ui .workspace[data-panel=preview] > .wardrobe {
+  display: none;
+}
+
 .editorial-ui .panel-tabs {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -521,6 +525,46 @@
 #app.editorial-ui .search input { padding-block: 10px; }
 #app.editorial-ui .filters { flex-wrap: wrap; gap: 8px 20px; }
 #app.editorial-ui .filters button { padding: 10px 2px; }
+.editorial-ui .combine-outer-control {
+  display: grid;
+  flex: 0 0 100%;
+  gap: 6px;
+  min-width: 0;
+  width: 100%;
+  padding: 10px 0;
+  font-size: .8rem;
+}
+.editorial-ui .combine-outer-control select {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+}
+.editorial-ui .combine-outer-control small,
+.editorial-ui .shacket-layer-note {
+  margin: 0;
+  font-size: .72rem;
+  line-height: 1.5;
+}
+.editorial-ui :is(#look-photo, #random-photo) > .outfit-template {
+  position: relative;
+  height: 100%;
+  padding: 0;
+  border-radius: 0;
+  background: none;
+}
+.editorial-ui :is(#look-photo, #random-photo) > .outfit-template canvas {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  min-height: 0;
+  aspect-ratio: auto;
+}
+.editorial-ui :is(#look-photo, #random-photo) > .outfit-template .template-label {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 8px;
+  background: var(--glass-card);
+}
 
 .editorial-ui :is(.lock-option, .tool-check) {
   min-height: var(--editorial-control-height);

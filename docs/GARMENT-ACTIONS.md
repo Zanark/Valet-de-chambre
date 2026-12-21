@@ -22,12 +22,22 @@ Read the current implementation before execution:
 - `.github\workflows\onboard-garment.yml`: trusted-main plan, parallel Windows
   prepare, single validate/freeze, source publisher and direct Pages deployment.
 
-Only explicitly owned, known `category: top` constructions are supported:
+Explicitly owned, known `category: top` constructions are supported:
 `long-sleeve`/`short-sleeve`, optional `waffle`/`vertical-rib` texture and
 `crew`/`henley` neckline (no short-sleeve henley), within the validator's known
 palette. Matching enum values do not make arbitrary new geometry or cut
 faithfully represented. New bottoms, jackets or other unsupported construction
 need separate implementation authority, not relabelling.
+
+The separately implemented navy shacket is a narrow outerwear exception:
+`navy-corduroy-shacket`, `#161827`, `model: shacket`, `texture: corduroy`,
+`neckline: spread`. Shared `src/shacket-style.json` fixes eight smooth crew
+inners and five owned denim/cargo bottoms. Forty open/untucked outer
+arrangements retain a tucked inner and actual `outerId`; no skater colour
+alias or second hem is created. The two shacket photo bases preserve the
+navy corduroy unmasked, so another colour or cut is deliberately rejected
+until its own photographic support is qualified.
+[Styling evidence and limits](SHACKET-STYLING.md) explain the scope.
 
 **Never promise an arbitrary mixed long+short batch.** The planner/integrator
 rejects new long- and short-sleeve additions together. Complete one run, update

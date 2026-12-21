@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
+import { fashionDirections } from '../../src/fashion';
 import { readFile } from 'node:fs/promises';
 import { bounds, click, enter, openOptions, openStyle, screen, select, tool } from './viewport-helpers';
 import { restoreLegacyOutfit } from './private-fixtures';
@@ -29,7 +30,7 @@ test('Skater olive previews preserve charcoal and keep exact scores, saves and r
     await expect(card.locator('img')).toHaveAttribute('src', /--light-olive.webp/);
   }
   await expect(page.locator('#look-photo img')).toHaveAttribute('src', original!);
-  await expect(page.locator('.style-overview')).toHaveCount(4);
+  await expect(page.locator('.style-overview')).toHaveCount(fashionDirections.length);
   await click(page, cargo);
   await expect(current(page)).toHaveAttribute('data-personal-rating', 'white-tee--black-cargos--light-olive');
   await expect(page.locator('#current-description')).toHaveText('Half sleeve over full sleeve.');

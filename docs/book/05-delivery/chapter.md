@@ -7,6 +7,71 @@ This release chapter connects build output, hosting and evidence. You should be
 able to release a small inventory change without publishing private references
 or mistaking a green local build for a public website.
 
+## An outer is an identity, not another shirt colour
+
+The first shacket changes the shape of the data, not merely its palette.
+Historical half-over-full layers store an outer colour token. A corduroy
+shirt jacket needs its own `outerwear` category, construction and actual
+`outerId`; pretending it is a short-sleeve crew would let the old validator
+pass while teaching every consumer the wrong garment. [S126]
+
+```mermaid
+flowchart TD
+  A[Owner shacket facts and explicit jogger exclusion] --> B[Shared eight-inner five-bottom scope]
+  B --> C[40 explicit ordered outerId recipes]
+  C --> D[Collection Combine Styles and private identities]
+  C --> E[Authored v19 assessments and both exports]
+  F[Two autumn photographic bases] --> G[Mask inner centre and trousers only]
+  G --> H[Retain navy corduroy and all unmasked pixels]
+  D --> I[Actual integrated local qualification]
+  E --> I
+  H --> I
+  I --> J[Reviewed request push and nonblocking Actions]
+```
+
+Work through white crew, navy shacket and blue denim. The inner is tucked;
+the outer is open and untucked. Its key is
+`white-tee--blue-jeans--outer-navy-corduroy-shacket`, not a new spelling of
+the historical charcoal skater key. Eight selected smooth crews times five
+owned denim/cargo bottoms give40 arrangements, with no alias or second hem.
+The navy wales stay in the photograph rather than being painted over.
+The new coffee/park image is a reusable style preview, not40 dedicated
+editorials or evidence that two oversized sleeves physically fit together.
+
+Changed-condition retry: introduce outerwear into a helper that chooses
+partners with `category !== selectedCategory`. A top now acquires a jacket
+as though it were trousers. The real29-garment preflight catches this even
+when a smaller fixture passes. Preserve the old top/bottom partner boundary,
+not the accidental result; a growing union makes inverse classification unsafe.
+The same attempt finds an old eight-photo-family assertion: retain those
+families and add the genuinely supported shacket family, rather than altering
+the garment to keep the count.
+
+The interface has a similar boundary. Removing the jacket must restore a
+valid tucked long-sleeve outfit, not leave obsolete outer/hem flags behind.
+Otherwise the board can change before validation rejects the new identity,
+while the rating still names the old outfit. Validate before mutating view
+state, then check board, rating and exports together. The dedicated desktop
+and phone journeys exercise removal and re-addition; the complete scoped
+actual29-garment invocation passes108 domains and14 browser cases. This is
+local integration evidence, not the hosted publication or human acceptance.
+
+<a id="q5-shacket-colour"></a>
+**Q5-shacket-colour:** Can the next red shacket simply reuse these unmasked
+navy bases? [Attempt before reading.](#a5-shacket-colour)
+
+<a id="a5-shacket-colour"></a>
+**A5-shacket-colour:** No. These registered bases preserve navy corduroy.
+The Actions validator admits this exact navy construction deliberately;
+a new colour or cut needs new qualified photographic/mask support and its
+own exact judgments. A truthful fixed limitation is preferable to a general
+validator that silently renders the wrong outer.
+[Return to the question.](#q5-shacket-colour)
+
+See [the styling and source limits](../../SHACKET-STYLING.md) for what the
+research supports, the owner-specific jogger exclusion and the difference
+between a smooth-crew-led edit and a universal ban on other inner textures.
+
 ### Choose the workflow by the work it owns
 
 The Actions sidebar now names three different routes explicitly (S122):

@@ -1,4 +1,5 @@
 import { wardrobeCounts } from '../wardrobe-counts';
+import { fashionDirections } from '../../src/fashion';
 import { readFile } from 'node:fs/promises';
 import { expect, test } from '@playwright/test';
 import { bounds, choosePieces, click, enter, openStyle, screen, setTheme } from './viewport-helpers';
@@ -287,7 +288,7 @@ test('Collection shows garments without models while outfit editorials keep thei
   }
   await expect(page.locator('#look-photo img')).toHaveAttribute('src', /brand\/v1\/grey-ribbed--black-cargos--(?:tucked|untucked)\.webp/);
   await page.locator('.panel-tabs [data-panel=combinations]').click();
-  await expect(page.locator('.style-overview img')).toHaveCount(4);
+  await expect(page.locator('.style-overview img')).toHaveCount(fashionDirections.length);
   await expect(page.locator('[data-style-family=grunge] .style-overview img')).toHaveAttribute('src', /styles\/skater-flip-cargo-v2\.webp\?v=[a-f0-9]{12}$/);
   for (const [family, name, action] of [
     ['minimal', 'full-sleeve-flowers-denim', /holding a modest bouquet.*sparse flowers.*lilac full sleeves tucked into blue denim/],
@@ -372,8 +373,8 @@ test('trouser colours stay inside each family and type, with honest pending sele
   const denim = page.getByRole('combobox', { name: 'Oversized Half Sleeve denim colour', exact: true });
   const image = await page.locator('#look-photo img').getAttribute('src');
   await (await screen(page, cargo)).selectOption('olive-cargos');
-  await expect(page.locator('.style-overview')).toHaveCount(4);
-  await expect(page.locator('.style-card')).toHaveCount(8);
+  await expect(page.locator('.style-overview')).toHaveCount(fashionDirections.length);
+  await expect(page.locator('.style-card')).toHaveCount(fashionDirections.reduce((count, style) => count + style.variants.length, 0));
   await expect(page.locator('#look-photo img')).toHaveAttribute('src', image!);
   await expect(page.locator('[data-style=half-cargos]')).toContainText('Olive-green cargo trousers');
   await expect(page.locator('[data-style=half-cargos] .fashion-score')).toHaveAttribute('data-score-basis', 'owned');
@@ -401,7 +402,7 @@ test('trouser colours stay inside each family and type, with honest pending sele
   await expect(page.locator('#selected-look')).toContainText('Light-grey plain denim');
   await expect(page.locator('#look-photo img')).toHaveCount(0);
   await (await screen(page, cargo)).selectOption('deep-charcoal-cargos');
-  await expect(page.locator('.style-overview')).toHaveCount(4);
+  await expect(page.locator('.style-overview')).toHaveCount(fashionDirections.length);
   await expect(page.locator('[data-style=half-cargos]')).toContainText('Deep charcoal cargo trousers');
   await expect(page.locator('[data-style=half-cargos] [data-board-piece=deep-charcoal-cargos] img')).toHaveAttribute('src', /\/editorial\/garments\/outlined\/deep-charcoal-cargos\.webp\?v=[a-f0-9]{12}$/);
   await expect(page.locator('[data-style=half-cargos] .fashion-score')).toHaveAttribute('data-score-basis', 'owned');
@@ -455,7 +456,7 @@ test('one half-sleeve gallery changes shirt colour inside two type cards and kee
 test('one overview per style discloses variants by keyboard without selecting and keeps ribbed full sleeves together', async ({ page }) => {
   await page.goto('./'); await enter(page);
   await page.locator('.panel-tabs [data-panel=combinations]').click();
-  await expect(page.locator('.style-overview')).toHaveCount(4);
+  await expect(page.locator('.style-overview')).toHaveCount(fashionDirections.length);
   await expect(page.locator('.style-family[open]')).toHaveCount(0);
   await expect(page.locator('.style-card:visible')).toHaveCount(0);
   const original = await page.locator('#look-photo img').getAttribute('src');
@@ -468,7 +469,7 @@ test('one overview per style discloses variants by keyboard without selecting an
   await expect(shirt.locator('option')).toHaveCount(6);
   await shirt.selectOption('grey-ribbed');
   await expect(page.locator('#look-photo img')).toHaveAttribute('src', original!);
-  await expect(page.locator('.style-overview')).toHaveCount(4);
+  await expect(page.locator('.style-overview')).toHaveCount(fashionDirections.length);
   await click(page, full.getByRole('button', { name: 'Untucked', exact: true }));
   const cargo = full.locator('[data-style=minimal]');
   await expect(cargo).toContainText('Grey-white ribbed long sleeve');
@@ -485,7 +486,7 @@ test('one overview per style discloses variants by keyboard without selecting an
   await expect(page.locator('#look-photo img')).toHaveAttribute('src', /grey-ribbed--black-cargos--untucked/);
   await expect(shirt.locator('option[value=brown-waffle]')).toHaveCount(0);
   await expect(page.locator('[data-style-family=texture] .style-overview')).toHaveCount(1);
-  await expect(page.locator('.style-overview')).toHaveCount(4);
+  await expect(page.locator('.style-overview')).toHaveCount(fashionDirections.length);
   await page.reload(); await enter(page);
   await page.locator('.panel-tabs [data-panel=combinations]').click();
   await openStyle(page, 'minimal');
@@ -504,7 +505,7 @@ test('one overview per style discloses variants by keyboard without selecting an
   await expect(inner).toBeDisabled();
   await click(page, skater.getByRole('button', { name: 'Charcoal', exact: true }));
   await expect(inner).toHaveValue('grey-ribbed');
-  await expect(page.locator('.style-overview')).toHaveCount(4);
+  await expect(page.locator('.style-overview')).toHaveCount(fashionDirections.length);
   await click(page, skater.getByRole('button', { name: 'White over lilac / denim', exact: true }));
   await choosePieces(page, 'grey-ribbed', 'blue-jeans');
   await click(page, page.locator('[data-garment=charcoal-half-sleeve]'));

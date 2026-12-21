@@ -24,7 +24,7 @@ export function outfitBoard(recipe: OutfitBoardRecipe, photoFor: (id: string) =>
       const role = index === recipe.garmentIds.length - 1 ? 'Trousers' : recipe.hem === null ? index === 0 ? 'Inner' : 'Outer' : 'Top';
       return `<span class="board-piece" data-board-piece="${id}"><span class="board-piece-photo image-frame"><img src="${local ?? editorialAsset(garmentImageName(id))}" alt="${local ? 'Your local garment photograph' : 'Generated product approximation'}: ${garment.name}" loading="lazy" decoding="async" width="600" height="800"><span class="image-failure" hidden>Image unavailable: ${garment.name}. No substitute used.</span></span><span class="board-piece-role">${role}</span>${compact ? '' : `<strong>${garment.name}</strong>`}</span>`;
     }).join('')}
-    <span class="board-hem">${recipe.hem === null ? 'Inner tucked / outer untucked' : recipe.hem === 'tucked' ? 'Tucked styling' : 'Untucked styling'}</span>
+    <span class="board-hem">${recipe.outerId ? 'Inner tucked / outer open, untucked' : recipe.hem === null ? 'Inner tucked / outer untucked' : recipe.hem === 'tucked' ? 'Tucked styling' : 'Untucked styling'}</span>
   </span>`;
 }
 

@@ -8,11 +8,12 @@ Tasks:
 - [x] Record explicit ownership, smooth oversized crew construction and unknown new sizes.
 - [x] Correct the original five smooth crews and light blue to oversized, without changing ribbed/Henley construction or archived request hashes.
 - [x] Author every exact new hem/layer/trouser judgment; review products/previews and reproduce hashes.
-- [ ] Push the compatible request batch, capture Actions initiation and continue without watching.
+- [x] Push the compatible request batch, capture Actions initiation and continue without watching.
 - [ ] Review hosted/deployment outcomes with the deferred batch.
 Acceptance criteria: Both colours have realistic garment-only raster imagery, all supported ordered recipes and both hems. The original five remain size L; later sizes and actual personal fit remain unknown. Published identities, photos, personal ratings and existing curated eligibility are preserved. Oversized design does not establish exact garment geometry or a guaranteed tuck/layer clearance.
 Completion evidence: Owner supplies four pink views, five navy views and screenshots identifying the original charcoal/white/sand/lilac/red smooth crews. The smooth non-ribbed crew correction also applies to previously added light blue; ribbed shirts and Henleys are distinct constructions.
 Completion log:
+- 2026-12-22T00:28:42.276176+05:30 - Reviewed request commit7c6b0be6459b41739ebd29bf53e8de5af3865234 pushed and remote SHA read back. Automatic garment Actions50874992873 created00:27:53IST: https://github.com/Zanark/Valet-de-chambre/actions/runs/50874992873 . Cancellation requested only for exact same-SHA ordinary duplicate50874993267. No workflow watcher or hosted/deployment/public outcome check; collect results with the deferred batch. Keep this post-trigger log local until a safe publication boundary.
 - 2026-12-22T00:25:12.3185313+05:30 - Both native products/six product editions/60 distinct previews reviewed;70 exact judgments finalized, eight hashes reproduced. Parent corrects ambiguous pink-layer tuck wording. Real isolated28-garment integration first102/103 catches an obsolete label assertion, then103 domains/build pass. Nineteen package/workflow/publisher guards pass. Existing original-five/blue scores keep historical points with explicit oversized-cut reassessment limits; no mass regrade claimed. Ribbed source7fdcd8f observed, not its deployment outcome.
 - 2026-12-22T00:08:34.928+05:30 - Owner requests Baby Pink and Navy Blue and explicitly corrects smooth full-sleeve crew shirts to oversized. Retain the Actions route and deferred outcome checks without questions.
 

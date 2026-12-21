@@ -3,7 +3,7 @@ import brandEdition from './editorial-brand.json' with { type: 'json' };
 import { editorialPath, editorialRevision } from './editorial-assets';
 import { fashionDirections, fashionOutfit } from './fashion';
 import { garmentImageName } from './garment-art';
-import { getGarment, hasOutfitArtwork, outfitCombinations, outfitCoverImage, outfitGarmentIds, outfitImage, outfitKey, outfitTuck, outfitUsesReference, wardrobe, type Outfit } from './wardrobe';
+import { getGarment, hasOutfitArtwork, outfitCombinations, outfitCoverImage, outfitGarmentIds, outfitImage, outfitKey, outfitTuck, outfitUsesReference, shacketCombinations, shacketOuters, wardrobe, type Outfit } from './wardrobe';
 
 type Hem = 'tucked' | 'untucked' | null;
 const compositionKey = (ids: string[]) => ids.join('--');
@@ -37,6 +37,8 @@ export function outfitImageCoverage() {
       mode: hem === null ? 'layered' : getGarment(garmentIds[0]!).model === 'short-sleeve' ? 'short' : 'long',
       hem,
       layerOrder: garmentIds.slice(0, -1),
+      ...(garmentIds.length === 3 && getGarment(garmentIds[1]!).model === 'shacket'
+        ? { outerId: garmentIds[1]!, styling: 'Inner tucked / outer open, untucked' } : {}),
       supportedByApp: !!match,
       outfit: match?.outfit ?? null,
       privateOutfitKeys: match ? [...match.privateKeys] : [],
@@ -62,6 +64,7 @@ export function outfitImageCoverage() {
       (['tucked', 'untucked'] as const).map(hem => entry([top.id, bottom.id], hem)))),
     ...longSleeves.flatMap(inner => halfSleeves.flatMap(outer => bottoms.map(bottom =>
       entry([inner.id, outer.id, bottom.id], null)))),
+    ...shacketCombinations().map(outfit => entry(outfitGarmentIds(outfit), null)),
   ];
   const covered = combinations.filter(item => item.images !== null);
   const availablePhotos = new Set(covered.map(item => item.images!.clean.repositoryPath)).size;
@@ -71,7 +74,7 @@ export function outfitImageCoverage() {
     version: 1,
     scope: [
       'A combination is one ordered garment set. Tucked and untucked are variants of that combination, not additional outfits. Styled photo/file targets below count variant artwork, not combinations.',
-      'Owned garments only: one top and one bottom, tucked and untucked, or one long-sleeve inner plus one owned half-sleeve outer and one bottom.',
+      'Owned garments only: one top and one bottom, tucked and untucked; one long-sleeve inner plus one owned half-sleeve outer and one bottom; or the scoped smooth-crew-led open corduroy shacket style.',
       'Layered styling uses the existing tucked-inner/untucked-outer convention; other layer orders, multiple bottoms, accessories and arbitrary garment subsets are not counted.',
       'Prospective owned layerings are included even when the current app cannot select them; this ledger does not add runtime support or recommend those combinations.',
       'Private-key aliases and retained or held older image versions are not additional covered outfit photographs.',
@@ -79,7 +82,7 @@ export function outfitImageCoverage() {
       'Paths and revision identifiers are included, not image bytes. Counts are photographs and deliverable files, not billable AI generation calls or credit prices.',
       'Supplementary style-overview images are recorded separately and do not increase combination coverage or canonical clean/cover pair totals.',
     ],
-    inventory: { garments: wardrobe.length, tops: tops.length, longSleeves: longSleeves.length, halfSleeves: halfSleeves.length, bottoms: bottoms.length },
+    inventory: { garments: wardrobe.length, tops: tops.length, longSleeves: longSleeves.length, halfSleeves: halfSleeves.length, bottoms: bottoms.length, outerwear: shacketOuters().length },
     summary: {
       garmentCombinations: new Set(combinations.map(item => compositionKey(item.garmentIds))).size,
       styledPhotoTarget: combinations.length,

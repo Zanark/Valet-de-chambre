@@ -572,7 +572,14 @@
       "issue": "https://github.com/Zanark/Valet-de-chambre/issues/83",
       "number": 83,
       "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhTlHDs",
-      "bodyHash": "6fb709add49119e9733d3960cc0a660a93d163c64db586c228abcaaa5536ffcd",
+      "bodyHash": "58db436f84424a25ce5daa3543024076461d81fd20ad039494278d8226ab1dd9",
+      "status": "In Progress"
+    },
+    "85_CORDUROY_SHACKET_ACTIONS.todo": {
+      "issue": "https://github.com/Zanark/Valet-de-chambre/issues/84",
+      "number": 84,
+      "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhTlx8I",
+      "bodyHash": "c3f6a39a96cd01f945be6fbcc48042bcc6baa7a285582c28a17d180f40c655e6",
       "status": "In Progress"
     }
   },

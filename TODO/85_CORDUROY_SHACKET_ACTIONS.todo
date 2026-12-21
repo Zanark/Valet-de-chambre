@@ -1,0 +1,22 @@
+# Navy corduroy shacket and autumn coffee style
+
+Status: IN_PROGRESS
+Milestone: Introduce genuine outerwear and qualify its reviewed Actions request
+Dependencies: Exact outer identity, reviewed photographic bases and serialized current-main publication
+Purpose: Add the owner's oversized spread-collar navy corduroy shirt jacket, with an autumn park walking/coffee style rather than mislabelling it as a crew shirt.
+Tasks:
+- [x] Research open overshirt styling; record owner-specific jogger exclusion and unknown fit.
+- [x] Add explicit outerwear, corduroy, spread collar and ordered outerId without changing old keys.
+- [x] Integrate Collection, Combine, Styles, ratings, saved looks, tools and both exports.
+- [x] Qualify the product, two reusable photographic bases, masks and forty exact colour arrangements.
+- [x] Pass actual isolated29-garment local qualification.
+- [ ] Push the reviewed request and capture Actions initiation without waiting.
+- [ ] Review hosted/deployment outcomes with the deferred batch, without waiting on this run.
+Acceptance criteria: Eight selected smooth oversized crew inners and five explicitly scoped owned denim/cargo bottoms give40 exact open-shacket arrangements. Inner tucked, outer open and untucked. Joggers are excluded for this style by the owner; other textures are outside this first edit, not universally incompatible. Accurate layer order/private identity, realistic garment-only products, retained navy corduroy and all unmasked photographic pixels, face and full shoes; no new personal ratings or unrated dedicated editorials.
+Completion evidence: Six supplied commercial views establish full sleeves, spread collar, fine corduroy wales, two flapped chest pockets, dark buttons and a straight hem. Size, fibre, weight, actual dimensions, fit and physical clearance over oversized inner sleeves remain unknown. Reiss/MR PORTER indexed guidance informs plain-base layering and contextual value/texture/shape, not universal bans. Full-page fetch attempts encountered500/403; no full-article verification is claimed.
+Completion log:
+- 2026-12-22T00:31:46.403+05:30 - Owner introduces shackets, requests researched pairings and an autumn park walking/coffee thumbnail; explicitly excludes joggers. Existing nonblocking Actions direction and bounded image-review preference remain active. Actual pink/navy source1a6fd31 incorporated later, without claiming its deployment outcome.
+- 2026-12-22T01:19:42.1522920+05:30 - Actual29-garment fourth preflight passes build,108 domains, storage/raster environment and both exact40-preview/export routes. A dedicated outer-removal assertion stops at the draft/application rating boundary; its correct semantics require source verification before publication. Earlier category-boundary, thumbnail-revision and phone-hit-target failures remain preserved.
+- 2026-12-22T01:28:43.249000+05:30 - Source tracing confirms outer removal produced an invalid plain-long identity, not intended draft semantics. Both paths restore the valid tucked base; wear validates before mutating UI. The fresh actual29-garment scoped invocation passes build,108 domains, one environment case,12 inventory/exact-garment cases and one automatic-tools case. Original request-to-local-ready is3416.846s (56m56.846s), including all five attempts and new-construction work. Source push, Actions initiation and later hosted/public review remain separate.
+
+GitHub issue: https://github.com/Zanark/Valet-de-chambre/issues/84

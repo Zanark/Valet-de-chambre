@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
+import { fashionDirections } from '../../src/fashion';
 import jpeg from 'jpeg-js';
 import { bounds, choosePieces, click, enter, openOptions, screen, setTheme } from './viewport-helpers';
 
@@ -490,7 +491,7 @@ test('solid fallback, reduced transparency, forced colors and reduced motion rem
   expect(await page.locator('.ambient-wallpaper').evaluate(element => getComputedStyle(element).display)).toBe('none');
   await page.locator('#search').focus(); await expect(page.locator('#search')).toBeFocused();
   await page.locator('.panel-tabs [data-panel=combinations]').click();
-  await expect(page.locator('#combination-pages .style-overview')).toHaveCount(4);
+  await expect(page.locator('#combination-pages .style-overview')).toHaveCount(fashionDirections.length);
   await bounds(page);
 });
 

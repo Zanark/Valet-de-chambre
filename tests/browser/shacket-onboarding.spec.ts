@@ -1,0 +1,115 @@
+import { readFile } from 'node:fs/promises';
+import { expect, test } from '@playwright/test';
+import { wardrobe } from '../../src/wardrobe';
+import { outfitCatalogue } from '../../src/outfit-catalogue';
+import { bounds, choosePieces, click, enter, openOptions, openStyle, screen } from './viewport-helpers';
+
+const outer = 'navy-corduroy-shacket';
+const key = `white-tee--black-cargos--outer-${outer}`;
+const ordered = ['white-tee', outer, 'black-cargos'];
+const combination = ordered.join('--');
+
+for (const width of [1440, 390]) {
+  test(`navy-corduroy-shacket onboarding preserves genuine outer identity, ratings and exports at ${width}px`, async ({ page }) => {
+    test.skip(!wardrobe.some(garment => garment.id === outer), 'The reviewed shacket Actions package has not been installed.');
+    test.setTimeout(90000);
+    await page.setViewportSize({ width, height: width === 390 ? 844 : 1100 });
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('./'); await enter(page);
+    if (width === 390) await expect(page.locator('.wardrobe')).toBeHidden();
+    await click(page, page.locator('[data-category=outerwear]'));
+    await expect(page.locator('.wardrobe')).toBeVisible();
+    if (width === 390) await expect(page.locator('.outfit-desk')).toBeHidden();
+    const garment = page.locator(`[data-garment="${outer}"]`);
+    await expect(garment).toContainText('Corduroy shacket');
+    await expect(garment.locator('img')).toHaveAttribute('src', /garments\/outlined\/navy-corduroy-shacket\.webp\?v=/);
+    await click(page, garment);
+    await expect(page.locator(`[data-selected-piece="${outer}"]`)).toHaveCount(1);
+    await page.locator('.panel-tabs [data-panel=combinations]').click();
+    const family = await openStyle(page, 'autumn-shacket');
+    const thumbnail = family.locator('summary img');
+    await expect(thumbnail).toHaveAttribute('src', /styles\/shacket-autumn-coffee\.webp\?v=/);
+    await expect.poll(() => thumbnail.evaluate((image: HTMLImageElement) => image.complete && image.naturalWidth > 0)).toBe(true);
+    await expect(family.locator('[data-gallery-outer],[data-gallery-tuck]')).toHaveCount(0);
+    const inner = family.locator('[data-gallery-shirt="autumn-shacket"]');
+    const options = await inner.locator('option').evaluateAll(elements => elements.map(element => (element as HTMLOptionElement).value));
+    expect(options).toContain('white-tee');
+    expect(options.every(id => ['charcoal-tee', 'white-tee', 'sand-tee', 'lilac-tee', 'red-tee',
+      'light-blue-long-sleeve', 'baby-pink-long-sleeve', 'navy-blue-long-sleeve'].includes(id))).toBe(true);
+    await inner.selectOption('white-tee');
+    await expect(family.locator('[data-style=shacket-cargo]')).toHaveAttribute('data-outfit-key', key);
+    await expect(family.locator('[data-style=shacket-denim]')).toHaveAttribute('data-outfit-key', `white-tee--blue-jeans--outer-${outer}`);
+    await click(page, family.locator('[data-style=shacket-cargo]'));
+    await page.locator('.panel-tabs [data-panel=preview]').click();
+    await expect(page.locator('#combine-outer')).toHaveValue(outer);
+    await expect(page.locator('#selected-look [data-selected-piece]')).toHaveCount(3);
+    if (width === 390) {
+      expect(await page.locator('#selected-look').evaluate(element => element.clientHeight)).toBeGreaterThan(100);
+      await expect(page.locator('.cover-sheet > .look-bottom #combine-outer')).toHaveCount(1);
+    }
+    await expect(page.locator('#current-description')).toContainText('open and untucked');
+    await expect(page.locator('#look-photo [data-template-key]')).toHaveAttribute('data-template-ready', 'true');
+    const rating = page.locator('#look-rating button.personal-rating');
+    await expect(rating).toHaveAttribute('data-personal-rating', key);
+    await expect(rating).toBeEnabled();
+    await click(page, rating);
+    await expect(page.locator('#personal-rating-dialog')).not.toContainText('half sleeve');
+    await page.locator('#personal-rating-dialog input[value="4"]').check();
+    await page.locator('#personal-rating-dialog').getByRole('button', { name: 'Save my rating', exact: true }).click();
+    await expect(rating).toContainText('4/5');
+    await click(page, page.locator('#save-look'));
+
+    await (await screen(page, page.locator('#combine-outer'))).selectOption('');
+    await expect(page.locator('#selected-look [data-selected-piece]')).toHaveCount(2);
+    await expect(rating).toHaveAttribute('data-personal-rating', 'white-tee--black-cargos');
+    await page.locator('#combine-outer').selectOption(outer);
+    await expect(rating).toHaveAttribute('data-personal-rating', key);
+    await expect(rating).toContainText('4/5');
+    await click(page, page.locator(`[data-remove-piece="${outer}"]`));
+    await expect(page.locator('#combine-outer')).toHaveValue('');
+    await page.locator('#combine-outer').selectOption(outer);
+    await page.reload(); await enter(page);
+    await page.locator('.panel-tabs [data-panel=preview]').click();
+    await expect(page.locator('#combine-outer')).toHaveValue(outer);
+    await expect(rating).toHaveAttribute('data-personal-rating', key);
+    await expect(rating).toContainText('4/5');
+    const outfit = await page.evaluate(() => JSON.parse(localStorage.getItem('valet-wardrobe-v1')!).outfit);
+    expect(outfit).toEqual({ topId: 'white-tee', bottomId: 'black-cargos', outerId: outer });
+    await bounds(page);
+
+    await page.getByRole('button', { name: 'All outfits', exact: true }).click();
+    await page.locator('#board-garment').selectOption(outer);
+    const group = outfitCatalogue().find(group => group.key === combination)!;
+    expect(group).toBeDefined();
+    await expect(page.locator('#board-grid canvas')).toHaveCount(0);
+    await click(page, page.locator(`[data-open-board="${group.variants[0].key}"]`));
+    await expect(page.locator('#board-detail [data-template-key]')).toHaveAttribute('data-template-ready', 'true');
+    await expect(page.locator('#board-detail [data-board-piece]')).toHaveCount(3);
+    await expect(page.locator('#board-variant')).toBeHidden();
+    const pending = page.waitForEvent('download');
+    await click(page, page.locator('#board-export'));
+    const request = JSON.parse(await readFile((await (await pending).path())!, 'utf8'));
+    expect(request.selection).toMatchObject({
+      garmentIds: ordered, outerId: outer, requestedOutfitKey: key, layerOrder: ['white-tee', outer],
+    });
+    expect(request.imageGeneration).toMatchObject({ personalRating: 4, eligible: true, automaticGeneration: false });
+    await click(page, page.locator('#board-close'));
+    await openOptions(page);
+    await page.locator('#export-data').click();
+    const handoffPending = page.waitForEvent('download');
+    await page.locator('#download-preferences').click();
+    const handoff = JSON.parse(await readFile((await (await handoffPending).path())!, 'utf8'));
+    expect(handoff.preferences.outfit).toEqual(outfit);
+    expect(handoff.preferences.saved).toContainEqual({ ...outfit, id: key });
+    expect(handoff.privateTools.combinationRatings[combination] ?? handoff.privateTools.ratings[key]).toBe(4);
+    await page.keyboard.press('Escape');
+
+    await page.locator('.panel-tabs [data-panel=preview]').click();
+    await page.locator('#combine-outer').selectOption('');
+    await choosePieces(page, 'black-henley', 'blue-jeans');
+    await page.locator('.panel-tabs [data-panel=preview]').click();
+    await page.locator('#combine-outer').selectOption(outer);
+    await expect(rating).toHaveAttribute('data-personal-rating', `white-tee--blue-jeans--outer-${outer}`);
+    await expect(page.locator('#selected-look [data-selected-piece=black-henley]')).toHaveCount(0);
+  });
+}

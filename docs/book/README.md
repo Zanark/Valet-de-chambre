@@ -2,6 +2,12 @@
 
 **A small engineering book about a photographic wardrobe on a static foundation.**
 
+Chapter5/S126 adds genuine shacket outer identity and teaches why inverse
+category filtering fails when a two-category union grows. Forty arrangements
+reuse two autumn photographs with unmasked navy corduroy. The changed-condition
+question separates new colour support from merely admitting another enum.
+See [the styling evidence](../SHACKET-STYLING.md); frozen editions remain unchanged.
+
 Chapter5/S125 now distinguishes current oversized smooth-crew facts from
 immutable request history and pre-correction fashion points. Pink/navy use
 new oversized-aware judgments; the original five retain L and existing
