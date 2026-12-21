@@ -7,6 +7,42 @@ dusky blue. The owner explicitly reports that onboarding takes too long.
 Failed work, the colour correction and release verification remain on the
 original clock.
 
+## Verified delivery after the optimization
+
+The actual corrected garment is now delivered: qualified source `d0a44ff`,
+workflow `1f0e073`, successful Pages run `50820327838`. One unfiltered
+**175/175** production Edge invocation passes in **1129.796s =18m49.796s**,
+with no skips, flakes, retries or root errors. Both strict default-density
+optical checks pass: dark179 close pairs/2.229 peak; light188/3.5.
+No browser-internal cause or every-run reliability fix is inferred.
+
+The full pipeline's ISO endpoints span **1302.727s =21m42.727s** including
+input hashing, preflight and full qualification. Its monotonic `durationMs`
+starts after the initial input fingerprint and is1.463s shorter; use the ISO
+endpoints for whole-run wall time, not that phase clock. The clean full suite
+has not become a three-minute suite. The measured improvement is the available
+**2m49.864s correction-feedback loop** and stopping already failed invocations
+instead of continuing their remaining cases.
+
+Two actual-local and two actual-public desktop/phone garment journeys pass;
+all690 resources/146,469,082 bytes and all three revisioned product URLs match
+at both addresses. Public verification finishes at
+**2026-12-21T19:51:53.609636+05:30**: **9873.077s =2h44m33.077s** from the
+original garment request, including the failed/superseded work and colour
+correction. This is the completed request-to-verified-delivery sample, **not
+an end-to-end speedup claim**. Final documentation/tracking closeout continues
+after that named delivery cutoff; it is not counted as zero-cost work.
+The [delivery receipt](releases/garment-delivery-d0a44ff.json) binds the evidence.
+
+Canonical skill-library `b206d51` independently matches all four `d0a44ff`
+support blobs;42 definitions/12 tests/508 public files qualify. A real first
+registry validation rejects a mixed-line-ending working hash; registering
+the exact committed LF blob fixes it before publication. Source registration
+must use committed bytes, not a physical checkout's incidental line endings.
+Original hosted run `50817992643` still fails its native-capture step;
+the explicit qualified manual release does not relabel it green or close
+the separate older wallpaper acceptance.
+
 ## Implemented: a short correction loop, then one complete qualification
 
 The21 December optimization request now has executable tooling, not just
@@ -32,7 +68,7 @@ feedback, **not** a completed onboarding or a comparable full-suite speedup.
 Build takes8.789s, domain8.213s, environment70.274s and garment81.120s,
 including child startup/teardown; initial input hashing and orchestration
 explain the remaining interval. Five new runner guard cases pass separately.
-The full invocation's actual result must be recorded independently.
+The full invocation's independent result is recorded above.
 
 The source of avoidable time is more specific than the earlier prose implied.
 The first failed full report records its **first assertion failure45.536s**

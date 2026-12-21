@@ -69,6 +69,23 @@ inventory checks pass. Should the runner accept it? No: those checks cannot
 prove that item's colour, hems or exports. Add its actual construction-aware
 regression, rather than aliasing another garment or weakening the guard.
 
+The first guarded full run subsequently passes all175 cases in18m49.796s.
+Its complete default-density optical samples meet the existing thresholds;
+there is no need to stitch the short loop's successes into that result.
+A new receipt binds78 source files and690 artifacts to immutable `d0a44ff`.
+The explicit manual workflow rebuilds that source and checks every artifact,
+then two exact-item journeys and all690 resources match at each actual address.
+The corrected shirt is delivered, while the independent original hosted
+native-capture failure remains recorded (S116).
+
+The owner's original clock reaches2h44m33s by verified public delivery. That
+includes the previous failed work; it is not evidence that the whole onboarding
+has become faster. The improvement now available for the next correction is
+the short feedback loop and no continued full-suite work after a known failure.
+Canonical registration also supplies a concrete changed-condition lesson:
+hash the committed Git blob, not a working Markdown file with mixed checkout
+line endings. The validator catches that mismatch before library publication.
+
 ### A different material is not just another swatch
 
 The owner later corrects this same tee's colour to **dusky blue**. This

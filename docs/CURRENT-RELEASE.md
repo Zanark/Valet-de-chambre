@@ -1,5 +1,40 @@
 # Current release and historical README qualification
 
+## 21 December: dusky-blue garment and optimized onboarding delivered
+
+The live application is **`d0a44ff18827bbb36a587943d962c8cb9ea9b16d`** at
+[VALET de CHAMBRE](https://zanark.github.io/Valet-de-chambre/).
+Qualified workflow `1f0e073`, exact Pages `50820327838`, rebuilds that immutable
+source, reruns95 domains/five onboarding-runner guards and verifies all690
+artifact hashes. The local qualification is one unfiltered175-case production
+Edge pass in1129.796s, with no retries/skips/flakes/root errors. Its strict
+default-density captures supply dark179 pairs/2.229 peak and light188/3.5.
+The [qualification receipt](releases/garment-d0a44ff.json) binds78 source files;
+the [delivery receipt](releases/garment-delivery-d0a44ff.json) binds actual addresses.
+
+The wardrobe has17 garments/235 ordered groups/295 variants. The new
+**Dusky blue oversized half sleeve** contributes40 groups/45 independently
+reviewed v12 variants, with unchanged `navy-half-sleeve`/`navy-blue` private IDs.
+Three corrected product editions and eight actual rendered routes were reviewed;
+retained photographic-base fabric remains explicitly approximate. The562 earlier
+reviews,57 existing editorials, personal ratings and local photo overrides remain
+separate. No unrated dedicated editorials are generated.
+
+Two desktop/phone journeys pass at each actual address, including muted rendered
+colour, both hems/layers and revisioned exports. All690 resources/146,469,082
+bytes and three versioned product URLs match at both addresses. Local promotion
+retains53 historical paths and starts a separately owned compiled-preview server
+only after verifying the port is free; no user browser is driven or restarted.
+Public readback completes19:51:53.609636+05:30.
+
+The new correction loop returns preflight evidence in169.864s and stops failed
+stages early; a clean full suite remains a full suite. Canonical skill-library
+`b206d51` independently mirrors the four committed support files, with42 skills/
+12 tests/508 files qualified. Original hosted `50817992643` still fails the
+unchanged native-capture step: this is the explicit qualified manual release,
+not a rewritten hosted pass. Older wallpaper acceptance, human approval and
+frozen book/journal editions remain separate.
+
 ## 21 December: reviewed alignment delivered
 
 The reviewed application is live at

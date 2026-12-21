@@ -1,11 +1,30 @@
 # From garment pictures to a complete wardrobe entry
 
-The owner's explicit performance review is recorded separately in the
-[measured onboarding ledger](GARMENT-ONBOARDING-PERFORMANCE.md). The latest
-checkpoint is an unfinished2h00m30s, including74m21s of full qualification
-attempts. The earlier87m13s snapshot is retained. The corrected application
-and canonical skill are pushed, but actual delivery is blocked by failed
-complete qualification; neither isolated passes nor new thresholds replace it.
+The owner's explicit performance review and actual optimization are recorded
+in the [measured ledger](GARMENT-ONBOARDING-PERFORMANCE.md). The new executable
+correction loop returns focused evidence in2m49.864s; full release still needs
+one unfiltered complete invocation. Earlier87m13s/two-hour blocked checkpoints
+and failed/superseded reports remain historical, not stitched qualification.
+
+## 21 December: optimized workflow and dusky-blue garment delivered
+
+Source `d0a44ff` passes build/95 domains, five runner guards and one complete
+175-case production Edge invocation in1129.796s, without skips/flakes/retries.
+The fresh [qualification](releases/garment-d0a44ff.json) binds78 source files
+and690 artifacts. Qualified Pages `50820327838`/workflow `1f0e073` rebuilds the
+immutable source and checks all artifacts; two actual-local and two actual-public
+desktop/phone journeys pass. All690 resources and three revisioned products
+match at both addresses. Local promotion preserves53 historical paths.
+See the [delivery receipt](releases/garment-delivery-d0a44ff.json).
+
+Canonical `b206d51` matches the four committed skill/support blobs and passes
+42 definitions/12 tests/508 intended files, preserving unrelated working edits.
+Full/new-item qualification, source publication, library publication and actual
+delivery are now verified separately. Existing57 editorials remain unchanged;
+all40 new groups/45 v12 variants use complete metadata/product/template routes,
+not invented ratings or new unrated outfit art. Human appearance acceptance
+and new frozen documentation editions are not claimed. The independent hosted
+native-capture failure and older wallpaper acceptance remain separate.
 
 ## 21 December: the owner corrects the colour to dusky blue
 

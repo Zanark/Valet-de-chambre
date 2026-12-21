@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "source": "d0a44ff18827bbb36a587943d962c8cb9ea9b16d",
+  "workflowCommit": "1f0e0730bb44677ee7aaae55f843d30a15126375",
+  "pagesRun": 50820327838,
+  "qualificationReceipt": "docs/releases/garment-d0a44ff.json",
+  "qualificationReceiptSha256": "92c9e777cf8155816146ca3124224230d28a15e3b8ffca660a6d85f7a4f15b1e",
+  "requestAt": "2026-12-21T17:07:20.533000+05:30",
+  "verifiedDeliveryAt": "2026-12-21T19:51:53.609636+05:30",
+  "requestToVerifiedDeliverySeconds": 9873.076636,
+  "preflightGateSeconds": 169.864,
+  "fullBrowserMilliseconds": 1129795.5690000001,
+  "fullBrowserCases": 175,
+  "scope": {
+    "garments": 17,
+    "groups": 235,
+    "variants": 295,
+    "newGroups": 40,
+    "newVariants": 45
+  },
+  "local": {
+    "url": "http://127.0.0.1:5173/Valet-de-chambre/",
+    "verifiedAt": "2026-12-21T19:50:47.073117+05:30",
+    "browserCases": 2,
+    "browserDurationMilliseconds": 24779.932,
+    "browserReportSha256": "b6fde484108201bb97ff16b520b7014f729de3ab2a3d7f66b79066501cc033d2",
+    "resourceCount": 690,
+    "resourceBytes": 146469082,
+    "resourceReportSha256": "f6530d5b8b173fc1436e41d1aac41368db9facf873a5d1a4d280f64cbe28fb64",
+    "rawIndexSha256": "a61fb0377c09051a1e1c0f708ff8afe330c5f38e328016a09db1b34581ba386f",
+    "versionedProducts": {
+      "http://127.0.0.1:5173/Valet-de-chambre/editorial/garments/navy-half-sleeve.webp?v=e3280c1ebffe": "e3280c1ebffe681229056ded1f5ba6652362be74daddbac92d640128956aed3d",
+      "http://127.0.0.1:5173/Valet-de-chambre/editorial/garments/transparent/navy-half-sleeve.webp?v=a8b687ba0403": "a8b687ba0403558bbe46d41c35a607f1e35cfc1096314b6f3a2aa431401569fa",
+      "http://127.0.0.1:5173/Valet-de-chambre/editorial/garments/outlined/navy-half-sleeve.webp?v=7c05c01af9a6": "7c05c01af9a6a9a4a84284b111eeba036aaa16b3401af8a3e65bf5f049396ef5"
+    }
+  },
+  "public": {
+    "url": "https://zanark.github.io/Valet-de-chambre/",
+    "verifiedAt": "2026-12-21T19:51:53.609636+05:30",
+    "browserCases": 2,
+    "browserDurationMilliseconds": 32422.362,
+    "browserReportSha256": "ca50b8dda7a54c4eadb46abbc68ebe3abf8158b7726ff5923f0f99adb2d848a0",
+    "resourceCount": 690,
+    "resourceBytes": 146469082,
+    "resourceReportSha256": "5ca03ec9e87c4112165f335fc49057a9b8e406a8d85f963b3ef9303d5929a4e7",
+    "rawIndexSha256": "a61fb0377c09051a1e1c0f708ff8afe330c5f38e328016a09db1b34581ba386f",
+    "versionedProducts": {
+      "https://zanark.github.io/Valet-de-chambre/editorial/garments/navy-half-sleeve.webp?v=e3280c1ebffe": "e3280c1ebffe681229056ded1f5ba6652362be74daddbac92d640128956aed3d",
+      "https://zanark.github.io/Valet-de-chambre/editorial/garments/transparent/navy-half-sleeve.webp?v=a8b687ba0403": "a8b687ba0403558bbe46d41c35a607f1e35cfc1096314b6f3a2aa431401569fa",
+      "https://zanark.github.io/Valet-de-chambre/editorial/garments/outlined/navy-half-sleeve.webp?v=7c05c01af9a6": "7c05c01af9a6a9a4a84284b111eeba036aaa16b3401af8a3e65bf5f049396ef5"
+    }
+  },
+  "retainedHistoricalLocalPaths": 53,
+  "canonical": {
+    "repository": "Zanark/skill-library",
+    "commit": "b206d5196fee248b5d2c9f69f1a9025f941ec051",
+    "supportSha256": {
+      "SKILL.md": "a6a92b4c986e86be615fef47ef2d794f1a39dc887f674ffeeb2fac4eae797941",
+      "references/RUNBOOK.md": "8bdf26305882f3e7e2aeaa91d537d60ba1c8734893c19e09bf8292cfe14e9222",
+      "references/ACCEPTANCE.md": "dc396f6275e45e89fd0e470a3ed3d08d466aa5dbcbf793beaa8166ee2173ccbb",
+      "templates/RECEIPT.md": "0c68a84730704b9313e3b78a3615372153ea11c1c5949fc5c1be477b6819c605"
+    }
+  },
+  "limits": [
+    "Focused feedback and the clean full-suite duration have different coverage; no end-to-end speedup is inferred.",
+    "Original failed/superseded attempts and the owner's colour correction remain on the request clock.",
+    "The original hosted native-capture gate remains separately unqualified; this is the explicit qualified manual release.",
+    "Human acceptance is not recorded. Existing frozen documentation editions are unchanged."
+  ]
+}

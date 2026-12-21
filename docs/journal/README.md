@@ -5,7 +5,16 @@ It preserves the actual brief, attempts, failures, decisions and limits as a
 readable project story for later video-script research.
 
 Canonical editable input: [manuscript.json](manuscript.json).
-The current source is **v96-a-short-loop-before-the-long-gate**, with112 scenes.
+The current source is **v97-a-short-loop-and-a-real-delivery**, with113 scenes.
+The guarded full175-case production invocation passes; immutable d0a44ff
+reaches Pages50820327838. Actual-local/public two garment journeys each and
+all690 resource/versioned-product hashes verify. Canonicalb206d51 matches
+the four committed support files after a real registry hash correction.
+All112 preceding scenes and frozen editions remain unchanged. The original
+request-to-verified-delivery clock is2h44m33s, not an end-to-end speedup:
+the measured shorter loop is focused correction feedback. Original hosted
+native capture and human appearance acceptance remain separate.
+The preceding source is **v96-a-short-loop-before-the-long-gate**, with112 scenes.
 The owner requests actual optimization rather than another timing report.
 The new production preflight gates pass build/95 domains/three environment/
 eight inventory-exact-item cases in169.864s before the full invocation starts.
