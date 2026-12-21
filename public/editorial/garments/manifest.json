@@ -177,6 +177,13 @@
       "width": 600,
       "height": 800,
       "method": "Colour-only linear-light derivative of the existing public-safe generated smooth white-tee transparent product, source sha256:1420e9c7a03487aa1739cc896a8f048c0203bb42314474398ec658f8adda99e6. Alpha, broad crew silhouette, smooth shading and folds are preserved. Approximate colour and oversized geometry, not an actual owned-garment photograph, commercial model crop, exact fit or a new AI generation."
+    },
+    {
+      "path": "sources/navy-corduroy-shacket-product.png",
+      "sha256": "15a21a0a80a83b67c6d04d28b0357ff7ca5124a0dd756b8cf6eadceaaa6ecd1f",
+      "width": 600,
+      "height": 800,
+      "method": "New reference-conditioned generated garment-only navy corduroy shacket, master sha256:f556c159f0a4a0a16985d876073f11117297efc90089af004c9c36a825d79d29. Genuine transparent master resized without stretching onto600x800 canvas. Spread collar, two flap chest pockets, full cuffs and fine wales retained. Generated approximation, not an actual owned-garment photograph or a commercial model crop. No person, logo, label or added accessory."
     }
   ],
   "garments": [
@@ -646,6 +653,17 @@
       "sourceSHA256": "c967ac61d93b0af7bd9a8a195186b9438ddc6befe32ab3ac0d2abf85147540e2",
       "method": "Colour-only linear-light derivative of the existing public-safe generated smooth white-tee transparent product, source sha256:1420e9c7a03487aa1739cc896a8f048c0203bb42314474398ec658f8adda99e6. Alpha, broad crew silhouette, smooth shading and folds are preserved. Approximate colour and oversized geometry, not an actual owned-garment photograph, commercial model crop, exact fit or a new AI generation.",
       "onboardingRequest": "onboarding/requests/navy-blue-long-sleeve/manifest.json"
+    },
+    {
+      "id": "navy-corduroy-shacket",
+      "path": "navy-corduroy-shacket.webp",
+      "sha256": "c753394bd4a3e3ec72dc5228b73c253339a0d2d88eece5b1dc8d8289732673e8",
+      "width": 600,
+      "height": 800,
+      "source": "sources/navy-corduroy-shacket-product.png",
+      "sourceSHA256": "15a21a0a80a83b67c6d04d28b0357ff7ca5124a0dd756b8cf6eadceaaa6ecd1f",
+      "method": "New reference-conditioned generated garment-only navy corduroy shacket, master sha256:f556c159f0a4a0a16985d876073f11117297efc90089af004c9c36a825d79d29. Genuine transparent master resized without stretching onto600x800 canvas. Spread collar, two flap chest pockets, full cuffs and fine wales retained. Generated approximation, not an actual owned-garment photograph or a commercial model crop. No person, logo, label or added accessory.",
+      "onboardingRequest": "onboarding/requests/navy-corduroy-shacket/manifest.json"
     }
   ],
   "visualReview": {

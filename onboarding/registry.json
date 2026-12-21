@@ -6998,6 +6998,1024 @@
       },
       "manifestSha256": "07054c36ed7f2a6b2e8b8521251b3d752a711953eabcb862e4081144383e957b",
       "sessionId": "35878f05-4b2c-4ea9-9b25-2670919ad3b3"
+    },
+    {
+      "garment": {
+        "id": "navy-corduroy-shacket",
+        "name": "Navy corduroy oversized shacket",
+        "category": "outerwear",
+        "color": "#161827",
+        "family": "navy",
+        "detail": "Oversized spread-collar shirt jacket; full sleeves; fine vertical corduroy wales, not knitted ribs or waffle; two flapped chest patch pockets; dark front and cuff buttons; straight hem. Size, fibre, weight, dimensions and personal fit unknown.",
+        "size": null,
+        "model": "shacket",
+        "texture": "corduroy",
+        "neckline": "spread"
+      },
+      "compositions": {
+        "charcoal-tee--blue-jeans--outer-navy-corduroy-shacket": {
+          "assessment": {
+            "points": [
+              24,
+              14,
+              16,
+              13,
+              11
+            ],
+            "note": "The muted charcoal #474944 chest strip sits only modestly above the deep navy #161827 outer, while washed blue #7890a8 wide-leg denim supplies the principal light area below. Navy corduroy wales against smooth charcoal keep the dark upper field from being featureless. The tucked inner anchors two relaxed volumes, but the open straight outer hem still spreads over broad legs; dimensions are unknown. This is a credible subdued denim arrangement, not a light-centred look, and the brighter lower half can draw attention away from the intended corduroy focus.",
+            "version": "valet-fashion-v19-corduroy-shacket",
+            "reviewer": "Copilot / gpt-6.1-sol (final editorial review; delegated draft model unavailable)",
+            "evidence": "Metadata-led individual judgment drafted by a delegated Copilot agent whose model identity was unavailable; final editorial review by Copilot / gpt-6.1-sol reads all40 notes and five-component tuples. Owner supplies six commercial views and explicitly owns an oversized navy spread-collar full-sleeve corduroy shacket with fine vertical wales, two flapped chest pockets, dark buttons and a straight hem. Size, fibre, weight, dimensions, personal fit and physical clearance over oversized inner sleeves remain unknown. Outer is OPEN and untucked; smooth crew inner is tucked with a visible chest strip and mainly navy outer sleeves. Navy #161827 outer is retained unmasked in two photographic style bases; only inner centre and trousers are recoloured. Five bottoms preserve known washed wide blue denim, straight black and same-design deep-charcoal utility cargos, approximate olive cargo construction and unknown light-grey denim cut. Reiss indexed overshirt guidance supports open plain-tee and jeans styling; MR PORTER indexed layering guidance supports contextual value, texture and shape balance. Full-page retrieval was unavailable (Reiss500, MR PORTER403); neither source proves this garment fits or establishes universal colour bans. Eight smooth crews are this first style edit, not a finding that other textures or Henleys cannot work. Joggers are excluded by owner direction. No props, accessories, new personal ratings, wear claims or dedicated exact-outfit editorials are introduced. AI component points, held recommendation rank0 and personal ratings are distinct. Final image review covers all40 actual rendered palette previews plus three product derivatives and both photo bases' top/bottom mask overlays on the complete labelled review sheet; reused cut, pose and clearance are approximate, not new exact-fit photographs or owner appearance acceptance.",
+            "reviewed": "2026-12-22"
+          },
+          "recommendation": {
+            "title": "Charcoal opening, washed-blue volume",
+            "mood": "everyday",
+            "reason": "Corduroy distinguishes the subdued upper stack, but lighter wide denim pulls the eye downward. Held at rank 0; editorial points are not a personal rating.",
+            "score": 0,
+            "status": "held",
+            "principle": "A dark textured upper field needs a deliberate relationship to lighter wide legs",
+            "focalPoint": "Navy corduroy panels around the muted charcoal chest strip"
+          }
+        },
+        "charcoal-tee--black-cargos--outer-navy-corduroy-shacket": {
+          "assessment": {
+            "points": [
+              23,
+              12,
+              17,
+              11,
+              10
+            ],
+            "note": "Charcoal #474944 is the lightest upper area but offers only restrained separation from navy #161827 and black #292b2c. Straight black utility legs give the oversized open outer a clearer countershape than wide denim. Fine corduroy wales can carry this deliberate dark stack, yet the chest pockets and trouser utility pockets compete in a palette that does little to separate their fields. The smooth centre is helpful negative space rather than a strong focal light; without known drape this remains an understated, conditional construction-led option.",
+            "version": "valet-fashion-v19-corduroy-shacket",
+            "reviewed": "2026-12-22",
+            "reviewer": "Copilot / gpt-6.1-sol (final editorial review; delegated draft model unavailable)",
+            "evidence": "Metadata-led individual judgment drafted by a delegated Copilot agent whose model identity was unavailable; final editorial review by Copilot / gpt-6.1-sol reads all40 notes and five-component tuples. Owner supplies six commercial views and explicitly owns an oversized navy spread-collar full-sleeve corduroy shacket with fine vertical wales, two flapped chest pockets, dark buttons and a straight hem. Size, fibre, weight, dimensions, personal fit and physical clearance over oversized inner sleeves remain unknown. Outer is OPEN and untucked; smooth crew inner is tucked with a visible chest strip and mainly navy outer sleeves. Navy #161827 outer is retained unmasked in two photographic style bases; only inner centre and trousers are recoloured. Five bottoms preserve known washed wide blue denim, straight black and same-design deep-charcoal utility cargos, approximate olive cargo construction and unknown light-grey denim cut. Reiss indexed overshirt guidance supports open plain-tee and jeans styling; MR PORTER indexed layering guidance supports contextual value, texture and shape balance. Full-page retrieval was unavailable (Reiss500, MR PORTER403); neither source proves this garment fits or establishes universal colour bans. Eight smooth crews are this first style edit, not a finding that other textures or Henleys cannot work. Joggers are excluded by owner direction. No props, accessories, new personal ratings, wear claims or dedicated exact-outfit editorials are introduced. AI component points, held recommendation rank0 and personal ratings are distinct. Final image review covers all40 actual rendered palette previews plus three product derivatives and both photo bases' top/bottom mask overlays on the complete labelled review sheet; reused cut, pose and clearance are approximate, not new exact-fit photographs or owner appearance acceptance."
+          },
+          "recommendation": {
+            "title": "Charcoal slit in the navy-black stack",
+            "mood": "everyday",
+            "reason": "Straight black legs contain the roomy outer, but close dark values and competing utility pockets reduce hierarchy. Held at rank 0, not automatically promoted.",
+            "score": 0,
+            "status": "held",
+            "principle": "Tonal restraint depends on construction rather than strong value contrast",
+            "focalPoint": "Fine navy wales beside the slightly lighter charcoal opening"
+          }
+        },
+        "charcoal-tee--deep-charcoal-cargos--outer-navy-corduroy-shacket": {
+          "assessment": {
+            "points": [
+              24,
+              12,
+              17,
+              11,
+              11
+            ],
+            "note": "The charcoal #474944 centre and deep-charcoal #444444 trousers form a near-continuous grey column inside the darker navy #161827 outline. That repetition is more intentional than three unrelated dark patches, and the known straight cargo cut steadies the oversized shacket. However, the narrow exposed inner can almost merge with the trousers, leaving the open hem boundary dependent on construction. Corduroy supplies the texture lead, while chest flaps and cargo pockets still divide attention. This is quiet tonal framing, not a high-contrast centre.",
+            "version": "valet-fashion-v19-corduroy-shacket",
+            "reviewed": "2026-12-22",
+            "reviewer": "Copilot / gpt-6.1-sol (final editorial review; delegated draft model unavailable)",
+            "evidence": "Metadata-led individual judgment drafted by a delegated Copilot agent whose model identity was unavailable; final editorial review by Copilot / gpt-6.1-sol reads all40 notes and five-component tuples. Owner supplies six commercial views and explicitly owns an oversized navy spread-collar full-sleeve corduroy shacket with fine vertical wales, two flapped chest pockets, dark buttons and a straight hem. Size, fibre, weight, dimensions, personal fit and physical clearance over oversized inner sleeves remain unknown. Outer is OPEN and untucked; smooth crew inner is tucked with a visible chest strip and mainly navy outer sleeves. Navy #161827 outer is retained unmasked in two photographic style bases; only inner centre and trousers are recoloured. Five bottoms preserve known washed wide blue denim, straight black and same-design deep-charcoal utility cargos, approximate olive cargo construction and unknown light-grey denim cut. Reiss indexed overshirt guidance supports open plain-tee and jeans styling; MR PORTER indexed layering guidance supports contextual value, texture and shape balance. Full-page retrieval was unavailable (Reiss500, MR PORTER403); neither source proves this garment fits or establishes universal colour bans. Eight smooth crews are this first style edit, not a finding that other textures or Henleys cannot work. Joggers are excluded by owner direction. No props, accessories, new personal ratings, wear claims or dedicated exact-outfit editorials are introduced. AI component points, held recommendation rank0 and personal ratings are distinct. Final image review covers all40 actual rendered palette previews plus three product derivatives and both photo bases' top/bottom mask overlays on the complete labelled review sheet; reused cut, pose and clearance are approximate, not new exact-fit photographs or owner appearance acceptance."
+          },
+          "recommendation": {
+            "title": "A charcoal column inside corduroy",
+            "mood": "everyday",
+            "reason": "Repeated charcoal makes the dark stack intentional, although the inner-to-trouser boundary is weak and pockets share attention. Held at rank 0.",
+            "score": 0,
+            "status": "held",
+            "principle": "Near-matching inner and trousers create a restrained column, not automatic clarity",
+            "focalPoint": "The darker navy corduroy frame around a charcoal column"
+          }
+        },
+        "charcoal-tee--olive-cargos--outer-navy-corduroy-shacket": {
+          "assessment": {
+            "points": [
+              24,
+              15,
+              14,
+              12,
+              12
+            ],
+            "note": "Muted charcoal #474944 bridges the cool navy #161827 outer and subdued olive #737653 lower field without adding a bright competing accent. The olive gives the dark upper stack a more legible endpoint than black, and the smooth chest strip lets the wales remain the surface interest. Against that strength, olive cargo construction is approximate: a straight cut, precise pocket placement or clean clearance cannot be credited. The visible colour blocks are balanced but low-key, and cargo detailing may rival the two flapped chest pockets.",
+            "version": "valet-fashion-v19-corduroy-shacket",
+            "reviewed": "2026-12-22",
+            "reviewer": "Copilot / gpt-6.1-sol (final editorial review; delegated draft model unavailable)",
+            "evidence": "Metadata-led individual judgment drafted by a delegated Copilot agent whose model identity was unavailable; final editorial review by Copilot / gpt-6.1-sol reads all40 notes and five-component tuples. Owner supplies six commercial views and explicitly owns an oversized navy spread-collar full-sleeve corduroy shacket with fine vertical wales, two flapped chest pockets, dark buttons and a straight hem. Size, fibre, weight, dimensions, personal fit and physical clearance over oversized inner sleeves remain unknown. Outer is OPEN and untucked; smooth crew inner is tucked with a visible chest strip and mainly navy outer sleeves. Navy #161827 outer is retained unmasked in two photographic style bases; only inner centre and trousers are recoloured. Five bottoms preserve known washed wide blue denim, straight black and same-design deep-charcoal utility cargos, approximate olive cargo construction and unknown light-grey denim cut. Reiss indexed overshirt guidance supports open plain-tee and jeans styling; MR PORTER indexed layering guidance supports contextual value, texture and shape balance. Full-page retrieval was unavailable (Reiss500, MR PORTER403); neither source proves this garment fits or establishes universal colour bans. Eight smooth crews are this first style edit, not a finding that other textures or Henleys cannot work. Joggers are excluded by owner direction. No props, accessories, new personal ratings, wear claims or dedicated exact-outfit editorials are introduced. AI component points, held recommendation rank0 and personal ratings are distinct. Final image review covers all40 actual rendered palette previews plus three product derivatives and both photo bases' top/bottom mask overlays on the complete labelled review sheet; reused cut, pose and clearance are approximate, not new exact-fit photographs or owner appearance acceptance."
+          },
+          "recommendation": {
+            "title": "Muted charcoal bridge to olive",
+            "mood": "everyday",
+            "reason": "Charcoal quietly connects navy and olive, but approximate cargo construction limits the silhouette judgment and pockets may compete. Held at rank 0.",
+            "score": 0,
+            "status": "held",
+            "principle": "Muted temperature variation can separate dark layers without a bright centre",
+            "focalPoint": "Navy corduroy above the subdued olive lower block"
+          }
+        },
+        "charcoal-tee--light-grey-jeans--outer-navy-corduroy-shacket": {
+          "assessment": {
+            "points": [
+              25,
+              16,
+              14,
+              13,
+              11
+            ],
+            "note": "Light-grey #b8b9b7 plain denim clearly separates the navy #161827 outer hem from the lower half, while charcoal #474944 supplies an intermediate grey chest strip. This orderly value ladder is easier to read than the charcoal/black stack. Plain denim also leaves fewer explicit pocket motifs competing with the corduroy chest. The reservation is a bottom-heavy light distribution: the grey trousers can become the first read instead of the dark wales. Their cut is unknown, so a narrow or balancing leg cannot be assumed.",
+            "version": "valet-fashion-v19-corduroy-shacket",
+            "reviewed": "2026-12-22",
+            "reviewer": "Copilot / gpt-6.1-sol (final editorial review; delegated draft model unavailable)",
+            "evidence": "Metadata-led individual judgment drafted by a delegated Copilot agent whose model identity was unavailable; final editorial review by Copilot / gpt-6.1-sol reads all40 notes and five-component tuples. Owner supplies six commercial views and explicitly owns an oversized navy spread-collar full-sleeve corduroy shacket with fine vertical wales, two flapped chest pockets, dark buttons and a straight hem. Size, fibre, weight, dimensions, personal fit and physical clearance over oversized inner sleeves remain unknown. Outer is OPEN and untucked; smooth crew inner is tucked with a visible chest strip and mainly navy outer sleeves. Navy #161827 outer is retained unmasked in two photographic style bases; only inner centre and trousers are recoloured. Five bottoms preserve known washed wide blue denim, straight black and same-design deep-charcoal utility cargos, approximate olive cargo construction and unknown light-grey denim cut. Reiss indexed overshirt guidance supports open plain-tee and jeans styling; MR PORTER indexed layering guidance supports contextual value, texture and shape balance. Full-page retrieval was unavailable (Reiss500, MR PORTER403); neither source proves this garment fits or establishes universal colour bans. Eight smooth crews are this first style edit, not a finding that other textures or Henleys cannot work. Joggers are excluded by owner direction. No props, accessories, new personal ratings, wear claims or dedicated exact-outfit editorials are introduced. AI component points, held recommendation rank0 and personal ratings are distinct. Final image review covers all40 actual rendered palette previews plus three product derivatives and both photo bases' top/bottom mask overlays on the complete labelled review sheet; reused cut, pose and clearance are approximate, not new exact-fit photographs or owner appearance acceptance."
+          },
+          "recommendation": {
+            "title": "Charcoal centre, pale-grey lower block",
+            "mood": "everyday",
+            "reason": "A clear grey-to-navy value ladder and plain denim support the wales, but the brightest area is below the waist and the jean cut is unknown. Held at rank 0.",
+            "score": 0,
+            "status": "held",
+            "principle": "Clear hem separation is useful even when it shifts light away from the torso",
+            "focalPoint": "The navy corduroy edge against light-grey denim"
+          }
+        },
+        "white-tee--blue-jeans--outer-navy-corduroy-shacket": {
+          "assessment": {
+            "points": [
+              27,
+              18,
+              16,
+              14,
+              13
+            ],
+            "note": "Cloud white #eeeef0 creates a clean light chest strip inside navy #161827, with washed blue #7890a8 wide-leg denim forming a softer middle-value continuation below. The visible white centre clarifies that the shacket is open and keeps its wales readable without another textured base. The tucked crew gives the relaxed denim a waist reference, but oversized outer and broad legs still make a generous overall envelope. White is the value focus; corduroy remains the texture focus. This is strong plain-base overshirt logic, not proof of actual sleeve clearance.",
+            "version": "valet-fashion-v19-corduroy-shacket",
+            "reviewed": "2026-12-22",
+            "reviewer": "Copilot / gpt-6.1-sol (final editorial review; delegated draft model unavailable)",
+            "evidence": "Metadata-led individual judgment drafted by a delegated Copilot agent whose model identity was unavailable; final editorial review by Copilot / gpt-6.1-sol reads all40 notes and five-component tuples. Owner supplies six commercial views and explicitly owns an oversized navy spread-collar full-sleeve corduroy shacket with fine vertical wales, two flapped chest pockets, dark buttons and a straight hem. Size, fibre, weight, dimensions, personal fit and physical clearance over oversized inner sleeves remain unknown. Outer is OPEN and untucked; smooth crew inner is tucked with a visible chest strip and mainly navy outer sleeves. Navy #161827 outer is retained unmasked in two photographic style bases; only inner centre and trousers are recoloured. Five bottoms preserve known washed wide blue denim, straight black and same-design deep-charcoal utility cargos, approximate olive cargo construction and unknown light-grey denim cut. Reiss indexed overshirt guidance supports open plain-tee and jeans styling; MR PORTER indexed layering guidance supports contextual value, texture and shape balance. Full-page retrieval was unavailable (Reiss500, MR PORTER403); neither source proves this garment fits or establishes universal colour bans. Eight smooth crews are this first style edit, not a finding that other textures or Henleys cannot work. Joggers are excluded by owner direction. No props, accessories, new personal ratings, wear claims or dedicated exact-outfit editorials are introduced. AI component points, held recommendation rank0 and personal ratings are distinct. Final image review covers all40 actual rendered palette previews plus three product derivatives and both photo bases' top/bottom mask overlays on the complete labelled review sheet; reused cut, pose and clearance are approximate, not new exact-fit photographs or owner appearance acceptance."
+          },
+          "recommendation": {
+            "title": "Cloud-white opening, washed denim",
+            "mood": "everyday",
+            "reason": "White defines the open navy frame and washed denim softens it; broad top-and-leg volume remains the tradeoff. Held at rank 0; ratings stay separate.",
+            "score": 0,
+            "status": "held",
+            "principle": "A light smooth centre separates dark texture from a relaxed denim base",
+            "focalPoint": "The white chest opening framed by navy corduroy"
+          }
+        },
+        "white-tee--black-cargos--outer-navy-corduroy-shacket": {
+          "assessment": {
+            "points": [
+              28,
+              19,
+              17,
+              12,
+              13
+            ],
+            "note": "Cloud white #eeeef0 is an unequivocal centre inside navy #161827, while black #292b2c straight cargos hold the lower field quiet. Restricting the light to the exposed crew strip gives the corduroy panels a particularly readable frame, and the known straight legs counter the oversized outer without requiring a fitted assumption. The reservation is detail rather than palette: two flapped chest pockets and utility trouser pockets create two zones of hardware and patch shapes. Smooth white avoids adding a third texture, but does not erase that competition.",
+            "version": "valet-fashion-v19-corduroy-shacket",
+            "reviewed": "2026-12-22",
+            "reviewer": "Copilot / gpt-6.1-sol (final editorial review; delegated draft model unavailable)",
+            "evidence": "Metadata-led individual judgment drafted by a delegated Copilot agent whose model identity was unavailable; final editorial review by Copilot / gpt-6.1-sol reads all40 notes and five-component tuples. Owner supplies six commercial views and explicitly owns an oversized navy spread-collar full-sleeve corduroy shacket with fine vertical wales, two flapped chest pockets, dark buttons and a straight hem. Size, fibre, weight, dimensions, personal fit and physical clearance over oversized inner sleeves remain unknown. Outer is OPEN and untucked; smooth crew inner is tucked with a visible chest strip and mainly navy outer sleeves. Navy #161827 outer is retained unmasked in two photographic style bases; only inner centre and trousers are recoloured. Five bottoms preserve known washed wide blue denim, straight black and same-design deep-charcoal utility cargos, approximate olive cargo construction and unknown light-grey denim cut. Reiss indexed overshirt guidance supports open plain-tee and jeans styling; MR PORTER indexed layering guidance supports contextual value, texture and shape balance. Full-page retrieval was unavailable (Reiss500, MR PORTER403); neither source proves this garment fits or establishes universal colour bans. Eight smooth crews are this first style edit, not a finding that other textures or Henleys cannot work. Joggers are excluded by owner direction. No props, accessories, new personal ratings, wear claims or dedicated exact-outfit editorials are introduced. AI component points, held recommendation rank0 and personal ratings are distinct. Final image review covers all40 actual rendered palette previews plus three product derivatives and both photo bases' top/bottom mask overlays on the complete labelled review sheet; reused cut, pose and clearance are approximate, not new exact-fit photographs or owner appearance acceptance."
+          },
+          "recommendation": {
+            "title": "White centre, dark utility frame",
+            "mood": "everyday",
+            "reason": "The white centre and straight dark legs give strong hierarchy; chest and cargo pockets remain the competing detail. Held at rank 0 despite strong editorial points.",
+            "score": 0,
+            "status": "held",
+            "principle": "Concentrate light at the opening while letting straight legs steady the roomy outer",
+            "focalPoint": "Cloud white between the navy corduroy fronts"
+          }
+        },
+        "white-tee--deep-charcoal-cargos--outer-navy-corduroy-shacket": {
+          "assessment": {
+            "points": [
+              27,
+              18,
+              17,
+              12,
+              13
+            ],
+            "note": "White #eeeef0 establishes the centre, navy #161827 supplies the darkest surrounding panels and deep charcoal #444444 gives the straight lower half a modestly lighter, separate field. The softer lower contrast is less stark than black while keeping the open torso legible. Straight utility construction supports the relaxed shacket silhouette, but chest flaps and cargo patches still share the detail budget. The grey step is subtle rather than transformative: it does not warrant claiming rich tonal separation or measured fabric distinction beyond the known corduroy-versus-smooth crew.",
+            "version": "valet-fashion-v19-corduroy-shacket",
+            "reviewed": "2026-12-22",
+            "reviewer": "Copilot / gpt-6.1-sol (final editorial review; delegated draft model unavailable)",
+            "evidence": "Metadata-led individual judgment drafted by a delegated Copilot agent whose model identity was unavailable; final editorial review by Copilot / gpt-6.1-sol reads all40 notes and five-component tuples. Owner supplies six commercial views and explicitly owns an oversized navy spread-collar full-sleeve corduroy shacket with fine vertical wales, two flapped chest pockets, dark buttons and a straight hem. Size, fibre, weight, dimensions, personal fit and physical clearance over oversized inner sleeves remain unknown. Outer is OPEN and untucked; smooth crew inner is tucked with a visible chest strip and mainly navy outer sleeves. Navy #161827 outer is retained unmasked in two photographic style bases; only inner centre and trousers are recoloured. Five bottoms preserve known washed wide blue denim, straight black and same-design deep-charcoal utility cargos, approximate olive cargo construction and unknown light-grey denim cut. Reiss indexed overshirt guidance supports open plain-tee and jeans styling; MR PORTER indexed layering guidance supports contextual value, texture and shape balance. Full-page retrieval was unavailable (Reiss500, MR PORTER403); neither source proves this garment fits or establishes universal colour bans. Eight smooth crews are this first style edit, not a finding that other textures or Henleys cannot work. Joggers are excluded by owner direction. No props, accessories, new personal ratings, wear claims or dedicated exact-outfit editorials are introduced. AI component points, held recommendation rank0 and personal ratings are distinct. Final image review covers all40 actual rendered palette previews plus three product derivatives and both photo bases' top/bottom mask overlays on the complete labelled review sheet; reused cut, pose and clearance are approximate, not new exact-fit photographs or owner appearance acceptance."
+          },
+          "recommendation": {
+            "title": "White opening with softened charcoal legs",
+            "mood": "everyday",
+            "reason": "A softer dark lower field preserves the light-centred navy frame, though utility pockets still compete with chest flaps. Held at rank 0.",
+            "score": 0,
+            "status": "held",
+            "principle": "A small lower-value step can soften a graphic outfit without dissolving its centre",
+            "focalPoint": "The white strip and adjoining fine navy wales"
+          }
+        },
+        "white-tee--olive-cargos--outer-navy-corduroy-shacket": {
+          "assessment": {
+            "points": [
+              27,
+              18,
+              14,
+              12,
+              14
+            ],
+            "note": "The light white #eeeef0 opening separates cool navy #161827 from the muted yellow-green olive #737653 lower block. White is the value lead, olive supplies restrained hue character and corduroy remains the only confirmed raised texture. That division of roles is convincing without needing an accessory. However, cargo construction is approximate, so the lower silhouette cannot receive the straight-leg certainty of the black pair. Olive also makes a second coloured field beside the navy; its pocket detail must share attention with the chest flaps rather than being treated as an automatic utility enhancement.",
+            "version": "valet-fashion-v19-corduroy-shacket",
+            "reviewed": "2026-12-22",
+            "reviewer": "Copilot / gpt-6.1-sol (final editorial review; delegated draft model unavailable)",
+            "evidence": "Metadata-led individual judgment drafted by a delegated Copilot agent whose model identity was unavailable; final editorial review by Copilot / gpt-6.1-sol reads all40 notes and five-component tuples. Owner supplies six commercial views and explicitly owns an oversized navy spread-collar full-sleeve corduroy shacket with fine vertical wales, two flapped chest pockets, dark buttons and a straight hem. Size, fibre, weight, dimensions, personal fit and physical clearance over oversized inner sleeves remain unknown. Outer is OPEN and untucked; smooth crew inner is tucked with a visible chest strip and mainly navy outer sleeves. Navy #161827 outer is retained unmasked in two photographic style bases; only inner centre and trousers are recoloured. Five bottoms preserve known washed wide blue denim, straight black and same-design deep-charcoal utility cargos, approximate olive cargo construction and unknown light-grey denim cut. Reiss indexed overshirt guidance supports open plain-tee and jeans styling; MR PORTER indexed layering guidance supports contextual value, texture and shape balance. Full-page retrieval was unavailable (Reiss500, MR PORTER403); neither source proves this garment fits or establishes universal colour bans. Eight smooth crews are this first style edit, not a finding that other textures or Henleys cannot work. Joggers are excluded by owner direction. No props, accessories, new personal ratings, wear claims or dedicated exact-outfit editorials are introduced. AI component points, held recommendation rank0 and personal ratings are distinct. Final image review covers all40 actual rendered palette previews plus three product derivatives and both photo bases' top/bottom mask overlays on the complete labelled review sheet; reused cut, pose and clearance are approximate, not new exact-fit photographs or owner appearance acceptance."
+          },
+          "recommendation": {
+            "title": "White centre between navy and olive",
+            "mood": "everyday",
+            "reason": "White organizes the cool navy and earthy olive fields; unknown cargo shape and multiple pocket zones limit certainty. Held at rank 0.",
+            "score": 0,
+            "status": "held",
+            "principle": "Assign light, colour and texture distinct roles rather than adding equal accents",
+            "focalPoint": "The white chest opening bordered by textured navy"
+          }
+        },
+        "white-tee--light-grey-jeans--outer-navy-corduroy-shacket": {
+          "assessment": {
+            "points": [
+              26,
+              17,
+              14,
+              14,
+              13
+            ],
+            "note": "White #eeeef0 and light-grey #b8b9b7 create a pale central-and-lower column inside the much darker navy #161827 shacket. Plain denim keeps the texture competition lower than utility cargos, making fine wales the obvious surface interest. The soft white-to-grey step is calm rather than flat because the navy fronts supply the boundary. Its tradeoff is that two light areas spread the value focus instead of concentrating it at the chest. The jean cut is unknown, so a streamlined column is a palette description, not a promised silhouette.",
+            "version": "valet-fashion-v19-corduroy-shacket",
+            "reviewed": "2026-12-22",
+            "reviewer": "Copilot / gpt-6.1-sol (final editorial review; delegated draft model unavailable)",
+            "evidence": "Metadata-led individual judgment drafted by a delegated Copilot agent whose model identity was unavailable; final editorial review by Copilot / gpt-6.1-sol reads all40 notes and five-component tuples. Owner supplies six commercial views and explicitly owns an oversized navy spread-collar full-sleeve corduroy shacket with fine vertical wales, two flapped chest pockets, dark buttons and a straight hem. Size, fibre, weight, dimensions, personal fit and physical clearance over oversized inner sleeves remain unknown. Outer is OPEN and untucked; smooth crew inner is tucked with a visible chest strip and mainly navy outer sleeves. Navy #161827 outer is retained unmasked in two photographic style bases; only inner centre and trousers are recoloured. Five bottoms preserve known washed wide blue denim, straight black and same-design deep-charcoal utility cargos, approximate olive cargo construction and unknown light-grey denim cut. Reiss indexed overshirt guidance supports open plain-tee and jeans styling; MR PORTER indexed layering guidance supports contextual value, texture and shape balance. Full-page retrieval was unavailable (Reiss500, MR PORTER403); neither source proves this garment fits or establishes universal colour bans. Eight smooth crews are this first style edit, not a finding that other textures or Henleys cannot work. Joggers are excluded by owner direction. No props, accessories, new personal ratings, wear claims or dedicated exact-outfit editorials are introduced. AI component points, held recommendation rank0 and personal ratings are distinct. Final image review covers all40 actual rendered palette previews plus three product derivatives and both photo bases' top/bottom mask overlays on the complete labelled review sheet; reused cut, pose and clearance are approximate, not new exact-fit photographs or owner appearance acceptance."
+          },
+          "recommendation": {
+            "title": "Pale column, navy corduroy border",
+            "mood": "everyday",
+            "reason": "Plain pale denim leaves the wales clear, but the lower light field dilutes the chest focus and its cut is unconfirmed. Held at rank 0.",
+            "score": 0,
+            "status": "held",
+            "principle": "A pale column can frame dark texture without needing maximum contrast at every boundary",
+            "focalPoint": "Navy corduroy bordering the white-to-grey column"
+          }
+        },
+        "sand-tee--blue-jeans--outer-navy-corduroy-shacket": {
+          "assessment": {
+            "points": [
+              27,
+              17,
+              16,
+              14,
+              13
+            ],
+            "note": "Warm sand #c4a16d makes a muted golden centre against cool navy #161827, and washed blue #7890a8 repeats the blue family at a lighter value below. The exposed smooth sand strip gives the corduroy a warm counterpart without adding another raised surface. Tucking defines the inner-to-denim transition, while the open untucked shacket preserves a relaxed outline. The wide-leg jeans and oversized outer still make substantial combined volume, and similar middle-value sand and denim distribute attention more evenly than a crisp white centre. Warmth is character here, not a universal colour rule.",
+            "version": "valet-fashion-v19-corduroy-shacket",
+            "reviewed": "2026-12-22",
+            "reviewer": "Copilot / gpt-6.1-sol (final editorial review; delegated draft model unavailable)",
+            "evidence": "Metadata-led individual judgment drafted by a delegated Copilot agent whose model identity was unavailable; final editorial review by Copilot / gpt-6.1-sol reads all40 notes and five-component tuples. Owner supplies six commercial views and explicitly owns an oversized navy spread-collar full-sleeve corduroy shacket with fine vertical wales, two flapped chest pockets, dark buttons and a straight hem. Size, fibre, weight, dimensions, personal fit and physical clearance over oversized inner sleeves remain unknown. Outer is OPEN and untucked; smooth crew inner is tucked with a visible chest strip and mainly navy outer sleeves. Navy #161827 outer is retained unmasked in two photographic style bases; only inner centre and trousers are recoloured. Five bottoms preserve known washed wide blue denim, straight black and same-design deep-charcoal utility cargos, approximate olive cargo construction and unknown light-grey denim cut. Reiss indexed overshirt guidance supports open plain-tee and jeans styling; MR PORTER indexed layering guidance supports contextual value, texture and shape balance. Full-page retrieval was unavailable (Reiss500, MR PORTER403); neither source proves this garment fits or establishes universal colour bans. Eight smooth crews are this first style edit, not a finding that other textures or Henleys cannot work. Joggers are excluded by owner direction. No props, accessories, new personal ratings, wear claims or dedicated exact-outfit editorials are introduced. AI component points, held recommendation rank0 and personal ratings are distinct. Final image review covers all40 actual rendered palette previews plus three product derivatives and both photo bases' top/bottom mask overlays on the complete labelled review sheet; reused cut, pose and clearance are approximate, not new exact-fit photographs or owner appearance acceptance."
+          },
+          "recommendation": {
+            "title": "Warm sand inside a blue frame",
+            "mood": "everyday",
+            "reason": "Sand warms the two blue fields without competing texture; broad denim and outer volume plus a less concentrated light focus are the tradeoffs. Held at rank 0.",
+            "score": 0,
+            "status": "held",
+            "principle": "A limited warm centre can animate repeated cool blues",
+            "focalPoint": "The warm sand chest strip against navy wales"
+          }
+        },
+        "sand-tee--black-cargos--outer-navy-corduroy-shacket": {
+          "assessment": {
+            "points": [
+              27,
+              18,
+              17,
+              12,
+              12
+            ],
+            "note": "Sand #c4a16d is the single warm, lighter centre between deep navy #161827 and black #292b2c. Black straight utility legs keep the lower half quieter than washed blue, making the open sand strip particularly clear. The oversized shacket gains a definite lower countershape without requiring slim trousers. This is a strong warm-centred dark frame, although the sand accent is less luminous than white and chest flaps plus cargo pockets introduce competing patch shapes. Smooth inner fabric keeps corduroy as the texture lead rather than rewarding the layer count.",
+            "version": "valet-fashion-v19-corduroy-shacket",
+            "reviewed": "2026-12-22",
+            "reviewer": "Copilot / gpt-6.1-sol (final editorial review; delegated draft model unavailable)",
+            "evidence": "Metadata-led individual judgment drafted by a delegated Copilot agent whose model identity was unavailable; final editorial review by Copilot / gpt-6.1-sol reads all40 notes and five-component tuples. Owner supplies six commercial views and explicitly owns an oversized navy spread-collar full-sleeve corduroy shacket with fine vertical wales, two flapped chest pockets, dark buttons and a straight hem. Size, fibre, weight, dimensions, personal fit and physical clearance over oversized inner sleeves remain unknown. Outer is OPEN and untucked; smooth crew inner is tucked with a visible chest strip and mainly navy outer sleeves. Navy #161827 outer is retained unmasked in two photographic style bases; only inner centre and trousers are recoloured. Five bottoms preserve known washed wide blue denim, straight black and same-design deep-charcoal utility cargos, approximate olive cargo construction and unknown light-grey denim cut. Reiss indexed overshirt guidance supports open plain-tee and jeans styling; MR PORTER indexed layering guidance supports contextual value, texture and shape balance. Full-page retrieval was unavailable (Reiss500, MR PORTER403); neither source proves this garment fits or establishes universal colour bans. Eight smooth crews are this first style edit, not a finding that other textures or Henleys cannot work. Joggers are excluded by owner direction. No props, accessories, new personal ratings, wear claims or dedicated exact-outfit editorials are introduced. AI component points, held recommendation rank0 and personal ratings are distinct. Final image review covers all40 actual rendered palette previews plus three product derivatives and both photo bases' top/bottom mask overlays on the complete labelled review sheet; reused cut, pose and clearance are approximate, not new exact-fit photographs or owner appearance acceptance."
+          },
+          "recommendation": {
+            "title": "Sand-lit centre, black utility base",
+            "mood": "everyday",
+            "reason": "Black straight legs concentrate the warm sand opening; repeated pocket shapes compete with the intended corduroy focus. Held at rank 0.",
+            "score": 0,
+            "status": "held",
+            "principle": "A quiet dark base lets a restrained warm centre lead",
+            "focalPoint": "Sand framed by the navy corduroy fronts"
+          }
+        },
+        "sand-tee--deep-charcoal-cargos--outer-navy-corduroy-shacket": {
+          "assessment": {
+            "points": [
+              26,
+              17,
+              17,
+              12,
+              12
+            ],
+            "note": "Muted warm sand #c4a16d separates cleanly from navy #161827 while deep charcoal #444444 gives the straight lower field a softer endpoint than black. The palette has deliberate warm-versus-cool hierarchy without a highly saturated accent. Compared with black cargos, the slightly lighter grey lower area shares more of the value ladder with sand, so the centre is less isolated. Known straight utility construction supports the roomy outer, but chest flaps and cargo pockets still compete for detail attention. Corduroy contributes enough surface character without another textured inner.",
+            "version": "valet-fashion-v19-corduroy-shacket",
+            "reviewed": "2026-12-22",
+            "reviewer": "Copilot / gpt-6.1-sol (final editorial review; delegated draft model unavailable)",
+            "evidence": "Metadata-led individual judgment drafted by a delegated Copilot agent whose model identity was unavailable; final editorial review by Copilot / gpt-6.1-sol reads all40 notes and five-component tuples. Owner supplies six commercial views and explicitly owns an oversized navy spread-collar full-sleeve corduroy shacket with fine vertical wales, two flapped chest pockets, dark buttons and a straight hem. Size, fibre, weight, dimensions, personal fit and physical clearance over oversized inner sleeves remain unknown. Outer is OPEN and untucked; smooth crew inner is tucked with a visible chest strip and mainly navy outer sleeves. Navy #161827 outer is retained unmasked in two photographic style bases; only inner centre and trousers are recoloured. Five bottoms preserve known washed wide blue denim, straight black and same-design deep-charcoal utility cargos, approximate olive cargo construction and unknown light-grey denim cut. Reiss indexed overshirt guidance supports open plain-tee and jeans styling; MR PORTER indexed layering guidance supports contextual value, texture and shape balance. Full-page retrieval was unavailable (Reiss500, MR PORTER403); neither source proves this garment fits or establishes universal colour bans. Eight smooth crews are this first style edit, not a finding that other textures or Henleys cannot work. Joggers are excluded by owner direction. No props, accessories, new personal ratings, wear claims or dedicated exact-outfit editorials are introduced. AI component points, held recommendation rank0 and personal ratings are distinct. Final image review covers all40 actual rendered palette previews plus three product derivatives and both photo bases' top/bottom mask overlays on the complete labelled review sheet; reused cut, pose and clearance are approximate, not new exact-fit photographs or owner appearance acceptance."
+          },
+          "recommendation": {
+            "title": "Sand warmth over charcoal utility",
+            "mood": "everyday",
+            "reason": "Charcoal softens the sand-and-navy contrast while straight legs hold shape; the centre is less isolated and utility detail remains busy. Held at rank 0.",
+            "score": 0,
+            "status": "held",
+            "principle": "Soften a dark frame without pretending small value steps are dramatic",
+            "focalPoint": "The warm sand opening beside fine navy corduroy"
+          }
+        },
+        "sand-tee--olive-cargos--outer-navy-corduroy-shacket": {
+          "assessment": {
+            "points": [
+              25,
+              16,
+              14,
+              12,
+              13
+            ],
+            "note": "Sand #c4a16d and olive #737653 form a muted earthy centre-and-base relationship beneath cool navy #161827. The warm sand opening is lighter than olive, giving those two coloured areas an order rather than equal emphasis. Corduroy suits this restrained texture-led direction, with the smooth crew preventing raised-surface overload. Nevertheless, sand and olive together shift the character toward an earthy utility palette, so the navy wales are less singular than with a white centre. Olive construction is approximate and potential cargo pockets compete with chest flaps; no straight-leg balance is established.",
+            "version": "valet-fashion-v19-corduroy-shacket",
+            "reviewed": "2026-12-22",
+            "reviewer": "Copilot / gpt-6.1-sol (final editorial review; delegated draft model unavailable)",
+            "evidence": "Metadata-led individual judgment drafted by a delegated Copilot agent whose model identity was unavailable; final editorial review by Copilot / gpt-6.1-sol reads all40 notes and five-component tuples. Owner supplies six commercial views and explicitly owns an oversized navy spread-collar full-sleeve corduroy shacket with fine vertical wales, two flapped chest pockets, dark buttons and a straight hem. Size, fibre, weight, dimensions, personal fit and physical clearance over oversized inner sleeves remain unknown. Outer is OPEN and untucked; smooth crew inner is tucked with a visible chest strip and mainly navy outer sleeves. Navy #161827 outer is retained unmasked in two photographic style bases; only inner centre and trousers are recoloured. Five bottoms preserve known washed wide blue denim, straight black and same-design deep-charcoal utility cargos, approximate olive cargo construction and unknown light-grey denim cut. Reiss indexed overshirt guidance supports open plain-tee and jeans styling; MR PORTER indexed layering guidance supports contextual value, texture and shape balance. Full-page retrieval was unavailable (Reiss500, MR PORTER403); neither source proves this garment fits or establishes universal colour bans. Eight smooth crews are this first style edit, not a finding that other textures or Henleys cannot work. Joggers are excluded by owner direction. No props, accessories, new personal ratings, wear claims or dedicated exact-outfit editorials are introduced. AI component points, held recommendation rank0 and personal ratings are distinct. Final image review covers all40 actual rendered palette previews plus three product derivatives and both photo bases' top/bottom mask overlays on the complete labelled review sheet; reused cut, pose and clearance are approximate, not new exact-fit photographs or owner appearance acceptance."
+          },
+          "recommendation": {
+            "title": "Sand and olive beneath cool corduroy",
+            "mood": "everyday",
+            "reason": "An ordered earthy centre and base give character, but two coloured support fields and uncertain cargo detail share the navy texture's attention. Held at rank 0.",
+            "score": 0,
+            "status": "held",
+            "principle": "Muted earth colours still need an explicit light-to-dark order",
+            "focalPoint": "The sand opening, with navy corduroy as the surface lead"
+          }
+        },
+        "sand-tee--light-grey-jeans--outer-navy-corduroy-shacket": {
+          "assessment": {
+            "points": [
+              25,
+              16,
+              14,
+              14,
+              12
+            ],
+            "note": "Warm sand #c4a16d and cooler pale grey #b8b9b7 make a gentle temperature split inside the deep navy #161827 frame. Plain denim gives the corduroy wales more visual room than utility trousers do, and the tucked inner establishes a change of material at the waist. The lighter grey lower field can outshine the sand centre, however, so the warm accent is not an unequivocal focal point. Sand-to-grey is subtle rather than muddy by definition; the practical uncertainty is the unknown jean cut and resulting volume under the oversized straight hem.",
+            "version": "valet-fashion-v19-corduroy-shacket",
+            "reviewed": "2026-12-22",
+            "reviewer": "Copilot / gpt-6.1-sol (final editorial review; delegated draft model unavailable)",
+            "evidence": "Metadata-led individual judgment drafted by a delegated Copilot agent whose model identity was unavailable; final editorial review by Copilot / gpt-6.1-sol reads all40 notes and five-component tuples. Owner supplies six commercial views and explicitly owns an oversized navy spread-collar full-sleeve corduroy shacket with fine vertical wales, two flapped chest pockets, dark buttons and a straight hem. Size, fibre, weight, dimensions, personal fit and physical clearance over oversized inner sleeves remain unknown. Outer is OPEN and untucked; smooth crew inner is tucked with a visible chest strip and mainly navy outer sleeves. Navy #161827 outer is retained unmasked in two photographic style bases; only inner centre and trousers are recoloured. Five bottoms preserve known washed wide blue denim, straight black and same-design deep-charcoal utility cargos, approximate olive cargo construction and unknown light-grey denim cut. Reiss indexed overshirt guidance supports open plain-tee and jeans styling; MR PORTER indexed layering guidance supports contextual value, texture and shape balance. Full-page retrieval was unavailable (Reiss500, MR PORTER403); neither source proves this garment fits or establishes universal colour bans. Eight smooth crews are this first style edit, not a finding that other textures or Henleys cannot work. Joggers are excluded by owner direction. No props, accessories, new personal ratings, wear claims or dedicated exact-outfit editorials are introduced. AI component points, held recommendation rank0 and personal ratings are distinct. Final image review covers all40 actual rendered palette previews plus three product derivatives and both photo bases' top/bottom mask overlays on the complete labelled review sheet; reused cut, pose and clearance are approximate, not new exact-fit photographs or owner appearance acceptance."
+          },
+          "recommendation": {
+            "title": "Sand centre above pale-grey denim",
+            "mood": "everyday",
+            "reason": "Quiet plain denim clears space for corduroy, but its lighter value can displace the sand focal strip and its cut is unknown. Held at rank 0.",
+            "score": 0,
+            "status": "held",
+            "principle": "Temperature contrast can be useful even when the lightest field sits below the centre",
+            "focalPoint": "Warm sand beside the navy wales, challenged by lighter grey legs"
+          }
+        },
+        "lilac-tee--blue-jeans--outer-navy-corduroy-shacket": {
+          "assessment": {
+            "points": [
+              26,
+              17,
+              16,
+              13,
+              13
+            ],
+            "note": "Pale lilac #d3bfdd makes a soft coloured opening against deep navy #161827, while washed blue #7890a8 continues a cool, muted family below. Lilac is light enough to reveal the open front without the starkness of white and gives more hue character than charcoal. The smooth exposed strip lets navy wales remain the texture lead. Washed denim and corduroy add two surface identities rather than one, and wide legs with the oversized outer keep the outline broad despite the tucked inner. The result is coherent but softer and less sharply centred than white with black cargos.",
+            "version": "valet-fashion-v19-corduroy-shacket",
+            "reviewed": "2026-12-22",
+            "reviewer": "Copilot / gpt-6.1-sol (final editorial review; delegated draft model unavailable)",
+            "evidence": "Metadata-led individual judgment drafted by a delegated Copilot agent whose model identity was unavailable; final editorial review by Copilot / gpt-6.1-sol reads all40 notes and five-component tuples. Owner supplies six commercial views and explicitly owns an oversized navy spread-collar full-sleeve corduroy shacket with fine vertical wales, two flapped chest pockets, dark buttons and a straight hem. Size, fibre, weight, dimensions, personal fit and physical clearance over oversized inner sleeves remain unknown. Outer is OPEN and untucked; smooth crew inner is tucked with a visible chest strip and mainly navy outer sleeves. Navy #161827 outer is retained unmasked in two photographic style bases; only inner centre and trousers are recoloured. Five bottoms preserve known washed wide blue denim, straight black and same-design deep-charcoal utility cargos, approximate olive cargo construction and unknown light-grey denim cut. Reiss indexed overshirt guidance supports open plain-tee and jeans styling; MR PORTER indexed layering guidance supports contextual value, texture and shape balance. Full-page retrieval was unavailable (Reiss500, MR PORTER403); neither source proves this garment fits or establishes universal colour bans. Eight smooth crews are this first style edit, not a finding that other textures or Henleys cannot work. Joggers are excluded by owner direction. No props, accessories, new personal ratings, wear claims or dedicated exact-outfit editorials are introduced. AI component points, held recommendation rank0 and personal ratings are distinct. Final image review covers all40 actual rendered palette previews plus three product derivatives and both photo bases' top/bottom mask overlays on the complete labelled review sheet; reused cut, pose and clearance are approximate, not new exact-fit photographs or owner appearance acceptance."
+          },
+          "recommendation": {
+            "title": "Lilac opening in washed blues",
+            "mood": "everyday",
+            "reason": "Lilac adds a soft light centre to related blues, though broad volumes and two visible textured materials reduce crispness. Held at rank 0.",
+            "score": 0,
+            "status": "held",
+            "principle": "A pale coloured centre can clarify an open dark layer without stark white",
+            "focalPoint": "The lilac chest strip between navy corduroy panels"
+          }
+        },
+        "lilac-tee--black-cargos--outer-navy-corduroy-shacket": {
+          "assessment": {
+            "points": [
+              26,
+              18,
+              17,
+              12,
+              12
+            ],
+            "note": "Lilac #d3bfdd is the only pale coloured field inside navy #161827 and above black #292b2c, so its opening reads clearly without becoming a high-saturation accent. Straight black cargos steady the oversized shacket and concentrate attention higher than washed denim would. The slightly powdery lilac character softens the workwear-like pocket forms rather than automatically clashing with them. Still, chest flaps and utility pockets remain a double detail system, and the plain inner cannot remove that competition. Navy wales are the tactile lead, not evidence that the extra layer improves actual fit.",
+            "version": "valet-fashion-v19-corduroy-shacket",
+            "reviewed": "2026-12-22",
+            "reviewer": "Copilot / gpt-6.1-sol (final editorial review; delegated draft model unavailable)",
+            "evidence": "Metadata-led individual judgment drafted by a delegated Copilot agent whose model identity was unavailable; final editorial review by Copilot / gpt-6.1-sol reads all40 notes and five-component tuples. Owner supplies six commercial views and explicitly owns an oversized navy spread-collar full-sleeve corduroy shacket with fine vertical wales, two flapped chest pockets, dark buttons and a straight hem. Size, fibre, weight, dimensions, personal fit and physical clearance over oversized inner sleeves remain unknown. Outer is OPEN and untucked; smooth crew inner is tucked with a visible chest strip and mainly navy outer sleeves. Navy #161827 outer is retained unmasked in two photographic style bases; only inner centre and trousers are recoloured. Five bottoms preserve known washed wide blue denim, straight black and same-design deep-charcoal utility cargos, approximate olive cargo construction and unknown light-grey denim cut. Reiss indexed overshirt guidance supports open plain-tee and jeans styling; MR PORTER indexed layering guidance supports contextual value, texture and shape balance. Full-page retrieval was unavailable (Reiss500, MR PORTER403); neither source proves this garment fits or establishes universal colour bans. Eight smooth crews are this first style edit, not a finding that other textures or Henleys cannot work. Joggers are excluded by owner direction. No props, accessories, new personal ratings, wear claims or dedicated exact-outfit editorials are introduced. AI component points, held recommendation rank0 and personal ratings are distinct. Final image review covers all40 actual rendered palette previews plus three product derivatives and both photo bases' top/bottom mask overlays on the complete labelled review sheet; reused cut, pose and clearance are approximate, not new exact-fit photographs or owner appearance acceptance."
+          },
+          "recommendation": {
+            "title": "Lilac light in a dark utility frame",
+            "mood": "everyday",
+            "reason": "The isolated lilac opening has clear hierarchy and straight legs support the outer; competing chest and cargo pockets are the reservation. Held at rank 0.",
+            "score": 0,
+            "status": "held",
+            "principle": "Soft colour can lead a utility composition when its field is controlled",
+            "focalPoint": "The pale lilac centre against navy corduroy"
+          }
+        },
+        "lilac-tee--deep-charcoal-cargos--outer-navy-corduroy-shacket": {
+          "assessment": {
+            "points": [
+              26,
+              16,
+              17,
+              12,
+              12
+            ],
+            "note": "Lilac #d3bfdd lifts the navy #161827 outer, while deep charcoal #444444 creates a softer lower contrast than black. The small grey value step keeps the lower field distinct without introducing another hue, and the confirmed straight cargos suit a roomy open shacket. Compared with lilac and black, the softened dark surround gives the centre less graphic isolation; the composition is gentle rather than especially decisive. Smooth lilac supports corduroy, but chest flaps and trouser patch details still spread visual activity across two heights. Grey is not credited with an unverified fabric refinement.",
+            "version": "valet-fashion-v19-corduroy-shacket",
+            "reviewed": "2026-12-22",
+            "reviewer": "Copilot / gpt-6.1-sol (final editorial review; delegated draft model unavailable)",
+            "evidence": "Metadata-led individual judgment drafted by a delegated Copilot agent whose model identity was unavailable; final editorial review by Copilot / gpt-6.1-sol reads all40 notes and five-component tuples. Owner supplies six commercial views and explicitly owns an oversized navy spread-collar full-sleeve corduroy shacket with fine vertical wales, two flapped chest pockets, dark buttons and a straight hem. Size, fibre, weight, dimensions, personal fit and physical clearance over oversized inner sleeves remain unknown. Outer is OPEN and untucked; smooth crew inner is tucked with a visible chest strip and mainly navy outer sleeves. Navy #161827 outer is retained unmasked in two photographic style bases; only inner centre and trousers are recoloured. Five bottoms preserve known washed wide blue denim, straight black and same-design deep-charcoal utility cargos, approximate olive cargo construction and unknown light-grey denim cut. Reiss indexed overshirt guidance supports open plain-tee and jeans styling; MR PORTER indexed layering guidance supports contextual value, texture and shape balance. Full-page retrieval was unavailable (Reiss500, MR PORTER403); neither source proves this garment fits or establishes universal colour bans. Eight smooth crews are this first style edit, not a finding that other textures or Henleys cannot work. Joggers are excluded by owner direction. No props, accessories, new personal ratings, wear claims or dedicated exact-outfit editorials are introduced. AI component points, held recommendation rank0 and personal ratings are distinct. Final image review covers all40 actual rendered palette previews plus three product derivatives and both photo bases' top/bottom mask overlays on the complete labelled review sheet; reused cut, pose and clearance are approximate, not new exact-fit photographs or owner appearance acceptance."
+          },
+          "recommendation": {
+            "title": "Lilac with a softened charcoal base",
+            "mood": "everyday",
+            "reason": "The neutral lower step keeps lilac readable without adding hue, but weakens the graphic frame and retains pocket competition. Held at rank 0.",
+            "score": 0,
+            "status": "held",
+            "principle": "Softening the dark base trades graphic concentration for tonal gentleness",
+            "focalPoint": "The lilac opening and adjoining navy wales"
+          }
+        },
+        "lilac-tee--olive-cargos--outer-navy-corduroy-shacket": {
+          "assessment": {
+            "points": [
+              24,
+              16,
+              14,
+              12,
+              13
+            ],
+            "note": "Lilac #d3bfdd and muted olive #737653 make a more unusual cool-pale versus earthy-green relationship, with navy #161827 acting as the deepest frame. The lilac chest strip is clearly lighter and therefore leads, rather than asking all three hues to compete equally. This gives the corduroy edit character, but olive adds a substantial second colour field and its pocket detail may rival the flapped chest pockets. With olive cargo construction approximate, neither precise leg volume nor a neat utility silhouette is established. This is an intentional option with more moving parts, not a universal lilac/olive prohibition.",
+            "version": "valet-fashion-v19-corduroy-shacket",
+            "reviewed": "2026-12-22",
+            "reviewer": "Copilot / gpt-6.1-sol (final editorial review; delegated draft model unavailable)",
+            "evidence": "Metadata-led individual judgment drafted by a delegated Copilot agent whose model identity was unavailable; final editorial review by Copilot / gpt-6.1-sol reads all40 notes and five-component tuples. Owner supplies six commercial views and explicitly owns an oversized navy spread-collar full-sleeve corduroy shacket with fine vertical wales, two flapped chest pockets, dark buttons and a straight hem. Size, fibre, weight, dimensions, personal fit and physical clearance over oversized inner sleeves remain unknown. Outer is OPEN and untucked; smooth crew inner is tucked with a visible chest strip and mainly navy outer sleeves. Navy #161827 outer is retained unmasked in two photographic style bases; only inner centre and trousers are recoloured. Five bottoms preserve known washed wide blue denim, straight black and same-design deep-charcoal utility cargos, approximate olive cargo construction and unknown light-grey denim cut. Reiss indexed overshirt guidance supports open plain-tee and jeans styling; MR PORTER indexed layering guidance supports contextual value, texture and shape balance. Full-page retrieval was unavailable (Reiss500, MR PORTER403); neither source proves this garment fits or establishes universal colour bans. Eight smooth crews are this first style edit, not a finding that other textures or Henleys cannot work. Joggers are excluded by owner direction. No props, accessories, new personal ratings, wear claims or dedicated exact-outfit editorials are introduced. AI component points, held recommendation rank0 and personal ratings are distinct. Final image review covers all40 actual rendered palette previews plus three product derivatives and both photo bases' top/bottom mask overlays on the complete labelled review sheet; reused cut, pose and clearance are approximate, not new exact-fit photographs or owner appearance acceptance."
+          },
+          "recommendation": {
+            "title": "Lilac accent over muted olive",
+            "mood": "everyday",
+            "reason": "Lilac leads an unusual muted palette, but a second coloured lower field and uncertain cargo details dilute the corduroy-only emphasis. Held at rank 0.",
+            "score": 0,
+            "status": "held",
+            "principle": "Unusual muted hues need value hierarchy, not a blanket compatibility rule",
+            "focalPoint": "The pale lilac opening against deep navy"
+          }
+        },
+        "lilac-tee--light-grey-jeans--outer-navy-corduroy-shacket": {
+          "assessment": {
+            "points": [
+              26,
+              16,
+              14,
+              14,
+              13
+            ],
+            "note": "Lilac #d3bfdd and pale grey #b8b9b7 give a soft cool interior-and-base palette, bounded by much darker navy #161827. The lilac contributes a restrained hue distinction without fighting the fine wales, while plain denim avoids the explicit cargo-pocket competition. The close pale values make a gentle column, however, so the chest opening is less isolated than with black trousers. It could read as a large pale field beneath a dark border rather than one narrow focal strip. The jean cut is unknown, preventing a claim that the silhouette is as clean as the palette.",
+            "version": "valet-fashion-v19-corduroy-shacket",
+            "reviewed": "2026-12-22",
+            "reviewer": "Copilot / gpt-6.1-sol (final editorial review; delegated draft model unavailable)",
+            "evidence": "Metadata-led individual judgment drafted by a delegated Copilot agent whose model identity was unavailable; final editorial review by Copilot / gpt-6.1-sol reads all40 notes and five-component tuples. Owner supplies six commercial views and explicitly owns an oversized navy spread-collar full-sleeve corduroy shacket with fine vertical wales, two flapped chest pockets, dark buttons and a straight hem. Size, fibre, weight, dimensions, personal fit and physical clearance over oversized inner sleeves remain unknown. Outer is OPEN and untucked; smooth crew inner is tucked with a visible chest strip and mainly navy outer sleeves. Navy #161827 outer is retained unmasked in two photographic style bases; only inner centre and trousers are recoloured. Five bottoms preserve known washed wide blue denim, straight black and same-design deep-charcoal utility cargos, approximate olive cargo construction and unknown light-grey denim cut. Reiss indexed overshirt guidance supports open plain-tee and jeans styling; MR PORTER indexed layering guidance supports contextual value, texture and shape balance. Full-page retrieval was unavailable (Reiss500, MR PORTER403); neither source proves this garment fits or establishes universal colour bans. Eight smooth crews are this first style edit, not a finding that other textures or Henleys cannot work. Joggers are excluded by owner direction. No props, accessories, new personal ratings, wear claims or dedicated exact-outfit editorials are introduced. AI component points, held recommendation rank0 and personal ratings are distinct. Final image review covers all40 actual rendered palette previews plus three product derivatives and both photo bases' top/bottom mask overlays on the complete labelled review sheet; reused cut, pose and clearance are approximate, not new exact-fit photographs or owner appearance acceptance."
+          },
+          "recommendation": {
+            "title": "Lilac and grey, edged in navy",
+            "mood": "everyday",
+            "reason": "The soft cool column leaves corduroy as the surface lead, but pale legs diffuse the chest focus and their shape is unknown. Held at rank 0.",
+            "score": 0,
+            "status": "held",
+            "principle": "Related pale fields can be coherent without producing a single concentrated light",
+            "focalPoint": "The navy wales bordering the lilac-to-grey field"
+          }
+        },
+        "red-tee--blue-jeans--outer-navy-corduroy-shacket": {
+          "assessment": {
+            "points": [
+              25,
+              17,
+              16,
+              12,
+              12
+            ],
+            "note": "Brick red #b73540 provides the strongest saturation accent inside navy #161827, while washed blue #7890a8 keeps the lower hue related to the outer. The limited exposed red strip makes the accent more controlled than a full red torso. Its colour pull nevertheless competes with the intended corduroy texture focus, and washed denim introduces another visible surface. Wide legs and an oversized outer read relaxed together, with the tucked inner marking a waist rather than guaranteeing a balanced length. This is a lively red/blue relationship, not an exact complementary-colour claim.",
+            "version": "valet-fashion-v19-corduroy-shacket",
+            "reviewed": "2026-12-22",
+            "reviewer": "Copilot / gpt-6.1-sol (final editorial review; delegated draft model unavailable)",
+            "evidence": "Metadata-led individual judgment drafted by a delegated Copilot agent whose model identity was unavailable; final editorial review by Copilot / gpt-6.1-sol reads all40 notes and five-component tuples. Owner supplies six commercial views and explicitly owns an oversized navy spread-collar full-sleeve corduroy shacket with fine vertical wales, two flapped chest pockets, dark buttons and a straight hem. Size, fibre, weight, dimensions, personal fit and physical clearance over oversized inner sleeves remain unknown. Outer is OPEN and untucked; smooth crew inner is tucked with a visible chest strip and mainly navy outer sleeves. Navy #161827 outer is retained unmasked in two photographic style bases; only inner centre and trousers are recoloured. Five bottoms preserve known washed wide blue denim, straight black and same-design deep-charcoal utility cargos, approximate olive cargo construction and unknown light-grey denim cut. Reiss indexed overshirt guidance supports open plain-tee and jeans styling; MR PORTER indexed layering guidance supports contextual value, texture and shape balance. Full-page retrieval was unavailable (Reiss500, MR PORTER403); neither source proves this garment fits or establishes universal colour bans. Eight smooth crews are this first style edit, not a finding that other textures or Henleys cannot work. Joggers are excluded by owner direction. No props, accessories, new personal ratings, wear claims or dedicated exact-outfit editorials are introduced. AI component points, held recommendation rank0 and personal ratings are distinct. Final image review covers all40 actual rendered palette previews plus three product derivatives and both photo bases' top/bottom mask overlays on the complete labelled review sheet; reused cut, pose and clearance are approximate, not new exact-fit photographs or owner appearance acceptance."
+          },
+          "recommendation": {
+            "title": "Brick-red opening, washed-blue base",
+            "mood": "everyday",
+            "reason": "The narrow red opening controls a strong accent, but saturation and denim texture pull attention from the wales while broad volumes remain. Held at rank 0.",
+            "score": 0,
+            "status": "held",
+            "principle": "Limit the exposed area of a strong accent instead of calling every contrast complementary",
+            "focalPoint": "The brick-red centre, with navy corduroy as the competing texture lead"
+          }
+        },
+        "red-tee--black-cargos--outer-navy-corduroy-shacket": {
+          "assessment": {
+            "points": [
+              25,
+              17,
+              17,
+              11,
+              12
+            ],
+            "note": "Brick red #b73540 is strongly isolated between deep navy #161827 and black #292b2c, so the open front has a decisive colour focus. Straight black utility trousers give the oversized outer a coherent lower countershape and keep the red concentrated above. The tradeoff for this clarity is that red saturation can lead more emphatically than the corduroy itself. Chest flaps and cargo patches add another competing detail system to that colour accent. The smooth inner prevents texture overload, but this remains an accent-led interpretation rather than the purest expression of a corduroy-led brief.",
+            "version": "valet-fashion-v19-corduroy-shacket",
+            "reviewed": "2026-12-22",
+            "reviewer": "Copilot / gpt-6.1-sol (final editorial review; delegated draft model unavailable)",
+            "evidence": "Metadata-led individual judgment drafted by a delegated Copilot agent whose model identity was unavailable; final editorial review by Copilot / gpt-6.1-sol reads all40 notes and five-component tuples. Owner supplies six commercial views and explicitly owns an oversized navy spread-collar full-sleeve corduroy shacket with fine vertical wales, two flapped chest pockets, dark buttons and a straight hem. Size, fibre, weight, dimensions, personal fit and physical clearance over oversized inner sleeves remain unknown. Outer is OPEN and untucked; smooth crew inner is tucked with a visible chest strip and mainly navy outer sleeves. Navy #161827 outer is retained unmasked in two photographic style bases; only inner centre and trousers are recoloured. Five bottoms preserve known washed wide blue denim, straight black and same-design deep-charcoal utility cargos, approximate olive cargo construction and unknown light-grey denim cut. Reiss indexed overshirt guidance supports open plain-tee and jeans styling; MR PORTER indexed layering guidance supports contextual value, texture and shape balance. Full-page retrieval was unavailable (Reiss500, MR PORTER403); neither source proves this garment fits or establishes universal colour bans. Eight smooth crews are this first style edit, not a finding that other textures or Henleys cannot work. Joggers are excluded by owner direction. No props, accessories, new personal ratings, wear claims or dedicated exact-outfit editorials are introduced. AI component points, held recommendation rank0 and personal ratings are distinct. Final image review covers all40 actual rendered palette previews plus three product derivatives and both photo bases' top/bottom mask overlays on the complete labelled review sheet; reused cut, pose and clearance are approximate, not new exact-fit photographs or owner appearance acceptance."
+          },
+          "recommendation": {
+            "title": "Brick red in the navy-black frame",
+            "mood": "everyday",
+            "reason": "Straight dark legs make red decisive, yet its saturation plus utility pockets competes with the corduroy-led intention. Held at rank 0.",
+            "score": 0,
+            "status": "held",
+            "principle": "A clear accent can be successful while still challenging the intended texture hierarchy",
+            "focalPoint": "The isolated brick-red chest opening"
+          }
+        },
+        "red-tee--deep-charcoal-cargos--outer-navy-corduroy-shacket": {
+          "assessment": {
+            "points": [
+              24,
+              16,
+              17,
+              11,
+              11
+            ],
+            "note": "Brick red #b73540 still leads in saturation against navy #161827 and deep charcoal #444444, but the grey lower field softens the accent's isolation compared with black. That softer surround is workable, not a colour error. It also leaves a less decisive arrangement of three medium-to-dark blocks, asking the corduroy and red opening to share the centre of interest. Straight utility legs give known silhouette support to the roomy shacket, while their patches compete with the flapped chest pockets. Neither a vivid centre nor a second layer resolves that detail competition automatically.",
+            "version": "valet-fashion-v19-corduroy-shacket",
+            "reviewed": "2026-12-22",
+            "reviewer": "Copilot / gpt-6.1-sol (final editorial review; delegated draft model unavailable)",
+            "evidence": "Metadata-led individual judgment drafted by a delegated Copilot agent whose model identity was unavailable; final editorial review by Copilot / gpt-6.1-sol reads all40 notes and five-component tuples. Owner supplies six commercial views and explicitly owns an oversized navy spread-collar full-sleeve corduroy shacket with fine vertical wales, two flapped chest pockets, dark buttons and a straight hem. Size, fibre, weight, dimensions, personal fit and physical clearance over oversized inner sleeves remain unknown. Outer is OPEN and untucked; smooth crew inner is tucked with a visible chest strip and mainly navy outer sleeves. Navy #161827 outer is retained unmasked in two photographic style bases; only inner centre and trousers are recoloured. Five bottoms preserve known washed wide blue denim, straight black and same-design deep-charcoal utility cargos, approximate olive cargo construction and unknown light-grey denim cut. Reiss indexed overshirt guidance supports open plain-tee and jeans styling; MR PORTER indexed layering guidance supports contextual value, texture and shape balance. Full-page retrieval was unavailable (Reiss500, MR PORTER403); neither source proves this garment fits or establishes universal colour bans. Eight smooth crews are this first style edit, not a finding that other textures or Henleys cannot work. Joggers are excluded by owner direction. No props, accessories, new personal ratings, wear claims or dedicated exact-outfit editorials are introduced. AI component points, held recommendation rank0 and personal ratings are distinct. Final image review covers all40 actual rendered palette previews plus three product derivatives and both photo bases' top/bottom mask overlays on the complete labelled review sheet; reused cut, pose and clearance are approximate, not new exact-fit photographs or owner appearance acceptance."
+          },
+          "recommendation": {
+            "title": "Brick red over softened charcoal",
+            "mood": "everyday",
+            "reason": "Charcoal softens the red accent without adding hue, but makes its frame less decisive while chest and cargo details remain active. Held at rank 0.",
+            "score": 0,
+            "status": "held",
+            "principle": "A softer dark surround changes accent hierarchy rather than automatically improving it",
+            "focalPoint": "The red opening beside dark navy wales"
+          }
+        },
+        "red-tee--olive-cargos--outer-navy-corduroy-shacket": {
+          "assessment": {
+            "points": [
+              21,
+              14,
+              14,
+              12,
+              11
+            ],
+            "note": "Brick red #b73540, olive #737653 and navy #161827 supply three distinct coloured fields, with the red chest strip carrying the highest saturation. Muting the olive and restricting red to the opening keeps this from being equal-strength colour blocking. Even so, olive's substantial lower area competes with red while navy corduroy is meant to remain the texture focus; the whole feels less settled than red over black. Possible cargo detail adds to the chest flaps, and olive construction is approximate. This conditional judgment concerns this exact colour/texture arrangement, not a universal red-and-olive ban.",
+            "version": "valet-fashion-v19-corduroy-shacket",
+            "reviewed": "2026-12-22",
+            "reviewer": "Copilot / gpt-6.1-sol (final editorial review; delegated draft model unavailable)",
+            "evidence": "Metadata-led individual judgment drafted by a delegated Copilot agent whose model identity was unavailable; final editorial review by Copilot / gpt-6.1-sol reads all40 notes and five-component tuples. Owner supplies six commercial views and explicitly owns an oversized navy spread-collar full-sleeve corduroy shacket with fine vertical wales, two flapped chest pockets, dark buttons and a straight hem. Size, fibre, weight, dimensions, personal fit and physical clearance over oversized inner sleeves remain unknown. Outer is OPEN and untucked; smooth crew inner is tucked with a visible chest strip and mainly navy outer sleeves. Navy #161827 outer is retained unmasked in two photographic style bases; only inner centre and trousers are recoloured. Five bottoms preserve known washed wide blue denim, straight black and same-design deep-charcoal utility cargos, approximate olive cargo construction and unknown light-grey denim cut. Reiss indexed overshirt guidance supports open plain-tee and jeans styling; MR PORTER indexed layering guidance supports contextual value, texture and shape balance. Full-page retrieval was unavailable (Reiss500, MR PORTER403); neither source proves this garment fits or establishes universal colour bans. Eight smooth crews are this first style edit, not a finding that other textures or Henleys cannot work. Joggers are excluded by owner direction. No props, accessories, new personal ratings, wear claims or dedicated exact-outfit editorials are introduced. AI component points, held recommendation rank0 and personal ratings are distinct. Final image review covers all40 actual rendered palette previews plus three product derivatives and both photo bases' top/bottom mask overlays on the complete labelled review sheet; reused cut, pose and clearance are approximate, not new exact-fit photographs or owner appearance acceptance."
+          },
+          "recommendation": {
+            "title": "Brick-red accent against olive utility",
+            "mood": "everyday",
+            "reason": "A narrow red strip controls the accent, but olive, pocket detail and navy wales leave several competing roles; cargo shape is unverified. Held at rank 0.",
+            "score": 0,
+            "status": "held",
+            "principle": "Several coloured fields need stronger role separation than mutedness alone provides",
+            "focalPoint": "The red chest opening, contested by the olive lower block"
+          }
+        },
+        "red-tee--light-grey-jeans--outer-navy-corduroy-shacket": {
+          "assessment": {
+            "points": [
+              24,
+              16,
+              14,
+              14,
+              12
+            ],
+            "note": "Red #b73540 leads saturation, light-grey #b8b9b7 leads lightness and navy #161827 supplies the darkest textured frame. Those distinct roles make a readable palette, with plain denim leaving the wales freer of utility-pocket competition. There are nevertheless two focal invitations: the red opening and the large pale lower field. For a corduroy-led edit that is less concentrated than a quiet dark base, even though neither red nor pale grey is inherently unsuitable. The jean cut is unknown, so the palette's clean blocks cannot be converted into a confident leg-volume claim.",
+            "version": "valet-fashion-v19-corduroy-shacket",
+            "reviewed": "2026-12-22",
+            "reviewer": "Copilot / gpt-6.1-sol (final editorial review; delegated draft model unavailable)",
+            "evidence": "Metadata-led individual judgment drafted by a delegated Copilot agent whose model identity was unavailable; final editorial review by Copilot / gpt-6.1-sol reads all40 notes and five-component tuples. Owner supplies six commercial views and explicitly owns an oversized navy spread-collar full-sleeve corduroy shacket with fine vertical wales, two flapped chest pockets, dark buttons and a straight hem. Size, fibre, weight, dimensions, personal fit and physical clearance over oversized inner sleeves remain unknown. Outer is OPEN and untucked; smooth crew inner is tucked with a visible chest strip and mainly navy outer sleeves. Navy #161827 outer is retained unmasked in two photographic style bases; only inner centre and trousers are recoloured. Five bottoms preserve known washed wide blue denim, straight black and same-design deep-charcoal utility cargos, approximate olive cargo construction and unknown light-grey denim cut. Reiss indexed overshirt guidance supports open plain-tee and jeans styling; MR PORTER indexed layering guidance supports contextual value, texture and shape balance. Full-page retrieval was unavailable (Reiss500, MR PORTER403); neither source proves this garment fits or establishes universal colour bans. Eight smooth crews are this first style edit, not a finding that other textures or Henleys cannot work. Joggers are excluded by owner direction. No props, accessories, new personal ratings, wear claims or dedicated exact-outfit editorials are introduced. AI component points, held recommendation rank0 and personal ratings are distinct. Final image review covers all40 actual rendered palette previews plus three product derivatives and both photo bases' top/bottom mask overlays on the complete labelled review sheet; reused cut, pose and clearance are approximate, not new exact-fit photographs or owner appearance acceptance."
+          },
+          "recommendation": {
+            "title": "Brick red above a pale-grey field",
+            "mood": "everyday",
+            "reason": "Plain denim reduces detail competition, but red saturation and pale legs split attention away from the corduroy, with leg shape still unknown. Held at rank 0.",
+            "score": 0,
+            "status": "held",
+            "principle": "Separate saturation focus from value focus and acknowledge when both compete",
+            "focalPoint": "Red at the opening versus light grey below the navy hem"
+          }
+        },
+        "light-blue-long-sleeve--blue-jeans--outer-navy-corduroy-shacket": {
+          "assessment": {
+            "points": [
+              25,
+              16,
+              16,
+              13,
+              12
+            ],
+            "note": "Light blue #9bc6dc, washed denim blue #7890a8 and deep navy #161827 form a clear pale-to-middle-to-dark blue progression. The exposed smooth light-blue strip reveals the open front and lets corduroy distinguish the outer by surface as well as value. Repeating blue is intentional, but the centre and trousers are sufficiently related that the opening has less individual character than sand or pink. Wide denim and the oversized shacket retain a broad silhouette despite the tucked inner. This is a coherent tonal edit with restrained focal concentration, not an automatic reward for matching hues.",
+            "version": "valet-fashion-v19-corduroy-shacket",
+            "reviewed": "2026-12-22",
+            "reviewer": "Copilot / gpt-6.1-sol (final editorial review; delegated draft model unavailable)",
+            "evidence": "Metadata-led individual judgment drafted by a delegated Copilot agent whose model identity was unavailable; final editorial review by Copilot / gpt-6.1-sol reads all40 notes and five-component tuples. Owner supplies six commercial views and explicitly owns an oversized navy spread-collar full-sleeve corduroy shacket with fine vertical wales, two flapped chest pockets, dark buttons and a straight hem. Size, fibre, weight, dimensions, personal fit and physical clearance over oversized inner sleeves remain unknown. Outer is OPEN and untucked; smooth crew inner is tucked with a visible chest strip and mainly navy outer sleeves. Navy #161827 outer is retained unmasked in two photographic style bases; only inner centre and trousers are recoloured. Five bottoms preserve known washed wide blue denim, straight black and same-design deep-charcoal utility cargos, approximate olive cargo construction and unknown light-grey denim cut. Reiss indexed overshirt guidance supports open plain-tee and jeans styling; MR PORTER indexed layering guidance supports contextual value, texture and shape balance. Full-page retrieval was unavailable (Reiss500, MR PORTER403); neither source proves this garment fits or establishes universal colour bans. Eight smooth crews are this first style edit, not a finding that other textures or Henleys cannot work. Joggers are excluded by owner direction. No props, accessories, new personal ratings, wear claims or dedicated exact-outfit editorials are introduced. AI component points, held recommendation rank0 and personal ratings are distinct. Final image review covers all40 actual rendered palette previews plus three product derivatives and both photo bases' top/bottom mask overlays on the complete labelled review sheet; reused cut, pose and clearance are approximate, not new exact-fit photographs or owner appearance acceptance."
+          },
+          "recommendation": {
+            "title": "Three blue values, one textured frame",
+            "mood": "everyday",
+            "reason": "Blue values and smooth-versus-corduroy surfaces separate the layers, but tonal repetition and broad volumes keep the result subdued. Held at rank 0.",
+            "score": 0,
+            "status": "held",
+            "principle": "Related hues require value and surface differences rather than a matching-colour bonus",
+            "focalPoint": "The pale-blue opening inside the navy corduroy frame"
+          }
+        },
+        "light-blue-long-sleeve--black-cargos--outer-navy-corduroy-shacket": {
+          "assessment": {
+            "points": [
+              27,
+              18,
+              17,
+              12,
+              12
+            ],
+            "note": "Pale blue #9bc6dc makes a cool light centre against navy #161827, while black #292b2c holds the straight lower field quiet. Unlike the all-blue denim version, the pale centre is isolated rather than repeated by the trousers, giving the open corduroy front a clear role. Known straight utility legs counter the oversized top without implying personal fit. The colour hierarchy is strong, though the cool palette is restrained rather than especially surprising. Two flapped chest pockets and cargo details remain the principal competition with the fine wales; the smooth inner adds no texture clutter.",
+            "version": "valet-fashion-v19-corduroy-shacket",
+            "reviewed": "2026-12-22",
+            "reviewer": "Copilot / gpt-6.1-sol (final editorial review; delegated draft model unavailable)",
+            "evidence": "Metadata-led individual judgment drafted by a delegated Copilot agent whose model identity was unavailable; final editorial review by Copilot / gpt-6.1-sol reads all40 notes and five-component tuples. Owner supplies six commercial views and explicitly owns an oversized navy spread-collar full-sleeve corduroy shacket with fine vertical wales, two flapped chest pockets, dark buttons and a straight hem. Size, fibre, weight, dimensions, personal fit and physical clearance over oversized inner sleeves remain unknown. Outer is OPEN and untucked; smooth crew inner is tucked with a visible chest strip and mainly navy outer sleeves. Navy #161827 outer is retained unmasked in two photographic style bases; only inner centre and trousers are recoloured. Five bottoms preserve known washed wide blue denim, straight black and same-design deep-charcoal utility cargos, approximate olive cargo construction and unknown light-grey denim cut. Reiss indexed overshirt guidance supports open plain-tee and jeans styling; MR PORTER indexed layering guidance supports contextual value, texture and shape balance. Full-page retrieval was unavailable (Reiss500, MR PORTER403); neither source proves this garment fits or establishes universal colour bans. Eight smooth crews are this first style edit, not a finding that other textures or Henleys cannot work. Joggers are excluded by owner direction. No props, accessories, new personal ratings, wear claims or dedicated exact-outfit editorials are introduced. AI component points, held recommendation rank0 and personal ratings are distinct. Final image review covers all40 actual rendered palette previews plus three product derivatives and both photo bases' top/bottom mask overlays on the complete labelled review sheet; reused cut, pose and clearance are approximate, not new exact-fit photographs or owner appearance acceptance."
+          },
+          "recommendation": {
+            "title": "Pale-blue centre, black straight base",
+            "mood": "everyday",
+            "reason": "Black isolates the pale-blue opening and straight legs steady the outer; utility pockets still rival chest detail in an otherwise restrained palette. Held at rank 0.",
+            "score": 0,
+            "status": "held",
+            "principle": "A neutral lower field can make a tonal upper pairing more legible",
+            "focalPoint": "The pale-blue chest strip against deep navy wales"
+          }
+        },
+        "light-blue-long-sleeve--deep-charcoal-cargos--outer-navy-corduroy-shacket": {
+          "assessment": {
+            "points": [
+              26,
+              17,
+              17,
+              12,
+              12
+            ],
+            "note": "Light blue #9bc6dc, deep charcoal #444444 and navy #161827 give a cool light centre, a dark neutral base and the darkest textured border. The charcoal trousers soften the contrast without repeating the blue hue, preserving a more distinct opening than the denim version. Straight utility construction supplies known shape under the roomy outer. Compared with black, the small grey lift makes the lower field more present, so the chest is a little less isolated. Fine corduroy and smooth inner remain a useful surface contrast, tempered by chest-flap and cargo-pocket competition.",
+            "version": "valet-fashion-v19-corduroy-shacket",
+            "reviewed": "2026-12-22",
+            "reviewer": "Copilot / gpt-6.1-sol (final editorial review; delegated draft model unavailable)",
+            "evidence": "Metadata-led individual judgment drafted by a delegated Copilot agent whose model identity was unavailable; final editorial review by Copilot / gpt-6.1-sol reads all40 notes and five-component tuples. Owner supplies six commercial views and explicitly owns an oversized navy spread-collar full-sleeve corduroy shacket with fine vertical wales, two flapped chest pockets, dark buttons and a straight hem. Size, fibre, weight, dimensions, personal fit and physical clearance over oversized inner sleeves remain unknown. Outer is OPEN and untucked; smooth crew inner is tucked with a visible chest strip and mainly navy outer sleeves. Navy #161827 outer is retained unmasked in two photographic style bases; only inner centre and trousers are recoloured. Five bottoms preserve known washed wide blue denim, straight black and same-design deep-charcoal utility cargos, approximate olive cargo construction and unknown light-grey denim cut. Reiss indexed overshirt guidance supports open plain-tee and jeans styling; MR PORTER indexed layering guidance supports contextual value, texture and shape balance. Full-page retrieval was unavailable (Reiss500, MR PORTER403); neither source proves this garment fits or establishes universal colour bans. Eight smooth crews are this first style edit, not a finding that other textures or Henleys cannot work. Joggers are excluded by owner direction. No props, accessories, new personal ratings, wear claims or dedicated exact-outfit editorials are introduced. AI component points, held recommendation rank0 and personal ratings are distinct. Final image review covers all40 actual rendered palette previews plus three product derivatives and both photo bases' top/bottom mask overlays on the complete labelled review sheet; reused cut, pose and clearance are approximate, not new exact-fit photographs or owner appearance acceptance."
+          },
+          "recommendation": {
+            "title": "Light blue with a charcoal step",
+            "mood": "everyday",
+            "reason": "Charcoal preserves the pale-blue focus while softening black's contrast, but adds lower-field presence and retains pocket competition. Held at rank 0.",
+            "score": 0,
+            "status": "held",
+            "principle": "A softened neutral base can preserve hue focus without being visually absent",
+            "focalPoint": "The light-blue opening and navy corduroy border"
+          }
+        },
+        "light-blue-long-sleeve--olive-cargos--outer-navy-corduroy-shacket": {
+          "assessment": {
+            "points": [
+              27,
+              17,
+              14,
+              12,
+              13
+            ],
+            "note": "Light blue #9bc6dc makes an airy cool centre, navy #161827 forms the dark textured frame and muted olive #737653 provides an earthy lower counterpoint. The blue family links inner and outer while olive prevents an entirely blue column, with the pale chest still clearly lighter than the trousers. This gives more colour character than the charcoal-base variant. The reservation is construction and detail: olive cargo shape is approximate, and its utility cues must share attention with the two chest flaps. Smooth light blue supports the wales, but cannot establish actual sleeve clearance between two oversized tops.",
+            "version": "valet-fashion-v19-corduroy-shacket",
+            "reviewed": "2026-12-22",
+            "reviewer": "Copilot / gpt-6.1-sol (final editorial review; delegated draft model unavailable)",
+            "evidence": "Metadata-led individual judgment drafted by a delegated Copilot agent whose model identity was unavailable; final editorial review by Copilot / gpt-6.1-sol reads all40 notes and five-component tuples. Owner supplies six commercial views and explicitly owns an oversized navy spread-collar full-sleeve corduroy shacket with fine vertical wales, two flapped chest pockets, dark buttons and a straight hem. Size, fibre, weight, dimensions, personal fit and physical clearance over oversized inner sleeves remain unknown. Outer is OPEN and untucked; smooth crew inner is tucked with a visible chest strip and mainly navy outer sleeves. Navy #161827 outer is retained unmasked in two photographic style bases; only inner centre and trousers are recoloured. Five bottoms preserve known washed wide blue denim, straight black and same-design deep-charcoal utility cargos, approximate olive cargo construction and unknown light-grey denim cut. Reiss indexed overshirt guidance supports open plain-tee and jeans styling; MR PORTER indexed layering guidance supports contextual value, texture and shape balance. Full-page retrieval was unavailable (Reiss500, MR PORTER403); neither source proves this garment fits or establishes universal colour bans. Eight smooth crews are this first style edit, not a finding that other textures or Henleys cannot work. Joggers are excluded by owner direction. No props, accessories, new personal ratings, wear claims or dedicated exact-outfit editorials are introduced. AI component points, held recommendation rank0 and personal ratings are distinct. Final image review covers all40 actual rendered palette previews plus three product derivatives and both photo bases' top/bottom mask overlays on the complete labelled review sheet; reused cut, pose and clearance are approximate, not new exact-fit photographs or owner appearance acceptance."
+          },
+          "recommendation": {
+            "title": "Light-blue opening over muted olive",
+            "mood": "everyday",
+            "reason": "Related upper blues gain an earthy counterpoint without losing the pale centre; approximate cargo shape and repeated pocket zones remain limitations. Held at rank 0.",
+            "score": 0,
+            "status": "held",
+            "principle": "A muted third hue can add character when the light centre retains priority",
+            "focalPoint": "The light-blue chest strip framed by navy corduroy"
+          }
+        },
+        "light-blue-long-sleeve--light-grey-jeans--outer-navy-corduroy-shacket": {
+          "assessment": {
+            "points": [
+              25,
+              15,
+              14,
+              14,
+              12
+            ],
+            "note": "Light blue #9bc6dc and light grey #b8b9b7 create a cool pale interior and lower field inside navy #161827. Plain denim avoids a second explicit pocket system, so the dark wales have room to remain the surface focus. Because blue and grey occupy nearby pale values, however, the lower field shares much of the opening's lightness; the centre is less decisive than with black or olive. The blue gives a modest hue distinction, not a strong accent. The jean cut is unknown, so the broad light field cannot be assumed to narrow or balance the oversized outer.",
+            "version": "valet-fashion-v19-corduroy-shacket",
+            "reviewed": "2026-12-22",
+            "reviewer": "Copilot / gpt-6.1-sol (final editorial review; delegated draft model unavailable)",
+            "evidence": "Metadata-led individual judgment drafted by a delegated Copilot agent whose model identity was unavailable; final editorial review by Copilot / gpt-6.1-sol reads all40 notes and five-component tuples. Owner supplies six commercial views and explicitly owns an oversized navy spread-collar full-sleeve corduroy shacket with fine vertical wales, two flapped chest pockets, dark buttons and a straight hem. Size, fibre, weight, dimensions, personal fit and physical clearance over oversized inner sleeves remain unknown. Outer is OPEN and untucked; smooth crew inner is tucked with a visible chest strip and mainly navy outer sleeves. Navy #161827 outer is retained unmasked in two photographic style bases; only inner centre and trousers are recoloured. Five bottoms preserve known washed wide blue denim, straight black and same-design deep-charcoal utility cargos, approximate olive cargo construction and unknown light-grey denim cut. Reiss indexed overshirt guidance supports open plain-tee and jeans styling; MR PORTER indexed layering guidance supports contextual value, texture and shape balance. Full-page retrieval was unavailable (Reiss500, MR PORTER403); neither source proves this garment fits or establishes universal colour bans. Eight smooth crews are this first style edit, not a finding that other textures or Henleys cannot work. Joggers are excluded by owner direction. No props, accessories, new personal ratings, wear claims or dedicated exact-outfit editorials are introduced. AI component points, held recommendation rank0 and personal ratings are distinct. Final image review covers all40 actual rendered palette previews plus three product derivatives and both photo bases' top/bottom mask overlays on the complete labelled review sheet; reused cut, pose and clearance are approximate, not new exact-fit photographs or owner appearance acceptance."
+          },
+          "recommendation": {
+            "title": "Cool pale fields inside navy",
+            "mood": "everyday",
+            "reason": "Plain grey denim clears space for the wales, but similar pale values diffuse the blue centre and the lower silhouette is unverified. Held at rank 0.",
+            "score": 0,
+            "status": "held",
+            "principle": "Low-detail pale support can favour texture while weakening focal concentration",
+            "focalPoint": "The dark navy corduroy border around pale blue and grey"
+          }
+        },
+        "baby-pink-long-sleeve--blue-jeans--outer-navy-corduroy-shacket": {
+          "assessment": {
+            "points": [
+              27,
+              17,
+              16,
+              13,
+              13
+            ],
+            "note": "Baby pink #edc7d2 gives the navy #161827 frame a warm-soft light centre, while washed blue #7890a8 makes a cooler middle-value lower field. The pink opening is distinct without the saturation pull of brick red, leaving room for corduroy to remain the texture lead. Smooth pink against fine wales is especially legible through the open front. Washed denim still brings a second surface character, and its wide legs join an oversized outer in a generous silhouette. Tucking marks the waist but cannot verify that the unknown outer length and real layer clearance work together.",
+            "version": "valet-fashion-v19-corduroy-shacket",
+            "reviewed": "2026-12-22",
+            "reviewer": "Copilot / gpt-6.1-sol (final editorial review; delegated draft model unavailable)",
+            "evidence": "Metadata-led individual judgment drafted by a delegated Copilot agent whose model identity was unavailable; final editorial review by Copilot / gpt-6.1-sol reads all40 notes and five-component tuples. Owner supplies six commercial views and explicitly owns an oversized navy spread-collar full-sleeve corduroy shacket with fine vertical wales, two flapped chest pockets, dark buttons and a straight hem. Size, fibre, weight, dimensions, personal fit and physical clearance over oversized inner sleeves remain unknown. Outer is OPEN and untucked; smooth crew inner is tucked with a visible chest strip and mainly navy outer sleeves. Navy #161827 outer is retained unmasked in two photographic style bases; only inner centre and trousers are recoloured. Five bottoms preserve known washed wide blue denim, straight black and same-design deep-charcoal utility cargos, approximate olive cargo construction and unknown light-grey denim cut. Reiss indexed overshirt guidance supports open plain-tee and jeans styling; MR PORTER indexed layering guidance supports contextual value, texture and shape balance. Full-page retrieval was unavailable (Reiss500, MR PORTER403); neither source proves this garment fits or establishes universal colour bans. Eight smooth crews are this first style edit, not a finding that other textures or Henleys cannot work. Joggers are excluded by owner direction. No props, accessories, new personal ratings, wear claims or dedicated exact-outfit editorials are introduced. AI component points, held recommendation rank0 and personal ratings are distinct. Final image review covers all40 actual rendered palette previews plus three product derivatives and both photo bases' top/bottom mask overlays on the complete labelled review sheet; reused cut, pose and clearance are approximate, not new exact-fit photographs or owner appearance acceptance."
+          },
+          "recommendation": {
+            "title": "Baby-pink opening, washed-blue breadth",
+            "mood": "everyday",
+            "reason": "Pink creates a gentle warm centre without red's saturation, though washed denim shares surface interest and broad volumes require unverified lengths. Held at rank 0.",
+            "score": 0,
+            "status": "held",
+            "principle": "A soft warm light can animate navy while leaving texture readable",
+            "focalPoint": "The baby-pink chest strip inside navy corduroy"
+          }
+        },
+        "baby-pink-long-sleeve--black-cargos--outer-navy-corduroy-shacket": {
+          "assessment": {
+            "points": [
+              27,
+              18,
+              17,
+              12,
+              13
+            ],
+            "note": "Baby pink #edc7d2 is a soft, clearly light centre between navy #161827 and black #292b2c. Black straight utility legs quiet the lower field, letting the pink opening clarify the shacket fronts without a vivid accent. The contrast between a gentle smooth centre and textured, pocketed outer gives specific character rather than requiring an accessory. The known straight cut counters the roomy outer, but two flapped chest pockets and cargo patches still compete as details. This is strong colour and silhouette organization with a real pocket-system tradeoff, not proof that the layers physically clear one another.",
+            "version": "valet-fashion-v19-corduroy-shacket",
+            "reviewed": "2026-12-22",
+            "reviewer": "Copilot / gpt-6.1-sol (final editorial review; delegated draft model unavailable)",
+            "evidence": "Metadata-led individual judgment drafted by a delegated Copilot agent whose model identity was unavailable; final editorial review by Copilot / gpt-6.1-sol reads all40 notes and five-component tuples. Owner supplies six commercial views and explicitly owns an oversized navy spread-collar full-sleeve corduroy shacket with fine vertical wales, two flapped chest pockets, dark buttons and a straight hem. Size, fibre, weight, dimensions, personal fit and physical clearance over oversized inner sleeves remain unknown. Outer is OPEN and untucked; smooth crew inner is tucked with a visible chest strip and mainly navy outer sleeves. Navy #161827 outer is retained unmasked in two photographic style bases; only inner centre and trousers are recoloured. Five bottoms preserve known washed wide blue denim, straight black and same-design deep-charcoal utility cargos, approximate olive cargo construction and unknown light-grey denim cut. Reiss indexed overshirt guidance supports open plain-tee and jeans styling; MR PORTER indexed layering guidance supports contextual value, texture and shape balance. Full-page retrieval was unavailable (Reiss500, MR PORTER403); neither source proves this garment fits or establishes universal colour bans. Eight smooth crews are this first style edit, not a finding that other textures or Henleys cannot work. Joggers are excluded by owner direction. No props, accessories, new personal ratings, wear claims or dedicated exact-outfit editorials are introduced. AI component points, held recommendation rank0 and personal ratings are distinct. Final image review covers all40 actual rendered palette previews plus three product derivatives and both photo bases' top/bottom mask overlays on the complete labelled review sheet; reused cut, pose and clearance are approximate, not new exact-fit photographs or owner appearance acceptance."
+          },
+          "recommendation": {
+            "title": "Soft pink in a dark utility frame",
+            "mood": "everyday",
+            "reason": "Pink supplies a clear gentle centre and straight black legs steady the outer; chest and cargo patch details still divide attention. Held at rank 0.",
+            "score": 0,
+            "status": "held",
+            "principle": "A soft centre can add character to utility forms without competing saturation",
+            "focalPoint": "Baby pink framed by the navy corduroy fronts"
+          }
+        },
+        "baby-pink-long-sleeve--deep-charcoal-cargos--outer-navy-corduroy-shacket": {
+          "assessment": {
+            "points": [
+              27,
+              16,
+              17,
+              12,
+              13
+            ],
+            "note": "Baby pink #edc7d2 lifts the navy #161827 upper frame while deep charcoal #444444 offers a softened neutral base. The warm-pale centre remains distinct from both dark fields, and smooth fabric keeps the wales as the raised texture. Straight utility legs are a known countershape to the oversized outer. Compared with black, charcoal's lighter lower field makes the composition gentler but slightly less concentrated at the chest. The combination retains a readable soft-versus-utility character, although chest flaps and trouser patches remain competing shapes rather than earning automatic coordination points.",
+            "version": "valet-fashion-v19-corduroy-shacket",
+            "reviewed": "2026-12-22",
+            "reviewer": "Copilot / gpt-6.1-sol (final editorial review; delegated draft model unavailable)",
+            "evidence": "Metadata-led individual judgment drafted by a delegated Copilot agent whose model identity was unavailable; final editorial review by Copilot / gpt-6.1-sol reads all40 notes and five-component tuples. Owner supplies six commercial views and explicitly owns an oversized navy spread-collar full-sleeve corduroy shacket with fine vertical wales, two flapped chest pockets, dark buttons and a straight hem. Size, fibre, weight, dimensions, personal fit and physical clearance over oversized inner sleeves remain unknown. Outer is OPEN and untucked; smooth crew inner is tucked with a visible chest strip and mainly navy outer sleeves. Navy #161827 outer is retained unmasked in two photographic style bases; only inner centre and trousers are recoloured. Five bottoms preserve known washed wide blue denim, straight black and same-design deep-charcoal utility cargos, approximate olive cargo construction and unknown light-grey denim cut. Reiss indexed overshirt guidance supports open plain-tee and jeans styling; MR PORTER indexed layering guidance supports contextual value, texture and shape balance. Full-page retrieval was unavailable (Reiss500, MR PORTER403); neither source proves this garment fits or establishes universal colour bans. Eight smooth crews are this first style edit, not a finding that other textures or Henleys cannot work. Joggers are excluded by owner direction. No props, accessories, new personal ratings, wear claims or dedicated exact-outfit editorials are introduced. AI component points, held recommendation rank0 and personal ratings are distinct. Final image review covers all40 actual rendered palette previews plus three product derivatives and both photo bases' top/bottom mask overlays on the complete labelled review sheet; reused cut, pose and clearance are approximate, not new exact-fit photographs or owner appearance acceptance."
+          },
+          "recommendation": {
+            "title": "Baby pink with a charcoal countershape",
+            "mood": "everyday",
+            "reason": "Charcoal gently supports the warm pink centre and known straight silhouette, but reduces focal isolation and retains the double pocket system. Held at rank 0.",
+            "score": 0,
+            "status": "held",
+            "principle": "A softened dark base preserves character while changing the strength of the frame",
+            "focalPoint": "The warm-pale pink opening beside fine navy wales"
+          }
+        },
+        "baby-pink-long-sleeve--olive-cargos--outer-navy-corduroy-shacket": {
+          "assessment": {
+            "points": [
+              26,
+              17,
+              14,
+              12,
+              13
+            ],
+            "note": "Baby pink #edc7d2 gives a warm light centre, muted olive #737653 an earthy lower field and navy #161827 the darkest textured border. Pink remains the value lead, and its softness avoids the more insistent saturation contest of the brick-red/olive version. This produces a considered three-colour edit rather than a universal pastel-and-olive rule. Olive still adds a second substantial hue, while possible cargo detail competes with flapped chest pockets. Construction is approximate, so no known straight-leg support or precise volume balance can be credited beneath the oversized shacket.",
+            "version": "valet-fashion-v19-corduroy-shacket",
+            "reviewed": "2026-12-22",
+            "reviewer": "Copilot / gpt-6.1-sol (final editorial review; delegated draft model unavailable)",
+            "evidence": "Metadata-led individual judgment drafted by a delegated Copilot agent whose model identity was unavailable; final editorial review by Copilot / gpt-6.1-sol reads all40 notes and five-component tuples. Owner supplies six commercial views and explicitly owns an oversized navy spread-collar full-sleeve corduroy shacket with fine vertical wales, two flapped chest pockets, dark buttons and a straight hem. Size, fibre, weight, dimensions, personal fit and physical clearance over oversized inner sleeves remain unknown. Outer is OPEN and untucked; smooth crew inner is tucked with a visible chest strip and mainly navy outer sleeves. Navy #161827 outer is retained unmasked in two photographic style bases; only inner centre and trousers are recoloured. Five bottoms preserve known washed wide blue denim, straight black and same-design deep-charcoal utility cargos, approximate olive cargo construction and unknown light-grey denim cut. Reiss indexed overshirt guidance supports open plain-tee and jeans styling; MR PORTER indexed layering guidance supports contextual value, texture and shape balance. Full-page retrieval was unavailable (Reiss500, MR PORTER403); neither source proves this garment fits or establishes universal colour bans. Eight smooth crews are this first style edit, not a finding that other textures or Henleys cannot work. Joggers are excluded by owner direction. No props, accessories, new personal ratings, wear claims or dedicated exact-outfit editorials are introduced. AI component points, held recommendation rank0 and personal ratings are distinct. Final image review covers all40 actual rendered palette previews plus three product derivatives and both photo bases' top/bottom mask overlays on the complete labelled review sheet; reused cut, pose and clearance are approximate, not new exact-fit photographs or owner appearance acceptance."
+          },
+          "recommendation": {
+            "title": "Soft pink over muted olive",
+            "mood": "everyday",
+            "reason": "Pink leads olive more gently than brick red does, but the third hue, cargo details and unknown lower construction temper the corduroy focus. Held at rank 0.",
+            "score": 0,
+            "status": "held",
+            "principle": "A softer accent can organize multiple hues without erasing detail and shape limits",
+            "focalPoint": "The pale pink opening within deep navy corduroy"
+          }
+        },
+        "baby-pink-long-sleeve--light-grey-jeans--outer-navy-corduroy-shacket": {
+          "assessment": {
+            "points": [
+              27,
+              17,
+              14,
+              14,
+              13
+            ],
+            "note": "Baby pink #edc7d2 and light grey #b8b9b7 form a pale interior-and-base pairing with a gentle warm/cool distinction inside deep navy #161827. The pink centre carries enough hue to remain identifiable even when grey shares the lightness. Plain denim leaves the fine wales and chest flaps clearer than cargo detailing would. The larger pale lower block still spreads the focus beyond the opening, so this is a soft framed composition rather than a sharply spotlit torso. Unknown jean cut prevents a claim of clean tapered lines or assured balance with the oversized outer.",
+            "version": "valet-fashion-v19-corduroy-shacket",
+            "reviewed": "2026-12-22",
+            "reviewer": "Copilot / gpt-6.1-sol (final editorial review; delegated draft model unavailable)",
+            "evidence": "Metadata-led individual judgment drafted by a delegated Copilot agent whose model identity was unavailable; final editorial review by Copilot / gpt-6.1-sol reads all40 notes and five-component tuples. Owner supplies six commercial views and explicitly owns an oversized navy spread-collar full-sleeve corduroy shacket with fine vertical wales, two flapped chest pockets, dark buttons and a straight hem. Size, fibre, weight, dimensions, personal fit and physical clearance over oversized inner sleeves remain unknown. Outer is OPEN and untucked; smooth crew inner is tucked with a visible chest strip and mainly navy outer sleeves. Navy #161827 outer is retained unmasked in two photographic style bases; only inner centre and trousers are recoloured. Five bottoms preserve known washed wide blue denim, straight black and same-design deep-charcoal utility cargos, approximate olive cargo construction and unknown light-grey denim cut. Reiss indexed overshirt guidance supports open plain-tee and jeans styling; MR PORTER indexed layering guidance supports contextual value, texture and shape balance. Full-page retrieval was unavailable (Reiss500, MR PORTER403); neither source proves this garment fits or establishes universal colour bans. Eight smooth crews are this first style edit, not a finding that other textures or Henleys cannot work. Joggers are excluded by owner direction. No props, accessories, new personal ratings, wear claims or dedicated exact-outfit editorials are introduced. AI component points, held recommendation rank0 and personal ratings are distinct. Final image review covers all40 actual rendered palette previews plus three product derivatives and both photo bases' top/bottom mask overlays on the complete labelled review sheet; reused cut, pose and clearance are approximate, not new exact-fit photographs or owner appearance acceptance."
+          },
+          "recommendation": {
+            "title": "Pink and pale grey inside corduroy",
+            "mood": "everyday",
+            "reason": "A gentle pink-grey temperature split and plain denim support the wales, while the pale lower field diffuses focus and has unknown shape. Held at rank 0.",
+            "score": 0,
+            "status": "held",
+            "principle": "Hue distinction can keep a soft centre readable within a wider pale field",
+            "focalPoint": "The pink opening and navy texture bordering the pale column"
+          }
+        },
+        "navy-blue-long-sleeve--blue-jeans--outer-navy-corduroy-shacket": {
+          "assessment": {
+            "points": [
+              25,
+              13,
+              16,
+              14,
+              11
+            ],
+            "note": "The smooth navy-blue #292f3e inner is only a little lighter than the deep navy #161827 shacket; washed blue #7890a8 denim supplies the main light contrast below. Fine wales against the smooth chest strip give a genuine reason for the close-tonal upper stack without pretending the colours separate strongly. Wide legs repeat the outer's relaxed volume and the tucked inner offers a waist marker, but the light lower field pulls attention down. This is a coherent blue material study with limited open-front clarity, not a failed outfit merely because it lacks a pale centre.",
+            "version": "valet-fashion-v19-corduroy-shacket",
+            "reviewed": "2026-12-22",
+            "reviewer": "Copilot / gpt-6.1-sol (final editorial review; delegated draft model unavailable)",
+            "evidence": "Metadata-led individual judgment drafted by a delegated Copilot agent whose model identity was unavailable; final editorial review by Copilot / gpt-6.1-sol reads all40 notes and five-component tuples. Owner supplies six commercial views and explicitly owns an oversized navy spread-collar full-sleeve corduroy shacket with fine vertical wales, two flapped chest pockets, dark buttons and a straight hem. Size, fibre, weight, dimensions, personal fit and physical clearance over oversized inner sleeves remain unknown. Outer is OPEN and untucked; smooth crew inner is tucked with a visible chest strip and mainly navy outer sleeves. Navy #161827 outer is retained unmasked in two photographic style bases; only inner centre and trousers are recoloured. Five bottoms preserve known washed wide blue denim, straight black and same-design deep-charcoal utility cargos, approximate olive cargo construction and unknown light-grey denim cut. Reiss indexed overshirt guidance supports open plain-tee and jeans styling; MR PORTER indexed layering guidance supports contextual value, texture and shape balance. Full-page retrieval was unavailable (Reiss500, MR PORTER403); neither source proves this garment fits or establishes universal colour bans. Eight smooth crews are this first style edit, not a finding that other textures or Henleys cannot work. Joggers are excluded by owner direction. No props, accessories, new personal ratings, wear claims or dedicated exact-outfit editorials are introduced. AI component points, held recommendation rank0 and personal ratings are distinct. Final image review covers all40 actual rendered palette previews plus three product derivatives and both photo bases' top/bottom mask overlays on the complete labelled review sheet; reused cut, pose and clearance are approximate, not new exact-fit photographs or owner appearance acceptance."
+          },
+          "recommendation": {
+            "title": "Two navy surfaces above washed denim",
+            "mood": "everyday",
+            "reason": "Smooth navy and corduroy have a real material distinction, but weak upper-value separation and lighter wide legs draw focus downward. Held at rank 0.",
+            "score": 0,
+            "status": "held",
+            "principle": "Close-tonal layering needs surface evidence, not assumed colour contrast",
+            "focalPoint": "Fine navy wales beside the smooth, slightly lighter navy-blue opening"
+          }
+        },
+        "navy-blue-long-sleeve--black-cargos--outer-navy-corduroy-shacket": {
+          "assessment": {
+            "points": [
+              24,
+              10,
+              17,
+              12,
+              11
+            ],
+            "note": "Deep navy #161827, smooth navy-blue #292f3e and black #292b2c form a deliberately low-contrast stack. The smooth inner and vertical corduroy wales offer the principal upper distinction, and known straight utility legs give the oversized outer a coherent countershape. Yet the inner and black trousers sit close in darkness, while the outer is also deep: no clearly light field reveals the open construction. Chest flaps and cargo patches must share a quiet dark surface hierarchy. This can work as a subdued texture study, but it is less legible and less singularly corduroy-focused than the lighter-centred variants.",
+            "version": "valet-fashion-v19-corduroy-shacket",
+            "reviewed": "2026-12-22",
+            "reviewer": "Copilot / gpt-6.1-sol (final editorial review; delegated draft model unavailable)",
+            "evidence": "Metadata-led individual judgment drafted by a delegated Copilot agent whose model identity was unavailable; final editorial review by Copilot / gpt-6.1-sol reads all40 notes and five-component tuples. Owner supplies six commercial views and explicitly owns an oversized navy spread-collar full-sleeve corduroy shacket with fine vertical wales, two flapped chest pockets, dark buttons and a straight hem. Size, fibre, weight, dimensions, personal fit and physical clearance over oversized inner sleeves remain unknown. Outer is OPEN and untucked; smooth crew inner is tucked with a visible chest strip and mainly navy outer sleeves. Navy #161827 outer is retained unmasked in two photographic style bases; only inner centre and trousers are recoloured. Five bottoms preserve known washed wide blue denim, straight black and same-design deep-charcoal utility cargos, approximate olive cargo construction and unknown light-grey denim cut. Reiss indexed overshirt guidance supports open plain-tee and jeans styling; MR PORTER indexed layering guidance supports contextual value, texture and shape balance. Full-page retrieval was unavailable (Reiss500, MR PORTER403); neither source proves this garment fits or establishes universal colour bans. Eight smooth crews are this first style edit, not a finding that other textures or Henleys cannot work. Joggers are excluded by owner direction. No props, accessories, new personal ratings, wear claims or dedicated exact-outfit editorials are introduced. AI component points, held recommendation rank0 and personal ratings are distinct. Final image review covers all40 actual rendered palette previews plus three product derivatives and both photo bases' top/bottom mask overlays on the complete labelled review sheet; reused cut, pose and clearance are approximate, not new exact-fit photographs or owner appearance acceptance."
+          },
+          "recommendation": {
+            "title": "Navy-on-navy, black utility below",
+            "mood": "everyday",
+            "reason": "Straight legs and smooth-versus-waled surfaces justify the dark stack, but close values conceal layer boundaries and pockets divide the texture focus. Held at rank 0.",
+            "score": 0,
+            "status": "held",
+            "principle": "A dark tonal intention can be valid while remaining weak in focal hierarchy",
+            "focalPoint": "The fine corduroy wales within the close-dark upper stack"
+          }
+        },
+        "navy-blue-long-sleeve--deep-charcoal-cargos--outer-navy-corduroy-shacket": {
+          "assessment": {
+            "points": [
+              24,
+              12,
+              17,
+              12,
+              11
+            ],
+            "note": "Navy-blue #292f3e barely lifts the navy #161827 opening, while deep charcoal #444444 supplies a modest neutral value step below. That grey step makes the outer hem more readable than black does without inventing a bright centre. Straight utility construction steadies the oversized shacket, and smooth-versus-waled surfaces give the tonal top some purpose. However, most upper separation still depends on texture rather than value, and the lighter lower block can become the first boundary noticed. Chest flaps and cargo patches remain concurrent detail zones, so this is reserved rather than richly differentiated layering.",
+            "version": "valet-fashion-v19-corduroy-shacket",
+            "reviewed": "2026-12-22",
+            "reviewer": "Copilot / gpt-6.1-sol (final editorial review; delegated draft model unavailable)",
+            "evidence": "Metadata-led individual judgment drafted by a delegated Copilot agent whose model identity was unavailable; final editorial review by Copilot / gpt-6.1-sol reads all40 notes and five-component tuples. Owner supplies six commercial views and explicitly owns an oversized navy spread-collar full-sleeve corduroy shacket with fine vertical wales, two flapped chest pockets, dark buttons and a straight hem. Size, fibre, weight, dimensions, personal fit and physical clearance over oversized inner sleeves remain unknown. Outer is OPEN and untucked; smooth crew inner is tucked with a visible chest strip and mainly navy outer sleeves. Navy #161827 outer is retained unmasked in two photographic style bases; only inner centre and trousers are recoloured. Five bottoms preserve known washed wide blue denim, straight black and same-design deep-charcoal utility cargos, approximate olive cargo construction and unknown light-grey denim cut. Reiss indexed overshirt guidance supports open plain-tee and jeans styling; MR PORTER indexed layering guidance supports contextual value, texture and shape balance. Full-page retrieval was unavailable (Reiss500, MR PORTER403); neither source proves this garment fits or establishes universal colour bans. Eight smooth crews are this first style edit, not a finding that other textures or Henleys cannot work. Joggers are excluded by owner direction. No props, accessories, new personal ratings, wear claims or dedicated exact-outfit editorials are introduced. AI component points, held recommendation rank0 and personal ratings are distinct. Final image review covers all40 actual rendered palette previews plus three product derivatives and both photo bases' top/bottom mask overlays on the complete labelled review sheet; reused cut, pose and clearance are approximate, not new exact-fit photographs or owner appearance acceptance."
+          },
+          "recommendation": {
+            "title": "Close navy above a charcoal step",
+            "mood": "everyday",
+            "reason": "Charcoal improves lower hem separation without adding hue, but upper contrast remains weak and utility pockets compete with chest flaps. Held at rank 0.",
+            "score": 0,
+            "status": "held",
+            "principle": "A lower value step clarifies the hem without solving a close-tonal opening",
+            "focalPoint": "Navy wales above the slightly lighter charcoal lower field"
+          }
+        },
+        "navy-blue-long-sleeve--olive-cargos--outer-navy-corduroy-shacket": {
+          "assessment": {
+            "points": [
+              25,
+              15,
+              14,
+              12,
+              12
+            ],
+            "note": "The close navy-blue #292f3e inner and deeper navy #161827 outer make a quiet cool upper field; olive #737653 provides the principal hue and value break below. That restrained blue/earth relationship gives the arrangement more character than the all-dark neutral stack. Smooth inner fabric keeps the fine wales as the upper texture interest, although the narrow opening remains weakly separated. Olive becomes a substantial competing colour area, and approximate cargo construction prevents a known straight-leg balance claim. Potential utility detail also shares attention with the two chest flaps, so the lower contrast does not resolve every hierarchy problem.",
+            "version": "valet-fashion-v19-corduroy-shacket",
+            "reviewed": "2026-12-22",
+            "reviewer": "Copilot / gpt-6.1-sol (final editorial review; delegated draft model unavailable)",
+            "evidence": "Metadata-led individual judgment drafted by a delegated Copilot agent whose model identity was unavailable; final editorial review by Copilot / gpt-6.1-sol reads all40 notes and five-component tuples. Owner supplies six commercial views and explicitly owns an oversized navy spread-collar full-sleeve corduroy shacket with fine vertical wales, two flapped chest pockets, dark buttons and a straight hem. Size, fibre, weight, dimensions, personal fit and physical clearance over oversized inner sleeves remain unknown. Outer is OPEN and untucked; smooth crew inner is tucked with a visible chest strip and mainly navy outer sleeves. Navy #161827 outer is retained unmasked in two photographic style bases; only inner centre and trousers are recoloured. Five bottoms preserve known washed wide blue denim, straight black and same-design deep-charcoal utility cargos, approximate olive cargo construction and unknown light-grey denim cut. Reiss indexed overshirt guidance supports open plain-tee and jeans styling; MR PORTER indexed layering guidance supports contextual value, texture and shape balance. Full-page retrieval was unavailable (Reiss500, MR PORTER403); neither source proves this garment fits or establishes universal colour bans. Eight smooth crews are this first style edit, not a finding that other textures or Henleys cannot work. Joggers are excluded by owner direction. No props, accessories, new personal ratings, wear claims or dedicated exact-outfit editorials are introduced. AI component points, held recommendation rank0 and personal ratings are distinct. Final image review covers all40 actual rendered palette previews plus three product derivatives and both photo bases' top/bottom mask overlays on the complete labelled review sheet; reused cut, pose and clearance are approximate, not new exact-fit photographs or owner appearance acceptance."
+          },
+          "recommendation": {
+            "title": "A navy texture field over olive",
+            "mood": "everyday",
+            "reason": "Olive adds an earthy break to the close navy top, but becomes the clearer colour field while cargo shape and upper layer separation remain uncertain. Held at rank 0.",
+            "score": 0,
+            "status": "held",
+            "principle": "A contrasting base can enliven dark layering without becoming a substitute for upper clarity",
+            "focalPoint": "The navy corduroy surface, challenged by the olive lower block"
+          }
+        },
+        "navy-blue-long-sleeve--light-grey-jeans--outer-navy-corduroy-shacket": {
+          "assessment": {
+            "points": [
+              26,
+              15,
+              14,
+              14,
+              12
+            ],
+            "note": "Light-grey #b8b9b7 plain denim gives the navy #161827 outer a clear lower edge, while the navy-blue #292f3e chest strip stays close-tonal within it. Removing explicit cargo-pocket competition allows the smooth-versus-corduroy upper relationship to read more quietly and intentionally. The palette has a strong dark-over-light architecture, but that is not the same as a light-centred torso: the large grey lower field carries the principal value focus. Upper opening clarity remains modest, and the unknown jean cut prevents any confident claim that the lower volume balances the oversized straight-hem outer.",
+            "version": "valet-fashion-v19-corduroy-shacket",
+            "reviewed": "2026-12-22",
+            "reviewer": "Copilot / gpt-6.1-sol (final editorial review; delegated draft model unavailable)",
+            "evidence": "Metadata-led individual judgment drafted by a delegated Copilot agent whose model identity was unavailable; final editorial review by Copilot / gpt-6.1-sol reads all40 notes and five-component tuples. Owner supplies six commercial views and explicitly owns an oversized navy spread-collar full-sleeve corduroy shacket with fine vertical wales, two flapped chest pockets, dark buttons and a straight hem. Size, fibre, weight, dimensions, personal fit and physical clearance over oversized inner sleeves remain unknown. Outer is OPEN and untucked; smooth crew inner is tucked with a visible chest strip and mainly navy outer sleeves. Navy #161827 outer is retained unmasked in two photographic style bases; only inner centre and trousers are recoloured. Five bottoms preserve known washed wide blue denim, straight black and same-design deep-charcoal utility cargos, approximate olive cargo construction and unknown light-grey denim cut. Reiss indexed overshirt guidance supports open plain-tee and jeans styling; MR PORTER indexed layering guidance supports contextual value, texture and shape balance. Full-page retrieval was unavailable (Reiss500, MR PORTER403); neither source proves this garment fits or establishes universal colour bans. Eight smooth crews are this first style edit, not a finding that other textures or Henleys cannot work. Joggers are excluded by owner direction. No props, accessories, new personal ratings, wear claims or dedicated exact-outfit editorials are introduced. AI component points, held recommendation rank0 and personal ratings are distinct. Final image review covers all40 actual rendered palette previews plus three product derivatives and both photo bases' top/bottom mask overlays on the complete labelled review sheet; reused cut, pose and clearance are approximate, not new exact-fit photographs or owner appearance acceptance."
+          },
+          "recommendation": {
+            "title": "Close navy over plain pale-grey denim",
+            "mood": "everyday",
+            "reason": "Plain pale denim clarifies the hem and avoids cargo-detail competition, but shifts light below the waist without clarifying the navy opening. Held at rank 0.",
+            "score": 0,
+            "status": "held",
+            "principle": "A clean dark-over-light architecture is distinct from a light-centred layered composition",
+            "focalPoint": "The navy corduroy hem and surface against pale-grey denim"
+          }
+        }
+      },
+      "manifestSha256": "eb699618726857b20a49d57811b7d75f1b084390f8e57312353286b90e1fe643",
+      "sessionId": "35878f05-4b2c-4ea9-9b25-2670919ad3b3"
     }
   ]
 }

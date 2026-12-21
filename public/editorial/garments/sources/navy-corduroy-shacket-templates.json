@@ -1,0 +1,970 @@
+{
+  "schemaVersion": 1,
+  "garmentId": "navy-corduroy-shacket",
+  "method": "Registered style/hem photographic bases; garment-only linear-light masked recolouring matching the browser. Unmasked RGBA unchanged.",
+  "limits": "Reused fictional model photographs, approximate colour/base fabric and cut, not new dedicated editorials or exact worn fit. No new board rasters stored on the website.",
+  "pillow": "12.2.0",
+  "numpy": "2.3.5",
+  "compositions": [
+    {
+      "key": "charcoal-tee--blue-jeans--outer-navy-corduroy-shacket",
+      "garmentIds": [
+        "charcoal-tee",
+        "navy-corduroy-shacket",
+        "blue-jeans"
+      ],
+      "hem": null,
+      "template": "shacket-jeans",
+      "photo": "editorial/template-photos/shacket-jeans.webp",
+      "photoSHA256": "9422ecb55395175a46bfd13eb32e75ce44985abacdc2b579888d6ed6523ee0e0",
+      "masks": {
+        "top": {
+          "path": "editorial/template-masks/shacket-jeans-top.png",
+          "sha256": "f5cc19d88b3949289d5fbfeef0eadae954e2838187e56292046bb8aee1ea5cbf"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/shacket-jeans-bottom.png",
+          "sha256": "6054ecb2deec1ec47859fa50734d8c4c1b9daeec4ad6b1b3525d8b6cc440c0fd"
+        }
+      },
+      "previewSHA256": "bcd2d8eec687f2350ecfae4d0bb499fe80beb16d9821186580db98fc2533d231",
+      "limits": "New reusable fictional-adult autumn park coffee style photograph. Open navy corduroy outer remains unmasked; only smooth tucked inner centre and trousers are recoloured. Corduroy, pose, face, coffee and park are retained. The oversized cut, garment lengths, cargo/denim construction, colour and layer clearance are approximate, not personal fit or a dedicated exact-outfit editorial. Side background is reflected to preserve the complete head and shoes in the3:4 preview."
+    },
+    {
+      "key": "white-tee--blue-jeans--outer-navy-corduroy-shacket",
+      "garmentIds": [
+        "white-tee",
+        "navy-corduroy-shacket",
+        "blue-jeans"
+      ],
+      "hem": null,
+      "template": "shacket-jeans",
+      "photo": "editorial/template-photos/shacket-jeans.webp",
+      "photoSHA256": "9422ecb55395175a46bfd13eb32e75ce44985abacdc2b579888d6ed6523ee0e0",
+      "masks": {
+        "top": {
+          "path": "editorial/template-masks/shacket-jeans-top.png",
+          "sha256": "f5cc19d88b3949289d5fbfeef0eadae954e2838187e56292046bb8aee1ea5cbf"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/shacket-jeans-bottom.png",
+          "sha256": "6054ecb2deec1ec47859fa50734d8c4c1b9daeec4ad6b1b3525d8b6cc440c0fd"
+        }
+      },
+      "previewSHA256": "b1cbb625b33495167d0b6c6e7cebce4518dd62a59a3f5988215066c61045ae76",
+      "limits": "New reusable fictional-adult autumn park coffee style photograph. Open navy corduroy outer remains unmasked; only smooth tucked inner centre and trousers are recoloured. Corduroy, pose, face, coffee and park are retained. The oversized cut, garment lengths, cargo/denim construction, colour and layer clearance are approximate, not personal fit or a dedicated exact-outfit editorial. Side background is reflected to preserve the complete head and shoes in the3:4 preview."
+    },
+    {
+      "key": "sand-tee--blue-jeans--outer-navy-corduroy-shacket",
+      "garmentIds": [
+        "sand-tee",
+        "navy-corduroy-shacket",
+        "blue-jeans"
+      ],
+      "hem": null,
+      "template": "shacket-jeans",
+      "photo": "editorial/template-photos/shacket-jeans.webp",
+      "photoSHA256": "9422ecb55395175a46bfd13eb32e75ce44985abacdc2b579888d6ed6523ee0e0",
+      "masks": {
+        "top": {
+          "path": "editorial/template-masks/shacket-jeans-top.png",
+          "sha256": "f5cc19d88b3949289d5fbfeef0eadae954e2838187e56292046bb8aee1ea5cbf"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/shacket-jeans-bottom.png",
+          "sha256": "6054ecb2deec1ec47859fa50734d8c4c1b9daeec4ad6b1b3525d8b6cc440c0fd"
+        }
+      },
+      "previewSHA256": "a654932a2f29ca508589caf3c453c098bbc3ffda453b254db4ccc8b8fac33e95",
+      "limits": "New reusable fictional-adult autumn park coffee style photograph. Open navy corduroy outer remains unmasked; only smooth tucked inner centre and trousers are recoloured. Corduroy, pose, face, coffee and park are retained. The oversized cut, garment lengths, cargo/denim construction, colour and layer clearance are approximate, not personal fit or a dedicated exact-outfit editorial. Side background is reflected to preserve the complete head and shoes in the3:4 preview."
+    },
+    {
+      "key": "lilac-tee--blue-jeans--outer-navy-corduroy-shacket",
+      "garmentIds": [
+        "lilac-tee",
+        "navy-corduroy-shacket",
+        "blue-jeans"
+      ],
+      "hem": null,
+      "template": "shacket-jeans",
+      "photo": "editorial/template-photos/shacket-jeans.webp",
+      "photoSHA256": "9422ecb55395175a46bfd13eb32e75ce44985abacdc2b579888d6ed6523ee0e0",
+      "masks": {
+        "top": {
+          "path": "editorial/template-masks/shacket-jeans-top.png",
+          "sha256": "f5cc19d88b3949289d5fbfeef0eadae954e2838187e56292046bb8aee1ea5cbf"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/shacket-jeans-bottom.png",
+          "sha256": "6054ecb2deec1ec47859fa50734d8c4c1b9daeec4ad6b1b3525d8b6cc440c0fd"
+        }
+      },
+      "previewSHA256": "b486f22a47c7eb2edec88b4349fdeffdd372140b263ab386ae3367d29c7313d8",
+      "limits": "New reusable fictional-adult autumn park coffee style photograph. Open navy corduroy outer remains unmasked; only smooth tucked inner centre and trousers are recoloured. Corduroy, pose, face, coffee and park are retained. The oversized cut, garment lengths, cargo/denim construction, colour and layer clearance are approximate, not personal fit or a dedicated exact-outfit editorial. Side background is reflected to preserve the complete head and shoes in the3:4 preview."
+    },
+    {
+      "key": "red-tee--blue-jeans--outer-navy-corduroy-shacket",
+      "garmentIds": [
+        "red-tee",
+        "navy-corduroy-shacket",
+        "blue-jeans"
+      ],
+      "hem": null,
+      "template": "shacket-jeans",
+      "photo": "editorial/template-photos/shacket-jeans.webp",
+      "photoSHA256": "9422ecb55395175a46bfd13eb32e75ce44985abacdc2b579888d6ed6523ee0e0",
+      "masks": {
+        "top": {
+          "path": "editorial/template-masks/shacket-jeans-top.png",
+          "sha256": "f5cc19d88b3949289d5fbfeef0eadae954e2838187e56292046bb8aee1ea5cbf"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/shacket-jeans-bottom.png",
+          "sha256": "6054ecb2deec1ec47859fa50734d8c4c1b9daeec4ad6b1b3525d8b6cc440c0fd"
+        }
+      },
+      "previewSHA256": "f5f811ab7ff89813f300f2487d3927ed09432cda10c4af16790d93ae19a91f5a",
+      "limits": "New reusable fictional-adult autumn park coffee style photograph. Open navy corduroy outer remains unmasked; only smooth tucked inner centre and trousers are recoloured. Corduroy, pose, face, coffee and park are retained. The oversized cut, garment lengths, cargo/denim construction, colour and layer clearance are approximate, not personal fit or a dedicated exact-outfit editorial. Side background is reflected to preserve the complete head and shoes in the3:4 preview."
+    },
+    {
+      "key": "light-blue-long-sleeve--blue-jeans--outer-navy-corduroy-shacket",
+      "garmentIds": [
+        "light-blue-long-sleeve",
+        "navy-corduroy-shacket",
+        "blue-jeans"
+      ],
+      "hem": null,
+      "template": "shacket-jeans",
+      "photo": "editorial/template-photos/shacket-jeans.webp",
+      "photoSHA256": "9422ecb55395175a46bfd13eb32e75ce44985abacdc2b579888d6ed6523ee0e0",
+      "masks": {
+        "top": {
+          "path": "editorial/template-masks/shacket-jeans-top.png",
+          "sha256": "f5cc19d88b3949289d5fbfeef0eadae954e2838187e56292046bb8aee1ea5cbf"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/shacket-jeans-bottom.png",
+          "sha256": "6054ecb2deec1ec47859fa50734d8c4c1b9daeec4ad6b1b3525d8b6cc440c0fd"
+        }
+      },
+      "previewSHA256": "5e471e31ec6a18ef6bc3835892f941bc5c9e5013ff3793a50d0b5cddcdedf200",
+      "limits": "New reusable fictional-adult autumn park coffee style photograph. Open navy corduroy outer remains unmasked; only smooth tucked inner centre and trousers are recoloured. Corduroy, pose, face, coffee and park are retained. The oversized cut, garment lengths, cargo/denim construction, colour and layer clearance are approximate, not personal fit or a dedicated exact-outfit editorial. Side background is reflected to preserve the complete head and shoes in the3:4 preview."
+    },
+    {
+      "key": "baby-pink-long-sleeve--blue-jeans--outer-navy-corduroy-shacket",
+      "garmentIds": [
+        "baby-pink-long-sleeve",
+        "navy-corduroy-shacket",
+        "blue-jeans"
+      ],
+      "hem": null,
+      "template": "shacket-jeans",
+      "photo": "editorial/template-photos/shacket-jeans.webp",
+      "photoSHA256": "9422ecb55395175a46bfd13eb32e75ce44985abacdc2b579888d6ed6523ee0e0",
+      "masks": {
+        "top": {
+          "path": "editorial/template-masks/shacket-jeans-top.png",
+          "sha256": "f5cc19d88b3949289d5fbfeef0eadae954e2838187e56292046bb8aee1ea5cbf"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/shacket-jeans-bottom.png",
+          "sha256": "6054ecb2deec1ec47859fa50734d8c4c1b9daeec4ad6b1b3525d8b6cc440c0fd"
+        }
+      },
+      "previewSHA256": "bb960580af8d448352c23f6fd7129e34695a05a196cca64ea4d7eb68608eb884",
+      "limits": "New reusable fictional-adult autumn park coffee style photograph. Open navy corduroy outer remains unmasked; only smooth tucked inner centre and trousers are recoloured. Corduroy, pose, face, coffee and park are retained. The oversized cut, garment lengths, cargo/denim construction, colour and layer clearance are approximate, not personal fit or a dedicated exact-outfit editorial. Side background is reflected to preserve the complete head and shoes in the3:4 preview."
+    },
+    {
+      "key": "navy-blue-long-sleeve--blue-jeans--outer-navy-corduroy-shacket",
+      "garmentIds": [
+        "navy-blue-long-sleeve",
+        "navy-corduroy-shacket",
+        "blue-jeans"
+      ],
+      "hem": null,
+      "template": "shacket-jeans",
+      "photo": "editorial/template-photos/shacket-jeans.webp",
+      "photoSHA256": "9422ecb55395175a46bfd13eb32e75ce44985abacdc2b579888d6ed6523ee0e0",
+      "masks": {
+        "top": {
+          "path": "editorial/template-masks/shacket-jeans-top.png",
+          "sha256": "f5cc19d88b3949289d5fbfeef0eadae954e2838187e56292046bb8aee1ea5cbf"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/shacket-jeans-bottom.png",
+          "sha256": "6054ecb2deec1ec47859fa50734d8c4c1b9daeec4ad6b1b3525d8b6cc440c0fd"
+        }
+      },
+      "previewSHA256": "a4e4ea110e9969e9437831fa249df5ed2dc977e062b8e6518027cf67879cf819",
+      "limits": "New reusable fictional-adult autumn park coffee style photograph. Open navy corduroy outer remains unmasked; only smooth tucked inner centre and trousers are recoloured. Corduroy, pose, face, coffee and park are retained. The oversized cut, garment lengths, cargo/denim construction, colour and layer clearance are approximate, not personal fit or a dedicated exact-outfit editorial. Side background is reflected to preserve the complete head and shoes in the3:4 preview."
+    },
+    {
+      "key": "charcoal-tee--black-cargos--outer-navy-corduroy-shacket",
+      "garmentIds": [
+        "charcoal-tee",
+        "navy-corduroy-shacket",
+        "black-cargos"
+      ],
+      "hem": null,
+      "template": "shacket-cargo",
+      "photo": "editorial/template-photos/shacket-cargo.webp",
+      "photoSHA256": "4e70a9f48ebf55560ad76fb298d3b8da5202bfa5c4d8109fab7b55bfff07b5ed",
+      "masks": {
+        "top": {
+          "path": "editorial/template-masks/shacket-cargo-top.png",
+          "sha256": "42652efa0ee8e8d4f66bd2a2514f166052d7e0feb0c6019041fbe75ec66ce9a1"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/shacket-cargo-bottom.png",
+          "sha256": "a05d567157f843f030e7c345f8af5e6c3cbe03ee449e6930f214af0b35d3f72f"
+        }
+      },
+      "previewSHA256": "f9967f5825627dc9f1aa2743b40a2aa7bcfa7bf5b7cd94f026105e9700a19877",
+      "limits": "New reusable fictional-adult autumn park coffee style photograph. Open navy corduroy outer remains unmasked; only smooth tucked inner centre and trousers are recoloured. Corduroy, pose, face, coffee and park are retained. The oversized cut, garment lengths, cargo/denim construction, colour and layer clearance are approximate, not personal fit or a dedicated exact-outfit editorial. Side background is reflected to preserve the complete head and shoes in the3:4 preview."
+    },
+    {
+      "key": "white-tee--black-cargos--outer-navy-corduroy-shacket",
+      "garmentIds": [
+        "white-tee",
+        "navy-corduroy-shacket",
+        "black-cargos"
+      ],
+      "hem": null,
+      "template": "shacket-cargo",
+      "photo": "editorial/template-photos/shacket-cargo.webp",
+      "photoSHA256": "4e70a9f48ebf55560ad76fb298d3b8da5202bfa5c4d8109fab7b55bfff07b5ed",
+      "masks": {
+        "top": {
+          "path": "editorial/template-masks/shacket-cargo-top.png",
+          "sha256": "42652efa0ee8e8d4f66bd2a2514f166052d7e0feb0c6019041fbe75ec66ce9a1"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/shacket-cargo-bottom.png",
+          "sha256": "a05d567157f843f030e7c345f8af5e6c3cbe03ee449e6930f214af0b35d3f72f"
+        }
+      },
+      "previewSHA256": "45599d1c1834a20083688a41cf12e2993dc132e95ee823589d16ba3d525344d2",
+      "limits": "New reusable fictional-adult autumn park coffee style photograph. Open navy corduroy outer remains unmasked; only smooth tucked inner centre and trousers are recoloured. Corduroy, pose, face, coffee and park are retained. The oversized cut, garment lengths, cargo/denim construction, colour and layer clearance are approximate, not personal fit or a dedicated exact-outfit editorial. Side background is reflected to preserve the complete head and shoes in the3:4 preview."
+    },
+    {
+      "key": "sand-tee--black-cargos--outer-navy-corduroy-shacket",
+      "garmentIds": [
+        "sand-tee",
+        "navy-corduroy-shacket",
+        "black-cargos"
+      ],
+      "hem": null,
+      "template": "shacket-cargo",
+      "photo": "editorial/template-photos/shacket-cargo.webp",
+      "photoSHA256": "4e70a9f48ebf55560ad76fb298d3b8da5202bfa5c4d8109fab7b55bfff07b5ed",
+      "masks": {
+        "top": {
+          "path": "editorial/template-masks/shacket-cargo-top.png",
+          "sha256": "42652efa0ee8e8d4f66bd2a2514f166052d7e0feb0c6019041fbe75ec66ce9a1"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/shacket-cargo-bottom.png",
+          "sha256": "a05d567157f843f030e7c345f8af5e6c3cbe03ee449e6930f214af0b35d3f72f"
+        }
+      },
+      "previewSHA256": "5c9163ef594241f57dbb2c67363066b00c82690403a5de92fc72e73ba7d7b1ec",
+      "limits": "New reusable fictional-adult autumn park coffee style photograph. Open navy corduroy outer remains unmasked; only smooth tucked inner centre and trousers are recoloured. Corduroy, pose, face, coffee and park are retained. The oversized cut, garment lengths, cargo/denim construction, colour and layer clearance are approximate, not personal fit or a dedicated exact-outfit editorial. Side background is reflected to preserve the complete head and shoes in the3:4 preview."
+    },
+    {
+      "key": "lilac-tee--black-cargos--outer-navy-corduroy-shacket",
+      "garmentIds": [
+        "lilac-tee",
+        "navy-corduroy-shacket",
+        "black-cargos"
+      ],
+      "hem": null,
+      "template": "shacket-cargo",
+      "photo": "editorial/template-photos/shacket-cargo.webp",
+      "photoSHA256": "4e70a9f48ebf55560ad76fb298d3b8da5202bfa5c4d8109fab7b55bfff07b5ed",
+      "masks": {
+        "top": {
+          "path": "editorial/template-masks/shacket-cargo-top.png",
+          "sha256": "42652efa0ee8e8d4f66bd2a2514f166052d7e0feb0c6019041fbe75ec66ce9a1"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/shacket-cargo-bottom.png",
+          "sha256": "a05d567157f843f030e7c345f8af5e6c3cbe03ee449e6930f214af0b35d3f72f"
+        }
+      },
+      "previewSHA256": "4c4036a83cbdfd7da0c3586fb490966b0f8145a0eb89007a45f543f4a9ed4fee",
+      "limits": "New reusable fictional-adult autumn park coffee style photograph. Open navy corduroy outer remains unmasked; only smooth tucked inner centre and trousers are recoloured. Corduroy, pose, face, coffee and park are retained. The oversized cut, garment lengths, cargo/denim construction, colour and layer clearance are approximate, not personal fit or a dedicated exact-outfit editorial. Side background is reflected to preserve the complete head and shoes in the3:4 preview."
+    },
+    {
+      "key": "red-tee--black-cargos--outer-navy-corduroy-shacket",
+      "garmentIds": [
+        "red-tee",
+        "navy-corduroy-shacket",
+        "black-cargos"
+      ],
+      "hem": null,
+      "template": "shacket-cargo",
+      "photo": "editorial/template-photos/shacket-cargo.webp",
+      "photoSHA256": "4e70a9f48ebf55560ad76fb298d3b8da5202bfa5c4d8109fab7b55bfff07b5ed",
+      "masks": {
+        "top": {
+          "path": "editorial/template-masks/shacket-cargo-top.png",
+          "sha256": "42652efa0ee8e8d4f66bd2a2514f166052d7e0feb0c6019041fbe75ec66ce9a1"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/shacket-cargo-bottom.png",
+          "sha256": "a05d567157f843f030e7c345f8af5e6c3cbe03ee449e6930f214af0b35d3f72f"
+        }
+      },
+      "previewSHA256": "1d0f6479408d1793897ee43d5e230da873010b3c83397733e7055ae44d36f15d",
+      "limits": "New reusable fictional-adult autumn park coffee style photograph. Open navy corduroy outer remains unmasked; only smooth tucked inner centre and trousers are recoloured. Corduroy, pose, face, coffee and park are retained. The oversized cut, garment lengths, cargo/denim construction, colour and layer clearance are approximate, not personal fit or a dedicated exact-outfit editorial. Side background is reflected to preserve the complete head and shoes in the3:4 preview."
+    },
+    {
+      "key": "light-blue-long-sleeve--black-cargos--outer-navy-corduroy-shacket",
+      "garmentIds": [
+        "light-blue-long-sleeve",
+        "navy-corduroy-shacket",
+        "black-cargos"
+      ],
+      "hem": null,
+      "template": "shacket-cargo",
+      "photo": "editorial/template-photos/shacket-cargo.webp",
+      "photoSHA256": "4e70a9f48ebf55560ad76fb298d3b8da5202bfa5c4d8109fab7b55bfff07b5ed",
+      "masks": {
+        "top": {
+          "path": "editorial/template-masks/shacket-cargo-top.png",
+          "sha256": "42652efa0ee8e8d4f66bd2a2514f166052d7e0feb0c6019041fbe75ec66ce9a1"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/shacket-cargo-bottom.png",
+          "sha256": "a05d567157f843f030e7c345f8af5e6c3cbe03ee449e6930f214af0b35d3f72f"
+        }
+      },
+      "previewSHA256": "8966a6d37a53ab7c412ca4f261802adff5c5aed4c5053a3f4efeb9bd760b1f6f",
+      "limits": "New reusable fictional-adult autumn park coffee style photograph. Open navy corduroy outer remains unmasked; only smooth tucked inner centre and trousers are recoloured. Corduroy, pose, face, coffee and park are retained. The oversized cut, garment lengths, cargo/denim construction, colour and layer clearance are approximate, not personal fit or a dedicated exact-outfit editorial. Side background is reflected to preserve the complete head and shoes in the3:4 preview."
+    },
+    {
+      "key": "baby-pink-long-sleeve--black-cargos--outer-navy-corduroy-shacket",
+      "garmentIds": [
+        "baby-pink-long-sleeve",
+        "navy-corduroy-shacket",
+        "black-cargos"
+      ],
+      "hem": null,
+      "template": "shacket-cargo",
+      "photo": "editorial/template-photos/shacket-cargo.webp",
+      "photoSHA256": "4e70a9f48ebf55560ad76fb298d3b8da5202bfa5c4d8109fab7b55bfff07b5ed",
+      "masks": {
+        "top": {
+          "path": "editorial/template-masks/shacket-cargo-top.png",
+          "sha256": "42652efa0ee8e8d4f66bd2a2514f166052d7e0feb0c6019041fbe75ec66ce9a1"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/shacket-cargo-bottom.png",
+          "sha256": "a05d567157f843f030e7c345f8af5e6c3cbe03ee449e6930f214af0b35d3f72f"
+        }
+      },
+      "previewSHA256": "f6322258030530e6489844f6a170f9941d44272e0ff18bd67295fa924aaad714",
+      "limits": "New reusable fictional-adult autumn park coffee style photograph. Open navy corduroy outer remains unmasked; only smooth tucked inner centre and trousers are recoloured. Corduroy, pose, face, coffee and park are retained. The oversized cut, garment lengths, cargo/denim construction, colour and layer clearance are approximate, not personal fit or a dedicated exact-outfit editorial. Side background is reflected to preserve the complete head and shoes in the3:4 preview."
+    },
+    {
+      "key": "navy-blue-long-sleeve--black-cargos--outer-navy-corduroy-shacket",
+      "garmentIds": [
+        "navy-blue-long-sleeve",
+        "navy-corduroy-shacket",
+        "black-cargos"
+      ],
+      "hem": null,
+      "template": "shacket-cargo",
+      "photo": "editorial/template-photos/shacket-cargo.webp",
+      "photoSHA256": "4e70a9f48ebf55560ad76fb298d3b8da5202bfa5c4d8109fab7b55bfff07b5ed",
+      "masks": {
+        "top": {
+          "path": "editorial/template-masks/shacket-cargo-top.png",
+          "sha256": "42652efa0ee8e8d4f66bd2a2514f166052d7e0feb0c6019041fbe75ec66ce9a1"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/shacket-cargo-bottom.png",
+          "sha256": "a05d567157f843f030e7c345f8af5e6c3cbe03ee449e6930f214af0b35d3f72f"
+        }
+      },
+      "previewSHA256": "19bad423fbb3cf27ae66daf93bbfce592e22787dffac434a716e15f976632bce",
+      "limits": "New reusable fictional-adult autumn park coffee style photograph. Open navy corduroy outer remains unmasked; only smooth tucked inner centre and trousers are recoloured. Corduroy, pose, face, coffee and park are retained. The oversized cut, garment lengths, cargo/denim construction, colour and layer clearance are approximate, not personal fit or a dedicated exact-outfit editorial. Side background is reflected to preserve the complete head and shoes in the3:4 preview."
+    },
+    {
+      "key": "charcoal-tee--deep-charcoal-cargos--outer-navy-corduroy-shacket",
+      "garmentIds": [
+        "charcoal-tee",
+        "navy-corduroy-shacket",
+        "deep-charcoal-cargos"
+      ],
+      "hem": null,
+      "template": "shacket-cargo",
+      "photo": "editorial/template-photos/shacket-cargo.webp",
+      "photoSHA256": "4e70a9f48ebf55560ad76fb298d3b8da5202bfa5c4d8109fab7b55bfff07b5ed",
+      "masks": {
+        "top": {
+          "path": "editorial/template-masks/shacket-cargo-top.png",
+          "sha256": "42652efa0ee8e8d4f66bd2a2514f166052d7e0feb0c6019041fbe75ec66ce9a1"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/shacket-cargo-bottom.png",
+          "sha256": "a05d567157f843f030e7c345f8af5e6c3cbe03ee449e6930f214af0b35d3f72f"
+        }
+      },
+      "previewSHA256": "18ac9f1260d2f6586ef4b9bd077aba28c454bffa018f82208be7f31037ef71a8",
+      "limits": "New reusable fictional-adult autumn park coffee style photograph. Open navy corduroy outer remains unmasked; only smooth tucked inner centre and trousers are recoloured. Corduroy, pose, face, coffee and park are retained. The oversized cut, garment lengths, cargo/denim construction, colour and layer clearance are approximate, not personal fit or a dedicated exact-outfit editorial. Side background is reflected to preserve the complete head and shoes in the3:4 preview."
+    },
+    {
+      "key": "white-tee--deep-charcoal-cargos--outer-navy-corduroy-shacket",
+      "garmentIds": [
+        "white-tee",
+        "navy-corduroy-shacket",
+        "deep-charcoal-cargos"
+      ],
+      "hem": null,
+      "template": "shacket-cargo",
+      "photo": "editorial/template-photos/shacket-cargo.webp",
+      "photoSHA256": "4e70a9f48ebf55560ad76fb298d3b8da5202bfa5c4d8109fab7b55bfff07b5ed",
+      "masks": {
+        "top": {
+          "path": "editorial/template-masks/shacket-cargo-top.png",
+          "sha256": "42652efa0ee8e8d4f66bd2a2514f166052d7e0feb0c6019041fbe75ec66ce9a1"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/shacket-cargo-bottom.png",
+          "sha256": "a05d567157f843f030e7c345f8af5e6c3cbe03ee449e6930f214af0b35d3f72f"
+        }
+      },
+      "previewSHA256": "ca7cec0b5c45cb7dd3fd44a374c6429f7d95c3004671c54d8fb92a753e34f7bd",
+      "limits": "New reusable fictional-adult autumn park coffee style photograph. Open navy corduroy outer remains unmasked; only smooth tucked inner centre and trousers are recoloured. Corduroy, pose, face, coffee and park are retained. The oversized cut, garment lengths, cargo/denim construction, colour and layer clearance are approximate, not personal fit or a dedicated exact-outfit editorial. Side background is reflected to preserve the complete head and shoes in the3:4 preview."
+    },
+    {
+      "key": "sand-tee--deep-charcoal-cargos--outer-navy-corduroy-shacket",
+      "garmentIds": [
+        "sand-tee",
+        "navy-corduroy-shacket",
+        "deep-charcoal-cargos"
+      ],
+      "hem": null,
+      "template": "shacket-cargo",
+      "photo": "editorial/template-photos/shacket-cargo.webp",
+      "photoSHA256": "4e70a9f48ebf55560ad76fb298d3b8da5202bfa5c4d8109fab7b55bfff07b5ed",
+      "masks": {
+        "top": {
+          "path": "editorial/template-masks/shacket-cargo-top.png",
+          "sha256": "42652efa0ee8e8d4f66bd2a2514f166052d7e0feb0c6019041fbe75ec66ce9a1"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/shacket-cargo-bottom.png",
+          "sha256": "a05d567157f843f030e7c345f8af5e6c3cbe03ee449e6930f214af0b35d3f72f"
+        }
+      },
+      "previewSHA256": "7c82e243d4b8111e8eef1236d39c1089a8bc2015a7404b95896c0c5030e359c7",
+      "limits": "New reusable fictional-adult autumn park coffee style photograph. Open navy corduroy outer remains unmasked; only smooth tucked inner centre and trousers are recoloured. Corduroy, pose, face, coffee and park are retained. The oversized cut, garment lengths, cargo/denim construction, colour and layer clearance are approximate, not personal fit or a dedicated exact-outfit editorial. Side background is reflected to preserve the complete head and shoes in the3:4 preview."
+    },
+    {
+      "key": "lilac-tee--deep-charcoal-cargos--outer-navy-corduroy-shacket",
+      "garmentIds": [
+        "lilac-tee",
+        "navy-corduroy-shacket",
+        "deep-charcoal-cargos"
+      ],
+      "hem": null,
+      "template": "shacket-cargo",
+      "photo": "editorial/template-photos/shacket-cargo.webp",
+      "photoSHA256": "4e70a9f48ebf55560ad76fb298d3b8da5202bfa5c4d8109fab7b55bfff07b5ed",
+      "masks": {
+        "top": {
+          "path": "editorial/template-masks/shacket-cargo-top.png",
+          "sha256": "42652efa0ee8e8d4f66bd2a2514f166052d7e0feb0c6019041fbe75ec66ce9a1"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/shacket-cargo-bottom.png",
+          "sha256": "a05d567157f843f030e7c345f8af5e6c3cbe03ee449e6930f214af0b35d3f72f"
+        }
+      },
+      "previewSHA256": "51c8657eaedcd410736ed7eca03016e5b1f1afd6f4a70e6c19575e0ffdd8a342",
+      "limits": "New reusable fictional-adult autumn park coffee style photograph. Open navy corduroy outer remains unmasked; only smooth tucked inner centre and trousers are recoloured. Corduroy, pose, face, coffee and park are retained. The oversized cut, garment lengths, cargo/denim construction, colour and layer clearance are approximate, not personal fit or a dedicated exact-outfit editorial. Side background is reflected to preserve the complete head and shoes in the3:4 preview."
+    },
+    {
+      "key": "red-tee--deep-charcoal-cargos--outer-navy-corduroy-shacket",
+      "garmentIds": [
+        "red-tee",
+        "navy-corduroy-shacket",
+        "deep-charcoal-cargos"
+      ],
+      "hem": null,
+      "template": "shacket-cargo",
+      "photo": "editorial/template-photos/shacket-cargo.webp",
+      "photoSHA256": "4e70a9f48ebf55560ad76fb298d3b8da5202bfa5c4d8109fab7b55bfff07b5ed",
+      "masks": {
+        "top": {
+          "path": "editorial/template-masks/shacket-cargo-top.png",
+          "sha256": "42652efa0ee8e8d4f66bd2a2514f166052d7e0feb0c6019041fbe75ec66ce9a1"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/shacket-cargo-bottom.png",
+          "sha256": "a05d567157f843f030e7c345f8af5e6c3cbe03ee449e6930f214af0b35d3f72f"
+        }
+      },
+      "previewSHA256": "ee8135e09f71490c523cf4bba0334348acaac63a338d673783344f0609542f02",
+      "limits": "New reusable fictional-adult autumn park coffee style photograph. Open navy corduroy outer remains unmasked; only smooth tucked inner centre and trousers are recoloured. Corduroy, pose, face, coffee and park are retained. The oversized cut, garment lengths, cargo/denim construction, colour and layer clearance are approximate, not personal fit or a dedicated exact-outfit editorial. Side background is reflected to preserve the complete head and shoes in the3:4 preview."
+    },
+    {
+      "key": "light-blue-long-sleeve--deep-charcoal-cargos--outer-navy-corduroy-shacket",
+      "garmentIds": [
+        "light-blue-long-sleeve",
+        "navy-corduroy-shacket",
+        "deep-charcoal-cargos"
+      ],
+      "hem": null,
+      "template": "shacket-cargo",
+      "photo": "editorial/template-photos/shacket-cargo.webp",
+      "photoSHA256": "4e70a9f48ebf55560ad76fb298d3b8da5202bfa5c4d8109fab7b55bfff07b5ed",
+      "masks": {
+        "top": {
+          "path": "editorial/template-masks/shacket-cargo-top.png",
+          "sha256": "42652efa0ee8e8d4f66bd2a2514f166052d7e0feb0c6019041fbe75ec66ce9a1"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/shacket-cargo-bottom.png",
+          "sha256": "a05d567157f843f030e7c345f8af5e6c3cbe03ee449e6930f214af0b35d3f72f"
+        }
+      },
+      "previewSHA256": "6abfb90e3f333510b577f2a18cfddc110b480fe24c2dffd25262fd3fe03927ec",
+      "limits": "New reusable fictional-adult autumn park coffee style photograph. Open navy corduroy outer remains unmasked; only smooth tucked inner centre and trousers are recoloured. Corduroy, pose, face, coffee and park are retained. The oversized cut, garment lengths, cargo/denim construction, colour and layer clearance are approximate, not personal fit or a dedicated exact-outfit editorial. Side background is reflected to preserve the complete head and shoes in the3:4 preview."
+    },
+    {
+      "key": "baby-pink-long-sleeve--deep-charcoal-cargos--outer-navy-corduroy-shacket",
+      "garmentIds": [
+        "baby-pink-long-sleeve",
+        "navy-corduroy-shacket",
+        "deep-charcoal-cargos"
+      ],
+      "hem": null,
+      "template": "shacket-cargo",
+      "photo": "editorial/template-photos/shacket-cargo.webp",
+      "photoSHA256": "4e70a9f48ebf55560ad76fb298d3b8da5202bfa5c4d8109fab7b55bfff07b5ed",
+      "masks": {
+        "top": {
+          "path": "editorial/template-masks/shacket-cargo-top.png",
+          "sha256": "42652efa0ee8e8d4f66bd2a2514f166052d7e0feb0c6019041fbe75ec66ce9a1"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/shacket-cargo-bottom.png",
+          "sha256": "a05d567157f843f030e7c345f8af5e6c3cbe03ee449e6930f214af0b35d3f72f"
+        }
+      },
+      "previewSHA256": "2f3b512713c2d42778929424fa530942f556bdcaf2a5d56ce7985adf787b5d1b",
+      "limits": "New reusable fictional-adult autumn park coffee style photograph. Open navy corduroy outer remains unmasked; only smooth tucked inner centre and trousers are recoloured. Corduroy, pose, face, coffee and park are retained. The oversized cut, garment lengths, cargo/denim construction, colour and layer clearance are approximate, not personal fit or a dedicated exact-outfit editorial. Side background is reflected to preserve the complete head and shoes in the3:4 preview."
+    },
+    {
+      "key": "navy-blue-long-sleeve--deep-charcoal-cargos--outer-navy-corduroy-shacket",
+      "garmentIds": [
+        "navy-blue-long-sleeve",
+        "navy-corduroy-shacket",
+        "deep-charcoal-cargos"
+      ],
+      "hem": null,
+      "template": "shacket-cargo",
+      "photo": "editorial/template-photos/shacket-cargo.webp",
+      "photoSHA256": "4e70a9f48ebf55560ad76fb298d3b8da5202bfa5c4d8109fab7b55bfff07b5ed",
+      "masks": {
+        "top": {
+          "path": "editorial/template-masks/shacket-cargo-top.png",
+          "sha256": "42652efa0ee8e8d4f66bd2a2514f166052d7e0feb0c6019041fbe75ec66ce9a1"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/shacket-cargo-bottom.png",
+          "sha256": "a05d567157f843f030e7c345f8af5e6c3cbe03ee449e6930f214af0b35d3f72f"
+        }
+      },
+      "previewSHA256": "62568ef3da4192f422c0f92967629b3f5af87889e6eb54d01e1a6c966da9e494",
+      "limits": "New reusable fictional-adult autumn park coffee style photograph. Open navy corduroy outer remains unmasked; only smooth tucked inner centre and trousers are recoloured. Corduroy, pose, face, coffee and park are retained. The oversized cut, garment lengths, cargo/denim construction, colour and layer clearance are approximate, not personal fit or a dedicated exact-outfit editorial. Side background is reflected to preserve the complete head and shoes in the3:4 preview."
+    },
+    {
+      "key": "charcoal-tee--olive-cargos--outer-navy-corduroy-shacket",
+      "garmentIds": [
+        "charcoal-tee",
+        "navy-corduroy-shacket",
+        "olive-cargos"
+      ],
+      "hem": null,
+      "template": "shacket-cargo",
+      "photo": "editorial/template-photos/shacket-cargo.webp",
+      "photoSHA256": "4e70a9f48ebf55560ad76fb298d3b8da5202bfa5c4d8109fab7b55bfff07b5ed",
+      "masks": {
+        "top": {
+          "path": "editorial/template-masks/shacket-cargo-top.png",
+          "sha256": "42652efa0ee8e8d4f66bd2a2514f166052d7e0feb0c6019041fbe75ec66ce9a1"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/shacket-cargo-bottom.png",
+          "sha256": "a05d567157f843f030e7c345f8af5e6c3cbe03ee449e6930f214af0b35d3f72f"
+        }
+      },
+      "previewSHA256": "f27b10af8dbb84975cfae670c6ff00f22da808e28a307a75637b45673f89eb95",
+      "limits": "New reusable fictional-adult autumn park coffee style photograph. Open navy corduroy outer remains unmasked; only smooth tucked inner centre and trousers are recoloured. Corduroy, pose, face, coffee and park are retained. The oversized cut, garment lengths, cargo/denim construction, colour and layer clearance are approximate, not personal fit or a dedicated exact-outfit editorial. Side background is reflected to preserve the complete head and shoes in the3:4 preview."
+    },
+    {
+      "key": "white-tee--olive-cargos--outer-navy-corduroy-shacket",
+      "garmentIds": [
+        "white-tee",
+        "navy-corduroy-shacket",
+        "olive-cargos"
+      ],
+      "hem": null,
+      "template": "shacket-cargo",
+      "photo": "editorial/template-photos/shacket-cargo.webp",
+      "photoSHA256": "4e70a9f48ebf55560ad76fb298d3b8da5202bfa5c4d8109fab7b55bfff07b5ed",
+      "masks": {
+        "top": {
+          "path": "editorial/template-masks/shacket-cargo-top.png",
+          "sha256": "42652efa0ee8e8d4f66bd2a2514f166052d7e0feb0c6019041fbe75ec66ce9a1"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/shacket-cargo-bottom.png",
+          "sha256": "a05d567157f843f030e7c345f8af5e6c3cbe03ee449e6930f214af0b35d3f72f"
+        }
+      },
+      "previewSHA256": "c9a3c35ce8a3088c4ee1ad5e864982d274aa6a81783cd94077a47d19d2745b34",
+      "limits": "New reusable fictional-adult autumn park coffee style photograph. Open navy corduroy outer remains unmasked; only smooth tucked inner centre and trousers are recoloured. Corduroy, pose, face, coffee and park are retained. The oversized cut, garment lengths, cargo/denim construction, colour and layer clearance are approximate, not personal fit or a dedicated exact-outfit editorial. Side background is reflected to preserve the complete head and shoes in the3:4 preview."
+    },
+    {
+      "key": "sand-tee--olive-cargos--outer-navy-corduroy-shacket",
+      "garmentIds": [
+        "sand-tee",
+        "navy-corduroy-shacket",
+        "olive-cargos"
+      ],
+      "hem": null,
+      "template": "shacket-cargo",
+      "photo": "editorial/template-photos/shacket-cargo.webp",
+      "photoSHA256": "4e70a9f48ebf55560ad76fb298d3b8da5202bfa5c4d8109fab7b55bfff07b5ed",
+      "masks": {
+        "top": {
+          "path": "editorial/template-masks/shacket-cargo-top.png",
+          "sha256": "42652efa0ee8e8d4f66bd2a2514f166052d7e0feb0c6019041fbe75ec66ce9a1"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/shacket-cargo-bottom.png",
+          "sha256": "a05d567157f843f030e7c345f8af5e6c3cbe03ee449e6930f214af0b35d3f72f"
+        }
+      },
+      "previewSHA256": "4b3f33cdc5735b37d81f87900d26951d58afa0e31aac257b4dcf12029f9a04ec",
+      "limits": "New reusable fictional-adult autumn park coffee style photograph. Open navy corduroy outer remains unmasked; only smooth tucked inner centre and trousers are recoloured. Corduroy, pose, face, coffee and park are retained. The oversized cut, garment lengths, cargo/denim construction, colour and layer clearance are approximate, not personal fit or a dedicated exact-outfit editorial. Side background is reflected to preserve the complete head and shoes in the3:4 preview."
+    },
+    {
+      "key": "lilac-tee--olive-cargos--outer-navy-corduroy-shacket",
+      "garmentIds": [
+        "lilac-tee",
+        "navy-corduroy-shacket",
+        "olive-cargos"
+      ],
+      "hem": null,
+      "template": "shacket-cargo",
+      "photo": "editorial/template-photos/shacket-cargo.webp",
+      "photoSHA256": "4e70a9f48ebf55560ad76fb298d3b8da5202bfa5c4d8109fab7b55bfff07b5ed",
+      "masks": {
+        "top": {
+          "path": "editorial/template-masks/shacket-cargo-top.png",
+          "sha256": "42652efa0ee8e8d4f66bd2a2514f166052d7e0feb0c6019041fbe75ec66ce9a1"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/shacket-cargo-bottom.png",
+          "sha256": "a05d567157f843f030e7c345f8af5e6c3cbe03ee449e6930f214af0b35d3f72f"
+        }
+      },
+      "previewSHA256": "59be50043cfd6b37d05332d01afedfaded115bbf16cea233ca63dcf720d0a939",
+      "limits": "New reusable fictional-adult autumn park coffee style photograph. Open navy corduroy outer remains unmasked; only smooth tucked inner centre and trousers are recoloured. Corduroy, pose, face, coffee and park are retained. The oversized cut, garment lengths, cargo/denim construction, colour and layer clearance are approximate, not personal fit or a dedicated exact-outfit editorial. Side background is reflected to preserve the complete head and shoes in the3:4 preview."
+    },
+    {
+      "key": "red-tee--olive-cargos--outer-navy-corduroy-shacket",
+      "garmentIds": [
+        "red-tee",
+        "navy-corduroy-shacket",
+        "olive-cargos"
+      ],
+      "hem": null,
+      "template": "shacket-cargo",
+      "photo": "editorial/template-photos/shacket-cargo.webp",
+      "photoSHA256": "4e70a9f48ebf55560ad76fb298d3b8da5202bfa5c4d8109fab7b55bfff07b5ed",
+      "masks": {
+        "top": {
+          "path": "editorial/template-masks/shacket-cargo-top.png",
+          "sha256": "42652efa0ee8e8d4f66bd2a2514f166052d7e0feb0c6019041fbe75ec66ce9a1"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/shacket-cargo-bottom.png",
+          "sha256": "a05d567157f843f030e7c345f8af5e6c3cbe03ee449e6930f214af0b35d3f72f"
+        }
+      },
+      "previewSHA256": "18ad88711e2c759107ca0bd621eb40c98372f20d8b3dc8adae177918ea4324eb",
+      "limits": "New reusable fictional-adult autumn park coffee style photograph. Open navy corduroy outer remains unmasked; only smooth tucked inner centre and trousers are recoloured. Corduroy, pose, face, coffee and park are retained. The oversized cut, garment lengths, cargo/denim construction, colour and layer clearance are approximate, not personal fit or a dedicated exact-outfit editorial. Side background is reflected to preserve the complete head and shoes in the3:4 preview."
+    },
+    {
+      "key": "light-blue-long-sleeve--olive-cargos--outer-navy-corduroy-shacket",
+      "garmentIds": [
+        "light-blue-long-sleeve",
+        "navy-corduroy-shacket",
+        "olive-cargos"
+      ],
+      "hem": null,
+      "template": "shacket-cargo",
+      "photo": "editorial/template-photos/shacket-cargo.webp",
+      "photoSHA256": "4e70a9f48ebf55560ad76fb298d3b8da5202bfa5c4d8109fab7b55bfff07b5ed",
+      "masks": {
+        "top": {
+          "path": "editorial/template-masks/shacket-cargo-top.png",
+          "sha256": "42652efa0ee8e8d4f66bd2a2514f166052d7e0feb0c6019041fbe75ec66ce9a1"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/shacket-cargo-bottom.png",
+          "sha256": "a05d567157f843f030e7c345f8af5e6c3cbe03ee449e6930f214af0b35d3f72f"
+        }
+      },
+      "previewSHA256": "a0183da6ac38274c4eda0b50c608fbb576088151d913f77d1056f3e2629d360f",
+      "limits": "New reusable fictional-adult autumn park coffee style photograph. Open navy corduroy outer remains unmasked; only smooth tucked inner centre and trousers are recoloured. Corduroy, pose, face, coffee and park are retained. The oversized cut, garment lengths, cargo/denim construction, colour and layer clearance are approximate, not personal fit or a dedicated exact-outfit editorial. Side background is reflected to preserve the complete head and shoes in the3:4 preview."
+    },
+    {
+      "key": "baby-pink-long-sleeve--olive-cargos--outer-navy-corduroy-shacket",
+      "garmentIds": [
+        "baby-pink-long-sleeve",
+        "navy-corduroy-shacket",
+        "olive-cargos"
+      ],
+      "hem": null,
+      "template": "shacket-cargo",
+      "photo": "editorial/template-photos/shacket-cargo.webp",
+      "photoSHA256": "4e70a9f48ebf55560ad76fb298d3b8da5202bfa5c4d8109fab7b55bfff07b5ed",
+      "masks": {
+        "top": {
+          "path": "editorial/template-masks/shacket-cargo-top.png",
+          "sha256": "42652efa0ee8e8d4f66bd2a2514f166052d7e0feb0c6019041fbe75ec66ce9a1"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/shacket-cargo-bottom.png",
+          "sha256": "a05d567157f843f030e7c345f8af5e6c3cbe03ee449e6930f214af0b35d3f72f"
+        }
+      },
+      "previewSHA256": "66632c91aa01c4cafa3aac638f835df5f919136ec6b3dde65abe6aa9980611fe",
+      "limits": "New reusable fictional-adult autumn park coffee style photograph. Open navy corduroy outer remains unmasked; only smooth tucked inner centre and trousers are recoloured. Corduroy, pose, face, coffee and park are retained. The oversized cut, garment lengths, cargo/denim construction, colour and layer clearance are approximate, not personal fit or a dedicated exact-outfit editorial. Side background is reflected to preserve the complete head and shoes in the3:4 preview."
+    },
+    {
+      "key": "navy-blue-long-sleeve--olive-cargos--outer-navy-corduroy-shacket",
+      "garmentIds": [
+        "navy-blue-long-sleeve",
+        "navy-corduroy-shacket",
+        "olive-cargos"
+      ],
+      "hem": null,
+      "template": "shacket-cargo",
+      "photo": "editorial/template-photos/shacket-cargo.webp",
+      "photoSHA256": "4e70a9f48ebf55560ad76fb298d3b8da5202bfa5c4d8109fab7b55bfff07b5ed",
+      "masks": {
+        "top": {
+          "path": "editorial/template-masks/shacket-cargo-top.png",
+          "sha256": "42652efa0ee8e8d4f66bd2a2514f166052d7e0feb0c6019041fbe75ec66ce9a1"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/shacket-cargo-bottom.png",
+          "sha256": "a05d567157f843f030e7c345f8af5e6c3cbe03ee449e6930f214af0b35d3f72f"
+        }
+      },
+      "previewSHA256": "48dbf29cd4284390cc1df784c077d53cb4e4c706c5208900328a2634b4730b76",
+      "limits": "New reusable fictional-adult autumn park coffee style photograph. Open navy corduroy outer remains unmasked; only smooth tucked inner centre and trousers are recoloured. Corduroy, pose, face, coffee and park are retained. The oversized cut, garment lengths, cargo/denim construction, colour and layer clearance are approximate, not personal fit or a dedicated exact-outfit editorial. Side background is reflected to preserve the complete head and shoes in the3:4 preview."
+    },
+    {
+      "key": "charcoal-tee--light-grey-jeans--outer-navy-corduroy-shacket",
+      "garmentIds": [
+        "charcoal-tee",
+        "navy-corduroy-shacket",
+        "light-grey-jeans"
+      ],
+      "hem": null,
+      "template": "shacket-jeans",
+      "photo": "editorial/template-photos/shacket-jeans.webp",
+      "photoSHA256": "9422ecb55395175a46bfd13eb32e75ce44985abacdc2b579888d6ed6523ee0e0",
+      "masks": {
+        "top": {
+          "path": "editorial/template-masks/shacket-jeans-top.png",
+          "sha256": "f5cc19d88b3949289d5fbfeef0eadae954e2838187e56292046bb8aee1ea5cbf"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/shacket-jeans-bottom.png",
+          "sha256": "6054ecb2deec1ec47859fa50734d8c4c1b9daeec4ad6b1b3525d8b6cc440c0fd"
+        }
+      },
+      "previewSHA256": "2a000876c60a712e3e9d0f030f7df02ab859844506260c00af0430057af5c411",
+      "limits": "New reusable fictional-adult autumn park coffee style photograph. Open navy corduroy outer remains unmasked; only smooth tucked inner centre and trousers are recoloured. Corduroy, pose, face, coffee and park are retained. The oversized cut, garment lengths, cargo/denim construction, colour and layer clearance are approximate, not personal fit or a dedicated exact-outfit editorial. Side background is reflected to preserve the complete head and shoes in the3:4 preview."
+    },
+    {
+      "key": "white-tee--light-grey-jeans--outer-navy-corduroy-shacket",
+      "garmentIds": [
+        "white-tee",
+        "navy-corduroy-shacket",
+        "light-grey-jeans"
+      ],
+      "hem": null,
+      "template": "shacket-jeans",
+      "photo": "editorial/template-photos/shacket-jeans.webp",
+      "photoSHA256": "9422ecb55395175a46bfd13eb32e75ce44985abacdc2b579888d6ed6523ee0e0",
+      "masks": {
+        "top": {
+          "path": "editorial/template-masks/shacket-jeans-top.png",
+          "sha256": "f5cc19d88b3949289d5fbfeef0eadae954e2838187e56292046bb8aee1ea5cbf"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/shacket-jeans-bottom.png",
+          "sha256": "6054ecb2deec1ec47859fa50734d8c4c1b9daeec4ad6b1b3525d8b6cc440c0fd"
+        }
+      },
+      "previewSHA256": "42c6f23194956e9b1f13763264828fcfb7ffdc153434b5cf20cb0a5e38ea3fc3",
+      "limits": "New reusable fictional-adult autumn park coffee style photograph. Open navy corduroy outer remains unmasked; only smooth tucked inner centre and trousers are recoloured. Corduroy, pose, face, coffee and park are retained. The oversized cut, garment lengths, cargo/denim construction, colour and layer clearance are approximate, not personal fit or a dedicated exact-outfit editorial. Side background is reflected to preserve the complete head and shoes in the3:4 preview."
+    },
+    {
+      "key": "sand-tee--light-grey-jeans--outer-navy-corduroy-shacket",
+      "garmentIds": [
+        "sand-tee",
+        "navy-corduroy-shacket",
+        "light-grey-jeans"
+      ],
+      "hem": null,
+      "template": "shacket-jeans",
+      "photo": "editorial/template-photos/shacket-jeans.webp",
+      "photoSHA256": "9422ecb55395175a46bfd13eb32e75ce44985abacdc2b579888d6ed6523ee0e0",
+      "masks": {
+        "top": {
+          "path": "editorial/template-masks/shacket-jeans-top.png",
+          "sha256": "f5cc19d88b3949289d5fbfeef0eadae954e2838187e56292046bb8aee1ea5cbf"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/shacket-jeans-bottom.png",
+          "sha256": "6054ecb2deec1ec47859fa50734d8c4c1b9daeec4ad6b1b3525d8b6cc440c0fd"
+        }
+      },
+      "previewSHA256": "511a5179ba418a7e20ac8c0bb9830cf67ad6cc4d0948fded05eea93b722280a3",
+      "limits": "New reusable fictional-adult autumn park coffee style photograph. Open navy corduroy outer remains unmasked; only smooth tucked inner centre and trousers are recoloured. Corduroy, pose, face, coffee and park are retained. The oversized cut, garment lengths, cargo/denim construction, colour and layer clearance are approximate, not personal fit or a dedicated exact-outfit editorial. Side background is reflected to preserve the complete head and shoes in the3:4 preview."
+    },
+    {
+      "key": "lilac-tee--light-grey-jeans--outer-navy-corduroy-shacket",
+      "garmentIds": [
+        "lilac-tee",
+        "navy-corduroy-shacket",
+        "light-grey-jeans"
+      ],
+      "hem": null,
+      "template": "shacket-jeans",
+      "photo": "editorial/template-photos/shacket-jeans.webp",
+      "photoSHA256": "9422ecb55395175a46bfd13eb32e75ce44985abacdc2b579888d6ed6523ee0e0",
+      "masks": {
+        "top": {
+          "path": "editorial/template-masks/shacket-jeans-top.png",
+          "sha256": "f5cc19d88b3949289d5fbfeef0eadae954e2838187e56292046bb8aee1ea5cbf"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/shacket-jeans-bottom.png",
+          "sha256": "6054ecb2deec1ec47859fa50734d8c4c1b9daeec4ad6b1b3525d8b6cc440c0fd"
+        }
+      },
+      "previewSHA256": "9620c9510884603c38bd4c15abc5fe2148db23562e7f1b41bc4f25fd0688d843",
+      "limits": "New reusable fictional-adult autumn park coffee style photograph. Open navy corduroy outer remains unmasked; only smooth tucked inner centre and trousers are recoloured. Corduroy, pose, face, coffee and park are retained. The oversized cut, garment lengths, cargo/denim construction, colour and layer clearance are approximate, not personal fit or a dedicated exact-outfit editorial. Side background is reflected to preserve the complete head and shoes in the3:4 preview."
+    },
+    {
+      "key": "red-tee--light-grey-jeans--outer-navy-corduroy-shacket",
+      "garmentIds": [
+        "red-tee",
+        "navy-corduroy-shacket",
+        "light-grey-jeans"
+      ],
+      "hem": null,
+      "template": "shacket-jeans",
+      "photo": "editorial/template-photos/shacket-jeans.webp",
+      "photoSHA256": "9422ecb55395175a46bfd13eb32e75ce44985abacdc2b579888d6ed6523ee0e0",
+      "masks": {
+        "top": {
+          "path": "editorial/template-masks/shacket-jeans-top.png",
+          "sha256": "f5cc19d88b3949289d5fbfeef0eadae954e2838187e56292046bb8aee1ea5cbf"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/shacket-jeans-bottom.png",
+          "sha256": "6054ecb2deec1ec47859fa50734d8c4c1b9daeec4ad6b1b3525d8b6cc440c0fd"
+        }
+      },
+      "previewSHA256": "67960511784b34cd2b12f309bb28e4b7097912ab6bfc3859e8c01f10bb8cdb3b",
+      "limits": "New reusable fictional-adult autumn park coffee style photograph. Open navy corduroy outer remains unmasked; only smooth tucked inner centre and trousers are recoloured. Corduroy, pose, face, coffee and park are retained. The oversized cut, garment lengths, cargo/denim construction, colour and layer clearance are approximate, not personal fit or a dedicated exact-outfit editorial. Side background is reflected to preserve the complete head and shoes in the3:4 preview."
+    },
+    {
+      "key": "light-blue-long-sleeve--light-grey-jeans--outer-navy-corduroy-shacket",
+      "garmentIds": [
+        "light-blue-long-sleeve",
+        "navy-corduroy-shacket",
+        "light-grey-jeans"
+      ],
+      "hem": null,
+      "template": "shacket-jeans",
+      "photo": "editorial/template-photos/shacket-jeans.webp",
+      "photoSHA256": "9422ecb55395175a46bfd13eb32e75ce44985abacdc2b579888d6ed6523ee0e0",
+      "masks": {
+        "top": {
+          "path": "editorial/template-masks/shacket-jeans-top.png",
+          "sha256": "f5cc19d88b3949289d5fbfeef0eadae954e2838187e56292046bb8aee1ea5cbf"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/shacket-jeans-bottom.png",
+          "sha256": "6054ecb2deec1ec47859fa50734d8c4c1b9daeec4ad6b1b3525d8b6cc440c0fd"
+        }
+      },
+      "previewSHA256": "24bedf1cae6fb4e9ef521957dbbfb293658b66bbeba92991a27453caa1682f1b",
+      "limits": "New reusable fictional-adult autumn park coffee style photograph. Open navy corduroy outer remains unmasked; only smooth tucked inner centre and trousers are recoloured. Corduroy, pose, face, coffee and park are retained. The oversized cut, garment lengths, cargo/denim construction, colour and layer clearance are approximate, not personal fit or a dedicated exact-outfit editorial. Side background is reflected to preserve the complete head and shoes in the3:4 preview."
+    },
+    {
+      "key": "baby-pink-long-sleeve--light-grey-jeans--outer-navy-corduroy-shacket",
+      "garmentIds": [
+        "baby-pink-long-sleeve",
+        "navy-corduroy-shacket",
+        "light-grey-jeans"
+      ],
+      "hem": null,
+      "template": "shacket-jeans",
+      "photo": "editorial/template-photos/shacket-jeans.webp",
+      "photoSHA256": "9422ecb55395175a46bfd13eb32e75ce44985abacdc2b579888d6ed6523ee0e0",
+      "masks": {
+        "top": {
+          "path": "editorial/template-masks/shacket-jeans-top.png",
+          "sha256": "f5cc19d88b3949289d5fbfeef0eadae954e2838187e56292046bb8aee1ea5cbf"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/shacket-jeans-bottom.png",
+          "sha256": "6054ecb2deec1ec47859fa50734d8c4c1b9daeec4ad6b1b3525d8b6cc440c0fd"
+        }
+      },
+      "previewSHA256": "76694495a442c819522886174e74ac6afd934e21446ef47c86aa398acacfeab9",
+      "limits": "New reusable fictional-adult autumn park coffee style photograph. Open navy corduroy outer remains unmasked; only smooth tucked inner centre and trousers are recoloured. Corduroy, pose, face, coffee and park are retained. The oversized cut, garment lengths, cargo/denim construction, colour and layer clearance are approximate, not personal fit or a dedicated exact-outfit editorial. Side background is reflected to preserve the complete head and shoes in the3:4 preview."
+    },
+    {
+      "key": "navy-blue-long-sleeve--light-grey-jeans--outer-navy-corduroy-shacket",
+      "garmentIds": [
+        "navy-blue-long-sleeve",
+        "navy-corduroy-shacket",
+        "light-grey-jeans"
+      ],
+      "hem": null,
+      "template": "shacket-jeans",
+      "photo": "editorial/template-photos/shacket-jeans.webp",
+      "photoSHA256": "9422ecb55395175a46bfd13eb32e75ce44985abacdc2b579888d6ed6523ee0e0",
+      "masks": {
+        "top": {
+          "path": "editorial/template-masks/shacket-jeans-top.png",
+          "sha256": "f5cc19d88b3949289d5fbfeef0eadae954e2838187e56292046bb8aee1ea5cbf"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/shacket-jeans-bottom.png",
+          "sha256": "6054ecb2deec1ec47859fa50734d8c4c1b9daeec4ad6b1b3525d8b6cc440c0fd"
+        }
+      },
+      "previewSHA256": "696a168236d002d9c9ad490ceabadf1f4f6669671c6979139fce74c15127415d",
+      "limits": "New reusable fictional-adult autumn park coffee style photograph. Open navy corduroy outer remains unmasked; only smooth tucked inner centre and trousers are recoloured. Corduroy, pose, face, coffee and park are retained. The oversized cut, garment lengths, cargo/denim construction, colour and layer clearance are approximate, not personal fit or a dedicated exact-outfit editorial. Side background is reflected to preserve the complete head and shoes in the3:4 preview."
+    }
+  ]
+}
