@@ -37,6 +37,14 @@ test('rejects duplicate ownership, partial scores, path traversal and unsupporte
   const unowned = copy(); unowned.ownership.confirmed = false;
   assert.throws(() => validateManifest(unowned, owned), /ownership/);
 });
+test('light blue is a supported colour family without accepting arbitrary palette values', () => {
+  const blue = copy();
+  blue.garment.color = '#9bc6dc';
+  blue.garment.family = 'blue';
+  assert.doesNotThrow(() => validateManifest(blue, owned));
+  blue.garment.family = 'unregistered-colour';
+  assert.throws(() => validateManifest(blue, owned), /palette/);
+});
 test('plain and Henley full sleeves receive owned layers only, including the new owned outer', () => {
   for (const neckline of ['crew', 'henley']) {
     const garment = { ...owned[0], id: `test-${neckline}`, neckline };

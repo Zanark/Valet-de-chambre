@@ -9,7 +9,7 @@ export type Garment = {
   name: string;
   category: Category;
   color: string;
-  family: 'charcoal' | 'white' | 'sand' | 'lilac' | 'red' | 'brown' | 'olive' | 'grey' | 'navy' | 'denim' | 'black' | 'maroon' | 'green';
+  family: 'charcoal' | 'white' | 'sand' | 'lilac' | 'red' | 'brown' | 'olive' | 'grey' | 'navy' | 'blue' | 'denim' | 'black' | 'maroon' | 'green';
   detail: string;
   size: string | null;
   model: 'long-sleeve' | 'short-sleeve' | 'jeans' | 'cargo';

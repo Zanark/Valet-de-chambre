@@ -83,7 +83,7 @@ export function validateManifest(manifest, owned) {
   fields(manifest.garment, ['id', 'name', 'category', 'color', 'family', 'detail', 'size', 'model', 'texture', 'neckline'], 'garment');
   const garment = manifest.garment;
   if (!idPattern.test(garment.id) || garment.category !== 'top' || !['long-sleeve', 'short-sleeve'].includes(garment.model)
-    || !/^#[a-f0-9]{6}$/i.test(garment.color) || !['charcoal', 'white', 'sand', 'lilac', 'red', 'brown', 'olive', 'grey', 'navy', 'denim', 'black', 'maroon', 'green'].includes(garment.family)
+    || !/^#[a-f0-9]{6}$/i.test(garment.color) || !['charcoal', 'white', 'sand', 'lilac', 'red', 'brown', 'olive', 'grey', 'navy', 'blue', 'denim', 'black', 'maroon', 'green'].includes(garment.family)
     || (garment.texture !== undefined && !['waffle', 'vertical-rib'].includes(garment.texture))
     || (garment.neckline !== undefined && !['crew', 'henley'].includes(garment.neckline))
     || (garment.model === 'short-sleeve' && garment.neckline === 'henley')) fail('Unsupported garment construction/palette. Never disguise a new garment type as an existing one.');
