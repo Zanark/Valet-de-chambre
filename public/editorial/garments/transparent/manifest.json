@@ -120,6 +120,13 @@
       "references": [
         "Owner-supplied commercial product views retained privately."
       ]
+    },
+    {
+      "path": "../sources/deep-black-oversized-tee-product.png",
+      "sha256": "855676058edeafc317ec533305ac81de5db3ed4991f023fdc318e1c807093907",
+      "width": 600,
+      "height": 800,
+      "method": "Reference-conditioned garment-only AI generation sha256:6f1f53961d629bd6b70a8459730e046061fcb91724d69d90651c0a6ecac89597 from three supplied commercial product views; locally extracted and aspect-preserving resized to transparent 600x800. Generated approximation, not an actual owned-garment photograph. No people or original reference photographs are in this public request."
     }
   ],
   "garments": [
@@ -518,6 +525,18 @@
       "alphaSource": "../sources/white-henley.png",
       "alphaSourceSHA256": "027389d41a10e229775d55bd5a93368c18ea8101795152a91154f6888a2c485e",
       "method": "Linear-light luminance-preserving local colour derivative of the reviewed smooth black Henley photographic product; same construction confirmed by owner. Original alpha, smooth fabric and four-button placket retained. Not a new AI generation or actual owned-garment photograph."
+    },
+    {
+      "id": "deep-black-oversized-tee",
+      "path": "deep-black-oversized-tee.webp",
+      "sha256": "88e27057ff332f4d81a2bee6866f06c789e37d7ce9294e5bd546bffa09ef7b48",
+      "width": 600,
+      "height": 800,
+      "source": "../sources/deep-black-oversized-tee-product.png",
+      "sourceSHA256": "855676058edeafc317ec533305ac81de5db3ed4991f023fdc318e1c807093907",
+      "opaqueSourceSHA256": "0c3bff88fd70a83f297c28d78b1b070ea0b67be3fb071175b0eb1081b65df692",
+      "method": "Reference-conditioned garment-only AI generation sha256:6f1f53961d629bd6b70a8459730e046061fcb91724d69d90651c0a6ecac89597 from three supplied commercial product views; locally extracted and aspect-preserving resized to transparent 600x800. Generated approximation, not an actual owned-garment photograph. No people or original reference photographs are in this public request.",
+      "onboardingRequest": "onboarding/requests/deep-black-oversized-tee/manifest.json"
     }
   ],
   "visualReview": {
