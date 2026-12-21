@@ -12,7 +12,12 @@ QUALIFIED_SOURCES = {
     "7660dd1acc5290b98ea1933498ece52e888f5b4c": (173, 685),
     "d0a44ff18827bbb36a587943d962c8cb9ea9b16d": (175, 690),
 }
-GARMENT_RELEASES = {}
+GARMENT_RELEASES = {
+    "816331db064e3f7f473907931a98eebddfe6ee16": {
+        "cases": 18, "artifacts": 713,
+        "garments": ("black-henley", "maroon-henley", "green-henley", "white-henley"),
+    },
+}
 
 
 def release_identity(receipt):
