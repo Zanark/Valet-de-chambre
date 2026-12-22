@@ -1,6 +1,7 @@
 import { outfitBoard, outfitBoardRecipes, type OutfitBoardRecipe } from './outfit-boards';
 import { outfitCatalogue } from './outfit-catalogue';
 import { outfitQuickLook, renderOutfitTemplates } from './outfit-template';
+import raimonStyle from './raimon-style.json' with { type: 'json' };
 
 type Side = 'left' | 'right';
 
@@ -88,7 +89,7 @@ export class OutfitComparison {
       : outfitBoard(recipe, this.photoFor)}</div>`;
     this.root.querySelector<HTMLElement>(`#compare-${side}-copy`)!.innerHTML = `<p class="compare-kind">${editorial ? 'Model editorial / approximate fit' : model ? 'Recoloured model preview / approximate fabric and fit' : recipe.images ? 'Photographic garment board' : 'Garment board / model editorial not created'}</p>
       <h4>${recipe.name ? `${recipe.name} / ` : ''}${recipe.garments.map(garment => garment.name).join(' + ')}</h4>
-      <p>${recipe.hem === null ? 'Inner tucked / outer untucked' : recipe.hem === 'tucked' ? 'Tucked styling' : 'Untucked styling'}</p>`;
+      <p>${recipe.hem === null ? 'Inner tucked / outer untucked' : recipe.hem === 'tucked' ? 'Tucked styling' : 'Untucked styling'}</p>${recipe.cosplayId === raimonStyle.id ? `<p>${raimonStyle.note}</p>` : ''}`;
     renderOutfitTemplates(result);
   }
 }

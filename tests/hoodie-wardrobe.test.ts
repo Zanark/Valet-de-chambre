@@ -89,7 +89,7 @@ describe('Hoodie Fever owned construction', () => {
     for (const bottom of wardrobe.filter(g => g.category === 'bottom' && g.model !== 'cargo-jogger')) {
       expect(validOutfit({ ...look, bottomId: bottom.id })).toBe(false);
     }
-    for (const top of wardrobe.filter(g => g.category === 'top' && g.model !== 'hoodie' && g.model !== 'sweatshirt')) {
+    for (const top of wardrobe.filter(g => g.category === 'top' && g.model !== 'hoodie' && g.model !== 'sweatshirt' && g.id !== 'raimon-jersey')) {
       expect(validOutfit({ ...look, topId: top.id })).toBe(false);
       expect(() => fashionReview({ ...look, topId: top.id })).toThrow(/valid wardrobe composition/);
     }

@@ -1,8 +1,9 @@
 import type { Garment } from './wardrobe';
 import type { OnboardedEntry } from './garment-onboarding';
 import cosplay from './cosplay-style.json' with { type: 'json' };
+import raimon from './raimon-style.json' with { type: 'json' };
 
-export const cosplayGarmentIds = new Set(cosplay.looks.map(look => look.outerId));
+export const cosplayGarmentIds = new Set([...cosplay.looks.map(look => look.outerId), raimon.garmentId]);
 export const cosplayLookFor = (outerId: unknown) => cosplay.looks.find(look => look.outerId === outerId);
 
 const products: Garment[] = [

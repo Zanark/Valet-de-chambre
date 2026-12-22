@@ -264,6 +264,33 @@ repair uses source-specific exposed regions rather than calling a passing
 RGBA comparison sufficient visual approval.
 [Return to CH01-Q02.](#ch01-q02)
 
+## A named style need not have the same number of pieces
+
+The Cosplay family illustrates a later boundary: the first four costumes
+put a graphic half sleeve over a full sleeve, but Goenji Shuuya uses the
+Raimon jersey alone. Reusing the outer-only validation rule would reject
+every valid two-piece jersey selection. The fifth recipe therefore owns
+ten explicit existing bottoms, no inner and one untucked variant, while
+the preceding34 layered recipes stay unchanged.
+
+Follow `src/raimon-style.json` through the early `validOutfit()` standalone
+branch, Collection's named-Cosplay eligibility and the shared catalogue/
+exports. The invariant is ordered owned pieces, not an assumed three-piece
+card. Predict the failure if Collection still requires an exact editorial:
+an unpictured jersey with plain blue jeans cannot be selected, even though
+its validator and photographic template work. The correction admits the
+named recipe without broadening unrelated unsupported combinations.
+
+The owner delegates this jersey's styling, then requests a football, Fire
+Tornado and green grass. One fixed-jersey photograph supplies ten masked
+bottom-colour previews; the retained jogger cut is visibly disclosed for
+denim. That is not ten dedicated editorials, personal fit or actual wear.
+The owner subsequently pauses all pose-uniqueness verification: neither
+old contact-sheet comparisons nor proposed numerical screening is a
+current gate. Clothing, anatomy and framing still need review. A suspended
+check must remain labelled unverified, never silently counted as passed.
+See [the explicit recipe guide](../../COSPLAY.md) and source S158.
+
 Chapter 2 builds combinations only after this ownership boundary is established.
 Evidence: S01, S02, S05 and S139 in the source register. Exact color fidelity,
 body measurements and cloth simulation are outside V1.

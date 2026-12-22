@@ -1,8 +1,10 @@
-# Four costumes, explicit recipes
+# Five costumes, explicit recipes
 
-Cosplay is one Styles family with four separately controlled named looks.
+Cosplay is one Styles family with five separately controlled named looks.
 It is not a new unrestricted half-sleeve colour. Its source of truth is
-`src/cosplay-style.json`; each card owns its inner/bottom selection.
+`src/cosplay-style.json` for the four layered costumes and
+`src/raimon-style.json` for the standalone Raimon jersey. Each card owns
+its legal selectors; Raimon has a bottom selector, not an invented inner.
 
 ![Four reusable photographic bases: floating Fantastic4, lunging Classic, raised-hand Omniverse and wrist-activation Albedo.](assets/readme/06-cosplay.webp)
 
@@ -16,12 +18,37 @@ the selectable palettes recolour garment masks, not the fixed graphics.
 | Ben 10 Classic | Black Henley only, never charcoal | Green cargo joggers or olive-green cargo jeans | 2 |
 | Ben 10 Omniverse | Black Henley only | Black cargo jeans, black or brown cargo joggers | 3 |
 | Albedo from Ben 10 Omniverse | Black Henley, charcoal smooth/ribbed crew, red smooth crew or maroon Henley | Black cargo jeans, black/brown cargo joggers or the later explicitly requested charcoal cargo jeans | 20 |
+| Goenji Shuuya / Raimon Jersey | None; standalone jersey | Washed blue/plain light-grey denim, black/charcoal/olive/indigo cargo denim, beige/black/brown/grey cargo joggers | 10 |
 
-All34 sets keep the graphic half sleeve over the full sleeve and the outer
+The original34 sets keep the graphic half sleeve over the full sleeve and the outer
 untucked. Missing green trousers or brown cargo jeans are not invented.
 Only the five original smooth full sleeves have confirmed L sizing.
 The new green joggers have illustrative construction; their exact pockets,
 fibre, weight, dimensions and size are unknown.
+
+The fifth look adds ten pairs, making44 Cosplay recipes and54 owned garments.
+Its yellow/blue collared half-sleeve football jersey has no confirmed size or
+fibre. A rear10 is not a front graphic. The assistant selects standalone,
+untucked styling and black cargo joggers as the default after the owner
+delegates styling; this is not an owner prohibition on every other possible
+hem or layer. Green joggers retain their prior Classic-only scope.
+
+The later Fire Tornado direction supersedes indoor studies. One reusable
+fictional-adult photograph shows the yellow/blue jersey, football, airborne
+kick, fire spiral and green grass football pitch. Only bottom pixels are
+recoloured. Its baggy gathered-cuff jogger geometry remains visible even
+when denim is selected; Styles, current look, Compare and board detail
+explicitly disclose that mismatch. Exact garment boards remain available.
+Football, footwear and effects are props, not newly owned inventory or
+fashion-scoring inputs. Ten independent v31 assessments do not create
+personal stars or production eligibility for exact-outfit editorials.
+
+**Pose review is paused.** The owner explicitly parks visual and numerical
+uniqueness checks until further instruction. Do not reopen the full contact
+sheet or implement the proposed JSON registry now. New-image clothing,
+anatomy and framing checks continue, but no unique-pose claim is made.
+The four-photo montage above remains a historical construction reference,
+not evidence of complete five-look coverage.
 
 ## A fixed graphic is not a recolouring mask
 
@@ -55,19 +82,27 @@ fashion-score evidence.
 
 ## One identity across the application
 
-`topId` remains the inner, `outerId` the graphic tee and `bottomId` the
+For the original four costumes, `topId` remains the inner, `outerId` the graphic tee and `bottomId` the
 trousers. For example, Albedo's default private key is
 `maroon-henley--deep-charcoal-cargos--outer-albedo-omniverse-half-sleeve`.
 Its ordered catalogue group is instead
 `maroon-henley--albedo-omniverse-half-sleeve--deep-charcoal-cargos`;
 the single board variant appends `--untucked`.
 
-The validator rejects tucked hems, wrong colours, standalone graphic tees
+For those four recipes, the validator rejects tucked hems, wrong colours, standalone graphic tees
 and generic Skater substitutions. The34 explicit recipes are added to the
 previous1545 private identities, not multiplied into every old shirt/bottom
 cross-product. The53-piece inventory retains all48 preceding records.
 Every previous exact key and authored review was compared with the private
 before-snapshot and remained unchanged.
+
+Raimon deliberately differs: `topId: raimon-jersey`, no `outerId`, and one
+of ten explicit bottoms. The default private key is
+`raimon-jersey--black-cargo-joggers`; its catalogue variant appends
+`--untucked`. The validator must handle this standalone branch before the
+original four-costume outer rule. Collection must also admit unpictured
+named Cosplay, not require a nonexistent exact editorial. Treating every
+Cosplay as three pieces breaks valid selection and exports.
 
 All outfits keeps garment-board/name-only grid cards. The opened detail,
 Styles, Compare, selected looks and private handoff use the shared
@@ -96,3 +131,6 @@ the saved3/5-plus and separate-production-authority gate remains unchanged.
 Qualification/publication evidence belongs in
 `TODO/107_COSPLAY_STYLE.todo`. Product/base hashes and the exact device
 correction method are in `public/editorial/garments/cosplay-provenance.json`.
+Raimon integration has its own `TODO/108_RAIMON_COSPLAY.todo` and
+`public/editorial/garments/raimon-provenance.json`; the earlier successful
+release is not evidence that the new jersey is already public.

@@ -6,6 +6,13 @@ description: >-
 
 # Add a wardrobe garment, not just an inventory row
 
+**Current owner override,22 December:** pose-uniqueness verification is paused
+until the owner explicitly re-enables it. Do not reopen the full pose sheet,
+build the proposed JSON registry, or run visual/numerical uniqueness checks.
+The uniqueness-review requirements below are suspended, not completed.
+Continue new-image garment, anatomy and framing review; never claim uniqueness
+was verified during this pause. This does not pause garment integration.
+
 Execute the integration in this repository. Do not stop at a proposal, a
 prompt pack, an inventory record or one attractive sample picture. Read the
 [integration runbook](references/RUNBOOK.md), use the

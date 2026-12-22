@@ -2,9 +2,86 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { expect, test } from '@playwright/test';
 import cosplay from '../../src/cosplay-style.json' with { type: 'json' };
 import templates from '../../src/outfit-photo-templates.json' with { type: 'json' };
+import raimon from '../../src/raimon-style.json' with { type: 'json' };
 import { bounds, click, enter, openOptions, openStyle, setTheme } from './viewport-helpers';
 
 const bases: Record<string, { masks: { top?: string; bottom: string } }> = templates;
+
+test('raimon-jersey onboarding preserves all ten standalone Fire Tornado previews, private ratings and exact exports', async ({ page }) => {
+  test.setTimeout(90000);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('./'); await enter(page);
+  const family = await openStyle(page, 'cosplay');
+  await expect(family.locator('.cosplay-choice')).toHaveCount(5);
+  await expect(family.locator(`[data-cosplay-inner="${raimon.id}"]`)).toHaveCount(0);
+  expect(await family.locator(`[data-cosplay-bottom="${raimon.id}"] option`).evaluateAll(options => options.map(option => (option as HTMLOptionElement).value))).toEqual(raimon.bottomIds);
+  await mkdir('.local/garment-onboarding/raimon-jersey/rendered', { recursive: true });
+  for (const bottomId of raimon.bottomIds) {
+    await page.locator('.panel-tabs [data-panel=combinations]').click();
+    await openStyle(page, 'cosplay');
+    await family.locator(`[data-cosplay-bottom="${raimon.id}"]`).selectOption(bottomId);
+    await click(page, family.locator(`[data-style="${raimon.id}"]`));
+    await page.locator('.panel-tabs [data-panel=preview]').click();
+    await expect(page.locator('#selected-look [data-selected-piece]')).toHaveCount(2);
+    await expect(page.locator('#look-mode')).toHaveText('COSPLAY / TWO OWNED PIECES');
+    await expect(page.locator('#current-description')).toContainText('jersey alone, untucked');
+    await expect(page.locator('#current-description')).toContainText('including for denim');
+    const preview = page.locator('#look-photo [data-template-key]');
+    await expect(preview).toHaveAttribute('data-template-family', 'cosplay-goenji-shuuya-untucked');
+    await expect(preview).toHaveAttribute('data-template-ready', 'true');
+    const audit = await preview.evaluate(async (element, maskPath) => {
+      const canvas = element.querySelector('canvas')!;
+      const result = canvas.getContext('2d')!.getImageData(0, 0, 600, 800).data;
+      const decode = async (path: string) => {
+        const image = new Image(); image.src = new URL(path, location.href).href; await image.decode();
+        const temporary = document.createElement('canvas'); temporary.width = 600; temporary.height = 800;
+        temporary.getContext('2d')!.drawImage(image, 0, 0);
+        return temporary.getContext('2d')!.getImageData(0, 0, 600, 800).data;
+      };
+      const source = await decode(element.getAttribute('data-template-photo')!);
+      const mask = await decode(maskPath);
+      let changed = 0, outsideChanged = 0;
+      for (let offset = 0; offset < result.length; offset += 4) {
+        if ([0, 1, 2, 3].some(channel => result[offset + channel] !== source[offset + channel])) {
+          changed++; if (mask[offset] === 0) outsideChanged++;
+        }
+      }
+      return { changed, outsideChanged, png: canvas.toDataURL('image/png').split(',')[1] };
+    }, bases['cosplay-goenji-shuuya'].masks.bottom);
+    expect(audit.changed).toBeGreaterThan(3000);
+    expect(audit.outsideChanged).toBe(0);
+    await writeFile(`.local/garment-onboarding/raimon-jersey/rendered/${bottomId}.png`, Buffer.from(audit.png, 'base64'));
+  }
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.locator('.panel-tabs [data-panel=combinations]').click();
+  await openStyle(page, 'cosplay');
+  await family.locator(`[data-cosplay-bottom="${raimon.id}"]`).selectOption(raimon.defaultBottomId);
+  await click(page, family.locator(`[data-style="${raimon.id}"]`));
+  await page.locator('.panel-tabs [data-panel=preview]').click();
+  await click(page, page.locator('#look-rating button.personal-rating'));
+  await page.locator('#personal-rating-dialog input[value="4"]').check();
+  await page.locator('#personal-rating-dialog').getByRole('button', { name: 'Save my rating', exact: true }).click();
+  await click(page, page.locator('#save-look'));
+  await page.reload(); await enter(page);
+  await page.locator('.panel-tabs [data-panel=preview]').click();
+  await expect(page.locator('#look-rating button.personal-rating')).toContainText('4/5');
+  await expect(page.locator('#selected-look [data-selected-piece]')).toHaveCount(2);
+  await expect(page.locator('#look-photo [data-template-key]')).toHaveAttribute('data-template-ready', 'true');
+  await page.getByRole('button', { name: 'Compare', exact: true }).click();
+  await expect(page.locator('#compare-left optgroup[label=Cosplay] option')).toHaveCount(44);
+  await page.locator('#compare-left').selectOption(`${raimon.garmentId}--${raimon.defaultBottomId}--untucked`);
+  await expect(page.locator('#compare-left-copy')).toContainText('baggy gathered-cuff');
+  await expect(page.locator('#compare-left-result [data-template-key]')).toHaveAttribute('data-template-ready', 'true');
+  await openOptions(page); await page.locator('#export-data').click();
+  const pending = page.waitForEvent('download');
+  await page.locator('#download-preferences').click();
+  const handoff = JSON.parse(await readFile((await (await pending).path())!, 'utf8'));
+  expect(handoff.preferences.saved).toContainEqual(expect.objectContaining({ topId: raimon.garmentId, bottomId: raimon.defaultBottomId }));
+  expect(handoff.outfitChoices.filter((look: { outfit: { topId: string } }) => look.outfit.topId === raimon.garmentId)).toHaveLength(10);
+  await page.keyboard.press('Escape');
+  await setTheme(page, 'dark');
+  await bounds(page);
+});
 
 test('long Cosplay garment names remain complete inside narrow Collection cards in both themes', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 568 });
@@ -32,7 +109,7 @@ for (const recipe of cosplay.looks) {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto('./'); await enter(page);
     const family = await openStyle(page, 'cosplay');
-    await expect(family.locator('.cosplay-choice')).toHaveCount(4);
+    await expect(family.locator('.cosplay-choice')).toHaveCount(5);
     await expect(family.locator('[data-gallery-tuck],[data-gallery-outer],[data-gallery-shirt]')).toHaveCount(0);
     await expect(family.locator('summary img')).toHaveAttribute('src', /cosplay-classic-omnitrix\.webp\?v=/);
     expect(await family.locator(`[data-cosplay-inner="${recipe.id}"] option`).evaluateAll(options => options.map(option => (option as HTMLOptionElement).value))).toEqual(recipe.innerIds);
@@ -76,7 +153,7 @@ for (const recipe of cosplay.looks) {
       await writeFile(`.local/garment-onboarding/cosplay/rendered/${key}.png`, Buffer.from(audit.png, 'base64'));
     }
     await page.getByRole('button', { name: 'Compare', exact: true }).click();
-    await expect(page.locator('#compare-left optgroup[label=Cosplay] option')).toHaveCount(34);
+    await expect(page.locator('#compare-left optgroup[label=Cosplay] option')).toHaveCount(34 + raimon.bottomIds.length);
     const boardKey = `${recipe.defaultInnerId}--${recipe.outerId}--${recipe.defaultBottomId}--untucked`;
     await page.locator('#compare-left').selectOption(boardKey);
     await expect(page.locator('#compare-left-copy h4')).toContainText(recipe.name);
@@ -145,7 +222,7 @@ test('green-cargo-joggers onboarding preserves phone Classic rating, Saved and t
     topId: 'black-henley', outerId: 'ben-ten-classic-half-sleeve', bottomId: 'green-cargo-joggers',
   }));
   expect(handoff.outfitChoices.filter((look: { outfit: { bottomId: string } }) => look.outfit.bottomId === 'green-cargo-joggers')).toHaveLength(1);
-  expect(handoff.imageCoverage.combinations.filter((look: { cosplayId: string | null }) => look.cosplayId)).toHaveLength(34);
+  expect(handoff.imageCoverage.combinations.filter((look: { cosplayId: string | null }) => look.cosplayId)).toHaveLength(34 + raimon.bottomIds.length);
   await page.keyboard.press('Escape');
   await bounds(page);
 });

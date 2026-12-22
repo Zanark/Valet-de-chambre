@@ -414,6 +414,17 @@
       "tool": "local-colour-derivative",
       "references": [],
       "provenance": "Existing generated brown cargo-jogger transparency; green derivative retains this approximate construction. Not a new generated master or actual-owned photograph."
+    },
+    {
+      "path": "sources/raimon-product.png",
+      "sha256": "61e62768a3b64200566743e9c4fabf3dfa32c9634c94f9cb0eba6e642162495f",
+      "width": 1086,
+      "height": 1448,
+      "tool": "image_generation",
+      "imageId": "sha256:61e62768a3b64200566743e9c4fabf3dfa32c9634c94f9cb0eba6e642162495f",
+      "references": [],
+      "promptSummary": "Reference-conditioned yellow/blue collared Raimon football jersey, front, garment only.",
+      "provenance": "Generated public-safe garment-only approximation; supplied retail references stay private."
     }
   ],
   "garments": [
@@ -1188,6 +1199,22 @@
         "height": 700
       },
       "method": "Local colour-only derivative of the existing generated brown cargo-jogger raster. Retains its illustrative pocket/cuff geometry, not confirmed green-garment construction, a new generation or actual-owned photography."
+    },
+    {
+      "id": "raimon-jersey",
+      "path": "raimon-jersey.webp",
+      "width": 600,
+      "height": 800,
+      "sha256": "fb0cf94b5de016da8a64155ab6049d884ebbd2e4e53e0a0872e1d5ff57b35e4a",
+      "method": "New reference-conditioned generated garment-only product, aspect-preserving cutout; not a photograph of the actual owned garment.",
+      "source": "sources/raimon-product.png",
+      "sourceMasterSHA256": "61e62768a3b64200566743e9c4fabf3dfa32c9634c94f9cb0eba6e642162495f",
+      "outputPlacement": {
+        "left": 60,
+        "top": 116,
+        "width": 480,
+        "height": 567
+      }
     }
   ],
   "visualReview": {

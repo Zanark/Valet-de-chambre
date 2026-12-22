@@ -733,7 +733,14 @@
       "issue": "https://github.com/Zanark/Valet-de-chambre/issues/106",
       "number": 106,
       "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhT8oZk",
-      "bodyHash": "f949bc8d11c19b319690581dd47a28443914530975508e322624cfc0cd637edf",
+      "bodyHash": "bb1da83af32c4cb755f810bb3db1cbc8ab33999fafbce31251c8e1d759a56e8a",
+      "status": "Done"
+    },
+    "108_RAIMON_COSPLAY.todo": {
+      "issue": "https://github.com/Zanark/Valet-de-chambre/issues/107",
+      "number": 107,
+      "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhT_M9A",
+      "bodyHash": "16ecd9946dadc1496d9248aad7f56bf3d365e27217ceec0dd58e85b89542b794",
       "status": "In Progress"
     }
   },

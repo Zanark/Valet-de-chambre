@@ -4,6 +4,7 @@ import { outfitImageCoverage } from './outfit-image-coverage';
 import { getGarment, outfitGarmentIds, outfitTuck, type Outfit } from './wardrobe';
 import { outfitCatalogue } from './outfit-catalogue';
 import { outfitQuickLook, renderOutfitTemplates } from './outfit-template';
+import raimonStyle from './raimon-style.json' with { type: 'json' };
 
 export type OutfitBoardRecipe = ReturnType<typeof outfitImageCoverage>['combinations'][number];
 
@@ -128,6 +129,7 @@ export class OutfitBoards {
     this.root.querySelector('#board-explanation')!.textContent =
       `${this.selected.images ? 'The existing AI model editorial takes priority over the template. It is a generated garment approximation, not exact fit or your likeness.' : 'A style-specific fictional model photograph is recoloured only inside garment masks. The base pose, fabric and geometry are retained; this is a colour approximation, not new AI artwork or exact fit.'} Product photographs remain beside it. Rate the combination before requesting new AI artwork: a current durable rating of 3/5 or higher is required. ${this.selected.supportedByApp ? 'Use these pieces opens the exact existing selection; saving and assessments retain their current rules.' : 'The legacy model/saving/score schema does not yet support it. Use these pieces keeps this board-only layer as an unsaved Collection selection, without inventing a score or changing your last saved look.'}`;
     this.root.querySelector<HTMLButtonElement>('#board-model')!.hidden = this.selected.images === null;
+    if (this.selected.cosplayId === raimonStyle.id) this.root.querySelector('#board-explanation')!.textContent += ` ${raimonStyle.note}`;
     this.root.querySelector<HTMLButtonElement>('#board-review')!.dataset.reviewCombination = this.selected.garmentIds.join('--');
     this.root.querySelector<HTMLButtonElement>('#board-export')!.dataset.exportRecipe = this.selected.key;
     this.root.querySelector<HTMLElement>('#board-export-status')!.hidden = true;

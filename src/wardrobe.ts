@@ -8,6 +8,8 @@ import cargoDenim from './cargo-denim-style.json' with { type: 'json' };
 import sweatshirtStyle from './sweatshirt-style.json' with { type: 'json' };
 import cosplayStyle from './cosplay-style.json' with { type: 'json' };
 import { cosplayGarmentIds, cosplayLookFor } from './cosplay-data';
+import raimonStyle from './raimon-style.json' with { type: 'json' };
+import { isRaimonOutfit } from './raimon-data';
 
 const coverTitles: Record<string, string> = publishedCoverTitles;
 const detailCorrections: Record<string, string> = garmentDetailCorrections;
@@ -18,7 +20,7 @@ export type Garment = {
   name: string;
   category: Category;
   color: string;
-  family: 'charcoal' | 'white' | 'sand' | 'lilac' | 'red' | 'pink' | 'brown' | 'olive' | 'grey' | 'navy' | 'blue' | 'denim' | 'black' | 'maroon' | 'green';
+  family: 'charcoal' | 'white' | 'sand' | 'lilac' | 'red' | 'pink' | 'brown' | 'olive' | 'grey' | 'navy' | 'blue' | 'denim' | 'black' | 'maroon' | 'green' | 'yellow';
   detail: string;
   size: string | null;
   model: 'long-sleeve' | 'short-sleeve' | 'hoodie' | 'sweatshirt' | 'jeans' | 'cargo' | 'cargo-jogger' | 'shacket';
@@ -234,17 +236,23 @@ export function shacketCombinations(): Outfit[] {
 }
 
 export function cosplayCombinations(): Outfit[] {
-  return cosplayStyle.looks.flatMap(look => look.innerIds.flatMap(topId =>
-    look.bottomIds.map(bottomId => ({ topId, outerId: look.outerId, bottomId }))));
+  return [...cosplayStyle.looks.flatMap(look => look.innerIds.flatMap(topId =>
+    look.bottomIds.map(bottomId => ({ topId, outerId: look.outerId, bottomId })))),
+    ...raimonStyle.bottomIds.map(bottomId => ({ topId: raimonStyle.garmentId, bottomId }))];
 }
 
 export function isCosplayOutfit(outfit: Outfit): boolean {
-  return cosplayLookFor(outfit.outerId) !== undefined;
+  return cosplayLookFor(outfit.outerId) !== undefined || isRaimonOutfit(outfit);
 }
 
 export function validOutfit(value: unknown): value is Outfit {
   if (!value || typeof value !== 'object') return false;
   const outfit = value as Record<string, unknown>;
+  if (outfit.topId === raimonStyle.garmentId) {
+    return raimonStyle.bottomIds.some(id => id === outfit.bottomId)
+      && outfit.outerId === undefined && outfit.layered === undefined && outfit.shortSleeveColor === undefined
+      && (outfit.tuck === undefined || outfit.tuck === 'untucked');
+  }
   const cosplay = cosplayLookFor(outfit.outerId);
   if (cosplay) {
     return cosplay.innerIds.some(id => id === outfit.topId)
@@ -309,7 +317,7 @@ export function outfitUsesReference(outfit: Outfit): boolean {
 }
 
 export function outfitOuter(outfit: Outfit): Garment | undefined {
-  if (isCosplayOutfit(outfit)) return getGarment(outfit.outerId!);
+  if (cosplayLookFor(outfit.outerId)) return getGarment(outfit.outerId!);
   if (outfit.outerId !== undefined) return shacketOuters().find(outer => outer.id === outfit.outerId);
   if (outfitMode(outfit) !== 'layered') return undefined;
   const color = outfit.shortSleeveColor ?? 'charcoal';
@@ -351,7 +359,8 @@ export function outfitLabel(outfit: Outfit): string {
     : 'Short sleeve (historical unowned styling reference)');
   return [outfit.topId === shortSleeveReference.id ? short : getGarment(outfit.topId).name,
     ...(outfitMode(outfit) === 'layered' ? [short] : []), getGarment(outfit.bottomId).name,
-    ...(isCosplayOutfit(outfit) ? ['Full-sleeve inner / half-sleeve outer, untucked']
+    ...(isRaimonOutfit(outfit) ? ['Standalone Raimon jersey, untucked']
+      : isCosplayOutfit(outfit) ? ['Full-sleeve inner / half-sleeve outer, untucked']
       : outfit.outerId ? ['Inner tucked / outer open, untucked'] : outfitTuck(outfit) === 'untucked' ? ['Untucked'] : outfit.tuck === 'tucked' ? ['Tucked'] : [])].join(' + ');
 }
 

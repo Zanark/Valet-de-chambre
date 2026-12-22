@@ -10,6 +10,7 @@ import { initialPreferences, loadPreferences, savePreferences } from '../src/sto
 import { initialLife, rateCombination } from '../src/life';
 import { preferenceExport } from '../src/preferences-export';
 import { combinationRequest, matchCollection } from '../src/collection-builder';
+import { cosplayCombinations } from '../src/wardrobe';
 
 const entry = onboardedEntries.find(entry => entry.garment.id === 'indigo-cargo-jeans');
 describe.skipIf(!entry)('owned dark indigo cargo denim', () => {
@@ -17,21 +18,22 @@ describe.skipIf(!entry)('owned dark indigo cargo denim', () => {
   const blackOuter = onboardedEntries.find(entry => entry.garment.id === 'black-corduroy-shacket');
   const addedKeys = Object.keys(blackOuter?.compositions ?? {}).filter(key => key.includes(`--${bottomId}--`));
   const sweatshirtKeys = sweatshirtCombinations().filter(look => look.bottomId === bottomId).map(outfitKey);
+  const cosplayKeys = cosplayCombinations().filter(look => look.bottomId === bottomId).map(outfitKey);
   it('covers exactly every supported owned recipe without promoting historical references, joggers or old scores', () => {
     expect(entry!.garment).toMatchObject({ category: 'bottom', model: 'cargo', texture: 'denim', family: 'denim', size: null });
     expect(garmentCollectionType(entry!.garment)).toBe('cargo-jeans');
     const looks = outfitCombinations().filter(look => look.bottomId === bottomId);
     expect(addedKeys).toHaveLength(blackOuter ? 8 : 0);
     expect(Object.keys(entry!.compositions)).toHaveLength(184);
-    expect(new Set(looks.map(outfitKey))).toEqual(new Set([...Object.keys(entry!.compositions), ...addedKeys, ...sweatshirtKeys]));
-    expect(new Set(looks.map(outfitKey)).size).toBe(184 + addedKeys.length + sweatshirtKeys.length);
+    expect(new Set(looks.map(outfitKey))).toEqual(new Set([...Object.keys(entry!.compositions), ...addedKeys, ...sweatshirtKeys, ...cosplayKeys]));
+    expect(new Set(looks.map(outfitKey)).size).toBe(184 + addedKeys.length + sweatshirtKeys.length + cosplayKeys.length);
     for (const look of looks) {
       expect(validOutfit(look)).toBe(true);
       expect(outfitUsesReference(look)).toBe(false);
       expect(hasOutfitArtwork(look)).toBe(false);
       expect(describeOutfit(look)).toMatchObject({ status: 'held', score: 0 });
       expect(fashionReview(look)).toMatchObject({
-        edition: look.topId === 'pink-clay-sweatshirt' ? 'valet-fashion-v29-light-pink' : getGarment(look.topId).model === 'sweatshirt' ? 'valet-fashion-v26-sweatshirts'
+        edition: look.topId === 'raimon-jersey' ? 'valet-fashion-v31-raimon' : look.topId === 'pink-clay-sweatshirt' ? 'valet-fashion-v29-light-pink' : getGarment(look.topId).model === 'sweatshirt' ? 'valet-fashion-v26-sweatshirts'
           : look.outerId === 'black-corduroy-shacket' ? 'valet-fashion-v25-black-corduroy' : 'valet-fashion-v24-indigo-cargo-denim', reference: false,
       });
     }
@@ -46,13 +48,14 @@ describe.skipIf(!entry)('owned dark indigo cargo denim', () => {
   });
   it('retains prospective board limits and routes every supported palette to the cargo photo, not invented denim geometry', () => {
     const groups = outfitCatalogue().filter(group => group.variants[0].garmentIds.at(-1) === bottomId);
-    expect(groups).toHaveLength(175 + addedKeys.length + sweatshirtKeys.length);
+    expect(groups).toHaveLength(175 + addedKeys.length + sweatshirtKeys.length + cosplayKeys.length);
     const variants = groups.flatMap(group => group.variants);
-    expect(variants).toHaveLength(199 + addedKeys.length + sweatshirtKeys.length);
-    expect(variants.filter(variant => variant.supportedByApp)).toHaveLength(167 + addedKeys.length + sweatshirtKeys.length);
+    expect(variants).toHaveLength(199 + addedKeys.length + sweatshirtKeys.length + cosplayKeys.length);
+    expect(variants.filter(variant => variant.supportedByApp)).toHaveLength(167 + addedKeys.length + sweatshirtKeys.length + cosplayKeys.length);
     expect(variants.filter(variant => !variant.supportedByApp)).toHaveLength(32);
     for (const variant of variants) {
-      expect(photoTemplateFor(variant).photo).toMatch(variant.mode === 'sweatshirt'
+      expect(photoTemplateFor(variant).photo).toMatch(variant.cosplayId === 'goenji-shuuya'
+        ? /cosplay-templates\/goenji-shuuya\.webp$/ : variant.mode === 'sweatshirt'
         ? /sweatshirt-templates\/(?:oversized|relaxed)-cargo-denim\.webp$/
         : /(?:black-cargos|shacket-cargo)\.webp$/);
       expect(variant.images).toBeNull();

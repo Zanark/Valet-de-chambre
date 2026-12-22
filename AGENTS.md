@@ -57,7 +57,12 @@ references. See `docs/OUTFIT-COLOUR-TEMPLATES.md`.
 
 Every distinct pictured outfit needs a visibly different pose from all other
 outfits. Head-angle changes, recolouring and mirroring do not establish a new
-pose. Review the actual full catalogue, not only pose labels or file hashes.
+pose. Pose-uniqueness verification is PAUSED at the owner's explicit direction.
+Do not reopen the full pose contact sheet, build a pose registry, or run visual
+or numerical uniqueness checks until the owner explicitly re-enables them.
+Distinctive poses remain an art direction, not a currently enforced review gate.
+Continue checking the new image's clothing, anatomy, framing and visible shoes;
+do not claim its pose has been verified unique.
 Future dedicated editorials use extravagant, surprising model poses, including
 funny and wildly theatrical options. Keep clothing readable, anatomy plausible,
 and faces and complete shoes visible. Reused style templates remain previews;

@@ -537,6 +537,15 @@
       "sha256": "d8beb1db969a0a2a9c09e60548bb4b1989100a137ff0f1d8c0675ed1bd64d69c",
       "source": "../transparent/green-cargo-joggers.webp",
       "sourceSHA256": "6215f4fbfcbe40ef2f89f8cc9f5deb144d87596e3599f4704797fd1fb945b460"
+    },
+    {
+      "id": "raimon-jersey",
+      "path": "raimon-jersey.webp",
+      "width": 600,
+      "height": 800,
+      "sha256": "d2ba1e0f5683d450a52d1236e38d6e0db3301509f0b21af13979f938710184b5",
+      "source": "../transparent/raimon-jersey.webp",
+      "sourceSHA256": "330fecf0f2b14f07f71a7ac105aac4bcc177f4ca39ae98a5da12d6425bf7c495"
     }
   ],
   "review": {

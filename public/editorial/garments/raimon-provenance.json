@@ -1,0 +1,56 @@
+{
+  "requestStartedAt": "2026-12-22T23:07:16.476+05:30",
+  "garment": {
+    "opaque": {
+      "id": "raimon-jersey",
+      "path": "raimon-jersey.webp",
+      "width": 600,
+      "height": 800,
+      "sha256": "fb0cf94b5de016da8a64155ab6049d884ebbd2e4e53e0a0872e1d5ff57b35e4a",
+      "method": "New reference-conditioned generated garment-only product, aspect-preserving cutout; not a photograph of the actual owned garment.",
+      "source": "sources/raimon-product.png",
+      "sourceMasterSHA256": "61e62768a3b64200566743e9c4fabf3dfa32c9634c94f9cb0eba6e642162495f",
+      "outputPlacement": {
+        "left": 60,
+        "top": 116,
+        "width": 480,
+        "height": 567
+      }
+    },
+    "transparent": {
+      "id": "raimon-jersey",
+      "path": "raimon-jersey.webp",
+      "width": 600,
+      "height": 800,
+      "sha256": "330fecf0f2b14f07f71a7ac105aac4bcc177f4ca39ae98a5da12d6425bf7c495",
+      "method": "New reference-conditioned generated garment-only product, aspect-preserving cutout; not a photograph of the actual owned garment.",
+      "opaqueSourceSHA256": "fb0cf94b5de016da8a64155ab6049d884ebbd2e4e53e0a0872e1d5ff57b35e4a"
+    }
+  },
+  "outlined": {
+    "id": "raimon-jersey",
+    "path": "raimon-jersey.webp",
+    "width": 600,
+    "height": 800,
+    "sha256": "d2ba1e0f5683d450a52d1236e38d6e0db3301509f0b21af13979f938710184b5",
+    "source": "../transparent/raimon-jersey.webp",
+    "sourceSHA256": "330fecf0f2b14f07f71a7ac105aac4bcc177f4ca39ae98a5da12d6425bf7c495"
+  },
+  "base": {
+    "family": "cosplay-goenji-shuuya-untucked",
+    "photo": "editorial/cosplay-templates/goenji-shuuya.webp",
+    "sha256": "fb27301f8d1adb8f4cf6a7fd6b88c0562140176d408f18608ca7cb9d68237b71",
+    "masks": {
+      "bottom": "editorial/cosplay-templates/goenji-shuuya-bottom.png"
+    },
+    "limits": "REUSABLE FIRE TORNADO PREVIEW / Fixed yellow/blue jersey and unmasked face, limbs, shoes, football, fire and grass retained. Baggy gathered-cuff cargo-jogger geometry remains even for denim selections; selected product boards show the actual reference. Fabric, chest artwork, pockets, dye and fit approximate. Standalone untucked jersey, no inner. Football, fire and shoes are display props, not inventory. Not a new dedicated exact-outfit editorial or actual-wear evidence.",
+    "nativeDimensions": [
+      1086,
+      1448
+    ],
+    "nativeMasterSHA256": "0f869b7332a2ebf96d20e70aa537d8d7932cd6ee572f735f9b4b69b744b9f64f",
+    "bottomMaskSHA256": "570235147b3e96c375b414d0dc92633986d4dca3b1321e52f61ecc5321ceb35e"
+  },
+  "ownerDirection": "Later request supersedes indoor sports-hall studies: football, airborne Fire Tornado and green grass football field.",
+  "scope": "One generated garment-only product, one reusable fictional-adult photographic construction base, ten bottom-colour previews; zero new exact-outfit editorials, no personal ratings inferred."
+}

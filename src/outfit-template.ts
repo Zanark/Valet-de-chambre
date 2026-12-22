@@ -7,6 +7,7 @@ import { checkedColour, checkedPattern } from './checked-pattern';
 import shacketStyle from './shacket-style.json' with { type: 'json' };
 import sweatshirtStyle from './sweatshirt-style.json' with { type: 'json' };
 import { cosplayLookFor } from './cosplay-data';
+import raimonStyle from './raimon-style.json' with { type: 'json' };
 
 type PhotoBase = { family: string; photo: string; sha256: string; masks: { top?: string; outer?: string; bottom: string }; smoothHenleyTopMask?: string; limits: string };
 type PreparedBase = { pixels: ImageData; masks: { role: 'top' | 'outer' | 'bottom'; pixels: Uint8ClampedArray; reference: number }[] };
@@ -19,6 +20,14 @@ const srgb = (value: number): number => Math.round(255 * (value <= .0031308 ? 12
 export function photoTemplateFor(recipe: OutfitVariant): PhotoBase {
   const top = getGarment(recipe.garmentIds[0]);
   const bottom = getGarment(recipe.garmentIds[recipe.garmentIds.length - 1]);
+  if (top.id === raimonStyle.garmentId) {
+    if (recipe.garmentIds.length !== 2 || recipe.hem !== 'untucked' || !raimonStyle.bottomIds.includes(bottom.id)) {
+      throw new Error('Raimon previews require the standalone untucked jersey and an allowed owned bottom.');
+    }
+    const base = templates[`cosplay-${raimonStyle.id}`];
+    if (!base) throw new Error('No registered photographic Fire Tornado base for Raimon.');
+    return base;
+  }
   const cosplay = recipe.garmentIds.length === 3 ? cosplayLookFor(recipe.garmentIds[1]) : undefined;
   if (cosplay) {
     if (recipe.hem !== 'untucked' || !cosplay.innerIds.includes(top.id) || !cosplay.bottomIds.includes(bottom.id)) {

@@ -336,5 +336,14 @@
       "bottom": "editorial/cosplay-templates/albedo-omniverse-bottom.png"
     },
     "limits": "REUSABLE NAMED COSPLAY PREVIEW / Fixed graphic outer and all unmasked pixels retained. Inner texture/placket, cargo pockets, leg width and fabric remain the base construction, not exact owned fit. Full sleeves and outer remain untucked; no dedicated exact-outfit editorial or actual-wear evidence. Watch/Omnitrix and shoes are props, not inventory."
+  },
+  "cosplay-goenji-shuuya": {
+    "family": "cosplay-goenji-shuuya-untucked",
+    "photo": "editorial/cosplay-templates/goenji-shuuya.webp",
+    "sha256": "fb27301f8d1adb8f4cf6a7fd6b88c0562140176d408f18608ca7cb9d68237b71",
+    "masks": {
+      "bottom": "editorial/cosplay-templates/goenji-shuuya-bottom.png"
+    },
+    "limits": "REUSABLE FIRE TORNADO PREVIEW / Fixed yellow/blue jersey and unmasked face, limbs, shoes, football, fire and grass retained. Baggy gathered-cuff cargo-jogger geometry remains even for denim selections; selected product boards show the actual reference. Fabric, chest artwork, pockets, dye and fit approximate. Standalone untucked jersey, no inner. Football, fire and shoes are display props, not inventory. Not a new dedicated exact-outfit editorial or actual-wear evidence."
   }
 }

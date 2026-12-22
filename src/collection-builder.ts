@@ -33,7 +33,7 @@ export function matchCollection(ids: readonly string[], current?: Outfit): Outfi
   const pieces = selectedGarments(ids);
   if (pieces.length < 2 || pieces.filter(item => item.category === 'bottom').length !== 1) return undefined;
   const matches = outfitCombinations().filter(outfit => !outfitUsesReference(outfit)
-    && (hasOutfitArtwork(outfit) || outfit.outerId || outfit.bottomId === cargoDenim.id
+    && (hasOutfitArtwork(outfit) || isCosplayOutfit(outfit) || outfit.outerId || outfit.bottomId === cargoDenim.id
       || wardrobe.some(g => g.id === outfit.topId && (g.model === 'hoodie' || g.model === 'sweatshirt')))
     && outfitGarmentIds(outfit).length === pieces.length
     && outfitGarmentIds(outfit).every(id => ids.includes(id)));
