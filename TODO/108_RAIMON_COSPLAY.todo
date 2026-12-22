@@ -1,7 +1,7 @@
 # Goenji Shuuya / Raimon jersey
 
-Status: IN_PROGRESS
-Milestone: Local integration qualified: isolated build137 domains/environment/nine inventory-and-Raimon/tools journeys pass together; six existing Cosplay journeys pass separately. All53 old garment records/1579 keys/reviews preserved. Publication/trigger pending. Pose-uniqueness checks explicitly paused by owner.
+Status: DONE
+Milestone: Local integration qualified and source0a5e47ce1348dd1772c0cbd070466492dcfa4bf0 atomically published to branch/main. Exact-source Website51136568359 triggered/in progress, not claimed deployed. All53 old garment records/1579 keys/reviews preserved. Pose-uniqueness checks explicitly paused by owner.
 Dependencies: Existing Cosplay family, photographic templates, product outlines and exact private identities
 Purpose: Add the supplied Raimon jersey as the fifth named Cosplay, using only existing owned partners and no inferred listing accessories.
 Tasks:
@@ -11,7 +11,7 @@ Tasks:
 - [x] Author ten v31 assessments; integrate Collection, Styles, two-piece Combine, boards, Compare, private state and both exports.
 - [x] Stop visual and numerical pose-uniqueness checks until explicit owner re-enablement; do not build the proposed registry.
 - [x] Qualify final product editions, semantic bottom mask, all ten rendered palettes, exact-ID and inventory/environment browser journeys in an isolated candidate.
-- [ ] Maintain book, journal, tracking and private receipt; publish qualified source and record exact deployment trigger.
+- [x] Maintain book, journal, tracking and private receipt; publish qualified source and record exact deployment trigger.
 Acceptance criteria:
 - Five named Cosplay cards; Classic thumbnail and original34 layered keys/reviews/templates remain unchanged.
 - Raimon jersey is a standalone yellow torso/blue raglan-sleeve football jersey with spread collar/open V and rear10. No invented full-sleeve inner, necklace, shorts or other inventory.
@@ -27,8 +27,11 @@ Completion evidence:
 - Complete final isolated lane2026-12-22T18-15-07-893Z passes build137 domains/environment1/inventory-and-Raimon9/tools1. Six original-Cosplay affected journeys pass separately1.4m; no stitched whole-suite claim. Baseline comparison preserves53 records/1579 exact keys/1579 complete reviews; total54 garments/1589 keys.
 - Additional failed complete lane hits unchanged5000ms ratings deadline; focused case passes1766ms and later complete run passes without changes to retries/deadlines. Next lane reaches browser generic fixture ENOENT; named Raimon correctly joins the existing custom-Cosplay test route instead. Anchored focused grep selects no tests before corrected full-name search passes. All attempts retained; no full unrelated suite required.
 - Book/source register and newest-first journal manuscript updated. Existing frozen PDFs are not newly rendered or reviewed.
+- Source0a5e47ce1348dd1772c0cbd070466492dcfa4bf0 published atomically as verified Zanark. Website https://github.com/Zanark/Valet-de-chambre/actions/runs/51136568359 starts2026-12-22T18:29:43Z with that exact head, observed in progress2026-12-23T00:00:31.3211434+05:30. This completes the owner's routine local-integration/source/trigger boundary; hosted outcome and actual public verification remain owner-reported/separate follow-up. No idle watcher.
+- Later receipt-only edits stay local until the exact-source pipeline completes: pushing a newer main now would trip the unchanged stale-source deployment guard.
 Completion log:
 - 2026-12-22 - Owner adds Raimon jersey and delegates owned-only styling; later requests football, Fire Tornado and green grass. First generated Fire Tornado clips a hand; reframed native master restores complete fingers and full shoes.
 - 2026-12-22 - Owner first proposes cached JSON/numerical pose checking, then explicitly parks uniqueness checks until told otherwise. No registry/model/numerical checker created; current contributor/skill contracts record the pause.
+- 2026-12-23T00:00:31.3211434+05:30 - Exact-source trigger recorded without waiting for hosted browsers. Existing stable5173/source-live5180 both HTTP200, neither restarted; no protected stable promotion claimed. Unrelated TODO86/navy-shacket manifest remain untouched.
 
 GitHub issue: https://github.com/Zanark/Valet-de-chambre/issues/107
