@@ -159,7 +159,9 @@ test('board filters, details and empty states remain reachable on narrow, short 
       await setTheme(page, theme);
       await page.locator('#board-mode').selectOption('layered');
       await page.locator('#board-hem').selectOption('tucked');
+      await page.locator('#board-garment').selectOption('black-oversized-hoodie');
       await expect(page.locator('#board-grid')).toContainText('No boards match');
+      await page.locator('#board-garment').selectOption('');
       await page.locator('#board-hem').selectOption('');
       await page.locator('#board-mode').selectOption('');
       const card = page.locator('#board-grid [data-open-board]').first();
