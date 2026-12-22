@@ -14,7 +14,17 @@ for (const viewport of [{ width: 1440, height: 1100 }, { width: 390, height: 844
     const collapsedHeader = await page.locator('.wardrobe').evaluate(panel =>
       panel.querySelector('#garments')!.getBoundingClientRect().top - panel.getBoundingClientRect().top);
     expect(collapsedHeader).toBeLessThanOrEqual(420);
-    expect(await picker.locator('summary').evaluate(element => getComputedStyle(element).fontSize)).toBe('24px');
+    expect(await page.locator('.wardrobe .section-number').evaluate(element => getComputedStyle(element).fontSize))
+      .toBe(viewport.width <= 360 ? '80px' : '96px');
+    expect(await page.locator('#search').evaluate(element => getComputedStyle(element).fontSize)).toBe('14px');
+    expect((await page.locator('.wardrobe .search').boundingBox())!.height).toBeGreaterThanOrEqual(48);
+    const searchIcon = page.locator('.wardrobe .search-icon');
+    await expect(searchIcon).toHaveAttribute('aria-hidden', 'true');
+    const iconBox = (await searchIcon.boundingBox())!;
+    const inputBox = (await page.locator('#search').boundingBox())!;
+    expect(iconBox.y + iconBox.height / 2).toBeCloseTo(inputBox.y + inputBox.height / 2, 0);
+    expect(await picker.locator('summary').evaluate(element => getComputedStyle(element).fontSize)).toBe('9.6px');
+    expect((await picker.locator('summary').boundingBox())!.height).toBeGreaterThanOrEqual(48);
     expect(await page.locator('.wardrobe').evaluate(element => parseFloat(getComputedStyle(element).rowGap))).toBeGreaterThanOrEqual(12);
     const status = await page.locator('#collection-status').evaluate(element => {
       const style = getComputedStyle(element);
@@ -30,6 +40,10 @@ for (const viewport of [{ width: 1440, height: 1100 }, { width: 390, height: 844
     expect(expandedHeader - collapsedHeader).toBeGreaterThan(80);
     const buttons = page.locator('#collection-types button');
     const cards = page.locator('#garments [data-garment]');
+    expect(await cards.locator('.garment-info').evaluateAll(nodes => nodes.map(node => ({
+      text: node.textContent, children: node.children.length, name: node.querySelector('strong')?.textContent,
+    })))).toEqual(wardrobe.map(item => ({ text: item.name, children: 1, name: item.name })));
+    await expect(cards.locator('.garment-number,.selected-check')).toHaveCount(0);
     const selection = await page.locator('[data-selected-piece]').evaluateAll(nodes => nodes.map(node => node.getAttribute('data-selected-piece')));
     await expect(buttons).toHaveCount(collectionTypes.length + 1);
     for (const theme of ['light', 'dark'] as const) {
@@ -72,11 +86,22 @@ for (const viewport of [{ width: 1440, height: 1100 }, { width: 390, height: 844
     await expect(page.locator('[data-collection-type=henley]')).toHaveCount(0);
     await expect(cards).toHaveCount(0);
     await page.locator('#search').fill('');
+    await page.locator('[data-collection-type=cargo-joggers]').click();
+    for (const id of ['beige-cargo-joggers', 'grey-cargo-joggers']) {
+      const product = page.locator(`#garments [data-garment="${id}"] img`);
+      await product.scrollIntoViewIfNeeded();
+      await expect(product).toHaveAttribute('src', new RegExp(`revisions/${id}-clean-v2-outlined\\.webp\\?v=[a-f0-9]{12}$`));
+      await expect.poll(() => product.evaluate(image => (image as HTMLImageElement).naturalWidth)).toBe(600);
+    }
+    await page.locator('[data-collection-type=cargo-jeans]').click();
+    expect(await cards.evaluateAll(nodes => nodes.map(node => node.getAttribute('data-garment')).sort()))
+      .toEqual(['black-cargos', 'deep-charcoal-cargos', 'indigo-cargo-jeans', 'olive-cargos']);
+    await expect(cards.locator('.garment-info')).toContainText([/cargo jeans/, /cargo jeans/, /cargo jeans/, /cargo jeans/]);
     await page.locator('[data-collection-type=cargo-trousers]').click();
     await expect(cards).toHaveCount(wardrobe.filter(item => matchesCollection(item, 'bottom', 'cargo-trousers')).length);
     await page.locator('[data-collection-type=straight-fit-jeans]').click();
     await expect(cards).toHaveCount(2);
-    await expect(cards.locator('.garment-info')).toContainText(['Straight fit denim', 'Straight fit denim']);
+    await expect(cards.locator('.garment-info')).toContainText(['Washed blue jeans', 'Light-grey plain denim']);
     await expect(page.locator('#garments [data-garment=blue-jeans]')).toHaveCount(1);
     await expect(page.locator('#garments [data-garment=light-grey-jeans]')).toHaveCount(1);
     await page.locator('[data-category=all]').click();
@@ -95,6 +120,29 @@ for (const viewport of [{ width: 1440, height: 1100 }, { width: 390, height: 844
     await expect.poll(() => gallery.evaluate(node => node.scrollTop)).toBeGreaterThan(0);
   });
 }
+
+test('Inventory keeps garment descriptions and sizes outside the image-and-name-only Collection', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('./'); await enter(page);
+  await page.locator('.topbar [data-nav=tools]').click();
+  await expect(page.locator('#tools-view')).toHaveAttribute('aria-busy', 'false');
+  await page.locator('#tool-picker').selectOption('inventory');
+  const inventory = page.locator('#tool-inventory');
+  await expect(inventory.locator('[data-inventory-garment]')).toHaveCount(wardrobe.length);
+  for (const item of wardrobe) {
+    const record = inventory.locator(`[data-inventory-garment="${item.id}"]`);
+    await expect(record.locator('h4')).toHaveText(item.name);
+    await expect(record).toContainText(item.detail);
+    await expect(record).toContainText(`Size ${item.size ?? 'unknown'}`);
+  }
+  await page.locator('.topbar [data-nav=studio]').click();
+  await page.locator('.panel-tabs [data-panel=wardrobe]').click();
+  await page.locator('#search').fill('fine-knit');
+  await expect(page.locator('#garments [data-garment]')).toHaveCount(
+    wardrobe.filter(item => `${item.name} ${item.detail}`.toLowerCase().includes('fine-knit')).length);
+  await expect(page.locator('#garments .garment-info > :not(strong)')).toHaveCount(0);
+});
 
 test('all workspaces and dialogs suppress scrollbar chrome without suppressing native scrolling', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });

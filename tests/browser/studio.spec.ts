@@ -159,7 +159,7 @@ test('owned textured tops have unknown sizes, withdrawn green is absent, and leg
   for (const id of ['brown-waffle', 'grey-ribbed']) {
     await page.locator('#search').fill(id === 'brown-waffle' ? 'waffle' : 'grey-white');
     const card = page.locator(`[data-garment="${id}"]`);
-    await expect(card).toContainText('Size unknown');
+    await expect(card.locator('.garment-info')).toHaveText(wardrobe.find(item => item.id === id)!.name);
     await choosePieces(page, id, 'black-cargos');
     await expect(page.locator('#look-photo img')).toHaveAttribute('src', new RegExp(id));
     await expect(page.locator('#look-photo img')).toHaveAttribute('alt', /single-top/);

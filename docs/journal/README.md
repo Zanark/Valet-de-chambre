@@ -5,7 +5,32 @@ It preserves the actual brief, attempts, failures, decisions and limits as a
 readable project story for later video-script research.
 
 Canonical editable input: [manuscript.json](manuscript.json).
-The current source is **v120-the-space-between-things**, with139 scenes.
+The current source is **v123-smaller-words-same-button**, with142 scenes.
+The latest screenshot shrinks Garment types24px->9.6px without reducing its
+48px clickable row. The real44px target/specificity failure remains; final
+build131 domains and four responsive journeys pass at15:16:30.3034857IST.
+All141 older scenes and frozen editions remain unchanged. Publication and
+owner appearance acceptance are separate.
+
+The preceding source is **v122-let-the-garments-speak**, with141 scenes.
+Its new scene follows image/name-only cards, separate read-only Tools Inventory
+and the doubled96px/80px count. The hidden-panel search failure and unchanged
+domain timeouts remain. Final build131 domains and16 live Edge cases pass
+separately from the earlier55-case invocation;15 new rendered palettes are
+actually inspected. Cutoff22 December15:11:19.6327026IST. Source publication,
+public verification and renewed frozen editions are separate. All140 earlier
+scenes remain unchanged.
+
+The preceding source is **v121-clean-cloth-stable-identities**, with140 scenes.
+Its new scene follows separate clean beige/grey generations, preserved private
+and historical imagery, three corrected cargo-jeans identities and forty
+sweatshirt recipes. Actual hosted padding/domain/export/case-sensitive browser
+failures and the restored independent live preview remain in the story.
+Build/all131 domains pass; final browser/publication is pending at cutoff
+22 December14:53:31.2690744IST. All139 older scenes and frozen editions remain
+unchanged. This is living-source maintenance, not a renewed PDF edition.
+
+The preceding source is **v120-the-space-between-things**, with139 scenes.
 The owner corrects the global finance badge to Tools > Spending only, then
 prefers left-aligned double-padding notes, a roomier Collection, doubled
 Garment types,1.5x spacing and smaller supporting display fonts. Actual

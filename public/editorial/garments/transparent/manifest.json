@@ -274,6 +274,13 @@
       "width": 600,
       "height": 800,
       "method": "Local colour-only derivative of the existing generated navy-corduroy-shacket transparent product, source sha256:7839d9b486f16a2c2b3aaa431b426f3ef7cce7114dc70e77df98b16b759b022a. Linear-light neutral deep-black recolouring retains alpha, wales, folds and the source collar/pockets/buttons/hem. Not a new AI generation, not an actual owned-garment photograph and not confirmation of those retained construction details."
+    },
+    {
+      "path": "../sources/grey-cargo-joggers-clean-v2.png",
+      "sha256": "62d2b108a801ecc2a2eaafa4258e75d8a982e4c3361db4f2bce6f8195db35e45",
+      "width": 1086,
+      "height": 1448,
+      "origin": "Owner-requested clean grey garment-only generation, not an actual-owned photograph."
     }
   ],
   "garments": [
@@ -771,15 +778,16 @@
     },
     {
       "id": "beige-cargo-joggers",
-      "path": "beige-cargo-joggers.webp",
-      "sha256": "c6e540714071dd851b68b2bb4f79bc1cddbf67af45229a6161c75aac99f37ca8",
+      "path": "../revisions/beige-cargo-joggers-clean-v2-transparent.webp",
+      "sha256": "0bca703d99074b278e14ab1793e816e92b70041030c49efc5bdcd78b93ce6bf9",
       "width": 600,
       "height": 800,
-      "source": "../sources/beige-cargo-joggers-product.png",
-      "sourceSHA256": "b00954ebba1fd56751e1054f949ec7d47e28975b757898443cee53ec08675ee2",
-      "opaqueSourceSHA256": "914a3646110b55748705d6682bad68989bdffd11e26d4b35e64896e4d1bac05e",
-      "method": "Reference-conditioned generated garment-only black cargo jogger master sha256:d61259bc4704482b05af559995581f7ed8e66b93905a8d2a6051c1518d56725c. Locally extracted background and recoloured same-construction derivative for this explicitly owned colour; preserved photographic shading and hardware,600x800 RGBA transparent margins. FINAL corrected asymmetrical2+1 cargo-pocket layout, baggy lower legs and gathered cuffs retained; earlier2+2 and2+0 masters rejected. Generated approximation, not a photo of the actual garment or a commercial-model crop.",
-      "onboardingRequest": "onboarding/requests/beige-cargo-joggers/manifest.json"
+      "source": "../sources/beige-cargo-joggers-clean-v2.png",
+      "sourceSHA256": "a73602c11012add3bfe84b23a487d71835de2c39cde2dbfb60429068396dc66f",
+      "opaqueSourceSHA256": "50dcf8c6545c12c855bab5d0121f57f32b7b1fc6e63f9abc7e915e1cbf87ccb4",
+      "method": "New reference-conditioned generated beige garment-only master, visually reviewed for clean even fabric and the confirmed three-pocket 2+1 construction. Eight-iteration seeded GrabCut, largest silhouette and filled internal holes; original garment RGB retained. Existing smoothed white-contour/shadow renderer for the outlined edition. Generated approximation, not an actual garment photograph.",
+      "replacementReceipt": "sources/beige-cargo-joggers-clean-v2.json",
+      "originalOnboardingRequest": "onboarding/requests/beige-cargo-joggers/manifest.json"
     },
     {
       "id": "black-cargo-joggers",
@@ -831,15 +839,16 @@
     },
     {
       "id": "grey-cargo-joggers",
-      "path": "grey-cargo-joggers.webp",
-      "sha256": "cc1b6f447bc6acd7b89bdb471aa5125b544177c9382c9461c1727c1e2ebcb138",
+      "path": "../revisions/grey-cargo-joggers-clean-v2-transparent.webp",
+      "sha256": "b658f8440374a1bb0bb44bc606351af4ec1d61c8173b06f7b4d96989c78cbfaa",
       "width": 600,
       "height": 800,
-      "source": "../sources/grey-cargo-joggers-product.png",
-      "sourceSHA256": "0af8b139ffccbdacd22935ead4a9bc7198767a7f23351b041682108c2daeb694",
-      "opaqueSourceSHA256": "d224c95a0c77c65432c67ad54555e87d680f1467ab7b058f929aea9289f63a84",
-      "method": "Reference-conditioned generated garment-only black cargo jogger master sha256:d61259bc4704482b05af559995581f7ed8e66b93905a8d2a6051c1518d56725c. Locally extracted background and recoloured same-construction derivative for this explicitly owned colour; preserved photographic shading and hardware,600x800 RGBA transparent margins. FINAL corrected asymmetrical2+1 cargo-pocket layout, baggy lower legs and gathered cuffs retained; earlier2+2 and2+0 masters rejected. Generated approximation, not a photo of the actual garment or a commercial-model crop.",
-      "onboardingRequest": "onboarding/requests/grey-cargo-joggers/manifest.json"
+      "source": "../sources/grey-cargo-joggers-clean-v2.png",
+      "sourceSHA256": "62d2b108a801ecc2a2eaafa4258e75d8a982e4c3361db4f2bce6f8195db35e45",
+      "opaqueSourceSHA256": "28be18eb476c7fe15af43e7736cec716c66e905be0e74490370a42fbffaa0e25",
+      "method": "New reference-conditioned generated grey garment-only master, visually reviewed for clean even fabric and the confirmed three-pocket 2+1 construction. Eight-iteration seeded GrabCut, largest silhouette and filled internal holes; original garment RGB retained. Existing smoothed white-contour/shadow renderer for the outlined edition. Generated approximation, not an actual garment photograph.",
+      "replacementReceipt": "sources/grey-cargo-joggers-clean-v2.json",
+      "originalOnboardingRequest": "onboarding/requests/grey-cargo-joggers/manifest.json"
     },
     {
       "id": "light-blue-oversized-hoodie",

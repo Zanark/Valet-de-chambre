@@ -2,9 +2,16 @@
 
 **A small engineering book about a photographic wardrobe on a static foundation.**
 
+Chapter5/S141-S142 follows clean beige/grey product replacements without
+rewriting historical URLs or saved identities. Its changed-condition retry
+separates cargo-denim classification from recipe authority, forty current
+sweatshirt recipes from the historical twenty-five, and new authored reviews
+from preserved pre-correction scores. Frozen editions remain unchanged.
+
 Chapter1/S139 uses five owned sweatshirts to separate garment construction,
-permitted recipes and reusable photographic coverage. Its worked five-by-five
-join gives25 untucked identities without admitting ordinary jeans or layers.
+permitted recipes and reusable photographic coverage. The updated S142
+worked join gives40 untucked identities across eight compatible bottoms
+without admitting plain straight-fit jeans or layers.
 A changed-condition retry and explained mask question show why unchanged
 outside-mask pixels cannot prove a semantically correct garment mask.
 The source update preserves frozen editions; combined release remains separate.

@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "garmentId": "grey-cargo-joggers",
+  "reviewedAt": "2026-12-22T14:46:50.352954+05:30",
+  "source": {
+    "path": "sources/grey-cargo-joggers-clean-v2.png",
+    "sha256": "62d2b108a801ecc2a2eaafa4258e75d8a982e4c3361db4f2bce6f8195db35e45"
+  },
+  "request": "Regenerate grey joggers in the same cleaner product-photo style as the beige replacement.",
+  "review": "Actual generated native master and three rendered editions in the labelled contact sheet inspected. Clean even grey cloth, natural folds, three flap pockets (two viewer-left, one viewer-right), drawstring waist, baggy lower legs and complete gathered cuffs. Complete transparent and outlined margins on a dark background. No people or text. Human acceptance is separate.",
+  "supersedes": {
+    "opaque": {
+      "id": "grey-cargo-joggers",
+      "path": "grey-cargo-joggers.webp",
+      "sha256": "d224c95a0c77c65432c67ad54555e87d680f1467ab7b058f929aea9289f63a84",
+      "width": 600,
+      "height": 800,
+      "source": "sources/grey-cargo-joggers-product.png",
+      "sourceSHA256": "0af8b139ffccbdacd22935ead4a9bc7198767a7f23351b041682108c2daeb694",
+      "method": "Reference-conditioned generated garment-only black cargo jogger master sha256:d61259bc4704482b05af559995581f7ed8e66b93905a8d2a6051c1518d56725c. Locally extracted background and recoloured same-construction derivative for this explicitly owned colour; preserved photographic shading and hardware,600x800 RGBA transparent margins. FINAL corrected asymmetrical2+1 cargo-pocket layout, baggy lower legs and gathered cuffs retained; earlier2+2 and2+0 masters rejected. Generated approximation, not a photo of the actual garment or a commercial-model crop.",
+      "onboardingRequest": "onboarding/requests/grey-cargo-joggers/manifest.json"
+    },
+    "transparent": {
+      "id": "grey-cargo-joggers",
+      "path": "grey-cargo-joggers.webp",
+      "sha256": "cc1b6f447bc6acd7b89bdb471aa5125b544177c9382c9461c1727c1e2ebcb138",
+      "width": 600,
+      "height": 800,
+      "source": "../sources/grey-cargo-joggers-product.png",
+      "sourceSHA256": "0af8b139ffccbdacd22935ead4a9bc7198767a7f23351b041682108c2daeb694",
+      "opaqueSourceSHA256": "d224c95a0c77c65432c67ad54555e87d680f1467ab7b058f929aea9289f63a84",
+      "method": "Reference-conditioned generated garment-only black cargo jogger master sha256:d61259bc4704482b05af559995581f7ed8e66b93905a8d2a6051c1518d56725c. Locally extracted background and recoloured same-construction derivative for this explicitly owned colour; preserved photographic shading and hardware,600x800 RGBA transparent margins. FINAL corrected asymmetrical2+1 cargo-pocket layout, baggy lower legs and gathered cuffs retained; earlier2+2 and2+0 masters rejected. Generated approximation, not a photo of the actual garment or a commercial-model crop.",
+      "onboardingRequest": "onboarding/requests/grey-cargo-joggers/manifest.json"
+    },
+    "outlined": {
+      "id": "grey-cargo-joggers",
+      "path": "grey-cargo-joggers.webp",
+      "sha256": "a1966288f51dfddf0b4763bcf53c058e722e11b487f979c45c9677b4e6bf5199",
+      "width": 600,
+      "height": 800,
+      "source": "../transparent/grey-cargo-joggers.webp",
+      "sourceSHA256": "cc1b6f447bc6acd7b89bdb471aa5125b544177c9382c9461c1727c1e2ebcb138",
+      "method": "Reference-conditioned generated garment-only black cargo jogger master sha256:d61259bc4704482b05af559995581f7ed8e66b93905a8d2a6051c1518d56725c. Locally extracted background and recoloured same-construction derivative for this explicitly owned colour; preserved photographic shading and hardware,600x800 RGBA transparent margins. FINAL corrected asymmetrical2+1 cargo-pocket layout, baggy lower legs and gathered cuffs retained; earlier2+2 and2+0 masters rejected. Generated approximation, not a photo of the actual garment or a commercial-model crop.",
+      "onboardingRequest": "onboarding/requests/grey-cargo-joggers/manifest.json"
+    }
+  },
+  "assets": {
+    "garments/grey-cargo-joggers": {
+      "path": "editorial/garments/revisions/grey-cargo-joggers-clean-v2.webp",
+      "sha256": "28be18eb476c7fe15af43e7736cec716c66e905be0e74490370a42fbffaa0e25"
+    },
+    "garments/transparent/grey-cargo-joggers": {
+      "path": "editorial/garments/revisions/grey-cargo-joggers-clean-v2-transparent.webp",
+      "sha256": "b658f8440374a1bb0bb44bc606351af4ec1d61c8173b06f7b4d96989c78cbfaa"
+    },
+    "garments/outlined/grey-cargo-joggers": {
+      "path": "editorial/garments/revisions/grey-cargo-joggers-clean-v2-outlined.webp",
+      "sha256": "9134396dbc0b2deb8be6108b92f53967460390d5dfccd246bfb468764d5f5105"
+    }
+  },
+  "limits": [
+    "Generated approximation, not actual garment photography, calibrated dye, sizing or fit.",
+    "Old canonical product images, sources and historical onboarding packet remain unchanged.",
+    "Private photo overrides take precedence. No model editorial was generated."
+  ]
+}

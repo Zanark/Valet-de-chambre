@@ -92,7 +92,9 @@ describe('owned full-sleeve outerwear domain', () => {
       expect(describeOutfit(outfit)).toMatchObject({ status: 'held', score: 0 });
       expect(fashionReview(outfit)).toMatchObject({ edition: 'valet-fashion-v19-shacket-fixture', reference: false });
       expect(fashionReview(outfit).scope).toContain('open untucked corduroy shacket');
-      expect(fashionReview(outfit).scope).not.toContain('pre-correction');
+      expect(fashionReview(outfit).scope).not.toContain('this smooth full-sleeve crew has an oversized cut');
+      expect(fashionReview(outfit).scope.includes('these bottoms are cargo jeans')).toBe(
+        ['black-cargos', 'deep-charcoal-cargos', 'olive-cargos'].includes(outfit.bottomId));
       expect(fashionReview(outfit).points).toEqual(entry.compositions[outfitKey(outfit)].assessment.points);
     }
     const key = outfitKey(look), saved = entry.compositions[key];

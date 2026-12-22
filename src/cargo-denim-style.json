@@ -3,5 +3,7 @@
   "color": "#202c40",
   "family": "denim",
   "model": "cargo",
-  "texture": "denim"
+  "texture": "denim",
+  "ownerCorrectedIds": ["black-cargos", "deep-charcoal-cargos", "olive-cargos"],
+  "ownerCorrectionDate": "2026-12-22"
 }

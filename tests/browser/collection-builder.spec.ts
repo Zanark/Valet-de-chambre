@@ -18,7 +18,8 @@ test('selection preserves existing garment images and wallpaper windows while fi
   for (const selected of [true, false]) {
     await click(page, red);
     await expect(red).toHaveAttribute('aria-pressed', String(selected));
-    await expect(red.locator('.selected-check')).toHaveCount(selected ? 1 : 0);
+    await expect(red).toHaveClass(selected ? /is-wearing/ : /^(?!.*is-wearing)/);
+    await expect(red.locator('.selected-check')).toHaveCount(0);
     expect(await image.evaluate(node => node.isConnected &&
       node === document.querySelector('#garments [data-garment=white-tee] img'))).toBe(true);
     expect(await wallpaper.evaluate(node => node.isConnected &&

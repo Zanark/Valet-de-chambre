@@ -656,7 +656,7 @@
       "issue": "https://github.com/Zanark/Valet-de-chambre/issues/95",
       "number": 95,
       "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhTwc7U",
-      "bodyHash": "fcb119a4e8b7bf8b3745eaa429cf9d3db214015d6c649c2d4151ab83fb724f2d",
+      "bodyHash": "a32e62fbae7afe3efc06668e0211c6fe66c560f50ec5779c318561d33095882d",
       "status": "In Progress"
     },
     "96_PRIVATE_GARMENT_SPENDING.todo": {
@@ -670,7 +670,28 @@
       "issue": "https://github.com/Zanark/Valet-de-chambre/issues/97",
       "number": 97,
       "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhTxvBk",
-      "bodyHash": "27eb3f9d0880858a007f90601967875f44b84b3f07016c7fa58afde101be68e8",
+      "bodyHash": "bb36f796fa826c7662d051790135f6a97f04140a09a90228007f524427b98667",
+      "status": "In Progress"
+    },
+    "99_CLEAN_JOGGER_PRODUCTS.todo": {
+      "issue": "https://github.com/Zanark/Valet-de-chambre/issues/98",
+      "number": 98,
+      "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhTzz6c",
+      "bodyHash": "b846133548805cb34f8b7f471a9c53d4e249e83172937e15a7092cc5848c2417",
+      "status": "In Progress"
+    },
+    "100_CARGO_JEANS_CORRECTION.todo": {
+      "issue": "https://github.com/Zanark/Valet-de-chambre/issues/99",
+      "number": 99,
+      "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhTzz_w",
+      "bodyHash": "d6e35492ed4e24f76b635c684c9c038e233e12dd25a1d9c4fc1f12234ff46ff2",
+      "status": "In Progress"
+    },
+    "101_COLLECTION_IMAGES_AND_NAMES.todo": {
+      "issue": "https://github.com/Zanark/Valet-de-chambre/issues/100",
+      "number": 100,
+      "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhTz0Ek",
+      "bodyHash": "69316db06b9cadcb679eaedef2047fb9670169f27f86ec17b5879162a3390b4f",
       "status": "In Progress"
     }
   },

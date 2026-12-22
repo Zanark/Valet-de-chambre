@@ -22,6 +22,10 @@ icon clothing drawings as their default or fallback. Generated product images
 are approximations, not photographs of the actual owned garments. Preserve local
 photo overrides and report failed images visibly. Outfit editorials retain their
 fictional adult Indian male models; garment-only does not mean vector art.
+Normal Collection gallery cards show only the garment image and name.
+Construction, fabric and size descriptions belong in Tools Inventory, not
+gallery paragraphs, numbered labels or text badges. Preserve accessible
+selection state, description-based search and visible image failures.
 
 The complete All outfits catalogue assembles photographic garment boards from
 the existing owned-product raster assets; do not generate or store a new raster

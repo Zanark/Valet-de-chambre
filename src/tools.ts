@@ -12,9 +12,11 @@ import { automaticCapsule, compositionIdentity, suggestedRotation, wardrobeInsig
 import './tools.css';
 import { spendingEntry, tagSpending } from './spending';
 import { spendingView } from './spending-ui';
+import checkedOvershirts from './checked-overshirts.json' with { type: 'json' };
 
 const escape = (v: string): string => v.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
-const tabs = { daily: 'For you', combinations: 'Unrated outfits', diary: 'Your rotation', board: 'Outfit board', inspiration: 'Your taste', capsule: 'Small wardrobe', purchase: 'Wardrobe insights', colour: 'Colour guide', spending: 'Spending' };
+const tabs = { daily: 'For you', combinations: 'Unrated outfits', diary: 'Your rotation', board: 'Outfit board', inspiration: 'Your taste', capsule: 'Small wardrobe', purchase: 'Wardrobe insights', inventory: 'Inventory', colour: 'Colour guide', spending: 'Spending' };
+const checkedFacts: Record<string, { fit: string; feel: string }> = checkedOvershirts;
 type Tab = keyof typeof tabs;
 const field = (data: FormData, name: string): string => String(data.get(name) ?? '').trim();
 const file = (data: FormData, name: string): File | undefined => {
@@ -276,6 +278,16 @@ export class WardrobeTools {
       ${pages > 1 ? `<nav class="tool-pages" aria-label="Outfit suggestion pages">${this.page ? action('previous-page', 'Previous looks') : ''}<span>Page ${this.page + 1} of ${pages}</span>${this.page + 1 < pages ? action('next-page', 'More looks') : ''}</nav>` : ''}`;
   }
   private view(): string {
+    if (this.tab === 'inventory') return `${this.intro('Your garment inventory.', 'Construction, fabric and size notes for the clothes you own. Collection stays focused on garment images and names; these descriptions are not measured fit or calibrated colour.')}
+      <section class="tool-card-grid" aria-label="Owned garment inventory">${wardrobe.map(item => {
+        const checked = checkedFacts[item.id];
+        const notes = checked ? `${checked.fit} fit / 100% cotton, owner-reported. ${checked.feel}. Single-pocket description; listing photos differ.`
+          : item.category === 'outerwear' && item.texture === 'denim'
+            ? 'Oversized fit and 60% polyester / 40% cotton per listing; actual feel unknown. One chest pocket and an opposite lower patch pocket with a small stitched slit.'
+            : item.id === 'black-corduroy-shacket'
+              ? 'Deep-black oversized corduroy, owner-confirmed. Colour-variant reference; collar, pockets and other construction unconfirmed.' : '';
+        return `<article class="tool-card" data-inventory-garment="${item.id}"><h4>${escape(item.name)}</h4><p>${escape(item.detail)}</p><p>Size ${escape(item.size ?? 'unknown')}</p>${notes ? `<p>${escape(notes)}</p>` : ''}</article>`;
+      }).join('')}</section>`;
     if (this.tab === 'spending') return spendingView(this.state.garmentSpending, this.spendingGarment,
       this.spendingCategory, this.spendingFilter, id => this.photoFor(id), this.ratingsReadable,
       this.notice || (!this.canSave ? 'Private spending is not saved or is unavailable.' : ''));

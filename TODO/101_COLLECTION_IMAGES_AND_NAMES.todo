@@ -1,0 +1,20 @@
+# Collection cards show garment images and names only
+
+Status: IN_PROGRESS
+Milestone: Image/name-only Collection, separate read-only Inventory and doubled96px/80px count pass final build131 domains and16 affected live journeys
+Dependencies: Existing garment selection, photographic products and Tools workspace
+Purpose: Keep the Collection a visual garment gallery; place descriptive inventory information in a separate Tools Inventory section.
+Tasks:
+- [x] Remove construction, fabric, size, numbered labels and selection-text badges from Collection cards; preserve name, image, selection styling, accessible pressed state and visible image failures.
+- [x] Provide owned garment details and known/unknown sizes in Tools Inventory, independent of readable personal ratings.
+- [x] Preserve description-based search, filtering, local photo overrides, image-node retention and keyboard selection.
+- [x] Double only the Collection display count from48px to96px and its narrow-phone override from40px to80px.
+- [x] Qualify affected browser paths and update directly superseded presentation expectations.
+- [ ] Publish the authorized intended source and record its actual deployment trigger separately.
+Acceptance criteria: Normal Collection cards contain only a garment photograph and its name. No hidden details tooltip substitutes for the rejected paragraphs. Inventory details remain readable in Tools; no garment facts, private data or search terms are deleted.
+Completion evidence: Owner screenshot338df1 explicitly rejects the sweatshirt construction paragraphs; the instruction applies to every Collection card. Subsequent screenshot e5ae5e asks for a2x display count. Final isolated TypeScript/Vite build, all131 domains with maxWorkers2 and16 affected live Edge journeys pass. Four viewport cases check96px/80px count,420px header/260px gallery limits, exact48 name-only cards and versioned beige/grey products. Phone Inventory verifies every garment description/size and description-based gallery search; selection retains original image/wallpaper nodes and accessible pressed state. Final candidate index-CxjiqN4G.css / index-jTn3qLzU.js; stable5173/rootdist unchanged. Source/deployment remains separate.
+Completion log:
+- 2026-12-22 - Owner clarifies that the Collection is for garment images and names only. Existing Tools has Wardrobe insights and Spending but no dedicated Inventory details view; add a bounded read-only Inventory tab rather than claiming the section already exists.
+- 2026-12-22T15:09:12.1534494+05:30 - Final qualification completes: build131 domains and16 live journeys pass in2.9m. First Inventory journey reaches every record but returns to a hidden preview panel before search; explicitly return to Collection, retaining the original timeout. An intervening128/131 domain run has three5000ms timeouts; do not relabel them functional assertions or increase thresholds. Bound final Vitest workers to2; all131 pass31.44s. Earlier55-case pass9.0m qualifies the preceding product/taxonomy/search source, not a fictional71-case final invocation.
+
+GitHub issue: https://github.com/Zanark/Valet-de-chambre/issues/100

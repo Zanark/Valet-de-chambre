@@ -1,6 +1,8 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { expect, test } from '@playwright/test';
 import style from '../../src/sweatshirt-style.json' with { type: 'json' };
+import cargoDenim from '../../src/cargo-denim-style.json' with { type: 'json' };
+import { getGarment } from '../../src/wardrobe';
 import { bounds, choosePieces, click, enter, openOptions, openStyle } from './viewport-helpers';
 
 for (const id of style.garmentIds) {
@@ -18,8 +20,8 @@ for (const id of style.garmentIds) {
     expect(await page.locator('#garments [data-garment]').evaluateAll(cards => cards.map(card => (card as HTMLElement).dataset.garment).sort()))
       .toEqual([...style.garmentIds].sort());
     const product = page.locator(`[data-garment="${id}"]`);
-    await expect(product).toContainText('Crew-neck sweatshirt');
-    await expect(product).toContainText('Size unknown');
+    await expect(product.locator('.garment-info')).toHaveText(getGarment(id).name);
+    await expect(product.locator('.garment-info > :not(strong)')).toHaveCount(0);
     await expect(product.locator('img')).toHaveAttribute('src', new RegExp(`garments/outlined/${id}\\.webp\\?v=`));
     await click(page, product);
     await expect(page.locator(`[data-selected-piece="${id}"]`)).toHaveCount(1);
@@ -32,12 +34,12 @@ for (const id of style.garmentIds) {
     expect(await family.locator('[data-gallery-shirt] option').evaluateAll(options => options.map(option => (option as HTMLOptionElement).value)))
       .toEqual(style.garmentIds);
     expect(await family.locator('[data-gallery-bottom][data-trouser-kind=cargo] option').evaluateAll(options => options.map(option => (option as HTMLOptionElement).value)))
-      .toEqual(['indigo-cargo-jeans']);
+      .toEqual(['indigo-cargo-jeans', 'black-cargos', 'deep-charcoal-cargos', 'olive-cargos']);
     await family.locator('[data-gallery-shirt]').selectOption(id);
     await mkdir('.local/garment-onboarding/sweatshirts/rendered', { recursive: true });
 
     for (const bottom of style.bottomIds) {
-      const kind = bottom === 'indigo-cargo-jeans' ? 'cargo' : 'cargo-jogger';
+      const kind = bottom.endsWith('-cargo-joggers') ? 'cargo-jogger' : 'cargo';
       await page.locator('.panel-tabs [data-panel=combinations]').click();
       const currentFamily = await openStyle(page, 'sweatshirts');
       await currentFamily.locator(`[data-gallery-bottom][data-trouser-kind="${kind}"]`).selectOption(bottom);
@@ -81,7 +83,7 @@ for (const id of style.garmentIds) {
 
       await page.getByRole('button', { name: 'All outfits', exact: true }).click();
       await page.locator('#board-garment').selectOption(id);
-      await expect(page.locator('#board-grid [data-open-board]')).toHaveCount(5);
+      await expect(page.locator('#board-grid [data-open-board]')).toHaveCount(8);
       await expect(page.locator('#board-grid canvas')).toHaveCount(0);
       await click(page, page.locator(`[data-open-board="${key}--untucked"]`));
       await expect(page.locator('#board-detail [data-template-key]')).toHaveAttribute('data-template-ready', 'true');
@@ -90,11 +92,13 @@ for (const id of style.garmentIds) {
       await click(page, page.locator('#board-export'));
       const request = JSON.parse(await readFile((await (await pending).path())!, 'utf8'));
       expect(request.selection).toMatchObject({ garmentIds: [id, bottom], requestedHem: 'untucked', layerOrder: [id] });
-      expect(request.assessment.edition).toBe('valet-fashion-v26-sweatshirts');
+      expect(request.assessment.edition).toBe(cargoDenim.ownerCorrectedIds.includes(bottom)
+        ? 'valet-fashion-v27-cargo-denim-correction' : 'valet-fashion-v26-sweatshirts');
       expect(request.template).toMatchObject({ garmentIds: [id, bottom], hem: 'untucked', approximate: true, generatedImageFiles: 0 });
       expect(request.template.sourceSHA256).toMatch(/^[a-f0-9]{64}$/);
       expect(request.imageGeneration).toMatchObject({ personalRating: null, eligible: false, automaticGeneration: false, status: 'rate-first' });
-      for (const piece of request.selection.pieces) expect(piece.reference.url).toMatch(/outlined\/.+\.webp\?v=[a-f0-9]{12}$/);
+      for (const piece of request.selection.pieces) expect(piece.reference.url)
+        .toMatch(/(?:outlined\/[^/]+|revisions\/(?:beige|grey)-cargo-joggers-clean-v2-outlined)\.webp\?v=[a-f0-9]{12}$/);
       await click(page, page.locator('#board-close'));
       await page.getByRole('button', { name: 'Styles', exact: true }).click();
     }
@@ -119,7 +123,7 @@ test('grey-oversized-sweatshirt onboarding keeps phone ratings, Saved, Compare a
   await page.locator('.panel-tabs [data-panel=preview]').click();
   await expect(rating).toContainText('4/5');
   await page.getByRole('button', { name: 'Compare', exact: true }).click();
-  await expect(page.locator('#compare-left optgroup[label=Sweatshirts] option')).toHaveCount(25);
+  await expect(page.locator('#compare-left optgroup[label=Sweatshirts] option')).toHaveCount(40);
   await page.locator('#compare-left').selectOption(`${key}--untucked`);
   await expect(page.locator('#compare-left-hem-label')).toBeHidden();
   await expect(page.locator('#compare-left-result [data-board-piece]')).toHaveCount(2);
@@ -129,7 +133,7 @@ test('grey-oversized-sweatshirt onboarding keeps phone ratings, Saved, Compare a
   const handoff = JSON.parse(await readFile((await (await pending).path())!, 'utf8'));
   expect(handoff.preferences.saved).toContainEqual({ topId: style.garmentIds[0], bottomId: style.bottomIds[0], id: key });
   expect(handoff.privateTools.combinationRatings[key] ?? handoff.privateTools.ratings[key]).toBe(4);
-  expect(handoff.outfitChoices.filter((look: { mode: string }) => look.mode === 'sweatshirt')).toHaveLength(25);
+  expect(handoff.outfitChoices.filter((look: { mode: string }) => look.mode === 'sweatshirt')).toHaveLength(40);
   expect(handoff.outfitChoices.find((look: { key: string }) => look.key === key).template.style).toBe('sweatshirt-oversized-untucked');
   await page.keyboard.press('Escape');
   await choosePieces(page, style.garmentIds[0], 'blue-jeans');

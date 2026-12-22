@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "garmentId": "beige-cargo-joggers",
+  "reviewedAt": "2026-12-22T14:37:24.570366+05:30",
+  "source": {
+    "path": "sources/beige-cargo-joggers-clean-v2.png",
+    "sha256": "a73602c11012add3bfe84b23a487d71835de2c39cde2dbfb60429068396dc66f"
+  },
+  "request": "Replace dirty-looking dark spots with clean beige cloth; preserve realistic shading and confirmed baggy 2+1 cargo-pocket jogger construction.",
+  "review": "Actual generated native master and all three rendered editions in one labelled contact inspected. Clean even warm beige fabric, three flap pockets (two left, one right), drawstring waist and both gathered cuffs visible. Transparent and outlined silhouettes have complete margins. No person, lettering or actual-owned-photo claim. Human acceptance is separate.",
+  "supersedes": {
+    "opaque": {
+      "id": "beige-cargo-joggers",
+      "path": "beige-cargo-joggers.webp",
+      "sha256": "914a3646110b55748705d6682bad68989bdffd11e26d4b35e64896e4d1bac05e",
+      "width": 600,
+      "height": 800,
+      "source": "sources/beige-cargo-joggers-product.png",
+      "sourceSHA256": "b00954ebba1fd56751e1054f949ec7d47e28975b757898443cee53ec08675ee2",
+      "method": "Reference-conditioned generated garment-only black cargo jogger master sha256:d61259bc4704482b05af559995581f7ed8e66b93905a8d2a6051c1518d56725c. Locally extracted background and recoloured same-construction derivative for this explicitly owned colour; preserved photographic shading and hardware,600x800 RGBA transparent margins. FINAL corrected asymmetrical2+1 cargo-pocket layout, baggy lower legs and gathered cuffs retained; earlier2+2 and2+0 masters rejected. Generated approximation, not a photo of the actual garment or a commercial-model crop.",
+      "onboardingRequest": "onboarding/requests/beige-cargo-joggers/manifest.json"
+    },
+    "transparent": {
+      "id": "beige-cargo-joggers",
+      "path": "beige-cargo-joggers.webp",
+      "sha256": "c6e540714071dd851b68b2bb4f79bc1cddbf67af45229a6161c75aac99f37ca8",
+      "width": 600,
+      "height": 800,
+      "source": "../sources/beige-cargo-joggers-product.png",
+      "sourceSHA256": "b00954ebba1fd56751e1054f949ec7d47e28975b757898443cee53ec08675ee2",
+      "opaqueSourceSHA256": "914a3646110b55748705d6682bad68989bdffd11e26d4b35e64896e4d1bac05e",
+      "method": "Reference-conditioned generated garment-only black cargo jogger master sha256:d61259bc4704482b05af559995581f7ed8e66b93905a8d2a6051c1518d56725c. Locally extracted background and recoloured same-construction derivative for this explicitly owned colour; preserved photographic shading and hardware,600x800 RGBA transparent margins. FINAL corrected asymmetrical2+1 cargo-pocket layout, baggy lower legs and gathered cuffs retained; earlier2+2 and2+0 masters rejected. Generated approximation, not a photo of the actual garment or a commercial-model crop.",
+      "onboardingRequest": "onboarding/requests/beige-cargo-joggers/manifest.json"
+    },
+    "outlined": {
+      "id": "beige-cargo-joggers",
+      "path": "beige-cargo-joggers.webp",
+      "sha256": "633c8816341c2aedf2364018495d85517348823570373a587f986602e5051cef",
+      "width": 600,
+      "height": 800,
+      "source": "../transparent/beige-cargo-joggers.webp",
+      "sourceSHA256": "c6e540714071dd851b68b2bb4f79bc1cddbf67af45229a6161c75aac99f37ca8",
+      "method": "Reference-conditioned generated garment-only black cargo jogger master sha256:d61259bc4704482b05af559995581f7ed8e66b93905a8d2a6051c1518d56725c. Locally extracted background and recoloured same-construction derivative for this explicitly owned colour; preserved photographic shading and hardware,600x800 RGBA transparent margins. FINAL corrected asymmetrical2+1 cargo-pocket layout, baggy lower legs and gathered cuffs retained; earlier2+2 and2+0 masters rejected. Generated approximation, not a photo of the actual garment or a commercial-model crop.",
+      "onboardingRequest": "onboarding/requests/beige-cargo-joggers/manifest.json"
+    }
+  },
+  "assets": {
+    "garments/beige-cargo-joggers": {
+      "path": "editorial/garments/revisions/beige-cargo-joggers-clean-v2.webp",
+      "sha256": "50dcf8c6545c12c855bab5d0121f57f32b7b1fc6e63f9abc7e915e1cbf87ccb4"
+    },
+    "garments/transparent/beige-cargo-joggers": {
+      "path": "editorial/garments/revisions/beige-cargo-joggers-clean-v2-transparent.webp",
+      "sha256": "0bca703d99074b278e14ab1793e816e92b70041030c49efc5bdcd78b93ce6bf9"
+    },
+    "garments/outlined/beige-cargo-joggers": {
+      "path": "editorial/garments/revisions/beige-cargo-joggers-clean-v2-outlined.webp",
+      "sha256": "e0ef8cb757d84fcd131e0e1e1e3eb9fc06409ea1ff446ccc709bfe57afccc7e2"
+    }
+  },
+  "limits": [
+    "Approximate generated product, not actual garment photography, calibrated dye, sizing or fit.",
+    "Old canonical product images, sources and historical onboarding packet remain byte-exact; new edition uses new URLs.",
+    "Private photo overrides still take precedence. No model editorial was generated."
+  ]
+}

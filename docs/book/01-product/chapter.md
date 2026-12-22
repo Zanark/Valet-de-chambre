@@ -181,24 +181,27 @@ supports.
 The owner also restricts combinations: cargo joggers and cargo jeans, sweatshirt
 alone. This creates a second boundary after ownership. A bottom can be owned
 and still be outside a newly scoped recipe family. The wardrobe therefore
-introduces a genuine `sweatshirt` model and five explicit compatible bottom
+introduces a genuine `sweatshirt` model and eight explicit compatible bottom
 IDs instead of admitting every record in the broad `bottom` category.
 
 ### Worked example CH01-W02: count and render one constrained family
 
 Start with the five sweatshirt IDs and four cargo-jogger IDs. Their ordered
-cross-product has20 members. Add the one indigo cargo-jeans ID for each top:
-five more, giving25. Each recipe is untucked; absence of a tuck field and
-explicit `untucked` are aliases of the same stable key, not50 different looks.
-Those25 keys add to the existing1505 private keys, producing1530 without
-renaming a previous rating or saved outfit.
+cross-product has20 members. The original indigo cargo-jeans ID gave five
+more, initially25. The owner then corrects three existing cargos to cargo
+jeans: five tops times those three newly recognized compatible bottoms adds
+15, giving40 current recipes. Each recipe is untucked; absence of a tuck
+field and explicit `untucked` are aliases of the same key, not80 looks.
+Those40 keys add to the pre-sweatshirt1505 private keys, producing1545 without
+renaming a previous rating or saved outfit. Preserve the25 earlier judgments
+and author the15 new ones independently. [S142]
 
 Now open a black-sweatshirt/cargo-jeans card. Its board uses individual raster
 products. Its expanded quick look chooses the oversized/cargo-denim source,
 not the relaxed/jogger photograph. The renderer recolours only the source's
 top and bottom masks and preserves unmasked decoded pixels. A family thumbnail
 and four shared construction photographs make coverage useful without producing
-25 new exact-outfit editorials. Their visible approximation notice is part of
+40 new exact-outfit editorials. Their visible approximation notice is part of
 the result: the native base's knit, pocket placement and leg width are not
 measurements of the owned garments.
 

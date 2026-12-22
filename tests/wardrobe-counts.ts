@@ -27,8 +27,8 @@ export const wardrobeCounts = {
   unrestrictedOuterLooks: (5 + cargoDenim) * (longCount + 2),
   privateKeys: 727 + 5 * (6 * long + 13 * short + long * short) + shacketLooks + hoodieLooks + sweatshirtLooks
     + cargoDenim * (2 * topCount + cargoLayers + longCount),
-  legacyTrouserKeys: 291 + 2 * (6 * long + 13 * short + long * short) + shacketLegacyTrouserLooks,
-  legacyTrouserImages: 265 + 2 * (5 * long + 13 * short + long * short) + shacketLegacyTrouserLooks,
+  legacyTrouserKeys: 291 + 2 * (6 * long + 13 * short + long * short) + shacketLegacyTrouserLooks + sweatshirts,
+  legacyTrouserImages: 265 + 2 * (5 * long + 13 * short + long * short) + shacketLegacyTrouserLooks + sweatshirts,
   missingPhotos: variants - 57, missingSupported: supported - 57,
   trouserLooks: 66 + 5 * long + 13 * short + long * short + outerwear * shacketInners().length,
   existingHenleyLooks: (5 + cargoDenim) * halfCount, existingHenleyGroups: (5 + cargoDenim) * (halfCount + 1),

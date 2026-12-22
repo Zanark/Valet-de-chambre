@@ -13,6 +13,7 @@ import { initialPreferences, loadPreferences, savePreferences } from '../src/sto
 import { initialLife, rateOutfit, todayPickCandidates, validateLife } from '../src/life';
 import { preferenceExport } from '../src/preferences-export';
 import { automaticCapsule, suggestedRotation, wardrobeInsights } from '../src/wardrobe-insights';
+import cargoDenim from '../src/cargo-denim-style.json';
 
 describe('owned Sweatshirts construction boundary', () => {
   const looks = sweatshirtCombinations();
@@ -21,7 +22,7 @@ describe('owned Sweatshirts construction boundary', () => {
     expect(sweatshirtTops().map(top => top.id)).toEqual(style.garmentIds);
     expect(sweatshirtBottoms().map(bottom => bottom.id)).toEqual(style.bottomIds);
     expect(outfitCombinations().filter(look => style.garmentIds.includes(look.topId)).map(outfitKey)).toEqual(expected);
-    expect(new Set(looks.map(outfitKey)).size).toBe(25);
+    expect(new Set(looks.map(outfitKey)).size).toBe(40);
     for (const top of sweatshirtTops()) {
       expect(top).toMatchObject({ model: 'sweatshirt', neckline: 'crew', size: null });
       expect(top.texture).toBeUndefined();
@@ -42,25 +43,26 @@ describe('owned Sweatshirts construction boundary', () => {
       }
       expect(hasOutfitArtwork(look)).toBe(false);
       expect(describeOutfit(look)).toMatchObject({ status: 'held', score: 0 });
-      expect(garmentLooks(look.topId)).toHaveLength(5);
+      expect(garmentLooks(look.topId)).toHaveLength(8);
       const recipe = boardForOutfit(look)!;
       expect(outfitCatalogue().find(group => group.key === outfitKey(look))!.variants).toEqual([recipe]);
       expect(recipe).toMatchObject({ mode: 'sweatshirt', hem: 'untucked', supportedByApp: true, imageStatus: 'missing' });
       expect(recipe.garmentIds).toEqual([look.topId, look.bottomId]);
       const template = photoTemplateFor(recipe);
       expect(template.family).toBe(`sweatshirt-${style.oversizedIds.includes(look.topId) ? 'oversized' : 'relaxed'}-untucked`);
-      expect(template.photo).toContain(look.bottomId === 'indigo-cargo-jeans' ? 'cargo-denim' : 'cargo-jogger');
+      expect(template.photo).toContain(look.bottomId.endsWith('-cargo-joggers') ? 'cargo-jogger' : 'cargo-denim');
       expect(template.masks.top && template.masks.bottom).toBeTruthy();
       expect(outfitBoard(recipe, id => id === look.topId ? 'data:image/jpeg;base64,AAAA' : undefined)).toContain('data:image/jpeg;base64,AAAA');
     }
     expect(() => photoTemplateFor({ ...boardForOutfit(looks[0])!, hem: 'tucked' })).toThrow(/Sweatshirts/);
   });
 
-  it('publishes twenty-five independent authored judgments and leaves style/rating/production eligibility distinct', () => {
+  it('preserves twenty-five authored judgments, adds fifteen corrected-denim reviews and keeps rating eligibility distinct', () => {
     expect(sweatshirtEntries.flatMap(entry => Object.keys(entry.compositions)).sort()).toEqual(looks.map(outfitKey).sort());
     for (const look of looks) {
       const review = fashionReview(look);
-      expect(review).toMatchObject({ edition: 'valet-fashion-v26-sweatshirts', reference: false });
+      expect(review).toMatchObject({ edition: cargoDenim.ownerCorrectedIds.includes(look.bottomId)
+        ? 'valet-fashion-v27-cargo-denim-correction' : 'valet-fashion-v26-sweatshirts', reference: false });
       expect(review.points).toHaveLength(5);
       review.points.forEach((point, index) => {
         expect(Number.isInteger(point) && point >= 0 && point <= scoreRubric[index].maximum).toBe(true);
@@ -73,7 +75,8 @@ describe('owned Sweatshirts construction boundary', () => {
     expect(fashionShirts(direction).map(top => top.id)).toEqual(style.garmentIds);
     expect(direction.variants).toHaveLength(2);
     expect(fashionTrouserColours(direction, 'jeans')).toEqual([]);
-    expect(fashionTrouserColours(direction, 'cargo').map(bottom => bottom.id)).toEqual(['indigo-cargo-jeans']);
+    expect(fashionTrouserColours(direction, 'cargo').map(bottom => bottom.id))
+      .toEqual(['indigo-cargo-jeans', 'black-cargos', 'deep-charcoal-cargos', 'olive-cargos']);
     for (const variant of direction.variants) {
       for (const untucked of [true, false]) expect(fashionOutfit(variant, untucked)).toEqual(variant.outfit);
     }
@@ -88,7 +91,7 @@ describe('owned Sweatshirts construction boundary', () => {
     expect(automaticCapsule(insights).outfits.every(candidate => validOutfit(candidate.look))).toBe(true);
   });
 
-  it('preserves exact Saved/ratings/legacy/photo records and all twenty-five rows in both export routes', () => {
+  it('preserves exact Saved/ratings/legacy/photo records and all forty rows in both export routes', () => {
     const look = looks[0], key = outfitKey(look);
     const preferences = { ...initialPreferences(), outfit: look, saved: [{ ...look, id: key }] };
     const values = new Map<string, string>();
@@ -113,9 +116,12 @@ describe('owned Sweatshirts construction boundary', () => {
       expect(matchCollection(ids, row.outfit)).toEqual(row.outfit);
       const request = combinationRequest(ids, 'https://zanark.github.io/Valet-de-chambre/', '2026-12-22T06:26:10.069Z', row.outfit);
       expect(request.selection).toMatchObject({ garmentIds: ids, requestedHem: 'untucked', layerOrder: [row.outfit.topId], status: 'catalogued' });
-      expect(request.assessment!.edition).toBe('valet-fashion-v26-sweatshirts');
+      expect(request.assessment!.edition).toBe(cargoDenim.ownerCorrectedIds.includes(row.outfit.bottomId)
+        ? 'valet-fashion-v27-cargo-denim-correction' : 'valet-fashion-v26-sweatshirts');
       for (const piece of request.selection.pieces) {
-        expect(piece.reference.repositoryPath).toBe(`public/editorial/garments/outlined/${piece.id}.webp`);
+        expect(piece.reference.repositoryPath).toBe(['beige-cargo-joggers', 'grey-cargo-joggers'].includes(piece.id)
+          ? `public/editorial/garments/revisions/${piece.id}-clean-v2-outlined.webp`
+          : `public/editorial/garments/outlined/${piece.id}.webp`);
         expect(piece.reference.url).toMatch(/\.webp\?v=[a-f0-9]{12}$/);
       }
     }

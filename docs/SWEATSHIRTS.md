@@ -23,11 +23,12 @@ five sweatshirts.
 
 ## The exact recipe boundary
 
-`src/sweatshirt-style.json` owns the explicit five-top/five-bottom scope.
-`src/wardrobe.ts` admits exactly 25 combinations:
+`src/sweatshirt-style.json` owns the explicit five-top/eight-bottom scope.
+Following the owner's correction that black, deep-charcoal and olive cargos
+are also cargo jeans, `src/wardrobe.ts` admits exactly 40 combinations:
 
 * Each sweatshirt with black, grey, beige or brown cargo joggers: 20.
-* Each sweatshirt with `indigo-cargo-jeans`: 5.
+* Each sweatshirt with indigo, black, deep-charcoal or olive cargo jeans: 20.
 
 The sweatshirt is standalone and untucked. Missing `tuck` and explicit
 `untucked` identify the same stable recipe. A tucked value, an outer garment,
@@ -42,11 +43,14 @@ the two sweatshirt constructions with only their scoped bottoms and no tuck
 or layering controls. All outfits retains photographic garment boards and
 names in the grid; enlarged model previews appear only after opening a card.
 
-`src/sweatshirt-data.ts` supplies 25 independent v26 five-component authored
-assessments. Points are subjective composition judgments, not inferred personal
+`src/sweatshirt-data.ts` retains 25 independent v26 five-component authored
+assessments and adds 15 v27 corrected-denim judgments. Older non-sweatshirt
+reviews involving those three bottoms retain their points with an explicit
+denim-reassessment notice; correcting a material does not rerun an AI model.
+Points are subjective composition judgments, not inferred personal
 stars, body judgments or sizing predictions. They preserve previous judgments
 and exact IDs rather than migrating unrelated outfits. Personal-rating keys
-increase by exactly 25, from 1505 to 1530. Saved, Compare, rotations, capsules,
+increase by 40 from the pre-sweatshirt 1505 to 1545. Saved, Compare, rotations, capsules,
 rating insights, private photo overrides and both exports use these same keys.
 Today retains its existing dedicated-artwork gate; a good rating does not
 conjure an editorial photograph.
@@ -73,7 +77,7 @@ family thumbnail retains its native-sized frame.
 `scripts/prepare-sweatshirt-assets.py` records the source chain and derives
 source-specific top/bottom masks. Every palette keeps all decoded pixels
 outside those masks unchanged. This invariant is checked against every one
-of the 25 actual browser-rendered combinations, but it does not prove that a
+of the 40 actual browser-rendered combinations, but it does not prove that a
 mask excludes a hand: visual mask review remains a separate requirement.
 Initial drafts cut warm olive folds out of sleeves and included skin near
 the neck/palms. The correction restricts skin exclusions to exposed regions

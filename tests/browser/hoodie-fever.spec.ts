@@ -13,7 +13,7 @@ test('black-oversized-hoodie onboarding keeps Hoodie Fever controls jogger-only 
   await click(page, page.locator('[data-collection-type="hoodies"]'));
   expect(await page.locator('#garments [data-garment]').evaluateAll(cards => cards.map(card => (card as HTMLElement).dataset.garment).sort()))
     .toEqual([...style.garmentIds].sort());
-  await expect(page.locator('#garments')).toContainText('Oversized pullover hoodie');
+  await expect(page.locator('#garments .garment-info > :not(strong)')).toHaveCount(0);
   await expect(page.locator('[data-collection-type="cargo-joggers"]')).toHaveCount(0);
   await page.locator('.panel-tabs [data-panel=combinations]').click();
   const family = await openStyle(page, 'hoodie-fever');

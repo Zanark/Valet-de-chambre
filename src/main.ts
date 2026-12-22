@@ -1,6 +1,5 @@
 import './style.css';
 import { wardrobe, historicalGarments, getGarment, recommendations, describeOutfit, hasOutfitArtwork, outfitImage, outfitCoverImage, outfitEditorialTitle, outfitKey, outfitLabel, outfitMode, outfitOuter, outfitTuck, outfitUsesReference, outfitGarmentIds, shacketInners, shacketOuters, validOutfit, shortSleeveReference, type Category, type Mood, type Outfit } from './wardrobe';
-import checkedOvershirts from './checked-overshirts.json' with { type: 'json' };
 import cargoDenim from './cargo-denim-style.json' with { type: 'json' };
 import { fashionDirections, fashionOutfit, fashionShirts, fashionTrouserColours, isGalleryOuter, trouserKind, type TrouserKind, type FashionDirection, type FashionVariant, type GalleryOuter } from './fashion';
 import { onboardedEntries } from './onboarded-garments.generated';
@@ -11,7 +10,7 @@ import { WardrobeTools } from './tools';
 import { ScreenPager } from './screen-pager';
 import { setupPreferenceExport } from './preferences-export';
 import { combinationRequest, garmentLooks, matchCollection, ownedPieces, selectedGarments } from './collection-builder';
-import { collectionTypes, garmentCollectionType, matchesCollection, type CollectionCategory, type CollectionType } from './collection-filters';
+import { collectionTypes, matchesCollection, type CollectionCategory, type CollectionType } from './collection-filters';
 import { downloadJson } from './private-store';
 import './viewport.css';
 import { setupEditorialUI } from './editorial-ui';
@@ -82,7 +81,6 @@ let stylistPage = 0;
 const galleryUntucked: Record<string, boolean> = {};
 const galleryBottoms: Record<string, Partial<Record<TrouserKind, string>>> = {};
 const galleryShirts: Record<string, string> = {};
-const checkedFacts: Record<string, { fit: string; feel: string }> = checkedOvershirts;
 const galleryOuterwear: Record<string, string> = {};
 let galleryOuter: GalleryOuter = isGalleryOuter(preferences.outfit.shortSleeveColor) ? preferences.outfit.shortSleeveColor
   : outfitMode(preferences.outfit) === 'layered' ? 'charcoal' : 'cloud-white';
@@ -133,7 +131,7 @@ function fashionVariantControls(style: FashionDirection): string {
     `<option value="${garment.id}"${galleryShirts[style.id] === garment.id ? ' selected' : ''}>${garment.name}${garment.texture === 'vertical-rib' ? ' (rib texture)' : ''}</option>`).join('')}</select></label>`;
   const outer = style.variants[0].outfit.outerId ? `<label><span>Open outer / fit</span><select data-gallery-outerwear="${style.id}" aria-label="${style.name} outer">${shacketOuters().map(garment => `<option value="${garment.id}"${galleryOuterwear[style.id] === garment.id ? ' selected' : ''}>${garment.name}</option>`).join('')}</select></label>` : '';
   return `<div class="gallery-trouser-options">${shirt}${outer}${kinds.map(kind =>
-    `<label><span>${kind === 'cargo-jogger' ? 'Baggy cargo joggers' : kind === 'cargo' ? style.id === 'sweatshirts' ? 'Cargo jeans' : 'Cargo trousers' : 'Plain denim'}</span><select data-gallery-bottom="${style.id}" data-trouser-kind="${kind}" aria-label="${style.name} ${kind === 'cargo-jogger' ? 'cargo jogger' : kind === 'cargo' ? 'cargo' : 'denim'} colour">${fashionTrouserColours(style, kind).map(garment =>
+    `<label><span>${kind === 'cargo-jogger' ? 'Baggy cargo joggers' : kind === 'cargo' ? 'Cargo jeans' : 'Plain denim'}</span><select data-gallery-bottom="${style.id}" data-trouser-kind="${kind}" aria-label="${style.name} ${kind === 'cargo-jogger' ? 'cargo jogger' : kind === 'cargo' ? 'cargo' : 'denim'} colour">${fashionTrouserColours(style, kind).map(garment =>
       `<option value="${garment.id}"${galleryBottoms[style.id][kind] === garment.id ? ' selected' : ''}>${garment.name}</option>`).join('')}</select></label>`).join('')}</div>`;
 }
 
@@ -215,7 +213,7 @@ app.innerHTML = `
           <section class="outfit-boards" id="outfit-boards" aria-labelledby="boards-title" hidden></section>
           <section class="wardrobe" id="wardrobe" tabindex="-1" aria-labelledby="wardrobe-title">
             <div class="section-heading"><div><p class="eyebrow">THE ${wardrobe.length}-PIECE COLLECTION</p><h2 id="wardrobe-title">Your <em>wardrobe.</em></h2></div><span class="section-number">${String(wardrobe.length).padStart(2, '0')}</span></div>
-            <label class="search"><span aria-hidden="true">&rarr;</span><input id="search" type="search" placeholder="Find a piece..." aria-label="Search wardrobe"></label>
+            <label class="search"><svg class="search-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 4.5 4.5"/></svg><input id="search" type="search" placeholder="Find a piece..." aria-label="Search wardrobe"></label>
             <div class="filters" role="group" aria-label="Filter garments"><button data-category="all" aria-pressed="true">All pieces <span>${wardrobe.length}</span></button><button data-category="top" aria-pressed="false">Tops <span>${topCount + outerwear.length}</span></button><button data-category="bottom" aria-pressed="false">Bottoms <span>${bottomCount}</span></button></div>
             <details id="collection-type-picker" class="collection-type-picker">
               <summary>Garment types <span id="collection-type-label">All types</span></summary>
@@ -395,8 +393,6 @@ function renderGarments(resetScroll = false): void {
       if (card.getAttribute('aria-pressed') === String(selected)) continue;
       card.setAttribute('aria-pressed', String(selected));
       card.classList.toggle('is-wearing', selected);
-      if (selected) card.querySelector('.garment-art')!.insertAdjacentHTML('beforeend', '<span class="selected-check">SELECTED</span>');
-      else card.querySelector('.selected-check')?.remove();
     }
     if (resetScroll) gallery.scrollTop = 0;
     return;
@@ -404,14 +400,9 @@ function renderGarments(resetScroll = false): void {
   const scrollTop = resetScroll ? 0 : gallery.scrollTop;
   const focused = gallery.contains(document.activeElement)
     ? (document.activeElement as HTMLElement).closest<HTMLButtonElement>('[data-garment]')?.dataset.garment : undefined;
-  document.querySelector('#garments')!.innerHTML = items.length ? items.map((item, index) => {
+  document.querySelector('#garments')!.innerHTML = items.length ? items.map(item => {
     const selected = (collectionSelection ?? ownedPieces(preferences.outfit)).includes(item.id);
-    const checked = checkedFacts[item.id];
-    const denim = item.category === 'outerwear' && item.texture === 'denim';
-    const outerFacts = checked ? `<span>${checked.fit} fit / 100% cotton, owner-reported. ${checked.feel}. Single-pocket description; listing photos differ.</span>`
-      : denim ? '<span>Oversized fit and 60% polyester / 40% cotton per listing; actual feel unknown. One chest pocket and an opposite lower patch pocket with a small stitched slit.</span>'
-        : item.id === 'black-corduroy-shacket' ? '<span>Deep-black oversized corduroy, owner-confirmed. Colour-variant reference; collar, pockets and other construction unconfirmed.</span>' : '';
-    return `<button class="garment-card ${selected ? 'is-wearing' : ''}" data-garment="${item.id}" aria-pressed="${selected}" aria-label="Select ${item.name}"><span class="garment-art">${garmentPhoto(item.id)}<span class="garment-number">${String(index + 1).padStart(2, '0')}</span>${selected ? '<span class="selected-check">SELECTED</span>' : ''}</span><span class="garment-info"><strong>${item.name}</strong><span>${item.category === 'outerwear' ? `${checked ? 'Checked cotton' : denim ? 'Denim-look shacket' : 'Corduroy shacket'} / ${item.size ?? 'Size unknown'}` : item.category === 'top' ? `${item.model === 'sweatshirt' ? 'Crew-neck sweatshirt' : item.model === 'hoodie' ? 'Oversized pullover hoodie' : item.model === 'short-sleeve' ? 'Oversized half sleeve' : item.texture === 'waffle' ? 'Waffle' : item.texture === 'vertical-rib' ? 'Vertical rib' : 'Long sleeve'} / ${item.size ?? 'Size unknown'}` : item.model === 'jeans' ? `${garmentCollectionType(item) === 'straight-fit-jeans' ? 'Straight fit denim' : 'Denim / cut unspecified'} / Size unknown` : item.model === 'cargo-jogger' ? 'Heavy-duty baggy cargo jogger / Size unknown' : 'Utility trouser / Size unknown'}</span>${item.model === 'sweatshirt' ? `<small>${item.detail}</small>` : outerFacts}</span></button>`;
+    return `<button class="garment-card ${selected ? 'is-wearing' : ''}" data-garment="${item.id}" aria-pressed="${selected}" aria-label="Select ${item.name}"><span class="garment-art">${garmentPhoto(item.id)}</span><span class="garment-info"><strong>${item.name}</strong></span></button>`;
   }).join('') : '<p class="empty-state">No pieces match. Try another search or filter.</p>';
   renderedGarments = next;
   gallery.scrollTop = scrollTop;

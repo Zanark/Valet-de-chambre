@@ -1,0 +1,20 @@
+# Clean beige and grey cargo-jogger product references
+
+Status: IN_PROGRESS
+Milestone: Both regenerated native masters and three-edition product sets reviewed; build131 domains and final16 affected live journeys pass, source/deployment trigger pending
+Dependencies: Existing photographic product resolver, contour renderer and private photo overrides
+Purpose: Replace the owner's rejected blotchy beige reference and regenerate grey in the same cleaner photographic style without changing garment identity.
+Tasks:
+- [x] Generate separate clean beige and grey masters with the confirmed baggy cut, gathered cuffs, drawstring waist and asymmetric two-plus-one cargo pockets.
+- [x] Inspect each native master and its opaque, transparent and smoothed-white-contour editions.
+- [x] Route Collection, selected pieces, garment boards and both exports through new revisioned URLs; retain historical rasters, source records and private overrides.
+- [x] Bind native/output hashes and actual visual-review limits in public-safe source receipts.
+- [ ] Complete affected browser qualification, authorized source publication and deployment trigger.
+Acceptance criteria: Two regenerated garment-only product approximations, no people, clean cloth without dirty dark spots, complete waistband/cuffs and three cargo pockets. No inventory duplication, rating migration, unmasked model-photo edits or new dedicated editorial. Old canonical URLs and historical onboarding packets remain intact.
+Completion evidence: Beige native a73602c11012add3bfe84b23a487d71835de2c39cde2dbfb60429068396dc66f and grey native62d2b108a801ecc2a2eaafa4258e75d8a982e4c3361db4f2bce6f8195db35e45 reviewed, then each labelled three-edition contact inspected. Grey extraction bounds116,50,486,749 with216192 opaque pixels; existing contour renderer changes silhouette only. Actual source receipts are public/editorial/garments/sources/beige-cargo-joggers-clean-v2.json and grey-cargo-joggers-clean-v2.json. Isolated build/all131 domains pass after updating exact export expectations. Current live5180 returns200; protected5173 was not stopped or rebuilt.
+Completion log:
+- 2026-12-22T15:09:12.1534494+05:30 - Both new outlined products load600px in all four Collection viewports. Forty sweatshirt preview/export routes and private handoff pass in the earlier55-case invocation and final16-case presentation-adjusted invocation; build/all131 domains pass. These are separate runs, not stitched full-suite evidence.
+- 2026-12-22T14:42:03.5416987+05:30 - First recorded execution checkpoint for the grey follow-up, not a manufactured exact user-message timestamp. Generate and review clean grey rather than merely recolouring beige; preserve reference pocket layout.
+- 2026-12-22 - First combined domain check exposes stale review/count assumptions after the separate cargo correction. Subsequent130/131 run exposes the old grey export URL expectation; corrected final131/131 passes. Live5180 is found stopped and restored as an agent-owned detached Vite preview; stable5173 remains untouched. Browser/source/deployment outcomes are separate.
+
+GitHub issue: https://github.com/Zanark/Valet-de-chambre/issues/98

@@ -209,7 +209,7 @@ test('confirmed charcoal half sleeves keep owned scores, ratings and preserved l
   await click(page, current(page)); await rate(page, 2);
   await page.locator('.panel-tabs [data-panel=wardrobe]').click();
   const garment = page.locator('[data-garment=charcoal-half-sleeve]');
-  await expect(garment).toContainText('Size unknown');
+  await expect(garment.locator('.garment-info')).toHaveText(wardrobe.find(item => item.id === 'charcoal-half-sleeve')!.name);
   await expect(garment).not.toContainText('Long sleeve');
   await click(page, garment);
   await expect(page.locator('.outfit-desk')).toHaveAttribute('data-mode', 'short');

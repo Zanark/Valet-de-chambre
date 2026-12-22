@@ -12,7 +12,7 @@ export function isGalleryOuter(value: unknown): value is GalleryOuter {
 export function trouserKind(bottomId: string): TrouserKind {
   const garment = getGarment(bottomId);
   if (garment.category !== 'bottom' || !['cargo', 'jeans', 'cargo-jogger'].includes(garment.model)) {
-    throw new Error('Choose known cargo trousers, cargo joggers or plain denim.');
+    throw new Error('Choose known cargo jeans, cargo joggers or plain denim.');
   }
   return garment.model as TrouserKind;
 }
@@ -140,9 +140,8 @@ export function fashionOutfit(variant: FashionVariant, untucked: boolean, outer:
     return outfit;
   }
   if (outfit.layered && outer === 'cloud-white') {
-    return trouserKind(bottomId) === 'jeans' || getGarment(bottomId).texture === 'denim'
-      ? { topId: 'lilac-tee', bottomId, layered: true, shortSleeveColor: 'cloud-white' }
-      : outfit;
+    const whiteLayer: Outfit = { topId: 'lilac-tee', bottomId, layered: true, shortSleeveColor: 'cloud-white' };
+    return validOutfit(whiteLayer) ? whiteLayer : outfit;
   }
   if (outfit.layered && outer === 'light-olive') {
     return { ...outfit, topId: 'white-tee', shortSleeveColor: outer };

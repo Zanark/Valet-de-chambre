@@ -7,6 +7,60 @@ This release chapter connects build output, hosting and evidence. You should be
 able to release a small inventory change without publishing private references
 or mistaking a green local build for a public website.
 
+## Replace the picture, not the identity
+
+The Collection is now explicitly an image-and-name gallery. Construction,
+fabric and size notes move to the read-only Tools Inventory instead of
+competing with garment photographs. The gallery still searches descriptive
+metadata, retains private product-photo overrides and exposes selection
+through its pressed state and border. Removing visible paragraphs must not
+delete the facts or recreate every image when selection changes. The owner
+also doubles the display count:96px normally,80px on the narrowest phones,
+while keeping the other header roles unchanged. Four responsive cases retain
+their420px closed-header bound and260px minimum gallery. [S143]
+
+A subsequent screenshot changes only the type disclosure's label:24px
+divided by2.5 becomes9.6px. Keep typography separate from the click target.
+The smaller line exposed a shared `:is(input:not(...), summary)` selector
+whose specificity overrode the intended48px minimum. Adding the existing
+wardrobe boundary to the local selector restores that target without
+`!important`; four responsive cases assert both computed font and row height.
+The large count and selected-type caption retain their independent roles.
+This explicit correction supersedes the earlier doubled type-label request.
+[S144]
+
+A garment photograph is a replaceable reference, while a saved garment ID is
+a durable user choice. The owner rejects dark spots on the beige joggers and
+then requests the same cleaner treatment for grey. Each gets its own generated
+native product master, inspected before deriving opaque, transparent and
+outlined editions. Both retain baggy legs, gathered cuffs and the asymmetric
+three-pocket layout. These are approximations, not actual-owned photographs. [S141]
+
+Work through `grey-cargo-joggers`: its private key does not change, but
+`garments/outlined/grey-cargo-joggers` now resolves to
+`editorial/garments/revisions/grey-cargo-joggers-clean-v2-outlined.webp`.
+The shared resolver supplies that path and its hash revision to Collection,
+boards and both exports. Historical URLs and onboarding receipts stay intact;
+a private photograph still overrides the generated product. Replacing only a
+visible card would leave a stale export, which is why the regression downloads
+the actual handoff and checks its reference.
+
+**Changed-condition retry:** the owner corrects black, deep-charcoal and olive
+cargos to cargo jeans. Keep their IDs and cargo geometry, but correct their
+names and denim material. That admits fifteen additional sweatshirt recipes:
+five tops times three newly recognized compatible bottoms, taking the scope
+from twenty-five to forty. New v27 judgments describe those compositions;
+older unrelated outfit scores are not automatically recalculated. Their
+pre-correction points remain readable with a denim-reassessment notice. [S142]
+
+**Predict before changing a material tag:** should every white-over-lilac
+layer now become selectable with all denim cargos? No. Material classification
+is not recipe authority. Validate the candidate against the explicitly
+reviewed layer boundary instead of admitting combinations through texture
+alone. Otherwise a truthful metadata correction silently creates unassessed
+selections. Old saved keys, current compatible recipes and current photo
+coverage are three different sets.
+
 ## When the selector you matched is not the specificity you expected
 
 The Collection footer first looked like a typography problem, but most of

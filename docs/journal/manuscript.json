@@ -3,12 +3,22 @@
   "title": "A wardrobe, not a shopping list",
   "subtitle": "From a fitting room to a single-screen wardrobe",
   "author": "Valet de chambre development notebook",
-  "edition": "v120-the-space-between-things",
+  "edition": "v123-smaller-words-same-button",
   "audience": "private-local",
   "displayOffset": "+05:30",
-  "cutoff": "2026-12-22T14:08:24.9313479+05:30",
-  "scopeNote": "Owner corrects navbar spending to Tools > Spending only, then restores left-aligned padded notes, rejects over-compaction, requests a doubled Garment types label and1.5x spacing with smaller supporting headings. Preserve all137 prior scenes unchanged, including superseded choices. One complete23-case affected production run passes before the final spacing-only changes; final six live Collection/shadow cases, isolated build and131 domains pass afterward. Narrow heading-wrap failures and capture issues remain. Live5180/protected5173 remain independent. Publication/deployment, owner acceptance and frozen editions remain separate.",
+  "cutoff": "2026-12-22T15:16:30.3034857+05:30",
+  "scopeNote": "Latest screenshot requests Garment types2.5x smaller:24px->9.6px, preserving its48px clickable row. Final isolated build/all131 domains and four live responsive journeys pass after a real44px target/specificity failure. Preserve141 previous scenes and frozen editions. Earlier16-case/55-case runs precede this font-only correction; source publication and public delivery remain separate.",
   "sources": [
+    {
+      "id": "let-the-garments-speak",
+      "path": "TODO/101_COLLECTION_IMAGES_AND_NAMES.todo",
+      "description": "Explicit image/name-only Collection and doubled-count screenshots; separate read-only Inventory, retained descriptive search and accessible selection. Actual final qualification at15:09:12.1534494IST is a measurement checkpoint, not an invented request timestamp."
+    },
+    {
+      "id": "clean-cloth-stable-identities",
+      "path": "TODO/99_CLEAN_JOGGER_PRODUCTS.todo",
+      "description": "Owner beige/grey regeneration requests; grey execution checkpoint14:42:03.5416987IST is not asserted as exact request time. Native masters, three-edition visual reviews, preserved historical/private imagery, current export hashes and actual validation/preview failures. Related cargo correction is recorded separately in workstream100."
+    },
     {
       "id": "space-between-things",
       "path": "TODO/98_LIGHT_SHADOWS_AND_COLLECTION_FOOTER.todo",
@@ -178,6 +188,18 @@
     {"id": "layered", "path": "docs/LAYERED-COLLECTION.md", "description": "Three owned textured tops, layered styling, actual source/mask attempts, capacity fixes, future casting and bounded qualification."}
   ],
   "coverage": [
+    {
+      "sourceId": "let-the-garments-speak",
+      "locator": "Gallery-only presentation, relocated facts and count typography",
+      "entryIds": ["vdc-let-the-garments-speak"],
+      "note": "Preserve all140 older scenes. Distinguish the prior55-case pass from final16 cases and131 domains. Record the hidden-panel search fixture correction, unchanged-timeout failures and bounded-worker pass. No owner acceptance, renewed frozen PDF or public-release inference."
+    },
+    {
+      "sourceId": "clean-cloth-stable-identities",
+      "locator": "Two regenerated product references, stable cargo identities, explicit old-score limits and actual incomplete delivery",
+      "entryIds": ["vdc-clean-cloth-stable-identities"],
+      "note": "Include the failed hosted padding assertion, obsolete corrected-material/count and grey-export expectations, lowercase browser assertion and missing live5180 process. Do not equate reviewed products/domain success with owner approval, completed browser qualification or public delivery."
+    },
     {
       "sourceId": "space-between-things",
       "locator": "Owner-led spacing refinement, responsive display typography and actual independent qualification boundaries",
@@ -404,6 +426,64 @@
     {"sourceId": "layered", "locator": "What changed; images and actual attempts; state and capacity; qualification; publication", "entryIds": ["vdc-layered-live", "vdc-layered-collection"], "note": "Include unknown new sizes, inner/outer ownership distinction, four actual generation calls, lost brown sleeves, dark chroma holes, corrected fixtures, enlarged private capacities, new model preference, local qualification and later exact-source publication. Preserve the earlier entry's uncertainty and distinguish owner acceptance."}
   ],
   "entries": [
+    {
+      "id": "vdc-smaller-words-same-button",
+      "when": "2026-12-22T15:16:30.3034857+05:30",
+      "heading": "Smaller words, the same button",
+      "paragraphs": [
+        "Another screenshot singled out Garment types. The earlier enlargement was no longer the desired size: the owner asked for a reduction by two and a half. Twenty-four pixels became nine point six. This was not a request to shrink the large garment count again, so that number, the selected-type caption and the plus icon kept their separate sizes.",
+        "The smaller text exposed a hidden dependency. The disclosure had appeared forty-eight pixels tall because the larger line and padding made it so. A more specific shared control rule actually held its minimum at forty-four. The first new browser assertion caught that difference. Scoping the local rule through the existing wardrobe boundary restored the intended forty-eight-pixel clickable row without enlarging the words or adding an important override.",
+        "The isolated build and all one hundred thirty-one domain tests passed again. Four responsive browser journeys checked the smaller text, preserved click target, keyboard filters and remaining gallery space. They were the final font-change checks, not a fictional repeat of the earlier sixteen- or fifty-five-case runs. The localhost preview carried the correction; source publication still had its separate boundary."
+      ],
+      "evidence": [
+        {"sourceId": "space-between-things", "locator": "Workstream98 latest screenshot75aa47; actual first44px versus48px target failure, final selector correction and four passing Edge journeys16.3s. Build index-DtfAhOmy.css/index-DaaHogXy.js;131 domains30.69s."}
+      ],
+      "capabilities": [
+        {"state": "verified", "text": "Garment types9.6px with preserved48px target across four responsive layouts; isolated build/all131 domains pass."},
+        {"state": "limited", "text": "Source/public delivery and owner appearance acceptance remain separate; frozen editions unchanged."}
+      ]
+    },
+    {
+      "id": "vdc-let-the-garments-speak",
+      "when": "2026-12-22T15:09:12.1534494+05:30",
+      "heading": "Let the garments speak",
+      "paragraphs": [
+        "The next screenshot rejected something less tangible than dirty cloth: the Collection had become a place to read construction notes. The owner wanted garment images and names, nothing more. That applied to every card, not just the sweatshirt in the screenshot. The numbered labels and selected-text badges went too; the photograph, name and selection border could carry the gallery without another paragraph.",
+        "Removing the words did not mean throwing away the facts. Tools had insights and spending, but no dedicated Inventory details view. A new read-only tab kept each garment's description, known or unknown size and qualified listing notes there. It did not require a readable personal-rating store. Collection search still understood descriptive words such as fine-knit even though the matching paragraphs were no longer on the card. Private pictures, keyboard selection and the existing image nodes stayed intact.",
+        "Then the large garment count needed to become larger, not smaller. The owner asked for twice its font size. It became ninety-six pixels normally and eighty on the narrowest phone, without changing the search or garment names. The same four responsive journeys still had to leave a usable gallery below the header; the existing limits were not increased to make the bigger number pass.",
+        "The new Inventory journey reached all forty-eight names, descriptions and sizes before failing on its return trip: Studio had restored another panel, so the test tried to search a hidden Collection. Opening the wardrobe panel explicitly fixed the journey rather than extending a timeout. A separate domain run had three unchanged five-second timeouts; their cause was not established. With two workers and the same thresholds, all one hundred thirty-one passed. The final build and sixteen affected browser journeys passed too, including the forty sweatshirt palette/export routes. The earlier fifty-five-case pass remained a separate, earlier result.",
+        "The fifteen newly admitted cargo-jeans previews also received an actual labelled-contact inspection. Black, charcoal and olive stayed distinct; shading and complete shoes survived, without visible mask holes. Those were reused photographic previews, not newly generated exact-outfit editorials or proof of the owned fabric. The localhost preview showed the new gallery while the protected stable preview stayed untouched. The source commit and next public release were still separate work, not a result to infer from local green checks."
+      ],
+      "evidence": [
+        {"sourceId": "let-the-garments-speak", "locator": "Workstream101, screenshots338df1/e5ae5e; final build index-CxjiqN4G.css/index-jTn3qLzU.js,131 domains31.44s and16 Edge cases2.9m. Earlier55-case pass9.0m predates final presentation. Workstream100 records actual15-preview contact review."}
+      ],
+      "capabilities": [
+        {"state": "verified", "text": "Image/name-only Collection, doubled responsive count, read-only48-garment Inventory, descriptive search and retained accessible/private selection; final scoped local qualification passes."},
+        {"state": "limited", "text": "No owner appearance acceptance, renewed frozen edition or public-release success at this cutoff."}
+      ]
+    },
+    {
+      "id": "vdc-clean-cloth-stable-identities",
+      "when": "2026-12-22T14:42:03.5416987+05:30",
+      "heading": "Clean cloth, stable identities",
+      "paragraphs": [
+        "The next correction was in the clothes rather than the spacing. The beige joggers looked dirty, with dark spots that distracted from the garment. A new product reference replaced that mottled impression with even beige cloth and natural folds. The owner then asked for the same regeneration for grey. Grey received its own generated master, not merely a beige picture renamed or recoloured. Both kept the baggy legs, gathered ankle cuffs, drawstring waist and three cargo pockets arranged two on one leg and one on the other.",
+        "Each new master led to three inspected products: the opaque reference, transparent cutout and familiar white-contour edition. Their new versioned addresses preserved the old pictures and source receipts. The saved garment was still the same garment, so ratings and private photographs did not need migration. A shared resolver carried the replacement into the Collection, garment boards and both exports; fixing the card alone would have left the handoff carrying the rejected image.",
+        "Another screenshot corrected a different kind of mismatch. The black, deep-charcoal and olive cargos were cargo jeans, not non-denim cargo trousers. Their saved IDs and colours stayed put while their current names and material became truthful. That also meant they belonged inside the owner's existing sweatshirt-and-cargo-jeans direction: five sweatshirts now had forty permitted untucked pairings instead of twenty-five. Fifteen new authored judgments covered the added compositions. Older outfit points stayed historical, with an explicit denim-reassessment notice rather than a pretend automatic recalculation.",
+        "The checks exposed assumptions left behind by those changes. Some tests treated any reassessment warning as the older oversized-cut warning; one legacy subset omitted the five new black-cargo sweatshirt recipes. A later test still expected the grey export's old picture address. Those exact expectations were corrected while preserving old component values, saved keys and the separately reviewed white-over-lilac boundary. The first browser attempt also expected capitalized Cargo jeans where the actual names correctly used lowercase cargo jeans.",
+        "Meanwhile the previous public replacement had genuinely failed: its generic workspace test demanded equal padding even though the intentionally redesigned Collection had different top and bottom padding. That assertion was narrowed to the Collection contract without relaxing other workspaces. Search text became smaller and a decorative magnifying glass replaced the arrow. The live preview was found stopped and restored independently of the protected stable preview. The isolated build and all one hundred thirty-one domain tests passed; the broader affected browser run and the next public release still had to earn their own outcomes."
+      ],
+      "evidence": [
+        {
+          "sourceId": "clean-cloth-stable-identities",
+          "locator": "Workstreams99/100 and98; grey first execution checkpoint14:42:03.5416987IST, native62d2b108 and three product editions actually inspected. Failed127/131 and130/131 domain checks precede final131/131 at14:49; first browser fails on case-sensitive label expectation. Replacement55-case invocation is unfinished at14:53:31.2690744IST. Source157cb651 Website51013532404 failed, not deployed."
+        }
+      ],
+      "capabilities": [
+        {"state": "verified", "text": "Clean beige/grey generated product references, current shared revisioned paths and all131 domain checks; stable saved IDs and private photo overrides retained."},
+        {"state": "limited", "text": "Product visual review is not actual-owned photography or human acceptance. Final browser, source/deployment and public outcomes remain pending at this source cutoff; frozen editions are unchanged."}
+      ]
+    },
     {
       "id": "vdc-the-space-between-things",
       "when": "2026-12-22T13:28:41.268+05:30",

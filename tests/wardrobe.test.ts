@@ -147,12 +147,19 @@ describe('owner-confirmed oversized smooth crews', () => {
       expect(review.scope).toMatch(/bulk|clearance/i);
     }
     for (const topId of ['grey-ribbed', 'brown-waffle', 'black-henley', 'maroon-henley', 'green-henley', 'white-henley']) {
-      expect(fashionReview({ topId, bottomId: 'black-cargos' }).scope).not.toMatch(/(?:recalibrat|reassess)/i);
+      const review = fashionReview({ topId, bottomId: 'black-cargos' });
+      expect(review.scope).not.toContain('this smooth full-sleeve crew has an oversized cut');
+      expect(review.scope).toContain('denim texture and drape require reassessment');
+      expect(review.basis).toBe('Owned pairing / denim reassessment pending');
+      expect(fashionReview({ topId, bottomId: 'blue-jeans' }).scope).not.toMatch(/(?:recalibrat|reassess)/i);
     }
     for (const entry of onboardedEntries) for (const [key, composition] of Object.entries(entry.compositions)) {
       if (!/v18/.test(composition.assessment.version)) continue;
       const look = outfitCombinations().find(outfit => outfitKey(outfit) === key)!;
-      expect(fashionReview(look).scope).not.toMatch(/(?:recalibrat|reassess)/i);
+      expect(fashionReview(look).scope).not.toContain('this smooth full-sleeve crew has an oversized cut');
+      if (!['black-cargos', 'deep-charcoal-cargos', 'olive-cargos'].includes(look.bottomId)) {
+        expect(fashionReview(look).scope).not.toMatch(/(?:recalibrat|reassess)/i);
+      }
     }
   });
 });
@@ -685,7 +692,8 @@ describe('realistic garment-only product assets', () => {
     const request = combinationRequest(wardrobe.map(garment => garment.id), 'https://example.com/Valet-de-chambre/');
     for (const piece of request.selection.pieces) {
       const entry = manifest.garments.find((image: { id: string }) => image.id === piece.id);
-      expect(entry.path).toBe(`${piece.id}.webp`);
+      expect(entry.path).toBe(['beige-cargo-joggers', 'grey-cargo-joggers'].includes(piece.id)
+        ? `revisions/${piece.id}-clean-v2.webp` : `${piece.id}.webp`);
       expect([entry.width, entry.height]).toEqual([600, 800]);
       const bytes = readFileSync(new URL(entry.path, root));
       expect(bytes.toString('ascii', 0, 4)).toBe('RIFF');
@@ -701,9 +709,12 @@ describe('realistic garment-only product assets', () => {
       expect(createHash('sha256').update(outlineBytes).digest('hex')).toBe(outline.sha256);
       expect(editorialRevision(garmentImageName(piece.id))).toBe(outline.sha256.slice(0, 12));
       expect(manifest.sources.some((source: { path: string }) => source.path === entry.source)).toBe(true);
-      expect(piece.reference.repositoryPath).toBe(`public/editorial/garments/outlined/${piece.id}.webp`);
+      const productPath = ['beige-cargo-joggers', 'grey-cargo-joggers'].includes(piece.id)
+        ? `editorial/garments/revisions/${piece.id}-clean-v2-outlined.webp`
+        : `editorial/garments/outlined/${piece.id}.webp`;
+      expect(piece.reference.repositoryPath).toBe(`public/${productPath}`);
       expect(piece.reference.revision).toBe(outline.sha256.slice(0, 12));
-      expect(piece.reference.url).toBe(`https://example.com/Valet-de-chambre/editorial/garments/outlined/${piece.id}.webp?v=${outline.sha256.slice(0, 12)}`);
+      expect(piece.reference.url).toBe(`https://example.com/Valet-de-chambre/${productPath}?v=${outline.sha256.slice(0, 12)}`);
       expect(piece.reference.kind).toContain('not an actual garment photograph');
     }
     for (const source of manifest.sources) {
@@ -1448,13 +1459,13 @@ describe('Copilot-authored fashion reviews', () => {
   it('opens the exact owned or reference assessment rather than the first shared-picture match', () => {
     const owned = { topId: 'charcoal-half-sleeve', bottomId: 'black-cargos' };
     const reference = { topId: shortSleeveReference.id, bottomId: owned.bottomId, layered: false };
-    expect(fashionReview(owned)).toMatchObject({ reference: false, basis: 'Owned pairing / AI editorial' });
+    expect(fashionReview(owned)).toMatchObject({ reference: false, basis: 'Owned pairing / denim reassessment pending' });
     expect(fashionReview(owned).points).not.toEqual(fashionReview(reference).points);
     expect(scoreBadge(owned, true)).toContain(`data-fashion-score="${outfitKey(owned)}"`);
-    expect(scoreBreakdown(outfitKey(owned))).toContain('Owned pairing / AI editorial');
+    expect(scoreBreakdown(outfitKey(owned))).toContain('Owned pairing / denim reassessment pending');
     expect(scoreBreakdown(owned)).toContain('V collar seam');
     expect(scoreBreakdown(outfitKey(reference))).toContain('Provisional / pictured reference');
-    expect(scoreBreakdown(outfitImage(owned))).toContain('Owned pairing / AI editorial');
+    expect(scoreBreakdown(outfitImage(owned))).toContain('Owned pairing / denim reassessment pending');
     expect(scoreBreakdown(outfitImage(reference))).toContain('Provisional / pictured reference');
   });
   it('assesses outer changes and low-definition layers independently and refuses unsupported inputs', () => {

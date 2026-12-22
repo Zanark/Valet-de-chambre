@@ -1,5 +1,25 @@
 # Let the tools support the wardrobe
 
+## Current Inventory boundary
+
+The22 December Collection correction permits only garment images and names
+in normal gallery cards. Tools now has a separate read-only **Inventory**
+tab with every owned garment's descriptive construction, fabric notes and
+known/unknown size. It remains available when saved personal ratings are
+unreadable; no rating, garment or private-photo record is changed. Checked
+listing conflicts and attributed shacket facts move with the descriptions.
+Description-based Collection search still works even though the paragraphs
+are no longer displayed there.
+
+The Collection count is doubled independently:96px normally and80px at
+the narrow-phone breakpoint. It does not enlarge the card names, search
+field or other workspaces. Four viewport checks retain the existing header
+and gallery bounds. This later correction supersedes the older card-detail
+presentation, not the native-scroll workspace described below.
+The subsequent type-label screenshot reduces **Garment types** from24px
+to9.6px (divided by2.5), while preserving its48px clickable disclosure row.
+The count, selected-type caption and plus icon do not shrink with it.
+
 **Later product correction:** the19 December12:29 request retires the manual
 workflows described in this historical layout-release record. Current
 source uses [automatic tools](AUTOMATIC-WARDROBE.md) from clothes and ratings;

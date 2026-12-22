@@ -562,26 +562,27 @@
 #app.editorial-ui .wardrobe .section-heading { margin: 0; gap: 30px; }
 #app.editorial-ui .wardrobe .section-heading .eyebrow { margin: 0 0 9px; font-size: 10px; }
 #app.editorial-ui .wardrobe .section-heading h2 { margin: 0; font-size: clamp(28px, 3.8vw, 40px); line-height: 1.1; }
-#app.editorial-ui .wardrobe .section-number { font-size: 48px; line-height: 1.1; }
+#app.editorial-ui .wardrobe .section-number { font-size: 96px; line-height: 1.1; }
 #app.editorial-ui .wardrobe .search { min-height: 48px; }
-#app.editorial-ui .wardrobe .search input { padding-block: 12px; }
+#app.editorial-ui .wardrobe .search input { padding-block: 12px; font-size: 14px; }
+#app.editorial-ui .wardrobe .search-icon { display: block; width: 18px; height: 18px; flex: 0 0 18px; }
 #app.editorial-ui .wardrobe .filters { margin: 0; gap: 9px 15px; }
 #app.editorial-ui .wardrobe .filters button { padding-block: 9px; font-size: 12px; }
 @media (max-width: 360px) {
   #app.editorial-ui .wardrobe .section-heading { gap: 12px; }
   #app.editorial-ui .wardrobe .section-heading h2 { font-size: 26px; }
-  #app.editorial-ui .wardrobe .section-number { font-size: 40px; }
+  #app.editorial-ui .wardrobe .section-number { font-size: 80px; }
   #app.editorial-ui .wardrobe .filters { column-gap: 10px; }
 }
 #app.editorial-ui .collection-type-picker { flex: 0 0 auto; min-width: 0; }
-#app.editorial-ui .collection-type-picker > summary {
+#app.editorial-ui .wardrobe .collection-type-picker > summary {
   display: flex;
   align-items: center;
   gap: 15px;
   cursor: pointer;
   min-height: 48px;
   padding-block: 9px;
-  font: 500 24px/1.25 var(--font-body);
+  font: 500 9.6px/1.25 var(--font-body);
   color: var(--ink);
 }
 #app.editorial-ui .collection-type-picker > summary::before { content: "+"; font-size: 18px; }
