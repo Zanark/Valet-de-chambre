@@ -7,6 +7,14 @@ Each style has its own photographic base; standalone tucked and untucked
 looks use separate bases. Dedicated outfit editorials replace these previews
 wherever available.
 
+**Naruto-only owner exception:** both allowed black cargo choices reuse one
+unchanged photograph. `fixedPhotograph: true` requires empty masks and copies
+every source pixel; ordinary recolourable bases still require a bottom mask.
+This does not merge garment identities, boards, private ratings or exports.
+The photographed gathered-cuff jogger cut remains visibly disclosed when
+black cargo jeans are selected. No charcoal recolour or extra image variant
+is requested. See [the six named recipes](COSPLAY.md).
+
 ## Default outfit presentation
 
 Compare defaults to **Model photos and colour previews**: the exact existing

@@ -5,8 +5,8 @@ import { fashionDirections, fashionOutfit } from './fashion';
 import { garmentImageName } from './garment-art';
 import { cosplayCombinations, isCosplayOutfit } from './wardrobe';
 import { cosplayGarmentIds, cosplayLookFor } from './cosplay-data';
-import raimonStyle from './raimon-style.json' with { type: 'json' };
-import { getGarment, hasOutfitArtwork, hoodieCombinations, hoodieTops, outfitCombinations, outfitCoverImage, outfitGarmentIds, outfitImage, outfitKey, outfitTuck, outfitUsesReference, shacketCombinations, shacketOuters, sweatshirtCombinations, sweatshirtTops, wardrobe, type Outfit } from './wardrobe';
+import { standaloneCosplayFor } from './standalone-cosplay';
+import { getGarment, hasOutfitArtwork, hoodieCombinations, hoodieTops, outfitCombinations, outfitCoverImage, outfitGarmentIds, outfitImage, outfitKey, outfitTuck, outfitUsesReference, shacketCombinations, sweatshirtCombinations, sweatshirtTops, wardrobe, type Outfit } from './wardrobe';
 
 type Hem = 'tucked' | 'untucked' | null;
 const compositionKey = (ids: string[]) => ids.join('--');
@@ -32,11 +32,11 @@ export function outfitImageCoverage() {
   }
   const entry = (garmentIds: string[], hem: Hem) => {
     const key = coverageKey(garmentIds, hem), match = supported.get(key);
-    const cosplay = garmentIds.length === 3 ? cosplayLookFor(garmentIds[1])
-      : garmentIds[0] === raimonStyle.garmentId ? raimonStyle : undefined;
+    const standalone = standaloneCosplayFor(garmentIds[0]);
+    const cosplay = garmentIds.length === 3 ? cosplayLookFor(garmentIds[1]) : standalone;
     const available = !!match && hasOutfitArtwork(match.outfit);
-    const construction: { outerId?: string; styling?: string } = garmentIds[0] === raimonStyle.garmentId
-      ? { styling: 'Standalone Raimon jersey, untucked only; no full-sleeve inner' }
+    const construction: { outerId?: string; styling?: string } = standalone
+      ? { styling: standalone.styling }
       : match && isCosplayOutfit(match.outfit)
       ? { outerId: garmentIds[1]!, styling: 'Full-sleeve inner beneath the named half-sleeve cosplay outer; untucked only' }
       : garmentIds.length === 3 && getGarment(garmentIds[1]!).model === 'shacket'
@@ -47,7 +47,7 @@ export function outfitImageCoverage() {
       name: cosplay?.name ?? null,
       garmentIds,
       garments: garmentIds.map(id => ({ id, name: getGarment(id).name })),
-      mode: garmentIds.length === 3 ? 'layered' : getGarment(garmentIds[0]!).model === 'sweatshirt' ? 'sweatshirt' : getGarment(garmentIds[0]!).model === 'hoodie' ? 'hoodie'
+      mode: garmentIds.length === 3 ? 'layered' : getGarment(garmentIds[0]!).model === 'jacket' ? 'jacket' : getGarment(garmentIds[0]!).model === 'sweatshirt' ? 'sweatshirt' : getGarment(garmentIds[0]!).model === 'hoodie' ? 'hoodie'
         : getGarment(garmentIds[0]!).model === 'short-sleeve' ? 'short' : 'long',
       hem,
       layerOrder: garmentIds.slice(0, -1),
@@ -98,9 +98,9 @@ export function outfitImageCoverage() {
       'Available means mapped current catalogue art, not exact garment reproduction, physical fit, human acceptance, corrected masthead spelling or globally unique poses.',
       'Paths and revision identifiers are included, not image bytes. Counts are photographs and deliverable files, not billable AI generation calls or credit prices.',
       'Supplementary style-overview images are recorded separately and do not increase combination coverage or canonical clean/cover pair totals.',
-      'Cosplay includes the original four owner-defined full-sleeve/graphic-half-sleeve/cargo recipes and the assistant-styled standalone Raimon jersey with its ten existing owned bottoms, all untucked. Restricted shirts never enter generic standalone or prospective cross-products. Albedo retains the later requested charcoal cargo jeans; green joggers stay Classic-only. Props and light effects are not inventory.',
+      'Cosplay includes four owner-defined layered recipes, the standalone Raimon jersey with ten existing bottoms, and the closed Naruto jacket with two black cargo choices, all untucked. Naruto uses one unchanged photograph for both choices, not separate image variants. Restricted garments never enter generic cross-products. Albedo retains charcoal cargo jeans; green joggers stay Classic-only. Props and effects are not inventory.',
     ],
-    inventory: { garments: wardrobe.length, tops: tops.length, longSleeves: longSleeves.length, halfSleeves: tops.filter(g => g.model === 'short-sleeve').length, hoodies: hoodieTops().length, sweatshirts: sweatshirtTops().length, bottoms: allBottoms.length, outerwear: shacketOuters().length },
+    inventory: { garments: wardrobe.length, tops: tops.length, longSleeves: longSleeves.length, halfSleeves: tops.filter(g => g.model === 'short-sleeve').length, hoodies: hoodieTops().length, sweatshirts: sweatshirtTops().length, bottoms: allBottoms.length, outerwear: wardrobe.filter(g => g.category === 'outerwear').length },
     summary: {
       garmentCombinations: new Set(combinations.map(item => compositionKey(item.garmentIds))).size,
       styledPhotoTarget: combinations.length,

@@ -13,6 +13,22 @@ const save = (path, value) => { mkdirSync(dirname(path), { recursive: true }); w
 const generatedPath = 'src/onboarded-garments.generated.ts';
 const ledgerPath = 'onboarding/registry.json';
 const fail = message => { throw new Error(message); };
+export function generatedEntriesSource(entries, previous) {
+  const source = ts.createSourceFile(generatedPath, previous, ts.ScriptTarget.Latest, true);
+  const declaration = source.statements.flatMap(statement =>
+    ts.isVariableStatement(statement) ? [...statement.declarationList.declarations] : [])
+    .find(node => ts.isIdentifier(node.name) && node.name.text === 'onboardedEntries');
+  if (!declaration || !ts.isArrayLiteralExpression(declaration.initializer)) {
+    fail('Expected the generated inventory array; refusing to discard authored entries.');
+  }
+  const elements = declaration.initializer.elements;
+  if (elements.some(node => !ts.isObjectLiteralExpression(node) && !ts.isSpreadElement(node))) {
+    fail('Unsupported generated inventory element; refusing to discard authored entries.');
+  }
+  const imports = source.statements.filter(ts.isImportDeclaration).map(node => node.getText(source)).join('\n');
+  const authored = elements.filter(ts.isSpreadElement).map(node => `  ${node.getText(source)},\n`).join('');
+  return `${imports}\n\nexport const onboardedEntries: OnboardedEntry[] = [\n${authored}${JSON.stringify(entries, null, 2).slice(2, -2)}\n];\n`;
+}
 const idPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const hashPattern = /^[a-f0-9]{64}$/;
 const hoodieStyle = read(join(root, 'src/hoodie-style.json'));
@@ -367,7 +383,9 @@ export function integrate(directory) {
   if (packages.some(entry => !entry.registered && entry.manifest.mode === 'add')) {
     save(join(root, ledgerPath), ledger); save(join(root, 'src/editorial-image-revisions.json'), revisions);
     for (const product of products) save(join(root, product.path, 'manifest.json'), product.manifest);
-    writeFileSync(join(root, generatedPath), `import type { OnboardedEntry } from './garment-onboarding';\n\nexport const onboardedEntries: OnboardedEntry[] = ${JSON.stringify(ledger.entries.map(({ garment, compositions }) => ({ garment, compositions })), null, 2)};\n`);
+    writeFileSync(join(root, generatedPath), generatedEntriesSource(
+      ledger.entries.map(({ garment, compositions }) => ({ garment, compositions })),
+      readFileSync(join(root, generatedPath), 'utf8')));
   }
   save(join(root, '.local/onboarding-integration.json'), { schemaVersion: 1, baseSha: git(['rev-parse', 'HEAD']),
     ids: packages.map(entry => entry.manifest.garment.id), paths: [...new Set(changedPaths)],

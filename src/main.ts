@@ -31,8 +31,7 @@ import './tools-layout.css';
 import cosplayStyle from './cosplay-style.json' with { type: 'json' };
 import { cosplayGarmentIds, cosplayLookFor } from './cosplay-data';
 import { isCosplayOutfit } from './wardrobe';
-import raimonStyle from './raimon-style.json' with { type: 'json' };
-import { isRaimonOutfit } from './raimon-data';
+import { standaloneCosplayFor, standaloneCosplayLooks } from './standalone-cosplay';
 
 const app = document.querySelector<HTMLDivElement>('#app')!;
 const sessionStartedAt = new Date().toISOString();
@@ -46,7 +45,7 @@ const scores = (look: Outfit, interactive = false): string =>
   `<div class="score-pair">${scoreBadge(look, interactive)}${personalBadge(look)}</div>`;
 const topCount = wardrobe.filter(item => item.category === 'top').length;
 const bottomCount = wardrobe.filter(item => item.category === 'bottom').length;
-const outerwear = wardrobe.filter(item => item.category === 'outerwear' || cosplayStyle.looks.some(recipe => recipe.outerId === item.id));
+const outerwear = wardrobe.filter(item => item.model === 'shacket' || cosplayStyle.looks.some(recipe => recipe.outerId === item.id));
 const pairingCount = recommendations().length;
 const fashionVariants = fashionDirections.flatMap(direction => direction.variants.map(variant => ({ ...variant, directionId: direction.id })));
 const photograph = (name: string, alt: string, options = '', sources = '', className = ''): string =>
@@ -90,8 +89,8 @@ const galleryOuterwear: Record<string, string> = {};
 const cosplaySelections: Record<string, Outfit> = Object.fromEntries(cosplayStyle.looks.map(look =>
   [look.id, preferences.outfit.outerId === look.outerId ? { ...preferences.outfit }
     : { topId: look.defaultInnerId, outerId: look.outerId, bottomId: look.defaultBottomId }]));
-cosplaySelections[raimonStyle.id] = isRaimonOutfit(preferences.outfit) ? { ...preferences.outfit }
-  : { topId: raimonStyle.garmentId, bottomId: raimonStyle.defaultBottomId };
+for (const look of standaloneCosplayLooks) cosplaySelections[look.id] = preferences.outfit.topId === look.garmentId
+  ? { ...preferences.outfit } : { topId: look.garmentId, bottomId: look.defaultBottomId };
 let galleryOuter: GalleryOuter = isGalleryOuter(preferences.outfit.shortSleeveColor) ? preferences.outfit.shortSleeveColor
   : outfitMode(preferences.outfit) === 'layered' ? 'charcoal' : 'cloud-white';
 for (const style of fashionDirections) {
@@ -150,7 +149,7 @@ function fashionVariantControls(style: FashionDirection): string {
 }
 
 function fashionTuckControls(style: FashionDirection): string {
-  if (style.id === 'cosplay') return '<p class="shacket-layer-note">Named combinations only. Four layered costumes plus the standalone Raimon jersey. Always untucked.</p>';
+  if (style.id === 'cosplay') return '<p class="shacket-layer-note">Named combinations only. Four layered costumes, the standalone Raimon jersey and the closed Naruto jacket. Always untucked. Naruto keeps one unchanged photograph for both black cargo choices.</p>';
   if (style.id === 'autumn-shacket') return '<p class="shacket-layer-note">Inner tucked. Shacket open and untucked.</p>';
   if (style.id === 'hoodie-fever') return '<p class="shacket-layer-note">Hoodie untucked. Baggy cargo joggers only. No layers.</p>';
   if (style.id === 'sweatshirts') return '<p class="shacket-layer-note">Sweatshirt untucked. Cargo joggers or cargo jeans. No added layers or plain straight-fit jeans.</p>';
@@ -164,7 +163,7 @@ function fashionTuckControls(style: FashionDirection): string {
 function fashionCardLabel(style: FashionDirection, variant: FashionVariant, outfit: Outfit): string {
   const composition = outfitMode(outfit) === 'layered' ? `${outfitLabel(outfit)}. Three owned pieces.`
     : `${getGarment(outfit.topId).name}, ${outfitTuck(outfit)}.`;
-  return `${style.name}. ${variant.name}. ${getGarment(outfit.bottomId).name}. ${composition} ${hasOutfitArtwork(outfit) ? style.note : 'Recoloured fictional model preview, approximate fabric and fit. Authored fashion assessment available.'}`;
+  return `${style.name}. ${variant.name}. ${getGarment(outfit.bottomId).name}. ${composition} ${hasOutfitArtwork(outfit) ? style.note : 'Shared fictional model preview, approximate fabric and fit. Authored fashion assessment available.'}`;
 }
 
 function fashionCardContent(style: FashionDirection, variant: FashionVariant, outfit: Outfit): string {
@@ -174,7 +173,8 @@ function fashionCardContent(style: FashionDirection, variant: FashionVariant, ou
   const picture = hasOutfitArtwork(outfit)
     ? photograph(outfitImage(outfit), `Fictional ${style.name}, ${variant.name.toLowerCase()} illustration. ${composition}.`, 'loading="lazy" width="600" height="800"')
     : outfitQuickLook(boardForOutfit(outfit)!);
-  return `<span class="style-art">${picture}</span><span class="style-info"><strong>${variant.name}</strong><span>${getGarment(outfit.bottomId).name}</span><small>${composition}</small>${isRaimonOutfit(outfit) ? '<small>Reused Fire Tornado pose; baggy jogger cut retained even for denim. Selected garment references show the actual construction.</small>' : ''}${scoreBadge(outfit)}${personalBadge(outfit, false)}</span>`;
+  const standalone = standaloneCosplayFor(outfit.topId);
+  return `<span class="style-art">${picture}</span><span class="style-info"><strong>${variant.name}</strong><span>${getGarment(outfit.bottomId).name}</span><small>${composition}</small>${standalone ? `<small>${standalone.previewNote}</small>` : ''}${scoreBadge(outfit)}${personalBadge(outfit, false)}</span>`;
 }
 
 function plannedFashionCards(style: FashionDirection): string {
@@ -184,7 +184,7 @@ function plannedFashionCards(style: FashionDirection): string {
 
 function fashionFamily(style: FashionDirection): string {
   const hero = style.overviewOutfit ?? fashionOutfit(style.variants[0], false);
-  const description = style.id === 'cosplay' ? 'Five named costumes. Restricted pieces. Untucked.'
+  const description = style.id === 'cosplay' ? 'Six named costumes. Restricted pieces. Untucked.'
     : hero.outerId ? 'Open outer. Smooth crew-neck inner.'
     : outfitMode(hero) === 'hoodie' ? 'Oversized pullover hoodie. Untucked over baggy cargo joggers.'
     : outfitMode(hero) === 'sweatshirt' ? 'Crew-neck sweatshirts. Cargo joggers or cargo jeans.'
@@ -199,8 +199,9 @@ function fashionFamily(style: FashionDirection): string {
       const outfit = galleryLook(style.id, variant);
       const card = `<button class="style-card" data-style="${variant.id}" data-outfit-key="${outfitKey(outfit)}" aria-pressed="false" aria-label="${fashionCardLabel(style, variant, outfit)}">${fashionCardContent(style, variant, outfit)}</button>`;
       const recipe = cosplayLookFor(outfit.outerId);
-      if (isRaimonOutfit(outfit)) return `<article class="cosplay-choice">${card}<div class="gallery-trouser-options">
-        <label><span>Owned bottoms / no inner layer</span><select data-cosplay-bottom="${raimonStyle.id}" aria-label="${raimonStyle.name} bottoms">${raimonStyle.bottomIds.map(id => `<option value="${id}"${outfit.bottomId === id ? ' selected' : ''}>${getGarment(id).name}</option>`).join('')}</select></label>
+      const standalone = standaloneCosplayFor(outfit.topId);
+      if (standalone) return `<article class="cosplay-choice">${card}<div class="gallery-trouser-options">
+        <label><span>Owned bottoms / no inner layer</span><select data-cosplay-bottom="${standalone.id}" aria-label="${standalone.name} bottoms">${standalone.bottomIds.map(id => `<option value="${id}"${outfit.bottomId === id ? ' selected' : ''}>${getGarment(id).name}</option>`).join('')}</select></label>
         </div></article>`;
       return style.id === 'cosplay' && recipe ? `<article class="cosplay-choice">${card}<div class="gallery-trouser-options">
         <label><span>Allowed full-sleeve inner</span><select data-cosplay-inner="${recipe.id}" aria-label="${recipe.name} inner">${recipe.innerIds.map(id => `<option value="${id}"${outfit.topId === id ? ' selected' : ''}>${getGarment(id).name}</option>`).join('')}</select></label>
@@ -241,7 +242,7 @@ app.innerHTML = `
           <section class="wardrobe" id="wardrobe" tabindex="-1" aria-labelledby="wardrobe-title">
             <div class="section-heading"><div><h2 id="wardrobe-title">Your <em>wardrobe.</em></h2></div><span class="section-number">${String(wardrobe.length).padStart(2, '0')}</span></div>
             <label class="search"><svg class="search-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 4.5 4.5"/></svg><input id="search" type="search" placeholder="Find a piece..." aria-label="Search wardrobe"></label>
-            <div class="filters" role="group" aria-label="Filter garments"><button data-category="all" aria-pressed="true">All pieces <span>${wardrobe.length}</span></button><button data-category="top" aria-pressed="false">Tops <span>${topCount + outerwear.length}</span></button><button data-category="bottom" aria-pressed="false">Bottoms <span>${bottomCount}</span></button></div>
+            <div class="filters" role="group" aria-label="Filter garments"><button data-category="all" aria-pressed="true">All pieces <span>${wardrobe.length}</span></button><button data-category="top" aria-pressed="false">Tops <span>${wardrobe.length - bottomCount}</span></button><button data-category="bottom" aria-pressed="false">Bottoms <span>${bottomCount}</span></button></div>
             <details id="collection-type-picker" class="collection-type-picker">
               <summary>Garment types <span id="collection-type-label">All types</span></summary>
               <div id="collection-types" class="collection-types" role="group" aria-label="Filter by garment type">${collectionTypeButtons()}</div>
@@ -505,8 +506,8 @@ function selectCollection(ids: string[], styling?: Outfit): void {
   const pieces = selectedGarments(ids);
   collectionSelection = ids;
   requestedLook = styling;
-  const outer = pieces.find(garment => garment.category === 'outerwear');
-  const top = pieces.find(garment => garment.category === 'top');
+  const outer = pieces.find(garment => garment.category === 'outerwear' && !standaloneCosplayFor(garment.id));
+  const top = pieces.find(garment => garment.category === 'top' || standaloneCosplayFor(garment.id));
   const bottom = pieces.find(garment => garment.category === 'bottom');
   if (top && bottom && ((outer && pieces.length === 3) || (!outer && pieces.length === 2 && preferences.outfit.outerId))) {
     const look: Outfit = outer ? { topId: top.id, bottomId: bottom.id, outerId: outer.id }
@@ -616,7 +617,7 @@ function renderOutfit(): void {
   document.querySelector<HTMLInputElement>('#lock-piece')!.disabled = look.topId === shortSleeveReference.id;
   document.querySelector('#current-title')!.textContent = outfitEditorialTitle(look);
   document.querySelector('#look-rating')!.innerHTML = scores(look, true);
-  document.querySelector('#current-description')!.textContent = isRaimonOutfit(look) ? 'Raimon jersey alone, untucked. Fire Tornado preview retains baggy cargo-jogger legs and pockets, including for denim selections; see selected garment references. Football, fire and shoes are display props, not inventory.'
+  document.querySelector('#current-description')!.textContent = standaloneCosplayFor(look.topId) ? standaloneCosplayFor(look.topId)!.description
     : isCosplayOutfit(look) ? 'Named Cosplay. Full-sleeve inner beneath the half sleeve. Untucked.'
     : look.outerId ? 'Smooth crew tucked. Outer open and untucked.'
     : mode === 'hoodie' ? 'Oversized pullover hoodie, untucked. Baggy cargo joggers. No layers.'
@@ -626,7 +627,7 @@ function renderOutfit(): void {
   document.querySelector<HTMLElement>('.outfit-desk')!.dataset.bottom = look.bottomId;
   document.querySelector<HTMLElement>('.outfit-desk')!.dataset.mode = mode;
   document.querySelector<HTMLElement>('.outfit-desk')!.dataset.stylingStatus = look.status;
-  document.querySelector('#look-mode')!.textContent = isRaimonOutfit(look) ? 'COSPLAY / TWO OWNED PIECES'
+  document.querySelector('#look-mode')!.textContent = standaloneCosplayFor(look.topId) ? 'COSPLAY / TWO OWNED PIECES'
     : isCosplayOutfit(look) ? 'COSPLAY / THREE OWNED PIECES'
     : look.outerId ? 'AUTUMN SHACKET / THREE OWNED PIECES'
     : mode === 'hoodie' ? 'HOODIE FEVER / TWO OWNED PIECES'
@@ -636,7 +637,7 @@ function renderOutfit(): void {
   document.querySelector('#look-disclosure')!.textContent = withdrawn ? 'HISTORICAL REFERENCE / OWNERSHIP WITHDRAWN.'
     : outfitUsesReference(look) ? 'HISTORICAL COLOUR STUDY / NOT CONFIRMED INVENTORY.'
       : 'FICTIONAL EDITORIAL / NOT EXACT FABRIC OR FIT.';
-  const recipe = (isRaimonOutfit(look) || look.outerId || mode === 'hoodie' || mode === 'sweatshirt' || look.bottomId === cargoDenim.id)
+  const recipe = (standaloneCosplayFor(look.topId) || look.outerId || mode === 'hoodie' || mode === 'sweatshirt' || look.bottomId === cargoDenim.id)
     && !hasOutfitArtwork(look) ? boardForOutfit(look) : undefined;
   document.querySelector('#look-photo')!.innerHTML = recipe ? outfitQuickLook(recipe)
     : photograph(outfitCoverImage(look),
@@ -683,7 +684,9 @@ function renderCombinations(): void {
         document.querySelector<HTMLSelectElement>(`[data-cosplay-inner="${recipe.id}"]`)!.value = cosplaySelections[recipe.id].topId;
         document.querySelector<HTMLSelectElement>(`[data-cosplay-bottom="${recipe.id}"]`)!.value = cosplaySelections[recipe.id].bottomId;
       }
-      document.querySelector<HTMLSelectElement>(`[data-cosplay-bottom="${raimonStyle.id}"]`)!.value = cosplaySelections[raimonStyle.id].bottomId;
+      for (const recipe of standaloneCosplayLooks) {
+        document.querySelector<HTMLSelectElement>(`[data-cosplay-bottom="${recipe.id}"]`)!.value = cosplaySelections[recipe.id].bottomId;
+      }
       continue;
     }
     const select = document.querySelector<HTMLSelectElement>(`[data-gallery-shirt="${style.id}"]`)!;
@@ -724,7 +727,8 @@ function wear(outfit: Outfit, keepCollectionSelection = false): void {
     if (style.id === 'cosplay') {
       const recipe = cosplayLookFor(outfit.outerId);
       if (recipe) cosplaySelections[recipe.id] = { ...outfit };
-      if (isRaimonOutfit(outfit)) cosplaySelections[raimonStyle.id] = { ...outfit };
+      const standalone = standaloneCosplayFor(outfit.topId);
+      if (standalone) cosplaySelections[standalone.id] = { ...outfit };
       continue;
     }
     if (isCosplayOutfit(outfit)) continue;
@@ -986,11 +990,12 @@ app.addEventListener('change', event => {
   }
   if (select.dataset.cosplayInner || select.dataset.cosplayBottom) {
     const id = select.dataset.cosplayInner ?? select.dataset.cosplayBottom;
-    if (id === raimonStyle.id) {
-      if (select.dataset.cosplayInner || !raimonStyle.bottomIds.includes(select.value)) {
-        throw new Error('Choose an allowed owned bottom for the standalone Raimon jersey.');
+    const standalone = standaloneCosplayLooks.find(look => look.id === id);
+    if (standalone) {
+      if (select.dataset.cosplayInner || !standalone.bottomIds.includes(select.value)) {
+        throw new Error(`Choose an allowed owned bottom for ${standalone.name}.`);
       }
-      cosplaySelections[id] = { topId: raimonStyle.garmentId, bottomId: select.value };
+      cosplaySelections[standalone.id] = { topId: standalone.garmentId, bottomId: select.value };
       renderCombinations();
       return;
     }
@@ -1065,7 +1070,7 @@ document.querySelector('#random-pick')!.addEventListener('click', async () => {
       }).join('')}${hem ? `<div><dt>Shirt hem</dt><dd>${hem === 'tucked' ? 'Tucked in' : 'Untucked'}</dd></div>` : ''}</dl></section>
       <section class="random-section" aria-labelledby="random-why-title"><h4 id="random-why-title">Why this works</h4><p class="random-principle">${look.principle}.</p><p>${look.reason}</p></section>
       ${layered ? '<p class="random-condition">Three owned pieces. The complete layered styling remains an editorial suggestion, not verified fabric or fit.</p>' : ''}`;
-    const recipe = look.outerId && !hasOutfitArtwork(look) ? boardForOutfit(look) : undefined;
+    const recipe = (look.outerId || standaloneCosplayFor(look.topId)) && !hasOutfitArtwork(look) ? boardForOutfit(look) : undefined;
     document.querySelector('#random-photo')!.innerHTML = recipe ? outfitQuickLook(recipe)
       : photograph(outfitImage(look),
         `Fictional owned catalogue composition: ${outfitLabel(look)}. Not exact garments or fit.`, 'width="600" height="800"');
@@ -1139,18 +1144,20 @@ function exportCombinationRequest(recipe: OutfitBoardRecipe | undefined, status:
     const base = combinationRequest(recipe?.garmentIds ?? collectionSelection ?? [],
       new URL(import.meta.env.BASE_URL, location.href).href, undefined, recipe?.outfit ?? requestedLook);
     const policy = imageGenerationPolicy(recipe);
+    const photo = recipe && !recipe.images ? photoTemplateFor(recipe) : undefined;
     const request = { ...base, imageGeneration: policy,
-      template: recipe && !recipe.images ? { kind: 'masked-photographic-colour-preview', sourcePhoto: photoTemplateFor(recipe).photo,
-        sourceSHA256: photoTemplateFor(recipe).sha256, masks: photoTemplateFor(recipe).masks, limits: photoTemplateFor(recipe).limits,
-        style: photoTemplateFor(recipe).family, garmentIds: recipe.garmentIds,
+      template: photo && recipe ? { kind: photo.fixedPhotograph ? 'shared-photographic-preview' : 'masked-photographic-colour-preview',
+        fixedPhotograph: photo.fixedPhotograph ?? false, sourcePhoto: photo.photo,
+        sourceSHA256: photo.sha256, masks: photo.masks, limits: photo.limits,
+        style: photo.family, garmentIds: recipe.garmentIds,
         hem: recipe.hem, approximate: true, generatedImageFiles: 0 } : null,
-      preview: recipe ? { kind: recipe.images ? 'existing-ai-editorial' : 'masked-photographic-colour-preview',
+      preview: recipe ? { kind: recipe.images ? 'existing-ai-editorial' : photo?.fixedPhotograph ? 'shared-photographic-preview' : 'masked-photographic-colour-preview',
         garmentIds: recipe.garmentIds, hem: recipe.hem } : null,
       privacy: 'Only selected inventory details, illustrative reference paths and this combination’s personal rating when readable. No private photos, other ratings, saved looks, diary or account data.',
       agentBrief: [
         'New AI-image production requires this exact combination’s current durable personal rating of 3/5 or higher and explicit production authority. Recheck stale ratings; ineligible requests are metadata/catalogue work only. Never erase existing editorials because of this prospective policy.',
         ...base.agentBrief.map((brief, index) => index === 1 && recipe
-          ? `Preserve the preview’s ordered garment IDs and hem: ${recipe.garmentIds.join(' / ')}; ${recipe.hem ?? 'inner tucked / outer untucked'}. ${recipe.images ? 'Use the existing AI editorial instead of a template.' : 'The recoloured style photograph is an approximation, not evidence of worn fit.'}` : brief),
+          ? `Preserve the preview’s ordered garment IDs and hem: ${recipe.garmentIds.join(' / ')}; ${recipe.hem ?? 'inner tucked / outer untucked'}. ${recipe.images ? 'Use the existing AI editorial instead of a template.' : photo?.fixedPhotograph ? 'Reuse the unchanged shared photograph for both permitted black cargos; it retains jogger geometry, not evidence of the selected denim cut or worn fit.' : 'The recoloured style photograph is an approximation, not evidence of worn fit.'}` : brief),
       ] };
     downloadJson(`valet-combination-${request.exportedAt.replace(/[:.]/g, '-')}.json`, request);
     status.setAttribute('role', 'status');

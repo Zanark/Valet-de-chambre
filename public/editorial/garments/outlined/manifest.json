@@ -546,6 +546,15 @@
       "sha256": "d2ba1e0f5683d450a52d1236e38d6e0db3301509f0b21af13979f938710184b5",
       "source": "../transparent/raimon-jersey.webp",
       "sourceSHA256": "330fecf0f2b14f07f71a7ac105aac4bcc177f4ca39ae98a5da12d6425bf7c495"
+    },
+    {
+      "id": "naruto-jacket",
+      "path": "naruto-jacket.webp",
+      "width": 600,
+      "height": 800,
+      "sha256": "14071a5dceeb50c0b39ae1ad8ae98a7d74f309503d6b03e9f82c063bd7a2c679",
+      "source": "../transparent/naruto-jacket.webp",
+      "sourceSHA256": "18f24a4194141988c6b154d489e72eea75cff9039d3536d68c7db1e443b51f78"
     }
   ],
   "review": {

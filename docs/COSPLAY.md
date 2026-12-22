@@ -1,10 +1,11 @@
-# Five costumes, explicit recipes
+# Six costumes, explicit recipes
 
-Cosplay is one Styles family with five separately controlled named looks.
+Cosplay is one Styles family with six separately controlled named looks.
 It is not a new unrestricted half-sleeve colour. Its source of truth is
 `src/cosplay-style.json` for the four layered costumes and
-`src/raimon-style.json` for the standalone Raimon jersey. Each card owns
-its legal selectors; Raimon has a bottom selector, not an invented inner.
+`src/raimon-style.json` for the standalone Raimon jersey and
+`src/naruto-style.json` for the closed Naruto jacket. Each card owns
+its legal selectors; the two standalone looks have bottom selectors, not invented inners.
 
 ![Four reusable photographic bases: floating Fantastic4, lunging Classic, raised-hand Omniverse and wrist-activation Albedo.](assets/readme/06-cosplay.webp)
 
@@ -19,6 +20,7 @@ the selectable palettes recolour garment masks, not the fixed graphics.
 | Ben 10 Omniverse | Black Henley only | Black cargo jeans, black or brown cargo joggers | 3 |
 | Albedo from Ben 10 Omniverse | Black Henley, charcoal smooth/ribbed crew, red smooth crew or maroon Henley | Black cargo jeans, black/brown cargo joggers or the later explicitly requested charcoal cargo jeans | 20 |
 | Goenji Shuuya / Raimon Jersey | None; standalone jersey | Washed blue/plain light-grey denim, black/charcoal/olive/indigo cargo denim, beige/black/brown/grey cargo joggers | 10 |
+| Naruto | None visible; closed zip jacket | Black cargo jeans or black cargo joggers | 2 |
 
 The original34 sets keep the graphic half sleeve over the full sleeve and the outer
 untucked. Missing green trousers or brown cargo jeans are not invented.
@@ -48,7 +50,38 @@ uniqueness checks until further instruction. Do not reopen the full contact
 sheet or implement the proposed JSON registry now. New-image clothing,
 anatomy and framing checks continue, but no unique-pose claim is made.
 The four-photo montage above remains a historical construction reference,
-not evidence of complete five-look coverage.
+not evidence of complete six-look coverage.
+
+## Naruto: two garment identities, one unchanged photograph
+
+The sixth look makes46 Cosplay sets and55 owned garments. The owner calls
+this orange/black piece a jacket, so inventory records `model: jacket` and
+`category: outerwear`, while the named-Cosplay rule admits it as a closed
+primary upper. It is not a half sleeve or open shacket. Only the two existing
+black cargo items are selectable; the later black-only direction supersedes
+the original black/charcoal allowance. There is no tucked or invented inner
+variant, and no new bottom.
+
+The first generated crouch was rejected: the hands did not show the supplied
+seal, and background-only smoke did not satisfy foreground vapour. The
+replacement crosses the extended index/middle-finger pairs at right angles,
+with rear smoke and visible smoke between the camera and lower body. The
+face, hands and complete shoes remain readable. That is a scoped review of
+this image, not a reinstated pose-uniqueness check or owner acceptance.
+
+The owner then explicitly requests no image variants for this costume.
+`cosplay-naruto` has `fixedPhotograph: true` and empty masks. Both selected
+black cargo combinations copy the same source pixels, without recolouring.
+The photograph retains gathered-cuff jogger geometry when black cargo jeans
+are selected; the interface and exports disclose this. Exact garment boards,
+names and product references still change, and saved ratings do not merge:
+`naruto-jacket--black-cargos` differs from
+`naruto-jacket--black-cargo-joggers`.
+
+Two independent v32 clothing assessments exclude the pose, smoke, lighting
+and fictional model. They do not infer personal stars or authorize dedicated
+editorials. The unchanged preview and garment-only product are not counted
+as two new exact-outfit photographs.
 
 ## A fixed graphic is not a recolouring mask
 

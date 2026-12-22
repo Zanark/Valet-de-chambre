@@ -291,6 +291,43 @@ current gate. Clothing, anatomy and framing still need review. A suspended
 check must remain labelled unverified, never silently counted as passed.
 See [the explicit recipe guide](../../COSPLAY.md) and source S158.
 
+## A shared photograph need not merge two real choices
+
+Naruto changes the question again. The owner requests one corrected photograph
+for either owned black cargo bottom, rather than a new colour or pose variant.
+The closed orange/black zip jacket remains genuine outerwear in inventory,
+but acts as the primary upper in its named two-piece recipe. The shared
+`standaloneCosplayFor()` branch admits it before the layered-only rules, without
+turning every jacket into an unrestricted shirt.
+
+Work through black cargo jeans to black cargo joggers: selected product
+references, exact private key and rating target change; the model photograph
+does not. `fixedPhotograph: true` and empty masks mean every decoded source
+pixel survives unchanged. Recolourable bases still require a trouser mask.
+The retained jogger silhouette is disclosed for denim because identical pixels
+cannot honestly demonstrate a new trouser cut. Two independent clothing
+judgments remain useful even when there is only one picture.
+
+Predict the failure if a cache key also becomes the private outfit identity:
+rating the denim choice would rate the joggers. The correct boundary is a
+many-to-one representation join, not garment identity deduplication. As a
+changed-condition retry, select charcoal cargo denim. Ownership alone is
+insufficient: the owner's later Naruto-only black restriction rejects it.
+See [the explicit recipe guide](../../COSPLAY.md) and source S159. The first
+hand-sign/smoke attempt remains superseded history, not approved art.
+
+The identity join must also survive the next automatic package update.
+That writer previously rebuilt `onboardedEntries` from its package ledger
+alone, discarding the separately authored Sweatshirt and Cosplay imports
+and array spreads. A package update could therefore remove these garments
+even though their own files remained intact. The writer now parses the
+existing TypeScript, carries its imports and authored spreads forward, then
+replaces only the package rows. Unknown array construction is refused rather
+than silently dropping entries. The focused package regression uses an
+independently authored named group and a replaced old package row: preserving
+the whole old array would be just as wrong as dropping the named group.
+This does not broaden the Actions package's supported garment constructions.
+
 Chapter 2 builds combinations only after this ownership boundary is established.
 Evidence: S01, S02, S05 and S139 in the source register. Exact color fidelity,
 body measurements and cloth simulation are outside V1.

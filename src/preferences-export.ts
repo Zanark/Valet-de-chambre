@@ -81,7 +81,8 @@ export function preferenceExport(input: PreferenceExportInput, includePhotos = f
         combinationKey: garmentCombinationKey(outfit),
         effectivePersonalRating: privateData.combinationRatings[garmentCombinationKey(outfit)] ?? privateData.ratings[key] ?? null,
         template: template ? {
-          kind: 'masked-photographic-colour-preview', sourcePhoto: template.photo, sourceSHA256: template.sha256,
+          kind: template.fixedPhotograph ? 'shared-photographic-preview' : 'masked-photographic-colour-preview',
+          fixedPhotograph: template.fixedPhotograph ?? false, sourcePhoto: template.photo, sourceSHA256: template.sha256,
           style: template.family, masks: template.masks, garmentIds: recipe!.garmentIds, hem: recipe!.hem,
           approximate: true, limits: template.limits, generatedImageFiles: 0,
         } : null,

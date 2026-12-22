@@ -1109,6 +1109,15 @@
       "sha256": "330fecf0f2b14f07f71a7ac105aac4bcc177f4ca39ae98a5da12d6425bf7c495",
       "method": "New reference-conditioned generated garment-only product, aspect-preserving cutout; not a photograph of the actual owned garment.",
       "opaqueSourceSHA256": "fb0cf94b5de016da8a64155ab6049d884ebbd2e4e53e0a0872e1d5ff57b35e4a"
+    },
+    {
+      "id": "naruto-jacket",
+      "path": "naruto-jacket.webp",
+      "width": 600,
+      "height": 800,
+      "sha256": "18f24a4194141988c6b154d489e72eea75cff9039d3536d68c7db1e443b51f78",
+      "method": "Reference-conditioned generated garment-only jacket; aspect-preserving cutout, not the actual owned garment photograph.",
+      "opaqueSourceSHA256": "b64e83de851abcacaa90d4f2969694b34fbefb87632ad548cc8880a7f1d14a28"
     }
   ],
   "visualReview": {

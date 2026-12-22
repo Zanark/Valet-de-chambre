@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { readFileSync } from 'node:fs';
-import { inventory, recipes, request, validateBatch, validateManifest } from '../scripts/onboard-garment.mjs';
+import { generatedEntriesSource, inventory, recipes, request, validateBatch, validateManifest } from '../scripts/onboard-garment.mjs';
 
 const manifest = JSON.parse(readFileSync(new URL('../onboarding/requests/deep-black-oversized-tee/manifest.json', import.meta.url), 'utf8'));
 const registered = new Set(JSON.parse(readFileSync(new URL('../onboarding/registry.json', import.meta.url), 'utf8')).entries.map(entry => entry.garment.id));
@@ -17,6 +17,22 @@ const hoodieRequests = [...hoodieStyle.garmentIds, ...hoodieStyle.bottomIds].map
   JSON.parse(readFileSync(new URL(`../onboarding/requests/${id}/manifest.json`, import.meta.url), 'utf8')));
 const preHoodieInventory = inventory().filter(item =>
   ![...hoodieStyle.garmentIds, ...hoodieStyle.bottomIds].includes(item.id));
+
+test('regenerating package inventory preserves authored imports and spreads without retaining stale package rows', () => {
+  const previous = `import type { OnboardedEntry } from './garment-onboarding';
+import { namedEntries } from './named-data';
+export const onboardedEntries: OnboardedEntry[] = [
+  ...namedEntries,
+  { garment: { id: 'old-package' }, compositions: {} }
+];`;
+  const result = generatedEntriesSource([{ garment: { id: 'new-package' }, compositions: {} }], previous);
+  assert.match(result, /import \{ namedEntries \} from '\.\/named-data';/);
+  assert.match(result, /\.\.\.namedEntries,/);
+  assert.match(result, /"id": "new-package"/);
+  assert.doesNotMatch(result, /old-package/);
+  assert.throws(() => generatedEntriesSource([], 'export const onboardedEntries = loadEntries();'),
+    /refusing to discard authored entries/);
+});
 
 test('Hoodie Fever closes the eight-request dependency set and agrees on all sixteen exact pairs', () => {
   const garments = hoodieRequests.map(value => value.garment);

@@ -1,0 +1,59 @@
+{
+  "requestStartedAt": "2026-12-23T00:04:35.608+05:30",
+  "garment": {
+    "opaque": {
+      "id": "naruto-jacket",
+      "path": "naruto-jacket.webp",
+      "width": 600,
+      "height": 800,
+      "sha256": "b64e83de851abcacaa90d4f2969694b34fbefb87632ad548cc8880a7f1d14a28",
+      "method": "Reference-conditioned generated garment-only jacket; aspect-preserving cutout, not the actual owned garment photograph.",
+      "source": "sources/naruto-product.png",
+      "sourceMasterSHA256": "edd8e052195f9143562ba637309474c52436642997a69c3ef640ed6033b71b50",
+      "outputPlacement": {
+        "left": 60,
+        "top": 140,
+        "width": 480,
+        "height": 520
+      }
+    },
+    "transparent": {
+      "id": "naruto-jacket",
+      "path": "naruto-jacket.webp",
+      "width": 600,
+      "height": 800,
+      "sha256": "18f24a4194141988c6b154d489e72eea75cff9039d3536d68c7db1e443b51f78",
+      "method": "Reference-conditioned generated garment-only jacket; aspect-preserving cutout, not the actual owned garment photograph.",
+      "opaqueSourceSHA256": "b64e83de851abcacaa90d4f2969694b34fbefb87632ad548cc8880a7f1d14a28"
+    }
+  },
+  "outlined": {
+    "id": "naruto-jacket",
+    "path": "naruto-jacket.webp",
+    "width": 600,
+    "height": 800,
+    "sha256": "14071a5dceeb50c0b39ae1ad8ae98a7d74f309503d6b03e9f82c063bd7a2c679",
+    "source": "../transparent/naruto-jacket.webp",
+    "sourceSHA256": "18f24a4194141988c6b154d489e72eea75cff9039d3536d68c7db1e443b51f78"
+  },
+  "base": {
+    "family": "cosplay-naruto-untucked",
+    "photo": "editorial/cosplay-templates/naruto.webp",
+    "sha256": "56c3ff4c7511746f54f634f0252c1c6c4a81929e7b0a434061ecf00173a1ee27",
+    "masks": {},
+    "fixedPhotograph": true,
+    "limits": "ONE UNCHANGED NARUTO PHOTOGRAPH / Owner-directed exception: selecting either owned black cargo item never recolours or changes this image. Corrected crossed two-finger hand sign and foreground smoke are retained exactly. The pictured gathered-cuff joggers are not the straight cargo jeans' actual geometry; selected product boards show the chosen garment. Jacket fabric, details, dyes and personal fit remain approximate. Closed zipped jacket, free hem, no visible inner. Smoke and shoes are display styling, not inventory. Not a new dedicated exact-outfit editorial or actual-wear evidence.",
+    "nativeDimensions": [
+      1086,
+      1448
+    ],
+    "nativeMasterSHA256": "b854f84c554e59955f5c07456210c694aca40250b6c6b8c7398c3be582b8521a"
+  },
+  "ownerCorrections": [
+    "The original hand seal was rejected. Cross both extended index/middle-finger pairs like the replacement drawing.",
+    "Smoke must visibly pass between camera and model, not remain only behind or at frame edges.",
+    "For Naruto only, select existing black cargo items without changing the photograph; no separate image variants."
+  ],
+  "scope": "One generated garment-only product, one unchanged shared fictional-adult photographic preview, two selectable black cargos; zero new exact-outfit editorials or personal ratings.",
+  "poseUniqueness": "Paused by owner; not checked."
+}

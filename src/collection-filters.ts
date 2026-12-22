@@ -30,6 +30,7 @@ export function garmentCollectionType(garment: Garment): CollectionType {
     case 'hoodie': return 'hoodies';
     case 'sweatshirt': return 'sweatshirts';
     case 'shacket': return 'shackets';
+    case 'jacket': return 'jackets';
     case 'short-sleeve': return 'oversized-half-sleeves';
     case 'long-sleeve': return garment.neckline === 'henley' ? 'henley'
       : garment.texture === 'vertical-rib' ? 'ribbed-full-sleeves' : 'oversized-full-sleeves';

@@ -1,0 +1,42 @@
+# Naruto jacket / one unchanged photograph
+
+Status: IN_PROGRESS
+Milestone:55 owned garments/1591 exact keys; corrected crossed two-finger sign and foreground smoke. Both existing black cargo choices share one unchanged photograph. Complete scoped local qualification passed; source/trigger/public follow-up separate.
+Dependencies: Existing Cosplay family, owned black cargos, photographic preview routing and product outlines
+Purpose: Add the owner's orange-and-black zip jacket without inventing inner garments or multiplying photographs.
+Tasks:
+- [x] Preserve54 old garments/1589 exact private keys/full authored reviews against the before-snapshot.
+- [x] Add a real jacket model/category and two exact black cargo recipes; retain all earlier costume restrictions.
+- [x] Produce and inspect garment-only product editions and the corrected full-body photograph.
+- [x] Replace the rejected hand sign using the supplied crossed two-finger drawing; move visible smoke in front of the model.
+- [x] Implement the owner's Naruto-only exception: both black cargo selections reuse the identical photograph with no recolouring masks.
+- [x] Integrate Styles, Collection, selected pieces, Compare, boards, private records, authored assessments and both exports.
+- [x] Preserve separately authored inventory imports/spreads when a later automatic garment package regenerates its ledger rows; reject unknown source structure instead of discarding it.
+- [x] Qualify the isolated compiled candidate, exact-ID, inventory, environment and private tools journeys.
+- [x] Maintain book, newest-first story journal, tracking and private receipt.
+- [ ] Publish qualified source and record its exact deployment trigger.
+Acceptance criteria:
+- One Naruto card and one photograph; black cargo jeans and black cargo joggers remain separately selectable, rated and exported.
+- Initial black/charcoal scope is superseded by the owner's later black-cargo-only edit. No new bottoms, orange trousers, dummy inner, hood, shacket layering or invented accessories.
+- Closed black/orange jacket with full sleeves, black collar/cuffs/waistband/central zip, diagonal black pockets and sleeve emblem. Rear red spiral is not moved to the chest.
+- Crossed extended index/middle-finger pairs follow the replacement drawing. Dense rear smoke plus visible vapour between model and camera; face, hands and complete shoes readable.
+- The entire actual rendered RGBA output equals the shared source for both black cargo selections. Product boards still show the actual chosen bottom; retained jogger geometry is disclosed.
+-55 garments/1591 private keys,46 Cosplay sets/six named cards;54 earlier records/1589 full reviews unchanged. No new exact-outfit editorial, personal stars or verified-uniqueness claim.
+- Existing five-second test deadlines, assertions, browser coverage and retry policy remain unchanged. Agent review, owner acceptance, source publication, deployment trigger and public verification stay separate.
+Completion evidence:
+- Request starts2026-12-23T00:04:35.608+05:30. Native product1141x1379 and corrected model1086x1448 retained privately; first model image explicitly rejected for hand seal and insufficient foreground smoke.
+- Actual generated correction and four-panel product/fixed-photo contact reviewed. No historical pose sheet or visual/numerical uniqueness check.
+- Vite SSR comparison: all54 old records,1589 exact keys and1589 complete fashionReview objects unchanged; new total55/1591.
+- Initial domain137pass/2failed exposes a stale all-outerwear-is-shacket test and missing untucked-family suffix; corrected without changing allowed sets.
+- First complete isolated lane builds, then136pass/3timeout at unchanged5000ms during concurrent domain workers; later browser stages correctly not run. Bound domain workers to two rather than inflate deadlines or hide failures; qualification remained pending at that checkpoint.
+- Final complete isolated run2026-12-22T19-03-51-434Z passes build139 domains/environment1/garment9/tools1 in187.751s, with unchanged input fingerprint4498e40641e864e2f32720d413cfc63d9b186c15eb0a84f6e40520662f371672. Fixed-photo browser case compares every source RGBA channel and both PNGs: zero differences. Its actual rendered image is inspected for garment/hand/smoke/framing, not uniqueness.
+- Local completion2026-12-23T00:36:59.185+05:30,1943.577s from actual request. Five focused cases pass first; anchored browser grep finds no tests and is not counted. Earlier failures remain part of elapsed time.
+- Workstream109 is actual issue108/Project22 In Progress, verified with backlink; bookS159 and journalv140/160 scenes maintain159 predecessor scene/source/coverage objects and historical frozen editions.
+- Seven affected pre-existing Cosplay/Raimon journeys pass separately against the same compiled candidate.35 image/package/workflow and three actual tracking guards pass. Root/candidate comparison1099 identical files/13 pre-existing EOL-only files, zero unexplained differences; no whole-tree fingerprint equality claim.
+- Final source review finds the pre-existing package writer discarded manually authored inventory imports/spreads, including this new jacket. Parse/preserve those authored groups and replace only package rows; add a focused regression without broadening Actions construction admission. New script/test bytes require a fresh complete qualification rather than reusing the previous fingerprint.
+- Final changed-input qualification2026-12-22T19-16-12-812Z passes build139 domains/environment1/garment9/tools1 in218.274s, input4bd23696fd1cdbfd9f202a275c7d9addac4026cbcc814227ce01fb0c605dd462. Finish2026-12-23T00:49:51.081+05:30,2715.473s from actual request including late integration rework. All36 final image/package/publication/workflow guards pass; earlier three tracking guards and seven unaffected existing browser journeys retained.
+- Technical book/source register and living journal are maintained separately from existing frozen PDFs, which are not newly rendered or reviewed.
+Completion log:
+- 2026-12-23 - Owner supplies jacket and crouch, corrects the finger seal and foreground smoke, then chooses one unchanged photograph across black cargo items. No questions or unsupported garments added.
+
+GitHub issue: https://github.com/Zanark/Valet-de-chambre/issues/108

@@ -345,5 +345,13 @@
       "bottom": "editorial/cosplay-templates/goenji-shuuya-bottom.png"
     },
     "limits": "REUSABLE FIRE TORNADO PREVIEW / Fixed yellow/blue jersey and unmasked face, limbs, shoes, football, fire and grass retained. Baggy gathered-cuff cargo-jogger geometry remains even for denim selections; selected product boards show the actual reference. Fabric, chest artwork, pockets, dye and fit approximate. Standalone untucked jersey, no inner. Football, fire and shoes are display props, not inventory. Not a new dedicated exact-outfit editorial or actual-wear evidence."
+  },
+  "cosplay-naruto": {
+    "family": "cosplay-naruto-untucked",
+    "photo": "editorial/cosplay-templates/naruto.webp",
+    "sha256": "56c3ff4c7511746f54f634f0252c1c6c4a81929e7b0a434061ecf00173a1ee27",
+    "masks": {},
+    "fixedPhotograph": true,
+    "limits": "ONE UNCHANGED NARUTO PHOTOGRAPH / Owner-directed exception: selecting either owned black cargo item never recolours or changes this image. Corrected crossed two-finger hand sign and foreground smoke are retained exactly. The pictured gathered-cuff joggers are not the straight cargo jeans' actual geometry; selected product boards show the chosen garment. Jacket fabric, details, dyes and personal fit remain approximate. Closed zipped jacket, free hem, no visible inner. Smoke and shoes are display styling, not inventory. Not a new dedicated exact-outfit editorial or actual-wear evidence."
   }
 }

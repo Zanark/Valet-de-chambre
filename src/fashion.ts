@@ -2,8 +2,7 @@ import { getGarment, hoodieBottoms, hoodieTops, outfitMode, outfitUsesReference,
 import hoodieStyle from './hoodie-style.json' with { type: 'json' };
 import cosplayStyle from './cosplay-style.json' with { type: 'json' };
 import { cosplayGarmentIds, cosplayLookFor } from './cosplay-data';
-import raimonStyle from './raimon-style.json' with { type: 'json' };
-import { isRaimonOutfit } from './raimon-data';
+import { standaloneCosplayFor, standaloneCosplayLooks } from './standalone-cosplay';
 
 export type GalleryOuter = 'charcoal' | 'light-olive' | 'cloud-white' | 'warm-sand' | 'navy-blue' | `owned-${string}`;
 export type TrouserKind = 'cargo' | 'jeans' | 'cargo-jogger';
@@ -30,7 +29,7 @@ export function halfSleeveColours() {
 }
 
 function shirtsFor(outfit: Outfit) {
-  if (isRaimonOutfit(outfit)) return [getGarment(raimonStyle.garmentId)];
+  if (standaloneCosplayFor(outfit.topId)) return [getGarment(outfit.topId)];
   const cosplay = cosplayLookFor(outfit.outerId);
   if (cosplay) return cosplay.innerIds.map(getGarment);
   if (outfit.outerId) return shacketInners();
@@ -126,20 +125,21 @@ export const fashionDirections: FashionDirection[] = [
     ],
   })),
   { id: 'cosplay', name: 'Cosplay',
-    note: `Five named costumes, only their specified owned pieces, always untucked. The original four use full sleeves under oversized half sleeves; no charcoal inner for Classic or Omniverse. Albedo also admits the owner-requested charcoal cargo jeans. ${raimonStyle.note} Reusable fictional-model previews are not new dedicated editorials, personal fit or actual-wear evidence. Omnitrix devices are props, not inventory.`,
+    note: `Six named costumes, only their specified owned pieces, always untucked. The original four use full sleeves under oversized half sleeves; no charcoal inner for Classic or Omniverse. Albedo also admits the owner-requested charcoal cargo jeans. ${standaloneCosplayLooks.map(look => look.note).join(' ')} Reusable fictional-model previews are not new dedicated editorials, personal fit or actual-wear evidence. Omnitrix devices are props, not inventory.`,
     overviewOutfit: { topId: 'black-henley', outerId: 'ben-ten-classic-half-sleeve', bottomId: 'green-cargo-joggers' },
     overviewArt: { name: 'styles/cosplay-classic-omnitrix', alt: 'Cosplay reusable style preview: fictional adult Indian male in a dynamic forward lunge, presenting a realistic green-dial Omnitrix prop on his left wrist. Cream and black Ben 10 Classic oversized half sleeve untucked over black full sleeves and olive-green cargo joggers. Full face and shoes visible. Omnitrix and shoes are not owned inventory; this is a shared style template, not an exact-outfit editorial or personal likeness.' },
     variants: [...cosplayStyle.looks.map(look => ({ id: look.id, name: look.name,
       outfit: { topId: look.defaultInnerId, outerId: look.outerId, bottomId: look.defaultBottomId } })),
-      { id: raimonStyle.id, name: raimonStyle.name,
-        outfit: { topId: raimonStyle.garmentId, bottomId: raimonStyle.defaultBottomId } }],
+      ...standaloneCosplayLooks.map(look => ({ id: look.id, name: look.name,
+        outfit: { topId: look.garmentId, bottomId: look.defaultBottomId } }))],
   },
 ];
 
 export function fashionOutfit(variant: FashionVariant, untucked: boolean, outer: GalleryOuter = 'charcoal', bottomId = variant.outfit.bottomId, shirtId?: string): Outfit {
-  if (isRaimonOutfit(variant.outfit)) {
+  const standalone = standaloneCosplayFor(variant.outfit.topId);
+  if (standalone) {
     const outfit = { ...variant.outfit, topId: shirtId ?? variant.outfit.topId, bottomId };
-    if (!isRaimonOutfit(outfit) || !validOutfit(outfit)) throw new Error('Choose the standalone untucked Raimon jersey and an allowed owned bottom.');
+    if (outfit.topId !== standalone.garmentId || !validOutfit(outfit)) throw new Error(`Choose the standalone untucked ${standalone.name} and an allowed owned bottom.`);
     return outfit;
   }
   if (cosplayLookFor(variant.outfit.outerId)) {

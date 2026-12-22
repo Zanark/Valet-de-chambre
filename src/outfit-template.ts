@@ -7,9 +7,9 @@ import { checkedColour, checkedPattern } from './checked-pattern';
 import shacketStyle from './shacket-style.json' with { type: 'json' };
 import sweatshirtStyle from './sweatshirt-style.json' with { type: 'json' };
 import { cosplayLookFor } from './cosplay-data';
-import raimonStyle from './raimon-style.json' with { type: 'json' };
+import { standaloneCosplayFor } from './standalone-cosplay';
 
-type PhotoBase = { family: string; photo: string; sha256: string; masks: { top?: string; outer?: string; bottom: string }; smoothHenleyTopMask?: string; limits: string };
+type PhotoBase = { family: string; photo: string; sha256: string; masks: { top?: string; outer?: string; bottom?: string }; fixedPhotograph?: boolean; smoothHenleyTopMask?: string; limits: string };
 type PreparedBase = { pixels: ImageData; masks: { role: 'top' | 'outer' | 'bottom'; pixels: Uint8ClampedArray; reference: number }[] };
 const templates: Record<string, PhotoBase> = registeredTemplates;
 const variants = new Map(outfitCatalogue().flatMap(group => group.variants.map(variant => [variant.key, variant] as const)));
@@ -20,12 +20,13 @@ const srgb = (value: number): number => Math.round(255 * (value <= .0031308 ? 12
 export function photoTemplateFor(recipe: OutfitVariant): PhotoBase {
   const top = getGarment(recipe.garmentIds[0]);
   const bottom = getGarment(recipe.garmentIds[recipe.garmentIds.length - 1]);
-  if (top.id === raimonStyle.garmentId) {
-    if (recipe.garmentIds.length !== 2 || recipe.hem !== 'untucked' || !raimonStyle.bottomIds.includes(bottom.id)) {
-      throw new Error('Raimon previews require the standalone untucked jersey and an allowed owned bottom.');
+  const standalone = standaloneCosplayFor(top.id);
+  if (standalone) {
+    if (recipe.garmentIds.length !== 2 || recipe.hem !== 'untucked' || !standalone.bottomIds.includes(bottom.id)) {
+      throw new Error(`${standalone.name} previews require the standalone untucked piece and an allowed owned bottom.`);
     }
-    const base = templates[`cosplay-${raimonStyle.id}`];
-    if (!base) throw new Error('No registered photographic Fire Tornado base for Raimon.');
+    const base = templates[`cosplay-${standalone.id}`];
+    if (!base) throw new Error(`No registered photographic base for ${standalone.name}.`);
     return base;
   }
   const cosplay = recipe.garmentIds.length === 3 ? cosplayLookFor(recipe.garmentIds[1]) : undefined;
@@ -79,7 +80,7 @@ export function outfitQuickLook(recipe: OutfitVariant): string {
 export function outfitTemplate(recipe: OutfitVariant): string {
   const base = photoTemplateFor(recipe);
   return `<span class="outfit-template" data-template-key="${recipe.key}" data-template-family="${base.family}" data-template-photo="${base.photo}">
-    <canvas width="600" height="800" role="img" aria-label="Recoloured photographic template: ${recipe.garments.map(garment => garment.name).join(' + ')}. Reused fictional model, approximate colours and base fabric, not exact fit." aria-description="${base.limits.replace(/&/g, '&amp;').replace(/"/g, '&quot;')}">Photographic outfit colour preview.</canvas>
+    <canvas width="600" height="800" role="img" aria-label="${base.fixedPhotograph ? 'Unchanged shared photograph' : 'Recoloured photographic template'}: ${recipe.garments.map(garment => garment.name).join(' + ')}. Reused fictional model, approximate colours and base fabric, not exact fit." aria-description="${base.limits.replace(/&/g, '&amp;').replace(/"/g, '&quot;')}">Photographic outfit preview.</canvas>
     <span class="template-error" role="status" hidden>Photographic preview unavailable. The garment photographs and names remain available.</span>
   </span>`;
 }
@@ -102,6 +103,9 @@ const luminance = (data: Uint8ClampedArray, offset: number): number =>
   linear(data[offset] / 255) * .2126 + linear(data[offset + 1] / 255) * .7152 + linear(data[offset + 2] / 255) * .0722;
 
 async function prepare(base: PhotoBase): Promise<PreparedBase> {
+  if (base.fixedPhotograph ? Object.keys(base.masks).length !== 0 : !base.masks.bottom) {
+    throw new Error('Fixed photographs require no recolouring masks; colour templates require a bottom mask.');
+  }
   const photo = await pixels(base.photo);
   const roles = ['top', 'outer', 'bottom'] as const;
   const masks = await Promise.all(roles.filter(role => base.masks[role]).map(async role => {

@@ -425,6 +425,17 @@
       "references": [],
       "promptSummary": "Reference-conditioned yellow/blue collared Raimon football jersey, front, garment only.",
       "provenance": "Generated public-safe garment-only approximation; supplied retail references stay private."
+    },
+    {
+      "path": "sources/naruto-product.png",
+      "sha256": "edd8e052195f9143562ba637309474c52436642997a69c3ef640ed6033b71b50",
+      "width": 1141,
+      "height": 1379,
+      "tool": "image_generation",
+      "imageId": "sha256:edd8e052195f9143562ba637309474c52436642997a69c3ef640ed6033b71b50",
+      "references": [],
+      "promptSummary": "Face-free reference-conditioned orange/black closed zip bomber jacket, garment only; no front red spiral.",
+      "provenance": "Generated public-safe product approximation; original retail references remain private."
     }
   ],
   "garments": [
@@ -1214,6 +1225,22 @@
         "top": 116,
         "width": 480,
         "height": 567
+      }
+    },
+    {
+      "id": "naruto-jacket",
+      "path": "naruto-jacket.webp",
+      "width": 600,
+      "height": 800,
+      "sha256": "b64e83de851abcacaa90d4f2969694b34fbefb87632ad548cc8880a7f1d14a28",
+      "method": "Reference-conditioned generated garment-only jacket; aspect-preserving cutout, not the actual owned garment photograph.",
+      "source": "sources/naruto-product.png",
+      "sourceMasterSHA256": "edd8e052195f9143562ba637309474c52436642997a69c3ef640ed6033b71b50",
+      "outputPlacement": {
+        "left": 60,
+        "top": 140,
+        "width": 480,
+        "height": 520
       }
     }
   ],

@@ -4,7 +4,7 @@ import { getGarment, wardrobe } from '../src/wardrobe';
 
 describe('Collection browsing categories', () => {
   it('groups actual shackets with Tops without changing their outerwear identity', () => {
-    for (const outer of wardrobe.filter(item => item.category === 'outerwear')) {
+    for (const outer of wardrobe.filter(item => item.category === 'outerwear' && item.model === 'shacket')) {
       expect(matchesCollection(outer, 'top', 'shackets')).toBe(true);
       expect(matchesCollection(outer, 'bottom', 'all')).toBe(false);
       expect(outer.category).toBe('outerwear');
@@ -12,6 +12,8 @@ describe('Collection browsing categories', () => {
     expect(garmentCollectionType(getGarment('white-tee'))).toBe('oversized-full-sleeves');
     expect(garmentCollectionType(getGarment('grey-ribbed'))).toBe('ribbed-full-sleeves');
     expect(garmentCollectionType(getGarment('brown-waffle'))).toBe('henley');
+    expect(matchesCollection(getGarment('naruto-jacket'), 'top', 'cosplay')).toBe(true);
+    expect(matchesCollection(getGarment('naruto-jacket'), 'top', 'shackets')).toBe(false);
   });
   it('uses the owner-confirmed cargo denim and separate straight-fit denim without inventing jogger cuffs', () => {
     for (const id of ['black-cargos', 'deep-charcoal-cargos', 'olive-cargos']) {

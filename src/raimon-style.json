@@ -3,6 +3,11 @@
   "name": "Goenji Shuuya / Raimon Jersey",
   "garmentId": "raimon-jersey",
   "defaultBottomId": "black-cargo-joggers",
+  "label": "Standalone Raimon jersey, untucked",
+  "styling": "Standalone Raimon jersey, untucked only; no full-sleeve inner",
+  "description": "Raimon jersey alone, untucked. Fire Tornado preview retains baggy cargo-jogger legs and pockets, including for denim selections; see selected garment references. Football, fire and shoes are display props, not inventory.",
+  "previewNote": "Reused Fire Tornado pose; baggy jogger cut retained even for denim. Selected garment references show the actual construction.",
+  "scoreScope": "standalone yellow-and-blue Raimon jersey and selected owned bottoms, without an inner layer",
   "bottomIds": [
     "blue-jeans", "black-cargos", "deep-charcoal-cargos", "olive-cargos",
     "light-grey-jeans", "beige-cargo-joggers", "black-cargo-joggers",

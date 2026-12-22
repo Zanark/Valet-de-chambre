@@ -1,7 +1,7 @@
 import { outfitBoard, outfitBoardRecipes, type OutfitBoardRecipe } from './outfit-boards';
 import { outfitCatalogue } from './outfit-catalogue';
 import { outfitQuickLook, renderOutfitTemplates } from './outfit-template';
-import raimonStyle from './raimon-style.json' with { type: 'json' };
+import { standaloneCosplayFor } from './standalone-cosplay';
 
 type Side = 'left' | 'right';
 
@@ -87,9 +87,10 @@ export class OutfitComparison {
     result.innerHTML = `<div class="compare-art">${model
       ? outfitQuickLook(recipe)
       : outfitBoard(recipe, this.photoFor)}</div>`;
-    this.root.querySelector<HTMLElement>(`#compare-${side}-copy`)!.innerHTML = `<p class="compare-kind">${editorial ? 'Model editorial / approximate fit' : model ? 'Recoloured model preview / approximate fabric and fit' : recipe.images ? 'Photographic garment board' : 'Garment board / model editorial not created'}</p>
+    const standalone = standaloneCosplayFor(recipe.garmentIds[0]);
+    this.root.querySelector<HTMLElement>(`#compare-${side}-copy`)!.innerHTML = `<p class="compare-kind">${editorial ? 'Model editorial / approximate fit' : model ? recipe.cosplayId === 'naruto' ? 'Unchanged shared photograph / approximate construction and fit' : 'Recoloured model preview / approximate fabric and fit' : recipe.images ? 'Photographic garment board' : 'Garment board / model editorial not created'}</p>
       <h4>${recipe.name ? `${recipe.name} / ` : ''}${recipe.garments.map(garment => garment.name).join(' + ')}</h4>
-      <p>${recipe.hem === null ? 'Inner tucked / outer untucked' : recipe.hem === 'tucked' ? 'Tucked styling' : 'Untucked styling'}</p>${recipe.cosplayId === raimonStyle.id ? `<p>${raimonStyle.note}</p>` : ''}`;
+      <p>${recipe.hem === null ? 'Inner tucked / outer untucked' : recipe.hem === 'tucked' ? 'Tucked styling' : 'Untucked styling'}</p>${standalone ? `<p>${standalone.note}</p>` : ''}`;
     renderOutfitTemplates(result);
   }
 }

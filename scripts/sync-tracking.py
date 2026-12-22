@@ -94,6 +94,7 @@ FILES.append("105_CLEAN_HOODIE_PRODUCTS.todo")
 FILES.append("106_PARALLEL_BROWSER_CI.todo")
 FILES.append("107_COSPLAY_STYLE.todo")
 FILES.append("108_RAIMON_COSPLAY.todo")
+FILES.append("109_NARUTO_COSPLAY.todo")
 
 
 def gh(*arguments):

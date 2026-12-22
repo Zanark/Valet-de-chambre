@@ -1,0 +1,13 @@
+{
+  "id": "naruto",
+  "name": "Naruto",
+  "garmentId": "naruto-jacket",
+  "defaultBottomId": "black-cargo-joggers",
+  "bottomIds": ["black-cargos", "black-cargo-joggers"],
+  "label": "Closed Naruto jacket, untucked",
+  "styling": "Closed zipped jacket, free hem; no visible inner or added outer",
+  "description": "Closed Naruto jacket with owned black cargos. One fixed photograph: changing black cargo jeans or black cargo joggers does not change or recolour the image. Crossed two-finger hand sign, rear smoke and visible foreground vapour. The pictured jogger construction is approximate; selected product references show the actual chosen bottoms. Smoke and shoes are display styling, not inventory.",
+  "previewNote": "One fixed Naruto photograph for both black cargo choices, unchanged and unrecoloured. Pictured jogger geometry is not the selected jeans' exact construction.",
+  "scoreScope": "closed orange-and-black Naruto jacket and selected black owned cargos, without an invented visible inner",
+  "note": "Owner correction: this costume uses one unchanged photograph, not separate image variants. Choose either existing black cargo jeans or black cargo joggers; no other bottom colour, added inner or open outer is supported in this edit. The jacket is zipped closed with a free hem. The photograph follows the supplied crouch and corrected crossed two-finger hand sign, with dense rear smoke and smoke visibly between camera and model. Pictured gathered jogger legs and pockets remain for either selected bottom; use product references for the actual chosen construction. Dyes, fabric, dimensions and personal fit are approximate. Smoke and shoes are display styling. Pose-uniqueness checks remain paused."
+}

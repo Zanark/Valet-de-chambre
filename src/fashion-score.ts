@@ -3,6 +3,7 @@ import { currentReviewRows, reviewBottomNotes, reviewBottomOrder, scoreEdition, 
 import { onboardedEntries } from './onboarded-garments.generated';
 import cargoDenim from './cargo-denim-style.json' with { type: 'json' };
 import { isRaimonOutfit } from './raimon-data';
+import naruto from './naruto-style.json' with { type: 'json' };
 
 export { scoreEdition, scoreRubric };
 
@@ -40,6 +41,7 @@ export function fashionReview(outfit: Outfit) {
     && authored?.version !== 'valet-fashion-v27-cargo-denim-correction'
     && authored?.version !== 'valet-fashion-v30-cosplay'
     && authored?.version !== 'valet-fashion-v31-raimon'
+    && authored?.version !== 'valet-fashion-v32-naruto'
     ? ' Owner correction, 22 December 2026: these bottoms are cargo jeans, not non-denim cargo trousers. Their existing component points and reasoning are the pre-correction snapshot, not recalibrated denim assessments. Older fabric wording is not the current garment fact; denim texture and drape require reassessment. Colour, utility-pocket identity and private ratings are retained; fibre, weight and personal fit remain unknown.'
     : '';
   return {
@@ -51,7 +53,9 @@ export function fashionReview(outfit: Outfit) {
       : cutCorrection ? 'Owned pairing / cut reassessment pending'
       : denimCorrection ? 'Owned pairing / denim reassessment pending'
       : outfit.outerId ? 'Owned layering / authored assessment' : 'Owned pairing / AI editorial',
-    scope: (withdrawn
+    scope: (outfit.topId === naruto.garmentId
+      ? 'Scores the described owned closed orange-and-black Naruto jacket and selected black cargos with a free hem. No visible inner is inferred. One unchanged shared photograph retains jogger construction even for cargo jeans; selected product references show the actual chosen garment. Not personal fit, exact fabric, footwear, smoke, the hand sign or the model.'
+      : withdrawn
       ? 'The earlier inferred olive reference was withdrawn. Separately confirmed olive garments have different identities. This metadata-led assessment describes the historical reference, not an owned outfit or current recommendation. Any short-sleeve outer has its own ownership status; no real fit is established.'
       : reference
       ? outer === 'light-olive'
