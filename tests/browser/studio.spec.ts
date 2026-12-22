@@ -839,9 +839,11 @@ for (const [index, viewport] of [
     expect(await gallery.evaluate(node => node.scrollTop)).toBeCloseTo(scrollBefore, 0);
     expect(await page.evaluate(() => [scrollX, scrollY])).toEqual([0, 0]);
     expect(await page.locator('.filters button').first().evaluate(node =>
-      Number.parseFloat(getComputedStyle(node).fontSize))).toBeGreaterThanOrEqual(14);
+      Number.parseFloat(getComputedStyle(node).fontSize))).toBe(12);
     expect(await page.locator('#search').evaluate(node =>
-      Number.parseFloat(getComputedStyle(node).fontSize))).toBeGreaterThanOrEqual(16);
+      Number.parseFloat(getComputedStyle(node).fontSize))).toBe(14);
+    expect((await page.locator('.filters button').first().boundingBox())!.height).toBeGreaterThanOrEqual(44);
+    expect((await page.locator('.wardrobe .search').boundingBox())!.height).toBeGreaterThanOrEqual(48);
   });
 }
 

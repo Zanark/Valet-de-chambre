@@ -2,6 +2,13 @@
 
 **A small engineering book about a photographic wardrobe on a static foundation.**
 
+Chapter5/S149 separates smaller lettering from smaller click targets. Exact
+Website51042759183 passes132 domains/156 browser cases before an obsolete
+Collection typography expectation fails. The repair preserves the owner's
+12px filters/14px search and independently checks44px/48px control heights.
+All55 unexecuted-tail cases pass11.9m; the replacement complete release
+remains separate.
+
 Chapter5/S146-S147 follows a changed comparison requirement: spend the whole
 workspace on two fixed complete pictures, move secondary controls into their
 own scrollports, and attach focus to the full search control. Its product

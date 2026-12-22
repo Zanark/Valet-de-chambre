@@ -5,7 +5,15 @@ It preserves the actual brief, attempts, failures, decisions and limits as a
 readable project story for later video-script research.
 
 Canonical editable input: [manuscript.json](manuscript.json).
-The current source is **v126-two-command-contracts**, with146 scenes.
+The current source is **v127-smaller-letters-same-controls**, with147 scenes.
+Exact Website51042759183/e206a60 passes132 domains and156 browser cases,
+then an obsolete14px/16px typography assertion contradicts the owner's
+smaller supporting fonts. The regression now checks12px/14px lettering
+independently of44px/48px control heights. TypeScript and all55 unexecuted-tail
+cases pass together11.9m; replacement complete/public release remains pending.
+All146 predecessors and frozen editions remain unchanged.
+
+The preceding source is **v126-two-command-contracts**, with146 scenes.
 Exact Website51041574193/09de663 fails130 domains/one5000ms timeout before
 browsers: two sequential Python contracts take5920ms together. Split refusal
 and read-only verification, each preserving all114 before/after hashes and

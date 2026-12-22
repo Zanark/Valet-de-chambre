@@ -3,12 +3,17 @@
   "title": "A wardrobe, not a shopping list",
   "subtitle": "From a fitting room to a single-screen wardrobe",
   "author": "Valet de chambre development notebook",
-  "edition": "v126-two-command-contracts",
+  "edition": "v127-smaller-letters-same-controls",
   "audience": "private-local",
   "displayOffset": "+05:30",
-  "cutoff": "2026-12-22T16:40:59.1491365+05:30",
-  "scopeNote": "Owner requests full-width Compare with both complete pictures always visible, aligned whole-search focus, clean brown joggers and much brighter pink. Two native products/six editions and all eight freshly recoloured pink previews inspected. Final isolated build/all131 domains/three pagination guards pass; responsive Compare and separate16-case shacket/sweatshirt invocation pass. Earlier54-pass interrupted run remains separate. Actual minimum-height/tiny-art, picker, stopped-preview, guessed-radius, inherited-height, mask and shared-index-lock failures remain. Website51029602247 fails117pass/1failure/93notrun; new public release pending. All143 older scenes and frozen editions unchanged.",
+  "cutoff": "2026-12-22T17:24:12.8853183+05:30",
+  "scopeNote": "Owner requests full-width always-visible Compare, aligned whole-search focus, clean brown and much brighter pink. Products/all eight fresh pink palettes reviewed. Exact Website51042759183/e206a60 passes132 domains then stops156pass/1failure/54notrun at superseded Collection font minima. Preserve smaller12px/14px lettering and independently assert44px/48px control heights. TypeScript and one complete55-case unexecuted-tail diagnostic pass11.9m; this is not a stitched full-suite pass. Replacement full hosted/public delivery pending. All146 predecessors and frozen editions unchanged.",
   "sources": [
+    {
+      "id": "smaller-letters-same-controls",
+      "path": "tests/browser/studio.spec.ts",
+      "description": "Exact Website51042759183/e206a60 passes132 domains then stops156 browser passes/one stale typography failure/54notrun. Preserve owner-requested12px filters/14px search and independently require44px/48px control targets. TypeScript/all55 unexecuted-tail cases pass in11.9m, separately from any complete hosted release."
+    },
     {
       "id": "two-command-contracts",
       "path": "tests/wardrobe.test.ts",
@@ -203,6 +208,12 @@
     {"id": "layered", "path": "docs/LAYERED-COLLECTION.md", "description": "Three owned textured tops, layered styling, actual source/mask attempts, capacity fixes, future casting and bounded qualification."}
   ],
   "coverage": [
+    {
+      "sourceId": "smaller-letters-same-controls",
+      "locator": "Six Collection scrolling/keyboard viewports and exact failed hosted typography assertions",
+      "entryIds": ["vdc-smaller-letters-same-controls"],
+      "note": "The owner's smaller-lettering correction supersedes the older font minima, not accessible control heights. Preserve the actual156-pass interruption; do not stitch focused results into a complete release."
+    },
     {
       "sourceId": "two-command-contracts",
       "locator": "Historical artwork command describe block, both independent process contracts",
@@ -459,6 +470,24 @@
     {"sourceId": "layered", "locator": "What changed; images and actual attempts; state and capacity; qualification; publication", "entryIds": ["vdc-layered-live", "vdc-layered-collection"], "note": "Include unknown new sizes, inner/outer ownership distinction, four actual generation calls, lost brown sleeves, dark chroma holes, corrected fixtures, enlarged private capacities, new model preference, local qualification and later exact-source publication. Preserve the earlier entry's uncertainty and distinguish owner acceptance."}
   ],
   "entries": [
+    {
+      "id": "vdc-smaller-letters-same-controls",
+      "when": "2026-12-22T17:24:12.8853183+05:30",
+      "heading": "Smaller letters, not smaller controls",
+      "paragraphs": [
+        "The next complete release made it past every domain check and one hundred fifty-six browser journeys. Then a Collection test asked for the older, larger lettering. That contradicted the owner's later request to reduce supporting fonts so the garments could have more room. Making the test green by enlarging the interface would have put the unwanted design back.",
+        "The correction keeps twelve-pixel filter labels and fourteen-pixel search text, but checks their controls separately: a filter must still provide a forty-four-pixel-high target, and the search field must remain forty-eight pixels high. The six scrolling journeys still visit every garment, inspect complete aligned labels and portrait frames, and exercise mouse and keyboard navigation. None of those promises needed to disappear with the older font sizes.",
+        "The failure also left fifty-four later cases unexecuted. Rather than pay for another long hosted attempt that might stop at its next obsolete assumption, the whole fifty-five-case tail ran locally as one diagnostic. All fifty-five passed in just under twelve minutes, including the seven-shape whole-interface audit, private-photo conflicts, storage failures and every sweatshirt palette/export route. This still did not turn the interrupted hosted run into a complete pass. The larger comparison and brighter clothes remained implemented and locally reviewed, not yet independently verified on the public website."
+      ],
+      "evidence": [
+        {"sourceId": "smaller-letters-same-controls", "locator": "Exact Website51042759183/e206a60:132 domains,156pass/1failure/54notrun. TypeScript and separate55-case tail pass11.9m. Checkpoint17:24:12.8853183IST, not the exact user-message time."}
+      ],
+      "capabilities": [
+        {"state": "implemented", "text": "Collection regression expectations follow the explicit smaller-font correction while checking independent control heights."},
+        {"state": "verified", "text": "All55 previously unexecuted functional cases pass together in11.9m; TypeScript passes."},
+        {"state": "limited", "text": "Replacement complete hosted release and actual public verification remain pending."}
+      ]
+    },
     {
       "id": "vdc-two-command-contracts",
       "when": "2026-12-22T16:40:59.1491365+05:30",

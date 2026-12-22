@@ -7,6 +7,24 @@ This release chapter connects build output, hosting and evidence. You should be
 able to release a small inventory change without publishing private references
 or mistaking a green local build for a public website.
 
+### Do not restore an obsolete design to satisfy its test
+
+The next complete Website invocation passes132 domains and156 browser cases,
+then asks Collection for the old14px filter and16px search lettering. The
+owner explicitly requested smaller supporting text; the current12px/14px
+roles are already covered by the focused Collection journey. Restoring the
+old type would undo that correction. Update the stale expectations and
+independently require44px filter targets and a48px search field. Small
+lettering and a small control are not the same requirement. [S149]
+
+**Changed-condition retry:** run every previously unexecuted functional case,
+not only the first failed viewport. That diagnostic can expose another stale
+assumption before another long hosted run. Its result remains separate from
+the failed full invocation; a replacement release must still pass all cases
+together before deployment. No retry, timeout increase or skipped gate follows.
+Here all55 tail cases pass together in11.9m, including every sweatshirt
+pixel/export route and the seven-shape whole-interface formatting audit.
+
 ### Keep a safety promise smaller than the process bundle
 
 Exact Website51041574193 fails before browser tests: a historical check starts
