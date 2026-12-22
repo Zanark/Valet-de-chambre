@@ -421,7 +421,7 @@ test('backing settings report blocked persistence rather than pretending the cho
   await expect(page.locator('#storage-notice')).toContainText('Changes work for this visit only');
 });
 
-test('clear garment corners show the viewport wallpaper through opaque cards while cloth and labels stay intact', async ({ page }) => {
+test('clear garment corners show the viewport wallpaper through opaque cards while cloth and labels stay intact @local-visual-audit', async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem('valet-wardrobe-v1', JSON.stringify({
     outfit: { topId: 'sand-tee', bottomId: 'black-cargos', layered: true },
     saved: [], theme: 'dark', surfaceStrength: 200, garmentTransparency: 100,
@@ -429,7 +429,7 @@ test('clear garment corners show the viewport wallpaper through opaque cards whi
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.setViewportSize({ width: 1440, height: 1100 });
   await page.goto('./'); await enter(page);
-  await page.locator('#search').fill('white oversized');
+  await page.locator('#search').fill('white oversized half sleeve');
   const frame = page.locator('#garments .garment-product');
   await expect(frame).toHaveCount(1);
   await frame.locator('img').evaluate((node: HTMLImageElement) => node.decode());

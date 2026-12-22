@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { click, enter, openOptions, openStyle, screen, setTheme, tool } from './viewport-helpers';
+import { boardCard, click, enter, openOptions, openStyle, screen, setTheme, tool } from './viewport-helpers';
 
 type Census = { surface: string; elements: number; controls: number; issues: string[] };
 
@@ -175,7 +175,7 @@ for (const size of [
           await capture(`${theme}/layered-board-dialog`);
           await page.locator('#board-close').click();
           await page.locator('#board-garment').selectOption('red-tee');
-          await page.locator('[data-open-board="red-tee--white-half-sleeve--black-cargos--layered"]').click();
+          await click(page, await boardCard(page, 'red-tee--white-half-sleeve--black-cargos--layered'));
           await page.locator('#board-use').click();
           await capture(`${theme}/unpictured-three-piece-selection`);
           await click(page, page.locator('#selection-clear'));

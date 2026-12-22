@@ -1,5 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
 import { fashionDirections } from '../../src/fashion';
+import { wardrobe } from '../../src/wardrobe';
+import { wardrobeCounts } from '../wardrobe-counts';
 import { readFile } from 'node:fs/promises';
 import { bounds, click, enter, openOptions, openStyle, screen, select, tool } from './viewport-helpers';
 import { restoreLegacyOutfit } from './private-fixtures';
@@ -262,20 +264,16 @@ test('confirmed charcoal half sleeves keep owned scores, ratings and preserved l
   expect(result.privateTools.diary[0].topId).toBe('charcoal-half-sleeve');
   expect(result.privateTools.diary[0].tuck).toBe('tucked');
   expect(result.privateTools.ratings).toEqual({ [legacyKey]: 2, [key]: 5, [tuckedKey!]: 1 });
-  expect(result.inventory.filter((item: { model: string }) => item.model === 'short-sleeve')).toEqual([
-    expect.objectContaining({ id: 'charcoal-half-sleeve', size: null }),
-    expect.objectContaining({ id: 'olive-half-sleeve', size: null }),
-    expect.objectContaining({ id: 'white-half-sleeve', size: null }),
-    expect.objectContaining({ id: 'sand-half-sleeve', size: null }),
-    expect.objectContaining({ id: 'navy-half-sleeve', size: null }),
-  ]);
+  expect(result.inventory.filter((item: { model: string }) => item.model === 'short-sleeve')).toEqual(
+    wardrobe.filter(item => item.model === 'short-sleeve').map(item =>
+      expect.objectContaining({ id: item.id, size: null })));
   const owned = result.outfitChoices.filter((look: { outfit: { topId: string } }) => look.outfit.topId === 'charcoal-half-sleeve');
-  expect(owned).toHaveLength(10);
+  expect(owned).toHaveLength(wardrobeCounts.ordinaryBottoms * 2);
   const reviewed = owned.filter((look: { outfit: { bottomId: string } }) => ['black-cargos', 'blue-jeans'].includes(look.outfit.bottomId));
   expect(reviewed).toHaveLength(4);
   expect(reviewed.every((look: { mode: string; fashionAssessment: { reference: boolean } }) =>
     look.mode === 'short' && !look.fashionAssessment.reference)).toBe(true);
-  expect(owned.filter((look: { artworkAvailable: boolean }) => !look.artworkAvailable)).toHaveLength(6);
+  expect(owned.filter((look: { artworkAvailable: boolean }) => !look.artworkAvailable)).toHaveLength(wardrobeCounts.ordinaryBottoms * 2 - 4);
   expect(owned.filter((look: { artworkAvailable: boolean }) => !look.artworkAvailable)
     .every((look: { fashionAssessment: { reference: boolean } }) => look.fashionAssessment?.reference === false)).toBe(true);
   await page.getByRole('button', { name: 'Close export', exact: true }).click();

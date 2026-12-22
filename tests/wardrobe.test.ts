@@ -305,8 +305,8 @@ describe('smooth navy half-sleeve onboarding', () => {
     const exported = preferenceExport({ preferences, privateData: restored, session: {}, storageWarnings: [] });
     expect(exported.preferences.saved).toEqual(preferences.saved);
     expect(exported.privateTools.ratings).toEqual(restored.ratings);
-    expect(exported.imageCoverage.combinations.filter(item => item.garmentIds.includes('navy-half-sleeve'))).toHaveLength(wardrobeCounts.unrestrictedOuterGroups + 5);
-    expect(exported.outfitChoices.filter(choice => outfitGarmentIds(choice.outfit).includes('navy-half-sleeve'))).toHaveLength(wardrobeCounts.unrestrictedOuterGroups + 5);
+    expect(exported.imageCoverage.combinations.filter(item => item.garmentIds.includes('navy-half-sleeve'))).toHaveLength(wardrobeCounts.unrestrictedOuterLooks);
+    expect(exported.outfitChoices.filter(choice => outfitGarmentIds(choice.outfit).includes('navy-half-sleeve'))).toHaveLength(wardrobeCounts.unrestrictedOuterLooks);
   });
 });
 

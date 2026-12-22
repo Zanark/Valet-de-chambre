@@ -56,6 +56,19 @@ export async function openStyle(page: Page, id: string): Promise<Locator> {
   if (!await family.evaluate(element => (element as HTMLDetailsElement).open)) await summary.click();
   return family;
 }
+export async function boardCard(page: Page, key: string): Promise<Locator> {
+  const card = page.locator(`[data-open-board="${key}"]`);
+  if (!await card.count()) {
+    const pager = page.locator('#boards-page');
+    const pages = await pager.locator('option').evaluateAll(options => options.map(option => option.getAttribute('value')!));
+    for (const value of pages) {
+      await pager.selectOption(value);
+      if (await card.count()) break;
+    }
+  }
+  await expect(card).toHaveCount(1);
+  return card;
+}
 export async function openOptions(page: Page): Promise<void> {
   const toggle = page.getByRole('button', { name: /^(Open|Close) options menu$/ });
   if (await toggle.getAttribute('aria-expanded') !== 'true') await toggle.click();
@@ -95,7 +108,8 @@ export async function bounds(page: Page): Promise<void> {
       const box = root.getBoundingClientRect();
       const workspace = root.closest<HTMLElement>('.editorial-ui .issue-shell main');
       const scrolls = workspace && getComputedStyle(workspace).overflowY === 'auto'
-        && workspace.scrollHeight > workspace.clientHeight;
+        && (workspace.scrollHeight > workspace.clientHeight
+          || root.matches('.workspace[data-panel="wardrobe"]'));
       if (scrolls) {
         const host = workspace.getBoundingClientRect();
         if (host.top < -1 || host.bottom > innerHeight + 1) return 'scrolling workspace: outside viewport';

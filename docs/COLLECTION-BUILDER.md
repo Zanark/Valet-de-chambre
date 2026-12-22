@@ -10,13 +10,25 @@ with Enter and verifies that the selection is empty. The bounds helper accepts
 that Collection's vertical overflow only when an actual native-scrolling
 ancestor remains within the viewport; horizontal overflow and unrelated panels
 remain checked. Three actual-public desktop journeys pass without a runtime CSS
-change. The separate charter for local wallpaper/material audits is unchanged.
+change. The subsequent complete rehearsal also finds a real sizing dependency:
+the adjacent preview's newly selected pieces can enlarge the shared grid row,
+resize the garment gallery and jump its scroll position. Collection-only
+`contain: size` on that preview keeps its content from setting the collection
+track's intrinsic size; The Look's separate layout is unchanged. Six production
+viewport journeys retain all42 cards,3:4 images, complete labels, native
+wheel/keyboard scrolling and the exact focused card/scroll position on selection.
 
 The current charcoal-half-sleeve look rail also outgrew its historical65
 expectation. Its independent count is six ordinary bottoms times seventeen
 long-sleeve layers plus two standalone hems:114. Hoodies and cargo joggers do not
 silently become partners in this unrestricted layer family. See
 [the release worked example](book/05-delivery/chapter.md#a-clothing-deployment-is-not-the-whole-website-release-gate).
+
+Complete board groups are not the same count: standalone tucked/untucked looks
+share a group, so the same outer has `6 * (17 + 1) = 108` groups. Browser checks
+keep those units separate. Exact recipe journeys search the real board-page
+options under their existing filters instead of assuming a recipe still lies
+on page zero or one after another garment is added.
 
 ## 22 December: browse by garment type, without a scrolling tab strip
 

@@ -560,6 +560,7 @@
 .editorial-ui .workspace[data-panel=wardrobe] { grid-template-rows: auto minmax(min-content, 1fr); }
 .editorial-ui .workspace[data-panel=wardrobe] > .wardrobe { min-height: min-content; height: auto; }
 .editorial-ui .workspace[data-panel=wardrobe] #garments { height: 260px; min-height: 260px; flex-basis: 260px; }
+.editorial-ui .workspace[data-panel=wardrobe] .outfit-desk { contain: size; }
 .editorial-ui .combine-outer-control {
   display: grid;
   flex: 0 0 100%;

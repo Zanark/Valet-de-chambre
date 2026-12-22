@@ -6,7 +6,10 @@ Chapter5/S134 follows an explicit return to hosted/public verification:
 the successful clothing deployment does not qualify every older Website
 journey. Its worked114-look count, native-scroll/keyboard-control correction,
 construction-boundary retry and explained prediction distinguish an obsolete
-assertion from a runtime failure. Functional release checks remain enabled;
+assertion from a runtime failure. Current group-versus-look units, exact-card
+pagination and the real preview-to-Collection sizing feedback extend that
+distinction; four wallpaper/cosmetic audits remain local-only under the owner's
+explicit release policy. Functional release checks remain enabled;
 frozen editions are not renewed by the living source update.
 
 Chapter5/S133 follows the first added ordinary bottom: cargo construction

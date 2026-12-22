@@ -17,6 +17,9 @@ test('website releases exclude explicit local visual audits and retain the other
   assert.match(glass, /Math\.max\(\.\.\.adjacent\)\)\.toBeLessThan\(12\)/);
   assert.match(glass, /tag: \['@onboarding-environment', '@local-visual-audit'\]/);
   assert.match(glass, /same material without extra opaque frames', \{ tag: '@local-visual-audit' \}/);
+  const editorial = readFileSync(new URL('./browser/editorial-ui.spec.ts', import.meta.url), 'utf8');
+  assert.match(editorial, /clear garment corners show the viewport wallpaper through opaque cards while cloth and labels stay intact @local-visual-audit/);
+  assert.match(editorial, /wallpaper\[point\]!\[channel\]!\)\)\.toBeLessThanOrEqual\(3\)/);
   const scripts = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8')).scripts;
   assert.equal(scripts['test:e2e'], 'playwright test --max-failures=1');
   assert.equal(scripts['test:visual'], 'playwright test --max-failures=1 --grep @local-visual-audit');

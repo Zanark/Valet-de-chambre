@@ -1,7 +1,7 @@
 import { expect, test, type Locator, type Page } from '@playwright/test';
 import { wardrobeCounts } from '../wardrobe-counts';
 import { readFile } from 'node:fs/promises';
-import { bounds, click, enter, select, setTheme } from './viewport-helpers';
+import { boardCard, bounds, click, enter, select, setTheme } from './viewport-helpers';
 
 const layer = 'lilac-tee--charcoal-half-sleeve--light-grey-jeans--layered';
 
@@ -9,7 +9,7 @@ async function openLayer(page: Page): Promise<void> {
   await page.getByRole('button', { name: 'All outfits', exact: true }).click();
   await page.locator('#board-garment').selectOption('lilac-tee');
   await page.locator('#board-mode').selectOption('layered');
-  await click(page, page.locator(`[data-open-board="${layer}"]`));
+  await click(page, await boardCard(page, layer));
 }
 async function request(page: Page, button: Locator) {
   const pending = page.waitForEvent('download');
@@ -27,7 +27,7 @@ test('garment exploration starts empty, populates The Pieces and cannot survive 
   await page.locator('#looks-garment').selectOption('charcoal-half-sleeve');
   await expect(page.locator('#selected-look [data-selected-piece]')).toHaveCount(1);
   await expect(page.locator('#selected-look [data-selected-piece="charcoal-half-sleeve"]')).toHaveCount(1);
-  await expect(page.locator('[data-garment-look]')).toHaveCount(wardrobeCounts.charcoalHalfSleeveLooks);
+  await expect(page.locator('[data-garment-look]')).toHaveCount(wardrobeCounts.unrestrictedOuterLooks);
   await page.locator('#looks-garment').selectOption('');
   await expect(page.locator('[data-garment-look]')).toHaveCount(0);
   await expect(page.locator('#selected-look [data-selected-piece]')).toHaveCount(1);
@@ -71,7 +71,7 @@ test('the reusable layer photo recolours masked sleeves, outer and trousers with
   await expect(template).toContainText('RECOLOURED PHOTO');
   await page.locator('#board-close').click();
   await page.locator('#board-mode').selectOption('long');
-  await click(page, page.locator('[data-open-board="lilac-tee--light-grey-jeans--tucked"]'));
+  await click(page, await boardCard(page, 'lilac-tee--light-grey-jeans--tucked'));
   const tucked = await page.locator('#board-detail [data-template-key]').getAttribute('data-template-photo');
   await page.locator('#board-variant').selectOption('lilac-tee--light-grey-jeans--untucked');
   await expect(page.locator('#board-detail [data-template-key]')).toHaveAttribute('data-template-ready', 'true');
@@ -87,7 +87,7 @@ test('template review retains export requests and only a saved rating of3 or hig
   await page.locator('#board-mode').selectOption('layered');
   const key = 'red-tee--white-half-sleeve--black-cargos--layered';
   const group = 'red-tee--white-half-sleeve--black-cargos';
-  await click(page, page.locator(`[data-open-board="${key}"]`));
+  await click(page, await boardCard(page, key));
   const unrated = await request(page, page.locator('#board-export'));
   expect(unrated.imageGeneration).toMatchObject({ eligible: false, status: 'rate-first', personalRating: null, automaticGeneration: false });
   await page.locator('#board-use').click();
@@ -152,7 +152,7 @@ test('existing AI outfit images replace templates in boards and review, even bel
   await page.getByRole('button', { name: 'All outfits', exact: true }).click();
   await page.locator('#board-garment').selectOption('charcoal-tee');
   const key = 'charcoal-tee--black-cargos--tucked';
-  const card = page.locator(`[data-open-board="${key}"]`);
+  const card = await boardCard(page, key);
   await expect(page.locator('#board-grid canvas,#board-grid .outfit-quick-look')).toHaveCount(0);
   await expect(card.locator('canvas')).toHaveCount(0);
   await click(page, card);

@@ -9,8 +9,12 @@ The current source is **v113-the-green-run-and-the-live-page**, with130 scenes.
 The newest scene follows the explicit request to check Actions and the public
 site rather than stop at initiation. The cargo deployment really succeeds and
 its42-piece public state, products, previews and private exports are verified.
-Older Website scrolling/count assertions still need their own complete-suite
-repair and replacement delivery; no functional gate is removed. All129 older
+The first monitored Website replacement fails on another old crew-count
+assertion. The full diagnostic separates stale counts/pagination and current
+score disclosure from a real Collection scroll-sizing bug; scoped containment
+and nine candidate journeys qualify that repair. Four cosmetic/wallpaper
+audits remain local under the owner's explicit policy;194 functional checks
+and replacement delivery still need to complete. All129 older
 scenes and frozen editions remain unchanged.
 
 The preceding source is **v112-cargo-is-not-a-colour**, with129 scenes.

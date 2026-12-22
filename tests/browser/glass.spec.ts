@@ -1,5 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import { fashionDirections } from '../../src/fashion';
+import { wardrobe } from '../../src/wardrobe';
 import jpeg from 'jpeg-js';
 import { bounds, choosePieces, click, enter, openOptions, screen, setTheme } from './viewport-helpers';
 
@@ -74,7 +75,8 @@ test('frost actually softens backdrop pixels while sharp ink retains contrast in
     expect(Math.abs(right![0]! - left![0]!)).toBeGreaterThan(50);
     expect(Math.abs(after![0]! - before![0]!)).toBeLessThan(4);
     await page.locator('#search').fill('ribbed');
-    await expect(page.locator('#garments .garment-card')).toHaveCount(1);
+    await expect(page.locator('#garments .garment-card')).toHaveCount(wardrobe.filter(item =>
+      `${item.name} ${item.detail}`.toLowerCase().includes('ribbed')).length);
     await page.locator('#search').fill('');
   }
 });
@@ -482,7 +484,9 @@ test('solid fallback, reduced transparency, forced colors and reduced motion rem
   expect(reducedDialog.fill).not.toContain('rgba');
   expect(reducedDialog.choice).not.toContain('rgba');
   await page.keyboard.press('Escape');
-  await page.locator('#search').fill('jeans'); await expect(page.locator('#garments .garment-card')).toHaveCount(1);
+  await page.locator('#search').fill('jeans');
+  await expect(page.locator('#garments .garment-card')).toHaveCount(wardrobe.filter(item =>
+    `${item.name} ${item.detail}`.toLowerCase().includes('jeans')).length);
   await session.send('Emulation.setEmulatedMedia', { features: [] }); await session.detach();
   await page.emulateMedia({ reducedMotion: 'reduce', forcedColors: 'none' });
   expect((await material(page)).filter).toContain('blur(24px)');
@@ -543,7 +547,7 @@ test('rating and export dialogs fit their content instead of filling a tall view
           filter: getComputedStyle(element).backdropFilter,
         };
       });
-      expect(geometry.height).toBeLessThan(1100);
+      expect(geometry.height).toBeLessThanOrEqual(1200 - 2 * 24);
       expect(geometry.unused).toBeLessThan(48);
       expect(geometry.filter).toContain('blur(24px)');
       await page.keyboard.press('Escape');

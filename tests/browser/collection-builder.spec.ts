@@ -198,7 +198,7 @@ test('garment look rail browses independently and opens an exact layered outfit 
   await expect(page.locator('#look-photo img')).toHaveAttribute('src', image!);
   await page.locator('#looks-garment').selectOption('charcoal-half-sleeve');
   const list = page.locator('#garment-looks-list');
-  await expect(list.locator('[data-garment-look]')).toHaveCount(wardrobeCounts.charcoalHalfSleeveLooks);
+  await expect(list.locator('[data-garment-look]')).toHaveCount(wardrobeCounts.unrestrictedOuterLooks);
   await expect(list.locator('[data-garment-look="charcoal-half-sleeve--olive-cargos--tucked"]')).toHaveCount(1);
   const layered = list.locator('[data-garment-look="sand-tee--black-cargos--charcoal"]');
   await layered.scrollIntoViewIfNeeded();
@@ -472,7 +472,8 @@ test('one overview per style discloses variants by keyboard without selecting an
   const full = page.locator('[data-style-family=minimal]');
   await expect(full).toHaveAttribute('open', '');
   const shirt = full.getByRole('combobox', { name: 'Full-sleeve casual shirt', exact: true });
-  await expect(shirt.locator('option')).toHaveCount(6);
+  await expect(shirt.locator('option')).toHaveCount(wardrobe.filter(garment =>
+    garment.model === 'long-sleeve' && (garment.neckline ?? 'crew') === 'crew').length);
   await shirt.selectOption('grey-ribbed');
   await expect(page.locator('#look-photo img')).toHaveAttribute('src', original!);
   await expect(page.locator('.style-overview')).toHaveCount(fashionDirections.length);

@@ -22,7 +22,22 @@ independent current `6 * (17 + 2) = 114` construction count. The obsolete
 seven-piece page description is replaced with count-free current wording.
 All functional checks remain release gates. Complete-suite/replacement
 deployment results remain separate from the successful cargo deployment;
-workstream88 records them as they arrive. Earlier sections below are historical
+workstream88 records them as they arrive.
+
+The first replacement
+[50936357271](https://github.com/Zanark/Valet-de-chambre/actions/runs/50936357271)
+at `6d207db` fails on the historical six-crew-option expectation after21 browser
+passes. A complete frozen diagnostic records160 passes/35 failures. Current
+construction counts, group/variant units and actual board pagination repair
+obsolete assumptions without removing functional coverage. A real selected-piece
+preview sizing loop also moves Collection's gallery scroll position;
+Collection-only preview size containment fixes it, with nine targeted candidate
+journeys passing, including all six scroll/keyboard viewports. Build123 domains,
+11 onboarding-runner and27 action-policy guards pass. Four wallpaper/cosmetic
+audits are now local-only under the owner's priority correction, with unchanged
+optical assertions and retained failures;194 functional checks remain the release
+gate. The new complete candidate invocation is still in progress at this cutoff.
+Earlier sections below are historical
 receipts, not claims about the current42-piece public inventory.
 
 ## 21 December: dusky-blue garment and optimized onboarding delivered

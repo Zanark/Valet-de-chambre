@@ -12,13 +12,14 @@ test('fashion scores explain the current owned or reference look without changin
   const badge = page.locator('#look-rating button.fashion-score');
   await expect(badge).toHaveAttribute('data-score', '90');
   await expect(badge).toHaveAttribute('data-score-basis', 'owned');
-  await expect(badge).toContainText('Owned pairing / AI editorial');
+  await expect(badge).toContainText('Owned pairing / cut reassessment pending');
   const image = await page.locator('#look-photo img').getAttribute('src');
   await badge.click();
   const dialog = page.locator('#fashion-dialog');
   await expect(dialog).toBeVisible();
   await expect(dialog.locator('.score-components>div')).toHaveCount(5);
   await expect(dialog).toContainText('owned inner, half-sleeve outer and trousers');
+  await expect(dialog).toContainText('pre-correction snapshot, not recalibrated scores');
   await expect(dialog).not.toContainText('does not convert this historical reference selection into inventory');
   const provenance = dialog.locator('.score-provenance');
   await expect(provenance).not.toHaveAttribute('open', '');

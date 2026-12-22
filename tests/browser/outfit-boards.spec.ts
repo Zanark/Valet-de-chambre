@@ -1,6 +1,6 @@
 import { wardrobeCounts } from '../wardrobe-counts';
 import { expect, test } from '@playwright/test';
-import { bounds, enter, setTheme } from './viewport-helpers';
+import { boardCard, bounds, enter, setTheme } from './viewport-helpers';
 import { outfitCatalogue } from '../../src/outfit-catalogue';
 
 test('all355 combination boards decode every exact garment using only21 reusable raster resources', { tag: '@onboarding-inventory' }, async ({ page }) => {
@@ -45,7 +45,7 @@ test('a previously unsupported layer has a complete board and opens its exact un
   await page.getByRole('button', { name: 'All outfits', exact: true }).click();
   await page.locator('#board-garment').selectOption('red-tee');
   await page.locator('#board-mode').selectOption('layered');
-  const card = page.locator('[data-open-board="red-tee--white-half-sleeve--black-cargos--layered"]');
+  const card = await boardCard(page, 'red-tee--white-half-sleeve--black-cargos--layered');
   await card.scrollIntoViewIfNeeded(); await card.focus(); await page.keyboard.press('Enter');
   await expect(page.locator('#board-dialog')).toBeVisible();
   await expect(page.locator('#board-detail [data-board-piece]')).toHaveCount(3);
@@ -89,7 +89,7 @@ for (const selection of [
     await page.locator('#board-garment').selectOption(selection.garment);
     await page.locator('#board-mode').selectOption(selection.mode);
     await page.locator('#board-hem').selectOption(selection.hem);
-    await page.locator(`[data-open-board="${selection.key}"]`).click();
+    await (await boardCard(page, selection.key)).click();
     await page.locator('#board-use').click();
     const board = page.locator('#selection-board .outfit-board');
     await expect(board.locator('[data-board-piece]')).toHaveCount(selection.pieces);

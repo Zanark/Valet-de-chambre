@@ -44,8 +44,39 @@ workspace to scroll. Focus the actual control, require it to enter the viewport,
 then activate it with Enter and require an empty selection. The bounds helper
 permits vertical overflow only for that Collection workspace when its real
 native-scrolling ancestor exists and remains within the viewport. Horizontal
-overflow and unrelated panels remain failures. No application CSS or release
-test is removed to disguise the mismatch.
+overflow and unrelated panels remain failures.
+
+The first replacement50936357271 then fails a different historical expectation:
+six crew options where the current inventory has twelve. The complete diagnostic
+records160 passing and35 failing cases, not a qualified release. Several failures
+also assume an exact recipe remains on the first board page. Navigate the actual
+page options and assert the exact card under unchanged filters; do not broaden
+the recipe or inject a test-only card.
+
+Counts need units. Tucked and untucked standalone looks are two variants but
+one board group, giving `6 * (17 + 1) = 108` groups for the same114-look outer.
+Adding a bottom changes both counts; adding a supported hem changes variants,
+not necessarily groups. A reusable expectation helper independently counts
+wardrobe constructions while browser journeys still verify exact keys and hems.
+
+Not every failure is an obsolete test. Selecting the final garment really
+changes the Collection gallery's height and scroll position: newly rendered
+preview content feeds the shared grid's intrinsic row size. Size containment on
+the adjacent preview **only in Collection** removes that dependency, rather
+than hiding overflow or relaxing the unchanged scroll assertion. All six
+responsive gallery journeys pass. The separate Look presentation is unaffected.
+
+The longer, honest oversized-cut reassessment note also needs room in its
+dialog. Assert viewport margins and less than48px unused trailing space, not an
+old1100px cap regardless of actual content. Preserve its score and pending-cut
+disclosure; a test repair must not manufacture a new fashion assessment.
+
+The owner's explicit wallpaper priority applies to the clear-corner optical
+case too. It remains runnable locally with its original three-channel pixel and
+animation-clock assertions. Its observed failure is retained, not relabelled
+as optical success. Four cosmetic/wallpaper audits are now local-only;
+all194 other cases, including image failures, masks, accessibility and private
+exports, remain in the complete Website release gate. [S134]
 
 **Changed-condition retry:** add a hoodie, which is not an ordinary long-sleeve
 inner. It must not increase the charcoal layer count. Conversely, another

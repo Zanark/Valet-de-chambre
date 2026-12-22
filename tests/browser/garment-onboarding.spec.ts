@@ -2,7 +2,7 @@ import { wardrobeCounts } from '../wardrobe-counts';
 import { readFile } from 'node:fs/promises';
 import { expect, test, type Locator } from '@playwright/test';
 import registeredTemplates from '../../src/outfit-photo-templates.json' with { type: 'json' };
-import { click, enter, setTheme } from './viewport-helpers';
+import { boardCard, click, enter, setTheme } from './viewport-helpers';
 
 async function expectDuskyBlue(template: Locator): Promise<void> {
   const photo = await template.getAttribute('data-template-photo');
@@ -125,16 +125,16 @@ for (const garmentId of ['black-henley', 'maroon-henley', 'green-henley', 'white
     await page.getByRole('button', { name: 'All outfits', exact: true }).click();
     await page.locator('#board-garment').selectOption('brown-waffle');
     await page.locator('#board-mode').selectOption('long');
-    await click(page, page.locator('[data-open-board="brown-waffle--olive-cargos--tucked"]'));
+    await click(page, await boardCard(page, 'brown-waffle--olive-cargos--tucked'));
     await expect(page.locator('#board-detail [data-template-key]')).toHaveAttribute('data-template-ready', 'true');
     await click(page, page.locator('#board-close'));
     await page.locator('#board-mode').selectOption('');
     await page.locator('#board-garment').selectOption(garmentId);
     await expect(page.locator('#boards-count')).toContainText(`${wardrobeCounts.existingHenleyGroups} of ${wardrobeCounts.groups} combinations`);
     await page.locator('#board-mode').selectOption('long');
-    await expect(page.locator('#board-grid .board-card')).toHaveCount(5);
+    await expect(page.locator('#board-grid .board-card')).toHaveCount(wardrobeCounts.ordinaryBottoms);
     await expect(page.locator('#board-grid canvas')).toHaveCount(0);
-    await click(page, page.locator(`[data-open-board="${garmentId}--black-cargos--tucked"]`));
+    await click(page, await boardCard(page, `${garmentId}--black-cargos--tucked`));
     const template = page.locator('#board-detail [data-template-key]');
     await expect(template).toHaveAttribute('data-template-ready', 'true');
     await expectSmoothHenley(template, garmentId);
@@ -151,8 +151,7 @@ for (const garmentId of ['black-henley', 'maroon-henley', 'green-henley', 'white
       await click(page, page.locator('#board-close'));
       await setTheme(page, theme);
       await page.locator('#board-mode').selectOption('layered');
-      await page.locator('#boards-page').selectOption('1');
-      await click(page, page.locator(`[data-open-board="${garmentId}--sand-half-sleeve--black-cargos--layered"]`));
+      await click(page, await boardCard(page, `${garmentId}--sand-half-sleeve--black-cargos--layered`));
       await expect(template).toHaveAttribute('data-template-ready', 'true');
       await expect(template).toHaveAttribute('data-template-family', 'skater-henley');
       await expectSmoothHenley(template, garmentId);
@@ -170,7 +169,7 @@ for (const garmentId of ['black-henley', 'maroon-henley', 'green-henley', 'white
       for (const bottom of ['blue-jeans', 'black-cargos']) {
         await page.locator('#board-mode').selectOption('long');
         if (bottom === 'blue-jeans') for (const hem of ['tucked', 'untucked']) {
-          await click(page, page.locator(`[data-open-board="${garmentId}--${bottom}--tucked"]`));
+          await click(page, await boardCard(page, `${garmentId}--${bottom}--tucked`));
           await page.locator('#board-variant').selectOption(`${garmentId}--${bottom}--${hem}`);
           await expect(template).toHaveAttribute('data-template-ready', 'true');
           await expectSmoothHenley(template, garmentId);
@@ -179,8 +178,7 @@ for (const garmentId of ['black-henley', 'maroon-henley', 'green-henley', 'white
         }
         await page.locator('#board-mode').selectOption('layered');
         for (const outer of ['charcoal-half-sleeve', 'sand-half-sleeve', 'navy-half-sleeve']) {
-          await page.locator('#boards-page').selectOption(outer === 'charcoal-half-sleeve' ? '0' : '1');
-          await click(page, page.locator(`[data-open-board="${garmentId}--${outer}--${bottom}--layered"]`));
+          await click(page, await boardCard(page, `${garmentId}--${outer}--${bottom}--layered`));
           await expect(template).toHaveAttribute('data-template-ready', 'true');
           await expectSmoothHenley(template, garmentId);
           await template.screenshot({ path: testInfo.outputPath(`henley-${outer}-${bottom}.png`) });
@@ -207,15 +205,15 @@ for (const garmentId of ['sand-half-sleeve', 'navy-half-sleeve']) for (const vie
     await expect(page.locator('#looks-garment')).toHaveValue('');
     await page.locator('#looks-garment').selectOption(garmentId);
     await expect(page.locator(`#selected-look [data-selected-piece="${garmentId}"]`)).toHaveCount(1);
-    await expect(page.locator('[data-garment-look]')).toHaveCount(wardrobeCounts.unrestrictedOuterGroups + 5);
+    await expect(page.locator('[data-garment-look]')).toHaveCount(wardrobeCounts.unrestrictedOuterLooks);
     await page.getByRole('button', { name: 'All outfits', exact: true }).click();
     await page.locator('#board-garment').selectOption(garmentId);
     await expect(page.locator('#boards-count')).toContainText(`${wardrobeCounts.unrestrictedOuterGroups} of ${wardrobeCounts.groups} combinations`);
     await page.locator('#board-mode').selectOption('short');
-    await expect(page.locator('#board-grid .board-card')).toHaveCount(5);
+    await expect(page.locator('#board-grid .board-card')).toHaveCount(wardrobeCounts.ordinaryBottoms);
     await expect(page.locator('#board-grid canvas')).toHaveCount(0);
     await page.locator('#board-hem').selectOption('untucked');
-    await click(page, page.locator(`[data-open-board="${garmentId}--black-cargos--untucked"]`));
+    await click(page, await boardCard(page, `${garmentId}--black-cargos--untucked`));
     const template = page.locator('#board-detail [data-template-key]');
     await expect(template).toHaveAttribute('data-template-ready', 'true');
     if (garmentId === 'navy-half-sleeve') await expectDuskyBlue(template);
@@ -228,15 +226,14 @@ for (const garmentId of ['sand-half-sleeve', 'navy-half-sleeve']) for (const vie
     await click(page, page.locator('#board-close'));
     await page.locator('#board-hem').selectOption('');
     await page.locator('#board-mode').selectOption('layered');
-    await page.locator('#boards-page').selectOption('1');
-    await click(page, page.locator(`[data-open-board="lilac-tee--${garmentId}--black-cargos--layered"]`));
+    await click(page, await boardCard(page, `lilac-tee--${garmentId}--black-cargos--layered`));
     await expect(template).toHaveAttribute('data-template-ready', 'true');
     if (garmentId === 'navy-half-sleeve') await expectDuskyBlue(template);
     await expect(page.locator('#board-detail .board-piece')).toHaveCount(3);
     for (const theme of ['light', 'dark'] as const) {
       await click(page, page.locator('#board-close'));
       await setTheme(page, theme);
-      await click(page, page.locator(`[data-open-board="lilac-tee--${garmentId}--black-cargos--layered"]`));
+      await click(page, await boardCard(page, `lilac-tee--${garmentId}--black-cargos--layered`));
       await expect(template).toHaveAttribute('data-template-ready', 'true');
       const frames = await page.locator('#board-detail').evaluate(root => {
         const rect = (selector: string) => {
