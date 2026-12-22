@@ -22,6 +22,7 @@ export const wardrobeCounts = {
   garments: 21 + long + short + outerwear + hoodies + joggers + cargoDenim, tops: 16 + long + short + hoodies, longSleeves: 11 + long,
   bottoms: 5 + joggers + cargoDenim, ordinaryBottoms: 5 + cargoDenim, cargoDenim,
   halfSleeves: 5 + short, hoodies, groups, variants, supported, prospective: 103 + 10 * long + cargoDenim * (longCount * halfCount - cargoLayers),
+  charcoalHalfSleeveLooks: (5 + cargoDenim) * (longCount + 2),
   privateKeys: 727 + 5 * (6 * long + 13 * short + long * short) + shacketLooks + hoodieLooks
     + cargoDenim * (2 * topCount + cargoLayers + longCount),
   legacyTrouserKeys: 291 + 2 * (6 * long + 13 * short + long * short) + shacketLegacyTrouserLooks,

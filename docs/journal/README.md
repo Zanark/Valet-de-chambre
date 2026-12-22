@@ -5,7 +5,15 @@ It preserves the actual brief, attempts, failures, decisions and limits as a
 readable project story for later video-script research.
 
 Canonical editable input: [manuscript.json](manuscript.json).
-The current source is **v112-cargo-is-not-a-colour**, with129 scenes.
+The current source is **v113-the-green-run-and-the-live-page**, with130 scenes.
+The newest scene follows the explicit request to check Actions and the public
+site rather than stop at initiation. The cargo deployment really succeeds and
+its42-piece public state, products, previews and private exports are verified.
+Older Website scrolling/count assertions still need their own complete-suite
+repair and replacement delivery; no functional gate is removed. All129 older
+scenes and frozen editions remain unchanged.
+
+The preceding source is **v112-cargo-is-not-a-colour**, with129 scenes.
 The newest scene adds dark indigo cargo jeans without confusing their
 denim surface with plain-jeans construction or elastic jogger cuffs. One
 realistic garment reference supports167 colour-guide variants and184 private

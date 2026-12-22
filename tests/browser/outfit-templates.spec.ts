@@ -1,4 +1,5 @@
 import { expect, test, type Locator, type Page } from '@playwright/test';
+import { wardrobeCounts } from '../wardrobe-counts';
 import { readFile } from 'node:fs/promises';
 import { bounds, click, enter, select, setTheme } from './viewport-helpers';
 
@@ -26,7 +27,7 @@ test('garment exploration starts empty, populates The Pieces and cannot survive 
   await page.locator('#looks-garment').selectOption('charcoal-half-sleeve');
   await expect(page.locator('#selected-look [data-selected-piece]')).toHaveCount(1);
   await expect(page.locator('#selected-look [data-selected-piece="charcoal-half-sleeve"]')).toHaveCount(1);
-  await expect(page.locator('[data-garment-look]')).toHaveCount(65);
+  await expect(page.locator('[data-garment-look]')).toHaveCount(wardrobeCounts.charcoalHalfSleeveLooks);
   await page.locator('#looks-garment').selectOption('');
   await expect(page.locator('[data-garment-look]')).toHaveCount(0);
   await expect(page.locator('#selected-look [data-selected-piece]')).toHaveCount(1);

@@ -2,6 +2,13 @@
 
 **A small engineering book about a photographic wardrobe on a static foundation.**
 
+Chapter5/S134 follows an explicit return to hosted/public verification:
+the successful clothing deployment does not qualify every older Website
+journey. Its worked114-look count, native-scroll/keyboard-control correction,
+construction-boundary retry and explained prediction distinguish an obsolete
+assertion from a runtime failure. Functional release checks remain enabled;
+frozen editions are not renewed by the living source update.
+
 Chapter5/S133 follows the first added ordinary bottom: cargo construction
 and denim surface route to different consumers. Its worked exact shacket
 key, restricted-layer retry and explained geometry question distinguish

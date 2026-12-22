@@ -3,12 +3,17 @@
   "title": "A wardrobe, not a shopping list",
   "subtitle": "From a fitting room to a single-screen wardrobe",
   "author": "Valet de chambre development notebook",
-  "edition": "v112-cargo-is-not-a-colour",
+  "edition": "v113-the-green-run-and-the-live-page",
   "audience": "private-local",
   "displayOffset": "+05:30",
-  "cutoff": "2026-12-22T05:29:59.851516+05:30",
-  "scopeNote": "One explicitly owned dark indigo cargo jean, observed wide straight pictured cut and pocket/seam construction, unknown personal fit/material;184 exact keys and167 supported palette variants. Includes actual alpha-review and stale-count/name failures. Local/source/Actions/public outcomes recorded separately.128 older scenes/frozen editions unchanged.",
+  "cutoff": "2026-12-22T05:50:26.641445+05:30",
+  "scopeNote": "Explicit Actions/public-site follow-up, successful cargo workflow and42-piece public verification, real earlier Website failure and obsolete scrolling/count assumptions. Complete functional Website repair and its replacement deployment remain separately recorded.129 older scenes and frozen editions unchanged.",
   "sources": [
+    {
+      "id": "website-release-repair",
+      "path": "TODO/88_WEBSITE_RELEASE_GATES.todo",
+      "description": "Explicit owner request to inspect Actions/public website, repair and monitor; actual cargo deployment/public readback and complete functional Website regression correction."
+    },
     {
       "id": "indigo-cargo-jeans",
       "path": "TODO/92_INDIGO_CARGO_JEANS.todo",
@@ -128,6 +133,12 @@
     {"id": "layered", "path": "docs/LAYERED-COLLECTION.md", "description": "Three owned textured tops, layered styling, actual source/mask attempts, capacity fixes, future casting and bounded qualification."}
   ],
   "coverage": [
+    {
+      "sourceId": "website-release-repair",
+      "locator": "Successful garment delivery versus older complete Website journeys; actual scrolling, current owned counts and replacement release",
+      "entryIds": ["vdc-the-green-run-and-the-live-page"],
+      "note": "Keep the latest clothing run's genuine success and actual42-piece public evidence separate from failed historical Website runs. Preserve both reproduced stale assertions, native scrolling, independent count derivation and full-suite attempts; no functional checks removed or human/frozen-edition acceptance inferred."
+    },
     {
       "sourceId": "indigo-cargo-jeans",
       "locator": "One bottom, two different kinds of classification; exact-key coverage, alpha compositing and actual rehearsals",
@@ -294,6 +305,26 @@
     {"sourceId": "layered", "locator": "What changed; images and actual attempts; state and capacity; qualification; publication", "entryIds": ["vdc-layered-live", "vdc-layered-collection"], "note": "Include unknown new sizes, inner/outer ownership distinction, four actual generation calls, lost brown sleeves, dark chroma holes, corrected fixtures, enlarged private capacities, new model preference, local qualification and later exact-source publication. Preserve the earlier entry's uncertainty and distinguish owner acceptance."}
   ],
   "entries": [
+    {
+      "id": "vdc-the-green-run-and-the-live-page",
+      "when": "2026-12-22T05:38:22.651+05:30",
+      "heading": "The green run and the live page",
+      "paragraphs": [
+        "The owner returned with a different stopping point: check GitHub Actions, check the public website, fix what needed fixing, rerun and monitor. Earlier garment additions had deliberately stopped at qualified source and automatic workflow initiation. This request explicitly reopened the hosted and public boundary; another initiated run would not answer it.",
+        "The latest clothing workflow was still working when inspected. Preparation had passed and qualification was running, so there was no reason to dispatch a duplicate or overwrite its planned source. It subsequently passed validation, published the registered cargo inventory and deployed Pages. The ordinary Website run for the same earlier push had been deliberately cancelled; that was not a failed cargo deployment. Older genuinely failed Website runs remained visible in the history.",
+        "The actual public address then showed forty-two owned garments. All three new cargo product images matched the registered source bytes. Five disposable-browser journeys checked the responsive Collection and the jeans' real phone previews, exported selections, saved personal rating and reload. The newly delivered jeans were not just an identifier in a workflow log. Those checks did not claim a new dedicated editorial, physical fit or the owner's appearance approval.",
+        "An older Website failure was still worth tracing. Its Collection test expected Clear all to be visible before any scrolling. The newer wrapping garment types deliberately let the containing workspace scroll, and the real control could be reached by focus. The correction made the test focus it, require it inside the viewport, activate it with Enter and require an empty selection. A narrowly guarded bounds rule recognized that actual native-scrolling ancestor without allowing horizontal overflow or excusing unrelated panels. Three public desktop journeys passed with no application CSS change.",
+        "The complete forty-two-garment rehearsal then advanced past that old failure and found another stale expectation: sixty-five looks containing the charcoal half sleeve, where the actual result was one hundred fourteen. Seventeen long-sleeve inners across six ordinary bottoms, plus that half sleeve's two standalone hems across those bottoms, explained the new total independently. Hoodies and cargo joggers did not become valid partners just to make a count convenient. The first fail-fast run and a subsequent complete diagnostic run remained separate evidence.",
+        "The page description also still advertised seven owned pieces and ten pairings. A count-free description of the current wardrobe, arrangements and personal ratings removed that obsolete promise without introducing another number to forget. The complete functional Website qualification and replacement deployment still had to finish after these corrections; the earlier successful clothing run was not used as a substitute. Frozen book and journal editions and the owner's active localhost and browser remained untouched."
+      ],
+      "evidence": [
+        {"sourceId": "website-release-repair", "locator": "Explicit05:38 request; clothing50931273324 and publisher17fbc0e; five actual-public journeys/product hashes; reproduced Clear all and65-versus114 failures"}
+      ],
+      "capabilities": [
+        {"state": "verified", "text": "Cargo clothing workflow succeeds through Pages. Actual public42-piece Collection, three exact cargo products, phone template/export/private rating/reload and four responsive Collection journeys verified; native Collection keyboard clearing passes three actual-public desktop journeys."},
+        {"state": "planned", "text": "Complete functional Website regression qualification, reviewed source publication, monitored replacement workflow and final actual-public readback. Historical failed runs remain history; no renewed frozen PDF or human appearance acceptance."}
+      ]
+    },
     {
       "id": "vdc-cargo-is-not-a-colour",
       "when": "2026-12-22T04:55:43.416+05:30",

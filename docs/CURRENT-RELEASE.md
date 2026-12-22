@@ -1,5 +1,30 @@
 # Current release and historical README qualification
 
+## 22 December:42 owned garments delivered; complete Website follow-up
+
+The public wardrobe now includes **42 owned garments**, including the dark
+indigo cargo jeans. Clothing run
+[50931273324](https://github.com/Zanark/Valet-de-chambre/actions/runs/50931273324)
+successfully prepares, qualifies, publishes and deploys registered source
+`17fbc0e64fc10d8ba063889f92b039909dc85a1b`. Its Pages job completes05:47:24IST.
+The actually served module is `index-CRH9P7R7.js`; all three new cargo product
+files match their registered source bytes. Five actual-public Edge journeys
+cover the responsive42-piece Collection and cargo phone previews, exact
+exports, personal rating, Saved and reload. The owner browser and protected
+localhost are not restarted or promoted.
+
+The owner's explicit follow-up also requires the ordinary complete Website
+gate. Older run50906422543 fails an initial-viewport assumption for Clear all;
+Collection deliberately allows native scrolling around its wrapping type
+buttons. The repaired test checks focus, viewport entry, Enter and actual
+selection clearing. Two older65-look assertions are corrected using the
+independent current `6 * (17 + 2) = 114` construction count. The obsolete
+seven-piece page description is replaced with count-free current wording.
+All functional checks remain release gates. Complete-suite/replacement
+deployment results remain separate from the successful cargo deployment;
+workstream88 records them as they arrive. Earlier sections below are historical
+receipts, not claims about the current42-piece public inventory.
+
 ## 21 December: dusky-blue garment and optimized onboarding delivered
 
 The live application is **`d0a44ff18827bbb36a587943d962c8cb9ea9b16d`** at

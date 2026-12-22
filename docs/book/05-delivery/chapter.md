@@ -7,6 +7,63 @@ This release chapter connects build output, hosting and evidence. You should be
 able to release a small inventory change without publishing private references
 or mistaking a green local build for a public website.
 
+## A clothing deployment is not the whole Website release gate
+
+The owner's next request explicitly asks to inspect Actions **and the actual
+public website**, repair failures and monitor the replacement release. This
+widens the earlier routine garment scope: initiation alone is no longer the
+stopping point. The cargo run50931273324 succeeds through preparation,
+validation, source publication and Pages deployment. Its registered source is
+17fbc0e64fc10d8ba063889f92b039909dc85a1b. Public product bytes match that source,
+and five actual-address journeys verify the42-piece Collection, new cargo
+previews, exact exports, saved rating and reload. These observations establish
+delivery of the cargo change, not passage of every ordinary Website test. [S134]
+
+```mermaid
+flowchart TD
+  A[Qualified garment package] --> B[Successful clothing deployment]
+  B --> C[Read actual public products and browser behaviour]
+  C --> D[Run the complete functional Website suite]
+  D --> E[Repair real regressions or obsolete test assumptions]
+  E --> F[Deploy current source and verify the public result]
+```
+
+### Worked example: why65 is no longer the right result
+
+An old browser check expects65 looks containing the charcoal half sleeve.
+For the current inventory, count its own two standalone hems across six
+ordinary bottoms, then its open layer over seventeen long-sleeve inners across
+the same six bottoms: `6 * (2 + 17) = 114`. The expected value comes from
+independently counted garment constructions, not the catalogue function whose
+output the browser is testing. Keep the explicit original outfit-key and
+keyboard/focus assertions as well; a correct total alone could hide a wrong set.
+
+The older Website run50906422543 also expects Clear all to be visible before
+scrolling. Wrapping Collection types deliberately allow the containing main
+workspace to scroll. Focus the actual control, require it to enter the viewport,
+then activate it with Enter and require an empty selection. The bounds helper
+permits vertical overflow only for that Collection workspace when its real
+native-scrolling ancestor exists and remains within the viewport. Horizontal
+overflow and unrelated panels remain failures. No application CSS or release
+test is removed to disguise the mismatch.
+
+**Changed-condition retry:** add a hoodie, which is not an ordinary long-sleeve
+inner. It must not increase the charcoal layer count. Conversely, another
+supported ordinary bottom contributes nineteen looks. This distinction prevents
+a convenient total-wardrobe multiplier from inventing hoodie or jogger layers.
+
+<a id="q-release-two-green-boundaries"></a>
+**Predict:** does a successful scoped clothing run prove the complete Website
+suite is green? Attempt an answer before the explanation below.
+
+<a id="a-release-two-green-boundaries"></a>
+**Answer:** no. Its exact garment, private state and export qualification is
+valuable evidence with a bounded scope. The complete functional Website suite
+also exercises older journeys that can retain obsolete assumptions. Run that
+suite against the same current source, retain actual failures, and distinguish
+its replacement deployment from the immutable history of earlier failed runs.
+[Return to the question](#q-release-two-green-boundaries).
+
 ## Cargo is a construction; denim is a surface
 
 The owner's next lower belongs in **Cargo jeans**. Its dark indigo grain

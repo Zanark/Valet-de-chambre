@@ -1,5 +1,23 @@
 # Collection: an exact selection, not an invented outfit
 
+## 22 December: reaching a control is not the same as never scrolling
+
+The complete Website gate exposed an older assumption that Clear all must
+already be inside the initial desktop viewport. With the wrapping type controls,
+Collection's containing main workspace deliberately scrolls. Its regression
+now focuses Clear all, requires the control inside the viewport, activates it
+with Enter and verifies that the selection is empty. The bounds helper accepts
+that Collection's vertical overflow only when an actual native-scrolling
+ancestor remains within the viewport; horizontal overflow and unrelated panels
+remain checked. Three actual-public desktop journeys pass without a runtime CSS
+change. The separate charter for local wallpaper/material audits is unchanged.
+
+The current charcoal-half-sleeve look rail also outgrew its historical65
+expectation. Its independent count is six ordinary bottoms times seventeen
+long-sleeve layers plus two standalone hems:114. Hoodies and cargo joggers do not
+silently become partners in this unrestricted layer family. See
+[the release worked example](book/05-delivery/chapter.md#a-clothing-deployment-is-not-the-whole-website-release-gate).
+
 ## 22 December: browse by garment type, without a scrolling tab strip
 
 All pieces, Tops and Bottoms now have a second row of contextual **rectangular,

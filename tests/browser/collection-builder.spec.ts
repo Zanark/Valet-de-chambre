@@ -132,11 +132,15 @@ for (const viewport of [{ width: 1440, height: 1100 }, { width: 1920, height: 10
     expect((await frame.boundingBox())!.width).toBeGreaterThanOrEqual(rail.width - 44);
     await expect(page.locator('#selection-title')).toBeVisible();
     await expect(page.locator('#look-photo img')).toBeVisible();
-    await expect(page.locator('#selection-clear')).toBeInViewport();
+    const clear = page.locator('#selection-clear');
+    await clear.focus();
+    await expect(clear).toBeInViewport();
     const scene = (await page.locator('#look-scene').boundingBox())!;
     expect(scene.width).toBeGreaterThan(240);
     expect(scene.x).toBeGreaterThanOrEqual(rail.x + rail.width);
     await bounds(page);
+    await page.keyboard.press('Enter');
+    await expect(page.locator('#selected-look figure')).toHaveCount(0);
   });
 
   test(`preview gives its side sections the spare width and hides scrollbar chrome at ${viewport.width}px`, async ({ page }) => {
@@ -194,7 +198,7 @@ test('garment look rail browses independently and opens an exact layered outfit 
   await expect(page.locator('#look-photo img')).toHaveAttribute('src', image!);
   await page.locator('#looks-garment').selectOption('charcoal-half-sleeve');
   const list = page.locator('#garment-looks-list');
-  await expect(list.locator('[data-garment-look]')).toHaveCount(65);
+  await expect(list.locator('[data-garment-look]')).toHaveCount(wardrobeCounts.charcoalHalfSleeveLooks);
   await expect(list.locator('[data-garment-look="charcoal-half-sleeve--olive-cargos--tucked"]')).toHaveCount(1);
   const layered = list.locator('[data-garment-look="sand-tee--black-cargos--charcoal"]');
   await layered.scrollIntoViewIfNeeded();

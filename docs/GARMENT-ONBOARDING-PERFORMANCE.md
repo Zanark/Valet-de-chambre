@@ -1,6 +1,28 @@
 # Garment onboarding: measured performance
 
+## 22 December: explicit public follow-up is a separate endpoint
+
+After the owner explicitly requests Actions/public inspection and monitored
+repair, cargo run50931273324 succeeds through Pages at05:47:24IST. Its registered
+publisher is17fbc0e64fc10d8ba063889f92b039909dc85a1b. Three public cargo product
+files match source bytes and five actual-public Edge journeys verify the42-piece
+Collection, phone previews, exact exports, personal rating, Saved and reload.
+These observations supersede the earlier pending outcome without changing the
+original33m54.198s local-readiness or38m14.584s initiation measurements.
+The ordinary full-Website gate is separately being repaired for obsolete
+Collection-scroll and65-look assumptions; clothing success is not a full-suite
+or appearance-acceptance claim. See workstream88 and bookS134.
+
 ## Indigo cargo denim: a new bottom crosses more boundaries
+
+Reviewed source **73bd6216d997fa3fd484f236faffb292d199412b** is pushed and
+independently read back. Exact automatic Add clothing **50931273324** starts
+**2026-12-22T05:33:58+05:30**, **2294.584s =38m14.584s** after the original
+request, and is captured pending05:35:34.433230IST. The first immediate query
+was not indexed yet; no duplicate dispatch or outcome watcher was introduced.
+Only own same-SHA Website duplicate50931273234 receives a cancel request;
+no final cancellation, Pages-job or public-site outcome is claimed.
+Post-trigger notes stay local/issue-persisted until the next safe source boundary.
 
 Original request: **2026-12-22T04:55:43.416+05:30**. The first added ordinary
 bottom has cargo construction and denim surface, not plain-denim geometry or
