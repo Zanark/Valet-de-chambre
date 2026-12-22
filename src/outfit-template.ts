@@ -134,6 +134,12 @@ async function draw(canvas: HTMLCanvasElement, recipe: OutfitVariant): Promise<v
 export function renderOutfitTemplates(root: ParentNode): void {
   for (const element of root.querySelectorAll<HTMLElement>('[data-template-key]')) {
     if (element.dataset.templateReady || !element.getClientRects().length) continue;
+    const rail = element.closest('#garment-looks-list');
+    if (rail) {
+      const bounds = rail.getBoundingClientRect();
+      const preview = element.getBoundingClientRect();
+      if (preview.bottom <= bounds.top || preview.top >= bounds.bottom) continue;
+    }
     element.dataset.templateReady = 'loading';
     const recipe = variants.get(element.dataset.templateKey!);
     const canvas = element.querySelector<HTMLCanvasElement>('canvas')!;

@@ -3,12 +3,17 @@
   "title": "A wardrobe, not a shopping list",
   "subtitle": "From a fitting room to a single-screen wardrobe",
   "author": "Valet de chambre development notebook",
-  "edition": "v128-the-picture-was-already-there",
+  "edition": "v129-draw-what-the-rail-shows",
   "audience": "private-local",
   "displayOffset": "+05:30",
-  "cutoff": "2026-12-22T17:52:38.807279+05:30",
-  "scopeNote": "Owner clarifies bright but light/not-saturated pink, removes Collection eyebrow and image captions, and requests existing recoloured model shots by default wherever possible. Exact-editorial-first shared routing, explicit Compare boards, light-v3 products/shared blush/eight v29 reviews integrated. Build132 domains pass; one26-case focused Edge invocation passes4.9m, full/public delivery pending. Superseded Website51051053923 intentionally canceled before browsers/deployment. Preserve147 prior scenes/sources/coverage and frozen editions; no renewed PDF or human approval.",
+  "cutoff": "2026-12-22T18:25:00.4465986+05:30",
+  "scopeNote": "Website51057397529 stops at an obsolete explorer-board assertion; correct the photographic surface rather than restoring boards. A later phone-scroll failure does not reproduce, but the probe establishes eager offscreen drawing. Bound drawing to the rail, retain native keyboard checks and draw newly exposed rows on scroll/resize. Fresh build132 domains/all37 Collection/Compare/template cases pass4.3m. Owner prioritizes deployment before private hoodie-image preparations; full/public result pending. Preserve148 prior scenes/sources/coverage and frozen editions; no renewed PDF or human approval.",
   "sources": [
+    {
+      "id": "draw-what-the-rail-shows",
+      "path": "tests/browser/collection-builder.spec.ts",
+      "description": "Exact13-pass hosted interruption; separate31-case pass and14-pass phone-scroll interruption; unreproduced scroll result but151 eagerly prepared templates; bounded shared rendering and unchanged native End assertions. Fresh build132 domains/all37 affected Edge cases pass together4.3m. Explicit deployment-first owner priority."
+    },
     {
       "id": "photographic-defaults-light-pink",
       "path": "TODO/104_PHOTOGRAPHIC_DEFAULTS_AND_QUIET_IMAGES.todo",
@@ -213,6 +218,12 @@
     {"id": "layered", "path": "docs/LAYERED-COLLECTION.md", "description": "Three owned textured tops, layered styling, actual source/mask attempts, capacity fixes, future casting and bounded qualification."}
   ],
   "coverage": [
+    {
+      "sourceId": "draw-what-the-rail-shows",
+      "locator": "Photographic rail/Styles assertions; native End-scroll/readiness cases; shared renderer clip bound and scroll/resize hooks",
+      "entryIds": ["vdc-draw-what-the-rail-shows"],
+      "note": "The eager work is observed; its causal connection to the single unreproduced scroll failure is not established. Separate focused passes do not replace a complete hosted invocation. Hoodie preparations remain ignored and unpublished until deployment."
+    },
     {
       "sourceId": "photographic-defaults-light-pink",
       "locator": "Compare Display/default/image failures, shared preview surfaces, light-v3 product receipt and eight scoped judgments",
@@ -483,6 +494,25 @@
     {"sourceId": "layered", "locator": "What changed; images and actual attempts; state and capacity; qualification; publication", "entryIds": ["vdc-layered-live", "vdc-layered-collection"], "note": "Include unknown new sizes, inner/outer ownership distinction, four actual generation calls, lost brown sleeves, dark chroma holes, corrected fixtures, enlarged private capacities, new model preference, local qualification and later exact-source publication. Preserve the earlier entry's uncertainty and distinguish owner acceptance."}
   ],
   "entries": [
+    {
+      "id": "vdc-draw-what-the-rail-shows",
+      "when": "2026-12-22T18:25:00.4465986+05:30",
+      "heading": "Draw what the rail shows",
+      "paragraphs": [
+        "The first release of photographic defaults stopped after thirteen browser journeys. An older assertion still demanded garment boards in the explorer, where the owner now wanted model pictures. Restoring those boards would have satisfied the test by undoing the request. The repair instead checks every expected photographic template, a ready visible preview and the absence of boards. A related Styles check follows its exact model identity, while the original garment-path check stays with selected pieces.",
+        "A separate thirty-one-case Saved, tools and whole-interface run passed. The next Collection run then stopped at phone keyboard scrolling: the recorded scroll position stayed at zero, even though its screenshot showed the final card. A fresh disposable browser did not reproduce that result. It did expose something concrete: one hundred fifty-one photographic canvases were prepared in a clipped rail that showed only a few cards. Mounted did not mean visible.",
+        "The renderer now checks the rail boundary before drawing, without removing any recipe or name. Native scrolling paints newly exposed cards, and resizing the rail handles rows revealed by a different layout. The existing End-key assertion remains, joined by checks that hidden templates are not eagerly prepared and the final exposed template becomes ready. The fresh production build, all one hundred thirty-two domain checks and all thirty-seven affected Collection, Compare and photographic-template journeys passed together. That is a qualified repair, not yet a public delivery.",
+        "The owner then made the order explicit: fix deployment first, add cleaner hoodie pictures afterwards. A new garment-only master and four colour preparations remain in ignored staging, outside the release. Cosmetic shadow and wallpaper audits were already non-blocking; removing more functional checks would not explain or repair the obsolete assertion. The next complete hosted run still has to earn its own deployment."
+      ],
+      "evidence": [
+        {"sourceId": "draw-what-the-rail-shows", "locator": "Recorded engineering checkpoint18:25:00.4465986IST, not an invented request time. Website51057397529/17c02f0:13pass/1failure/198notrun; separate31pass6.6m, then14pass/1failure/9notrun. New build132 domains/all37 affected Edge cases4.3m. Hoodie products remain private."}
+      ],
+      "capabilities": [
+        {"state": "verified", "text": "Shared photographic explorer paints visible rows on demand, retains all recipes and native keyboard scrolling; fresh build132 domains/all37 affected browser cases pass."},
+        {"state": "limited", "text": "Single earlier scroll failure did not reproduce; eager drawing is not asserted as its proven cause. Complete hosted/public delivery remains pending."},
+        {"state": "planned", "text": "Owner explicitly sequences clean hoodie products after website deployment; ignored preparations are not installed or published."}
+      ]
+    },
     {
       "id": "vdc-the-picture-was-already-there",
       "when": "2026-12-22T17:52:38.807279+05:30",

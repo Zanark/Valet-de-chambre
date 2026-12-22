@@ -863,6 +863,9 @@ app.addEventListener('toggle', event => {
   const family = event.target;
   if (family instanceof HTMLDetailsElement && family.open && family.matches('[data-style-family]')) renderOutfitTemplates(family);
 }, true);
+const garmentLookScrollport = document.querySelector<HTMLElement>('#garment-looks-list')!;
+garmentLookScrollport.addEventListener('scroll', () => renderOutfitTemplates(garmentLookScrollport), { passive: true });
+new ResizeObserver(() => renderOutfitTemplates(garmentLookScrollport)).observe(garmentLookScrollport);
 
 app.addEventListener('change', event => {
   const select = event.target;

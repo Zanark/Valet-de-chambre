@@ -19,6 +19,32 @@ the garment explorer, Saved and automatic suggestions reuse the same
 renderer. Individual garment cards stay garment-only, and the intentionally
 board/name-only All outfits grid stays unchanged. [S150]
 
+The first hosted run then stops at an obsolete assertion: it expects179
+garment boards in the unpictured charcoal-trouser explorer. Update that
+specific surface to require179 photographic templates, readiness and no
+boards. A related Styles check follows the exact template identity; its
+garment raster assertion moves to selected pieces, where product imagery
+still belongs. Do not restore an unwanted board to make the test pass, or
+remove the underlying garment/export checks. Thirteen early browser passes
+and198 unexecuted cases remain an interrupted run, not a complete release.
+
+The photographic default also changes the explorer's work, not just its
+markup. A clipped rail can contain179 mounted recipes while showing only a
+few cards. `getClientRects()` does not distinguish those offscreen children:
+a disposable probe found151 canvases prepared after jumping to the end.
+Keep every recipe and name, but draw a template only when its rectangle
+intersects the rail. Passive native scrolling draws newly exposed cards;
+the rail's resize observer covers newly revealed rows after a layout change.
+Apply the bound inside the shared renderer so a later studio-wide refresh
+cannot bypass it. This is on-demand drawing, not catalogue pagination.
+
+One earlier phone keyboard-scroll check failed although its screenshot
+showed the final card. A fresh probe did not reproduce that failure; eager
+drawing is an observed problem, not a proven explanation for that single
+scroll result. Retain the native End/scroll assertion and add checks that
+offscreen templates remain undrawn and the last exposed template becomes
+ready. Do not mask the uncertainty with sleeps or longer timeouts. [S150]
+
 Both model wrappers and canvases must inherit the same viewport-bounded
 three-to-four portrait frame as ordinary photographs. Test a real editorial
 opposite the light-pink/brown template, then switch to an exact three-piece

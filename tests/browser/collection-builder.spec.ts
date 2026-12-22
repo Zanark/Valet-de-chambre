@@ -228,7 +228,9 @@ test('the garment rail includes unpictured combinations and keeps the selected e
   for (const top of wardrobe.filter(garment => garment.model === 'sweatshirt')) {
     await expect(list.locator(`[data-garment-look="${top.id}--deep-charcoal-cargos"]`)).toHaveCount(1);
   }
-  await expect(list.locator('.outfit-board')).toHaveCount(wardrobeCounts.trouserLooks);
+  await expect(list.locator('[data-template-key]')).toHaveCount(wardrobeCounts.trouserLooks);
+  await expect(list.locator('[data-template-key]').first()).toHaveAttribute('data-template-ready', 'true');
+  await expect(list.locator('.outfit-board')).toHaveCount(0);
   await expect(list.locator('img:not([src*="/garments/"])')).toHaveCount(0);
   await expect(page.locator('#garment-looks-count')).toHaveText(`${wardrobeCounts.trouserLooks} looks / 0 with editorials`);
   const look = list.locator('[data-garment-look="brown-waffle--deep-charcoal-cargos--untucked"]');
@@ -258,8 +260,11 @@ for (const width of [390, 700]) {
     await rail.scrollIntoViewIfNeeded();
     await page.locator('#looks-garment').selectOption('black-cargos');
     const list = page.locator('#garment-looks-list');
+    const templates = list.locator('[data-template-key]');
+    expect(await list.locator('[data-template-ready]').count()).toBeLessThan(await templates.count());
     await list.focus(); await page.keyboard.press('End');
     await expect.poll(() => list.evaluate(node => node.scrollTop)).toBeGreaterThan(0);
+    await expect(templates.last()).toHaveAttribute('data-template-ready', 'true');
     const layout = await rail.evaluate(node => ({
       top: node.getBoundingClientRect().top,
       captionBottom: document.querySelector('.cover-caption')!.getBoundingClientRect().bottom,
@@ -413,10 +418,12 @@ test('trouser colours stay inside each family and type, with honest pending sele
   await (await screen(page, cargo)).selectOption('deep-charcoal-cargos');
   await expect(page.locator('.style-overview')).toHaveCount(fashionDirections.length);
   await expect(page.locator('[data-style=half-cargos]')).toContainText('Deep charcoal cargo jeans');
-  await expect(page.locator('[data-style=half-cargos] [data-board-piece=deep-charcoal-cargos] img')).toHaveAttribute('src', /\/editorial\/garments\/outlined\/deep-charcoal-cargos\.webp\?v=[a-f0-9]{12}$/);
+  await expect(page.locator('[data-style=half-cargos] [data-template-key]')).toHaveAttribute('data-template-key', 'charcoal-half-sleeve--deep-charcoal-cargos--untucked');
+  await expect(page.locator('[data-style=half-cargos] [data-template-key]')).toHaveAttribute('data-template-ready', 'true');
   await expect(page.locator('[data-style=half-cargos] .fashion-score')).toHaveAttribute('data-score-basis', 'owned');
   await click(page, page.locator('[data-style=half-cargos]'));
   await expect(page.locator('#selected-look [data-selected-piece=deep-charcoal-cargos]')).toHaveCount(1);
+  await expect(page.locator('#selected-look [data-selected-piece=deep-charcoal-cargos] img')).toHaveAttribute('src', /\/editorial\/garments\/outlined\/deep-charcoal-cargos\.webp\?v=[a-f0-9]{12}$/);
   await expect(page.locator('#look-photo img')).toHaveCount(0);
   await expect(page.locator('#look-rating .fashion-score')).toHaveAttribute('data-score-basis', 'owned');
   await (await screen(page, cargo)).selectOption('black-cargos');

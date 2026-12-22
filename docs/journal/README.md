@@ -5,7 +5,16 @@ It preserves the actual brief, attempts, failures, decisions and limits as a
 readable project story for later video-script research.
 
 Canonical editable input: [manuscript.json](manuscript.json).
-The current source is **v128-the-picture-was-already-there**, with148 scenes.
+The current source is **v129-draw-what-the-rail-shows**, with149 scenes.
+An obsolete explorer assertion stops the exact hosted release; a later phone
+scroll failure does not reproduce, but151 eagerly prepared templates expose
+unnecessary offscreen work. Bound drawing to the rail and native scroll/resize.
+Fresh build132 domains and all37 affected Edge cases pass together4.3m.
+The owner prioritizes deployment before private hoodie preparations. Full
+hosted/public delivery remains pending; all148 previous scenes and frozen
+editions are preserved, without a renewed PDF claim.
+
+The preceding source is **v128-the-picture-was-already-there**, with148 scenes.
 The owner clarifies light/not-saturated pink and requests photographic defaults
 without image-caption strips or the Collection count eyebrow. Shared exact
 editorials/recoloured models and explicit Compare boards replace inconsistent
