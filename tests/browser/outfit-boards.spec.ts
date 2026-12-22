@@ -26,7 +26,10 @@ test('all355 combination boards decode every exact garment using only21 reusable
       expect(board.pieces.join('--')).toBe(board.key.replace(/--(?:tucked|untucked|layered)$/, ''));
       expect(board.images).toHaveLength(board.pieces.length);
       for (const [position, image] of board.images.entries()) {
-        expect(image.src).toContain(`/editorial/garments/outlined/${board.pieces[position]}.webp`);
+        const id = board.pieces[position];
+        expect(image.src).toContain(['beige-cargo-joggers', 'grey-cargo-joggers'].includes(id)
+          ? `/editorial/garments/revisions/${id}-clean-v2-outlined.webp`
+          : `/editorial/garments/outlined/${id}.webp`);
         expect([image.width, image.height]).toEqual([600, 800]);
         resources.add(image.src);
       }

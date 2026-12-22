@@ -225,6 +225,9 @@ test('the garment rail includes unpictured combinations and keeps the selected e
   await page.locator('#looks-garment').selectOption('deep-charcoal-cargos');
   const list = page.locator('#garment-looks-list');
   await expect(list.locator('[data-garment-look]')).toHaveCount(wardrobeCounts.trouserLooks);
+  for (const top of wardrobe.filter(garment => garment.model === 'sweatshirt')) {
+    await expect(list.locator(`[data-garment-look="${top.id}--deep-charcoal-cargos"]`)).toHaveCount(1);
+  }
   await expect(list.locator('.outfit-board')).toHaveCount(wardrobeCounts.trouserLooks);
   await expect(list.locator('img:not([src*="/garments/"])')).toHaveCount(0);
   await expect(page.locator('#garment-looks-count')).toHaveText(`${wardrobeCounts.trouserLooks} looks / 0 with editorials`);
@@ -280,7 +283,7 @@ test('Collection shows garments without models while outfit editorials keep thei
   await expect(garments).toHaveCount(wardrobeCounts.garments);
   await garments.evaluateAll(images => images.forEach(image => { (image as HTMLImageElement).loading = 'eager'; }));
   for (const image of await garments.all()) {
-    await expect(image).toHaveAttribute('src', /\/editorial\/garments\/outlined\/[a-z-]+\.webp\?v=[a-f0-9]{12}$/);
+    await expect(image).toHaveAttribute('src', /\/editorial\/garments\/(?:outlined\/[a-z-]+|revisions\/(?:beige|grey)-cargo-joggers-clean-v2-outlined)\.webp\?v=[a-f0-9]{12}$/);
     await expect(image).toHaveAttribute('alt', /^Generated (?:realistic garment-only product image|product approximation): /);
     await expect.poll(() => image.evaluate(node => {
       const photo = node as HTMLImageElement;
@@ -382,7 +385,7 @@ test('trouser colours stay inside each family and type, with honest pending sele
   await expect(page.locator('.style-overview')).toHaveCount(fashionDirections.length);
   await expect(page.locator('.style-card')).toHaveCount(fashionDirections.reduce((count, style) => count + style.variants.length, 0));
   await expect(page.locator('#look-photo img')).toHaveAttribute('src', image!);
-  await expect(page.locator('[data-style=half-cargos]')).toContainText('Olive-green cargo trousers');
+  await expect(page.locator('[data-style=half-cargos]')).toContainText('Olive-green cargo jeans');
   await expect(page.locator('[data-style=half-cargos] .fashion-score')).toHaveAttribute('data-score-basis', 'owned');
   await expect(denim).toHaveValue('blue-jeans');
   await expect(page.locator('[data-gallery-bottom=minimal][data-trouser-kind=cargo]')).toHaveValue('black-cargos');
@@ -391,7 +394,7 @@ test('trouser colours stay inside each family and type, with honest pending sele
   await click(page, page.locator('[data-style=half-cargos]'));
   await expect(page.locator('[data-style=half-cargos]')).toHaveAttribute('aria-pressed', 'true');
   await expect(page.locator('#selected-look [data-selected-piece]')).toHaveCount(2);
-  await expect(page.locator('#selected-look')).toContainText('Olive-green cargo trousers');
+  await expect(page.locator('#selected-look')).toContainText('Olive-green cargo jeans');
   await expect(page.locator('#look-photo img')).toHaveCount(0);
   await expect(page.locator('#look-rating .fashion-score')).toHaveAttribute('data-score-basis', 'owned');
   await expect(page.locator('#save-look')).toBeDisabled();
@@ -409,7 +412,7 @@ test('trouser colours stay inside each family and type, with honest pending sele
   await expect(page.locator('#look-photo img')).toHaveCount(0);
   await (await screen(page, cargo)).selectOption('deep-charcoal-cargos');
   await expect(page.locator('.style-overview')).toHaveCount(fashionDirections.length);
-  await expect(page.locator('[data-style=half-cargos]')).toContainText('Deep charcoal cargo trousers');
+  await expect(page.locator('[data-style=half-cargos]')).toContainText('Deep charcoal cargo jeans');
   await expect(page.locator('[data-style=half-cargos] [data-board-piece=deep-charcoal-cargos] img')).toHaveAttribute('src', /\/editorial\/garments\/outlined\/deep-charcoal-cargos\.webp\?v=[a-f0-9]{12}$/);
   await expect(page.locator('[data-style=half-cargos] .fashion-score')).toHaveAttribute('data-score-basis', 'owned');
   await click(page, page.locator('[data-style=half-cargos]'));

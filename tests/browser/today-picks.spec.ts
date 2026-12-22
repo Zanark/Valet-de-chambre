@@ -35,7 +35,7 @@ test("Today's Pick gives the whole photograph and grouped notes room on large sc
   await page.locator('#random-pick').click();
   await expect(page.locator('#random-view')).toHaveAttribute('data-outfit', 'white-tee--black-cargos--light-olive');
   await expect(page.locator('.random-pieces dd')).toHaveText([
-    'Cloud white long sleeve', 'Olive oversized half sleeve', 'Black cargo trousers',
+    'Cloud white long sleeve', 'Olive oversized half sleeve', 'Black cargo jeans',
   ]);
   for (const [width, height] of [[1440, 900], [1920, 1080], [2457, 1167], [2560, 1440]]) {
     await page.setViewportSize({ width, height });

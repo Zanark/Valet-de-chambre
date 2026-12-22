@@ -5,7 +5,15 @@ It preserves the actual brief, attempts, failures, decisions and limits as a
 readable project story for later video-script research.
 
 Canonical editable input: [manuscript.json](manuscript.json).
-The current source is **v123-smaller-words-same-button**, with142 scenes.
+The current source is **v124-five-more-looks**, with143 scenes.
+Source69ced9f reaches GitHub but Website51026579295 stops13pass/1failure:
+the corrected cargo-jeans rail has179 looks, not the older174. Canonical
+single-hem keys, two immutable product routes and current names are repaired
+in the affected tests, without runtime/timeout changes. TypeScript and one
+23-case invocation pass2.2m. Cutoff15:33:40.0331494IST; all142 older scenes
+and frozen editions remain unchanged. Replacement/public delivery is separate.
+
+The preceding source is **v123-smaller-words-same-button**, with142 scenes.
 The latest screenshot shrinks Garment types24px->9.6px without reducing its
 48px clickable row. The real44px target/specificity failure remains; final
 build131 domains and four responsive journeys pass at15:16:30.3034857IST.

@@ -3,11 +3,11 @@
   "title": "A wardrobe, not a shopping list",
   "subtitle": "From a fitting room to a single-screen wardrobe",
   "author": "Valet de chambre development notebook",
-  "edition": "v123-smaller-words-same-button",
+  "edition": "v124-five-more-looks",
   "audience": "private-local",
   "displayOffset": "+05:30",
-  "cutoff": "2026-12-22T15:16:30.3034857+05:30",
-  "scopeNote": "Latest screenshot requests Garment types2.5x smaller:24px->9.6px, preserving its48px clickable row. Final isolated build/all131 domains and four live responsive journeys pass after a real44px target/specificity failure. Preserve141 previous scenes and frozen editions. Earlier16-case/55-case runs precede this font-only correction; source publication and public delivery remain separate.",
+  "cutoff": "2026-12-22T15:33:40.0331494+05:30",
+  "scopeNote": "Source69ced9f is published, but exact Website51026579295 fails after13 browser passes on an obsolete174-look fixture;179 is correct after five sweatshirt additions. Canonical-key, versioned-product and current cargo-jeans caption regressions are corrected without runtime/timeout changes. TypeScript and one23-case affected Edge invocation pass2.2m. Preserve all142 older scenes/frozen editions; replacement source and public delivery remain pending.",
   "sources": [
     {
       "id": "let-the-garments-speak",
@@ -197,7 +197,7 @@
     {
       "sourceId": "clean-cloth-stable-identities",
       "locator": "Two regenerated product references, stable cargo identities, explicit old-score limits and actual incomplete delivery",
-      "entryIds": ["vdc-clean-cloth-stable-identities"],
+      "entryIds": ["vdc-five-more-looks", "vdc-clean-cloth-stable-identities"],
       "note": "Include the failed hosted padding assertion, obsolete corrected-material/count and grey-export expectations, lowercase browser assertion and missing live5180 process. Do not equate reviewed products/domain success with owner approval, completed browser qualification or public delivery."
     },
     {
@@ -426,6 +426,23 @@
     {"sourceId": "layered", "locator": "What changed; images and actual attempts; state and capacity; qualification; publication", "entryIds": ["vdc-layered-live", "vdc-layered-collection"], "note": "Include unknown new sizes, inner/outer ownership distinction, four actual generation calls, lost brown sleeves, dark chroma holes, corrected fixtures, enlarged private capacities, new model preference, local qualification and later exact-source publication. Preserve the earlier entry's uncertainty and distinguish owner acceptance."}
   ],
   "entries": [
+    {
+      "id": "vdc-five-more-looks",
+      "when": "2026-12-22T15:33:40.0331494+05:30",
+      "heading": "Five more looks than the test remembered",
+      "paragraphs": [
+        "The source reached GitHub, but the next Website run did not reach deployment. Its build, domain tests and tooling guards passed. Thirteen browser checks later, the deep-charcoal garment rail contained one hundred seventy-nine looks while an older fixture expected one hundred seventy-four. The difference was the five sweatshirt pairings that the owner's cargo-jeans correction had just made legal. Removing them from the application would have contradicted that request; the independent expectation needed to count them.",
+        "A stronger regression checked all five exact sweatshirt keys too. Its first version invented an untucked suffix that this single-hem family deliberately does not use, and failed. Correcting the assertion preserved the saved identities rather than changing the application to satisfy a mistaken test. The next broader check found another old assumption: every garment picture had to live in the original outlined directory. Beige and grey now correctly used immutable clean-v2 addresses. Only those two reviewed replacements were admitted; all other paths, image dimensions, contour margins and visible-failure checks stayed constrained.",
+        "The current cargo-jeans names also replaced three obsolete trouser captions and the old name in Today's Pick. No runtime code, timeout or functional release gate changed. TypeScript and one twenty-three-case browser invocation then passed, including every board resource, all forty-eight garment contours, the complete rail, exact exports and the large-screen pick. The failed hosted run remained failed, with its one hundred ninety-seven unrun cases still unrun. The corrected source and public release needed their own attempt."
+      ],
+      "evidence": [
+        {"sourceId": "clean-cloth-stable-identities", "locator": "Workstreams99/100; exact Website51026579295 source69ced9f13pass/1failure/197notrun. Local canonical-key13pass/1failure and old-product-path16pass/1failure retained; final TypeScript and23 Edge cases2.2m at15:33:40.0331494IST."}
+      ],
+      "capabilities": [
+        {"state": "verified", "text": "Independent179-look rail fixture, five canonical sweatshirt identities, versioned-product/contour/board routes and current captions pass affected local checks."},
+        {"state": "limited", "text": "Failed Website is not deployed; corrected-source publication and full hosted/public outcomes remain separate."}
+      ]
+    },
     {
       "id": "vdc-smaller-words-same-button",
       "when": "2026-12-22T15:16:30.3034857+05:30",

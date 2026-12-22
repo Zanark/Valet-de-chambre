@@ -29,6 +29,22 @@ The large count and selected-type caption retain their independent roles.
 This explicit correction supersedes the earlier doubled type-label request.
 [S144]
 
+## Count the consequence of a material correction
+
+The corrected cargo jeans add one sweatshirt look per owned sweatshirt to
+each newly compatible bottom. The domain totals are current, but an older
+browser fixture still predicts174 looks for deep charcoal; the actual rail
+correctly contains179. Add the independently known five sweatshirts to that
+fixture and assert their exact canonical top/bottom keys. Single-hem
+sweatshirts intentionally omit an `--untucked` suffix, unlike long-sleeve
+variants. A new test must not invent a private-key migration.
+
+Asset assertions need the same care. Preserve the unchanged product directory
+for unchanged IDs; explicitly recognize the two hash-revisioned clean-jogger
+paths. Continue decoding every board resource and checking every contour's
+transparent margins. A completed23-case affected pass supports this repair,
+not the interrupted hosted run's remaining197 tests or deployment. [S145]
+
 A garment photograph is a replaceable reference, while a saved garment ID is
 a durable user choice. The owner rejects dark spots on the beige joggers and
 then requests the same cleaner treatment for grey. Each gets its own generated
