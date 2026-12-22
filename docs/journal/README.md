@@ -13,7 +13,9 @@ It distinguishes actual served hashes from a stale local build, template
 readiness from image decode, dark page pixels from CSS declarations and
 bounded contact/native-page inspection from owner approval. All130 older
 scenes and frozen editions remain unchanged. Source cutoff is22 December
-07:47:30IST; remote README publication is separately recorded.
+07:56:18IST. Reviewed fcf0b26 is published; actual remote README and all five
+image bodies match committed bytes/final image hashes. Issue92 Closed and
+Project22Done are verified. No new application deployment is inferred.
 
 The preceding source is **v113-the-green-run-and-the-live-page**, with130 scenes.
 The newest scene follows the explicit request to check Actions and the public

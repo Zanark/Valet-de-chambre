@@ -2712,7 +2712,11 @@ and destination checks. A contact review of all five pages plus native review
 of the two dense pages qualifies this documentation slice, not every live
 application state or the owner's taste. Product-photo pixels stay unchanged.
 The two receipts still separate capture-controller identity from served
-runtime identity and editorial output. [S135]
+runtime identity and editorial output. The reviewed553934-byte edition then
+reaches GitHub in fcf0b26. Downloading the actual README and five image bodies
+and comparing their bytes closes publication; issue92/Project22 completion is
+verified separately. A documentation-only `[skip ci]` avoids an unnecessary
+application deployment, not an application's release checks. [S135]
 
 The same release supplies a useful geometry retry. Suppose a paginated tool
 has four pixels left and the next heading's bounding box fits exactly. Its
