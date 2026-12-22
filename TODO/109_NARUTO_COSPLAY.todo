@@ -1,7 +1,7 @@
 # Naruto jacket / one unchanged photograph
 
-Status: IN_PROGRESS
-Milestone:55 owned garments/1591 exact keys; corrected crossed two-finger sign and foreground smoke. Both existing black cargo choices share one unchanged photograph. Complete scoped local qualification passed; source/trigger/public follow-up separate.
+Status: DONE
+Milestone:55 owned garments/1591 exact keys; complete scoped local integration and source/trigger done. Sourcee7eaaa78b633272d8b50c9551aa552f9b80c0f6a/Website51147881867 in progress; hosted/public follow-up separate. Both owned black cargo choices share one unchanged corrected photograph.
 Dependencies: Existing Cosplay family, owned black cargos, photographic preview routing and product outlines
 Purpose: Add the owner's orange-and-black zip jacket without inventing inner garments or multiplying photographs.
 Tasks:
@@ -14,7 +14,7 @@ Tasks:
 - [x] Preserve separately authored inventory imports/spreads when a later automatic garment package regenerates its ledger rows; reject unknown source structure instead of discarding it.
 - [x] Qualify the isolated compiled candidate, exact-ID, inventory, environment and private tools journeys.
 - [x] Maintain book, newest-first story journal, tracking and private receipt.
-- [ ] Publish qualified source and record its exact deployment trigger.
+- [x] Publish qualified source and record its exact deployment trigger.
 Acceptance criteria:
 - One Naruto card and one photograph; black cargo jeans and black cargo joggers remain separately selectable, rated and exported.
 - Initial black/charcoal scope is superseded by the owner's later black-cargo-only edit. No new bottoms, orange trousers, dummy inner, hood, shacket layering or invented accessories.
@@ -37,6 +37,7 @@ Completion evidence:
 - Final changed-input qualification2026-12-22T19-16-12-812Z passes build139 domains/environment1/garment9/tools1 in218.274s, input4bd23696fd1cdbfd9f202a275c7d9addac4026cbcc814227ce01fb0c605dd462. Finish2026-12-23T00:49:51.081+05:30,2715.473s from actual request including late integration rework. All36 final image/package/publication/workflow guards pass; earlier three tracking guards and seven unaffected existing browser journeys retained.
 - Technical book/source register and living journal are maintained separately from existing frozen PDFs, which are not newly rendered or reviewed.
 Completion log:
+- 2026-12-23T00:52:30.789233+05:30 - Qualifiede7eaaa78b633272d8b50c9551aa552f9b80c0f6a committed as verified Zanark with actual session trailers and atomically published to branch/main; both remote refs read back. Exact Website51147881867 created19:22:07Z and in progress, not claimed deployed. Routine local/source/trigger complete. Keep receipt-only follow-up local while the stale-source guard protects this run; no idle watcher, source promotion or new public-byte claim.
 - 2026-12-23 - Owner supplies jacket and crouch, corrects the finger seal and foreground smoke, then chooses one unchanged photograph across black cargo items. No questions or unsupported garments added.
 
 GitHub issue: https://github.com/Zanark/Valet-de-chambre/issues/108
