@@ -20,7 +20,7 @@ test('yuji-itadori-hoodie onboarding preserves three restricted bottoms, bottom-
     await page.locator('.panel-tabs [data-panel=preview]').click();
     await expect(page.locator('#selected-look [data-selected-piece]')).toHaveCount(2);
     await expect(page.locator(`#selected-look [data-selected-piece="${bottomId}"]`)).toHaveCount(1);
-    await expect(page.locator('#look-mode')).toHaveText('COSPLAY / TWO OWNED PIECES');
+    await expect(page.locator('#selected-look')).toHaveAttribute('data-top', yuji.garmentId);
     await expect(page.locator('#current-description')).toContainText('two gold neck buttons');
     const preview = page.locator('#look-photo [data-template-key]');
     await expect(preview).toHaveAttribute('data-template-family', 'cosplay-yuji-itadori-untucked');
@@ -47,7 +47,7 @@ test('yuji-itadori-hoodie onboarding preserves three restricted bottoms, bottom-
     expect(audit.changed).toBeGreaterThan(3000);
     expect(audit.outsideChanged).toBe(0);
     await writeFile(`.local/garment-onboarding/yuji-itadori-hoodie/rendered/${bottomId}.png`, Buffer.from(audit.png, 'base64'));
-    await expect(page.locator(`#combine-outer option[value="${yuji.garmentId}"]`)).toHaveCount(0);
+    await expect(page.locator('#selected-look')).toHaveAttribute('data-outer', '');
     await click(page, page.locator('#look-rating button.personal-rating'));
     await page.locator('#personal-rating-dialog input[value="4"]').check();
     await page.locator('#personal-rating-dialog').getByRole('button', { name: 'Save my rating', exact: true }).click();

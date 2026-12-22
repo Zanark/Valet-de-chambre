@@ -7,7 +7,7 @@ import naruto from '../../src/naruto-style.json' with { type: 'json' };
 import kakashi from '../../src/kakashi-style.json' with { type: 'json' };
 import { standaloneCosplayLooks } from '../../src/standalone-cosplay';
 import { cosplayHems } from '../../src/cosplay-hems';
-import { bounds, click, enter, openOptions, openStyle, setTheme } from './viewport-helpers';
+import { bounds, choosePieces, click, enter, openOptions, openStyle, setTheme } from './viewport-helpers';
 
 const bases: Record<string, { masks: { top?: string; bottom?: string } }> = templates;
 const cosplayCombinationCount = cosplay.looks.reduce((sum, recipe) => sum + recipe.innerIds.length * recipe.bottomIds.length, 0)
@@ -38,7 +38,8 @@ test(`${config.garmentId} onboarding keeps one unchanged photo across black carg
     await page.locator('.panel-tabs [data-panel=preview]').click();
     await expect(page.locator('#selected-look [data-selected-piece]')).toHaveCount(2);
     await expect(page.locator(`#selected-look [data-selected-piece="${bottomId}"]`)).toHaveCount(1);
-    await expect(page.locator(`#combine-outer option[value="${config.garmentId}"]`)).toHaveCount(0);
+    await expect(page.locator('#selected-look')).toHaveAttribute('data-top', config.garmentId);
+    await expect(page.locator('#selected-look')).toHaveAttribute('data-outer', '');
     await expect(page.locator('#current-description')).toContainText('does not change or recolour');
     const preview = page.locator('#look-photo [data-template-key]');
     await expect(preview).toHaveAttribute('data-template-family', `cosplay-${config.id}-untucked`);
@@ -120,7 +121,7 @@ test('raimon-jersey onboarding preserves all ten standalone Fire Tornado preview
     await click(page, family.locator(`[data-style="${raimon.id}"]`));
     await page.locator('.panel-tabs [data-panel=preview]').click();
     await expect(page.locator('#selected-look [data-selected-piece]')).toHaveCount(2);
-    await expect(page.locator('#look-mode')).toHaveText('COSPLAY / TWO OWNED PIECES');
+    await expect(page.locator('#selected-look')).toHaveAttribute('data-top', raimon.garmentId);
     await expect(page.locator('#current-description')).toContainText('jersey alone, untucked');
     await expect(page.locator('#current-description')).toContainText('including for denim');
     const preview = page.locator('#look-photo [data-template-key]');
@@ -326,15 +327,19 @@ test('green-cargo-joggers onboarding preserves phone Classic rating, Saved and t
   await page.locator('.panel-tabs [data-panel=preview]').click();
   await expect(page.locator('#look-rating button.personal-rating')).toContainText('4/5');
   await expect(page.locator('#look-photo [data-template-key]')).toHaveAttribute('data-template-ready', 'true');
-  await expect(page.locator('#combine-outer')).toHaveValue('ben-ten-classic-half-sleeve');
-  await page.locator('#combine-outer').selectOption('ben-ten-omniverse-half-sleeve');
+  await expect(page.locator('#selected-look')).toHaveAttribute('data-outer', 'ben-ten-classic-half-sleeve');
+  await click(page, (await openStyle(page, 'cosplay')).locator('[data-style=ben-ten-omniverse]'));
+  await page.locator('.panel-tabs [data-panel=preview]').click();
   await expect(page.locator('[data-selected-piece=brown-cargo-joggers]')).toBeVisible();
-  await page.locator('#combine-outer').selectOption('ben-ten-classic-half-sleeve');
+  await click(page, (await openStyle(page, 'cosplay')).locator('[data-style=ben-ten-classic]'));
+  await page.locator('.panel-tabs [data-panel=preview]').click();
   await expect(page.locator('[data-selected-piece=green-cargo-joggers]')).toBeVisible();
-  await page.locator('#combine-outer').selectOption('');
+  await choosePieces(page, 'black-henley', 'black-cargos');
+  await page.locator('.panel-tabs [data-panel=preview]').click();
   await expect(page.locator('#selected-look [data-selected-piece]')).toHaveCount(2);
   await expect(page.locator('[data-selected-piece=black-cargos]')).toBeVisible();
-  await page.locator('#combine-outer').selectOption('ben-ten-classic-half-sleeve');
+  await click(page, (await openStyle(page, 'cosplay')).locator('[data-style=ben-ten-classic]'));
+  await page.locator('.panel-tabs [data-panel=preview]').click();
   await expect(page.locator('#look-rating button.personal-rating')).toContainText('4/5');
   await openOptions(page); await page.locator('#export-data').click();
   const pending = page.waitForEvent('download');

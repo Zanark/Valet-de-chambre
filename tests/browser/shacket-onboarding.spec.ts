@@ -2,7 +2,8 @@ import { readFile } from 'node:fs/promises';
 import { expect, test } from '@playwright/test';
 import { wardrobe, shacketOuters } from '../../src/wardrobe';
 import { outfitCatalogue } from '../../src/outfit-catalogue';
-import { bounds, choosePieces, click, enter, openOptions, openStyle, screen, tool } from './viewport-helpers';
+import shacketCrop from '../../src/shacket-photo-crop.json' with { type: 'json' };
+import { boardCard, bounds, choosePieces, chooseShacket, click, enter, openOptions, openStyle, tool } from './viewport-helpers';
 
 for (const outer of shacketOuters().map(garment => garment.id)) {
 const key = `white-tee--black-cargos--outer-${outer}`;
@@ -35,7 +36,7 @@ for (const width of [1440, 390]) {
     await page.locator('.panel-tabs [data-panel=combinations]').click();
     const family = await openStyle(page, 'autumn-shacket');
     const thumbnail = family.locator('summary img');
-    await expect(thumbnail).toHaveAttribute('src', /styles\/shacket-autumn-coffee\.webp\?v=/);
+    await expect(thumbnail).toHaveAttribute('src', new RegExp(`${shacketCrop.assets['styles/shacket-autumn-coffee'].path.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\?v=`));
     await expect.poll(() => thumbnail.evaluate((image: HTMLImageElement) => image.complete && image.naturalWidth > 0)).toBe(true);
     await expect(family.locator('[data-gallery-outer],[data-gallery-tuck]')).toHaveCount(0);
     await family.locator('[data-gallery-outerwear="autumn-shacket"]').selectOption(outer);
@@ -49,11 +50,12 @@ for (const width of [1440, 390]) {
     await expect(family.locator('[data-style=shacket-denim]')).toHaveAttribute('data-outfit-key', `white-tee--blue-jeans--outer-${outer}`);
     await click(page, family.locator('[data-style=shacket-cargo]'));
     await page.locator('.panel-tabs [data-panel=preview]').click();
-    await expect(page.locator('#combine-outer')).toHaveValue(outer);
+    await expect(page.locator('#selected-look')).toHaveAttribute('data-outer', outer);
+    await expect(page.locator('#combine-outer')).toHaveCount(0);
     await expect(page.locator('#selected-look [data-selected-piece]')).toHaveCount(3);
     if (width === 390) {
       expect(await page.locator('#selected-look').evaluate(element => element.clientHeight)).toBeGreaterThan(100);
-      await expect(page.locator('.cover-sheet > .look-bottom #combine-outer')).toHaveCount(1);
+      await expect(page.locator('.cover-sheet > .look-bottom')).toHaveCount(0);
     }
     await expect(page.locator('#current-description')).toContainText('open and untucked');
     await expect(page.locator('#look-photo [data-template-key]')).toHaveAttribute('data-template-ready', 'true');
@@ -67,18 +69,19 @@ for (const width of [1440, 390]) {
     await expect(rating).toContainText('4/5');
     await click(page, page.locator('#save-look'));
 
-    await (await screen(page, page.locator('#combine-outer'))).selectOption('');
+    await choosePieces(page, 'white-tee', 'black-cargos');
+    await page.locator('.panel-tabs [data-panel=preview]').click();
     await expect(page.locator('#selected-look [data-selected-piece]')).toHaveCount(2);
     await expect(rating).toHaveAttribute('data-personal-rating', 'white-tee--black-cargos');
-    await page.locator('#combine-outer').selectOption(outer);
+    await chooseShacket(page, outer);
     await expect(rating).toHaveAttribute('data-personal-rating', key);
     await expect(rating).toContainText('4/5');
     await click(page, page.locator(`[data-remove-piece="${outer}"]`));
-    await expect(page.locator('#combine-outer')).toHaveValue('');
-    await page.locator('#combine-outer').selectOption(outer);
+    await expect(page.locator('#selected-look')).toHaveAttribute('data-outer', '');
+    await chooseShacket(page, outer);
     await page.reload(); await enter(page);
     await page.locator('.panel-tabs [data-panel=preview]').click();
-    await expect(page.locator('#combine-outer')).toHaveValue(outer);
+    await expect(page.locator('#selected-look')).toHaveAttribute('data-outer', outer);
     await expect(rating).toHaveAttribute('data-personal-rating', key);
     await expect(rating).toContainText('4/5');
     const outfit = await page.evaluate(() => JSON.parse(localStorage.getItem('valet-wardrobe-v1')!).outfit);
@@ -90,7 +93,7 @@ for (const width of [1440, 390]) {
     const group = outfitCatalogue().find(group => group.key === combination)!;
     expect(group).toBeDefined();
     await expect(page.locator('#board-grid canvas')).toHaveCount(0);
-    await click(page, page.locator(`[data-open-board="${group.variants[0].key}"]`));
+    await click(page, await boardCard(page, group.variants[0].key));
     await expect(page.locator('#board-detail [data-template-key]')).toHaveAttribute('data-template-ready', 'true');
     await expect(page.locator('#board-detail [data-board-piece]')).toHaveCount(3);
     await expect(page.locator('#board-variant')).toBeHidden();
@@ -113,10 +116,9 @@ for (const width of [1440, 390]) {
     await page.keyboard.press('Escape');
 
     await page.locator('.panel-tabs [data-panel=preview]').click();
-    await page.locator('#combine-outer').selectOption('');
     await choosePieces(page, 'black-henley', 'blue-jeans');
     await page.locator('.panel-tabs [data-panel=preview]').click();
-    await page.locator('#combine-outer').selectOption(outer);
+    await chooseShacket(page, outer, 'white-tee', 'denim');
     await expect(rating).toHaveAttribute('data-personal-rating', `white-tee--blue-jeans--outer-${outer}`);
     await expect(page.locator('#selected-look [data-selected-piece=black-henley]')).toHaveCount(0);
   });

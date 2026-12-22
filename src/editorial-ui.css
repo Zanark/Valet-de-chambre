@@ -607,21 +607,31 @@
 .editorial-ui .workspace[data-panel=wardrobe] > .wardrobe { min-height: min-content; height: 100%; }
 .editorial-ui .workspace[data-panel=wardrobe] #garments { height: auto; min-height: 260px; flex: 1 0 260px; }
 .editorial-ui .workspace[data-panel=wardrobe] .outfit-desk { contain: size; }
-.editorial-ui .combine-outer-control {
-  display: grid;
-  flex: 0 0 100%;
-  gap: 6px;
-  min-width: 0;
-  width: 100%;
-  padding: 10px 0;
-  font-size: .8rem;
+@media (min-width: 1051px) and (min-height: 501px) {
+  .editorial-ui #studio-view:has(.workspace[data-panel=wardrobe]) {
+    container-type: size;
+  }
+  .editorial-ui .workspace[data-panel=wardrobe] .outfit-desk {
+    position: sticky;
+    top: 0;
+    height: 100cqh;
+    align-self: start;
+  }
 }
-.editorial-ui .combine-outer-control select {
-  width: 100%;
+.editorial-ui .preview-hem-control {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-row: 3;
+  min-width: 0;
+  justify-self: center;
+}
+.editorial-ui .preview-hem-control select {
+  width: auto;
   min-width: 0;
   min-height: 44px;
+  padding-block: 6px;
+  font-size: 13px;
 }
-.editorial-ui .combine-outer-control small,
 .editorial-ui .shacket-layer-note {
   margin: 0;
   font-size: .72rem;
@@ -665,9 +675,9 @@
 }
 
 .editorial-ui .cover-sheet > .outfit-caption {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
-  padding-block: 16px;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) 52px;
+  gap: 8px;
+  padding-block: 8px;
 }
 
 .editorial-ui .outfit-caption .cover-caption {
@@ -682,12 +692,45 @@
   width: 100%;
   min-width: 0;
   align-items: flex-start;
-  padding: 12px;
+  padding: 6px 8px;
   text-align: left;
 }
 
 .editorial-ui .outfit-caption :is(.fashion-score, .personal-rating) > span { font-size: 11px; line-height: 1.5; }
 .editorial-ui .outfit-caption :is(.fashion-score, .personal-rating) > strong { font-size: 17px; line-height: 1.4; white-space: normal; }
+.editorial-ui #save-look {
+  grid-column: 3;
+  grid-row: 2;
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  min-width: 44px;
+  min-height: 52px;
+  padding: 4px;
+  margin: 0;
+  scroll-margin-block: 4px;
+  border: 1px solid var(--glass-edge);
+  border-radius: 8px;
+  background: var(--glass-card);
+  color: var(--ink);
+  font-size: 11px;
+}
+.editorial-ui .save-heart svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.7; }
+.editorial-ui .save-heart[aria-pressed=true] svg { fill: currentColor; }
+.editorial-ui .save-heart:hover { background: var(--glass-selected); }
+.editorial-ui .cover-caption h2 { line-height: 1.4; }
+.editorial-ui .personal-rating[data-rating="1"] { background: #ffe4e8; color: #861b36; }
+.editorial-ui .personal-rating[data-rating="2"] { background: #ffead8; color: #7b350e; }
+.editorial-ui .personal-rating[data-rating="3"] { background: #fff3c4; color: #665000; }
+.editorial-ui .personal-rating[data-rating="4"] { background: #e1efda; color: #2c5b20; }
+.editorial-ui .personal-rating[data-rating="5"] { background: #d7f1ed; color: #14594f; }
+.editorial-ui .personal-rating[data-rating=unrated] { background: var(--glass-card); color: var(--ink); }
+@media (forced-colors: active) {
+  .editorial-ui .personal-rating[data-rating], .editorial-ui .save-heart { background: ButtonFace; color: ButtonText; border: 1px solid ButtonText; }
+}
 .editorial-ui .cover-caption p:not(.eyebrow) { font-size: 12px; line-height: 1.65; }
 .editorial-ui .cover-sheet > .look-bottom { flex-wrap: wrap; gap: 16px; }
 .editorial-ui .cover-sheet > .look-bottom > div { flex-basis: 100%; }
@@ -712,7 +755,7 @@
 
 @media (max-width: 480px) {
   .editorial-ui .rating-choices { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .editorial-ui .outfit-caption :is(.fashion-score, .personal-rating) { padding: 10px; }
+  .editorial-ui .outfit-caption :is(.fashion-score, .personal-rating) { padding: 6px; }
 }
 
 @media (max-height: 500px) {

@@ -81,14 +81,35 @@ downloads are private; cost/link metadata is not added to public inventory.
 
 ### Worked example CH04-W01: save sand with cargos
 
-Start with the sand top and black cargos. Press Save. The code checks whether
-the same two IDs already exist in `saved`; if so it does not create another
-entry. Otherwise it appends a record whose stable ID combines the garment IDs,
-writes preferences, updates the count and changes the button to "Outfit saved."
+Start with the sand top and black cargos. Activate the outline heart beside
+the fashion score and personal rating. The code checks the complete
+`outfitKey`, including applicable hem and outer identities, rather than only
+the two visible product names. It appends that exact outfit, writes preferences
+and fills the heart. Activate it again to remove only that identity; another
+saved hem and its personal rating remain independent. The accessible name
+changes from "Save outfit" to "Remove outfit from Saved", with `aria-pressed`
+carrying the toggle state. Keyboard activation follows the same path.
 Reload. `loadPreferences` parses the JSON, validates garment categories and
 saved-look IDs, and returns it. The outfit desk then reconstructs its two
 raster cards from the inventory. No image bytes are stored in preferences,
 and the unchanged storage key preserves compatible V1 saved outfits.
+
+The whole desktop preview is a two-row grid: the caption and score/heart/hem
+controls take their actual content height; the complete photograph receives
+the remaining space with proportional containment. A fixed caption allowance
+became wrong as the controls grew, and a full-basis flex item turned a small
+hem selector into a large block. A44px selector no longer owns the whole
+column. The redundant outer selector is removed, not hidden; Styles and
+Collection remain the composition routes. At1440x900,1366x768 and1280x720,
+regressions check actual rectangles, clipping and attempted scrolling in
+Collection and Look for both hems. Narrow reading remains natively scrollable.
+
+Personal badges keep numeric values and accessible labels while adding five
+distinct colour treatments. Their palette is a conservative implementation:
+the owner's recalled earlier mapping could not be recovered. Bounded contrast
+checks in both themes and system colours in forced-colour mode do not turn
+that choice into human acceptance. Source S163 separates the current local
+evidence from later hosted and public delivery.
 
 The invariant is that every stored outfit still refers to a known top and a
 known bottom. A JSON parse alone is insufficient: syntactically valid text
@@ -144,6 +165,15 @@ reload cannot double it again. Other preferences and private photo overrides
 retain their identities. Unsupported markers, out-of-range values and
 fractional new-scale values fail visibly rather than becoming silent defaults.
 Reduced transparency and forced colours still take priority over the slider.
+
+The browser regression must also separate source pixels from displayed pixels.
+An opaque3x3 source patch can blend with transparent neighbours when the image
+shrinks. `garment-transparency.spec.ts` derives the actual contain scale and
+requires an opaque source neighbourhood large enough to cover the rendered
+sample, then samples its centre. This keeps the white-cloth contour check
+meaningful without increasing its existing three-channel tolerance. The
+focused Edge pass establishes that bounded case, not every browser or the
+outcome of a later hosted release. See source S162.
 
 **Worked retry CH04-R03:** compare two saved records, both containing100.
 Without a marker the legacy value means clear and migrates to200; with the200

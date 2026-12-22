@@ -164,7 +164,7 @@ test('owned textured tops have unknown sizes, withdrawn green is absent, and leg
     await expect(page.locator('#look-photo img')).toHaveAttribute('src', new RegExp(id));
     await expect(page.locator('#look-photo img')).toHaveAttribute('alt', /single-top/);
     await expect(page.locator('.outfit-desk')).toHaveAttribute('data-mode', 'long');
-    await expect(page.locator('.look-bottom')).toContainText('FICTIONAL EDITORIAL / NOT EXACT FABRIC OR FIT.');
+    await expect(page.locator('#look-photo img')).toHaveAttribute('alt', /Fictional single-top palette study.*Not your exact garments or fit/);
   }
   const decoded = await page.evaluate(async () => {
     const results: string[] = [];
@@ -183,7 +183,7 @@ test('owned textured tops have unknown sizes, withdrawn green is absent, and leg
   expect(decoded).toHaveLength(16);
   await page.locator('#save-look').click(); await page.reload(); await enter(page);
   await expect(page.locator('#selected-look')).toHaveAttribute('data-top', 'grey-ribbed');
-  await expect(page.locator('#save-look')).toContainText('Outfit saved');
+  await expect(page.locator('#save-look')).toHaveAttribute('aria-pressed', 'true');
   await bounds(page);
 });
 
@@ -259,7 +259,7 @@ test(`Styles offers reviewed colour directions and preserves unendorsed historic
       await expect(page.locator('#selected-look figure')).toHaveCount(3);
       await expect(page.locator('.outfit-desk')).toHaveAttribute('data-bottom', style === 'grunge' ? 'black-cargos' : 'blue-jeans');
       await expect(layeredFamily.locator('.style-card[aria-pressed=true]')).toHaveCount(1);
-      await expect(page.locator('#look-disclosure')).toContainText('FICTIONAL EDITORIAL / NOT EXACT FABRIC OR FIT.');
+      await expect(page.locator('#look-photo img')).toHaveAttribute('alt', /Fictional layered palette study.*Not your exact garments or fit/);
       await expect(page.locator('#look-rating .fashion-score')).toHaveAttribute('data-score-basis', 'owned');
       await expect(page.locator('#selected-look [data-selected-piece=charcoal-half-sleeve]')).toContainText('Owned piece');
     }
@@ -408,7 +408,7 @@ for (const viewport of [{ width: 1440, height: 1100 }, { width: 390, height: 844
 test('Pairings never fills an empty curated lock with held pairs and cycles only explained approved looks', async ({ page }) => {
   await page.goto('./'); await enter(page);
   await choosePieces(page, 'charcoal-tee', 'black-cargos');
-  await page.getByRole('navigation', { name: 'Wardrobe panels' }).getByRole('button', { name: 'Pairings', exact: true }).click();
+  await openPanel(page, 'stylist');
   await page.locator('#lock-piece').check();
   await expect(page.locator('#try-look')).toBeDisabled();
   await expect(page.locator('#recommendation')).toContainText('No matching curated pairings');
@@ -666,7 +666,7 @@ test('magazine entrance opens a centered photographic outfit with matching title
   await click(page, page.locator('#try-look'));
   await click(page, page.locator('#save-look'));
   await page.reload(); await enter(page);
-  await expect(page.locator('#save-look')).toContainText('Outfit saved');
+  await expect(page.locator('#save-look')).toHaveAttribute('aria-pressed', 'true');
   await page.locator('[data-nav=saved]').click();
   await click(page, page.locator('[data-wear-saved]').first());
   await expect(page.locator('#current-title')).toHaveText('One confident colour');
@@ -888,12 +888,12 @@ test("today's pick draws owned catalogue looks without immediate repeats and ope
     await expect(page.locator('.outfit-desk')).toHaveAttribute('data-mode', mode!);
     await expect(page.locator('#selected-look figure')).toHaveCount(mode === 'layered' ? 3 : 2);
     await expect(page.locator('#current-title')).toBeFocused();
-    if (await page.locator('#save-look').isEnabled()) await page.locator('#save-look').click();
+    if (await page.locator('#save-look').getAttribute('aria-pressed') !== 'true') await page.locator('#save-look').click();
     await page.locator('#theme').click();
     await page.reload(); await enter(page);
     await page.evaluate(() => { Math.random = () => 0; });
     await expect(page.locator('.outfit-desk')).toHaveAttribute('data-mode', mode!);
-    await expect(page.locator('#save-look')).toContainText('Outfit saved');
+    await expect(page.locator('#save-look')).toHaveAttribute('aria-pressed', 'true');
     await bounds(page);
   }
   expect(errors).toEqual([]);

@@ -22,7 +22,8 @@ test('spider-man-stitched-top onboarding preserves attached red sleeves across e
     await page.locator('.panel-tabs [data-panel=preview]').click();
     await expect(page.locator('#selected-look [data-selected-piece]')).toHaveCount(2);
     await expect(page.locator(`#selected-look [data-selected-piece="${bottomId}"]`)).toHaveCount(1);
-    await expect(page.locator(`#combine-outer option[value="${style.garmentId}"]`)).toHaveCount(0);
+    await expect(page.locator('#selected-look')).toHaveAttribute('data-top', style.garmentId);
+    await expect(page.locator('#selected-look')).toHaveAttribute('data-outer', '');
     await expect(page.locator('#current-description')).toContainText('ONE owned garment');
     await expect(page.locator('#current-description')).toContainText('permanently stitched');
     await expect(page.locator(`#selected-look [data-selected-piece="${style.garmentId}"] img`))

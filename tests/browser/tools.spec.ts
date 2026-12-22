@@ -84,8 +84,7 @@ test('rating a suggestion updates personal ordering and exclusion without changi
   await expect(page.locator('.tool-card').first()).toHaveAttribute('data-outfit', key);
   await expect(page.locator('.tool-card').first().locator('.personal-rating')).toContainText('5/5');
   await expect(page.locator('.tool-card').first().locator('.fashion-score')).toHaveAttribute('data-score', score!);
-  await page.locator('.topbar [data-nav=studio]').click();
-  await page.getByRole('navigation', { name: 'Wardrobe panels' }).getByRole('button', { name: 'Pairings', exact: true }).click();
+  await tool(page, 'pairings');
   const pairing = page.locator('#recommendation .personal-rating');
   const pairingKey = await pairing.getAttribute('data-personal-rating');
   await click(page, pairing);
@@ -229,7 +228,7 @@ test('unreadable private storage pauses personalised tools without breaking the 
   await expect(page.locator('#tool-daily')).toContainText('suggestions are paused');
   await expect(page.locator('#tool-daily .tool-card')).toHaveCount(0);
   await page.locator('.tabs [data-nav=studio]').click(); await click(page, page.locator('#save-look'));
-  await expect(page.locator('#save-look')).toContainText('Outfit saved');
+  await expect(page.locator('#save-look')).toHaveAttribute('aria-pressed', 'true');
 });
 
 test('SVG garment input is rejected and photo quota failures remain visibly unsaved', async ({ page }) => {

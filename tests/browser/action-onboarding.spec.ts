@@ -7,6 +7,7 @@ import { outfitKey } from '../../src/wardrobe';
 import { click, enter, openOptions, openStyle } from './viewport-helpers';
 import cosplay from '../../src/cosplay-style.json' with { type: 'json' };
 import { standaloneCosplayLooks } from '../../src/standalone-cosplay';
+import shacketCrop from '../../src/shacket-photo-crop.json' with { type: 'json' };
 
 const requested = new Set((process.env.VALET_ONBOARDING_IDS ?? '').split(',').filter(Boolean));
 const namedCosplayIds = new Set([...cosplay.looks.map(look => look.outerId), cosplay.greenJoggersId, ...standaloneCosplayLooks.map(look => look.garmentId)]);
@@ -118,7 +119,7 @@ for (const entry of onboardedEntries.filter(entry => requested.has(entry.garment
     await page.getByRole('button', { name: 'Styles', exact: true }).click();
     if (shacket) {
       const family = await openStyle(page, 'autumn-shacket');
-      await expect(family.locator('summary img')).toHaveAttribute('src', /styles\/shacket-autumn-coffee\.webp\?v=/);
+      await expect(family.locator('summary img')).toHaveAttribute('src', new RegExp(`${shacketCrop.assets['styles/shacket-autumn-coffee'].path.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\?v=`));
       await expect(family.locator('[data-gallery-outer],[data-gallery-tuck]')).toHaveCount(0);
       const inners = family.locator('[data-gallery-shirt="autumn-shacket"]');
       await inners.selectOption('white-tee');
@@ -127,11 +128,11 @@ for (const entry of onboardedEntries.filter(entry => requested.has(entry.garment
       await expect(family.locator('[data-style="shacket-cargo"]')).toHaveAttribute('data-outfit-key', `white-tee--black-cargos--outer-${id}`);
       await click(page, family.locator('[data-style="shacket-cargo"]'));
       await page.locator('.panel-tabs [data-panel=preview]').click();
-      await expect(page.locator('#combine-outer')).toHaveValue(id);
+      await expect(page.locator('#selected-look')).toHaveAttribute('data-outer', id);
       await expect(page.locator('#selected-look [data-selected-piece]')).toHaveCount(3);
       await page.reload(); await enter(page);
       await page.locator('.panel-tabs [data-panel=preview]').click();
-      await expect(page.locator('#combine-outer')).toHaveValue(id);
+      await expect(page.locator('#selected-look')).toHaveAttribute('data-outer', id);
     } else if (cargoDenim) {
       const family = await openStyle(page, 'minimal');
       await family.locator('[data-gallery-shirt="minimal"]').selectOption('white-tee');
@@ -177,7 +178,7 @@ for (const entry of onboardedEntries.filter(entry => requested.has(entry.garment
       await expect(family.locator('[data-gallery-tuck],[data-gallery-outer]')).toHaveCount(0);
       await click(page, family.locator('[data-style="hoodie-cargo"]'));
       await page.locator('.panel-tabs [data-panel=preview]').click();
-      await expect(page.locator('#combine-outer')).toHaveValue('');
+      await expect(page.locator('#selected-look')).toHaveAttribute('data-outer', '');
       await expect(page.locator('#look-rating [data-personal-rating]'))
         .toHaveAttribute('data-personal-rating', `${hoodieId}--${joggerId}`);
     } else if (entry.garment.model === 'short-sleeve') {

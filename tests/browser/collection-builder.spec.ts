@@ -554,7 +554,8 @@ test('empty, incomplete and missing drafts never overwrite the last catalogue lo
   await expect(page.locator('#selected-look figure')).toHaveCount(2);
   await click(page, page.locator('#selection-restore'));
   await expect(page.locator('#look-photo img')).toHaveAttribute('src', image!);
-  await expect(page.locator('#save-look')).toBeDisabled();
+  await expect(page.locator('#save-look')).toBeEnabled();
+  await expect(page.locator('#save-look')).toHaveAttribute('aria-pressed', 'true');
   await page.reload(); await enter(page);
   await expect(page.locator('#look-photo img')).toHaveAttribute('src', image!);
 });

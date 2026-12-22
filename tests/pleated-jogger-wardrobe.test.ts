@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto';
-import { readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { pleatedJoggerEntries, pleatedJoggerIds } from '../src/pleated-jogger-data';
 import { cosplayCombinations, describeOutfit, getGarment, hasOutfitArtwork, hoodieCombinations, outfitCombinations, outfitGarmentIds, outfitKey, outfitTuck, outfitUsesReference, shacketCombinations, shacketInners, shacketOuters, sweatshirtCombinations, sweatshirtTops, validOutfit, wardrobe } from '../src/wardrobe';
@@ -159,6 +159,7 @@ describe('Pleated Joggers bounded owned integration', () => {
     expect(suggestedRotation(insights, '2026-12-23').every(row => validOutfit(row.entry.look))).toBe(true);
     expect(todayPickCandidates(life).some(row => pleatedJoggerIds.has(row.bottomId))).toBe(false);
     expect(outfitBoard(boardForOutfit(look)!, id => life.photos[id])).toContain(life.photos[look.bottomId]);
+    mkdirSync('.local/pleated-joggers', { recursive: true });
     writeFileSync('.local/pleated-joggers/domain-coverage.json', JSON.stringify({
       supported: looks.length, catalogue: recipes.length, prospective: recipes.filter(row => !row.supportedByApp).length,
       orderedSets: new Set(recipes.map(row => row.garmentIds.join('--'))).size,

@@ -85,7 +85,7 @@ test('Pairings keeps original controls, selection and pager through Tools change
   await expect(page.locator('.toast')).toContainText('Selected:');
   await openPanel(page, 'preview');
   await click(page, page.locator('#save-look'));
-  await expect(page.locator('#save-look')).toContainText('Outfit saved');
+  await expect(page.locator('#save-look')).toHaveAttribute('aria-pressed', 'true');
   await openPanel(page, 'stylist');
   await expect(page.locator('#mood')).toHaveValue('everyday');
   await expect(page.locator('#lock-piece')).toBeChecked();

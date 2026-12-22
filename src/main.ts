@@ -1,5 +1,5 @@
 import './style.css';
-import { wardrobe, historicalGarments, getGarment, recommendations, describeOutfit, hasOutfitArtwork, outfitImage, outfitCoverImage, outfitEditorialTitle, outfitKey, outfitLabel, outfitMode, outfitOuter, outfitTuck, outfitUsesReference, outfitGarmentIds, shacketInners, shacketOuters, validOutfit, shortSleeveReference, type Category, type Mood, type Outfit } from './wardrobe';
+import { wardrobe, getGarment, recommendations, describeOutfit, hasOutfitArtwork, outfitImage, outfitCoverImage, outfitEditorialTitle, outfitKey, outfitLabel, outfitMode, outfitOuter, outfitTuck, outfitUsesReference, outfitGarmentIds, shacketOuters, validOutfit, shortSleeveReference, type Category, type Mood, type Outfit } from './wardrobe';
 import cargoDenim from './cargo-denim-style.json' with { type: 'json' };
 import { fashionDirections, fashionOutfit, fashionShirts, fashionTrouserColours, isGalleryOuter, trouserKind, type TrouserKind, type FashionDirection, type FashionVariant, type GalleryOuter } from './fashion';
 import { onboardedEntries } from './onboarded-garments.generated';
@@ -262,9 +262,7 @@ app.innerHTML = `
               <aside class="selection-rail" aria-labelledby="selection-title"><header><p class="eyebrow" id="selection-label">ON THE MODEL</p><h3 id="selection-title" tabindex="-1">The pieces.</h3><p id="selection-count"></p></header><div class="selected-look" id="selected-look" role="region" aria-label="Selected garment gallery" tabindex="0"></div><div class="selection-actions"><button id="selection-clear" class="secondary-button">Clear all</button><button id="selection-restore" class="secondary-button" hidden>Back to look</button></div></aside>
               <div class="cover-sheet">
                 <div class="studio-scene" id="look-scene">${studioLayers}<div class="look-photo" id="look-photo"></div><div class="combination-empty" id="combination-empty" hidden><div><p class="eyebrow">YOUR NEXT COMBINATION</p><div id="selection-board" class="selection-board"></div><h3 id="combination-empty-title"></h3><p id="combination-empty-message"></p><p id="combination-rating-status" hidden></p><div class="combination-review-actions"><button id="review-combination" class="secondary-button" hidden>Rate this combination</button><button id="export-combination" class="primary-button" hidden>Export combination request &darr;</button></div><p class="combination-export-note" id="combination-export-note" hidden>Piece details and this combination's rating for an agent, not automatic image generation. Nothing is uploaded.</p><p id="combination-export-status" role="status" hidden></p></div></div></div>
-                <div class="outfit-caption" role="group" aria-label="Outfit scores and caption"><div id="look-rating"></div><div class="cover-caption"><h2 id="current-title"></h2><p id="current-description"></p></div></div>
-                <label id="combine-cosplay-hem-control" class="combine-outer-control" hidden>Outer hem<select id="combine-cosplay-hem"><option value="untucked">Untucked</option><option value="tucked">Tucked (optional)</option></select></label>
-                <div class="look-bottom">${outerwear.length ? `<label class="combine-outer-control" for="combine-outer"><span>Combine / outer layer</span><select id="combine-outer" aria-describedby="combine-outer-help"><option value="">No outer layer</option>${outerwear.map(garment => `<option value="${garment.id}">${garment.name}</option>`).join('')}</select><small id="combine-outer-help">Open shackets use tucked smooth crews with jeans, cargos or open-hem Pleated Joggers, not cargo joggers. Named Cosplay uses only its allowed full sleeves and bottoms. Existing costumes stay untucked; Spider-Man alone offers an optional tucked hem. Incompatible pieces are replaced with supported defaults.</small></label>` : ''}<div><p class="eyebrow" id="look-mode"></p><p id="look-disclosure"></p></div><button id="save-look" class="primary-button">Save this outfit</button></div>
+                <div class="outfit-caption" role="group" aria-label="Outfit scores and caption"><div id="look-rating"></div><div class="cover-caption"><h2 id="current-title"></h2><p id="current-description"></p></div><button id="save-look" class="save-heart" type="button" aria-label="Save outfit" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 20.5 3.7 12.4C-1 7.6 5.7 1.1 10.1 5.5L12 7.4l1.9-1.9c4.4-4.4 11.1 2.1 6.4 6.9Z"/></svg><span>Save</span></button><div id="combine-cosplay-hem-control" class="preview-hem-control" hidden><select id="combine-cosplay-hem" aria-label="Outfit hem"><option value="untucked">Untucked</option><option value="tucked">Tucked (optional)</option></select></div></div>
               </div>
               <aside class="garment-looks" aria-labelledby="garment-looks-title">
                 <header><p class="eyebrow">ONE PIECE, EVERY POSSIBILITY</p><h3 id="garment-looks-title">Looks with this piece.</h3>
@@ -398,14 +396,16 @@ for (const stage of app.querySelectorAll<HTMLElement>('.studio-scene')) {
   document.addEventListener('visibilitychange', reset);
 }
 
-function persist(): void {
+function persist(): boolean {
   try {
     savePreferences(window.localStorage, preferences);
+    return true;
   } catch (error) {
     console.warn('Wardrobe preferences could not be saved.', error);
     const notice = document.querySelector<HTMLElement>('#storage-notice')!;
     notice.textContent = 'Browser storage is unavailable or full. Changes work for this visit only; use Export data before leaving.';
     notice.hidden = false;
+    return false;
   }
 }
 
@@ -452,8 +452,6 @@ function renderSelectedPieces(): void {
     ? outfitGarmentIds(look)
     : selectedGarments(collectionSelection).map(item => item.id);
   const match = collectionSelection === undefined ? look : matchCollection(collectionSelection, look);
-  const outerSelect = document.querySelector<HTMLSelectElement>('#combine-outer');
-  if (outerSelect) outerSelect.value = ids.find(id => outerwear.some(garment => garment.id === id)) ?? '';
   if (!ids.includes(exploredGarment)) exploredGarment = '';
   gallery.dataset.top = match?.topId ?? '';
   gallery.dataset.bottom = match?.bottomId ?? '';
@@ -565,13 +563,9 @@ function renderUncataloguedSelection(): void {
   document.querySelector('#look-photo')!.replaceChildren();
   updateWallpaper();
   document.querySelector('#look-rating')!.innerHTML = requestedLook ? scoreBadge(requestedLook, true) : '';
-  document.querySelector('#look-mode')!.textContent = 'COLLECTION / OUTFIT BUILDER';
   document.querySelector('#current-title')!.textContent = count === 0 ? 'A fresh start.' : complete ? 'A look to create.' : 'Keep building.';
   document.querySelector('#current-description')!.textContent = requestedLook ? outfitLabel(requestedLook)
     : count ? `${count} selected ${count === 1 ? 'piece' : 'pieces'}, shown in the gallery beside the preview.` : 'Choose pieces from Collection to build your look.';
-  document.querySelector('#look-disclosure')!.textContent = requestedLook
-    ? 'YOUR LAST CATALOGUE LOOK IS KEPT. THIS EXACT SELECTION HAS A METADATA-LED SCORE, NOT A MODEL IMAGE.'
-    : 'YOUR LAST CATALOGUE LOOK IS KEPT. CHOOSE AN EXACT COMPOSITION BEFORE ASSESSMENT.';
   document.querySelector<HTMLButtonElement>('#save-look')!.disabled = true;
   document.querySelector<HTMLElement>('#save-look')!.hidden = true;
   document.querySelector<HTMLElement>('#combination-empty')!.hidden = false;
@@ -631,8 +625,6 @@ function renderOutfit(): void {
   document.querySelector<HTMLElement>('#combine-cosplay-hem-control')!.hidden = !hemRecipe || cosplayHems(hemRecipe).length < 2;
   document.querySelector<HTMLSelectElement>('#combine-cosplay-hem')!.value = outfitTuck(look) ?? 'untucked';
   const mode = outfitMode(look);
-  const withdrawn = historicalGarments.some(g => g.id === look.topId);
-  const ownedShort = mode === 'short' && !outfitUsesReference(look);
   document.querySelector<HTMLInputElement>('#lock-piece')!.disabled = look.topId === shortSleeveReference.id;
   document.querySelector('#current-title')!.textContent = outfitEditorialTitle(look);
   document.querySelector('#look-rating')!.innerHTML = scores(look, true);
@@ -646,16 +638,6 @@ function renderOutfit(): void {
   document.querySelector<HTMLElement>('.outfit-desk')!.dataset.bottom = look.bottomId;
   document.querySelector<HTMLElement>('.outfit-desk')!.dataset.mode = mode;
   document.querySelector<HTMLElement>('.outfit-desk')!.dataset.stylingStatus = look.status;
-  document.querySelector('#look-mode')!.textContent = standaloneCosplayFor(look.topId) ? 'COSPLAY / TWO OWNED PIECES'
-    : isCosplayOutfit(look) ? 'COSPLAY / THREE OWNED PIECES'
-    : look.outerId ? 'AUTUMN SHACKET / THREE OWNED PIECES'
-    : mode === 'hoodie' ? 'HOODIE FEVER / TWO OWNED PIECES'
-    : mode === 'sweatshirt' ? 'SWEATSHIRTS / TWO OWNED PIECES'
-    : withdrawn ? 'HISTORICAL REFERENCE / OWNERSHIP WITHDRAWN' : ownedShort ? 'OWNED HALF SLEEVE / AI EDITORIAL' : look.status === 'recommended' ? 'COLOUR-REVIEWED / ONE OWNED TOP'
-    : look.status === 'held' ? 'MANUAL SELECTION / NOT A STYLIST PICK' : mode === 'layered' ? 'YOUR PRIMARY STYLE / TWO-TOP LAYERING' : 'SHORT-SLEEVE REFERENCE';
-  document.querySelector('#look-disclosure')!.textContent = withdrawn ? 'HISTORICAL REFERENCE / OWNERSHIP WITHDRAWN.'
-    : outfitUsesReference(look) ? 'HISTORICAL COLOUR STUDY / NOT CONFIRMED INVENTORY.'
-      : 'FICTIONAL EDITORIAL / NOT EXACT FABRIC OR FIT.';
   const recipe = (standaloneCosplayFor(look.topId) || look.outerId || mode === 'hoodie' || mode === 'sweatshirt' || look.bottomId === cargoDenim.id || getGarment(look.bottomId).model === 'pleated-jogger')
     && !hasOutfitArtwork(look) ? boardForOutfit(look) : undefined;
   document.querySelector('#look-photo')!.innerHTML = recipe ? outfitQuickLook(recipe)
@@ -666,12 +648,13 @@ function renderOutfit(): void {
   if (recipe) {
     document.querySelector<HTMLElement>('#look-scene')!.style.removeProperty('--studio-subject');
     renderOutfitTemplates(document.querySelector('#look-photo')!);
-    document.querySelector('#look-disclosure')!.textContent = 'REUSED FICTIONAL MODEL PHOTOGRAPH / APPROXIMATE FABRIC AND FIT.';
   }
   const saved = preferences.saved.some((item) => outfitKey(item) === outfitKey(look));
   const saveButton = document.querySelector<HTMLButtonElement>('#save-look')!;
-  saveButton.innerHTML = `${saved ? 'Outfit saved' : look.status === 'recommended' ? 'Save this outfit' : 'Save manual study'} <span aria-hidden="true">${saved ? '&check;' : '&hearts;'}</span>`;
-  saveButton.disabled = saved;
+  saveButton.querySelector('span')!.textContent = saved ? 'Saved' : 'Save';
+  saveButton.setAttribute('aria-pressed', String(saved));
+  saveButton.setAttribute('aria-label', saved ? 'Remove outfit from Saved' : 'Save outfit');
+  saveButton.disabled = false;
   renderCombinations();
   renderGarments();
 }
@@ -964,40 +947,6 @@ app.addEventListener('change', event => {
     wear(outfit);
     return;
   }
-  if (select.id === 'combine-outer') {
-    const current = requestedLook ?? preferences.outfit;
-    const pieces = collectionSelection ? selectedGarments(collectionSelection) : [];
-    const selectedTop = pieces.find(garment => garment.category === 'top')?.id ?? current.topId;
-    const selectedBottom = pieces.find(garment => garment.category === 'bottom')?.id ?? current.bottomId;
-    if (!select.value) {
-      const bottomId = validOutfit({ topId: selectedTop, bottomId: selectedBottom }) ? selectedBottom : 'black-cargos';
-      wear({ topId: selectedTop, bottomId });
-      if (bottomId !== selectedBottom) notify('Green cargo joggers belong only to Classic Cosplay; selected black cargo jeans without its outer.');
-      return;
-    }
-    if (!outerwear.some(garment => garment.id === select.value)) throw new Error('Choose an owned outer layer.');
-    const cosplay = cosplayLookFor(select.value);
-    if (cosplay) {
-      wear({
-        topId: cosplay.innerIds.includes(selectedTop) ? selectedTop : cosplay.defaultInnerId,
-        bottomId: cosplay.bottomIds.includes(selectedBottom) ? selectedBottom : cosplay.defaultBottomId,
-        outerId: cosplay.outerId,
-        tuck: 'untucked',
-      });
-      return;
-    }
-    const inners = shacketInners();
-    const topId = inners.some(garment => garment.id === selectedTop) ? selectedTop
-      : inners.find(garment => garment.id === 'white-tee')?.id ?? inners[0]?.id;
-    const bottoms = wardrobe.filter(garment => garment.category === 'bottom' && topId
-      && validOutfit({ topId, bottomId: garment.id, outerId: select.value }));
-    const bottomId = bottoms.some(garment => garment.id === selectedBottom) ? selectedBottom
-      : bottoms.find(garment => garment.id === 'black-cargos')?.id ?? bottoms[0]?.id;
-    const look = topId && bottomId ? { topId, bottomId, outerId: select.value } : undefined;
-    if (!look || !validOutfit(look)) throw new Error('No supported smooth crew and jeans or cargo combination is available.');
-    wear(look);
-    return;
-  }
   if (select.dataset.savedVariant) {
     const look = preferences.saved.find(variant => variant.id === select.value);
     if (!look || savedCombinationKey(look) !== select.dataset.savedVariant) throw new Error('Choose an existing saved variant.');
@@ -1141,13 +1090,20 @@ document.querySelector('#save-look')!.addEventListener('click', () => {
     notify('This selection has no catalogue combination yet. Export a combination request instead.');
     return;
   }
-  if (preferences.saved.some((look) => outfitKey(look) === outfitKey(preferences.outfit))) return;
-  preferences.saved.push({ ...preferences.outfit, id: outfitKey(preferences.outfit) });
-  savedVariants.set(savedCombinationKey(preferences.outfit), outfitKey(preferences.outfit));
-  persist();
+  const key = outfitKey(preferences.outfit);
+  const saved = preferences.saved.some(look => outfitKey(look) === key);
+  if (saved) {
+    preferences.saved = preferences.saved.filter(look => outfitKey(look) !== key);
+    savedVariants.delete(savedCombinationKey(preferences.outfit));
+  } else {
+    preferences.saved.push({ ...preferences.outfit, id: key });
+    savedVariants.set(savedCombinationKey(preferences.outfit), key);
+  }
+  const durable = persist();
   renderSaved();
   renderOutfit();
-  notify('Outfit added to your saved looks.');
+  notify(durable ? saved ? 'Outfit removed from Saved.' : 'Outfit added to Saved.'
+    : `Outfit ${saved ? 'removed from' : 'added to'} Saved for this visit only. Browser storage could not save this change.`);
 });
 document.querySelector('#selection-clear')!.addEventListener('click', () => {
   selectCollection([]);

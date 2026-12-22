@@ -97,6 +97,14 @@ export async function choosePieces(page: Page, topId: string, bottomId: string):
   await click(page, page.locator(`[data-garment="${topId}"]`));
   await click(page, page.locator(`[data-garment="${bottomId}"]`));
 }
+export async function chooseShacket(page: Page, outerId: string, topId = 'white-tee', bottom: 'cargo' | 'denim' = 'cargo'): Promise<void> {
+  const family = await openStyle(page, 'autumn-shacket');
+  await family.locator('[data-gallery-outerwear="autumn-shacket"]').selectOption(outerId);
+  await family.locator('[data-gallery-shirt="autumn-shacket"]').selectOption(topId);
+  await click(page, family.locator(`[data-style="shacket-${bottom}"]`));
+  await page.locator('.panel-tabs [data-panel=preview]').click();
+  await expect(page.locator('#selected-look')).toHaveAttribute('data-outer', outerId);
+}
 export async function fill(page: Page, locator: Locator, value: string): Promise<void> {
   await (await screen(page, locator)).fill(value);
 }

@@ -10,7 +10,7 @@ export function personalRatingBadge(look: Outfit, state?: RatingState, interacti
   const tag = interactive ? 'button' : 'span', ready = state?.ready ?? false;
   const value = state?.value, temporary = value !== undefined && state?.temporary;
   const label = !ready ? 'Loading' : value === undefined ? (interactive ? 'Rate outfit' : 'Not rated') : `${value}/5`;
-  return `<${tag} class="personal-rating" data-personal-rating="${outfitKey(look)}"${interactive
+  return `<${tag} class="personal-rating" data-rating="${ready && value !== undefined ? value : 'unrated'}" data-personal-rating="${outfitKey(look)}"${interactive
     ? ` type="button" aria-haspopup="dialog" aria-label="Your rating: ${value === undefined ? 'not rated' : `${value} out of 5`}. ${temporary ? 'Not saved. ' : ''}Rate this outfit"${ready ? '' : ' disabled'}` : ''}><span>Your rating</span><strong>${label}</strong>${temporary ? '<em>Not saved</em>' : ''}</${tag}>`;
 }
 
