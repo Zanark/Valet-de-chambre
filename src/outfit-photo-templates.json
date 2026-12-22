@@ -437,13 +437,13 @@
   },
   "cosplay-spider-man-untucked": {
     "family": "cosplay-spider-man-untucked",
-    "photo": "editorial/cosplay-templates/spider-man-untucked.webp",
-    "sha256": "650c9ade32fe1b8f3a319341f118509a9ec5ca712d5cd46f88afdbd530a140b9",
+    "photo": "editorial/cosplay-templates/spider-man-untucked-webshooter-v1.webp",
+    "sha256": "a2eab08c4398f3941c6cc2aba1ec71b05cc4510986d9e8662de3058a6a9476fc",
     "masks": {
-      "top": "editorial/cosplay-templates/spider-man-untucked-top.png",
-      "bottom": "editorial/cosplay-templates/spider-man-untucked-bottom.png"
+      "top": "editorial/cosplay-templates/spider-man-untucked-webshooter-v1-top.png",
+      "bottom": "editorial/cosplay-templates/spider-man-untucked-webshooter-v1-bottom.png"
     },
-    "limits": "REUSABLE SPIDER-MAN UNTUCKED STYLE BASE / Separate native photographic hem base. Fixed smooth red webbed crew outer, front spider, black side panels, face, inverted city, shoes and every unmasked pixel retained. Only full-sleeve inner and bottom garment masks recolour. Pictured baggy gathered jogger geometry, pockets and inner construction remain approximate even for selected cargo denim or ribbed sleeves; not exact cut, calibrated dye, personal fit or actual wear. No fixed-photograph exception, no exact-outfit editorial, no added owned accessory. Pose-uniqueness verification paused."
+    "limits": "REUSABLE SPIDER-MAN UNTUCKED WEB-SHOOTER STYLE BASE / Owner-authorized edit of the existing native fictional-adult photographic freefall base, shared by all 12 untucked sleeve/bottom aliases. Both red mechanical wrist shooters and the camera-directed white web are presentation props, not inventory or clothing-score evidence. Fixed red webbed oversized half sleeve, separate full-sleeve geometry, untucked hem, face, inverted city, shoes and every unmasked pixel of this edited base remain unchanged during runtime recolouring. Only inset inner-sleeve and bottom garment masks recolour; narrow clothing edges retain the photographed black. Gathered jogger geometry and smooth inner construction remain approximate for selected denim or ribbed sleeves; not exact cut, calibrated dye, personal fit or actual wear. The generative edit itself is not pixel-preserving. No dedicated exact-outfit editorial, saved personal rating or added owned accessory inferred. Separate tucked and stitched templates remain unchanged. Pose-uniqueness verification paused."
   },
   "cosplay-spider-man-tucked": {
     "family": "cosplay-spider-man-tucked",

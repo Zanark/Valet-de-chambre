@@ -1,0 +1,138 @@
+{
+  "schemaVersion": 1,
+  "revision": "spider-man-untucked-webshooter-v1",
+  "baselineCommit": "5d6ecb5f3374572eb4225356e5ff25f6f2884e41",
+  "templateFamily": "cosplay-spider-man-untucked",
+  "requestedTitle": "Webline / Midnight Gather / Freefall",
+  "authority": "Owner explicitly authorized editing the existing reusable untucked photographic template with wrist devices and a web directed toward camera; not dedicated exact-outfit production.",
+  "tool": "image_generation",
+  "method": "Reference-conditioned edit of the actual original native 1024x1536 standalone master; not the supplied UI screenshot. Native output retained without upscaling; aspect-preserving 533x800 image centred in the existing 600x800 runtime frame. Source-aligned inset garment masks exclude skin, props, effects and background.",
+  "originalMaster": {
+    "path": "editorial/cosplay-templates/spider-man-untucked-master.png",
+    "sha256": "821e8d93de9dbfc9be16134b84fcc264acd2faf2acadde9e795157a97f76ec5e"
+  },
+  "master": {
+    "path": "editorial/cosplay-templates/spider-man-untucked-webshooter-v1-master.png",
+    "sha256": "4e013e4e6f54da2430870439852fc8acf3d55acf2c284ce10705d709f2d81baf",
+    "dimensions": [
+      1024,
+      1536
+    ]
+  },
+  "photo": {
+    "path": "editorial/cosplay-templates/spider-man-untucked-webshooter-v1.webp",
+    "sha256": "a2eab08c4398f3941c6cc2aba1ec71b05cc4510986d9e8662de3058a6a9476fc",
+    "dimensions": [
+      600,
+      800
+    ]
+  },
+  "masks": {
+    "top": {
+      "path": "editorial/cosplay-templates/spider-man-untucked-webshooter-v1-top.png",
+      "sha256": "e3436a4ae347d1c4bddd4178dfacd411382b74935fae64dd164decc99ed7d176"
+    },
+    "bottom": {
+      "path": "editorial/cosplay-templates/spider-man-untucked-webshooter-v1-bottom.png",
+      "sha256": "74711d5918b4d7d8d9e54cb762409ff9f0bf1d324104c52c15253a9ab8382bd5"
+    }
+  },
+  "affectedAliases": [
+    {
+      "key": "black-henley--black-cargos--outer-spider-man-half-sleeve",
+      "boardKey": "black-henley--spider-man-half-sleeve--black-cargos--untucked",
+      "innerId": "black-henley",
+      "bottomId": "black-cargos",
+      "hem": "untucked"
+    },
+    {
+      "key": "black-henley--black-cargo-joggers--outer-spider-man-half-sleeve",
+      "boardKey": "black-henley--spider-man-half-sleeve--black-cargo-joggers--untucked",
+      "innerId": "black-henley",
+      "bottomId": "black-cargo-joggers",
+      "hem": "untucked"
+    },
+    {
+      "key": "black-henley--brown-cargo-joggers--outer-spider-man-half-sleeve",
+      "boardKey": "black-henley--spider-man-half-sleeve--brown-cargo-joggers--untucked",
+      "innerId": "black-henley",
+      "bottomId": "brown-cargo-joggers",
+      "hem": "untucked"
+    },
+    {
+      "key": "red-tee--black-cargos--outer-spider-man-half-sleeve",
+      "boardKey": "red-tee--spider-man-half-sleeve--black-cargos--untucked",
+      "innerId": "red-tee",
+      "bottomId": "black-cargos",
+      "hem": "untucked"
+    },
+    {
+      "key": "red-tee--black-cargo-joggers--outer-spider-man-half-sleeve",
+      "boardKey": "red-tee--spider-man-half-sleeve--black-cargo-joggers--untucked",
+      "innerId": "red-tee",
+      "bottomId": "black-cargo-joggers",
+      "hem": "untucked"
+    },
+    {
+      "key": "red-tee--brown-cargo-joggers--outer-spider-man-half-sleeve",
+      "boardKey": "red-tee--spider-man-half-sleeve--brown-cargo-joggers--untucked",
+      "innerId": "red-tee",
+      "bottomId": "brown-cargo-joggers",
+      "hem": "untucked"
+    },
+    {
+      "key": "charcoal-tee--black-cargos--outer-spider-man-half-sleeve",
+      "boardKey": "charcoal-tee--spider-man-half-sleeve--black-cargos--untucked",
+      "innerId": "charcoal-tee",
+      "bottomId": "black-cargos",
+      "hem": "untucked"
+    },
+    {
+      "key": "charcoal-tee--black-cargo-joggers--outer-spider-man-half-sleeve",
+      "boardKey": "charcoal-tee--spider-man-half-sleeve--black-cargo-joggers--untucked",
+      "innerId": "charcoal-tee",
+      "bottomId": "black-cargo-joggers",
+      "hem": "untucked"
+    },
+    {
+      "key": "charcoal-tee--brown-cargo-joggers--outer-spider-man-half-sleeve",
+      "boardKey": "charcoal-tee--spider-man-half-sleeve--brown-cargo-joggers--untucked",
+      "innerId": "charcoal-tee",
+      "bottomId": "brown-cargo-joggers",
+      "hem": "untucked"
+    },
+    {
+      "key": "charcoal-ribbed--black-cargos--outer-spider-man-half-sleeve",
+      "boardKey": "charcoal-ribbed--spider-man-half-sleeve--black-cargos--untucked",
+      "innerId": "charcoal-ribbed",
+      "bottomId": "black-cargos",
+      "hem": "untucked"
+    },
+    {
+      "key": "charcoal-ribbed--black-cargo-joggers--outer-spider-man-half-sleeve",
+      "boardKey": "charcoal-ribbed--spider-man-half-sleeve--black-cargo-joggers--untucked",
+      "innerId": "charcoal-ribbed",
+      "bottomId": "black-cargo-joggers",
+      "hem": "untucked"
+    },
+    {
+      "key": "charcoal-ribbed--brown-cargo-joggers--outer-spider-man-half-sleeve",
+      "boardKey": "charcoal-ribbed--spider-man-half-sleeve--brown-cargo-joggers--untucked",
+      "innerId": "charcoal-ribbed",
+      "bottomId": "brown-cargo-joggers",
+      "hem": "untucked"
+    }
+  ],
+  "limits": [
+    "One shared reusable photographic template for 12 untucked aliases; no new inventory, assessment, private key or rating.",
+    "Props and web are not owned garments or scoring evidence. Retained jogger silhouette and smooth full-sleeve fabric approximate denim/ribbed selections.",
+    "The generated edit changes source pixels; exact unmasked-pixel preservation applies only to runtime recolouring of this edited base.",
+    "Inset masks intentionally leave a narrow photographed-black garment edge unchanged; dyes, fabric, geometry and personal fit remain approximate.",
+    "Original untucked, separate tucked, stitched, Yuji and all historical asset URLs are retained. Pose-uniqueness review remains paused."
+  ],
+  "review": {
+    "scope": "Bounded native full-frame, near-wrist, far-wrist and face details plus garment-mask overlays; no full-catalogue or uniqueness audit.",
+    "observed": "Recognizable unmasked adult face; inverted city; red web-grid oversized half sleeve over black full sleeves; correct free untucked hem; black cargo-jogger appearance; both complete shoes. Both wrists wear red mechanical devices. Near palm has extended index/little fingers, folded middle/ring and a plausible thumb. White strand attaches at the wrist nozzle and expands toward the foreground, away from face and chest.",
+    "acceptance": "Agent visual review, not owner acceptance."
+  }
+}
