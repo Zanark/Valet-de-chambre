@@ -119,7 +119,8 @@ test('the reusable layer photo recolours masked sleeves, outer and trousers with
   changes.changed.forEach(count => expect(count).toBeGreaterThan(1000));
   expect(changes.outside).toBe(0);
   await expect(page.locator('#board-detail .outfit-board img')).toHaveCount(3);
-  await expect(template).toContainText('RECOLOURED PHOTO');
+  await expect(template.locator('.template-label')).toHaveCount(0);
+  await expect(template.locator('canvas')).toHaveAccessibleName(/Recoloured photographic template:.*not exact fit/);
   await page.locator('#board-close').click();
   await page.locator('#board-mode').selectOption('long');
   await click(page, await boardCard(page, 'lilac-tee--light-grey-jeans--tucked'));

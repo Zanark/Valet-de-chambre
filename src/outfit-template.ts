@@ -3,7 +3,6 @@ import { outfitCatalogue, type OutfitVariant } from './outfit-catalogue';
 import { editorialAsset } from './editorial-assets';
 import registeredTemplates from './outfit-photo-templates.json' with { type: 'json' };
 import './outfit-template.css';
-import { onboardedEntries } from './onboarded-garments.generated';
 import { checkedColour, checkedPattern } from './checked-pattern';
 import shacketStyle from './shacket-style.json' with { type: 'json' };
 import sweatshirtStyle from './sweatshirt-style.json' with { type: 'json' };
@@ -55,18 +54,13 @@ export function outfitQuickLook(recipe: OutfitVariant): string {
   if (!recipe.outfit) throw new Error('An existing model editorial needs its exact outfit identity.');
   return `<span class="outfit-quick-look" data-editorial-key="${recipe.key}">
     <span class="outfit-editorial-frame combination-editorial image-frame"><img src="${editorialAsset(outfitImage(recipe.outfit))}" alt="Fictional adult model editorial: ${recipe.garments.map(garment => garment.name).join(' + ')}. Generated garment approximation, not exact fit." loading="lazy" decoding="async" width="600" height="800"><span class="image-failure" hidden>Model editorial unavailable. No template substituted; the garment references remain available.</span></span>
-    <span class="template-label">MODEL EDITORIAL / GENERATED APPROXIMATION</span>
   </span>`;
 }
 
 export function outfitTemplate(recipe: OutfitVariant): string {
   const base = photoTemplateFor(recipe);
   return `<span class="outfit-template" data-template-key="${recipe.key}" data-template-family="${base.family}" data-template-photo="${base.photo}">
-    <canvas width="600" height="800" role="img" aria-label="Recoloured photographic template: ${recipe.garments.map(garment => garment.name).join(' + ')}. Reused fictional model, approximate colours and base fabric, not exact fit.">Photographic outfit colour preview.</canvas>
-    ${recipe.garmentIds.includes(shacketStyle.blackOuter.id) ? '<span class="template-label">BLACK CORDUROY COLOUR VARIANT / BASE COLLAR, POCKETS AND CUT NOT INDEPENDENTLY CONFIRMED</span>' : ''}
-    ${recipe.garmentIds.includes(shacketStyle.denimOuter.id) ? '<span class="template-label">DENIM COLOUR ONLY / CORDUROY BASE AND TWO CHEST POCKETS RETAINED</span>' : ''}
-    ${getGarment(recipe.garmentIds.at(-1)!).model === 'cargo' && getGarment(recipe.garmentIds.at(-1)!).texture === 'denim' ? '<span class="template-label">CARGO DENIM COLOUR GUIDE / BASE TROUSERS RETAINED, NOT EXACT DENIM WEAVE, PATCH POCKETS OR LEG WIDTH</span>' : ''}
-    <span class="template-label">RECOLOURED PHOTO / REUSED STYLE BASE${onboardedEntries.some(entry => recipe.garmentIds.includes(entry.garment.id)) ? '<br>BASE FABRIC AND CUT RETAINED / NOT EXACT GARMENT' : recipe.garmentIds.some(id => id === 'navy-half-sleeve' || isSmoothHenley(id)) ? '<br>BASE TEXTURE RETAINED / NOT EXACT SMOOTH FABRIC' : ''}${getGarment(recipe.garmentIds[0]).model === 'sweatshirt' ? `<br>${base.limits}` : ''}${recipe.garmentIds.some(id => checkedPattern(id)) ? '<br>CHECK PLACEMENT APPROXIMATE / NAVY BASE POCKETS AND CUT RETAINED' : ''}</span>
+    <canvas width="600" height="800" role="img" aria-label="Recoloured photographic template: ${recipe.garments.map(garment => garment.name).join(' + ')}. Reused fictional model, approximate colours and base fabric, not exact fit." aria-description="${base.limits.replace(/&/g, '&amp;').replace(/"/g, '&quot;')}">Photographic outfit colour preview.</canvas>
     <span class="template-error" role="status" hidden>Photographic preview unavailable. The garment photographs and names remain available.</span>
   </span>`;
 }

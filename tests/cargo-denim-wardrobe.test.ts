@@ -31,7 +31,7 @@ describe.skipIf(!entry)('owned dark indigo cargo denim', () => {
       expect(hasOutfitArtwork(look)).toBe(false);
       expect(describeOutfit(look)).toMatchObject({ status: 'held', score: 0 });
       expect(fashionReview(look)).toMatchObject({
-        edition: look.topId === 'pink-clay-sweatshirt' ? 'valet-fashion-v28-brighter-pink' : getGarment(look.topId).model === 'sweatshirt' ? 'valet-fashion-v26-sweatshirts'
+        edition: look.topId === 'pink-clay-sweatshirt' ? 'valet-fashion-v29-light-pink' : getGarment(look.topId).model === 'sweatshirt' ? 'valet-fashion-v26-sweatshirts'
           : look.outerId === 'black-corduroy-shacket' ? 'valet-fashion-v25-black-corduroy' : 'valet-fashion-v24-indigo-cargo-denim', reference: false,
       });
     }

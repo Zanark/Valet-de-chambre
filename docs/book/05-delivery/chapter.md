@@ -7,6 +7,41 @@ This release chapter connects build output, hosting and evidence. You should be
 able to release a small inventory change without publishing private references
 or mistaking a green local build for a public website.
 
+## Choose the presentation without changing the outfit
+
+The owner points at a garment board in Compare and an already-working
+recoloured model elsewhere. The missing feature is routing, not another
+image-generation pipeline. Use the existing shared quick look: an exact
+editorial wins; otherwise the exact supported recipe selects a registered
+photographic base and garment masks. Compare defaults to this route while
+retaining exact-editorial-only and explicit garment-board choices. Styles,
+the garment explorer, Saved and automatic suggestions reuse the same
+renderer. Individual garment cards stay garment-only, and the intentionally
+board/name-only All outfits grid stays unchanged. [S150]
+
+Both model wrappers and canvases must inherit the same viewport-bounded
+three-to-four portrait frame as ordinary photographs. Test a real editorial
+opposite the light-pink/brown template, then switch to an exact three-piece
+board. Focusing and scrolling controls must not move either picture.
+A sweatshirt legitimately has one untucked variant: a hidden hem selector
+is not a missing keyboard target. Test its visible outfit selector instead.
+
+The owner also removes the text strips covering the images. Delete those
+overlays, not the visible decoding errors or the provenance. Accessible
+canvas names/descriptions, outside-image notes and exported base limits
+continue to distinguish a reused fictional-model approximation from exact
+garments or fit. A failed existing editorial must never silently become a
+template; a failed template must never silently become a successful board.
+
+**Changed-condition retry:** the earlier brighter pink was too saturated.
+Lightness and chroma are separate choices. The new low-chroma blush swatch
+and three immutable product editions change together, preserving the old
+alpha, all non-garment opaque pixels and historical URLs. Independently
+reassess only the eight affected outfits as v29; the other32 reviews remain
+unchanged. A derivative receipt is not a new native generation or calibrated
+dye evidence. Cancel the superseded release before deployment rather than
+letting an obsolete interpretation become the public default. [S150]
+
 ### Do not restore an obsolete design to satisfy its test
 
 The next complete Website invocation passes132 domains and156 browser cases,

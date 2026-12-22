@@ -7,6 +7,22 @@ Each style has its own photographic base; standalone tucked and untucked
 looks use separate bases. Dedicated outfit editorials replace these previews
 wherever available.
 
+## Default outfit presentation
+
+Compare defaults to **Model photos and colour previews**: the exact existing
+editorial first, otherwise the registered recoloured photograph for that
+recipe. Its Display menu retains **Model editorial when available** (a board
+when no exact editorial exists) and **Garment boards**. Styles, garment looks,
+Saved and automatic suggestions reuse the same photographic quick look.
+Automatic tools keep their garment references/private photo overrides too.
+Individual garments remain product photographs; the All outfits grid remains
+boards and names only, with the model after opening a card.
+
+Images have no caption strips. Approximation, reused-pose and retained
+fabric/geometry information remains in accessible image descriptions,
+outside-image guidance and exported template metadata. Real image failures
+remain visible; no failed exact editorial silently changes to a template.
+
 ## Garments on the card, preview in the detail
 
 **All outfits** shows155 garment-board cards with outfit names. Neither

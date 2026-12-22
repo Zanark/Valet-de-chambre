@@ -698,14 +698,21 @@
       "issue": "https://github.com/Zanark/Valet-de-chambre/issues/101",
       "number": 101,
       "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhT1lZM",
-      "bodyHash": "53cef675a3ef102d2f2137833d4fc6046ad569af40db60c5028912bd718da9ea",
+      "bodyHash": "871b704457b71c05e8271723c65c4ffec4e411df6bae806dd7a7bf5573904986",
       "status": "In Progress"
     },
     "103_BRIGHTER_PINK_CLAY.todo": {
       "issue": "https://github.com/Zanark/Valet-de-chambre/issues/102",
       "number": 102,
       "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhT1lgc",
-      "bodyHash": "5b81bfdc469453dff8bb8054bb8b0e0e7b7ce175f711f881faac4fb5988166dc",
+      "bodyHash": "f0786c2006a8fe52799e33bb88cb1bd0ac664f2d73037627bd9906f971330687",
+      "status": "In Progress"
+    },
+    "104_PHOTOGRAPHIC_DEFAULTS_AND_QUIET_IMAGES.todo": {
+      "issue": "https://github.com/Zanark/Valet-de-chambre/issues/103",
+      "number": 103,
+      "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhT3PWM",
+      "bodyHash": "0a1568d3cd62fff6f24786a74138c65938b743c09cb59c401891637e8afb8133",
       "status": "In Progress"
     }
   },

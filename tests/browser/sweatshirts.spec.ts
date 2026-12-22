@@ -23,7 +23,7 @@ for (const id of style.garmentIds) {
     await expect(product.locator('.garment-info')).toHaveText(getGarment(id).name);
     await expect(product.locator('.garment-info > :not(strong)')).toHaveCount(0);
     await expect(product.locator('img')).toHaveAttribute('src', new RegExp(id === 'pink-clay-sweatshirt'
-      ? `garments/revisions/${id}-bright-v2-outlined\\.webp\\?v=` : `garments/outlined/${id}\\.webp\\?v=`));
+      ? `garments/revisions/${id}-light-v3-outlined\\.webp\\?v=` : `garments/outlined/${id}\\.webp\\?v=`));
     await click(page, product);
     await expect(page.locator(`[data-selected-piece="${id}"]`)).toHaveCount(1);
     await page.locator('.panel-tabs [data-panel=combinations]').click();
@@ -55,7 +55,8 @@ for (const id of style.garmentIds) {
       const preview = page.locator('#look-photo [data-template-key]');
       await expect(preview).toHaveAttribute('data-template-family', `sweatshirt-${style.oversizedIds.includes(id) ? 'oversized' : 'relaxed'}-untucked`);
       await expect(preview).toHaveAttribute('data-template-ready', 'true');
-      await expect(preview).toContainText('not exact owned fit');
+      await expect(preview.locator('canvas')).toHaveAttribute('aria-description', /not exact owned fit/);
+      await expect(preview.locator('.template-label')).toHaveCount(0);
       const audit = await preview.evaluate(async element => {
         const output = element.querySelector('canvas')!;
         const data = output.getContext('2d')!.getImageData(0, 0, 600, 800).data;
@@ -93,13 +94,13 @@ for (const id of style.garmentIds) {
       await click(page, page.locator('#board-export'));
       const request = JSON.parse(await readFile((await (await pending).path())!, 'utf8'));
       expect(request.selection).toMatchObject({ garmentIds: [id, bottom], requestedHem: 'untucked', layerOrder: [id] });
-      expect(request.assessment.edition).toBe(id === 'pink-clay-sweatshirt' ? 'valet-fashion-v28-brighter-pink' : cargoDenim.ownerCorrectedIds.includes(bottom)
+      expect(request.assessment.edition).toBe(id === 'pink-clay-sweatshirt' ? 'valet-fashion-v29-light-pink' : cargoDenim.ownerCorrectedIds.includes(bottom)
         ? 'valet-fashion-v27-cargo-denim-correction' : 'valet-fashion-v26-sweatshirts');
       expect(request.template).toMatchObject({ garmentIds: [id, bottom], hem: 'untucked', approximate: true, generatedImageFiles: 0 });
       expect(request.template.sourceSHA256).toMatch(/^[a-f0-9]{64}$/);
       expect(request.imageGeneration).toMatchObject({ personalRating: null, eligible: false, automaticGeneration: false, status: 'rate-first' });
       for (const piece of request.selection.pieces) expect(piece.reference.url)
-        .toMatch(/(?:outlined\/[^/]+|revisions\/(?:(?:beige|grey|brown)-cargo-joggers-clean-v2|pink-clay-sweatshirt-bright-v2)-outlined)\.webp\?v=[a-f0-9]{12}$/);
+        .toMatch(/(?:outlined\/[^/]+|revisions\/(?:(?:beige|grey|brown)-cargo-joggers-clean-v2|pink-clay-sweatshirt-light-v3)-outlined)\.webp\?v=[a-f0-9]{12}$/);
       await click(page, page.locator('#board-close'));
       await page.getByRole('button', { name: 'Styles', exact: true }).click();
     }
@@ -127,7 +128,7 @@ test('grey-oversized-sweatshirt onboarding keeps phone ratings, Saved, Compare a
   await expect(page.locator('#compare-left optgroup[label=Sweatshirts] option')).toHaveCount(40);
   await page.locator('#compare-left').selectOption(`${key}--untucked`);
   await expect(page.locator('#compare-left-hem-label')).toBeHidden();
-  await expect(page.locator('#compare-left-result [data-board-piece]')).toHaveCount(2);
+  await expect(page.locator('#compare-left-result [data-template-key]')).toHaveAttribute('data-template-ready', 'true');
   await openOptions(page); await page.locator('#export-data').click();
   const pending = page.waitForEvent('download');
   await page.locator('#download-preferences').click();

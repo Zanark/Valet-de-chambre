@@ -57,11 +57,11 @@ describe('owned Sweatshirts construction boundary', () => {
     expect(() => photoTemplateFor({ ...boardForOutfit(looks[0])!, hem: 'tucked' })).toThrow(/Sweatshirts/);
   });
 
-  it('updates only eight brighter-pink judgments, preserves the other reviews and keeps rating eligibility distinct', () => {
+  it('updates only eight light-pink judgments, preserves the other reviews and keeps rating eligibility distinct', () => {
     expect(sweatshirtEntries.flatMap(entry => Object.keys(entry.compositions)).sort()).toEqual(looks.map(outfitKey).sort());
     for (const look of looks) {
       const review = fashionReview(look);
-      expect(review).toMatchObject({ edition: look.topId === 'pink-clay-sweatshirt' ? 'valet-fashion-v28-brighter-pink' : cargoDenim.ownerCorrectedIds.includes(look.bottomId)
+      expect(review).toMatchObject({ edition: look.topId === 'pink-clay-sweatshirt' ? 'valet-fashion-v29-light-pink' : cargoDenim.ownerCorrectedIds.includes(look.bottomId)
         ? 'valet-fashion-v27-cargo-denim-correction' : 'valet-fashion-v26-sweatshirts', reference: false });
       expect(review.points).toHaveLength(5);
       review.points.forEach((point, index) => {
@@ -70,10 +70,10 @@ describe('owned Sweatshirts construction boundary', () => {
       expect(review.total).toBe(review.points.reduce((sum, point) => sum + point, 0));
       expect(review.note.length).toBeGreaterThan(180);
       if (look.topId === 'pink-clay-sweatshirt') {
-        expect(review.note).toMatch(/[Bb]right rose pink/);
+        expect(review.note).toMatch(/[Ll]ight.*blush pink|[Pp]ale blush pink/);
         expect(review.note).not.toMatch(/[Pp]ale dusty|[Pp]ale muted/);
         expect(photoTemplateFor(boardForOutfit(look)!)).toMatchObject({ family: 'sweatshirt-relaxed-untucked' });
-        expect(getGarment(look.topId).color).toBe('#e891a7');
+        expect(getGarment(look.topId).color).toBe('#efd0d6');
       }
     }
     const direction = fashionDirections.find(direction => direction.id === style.styleId)!;
@@ -122,10 +122,10 @@ describe('owned Sweatshirts construction boundary', () => {
       expect(matchCollection(ids, row.outfit)).toEqual(row.outfit);
       const request = combinationRequest(ids, 'https://zanark.github.io/Valet-de-chambre/', '2026-12-22T06:26:10.069Z', row.outfit);
       expect(request.selection).toMatchObject({ garmentIds: ids, requestedHem: 'untucked', layerOrder: [row.outfit.topId], status: 'catalogued' });
-      expect(request.assessment!.edition).toBe(row.outfit.topId === 'pink-clay-sweatshirt' ? 'valet-fashion-v28-brighter-pink' : cargoDenim.ownerCorrectedIds.includes(row.outfit.bottomId)
+      expect(request.assessment!.edition).toBe(row.outfit.topId === 'pink-clay-sweatshirt' ? 'valet-fashion-v29-light-pink' : cargoDenim.ownerCorrectedIds.includes(row.outfit.bottomId)
         ? 'valet-fashion-v27-cargo-denim-correction' : 'valet-fashion-v26-sweatshirts');
       for (const piece of request.selection.pieces) {
-        expect(piece.reference.repositoryPath).toBe(piece.id === 'pink-clay-sweatshirt' ? `public/editorial/garments/revisions/${piece.id}-bright-v2-outlined.webp`
+        expect(piece.reference.repositoryPath).toBe(piece.id === 'pink-clay-sweatshirt' ? `public/editorial/garments/revisions/${piece.id}-light-v3-outlined.webp`
           : ['beige-cargo-joggers', 'grey-cargo-joggers', 'brown-cargo-joggers'].includes(piece.id)
             ? `public/editorial/garments/revisions/${piece.id}-clean-v2-outlined.webp`
             : `public/editorial/garments/outlined/${piece.id}.webp`);

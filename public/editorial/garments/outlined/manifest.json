@@ -479,14 +479,15 @@
     },
     {
       "id": "pink-clay-sweatshirt",
-      "path": "../revisions/pink-clay-sweatshirt-bright-v2-outlined.webp",
+      "path": "../revisions/pink-clay-sweatshirt-light-v3-outlined.webp",
       "width": 600,
       "height": 800,
-      "sha256": "906bb9e5ffa230306a678dbec93bc2bccddc9bc02188d1a76ab69978f1b0e390",
-      "source": "../revisions/pink-clay-sweatshirt-bright-v2-transparent.webp",
-      "sourceSHA256": "5302b046bd6351cd4194714a64ccf86189afb4241c086758ab37c7049234b8cc",
-      "method": "New reference-conditioned generated garment-only native master. Owner-corrected much brighter rose pink, not grey-mauve; relaxed straight crew construction, slightly dropped shoulders, ribbed collar/cuffs/hem, complete sleeves and no pocket or print. Seeded eight-iteration GrabCut and largest silhouette with internal holes filled; original garment RGB retained. Existing median17/Gaussian3 smoothed white-contour/shadow renderer, not blurred fabric. Generated approximation, not an actual-owned photograph.",
-      "replacementReceipt": "sources/pink-clay-sweatshirt-bright-v2.json"
+      "sha256": "04efd57ad04faeb0c88f743fac46db1657e4c234b87b465a6188df56dab267e9",
+      "source": "../revisions/pink-clay-sweatshirt-light-v3-transparent.webp",
+      "sourceSHA256": "cc96b7385e006e559057a02e088f3547564bb3ae21694b6bf6f842d030cff9ad",
+      "method": "Owner-corrected light blush pink, not saturated rose. Colour-only derivative of the existing generated bright-v2 product, not a new generation or actual-owned photograph. Existing alpha and all non-garment opaque pixels unchanged; linear-light luminance shading retained with exponent0.8. Existing smoothed white-outline renderer, not blurred fabric.",
+      "replacementReceipt": "sources/pink-clay-sweatshirt-light-v3.json",
+      "colour": "#efd0d6"
     }
   ],
   "review": {

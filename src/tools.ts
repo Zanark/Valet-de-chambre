@@ -260,7 +260,7 @@ export class WardrobeTools {
   }
   private look(look: Outfit): string {
     const recipe = boardForOutfit(look);
-    return `${recipe ? outfitBoard(recipe, id => this.photoFor(id)) : '<p class="tool-callout">This historical reference has no owned-garment board. Choose an owned look from For you.</p>'}
+    return `${recipe ? `${outfitQuickLook(recipe)}${outfitBoard(recipe, id => this.photoFor(id))}` : '<p class="tool-callout">This historical reference has no owned-garment board. Choose an owned look from For you.</p>'}
       <div class="score-pair">${scoreBadge(look)}${personalRatingBadge(look, this.ratingFor(look))}</div>`;
   }
   private cards(entries: readonly WardrobeInsight[], captions: ReadonlyMap<string, string> = new Map()): string {

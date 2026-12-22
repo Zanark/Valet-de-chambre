@@ -3,12 +3,17 @@
   "title": "A wardrobe, not a shopping list",
   "subtitle": "From a fitting room to a single-screen wardrobe",
   "author": "Valet de chambre development notebook",
-  "edition": "v127-smaller-letters-same-controls",
+  "edition": "v128-the-picture-was-already-there",
   "audience": "private-local",
   "displayOffset": "+05:30",
-  "cutoff": "2026-12-22T17:24:12.8853183+05:30",
-  "scopeNote": "Owner requests full-width always-visible Compare, aligned whole-search focus, clean brown and much brighter pink. Products/all eight fresh pink palettes reviewed. Exact Website51042759183/e206a60 passes132 domains then stops156pass/1failure/54notrun at superseded Collection font minima. Preserve smaller12px/14px lettering and independently assert44px/48px control heights. TypeScript and one complete55-case unexecuted-tail diagnostic pass11.9m; this is not a stitched full-suite pass. Replacement full hosted/public delivery pending. All146 predecessors and frozen editions unchanged.",
+  "cutoff": "2026-12-22T17:52:38.807279+05:30",
+  "scopeNote": "Owner clarifies bright but light/not-saturated pink, removes Collection eyebrow and image captions, and requests existing recoloured model shots by default wherever possible. Exact-editorial-first shared routing, explicit Compare boards, light-v3 products/shared blush/eight v29 reviews integrated. Build132 domains pass; one26-case focused Edge invocation passes4.9m, full/public delivery pending. Superseded Website51051053923 intentionally canceled before browsers/deployment. Preserve147 prior scenes/sources/coverage and frozen editions; no renewed PDF or human approval.",
   "sources": [
+    {
+      "id": "photographic-defaults-light-pink",
+      "path": "TODO/104_PHOTOGRAPHIC_DEFAULTS_AND_QUIET_IMAGES.todo",
+      "description": "Owner's photographic-default/caption-free requests and lighter blush correction; shared quick-look routing, explicit boards, preserved errors/private identities and scoped v29 review. Build132 domains pass; focused/full/public outcomes separate."
+    },
     {
       "id": "smaller-letters-same-controls",
       "path": "tests/browser/studio.spec.ts",
@@ -208,6 +213,14 @@
     {"id": "layered", "path": "docs/LAYERED-COLLECTION.md", "description": "Three owned textured tops, layered styling, actual source/mask attempts, capacity fixes, future casting and bounded qualification."}
   ],
   "coverage": [
+    {
+      "sourceId": "photographic-defaults-light-pink",
+      "locator": "Compare Display/default/image failures, shared preview surfaces, light-v3 product receipt and eight scoped judgments",
+      "entryIds": [
+        "vdc-the-picture-was-already-there"
+      ],
+      "note": "The release of superseded saturated pink was deliberately canceled, not failed. Interim test assumptions and incomplete public delivery remain; earlier sources/scenes unchanged."
+    },
     {
       "sourceId": "smaller-letters-same-controls",
       "locator": "Six Collection scrolling/keyboard viewports and exact failed hosted typography assertions",
@@ -470,6 +483,37 @@
     {"sourceId": "layered", "locator": "What changed; images and actual attempts; state and capacity; qualification; publication", "entryIds": ["vdc-layered-live", "vdc-layered-collection"], "note": "Include unknown new sizes, inner/outer ownership distinction, four actual generation calls, lost brown sleeves, dark chroma holes, corrected fixtures, enlarged private capacities, new model preference, local qualification and later exact-source publication. Preserve the earlier entry's uncertainty and distinguish owner acceptance."}
   ],
   "entries": [
+    {
+      "id": "vdc-the-picture-was-already-there",
+      "when": "2026-12-22T17:52:38.807279+05:30",
+      "heading": "The picture was already there",
+      "paragraphs": [
+        "The owner put two views beside each other: Compare showed a board of garments, while another part of the wardrobe already showed the same colours on a fictional model. The useful picture did not need another image-generation job. It needed to become the default. Compare now asks the existing shared renderer for an exact editorial first, then the recoloured style photograph where no exact editorial exists. The menu still offers garment boards, and the same photographic route reaches unpictured Styles, garment looks, Saved and automatic suggestions. The intentionally garment-only Collection and board-only All outfits grid keep their separate roles.",
+        "The owner also wanted the captions off the pictures. The strips identifying reused photographs and approximate fabric were honest but covered the clothing and shoes. Removing them did not mean pretending that the pictures were exact: accessible image descriptions, outside-image guidance and exported construction limits remain. A broken image still reports its failure. Neither a failed editorial nor a failed template is quietly replaced with a different successful-looking presentation. The fixed comparison frame now contains a real editorial on one side and a complete model canvas on the other; their controls must scroll without taking the pictures away.",
+        "Pink needed a different correction. Brighter had been interpreted as a stronger rose, but the owner clarified bright and light, not saturated. The rose release was deliberately canceled before its browser and deployment stages. A new light-blush derivative keeps the former product's silhouette, alpha and non-garment background pixels while reducing colour intensity and retaining shaded folds. Three new immutable product editions and the shared swatch change together. Eight fresh clothing judgments follow the softer palette; the other thirty-two sweatshirt judgments and all private stars stay untouched.",
+        "The isolated build and all one hundred thirty-two domain checks passed. Early browser attempts found three mistakes in the newly written checks: a capitalized colour name that did not match Brick red, an aborted URL that the photograph never used, and focus requested on a sweatshirt hem selector that correctly stayed hidden. Correcting those assumptions did not require weakening image containment or increasing timeouts. The before-and-after product contact and a large mixed editorial/template comparison were actually inspected. One complete twenty-six-case focused Edge invocation then passed in just under five minutes, including all forty sweatshirt pixel/export routes and the complete comparison geometry matrix. A complete source-bound release and public readback still remained to be earned."
+      ],
+      "evidence": [
+        {
+          "sourceId": "photographic-defaults-light-pink",
+          "locator": "Recorded implementation checkpoint, not an exact user-message time. Build132 domains pass. Actual three-edition product contact and2457x1200 mixed comparison inspected; focused/full/public outcomes separate."
+        }
+      ],
+      "capabilities": [
+        {
+          "state": "implemented",
+          "text": "Shared exact-editorial-first/recoloured model defaults with explicit Compare boards and caption-free pictures."
+        },
+        {
+          "state": "verified",
+          "text": "Isolated production build and132 domain tests pass; light product contact and desktop mixed comparison visually inspected."
+        },
+        {
+          "state": "limited",
+          "text": "The26-case focused Edge invocation passes4.9m; complete hosted/public delivery, owner acceptance and renewed PDF editions remain separate."
+        }
+      ]
+    },
     {
       "id": "vdc-smaller-letters-same-controls",
       "when": "2026-12-22T17:24:12.8853183+05:30",

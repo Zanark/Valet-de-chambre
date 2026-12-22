@@ -5,7 +5,18 @@ It preserves the actual brief, attempts, failures, decisions and limits as a
 readable project story for later video-script research.
 
 Canonical editable input: [manuscript.json](manuscript.json).
-The current source is **v127-smaller-letters-same-controls**, with147 scenes.
+The current source is **v128-the-picture-was-already-there**, with148 scenes.
+The owner clarifies light/not-saturated pink and requests photographic defaults
+without image-caption strips or the Collection count eyebrow. Shared exact
+editorials/recoloured models and explicit Compare boards replace inconsistent
+fallbacks; light-v3 products/shared blush/eight v29 reviews supersede rose.
+Build132 domains pass; focused26-case invocation passes4.9m after correcting
+three new test assumptions, without changing timeouts or image bounds.
+Superseded Website51051053923 was deliberately canceled before browsers or
+deployment. Complete source-bound/public delivery remains pending. All147
+predecessors and frozen editions remain unchanged; no renewed PDF is claimed.
+
+The preceding source is **v127-smaller-letters-same-controls**, with147 scenes.
 Exact Website51042759183/e206a60 passes132 domains and156 browser cases,
 then an obsolete14px/16px typography assertion contradicts the owner's
 smaller supporting fonts. The regression now checks12px/14px lettering

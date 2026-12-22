@@ -1,7 +1,6 @@
-import { editorialAsset } from './editorial-assets';
 import { outfitBoard, outfitBoardRecipes, type OutfitBoardRecipe } from './outfit-boards';
-import { outfitImage } from './wardrobe';
 import { outfitCatalogue } from './outfit-catalogue';
+import { outfitQuickLook, renderOutfitTemplates } from './outfit-template';
 
 type Side = 'left' | 'right';
 
@@ -21,9 +20,9 @@ export class OutfitComparison {
       `<optgroup label="${mode === 'long' ? 'Full sleeves' : mode === 'short' ? 'Half sleeves' : mode === 'hoodie' ? 'Hoodies' : mode === 'sweatshirt' ? 'Sweatshirts' : 'Layered'}">${combinations.filter(recipe => recipe.mode === mode).map(recipe =>
         `<option value="${recipe.key}">${recipe.garments.map(garment => garment.name).join(' + ')} / ${recipe.hem ?? 'layered'}</option>`).join('')}</optgroup>`).join('');
     root.innerHTML = `<header class="compare-heading"><div><p class="eyebrow">TWO OUTFITS. ONE VIEW.</p><h2 id="compare-title">Make the <em>comparison.</em></h2></div>
-      <div class="compare-toolbar"><label>Display<select id="compare-display"><option value="editorial">Model editorial when available</option><option value="board">Garment boards</option></select></label><button id="compare-swap" class="secondary-button">Swap sides</button></div>
+      <div class="compare-toolbar"><label>Display<select id="compare-display"><option value="preview">Model photos and colour previews</option><option value="editorial">Model editorial when available</option><option value="board">Garment boards</option></select></label><button id="compare-swap" class="secondary-button">Swap sides</button></div>
       <details class="compare-notes"><summary>About comparison</summary><div><p>Choose each side independently. All ${combinations.length} garment combinations are available; tucked and untucked are variants, not separate outfits.</p>
-        <p>Model editorials show fictional adults, not your exact garments or fit. Garment boards reuse product approximations and your private photo overrides; hem labels are styling instructions, not simulated drape. Comparing does not change or save your current outfit.</p></div></details></header>
+        <p>Existing model editorials take priority. Other model previews recolour garment masks on a reused fictional adult photograph; pose, fabric and construction remain approximate, not your exact garments or fit. Garment boards reuse product approximations and your private photo overrides; hem labels are styling instructions, not simulated drape. Comparing does not change or save your current outfit.</p></div></details></header>
       <p id="compare-status" role="status"></p>
       <div class="compare-columns">${(['left', 'right'] as const).map(side =>
         `<section class="compare-side" data-compare-side="${side}" aria-labelledby="compare-${side}-title"><div class="compare-controls" tabindex="0" aria-label="${side === 'left' ? 'Left' : 'Right'} outfit controls"><h3 id="compare-${side}-title">${side === 'left' ? 'Left' : 'Right'} outfit</h3>
@@ -79,15 +78,17 @@ export class OutfitComparison {
     const hem = this.root.querySelector<HTMLSelectElement>(`#compare-${side}-hem`)!;
     hem.innerHTML = variants.map(variant => `<option value="${variant.key}">${variant.hem ?? 'Layered convention'}</option>`).join('');
     hem.value = recipe.key;
-    const editorial = this.root.querySelector<HTMLSelectElement>('#compare-display')!.value === 'editorial'
-      && recipe.images && recipe.outfit;
+    const display = this.root.querySelector<HTMLSelectElement>('#compare-display')!.value;
+    const model = display === 'preview' || (display === 'editorial' && Boolean(recipe.images));
+    const editorial = model && Boolean(recipe.images);
     const result = this.root.querySelector<HTMLElement>(`#compare-${side}-result`)!;
     result.dataset.recipe = recipe.key;
-    result.innerHTML = `<div class="compare-art">${editorial
-      ? `<span class="image-frame"><img src="${editorialAsset(outfitImage(editorial))}" alt="Fictional adult model editorial: ${recipe.garments.map(garment => garment.name).join(' + ')}. ${recipe.hem ?? 'Layered'} styling." decoding="async" width="600" height="800"><span class="image-failure" hidden>Model editorial unavailable. Choose Garment boards to compare the exact pieces.</span></span>`
+    result.innerHTML = `<div class="compare-art">${model
+      ? outfitQuickLook(recipe)
       : outfitBoard(recipe, this.photoFor)}</div>`;
-    this.root.querySelector<HTMLElement>(`#compare-${side}-copy`)!.innerHTML = `<p class="compare-kind">${editorial ? 'Model editorial / approximate fit' : recipe.images ? 'Photographic garment board' : 'Garment board / model editorial not created'}</p>
+    this.root.querySelector<HTMLElement>(`#compare-${side}-copy`)!.innerHTML = `<p class="compare-kind">${editorial ? 'Model editorial / approximate fit' : model ? 'Recoloured model preview / approximate fabric and fit' : recipe.images ? 'Photographic garment board' : 'Garment board / model editorial not created'}</p>
       <h4>${recipe.garments.map(garment => garment.name).join(' + ')}</h4>
       <p>${recipe.hem === null ? 'Inner tucked / outer untucked' : recipe.hem === 'tucked' ? 'Tucked styling' : 'Untucked styling'}</p>`;
+    renderOutfitTemplates(result);
   }
 }

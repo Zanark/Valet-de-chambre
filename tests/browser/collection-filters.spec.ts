@@ -9,6 +9,7 @@ for (const viewport of [{ width: 1440, height: 1100 }, { width: 390, height: 844
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto('./'); await enter(page);
     await page.locator('.panel-tabs [data-panel=wardrobe]').click();
+    await expect(page.locator('.wardrobe .section-heading .eyebrow')).toHaveCount(0);
     const picker = page.locator('#collection-type-picker');
     await expect(picker).not.toHaveAttribute('open');
     const collapsedHeader = await page.locator('.wardrobe').evaluate(panel =>

@@ -1,0 +1,19 @@
+# Photographic defaults and caption-free outfit images
+
+Status: IN_PROGRESS
+Milestone: Shared editorial-first/recoloured previews,26 focused Edge cases and bounded actual image review qualified; complete/public release pending
+Dependencies: Existing photographic bases, exact editorial identities, Compare viewport contract and private garment boards
+Purpose: Show available model photographs or recoloured model previews by default, without caption strips covering the clothing.
+Tasks:
+- [x] Add default Compare Display choice Model photos and colour previews; retain exact-editorial-only and garment-board modes.
+- [x] Reuse shared photographic rendering for unpictured Styles, garment explorer, Saved and private automatic suggestions.
+- [x] Preserve exact editorial priority, independent Compare sides, explicit image failures and private photo overrides in garment boards.
+- [x] Remove shared image-caption overlays and the Collection count eyebrow, retaining the title/count and accessible/outside-image provenance.
+- [x] Preserve garment-only Collection and board/name-only All outfits grid.
+- [ ] Complete focused and full hosted qualification, actual rendered review and exact public delivery.
+Acceptance criteria: Pink sweatshirt/brown joggers and other supported unpictured outfits show recoloured fictional-model photographs without an extra user switch. Exact existing editorials still win and failures never silently substitute another image. Both full comparison images remain fixed and contained across desktop/phone/landscape and themes. Image failures stay visible; approximate fabric/fit, reused pose and export provenance remain available without image-overlay text. No private-state migration, new dedicated editorial or browser AI generation.
+Completion evidence: Isolated production build and132 domain tests pass. One complete26-case focused Edge invocation passes4.9m, including seven-shape/both-theme fixed editorial/template geometry, both image failure paths, private-photo round trip and all40 sweatshirt pixel/export routes. Additional disposable Edge checks all eight current pink palettes, Saved and opened Styles model readiness with zero page errors. Actual light-pink before/after three-edition product contact, all-eight-palette contact and desktop/phone mixed comparison inspected. Exact complete hosted/public release and owner acceptance remain separate.
+Completion log:
+- 2026-12-22 - Owner explicitly requests the existing colour-updated model shots by default wherever possible and as a Compare Display option. Earlier requests remove image captions and THE48-PIECE COLLECTION. Shared renderer is reused rather than creating a second recolouring algorithm. Actual interim tests incorrectly capitalize Brick red, abort a nonexistent templates URL and focus a legitimately hidden sweatshirt hem selector; correct those exact assumptions without retries, timeout increases or relaxed image containment.
+
+GitHub issue: https://github.com/Zanark/Valet-de-chambre/issues/103

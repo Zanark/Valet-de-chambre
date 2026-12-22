@@ -1,7 +1,6 @@
 .outfit-template{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;min-width:0;width:100%;padding:20px;border-radius:10px;background:var(--glass-card);color:var(--ink)}
 .outfit-template canvas{display:block;width:100%;max-width:240px;height:auto;aspect-ratio:3/4;object-fit:contain}
 .outfit-template canvas[hidden]{display:none}
-.template-label{font:600 9px/1.6 var(--font-body);letter-spacing:.1em;text-align:center}
 .template-error{font:12px/1.7 var(--font-body);padding:16px;text-align:center}
 .template-error[hidden]{display:none}
 .outfit-quick-look{display:flex;flex-direction:column;align-items:center;gap:12px;min-width:0;width:100%;padding:20px;background:var(--glass-card);border-radius:10px}
@@ -14,6 +13,8 @@
 .board-card>.outfit-template canvas{max-width:170px}
 .board-card>.outfit-template{border-radius:0;padding:18px 16px 12px}
 .combination-card>.outfit-template canvas{max-width:200px}
+.style-art>:is(.outfit-template,.outfit-quick-look),.garment-look-art>:is(.outfit-template,.outfit-quick-look),.saved-art>:is(.outfit-template,.outfit-quick-look){width:100%;height:100%;padding:0;gap:0;border-radius:inherit;background:none}
+.style-art .outfit-template canvas,.garment-look-art .outfit-template canvas,.saved-art .outfit-template canvas,.style-art .outfit-editorial-frame,.garment-look-art .outfit-editorial-frame,.saved-art .outfit-editorial-frame{width:100%;height:100%;max-width:none;min-height:0;object-fit:contain;aspect-ratio:auto}
 .combination-visuals{display:grid;grid-template-columns:minmax(160px,.65fr) minmax(0,1.35fr);gap:24px;align-items:center}
 .combination-visuals>*{min-width:0}
 .combination-visuals .outfit-template{padding:16px}

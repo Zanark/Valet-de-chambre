@@ -37,22 +37,23 @@
       "sha256": "680857c3dce844692dbba4e1b1148163d6b24100182dfedfef97ec11a3a00edf"
     },
     "garments/pink-clay-sweatshirt": {
-      "path": "editorial/garments/revisions/pink-clay-sweatshirt-bright-v2.webp",
-      "sha256": "9403aa4fdad92890d9479c4caff794783115a37ccfe17dd6361a1e1fd9e4dfd5"
+      "path": "editorial/garments/revisions/pink-clay-sweatshirt-light-v3.webp",
+      "sha256": "d698192af4928662e2c9e9cf501585a8e8a103fa8a08f303356dd9b93859f67b"
     },
     "garments/transparent/pink-clay-sweatshirt": {
-      "path": "editorial/garments/revisions/pink-clay-sweatshirt-bright-v2-transparent.webp",
-      "sha256": "5302b046bd6351cd4194714a64ccf86189afb4241c086758ab37c7049234b8cc"
+      "path": "editorial/garments/revisions/pink-clay-sweatshirt-light-v3-transparent.webp",
+      "sha256": "cc96b7385e006e559057a02e088f3547564bb3ae21694b6bf6f842d030cff9ad"
     },
     "garments/outlined/pink-clay-sweatshirt": {
-      "path": "editorial/garments/revisions/pink-clay-sweatshirt-bright-v2-outlined.webp",
-      "sha256": "906bb9e5ffa230306a678dbec93bc2bccddc9bc02188d1a76ab69978f1b0e390"
+      "path": "editorial/garments/revisions/pink-clay-sweatshirt-light-v3-outlined.webp",
+      "sha256": "04efd57ad04faeb0c88f743fac46db1657e4c234b87b465a6188df56dab267e9"
     }
   },
   "receipts": [
     "public/editorial/garments/sources/beige-cargo-joggers-clean-v2.json",
     "public/editorial/garments/sources/grey-cargo-joggers-clean-v2.json",
     "public/editorial/garments/sources/brown-cargo-joggers-clean-v2.json",
-    "public/editorial/garments/sources/pink-clay-sweatshirt-bright-v2.json"
+    "public/editorial/garments/sources/pink-clay-sweatshirt-bright-v2.json",
+    "public/editorial/garments/sources/pink-clay-sweatshirt-light-v3.json"
   ]
 }

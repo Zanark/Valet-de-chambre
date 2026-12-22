@@ -13,6 +13,8 @@ test('Compare sits between The look and Styles and changes only the chosen side 
   expect(tabs.slice(tabs.indexOf('preview'), tabs.indexOf('preview') + 3)).toEqual(['preview', 'compare', 'combinations']);
   const previous = await page.evaluate(() => localStorage.getItem('valet-wardrobe-v1'));
   await page.getByRole('button', { name: 'Compare', exact: true }).click();
+  await expect(page.locator('#compare-display')).toHaveValue('preview');
+  await expect(page.locator('#compare-left-result [data-editorial-key]')).toHaveCount(1);
   await expect(page.locator('#compare-left')).toHaveValue('white-tee--black-cargos--tucked');
   await expect(page.locator('#compare-left option')).toHaveCount(wardrobeCounts.groups);
   const leftImage = (await page.locator('#compare-left-result img').elementHandle())!;
@@ -30,11 +32,17 @@ test('Compare sits between The look and Styles and changes only the chosen side 
   expect(await page.evaluate(() => localStorage.getItem('valet-wardrobe-v1'))).toBe(previous);
 });
 
-test('comparison shows exact unsupported layers as boards and preserves private photo overrides after revisiting', async ({ page }) => {
+test('comparison defaults to recoloured models for unpictured layers and preserves explicit boards and private photos', async ({ page }) => {
   await page.goto('./'); await enter(page);
   await page.locator('button[data-panel=compare]').click();
   await page.locator('#compare-left').selectOption('red-tee--white-half-sleeve--black-cargos--layered');
+  await expect(page.locator('#compare-display')).toHaveValue('preview');
+  await expect(page.locator('#compare-left-result [data-template-key]')).toHaveAttribute('data-template-ready', 'true');
+  await expect(page.locator('#compare-left-result canvas')).toHaveAccessibleName(/Brick red.*White.*Black.*not exact fit/);
+  await expect(page.locator('#compare-left-result .template-label')).toHaveCount(0);
+  await page.locator('#compare-display').selectOption('editorial');
   await expect(page.locator('#compare-left-copy .compare-kind')).toContainText('model editorial not created');
+  await page.locator('#compare-display').selectOption('board');
   expect(await page.locator('#compare-left-result [data-board-piece]').evaluateAll(nodes =>
     nodes.map(node => (node as HTMLElement).dataset.boardPiece))).toEqual(['red-tee', 'white-half-sleeve', 'black-cargos']);
   await page.locator('[data-nav=tools]').first().click();
@@ -49,6 +57,19 @@ test('comparison shows exact unsupported layers as boards and preserves private 
   await expect(page.locator('#compare-left-result [data-board-piece=red-tee] img')).toHaveAttribute('src', /^data:image\/jpeg;base64,/);
   await page.locator('#compare-display').selectOption('board');
   await expect(page.locator('#compare-right-result .outfit-board')).toHaveCount(1);
+});
+
+test('failed recoloured comparison previews remain visible failures without a silent board or editorial substitution', async ({ page }) => {
+  await page.goto('./'); await enter(page);
+  await page.route('**/editorial/**', route => route.abort());
+  await page.locator('button[data-panel=compare]').click();
+  await page.locator('#compare-left').selectOption('pink-clay-sweatshirt--brown-cargo-joggers--untucked');
+  await expect(page.locator('#compare-left-result .template-error')).toBeVisible();
+  await expect(page.locator('#compare-left-result canvas')).toBeHidden();
+  await expect(page.locator('#compare-left-result .outfit-board,#compare-left-result [data-editorial-key]')).toHaveCount(0);
+  await page.unroute('**/editorial/**');
+  await page.locator('#compare-display').selectOption('board');
+  await expect(page.locator('#compare-left-result [data-board-piece]')).toHaveCount(2);
 });
 
 test('failed comparison images stay explicit and garment boards remain available without substituting another outfit', async ({ page }) => {
@@ -72,7 +93,7 @@ test('two comparison columns and all controls remain reachable on narrow and sho
     await page.setViewportSize(viewport);
     for (const theme of ['light', 'dark'] as const) {
       await setTheme(page, theme);
-      for (const display of ['editorial', 'board']) {
+      for (const display of ['preview', 'editorial', 'board']) {
         await page.locator('#compare-display').selectOption(display);
         const left = (await page.locator('[data-compare-side=left]').boundingBox())!;
         const right = (await page.locator('[data-compare-side=right]').boundingBox())!;
@@ -98,7 +119,8 @@ test('comparison uses the workspace width and keeps both complete pictures fixed
   await page.goto('./'); await enter(page);
   await page.locator('button[data-panel=compare]').click();
   await page.locator('#compare-left').selectOption('white-tee--black-cargos--tucked');
-  await page.locator('#compare-right').selectOption('lilac-tee--blue-jeans--tucked');
+  await page.locator('#compare-right').selectOption('pink-clay-sweatshirt--brown-cargo-joggers--untucked');
+  await expect(page.locator('#compare-right-result [data-template-key]')).toHaveAttribute('data-template-ready', 'true');
   for (const viewport of [
     { width: 2457, height: 1200 }, { width: 1440, height: 1100 },
     { width: 1024, height: 768 }, { width: 768, height: 1024 },
@@ -107,8 +129,8 @@ test('comparison uses the workspace width and keeps both complete pictures fixed
     await page.setViewportSize(viewport);
     for (const theme of ['light', 'dark'] as const) {
       await setTheme(page, theme);
-      const photos = page.locator('.compare-art>.image-frame>img');
-      await photos.evaluateAll(async images => Promise.all(images.map(image => (image as HTMLImageElement).decode())));
+      const photos = page.locator('.compare-art .image-frame>img,.compare-art .outfit-template>canvas');
+      await photos.evaluateAll(async images => Promise.all(images.filter(image => image instanceof HTMLImageElement).map(image => (image as HTMLImageElement).decode())));
       const frames = await photos.evaluateAll(images => images.map(image => {
         const art = image.closest('.compare-art')!.getBoundingClientRect();
         const frame = image.parentElement!.getBoundingClientRect();
@@ -145,13 +167,16 @@ test('comparison uses the workspace width and keeps both complete pictures fixed
       expect(comparison.y + comparison.height).toBeLessThanOrEqual(viewport.height);
       expect(await page.locator('#outfit-compare').evaluate(node => node.scrollHeight - node.clientHeight)).toBeLessThanOrEqual(1);
       for (const side of ['left', 'right']) {
-        await page.locator(`#compare-${side}-hem`).focus();
-        await expect(page.locator(`#compare-${side}-hem`)).toBeFocused();
+        const hem = page.locator(`#compare-${side}-hem`);
+        const control = await hem.isVisible() ? hem : page.locator(`#compare-${side}`);
+        await control.focus();
+        await expect(control).toBeFocused();
         await page.locator(`[data-compare-side=${side}] .compare-controls`).evaluate(node => { node.scrollTop = node.scrollHeight; });
       }
       const fixed = await photos.evaluateAll(images => images.map(image => image.getBoundingClientRect().top));
       expect(fixed).toEqual(frames.map(frame => frame.photo.top));
       await page.locator('#compare-right').selectOption('red-tee--white-half-sleeve--black-cargos--layered');
+      await expect(page.locator('#compare-right-result [data-template-key]')).toHaveAttribute('data-template-ready', 'true');
       await expect(page.locator('#compare-right-hem-label')).toBeHidden();
       await expect(page.locator('#compare-left-hem-label')).toBeVisible();
       const leftResult = (await page.locator('#compare-left-result').boundingBox())!;
@@ -159,6 +184,7 @@ test('comparison uses the workspace width and keeps both complete pictures fixed
       expect(leftResult.y).toBeCloseTo(rightResult.y);
       expect((await page.locator('#compare-left-result .compare-art').boundingBox())!.y)
         .toBeCloseTo((await page.locator('#compare-right-result .compare-art').boundingBox())!.y);
+      await page.locator('#compare-display').selectOption('board');
       const boardImages = page.locator('#compare-right-result [data-board-piece] img');
       await expect(boardImages).toHaveCount(3);
       for (const image of await boardImages.all()) {
@@ -171,7 +197,9 @@ test('comparison uses the workspace width and keeps both complete pictures fixed
       if (theme === 'dark' && [2457, 390, 844].includes(viewport.width)) {
         await page.screenshot({ path: testInfo.outputPath(`compare-${viewport.width}x${viewport.height}.png`) });
       }
-      await page.locator('#compare-right').selectOption('lilac-tee--blue-jeans--tucked');
+      await page.locator('#compare-right').selectOption('pink-clay-sweatshirt--brown-cargo-joggers--untucked');
+      await page.locator('#compare-display').selectOption('preview');
+      await expect(page.locator('#compare-right-result [data-template-key]')).toHaveAttribute('data-template-ready', 'true');
     }
   }
 });

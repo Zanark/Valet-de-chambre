@@ -2,6 +2,14 @@
 
 **A small engineering book about a photographic wardrobe on a static foundation.**
 
+Chapter5/S150 follows a presentation correction: reuse exact editorials or
+masked photographic previews by default, retain explicit garment boards and
+put provenance outside the picture rather than over the shoes. A softer
+light-pink retry separates lightness from saturation, immutable derivatives
+from new generations and eight new authored judgments from private ratings.
+Earlier rose production remains history, not owner approval. Complete
+qualification/public delivery and frozen document editions stay separate.
+
 Chapter5/S149 separates smaller lettering from smaller click targets. Exact
 Website51042759183 passes132 domains/156 browser cases before an obsolete
 Collection typography expectation fails. The repair preserves the owner's

@@ -149,7 +149,7 @@ function fashionTuckControls(style: FashionDirection): string {
 function fashionCardLabel(style: FashionDirection, variant: FashionVariant, outfit: Outfit): string {
   const composition = outfitMode(outfit) === 'layered' ? `${outfitLabel(outfit)}. Three owned pieces.`
     : `${getGarment(outfit.topId).name}, ${outfitTuck(outfit)}.`;
-  return `${style.name}. ${variant.name}. ${getGarment(outfit.bottomId).name}. ${composition} ${hasOutfitArtwork(outfit) ? style.note : 'Dedicated editorial not created yet. Garment board and authored fashion assessment available.'}`;
+  return `${style.name}. ${variant.name}. ${getGarment(outfit.bottomId).name}. ${composition} ${hasOutfitArtwork(outfit) ? style.note : 'Recoloured fictional model preview, approximate fabric and fit. Authored fashion assessment available.'}`;
 }
 
 function fashionCardContent(style: FashionDirection, variant: FashionVariant, outfit: Outfit): string {
@@ -158,7 +158,7 @@ function fashionCardContent(style: FashionDirection, variant: FashionVariant, ou
     : `${getGarment(outfit.topId).name} ${outfitTuck(outfit)}`;
   const picture = hasOutfitArtwork(outfit)
     ? photograph(outfitImage(outfit), `Fictional ${style.name}, ${variant.name.toLowerCase()} illustration. ${composition}.`, 'loading="lazy" width="600" height="800"')
-    : `${outfitBoard(boardForOutfit(outfit)!, id => tools?.photoFor(id), true)}<span class="board-editorial-pending">Garment board / model editorial not created</span>`;
+    : outfitQuickLook(boardForOutfit(outfit)!);
   return `<span class="style-art">${picture}</span><span class="style-info"><strong>${variant.name}</strong><span>${getGarment(outfit.bottomId).name}</span><small>${composition}</small>${scoreBadge(outfit)}${personalBadge(outfit, false)}</span>`;
 }
 
@@ -212,7 +212,7 @@ app.innerHTML = `
           <section class="compare-view" id="outfit-compare" aria-labelledby="compare-title" hidden></section>
           <section class="outfit-boards" id="outfit-boards" aria-labelledby="boards-title" hidden></section>
           <section class="wardrobe" id="wardrobe" tabindex="-1" aria-labelledby="wardrobe-title">
-            <div class="section-heading"><div><p class="eyebrow">THE ${wardrobe.length}-PIECE COLLECTION</p><h2 id="wardrobe-title">Your <em>wardrobe.</em></h2></div><span class="section-number">${String(wardrobe.length).padStart(2, '0')}</span></div>
+            <div class="section-heading"><div><h2 id="wardrobe-title">Your <em>wardrobe.</em></h2></div><span class="section-number">${String(wardrobe.length).padStart(2, '0')}</span></div>
             <label class="search"><svg class="search-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 4.5 4.5"/></svg><input id="search" type="search" placeholder="Find a piece..." aria-label="Search wardrobe"></label>
             <div class="filters" role="group" aria-label="Filter garments"><button data-category="all" aria-pressed="true">All pieces <span>${wardrobe.length}</span></button><button data-category="top" aria-pressed="false">Tops <span>${topCount + outerwear.length}</span></button><button data-category="bottom" aria-pressed="false">Bottoms <span>${bottomCount}</span></button></div>
             <details id="collection-type-picker" class="collection-type-picker">
@@ -460,8 +460,8 @@ function renderGarmentLooks(): void {
       return `<button class="garment-look" data-garment-look="${outfitKey(look)}" data-look-image="${outfitImage(look)}" aria-pressed="false">
         <span class="garment-look-art">${hasOutfitArtwork(look)
           ? photograph(outfitImage(look), `Fictional outfit: ${outfitLabel(look)}`, 'loading="lazy" width="600" height="800"')
-          : outfitBoard(boardForOutfit(look)!, id => tools?.photoFor(id), true)}</span>
-        <span class="garment-look-copy"><small>${style.name}</small><strong>${outfitEditorialTitle(look)}</strong><span>${outfitLabel(look)}</span><em>${hasOutfitArtwork(look) ? 'View look' : 'Build this look / preview pending'} &rarr;</em></span>
+          : outfitQuickLook(boardForOutfit(look)!)}</span>
+        <span class="garment-look-copy"><small>${style.name}</small><strong>${outfitEditorialTitle(look)}</strong><span>${outfitLabel(look)}</span><em>View look &rarr;</em></span>
       </button>`;
     }).join('') : '<p class="selection-empty">No supported combinations for this piece yet.</p>';
     gallery.dataset.exploredGarment = exploredGarment;
@@ -471,6 +471,7 @@ function renderGarmentLooks(): void {
     ? preferences.outfit : undefined);
   gallery.querySelectorAll<HTMLButtonElement>('[data-garment-look]').forEach(button =>
     button.setAttribute('aria-pressed', String(active !== undefined && button.dataset.lookImage === outfitImage(active))));
+  renderOutfitTemplates(gallery);
 }
 
 function selectCollection(ids: string[], styling?: Outfit): void {
@@ -668,6 +669,7 @@ function renderCombinations(): void {
     ? 'The selected pieces need an exact editorial preview and assessment. Colour controls only browse; choose a card to select its pieces.'
     : outfitUsesReference(look) ? 'Historical reference; select a current owned look below.'
     : `${outfitEditorialTitle(look)} ${outfitMode(look) === 'layered' ? 'Three owned pieces.' : 'Two owned pieces.'}`;
+  renderOutfitTemplates(document.querySelector('#studio-view')!);
 }
 
 function wear(outfit: Outfit, keepCollectionSelection = false): void {
@@ -723,12 +725,13 @@ function renderSaved(): void {
   document.querySelector<HTMLButtonElement>('#export-looks')!.disabled = preferences.saved.length === 0;
   document.querySelector('#saved-grid')!.innerHTML = preferences.saved.length ? [...groups.entries()].map(([key, variants]) => {
     const look = variants.find(variant => variant.id === savedVariants.get(key)) ?? variants[0];
-    const recipe = look.outerId || ['hoodie', 'sweatshirt'].includes(outfitMode(look)) ? boardForOutfit(look) : undefined;
+    const recipe = boardForOutfit(look);
     const picture = hasOutfitArtwork(look) ? photograph(outfitImage(look), outfitLabel(look), 'loading="lazy"')
-      : recipe ? outfitBoard(recipe, id => tools?.photoFor(id), true) : '<span class="style-preview-pending">Editorial preview not created</span>';
+      : recipe ? outfitQuickLook(recipe) : '<span class="style-preview-pending">Editorial preview not created</span>';
     return `<article class="saved-card" data-outfit-key="${look.id}" data-saved-combination="${key}"><div class="saved-art">${picture}</div>${variants.length > 1 ? `<label class="saved-variant">Saved styling variant<select data-saved-variant="${key}" aria-label="Saved styling variant">${variants.map(variant => `<option value="${variant.id}"${variant.id === look.id ? ' selected' : ''}>${outfitTuck(variant) ?? 'Layered'} styling</option>`).join('')}</select></label>` : ''}<div class="saved-actions"><h3>${describeOutfit(look).title}</h3><button class="secondary-button" data-wear-saved="${look.id}" aria-label="Use this outfit" title="Use this outfit"><span class="saved-use-label">Use this outfit</span><span aria-hidden="true">&rarr;</span></button><button class="remove-button" data-remove="${look.id}" aria-label="Remove ${describeOutfit(look).title} and its saved variants from saved outfits">&times;</button></div></article>`;
   }).join('')
     : '<div class="saved-empty"><p class="eyebrow">AN ARCHIVE OF YOUR OWN</p><h3>A good outfit is<br><em>worth remembering.</em></h3><p>Build a pairing, then save it for another day.</p><button class="primary-button" data-nav="studio">Explore your wardrobe &rarr;</button></div>';
+  renderOutfitTemplates(document.querySelector('#saved-grid')!);
 }
 
 function navigate(next: typeof view): void {
@@ -856,6 +859,10 @@ app.addEventListener('click', (event) => {
     notify('Outfit removed from this browser.');
   }
 });
+app.addEventListener('toggle', event => {
+  const family = event.target;
+  if (family instanceof HTMLDetailsElement && family.open && family.matches('[data-style-family]')) renderOutfitTemplates(family);
+}, true);
 
 app.addEventListener('change', event => {
   const select = event.target;

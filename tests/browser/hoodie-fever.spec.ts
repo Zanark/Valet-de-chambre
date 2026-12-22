@@ -47,15 +47,15 @@ test('black-oversized-hoodie onboarding keeps Hoodie Fever controls jogger-only 
   expect(saved.outfit).toEqual({ topId: 'pink-oversized-hoodie', bottomId: 'beige-cargo-joggers' });
   expect(saved.saved).toContainEqual({ ...saved.outfit, id: key });
   await page.locator('.topbar [data-nav=saved]').click();
-  await expect(page.locator(`#saved-grid [data-saved-combination="${key}"] [data-board-piece]`)).toHaveCount(2);
+  await expect(page.locator(`#saved-grid [data-saved-combination="${key}"] [data-template-key]`)).toHaveAttribute('data-template-ready', 'true');
   await page.locator('.topbar [data-nav=studio]').click();
 
   await page.getByRole('button', { name: 'Compare', exact: true }).click();
   expect(await page.locator('#compare-left optgroup[label=Hoodies] option').count()).toBe(16);
   await page.locator('#compare-left').selectOption(`${key}--untucked`);
   await expect(page.locator('#compare-left-hem-label')).toBeHidden();
-  await expect(page.locator('#compare-left-result [data-board-piece]')).toHaveCount(2);
-  await expect(page.locator('#compare-left-result')).toContainText('Untucked styling');
+  await expect(page.locator('#compare-left-result [data-template-key]')).toHaveAttribute('data-template-ready', 'true');
+  await expect(page.locator('#compare-left-copy')).toContainText('Untucked styling');
   await choosePieces(page, 'white-tee', 'grey-cargo-joggers');
   await page.locator('.panel-tabs [data-panel=preview]').click();
   await expect(page.locator('#combination-empty-message')).toContainText('outside the supported styles');
