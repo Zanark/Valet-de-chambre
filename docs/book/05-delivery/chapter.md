@@ -2804,6 +2804,15 @@ recreated originals and temporary validation builds are not additional savings.
 All654 protected image/entry hashes and17 nested public-index digests remain
 unchanged. This is measured file-byte removal, not a physical free-space claim.
 
+Close the example at its actual release boundary. Exact source122e802
+passes Website50979160386: six image guards,123 domains and all195 functional
+browser cases together, then deployment. Fetch the public entry and compiled
+assets and compare them with the qualified candidate; run the three existing
+public journeys independently. Those checks pass too. A final custody read
+still finds all772 canonical rasters absent and every protected/nested digest
+unchanged. This completes transport and custody qualification, not owner
+appearance approval, offline availability or renewed frozen-edition review.
+
 The same release supplies a useful geometry retry. Suppose a paginated tool
 has four pixels left and the next heading's bounding box fits exactly. Its
 glyphs can still paint four pixels below that box. Checking only the box

@@ -11,12 +11,17 @@ without breaking localhost/public or losing local onboarding work. It
 separates Git custody from disposable image mirrors, actual-public byte
 admission from cleanup, and successful display from canvas-readable CORS.
 Verifier, Windows/port and preview-root failures remain in the story.
-The complete195-functional invocation, six image guards and123 domains pass.
+The initial complete195-functional invocation passes; later comparison/Tools
+timeouts and the root-relative development CSS failure remain in the story.
+Final exact122e802/Website50979160386 passes six image guards,123 domains
+and all195 functional cases together, then deployment.
 With772 canonical images actually absent, six real development/preview
 journeys preserve product/Styles/pixel/hem/board behaviour; exact restoration
 and re-eviction leave9113 pre-existing copies/2011329196file bytes removed.
-654 protected hashes and17 nested source indexes remain unchanged. Actual
-hosted/public delivery remains separately recorded.
+654 protected hashes and17 nested public-file-list/skip-flag digests remain
+unchanged. Actual public HTML/JS/CSS match the candidate, and three independent
+public journeys pass. Source cutoff is22 December11:22:21IST; this living
+source update does not renew frozen PDF/native-page review or owner approval.
 All131 older scenes and frozen editions remain unchanged.
 
 The preceding source is **v114-the-wardrobe-after-dark**, with131 scenes.

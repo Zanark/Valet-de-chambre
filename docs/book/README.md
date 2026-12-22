@@ -6,6 +6,10 @@ Chapter5/S136 separates image custody from disposable working copies:
 verified commit-pinned links serve missing localhost images while CI retains
 production URLs, local edits win and canvas CORS keeps recolouring readable.
 Private masters, active runtime and Git history are not disposable caches.
+Exact122e802/Website50979160386 passes123 domains/all195 functional cases
+and deployment; actual public assets and three independent journeys agree.
+Net9113 pre-existing copies/2011329196file bytes are removed without
+changing protected runtime or nested sources. Frozen editions stay unchanged.
 
 Chapter5/S135 separates fresh README captures from an unrelated old build:
 the actual served runtime hashes, persisted dark UI choice, template readiness
