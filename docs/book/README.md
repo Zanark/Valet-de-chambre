@@ -2,6 +2,14 @@
 
 **A small engineering book about a photographic wardrobe on a static foundation.**
 
+Chapter5/S133 follows the first added ordinary bottom: cargo construction
+and denim surface route to different consumers. Its worked exact shacket
+key, restricted-layer retry and explained geometry question distinguish
+184 private identities,167 actual variants and175 complete board sets.
+Proper alpha compositing avoids a false image-repair claim; bounded browser
+partitions preserve every palette/export without enlarging timeouts.
+Frozen PDF/HTML editions remain unchanged.
+
 Chapter5/S132 follows the blue denim shacket through attributed60/40 listing
 facts, asymmetric-pocket products and forty exact open layers. Direct/reverse
 planning must choose the same masked template. A worked double-denim retry

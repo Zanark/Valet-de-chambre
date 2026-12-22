@@ -77,6 +77,7 @@ FILES.append("88_WEBSITE_RELEASE_GATES.todo")
 FILES.append("89_MAROON_OVERSIZED_TEE.todo")
 FILES.append("90_CHECKED_COTTON_OUTERS.todo")
 FILES.append("91_BLUE_DENIM_SHACKET.todo")
+FILES.append("92_INDIGO_CARGO_JEANS.todo")
 
 
 def gh(*arguments):

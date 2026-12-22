@@ -5,7 +5,16 @@ It preserves the actual brief, attempts, failures, decisions and limits as a
 readable project story for later video-script research.
 
 Canonical editable input: [manuscript.json](manuscript.json).
-The current source is **v111-blue-is-not-a-fibre**, with128 scenes.
+The current source is **v112-cargo-is-not-a-colour**, with129 scenes.
+The newest scene adds dark indigo cargo jeans without confusing their
+denim surface with plain-jeans construction or elastic jogger cuffs. One
+realistic garment reference supports167 colour-guide variants and184 private
+identities; unknown feel/fibre/fit stay unknown. Initial alpha-discarded
+review sheets and stale five-bottom assertions remain part of the story.
+All128 preceding scenes and frozen editions remain unchanged. Actual local,
+source and Actions evidence is recorded separately as it becomes available.
+
+The preceding source is **v111-blue-is-not-a-fibre**, with128 scenes.
 The newest scene follows the blue denim shacket's listing-attributed60/40
 blend and oversized cut, asymmetric pockets, new garment-only reference and
 forty exact open layers. Shared pixels do not merge template families; reused

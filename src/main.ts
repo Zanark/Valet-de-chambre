@@ -1,6 +1,7 @@
 import './style.css';
 import { wardrobe, historicalGarments, getGarment, recommendations, describeOutfit, hasOutfitArtwork, outfitImage, outfitCoverImage, outfitEditorialTitle, outfitKey, outfitLabel, outfitMode, outfitOuter, outfitTuck, outfitUsesReference, outfitGarmentIds, shacketInners, shacketOuters, validOutfit, shortSleeveReference, type Category, type Mood, type Outfit } from './wardrobe';
 import checkedOvershirts from './checked-overshirts.json' with { type: 'json' };
+import cargoDenim from './cargo-denim-style.json' with { type: 'json' };
 import { fashionDirections, fashionOutfit, fashionShirts, fashionTrouserColours, isGalleryOuter, trouserKind, type TrouserKind, type FashionDirection, type FashionVariant, type GalleryOuter } from './fashion';
 import { onboardedEntries } from './onboarded-garments.generated';
 import { scoreBadge, scoreBreakdown } from './fashion-score';
@@ -401,7 +402,7 @@ function renderGarments(resetScroll = false): void {
   document.querySelector('#garments')!.innerHTML = items.length ? items.map((item, index) => {
     const selected = (collectionSelection ?? ownedPieces(preferences.outfit)).includes(item.id);
     const checked = checkedFacts[item.id];
-    const denim = item.texture === 'denim';
+    const denim = item.category === 'outerwear' && item.texture === 'denim';
     const outerFacts = checked ? `<span>${checked.fit} fit / 100% cotton, owner-reported. ${checked.feel}. Single-pocket description; listing photos differ.</span>`
       : denim ? '<span>Oversized fit and 60% polyester / 40% cotton per listing; actual feel unknown. One chest pocket and an opposite lower patch pocket with a small stitched slit.</span>' : '';
     return `<button class="garment-card ${selected ? 'is-wearing' : ''}" data-garment="${item.id}" aria-pressed="${selected}" aria-label="Select ${item.name}"><span class="garment-art">${garmentPhoto(item.id)}<span class="garment-number">${String(index + 1).padStart(2, '0')}</span>${selected ? '<span class="selected-check">SELECTED</span>' : ''}</span><span class="garment-info"><strong>${item.name}</strong><span>${item.category === 'outerwear' ? `${checked ? 'Checked cotton' : denim ? 'Denim-look shacket' : 'Corduroy shacket'} / ${item.size ?? 'Size unknown'}` : item.category === 'top' ? `${item.model === 'hoodie' ? 'Oversized pullover hoodie' : item.model === 'short-sleeve' ? 'Oversized half sleeve' : item.texture === 'waffle' ? 'Waffle' : item.texture === 'vertical-rib' ? 'Vertical rib' : 'Long sleeve'} / ${item.size ?? 'Size unknown'}` : item.model === 'jeans' ? `${garmentCollectionType(item) === 'straight-fit-jeans' ? 'Straight fit denim' : 'Denim / cut unspecified'} / Size unknown` : item.model === 'cargo-jogger' ? 'Heavy-duty baggy cargo jogger / Size unknown' : 'Utility trouser / Size unknown'}</span>${outerFacts}</span></button>`;
@@ -566,7 +567,7 @@ function renderRecommendation(): void {
 
 function renderOutfit(): void {
   if (collectionSelection === undefined && !hasOutfitArtwork(preferences.outfit) && !preferences.outfit.outerId
-    && outfitMode(preferences.outfit) !== 'hoodie') {
+    && outfitMode(preferences.outfit) !== 'hoodie' && preferences.outfit.bottomId !== cargoDenim.id) {
     collectionSelection = ownedPieces(preferences.outfit);
     requestedLook = preferences.outfit;
   }
@@ -604,7 +605,8 @@ function renderOutfit(): void {
   document.querySelector('#look-disclosure')!.textContent = withdrawn ? 'HISTORICAL REFERENCE / OWNERSHIP WITHDRAWN.'
     : outfitUsesReference(look) ? 'HISTORICAL COLOUR STUDY / NOT CONFIRMED INVENTORY.'
       : 'FICTIONAL EDITORIAL / NOT EXACT FABRIC OR FIT.';
-  const recipe = (look.outerId || mode === 'hoodie') && !hasOutfitArtwork(look) ? boardForOutfit(look) : undefined;
+  const recipe = (look.outerId || mode === 'hoodie' || look.bottomId === cargoDenim.id)
+    && !hasOutfitArtwork(look) ? boardForOutfit(look) : undefined;
   document.querySelector('#look-photo')!.innerHTML = recipe ? outfitQuickLook(recipe)
     : photograph(outfitCoverImage(look),
       `Fictional ${mode === 'layered' ? 'layered' : 'single-top'} palette study: ${outfitLabel(look)}. Not your exact garments or fit.`, 'width="600" height="800"');

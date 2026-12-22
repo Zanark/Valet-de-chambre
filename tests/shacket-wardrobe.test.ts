@@ -69,8 +69,9 @@ describe('owned full-sleeve outerwear domain', () => {
 
   it('limits the first style to its currently owned smooth crews and five actual trousers', () => {
     expect(shacketInners().map(inner => inner.id)).toEqual(style.innerIds.filter(id => wardrobe.some(g => g.id === id)));
-    expect(shacketBottoms().map(bottom => bottom.id)).toEqual(style.bottomIds);
-    expect(shacketCombinations()).toHaveLength(shacketOuters().length * shacketInners().length * 5);
+    expect(shacketBottoms().map(bottom => bottom.id)).toEqual([...style.bottomIds,
+      ...wardrobe.filter(garment => garment.id === 'indigo-cargo-jeans').map(garment => garment.id)]);
+    expect(shacketCombinations()).toHaveLength(shacketOuters().length * shacketInners().length * shacketBottoms().length);
     expect(shacketCombinations().every(validOutfit)).toBe(true);
     expect(outfitCombinations().filter(outfit => outfit.outerId)).toEqual(shacketCombinations());
     for (const topId of ['brown-waffle', 'black-henley', 'grey-ribbed', 'white-half-sleeve', 'unowned-yellow-tee', look.outerId!]) {
@@ -87,7 +88,7 @@ describe('owned full-sleeve outerwear domain', () => {
   it('dispatches only exact generated assessments, without the old-cut warning or a fallback score', () => {
     const entry = onboardedEntries.find(candidate => candidate.garment.id === look.outerId)!;
     expect(Object.keys(entry.compositions)).toHaveLength(40);
-    for (const outfit of shacketCombinations().filter(outfit => outfit.outerId === look.outerId)) {
+    for (const outfit of shacketCombinations().filter(outfit => outfit.outerId === look.outerId && style.bottomIds.includes(outfit.bottomId))) {
       expect(describeOutfit(outfit)).toMatchObject({ status: 'held', score: 0 });
       expect(fashionReview(outfit)).toMatchObject({ edition: 'valet-fashion-v19-shacket-fixture', reference: false });
       expect(fashionReview(outfit).scope).toContain('open untucked corduroy shacket');
@@ -127,7 +128,7 @@ describe('owned full-sleeve outerwear domain', () => {
       .toContain('Inner tucked / outer open, untucked');
     const coverage = outfitImageCoverage();
     expect(coverage.combinations.filter(candidate => candidate.outerId))
-      .toHaveLength(shacketOuters().length * shacketInners().length * 5);
+      .toHaveLength(shacketOuters().length * shacketInners().length * shacketBottoms().length);
     expect(coverage.inventory.garments).toBe(wardrobeCounts.garments);
     expect(coverage.summary).toMatchObject({
       garmentCombinations: wardrobeCounts.groups, styledPhotoTarget: wardrobeCounts.variants,

@@ -19,7 +19,8 @@ describe('Collection browsing categories', () => {
       expect(garmentCollectionType(getGarment(id))).toBe('straight-fit-jeans');
       expect(getGarment(id).detail).toContain('Straight fit');
     }
-    expect(wardrobe.filter(item => matchesCollection(item, 'bottom', 'cargo-jeans'))).toEqual([]);
+    expect(wardrobe.filter(item => matchesCollection(item, 'bottom', 'cargo-jeans')).map(item => item.id))
+      .toEqual(wardrobe.filter(item => item.model === 'cargo' && item.texture === 'denim').map(item => item.id));
     expect(wardrobe.filter(item => matchesCollection(item, 'all', 'jackets'))).toEqual([]);
   });
   it('partitions every owned garment once and intersects the parent with the type', () => {

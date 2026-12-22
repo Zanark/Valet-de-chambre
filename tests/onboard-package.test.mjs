@@ -59,7 +59,7 @@ test('Hoodie Fever rejects construction aliases, missing partners and invented c
 });
 
 test('shacket recipes preserve explicit outer order and exclude joggers, ribs and Henleys', () => {
-  const current = inventory().filter(item => item.id !== shacket.id);
+  const current = inventory().filter(item => item.id !== shacket.id && item.id !== 'indigo-cargo-jeans');
   const partners = [...current, { ...current.find(item => item.model === 'cargo'), id: 'test-joggers', model: 'jogger' }];
   const expected = recipes(shacket, partners);
   assert.equal(expected.length, 40);
@@ -76,7 +76,7 @@ test('shacket recipes preserve explicit outer order and exclude joggers, ribs an
 });
 
 test('shacket admission requires the qualified navy corduroy spread-collar construction', () => {
-  const current = inventory().filter(item => item.id !== shacket.id);
+  const current = inventory().filter(item => item.id !== shacket.id && item.id !== 'indigo-cargo-jeans');
   const value = copy();
   value.garment = shacket;
   value.product.path = `onboarding/requests/${shacket.id}/product.png`;
@@ -93,7 +93,7 @@ test('checked cotton outers retain their own forty exact three-piece assessments
   const keys = new Set();
   for (const id of ['red-grey-checked-shacket', 'grey-red-checked-shirt']) {
     const value = JSON.parse(readFileSync(new URL(`../onboarding/requests/${id}/manifest.json`, import.meta.url), 'utf8'));
-    const current = inventory().filter(item => item.id !== id);
+    const current = inventory().filter(item => item.id !== id && item.id !== 'indigo-cargo-jeans');
     const expected = validateManifest(value, current);
     assert.equal(expected.length, 40);
     assert.equal(value.garment.texture, 'checks');
@@ -118,7 +118,7 @@ test('checked cotton outers retain their own forty exact three-piece assessments
 
 test('blue denim shacket admits only its exact construction and agrees on reverse-inner preview routes', () => {
   const value = JSON.parse(readFileSync(new URL('../onboarding/requests/blue-denim-shacket/manifest.json', import.meta.url), 'utf8'));
-  const current = inventory().filter(item => item.id !== value.garment.id);
+  const current = inventory().filter(item => item.id !== value.garment.id && item.id !== 'indigo-cargo-jeans');
   const expected = validateManifest(value, current);
   assert.equal(expected.length, 40);
   assert.equal(value.garment.texture, 'denim');
@@ -135,6 +135,30 @@ test('blue denim shacket admits only its exact construction and agrees on revers
     { family: 'navy' }, { color: '#ffffff' }, { neckline: 'crew' }, { category: 'top' }]) {
     assert.throws(() => validateManifest({ ...value, garment: { ...value.garment, ...change } }, current), /Unsupported/);
   }
+});
+
+test('cargo denim admits exact construction and agrees on every reverse-top, outer and shacket recipe', () => {
+  const value = JSON.parse(readFileSync(new URL('../onboarding/requests/indigo-cargo-jeans/manifest.json', import.meta.url), 'utf8'));
+  const current = inventory().filter(item => item.id !== value.garment.id);
+  if (!current.some(item => item.id === 'blue-denim-shacket')) {
+    current.push(JSON.parse(readFileSync(new URL('../onboarding/requests/blue-denim-shacket/manifest.json', import.meta.url), 'utf8')).garment);
+  }
+  const expected = validateManifest(value, current);
+  assert.equal(expected.length, 184);
+  for (const garment of current.filter(item => ['long-sleeve', 'short-sleeve', 'shacket'].includes(item.model))) {
+    const reverse = recipes(garment, [...current.filter(item => item.id !== garment.id), value.garment])
+      .filter(recipe => recipe.outfit.bottomId === value.garment.id);
+    const direct = expected.filter(recipe => recipe.garmentIds.includes(garment.id));
+    const byKey = rows => Object.fromEntries(rows.map(row => [row.key, row]));
+    assert.deepEqual(byKey(reverse), byKey(direct), garment.id);
+  }
+  for (const change of [{ id: 'invented-cargo-denim' }, { model: 'jeans' }, { model: 'cargo-jogger' },
+    { texture: 'waffle' }, { family: 'navy' }, { color: '#ffffff' }, { category: 'top' }, { neckline: 'crew' }]) {
+    assert.throws(() => validateManifest({ ...value, garment: { ...value.garment, ...change } }, current), /Unsupported/);
+  }
+  const missing = structuredClone(value);
+  delete missing.compositions[expected[0].key];
+  assert.throws(() => validateManifest(missing, current), /Missing exact/);
 });
 
 test('mixed new sleeve constructions fail before integration instead of omitting cross-layer reviews', () => {

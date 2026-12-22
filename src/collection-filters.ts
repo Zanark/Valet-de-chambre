@@ -29,7 +29,7 @@ export function garmentCollectionType(garment: Garment): CollectionType {
     case 'short-sleeve': return 'oversized-half-sleeves';
     case 'long-sleeve': return garment.neckline === 'henley' ? 'henley'
       : garment.texture === 'vertical-rib' ? 'ribbed-full-sleeves' : 'oversized-full-sleeves';
-    case 'cargo': return 'cargo-trousers';
+    case 'cargo': return garment.texture === 'denim' ? 'cargo-jeans' : 'cargo-trousers';
     case 'cargo-jogger': return 'cargo-joggers';
     case 'jeans': return ['blue-jeans', 'light-grey-jeans'].includes(garment.id) ? 'straight-fit-jeans' : 'other-jeans';
   }

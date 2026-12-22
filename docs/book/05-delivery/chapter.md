@@ -7,6 +7,101 @@ This release chapter connects build output, hosting and evidence. You should be
 able to release a small inventory change without publishing private references
 or mistaking a green local build for a public website.
 
+## Cargo is a construction; denim is a surface
+
+The owner's next lower belongs in **Cargo jeans**. Its dark indigo grain
+does not remove its large slant-entry hip patches, one buttoned envelope-flap
+pocket per thigh or broad uncuffed legs. Modelling it as plain jeans would
+select the wrong construction; treating every cargo as non-denim would put
+it in the wrong Collection drawer. Keep `model: cargo` and `texture: denim`.
+Neither field establishes fibre composition, actual weight or personal fit.
+Those remain unknown. [S133]
+
+```mermaid
+flowchart TD
+  A[Owned dark indigo cargo jeans] --> B[Cargo model plus denim texture]
+  B --> C[Cargo jeans Collection drawer]
+  B --> D[Cargo photographic bases with visible geometry limits]
+  A --> E[Exact bottom-specific owned recipe plan]
+  E --> F[184 private keys joined to 167 actual variants]
+  F --> G[Exact v24 assessment and both exports]
+```
+
+### Worked example: preserve the old outer's assessment and add a new lower
+
+Choose the smooth white crew, blue-denim-shacket and indigo-cargo-jeans.
+Its exact key ends `--outer-blue-denim-shacket`; its product order is
+inner/outer/bottom. The immutable earlier shacket package contains forty
+original-bottom judgments. Do not edit that archive to pretend it had already
+reviewed the new trousers. The new bottom's package owns thirty-two additional
+open-shacket judgments: four outers times eight smooth inners. Exact-key
+lookup finds these rows before considering a garment-level missing-row error.
+Without that precedence, an earlier top or outer could steal the request and
+either fail or show its old lower's score.
+
+The bottom adds forty-eight standalone hem variants, eighty-seven supported
+half-over-full layers and thirty-two shacket arrangements:167 actual variants.
+Seventeen default-charcoal aliases retain their separate private keys, giving
+184 exact identities rather than184 different photographs. The complete board
+catalogue also includes32 explicitly prospective, unsupported half layers:
+175 ordered sets and199 styling variants. These three sets must not be merged.
+
+**Changed-condition retry:** replace the white inner with lilac and choose
+the owned white half sleeve instead of the shacket. The new lower's denim
+surface deliberately permits the existing white-over-lilac denim rule, while
+its cargo model still selects the cargo photograph. Replace lilac with a red
+inner and the layer is prospective, not a valid new outfit with borrowed
+points. Planning backward from any top/outer must produce the same exact
+objects as planning from the bottom. The package regression compares their
+keyed sets, including the restricted olive and white routes.
+
+### Review the alpha, not invisible RGB
+
+An initial private sheet discarded transparency and exposed streaks stored
+in invisible source pixels. The real base had zero alpha there. Correct
+compositing, followed by review of all167 previews, showed no such defect;
+no public photograph needed a repair. Native browser comparisons still matter:
+canvas decoding and the private renderer must agree on every palette, alpha
+and mask boundary. A metadata hash or attractive garment product cannot
+replace those checks.
+
+Five bounded desktop cases cover all167 actual palettes and their exports;
+the phone case covers both crew/Henley hems, layers and shackets. This partitions
+work without dropping coverage or raising an interactive timeout. The first
+domain rehearsal also exposed legitimate five-bottom historical assumptions.
+Keep the original-five snapshots scoped to their original inputs; independently
+derive the new ordinary-bottom count and test all184 new keys. Do not replace
+expected counts with the output being tested.
+
+The browser then exposed a distinct runtime boundary: Collection's matcher
+accepted editorials, shackets and hoodies but not this newly supported lower.
+A Styles selection consequently became an unsaveable request despite its
+real assessment/template. Extend that exact qualified cargo-denim route in
+the matcher and The look renderer together. Saved, personal stars and reload
+then share the same exact outfit and photographic guide; no missing editorial
+URL is fabricated and no unsupported board becomes selectable.
+
+The final isolated42-garment qualification passes123 domain cases,16 scoped
+production Edge journeys and four additional affected Collection viewports.
+Every167 actual desktop palette/export remains in scope. Local readiness is
+05:29:37.614065+05:30 on22 December,2034.198065s after the original request;
+the final gate alone is275.7100041s. Safe source reconciliation separately
+observes the previous41-garment publisher and preserves824 old public files,
+with three explicitly verified checkout-only text line-ending differences.
+These results establish local integration, not source initiation, hosted
+deployment, personal-fit accuracy or a newly reviewed PDF edition.
+
+<a id="q133"></a>
+**Predict:** Can the new cargo-denim colour guide promise the product
+reference's wide legs and hip patches? Try before reading
+[the explanation](#a133).
+
+<a id="a133"></a>
+**Explanation:** No. Recolouring retains the base cargo cut, weave, pockets and
+pose. The garment-only raster approximates the supplied construction; the
+model guide only previews its colour with explicit retained-geometry wording.
+Neither establishes personal fit. Return to [the question](#q133).
+
 ## A blue surface is not a cotton claim
 
 The next shacket looks like denim, but its listing says **60% polyester /

@@ -4,6 +4,7 @@ import garmentDetailCorrections from './garment-detail-corrections.json' with { 
 import shacketStyle from './shacket-style.json' with { type: 'json' };
 import hoodieStyle from './hoodie-style.json' with { type: 'json' };
 import checkedOvershirts from './checked-overshirts.json' with { type: 'json' };
+import cargoDenim from './cargo-denim-style.json' with { type: 'json' };
 
 const coverTitles: Record<string, string> = publishedCoverTitles;
 const detailCorrections: Record<string, string> = garmentDetailCorrections;
@@ -203,7 +204,7 @@ export function shacketOuters(): Garment[] {
 }
 
 export function shacketBottoms(): Garment[] {
-  return shacketStyle.bottomIds.flatMap(id => wardrobe.filter(garment => garment.id === id
+  return [...shacketStyle.bottomIds, cargoDenim.id].flatMap(id => wardrobe.filter(garment => garment.id === id
     && garment.category === 'bottom' && (garment.model === 'jeans' || garment.model === 'cargo')));
 }
 
@@ -216,6 +217,10 @@ export function shacketCombinations(): Outfit[] {
 export function validOutfit(value: unknown): value is Outfit {
   if (!value || typeof value !== 'object') return false;
   const outfit = value as Record<string, unknown>;
+  if (outfit.bottomId === cargoDenim.id && (outfit.topId === shortSleeveReference.id
+    || historicalGarments.some(garment => garment.id === outfit.topId)
+    || outfit.shortSleeveColor !== undefined && !['charcoal', 'light-olive', 'cloud-white', 'warm-sand', 'navy-blue'].includes(String(outfit.shortSleeveColor))
+      && !wardrobe.some(garment => garment.model === 'short-sleeve' && `owned-${garment.id}` === outfit.shortSleeveColor))) return false;
   if (wardrobe.some(g => g.id === outfit.topId && g.model === 'hoodie')) {
     return hoodieTops().some(top => top.id === outfit.topId)
       && hoodieBottoms().some(bottom => bottom.id === outfit.bottomId)
@@ -243,7 +248,7 @@ export function validOutfit(value: unknown): value is Outfit {
     && (!String(outfit.shortSleeveColor).startsWith('owned-') || (outfit.layered === true
       && wardrobe.some(g => g.id === outfit.topId && g.model === 'long-sleeve')))
     && (outfit.shortSleeveColor !== 'light-olive' || (outfit.topId === 'white-tee' && outfit.layered === true))
-    && (outfit.shortSleeveColor !== 'cloud-white' || (outfit.topId === 'lilac-tee' && wardrobe.some(g => g.id === outfit.bottomId && g.model === 'jeans') && outfit.layered === true))
+    && (outfit.shortSleeveColor !== 'cloud-white' || (outfit.topId === 'lilac-tee' && wardrobe.some(g => g.id === outfit.bottomId && (g.model === 'jeans' || g.id === cargoDenim.id)) && outfit.layered === true))
     && (!['warm-sand', 'navy-blue'].includes(String(outfit.shortSleeveColor)) || (outfit.layered === true && wardrobe.some(g => g.id === outfit.topId && g.model === 'long-sleeve')))
     && (!ownedShort || (outfit.layered !== true && outfit.shortSleeveColor === undefined))
     && (outfit.tuck === undefined || (ownedShort && (outfit.tuck === 'tucked' || outfit.tuck === 'untucked'))
@@ -364,8 +369,8 @@ export function outfitCombinations(): Outfit[] {
       }))),
     { topId: shortSleeveReference.id, bottomId: bottom.id, layered: false },
     { topId: 'white-tee', bottomId: bottom.id, layered: true, shortSleeveColor: 'light-olive' },
-    ...(bottom.model === 'jeans' ? [{ topId: 'lilac-tee', bottomId: bottom.id, layered: true as const, shortSleeveColor: 'cloud-white' as const }] : []),
-  ]), ...shacketCombinations(), ...hoodieCombinations()];
+    ...(bottom.model === 'jeans' || bottom.id === cargoDenim.id ? [{ topId: 'lilac-tee', bottomId: bottom.id, layered: true as const, shortSleeveColor: 'cloud-white' as const }] : []),
+  ]), ...shacketCombinations(), ...hoodieCombinations()].filter(look => look.bottomId !== cargoDenim.id || validOutfit(look));
 }
 
 export function recommendations(mood: Mood = 'all', locked?: { category: Category; id: string }): Recommendation[] {
@@ -390,7 +395,7 @@ export function randomRecommendation(previous?: Outfit, random = Math.random): R
 export function describeOutfit(outfit: Outfit): Recommendation {
   if (!validOutfit(outfit)) throw new Error('Outfit must contain known top selections and one known bottom.');
   const onboarded = onboardedEntries.find(entry => entry.compositions[outfitKey(outfit)])
-    ?? onboardedEntries.find(entry => entry.garment.id === outfit.outerId || entry.garment.id === outfit.topId || `owned-${entry.garment.id}` === outfit.shortSleeveColor);
+    ?? onboardedEntries.find(entry => entry.garment.id === outfit.bottomId || entry.garment.id === outfit.outerId || entry.garment.id === outfit.topId || `owned-${entry.garment.id}` === outfit.shortSleeveColor);
   if (onboarded) {
     const composition = onboarded.compositions[outfitKey(outfit)];
     if (!composition) throw new Error('The onboarded garment is missing its exact composition assessment.');

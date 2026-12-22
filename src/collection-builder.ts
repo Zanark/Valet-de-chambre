@@ -2,6 +2,7 @@ import { hasOutfitArtwork, outfitCombinations, outfitGarmentIds, outfitImage, ou
 import { editorialPath, editorialRevision } from './editorial-assets';
 import { garmentImageName } from './garment-art';
 import { fashionReview } from './fashion-score';
+import cargoDenim from './cargo-denim-style.json' with { type: 'json' };
 
 export function selectedGarments(ids: readonly string[]): Garment[] {
   const unique = new Set(ids);
@@ -32,7 +33,8 @@ export function matchCollection(ids: readonly string[], current?: Outfit): Outfi
   const pieces = selectedGarments(ids);
   if (pieces.length < 2 || pieces.filter(item => item.category === 'bottom').length !== 1) return undefined;
   const matches = outfitCombinations().filter(outfit => !outfitUsesReference(outfit)
-    && (hasOutfitArtwork(outfit) || outfit.outerId || wardrobe.some(g => g.id === outfit.topId && g.model === 'hoodie'))
+    && (hasOutfitArtwork(outfit) || outfit.outerId || outfit.bottomId === cargoDenim.id
+      || wardrobe.some(g => g.id === outfit.topId && g.model === 'hoodie'))
     && outfitGarmentIds(outfit).length === pieces.length
     && outfitGarmentIds(outfit).every(id => ids.includes(id)));
   if (current) {

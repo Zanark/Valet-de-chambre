@@ -18,6 +18,10 @@ const hashPattern = /^[a-f0-9]{64}$/;
 const hoodieStyle = read(join(root, 'src/hoodie-style.json'));
 const checkedOvershirts = read(join(root, 'src/checked-overshirts.json'));
 const shacketStyle = read(join(root, 'src/shacket-style.json'));
+const cargoDenim = read(join(root, 'src/cargo-denim-style.json'));
+const qualifiedCargoDenim = garment => garment.id === cargoDenim.id && garment.category === 'bottom'
+  && garment.model === cargoDenim.model && garment.texture === cargoDenim.texture
+  && garment.family === cargoDenim.family && garment.color === cargoDenim.color && garment.neckline === undefined;
 const shacketFamily = id => id === shacketStyle.denimOuter.id ? 'shacket-denim'
   : checkedOvershirts[id] ? 'shacket-checks' : 'shacket';
 function qualifiedShacket(garment) {
@@ -79,6 +83,40 @@ export function inventory(base = root) {
 }
 export function recipes(garment, owned) {
   const all = [...owned.filter(item => item.id !== garment.id), garment];
+  if (garment.id === cargoDenim.id) {
+    if (!qualifiedCargoDenim(garment)) fail('Unsupported cargo denim construction.');
+    const looks = [];
+    for (const top of all.filter(item => ['long-sleeve', 'short-sleeve'].includes(item.model))) {
+      looks.push({ topId: top.id, bottomId: garment.id }, {
+        topId: top.id, bottomId: garment.id, tuck: top.model === 'short-sleeve' ? 'tucked' : 'untucked',
+      });
+      if (top.model !== 'long-sleeve') continue;
+      looks.push({ topId: top.id, bottomId: garment.id, layered: true });
+      for (const outer of all.filter(item => item.model === 'short-sleeve')) {
+        const colour = ({ 'charcoal-half-sleeve': 'charcoal', 'olive-half-sleeve': 'light-olive',
+          'white-half-sleeve': 'cloud-white', 'sand-half-sleeve': 'warm-sand', 'navy-half-sleeve': 'navy-blue' })[outer.id] ?? `owned-${outer.id}`;
+        if (colour === 'light-olive' && top.id !== 'white-tee' || colour === 'cloud-white' && top.id !== 'lilac-tee') continue;
+        looks.push({ topId: top.id, bottomId: garment.id, layered: true, shortSleeveColor: colour });
+      }
+    }
+    for (const outer of all.filter(qualifiedShacket)) for (const inner of all.filter(item => shacketStyle.innerIds.includes(item.id)
+      && item.model === 'long-sleeve' && !item.texture && (item.neckline ?? 'crew') === 'crew')) {
+      looks.push({ topId: inner.id, bottomId: garment.id, outerId: outer.id });
+    }
+    return looks.map(outfit => {
+      const top = all.find(item => item.id === outfit.topId);
+      const layered = outfit.layered || outfit.outerId;
+      const hem = layered ? null : outfit.tuck ?? (top.model === 'short-sleeve' ? 'untucked' : 'tucked');
+      const suffix = outfit.outerId ? `outer-${outfit.outerId}` : layered ? outfit.shortSleeveColor ?? 'reference' : outfit.tuck ?? '';
+      const outerId = outfit.outerId ?? (layered ? ({ charcoal: 'charcoal-half-sleeve', 'light-olive': 'olive-half-sleeve',
+        'cloud-white': 'white-half-sleeve', 'warm-sand': 'sand-half-sleeve', 'navy-blue': 'navy-half-sleeve' })[outfit.shortSleeveColor ?? 'charcoal']
+        ?? outfit.shortSleeveColor.slice('owned-'.length) : undefined);
+      const family = outfit.outerId ? shacketFamily(outfit.outerId) : layered ? top.neckline === 'henley' ? 'skater-henley' : 'skater'
+        : `${top.model === 'short-sleeve' ? 'half' : top.neckline === 'henley' ? 'henley' : 'full'}-${hem}`;
+      return { key: `${top.id}--${garment.id}${suffix ? `--${suffix}` : ''}`, outfit, hem, template: `${family}-cargo`,
+        garmentIds: [top.id, ...(outerId ? [outerId] : []), garment.id], smoothHenley: top.neckline === 'henley' && !top.texture };
+    });
+  }
   if (garment.model === 'hoodie' || garment.model === 'cargo-jogger') {
     if (!qualifiedHoodieConstruction(garment)) fail('Unsupported Hoodie Fever construction.');
     return all.filter(top => hoodieStyle.garmentIds.includes(top.id) && qualifiedHoodieConstruction(top))
@@ -90,7 +128,7 @@ export function recipes(garment, owned) {
       }))).filter(recipe => recipe.garmentIds.includes(garment.id));
   }
   const bottoms = all.filter(item => item.category === 'bottom' && ['jeans', 'cargo'].includes(item.model));
-  const shacketBottoms = bottoms.filter(bottom => shacketStyle.bottomIds.includes(bottom.id)
+  const shacketBottoms = bottoms.filter(bottom => (shacketStyle.bottomIds.includes(bottom.id) || qualifiedCargoDenim(bottom))
     && ['jeans', 'cargo'].includes(bottom.model));
   if (garment.model === 'shacket') return shacketBottoms.flatMap(bottom =>
     all.filter(inner => shacketStyle.innerIds.includes(inner.id) && inner.category === 'top'
@@ -106,14 +144,25 @@ export function recipes(garment, owned) {
       topId: garment.id, bottomId: bottom.id, tuck: garment.model === 'short-sleeve' ? 'tucked' : 'untucked',
     });
     if (garment.model === 'short-sleeve') {
-      for (const inner of all.filter(item => item.model === 'long-sleeve')) looks.push({
-        topId: inner.id, bottomId: bottom.id, layered: true, shortSleeveColor: `owned-${garment.id}`,
-      });
+      for (const inner of all.filter(item => item.model === 'long-sleeve')) {
+        if (bottom.id === cargoDenim.id && (garment.id === 'olive-half-sleeve' && inner.id !== 'white-tee'
+          || garment.id === 'white-half-sleeve' && inner.id !== 'lilac-tee')) continue;
+        const colour = bottom.id === cargoDenim.id ? ({
+          'charcoal-half-sleeve': 'charcoal', 'olive-half-sleeve': 'light-olive', 'white-half-sleeve': 'cloud-white',
+          'sand-half-sleeve': 'warm-sand', 'navy-half-sleeve': 'navy-blue',
+        })[garment.id] : undefined;
+        looks.push({ topId: inner.id, bottomId: bottom.id, layered: true, shortSleeveColor: colour ?? `owned-${garment.id}` });
+        if (bottom.id === cargoDenim.id && colour === 'charcoal') looks.push({ topId: inner.id, bottomId: bottom.id, layered: true });
+      }
     } else {
       looks.push({ topId: garment.id, bottomId: bottom.id, layered: true });
       for (const color of ['charcoal', 'warm-sand', 'navy-blue', ...all.filter(item => item.model === 'short-sleeve'
         && !['charcoal-half-sleeve', 'olive-half-sleeve', 'white-half-sleeve', 'sand-half-sleeve', 'navy-half-sleeve'].includes(item.id)).map(item => `owned-${item.id}`)]) {
         looks.push({ topId: garment.id, bottomId: bottom.id, layered: true, shortSleeveColor: color });
+      }
+      if (bottom.id === cargoDenim.id && ['white-tee', 'lilac-tee'].includes(garment.id)) {
+        looks.push({ topId: garment.id, bottomId: bottom.id, layered: true,
+          shortSleeveColor: garment.id === 'white-tee' ? 'light-olive' : 'cloud-white' });
       }
     }
   }
@@ -134,7 +183,8 @@ export function recipes(garment, owned) {
     const key = `${top.id}--${bottom.id}${suffix ? `--${suffix}` : ''}`;
     const family = outfit.outerId ? shacketFamily(outfit.outerId) : layered ? top.neckline === 'henley' ? 'skater-henley' : 'skater'
       : `${top.model === 'short-sleeve' ? 'half' : top.neckline === 'henley' ? 'henley' : 'full'}-${hem}`;
-    const outerId = outfit.outerId ?? (layered ? ({ charcoal: 'charcoal-half-sleeve', 'warm-sand': 'sand-half-sleeve', 'navy-blue': 'navy-half-sleeve' }[outfit.shortSleeveColor ?? 'charcoal']
+    const outerId = outfit.outerId ?? (layered ? ({ charcoal: 'charcoal-half-sleeve', 'light-olive': 'olive-half-sleeve',
+      'cloud-white': 'white-half-sleeve', 'warm-sand': 'sand-half-sleeve', 'navy-blue': 'navy-half-sleeve' }[outfit.shortSleeveColor ?? 'charcoal']
       ?? outfit.shortSleeveColor.slice('owned-'.length)) : undefined);
     return { key, outfit, hem, template: `${family}-${bottom.model === 'jeans' ? 'jeans' : 'cargo'}`,
       garmentIds: [top.id, ...(outerId ? [outerId] : []), bottom.id], smoothHenley: top.neckline === 'henley' && !top.texture };
@@ -147,12 +197,13 @@ export function validateManifest(manifest, owned) {
   const garment = manifest.garment;
   const shacket = garment.model === 'shacket';
   const hoodie = garment.model === 'hoodie' || garment.model === 'cargo-jogger';
+  const cargo = garment.category === 'bottom' && qualifiedCargoDenim(garment);
   if (!idPattern.test(garment.id) || (shacket
     ? !qualifiedShacket(garment)
-    : hoodie ? !qualifiedHoodieConstruction(garment)
+    : hoodie ? !qualifiedHoodieConstruction(garment) : cargo ? false
       : garment.category !== 'top' || !['long-sleeve', 'short-sleeve'].includes(garment.model))
     || !/^#[a-f0-9]{6}$/i.test(garment.color) || !['charcoal', 'white', 'sand', 'lilac', 'red', 'pink', 'brown', 'olive', 'grey', 'navy', 'blue', 'denim', 'black', 'maroon', 'green'].includes(garment.family)
-    || (!shacket && !hoodie && garment.texture !== undefined && !['waffle', 'vertical-rib'].includes(garment.texture))
+    || (!shacket && !hoodie && !cargo && garment.texture !== undefined && !['waffle', 'vertical-rib'].includes(garment.texture))
     || (!shacket && !hoodie && garment.neckline !== undefined && !['crew', 'henley'].includes(garment.neckline))
     || (garment.model === 'short-sleeve' && garment.neckline === 'henley')) fail('Unsupported garment construction/palette. Never disguise a new garment type as an existing one.');
   for (const key of ['name', 'detail']) text(garment[key], key);

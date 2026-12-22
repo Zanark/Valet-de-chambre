@@ -3,12 +3,17 @@
   "title": "A wardrobe, not a shopping list",
   "subtitle": "From a fitting room to a single-screen wardrobe",
   "author": "Valet de chambre development notebook",
-  "edition": "v111-blue-is-not-a-fibre",
+  "edition": "v112-cargo-is-not-a-colour",
   "audience": "private-local",
   "displayOffset": "+05:30",
-  "cutoff": "2026-12-22T04:48:26.608710+05:30",
-  "scopeNote": "Blue denim shacket from six listing views: attributed60/40 blend, oversized listing cut, observed asymmetric pockets,40 authored open layers and reviewed garment-only/photo-colour references. Includes actual private preview-fixture path failure; local/source/Actions/public outcomes remain separate.127 prior scenes/frozen editions unchanged.",
+  "cutoff": "2026-12-22T05:29:59.851516+05:30",
+  "scopeNote": "One explicitly owned dark indigo cargo jean, observed wide straight pictured cut and pocket/seam construction, unknown personal fit/material;184 exact keys and167 supported palette variants. Includes actual alpha-review and stale-count/name failures. Local/source/Actions/public outcomes recorded separately.128 older scenes/frozen editions unchanged.",
   "sources": [
+    {
+      "id": "indigo-cargo-jeans",
+      "path": "TODO/92_INDIGO_CARGO_JEANS.todo",
+      "description": "Six-view ownership, cargo-denim identity and unknowns, realistic garment reference, complete exact recipe plan and actual local qualification/publication boundaries."
+    },
     {
       "id": "blue-denim-shacket",
       "path": "TODO/91_BLUE_DENIM_SHACKET.todo",
@@ -123,6 +128,14 @@
     {"id": "layered", "path": "docs/LAYERED-COLLECTION.md", "description": "Three owned textured tops, layered styling, actual source/mask attempts, capacity fixes, future casting and bounded qualification."}
   ],
   "coverage": [
+    {
+      "sourceId": "indigo-cargo-jeans",
+      "locator": "One bottom, two different kinds of classification; exact-key coverage, alpha compositing and actual rehearsals",
+      "entryIds": [
+        "vdc-cargo-is-not-a-colour"
+      ],
+      "note": "Keep unknown fibre/size/feel/fit; native front product is an approximation, not a commercial-model crop. Cover all167 palettes/184 private identities and32 prospective layers without new stars/editorials. Preserve alpha-discarded initial sheets, real stale five-bottom/photo-name assertion failures, stopped run before frozen selector corrections and all original-clock overhead. Hosted/public outcomes remain separate."
+    },
     {
       "sourceId": "blue-denim-shacket",
       "locator": "Material evidence, asymmetric pockets, shared pixels and private fixture correction",
@@ -281,6 +294,38 @@
     {"sourceId": "layered", "locator": "What changed; images and actual attempts; state and capacity; qualification; publication", "entryIds": ["vdc-layered-live", "vdc-layered-collection"], "note": "Include unknown new sizes, inner/outer ownership distinction, four actual generation calls, lost brown sleeves, dark chroma holes, corrected fixtures, enlarged private capacities, new model preference, local qualification and later exact-source publication. Preserve the earlier entry's uncertainty and distinguish owner acceptance."}
   ],
   "entries": [
+    {
+      "id": "vdc-cargo-is-not-a-colour",
+      "when": "2026-12-22T04:55:43.416+05:30",
+      "heading": "Cargo is not a colour",
+      "paragraphs": [
+        "The next photographs showed another pair for Cargo jeans: very dark indigo, gold-brown stitching and large slanted patch pockets at the hips. Each thigh had one buttoned flap pocket, unlike the earlier joggers' two-plus-one arrangement. These legs ran wide and straight into open hems, not gathered cuffs. The owner asked to add them to the collection; he did not supply their fibre, weight, size or feel. The photographs' relaxed silhouette was evidence of the pictured cut, not proof of how this pair fitted him.",
+        "Two labels had to coexist. Cargo described the construction and selected the existing cargo photographs; denim described the surface and placed the garment in the Cargo jeans drawer. Calling it plain jeans would have made one filter convenient by making the pockets wrong. Calling every cargo a utility trouser would have hidden the denim drawer the owner had selected. A separate generated garment-only reference approximated the dark grain, warm stitching, large hip patches and one pocket on each thigh without adding the commercial model's top, shoes or accessories.",
+        "A lower reaches much more of the wardrobe than a single new shirt. Twenty-four non-hoodie tops supplied both hems, the permitted half-over-full layers supplied eighty-seven variants, and four shackets with eight smooth inners supplied another thirty-two. That made one hundred sixty-seven supported styling variants, while seventeen old charcoal aliases brought the private-key total to one hundred eighty-four. Thirty-two other layers remained explicitly prospective on the complete boards. They were not given invented assessments or quietly promoted into valid selections.",
+        "The new bottom also needed to own its new judgments. An older shacket's immutable package had reviewed the original trousers, not these jeans. Exact-key lookup therefore had to find the bottom's new row before letting an earlier top or outer complain about a missing composition. Planning backwards from every inner and outer was checked against the complete bottom plan, including the special white-over-lilac denim and olive-over-white routes. All new arrangements stayed outside the old curated order; none acquired the owner's stars.",
+        "The first private review sheets seemed to reveal broken untucked pictures: coloured streaks filled the space beside the model. The sheets had thrown away alpha, exposing invisible colour data from transparent pixels. Actual pixel checks established the difference, and all one hundred sixty-seven previews were reviewed again with correct compositing. No public image was repaired to solve a private-sheet mistake. The genuine limit remained visible: a recoloured cargo base could show indigo but could not reconstruct these jeans' weave, hip patches or width.",
+        "The integrated rehearsal caught older assumptions that ordinary trousers would always number five. Historical five-bottom snapshots remained scoped to their real original inventory; new count formulas and the independent exact-bottom test accounted for the sixth. A new source-name assertion itself needed correction because ordinary cargo and autumn-shacket photographs lived under different names. The build was not blamed for a test guessing those paths. One subsequent run was explicitly stopped before freezing corrected cargo-specific selectors and a stronger saved-rating/export journey; its partial receipt was not a completed pass.",
+        "The first finished browser partition then found a real limitation rather than another image problem. Its new jeans could be selected from Styles, but an older rule only allowed outfits with dedicated editorials, shackets or hoodies into the saveable look. A guessed bottom dropdown assertion revealed that mismatch. The matcher and the photographic look route were extended together for the qualified cargo-denim identity, so its exact saved outfit, personal stars and reload could use the existing photograph without pretending a dedicated editorial existed. A subsequent build caught a newly typed regression array before any browser work; its explicit Outfit type fixed that test defect.",
+        "Five bounded desktop journeys compared every actual palette and export without lengthening an interactive timeout, with a separate phone journey for both shirt types, hems and layers. The final forty-two-garment candidate passed one hundred twenty-three domain checks and sixteen production-browser journeys; four more viewport cases checked the affected Collection drawers. The new look kept its own personal rating, Saved identity and private export through reload. Local readiness arrived just under thirty-four minutes after the original request, including the failures and review correction, not just the final four-minute-thirty-six-second gate.",
+        "The existing blue-shacket publisher had registered by the safe source boundary. Its forty-one garments, older product records and retained public images agreed with the qualified candidate minus the new jeans; three known text files differed only in checkout line endings. Another source push could now follow without invalidating the earlier publisher. Local qualification, source publication, automatic clothing-workflow initiation and public delivery remained separate gates. No new dedicated model editorial was authorized by this addition, and the old frozen book and journal editions were not passed off as freshly rendered."
+      ],
+      "evidence": [
+        {
+          "sourceId": "indigo-cargo-jeans",
+          "locator": "Observed six-view construction, reviewed three product editions/all167 alpha-composited palettes,184-key recipe equality, actual domain failures and stopped qualification"
+        }
+      ],
+      "capabilities": [
+        {
+          "state": "verified",
+          "text": "Three realistic product editions/all167 actual alpha-composited palettes reviewed;184 exact authored identities and167 supported variants/175 board sets, strict cargo-denim/reverse-route package admission.27 package/publication guards and3 Python image regressions passed. Corrected isolated42-garment build123 domains/16 scoped production Edge and four affected Collection viewport cases pass. Exact Saved/rating/reload/both exports verified; original-clock local readiness2034.198065s. Previous41 baseline matches qualified42 minus cargo;824 retained public files agree apart from three known checkout-only text line endings."
+        },
+        {
+          "state": "planned",
+          "text": "Safe reviewed source push and one exact automatic Add clothing initiation. Public outcome, physical fit and human acceptance remain separate; frozen PDFs unchanged."
+        }
+      ]
+    },
     {
       "id": "vdc-blue-is-not-a-fibre",
       "when": "2026-12-22T04:34:44.268+05:30",

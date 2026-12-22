@@ -124,7 +124,7 @@ export function fashionOutfit(variant: FashionVariant, untucked: boolean, outer:
     return outfit;
   }
   if (outfit.layered && outer === 'cloud-white') {
-    return trouserKind(bottomId) === 'jeans'
+    return trouserKind(bottomId) === 'jeans' || getGarment(bottomId).texture === 'denim'
       ? { topId: 'lilac-tee', bottomId, layered: true, shortSleeveColor: 'cloud-white' }
       : outfit;
   }

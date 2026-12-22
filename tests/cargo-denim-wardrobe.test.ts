@@ -1,0 +1,80 @@
+import { describe, expect, it } from 'vitest';
+import { onboardedEntries } from '../src/onboarded-garments.generated';
+import { garmentCollectionType } from '../src/collection-filters';
+import { describeOutfit, hasOutfitArtwork, outfitCombinations, outfitGarmentIds, outfitKey, outfitUsesReference, shacketOuters, validOutfit, type Outfit } from '../src/wardrobe';
+import { fashionReview } from '../src/fashion-score';
+import { outfitCatalogue } from '../src/outfit-catalogue';
+import { photoTemplateFor } from '../src/outfit-template';
+import { fashionDirections, fashionOutfit } from '../src/fashion';
+import { initialPreferences, loadPreferences, savePreferences } from '../src/storage';
+import { initialLife, rateCombination } from '../src/life';
+import { preferenceExport } from '../src/preferences-export';
+import { combinationRequest, matchCollection } from '../src/collection-builder';
+
+const entry = onboardedEntries.find(entry => entry.garment.id === 'indigo-cargo-jeans');
+describe.skipIf(!entry)('owned dark indigo cargo denim', () => {
+  const bottomId = 'indigo-cargo-jeans';
+  it('covers exactly every supported owned recipe without promoting historical references, joggers or old scores', () => {
+    expect(entry!.garment).toMatchObject({ category: 'bottom', model: 'cargo', texture: 'denim', family: 'denim', size: null });
+    expect(garmentCollectionType(entry!.garment)).toBe('cargo-jeans');
+    const looks = outfitCombinations().filter(look => look.bottomId === bottomId);
+    expect(new Set(looks.map(outfitKey))).toEqual(new Set(Object.keys(entry!.compositions)));
+    expect(new Set(looks.map(outfitKey)).size).toBe(184);
+    for (const look of looks) {
+      expect(validOutfit(look)).toBe(true);
+      expect(outfitUsesReference(look)).toBe(false);
+      expect(hasOutfitArtwork(look)).toBe(false);
+      expect(describeOutfit(look)).toMatchObject({ status: 'held', score: 0 });
+      expect(fashionReview(look)).toMatchObject({ edition: 'valet-fashion-v24-indigo-cargo-denim', reference: false });
+    }
+    for (const outer of shacketOuters()) {
+      expect(looks.filter(look => look.outerId === outer.id)).toHaveLength(8);
+    }
+    expect(validOutfit({ topId: 'reference-short-tee', bottomId })).toBe(false);
+    expect(validOutfit({ topId: 'olive-ribbed', bottomId })).toBe(false);
+    expect(validOutfit({ topId: 'white-tee', bottomId, shortSleeveColor: 'red' })).toBe(false);
+    expect(validOutfit({ topId: 'black-oversized-hoodie', bottomId })).toBe(false);
+    expect(validOutfit({ topId: 'lilac-tee', bottomId, layered: true, shortSleeveColor: 'cloud-white' })).toBe(true);
+  });
+  it('retains prospective board limits and routes every supported palette to the cargo photo, not invented denim geometry', () => {
+    const groups = outfitCatalogue().filter(group => group.variants[0].garmentIds.at(-1) === bottomId);
+    expect(groups).toHaveLength(175);
+    const variants = groups.flatMap(group => group.variants);
+    expect(variants).toHaveLength(199);
+    expect(variants.filter(variant => variant.supportedByApp)).toHaveLength(167);
+    expect(variants.filter(variant => !variant.supportedByApp)).toHaveLength(32);
+    for (const variant of variants) {
+      expect(photoTemplateFor(variant).photo).toMatch(/(?:black-cargos|shacket-cargo)\.webp$/);
+      expect(variant.images).toBeNull();
+    }
+    const style = fashionDirections.find(style => style.id === 'grunge')!;
+    expect(fashionOutfit(style.variants[0], false, 'cloud-white', bottomId))
+      .toEqual({ topId: 'lilac-tee', bottomId, layered: true, shortSleeveColor: 'cloud-white' });
+  });
+  it('round-trips an independent exact rating, saved outfit and both exports with revisioned product references', () => {
+    const outfit = { topId: 'white-tee', bottomId };
+    const key = outfitKey(outfit), combination = outfitGarmentIds(outfit).join('--');
+    const selectable: Outfit[] = [outfit, { ...outfit, tuck: 'untucked' },
+      { topId: 'lilac-tee', bottomId, layered: true, shortSleeveColor: 'cloud-white' }];
+    for (const look of selectable) {
+      expect(matchCollection(outfitGarmentIds(look), look)).toEqual(look);
+    }
+    const values = new Map<string, string>();
+    const storage = { getItem: (key: string) => values.get(key) ?? null, setItem: (key: string, value: string) => { values.set(key, value); } };
+    const preferences = { ...initialPreferences(), outfit, saved: [{ ...outfit, id: key }] };
+    savePreferences(storage, preferences);
+    expect(loadPreferences(storage)).toMatchObject({ outfit, saved: preferences.saved });
+    const life = initialLife();
+    rateCombination(life, combination, 4);
+    const variant = outfitCatalogue().find(group => group.key === combination)!.variants.find(variant => variant.hem === 'tucked')!;
+    const request = combinationRequest(variant.garmentIds, 'https://example.com/Valet-de-chambre/', '2026-12-22T00:00:00Z', outfit);
+    expect(request.selection.requestedHem).toBe('tucked');
+    expect(request.selection.status).toBe('catalogued');
+    expect(request.selection.garmentIds).toEqual(variant.garmentIds);
+    expect(request.selection.pieces.at(-1)!.reference.repositoryPath).toBe(`public/editorial/garments/outlined/${bottomId}.webp`);
+    const handoff = preferenceExport({ preferences, privateData: life, session: {}, storageWarnings: [] });
+    expect(handoff.preferences.outfit).toEqual(outfit);
+    expect(handoff.privateTools.combinationRatings[combination]).toBe(4);
+    expect(handoff.outfitChoices.find(choice => choice.key === key)!.fashionAssessment.edition).toBe('valet-fashion-v24-indigo-cargo-denim');
+  });
+});

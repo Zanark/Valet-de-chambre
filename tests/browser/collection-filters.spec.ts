@@ -46,7 +46,7 @@ for (const viewport of [{ width: 1440, height: 1100 }, { width: 390, height: 844
     await expect(cards).toHaveCount(0);
     await page.locator('#search').fill('');
     await page.locator('[data-collection-type=cargo-trousers]').click();
-    await expect(cards).toHaveCount(wardrobe.filter(item => item.model === 'cargo').length);
+    await expect(cards).toHaveCount(wardrobe.filter(item => matchesCollection(item, 'bottom', 'cargo-trousers')).length);
     await page.locator('[data-collection-type=straight-fit-jeans]').click();
     await expect(cards).toHaveCount(2);
     await expect(cards.locator('.garment-info')).toContainText(['Straight fit denim', 'Straight fit denim']);

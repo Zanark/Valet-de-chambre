@@ -621,7 +621,14 @@
       "issue": "https://github.com/Zanark/Valet-de-chambre/issues/90",
       "number": 90,
       "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhTphdk",
-      "bodyHash": "a2ff0cb07eab744c1806dd093e7146b387dec0760fad80928f85bdffb911abf8",
+      "bodyHash": "6b853e3732fe3db26fafcc2f3bff09d17dbad05a6e4bd05eef6c3bf0594f9ab2",
+      "status": "In Progress"
+    },
+    "92_INDIGO_CARGO_JEANS.todo": {
+      "issue": "https://github.com/Zanark/Valet-de-chambre/issues/91",
+      "number": 91,
+      "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhTp2wM",
+      "bodyHash": "3f781a2af806d75ec685d6efbbf6c0ab2acddbdf424e4aec97ea89105d08cea7",
       "status": "In Progress"
     }
   },

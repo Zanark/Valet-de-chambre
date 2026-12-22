@@ -1,6 +1,62 @@
 # Garment onboarding: measured performance
 
+## Indigo cargo denim: a new bottom crosses more boundaries
+
+Original request: **2026-12-22T04:55:43.416+05:30**. The first added ordinary
+bottom has cargo construction and denim surface, not plain-denim geometry or
+gathered jogger cuffs. One reviewed realistic garment-only reference/three
+derivatives and all167 actual recoloured previews accompany184 exact private
+keys,175 ordered board sets/199 variants and32 explicit prospective layers.
+New shacket/bottom judgments live in the bottom's own package rather than
+rewriting the previous forty-row outer archives. Exact lookup and all-partner
+reverse-plan equality prevent stale top/outer records from taking precedence.
+
+Initial private sheets discarded alpha and exposed invisible source RGB.
+Correct compositing/review established this as a review-fixture mistake, not
+corrupt source imagery; no public image repair was made. The first focused
+domains exposed eight old five-bottom assumptions and one new guessed photo
+path. The first full gate then passed122/123, revealing the other cargo-base
+filename. Corrected domains pass123; a subsequent run was explicitly stopped
+before freezing cargo-specific browser selectors and the exact private-export
+journey. The next browser found an actual runtime restriction: the Collection
+matcher treated supported cargo-denim outfits as unsaveable missing requests.
+Matcher and photographic rendering are corrected together for this qualified
+route, without promoting unsupported layers or generating editorials.
+A test-array typing error was caught by the next build before browser work.
+Every failed/stopped attempt remains on the original request clock.
+
+Desktop preview/export work is partitioned into five cases of at most36
+variants, retaining all167 actual palette comparisons and the original180s
+per-case ceiling. Separate phone/private/Saved/reload/automatic-tools and
+affected Collection-geometry cases remain required. These partitions bound
+individual work; they do not prove a faster complete request. Exact local,
+source and automatic-initiation times are recorded only after their gates.
+
+Local readiness is **2026-12-22T05:29:37.614065+05:30**:
+**2034.198065s =33m54.198s** from the original request, including every
+failed/stopped run, review correction and documentation/recording overhead.
+The final gate takes275.7100041s: build123 domains/16 scoped production Edge
+cases pass. Four additional affected Collection viewports also pass;27
+package/publication/workflow guards and3 Python image regressions retain their
+separate evidence. This is one completed local sample, not a general speed,
+CPU-time or monetary-cost claim.
+
+The safe boundary observes previous blue publisher
+`26a249d23e29ca67f639f67290ba81b87988197d`: registered41 equals qualified42
+minus the new cargo. All824 retained public files agree except three known
+checkout-only text line endings. Old registry/products/revisions/current
+application/tests/request agree with the qualified candidate. No protected
+localhost promotion or hosted/public outcome is inferred.
+
 ## Blue denim: reuse pixels, not material claims
+
+Source **3d02abcdb33f8cda9455f5a2ef5b96079e686b6b** is pushed and independently
+read back. Exact automatic Add clothing **50924432356** starts
+**2026-12-22T04:53:11+05:30**, **1106.732s** after the original request
+(18m26.732s); captured pending04:53:27.475905IST. Only the own same-SHA
+Website duplicate50924432581 receives a cancel request; its outcome is not
+watched. No second dispatch or hosted/public-success claim. This post-trigger
+note stays local/issue-persisted until a safe future source boundary.
 
 Original request: **2026-12-22T04:34:44.268+05:30**. One explicitly owned
 blue denim-look shacket retains listing-attributed oversized fit and60%

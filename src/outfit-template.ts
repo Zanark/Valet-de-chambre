@@ -52,6 +52,7 @@ export function outfitTemplate(recipe: OutfitVariant): string {
   return `<span class="outfit-template" data-template-key="${recipe.key}" data-template-family="${base.family}" data-template-photo="${base.photo}">
     <canvas width="600" height="800" role="img" aria-label="Recoloured photographic template: ${recipe.garments.map(garment => garment.name).join(' + ')}. Reused fictional model, approximate colours and base fabric, not exact fit.">Photographic outfit colour preview.</canvas>
     ${recipe.garmentIds.includes(shacketStyle.denimOuter.id) ? '<span class="template-label">DENIM COLOUR ONLY / CORDUROY BASE AND TWO CHEST POCKETS RETAINED</span>' : ''}
+    ${getGarment(recipe.garmentIds.at(-1)!).model === 'cargo' && getGarment(recipe.garmentIds.at(-1)!).texture === 'denim' ? '<span class="template-label">CARGO DENIM COLOUR GUIDE / BASE TROUSERS RETAINED, NOT EXACT DENIM WEAVE, PATCH POCKETS OR LEG WIDTH</span>' : ''}
     <span class="template-label">RECOLOURED PHOTO / REUSED STYLE BASE${onboardedEntries.some(entry => recipe.garmentIds.includes(entry.garment.id)) ? '<br>BASE FABRIC AND CUT RETAINED / NOT EXACT GARMENT' : recipe.garmentIds.some(id => id === 'navy-half-sleeve' || isSmoothHenley(id)) ? '<br>BASE TEXTURE RETAINED / NOT EXACT SMOOTH FABRIC' : ''}${recipe.garmentIds.some(id => checkedPattern(id)) ? '<br>CHECK PLACEMENT APPROXIMATE / NAVY BASE POCKETS AND CUT RETAINED' : ''}</span>
     <span class="template-error" role="status" hidden>Photographic preview unavailable. The garment photographs and names remain available.</span>
   </span>`;

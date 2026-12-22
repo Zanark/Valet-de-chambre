@@ -4,14 +4,23 @@ import { expect, test } from '@playwright/test';
 import { onboardedEntries } from '../../src/onboarded-garments.generated';
 import { outfitCatalogue } from '../../src/outfit-catalogue';
 import { outfitKey } from '../../src/wardrobe';
-import { click, enter, openStyle } from './viewport-helpers';
+import { click, enter, openOptions, openStyle } from './viewport-helpers';
 
 const requested = new Set((process.env.VALET_ONBOARDING_IDS ?? '').split(',').filter(Boolean));
-for (const entry of onboardedEntries.filter(entry => requested.has(entry.garment.id))) for (const width of [1440, 390]) {
+for (const entry of onboardedEntries.filter(entry => requested.has(entry.garment.id))) {
+  const groups = outfitCatalogue().filter(group => group.variants.some(variant => variant.garmentIds.includes(entry.garment.id)));
+  const variants = groups.flatMap(group => group.variants.filter(variant => variant.supportedByApp));
+  const cases = [
+    ...Array.from({ length: entry.garment.category === 'bottom' && entry.garment.texture === 'denim' ? Math.ceil(variants.length / 36) : 1 },
+      (_, part) => ({ width: 1440, part })),
+    { width: 390, part: 0 },
+  ];
+  for (const { width, part } of cases) {
   const id = entry.garment.id;
   const shacket = entry.garment.category === 'outerwear' && entry.garment.model === 'shacket';
+  const cargoDenim = entry.garment.category === 'bottom' && entry.garment.texture === 'denim';
   const hoodieFever = entry.garment.model === 'hoodie' || entry.garment.model === 'cargo-jogger';
-  test(`${id} onboarding reproduces every reviewed template and exports its exact owned pieces at ${width}px`, async ({ page }, testInfo) => {
+  test(`${id} onboarding reproduces every reviewed template and exports its exact owned pieces at ${width}px part ${part + 1}`, async ({ page }, testInfo) => {
     test.setTimeout(180000);
     await page.setViewportSize({ width, height: width === 390 ? 844 : 1100 });
     await page.emulateMedia({ reducedMotion: 'reduce' });
@@ -21,6 +30,10 @@ for (const entry of onboardedEntries.filter(entry => requested.has(entry.garment
       await click(page, page.locator('[data-category="top"]'));
       await click(page, page.locator('[data-collection-type="shackets"]'));
       await expect(page.locator(`#garments [data-garment="${id}"]`)).toBeVisible();
+    } else if (cargoDenim) {
+      await click(page, page.locator('[data-category="bottom"]'));
+      await click(page, page.locator('[data-collection-type="cargo-jeans"]'));
+      await expect(page.locator(`#garments [data-garment="${id}"]`)).toBeVisible();
     } else if (hoodieFever) {
       await click(page, page.locator(`[data-category="${entry.garment.model === 'hoodie' ? 'top' : 'bottom'}"]`));
       await click(page, page.locator(`[data-collection-type="${entry.garment.model === 'hoodie' ? 'hoodies' : 'cargo-joggers'}"]`));
@@ -28,8 +41,6 @@ for (const entry of onboardedEntries.filter(entry => requested.has(entry.garment
     }
     await page.getByRole('button', { name: 'All outfits', exact: true }).click();
     await page.locator('#board-garment').selectOption(id);
-    const groups = outfitCatalogue().filter(group => group.variants.some(variant => variant.garmentIds.includes(id)));
-    const variants = groups.flatMap(group => group.variants.filter(variant => variant.supportedByApp));
     const actualKeys = new Set(variants.flatMap(variant => variant.privateOutfitKeys));
     expect([...actualKeys].sort()).toEqual(Object.keys(entry.compositions).sort());
     if (shacket) for (const variant of variants) {
@@ -46,7 +57,8 @@ for (const entry of onboardedEntries.filter(entry => requested.has(entry.garment
       expect(variant.garmentIds[0]).toMatch(/-oversized-hoodie$/);
       expect(variant.garmentIds[1]).toMatch(/-cargo-joggers$/);
     }
-    const selected = width === 1440 ? variants : hoodieFever ? variants.slice(0, 1) : variants.filter(variant => variant.garmentIds.at(-1) === 'black-cargos'
+    const selected = width === 1440 ? (cargoDenim ? variants.slice(part * 36, (part + 1) * 36) : variants) : cargoDenim ? variants.filter(variant =>
+      variant.garmentIds[0] === 'white-tee' || variant.garmentIds[0] === 'white-henley') : hoodieFever ? variants.slice(0, 1) : variants.filter(variant => variant.garmentIds.at(-1) === 'black-cargos'
       && (variant.hem !== null || variant.garmentIds[0] === id || variant.garmentIds[0] === 'white-tee' || variant.garmentIds[0] === 'black-henley'));
     expect(selected.length).toBeGreaterThan(0);
     for (const variant of selected) {
@@ -114,6 +126,41 @@ for (const entry of onboardedEntries.filter(entry => requested.has(entry.garment
       await page.reload(); await enter(page);
       await page.locator('.panel-tabs [data-panel=preview]').click();
       await expect(page.locator('#combine-outer')).toHaveValue(id);
+    } else if (cargoDenim) {
+      const family = await openStyle(page, 'minimal');
+      await family.locator('[data-gallery-shirt="minimal"]').selectOption('white-tee');
+      await family.locator('[data-gallery-bottom="minimal"][data-trouser-kind="cargo"]').selectOption(id);
+      const button = family.locator('[data-style="minimal"]');
+      await expect(button).toHaveAttribute('data-outfit-key', `white-tee--${id}`);
+      await click(page, button);
+      await page.locator('.panel-tabs [data-panel=preview]').click();
+      await expect(page.locator(`#selected-look [data-selected-piece="${id}"]`)).toHaveCount(1);
+      await expect(page.locator('#selected-look [data-selected-piece]')).toHaveCount(2);
+      if (part === 0) {
+        const rating = page.locator('#look-rating button.personal-rating');
+        await expect(rating).toHaveAttribute('data-personal-rating', `white-tee--${id}`);
+        await click(page, rating);
+        await page.locator('#personal-rating-dialog input[value="4"]').check();
+        await page.locator('#personal-rating-dialog').getByRole('button', { name: 'Save my rating', exact: true }).click();
+        await expect(rating).toContainText('4/5');
+        await click(page, page.locator('#save-look'));
+      }
+      await page.reload(); await enter(page);
+      await page.locator('.panel-tabs [data-panel=preview]').click();
+      await expect(page.locator(`#selected-look [data-selected-piece="${id}"]`)).toHaveCount(1);
+      if (part === 0) {
+        await expect(page.locator('#look-rating button.personal-rating')).toContainText('4/5');
+        await openOptions(page); await page.locator('#export-data').click();
+        const pending = page.waitForEvent('download');
+        await page.locator('#download-preferences').click();
+        const handoff = JSON.parse(await readFile((await (await pending).path())!, 'utf8'));
+        const key = `white-tee--${id}`;
+        expect(handoff.preferences.outfit).toEqual({ topId: 'white-tee', bottomId: id });
+        expect(handoff.preferences.saved.some((look: { id: string }) => look.id === key)).toBe(true);
+        expect(handoff.privateTools.ratings[key]).toBe(4);
+        expect(handoff.outfitChoices.find((look: { key: string }) => look.key === key).fashionAssessment.edition)
+          .toBe('valet-fashion-v24-indigo-cargo-denim');
+      }
     } else if (hoodieFever) {
       const hoodieId = entry.garment.model === 'hoodie' ? id : 'light-blue-oversized-hoodie';
       const joggerId = entry.garment.model === 'cargo-jogger' ? id : 'black-cargo-joggers';
@@ -141,4 +188,5 @@ for (const entry of onboardedEntries.filter(entry => requested.has(entry.garment
       await expect(shirts).toHaveValue(id);
     }
   });
+  }
 }
