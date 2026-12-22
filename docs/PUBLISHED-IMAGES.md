@@ -62,11 +62,17 @@ verification no older than24 hours and a fresh pinned-host byte check.
 
 Cleanup removes only byte-identical registered public working files and
 matching public/dist mirrors beneath ignored `.local`. It preserves root
-`dist`, every `served-dist`, the entire protected `style-variant-boundary`,
+`dist`, every `served-dist`, nested Git source trees, the entire protected `style-variant-boundary`,
 private/native references, review captures outside those mirrors, symlinks,
 unpublished images and differing bytes. It rechecks each file immediately
 before removal. Only canonical tracked working-image paths receive local
 skip-worktree flags; no image deletion is staged or pushed.
+
+An ignored parent does not make a nested Git checkout disposable. All17
+nested source trees and their indexes are preserved. Only an untracked
+`dist` beneath a checkout whose origin is this exact public repository can
+contribute build-cache images; tracked output, another repository and unknown
+origins stay untouched. Apply rechecks that output is still untracked.
 
 An ignored timestamped cleanup receipt is written before deletion and updated
 even on failure. It records every planned/removed exact path, byte count,
@@ -83,5 +89,22 @@ Actual public admission:772 images /172403333 bytes, source
 Four routing/safety cases initially expose a Windows path separator, Vite's
 port0 default and the distinct preview output directory; corrected cases plus
 isolated rehearsal restoration receive explicit regression coverage.
-Cleanup, complete browser qualification and source/public delivery are recorded
-in workstream94 as they actually complete, not inferred from admission.
+The complete local invocation passes all195 functional cases without skips,
+retries or errors. Six focused image guards include nested-checkout custody.
+With all772 canonical images actually absent, three existing Edge journeys
+pass against each isolated development/preview server: all42 product decodes,
+Styles, masked pixel/hem preservation and the automatic board. Canonical
+restore verifies all772 hashes and clears skip flags; a separate recovery
+build retains the identical compiled application and passes123 domains.
+
+The first actual cleanup removes9885 copies /2183732529 bytes. A restore and
+second cleanup remove1544 recreated/test copies /344806666 bytes. Do not add
+these receipts and claim that much new space: excluding agent-created build
+copies and the recovery round trip leaves **9113 pre-existing copies /
+2011329196 file bytes** removed, about2.0GB (1.87GiB). All654 protected
+image/entry hashes and17 nested public-source index digests remain unchanged.
+The two owned test servers are stopped; the protected5173 process is not.
+Exact Website50958959665 successfully builds/tests/deploys8bff293. The actual
+public entry and JS/CSS match the qualified candidate. The later nested-source
+cleanup safeguard and its sixth regression are qualified locally; their source
+publication/hosted outcome is recorded separately in workstream94.

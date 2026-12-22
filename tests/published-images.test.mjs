@@ -26,12 +26,15 @@ test('only exact recoverable public mirrors qualify; private sources, live outpu
   try {
     for (const relative of ['public/editorial/example.webp', '.local/rehearsal/public/editorial/example.webp',
       '.local/served-dist/editorial/example.webp', '.local/style-variant-boundary/public/editorial/example.webp',
-      '.local/private/example.webp', 'dist/editorial/example.webp']) write(root, relative);
+      '.local/private/example.webp', '.local/.agent-context/public/editorial/example.webp',
+      '.local/nested/public/editorial/example.webp', 'dist/editorial/example.webp']) write(root, relative);
+    mkdirSync(path.join(root, '.local/nested/.git'));
     write(root, '.local/changed/public/editorial/example.webp', Buffer.from('unpublished edits'));
     const plan = planCleanup(root, registry);
     assert.deepEqual(plan.candidates.map(item => item.path).sort(),
       ['.local/rehearsal/public/editorial/example.webp', 'public/editorial/example.webp']);
     assert.deepEqual(plan.retained, ['.local/changed/public/editorial/example.webp']);
+    assert.deepEqual(plan.protectedCheckouts, ['.local/nested']);
     assert.equal(plan.bytes, bytes.length * 2);
   } finally { rmSync(root, { recursive: true }); }
 });
@@ -49,6 +52,27 @@ test('cleanup refuses a file changed after planning and rejects unsafe registry 
     write(root, candidate.path);
     removeVerified(root, candidate);
     assert.equal(existsSync(path.join(root, candidate.path)), false);
+  } finally { rmSync(root, { recursive: true }); }
+});
+
+test('nested Valet source trees stay intact; only their untracked build mirrors can qualify', () => {
+  const root = mkdtempSync(path.join(tmpdir(), 'valet-images-checkout-'));
+  const checkout = path.join(root, '.local/nested');
+  try {
+    write(root, '.local/nested/public/editorial/example.webp');
+    write(root, '.local/nested/dist/editorial/example.webp');
+    const git = args => execFileSync('git', args, { cwd: checkout });
+    git(['init', '--quiet']);
+    git(['config', 'remote.origin.url', 'https://github.com/Zanark/Valet-de-chambre.git']);
+    const plan = planCleanup(root, registry);
+    assert.deepEqual(plan.candidates.map(item => item.path), ['.local/nested/dist/editorial/example.webp']);
+    assert.deepEqual(plan.untrackedBuilds, [{ checkout: '.local/nested', path: '.local/nested/dist' }]);
+    git(['add', '--', 'dist/editorial/example.webp']);
+    assert.deepEqual(planCleanup(root, registry).candidates, []);
+    git(['rm', '--cached', '--quiet', '--', 'dist/editorial/example.webp']);
+    git(['config', 'remote.origin.url', 'https://github.com/Zanark/skill-library.git']);
+    assert.deepEqual(planCleanup(root, registry).untrackedBuilds, []);
+    assert.equal(readFileSync(path.join(checkout, 'public/editorial/example.webp')).equals(bytes), true);
   } finally { rmSync(root, { recursive: true }); }
 });
 

@@ -11,8 +11,12 @@ without breaking localhost/public or losing local onboarding work. It
 separates Git custody from disposable image mirrors, actual-public byte
 admission from cleanup, and successful display from canvas-readable CORS.
 Verifier, Windows/port and preview-root failures remain in the story.
-Five image/restore guards,123 domains and the isolated production build pass;
-full browser qualification, cleanup and publication remain separately recorded.
+The complete195-functional invocation, six image guards and123 domains pass.
+With772 canonical images actually absent, six real development/preview
+journeys preserve product/Styles/pixel/hem/board behaviour; exact restoration
+and re-eviction leave9113 pre-existing copies/2011329196file bytes removed.
+654 protected hashes and17 nested source indexes remain unchanged. Actual
+hosted/public delivery remains separately recorded.
 All131 older scenes and frozen editions remain unchanged.
 
 The preceding source is **v114-the-wardrobe-after-dark**, with131 scenes.

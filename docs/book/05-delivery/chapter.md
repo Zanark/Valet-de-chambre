@@ -2750,6 +2750,22 @@ Git object storage and network-dependent browser caches are separate costs.
 This trades disposable working copies for an internet requirement, not for
 invented offline availability. [S136]
 
+Change the constraint again: an ignored staging directory contains another
+Git checkout. Its source is not disposable just because its parent is ignored.
+Preserve that source tree and index. In this cleanup, only an untracked
+`dist` in an exact-origin Valet rehearsal contributes build-cache candidates;
+another repository, unknown origin or tracked output does not. Recheck that
+condition at apply, not merely when printing the plan.
+
+Finally remove the actual files before testing the fallback. All772 canonical
+rasters are absent while the existing product, Styles, pixel/hem and automatic
+board journeys pass on both development and preview. Restore every canonical
+hash, build separately, then re-evict. The net result is9113 pre-existing
+copies /2011329196 file bytes, not the larger sum of two deletion receipts:
+recreated originals and temporary validation builds are not additional savings.
+All654 protected image/entry hashes and17 nested public-index digests remain
+unchanged. This is measured file-byte removal, not a physical free-space claim.
+
 The same release supplies a useful geometry retry. Suppose a paginated tool
 has four pixels left and the next heading's bounding box fits exactly. Its
 glyphs can still paint four pixels below that box. Checking only the box

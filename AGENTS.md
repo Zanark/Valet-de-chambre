@@ -96,7 +96,9 @@ After actual deployment, run `npm run images:verify -- <published-full-sha>`,
 review `npm run images:plan`, then use `npm run images:prune`. Never `git rm`
 these images: checkout-only skip-worktree flags keep GitHub/deployment assets
 intact. Preserve private/unpublished sources, changed bytes, root `dist` and
-protected/served-dist output. Remote-backed localhost needs internet; failures
+protected/served-dist output and nested Git sources/indexes. Only untracked
+dist output in an exact-origin Valet rehearsal can supply disposable build
+copies; other/unknown repositories stay untouched. Remote-backed localhost needs internet; failures
 remain visible. Git history/objects and browser caches are separate storage.
 
 Keep the numbered `TODO` workstreams, technical book in `docs/book`, and separate

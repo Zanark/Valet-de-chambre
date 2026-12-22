@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto';
-import { execFileSync } from 'node:child_process';
+import { execFileSync, spawnSync } from 'node:child_process';
 import { existsSync, lstatSync, readFileSync, readdirSync, realpathSync, unlinkSync, mkdirSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -74,7 +74,7 @@ async function verify(source) {
 export function planCleanup(cwd, registry) {
   validateRegistry(registry);
   const images = new Map(registry.images.map(image => [image.path, image]));
-  const candidates = [], retained = [];
+  const candidates = [], retained = [], protectedCheckouts = [], untrackedBuilds = [];
   function inspect(relative, key) {
     const image = images.get(key), filename = path.join(cwd, relative);
     if (!image || !existsSync(filename)) return;
@@ -88,9 +88,23 @@ export function planCleanup(cwd, registry) {
   }
   for (const image of registry.images) inspect(path.join('public', image.path), image.path);
   function walk(relative) {
-    if (!existsSync(path.join(cwd, relative))) return;
+    const directory = path.join(cwd, relative);
+    if (!existsSync(directory) || lstatSync(directory).isSymbolicLink()) return;
+    if (existsSync(path.join(directory, '.git'))) {
+      protectedCheckouts.push(slash(relative));
+      const origin = spawnSync('git', ['config', '--get', 'remote.origin.url'], { cwd: directory, encoding: 'utf8' });
+      if (origin.status === 0 && /^https:\/\/github\.com\/Zanark\/Valet-de-chambre(?:\.git)?$/i.test(origin.stdout.trim())
+        && !git(directory, ['ls-files', '--stage', '-z', '--', 'dist']).length) {
+        const output = path.join(relative, 'dist');
+        if (existsSync(path.join(cwd, output)) && !lstatSync(path.join(cwd, output)).isSymbolicLink()) {
+          untrackedBuilds.push({ checkout: slash(relative), path: slash(output) });
+          walk(output);
+        }
+      }
+      return;
+    }
     for (const entry of readdirSync(path.join(cwd, relative), { withFileTypes: true })) {
-      if (['.git', 'node_modules', 'served-dist', 'style-variant-boundary', 'venv', '__pycache__'].includes(entry.name)
+      if (['.git', '.agent-context', 'node_modules', 'served-dist', 'style-variant-boundary', 'venv', '__pycache__'].includes(entry.name)
         || entry.name.startsWith('.venv') || entry.isSymbolicLink()) continue;
       const child = path.join(relative, entry.name);
       if (entry.isDirectory()) walk(child);
@@ -102,7 +116,7 @@ export function planCleanup(cwd, registry) {
     }
   }
   walk('.local');
-  return { candidates, retained, bytes: candidates.reduce((total, image) => total + image.bytes, 0) };
+  return { candidates, retained, protectedCheckouts, untrackedBuilds, bytes: candidates.reduce((total, image) => total + image.bytes, 0) };
 }
 
 export function removeVerified(cwd, candidate) {
@@ -125,13 +139,19 @@ async function prune(registry, apply) {
   const planPath = path.join(directory, 'plan.json');
   writeFileSync(planPath, JSON.stringify(plan, null, 2) + '\n');
   console.log(JSON.stringify({ apply, files: plan.candidates.length, bytes: plan.bytes,
-    changedImagesRetained: plan.retained.length, planPath }, null, 2));
+    changedImagesRetained: plan.retained.length, protectedGitCheckouts: plan.protectedCheckouts.length,
+    untrackedRehearsalBuilds: plan.untrackedBuilds.length, planPath }, null, 2));
   if (!apply) return;
   if (Date.now() - Date.parse(registry.verifiedAt) > 86400000 || !Number.isFinite(Date.parse(registry.verifiedAt))) {
     throw new Error('Refresh actual-public verification before applying a cleanup older than24 hours.');
   }
   const first = registry.images[0];
   if (sha256(await download(publishedURL(registry, first))) !== first.sha256) throw new Error('Pinned image host verification failed.');
+  for (const output of plan.untrackedBuilds) {
+    if (git(path.join(root, output.checkout), ['ls-files', '--stage', '-z', '--', 'dist']).length) {
+      throw new Error(`Rehearsal output became tracked: ${output.path}`);
+    }
+  }
   const tracked = new Map(trackedImages(root).map(image => [image.path, image.blob]));
   const dirty = new Set(git(root, ['diff', '--name-only', '-z', 'HEAD', '--', 'public']).toString().split('\0'));
   for (const image of plan.candidates.filter(image => image.tracked)) {
