@@ -1,13 +1,34 @@
 # Current release and historical README qualification
 
-## 22 December:42 owned garments delivered; complete Website follow-up
+## 22 December:42 owned garments and complete Website release delivered
+
+The current public application is
+`2a1166fe3384404f0b7c897a0bc2a0f0ae6300f9`. Exact
+[Website50945951925](https://github.com/Zanark/Valet-de-chambre/actions/runs/50945951925)
+passes11 onboarding-runner guards, build/123 domains and all194 functional
+Chromium cases together in20.9m, then deploys Pages at07:29:23IST.
+The [delivery receipt](releases/website-delivery-2a1166f.json) records the
+independently verified actual-public boundary: served `index-DhNbvcN5.js`
+matches the qualified production bytes; all42 outlined products match and
+decode at600x800; the phone Cargo jeans filter returns the exact owned item.
+Nine affected public Edge journeys pass together in56.487666s, covering the
+six gallery scroll/focus/keyboard viewports, honest score disclosure and
+content-fitting dialogs. Two actual-public desktop/phone captures were
+inspected. No page error or failed same-origin response is observed.
+
+The earlier interrupted157-pass local run and independently successful36-case
+tail remain separate. The successful native194-case invocation is the complete
+release qualification, not their stitched replacement. Four wallpaper/cosmetic
+audits remain local with their unchanged assertions and retained failures under
+the owner's explicit policy. Older failed runs, owner appearance acceptance,
+frozen editions and protected localhost remain distinct.
 
 The public wardrobe now includes **42 owned garments**, including the dark
 indigo cargo jeans. Clothing run
 [50931273324](https://github.com/Zanark/Valet-de-chambre/actions/runs/50931273324)
 successfully prepares, qualifies, publishes and deploys registered source
 `17fbc0e64fc10d8ba063889f92b039909dc85a1b`. Its Pages job completes05:47:24IST.
-The actually served module is `index-CRH9P7R7.js`; all three new cargo product
+Its then-served module is `index-CRH9P7R7.js`; all three new cargo product
 files match their registered source bytes. Five actual-public Edge journeys
 cover the responsive42-piece Collection and cargo phone previews, exact
 exports, personal rating, Saved and reload. The owner browser and protected
@@ -41,7 +62,8 @@ its next Edge context is already closed. A fresh two-case control reproduces
 the preceding export teardown boundary. Awaiting the completed download and
 verifying its lilac-outfit JSON makes the same pair pass without retries or
 per-test browser relaunches. This is not a stitched194-case pass. The native
-complete Website workflow must qualify the new source before Pages deployment.
+complete Website workflow still had to qualify the new source at that checkpoint;
+the successful exact run and independent public result above close that boundary.
 Earlier sections below are historical
 receipts, not claims about the current42-piece public inventory.
 

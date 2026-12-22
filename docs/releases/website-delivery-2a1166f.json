@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "checkedAt": "2026-12-22T07:32:10.483282+05:30",
+  "repository": "Zanark/Valet-de-chambre",
+  "applicationSource": "2a1166fe3384404f0b7c897a0bc2a0f0ae6300f9",
+  "workflow": {
+    "runId": 50945951925,
+    "url": "https://github.com/Zanark/Valet-de-chambre/actions/runs/50945951925",
+    "conclusion": "success",
+    "build": "success",
+    "deploy": "success",
+    "deployedAt": "2026-12-22T01:59:23Z",
+    "onboardingRunnerGuards": 11,
+    "domainCases": 123,
+    "completeFunctionalBrowserCases": 194,
+    "browserSummary": "194 passed (20.9m)",
+    "localVisualAuditCasesExcluded": 4
+  },
+  "publicVerification": {
+    "url": "https://zanark.github.io/Valet-de-chambre/",
+    "assetReadbackAt": "2026-12-22T02:00:06.169Z",
+    "moduleUrl": "/Valet-de-chambre/assets/index-DhNbvcN5.js",
+    "moduleSha256": "abe9f4e66e461610dca9972e5023980844e67b3e82df3a420883b4e5e0756190",
+    "moduleMatchesQualifiedProductionBuild": true,
+    "ownedGarments": 42,
+    "exactOutlinedProductFiles": 42,
+    "allProductImagesDecodedAt": "600x800",
+    "phoneCargoJeansFilter": ["indigo-cargo-jeans"],
+    "pageErrorsAndFailedSameOriginResponses": [],
+    "affectedBrowserJourneys": {
+      "startTime": "2026-12-22T02:00:45.605Z",
+      "durationMs": 56487.666,
+      "passed": 9,
+      "failed": 0,
+      "skipped": 0,
+      "flaky": 0,
+      "scope": "Content-fitting dialogs, Collection columns and panel typography, honest score disclosure, and exact gallery scroll/focus/keyboard behavior at six viewport shapes."
+    },
+    "visualReview": "Two actual-public desktop/phone captures inspected for the 42-piece Collection, complete product imagery, cargo filtering and the existing magazine preview; not an all-state appearance review."
+  },
+  "evidenceBoundaries": [
+    "The earlier interrupted local 157-pass run and separate 36-pass tail are not stitched into a complete local pass; this exact hosted invocation independently passes all 194 functional cases.",
+    "Four cosmetic/wallpaper audits remain separately runnable with unchanged assertions under the owner's explicit nonblocking release policy. Their historical failures are not optical passes.",
+    "The first public-test command selected no cases because Windows backslashes were interpreted as regular-expression escapes. Filename selectors then execute the intended nine cases successfully; no application change was needed.",
+    "Successful cargo deployment 50931273324 and prior failed Website runs retain their own immutable histories.",
+    "Protected localhost and the user's browser are not restarted, driven or promoted.",
+    "No new garment, dedicated editorial, personal rating, human appearance acceptance, frozen book/journal edition or shared-context publication is implied."
+  ]
+}

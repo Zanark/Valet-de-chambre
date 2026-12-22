@@ -88,6 +88,23 @@ longer timeouts or a browser-per-test workaround. That bounded correction does
 not turn the interrupted full run into194 passes: obtain a new complete native
 Website invocation before deploying.
 
+That independent boundary is now observed: exact Website50945951925 at
+2a1166fe3384404f0b7c897a0bc2a0f0ae6300f9 passes build/123 domains and all194
+functional Chromium cases in one20.9m invocation, then deploys Pages at
+07:29:23IST. A separately successful36-case local tail remains a tail, not
+proof that the interrupted local invocation completed.
+
+The actual public address then serves a byte-identical qualified module and
+all42 outlined product files, each decoded at600x800. Nine affected public
+Edge journeys preserve the six Collection scroll/focus/keyboard viewports,
+essential score disclosure and content-fitting dialogs. The phone Cargo jeans
+filter returns the exact new garment. Two actual-public desktop/phone captures
+receive bounded inspection. The first public command selects no tests because
+Windows backslashes are regular-expression escapes; filename selectors execute
+the intended nine without an application change. Successful native deployment,
+actual public behavior, optical acceptance and owner appearance approval are
+still different facts. See the [delivery receipt](../../releases/website-delivery-2a1166f.json).
+
 **Changed-condition retry:** add a hoodie, which is not an ordinary long-sleeve
 inner. It must not increase the charcoal layer count. Conversely, another
 supported ordinary bottom contributes nineteen looks. This distinction prevents

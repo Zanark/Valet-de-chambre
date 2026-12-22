@@ -13,11 +13,15 @@ The first monitored Website replacement fails on another old crew-count
 assertion. The full diagnostic separates stale counts/pagination and current
 score disclosure from a real Collection scroll-sizing bug; scoped containment
 and nine candidate journeys qualify that repair. Four cosmetic/wallpaper
-audits remain local under the owner's explicit policy;194 functional checks
-and replacement delivery still need to complete. The interrupted157-pass
+audits remain local under the owner's explicit policy. The interrupted157-pass
 candidate and reproduced export/next-context failure remain in the story;
 waiting for and inspecting the actual downloaded JSON makes that pair pass
-without a browser-relaunch workaround. All129 older
+without a browser-relaunch workaround. Exact Website50945951925 then passes
+all194 functional cases together and deploys2a1166f. Independent actual-public
+module/all42-product readback, nine affected journeys and two inspected
+desktop/phone captures close the owner's requested release boundary. The
+separate36-case local tail is not stitched into the interrupted run. Source
+cutoff is22 December07:32:10IST. All129 older
 scenes and frozen editions remain unchanged.
 
 The preceding source is **v112-cargo-is-not-a-colour**, with129 scenes.
