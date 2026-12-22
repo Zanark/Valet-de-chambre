@@ -14,7 +14,10 @@ assertion. The full diagnostic separates stale counts/pagination and current
 score disclosure from a real Collection scroll-sizing bug; scoped containment
 and nine candidate journeys qualify that repair. Four cosmetic/wallpaper
 audits remain local under the owner's explicit policy;194 functional checks
-and replacement delivery still need to complete. All129 older
+and replacement delivery still need to complete. The interrupted157-pass
+candidate and reproduced export/next-context failure remain in the story;
+waiting for and inspecting the actual downloaded JSON makes that pair pass
+without a browser-relaunch workaround. All129 older
 scenes and frozen editions remain unchanged.
 
 The preceding source is **v112-cargo-is-not-a-colour**, with129 scenes.

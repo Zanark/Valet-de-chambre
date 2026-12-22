@@ -36,7 +36,12 @@ journeys passing, including all six scroll/keyboard viewports. Build123 domains,
 11 onboarding-runner and27 action-policy guards pass. Four wallpaper/cosmetic
 audits are now local-only under the owner's priority correction, with unchanged
 optical assertions and retained failures;194 functional checks remain the release
-gate. The new complete candidate invocation is still in progress at this cutoff.
+gate. The new complete candidate invocation subsequently stops at157 passes:
+its next Edge context is already closed. A fresh two-case control reproduces
+the preceding export teardown boundary. Awaiting the completed download and
+verifying its lilac-outfit JSON makes the same pair pass without retries or
+per-test browser relaunches. This is not a stitched194-case pass. The native
+complete Website workflow must qualify the new source before Pages deployment.
 Earlier sections below are historical
 receipts, not claims about the current42-piece public inventory.
 

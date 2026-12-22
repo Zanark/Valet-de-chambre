@@ -78,6 +78,16 @@ as optical success. Four cosmetic/wallpaper audits are now local-only;
 all194 other cases, including image failures, masks, accessibility and private
 exports, remain in the complete Website release gate. [S134]
 
+Another boundary appears after157 passing cases: the next Edge context is
+already closed. A fresh two-case control reproduces it immediately after an
+export check that accepts the download event and filename, then ends its
+context. A download event means the transfer started, not that its file is
+complete. Await the actual path, read the JSON and require the selected lilac
+outfit before teardown. The same two-case sequence now passes without retries,
+longer timeouts or a browser-per-test workaround. That bounded correction does
+not turn the interrupted full run into194 passes: obtain a new complete native
+Website invocation before deploying.
+
 **Changed-condition retry:** add a hoodie, which is not an ordinary long-sleeve
 inner. It must not increase the charcoal layer count. Conversely, another
 supported ordinary bottom contributes nineteen looks. This distinction prevents

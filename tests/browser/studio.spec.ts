@@ -1,4 +1,5 @@
 import { wardrobeCounts } from '../wardrobe-counts';
+import { readFile } from 'node:fs/promises';
 import { wardrobe } from '../../src/wardrobe';
 import { fashionDirections } from '../../src/fashion';
 import { expect, test } from '@playwright/test';
@@ -923,7 +924,10 @@ test('filters, keyboard selection, locked recommendations and export remain avai
   await expect(page.locator('#selected-look')).toHaveAttribute('data-top', 'lilac-tee');
   await page.locator('#save-look').click(); await page.locator('[data-nav=saved]').click();
   const pending = page.waitForEvent('download'); await page.locator('#export-looks').click();
-  expect((await pending).suggestedFilename()).toBe('valet-saved-outfits.json');
+  const download = await pending;
+  expect(download.suggestedFilename()).toBe('valet-saved-outfits.json');
+  const exported = JSON.parse(await readFile((await download.path())!, 'utf8'));
+  expect(exported.outfits).toEqual(expect.arrayContaining([expect.objectContaining({ topId: 'lilac-tee' })]));
 });
 
 test('missing raster assets and blocked legacy storage remain explicit and usable', { tag: '@onboarding-environment' }, async ({ page }) => {
