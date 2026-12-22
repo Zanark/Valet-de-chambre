@@ -936,6 +936,61 @@
       "opaqueSourceSHA256": "2077e262061b821a908c82f68b0a293fa26c022af6fc36928e8dbdcd60f2be2f",
       "method": "Local colour-only derivative of the existing generated navy-corduroy-shacket transparent product, source sha256:7839d9b486f16a2c2b3aaa431b426f3ef7cce7114dc70e77df98b16b759b022a. Linear-light neutral deep-black recolouring retains alpha, wales, folds and the source collar/pockets/buttons/hem. Not a new AI generation, not an actual owned-garment photograph and not confirmation of those retained construction details.",
       "onboardingRequest": "onboarding/requests/black-corduroy-shacket/manifest.json"
+    },
+    {
+      "id": "grey-oversized-sweatshirt",
+      "path": "grey-oversized-sweatshirt.webp",
+      "sha256": "e65d2b0cede2836fc38e2ce1b0d05cf3049592065f1a7a85bded1d60474db35b",
+      "master": "grey-product.png",
+      "masterSHA256": "1b5249367fa43cd46088389af3d307ea73292279857825880b32140e7418a225",
+      "method": "Text-conditioned generated realistic product approximation; manually grounded in supplied listing views, not reference-image conditioned or actual-owned photography.",
+      "colour": "#999796",
+      "opaqueSHA256": "c6baa6cfed4e04b85521e7839764a33e4cf17288765537b1ea1ecbae641de68b",
+      "opaqueSourceSHA256": "c6baa6cfed4e04b85521e7839764a33e4cf17288765537b1ea1ecbae641de68b"
+    },
+    {
+      "id": "black-oversized-sweatshirt",
+      "path": "black-oversized-sweatshirt.webp",
+      "sha256": "36b9e9060bd1780519777f9ce5931c96c9b761201ba4f06662aaceba48c49356",
+      "master": "grey-product.png",
+      "masterSHA256": "1b5249367fa43cd46088389af3d307ea73292279857825880b32140e7418a225",
+      "method": "Local colour-only derivative of generated same-construction product; not a new generation.",
+      "colour": "#202022",
+      "opaqueSHA256": "a3cd14aad78a487030c5f3f44a21be6c1e7d140d0c5594a0443c1cf146bcece0",
+      "opaqueSourceSHA256": "a3cd14aad78a487030c5f3f44a21be6c1e7d140d0c5594a0443c1cf146bcece0"
+    },
+    {
+      "id": "olive-sweatshirt",
+      "path": "olive-sweatshirt.webp",
+      "sha256": "83226e469286f9d5282e27b83c6b6370e3ec6f43ae5063f269debe82bc89e602",
+      "master": "olive-product.png",
+      "masterSHA256": "49977f46246c52dd54088126ce270faf52ed384c6d2f2b8b1f0136c675ea8122",
+      "method": "Text-conditioned generated realistic product approximation; manually grounded in supplied listing views, not reference-image conditioned or actual-owned photography.",
+      "colour": "#535945",
+      "opaqueSHA256": "cd0ab18db5fe5ed8685316f8a6a7f23e830497f5d55e3578809ab7b64d80bb48",
+      "opaqueSourceSHA256": "cd0ab18db5fe5ed8685316f8a6a7f23e830497f5d55e3578809ab7b64d80bb48"
+    },
+    {
+      "id": "mocha-bisque-sweatshirt",
+      "path": "mocha-bisque-sweatshirt.webp",
+      "sha256": "bf9fb5ee2562089ffa68ff20e4d7d42d247753e1d5a179c83f3be0fa5589f678",
+      "master": "olive-product.png",
+      "masterSHA256": "49977f46246c52dd54088126ce270faf52ed384c6d2f2b8b1f0136c675ea8122",
+      "method": "Local colour-only derivative of generated same-construction product; not a new generation.",
+      "colour": "#79503d",
+      "opaqueSHA256": "82ecfae2261df9fbd0d3a0c3fd4387ca25b37cbf4beeb6ea0f53688b1e8d67ed",
+      "opaqueSourceSHA256": "82ecfae2261df9fbd0d3a0c3fd4387ca25b37cbf4beeb6ea0f53688b1e8d67ed"
+    },
+    {
+      "id": "pink-clay-sweatshirt",
+      "path": "pink-clay-sweatshirt.webp",
+      "sha256": "f621deca31596fb2319dc308c9b403c680f6663df5b6382b13d797154cd77c2c",
+      "master": "olive-product.png",
+      "masterSHA256": "49977f46246c52dd54088126ce270faf52ed384c6d2f2b8b1f0136c675ea8122",
+      "method": "Local colour-only derivative of generated same-construction product; not a new generation.",
+      "colour": "#c4aaa6",
+      "opaqueSHA256": "b230bc2a5b10d24dd0535525a83f42c3746b2b2254f9364eb383ea72efeda8a7",
+      "opaqueSourceSHA256": "b230bc2a5b10d24dd0535525a83f42c3746b2b2254f9364eb383ea72efeda8a7"
     }
   ],
   "visualReview": {

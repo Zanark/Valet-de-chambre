@@ -1,0 +1,6 @@
+{
+  "styleId": "sweatshirts",
+  "garmentIds": ["grey-oversized-sweatshirt", "black-oversized-sweatshirt", "olive-sweatshirt", "mocha-bisque-sweatshirt", "pink-clay-sweatshirt"],
+  "bottomIds": ["black-cargo-joggers", "grey-cargo-joggers", "beige-cargo-joggers", "brown-cargo-joggers", "indigo-cargo-jeans"],
+  "oversizedIds": ["grey-oversized-sweatshirt", "black-oversized-sweatshirt"]
+}

@@ -420,6 +420,7 @@ describe('one garment combination with hem variants', () => {
       ...(wardrobe.some(garment => garment.id === 'blue-denim-shacket') ? ['shacket-denim'] : []),
       ...(wardrobe.some(garment => garment.id === 'black-corduroy-shacket') ? ['shacket-corduroy'] : []),
       ...(wardrobeCounts.hoodies ? ['hoodie-untucked'] : []),
+      ...(wardrobeCounts.sweatshirts ? ['sweatshirt-oversized-untucked', 'sweatshirt-relaxed-untucked'] : []),
     ]));
     for (const base of bases.values()) {
       const photograph = readFileSync(new URL(`../public/${base.photo}`, import.meta.url));
@@ -486,9 +487,11 @@ describe('complete reusable photographic outfit boards', () => {
       expect((html.match(/<img /g) ?? []).length).toBe(recipe.garmentIds.length);
       expect(html).not.toMatch(/<svg|<canvas|<video/);
       for (const piece of recipe.board.pieces) {
-        paths.add(piece.image.repositoryPath);
-        const bytes = readFileSync(new URL(`../${piece.image.repositoryPath}`, import.meta.url));
-        expect(bytes.subarray(8, 12).toString()).toBe('WEBP');
+        if (!paths.has(piece.image.repositoryPath)) {
+          const bytes = readFileSync(new URL(`../${piece.image.repositoryPath}`, import.meta.url));
+          expect(bytes.subarray(8, 12).toString()).toBe('WEBP');
+          paths.add(piece.image.repositoryPath);
+        }
         expect(html).toContain(`data-board-piece="${piece.garmentId}"`);
       }
     }
@@ -896,8 +899,8 @@ describe('owned inventory and pairings', () => {
         expect(validOutfit({ ...owned, ...unsupported })).toBe(false);
       }
     }
-    expect(ownedCombinations()).toHaveLength((wardrobeCounts.tops - wardrobeCounts.hoodies) * wardrobeCounts.ordinaryBottoms
-      + wardrobeCounts.hoodies * (wardrobeCounts.bottoms - wardrobeCounts.ordinaryBottoms));
+    expect(ownedCombinations()).toHaveLength((wardrobeCounts.tops - wardrobeCounts.hoodies - wardrobeCounts.sweatshirts) * wardrobeCounts.ordinaryBottoms
+      + wardrobeCounts.hoodies * (wardrobeCounts.bottoms - wardrobeCounts.ordinaryBottoms) + wardrobeCounts.sweatshirtLooks);
   });
   it('preserves the original owned-short free hem and adds a real, independent tucked composition for each bottom', () => {
     const looks = ['black-cargos', 'blue-jeans'].flatMap(bottomId => {
@@ -1056,7 +1059,7 @@ describe('owned inventory and pairings', () => {
     }
     expect(fashionDirections.map(d => d.name)).toEqual(['Skater fashion', 'Full-sleeve casual', 'Henley casual', 'Oversized Half Sleeve',
       ...(wardrobe.some(garment => garment.model === 'shacket') ? ['Autumn shacket'] : []),
-      ...(wardrobeCounts.hoodies ? ['Hoodie Fever'] : [])]);
+      ...(wardrobeCounts.hoodies ? ['Hoodie Fever'] : []), ...(wardrobeCounts.sweatshirts ? ['Sweatshirts'] : [])]);
     expect(fashionShirts(fashionDirections[1]).some(shirt => shirt.id === 'grey-ribbed')).toBe(true);
     expect(fashionShirts(fashionDirections[2]).some(shirt => shirt.id === 'brown-waffle')).toBe(true);
   });
@@ -1068,7 +1071,7 @@ describe('owned inventory and pairings', () => {
       const tucked = fashionOutfit(variant, false), untucked = fashionOutfit(variant, true);
       expect(validOutfit(tucked) && validOutfit(untucked)).toBe(true);
       expect(variant.outfit.tuck).toBeUndefined();
-      if (outfitMode(variant.outfit) === 'layered' || outfitMode(variant.outfit) === 'hoodie') expect(untucked).toEqual(tucked);
+      if (['layered', 'hoodie', 'sweatshirt'].includes(outfitMode(variant.outfit))) expect(untucked).toEqual(tucked);
       else if (outfitMode(variant.outfit) === 'short') {
         expect(untucked).toEqual(variant.outfit);
         expect(outfitKey(tucked)).toBe(`${outfitKey(variant.outfit)}--tucked`);

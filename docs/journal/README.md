@@ -5,7 +5,42 @@ It preserves the actual brief, attempts, failures, decisions and limits as a
 readable project story for later video-script research.
 
 Canonical editable input: [manuscript.json](manuscript.json).
-The current source is **v117-ink-and-breathing-room**, with134 scenes.
+The current source is **v120-the-space-between-things**, with139 scenes.
+The owner corrects the global finance badge to Tools > Spending only, then
+prefers left-aligned double-padding notes, a roomier Collection, doubled
+Garment types,1.5x spacing and smaller supporting display fonts. Actual
+narrow-heading failures and measured responsive repair remain in the story.
+One23-case production run passes before the last spacing-only changes;
+final six live journeys, isolated build and131 domains pass afterward.
+All137 prior scenes and frozen editions remain unchanged, including their
+superseded centered/strict-half-footer choices. Cutoff is22 December
+14:08:24.9313479IST. Publication, owner acceptance and frozen review are separate.
+
+The preceding source is **v119-a-gallery-not-a-control-panel**, with137 scenes.
+Two new scenes follow five sweatshirts/two constructions and the owner's
+gallery-first Collection corrections. All25 actual palettes, the olive
+cloth/skin mask failure and final131-domain/six-browser qualification remain
+separate from an earlier16-case run. The later explicit footer request
+supersedes preserving11px: full9.5px centered padded text passes half the
+original whole band at four widths/both themes, with actual native captures
+inspected. Initial wrapping/half-height/lazy-capture failures remain.
+Live5180 is independent of protected5173. Source cutoff is22 December
+13:19:17.3617191IST; all135 earlier scenes and frozen editions are unchanged.
+Spending-only placement/polish, final combined source/publication, renewed
+PDF review and owner appearance acceptance remain separate.
+
+The preceding source is **v118-what-the-wardrobe-costs**, with135 scenes.
+The new scene follows optional private prices and arbitrary shopping links:
+unknown versus zero, totals over actual owned pieces, the Collection's existing
+subcategories, both private exports and visible storage/conflict failures.
+It retains actual modal/header/test-fixture corrections and the broader
+export batch's unresolved25-key concurrent-inventory discrepancy. Four finance
+domains and six focused Edge journeys pass; the separate quota rerun is not
+stitched into a full-suite success.1506 protected output hashes match through
+22December12:19:26.274IST. All134 previous scenes and frozen editions remain
+unchanged. Combined qualification/publication and owner acceptance are separate.
+
+The preceding source is **v117-ink-and-breathing-room**, with134 scenes.
 Its newest scene follows stronger light-theme fancy lettering and a subsequent
 smaller Collection footer. It preserves the real selector-specificity failure,
 the empty test-discovery false start and the corrected desktop/phone/theme

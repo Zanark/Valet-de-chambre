@@ -6,6 +6,7 @@ import './outfit-template.css';
 import { onboardedEntries } from './onboarded-garments.generated';
 import { checkedColour, checkedPattern } from './checked-pattern';
 import shacketStyle from './shacket-style.json' with { type: 'json' };
+import sweatshirtStyle from './sweatshirt-style.json' with { type: 'json' };
 
 type PhotoBase = { family: string; photo: string; sha256: string; masks: { top?: string; outer?: string; bottom: string }; smoothHenleyTopMask?: string; limits: string };
 type PreparedBase = { pixels: ImageData; masks: { role: 'top' | 'outer' | 'bottom'; pixels: Uint8ClampedArray; reference: number }[] };
@@ -18,6 +19,16 @@ const srgb = (value: number): number => Math.round(255 * (value <= .0031308 ? 12
 export function photoTemplateFor(recipe: OutfitVariant): PhotoBase {
   const top = getGarment(recipe.garmentIds[0]);
   const bottom = getGarment(recipe.garmentIds[recipe.garmentIds.length - 1]);
+  if (top.model === 'sweatshirt') {
+    if (!sweatshirtStyle.garmentIds.includes(top.id) || !sweatshirtStyle.bottomIds.includes(bottom.id)
+      || recipe.hem !== 'untucked' || recipe.garmentIds.length !== 2) {
+      throw new Error('Sweatshirts support one untucked crew with scoped cargo joggers or cargo jeans, without layers.');
+    }
+    const construction = sweatshirtStyle.oversizedIds.includes(top.id) ? 'oversized' : 'relaxed';
+    const base = templates[`sweatshirt-${construction}-${bottom.model === 'cargo-jogger' ? 'cargo-jogger' : 'cargo-denim'}`];
+    if (!base) throw new Error('No registered sweatshirt photographic construction base.');
+    return base;
+  }
   if ((top.model === 'hoodie' || bottom.model === 'cargo-jogger')
     && (top.model !== 'hoodie' || bottom.model !== 'cargo-jogger' || recipe.hem !== 'untucked'
       || recipe.garmentIds.length !== 2)) {
@@ -55,7 +66,7 @@ export function outfitTemplate(recipe: OutfitVariant): string {
     ${recipe.garmentIds.includes(shacketStyle.blackOuter.id) ? '<span class="template-label">BLACK CORDUROY COLOUR VARIANT / BASE COLLAR, POCKETS AND CUT NOT INDEPENDENTLY CONFIRMED</span>' : ''}
     ${recipe.garmentIds.includes(shacketStyle.denimOuter.id) ? '<span class="template-label">DENIM COLOUR ONLY / CORDUROY BASE AND TWO CHEST POCKETS RETAINED</span>' : ''}
     ${getGarment(recipe.garmentIds.at(-1)!).model === 'cargo' && getGarment(recipe.garmentIds.at(-1)!).texture === 'denim' ? '<span class="template-label">CARGO DENIM COLOUR GUIDE / BASE TROUSERS RETAINED, NOT EXACT DENIM WEAVE, PATCH POCKETS OR LEG WIDTH</span>' : ''}
-    <span class="template-label">RECOLOURED PHOTO / REUSED STYLE BASE${onboardedEntries.some(entry => recipe.garmentIds.includes(entry.garment.id)) ? '<br>BASE FABRIC AND CUT RETAINED / NOT EXACT GARMENT' : recipe.garmentIds.some(id => id === 'navy-half-sleeve' || isSmoothHenley(id)) ? '<br>BASE TEXTURE RETAINED / NOT EXACT SMOOTH FABRIC' : ''}${recipe.garmentIds.some(id => checkedPattern(id)) ? '<br>CHECK PLACEMENT APPROXIMATE / NAVY BASE POCKETS AND CUT RETAINED' : ''}</span>
+    <span class="template-label">RECOLOURED PHOTO / REUSED STYLE BASE${onboardedEntries.some(entry => recipe.garmentIds.includes(entry.garment.id)) ? '<br>BASE FABRIC AND CUT RETAINED / NOT EXACT GARMENT' : recipe.garmentIds.some(id => id === 'navy-half-sleeve' || isSmoothHenley(id)) ? '<br>BASE TEXTURE RETAINED / NOT EXACT SMOOTH FABRIC' : ''}${getGarment(recipe.garmentIds[0]).model === 'sweatshirt' ? `<br>${base.limits}` : ''}${recipe.garmentIds.some(id => checkedPattern(id)) ? '<br>CHECK PLACEMENT APPROXIMATE / NAVY BASE POCKETS AND CUT RETAINED' : ''}</span>
     <span class="template-error" role="status" hidden>Photographic preview unavailable. The garment photographs and names remain available.</span>
   </span>`;
 }

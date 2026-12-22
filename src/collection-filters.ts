@@ -7,6 +7,7 @@ export const collectionTypes = [
   { id: 'henley', label: 'Henley', category: 'top' },
   { id: 'oversized-half-sleeves', label: 'Oversized half sleeves', category: 'top' },
   { id: 'hoodies', label: 'Hoodies', category: 'top' },
+  { id: 'sweatshirts', label: 'Sweatshirts', category: 'top' },
   { id: 'shackets', label: 'Shackets', category: 'top' },
   { id: 'jackets', label: 'Jackets', category: 'top' },
   { id: 'cosplay', label: 'Cosplay', category: 'top' },
@@ -25,6 +26,7 @@ export type CollectionType = typeof collectionTypes[number]['id'];
 export function garmentCollectionType(garment: Garment): CollectionType {
   switch (garment.model) {
     case 'hoodie': return 'hoodies';
+    case 'sweatshirt': return 'sweatshirts';
     case 'shacket': return 'shackets';
     case 'short-sleeve': return 'oversized-half-sleeves';
     case 'long-sleeve': return garment.neckline === 'henley' ? 'henley'

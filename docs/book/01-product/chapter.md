@@ -167,6 +167,56 @@ review. Merely changing the name under an unrelated image would mislabel it.
 **CH01-Q01.** Why not make every object visible in a reference selectable?
 [Attempt first, then read the explanation.](#ch01-a01)
 
+<a id="ch01-sweatshirts"></a>
+## A construction is not a colour: the sweatshirt extension
+
+The later sweatshirt request adds five owned pieces, but not five copies of
+one silhouette. Grey and black share an oversized dropped-shoulder crew with
+ribbed edges; their listing describes heavy fleece. Olive, mocha-bisque and
+pink-clay use a separate relaxed construction. The images do not establish its
+fibre, weight or any of the five sizes. Treating every smooth-looking long
+sleeve as the same model would erase the distinction the reference actually
+supports.
+
+The owner also restricts combinations: cargo joggers and cargo jeans, sweatshirt
+alone. This creates a second boundary after ownership. A bottom can be owned
+and still be outside a newly scoped recipe family. The wardrobe therefore
+introduces a genuine `sweatshirt` model and five explicit compatible bottom
+IDs instead of admitting every record in the broad `bottom` category.
+
+### Worked example CH01-W02: count and render one constrained family
+
+Start with the five sweatshirt IDs and four cargo-jogger IDs. Their ordered
+cross-product has20 members. Add the one indigo cargo-jeans ID for each top:
+five more, giving25. Each recipe is untucked; absence of a tuck field and
+explicit `untucked` are aliases of the same stable key, not50 different looks.
+Those25 keys add to the existing1505 private keys, producing1530 without
+renaming a previous rating or saved outfit.
+
+Now open a black-sweatshirt/cargo-jeans card. Its board uses individual raster
+products. Its expanded quick look chooses the oversized/cargo-denim source,
+not the relaxed/jogger photograph. The renderer recolours only the source's
+top and bottom masks and preserves unmasked decoded pixels. A family thumbnail
+and four shared construction photographs make coverage useful without producing
+25 new exact-outfit editorials. Their visible approximation notice is part of
+the result: the native base's knit, pocket placement and leg width are not
+measurements of the owned garments.
+
+### Changed-condition retry CH01-R02
+
+Replace cargo jeans with owned straight-fit jeans. Does ownership alone make
+the recipe valid? No: it falls outside this explicit first scope. Replacing the
+bottom with an allowed jogger restores validity; adding a shacket does not,
+because the owner requested standalone sweatshirts. The same decision must
+hold in forward selection, reverse selection, private tools and exports.
+Otherwise a hidden alternative path would enlarge the promised wardrobe.
+
+<a id="ch01-q02"></a>
+**CH01-Q02.** A browser comparison reports zero changed pixels outside the
+garment masks, but a model's palm changes colour. Which claim failed, and
+what evidence is missing?
+[Attempt first, then read the explanation.](#ch01-a02)
+
 ## Answers and connections
 
 <a id="ch01-a01"></a>
@@ -176,6 +226,16 @@ owner cannot wear. Check the actual inventory length and category counts in
 `tests/wardrobe.test.ts`; then compare the records with the supplied scope.
 [Return to CH01-Q01.](#ch01-q01)
 
+<a id="ch01-a02"></a>
+**CH01-A02.** Pixel preservation may still be true: the erroneous mask includes
+the palm. What failed is the semantic claim that the mask contains garment
+pixels only. Inspect the mask against the actual source and review rendered
+palettes, then repair and rerun. Conversely, excluding every warm-coloured
+pixel as skin can cut reflected olive folds out of a sleeve. The sweatshirt
+repair uses source-specific exposed regions rather than calling a passing
+RGBA comparison sufficient visual approval.
+[Return to CH01-Q02.](#ch01-q02)
+
 Chapter 2 builds combinations only after this ownership boundary is established.
-Evidence: S01, S02 and S05 in the source register. Exact color fidelity,
+Evidence: S01, S02, S05 and S139 in the source register. Exact color fidelity,
 body measurements and cloth simulation are outside V1.

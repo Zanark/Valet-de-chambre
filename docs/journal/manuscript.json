@@ -3,12 +3,37 @@
   "title": "A wardrobe, not a shopping list",
   "subtitle": "From a fitting room to a single-screen wardrobe",
   "author": "Valet de chambre development notebook",
-  "edition": "v117-ink-and-breathing-room",
+  "edition": "v120-the-space-between-things",
   "audience": "private-local",
   "displayOffset": "+05:30",
-  "cutoff": "2026-12-22T12:10:35.270557+05:30",
-  "scopeNote": "Darker fancy-text shadows in light theme and the subsequent smaller Collection-footer request. Actual :is ID-specificity failure and narrow root-ID correction, complete readable disclaimer, focused desktop/phone/theme journeys and four-state native footer inspection. The black scene gains its actual source-publication/initiation continuation without erasing earlier uncertainty. Other spending/sweatshirt requests remain active and are not prematurely described as delivered. All132 pre-black scenes and frozen editions unchanged; combined publication, new PDF review and owner appearance approval are not inferred.",
+  "cutoff": "2026-12-22T14:08:24.9313479+05:30",
+  "scopeNote": "Owner corrects navbar spending to Tools > Spending only, then restores left-aligned padded notes, rejects over-compaction, requests a doubled Garment types label and1.5x spacing with smaller supporting headings. Preserve all137 prior scenes unchanged, including superseded choices. One complete23-case affected production run passes before the final spacing-only changes; final six live Collection/shadow cases, isolated build and131 domains pass afterward. Narrow heading-wrap failures and capture issues remain. Live5180/protected5173 remain independent. Publication/deployment, owner acceptance and frozen editions remain separate.",
   "sources": [
+    {
+      "id": "space-between-things",
+      "path": "TODO/98_LIGHT_SHADOWS_AND_COLLECTION_FOOTER.todo",
+      "description": "Owner13:28:41.268IST left/double-padding correction and subsequent status/header/reference/1.5x-space/smaller-font requests. Actual23-case combined pass precedes final spacing-only changes; final six live journeys/build131 domains pass through14:08:24.9313479IST. Narrow heading-wrap and capture failures retained."
+    },
+    {
+      "id": "ledger-not-navbar",
+      "path": "TODO/96_PRIVATE_GARMENT_SPENDING.todo",
+      "description": "Explicit13:17:14.897IST Tools > Spending-only location/design correction; removed global badge/controller/topbar layout, local serif metrics/progress/modal, all six finance cases/native review and1506 protected hashes."
+    },
+    {
+      "id": "gallery-not-control-panel",
+      "path": "TODO/98_LIGHT_SHADOWS_AND_COLLECTION_FOOTER.todo",
+      "description": "Explicit12:51:30.817IST half-footer/collapsible-types/compact-header correction; later smaller-centered-padded-text request has no retained exact timestamp. Actual narrow wrapping/half-height/capture failures,21 prior affected passes, latest two live Edge passes and inspected native captures through13:19:17.3617191IST."
+    },
+    {
+      "id": "five-sweatshirts",
+      "path": "TODO/97_SWEATSHIRTS.todo",
+      "description": "Explicit11:56:10.069IST five-colour request and cargo-only preference; two constructions,25 exact untucked pairs, all product/palette/mask review, independent judgments and actual failed/final isolated qualification."
+    },
+    {
+      "id": "what-the-wardrobe-costs",
+      "path": "TODO/96_PRIVATE_GARMENT_SPENDING.todo",
+      "description": "Explicit optional price/product-link request11:56:09.829IST, private-state/backups/handoff boundaries, dynamic live taxonomy and totals, actual narrow-browser modal/header failures and four-domain/six-browser finance qualification through12:19:26.274IST."
+    },
     {
       "id": "ink-and-breathing-room",
       "path": "TODO/98_LIGHT_SHADOWS_AND_COLLECTION_FOOTER.todo",
@@ -153,6 +178,36 @@
     {"id": "layered", "path": "docs/LAYERED-COLLECTION.md", "description": "Three owned textured tops, layered styling, actual source/mask attempts, capacity fixes, future casting and bounded qualification."}
   ],
   "coverage": [
+    {
+      "sourceId": "space-between-things",
+      "locator": "Owner-led spacing refinement, responsive display typography and actual independent qualification boundaries",
+      "entryIds": ["vdc-the-space-between-things"],
+      "note": "Do not replace earlier centered/half-band scenes with current styling. Preserve the two423.765625px narrow-heading failures, actual DOM diagnosis and responsive correction without increasing the420px limit. Latest typography reduces supporting display roles, not the explicitly doubled24px Garment types. Separate23 affected production passes from later six live spacing passes; no public/owner/PDF claim."
+    },
+    {
+      "sourceId": "ledger-not-navbar",
+      "locator": "Original top-right location misinterpreted as global, explicitly corrected to the Spending workspace",
+      "entryIds": ["vdc-a-ledger-not-a-navbar"],
+      "note": "Capture a real interpretation error, not a fictional new finance requirement. Preserve independent prices/links, exact paise, warnings, legacy records and both exports; scoped six-case correction and native review are distinct from later combined/source delivery."
+    },
+    {
+      "sourceId": "gallery-not-control-panel",
+      "locator": "Whole-band height versus padding, native collapsed types, compact header, flexible gallery and later explicitly smaller centered padded warning",
+      "entryIds": ["vdc-a-gallery-not-a-control-panel"],
+      "note": "Preserve initial local-only status,320px wrap and half-height failures, actual comparison styles, lazy-capture correction and separate live/stable runtime ownership. Text/navbar/live-preview follow-ups have no invented exact request time. Prior21 affected and later2 live cases are separate; final Spending correction/publication are not inferred."
+    },
+    {
+      "sourceId": "five-sweatshirts",
+      "locator": "Owner cargo-only scope, two constructions, product/template provenance and semantic mask correction",
+      "entryIds": ["vdc-five-crews-two-constructions"],
+      "note": "Preserve unknown sizes/fibres, distinct recipe/preview/editorial boundaries, all25 actual-palette review, initial count/hash/fixture/timeouts and separate final131-domain/six-browser versus earlier16-case qualification. No personal ratings, dedicated editorials, combined/public or owner approval inferred."
+    },
+    {
+      "sourceId": "what-the-wardrobe-costs",
+      "locator": "Owner request; optional private inputs; visual and storage failures; focused finance qualification",
+      "entryIds": ["vdc-what-the-wardrobe-costs"],
+      "note": "Preserve missing-versus-zero and live-owned-versus-historical totals, links without network lookup, both private exports, visible failed-save/read/conflict semantics, actual modal/header/test-fixture corrections and the separately rerun quota case. Six finance passes do not erase the final affected batch's25-key inventory discrepancy or imply combined/public delivery."
+    },
     {
       "sourceId": "ink-and-breathing-room",
       "locator": "Owner requests; actual cascade failure; responsive/theme correction and local review",
@@ -350,6 +405,83 @@
   ],
   "entries": [
     {
+      "id": "vdc-the-space-between-things",
+      "when": "2026-12-22T13:28:41.268+05:30",
+      "heading": "The space between things",
+      "paragraphs": [
+        "The centered warning was not the final answer. The owner preferred its earlier left alignment and wanted twice the padding on every side. The same treatment should reach the selection hint. A further screenshot made the larger problem plain: the newly compact header felt cramped. The old spacious title and search were closer to the desired feeling, just with a little less room than before.",
+        "That changed the balance rather than reversing every earlier decision. The type filters remained collapsed initially and the gallery still filled available space. The Garment types label doubled to twenty-four pixels. The warning stayed small and complete, left aligned with doubled padding. The hint gained room too. Restoring those margins meant the earlier strict half-height footer was now a historical achievement, not a number to keep claiming after the owner explicitly asked for more space.",
+        "Another live screenshot still felt tight, so the owner asked for one and a half times the spacing, followed by smaller selected fonts to protect the clothes gallery. The component gap grew from eight to twelve pixels, with proportionate heading, field and hint spacing. The display title, count and small eyebrow became less dominant. The requested Garment types label stayed doubled; reducing every font indiscriminately would have undone the immediately preceding instruction.",
+        "The smallest phone exposed a real tradeoff. Its closed header reached just over four hundred twenty-three pixels, above the unchanged four-hundred-twenty limit. Tightening only the category-button gap did not fix it. Actual row measurements showed the title and large count competing for a narrow line; the title block alone had grown beyond one hundred pixels. Responsive title/count sizes and a smaller horizontal heading gap corrected that source of wrapping without taking the new vertical breathing room away.",
+        "Six final live journeys then passed across desktop, phone and short landscape, preserving the smaller padded notes, doubled label, keyboard filters, scrolling and light-only shadows. The isolated production build and all one hundred thirty-one domain cases passed afterward. A complete twenty-three-case production run had already covered spending, sweatshirt palettes and both exports before these final spacing-only changes; it was not presented as an unchanged final full suite. The live preview stayed available while the stable preview was left alone. Source publication still had its own boundary to cross."
+      ],
+      "evidence": [
+        {"sourceId": "space-between-things", "locator": "First correction13:28:41.268IST; later follow-up clocks not invented. Full affected23/23 production run185347.91ms starts08:05:45.887Z before final spacing-only changes. Two320px runs fail423.765625 >420; actual heading102.59375px diagnoses wrapping. Final six live cases pass25.9s, then isolated build131 domains pass. Final captured754 header316.90625/gallery435.75 and390 header331.578125/gallery260px; full notes retained. Final source cutoff14:08:24.9313479IST."}
+      ],
+      "capabilities": [
+        {"state": "verified", "text": "Collection-specific1.5x spacing, smaller supporting display fonts, doubled24px Garment types, left-aligned padded notes, native closed filters and growing gallery pass final focused local checks; original stable and live previews remain running."},
+        {"state": "limited", "text": "The earlier exact half-height and centered treatment are superseded, not silently reported as current. Scoped local checks and bounded captures do not establish owner acceptance, final hosted/public release, exhaustive device coverage or renewed frozen editions."}
+      ]
+    },
+    {
+      "id": "vdc-a-ledger-not-a-navbar",
+      "when": "2026-12-22T13:17:14.897+05:30",
+      "heading": "A ledger, not a navbar",
+      "paragraphs": [
+        "The owner rejected the spending badge in the main navigation. Top-right had meant the new Spending tab, not a financial summary following the wardrobe everywhere. The earlier badge had passed narrow-window checks, but those checks could not make its location faithful to the request.",
+        "The correction removed the navbar slot, global overview controller and finance-specific header rows rather than merely hiding them. Inside Tools, Spending acquired its own pair of serif metrics, recorded-cost progress and an accessible clothing-type breakdown. The garment count and rupee total belonged to that workspace alone; other tabs no longer inherited a finance layout.",
+        "The improved presentation did not change what the numbers meant. Blank costs stayed unknown, explicit zero stayed recorded, links remained optional references and no retailer request was made automatically. Private-save warnings, newer-tab conflicts, older records and both exports retained the same boundaries.",
+        "All six finance browser journeys and the isolated build passed after the move. Actual desktop and phone captures checked the new composition and modal; all fifteen hundred six protected output hashes matched. The finance preview stopped, not either owner preview. Parent-owned combined qualification and publication still followed separately, and visual inspection did not become the owner's approval."
+      ],
+      "evidence": [
+        {"sourceId": "ledger-not-navbar", "locator": "Explicit owner correction13:17:14.897IST. Finance correction typecheck/isolated build/six Edge cases32.9s; native desktop light/dark and phone/modal review,1506 protected hashes at13:26:39.591IST. Preview148028 stopped;5173/4144 and5180/155312 preserved. Later parent23-case production run remains separate."}
+      ],
+      "capabilities": [
+        {"state": "verified", "text": "Polished Spending-only INR/count metrics, progress and keyboard-accessible subcategory drilldown replace the global navbar overview; optional tags, storage failures, legacy restoration and both exports pass all six scoped finance journeys."},
+        {"state": "limited", "text": "No financial overview outside Spending, inferred price, retailer lookup, account, human design approval or independently assumed publication."}
+      ]
+    },
+    {
+      "id": "vdc-a-gallery-not-a-control-panel",
+      "when": "2026-12-22T12:51:30.817+05:30",
+      "heading": "A gallery, not a control panel",
+      "paragraphs": [
+        "The annotated screenshot divided the Collection into two competing spaces: the controls above and the clothes below. Too much belonged to the controls. The owner wanted the disclaimer's footer halved, the garment-type buttons made collapsible and the title and search area reduced. The earlier eight-pixel footer adjustment had only been local; it was not evidence that the owner had seen a deployed fix.",
+        "The type buttons moved inside an ordinary keyboard-operable disclosure, closed initially. Its summary still named the selected type, so closing the controls did not hide the filter's meaning. Changing the parent category reset that type and its label together. Search and selected clothes kept their independent state. Compact spacing and a one-row parent filter treatment recovered room without shrinking the forty-four-pixel controls or introducing another scrolling tab strip.",
+        "The gallery itself had also been held to a starting height. Letting it fill available space, while keeping its minimum and native scrolling, put the recovered room where the owner had marked it. The first narrow check caught parent labels wrapping at three hundred twenty pixels. Another caught a footer still about two and a half pixels above the requested half-height. Neither result became a reason to weaken the checks; the component's text spacing and gap changed instead.",
+        "The owner then asked specifically for smaller disclaimer lettering, padding around it and centered alignment. That superseded the earlier choice to keep eleven pixels, not the warning's words or the half-height target. Nine-and-a-half-pixel text with a little padding met all three directions. The comparison explicitly restored the original eleven-pixel type as well as the old spacing, so the baseline was the actual older footer rather than a convenient smaller invention.",
+        "The live checks passed at four widths in both themes. On the three-hundred-ninety-pixel phone, the complete band fell from just over seventy-two pixels to under thirty-six. Actual light desktop-width and dark phone captures showed the full centered warning, closed controls and photographic garments. A private capture initially waited for lazy images outside the screen; intersecting the gallery with the actual viewport corrected the capture rather than inventing a failed-image defect.",
+        "The owner also wanted to watch changes on localhost without making that preview a release blocker. A separate live source server stayed running while isolated builds used ignored output folders; the existing stable preview remained untouched. Twenty-one affected production journeys had passed before the final text and spending-placement corrections, and the two live shadow/footer journeys passed afterward. Those observations did not yet claim the final combined website had shipped. The newly rejected navbar spending badge still belonged to its own immediate correction."
+      ],
+      "evidence": [
+        {"sourceId": "gallery-not-control-panel", "locator": "Request12:51:30.817IST; subsequent text/live-preview requests retain no invented exact clock. Latest2/2 live journeys pass at1440/754/390/320 in light/dark; bands96.734375/23.34375,54.140625/23.34375,72.28125/35.6875,90.421875/35.6875px. Actual754-light/390-dark captures inspected; latest754 gallery540.28125px/header225.375px. Final combined/source gates remain separate."}
+      ],
+      "capabilities": [
+        {"state": "verified", "text": "Smaller centered padded complete disclaimer takes at most half the original whole footer band at all eight tested viewport/theme states. Native type disclosure, compact heading and growing gallery preserve filtering, keyboard access and44px controls. Live source preview runs independently of the protected preview and build output."},
+        {"state": "limited", "text": "No owner appearance approval, final combined source/publication, renewed frozen PDF or all-device guarantee. The owner's separate Spending-only/navbar rejection is still being corrected at this observation."}
+      ]
+    },
+    {
+      "id": "vdc-five-crews-two-constructions",
+      "when": "2026-12-22T11:56:10.069+05:30",
+      "heading": "Five crews, two constructions",
+      "paragraphs": [
+        "Sweatshirts became a seventh style rather than another colour of the existing long sleeves. The owner supplied grey, black, olive green, mocha bisque and pink clay, and drew a clear pairing boundary: cargo joggers and cargo jeans, not straight-fit jeans. For now each sweatshirt was worn alone. The underlayer question was useful advice to research, not permission to invent an owned tee or add unsupported layers.",
+        "The references divided into two constructions. Grey and black shared an oversized crew, while the other three had a different relaxed shape. Two realistic garment-only masters and three local colour derivatives respected that distinction. Four reusable fictional-model photographs supplied construction-aware previews, and a separate photographic family thumbnail introduced the style. None of those previews became proof of actual fit, the owner's likeness or a newly approved dedicated outfit editorial.",
+        "Five tops across four cargo joggers and the one indigo cargo jean made twenty-five exact untucked standalone recipes. The rule did not quietly include ordinary cargo trousers, plain jeans or tucked hems. Every permitted outfit gained an independent clothing assessment, but no personal stars were inferred. Sizes remained unknown; the listing's heavy-fleece description applied only where supported, rather than spreading to every colour.",
+        "The early integrated checks found older counts and historical outfit assumptions that no longer described the current wardrobe. The correction preserved old admission ledgers and exact private keys instead of rewriting their evidence. A board test also timed out while repeatedly reading the same raster for many arrangements; reading each unique source once retained every identity, order and markup assertion without extending the timeout.",
+        "The more important visual failure survived a pixel-preservation check. The olive mask left holes in clothing folds and crossed onto exposed skin. Unchanged pixels outside a mask could not tell whether the mask itself described the right material. Reviewing every actual palette, then repairing the cloth and skin boundaries and inspecting native details, made that distinction visible.",
+        "The final isolated build, all one hundred thirty-one domain cases and six sweatshirt browser journeys passed. An earlier sixteen-case affected run remained separate. Forty-eight garments, seven styles and fifteen hundred thirty private identities were integrated, with existing exact editorials and private photographs preserved. Final shared publication was still ahead. The optional underlayer guide offered a low-bulk hidden tee only as a comfort-dependent possibility, not a garment the owner now had to buy or report wearing."
+      ],
+      "evidence": [
+        {"sourceId": "five-sweatshirts", "locator": "Owner request11:56:10.069IST; final isolated qualification12:58:53.469IST. Six generation calls/two products/four reusable bases/zero dedicated exact editorials; all25 palettes/five products/three editions and four source-mask pairs reviewed within20 image-tool views. Initial historical/count/hash/missing-registry and two5000ms board failures retained. Final build131/131 domains/six Edge cases, earlier16/16 separately; frozen/public delivery remains parent-owned."}
+      ],
+      "capabilities": [
+        {"state": "verified", "text": "Five owned sweatshirts/two constructions form25 exact standalone untucked cargo-jogger/cargo-jeans pairs; seven styles/48 garments/1530 private keys, construction-aware photographs, garment-only products, v26 assessments and both exports pass scoped local qualification."},
+        {"state": "limited", "text": "No ordinary jeans/cargo trousers, new layers, inferred sizes/fibres, personal stars or new dedicated exact editorials. Garment images and reused style photographs remain approximations. Final combined source/publication, human appearance acceptance and frozen-edition renewal remain separate."}
+      ]
+    },
+    {
       "id": "vdc-ink-and-breathing-room",
       "when": "2026-12-22T11:56:09.948+05:30",
       "heading": "More ink, less empty space",
@@ -365,6 +497,26 @@
       "capabilities": [
         {"state": "verified", "text": "Darker light-only shared display shadows preserve original offsets, blur, ordinary text, dark/forced-colour overrides and geometry. The complete11px Collection disclaimer wraps naturally with8px bottom padding at1440/390 in both themes."},
         {"state": "limited", "text": "Focused local journeys and native footer inspection do not establish final combined qualification, hosted deployment, all-device appearance, renewed frozen PDF review or owner acceptance."}
+      ]
+    },
+    {
+      "id": "vdc-what-the-wardrobe-costs",
+      "when": "2026-12-22T11:56:09.829+05:30",
+      "heading": "What the wardrobe costs",
+      "paragraphs": [
+        "The owner wanted to understand the money already spent on the wardrobe, not start a shopping account. Each garment needed an optional price in rupees and a product link from any website. The overview should stay simple: how many clothes were owned and how much spending had been recorded, with clothing-type details available when those numbers were opened. Filling it in should feel inviting rather than like maintaining another ledger.",
+        "That made an empty price important. It could not mean zero, because an untagged garment and a genuinely free one were different observations. The new Spending tab kept prices and links independent, counted only currently owned garments and reused the Collection's own subcategories. New sweatshirts arriving at the same time therefore appeared without another finance taxonomy or a frozen wardrobe count. Amounts were added as whole paise before formatting, so two small decimal prices could not produce a floating-point surprise in the total.",
+        "The product URL was a saved reference, not permission to visit a retailer in the background. Complete HTTP and HTTPS links were accepted without a shop list, while the app neither scraped prices nor fetched the page. A clearly labelled link could open separately when the owner chose it. Clearing an amount or link removed that detail without requiring the other field to be filled.",
+        "The private snapshot already held ratings, plans and personal photograph overrides. Spending joined that snapshot instead of replacing its older records. Old backups without prices remained valid, and both the full private backup and preference handoff carried the new tags. A failed save stayed visibly unsaved; an unreadable snapshot did not become a comforting zero-total wardrobe, and a newer revision in another tab could not be silently overwritten.",
+        "The first browser work found real presentation problems. The inherited modal clipped controls, a test changed an unfocused select, and a generic no-overflow check mistook deliberate keyboard scrolling for a defect. The corrected breakdown kept its controls outside the labelled scrollable content. Actual narrow light and dark captures then showed a masthead overlap that generic bounds had missed. Finance-specific header rows and a direct overlap check repaired that last visual issue.",
+        "Four finance-domain cases and all six focused browser journeys passed. A broader run still had a separately reproduced photograph-quota case, and the final affected export batch was nine out of ten: concurrent sweatshirt work had added twenty-five exact private identities beyond an older expected count. Those were not relabelled as finance failures or hidden by a claimed full pass. The inventory owner received the discrepancy for the combined qualification. All fifteen hundred and six protected output hashes matched, and the owner's preview had not been restarted. The new optional inputs worked locally; publication remained the next shared boundary."
+      ],
+      "evidence": [
+        {"sourceId": "what-the-wardrobe-costs", "locator": "Request11:56:09.829IST. Agent report and workstream96: typecheck/four finance domains/six finance Edge cases pass; final affected batch9/10 preserves1505-versus1530 exact export-key discrepancy. Earlier photo-quota failure reruns1/1 separately. Actual320px light/dark header inspection and overlap regression,1506 protected hashes/5173PID4144 unchanged at12:19:26.274IST. No combined/public success inferred."}
+      ],
+      "capabilities": [
+        {"state": "verified", "text": "Optional independent INR and HTTP(S) garment tags, live owned totals, subcategory disclosure, zero versus unknown, exact-paise aggregation, visible read/write/conflict failures, local photo preservation, old-backup normalization and both private exports pass focused finance qualification."},
+        {"state": "limited", "text": "Recorded amounts are not complete historical spending or wardrobe valuation. No retailer lookup/account/server or invented prices. A broader affected export case still requires its concurrent inventory correction; no combined/public/frozen-edition or owner-acceptance claim."}
       ]
     },
     {

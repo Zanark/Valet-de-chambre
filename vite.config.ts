@@ -34,4 +34,5 @@ function publishedImages(): Plugin {
 export default defineConfig({
   base: '/Valet-de-chambre/',
   plugins: [publishedImages()],
+  server: { watch: { ignored: ['**/.local/**'] } },
 });

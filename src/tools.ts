@@ -10,9 +10,11 @@ import { colourContexts, colourGuideView, type ColourContext } from './colour-gu
 import { boardForOutfit, outfitBoard } from './outfit-boards';
 import { automaticCapsule, compositionIdentity, suggestedRotation, wardrobeInsights, type WardrobeInsight } from './wardrobe-insights';
 import './tools.css';
+import { spendingEntry, tagSpending } from './spending';
+import { spendingView } from './spending-ui';
 
 const escape = (v: string): string => v.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
-const tabs = { daily: 'For you', combinations: 'Unrated outfits', diary: 'Your rotation', board: 'Outfit board', inspiration: 'Your taste', capsule: 'Small wardrobe', purchase: 'Wardrobe insights', colour: 'Colour guide' };
+const tabs = { daily: 'For you', combinations: 'Unrated outfits', diary: 'Your rotation', board: 'Outfit board', inspiration: 'Your taste', capsule: 'Small wardrobe', purchase: 'Wardrobe insights', colour: 'Colour guide', spending: 'Spending' };
 type Tab = keyof typeof tabs;
 const field = (data: FormData, name: string): string => String(data.get(name) ?? '').trim();
 const file = (data: FormData, name: string): File | undefined => {
@@ -39,6 +41,11 @@ export class WardrobeTools {
   private combinationFilter = 'unrated';
   private combinationGarment = '';
   private combinationHems = new Map<string, string>();
+  private spendingGarment = wardrobe[0].id;
+  private spendingCategory = '';
+  private spendingFilter = 'all';
+  private spendingReturnFocus = 'spending-overview';
+  private spendingFocusTags = false;
 
   constructor(private root: HTMLElement, private current: () => Outfit,
     private choose: (look: Outfit) => void, private changed: () => void) {
@@ -46,6 +53,16 @@ export class WardrobeTools {
     root.addEventListener('click', event => {
       const target = (event.target as HTMLElement).closest<HTMLButtonElement>('button');
       if (!target || this.busy) return;
+      if (target.hasAttribute('data-spending-overview')) {
+        this.spendingReturnFocus = target.id;
+        this.root.querySelector<HTMLDialogElement>('#spending-dialog')?.showModal();
+        return;
+      }
+      if (target.id === 'spending-close' || target.id === 'spending-open-tags') {
+        this.spendingFocusTags = target.id === 'spending-open-tags';
+        this.root.querySelector<HTMLDialogElement>('#spending-dialog')?.close();
+        return;
+      }
       if (target.hasAttribute('data-open-backup')) {
         const heading = this.root.querySelector<HTMLElement>('#backup-heading');
         const details = heading?.closest('details');
@@ -59,6 +76,12 @@ export class WardrobeTools {
       }
       if (target.dataset.action) void this.run(() => this.act(target.dataset.action!, target.dataset.id ?? ''));
     });
+    root.addEventListener('close', event => {
+      if ((event.target as HTMLElement).id === 'spending-dialog') {
+        this.root.querySelector<HTMLElement>(`#${this.spendingFocusTags ? 'spending-amount' : this.spendingReturnFocus}`)?.focus({ preventScroll: !this.spendingFocusTags });
+        this.spendingFocusTags = false;
+      }
+    }, true);
     root.addEventListener('submit', event => {
       const form = event.target as HTMLFormElement;
       if (!(form instanceof HTMLFormElement)) return;
@@ -79,6 +102,10 @@ export class WardrobeTools {
         this.page = 0; this.resetScroll = true; this.render();
       } else if (input.dataset.combinationHem) {
         this.combinationHems.set(input.dataset.combinationHem, input.value); this.render();
+      } else if (input.id === 'spending-category' || input.id === 'spending-filter') {
+        if (input.id === 'spending-category') this.spendingCategory = input.value;
+        else this.spendingFilter = input.value;
+        this.render();
       }
     });
     this.render(); void this.load();
@@ -249,6 +276,9 @@ export class WardrobeTools {
       ${pages > 1 ? `<nav class="tool-pages" aria-label="Outfit suggestion pages">${this.page ? action('previous-page', 'Previous looks') : ''}<span>Page ${this.page + 1} of ${pages}</span>${this.page + 1 < pages ? action('next-page', 'More looks') : ''}</nav>` : ''}`;
   }
   private view(): string {
+    if (this.tab === 'spending') return spendingView(this.state.garmentSpending, this.spendingGarment,
+      this.spendingCategory, this.spendingFilter, id => this.photoFor(id), this.ratingsReadable,
+      this.notice || (!this.canSave ? 'Private spending is not saved or is unavailable.' : ''));
     if (this.tab === 'colour') return colourGuideView(this.colourContext);
     if (this.tab === 'combinations') return this.combinations();
     if (this.tab === 'board') return `${this.intro('Your current outfit, clearly.', 'A photographic arrangement of the selected owned pieces, including every layer. This is not an on-body try-on. Browse or rate looks; no board names or logging required.')}<section class="automatic-board">${this.look(this.current())}</section>`;
@@ -283,7 +313,7 @@ export class WardrobeTools {
     return `<details class="tool-details"><summary>Garment photographs (optional)</summary><p>These replace pictures of existing owned garments only. New inventory is added through the wardrobe-update workflow. Your photos are resized locally and never uploaded.</p>
       <form id="garment-photo-form" class="tool-form"><label>Garment<select name="garment">${wardrobe.map(g => `<option value="${g.id}">${escape(g.name)}</option>`).join('')}</select></label><label>Garment photo<input name="photo" type="file" accept="image/jpeg,image/png,image/webp" required></label><button class="primary-button">Keep garment photo locally</button></form>
       <div class="tool-actions">${wardrobe.filter(g => this.photoFor(g.id)).map(g => action('remove-photo', `Remove local ${g.name} photo`, `garment:${g.id}`)).join('')}</div></details>
-      <details class="tool-details" data-maintenance="backup"><summary id="backup-heading">Private backup, restore and storage limits</summary><p>Optional recovery, not a daily chore. Ratings and photos stay in this browser&apos;s IndexedDB, do not sync and can be lost when browser data is cleared. Personal 1-5 ratings and all legacy diary, laundry, blocked-pair, calendar, board, reference and capsule records are retained in backups. Legacy records no longer guide automatic suggestions.</p>
+      <details class="tool-details" data-maintenance="backup"><summary id="backup-heading">Private backup, restore and storage limits</summary><p>Optional recovery, not a daily chore. Ratings, optional garment spending and shopping links, and photos stay in this browser&apos;s IndexedDB, do not sync and can be lost when browser data is cleared. Personal 1-5 ratings and all legacy diary, laundry, blocked-pair, calendar, board, reference and capsule records are retained in backups. Legacy records no longer guide automatic suggestions. Older backups without spending restore with no spending tags; blank costs remain unknown, not zero.</p>
       <p>Up to 40 photos; JPEG/PNG/WebP input, 12 MB and 32 MP each, resized locally to 1,200 pixels and recompressed without original metadata. Browser quota still applies. Backups include personal images: keep them private. Existing Saved outfits have their separate export.</p>
       <div class="tool-actions">${action('backup', 'Download private tools backup')}</div>
       <form id="restore-form" class="tool-form"><label>Private tools backup file<input name="backup" type="file" accept="application/json,.json" required></label><label class="tool-check"><input name="confirm" type="checkbox" required> Replace this browser&apos;s private tools data, including ratings, with this backup (Saved outfits and theme are not replaced).</label><button class="secondary-button">Restore private tools backup</button></form></details>`;
@@ -335,6 +365,13 @@ export class WardrobeTools {
     this.root.querySelector<HTMLElement>('.tool-content')!.scrollTop = scrollTop;
   }
   private async act(name: string, id: string): Promise<void> {
+    if (name === 'tag-spending') {
+      if (!wardrobe.some(garment => garment.id === id)) throw new Error('Choose an owned garment.');
+      this.spendingGarment = id; this.resetForms.add('spending-form'); this.resetScroll = true;
+      this.render();
+      this.root.querySelector<HTMLElement>('#spending-amount')?.focus({ preventScroll: true });
+      return;
+    }
     if (name === 'remove-combination-rating') {
       if (!this.ratingsReadable) throw new Error('Reload or restore your ratings before changing them.');
       const next = structuredClone(this.state); rateCombination(next, id);
@@ -360,6 +397,14 @@ export class WardrobeTools {
     throw new Error('Unknown wardrobe action.');
   }
   private async submit(name: string, data: FormData): Promise<void> {
+    if (name === 'spending-form') {
+      if (!this.ratingsReadable) throw new Error('Reload or restore your private wardrobe before changing spending tags.');
+      const next = structuredClone(this.state);
+      tagSpending(next.garmentSpending, field(data, 'garment'), spendingEntry(field(data, 'amount'), field(data, 'url')));
+      await this.commit(next, 'Garment spending tag kept');
+      this.resetForms.add(name);
+      return;
+    }
     if (name.startsWith('combination-rating-')) {
       if (!this.ratingsReadable) throw new Error('Reload or restore your ratings before changing them.');
       const key = field(data, 'combination'), next = structuredClone(this.state);

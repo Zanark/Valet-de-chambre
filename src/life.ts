@@ -2,6 +2,7 @@ import { describeOutfit, getGarment, hasOutfitArtwork, historicalGarments, outfi
 export { outfitKey } from './wardrobe';
 import { wardrobeInsights } from './wardrobe-insights';
 import { combinationKeys, effectiveRatings } from './outfit-catalogue';
+import { validSpending, type Spending } from './spending';
 
 export type WearEntry = Outfit & {
   id: string; date: string; occasion: string; note: string;
@@ -17,10 +18,11 @@ export type LifeState = {
   ratings: Record<string, number>;
   combinationRatings: Record<string, number>;
   recommendationHistory: { date: string; key: string }[];
+  garmentSpending: Spending;
 };
 export const initialLife = (): LifeState => ({
   version: 1, revision: 0, diary: [], boards: [], laundry: [], blocked: [],
-  skipped: [], plans: [], capsules: [], photos: {}, referenceColors: [], ratings: {}, combinationRatings: {}, recommendationHistory: [],
+  skipped: [], plans: [], capsules: [], photos: {}, referenceColors: [], ratings: {}, combinationRatings: {}, recommendationHistory: [], garmentSpending: {},
 });
 export const today = (): string => {
   const d = new Date();
@@ -47,6 +49,7 @@ export const photoData = (v: unknown): v is string => typeof v === 'string' && v
 
 export function validateLife(value: unknown): LifeState {
   if (!record(value) || value.version !== 1 || !Number.isSafeInteger(value.revision) || Number(value.revision) < 0
+    || (value.garmentSpending !== undefined && !validSpending(value.garmentSpending))
     || !record(value.photos) || Object.keys(value.photos).length > 40
     || !Object.entries(value.photos).every(([key, data]) => id(key) && photoData(data))
     || !list(value.referenceColors, 5, hex)
@@ -86,7 +89,7 @@ export function validateLife(value: unknown): LifeState {
   if (new Set(history.map(entry => `${entry.date}:${entry.key}`)).size !== history.length) {
     throw new Error('Private recommendation history contains duplicate entries.');
   }
-  return { ...state, ratings: state.ratings ?? {}, combinationRatings: state.combinationRatings ?? {}, recommendationHistory: history };
+  return { ...state, ratings: state.ratings ?? {}, combinationRatings: state.combinationRatings ?? {}, recommendationHistory: history, garmentSpending: state.garmentSpending ?? {} };
 }
 
 export function rateCombination(state: LifeState, key: string, rating?: number): void {
@@ -264,6 +267,8 @@ export function assessPurchase(category: 'top' | 'bottom', color: string, model:
     duplicates,
     partners: wardrobe.filter(g => {
       if (!((category === 'top' && g.category === 'bottom') || (category === 'bottom' && g.category === 'top'))) return false;
+      if (category === 'top' && model === 'sweatshirt') return g.model === 'cargo-jogger' || g.model === 'cargo' && g.texture === 'denim';
+      if (category === 'bottom' && g.model === 'sweatshirt') return model === 'cargo-jogger';
       const hoodie = category === 'top' ? model === 'hoodie' : g.model === 'hoodie';
       const cargoJogger = category === 'bottom' ? model === 'cargo-jogger' : g.model === 'cargo-jogger';
       return hoodie === cargoJogger;

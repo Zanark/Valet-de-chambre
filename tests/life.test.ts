@@ -8,7 +8,7 @@ describe('personal outfit ratings', () => {
     expect(assessPurchase('top', '#171719', 'hoodie').partners.map(garment => garment.id).sort())
       .toEqual(wardrobe.filter(garment => garment.model === 'cargo-jogger').map(garment => garment.id).sort());
     expect(assessPurchase('bottom', '#202326', 'cargo-jogger').partners.map(garment => garment.id).sort())
-      .toEqual(wardrobe.filter(garment => garment.model === 'hoodie').map(garment => garment.id).sort());
+      .toEqual(wardrobe.filter(garment => garment.model === 'hoodie' || garment.model === 'sweatshirt').map(garment => garment.id).sort());
     expect(assessPurchase('top', '#eeeef0', 'long-sleeve').partners.some(garment => garment.model === 'cargo-jogger')).toBe(false);
     expect(assessPurchase('bottom', '#202326', 'cargo').partners.some(garment => garment.model === 'hoodie')).toBe(false);
   });

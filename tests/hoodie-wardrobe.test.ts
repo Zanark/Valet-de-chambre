@@ -74,7 +74,7 @@ describe('Hoodie Fever owned construction', () => {
     expect(hoodieTops().map(top => top.id)).toEqual(style.garmentIds);
     expect(hoodieBottoms().map(bottom => bottom.id)).toEqual(style.bottomIds);
     expect(hoodieCombinations().map(outfitKey)).toEqual(expectedKeys);
-    const newIds = new Set([...style.garmentIds, ...style.bottomIds]);
+    const newIds = new Set(style.garmentIds);
     expect(outfitCombinations().filter(outfit => outfitGarmentIds(outfit).some(id => newIds.has(id))).map(outfitKey))
       .toEqual(expectedKeys);
     expect(ownedCombinations().filter(outfit => newIds.has(outfit.topId) || newIds.has(outfit.bottomId)).map(outfitKey))
@@ -89,7 +89,7 @@ describe('Hoodie Fever owned construction', () => {
     for (const bottom of wardrobe.filter(g => g.category === 'bottom' && g.model !== 'cargo-jogger')) {
       expect(validOutfit({ ...look, bottomId: bottom.id })).toBe(false);
     }
-    for (const top of wardrobe.filter(g => g.category === 'top' && g.model !== 'hoodie')) {
+    for (const top of wardrobe.filter(g => g.category === 'top' && g.model !== 'hoodie' && g.model !== 'sweatshirt')) {
       expect(validOutfit({ ...look, topId: top.id })).toBe(false);
       expect(() => fashionReview({ ...look, topId: top.id })).toThrow(/valid wardrobe composition/);
     }
@@ -146,7 +146,7 @@ describe('Hoodie Fever owned construction', () => {
     const halfSleeves = fashionDirections.find(candidate => candidate.id === 'oversized-half-sleeve')!;
     expect(fashionTrouserColours(halfSleeves, 'cargo-jogger')).toEqual([]);
     expect(halfSleeves.plannedVariants?.find(variant => variant.id === 'cargo-joggers'))
-      .toMatchObject({ owned: true, note: expect.stringContaining('Hoodie Fever only') });
+      .toMatchObject({ owned: true, note: expect.stringContaining('Hoodie Fever and Sweatshirts') });
     for (const untucked of [true, false]) expect(fashionOutfit(direction.variants[0], untucked, 'cloud-white',
       look.bottomId, look.topId)).toEqual(look);
     expect(() => fashionOutfit(direction.variants[0], false, 'charcoal', 'black-cargos')).toThrow();
@@ -174,7 +174,7 @@ describe('Hoodie Fever owned construction', () => {
       expect(matchCollection(ids, outfit)).toEqual(outfit);
     }
     expect(garmentLooks(look.topId)).toHaveLength(4);
-    expect(garmentLooks(look.bottomId)).toHaveLength(4);
+    expect(garmentLooks(look.bottomId)).toHaveLength(4 + wardrobeCounts.sweatshirts);
     expect(matchCollection(['white-tee', look.bottomId])).toBeUndefined();
     expect(boardForOutfit({ topId: 'white-tee', bottomId: look.bottomId })).toBeUndefined();
   });

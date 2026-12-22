@@ -1,6 +1,8 @@
 import type { OnboardedEntry } from './garment-onboarding';
+import { sweatshirtEntries } from './sweatshirt-data';
 
 export const onboardedEntries: OnboardedEntry[] = [
+  ...sweatshirtEntries,
   {
     "garment": {
       "id": "deep-black-oversized-tee",

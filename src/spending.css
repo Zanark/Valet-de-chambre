@@ -1,0 +1,40 @@
+#spending-dialog[open] { display: grid; grid-template-rows: auto auto minmax(0, 1fr) auto; width: min(42rem, 94vw); height: min(42rem, 85dvh); max-width: 94vw; max-height: 85dvh; overflow: hidden; }
+#spending-dialog #spending-breakdown { min-height: 0; overflow: auto; overscroll-behavior: contain; }
+#spending-dialog h2 { font-size: clamp(26px, 5vw, 42px); margin-block: .5rem; }
+.spending-dialog li { margin-block: 1rem; overflow-wrap: anywhere; }
+.spending-workspace { min-width: 0; }
+.spending-heading { display: grid; grid-template-columns: minmax(0, 1fr) minmax(19rem, .9fr); gap: clamp(1rem, 3vw, 2.5rem); align-items: start; margin-bottom: 1.5rem; }
+.spending-heading .tool-intro h3 { font-family: var(--font-display); font-size: clamp(2rem, 4vw, 3.75rem); line-height: 1.04; margin-block: .6rem 1rem; font-weight: 400; }
+.spending-heading .tool-intro > p:last-child { max-width: 31rem; }
+.spending-summary { display: grid; gap: .6rem; min-width: 0; }
+.spending-metrics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
+.spending-metric { display: flex; flex-direction: column; align-items: start; gap: .7rem; min-width: 0; padding: 1rem; color: var(--ink); background: var(--glass-card, transparent); border: 1px solid var(--line); text-align: start; }
+.spending-metric-label { font-size: .6rem; letter-spacing: .12em; text-transform: uppercase; }
+.spending-metric-value { font-family: var(--font-display); font-size: clamp(1.9rem, 2.7vw, 3.15rem); font-weight: 400; letter-spacing: -.04em; line-height: 1.1; overflow-wrap: anywhere; }
+.spending-metric-note { font-size: .72rem; line-height: 1.5; color: var(--muted); }
+.spending-metric-link { margin-top: auto; padding-top: .5rem; font-size: .65rem; line-height: 1.5; }
+#tools-view .spending-summary .spending-progress { font-size: .75rem; line-height: 1.6; margin: 0; }
+.spending-coverage { display: block; width: 100%; height: .3rem; appearance: none; border: 0; background: var(--line); color: var(--accent); }
+.spending-coverage::-webkit-progress-bar { background: var(--line); }
+.spending-coverage::-webkit-progress-value { background: var(--accent); }
+.spending-coverage::-moz-progress-bar { background: var(--accent); }
+#tools-view .spending-overview-state { font-size: .7rem; line-height: 1.6; color: var(--muted); overflow-wrap: anywhere; }
+.spending-lede { margin-bottom: .75rem; }
+.spending-breakdown-list { list-style: none; padding: 0; }
+.spending-breakdown-list li { display: grid; gap: .4rem; border-top: 1px solid var(--line); padding-block: .8rem; }
+.spending-breakdown-list small { color: var(--muted); }
+.spending-editor { display: grid; gap: .75rem; border: 1px solid currentColor; padding: 1rem; margin-block: 1.5rem; }
+.spending-editor label, .spending-filters label { display: grid; gap: .4rem; min-width: 0; }
+.spending-editor input, .spending-filters select { width: 100%; min-width: 0; font: inherit; color: inherit; background: var(--paper, #eee8df); border: 1px solid currentColor; padding: .65rem; }
+.spending-editor p { margin: 0; }
+.spending-filters { display: flex; flex-wrap: wrap; gap: 1rem; }
+.spending-pieces { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 10rem), 1fr)); gap: 1rem; }
+.spending-piece { min-width: 0; overflow-wrap: anywhere; }
+.spending-piece button { display: grid; gap: .5rem; width: 100%; padding: .6rem; color: inherit; background: transparent; border: 1px solid currentColor; text-align: start; font: inherit; }
+.spending-piece button[aria-pressed=true] { outline: 2px solid currentColor; outline-offset: 2px; }
+.spending-photo { display: grid; aspect-ratio: 3 / 4; width: 100%; }
+.spending-photo img { width: 100%; height: 100%; object-fit: contain; }
+.spending-piece a { display: block; padding-block: .6rem; color: inherit; }
+@media (max-width: 900px) {
+  .spending-heading { grid-template-columns: minmax(0, 1fr); }
+}

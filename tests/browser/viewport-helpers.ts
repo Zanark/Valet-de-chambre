@@ -26,6 +26,10 @@ export async function screen(page: Page, locator: Locator): Promise<Locator> {
     return details && !details.open && !element.closest('summary') ? details.dataset.styleFamily : undefined;
   });
   if (family) await page.locator(`[data-style-family="${family}"]>summary`).click();
+  if (await locator.evaluate(element => !!element.closest('#collection-types'))) {
+    const picker = page.locator('#collection-type-picker');
+    if (!await picker.evaluate(element => (element as HTMLDetailsElement).open)) await picker.locator('summary').click();
+  }
   if (await locator.evaluate(element => !!element.closest('.tool-content'))) {
     for (const summary of (await locator.locator('xpath=ancestor::details[not(@open)]/summary').all()).reverse()) {
       await summary.click();

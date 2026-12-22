@@ -1,0 +1,142 @@
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { expect, test } from '@playwright/test';
+import style from '../../src/sweatshirt-style.json' with { type: 'json' };
+import { bounds, choosePieces, click, enter, openOptions, openStyle } from './viewport-helpers';
+
+for (const id of style.garmentIds) {
+  test(`${id} onboarding qualifies every scoped bottom, masked photographic construction and exact export`, async ({ page }) => {
+    test.setTimeout(90000);
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('./'); await enter(page);
+    await click(page, page.locator('[data-category="top"]'));
+    const sweatshirtType = page.locator('[data-collection-type="sweatshirts"]');
+    const typeDetails = page.locator('details').filter({ has: sweatshirtType });
+    if (await typeDetails.count() && !await typeDetails.evaluate(details => (details as HTMLDetailsElement).open)) {
+      await click(page, typeDetails.locator('summary'));
+    }
+    await click(page, sweatshirtType);
+    expect(await page.locator('#garments [data-garment]').evaluateAll(cards => cards.map(card => (card as HTMLElement).dataset.garment).sort()))
+      .toEqual([...style.garmentIds].sort());
+    const product = page.locator(`[data-garment="${id}"]`);
+    await expect(product).toContainText('Crew-neck sweatshirt');
+    await expect(product).toContainText('Size unknown');
+    await expect(product.locator('img')).toHaveAttribute('src', new RegExp(`garments/outlined/${id}\\.webp\\?v=`));
+    await click(page, product);
+    await expect(page.locator(`[data-selected-piece="${id}"]`)).toHaveCount(1);
+    await page.locator('.panel-tabs [data-panel=combinations]').click();
+    const family = await openStyle(page, 'sweatshirts');
+    await expect(family.locator('summary img')).toHaveAttribute('src', /styles\/sweatshirts-courtyard\.webp\?v=/);
+    await expect.poll(() => family.locator('summary img').evaluate((image: HTMLImageElement) => image.complete && image.naturalWidth >= 1000)).toBe(true);
+    await expect(family.locator('[data-gallery-tuck],[data-gallery-outer],[data-gallery-outerwear]')).toHaveCount(0);
+    await expect(family.locator('.style-card')).toHaveCount(2);
+    expect(await family.locator('[data-gallery-shirt] option').evaluateAll(options => options.map(option => (option as HTMLOptionElement).value)))
+      .toEqual(style.garmentIds);
+    expect(await family.locator('[data-gallery-bottom][data-trouser-kind=cargo] option').evaluateAll(options => options.map(option => (option as HTMLOptionElement).value)))
+      .toEqual(['indigo-cargo-jeans']);
+    await family.locator('[data-gallery-shirt]').selectOption(id);
+    await mkdir('.local/garment-onboarding/sweatshirts/rendered', { recursive: true });
+
+    for (const bottom of style.bottomIds) {
+      const kind = bottom === 'indigo-cargo-jeans' ? 'cargo' : 'cargo-jogger';
+      await page.locator('.panel-tabs [data-panel=combinations]').click();
+      const currentFamily = await openStyle(page, 'sweatshirts');
+      await currentFamily.locator(`[data-gallery-bottom][data-trouser-kind="${kind}"]`).selectOption(bottom);
+      const variant = currentFamily.locator(`[data-style="${kind === 'cargo' ? 'sweatshirt-cargo-denim' : 'sweatshirt-joggers'}"]`);
+      const key = `${id}--${bottom}`;
+      await expect(variant).toHaveAttribute('data-outfit-key', key);
+      await click(page, variant);
+      await page.locator('.panel-tabs [data-panel=preview]').click();
+      await expect(page.locator('.outfit-desk')).toHaveAttribute('data-mode', 'sweatshirt');
+      await expect(page.locator('#current-description')).toContainText('untucked');
+      await expect(page.locator('#selected-look [data-selected-piece]')).toHaveCount(2);
+      const preview = page.locator('#look-photo [data-template-key]');
+      await expect(preview).toHaveAttribute('data-template-family', `sweatshirt-${style.oversizedIds.includes(id) ? 'oversized' : 'relaxed'}-untucked`);
+      await expect(preview).toHaveAttribute('data-template-ready', 'true');
+      await expect(preview).toContainText('not exact owned fit');
+      const audit = await preview.evaluate(async element => {
+        const output = element.querySelector('canvas')!;
+        const data = output.getContext('2d')!.getImageData(0, 0, 600, 800).data;
+        const photo = element.getAttribute('data-template-photo')!;
+        const decode = async (path: string) => {
+          const image = new Image(); image.src = new URL(path, location.href).href; await image.decode();
+          const canvas = document.createElement('canvas'); canvas.width = 600; canvas.height = 800;
+          const ctx = canvas.getContext('2d')!; ctx.drawImage(image, 0, 0);
+          return ctx.getImageData(0, 0, 600, 800).data;
+        };
+        const source = await decode(photo);
+        const masks = await Promise.all(['top', 'bottom'].map(role => decode(photo.replace('.webp', `-${role}.png`))));
+        let changed = 0, outsideChanged = 0, unmasked = 0;
+        for (let offset = 0; offset < data.length; offset += 4) {
+          const inside = masks.some(mask => mask[offset] > 0);
+          const different = [0, 1, 2, 3].some(channel => data[offset + channel] !== source[offset + channel]);
+          if (!inside) { unmasked++; if (different) outsideChanged++; }
+          if (different) changed++;
+        }
+        return { changed, outsideChanged, unmasked, png: output.toDataURL('image/png').split(',')[1] };
+      });
+      expect(audit.outsideChanged).toBe(0);
+      expect(audit.unmasked).toBeGreaterThan(200000);
+      expect(audit.changed).toBeGreaterThan(20000);
+      await writeFile(`.local/garment-onboarding/sweatshirts/rendered/${key}.png`, Buffer.from(audit.png, 'base64'));
+
+      await page.getByRole('button', { name: 'All outfits', exact: true }).click();
+      await page.locator('#board-garment').selectOption(id);
+      await expect(page.locator('#board-grid [data-open-board]')).toHaveCount(5);
+      await expect(page.locator('#board-grid canvas')).toHaveCount(0);
+      await click(page, page.locator(`[data-open-board="${key}--untucked"]`));
+      await expect(page.locator('#board-detail [data-template-key]')).toHaveAttribute('data-template-ready', 'true');
+      await expect(page.locator('#board-variant')).toBeHidden();
+      const pending = page.waitForEvent('download');
+      await click(page, page.locator('#board-export'));
+      const request = JSON.parse(await readFile((await (await pending).path())!, 'utf8'));
+      expect(request.selection).toMatchObject({ garmentIds: [id, bottom], requestedHem: 'untucked', layerOrder: [id] });
+      expect(request.assessment.edition).toBe('valet-fashion-v26-sweatshirts');
+      expect(request.template).toMatchObject({ garmentIds: [id, bottom], hem: 'untucked', approximate: true, generatedImageFiles: 0 });
+      expect(request.template.sourceSHA256).toMatch(/^[a-f0-9]{64}$/);
+      expect(request.imageGeneration).toMatchObject({ personalRating: null, eligible: false, automaticGeneration: false, status: 'rate-first' });
+      for (const piece of request.selection.pieces) expect(piece.reference.url).toMatch(/outlined\/.+\.webp\?v=[a-f0-9]{12}$/);
+      await click(page, page.locator('#board-close'));
+      await page.getByRole('button', { name: 'Styles', exact: true }).click();
+    }
+    await bounds(page);
+  });
+}
+
+test('grey-oversized-sweatshirt onboarding keeps phone ratings, Saved, Compare and private handoff while excluding unsupported selections', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('./'); await enter(page);
+  await choosePieces(page, style.garmentIds[0], style.bottomIds[0]);
+  await page.locator('.panel-tabs [data-panel=preview]').click();
+  await expect(page.locator('#look-photo [data-template-key]')).toHaveAttribute('data-template-ready', 'true');
+  const key = `${style.garmentIds[0]}--${style.bottomIds[0]}`;
+  const rating = page.locator('#look-rating button.personal-rating');
+  await click(page, rating);
+  await page.locator('#personal-rating-dialog input[value="4"]').check();
+  await page.locator('#personal-rating-dialog').getByRole('button', { name: 'Save my rating', exact: true }).click();
+  await click(page, page.locator('#save-look'));
+  await page.reload(); await enter(page);
+  await page.locator('.panel-tabs [data-panel=preview]').click();
+  await expect(rating).toContainText('4/5');
+  await page.getByRole('button', { name: 'Compare', exact: true }).click();
+  await expect(page.locator('#compare-left optgroup[label=Sweatshirts] option')).toHaveCount(25);
+  await page.locator('#compare-left').selectOption(`${key}--untucked`);
+  await expect(page.locator('#compare-left-hem-label')).toBeHidden();
+  await expect(page.locator('#compare-left-result [data-board-piece]')).toHaveCount(2);
+  await openOptions(page); await page.locator('#export-data').click();
+  const pending = page.waitForEvent('download');
+  await page.locator('#download-preferences').click();
+  const handoff = JSON.parse(await readFile((await (await pending).path())!, 'utf8'));
+  expect(handoff.preferences.saved).toContainEqual({ topId: style.garmentIds[0], bottomId: style.bottomIds[0], id: key });
+  expect(handoff.privateTools.combinationRatings[key] ?? handoff.privateTools.ratings[key]).toBe(4);
+  expect(handoff.outfitChoices.filter((look: { mode: string }) => look.mode === 'sweatshirt')).toHaveLength(25);
+  expect(handoff.outfitChoices.find((look: { key: string }) => look.key === key).template.style).toBe('sweatshirt-oversized-untucked');
+  await page.keyboard.press('Escape');
+  await choosePieces(page, style.garmentIds[0], 'blue-jeans');
+  await page.locator('.panel-tabs [data-panel=preview]').click();
+  await expect(page.locator('#save-look')).toBeHidden();
+  await expect(page.locator('#selection-board canvas,#look-rating [data-fashion-score]')).toHaveCount(0);
+  expect(await page.evaluate(() => JSON.parse(localStorage.getItem('valet-wardrobe-v1')!).outfit))
+    .toMatchObject({ topId: style.garmentIds[0], bottomId: style.bottomIds[0] });
+  await bounds(page);
+});

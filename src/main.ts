@@ -101,7 +101,7 @@ for (const style of fashionDirections) {
       galleryBottoms[style.id][kind] = preferences.outfit.bottomId;
     }
   }
-  if (style.id !== 'hoodie-fever' && style.variants.some(variant => outfitTuck(fashionOutfit(variant, true)) !== null)) {
+  if (!['hoodie-fever', 'sweatshirts'].includes(style.id) && style.variants.some(variant => outfitTuck(fashionOutfit(variant, true)) !== null)) {
     galleryUntucked[style.id] = outfitTuck(preferences.outfit) === 'untucked'
       && style.variants.some(variant => galleryLook(style.id, variant).topId === preferences.outfit.topId
         && trouserKind(variant.outfit.bottomId) === trouserKind(preferences.outfit.bottomId));
@@ -133,13 +133,14 @@ function fashionVariantControls(style: FashionDirection): string {
     `<option value="${garment.id}"${galleryShirts[style.id] === garment.id ? ' selected' : ''}>${garment.name}${garment.texture === 'vertical-rib' ? ' (rib texture)' : ''}</option>`).join('')}</select></label>`;
   const outer = style.variants[0].outfit.outerId ? `<label><span>Open outer / fit</span><select data-gallery-outerwear="${style.id}" aria-label="${style.name} outer">${shacketOuters().map(garment => `<option value="${garment.id}"${galleryOuterwear[style.id] === garment.id ? ' selected' : ''}>${garment.name}</option>`).join('')}</select></label>` : '';
   return `<div class="gallery-trouser-options">${shirt}${outer}${kinds.map(kind =>
-    `<label><span>${kind === 'cargo-jogger' ? 'Baggy cargo joggers' : kind === 'cargo' ? 'Cargo trousers' : 'Plain denim'}</span><select data-gallery-bottom="${style.id}" data-trouser-kind="${kind}" aria-label="${style.name} ${kind === 'cargo-jogger' ? 'cargo jogger' : kind === 'cargo' ? 'cargo' : 'denim'} colour">${fashionTrouserColours(style, kind).map(garment =>
+    `<label><span>${kind === 'cargo-jogger' ? 'Baggy cargo joggers' : kind === 'cargo' ? style.id === 'sweatshirts' ? 'Cargo jeans' : 'Cargo trousers' : 'Plain denim'}</span><select data-gallery-bottom="${style.id}" data-trouser-kind="${kind}" aria-label="${style.name} ${kind === 'cargo-jogger' ? 'cargo jogger' : kind === 'cargo' ? 'cargo' : 'denim'} colour">${fashionTrouserColours(style, kind).map(garment =>
       `<option value="${garment.id}"${galleryBottoms[style.id][kind] === garment.id ? ' selected' : ''}>${garment.name}</option>`).join('')}</select></label>`).join('')}</div>`;
 }
 
 function fashionTuckControls(style: FashionDirection): string {
   if (style.id === 'autumn-shacket') return '<p class="shacket-layer-note">Inner tucked. Shacket open and untucked.</p>';
   if (style.id === 'hoodie-fever') return '<p class="shacket-layer-note">Hoodie untucked. Baggy cargo joggers only. No layers.</p>';
+  if (style.id === 'sweatshirts') return '<p class="shacket-layer-note">Sweatshirt untucked. Cargo joggers or cargo jeans. No added layers or plain straight-fit jeans.</p>';
   if (style.id === 'grunge') {
     return `<div class="gallery-tuck-options" role="group" aria-label="Skater fashion outer colour"><button data-gallery-outer="cloud-white" aria-pressed="${galleryOuter === 'cloud-white'}">White over lilac / denim</button><button data-gallery-outer="charcoal" aria-pressed="${galleryOuter === 'charcoal'}">Charcoal</button><button data-gallery-outer="light-olive" aria-pressed="${galleryOuter === 'light-olive'}">Olive green</button><button data-gallery-outer="warm-sand" aria-pressed="${galleryOuter === 'warm-sand'}">Warm sand</button><button data-gallery-outer="navy-blue" aria-pressed="${galleryOuter === 'navy-blue'}">Dusky blue</button>${onboardedEntries.filter(entry => entry.garment.model === 'short-sleeve').map(({ garment }) => `<button data-gallery-outer="owned-${garment.id}" aria-pressed="${galleryOuter === `owned-${garment.id}`}">${garment.name}</button>`).join('')}</div>`;
   }
@@ -172,6 +173,7 @@ function fashionFamily(style: FashionDirection): string {
   const hero = style.overviewOutfit ?? fashionOutfit(style.variants[0], false);
   const description = hero.outerId ? 'Open outer. Smooth crew-neck inner.'
     : outfitMode(hero) === 'hoodie' ? 'Oversized pullover hoodie. Untucked over baggy cargo joggers.'
+    : outfitMode(hero) === 'sweatshirt' ? 'Crew-neck sweatshirts. Cargo joggers or cargo jeans.'
     : outfitMode(hero) === 'layered' ? 'Half sleeves over full sleeves.'
     : outfitMode(hero) === 'long' ? style.id === 'texture' ? 'The buttoned Henley neckline.' : 'Full sleeves. Smooth or ribbed.'
     : 'Relaxed waffle half sleeves.';
@@ -215,7 +217,10 @@ app.innerHTML = `
             <div class="section-heading"><div><p class="eyebrow">THE ${wardrobe.length}-PIECE COLLECTION</p><h2 id="wardrobe-title">Your <em>wardrobe.</em></h2></div><span class="section-number">${String(wardrobe.length).padStart(2, '0')}</span></div>
             <label class="search"><span aria-hidden="true">&rarr;</span><input id="search" type="search" placeholder="Find a piece..." aria-label="Search wardrobe"></label>
             <div class="filters" role="group" aria-label="Filter garments"><button data-category="all" aria-pressed="true">All pieces <span>${wardrobe.length}</span></button><button data-category="top" aria-pressed="false">Tops <span>${topCount + outerwear.length}</span></button><button data-category="bottom" aria-pressed="false">Bottoms <span>${bottomCount}</span></button></div>
-            <div id="collection-types" class="collection-types" role="group" aria-label="Filter by garment type">${collectionTypeButtons()}</div>
+            <details id="collection-type-picker" class="collection-type-picker">
+              <summary>Garment types <span id="collection-type-label">All types</span></summary>
+              <div id="collection-types" class="collection-types" role="group" aria-label="Filter by garment type">${collectionTypeButtons()}</div>
+            </details>
             <p class="collection-status" id="collection-status" role="status">Choose pieces together. Select again to remove.</p>
             <div class="garment-grid" id="garments" role="region" aria-label="Scrollable clothing gallery" tabindex="0"></div>
             <p class="inventory-footer">ONLY WHAT YOU OWN. GENERATED PRODUCT IMAGES ARE APPROXIMATE.</p>
@@ -406,7 +411,7 @@ function renderGarments(resetScroll = false): void {
     const outerFacts = checked ? `<span>${checked.fit} fit / 100% cotton, owner-reported. ${checked.feel}. Single-pocket description; listing photos differ.</span>`
       : denim ? '<span>Oversized fit and 60% polyester / 40% cotton per listing; actual feel unknown. One chest pocket and an opposite lower patch pocket with a small stitched slit.</span>'
         : item.id === 'black-corduroy-shacket' ? '<span>Deep-black oversized corduroy, owner-confirmed. Colour-variant reference; collar, pockets and other construction unconfirmed.</span>' : '';
-    return `<button class="garment-card ${selected ? 'is-wearing' : ''}" data-garment="${item.id}" aria-pressed="${selected}" aria-label="Select ${item.name}"><span class="garment-art">${garmentPhoto(item.id)}<span class="garment-number">${String(index + 1).padStart(2, '0')}</span>${selected ? '<span class="selected-check">SELECTED</span>' : ''}</span><span class="garment-info"><strong>${item.name}</strong><span>${item.category === 'outerwear' ? `${checked ? 'Checked cotton' : denim ? 'Denim-look shacket' : 'Corduroy shacket'} / ${item.size ?? 'Size unknown'}` : item.category === 'top' ? `${item.model === 'hoodie' ? 'Oversized pullover hoodie' : item.model === 'short-sleeve' ? 'Oversized half sleeve' : item.texture === 'waffle' ? 'Waffle' : item.texture === 'vertical-rib' ? 'Vertical rib' : 'Long sleeve'} / ${item.size ?? 'Size unknown'}` : item.model === 'jeans' ? `${garmentCollectionType(item) === 'straight-fit-jeans' ? 'Straight fit denim' : 'Denim / cut unspecified'} / Size unknown` : item.model === 'cargo-jogger' ? 'Heavy-duty baggy cargo jogger / Size unknown' : 'Utility trouser / Size unknown'}</span>${outerFacts}</span></button>`;
+    return `<button class="garment-card ${selected ? 'is-wearing' : ''}" data-garment="${item.id}" aria-pressed="${selected}" aria-label="Select ${item.name}"><span class="garment-art">${garmentPhoto(item.id)}<span class="garment-number">${String(index + 1).padStart(2, '0')}</span>${selected ? '<span class="selected-check">SELECTED</span>' : ''}</span><span class="garment-info"><strong>${item.name}</strong><span>${item.category === 'outerwear' ? `${checked ? 'Checked cotton' : denim ? 'Denim-look shacket' : 'Corduroy shacket'} / ${item.size ?? 'Size unknown'}` : item.category === 'top' ? `${item.model === 'sweatshirt' ? 'Crew-neck sweatshirt' : item.model === 'hoodie' ? 'Oversized pullover hoodie' : item.model === 'short-sleeve' ? 'Oversized half sleeve' : item.texture === 'waffle' ? 'Waffle' : item.texture === 'vertical-rib' ? 'Vertical rib' : 'Long sleeve'} / ${item.size ?? 'Size unknown'}` : item.model === 'jeans' ? `${garmentCollectionType(item) === 'straight-fit-jeans' ? 'Straight fit denim' : 'Denim / cut unspecified'} / Size unknown` : item.model === 'cargo-jogger' ? 'Heavy-duty baggy cargo jogger / Size unknown' : 'Utility trouser / Size unknown'}</span>${item.model === 'sweatshirt' ? `<small>${item.detail}</small>` : outerFacts}</span></button>`;
   }).join('') : '<p class="empty-state">No pieces match. Try another search or filter.</p>';
   renderedGarments = next;
   gallery.scrollTop = scrollTop;
@@ -538,7 +543,7 @@ function renderUncataloguedSelection(): void {
   document.querySelector<HTMLElement>('#combination-empty')!.hidden = false;
   document.querySelector('#combination-empty-title')!.textContent = complete ? 'Not in the catalogue. Yet.' : count ? 'Add another piece.' : 'Start with a piece.';
   document.querySelector('#combination-empty-message')!.textContent = complete
-    ? unsupportedJoggers ? 'These cargo joggers currently support Hoodie Fever with an owned hoodie only, untucked and without layers. Other tops are outside the supported styles: no template or assessment is invented. Your selected pieces and older private outfits are preserved; export a request to propose another style.'
+    ? unsupportedJoggers ? 'These cargo joggers support Hoodie Fever or Sweatshirts, untucked and without layers. Other tops are outside the supported styles: no template or assessment is invented. Your selected pieces and older private outfits are preserved; export a request to propose another style.'
     : `This exact selection has no editorial preview. ${recipe ? 'Review the colour template and garment references, then rate the combination.' : 'No compatible colour template exists for these pieces.'} A compatible outfit can have an authored metadata-led score without a photograph. Export the selected pieces to request catalogue work. New AI images require a saved rating of 3/5 or higher; nothing is generated or uploaded here.`
     : 'Open Collection and choose the pieces you want together. Existing combinations will show their model image here.';
   document.querySelector<HTMLElement>('#export-combination')!.hidden = !complete;
@@ -568,7 +573,7 @@ function renderRecommendation(): void {
 
 function renderOutfit(): void {
   if (collectionSelection === undefined && !hasOutfitArtwork(preferences.outfit) && !preferences.outfit.outerId
-    && outfitMode(preferences.outfit) !== 'hoodie' && preferences.outfit.bottomId !== cargoDenim.id) {
+    && !['hoodie', 'sweatshirt'].includes(outfitMode(preferences.outfit)) && preferences.outfit.bottomId !== cargoDenim.id) {
     collectionSelection = ownedPieces(preferences.outfit);
     requestedLook = preferences.outfit;
   }
@@ -594,6 +599,7 @@ function renderOutfit(): void {
   document.querySelector('#look-rating')!.innerHTML = scores(look, true);
   document.querySelector('#current-description')!.textContent = look.outerId ? 'Smooth crew tucked. Outer open and untucked.'
     : mode === 'hoodie' ? 'Oversized pullover hoodie, untucked. Baggy cargo joggers. No layers.'
+    : mode === 'sweatshirt' ? 'Crew sweatshirt, untucked. Cargo joggers or cargo jeans. No layers.'
     : mode === 'layered' ? 'Half sleeve over full sleeve.'
     : outfitUsesReference(look) ? outfitLabel(look) : `${outfitTuck(look) === 'untucked' ? 'Untucked' : 'Tucked'}. Effortlessly yours.`;
   document.querySelector<HTMLElement>('.outfit-desk')!.dataset.bottom = look.bottomId;
@@ -601,12 +607,13 @@ function renderOutfit(): void {
   document.querySelector<HTMLElement>('.outfit-desk')!.dataset.stylingStatus = look.status;
   document.querySelector('#look-mode')!.textContent = look.outerId ? 'AUTUMN SHACKET / THREE OWNED PIECES'
     : mode === 'hoodie' ? 'HOODIE FEVER / TWO OWNED PIECES'
+    : mode === 'sweatshirt' ? 'SWEATSHIRTS / TWO OWNED PIECES'
     : withdrawn ? 'HISTORICAL REFERENCE / OWNERSHIP WITHDRAWN' : ownedShort ? 'OWNED HALF SLEEVE / AI EDITORIAL' : look.status === 'recommended' ? 'COLOUR-REVIEWED / ONE OWNED TOP'
     : look.status === 'held' ? 'MANUAL SELECTION / NOT A STYLIST PICK' : mode === 'layered' ? 'YOUR PRIMARY STYLE / TWO-TOP LAYERING' : 'SHORT-SLEEVE REFERENCE';
   document.querySelector('#look-disclosure')!.textContent = withdrawn ? 'HISTORICAL REFERENCE / OWNERSHIP WITHDRAWN.'
     : outfitUsesReference(look) ? 'HISTORICAL COLOUR STUDY / NOT CONFIRMED INVENTORY.'
       : 'FICTIONAL EDITORIAL / NOT EXACT FABRIC OR FIT.';
-  const recipe = (look.outerId || mode === 'hoodie' || look.bottomId === cargoDenim.id)
+  const recipe = (look.outerId || mode === 'hoodie' || mode === 'sweatshirt' || look.bottomId === cargoDenim.id)
     && !hasOutfitArtwork(look) ? boardForOutfit(look) : undefined;
   document.querySelector('#look-photo')!.innerHTML = recipe ? outfitQuickLook(recipe)
     : photograph(outfitCoverImage(look),
@@ -725,7 +732,7 @@ function renderSaved(): void {
   document.querySelector<HTMLButtonElement>('#export-looks')!.disabled = preferences.saved.length === 0;
   document.querySelector('#saved-grid')!.innerHTML = preferences.saved.length ? [...groups.entries()].map(([key, variants]) => {
     const look = variants.find(variant => variant.id === savedVariants.get(key)) ?? variants[0];
-    const recipe = look.outerId || outfitMode(look) === 'hoodie' ? boardForOutfit(look) : undefined;
+    const recipe = look.outerId || ['hoodie', 'sweatshirt'].includes(outfitMode(look)) ? boardForOutfit(look) : undefined;
     const picture = hasOutfitArtwork(look) ? photograph(outfitImage(look), outfitLabel(look), 'loading="lazy"')
       : recipe ? outfitBoard(recipe, id => tools?.photoFor(id), true) : '<span class="style-preview-pending">Editorial preview not created</span>';
     return `<article class="saved-card" data-outfit-key="${look.id}" data-saved-combination="${key}"><div class="saved-art">${picture}</div>${variants.length > 1 ? `<label class="saved-variant">Saved styling variant<select data-saved-variant="${key}" aria-label="Saved styling variant">${variants.map(variant => `<option value="${variant.id}"${variant.id === look.id ? ' selected' : ''}>${outfitTuck(variant) ?? 'Layered'} styling</option>`).join('')}</select></label>` : ''}<div class="saved-actions"><h3>${describeOutfit(look).title}</h3><button class="secondary-button" data-wear-saved="${look.id}" aria-label="Use this outfit" title="Use this outfit"><span class="saved-use-label">Use this outfit</span><span aria-hidden="true">&rarr;</span></button><button class="remove-button" data-remove="${look.id}" aria-label="Remove ${describeOutfit(look).title} and its saved variants from saved outfits">&times;</button></div></article>`;
@@ -778,12 +785,14 @@ app.addEventListener('click', (event) => {
     collectionType = 'all';
     document.querySelectorAll<HTMLButtonElement>('[data-category]').forEach((filter) => filter.setAttribute('aria-pressed', String(filter.dataset.category === category)));
     document.querySelector('#collection-types')!.innerHTML = collectionTypeButtons();
+    document.querySelector('#collection-type-label')!.textContent = 'All types';
     renderGarments(true);
   }
   if (button.dataset.collectionType) {
     const type = collectionTypes.find(type => type.id === button.dataset.collectionType);
     if (button.dataset.collectionType !== 'all' && !type) throw new Error('Choose an existing garment type.');
     collectionType = type?.id ?? 'all';
+    document.querySelector('#collection-type-label')!.textContent = type?.label ?? 'All types';
     document.querySelectorAll<HTMLButtonElement>('[data-collection-type]').forEach(filter =>
       filter.setAttribute('aria-pressed', String(filter.dataset.collectionType === collectionType)));
     renderGarments(true);
@@ -1052,6 +1061,7 @@ function exportCombinationRequest(recipe: OutfitBoardRecipe | undefined, status:
     const policy = imageGenerationPolicy(recipe);
     const request = { ...base, imageGeneration: policy,
       template: recipe && !recipe.images ? { kind: 'masked-photographic-colour-preview', sourcePhoto: photoTemplateFor(recipe).photo,
+        sourceSHA256: photoTemplateFor(recipe).sha256, masks: photoTemplateFor(recipe).masks, limits: photoTemplateFor(recipe).limits,
         style: photoTemplateFor(recipe).family, garmentIds: recipe.garmentIds,
         hem: recipe.hem, approximate: true, generatedImageFiles: 0 } : null,
       preview: recipe ? { kind: recipe.images ? 'existing-ai-editorial' : 'masked-photographic-colour-preview',

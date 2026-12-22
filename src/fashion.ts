@@ -1,4 +1,4 @@
-import { getGarment, hoodieBottoms, hoodieTops, outfitMode, outfitUsesReference, shacketInners, shacketOuters, validOutfit, wardrobe, type Outfit } from './wardrobe';
+import { getGarment, hoodieBottoms, hoodieTops, outfitMode, outfitUsesReference, shacketInners, shacketOuters, sweatshirtBottoms, sweatshirtTops, validOutfit, wardrobe, type Outfit } from './wardrobe';
 import hoodieStyle from './hoodie-style.json' with { type: 'json' };
 
 export type GalleryOuter = 'charcoal' | 'light-olive' | 'cloud-white' | 'warm-sand' | 'navy-blue' | `owned-${string}`;
@@ -29,6 +29,7 @@ function shirtsFor(outfit: Outfit) {
   if (outfit.outerId) return shacketInners();
   const top = getGarment(outfit.topId);
   if (top.model === 'hoodie') return hoodieTops();
+  if (top.model === 'sweatshirt') return sweatshirtTops();
   return wardrobe.filter(garment => garment.category === 'top' && garment.model === top.model
     && (outfit.layered || top.model !== 'long-sleeve'
       || (garment.neckline ?? 'crew') === (top.neckline ?? 'crew')));
@@ -40,6 +41,7 @@ export function fashionShirts(style: FashionDirection) {
 
 export function fashionTrouserColours(style: FashionDirection, kind: TrouserKind) {
   return style.id === hoodieStyle.styleId ? hoodieBottoms().filter(bottom => bottom.model === kind)
+    : style.id === 'sweatshirts' ? sweatshirtBottoms().filter(bottom => bottom.model === kind)
     : kind === 'cargo-jogger' ? [] : trouserColours(kind);
 }
 
@@ -82,7 +84,7 @@ export const fashionDirections: FashionDirection[] = [
       { id: 'cargo-joggers', name: 'Cargo jogger variant',
         owned: hoodieBottoms().length > 0,
         note: hoodieBottoms().length > 0
-          ? 'Thick everyday fabric, not military or tactical styling. The owned baggy cargo joggers are currently scoped to Hoodie Fever only. This half-sleeve style has no supported jogger template or assessment.'
+          ? 'Thick everyday fabric, not military or tactical styling. The owned baggy cargo joggers are scoped to Hoodie Fever and Sweatshirts. This half-sleeve style has no supported jogger template or assessment.'
           : 'Thick everyday fabric, not military or tactical styling. No owned pair, colour or garment reference has been supplied yet.' },
     ] },
   ...shacketOuters().slice(0, 1).map(outer => ({
@@ -105,6 +107,16 @@ export const fashionDirections: FashionDirection[] = [
       { id: 'hoodie-cargo', name: 'Cargo jogger variant', outfit: { topId: top.id, bottomId: hoodieBottoms()[0].id } },
     ],
   })),
+  ...sweatshirtTops().slice(0, 1).map(top => ({
+    id: 'sweatshirts', name: 'Sweatshirts',
+    note: 'One crew-neck sweatshirt, untucked over owned cargo joggers or cargo jeans. Grey and black share an oversized drop-shoulder construction with rib cuffs and hem; “heavy fleece” is a listing description, not verified fibre or weight. Olive, mocha bisque and pink clay use the separate supplied crew construction. No plain straight-fit jeans, straight cargo trousers, tucked hems or added layers in this edit. Size, fibre, dimensions and personal fit remain unknown. Reused photographs are labelled construction and colour approximations, not new dedicated outfit editorials.',
+    overviewOutfit: { topId: top.id, bottomId: 'black-cargo-joggers' },
+    overviewArt: { name: 'styles/sweatshirts-courtyard', alt: 'Sweatshirts reusable family preview: a fictional adult Indian male in a terracotta courtyard playfully tossing an orange above one hand, wearing an oversized grey crew-neck sweatshirt and black cargo joggers. Full face and shoes visible. Generated style approximation; orange and shoes are props, not inventory or a dedicated exact-outfit editorial.' },
+    variants: [
+      { id: 'sweatshirt-joggers', name: 'Cargo jogger variant', outfit: { topId: top.id, bottomId: 'black-cargo-joggers' } },
+      { id: 'sweatshirt-cargo-denim', name: 'Cargo jeans variant', outfit: { topId: top.id, bottomId: 'indigo-cargo-jeans' } },
+    ],
+  })),
 ];
 
 export function fashionOutfit(variant: FashionVariant, untucked: boolean, outer: GalleryOuter = 'charcoal', bottomId = variant.outfit.bottomId, shirtId?: string): Outfit {
@@ -115,6 +127,10 @@ export function fashionOutfit(variant: FashionVariant, untucked: boolean, outer:
     throw new Error('Choose an owned shirt in the card\'s sleeve type and neckline.');
   }
   const outfit = { ...variant.outfit, topId: shirtId ?? variant.outfit.topId, bottomId };
+  if (getGarment(outfit.topId).model === 'sweatshirt') {
+    if (!validOutfit(outfit)) throw new Error('Choose an owned sweatshirt with scoped cargo joggers or cargo jeans, untucked without layers.');
+    return outfit;
+  }
   if (getGarment(outfit.topId).model === 'hoodie') {
     if (!validOutfit(outfit)) throw new Error('Choose an owned hoodie and supported baggy cargo joggers for Hoodie Fever.');
     return outfit;

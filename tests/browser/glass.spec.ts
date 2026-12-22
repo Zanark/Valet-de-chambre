@@ -655,15 +655,24 @@ test('light display headings and logos share readable shadows without changing o
   for (const element of await statistics.all()) expect(await element.evaluate(node => getComputedStyle(node).textShadow)).toBe('none');
 });
 
-test('Collection disclaimer stays readable in a compact footer on desktop and phone', async ({ page }) => {
+test('Collection disclaimer retains smaller left-aligned text with doubled padding on desktop and phone', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('./');
   await enter(page);
-  for (const width of [1440, 390]) {
+  for (const width of [1440, 754, 390, 320]) {
     await page.setViewportSize({ width, height: 900 });
     for (const theme of ['light', 'dark'] as const) {
       await setTheme(page, theme);
       const footer = page.locator('.inventory-footer');
+      const publishedSpacing = await page.addStyleTag({ content: `
+        #app.editorial-ui .workspace > .wardrobe { gap: var(--editorial-gap); padding-bottom: var(--editorial-gutter); }
+        #app.editorial-ui .inventory-footer { padding: 0; font-size: 11px; line-height: 1.65; letter-spacing: .12em; }
+      ` });
+      const previousHeight = await footer.evaluate(element => {
+        const panel = element.closest('.wardrobe')!;
+        return panel.getBoundingClientRect().bottom - panel.querySelector('#garments')!.getBoundingClientRect().bottom;
+      });
+      await publishedSpacing.evaluate(element => element.parentNode!.removeChild(element));
       await footer.scrollIntoViewIfNeeded();
       await expect(footer).toHaveText('ONLY WHAT YOU OWN. GENERATED PRODUCT IMAGES ARE APPROXIMATE.');
       const measures = await footer.evaluate(element => {
@@ -671,13 +680,20 @@ test('Collection disclaimer stays readable in a compact footer on desktop and ph
         const footerBox = element.getBoundingClientRect();
         const panelBox = panel.getBoundingClientRect();
         const garments = panel.querySelector('#garments')!.getBoundingClientRect();
+        const style = getComputedStyle(element);
         return { height: footerBox.height, bottom: panelBox.bottom - footerBox.bottom,
-          total: panelBox.bottom - garments.bottom, font: parseFloat(getComputedStyle(element).fontSize) };
+          total: panelBox.bottom - garments.bottom, font: parseFloat(style.fontSize),
+          align: style.textAlign, padding: [style.paddingTop, style.paddingRight, style.paddingBottom, style.paddingLeft] };
       });
-      expect(measures.font).toBeGreaterThanOrEqual(11);
-      expect(measures.bottom).toBeLessThanOrEqual(9);
+      expect(measures.font).toBeGreaterThanOrEqual(9);
+      expect(measures.font).toBeLessThanOrEqual(10);
+      expect(measures.align).toBe('left');
+      expect(measures.padding).toEqual(['4px', '16px', '4px', '16px']);
+      expect(measures.bottom).toBeLessThanOrEqual(5);
       expect(measures.height).toBeLessThanOrEqual(47);
-      expect(measures.total).toBeLessThanOrEqual(width === 1440 ? 70 : 76);
+      // The owner subsequently doubled text padding (+4px) and restored the panel gap (+9px).
+      expect(measures.total).toBeLessThanOrEqual(previousHeight / 2 + 13);
+      console.info(JSON.stringify({ width, theme, previousFooter: previousHeight, compactFooter: measures.total }));
     }
   }
 });

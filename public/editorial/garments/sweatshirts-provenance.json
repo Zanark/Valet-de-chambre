@@ -1,0 +1,139 @@
+{
+  "requestStartedAt": "2026-12-22T06:26:10.069Z",
+  "garments": [
+    {
+      "id": "grey-oversized-sweatshirt",
+      "path": "grey-oversized-sweatshirt.webp",
+      "sha256": "e65d2b0cede2836fc38e2ce1b0d05cf3049592065f1a7a85bded1d60474db35b",
+      "master": "grey-product.png",
+      "masterSHA256": "1b5249367fa43cd46088389af3d307ea73292279857825880b32140e7418a225",
+      "method": "Text-conditioned generated realistic product approximation; manually grounded in supplied listing views, not reference-image conditioned or actual-owned photography.",
+      "colour": "#999796",
+      "opaqueSHA256": "c6baa6cfed4e04b85521e7839764a33e4cf17288765537b1ea1ecbae641de68b",
+      "opaqueSourceSHA256": "c6baa6cfed4e04b85521e7839764a33e4cf17288765537b1ea1ecbae641de68b"
+    },
+    {
+      "id": "black-oversized-sweatshirt",
+      "path": "black-oversized-sweatshirt.webp",
+      "sha256": "36b9e9060bd1780519777f9ce5931c96c9b761201ba4f06662aaceba48c49356",
+      "master": "grey-product.png",
+      "masterSHA256": "1b5249367fa43cd46088389af3d307ea73292279857825880b32140e7418a225",
+      "method": "Local colour-only derivative of generated same-construction product; not a new generation.",
+      "colour": "#202022",
+      "opaqueSHA256": "a3cd14aad78a487030c5f3f44a21be6c1e7d140d0c5594a0443c1cf146bcece0",
+      "opaqueSourceSHA256": "a3cd14aad78a487030c5f3f44a21be6c1e7d140d0c5594a0443c1cf146bcece0"
+    },
+    {
+      "id": "olive-sweatshirt",
+      "path": "olive-sweatshirt.webp",
+      "sha256": "83226e469286f9d5282e27b83c6b6370e3ec6f43ae5063f269debe82bc89e602",
+      "master": "olive-product.png",
+      "masterSHA256": "49977f46246c52dd54088126ce270faf52ed384c6d2f2b8b1f0136c675ea8122",
+      "method": "Text-conditioned generated realistic product approximation; manually grounded in supplied listing views, not reference-image conditioned or actual-owned photography.",
+      "colour": "#535945",
+      "opaqueSHA256": "cd0ab18db5fe5ed8685316f8a6a7f23e830497f5d55e3578809ab7b64d80bb48",
+      "opaqueSourceSHA256": "cd0ab18db5fe5ed8685316f8a6a7f23e830497f5d55e3578809ab7b64d80bb48"
+    },
+    {
+      "id": "mocha-bisque-sweatshirt",
+      "path": "mocha-bisque-sweatshirt.webp",
+      "sha256": "bf9fb5ee2562089ffa68ff20e4d7d42d247753e1d5a179c83f3be0fa5589f678",
+      "master": "olive-product.png",
+      "masterSHA256": "49977f46246c52dd54088126ce270faf52ed384c6d2f2b8b1f0136c675ea8122",
+      "method": "Local colour-only derivative of generated same-construction product; not a new generation.",
+      "colour": "#79503d",
+      "opaqueSHA256": "82ecfae2261df9fbd0d3a0c3fd4387ca25b37cbf4beeb6ea0f53688b1e8d67ed",
+      "opaqueSourceSHA256": "82ecfae2261df9fbd0d3a0c3fd4387ca25b37cbf4beeb6ea0f53688b1e8d67ed"
+    },
+    {
+      "id": "pink-clay-sweatshirt",
+      "path": "pink-clay-sweatshirt.webp",
+      "sha256": "f621deca31596fb2319dc308c9b403c680f6663df5b6382b13d797154cd77c2c",
+      "master": "olive-product.png",
+      "masterSHA256": "49977f46246c52dd54088126ce270faf52ed384c6d2f2b8b1f0136c675ea8122",
+      "method": "Local colour-only derivative of generated same-construction product; not a new generation.",
+      "colour": "#c4aaa6",
+      "opaqueSHA256": "b230bc2a5b10d24dd0535525a83f42c3746b2b2254f9364eb383ea72efeda8a7",
+      "opaqueSourceSHA256": "b230bc2a5b10d24dd0535525a83f42c3746b2b2254f9364eb383ea72efeda8a7"
+    }
+  ],
+  "bases": [
+    {
+      "key": "sweatshirt-oversized-cargo-jogger",
+      "master": "courtyard.png",
+      "masterSHA256": "baf41917f31d8bf1e7dfe62011b42fd7f30e8787f654e5ffb3c00cb1b116a60f",
+      "photo": "editorial/sweatshirt-templates/oversized-cargo-jogger.webp",
+      "sha256": "0f365aa6d8bbb7a6b4e593083edd01bffd8203d8006e1ded769eddd4fcfd3e18",
+      "masks": {
+        "top": {
+          "path": "editorial/sweatshirt-templates/oversized-cargo-jogger-top.png",
+          "sha256": "1aac36f3930099f5986ec5c2b127b02183d9478fa29d7e5a3fdac1d13cb06046"
+        },
+        "bottom": {
+          "path": "editorial/sweatshirt-templates/oversized-cargo-jogger-bottom.png",
+          "sha256": "9a4a78baaafe80a9bf4b9c3b9e6797791977cde4e461e7bd97ab1106f678f061"
+        }
+      },
+      "method": "New text-conditioned reusable style/construction base, not an exact-outfit editorial; independent native master. Full frame downsampled without cropping; lossless base. Future variants recolour garment masks only."
+    },
+    {
+      "key": "sweatshirt-relaxed-cargo-denim",
+      "master": "conservatory.png",
+      "masterSHA256": "692919d97ccc261a62b3994d21e5c55f2693ff095e12764fb2c98e8d8a407a9c",
+      "photo": "editorial/sweatshirt-templates/relaxed-cargo-denim.webp",
+      "sha256": "07dbb82fea6df2b9fb234ee8b540da81d4fcb2e16f1b9940559b51c85ba51328",
+      "masks": {
+        "top": {
+          "path": "editorial/sweatshirt-templates/relaxed-cargo-denim-top.png",
+          "sha256": "05014a973fcb7db45b4e527f887a99c3f2e184513708cade086d62c0d1610249"
+        },
+        "bottom": {
+          "path": "editorial/sweatshirt-templates/relaxed-cargo-denim-bottom.png",
+          "sha256": "7cea3b2c930d4894ce8beabd7021ee2f21e0c32f59e5102744ec4fcacce422d7"
+        }
+      },
+      "method": "New text-conditioned reusable style/construction base, not an exact-outfit editorial; independent native master. Full frame downsampled without cropping; lossless base. Future variants recolour garment masks only."
+    },
+    {
+      "key": "sweatshirt-oversized-cargo-denim",
+      "master": "gallery.png",
+      "masterSHA256": "3212b126701d4b8acd8d629533304fae066ded9062c79456b2daea75a946adc7",
+      "photo": "editorial/sweatshirt-templates/oversized-cargo-denim.webp",
+      "sha256": "c5abd9769891821edc00caab53caef11ea9d2fe49fbbaefebbbce39adc0a6a01",
+      "masks": {
+        "top": {
+          "path": "editorial/sweatshirt-templates/oversized-cargo-denim-top.png",
+          "sha256": "83c97dcb50c0ab6bb646d9fd34a8a1af415fba101ba5aca74c0d1762be43c102"
+        },
+        "bottom": {
+          "path": "editorial/sweatshirt-templates/oversized-cargo-denim-bottom.png",
+          "sha256": "de0d7d6e75d58453e315f291c249d5b6fff22c00fe7f10a390e01b236ba7e744"
+        }
+      },
+      "method": "New text-conditioned reusable style/construction base, not an exact-outfit editorial; independent native master. Full frame downsampled without cropping; lossless base. Future variants recolour garment masks only."
+    },
+    {
+      "key": "sweatshirt-relaxed-cargo-jogger",
+      "master": "loft.png",
+      "masterSHA256": "b933744fc5b1684a7628f14f903e88d556e8ad99f3664184bc143c413a981c06",
+      "photo": "editorial/sweatshirt-templates/relaxed-cargo-jogger.webp",
+      "sha256": "801bad56e25c80509c875b8c24f78cf28ac0863b7a0343ea0a91819fd15d3cbc",
+      "masks": {
+        "top": {
+          "path": "editorial/sweatshirt-templates/relaxed-cargo-jogger-top.png",
+          "sha256": "4c08a71023975edf733b5131861038d8591970738ee65b9291bdc6d5cb19ba38"
+        },
+        "bottom": {
+          "path": "editorial/sweatshirt-templates/relaxed-cargo-jogger-bottom.png",
+          "sha256": "a00ba7c1b587365190887485d49e3d839e89cf1aa88095004553f0d5ffbf1496"
+        }
+      },
+      "method": "New text-conditioned reusable style/construction base, not an exact-outfit editorial; independent native master. Full frame downsampled without cropping; lossless base. Future variants recolour garment masks only."
+    }
+  ],
+  "familyThumbnail": {
+    "path": "editorial/styles/sweatshirts-courtyard.webp",
+    "sha256": "b029db7fec2ccbdbbb72e7613ed41af8a71da1f40d9429ca1995d365231b4e66"
+  },
+  "limits": "Generated approximations, not actual-owned product photos, fibre verification, body scan or fit prediction. Two product generation calls, three colour-only derivatives, four reusable family/construction photographic bases, zero dedicated exact-outfit editorials. No private listing images uploaded; source master briefs manually grounded in inspected supplied views."
+}

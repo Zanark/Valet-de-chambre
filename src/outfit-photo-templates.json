@@ -258,5 +258,45 @@
       "outer": "editorial/template-masks/shacket-checks-cargo-outer.png"
     },
     "limits": "Reused navy corduroy autumn photograph. Source-specific garment mask interprets checked palettes while retaining photographic folds, corduroy texture, two base chest pockets, oversized cut and pose. Check scale, alignment, pocket construction, cotton weave and regular-fit clearance are NOT reproduced. Inner tucked, outer open and untucked. Complete face, hands, shoes and all unmasked pixels remain unchanged. Actual garment-only products and owner facts are separate. A reused preview, not a new dedicated editorial or personal fit."
+  },
+  "sweatshirt-oversized-cargo-jogger": {
+    "family": "sweatshirt-oversized-untucked",
+    "photo": "editorial/sweatshirt-templates/oversized-cargo-jogger.webp",
+    "sha256": "0f365aa6d8bbb7a6b4e593083edd01bffd8203d8006e1ded769eddd4fcfd3e18",
+    "masks": {
+      "top": "editorial/sweatshirt-templates/oversized-cargo-jogger-top.png",
+      "bottom": "editorial/sweatshirt-templates/oversized-cargo-jogger-bottom.png"
+    },
+    "limits": "REUSABLE SWEATSHIRT CONSTRUCTION PREVIEW / Base cut, knit, pocket placement and leg width remain approximate, not exact owned fit. Unmasked pixels unchanged."
+  },
+  "sweatshirt-relaxed-cargo-denim": {
+    "family": "sweatshirt-relaxed-untucked",
+    "photo": "editorial/sweatshirt-templates/relaxed-cargo-denim.webp",
+    "sha256": "07dbb82fea6df2b9fb234ee8b540da81d4fcb2e16f1b9940559b51c85ba51328",
+    "masks": {
+      "top": "editorial/sweatshirt-templates/relaxed-cargo-denim-top.png",
+      "bottom": "editorial/sweatshirt-templates/relaxed-cargo-denim-bottom.png"
+    },
+    "limits": "REUSABLE SWEATSHIRT CONSTRUCTION PREVIEW / Base cut, knit, pocket placement and leg width remain approximate, not exact owned fit. Unmasked pixels unchanged."
+  },
+  "sweatshirt-oversized-cargo-denim": {
+    "family": "sweatshirt-oversized-untucked",
+    "photo": "editorial/sweatshirt-templates/oversized-cargo-denim.webp",
+    "sha256": "c5abd9769891821edc00caab53caef11ea9d2fe49fbbaefebbbce39adc0a6a01",
+    "masks": {
+      "top": "editorial/sweatshirt-templates/oversized-cargo-denim-top.png",
+      "bottom": "editorial/sweatshirt-templates/oversized-cargo-denim-bottom.png"
+    },
+    "limits": "REUSABLE SWEATSHIRT CONSTRUCTION PREVIEW / Base cut, knit, pocket placement and leg width remain approximate, not exact owned fit. Unmasked pixels unchanged."
+  },
+  "sweatshirt-relaxed-cargo-jogger": {
+    "family": "sweatshirt-relaxed-untucked",
+    "photo": "editorial/sweatshirt-templates/relaxed-cargo-jogger.webp",
+    "sha256": "801bad56e25c80509c875b8c24f78cf28ac0863b7a0343ea0a91819fd15d3cbc",
+    "masks": {
+      "top": "editorial/sweatshirt-templates/relaxed-cargo-jogger-top.png",
+      "bottom": "editorial/sweatshirt-templates/relaxed-cargo-jogger-bottom.png"
+    },
+    "limits": "REUSABLE SWEATSHIRT CONSTRUCTION PREVIEW / Base cut, knit, pocket placement and leg width remain approximate, not exact owned fit. Unmasked pixels unchanged."
   }
 }

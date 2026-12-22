@@ -2,6 +2,34 @@
 
 **A small engineering book about a photographic wardrobe on a static foundation.**
 
+Chapter1/S139 uses five owned sweatshirts to separate garment construction,
+permitted recipes and reusable photographic coverage. Its worked five-by-five
+join gives25 untucked identities without admitting ordinary jeans or layers.
+A changed-condition retry and explained mask question show why unchanged
+outside-mask pixels cannot prove a semantically correct garment mask.
+The source update preserves frozen editions; combined release remains separate.
+
+Chapter4/S138 follows optional INR amounts and product links into the private
+snapshot. A worked ten-plus-twenty-paise example distinguishes unknown from
+zero, live ownership from historical tags and recorded totals from valuation.
+The failed-save retry explains drafts, unreadable state and revision conflicts;
+both private exports preserve legacy records/photos. Focused finance checks
+pass, as does the later affected production inventory/export scope; final
+source publication remains separate.
+
+Chapter5/S140 follows darker light-theme display shadows and a gallery-first
+Collection: an initial half-height footer, initially collapsed garment
+types, a compact header and growing gallery. The later explicit correction
+first adds smaller centered text, then restores left alignment with double
+padding and roomier header spacing after the owner rejects over-compaction.
+The Garment types label becomes24px, twice its earlier size. It explains the actual `:is`
+ID-specificity trap and why a historical comparison must restore the original
+font as well as spacing. Four-width/two-theme checks and bounded native review
+pass. The final request increases spacing1.5x while reducing supporting title/
+count fonts to protect gallery space; actual narrow-heading diagnosis fixes
+wrapping rather than raising the height limit. Publication and frozen-edition
+review remain separate.
+
 Chapter5/S137 follows the43rd item: a deep-black oversized corduroy shacket
 without new photographs. Its worked184-plus-eight cargo join preserves old
 judgments while qualifying48 new exact layers. Source-specific outer masks,

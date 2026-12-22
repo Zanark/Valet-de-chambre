@@ -649,7 +649,28 @@
       "issue": "https://github.com/Zanark/Valet-de-chambre/issues/94",
       "number": 94,
       "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhTwHGk",
-      "bodyHash": "1b29b2a5ad51b56be5427e68a87fbd31391fc0344ac38dce28ccce67dadf21f1",
+      "bodyHash": "e4983d729262edad1d6485fce5cbd1377f88efd43adb12a4dd0fa6393a85f0c5",
+      "status": "Done"
+    },
+    "98_LIGHT_SHADOWS_AND_COLLECTION_FOOTER.todo": {
+      "issue": "https://github.com/Zanark/Valet-de-chambre/issues/95",
+      "number": 95,
+      "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhTwc7U",
+      "bodyHash": "fcb119a4e8b7bf8b3745eaa429cf9d3db214015d6c649c2d4151ab83fb724f2d",
+      "status": "In Progress"
+    },
+    "96_PRIVATE_GARMENT_SPENDING.todo": {
+      "issue": "https://github.com/Zanark/Valet-de-chambre/issues/96",
+      "number": 96,
+      "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhTwu80",
+      "bodyHash": "4cd187544c87e2117efb06b7841a5d875441cbbe1a4dab143ae9f26443c47ce6",
+      "status": "Done"
+    },
+    "97_SWEATSHIRTS.todo": {
+      "issue": "https://github.com/Zanark/Valet-de-chambre/issues/97",
+      "number": 97,
+      "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhTxvBk",
+      "bodyHash": "27eb3f9d0880858a007f90601967875f44b84b3f07016c7fa58afde101be68e8",
       "status": "In Progress"
     }
   },

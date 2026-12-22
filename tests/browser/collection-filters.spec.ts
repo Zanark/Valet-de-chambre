@@ -9,6 +9,25 @@ for (const viewport of [{ width: 1440, height: 1100 }, { width: 390, height: 844
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto('./'); await enter(page);
     await page.locator('.panel-tabs [data-panel=wardrobe]').click();
+    const picker = page.locator('#collection-type-picker');
+    await expect(picker).not.toHaveAttribute('open');
+    const collapsedHeader = await page.locator('.wardrobe').evaluate(panel =>
+      panel.querySelector('#garments')!.getBoundingClientRect().top - panel.getBoundingClientRect().top);
+    expect(collapsedHeader).toBeLessThanOrEqual(420);
+    expect(await picker.locator('summary').evaluate(element => getComputedStyle(element).fontSize)).toBe('24px');
+    expect(await page.locator('.wardrobe').evaluate(element => parseFloat(getComputedStyle(element).rowGap))).toBeGreaterThanOrEqual(12);
+    const status = await page.locator('#collection-status').evaluate(element => {
+      const style = getComputedStyle(element);
+      return { align: style.textAlign, padding: [style.paddingTop, style.paddingRight, style.paddingBottom, style.paddingLeft] };
+    });
+    expect(status).toEqual({ align: 'left', padding: ['6px', '24px', '6px', '24px'] });
+    expect(await page.locator('#garments').evaluate(element => element.clientHeight)).toBeGreaterThanOrEqual(260);
+    await picker.locator('summary').focus();
+    await page.keyboard.press('Enter');
+    await expect(picker).toHaveAttribute('open', '');
+    const expandedHeader = await page.locator('.wardrobe').evaluate(panel =>
+      panel.querySelector('#garments')!.getBoundingClientRect().top - panel.getBoundingClientRect().top);
+    expect(expandedHeader - collapsedHeader).toBeGreaterThan(80);
     const buttons = page.locator('#collection-types button');
     const cards = page.locator('#garments [data-garment]');
     const selection = await page.locator('[data-selected-piece]').evaluateAll(nodes => nodes.map(node => node.getAttribute('data-selected-piece')));
@@ -36,11 +55,19 @@ for (const viewport of [{ width: 1440, height: 1100 }, { width: 390, height: 844
     const henley = page.locator('[data-collection-type=henley]');
     await henley.focus(); await page.keyboard.press('Enter');
     await expect(henley).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.locator('#collection-type-label')).toHaveText('Henley');
+    await picker.locator('summary').click();
+    await expect(picker).not.toHaveAttribute('open');
+    await expect(henley).toBeHidden();
+    await expect(page.locator('#collection-type-label')).toHaveText('Henley');
+    await expect(cards).toHaveCount(wardrobe.filter(item => matchesCollection(item, 'top', 'henley')).length);
+    await picker.locator('summary').click();
     await expect(cards).toHaveCount(wardrobe.filter(item => matchesCollection(item, 'top', 'henley')).length);
     await page.locator('#search').fill('white');
     await expect(cards).toHaveCount(1);
     await expect(cards.first()).toHaveAttribute('data-garment', 'white-henley');
     await page.locator('[data-category=bottom]').click();
+    await expect(page.locator('#collection-type-label')).toHaveText('All types');
     await expect(page.locator('[data-collection-type=all]')).toHaveAttribute('aria-pressed', 'true');
     await expect(page.locator('[data-collection-type=henley]')).toHaveCount(0);
     await expect(cards).toHaveCount(0);

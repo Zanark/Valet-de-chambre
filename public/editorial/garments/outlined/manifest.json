@@ -437,6 +437,51 @@
       "sourceSHA256": "2af16d7d31785f3317a247925f627fab2854619eebe87e3c0b6dade89949cfce",
       "method": "Local colour-only derivative of the existing generated navy-corduroy-shacket transparent product, source sha256:7839d9b486f16a2c2b3aaa431b426f3ef7cce7114dc70e77df98b16b759b022a. Linear-light neutral deep-black recolouring retains alpha, wales, folds and the source collar/pockets/buttons/hem. Not a new AI generation, not an actual owned-garment photograph and not confirmation of those retained construction details.",
       "onboardingRequest": "onboarding/requests/black-corduroy-shacket/manifest.json"
+    },
+    {
+      "id": "grey-oversized-sweatshirt",
+      "path": "grey-oversized-sweatshirt.webp",
+      "width": 600,
+      "height": 800,
+      "sha256": "01458695868ad0867a8eb264385500ac835792d44b6cefbda389077223ea121e",
+      "source": "../transparent/grey-oversized-sweatshirt.webp",
+      "sourceSHA256": "e65d2b0cede2836fc38e2ce1b0d05cf3049592065f1a7a85bded1d60474db35b"
+    },
+    {
+      "id": "black-oversized-sweatshirt",
+      "path": "black-oversized-sweatshirt.webp",
+      "width": 600,
+      "height": 800,
+      "sha256": "7fd9786f4f019c35467cc37985692ceedede1abb8756d820d050788de2479564",
+      "source": "../transparent/black-oversized-sweatshirt.webp",
+      "sourceSHA256": "36b9e9060bd1780519777f9ce5931c96c9b761201ba4f06662aaceba48c49356"
+    },
+    {
+      "id": "olive-sweatshirt",
+      "path": "olive-sweatshirt.webp",
+      "width": 600,
+      "height": 800,
+      "sha256": "6a822966f2e9840273f2f677925bbd9c5bf46661b1f1867f7014c77350e4aa16",
+      "source": "../transparent/olive-sweatshirt.webp",
+      "sourceSHA256": "83226e469286f9d5282e27b83c6b6370e3ec6f43ae5063f269debe82bc89e602"
+    },
+    {
+      "id": "mocha-bisque-sweatshirt",
+      "path": "mocha-bisque-sweatshirt.webp",
+      "width": 600,
+      "height": 800,
+      "sha256": "a6639177ea5e6cbae78fdcf1d36711ed01c87777984896f2d3b00f2aaf66f4c4",
+      "source": "../transparent/mocha-bisque-sweatshirt.webp",
+      "sourceSHA256": "bf9fb5ee2562089ffa68ff20e4d7d42d247753e1d5a179c83f3be0fa5589f678"
+    },
+    {
+      "id": "pink-clay-sweatshirt",
+      "path": "pink-clay-sweatshirt.webp",
+      "width": 600,
+      "height": 800,
+      "sha256": "784897b458c291c474cff47cbe86601d6ba63c039033863a25a41f419c7892c4",
+      "source": "../transparent/pink-clay-sweatshirt.webp",
+      "sourceSHA256": "f621deca31596fb2319dc308c9b403c680f6663df5b6382b13d797154cd77c2c"
     }
   ],
   "review": {

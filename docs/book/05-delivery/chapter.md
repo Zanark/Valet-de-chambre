@@ -7,6 +7,69 @@ This release chapter connects build output, hosting and evidence. You should be
 able to release a small inventory change without publishing private references
 or mistaking a green local build for a public website.
 
+## When the selector you matched is not the specificity you expected
+
+The Collection footer first looked like a typography problem, but most of
+its excess height belonged to the panel's bottom padding. The first correction
+kept11px lettering and removed padding. A later owner correction made the
+target explicit: halve the entire footer, collapse the garment-type controls
+and give the gallery more room. Smaller centered text with padding was the
+next explicit request, then the owner preferred left alignment again and
+doubled that padding. The current9.5px disclaimer therefore keeps every word
+with4px vertical/16px horizontal padding and natural wrapping. The selection
+hint shares its left alignment, retaining11px type; the subsequent1.5x
+spacing request gives that hint6px/24px padding. [S140]
+
+The first override still computed to34.56px. Why? The shared selector used
+`:is(.wardrobe, ..., #tools-view, #random-view)`. Its most specific argument
+contains an ID, even when the element matches `.wardrobe`. A later
+class-only override therefore loses. Read the actual matched CSS declarations,
+then use the existing root-ID boundary for this narrow Collection rule.
+Changing every panel gap or adding `!important` would solve a wider problem
+than the owner reported. The later spacing remains Collection-only.
+
+Measure the whole band from the gallery's bottom to the panel's bottom, not
+just the footer element. Otherwise a smaller paragraph can conceal unchanged
+empty padding. The regression explicitly reinstates the original11px,
+unpadded disclaimer, line-height and panel spacing for its comparison.
+At390px the old band is72.28125px and the first qualified compact one
+35.6875px; an earlier version missed half-height by2.45px. That original
+failure required a spacing correction, not a relaxed assertion. Later the
+owner explicitly requests more padding and room: the current44.6875px band
+reflects that changed direction. The test retains the historical comparison
+and accounts for the requested extra4px text padding and9px panel gap,
+rather than claiming the original strict half-height still holds.
+
+The type controls live in native `details`, closed initially, with the selected
+type retained in its summary. Reset that label when a parent category resets
+the type. Its label is now24px, exactly twice its earlier12px, while the
+selected-type caption remains subordinate. Search and selected garments
+remain independent. The gallery uses
+available flex space with a260px minimum rather than a fixed260px height;
+keyboard scrolling and44px controls remain. The owner rejects the initial
+over-compaction and supplies the old roomy title/search reference, then asks
+for1.5x spacing and smaller supporting fonts. The current component gap is
+12px, top padding30px, title28-40px, count48px and search at least48px.
+On the smallest phones a26px title/40px count and12px horizontal heading gap
+prevent title wrapping from taking the recovered room. Actual row measurement,
+not a larger test allowance, fixes two423.765625px-header failures.
+At754px the latest closed heading area is316.90625px and gallery435.75px high.
+Those are observed dimensions, not universal spacing rules.
+
+The related fancy-text change uses the opposite strategy: change one
+existing token, not another set of selectors. Darker light-theme shadows keep
+their established offsets and blur while dark/forced-colour overrides remain
+`none`. The browser checks that headings share the token, ordinary text
+does not acquire it, and disabling it changes no geometry. Four actual
+desktop/phone/light/dark captures confirm complete left-aligned text and padding;
+passing dimensions alone would not have established appearance. These are
+bounded local observations, not owner approval or public deployment. [S140]
+
+**Changed-condition retry.** A shorter disclaimer would pass a height-only
+assertion more easily. Retain the full words and explicitly reset the original
+font size in the baseline when the new font size changes. Otherwise the test
+would compare against an invented smaller historical footer.
+
 ## An old request is a snapshot, not the current wardrobe
 
 Adding the deep-black corduroy shacket changes what the existing cargo jeans

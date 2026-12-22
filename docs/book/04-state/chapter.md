@@ -25,6 +25,60 @@ private tools. Chapter 6 adds a separate IndexedDB snapshot with photos,
 revision checks and deliberately confirmed private-backup replacement. Its
 restore does not import or replace these legacy Saved outfits.
 
+## Optional spending belongs to the private snapshot
+
+The Spending tab adds information about an already owned garment, not a way
+to add purchases to the inventory. Each `garmentSpending` entry is keyed by
+the existing garment ID and can independently contain `amountInr` and
+`shoppingUrl`. Both are optional. A missing amount means unknown; a numeric
+zero means a known zero cost. A link alone never establishes a price.
+
+The small top-right overview uses the live owned inventory, rather than a
+frozen piece count. Opening it groups costs through the same
+`garmentCollectionType` classifier used by Collection. This avoids separate
+finance taxonomies: a newly supported subcategory appears when its owned
+garments appear. Retained historical garment tags remain private records but
+do not inflate the current wardrobe count or total. Recorded INR is neither
+a valuation nor a complete spending history.
+
+### Worked example CH04-W02: three prices, two observations
+
+Leave one garment's amount blank, enter `0.10` for another and `0.20` for a
+third. The overview reports two recorded costs and one unknown among those
+three pieces, not three purchases costing thirty paise. `spendingSummary`
+converts each recorded INR amount to integer paise before summing: ten plus
+twenty equals thirty. The display formats that result as INR 0.30. The
+unknown garment remains unknown, even when its shopping link is present.
+
+`spendingEntry` accepts ordinary nonnegative decimal input with at most two
+decimal places, up to INR 1,000,000,000 per garment. The private-data validator
+enforces the same monetary precision on imported JSON. Complete HTTP(S)
+shopping URLs up to 8,192 characters are accepted without a retailer list.
+They are stored and escaped for display, not fetched, scraped or embedded.
+Opening a clearly labelled link is an explicit new-tab navigation without
+opener or referrer access. Clear a field and save to remove that detail;
+clear both to remove the tag.
+
+### Changed-condition retry CH04-R02: saving the price fails
+
+Now exhaust browser storage before saving. The same private snapshot write
+used by ratings fails; the amount remains an in-memory draft, and a visible
+notice plus the top-right overview mark it as not saved. A private backup
+can retain that draft. Reload is not promised to recover a failed write.
+If another tab has advanced the revision, the write is rejected and further
+edits pause rather than overwriting the newer snapshot. If the original
+snapshot could not be read, costs are unavailable, not assumed zero, and
+tagging stays disabled until reload or deliberate valid backup restoration.
+
+Older version-1 backups need not contain `garmentSpending`. `validateLife`
+adds an empty map in its returned value without modifying the input or
+removing diary, boards, laundry, blocks, plans, capsules, ratings, history or
+photo overrides. Private backup restoration still deliberately replaces the
+private snapshot, including its spending tags, and never replaces legacy
+Saved outfits or theme. The preference handoff includes these tags under
+`privateTools`, whether personal photo bytes are included or omitted. Both
+downloads are private; cost/link metadata is not added to public inventory.
+
 ### Worked example CH04-W01: save sand with cargos
 
 Start with the sand top and black cargos. Press Save. The code checks whether

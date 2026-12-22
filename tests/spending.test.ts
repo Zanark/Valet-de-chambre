@@ -1,0 +1,72 @@
+import { describe, expect, it } from 'vitest';
+import { initialLife, validateLife } from '../src/life';
+import { historicalGarments, wardrobe } from '../src/wardrobe';
+import { garmentCollectionType } from '../src/collection-filters';
+import { spendingEntry, spendingSummary, tagSpending, validShoppingUrl } from '../src/spending';
+import { preferenceExport } from '../src/preferences-export';
+import { initialPreferences } from '../src/storage';
+
+describe('optional private garment spending', () => {
+  it('distinguishes unknown and zero, supports link-only tags, edits and removes details independently', () => {
+    const state = initialLife(), id = wardrobe[0].id;
+    tagSpending(state.garmentSpending, id, spendingEntry('', ' https://any-shop.example/p?size=L&color=black#details '));
+    expect(state.garmentSpending[id]).toEqual({ shoppingUrl: 'https://any-shop.example/p?size=L&color=black#details' });
+    expect(spendingSummary(state.garmentSpending)).toMatchObject({ recorded: 0, unknown: wardrobe.length, totalPaise: 0 });
+    tagSpending(state.garmentSpending, id, spendingEntry('0', ''));
+    expect(spendingSummary(state.garmentSpending)).toMatchObject({ recorded: 1, unknown: wardrobe.length - 1, totalPaise: 0 });
+    tagSpending(state.garmentSpending, id, spendingEntry('', ''));
+    expect(state.garmentSpending).toEqual({});
+    expect(() => tagSpending(state.garmentSpending, 'not-owned', {})).toThrow('owned');
+  });
+
+  it('sums integer paise by existing Collection subcategory, counting each owned piece once', () => {
+    const spending = { [wardrobe[0].id]: spendingEntry('0.10', ''), [wardrobe[1].id]: spendingEntry('0.20', '') };
+    const summary = spendingSummary(spending);
+    expect(summary.totalPaise).toBe(30);
+    expect(summary.owned).toBe(wardrobe.length);
+    expect(summary.groups.reduce((sum, group) => sum + group.owned, 0)).toBe(wardrobe.length);
+    for (const group of summary.groups) {
+      expect(group.owned).toBe(wardrobe.filter(garment => garmentCollectionType(garment) === group.id).length);
+      expect(group.recorded + group.unknown).toBe(group.owned);
+    }
+  });
+
+  it('accepts arbitrary HTTP(S) hosts and rejects unsafe protocols, invalid money and malformed backups', () => {
+    for (const url of ['https://independent-shop.example/path?q=a&x=1#size', 'http://shop.example:8080/a']) {
+      expect(validShoppingUrl(url)).toBe(true);
+      expect(spendingEntry('', url).shoppingUrl).toBe(url);
+    }
+    for (const url of ['javascript:alert(1)', 'data:text/html,test', 'file:///a', '//shop.example/p', 'https://', 'not a URL']) {
+      expect(() => spendingEntry('', url)).toThrow('http://');
+    }
+    for (const amount of ['-1', 'NaN', 'Infinity', '1e3', '1.001', '1,000', '1000000000.01']) {
+      expect(() => spendingEntry(amount, '')).toThrow('INR');
+    }
+    for (const entry of [{ amountInr: -1 }, { amountInr: 1.001 }, { amountInr: .0000001 }, { amountInr: Infinity },
+      { amountInr: '42' }, { shoppingUrl: 'javascript:alert(1)' }, { amountInr: null }]) {
+      expect(() => validateLife({ ...initialLife(), garmentSpending: { [wardrobe[0].id]: entry } })).toThrow('invalid');
+    }
+    expect(() => validateLife({ ...initialLife(), garmentSpending: { unknown: { amountInr: 2 } } })).toThrow('invalid');
+    expect(() => validateLife({ ...initialLife(), garmentSpending: [] })).toThrow('invalid');
+  });
+
+  it('normalizes old backups without mutation and preserves legacy records, retired-piece tags and exports', () => {
+    const state = initialLife();
+    state.boards = [{ id: 'legacy', topId: 'reference-short-tee', bottomId: 'blue-jeans', name: 'Historical',
+      positions: [50, 25, 50, 75] }];
+    state.laundry = ['white-tee'];
+    const { garmentSpending: _, ...old } = state;
+    expect(validateLife(old)).toEqual(state);
+    expect(old).not.toHaveProperty('garmentSpending');
+    tagSpending(state.garmentSpending, wardrobe[0].id, spendingEntry('1890.50', 'http://independent-shop.example/item'));
+    const retired = historicalGarments.find(garment => !wardrobe.some(owned => owned.id === garment.id))!;
+    state.garmentSpending[retired.id] = { amountInr: 777 };
+    const restored = validateLife(JSON.parse(JSON.stringify(state)));
+    expect(restored).toEqual(state);
+    expect(spendingSummary(restored.garmentSpending).totalPaise).toBe(189050);
+    const exported = preferenceExport({ preferences: initialPreferences(), privateData: restored, session: {}, storageWarnings: [] });
+    expect(exported.privateTools).toEqual(state);
+    expect(exported.privateTools.garmentSpending[retired.id]).toEqual({ amountInr: 777 });
+    expect(state.boards).toEqual(old.boards);
+  });
+});
