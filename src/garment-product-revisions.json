@@ -47,6 +47,54 @@
     "garments/outlined/pink-clay-sweatshirt": {
       "path": "editorial/garments/revisions/pink-clay-sweatshirt-light-v3-outlined.webp",
       "sha256": "04efd57ad04faeb0c88f743fac46db1657e4c234b87b465a6188df56dab267e9"
+    },
+    "garments/black-oversized-hoodie": {
+      "path": "editorial/garments/revisions/black-oversized-hoodie-clean-v2.webp",
+      "sha256": "bfada99a667b47383f9d0cd4582534475eb00c288acf3ac1311e192d62ba381a"
+    },
+    "garments/transparent/black-oversized-hoodie": {
+      "path": "editorial/garments/revisions/black-oversized-hoodie-clean-v2-transparent.webp",
+      "sha256": "41f58a038df303ac193eaa637c9df93dcd74079d01beb322b6d90f7805a7bad5"
+    },
+    "garments/outlined/black-oversized-hoodie": {
+      "path": "editorial/garments/revisions/black-oversized-hoodie-clean-v2-outlined.webp",
+      "sha256": "dfbd187f91764efdb777ceae94384f5ca710b0b398e1be777a07ef595f5a4128"
+    },
+    "garments/pink-oversized-hoodie": {
+      "path": "editorial/garments/revisions/pink-oversized-hoodie-clean-v2.webp",
+      "sha256": "bc768651e87872e32ec539e6f684c413032b530c1ba87a9a6f849329decfc007"
+    },
+    "garments/transparent/pink-oversized-hoodie": {
+      "path": "editorial/garments/revisions/pink-oversized-hoodie-clean-v2-transparent.webp",
+      "sha256": "a0fffe893fb477056ab7a41f10d7173b1f69d00e158737c34d75d29c3fe74140"
+    },
+    "garments/outlined/pink-oversized-hoodie": {
+      "path": "editorial/garments/revisions/pink-oversized-hoodie-clean-v2-outlined.webp",
+      "sha256": "dfcffb536803016d3dbd9cd0704c5cd777ff98c6938657a1464edb7ca84474ec"
+    },
+    "garments/green-oversized-hoodie": {
+      "path": "editorial/garments/revisions/green-oversized-hoodie-clean-v2.webp",
+      "sha256": "ed58145d02d192195dca620374cd5e7f1c969788e22f4f80bb14a25f8045d01e"
+    },
+    "garments/transparent/green-oversized-hoodie": {
+      "path": "editorial/garments/revisions/green-oversized-hoodie-clean-v2-transparent.webp",
+      "sha256": "64722780a3f42874d28ece00bda60a0c1d0a809297f223732c976628616d3268"
+    },
+    "garments/outlined/green-oversized-hoodie": {
+      "path": "editorial/garments/revisions/green-oversized-hoodie-clean-v2-outlined.webp",
+      "sha256": "b93245777b3fd6cc8958086df2cf92ee0f03ca503726ca4ae7a2c7a0ce003b00"
+    },
+    "garments/light-blue-oversized-hoodie": {
+      "path": "editorial/garments/revisions/light-blue-oversized-hoodie-clean-v2.webp",
+      "sha256": "b96c43fb9d88af27afd98cb8b44d7ffac42376657e36f2c7355b7a7d63ca9ed0"
+    },
+    "garments/transparent/light-blue-oversized-hoodie": {
+      "path": "editorial/garments/revisions/light-blue-oversized-hoodie-clean-v2-transparent.webp",
+      "sha256": "7de2cde59115bffefcb2571d6115f63d019d5f5baeb97fc055ef9f7a75462ca7"
+    },
+    "garments/outlined/light-blue-oversized-hoodie": {
+      "path": "editorial/garments/revisions/light-blue-oversized-hoodie-clean-v2-outlined.webp",
+      "sha256": "e85fb9d6750a236ccccc7c4b529562875c9077f04ed42e31fc106941cc2d8011"
     }
   },
   "receipts": [
@@ -54,6 +102,10 @@
     "public/editorial/garments/sources/grey-cargo-joggers-clean-v2.json",
     "public/editorial/garments/sources/brown-cargo-joggers-clean-v2.json",
     "public/editorial/garments/sources/pink-clay-sweatshirt-bright-v2.json",
-    "public/editorial/garments/sources/pink-clay-sweatshirt-light-v3.json"
+    "public/editorial/garments/sources/pink-clay-sweatshirt-light-v3.json",
+    "public/editorial/garments/sources/black-oversized-hoodie-clean-v2.json",
+    "public/editorial/garments/sources/pink-oversized-hoodie-clean-v2.json",
+    "public/editorial/garments/sources/green-oversized-hoodie-clean-v2.json",
+    "public/editorial/garments/sources/light-blue-oversized-hoodie-clean-v2.json"
   ]
 }

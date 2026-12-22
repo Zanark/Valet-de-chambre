@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "garmentId": "black-oversized-hoodie",
+  "reviewedAt": "2026-12-22T18:45:14.065205+05:30",
+  "request": "Recreate the hoodie garment images without weird dark shadows; owner explicitly corrects all hoodie fabric to smooth, not textured.",
+  "source": {
+    "path": "sources/black-oversized-hoodie-clean-v2.png",
+    "sha256": "909f86d09917c163342ddea8945c3b530141c1724f79ea8a8a23ac096d6b0fcf"
+  },
+  "nativeMaster": {
+    "path": "sources/hoodies-clean-v2-master.png",
+    "sha256": "d929b6aaa8c10702ebae79781ca8182f9d088595cdbca872b8b2d22d6059c57e",
+    "width": 1086,
+    "height": 1448
+  },
+  "method": "Owner-requested smooth-fabric and clean-lighting replacement: one new reference-conditioned smooth pink garment-only photographic master, then local linear-light colour derivatives matching the unchanged inventory swatches. Photographic shading, seams, hood, strings, kangaroo pocket and ribs retained; no fabric blur. Seeded GrabCut/largest silhouette, existing smoothed white-contour renderer. Generated approximation, not an actual-owned photograph or calibrated dye.",
+  "review": "Actual native smooth-pink master and all twelve opaque/transparent/outlined colour editions inspected on a labelled contact sheet. Complete hood, sleeves, cuffs and hem; smooth solid cloth without former heathering or cloudy patches; only cuffs and hem are ribbed. No people, letters or added garment details. Human acceptance remains separate.",
+  "supersedes": {
+    "opaque": {
+      "id": "black-oversized-hoodie",
+      "path": "black-oversized-hoodie.webp",
+      "sha256": "4f7810e153508a555dc1cdce1a9e2c4ab32de345ca8954b88975ecad6ee12ad2",
+      "width": 600,
+      "height": 800,
+      "source": "sources/black-oversized-hoodie-product.png",
+      "sourceSHA256": "d1f8b4775e66b9d7477e04753f7add4d23ce9a53283cbe5b1498b2521ef2c539",
+      "method": "Reference-conditioned generated garment-only black hoodie master sha256:089dc9e0db48cdf7c5ca19b4c8ac3d9b00a0c5738143683193bae93f957c6eaa. Locally extracted background and recoloured same-construction derivative for this explicitly owned colour; preserved photographic shading and hardware,600x800 RGBA transparent margins. Hood, drawstrings, kangaroo pocket and ribs retained. Generated approximation, not a photo of the actual garment or a commercial-model crop.",
+      "onboardingRequest": "onboarding/requests/black-oversized-hoodie/manifest.json"
+    },
+    "transparent": {
+      "id": "black-oversized-hoodie",
+      "path": "black-oversized-hoodie.webp",
+      "sha256": "1aad97e48d6ee37e37f47bb75eaeb1587bdb0a0b68440b8069f7fd34c730d219",
+      "width": 600,
+      "height": 800,
+      "source": "../sources/black-oversized-hoodie-product.png",
+      "sourceSHA256": "d1f8b4775e66b9d7477e04753f7add4d23ce9a53283cbe5b1498b2521ef2c539",
+      "opaqueSourceSHA256": "4f7810e153508a555dc1cdce1a9e2c4ab32de345ca8954b88975ecad6ee12ad2",
+      "method": "Reference-conditioned generated garment-only black hoodie master sha256:089dc9e0db48cdf7c5ca19b4c8ac3d9b00a0c5738143683193bae93f957c6eaa. Locally extracted background and recoloured same-construction derivative for this explicitly owned colour; preserved photographic shading and hardware,600x800 RGBA transparent margins. Hood, drawstrings, kangaroo pocket and ribs retained. Generated approximation, not a photo of the actual garment or a commercial-model crop.",
+      "onboardingRequest": "onboarding/requests/black-oversized-hoodie/manifest.json"
+    },
+    "outlined": {
+      "id": "black-oversized-hoodie",
+      "path": "black-oversized-hoodie.webp",
+      "sha256": "777db5b4b7f2621e08fc922f730f8499b6bc7f457f465b4d73e851b3317f3e2d",
+      "width": 600,
+      "height": 800,
+      "source": "../transparent/black-oversized-hoodie.webp",
+      "sourceSHA256": "1aad97e48d6ee37e37f47bb75eaeb1587bdb0a0b68440b8069f7fd34c730d219",
+      "method": "Reference-conditioned generated garment-only black hoodie master sha256:089dc9e0db48cdf7c5ca19b4c8ac3d9b00a0c5738143683193bae93f957c6eaa. Locally extracted background and recoloured same-construction derivative for this explicitly owned colour; preserved photographic shading and hardware,600x800 RGBA transparent margins. Hood, drawstrings, kangaroo pocket and ribs retained. Generated approximation, not a photo of the actual garment or a commercial-model crop.",
+      "onboardingRequest": "onboarding/requests/black-oversized-hoodie/manifest.json"
+    }
+  },
+  "assets": {
+    "garments/black-oversized-hoodie": {
+      "path": "editorial/garments/revisions/black-oversized-hoodie-clean-v2.webp",
+      "sha256": "bfada99a667b47383f9d0cd4582534475eb00c288acf3ac1311e192d62ba381a"
+    },
+    "garments/transparent/black-oversized-hoodie": {
+      "path": "editorial/garments/revisions/black-oversized-hoodie-clean-v2-transparent.webp",
+      "sha256": "41f58a038df303ac193eaa637c9df93dcd74079d01beb322b6d90f7805a7bad5"
+    },
+    "garments/outlined/black-oversized-hoodie": {
+      "path": "editorial/garments/revisions/black-oversized-hoodie-clean-v2-outlined.webp",
+      "sha256": "dfbd187f91764efdb777ceae94384f5ca710b0b398e1be777a07ef595f5a4128"
+    }
+  },
+  "limits": [
+    "Unchanged inventory colours, garment IDs, private overrides, sixteen exact outfits and assessments.",
+    "Historical images and onboarding receipts retained. No model editorials or new outfit ratings.",
+    "First heathered candidate rejected by owner and archived privately before any source publication; no previously committed edition overwritten."
+  ]
+}

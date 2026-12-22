@@ -76,6 +76,38 @@ unchanged. A derivative receipt is not a new native generation or calibrated
 dye evidence. Cancel the superseded release before deployment rather than
 letting an obsolete interpretation become the public default. [S150]
 
+### Correct the material, not just its lighting
+
+The hoodie products need a different repair from the model previews. The owner
+first rejects dark cloudy shading, then rejects the fresh master's heathered
+texture: the cloth should be smooth. A softly lit wrong material is still the
+wrong material. Generate a second smooth solid garment-only master instead of
+blurring the first, which would erase seams and photographic detail along with
+the unwanted texture. Keep the failed candidate privately as evidence. [S151]
+
+One reviewed same-construction master supplies four honestly attributed local
+colour derivatives at the unchanged inventory swatches. Preserve hood,
+drawstrings, kangaroo pocket and natural fold shading; ribbing belongs on the
+cuffs and hem, not across the body. Review all twelve opaque, transparent and
+white-contour editions. The shared revision resolver changes their UI and both
+export references together while original products, private photos, sixteen
+outfit identities and assessments stay untouched.
+
+**Changed-condition retry:** the first clean-v2 products already exist locally,
+but were never committed. Before replacing them, verify every candidate path
+is absent from HEAD and its bytes match the rejected receipts, then archive
+those exact files privately. This is not permission to overwrite a previously
+published clean-v2 URL. If it is committed or public, create another immutable
+revision instead. Build into a separate directory so a concurrently qualifying
+main release retains its own frozen assets and identity.
+
+The isolated replacement passes132 domains, six image-tool cases and six
+focused browser journeys, including all owned contours, all catalogue boards,
+four hoodie decodes, selected pieces and retained private behavior. A qualified
+branch can be pushed while main deploys; another main push can invalidate its
+exact-source guard. Local product qualification, branch publication, main
+deployment and actual public-byte verification are four different results. [S151]
+
 ### Do not restore an obsolete design to satisfy its test
 
 The next complete Website invocation passes132 domains and156 browser cases,

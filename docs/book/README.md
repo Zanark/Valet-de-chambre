@@ -2,6 +2,13 @@
 
 **A small engineering book about a photographic wardrobe on a static foundation.**
 
+Chapter5/S151 separates smooth fabric from merely softer lighting. The first
+new hoodie master is rejected for heathering; a second smooth photographic
+master supplies four reviewed colour derivatives and twelve product editions.
+The worked retry distinguishes replacing an unpublished candidate from
+overwriting historical URLs, and branch publication from a concurrent main
+deployment. Local qualification does not establish public delivery.
+
 Chapter5/S150 follows a presentation correction: reuse exact editorials or
 masked photographic previews by default, retain explicit garment boards and
 put provenance outside the picture rather than over the shoes. A softer

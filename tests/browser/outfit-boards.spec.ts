@@ -28,7 +28,8 @@ test('all355 combination boards decode every exact garment using only21 reusable
       for (const [position, image] of board.images.entries()) {
         const id = board.pieces[position];
         expect(image.src).toContain(id === 'pink-clay-sweatshirt' ? `/editorial/garments/revisions/${id}-light-v3-outlined.webp`
-          : ['beige-cargo-joggers', 'grey-cargo-joggers', 'brown-cargo-joggers'].includes(id)
+          : ['beige-cargo-joggers', 'grey-cargo-joggers', 'brown-cargo-joggers', 'black-oversized-hoodie',
+            'pink-oversized-hoodie', 'green-oversized-hoodie', 'light-blue-oversized-hoodie'].includes(id)
             ? `/editorial/garments/revisions/${id}-clean-v2-outlined.webp`
             : `/editorial/garments/outlined/${id}.webp`);
         expect([image.width, image.height]).toEqual([600, 800]);

@@ -5,7 +5,17 @@ It preserves the actual brief, attempts, failures, decisions and limits as a
 readable project story for later video-script research.
 
 Canonical editable input: [manuscript.json](manuscript.json).
-The current source is **v130-the-caption-survived-in-the-test**, with150 scenes.
+The current source is **v131-lighting-was-not-the-material**, with151 scenes.
+The owner rejects heathered replacement hoodies: the cloth should be smooth.
+A second genuinely smooth master supplies four unchanged-colour derivatives
+and twelve reviewed product editions; the rejected set stays private.
+Isolated build132 domains,6 image-tool cases and6 focused browser journeys
+pass. Caption repair7caf363 is already on main with replacement
+Website51066691226 started; hoodies remain independently qualified on their
+branch. Branch/main/public delivery stay separate, and all150 prior scenes
+and frozen editions remain unchanged.
+
+The preceding source is **v130-the-caption-survived-in-the-test**, with150 scenes.
 Exact Website51063013483 stops after53 browser passes because an onboarding
 assertion still requires a removed caption. Both remaining assertions now
 require retained accessible limits and no overlay. All ten affected journeys

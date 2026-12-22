@@ -693,7 +693,8 @@ describe('realistic garment-only product assets', () => {
     for (const piece of request.selection.pieces) {
       const entry = manifest.garments.find((image: { id: string }) => image.id === piece.id);
       expect(entry.path).toBe(piece.id === 'pink-clay-sweatshirt' ? `revisions/${piece.id}-light-v3.webp`
-        : ['beige-cargo-joggers', 'grey-cargo-joggers', 'brown-cargo-joggers'].includes(piece.id)
+        : ['beige-cargo-joggers', 'grey-cargo-joggers', 'brown-cargo-joggers', 'black-oversized-hoodie',
+          'pink-oversized-hoodie', 'green-oversized-hoodie', 'light-blue-oversized-hoodie'].includes(piece.id)
           ? `revisions/${piece.id}-clean-v2.webp` : `${piece.id}.webp`);
       expect([entry.width, entry.height]).toEqual([600, 800]);
       const bytes = readFileSync(new URL(entry.path, root));
@@ -711,7 +712,8 @@ describe('realistic garment-only product assets', () => {
       expect(editorialRevision(garmentImageName(piece.id))).toBe(outline.sha256.slice(0, 12));
       expect(manifest.sources.some((source: { path: string }) => source.path === entry.source)).toBe(true);
       const productPath = piece.id === 'pink-clay-sweatshirt' ? `editorial/garments/revisions/${piece.id}-light-v3-outlined.webp`
-        : ['beige-cargo-joggers', 'grey-cargo-joggers', 'brown-cargo-joggers'].includes(piece.id)
+        : ['beige-cargo-joggers', 'grey-cargo-joggers', 'brown-cargo-joggers', 'black-oversized-hoodie',
+          'pink-oversized-hoodie', 'green-oversized-hoodie', 'light-blue-oversized-hoodie'].includes(piece.id)
           ? `editorial/garments/revisions/${piece.id}-clean-v2-outlined.webp`
           : `editorial/garments/outlined/${piece.id}.webp`;
       expect(piece.reference.repositoryPath).toBe(`public/${productPath}`);

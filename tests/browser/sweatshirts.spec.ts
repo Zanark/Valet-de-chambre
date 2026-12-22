@@ -100,7 +100,7 @@ for (const id of style.garmentIds) {
       expect(request.template.sourceSHA256).toMatch(/^[a-f0-9]{64}$/);
       expect(request.imageGeneration).toMatchObject({ personalRating: null, eligible: false, automaticGeneration: false, status: 'rate-first' });
       for (const piece of request.selection.pieces) expect(piece.reference.url)
-        .toMatch(/(?:outlined\/[^/]+|revisions\/(?:(?:beige|grey|brown)-cargo-joggers-clean-v2|pink-clay-sweatshirt-light-v3)-outlined)\.webp\?v=[a-f0-9]{12}$/);
+        .toMatch(/(?:outlined\/[^/]+|revisions\/(?:(?:(?:beige|grey|brown)-cargo-joggers|(?:black|pink|green|light-blue)-oversized-hoodie)-clean-v2|pink-clay-sweatshirt-light-v3)-outlined)\.webp\?v=[a-f0-9]{12}$/);
       await click(page, page.locator('#board-close'));
       await page.getByRole('button', { name: 'Styles', exact: true }).click();
     }

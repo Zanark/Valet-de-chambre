@@ -3,6 +3,25 @@ import style from '../../src/hoodie-style.json' with { type: 'json' };
 import { wardrobe } from '../../src/wardrobe';
 import { choosePieces, click, enter, openStyle } from './viewport-helpers';
 
+test('clean hoodie products decode their new editions and preserve selected-piece references', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('./'); await enter(page);
+  await click(page, page.locator('[data-category="top"]'));
+  await click(page, page.locator('[data-collection-type="hoodies"]'));
+  for (const id of style.garmentIds) {
+    const image = page.locator(`#garments [data-garment="${id}"] img`);
+    await image.scrollIntoViewIfNeeded();
+    await expect(image).toHaveAttribute('src', new RegExp(`revisions/${id}-clean-v2-outlined\\.webp\\?v=[a-f0-9]{12}$`));
+    await expect.poll(() => image.evaluate(node => [(node as HTMLImageElement).naturalWidth, (node as HTMLImageElement).naturalHeight]))
+      .toEqual([600, 800]);
+  }
+  await choosePieces(page, 'pink-oversized-hoodie', 'grey-cargo-joggers');
+  await page.locator('.panel-tabs [data-panel=preview]').click();
+  await expect(page.locator('#selected-look [data-selected-piece="pink-oversized-hoodie"] img'))
+    .toHaveAttribute('src', /revisions\/pink-oversized-hoodie-clean-v2-outlined\.webp\?v=[a-f0-9]{12}$/);
+  await expect(page.locator('#look-photo [data-template-key]')).toHaveAttribute('data-template-ready', 'true');
+});
+
 test('black-oversized-hoodie onboarding keeps Hoodie Fever controls jogger-only and rejects unsupported mixed styles', async ({ page }) => {
   test.skip(![...style.garmentIds, ...style.bottomIds].every(id => wardrobe.some(garment => garment.id === id)),
     'The eight reviewed Hoodie Fever Actions entries have not all been installed.');

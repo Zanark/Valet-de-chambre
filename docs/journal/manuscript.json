@@ -3,12 +3,13 @@
   "title": "A wardrobe, not a shopping list",
   "subtitle": "From a fitting room to a single-screen wardrobe",
   "author": "Valet de chambre development notebook",
-  "edition": "v130-the-caption-survived-in-the-test",
+  "edition": "v131-lighting-was-not-the-material",
   "audience": "private-local",
   "displayOffset": "+05:30",
-  "cutoff": "2026-12-22T18:42:54.5076491+05:30",
-  "scopeNote": "Website51063013483 reaches53 browser passes then an onboarding assertion requires a deliberately removed caption. Both retired-caption assertions now test retained accessible limits and absence of overlays. All ten affected Henley/navy journeys pass2.5m against frozen67947e3 production. Publish this assertion-only repair separately from uncommitted hoodie work. Preserve149 prior scenes/sources/coverage and frozen editions; full/public delivery remains pending.",
+  "cutoff": "2026-12-22T18:48:20.4835702+05:30",
+  "scopeNote": "Owner rejects heathered first hoodie replacement; second smooth master, four unchanged colours and twelve reviewed products replace only unpublished candidates. Isolated build132 domains,6 image-tool and6 product/private/board browser cases pass. Caption-only7caf363 is published to main and Website51066691226 starts independently; hoodie branch/main/public delivery remain separate. Preserve150 prior scenes/sources/coverage and frozen editions; no renewed PDF claim.",
   "sources": [
+    {"id": "lighting-was-not-the-material", "path": "TODO/105_CLEAN_HOODIE_PRODUCTS.todo", "description": "Explicit weird-shadow then smooth-not-textured corrections, rejected first master and guarded private archive; second smooth master/four unchanged-swatch local derivatives/twelve inspected products. Isolated build132 domains,6 image-tool and6 Edge cases pass; caption-only7caf363/Website51066691226 remain separate."},
     {"id": "caption-survived-in-the-test", "path": "tests/browser/garment-onboarding.spec.ts", "description": "Exact67947e3 Website51063013483:132 domains,53 browser passes/1failure/158notrun. Two obsolete caption assertions corrected without restoring overlays; all ten affected Henley/navy cases pass2.5m against frozen production."},
     {
       "id": "draw-what-the-rail-shows",
@@ -219,6 +220,7 @@
     {"id": "layered", "path": "docs/LAYERED-COLLECTION.md", "description": "Three owned textured tops, layered styling, actual source/mask attempts, capacity fixes, future casting and bounded qualification."}
   ],
   "coverage": [
+    {"sourceId": "lighting-was-not-the-material", "locator": "Owner texture correction, second smooth master, twelve-edition review and isolated qualification", "entryIds": ["vdc-lighting-was-not-the-material"], "note": "Material correction is not a palette change or blur filter. Preserve rejected attempts and historical bytes; agent review is not human approval, branch push is not deployment."},
     {"sourceId": "caption-survived-in-the-test", "locator": "Both BASE TEXTURE assertions and retained accessible canvas descriptions", "entryIds": ["vdc-the-caption-survived-in-the-test"], "note": "The template is ready in the actual failure; this is a stale presentation assertion, not an image failure or shadow audit. Full replacement release remains required."},
     {
       "sourceId": "draw-what-the-rail-shows",
@@ -496,6 +498,22 @@
     {"sourceId": "layered", "locator": "What changed; images and actual attempts; state and capacity; qualification; publication", "entryIds": ["vdc-layered-live", "vdc-layered-collection"], "note": "Include unknown new sizes, inner/outer ownership distinction, four actual generation calls, lost brown sleeves, dark chroma holes, corrected fixtures, enlarged private capacities, new model preference, local qualification and later exact-source publication. Preserve the earlier entry's uncertainty and distinguish owner acceptance."}
   ],
   "entries": [
+    {
+      "id": "vdc-lighting-was-not-the-material",
+      "when": "2026-12-22T18:48:20.4835702+05:30",
+      "heading": "Lighting was not the material",
+      "paragraphs": [
+        "The first replacement hoodies had gentler lighting, but the owner saw the problem that the preparation had missed: their cloth looked textured. The hoodies should be smooth. Recolouring the same heathered master four times could only reproduce that mistake in four colours. Softer shadows were not a substitute for the right material.",
+        "A second garment-only photograph supplied smooth solid cloth, a complete hood and sleeves, drawstrings and the kangaroo pocket. Four local colour derivatives kept the existing black, pink, green and light-blue inventory swatches. Ribbing stayed on the cuffs and hem. Every opaque, transparent and white-contour edition was inspected; the twelve outputs kept the new photographic shading without blurring away the fabric. The rejected first set was checked against its receipts and moved privately out of the public tree before any of it had been committed.",
+        "The replacement passed its own isolated build, all one hundred thirty-two domain checks, six image-tool checks and six focused browser journeys. Those journeys covered all four hoodie decodes, selected pieces, the complete garment-board catalogue, transparent outlines and retained private behavior. The original garments, sixteen hoodie outfits and personal data did not need to change. These were generated approximations of the products, not photographs of the owner's actual hoodies or a claim that the owner had approved them.",
+        "Deployment meanwhile had its own lane. The caption-only repair was pushed as7caf363, starting Website51066691226 without the hoodie assets. The owner had authorized finishing and pushing the hoodies during the build, so their qualified branch could move independently. Moving main again too early would risk invalidating the first release's source guard. A product could be ready locally while its public delivery still had work to earn."
+      ],
+      "evidence": [{"sourceId": "lighting-was-not-the-material", "locator": "Recorded engineering checkpoint18:48:20.4835702IST, not an invented request timestamp. Smooth master d929b6aaa8c10702ebae79781ca8182f9d088595cdbca872b8b2d22d6059c57e; actual isolated132/6/6 results and separate main push."}],
+      "capabilities": [
+        {"state": "verified", "text": "Four smooth unchanged-colour hoodie products/twelve editions and shared UI/export references pass agent visual and isolated technical qualification."},
+        {"state": "limited", "text": "Owner acceptance, hoodie branch/main publication and actual public delivery remain distinct; no new outfit editorial, inventory item or private-state migration."}
+      ]
+    },
     {
       "id": "vdc-the-caption-survived-in-the-test",
       "when": "2026-12-22T18:42:54.5076491+05:30",

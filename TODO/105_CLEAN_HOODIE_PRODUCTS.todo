@@ -1,0 +1,23 @@
+# Smooth, evenly lit hoodie product references
+
+Status: IN_PROGRESS
+Milestone: Four smooth hoodie colours/all twelve product editions reviewed; isolated build,132 domains,6 image-tool and6 product/private/board browser cases pass; branch publication and subsequent main/public delivery pending
+Dependencies: Existing photographic garment resolver, product manifests and unchanged Hoodie Fever inventory
+Purpose: Replace the owner's rejected dark cloudy hoodie shading and heathered first replacement with smooth solid fabric, without changing owned items, palettes or outfit state.
+Tasks:
+- [x] Inspect all four existing hoodie products; retain the rejected heathered first replacement privately and generate a genuinely smooth softly lit garment-only master.
+- [x] Prepare and visually review opaque, transparent and smoothed white-contour editions for all four unchanged colours.
+- [x] Bind immutable clean-v2 paths, source/output hashes and public provenance through the shared resolver and all three manifests.
+- [x] Preserve historical products, original onboarding receipts, all sixteen outfit assessments/templates and private-photo overrides.
+- [x] Complete production/domain and focused product/board/private browser qualification.
+- [ ] Publish the qualified hoodie branch without moving main beneath its running deployment; synchronize its issue/Project.
+- [ ] Integrate/deploy after the preceding Website run, and verify actual public bytes separately.
+Acceptance criteria: Black, pink, green and light-blue hoodies show smooth solid evenly lit realistic garment-only references, complete hood/sleeves/cuffs/hem, drawstrings and kangaroo pocket. No heathering, mottled cloth or blur used to conceal the wrong material. All twelve derivatives and both export routes resolve the correct current hashes. No newly owned item, palette change, rating migration, generated outfit editorial or silent failed-image fallback. The existing main deployment is not invalidated by a concurrent source push.
+Completion evidence: The second reference-conditioned smooth-pink1086x1448 master d929b6aaa8c10702ebae79781ca8182f9d088595cdbca872b8b2d22d6059c57e supplies four local unchanged-swatch colour derivatives, twelve600x800 product editions and four source-bound receipts. Actual native master and every final edition inspected on hoodies-smooth-review.png. First heathered candidate archived under ignored.local before publication; no committed asset overwritten. Isolated .local/hoodie-clean/dist build,132 domains including all private/export hoodie cases,6 published-image-tool cases and all6 selected Edge product/private/board journeys pass together. The board test decodes every exact garment across the complete catalogue; the new phone test checks all four products and selected-piece routing. Technical/agent visual qualification is not owner acceptance or public deployment. Frozen main candidate and stable5173/root dist stay unchanged.
+Completion log:
+- 2026-12-22 - Owner requests cleaner hoodie garment images because of weird dark shadows. The four previous products share one construction; reuse one fresh clean photographic master rather than four generation calls, retain exact swatches and honestly attribute local colour derivatives.
+- 2026-12-22T18:33:41.760+05:30 - Owner authorizes finishing/pushing hoodies during the build and will report when it finishes. Work on hoodie-clean-products-20261222 over67947e3; keep main unchanged so Website51063013483 can pass its exact-main deployment guard.
+- 2026-12-22 - Owner rejects the first replacement's texture: "why do they all have this weird texture, they should b esmooth". Generate a second smooth solid master instead of blurring the heathered fabric. Archive the21 unpublished first-candidate files privately after checking they are absent from HEAD.
+- 2026-12-22T18:48:20.4835702+05:30 - Qualification checkpoint, not an invented request time. Build/132 domains/6 image-tool/6 Edge cases pass. Independently publish caption repair7caf363 to main after Website51063013483 fails on removed-caption expectations; exact replacement Website51066691226 starts. Hoodie assets remain on their separate branch, so their push cannot invalidate that release.
+
+GitHub issue: https://github.com/Zanark/Valet-de-chambre/issues/104

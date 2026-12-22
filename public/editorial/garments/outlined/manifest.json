@@ -309,14 +309,15 @@
     },
     {
       "id": "black-oversized-hoodie",
-      "path": "black-oversized-hoodie.webp",
-      "sha256": "777db5b4b7f2621e08fc922f730f8499b6bc7f457f465b4d73e851b3317f3e2d",
+      "path": "../revisions/black-oversized-hoodie-clean-v2-outlined.webp",
+      "sha256": "dfbd187f91764efdb777ceae94384f5ca710b0b398e1be777a07ef595f5a4128",
       "width": 600,
       "height": 800,
-      "source": "../transparent/black-oversized-hoodie.webp",
-      "sourceSHA256": "1aad97e48d6ee37e37f47bb75eaeb1587bdb0a0b68440b8069f7fd34c730d219",
-      "method": "Reference-conditioned generated garment-only black hoodie master sha256:089dc9e0db48cdf7c5ca19b4c8ac3d9b00a0c5738143683193bae93f957c6eaa. Locally extracted background and recoloured same-construction derivative for this explicitly owned colour; preserved photographic shading and hardware,600x800 RGBA transparent margins. Hood, drawstrings, kangaroo pocket and ribs retained. Generated approximation, not a photo of the actual garment or a commercial-model crop.",
-      "onboardingRequest": "onboarding/requests/black-oversized-hoodie/manifest.json"
+      "source": "../revisions/black-oversized-hoodie-clean-v2-transparent.webp",
+      "sourceSHA256": "41f58a038df303ac193eaa637c9df93dcd74079d01beb322b6d90f7805a7bad5",
+      "method": "Owner-requested smooth-fabric and clean-lighting replacement: one new reference-conditioned smooth pink garment-only photographic master, then local linear-light colour derivatives matching the unchanged inventory swatches. Photographic shading, seams, hood, strings, kangaroo pocket and ribs retained; no fabric blur. Seeded GrabCut/largest silhouette, existing smoothed white-contour renderer. Generated approximation, not an actual-owned photograph or calibrated dye.",
+      "replacementReceipt": "sources/black-oversized-hoodie-clean-v2.json",
+      "originalOnboardingRequest": "onboarding/requests/black-oversized-hoodie/manifest.json"
     },
     {
       "id": "brown-cargo-joggers",
@@ -332,14 +333,15 @@
     },
     {
       "id": "green-oversized-hoodie",
-      "path": "green-oversized-hoodie.webp",
-      "sha256": "ce7d155310ce0e5e66f707b3a16026d51b0fb260de84e008bfb75b7782541c51",
+      "path": "../revisions/green-oversized-hoodie-clean-v2-outlined.webp",
+      "sha256": "b93245777b3fd6cc8958086df2cf92ee0f03ca503726ca4ae7a2c7a0ce003b00",
       "width": 600,
       "height": 800,
-      "source": "../transparent/green-oversized-hoodie.webp",
-      "sourceSHA256": "84f3e9726865e331bc0078affbd678e1d897bf7d613c5eb2b8c4239d5c2e99e5",
-      "method": "Reference-conditioned generated garment-only black hoodie master sha256:089dc9e0db48cdf7c5ca19b4c8ac3d9b00a0c5738143683193bae93f957c6eaa. Locally extracted background and recoloured same-construction derivative for this explicitly owned colour; preserved photographic shading and hardware,600x800 RGBA transparent margins. Hood, drawstrings, kangaroo pocket and ribs retained. Generated approximation, not a photo of the actual garment or a commercial-model crop.",
-      "onboardingRequest": "onboarding/requests/green-oversized-hoodie/manifest.json"
+      "source": "../revisions/green-oversized-hoodie-clean-v2-transparent.webp",
+      "sourceSHA256": "64722780a3f42874d28ece00bda60a0c1d0a809297f223732c976628616d3268",
+      "method": "Owner-requested smooth-fabric and clean-lighting replacement: one new reference-conditioned smooth pink garment-only photographic master, then local linear-light colour derivatives matching the unchanged inventory swatches. Photographic shading, seams, hood, strings, kangaroo pocket and ribs retained; no fabric blur. Seeded GrabCut/largest silhouette, existing smoothed white-contour renderer. Generated approximation, not an actual-owned photograph or calibrated dye.",
+      "replacementReceipt": "sources/green-oversized-hoodie-clean-v2.json",
+      "originalOnboardingRequest": "onboarding/requests/green-oversized-hoodie/manifest.json"
     },
     {
       "id": "grey-cargo-joggers",
@@ -355,25 +357,27 @@
     },
     {
       "id": "light-blue-oversized-hoodie",
-      "path": "light-blue-oversized-hoodie.webp",
-      "sha256": "d7c63b7e8d85c582cb694a761ac9fed99dad35a02b57c10f350894a803f1e6f6",
+      "path": "../revisions/light-blue-oversized-hoodie-clean-v2-outlined.webp",
+      "sha256": "e85fb9d6750a236ccccc7c4b529562875c9077f04ed42e31fc106941cc2d8011",
       "width": 600,
       "height": 800,
-      "source": "../transparent/light-blue-oversized-hoodie.webp",
-      "sourceSHA256": "f50436e78c24cddc2630aee3b42f41b84601c481812b71695a413f6328f2704e",
-      "method": "Reference-conditioned generated garment-only black hoodie master sha256:089dc9e0db48cdf7c5ca19b4c8ac3d9b00a0c5738143683193bae93f957c6eaa. Locally extracted background and recoloured same-construction derivative for this explicitly owned colour; preserved photographic shading and hardware,600x800 RGBA transparent margins. Hood, drawstrings, kangaroo pocket and ribs retained. Generated approximation, not a photo of the actual garment or a commercial-model crop.",
-      "onboardingRequest": "onboarding/requests/light-blue-oversized-hoodie/manifest.json"
+      "source": "../revisions/light-blue-oversized-hoodie-clean-v2-transparent.webp",
+      "sourceSHA256": "7de2cde59115bffefcb2571d6115f63d019d5f5baeb97fc055ef9f7a75462ca7",
+      "method": "Owner-requested smooth-fabric and clean-lighting replacement: one new reference-conditioned smooth pink garment-only photographic master, then local linear-light colour derivatives matching the unchanged inventory swatches. Photographic shading, seams, hood, strings, kangaroo pocket and ribs retained; no fabric blur. Seeded GrabCut/largest silhouette, existing smoothed white-contour renderer. Generated approximation, not an actual-owned photograph or calibrated dye.",
+      "replacementReceipt": "sources/light-blue-oversized-hoodie-clean-v2.json",
+      "originalOnboardingRequest": "onboarding/requests/light-blue-oversized-hoodie/manifest.json"
     },
     {
       "id": "pink-oversized-hoodie",
-      "path": "pink-oversized-hoodie.webp",
-      "sha256": "a440db3e0694e8c1836ed573b40face69124c676c2814a148f0f693848ef0d0d",
+      "path": "../revisions/pink-oversized-hoodie-clean-v2-outlined.webp",
+      "sha256": "dfcffb536803016d3dbd9cd0704c5cd777ff98c6938657a1464edb7ca84474ec",
       "width": 600,
       "height": 800,
-      "source": "../transparent/pink-oversized-hoodie.webp",
-      "sourceSHA256": "e50f35898060416ed82e028200dbab8fe401a25a2cc2a0214317caf7a8adbb9b",
-      "method": "Reference-conditioned generated garment-only black hoodie master sha256:089dc9e0db48cdf7c5ca19b4c8ac3d9b00a0c5738143683193bae93f957c6eaa. Locally extracted background and recoloured same-construction derivative for this explicitly owned colour; preserved photographic shading and hardware,600x800 RGBA transparent margins. Hood, drawstrings, kangaroo pocket and ribs retained. Generated approximation, not a photo of the actual garment or a commercial-model crop.",
-      "onboardingRequest": "onboarding/requests/pink-oversized-hoodie/manifest.json"
+      "source": "../revisions/pink-oversized-hoodie-clean-v2-transparent.webp",
+      "sourceSHA256": "a0fffe893fb477056ab7a41f10d7173b1f69d00e158737c34d75d29c3fe74140",
+      "method": "Owner-requested smooth-fabric and clean-lighting replacement: one new reference-conditioned smooth pink garment-only photographic master, then local linear-light colour derivatives matching the unchanged inventory swatches. Photographic shading, seams, hood, strings, kangaroo pocket and ribs retained; no fabric blur. Seeded GrabCut/largest silhouette, existing smoothed white-contour renderer. Generated approximation, not an actual-owned photograph or calibrated dye.",
+      "replacementReceipt": "sources/pink-oversized-hoodie-clean-v2.json",
+      "originalOnboardingRequest": "onboarding/requests/pink-oversized-hoodie/manifest.json"
     },
     {
       "id": "maroon-oversized-tee",
