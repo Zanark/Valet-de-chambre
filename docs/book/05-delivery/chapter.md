@@ -9,6 +9,22 @@ or mistaking a green local build for a public website.
 
 ## One artifact, independent browser runners
 
+### A named costume still has to fit a narrow card
+
+The first Cosplay release passes221 browser cases but correctly stops at the
+320px formatting census. Two long garment names need84px inside78px cards.
+The twelve reports repeat those same two defects across both themes and three
+Collection states; they are not twelve unrelated failures. Deployment stays
+blocked. A focused reproduction must first open Collection: measuring its
+hidden labels returns zero width and tests the wrong condition. [S157]
+
+Keep the complete names, font size and card geometry. Allow the garment-name
+text to wrap within its available width instead of clipping it, shortening the
+identity or increasing the formatting tolerance. The new both-theme regression
+fails84-versus78 against the original artifact, then passes with the repair.
+All fourteen Cosplay and complete-formatting/failure journeys pass together;
+that local result still does not replace the next complete hosted gate. [S157]
+
 The successful212-case browser stage takes24.5 minutes with one worker. Adding
 several browsers to that same machine would share CPU and memory, which matters
 for photographic canvases. Instead, build once, upload the Pages archive, and

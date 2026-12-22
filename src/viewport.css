@@ -471,7 +471,7 @@ dialog::backdrop{background:#171715c9}
 #garments .garment-card{display:grid;height:auto;grid-template-rows:auto 1fr;gap:12px;padding:10px;align-content:start;align-items:start}
 #garments .garment-art{width:100%;max-width:none;height:auto;aspect-ratio:3/4;justify-self:stretch}
 #garments .garment-info{width:100%;padding:0}
-#garments .garment-info strong{font-size:clamp(18px,1.6vw,23px)}
+#garments .garment-info strong{font-size:clamp(18px,1.6vw,23px);overflow-wrap:anywhere}
 #random-view{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);flex:1;min-height:0;gap:24px;background:var(--page);padding:24px}
 .random-copy{display:flex;flex-direction:column;align-items:start;gap:18px;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:4px 12px 4px 4px;scrollbar-gutter:stable}
 .random-copy h2{font-size:clamp(32px,3.8vw,60px);line-height:1.08;letter-spacing:-.04em;margin:0}

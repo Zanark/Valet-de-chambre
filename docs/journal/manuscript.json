@@ -3,12 +3,13 @@
   "title": "A wardrobe, not a shopping list",
   "subtitle": "From a fitting room to a single-screen wardrobe",
   "author": "Valet de chambre development notebook",
-  "edition": "v137-four-costumes-not-every-pair",
+  "edition": "v138-a-name-was-wider-than-its-card",
   "audience": "private-local",
   "displayOffset": "+05:30",
-  "cutoff": "2026-12-22T22:23:30.7933637+05:30",
-  "scopeNote": "Four restricted Cosplay looks add five inventory records/34 untucked recipes without changing prior48 records/1545 private keys/reviews. Owner-directed floating fireballs, red Albedo device/charcoal denim and fitted green Omniverse device/brown joggers/dark setting; 'perfect' applies only to final Omniverse image. Rejected patterned edit, discovery/fixture/pagination/count failures and semantic sleeve-mask repair retained. Final isolated build135 domains15 scoped browsers plus8 Henley regressions pass;34 actual rendered palettes/five outlined products/four poses against84 photographs reviewed. Source publication/deployment remain separate. Preserve156 predecessor scenes and frozen editions.",
+  "cutoff": "2026-12-22T22:55:31.0643454+05:30",
+  "scopeNote": "First published Cosplay source a48848f/Website51116178507 fails one320px formatting journey after221 passes/two unrun; deploy skipped. Two long names overflow84px within78px. Retain initially hidden-panel reproduction error; actual failed-artifact reproduction then wrapping-only repair. Isolated build135 domains/all14 Cosplay and complete-formatting/failure journeys pass8.1m;65 inputs match candidate. Replacement hosted/public delivery remains separate. Preserve157 predecessor scenes, original picture-specific approval,34-recipe/private boundaries and frozen editions.",
   "sources": [
+    {"id": "a-name-was-wider-than-its-card", "path": "TODO/107_COSPLAY_STYLE.todo", "description": "Exact a48848f/Website51116178507 failure, retained12-observation narrow-name census, initially hidden reproduction, original-dist84-versus78 reproduction and isolated wrapping-repair qualification through22:55:31.0643454IST."},
     {"id": "four-costumes-not-every-pair", "path": "TODO/107_COSPLAY_STYLE.todo", "description": "Original21:12:39.528 Cosplay brief, exact34-set recipe ledger, later pose/device/charcoal-denim/brown-jogger/dark-background corrections, image-specific approval and distinct local/public gates."},
     {"id": "eight-greens-not-eightfold", "path": "TODO/106_PARALLEL_BROWSER_CI.todo", "description": "Exact repaired219-case hosted identity audit, successful deployment/public readback and measured16m36s versus four-job15m36s/serial28m13s, including retained formatting-tail timings."},
     {"id": "a-timeout-has-a-whole-story", "path": "TODO/106_PARALLEL_BROWSER_CI.todo", "description": "Explicit20:04:49.489 failure screenshot, actual failed-eight-runner reports and scoped12-case/219-ID qualification, preserving original assertions and deadlines."},
@@ -226,6 +227,7 @@
     {"id": "layered", "path": "docs/LAYERED-COLLECTION.md", "description": "Three owned textured tops, layered styling, actual source/mask attempts, capacity fixes, future casting and bounded qualification."}
   ],
   "coverage": [
+    {"sourceId": "a-name-was-wider-than-its-card", "locator": "First hosted publication and320x568 formatting census; focused both-theme regression, wrapping-only CSS and complete14-case local follow-up", "entryIds": ["vdc-a-name-was-wider-than-its-card"], "note": "The release correctly does not deploy. Preserve221 passes/one failure/two unrun as one failed invocation, not stitched success; replacement hosted/public gate remains separate. All157 earlier scene/source/coverage objects and frozen editions retained."},
     {"sourceId": "four-costumes-not-every-pair", "locator": "Owner's four named costumes and successive picture corrections; baseline join, first failed assumptions and ongoing isolated qualification", "entryIds": ["vdc-four-costumes-not-every-pair"], "note": "The 'perfect' response accepts the final generated Omniverse image, not all garment imagery, mask correctness, software qualification or deployment. Earlier156 scenes/sources/coverage and frozen editions remain unchanged."},
     {"sourceId": "eight-greens-not-eightfold", "locator": "Complete repaired release, exact executed-identity audit, public readback and negative eight-versus-four timing result", "entryIds": ["vdc-eight-greens-not-eightfold"], "note": "The original failure remains; all219 executions are independently checked rather than inferred from icons. Success does not become an invented eightfold improvement or human appearance acceptance."},
     {"sourceId": "a-timeout-has-a-whole-story", "locator": "First eight-job failure, final-await versus whole-deadline diagnosis, failed local tracing attempt and independent-scenario repair", "entryIds": ["vdc-a-timeout-has-a-whole-story"], "note": "The original public release remains qualified. Local affected passes and actual discovery are not a complete hosted replacement or proof that focus itself took30 seconds."},
@@ -510,6 +512,22 @@
     {"sourceId": "layered", "locator": "What changed; images and actual attempts; state and capacity; qualification; publication", "entryIds": ["vdc-layered-live", "vdc-layered-collection"], "note": "Include unknown new sizes, inner/outer ownership distinction, four actual generation calls, lost brown sleeves, dark chroma holes, corrected fixtures, enlarged private capacities, new model preference, local qualification and later exact-source publication. Preserve the earlier entry's uncertainty and distinguish owner acceptance."}
   ],
   "entries": [
+    {
+      "id": "vdc-a-name-was-wider-than-its-card",
+      "when": "2026-12-22T22:42:00.799+05:30",
+      "heading": "A name was wider than its card",
+      "paragraphs": [
+        "The approved wrist device and the thirty-four permitted outfits were not what stopped the first Cosplay release. Two garment names were too wide for their Collection cards on the narrowest phone. The complete hosted run had passed two hundred twenty-one browser cases when the formatting census found the same two overflows in both themes and several Collection states. Deployment correctly stayed off.",
+        "The report made the repair concrete: eighty-four pixels of text inside seventy-eight pixels of room. The first focused check accidentally measured a hidden Collection panel and returned zero width, so it was not treated as a reproduction. After opening the actual panel, the original production artifact showed the same eighty-four-pixel overflow. That distinguished the real problem from a convenient explanation for a red check.",
+        "There was no need to rename the garments, make the lettering smaller or hide the end of a word. Allowing a long garment name to wrap kept the identity and the card intact. The new regression checked both affected names in both themes; the unchanged wider formatting journeys still inspected the rest of the interface.",
+        "The isolated build, all one hundred thirty-five domain tests and all fourteen Cosplay and complete-formatting journeys then passed together. The owner-approved images, their masks and the exact outfit rules had not changed. This was a verified local repair, not a way to rewrite the failed release as successful: the replacement still had to finish its own complete hosted gate and reach the real public website."
+      ],
+      "evidence": [{"sourceId": "a-name-was-wider-than-its-card", "locator": "Exact first release/shard8 evidence, original-dist reproduction, focused both-theme test, wrapping-only CSS and14-case production result observed22:55:31.0643454IST."}],
+      "capabilities": [
+        {"state": "verified", "text": "Both long Cosplay garment names wrap inside320px Collection cards; isolated build135 domains and all14 affected Cosplay/complete-formatting/failure journeys pass8.1m without weaker assertions or changed imagery."},
+        {"state": "limited", "text": "First hosted release remains failed221pass/1failure/2notrun with deployment skipped; replacement complete hosted/public qualification and renewed frozen-document review are not inferred."}
+      ]
+    },
     {
       "id": "vdc-four-costumes-not-every-pair",
       "when": "2026-12-22T21:12:39.528+05:30",

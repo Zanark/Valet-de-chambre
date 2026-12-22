@@ -2,6 +2,11 @@
 
 **A small engineering book about a photographic wardrobe on a static foundation.**
 
+Chapter5/S157 follows two long costume names through a real320px overflow,
+an initially hidden-panel reproduction and a wrapping-only repair. All14
+affected local journeys pass without smaller text, clipped identities or weaker
+formatting bounds; complete replacement hosted/public delivery stays separate.
+
 Chapter5/S155 closes the repaired eight-job gate with219 actual executed IDs,
 zero skips/retries/errors and public readback. Its honest performance result
 is16m36s, versus four-job15m36s and serial28m13s: more equal case groups did

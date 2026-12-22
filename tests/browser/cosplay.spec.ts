@@ -2,9 +2,29 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { expect, test } from '@playwright/test';
 import cosplay from '../../src/cosplay-style.json' with { type: 'json' };
 import templates from '../../src/outfit-photo-templates.json' with { type: 'json' };
-import { bounds, click, enter, openOptions, openStyle } from './viewport-helpers';
+import { bounds, click, enter, openOptions, openStyle, setTheme } from './viewport-helpers';
 
 const bases: Record<string, { masks: { top?: string; bottom: string } }> = templates;
+
+test('long Cosplay garment names remain complete inside narrow Collection cards in both themes', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 568 });
+  await page.goto('./'); await enter(page);
+  await page.locator('.panel-tabs [data-panel=wardrobe]').click();
+  await page.evaluate(() => document.fonts.ready);
+  for (const theme of ['light', 'dark'] as const) {
+    await setTheme(page, theme);
+    for (const name of ['Ben 10 Omniverse oversized half sleeve', 'Albedo Omniverse oversized half sleeve']) {
+      const label = page.locator('#garments .garment-info').filter({ hasText: name });
+      await expect(label).toHaveCount(1);
+      const size = await label.evaluate(element => ({
+        width: element.clientWidth, textWidth: element.scrollWidth,
+      }));
+      expect(size.width).toBeGreaterThan(0);
+      expect(size.textWidth).toBeLessThanOrEqual(size.width + 2);
+    }
+    await bounds(page);
+  }
+});
 
 for (const recipe of cosplay.looks) {
   test(`${recipe.outerId} onboarding preserves every allowed layer, photographic graphic and exact named export`, async ({ page }) => {
