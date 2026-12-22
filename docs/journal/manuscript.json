@@ -3,12 +3,17 @@
   "title": "A wardrobe, not a shopping list",
   "subtitle": "From a fitting room to a single-screen wardrobe",
   "author": "Valet de chambre development notebook",
-  "edition": "v125-room-for-the-pictures",
+  "edition": "v126-two-command-contracts",
   "audience": "private-local",
   "displayOffset": "+05:30",
-  "cutoff": "2026-12-22T16:34:28.7791364+05:30",
+  "cutoff": "2026-12-22T16:40:59.1491365+05:30",
   "scopeNote": "Owner requests full-width Compare with both complete pictures always visible, aligned whole-search focus, clean brown joggers and much brighter pink. Two native products/six editions and all eight freshly recoloured pink previews inspected. Final isolated build/all131 domains/three pagination guards pass; responsive Compare and separate16-case shacket/sweatshirt invocation pass. Earlier54-pass interrupted run remains separate. Actual minimum-height/tiny-art, picker, stopped-preview, guessed-radius, inherited-height, mask and shared-index-lock failures remain. Website51029602247 fails117pass/1failure/93notrun; new public release pending. All143 older scenes and frozen editions unchanged.",
   "sources": [
+    {
+      "id": "two-command-contracts",
+      "path": "tests/wardrobe.test.ts",
+      "description": "Exact Website51041574193/09de663 build-domain failure130pass/1timeout: combined two-process historical artwork check takes5920ms against unchanged5000ms. Separate refusal and read-only verification preserve every assertion and independently compare all114 bytes; full default-worker132-domain local pass34.76s."
+    },
     {
       "id": "room-for-the-pictures",
       "path": "TODO/102_COMPARE_VIEWPORT_AND_SEARCH_FOCUS.todo",
@@ -198,6 +203,12 @@
     {"id": "layered", "path": "docs/LAYERED-COLLECTION.md", "description": "Three owned textured tops, layered styling, actual source/mask attempts, capacity fixes, future casting and bounded qualification."}
   ],
   "coverage": [
+    {
+      "sourceId": "two-command-contracts",
+      "locator": "Historical artwork command describe block, both independent process contracts",
+      "entryIds": ["vdc-two-command-contracts"],
+      "note": "The source push is not delivery. Keep actual hosted failure, no timeout increase/retry/runtime change, stronger separate byte snapshots and replacement release pending."
+    },
     {
       "sourceId": "room-for-the-pictures",
       "locator": "Full-width simultaneous comparison, secondary control ownership, focus geometry and incomplete hosted delivery",
@@ -448,6 +459,23 @@
     {"sourceId": "layered", "locator": "What changed; images and actual attempts; state and capacity; qualification; publication", "entryIds": ["vdc-layered-live", "vdc-layered-collection"], "note": "Include unknown new sizes, inner/outer ownership distinction, four actual generation calls, lost brown sleeves, dark chroma holes, corrected fixtures, enlarged private capacities, new model preference, local qualification and later exact-source publication. Preserve the earlier entry's uncertainty and distinguish owner acceptance."}
   ],
   "entries": [
+    {
+      "id": "vdc-two-command-contracts",
+      "when": "2026-12-22T16:40:59.1491365+05:30",
+      "heading": "Two commands, two promises",
+      "paragraphs": [
+        "The comparison and corrected products reached GitHub, but the complete release stopped before opening a browser. One historical safety test started two separate Python commands under the same five-second budget. On the hosted runner that combined check took just under six seconds. The remaining one hundred thirty domain checks passed; this was not a successful deployment.",
+        "The two commands promise different things. One must refuse the retired matte exporter; the other may verify the retained photographs but never change them. Giving each promise its own test kept the original timeout and every status/message assertion. Each now takes its own before-and-after snapshot of all one hundred fourteen historical image files, so the separation strengthens the evidence about which command changed a byte instead of merely making the clock more generous.",
+        "All one hundred thirty-two domain checks then passed locally with the normal worker settings. Application bytes, user preferences and artwork were unchanged by this repair. A replacement complete hosted run still had to earn its own result before the brighter clothes or larger comparison could be called delivered."
+      ],
+      "evidence": [
+        {"sourceId": "two-command-contracts", "locator": "Website51041574193/09de663:130pass/1timeout at5920ms, no browser invocation. Local npm test132/13234.76s16:40:08; checkpoint16:40:59.1491365IST."}
+      ],
+      "capabilities": [
+        {"state": "verified", "text": "Both historical command contracts independently preserve all artwork bytes; default timeout unchanged and all132 domains pass."},
+        {"state": "limited", "text": "Replacement full hosted release and actual public verification remain pending."}
+      ]
+    },
     {
       "id": "vdc-room-for-the-pictures",
       "when": "2026-12-22T16:34:28.7791364+05:30",

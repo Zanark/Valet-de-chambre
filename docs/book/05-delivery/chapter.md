@@ -7,6 +7,17 @@ This release chapter connects build output, hosting and evidence. You should be
 able to release a small inventory change without publishing private references
 or mistaking a green local build for a public website.
 
+### Keep a safety promise smaller than the process bundle
+
+Exact Website51041574193 fails before browser tests: a historical check starts
+the rejected-export command and the read-only verifier sequentially, taking
+5920ms inside one5000ms test. These are two contracts, not one operation.
+Separate them without increasing either timeout or dropping status/message
+assertions. Snapshot all114 historical files before and after **each** command,
+so refusal and verification independently prove their no-write boundary.
+All132 local domains then pass with normal workers; the replacement hosted
+release must still qualify its own exact source. [S148]
+
 ## Replace the picture, not the identity
 
 The owner later asks for the same clean treatment on brown joggers and a much

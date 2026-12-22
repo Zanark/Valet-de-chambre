@@ -1351,24 +1351,30 @@ describe('owned inventory and pairings', () => {
     }
     for (const path of review.unresolvedOriginals) expect(digest(path)).toBe(clean.get(path)!.sha256);
   });
-  it('blocks accidental matte re-export while the read-only rollback verifier succeeds without changing bytes', () => {
+  describe('historical artwork command', () => {
     const root = new URL('../', import.meta.url);
     const directory = new URL('public/editorial/combinations/', root);
     const presentation = JSON.parse(readFileSync(new URL('sources/editorial-presentations.json', directory), 'utf8')) as {
       outputs: { path: string; sha256: string }[];
     };
-    const before = presentation.outputs.map(output => createHash('sha256')
+    const snapshot = () => presentation.outputs.map(output => createHash('sha256')
       .update(readFileSync(new URL(output.path, directory))).digest('hex'));
     const python = process.platform === 'win32' ? 'python' : 'python3';
     const args = [fileURLToPath(new URL('scripts/render-editorial-brand.py', root)), '--root', fileURLToPath(root)];
-    const blocked = spawnSync(python, args, { encoding: 'utf8' });
-    expect(blocked.status).toBe(2);
-    expect(blocked.stderr).toContain('Matte re-export disabled');
-    const verified = spawnSync(python, [...args, '--verify'], { encoding: 'utf8' });
-    expect(verified.status).toBe(0);
-    expect(verified.stdout).toContain('CHAMBRE correction remains blocked');
-    expect(presentation.outputs.map(output => createHash('sha256')
-      .update(readFileSync(new URL(output.path, directory))).digest('hex'))).toEqual(before);
+    it('blocks accidental matte re-export without changing bytes', () => {
+      const before = snapshot();
+      const blocked = spawnSync(python, args, { encoding: 'utf8' });
+      expect(blocked.status).toBe(2);
+      expect(blocked.stderr).toContain('Matte re-export disabled');
+      expect(snapshot()).toEqual(before);
+    });
+    it('verifies the historical rollback without changing bytes', () => {
+      const before = snapshot();
+      const verified = spawnSync(python, [...args, '--verify'], { encoding: 'utf8' });
+      expect(verified.status).toBe(0);
+      expect(verified.stdout).toContain('CHAMBRE correction remains blocked');
+      expect(snapshot()).toEqual(before);
+    });
   });
   it('adds only the owned white waffle and exact lilac/denim layer, leaving historical white reference keys alone', () => {
     const layer = { topId: 'lilac-tee', bottomId: 'blue-jeans', layered: true, shortSleeveColor: 'cloud-white' as const };

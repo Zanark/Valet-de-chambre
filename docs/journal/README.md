@@ -5,7 +5,15 @@ It preserves the actual brief, attempts, failures, decisions and limits as a
 readable project story for later video-script research.
 
 Canonical editable input: [manuscript.json](manuscript.json).
-The current source is **v125-room-for-the-pictures**, with145 scenes.
+The current source is **v126-two-command-contracts**, with146 scenes.
+Exact Website51041574193/09de663 fails130 domains/one5000ms timeout before
+browsers: two sequential Python contracts take5920ms together. Split refusal
+and read-only verification, each preserving all114 before/after hashes and
+the default timeout. Full local132-domain invocation passes34.76s at16:40;
+replacement hosted/public delivery remains pending. Earlier145 scenes and
+frozen editions remain intact.
+
+The preceding source is **v125-room-for-the-pictures**, with145 scenes.
 Two new scenes follow the full-width always-visible Compare/search-focus
 correction and cleaner brown/brighter pink products. The real foreground-seed,
 stopped-preview, guessed-radius and inherited-frame-height failures remain.
