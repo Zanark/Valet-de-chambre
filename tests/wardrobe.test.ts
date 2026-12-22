@@ -55,6 +55,35 @@ describe('checked open cotton outers', () => {
   });
 });
 
+describe('owned deep-black corduroy shacket', () => {
+  it('covers every exact smooth-inner and ordinary-bottom set without borrowing navy pixels or old scores', () => {
+    const id = 'black-corduroy-shacket';
+    expect(getGarment(id)).toMatchObject({ category: 'outerwear', model: 'shacket', texture: 'corduroy', color: '#151517', family: 'black', size: null });
+    expect(getGarment(id).detail).toContain('not independently confirmed');
+    const expected = ['charcoal-tee', 'white-tee', 'sand-tee', 'lilac-tee', 'red-tee',
+      'light-blue-long-sleeve', 'baby-pink-long-sleeve', 'navy-blue-long-sleeve']
+      .flatMap(topId => ['blue-jeans', 'black-cargos', 'deep-charcoal-cargos', 'olive-cargos', 'light-grey-jeans', 'indigo-cargo-jeans']
+        .map(bottomId => `${topId}--${bottomId}--outer-${id}`));
+    const looks = outfitCombinations().filter(look => look.outerId === id);
+    expect(looks.map(outfitKey).sort()).toEqual(expected.sort());
+    for (const look of looks) {
+      expect(validOutfit(look)).toBe(true);
+      expect(outfitGarmentIds(look)).toEqual([look.topId, id, look.bottomId]);
+      expect(outfitTuck(look)).toBeNull();
+      expect(hasOutfitArtwork(look)).toBe(false);
+      expect(fashionReview(look).edition).toBe('valet-fashion-v25-black-corduroy');
+      const base = photoTemplateFor(boardForOutfit(look)!);
+      expect(base.family).toBe('shacket-corduroy');
+      expect(base.masks.outer).toBeDefined();
+      expect(base.limits).toContain('not independently confirmed');
+      const request = combinationRequest(outfitGarmentIds(look), 'https://zanark.github.io/Valet-de-chambre/', '2026-12-22T06:00:00Z', look);
+      expect(request.selection.garmentIds).toEqual(outfitGarmentIds(look));
+    }
+    expect(validOutfit({ topId: id, bottomId: 'black-cargos' })).toBe(false);
+    expect(validOutfit({ topId: 'white-tee', outerId: id, bottomId: 'black-cargo-joggers' })).toBe(false);
+  });
+});
+
 describe('owned blue denim shacket', () => {
   it('keeps forty solid-colour outer identities, material provenance and photo limitations separate from cotton checks', () => {
     for (const outer of wardrobe.filter(garment => garment.id === 'blue-denim-shacket')) {
@@ -389,6 +418,7 @@ describe('one garment combination with hem variants', () => {
       ...(wardrobe.some(garment => garment.category === 'outerwear' && garment.model === 'shacket') ? ['shacket'] : []),
       ...(wardrobe.some(garment => garment.category === 'outerwear' && garment.texture === 'checks') ? ['shacket-checks'] : []),
       ...(wardrobe.some(garment => garment.id === 'blue-denim-shacket') ? ['shacket-denim'] : []),
+      ...(wardrobe.some(garment => garment.id === 'black-corduroy-shacket') ? ['shacket-corduroy'] : []),
       ...(wardrobeCounts.hoodies ? ['hoodie-untucked'] : []),
     ]));
     for (const base of bases.values()) {

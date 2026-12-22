@@ -18969,5 +18969,1221 @@ export const onboardedEntries: OnboardedEntry[] = [
         }
       }
     }
+  },
+  {
+    "garment": {
+      "id": "black-corduroy-shacket",
+      "name": "Deep-black corduroy oversized shacket",
+      "category": "outerwear",
+      "color": "#151517",
+      "family": "black",
+      "detail": "Owner-confirmed deep black, corduroy and oversized shacket. Approximate colour-variant reference reuses the navy corduroy construction: spread collar, full sleeves, two flapped chest pockets, buttons and straight hem are preview details, not independently confirmed for this item. Size, fibre, weight, exact pocket layout, dimensions, feel and personal fit unknown.",
+      "size": null,
+      "model": "shacket",
+      "texture": "corduroy",
+      "neckline": "spread"
+    },
+    "compositions": {
+      "charcoal-tee--blue-jeans--outer-black-corduroy-shacket": {
+        "assessment": {
+          "points": [
+            24,
+            15,
+            16,
+            13,
+            12
+          ],
+          "note": "The muted charcoal #474944 opening is only moderately lighter than deep black #151517. Smooth knit against corduroy wales gives a restrained texture-led focus rather than a bright centre; the tucked oversized inner controls the hem but its real bulk is unknown. Washed-blue straight denim separates the dark outer hem from the legs, but shifts some light downward. Its quieter pocket field leaves corduroy as the main texture; actual lengths and drape remain unknown.",
+          "version": "valet-fashion-v25-black-corduroy",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led authored review by Copilot / gpt-6.1-sol, rubric30/20/20/15/15. Owner explicitly adds one new deep-black oversized corduroy shacket without new reference photographs. Colour swatch is approximate. Collar, sleeves, two chest flaps, buttons and hem are retained preview construction from the existing navy reference, not newly verified physical details. Eight current smooth oversized crew inners, tucked, under an open untucked outer; six ordinary bottoms including indigo cargo denim. No joggers, Henleys, ribbed inners, half-sleeve inners or closed standalone shirt in this existing style edit; not universal incompatibility claims. Size, fibre, feel, dimensions and actual clearance unknown. Known trouser construction is used only as described in current inventory. Photographic base geometry/pose and cloth are approximate. No model, accessory, background, price or private personal rating earns points. No new dedicated editorial or personal rating is introduced."
+        },
+        "recommendation": {
+          "title": "Charcoal aperture / Washed blue jeans / black corduroy",
+          "mood": "minimal",
+          "reason": "The muted charcoal #474944 opening is only moderately lighter than deep black #151517. Smooth knit against corduroy wales gives a restrained texture-led focus rather than a bright centre; the tucked oversized inner controls the hem but its real bulk is unknown. Washed-blue straight denim separates the dark outer hem from the legs, but shifts some light downward. Its quieter pocket field leaves corduroy as the main texture; actual lengths and drape remain unknown. Available for review; held outside the existing editorial-only curated edit.",
+          "score": 0,
+          "status": "held",
+          "principle": "A narrow smooth inner opening, a dominant dark corduroy frame and a separately judged lower field",
+          "focalPoint": "Charcoal aperture inside the open deep-black corduroy outer"
+        }
+      },
+      "white-tee--blue-jeans--outer-black-corduroy-shacket": {
+        "assessment": {
+          "points": [
+            27,
+            18,
+            16,
+            13,
+            13
+          ],
+          "note": "Cloud white #eeeef0 creates a clean narrow light centre inside the deep-black corduroy frame. The smooth surface gives the wales room to lead; strong graphic clarity is the strength, while novelty is deliberately limited and oversized sleeve clearance is unmeasured. Washed-blue straight denim separates the dark outer hem from the legs, but shifts some light downward. Its quieter pocket field leaves corduroy as the main texture; actual lengths and drape remain unknown.",
+          "version": "valet-fashion-v25-black-corduroy",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led authored review by Copilot / gpt-6.1-sol, rubric30/20/20/15/15. Owner explicitly adds one new deep-black oversized corduroy shacket without new reference photographs. Colour swatch is approximate. Collar, sleeves, two chest flaps, buttons and hem are retained preview construction from the existing navy reference, not newly verified physical details. Eight current smooth oversized crew inners, tucked, under an open untucked outer; six ordinary bottoms including indigo cargo denim. No joggers, Henleys, ribbed inners, half-sleeve inners or closed standalone shirt in this existing style edit; not universal incompatibility claims. Size, fibre, feel, dimensions and actual clearance unknown. Known trouser construction is used only as described in current inventory. Photographic base geometry/pose and cloth are approximate. No model, accessory, background, price or private personal rating earns points. No new dedicated editorial or personal rating is introduced."
+        },
+        "recommendation": {
+          "title": "Cloud-white opening / Washed blue jeans / black corduroy",
+          "mood": "minimal",
+          "reason": "Cloud white #eeeef0 creates a clean narrow light centre inside the deep-black corduroy frame. The smooth surface gives the wales room to lead; strong graphic clarity is the strength, while novelty is deliberately limited and oversized sleeve clearance is unmeasured. Washed-blue straight denim separates the dark outer hem from the legs, but shifts some light downward. Its quieter pocket field leaves corduroy as the main texture; actual lengths and drape remain unknown. Available for review; held outside the existing editorial-only curated edit.",
+          "score": 0,
+          "status": "held",
+          "principle": "A narrow smooth inner opening, a dominant dark corduroy frame and a separately judged lower field",
+          "focalPoint": "Cloud-white opening inside the open deep-black corduroy outer"
+        }
+      },
+      "sand-tee--blue-jeans--outer-black-corduroy-shacket": {
+        "assessment": {
+          "points": [
+            27,
+            17,
+            16,
+            13,
+            13
+          ],
+          "note": "Warm sand #c4a16d reads as a controlled warm chest strip against neutral deep black rather than another dark layer. Smooth knit and fine corduroy have distinct roles. The tucked inner anchors the oversized outer, though real thickness and clearance are unknown. Washed-blue straight denim separates the dark outer hem from the legs, but shifts some light downward. Its quieter pocket field leaves corduroy as the main texture; actual lengths and drape remain unknown.",
+          "version": "valet-fashion-v25-black-corduroy",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led authored review by Copilot / gpt-6.1-sol, rubric30/20/20/15/15. Owner explicitly adds one new deep-black oversized corduroy shacket without new reference photographs. Colour swatch is approximate. Collar, sleeves, two chest flaps, buttons and hem are retained preview construction from the existing navy reference, not newly verified physical details. Eight current smooth oversized crew inners, tucked, under an open untucked outer; six ordinary bottoms including indigo cargo denim. No joggers, Henleys, ribbed inners, half-sleeve inners or closed standalone shirt in this existing style edit; not universal incompatibility claims. Size, fibre, feel, dimensions and actual clearance unknown. Known trouser construction is used only as described in current inventory. Photographic base geometry/pose and cloth are approximate. No model, accessory, background, price or private personal rating earns points. No new dedicated editorial or personal rating is introduced."
+        },
+        "recommendation": {
+          "title": "Warm-sand slit / Washed blue jeans / black corduroy",
+          "mood": "everyday",
+          "reason": "Warm sand #c4a16d reads as a controlled warm chest strip against neutral deep black rather than another dark layer. Smooth knit and fine corduroy have distinct roles. The tucked inner anchors the oversized outer, though real thickness and clearance are unknown. Washed-blue straight denim separates the dark outer hem from the legs, but shifts some light downward. Its quieter pocket field leaves corduroy as the main texture; actual lengths and drape remain unknown. Available for review; held outside the existing editorial-only curated edit.",
+          "score": 0,
+          "status": "held",
+          "principle": "A narrow smooth inner opening, a dominant dark corduroy frame and a separately judged lower field",
+          "focalPoint": "Warm-sand slit inside the open deep-black corduroy outer"
+        }
+      },
+      "lilac-tee--blue-jeans--outer-black-corduroy-shacket": {
+        "assessment": {
+          "points": [
+            26,
+            17,
+            16,
+            13,
+            13
+          ],
+          "note": "Soft lilac #d3bfdd supplies a recognisable cool pastel centre without competing with black as the dominant outer field. Its smooth fabric contrasts with the wales; the gentle colour can feel disconnected if another lower-body accent becomes equally prominent. Tuck and open hem define roles, not fit. Washed-blue straight denim separates the dark outer hem from the legs, but shifts some light downward. Its quieter pocket field leaves corduroy as the main texture; actual lengths and drape remain unknown.",
+          "version": "valet-fashion-v25-black-corduroy",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led authored review by Copilot / gpt-6.1-sol, rubric30/20/20/15/15. Owner explicitly adds one new deep-black oversized corduroy shacket without new reference photographs. Colour swatch is approximate. Collar, sleeves, two chest flaps, buttons and hem are retained preview construction from the existing navy reference, not newly verified physical details. Eight current smooth oversized crew inners, tucked, under an open untucked outer; six ordinary bottoms including indigo cargo denim. No joggers, Henleys, ribbed inners, half-sleeve inners or closed standalone shirt in this existing style edit; not universal incompatibility claims. Size, fibre, feel, dimensions and actual clearance unknown. Known trouser construction is used only as described in current inventory. Photographic base geometry/pose and cloth are approximate. No model, accessory, background, price or private personal rating earns points. No new dedicated editorial or personal rating is introduced."
+        },
+        "recommendation": {
+          "title": "Lilac within black / Washed blue jeans / black corduroy",
+          "mood": "everyday",
+          "reason": "Soft lilac #d3bfdd supplies a recognisable cool pastel centre without competing with black as the dominant outer field. Its smooth fabric contrasts with the wales; the gentle colour can feel disconnected if another lower-body accent becomes equally prominent. Tuck and open hem define roles, not fit. Washed-blue straight denim separates the dark outer hem from the legs, but shifts some light downward. Its quieter pocket field leaves corduroy as the main texture; actual lengths and drape remain unknown. Available for review; held outside the existing editorial-only curated edit.",
+          "score": 0,
+          "status": "held",
+          "principle": "A narrow smooth inner opening, a dominant dark corduroy frame and a separately judged lower field",
+          "focalPoint": "Lilac within black inside the open deep-black corduroy outer"
+        }
+      },
+      "red-tee--blue-jeans--outer-black-corduroy-shacket": {
+        "assessment": {
+          "points": [
+            26,
+            17,
+            16,
+            13,
+            13
+          ],
+          "note": "Muted brick red #b73540 is the intentional warm accent within the deep-black frame, not an automatically superior high-contrast palette. A narrow smooth centre keeps the corduroy readable. Other saturated or busy lower details can compete; actual oversized layering bulk remains unverified. Washed-blue straight denim separates the dark outer hem from the legs, but shifts some light downward. Its quieter pocket field leaves corduroy as the main texture; actual lengths and drape remain unknown.",
+          "version": "valet-fashion-v25-black-corduroy",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led authored review by Copilot / gpt-6.1-sol, rubric30/20/20/15/15. Owner explicitly adds one new deep-black oversized corduroy shacket without new reference photographs. Colour swatch is approximate. Collar, sleeves, two chest flaps, buttons and hem are retained preview construction from the existing navy reference, not newly verified physical details. Eight current smooth oversized crew inners, tucked, under an open untucked outer; six ordinary bottoms including indigo cargo denim. No joggers, Henleys, ribbed inners, half-sleeve inners or closed standalone shirt in this existing style edit; not universal incompatibility claims. Size, fibre, feel, dimensions and actual clearance unknown. Known trouser construction is used only as described in current inventory. Photographic base geometry/pose and cloth are approximate. No model, accessory, background, price or private personal rating earns points. No new dedicated editorial or personal rating is introduced."
+        },
+        "recommendation": {
+          "title": "Brick-red centre / Washed blue jeans / black corduroy",
+          "mood": "everyday",
+          "reason": "Muted brick red #b73540 is the intentional warm accent within the deep-black frame, not an automatically superior high-contrast palette. A narrow smooth centre keeps the corduroy readable. Other saturated or busy lower details can compete; actual oversized layering bulk remains unverified. Washed-blue straight denim separates the dark outer hem from the legs, but shifts some light downward. Its quieter pocket field leaves corduroy as the main texture; actual lengths and drape remain unknown. Available for review; held outside the existing editorial-only curated edit.",
+          "score": 0,
+          "status": "held",
+          "principle": "A narrow smooth inner opening, a dominant dark corduroy frame and a separately judged lower field",
+          "focalPoint": "Brick-red centre inside the open deep-black corduroy outer"
+        }
+      },
+      "light-blue-long-sleeve--blue-jeans--outer-black-corduroy-shacket": {
+        "assessment": {
+          "points": [
+            27,
+            17,
+            16,
+            13,
+            13
+          ],
+          "note": "Light sky blue #9bc6dc makes a cool luminous opening inside the black corduroy. Its smooth knit avoids adding a second visible texture. Repetition with blue trousers can connect the pieces but may weaken the single chest focal area; unknown dimensions prevent a clearance claim. Washed-blue straight denim separates the dark outer hem from the legs, but shifts some light downward. Its quieter pocket field leaves corduroy as the main texture; actual lengths and drape remain unknown.",
+          "version": "valet-fashion-v25-black-corduroy",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led authored review by Copilot / gpt-6.1-sol, rubric30/20/20/15/15. Owner explicitly adds one new deep-black oversized corduroy shacket without new reference photographs. Colour swatch is approximate. Collar, sleeves, two chest flaps, buttons and hem are retained preview construction from the existing navy reference, not newly verified physical details. Eight current smooth oversized crew inners, tucked, under an open untucked outer; six ordinary bottoms including indigo cargo denim. No joggers, Henleys, ribbed inners, half-sleeve inners or closed standalone shirt in this existing style edit; not universal incompatibility claims. Size, fibre, feel, dimensions and actual clearance unknown. Known trouser construction is used only as described in current inventory. Photographic base geometry/pose and cloth are approximate. No model, accessory, background, price or private personal rating earns points. No new dedicated editorial or personal rating is introduced."
+        },
+        "recommendation": {
+          "title": "Sky-blue interval / Washed blue jeans / black corduroy",
+          "mood": "everyday",
+          "reason": "Light sky blue #9bc6dc makes a cool luminous opening inside the black corduroy. Its smooth knit avoids adding a second visible texture. Repetition with blue trousers can connect the pieces but may weaken the single chest focal area; unknown dimensions prevent a clearance claim. Washed-blue straight denim separates the dark outer hem from the legs, but shifts some light downward. Its quieter pocket field leaves corduroy as the main texture; actual lengths and drape remain unknown. Available for review; held outside the existing editorial-only curated edit.",
+          "score": 0,
+          "status": "held",
+          "principle": "A narrow smooth inner opening, a dominant dark corduroy frame and a separately judged lower field",
+          "focalPoint": "Sky-blue interval inside the open deep-black corduroy outer"
+        }
+      },
+      "baby-pink-long-sleeve--blue-jeans--outer-black-corduroy-shacket": {
+        "assessment": {
+          "points": [
+            27,
+            17,
+            16,
+            13,
+            13
+          ],
+          "note": "Baby pink #edc7d2 puts a soft warm light at the chest against the deep-black outline. The smooth centre and corduroy frame make the texture hierarchy clear, but another pale lower field can pull attention away from that opening. The tucked oversized inner has unmeasured bulk. Washed-blue straight denim separates the dark outer hem from the legs, but shifts some light downward. Its quieter pocket field leaves corduroy as the main texture; actual lengths and drape remain unknown.",
+          "version": "valet-fashion-v25-black-corduroy",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led authored review by Copilot / gpt-6.1-sol, rubric30/20/20/15/15. Owner explicitly adds one new deep-black oversized corduroy shacket without new reference photographs. Colour swatch is approximate. Collar, sleeves, two chest flaps, buttons and hem are retained preview construction from the existing navy reference, not newly verified physical details. Eight current smooth oversized crew inners, tucked, under an open untucked outer; six ordinary bottoms including indigo cargo denim. No joggers, Henleys, ribbed inners, half-sleeve inners or closed standalone shirt in this existing style edit; not universal incompatibility claims. Size, fibre, feel, dimensions and actual clearance unknown. Known trouser construction is used only as described in current inventory. Photographic base geometry/pose and cloth are approximate. No model, accessory, background, price or private personal rating earns points. No new dedicated editorial or personal rating is introduced."
+        },
+        "recommendation": {
+          "title": "Blush in corduroy / Washed blue jeans / black corduroy",
+          "mood": "everyday",
+          "reason": "Baby pink #edc7d2 puts a soft warm light at the chest against the deep-black outline. The smooth centre and corduroy frame make the texture hierarchy clear, but another pale lower field can pull attention away from that opening. The tucked oversized inner has unmeasured bulk. Washed-blue straight denim separates the dark outer hem from the legs, but shifts some light downward. Its quieter pocket field leaves corduroy as the main texture; actual lengths and drape remain unknown. Available for review; held outside the existing editorial-only curated edit.",
+          "score": 0,
+          "status": "held",
+          "principle": "A narrow smooth inner opening, a dominant dark corduroy frame and a separately judged lower field",
+          "focalPoint": "Blush in corduroy inside the open deep-black corduroy outer"
+        }
+      },
+      "navy-blue-long-sleeve--blue-jeans--outer-black-corduroy-shacket": {
+        "assessment": {
+          "points": [
+            25,
+            14,
+            16,
+            13,
+            12
+          ],
+          "note": "Deep navy #292f3e is only subtly above the black #151517 outer in value, so this is an intentional dark tonal layer, not a crisp focal centre. Cool navy inside neutral corduroy can work through texture and visible placket boundaries; low separation is the principal reservation. Real sleeve clearance is unknown. Washed-blue straight denim separates the dark outer hem from the legs, but shifts some light downward. Its quieter pocket field leaves corduroy as the main texture; actual lengths and drape remain unknown.",
+          "version": "valet-fashion-v25-black-corduroy",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led authored review by Copilot / gpt-6.1-sol, rubric30/20/20/15/15. Owner explicitly adds one new deep-black oversized corduroy shacket without new reference photographs. Colour swatch is approximate. Collar, sleeves, two chest flaps, buttons and hem are retained preview construction from the existing navy reference, not newly verified physical details. Eight current smooth oversized crew inners, tucked, under an open untucked outer; six ordinary bottoms including indigo cargo denim. No joggers, Henleys, ribbed inners, half-sleeve inners or closed standalone shirt in this existing style edit; not universal incompatibility claims. Size, fibre, feel, dimensions and actual clearance unknown. Known trouser construction is used only as described in current inventory. Photographic base geometry/pose and cloth are approximate. No model, accessory, background, price or private personal rating earns points. No new dedicated editorial or personal rating is introduced."
+        },
+        "recommendation": {
+          "title": "Midnight inset / Washed blue jeans / black corduroy",
+          "mood": "minimal",
+          "reason": "Deep navy #292f3e is only subtly above the black #151517 outer in value, so this is an intentional dark tonal layer, not a crisp focal centre. Cool navy inside neutral corduroy can work through texture and visible placket boundaries; low separation is the principal reservation. Real sleeve clearance is unknown. Washed-blue straight denim separates the dark outer hem from the legs, but shifts some light downward. Its quieter pocket field leaves corduroy as the main texture; actual lengths and drape remain unknown. Available for review; held outside the existing editorial-only curated edit.",
+          "score": 0,
+          "status": "held",
+          "principle": "A narrow smooth inner opening, a dominant dark corduroy frame and a separately judged lower field",
+          "focalPoint": "Midnight inset inside the open deep-black corduroy outer"
+        }
+      },
+      "charcoal-tee--black-cargos--outer-black-corduroy-shacket": {
+        "assessment": {
+          "points": [
+            23,
+            11,
+            17,
+            13,
+            11
+          ],
+          "note": "The muted charcoal #474944 opening is only moderately lighter than deep black #151517. Smooth knit against corduroy wales gives a restrained texture-led focus rather than a bright centre; the tucked oversized inner controls the hem but its real bulk is unknown. Straight black utility trousers steady the roomy outer and make a deliberate dark frame around the exposed inner. Close black values can merge the outer hem with the legs; utility pockets compete with the preview's unconfirmed chest flaps.",
+          "version": "valet-fashion-v25-black-corduroy",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led authored review by Copilot / gpt-6.1-sol, rubric30/20/20/15/15. Owner explicitly adds one new deep-black oversized corduroy shacket without new reference photographs. Colour swatch is approximate. Collar, sleeves, two chest flaps, buttons and hem are retained preview construction from the existing navy reference, not newly verified physical details. Eight current smooth oversized crew inners, tucked, under an open untucked outer; six ordinary bottoms including indigo cargo denim. No joggers, Henleys, ribbed inners, half-sleeve inners or closed standalone shirt in this existing style edit; not universal incompatibility claims. Size, fibre, feel, dimensions and actual clearance unknown. Known trouser construction is used only as described in current inventory. Photographic base geometry/pose and cloth are approximate. No model, accessory, background, price or private personal rating earns points. No new dedicated editorial or personal rating is introduced."
+        },
+        "recommendation": {
+          "title": "Charcoal aperture / Black cargo trousers / black corduroy",
+          "mood": "minimal",
+          "reason": "The muted charcoal #474944 opening is only moderately lighter than deep black #151517. Smooth knit against corduroy wales gives a restrained texture-led focus rather than a bright centre; the tucked oversized inner controls the hem but its real bulk is unknown. Straight black utility trousers steady the roomy outer and make a deliberate dark frame around the exposed inner. Close black values can merge the outer hem with the legs; utility pockets compete with the preview's unconfirmed chest flaps. Available for review; held outside the existing editorial-only curated edit.",
+          "score": 0,
+          "status": "held",
+          "principle": "A narrow smooth inner opening, a dominant dark corduroy frame and a separately judged lower field",
+          "focalPoint": "Charcoal aperture inside the open deep-black corduroy outer"
+        }
+      },
+      "white-tee--black-cargos--outer-black-corduroy-shacket": {
+        "assessment": {
+          "points": [
+            28,
+            19,
+            17,
+            13,
+            13
+          ],
+          "note": "Cloud white #eeeef0 creates a clean narrow light centre inside the deep-black corduroy frame. The smooth surface gives the wales room to lead; strong graphic clarity is the strength, while novelty is deliberately limited and oversized sleeve clearance is unmeasured. Straight black utility trousers steady the roomy outer and make a deliberate dark frame around the exposed inner. Close black values can merge the outer hem with the legs; utility pockets compete with the preview's unconfirmed chest flaps.",
+          "version": "valet-fashion-v25-black-corduroy",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led authored review by Copilot / gpt-6.1-sol, rubric30/20/20/15/15. Owner explicitly adds one new deep-black oversized corduroy shacket without new reference photographs. Colour swatch is approximate. Collar, sleeves, two chest flaps, buttons and hem are retained preview construction from the existing navy reference, not newly verified physical details. Eight current smooth oversized crew inners, tucked, under an open untucked outer; six ordinary bottoms including indigo cargo denim. No joggers, Henleys, ribbed inners, half-sleeve inners or closed standalone shirt in this existing style edit; not universal incompatibility claims. Size, fibre, feel, dimensions and actual clearance unknown. Known trouser construction is used only as described in current inventory. Photographic base geometry/pose and cloth are approximate. No model, accessory, background, price or private personal rating earns points. No new dedicated editorial or personal rating is introduced."
+        },
+        "recommendation": {
+          "title": "Cloud-white opening / Black cargo trousers / black corduroy",
+          "mood": "minimal",
+          "reason": "Cloud white #eeeef0 creates a clean narrow light centre inside the deep-black corduroy frame. The smooth surface gives the wales room to lead; strong graphic clarity is the strength, while novelty is deliberately limited and oversized sleeve clearance is unmeasured. Straight black utility trousers steady the roomy outer and make a deliberate dark frame around the exposed inner. Close black values can merge the outer hem with the legs; utility pockets compete with the preview's unconfirmed chest flaps. Available for review; held outside the existing editorial-only curated edit.",
+          "score": 0,
+          "status": "held",
+          "principle": "A narrow smooth inner opening, a dominant dark corduroy frame and a separately judged lower field",
+          "focalPoint": "Cloud-white opening inside the open deep-black corduroy outer"
+        }
+      },
+      "sand-tee--black-cargos--outer-black-corduroy-shacket": {
+        "assessment": {
+          "points": [
+            28,
+            18,
+            17,
+            14,
+            13
+          ],
+          "note": "Warm sand #c4a16d reads as a controlled warm chest strip against neutral deep black rather than another dark layer. Smooth knit and fine corduroy have distinct roles. The tucked inner anchors the oversized outer, though real thickness and clearance are unknown. Straight black utility trousers steady the roomy outer and make a deliberate dark frame around the exposed inner. Close black values can merge the outer hem with the legs; utility pockets compete with the preview's unconfirmed chest flaps.",
+          "version": "valet-fashion-v25-black-corduroy",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led authored review by Copilot / gpt-6.1-sol, rubric30/20/20/15/15. Owner explicitly adds one new deep-black oversized corduroy shacket without new reference photographs. Colour swatch is approximate. Collar, sleeves, two chest flaps, buttons and hem are retained preview construction from the existing navy reference, not newly verified physical details. Eight current smooth oversized crew inners, tucked, under an open untucked outer; six ordinary bottoms including indigo cargo denim. No joggers, Henleys, ribbed inners, half-sleeve inners or closed standalone shirt in this existing style edit; not universal incompatibility claims. Size, fibre, feel, dimensions and actual clearance unknown. Known trouser construction is used only as described in current inventory. Photographic base geometry/pose and cloth are approximate. No model, accessory, background, price or private personal rating earns points. No new dedicated editorial or personal rating is introduced."
+        },
+        "recommendation": {
+          "title": "Warm-sand slit / Black cargo trousers / black corduroy",
+          "mood": "everyday",
+          "reason": "Warm sand #c4a16d reads as a controlled warm chest strip against neutral deep black rather than another dark layer. Smooth knit and fine corduroy have distinct roles. The tucked inner anchors the oversized outer, though real thickness and clearance are unknown. Straight black utility trousers steady the roomy outer and make a deliberate dark frame around the exposed inner. Close black values can merge the outer hem with the legs; utility pockets compete with the preview's unconfirmed chest flaps. Available for review; held outside the existing editorial-only curated edit.",
+          "score": 0,
+          "status": "held",
+          "principle": "A narrow smooth inner opening, a dominant dark corduroy frame and a separately judged lower field",
+          "focalPoint": "Warm-sand slit inside the open deep-black corduroy outer"
+        }
+      },
+      "lilac-tee--black-cargos--outer-black-corduroy-shacket": {
+        "assessment": {
+          "points": [
+            28,
+            18,
+            17,
+            13,
+            14
+          ],
+          "note": "Soft lilac #d3bfdd supplies a recognisable cool pastel centre without competing with black as the dominant outer field. Its smooth fabric contrasts with the wales; the gentle colour can feel disconnected if another lower-body accent becomes equally prominent. Tuck and open hem define roles, not fit. Straight black utility trousers steady the roomy outer and make a deliberate dark frame around the exposed inner. Close black values can merge the outer hem with the legs; utility pockets compete with the preview's unconfirmed chest flaps.",
+          "version": "valet-fashion-v25-black-corduroy",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led authored review by Copilot / gpt-6.1-sol, rubric30/20/20/15/15. Owner explicitly adds one new deep-black oversized corduroy shacket without new reference photographs. Colour swatch is approximate. Collar, sleeves, two chest flaps, buttons and hem are retained preview construction from the existing navy reference, not newly verified physical details. Eight current smooth oversized crew inners, tucked, under an open untucked outer; six ordinary bottoms including indigo cargo denim. No joggers, Henleys, ribbed inners, half-sleeve inners or closed standalone shirt in this existing style edit; not universal incompatibility claims. Size, fibre, feel, dimensions and actual clearance unknown. Known trouser construction is used only as described in current inventory. Photographic base geometry/pose and cloth are approximate. No model, accessory, background, price or private personal rating earns points. No new dedicated editorial or personal rating is introduced."
+        },
+        "recommendation": {
+          "title": "Lilac within black / Black cargo trousers / black corduroy",
+          "mood": "everyday",
+          "reason": "Soft lilac #d3bfdd supplies a recognisable cool pastel centre without competing with black as the dominant outer field. Its smooth fabric contrasts with the wales; the gentle colour can feel disconnected if another lower-body accent becomes equally prominent. Tuck and open hem define roles, not fit. Straight black utility trousers steady the roomy outer and make a deliberate dark frame around the exposed inner. Close black values can merge the outer hem with the legs; utility pockets compete with the preview's unconfirmed chest flaps. Available for review; held outside the existing editorial-only curated edit.",
+          "score": 0,
+          "status": "held",
+          "principle": "A narrow smooth inner opening, a dominant dark corduroy frame and a separately judged lower field",
+          "focalPoint": "Lilac within black inside the open deep-black corduroy outer"
+        }
+      },
+      "red-tee--black-cargos--outer-black-corduroy-shacket": {
+        "assessment": {
+          "points": [
+            28,
+            18,
+            17,
+            13,
+            14
+          ],
+          "note": "Muted brick red #b73540 is the intentional warm accent within the deep-black frame, not an automatically superior high-contrast palette. A narrow smooth centre keeps the corduroy readable. Other saturated or busy lower details can compete; actual oversized layering bulk remains unverified. Straight black utility trousers steady the roomy outer and make a deliberate dark frame around the exposed inner. Close black values can merge the outer hem with the legs; utility pockets compete with the preview's unconfirmed chest flaps.",
+          "version": "valet-fashion-v25-black-corduroy",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led authored review by Copilot / gpt-6.1-sol, rubric30/20/20/15/15. Owner explicitly adds one new deep-black oversized corduroy shacket without new reference photographs. Colour swatch is approximate. Collar, sleeves, two chest flaps, buttons and hem are retained preview construction from the existing navy reference, not newly verified physical details. Eight current smooth oversized crew inners, tucked, under an open untucked outer; six ordinary bottoms including indigo cargo denim. No joggers, Henleys, ribbed inners, half-sleeve inners or closed standalone shirt in this existing style edit; not universal incompatibility claims. Size, fibre, feel, dimensions and actual clearance unknown. Known trouser construction is used only as described in current inventory. Photographic base geometry/pose and cloth are approximate. No model, accessory, background, price or private personal rating earns points. No new dedicated editorial or personal rating is introduced."
+        },
+        "recommendation": {
+          "title": "Brick-red centre / Black cargo trousers / black corduroy",
+          "mood": "everyday",
+          "reason": "Muted brick red #b73540 is the intentional warm accent within the deep-black frame, not an automatically superior high-contrast palette. A narrow smooth centre keeps the corduroy readable. Other saturated or busy lower details can compete; actual oversized layering bulk remains unverified. Straight black utility trousers steady the roomy outer and make a deliberate dark frame around the exposed inner. Close black values can merge the outer hem with the legs; utility pockets compete with the preview's unconfirmed chest flaps. Available for review; held outside the existing editorial-only curated edit.",
+          "score": 0,
+          "status": "held",
+          "principle": "A narrow smooth inner opening, a dominant dark corduroy frame and a separately judged lower field",
+          "focalPoint": "Brick-red centre inside the open deep-black corduroy outer"
+        }
+      },
+      "light-blue-long-sleeve--black-cargos--outer-black-corduroy-shacket": {
+        "assessment": {
+          "points": [
+            28,
+            18,
+            17,
+            13,
+            13
+          ],
+          "note": "Light sky blue #9bc6dc makes a cool luminous opening inside the black corduroy. Its smooth knit avoids adding a second visible texture. Repetition with blue trousers can connect the pieces but may weaken the single chest focal area; unknown dimensions prevent a clearance claim. Straight black utility trousers steady the roomy outer and make a deliberate dark frame around the exposed inner. Close black values can merge the outer hem with the legs; utility pockets compete with the preview's unconfirmed chest flaps.",
+          "version": "valet-fashion-v25-black-corduroy",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led authored review by Copilot / gpt-6.1-sol, rubric30/20/20/15/15. Owner explicitly adds one new deep-black oversized corduroy shacket without new reference photographs. Colour swatch is approximate. Collar, sleeves, two chest flaps, buttons and hem are retained preview construction from the existing navy reference, not newly verified physical details. Eight current smooth oversized crew inners, tucked, under an open untucked outer; six ordinary bottoms including indigo cargo denim. No joggers, Henleys, ribbed inners, half-sleeve inners or closed standalone shirt in this existing style edit; not universal incompatibility claims. Size, fibre, feel, dimensions and actual clearance unknown. Known trouser construction is used only as described in current inventory. Photographic base geometry/pose and cloth are approximate. No model, accessory, background, price or private personal rating earns points. No new dedicated editorial or personal rating is introduced."
+        },
+        "recommendation": {
+          "title": "Sky-blue interval / Black cargo trousers / black corduroy",
+          "mood": "everyday",
+          "reason": "Light sky blue #9bc6dc makes a cool luminous opening inside the black corduroy. Its smooth knit avoids adding a second visible texture. Repetition with blue trousers can connect the pieces but may weaken the single chest focal area; unknown dimensions prevent a clearance claim. Straight black utility trousers steady the roomy outer and make a deliberate dark frame around the exposed inner. Close black values can merge the outer hem with the legs; utility pockets compete with the preview's unconfirmed chest flaps. Available for review; held outside the existing editorial-only curated edit.",
+          "score": 0,
+          "status": "held",
+          "principle": "A narrow smooth inner opening, a dominant dark corduroy frame and a separately judged lower field",
+          "focalPoint": "Sky-blue interval inside the open deep-black corduroy outer"
+        }
+      },
+      "baby-pink-long-sleeve--black-cargos--outer-black-corduroy-shacket": {
+        "assessment": {
+          "points": [
+            28,
+            18,
+            17,
+            13,
+            14
+          ],
+          "note": "Baby pink #edc7d2 puts a soft warm light at the chest against the deep-black outline. The smooth centre and corduroy frame make the texture hierarchy clear, but another pale lower field can pull attention away from that opening. The tucked oversized inner has unmeasured bulk. Straight black utility trousers steady the roomy outer and make a deliberate dark frame around the exposed inner. Close black values can merge the outer hem with the legs; utility pockets compete with the preview's unconfirmed chest flaps.",
+          "version": "valet-fashion-v25-black-corduroy",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led authored review by Copilot / gpt-6.1-sol, rubric30/20/20/15/15. Owner explicitly adds one new deep-black oversized corduroy shacket without new reference photographs. Colour swatch is approximate. Collar, sleeves, two chest flaps, buttons and hem are retained preview construction from the existing navy reference, not newly verified physical details. Eight current smooth oversized crew inners, tucked, under an open untucked outer; six ordinary bottoms including indigo cargo denim. No joggers, Henleys, ribbed inners, half-sleeve inners or closed standalone shirt in this existing style edit; not universal incompatibility claims. Size, fibre, feel, dimensions and actual clearance unknown. Known trouser construction is used only as described in current inventory. Photographic base geometry/pose and cloth are approximate. No model, accessory, background, price or private personal rating earns points. No new dedicated editorial or personal rating is introduced."
+        },
+        "recommendation": {
+          "title": "Blush in corduroy / Black cargo trousers / black corduroy",
+          "mood": "everyday",
+          "reason": "Baby pink #edc7d2 puts a soft warm light at the chest against the deep-black outline. The smooth centre and corduroy frame make the texture hierarchy clear, but another pale lower field can pull attention away from that opening. The tucked oversized inner has unmeasured bulk. Straight black utility trousers steady the roomy outer and make a deliberate dark frame around the exposed inner. Close black values can merge the outer hem with the legs; utility pockets compete with the preview's unconfirmed chest flaps. Available for review; held outside the existing editorial-only curated edit.",
+          "score": 0,
+          "status": "held",
+          "principle": "A narrow smooth inner opening, a dominant dark corduroy frame and a separately judged lower field",
+          "focalPoint": "Blush in corduroy inside the open deep-black corduroy outer"
+        }
+      },
+      "navy-blue-long-sleeve--black-cargos--outer-black-corduroy-shacket": {
+        "assessment": {
+          "points": [
+            24,
+            10,
+            17,
+            13,
+            11
+          ],
+          "note": "Deep navy #292f3e is only subtly above the black #151517 outer in value, so this is an intentional dark tonal layer, not a crisp focal centre. Cool navy inside neutral corduroy can work through texture and visible placket boundaries; low separation is the principal reservation. Real sleeve clearance is unknown. Straight black utility trousers steady the roomy outer and make a deliberate dark frame around the exposed inner. Close black values can merge the outer hem with the legs; utility pockets compete with the preview's unconfirmed chest flaps.",
+          "version": "valet-fashion-v25-black-corduroy",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led authored review by Copilot / gpt-6.1-sol, rubric30/20/20/15/15. Owner explicitly adds one new deep-black oversized corduroy shacket without new reference photographs. Colour swatch is approximate. Collar, sleeves, two chest flaps, buttons and hem are retained preview construction from the existing navy reference, not newly verified physical details. Eight current smooth oversized crew inners, tucked, under an open untucked outer; six ordinary bottoms including indigo cargo denim. No joggers, Henleys, ribbed inners, half-sleeve inners or closed standalone shirt in this existing style edit; not universal incompatibility claims. Size, fibre, feel, dimensions and actual clearance unknown. Known trouser construction is used only as described in current inventory. Photographic base geometry/pose and cloth are approximate. No model, accessory, background, price or private personal rating earns points. No new dedicated editorial or personal rating is introduced."
+        },
+        "recommendation": {
+          "title": "Midnight inset / Black cargo trousers / black corduroy",
+          "mood": "minimal",
+          "reason": "Deep navy #292f3e is only subtly above the black #151517 outer in value, so this is an intentional dark tonal layer, not a crisp focal centre. Cool navy inside neutral corduroy can work through texture and visible placket boundaries; low separation is the principal reservation. Real sleeve clearance is unknown. Straight black utility trousers steady the roomy outer and make a deliberate dark frame around the exposed inner. Close black values can merge the outer hem with the legs; utility pockets compete with the preview's unconfirmed chest flaps. Available for review; held outside the existing editorial-only curated edit.",
+          "score": 0,
+          "status": "held",
+          "principle": "A narrow smooth inner opening, a dominant dark corduroy frame and a separately judged lower field",
+          "focalPoint": "Midnight inset inside the open deep-black corduroy outer"
+        }
+      },
+      "charcoal-tee--deep-charcoal-cargos--outer-black-corduroy-shacket": {
+        "assessment": {
+          "points": [
+            24,
+            13,
+            17,
+            13,
+            12
+          ],
+          "note": "The muted charcoal #474944 opening is only moderately lighter than deep black #151517. Smooth knit against corduroy wales gives a restrained texture-led focus rather than a bright centre; the tucked oversized inner controls the hem but its real bulk is unknown. Straight deep-charcoal utility trousers lift the lower value gently above the black outer. This is clearer than black-on-black but still quiet; the utility details can divide attention with the preview's chest pockets.",
+          "version": "valet-fashion-v25-black-corduroy",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led authored review by Copilot / gpt-6.1-sol, rubric30/20/20/15/15. Owner explicitly adds one new deep-black oversized corduroy shacket without new reference photographs. Colour swatch is approximate. Collar, sleeves, two chest flaps, buttons and hem are retained preview construction from the existing navy reference, not newly verified physical details. Eight current smooth oversized crew inners, tucked, under an open untucked outer; six ordinary bottoms including indigo cargo denim. No joggers, Henleys, ribbed inners, half-sleeve inners or closed standalone shirt in this existing style edit; not universal incompatibility claims. Size, fibre, feel, dimensions and actual clearance unknown. Known trouser construction is used only as described in current inventory. Photographic base geometry/pose and cloth are approximate. No model, accessory, background, price or private personal rating earns points. No new dedicated editorial or personal rating is introduced."
+        },
+        "recommendation": {
+          "title": "Charcoal aperture / Deep charcoal cargo trousers / black corduroy",
+          "mood": "minimal",
+          "reason": "The muted charcoal #474944 opening is only moderately lighter than deep black #151517. Smooth knit against corduroy wales gives a restrained texture-led focus rather than a bright centre; the tucked oversized inner controls the hem but its real bulk is unknown. Straight deep-charcoal utility trousers lift the lower value gently above the black outer. This is clearer than black-on-black but still quiet; the utility details can divide attention with the preview's chest pockets. Available for review; held outside the existing editorial-only curated edit.",
+          "score": 0,
+          "status": "held",
+          "principle": "A narrow smooth inner opening, a dominant dark corduroy frame and a separately judged lower field",
+          "focalPoint": "Charcoal aperture inside the open deep-black corduroy outer"
+        }
+      },
+      "white-tee--deep-charcoal-cargos--outer-black-corduroy-shacket": {
+        "assessment": {
+          "points": [
+            28,
+            18,
+            17,
+            13,
+            13
+          ],
+          "note": "Cloud white #eeeef0 creates a clean narrow light centre inside the deep-black corduroy frame. The smooth surface gives the wales room to lead; strong graphic clarity is the strength, while novelty is deliberately limited and oversized sleeve clearance is unmeasured. Straight deep-charcoal utility trousers lift the lower value gently above the black outer. This is clearer than black-on-black but still quiet; the utility details can divide attention with the preview's chest pockets.",
+          "version": "valet-fashion-v25-black-corduroy",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led authored review by Copilot / gpt-6.1-sol, rubric30/20/20/15/15. Owner explicitly adds one new deep-black oversized corduroy shacket without new reference photographs. Colour swatch is approximate. Collar, sleeves, two chest flaps, buttons and hem are retained preview construction from the existing navy reference, not newly verified physical details. Eight current smooth oversized crew inners, tucked, under an open untucked outer; six ordinary bottoms including indigo cargo denim. No joggers, Henleys, ribbed inners, half-sleeve inners or closed standalone shirt in this existing style edit; not universal incompatibility claims. Size, fibre, feel, dimensions and actual clearance unknown. Known trouser construction is used only as described in current inventory. Photographic base geometry/pose and cloth are approximate. No model, accessory, background, price or private personal rating earns points. No new dedicated editorial or personal rating is introduced."
+        },
+        "recommendation": {
+          "title": "Cloud-white opening / Deep charcoal cargo trousers / black corduroy",
+          "mood": "minimal",
+          "reason": "Cloud white #eeeef0 creates a clean narrow light centre inside the deep-black corduroy frame. The smooth surface gives the wales room to lead; strong graphic clarity is the strength, while novelty is deliberately limited and oversized sleeve clearance is unmeasured. Straight deep-charcoal utility trousers lift the lower value gently above the black outer. This is clearer than black-on-black but still quiet; the utility details can divide attention with the preview's chest pockets. Available for review; held outside the existing editorial-only curated edit.",
+          "score": 0,
+          "status": "held",
+          "principle": "A narrow smooth inner opening, a dominant dark corduroy frame and a separately judged lower field",
+          "focalPoint": "Cloud-white opening inside the open deep-black corduroy outer"
+        }
+      },
+      "sand-tee--deep-charcoal-cargos--outer-black-corduroy-shacket": {
+        "assessment": {
+          "points": [
+            27,
+            17,
+            17,
+            13,
+            13
+          ],
+          "note": "Warm sand #c4a16d reads as a controlled warm chest strip against neutral deep black rather than another dark layer. Smooth knit and fine corduroy have distinct roles. The tucked inner anchors the oversized outer, though real thickness and clearance are unknown. Straight deep-charcoal utility trousers lift the lower value gently above the black outer. This is clearer than black-on-black but still quiet; the utility details can divide attention with the preview's chest pockets.",
+          "version": "valet-fashion-v25-black-corduroy",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led authored review by Copilot / gpt-6.1-sol, rubric30/20/20/15/15. Owner explicitly adds one new deep-black oversized corduroy shacket without new reference photographs. Colour swatch is approximate. Collar, sleeves, two chest flaps, buttons and hem are retained preview construction from the existing navy reference, not newly verified physical details. Eight current smooth oversized crew inners, tucked, under an open untucked outer; six ordinary bottoms including indigo cargo denim. No joggers, Henleys, ribbed inners, half-sleeve inners or closed standalone shirt in this existing style edit; not universal incompatibility claims. Size, fibre, feel, dimensions and actual clearance unknown. Known trouser construction is used only as described in current inventory. Photographic base geometry/pose and cloth are approximate. No model, accessory, background, price or private personal rating earns points. No new dedicated editorial or personal rating is introduced."
+        },
+        "recommendation": {
+          "title": "Warm-sand slit / Deep charcoal cargo trousers / black corduroy",
+          "mood": "everyday",
+          "reason": "Warm sand #c4a16d reads as a controlled warm chest strip against neutral deep black rather than another dark layer. Smooth knit and fine corduroy have distinct roles. The tucked inner anchors the oversized outer, though real thickness and clearance are unknown. Straight deep-charcoal utility trousers lift the lower value gently above the black outer. This is clearer than black-on-black but still quiet; the utility details can divide attention with the preview's chest pockets. Available for review; held outside the existing editorial-only curated edit.",
+          "score": 0,
+          "status": "held",
+          "principle": "A narrow smooth inner opening, a dominant dark corduroy frame and a separately judged lower field",
+          "focalPoint": "Warm-sand slit inside the open deep-black corduroy outer"
+        }
+      },
+      "lilac-tee--deep-charcoal-cargos--outer-black-corduroy-shacket": {
+        "assessment": {
+          "points": [
+            27,
+            17,
+            17,
+            13,
+            13
+          ],
+          "note": "Soft lilac #d3bfdd supplies a recognisable cool pastel centre without competing with black as the dominant outer field. Its smooth fabric contrasts with the wales; the gentle colour can feel disconnected if another lower-body accent becomes equally prominent. Tuck and open hem define roles, not fit. Straight deep-charcoal utility trousers lift the lower value gently above the black outer. This is clearer than black-on-black but still quiet; the utility details can divide attention with the preview's chest pockets.",
+          "version": "valet-fashion-v25-black-corduroy",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led authored review by Copilot / gpt-6.1-sol, rubric30/20/20/15/15. Owner explicitly adds one new deep-black oversized corduroy shacket without new reference photographs. Colour swatch is approximate. Collar, sleeves, two chest flaps, buttons and hem are retained preview construction from the existing navy reference, not newly verified physical details. Eight current smooth oversized crew inners, tucked, under an open untucked outer; six ordinary bottoms including indigo cargo denim. No joggers, Henleys, ribbed inners, half-sleeve inners or closed standalone shirt in this existing style edit; not universal incompatibility claims. Size, fibre, feel, dimensions and actual clearance unknown. Known trouser construction is used only as described in current inventory. Photographic base geometry/pose and cloth are approximate. No model, accessory, background, price or private personal rating earns points. No new dedicated editorial or personal rating is introduced."
+        },
+        "recommendation": {
+          "title": "Lilac within black / Deep charcoal cargo trousers / black corduroy",
+          "mood": "everyday",
+          "reason": "Soft lilac #d3bfdd supplies a recognisable cool pastel centre without competing with black as the dominant outer field. Its smooth fabric contrasts with the wales; the gentle colour can feel disconnected if another lower-body accent becomes equally prominent. Tuck and open hem define roles, not fit. Straight deep-charcoal utility trousers lift the lower value gently above the black outer. This is clearer than black-on-black but still quiet; the utility details can divide attention with the preview's chest pockets. Available for review; held outside the existing editorial-only curated edit.",
+          "score": 0,
+          "status": "held",
+          "principle": "A narrow smooth inner opening, a dominant dark corduroy frame and a separately judged lower field",
+          "focalPoint": "Lilac within black inside the open deep-black corduroy outer"
+        }
+      },
+      "red-tee--deep-charcoal-cargos--outer-black-corduroy-shacket": {
+        "assessment": {
+          "points": [
+            27,
+            17,
+            17,
+            13,
+            13
+          ],
+          "note": "Muted brick red #b73540 is the intentional warm accent within the deep-black frame, not an automatically superior high-contrast palette. A narrow smooth centre keeps the corduroy readable. Other saturated or busy lower details can compete; actual oversized layering bulk remains unverified. Straight deep-charcoal utility trousers lift the lower value gently above the black outer. This is clearer than black-on-black but still quiet; the utility details can divide attention with the preview's chest pockets.",
+          "version": "valet-fashion-v25-black-corduroy",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led authored review by Copilot / gpt-6.1-sol, rubric30/20/20/15/15. Owner explicitly adds one new deep-black oversized corduroy shacket without new reference photographs. Colour swatch is approximate. Collar, sleeves, two chest flaps, buttons and hem are retained preview construction from the existing navy reference, not newly verified physical details. Eight current smooth oversized crew inners, tucked, under an open untucked outer; six ordinary bottoms including indigo cargo denim. No joggers, Henleys, ribbed inners, half-sleeve inners or closed standalone shirt in this existing style edit; not universal incompatibility claims. Size, fibre, feel, dimensions and actual clearance unknown. Known trouser construction is used only as described in current inventory. Photographic base geometry/pose and cloth are approximate. No model, accessory, background, price or private personal rating earns points. No new dedicated editorial or personal rating is introduced."
+        },
+        "recommendation": {
+          "title": "Brick-red centre / Deep charcoal cargo trousers / black corduroy",
+          "mood": "everyday",
+          "reason": "Muted brick red #b73540 is the intentional warm accent within the deep-black frame, not an automatically superior high-contrast palette. A narrow smooth centre keeps the corduroy readable. Other saturated or busy lower details can compete; actual oversized layering bulk remains unverified. Straight deep-charcoal utility trousers lift the lower value gently above the black outer. This is clearer than black-on-black but still quiet; the utility details can divide attention with the preview's chest pockets. Available for review; held outside the existing editorial-only curated edit.",
+          "score": 0,
+          "status": "held",
+          "principle": "A narrow smooth inner opening, a dominant dark corduroy frame and a separately judged lower field",
+          "focalPoint": "Brick-red centre inside the open deep-black corduroy outer"
+        }
+      },
+      "light-blue-long-sleeve--deep-charcoal-cargos--outer-black-corduroy-shacket": {
+        "assessment": {
+          "points": [
+            27,
+            17,
+            17,
+            13,
+            13
+          ],
+          "note": "Light sky blue #9bc6dc makes a cool luminous opening inside the black corduroy. Its smooth knit avoids adding a second visible texture. Repetition with blue trousers can connect the pieces but may weaken the single chest focal area; unknown dimensions prevent a clearance claim. Straight deep-charcoal utility trousers lift the lower value gently above the black outer. This is clearer than black-on-black but still quiet; the utility details can divide attention with the preview's chest pockets.",
+          "version": "valet-fashion-v25-black-corduroy",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led authored review by Copilot / gpt-6.1-sol, rubric30/20/20/15/15. Owner explicitly adds one new deep-black oversized corduroy shacket without new reference photographs. Colour swatch is approximate. Collar, sleeves, two chest flaps, buttons and hem are retained preview construction from the existing navy reference, not newly verified physical details. Eight current smooth oversized crew inners, tucked, under an open untucked outer; six ordinary bottoms including indigo cargo denim. No joggers, Henleys, ribbed inners, half-sleeve inners or closed standalone shirt in this existing style edit; not universal incompatibility claims. Size, fibre, feel, dimensions and actual clearance unknown. Known trouser construction is used only as described in current inventory. Photographic base geometry/pose and cloth are approximate. No model, accessory, background, price or private personal rating earns points. No new dedicated editorial or personal rating is introduced."
+        },
+        "recommendation": {
+          "title": "Sky-blue interval / Deep charcoal cargo trousers / black corduroy",
+          "mood": "everyday",
+          "reason": "Light sky blue #9bc6dc makes a cool luminous opening inside the black corduroy. Its smooth knit avoids adding a second visible texture. Repetition with blue trousers can connect the pieces but may weaken the single chest focal area; unknown dimensions prevent a clearance claim. Straight deep-charcoal utility trousers lift the lower value gently above the black outer. This is clearer than black-on-black but still quiet; the utility details can divide attention with the preview's chest pockets. Available for review; held outside the existing editorial-only curated edit.",
+          "score": 0,
+          "status": "held",
+          "principle": "A narrow smooth inner opening, a dominant dark corduroy frame and a separately judged lower field",
+          "focalPoint": "Sky-blue interval inside the open deep-black corduroy outer"
+        }
+      },
+      "baby-pink-long-sleeve--deep-charcoal-cargos--outer-black-corduroy-shacket": {
+        "assessment": {
+          "points": [
+            27,
+            17,
+            17,
+            13,
+            13
+          ],
+          "note": "Baby pink #edc7d2 puts a soft warm light at the chest against the deep-black outline. The smooth centre and corduroy frame make the texture hierarchy clear, but another pale lower field can pull attention away from that opening. The tucked oversized inner has unmeasured bulk. Straight deep-charcoal utility trousers lift the lower value gently above the black outer. This is clearer than black-on-black but still quiet; the utility details can divide attention with the preview's chest pockets.",
+          "version": "valet-fashion-v25-black-corduroy",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led authored review by Copilot / gpt-6.1-sol, rubric30/20/20/15/15. Owner explicitly adds one new deep-black oversized corduroy shacket without new reference photographs. Colour swatch is approximate. Collar, sleeves, two chest flaps, buttons and hem are retained preview construction from the existing navy reference, not newly verified physical details. Eight current smooth oversized crew inners, tucked, under an open untucked outer; six ordinary bottoms including indigo cargo denim. No joggers, Henleys, ribbed inners, half-sleeve inners or closed standalone shirt in this existing style edit; not universal incompatibility claims. Size, fibre, feel, dimensions and actual clearance unknown. Known trouser construction is used only as described in current inventory. Photographic base geometry/pose and cloth are approximate. No model, accessory, background, price or private personal rating earns points. No new dedicated editorial or personal rating is introduced."
+        },
+        "recommendation": {
+          "title": "Blush in corduroy / Deep charcoal cargo trousers / black corduroy",
+          "mood": "everyday",
+          "reason": "Baby pink #edc7d2 puts a soft warm light at the chest against the deep-black outline. The smooth centre and corduroy frame make the texture hierarchy clear, but another pale lower field can pull attention away from that opening. The tucked oversized inner has unmeasured bulk. Straight deep-charcoal utility trousers lift the lower value gently above the black outer. This is clearer than black-on-black but still quiet; the utility details can divide attention with the preview's chest pockets. Available for review; held outside the existing editorial-only curated edit.",
+          "score": 0,
+          "status": "held",
+          "principle": "A narrow smooth inner opening, a dominant dark corduroy frame and a separately judged lower field",
+          "focalPoint": "Blush in corduroy inside the open deep-black corduroy outer"
+        }
+      },
+      "navy-blue-long-sleeve--deep-charcoal-cargos--outer-black-corduroy-shacket": {
+        "assessment": {
+          "points": [
+            25,
+            12,
+            17,
+            13,
+            12
+          ],
+          "note": "Deep navy #292f3e is only subtly above the black #151517 outer in value, so this is an intentional dark tonal layer, not a crisp focal centre. Cool navy inside neutral corduroy can work through texture and visible placket boundaries; low separation is the principal reservation. Real sleeve clearance is unknown. Straight deep-charcoal utility trousers lift the lower value gently above the black outer. This is clearer than black-on-black but still quiet; the utility details can divide attention with the preview's chest pockets.",
+          "version": "valet-fashion-v25-black-corduroy",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led authored review by Copilot / gpt-6.1-sol, rubric30/20/20/15/15. Owner explicitly adds one new deep-black oversized corduroy shacket without new reference photographs. Colour swatch is approximate. Collar, sleeves, two chest flaps, buttons and hem are retained preview construction from the existing navy reference, not newly verified physical details. Eight current smooth oversized crew inners, tucked, under an open untucked outer; six ordinary bottoms including indigo cargo denim. No joggers, Henleys, ribbed inners, half-sleeve inners or closed standalone shirt in this existing style edit; not universal incompatibility claims. Size, fibre, feel, dimensions and actual clearance unknown. Known trouser construction is used only as described in current inventory. Photographic base geometry/pose and cloth are approximate. No model, accessory, background, price or private personal rating earns points. No new dedicated editorial or personal rating is introduced."
+        },
+        "recommendation": {
+          "title": "Midnight inset / Deep charcoal cargo trousers / black corduroy",
+          "mood": "minimal",
+          "reason": "Deep navy #292f3e is only subtly above the black #151517 outer in value, so this is an intentional dark tonal layer, not a crisp focal centre. Cool navy inside neutral corduroy can work through texture and visible placket boundaries; low separation is the principal reservation. Real sleeve clearance is unknown. Straight deep-charcoal utility trousers lift the lower value gently above the black outer. This is clearer than black-on-black but still quiet; the utility details can divide attention with the preview's chest pockets. Available for review; held outside the existing editorial-only curated edit.",
+          "score": 0,
+          "status": "held",
+          "principle": "A narrow smooth inner opening, a dominant dark corduroy frame and a separately judged lower field",
+          "focalPoint": "Midnight inset inside the open deep-black corduroy outer"
+        }
+      },
+      "charcoal-tee--olive-cargos--outer-black-corduroy-shacket": {
+        "assessment": {
+          "points": [
+            25,
+            15,
+            15,
+            12,
+            12
+          ],
+          "note": "The muted charcoal #474944 opening is only moderately lighter than deep black #151517. Smooth knit against corduroy wales gives a restrained texture-led focus rather than a bright centre; the tucked oversized inner controls the hem but its real bulk is unknown. Muted olive introduces an earthy lower block beneath black corduroy. Cargo construction is approximate, so no precise leg taper or pocket clearance is credited; coloured inner and olive must not become two competing accents.",
+          "version": "valet-fashion-v25-black-corduroy",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led authored review by Copilot / gpt-6.1-sol, rubric30/20/20/15/15. Owner explicitly adds one new deep-black oversized corduroy shacket without new reference photographs. Colour swatch is approximate. Collar, sleeves, two chest flaps, buttons and hem are retained preview construction from the existing navy reference, not newly verified physical details. Eight current smooth oversized crew inners, tucked, under an open untucked outer; six ordinary bottoms including indigo cargo denim. No joggers, Henleys, ribbed inners, half-sleeve inners or closed standalone shirt in this existing style edit; not universal incompatibility claims. Size, fibre, feel, dimensions and actual clearance unknown. Known trouser construction is used only as described in current inventory. Photographic base geometry/pose and cloth are approximate. No model, accessory, background, price or private personal rating earns points. No new dedicated editorial or personal rating is introduced."
+        },
+        "recommendation": {
+          "title": "Charcoal aperture / Olive-green cargo trousers / black corduroy",
+          "mood": "minimal",
+          "reason": "The muted charcoal #474944 opening is only moderately lighter than deep black #151517. Smooth knit against corduroy wales gives a restrained texture-led focus rather than a bright centre; the tucked oversized inner controls the hem but its real bulk is unknown. Muted olive introduces an earthy lower block beneath black corduroy. Cargo construction is approximate, so no precise leg taper or pocket clearance is credited; coloured inner and olive must not become two competing accents. Available for review; held outside the existing editorial-only curated edit.",
+          "score": 0,
+          "status": "held",
+          "principle": "A narrow smooth inner opening, a dominant dark corduroy frame and a separately judged lower field",
+          "focalPoint": "Charcoal aperture inside the open deep-black corduroy outer"
+        }
+      },
+      "white-tee--olive-cargos--outer-black-corduroy-shacket": {
+        "assessment": {
+          "points": [
+            27,
+            18,
+            15,
+            12,
+            13
+          ],
+          "note": "Cloud white #eeeef0 creates a clean narrow light centre inside the deep-black corduroy frame. The smooth surface gives the wales room to lead; strong graphic clarity is the strength, while novelty is deliberately limited and oversized sleeve clearance is unmeasured. Muted olive introduces an earthy lower block beneath black corduroy. Cargo construction is approximate, so no precise leg taper or pocket clearance is credited; coloured inner and olive must not become two competing accents.",
+          "version": "valet-fashion-v25-black-corduroy",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led authored review by Copilot / gpt-6.1-sol, rubric30/20/20/15/15. Owner explicitly adds one new deep-black oversized corduroy shacket without new reference photographs. Colour swatch is approximate. Collar, sleeves, two chest flaps, buttons and hem are retained preview construction from the existing navy reference, not newly verified physical details. Eight current smooth oversized crew inners, tucked, under an open untucked outer; six ordinary bottoms including indigo cargo denim. No joggers, Henleys, ribbed inners, half-sleeve inners or closed standalone shirt in this existing style edit; not universal incompatibility claims. Size, fibre, feel, dimensions and actual clearance unknown. Known trouser construction is used only as described in current inventory. Photographic base geometry/pose and cloth are approximate. No model, accessory, background, price or private personal rating earns points. No new dedicated editorial or personal rating is introduced."
+        },
+        "recommendation": {
+          "title": "Cloud-white opening / Olive-green cargo trousers / black corduroy",
+          "mood": "minimal",
+          "reason": "Cloud white #eeeef0 creates a clean narrow light centre inside the deep-black corduroy frame. The smooth surface gives the wales room to lead; strong graphic clarity is the strength, while novelty is deliberately limited and oversized sleeve clearance is unmeasured. Muted olive introduces an earthy lower block beneath black corduroy. Cargo construction is approximate, so no precise leg taper or pocket clearance is credited; coloured inner and olive must not become two competing accents. Available for review; held outside the existing editorial-only curated edit.",
+          "score": 0,
+          "status": "held",
+          "principle": "A narrow smooth inner opening, a dominant dark corduroy frame and a separately judged lower field",
+          "focalPoint": "Cloud-white opening inside the open deep-black corduroy outer"
+        }
+      },
+      "sand-tee--olive-cargos--outer-black-corduroy-shacket": {
+        "assessment": {
+          "points": [
+            27,
+            17,
+            15,
+            12,
+            13
+          ],
+          "note": "Warm sand #c4a16d reads as a controlled warm chest strip against neutral deep black rather than another dark layer. Smooth knit and fine corduroy have distinct roles. The tucked inner anchors the oversized outer, though real thickness and clearance are unknown. Muted olive introduces an earthy lower block beneath black corduroy. Cargo construction is approximate, so no precise leg taper or pocket clearance is credited; coloured inner and olive must not become two competing accents.",
+          "version": "valet-fashion-v25-black-corduroy",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led authored review by Copilot / gpt-6.1-sol, rubric30/20/20/15/15. Owner explicitly adds one new deep-black oversized corduroy shacket without new reference photographs. Colour swatch is approximate. Collar, sleeves, two chest flaps, buttons and hem are retained preview construction from the existing navy reference, not newly verified physical details. Eight current smooth oversized crew inners, tucked, under an open untucked outer; six ordinary bottoms including indigo cargo denim. No joggers, Henleys, ribbed inners, half-sleeve inners or closed standalone shirt in this existing style edit; not universal incompatibility claims. Size, fibre, feel, dimensions and actual clearance unknown. Known trouser construction is used only as described in current inventory. Photographic base geometry/pose and cloth are approximate. No model, accessory, background, price or private personal rating earns points. No new dedicated editorial or personal rating is introduced."
+        },
+        "recommendation": {
+          "title": "Warm-sand slit / Olive-green cargo trousers / black corduroy",
+          "mood": "everyday",
+          "reason": "Warm sand #c4a16d reads as a controlled warm chest strip against neutral deep black rather than another dark layer. Smooth knit and fine corduroy have distinct roles. The tucked inner anchors the oversized outer, though real thickness and clearance are unknown. Muted olive introduces an earthy lower block beneath black corduroy. Cargo construction is approximate, so no precise leg taper or pocket clearance is credited; coloured inner and olive must not become two competing accents. Available for review; held outside the existing editorial-only curated edit.",
+          "score": 0,
+          "status": "held",
+          "principle": "A narrow smooth inner opening, a dominant dark corduroy frame and a separately judged lower field",
+          "focalPoint": "Warm-sand slit inside the open deep-black corduroy outer"
+        }
+      },
+      "lilac-tee--olive-cargos--outer-black-corduroy-shacket": {
+        "assessment": {
+          "points": [
+            23,
+            15,
+            15,
+            12,
+            11
+          ],
+          "note": "Soft lilac #d3bfdd supplies a recognisable cool pastel centre without competing with black as the dominant outer field. Its smooth fabric contrasts with the wales; the gentle colour can feel disconnected if another lower-body accent becomes equally prominent. Tuck and open hem define roles, not fit. Muted olive introduces an earthy lower block beneath black corduroy. Cargo construction is approximate, so no precise leg taper or pocket clearance is credited; coloured inner and olive must not become two competing accents.",
+          "version": "valet-fashion-v25-black-corduroy",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led authored review by Copilot / gpt-6.1-sol, rubric30/20/20/15/15. Owner explicitly adds one new deep-black oversized corduroy shacket without new reference photographs. Colour swatch is approximate. Collar, sleeves, two chest flaps, buttons and hem are retained preview construction from the existing navy reference, not newly verified physical details. Eight current smooth oversized crew inners, tucked, under an open untucked outer; six ordinary bottoms including indigo cargo denim. No joggers, Henleys, ribbed inners, half-sleeve inners or closed standalone shirt in this existing style edit; not universal incompatibility claims. Size, fibre, feel, dimensions and actual clearance unknown. Known trouser construction is used only as described in current inventory. Photographic base geometry/pose and cloth are approximate. No model, accessory, background, price or private personal rating earns points. No new dedicated editorial or personal rating is introduced."
+        },
+        "recommendation": {
+          "title": "Lilac within black / Olive-green cargo trousers / black corduroy",
+          "mood": "everyday",
+          "reason": "Soft lilac #d3bfdd supplies a recognisable cool pastel centre without competing with black as the dominant outer field. Its smooth fabric contrasts with the wales; the gentle colour can feel disconnected if another lower-body accent becomes equally prominent. Tuck and open hem define roles, not fit. Muted olive introduces an earthy lower block beneath black corduroy. Cargo construction is approximate, so no precise leg taper or pocket clearance is credited; coloured inner and olive must not become two competing accents. Available for review; held outside the existing editorial-only curated edit.",
+          "score": 0,
+          "status": "held",
+          "principle": "A narrow smooth inner opening, a dominant dark corduroy frame and a separately judged lower field",
+          "focalPoint": "Lilac within black inside the open deep-black corduroy outer"
+        }
+      },
+      "red-tee--olive-cargos--outer-black-corduroy-shacket": {
+        "assessment": {
+          "points": [
+            23,
+            14,
+            15,
+            11,
+            11
+          ],
+          "note": "Muted brick red #b73540 is the intentional warm accent within the deep-black frame, not an automatically superior high-contrast palette. A narrow smooth centre keeps the corduroy readable. Other saturated or busy lower details can compete; actual oversized layering bulk remains unverified. Muted olive introduces an earthy lower block beneath black corduroy. Cargo construction is approximate, so no precise leg taper or pocket clearance is credited; coloured inner and olive must not become two competing accents.",
+          "version": "valet-fashion-v25-black-corduroy",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led authored review by Copilot / gpt-6.1-sol, rubric30/20/20/15/15. Owner explicitly adds one new deep-black oversized corduroy shacket without new reference photographs. Colour swatch is approximate. Collar, sleeves, two chest flaps, buttons and hem are retained preview construction from the existing navy reference, not newly verified physical details. Eight current smooth oversized crew inners, tucked, under an open untucked outer; six ordinary bottoms including indigo cargo denim. No joggers, Henleys, ribbed inners, half-sleeve inners or closed standalone shirt in this existing style edit; not universal incompatibility claims. Size, fibre, feel, dimensions and actual clearance unknown. Known trouser construction is used only as described in current inventory. Photographic base geometry/pose and cloth are approximate. No model, accessory, background, price or private personal rating earns points. No new dedicated editorial or personal rating is introduced."
+        },
+        "recommendation": {
+          "title": "Brick-red centre / Olive-green cargo trousers / black corduroy",
+          "mood": "everyday",
+          "reason": "Muted brick red #b73540 is the intentional warm accent within the deep-black frame, not an automatically superior high-contrast palette. A narrow smooth centre keeps the corduroy readable. Other saturated or busy lower details can compete; actual oversized layering bulk remains unverified. Muted olive introduces an earthy lower block beneath black corduroy. Cargo construction is approximate, so no precise leg taper or pocket clearance is credited; coloured inner and olive must not become two competing accents. Available for review; held outside the existing editorial-only curated edit.",
+          "score": 0,
+          "status": "held",
+          "principle": "A narrow smooth inner opening, a dominant dark corduroy frame and a separately judged lower field",
+          "focalPoint": "Brick-red centre inside the open deep-black corduroy outer"
+        }
+      },
+      "light-blue-long-sleeve--olive-cargos--outer-black-corduroy-shacket": {
+        "assessment": {
+          "points": [
+            25,
+            16,
+            15,
+            12,
+            12
+          ],
+          "note": "Light sky blue #9bc6dc makes a cool luminous opening inside the black corduroy. Its smooth knit avoids adding a second visible texture. Repetition with blue trousers can connect the pieces but may weaken the single chest focal area; unknown dimensions prevent a clearance claim. Muted olive introduces an earthy lower block beneath black corduroy. Cargo construction is approximate, so no precise leg taper or pocket clearance is credited; coloured inner and olive must not become two competing accents.",
+          "version": "valet-fashion-v25-black-corduroy",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led authored review by Copilot / gpt-6.1-sol, rubric30/20/20/15/15. Owner explicitly adds one new deep-black oversized corduroy shacket without new reference photographs. Colour swatch is approximate. Collar, sleeves, two chest flaps, buttons and hem are retained preview construction from the existing navy reference, not newly verified physical details. Eight current smooth oversized crew inners, tucked, under an open untucked outer; six ordinary bottoms including indigo cargo denim. No joggers, Henleys, ribbed inners, half-sleeve inners or closed standalone shirt in this existing style edit; not universal incompatibility claims. Size, fibre, feel, dimensions and actual clearance unknown. Known trouser construction is used only as described in current inventory. Photographic base geometry/pose and cloth are approximate. No model, accessory, background, price or private personal rating earns points. No new dedicated editorial or personal rating is introduced."
+        },
+        "recommendation": {
+          "title": "Sky-blue interval / Olive-green cargo trousers / black corduroy",
+          "mood": "everyday",
+          "reason": "Light sky blue #9bc6dc makes a cool luminous opening inside the black corduroy. Its smooth knit avoids adding a second visible texture. Repetition with blue trousers can connect the pieces but may weaken the single chest focal area; unknown dimensions prevent a clearance claim. Muted olive introduces an earthy lower block beneath black corduroy. Cargo construction is approximate, so no precise leg taper or pocket clearance is credited; coloured inner and olive must not become two competing accents. Available for review; held outside the existing editorial-only curated edit.",
+          "score": 0,
+          "status": "held",
+          "principle": "A narrow smooth inner opening, a dominant dark corduroy frame and a separately judged lower field",
+          "focalPoint": "Sky-blue interval inside the open deep-black corduroy outer"
+        }
+      },
+      "baby-pink-long-sleeve--olive-cargos--outer-black-corduroy-shacket": {
+        "assessment": {
+          "points": [
+            24,
+            16,
+            15,
+            12,
+            12
+          ],
+          "note": "Baby pink #edc7d2 puts a soft warm light at the chest against the deep-black outline. The smooth centre and corduroy frame make the texture hierarchy clear, but another pale lower field can pull attention away from that opening. The tucked oversized inner has unmeasured bulk. Muted olive introduces an earthy lower block beneath black corduroy. Cargo construction is approximate, so no precise leg taper or pocket clearance is credited; coloured inner and olive must not become two competing accents.",
+          "version": "valet-fashion-v25-black-corduroy",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led authored review by Copilot / gpt-6.1-sol, rubric30/20/20/15/15. Owner explicitly adds one new deep-black oversized corduroy shacket without new reference photographs. Colour swatch is approximate. Collar, sleeves, two chest flaps, buttons and hem are retained preview construction from the existing navy reference, not newly verified physical details. Eight current smooth oversized crew inners, tucked, under an open untucked outer; six ordinary bottoms including indigo cargo denim. No joggers, Henleys, ribbed inners, half-sleeve inners or closed standalone shirt in this existing style edit; not universal incompatibility claims. Size, fibre, feel, dimensions and actual clearance unknown. Known trouser construction is used only as described in current inventory. Photographic base geometry/pose and cloth are approximate. No model, accessory, background, price or private personal rating earns points. No new dedicated editorial or personal rating is introduced."
+        },
+        "recommendation": {
+          "title": "Blush in corduroy / Olive-green cargo trousers / black corduroy",
+          "mood": "everyday",
+          "reason": "Baby pink #edc7d2 puts a soft warm light at the chest against the deep-black outline. The smooth centre and corduroy frame make the texture hierarchy clear, but another pale lower field can pull attention away from that opening. The tucked oversized inner has unmeasured bulk. Muted olive introduces an earthy lower block beneath black corduroy. Cargo construction is approximate, so no precise leg taper or pocket clearance is credited; coloured inner and olive must not become two competing accents. Available for review; held outside the existing editorial-only curated edit.",
+          "score": 0,
+          "status": "held",
+          "principle": "A narrow smooth inner opening, a dominant dark corduroy frame and a separately judged lower field",
+          "focalPoint": "Blush in corduroy inside the open deep-black corduroy outer"
+        }
+      },
+      "navy-blue-long-sleeve--olive-cargos--outer-black-corduroy-shacket": {
+        "assessment": {
+          "points": [
+            26,
+            14,
+            15,
+            12,
+            12
+          ],
+          "note": "Deep navy #292f3e is only subtly above the black #151517 outer in value, so this is an intentional dark tonal layer, not a crisp focal centre. Cool navy inside neutral corduroy can work through texture and visible placket boundaries; low separation is the principal reservation. Real sleeve clearance is unknown. Muted olive introduces an earthy lower block beneath black corduroy. Cargo construction is approximate, so no precise leg taper or pocket clearance is credited; coloured inner and olive must not become two competing accents.",
+          "version": "valet-fashion-v25-black-corduroy",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led authored review by Copilot / gpt-6.1-sol, rubric30/20/20/15/15. Owner explicitly adds one new deep-black oversized corduroy shacket without new reference photographs. Colour swatch is approximate. Collar, sleeves, two chest flaps, buttons and hem are retained preview construction from the existing navy reference, not newly verified physical details. Eight current smooth oversized crew inners, tucked, under an open untucked outer; six ordinary bottoms including indigo cargo denim. No joggers, Henleys, ribbed inners, half-sleeve inners or closed standalone shirt in this existing style edit; not universal incompatibility claims. Size, fibre, feel, dimensions and actual clearance unknown. Known trouser construction is used only as described in current inventory. Photographic base geometry/pose and cloth are approximate. No model, accessory, background, price or private personal rating earns points. No new dedicated editorial or personal rating is introduced."
+        },
+        "recommendation": {
+          "title": "Midnight inset / Olive-green cargo trousers / black corduroy",
+          "mood": "minimal",
+          "reason": "Deep navy #292f3e is only subtly above the black #151517 outer in value, so this is an intentional dark tonal layer, not a crisp focal centre. Cool navy inside neutral corduroy can work through texture and visible placket boundaries; low separation is the principal reservation. Real sleeve clearance is unknown. Muted olive introduces an earthy lower block beneath black corduroy. Cargo construction is approximate, so no precise leg taper or pocket clearance is credited; coloured inner and olive must not become two competing accents. Available for review; held outside the existing editorial-only curated edit.",
+          "score": 0,
+          "status": "held",
+          "principle": "A narrow smooth inner opening, a dominant dark corduroy frame and a separately judged lower field",
+          "focalPoint": "Midnight inset inside the open deep-black corduroy outer"
+        }
+      },
+      "charcoal-tee--light-grey-jeans--outer-black-corduroy-shacket": {
+        "assessment": {
+          "points": [
+            24,
+            16,
+            16,
+            13,
+            12
+          ],
+          "note": "The muted charcoal #474944 opening is only moderately lighter than deep black #151517. Smooth knit against corduroy wales gives a restrained texture-led focus rather than a bright centre; the tucked oversized inner controls the hem but its real bulk is unknown. Light-grey straight plain denim makes the outer hem legible and avoids another strong pocket motif. Its large pale area can outweigh a narrow inner opening; actual trouser construction and upper-layer clearance remain approximate.",
+          "version": "valet-fashion-v25-black-corduroy",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led authored review by Copilot / gpt-6.1-sol, rubric30/20/20/15/15. Owner explicitly adds one new deep-black oversized corduroy shacket without new reference photographs. Colour swatch is approximate. Collar, sleeves, two chest flaps, buttons and hem are retained preview construction from the existing navy reference, not newly verified physical details. Eight current smooth oversized crew inners, tucked, under an open untucked outer; six ordinary bottoms including indigo cargo denim. No joggers, Henleys, ribbed inners, half-sleeve inners or closed standalone shirt in this existing style edit; not universal incompatibility claims. Size, fibre, feel, dimensions and actual clearance unknown. Known trouser construction is used only as described in current inventory. Photographic base geometry/pose and cloth are approximate. No model, accessory, background, price or private personal rating earns points. No new dedicated editorial or personal rating is introduced."
+        },
+        "recommendation": {
+          "title": "Charcoal aperture / Light-grey plain denim / black corduroy",
+          "mood": "minimal",
+          "reason": "The muted charcoal #474944 opening is only moderately lighter than deep black #151517. Smooth knit against corduroy wales gives a restrained texture-led focus rather than a bright centre; the tucked oversized inner controls the hem but its real bulk is unknown. Light-grey straight plain denim makes the outer hem legible and avoids another strong pocket motif. Its large pale area can outweigh a narrow inner opening; actual trouser construction and upper-layer clearance remain approximate. Available for review; held outside the existing editorial-only curated edit.",
+          "score": 0,
+          "status": "held",
+          "principle": "A narrow smooth inner opening, a dominant dark corduroy frame and a separately judged lower field",
+          "focalPoint": "Charcoal aperture inside the open deep-black corduroy outer"
+        }
+      },
+      "white-tee--light-grey-jeans--outer-black-corduroy-shacket": {
+        "assessment": {
+          "points": [
+            26,
+            16,
+            16,
+            13,
+            12
+          ],
+          "note": "Cloud white #eeeef0 creates a clean narrow light centre inside the deep-black corduroy frame. The smooth surface gives the wales room to lead; strong graphic clarity is the strength, while novelty is deliberately limited and oversized sleeve clearance is unmeasured. Light-grey straight plain denim makes the outer hem legible and avoids another strong pocket motif. Its large pale area can outweigh a narrow inner opening; actual trouser construction and upper-layer clearance remain approximate.",
+          "version": "valet-fashion-v25-black-corduroy",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led authored review by Copilot / gpt-6.1-sol, rubric30/20/20/15/15. Owner explicitly adds one new deep-black oversized corduroy shacket without new reference photographs. Colour swatch is approximate. Collar, sleeves, two chest flaps, buttons and hem are retained preview construction from the existing navy reference, not newly verified physical details. Eight current smooth oversized crew inners, tucked, under an open untucked outer; six ordinary bottoms including indigo cargo denim. No joggers, Henleys, ribbed inners, half-sleeve inners or closed standalone shirt in this existing style edit; not universal incompatibility claims. Size, fibre, feel, dimensions and actual clearance unknown. Known trouser construction is used only as described in current inventory. Photographic base geometry/pose and cloth are approximate. No model, accessory, background, price or private personal rating earns points. No new dedicated editorial or personal rating is introduced."
+        },
+        "recommendation": {
+          "title": "Cloud-white opening / Light-grey plain denim / black corduroy",
+          "mood": "minimal",
+          "reason": "Cloud white #eeeef0 creates a clean narrow light centre inside the deep-black corduroy frame. The smooth surface gives the wales room to lead; strong graphic clarity is the strength, while novelty is deliberately limited and oversized sleeve clearance is unmeasured. Light-grey straight plain denim makes the outer hem legible and avoids another strong pocket motif. Its large pale area can outweigh a narrow inner opening; actual trouser construction and upper-layer clearance remain approximate. Available for review; held outside the existing editorial-only curated edit.",
+          "score": 0,
+          "status": "held",
+          "principle": "A narrow smooth inner opening, a dominant dark corduroy frame and a separately judged lower field",
+          "focalPoint": "Cloud-white opening inside the open deep-black corduroy outer"
+        }
+      },
+      "sand-tee--light-grey-jeans--outer-black-corduroy-shacket": {
+        "assessment": {
+          "points": [
+            26,
+            17,
+            16,
+            13,
+            12
+          ],
+          "note": "Warm sand #c4a16d reads as a controlled warm chest strip against neutral deep black rather than another dark layer. Smooth knit and fine corduroy have distinct roles. The tucked inner anchors the oversized outer, though real thickness and clearance are unknown. Light-grey straight plain denim makes the outer hem legible and avoids another strong pocket motif. Its large pale area can outweigh a narrow inner opening; actual trouser construction and upper-layer clearance remain approximate.",
+          "version": "valet-fashion-v25-black-corduroy",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led authored review by Copilot / gpt-6.1-sol, rubric30/20/20/15/15. Owner explicitly adds one new deep-black oversized corduroy shacket without new reference photographs. Colour swatch is approximate. Collar, sleeves, two chest flaps, buttons and hem are retained preview construction from the existing navy reference, not newly verified physical details. Eight current smooth oversized crew inners, tucked, under an open untucked outer; six ordinary bottoms including indigo cargo denim. No joggers, Henleys, ribbed inners, half-sleeve inners or closed standalone shirt in this existing style edit; not universal incompatibility claims. Size, fibre, feel, dimensions and actual clearance unknown. Known trouser construction is used only as described in current inventory. Photographic base geometry/pose and cloth are approximate. No model, accessory, background, price or private personal rating earns points. No new dedicated editorial or personal rating is introduced."
+        },
+        "recommendation": {
+          "title": "Warm-sand slit / Light-grey plain denim / black corduroy",
+          "mood": "everyday",
+          "reason": "Warm sand #c4a16d reads as a controlled warm chest strip against neutral deep black rather than another dark layer. Smooth knit and fine corduroy have distinct roles. The tucked inner anchors the oversized outer, though real thickness and clearance are unknown. Light-grey straight plain denim makes the outer hem legible and avoids another strong pocket motif. Its large pale area can outweigh a narrow inner opening; actual trouser construction and upper-layer clearance remain approximate. Available for review; held outside the existing editorial-only curated edit.",
+          "score": 0,
+          "status": "held",
+          "principle": "A narrow smooth inner opening, a dominant dark corduroy frame and a separately judged lower field",
+          "focalPoint": "Warm-sand slit inside the open deep-black corduroy outer"
+        }
+      },
+      "lilac-tee--light-grey-jeans--outer-black-corduroy-shacket": {
+        "assessment": {
+          "points": [
+            27,
+            17,
+            16,
+            13,
+            13
+          ],
+          "note": "Soft lilac #d3bfdd supplies a recognisable cool pastel centre without competing with black as the dominant outer field. Its smooth fabric contrasts with the wales; the gentle colour can feel disconnected if another lower-body accent becomes equally prominent. Tuck and open hem define roles, not fit. Light-grey straight plain denim makes the outer hem legible and avoids another strong pocket motif. Its large pale area can outweigh a narrow inner opening; actual trouser construction and upper-layer clearance remain approximate.",
+          "version": "valet-fashion-v25-black-corduroy",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led authored review by Copilot / gpt-6.1-sol, rubric30/20/20/15/15. Owner explicitly adds one new deep-black oversized corduroy shacket without new reference photographs. Colour swatch is approximate. Collar, sleeves, two chest flaps, buttons and hem are retained preview construction from the existing navy reference, not newly verified physical details. Eight current smooth oversized crew inners, tucked, under an open untucked outer; six ordinary bottoms including indigo cargo denim. No joggers, Henleys, ribbed inners, half-sleeve inners or closed standalone shirt in this existing style edit; not universal incompatibility claims. Size, fibre, feel, dimensions and actual clearance unknown. Known trouser construction is used only as described in current inventory. Photographic base geometry/pose and cloth are approximate. No model, accessory, background, price or private personal rating earns points. No new dedicated editorial or personal rating is introduced."
+        },
+        "recommendation": {
+          "title": "Lilac within black / Light-grey plain denim / black corduroy",
+          "mood": "everyday",
+          "reason": "Soft lilac #d3bfdd supplies a recognisable cool pastel centre without competing with black as the dominant outer field. Its smooth fabric contrasts with the wales; the gentle colour can feel disconnected if another lower-body accent becomes equally prominent. Tuck and open hem define roles, not fit. Light-grey straight plain denim makes the outer hem legible and avoids another strong pocket motif. Its large pale area can outweigh a narrow inner opening; actual trouser construction and upper-layer clearance remain approximate. Available for review; held outside the existing editorial-only curated edit.",
+          "score": 0,
+          "status": "held",
+          "principle": "A narrow smooth inner opening, a dominant dark corduroy frame and a separately judged lower field",
+          "focalPoint": "Lilac within black inside the open deep-black corduroy outer"
+        }
+      },
+      "red-tee--light-grey-jeans--outer-black-corduroy-shacket": {
+        "assessment": {
+          "points": [
+            26,
+            17,
+            16,
+            13,
+            13
+          ],
+          "note": "Muted brick red #b73540 is the intentional warm accent within the deep-black frame, not an automatically superior high-contrast palette. A narrow smooth centre keeps the corduroy readable. Other saturated or busy lower details can compete; actual oversized layering bulk remains unverified. Light-grey straight plain denim makes the outer hem legible and avoids another strong pocket motif. Its large pale area can outweigh a narrow inner opening; actual trouser construction and upper-layer clearance remain approximate.",
+          "version": "valet-fashion-v25-black-corduroy",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led authored review by Copilot / gpt-6.1-sol, rubric30/20/20/15/15. Owner explicitly adds one new deep-black oversized corduroy shacket without new reference photographs. Colour swatch is approximate. Collar, sleeves, two chest flaps, buttons and hem are retained preview construction from the existing navy reference, not newly verified physical details. Eight current smooth oversized crew inners, tucked, under an open untucked outer; six ordinary bottoms including indigo cargo denim. No joggers, Henleys, ribbed inners, half-sleeve inners or closed standalone shirt in this existing style edit; not universal incompatibility claims. Size, fibre, feel, dimensions and actual clearance unknown. Known trouser construction is used only as described in current inventory. Photographic base geometry/pose and cloth are approximate. No model, accessory, background, price or private personal rating earns points. No new dedicated editorial or personal rating is introduced."
+        },
+        "recommendation": {
+          "title": "Brick-red centre / Light-grey plain denim / black corduroy",
+          "mood": "everyday",
+          "reason": "Muted brick red #b73540 is the intentional warm accent within the deep-black frame, not an automatically superior high-contrast palette. A narrow smooth centre keeps the corduroy readable. Other saturated or busy lower details can compete; actual oversized layering bulk remains unverified. Light-grey straight plain denim makes the outer hem legible and avoids another strong pocket motif. Its large pale area can outweigh a narrow inner opening; actual trouser construction and upper-layer clearance remain approximate. Available for review; held outside the existing editorial-only curated edit.",
+          "score": 0,
+          "status": "held",
+          "principle": "A narrow smooth inner opening, a dominant dark corduroy frame and a separately judged lower field",
+          "focalPoint": "Brick-red centre inside the open deep-black corduroy outer"
+        }
+      },
+      "light-blue-long-sleeve--light-grey-jeans--outer-black-corduroy-shacket": {
+        "assessment": {
+          "points": [
+            27,
+            17,
+            16,
+            13,
+            13
+          ],
+          "note": "Light sky blue #9bc6dc makes a cool luminous opening inside the black corduroy. Its smooth knit avoids adding a second visible texture. Repetition with blue trousers can connect the pieces but may weaken the single chest focal area; unknown dimensions prevent a clearance claim. Light-grey straight plain denim makes the outer hem legible and avoids another strong pocket motif. Its large pale area can outweigh a narrow inner opening; actual trouser construction and upper-layer clearance remain approximate.",
+          "version": "valet-fashion-v25-black-corduroy",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led authored review by Copilot / gpt-6.1-sol, rubric30/20/20/15/15. Owner explicitly adds one new deep-black oversized corduroy shacket without new reference photographs. Colour swatch is approximate. Collar, sleeves, two chest flaps, buttons and hem are retained preview construction from the existing navy reference, not newly verified physical details. Eight current smooth oversized crew inners, tucked, under an open untucked outer; six ordinary bottoms including indigo cargo denim. No joggers, Henleys, ribbed inners, half-sleeve inners or closed standalone shirt in this existing style edit; not universal incompatibility claims. Size, fibre, feel, dimensions and actual clearance unknown. Known trouser construction is used only as described in current inventory. Photographic base geometry/pose and cloth are approximate. No model, accessory, background, price or private personal rating earns points. No new dedicated editorial or personal rating is introduced."
+        },
+        "recommendation": {
+          "title": "Sky-blue interval / Light-grey plain denim / black corduroy",
+          "mood": "everyday",
+          "reason": "Light sky blue #9bc6dc makes a cool luminous opening inside the black corduroy. Its smooth knit avoids adding a second visible texture. Repetition with blue trousers can connect the pieces but may weaken the single chest focal area; unknown dimensions prevent a clearance claim. Light-grey straight plain denim makes the outer hem legible and avoids another strong pocket motif. Its large pale area can outweigh a narrow inner opening; actual trouser construction and upper-layer clearance remain approximate. Available for review; held outside the existing editorial-only curated edit.",
+          "score": 0,
+          "status": "held",
+          "principle": "A narrow smooth inner opening, a dominant dark corduroy frame and a separately judged lower field",
+          "focalPoint": "Sky-blue interval inside the open deep-black corduroy outer"
+        }
+      },
+      "baby-pink-long-sleeve--light-grey-jeans--outer-black-corduroy-shacket": {
+        "assessment": {
+          "points": [
+            26,
+            16,
+            16,
+            13,
+            12
+          ],
+          "note": "Baby pink #edc7d2 puts a soft warm light at the chest against the deep-black outline. The smooth centre and corduroy frame make the texture hierarchy clear, but another pale lower field can pull attention away from that opening. The tucked oversized inner has unmeasured bulk. Light-grey straight plain denim makes the outer hem legible and avoids another strong pocket motif. Its large pale area can outweigh a narrow inner opening; actual trouser construction and upper-layer clearance remain approximate.",
+          "version": "valet-fashion-v25-black-corduroy",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led authored review by Copilot / gpt-6.1-sol, rubric30/20/20/15/15. Owner explicitly adds one new deep-black oversized corduroy shacket without new reference photographs. Colour swatch is approximate. Collar, sleeves, two chest flaps, buttons and hem are retained preview construction from the existing navy reference, not newly verified physical details. Eight current smooth oversized crew inners, tucked, under an open untucked outer; six ordinary bottoms including indigo cargo denim. No joggers, Henleys, ribbed inners, half-sleeve inners or closed standalone shirt in this existing style edit; not universal incompatibility claims. Size, fibre, feel, dimensions and actual clearance unknown. Known trouser construction is used only as described in current inventory. Photographic base geometry/pose and cloth are approximate. No model, accessory, background, price or private personal rating earns points. No new dedicated editorial or personal rating is introduced."
+        },
+        "recommendation": {
+          "title": "Blush in corduroy / Light-grey plain denim / black corduroy",
+          "mood": "everyday",
+          "reason": "Baby pink #edc7d2 puts a soft warm light at the chest against the deep-black outline. The smooth centre and corduroy frame make the texture hierarchy clear, but another pale lower field can pull attention away from that opening. The tucked oversized inner has unmeasured bulk. Light-grey straight plain denim makes the outer hem legible and avoids another strong pocket motif. Its large pale area can outweigh a narrow inner opening; actual trouser construction and upper-layer clearance remain approximate. Available for review; held outside the existing editorial-only curated edit.",
+          "score": 0,
+          "status": "held",
+          "principle": "A narrow smooth inner opening, a dominant dark corduroy frame and a separately judged lower field",
+          "focalPoint": "Blush in corduroy inside the open deep-black corduroy outer"
+        }
+      },
+      "navy-blue-long-sleeve--light-grey-jeans--outer-black-corduroy-shacket": {
+        "assessment": {
+          "points": [
+            25,
+            15,
+            16,
+            13,
+            12
+          ],
+          "note": "Deep navy #292f3e is only subtly above the black #151517 outer in value, so this is an intentional dark tonal layer, not a crisp focal centre. Cool navy inside neutral corduroy can work through texture and visible placket boundaries; low separation is the principal reservation. Real sleeve clearance is unknown. Light-grey straight plain denim makes the outer hem legible and avoids another strong pocket motif. Its large pale area can outweigh a narrow inner opening; actual trouser construction and upper-layer clearance remain approximate.",
+          "version": "valet-fashion-v25-black-corduroy",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led authored review by Copilot / gpt-6.1-sol, rubric30/20/20/15/15. Owner explicitly adds one new deep-black oversized corduroy shacket without new reference photographs. Colour swatch is approximate. Collar, sleeves, two chest flaps, buttons and hem are retained preview construction from the existing navy reference, not newly verified physical details. Eight current smooth oversized crew inners, tucked, under an open untucked outer; six ordinary bottoms including indigo cargo denim. No joggers, Henleys, ribbed inners, half-sleeve inners or closed standalone shirt in this existing style edit; not universal incompatibility claims. Size, fibre, feel, dimensions and actual clearance unknown. Known trouser construction is used only as described in current inventory. Photographic base geometry/pose and cloth are approximate. No model, accessory, background, price or private personal rating earns points. No new dedicated editorial or personal rating is introduced."
+        },
+        "recommendation": {
+          "title": "Midnight inset / Light-grey plain denim / black corduroy",
+          "mood": "minimal",
+          "reason": "Deep navy #292f3e is only subtly above the black #151517 outer in value, so this is an intentional dark tonal layer, not a crisp focal centre. Cool navy inside neutral corduroy can work through texture and visible placket boundaries; low separation is the principal reservation. Real sleeve clearance is unknown. Light-grey straight plain denim makes the outer hem legible and avoids another strong pocket motif. Its large pale area can outweigh a narrow inner opening; actual trouser construction and upper-layer clearance remain approximate. Available for review; held outside the existing editorial-only curated edit.",
+          "score": 0,
+          "status": "held",
+          "principle": "A narrow smooth inner opening, a dominant dark corduroy frame and a separately judged lower field",
+          "focalPoint": "Midnight inset inside the open deep-black corduroy outer"
+        }
+      },
+      "charcoal-tee--indigo-cargo-jeans--outer-black-corduroy-shacket": {
+        "assessment": {
+          "points": [
+            23,
+            11,
+            15,
+            11,
+            11
+          ],
+          "note": "The muted charcoal #474944 opening is only moderately lighter than deep black #151517. Smooth knit against corduroy wales gives a restrained texture-led focus rather than a bright centre; the tucked oversized inner controls the hem but its real bulk is unknown. Dark indigo cargo denim adds visible contrast seams, patch hip pockets and thigh flaps beneath the black corduroy. Relaxed wide straight legs echo the oversized upper volume, while close dark values and competing utility details make this the least clean texture hierarchy.",
+          "version": "valet-fashion-v25-black-corduroy",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led authored review by Copilot / gpt-6.1-sol, rubric30/20/20/15/15. Owner explicitly adds one new deep-black oversized corduroy shacket without new reference photographs. Colour swatch is approximate. Collar, sleeves, two chest flaps, buttons and hem are retained preview construction from the existing navy reference, not newly verified physical details. Eight current smooth oversized crew inners, tucked, under an open untucked outer; six ordinary bottoms including indigo cargo denim. No joggers, Henleys, ribbed inners, half-sleeve inners or closed standalone shirt in this existing style edit; not universal incompatibility claims. Size, fibre, feel, dimensions and actual clearance unknown. Known trouser construction is used only as described in current inventory. Photographic base geometry/pose and cloth are approximate. No model, accessory, background, price or private personal rating earns points. No new dedicated editorial or personal rating is introduced."
+        },
+        "recommendation": {
+          "title": "Charcoal aperture / Dark indigo cargo jeans / black corduroy",
+          "mood": "minimal",
+          "reason": "The muted charcoal #474944 opening is only moderately lighter than deep black #151517. Smooth knit against corduroy wales gives a restrained texture-led focus rather than a bright centre; the tucked oversized inner controls the hem but its real bulk is unknown. Dark indigo cargo denim adds visible contrast seams, patch hip pockets and thigh flaps beneath the black corduroy. Relaxed wide straight legs echo the oversized upper volume, while close dark values and competing utility details make this the least clean texture hierarchy. Available for review; held outside the existing editorial-only curated edit.",
+          "score": 0,
+          "status": "held",
+          "principle": "A narrow smooth inner opening, a dominant dark corduroy frame and a separately judged lower field",
+          "focalPoint": "Charcoal aperture inside the open deep-black corduroy outer"
+        }
+      },
+      "white-tee--indigo-cargo-jeans--outer-black-corduroy-shacket": {
+        "assessment": {
+          "points": [
+            26,
+            17,
+            15,
+            11,
+            12
+          ],
+          "note": "Cloud white #eeeef0 creates a clean narrow light centre inside the deep-black corduroy frame. The smooth surface gives the wales room to lead; strong graphic clarity is the strength, while novelty is deliberately limited and oversized sleeve clearance is unmeasured. Dark indigo cargo denim adds visible contrast seams, patch hip pockets and thigh flaps beneath the black corduroy. Relaxed wide straight legs echo the oversized upper volume, while close dark values and competing utility details make this the least clean texture hierarchy.",
+          "version": "valet-fashion-v25-black-corduroy",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led authored review by Copilot / gpt-6.1-sol, rubric30/20/20/15/15. Owner explicitly adds one new deep-black oversized corduroy shacket without new reference photographs. Colour swatch is approximate. Collar, sleeves, two chest flaps, buttons and hem are retained preview construction from the existing navy reference, not newly verified physical details. Eight current smooth oversized crew inners, tucked, under an open untucked outer; six ordinary bottoms including indigo cargo denim. No joggers, Henleys, ribbed inners, half-sleeve inners or closed standalone shirt in this existing style edit; not universal incompatibility claims. Size, fibre, feel, dimensions and actual clearance unknown. Known trouser construction is used only as described in current inventory. Photographic base geometry/pose and cloth are approximate. No model, accessory, background, price or private personal rating earns points. No new dedicated editorial or personal rating is introduced."
+        },
+        "recommendation": {
+          "title": "Cloud-white opening / Dark indigo cargo jeans / black corduroy",
+          "mood": "minimal",
+          "reason": "Cloud white #eeeef0 creates a clean narrow light centre inside the deep-black corduroy frame. The smooth surface gives the wales room to lead; strong graphic clarity is the strength, while novelty is deliberately limited and oversized sleeve clearance is unmeasured. Dark indigo cargo denim adds visible contrast seams, patch hip pockets and thigh flaps beneath the black corduroy. Relaxed wide straight legs echo the oversized upper volume, while close dark values and competing utility details make this the least clean texture hierarchy. Available for review; held outside the existing editorial-only curated edit.",
+          "score": 0,
+          "status": "held",
+          "principle": "A narrow smooth inner opening, a dominant dark corduroy frame and a separately judged lower field",
+          "focalPoint": "Cloud-white opening inside the open deep-black corduroy outer"
+        }
+      },
+      "sand-tee--indigo-cargo-jeans--outer-black-corduroy-shacket": {
+        "assessment": {
+          "points": [
+            26,
+            15,
+            15,
+            11,
+            12
+          ],
+          "note": "Warm sand #c4a16d reads as a controlled warm chest strip against neutral deep black rather than another dark layer. Smooth knit and fine corduroy have distinct roles. The tucked inner anchors the oversized outer, though real thickness and clearance are unknown. Dark indigo cargo denim adds visible contrast seams, patch hip pockets and thigh flaps beneath the black corduroy. Relaxed wide straight legs echo the oversized upper volume, while close dark values and competing utility details make this the least clean texture hierarchy.",
+          "version": "valet-fashion-v25-black-corduroy",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led authored review by Copilot / gpt-6.1-sol, rubric30/20/20/15/15. Owner explicitly adds one new deep-black oversized corduroy shacket without new reference photographs. Colour swatch is approximate. Collar, sleeves, two chest flaps, buttons and hem are retained preview construction from the existing navy reference, not newly verified physical details. Eight current smooth oversized crew inners, tucked, under an open untucked outer; six ordinary bottoms including indigo cargo denim. No joggers, Henleys, ribbed inners, half-sleeve inners or closed standalone shirt in this existing style edit; not universal incompatibility claims. Size, fibre, feel, dimensions and actual clearance unknown. Known trouser construction is used only as described in current inventory. Photographic base geometry/pose and cloth are approximate. No model, accessory, background, price or private personal rating earns points. No new dedicated editorial or personal rating is introduced."
+        },
+        "recommendation": {
+          "title": "Warm-sand slit / Dark indigo cargo jeans / black corduroy",
+          "mood": "everyday",
+          "reason": "Warm sand #c4a16d reads as a controlled warm chest strip against neutral deep black rather than another dark layer. Smooth knit and fine corduroy have distinct roles. The tucked inner anchors the oversized outer, though real thickness and clearance are unknown. Dark indigo cargo denim adds visible contrast seams, patch hip pockets and thigh flaps beneath the black corduroy. Relaxed wide straight legs echo the oversized upper volume, while close dark values and competing utility details make this the least clean texture hierarchy. Available for review; held outside the existing editorial-only curated edit.",
+          "score": 0,
+          "status": "held",
+          "principle": "A narrow smooth inner opening, a dominant dark corduroy frame and a separately judged lower field",
+          "focalPoint": "Warm-sand slit inside the open deep-black corduroy outer"
+        }
+      },
+      "lilac-tee--indigo-cargo-jeans--outer-black-corduroy-shacket": {
+        "assessment": {
+          "points": [
+            25,
+            15,
+            15,
+            11,
+            12
+          ],
+          "note": "Soft lilac #d3bfdd supplies a recognisable cool pastel centre without competing with black as the dominant outer field. Its smooth fabric contrasts with the wales; the gentle colour can feel disconnected if another lower-body accent becomes equally prominent. Tuck and open hem define roles, not fit. Dark indigo cargo denim adds visible contrast seams, patch hip pockets and thigh flaps beneath the black corduroy. Relaxed wide straight legs echo the oversized upper volume, while close dark values and competing utility details make this the least clean texture hierarchy.",
+          "version": "valet-fashion-v25-black-corduroy",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led authored review by Copilot / gpt-6.1-sol, rubric30/20/20/15/15. Owner explicitly adds one new deep-black oversized corduroy shacket without new reference photographs. Colour swatch is approximate. Collar, sleeves, two chest flaps, buttons and hem are retained preview construction from the existing navy reference, not newly verified physical details. Eight current smooth oversized crew inners, tucked, under an open untucked outer; six ordinary bottoms including indigo cargo denim. No joggers, Henleys, ribbed inners, half-sleeve inners or closed standalone shirt in this existing style edit; not universal incompatibility claims. Size, fibre, feel, dimensions and actual clearance unknown. Known trouser construction is used only as described in current inventory. Photographic base geometry/pose and cloth are approximate. No model, accessory, background, price or private personal rating earns points. No new dedicated editorial or personal rating is introduced."
+        },
+        "recommendation": {
+          "title": "Lilac within black / Dark indigo cargo jeans / black corduroy",
+          "mood": "everyday",
+          "reason": "Soft lilac #d3bfdd supplies a recognisable cool pastel centre without competing with black as the dominant outer field. Its smooth fabric contrasts with the wales; the gentle colour can feel disconnected if another lower-body accent becomes equally prominent. Tuck and open hem define roles, not fit. Dark indigo cargo denim adds visible contrast seams, patch hip pockets and thigh flaps beneath the black corduroy. Relaxed wide straight legs echo the oversized upper volume, while close dark values and competing utility details make this the least clean texture hierarchy. Available for review; held outside the existing editorial-only curated edit.",
+          "score": 0,
+          "status": "held",
+          "principle": "A narrow smooth inner opening, a dominant dark corduroy frame and a separately judged lower field",
+          "focalPoint": "Lilac within black inside the open deep-black corduroy outer"
+        }
+      },
+      "red-tee--indigo-cargo-jeans--outer-black-corduroy-shacket": {
+        "assessment": {
+          "points": [
+            25,
+            14,
+            15,
+            11,
+            12
+          ],
+          "note": "Muted brick red #b73540 is the intentional warm accent within the deep-black frame, not an automatically superior high-contrast palette. A narrow smooth centre keeps the corduroy readable. Other saturated or busy lower details can compete; actual oversized layering bulk remains unverified. Dark indigo cargo denim adds visible contrast seams, patch hip pockets and thigh flaps beneath the black corduroy. Relaxed wide straight legs echo the oversized upper volume, while close dark values and competing utility details make this the least clean texture hierarchy.",
+          "version": "valet-fashion-v25-black-corduroy",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led authored review by Copilot / gpt-6.1-sol, rubric30/20/20/15/15. Owner explicitly adds one new deep-black oversized corduroy shacket without new reference photographs. Colour swatch is approximate. Collar, sleeves, two chest flaps, buttons and hem are retained preview construction from the existing navy reference, not newly verified physical details. Eight current smooth oversized crew inners, tucked, under an open untucked outer; six ordinary bottoms including indigo cargo denim. No joggers, Henleys, ribbed inners, half-sleeve inners or closed standalone shirt in this existing style edit; not universal incompatibility claims. Size, fibre, feel, dimensions and actual clearance unknown. Known trouser construction is used only as described in current inventory. Photographic base geometry/pose and cloth are approximate. No model, accessory, background, price or private personal rating earns points. No new dedicated editorial or personal rating is introduced."
+        },
+        "recommendation": {
+          "title": "Brick-red centre / Dark indigo cargo jeans / black corduroy",
+          "mood": "everyday",
+          "reason": "Muted brick red #b73540 is the intentional warm accent within the deep-black frame, not an automatically superior high-contrast palette. A narrow smooth centre keeps the corduroy readable. Other saturated or busy lower details can compete; actual oversized layering bulk remains unverified. Dark indigo cargo denim adds visible contrast seams, patch hip pockets and thigh flaps beneath the black corduroy. Relaxed wide straight legs echo the oversized upper volume, while close dark values and competing utility details make this the least clean texture hierarchy. Available for review; held outside the existing editorial-only curated edit.",
+          "score": 0,
+          "status": "held",
+          "principle": "A narrow smooth inner opening, a dominant dark corduroy frame and a separately judged lower field",
+          "focalPoint": "Brick-red centre inside the open deep-black corduroy outer"
+        }
+      },
+      "light-blue-long-sleeve--indigo-cargo-jeans--outer-black-corduroy-shacket": {
+        "assessment": {
+          "points": [
+            26,
+            16,
+            15,
+            11,
+            12
+          ],
+          "note": "Light sky blue #9bc6dc makes a cool luminous opening inside the black corduroy. Its smooth knit avoids adding a second visible texture. Repetition with blue trousers can connect the pieces but may weaken the single chest focal area; unknown dimensions prevent a clearance claim. Dark indigo cargo denim adds visible contrast seams, patch hip pockets and thigh flaps beneath the black corduroy. Relaxed wide straight legs echo the oversized upper volume, while close dark values and competing utility details make this the least clean texture hierarchy.",
+          "version": "valet-fashion-v25-black-corduroy",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led authored review by Copilot / gpt-6.1-sol, rubric30/20/20/15/15. Owner explicitly adds one new deep-black oversized corduroy shacket without new reference photographs. Colour swatch is approximate. Collar, sleeves, two chest flaps, buttons and hem are retained preview construction from the existing navy reference, not newly verified physical details. Eight current smooth oversized crew inners, tucked, under an open untucked outer; six ordinary bottoms including indigo cargo denim. No joggers, Henleys, ribbed inners, half-sleeve inners or closed standalone shirt in this existing style edit; not universal incompatibility claims. Size, fibre, feel, dimensions and actual clearance unknown. Known trouser construction is used only as described in current inventory. Photographic base geometry/pose and cloth are approximate. No model, accessory, background, price or private personal rating earns points. No new dedicated editorial or personal rating is introduced."
+        },
+        "recommendation": {
+          "title": "Sky-blue interval / Dark indigo cargo jeans / black corduroy",
+          "mood": "everyday",
+          "reason": "Light sky blue #9bc6dc makes a cool luminous opening inside the black corduroy. Its smooth knit avoids adding a second visible texture. Repetition with blue trousers can connect the pieces but may weaken the single chest focal area; unknown dimensions prevent a clearance claim. Dark indigo cargo denim adds visible contrast seams, patch hip pockets and thigh flaps beneath the black corduroy. Relaxed wide straight legs echo the oversized upper volume, while close dark values and competing utility details make this the least clean texture hierarchy. Available for review; held outside the existing editorial-only curated edit.",
+          "score": 0,
+          "status": "held",
+          "principle": "A narrow smooth inner opening, a dominant dark corduroy frame and a separately judged lower field",
+          "focalPoint": "Sky-blue interval inside the open deep-black corduroy outer"
+        }
+      },
+      "baby-pink-long-sleeve--indigo-cargo-jeans--outer-black-corduroy-shacket": {
+        "assessment": {
+          "points": [
+            25,
+            16,
+            15,
+            11,
+            12
+          ],
+          "note": "Baby pink #edc7d2 puts a soft warm light at the chest against the deep-black outline. The smooth centre and corduroy frame make the texture hierarchy clear, but another pale lower field can pull attention away from that opening. The tucked oversized inner has unmeasured bulk. Dark indigo cargo denim adds visible contrast seams, patch hip pockets and thigh flaps beneath the black corduroy. Relaxed wide straight legs echo the oversized upper volume, while close dark values and competing utility details make this the least clean texture hierarchy.",
+          "version": "valet-fashion-v25-black-corduroy",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led authored review by Copilot / gpt-6.1-sol, rubric30/20/20/15/15. Owner explicitly adds one new deep-black oversized corduroy shacket without new reference photographs. Colour swatch is approximate. Collar, sleeves, two chest flaps, buttons and hem are retained preview construction from the existing navy reference, not newly verified physical details. Eight current smooth oversized crew inners, tucked, under an open untucked outer; six ordinary bottoms including indigo cargo denim. No joggers, Henleys, ribbed inners, half-sleeve inners or closed standalone shirt in this existing style edit; not universal incompatibility claims. Size, fibre, feel, dimensions and actual clearance unknown. Known trouser construction is used only as described in current inventory. Photographic base geometry/pose and cloth are approximate. No model, accessory, background, price or private personal rating earns points. No new dedicated editorial or personal rating is introduced."
+        },
+        "recommendation": {
+          "title": "Blush in corduroy / Dark indigo cargo jeans / black corduroy",
+          "mood": "everyday",
+          "reason": "Baby pink #edc7d2 puts a soft warm light at the chest against the deep-black outline. The smooth centre and corduroy frame make the texture hierarchy clear, but another pale lower field can pull attention away from that opening. The tucked oversized inner has unmeasured bulk. Dark indigo cargo denim adds visible contrast seams, patch hip pockets and thigh flaps beneath the black corduroy. Relaxed wide straight legs echo the oversized upper volume, while close dark values and competing utility details make this the least clean texture hierarchy. Available for review; held outside the existing editorial-only curated edit.",
+          "score": 0,
+          "status": "held",
+          "principle": "A narrow smooth inner opening, a dominant dark corduroy frame and a separately judged lower field",
+          "focalPoint": "Blush in corduroy inside the open deep-black corduroy outer"
+        }
+      },
+      "navy-blue-long-sleeve--indigo-cargo-jeans--outer-black-corduroy-shacket": {
+        "assessment": {
+          "points": [
+            23,
+            9,
+            15,
+            11,
+            10
+          ],
+          "note": "Deep navy #292f3e is only subtly above the black #151517 outer in value, so this is an intentional dark tonal layer, not a crisp focal centre. Cool navy inside neutral corduroy can work through texture and visible placket boundaries; low separation is the principal reservation. Real sleeve clearance is unknown. Dark indigo cargo denim adds visible contrast seams, patch hip pockets and thigh flaps beneath the black corduroy. Relaxed wide straight legs echo the oversized upper volume, while close dark values and competing utility details make this the least clean texture hierarchy.",
+          "version": "valet-fashion-v25-black-corduroy",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Metadata-led authored review by Copilot / gpt-6.1-sol, rubric30/20/20/15/15. Owner explicitly adds one new deep-black oversized corduroy shacket without new reference photographs. Colour swatch is approximate. Collar, sleeves, two chest flaps, buttons and hem are retained preview construction from the existing navy reference, not newly verified physical details. Eight current smooth oversized crew inners, tucked, under an open untucked outer; six ordinary bottoms including indigo cargo denim. No joggers, Henleys, ribbed inners, half-sleeve inners or closed standalone shirt in this existing style edit; not universal incompatibility claims. Size, fibre, feel, dimensions and actual clearance unknown. Known trouser construction is used only as described in current inventory. Photographic base geometry/pose and cloth are approximate. No model, accessory, background, price or private personal rating earns points. No new dedicated editorial or personal rating is introduced."
+        },
+        "recommendation": {
+          "title": "Midnight inset / Dark indigo cargo jeans / black corduroy",
+          "mood": "minimal",
+          "reason": "Deep navy #292f3e is only subtly above the black #151517 outer in value, so this is an intentional dark tonal layer, not a crisp focal centre. Cool navy inside neutral corduroy can work through texture and visible placket boundaries; low separation is the principal reservation. Real sleeve clearance is unknown. Dark indigo cargo denim adds visible contrast seams, patch hip pockets and thigh flaps beneath the black corduroy. Relaxed wide straight legs echo the oversized upper volume, while close dark values and competing utility details make this the least clean texture hierarchy. Available for review; held outside the existing editorial-only curated edit.",
+          "score": 0,
+          "status": "held",
+          "principle": "A narrow smooth inner opening, a dominant dark corduroy frame and a separately judged lower field",
+          "focalPoint": "Midnight inset inside the open deep-black corduroy outer"
+        }
+      }
+    }
   }
 ];

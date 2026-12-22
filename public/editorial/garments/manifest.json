@@ -275,6 +275,13 @@
       "width": 600,
       "height": 800,
       "method": "New reference-conditioned garment-only generation using a garment-only fabric/seam crop. Native1024x1536 RGBA masterSHA256 99cee1c00a7918d7274dcbbefd174c439f08f92b8db6a5fb466ff8cbf3c39c11. Normalize source alpha endpoint254 to255, contain without stretch on600x800. Front construction approximates supplied views, no commercial-model crop/person/accessories. Actual back pockets remain descriptive metadata, not visible in this front view."
+    },
+    {
+      "path": "sources/black-corduroy-shacket-product.png",
+      "sha256": "9e3c8e8801f21181dabb4d533fdca9d12fbf8b1d3de67ea380afa0018179af79",
+      "width": 600,
+      "height": 800,
+      "method": "Local colour-only derivative of the existing generated navy-corduroy-shacket transparent product, source sha256:7839d9b486f16a2c2b3aaa431b426f3ef7cce7114dc70e77df98b16b759b022a. Linear-light neutral deep-black recolouring retains alpha, wales, folds and the source collar/pockets/buttons/hem. Not a new AI generation, not an actual owned-garment photograph and not confirmation of those retained construction details."
     }
   ],
   "garments": [
@@ -898,6 +905,17 @@
       "sourceSHA256": "d309d1f2489c9aab702c996e9e22e7d7da2d61733c5e8588107894697e14f5d8",
       "method": "New reference-conditioned garment-only generation using a garment-only fabric/seam crop. Native1024x1536 RGBA masterSHA256 99cee1c00a7918d7274dcbbefd174c439f08f92b8db6a5fb466ff8cbf3c39c11. Normalize source alpha endpoint254 to255, contain without stretch on600x800. Front construction approximates supplied views, no commercial-model crop/person/accessories. Actual back pockets remain descriptive metadata, not visible in this front view.",
       "onboardingRequest": "onboarding/requests/indigo-cargo-jeans/manifest.json"
+    },
+    {
+      "id": "black-corduroy-shacket",
+      "path": "black-corduroy-shacket.webp",
+      "sha256": "2077e262061b821a908c82f68b0a293fa26c022af6fc36928e8dbdcd60f2be2f",
+      "width": 600,
+      "height": 800,
+      "source": "sources/black-corduroy-shacket-product.png",
+      "sourceSHA256": "9e3c8e8801f21181dabb4d533fdca9d12fbf8b1d3de67ea380afa0018179af79",
+      "method": "Local colour-only derivative of the existing generated navy-corduroy-shacket transparent product, source sha256:7839d9b486f16a2c2b3aaa431b426f3ef7cce7114dc70e77df98b16b759b022a. Linear-light neutral deep-black recolouring retains alpha, wales, folds and the source collar/pockets/buttons/hem. Not a new AI generation, not an actual owned-garment photograph and not confirmation of those retained construction details.",
+      "onboardingRequest": "onboarding/requests/black-corduroy-shacket/manifest.json"
     }
   ],
   "visualReview": {

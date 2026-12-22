@@ -116,6 +116,23 @@ test('checked cotton outers retain their own forty exact three-piece assessments
   assert.equal(keys.size, 80);
 });
 
+test('deep-black corduroy admits its own palette and all48 exact open layers', () => {
+  const value = JSON.parse(readFileSync(new URL('../onboarding/requests/black-corduroy-shacket/manifest.json', import.meta.url), 'utf8'));
+  const current = inventory().filter(item => item.id !== value.garment.id);
+  const expected = validateManifest(value, current);
+  assert.equal(expected.length, 48);
+  assert(expected.every(recipe => recipe.template.startsWith('shacket-corduroy-') && recipe.hem === null));
+  const inner = current.find(garment => garment.id === 'white-tee');
+  assert.deepEqual(recipes(inner, [...current.filter(garment => garment.id !== inner.id), value.garment])
+    .filter(recipe => recipe.outfit.outerId === value.garment.id), expected.filter(recipe => recipe.outfit.topId === inner.id));
+  const cargo = current.find(garment => garment.id === 'indigo-cargo-jeans');
+  assert.deepEqual(recipes(cargo, [...current.filter(garment => garment.id !== cargo.id), value.garment])
+    .filter(recipe => recipe.outfit.outerId === value.garment.id), expected.filter(recipe => recipe.outfit.bottomId === cargo.id));
+  for (const change of [{ color: '#161827' }, { family: 'navy' }, { texture: 'denim' }, { neckline: 'crew' }]) {
+    assert.throws(() => validateManifest({ ...value, garment: { ...value.garment, ...change } }, current), /Unsupported/);
+  }
+});
+
 test('blue denim shacket admits only its exact construction and agrees on reverse-inner preview routes', () => {
   const value = JSON.parse(readFileSync(new URL('../onboarding/requests/blue-denim-shacket/manifest.json', import.meta.url), 'utf8'));
   const current = inventory().filter(item => item.id !== value.garment.id && item.id !== 'indigo-cargo-jeans');
@@ -137,9 +154,9 @@ test('blue denim shacket admits only its exact construction and agrees on revers
   }
 });
 
-test('cargo denim admits exact construction and agrees on every reverse-top, outer and shacket recipe', () => {
+test('cargo denim preserves its original admission scope and every original reverse recipe', () => {
   const value = JSON.parse(readFileSync(new URL('../onboarding/requests/indigo-cargo-jeans/manifest.json', import.meta.url), 'utf8'));
-  const current = inventory().filter(item => item.id !== value.garment.id);
+  const current = inventory().filter(item => item.id !== value.garment.id && item.id !== 'black-corduroy-shacket');
   if (!current.some(item => item.id === 'blue-denim-shacket')) {
     current.push(JSON.parse(readFileSync(new URL('../onboarding/requests/blue-denim-shacket/manifest.json', import.meta.url), 'utf8')).garment);
   }

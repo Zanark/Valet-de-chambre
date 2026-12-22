@@ -1,5 +1,26 @@
 # Garment onboarding: measured performance
 
+## Deep-black corduroy: preserve the historical clock and coverage
+
+Request22 December11:28:24.288IST reaches scoped local completion at
+11:48:38.604IST: **1214.316s /20m14.316s**, one garment,48 exact recipes.
+The successful automatic gate takes230.4668968s, not the whole request.
+Build124 domains and14 production Edge cases pass;28 package guards pass
+separately. Initial27/28 guards and122/124 domains expose historical admission
+versus current coverage. Preserve the184 cargo judgments, add eight new v25
+identities and retain the prior failures. A later missing private-fixture
+browser failure is corrected by copying the reviewed package into the
+isolated test lane, not weakening the pixel comparison.
+
+The measured bottlenecks are scope-sensitive historical expectations and
+rehearsal fixture placement. The preventative checks now distinguish immutable
+admission from current exact joins; preparing the expected private fixture
+directory before launching is a workflow correction. No comparable second
+completed sample establishes a speedup. Publication/trigger overhead and
+optional actual-public follow-up are separate endpoints; no CPU, price or
+general throughput claim is inferred. Frozen editions and the protected
+localhost remain unchanged.
+
 ## 22 December: explicit public follow-up is a separate endpoint
 
 After the owner explicitly requests Actions/public inspection and monitored

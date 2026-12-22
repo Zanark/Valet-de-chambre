@@ -5,7 +5,17 @@ It preserves the actual brief, attempts, failures, decisions and limits as a
 readable project story for later video-script research.
 
 Canonical editable input: [manuscript.json](manuscript.json).
-The current source is **v115-pictures-without-copies**, with132 scenes.
+The current source is **v116-black-without-new-photographs**, with133 scenes.
+Its newest scene follows the deep-black oversized corduroy request without
+new photographs: honest navy-derived construction,48 reviewed palettes,
+independent judgments and an old cargo snapshot that must not be rewritten
+as current coverage grows. The real historical-scope and private-fixture
+failures remain in the story. Local build124 domains/14 scoped Edge journeys
+and28 package guards pass through22 December11:48:38.604IST; source
+publication and actual public delivery remain separate. All132 older scenes
+and frozen editions are unchanged, without renewed PDF review or owner approval.
+
+The preceding source is **v115-pictures-without-copies**, with132 scenes.
 The newest scene follows the explicit request to use already deployed images
 without breaking localhost/public or losing local onboarding work. It
 separates Git custody from disposable image mirrors, actual-public byte

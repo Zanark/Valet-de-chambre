@@ -7,6 +7,60 @@ This release chapter connects build output, hosting and evidence. You should be
 able to release a small inventory change without publishing private references
 or mistaking a green local build for a public website.
 
+## An old request is a snapshot, not the current wardrobe
+
+Adding the deep-black corduroy shacket changes what the existing cargo jeans
+can accompany. It does not change the original cargo request. That request
+contains184 exact judgments; the new outer adds eight cargo combinations with
+their own v25 judgments. Comparing today's192 identities only with the old
+184-row ledger produces a legitimate failing test, but rewriting the old
+ledger would destroy the evidence the test was meant to protect. [S137]
+
+```mermaid
+flowchart TD
+  A[Immutable cargo admission:184 exact keys] --> C[Union expected current identities]
+  B[New black outer:8 cargo keys and v25 judgments] --> C
+  C --> D[Compare actual192 keys and each assessment edition]
+  D --> E[Preserve original scores and private identities]
+```
+
+The worked retry changes the evidence boundary: preserve the old184 entries,
+join the eight new exact keys, and require the new review only when this outer
+is present. Catalogue counts use different units: the additional eight
+single-variant boards take175 groups to183 and199 variants to207; supported
+variants grow167 to175, while32 prospective variants remain prospective.
+This is not permission to derive every expected value from the function under
+test or to accept matching totals in place of exact sets.
+
+The picture boundary is equally important. The owner confirms black,
+corduroy, oversized and shacket, but supplies no new photos. The realistic
+navy-derived product keeps its provenance, while the Collection and quick
+look disclose unconfirmed retained construction. The old navy photograph
+left its outer unmasked; that would leave a supposedly black shacket navy.
+Two explicit corduroy routes use the existing source-specific outer masks
+and preserve every unmasked pixel. The isolated browser compares all48
+actual palettes with reviewed fixtures before export. A first missing-fixture
+failure is repaired by supplying those fixtures, not suppressing the comparison.
+
+<a id="ch05-q04"></a>
+**CH05-Q04.** A new top adds eight outfits containing an older bottom.
+Should you regenerate the bottom's historical request to make coverage pass?
+[Attempt the diagnosis before reading the explanation.](#ch05-a04)
+
+<a id="ch05-a04"></a>
+**CH05-A04.** No. Keep the historical admission set and review edition intact,
+then join the independently authored new compositions into current coverage.
+Require the correct edition for each exact identity. Otherwise a green count
+can conceal copied judgments or rewritten history.
+[Return to CH05-Q04.](#ch05-q04)
+
+Local43-item qualification passes build,124 domain cases and14 scoped
+production journeys;28 package guards pass separately. This establishes
+local integration, not source publication or a new public release.
+No eligible saved personal rating was supplied, so there are no new dedicated
+editorials. The unchanged protected preview and frozen book editions are not
+silently promoted or renewed. [S137]
+
 ## A clothing deployment is not the whole Website release gate
 
 The owner's next request explicitly asks to inspect Actions **and the actual

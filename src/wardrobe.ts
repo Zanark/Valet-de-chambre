@@ -198,6 +198,8 @@ export function shacketInners(): Garment[] {
 export function shacketOuters(): Garment[] {
   return wardrobe.filter(garment => garment.category === 'outerwear' && garment.model === 'shacket'
     && garment.neckline === 'spread' && (garment.id === shacketStyle.outerId && garment.texture === 'corduroy'
+      || garment.id === shacketStyle.blackOuter.id && garment.texture === 'corduroy'
+        && garment.color === shacketStyle.blackOuter.color && garment.family === shacketStyle.blackOuter.family
       || garment.id in checkedOvershirts && garment.texture === 'checks'
       || garment.id === shacketStyle.denimOuter.id && garment.texture === 'denim'
         && garment.color === shacketStyle.denimOuter.color && garment.family === shacketStyle.denimOuter.family));

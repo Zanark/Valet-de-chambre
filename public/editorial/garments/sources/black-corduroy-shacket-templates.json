@@ -1,0 +1,1354 @@
+{
+  "schemaVersion": 1,
+  "garmentId": "black-corduroy-shacket",
+  "method": "Registered style/hem photographic bases; garment-only linear-light masked recolouring matching the browser. Unmasked RGBA unchanged.",
+  "limits": "Reused fictional model photographs, approximate colour/base fabric and cut, not new dedicated editorials or exact worn fit. No new board rasters stored on the website.",
+  "pillow": "12.2.0",
+  "numpy": "2.3.5",
+  "compositions": [
+    {
+      "key": "charcoal-tee--blue-jeans--outer-black-corduroy-shacket",
+      "garmentIds": [
+        "charcoal-tee",
+        "black-corduroy-shacket",
+        "blue-jeans"
+      ],
+      "hem": null,
+      "template": "shacket-corduroy-jeans",
+      "photo": "editorial/template-photos/shacket-jeans.webp",
+      "photoSHA256": "9422ecb55395175a46bfd13eb32e75ce44985abacdc2b579888d6ed6523ee0e0",
+      "masks": {
+        "top": {
+          "path": "editorial/template-masks/shacket-jeans-top.png",
+          "sha256": "f5cc19d88b3949289d5fbfeef0eadae954e2838187e56292046bb8aee1ea5cbf"
+        },
+        "outer": {
+          "path": "editorial/template-masks/shacket-checks-jeans-outer.png",
+          "sha256": "726acce655c6c302ac60a931f3946970d9961f4cc706d7c96e46c7327693c2e7"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/shacket-jeans-bottom.png",
+          "sha256": "6054ecb2deec1ec47859fa50734d8c4c1b9daeec4ad6b1b3525d8b6cc440c0fd"
+        }
+      },
+      "previewSHA256": "07da67c59bbd7744acd73cd6ae11a9227461cd7aa78b838a1d34997b97add298",
+      "limits": "Deep-black corduroy colour variant of the reused navy autumn photograph. Owner confirms deep black, corduroy and oversized shacket only; spread collar, full sleeves, two flapped chest pockets, buttons and straight hem are retained preview construction, not independently confirmed garment details. Garment-only masks recolour outer, tucked smooth inner and trousers while retaining wales, shading and every unmasked pixel. Colour, pocket construction, lengths and layer clearance are approximate; no personal fit or new dedicated editorial."
+    },
+    {
+      "key": "white-tee--blue-jeans--outer-black-corduroy-shacket",
+      "garmentIds": [
+        "white-tee",
+        "black-corduroy-shacket",
+        "blue-jeans"
+      ],
+      "hem": null,
+      "template": "shacket-corduroy-jeans",
+      "photo": "editorial/template-photos/shacket-jeans.webp",
+      "photoSHA256": "9422ecb55395175a46bfd13eb32e75ce44985abacdc2b579888d6ed6523ee0e0",
+      "masks": {
+        "top": {
+          "path": "editorial/template-masks/shacket-jeans-top.png",
+          "sha256": "f5cc19d88b3949289d5fbfeef0eadae954e2838187e56292046bb8aee1ea5cbf"
+        },
+        "outer": {
+          "path": "editorial/template-masks/shacket-checks-jeans-outer.png",
+          "sha256": "726acce655c6c302ac60a931f3946970d9961f4cc706d7c96e46c7327693c2e7"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/shacket-jeans-bottom.png",
+          "sha256": "6054ecb2deec1ec47859fa50734d8c4c1b9daeec4ad6b1b3525d8b6cc440c0fd"
+        }
+      },
+      "previewSHA256": "5531782cbdc4e65250aa7142f6365ebd0c7a158f81ddf6ec2070f68abdec7f1d",
+      "limits": "Deep-black corduroy colour variant of the reused navy autumn photograph. Owner confirms deep black, corduroy and oversized shacket only; spread collar, full sleeves, two flapped chest pockets, buttons and straight hem are retained preview construction, not independently confirmed garment details. Garment-only masks recolour outer, tucked smooth inner and trousers while retaining wales, shading and every unmasked pixel. Colour, pocket construction, lengths and layer clearance are approximate; no personal fit or new dedicated editorial."
+    },
+    {
+      "key": "sand-tee--blue-jeans--outer-black-corduroy-shacket",
+      "garmentIds": [
+        "sand-tee",
+        "black-corduroy-shacket",
+        "blue-jeans"
+      ],
+      "hem": null,
+      "template": "shacket-corduroy-jeans",
+      "photo": "editorial/template-photos/shacket-jeans.webp",
+      "photoSHA256": "9422ecb55395175a46bfd13eb32e75ce44985abacdc2b579888d6ed6523ee0e0",
+      "masks": {
+        "top": {
+          "path": "editorial/template-masks/shacket-jeans-top.png",
+          "sha256": "f5cc19d88b3949289d5fbfeef0eadae954e2838187e56292046bb8aee1ea5cbf"
+        },
+        "outer": {
+          "path": "editorial/template-masks/shacket-checks-jeans-outer.png",
+          "sha256": "726acce655c6c302ac60a931f3946970d9961f4cc706d7c96e46c7327693c2e7"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/shacket-jeans-bottom.png",
+          "sha256": "6054ecb2deec1ec47859fa50734d8c4c1b9daeec4ad6b1b3525d8b6cc440c0fd"
+        }
+      },
+      "previewSHA256": "46de14f9bb89051b99002d03eedb420a4cfde4944cccec644fd64f4a84ec64ee",
+      "limits": "Deep-black corduroy colour variant of the reused navy autumn photograph. Owner confirms deep black, corduroy and oversized shacket only; spread collar, full sleeves, two flapped chest pockets, buttons and straight hem are retained preview construction, not independently confirmed garment details. Garment-only masks recolour outer, tucked smooth inner and trousers while retaining wales, shading and every unmasked pixel. Colour, pocket construction, lengths and layer clearance are approximate; no personal fit or new dedicated editorial."
+    },
+    {
+      "key": "lilac-tee--blue-jeans--outer-black-corduroy-shacket",
+      "garmentIds": [
+        "lilac-tee",
+        "black-corduroy-shacket",
+        "blue-jeans"
+      ],
+      "hem": null,
+      "template": "shacket-corduroy-jeans",
+      "photo": "editorial/template-photos/shacket-jeans.webp",
+      "photoSHA256": "9422ecb55395175a46bfd13eb32e75ce44985abacdc2b579888d6ed6523ee0e0",
+      "masks": {
+        "top": {
+          "path": "editorial/template-masks/shacket-jeans-top.png",
+          "sha256": "f5cc19d88b3949289d5fbfeef0eadae954e2838187e56292046bb8aee1ea5cbf"
+        },
+        "outer": {
+          "path": "editorial/template-masks/shacket-checks-jeans-outer.png",
+          "sha256": "726acce655c6c302ac60a931f3946970d9961f4cc706d7c96e46c7327693c2e7"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/shacket-jeans-bottom.png",
+          "sha256": "6054ecb2deec1ec47859fa50734d8c4c1b9daeec4ad6b1b3525d8b6cc440c0fd"
+        }
+      },
+      "previewSHA256": "cddd40bd4aa2a26d3e2636c6bee2703cb084751fea64988fab6725bfe3bee2fe",
+      "limits": "Deep-black corduroy colour variant of the reused navy autumn photograph. Owner confirms deep black, corduroy and oversized shacket only; spread collar, full sleeves, two flapped chest pockets, buttons and straight hem are retained preview construction, not independently confirmed garment details. Garment-only masks recolour outer, tucked smooth inner and trousers while retaining wales, shading and every unmasked pixel. Colour, pocket construction, lengths and layer clearance are approximate; no personal fit or new dedicated editorial."
+    },
+    {
+      "key": "red-tee--blue-jeans--outer-black-corduroy-shacket",
+      "garmentIds": [
+        "red-tee",
+        "black-corduroy-shacket",
+        "blue-jeans"
+      ],
+      "hem": null,
+      "template": "shacket-corduroy-jeans",
+      "photo": "editorial/template-photos/shacket-jeans.webp",
+      "photoSHA256": "9422ecb55395175a46bfd13eb32e75ce44985abacdc2b579888d6ed6523ee0e0",
+      "masks": {
+        "top": {
+          "path": "editorial/template-masks/shacket-jeans-top.png",
+          "sha256": "f5cc19d88b3949289d5fbfeef0eadae954e2838187e56292046bb8aee1ea5cbf"
+        },
+        "outer": {
+          "path": "editorial/template-masks/shacket-checks-jeans-outer.png",
+          "sha256": "726acce655c6c302ac60a931f3946970d9961f4cc706d7c96e46c7327693c2e7"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/shacket-jeans-bottom.png",
+          "sha256": "6054ecb2deec1ec47859fa50734d8c4c1b9daeec4ad6b1b3525d8b6cc440c0fd"
+        }
+      },
+      "previewSHA256": "a336a7d7241032526fe41e680183ede8bc340f9dda29f4c8f6569b91ce1bb2a3",
+      "limits": "Deep-black corduroy colour variant of the reused navy autumn photograph. Owner confirms deep black, corduroy and oversized shacket only; spread collar, full sleeves, two flapped chest pockets, buttons and straight hem are retained preview construction, not independently confirmed garment details. Garment-only masks recolour outer, tucked smooth inner and trousers while retaining wales, shading and every unmasked pixel. Colour, pocket construction, lengths and layer clearance are approximate; no personal fit or new dedicated editorial."
+    },
+    {
+      "key": "light-blue-long-sleeve--blue-jeans--outer-black-corduroy-shacket",
+      "garmentIds": [
+        "light-blue-long-sleeve",
+        "black-corduroy-shacket",
+        "blue-jeans"
+      ],
+      "hem": null,
+      "template": "shacket-corduroy-jeans",
+      "photo": "editorial/template-photos/shacket-jeans.webp",
+      "photoSHA256": "9422ecb55395175a46bfd13eb32e75ce44985abacdc2b579888d6ed6523ee0e0",
+      "masks": {
+        "top": {
+          "path": "editorial/template-masks/shacket-jeans-top.png",
+          "sha256": "f5cc19d88b3949289d5fbfeef0eadae954e2838187e56292046bb8aee1ea5cbf"
+        },
+        "outer": {
+          "path": "editorial/template-masks/shacket-checks-jeans-outer.png",
+          "sha256": "726acce655c6c302ac60a931f3946970d9961f4cc706d7c96e46c7327693c2e7"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/shacket-jeans-bottom.png",
+          "sha256": "6054ecb2deec1ec47859fa50734d8c4c1b9daeec4ad6b1b3525d8b6cc440c0fd"
+        }
+      },
+      "previewSHA256": "a09eda6bd59db4f5b7c4cb01954cdd8c89c9138cc1a6b1e4081609ceabeb9abc",
+      "limits": "Deep-black corduroy colour variant of the reused navy autumn photograph. Owner confirms deep black, corduroy and oversized shacket only; spread collar, full sleeves, two flapped chest pockets, buttons and straight hem are retained preview construction, not independently confirmed garment details. Garment-only masks recolour outer, tucked smooth inner and trousers while retaining wales, shading and every unmasked pixel. Colour, pocket construction, lengths and layer clearance are approximate; no personal fit or new dedicated editorial."
+    },
+    {
+      "key": "baby-pink-long-sleeve--blue-jeans--outer-black-corduroy-shacket",
+      "garmentIds": [
+        "baby-pink-long-sleeve",
+        "black-corduroy-shacket",
+        "blue-jeans"
+      ],
+      "hem": null,
+      "template": "shacket-corduroy-jeans",
+      "photo": "editorial/template-photos/shacket-jeans.webp",
+      "photoSHA256": "9422ecb55395175a46bfd13eb32e75ce44985abacdc2b579888d6ed6523ee0e0",
+      "masks": {
+        "top": {
+          "path": "editorial/template-masks/shacket-jeans-top.png",
+          "sha256": "f5cc19d88b3949289d5fbfeef0eadae954e2838187e56292046bb8aee1ea5cbf"
+        },
+        "outer": {
+          "path": "editorial/template-masks/shacket-checks-jeans-outer.png",
+          "sha256": "726acce655c6c302ac60a931f3946970d9961f4cc706d7c96e46c7327693c2e7"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/shacket-jeans-bottom.png",
+          "sha256": "6054ecb2deec1ec47859fa50734d8c4c1b9daeec4ad6b1b3525d8b6cc440c0fd"
+        }
+      },
+      "previewSHA256": "3d4f3903ccc7fd7fa4f6345d2b2bb8f1ceb763820085257a793f472d818199c1",
+      "limits": "Deep-black corduroy colour variant of the reused navy autumn photograph. Owner confirms deep black, corduroy and oversized shacket only; spread collar, full sleeves, two flapped chest pockets, buttons and straight hem are retained preview construction, not independently confirmed garment details. Garment-only masks recolour outer, tucked smooth inner and trousers while retaining wales, shading and every unmasked pixel. Colour, pocket construction, lengths and layer clearance are approximate; no personal fit or new dedicated editorial."
+    },
+    {
+      "key": "navy-blue-long-sleeve--blue-jeans--outer-black-corduroy-shacket",
+      "garmentIds": [
+        "navy-blue-long-sleeve",
+        "black-corduroy-shacket",
+        "blue-jeans"
+      ],
+      "hem": null,
+      "template": "shacket-corduroy-jeans",
+      "photo": "editorial/template-photos/shacket-jeans.webp",
+      "photoSHA256": "9422ecb55395175a46bfd13eb32e75ce44985abacdc2b579888d6ed6523ee0e0",
+      "masks": {
+        "top": {
+          "path": "editorial/template-masks/shacket-jeans-top.png",
+          "sha256": "f5cc19d88b3949289d5fbfeef0eadae954e2838187e56292046bb8aee1ea5cbf"
+        },
+        "outer": {
+          "path": "editorial/template-masks/shacket-checks-jeans-outer.png",
+          "sha256": "726acce655c6c302ac60a931f3946970d9961f4cc706d7c96e46c7327693c2e7"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/shacket-jeans-bottom.png",
+          "sha256": "6054ecb2deec1ec47859fa50734d8c4c1b9daeec4ad6b1b3525d8b6cc440c0fd"
+        }
+      },
+      "previewSHA256": "4df072e29b314d67f0db63504a4724ca6459f6489d5e8c46a2f1e780c54fca54",
+      "limits": "Deep-black corduroy colour variant of the reused navy autumn photograph. Owner confirms deep black, corduroy and oversized shacket only; spread collar, full sleeves, two flapped chest pockets, buttons and straight hem are retained preview construction, not independently confirmed garment details. Garment-only masks recolour outer, tucked smooth inner and trousers while retaining wales, shading and every unmasked pixel. Colour, pocket construction, lengths and layer clearance are approximate; no personal fit or new dedicated editorial."
+    },
+    {
+      "key": "charcoal-tee--black-cargos--outer-black-corduroy-shacket",
+      "garmentIds": [
+        "charcoal-tee",
+        "black-corduroy-shacket",
+        "black-cargos"
+      ],
+      "hem": null,
+      "template": "shacket-corduroy-cargo",
+      "photo": "editorial/template-photos/shacket-cargo.webp",
+      "photoSHA256": "4e70a9f48ebf55560ad76fb298d3b8da5202bfa5c4d8109fab7b55bfff07b5ed",
+      "masks": {
+        "top": {
+          "path": "editorial/template-masks/shacket-cargo-top.png",
+          "sha256": "42652efa0ee8e8d4f66bd2a2514f166052d7e0feb0c6019041fbe75ec66ce9a1"
+        },
+        "outer": {
+          "path": "editorial/template-masks/shacket-checks-cargo-outer.png",
+          "sha256": "3087e8bc126073f0029cba162d43a5fb5938863643193fe4db9b9b65a92e69e7"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/shacket-cargo-bottom.png",
+          "sha256": "a05d567157f843f030e7c345f8af5e6c3cbe03ee449e6930f214af0b35d3f72f"
+        }
+      },
+      "previewSHA256": "8c96259df1900dd5e967ae7ba4ff46167669dce7ef0d42449623e9f5242b7573",
+      "limits": "Deep-black corduroy colour variant of the reused navy autumn photograph. Owner confirms deep black, corduroy and oversized shacket only; spread collar, full sleeves, two flapped chest pockets, buttons and straight hem are retained preview construction, not independently confirmed garment details. Garment-only masks recolour outer, tucked smooth inner and trousers while retaining wales, shading and every unmasked pixel. Colour, pocket construction, lengths and layer clearance are approximate; no personal fit or new dedicated editorial."
+    },
+    {
+      "key": "white-tee--black-cargos--outer-black-corduroy-shacket",
+      "garmentIds": [
+        "white-tee",
+        "black-corduroy-shacket",
+        "black-cargos"
+      ],
+      "hem": null,
+      "template": "shacket-corduroy-cargo",
+      "photo": "editorial/template-photos/shacket-cargo.webp",
+      "photoSHA256": "4e70a9f48ebf55560ad76fb298d3b8da5202bfa5c4d8109fab7b55bfff07b5ed",
+      "masks": {
+        "top": {
+          "path": "editorial/template-masks/shacket-cargo-top.png",
+          "sha256": "42652efa0ee8e8d4f66bd2a2514f166052d7e0feb0c6019041fbe75ec66ce9a1"
+        },
+        "outer": {
+          "path": "editorial/template-masks/shacket-checks-cargo-outer.png",
+          "sha256": "3087e8bc126073f0029cba162d43a5fb5938863643193fe4db9b9b65a92e69e7"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/shacket-cargo-bottom.png",
+          "sha256": "a05d567157f843f030e7c345f8af5e6c3cbe03ee449e6930f214af0b35d3f72f"
+        }
+      },
+      "previewSHA256": "b0914488dd7d1656774af3219598c686885b956fde63f9b87b3cd0f7fab170cb",
+      "limits": "Deep-black corduroy colour variant of the reused navy autumn photograph. Owner confirms deep black, corduroy and oversized shacket only; spread collar, full sleeves, two flapped chest pockets, buttons and straight hem are retained preview construction, not independently confirmed garment details. Garment-only masks recolour outer, tucked smooth inner and trousers while retaining wales, shading and every unmasked pixel. Colour, pocket construction, lengths and layer clearance are approximate; no personal fit or new dedicated editorial."
+    },
+    {
+      "key": "sand-tee--black-cargos--outer-black-corduroy-shacket",
+      "garmentIds": [
+        "sand-tee",
+        "black-corduroy-shacket",
+        "black-cargos"
+      ],
+      "hem": null,
+      "template": "shacket-corduroy-cargo",
+      "photo": "editorial/template-photos/shacket-cargo.webp",
+      "photoSHA256": "4e70a9f48ebf55560ad76fb298d3b8da5202bfa5c4d8109fab7b55bfff07b5ed",
+      "masks": {
+        "top": {
+          "path": "editorial/template-masks/shacket-cargo-top.png",
+          "sha256": "42652efa0ee8e8d4f66bd2a2514f166052d7e0feb0c6019041fbe75ec66ce9a1"
+        },
+        "outer": {
+          "path": "editorial/template-masks/shacket-checks-cargo-outer.png",
+          "sha256": "3087e8bc126073f0029cba162d43a5fb5938863643193fe4db9b9b65a92e69e7"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/shacket-cargo-bottom.png",
+          "sha256": "a05d567157f843f030e7c345f8af5e6c3cbe03ee449e6930f214af0b35d3f72f"
+        }
+      },
+      "previewSHA256": "ea1d48834eacaa7aa0114b8efb9316ffb4cd85c6b4a18191a8ddb44e24a2cc7b",
+      "limits": "Deep-black corduroy colour variant of the reused navy autumn photograph. Owner confirms deep black, corduroy and oversized shacket only; spread collar, full sleeves, two flapped chest pockets, buttons and straight hem are retained preview construction, not independently confirmed garment details. Garment-only masks recolour outer, tucked smooth inner and trousers while retaining wales, shading and every unmasked pixel. Colour, pocket construction, lengths and layer clearance are approximate; no personal fit or new dedicated editorial."
+    },
+    {
+      "key": "lilac-tee--black-cargos--outer-black-corduroy-shacket",
+      "garmentIds": [
+        "lilac-tee",
+        "black-corduroy-shacket",
+        "black-cargos"
+      ],
+      "hem": null,
+      "template": "shacket-corduroy-cargo",
+      "photo": "editorial/template-photos/shacket-cargo.webp",
+      "photoSHA256": "4e70a9f48ebf55560ad76fb298d3b8da5202bfa5c4d8109fab7b55bfff07b5ed",
+      "masks": {
+        "top": {
+          "path": "editorial/template-masks/shacket-cargo-top.png",
+          "sha256": "42652efa0ee8e8d4f66bd2a2514f166052d7e0feb0c6019041fbe75ec66ce9a1"
+        },
+        "outer": {
+          "path": "editorial/template-masks/shacket-checks-cargo-outer.png",
+          "sha256": "3087e8bc126073f0029cba162d43a5fb5938863643193fe4db9b9b65a92e69e7"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/shacket-cargo-bottom.png",
+          "sha256": "a05d567157f843f030e7c345f8af5e6c3cbe03ee449e6930f214af0b35d3f72f"
+        }
+      },
+      "previewSHA256": "41a22a8c11763757d4b8781f53737ed29a721e1ea60d07813c9d811bd62e4827",
+      "limits": "Deep-black corduroy colour variant of the reused navy autumn photograph. Owner confirms deep black, corduroy and oversized shacket only; spread collar, full sleeves, two flapped chest pockets, buttons and straight hem are retained preview construction, not independently confirmed garment details. Garment-only masks recolour outer, tucked smooth inner and trousers while retaining wales, shading and every unmasked pixel. Colour, pocket construction, lengths and layer clearance are approximate; no personal fit or new dedicated editorial."
+    },
+    {
+      "key": "red-tee--black-cargos--outer-black-corduroy-shacket",
+      "garmentIds": [
+        "red-tee",
+        "black-corduroy-shacket",
+        "black-cargos"
+      ],
+      "hem": null,
+      "template": "shacket-corduroy-cargo",
+      "photo": "editorial/template-photos/shacket-cargo.webp",
+      "photoSHA256": "4e70a9f48ebf55560ad76fb298d3b8da5202bfa5c4d8109fab7b55bfff07b5ed",
+      "masks": {
+        "top": {
+          "path": "editorial/template-masks/shacket-cargo-top.png",
+          "sha256": "42652efa0ee8e8d4f66bd2a2514f166052d7e0feb0c6019041fbe75ec66ce9a1"
+        },
+        "outer": {
+          "path": "editorial/template-masks/shacket-checks-cargo-outer.png",
+          "sha256": "3087e8bc126073f0029cba162d43a5fb5938863643193fe4db9b9b65a92e69e7"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/shacket-cargo-bottom.png",
+          "sha256": "a05d567157f843f030e7c345f8af5e6c3cbe03ee449e6930f214af0b35d3f72f"
+        }
+      },
+      "previewSHA256": "9739d2a9c988b37bfdcac6b213646dc348577ec3305de3da178465f7cf1643aa",
+      "limits": "Deep-black corduroy colour variant of the reused navy autumn photograph. Owner confirms deep black, corduroy and oversized shacket only; spread collar, full sleeves, two flapped chest pockets, buttons and straight hem are retained preview construction, not independently confirmed garment details. Garment-only masks recolour outer, tucked smooth inner and trousers while retaining wales, shading and every unmasked pixel. Colour, pocket construction, lengths and layer clearance are approximate; no personal fit or new dedicated editorial."
+    },
+    {
+      "key": "light-blue-long-sleeve--black-cargos--outer-black-corduroy-shacket",
+      "garmentIds": [
+        "light-blue-long-sleeve",
+        "black-corduroy-shacket",
+        "black-cargos"
+      ],
+      "hem": null,
+      "template": "shacket-corduroy-cargo",
+      "photo": "editorial/template-photos/shacket-cargo.webp",
+      "photoSHA256": "4e70a9f48ebf55560ad76fb298d3b8da5202bfa5c4d8109fab7b55bfff07b5ed",
+      "masks": {
+        "top": {
+          "path": "editorial/template-masks/shacket-cargo-top.png",
+          "sha256": "42652efa0ee8e8d4f66bd2a2514f166052d7e0feb0c6019041fbe75ec66ce9a1"
+        },
+        "outer": {
+          "path": "editorial/template-masks/shacket-checks-cargo-outer.png",
+          "sha256": "3087e8bc126073f0029cba162d43a5fb5938863643193fe4db9b9b65a92e69e7"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/shacket-cargo-bottom.png",
+          "sha256": "a05d567157f843f030e7c345f8af5e6c3cbe03ee449e6930f214af0b35d3f72f"
+        }
+      },
+      "previewSHA256": "d4138918795119082fd2aadd47efa9cb9baa76171c704aba11740a53e6027ed0",
+      "limits": "Deep-black corduroy colour variant of the reused navy autumn photograph. Owner confirms deep black, corduroy and oversized shacket only; spread collar, full sleeves, two flapped chest pockets, buttons and straight hem are retained preview construction, not independently confirmed garment details. Garment-only masks recolour outer, tucked smooth inner and trousers while retaining wales, shading and every unmasked pixel. Colour, pocket construction, lengths and layer clearance are approximate; no personal fit or new dedicated editorial."
+    },
+    {
+      "key": "baby-pink-long-sleeve--black-cargos--outer-black-corduroy-shacket",
+      "garmentIds": [
+        "baby-pink-long-sleeve",
+        "black-corduroy-shacket",
+        "black-cargos"
+      ],
+      "hem": null,
+      "template": "shacket-corduroy-cargo",
+      "photo": "editorial/template-photos/shacket-cargo.webp",
+      "photoSHA256": "4e70a9f48ebf55560ad76fb298d3b8da5202bfa5c4d8109fab7b55bfff07b5ed",
+      "masks": {
+        "top": {
+          "path": "editorial/template-masks/shacket-cargo-top.png",
+          "sha256": "42652efa0ee8e8d4f66bd2a2514f166052d7e0feb0c6019041fbe75ec66ce9a1"
+        },
+        "outer": {
+          "path": "editorial/template-masks/shacket-checks-cargo-outer.png",
+          "sha256": "3087e8bc126073f0029cba162d43a5fb5938863643193fe4db9b9b65a92e69e7"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/shacket-cargo-bottom.png",
+          "sha256": "a05d567157f843f030e7c345f8af5e6c3cbe03ee449e6930f214af0b35d3f72f"
+        }
+      },
+      "previewSHA256": "8882e8889ada7e0efb29ae5d06133fdc8ae8c84e250532e6ba1afd0fa2371887",
+      "limits": "Deep-black corduroy colour variant of the reused navy autumn photograph. Owner confirms deep black, corduroy and oversized shacket only; spread collar, full sleeves, two flapped chest pockets, buttons and straight hem are retained preview construction, not independently confirmed garment details. Garment-only masks recolour outer, tucked smooth inner and trousers while retaining wales, shading and every unmasked pixel. Colour, pocket construction, lengths and layer clearance are approximate; no personal fit or new dedicated editorial."
+    },
+    {
+      "key": "navy-blue-long-sleeve--black-cargos--outer-black-corduroy-shacket",
+      "garmentIds": [
+        "navy-blue-long-sleeve",
+        "black-corduroy-shacket",
+        "black-cargos"
+      ],
+      "hem": null,
+      "template": "shacket-corduroy-cargo",
+      "photo": "editorial/template-photos/shacket-cargo.webp",
+      "photoSHA256": "4e70a9f48ebf55560ad76fb298d3b8da5202bfa5c4d8109fab7b55bfff07b5ed",
+      "masks": {
+        "top": {
+          "path": "editorial/template-masks/shacket-cargo-top.png",
+          "sha256": "42652efa0ee8e8d4f66bd2a2514f166052d7e0feb0c6019041fbe75ec66ce9a1"
+        },
+        "outer": {
+          "path": "editorial/template-masks/shacket-checks-cargo-outer.png",
+          "sha256": "3087e8bc126073f0029cba162d43a5fb5938863643193fe4db9b9b65a92e69e7"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/shacket-cargo-bottom.png",
+          "sha256": "a05d567157f843f030e7c345f8af5e6c3cbe03ee449e6930f214af0b35d3f72f"
+        }
+      },
+      "previewSHA256": "b29634e177de11f7840b8bbbb99f36c9fe4a4bca1816a2ef5ea67e56d72cd04c",
+      "limits": "Deep-black corduroy colour variant of the reused navy autumn photograph. Owner confirms deep black, corduroy and oversized shacket only; spread collar, full sleeves, two flapped chest pockets, buttons and straight hem are retained preview construction, not independently confirmed garment details. Garment-only masks recolour outer, tucked smooth inner and trousers while retaining wales, shading and every unmasked pixel. Colour, pocket construction, lengths and layer clearance are approximate; no personal fit or new dedicated editorial."
+    },
+    {
+      "key": "charcoal-tee--deep-charcoal-cargos--outer-black-corduroy-shacket",
+      "garmentIds": [
+        "charcoal-tee",
+        "black-corduroy-shacket",
+        "deep-charcoal-cargos"
+      ],
+      "hem": null,
+      "template": "shacket-corduroy-cargo",
+      "photo": "editorial/template-photos/shacket-cargo.webp",
+      "photoSHA256": "4e70a9f48ebf55560ad76fb298d3b8da5202bfa5c4d8109fab7b55bfff07b5ed",
+      "masks": {
+        "top": {
+          "path": "editorial/template-masks/shacket-cargo-top.png",
+          "sha256": "42652efa0ee8e8d4f66bd2a2514f166052d7e0feb0c6019041fbe75ec66ce9a1"
+        },
+        "outer": {
+          "path": "editorial/template-masks/shacket-checks-cargo-outer.png",
+          "sha256": "3087e8bc126073f0029cba162d43a5fb5938863643193fe4db9b9b65a92e69e7"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/shacket-cargo-bottom.png",
+          "sha256": "a05d567157f843f030e7c345f8af5e6c3cbe03ee449e6930f214af0b35d3f72f"
+        }
+      },
+      "previewSHA256": "45a462051186c59e901c3c0fd1b72e7da24dc6420903e48931deddac1f9f1b65",
+      "limits": "Deep-black corduroy colour variant of the reused navy autumn photograph. Owner confirms deep black, corduroy and oversized shacket only; spread collar, full sleeves, two flapped chest pockets, buttons and straight hem are retained preview construction, not independently confirmed garment details. Garment-only masks recolour outer, tucked smooth inner and trousers while retaining wales, shading and every unmasked pixel. Colour, pocket construction, lengths and layer clearance are approximate; no personal fit or new dedicated editorial."
+    },
+    {
+      "key": "white-tee--deep-charcoal-cargos--outer-black-corduroy-shacket",
+      "garmentIds": [
+        "white-tee",
+        "black-corduroy-shacket",
+        "deep-charcoal-cargos"
+      ],
+      "hem": null,
+      "template": "shacket-corduroy-cargo",
+      "photo": "editorial/template-photos/shacket-cargo.webp",
+      "photoSHA256": "4e70a9f48ebf55560ad76fb298d3b8da5202bfa5c4d8109fab7b55bfff07b5ed",
+      "masks": {
+        "top": {
+          "path": "editorial/template-masks/shacket-cargo-top.png",
+          "sha256": "42652efa0ee8e8d4f66bd2a2514f166052d7e0feb0c6019041fbe75ec66ce9a1"
+        },
+        "outer": {
+          "path": "editorial/template-masks/shacket-checks-cargo-outer.png",
+          "sha256": "3087e8bc126073f0029cba162d43a5fb5938863643193fe4db9b9b65a92e69e7"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/shacket-cargo-bottom.png",
+          "sha256": "a05d567157f843f030e7c345f8af5e6c3cbe03ee449e6930f214af0b35d3f72f"
+        }
+      },
+      "previewSHA256": "dfd98decde2b18a84a3cec4b0eb349ee37ca61347b6b6273c49fd98d8fdb5782",
+      "limits": "Deep-black corduroy colour variant of the reused navy autumn photograph. Owner confirms deep black, corduroy and oversized shacket only; spread collar, full sleeves, two flapped chest pockets, buttons and straight hem are retained preview construction, not independently confirmed garment details. Garment-only masks recolour outer, tucked smooth inner and trousers while retaining wales, shading and every unmasked pixel. Colour, pocket construction, lengths and layer clearance are approximate; no personal fit or new dedicated editorial."
+    },
+    {
+      "key": "sand-tee--deep-charcoal-cargos--outer-black-corduroy-shacket",
+      "garmentIds": [
+        "sand-tee",
+        "black-corduroy-shacket",
+        "deep-charcoal-cargos"
+      ],
+      "hem": null,
+      "template": "shacket-corduroy-cargo",
+      "photo": "editorial/template-photos/shacket-cargo.webp",
+      "photoSHA256": "4e70a9f48ebf55560ad76fb298d3b8da5202bfa5c4d8109fab7b55bfff07b5ed",
+      "masks": {
+        "top": {
+          "path": "editorial/template-masks/shacket-cargo-top.png",
+          "sha256": "42652efa0ee8e8d4f66bd2a2514f166052d7e0feb0c6019041fbe75ec66ce9a1"
+        },
+        "outer": {
+          "path": "editorial/template-masks/shacket-checks-cargo-outer.png",
+          "sha256": "3087e8bc126073f0029cba162d43a5fb5938863643193fe4db9b9b65a92e69e7"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/shacket-cargo-bottom.png",
+          "sha256": "a05d567157f843f030e7c345f8af5e6c3cbe03ee449e6930f214af0b35d3f72f"
+        }
+      },
+      "previewSHA256": "54733d1afde9b251e6821abc9eda6bd647ad5f20f102d7dc1bcfcd2a519f717f",
+      "limits": "Deep-black corduroy colour variant of the reused navy autumn photograph. Owner confirms deep black, corduroy and oversized shacket only; spread collar, full sleeves, two flapped chest pockets, buttons and straight hem are retained preview construction, not independently confirmed garment details. Garment-only masks recolour outer, tucked smooth inner and trousers while retaining wales, shading and every unmasked pixel. Colour, pocket construction, lengths and layer clearance are approximate; no personal fit or new dedicated editorial."
+    },
+    {
+      "key": "lilac-tee--deep-charcoal-cargos--outer-black-corduroy-shacket",
+      "garmentIds": [
+        "lilac-tee",
+        "black-corduroy-shacket",
+        "deep-charcoal-cargos"
+      ],
+      "hem": null,
+      "template": "shacket-corduroy-cargo",
+      "photo": "editorial/template-photos/shacket-cargo.webp",
+      "photoSHA256": "4e70a9f48ebf55560ad76fb298d3b8da5202bfa5c4d8109fab7b55bfff07b5ed",
+      "masks": {
+        "top": {
+          "path": "editorial/template-masks/shacket-cargo-top.png",
+          "sha256": "42652efa0ee8e8d4f66bd2a2514f166052d7e0feb0c6019041fbe75ec66ce9a1"
+        },
+        "outer": {
+          "path": "editorial/template-masks/shacket-checks-cargo-outer.png",
+          "sha256": "3087e8bc126073f0029cba162d43a5fb5938863643193fe4db9b9b65a92e69e7"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/shacket-cargo-bottom.png",
+          "sha256": "a05d567157f843f030e7c345f8af5e6c3cbe03ee449e6930f214af0b35d3f72f"
+        }
+      },
+      "previewSHA256": "f5700ee274869c4d13e948b61d3071f569f086519f9b27b3e8f73a2d09361d62",
+      "limits": "Deep-black corduroy colour variant of the reused navy autumn photograph. Owner confirms deep black, corduroy and oversized shacket only; spread collar, full sleeves, two flapped chest pockets, buttons and straight hem are retained preview construction, not independently confirmed garment details. Garment-only masks recolour outer, tucked smooth inner and trousers while retaining wales, shading and every unmasked pixel. Colour, pocket construction, lengths and layer clearance are approximate; no personal fit or new dedicated editorial."
+    },
+    {
+      "key": "red-tee--deep-charcoal-cargos--outer-black-corduroy-shacket",
+      "garmentIds": [
+        "red-tee",
+        "black-corduroy-shacket",
+        "deep-charcoal-cargos"
+      ],
+      "hem": null,
+      "template": "shacket-corduroy-cargo",
+      "photo": "editorial/template-photos/shacket-cargo.webp",
+      "photoSHA256": "4e70a9f48ebf55560ad76fb298d3b8da5202bfa5c4d8109fab7b55bfff07b5ed",
+      "masks": {
+        "top": {
+          "path": "editorial/template-masks/shacket-cargo-top.png",
+          "sha256": "42652efa0ee8e8d4f66bd2a2514f166052d7e0feb0c6019041fbe75ec66ce9a1"
+        },
+        "outer": {
+          "path": "editorial/template-masks/shacket-checks-cargo-outer.png",
+          "sha256": "3087e8bc126073f0029cba162d43a5fb5938863643193fe4db9b9b65a92e69e7"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/shacket-cargo-bottom.png",
+          "sha256": "a05d567157f843f030e7c345f8af5e6c3cbe03ee449e6930f214af0b35d3f72f"
+        }
+      },
+      "previewSHA256": "4f958340e088c5651dcbf5ec054f98c4e46c78a1f02d3994e299575c99c38fc6",
+      "limits": "Deep-black corduroy colour variant of the reused navy autumn photograph. Owner confirms deep black, corduroy and oversized shacket only; spread collar, full sleeves, two flapped chest pockets, buttons and straight hem are retained preview construction, not independently confirmed garment details. Garment-only masks recolour outer, tucked smooth inner and trousers while retaining wales, shading and every unmasked pixel. Colour, pocket construction, lengths and layer clearance are approximate; no personal fit or new dedicated editorial."
+    },
+    {
+      "key": "light-blue-long-sleeve--deep-charcoal-cargos--outer-black-corduroy-shacket",
+      "garmentIds": [
+        "light-blue-long-sleeve",
+        "black-corduroy-shacket",
+        "deep-charcoal-cargos"
+      ],
+      "hem": null,
+      "template": "shacket-corduroy-cargo",
+      "photo": "editorial/template-photos/shacket-cargo.webp",
+      "photoSHA256": "4e70a9f48ebf55560ad76fb298d3b8da5202bfa5c4d8109fab7b55bfff07b5ed",
+      "masks": {
+        "top": {
+          "path": "editorial/template-masks/shacket-cargo-top.png",
+          "sha256": "42652efa0ee8e8d4f66bd2a2514f166052d7e0feb0c6019041fbe75ec66ce9a1"
+        },
+        "outer": {
+          "path": "editorial/template-masks/shacket-checks-cargo-outer.png",
+          "sha256": "3087e8bc126073f0029cba162d43a5fb5938863643193fe4db9b9b65a92e69e7"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/shacket-cargo-bottom.png",
+          "sha256": "a05d567157f843f030e7c345f8af5e6c3cbe03ee449e6930f214af0b35d3f72f"
+        }
+      },
+      "previewSHA256": "65aa7380714689731708ffeebe24ec8979b645e3ec07cce25a1e3a4141fdd4f6",
+      "limits": "Deep-black corduroy colour variant of the reused navy autumn photograph. Owner confirms deep black, corduroy and oversized shacket only; spread collar, full sleeves, two flapped chest pockets, buttons and straight hem are retained preview construction, not independently confirmed garment details. Garment-only masks recolour outer, tucked smooth inner and trousers while retaining wales, shading and every unmasked pixel. Colour, pocket construction, lengths and layer clearance are approximate; no personal fit or new dedicated editorial."
+    },
+    {
+      "key": "baby-pink-long-sleeve--deep-charcoal-cargos--outer-black-corduroy-shacket",
+      "garmentIds": [
+        "baby-pink-long-sleeve",
+        "black-corduroy-shacket",
+        "deep-charcoal-cargos"
+      ],
+      "hem": null,
+      "template": "shacket-corduroy-cargo",
+      "photo": "editorial/template-photos/shacket-cargo.webp",
+      "photoSHA256": "4e70a9f48ebf55560ad76fb298d3b8da5202bfa5c4d8109fab7b55bfff07b5ed",
+      "masks": {
+        "top": {
+          "path": "editorial/template-masks/shacket-cargo-top.png",
+          "sha256": "42652efa0ee8e8d4f66bd2a2514f166052d7e0feb0c6019041fbe75ec66ce9a1"
+        },
+        "outer": {
+          "path": "editorial/template-masks/shacket-checks-cargo-outer.png",
+          "sha256": "3087e8bc126073f0029cba162d43a5fb5938863643193fe4db9b9b65a92e69e7"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/shacket-cargo-bottom.png",
+          "sha256": "a05d567157f843f030e7c345f8af5e6c3cbe03ee449e6930f214af0b35d3f72f"
+        }
+      },
+      "previewSHA256": "1186c42d9057737452ac320b931d839a91391f647d2601d88ebd401845436594",
+      "limits": "Deep-black corduroy colour variant of the reused navy autumn photograph. Owner confirms deep black, corduroy and oversized shacket only; spread collar, full sleeves, two flapped chest pockets, buttons and straight hem are retained preview construction, not independently confirmed garment details. Garment-only masks recolour outer, tucked smooth inner and trousers while retaining wales, shading and every unmasked pixel. Colour, pocket construction, lengths and layer clearance are approximate; no personal fit or new dedicated editorial."
+    },
+    {
+      "key": "navy-blue-long-sleeve--deep-charcoal-cargos--outer-black-corduroy-shacket",
+      "garmentIds": [
+        "navy-blue-long-sleeve",
+        "black-corduroy-shacket",
+        "deep-charcoal-cargos"
+      ],
+      "hem": null,
+      "template": "shacket-corduroy-cargo",
+      "photo": "editorial/template-photos/shacket-cargo.webp",
+      "photoSHA256": "4e70a9f48ebf55560ad76fb298d3b8da5202bfa5c4d8109fab7b55bfff07b5ed",
+      "masks": {
+        "top": {
+          "path": "editorial/template-masks/shacket-cargo-top.png",
+          "sha256": "42652efa0ee8e8d4f66bd2a2514f166052d7e0feb0c6019041fbe75ec66ce9a1"
+        },
+        "outer": {
+          "path": "editorial/template-masks/shacket-checks-cargo-outer.png",
+          "sha256": "3087e8bc126073f0029cba162d43a5fb5938863643193fe4db9b9b65a92e69e7"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/shacket-cargo-bottom.png",
+          "sha256": "a05d567157f843f030e7c345f8af5e6c3cbe03ee449e6930f214af0b35d3f72f"
+        }
+      },
+      "previewSHA256": "a27971536d322642aad0a45c9dc479131ef57c96fa623c590c4507a5c96f2293",
+      "limits": "Deep-black corduroy colour variant of the reused navy autumn photograph. Owner confirms deep black, corduroy and oversized shacket only; spread collar, full sleeves, two flapped chest pockets, buttons and straight hem are retained preview construction, not independently confirmed garment details. Garment-only masks recolour outer, tucked smooth inner and trousers while retaining wales, shading and every unmasked pixel. Colour, pocket construction, lengths and layer clearance are approximate; no personal fit or new dedicated editorial."
+    },
+    {
+      "key": "charcoal-tee--olive-cargos--outer-black-corduroy-shacket",
+      "garmentIds": [
+        "charcoal-tee",
+        "black-corduroy-shacket",
+        "olive-cargos"
+      ],
+      "hem": null,
+      "template": "shacket-corduroy-cargo",
+      "photo": "editorial/template-photos/shacket-cargo.webp",
+      "photoSHA256": "4e70a9f48ebf55560ad76fb298d3b8da5202bfa5c4d8109fab7b55bfff07b5ed",
+      "masks": {
+        "top": {
+          "path": "editorial/template-masks/shacket-cargo-top.png",
+          "sha256": "42652efa0ee8e8d4f66bd2a2514f166052d7e0feb0c6019041fbe75ec66ce9a1"
+        },
+        "outer": {
+          "path": "editorial/template-masks/shacket-checks-cargo-outer.png",
+          "sha256": "3087e8bc126073f0029cba162d43a5fb5938863643193fe4db9b9b65a92e69e7"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/shacket-cargo-bottom.png",
+          "sha256": "a05d567157f843f030e7c345f8af5e6c3cbe03ee449e6930f214af0b35d3f72f"
+        }
+      },
+      "previewSHA256": "1d8c5a957d613b5ebbc3abe92e1f33dcbfa898cbd39ffc41518f67dbfd2b7f8c",
+      "limits": "Deep-black corduroy colour variant of the reused navy autumn photograph. Owner confirms deep black, corduroy and oversized shacket only; spread collar, full sleeves, two flapped chest pockets, buttons and straight hem are retained preview construction, not independently confirmed garment details. Garment-only masks recolour outer, tucked smooth inner and trousers while retaining wales, shading and every unmasked pixel. Colour, pocket construction, lengths and layer clearance are approximate; no personal fit or new dedicated editorial."
+    },
+    {
+      "key": "white-tee--olive-cargos--outer-black-corduroy-shacket",
+      "garmentIds": [
+        "white-tee",
+        "black-corduroy-shacket",
+        "olive-cargos"
+      ],
+      "hem": null,
+      "template": "shacket-corduroy-cargo",
+      "photo": "editorial/template-photos/shacket-cargo.webp",
+      "photoSHA256": "4e70a9f48ebf55560ad76fb298d3b8da5202bfa5c4d8109fab7b55bfff07b5ed",
+      "masks": {
+        "top": {
+          "path": "editorial/template-masks/shacket-cargo-top.png",
+          "sha256": "42652efa0ee8e8d4f66bd2a2514f166052d7e0feb0c6019041fbe75ec66ce9a1"
+        },
+        "outer": {
+          "path": "editorial/template-masks/shacket-checks-cargo-outer.png",
+          "sha256": "3087e8bc126073f0029cba162d43a5fb5938863643193fe4db9b9b65a92e69e7"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/shacket-cargo-bottom.png",
+          "sha256": "a05d567157f843f030e7c345f8af5e6c3cbe03ee449e6930f214af0b35d3f72f"
+        }
+      },
+      "previewSHA256": "faffb01e4df66198b087863b8ebf7c87852ac1983140d801413f9d82bbe68421",
+      "limits": "Deep-black corduroy colour variant of the reused navy autumn photograph. Owner confirms deep black, corduroy and oversized shacket only; spread collar, full sleeves, two flapped chest pockets, buttons and straight hem are retained preview construction, not independently confirmed garment details. Garment-only masks recolour outer, tucked smooth inner and trousers while retaining wales, shading and every unmasked pixel. Colour, pocket construction, lengths and layer clearance are approximate; no personal fit or new dedicated editorial."
+    },
+    {
+      "key": "sand-tee--olive-cargos--outer-black-corduroy-shacket",
+      "garmentIds": [
+        "sand-tee",
+        "black-corduroy-shacket",
+        "olive-cargos"
+      ],
+      "hem": null,
+      "template": "shacket-corduroy-cargo",
+      "photo": "editorial/template-photos/shacket-cargo.webp",
+      "photoSHA256": "4e70a9f48ebf55560ad76fb298d3b8da5202bfa5c4d8109fab7b55bfff07b5ed",
+      "masks": {
+        "top": {
+          "path": "editorial/template-masks/shacket-cargo-top.png",
+          "sha256": "42652efa0ee8e8d4f66bd2a2514f166052d7e0feb0c6019041fbe75ec66ce9a1"
+        },
+        "outer": {
+          "path": "editorial/template-masks/shacket-checks-cargo-outer.png",
+          "sha256": "3087e8bc126073f0029cba162d43a5fb5938863643193fe4db9b9b65a92e69e7"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/shacket-cargo-bottom.png",
+          "sha256": "a05d567157f843f030e7c345f8af5e6c3cbe03ee449e6930f214af0b35d3f72f"
+        }
+      },
+      "previewSHA256": "fe0c63f982f4aa76d57e7b8f4836e949585fcbe94fd8680fea166d110ce751a3",
+      "limits": "Deep-black corduroy colour variant of the reused navy autumn photograph. Owner confirms deep black, corduroy and oversized shacket only; spread collar, full sleeves, two flapped chest pockets, buttons and straight hem are retained preview construction, not independently confirmed garment details. Garment-only masks recolour outer, tucked smooth inner and trousers while retaining wales, shading and every unmasked pixel. Colour, pocket construction, lengths and layer clearance are approximate; no personal fit or new dedicated editorial."
+    },
+    {
+      "key": "lilac-tee--olive-cargos--outer-black-corduroy-shacket",
+      "garmentIds": [
+        "lilac-tee",
+        "black-corduroy-shacket",
+        "olive-cargos"
+      ],
+      "hem": null,
+      "template": "shacket-corduroy-cargo",
+      "photo": "editorial/template-photos/shacket-cargo.webp",
+      "photoSHA256": "4e70a9f48ebf55560ad76fb298d3b8da5202bfa5c4d8109fab7b55bfff07b5ed",
+      "masks": {
+        "top": {
+          "path": "editorial/template-masks/shacket-cargo-top.png",
+          "sha256": "42652efa0ee8e8d4f66bd2a2514f166052d7e0feb0c6019041fbe75ec66ce9a1"
+        },
+        "outer": {
+          "path": "editorial/template-masks/shacket-checks-cargo-outer.png",
+          "sha256": "3087e8bc126073f0029cba162d43a5fb5938863643193fe4db9b9b65a92e69e7"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/shacket-cargo-bottom.png",
+          "sha256": "a05d567157f843f030e7c345f8af5e6c3cbe03ee449e6930f214af0b35d3f72f"
+        }
+      },
+      "previewSHA256": "47b730795311bb99547a8b385a4c0d7360e1e0f8d9fffb0498924e8d22f4aac2",
+      "limits": "Deep-black corduroy colour variant of the reused navy autumn photograph. Owner confirms deep black, corduroy and oversized shacket only; spread collar, full sleeves, two flapped chest pockets, buttons and straight hem are retained preview construction, not independently confirmed garment details. Garment-only masks recolour outer, tucked smooth inner and trousers while retaining wales, shading and every unmasked pixel. Colour, pocket construction, lengths and layer clearance are approximate; no personal fit or new dedicated editorial."
+    },
+    {
+      "key": "red-tee--olive-cargos--outer-black-corduroy-shacket",
+      "garmentIds": [
+        "red-tee",
+        "black-corduroy-shacket",
+        "olive-cargos"
+      ],
+      "hem": null,
+      "template": "shacket-corduroy-cargo",
+      "photo": "editorial/template-photos/shacket-cargo.webp",
+      "photoSHA256": "4e70a9f48ebf55560ad76fb298d3b8da5202bfa5c4d8109fab7b55bfff07b5ed",
+      "masks": {
+        "top": {
+          "path": "editorial/template-masks/shacket-cargo-top.png",
+          "sha256": "42652efa0ee8e8d4f66bd2a2514f166052d7e0feb0c6019041fbe75ec66ce9a1"
+        },
+        "outer": {
+          "path": "editorial/template-masks/shacket-checks-cargo-outer.png",
+          "sha256": "3087e8bc126073f0029cba162d43a5fb5938863643193fe4db9b9b65a92e69e7"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/shacket-cargo-bottom.png",
+          "sha256": "a05d567157f843f030e7c345f8af5e6c3cbe03ee449e6930f214af0b35d3f72f"
+        }
+      },
+      "previewSHA256": "f8d81b0e5db0fbad9aa03f7878d3eac481b6f56e5fbf18b5cb09aeb163b4e83c",
+      "limits": "Deep-black corduroy colour variant of the reused navy autumn photograph. Owner confirms deep black, corduroy and oversized shacket only; spread collar, full sleeves, two flapped chest pockets, buttons and straight hem are retained preview construction, not independently confirmed garment details. Garment-only masks recolour outer, tucked smooth inner and trousers while retaining wales, shading and every unmasked pixel. Colour, pocket construction, lengths and layer clearance are approximate; no personal fit or new dedicated editorial."
+    },
+    {
+      "key": "light-blue-long-sleeve--olive-cargos--outer-black-corduroy-shacket",
+      "garmentIds": [
+        "light-blue-long-sleeve",
+        "black-corduroy-shacket",
+        "olive-cargos"
+      ],
+      "hem": null,
+      "template": "shacket-corduroy-cargo",
+      "photo": "editorial/template-photos/shacket-cargo.webp",
+      "photoSHA256": "4e70a9f48ebf55560ad76fb298d3b8da5202bfa5c4d8109fab7b55bfff07b5ed",
+      "masks": {
+        "top": {
+          "path": "editorial/template-masks/shacket-cargo-top.png",
+          "sha256": "42652efa0ee8e8d4f66bd2a2514f166052d7e0feb0c6019041fbe75ec66ce9a1"
+        },
+        "outer": {
+          "path": "editorial/template-masks/shacket-checks-cargo-outer.png",
+          "sha256": "3087e8bc126073f0029cba162d43a5fb5938863643193fe4db9b9b65a92e69e7"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/shacket-cargo-bottom.png",
+          "sha256": "a05d567157f843f030e7c345f8af5e6c3cbe03ee449e6930f214af0b35d3f72f"
+        }
+      },
+      "previewSHA256": "bd2f3e58fcb38fdeaa56b355c16fcd6e87191487b89fdc4c43b1373e1b01c54e",
+      "limits": "Deep-black corduroy colour variant of the reused navy autumn photograph. Owner confirms deep black, corduroy and oversized shacket only; spread collar, full sleeves, two flapped chest pockets, buttons and straight hem are retained preview construction, not independently confirmed garment details. Garment-only masks recolour outer, tucked smooth inner and trousers while retaining wales, shading and every unmasked pixel. Colour, pocket construction, lengths and layer clearance are approximate; no personal fit or new dedicated editorial."
+    },
+    {
+      "key": "baby-pink-long-sleeve--olive-cargos--outer-black-corduroy-shacket",
+      "garmentIds": [
+        "baby-pink-long-sleeve",
+        "black-corduroy-shacket",
+        "olive-cargos"
+      ],
+      "hem": null,
+      "template": "shacket-corduroy-cargo",
+      "photo": "editorial/template-photos/shacket-cargo.webp",
+      "photoSHA256": "4e70a9f48ebf55560ad76fb298d3b8da5202bfa5c4d8109fab7b55bfff07b5ed",
+      "masks": {
+        "top": {
+          "path": "editorial/template-masks/shacket-cargo-top.png",
+          "sha256": "42652efa0ee8e8d4f66bd2a2514f166052d7e0feb0c6019041fbe75ec66ce9a1"
+        },
+        "outer": {
+          "path": "editorial/template-masks/shacket-checks-cargo-outer.png",
+          "sha256": "3087e8bc126073f0029cba162d43a5fb5938863643193fe4db9b9b65a92e69e7"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/shacket-cargo-bottom.png",
+          "sha256": "a05d567157f843f030e7c345f8af5e6c3cbe03ee449e6930f214af0b35d3f72f"
+        }
+      },
+      "previewSHA256": "cfe20882d8c86348145590690ac4528254d77ee1804ed67b4058a336cb622098",
+      "limits": "Deep-black corduroy colour variant of the reused navy autumn photograph. Owner confirms deep black, corduroy and oversized shacket only; spread collar, full sleeves, two flapped chest pockets, buttons and straight hem are retained preview construction, not independently confirmed garment details. Garment-only masks recolour outer, tucked smooth inner and trousers while retaining wales, shading and every unmasked pixel. Colour, pocket construction, lengths and layer clearance are approximate; no personal fit or new dedicated editorial."
+    },
+    {
+      "key": "navy-blue-long-sleeve--olive-cargos--outer-black-corduroy-shacket",
+      "garmentIds": [
+        "navy-blue-long-sleeve",
+        "black-corduroy-shacket",
+        "olive-cargos"
+      ],
+      "hem": null,
+      "template": "shacket-corduroy-cargo",
+      "photo": "editorial/template-photos/shacket-cargo.webp",
+      "photoSHA256": "4e70a9f48ebf55560ad76fb298d3b8da5202bfa5c4d8109fab7b55bfff07b5ed",
+      "masks": {
+        "top": {
+          "path": "editorial/template-masks/shacket-cargo-top.png",
+          "sha256": "42652efa0ee8e8d4f66bd2a2514f166052d7e0feb0c6019041fbe75ec66ce9a1"
+        },
+        "outer": {
+          "path": "editorial/template-masks/shacket-checks-cargo-outer.png",
+          "sha256": "3087e8bc126073f0029cba162d43a5fb5938863643193fe4db9b9b65a92e69e7"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/shacket-cargo-bottom.png",
+          "sha256": "a05d567157f843f030e7c345f8af5e6c3cbe03ee449e6930f214af0b35d3f72f"
+        }
+      },
+      "previewSHA256": "b00d1c2c9d6bac158752215e1538e952efcfd29bcc4e110e6000fa47cdce211e",
+      "limits": "Deep-black corduroy colour variant of the reused navy autumn photograph. Owner confirms deep black, corduroy and oversized shacket only; spread collar, full sleeves, two flapped chest pockets, buttons and straight hem are retained preview construction, not independently confirmed garment details. Garment-only masks recolour outer, tucked smooth inner and trousers while retaining wales, shading and every unmasked pixel. Colour, pocket construction, lengths and layer clearance are approximate; no personal fit or new dedicated editorial."
+    },
+    {
+      "key": "charcoal-tee--light-grey-jeans--outer-black-corduroy-shacket",
+      "garmentIds": [
+        "charcoal-tee",
+        "black-corduroy-shacket",
+        "light-grey-jeans"
+      ],
+      "hem": null,
+      "template": "shacket-corduroy-jeans",
+      "photo": "editorial/template-photos/shacket-jeans.webp",
+      "photoSHA256": "9422ecb55395175a46bfd13eb32e75ce44985abacdc2b579888d6ed6523ee0e0",
+      "masks": {
+        "top": {
+          "path": "editorial/template-masks/shacket-jeans-top.png",
+          "sha256": "f5cc19d88b3949289d5fbfeef0eadae954e2838187e56292046bb8aee1ea5cbf"
+        },
+        "outer": {
+          "path": "editorial/template-masks/shacket-checks-jeans-outer.png",
+          "sha256": "726acce655c6c302ac60a931f3946970d9961f4cc706d7c96e46c7327693c2e7"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/shacket-jeans-bottom.png",
+          "sha256": "6054ecb2deec1ec47859fa50734d8c4c1b9daeec4ad6b1b3525d8b6cc440c0fd"
+        }
+      },
+      "previewSHA256": "058e00b2ea79b8ba10992c21cf3bdb62287d3b61a05a7803656c89f55b2f4448",
+      "limits": "Deep-black corduroy colour variant of the reused navy autumn photograph. Owner confirms deep black, corduroy and oversized shacket only; spread collar, full sleeves, two flapped chest pockets, buttons and straight hem are retained preview construction, not independently confirmed garment details. Garment-only masks recolour outer, tucked smooth inner and trousers while retaining wales, shading and every unmasked pixel. Colour, pocket construction, lengths and layer clearance are approximate; no personal fit or new dedicated editorial."
+    },
+    {
+      "key": "white-tee--light-grey-jeans--outer-black-corduroy-shacket",
+      "garmentIds": [
+        "white-tee",
+        "black-corduroy-shacket",
+        "light-grey-jeans"
+      ],
+      "hem": null,
+      "template": "shacket-corduroy-jeans",
+      "photo": "editorial/template-photos/shacket-jeans.webp",
+      "photoSHA256": "9422ecb55395175a46bfd13eb32e75ce44985abacdc2b579888d6ed6523ee0e0",
+      "masks": {
+        "top": {
+          "path": "editorial/template-masks/shacket-jeans-top.png",
+          "sha256": "f5cc19d88b3949289d5fbfeef0eadae954e2838187e56292046bb8aee1ea5cbf"
+        },
+        "outer": {
+          "path": "editorial/template-masks/shacket-checks-jeans-outer.png",
+          "sha256": "726acce655c6c302ac60a931f3946970d9961f4cc706d7c96e46c7327693c2e7"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/shacket-jeans-bottom.png",
+          "sha256": "6054ecb2deec1ec47859fa50734d8c4c1b9daeec4ad6b1b3525d8b6cc440c0fd"
+        }
+      },
+      "previewSHA256": "cf68f9cfa01a74a7fc96d7399223275e8f2d78f686acc460a9ae3ffec2f940f4",
+      "limits": "Deep-black corduroy colour variant of the reused navy autumn photograph. Owner confirms deep black, corduroy and oversized shacket only; spread collar, full sleeves, two flapped chest pockets, buttons and straight hem are retained preview construction, not independently confirmed garment details. Garment-only masks recolour outer, tucked smooth inner and trousers while retaining wales, shading and every unmasked pixel. Colour, pocket construction, lengths and layer clearance are approximate; no personal fit or new dedicated editorial."
+    },
+    {
+      "key": "sand-tee--light-grey-jeans--outer-black-corduroy-shacket",
+      "garmentIds": [
+        "sand-tee",
+        "black-corduroy-shacket",
+        "light-grey-jeans"
+      ],
+      "hem": null,
+      "template": "shacket-corduroy-jeans",
+      "photo": "editorial/template-photos/shacket-jeans.webp",
+      "photoSHA256": "9422ecb55395175a46bfd13eb32e75ce44985abacdc2b579888d6ed6523ee0e0",
+      "masks": {
+        "top": {
+          "path": "editorial/template-masks/shacket-jeans-top.png",
+          "sha256": "f5cc19d88b3949289d5fbfeef0eadae954e2838187e56292046bb8aee1ea5cbf"
+        },
+        "outer": {
+          "path": "editorial/template-masks/shacket-checks-jeans-outer.png",
+          "sha256": "726acce655c6c302ac60a931f3946970d9961f4cc706d7c96e46c7327693c2e7"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/shacket-jeans-bottom.png",
+          "sha256": "6054ecb2deec1ec47859fa50734d8c4c1b9daeec4ad6b1b3525d8b6cc440c0fd"
+        }
+      },
+      "previewSHA256": "1764b04935be369278d9c395dc5a59a3daf59dffc307bdb23aaa9ed8127cc73b",
+      "limits": "Deep-black corduroy colour variant of the reused navy autumn photograph. Owner confirms deep black, corduroy and oversized shacket only; spread collar, full sleeves, two flapped chest pockets, buttons and straight hem are retained preview construction, not independently confirmed garment details. Garment-only masks recolour outer, tucked smooth inner and trousers while retaining wales, shading and every unmasked pixel. Colour, pocket construction, lengths and layer clearance are approximate; no personal fit or new dedicated editorial."
+    },
+    {
+      "key": "lilac-tee--light-grey-jeans--outer-black-corduroy-shacket",
+      "garmentIds": [
+        "lilac-tee",
+        "black-corduroy-shacket",
+        "light-grey-jeans"
+      ],
+      "hem": null,
+      "template": "shacket-corduroy-jeans",
+      "photo": "editorial/template-photos/shacket-jeans.webp",
+      "photoSHA256": "9422ecb55395175a46bfd13eb32e75ce44985abacdc2b579888d6ed6523ee0e0",
+      "masks": {
+        "top": {
+          "path": "editorial/template-masks/shacket-jeans-top.png",
+          "sha256": "f5cc19d88b3949289d5fbfeef0eadae954e2838187e56292046bb8aee1ea5cbf"
+        },
+        "outer": {
+          "path": "editorial/template-masks/shacket-checks-jeans-outer.png",
+          "sha256": "726acce655c6c302ac60a931f3946970d9961f4cc706d7c96e46c7327693c2e7"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/shacket-jeans-bottom.png",
+          "sha256": "6054ecb2deec1ec47859fa50734d8c4c1b9daeec4ad6b1b3525d8b6cc440c0fd"
+        }
+      },
+      "previewSHA256": "b9643e4d550aa5f9fad99b89e0f18d3f93667d58376ea6cc73f5558d8583cbe9",
+      "limits": "Deep-black corduroy colour variant of the reused navy autumn photograph. Owner confirms deep black, corduroy and oversized shacket only; spread collar, full sleeves, two flapped chest pockets, buttons and straight hem are retained preview construction, not independently confirmed garment details. Garment-only masks recolour outer, tucked smooth inner and trousers while retaining wales, shading and every unmasked pixel. Colour, pocket construction, lengths and layer clearance are approximate; no personal fit or new dedicated editorial."
+    },
+    {
+      "key": "red-tee--light-grey-jeans--outer-black-corduroy-shacket",
+      "garmentIds": [
+        "red-tee",
+        "black-corduroy-shacket",
+        "light-grey-jeans"
+      ],
+      "hem": null,
+      "template": "shacket-corduroy-jeans",
+      "photo": "editorial/template-photos/shacket-jeans.webp",
+      "photoSHA256": "9422ecb55395175a46bfd13eb32e75ce44985abacdc2b579888d6ed6523ee0e0",
+      "masks": {
+        "top": {
+          "path": "editorial/template-masks/shacket-jeans-top.png",
+          "sha256": "f5cc19d88b3949289d5fbfeef0eadae954e2838187e56292046bb8aee1ea5cbf"
+        },
+        "outer": {
+          "path": "editorial/template-masks/shacket-checks-jeans-outer.png",
+          "sha256": "726acce655c6c302ac60a931f3946970d9961f4cc706d7c96e46c7327693c2e7"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/shacket-jeans-bottom.png",
+          "sha256": "6054ecb2deec1ec47859fa50734d8c4c1b9daeec4ad6b1b3525d8b6cc440c0fd"
+        }
+      },
+      "previewSHA256": "14e76a7fe1d6ae84a89f2e28c134320d3642523d386706804be89eaa1891cf19",
+      "limits": "Deep-black corduroy colour variant of the reused navy autumn photograph. Owner confirms deep black, corduroy and oversized shacket only; spread collar, full sleeves, two flapped chest pockets, buttons and straight hem are retained preview construction, not independently confirmed garment details. Garment-only masks recolour outer, tucked smooth inner and trousers while retaining wales, shading and every unmasked pixel. Colour, pocket construction, lengths and layer clearance are approximate; no personal fit or new dedicated editorial."
+    },
+    {
+      "key": "light-blue-long-sleeve--light-grey-jeans--outer-black-corduroy-shacket",
+      "garmentIds": [
+        "light-blue-long-sleeve",
+        "black-corduroy-shacket",
+        "light-grey-jeans"
+      ],
+      "hem": null,
+      "template": "shacket-corduroy-jeans",
+      "photo": "editorial/template-photos/shacket-jeans.webp",
+      "photoSHA256": "9422ecb55395175a46bfd13eb32e75ce44985abacdc2b579888d6ed6523ee0e0",
+      "masks": {
+        "top": {
+          "path": "editorial/template-masks/shacket-jeans-top.png",
+          "sha256": "f5cc19d88b3949289d5fbfeef0eadae954e2838187e56292046bb8aee1ea5cbf"
+        },
+        "outer": {
+          "path": "editorial/template-masks/shacket-checks-jeans-outer.png",
+          "sha256": "726acce655c6c302ac60a931f3946970d9961f4cc706d7c96e46c7327693c2e7"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/shacket-jeans-bottom.png",
+          "sha256": "6054ecb2deec1ec47859fa50734d8c4c1b9daeec4ad6b1b3525d8b6cc440c0fd"
+        }
+      },
+      "previewSHA256": "ed1707e6bd8a38679b4c157f8c97729afc9a739f06e59e38c981b26b72147309",
+      "limits": "Deep-black corduroy colour variant of the reused navy autumn photograph. Owner confirms deep black, corduroy and oversized shacket only; spread collar, full sleeves, two flapped chest pockets, buttons and straight hem are retained preview construction, not independently confirmed garment details. Garment-only masks recolour outer, tucked smooth inner and trousers while retaining wales, shading and every unmasked pixel. Colour, pocket construction, lengths and layer clearance are approximate; no personal fit or new dedicated editorial."
+    },
+    {
+      "key": "baby-pink-long-sleeve--light-grey-jeans--outer-black-corduroy-shacket",
+      "garmentIds": [
+        "baby-pink-long-sleeve",
+        "black-corduroy-shacket",
+        "light-grey-jeans"
+      ],
+      "hem": null,
+      "template": "shacket-corduroy-jeans",
+      "photo": "editorial/template-photos/shacket-jeans.webp",
+      "photoSHA256": "9422ecb55395175a46bfd13eb32e75ce44985abacdc2b579888d6ed6523ee0e0",
+      "masks": {
+        "top": {
+          "path": "editorial/template-masks/shacket-jeans-top.png",
+          "sha256": "f5cc19d88b3949289d5fbfeef0eadae954e2838187e56292046bb8aee1ea5cbf"
+        },
+        "outer": {
+          "path": "editorial/template-masks/shacket-checks-jeans-outer.png",
+          "sha256": "726acce655c6c302ac60a931f3946970d9961f4cc706d7c96e46c7327693c2e7"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/shacket-jeans-bottom.png",
+          "sha256": "6054ecb2deec1ec47859fa50734d8c4c1b9daeec4ad6b1b3525d8b6cc440c0fd"
+        }
+      },
+      "previewSHA256": "48cce6aaf9b3f41031da1594684d7eec8b60b1c71aba52aebe07bb5c68705303",
+      "limits": "Deep-black corduroy colour variant of the reused navy autumn photograph. Owner confirms deep black, corduroy and oversized shacket only; spread collar, full sleeves, two flapped chest pockets, buttons and straight hem are retained preview construction, not independently confirmed garment details. Garment-only masks recolour outer, tucked smooth inner and trousers while retaining wales, shading and every unmasked pixel. Colour, pocket construction, lengths and layer clearance are approximate; no personal fit or new dedicated editorial."
+    },
+    {
+      "key": "navy-blue-long-sleeve--light-grey-jeans--outer-black-corduroy-shacket",
+      "garmentIds": [
+        "navy-blue-long-sleeve",
+        "black-corduroy-shacket",
+        "light-grey-jeans"
+      ],
+      "hem": null,
+      "template": "shacket-corduroy-jeans",
+      "photo": "editorial/template-photos/shacket-jeans.webp",
+      "photoSHA256": "9422ecb55395175a46bfd13eb32e75ce44985abacdc2b579888d6ed6523ee0e0",
+      "masks": {
+        "top": {
+          "path": "editorial/template-masks/shacket-jeans-top.png",
+          "sha256": "f5cc19d88b3949289d5fbfeef0eadae954e2838187e56292046bb8aee1ea5cbf"
+        },
+        "outer": {
+          "path": "editorial/template-masks/shacket-checks-jeans-outer.png",
+          "sha256": "726acce655c6c302ac60a931f3946970d9961f4cc706d7c96e46c7327693c2e7"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/shacket-jeans-bottom.png",
+          "sha256": "6054ecb2deec1ec47859fa50734d8c4c1b9daeec4ad6b1b3525d8b6cc440c0fd"
+        }
+      },
+      "previewSHA256": "8d7c6f019462d851e1e5eef5ab9834bae989e254d20f94aca7af3e8d28cc8a75",
+      "limits": "Deep-black corduroy colour variant of the reused navy autumn photograph. Owner confirms deep black, corduroy and oversized shacket only; spread collar, full sleeves, two flapped chest pockets, buttons and straight hem are retained preview construction, not independently confirmed garment details. Garment-only masks recolour outer, tucked smooth inner and trousers while retaining wales, shading and every unmasked pixel. Colour, pocket construction, lengths and layer clearance are approximate; no personal fit or new dedicated editorial."
+    },
+    {
+      "key": "charcoal-tee--indigo-cargo-jeans--outer-black-corduroy-shacket",
+      "garmentIds": [
+        "charcoal-tee",
+        "black-corduroy-shacket",
+        "indigo-cargo-jeans"
+      ],
+      "hem": null,
+      "template": "shacket-corduroy-cargo",
+      "photo": "editorial/template-photos/shacket-cargo.webp",
+      "photoSHA256": "4e70a9f48ebf55560ad76fb298d3b8da5202bfa5c4d8109fab7b55bfff07b5ed",
+      "masks": {
+        "top": {
+          "path": "editorial/template-masks/shacket-cargo-top.png",
+          "sha256": "42652efa0ee8e8d4f66bd2a2514f166052d7e0feb0c6019041fbe75ec66ce9a1"
+        },
+        "outer": {
+          "path": "editorial/template-masks/shacket-checks-cargo-outer.png",
+          "sha256": "3087e8bc126073f0029cba162d43a5fb5938863643193fe4db9b9b65a92e69e7"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/shacket-cargo-bottom.png",
+          "sha256": "a05d567157f843f030e7c345f8af5e6c3cbe03ee449e6930f214af0b35d3f72f"
+        }
+      },
+      "previewSHA256": "7dd495251333944767f4f907fa0bb142742d1ff3ad6a16dcf59ae2faad357ec3",
+      "limits": "Deep-black corduroy colour variant of the reused navy autumn photograph. Owner confirms deep black, corduroy and oversized shacket only; spread collar, full sleeves, two flapped chest pockets, buttons and straight hem are retained preview construction, not independently confirmed garment details. Garment-only masks recolour outer, tucked smooth inner and trousers while retaining wales, shading and every unmasked pixel. Colour, pocket construction, lengths and layer clearance are approximate; no personal fit or new dedicated editorial."
+    },
+    {
+      "key": "white-tee--indigo-cargo-jeans--outer-black-corduroy-shacket",
+      "garmentIds": [
+        "white-tee",
+        "black-corduroy-shacket",
+        "indigo-cargo-jeans"
+      ],
+      "hem": null,
+      "template": "shacket-corduroy-cargo",
+      "photo": "editorial/template-photos/shacket-cargo.webp",
+      "photoSHA256": "4e70a9f48ebf55560ad76fb298d3b8da5202bfa5c4d8109fab7b55bfff07b5ed",
+      "masks": {
+        "top": {
+          "path": "editorial/template-masks/shacket-cargo-top.png",
+          "sha256": "42652efa0ee8e8d4f66bd2a2514f166052d7e0feb0c6019041fbe75ec66ce9a1"
+        },
+        "outer": {
+          "path": "editorial/template-masks/shacket-checks-cargo-outer.png",
+          "sha256": "3087e8bc126073f0029cba162d43a5fb5938863643193fe4db9b9b65a92e69e7"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/shacket-cargo-bottom.png",
+          "sha256": "a05d567157f843f030e7c345f8af5e6c3cbe03ee449e6930f214af0b35d3f72f"
+        }
+      },
+      "previewSHA256": "81c022db86de733b1c7c62c86866d5bcd26546baa9c4c75e4de99071320b5ac8",
+      "limits": "Deep-black corduroy colour variant of the reused navy autumn photograph. Owner confirms deep black, corduroy and oversized shacket only; spread collar, full sleeves, two flapped chest pockets, buttons and straight hem are retained preview construction, not independently confirmed garment details. Garment-only masks recolour outer, tucked smooth inner and trousers while retaining wales, shading and every unmasked pixel. Colour, pocket construction, lengths and layer clearance are approximate; no personal fit or new dedicated editorial."
+    },
+    {
+      "key": "sand-tee--indigo-cargo-jeans--outer-black-corduroy-shacket",
+      "garmentIds": [
+        "sand-tee",
+        "black-corduroy-shacket",
+        "indigo-cargo-jeans"
+      ],
+      "hem": null,
+      "template": "shacket-corduroy-cargo",
+      "photo": "editorial/template-photos/shacket-cargo.webp",
+      "photoSHA256": "4e70a9f48ebf55560ad76fb298d3b8da5202bfa5c4d8109fab7b55bfff07b5ed",
+      "masks": {
+        "top": {
+          "path": "editorial/template-masks/shacket-cargo-top.png",
+          "sha256": "42652efa0ee8e8d4f66bd2a2514f166052d7e0feb0c6019041fbe75ec66ce9a1"
+        },
+        "outer": {
+          "path": "editorial/template-masks/shacket-checks-cargo-outer.png",
+          "sha256": "3087e8bc126073f0029cba162d43a5fb5938863643193fe4db9b9b65a92e69e7"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/shacket-cargo-bottom.png",
+          "sha256": "a05d567157f843f030e7c345f8af5e6c3cbe03ee449e6930f214af0b35d3f72f"
+        }
+      },
+      "previewSHA256": "ff57cfdf64f994004fe1113f316d23b964b4563be5adfeed89c36df3ca090ebe",
+      "limits": "Deep-black corduroy colour variant of the reused navy autumn photograph. Owner confirms deep black, corduroy and oversized shacket only; spread collar, full sleeves, two flapped chest pockets, buttons and straight hem are retained preview construction, not independently confirmed garment details. Garment-only masks recolour outer, tucked smooth inner and trousers while retaining wales, shading and every unmasked pixel. Colour, pocket construction, lengths and layer clearance are approximate; no personal fit or new dedicated editorial."
+    },
+    {
+      "key": "lilac-tee--indigo-cargo-jeans--outer-black-corduroy-shacket",
+      "garmentIds": [
+        "lilac-tee",
+        "black-corduroy-shacket",
+        "indigo-cargo-jeans"
+      ],
+      "hem": null,
+      "template": "shacket-corduroy-cargo",
+      "photo": "editorial/template-photos/shacket-cargo.webp",
+      "photoSHA256": "4e70a9f48ebf55560ad76fb298d3b8da5202bfa5c4d8109fab7b55bfff07b5ed",
+      "masks": {
+        "top": {
+          "path": "editorial/template-masks/shacket-cargo-top.png",
+          "sha256": "42652efa0ee8e8d4f66bd2a2514f166052d7e0feb0c6019041fbe75ec66ce9a1"
+        },
+        "outer": {
+          "path": "editorial/template-masks/shacket-checks-cargo-outer.png",
+          "sha256": "3087e8bc126073f0029cba162d43a5fb5938863643193fe4db9b9b65a92e69e7"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/shacket-cargo-bottom.png",
+          "sha256": "a05d567157f843f030e7c345f8af5e6c3cbe03ee449e6930f214af0b35d3f72f"
+        }
+      },
+      "previewSHA256": "3af1c3ca91a1472ebf8a1d6a4c55d0c91b4a29898c70a65d774ff224c704ed18",
+      "limits": "Deep-black corduroy colour variant of the reused navy autumn photograph. Owner confirms deep black, corduroy and oversized shacket only; spread collar, full sleeves, two flapped chest pockets, buttons and straight hem are retained preview construction, not independently confirmed garment details. Garment-only masks recolour outer, tucked smooth inner and trousers while retaining wales, shading and every unmasked pixel. Colour, pocket construction, lengths and layer clearance are approximate; no personal fit or new dedicated editorial."
+    },
+    {
+      "key": "red-tee--indigo-cargo-jeans--outer-black-corduroy-shacket",
+      "garmentIds": [
+        "red-tee",
+        "black-corduroy-shacket",
+        "indigo-cargo-jeans"
+      ],
+      "hem": null,
+      "template": "shacket-corduroy-cargo",
+      "photo": "editorial/template-photos/shacket-cargo.webp",
+      "photoSHA256": "4e70a9f48ebf55560ad76fb298d3b8da5202bfa5c4d8109fab7b55bfff07b5ed",
+      "masks": {
+        "top": {
+          "path": "editorial/template-masks/shacket-cargo-top.png",
+          "sha256": "42652efa0ee8e8d4f66bd2a2514f166052d7e0feb0c6019041fbe75ec66ce9a1"
+        },
+        "outer": {
+          "path": "editorial/template-masks/shacket-checks-cargo-outer.png",
+          "sha256": "3087e8bc126073f0029cba162d43a5fb5938863643193fe4db9b9b65a92e69e7"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/shacket-cargo-bottom.png",
+          "sha256": "a05d567157f843f030e7c345f8af5e6c3cbe03ee449e6930f214af0b35d3f72f"
+        }
+      },
+      "previewSHA256": "e77224974f55864db15ce04bbffe0c99a5dc2c2ff0ebff45c1d640ae46c81ca0",
+      "limits": "Deep-black corduroy colour variant of the reused navy autumn photograph. Owner confirms deep black, corduroy and oversized shacket only; spread collar, full sleeves, two flapped chest pockets, buttons and straight hem are retained preview construction, not independently confirmed garment details. Garment-only masks recolour outer, tucked smooth inner and trousers while retaining wales, shading and every unmasked pixel. Colour, pocket construction, lengths and layer clearance are approximate; no personal fit or new dedicated editorial."
+    },
+    {
+      "key": "light-blue-long-sleeve--indigo-cargo-jeans--outer-black-corduroy-shacket",
+      "garmentIds": [
+        "light-blue-long-sleeve",
+        "black-corduroy-shacket",
+        "indigo-cargo-jeans"
+      ],
+      "hem": null,
+      "template": "shacket-corduroy-cargo",
+      "photo": "editorial/template-photos/shacket-cargo.webp",
+      "photoSHA256": "4e70a9f48ebf55560ad76fb298d3b8da5202bfa5c4d8109fab7b55bfff07b5ed",
+      "masks": {
+        "top": {
+          "path": "editorial/template-masks/shacket-cargo-top.png",
+          "sha256": "42652efa0ee8e8d4f66bd2a2514f166052d7e0feb0c6019041fbe75ec66ce9a1"
+        },
+        "outer": {
+          "path": "editorial/template-masks/shacket-checks-cargo-outer.png",
+          "sha256": "3087e8bc126073f0029cba162d43a5fb5938863643193fe4db9b9b65a92e69e7"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/shacket-cargo-bottom.png",
+          "sha256": "a05d567157f843f030e7c345f8af5e6c3cbe03ee449e6930f214af0b35d3f72f"
+        }
+      },
+      "previewSHA256": "da7d2fe12c5c23f8393fea6a8434b4ae6f9b91c0fe3b9061f8958746fb6a5208",
+      "limits": "Deep-black corduroy colour variant of the reused navy autumn photograph. Owner confirms deep black, corduroy and oversized shacket only; spread collar, full sleeves, two flapped chest pockets, buttons and straight hem are retained preview construction, not independently confirmed garment details. Garment-only masks recolour outer, tucked smooth inner and trousers while retaining wales, shading and every unmasked pixel. Colour, pocket construction, lengths and layer clearance are approximate; no personal fit or new dedicated editorial."
+    },
+    {
+      "key": "baby-pink-long-sleeve--indigo-cargo-jeans--outer-black-corduroy-shacket",
+      "garmentIds": [
+        "baby-pink-long-sleeve",
+        "black-corduroy-shacket",
+        "indigo-cargo-jeans"
+      ],
+      "hem": null,
+      "template": "shacket-corduroy-cargo",
+      "photo": "editorial/template-photos/shacket-cargo.webp",
+      "photoSHA256": "4e70a9f48ebf55560ad76fb298d3b8da5202bfa5c4d8109fab7b55bfff07b5ed",
+      "masks": {
+        "top": {
+          "path": "editorial/template-masks/shacket-cargo-top.png",
+          "sha256": "42652efa0ee8e8d4f66bd2a2514f166052d7e0feb0c6019041fbe75ec66ce9a1"
+        },
+        "outer": {
+          "path": "editorial/template-masks/shacket-checks-cargo-outer.png",
+          "sha256": "3087e8bc126073f0029cba162d43a5fb5938863643193fe4db9b9b65a92e69e7"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/shacket-cargo-bottom.png",
+          "sha256": "a05d567157f843f030e7c345f8af5e6c3cbe03ee449e6930f214af0b35d3f72f"
+        }
+      },
+      "previewSHA256": "8e90a9d4bea9a50f268fe8d63f58423877e963e820786d234e4a1bdb28f81418",
+      "limits": "Deep-black corduroy colour variant of the reused navy autumn photograph. Owner confirms deep black, corduroy and oversized shacket only; spread collar, full sleeves, two flapped chest pockets, buttons and straight hem are retained preview construction, not independently confirmed garment details. Garment-only masks recolour outer, tucked smooth inner and trousers while retaining wales, shading and every unmasked pixel. Colour, pocket construction, lengths and layer clearance are approximate; no personal fit or new dedicated editorial."
+    },
+    {
+      "key": "navy-blue-long-sleeve--indigo-cargo-jeans--outer-black-corduroy-shacket",
+      "garmentIds": [
+        "navy-blue-long-sleeve",
+        "black-corduroy-shacket",
+        "indigo-cargo-jeans"
+      ],
+      "hem": null,
+      "template": "shacket-corduroy-cargo",
+      "photo": "editorial/template-photos/shacket-cargo.webp",
+      "photoSHA256": "4e70a9f48ebf55560ad76fb298d3b8da5202bfa5c4d8109fab7b55bfff07b5ed",
+      "masks": {
+        "top": {
+          "path": "editorial/template-masks/shacket-cargo-top.png",
+          "sha256": "42652efa0ee8e8d4f66bd2a2514f166052d7e0feb0c6019041fbe75ec66ce9a1"
+        },
+        "outer": {
+          "path": "editorial/template-masks/shacket-checks-cargo-outer.png",
+          "sha256": "3087e8bc126073f0029cba162d43a5fb5938863643193fe4db9b9b65a92e69e7"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/shacket-cargo-bottom.png",
+          "sha256": "a05d567157f843f030e7c345f8af5e6c3cbe03ee449e6930f214af0b35d3f72f"
+        }
+      },
+      "previewSHA256": "6fff04c8a6fad85b168800a25e80c655176e768e890c507ca2825bc194d69325",
+      "limits": "Deep-black corduroy colour variant of the reused navy autumn photograph. Owner confirms deep black, corduroy and oversized shacket only; spread collar, full sleeves, two flapped chest pockets, buttons and straight hem are retained preview construction, not independently confirmed garment details. Garment-only masks recolour outer, tucked smooth inner and trousers while retaining wales, shading and every unmasked pixel. Colour, pocket construction, lengths and layer clearance are approximate; no personal fit or new dedicated editorial."
+    }
+  ]
+}

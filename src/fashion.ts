@@ -87,7 +87,7 @@ export const fashionDirections: FashionDirection[] = [
     ] },
   ...shacketOuters().slice(0, 1).map(outer => ({
     id: 'autumn-shacket', name: 'Autumn shacket',
-    note: 'A smooth crew inner tucked beneath an open untucked shacket or overshirt. Choose the oversized navy corduroy, oversized rough-feel red checks or regular-fit soft-feel grey checks. This open-layer edit excludes other inner constructions and closed-shirt styling, not universally incompatible outfits. Cotton and feel are owner descriptions; fit clearance remains approximate.',
+    note: 'A smooth crew inner tucked beneath an open untucked shacket or overshirt. Choose navy or deep-black oversized corduroy, checked cotton or the denim-look outer. Black corduroy uses an approximate colour-variant construction; its pockets, collar and fibre are unconfirmed. This open-layer edit excludes other inner constructions and closed-shirt styling, not universally incompatible outfits. Cotton and feel are owner descriptions; fit clearance remains approximate.',
     overviewOutfit: { topId: 'white-tee', bottomId: 'blue-jeans', outerId: outer.id },
     overviewArt: { name: 'styles/shacket-autumn-coffee', alt: 'Style preview: a fictional adult Indian male walking and drinking coffee in a cold autumn park, wearing an open navy corduroy shacket over a tucked white smooth full-sleeve crew and wide washed-blue jeans. Coffee and accessories are styling props, not owned inventory. Reused style preview, not a dedicated outfit editorial.' },
     variants: [

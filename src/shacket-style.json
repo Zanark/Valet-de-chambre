@@ -1,5 +1,10 @@
 {
   "outerId": "navy-corduroy-shacket",
+  "blackOuter": {
+    "id": "black-corduroy-shacket",
+    "color": "#151517",
+    "family": "black"
+  },
   "denimOuter": {
     "id": "blue-denim-shacket",
     "color": "#284565",

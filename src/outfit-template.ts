@@ -26,7 +26,8 @@ export function photoTemplateFor(recipe: OutfitVariant): PhotoBase {
   const hem = recipe.hem === 'untucked' ? 'untucked' : 'tucked';
   const shacket = recipe.garmentIds.length === 3 && getGarment(recipe.garmentIds[1]).model === 'shacket';
   const family = top.model === 'hoodie' ? 'hoodie-untucked' : shacket
-    ? recipe.garmentIds[1] === shacketStyle.denimOuter.id ? 'shacket-denim'
+    ? recipe.garmentIds[1] === shacketStyle.blackOuter.id ? 'shacket-corduroy'
+      : recipe.garmentIds[1] === shacketStyle.denimOuter.id ? 'shacket-denim'
       : checkedPattern(recipe.garmentIds[1]) ? 'shacket-checks' : 'shacket' : recipe.mode === 'layered' ? (top.neckline === 'henley' ? 'skater-henley' : 'skater')
     : `${top.model === 'short-sleeve' ? 'half' : top.neckline === 'henley' ? 'henley' : 'full'}-${hem}`;
   const base = templates[`${family}-${bottom.model === 'cargo-jogger' ? 'cargo-jogger' : bottom.model === 'jeans' ? 'jeans' : 'cargo'}`];
@@ -51,6 +52,7 @@ export function outfitTemplate(recipe: OutfitVariant): string {
   const base = photoTemplateFor(recipe);
   return `<span class="outfit-template" data-template-key="${recipe.key}" data-template-family="${base.family}" data-template-photo="${base.photo}">
     <canvas width="600" height="800" role="img" aria-label="Recoloured photographic template: ${recipe.garments.map(garment => garment.name).join(' + ')}. Reused fictional model, approximate colours and base fabric, not exact fit.">Photographic outfit colour preview.</canvas>
+    ${recipe.garmentIds.includes(shacketStyle.blackOuter.id) ? '<span class="template-label">BLACK CORDUROY COLOUR VARIANT / BASE COLLAR, POCKETS AND CUT NOT INDEPENDENTLY CONFIRMED</span>' : ''}
     ${recipe.garmentIds.includes(shacketStyle.denimOuter.id) ? '<span class="template-label">DENIM COLOUR ONLY / CORDUROY BASE AND TWO CHEST POCKETS RETAINED</span>' : ''}
     ${getGarment(recipe.garmentIds.at(-1)!).model === 'cargo' && getGarment(recipe.garmentIds.at(-1)!).texture === 'denim' ? '<span class="template-label">CARGO DENIM COLOUR GUIDE / BASE TROUSERS RETAINED, NOT EXACT DENIM WEAVE, PATCH POCKETS OR LEG WIDTH</span>' : ''}
     <span class="template-label">RECOLOURED PHOTO / REUSED STYLE BASE${onboardedEntries.some(entry => recipe.garmentIds.includes(entry.garment.id)) ? '<br>BASE FABRIC AND CUT RETAINED / NOT EXACT GARMENT' : recipe.garmentIds.some(id => id === 'navy-half-sleeve' || isSmoothHenley(id)) ? '<br>BASE TEXTURE RETAINED / NOT EXACT SMOOTH FABRIC' : ''}${recipe.garmentIds.some(id => checkedPattern(id)) ? '<br>CHECK PLACEMENT APPROXIMATE / NAVY BASE POCKETS AND CUT RETAINED' : ''}</span>

@@ -14,18 +14,24 @@ import { combinationRequest, matchCollection } from '../src/collection-builder';
 const entry = onboardedEntries.find(entry => entry.garment.id === 'indigo-cargo-jeans');
 describe.skipIf(!entry)('owned dark indigo cargo denim', () => {
   const bottomId = 'indigo-cargo-jeans';
+  const blackOuter = onboardedEntries.find(entry => entry.garment.id === 'black-corduroy-shacket');
+  const addedKeys = Object.keys(blackOuter?.compositions ?? {}).filter(key => key.includes(`--${bottomId}--`));
   it('covers exactly every supported owned recipe without promoting historical references, joggers or old scores', () => {
     expect(entry!.garment).toMatchObject({ category: 'bottom', model: 'cargo', texture: 'denim', family: 'denim', size: null });
     expect(garmentCollectionType(entry!.garment)).toBe('cargo-jeans');
     const looks = outfitCombinations().filter(look => look.bottomId === bottomId);
-    expect(new Set(looks.map(outfitKey))).toEqual(new Set(Object.keys(entry!.compositions)));
-    expect(new Set(looks.map(outfitKey)).size).toBe(184);
+    expect(addedKeys).toHaveLength(blackOuter ? 8 : 0);
+    expect(Object.keys(entry!.compositions)).toHaveLength(184);
+    expect(new Set(looks.map(outfitKey))).toEqual(new Set([...Object.keys(entry!.compositions), ...addedKeys]));
+    expect(new Set(looks.map(outfitKey)).size).toBe(184 + addedKeys.length);
     for (const look of looks) {
       expect(validOutfit(look)).toBe(true);
       expect(outfitUsesReference(look)).toBe(false);
       expect(hasOutfitArtwork(look)).toBe(false);
       expect(describeOutfit(look)).toMatchObject({ status: 'held', score: 0 });
-      expect(fashionReview(look)).toMatchObject({ edition: 'valet-fashion-v24-indigo-cargo-denim', reference: false });
+      expect(fashionReview(look)).toMatchObject({
+        edition: look.outerId === 'black-corduroy-shacket' ? 'valet-fashion-v25-black-corduroy' : 'valet-fashion-v24-indigo-cargo-denim', reference: false,
+      });
     }
     for (const outer of shacketOuters()) {
       expect(looks.filter(look => look.outerId === outer.id)).toHaveLength(8);
@@ -38,10 +44,10 @@ describe.skipIf(!entry)('owned dark indigo cargo denim', () => {
   });
   it('retains prospective board limits and routes every supported palette to the cargo photo, not invented denim geometry', () => {
     const groups = outfitCatalogue().filter(group => group.variants[0].garmentIds.at(-1) === bottomId);
-    expect(groups).toHaveLength(175);
+    expect(groups).toHaveLength(175 + addedKeys.length);
     const variants = groups.flatMap(group => group.variants);
-    expect(variants).toHaveLength(199);
-    expect(variants.filter(variant => variant.supportedByApp)).toHaveLength(167);
+    expect(variants).toHaveLength(199 + addedKeys.length);
+    expect(variants.filter(variant => variant.supportedByApp)).toHaveLength(167 + addedKeys.length);
     expect(variants.filter(variant => !variant.supportedByApp)).toHaveLength(32);
     for (const variant of variants) {
       expect(photoTemplateFor(variant).photo).toMatch(/(?:black-cargos|shacket-cargo)\.webp$/);

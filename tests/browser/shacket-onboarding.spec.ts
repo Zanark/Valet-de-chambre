@@ -22,7 +22,7 @@ for (const width of [1440, 390]) {
     await expect(page.locator('.wardrobe')).toBeVisible();
     if (width === 390) await expect(page.locator('.outfit-desk')).toBeHidden();
     const garment = page.locator(`[data-garment="${outer}"]`);
-    await expect(garment).toContainText(outer === 'navy-corduroy-shacket' ? 'Corduroy shacket'
+    await expect(garment).toContainText(outer.endsWith('corduroy-shacket') ? 'Corduroy shacket'
       : outer === 'blue-denim-shacket' ? 'Denim-look shacket' : 'Checked cotton');
     if (outer === 'blue-denim-shacket') {
       await expect(garment).toContainText('60% polyester / 40% cotton');

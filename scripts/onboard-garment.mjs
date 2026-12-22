@@ -23,6 +23,7 @@ const qualifiedCargoDenim = garment => garment.id === cargoDenim.id && garment.c
   && garment.model === cargoDenim.model && garment.texture === cargoDenim.texture
   && garment.family === cargoDenim.family && garment.color === cargoDenim.color && garment.neckline === undefined;
 const shacketFamily = id => id === shacketStyle.denimOuter.id ? 'shacket-denim'
+  : id === shacketStyle.blackOuter.id ? 'shacket-corduroy'
   : checkedOvershirts[id] ? 'shacket-checks' : 'shacket';
 function qualifiedShacket(garment) {
   const checked = checkedOvershirts[garment.id];
@@ -30,6 +31,8 @@ function qualifiedShacket(garment) {
     && (checked ? garment.texture === 'checks' && garment.color === checked.color && garment.family === checked.family
       : garment.id === shacketStyle.denimOuter.id
         ? garment.texture === 'denim' && garment.color === shacketStyle.denimOuter.color && garment.family === shacketStyle.denimOuter.family
+        : garment.id === shacketStyle.blackOuter.id
+          ? garment.texture === 'corduroy' && garment.color === shacketStyle.blackOuter.color && garment.family === shacketStyle.blackOuter.family
         : garment.id === 'navy-corduroy-shacket' && garment.family === 'navy'
           && garment.color === '#161827' && garment.texture === 'corduroy');
 }

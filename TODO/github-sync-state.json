@@ -644,6 +644,13 @@
       "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhTs4Cg",
       "bodyHash": "a544431a6fa723e9c0b1c0ea578dd411483f473babd0e619e774d254b40b5201",
       "status": "Done"
+    },
+    "95_BLACK_CORDUROY_SHACKET.todo": {
+      "issue": "https://github.com/Zanark/Valet-de-chambre/issues/94",
+      "number": 94,
+      "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhTwHGk",
+      "bodyHash": "1b29b2a5ad51b56be5427e68a87fbd31391fc0344ac38dce28ccce67dadf21f1",
+      "status": "In Progress"
     }
   },
   "project": {

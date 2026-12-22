@@ -2,6 +2,14 @@
 
 **A small engineering book about a photographic wardrobe on a static foundation.**
 
+Chapter5/S137 follows the43rd item: a deep-black oversized corduroy shacket
+without new photographs. Its worked184-plus-eight cargo join preserves old
+judgments while qualifying48 new exact layers. Source-specific outer masks,
+visible construction uncertainty and actual reviewed-fixture comparisons
+separate a colour preview from physical garment evidence. Build124 domains,
+14 scoped Edge journeys and28 package guards pass locally; publication and
+public delivery remain separate. Frozen PDF/HTML editions stay unchanged.
+
 Chapter5/S136 separates image custody from disposable working copies:
 verified commit-pinned links serve missing localhost images while CI retains
 production URLs, local edits win and canvas CORS keeps recolouring readable.
