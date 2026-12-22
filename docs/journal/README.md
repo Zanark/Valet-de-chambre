@@ -5,7 +5,16 @@ It preserves the actual brief, attempts, failures, decisions and limits as a
 readable project story for later video-script research.
 
 Canonical editable input: [manuscript.json](manuscript.json).
-The current source is **v137-four-costumes-not-every-pair**, with157 scenes.
+The current source is **v138-a-name-was-wider-than-its-card**, with158 scenes.
+The first Cosplay release stops after221 browser passes when two long garment
+names overflow the narrowest Collection cards. The first focused check measures
+a hidden panel; the corrected original-artifact reproduction finds84px of text
+inside78px. Wrapping preserves the names and lettering. All14 Cosplay and
+complete-formatting/failure journeys pass together after build135 domains;
+replacement hosted/public delivery remains separate. All157 preceding scenes
+and frozen editions stay unchanged.
+
+The preceding source is **v137-four-costumes-not-every-pair**, with157 scenes.
 Four owner-defined costumes require restricted recipes rather than a generic
 tee cross-product. Later image corrections add Albedo's charcoal-denim
 exception/red device, floating Fantastic4 fireballs and the fitted green
