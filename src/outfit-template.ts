@@ -8,6 +8,7 @@ import shacketStyle from './shacket-style.json' with { type: 'json' };
 import sweatshirtStyle from './sweatshirt-style.json' with { type: 'json' };
 import { cosplayLookFor } from './cosplay-data';
 import { standaloneCosplayFor } from './standalone-cosplay';
+import { cosplayHems } from './cosplay-hems';
 
 type PhotoBase = { family: string; photo: string; sha256: string; masks: { top?: string; outer?: string; bottom?: string }; fixedPhotograph?: boolean; smoothHenleyTopMask?: string; limits: string };
 type PreparedBase = { pixels: ImageData; masks: { role: 'top' | 'outer' | 'bottom'; pixels: Uint8ClampedArray; reference: number }[] };
@@ -31,10 +32,10 @@ export function photoTemplateFor(recipe: OutfitVariant): PhotoBase {
   }
   const cosplay = recipe.garmentIds.length === 3 ? cosplayLookFor(recipe.garmentIds[1]) : undefined;
   if (cosplay) {
-    if (recipe.hem !== 'untucked' || !cosplay.innerIds.includes(top.id) || !cosplay.bottomIds.includes(bottom.id)) {
-      throw new Error('Named cosplay previews require their allowed full sleeves and cargo bottoms, untucked only.');
+    if (!cosplayHems(cosplay).some(hem => hem === recipe.hem) || !cosplay.innerIds.includes(top.id) || !cosplay.bottomIds.includes(bottom.id)) {
+      throw new Error('Named cosplay previews require their allowed full sleeves, cargo bottoms and hem.');
     }
-    const base = templates[`cosplay-${cosplay.id}`];
+    const base = templates[`cosplay-${cosplay.id}${cosplayHems(cosplay).length > 1 ? `-${recipe.hem}` : ''}`];
     if (!base) throw new Error('No registered photographic base for this named cosplay.');
     return base;
   }

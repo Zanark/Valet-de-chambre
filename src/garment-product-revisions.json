@@ -95,6 +95,18 @@
     "garments/outlined/light-blue-oversized-hoodie": {
       "path": "editorial/garments/revisions/light-blue-oversized-hoodie-clean-v2-outlined.webp",
       "sha256": "e85fb9d6750a236ccccc7c4b529562875c9077f04ed42e31fc106941cc2d8011"
+    },
+    "garments/spider-man-half-sleeve": {
+      "path": "editorial/garments/spider-man-half-sleeve.webp",
+      "sha256": "e77d18749299c12ac67adb34a6ca892e397f4c856c73636a2c90146868103c3d"
+    },
+    "garments/transparent/spider-man-half-sleeve": {
+      "path": "editorial/garments/transparent/spider-man-half-sleeve.webp",
+      "sha256": "fa0b306f9422aad0f43b14d39b8419b4d1b7f5f87a7272dc3251f280789cfef8"
+    },
+    "garments/outlined/spider-man-half-sleeve": {
+      "path": "editorial/garments/outlined/spider-man-half-sleeve.webp",
+      "sha256": "0f06edeb7e5d2c6626f3ea25910234c3568b81c2bc19c9e01837c8571f6b266b"
     }
   },
   "receipts": [

@@ -1,0 +1,59 @@
+{
+  "requestStartedAt": "2026-12-23T00:59:22.607+05:30",
+  "garment": {
+    "opaque": {
+      "id": "kakashi-jacket",
+      "path": "kakashi-jacket.webp",
+      "width": 600,
+      "height": 800,
+      "sha256": "849c63c76dc874b2ab1d0d426cf1c3da20f3383f443656c94a3e5cb275512a84",
+      "method": "Reference-conditioned generated garment-only jacket; aspect-preserving cutout, not the actual owned garment photograph.",
+      "source": "sources/kakashi-product.png",
+      "sourceMasterSHA256": "e43c90ae2b46db2e7bce914acd263e7c84c7e692af8ab9b44600c117e154ba10",
+      "outputPlacement": {
+        "left": 60,
+        "top": 127,
+        "width": 480,
+        "height": 545
+      }
+    },
+    "transparent": {
+      "id": "kakashi-jacket",
+      "path": "kakashi-jacket.webp",
+      "width": 600,
+      "height": 800,
+      "sha256": "c9f04ba7e21589ee1d8473bc0ae9ec28e24f357b71e856ebc578dd64a94735c5",
+      "method": "Reference-conditioned generated garment-only jacket; aspect-preserving cutout, not the actual owned garment photograph.",
+      "opaqueSourceSHA256": "849c63c76dc874b2ab1d0d426cf1c3da20f3383f443656c94a3e5cb275512a84"
+    }
+  },
+  "outlined": {
+    "id": "kakashi-jacket",
+    "path": "kakashi-jacket.webp",
+    "width": 600,
+    "height": 800,
+    "sha256": "fb2511b7b96b8788ce1e1cd472cadc863fb3e5a667eef877dff688d615e9dcbf",
+    "source": "../transparent/kakashi-jacket.webp",
+    "sourceSHA256": "c9f04ba7e21589ee1d8473bc0ae9ec28e24f357b71e856ebc578dd64a94735c5"
+  },
+  "base": {
+    "family": "cosplay-kakashi-untucked",
+    "photo": "editorial/cosplay-templates/kakashi.webp",
+    "sha256": "6d09742b92ac0000dc33491d2aa527c68b07a4dc05ac28d62a672fe4fab1dc3a",
+    "masks": {},
+    "fixedPhotograph": true,
+    "limits": "ONE UNCHANGED KAKASHI PHOTOGRAPH / Owner correction: like Naruto, this costume uses one unchanged photograph for the existing black cargo jeans and black cargo joggers. No separate image variants or recolouring. The jacket is zipped closed and untucked, with its navy hood down; printed vest/pouch graphics are not a separate armoured vest. The requested lower-face mask leaves the eyes readable: anatomical right eye shut, scarred anatomical left eye open with red Sharingan iris. Blue sparks come from the right hand in the supplied airborne action direction. Gathered jogger legs and pockets remain pictured for either selection; product boards retain the actual chosen bottom. Dyes, fabric, details, dimensions and personal fit are approximate. Mask, electricity and shoes are presentation styling, not owned inventory or clothing-score evidence. Pose-uniqueness checks remain paused. Not a new dedicated exact-outfit editorial or actual-wear evidence.",
+    "nativeDimensions": [
+      1086,
+      1448
+    ],
+    "nativeMasterSHA256": "31017e63711251d2161b596a0d7c0e04c1c0431fdd424eb8839f9d9ad0dfcfc4"
+  },
+  "ownerCorrections": [
+    "Owner explicitly confirms that the supplied sage/navy jacket has a hood.",
+    "Requested lower-face mask, supplied airborne pose, blue sparks from the right hand, other eye shut and scarred eye open with red Sharingan.",
+    "Like Naruto, both existing black cargo choices share one unchanged photograph; no separate image variants."
+  ],
+  "scope": "One generated garment-only product, one unchanged shared fictional-adult photographic preview, two selectable black cargos; zero new exact-outfit editorials or personal ratings.",
+  "poseUniqueness": "Paused by owner; not checked."
+}

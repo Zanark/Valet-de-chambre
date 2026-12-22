@@ -14,6 +14,10 @@ describe('Collection browsing categories', () => {
     expect(garmentCollectionType(getGarment('brown-waffle'))).toBe('henley');
     expect(matchesCollection(getGarment('naruto-jacket'), 'top', 'cosplay')).toBe(true);
     expect(matchesCollection(getGarment('naruto-jacket'), 'top', 'shackets')).toBe(false);
+    expect(matchesCollection(getGarment('kakashi-jacket'), 'top', 'cosplay')).toBe(true);
+    expect(matchesCollection(getGarment('kakashi-jacket'), 'top', 'shackets')).toBe(false);
+    expect(matchesCollection(getGarment('yuji-itadori-hoodie'), 'top', 'cosplay')).toBe(true);
+    expect(matchesCollection(getGarment('yuji-itadori-hoodie'), 'top', 'hoodies')).toBe(false);
   });
   it('uses the owner-confirmed cargo denim and separate straight-fit denim without inventing jogger cuffs', () => {
     for (const id of ['black-cargos', 'deep-charcoal-cargos', 'olive-cargos']) {

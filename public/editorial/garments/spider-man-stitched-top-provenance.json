@@ -1,0 +1,72 @@
+{
+  "requestStartedAt": "2026-12-23T01:45:28.543+05:30",
+  "garment": {
+    "opaque": {
+      "id": "spider-man-stitched-top",
+      "path": "spider-man-stitched-top.webp",
+      "width": 600,
+      "height": 800,
+      "sha256": "02201f2d91253407107bb985bdbdfed3abcd97ac02a32e81aa46992330d3b2db",
+      "method": "Reference-conditioned generated single integrated black/red stitched-sleeve garment-only product, not an actual owned photograph. Front-only crop of generated front/back product master; aspect-preserving cutout, no fabric smoothing.",
+      "source": "sources/spider-man-stitched-top-product.png",
+      "sourceMasterSHA256": "d1c73a3a0754c0238f9a1c5400606bda595724868a2b4378806aa507b4138b6d",
+      "outputPlacement": {
+        "left": 60,
+        "top": 194,
+        "width": 480,
+        "height": 411
+      },
+      "generatedMasterSHA256": "2659072f8074edf0d83327e588bbd4bf5299fa6c45ac2b5ae453041cf2d0af40",
+      "generatedFrontCrop": [
+        0,
+        0,
+        1086,
+        704
+      ]
+    },
+    "transparent": {
+      "id": "spider-man-stitched-top",
+      "path": "spider-man-stitched-top.webp",
+      "width": 600,
+      "height": 800,
+      "sha256": "8bb37eb1964dc19b111c18762347a2d6a461cd5cd183b279e1071859347417da",
+      "method": "Reference-conditioned generated single integrated black/red stitched-sleeve garment-only product, not an actual owned photograph. Front-only crop of generated front/back product master; aspect-preserving cutout, no fabric smoothing.",
+      "opaqueSourceSHA256": "02201f2d91253407107bb985bdbdfed3abcd97ac02a32e81aa46992330d3b2db"
+    }
+  },
+  "outlined": {
+    "id": "spider-man-stitched-top",
+    "path": "spider-man-stitched-top.webp",
+    "width": 600,
+    "height": 800,
+    "sha256": "12145137960aa5db8dac9333ae387804ee28d380ee733e798c83d1aa6403fa57",
+    "source": "../transparent/spider-man-stitched-top.webp",
+    "sourceSHA256": "8bb37eb1964dc19b111c18762347a2d6a461cd5cd183b279e1071859347417da"
+  },
+  "base": {
+    "family": "cosplay-spider-man-stitched-untucked",
+    "photo": "editorial/cosplay-templates/spider-man-stitched.webp",
+    "sha256": "e21ea12090409f5fb912965ea085c2c35634d32f21214b01142a2826a9203118",
+    "masks": {
+      "bottom": "editorial/cosplay-templates/spider-man-stitched-bottom-mask.png"
+    },
+    "limits": "ONE INTEGRATED BLACK/RED STITCHED-SLEEVE TOP / Reusable fictional adult Indian male photograph. Only selected authorized bottom colour changes; black torso, red emblem, permanently attached bright red sleeves and all other unmasked pixels remain unchanged. No separate inner or added outer. Retains photographed straight cargo-denim geometry for black cargo joggers, whose actual gathered-cuff construction is shown in product boards. Smooth knit, emblem, dyes, dimensions and personal fit are approximate. Untucked and theatrical action are assistant choices, not owner-selected pose. Shoes are presentation styling, not inventory. Not a new dedicated exact-outfit editorial or actual-wear evidence. Pose-uniqueness checks paused, not passed.",
+    "nativeDimensions": [
+      1086,
+      1448
+    ],
+    "nativeMasterSHA256": "570076aad4b7c403fde1b58b8c8889b34e9b45f48536f69e5bbc067d3852ddec",
+    "maskSHA256": "8f3d79881974ce95e68f66563b85f3156e4d1b096f9caca7aa704c976c490230"
+  },
+  "ownerFacts": [
+    "One owned integrated black/red top; red full sleeves are permanently stitched.",
+    "Only black or charcoal cargo bottoms authorized; no separate inner or additional outer."
+  ],
+  "assistantDecisions": [
+    "Conservative untucked styling; no tuck authority supplied.",
+    "Theatrical standing action, not an owner-selected pose."
+  ],
+  "scope": "One product and one reusable bottom-only masked photographic base, three exact owned pairings, no new dedicated editorial or personal rating.",
+  "poseUniqueness": "Paused by owner; not checked.",
+  "maskMethod": "Bounded trouser polygon intersected with dark cloth pixels; excludes visible background gap between legs, shoes and entire top. Initial polygon-only review rejected for recolouring background; corrected before handoff."
+}

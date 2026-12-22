@@ -3,6 +3,7 @@ import hoodieStyle from './hoodie-style.json' with { type: 'json' };
 import cosplayStyle from './cosplay-style.json' with { type: 'json' };
 import { cosplayGarmentIds, cosplayLookFor } from './cosplay-data';
 import { standaloneCosplayFor, standaloneCosplayLooks } from './standalone-cosplay';
+import { cosplayHems } from './cosplay-hems';
 
 export type GalleryOuter = 'charcoal' | 'light-olive' | 'cloud-white' | 'warm-sand' | 'navy-blue' | `owned-${string}`;
 export type TrouserKind = 'cargo' | 'jeans' | 'cargo-jogger';
@@ -125,7 +126,7 @@ export const fashionDirections: FashionDirection[] = [
     ],
   })),
   { id: 'cosplay', name: 'Cosplay',
-    note: `Six named costumes, only their specified owned pieces, always untucked. The original four use full sleeves under oversized half sleeves; no charcoal inner for Classic or Omniverse. Albedo also admits the owner-requested charcoal cargo jeans. ${standaloneCosplayLooks.map(look => look.note).join(' ')} Reusable fictional-model previews are not new dedicated editorials, personal fit or actual-wear evidence. Omnitrix devices are props, not inventory.`,
+    note: `Named costumes, only their specified owned pieces. Existing costumes remain untucked; Spider-Man alone offers an optional tucked hem over black/red/charcoal full sleeves with owned black cargo jeans or black/brown cargo joggers. The original four use full sleeves under oversized half sleeves; no charcoal inner for Classic or Omniverse. Albedo also admits the owner-requested charcoal cargo jeans. ${standaloneCosplayLooks.map(look => look.note).join(' ')} Reusable fictional-model previews are not new dedicated editorials, personal fit or actual-wear evidence. Omnitrix devices are props, not inventory.`,
     overviewOutfit: { topId: 'black-henley', outerId: 'ben-ten-classic-half-sleeve', bottomId: 'green-cargo-joggers' },
     overviewArt: { name: 'styles/cosplay-classic-omnitrix', alt: 'Cosplay reusable style preview: fictional adult Indian male in a dynamic forward lunge, presenting a realistic green-dial Omnitrix prop on his left wrist. Cream and black Ben 10 Classic oversized half sleeve untucked over black full sleeves and olive-green cargo joggers. Full face and shoes visible. Omnitrix and shoes are not owned inventory; this is a shared style template, not an exact-outfit editorial or personal likeness.' },
     variants: [...cosplayStyle.looks.map(look => ({ id: look.id, name: look.name,
@@ -142,9 +143,11 @@ export function fashionOutfit(variant: FashionVariant, untucked: boolean, outer:
     if (outfit.topId !== standalone.garmentId || !validOutfit(outfit)) throw new Error(`Choose the standalone untucked ${standalone.name} and an allowed owned bottom.`);
     return outfit;
   }
-  if (cosplayLookFor(variant.outfit.outerId)) {
-    const outfit = { ...variant.outfit, topId: shirtId ?? variant.outfit.topId, bottomId };
-    if (!validOutfit(outfit)) throw new Error('Choose the named cosplay’s allowed full-sleeve inner and cargo bottoms, untucked only.');
+  const cosplay = cosplayLookFor(variant.outfit.outerId);
+  if (cosplay) {
+    const outfit: Outfit = { ...variant.outfit, topId: shirtId ?? variant.outfit.topId, bottomId,
+      ...(cosplayHems(cosplay).length > 1 ? { tuck: untucked ? 'untucked' : 'tucked' } : {}) };
+    if (!validOutfit(outfit)) throw new Error('Choose the named cosplay’s allowed full-sleeve inner, cargo bottoms and hem.');
     return outfit;
   }
   if (trouserKind(bottomId) !== trouserKind(variant.outfit.bottomId)) {

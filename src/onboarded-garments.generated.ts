@@ -3,12 +3,20 @@ import { sweatshirtEntries } from './sweatshirt-data';
 import { cosplayEntries } from './cosplay-data';
 import { raimonEntries } from './raimon-data';
 import { narutoEntries } from './naruto-data';
+import { kakashiEntries } from './kakashi-data';
+import { yujiEntries } from './yuji-data';
+import { spiderManEntries } from './spider-man-data';
+import { spiderManStitchedEntries } from './spider-man-stitched-data';
 
 export const onboardedEntries: OnboardedEntry[] = [
   ...sweatshirtEntries,
   ...cosplayEntries,
   ...raimonEntries,
   ...narutoEntries,
+  ...kakashiEntries,
+  ...yujiEntries,
+  ...spiderManEntries,
+  ...spiderManStitchedEntries,
   {
     "garment": {
       "id": "deep-black-oversized-tee",

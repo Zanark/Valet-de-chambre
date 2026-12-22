@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "garmentId": "spider-man-half-sleeve",
+  "tool": "image_generation",
+  "method": "Separate reference-conditioned native hem photographs, aspect-preserving 600x800 letterbox derivatives and reviewed garment-only masks. Existing linear-light browser shader recolours inner sleeves and bottoms only; no fixed-photograph exception.",
+  "review": "Generated product, two complete model masters, light/dark outlined product, garment mask overlays and all 24 local shader reproductions reviewed for garment construction, framing, face and complete shoes. Actual browser qualification remains separate.",
+  "limits": [
+    "Generated garment and fictional adult Indian male style approximations, not actual owned-garment photographs or personal likeness.",
+    "Jogger geometry, pockets and inner construction remain photographed approximations, including when selecting cargo denim or ribbed sleeves.",
+    "One rear arm is naturally occluded by the torso. Pose-uniqueness verification remains paused and was not performed.",
+    "No new dedicated exact-outfit editorial or personal rating inferred. No retail original or identifying person photograph published."
+  ],
+  "templates": {
+    "untucked": {
+      "masterSHA256": "821e8d93de9dbfc9be16134b84fcc264acd2faf2acadde9e795157a97f76ec5e",
+      "photoSHA256": "650c9ade32fe1b8f3a319341f118509a9ec5ca712d5cd46f88afdbd530a140b9",
+      "masks": {
+        "top": "718c52288f2296589488806e324742d2b2aa5cb7a90d9e98db0f7f50082a9e15",
+        "bottom": "e655f107ff18938addc253893332f2616295406b06fb07b5cd98d5df05b0c47d"
+      },
+      "dimensions": [
+        600,
+        800
+      ],
+      "review": "Inspected generated master: visible face and both complete shoes, inverted city above, smooth red webbed tee/front spider/black panels, black full sleeves; correct separate hem. Rear arm occluded by torso; no extra clothing. Jogger construction approximate."
+    },
+    "tucked": {
+      "masterSHA256": "88d9d565b5ffeb6f4499d2b11544ebb219eefccbdd1ff87afa30ab32dbb7075c",
+      "photoSHA256": "a3ae0421e88d203553cd9d0c75b86804fddad054c9154c0c3cf9c72ea3a7c6e2",
+      "masks": {
+        "top": "979d5e8f7ae6af88ae9f5233dbadc430e8a556e033550607b9663f5d40f259ee",
+        "bottom": "67b5b98474bcf054f25d2f07bce889307b6bc643d7c12c6712c397195a1d6caa"
+      },
+      "dimensions": [
+        600,
+        800
+      ],
+      "review": "Inspected generated master: visible face and both complete shoes, inverted city above, smooth red webbed tee/front spider/black panels, black full sleeves; correct separate hem. Rear arm occluded by torso; no extra clothing. Jogger construction approximate."
+    }
+  }
+}

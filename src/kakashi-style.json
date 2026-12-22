@@ -1,0 +1,13 @@
+{
+  "id": "kakashi",
+  "name": "Kakashi",
+  "garmentId": "kakashi-jacket",
+  "defaultBottomId": "black-cargo-joggers",
+  "bottomIds": ["black-cargos", "black-cargo-joggers"],
+  "label": "Closed Kakashi hooded jacket, untucked",
+  "styling": "Closed zipped hooded jacket, hood down, free hem; no visible inner or added outer",
+  "description": "Sage-green and navy hooded Kakashi jacket with owned black cargos. One fixed photograph: changing black cargo jeans or black cargo joggers does not change or recolour the image. Airborne forward lunge, lower-face mask and blue electricity from the model's right hand. His right eye is shut; the vertically scarred left eye is open with a red Sharingan iris. The pictured jogger construction is approximate; product references show the actual selected bottoms. Mask, electricity and shoes are presentation props, not inventory.",
+  "previewNote": "One fixed Kakashi photograph for both black cargo choices, unchanged and unrecoloured. Pictured jogger geometry is not the selected jeans' exact construction.",
+  "scoreScope": "closed sage/navy hooded Kakashi jacket and selected owned black cargos, without an invented visible inner",
+  "note": "Owner correction: like Naruto, this costume uses one unchanged photograph for the existing black cargo jeans and black cargo joggers. No separate image variants or recolouring. The jacket is zipped closed and untucked, with its navy hood down; printed vest/pouch graphics are not a separate armoured vest. The requested lower-face mask leaves the eyes readable: anatomical right eye shut, scarred anatomical left eye open with red Sharingan iris. Blue sparks come from the right hand in the supplied airborne action direction. Gathered jogger legs and pockets remain pictured for either selection; product boards retain the actual chosen bottom. Dyes, fabric, details, dimensions and personal fit are approximate. Mask, electricity and shoes are presentation styling, not owned inventory or clothing-score evidence. Pose-uniqueness checks remain paused."
+}

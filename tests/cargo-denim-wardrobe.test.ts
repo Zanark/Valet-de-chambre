@@ -33,7 +33,7 @@ describe.skipIf(!entry)('owned dark indigo cargo denim', () => {
       expect(hasOutfitArtwork(look)).toBe(false);
       expect(describeOutfit(look)).toMatchObject({ status: 'held', score: 0 });
       expect(fashionReview(look)).toMatchObject({
-        edition: look.topId === 'raimon-jersey' ? 'valet-fashion-v31-raimon' : look.topId === 'pink-clay-sweatshirt' ? 'valet-fashion-v29-light-pink' : getGarment(look.topId).model === 'sweatshirt' ? 'valet-fashion-v26-sweatshirts'
+        edition: look.topId === 'yuji-itadori-hoodie' ? 'valet-fashion-v35-yuji-itadori' : look.topId === 'raimon-jersey' ? 'valet-fashion-v31-raimon' : look.topId === 'pink-clay-sweatshirt' ? 'valet-fashion-v29-light-pink' : getGarment(look.topId).model === 'sweatshirt' ? 'valet-fashion-v26-sweatshirts'
           : look.outerId === 'black-corduroy-shacket' ? 'valet-fashion-v25-black-corduroy' : 'valet-fashion-v24-indigo-cargo-denim', reference: false,
       });
     }
@@ -54,7 +54,8 @@ describe.skipIf(!entry)('owned dark indigo cargo denim', () => {
     expect(variants.filter(variant => variant.supportedByApp)).toHaveLength(167 + addedKeys.length + sweatshirtKeys.length + cosplayKeys.length);
     expect(variants.filter(variant => !variant.supportedByApp)).toHaveLength(32);
     for (const variant of variants) {
-      expect(photoTemplateFor(variant).photo).toMatch(variant.cosplayId === 'goenji-shuuya'
+      expect(photoTemplateFor(variant).photo).toMatch(variant.cosplayId === 'yuji-itadori'
+        ? /cosplay-templates\/yuji-itadori\.webp$/ : variant.cosplayId === 'goenji-shuuya'
         ? /cosplay-templates\/goenji-shuuya\.webp$/ : variant.mode === 'sweatshirt'
         ? /sweatshirt-templates\/(?:oversized|relaxed)-cargo-denim\.webp$/
         : /(?:black-cargos|shacket-cargo)\.webp$/);

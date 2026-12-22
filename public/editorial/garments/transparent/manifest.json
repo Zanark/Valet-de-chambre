@@ -1118,6 +1118,42 @@
       "sha256": "18f24a4194141988c6b154d489e72eea75cff9039d3536d68c7db1e443b51f78",
       "method": "Reference-conditioned generated garment-only jacket; aspect-preserving cutout, not the actual owned garment photograph.",
       "opaqueSourceSHA256": "b64e83de851abcacaa90d4f2969694b34fbefb87632ad548cc8880a7f1d14a28"
+    },
+    {
+      "id": "kakashi-jacket",
+      "path": "kakashi-jacket.webp",
+      "width": 600,
+      "height": 800,
+      "sha256": "c9f04ba7e21589ee1d8473bc0ae9ec28e24f357b71e856ebc578dd64a94735c5",
+      "method": "Reference-conditioned generated garment-only jacket; aspect-preserving cutout, not the actual owned garment photograph.",
+      "opaqueSourceSHA256": "849c63c76dc874b2ab1d0d426cf1c3da20f3383f443656c94a3e5cb275512a84"
+    },
+    {
+      "id": "yuji-itadori-hoodie",
+      "path": "yuji-itadori-hoodie.webp",
+      "width": 600,
+      "height": 800,
+      "sha256": "c347e77a23b7b99016ac426bc0f8f7044539b3c17c631374755bb8edb6eb6235",
+      "method": "Face-free reference-conditioned generated garment-only navy/red pullover hoodie; aspect-preserving cutout, not the actual owned garment photograph.",
+      "opaqueSourceSHA256": "5c1410e8049ce44d17810167bc62e39577548120f21485cdee715bdd56185a53"
+    },
+    {
+      "id": "spider-man-half-sleeve",
+      "path": "spider-man-half-sleeve.webp",
+      "width": 600,
+      "height": 800,
+      "sha256": "fa0b306f9422aad0f43b14d39b8419b4d1b7f5f87a7272dc3251f280789cfef8",
+      "opaqueSourceSHA256": "e77d18749299c12ac67adb34a6ca892e397f4c856c73636a2c90146868103c3d",
+      "method": "Connected garment silhouette extraction; transparent margins, unchanged photographed garment RGB; generated approximation."
+    },
+    {
+      "id": "spider-man-stitched-top",
+      "path": "spider-man-stitched-top.webp",
+      "width": 600,
+      "height": 800,
+      "sha256": "8bb37eb1964dc19b111c18762347a2d6a461cd5cd183b279e1071859347417da",
+      "method": "Reference-conditioned generated single integrated black/red stitched-sleeve garment-only product, not an actual owned photograph. Front-only crop of generated front/back product master; aspect-preserving cutout, no fabric smoothing.",
+      "opaqueSourceSHA256": "02201f2d91253407107bb985bdbdfed3abcd97ac02a32e81aa46992330d3b2db"
     }
   ],
   "visualReview": {

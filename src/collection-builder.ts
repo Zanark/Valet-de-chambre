@@ -32,11 +32,13 @@ export function garmentLooks(id: string): Outfit[] {
 export function matchCollection(ids: readonly string[], current?: Outfit): Outfit | undefined {
   const pieces = selectedGarments(ids);
   if (pieces.length < 2 || pieces.filter(item => item.category === 'bottom').length !== 1) return undefined;
-  const matches = outfitCombinations().filter(outfit => !outfitUsesReference(outfit)
-    && (hasOutfitArtwork(outfit) || isCosplayOutfit(outfit) || outfit.outerId || outfit.bottomId === cargoDenim.id
-      || wardrobe.some(g => g.id === outfit.topId && (g.model === 'hoodie' || g.model === 'sweatshirt')))
-    && outfitGarmentIds(outfit).length === pieces.length
-    && outfitGarmentIds(outfit).every(id => ids.includes(id)));
+  const matches = outfitCombinations().filter(outfit => {
+    const garmentIds = outfitGarmentIds(outfit);
+    return garmentIds.length === pieces.length && garmentIds.every(id => ids.includes(id))
+      && !outfitUsesReference(outfit)
+      && (hasOutfitArtwork(outfit) || isCosplayOutfit(outfit) || outfit.outerId || outfit.bottomId === cargoDenim.id
+        || wardrobe.some(g => g.id === outfit.topId && (g.model === 'hoodie' || g.model === 'sweatshirt')));
+  });
   if (current) {
     return matches.find(outfit => outfitKey(outfit) === outfitKey(current))
       ?? matches.find(outfit => outfitTuck(outfit) === outfitTuck(current))
@@ -52,7 +54,7 @@ export function combinationRequest(ids: readonly string[], sourceSite: string, e
     || outfitGarmentIds(styling).length !== pieces.length || !outfitGarmentIds(styling).every(id => ids.includes(id)))) {
     throw new Error('Requested styling must use exactly the selected owned pieces.');
   }
-  const match = matchCollection(ids);
+  const match = matchCollection(ids, styling);
   return {
     format: 'valet-combination-request',
     version: 1,
@@ -65,7 +67,7 @@ export function combinationRequest(ids: readonly string[], sourceSite: string, e
       matchedOutfitKey: match ? outfitKey(match) : null,
       ...(styling?.outerId ? { outerId: styling.outerId, requestedOutfitKey: outfitKey(styling),
         outerStyling: isCosplayOutfit(styling)
-          ? 'Full-sleeve inner beneath the named half-sleeve cosplay outer; untucked only.'
+          ? `Full-sleeve inner beneath the named half-sleeve cosplay outer; ${outfitTuck(styling)}.`
           : 'Open and untucked; smooth crew-neck inner tucked.' } : {}),
       requestedHem: styling ? outfitTuck(styling) : 'unspecified',
       layerOrder: styling ? outfitGarmentIds(styling).filter(id => id !== styling.bottomId) : 'unspecified',

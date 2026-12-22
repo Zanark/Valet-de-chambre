@@ -555,6 +555,42 @@
       "sha256": "14071a5dceeb50c0b39ae1ad8ae98a7d74f309503d6b03e9f82c063bd7a2c679",
       "source": "../transparent/naruto-jacket.webp",
       "sourceSHA256": "18f24a4194141988c6b154d489e72eea75cff9039d3536d68c7db1e443b51f78"
+    },
+    {
+      "id": "kakashi-jacket",
+      "path": "kakashi-jacket.webp",
+      "width": 600,
+      "height": 800,
+      "sha256": "fb2511b7b96b8788ce1e1cd472cadc863fb3e5a667eef877dff688d615e9dcbf",
+      "source": "../transparent/kakashi-jacket.webp",
+      "sourceSHA256": "c9f04ba7e21589ee1d8473bc0ae9ec28e24f357b71e856ebc578dd64a94735c5"
+    },
+    {
+      "id": "yuji-itadori-hoodie",
+      "path": "yuji-itadori-hoodie.webp",
+      "width": 600,
+      "height": 800,
+      "sha256": "2b26015dd8a47a5af90035b726e799f4955bb837b0c580e15855e308ec356778",
+      "source": "../transparent/yuji-itadori-hoodie.webp",
+      "sourceSHA256": "c347e77a23b7b99016ac426bc0f8f7044539b3c17c631374755bb8edb6eb6235"
+    },
+    {
+      "id": "spider-man-half-sleeve",
+      "path": "spider-man-half-sleeve.webp",
+      "width": 600,
+      "height": 800,
+      "sha256": "0f06edeb7e5d2c6626f3ea25910234c3568b81c2bc19c9e01837c8571f6b266b",
+      "source": "../transparent/spider-man-half-sleeve.webp",
+      "sourceSHA256": "fa0b306f9422aad0f43b14d39b8419b4d1b7f5f87a7272dc3251f280789cfef8"
+    },
+    {
+      "id": "spider-man-stitched-top",
+      "path": "spider-man-stitched-top.webp",
+      "width": 600,
+      "height": 800,
+      "sha256": "12145137960aa5db8dac9333ae387804ee28d380ee733e798c83d1aa6403fa57",
+      "source": "../transparent/spider-man-stitched-top.webp",
+      "sourceSHA256": "8bb37eb1964dc19b111c18762347a2d6a461cd5cd183b279e1071859347417da"
     }
   ],
   "review": {

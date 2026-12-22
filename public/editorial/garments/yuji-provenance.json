@@ -1,0 +1,56 @@
+{
+  "requestStartedAt": "2026-12-23T01:31:59.824+05:30",
+  "garment": {
+    "opaque": {
+      "id": "yuji-itadori-hoodie",
+      "path": "yuji-itadori-hoodie.webp",
+      "width": 600,
+      "height": 800,
+      "sha256": "5c1410e8049ce44d17810167bc62e39577548120f21485cdee715bdd56185a53",
+      "method": "Face-free reference-conditioned generated garment-only navy/red pullover hoodie; aspect-preserving cutout, not the actual owned garment photograph.",
+      "source": "sources/yuji-product.png",
+      "sourceMasterSHA256": "acedcc62096936b733b6f196907058e593d0dda8af030a1ca8c151596ddd5f85",
+      "outputPlacement": {
+        "left": 73,
+        "top": 75,
+        "width": 453,
+        "height": 650
+      }
+    },
+    "transparent": {
+      "id": "yuji-itadori-hoodie",
+      "path": "yuji-itadori-hoodie.webp",
+      "width": 600,
+      "height": 800,
+      "sha256": "c347e77a23b7b99016ac426bc0f8f7044539b3c17c631374755bb8edb6eb6235",
+      "method": "Face-free reference-conditioned generated garment-only navy/red pullover hoodie; aspect-preserving cutout, not the actual owned garment photograph.",
+      "opaqueSourceSHA256": "5c1410e8049ce44d17810167bc62e39577548120f21485cdee715bdd56185a53"
+    }
+  },
+  "outlined": {
+    "id": "yuji-itadori-hoodie",
+    "path": "yuji-itadori-hoodie.webp",
+    "width": 600,
+    "height": 800,
+    "sha256": "2b26015dd8a47a5af90035b726e799f4955bb837b0c580e15855e308ec356778",
+    "source": "../transparent/yuji-itadori-hoodie.webp",
+    "sourceSHA256": "c347e77a23b7b99016ac426bc0f8f7044539b3c17c631374755bb8edb6eb6235"
+  },
+  "base": {
+    "family": "cosplay-yuji-itadori-untucked",
+    "photo": "editorial/cosplay-templates/yuji-itadori.webp",
+    "sha256": "9e22ce9719c1163ec68b7b9a1bac395543bdc58263ef698636b84c8dbaf3db1e",
+    "masks": {
+      "bottom": "editorial/cosplay-templates/yuji-itadori-bottom-mask.png"
+    },
+    "limits": "BOTTOM-ONLY MASKED REUSABLE PREVIEW / Navy/red hoodie, three gold buttons, kangaroo pocket, healed facial scars, both clenched fists with cyan/blue black-ink energy and every unmasked pixel remain unchanged. Only selected owned black or dark-indigo trousers are recoloured. Retained baggy jogger volume, gathered cuffs and pocket geometry are not the straight cargo jeans' exact construction; selected garment boards show actual references. Unisex hoodie, fictional adult Indian male model only. Fibre, size, colour, drape and personal fit remain approximate. Energy, scars and shoes are presentation styling, not inventory or clothing-score evidence. Not a new exact-outfit editorial, personal likeness or actual-wear evidence.",
+    "nativeDimensions": [
+      1086,
+      1448
+    ],
+    "nativeMasterSHA256": "01329c89fe69a2f54808bad1a2905465daff785ba5de4bcb5bf05d664bbdf59d",
+    "bottomMaskSHA256": "66ae8d6831d2f613e837b6313941d644cf8cfe7fef23d24517113890b02f641b"
+  },
+  "scope": "One generated garment-only product and one bottom-masked reusable male photographic preview; three owned black/dark indigo cargo pairings, no new exact-outfit editorials or inferred private ratings.",
+  "poseUniqueness": "Paused by owner; not checked."
+}

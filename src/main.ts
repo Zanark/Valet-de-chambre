@@ -32,6 +32,7 @@ import cosplayStyle from './cosplay-style.json' with { type: 'json' };
 import { cosplayGarmentIds, cosplayLookFor } from './cosplay-data';
 import { isCosplayOutfit } from './wardrobe';
 import { standaloneCosplayFor, standaloneCosplayLooks } from './standalone-cosplay';
+import { cosplayHems } from './cosplay-hems';
 
 const app = document.querySelector<HTMLDivElement>('#app')!;
 const sessionStartedAt = new Date().toISOString();
@@ -149,7 +150,7 @@ function fashionVariantControls(style: FashionDirection): string {
 }
 
 function fashionTuckControls(style: FashionDirection): string {
-  if (style.id === 'cosplay') return '<p class="shacket-layer-note">Named combinations only. Four layered costumes, the standalone Raimon jersey and the closed Naruto jacket. Always untucked. Naruto keeps one unchanged photograph for both black cargo choices.</p>';
+  if (style.id === 'cosplay') return '';
   if (style.id === 'autumn-shacket') return '<p class="shacket-layer-note">Inner tucked. Shacket open and untucked.</p>';
   if (style.id === 'hoodie-fever') return '<p class="shacket-layer-note">Hoodie untucked. Baggy cargo joggers only. No layers.</p>';
   if (style.id === 'sweatshirts') return '<p class="shacket-layer-note">Sweatshirt untucked. Cargo joggers or cargo jeans. No added layers or plain straight-fit jeans.</p>';
@@ -184,7 +185,7 @@ function plannedFashionCards(style: FashionDirection): string {
 
 function fashionFamily(style: FashionDirection): string {
   const hero = style.overviewOutfit ?? fashionOutfit(style.variants[0], false);
-  const description = style.id === 'cosplay' ? 'Six named costumes. Restricted pieces. Untucked.'
+  const description = style.id === 'cosplay' ? 'Named costumes.'
     : hero.outerId ? 'Open outer. Smooth crew-neck inner.'
     : outfitMode(hero) === 'hoodie' ? 'Oversized pullover hoodie. Untucked over baggy cargo joggers.'
     : outfitMode(hero) === 'sweatshirt' ? 'Crew-neck sweatshirts. Cargo joggers or cargo jeans.'
@@ -193,7 +194,7 @@ function fashionFamily(style: FashionDirection): string {
     : 'Relaxed waffle half sleeves.';
   return `<details class="style-family has-variants" data-style-family="${style.id}" role="region" aria-labelledby="style-${style.id}-title">
     <summary class="style-overview" aria-label="${style.name}: View variants"><span class="style-art">${photograph(style.overviewArt?.name ?? outfitImage(hero), style.overviewArt?.alt ?? `Fictional ${style.name} style example. Clothing options are inside View variants.`, 'loading="lazy" width="600" height="800"')}</span><span class="style-info"><strong id="style-${style.id}-title">${style.name}</strong><small>${description}</small><span class="style-variants-link"><span class="when-closed">View variants &rarr;</span><span class="when-open">View variants &uarr;</span></span></span></summary>
-    <div class="style-variant-panel"><header><div class="style-family-heading"><h3>Clothing options</h3>${fashionTuckControls(style)}</div><p class="combination-note">${style.note}</p>${fashionVariantControls(style)}</header>
+    <div class="style-variant-panel"><header><div class="style-family-heading"><h3>Clothing options</h3>${fashionTuckControls(style)}</div>${style.id === 'cosplay' ? '' : `<p class="combination-note">${style.note}</p>`}${fashionVariantControls(style)}</header>
     <p class="combination-note" data-layer-limit${style.id === 'grunge' && galleryOuter === 'cloud-white' ? '' : ' hidden'}>White waffle over lilac is supported with plain denim only. Other owned inners are available with the charcoal outer.</p>
     <div class="style-variants">${style.variants.map(variant => {
       const outfit = galleryLook(style.id, variant);
@@ -206,6 +207,7 @@ function fashionFamily(style: FashionDirection): string {
       return style.id === 'cosplay' && recipe ? `<article class="cosplay-choice">${card}<div class="gallery-trouser-options">
         <label><span>Allowed full-sleeve inner</span><select data-cosplay-inner="${recipe.id}" aria-label="${recipe.name} inner">${recipe.innerIds.map(id => `<option value="${id}"${outfit.topId === id ? ' selected' : ''}>${getGarment(id).name}</option>`).join('')}</select></label>
         <label><span>Allowed cargo bottoms</span><select data-cosplay-bottom="${recipe.id}" aria-label="${recipe.name} bottoms">${recipe.bottomIds.map(id => `<option value="${id}"${outfit.bottomId === id ? ' selected' : ''}>${getGarment(id).name}</option>`).join('')}</select></label>
+        ${cosplayHems(recipe).length > 1 ? `<label><span>Outer hem</span><select data-cosplay-hem="${recipe.id}" aria-label="${recipe.name} hem">${cosplayHems(recipe).map(hem => `<option value="${hem}"${outfitTuck(outfit) === hem ? ' selected' : ''}>${hem === 'tucked' ? 'Tucked (optional)' : 'Untucked'}</option>`).join('')}</select></label>` : ''}
         </div></article>` : card;
     }).join('')}${plannedFashionCards(style)}</div></div></details>`;
 }
@@ -257,7 +259,8 @@ app.innerHTML = `
               <div class="cover-sheet">
                 <div class="studio-scene" id="look-scene">${studioLayers}<div class="look-photo" id="look-photo"></div><div class="combination-empty" id="combination-empty" hidden><div><p class="eyebrow">YOUR NEXT COMBINATION</p><div id="selection-board" class="selection-board"></div><h3 id="combination-empty-title"></h3><p id="combination-empty-message"></p><p id="combination-rating-status" hidden></p><div class="combination-review-actions"><button id="review-combination" class="secondary-button" hidden>Rate this combination</button><button id="export-combination" class="primary-button" hidden>Export combination request &darr;</button></div><p class="combination-export-note" id="combination-export-note" hidden>Piece details and this combination's rating for an agent, not automatic image generation. Nothing is uploaded.</p><p id="combination-export-status" role="status" hidden></p></div></div></div>
                 <div class="outfit-caption" role="group" aria-label="Outfit scores and caption"><div id="look-rating"></div><div class="cover-caption"><h2 id="current-title"></h2><p id="current-description"></p></div></div>
-                <div class="look-bottom">${outerwear.length ? `<label class="combine-outer-control" for="combine-outer"><span>Combine / outer layer</span><select id="combine-outer" aria-describedby="combine-outer-help"><option value="">No outer layer</option>${outerwear.map(garment => `<option value="${garment.id}">${garment.name}</option>`).join('')}</select><small id="combine-outer-help">Open shackets use tucked smooth crews with jeans or cargos, not joggers. Named Cosplay uses only its allowed full sleeves and bottoms, always untucked. Incompatible pieces are replaced with supported defaults.</small></label>` : ''}<div><p class="eyebrow" id="look-mode"></p><p id="look-disclosure"></p></div><button id="save-look" class="primary-button">Save this outfit</button></div>
+                <label id="combine-cosplay-hem-control" class="combine-outer-control" hidden>Outer hem<select id="combine-cosplay-hem"><option value="untucked">Untucked</option><option value="tucked">Tucked (optional)</option></select></label>
+                <div class="look-bottom">${outerwear.length ? `<label class="combine-outer-control" for="combine-outer"><span>Combine / outer layer</span><select id="combine-outer" aria-describedby="combine-outer-help"><option value="">No outer layer</option>${outerwear.map(garment => `<option value="${garment.id}">${garment.name}</option>`).join('')}</select><small id="combine-outer-help">Open shackets use tucked smooth crews with jeans or cargos, not joggers. Named Cosplay uses only its allowed full sleeves and bottoms. Existing costumes stay untucked; Spider-Man alone offers an optional tucked hem. Incompatible pieces are replaced with supported defaults.</small></label>` : ''}<div><p class="eyebrow" id="look-mode"></p><p id="look-disclosure"></p></div><button id="save-look" class="primary-button">Save this outfit</button></div>
               </div>
               <aside class="garment-looks" aria-labelledby="garment-looks-title">
                 <header><p class="eyebrow">ONE PIECE, EVERY POSSIBILITY</p><h3 id="garment-looks-title">Looks with this piece.</h3>
@@ -600,6 +603,7 @@ function renderOutfit(): void {
   document.querySelector<HTMLElement>('#combination-empty')!.hidden = true;
   document.querySelector<HTMLElement>('#combination-export-status')!.hidden = true;
   document.querySelector<HTMLElement>('#save-look')!.hidden = false;
+  document.querySelector<HTMLElement>('#combine-cosplay-hem-control')!.hidden = true;
   renderSelectedPieces();
   if (collectionSelection !== undefined && !matchCollection(collectionSelection, preferences.outfit)) {
     renderUncataloguedSelection();
@@ -611,6 +615,9 @@ function renderOutfit(): void {
     ? 'Choose pieces together. Select again to remove; Clear all starts a fresh selection.'
     : `${collectionSelection.length} pieces selected. Exact catalogue combination shown. Select again to remove.`;
   const look = describeOutfit(preferences.outfit);
+  const hemRecipe = cosplayLookFor(look.outerId);
+  document.querySelector<HTMLElement>('#combine-cosplay-hem-control')!.hidden = !hemRecipe || cosplayHems(hemRecipe).length < 2;
+  document.querySelector<HTMLSelectElement>('#combine-cosplay-hem')!.value = outfitTuck(look) ?? 'untucked';
   const mode = outfitMode(look);
   const withdrawn = historicalGarments.some(g => g.id === look.topId);
   const ownedShort = mode === 'short' && !outfitUsesReference(look);
@@ -618,7 +625,7 @@ function renderOutfit(): void {
   document.querySelector('#current-title')!.textContent = outfitEditorialTitle(look);
   document.querySelector('#look-rating')!.innerHTML = scores(look, true);
   document.querySelector('#current-description')!.textContent = standaloneCosplayFor(look.topId) ? standaloneCosplayFor(look.topId)!.description
-    : isCosplayOutfit(look) ? 'Named Cosplay. Full-sleeve inner beneath the half sleeve. Untucked.'
+    : isCosplayOutfit(look) ? `Named Cosplay. Full-sleeve inner beneath the half sleeve. ${outfitTuck(look) === 'tucked' ? 'Tucked' : 'Untucked'}.`
     : look.outerId ? 'Smooth crew tucked. Outer open and untucked.'
     : mode === 'hoodie' ? 'Oversized pullover hoodie, untucked. Baggy cargo joggers. No layers.'
     : mode === 'sweatshirt' ? 'Crew sweatshirt, untucked. Cargo joggers or cargo jeans. No layers.'
@@ -683,6 +690,8 @@ function renderCombinations(): void {
       for (const recipe of cosplayStyle.looks) {
         document.querySelector<HTMLSelectElement>(`[data-cosplay-inner="${recipe.id}"]`)!.value = cosplaySelections[recipe.id].topId;
         document.querySelector<HTMLSelectElement>(`[data-cosplay-bottom="${recipe.id}"]`)!.value = cosplaySelections[recipe.id].bottomId;
+        const hem = document.querySelector<HTMLSelectElement>(`[data-cosplay-hem="${recipe.id}"]`);
+        if (hem) hem.value = outfitTuck(cosplaySelections[recipe.id])!;
       }
       for (const recipe of standaloneCosplayLooks) {
         document.querySelector<HTMLSelectElement>(`[data-cosplay-bottom="${recipe.id}"]`)!.value = cosplaySelections[recipe.id].bottomId;
@@ -929,6 +938,12 @@ app.addEventListener('change', event => {
     renderCombinations();
     return;
   }
+  if (select.id === 'combine-cosplay-hem') {
+    const outfit = { ...(requestedLook ?? preferences.outfit), tuck: select.value };
+    if (!validOutfit(outfit)) throw new Error('Choose an allowed hem for the selected named cosplay.');
+    wear(outfit);
+    return;
+  }
   if (select.id === 'combine-outer') {
     const current = requestedLook ?? preferences.outfit;
     const pieces = collectionSelection ? selectedGarments(collectionSelection) : [];
@@ -988,8 +1003,8 @@ app.addEventListener('change', event => {
     renderCombinations();
     return;
   }
-  if (select.dataset.cosplayInner || select.dataset.cosplayBottom) {
-    const id = select.dataset.cosplayInner ?? select.dataset.cosplayBottom;
+  if (select.dataset.cosplayInner || select.dataset.cosplayBottom || select.dataset.cosplayHem) {
+    const id = select.dataset.cosplayInner ?? select.dataset.cosplayBottom ?? select.dataset.cosplayHem;
     const standalone = standaloneCosplayLooks.find(look => look.id === id);
     if (standalone) {
       if (select.dataset.cosplayInner || !standalone.bottomIds.includes(select.value)) {
@@ -1000,12 +1015,13 @@ app.addEventListener('change', event => {
       return;
     }
     const recipe = cosplayStyle.looks.find(look => look.id === id);
-    if (!recipe || !(select.dataset.cosplayInner ? recipe.innerIds : recipe.bottomIds).includes(select.value)) {
+    if (!recipe || !(select.dataset.cosplayHem ? cosplayHems(recipe) : select.dataset.cosplayInner ? recipe.innerIds : recipe.bottomIds).includes(select.value)) {
       throw new Error('Choose an allowed owned piece for this named cosplay.');
     }
     const outfit = { ...cosplaySelections[recipe.id],
-      ...(select.dataset.cosplayInner ? { topId: select.value } : { bottomId: select.value }) };
-    if (!validOutfit(outfit)) throw new Error('The named cosplay must keep its allowed layers and untucked hem.');
+      ...(select.dataset.cosplayHem ? { tuck: select.value as 'tucked' | 'untucked' }
+        : select.dataset.cosplayInner ? { topId: select.value } : { bottomId: select.value }) };
+    if (!validOutfit(outfit)) throw new Error('The named cosplay must keep its allowed layers and hem.');
     cosplaySelections[recipe.id] = outfit;
     renderCombinations();
     return;

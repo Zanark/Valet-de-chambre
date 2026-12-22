@@ -4,11 +4,15 @@ import { onboardedEntries } from './onboarded-garments.generated';
 import cargoDenim from './cargo-denim-style.json' with { type: 'json' };
 import { isRaimonOutfit } from './raimon-data';
 import naruto from './naruto-style.json' with { type: 'json' };
+import kakashi from './kakashi-style.json' with { type: 'json' };
+import yuji from './yuji-style.json' with { type: 'json' };
+import spiderManStitched from './spider-man-stitched-style.json' with { type: 'json' };
 
 export { scoreEdition, scoreRubric };
 
 export function fashionReview(outfit: Outfit) {
   if (!validOutfit(outfit)) throw new Error('Fashion review requires a valid wardrobe composition.');
+  const key = outfitKey(outfit);
   const mode = outfitMode(outfit);
   const outer = outfit.shortSleeveColor ?? 'charcoal';
   const family = getGarment(outfit.topId).family;
@@ -18,9 +22,9 @@ export function fashionReview(outfit: Outfit) {
     : mode === 'long' ? `long:${reviewFamily}:${outfit.tuck === 'untucked' ? 'untucked' : 'tucked'}`
     : `layered:${reviewFamily}:${outer}`;
   const row = currentReviewRows[rowKey];
-  const onboarded = onboardedEntries.find(entry => entry.compositions[outfitKey(outfit)])
+  const onboarded = onboardedEntries.find(entry => entry.compositions[key])
     ?? onboardedEntries.find(entry => entry.garment.id === outfit.bottomId || entry.garment.id === outfit.outerId || entry.garment.id === outfit.topId || `owned-${entry.garment.id}` === outfit.shortSleeveColor);
-  const authored = onboarded?.compositions[outfitKey(outfit)]?.assessment;
+  const authored = onboarded?.compositions[key]?.assessment;
   if ((onboarded || outfit.outerId !== undefined || mode === 'hoodie') && !authored) throw new Error('The onboarded garment needs an exact authored assessment.');
   const bottomIndex = reviewBottomOrder.findIndex(id => id === outfit.bottomId);
   const bottomId = reviewBottomOrder[bottomIndex];
@@ -42,6 +46,10 @@ export function fashionReview(outfit: Outfit) {
     && authored?.version !== 'valet-fashion-v30-cosplay'
     && authored?.version !== 'valet-fashion-v31-raimon'
     && authored?.version !== 'valet-fashion-v32-naruto'
+    && authored?.version !== 'valet-fashion-v33-kakashi'
+    && authored?.version !== 'valet-fashion-v35-yuji-itadori'
+    && authored?.version !== 'valet-fashion-v34-spider-man'
+    && authored?.version !== 'valet-fashion-v36-spider-man-stitched'
     ? ' Owner correction, 22 December 2026: these bottoms are cargo jeans, not non-denim cargo trousers. Their existing component points and reasoning are the pre-correction snapshot, not recalibrated denim assessments. Older fabric wording is not the current garment fact; denim texture and drape require reassessment. Colour, utility-pocket identity and private ratings are retained; fibre, weight and personal fit remain unknown.'
     : '';
   return {
@@ -53,7 +61,13 @@ export function fashionReview(outfit: Outfit) {
       : cutCorrection ? 'Owned pairing / cut reassessment pending'
       : denimCorrection ? 'Owned pairing / denim reassessment pending'
       : outfit.outerId ? 'Owned layering / authored assessment' : 'Owned pairing / AI editorial',
-    scope: (outfit.topId === naruto.garmentId
+    scope: (outfit.topId === spiderManStitched.garmentId
+      ? 'Scores ONE owned integrated black/red stitched-sleeve crew top with permanently attached red full sleeves and selected owned black or charcoal cargo bottoms, untucked. No separate inner, outer, cap or accessories are inferred. Red sleeves remain unchanged in the bottom-only masked reusable photograph. Straight denim geometry is retained for joggers and visibly disclosed; product boards show the actual selected garment. Not personal fit, exact fabric, footwear, pose, lighting or the model.'
+      : outfit.topId === yuji.garmentId
+      ? 'Scores the described owned standalone untucked navy Yuji pullover with its actual red hood, high wrap neck, two gold neck buttons, separate gold left-chest button, red cuffs and selected black or dark indigo cargo bottoms. No additional layers, ordinary blue denim or charcoal are authorized. Bottom-only recolouring retains photographed jogger geometry for denim; the selected product references show actual construction. Not personal fit, exact fibre, scars, face, fist energy, pose, footwear, lighting or model.'
+      : outfit.topId === kakashi.garmentId
+      ? 'Scores the described owned closed sage/navy hooded Kakashi jacket and selected black cargos with a free hem. No visible inner or separate armoured vest is inferred; chest pouch graphics are printed. One unchanged shared photograph retains jogger construction even for cargo jeans; selected product references show the actual chosen garment. Not personal fit, exact fabric, footwear, mask, Sharingan, scar, pose, electricity, lighting or the model.'
+      : outfit.topId === naruto.garmentId
       ? 'Scores the described owned closed orange-and-black Naruto jacket and selected black cargos with a free hem. No visible inner is inferred. One unchanged shared photograph retains jogger construction even for cargo jeans; selected product references show the actual chosen garment. Not personal fit, exact fabric, footwear, smoke, the hand sign or the model.'
       : withdrawn
       ? 'The earlier inferred olive reference was withdrawn. Separately confirmed olive garments have different identities. This metadata-led assessment describes the historical reference, not an owned outfit or current recommendation. Any short-sleeve outer has its own ownership status; no real fit is established.'

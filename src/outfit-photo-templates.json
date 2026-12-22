@@ -353,5 +353,51 @@
     "masks": {},
     "fixedPhotograph": true,
     "limits": "ONE UNCHANGED NARUTO PHOTOGRAPH / Owner-directed exception: selecting either owned black cargo item never recolours or changes this image. Corrected crossed two-finger hand sign and foreground smoke are retained exactly. The pictured gathered-cuff joggers are not the straight cargo jeans' actual geometry; selected product boards show the chosen garment. Jacket fabric, details, dyes and personal fit remain approximate. Closed zipped jacket, free hem, no visible inner. Smoke and shoes are display styling, not inventory. Not a new dedicated exact-outfit editorial or actual-wear evidence."
+  },
+  "cosplay-kakashi": {
+    "family": "cosplay-kakashi-untucked",
+    "photo": "editorial/cosplay-templates/kakashi.webp",
+    "sha256": "6d09742b92ac0000dc33491d2aa527c68b07a4dc05ac28d62a672fe4fab1dc3a",
+    "masks": {},
+    "fixedPhotograph": true,
+    "limits": "ONE UNCHANGED KAKASHI PHOTOGRAPH / Owner correction: like Naruto, this costume uses one unchanged photograph for the existing black cargo jeans and black cargo joggers. No separate image variants or recolouring. The jacket is zipped closed and untucked, with its navy hood down; printed vest/pouch graphics are not a separate armoured vest. The requested lower-face mask leaves the eyes readable: anatomical right eye shut, scarred anatomical left eye open with red Sharingan iris. Blue sparks come from the right hand in the supplied airborne action direction. Gathered jogger legs and pockets remain pictured for either selection; product boards retain the actual chosen bottom. Dyes, fabric, details, dimensions and personal fit are approximate. Mask, electricity and shoes are presentation styling, not owned inventory or clothing-score evidence. Pose-uniqueness checks remain paused. Not a new dedicated exact-outfit editorial or actual-wear evidence."
+  },
+  "cosplay-yuji-itadori": {
+    "family": "cosplay-yuji-itadori-untucked",
+    "photo": "editorial/cosplay-templates/yuji-itadori.webp",
+    "sha256": "9e22ce9719c1163ec68b7b9a1bac395543bdc58263ef698636b84c8dbaf3db1e",
+    "masks": {
+      "bottom": "editorial/cosplay-templates/yuji-itadori-bottom-mask.png"
+    },
+    "limits": "BOTTOM-ONLY MASKED REUSABLE PREVIEW / Navy/red hoodie, three gold buttons, kangaroo pocket, healed facial scars, both clenched fists with cyan/blue black-ink energy and every unmasked pixel remain unchanged. Only selected owned black or dark-indigo trousers are recoloured. Retained baggy jogger volume, gathered cuffs and pocket geometry are not the straight cargo jeans' exact construction; selected garment boards show actual references. Unisex hoodie, fictional adult Indian male model only. Fibre, size, colour, drape and personal fit remain approximate. Energy, scars and shoes are presentation styling, not inventory or clothing-score evidence. Not a new exact-outfit editorial, personal likeness or actual-wear evidence."
+  },
+  "cosplay-spider-man-untucked": {
+    "family": "cosplay-spider-man-untucked",
+    "photo": "editorial/cosplay-templates/spider-man-untucked.webp",
+    "sha256": "650c9ade32fe1b8f3a319341f118509a9ec5ca712d5cd46f88afdbd530a140b9",
+    "masks": {
+      "top": "editorial/cosplay-templates/spider-man-untucked-top.png",
+      "bottom": "editorial/cosplay-templates/spider-man-untucked-bottom.png"
+    },
+    "limits": "REUSABLE SPIDER-MAN UNTUCKED STYLE BASE / Separate native photographic hem base. Fixed smooth red webbed crew outer, front spider, black side panels, face, inverted city, shoes and every unmasked pixel retained. Only full-sleeve inner and bottom garment masks recolour. Pictured baggy gathered jogger geometry, pockets and inner construction remain approximate even for selected cargo denim or ribbed sleeves; not exact cut, calibrated dye, personal fit or actual wear. No fixed-photograph exception, no exact-outfit editorial, no added owned accessory. Pose-uniqueness verification paused."
+  },
+  "cosplay-spider-man-tucked": {
+    "family": "cosplay-spider-man-tucked",
+    "photo": "editorial/cosplay-templates/spider-man-tucked.webp",
+    "sha256": "a3ae0421e88d203553cd9d0c75b86804fddad054c9154c0c3cf9c72ea3a7c6e2",
+    "masks": {
+      "top": "editorial/cosplay-templates/spider-man-tucked-top.png",
+      "bottom": "editorial/cosplay-templates/spider-man-tucked-bottom.png"
+    },
+    "limits": "REUSABLE SPIDER-MAN TUCKED STYLE BASE / Separate native photographic hem base. Fixed smooth red webbed crew outer, front spider, black side panels, face, inverted city, shoes and every unmasked pixel retained. Only full-sleeve inner and bottom garment masks recolour. Pictured baggy gathered jogger geometry, pockets and inner construction remain approximate even for selected cargo denim or ribbed sleeves; not exact cut, calibrated dye, personal fit or actual wear. No fixed-photograph exception, no exact-outfit editorial, no added owned accessory. Pose-uniqueness verification paused."
+  },
+  "cosplay-spider-man-stitched": {
+    "family": "cosplay-spider-man-stitched-untucked",
+    "photo": "editorial/cosplay-templates/spider-man-stitched.webp",
+    "sha256": "e21ea12090409f5fb912965ea085c2c35634d32f21214b01142a2826a9203118",
+    "masks": {
+      "bottom": "editorial/cosplay-templates/spider-man-stitched-bottom-mask.png"
+    },
+    "limits": "ONE INTEGRATED BLACK/RED STITCHED-SLEEVE TOP / Reusable fictional adult Indian male photograph. Only selected authorized bottom colour changes; black torso, red emblem, permanently attached bright red sleeves and all other unmasked pixels remain unchanged. No separate inner or added outer. Retains photographed straight cargo-denim geometry for black cargo joggers, whose actual gathered-cuff construction is shown in product boards. Smooth knit, emblem, dyes, dimensions and personal fit are approximate. Untucked and theatrical action are assistant choices, not owner-selected pose. Shoes are presentation styling, not inventory. Not a new dedicated exact-outfit editorial or actual-wear evidence. Pose-uniqueness checks paused, not passed."
   }
 }

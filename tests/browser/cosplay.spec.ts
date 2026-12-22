@@ -4,33 +4,44 @@ import cosplay from '../../src/cosplay-style.json' with { type: 'json' };
 import templates from '../../src/outfit-photo-templates.json' with { type: 'json' };
 import raimon from '../../src/raimon-style.json' with { type: 'json' };
 import naruto from '../../src/naruto-style.json' with { type: 'json' };
+import kakashi from '../../src/kakashi-style.json' with { type: 'json' };
+import { standaloneCosplayLooks } from '../../src/standalone-cosplay';
+import { cosplayHems } from '../../src/cosplay-hems';
 import { bounds, click, enter, openOptions, openStyle, setTheme } from './viewport-helpers';
 
 const bases: Record<string, { masks: { top?: string; bottom?: string } }> = templates;
+const cosplayCombinationCount = cosplay.looks.reduce((sum, recipe) => sum + recipe.innerIds.length * recipe.bottomIds.length, 0)
+  + standaloneCosplayLooks.reduce((sum, look) => sum + look.bottomIds.length, 0);
+const cosplayVariantCount = cosplay.looks.reduce((sum, recipe) => sum + recipe.innerIds.length * recipe.bottomIds.length * cosplayHems(recipe).length, 0)
+  + standaloneCosplayLooks.reduce((sum, look) => sum + look.bottomIds.length, 0);
 
-test('naruto-jacket onboarding keeps one unchanged photo across black cargo selections, private state and both exports', async ({ page }) => {
+for (const { config, edition } of [
+  { config: naruto, edition: 'valet-fashion-v32-naruto' },
+  { config: kakashi, edition: 'valet-fashion-v33-kakashi' },
+]) {
+test(`${config.garmentId} onboarding keeps one unchanged photo across black cargo selections, private state and both exports`, async ({ page }) => {
   test.setTimeout(90000);
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('./'); await enter(page);
   const family = await openStyle(page, 'cosplay');
-  await expect(family.locator('[data-style=naruto]')).toHaveCount(1);
-  await expect(family.locator('[data-cosplay-inner=naruto]')).toHaveCount(0);
-  expect(await family.locator('[data-cosplay-bottom=naruto] option').evaluateAll(options =>
-    options.map(option => (option as HTMLOptionElement).value))).toEqual(naruto.bottomIds);
+  await expect(family.locator(`[data-style="${config.id}"]`)).toHaveCount(1);
+  await expect(family.locator(`[data-cosplay-inner="${config.id}"]`)).toHaveCount(0);
+  expect(await family.locator(`[data-cosplay-bottom="${config.id}"] option`).evaluateAll(options =>
+    options.map(option => (option as HTMLOptionElement).value))).toEqual(config.bottomIds);
   let first = '';
-  await mkdir('.local/garment-onboarding/naruto-jacket/rendered', { recursive: true });
-  for (const bottomId of naruto.bottomIds) {
+  await mkdir(`.local/garment-onboarding/${config.garmentId}/rendered`, { recursive: true });
+  for (const bottomId of config.bottomIds) {
     await page.locator('.panel-tabs [data-panel=combinations]').click();
     await openStyle(page, 'cosplay');
-    await family.locator('[data-cosplay-bottom=naruto]').selectOption(bottomId);
-    await click(page, family.locator('[data-style=naruto]'));
+    await family.locator(`[data-cosplay-bottom="${config.id}"]`).selectOption(bottomId);
+    await click(page, family.locator(`[data-style="${config.id}"]`));
     await page.locator('.panel-tabs [data-panel=preview]').click();
     await expect(page.locator('#selected-look [data-selected-piece]')).toHaveCount(2);
     await expect(page.locator(`#selected-look [data-selected-piece="${bottomId}"]`)).toHaveCount(1);
-    await expect(page.locator('#combine-outer option[value=naruto-jacket]')).toHaveCount(0);
+    await expect(page.locator(`#combine-outer option[value="${config.garmentId}"]`)).toHaveCount(0);
     await expect(page.locator('#current-description')).toContainText('does not change or recolour');
     const preview = page.locator('#look-photo [data-template-key]');
-    await expect(preview).toHaveAttribute('data-template-family', 'cosplay-naruto-untucked');
+    await expect(preview).toHaveAttribute('data-template-family', `cosplay-${config.id}-untucked`);
     await expect(preview).toHaveAttribute('data-template-ready', 'true');
     const audit = await preview.evaluate(async element => {
       const output = element.querySelector('canvas')!;
@@ -48,7 +59,7 @@ test('naruto-jacket onboarding keeps one unchanged photo across black cargo sele
     if (first) expect(audit.png).toBe(first);
     else {
       first = audit.png;
-      await writeFile('.local/garment-onboarding/naruto-jacket/rendered/unchanged-preview.png', Buffer.from(first, 'base64'));
+      await writeFile(`.local/garment-onboarding/${config.garmentId}/rendered/unchanged-preview.png`, Buffer.from(first, 'base64'));
     }
   }
   await click(page, page.locator('#look-rating button.personal-rating'));
@@ -58,32 +69,32 @@ test('naruto-jacket onboarding keeps one unchanged photo across black cargo sele
   await page.reload(); await enter(page);
   await page.locator('.panel-tabs [data-panel=preview]').click();
   await expect(page.locator('#look-rating button.personal-rating')).toContainText('4/5');
-  await expect(page.locator('#selected-look [data-selected-piece=naruto-jacket] img')).toHaveAttribute('src', /outlined\/naruto-jacket\.webp\?v=/);
+  await expect(page.locator(`#selected-look [data-selected-piece="${config.garmentId}"] img`)).toHaveAttribute('src', new RegExp(`outlined/${config.garmentId}\\.webp\\?v=`));
   await expect(page.locator('#look-photo [data-template-key]')).toHaveAttribute('data-template-ready', 'true');
   await page.getByRole('button', { name: 'Compare', exact: true }).click();
-  await page.locator('#compare-left').selectOption('naruto-jacket--black-cargos--untucked');
+  await page.locator('#compare-left').selectOption(`${config.garmentId}--black-cargos--untucked`);
   await expect(page.locator('#compare-left-copy')).toContainText('unchanged photograph');
   await expect(page.locator('#compare-left-result [data-template-key]')).toHaveAttribute('data-template-ready', 'true');
   await page.getByRole('button', { name: 'All outfits', exact: true }).click();
-  await page.locator('#board-garment').selectOption(naruto.garmentId);
+  await page.locator('#board-garment').selectOption(config.garmentId);
   await expect(page.locator('#board-grid [data-open-board]')).toHaveCount(2);
   await expect(page.locator('#board-grid canvas')).toHaveCount(0);
-  await click(page, page.locator('[data-open-board="naruto-jacket--black-cargos--untucked"]'));
+  await click(page, page.locator(`[data-open-board="${config.garmentId}--black-cargos--untucked"]`));
   await expect(page.locator('#board-explanation')).toContainText('one unchanged photograph');
   const requestPending = page.waitForEvent('download');
   await click(page, page.locator('#board-export'));
   const request = JSON.parse(await readFile((await (await requestPending).path())!, 'utf8'));
-  expect(request.selection).toMatchObject({ garmentIds: [naruto.garmentId, 'black-cargos'], requestedHem: 'untucked', layerOrder: [naruto.garmentId] });
+  expect(request.selection).toMatchObject({ garmentIds: [config.garmentId, 'black-cargos'], requestedHem: 'untucked', layerOrder: [config.garmentId] });
   expect(request.template).toMatchObject({ kind: 'shared-photographic-preview', fixedPhotograph: true, masks: {} });
   expect(request.agentBrief.join(' ')).toContain('Reuse the unchanged shared photograph for both permitted black cargos');
-  expect(request.assessment.edition).toBe('valet-fashion-v32-naruto');
+  expect(request.assessment.edition).toBe(edition);
   await click(page, page.locator('#board-close'));
   await openOptions(page); await page.locator('#export-data').click();
   const pending = page.waitForEvent('download');
   await page.locator('#download-preferences').click();
   const handoff = JSON.parse(await readFile((await (await pending).path())!, 'utf8'));
-  expect(handoff.preferences.saved).toContainEqual(expect.objectContaining({ topId: naruto.garmentId, bottomId: naruto.defaultBottomId }));
-  const choices = handoff.outfitChoices.filter((look: { outfit: { topId: string } }) => look.outfit.topId === naruto.garmentId);
+  expect(handoff.preferences.saved).toContainEqual(expect.objectContaining({ topId: config.garmentId, bottomId: config.defaultBottomId }));
+  const choices = handoff.outfitChoices.filter((look: { outfit: { topId: string } }) => look.outfit.topId === config.garmentId);
   expect(choices).toHaveLength(2);
   expect(choices.every((look: { template: { kind: string; fixedPhotograph: boolean } }) =>
     look.template.kind === 'shared-photographic-preview' && look.template.fixedPhotograph)).toBe(true);
@@ -91,13 +102,14 @@ test('naruto-jacket onboarding keeps one unchanged photo across black cargo sele
   await page.setViewportSize({ width: 390, height: 844 });
   await bounds(page);
 });
+}
 
 test('raimon-jersey onboarding preserves all ten standalone Fire Tornado previews, private ratings and exact exports', async ({ page }) => {
   test.setTimeout(90000);
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('./'); await enter(page);
   const family = await openStyle(page, 'cosplay');
-  await expect(family.locator('.cosplay-choice')).toHaveCount(6);
+  await expect(family.locator('.cosplay-choice')).toHaveCount(cosplay.looks.length + standaloneCosplayLooks.length);
   await expect(family.locator(`[data-cosplay-inner="${raimon.id}"]`)).toHaveCount(0);
   expect(await family.locator(`[data-cosplay-bottom="${raimon.id}"] option`).evaluateAll(options => options.map(option => (option as HTMLOptionElement).value))).toEqual(raimon.bottomIds);
   await mkdir('.local/garment-onboarding/raimon-jersey/rendered', { recursive: true });
@@ -153,7 +165,7 @@ test('raimon-jersey onboarding preserves all ten standalone Fire Tornado preview
   await expect(page.locator('#selected-look [data-selected-piece]')).toHaveCount(2);
   await expect(page.locator('#look-photo [data-template-key]')).toHaveAttribute('data-template-ready', 'true');
   await page.getByRole('button', { name: 'Compare', exact: true }).click();
-  await expect(page.locator('#compare-left optgroup[label=Cosplay] option')).toHaveCount(44 + naruto.bottomIds.length);
+  await expect(page.locator('#compare-left optgroup[label=Cosplay] option')).toHaveCount(cosplayCombinationCount);
   await page.locator('#compare-left').selectOption(`${raimon.garmentId}--${raimon.defaultBottomId}--untucked`);
   await expect(page.locator('#compare-left-copy')).toContainText('baggy gathered-cuff');
   await expect(page.locator('#compare-left-result [data-template-key]')).toHaveAttribute('data-template-ready', 'true');
@@ -166,6 +178,31 @@ test('raimon-jersey onboarding preserves all ten standalone Fire Tornado preview
   await page.keyboard.press('Escape');
   await setTheme(page, 'dark');
   await bounds(page);
+});
+
+test('@onboarding-inventory Cosplay keeps aligned controls without explanatory paragraphs', async ({ page }) => {
+  await page.goto('./'); await enter(page);
+  const family = await openStyle(page, 'cosplay');
+  await expect(family.locator('.style-variant-panel > header .shacket-layer-note')).toHaveCount(0);
+  await expect(family.locator('.style-variant-panel > header > .combination-note')).toHaveCount(0);
+  await expect(family.locator('[data-cosplay-bottom]').first()).toBeVisible();
+  await page.evaluate(() => document.fonts.ready);
+  let sharedRowChecked = false;
+  for (const width of [640, 1280]) {
+    await page.setViewportSize({ width, height: 900 });
+    const cards = await family.locator('.cosplay-choice').evaluateAll(choices => choices.map(choice => ({
+      row: Math.round(choice.getBoundingClientRect().top),
+      bottom: choice.querySelector('.style-card')!.getBoundingClientRect().bottom,
+      controls: choice.querySelector('.gallery-trouser-options')!.getBoundingClientRect().top,
+    })));
+    const rows = [...new Set(cards.map(card => card.row))].map(row => cards.filter(card => card.row === row));
+    sharedRowChecked ||= rows.some(row => row.length > 1);
+    for (const row of rows) {
+      expect(Math.max(...row.map(card => card.bottom)) - Math.min(...row.map(card => card.bottom))).toBeLessThan(1);
+      expect(Math.max(...row.map(card => card.controls)) - Math.min(...row.map(card => card.controls))).toBeLessThan(1);
+    }
+  }
+  expect(sharedRowChecked).toBe(true);
 });
 
 test('long Cosplay garment names remain complete inside narrow Collection cards in both themes', async ({ page }) => {
@@ -188,13 +225,13 @@ test('long Cosplay garment names remain complete inside narrow Collection cards 
   }
 });
 
-for (const recipe of cosplay.looks) {
+for (const recipe of cosplay.looks.filter(look => !('hems' in look))) {
   test(`${recipe.outerId} onboarding preserves every allowed layer, photographic graphic and exact named export`, async ({ page }) => {
     test.setTimeout(90000);
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto('./'); await enter(page);
     const family = await openStyle(page, 'cosplay');
-    await expect(family.locator('.cosplay-choice')).toHaveCount(6);
+    await expect(family.locator('.cosplay-choice')).toHaveCount(cosplay.looks.length + standaloneCosplayLooks.length);
     await expect(family.locator('[data-gallery-tuck],[data-gallery-outer],[data-gallery-shirt]')).toHaveCount(0);
     await expect(family.locator('summary img')).toHaveAttribute('src', /cosplay-classic-omnitrix\.webp\?v=/);
     expect(await family.locator(`[data-cosplay-inner="${recipe.id}"] option`).evaluateAll(options => options.map(option => (option as HTMLOptionElement).value))).toEqual(recipe.innerIds);
@@ -238,7 +275,7 @@ for (const recipe of cosplay.looks) {
       await writeFile(`.local/garment-onboarding/cosplay/rendered/${key}.png`, Buffer.from(audit.png, 'base64'));
     }
     await page.getByRole('button', { name: 'Compare', exact: true }).click();
-    await expect(page.locator('#compare-left optgroup[label=Cosplay] option')).toHaveCount(34 + raimon.bottomIds.length + naruto.bottomIds.length);
+    await expect(page.locator('#compare-left optgroup[label=Cosplay] option')).toHaveCount(cosplayCombinationCount);
     const boardKey = `${recipe.defaultInnerId}--${recipe.outerId}--${recipe.defaultBottomId}--untucked`;
     await page.locator('#compare-left').selectOption(boardKey);
     await expect(page.locator('#compare-left-copy h4')).toContainText(recipe.name);
@@ -307,7 +344,7 @@ test('green-cargo-joggers onboarding preserves phone Classic rating, Saved and t
     topId: 'black-henley', outerId: 'ben-ten-classic-half-sleeve', bottomId: 'green-cargo-joggers',
   }));
   expect(handoff.outfitChoices.filter((look: { outfit: { bottomId: string } }) => look.outfit.bottomId === 'green-cargo-joggers')).toHaveLength(1);
-  expect(handoff.imageCoverage.combinations.filter((look: { cosplayId: string | null }) => look.cosplayId)).toHaveLength(34 + raimon.bottomIds.length + naruto.bottomIds.length);
+  expect(handoff.imageCoverage.combinations.filter((look: { cosplayId: string | null }) => look.cosplayId)).toHaveLength(cosplayVariantCount);
   await page.keyboard.press('Escape');
   await bounds(page);
 });

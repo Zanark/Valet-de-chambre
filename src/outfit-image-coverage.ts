@@ -3,7 +3,7 @@ import brandEdition from './editorial-brand.json' with { type: 'json' };
 import { editorialPath, editorialRevision } from './editorial-assets';
 import { fashionDirections, fashionOutfit } from './fashion';
 import { garmentImageName } from './garment-art';
-import { cosplayCombinations, isCosplayOutfit } from './wardrobe';
+import { cosplayCombinations, isCosplayOutfit, outfitEditorialTitle } from './wardrobe';
 import { cosplayGarmentIds, cosplayLookFor } from './cosplay-data';
 import { standaloneCosplayFor } from './standalone-cosplay';
 import { getGarment, hasOutfitArtwork, hoodieCombinations, hoodieTops, outfitCombinations, outfitCoverImage, outfitGarmentIds, outfitImage, outfitKey, outfitTuck, outfitUsesReference, shacketCombinations, sweatshirtCombinations, sweatshirtTops, wardrobe, type Outfit } from './wardrobe';
@@ -38,16 +38,16 @@ export function outfitImageCoverage() {
     const construction: { outerId?: string; styling?: string } = standalone
       ? { styling: standalone.styling }
       : match && isCosplayOutfit(match.outfit)
-      ? { outerId: garmentIds[1]!, styling: 'Full-sleeve inner beneath the named half-sleeve cosplay outer; untucked only' }
+      ? { outerId: garmentIds[1]!, styling: `Full-sleeve inner beneath the named half-sleeve cosplay outer; ${hem}` }
       : garmentIds.length === 3 && getGarment(garmentIds[1]!).model === 'shacket'
       ? { outerId: garmentIds[1]!, styling: 'Inner tucked / outer open, untucked' } : {};
     return {
       key,
       cosplayId: cosplay?.id ?? null,
-      name: cosplay?.name ?? null,
+      name: cosplay?.id === 'spider-man' && match ? outfitEditorialTitle(match.outfit) : cosplay?.name ?? null,
       garmentIds,
       garments: garmentIds.map(id => ({ id, name: getGarment(id).name })),
-      mode: garmentIds.length === 3 ? 'layered' : getGarment(garmentIds[0]!).model === 'jacket' ? 'jacket' : getGarment(garmentIds[0]!).model === 'sweatshirt' ? 'sweatshirt' : getGarment(garmentIds[0]!).model === 'hoodie' ? 'hoodie'
+      mode: garmentIds.length === 3 ? 'layered' : getGarment(garmentIds[0]!).model === 'stitched-top' ? 'stitched-top' : getGarment(garmentIds[0]!).model === 'jacket' ? 'jacket' : getGarment(garmentIds[0]!).model === 'sweatshirt' ? 'sweatshirt' : getGarment(garmentIds[0]!).model === 'hoodie' ? 'hoodie'
         : getGarment(garmentIds[0]!).model === 'short-sleeve' ? 'short' : 'long',
       hem,
       layerOrder: garmentIds.slice(0, -1),
@@ -81,7 +81,7 @@ export function outfitImageCoverage() {
     ...shacketCombinations().map(outfit => entry(outfitGarmentIds(outfit), null)),
     ...hoodieCombinations().map(outfit => entry(outfitGarmentIds(outfit), 'untucked')),
     ...sweatshirtCombinations().map(outfit => entry(outfitGarmentIds(outfit), 'untucked')),
-    ...cosplayCombinations().map(outfit => entry(outfitGarmentIds(outfit), 'untucked')),
+    ...cosplayCombinations().map(outfit => entry(outfitGarmentIds(outfit), outfitTuck(outfit))),
   ];
   const covered = combinations.filter(item => item.images !== null);
   const availablePhotos = new Set(covered.map(item => item.images!.clean.repositoryPath)).size;

@@ -37,6 +37,16 @@
       "defaultBottomId": "deep-charcoal-cargos",
       "innerIds": ["black-henley", "charcoal-tee", "charcoal-ribbed", "red-tee", "maroon-henley"],
       "bottomIds": ["black-cargos", "black-cargo-joggers", "brown-cargo-joggers", "deep-charcoal-cargos"]
+    },
+    {
+      "id": "spider-man",
+      "name": "Spider-Man / Leap of Faith",
+      "outerId": "spider-man-half-sleeve",
+      "defaultInnerId": "black-henley",
+      "defaultBottomId": "black-cargo-joggers",
+      "innerIds": ["black-henley", "red-tee", "charcoal-tee", "charcoal-ribbed"],
+      "bottomIds": ["black-cargos", "black-cargo-joggers", "brown-cargo-joggers"],
+      "hems": ["untucked", "tucked"]
     }
   ]
 }
