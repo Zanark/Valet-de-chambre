@@ -15,7 +15,7 @@ import { spendingView } from './spending-ui';
 import checkedOvershirts from './checked-overshirts.json' with { type: 'json' };
 
 const escape = (v: string): string => v.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
-const tabs = { daily: 'For you', combinations: 'Unrated outfits', diary: 'Your rotation', board: 'Outfit board', inspiration: 'Your taste', capsule: 'Small wardrobe', purchase: 'Wardrobe insights', inventory: 'Inventory', colour: 'Colour guide', spending: 'Spending' };
+const tabs = { daily: 'For you', pairings: 'Pairings', combinations: 'Unrated outfits', diary: 'Your rotation', board: 'Outfit board', inspiration: 'Your taste', capsule: 'Small wardrobe', purchase: 'Wardrobe insights', inventory: 'Inventory', colour: 'Colour guide', spending: 'Spending' };
 const checkedFacts: Record<string, { fit: string; feel: string }> = checkedOvershirts;
 type Tab = keyof typeof tabs;
 const field = (data: FormData, name: string): string => String(data.get(name) ?? '').trim();
@@ -50,7 +50,8 @@ export class WardrobeTools {
   private spendingFocusTags = false;
 
   constructor(private root: HTMLElement, private current: () => Outfit,
-    private choose: (look: Outfit) => void, private changed: () => void) {
+    private choose: (look: Outfit) => void, private changed: () => void,
+    private pairings: { element: HTMLElement; refresh: () => void }) {
     root.classList.add('automatic-tools');
     root.addEventListener('click', event => {
       const target = (event.target as HTMLElement).closest<HTMLButtonElement>('button');
@@ -171,6 +172,7 @@ export class WardrobeTools {
     return result;
   }
   refresh(): void { if (this.ready) this.render(); }
+  openPairings(): void { this.tab = 'pairings'; this.render(); }
   rankRecommendations(looks: Recommendation[]): Recommendation[] {
     if (!this.ready) return looks;
     if (!this.ratingsReadable) return [];
@@ -192,7 +194,9 @@ export class WardrobeTools {
       ? document.activeElement : undefined;
     this.busy = true; this.error = ''; this.message = '';
     this.root.setAttribute('aria-busy', 'true');
-    this.root.querySelectorAll('button').forEach(button => { button.disabled = true; });
+    this.root.querySelectorAll('button').forEach(button => {
+      if (!this.pairings.element.contains(button)) button.disabled = true;
+    });
     try { await task(); }
     catch (error) {
       console.warn('Private wardrobe action failed.', error);
@@ -278,6 +282,7 @@ export class WardrobeTools {
       ${pages > 1 ? `<nav class="tool-pages" aria-label="Outfit suggestion pages">${this.page ? action('previous-page', 'Previous looks') : ''}<span>Page ${this.page + 1} of ${pages}</span>${this.page + 1 < pages ? action('next-page', 'More looks') : ''}</nav>` : ''}`;
   }
   private view(): string {
+    if (this.tab === 'pairings') return '';
     if (this.tab === 'inventory') return `${this.intro('Your garment inventory.', 'Construction, fabric and size notes for the clothes you own. Collection stays focused on garment images and names; these descriptions are not measured fit or calibrated colour.')}
       <section class="tool-card-grid" aria-label="Owned garment inventory">${wardrobe.map(item => {
         const checked = checkedFacts[item.id];
@@ -350,9 +355,10 @@ export class WardrobeTools {
       <div class="tool-picker"><select id="tool-picker" aria-label="Wardrobe tool">${Object.entries(tabs).map(([id, label]) => `<option value="${id}" ${id === this.tab ? 'selected' : ''}>${label}</option>`).join('')}</select><button type="button" data-open-backup>Backup &amp; restore</button></div>
       <p class="notice" role="status" ${this.notice ? '' : 'hidden'}>${escape(this.notice)}</p><p class="tool-error" role="alert" ${this.error ? '' : 'hidden'}>${escape(this.error)}</p><p class="tool-message" role="status" ${this.message ? '' : 'hidden'}>${escape(this.message)}</p>
       <div class="tool-content" id="tool-${this.tab}" tabindex="0" role="region" aria-label="${tabs[this.tab]} workspace"><div class="tool-body">${this.ready ? this.view() : '<p role="status">Opening your private wardrobe tools...</p>'}${this.ready ? this.maintenance() : ''}</div></div>`;
-    for (const piece of this.root.querySelectorAll<HTMLElement>('[data-board-piece]')) {
-      if (!this.photoFor(piece.dataset.boardPiece!)) piece.querySelector('.board-piece-photo')!.classList.add('garment-product');
-    }
+    // Keep the original controls and pager alive across tool changes.
+    this.pairings.element.hidden = this.tab !== 'pairings' || !this.ready;
+    this.root.querySelector('.tool-body')!.prepend(this.pairings.element);
+    if (!this.pairings.element.hidden) this.pairings.refresh();
     renderOutfitTemplates(this.root);
     for (const draft of drafts) for (const saved of draft.fields) {
       const input = this.root.querySelector<HTMLInputElement | HTMLSelectElement>(`#${CSS.escape(draft.id)} [name="${CSS.escape(saved.name)}"]`);

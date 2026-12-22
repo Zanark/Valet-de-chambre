@@ -1,5 +1,5 @@
 import { expect, test, type Locator, type Page } from '@playwright/test';
-import { bounds, choosePieces, click, enter, openOptions, openStyle, screen, setTheme } from './viewport-helpers';
+import { bounds, choosePieces, click, enter, openOptions, openPanel, openStyle, screen, setTheme } from './viewport-helpers';
 
 async function surface(page: Page) {
   return page.evaluate(() => {
@@ -382,14 +382,14 @@ test('garment transparency fades only the grainy backing, keeps white cloth opaq
   expect(pixels.corner[3]).toBe(0);
   expect(pixels.cloth[3]).toBe(255);
   expect(Math.min(...pixels.cloth.slice(0, 3))).toBeGreaterThan(180);
-  for (const [theme, value] of [['light', 100], ['dark', 50], ['dark', 0]] as const) {
+  for (const [theme, value] of [['light', 200], ['dark', 100], ['dark', 0]] as const) {
     await setTheme(page, theme);
     await openOptions(page);
     const slider = page.getByRole('slider', { name: 'Garment background transparency' });
     await slider.focus();
     await page.keyboard.press('Home');
-    if (value === 100) await page.keyboard.press('End');
-    if (value === 50) for (let i = 0; i < 50; i++) await page.keyboard.press('ArrowRight');
+    if (value === 200) await page.keyboard.press('End');
+    if (value === 100) for (let i = 0; i < 100; i++) await page.keyboard.press('ArrowRight');
     await expect(slider).toHaveValue(String(value));
     const styles = await page.locator('[data-garment=white-tee] .garment-product').evaluate(node => ({
       backing: getComputedStyle(node, '::before').opacity,
@@ -398,7 +398,7 @@ test('garment transparency fades only the grainy backing, keeps white cloth opaq
       image: getComputedStyle(node.querySelector('img')!).opacity,
       frame: getComputedStyle(node).opacity,
     }));
-    expect(Number(styles.backing)).toBeCloseTo(1 - value / 100);
+    expect(Number(styles.backing)).toBeCloseTo(1 - value / 200);
     expect(styles.grain).toContain('/editorial/grain.png');
     expect(styles.animation).toBe('none');
     expect(styles.image).toBe('1'); expect(styles.frame).toBe('1');
@@ -423,7 +423,7 @@ test('backing settings report blocked persistence rather than pretending the cho
   await page.goto('./'); await enter(page); await openOptions(page);
   const slider = page.getByRole('slider', { name: 'Garment background transparency' });
   await slider.focus(); await page.keyboard.press('End');
-  await expect(slider).toHaveValue('100');
+  await expect(slider).toHaveValue('200');
   await expect(page.locator('#storage-notice')).toBeVisible();
   await expect(page.locator('#storage-notice')).toContainText('Changes work for this visit only');
 });
@@ -479,12 +479,12 @@ test('clear garment corners show the viewport wallpaper through opaque cards whi
     for (const viewport of [{ width: 1440, height: 1100 }, { width: 390, height: 844 }]) {
       await page.setViewportSize(viewport);
       await frame.scrollIntoViewIfNeeded();
-      await transparency(100);
+      await transparency(200);
       const { points, clear } = await clearCorners(frame);
       const label = page.locator('#garments .garment-info');
       await expect(label).toBeVisible(); await expect(label).toHaveCSS('opacity', '1');
       await transparency(0); const solid = await pixels(points);
-      await transparency(50); const middle = await pixels(points);
+      await transparency(100); const middle = await pixels(points);
       for (let channel = 0; channel < 3; channel++) {
         expect(solid[0]![channel]!).toBeGreaterThan(240);
         expect(Math.abs(middle[0]![channel]! - (solid[0]![channel]! + clear[0]![channel]!) / 2)).toBeLessThanOrEqual(3);
@@ -494,13 +494,13 @@ test('clear garment corners show the viewport wallpaper through opaque cards whi
       await bounds(page);
     }
   }
-  await transparency(100);
+  await transparency(200);
   await choosePieces(page, 'white-tee', 'black-cargos');
   await clearCorners(page.locator('#selected-look .garment-product').first());
   await page.locator('.panel-tabs [data-panel=wardrobe]').click();
   await clearCorners(page.locator('#garments .garment-product').last());
   await page.locator('.topbar [data-nav=tools]').click();
-  await clearCorners(page.locator('#tools-view .garment-product').first());
+  await clearCorners(page.locator('#tools-view .outfit-board .board-piece-photo').first());
   await page.locator('.topbar [data-nav=studio]').click();
   await page.locator('.panel-tabs [data-panel=wardrobe]').click();
   await page.emulateMedia({ reducedMotion: 'no-preference' });
@@ -642,7 +642,7 @@ test('left panels stay sharp, preview stays rounded and scrollbar-free galleries
   for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 }, { width: 844, height: 390 }]) {
     await page.setViewportSize(viewport);
     for (const [panel, selector] of [['wardrobe', '.wardrobe'], ['combinations', '.combinations'], ['stylist', '.stylist']]) {
-      await page.locator(`.panel-tabs [data-panel=${panel}]`).click();
+      await openPanel(page, panel);
       const radii = await page.locator(selector!).evaluate(node => {
         const style = getComputedStyle(node);
         return [style.borderTopLeftRadius, style.borderTopRightRadius, style.borderBottomLeftRadius, style.borderBottomRightRadius];
@@ -652,7 +652,7 @@ test('left panels stay sharp, preview stays rounded and scrollbar-free galleries
     }
     expect(await page.locator('.outfit-desk').evaluate(node => getComputedStyle(node).borderRadius)).toBe('16px');
     for (const [panel, selector] of [['wardrobe', '#garments'], ['combinations', '#combination-pages']]) {
-      await page.locator(`.panel-tabs [data-panel=${panel}]`).click();
+      await openPanel(page, panel);
       const gallery = page.locator(selector!);
       expect(await gallery.evaluate(node => ({
         hidden: getComputedStyle(node).scrollbarWidth,

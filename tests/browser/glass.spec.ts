@@ -2,7 +2,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { fashionDirections } from '../../src/fashion';
 import { wardrobe } from '../../src/wardrobe';
 import jpeg from 'jpeg-js';
-import { bounds, choosePieces, click, enter, openOptions, screen, setTheme } from './viewport-helpers';
+import { bounds, choosePieces, click, enter, openOptions, openPanel, screen, setTheme } from './viewport-helpers';
 
 async function material(page: Page) {
   return page.locator('.wardrobe').evaluate(element => {
@@ -508,7 +508,7 @@ test('glass preserves responsive galleries, photo clarity and frosted keyboard-a
       await setTheme(page, theme);
       await page.locator('.tabs [data-nav=studio]').click();
       for (const panel of ['wardrobe', 'combinations', 'stylist']) {
-        await page.locator(`.panel-tabs [data-panel=${panel}]`).click(); await bounds(page);
+        await openPanel(page, panel); await bounds(page);
       }
       await click(page, page.locator('#look-rating button.personal-rating'));
       const dialog = page.locator('#personal-rating-dialog');

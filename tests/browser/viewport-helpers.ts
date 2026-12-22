@@ -13,13 +13,24 @@ export async function setTheme(page: Page, theme: 'light' | 'dark'): Promise<voi
   await expect(page.locator('.palette-veil')).toHaveCount(0);
 }
 
+export async function openPanel(page: Page, panel: string): Promise<void> {
+  if (panel === 'stylist') {
+    await page.locator('.tabs [data-nav=tools]').click();
+    await expect(page.locator('#tools-view')).toHaveAttribute('aria-busy', 'false');
+    await tool(page, 'pairings');
+  } else {
+    await page.locator('.tabs [data-nav=studio]').click();
+    await page.locator(`.panel-tabs [data-panel="${panel}"]`).click();
+  }
+}
+
 export async function screen(page: Page, locator: Locator): Promise<Locator> {
   await locator.waitFor({ state: 'attached' });
   const panel = await locator.evaluate(element =>
     element.closest('.wardrobe') ? 'wardrobe' : element.closest('.combinations') ? 'combinations' : element.closest('.stylist') ? 'stylist'
       : element.closest('.outfit-desk') ? 'preview' : undefined);
   if (panel && !await locator.evaluate(element => element.closest('section,aside')?.checkVisibility())) {
-    await page.locator(`.panel-tabs button[data-panel="${panel}"]`).click();
+    await openPanel(page, panel);
   }
   const family = await locator.evaluate(element => {
     const details = element.closest<HTMLDetailsElement>('details.style-family');

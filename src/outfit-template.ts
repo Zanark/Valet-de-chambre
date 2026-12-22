@@ -10,7 +10,8 @@ import { cosplayLookFor } from './cosplay-data';
 import { standaloneCosplayFor } from './standalone-cosplay';
 import { cosplayHems } from './cosplay-hems';
 
-type PhotoBase = { family: string; photo: string; sha256: string; masks: { top?: string; outer?: string; bottom?: string }; fixedPhotograph?: boolean; smoothHenleyTopMask?: string; limits: string };
+type PhotoBase = { family: string; photo: string; sha256: string; masks: { top?: string; outer?: string; bottom?: string }; fixedPhotograph?: boolean; smoothHenleyTopMask?: string; limits: string;
+  crop?: { x: number; y: number; width: number; height: number; sourceWidth: number; sourceHeight: number } };
 type PreparedBase = { pixels: ImageData; masks: { role: 'top' | 'outer' | 'bottom'; pixels: Uint8ClampedArray; reference: number }[] };
 const templates: Record<string, PhotoBase> = registeredTemplates;
 const variants = new Map(outfitCatalogue().flatMap(group => group.variants.map(variant => [variant.key, variant] as const)));
@@ -80,24 +81,25 @@ export function outfitQuickLook(recipe: OutfitVariant): string {
 
 export function outfitTemplate(recipe: OutfitVariant): string {
   const base = photoTemplateFor(recipe);
+  const { width, height } = base.crop ?? { width: 600, height: 800 };
   return `<span class="outfit-template" data-template-key="${recipe.key}" data-template-family="${base.family}" data-template-photo="${base.photo}">
-    <canvas width="600" height="800" role="img" aria-label="${base.fixedPhotograph ? 'Unchanged shared photograph' : 'Recoloured photographic template'}: ${recipe.garments.map(garment => garment.name).join(' + ')}. Reused fictional model, approximate colours and base fabric, not exact fit." aria-description="${base.limits.replace(/&/g, '&amp;').replace(/"/g, '&quot;')}">Photographic outfit preview.</canvas>
+    <canvas width="${width}" height="${height}" role="img" aria-label="${base.fixedPhotograph ? 'Unchanged shared photograph' : 'Recoloured photographic template'}: ${recipe.garments.map(garment => garment.name).join(' + ')}. Reused fictional model, approximate colours and base fabric, not exact fit." aria-description="${base.limits.replace(/&/g, '&amp;').replace(/"/g, '&quot;')}">Photographic outfit preview.</canvas>
     <span class="template-error" role="status" hidden>Photographic preview unavailable. The garment photographs and names remain available.</span>
   </span>`;
 }
 
-async function pixels(path: string): Promise<ImageData> {
+async function pixels(path: string, width: number, height: number): Promise<ImageData> {
   const image = new Image();
   image.crossOrigin = 'anonymous';
   image.src = `${import.meta.env.BASE_URL}${path}`;
   await image.decode();
-  if (image.naturalWidth !== 600 || image.naturalHeight !== 800) throw new Error('Photographic template dimensions do not match its masks.');
+  if (image.naturalWidth !== width || image.naturalHeight !== height) throw new Error('Photographic template dimensions do not match its masks.');
   const canvas = document.createElement('canvas');
-  canvas.width = 600; canvas.height = 800;
+  canvas.width = width; canvas.height = height;
   const context = canvas.getContext('2d');
   if (!context) throw new Error('Canvas 2D is unavailable.');
   context.drawImage(image, 0, 0);
-  return context.getImageData(0, 0, 600, 800);
+  return context.getImageData(0, 0, width, height);
 }
 
 const luminance = (data: Uint8ClampedArray, offset: number): number =>
@@ -107,10 +109,11 @@ async function prepare(base: PhotoBase): Promise<PreparedBase> {
   if (base.fixedPhotograph ? Object.keys(base.masks).length !== 0 : !base.masks.bottom) {
     throw new Error('Fixed photographs require no recolouring masks; colour templates require a bottom mask.');
   }
-  const photo = await pixels(base.photo);
+  const { width, height } = base.crop ?? { width: 600, height: 800 };
+  const photo = await pixels(base.photo, width, height);
   const roles = ['top', 'outer', 'bottom'] as const;
   const masks = await Promise.all(roles.filter(role => base.masks[role]).map(async role => {
-    const mask = await pixels(base.masks[role]!);
+    const mask = await pixels(base.masks[role]!, width, height);
     const exposure: number[] = [];
     for (let offset = 0; offset < mask.data.length; offset += 4) if (mask.data[offset] > 128) exposure.push(luminance(photo.data, offset));
     exposure.sort((a, b) => a - b);
@@ -123,7 +126,7 @@ async function prepare(base: PhotoBase): Promise<PreparedBase> {
 
 async function draw(canvas: HTMLCanvasElement, recipe: OutfitVariant): Promise<void> {
   const base = photoTemplateFor(recipe);
-  const cacheKey = `${base.photo}|${base.masks.top ?? ''}|${base.masks.outer ?? ''}`;
+  const cacheKey = `${base.photo}|${base.masks.top ?? ''}|${base.masks.outer ?? ''}|${base.masks.bottom ?? ''}`;
   let prepared = bases.get(cacheKey);
   if (!prepared) {
     prepared = prepare(base);
@@ -132,7 +135,8 @@ async function draw(canvas: HTMLCanvasElement, recipe: OutfitVariant): Promise<v
   }
   const source = await prepared;
   if (!canvas.isConnected) return;
-  const output = new ImageData(new Uint8ClampedArray(source.pixels.data), 600, 800);
+  const { width, height } = source.pixels;
+  const output = new ImageData(new Uint8ClampedArray(source.pixels.data), width, height);
   for (const mask of source.masks) {
     const id = recipe.garmentIds[mask.role === 'bottom' ? recipe.garmentIds.length - 1 : mask.role === 'outer' ? 1 : 0];
     const colour = getGarment(id).color;
@@ -140,7 +144,9 @@ async function draw(canvas: HTMLCanvasElement, recipe: OutfitVariant): Promise<v
     for (let offset = 0; offset < output.data.length; offset += 4) {
       const weight = mask.pixels[offset] / 255;
       if (!weight) continue;
-      const pattern = mask.role === 'outer' ? checkedColour(id, (offset / 4) % 600, Math.floor(offset / 2400)) : undefined;
+      // Keep checks anchored to their original source coordinates after a crop.
+      const pattern = mask.role === 'outer' ? checkedColour(id, (offset / 4) % width + (base.crop?.x ?? 0),
+        Math.floor(offset / (width * 4)) + (base.crop?.y ?? 0)) : undefined;
       const pixelTarget = pattern
         ? [1, 3, 5].map(index => linear(parseInt(pattern.slice(index, index + 2), 16) / 255) * .68) : target;
       const shading = (luminance(source.pixels.data, offset) / mask.reference) ** .7;

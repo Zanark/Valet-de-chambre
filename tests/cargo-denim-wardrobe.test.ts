@@ -58,7 +58,7 @@ describe.skipIf(!entry)('owned dark indigo cargo denim', () => {
         ? /cosplay-templates\/yuji-itadori\.webp$/ : variant.cosplayId === 'goenji-shuuya'
         ? /cosplay-templates\/goenji-shuuya\.webp$/ : variant.mode === 'sweatshirt'
         ? /sweatshirt-templates\/(?:oversized|relaxed)-cargo-denim\.webp$/
-        : /(?:black-cargos|shacket-cargo)\.webp$/);
+        : /(?:black-cargos|shacket-cargo-central-v1)\.webp$/);
       expect(variant.images).toBeNull();
     }
     const style = fashionDirections.find(style => style.id === 'grunge')!;

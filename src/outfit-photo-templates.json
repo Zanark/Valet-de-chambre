@@ -165,45 +165,77 @@
   },
   "shacket-corduroy-jeans": {
     "family": "shacket-corduroy",
-    "photo": "editorial/template-photos/shacket-jeans.webp",
-    "sha256": "9422ecb55395175a46bfd13eb32e75ce44985abacdc2b579888d6ed6523ee0e0",
+    "photo": "editorial/template-photos/shacket-jeans-central-v1.webp",
+    "sha256": "87a72a1bd02f82c7b70c26170f2c3f490a29dc6008a3e9c562aa43d7c996ae6c",
     "masks": {
-      "top": "editorial/template-masks/shacket-jeans-top.png",
-      "outer": "editorial/template-masks/shacket-checks-jeans-outer.png",
-      "bottom": "editorial/template-masks/shacket-jeans-bottom.png"
+      "top": "editorial/template-masks/shacket-jeans-top-central-v1.png",
+      "outer": "editorial/template-masks/shacket-checks-jeans-outer-central-v1.png",
+      "bottom": "editorial/template-masks/shacket-jeans-bottom-central-v1.png"
     },
-    "limits": "Deep-black corduroy colour variant of the reused navy autumn photograph. Owner confirms deep black, corduroy and oversized shacket only; spread collar, full sleeves, two flapped chest pockets, buttons and straight hem are retained preview construction, not independently confirmed garment details. Garment-only masks recolour outer, tucked smooth inner and trousers while retaining wales, shading and every unmasked pixel. Colour, pocket construction, lengths and layer clearance are approximate; no personal fit or new dedicated editorial."
+    "limits": "Deep-black corduroy colour variant of the reused navy autumn photograph. Owner confirms deep black, corduroy and oversized shacket only; spread collar, full sleeves, two flapped chest pockets, buttons and straight hem are retained preview construction, not independently confirmed garment details. Garment-only masks recolour outer, tucked smooth inner and trousers while retaining wales, shading and every unmasked pixel. Colour, pocket construction, lengths and layer clearance are approximate; no personal fit or new dedicated editorial. Reflected side strips removed; retained head, shoes and pixels are unchanged.",
+    "crop": {
+      "x": 33,
+      "y": 0,
+      "width": 534,
+      "height": 800,
+      "sourceWidth": 600,
+      "sourceHeight": 800
+    }
   },
   "shacket-corduroy-cargo": {
     "family": "shacket-corduroy",
-    "photo": "editorial/template-photos/shacket-cargo.webp",
-    "sha256": "4e70a9f48ebf55560ad76fb298d3b8da5202bfa5c4d8109fab7b55bfff07b5ed",
+    "photo": "editorial/template-photos/shacket-cargo-central-v1.webp",
+    "sha256": "92b675d0f9c98d810ed5e66c1d2a7b11b5fabe63b955b8be557e9a19bfe4cb57",
     "masks": {
-      "top": "editorial/template-masks/shacket-cargo-top.png",
-      "outer": "editorial/template-masks/shacket-checks-cargo-outer.png",
-      "bottom": "editorial/template-masks/shacket-cargo-bottom.png"
+      "top": "editorial/template-masks/shacket-cargo-top-central-v1.png",
+      "outer": "editorial/template-masks/shacket-checks-cargo-outer-central-v1.png",
+      "bottom": "editorial/template-masks/shacket-cargo-bottom-central-v1.png"
     },
-    "limits": "Deep-black corduroy colour variant of the reused navy autumn photograph. Owner confirms deep black, corduroy and oversized shacket only; spread collar, full sleeves, two flapped chest pockets, buttons and straight hem are retained preview construction, not independently confirmed garment details. Garment-only masks recolour outer, tucked smooth inner and trousers while retaining wales, shading and every unmasked pixel. Colour, pocket construction, lengths and layer clearance are approximate; no personal fit or new dedicated editorial."
+    "limits": "Deep-black corduroy colour variant of the reused navy autumn photograph. Owner confirms deep black, corduroy and oversized shacket only; spread collar, full sleeves, two flapped chest pockets, buttons and straight hem are retained preview construction, not independently confirmed garment details. Garment-only masks recolour outer, tucked smooth inner and trousers while retaining wales, shading and every unmasked pixel. Colour, pocket construction, lengths and layer clearance are approximate; no personal fit or new dedicated editorial. Reflected side strips removed; retained head, shoes and pixels are unchanged.",
+    "crop": {
+      "x": 33,
+      "y": 0,
+      "width": 534,
+      "height": 800,
+      "sourceWidth": 600,
+      "sourceHeight": 800
+    }
   },
   "shacket-jeans": {
     "family": "shacket",
-    "photo": "editorial/template-photos/shacket-jeans.webp",
-    "sha256": "9422ecb55395175a46bfd13eb32e75ce44985abacdc2b579888d6ed6523ee0e0",
+    "photo": "editorial/template-photos/shacket-jeans-central-v1.webp",
+    "sha256": "87a72a1bd02f82c7b70c26170f2c3f490a29dc6008a3e9c562aa43d7c996ae6c",
     "masks": {
-      "top": "editorial/template-masks/shacket-jeans-top.png",
-      "bottom": "editorial/template-masks/shacket-jeans-bottom.png"
+      "top": "editorial/template-masks/shacket-jeans-top-central-v1.png",
+      "bottom": "editorial/template-masks/shacket-jeans-bottom-central-v1.png"
     },
-    "limits": "New reusable fictional-adult autumn park coffee style photograph. Open navy corduroy outer remains unmasked; only smooth tucked inner centre and trousers are recoloured. Corduroy, pose, face, coffee and park are retained. The oversized cut, garment lengths, cargo/denim construction, colour and layer clearance are approximate, not personal fit or a dedicated exact-outfit editorial. Side background is reflected to preserve the complete head and shoes in the3:4 preview."
+    "limits": "New reusable fictional-adult autumn park coffee style photograph. Open navy corduroy outer remains unmasked; only smooth tucked inner centre and trousers are recoloured. Corduroy, pose, face, coffee and park are retained. The oversized cut, garment lengths, cargo/denim construction, colour and layer clearance are approximate, not personal fit or a dedicated exact-outfit editorial. Reflected side strips removed; retained head, shoes and pixels are unchanged.",
+    "crop": {
+      "x": 33,
+      "y": 0,
+      "width": 534,
+      "height": 800,
+      "sourceWidth": 600,
+      "sourceHeight": 800
+    }
   },
   "shacket-cargo": {
     "family": "shacket",
-    "photo": "editorial/template-photos/shacket-cargo.webp",
-    "sha256": "4e70a9f48ebf55560ad76fb298d3b8da5202bfa5c4d8109fab7b55bfff07b5ed",
+    "photo": "editorial/template-photos/shacket-cargo-central-v1.webp",
+    "sha256": "92b675d0f9c98d810ed5e66c1d2a7b11b5fabe63b955b8be557e9a19bfe4cb57",
     "masks": {
-      "top": "editorial/template-masks/shacket-cargo-top.png",
-      "bottom": "editorial/template-masks/shacket-cargo-bottom.png"
+      "top": "editorial/template-masks/shacket-cargo-top-central-v1.png",
+      "bottom": "editorial/template-masks/shacket-cargo-bottom-central-v1.png"
     },
-    "limits": "New reusable fictional-adult autumn park coffee style photograph. Open navy corduroy outer remains unmasked; only smooth tucked inner centre and trousers are recoloured. Corduroy, pose, face, coffee and park are retained. The oversized cut, garment lengths, cargo/denim construction, colour and layer clearance are approximate, not personal fit or a dedicated exact-outfit editorial. Side background is reflected to preserve the complete head and shoes in the3:4 preview."
+    "limits": "New reusable fictional-adult autumn park coffee style photograph. Open navy corduroy outer remains unmasked; only smooth tucked inner centre and trousers are recoloured. Corduroy, pose, face, coffee and park are retained. The oversized cut, garment lengths, cargo/denim construction, colour and layer clearance are approximate, not personal fit or a dedicated exact-outfit editorial. Reflected side strips removed; retained head, shoes and pixels are unchanged.",
+    "crop": {
+      "x": 33,
+      "y": 0,
+      "width": 534,
+      "height": 800,
+      "sourceWidth": 600,
+      "sourceHeight": 800
+    }
   },
   "hoodie-untucked-cargo-jogger": {
     "family": "hoodie-untucked",
@@ -217,47 +249,79 @@
   },
   "shacket-checks-jeans": {
     "family": "shacket-checks",
-    "photo": "editorial/template-photos/shacket-jeans.webp",
-    "sha256": "9422ecb55395175a46bfd13eb32e75ce44985abacdc2b579888d6ed6523ee0e0",
+    "photo": "editorial/template-photos/shacket-jeans-central-v1.webp",
+    "sha256": "87a72a1bd02f82c7b70c26170f2c3f490a29dc6008a3e9c562aa43d7c996ae6c",
     "masks": {
-      "top": "editorial/template-masks/shacket-jeans-top.png",
-      "bottom": "editorial/template-masks/shacket-jeans-bottom.png",
-      "outer": "editorial/template-masks/shacket-checks-jeans-outer.png"
+      "top": "editorial/template-masks/shacket-jeans-top-central-v1.png",
+      "bottom": "editorial/template-masks/shacket-jeans-bottom-central-v1.png",
+      "outer": "editorial/template-masks/shacket-checks-jeans-outer-central-v1.png"
     },
-    "limits": "Reused navy corduroy autumn photograph. Source-specific garment mask interprets checked palettes while retaining photographic folds, corduroy texture, two base chest pockets, oversized cut and pose. Check scale, alignment, pocket construction, cotton weave and regular-fit clearance are NOT reproduced. Inner tucked, outer open and untucked. Complete face, hands, shoes and all unmasked pixels remain unchanged. Actual garment-only products and owner facts are separate. A reused preview, not a new dedicated editorial or personal fit."
+    "limits": "Reused navy corduroy autumn photograph. Source-specific garment mask interprets checked palettes while retaining photographic folds, corduroy texture, two base chest pockets, oversized cut and pose. Check scale, alignment, pocket construction, cotton weave and regular-fit clearance are NOT reproduced. Inner tucked, outer open and untucked. Complete face, hands, shoes and all unmasked pixels remain unchanged. Actual garment-only products and owner facts are separate. A reused preview, not a new dedicated editorial or personal fit. Reflected side strips removed; retained head, shoes and pixels are unchanged.",
+    "crop": {
+      "x": 33,
+      "y": 0,
+      "width": 534,
+      "height": 800,
+      "sourceWidth": 600,
+      "sourceHeight": 800
+    }
   },
   "shacket-denim-jeans": {
     "family": "shacket-denim",
-    "photo": "editorial/template-photos/shacket-jeans.webp",
-    "sha256": "9422ecb55395175a46bfd13eb32e75ce44985abacdc2b579888d6ed6523ee0e0",
+    "photo": "editorial/template-photos/shacket-jeans-central-v1.webp",
+    "sha256": "87a72a1bd02f82c7b70c26170f2c3f490a29dc6008a3e9c562aa43d7c996ae6c",
     "masks": {
-      "top": "editorial/template-masks/shacket-jeans-top.png",
-      "outer": "editorial/template-masks/shacket-checks-jeans-outer.png",
-      "bottom": "editorial/template-masks/shacket-jeans-bottom.png"
+      "top": "editorial/template-masks/shacket-jeans-top-central-v1.png",
+      "outer": "editorial/template-masks/shacket-checks-jeans-outer-central-v1.png",
+      "bottom": "editorial/template-masks/shacket-jeans-bottom-central-v1.png"
     },
-    "limits": "Blue denim-colour interpretation using the existing source-specific outer mask. Original corduroy weave, two chest pockets, buttons, oversized cut and coffee pose remain: this does NOT reconstruct denim twill, contrast stitching, the actual chest/opposite-lower pocket layout or personal fit. Inner tucked; outer open and untucked. All unmasked pixels and alpha remain unchanged. The separate garment-only reference shows the observed denim-look construction. Reused style preview, not a new dedicated editorial."
+    "limits": "Blue denim-colour interpretation using the existing source-specific outer mask. Original corduroy weave, two chest pockets, buttons, oversized cut and coffee pose remain: this does NOT reconstruct denim twill, contrast stitching, the actual chest/opposite-lower pocket layout or personal fit. Inner tucked; outer open and untucked. All unmasked pixels and alpha remain unchanged. The separate garment-only reference shows the observed denim-look construction. Reused style preview, not a new dedicated editorial. Reflected side strips removed; retained head, shoes and pixels are unchanged.",
+    "crop": {
+      "x": 33,
+      "y": 0,
+      "width": 534,
+      "height": 800,
+      "sourceWidth": 600,
+      "sourceHeight": 800
+    }
   },
   "shacket-denim-cargo": {
     "family": "shacket-denim",
-    "photo": "editorial/template-photos/shacket-cargo.webp",
-    "sha256": "4e70a9f48ebf55560ad76fb298d3b8da5202bfa5c4d8109fab7b55bfff07b5ed",
+    "photo": "editorial/template-photos/shacket-cargo-central-v1.webp",
+    "sha256": "92b675d0f9c98d810ed5e66c1d2a7b11b5fabe63b955b8be557e9a19bfe4cb57",
     "masks": {
-      "top": "editorial/template-masks/shacket-cargo-top.png",
-      "outer": "editorial/template-masks/shacket-checks-cargo-outer.png",
-      "bottom": "editorial/template-masks/shacket-cargo-bottom.png"
+      "top": "editorial/template-masks/shacket-cargo-top-central-v1.png",
+      "outer": "editorial/template-masks/shacket-checks-cargo-outer-central-v1.png",
+      "bottom": "editorial/template-masks/shacket-cargo-bottom-central-v1.png"
     },
-    "limits": "Blue denim-colour interpretation using the existing source-specific outer mask. Original corduroy weave, two chest pockets, buttons, oversized cut and coffee pose remain: this does NOT reconstruct denim twill, contrast stitching, the actual chest/opposite-lower pocket layout or personal fit. Inner tucked; outer open and untucked. All unmasked pixels and alpha remain unchanged. The separate garment-only reference shows the observed denim-look construction. Reused style preview, not a new dedicated editorial."
+    "limits": "Blue denim-colour interpretation using the existing source-specific outer mask. Original corduroy weave, two chest pockets, buttons, oversized cut and coffee pose remain: this does NOT reconstruct denim twill, contrast stitching, the actual chest/opposite-lower pocket layout or personal fit. Inner tucked; outer open and untucked. All unmasked pixels and alpha remain unchanged. The separate garment-only reference shows the observed denim-look construction. Reused style preview, not a new dedicated editorial. Reflected side strips removed; retained head, shoes and pixels are unchanged.",
+    "crop": {
+      "x": 33,
+      "y": 0,
+      "width": 534,
+      "height": 800,
+      "sourceWidth": 600,
+      "sourceHeight": 800
+    }
   },
   "shacket-checks-cargo": {
     "family": "shacket-checks",
-    "photo": "editorial/template-photos/shacket-cargo.webp",
-    "sha256": "4e70a9f48ebf55560ad76fb298d3b8da5202bfa5c4d8109fab7b55bfff07b5ed",
+    "photo": "editorial/template-photos/shacket-cargo-central-v1.webp",
+    "sha256": "92b675d0f9c98d810ed5e66c1d2a7b11b5fabe63b955b8be557e9a19bfe4cb57",
     "masks": {
-      "top": "editorial/template-masks/shacket-cargo-top.png",
-      "bottom": "editorial/template-masks/shacket-cargo-bottom.png",
-      "outer": "editorial/template-masks/shacket-checks-cargo-outer.png"
+      "top": "editorial/template-masks/shacket-cargo-top-central-v1.png",
+      "bottom": "editorial/template-masks/shacket-cargo-bottom-central-v1.png",
+      "outer": "editorial/template-masks/shacket-checks-cargo-outer-central-v1.png"
     },
-    "limits": "Reused navy corduroy autumn photograph. Source-specific garment mask interprets checked palettes while retaining photographic folds, corduroy texture, two base chest pockets, oversized cut and pose. Check scale, alignment, pocket construction, cotton weave and regular-fit clearance are NOT reproduced. Inner tucked, outer open and untucked. Complete face, hands, shoes and all unmasked pixels remain unchanged. Actual garment-only products and owner facts are separate. A reused preview, not a new dedicated editorial or personal fit."
+    "limits": "Reused navy corduroy autumn photograph. Source-specific garment mask interprets checked palettes while retaining photographic folds, corduroy texture, two base chest pockets, oversized cut and pose. Check scale, alignment, pocket construction, cotton weave and regular-fit clearance are NOT reproduced. Inner tucked, outer open and untucked. Complete face, hands, shoes and all unmasked pixels remain unchanged. Actual garment-only products and owner facts are separate. A reused preview, not a new dedicated editorial or personal fit. Reflected side strips removed; retained head, shoes and pixels are unchanged.",
+    "crop": {
+      "x": 33,
+      "y": 0,
+      "width": 534,
+      "height": 800,
+      "sourceWidth": 600,
+      "sourceHeight": 800
+    }
   },
   "sweatshirt-oversized-cargo-jogger": {
     "family": "sweatshirt-oversized-untucked",

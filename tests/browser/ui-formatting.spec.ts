@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { boardCard, click, enter, openOptions, openStyle, screen, setTheme, tool } from './viewport-helpers';
+import { boardCard, click, enter, openOptions, openPanel, openStyle, screen, setTheme, tool } from './viewport-helpers';
 
 type Census = { surface: string; elements: number; controls: number; issues: string[] };
 
@@ -121,7 +121,7 @@ for (const size of [
       await setTheme(page, theme);
       await page.locator('[data-nav=studio]').first().click();
       for (const panel of ['wardrobe', 'preview', 'compare', 'combinations', 'boards', 'stylist']) {
-        await page.locator(`button[data-panel="${panel}"]`).click();
+        await openPanel(page, panel);
         await capture(`${theme}/${panel}`);
         if (panel === 'wardrobe') {
           await page.locator('#search').fill('no matching owned garment');

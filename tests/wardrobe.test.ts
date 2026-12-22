@@ -715,7 +715,7 @@ describe('one garment combination with hem variants', () => {
       expect(createHash('sha256').update(photograph).digest('hex')).toBe(base.sha256);
       for (const path of Object.values(base.masks)) {
         const png = readFileSync(new URL(`../public/${path}`, import.meta.url));
-        expect([png.readUInt32BE(16), png.readUInt32BE(20)]).toEqual([600, 800]);
+        expect([png.readUInt32BE(16), png.readUInt32BE(20)]).toEqual([base.crop?.width ?? 600, base.crop?.height ?? 800]);
       }
     }
   });
@@ -1859,17 +1859,36 @@ describe('browser-owned persistence', () => {
   it('round-trips backing transparency independently, exports it and rejects malformed values', () => {
     const legacy = initialPreferences();
     expect(loadPreferences({ getItem: () => JSON.stringify(legacy) })).not.toHaveProperty('garmentTransparency');
-    for (const garmentTransparency of [0, 50, 100]) {
-      const state = { ...legacy, garmentTransparency, perlinStrength: 35, surfaceStrength: 200 };
+    for (const garmentTransparency of [0, 100, 200]) {
+      const state = { ...legacy, garmentTransparency, garmentTransparencyScale: 200 as const, perlinStrength: 35, surfaceStrength: 200 };
       let raw = '';
       savePreferences({ setItem: (_key, value) => { raw = value; } }, state);
       expect(loadPreferences({ getItem: () => raw })).toEqual(state);
       expect(preferenceExport({ preferences: state, privateData: initialLife(), session: {}, storageWarnings: [] })
         .preferences.garmentTransparency).toBe(garmentTransparency);
     }
-    for (const garmentTransparency of [-1, 101, null, '50', true]) {
-      expect(() => loadPreferences({ getItem: () => JSON.stringify({ ...legacy, garmentTransparency }) })).toThrow('unsupported');
+    for (const garmentTransparency of [-1, 201, 0.5, null, '50', true]) {
+      expect(() => loadPreferences({ getItem: () => JSON.stringify({ ...legacy, garmentTransparency, garmentTransparencyScale: 200 }) })).toThrow('unsupported');
     }
+  });
+  it('migrates the old backing scale once without changing visual alpha or other preferences', () => {
+    for (const oldValue of [0, 25, 50, 100]) {
+      const old = { ...initialPreferences(), garmentTransparency: oldValue, surfaceStrength: 175, perlinStrength: 19 };
+      const migrated = loadPreferences({ getItem: () => JSON.stringify(old) });
+      expect(migrated).toEqual({ ...old, garmentTransparency: oldValue * 2, garmentTransparencyScale: 200 });
+      expect(1 - migrated.garmentTransparency! / 200).toBe(1 - oldValue / 100);
+      let raw = '';
+      savePreferences({ setItem: (_key, value) => { raw = value; } }, migrated);
+      expect(loadPreferences({ getItem: () => raw })).toEqual(migrated);
+      expect(preferenceExport({ preferences: migrated, privateData: initialLife(), session: {}, storageWarnings: [] })
+        .preferences).toEqual(migrated);
+    }
+    for (const state of [{ garmentTransparency: 101 }, { garmentTransparency: 50, garmentTransparencyScale: 100 }]) {
+      expect(() => loadPreferences({ getItem: () => JSON.stringify({ ...initialPreferences(), ...state }) })).toThrow('unsupported');
+    }
+    let raw = '';
+    savePreferences({ setItem: (_key, value) => { raw = value; } }, { ...initialPreferences(), garmentTransparency: 100 });
+    expect(loadPreferences({ getItem: () => raw }).garmentTransparency).toBe(100);
   });
   it('round-trips optional surface strength endpoints without migrating old preferences or losing private outfit keys', () => {
     const legacy = initialPreferences();

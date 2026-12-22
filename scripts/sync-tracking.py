@@ -95,6 +95,7 @@ FILES.append("106_PARALLEL_BROWSER_CI.todo")
 FILES.append("107_COSPLAY_STYLE.todo")
 FILES.append("108_RAIMON_COSPLAY.todo")
 FILES.append("109_NARUTO_COSPLAY.todo")
+FILES.append("111_NAVIGATION_TRANSPARENCY_AND_CROP.todo")
 
 
 def gh(*arguments):

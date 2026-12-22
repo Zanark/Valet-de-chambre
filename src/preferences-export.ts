@@ -84,6 +84,7 @@ export function preferenceExport(input: PreferenceExportInput, includePhotos = f
           kind: template.fixedPhotograph ? 'shared-photographic-preview' : 'masked-photographic-colour-preview',
           fixedPhotograph: template.fixedPhotograph ?? false, sourcePhoto: template.photo, sourceSHA256: template.sha256,
           style: template.family, masks: template.masks, garmentIds: recipe!.garmentIds, hem: recipe!.hem,
+          ...(template.crop ? { crop: template.crop } : {}),
           approximate: true, limits: template.limits, generatedImageFiles: 0,
         } : null,
         favoriteWearEntryIds: privateData.diary.filter(entry => entry.favorite && outfitKey(entry) === key).map(entry => entry.id),

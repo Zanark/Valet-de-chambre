@@ -1,0 +1,23 @@
+# Navigation, transparent garment boards and authentic shacket framing
+
+Status: IN_PROGRESS
+Milestone: Three independently prepared interface changes qualified together and served on5180; source publication/public deployment pending
+Dependencies: Published costume source98fd825; its exact hosted deployment must finish before the next main push
+Purpose: Put the owner's five workspace tabs in the requested order, retain Pairings under Tools, extend background-only transparency to garment boards, and remove reflected shacket side strips without stretching or changing retained photographic pixels.
+Tasks:
+- [x] Order Collection | Styles | The look | Compare | All outfits; make the Look tab bar use the full workspace width.
+- [x] Move the original Pairings controls into Tools without replacing their DOM, listeners, state or pager; preserve legacy routing and keyboard entry.
+- [x] Extend garment background transparency to0..200, with200 fully clear and100 halfway; migrate old saved values once without changing their appearance.
+- [x] Give each garment board one independently transparent backing while keeping clothes, white contours, labels, model photographs and private photo overrides opaque.
+- [x] Crop33 reflected columns from each side of the600x800 shacket previews; preserve534x800 retained pixels, all registered masks, checked-pattern phase and historical assets.
+- [x] Complete a merged build, affected domain checks and14 production Edge journeys with disposable contexts.
+- [x] Promote only35 intended source/assets/test files after comparing1137 protected inputs; verify actual5180/PID176048 serves the changes without restarting it or the owner's browser.
+- [x] Update affected book and development-journal manuscripts; frozen editions remain historical.
+- [ ] Publish the reviewed source slice after the preceding costume deployment finishes.
+- [ ] Verify the exact hosted run and actual public assets; synchronize issue/Project delivery state.
+Acceptance criteria: Five workspace tabs appear in the exact requested order with full-width Look navigation. Tools Pairings retains its controls, current choices and keyboard behavior.200 clears only garment/board backings; legacy50 becomes100 with equal alpha, and unavailable/invalid storage remains visible. Shacket previews have native534:800 proportions, complete retained framing, aligned masks and unchanged unmasked pixels. Other garments, exact reviews, private identities, active5180 process and historical artwork remain unchanged.
+Completion evidence: Merged build passes. Initial domains158/160 expose only two stale crop filename/dimension expectations; both corrected cases pass separately under unchanged deadlines. All11 new crop unit cases pass, including exact decoded pixel/mask/pattern-phase equality and export metadata. Combined14-case Edge invocation4149 passes2.2m, covering five navigation sizes, Pairings continuity, all board consumers, background pixel interpolation in both themes, local photo overrides, migration/failures and desktop/phone cropped rendering. A new hash-bound promotion compares1137 protected inputs and verifies35 promoted files. These are local results, not public delivery or human acceptance.
+Completion log:
+- 2026-12-23T03:22:50.0357971+05:30 - Recorded the merged local milestone. Source-live5180 serves the new tab order, scale marker and lossless crop with the unchanged listener. Prior costume Website51177099141 remains the active independent release; no newer main push has invalidated it. No new inventory, personal ratings, dedicated outfit editorial, pose-uniqueness audit or frozen document edition is part of this interface slice.
+
+GitHub issue: https://github.com/Zanark/Valet-de-chambre/issues/110

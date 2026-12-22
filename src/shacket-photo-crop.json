@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "crop": {
+    "x": 33,
+    "y": 0,
+    "width": 534,
+    "height": 800,
+    "sourceWidth": 600,
+    "sourceHeight": 800
+  },
+  "nativeMasters": {
+    "jeans": {
+      "path": "editorial/styles/shacket-autumn-jeans-native.webp",
+      "sha256": "ce5cd7021901c6406099726156bf3ab0b04e8b61001bcda11b20000e194f1951",
+      "width": 1024,
+      "height": 1536
+    },
+    "cargo": {
+      "path": "editorial/styles/shacket-autumn-cargo-native.webp",
+      "sha256": "9840b699a0a5baee81d79671b870e00e786f1fe8a62ff35a045b50e161570bcd",
+      "width": 1024,
+      "height": 1536
+    }
+  },
+  "assets": {
+    "styles/shacket-autumn-coffee": {
+      "path": "editorial/template-photos/shacket-jeans-central-v1.webp",
+      "sha256": "87a72a1bd02f82c7b70c26170f2c3f490a29dc6008a3e9c562aa43d7c996ae6c"
+    }
+  },
+  "derivatives": {
+    "editorial/template-photos/shacket-cargo.webp": {
+      "path": "editorial/template-photos/shacket-cargo-central-v1.webp",
+      "sha256": "92b675d0f9c98d810ed5e66c1d2a7b11b5fabe63b955b8be557e9a19bfe4cb57",
+      "sourceSHA256": "4e70a9f48ebf55560ad76fb298d3b8da5202bfa5c4d8109fab7b55bfff07b5ed"
+    },
+    "editorial/template-photos/shacket-jeans.webp": {
+      "path": "editorial/template-photos/shacket-jeans-central-v1.webp",
+      "sha256": "87a72a1bd02f82c7b70c26170f2c3f490a29dc6008a3e9c562aa43d7c996ae6c",
+      "sourceSHA256": "9422ecb55395175a46bfd13eb32e75ce44985abacdc2b579888d6ed6523ee0e0"
+    },
+    "editorial/template-masks/shacket-cargo-bottom.png": {
+      "path": "editorial/template-masks/shacket-cargo-bottom-central-v1.png",
+      "sha256": "56145c1c356517989ba8ce90afcd0363bebccb5e28c83554293a91da33c88135",
+      "sourceSHA256": "a05d567157f843f030e7c345f8af5e6c3cbe03ee449e6930f214af0b35d3f72f"
+    },
+    "editorial/template-masks/shacket-cargo-top.png": {
+      "path": "editorial/template-masks/shacket-cargo-top-central-v1.png",
+      "sha256": "df26753273c009f07dd5a8e0c71e089e3ca614a69dfda87b1f004a7c28d2522f",
+      "sourceSHA256": "42652efa0ee8e8d4f66bd2a2514f166052d7e0feb0c6019041fbe75ec66ce9a1"
+    },
+    "editorial/template-masks/shacket-checks-cargo-outer.png": {
+      "path": "editorial/template-masks/shacket-checks-cargo-outer-central-v1.png",
+      "sha256": "608ddda2168fef85bc35461414e75348a0fb1020bc415ebd1bd589beceed0d30",
+      "sourceSHA256": "3087e8bc126073f0029cba162d43a5fb5938863643193fe4db9b9b65a92e69e7"
+    },
+    "editorial/template-masks/shacket-checks-jeans-outer.png": {
+      "path": "editorial/template-masks/shacket-checks-jeans-outer-central-v1.png",
+      "sha256": "a6ff5e71d1bc3e984dacc66f730bb3e2ea913148584a99d724801a98ac6ec8ba",
+      "sourceSHA256": "726acce655c6c302ac60a931f3946970d9961f4cc706d7c96e46c7327693c2e7"
+    },
+    "editorial/template-masks/shacket-jeans-bottom.png": {
+      "path": "editorial/template-masks/shacket-jeans-bottom-central-v1.png",
+      "sha256": "7ed2ae96e5ecc2f446ed1711fa2dc95811c370b50c51514ea92c69189673310a",
+      "sourceSHA256": "6054ecb2deec1ec47859fa50734d8c4c1b9daeec4ad6b1b3525d8b6cc440c0fd"
+    },
+    "editorial/template-masks/shacket-jeans-top.png": {
+      "path": "editorial/template-masks/shacket-jeans-top-central-v1.png",
+      "sha256": "2c1ce452e4167c01ecf21ca4dd1e25c14ca79b73a3f47ff84d8cecd6b1cd0cfb",
+      "sourceSHA256": "f5cc19d88b3949289d5fbfeef0eadae954e2838187e56292046bb8aee1ea5cbf"
+    }
+  },
+  "method": "Central crop of decoded existing previews, losslessly encoded. The 1024x1536 native masters correspond to the 534x800 centre of the 600x800 adaptations: 33 reflected columns per side. Native masters and all historical URLs remain unchanged. No resampling, generated content, padding or garment-product changes."
+}

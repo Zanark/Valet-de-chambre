@@ -47,6 +47,22 @@
   gap: 28px;
   align-content: start;
 }
+#tools-view .tool-body:has(> .stylist:not([hidden])) {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+#tools-view .stylist {
+  display: flex;
+  flex: none;
+  grid-area: auto;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  min-height: 0;
+  margin: 0;
+  padding: 16px;
+}
 #tools-view :is(.tool-intro, .board-layout > section) { display: grid; gap: 16px; min-width: 0; }
 #tools-view .tool-content :is(h3, h4, p, figure) { margin: 0; }
 #tools-view .tool-content h3 { font-size: clamp(30px, 3.2vw, 46px); line-height: 1.15; }

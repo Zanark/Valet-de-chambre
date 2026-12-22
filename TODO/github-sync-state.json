@@ -749,6 +749,13 @@
       "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhUAJAs",
       "bodyHash": "4e37c0285e0ae702b65145d71a6c41394e9a893def18df9eb4ad9502abea4e16",
       "status": "Done"
+    },
+    "111_NAVIGATION_TRANSPARENCY_AND_CROP.todo": {
+      "issue": "https://github.com/Zanark/Valet-de-chambre/issues/110",
+      "number": 110,
+      "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhUDjkU",
+      "bodyHash": "1a00e1d2a2e22a051a93f66a4bb6c60e92c4b44e0b03249504d91109aea9497b",
+      "status": "In Progress"
     }
   },
   "project": {

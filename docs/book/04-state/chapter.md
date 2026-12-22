@@ -127,6 +127,50 @@ dialog closes with Escape, and the theme toggle contains sun and moon icons.
 Reduced motion removes smooth scrolling and transitions. These affordances are not a claim
 of exhaustive screen-reader or accessibility certification.
 
+## A changed control must preserve the old choice
+
+The garment-background control now runs from0 to200. This is a finer control
+scale, not a claim that physical transparency exceeds100 percent: its backing
+alpha is `1 - value / 200`. Thus0 is opaque,100 is halfway and200 is clear.
+The photograph remains opaque. Only an independent backing beneath the
+garment or the complete garment board changes, allowing the aligned wallpaper
+to show through without fading white fabric, contours or names. Boards use one
+backing, not one translucent rectangle for every piece.
+
+An unmarked saved50 used the earlier0-to100 scale. Reading it as new50 would
+change its alpha from0.5 to0.75. `loadPreferences` instead returns100 plus
+`garmentTransparencyScale: 200`; subsequent saves preserve that marker so
+reload cannot double it again. Other preferences and private photo overrides
+retain their identities. Unsupported markers, out-of-range values and
+fractional new-scale values fail visibly rather than becoming silent defaults.
+Reduced transparency and forced colours still take priority over the slider.
+
+**Worked retry CH04-R03:** compare two saved records, both containing100.
+Without a marker the legacy value means clear and migrates to200; with the200
+marker it means halfway and stays100. The number alone is not the state:
+the interpretation version is part of the boundary. The domain migration
+cases and disposable-browser reload case exercise both sides of that boundary.
+
+## Move a workspace without rebuilding its state
+
+The five main tabs are Collection, Styles, The look, Compare and All outfits.
+The Look navigation spans the available workspace, while its desktop content
+keeps the existing three-column arrangement. Pairings now lives under Tools.
+`Tools` receives the original Pairings element and a pager-refresh callback;
+each tool render reparents that same element instead of reconstructing it.
+This keeps selected mood, locked piece, recommendation, listeners and pager
+position together. Legacy `stylist` navigation forwards to Tools Pairings.
+An unrelated private action must not leave the moved controls disabled.
+
+The same preservation rule applies to the shacket crop, but in image space.
+Removing33 columns at each side leaves534x800 pixels. Photo and masks use
+that same rectangle, canvases use the registered dimensions, and check
+patterns add the original x offset before calculating their colour. Cropping
+only the photo would misalign the masks; stretching the centre back to3:4
+would distort the person. Historical URLs and full native masters remain.
+Exact pixel comparisons establish retained-pixel equality, not personal fit
+or human appearance acceptance. Source and local evidence: S161.
+
 ## Failure is part of the interface
 
 There is no live WebGL subsystem in Issue 02. Each raster photograph has an

@@ -3,7 +3,7 @@ import { readFile } from 'node:fs/promises';
 import { wardrobe } from '../../src/wardrobe';
 import { fashionDirections } from '../../src/fashion';
 import { expect, test } from '@playwright/test';
-import { bounds, choosePieces, click, enter, openOptions, openStyle, screen, setTheme } from './viewport-helpers';
+import { bounds, choosePieces, click, enter, openOptions, openPanel, openStyle, screen, setTheme } from './viewport-helpers';
 
 test('fashion scores explain the current owned or reference look without changing selection or saved history', async ({ page }) => {
   await page.goto('./'); await enter(page);
@@ -653,10 +653,10 @@ test('magazine entrance opens a centered photographic outfit with matching title
   const center = await page.locator('.outfit-desk').boundingBox();
   const collection = await page.locator('.wardrobe').boundingBox();
   expect(collection!.x + collection!.width).toBeLessThan(center!.x);
-  await page.locator('button[data-panel=stylist]').click();
+  await openPanel(page, 'stylist');
   await expect(page.locator('.wardrobe')).toBeHidden();
-  const notes = await page.locator('.stylist').boundingBox();
-  expect(notes!.x + notes!.width).toBeLessThan(center!.x);
+  await expect(page.locator('#tool-pairings .stylist')).toBeVisible();
+  await openPanel(page, 'preview');
   const title = await page.locator('#current-title').boundingBox();
   expect(title!.y).toBeGreaterThan(center!.y); expect(title!.y + title!.height).toBeLessThan(center!.y + center!.height);
   for (const action of ['#try-look', '#next-look']) {
@@ -664,7 +664,7 @@ test('magazine entrance opens a centered photographic outfit with matching title
     expect(box!.height).toBeLessThanOrEqual(60);
   }
   await click(page, page.locator('#try-look'));
-  await page.locator('#save-look').click();
+  await click(page, page.locator('#save-look'));
   await page.reload(); await enter(page);
   await expect(page.locator('#save-look')).toContainText('Outfit saved');
   await page.locator('[data-nav=saved]').click();
@@ -904,7 +904,7 @@ for (const size of [{ width: 1440, height: 900 }, { width: 390, height: 844 }, {
     await page.setViewportSize(size); await page.goto('./'); await bounds(page); await enter(page);
     {
       for (const panel of size.width <= 1050 ? ['wardrobe', 'stylist', 'preview'] : ['wardrobe', 'stylist']) {
-        await page.locator(`button[data-panel=${panel}]`).click(); await bounds(page);
+        await openPanel(page, panel); await bounds(page);
       }
     }
     await page.locator('#issue').focus(); await page.mouse.wheel(250, 900); await page.keyboard.press('PageDown');

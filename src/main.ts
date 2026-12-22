@@ -238,7 +238,7 @@ app.innerHTML = `
       <div id="storage-notice" class="notice" role="status" hidden></div>
       <div id="studio-view">
         <div class="workspace">
-          <nav class="panel-tabs" aria-label="Wardrobe panels"><button data-panel="wardrobe">Collection</button><button data-panel="preview">The look</button><button data-panel="compare">Compare</button><button data-panel="combinations">Styles</button><button data-panel="boards" title="Every owned combination as a reusable photographic board">All outfits</button><button data-panel="stylist">Pairings</button></nav>
+          <nav class="panel-tabs" aria-label="Wardrobe panels"><button data-panel="wardrobe">Collection</button><button data-panel="combinations">Styles</button><button data-panel="preview">The look</button><button data-panel="compare">Compare</button><button data-panel="boards" title="Every owned combination as a reusable photographic board">All outfits</button></nav>
           <section class="compare-view" id="outfit-compare" aria-labelledby="compare-title" hidden></section>
           <section class="outfit-boards" id="outfit-boards" aria-labelledby="boards-title" hidden></section>
           <section class="wardrobe" id="wardrobe" tabindex="-1" aria-labelledby="wardrobe-title">
@@ -812,6 +812,11 @@ function navigate(next: typeof view): void {
 }
 
 function showPanel(panel: string): void {
+  if (panel === 'stylist') {
+    navigate('tools');
+    tools?.openPairings();
+    return;
+  }
   document.querySelector<HTMLElement>('#outfit-boards')!.hidden = panel !== 'boards';
   const compareRoot = document.querySelector<HTMLElement>('#outfit-compare')!;
   compareRoot.hidden = panel !== 'compare';
@@ -1164,7 +1169,7 @@ function exportCombinationRequest(recipe: OutfitBoardRecipe | undefined, status:
     const request = { ...base, imageGeneration: policy,
       template: photo && recipe ? { kind: photo.fixedPhotograph ? 'shared-photographic-preview' : 'masked-photographic-colour-preview',
         fixedPhotograph: photo.fixedPhotograph ?? false, sourcePhoto: photo.photo,
-        sourceSHA256: photo.sha256, masks: photo.masks, limits: photo.limits,
+        sourceSHA256: photo.sha256, masks: photo.masks, limits: photo.limits, ...(photo.crop ? { crop: photo.crop } : {}),
         style: photo.family, garmentIds: recipe.garmentIds,
         hem: recipe.hem, approximate: true, generatedImageFiles: 0 } : null,
       preview: recipe ? { kind: recipe.images ? 'existing-ai-editorial' : photo?.fixedPhotograph ? 'shared-photographic-preview' : 'masked-photographic-colour-preview',
@@ -1262,7 +1267,7 @@ tools = new WardrobeTools(document.querySelector<HTMLElement>('#tools-view')!,
       document.querySelector('#random-result .personal-rating')!.outerHTML = personalBadge(randomLook);
       if (!tools?.eligibleForToday(randomLook)) document.querySelector('#random-status')!.textContent = [randomNotice, 'This previously shown look is excluded from future picks by your current outfit ratings.'].filter(Boolean).join(' ');
     }
-  });
+  }, { element: stylist, refresh: () => stylistPager?.refresh() });
 setupPersonalRatings(app, () => tools, notify);
 boards = new OutfitBoards(document.querySelector<HTMLElement>('#outfit-boards')!,
   id => tools?.photoFor(id), (recipe, editorial) => {
@@ -1280,6 +1285,7 @@ setupEditorialUI(app, {
   garmentTransparency: preferences.garmentTransparency ?? 0,
   onGarmentTransparencyChange(value) {
     preferences.garmentTransparency = value;
+    preferences.garmentTransparencyScale = 200;
     persist();
   },
   onPerlinChange(value) {

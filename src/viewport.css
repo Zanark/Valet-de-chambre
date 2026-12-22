@@ -927,6 +927,7 @@ dialog::backdrop,#fashion-dialog::backdrop,#personal-rating-dialog::backdrop{bac
 }
 
 .panel-tabs [data-panel=preview]{display:block}
+.workspace[data-panel=preview]>.panel-tabs{grid-column:1/-1}
 .workspace[data-panel=preview]>.wardrobe{display:none}
 .workspace[data-panel=preview] .outfit-desk{display:grid;grid-column:1/-1;grid-row:2;max-width:none;width:100%}
 .editorial-ui .workspace[data-panel=preview] .outfit-desk{grid-template-columns:clamp(240px,23vw,440px) minmax(0,1fr) minmax(320px,1.25fr)}

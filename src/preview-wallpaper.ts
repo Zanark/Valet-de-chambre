@@ -72,12 +72,12 @@ function garmentWallpaperWindows(shell: HTMLElement, wallpaper: HTMLElement): vo
   }
   function update(): void {
     pending = 0;
-    for (const [frame, entry] of windows) if (!shell.contains(frame) || !frame.classList.contains('garment-product')) {
+    for (const [frame, entry] of windows) if (!shell.contains(frame) || !frame.matches('.garment-product, .outfit-board')) {
       resized.unobserve(frame); intersected.unobserve(frame); visible.delete(frame);
       for (const copy of entry.palette.values()) copy.cancel();
       entry.field.remove(); windows.delete(frame);
     }
-    for (const frame of shell.querySelectorAll<HTMLElement>('.garment-product')) {
+    for (const frame of shell.querySelectorAll<HTMLElement>('.garment-product, .outfit-board')) {
       if (!windows.has(frame)) {
         const field = document.createElement('span');
         field.className = 'garment-wallpaper';

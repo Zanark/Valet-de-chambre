@@ -87,8 +87,8 @@ export function setupEditorialUI(root: HTMLElement, options: EditorialOptions): 
       <label for="${backingId}">Garment background transparency</label>
       <output for="${backingId}"></output>
     </div>
-    <input id="${backingId}" name="garmentTransparency" type="range" min="0" max="100" step="1" aria-describedby="${backingId}-help">
-    <p id="${backingId}-help">Reveal the wallpaper behind generated garments, not the card underneath. 0% is grainy white; 100% shows the wallpaper. Clothes, card labels and your local photo overrides stay unchanged. High contrast and reduced transparency take priority.</p>`;
+    <input id="${backingId}" name="garmentTransparency" type="range" min="0" max="200" step="1" aria-describedby="${backingId}-help">
+    <p id="${backingId}-help">Reveal the wallpaper behind generated garments and garment boards, not the card underneath. 0% is opaque grainy white; 100% is halfway; 200% is fully transparent. Clothes, white contours, card labels, model photographs and your local photo overrides stay unchanged. High contrast and reduced transparency take priority.</p>`;
   const backingRange = backing.querySelector<HTMLInputElement>('input')!;
   const backingOutput = backing.querySelector<HTMLOutputElement>('output')!;
   panel.append(actions, strength, noise, backing);
@@ -100,11 +100,11 @@ export function setupEditorialUI(root: HTMLElement, options: EditorialOptions): 
   let onPerlinChange = options.onPerlinChange;
   let onGarmentTransparencyChange = options.onGarmentTransparencyChange;
   const applyBacking = (value: number): void => {
-    const normalized = Number.isFinite(value) ? Math.min(100, Math.max(0, Math.round(value))) : 0;
-    root.style.setProperty('--garment-backing-opacity', String(1 - normalized / 100));
+    const normalized = Number.isFinite(value) ? Math.min(200, Math.max(0, Math.round(value))) : 0;
+    root.style.setProperty('--garment-backing-opacity', String(1 - normalized / 200));
     root.style.setProperty('--garment-wallpaper-display', normalized === 0 ? 'none' : 'block');
     backingRange.value = String(normalized);
-    backingRange.setAttribute('aria-valuetext', `${normalized}% transparent${normalized === 0 ? ', solid' : normalized === 100 ? ', clear' : ''}`);
+    backingRange.setAttribute('aria-valuetext', `${normalized}% on a 0 to 200% scale${normalized === 0 ? ', opaque' : normalized === 200 ? ', fully transparent' : normalized === 100 ? ', halfway transparent' : ''}`);
     backingOutput.value = `${normalized}%`;
   };
   const applyPerlin = (value: number): void => {

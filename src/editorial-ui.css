@@ -28,10 +28,12 @@
 
 .editorial-ui .garment-art:has(.garment-product),
 .editorial-ui .image-frame.garment-product,
-.editorial-ui #selected-look .image-frame.garment-product { background: transparent; }
-.editorial-ui .garment-product { position: relative; isolation: isolate; overflow: hidden; }
+.editorial-ui #selected-look .image-frame.garment-product,
+.editorial-ui .outfit-board,
+.editorial-ui .outfit-board .board-piece-photo { background: transparent; }
+.editorial-ui :is(.garment-product, .outfit-board) { position: relative; isolation: isolate; overflow: hidden; }
 .editorial-ui .garment-product img { transform: translateZ(0); }
-.editorial-ui .garment-product::before {
+.editorial-ui :is(.garment-product, .outfit-board)::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -40,9 +42,15 @@
   background: linear-gradient(#ffffffe6, #ffffffe6), #fff url('/editorial/grain.png') repeat;
   opacity: var(--garment-backing-opacity, 1);
 }
+.editorial-ui .outfit-board { color: var(--ink); }
+.editorial-ui .outfit-board :is(.board-piece-role, .board-piece > strong, .board-hem) {
+  background: var(--page);
+  border-radius: 3px;
+}
 @media (prefers-reduced-transparency: reduce) {
   .editorial-ui .garment-wallpaper { display: none; }
-  .editorial-ui .garment-product::before { opacity: 1; }
+  .editorial-ui :is(.garment-product, .outfit-board)::before { opacity: 1; }
+  .editorial-ui .outfit-board::before { background: var(--page); }
 }
 @media (forced-colors: active) {
   .editorial-ui .garment-wallpaper { display: none; }
@@ -50,7 +58,7 @@
   .editorial-ui select optgroup,
   [data-theme=dark] .editorial-ui select option,
   [data-theme=dark] .editorial-ui select optgroup { background: Canvas; color: CanvasText; }
-  .editorial-ui .garment-product::before { background: Canvas; opacity: 1; }
+  .editorial-ui :is(.garment-product, .outfit-board)::before { background: Canvas; opacity: 1; }
 }
 
 .editorial-ui .issue-shell {
@@ -136,12 +144,12 @@
 }
 
 @media (min-width: 1850px) {
-  .editorial-ui .panel-tabs { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .editorial-ui .panel-tabs { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 }
 
 @media (min-width: 701px) {
-  .editorial-ui .workspace:is([data-panel=boards], [data-panel=compare]) > .panel-tabs {
-    grid-template-columns: repeat(6, minmax(0, 1fr));
+  .editorial-ui .workspace:is([data-panel=preview], [data-panel=boards], [data-panel=compare]) > .panel-tabs {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
   }
 }
 

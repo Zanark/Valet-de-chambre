@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { collectionTypes, matchesCollection } from '../../src/collection-filters';
 import { wardrobe } from '../../src/wardrobe';
-import { enter, openOptions, setTheme } from './viewport-helpers';
+import { enter, openOptions, openPanel, setTheme } from './viewport-helpers';
 
 for (const viewport of [{ width: 1440, height: 1100 }, { width: 390, height: 844 }, { width: 320, height: 568 }, { width: 844, height: 390 }]) {
   test(`Collection types wrap and filter within the selected parent at ${viewport.width}x${viewport.height}`, async ({ page }, testInfo) => {
@@ -166,7 +166,7 @@ test('all workspaces and dialogs suppress scrollbar chrome without suppressing n
     }).filter(node => node.width !== 'none' || node.gutter !== 'auto' || node.webkit !== 'none'))).toEqual([]);
   };
   for (const panel of ['wardrobe', 'preview', 'compare', 'combinations', 'boards', 'stylist']) {
-    await page.locator(`.panel-tabs [data-panel="${panel}"]`).click();
+    await openPanel(page, panel);
     await checkScrollbars();
   }
   for (const view of ['random', 'saved', 'tools']) {
