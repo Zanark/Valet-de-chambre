@@ -2,6 +2,12 @@
 
 **A small engineering book about a photographic wardrobe on a static foundation.**
 
+Chapter5/S153 explains why the last-finishing shard is not necessarily the
+longest test workload: shard2 starts72 seconds later than shard4. The first
+complete four-job release takes15m36s versus28m13s previously. The next
+eight-job refinement preserves all213 identities and retains per-test JSON
+timings; its actual speedup remains to be measured.
+
 Chapter5/S152 replaces a24.5-minute serial browser stage with four independent
 artifact-consuming CI jobs. Its worked example proves213 selected identities
 form an exact54/53/53/53 partition; its failure retry keeps every shard required

@@ -5,7 +5,14 @@ It preserves the actual brief, attempts, failures, decisions and limits as a
 readable project story for later video-script research.
 
 Canonical editable input: [manuscript.json](manuscript.json).
-The current source is **v133-one-worker-was-the-bottleneck**, with153 scenes.
+The current source is **v134-the-last-green-check**, with154 scenes.
+The first parallel release passes all213 and delivers smooth hoodies. The
+owner asks to divide the final-running shard further; actual timings separate
+its slower setup from shard4's longer test execution. Eight smaller groups
+and success/failure JSON receipts preserve every check without inventing the
+next speedup. All153 predecessors and frozen editions remain unchanged.
+
+The preceding source is **v133-one-worker-was-the-bottleneck**, with153 scenes.
 The owner points at212 tests using one worker. The completed release really
 passes and deploys, but its browser stage takes24.5 minutes. Four independent
 CI runners now consume one exact build, with complete213-test discovery

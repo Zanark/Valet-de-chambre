@@ -3,12 +3,13 @@
   "title": "A wardrobe, not a shopping list",
   "subtitle": "From a fitting room to a single-screen wardrobe",
   "author": "Valet de chambre development notebook",
-  "edition": "v133-one-worker-was-the-bottleneck",
+  "edition": "v134-the-last-green-check",
   "audience": "private-local",
   "displayOffset": "+05:30",
-  "cutoff": "2026-12-22T19:22:19.3245208+05:30",
-  "scopeNote": "Owner requests independent parallel tests at19:12:50.588. Exact preceding Website51066691226 succeeds/deploys; actual public bundles/twelve revised products/eight palettes/Saved/Styles verified. Its212-case browser stage takes24.5m. Four independent CI runners reuse one exact build, with213 discovered test identities split54/53/53/53 and all-shard deployment gating. Execution and measured hosted speedup remain distinct. Preserve152 prior scenes/sources/coverage and frozen editions.",
+  "cutoff": "2026-12-22T19:48:48.5295113+05:30",
+  "scopeNote": "Owner asks at19:43:41.493 to divide last-running shard2. First four-job release passes all213/deploys; actual public24 products and photographic defaults verified. Pipeline15m36s versus preceding28m13s; shard2 tests start72s after shard4, whose actual testing is longer. Eight-way exact identity proof/29 guards pass; per-test JSON now retained. Eight-runner hosted result remains unmeasured. Preserve153 preceding scenes/sources/coverage and frozen editions.",
   "sources": [
+    {"id": "the-last-green-check", "path": "TODO/106_PARALLEL_BROWSER_CI.todo", "description": "Explicit19:43:41.493 owner screenshot/request; actual four-job success/public readback and job/test timings, eight-way disjoint identity proof and retained per-test JSON evidence design."},
     {"id": "one-worker-was-the-bottleneck", "path": "TODO/106_PARALLEL_BROWSER_CI.todo", "description": "Explicit19:12:50.588 parallelism request/screenshot, actual successful212-case24.5m baseline and public follow-up; four isolated artifact-consuming CI shards, actual213-ID disjoint/exhaustive partition and retained all-shard deployment guard."},
     {"id": "an-open-preview-is-a-separate-promise", "path": "TODO/105_CLEAN_HOODIE_PRODUCTS.todo", "description": "Exact qualified hoodie source75755e1 publication, agent-owned5180 EBUSY/listener restoration, twelve served hashes, four current products decoded in each disposable desktop/phone context and two actual UI captures inspected; stable5173 and main7caf363 untouched."},
     {"id": "lighting-was-not-the-material", "path": "TODO/105_CLEAN_HOODIE_PRODUCTS.todo", "description": "Explicit weird-shadow then smooth-not-textured corrections, rejected first master and guarded private archive; second smooth master/four unchanged-swatch local derivatives/twelve inspected products. Isolated build132 domains,6 image-tool and6 Edge cases pass; caption-only7caf363/Website51066691226 remain separate."},
@@ -222,6 +223,7 @@
     {"id": "layered", "path": "docs/LAYERED-COLLECTION.md", "description": "Three owned textured tops, layered styling, actual source/mask attempts, capacity fixes, future casting and bounded qualification."}
   ],
   "coverage": [
+    {"sourceId": "the-last-green-check", "locator": "Owner's last-running shard observation, successful first parallel delivery, distinction between setup and assertion duration, and eight-job refinement", "entryIds": ["vdc-the-last-green-check"], "note": "The last-finishing job is not the longest test step. Aggregate old reporting cannot name an individual slow case. The new partition is verified without claiming its future speedup."},
     {"sourceId": "one-worker-was-the-bottleneck", "locator": "One-worker screenshot, completed release baseline, four-runner exact-artifact design and identity partition proof", "entryIds": ["vdc-one-worker-was-the-bottleneck"], "note": "The previous deployment is verified, not assumed from the user's build report. Discovery is not execution, and a proposed speedup is not an actual hosted measurement."},
     {"sourceId": "an-open-preview-is-a-separate-promise", "locator": "Branch publication and separately verified owned live-preview restoration", "entryIds": ["vdc-an-open-preview-is-a-separate-promise"], "note": "The original watcher failure is retained, not hidden by a passing isolated build. Local UI readback is not public deployment or human acceptance."},
     {"sourceId": "lighting-was-not-the-material", "locator": "Owner texture correction, second smooth master, twelve-edition review and isolated qualification", "entryIds": ["vdc-lighting-was-not-the-material"], "note": "Material correction is not a palette change or blur filter. Preserve rejected attempts and historical bytes; agent review is not human approval, branch push is not deployment."},
@@ -502,6 +504,22 @@
     {"sourceId": "layered", "locator": "What changed; images and actual attempts; state and capacity; qualification; publication", "entryIds": ["vdc-layered-live", "vdc-layered-collection"], "note": "Include unknown new sizes, inner/outer ownership distinction, four actual generation calls, lost brown sleeves, dark chroma holes, corrected fixtures, enlarged private capacities, new model preference, local qualification and later exact-source publication. Preserve the earlier entry's uncertainty and distinguish owner acceptance."}
   ],
   "entries": [
+    {
+      "id": "vdc-the-last-green-check",
+      "when": "2026-12-22T19:43:41.493+05:30",
+      "heading": "The last green check",
+      "paragraphs": [
+        "Three browser jobs were green in the owner's screenshot; the second was still running. Could that one be divided again? The first change had removed the single long queue, but waiting for its final member made the remaining imbalance visible.",
+        "The jobs finished successfully as that question was investigated. All two hundred thirteen checks passed and the smooth hoodies finally reached the public site. The complete pipeline had taken fifteen minutes and thirty-six seconds rather than the previous twenty-eight minutes and thirteen seconds. Public image hashes and decoding, the pink previews and Saved and Styles were checked against the real deployment rather than inferred from the green icons.",
+        "The apparent slowest shard was not quite the same as the longest testing. The second job spent nine minutes and forty-three seconds in its test step; the fourth spent ten minutes and fourteen. The second had begun its tests seventy-two seconds later after slower setup. Its final position therefore could not identify a particular bad test, and the old report did not retain individual durations.",
+        "The next revision split the same catalogue into eight smaller jobs and saved each test's timing report even when everything passed. Actual discovery accounted for every identity exactly once, in groups of twenty-seven or twenty-six. Every job still had to succeed before deployment. This made a smaller queue and better evidence, not a promise that another doubling would halve the whole wait."
+      ],
+      "evidence": [{"sourceId": "the-last-green-check", "locator": "Owner request19:43:41.493IST; exact Website51075839665 jobs/test-step intervals and completed logs;24-product actual public receipt14:15:02.411Z; eight-shard actual discovery and29 guard passes."}],
+      "capabilities": [
+        {"state": "verified", "text": "The four-runner release passes all213, deploys and serves the qualified smooth hoodie products; actual next-source discovery preserves the complete suite across eight groups."},
+        {"state": "limited", "text": "The eight-runner hosted outcome and timing improvement remain separate from partition verification; individual slow tests cannot be identified from the old aggregate report."}
+      ]
+    },
     {
       "id": "vdc-one-worker-was-the-bottleneck",
       "when": "2026-12-22T19:12:50.588+05:30",

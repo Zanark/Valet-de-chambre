@@ -46,12 +46,14 @@ test('Pages shards consume one exact build and every shard gates deployment', ()
   assert.match(build, /uses: actions\/upload-pages-artifact@v3\n        with:\n          path: dist/);
   assert.doesNotMatch(build, /test:e2e|playwright install/);
   assert.match(browser, /needs: build/);
-  assert.match(browser, /fail-fast: false\n      max-parallel: 4\n      matrix:\n        shard: \[1, 2, 3, 4\]/);
+  assert.match(browser, /fail-fast: false\n      max-parallel: 8\n      matrix:\n        shard: \[1, 2, 3, 4, 5, 6, 7, 8\]/);
   assert.match(browser, /uses: actions\/download-artifact@v4\n        with:\n          name: github-pages/);
   assert.match(browser, /& "\$env:SystemRoot\\System32\\tar\.exe" -xf "\$env:RUNNER_TEMP\\website-dist\\artifact\.tar" -C dist/);
-  assert.match(browser, /npm run test:e2e -- --grep-invert '@local-visual-audit' --shard=\$\{\{ matrix\.shard \}\}\/4/);
+  assert.match(browser, /name: Browser tests \(\$\{\{ matrix\.shard \}\}\/8\)/);
+  assert.match(browser, /npm run test:e2e -- --grep-invert '@local-visual-audit' --shard=\$\{\{ matrix\.shard \}\}\/8 --reporter=line,json/);
+  assert.match(browser, /PLAYWRIGHT_JSON_OUTPUT_NAME: test-results\/shard-\$\{\{ matrix\.shard \}\}\.json/);
   assert.doesNotMatch(browser, /npm run build|continue-on-error|LIVE_URL|reuseExistingServer/);
-  assert.match(browser, /if: failure\(\)[\s\S]*name: browser-failures-\$\{\{ matrix\.shard \}\}/);
+  assert.match(browser, /if: always\(\)[\s\S]*name: browser-results-\$\{\{ matrix\.shard \}\}[\s\S]*path: test-results[\s\S]*retention-days: 7/);
   assert.match(deploy, /needs: \[build, browser\]/);
   assert.doesNotMatch(deploy, /if: always\(\)|continue-on-error/);
   const config = readFileSync(new URL('../playwright.config.ts', import.meta.url), 'utf8');

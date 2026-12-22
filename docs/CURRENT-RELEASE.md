@@ -1,5 +1,28 @@
 # Current release and historical README qualification
 
+## 22 December: smooth hoodies delivered through the parallel gate
+
+The current public release source is
+`a1e1839a9a69c90b455a0e5d076ab73435f237f4`.
+[Website51075839665](https://github.com/Zanark/Valet-de-chambre/actions/runs/51075839665)
+passes132 domain tests and all213 functional Chromium journeys in four
+independent jobs. Its deployment job completes14:14:09Z. Build-start through
+deployment completion is15m36s, versus28m13s for the preceding serial release;
+these are observed runs, not a controlled same-source benchmark.
+
+Actual public `index-Hf3RD_SG.js` matches
+`d11c97d1fe403eb69b541da2edff4e729626a4cd420a38104f434f9925d464c1`;
+CSS remains the verified `index-CasIKD0D.css` below. All24 current revised
+product editions, including twelve smooth solid-colour hoodie products, match
+their exact source hashes and decode600x800. All eight pink palettes and
+Saved/Styles model readiness pass again without page errors.
+
+The owner next asks to divide the last-running shard further. The eight-job
+refinement keeps this application and all213 checks unchanged, adds per-test
+JSON timing receipts, and remains a separate hosted qualification until it
+finishes. Smooth product delivery is complete; owner appearance approval and
+renewed frozen document editions are not implied.
+
 ## 22 December:48 pieces and photographic defaults delivered
 
 The current public source is
