@@ -48,6 +48,7 @@ import { boardForOutfit, outfitBoard } from '../src/outfit-boards';
 import { wardrobeInsights } from '../src/wardrobe-insights';
 import { onboardedEntries } from '../src/onboarded-garments.generated';
 import { wardrobeCounts } from './wardrobe-counts';
+import { pleatedJoggerIds } from '../src/pleated-jogger-data';
 
 const look: Outfit = { topId: 'white-tee', bottomId: 'black-cargos', outerId: 'navy-corduroy-shacket' };
 
@@ -70,7 +71,7 @@ describe('owned full-sleeve outerwear domain', () => {
   it('limits the first style to its currently owned smooth crews and five actual trousers', () => {
     expect(shacketInners().map(inner => inner.id)).toEqual(style.innerIds.filter(id => wardrobe.some(g => g.id === id)));
     expect(shacketBottoms().map(bottom => bottom.id)).toEqual([...style.bottomIds,
-      ...wardrobe.filter(garment => garment.id === 'indigo-cargo-jeans').map(garment => garment.id)]);
+      ...wardrobe.filter(garment => garment.id === 'indigo-cargo-jeans').map(garment => garment.id), ...pleatedJoggerIds]);
     expect(shacketCombinations()).toHaveLength(shacketOuters().length * shacketInners().length * shacketBottoms().length);
     expect(shacketCombinations().every(validOutfit)).toBe(true);
     expect(outfitCombinations().filter(outfit => shacketOuters().some(outer => outer.id === outfit.outerId))).toEqual(shacketCombinations());
@@ -109,7 +110,7 @@ describe('owned full-sleeve outerwear domain', () => {
   it('exposes an independent style with a white inner and no legacy half-sleeve or hem toggles', () => {
     const direction = fashionDirections.find(candidate => candidate.id === 'autumn-shacket')!;
     expect(direction.overviewArt?.name).toBe('styles/shacket-autumn-coffee');
-    expect(direction.variants.map(variant => variant.id)).toEqual(['shacket-cargo', 'shacket-denim']);
+    expect(direction.variants.map(variant => variant.id)).toEqual(['shacket-cargo', 'shacket-denim', 'shacket-pleated']);
     expect(fashionShirts(direction)).toEqual(shacketInners());
     for (const variant of direction.variants) {
       expect(variant.outfit.topId).toBe('white-tee');

@@ -7,8 +7,10 @@ import { kakashiEntries } from './kakashi-data';
 import { yujiEntries } from './yuji-data';
 import { spiderManEntries } from './spider-man-data';
 import { spiderManStitchedEntries } from './spider-man-stitched-data';
+import { pleatedJoggerEntries } from './pleated-jogger-data';
 
 export const onboardedEntries: OnboardedEntry[] = [
+  ...pleatedJoggerEntries,
   ...sweatshirtEntries,
   ...cosplayEntries,
   ...raimonEntries,

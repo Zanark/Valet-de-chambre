@@ -9,12 +9,12 @@ import { standaloneCosplayFor } from './standalone-cosplay';
 export type OutfitBoardRecipe = ReturnType<typeof outfitImageCoverage>['combinations'][number];
 
 const recipes = outfitImageCoverage().combinations;
+const recipesByKey = new Map(recipes.map(recipe => [recipe.key, recipe]));
 export function outfitBoardRecipes(): OutfitBoardRecipe[] { return recipes; }
 
 export function boardForOutfit(outfit: Outfit): OutfitBoardRecipe | undefined {
   const ids = outfitGarmentIds(outfit);
-  return recipes.find(recipe => recipe.hem === outfitTuck(outfit) && recipe.garmentIds.length === ids.length
-    && recipe.garmentIds.every((id, index) => id === ids[index]));
+  return recipesByKey.get(`${ids.join('--')}--${outfitTuck(outfit) ?? 'layered'}`);
 }
 
 export function outfitBoard(recipe: OutfitBoardRecipe, photoFor: (id: string) => string | undefined, compact = false): string {

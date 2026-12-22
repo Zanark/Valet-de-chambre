@@ -50,7 +50,7 @@ export const photoData = (v: unknown): v is string => typeof v === 'string' && v
 export function validateLife(value: unknown): LifeState {
   if (!record(value) || value.version !== 1 || !Number.isSafeInteger(value.revision) || Number(value.revision) < 0
     || (value.garmentSpending !== undefined && !validSpending(value.garmentSpending))
-    || !record(value.photos) || Object.keys(value.photos).length > 40
+    || !record(value.photos) || Object.keys(value.photos).length > Math.max(40, supportedGarments.length)
     || !Object.entries(value.photos).every(([key, data]) => id(key) && photoData(data))
     || !list(value.referenceColors, 5, hex)
     || !list(value.laundry, supportedGarments.length, garmentId)
@@ -267,8 +267,8 @@ export function assessPurchase(category: 'top' | 'bottom', color: string, model:
     duplicates,
     partners: wardrobe.filter(g => {
       if (!((category === 'top' && g.category === 'bottom') || (category === 'bottom' && g.category === 'top'))) return false;
-      if (category === 'top' && model === 'sweatshirt') return g.model === 'cargo-jogger' || g.model === 'cargo' && g.texture === 'denim';
-      if (category === 'bottom' && g.model === 'sweatshirt') return model === 'cargo-jogger';
+      if (category === 'top' && model === 'sweatshirt') return g.model === 'cargo-jogger' || g.model === 'pleated-jogger' || g.model === 'cargo' && g.texture === 'denim';
+      if (category === 'bottom' && g.model === 'sweatshirt') return model === 'cargo-jogger' || model === 'pleated-jogger';
       const hoodie = category === 'top' ? model === 'hoodie' : g.model === 'hoodie';
       const cargoJogger = category === 'bottom' ? model === 'cargo-jogger' : g.model === 'cargo-jogger';
       return hoodie === cargoJogger;

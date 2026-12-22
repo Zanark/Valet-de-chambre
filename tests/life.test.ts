@@ -138,6 +138,7 @@ describe('transparent inspiration and purchase checks', () => {
     expect(result.duplicates.map(g => g.id)).toEqual(['white-tee', 'white-henley']);
     expect(result.partners.map(garment => garment.id)).toEqual([
       'blue-jeans', 'black-cargos', 'deep-charcoal-cargos', 'olive-cargos', 'light-grey-jeans',
+      ...wardrobe.filter(garment => garment.model === 'pleated-jogger').map(garment => garment.id),
       ...wardrobe.filter(garment => garment.id === 'indigo-cargo-jeans').map(garment => garment.id),
     ]);
     expect(result.verdict).toContain('Probably skip');

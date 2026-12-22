@@ -10,8 +10,9 @@ import { standaloneCosplayLooks } from '../../src/standalone-cosplay';
 
 const requested = new Set((process.env.VALET_ONBOARDING_IDS ?? '').split(',').filter(Boolean));
 const namedCosplayIds = new Set([...cosplay.looks.map(look => look.outerId), cosplay.greenJoggersId, ...standaloneCosplayLooks.map(look => look.garmentId)]);
-// Named Cosplay recipes use cosplay.spec.ts, not the generic Actions/package fixtures below.
-for (const entry of onboardedEntries.filter(entry => requested.has(entry.garment.id) && !namedCosplayIds.has(entry.garment.id))) {
+// Named Cosplay and pleated joggers have dedicated construction journeys, not Actions/package fixtures.
+for (const entry of onboardedEntries.filter(entry => requested.has(entry.garment.id)
+  && !namedCosplayIds.has(entry.garment.id) && entry.garment.model !== 'pleated-jogger')) {
   const groups = outfitCatalogue().filter(group => group.variants.some(variant => variant.garmentIds.includes(entry.garment.id)));
   const variants = groups.flatMap(group => group.variants.filter(variant => variant.supportedByApp));
   const cases = [

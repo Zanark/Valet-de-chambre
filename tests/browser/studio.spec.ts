@@ -934,7 +934,7 @@ test('filters, keyboard selection, locked recommendations and export remain avai
   await (await screen(page, page.locator('#lock-piece'))).check();
   await click(page, page.locator('#next-look')); await click(page, page.locator('#try-look'));
   await expect(page.locator('#selected-look')).toHaveAttribute('data-top', 'lilac-tee');
-  await page.locator('#save-look').click(); await page.locator('[data-nav=saved]').click();
+  await click(page, page.locator('#save-look')); await page.locator('[data-nav=saved]').click();
   const pending = page.waitForEvent('download'); await page.locator('#export-looks').click();
   const download = await pending;
   expect(download.suggestedFilename()).toBe('valet-saved-outfits.json');

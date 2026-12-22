@@ -10,7 +10,7 @@ import { cosplayLookFor } from './cosplay-data';
 import { standaloneCosplayFor } from './standalone-cosplay';
 import { cosplayHems } from './cosplay-hems';
 
-type PhotoBase = { family: string; photo: string; sha256: string; masks: { top?: string; outer?: string; bottom?: string }; fixedPhotograph?: boolean; smoothHenleyTopMask?: string; limits: string;
+type PhotoBase = { family: string; photo: string; sha256: string; masks: { top?: string; outer?: string; bottom?: string }; colourScale?: number; fixedPhotograph?: boolean; smoothHenleyTopMask?: string; limits: string;
   crop?: { x: number; y: number; width: number; height: number; sourceWidth: number; sourceHeight: number } };
 type PreparedBase = { pixels: ImageData; masks: { role: 'top' | 'outer' | 'bottom'; pixels: Uint8ClampedArray; reference: number }[] };
 const templates: Record<string, PhotoBase> = registeredTemplates;
@@ -22,6 +22,17 @@ const srgb = (value: number): number => Math.round(255 * (value <= .0031308 ? 12
 export function photoTemplateFor(recipe: OutfitVariant): PhotoBase {
   const top = getGarment(recipe.garmentIds[0]);
   const bottom = getGarment(recipe.garmentIds[recipe.garmentIds.length - 1]);
+  if (bottom.model === 'pleated-jogger') {
+    const outer = recipe.garmentIds.length === 3 ? getGarment(recipe.garmentIds[1]) : undefined;
+    const family = outer ? outer.model === 'shacket' ? 'shacket' : 'layered'
+      : top.model === 'sweatshirt' ? 'sweatshirt-untucked'
+      : `${top.model === 'short-sleeve' ? 'half' : top.neckline === 'henley' ? 'henley' : 'full'}-${recipe.hem}`;
+    const base = templates[`pleated-${family}`];
+    if (!base) throw new Error('No registered photographic Pleated Joggers construction base.');
+    return { ...base, limits: `${base.limits} ${bottom.family === 'grey' ? 'No grey garment photograph was supplied; grey colour and cloth are approximations.' : ''}
+      ${top.texture || outer?.texture ? 'The retained smooth shirt or corduroy outer base does not reproduce every selected rib, waffle, denim or checked weave; texture and pocket geometry remain approximate.' : ''}
+      ${top.neckline === 'henley' && outer ? 'The outer conceals the Henley placket; the reused crew-inner base does not reproduce that neckline exactly.' : ''}`.trim() };
+  }
   const standalone = standaloneCosplayFor(top.id);
   if (standalone) {
     if (recipe.garmentIds.length !== 2 || recipe.hem !== 'untucked' || !standalone.bottomIds.includes(bottom.id)) {
@@ -85,6 +96,8 @@ export function outfitTemplate(recipe: OutfitVariant): string {
   return `<span class="outfit-template" data-template-key="${recipe.key}" data-template-family="${base.family}" data-template-photo="${base.photo}">
     <canvas width="${width}" height="${height}" role="img" aria-label="${base.fixedPhotograph ? 'Unchanged shared photograph' : 'Recoloured photographic template'}: ${recipe.garments.map(garment => garment.name).join(' + ')}. Reused fictional model, approximate colours and base fabric, not exact fit." aria-description="${base.limits.replace(/&/g, '&amp;').replace(/"/g, '&quot;')}">Photographic outfit preview.</canvas>
     <span class="template-error" role="status" hidden>Photographic preview unavailable. The garment photographs and names remain available.</span>
+    ${getGarment(recipe.garmentIds[recipe.garmentIds.length - 1]).model === 'pleated-jogger'
+      ? `<span class="template-construction-note">Reused photographic construction: selected texture, pockets and volume approximate.${recipe.garmentIds.includes('grey-pleated-joggers') ? ' Grey has no supplied photograph.' : ''}</span>` : ''}
   </span>`;
 }
 
@@ -140,7 +153,8 @@ async function draw(canvas: HTMLCanvasElement, recipe: OutfitVariant): Promise<v
   for (const mask of source.masks) {
     const id = recipe.garmentIds[mask.role === 'bottom' ? recipe.garmentIds.length - 1 : mask.role === 'outer' ? 1 : 0];
     const colour = getGarment(id).color;
-    const target = [1, 3, 5].map(index => linear(parseInt(colour.slice(index, index + 2), 16) / 255) * .68);
+    const colourScale = base.colourScale ?? .68;
+    const target = [1, 3, 5].map(index => linear(parseInt(colour.slice(index, index + 2), 16) / 255) * colourScale);
     for (let offset = 0; offset < output.data.length; offset += 4) {
       const weight = mask.pixels[offset] / 255;
       if (!weight) continue;
@@ -148,7 +162,7 @@ async function draw(canvas: HTMLCanvasElement, recipe: OutfitVariant): Promise<v
       const pattern = mask.role === 'outer' ? checkedColour(id, (offset / 4) % width + (base.crop?.x ?? 0),
         Math.floor(offset / (width * 4)) + (base.crop?.y ?? 0)) : undefined;
       const pixelTarget = pattern
-        ? [1, 3, 5].map(index => linear(parseInt(pattern.slice(index, index + 2), 16) / 255) * .68) : target;
+        ? [1, 3, 5].map(index => linear(parseInt(pattern.slice(index, index + 2), 16) / 255) * colourScale) : target;
       const shading = (luminance(source.pixels.data, offset) / mask.reference) ** .7;
       for (let channel = 0; channel < 3; channel++) {
         const replacement = pixelTarget[channel] * shading / (1 + pixelTarget[channel] * (shading - 1));

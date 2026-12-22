@@ -84,6 +84,13 @@ export function outfitImageCoverage() {
     ...cosplayCombinations().map(outfit => entry(outfitGarmentIds(outfit), outfitTuck(outfit))),
   ];
   const covered = combinations.filter(item => item.images !== null);
+  const groupedVariants = new Map<string, string[]>();
+  for (const item of combinations) {
+    const key = compositionKey(item.garmentIds);
+    const group = groupedVariants.get(key) ?? [];
+    group.push(item.key);
+    groupedVariants.set(key, group);
+  }
   const availablePhotos = new Set(covered.map(item => item.images!.clean.repositoryPath)).size;
   const availableFiles = new Set(covered.flatMap(item => [item.images!.clean.repositoryPath, item.images!.cover.repositoryPath])).size;
   return {
@@ -99,10 +106,11 @@ export function outfitImageCoverage() {
       'Paths and revision identifiers are included, not image bytes. Counts are photographs and deliverable files, not billable AI generation calls or credit prices.',
       'Supplementary style-overview images are recorded separately and do not increase combination coverage or canonical clean/cover pair totals.',
       'Cosplay includes four owner-defined layered recipes, the standalone Raimon jersey with ten existing bottoms, and the closed Naruto jacket with two black cargo choices, all untucked. Naruto uses one unchanged photograph for both choices, not separate image variants. Restricted garments never enter generic cross-products. Albedo retains charcoal cargo jeans; green joggers stay Classic-only. Props and effects are not inventory.',
+      'Pleated Joggers are a separate owned open-hem drawstring construction, not cargo joggers or denim. Ordinary long/half tops retain both legal hems; sweatshirts stay untucked; existing smooth-crew open-shacket and restricted half-over-full rules remain. Hoodie Fever and named cosplay recipes do not gain these bottoms. Grey has no supplied reference photograph.',
     ],
     inventory: { garments: wardrobe.length, tops: tops.length, longSleeves: longSleeves.length, halfSleeves: tops.filter(g => g.model === 'short-sleeve').length, hoodies: hoodieTops().length, sweatshirts: sweatshirtTops().length, bottoms: allBottoms.length, outerwear: wardrobe.filter(g => g.category === 'outerwear').length },
     summary: {
-      garmentCombinations: new Set(combinations.map(item => compositionKey(item.garmentIds))).size,
+      garmentCombinations: groupedVariants.size,
       styledPhotoTarget: combinations.length,
       availablePhotos,
       missingPhotos: combinations.length - covered.length,
@@ -114,7 +122,7 @@ export function outfitImageCoverage() {
       missingDeliverableFiles: combinations.length * 2 - availableFiles,
     },
     boardCoverage: {
-      availableBoards: new Set(combinations.map(item => compositionKey(item.garmentIds))).size,
+      availableBoards: groupedVariants.size,
       stylingVariants: combinations.length,
       missingBoards: 0,
       reusableGarmentImages: wardrobe.length,
@@ -137,8 +145,6 @@ export function outfitImageCoverage() {
       }];
     }),
     combinations,
-    garmentCombinations: [...new Set(combinations.map(item => compositionKey(item.garmentIds)))].map(key => ({
-      key, variants: combinations.filter(item => compositionKey(item.garmentIds) === key).map(item => item.key),
-    })),
+    garmentCombinations: [...groupedVariants].map(([key, variants]) => ({ key, variants })),
   };
 }

@@ -46,7 +46,7 @@ describe('Collection combinations', () => {
     expect(request.selection.pieces[0]).toMatchObject({ size: 'L', color: '#eeeef0' });
     expect(request.selection.pieces[1]).toMatchObject({ size: null, model: 'short-sleeve', ownership: 'confirmed' });
     expect(request.selection.pieces[1].detail).toContain('Crossed V stitching');
-    expect(request.selection.pieces[1].reference.url).toBe('https://zanark.github.io/Valet-de-chambre/editorial/charcoal-half-sleeve.webp');
+    expect(request.selection.pieces[1].reference.url).toMatch(/^https:\/\/zanark\.github\.io\/Valet-de-chambre\/editorial\/garments\/outlined\/charcoal-half-sleeve\.webp\?v=[a-f0-9]{12}$/);
     expect(request.assessment).toBeNull();
     expect(request).not.toHaveProperty('preferences');
     expect(request).not.toHaveProperty('privateTools');

@@ -463,5 +463,106 @@
       "bottom": "editorial/cosplay-templates/spider-man-stitched-bottom-mask.png"
     },
     "limits": "ONE INTEGRATED BLACK/RED STITCHED-SLEEVE TOP / Reusable fictional adult Indian male photograph. Only selected authorized bottom colour changes; black torso, red emblem, permanently attached bright red sleeves and all other unmasked pixels remain unchanged. No separate inner or added outer. Retains photographed straight cargo-denim geometry for black cargo joggers, whose actual gathered-cuff construction is shown in product boards. Smooth knit, emblem, dyes, dimensions and personal fit are approximate. Untucked and theatrical action are assistant choices, not owner-selected pose. Shoes are presentation styling, not inventory. Not a new dedicated exact-outfit editorial or actual-wear evidence. Pose-uniqueness checks paused, not passed."
+  },
+  "pleated-henley-tucked": {
+    "family": "pleated-henley-tucked",
+    "photo": "editorial/templates/pleated-joggers/henley-tucked.webp",
+    "sha256": "e5cbdb46625c48d385c0e627b2198aeff14da88909261b6f849aeef88b1345f7",
+    "masks": {
+      "top": "editorial/templates/pleated-joggers/henley-tucked-top.png",
+      "bottom": "editorial/templates/pleated-joggers/henley-tucked-bottom.png"
+    },
+    "colourScale": 0.95,
+    "limits": "Reused fictional adult Indian male style photograph; approximate garment colour and retained photographic geometry, not exact owned fit, calibrated dye or fibre. Open-hem joggers have no cargo pockets or ankle cuffs. The base retains a heather-like photographic surface and approximate pintuck, waist and pocket construction; selected smooth/ribbed/waffle fabric and oversized volume are not reproduced exactly. All unmasked pixels remain unchanged; bottle, shop and shoes are display props, not inventory. Pose uniqueness review is owner-deferred, not passed."
+  },
+  "pleated-henley-untucked": {
+    "family": "pleated-henley-untucked",
+    "photo": "editorial/templates/pleated-joggers/henley-untucked.webp",
+    "sha256": "89632c59eb8b269e4d646bd669bc4a2ca0518e4a062b35e4cb455ff24ca71a5d",
+    "masks": {
+      "top": "editorial/templates/pleated-joggers/henley-untucked-top.png",
+      "bottom": "editorial/templates/pleated-joggers/henley-untucked-bottom.png"
+    },
+    "colourScale": 0.95,
+    "limits": "Reused fictional adult Indian male style photograph; approximate garment colour and retained photographic geometry, not exact owned fit, calibrated dye or fibre. Open-hem joggers have no cargo pockets or ankle cuffs. The base retains a heather-like photographic surface and approximate pintuck, waist and pocket construction; selected smooth/ribbed/waffle fabric and oversized volume are not reproduced exactly. All unmasked pixels remain unchanged; bottle, shop and shoes are display props, not inventory. Pose uniqueness review is owner-deferred, not passed."
+  },
+  "pleated-full-tucked": {
+    "family": "pleated-full-tucked",
+    "photo": "editorial/templates/pleated-joggers/full-tucked.webp",
+    "sha256": "60bcc6c56173ad03b16464ad397ebebc3dbfa7327ff1448b78bf300a3fe4c742",
+    "masks": {
+      "top": "editorial/templates/pleated-joggers/full-tucked-top.png",
+      "bottom": "editorial/templates/pleated-joggers/full-tucked-bottom.png"
+    },
+    "colourScale": 0.95,
+    "limits": "Reused fictional adult Indian male style photograph; approximate garment colour and retained photographic geometry, not exact owned fit, calibrated dye or fibre. Open-hem joggers have no cargo pockets or ankle cuffs. The base retains a heather-like photographic surface and approximate pintuck, waist and pocket construction; selected smooth/ribbed/waffle fabric and oversized volume are not reproduced exactly. All unmasked pixels remain unchanged; bottle, shop and shoes are display props, not inventory. Pose uniqueness review is owner-deferred, not passed."
+  },
+  "pleated-full-untucked": {
+    "family": "pleated-full-untucked",
+    "photo": "editorial/templates/pleated-joggers/full-untucked.webp",
+    "sha256": "ee5adb699d8b21947e73aa288fa1ded105f9fb7bded817177b12832cd5de0100",
+    "masks": {
+      "top": "editorial/templates/pleated-joggers/full-untucked-top.png",
+      "bottom": "editorial/templates/pleated-joggers/full-untucked-bottom.png"
+    },
+    "colourScale": 0.95,
+    "limits": "Reused fictional adult Indian male style photograph; approximate garment colour and retained photographic geometry, not exact owned fit, calibrated dye or fibre. Open-hem joggers have no cargo pockets or ankle cuffs. The base retains a heather-like photographic surface and approximate pintuck, waist and pocket construction; selected smooth/ribbed/waffle fabric and oversized volume are not reproduced exactly. All unmasked pixels remain unchanged; bottle, shop and shoes are display props, not inventory. Pose uniqueness review is owner-deferred, not passed."
+  },
+  "pleated-half-tucked": {
+    "family": "pleated-half-tucked",
+    "photo": "editorial/templates/pleated-joggers/half-tucked.webp",
+    "sha256": "7710f200af342127cb9a902f88198e1def1cc4ef5306cbf50925aae64f90797a",
+    "masks": {
+      "top": "editorial/templates/pleated-joggers/half-tucked-top.png",
+      "bottom": "editorial/templates/pleated-joggers/half-tucked-bottom.png"
+    },
+    "colourScale": 0.95,
+    "limits": "Reused fictional adult Indian male style photograph; approximate garment colour and retained photographic geometry, not exact owned fit, calibrated dye or fibre. Open-hem joggers have no cargo pockets or ankle cuffs. The base retains a heather-like photographic surface and approximate pintuck, waist and pocket construction; selected smooth/ribbed/waffle fabric and oversized volume are not reproduced exactly. All unmasked pixels remain unchanged; bottle, shop and shoes are display props, not inventory. Pose uniqueness review is owner-deferred, not passed."
+  },
+  "pleated-half-untucked": {
+    "family": "pleated-half-untucked",
+    "photo": "editorial/templates/pleated-joggers/half-untucked.webp",
+    "sha256": "8a878f0ab0baa09ec87a18d1c80e07c3758f6679b296057960220de06887d23b",
+    "masks": {
+      "top": "editorial/templates/pleated-joggers/half-untucked-top.png",
+      "bottom": "editorial/templates/pleated-joggers/half-untucked-bottom.png"
+    },
+    "colourScale": 0.95,
+    "limits": "Reused fictional adult Indian male style photograph; approximate garment colour and retained photographic geometry, not exact owned fit, calibrated dye or fibre. Open-hem joggers have no cargo pockets or ankle cuffs. The base retains a heather-like photographic surface and approximate pintuck, waist and pocket construction; selected smooth/ribbed/waffle fabric and oversized volume are not reproduced exactly. All unmasked pixels remain unchanged; bottle, shop and shoes are display props, not inventory. Pose uniqueness review is owner-deferred, not passed."
+  },
+  "pleated-layered": {
+    "family": "pleated-layered",
+    "photo": "editorial/templates/pleated-joggers/layered.webp",
+    "sha256": "18757d3c2cf5b33aa7ea5f7e2682ecbccfeb98066e5e321bf1ad6bae30e99d95",
+    "masks": {
+      "top": "editorial/templates/pleated-joggers/layered-top.png",
+      "outer": "editorial/templates/pleated-joggers/layered-outer.png",
+      "bottom": "editorial/templates/pleated-joggers/layered-bottom.png"
+    },
+    "colourScale": 0.95,
+    "limits": "Reused fictional adult Indian male style photograph; approximate garment colour and retained photographic geometry, not exact owned fit, calibrated dye or fibre. Open-hem joggers have no cargo pockets or ankle cuffs. The base retains a heather-like photographic surface and approximate pintuck, waist and pocket construction; selected smooth/ribbed/waffle fabric and oversized volume are not reproduced exactly. All unmasked pixels remain unchanged; bottle, shop and shoes are display props, not inventory. Pose uniqueness review is owner-deferred, not passed."
+  },
+  "pleated-shacket": {
+    "family": "pleated-shacket",
+    "photo": "editorial/templates/pleated-joggers/shacket.webp",
+    "sha256": "00c42a86a2b47c265b2448c44422af82edde93709620d6f12eacf3961e03e988",
+    "masks": {
+      "top": "editorial/templates/pleated-joggers/shacket-top.png",
+      "outer": "editorial/templates/pleated-joggers/shacket-outer.png",
+      "bottom": "editorial/templates/pleated-joggers/shacket-bottom.png"
+    },
+    "colourScale": 0.95,
+    "limits": "Reused fictional adult Indian male style photograph; approximate garment colour and retained photographic geometry, not exact owned fit, calibrated dye or fibre. Open-hem joggers have no cargo pockets or ankle cuffs. The base retains a heather-like photographic surface and approximate pintuck, waist and pocket construction; selected smooth/ribbed/waffle fabric and oversized volume are not reproduced exactly. All unmasked pixels remain unchanged; bottle, shop and shoes are display props, not inventory. Pose uniqueness review is owner-deferred, not passed. Corduroy collar and flap-pocket geometry remain even for checked and denim-look outers; local checks only approximate the selected pattern."
+  },
+  "pleated-sweatshirt-untucked": {
+    "family": "pleated-sweatshirt-untucked",
+    "photo": "editorial/templates/pleated-joggers/sweatshirt.webp",
+    "sha256": "bec6ad2182c538db8e32e1c032694b5d99670b1a9158b3188eab9782b3de3fa6",
+    "masks": {
+      "top": "editorial/templates/pleated-joggers/sweatshirt-top.png",
+      "bottom": "editorial/templates/pleated-joggers/sweatshirt-bottom.png"
+    },
+    "colourScale": 0.95,
+    "limits": "Reused fictional adult Indian male style photograph; approximate garment colour and retained photographic geometry, not exact owned fit, calibrated dye or fibre. Open-hem joggers have no cargo pockets or ankle cuffs. The base retains a heather-like photographic surface and approximate pintuck, waist and pocket construction; selected smooth/ribbed/waffle fabric and oversized volume are not reproduced exactly. All unmasked pixels remain unchanged; bottle, shop and shoes are display props, not inventory. Pose uniqueness review is owner-deferred, not passed."
   }
 }

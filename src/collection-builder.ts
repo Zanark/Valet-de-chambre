@@ -4,6 +4,18 @@ import { garmentImageName } from './garment-art';
 import { fashionReview } from './fashion-score';
 import cargoDenim from './cargo-denim-style.json' with { type: 'json' };
 
+const ownedLooks = outfitCombinations().filter(outfit => !outfitUsesReference(outfit));
+const matchableSets = new Map<string, Outfit[]>();
+for (const outfit of ownedLooks) {
+  if (!(hasOutfitArtwork(outfit) || isCosplayOutfit(outfit) || outfit.outerId || outfit.bottomId === cargoDenim.id
+    || wardrobe.some(g => g.id === outfit.bottomId && g.model === 'pleated-jogger')
+    || wardrobe.some(g => g.id === outfit.topId && (g.model === 'hoodie' || g.model === 'sweatshirt')))) continue;
+  const key = outfitGarmentIds(outfit).sort().join('|');
+  const group = matchableSets.get(key) ?? [];
+  group.push(outfit);
+  matchableSets.set(key, group);
+}
+
 export function selectedGarments(ids: readonly string[]): Garment[] {
   const unique = new Set(ids);
   if (unique.size !== ids.length) throw new Error('A garment can only be selected once.');
@@ -23,8 +35,7 @@ export function ownedPieces(outfit: Outfit): string[] {
 
 export function garmentLooks(id: string): Outfit[] {
   selectedGarments([id]);
-  const looks = outfitCombinations().filter(outfit => !outfitUsesReference(outfit)
-    && outfitGarmentIds(outfit).includes(id));
+  const looks = ownedLooks.filter(outfit => outfitGarmentIds(outfit).includes(id));
   return [...new Map(looks.map(outfit => [outfitImage(outfit), outfit])).values()]
     .sort((a, b) => Number(hasOutfitArtwork(b)) - Number(hasOutfitArtwork(a)));
 }
@@ -32,14 +43,9 @@ export function garmentLooks(id: string): Outfit[] {
 export function matchCollection(ids: readonly string[], current?: Outfit): Outfit | undefined {
   const pieces = selectedGarments(ids);
   if (pieces.length < 2 || pieces.filter(item => item.category === 'bottom').length !== 1) return undefined;
-  const matches = outfitCombinations().filter(outfit => {
-    const garmentIds = outfitGarmentIds(outfit);
-    return garmentIds.length === pieces.length && garmentIds.every(id => ids.includes(id))
-      && !outfitUsesReference(outfit)
-      && (hasOutfitArtwork(outfit) || isCosplayOutfit(outfit) || outfit.outerId || outfit.bottomId === cargoDenim.id
-        || wardrobe.some(g => g.id === outfit.topId && (g.model === 'hoodie' || g.model === 'sweatshirt')));
-  });
+  const matches = matchableSets.get([...ids].sort().join('|')) ?? [];
   if (current) {
+    if (matches.some(outfit => outfitKey(outfit) === outfitKey(current)) && validOutfit(current)) return { ...current };
     return matches.find(outfit => outfitKey(outfit) === outfitKey(current))
       ?? matches.find(outfit => outfitTuck(outfit) === outfitTuck(current))
       ?? matches[0];

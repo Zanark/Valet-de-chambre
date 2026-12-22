@@ -4,9 +4,10 @@ import cosplayStyle from './cosplay-style.json' with { type: 'json' };
 import { cosplayGarmentIds, cosplayLookFor } from './cosplay-data';
 import { standaloneCosplayFor, standaloneCosplayLooks } from './standalone-cosplay';
 import { cosplayHems } from './cosplay-hems';
+import { pleatedJoggerIds } from './pleated-jogger-data';
 
 export type GalleryOuter = 'charcoal' | 'light-olive' | 'cloud-white' | 'warm-sand' | 'navy-blue' | `owned-${string}`;
-export type TrouserKind = 'cargo' | 'jeans' | 'cargo-jogger';
+export type TrouserKind = 'cargo' | 'jeans' | 'cargo-jogger' | 'pleated-jogger';
 
 export function isGalleryOuter(value: unknown): value is GalleryOuter {
   return typeof value === 'string' && (['charcoal', 'light-olive', 'cloud-white', 'warm-sand', 'navy-blue'].includes(value)
@@ -15,8 +16,8 @@ export function isGalleryOuter(value: unknown): value is GalleryOuter {
 
 export function trouserKind(bottomId: string): TrouserKind {
   const garment = getGarment(bottomId);
-  if (garment.category !== 'bottom' || !['cargo', 'jeans', 'cargo-jogger'].includes(garment.model)) {
-    throw new Error('Choose known cargo jeans, cargo joggers or plain denim.');
+  if (garment.category !== 'bottom' || !['cargo', 'jeans', 'cargo-jogger', 'pleated-jogger'].includes(garment.model)) {
+    throw new Error('Choose known cargo jeans, cargo joggers, pleated joggers or plain denim.');
   }
   return garment.model as TrouserKind;
 }
@@ -44,6 +45,8 @@ function shirtsFor(outfit: Outfit) {
 }
 
 export function fashionShirts(style: FashionDirection) {
+  if (style.id === 'psuedo-pleats') return wardrobe.filter(garment => garment.category === 'top'
+    && ['long-sleeve', 'short-sleeve', 'sweatshirt'].includes(garment.model) && !cosplayGarmentIds.has(garment.id));
   return shirtsFor(style.variants[0].outfit);
 }
 
@@ -68,6 +71,7 @@ export const fashionDirections: FashionDirection[] = [
     variants: [
       { id: 'grunge', name: 'Cargo variant', outfit: { topId: 'white-tee', bottomId: 'black-cargos', layered: true } },
       { id: 'skater', name: 'Denim variant', outfit: { topId: 'white-tee', bottomId: 'blue-jeans', layered: true } },
+      { id: 'skater-pleated', name: 'Pleated jogger variant', outfit: { topId: 'white-tee', bottomId: 'grey-pleated-joggers', layered: true, shortSleeveColor: 'charcoal' } },
     ] },
   { id: 'minimal', name: 'Full-sleeve casual', note: 'Crew-neck full sleeves share one style. Colour and smooth or ribbed texture are clothing options, not extra styles.',
     overviewOutfit: { topId: 'lilac-tee', bottomId: 'blue-jeans', tuck: 'tucked' },
@@ -103,6 +107,7 @@ export const fashionDirections: FashionDirection[] = [
     variants: [
       { id: 'shacket-cargo', name: 'Cargo variant', outfit: { topId: 'white-tee', bottomId: 'black-cargos', outerId: outer.id } },
       { id: 'shacket-denim', name: 'Denim variant', outfit: { topId: 'white-tee', bottomId: 'blue-jeans', outerId: outer.id } },
+      { id: 'shacket-pleated', name: 'Pleated jogger variant', outfit: { topId: 'white-tee', bottomId: 'grey-pleated-joggers', outerId: outer.id } },
     ],
   })),
   ...hoodieTops().filter(() => hoodieBottoms().length > 0).slice(0, 1).map(top => ({
@@ -117,14 +122,21 @@ export const fashionDirections: FashionDirection[] = [
   })),
   ...sweatshirtTops().slice(0, 1).map(top => ({
     id: 'sweatshirts', name: 'Sweatshirts',
-    note: 'One crew-neck sweatshirt, untucked over owned cargo joggers or cargo jeans. Grey and black share an oversized drop-shoulder construction with rib cuffs and hem; “heavy fleece” is a listing description, not verified fibre or weight. Olive, mocha bisque and pink clay use the separate supplied crew construction. No plain straight-fit jeans, straight cargo trousers, tucked hems or added layers in this edit. Size, fibre, dimensions and personal fit remain unknown. Reused photographs are labelled construction and colour approximations, not new dedicated outfit editorials.',
+    note: 'One crew-neck sweatshirt, untucked over owned cargo joggers, cargo jeans or open-hem Pleated Joggers. Grey and black share an oversized drop-shoulder construction with rib cuffs and hem; “heavy fleece” is a listing description, not verified fibre or weight. Olive, mocha bisque and pink clay use the separate supplied crew construction. No plain straight-fit jeans, straight cargo trousers, tucked hems or added layers in this edit. Size, fibre, dimensions and personal fit remain unknown. Reused photographs are labelled construction and colour approximations, not new dedicated outfit editorials.',
     overviewOutfit: { topId: top.id, bottomId: 'black-cargo-joggers' },
     overviewArt: { name: 'styles/sweatshirts-courtyard', alt: 'Sweatshirts reusable family preview: a fictional adult Indian male in a terracotta courtyard playfully tossing an orange above one hand, wearing an oversized grey crew-neck sweatshirt and black cargo joggers. Full face and shoes visible. Generated style approximation; orange and shoes are props, not inventory or a dedicated exact-outfit editorial.' },
     variants: [
       { id: 'sweatshirt-joggers', name: 'Cargo jogger variant', outfit: { topId: top.id, bottomId: 'black-cargo-joggers' } },
       { id: 'sweatshirt-cargo-denim', name: 'Cargo jeans variant', outfit: { topId: top.id, bottomId: 'indigo-cargo-jeans' } },
+      { id: 'sweatshirt-pleated', name: 'Pleated jogger variant', outfit: { topId: top.id, bottomId: 'grey-pleated-joggers' } },
     ],
   })),
+  { id: 'psuedo-pleats', name: 'Psuedo Pleats',
+    note: 'Owner-confirmed Pleated Joggers: drawstring waist, front vertical pintuck / crease detailing and relaxed straight / wide open hems, not tailored pleats, cargo pockets or gathered cuffs. Tucked Henleys and oversized tops lead; legal untucked variants remain available. Sweatshirts stay untucked; open shackets and half-over-full layers have their own variants. Grey has no supplied photograph and is an approximation. Size, fibre, dimensions and actual fit are unknown. Reused style photographs are not dedicated exact-outfit editorials.',
+    overviewOutfit: { topId: 'black-henley', bottomId: 'grey-pleated-joggers' },
+    overviewArt: { name: 'styles/psuedo-pleats-protein-mart', alt: 'Psuedo Pleats reusable style photograph: fictional adult Indian male in grey relaxed open-hem pleated joggers and a black smooth Henley tucked in, examining the label of a protein-shake bottle inside a shopping mart. Complete face and shoes visible. Grey is approximate because no grey reference photo was supplied. Bottle, mart and shoes are display props, not inventory. Reused style preview, not a dedicated exact-outfit editorial or actual fit.' },
+    variants: [{ id: 'psuedo-pleats', name: 'Pleated Joggers', outfit: { topId: 'black-henley', bottomId: 'grey-pleated-joggers' } }],
+  },
   { id: 'cosplay', name: 'Cosplay',
     note: `Named costumes, only their specified owned pieces. Existing costumes remain untucked; Spider-Man alone offers an optional tucked hem over black/red/charcoal full sleeves with owned black cargo jeans or black/brown cargo joggers. The original four use full sleeves under oversized half sleeves; no charcoal inner for Classic or Omniverse. Albedo also admits the owner-requested charcoal cargo jeans. ${standaloneCosplayLooks.map(look => look.note).join(' ')} Reusable fictional-model previews are not new dedicated editorials, personal fit or actual-wear evidence. Omnitrix devices are props, not inventory.`,
     overviewOutfit: { topId: 'black-henley', outerId: 'ben-ten-classic-half-sleeve', bottomId: 'green-cargo-joggers' },
@@ -137,6 +149,16 @@ export const fashionDirections: FashionDirection[] = [
 ];
 
 export function fashionOutfit(variant: FashionVariant, untucked: boolean, outer: GalleryOuter = 'charcoal', bottomId = variant.outfit.bottomId, shirtId?: string): Outfit {
+  if (variant.id === 'psuedo-pleats') {
+    const top = getGarment(shirtId ?? variant.outfit.topId);
+    if (!pleatedJoggerIds.has(bottomId) || !['long-sleeve', 'short-sleeve', 'sweatshirt'].includes(top.model)
+      || cosplayGarmentIds.has(top.id)) throw new Error('Choose an owned ordinary top and Pleated Joggers.');
+    const outfit: Outfit = { topId: top.id, bottomId,
+      ...(top.model === 'sweatshirt' ? {} : top.model === 'short-sleeve'
+        ? untucked ? {} : { tuck: 'tucked' as const } : untucked ? { tuck: 'untucked' as const } : {}) };
+    if (!validOutfit(outfit)) throw new Error('Unsupported Pleated Joggers styling.');
+    return outfit;
+  }
   const standalone = standaloneCosplayFor(variant.outfit.topId);
   if (standalone) {
     const outfit = { ...variant.outfit, topId: shirtId ?? variant.outfit.topId, bottomId };

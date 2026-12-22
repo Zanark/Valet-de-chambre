@@ -591,6 +591,78 @@
       "sha256": "12145137960aa5db8dac9333ae387804ee28d380ee733e798c83d1aa6403fa57",
       "source": "../transparent/spider-man-stitched-top.webp",
       "sourceSHA256": "8bb37eb1964dc19b111c18762347a2d6a461cd5cd183b279e1071859347417da"
+    },
+    {
+      "id": "beige-pleated-joggers",
+      "path": "beige-pleated-joggers.webp",
+      "sha256": "ef87af14a7d8f4bde000bfd6c3d12f1ee7c387814de5686a3fb9783df81f9a81",
+      "width": 600,
+      "height": 800,
+      "source": "../transparent/beige-pleated-joggers.webp",
+      "sourceSHA256": "3652bb13095b06cda41d160e7f5a788edff8855a97c985f5363e98436857bc8c",
+      "generatedMasterPNG_SHA256": "75862f0866b6b61921cfbd36062d4bae25bde38cb650ecaae8ee2d724ba6928a",
+      "method": "Generated beige garment-only photographic master; local masked linear-light colour derivative and white-background extraction. Not actual-owned photography.",
+      "limits": "Grey has no supplied photograph. All six colours and retained base construction are approximate. No fibre, size or actual fit inferred."
+    },
+    {
+      "id": "black-pleated-joggers",
+      "path": "black-pleated-joggers.webp",
+      "sha256": "b16f4ffb8f3fdbe75ed05f6d25ff828aa91dfef5ff673bedbf4c91c3978dff7d",
+      "width": 600,
+      "height": 800,
+      "source": "../transparent/black-pleated-joggers.webp",
+      "sourceSHA256": "861bce7c0931a74043d8441a18f2b751a4998692a331e6f705d35e849fe30704",
+      "generatedMasterPNG_SHA256": "75862f0866b6b61921cfbd36062d4bae25bde38cb650ecaae8ee2d724ba6928a",
+      "method": "Generated beige garment-only photographic master; local masked linear-light colour derivative and white-background extraction. Not actual-owned photography.",
+      "limits": "Grey has no supplied photograph. All six colours and retained base construction are approximate. No fibre, size or actual fit inferred."
+    },
+    {
+      "id": "navy-blue-pleated-joggers",
+      "path": "navy-blue-pleated-joggers.webp",
+      "sha256": "adb1e0cb479ae48cbb86f4256d2e0d1306412f338e4386d04cc9f5582e1ebe65",
+      "width": 600,
+      "height": 800,
+      "source": "../transparent/navy-blue-pleated-joggers.webp",
+      "sourceSHA256": "00a56402ef23db72792781b0bd9a8acee15ae7aa0256df96a1386e53b5310342",
+      "generatedMasterPNG_SHA256": "75862f0866b6b61921cfbd36062d4bae25bde38cb650ecaae8ee2d724ba6928a",
+      "method": "Generated beige garment-only photographic master; local masked linear-light colour derivative and white-background extraction. Not actual-owned photography.",
+      "limits": "Grey has no supplied photograph. All six colours and retained base construction are approximate. No fibre, size or actual fit inferred."
+    },
+    {
+      "id": "olive-green-pleated-joggers",
+      "path": "olive-green-pleated-joggers.webp",
+      "sha256": "eb26c436cbc96e7d9d591860c9f1d3695fac6ad98dbdcbaa859189ca85630690",
+      "width": 600,
+      "height": 800,
+      "source": "../transparent/olive-green-pleated-joggers.webp",
+      "sourceSHA256": "699cabfc657354244c26a123e44226d47b3ec63fc3ac52bf30a953b44c964c4a",
+      "generatedMasterPNG_SHA256": "75862f0866b6b61921cfbd36062d4bae25bde38cb650ecaae8ee2d724ba6928a",
+      "method": "Generated beige garment-only photographic master; local masked linear-light colour derivative and white-background extraction. Not actual-owned photography.",
+      "limits": "Grey has no supplied photograph. All six colours and retained base construction are approximate. No fibre, size or actual fit inferred."
+    },
+    {
+      "id": "brown-pleated-joggers",
+      "path": "brown-pleated-joggers.webp",
+      "sha256": "c8e5594a02446a90ead7e8f118a5330a478f61ad8f9653831d5d20bbf8f79e8f",
+      "width": 600,
+      "height": 800,
+      "source": "../transparent/brown-pleated-joggers.webp",
+      "sourceSHA256": "803d3d2c6581ffe37c146e5635a7a7e4ed62dd36314c1fd0e68d729f3bbd2cca",
+      "generatedMasterPNG_SHA256": "75862f0866b6b61921cfbd36062d4bae25bde38cb650ecaae8ee2d724ba6928a",
+      "method": "Generated beige garment-only photographic master; local masked linear-light colour derivative and white-background extraction. Not actual-owned photography.",
+      "limits": "Grey has no supplied photograph. All six colours and retained base construction are approximate. No fibre, size or actual fit inferred."
+    },
+    {
+      "id": "grey-pleated-joggers",
+      "path": "grey-pleated-joggers.webp",
+      "sha256": "1c2ac1170f33ce0f9f09f3826bdbe7eb7d3740f112808f54b8d009897b160386",
+      "width": 600,
+      "height": 800,
+      "source": "../transparent/grey-pleated-joggers.webp",
+      "sourceSHA256": "742cabb6bb871880bc9c0617dcd01bc00901ee6c76b69e1d81680d71f3b76859",
+      "generatedMasterPNG_SHA256": "75862f0866b6b61921cfbd36062d4bae25bde38cb650ecaae8ee2d724ba6928a",
+      "method": "Generated beige garment-only photographic master; local masked linear-light colour derivative and white-background extraction. Not actual-owned photography.",
+      "limits": "Grey has no supplied photograph. All six colours and retained base construction are approximate. No fibre, size or actual fit inferred."
     }
   ],
   "review": {
