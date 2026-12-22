@@ -5,7 +5,18 @@ It preserves the actual brief, attempts, failures, decisions and limits as a
 readable project story for later video-script research.
 
 Canonical editable input: [manuscript.json](manuscript.json).
-The current source is **v116-black-without-new-photographs**, with133 scenes.
+The current source is **v117-ink-and-breathing-room**, with134 scenes.
+Its newest scene follows stronger light-theme fancy lettering and a subsequent
+smaller Collection footer. It preserves the real selector-specificity failure,
+the empty test-discovery false start and the corrected desktop/phone/theme
+checks. All disclaimer words remain at11px, with8px bottom padding; the actual
+four-state native strip is inspected. Source cutoff is22December12:10:35.270557IST.
+The footer request has no invented exact timestamp. Spending and sweatshirt
+work remain active; combined publication and renewed frozen-edition/owner
+appearance review are not inferred. All132 pre-black scenes remain unchanged;
+the black scene gains its actual source-publication/initiation continuation.
+
+The preceding source is **v116-black-without-new-photographs**, with133 scenes.
 Its newest scene follows the deep-black oversized corduroy request without
 new photographs: honest navy-derived construction,48 reviewed palettes,
 independent judgments and an old cargo snapshot that must not be rewritten

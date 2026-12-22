@@ -1,0 +1,17 @@
+# Darker fancy-text shadows and a compact Collection footer
+
+Status: IN_PROGRESS
+Milestone: Local responsive/theme journeys and four-state native footer review pass; combined publication pending
+Dependencies: Existing editorial display-text token and Collection layout; no garment-data changes
+Purpose: Follow the owner's darker-light-theme lettering request and reduce the tall Collection disclaimer without hiding it or shrinking its text.
+Tasks:
+- [x] Darken only the existing light-theme fancy-text shadows; preserve ordinary text, geometry, dark theme and forced-colour overrides.
+- [x] Reduce Collection bottom padding to8px in both visible panel modes and keep disclaimer line-height1.4/11px text.
+- [x] Exercise desktop/phone and light/dark layouts and inspect the actual four-state native footer capture.
+- [ ] Include this bounded refinement in the combined qualified source publication.
+Acceptance criteria: Fancy headings/logos have visibly stronger light-theme shadows without affecting plain controls or dark mode. The full disclaimer remains readable, wraps naturally and has at most9px bottom space; Collection remains usable with native scrolling and the protected preview is unchanged.
+Completion evidence: Existing display token changes from warm-dark32%/18% to darker58%/32% alpha, with original offsets/blur unchanged. Shadow journey passes ordinary-text/no-layout-shift/dark-mode checks. Footer journey passes at1440/390px in both themes; actual native four-state sheet inspected. No font-size reduction, content deletion, global gap change or owner-browser interaction.
+Completion log:
+- 2026-12-22 - Owner asks for darker fancy shadows in light theme, then supplies a screenshot of excessive Collection-footer height. Initial footer override does not win: the shared :is selector includes Tools IDs, raising its specificity even when it matches the wardrobe class. Actual CSSOM readback shows34.56px padding versus intended8px. Match the root-ID boundary instead of using !important, and retain existing header/card gaps. The corrected test passes all four states; the earlier failures and Windows test-file regex discovery error remain private evidence. Native footer text remains complete with8px bottom padding. Fancy-shadow journey passes separately; combined final validation/publication remain pending.
+
+GitHub issue: https://github.com/Zanark/Valet-de-chambre/issues/95

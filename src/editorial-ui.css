@@ -10,7 +10,7 @@
   --glass-action: rgb(255 255 255 / clamp(0, calc(.3 * var(--editorial-surface-strength, 1)), 1));
   --glass-selected: rgb(120 59 59 / clamp(0, calc(.12 * var(--editorial-surface-strength, 1)), 1));
   --editorial-shadow: 0 8px 26px rgb(23 23 21 / .07);
-  --editorial-text-shadow: 0 1px 1px rgb(35 28 24 / .32), 0 3px 6px rgb(35 28 24 / .18);
+  --editorial-text-shadow: 0 1px 1px rgb(20 16 13 / .58), 0 3px 6px rgb(20 16 13 / .32);
 }
 
 .editorial-ui :is(h1, h2, h3, h4, .wordmark, .cover-deck, .section-number,
@@ -558,6 +558,7 @@
 }
 .editorial-ui #studio-view:has(.workspace[data-panel=wardrobe]) { flex-shrink: 0; }
 .editorial-ui .workspace[data-panel=wardrobe] { grid-template-rows: auto minmax(min-content, 1fr); }
+#app.editorial-ui .workspace > .wardrobe { padding-bottom: 8px; }
 .editorial-ui .workspace[data-panel=wardrobe] > .wardrobe { min-height: min-content; height: auto; }
 .editorial-ui .workspace[data-panel=wardrobe] #garments { height: 260px; min-height: 260px; flex-basis: 260px; }
 .editorial-ui .workspace[data-panel=wardrobe] .outfit-desk { contain: size; }
@@ -616,6 +617,7 @@
 .editorial-ui #stylist-pages { gap: 20px; overflow-y: auto; overscroll-behavior: contain; }
 .editorial-ui #recommendation p:not(.pairing-kicker) { font-size: 14px; line-height: 1.75; }
 .editorial-ui :is(.stylist-footnote, .inventory-footer, .garment-looks-note) { font-size: 11px; line-height: 1.65; }
+.editorial-ui .inventory-footer { line-height: 1.4; }
 
 .editorial-ui .cover-sheet > .outfit-caption {
   grid-template-columns: repeat(2, minmax(0, 1fr));

@@ -623,6 +623,7 @@ test('light display headings and logos share readable shadows without changing o
       };
     }, targets);
     expect(result.reference).not.toBe('none');
+    expect(Number(result.reference.match(/rgba\([^)]*,\s*([\d.]+)\)/)?.[1])).toBeGreaterThan(.5);
     for (const style of result.styles) {
       expect(style.shadow).toBe(result.reference);
       expect(style.family).toContain('Bodoni Moda');
@@ -652,6 +653,33 @@ test('light display headings and logos share readable shadows without changing o
   await page.emulateMedia({ forcedColors: 'active' });
   for (const selector of targets) expect(await page.locator(selector).first().evaluate(element => getComputedStyle(element).textShadow)).toBe('none');
   for (const element of await statistics.all()) expect(await element.evaluate(node => getComputedStyle(node).textShadow)).toBe('none');
+});
+
+test('Collection disclaimer stays readable in a compact footer on desktop and phone', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('./');
+  await enter(page);
+  for (const width of [1440, 390]) {
+    await page.setViewportSize({ width, height: 900 });
+    for (const theme of ['light', 'dark'] as const) {
+      await setTheme(page, theme);
+      const footer = page.locator('.inventory-footer');
+      await footer.scrollIntoViewIfNeeded();
+      await expect(footer).toHaveText('ONLY WHAT YOU OWN. GENERATED PRODUCT IMAGES ARE APPROXIMATE.');
+      const measures = await footer.evaluate(element => {
+        const panel = element.closest('.wardrobe')!;
+        const footerBox = element.getBoundingClientRect();
+        const panelBox = panel.getBoundingClientRect();
+        const garments = panel.querySelector('#garments')!.getBoundingClientRect();
+        return { height: footerBox.height, bottom: panelBox.bottom - footerBox.bottom,
+          total: panelBox.bottom - garments.bottom, font: parseFloat(getComputedStyle(element).fontSize) };
+      });
+      expect(measures.font).toBeGreaterThanOrEqual(11);
+      expect(measures.bottom).toBeLessThanOrEqual(9);
+      expect(measures.height).toBeLessThanOrEqual(47);
+      expect(measures.total).toBeLessThanOrEqual(width === 1440 ? 70 : 76);
+    }
+  }
 });
 
 test('cards, controls and preview use the same material without extra opaque frames', { tag: '@local-visual-audit' }, async ({ page }) => {
