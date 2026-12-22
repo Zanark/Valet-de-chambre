@@ -61,6 +61,7 @@ test('automatic Tools preserve complete imagery, disclosure navigation and uncra
       await setTheme(page, theme);
       await tool(page, 'board');
       const image = page.locator('.automatic-board img').first();
+      await screen(page, image);
       await image.evaluate(image => (image as HTMLImageElement).decode());
       await expect(page.locator('#board-form')).toHaveCount(0);
       expect(await page.locator('.automatic-board').evaluate(element => element.clientWidth)).toBeGreaterThan(220);
@@ -70,7 +71,10 @@ test('automatic Tools preserve complete imagery, disclosure navigation and uncra
       await screen(page, card);
       expect(await card.locator('.outfit-board').evaluate(element => element.clientHeight)).toBeGreaterThanOrEqual(600);
       expect(await card.locator('img').count()).toBeGreaterThanOrEqual(2);
-      await card.locator('img').evaluateAll(images => Promise.all(images.map(image => (image as HTMLImageElement).decode())));
+      for (const image of await card.locator('img').all()) {
+        await screen(page, image);
+        await image.evaluate((image: HTMLImageElement) => image.decode());
+      }
       const painted = await card.evaluate(card => {
         const width = card.getBoundingClientRect().width;
         return { width, photos: [...card.querySelectorAll('img')].map(image => {

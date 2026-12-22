@@ -2760,6 +2760,13 @@ preserves the browser's lazy-loading contract and verifies actual
 reachability; enlarging the timeout or treating an unrequested image as
 already decoded would not.
 
+The same prerequisite belongs in automatic Tools: use the existing screen
+helper before decoding a required board or card image. An isolated pass
+does not erase a complete-run timeout. Keep the194-pass/one-failure local
+diagnostic separate from the168-pass hosted failure and from the subsequent
+fourteen-case focused pass; only the replacement complete hosted run can
+qualify its release.
+
 Now change the constraint: the local file contains an unpublished edit.
 Existence takes precedence in the server, and unequal bytes disqualify cleanup.
 Build/test/onboarding hooks restore missing Git originals when tools need

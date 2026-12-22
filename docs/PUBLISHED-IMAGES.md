@@ -132,3 +132,12 @@ images into view before awaiting decode, preserving all viewport/theme/
 bounds assertions and the original timeout. All five comparison cases pass.
 Website50969139928 is cancelled as superseded before publishing this test
 correction; its successful build and guards are not a completed release.
+
+The next complete local diagnostic executes all195 cases:194 pass and the
+Tools image-decode assertion times out, with no skipped cases. Exact hosted
+Website50971484360 fails at the same assertion after168 passes/26 unrun.
+An isolated pass does not erase those failures. The existing screen helper
+now brings each required automatic-board/card image into view before decode.
+All fourteen coupled editorial/mask/comparison/Tools cases pass without
+retries, skipped cases or a larger timeout. Compiled application bytes are
+unchanged; the replacement exact hosted/public release is still pending.
