@@ -27,9 +27,12 @@ Unknown paths are not redirected. A failed remote image keeps the existing
 visible failure treatment, not a substitute or newly generated image.
 
 Photographic bases and masks load with `crossOrigin = 'anonymous'` before
-setting `src`. Both hosts advertise CORS. Without this, an image can appear
-successfully yet taint the canvas and prevent masked recolouring/export.
-The browser regression uses an actual second HTTP origin to catch that case.
+setting `src`; displayed editorials use `crossorigin="anonymous"` too.
+Both hosts advertise CORS. Without this, an image can appear successfully yet
+taint the canvas and prevent masked recolouring/export or editorial palette
+sampling. The browser regression redirects an actual editorial, bases and
+masks through a second HTTP origin, reads pixels and requires the actual
+sampled palette rather than the default.
 
 Before direct Python preparation or copying a local rehearsal, run:
 
@@ -108,3 +111,15 @@ Exact Website50958959665 successfully builds/tests/deploys8bff293. The actual
 public entry and JS/CSS match the qualified candidate. The later nested-source
 cleanup safeguard and its sixth regression are qualified locally; their source
 publication/hosted outcome is recorded separately in workstream94.
+
+A subsequent consumer trace finds that the displayed editorial also feeds
+`photoColors`, independently of the template loader. An isolated production
+fixture reproduces the actual `getImageData` SecurityError before the
+shared photograph helper receives anonymous CORS. Earlier navigation
+timeouts do not prove canvas taint; later development-only attempts stall
+on pending static images/fonts, before the sampling assertion. The corrected
+production fixture passes editorial pixels, actual palette selection and
+template export, and all seven affected functional browser cases pass.
+Build,123 domains and six image guards also pass. Website50964281252 for
+093d35e is deliberately cancelled as superseded, not reported successful.
+The corrected application still requires its exact hosted/public release.

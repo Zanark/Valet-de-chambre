@@ -2740,6 +2740,17 @@ The regression redirects real bases and masks through a second HTTP origin
 and requires a ready, readable canvas. Ordinary photographs, private overrides
 and unmasked pixels retain their original meaning.
 
+Trace every pixel consumer, not only the first canvas. The displayed
+editorial also reaches `photoColors` through the wallpaper palette. Fixing
+only the masked-template loader leaves that second route tainted on
+remote-backed localhost. A production fixture proves the actual
+`getImageData` SecurityError; navigation and font timeouts are different
+failures, not evidence for the same diagnosis. The shared photograph helper
+therefore selects anonymous CORS too. Require readable editorial pixels,
+the real sampled palette and exportable masks in the same second-origin
+regression. This is functional image transport, not a reinstated cosmetic
+wallpaper release gate.
+
 Now change the constraint: the local file contains an unpublished edit.
 Existence takes precedence in the server, and unequal bytes disqualify cleanup.
 Build/test/onboarding hooks restore missing Git originals when tools need

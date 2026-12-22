@@ -4,6 +4,8 @@ import { readFile } from 'node:fs/promises';
 import { readFileSync } from 'node:fs';
 import { createServer } from 'node:http';
 import photoTemplates from '../../src/outfit-photo-templates.json' with { type: 'json' };
+import { outfitCoverImage } from '../../src/wardrobe';
+import { editorialPath } from '../../src/editorial-assets';
 import { boardCard, bounds, click, enter, select, setTheme } from './viewport-helpers';
 
 const layer = 'lilac-tee--charcoal-half-sleeve--light-grey-jeans--layered';
@@ -21,8 +23,13 @@ async function request(page: Page, button: Locator) {
   return JSON.parse(await readFile((await download.path())!, 'utf-8'));
 }
 
-test('published photographic bases and masks stay canvas-readable after a cross-origin redirect', async ({ page }) => {
-  const allowed = new Set(Object.values(photoTemplates).flatMap(base => [base.photo, ...Object.values(base.masks)]));
+test('published photographic editorials, bases and masks stay canvas-readable after a cross-origin redirect', async ({ page }) => {
+  const outfit = { topId: 'white-tee', bottomId: 'black-cargos', tuck: 'tucked' as const };
+  await page.addInitScript(outfit => localStorage.setItem('valet-wardrobe-v1', JSON.stringify({
+    outfit, saved: [], theme: 'dark',
+  })), outfit);
+  const editorial = editorialPath(outfitCoverImage(outfit));
+  const allowed = new Set([editorial, ...Object.values(photoTemplates).flatMap(base => [base.photo, ...Object.values(base.masks)])]);
   const server = createServer((request, response) => {
     const relative = new URL(request.url ?? '/', 'http://localhost').pathname.slice(1);
     if (!allowed.has(relative)) { response.writeHead(404); response.end('Unknown fixture image.'); return; }
@@ -39,7 +46,18 @@ test('published photographic bases and masks stay canvas-readable after a cross-
       if (!allowed.has(relative)) { await route.continue(); return; }
       await route.fulfill({ status: 302, headers: { Location: `http://127.0.0.1:${address.port}/${relative}` } });
     });
-    await page.goto('./'); await enter(page); await openLayer(page);
+    await page.goto('./', { waitUntil: 'domcontentloaded' }); await enter(page);
+    expect(await page.locator('#look-photo img').evaluate(async (image: HTMLImageElement) => {
+      await image.decode();
+      const canvas = document.createElement('canvas'); canvas.width = canvas.height = 1;
+      const context = canvas.getContext('2d');
+      if (!context) throw new Error('Editorial canvas is unavailable.');
+      context.drawImage(image, 0, 0, 1, 1);
+      return context.getImageData(0, 0, 1, 1).data.length;
+    })).toBe(4);
+    await expect(page.locator('.ambient-wallpaper')).toHaveAttribute('data-source',
+      await page.locator('#look-photo img').evaluate((image: HTMLImageElement) => image.currentSrc || image.src));
+    await openLayer(page);
     const template = page.locator('#board-detail [data-template-key]');
     await expect(template).toHaveAttribute('data-template-ready', 'true');
     await expect(template.locator('.template-error')).toBeHidden();

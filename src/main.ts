@@ -46,7 +46,7 @@ const outerwear = wardrobe.filter(item => item.category === 'outerwear');
 const pairingCount = recommendations().length;
 const fashionVariants = fashionDirections.flatMap(direction => direction.variants.map(variant => ({ ...variant, directionId: direction.id })));
 const photograph = (name: string, alt: string, options = '', sources = '', className = ''): string =>
-  `<span class="image-frame${className ? ` ${className}` : ''}"><picture>${sources}<img src="${asset(name)}" alt="${alt}" decoding="async" ${options}></picture><span class="image-failure" hidden>Image unavailable. ${alt || 'The garment name and outfit controls remain available.'}</span></span>`;
+  `<span class="image-frame${className ? ` ${className}` : ''}"><picture>${sources}<img crossorigin="anonymous" src="${asset(name)}" alt="${alt}" decoding="async" ${options}></picture><span class="image-failure" hidden>Image unavailable. ${alt || 'The garment name and outfit controls remain available.'}</span></span>`;
 const studioLayers = '<div class="studio-backdrop" aria-hidden="true"></div><div class="studio-shadow" aria-hidden="true"><span class="studio-cast"></span><span class="studio-contact"></span></div>';
 const garmentPhoto = (id: string): string => tools?.photoFor(id)
   ? `<span class="image-frame"><img src="${tools.photoFor(id)}" alt="Your local garment photograph" loading="lazy"><span class="image-failure" hidden>Your local garment photo is unavailable.</span></span>`
