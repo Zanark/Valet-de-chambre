@@ -98,6 +98,29 @@ identify a separate116.517-second formatting case; that cost is evidence for a
 future scoped refinement, not permission to change unrelated assertions in this
 deadline repair. [S154]
 
+### Close the loop with executed identities and actual latency
+
+The replacement f909829 release now passes all219 tests and deploys. Download
+each of the eight successful JSON reports and join its executed IDs to the
+corresponding discovered set, requiring exact equality and one successful,
+unretried result per identity. Also check no runner errors, skipped or flaky
+results. A green icon alone cannot establish that the intended catalogue ran;
+the report join establishes219 exact executions28/28/28/27/27/27/27/27. [S155]
+
+The measured whole pipeline is16m36s, not faster than the first four-job
+15m36s, though both are below the preceding serial28m13s. Source/test count
+and runner conditions differ, so this is not a controlled scaling benchmark.
+Most new test steps finish in2m38s-4m50s; shard8 takes10m20s, including one
+131.576-second interface-formatting case. More equal-sized partitions have not
+balanced actual cost. Keep that negative result instead of claiming an
+eightfold improvement or adding unrelated changes to a completed repair.
+
+Finally compare the real public bundles and all24 revised product hashes with
+the qualified source and decode each600x800 image in a disposable browser.
+The photographic-default follow-up passes as well. Hosted execution, actual
+deployment and actual public content are three separately observed outcomes;
+none constitutes renewed frozen-document review or human appearance approval. [S155]
+
 ## Choose the presentation without changing the outfit
 
 The owner points at a garment board in Compare and an already-working

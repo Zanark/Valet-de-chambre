@@ -3,12 +3,13 @@
   "title": "A wardrobe, not a shopping list",
   "subtitle": "From a fitting room to a single-screen wardrobe",
   "author": "Valet de chambre development notebook",
-  "edition": "v135-a-timeout-has-a-whole-story",
+  "edition": "v136-eight-greens-not-eightfold",
   "audience": "private-local",
   "displayOffset": "+05:30",
-  "cutoff": "2026-12-22T20:45:22.3162303+05:30",
-  "scopeNote": "Owner supplies20:04:49.489 shard6 failure screenshot. First eight-job run211 pass/one whole-test timeout/one not run; deploy skipped and qualified public hoodies retained. Split six combined48-card layout/native-navigation scenarios into twelve independent cases without removing assertions or changing deadlines; all12 pass1.3m. Exact219-ID eight-way discovery passes. Replacement complete hosted outcome pending; preserve154 predecessors/frozen editions.",
+  "cutoff": "2026-12-22T21:07:13.8719922+05:30",
+  "scopeNote": "Exact repaired f909829/Website51093766300 passes219 actually audited identities with zero skips/retries/errors and deploys. Actual public bundles/all24 revised products/photographic defaults verified. Whole16m36s is not faster than four-job15m36s; saved timings identify131.576s formatting case. Both success and negative scaling observation retained. Preserve155 predecessors/frozen editions.",
   "sources": [
+    {"id": "eight-greens-not-eightfold", "path": "TODO/106_PARALLEL_BROWSER_CI.todo", "description": "Exact repaired219-case hosted identity audit, successful deployment/public readback and measured16m36s versus four-job15m36s/serial28m13s, including retained formatting-tail timings."},
     {"id": "a-timeout-has-a-whole-story", "path": "TODO/106_PARALLEL_BROWSER_CI.todo", "description": "Explicit20:04:49.489 failure screenshot, actual failed-eight-runner reports and scoped12-case/219-ID qualification, preserving original assertions and deadlines."},
     {"id": "the-last-green-check", "path": "TODO/106_PARALLEL_BROWSER_CI.todo", "description": "Explicit19:43:41.493 owner screenshot/request; actual four-job success/public readback and job/test timings, eight-way disjoint identity proof and retained per-test JSON evidence design."},
     {"id": "one-worker-was-the-bottleneck", "path": "TODO/106_PARALLEL_BROWSER_CI.todo", "description": "Explicit19:12:50.588 parallelism request/screenshot, actual successful212-case24.5m baseline and public follow-up; four isolated artifact-consuming CI shards, actual213-ID disjoint/exhaustive partition and retained all-shard deployment guard."},
@@ -224,6 +225,7 @@
     {"id": "layered", "path": "docs/LAYERED-COLLECTION.md", "description": "Three owned textured tops, layered styling, actual source/mask attempts, capacity fixes, future casting and bounded qualification."}
   ],
   "coverage": [
+    {"sourceId": "eight-greens-not-eightfold", "locator": "Complete repaired release, exact executed-identity audit, public readback and negative eight-versus-four timing result", "entryIds": ["vdc-eight-greens-not-eightfold"], "note": "The original failure remains; all219 executions are independently checked rather than inferred from icons. Success does not become an invented eightfold improvement or human appearance acceptance."},
     {"sourceId": "a-timeout-has-a-whole-story", "locator": "First eight-job failure, final-await versus whole-deadline diagnosis, failed local tracing attempt and independent-scenario repair", "entryIds": ["vdc-a-timeout-has-a-whole-story"], "note": "The original public release remains qualified. Local affected passes and actual discovery are not a complete hosted replacement or proof that focus itself took30 seconds."},
     {"sourceId": "the-last-green-check", "locator": "Owner's last-running shard observation, successful first parallel delivery, distinction between setup and assertion duration, and eight-job refinement", "entryIds": ["vdc-the-last-green-check"], "note": "The last-finishing job is not the longest test step. Aggregate old reporting cannot name an individual slow case. The new partition is verified without claiming its future speedup."},
     {"sourceId": "one-worker-was-the-bottleneck", "locator": "One-worker screenshot, completed release baseline, four-runner exact-artifact design and identity partition proof", "entryIds": ["vdc-one-worker-was-the-bottleneck"], "note": "The previous deployment is verified, not assumed from the user's build report. Discovery is not execution, and a proposed speedup is not an actual hosted measurement."},
@@ -506,6 +508,22 @@
     {"sourceId": "layered", "locator": "What changed; images and actual attempts; state and capacity; qualification; publication", "entryIds": ["vdc-layered-live", "vdc-layered-collection"], "note": "Include unknown new sizes, inner/outer ownership distinction, four actual generation calls, lost brown sleeves, dark chroma holes, corrected fixtures, enlarged private capacities, new model preference, local qualification and later exact-source publication. Preserve the earlier entry's uncertainty and distinguish owner acceptance."}
   ],
   "entries": [
+    {
+      "id": "vdc-eight-greens-not-eightfold",
+      "when": "2026-12-22T21:07:13.8719922+05:30",
+      "heading": "Eight greens, not eightfold",
+      "paragraphs": [
+        "The replacement finished with every browser job green. This time the check went beyond the icons: each saved report was matched against its assigned catalogue, accounting for all two hundred nineteen identities exactly once. There were no skipped tests, retries, flaky outcomes or runner errors. The complete release then deployed, and its real public images and photographic previews passed their separate follow-up.",
+        "Separating the long garment tour from the keyboard journey had preserved the strict deadline without abandoning either responsibility. The previously failed run stayed in the record rather than being patched together with later passes. The live smooth hoodies and the retained native-interaction checks now had a complete replacement gate behind them.",
+        "The timing result needed the same honesty. The eight-job pipeline took sixteen minutes and thirty-six seconds from build start through deployment, compared with fifteen minutes and thirty-six seconds for four jobs and twenty-eight minutes and thirteen seconds for the earlier serial run. The runs were not a controlled benchmark and the suite now had six extra independent cases, but there was no measured eight-versus-four improvement to celebrate.",
+        "The saved durations explained where to look rather than what to promise. Most test steps finished in under five minutes; the last took ten minutes and twenty seconds, including a broad formatting check lasting131.576 seconds. More equally sized groups had not made the work equally expensive. That remained a concrete finding for later tuning, separate from the repair that had genuinely passed and shipped."
+      ],
+      "evidence": [{"sourceId": "eight-greens-not-eightfold", "locator": "Exact f909829/Website51093766300, all eight219-ID execution reports, build15:18:48Z/deploy completion15:35:24Z and actual public readback15:36:16.385Z."}],
+      "capabilities": [
+        {"state": "verified", "text": "The complete219-case eight-job gate passes without skips/retries/errors, deploys and serves the source-matched runtime/products and photographic defaults."},
+        {"state": "limited", "text": "Eight jobs do not outperform four in these observed runs; the formatting tail remains identified, not optimized or promised away. Frozen-document review and human appearance acceptance remain separate."}
+      ]
+    },
     {
       "id": "vdc-a-timeout-has-a-whole-story",
       "when": "2026-12-22T20:04:49.489+05:30",

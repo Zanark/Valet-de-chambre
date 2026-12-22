@@ -1,5 +1,30 @@
 # Current release and historical README qualification
 
+## 22 December: complete repaired eight-job gate delivered
+
+The current public release source is
+`f9098292997dacb4b911bc9e702484c6879ae2fb`.
+[Website51093766300](https://github.com/Zanark/Valet-de-chambre/actions/runs/51093766300)
+passes132 domain tests and all219 functional Chromium cases, then completes
+deployment at15:35:24Z. Independent audit of all eight retained reports proves
+their actual executed identities match the complete selected catalogue exactly:
+28/28/28/27/27/27/27/27, no duplicates, omissions, skips, retries or errors.
+The prior failed gate below remains history, not part of this complete pass.
+
+The whole pipeline takes16m36s from build start, versus the preceding four-job
+15m36s and serial28m13s. Eight jobs did **not** improve on four in these runs;
+the replacement also has six more independently bounded cases. Shard8's
+10m20s test step contains a131.576-second interface-formatting case, while the
+other test steps take2m38s-4m50s. Case-count balance is not duration balance.
+No deadline, functional assertion, retry or deployment requirement was relaxed.
+
+Actual public JS/CSS match the qualified `index-Hf3RD_SG.js` and
+`index-CasIKD0D.css` hashes below. All24 revised product editions match their
+source hashes and decode600x800; all eight pink palettes and Saved/Styles
+model readiness pass without page errors. Smooth hoodies remain live.
+The following checkpoints retain their contemporaneous state; frozen book/
+journal editions and human appearance acceptance are separate.
+
 The first eight-job follow-up,87f4e7d/Website51080990673, does **not** replace
 the qualified public release below:211 cases pass, one combined Collection
 scenario exhausts its30-second deadline and one case is not run after fail-fast.

@@ -2,6 +2,11 @@
 
 **A small engineering book about a photographic wardrobe on a static foundation.**
 
+Chapter5/S155 closes the repaired eight-job gate with219 actual executed IDs,
+zero skips/retries/errors and public readback. Its honest performance result
+is16m36s, versus four-job15m36s and serial28m13s: more equal case groups did
+not balance the131.576-second formatting tail. Evidence is not a scaling promise.
+
 Chapter5/S154 follows the first eight-job failure without relabelling it as
 success. A full garment tour and native keyboard journey shared one deadline;
 separate fresh-context cases retain every assertion and the original budget.

@@ -5,7 +5,14 @@ It preserves the actual brief, attempts, failures, decisions and limits as a
 readable project story for later video-script research.
 
 Canonical editable input: [manuscript.json](manuscript.json).
-The current source is **v135-a-timeout-has-a-whole-story**, with155 scenes.
+The current source is **v136-eight-greens-not-eightfold**, with156 scenes.
+The repaired gate actually passes219 exact cases, deploys and survives public
+readback. Its16m36s whole run is slower than the four-job15m36s, despite more
+independent groups; saved timings reveal the broad formatting tail. The
+successful repair and the negative scaling result are both retained.
+All155 predecessors and frozen editions remain unchanged.
+
+The preceding source is **v135-a-timeout-has-a-whole-story**, with155 scenes.
 The owner supplies a red eighth-job screenshot. The last reported focus action
 does not identify the whole deadline's cost. Separate complete garment tours
 from fresh-context native navigation without dropping checks or raising timeouts;
