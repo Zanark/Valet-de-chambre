@@ -59,6 +59,14 @@ continue to distinguish a reused fictional-model approximation from exact
 garments or fit. A failed existing editorial must never silently become a
 template; a failed template must never silently become a successful board.
 
+Another hosted run reaches53 browser passes before an onboarding test still
+requires the removed BASE TEXTURE caption. Find both remaining assertions,
+not only the first failed Henley. Require the canvas's accessible base-fabric
+description and absence of caption overlays instead; retain every pixel,
+hem, layer and export assertion. All ten affected Henley/navy desktop/phone
+journeys then pass against the frozen production build. The interrupted
+run's158 unexecuted cases remain unqualified, not implicitly passed. [S150]
+
 **Changed-condition retry:** the earlier brighter pink was too saturated.
 Lightness and chroma are separate choices. The new low-chroma blush swatch
 and three immutable product editions change together, preserving the old

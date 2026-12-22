@@ -5,7 +5,14 @@ It preserves the actual brief, attempts, failures, decisions and limits as a
 readable project story for later video-script research.
 
 Canonical editable input: [manuscript.json](manuscript.json).
-The current source is **v129-draw-what-the-rail-shows**, with149 scenes.
+The current source is **v130-the-caption-survived-in-the-test**, with150 scenes.
+Exact Website51063013483 stops after53 browser passes because an onboarding
+assertion still requires a removed caption. Both remaining assertions now
+require retained accessible limits and no overlay. All ten affected journeys
+pass2.5m against frozen production. Hoodie products remain separate; complete
+replacement/public delivery is pending. All149 prior scenes remain unchanged.
+
+The preceding source is **v129-draw-what-the-rail-shows**, with149 scenes.
 An obsolete explorer assertion stops the exact hosted release; a later phone
 scroll failure does not reproduce, but151 eagerly prepared templates expose
 unnecessary offscreen work. Bound drawing to the rail and native scroll/resize.

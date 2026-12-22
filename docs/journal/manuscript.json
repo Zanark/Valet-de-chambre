@@ -3,12 +3,13 @@
   "title": "A wardrobe, not a shopping list",
   "subtitle": "From a fitting room to a single-screen wardrobe",
   "author": "Valet de chambre development notebook",
-  "edition": "v129-draw-what-the-rail-shows",
+  "edition": "v130-the-caption-survived-in-the-test",
   "audience": "private-local",
   "displayOffset": "+05:30",
-  "cutoff": "2026-12-22T18:25:00.4465986+05:30",
-  "scopeNote": "Website51057397529 stops at an obsolete explorer-board assertion; correct the photographic surface rather than restoring boards. A later phone-scroll failure does not reproduce, but the probe establishes eager offscreen drawing. Bound drawing to the rail, retain native keyboard checks and draw newly exposed rows on scroll/resize. Fresh build132 domains/all37 Collection/Compare/template cases pass4.3m. Owner prioritizes deployment before private hoodie-image preparations; full/public result pending. Preserve148 prior scenes/sources/coverage and frozen editions; no renewed PDF or human approval.",
+  "cutoff": "2026-12-22T18:42:54.5076491+05:30",
+  "scopeNote": "Website51063013483 reaches53 browser passes then an onboarding assertion requires a deliberately removed caption. Both retired-caption assertions now test retained accessible limits and absence of overlays. All ten affected Henley/navy journeys pass2.5m against frozen67947e3 production. Publish this assertion-only repair separately from uncommitted hoodie work. Preserve149 prior scenes/sources/coverage and frozen editions; full/public delivery remains pending.",
   "sources": [
+    {"id": "caption-survived-in-the-test", "path": "tests/browser/garment-onboarding.spec.ts", "description": "Exact67947e3 Website51063013483:132 domains,53 browser passes/1failure/158notrun. Two obsolete caption assertions corrected without restoring overlays; all ten affected Henley/navy cases pass2.5m against frozen production."},
     {
       "id": "draw-what-the-rail-shows",
       "path": "tests/browser/collection-builder.spec.ts",
@@ -218,6 +219,7 @@
     {"id": "layered", "path": "docs/LAYERED-COLLECTION.md", "description": "Three owned textured tops, layered styling, actual source/mask attempts, capacity fixes, future casting and bounded qualification."}
   ],
   "coverage": [
+    {"sourceId": "caption-survived-in-the-test", "locator": "Both BASE TEXTURE assertions and retained accessible canvas descriptions", "entryIds": ["vdc-the-caption-survived-in-the-test"], "note": "The template is ready in the actual failure; this is a stale presentation assertion, not an image failure or shadow audit. Full replacement release remains required."},
     {
       "sourceId": "draw-what-the-rail-shows",
       "locator": "Photographic rail/Styles assertions; native End-scroll/readiness cases; shared renderer clip bound and scroll/resize hooks",
@@ -494,6 +496,21 @@
     {"sourceId": "layered", "locator": "What changed; images and actual attempts; state and capacity; qualification; publication", "entryIds": ["vdc-layered-live", "vdc-layered-collection"], "note": "Include unknown new sizes, inner/outer ownership distinction, four actual generation calls, lost brown sleeves, dark chroma holes, corrected fixtures, enlarged private capacities, new model preference, local qualification and later exact-source publication. Preserve the earlier entry's uncertainty and distinguish owner acceptance."}
   ],
   "entries": [
+    {
+      "id": "vdc-the-caption-survived-in-the-test",
+      "when": "2026-12-22T18:42:54.5076491+05:30",
+      "heading": "The caption survived in the test",
+      "paragraphs": [
+        "The owner returned with the failed run. The new release had passed every domain check and fifty-three browser journeys, then stopped because an onboarding test still demanded the words BASE TEXTURE on a model picture. The picture itself was ready. The owner had asked for those captions to disappear; bringing one back would have repaired the test by restoring the unwanted overlay.",
+        "The same assumption appeared twice, covering the smooth Henleys and dusky-blue half sleeve. Both checks now require the retained accessible explanation of base fabric, pose and geometry, and separately require no caption strip. Every actual pixel, hem, layer and export assertion stays. All ten affected desktop and phone journeys passed against the already frozen production build in two and a half minutes.",
+        "This small repair is published independently of the hoodie work. The owner had permitted parallel progress during the build, then rejected the first new hoodie master because it still looked textured rather than smooth. That correction needs its own regenerated product review; it must not delay the assertion-only deployment repair or be smuggled into an unqualified release. The hundred fifty-eight unexecuted cases in the failed run remain unexecuted."
+      ],
+      "evidence": [{"sourceId": "caption-survived-in-the-test", "locator": "Recorded engineering checkpoint18:42:54.5076491IST, not an invented request timestamp. Actual53pass/1failure/158notrun and independent ten-case2.5m result."}],
+      "capabilities": [
+        {"state": "verified", "text": "Both caption assertions follow the intended caption-free presentation while checking accessible construction limits; all ten affected journeys pass."},
+        {"state": "limited", "text": "Replacement complete hosted release/public delivery and separately corrected smooth hoodie products remain pending."}
+      ]
+    },
     {
       "id": "vdc-draw-what-the-rail-shows",
       "when": "2026-12-22T18:25:00.4465986+05:30",

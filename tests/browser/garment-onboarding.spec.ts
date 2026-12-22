@@ -140,7 +140,8 @@ for (const garmentId of ['black-henley', 'maroon-henley', 'green-henley', 'white
     await expectSmoothHenley(template, garmentId);
     if (viewport.width === 1440) await template.screenshot({ path: testInfo.outputPath('henley-cargo-tucked.png') });
     await expect(template).toHaveAttribute('data-template-family', 'henley-tucked');
-    await expect(template).toContainText('BASE TEXTURE RETAINED / NOT EXACT SMOOTH FABRIC');
+    await expect(template.locator('canvas')).toHaveAttribute('aria-description', /Base fabric, pose and geometry are retained/);
+    await expect(template.locator('.template-label')).toHaveCount(0);
     const tuckedPhoto = await template.getAttribute('data-template-photo');
     await page.locator('#board-variant').selectOption(`${garmentId}--black-cargos--untucked`);
     await expect(template).toHaveAttribute('data-template-ready', 'true');
@@ -217,7 +218,10 @@ for (const garmentId of ['sand-half-sleeve', 'navy-half-sleeve']) for (const vie
     const template = page.locator('#board-detail [data-template-key]');
     await expect(template).toHaveAttribute('data-template-ready', 'true');
     if (garmentId === 'navy-half-sleeve') await expectDuskyBlue(template);
-    if (garmentId === 'navy-half-sleeve') await expect(template).toContainText('BASE TEXTURE RETAINED / NOT EXACT SMOOTH FABRIC');
+    if (garmentId === 'navy-half-sleeve') {
+      await expect(template.locator('canvas')).toHaveAttribute('aria-description', /Base fabric, pose and geometry are retained/);
+      await expect(template.locator('.template-label')).toHaveCount(0);
+    }
     const untucked = await template.getAttribute('data-template-photo');
     await page.locator('#board-variant').selectOption(`${garmentId}--black-cargos--tucked`);
     await expect(template).toHaveAttribute('data-template-ready', 'true');
