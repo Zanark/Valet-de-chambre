@@ -108,6 +108,16 @@ branch can be pushed while main deploys; another main push can invalidate its
 exact-source guard. Local product qualification, branch publication, main
 deployment and actual public-byte verification are four different results. [S151]
 
+The local preview has its own lifecycle too. The agent-owned Vite5180 process
+later exits with `EBUSY` while watching the hoodie master; a good isolated build
+does not make that listener healthy. Confirm the port is no longer listening,
+restart only that known-owned preview after asset writes finish, then require
+HTTP200 and the twelve actual served hashes. Four products decode correctly in
+fresh desktop/phone contexts and both resulting Collection captures are
+inspected. Stable5173 is left alone. This is one observed file-watch failure,
+not proof that every Windows watcher needs polling or that production hosting
+has the same problem. [S151]
+
 ### Do not restore an obsolete design to satisfy its test
 
 The next complete Website invocation passes132 domains and156 browser cases,

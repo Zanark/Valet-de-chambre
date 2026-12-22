@@ -5,7 +5,15 @@ It preserves the actual brief, attempts, failures, decisions and limits as a
 readable project story for later video-script research.
 
 Canonical editable input: [manuscript.json](manuscript.json).
-The current source is **v131-lighting-was-not-the-material**, with151 scenes.
+The current source is **v132-an-open-preview-is-a-separate-promise**, with152 scenes.
+The smooth hoodie source75755e1 is already pushed separately. An owned Vite
+preview exits with EBUSY while watching its master; restore only5180, not the
+stable5173 instance. The restored preview serves all12 exact hashes, decodes
+all four products in both disposable contexts and supplies two inspected
+actual UI captures. This closes the local-preview gap, not main deployment.
+All151 prior scenes/sources/coverage and frozen editions remain unchanged.
+
+The preceding source is **v131-lighting-was-not-the-material**, with151 scenes.
 The owner rejects heathered replacement hoodies: the cloth should be smooth.
 A second genuinely smooth master supplies four unchanged-colour derivatives
 and twelve reviewed product editions; the rejected set stays private.

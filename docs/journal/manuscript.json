@@ -3,12 +3,13 @@
   "title": "A wardrobe, not a shopping list",
   "subtitle": "From a fitting room to a single-screen wardrobe",
   "author": "Valet de chambre development notebook",
-  "edition": "v131-lighting-was-not-the-material",
+  "edition": "v132-an-open-preview-is-a-separate-promise",
   "audience": "private-local",
   "displayOffset": "+05:30",
-  "cutoff": "2026-12-22T18:48:20.4835702+05:30",
-  "scopeNote": "Owner rejects heathered first hoodie replacement; second smooth master, four unchanged colours and twelve reviewed products replace only unpublished candidates. Isolated build132 domains,6 image-tool and6 product/private/board browser cases pass. Caption-only7caf363 is published to main and Website51066691226 starts independently; hoodie branch/main/public delivery remain separate. Preserve150 prior scenes/sources/coverage and frozen editions; no renewed PDF claim.",
+  "cutoff": "2026-12-22T19:06:20.7641660+05:30",
+  "scopeNote": "Smooth hoodie source75755e1 is published independently of running main7caf363. Owned Vite5180 exits with EBUSY watching the master; verify dead listener and restore only that preview. All12 served hashes and four decoded products in both disposable contexts pass; desktop/phone actual UI captures inspected. Main/public hoodie delivery remains pending. Preserve151 prior scenes/sources/coverage and frozen editions; no renewed PDF claim.",
   "sources": [
+    {"id": "an-open-preview-is-a-separate-promise", "path": "TODO/105_CLEAN_HOODIE_PRODUCTS.todo", "description": "Exact qualified hoodie source75755e1 publication, agent-owned5180 EBUSY/listener restoration, twelve served hashes, four current products decoded in each disposable desktop/phone context and two actual UI captures inspected; stable5173 and main7caf363 untouched."},
     {"id": "lighting-was-not-the-material", "path": "TODO/105_CLEAN_HOODIE_PRODUCTS.todo", "description": "Explicit weird-shadow then smooth-not-textured corrections, rejected first master and guarded private archive; second smooth master/four unchanged-swatch local derivatives/twelve inspected products. Isolated build132 domains,6 image-tool and6 Edge cases pass; caption-only7caf363/Website51066691226 remain separate."},
     {"id": "caption-survived-in-the-test", "path": "tests/browser/garment-onboarding.spec.ts", "description": "Exact67947e3 Website51063013483:132 domains,53 browser passes/1failure/158notrun. Two obsolete caption assertions corrected without restoring overlays; all ten affected Henley/navy cases pass2.5m against frozen production."},
     {
@@ -220,6 +221,7 @@
     {"id": "layered", "path": "docs/LAYERED-COLLECTION.md", "description": "Three owned textured tops, layered styling, actual source/mask attempts, capacity fixes, future casting and bounded qualification."}
   ],
   "coverage": [
+    {"sourceId": "an-open-preview-is-a-separate-promise", "locator": "Branch publication and separately verified owned live-preview restoration", "entryIds": ["vdc-an-open-preview-is-a-separate-promise"], "note": "The original watcher failure is retained, not hidden by a passing isolated build. Local UI readback is not public deployment or human acceptance."},
     {"sourceId": "lighting-was-not-the-material", "locator": "Owner texture correction, second smooth master, twelve-edition review and isolated qualification", "entryIds": ["vdc-lighting-was-not-the-material"], "note": "Material correction is not a palette change or blur filter. Preserve rejected attempts and historical bytes; agent review is not human approval, branch push is not deployment."},
     {"sourceId": "caption-survived-in-the-test", "locator": "Both BASE TEXTURE assertions and retained accessible canvas descriptions", "entryIds": ["vdc-the-caption-survived-in-the-test"], "note": "The template is ready in the actual failure; this is a stale presentation assertion, not an image failure or shadow audit. Full replacement release remains required."},
     {
@@ -498,6 +500,21 @@
     {"sourceId": "layered", "locator": "What changed; images and actual attempts; state and capacity; qualification; publication", "entryIds": ["vdc-layered-live", "vdc-layered-collection"], "note": "Include unknown new sizes, inner/outer ownership distinction, four actual generation calls, lost brown sleeves, dark chroma holes, corrected fixtures, enlarged private capacities, new model preference, local qualification and later exact-source publication. Preserve the earlier entry's uncertainty and distinguish owner acceptance."}
   ],
   "entries": [
+    {
+      "id": "vdc-an-open-preview-is-a-separate-promise",
+      "when": "2026-12-22T19:06:20.7641660+05:30",
+      "heading": "An open preview is a separate promise",
+      "paragraphs": [
+        "The smooth hoodies were already committed and pushed on their own branch when another boundary became visible: the live development preview had stopped. Vite reported a busy-file error while watching the new hoodie master. The isolated production checks were still valid, but they could not make a dead local address open. Calling the products integrated without checking that address would have skipped the place where the owner could actually inspect them.",
+        "The stopped process belonged to the agent's5180 lane. That listener was confirmed absent, then restarted after the asset writes had finished; the stable5173 instance was left alone. The restored site returned successfully and served all twelve hoodie products with the exact reviewed hashes. Fresh disposable desktop-dark and phone-light contexts decoded all four colours without page errors. Their actual Collection captures showed the smooth fabric, separately from the earlier product contact sheet.",
+        "The owner again asked for hoodie work to continue while the replacement build ran. That did not require moving main underneath the release. Source75755e1 stayed on the hoodie branch, the issue stayed open for its remaining main/public delivery, and the next promotion could use the already qualified product bytes. Branch publication, an open local preview and a public website were now three concrete states, not one optimistic use of the word deployed."
+      ],
+      "evidence": [{"sourceId": "an-open-preview-is-a-separate-promise", "locator": "Actual engineering checkpoint19:06:20.7641660IST, not a request timestamp. Branch commit18:52:58IST; live readback13:34:32.696Z; two actual UI captures inspected afterwards."}],
+      "capabilities": [
+        {"state": "verified", "text": "Smooth hoodie source is published on its separate branch, and the restored owned local preview serves every reviewed product edition correctly."},
+        {"state": "limited", "text": "The independently running main release, subsequent hoodie main/public delivery and owner acceptance remain separate."}
+      ]
+    },
     {
       "id": "vdc-lighting-was-not-the-material",
       "when": "2026-12-22T18:48:20.4835702+05:30",
