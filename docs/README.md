@@ -3,15 +3,20 @@
 The [engineering book](book/README.md) teaches the product and implementation.
 The [development journal](journal/README.md) tells the separate chronological story.
 The [current release](CURRENT-RELEASE.md) records the delivered application:
-16 owned garments, 195 ordered groups and 250 styling variants. Existing
+42 owned garments and six style families. Existing
 editorials, photographic recolouring previews and garment boards remain
 separate kinds of coverage.
 
-The retained README magazine and its seven source captures are dated
-18 December in [their capture receipt](readme/captures.json). Their fifteen-
-garment inventory and earlier tools are historical, not today's product
-contract or a fresh visual qualification. Publishing those pending files
-does not change the deployed application or renew image/PDF acceptance.
+The README magazine now uses only dark page backgrounds and seven fresh
+dark-theme desktop/phone captures from the actual public website, dated
+22 December in [their capture receipt](readme/captures.json).
+It shows the current42-piece Collection, six styles, All outfits garment
+arrangements and automatic clothes-and-ratings tools. The
+[render manifest](readme/manifest.json) binds all five900x1350 pages.
+These are real disposable-context screenshots, not generated interface art;
+the original garment photographs and model pixels remain unchanged.
+Bounded contact/native-page inspection is not owner appearance approval,
+all-state application qualification or a renewed frozen PDF edition.
 
 ## Earlier documentation map
 

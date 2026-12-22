@@ -1,78 +1,90 @@
 {
-  "capturedAt": "2026-12-18T19:44:32.949Z",
-  "browser": "Installed Microsoft Edge 159.0.4402.70",
-  "sourceCommit": "a1bf7c63080ecbd79f8e7e8c99fbf9495815b7f5",
+  "capturedAt": "2026-12-22T02:15:08.231Z",
+  "browser": "Installed Microsoft Edge 159.0.4402.78",
+  "sourceCommit": "b26503b11ec8465363e276ea7fe41ed6e09fd653",
   "dirtySource": true,
-  "method": "Production preview; disposable empty browser storage; visible images eagerly decoded; PNG to WebP, no retouching or generated UI.",
+  "method": "Actual production website; disposable empty browser storage; persisted dark theme in all seven captures; visible images decoded and colour templates ready; PNG to WebP, no retouching or generated UI.",
+  "inventory": {
+    "garments": 42,
+    "styleFamilies": 6
+  },
   "build": {
-    "indexSHA256": "3d38d76ce3b925eda7f2e90c76caecd5ebf271452bd861d3938db3f59eb5e655",
+    "url": "https://zanark.github.io/Valet-de-chambre/",
+    "indexSHA256": "ff93f41787e1eb5c404b890ec04d89ef241fc80f6e9fccfdff53796587bef765",
     "assets": [
       {
-        "path": "assets/index-ClpvNou6.js",
-        "sha256": "a642e1dc3faf5b1dfd2c26d8ae5324e672e774554aed13c8f0d6b8978b3af822"
+        "path": "assets/index-DhNbvcN5.js",
+        "sha256": "abe9f4e66e461610dca9972e5023980844e67b3e82df3a420883b4e5e0756190"
       },
       {
-        "path": "assets/index-mOSsP7lb.css",
-        "sha256": "c8d4150a4737a09a7c8775e27dcfeb0dac4f5c96810541040aa0406a55af7392"
+        "path": "assets/index-8iVeDOps.css",
+        "sha256": "afb8d11c67feeb5fb7ceed20d43f94068058fc3d719b799293a1c727b97fb278"
       }
     ]
   },
   "captures": [
     {
       "path": "docs/assets/readme/screens/entrance.webp",
-      "state": "Desktop entrance; original sharp cover and restored blurred surround.",
+      "state": "Dark desktop entrance; original sharp cover and blurred surround; persisted dark theme.",
+      "theme": "dark",
       "width": 1440,
       "height": 1100,
-      "bytes": 96836,
-      "sha256": "1d93ec142938b334e13965174e3af06dfd34daabce22efc604473a7ffed91fb5"
+      "bytes": 96066,
+      "sha256": "3d43c18c9efda857250ed82b533ed22ff7b88b2bb54be6696791f1c66c9065a4"
     },
     {
       "path": "docs/assets/readme/screens/collection.webp",
-      "state": "Light Collection; garment-only cards; Carbon and cargo, untucked; no personal rating.",
+      "state": "Dark 42-garment Collection; garment-only cards; Carbon and cargo, untucked; no personal rating.",
+      "theme": "dark",
       "width": 1440,
       "height": 1100,
-      "bytes": 152568,
-      "sha256": "ea283df0b0d6de8f03ae2e16038812503f4552f92285fdd64c77267f5d2bf04f"
+      "bytes": 161726,
+      "sha256": "8380890b2fc2eb36a509e16e3e6ede28e487e253f52500114dd3b012836e5d9d"
     },
     {
       "path": "docs/assets/readme/screens/styles.webp",
-      "state": "Dark Styles; all four native disclosures closed; no selection change.",
+      "state": "Dark Styles; six native style families, including Autumn shacket and Hoodie Fever; disclosures closed.",
+      "theme": "dark",
       "width": 1440,
       "height": 1100,
-      "bytes": 203440,
-      "sha256": "07da41e00cdd6b184cfef48f551fd359ced7a12335870d0de27e984c6fa65a66"
+      "bytes": 185664,
+      "sha256": "38cd2f66bec865b452143dba2f12f929e4ba526b84b7e43515131936a752af4d"
     },
     {
       "path": "docs/assets/readme/screens/variants.webp",
       "state": "Dark oversized-half-sleeve disclosure; owned white waffle, denim and shirt/hem/colour controls.",
+      "theme": "dark",
       "width": 1440,
       "height": 1100,
-      "bytes": 136610,
-      "sha256": "b8462a15b40ff919645511dd9b9b9567cbe4db7093dc8bfaf17d5cb486cd9ab5"
+      "bytes": 147462,
+      "sha256": "eff4f137dc8104a5f93380e87b851c0588b9b88e1644d0de1d6c01ad78080498"
     },
     {
-      "path": "docs/assets/readme/screens/pending.webp",
-      "state": "Light deep-charcoal cargo selection; exact image and authored assessment unavailable, request export offered.",
+      "path": "docs/assets/readme/screens/boards.webp",
+      "state": "Dark All outfits catalogue; exact garment-only arrangements, not worn-fit photographs.",
+      "theme": "dark",
       "width": 1440,
       "height": 1100,
-      "bytes": 61100,
-      "sha256": "2310c7cd862c859102d6f7c3165677f0535a09b98a45ff816552f28d7053a4ea"
+      "bytes": 106950,
+      "sha256": "09980d8afd87f4d5f25b75ecb81a50ac75ddb90fba2842ee6ad0fdc8e4b56a04"
     },
     {
       "path": "docs/assets/readme/screens/tools.webp",
-      "state": "Private-tools photo-board workspace; empty disposable data, no user photographs or diary.",
+      "state": "Dark automatic private-tools workspace; empty disposable data, no user photographs or ratings.",
+      "theme": "dark",
       "width": 1440,
       "height": 1100,
-      "bytes": 41622,
-      "sha256": "6132fe8cd398607fde3ffc3c57546e56b5e7650be379354c5607fe15ad246b38"
+      "bytes": 121336,
+      "sha256": "1f47c0c9f115242ee914fa1359e122315dd2b26da2b5a262574b740db1454656"
     },
     {
       "path": "docs/assets/readme/screens/mobile.webp",
-      "state": "Light phone-layout preview; white waffle and blue denim; no personal rating.",
+      "state": "Dark phone-layout photographic colour preview; white waffle and owned indigo cargo jeans; no personal rating.",
+      "theme": "dark",
       "width": 390,
       "height": 844,
-      "bytes": 41762,
-      "sha256": "691a9a3cdec861b46e7bcbb20b4f662fad50c47979dd80d744d49b502054a010"
+      "bytes": 31870,
+      "sha256": "a70b889741119bd1a268ec08e314c922b44a0bd3d871d10e6b8545785877a104"
     }
   ]
 }

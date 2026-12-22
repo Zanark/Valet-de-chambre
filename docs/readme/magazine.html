@@ -7,21 +7,20 @@
     @font-face { font-family: Bodoni; src: url("../../public/fonts/bodoni-moda-normal.woff2"); font-weight: 400 900; }
     @font-face { font-family: Bodoni; src: url("../../public/fonts/bodoni-moda-italic.woff2"); font-style: italic; font-weight: 400 900; }
     * { box-sizing: border-box; }
-    body { margin: 0; color: #242a28; background: #e4e6df; font: 23px/1.5 Georgia, serif; }
+    body { margin: 0; color: #f5f0e5; background: #141918; font: 23px/1.5 Georgia, serif; }
     h1, h2, h3, p, figure { margin: 0; }
     h1, h2, h3 { font-family: Bodoni, Georgia, serif; font-weight: 400; }
-    .page { width: 900px; height: 1350px; position: relative; overflow: hidden; background: #f3f1e9; }
-    .page:not(.lookbook) :is(h1, h2, h3, .copy strong) { text-shadow: 0 1px 0 #fff, 0 3px 9px #242a2833; }
+    .page { width: 900px; height: 1350px; position: relative; overflow: hidden; background: #1b2221; }
     .kicker, .folio { position: absolute; left: 54px; right: 54px; display: flex; justify-content: space-between; font: 13px/1.4 Arial, sans-serif; text-transform: uppercase; letter-spacing: 2px; }
     .kicker { top: 34px; }
     .folio { bottom: 28px; border-top: 1px solid; padding-top: 14px; font-size: 11px; }
     h1, h2 { position: absolute; top: 100px; left: 54px; right: 54px; font-size: 85px; line-height: 1.03; letter-spacing: -3px; }
-    .screen { position: absolute; left: 54px; top: 330px; width: 792px; height: 605px; object-fit: contain; background: #d7dcd5; border: 1px solid #bfc8bf; }
+    .screen { position: absolute; left: 54px; top: 330px; width: 792px; height: 605px; object-fit: contain; background: #141918; border: 1px solid #58635f; }
     .caption { position: absolute; top: 958px; left: 54px; right: 54px; font: 16px/1.5 Arial, sans-serif; }
     .copy { position: absolute; top: 1040px; left: 54px; width: 792px; }
     .copy h3 { font-size: 40px; line-height: 1.15; margin-bottom: 15px; }
     .copy p { font-size: 22px; }
-    .cover { background: #dfe7df; }
+    .cover { background: #18201e; }
     .cover h1 { font-size: 101px; }
     .cover .copy { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; top: 1060px; }
     .cover .copy strong { display: block; font: 62px/1 Bodoni, Georgia, serif; margin-bottom: 12px; }
@@ -31,13 +30,13 @@
     .ritual h2 { font-size: 79px; }
     .ritual .screen { top: 305px; height: 480px; }
     .ritual .caption { top: 805px; }
-    .ritual .pending { position: absolute; top: 895px; left: 54px; width: 382px; height: 292px; object-fit: contain; border: 1px solid #bfc8bf; }
+    .ritual .boards { position: absolute; top: 895px; left: 54px; width: 382px; height: 292px; object-fit: contain; background: #141918; border: 1px solid #58635f; }
     .ritual .column { position: absolute; top: 895px; right: 54px; width: 375px; }
     .ritual .column h3 { font-size: 37px; line-height: 1.1; margin-bottom: 15px; }
     .ritual .column p { font-size: 21px; }
     .atelier h2 { font-size: 79px; }
     .atelier .screen { top: 305px; width: 564px; height: 431px; }
-    .atelier .phone { position: absolute; top: 305px; right: 54px; width: 206px; height: 446px; object-fit: contain; border: 1px solid #bfc8bf; }
+    .atelier .phone { position: absolute; top: 305px; right: 54px; width: 206px; height: 446px; object-fit: contain; background: #141918; border: 1px solid #58635f; }
     .atelier .caption { top: 778px; }
     .atelier .closing { position: absolute; top: 873px; left: 54px; width: 792px; }
     .atelier .closing h3 { font-size: 44px; margin-bottom: 18px; }
@@ -52,8 +51,8 @@
     <img class="screen" src="../assets/readme/screens/entrance.webp" alt="Current desktop entrance with a sharp portrait cover and blurred photographic surround.">
     <p class="caption">The real entrance screen. A sharp magazine in the centre; the photographic blur returns around it on desktop.</p>
     <div class="copy">
-      <p><strong>15</strong>owned garments.<br>No invented accessories.</p>
-      <p><strong>04</strong>style overviews.<br>Variants live inside.</p>
+      <p><strong>42</strong>owned garments.<br>No invented accessories.</p>
+      <p><strong>06</strong>style directions.<br>Variants live inside.</p>
       <p><strong>01</strong>personal wardrobe.<br>Browser-local tools.</p>
     </div>
     <div class="folio"><span>Click any application page to open the wardrobe</span><span>01</span></div>
@@ -65,17 +64,17 @@
     <p class="caption">A fresh application capture: realistic garment-only Collection images, an outfit magazine, and separate fashion score, caption and personal-rating controls below.</p>
     <div class="copy">
       <h3>The clothes. Not a second model.</h3>
-      <p>Ten tops. Five bottoms. All owned half sleeves have waffle texture.<br>
-      Charcoal half sleeves + black cargos + untucked is Carbon and cargo.<br>
+      <p>Shirts, hoodies, shackets, cargos and denim. Forty-two real pieces.<br>
+      Browse exact owned garments; build a look without changing their identity.<br>
       Illustrative clothes and fictional models are not a fit prediction.</p>
     </div>
-    <div class="folio"><span>Light glass / calm gradient / actual interface</span><span>02</span></div>
+    <div class="folio"><span>Dark glass / current Collection / actual interface</span><span>02</span></div>
   </section>
   <section class="page lookbook" data-page="03-lookbook">
     <div class="kicker"><span>The styles</span><span>One card per direction</span></div>
     <h2>More character.<br><em>Less duplication.</em></h2>
-    <img class="screen" src="../assets/readme/screens/styles.webp" alt="Four current style overview cards in the dark theme, each with View variants.">
-    <p class="caption">A skate-park flip. Choosing flowers. Reading on the metro. Couch gaming with an Xbox controller. Four clean activity photographs; exact outfit variants stay separate.</p>
+    <img class="screen" src="../assets/readme/screens/styles.webp" alt="Current dark Styles gallery, scrolled to Autumn shacket and Hoodie Fever within six style families.">
+    <p class="caption">Autumn shackets and Hoodie Fever join the original four directions. Reused style photographs are previews; exact garments, hems and layers keep their own identities.</p>
     <div class="copy">
       <h3>View variants. Then choose.</h3>
       <p>Open a family without changing what you are wearing.<br>
@@ -88,11 +87,11 @@
     <div class="kicker"><span>The variants</span><span>Room to grow</span></div>
     <h2>Same style.<br><em>Your choices.</em></h2>
     <img class="screen" src="../assets/readme/screens/variants.webp" alt="Expanded oversized half-sleeve family with shirt, hem, cargo colour and denim colour controls.">
-    <p class="caption">Shirt, hem and trouser colour stay inside the style. Black, deep-charcoal and olive cargos; blue and light-grey denim. Proposed thick cargo joggers remain unowned.</p>
-    <img class="pending" src="../assets/readme/screens/pending.webp" alt="A deep-charcoal cargo combination honestly reports that its editorial image and assessment are pending.">
+    <p class="caption">Shirt, hem and trouser choices stay inside the style. Open All outfits for photographic garment arrangements, with the exact pieces and layer order preserved.</p>
+    <img class="boards" src="../assets/readme/screens/boards.webp" alt="Current dark All outfits catalogue, assembled from the owned garment photographs rather than new worn-fit images.">
     <div class="column">
-      <h3>No borrowed<br><em>photograph.</em></h3>
-      <p>New trouser colours are selectable. Exact artwork and authored scores may still be pending. Export the combination request instead of showing the wrong trousers.</p>
+      <h3>Every piece.<br><em>In order.</em></h3>
+      <p>Boards are arrangements, not worn-fit photographs. Colour previews reuse fictional-model photographs; retained fabric and geometry remain approximate.</p>
     </div>
     <div class="folio"><span>Owned identity is not the same as available artwork</span><span>04</span></div>
   </section>
@@ -104,11 +103,11 @@
     <p class="caption">Real desktop and phone-layout captures, using disposable browser contexts. No personal photographs, ratings, diary entries or private backups are shown.</p>
     <div class="closing">
       <h3>A little everyday ritual.</h3>
-      <p>Photo board. Wear diary. Daily planning.<br>
-      Inspiration matching. Travel capsule. Buy-or-skip comparison.</p>
+      <p>Suggestions. Unrated outfits. A suggested rotation.<br>
+      Your taste. Small wardrobe. A contextual colour guide.</p>
       <p>Quiet theme-aware gradients behind frosted glass.<br>
       No account, analytics or remote runtime AI.<br>
-      Keep private backups: browser storage is not a cloud account.</p>
+      Owned clothes and your outfit ratings are the ongoing inputs.</p>
     </div>
     <p class="invitation">Click this page for the guide, engineering book and development diary</p>
     <div class="folio"><span>Current captures, not human acceptance or accurate virtual try-on</span><span>05</span></div>

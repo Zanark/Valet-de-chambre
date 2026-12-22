@@ -5,7 +5,17 @@ It preserves the actual brief, attempts, failures, decisions and limits as a
 readable project story for later video-script research.
 
 Canonical editable input: [manuscript.json](manuscript.json).
-The current source is **v113-the-green-run-and-the-live-page**, with130 scenes.
+The current source is **v114-the-wardrobe-after-dark**, with131 scenes.
+Its newest scene follows the explicit fresh-README/dark-background-only
+request: seven real public dark-mode captures, five dark magazine pages,
+current42-piece/six-style copy and automatic tools instead of old questionnaires.
+It distinguishes actual served hashes from a stale local build, template
+readiness from image decode, dark page pixels from CSS declarations and
+bounded contact/native-page inspection from owner approval. All130 older
+scenes and frozen editions remain unchanged. Source cutoff is22 December
+07:47:30IST; remote README publication is separately recorded.
+
+The preceding source is **v113-the-green-run-and-the-live-page**, with130 scenes.
 The newest scene follows the explicit request to check Actions and the public
 site rather than stop at initiation. The cargo deployment really succeeds and
 its42-piece public state, products, previews and private exports are verified.

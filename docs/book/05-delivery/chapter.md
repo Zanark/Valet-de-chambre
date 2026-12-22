@@ -2696,6 +2696,24 @@ identity as though it fully described the picture. The two README manifests
 separate production capture from editorial page rendering. Their hashes bind
 bytes; actual visual review and successful Pages publication remain separate.
 
+On22 December the owner narrows the README presentation: fresh images, dark
+backgrounds only. This applies to the five magazine pages and every captured
+UI state, not the live application's default theme or the backgrounds baked
+into garment photographs. Persist the real dark toggle, reload the entrance,
+and capture the actual published site in a new disposable context. Record the
+served entry/JS/CSS hashes rather than hashing an unrelated old root `dist`.
+Await visible photographic-template readiness as well as image decoding.
+
+The resulting seven captures describe42 garments and six style families;
+five dark pages replace old fifteen-piece, four-style and questionnaire-era
+copy. Check the real output pixels at every page corner, not only CSS colour
+declarations. The renderer also retains font, bounds, spacing, image-only-link
+and destination checks. A contact review of all five pages plus native review
+of the two dense pages qualifies this documentation slice, not every live
+application state or the owner's taste. Product-photo pixels stay unchanged.
+The two receipts still separate capture-controller identity from served
+runtime identity and editorial output. [S135]
+
 The same release supplies a useful geometry retry. Suppose a paginated tool
 has four pixels left and the next heading's bounding box fits exactly. Its
 glyphs can still paint four pixels below that box. Checking only the box

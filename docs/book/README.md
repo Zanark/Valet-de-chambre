@@ -2,6 +2,12 @@
 
 **A small engineering book about a photographic wardrobe on a static foundation.**
 
+Chapter5/S135 separates fresh README captures from an unrelated old build:
+the actual served runtime hashes, persisted dark UI choice, template readiness
+and dark page pixels qualify five new magazine images without repainting
+garment photographs or changing the application's default theme. The current
+dark README is a documentation slice, not renewed frozen-book acceptance.
+
 Chapter5/S134 follows an explicit return to hosted/public verification:
 the successful clothing deployment does not qualify every older Website
 journey. Its worked114-look count, native-scroll/keyboard-control correction,

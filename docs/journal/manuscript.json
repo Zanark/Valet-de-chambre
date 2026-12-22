@@ -3,12 +3,17 @@
   "title": "A wardrobe, not a shopping list",
   "subtitle": "From a fitting room to a single-screen wardrobe",
   "author": "Valet de chambre development notebook",
-  "edition": "v113-the-green-run-and-the-live-page",
+  "edition": "v114-the-wardrobe-after-dark",
   "audience": "private-local",
   "displayOffset": "+05:30",
-  "cutoff": "2026-12-22T07:32:10.483282+05:30",
-  "scopeNote": "Explicit Actions/public-site follow-up, successful cargo workflow and42-piece public verification; retained replacement/diagnostic/interrupted-run failures, count/pagination and real Collection scroll/export-teardown repairs. Exact Website50945951925 passes all194 functional cases and deploys2a1166f; independent public module/all42 products, nine affected journeys and two captures verify delivery.129 older scenes and frozen editions unchanged.",
+  "cutoff": "2026-12-22T07:47:30.0747788+05:30",
+  "scopeNote": "Explicit fresh-README/dark-background-only request; seven actual-public dark UI captures, five dark magazine pages, current42-piece/six-style/automatic-tool copy and bounded native/contact review. Runtime, product/editorial pixels and default theme unchanged. Remote README publication is separately recorded;130 older scenes and frozen editions unchanged.",
   "sources": [
+    {
+      "id": "dark-readme",
+      "path": "TODO/93_DARK_README_IMAGES.todo",
+      "description": "Explicit dark-only fresh README request; actual public capture identity, ready photographic templates, five dark page outputs, image-only links and bounded visual review."
+    },
     {
       "id": "website-release-repair",
       "path": "TODO/88_WEBSITE_RELEASE_GATES.todo",
@@ -133,6 +138,12 @@
     {"id": "layered", "path": "docs/LAYERED-COLLECTION.md", "description": "Three owned textured tops, layered styling, actual source/mask attempts, capacity fixes, future casting and bounded qualification."}
   ],
   "coverage": [
+    {
+      "sourceId": "dark-readme",
+      "locator": "Fresh dark capture/rendering, current garment/style/tool descriptions, actual served hashes and bounded page review",
+      "entryIds": ["vdc-the-wardrobe-after-dark"],
+      "note": "Scope dark-only to the README page backgrounds and captured UI, not the live default or product-photo pixels. Preserve image-only presentation, original photography, disposable private state, actual served runtime versus dirty controller identity and all130 earlier scenes/frozen editions. Publication remains an independently checked boundary."
+    },
     {
       "sourceId": "website-release-repair",
       "locator": "Successful garment delivery versus older complete Website journeys; actual scrolling, current owned counts and replacement release",
@@ -305,6 +316,24 @@
     {"sourceId": "layered", "locator": "What changed; images and actual attempts; state and capacity; qualification; publication", "entryIds": ["vdc-layered-live", "vdc-layered-collection"], "note": "Include unknown new sizes, inner/outer ownership distinction, four actual generation calls, lost brown sleeves, dark chroma holes, corrected fixtures, enlarged private capacities, new model preference, local qualification and later exact-source publication. Preserve the earlier entry's uncertainty and distinguish owner acceptance."}
   ],
   "entries": [
+    {
+      "id": "vdc-the-wardrobe-after-dark",
+      "when": "2026-12-22T07:38:57.379+05:30",
+      "heading": "The wardrobe after dark",
+      "paragraphs": [
+        "With the complete website finally delivered, the owner asked for fresh README images and only dark backgrounds. The existing five-page magazine still showed fifteen garments and four style directions. Its last page described wear logging and travel answers that the current product no longer required. A newly working site could still have an old front door on GitHub.",
+        "The correction needed two kinds of darkness: dark magazine pages and real dark-mode screenshots inside them. Repainting only the page margins would leave light application panels in the pictures. The capture used a new disposable browser, persisted the actual dark toggle and reloaded the entrance before photographing it. Original garment photographs kept their own backgrounds, and fictional-model pixels were not recoloured to satisfy a documentation palette.",
+        "Freshness also meant using the right application. The old renderer read the checkout's dist folder, which was not the newly delivered website. This run captured the actual public address and recorded its served entry and compiled assets. The JavaScript matched the independently qualified release. Seven desktop and phone states covered the forty-two-piece Collection, six styles including shackets and hoodies, garment arrangements, automatic tools and the new cargo jeans' photographic colour preview. Image decoding alone was not enough for that last view; its recoloured template had to report ready too.",
+        "Five dark magazine pages then replaced the mixed-theme edition. The image-only links stayed in place, with a new image-version token for caches. Checks covered fonts, text and section bounds, links, output hashes and the actual dark pixels at all four corners of every page. A contact view covered all five pages; the dense choices-and-boards and tools-and-phone pages were also inspected at native size. These were current website captures, not newly generated clothes, a change to the live theme default or the owner's approval of the appearance. Remote README publication still had its own boundary to verify."
+      ],
+      "evidence": [
+        {"sourceId": "dark-readme", "locator": "Explicit07:38:57.379 request; seven public captures07:45:08IST; capture/render manifests, dark pixel checks, all-five contact and native04/05 review"}
+      ],
+      "capabilities": [
+        {"state": "verified", "text": "Five900x1350 dark README pages, final render553934bytes, from seven fresh actual-public dark-theme captures;42 garments/six styles and current boards/tools. Public module matches qualified2a1166f. Renderer image decode/template readiness/fonts/text/spacing/image-only links/destinations and dark corner pixels pass; renewed final-byte inspection follows any render. Original product/editorial pixels, runtime/default theme,130 prior scenes and frozen editions unchanged. Initial tracking invocation rejects unregistered93 before remote mutation; existing allowlist receives the new filename."},
+        {"state": "planned", "text": "Reviewed source/image publication, remote README/five-image byte readback and synchronized issue/Project completion. No new application deployment or owner appearance acceptance is inferred."}
+      ]
+    },
     {
       "id": "vdc-the-green-run-and-the-live-page",
       "when": "2026-12-22T05:38:22.651+05:30",
