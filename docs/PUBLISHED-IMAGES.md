@@ -123,3 +123,12 @@ template export, and all seven affected functional browser cases pass.
 Build,123 domains and six image guards also pass. Website50964281252 for
 093d35e is deliberately cancelled as superseded, not reported successful.
 The corrected application still requires its exact hosted/public release.
+
+The corrected complete local invocation subsequently stops after89 passes
+on comparison image decoding;105 later cases are skipped. The isolated
+case reproduces it. Direct browser observation finds offscreen lazy images
+that have not made a request, not failed HTTP bodies. Scroll the actual
+images into view before awaiting decode, preserving all viewport/theme/
+bounds assertions and the original timeout. All five comparison cases pass.
+Website50969139928 is cancelled as superseded before publishing this test
+correction; its successful build and guards are not a completed release.

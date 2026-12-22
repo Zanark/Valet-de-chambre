@@ -2751,6 +2751,15 @@ the real sampled palette and exportable masks in the same second-origin
 regression. This is functional image transport, not a reinstated cosmetic
 wallpaper release gate.
 
+A different image can remain unreadable without any network failure:
+an offscreen lazy image may not have requested its source yet. In the
+short-screen comparison retry, observe `complete`, `naturalWidth`, bounds
+and unfinished requests rather than guessing that every decode wait is
+CORS. Scroll each real image into view before awaiting decode. This
+preserves the browser's lazy-loading contract and verifies actual
+reachability; enlarging the timeout or treating an unrequested image as
+already decoded would not.
+
 Now change the constraint: the local file contains an unpublished edit.
 Existence takes precedence in the server, and unequal bytes disqualify cleanup.
 Build/test/onboarding hooks restore missing Git originals when tools need

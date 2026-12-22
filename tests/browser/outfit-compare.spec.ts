@@ -82,9 +82,10 @@ test('two comparison columns and all controls remain reachable on narrow and sho
         for (const side of ['left', 'right']) {
           await page.locator(`#compare-${side}`).focus();
           await expect(page.locator(`#compare-${side}`)).toBeFocused();
-          await page.locator(`#compare-${side}-result img`).evaluateAll(async images => {
-            await Promise.all(images.map(image => (image as HTMLImageElement).decode()));
-          });
+          for (const image of await page.locator(`#compare-${side}-result img`).all()) {
+            await image.scrollIntoViewIfNeeded();
+            await image.evaluate((image: HTMLImageElement) => image.decode());
+          }
         }
         await bounds(page);
       }
