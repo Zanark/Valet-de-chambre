@@ -3,12 +3,17 @@
   "title": "A wardrobe, not a shopping list",
   "subtitle": "From a fitting room to a single-screen wardrobe",
   "author": "Valet de chambre development notebook",
-  "edition": "v114-the-wardrobe-after-dark",
+  "edition": "v115-pictures-without-copies",
   "audience": "private-local",
   "displayOffset": "+05:30",
-  "cutoff": "2026-12-22T07:56:18.0971309+05:30",
-  "scopeNote": "Explicit fresh-README/dark-background-only request; seven actual-public dark UI captures, five dark magazine pages, current42-piece/six-style/automatic-tool copy and bounded native/contact review. Published fcf0b26; actual remote README/five image bodies match and issue92/Project22 completion is verified. Runtime, product/editorial pixels, default theme,130 older scenes and frozen editions unchanged.",
+  "cutoff": "2026-12-22T08:26:08.729092+05:30",
+  "scopeNote": "Explicit deployed-image local-storage request.772 actual Pages rasters match published Git blobs; missing-image localhost routing, anonymous canvas CORS and reversible exact-byte eviction preserve production custody and local onboarding. Five image guards,123 domains,11 runner/27 action guards and isolated build pass; full functional browser invocation is running. Cleanup/publication remain pending. All131 older scenes and frozen editions unchanged.",
   "sources": [
+    {
+      "id": "published-image-storage",
+      "path": "TODO/94_PUBLISHED_IMAGE_STORAGE.todo",
+      "description": "Explicit remote-image/local-disk request and protected-runtime constraint; byte-verified registry, development/preview CORS, safe cleanup/restore, actual failures and distinct deletion/source/hosted/public outcomes."
+    },
     {
       "id": "dark-readme",
       "path": "TODO/93_DARK_README_IMAGES.todo",
@@ -138,6 +143,12 @@
     {"id": "layered", "path": "docs/LAYERED-COLLECTION.md", "description": "Three owned textured tops, layered styling, actual source/mask attempts, capacity fixes, future casting and bounded qualification."}
   ],
   "coverage": [
+    {
+      "sourceId": "published-image-storage",
+      "locator": "Verified image custody versus disposable mirrors, actual remote/localhost behavior and protected/private exclusions",
+      "entryIds": ["vdc-pictures-without-copies"],
+      "note": "Include the owner's storage/continued-onboarding requirement, measured duplicate files, fail-closed verifier and host/preview/test-discovery corrections. Preserve Git originals, private masters, protected654-file baseline,131 prior scenes and frozen editions. Do not equate admission, a plan, deletion, exact hosted/public verification or physical free-space change."
+    },
     {
       "sourceId": "dark-readme",
       "locator": "Fresh dark capture/rendering, current garment/style/tool descriptions, actual served hashes and bounded page review",
@@ -316,6 +327,25 @@
     {"sourceId": "layered", "locator": "What changed; images and actual attempts; state and capacity; qualification; publication", "entryIds": ["vdc-layered-live", "vdc-layered-collection"], "note": "Include unknown new sizes, inner/outer ownership distinction, four actual generation calls, lost brown sleeves, dark chroma holes, corrected fixtures, enlarged private capacities, new model preference, local qualification and later exact-source publication. Preserve the earlier entry's uncertainty and distinguish owner acceptance."}
   ],
   "entries": [
+    {
+      "id": "vdc-pictures-without-copies",
+      "when": "2026-12-22T08:01:34.327+05:30",
+      "heading": "Pictures without copies",
+      "paragraphs": [
+        "Once the GitHub front door had caught up, the owner questioned the room the pictures occupied on the PC. Images already deployed should load from their links, whether the wardrobe was open on localhost or the public site. New garments could still need local work. Neither running site was to break while the arrangement changed.",
+        "The largest pile was not the wardrobe's canonical image folder. Metadata inspection found about four gigabytes of pictures in Actions staging, with more in older rehearsals. Removing tracked originals from Git would attack the wrong copy and make the next deployment lose established URLs. The new arrangement kept Git custody, identified already published raster bytes and made disposable working copies eligible for removal.",
+        "Admission had to mean more than finding a filename online. The first verifier stopped on an incorrectly used Fetch response property; the next stopped on an old SVG whose deployed and Git text line endings differed. Neither failure wrote a registry or deleted a picture. Restricting this cleanup to raster files left the small text resources alone. All772 actual Pages images then matched their published Git blobs, and a commit-pinned GitHub link could recover each one.",
+        "Localhost needed two paths of its own. Development serves public files; preview serves its built output. Missing registered pictures could redirect remotely, while an existing edit or a new garment stayed local. The tests exposed that directory distinction, Windows path separators and a port-zero assumption that had selected an occupied default. The corrected fixtures used isolated ports without restarting the owner's preview.",
+        "The subtle boundary was photographic recolouring. A picture can display after a redirect yet become unreadable to canvas code. Anonymous CORS had to be selected before setting the image source. A real second-origin regression required the masked preview to become ready and remain exportable. Restoration also had to work inside a copied onboarding rehearsal without changing its parent's Git index or overwriting local edits. Five focused guards, the isolated production build and123 domain cases passed; the complete browser invocation, controlled cleanup and published outcome still had their own boundaries to cross."
+      ],
+      "evidence": [
+        {"sourceId": "published-image-storage", "locator": "Explicit08:01:34.327 request;772 public raster bodies/172403333bytes, pinned26e548f; five image guards,123 domains,11 runner/27 action guards; protected654-file/entry baseline08:26:08IST"}
+      ],
+      "capabilities": [
+        {"state": "verified", "text": "Registry admits only exact deployed raster bytes. Vite development/preview distinguish their served directories, retain existing local/new images and redirect missing registered ones. Anonymous CORS keeps photographic canvas readable; actual second-origin regression passes. Five image/restore guards,123 domains,11 runner/27 action guards and isolated production build pass; protected5173/public entries remain200 and654 protected image/entry hashes are frozen."},
+        {"state": "planned", "text": "Complete functional browser result, exact protected/private-safe deletion receipt, canonical restoration/re-eviction, real thin-mode localhost/public verification and source/hosted publication. A dry-run file-byte sum is not physical free-space change, an image deletion or owner appearance acceptance."}
+      ]
+    },
     {
       "id": "vdc-the-wardrobe-after-dark",
       "when": "2026-12-22T07:38:57.379+05:30",

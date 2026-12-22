@@ -28,6 +28,7 @@ jobs:
           node-version: '22'
       - run: npm ci --no-fund --no-audit
       - run: npm run test:onboarding
+      - run: npm run test:images
       - run: npm run build && npm test
       - run: npx playwright install --with-deps chromium
       - run: npm run test:e2e -- --grep-invert '@local-visual-audit'

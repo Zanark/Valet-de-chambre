@@ -7,6 +7,11 @@ The [current release](CURRENT-RELEASE.md) records the delivered application:
 editorials, photographic recolouring previews and garment boards remain
 separate kinds of coverage.
 
+[Published image storage](PUBLISHED-IMAGES.md) explains verified remote-backed
+localhost, reversible working-image eviction, protected runtime/private-source
+boundaries and restoration for new garments. GitHub originals and production
+image URLs remain intact; this does not remove Git history or browser caches.
+
 The README magazine now uses only dark page backgrounds and seven fresh
 dark-theme desktop/phone captures from the actual public website, dated
 22 December in [their capture receipt](readme/captures.json).

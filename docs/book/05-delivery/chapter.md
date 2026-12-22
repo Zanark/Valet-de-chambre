@@ -2718,6 +2718,38 @@ and comparing their bytes closes publication; issue92/Project22 completion is
 verified separately. A documentation-only `[skip ci]` avoids an unnecessary
 application deployment, not an application's release checks. [S135]
 
+The next request changes where pictures live on the developer's PC. A published
+image is not necessarily needed as another file in every rehearsal. Metadata
+inspection finds about4.3GiB of images in Actions staging alone, versus164MiB
+in the canonical public directory. Deleting the tracked originals with
+`git rm` would save the wrong copy: the next production build would lose its
+historical URLs. Keep Git custody and evict only verified working/cache bytes.
+
+Follow one photographic mask. The admission tool downloads its current Pages
+URL and requires exact equality with the published Git blob. The registry then
+binds its relative path, byte count, SHA256 and immutable commit. When that
+working file is absent, Vite redirects the original localhost URL to the pinned
+GitHub image. Development checks `public`; preview checks its actual output
+directory, not an unrelated source file. CI's full checkout still packages the
+original image at its established production URL.
+
+Successful display is not enough for this example. A redirected photograph
+can render but taint a canvas. Set anonymous CORS before assigning an image's
+source, decode it, then read pixels for the existing masked colour operation.
+The regression redirects real bases and masks through a second HTTP origin
+and requires a ready, readable canvas. Ordinary photographs, private overrides
+and unmasked pixels retain their original meaning.
+
+Now change the constraint: the local file contains an unpublished edit.
+Existence takes precedence in the server, and unequal bytes disqualify cleanup.
+Build/test/onboarding hooks restore missing Git originals when tools need
+local files. An isolated rehearsal restores into its own tree without changing
+the parent index. Deletion receipts retain each exact target and recovery URL;
+protected output, private masters, changed files and root `dist` are excluded.
+Git object storage and network-dependent browser caches are separate costs.
+This trades disposable working copies for an internet requirement, not for
+invented offline availability. [S136]
+
 The same release supplies a useful geometry retry. Suppose a paginated tool
 has four pixels left and the next heading's bounding box fits exactly. Its
 glyphs can still paint four pixels below that box. Checking only the box

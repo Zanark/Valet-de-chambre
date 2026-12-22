@@ -2,6 +2,11 @@
 
 **A small engineering book about a photographic wardrobe on a static foundation.**
 
+Chapter5/S136 separates image custody from disposable working copies:
+verified commit-pinned links serve missing localhost images while CI retains
+production URLs, local edits win and canvas CORS keeps recolouring readable.
+Private masters, active runtime and Git history are not disposable caches.
+
 Chapter5/S135 separates fresh README captures from an unrelated old build:
 the actual served runtime hashes, persisted dark UI choice, template readiness
 and dark page pixels qualify five new magazine images without repainting

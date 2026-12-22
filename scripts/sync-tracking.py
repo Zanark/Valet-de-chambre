@@ -79,6 +79,7 @@ FILES.append("90_CHECKED_COTTON_OUTERS.todo")
 FILES.append("91_BLUE_DENIM_SHACKET.todo")
 FILES.append("92_INDIGO_CARGO_JEANS.todo")
 FILES.append("93_DARK_README_IMAGES.todo")
+FILES.append("94_PUBLISHED_IMAGE_STORAGE.todo")
 
 
 def gh(*arguments):

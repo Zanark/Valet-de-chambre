@@ -84,6 +84,21 @@ Run `npm run build`, `npm test`, `npm run test:e2e` for affected application cha
 Browser tests use installed Edge locally and Chromium in CI. Use disposable
 browser contexts; do not drive or restart the user's browser.
 
+Published raster images may be absent from this PC's working files. Their
+verified registry is `scripts/published-images.json`; Vite development and
+preview redirect missing registered images to immutable public GitHub URLs.
+Existing local images, including unpublished garments, take precedence.
+Keep anonymous CORS loading for photographic canvas bases and masks.
+Run `npm run images:restore` before direct Python/onboarding commands or
+copying a local rehearsal. Build/test/npm onboarding hooks restore required
+Git originals automatically; isolated rehearsals restore into their own tree.
+After actual deployment, run `npm run images:verify -- <published-full-sha>`,
+review `npm run images:plan`, then use `npm run images:prune`. Never `git rm`
+these images: checkout-only skip-worktree flags keep GitHub/deployment assets
+intact. Preserve private/unpublished sources, changed bytes, root `dist` and
+protected/served-dist output. Remote-backed localhost needs internet; failures
+remain visible. Git history/objects and browser caches are separate storage.
+
 Keep the numbered `TODO` workstreams, technical book in `docs/book`, and separate
 newest-first development journal in `docs/journal` current. Their render outputs
 and review receipts are distinct from source and human acceptance. Private

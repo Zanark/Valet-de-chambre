@@ -60,6 +60,7 @@ export function outfitTemplate(recipe: OutfitVariant): string {
 
 async function pixels(path: string): Promise<ImageData> {
   const image = new Image();
+  image.crossOrigin = 'anonymous';
   image.src = `${import.meta.env.BASE_URL}${path}`;
   await image.decode();
   if (image.naturalWidth !== 600 || image.naturalHeight !== 800) throw new Error('Photographic template dimensions do not match its masks.');

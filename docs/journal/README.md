@@ -5,7 +5,17 @@ It preserves the actual brief, attempts, failures, decisions and limits as a
 readable project story for later video-script research.
 
 Canonical editable input: [manuscript.json](manuscript.json).
-The current source is **v114-the-wardrobe-after-dark**, with131 scenes.
+The current source is **v115-pictures-without-copies**, with132 scenes.
+The newest scene follows the explicit request to use already deployed images
+without breaking localhost/public or losing local onboarding work. It
+separates Git custody from disposable image mirrors, actual-public byte
+admission from cleanup, and successful display from canvas-readable CORS.
+Verifier, Windows/port and preview-root failures remain in the story.
+Five image/restore guards,123 domains and the isolated production build pass;
+full browser qualification, cleanup and publication remain separately recorded.
+All131 older scenes and frozen editions remain unchanged.
+
+The preceding source is **v114-the-wardrobe-after-dark**, with131 scenes.
 Its newest scene follows the explicit fresh-README/dark-background-only
 request: seven real public dark-mode captures, five dark magazine pages,
 current42-piece/six-style copy and automatic tools instead of old questionnaires.

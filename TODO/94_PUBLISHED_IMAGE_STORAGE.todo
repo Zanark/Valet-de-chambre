@@ -1,0 +1,20 @@
+# Published image storage
+
+Status: IN_PROGRESS
+Milestone: Auditing verified public images and implementing safe remote-backed localhost storage
+Dependencies: Deployed2a1166f; published image source26e548f; protected5173 immutable served-dist
+Purpose: Free local duplicate image storage without deleting GitHub originals, breaking localhost/public routes or losing unpublished onboarding material.
+Tasks:
+- [x] Inventory image bytes and identify the actual protected runtime.
+- [x] Verify every eligible image against actual public bytes and record immutable GitHub recovery URLs.
+- [x] Route only missing registered localhost images remotely; preserve local/new garment files and canvas CORS.
+- [ ] Qualify development/preview, builds, domains, full functional browser suite and remote-backed real browser journeys.
+- [ ] Evict only unchanged verified working images and disposable public/dist mirrors; preserve protected outputs, private originals and uncommitted changes.
+- [ ] Publish source, verify hosted/public outcomes, synchronize tracking and record exact measured cleanup evidence.
+Acceptance criteria: Original Git assets and production URLs remain available. No committed image deletion, Git history rewrite, active-runtime replacement or private/unpublished image cleanup. New images remain local until deployed and verified. Build/test/onboarding commands can restore required originals. A durable per-file cleanup receipt records bytes, SHA256 and immutable recovery URL; changed images are retained.
+Completion evidence: Initial metadata scan shows Actions staging image bytes4367.1MiB versus public/editorial164.4MiB and Git objects244.06MiB. Windows long-path traversal fixes an initial metadata scan failure; no images deleted. Current5173 is PID4144, Vite preview with explicit .local/style-variant-boundary/served-dist; preserve the entire directory. Public Pages and pinned GitHub image hosts return200 with Access-Control-Allow-Origin:*. First verifier incorrectly calls Fetch Response.ok as a function; fails before registry write/deletion, corrected to its boolean property.
+Completion log:
+- 2026-12-22T08:26:08.729092+05:30 -772 actual public rasters/172403333bytes agree with published26e548f Git blobs; preserve SVG/text after the old vector line-ending mismatch. Five focused cleanup/development/preview/rehearsal-restore guards, build123 domains,11 runner/27 action guards and actual second-origin canvas regression pass. Build uses isolated .local/published-images-candidate/dist; complete functional browser invocation is running there, not the user's runtime. Freeze654 protected image/entry hashes and both real endpoints200 before deletion. First unit attempts expose separator normalization, occupied default5173 from port0 and preview's actual output root; correct fixtures without touching the protected process. Anchored browser grep discovers no cases until native --list reveals its full qualified title; actual discovered case then passes.
+- 2026-12-22T08:01:34.327+05:30 - Owner authorizes deleting already deployed local image copies and using published links for localhost/public, while retaining local onboarding work and explicitly protecting both running sites.
+
+GitHub issue: https://github.com/Zanark/Valet-de-chambre/issues/93

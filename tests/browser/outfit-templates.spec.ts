@@ -1,6 +1,9 @@
 import { expect, test, type Locator, type Page } from '@playwright/test';
 import { wardrobeCounts } from '../wardrobe-counts';
 import { readFile } from 'node:fs/promises';
+import { readFileSync } from 'node:fs';
+import { createServer } from 'node:http';
+import photoTemplates from '../../src/outfit-photo-templates.json' with { type: 'json' };
 import { boardCard, bounds, click, enter, select, setTheme } from './viewport-helpers';
 
 const layer = 'lilac-tee--charcoal-half-sleeve--light-grey-jeans--layered';
@@ -17,6 +20,36 @@ async function request(page: Page, button: Locator) {
   const download = await pending;
   return JSON.parse(await readFile((await download.path())!, 'utf-8'));
 }
+
+test('published photographic bases and masks stay canvas-readable after a cross-origin redirect', async ({ page }) => {
+  const allowed = new Set(Object.values(photoTemplates).flatMap(base => [base.photo, ...Object.values(base.masks)]));
+  const server = createServer((request, response) => {
+    const relative = new URL(request.url ?? '/', 'http://localhost').pathname.slice(1);
+    if (!allowed.has(relative)) { response.writeHead(404); response.end('Unknown fixture image.'); return; }
+    response.writeHead(200, { 'Access-Control-Allow-Origin': '*',
+      'Content-Type': relative.endsWith('.png') ? 'image/png' : 'image/webp' });
+    response.end(readFileSync(new URL(`../../public/${relative}`, import.meta.url)));
+  });
+  await new Promise<void>(resolve => server.listen(0, '127.0.0.1', resolve));
+  try {
+    const address = server.address();
+    if (!address || typeof address === 'string') throw new Error('Image fixture did not listen.');
+    await page.route('**/Valet-de-chambre/editorial/**', async route => {
+      const relative = new URL(route.request().url()).pathname.slice('/Valet-de-chambre/'.length);
+      if (!allowed.has(relative)) { await route.continue(); return; }
+      await route.fulfill({ status: 302, headers: { Location: `http://127.0.0.1:${address.port}/${relative}` } });
+    });
+    await page.goto('./'); await enter(page); await openLayer(page);
+    const template = page.locator('#board-detail [data-template-key]');
+    await expect(template).toHaveAttribute('data-template-ready', 'true');
+    await expect(template.locator('.template-error')).toBeHidden();
+    expect(await template.locator('canvas').evaluate((canvas: HTMLCanvasElement) => canvas.toDataURL()))
+      .toMatch(/^data:image\/png;base64,/);
+  } finally {
+    server.closeAllConnections();
+    await new Promise<void>((resolve, reject) => server.close(error => error ? reject(error) : resolve()));
+  }
+});
 
 test('garment exploration starts empty, populates The Pieces and cannot survive an empty selection', async ({ page }) => {
   await page.goto('./'); await enter(page);
@@ -49,7 +82,7 @@ test('the reusable layer photo recolours masked sleeves, outer and trousers with
   const changes = await template.locator('canvas').evaluate(async (canvas: HTMLCanvasElement) => {
     const photo = canvas.parentElement!.dataset.templatePhoto!;
     const read = async (path: string) => {
-      const image = new Image(); image.src = new URL(path, document.baseURI).href; await image.decode();
+      const image = new Image(); image.crossOrigin = 'anonymous'; image.src = new URL(path, document.baseURI).href; await image.decode();
       const scratch = document.createElement('canvas'); scratch.width = 600; scratch.height = 800;
       const context = scratch.getContext('2d')!; context.drawImage(image, 0, 0);
       return context.getImageData(0, 0, 600, 800).data;
