@@ -3,14 +3,14 @@ import path from 'node:path';
 import { expect, test } from '@playwright/test';
 import { bounds, click, enter, screen, select, setTheme } from './viewport-helpers';
 
-test('Compare sits between The look and Styles and changes only the chosen side without saving an outfit', { tag: '@onboarding-inventory' }, async ({ page }) => {
+test('Compare follows The look before All outfits and changes only the chosen side without saving an outfit', { tag: '@onboarding-inventory' }, async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem('valet-wardrobe-v1', JSON.stringify({
     outfit: { topId: 'white-tee', bottomId: 'black-cargos' }, saved: [], theme: 'dark',
   })));
   await page.goto('./'); await enter(page);
   await expect(page.locator('#outfit-compare img')).toHaveCount(0);
   const tabs = await page.locator('.panel-tabs button').evaluateAll(nodes => nodes.map(node => (node as HTMLElement).dataset.panel));
-  expect(tabs.slice(tabs.indexOf('preview'), tabs.indexOf('preview') + 3)).toEqual(['preview', 'compare', 'combinations']);
+  expect(tabs).toEqual(['wardrobe', 'combinations', 'preview', 'compare', 'boards']);
   const previous = await page.evaluate(() => localStorage.getItem('valet-wardrobe-v1'));
   await page.getByRole('button', { name: 'Compare', exact: true }).click();
   await expect(page.locator('#compare-display')).toHaveValue('preview');

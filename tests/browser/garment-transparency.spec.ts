@@ -95,23 +95,31 @@ test('board pixels interpolate only the background, retaining opaque white cloth
     canvas.width = image.naturalWidth; canvas.height = image.naturalHeight;
     const context = canvas.getContext('2d')!; context.drawImage(image, 0, 0);
     const pixels = context.getImageData(0, 0, canvas.width, canvas.height).data;
+    const box = image.getBoundingClientRect();
+    const scale = Math.min(box.width / canvas.width, box.height / canvas.height);
+    // A native 3x3 patch can still blend with transparent neighbours when shrunk to one screen pixel.
+    const radius = Math.ceil(1 / scale) + 1;
+    const opaqueFootprint = (x: number, y: number): boolean => {
+      for (let dy = -radius; dy <= radius; dy++) for (let dx = -radius; dx <= radius; dx++) {
+        if (pixels[((y + dy) * canvas.width + x + dx) * 4 + 3] !== 255) return false;
+      }
+      return true;
+    };
     let contour = -1;
     for (let y = 20; y < canvas.height - 20 && contour < 0; y++) for (let x = 20; x < canvas.width - 20; x++) {
       const index = (y * canvas.width + x) * 4;
       if (pixels[index + 3] === 255 && Math.min(...pixels.slice(index, index + 3)) > 235
         && pixels[index - 80 + 3] < 20
-        && [-1, 0, 1].every(dy => [-1, 0, 1].every(dx => pixels[index + (dy * canvas.width + dx) * 4 + 3] === 255))) {
+        && opaqueFootprint(x, y)) {
         contour = index / 4; break;
       }
     }
     if (contour < 0) throw new Error('No opaque white contour found');
-    const box = image.getBoundingClientRect();
-    const scale = Math.min(box.width / canvas.width, box.height / canvas.height);
     const point = (x: number, y: number) => ({
       x: box.x + (box.width - canvas.width * scale) / 2 + x * scale,
       y: box.y + (box.height - canvas.height * scale) / 2 + y * scale,
     });
-    return { cloth: point(300, 400), contour: point(contour % canvas.width, Math.floor(contour / canvas.width)) };
+    return { cloth: point(300, 400), contour: point(contour % canvas.width + .5, Math.floor(contour / canvas.width) + .5) };
   });
   const box = (await board.boundingBox())!;
   const points = [{ x: box.x + 5, y: box.y + 5 }, sample.cloth, sample.contour];
