@@ -820,6 +820,23 @@ for (const [index, viewport] of [
       await bounds(page);
     }
     expect(seen.size).toBe(wardrobeCounts.garments);
+    expect(await page.locator('#garments').evaluate(node => node.scrollTop)).toBeGreaterThan(0);
+    expect(await page.locator('.filters button').first().evaluate(node =>
+      Number.parseFloat(getComputedStyle(node).fontSize))).toBe(12);
+    expect(await page.locator('#search').evaluate(node =>
+      Number.parseFloat(getComputedStyle(node).fontSize))).toBe(14);
+    expect((await page.locator('.filters button').first().boundingBox())!.height).toBeGreaterThanOrEqual(44);
+    expect((await page.locator('.wardrobe .search').boundingBox())!.height).toBeGreaterThanOrEqual(48);
+  });
+
+  test(`collection preserves native wheel, keyboard selection and focus without moving the page at ${viewport.width}x${viewport.height}`, async ({ page }) => {
+    await page.setViewportSize(viewport);
+    await page.goto('./'); await enter(page);
+    await page.locator('button[data-panel=wardrobe]').click();
+    await setTheme(page, index >= 1 && index <= 3 ? 'dark' : 'light');
+    await expect(page.locator('.garment-card')).toHaveCount(wardrobeCounts.garments);
+    const last = page.locator('.garment-card').last();
+    await last.scrollIntoViewIfNeeded();
     const gallery = page.locator('#garments');
     expect(await gallery.evaluate(node => node.scrollTop)).toBeGreaterThan(0);
     await gallery.focus(); await page.keyboard.press('Home');
@@ -830,7 +847,6 @@ for (const [index, viewport] of [
     await expect.poll(() => gallery.evaluate(node => node.scrollTop)).toBe(0);
     await page.keyboard.press('PageDown');
     await expect.poll(() => gallery.evaluate(node => node.scrollTop)).toBeGreaterThan(0);
-    const last = page.locator('.garment-card').last();
     await last.scrollIntoViewIfNeeded(); await last.focus();
     const scrollBefore = await gallery.evaluate(node => node.scrollTop);
     const id = await last.getAttribute('data-garment');
@@ -838,12 +854,6 @@ for (const [index, viewport] of [
     await expect(page.locator(`[data-garment="${id}"]`)).toBeFocused();
     expect(await gallery.evaluate(node => node.scrollTop)).toBeCloseTo(scrollBefore, 0);
     expect(await page.evaluate(() => [scrollX, scrollY])).toEqual([0, 0]);
-    expect(await page.locator('.filters button').first().evaluate(node =>
-      Number.parseFloat(getComputedStyle(node).fontSize))).toBe(12);
-    expect(await page.locator('#search').evaluate(node =>
-      Number.parseFloat(getComputedStyle(node).fontSize))).toBe(14);
-    expect((await page.locator('.filters button').first().boundingBox())!.height).toBeGreaterThanOrEqual(44);
-    expect((await page.locator('.wardrobe .search').boundingBox())!.height).toBeGreaterThanOrEqual(48);
   });
 }
 

@@ -74,6 +74,30 @@ not encode cost. Use the actual per-test JSON durations and hosted critical
 path before choosing another split. The eight-job result is not yet a measured
 speedup at this source checkpoint. [S153]
 
+### A timeout belongs to the whole scenario
+
+The first eight-job run is rejected, not a faster successful release:211 pass,
+one fails and one is not run after the first failure. Its Collection case checks
+all48 garment layouts, then native Home, wheel, PageDown, focus and Enter within
+one30-second budget. The last reported await is focus; this does not establish
+that focus itself consumed30 seconds. No focus handler was found on the gallery,
+and the error is the whole-test deadline. Do not diagnose from the final line
+alone or raise that deadline to make the gate green. [S154]
+
+Split by independent responsibility instead: six viewport cases still tour and
+check every garment, while six fresh-context cases independently establish the
+bottom-of-gallery state and verify every native keyboard/wheel/selection/scroll
+invariant. Font and hit-target assertions stay with the layout tour. Nothing is
+shared between cases, no original assertion disappears, and both keep the
+original deadline. All twelve affected local cases pass1.3m; actual discovery
+now accounts for219 cases, grouped28/28/28/27/27/27/27/27.
+
+The earlier four-job success remains the public release. A local repair is not
+its replacement complete hosted result. The retained per-test reports also
+identify a separate116.517-second formatting case; that cost is evidence for a
+future scoped refinement, not permission to change unrelated assertions in this
+deadline repair. [S154]
+
 ## Choose the presentation without changing the outfit
 
 The owner points at a garment board in Compare and an already-working

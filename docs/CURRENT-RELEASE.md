@@ -1,5 +1,13 @@
 # Current release and historical README qualification
 
+The first eight-job follow-up,87f4e7d/Website51080990673, does **not** replace
+the qualified public release below:211 cases pass, one combined Collection
+scenario exhausts its30-second deadline and one case is not run after fail-fast.
+Deployment is correctly skipped. The repair separates full48-card layout tours
+from fresh-context keyboard/wheel journeys, retaining every original assertion
+and deadline. All twelve affected local cases pass; the complete219-case
+replacement release remains a separate gate.
+
 ## 22 December: smooth hoodies delivered through the parallel gate
 
 The current public release source is

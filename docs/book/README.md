@@ -2,6 +2,12 @@
 
 **A small engineering book about a photographic wardrobe on a static foundation.**
 
+Chapter5/S154 follows the first eight-job failure without relabelling it as
+success. A full garment tour and native keyboard journey shared one deadline;
+separate fresh-context cases retain every assertion and the original budget.
+All12 affected local cases and exact219-ID discovery pass; complete hosted
+replacement qualification remains separate from the already-live hoodie release.
+
 Chapter5/S153 explains why the last-finishing shard is not necessarily the
 longest test workload: shard2 starts72 seconds later than shard4. The first
 complete four-job release takes15m36s versus28m13s previously. The next

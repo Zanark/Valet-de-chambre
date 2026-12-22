@@ -5,7 +5,14 @@ It preserves the actual brief, attempts, failures, decisions and limits as a
 readable project story for later video-script research.
 
 Canonical editable input: [manuscript.json](manuscript.json).
-The current source is **v134-the-last-green-check**, with154 scenes.
+The current source is **v135-a-timeout-has-a-whole-story**, with155 scenes.
+The owner supplies a red eighth-job screenshot. The last reported focus action
+does not identify the whole deadline's cost. Separate complete garment tours
+from fresh-context native navigation without dropping checks or raising timeouts;
+all12 affected cases pass while the replacement complete gate remains pending.
+All154 predecessor scenes/sources/coverage and frozen editions remain unchanged.
+
+The preceding source is **v134-the-last-green-check**, with154 scenes.
 The first parallel release passes all213 and delivers smooth hoodies. The
 owner asks to divide the final-running shard further; actual timings separate
 its slower setup from shard4's longer test execution. Eight smaller groups

@@ -3,12 +3,13 @@
   "title": "A wardrobe, not a shopping list",
   "subtitle": "From a fitting room to a single-screen wardrobe",
   "author": "Valet de chambre development notebook",
-  "edition": "v134-the-last-green-check",
+  "edition": "v135-a-timeout-has-a-whole-story",
   "audience": "private-local",
   "displayOffset": "+05:30",
-  "cutoff": "2026-12-22T19:48:48.5295113+05:30",
-  "scopeNote": "Owner asks at19:43:41.493 to divide last-running shard2. First four-job release passes all213/deploys; actual public24 products and photographic defaults verified. Pipeline15m36s versus preceding28m13s; shard2 tests start72s after shard4, whose actual testing is longer. Eight-way exact identity proof/29 guards pass; per-test JSON now retained. Eight-runner hosted result remains unmeasured. Preserve153 preceding scenes/sources/coverage and frozen editions.",
+  "cutoff": "2026-12-22T20:45:22.3162303+05:30",
+  "scopeNote": "Owner supplies20:04:49.489 shard6 failure screenshot. First eight-job run211 pass/one whole-test timeout/one not run; deploy skipped and qualified public hoodies retained. Split six combined48-card layout/native-navigation scenarios into twelve independent cases without removing assertions or changing deadlines; all12 pass1.3m. Exact219-ID eight-way discovery passes. Replacement complete hosted outcome pending; preserve154 predecessors/frozen editions.",
   "sources": [
+    {"id": "a-timeout-has-a-whole-story", "path": "TODO/106_PARALLEL_BROWSER_CI.todo", "description": "Explicit20:04:49.489 failure screenshot, actual failed-eight-runner reports and scoped12-case/219-ID qualification, preserving original assertions and deadlines."},
     {"id": "the-last-green-check", "path": "TODO/106_PARALLEL_BROWSER_CI.todo", "description": "Explicit19:43:41.493 owner screenshot/request; actual four-job success/public readback and job/test timings, eight-way disjoint identity proof and retained per-test JSON evidence design."},
     {"id": "one-worker-was-the-bottleneck", "path": "TODO/106_PARALLEL_BROWSER_CI.todo", "description": "Explicit19:12:50.588 parallelism request/screenshot, actual successful212-case24.5m baseline and public follow-up; four isolated artifact-consuming CI shards, actual213-ID disjoint/exhaustive partition and retained all-shard deployment guard."},
     {"id": "an-open-preview-is-a-separate-promise", "path": "TODO/105_CLEAN_HOODIE_PRODUCTS.todo", "description": "Exact qualified hoodie source75755e1 publication, agent-owned5180 EBUSY/listener restoration, twelve served hashes, four current products decoded in each disposable desktop/phone context and two actual UI captures inspected; stable5173 and main7caf363 untouched."},
@@ -223,6 +224,7 @@
     {"id": "layered", "path": "docs/LAYERED-COLLECTION.md", "description": "Three owned textured tops, layered styling, actual source/mask attempts, capacity fixes, future casting and bounded qualification."}
   ],
   "coverage": [
+    {"sourceId": "a-timeout-has-a-whole-story", "locator": "First eight-job failure, final-await versus whole-deadline diagnosis, failed local tracing attempt and independent-scenario repair", "entryIds": ["vdc-a-timeout-has-a-whole-story"], "note": "The original public release remains qualified. Local affected passes and actual discovery are not a complete hosted replacement or proof that focus itself took30 seconds."},
     {"sourceId": "the-last-green-check", "locator": "Owner's last-running shard observation, successful first parallel delivery, distinction between setup and assertion duration, and eight-job refinement", "entryIds": ["vdc-the-last-green-check"], "note": "The last-finishing job is not the longest test step. Aggregate old reporting cannot name an individual slow case. The new partition is verified without claiming its future speedup."},
     {"sourceId": "one-worker-was-the-bottleneck", "locator": "One-worker screenshot, completed release baseline, four-runner exact-artifact design and identity partition proof", "entryIds": ["vdc-one-worker-was-the-bottleneck"], "note": "The previous deployment is verified, not assumed from the user's build report. Discovery is not execution, and a proposed speedup is not an actual hosted measurement."},
     {"sourceId": "an-open-preview-is-a-separate-promise", "locator": "Branch publication and separately verified owned live-preview restoration", "entryIds": ["vdc-an-open-preview-is-a-separate-promise"], "note": "The original watcher failure is retained, not hidden by a passing isolated build. Local UI readback is not public deployment or human acceptance."},
@@ -504,6 +506,22 @@
     {"sourceId": "layered", "locator": "What changed; images and actual attempts; state and capacity; qualification; publication", "entryIds": ["vdc-layered-live", "vdc-layered-collection"], "note": "Include unknown new sizes, inner/outer ownership distinction, four actual generation calls, lost brown sleeves, dark chroma holes, corrected fixtures, enlarged private capacities, new model preference, local qualification and later exact-source publication. Preserve the earlier entry's uncertainty and distinguish owner acceptance."}
   ],
   "entries": [
+    {
+      "id": "vdc-a-timeout-has-a-whole-story",
+      "when": "2026-12-22T20:04:49.489+05:30",
+      "heading": "A timeout has a whole story",
+      "paragraphs": [
+        "The next screenshot was red. Shard six had stopped while the test was trying to focus the final garment, and the complete deployment was blocked. The eight saved reports made the outcome unambiguous: two hundred eleven passes, one failure and one case not run after it. The already-qualified public hoodies remained in place.",
+        "The focus call was the last line, not the whole story. Before reaching it, that same thirty-second scenario had toured every one of the forty-eight garments and checked native scrolling and keyboard navigation. The error named the whole test deadline, not a separate thirty-second focus measurement. A trace-enabled local attempt also timed out without a usable archive; it was not treated as a successful reproduction of the hosted failure.",
+        "The repair made two responsibilities independently testable. One case still visited and checked every garment, including its proportions, label, font and reachable controls. A fresh browser context separately reached the bottom of the same gallery and tested Home, wheel, PageDown, Enter, retained focus and unchanged scroll. Every original assertion and deadline remained.",
+        "All twelve affected viewport cases then passed together in1.3 minutes. The complete catalogue now contained two hundred nineteen test identities, each assigned exactly once across eight jobs. That was a scoped repair with evidence, not permission to call the failed release successful or promise that its complete replacement had already passed."
+      ],
+      "evidence": [{"sourceId": "a-timeout-has-a-whole-story", "locator": "Owner20:04:49.489IST screenshot; actual failed-eight shard6 report30974ms whole-test deadline; all-eight reports211/1/1; actual12-case local1.3m result and219-ID exact discovery."}],
+      "capabilities": [
+        {"state": "verified", "text": "The existing public hoodie release remains unchanged; every original affected assertion passes in independent layout and native-navigation scenarios across all six viewports."},
+        {"state": "limited", "text": "The full219-case hosted replacement remains pending. The failed trace attempt is not evidence that the final focus operation caused the whole timeout."}
+      ]
+    },
     {
       "id": "vdc-the-last-green-check",
       "when": "2026-12-22T19:43:41.493+05:30",
