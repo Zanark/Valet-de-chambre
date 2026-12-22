@@ -2767,6 +2767,17 @@ diagnostic separate from the168-pass hosted failure and from the subsequent
 fourteen-case focused pass; only the replacement complete hosted run can
 qualify its release.
 
+One final retry concerns the URL rather than the pixels. When local public
+files are absent, development CSS can retain a root-relative
+`/editorial/grain.png` or blurred-cover URL instead of the Pages prefix.
+A prefix-only redirect misses that request even though the image is in
+the registry. Resolve both registered forms through the same allowlist and
+local-file precedence; never turn every unknown root URL into a remote
+fallback. Exercise both forms in development/preview guards, then inspect
+actual browser responses. The final thin-mode probes read the real palette
+and report zero failed images, rather than counting a successful DOM as
+proof that decorative CSS resources loaded.
+
 Now change the constraint: the local file contains an unpublished edit.
 Existence takes precedence in the server, and unequal bytes disqualify cleanup.
 Build/test/onboarding hooks restore missing Git originals when tools need

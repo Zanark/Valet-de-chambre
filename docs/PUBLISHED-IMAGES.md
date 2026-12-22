@@ -25,6 +25,11 @@ build output. A missing registered image receives a302 to its pinned GitHub
 URL. Existing local files take precedence, including edits and new garments.
 Unknown paths are not redirected. A failed remote image keeps the existing
 visible failure treatment, not a substitute or newly generated image.
+Registered root-relative public URLs are supported too: development CSS can
+retain `/editorial/grain.png` or the blurred cover URL when local inputs are
+absent. Requiring only the Pages prefix would turn those real requests into
+404s. The same allowlist and local-file precedence apply to both forms;
+an unknown root-relative path is not a new remote fallback.
 
 Photographic bases and masks load with `crossOrigin = 'anonymous'` before
 setting `src`; displayed editorials use `crossorigin="anonymous"` too.
@@ -141,3 +146,22 @@ now brings each required automatic-board/card image into view before decode.
 All fourteen coupled editorial/mask/comparison/Tools cases pass without
 retries, skipped cases or a larger timeout. Compiled application bytes are
 unchanged; the replacement exact hosted/public release is still pending.
+
+Final local qualification catches and corrects that root-relative CSS gap.
+Build,123 domains and six image guards pass; guards now exercise both URL
+forms and retain unknown-path rejection. The Collection journey uses
+DOM/font readiness and its existing explicit42-product/style image checks;
+earlier development load/navigation timeouts remain failed attempts, not
+proof that the images were readable. All three real journeys now pass on
+each image-free mode. Separate checks read the actual editorial pixels,
+require the sampled palette, observe nine remote redirects and zero failed
+images per mode, and verify both root-relative CSS assets.
+
+The last restore/build/re-evict receipt is
+`cleanup-1797916048056.json`:1544 recreated/test files, not additional
+pre-existing savings. All772 canonical images are absent with checkout-only
+skip flags; no image deletion is staged. The net remains9113 pre-existing
+copies /2011329196 file bytes. All654 protected hashes, the protected HTTP
+entry and17 nested public-file-list/skip-flag digests match their baselines.
+Owned test servers are stopped. Website50976573037 is cancelled as
+superseded; exact final hosted/public qualification remains pending.

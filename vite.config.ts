@@ -18,7 +18,7 @@ function publishedImages(): Plugin {
         return;
       }
       const prefix = server.config.base;
-      const relative = pathname.startsWith(prefix) ? pathname.slice(prefix.length) : '';
+      const relative = pathname.startsWith(prefix) ? pathname.slice(prefix.length) : pathname.slice(1);
       if (!images.has(relative) || existsSync(path.join(directory, relative))) return next();
       response.writeHead(302, {
         Location: `https://raw.githubusercontent.com/Zanark/Valet-de-chambre/${published.sourceCommit}/public/${relative}`,

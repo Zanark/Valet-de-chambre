@@ -274,7 +274,7 @@ for (const width of [390, 700]) {
 }
 
 test('Collection shows garments without models while outfit editorials keep their model photographs', async ({ page }) => {
-  await page.goto('./'); await enter(page);
+  await page.goto('./', { waitUntil: 'domcontentloaded' }); await enter(page);
   const garments = page.locator('#garments .garment-card img');
   await expect(garments).toHaveCount(wardrobeCounts.garments);
   await garments.evaluateAll(images => images.forEach(image => { (image as HTMLImageElement).loading = 'eager'; }));

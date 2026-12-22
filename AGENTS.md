@@ -88,7 +88,9 @@ Published raster images may be absent from this PC's working files. Their
 verified registry is `scripts/published-images.json`; Vite development and
 preview redirect missing registered images to immutable public GitHub URLs.
 Existing local images, including unpublished garments, take precedence.
-Keep anonymous CORS loading for photographic canvas bases and masks.
+Keep anonymous CORS for photographic canvas bases/masks and displayed
+editorial palette sampling. Preserve registered root-relative CSS image
+routes as well as the Pages-prefixed routes.
 Run `npm run images:restore` before direct Python/onboarding commands or
 copying a local rehearsal. Build/test/npm onboarding hooks restore required
 Git originals automatically; isolated rehearsals restore into their own tree.

@@ -121,6 +121,12 @@ for (const mode of ['development', 'preview']) test(`${mode} redirects only miss
     assert.equal(missing.status, 302);
     assert.equal(missing.headers.get('location'),
       `https://raw.githubusercontent.com/Zanark/Valet-de-chambre/${published.sourceCommit}/public/${entry.path}`);
+    const grain = published.images.find(image => image.path === 'editorial/grain.png');
+    assert.ok(grain);
+    const cssImage = await fetch(`http://127.0.0.1:${address.port}/${grain.path}`, { redirect: 'manual' });
+    assert.equal(cssImage.status, 302);
+    assert.equal(cssImage.headers.get('location'),
+      `https://raw.githubusercontent.com/Zanark/Valet-de-chambre/${published.sourceCommit}/public/${grain.path}`);
     const local = await fetch(`http://127.0.0.1:${address.port}/Valet-de-chambre/${published.images[1].path}`, { redirect: 'manual' });
     assert.equal(local.status, 200);
     assert.equal(await local.text(), 'new local garment');
@@ -129,6 +135,8 @@ for (const mode of ['development', 'preview']) test(`${mode} redirects only miss
     assert.equal(await unpublished.text(), 'unpublished garment');
     const unknown = await fetch(new URL('not-published.png', url), { redirect: 'manual' });
     assert.notEqual(unknown.status, 302);
+    const unknownRoot = await fetch(`http://127.0.0.1:${address.port}/editorial/not-published.png`, { redirect: 'manual' });
+    assert.notEqual(unknownRoot.status, 302);
   } finally {
     if (server) {
       server.httpServer.closeAllConnections();
