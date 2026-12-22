@@ -36,6 +36,31 @@ const step = (body, name) => {
   return body.slice(start, end === -1 ? undefined : end);
 };
 
+test('Pages shards consume one exact build and every shard gates deployment', () => {
+  const pages = readFileSync(new URL('../.github/workflows/pages.yml', import.meta.url), 'utf8').replace(/\r\n/g, '\n');
+  const build = pages.match(/^  build:\n([\s\S]*?)(?=^  browser:)/m)?.[1];
+  const browser = pages.match(/^  browser:\n([\s\S]*?)(?=^  deploy:)/m)?.[1];
+  const deploy = pages.match(/^  deploy:\n([\s\S]*)/m)?.[1];
+  assert.ok(build && browser && deploy);
+  assert.match(build, /npm run build && npm test/);
+  assert.match(build, /uses: actions\/upload-pages-artifact@v3\n        with:\n          path: dist/);
+  assert.doesNotMatch(build, /test:e2e|playwright install/);
+  assert.match(browser, /needs: build/);
+  assert.match(browser, /fail-fast: false\n      max-parallel: 4\n      matrix:\n        shard: \[1, 2, 3, 4\]/);
+  assert.match(browser, /uses: actions\/download-artifact@v4\n        with:\n          name: github-pages/);
+  assert.match(browser, /& "\$env:SystemRoot\\System32\\tar\.exe" -xf "\$env:RUNNER_TEMP\\website-dist\\artifact\.tar" -C dist/);
+  assert.match(browser, /npm run test:e2e -- --grep-invert '@local-visual-audit' --shard=\$\{\{ matrix\.shard \}\}\/4/);
+  assert.doesNotMatch(browser, /npm run build|continue-on-error|LIVE_URL|reuseExistingServer/);
+  assert.match(browser, /if: failure\(\)[\s\S]*name: browser-failures-\$\{\{ matrix\.shard \}\}/);
+  assert.match(deploy, /needs: \[build, browser\]/);
+  assert.doesNotMatch(deploy, /if: always\(\)|continue-on-error/);
+  const config = readFileSync(new URL('../playwright.config.ts', import.meta.url), 'utf8');
+  assert.match(config, /fullyParallel: Boolean\(process\.env\.CI\)/);
+  assert.match(config, /workers: 1/);
+  assert.match(config, /retries: 0/);
+  assert.match(config, /reuseExistingServer: false/);
+});
+
 test('only trusted main runs can reach parallel preparation and one scoped integration', () => {
   assert.match(workflow, /push:\n    branches: \[main\]\n    paths:\n      - onboarding\/requests\/\*\*/);
   assert.match(job('plan'), /if: github\.repository == 'Zanark\/Valet-de-chambre' && github\.ref == 'refs\/heads\/main'/);

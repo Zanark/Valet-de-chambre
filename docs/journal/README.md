@@ -5,7 +5,16 @@ It preserves the actual brief, attempts, failures, decisions and limits as a
 readable project story for later video-script research.
 
 Canonical editable input: [manuscript.json](manuscript.json).
-The current source is **v132-an-open-preview-is-a-separate-promise**, with152 scenes.
+The current source is **v133-one-worker-was-the-bottleneck**, with153 scenes.
+The owner points at212 tests using one worker. The completed release really
+passes and deploys, but its browser stage takes24.5 minutes. Four independent
+CI runners now consume one exact build, with complete213-test discovery
+balanced54/53/53/53 and every shard required before deployment. This is
+implemented partitioning, not a measured hosted speedup. Prior public bundles,
+twelve revised products and photographic defaults are independently verified;
+all152 preceding scenes and frozen editions remain unchanged.
+
+The preceding source is **v132-an-open-preview-is-a-separate-promise**, with152 scenes.
 The smooth hoodie source75755e1 is already pushed separately. An owned Vite
 preview exits with EBUSY while watching its master; restore only5180, not the
 stable5173 instance. The restored preview serves all12 exact hashes, decodes

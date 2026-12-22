@@ -1,0 +1,22 @@
+# Independent parallel browser qualification
+
+Status: IN_PROGRESS
+Milestone: Four isolated CI shards implemented; actual213-test discovery proves54/53/53/53 exact disjoint coverage; production build132 domains/29 action/11 runner/6 image guards and first54-case CI-mode Edge shard pass4.9m; hosted timing remains separate
+Dependencies: Exact-source Pages artifact, existing functional browser suite and stale-main deployment guard
+Purpose: Reduce the owner's24.5-minute serial browser stage without dropping checks or competing browsers on one small runner.
+Tasks:
+- [x] Measure successful Website51066691226:212 browser passes24.5m; build job27m48s, including2m19s browser installation.
+- [x] Build once and give four independent Windows runners the same immutable Pages artifact.
+- [x] Enable CI-only test-level sharding, retaining one worker per runner, zero retries and fresh browser contexts.
+- [x] Preserve the visual-audit exclusion, per-shard fail-fast, all-shard deployment gate and stale-main check.
+- [x] Prove actual selected test identities cover the complete213-case suite exactly once, balanced54/53/53/53.
+- [ ] Complete local production/guard/CI-mode shard qualification and publish the reviewed source.
+- [ ] Record all four actual hosted shard outcomes, exact deployment and measured elapsed time.
+Acceptance criteria: Four browser jobs can run concurrently with independent filesystems, browser processes and4178 preview servers. No duplicate/missing test identities or shared private state. No runner rebuilds a different application. One failed shard blocks deployment without canceling unrelated shards. Local installed-Edge tests remain single-worker; CI remains Chromium. No timeout/retry increase or newly skipped functional assertion. Claimed speedup requires actual hosted measurements.
+Completion evidence: Existing Pages gate and Playwright config inspected. Browser tests have no beforeAll/serial/shared-context chain; the cross-origin fixture binds ephemeral port0 and sweatshirt output names use exact garment/outfit keys. Playwright's actual CI-mode discovery reports213 unique identities, four disjoint sets and exact union equality. Official sharding guidance supports fullyParallel for test-level balancing. Prior successful main7caf363 is independently verified public before promotion; current hoodie branch remains separate until the new source is qualified.
+Completion log:
+- 2026-12-22 - Production build132 domains/29 action/11 runner/6 image guards pass; complete first54-case CI-mode disposable Edge shard passes4.9m with zero skipped, unexpected or flaky cases and zero runner errors. Actual prior Pages archive downloads/extracts and matches the qualified entry. A local PATH-selected Git tar rejects Windows separators; explicitly bind native System32 tar in the workflow and rerun all29 affected guards successfully. Remaining hosted execution/timing is not inferred.
+- 2026-12-22T19:12:50.588+05:30 - Owner asks to parallelize slow independent browser tests and reports the previous build passed.
+- 2026-12-22T19:22:19.3245208+05:30 - Exact prior run is fully successful, including deployment13:42:53Z. Hosted log confirms212 passes24.5m. Public entry/JS/CSS/twelve revised product hashes and600x800 decodes match source7caf363; eight pink palettes and Saved/Styles model readiness pass without page errors. New sharding discovery proves213 identities54/53/53/53; the extra case is the qualified smooth-hoodie regression.
+
+GitHub issue: https://github.com/Zanark/Valet-de-chambre/issues/105

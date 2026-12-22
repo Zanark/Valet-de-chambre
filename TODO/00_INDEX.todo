@@ -1,10 +1,11 @@
 # Valet de chambre workstreams
 
 Status: IN_PROGRESS
-Milestone:48 owned garments/seven styles/1545 private keys; light/not-saturated pink and caption-free photographic defaults implemented. Build132 domains and one26-case focused Edge invocation pass4.9m; product/eight-palette/desktop-phone contacts inspected and Saved/Styles model readiness checked. Exact complete/public release remains pending. Website51051053923 intentionally canceled to avoid deploying superseded rose, not a new regression. Live5180/protected5173 remain independent; historical failures, owner acceptance and frozen editions separate.
+Milestone:48 owned garments/seven styles/1545 private keys. Exact7caf363 Website51066691226 passes132 domains/all212 functional browsers and deploys; actual public bundles/twelve revised products/eight pink palettes/Saved/Styles verified. Smooth hoodies qualified on their branch; four-runner213-case CI sharding is being qualified before its publication. Live5180/protected5173 remain independent; historical failures, owner acceptance and frozen editions separate.
 Dependencies: None
 Purpose: Keep delivery, evidence and unfinished work visible.
 Tasks:
+- 106_PARALLEL_BROWSER_CI.todo - Four independent runners test one exact build, with balanced complete test-level shards and all-shard deployment gating; actual hosted speedup measured separately.
 - 105_CLEAN_HOODIE_PRODUCTS.todo - Four clean evenly lit hoodie products/twelve reviewed editions, immutable shared/export routing and isolated publication while the preceding main deployment runs.
 - 104_PHOTOGRAPHIC_DEFAULTS_AND_QUIET_IMAGES.todo - Default exact-editorial/recoloured model previews, explicit Compare boards, no image-caption overlays and no Collection count eyebrow.
 - 102_COMPARE_VIEWPORT_AND_SEARCH_FOCUS.todo - Full-width Compare with complete fixed artwork, independently scrolling side controls and a whole-search focus ring.

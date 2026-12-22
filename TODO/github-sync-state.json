@@ -712,14 +712,21 @@
       "issue": "https://github.com/Zanark/Valet-de-chambre/issues/103",
       "number": 103,
       "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhT3PWM",
-      "bodyHash": "0a1568d3cd62fff6f24786a74138c65938b743c09cb59c401891637e8afb8133",
-      "status": "In Progress"
+      "bodyHash": "1267a8acba99bf78ffc3cf7de56e0afd933d6b58f3aa174daf8c539de963728e",
+      "status": "Done"
     },
     "105_CLEAN_HOODIE_PRODUCTS.todo": {
       "issue": "https://github.com/Zanark/Valet-de-chambre/issues/104",
       "number": 104,
       "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhT4ZVM",
       "bodyHash": "469a312ab193e90041caa904ae9e5a15b6c296c6fd20caf79b281fb52e1e3a2b",
+      "status": "In Progress"
+    },
+    "106_PARALLEL_BROWSER_CI.todo": {
+      "issue": "https://github.com/Zanark/Valet-de-chambre/issues/105",
+      "number": 105,
+      "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhT5Hrw",
+      "bodyHash": "e9c6702806dc16fe823329bb68424bd687a4ca6829d8f4444cf9f99b8b3139fa",
       "status": "In Progress"
     }
   },

@@ -1,5 +1,32 @@
 # Current release and historical README qualification
 
+## 22 December:48 pieces and photographic defaults delivered
+
+The current public source is
+`7caf363265aa74c692460d5bfb58229c95248ba7`.
+[Website51066691226](https://github.com/Zanark/Valet-de-chambre/actions/runs/51066691226)
+passes132 domain tests and all212 functional Chromium journeys in one
+24.5-minute invocation, then deploys at13:42:53Z. Earlier failed and interrupted
+runs remain separate; this is not their stitched replacement.
+
+Independent actual-public readback matches `index-zPsx2Um8.js`
+(`81969f3dc4a7a6db50e13ce790e339fa0bd63d074bab0f5a455aaa8584f7249a`)
+and `index-CasIKD0D.css`
+(`9859748acf86321cf45118e8633f040dc7d9fcc7661490ae1aa896036145f2dd`).
+All twelve current revised jogger/light-pink product editions match their
+source hashes and decode600x800. All eight current pink palettes, Saved and
+opened Styles model previews pass the public follow-up without page errors.
+Exact editorials or recoloured photographic previews are now the default,
+with explicit Compare boards and no image-caption strips. The catalogue
+has48 owned garments; individual garments remain garment-only.
+
+The separately qualified smooth hoodie replacements are not part of this
+source. Their next release is being prepared alongside independent browser
+shards; neither branch publication nor a test-list partition is deployment.
+Owner appearance acceptance, four deferred cosmetic audits and unchanged
+frozen book/journal editions remain separate. The sections below preserve
+historical release states, not the current inventory count.
+
 ## 22 December:42 owned garments and complete Website release delivered
 
 The current public application is

@@ -2,7 +2,7 @@ import { defineConfig } from '@playwright/test';
 
 export default defineConfig({
   testDir: './tests/browser',
-  fullyParallel: false,
+  fullyParallel: Boolean(process.env.CI),
   workers: 1,
   retries: 0,
   use: {

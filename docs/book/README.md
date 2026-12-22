@@ -2,6 +2,12 @@
 
 **A small engineering book about a photographic wardrobe on a static foundation.**
 
+Chapter5/S152 replaces a24.5-minute serial browser stage with four independent
+artifact-consuming CI jobs. Its worked example proves213 selected identities
+form an exact54/53/53/53 partition; its failure retry keeps every shard required
+for deployment. Counts, actual execution and measured elapsed time remain
+distinct, with local one-worker behavior preserved.
+
 Chapter5/S151 separates smooth fabric from merely softer lighting. The first
 new hoodie master is rejected for heathering; a second smooth photographic
 master supplies four reviewed colour derivatives and twelve product editions.

@@ -3,12 +3,13 @@
   "title": "A wardrobe, not a shopping list",
   "subtitle": "From a fitting room to a single-screen wardrobe",
   "author": "Valet de chambre development notebook",
-  "edition": "v132-an-open-preview-is-a-separate-promise",
+  "edition": "v133-one-worker-was-the-bottleneck",
   "audience": "private-local",
   "displayOffset": "+05:30",
-  "cutoff": "2026-12-22T19:06:20.7641660+05:30",
-  "scopeNote": "Smooth hoodie source75755e1 is published independently of running main7caf363. Owned Vite5180 exits with EBUSY watching the master; verify dead listener and restore only that preview. All12 served hashes and four decoded products in both disposable contexts pass; desktop/phone actual UI captures inspected. Main/public hoodie delivery remains pending. Preserve151 prior scenes/sources/coverage and frozen editions; no renewed PDF claim.",
+  "cutoff": "2026-12-22T19:22:19.3245208+05:30",
+  "scopeNote": "Owner requests independent parallel tests at19:12:50.588. Exact preceding Website51066691226 succeeds/deploys; actual public bundles/twelve revised products/eight palettes/Saved/Styles verified. Its212-case browser stage takes24.5m. Four independent CI runners reuse one exact build, with213 discovered test identities split54/53/53/53 and all-shard deployment gating. Execution and measured hosted speedup remain distinct. Preserve152 prior scenes/sources/coverage and frozen editions.",
   "sources": [
+    {"id": "one-worker-was-the-bottleneck", "path": "TODO/106_PARALLEL_BROWSER_CI.todo", "description": "Explicit19:12:50.588 parallelism request/screenshot, actual successful212-case24.5m baseline and public follow-up; four isolated artifact-consuming CI shards, actual213-ID disjoint/exhaustive partition and retained all-shard deployment guard."},
     {"id": "an-open-preview-is-a-separate-promise", "path": "TODO/105_CLEAN_HOODIE_PRODUCTS.todo", "description": "Exact qualified hoodie source75755e1 publication, agent-owned5180 EBUSY/listener restoration, twelve served hashes, four current products decoded in each disposable desktop/phone context and two actual UI captures inspected; stable5173 and main7caf363 untouched."},
     {"id": "lighting-was-not-the-material", "path": "TODO/105_CLEAN_HOODIE_PRODUCTS.todo", "description": "Explicit weird-shadow then smooth-not-textured corrections, rejected first master and guarded private archive; second smooth master/four unchanged-swatch local derivatives/twelve inspected products. Isolated build132 domains,6 image-tool and6 Edge cases pass; caption-only7caf363/Website51066691226 remain separate."},
     {"id": "caption-survived-in-the-test", "path": "tests/browser/garment-onboarding.spec.ts", "description": "Exact67947e3 Website51063013483:132 domains,53 browser passes/1failure/158notrun. Two obsolete caption assertions corrected without restoring overlays; all ten affected Henley/navy cases pass2.5m against frozen production."},
@@ -221,6 +222,7 @@
     {"id": "layered", "path": "docs/LAYERED-COLLECTION.md", "description": "Three owned textured tops, layered styling, actual source/mask attempts, capacity fixes, future casting and bounded qualification."}
   ],
   "coverage": [
+    {"sourceId": "one-worker-was-the-bottleneck", "locator": "One-worker screenshot, completed release baseline, four-runner exact-artifact design and identity partition proof", "entryIds": ["vdc-one-worker-was-the-bottleneck"], "note": "The previous deployment is verified, not assumed from the user's build report. Discovery is not execution, and a proposed speedup is not an actual hosted measurement."},
     {"sourceId": "an-open-preview-is-a-separate-promise", "locator": "Branch publication and separately verified owned live-preview restoration", "entryIds": ["vdc-an-open-preview-is-a-separate-promise"], "note": "The original watcher failure is retained, not hidden by a passing isolated build. Local UI readback is not public deployment or human acceptance."},
     {"sourceId": "lighting-was-not-the-material", "locator": "Owner texture correction, second smooth master, twelve-edition review and isolated qualification", "entryIds": ["vdc-lighting-was-not-the-material"], "note": "Material correction is not a palette change or blur filter. Preserve rejected attempts and historical bytes; agent review is not human approval, branch push is not deployment."},
     {"sourceId": "caption-survived-in-the-test", "locator": "Both BASE TEXTURE assertions and retained accessible canvas descriptions", "entryIds": ["vdc-the-caption-survived-in-the-test"], "note": "The template is ready in the actual failure; this is a stale presentation assertion, not an image failure or shadow audit. Full replacement release remains required."},
@@ -500,6 +502,22 @@
     {"sourceId": "layered", "locator": "What changed; images and actual attempts; state and capacity; qualification; publication", "entryIds": ["vdc-layered-live", "vdc-layered-collection"], "note": "Include unknown new sizes, inner/outer ownership distinction, four actual generation calls, lost brown sleeves, dark chroma holes, corrected fixtures, enlarged private capacities, new model preference, local qualification and later exact-source publication. Preserve the earlier entry's uncertainty and distinguish owner acceptance."}
   ],
   "entries": [
+    {
+      "id": "vdc-one-worker-was-the-bottleneck",
+      "when": "2026-12-22T19:12:50.588+05:30",
+      "heading": "One worker was the bottleneck",
+      "paragraphs": [
+        "The owner came back with better news and a different complaint. The build had succeeded, but watching the test section take so long was frustrating. His screenshot made the reason concrete: two hundred twelve browser tests were running through one worker. The completed log confirmed twenty-four and a half minutes in that stage. This was no longer a failed assertion to repair; the successful route itself was too slow.",
+        "The release was checked before changing it again. Its deployment had completed, its actual public JavaScript and stylesheet matched the qualified source, and the twelve current revised products and photographic-default follow-up passed. The smooth hoodie branch could therefore move next without racing the earlier source guard.",
+        "The new design did not pile four browsers onto one machine. One build supplies its exact archive to four independent Windows runners, each with its own browser and local preview. Test-level sharding divides the complete next-source catalogue into fifty-four, fifty-three, fifty-three and fifty-three cases. Checking the actual identities proves there are no duplicates or missing tests; the additional case belongs to the smooth hoodie correction.",
+        "Independence did not mean permission to publish after three successes. Every shard remains a deployment prerequisite. A failed shard keeps the others running for diagnostics but blocks Pages, and the old stale-main check remains at the final boundary. The first complete hosted parallel run still has to establish the time saved; dividing the case count does not divide browser installation, downloads or the slowest individual test."
+      ],
+      "evidence": [{"sourceId": "one-worker-was-the-bottleneck", "locator": "Actual owner request19:12:50.588IST. Exact prior job browser interval13:17:53Z to13:42:23Z; deployment13:42:53Z. Actual CI discovery213 unique identities and54/53/53/53 exact partition."}],
+      "capabilities": [
+        {"state": "verified", "text": "The preceding complete212-case release and public follow-up succeed; the new four-shard test identities cover every next-source functional test exactly once."},
+        {"state": "limited", "text": "New-source hosted shard execution, measured speedup and subsequent hoodie public delivery still require their own outcomes."}
+      ]
+    },
     {
       "id": "vdc-an-open-preview-is-a-separate-promise",
       "when": "2026-12-22T19:06:20.7641660+05:30",

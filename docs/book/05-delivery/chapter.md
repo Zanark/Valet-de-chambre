@@ -7,6 +7,57 @@ This release chapter connects build output, hosting and evidence. You should be
 able to release a small inventory change without publishing private references
 or mistaking a green local build for a public website.
 
+## One artifact, four independent browser runners
+
+The successful212-case browser stage takes24.5 minutes with one worker. Adding
+several browsers to that same machine would share CPU and memory, which matters
+for photographic canvases. Instead, build once, upload the Pages archive, and
+let four Windows jobs download and extract that exact archive. Each gets its
+own checkout, browser, filesystem and4178 preview server. The same port on four
+machines is not a shared listener. Chromium remains the hosted browser; local
+Edge qualification stays single-worker. [S152]
+
+```mermaid
+flowchart TD
+  B[Build and domain / workflow guards] --> A[One Pages artifact]
+  A --> S1[Browser shard1 of4]
+  A --> S2[Browser shard2 of4]
+  A --> S3[Browser shard3 of4]
+  A --> S4[Browser shard4 of4]
+  S1 --> G[All four succeed]
+  S2 --> G
+  S3 --> G
+  S4 --> G
+  G --> C[Reject stale main]
+  C --> D[Deploy that same artifact]
+```
+
+Set `fullyParallel` only in CI so Playwright partitions individual tests rather
+than leaving a large file on one slow shard. Retaining `workers:1` is deliberate:
+there are four workers across four independent runners, not four competing
+browsers on each. Inspect shared-state assumptions first. Here each test owns
+its page/context, the cross-origin server binds port0, and generated sweatshirt
+captures use exact outfit keys; no serial/beforeAll chain was found.
+
+**Worked check:** discover the unsharded functional list and all four actual
+CI shard lists. Their identities must be pairwise disjoint and their union
+must equal the complete list, not merely have the same total. This source has
+213 identities, split54/53/53/53; the extra case versus the previous release
+is the new smooth-hoodie regression. One worker or a printed matrix alone does
+not prove that partition.
+
+**Changed-condition retry:** shard2 fails. `fail-fast:false` lets the others
+finish and retain independent diagnostic evidence, but `deploy.needs` includes
+both build and the complete browser matrix. Do not add `always()` or
+`continue-on-error` to publish around a failed shard. The existing per-shard
+first-failure policy, zero retries, visual-audit exclusion and stale-source
+guard remain unchanged.
+
+The prior build job takes27m48s, including2m19s browser installation. Four
+shards divide browser work, not checkout/install/artifact overhead or the
+longest individual case. Measure the first complete hosted run before claiming
+a numeric speedup; balanced counts are not measured balanced durations. [S152]
+
 ## Choose the presentation without changing the outfit
 
 The owner points at a garment board in Compare and an already-working
