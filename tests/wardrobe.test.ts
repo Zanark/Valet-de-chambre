@@ -692,8 +692,9 @@ describe('realistic garment-only product assets', () => {
     const request = combinationRequest(wardrobe.map(garment => garment.id), 'https://example.com/Valet-de-chambre/');
     for (const piece of request.selection.pieces) {
       const entry = manifest.garments.find((image: { id: string }) => image.id === piece.id);
-      expect(entry.path).toBe(['beige-cargo-joggers', 'grey-cargo-joggers'].includes(piece.id)
-        ? `revisions/${piece.id}-clean-v2.webp` : `${piece.id}.webp`);
+      expect(entry.path).toBe(piece.id === 'pink-clay-sweatshirt' ? `revisions/${piece.id}-bright-v2.webp`
+        : ['beige-cargo-joggers', 'grey-cargo-joggers', 'brown-cargo-joggers'].includes(piece.id)
+          ? `revisions/${piece.id}-clean-v2.webp` : `${piece.id}.webp`);
       expect([entry.width, entry.height]).toEqual([600, 800]);
       const bytes = readFileSync(new URL(entry.path, root));
       expect(bytes.toString('ascii', 0, 4)).toBe('RIFF');
@@ -709,9 +710,10 @@ describe('realistic garment-only product assets', () => {
       expect(createHash('sha256').update(outlineBytes).digest('hex')).toBe(outline.sha256);
       expect(editorialRevision(garmentImageName(piece.id))).toBe(outline.sha256.slice(0, 12));
       expect(manifest.sources.some((source: { path: string }) => source.path === entry.source)).toBe(true);
-      const productPath = ['beige-cargo-joggers', 'grey-cargo-joggers'].includes(piece.id)
-        ? `editorial/garments/revisions/${piece.id}-clean-v2-outlined.webp`
-        : `editorial/garments/outlined/${piece.id}.webp`;
+      const productPath = piece.id === 'pink-clay-sweatshirt' ? `editorial/garments/revisions/${piece.id}-bright-v2-outlined.webp`
+        : ['beige-cargo-joggers', 'grey-cargo-joggers', 'brown-cargo-joggers'].includes(piece.id)
+          ? `editorial/garments/revisions/${piece.id}-clean-v2-outlined.webp`
+          : `editorial/garments/outlined/${piece.id}.webp`;
       expect(piece.reference.repositoryPath).toBe(`public/${productPath}`);
       expect(piece.reference.revision).toBe(outline.sha256.slice(0, 12));
       expect(piece.reference.url).toBe(`https://example.com/Valet-de-chambre/${productPath}?v=${outline.sha256.slice(0, 12)}`);

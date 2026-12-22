@@ -283,7 +283,7 @@ test('Collection shows garments without models while outfit editorials keep thei
   await expect(garments).toHaveCount(wardrobeCounts.garments);
   await garments.evaluateAll(images => images.forEach(image => { (image as HTMLImageElement).loading = 'eager'; }));
   for (const image of await garments.all()) {
-    await expect(image).toHaveAttribute('src', /\/editorial\/garments\/(?:outlined\/[a-z-]+|revisions\/(?:beige|grey)-cargo-joggers-clean-v2-outlined)\.webp\?v=[a-f0-9]{12}$/);
+    await expect(image).toHaveAttribute('src', /\/editorial\/garments\/(?:outlined\/[a-z-]+|revisions\/(?:(?:beige|grey|brown)-cargo-joggers-clean-v2|pink-clay-sweatshirt-bright-v2)-outlined)\.webp\?v=[a-f0-9]{12}$/);
     await expect(image).toHaveAttribute('alt', /^Generated (?:realistic garment-only product image|product approximation): /);
     await expect.poll(() => image.evaluate(node => {
       const photo = node as HTMLImageElement;

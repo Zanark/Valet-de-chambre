@@ -3,12 +3,22 @@
   "title": "A wardrobe, not a shopping list",
   "subtitle": "From a fitting room to a single-screen wardrobe",
   "author": "Valet de chambre development notebook",
-  "edition": "v124-five-more-looks",
+  "edition": "v125-room-for-the-pictures",
   "audience": "private-local",
   "displayOffset": "+05:30",
-  "cutoff": "2026-12-22T15:33:40.0331494+05:30",
-  "scopeNote": "Source69ced9f is published, but exact Website51026579295 fails after13 browser passes on an obsolete174-look fixture;179 is correct after five sweatshirt additions. Canonical-key, versioned-product and current cargo-jeans caption regressions are corrected without runtime/timeout changes. TypeScript and one23-case affected Edge invocation pass2.2m. Preserve all142 older scenes/frozen editions; replacement source and public delivery remain pending.",
+  "cutoff": "2026-12-22T16:34:28.7791364+05:30",
+  "scopeNote": "Owner requests full-width Compare with both complete pictures always visible, aligned whole-search focus, clean brown joggers and much brighter pink. Two native products/six editions and all eight freshly recoloured pink previews inspected. Final isolated build/all131 domains/three pagination guards pass; responsive Compare and separate16-case shacket/sweatshirt invocation pass. Earlier54-pass interrupted run remains separate. Actual minimum-height/tiny-art, picker, stopped-preview, guessed-radius, inherited-height, mask and shared-index-lock failures remain. Website51029602247 fails117pass/1failure/93notrun; new public release pending. All143 older scenes and frozen editions unchanged.",
   "sources": [
+    {
+      "id": "room-for-the-pictures",
+      "path": "TODO/102_COMPARE_VIEWPORT_AND_SEARCH_FOCUS.todo",
+      "description": "Explicit full-screen-width/no-scrolling Compare screenshot and misaligned-search focus request; bounded art, independent control scrollports, exact regression geometry and actual interim failures. Checkpoint time is not an invented request timestamp."
+    },
+    {
+      "id": "a-brighter-pink",
+      "path": "TODO/103_BRIGHTER_PINK_CLAY.todo",
+      "description": "Explicit much-brighter-pink correction, separately generated native/product editions, shared approximate swatch and eight independently authored v28 judgments; coupled brown request/actual mask correction in workstream99."
+    },
     {
       "id": "let-the-garments-speak",
       "path": "TODO/101_COLLECTION_IMAGES_AND_NAMES.todo",
@@ -188,6 +198,18 @@
     {"id": "layered", "path": "docs/LAYERED-COLLECTION.md", "description": "Three owned textured tops, layered styling, actual source/mask attempts, capacity fixes, future casting and bounded qualification."}
   ],
   "coverage": [
+    {
+      "sourceId": "room-for-the-pictures",
+      "locator": "Full-width simultaneous comparison, secondary control ownership, focus geometry and incomplete hosted delivery",
+      "entryIds": ["vdc-room-for-the-pictures"],
+      "note": "Preserve the replaced1200px/48vh choice as history, the stopped5180 lane, guessed999px radius and inherited height100% aspect failure. Existing descriptions move to Tools Inventory rather than returning to gallery cards. No completed browser/public or human approval inferred."
+    },
+    {
+      "sourceId": "a-brighter-pink",
+      "locator": "Two new native products, six reviewed editions, negative-space correction and scoped colour reassessment",
+      "entryIds": ["vdc-the-pink-was-too-quiet"],
+      "note": "Capture the brown foreground seed's white block and actual correction before promotion. New pink corrects a user garment fact, not personal ratings or construction. Eight freshly rendered previews now inspected; delivery remains pending at this source cutoff."
+    },
     {
       "sourceId": "let-the-garments-speak",
       "locator": "Gallery-only presentation, relocated facts and count typography",
@@ -426,6 +448,44 @@
     {"sourceId": "layered", "locator": "What changed; images and actual attempts; state and capacity; qualification; publication", "entryIds": ["vdc-layered-live", "vdc-layered-collection"], "note": "Include unknown new sizes, inner/outer ownership distinction, four actual generation calls, lost brown sleeves, dark chroma holes, corrected fixtures, enlarged private capacities, new model preference, local qualification and later exact-source publication. Preserve the earlier entry's uncertainty and distinguish owner acceptance."}
   ],
   "entries": [
+    {
+      "id": "vdc-room-for-the-pictures",
+      "when": "2026-12-22T16:34:28.7791364+05:30",
+      "heading": "Room for the pictures, not another scroll",
+      "paragraphs": [
+        "The comparison had once been repaired by making the pictures smaller. The owner's new screenshot showed why that was no longer enough: a narrow central strip left most of the screen unused, while headings and selectors pushed the actual outfits down. They wanted both complete pictures in front of them at the same time. The old width and height caps were now the wrong goal, even though they had helped solve the earlier cropping problem.",
+        "The new layout gives the pictures the available comparison width and a height-bounded row. Exact garment names, selectors and hem details move into outside columns that can scroll without taking the artwork with them. On phones those controls sit below the two pictures. The supplementary explanation remains available through a native disclosure instead of occupying the prime viewing area. A first geometry check still failed: a shared picture-frame rule supplied one hundred percent height and defeated the intended portrait ratio. The local rule now lets the frame derive its height from the photograph, rather than weakening the assertion.",
+        "The misaligned search highlight had a smaller cause. Focus surrounded only the input inside the larger rounded field, leaving the magnifier outside the highlighted box. Moving the outline to the full field keeps those parts together. A newly written test guessed a pill-shaped radius; the actual established corner was nine pixels. The correction changed the test, not the owner's field shape.",
+        "The smallest phone exposed a second sizing problem: the studio still insisted on being taller than the window. Removing that old minimum only for Compare made the pictures fit, but initially left them far too small. Compacting the short-phone heading and toolbar reclaimed useful room without concealing the controls. Both themes subsequently passed the seven-shape geometry journey. The inspected desktop, phone and short-landscape contact showed the whole model, complete shoes and all three board pieces; the smallest windows necessarily show smaller pictures.",
+        "The live preview was also found stopped and restored independently of the protected stable site. Meanwhile the previous hosted release reached one hundred seventeen passing browser checks before an old shacket test demanded descriptive paragraphs in the Collection. Those facts now belong in Tools Inventory because the owner explicitly asked for images and names only. The regression follows the facts there instead of putting the unwanted text back. Its first desktop navigation mistakenly used the phone-only picker; the existing responsive helper corrected that test. All ten shacket journeys and six sweatshirt journeys then passed together. Actual public release remained a separate gate."
+      ],
+      "evidence": [
+        {"sourceId": "room-for-the-pictures", "locator": "Workstream102; exact Compare/search screenshots; seven-shape/both-theme geometry and actual three-view contact through16:34:28.7791364IST. Separate16-case shacket/sweatshirt pass4.7m. Website51029602247 source3d8614f:117pass/1failure/93notrun."}
+      ],
+      "capabilities": [
+        {"state": "implemented", "text": "Full-width comparison with independent controls and whole-field search focus; original outfit/private/failure boundaries retained."},
+        {"state": "verified", "text": "Seven-shape/both-theme comparison containment, independent scrolling and actual bounded visual contact; public delivery and owner acceptance remain distinct."}
+      ]
+    },
+    {
+      "id": "vdc-the-pink-was-too-quiet",
+      "when": "2026-12-22T16:34:28.7791364+05:30",
+      "heading": "The pink was too quiet",
+      "paragraphs": [
+        "The cleaner beige and grey references prompted a third request: give the brown joggers the same treatment. The new native master kept the baggy legs, complete gathered cuffs and three cargo pockets in the familiar two-plus-one arrangement. Its first cutout was not ready. A definite-foreground seed ran too far down between the legs, preserving a white block where the background should have been transparent. Restricting that seed to the solid upper garment removed the block before the corrected three-edition contact was reviewed and promoted.",
+        "The Pink clay sweatshirt needed a different correction. The owner said its pink should be much brighter. A new garment-only native reference made that direction explicit: rose pink, not the old dusty grey-mauve. The sweatshirt needed a wider extraction region than trousers so that its complete sleeves survived. Its opaque, transparent and outlined editions received their own immutable addresses; the old products and private photographs did not disappear.",
+        "Changing the thumbnail alone would have left the model previews telling a different colour story. The same approximate brighter-pink swatch now feeds inventory, photographic masked recolouring and exports. That also made eight old explanations about pale dusty pink obsolete. Eight independently authored v28 reviews assess the corrected colour with its four jogger and four cargo-jeans partners; the other thirty-two sweatshirt judgments retain their original points and provenance. Nothing here creates a personal star rating, a sizing claim or permission for new dedicated editorials.",
+        "The isolated build and all one hundred thirty-one domain tests passed. Starting two npm commands together briefly made their image-restoration hooks contend for the Git index; serial execution resolved the actual lock failure without deleting an active lock. The remaining sixteen browser journeys passed together, checking all forty sweatshirt palettes, exact exports, unchanged unmasked pixels and private-state behavior. A fresh eight-pink contact finally showed the brighter rose field across both retained photographic bases, with complete faces, hands and shoes. The first contact had contained old captures and did not qualify the correction. Public delivery and the owner's appearance judgment still remained separate."
+      ],
+      "evidence": [
+        {"sourceId": "a-brighter-pink", "locator": "Workstreams99/103, native/product source receipts, first/corrected product contacts and all eight freshly rendered previews. Shared#e891a7/eight v28 rows; final isolated build131 domains/three pagination guards16:28 and separate16-case live Edge pass4.7m, checkpoint16:34:28.7791364IST."}
+      ],
+      "capabilities": [
+        {"state": "verified", "text": "Two reviewed new native references, six derived product editions and stable resolver/export identities pass build/domain checks."},
+        {"state": "implemented", "text": "Brighter shared pink and eight scoped authored judgments replace only the obsolete pink interpretation."},
+        {"state": "verified", "text": "All eight fresh pink palettes inspected and sixteen scoped browser journeys pass; complete hosted/public delivery and human acceptance remain separate."}
+      ]
+    },
     {
       "id": "vdc-five-more-looks",
       "when": "2026-12-22T15:33:40.0331494+05:30",

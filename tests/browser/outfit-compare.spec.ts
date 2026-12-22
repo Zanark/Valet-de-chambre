@@ -34,7 +34,7 @@ test('comparison shows exact unsupported layers as boards and preserves private 
   await page.goto('./'); await enter(page);
   await page.locator('button[data-panel=compare]').click();
   await page.locator('#compare-left').selectOption('red-tee--white-half-sleeve--black-cargos--layered');
-  await expect(page.locator('#compare-left-result .compare-kind')).toContainText('model editorial not created');
+  await expect(page.locator('#compare-left-copy .compare-kind')).toContainText('model editorial not created');
   expect(await page.locator('#compare-left-result [data-board-piece]').evaluateAll(nodes =>
     nodes.map(node => (node as HTMLElement).dataset.boardPiece))).toEqual(['red-tee', 'white-half-sleeve', 'black-cargos']);
   await page.locator('[data-nav=tools]').first().click();
@@ -93,7 +93,7 @@ test('two comparison columns and all controls remain reachable on narrow and sho
   }
 });
 
-test('comparison shows complete uncropped photographs at a bounded scale on wide, narrow and short screens', async ({ page }) => {
+test('comparison uses the workspace width and keeps both complete pictures fixed in view while controls scroll', async ({ page }, testInfo) => {
   test.setTimeout(90_000);
   await page.goto('./'); await enter(page);
   await page.locator('button[data-panel=compare]').click();
@@ -130,12 +130,27 @@ test('comparison shows complete uncropped photographs at a bounded scale on wide
           expect(box.top).toBeGreaterThanOrEqual(frame.art.top - 1);
           expect(box.bottom).toBeLessThanOrEqual(frame.art.bottom + 1);
         }
-        expect(frame.height).toBeLessThanOrEqual(Math.min(viewport.height * .48, 600) + 1);
+        expect(frame.height).toBeGreaterThan(70);
+        expect(frame.frame.top).toBeGreaterThanOrEqual(0);
+        expect(frame.frame.bottom).toBeLessThanOrEqual(viewport.height);
+        expect(frame.frame.left).toBeGreaterThanOrEqual(0);
+        expect(frame.frame.right).toBeLessThanOrEqual(viewport.width);
         expect(Math.abs(frame.width / frame.height - .75)).toBeLessThan(.01);
       }
       expect(frames[0].frame.right).toBeLessThan(frames[1].frame.left);
-      expect(frames[0].frame.top).toBeCloseTo(frames[1].frame.top);
-      expect((await page.locator('#outfit-compare').boundingBox())!.width).toBeLessThanOrEqual(1200);
+      expect(Math.abs(frames[0].frame.top - frames[1].frame.top)).toBeLessThanOrEqual(1);
+      const workspace = (await page.locator('.workspace').boundingBox())!;
+      const comparison = (await page.locator('#outfit-compare').boundingBox())!;
+      expect(comparison.width).toBeGreaterThanOrEqual(workspace.width - 2);
+      expect(comparison.y + comparison.height).toBeLessThanOrEqual(viewport.height);
+      expect(await page.locator('#outfit-compare').evaluate(node => node.scrollHeight - node.clientHeight)).toBeLessThanOrEqual(1);
+      for (const side of ['left', 'right']) {
+        await page.locator(`#compare-${side}-hem`).focus();
+        await expect(page.locator(`#compare-${side}-hem`)).toBeFocused();
+        await page.locator(`[data-compare-side=${side}] .compare-controls`).evaluate(node => { node.scrollTop = node.scrollHeight; });
+      }
+      const fixed = await photos.evaluateAll(images => images.map(image => image.getBoundingClientRect().top));
+      expect(fixed).toEqual(frames.map(frame => frame.photo.top));
       await page.locator('#compare-right').selectOption('red-tee--white-half-sleeve--black-cargos--layered');
       await expect(page.locator('#compare-right-hem-label')).toBeHidden();
       await expect(page.locator('#compare-left-hem-label')).toBeVisible();
@@ -144,7 +159,18 @@ test('comparison shows complete uncropped photographs at a bounded scale on wide
       expect(leftResult.y).toBeCloseTo(rightResult.y);
       expect((await page.locator('#compare-left-result .compare-art').boundingBox())!.y)
         .toBeCloseTo((await page.locator('#compare-right-result .compare-art').boundingBox())!.y);
-      expect(await page.locator('[data-compare-side=left]').evaluate(element => getComputedStyle(element).gridTemplateRows)).toContain('subgrid');
+      const boardImages = page.locator('#compare-right-result [data-board-piece] img');
+      await expect(boardImages).toHaveCount(3);
+      for (const image of await boardImages.all()) {
+        await image.evaluate((node: HTMLImageElement) => node.decode());
+        const box = (await image.boundingBox())!;
+        expect(box.y).toBeGreaterThanOrEqual(0);
+        expect(box.y + box.height).toBeLessThanOrEqual(viewport.height);
+        expect(await image.evaluate(node => getComputedStyle(node).objectFit)).toBe('contain');
+      }
+      if (theme === 'dark' && [2457, 390, 844].includes(viewport.width)) {
+        await page.screenshot({ path: testInfo.outputPath(`compare-${viewport.width}x${viewport.height}.png`) });
+      }
       await page.locator('#compare-right').selectOption('lilac-tee--blue-jeans--tucked');
     }
   }

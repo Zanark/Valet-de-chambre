@@ -22,7 +22,8 @@ for (const id of style.garmentIds) {
     const product = page.locator(`[data-garment="${id}"]`);
     await expect(product.locator('.garment-info')).toHaveText(getGarment(id).name);
     await expect(product.locator('.garment-info > :not(strong)')).toHaveCount(0);
-    await expect(product.locator('img')).toHaveAttribute('src', new RegExp(`garments/outlined/${id}\\.webp\\?v=`));
+    await expect(product.locator('img')).toHaveAttribute('src', new RegExp(id === 'pink-clay-sweatshirt'
+      ? `garments/revisions/${id}-bright-v2-outlined\\.webp\\?v=` : `garments/outlined/${id}\\.webp\\?v=`));
     await click(page, product);
     await expect(page.locator(`[data-selected-piece="${id}"]`)).toHaveCount(1);
     await page.locator('.panel-tabs [data-panel=combinations]').click();
@@ -92,13 +93,13 @@ for (const id of style.garmentIds) {
       await click(page, page.locator('#board-export'));
       const request = JSON.parse(await readFile((await (await pending).path())!, 'utf8'));
       expect(request.selection).toMatchObject({ garmentIds: [id, bottom], requestedHem: 'untucked', layerOrder: [id] });
-      expect(request.assessment.edition).toBe(cargoDenim.ownerCorrectedIds.includes(bottom)
+      expect(request.assessment.edition).toBe(id === 'pink-clay-sweatshirt' ? 'valet-fashion-v28-brighter-pink' : cargoDenim.ownerCorrectedIds.includes(bottom)
         ? 'valet-fashion-v27-cargo-denim-correction' : 'valet-fashion-v26-sweatshirts');
       expect(request.template).toMatchObject({ garmentIds: [id, bottom], hem: 'untucked', approximate: true, generatedImageFiles: 0 });
       expect(request.template.sourceSHA256).toMatch(/^[a-f0-9]{64}$/);
       expect(request.imageGeneration).toMatchObject({ personalRating: null, eligible: false, automaticGeneration: false, status: 'rate-first' });
       for (const piece of request.selection.pieces) expect(piece.reference.url)
-        .toMatch(/(?:outlined\/[^/]+|revisions\/(?:beige|grey)-cargo-joggers-clean-v2-outlined)\.webp\?v=[a-f0-9]{12}$/);
+        .toMatch(/(?:outlined\/[^/]+|revisions\/(?:(?:beige|grey|brown)-cargo-joggers-clean-v2|pink-clay-sweatshirt-bright-v2)-outlined)\.webp\?v=[a-f0-9]{12}$/);
       await click(page, page.locator('#board-close'));
       await page.getByRole('button', { name: 'Styles', exact: true }).click();
     }

@@ -20,16 +20,17 @@ export class OutfitComparison {
     const options = (['long', 'short', 'hoodie', 'sweatshirt', 'layered'] as const).map(mode =>
       `<optgroup label="${mode === 'long' ? 'Full sleeves' : mode === 'short' ? 'Half sleeves' : mode === 'hoodie' ? 'Hoodies' : mode === 'sweatshirt' ? 'Sweatshirts' : 'Layered'}">${combinations.filter(recipe => recipe.mode === mode).map(recipe =>
         `<option value="${recipe.key}">${recipe.garments.map(garment => garment.name).join(' + ')} / ${recipe.hem ?? 'layered'}</option>`).join('')}</optgroup>`).join('');
-    root.innerHTML = `<header class="compare-heading"><p class="eyebrow">TWO OUTFITS. ONE VIEW.</p><h2 id="compare-title">Make the <em>comparison.</em></h2>
-      <p>Choose each side independently. All ${combinations.length} garment combinations are available; tucked and untucked are variants, not separate outfits.</p></header>
+    root.innerHTML = `<header class="compare-heading"><div><p class="eyebrow">TWO OUTFITS. ONE VIEW.</p><h2 id="compare-title">Make the <em>comparison.</em></h2></div>
       <div class="compare-toolbar"><label>Display<select id="compare-display"><option value="editorial">Model editorial when available</option><option value="board">Garment boards</option></select></label><button id="compare-swap" class="secondary-button">Swap sides</button></div>
+      <details class="compare-notes"><summary>About comparison</summary><div><p>Choose each side independently. All ${combinations.length} garment combinations are available; tucked and untucked are variants, not separate outfits.</p>
+        <p>Model editorials show fictional adults, not your exact garments or fit. Garment boards reuse product approximations and your private photo overrides; hem labels are styling instructions, not simulated drape. Comparing does not change or save your current outfit.</p></div></details></header>
       <p id="compare-status" role="status"></p>
       <div class="compare-columns">${(['left', 'right'] as const).map(side =>
-        `<section class="compare-side" data-compare-side="${side}" aria-labelledby="compare-${side}-title"><h3 id="compare-${side}-title">${side === 'left' ? 'Left' : 'Right'} outfit</h3>
+        `<section class="compare-side" data-compare-side="${side}" aria-labelledby="compare-${side}-title"><div class="compare-controls" tabindex="0" aria-label="${side === 'left' ? 'Left' : 'Right'} outfit controls"><h3 id="compare-${side}-title">${side === 'left' ? 'Left' : 'Right'} outfit</h3>
           <label for="compare-${side}">Choose ${side} outfit</label><select id="compare-${side}" data-compare-choice="${side}">${options}</select>
           <label id="compare-${side}-hem-label">Styling variant<select id="compare-${side}-hem"></select></label>
-          <div class="compare-result" id="compare-${side}-result"></div></section>`).join('')}</div>
-      <p class="compare-disclosure">Model editorials show fictional adults, not your exact garments or fit. Garment boards reuse product approximations and your private photo overrides; hem labels are styling instructions, not simulated drape. Comparing does not change or save your current outfit.</p>`;
+          <div id="compare-${side}-copy" class="compare-copy"></div></div>
+          <div class="compare-result" id="compare-${side}-result" aria-labelledby="compare-${side}-title"></div></section>`).join('')}</div>`;
     for (const side of ['left', 'right'] as const) {
       this.reflectChoice(side);
       root.querySelector<HTMLSelectElement>(`#compare-${side}`)!.addEventListener('change', event => {
@@ -84,8 +85,8 @@ export class OutfitComparison {
     result.dataset.recipe = recipe.key;
     result.innerHTML = `<div class="compare-art">${editorial
       ? `<span class="image-frame"><img src="${editorialAsset(outfitImage(editorial))}" alt="Fictional adult model editorial: ${recipe.garments.map(garment => garment.name).join(' + ')}. ${recipe.hem ?? 'Layered'} styling." decoding="async" width="600" height="800"><span class="image-failure" hidden>Model editorial unavailable. Choose Garment boards to compare the exact pieces.</span></span>`
-      : outfitBoard(recipe, this.photoFor)}</div>
-      <p class="compare-kind">${editorial ? 'Model editorial / approximate fit' : recipe.images ? 'Photographic garment board' : 'Garment board / model editorial not created'}</p>
+      : outfitBoard(recipe, this.photoFor)}</div>`;
+    this.root.querySelector<HTMLElement>(`#compare-${side}-copy`)!.innerHTML = `<p class="compare-kind">${editorial ? 'Model editorial / approximate fit' : recipe.images ? 'Photographic garment board' : 'Garment board / model editorial not created'}</p>
       <h4>${recipe.garments.map(garment => garment.name).join(' + ')}</h4>
       <p>${recipe.hem === null ? 'Inner tucked / outer untucked' : recipe.hem === 'tucked' ? 'Tucked styling' : 'Untucked styling'}</p>`;
   }

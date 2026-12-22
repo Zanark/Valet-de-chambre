@@ -220,9 +220,9 @@
   "garments/black-oversized-hoodie": "4f7810e15350",
   "garments/transparent/black-oversized-hoodie": "1aad97e48d6e",
   "garments/outlined/black-oversized-hoodie": "777db5b4b7f2",
-  "garments/brown-cargo-joggers": "8c32ed660528",
-  "garments/transparent/brown-cargo-joggers": "51cc8ff5df3e",
-  "garments/outlined/brown-cargo-joggers": "c102f5692878",
+  "garments/brown-cargo-joggers": "ae1c6dd1fea4c57b96dc4407c6d8e2560910d095e3e06c75b3ddb4600bb09cc8",
+  "garments/transparent/brown-cargo-joggers": "4ed8b66e622c5ebb71869b5b496c51c309a193492b845cc16ce0b992c8bbc22e",
+  "garments/outlined/brown-cargo-joggers": "680857c3dce844692dbba4e1b1148163d6b24100182dfedfef97ec11a3a00edf",
   "garments/green-oversized-hoodie": "4fe6afbab89e",
   "garments/transparent/green-oversized-hoodie": "84f3e9726865",
   "garments/outlined/green-oversized-hoodie": "ce7d155310ce",
@@ -261,12 +261,12 @@
   "garments/transparent/olive-sweatshirt": "83226e469286",
   "garments/mocha-bisque-sweatshirt": "82ecfae2261d",
   "garments/transparent/mocha-bisque-sweatshirt": "bf9fb5ee2562",
-  "garments/pink-clay-sweatshirt": "b230bc2a5b10",
-  "garments/transparent/pink-clay-sweatshirt": "f621deca3159",
+  "garments/pink-clay-sweatshirt": "9403aa4fdad92890d9479c4caff794783115a37ccfe17dd6361a1e1fd9e4dfd5",
+  "garments/transparent/pink-clay-sweatshirt": "5302b046bd6351cd4194714a64ccf86189afb4241c086758ab37c7049234b8cc",
   "styles/sweatshirts-courtyard": "b029db7fec2c",
   "garments/outlined/grey-oversized-sweatshirt": "01458695868a",
   "garments/outlined/black-oversized-sweatshirt": "7fd9786f4f01",
   "garments/outlined/olive-sweatshirt": "6a822966f2e9",
   "garments/outlined/mocha-bisque-sweatshirt": "a6639177ea5e",
-  "garments/outlined/pink-clay-sweatshirt": "784897b458c2"
+  "garments/outlined/pink-clay-sweatshirt": "906bb9e5ffa230306a678dbec93bc2bccddc9bc02188d1a76ab69978f1b0e390"
 }

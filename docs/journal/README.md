@@ -5,7 +5,19 @@ It preserves the actual brief, attempts, failures, decisions and limits as a
 readable project story for later video-script research.
 
 Canonical editable input: [manuscript.json](manuscript.json).
-The current source is **v124-five-more-looks**, with143 scenes.
+The current source is **v125-room-for-the-pictures**, with145 scenes.
+Two new scenes follow the full-width always-visible Compare/search-focus
+correction and cleaner brown/brighter pink products. The real foreground-seed,
+stopped-preview, guessed-radius and inherited-frame-height failures remain.
+Two natives/six product editions and eight freshly rendered pink previews
+were inspected. Final build131 domains/three pagination guards, seven-shape
+Compare and a separate16-case shacket/sweatshirt invocation pass. Actual
+minimum-height/tiny-art, responsive-picker and shared-index-lock failures
+remain; the earlier54-pass interruption is not a full-suite result. Public
+delivery remains pending at cutoff22 December16:34:28.7791364IST. All143 older scenes and frozen editions
+remain unchanged; no renewed PDF or human acceptance is inferred.
+
+The preceding source is **v124-five-more-looks**, with143 scenes.
 Source69ced9f reaches GitHub but Website51026579295 stops13pass/1failure:
 the corrected cargo-jeans rail has179 looks, not the older174. Canonical
 single-hem keys, two immutable product routes and current names are repaired

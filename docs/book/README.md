@@ -2,6 +2,14 @@
 
 **A small engineering book about a photographic wardrobe on a static foundation.**
 
+Chapter5/S146-S147 follows a changed comparison requirement: spend the whole
+workspace on two fixed complete pictures, move secondary controls into their
+own scrollports, and attach focus to the full search control. Its product
+retry distinguishes immutable image replacement from a changed clothing fact:
+bright pink also changes the shared preview palette and eight scoped authored
+judgments. Actual interim failures remain; final browser/public gates and
+renewed frozen editions are separate.
+
 Chapter5/S141-S142 follows clean beige/grey product replacements without
 rewriting historical URLs or saved identities. Its changed-condition retry
 separates cargo-denim classification from recipe authority, forty current

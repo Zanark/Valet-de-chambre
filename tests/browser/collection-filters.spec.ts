@@ -48,6 +48,14 @@ for (const viewport of [{ width: 1440, height: 1100 }, { width: 390, height: 844
     await expect(buttons).toHaveCount(collectionTypes.length + 1);
     for (const theme of ['light', 'dark'] as const) {
       await setTheme(page, theme);
+      await page.locator('#search').focus();
+      await expect(page.locator('#search')).toBeFocused();
+      expect(await page.locator('.wardrobe .search').evaluate(element => {
+        const wrapper = getComputedStyle(element);
+        const input = getComputedStyle(element.querySelector('input')!);
+        return { style: wrapper.outlineStyle, width: wrapper.outlineWidth, offset: wrapper.outlineOffset,
+          radius: parseFloat(wrapper.borderRadius), input: input.outlineStyle };
+      })).toEqual({ style: 'solid', width: '2px', offset: '3px', radius: 9, input: 'none' });
       expect(await page.locator('#collection-types').evaluate(root => {
         const box = root.getBoundingClientRect();
         return root.scrollWidth <= root.clientWidth + 1 && root.scrollHeight <= root.clientHeight + 1
@@ -87,7 +95,7 @@ for (const viewport of [{ width: 1440, height: 1100 }, { width: 390, height: 844
     await expect(cards).toHaveCount(0);
     await page.locator('#search').fill('');
     await page.locator('[data-collection-type=cargo-joggers]').click();
-    for (const id of ['beige-cargo-joggers', 'grey-cargo-joggers']) {
+    for (const id of ['beige-cargo-joggers', 'grey-cargo-joggers', 'brown-cargo-joggers']) {
       const product = page.locator(`#garments [data-garment="${id}"] img`);
       await product.scrollIntoViewIfNeeded();
       await expect(product).toHaveAttribute('src', new RegExp(`revisions/${id}-clean-v2-outlined\\.webp\\?v=[a-f0-9]{12}$`));

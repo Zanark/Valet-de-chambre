@@ -1,0 +1,19 @@
+# Brighter Pink clay sweatshirt reference and colour previews
+
+Status: IN_PROGRESS
+Milestone: Reviewed native product and three immutable editions integrated; eight v28 palette judgments authored
+Dependencies: Existing sweatshirt scope, shared product resolver, photographic masked previews and personal-rating gate
+Purpose: Correct the owner's explicitly much-brighter pink without changing the stable garment identity, construction or permitted outfits.
+Tasks:
+- [x] Generate and inspect a brighter rose-pink garment-only native reference and its opaque, transparent and outlined600x800 editions.
+- [x] Preserve historical products, private photo overrides, garment ID and all personal outfit keys.
+- [x] Change the shared approximate swatch from#c4aaa6 to#e891a7 so inventory, photographic previews and exports agree.
+- [x] Independently author eight v28 five-component judgments and retain the other32 sweatshirt judgments/provenance.
+- [ ] Inspect all eight actual recoloured previews and verify unmasked pixels, both exports and local/public delivery.
+Acceptance criteria: Visibly brighter pink product and all eight scoped untucked outfit previews, not grey-mauve or a construction change. Complete neckline/sleeves/hem, no person or drawing in product cards. New immutable paths/hashes propagate without a private migration or new dedicated editorial. Generated colours remain approximations, not calibrated dye or actual-owned photographs.
+Completion evidence: Native d0ac0fb3bc8eb270bf1b50c8129415a60845c122476d153e425499932f57737d and labelled six-edition brown/pink contact inspected. Shape-specific sweatshirt extraction preserves complete sleeves. Source receipt public/editorial/garments/sources/pink-clay-sweatshirt-bright-v2.json binds the three new products and previous manifests. Isolated build/all131 domains pass at16:06; browser/render/public outcomes remain separate.
+Completion log:
+- 2026-12-22T16:34:28.7791364+05:30 - All eight freshly rendered pink palettes actually inspected in one labelled contact: clearly rose pink, preserved shading, faces/hands/complete shoes and unchanged base surroundings. Earlier contact contained15:08 stale captures and was not accepted as current evidence. One16-case live Edge invocation passes4.7m, including all forty sweatshirt pixel/export routes and ten shacket desktop/phone journeys. Final isolated build131 domains/three pagination guards pass16:28. Public/hosted delivery remains pending.
+- 2026-12-22T16:11:06.6149888+05:30 - Recorded checkpoint, not the exact user-message time. Owner says the pink is supposed to be much brighter. New authored review uses bright rose pink and distinct reservations for grey/beige/brown/indigo/black/charcoal/olive, not a heuristic score shift. No personal stars or model-editorial authority inferred.
+
+GitHub issue: https://github.com/Zanark/Valet-de-chambre/issues/102

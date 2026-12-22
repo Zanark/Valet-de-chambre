@@ -677,7 +677,7 @@
       "issue": "https://github.com/Zanark/Valet-de-chambre/issues/98",
       "number": 98,
       "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhTzz6c",
-      "bodyHash": "4fe83f3ef22ae0e99a6aded1646ae1b0132f483ca79f5f8d11008647db1fac78",
+      "bodyHash": "a53cedd7b39c2fef2ee2592bc69e5628df4b01e5ca2d1a3d8e40b8ec366ade4c",
       "status": "In Progress"
     },
     "100_CARGO_JEANS_CORRECTION.todo": {
@@ -692,6 +692,20 @@
       "number": 100,
       "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhTz0Ek",
       "bodyHash": "69316db06b9cadcb679eaedef2047fb9670169f27f86ec17b5879162a3390b4f",
+      "status": "In Progress"
+    },
+    "102_COMPARE_VIEWPORT_AND_SEARCH_FOCUS.todo": {
+      "issue": "https://github.com/Zanark/Valet-de-chambre/issues/101",
+      "number": 101,
+      "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhT1lZM",
+      "bodyHash": "53cef675a3ef102d2f2137833d4fc6046ad569af40db60c5028912bd718da9ea",
+      "status": "In Progress"
+    },
+    "103_BRIGHTER_PINK_CLAY.todo": {
+      "issue": "https://github.com/Zanark/Valet-de-chambre/issues/102",
+      "number": 102,
+      "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhT1lgc",
+      "bodyHash": "5b81bfdc469453dff8bb8054bb8b0e0e7b7ce175f711f881faac4fb5988166dc",
       "status": "In Progress"
     }
   },

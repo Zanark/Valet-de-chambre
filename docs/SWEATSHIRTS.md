@@ -43,8 +43,11 @@ the two sweatshirt constructions with only their scoped bottoms and no tuck
 or layering controls. All outfits retains photographic garment boards and
 names in the grid; enlarged model previews appear only after opening a card.
 
-`src/sweatshirt-data.ts` retains 25 independent v26 five-component authored
-assessments and adds 15 v27 corrected-denim judgments. Older non-sweatshirt
+The original ledger contained25 independent v26 five-component authored
+assessments and15 v27 corrected-denim judgments. The owner's subsequent
+brighter-pink correction supersedes only that top's eight rows with independently
+authored v28 judgments:20 v26 and12 v27 rows remain unchanged. The shared
+approximate pink changes from#c4aaa6 to#e891a7. Older non-sweatshirt
 reviews involving those three bottoms retain their points with an explicit
 denim-reassessment notice; correcting a material does not rerun an AI model.
 Points are subjective composition judgments, not inferred personal
@@ -65,6 +68,13 @@ and pink-clay derive from olive. All five have opaque, transparent and
 white-outlined raster editions. Their source and derivative hashes are recorded
 in the product manifests and `public/editorial/garments/sweatshirts-provenance.json`.
 These are generated approximations, not photographs of the actual owned pieces.
+
+The later much-brighter-pink request gets a separate generated native master
+and immutable `pink-clay-sweatshirt-bright-v2` editions. The current resolver
+uses them everywhere, including boards and exported references; old canonical
+products and their provenance remain available. The swatch also drives all
+eight masked model previews, not just the Collection thumbnail. A native
+product review is not a review of those rendered previews or calibrated dye.
 
 Four separately generated native photographic masters provide reusable style
 previews: oversized/jogger, oversized/cargo-denim, relaxed/jogger and

@@ -312,6 +312,20 @@
       "width": 1086,
       "height": 1448,
       "origin": "Owner-requested clean grey garment-only generation, not an actual-owned photograph."
+    },
+    {
+      "path": "sources/brown-cargo-joggers-clean-v2.png",
+      "sha256": "0e0830128e1892dadf8f5ec55a4ead29bef7860511fd2134c28e00ac836fd46a",
+      "width": 1086,
+      "height": 1448,
+      "origin": "Owner-requested garment-only generation, not an actual-owned photograph."
+    },
+    {
+      "path": "sources/pink-clay-sweatshirt-bright-v2.png",
+      "sha256": "d0ac0fb3bc8eb270bf1b50c8129415a60845c122476d153e425499932f57737d",
+      "width": 1086,
+      "height": 1448,
+      "origin": "Owner-requested garment-only generation, not an actual-owned photograph."
     }
   ],
   "garments": [
@@ -829,14 +843,15 @@
     },
     {
       "id": "brown-cargo-joggers",
-      "path": "brown-cargo-joggers.webp",
-      "sha256": "8c32ed660528cb5c1edc8b5b77ca60b0893ca3d991bab361c3099d2337f88255",
+      "path": "revisions/brown-cargo-joggers-clean-v2.webp",
+      "sha256": "ae1c6dd1fea4c57b96dc4407c6d8e2560910d095e3e06c75b3ddb4600bb09cc8",
       "width": 600,
       "height": 800,
-      "source": "sources/brown-cargo-joggers-product.png",
-      "sourceSHA256": "f9afa73e8f1bab71c4680e6a1b7467cb5d1061a6da9c7a3a31f1d748ad9d6019",
-      "method": "Reference-conditioned generated garment-only black cargo jogger master sha256:d61259bc4704482b05af559995581f7ed8e66b93905a8d2a6051c1518d56725c. Locally extracted background and recoloured same-construction derivative for this explicitly owned colour; preserved photographic shading and hardware,600x800 RGBA transparent margins. FINAL corrected asymmetrical2+1 cargo-pocket layout, baggy lower legs and gathered cuffs retained; earlier2+2 and2+0 masters rejected. Generated approximation, not a photo of the actual garment or a commercial-model crop.",
-      "onboardingRequest": "onboarding/requests/brown-cargo-joggers/manifest.json"
+      "source": "sources/brown-cargo-joggers-clean-v2.png",
+      "sourceSHA256": "0e0830128e1892dadf8f5ec55a4ead29bef7860511fd2134c28e00ac836fd46a",
+      "method": "New reference-conditioned generated garment-only native master. Clean even cocoa-brown cloth; natural folds, elastic drawstring waist, baggy full legs and gathered cuffs; exactly three flap cargo pockets, two viewer-left and one viewer-right. Seeded eight-iteration GrabCut and largest silhouette with internal holes filled; original garment RGB retained. Existing median17/Gaussian3 smoothed white-contour/shadow renderer, not blurred fabric. Generated approximation, not an actual-owned photograph.",
+      "replacementReceipt": "sources/brown-cargo-joggers-clean-v2.json",
+      "originalOnboardingRequest": "onboarding/requests/brown-cargo-joggers/manifest.json"
     },
     {
       "id": "green-oversized-hoodie",
@@ -991,13 +1006,15 @@
     },
     {
       "id": "pink-clay-sweatshirt",
-      "path": "pink-clay-sweatshirt.webp",
+      "path": "revisions/pink-clay-sweatshirt-bright-v2.webp",
       "width": 600,
       "height": 800,
-      "sha256": "b230bc2a5b10d24dd0535525a83f42c3746b2b2254f9364eb383ea72efeda8a7",
-      "source": "sources/sweatshirt-olive-product.png",
+      "sha256": "9403aa4fdad92890d9479c4caff794783115a37ccfe17dd6361a1e1fd9e4dfd5",
+      "source": "sources/pink-clay-sweatshirt-bright-v2.png",
       "sourceMasterSHA256": "49977f46246c52dd54088126ce270faf52ed384c6d2f2b8b1f0136c675ea8122",
-      "method": "Local colour-only derivative of generated same-construction product; not a new generation."
+      "method": "New reference-conditioned generated garment-only native master. Owner-corrected much brighter rose pink, not grey-mauve; relaxed straight crew construction, slightly dropped shoulders, ribbed collar/cuffs/hem, complete sleeves and no pocket or print. Seeded eight-iteration GrabCut and largest silhouette with internal holes filled; original garment RGB retained. Existing median17/Gaussian3 smoothed white-contour/shadow renderer, not blurred fabric. Generated approximation, not an actual-owned photograph.",
+      "sourceSHA256": "d0ac0fb3bc8eb270bf1b50c8129415a60845c122476d153e425499932f57737d",
+      "replacementReceipt": "sources/pink-clay-sweatshirt-bright-v2.json"
     }
   ],
   "visualReview": {

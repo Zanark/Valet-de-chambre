@@ -87,6 +87,8 @@ FILES.append("98_LIGHT_SHADOWS_AND_COLLECTION_FOOTER.todo")
 FILES.append("99_CLEAN_JOGGER_PRODUCTS.todo")
 FILES.append("100_CARGO_JEANS_CORRECTION.todo")
 FILES.append("101_COLLECTION_IMAGES_AND_NAMES.todo")
+FILES.append("102_COMPARE_VIEWPORT_AND_SEARCH_FOCUS.todo")
+FILES.append("103_BRIGHTER_PINK_CLAY.todo")
 
 
 def gh(*arguments):
@@ -139,9 +141,18 @@ def main():
     if apply:
         graphql("mutation($project:ID!,$repo:ID!) { linkProjectV2ToRepository(input:{projectId:$project,repositoryId:$repo}) { repository { id } } }",
                 project=project["id"], repo=info["repository"]["id"])
-    details = graphql("query($id:ID!) { node(id:$id) { ... on ProjectV2 { fields(first:30) { nodes { ... on ProjectV2SingleSelectField { id name options { id name } } } } items(first:100) { nodes { id content { ... on Issue { id } } } pageInfo { hasNextPage } } } } }", id=project["id"])["node"]
-    if details["items"]["pageInfo"]["hasNextPage"]:
-        raise RuntimeError("Project items exceed bound; add pagination before proceeding.")
+    details = graphql("query($id:ID!) { node(id:$id) { ... on ProjectV2 { fields(first:30) { nodes { ... on ProjectV2SingleSelectField { id name options { id name } } } } items(first:100) { nodes { id content { ... on Issue { id } } } pageInfo { hasNextPage endCursor } } } } }", id=project["id"])["node"]
+    page_info = details["items"]["pageInfo"]
+    cursors = set()
+    while page_info["hasNextPage"]:
+        cursor = page_info.get("endCursor")
+        if not cursor or cursor in cursors or len(cursors) >= 99:
+            raise RuntimeError("Project item pagination did not advance within its100-page bound.")
+        cursors.add(cursor)
+        page = graphql("query($id:ID!,$cursor:String!) { node(id:$id) { ... on ProjectV2 { items(first:100,after:$cursor) { nodes { id content { ... on Issue { id } } } pageInfo { hasNextPage endCursor } } } } }",
+                       id=project["id"], cursor=cursor)["node"]["items"]
+        details["items"]["nodes"].extend(page["nodes"])
+        page_info = page["pageInfo"]
     status_field = next(f for f in details["fields"]["nodes"] if f.get("name") == "Status")
     options = {o["name"]: o["id"] for o in status_field["options"]}
     required = {"DONE": "Done", "IN_PROGRESS": "In Progress"}

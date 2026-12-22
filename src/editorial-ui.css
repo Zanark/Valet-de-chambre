@@ -566,6 +566,8 @@
 #app.editorial-ui .wardrobe .search { min-height: 48px; }
 #app.editorial-ui .wardrobe .search input { padding-block: 12px; font-size: 14px; }
 #app.editorial-ui .wardrobe .search-icon { display: block; width: 18px; height: 18px; flex: 0 0 18px; }
+#app.editorial-ui .wardrobe .search:focus-within { outline: 2px solid var(--focus); outline-offset: 3px; }
+#app.editorial-ui .wardrobe .search input:focus-visible { outline: none; }
 #app.editorial-ui .wardrobe .filters { margin: 0; gap: 9px 15px; }
 #app.editorial-ui .wardrobe .filters button { padding-block: 9px; font-size: 12px; }
 @media (max-width: 360px) {

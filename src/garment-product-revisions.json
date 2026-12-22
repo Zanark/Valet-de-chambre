@@ -23,10 +23,36 @@
     "garments/outlined/grey-cargo-joggers": {
       "path": "editorial/garments/revisions/grey-cargo-joggers-clean-v2-outlined.webp",
       "sha256": "9134396dbc0b2deb8be6108b92f53967460390d5dfccd246bfb468764d5f5105"
+    },
+    "garments/brown-cargo-joggers": {
+      "path": "editorial/garments/revisions/brown-cargo-joggers-clean-v2.webp",
+      "sha256": "ae1c6dd1fea4c57b96dc4407c6d8e2560910d095e3e06c75b3ddb4600bb09cc8"
+    },
+    "garments/transparent/brown-cargo-joggers": {
+      "path": "editorial/garments/revisions/brown-cargo-joggers-clean-v2-transparent.webp",
+      "sha256": "4ed8b66e622c5ebb71869b5b496c51c309a193492b845cc16ce0b992c8bbc22e"
+    },
+    "garments/outlined/brown-cargo-joggers": {
+      "path": "editorial/garments/revisions/brown-cargo-joggers-clean-v2-outlined.webp",
+      "sha256": "680857c3dce844692dbba4e1b1148163d6b24100182dfedfef97ec11a3a00edf"
+    },
+    "garments/pink-clay-sweatshirt": {
+      "path": "editorial/garments/revisions/pink-clay-sweatshirt-bright-v2.webp",
+      "sha256": "9403aa4fdad92890d9479c4caff794783115a37ccfe17dd6361a1e1fd9e4dfd5"
+    },
+    "garments/transparent/pink-clay-sweatshirt": {
+      "path": "editorial/garments/revisions/pink-clay-sweatshirt-bright-v2-transparent.webp",
+      "sha256": "5302b046bd6351cd4194714a64ccf86189afb4241c086758ab37c7049234b8cc"
+    },
+    "garments/outlined/pink-clay-sweatshirt": {
+      "path": "editorial/garments/revisions/pink-clay-sweatshirt-bright-v2-outlined.webp",
+      "sha256": "906bb9e5ffa230306a678dbec93bc2bccddc9bc02188d1a76ab69978f1b0e390"
     }
   },
   "receipts": [
     "public/editorial/garments/sources/beige-cargo-joggers-clean-v2.json",
-    "public/editorial/garments/sources/grey-cargo-joggers-clean-v2.json"
+    "public/editorial/garments/sources/grey-cargo-joggers-clean-v2.json",
+    "public/editorial/garments/sources/brown-cargo-joggers-clean-v2.json",
+    "public/editorial/garments/sources/pink-clay-sweatshirt-bright-v2.json"
   ]
 }

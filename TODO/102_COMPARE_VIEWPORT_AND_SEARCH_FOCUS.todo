@@ -1,0 +1,20 @@
+# Full-width comparison and aligned Collection search focus
+
+Status: IN_PROGRESS
+Milestone: Viewport-bounded art and independent control columns implemented; responsive qualification in progress
+Dependencies: Existing Compare selectors, shared artwork/board routing and Collection search
+Purpose: Keep both complete comparison images visible without page scrolling, use the available workspace width and align the search highlight with the whole field.
+Tasks:
+- [x] Move exact outfit names, selectors and hem details into outside desktop columns and independently scrollable lower phone controls.
+- [x] Keep artwork in one height-bounded row, remove the old1200px cap and preserve independent selection, Swap, private photos and visible failed editorials.
+- [x] Move supplementary comparison guidance into an accessible native disclosure.
+- [x] Outline the full rounded search wrapper while preserving keyboard focus and the aligned magnifier.
+- [ ] Complete responsive, application and actual-public qualification and authorized publication.
+Acceptance criteria: Complete uncropped photographs and exact two/three-piece boards stay simultaneously inside the viewport. Changing or scrolling controls does not move artwork. Desktop consumes available width, both themes and narrow/short layouts work, no private-state changes or silent image substitutions. Focus is visibly attached to the full search control.
+Completion evidence: Source implementation and regression matrix cover2457x1200,1440x1100,1024x768,768x1024,390x844,320x568 and844x390 in both themes. Four Collection cases pass after correcting a newly written test's guessed999px radius to the established9px. First Compare geometry check exposes inherited image-frame height100%; the scoped height:auto correction restores the3:4 frame instead of relaxing the containment assertion. Final browser/public outcomes remain pending.
+Completion log:
+- 2026-12-22 - Final comparison scenario passes all seven viewport shapes/both themes. Actual320x568 failure exposes inherited560px studio minimum; scoped removal and compact short-phone header restore complete viewport containment without lowering the artwork-size assertion. A1/64px centering difference gets a one-CSS-pixel alignment tolerance, not relaxed containment. Actual2457/390/844 mixed-photo/three-piece-board contact inspected: full model/shoes and all garment products remain; short-window images are intentionally smaller and controls independently scroll. Isolated final build/all131 domains and three pagination guards pass16:28; hosted/public gate remains.
+- 2026-12-22T16:11:06.6149888+05:30 - Recorded work checkpoint, not an invented request time. Owner explicitly rejects a narrow central Compare and requests both images visible without scrolling. The old1200px/48vh cap is intentionally superseded; exact outfit and failure behavior remain.
+- 2026-12-22 - First live check finds5180 stopped, not an application assertion failure. Restore only the agent-owned live lane and verify HTTP200. Protected5173/rootdist and the user's browser remain untouched.
+
+GitHub issue: https://github.com/Zanark/Valet-de-chambre/issues/101

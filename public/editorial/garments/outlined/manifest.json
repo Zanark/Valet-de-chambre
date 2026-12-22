@@ -320,14 +320,15 @@
     },
     {
       "id": "brown-cargo-joggers",
-      "path": "brown-cargo-joggers.webp",
-      "sha256": "c102f5692878e220ebb23dcaf49a9ca150c9a173abbe317e6780f39ad67950e7",
+      "path": "../revisions/brown-cargo-joggers-clean-v2-outlined.webp",
+      "sha256": "680857c3dce844692dbba4e1b1148163d6b24100182dfedfef97ec11a3a00edf",
       "width": 600,
       "height": 800,
-      "source": "../transparent/brown-cargo-joggers.webp",
-      "sourceSHA256": "51cc8ff5df3e27fdec7b1e61d4a31c3a3da38cc03ad9f3c476a40a2bbdbd0d9e",
-      "method": "Reference-conditioned generated garment-only black cargo jogger master sha256:d61259bc4704482b05af559995581f7ed8e66b93905a8d2a6051c1518d56725c. Locally extracted background and recoloured same-construction derivative for this explicitly owned colour; preserved photographic shading and hardware,600x800 RGBA transparent margins. FINAL corrected asymmetrical2+1 cargo-pocket layout, baggy lower legs and gathered cuffs retained; earlier2+2 and2+0 masters rejected. Generated approximation, not a photo of the actual garment or a commercial-model crop.",
-      "onboardingRequest": "onboarding/requests/brown-cargo-joggers/manifest.json"
+      "source": "../revisions/brown-cargo-joggers-clean-v2-transparent.webp",
+      "sourceSHA256": "4ed8b66e622c5ebb71869b5b496c51c309a193492b845cc16ce0b992c8bbc22e",
+      "method": "New reference-conditioned generated garment-only native master. Clean even cocoa-brown cloth; natural folds, elastic drawstring waist, baggy full legs and gathered cuffs; exactly three flap cargo pockets, two viewer-left and one viewer-right. Seeded eight-iteration GrabCut and largest silhouette with internal holes filled; original garment RGB retained. Existing median17/Gaussian3 smoothed white-contour/shadow renderer, not blurred fabric. Generated approximation, not an actual-owned photograph.",
+      "replacementReceipt": "sources/brown-cargo-joggers-clean-v2.json",
+      "originalOnboardingRequest": "onboarding/requests/brown-cargo-joggers/manifest.json"
     },
     {
       "id": "green-oversized-hoodie",
@@ -478,12 +479,14 @@
     },
     {
       "id": "pink-clay-sweatshirt",
-      "path": "pink-clay-sweatshirt.webp",
+      "path": "../revisions/pink-clay-sweatshirt-bright-v2-outlined.webp",
       "width": 600,
       "height": 800,
-      "sha256": "784897b458c291c474cff47cbe86601d6ba63c039033863a25a41f419c7892c4",
-      "source": "../transparent/pink-clay-sweatshirt.webp",
-      "sourceSHA256": "f621deca31596fb2319dc308c9b403c680f6663df5b6382b13d797154cd77c2c"
+      "sha256": "906bb9e5ffa230306a678dbec93bc2bccddc9bc02188d1a76ab69978f1b0e390",
+      "source": "../revisions/pink-clay-sweatshirt-bright-v2-transparent.webp",
+      "sourceSHA256": "5302b046bd6351cd4194714a64ccf86189afb4241c086758ab37c7049234b8cc",
+      "method": "New reference-conditioned generated garment-only native master. Owner-corrected much brighter rose pink, not grey-mauve; relaxed straight crew construction, slightly dropped shoulders, ribbed collar/cuffs/hem, complete sleeves and no pocket or print. Seeded eight-iteration GrabCut and largest silhouette with internal holes filled; original garment RGB retained. Existing median17/Gaussian3 smoothed white-contour/shadow renderer, not blurred fabric. Generated approximation, not an actual-owned photograph.",
+      "replacementReceipt": "sources/pink-clay-sweatshirt-bright-v2.json"
     }
   ],
   "review": {

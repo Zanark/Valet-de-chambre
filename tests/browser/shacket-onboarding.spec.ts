@@ -2,7 +2,7 @@ import { readFile } from 'node:fs/promises';
 import { expect, test } from '@playwright/test';
 import { wardrobe, shacketOuters } from '../../src/wardrobe';
 import { outfitCatalogue } from '../../src/outfit-catalogue';
-import { bounds, choosePieces, click, enter, openOptions, openStyle, screen } from './viewport-helpers';
+import { bounds, choosePieces, click, enter, openOptions, openStyle, screen, tool } from './viewport-helpers';
 
 for (const outer of shacketOuters().map(garment => garment.id)) {
 const key = `white-tee--black-cargos--outer-${outer}`;
@@ -22,12 +22,13 @@ for (const width of [1440, 390]) {
     await expect(page.locator('.wardrobe')).toBeVisible();
     if (width === 390) await expect(page.locator('.outfit-desk')).toBeHidden();
     const garment = page.locator(`[data-garment="${outer}"]`);
-    await expect(garment).toContainText(outer.endsWith('corduroy-shacket') ? 'Corduroy shacket'
-      : outer === 'blue-denim-shacket' ? 'Denim-look shacket' : 'Checked cotton');
-    if (outer === 'blue-denim-shacket') {
-      await expect(garment).toContainText('60% polyester / 40% cotton');
-      await expect(garment).toContainText('feel unknown');
-    }
+    await expect(garment.locator('.garment-info')).toHaveText(wardrobe.find(item => item.id === outer)!.name);
+    await expect(garment.locator('.garment-info > :not(strong)')).toHaveCount(0);
+    await page.locator('.topbar [data-nav=tools]').click();
+    await expect(page.locator('#tools-view')).toHaveAttribute('aria-busy', 'false');
+    await tool(page, 'inventory');
+    await expect(page.locator(`[data-inventory-garment="${outer}"]`)).toContainText(wardrobe.find(item => item.id === outer)!.detail);
+    await page.locator('.topbar [data-nav=studio]').click();
     await expect(garment.locator('img')).toHaveAttribute('src', new RegExp(`garments/outlined/${outer}\\.webp\\?v=`));
     await click(page, garment);
     await expect(page.locator(`[data-selected-piece="${outer}"]`)).toHaveCount(1);

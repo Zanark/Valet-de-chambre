@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "garmentId": "pink-clay-sweatshirt",
+  "reviewedAt": "2026-12-22T16:01:27.956497+05:30",
+  "source": {
+    "path": "sources/pink-clay-sweatshirt-bright-v2.png",
+    "sha256": "d0ac0fb3bc8eb270bf1b50c8129415a60845c122476d153e425499932f57737d"
+  },
+  "request": "Regenerate Pink clay sweatshirt; owner says the pink is supposed to be much brighter.",
+  "review": "Owner-corrected much brighter rose pink, not grey-mauve; relaxed straight crew construction, slightly dropped shoulders, ribbed collar/cuffs/hem, complete sleeves and no pocket or print. Actual native and opaque/transparent/outlined contact reviewed. Complete margins, no people or text. Human acceptance separate.",
+  "supersedes": {
+    "opaque": {
+      "id": "pink-clay-sweatshirt",
+      "path": "pink-clay-sweatshirt.webp",
+      "width": 600,
+      "height": 800,
+      "sha256": "b230bc2a5b10d24dd0535525a83f42c3746b2b2254f9364eb383ea72efeda8a7",
+      "source": "sources/sweatshirt-olive-product.png",
+      "sourceMasterSHA256": "49977f46246c52dd54088126ce270faf52ed384c6d2f2b8b1f0136c675ea8122",
+      "method": "Local colour-only derivative of generated same-construction product; not a new generation."
+    },
+    "transparent": {
+      "id": "pink-clay-sweatshirt",
+      "path": "pink-clay-sweatshirt.webp",
+      "sha256": "f621deca31596fb2319dc308c9b403c680f6663df5b6382b13d797154cd77c2c",
+      "master": "olive-product.png",
+      "masterSHA256": "49977f46246c52dd54088126ce270faf52ed384c6d2f2b8b1f0136c675ea8122",
+      "method": "Local colour-only derivative of generated same-construction product; not a new generation.",
+      "colour": "#c4aaa6",
+      "opaqueSHA256": "b230bc2a5b10d24dd0535525a83f42c3746b2b2254f9364eb383ea72efeda8a7",
+      "opaqueSourceSHA256": "b230bc2a5b10d24dd0535525a83f42c3746b2b2254f9364eb383ea72efeda8a7"
+    },
+    "outlined": {
+      "id": "pink-clay-sweatshirt",
+      "path": "pink-clay-sweatshirt.webp",
+      "width": 600,
+      "height": 800,
+      "sha256": "784897b458c291c474cff47cbe86601d6ba63c039033863a25a41f419c7892c4",
+      "source": "../transparent/pink-clay-sweatshirt.webp",
+      "sourceSHA256": "f621deca31596fb2319dc308c9b403c680f6663df5b6382b13d797154cd77c2c"
+    }
+  },
+  "assets": {
+    "garments/pink-clay-sweatshirt": {
+      "path": "editorial/garments/revisions/pink-clay-sweatshirt-bright-v2.webp",
+      "sha256": "9403aa4fdad92890d9479c4caff794783115a37ccfe17dd6361a1e1fd9e4dfd5"
+    },
+    "garments/transparent/pink-clay-sweatshirt": {
+      "path": "editorial/garments/revisions/pink-clay-sweatshirt-bright-v2-transparent.webp",
+      "sha256": "5302b046bd6351cd4194714a64ccf86189afb4241c086758ab37c7049234b8cc"
+    },
+    "garments/outlined/pink-clay-sweatshirt": {
+      "path": "editorial/garments/revisions/pink-clay-sweatshirt-bright-v2-outlined.webp",
+      "sha256": "906bb9e5ffa230306a678dbec93bc2bccddc9bc02188d1a76ab69978f1b0e390"
+    }
+  },
+  "limits": [
+    "Generated approximation, not calibrated dye, actual photography, sizing or fit.",
+    "Historical images/receipts and private photo overrides retained. No model editorial generated."
+  ]
+}

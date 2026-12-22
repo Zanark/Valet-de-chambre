@@ -9,6 +9,54 @@ or mistaking a green local build for a public website.
 
 ## Replace the picture, not the identity
 
+The owner later asks for the same clean treatment on brown joggers and a much
+brighter Pink clay sweatshirt. Give both new immutable native/product routes
+instead of overwriting historical files. Product regeneration alone changes
+no inventory identity. Pink also changes a clothing fact: the shared swatch
+now reads bright rose pink rather than dusty mauve. Because photographic
+templates consume that swatch, changing only a product card would leave the
+outfit previews inconsistent. Reassess exactly the eight affected compositions
+as v28; the other32 sweatshirt judgments keep their existing points and
+provenance. No personal stars or new editorial-production authority follow.
+[S147]
+
+## Spend the viewport on the comparison
+
+The earlier complete-photo repair bounded Compare to1200px and48vh. The owner
+now explicitly rejects that narrow middle column and the need to scroll.
+The new invariant is simultaneous visibility, not an arbitrary smaller image:
+allocate a fixed-height artwork row across the available workspace, then put
+selectors and exact garment/hem descriptions in independently scrolling
+outside columns. On phones the same controls move below the two pictures.
+Supplementary guidance remains in a native disclosure, not above every image.
+[S146]
+
+The photograph's width is the smaller of its art container's width and
+three-quarters of its height. An inherited `height:100%` initially defeated
+the3:4 aspect ratio; reset height locally rather than weakening the geometry
+assertion. Test both frames and actual images against the viewport, then focus
+and scroll controls and check that picture coordinates did not move. A second
+side without a hem selector must not pull its picture upward.
+
+Retry the smallest phone as well as a large desktop. A historical560px
+minimum on the whole studio originally pushed Compare96px below a568px
+window. Remove that minimum only while Compare owns the workspace. Compact
+its short-phone heading and toolbar instead of shrinking the artwork to21px
+or hiding controls. A1/64px difference between opposite centered frames is
+normal layout rounding: allow one CSS pixel for alignment, not an arbitrary
+relaxation of viewport containment. All seven viewport shapes subsequently
+pass the comparison geometry scenario in both themes.
+
+**Changed-condition retry:** replace one photograph with a three-piece board.
+Keep every exact piece visible and contained, not just the outer card; a
+complete outer rectangle can still conceal cropped inner images. Preserve
+private photo overrides and explicit unavailable-editorial errors.
+
+**Predict:** should keyboard focus outline only the search input inside its
+larger rounded label? No: that creates an inset, apparently misaligned box.
+Use the whole field's `:focus-within` outline, remove only the nested duplicate,
+and verify visible focus and established corner geometry in both themes. [S146]
+
 The Collection is now explicitly an image-and-name gallery. Construction,
 fabric and size notes move to the read-only Tools Inventory instead of
 competing with garment photographs. The gallery still searches descriptive
