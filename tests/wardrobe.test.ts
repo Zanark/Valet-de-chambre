@@ -26,6 +26,85 @@ import { photoTemplateFor } from '../src/outfit-template';
 import { compositionIdentity, wardrobeInsights } from '../src/wardrobe-insights';
 import { onboardedEntries } from '../src/onboarded-garments.generated';
 import { checkedColour } from '../src/checked-pattern';
+import cosplay from '../src/cosplay-style.json' with { type: 'json' };
+import { cosplayCombinations } from '../src/wardrobe';
+
+describe('named restricted Cosplay recipes', () => {
+  it('joins exactly 34 ordered untucked sets without adding standalone graphics or generic layers', () => {
+    const looks = cosplayCombinations();
+    expect(looks).toHaveLength(34);
+    expect(cosplay.looks.map(recipe => recipe.innerIds.length * recipe.bottomIds.length)).toEqual([9, 2, 3, 20]);
+    const actual = outfitCombinations().filter(look => cosplay.looks.some(recipe => recipe.outerId === look.outerId));
+    expect(actual.map(outfitKey)).toEqual(looks.map(outfitKey));
+    for (const recipe of cosplay.looks) {
+      for (const inner of wardrobe.filter(garment => garment.category === 'top')) {
+        for (const bottom of wardrobe.filter(garment => garment.category === 'bottom')) {
+          const look = { topId: inner.id, outerId: recipe.outerId, bottomId: bottom.id };
+          const allowed = recipe.innerIds.includes(inner.id) && recipe.bottomIds.includes(bottom.id);
+          expect(validOutfit(look)).toBe(allowed);
+          expect(validOutfit({ ...look, tuck: 'untucked' })).toBe(allowed);
+          expect(validOutfit({ ...look, tuck: 'tucked' })).toBe(false);
+          expect(validOutfit({ ...look, layered: true })).toBe(false);
+        }
+      }
+      expect(validOutfit({ topId: recipe.outerId, bottomId: recipe.defaultBottomId })).toBe(false);
+      expect(halfSleeveColours().some(garment => garment.id === recipe.outerId)).toBe(false);
+      expect(validOutfit({ topId: 'white-tee', bottomId: 'black-cargos', layered: true, shortSleeveColor: `owned-${recipe.outerId}` })).toBe(false);
+    }
+    expect(outfitCombinations().filter(look => look.bottomId === 'green-cargo-joggers')).toEqual([
+      { topId: 'black-henley', outerId: 'ben-ten-classic-half-sleeve', bottomId: 'green-cargo-joggers' },
+    ]);
+  });
+  it('keeps names, scores, products, masks, board roles and both exports exact and separately rated', () => {
+    const input = { preferences: initialPreferences(), privateData: initialLife(), session: {}, storageWarnings: [] };
+    const handoff = preferenceExport(input);
+    for (const look of cosplayCombinations()) {
+      const ownerRecipe = cosplay.looks.find(recipe => recipe.outerId === look.outerId)!;
+      const ids = [look.topId, look.outerId!, look.bottomId];
+      expect(outfitGarmentIds(look)).toEqual(ids);
+      expect(outfitTuck(look)).toBe('untucked');
+      expect(outfitUsesReference(look)).toBe(false);
+      expect(hasOutfitArtwork(look)).toBe(false);
+      expect(fashionReview(look)).toMatchObject({ edition: 'valet-fashion-v30-cosplay', reference: false });
+      expect(fashionReview(look).scope).not.toContain('open untucked corduroy');
+      const board = boardForOutfit(look)!;
+      expect(board).toMatchObject({ name: ownerRecipe.name, hem: 'untucked', layerOrder: ids.slice(0, 2), supportedByApp: true, privateOutfitKeys: [outfitKey(look)] });
+      expect(outfitBoard(board, () => undefined)).toContain('Inner');
+      expect(outfitBoard(board, () => undefined)).toContain('Outer');
+      expect(outfitBoard(board, () => undefined)).not.toContain('Inner tucked');
+      const base = photoTemplateFor(board);
+      expect(base.family).toBe(`cosplay-${ownerRecipe.id}`);
+      expect(base.masks.outer).toBeUndefined();
+      expect(Boolean(base.masks.top)).toBe(ownerRecipe.innerIds.length > 1);
+      expect(matchCollection(ids)).toEqual(look);
+      const request = combinationRequest(ids, 'https://example.com/Valet-de-chambre/', '2026-12-22T00:00:00Z', look);
+      expect(request.selection).toMatchObject({ garmentIds: ids, requestedHem: 'untucked', layerOrder: ids.slice(0, 2), outerId: look.outerId });
+      expect(request.selection.outerStyling).not.toContain('tucked;');
+      expect(request.selection.pieces.every(piece => /outlined.*\.webp\?v=[a-f0-9]{12}$/.test(piece.reference.url))).toBe(true);
+      expect(handoff.outfitChoices.find(choice => choice.key === outfitKey(look))).toMatchObject({
+        garmentIds: ids, artworkAvailable: false, personalRating: null, template: { style: base.family, approximate: true },
+      });
+    }
+  });
+  it('round-trips the charcoal Albedo exception and private ratings without broadening the other variants', () => {
+    const look = { topId: 'maroon-henley', outerId: 'albedo-omniverse-half-sleeve', bottomId: 'deep-charcoal-cargos' };
+    const state = initialLife();
+    rateOutfit(state, look, 4);
+    state.photos[look.outerId] = 'data:image/jpeg;base64,AAAA';
+    state.plans.push({ ...look, date: '2026-12-23', note: 'Retained costume' });
+    expect(validateLife(JSON.parse(JSON.stringify(state)))).toEqual(state);
+    expect(loadPreferences({ getItem: () => JSON.stringify({ ...initialPreferences(), outfit: look, saved: [{ ...look, id: outfitKey(look) }] }) }).outfit).toEqual(look);
+    for (const outerId of ['ben-ten-classic-half-sleeve', 'ben-ten-omniverse-half-sleeve']) {
+      expect(validOutfit({ ...look, outerId, topId: 'charcoal-tee' })).toBe(false);
+      expect(validOutfit({ ...look, outerId, topId: 'black-henley' })).toBe(false);
+    }
+    const family = fashionDirections.find(style => style.id === 'cosplay')!;
+    expect(family.variants.map(variant => variant.id)).toEqual(cosplay.looks.map(recipe => recipe.id));
+    expect(family.overviewOutfit).toMatchObject({ outerId: 'ben-ten-classic-half-sleeve' });
+    expect(family.variants[2].outfit.bottomId).toBe('brown-cargo-joggers');
+    expect(family.variants[3].outfit).toEqual(look);
+  });
+});
 
 describe('checked open cotton outers', () => {
   it('distinguishes dominant red checks from grey checks with fine red lines without colouring other garments', () => {
@@ -428,6 +507,7 @@ describe('one garment combination with hem variants', () => {
       ...(wardrobe.some(garment => garment.id === 'black-corduroy-shacket') ? ['shacket-corduroy'] : []),
       ...(wardrobeCounts.hoodies ? ['hoodie-untucked'] : []),
       ...(wardrobeCounts.sweatshirts ? ['sweatshirt-oversized-untucked', 'sweatshirt-relaxed-untucked'] : []),
+      'cosplay-fantastic-four', 'cosplay-ben-ten-classic', 'cosplay-ben-ten-omniverse', 'cosplay-albedo-omniverse',
     ]));
     for (const base of bases.values()) {
       const photograph = readFileSync(new URL(`../public/${base.photo}`, import.meta.url));
@@ -805,7 +885,7 @@ describe('consolidated oversized half sleeves', () => {
       expect(hasOutfitArtwork(look)).toBe(['charcoal-half-sleeve', 'olive-half-sleeve', 'white-half-sleeve'].includes(shirt.id));
       identities.add(outfitKey(look));
     }
-    expect(identities.size).toBe(wardrobeCounts.halfSleeves * 4);
+    expect(identities.size).toBe(wardrobeCounts.unrestrictedHalfSleeves * 4);
     const cargo = family.variants[0];
     expect(fashionOutfit(cargo, true, 'charcoal', 'olive-cargos', 'white-half-sleeve')).toEqual({
       topId: 'white-half-sleeve', bottomId: 'olive-cargos',
@@ -914,8 +994,8 @@ describe('owned inventory and pairings', () => {
         expect(validOutfit({ ...owned, ...unsupported })).toBe(false);
       }
     }
-    expect(ownedCombinations()).toHaveLength((wardrobeCounts.tops - wardrobeCounts.hoodies - wardrobeCounts.sweatshirts) * wardrobeCounts.ordinaryBottoms
-      + wardrobeCounts.hoodies * (wardrobeCounts.bottoms - wardrobeCounts.ordinaryBottoms) + wardrobeCounts.sweatshirtLooks);
+    expect(ownedCombinations()).toHaveLength((wardrobeCounts.tops - wardrobeCounts.restrictedTops - wardrobeCounts.hoodies - wardrobeCounts.sweatshirts) * wardrobeCounts.ordinaryBottoms
+      + wardrobeCounts.hoodieLooks + wardrobeCounts.sweatshirtLooks);
   });
   it('preserves the original owned-short free hem and adds a real, independent tucked composition for each bottom', () => {
     const looks = ['black-cargos', 'blue-jeans'].flatMap(bottomId => {
@@ -1074,7 +1154,7 @@ describe('owned inventory and pairings', () => {
     }
     expect(fashionDirections.map(d => d.name)).toEqual(['Skater fashion', 'Full-sleeve casual', 'Henley casual', 'Oversized Half Sleeve',
       ...(wardrobe.some(garment => garment.model === 'shacket') ? ['Autumn shacket'] : []),
-      ...(wardrobeCounts.hoodies ? ['Hoodie Fever'] : []), ...(wardrobeCounts.sweatshirts ? ['Sweatshirts'] : [])]);
+      ...(wardrobeCounts.hoodies ? ['Hoodie Fever'] : []), ...(wardrobeCounts.sweatshirts ? ['Sweatshirts'] : []), 'Cosplay']);
     expect(fashionShirts(fashionDirections[1]).some(shirt => shirt.id === 'grey-ribbed')).toBe(true);
     expect(fashionShirts(fashionDirections[2]).some(shirt => shirt.id === 'brown-waffle')).toBe(true);
   });

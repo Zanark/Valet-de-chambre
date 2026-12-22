@@ -172,6 +172,24 @@ image and assessment together. [Return to the question](#ch02-q03).
 Source S41 records authored behavior and test cases; runtime and visual
 qualification are owner-deferred, not inherited from the earlier release.
 
+## A restricted recipe is a join, not a broad Cartesian product
+
+The Cosplay extension demonstrates where the opening Cartesian-product
+model stops being enough. Each of four named recipes supplies its own
+allowed inner IDs and bottom IDs. `cosplayCombinations` multiplies only
+those two bounded sets, carrying the recipe's graphic outer as a fixed ID.
+`validOutfit` checks the same named boundary before generic shirt logic.
+Generic half-sleeve and Skater loops explicitly exclude those graphic tops.
+[S156]
+
+Under R recipes with I(r) inners and B(r) bottoms, enumeration emits exactly
+the sum of I(r)B(r) rows,34 here. It does not emit a wardrobe-wide product
+and discard most of it later. Shared catalogue grouping still uses ordered
+piece IDs, while private storage keeps the established inner/bottom/outer
+key convention. Set-difference checks against the before-snapshot prove
+the addition is exactly34 and no old key or review changed; equal totals
+alone could conceal a removed identity and an unwanted replacement.
+
 ## Random means a fresh draw, not unreviewed taste
 
 Today's random recommendation starts from the same ten admitted pairs.

@@ -728,6 +728,13 @@
       "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhT5Hrw",
       "bodyHash": "1c8833b4e1d778c4e84c3e7dd9d234dd86dd39753a2fc059d23578006ae06471",
       "status": "Done"
+    },
+    "107_COSPLAY_STYLE.todo": {
+      "issue": "https://github.com/Zanark/Valet-de-chambre/issues/106",
+      "number": 106,
+      "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhT8oZk",
+      "bodyHash": "f508ea6450b15997a29ac90bb5b37410645c81359f459f2e7518966f844a1f31",
+      "status": "In Progress"
     }
   },
   "project": {

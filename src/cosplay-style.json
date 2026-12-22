@@ -1,0 +1,42 @@
+{
+  "styleId": "cosplay",
+  "greenJoggersId": "green-cargo-joggers",
+  "looks": [
+    {
+      "id": "fantastic-four",
+      "name": "The Fantastic 4 Cosplay",
+      "outerId": "fantastic-four-half-sleeve",
+      "defaultInnerId": "white-tee",
+      "defaultBottomId": "black-cargo-joggers",
+      "innerIds": ["white-tee", "white-henley", "grey-ribbed"],
+      "bottomIds": ["black-cargo-joggers", "beige-cargo-joggers", "grey-cargo-joggers"]
+    },
+    {
+      "id": "ben-ten-classic",
+      "name": "Ben 10 Classic",
+      "outerId": "ben-ten-classic-half-sleeve",
+      "defaultInnerId": "black-henley",
+      "defaultBottomId": "green-cargo-joggers",
+      "innerIds": ["black-henley"],
+      "bottomIds": ["green-cargo-joggers", "olive-cargos"]
+    },
+    {
+      "id": "ben-ten-omniverse",
+      "name": "Ben 10 Omniverse",
+      "outerId": "ben-ten-omniverse-half-sleeve",
+      "defaultInnerId": "black-henley",
+      "defaultBottomId": "brown-cargo-joggers",
+      "innerIds": ["black-henley"],
+      "bottomIds": ["black-cargos", "black-cargo-joggers", "brown-cargo-joggers"]
+    },
+    {
+      "id": "albedo-omniverse",
+      "name": "Albedo from Ben 10 Omniverse",
+      "outerId": "albedo-omniverse-half-sleeve",
+      "defaultInnerId": "maroon-henley",
+      "defaultBottomId": "deep-charcoal-cargos",
+      "innerIds": ["black-henley", "charcoal-tee", "charcoal-ribbed", "red-tee", "maroon-henley"],
+      "bottomIds": ["black-cargos", "black-cargo-joggers", "brown-cargo-joggers", "deep-charcoal-cargos"]
+    }
+  ]
+}

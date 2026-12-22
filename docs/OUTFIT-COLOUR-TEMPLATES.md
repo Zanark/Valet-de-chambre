@@ -71,6 +71,15 @@ mask derivatives and the source registry.
 
 ## Keep export and the prospective3/5 gate
 
+Cosplay adds four fixed-graphic named bases rather than recolouring one
+shirt into another character. Classic supplies the thumbnail; Fantastic4
+floats with two fireballs, Albedo has the red wrist-activation device and
+charcoal cargo jeans, and Omniverse has a fitted green/white device over
+brown cargo joggers in the owner-approved dark setting. Only permitted
+inner sleeves and trousers are masked; props/effects stay outside them.
+See [the34 explicit recipes and representation limits](COSPLAY.md).
+These reusable bases do not increase dedicated clean/cover coverage.
+
 **Rate this combination** opens its exact review card, including board-only
 layers. Export preserves selected-piece metadata, reference paths and the
 existing assessment boundary, adding photographic base/style/hem identity

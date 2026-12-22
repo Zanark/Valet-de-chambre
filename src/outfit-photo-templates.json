@@ -298,5 +298,43 @@
       "bottom": "editorial/sweatshirt-templates/relaxed-cargo-jogger-bottom.png"
     },
     "limits": "REUSABLE SWEATSHIRT CONSTRUCTION PREVIEW / Base cut, knit, pocket placement and leg width remain approximate, not exact owned fit. Unmasked pixels unchanged."
+  },
+  "cosplay-fantastic-four": {
+    "family": "cosplay-fantastic-four",
+    "photo": "editorial/cosplay-templates/fantastic-four.webp",
+    "sha256": "432b30bb57f2da24e0d21666cc9a89cf34be480d504ecfea7f05e3ed1eda7a1f",
+    "masks": {
+      "top": "editorial/cosplay-templates/fantastic-four-top.png",
+      "bottom": "editorial/cosplay-templates/fantastic-four-bottom.png"
+    },
+    "limits": "REUSABLE NAMED COSPLAY PREVIEW / Fixed graphic outer and all unmasked pixels retained. Inner texture/placket, cargo pockets, leg width and fabric remain the base construction, not exact owned fit. Full sleeves and outer remain untucked; no dedicated exact-outfit editorial or actual-wear evidence. Watch/Omnitrix and shoes are props, not inventory."
+  },
+  "cosplay-ben-ten-classic": {
+    "family": "cosplay-ben-ten-classic",
+    "photo": "editorial/cosplay-templates/ben-ten-classic.webp",
+    "sha256": "08cb513b51d280350f446952aa6a422fdeaeb61ab6ab4a5dac2cba52fd0a3858",
+    "masks": {
+      "bottom": "editorial/cosplay-templates/ben-ten-classic-bottom.png"
+    },
+    "limits": "REUSABLE NAMED COSPLAY PREVIEW / Fixed graphic outer and all unmasked pixels retained. Inner texture/placket, cargo pockets, leg width and fabric remain the base construction, not exact owned fit. Full sleeves and outer remain untucked; no dedicated exact-outfit editorial or actual-wear evidence. Watch/Omnitrix and shoes are props, not inventory."
+  },
+  "cosplay-ben-ten-omniverse": {
+    "family": "cosplay-ben-ten-omniverse",
+    "photo": "editorial/cosplay-templates/ben-ten-omniverse.webp",
+    "sha256": "6f9d362e1f2b48c8725378c4a952434a73fd240e96b4829182c87f77a5eb0421",
+    "masks": {
+      "bottom": "editorial/cosplay-templates/ben-ten-omniverse-bottom.png"
+    },
+    "limits": "REUSABLE NAMED COSPLAY PREVIEW / Fixed graphic outer and all unmasked pixels retained. Inner texture/placket, cargo pockets, leg width and fabric remain the base construction, not exact owned fit. Full sleeves and outer remain untucked; no dedicated exact-outfit editorial or actual-wear evidence. Watch/Omnitrix and shoes are props, not inventory."
+  },
+  "cosplay-albedo-omniverse": {
+    "family": "cosplay-albedo-omniverse",
+    "photo": "editorial/cosplay-templates/albedo-omniverse.webp",
+    "sha256": "02307723a47bb28c292278072499f2bb754cda1475261515002f916cdb994be9",
+    "masks": {
+      "top": "editorial/cosplay-templates/albedo-omniverse-top.png",
+      "bottom": "editorial/cosplay-templates/albedo-omniverse-bottom.png"
+    },
+    "limits": "REUSABLE NAMED COSPLAY PREVIEW / Fixed graphic outer and all unmasked pixels retained. Inner texture/placket, cargo pockets, leg width and fabric remain the base construction, not exact owned fit. Full sleeves and outer remain untucked; no dedicated exact-outfit editorial or actual-wear evidence. Watch/Omnitrix and shoes are props, not inventory."
   }
 }

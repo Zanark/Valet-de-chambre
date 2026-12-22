@@ -21,10 +21,10 @@ export function outfitBoard(recipe: OutfitBoardRecipe, photoFor: (id: string) =>
     ${recipe.garmentIds.map((id, index) => {
       const local = photoFor(id);
       const garment = getGarment(id);
-      const role = index === recipe.garmentIds.length - 1 ? 'Trousers' : recipe.hem === null ? index === 0 ? 'Inner' : 'Outer' : 'Top';
+      const role = index === recipe.garmentIds.length - 1 ? 'Trousers' : recipe.garmentIds.length === 3 ? index === 0 ? 'Inner' : 'Outer' : 'Top';
       return `<span class="board-piece" data-board-piece="${id}"><span class="board-piece-photo image-frame"><img src="${local ?? editorialAsset(garmentImageName(id))}" alt="${local ? 'Your local garment photograph' : 'Generated product approximation'}: ${garment.name}" loading="lazy" decoding="async" width="600" height="800"><span class="image-failure" hidden>Image unavailable: ${garment.name}. No substitute used.</span></span><span class="board-piece-role">${role}</span>${compact ? '' : `<strong>${garment.name}</strong>`}</span>`;
     }).join('')}
-    <span class="board-hem">${recipe.outerId ? 'Inner tucked / outer open, untucked' : recipe.hem === null ? 'Inner tucked / outer untucked' : recipe.hem === 'tucked' ? 'Tucked styling' : 'Untucked styling'}</span>
+    <span class="board-hem">${recipe.styling ?? (recipe.hem === null ? 'Inner tucked / outer untucked' : recipe.hem === 'tucked' ? 'Tucked styling' : 'Untucked styling')}</span>
   </span>`;
 }
 
@@ -41,7 +41,7 @@ export class OutfitBoards {
       <p>${outfitCatalogue().length} combinations / ${this.recipes.length} styling variants / ${garments.garments} reusable garment images. Existing model editorials remain separate.</p>
       <p class="boards-limit">One garment board per combination. Open a card to see its existing AI editorial, or a reused style photograph recoloured inside garment masks. Each style has its own base; standalone hems use separate photographs. Colours, fabric and fit remain approximations. New AI images require a saved personal rating of 3/5 or higher; nothing generates automatically.</p></header>
       <div class="boards-filters"><label>Include a piece<select id="board-garment"><option value="">All owned pieces</option>${[...new Set(this.recipes.flatMap(recipe => recipe.garmentIds))].map(id => `<option value="${id}">${getGarment(id).name}</option>`).join('')}</select></label>
-      <label>Composition<select id="board-mode"><option value="">All compositions</option><option value="long">Full sleeves</option><option value="short">Half sleeves</option><option value="hoodie">Hoodies</option><option value="sweatshirt">Sweatshirts</option><option value="layered">Layered</option></select></label>
+      <label>Composition<select id="board-mode"><option value="">All compositions</option><option value="long">Full sleeves</option><option value="short">Half sleeves</option><option value="hoodie">Hoodies</option><option value="sweatshirt">Sweatshirts</option><option value="layered">Layered</option><option value="cosplay">Cosplay</option></select></label>
       <label>Hem<select id="board-hem"><option value="">All styling</option><option value="tucked">Tucked</option><option value="untucked">Untucked</option><option value="layered">Layered convention</option></select></label>
       <label>Model editorial<select id="board-editorial"><option value="">All boards</option><option value="available">With a model editorial</option><option value="missing">Board only</option></select></label></div>
       <p id="boards-count" role="status"></p><div id="board-grid" role="region" aria-label="Complete outfit board gallery" tabindex="0"></div>
@@ -88,7 +88,7 @@ export class OutfitBoards {
   refresh(): void {
     const value = (id: string) => this.root.querySelector<HTMLSelectElement>(`#${id}`)!.value;
     const variants = this.recipes.filter(recipe => (!value('board-garment') || recipe.garmentIds.includes(value('board-garment')))
-      && (!value('board-mode') || recipe.mode === value('board-mode'))
+      && (!value('board-mode') || (value('board-mode') === 'cosplay' ? Boolean(recipe.cosplayId) : recipe.mode === value('board-mode')))
       && (!value('board-hem') || (recipe.hem ?? 'layered') === value('board-hem'))
       && (!value('board-editorial') || recipe.imageStatus === value('board-editorial')));
     const grouped = new Map<string, OutfitBoardRecipe>();
@@ -101,7 +101,7 @@ export class OutfitBoards {
     this.page = Math.max(0, Math.min(this.page, pages - 1));
     this.root.querySelector('#boards-count')!.textContent = `${filtered.length} of ${outfitCatalogue().length} combinations. ${filtered.filter(recipe => recipe.images).length} have a model editorial in the selected variants. Page ${this.page + 1} of ${pages}.`;
     this.root.querySelector('#board-grid')!.innerHTML = filtered.length ? filtered.slice(this.page * this.pageSize, (this.page + 1) * this.pageSize).map(recipe =>
-      `<button class="board-card" data-open-board="${recipe.key}" aria-haspopup="dialog">${outfitBoard(recipe, this.photoFor, true)}<strong>${recipe.garments.map(garment => garment.name).join(' + ')}</strong></button>`).join('')
+      `<button class="board-card" data-open-board="${recipe.key}" aria-haspopup="dialog">${outfitBoard(recipe, this.photoFor, true)}<strong>${recipe.name ? `${recipe.name} / ` : ''}${recipe.garments.map(garment => garment.name).join(' + ')}</strong></button>`).join('')
       : '<p class="empty-state">No boards match these filters. Choose another piece or composition.</p>';
     this.root.querySelector('#board-grid')!.scrollTop = 0;
     renderOutfitTemplates(this.root);
@@ -119,7 +119,7 @@ export class OutfitBoards {
     const select = this.root.querySelector<HTMLSelectElement>('#board-variant')!;
     select.innerHTML = variants.map(recipe => `<option value="${recipe.key}">${recipe.hem ?? 'Layered convention'}</option>`).join('');
     select.value = this.selected.key;
-    this.root.querySelector('#board-title')!.textContent = this.selected.garments.map(garment => garment.name).join(' + ');
+    this.root.querySelector('#board-title')!.textContent = `${this.selected.name ? `${this.selected.name} / ` : ''}${this.selected.garments.map(garment => garment.name).join(' + ')}`;
     this.root.querySelector('#board-detail')!.innerHTML = `<div class="combination-visuals">${outfitQuickLook(this.selected)}<div>${outfitBoard(this.selected, this.photoFor)}</div></div>`;
     this.root.querySelector('#board-preview-label')!.textContent = this.selected.images
       ? 'MODEL EDITORIAL + GARMENT REFERENCES / NOT A TRY-ON'

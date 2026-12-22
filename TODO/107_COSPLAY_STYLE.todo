@@ -1,0 +1,26 @@
+# Cosplay: named outfits, restricted pieces
+
+Status: IN_PROGRESS
+Milestone: Local integration complete, observed2026-12-22T22:23:30.7933637+05:30;53 inventory records/1579 keys,34 exact untucked sets; final135 domains/15 scoped browsers/8 Henley regressions pass; authorized publication is next
+Dependencies: Existing photographic template, product, exact-identity and private-rating contracts
+Purpose: Add a distinct Cosplay style with named Fantastic 4, Ben 10 Classic, Ben 10 Omniverse and Albedo looks, restricted to the owner's specified inner/bottom colours.
+Tasks:
+- [x] Preserve48-item/1545-key baseline and all prior assessments privately.
+- [x] Integrate explicit four-recipe constraints, inventory, names, selectors and untucked identity.
+- [x] Qualify realistic products and four reusable photographic construction previews, Classic Omnitrix thumbnail; no new dedicated rated editorials.
+- [x] Join34 exact assessments/routes/boards/both exports, preserve private data and reject forbidden combinations in domain tests.
+- [x] Run scoped compiled local qualification, actual rendered-palette/pose review and affected book/journal source maintenance.
+- [ ] Publish the reviewed source and record its actual deployment trigger; public delivery is a separate follow-up.
+Acceptance criteria:
+- Fantastic4: white/grey full sleeves and black/beige/grey joggers only. Classic: black full sleeves, never charcoal, green cargo jeans/joggers/trousers only when owned. Omniverse: black full sleeves, brown/black cargos only, brown joggers by default. Albedo: black/charcoal/red/maroon full sleeves and brown/black cargos plus explicitly requested charcoal cargo jeans. No tuck options or standalone cosplay shirts.
+- Use only existing confirmed partners plus the explicitly authorized new green joggers; no invented brown cargo jeans, green trousers, accessories or sizes.
+- Four named look cards under one new Cosplay family; Classic activation-pose reusable thumbnail with realistic Omnitrix prop, not owned inventory or a new dedicated editorial.
+- Each legal ordered set has an exact authored five-part review, realistic product board, photographic preview and retained rating/export/save routes.
+Completion evidence: Intake304d354; all48 old inventory records/1545 keys/reviews unchanged. Final isolated receipt2026-12-22T16-46-14-992Z-184136-c16c12c5-422a-450e-8f14-278ad099b219 qualifies build135 domains/15 browsers; eight additional Henley phone/desktop regressions pass. All34 actual rendered palettes/five final outlined products reviewed; four new poses compared with84 actual photographs. Corrected Fantastic4 full-sleeve masks after close-up exposed hard islands despite outside-mask equality. All59 changed runtime/asset/test/script files match the qualified candidate. No personal ratings inferred, no new dedicated exact-outfit editorials, no renewed frozen-PDF or public-delivery claim.
+Completion log:
+- 2026-12-22T21:12:39.528+05:30 - Owner supplies four distinct tops and exact pair restrictions, authorizes green cargo joggers and selects Classic pose/Omnitrix for the style thumbnail. Product model accessories remain references. Plan9 Fantastic4,2 Classic,3 Omniverse,15 Albedo sets. All sizes unknown.
+- 2026-12-22 - Later Albedo charcoal-cargo-jeans request adds five exact sets, giving34. Red-device instruction supersedes earlier green housing; patterned generative edit is rejected in favour of a wrist-only hue correction. Omniverse receives fitted green/white wrist device, brown joggers, then a dark background; owner replies "perfect" to that final image. Fantastic4 receives floating Johnny Storm-inspired two-fireball pose. No additional inventory or personal stars inferred.
+- 2026-12-22 - Before-snapshot join verifies every old48 garment record/1545 keys and all old reviews unchanged, with exactly34 new keys. Build and all135 domain cases pass. First browser discovery exposes a missing Node JSON import attribute in the count helper; repaired without changing assertions/timeouts. Scoped compiled replacement is running; final rendered-palette/public delivery remain separate.
+- 2026-12-22T22:23:30.7933637+05:30 - Final local boundary is verified. Preserve failed discovery/Actions-fixture/Compare-locator/pagination/double-count attempts and actual mask repair. Classic/Omniverse/Albedo/Fantastic4 remain separate restricted recipes. Combine now reflects/selects them, and clearing Classic's outer visibly replaces otherwise invalid green joggers. BookS156/journalv137157 scenes and all156 predecessor source objects retained. Observed request-to-local qualification70m51.265s includes changes, failures, rework and documentation; no CPU/cost/throughput inference. Source publication/deployment trigger are next, not implied by this pass.
+
+GitHub issue: https://github.com/Zanark/Valet-de-chambre/issues/106

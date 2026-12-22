@@ -174,7 +174,7 @@ describe('Hoodie Fever owned construction', () => {
       expect(matchCollection(ids, outfit)).toEqual(outfit);
     }
     expect(garmentLooks(look.topId)).toHaveLength(4);
-    expect(garmentLooks(look.bottomId)).toHaveLength(4 + wardrobeCounts.sweatshirts);
+    expect(garmentLooks(look.bottomId)).toHaveLength(4 + wardrobeCounts.sweatshirts + wardrobeCounts.cosplayGreyJoggerLooks);
     expect(matchCollection(['white-tee', look.bottomId])).toBeUndefined();
     expect(boardForOutfit({ topId: 'white-tee', bottomId: look.bottomId })).toBeUndefined();
   });

@@ -5,9 +5,12 @@ import { onboardedEntries } from '../../src/onboarded-garments.generated';
 import { outfitCatalogue } from '../../src/outfit-catalogue';
 import { outfitKey } from '../../src/wardrobe';
 import { click, enter, openOptions, openStyle } from './viewport-helpers';
+import cosplay from '../../src/cosplay-style.json' with { type: 'json' };
 
 const requested = new Set((process.env.VALET_ONBOARDING_IDS ?? '').split(',').filter(Boolean));
-for (const entry of onboardedEntries.filter(entry => requested.has(entry.garment.id))) {
+const namedCosplayIds = new Set([...cosplay.looks.map(look => look.outerId), cosplay.greenJoggersId]);
+// Named three-piece recipes use cosplay.spec.ts, not the standalone Actions/package fixtures below.
+for (const entry of onboardedEntries.filter(entry => requested.has(entry.garment.id) && !namedCosplayIds.has(entry.garment.id))) {
   const groups = outfitCatalogue().filter(group => group.variants.some(variant => variant.garmentIds.includes(entry.garment.id)));
   const variants = groups.flatMap(group => group.variants.filter(variant => variant.supportedByApp));
   const cases = [

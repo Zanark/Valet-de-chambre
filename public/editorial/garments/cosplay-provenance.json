@@ -1,0 +1,176 @@
+{
+  "requestStartedAt": "2026-12-22T21:12:39.528+05:30",
+  "garments": [
+    {
+      "id": "fantastic-four-half-sleeve",
+      "master": "sources/cosplay-fantastic-product.png",
+      "masterSHA256": "b091ee299fc9dac1d4a2e57ed5958e351209e14f295dd7e791627717d5065590",
+      "outputPlacement": {
+        "left": 60,
+        "top": 147,
+        "width": 480,
+        "height": 506
+      },
+      "method": "New reference-image-conditioned generated garment-only product approximation, not an actual owned-garment photograph. Aspect-preserving extraction and containment; no fabric smoothing or stretching.",
+      "path": "fantastic-four-half-sleeve.webp",
+      "sha256": "c3b95074b81ae15a6c9751a0e8494e83d7554a074f1a7530ffe13ef23a78e2ab",
+      "opaqueSHA256": "50b0bc4a6642c00453cf5169e7eb839ba96169d76635a4eeba8911dceeea8342"
+    },
+    {
+      "id": "ben-ten-classic-half-sleeve",
+      "master": "sources/cosplay-classic-product.png",
+      "masterSHA256": "cbe98e401141b23bed9b7c2a0d57519d65178ccbff4719dc35db66c3c8f6d08b",
+      "outputPlacement": {
+        "left": 60,
+        "top": 167,
+        "width": 480,
+        "height": 466
+      },
+      "method": "New reference-image-conditioned generated garment-only product approximation, not an actual owned-garment photograph. Aspect-preserving extraction and containment; no fabric smoothing or stretching.",
+      "path": "ben-ten-classic-half-sleeve.webp",
+      "sha256": "2dd1666c447505dc6f789b5908e84c898af597591d5e649a66a201e562662b0b",
+      "opaqueSHA256": "f6b80d9c7af200e6d5ff64962a48aba32246788c72630898ed9d13b35af5ddf5"
+    },
+    {
+      "id": "ben-ten-omniverse-half-sleeve",
+      "master": "sources/cosplay-omniverse-product.png",
+      "masterSHA256": "6f3c9c324ccfebf4b4ce84c513bec132522ca69251c8628d81a3ab2fab5d8270",
+      "outputPlacement": {
+        "left": 60,
+        "top": 156,
+        "width": 480,
+        "height": 487
+      },
+      "method": "New reference-image-conditioned generated garment-only product approximation, not an actual owned-garment photograph. Aspect-preserving extraction and containment; no fabric smoothing or stretching.",
+      "path": "ben-ten-omniverse-half-sleeve.webp",
+      "sha256": "8ac27f2785bbb8cf969f16864a1d9e0d416ea7fb7f468abe8f783e7a3642e01e",
+      "opaqueSHA256": "9ea3ffe888de2326e40990566a215862aa1b56a79dbfc5f77afd2831d67f7431"
+    },
+    {
+      "id": "albedo-omniverse-half-sleeve",
+      "master": "sources/cosplay-albedo-product.png",
+      "masterSHA256": "ce38c40296fe16a3b6f6c6a23fe2e56074de8c596983a6ec260261a546cacea1",
+      "outputPlacement": {
+        "left": 60,
+        "top": 165,
+        "width": 480,
+        "height": 470
+      },
+      "method": "New reference-image-conditioned generated garment-only product approximation, not an actual owned-garment photograph. Aspect-preserving extraction and containment; no fabric smoothing or stretching.",
+      "path": "albedo-omniverse-half-sleeve.webp",
+      "sha256": "0f6deb081567ca48255d5ba99b388ef197599c1bf87dfbcf0565af9dff7ba665",
+      "opaqueSHA256": "5e77ac7d3f38029baf496abf689e5cb09bec63328f940437a430815d7c186289"
+    },
+    {
+      "id": "green-cargo-joggers",
+      "master": "transparent/brown-cargo-joggers.webp",
+      "masterSHA256": "51cc8ff5df3e27fdec7b1e61d4a31c3a3da38cc03ad9f3c476a40a2bbdbd0d9e",
+      "outputPlacement": {
+        "left": 115,
+        "top": 50,
+        "width": 370,
+        "height": 700
+      },
+      "method": "Local colour-only derivative of the existing generated brown cargo-jogger raster. Retains its illustrative pocket/cuff geometry, not confirmed green-garment construction, a new generation or actual-owned photography.",
+      "path": "green-cargo-joggers.webp",
+      "sha256": "6215f4fbfcbe40ef2f89f8cc9f5deb144d87596e3599f4704797fd1fb945b460",
+      "opaqueSHA256": "37a1fbf94c4a086c399a2b0a704b73f74879961160af83da9bf8f975b3a20e48"
+    }
+  ],
+  "bases": [
+    {
+      "key": "cosplay-fantastic-four",
+      "nativeMasterSHA256": "4039e5eaca1a91ba4e27d36cc991d9b8a8feb3b6c223b0cb3a403374e24306e6",
+      "nativeDimensions": [
+        1086,
+        1448
+      ],
+      "photo": "editorial/cosplay-templates/fantastic-four.webp",
+      "sha256": "432b30bb57f2da24e0d21666cc9a89cf34be480d504ecfea7f05e3ed1eda7a1f",
+      "masks": {
+        "top": {
+          "path": "editorial/cosplay-templates/fantastic-four-top.png",
+          "sha256": "bf834d40f7098d81815133e1341a5b5c0e4c1d6d1e97baa1a603fa708b7a4056"
+        },
+        "bottom": {
+          "path": "editorial/cosplay-templates/fantastic-four-bottom.png",
+          "sha256": "a614254ef9630426fce02587841d8312034011de658543f1eda4d87660aa070f"
+        }
+      },
+      "method": "Reference-conditioned original fictional-adult model reusable style/construction photograph. Proportional containment; blurred background extension only outside the intact full frame when needed. Inner sleeves where colour varies and bottoms are explicitly polygon-masked; no graphic-outer recolouring."
+    },
+    {
+      "key": "cosplay-ben-ten-classic",
+      "nativeMasterSHA256": "d027ab755880bc103989a828d6ddaffcc670754700775378bebd574ca08b647e",
+      "nativeDimensions": [
+        1024,
+        1536
+      ],
+      "photo": "editorial/cosplay-templates/ben-ten-classic.webp",
+      "sha256": "08cb513b51d280350f446952aa6a422fdeaeb61ab6ab4a5dac2cba52fd0a3858",
+      "masks": {
+        "bottom": {
+          "path": "editorial/cosplay-templates/ben-ten-classic-bottom.png",
+          "sha256": "e8e5f88cc0785309398696d2ed395c9911d39467363badc9bbc97e014e73627f"
+        }
+      },
+      "method": "Reference-conditioned original fictional-adult model reusable style/construction photograph. Proportional containment; blurred background extension only outside the intact full frame when needed. Inner sleeves where colour varies and bottoms are explicitly polygon-masked; no graphic-outer recolouring."
+    },
+    {
+      "key": "cosplay-ben-ten-omniverse",
+      "nativeMasterSHA256": "b9d6228b094c8240a23b82a8bcb2440c425e11b619f56f97ce52e0ceed495f94",
+      "nativeDimensions": [
+        1086,
+        1448
+      ],
+      "photo": "editorial/cosplay-templates/ben-ten-omniverse.webp",
+      "sha256": "6f9d362e1f2b48c8725378c4a952434a73fd240e96b4829182c87f77a5eb0421",
+      "masks": {
+        "bottom": {
+          "path": "editorial/cosplay-templates/ben-ten-omniverse-bottom.png",
+          "sha256": "b485cf1e7f2aaefaa0c6cac2ddc4163eb4467aacc2507b3ca3e474daf4867bd5"
+        }
+      },
+      "method": "Reference-conditioned original fictional-adult model reusable style/construction photograph. Proportional containment; blurred background extension only outside the intact full frame when needed. Inner sleeves where colour varies and bottoms are explicitly polygon-masked; no graphic-outer recolouring."
+    },
+    {
+      "key": "cosplay-albedo-omniverse",
+      "nativeMasterSHA256": "fbfb4f1d999694cc1629fb9d6255bb609afaa3cb4b03cd3a0f420a2ea6fb4f12",
+      "nativeDimensions": [
+        1086,
+        1448
+      ],
+      "photo": "editorial/cosplay-templates/albedo-omniverse.webp",
+      "sha256": "02307723a47bb28c292278072499f2bb754cda1475261515002f916cdb994be9",
+      "masks": {
+        "top": {
+          "path": "editorial/cosplay-templates/albedo-omniverse-top.png",
+          "sha256": "851bf44154dcaa7b2813b92ea1d2235388b412f1a0de195d51bffb3f6b2e28fb"
+        },
+        "bottom": {
+          "path": "editorial/cosplay-templates/albedo-omniverse-bottom.png",
+          "sha256": "aa5c27d8e5fff16ef753813c0bdf4c60baa5d88909595e80e0619720651b8b52"
+        }
+      },
+      "method": "Reference-conditioned original fictional-adult model reusable style/construction photograph. Proportional containment; blurred background extension only outside the intact full frame when needed. Inner sleeves where colour varies and bottoms are explicitly polygon-masked; no graphic-outer recolouring.",
+      "deviceCorrection": {
+        "sourceSHA256": "d0f52b3db2467520b142a7ce74cf85a196d618b82b9b7f87c5bda6c8293a773e",
+        "outputSHA256": "fbfb4f1d999694cc1629fb9d6255bb609afaa3cb4b03cd3a0f420a2ea6fb4f12",
+        "changedPixels": 4890,
+        "outsideMaskChangedPixels": 0,
+        "method": "Owner correction: device green-to-red hue-only change within the reviewed left-wrist bounding region. Saturation/value retained; all other source RGB bytes unchanged. Red projection, clothes, skin, pose and background preserved. The attempted generative red edit was rejected because it introduced fabric patterns."
+      }
+    }
+  ],
+  "thumbnail": {
+    "path": "editorial/styles/cosplay-classic-omnitrix.webp",
+    "sha256": "b56e2c6861df500e0b07242571db7f175bb0d8b681374f39dfc048f6fc37caaa"
+  },
+  "ownerCorrections": [
+    "Albedo: full-body wrist-activation pose, charcoal cargo jeans, red Omnitrix and red projection. Later red-device correction supersedes the earlier green-device instruction.",
+    "Omniverse: both feet planted, right hand raised beside head, left wrist presented horizontally; green-white Omniverse device emits green light. Devices and effects are props, not inventory.",
+    "Omniverse later corrected to a compact wrist-conforming device and brown cargo joggers, then a dark charcoal/green facility background. Owner replied 'perfect' to that final generated image; runtime integration and mask review are separate.",
+    "Fantastic4: Johnny Storm-inspired levitation, two palm-up fireballs and a visible air gap/shadow; owner garment layers retained rather than the reference action figure's fitted suit."
+  ],
+  "limits": "Four new reference-conditioned garment-only products, one reviewed-source colour derivative, four reusable fictional-adult style/construction bases. Zero new dedicated exact-outfit editorials, no personal ratings inferred, no actual-owned photographs. Green jogger geometry is illustrative. Original generated masters retained privately; public product masters contain only garments."
+}

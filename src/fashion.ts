@@ -1,12 +1,14 @@
 import { getGarment, hoodieBottoms, hoodieTops, outfitMode, outfitUsesReference, shacketInners, shacketOuters, sweatshirtBottoms, sweatshirtTops, validOutfit, wardrobe, type Outfit } from './wardrobe';
 import hoodieStyle from './hoodie-style.json' with { type: 'json' };
+import cosplayStyle from './cosplay-style.json' with { type: 'json' };
+import { cosplayGarmentIds, cosplayLookFor } from './cosplay-data';
 
 export type GalleryOuter = 'charcoal' | 'light-olive' | 'cloud-white' | 'warm-sand' | 'navy-blue' | `owned-${string}`;
 export type TrouserKind = 'cargo' | 'jeans' | 'cargo-jogger';
 
 export function isGalleryOuter(value: unknown): value is GalleryOuter {
   return typeof value === 'string' && (['charcoal', 'light-olive', 'cloud-white', 'warm-sand', 'navy-blue'].includes(value)
-    || wardrobe.some(garment => garment.model === 'short-sleeve' && `owned-${garment.id}` === value));
+    || wardrobe.some(garment => garment.model === 'short-sleeve' && !cosplayGarmentIds.has(garment.id) && `owned-${garment.id}` === value));
 }
 
 export function trouserKind(bottomId: string): TrouserKind {
@@ -22,15 +24,18 @@ export function trouserColours(kind: TrouserKind) {
 }
 
 export function halfSleeveColours() {
-  return wardrobe.filter(garment => garment.category === 'top' && garment.model === 'short-sleeve');
+  return wardrobe.filter(garment => garment.category === 'top' && garment.model === 'short-sleeve' && !cosplayGarmentIds.has(garment.id));
 }
 
 function shirtsFor(outfit: Outfit) {
+  const cosplay = cosplayLookFor(outfit.outerId);
+  if (cosplay) return cosplay.innerIds.map(getGarment);
   if (outfit.outerId) return shacketInners();
   const top = getGarment(outfit.topId);
   if (top.model === 'hoodie') return hoodieTops();
   if (top.model === 'sweatshirt') return sweatshirtTops();
   return wardrobe.filter(garment => garment.category === 'top' && garment.model === top.model
+    && !cosplayGarmentIds.has(garment.id)
     && (outfit.layered || top.model !== 'long-sleeve'
       || (garment.neckline ?? 'crew') === (top.neckline ?? 'crew')));
 }
@@ -117,9 +122,21 @@ export const fashionDirections: FashionDirection[] = [
       { id: 'sweatshirt-cargo-denim', name: 'Cargo jeans variant', outfit: { topId: top.id, bottomId: 'indigo-cargo-jeans' } },
     ],
   })),
+  { id: 'cosplay', name: 'Cosplay',
+    note: 'Four named costumes, only their specified owned pieces. Full sleeves under oversized half sleeves, always untucked. No charcoal inner for Classic or Omniverse. Albedo also admits the later requested charcoal cargo jeans. Reusable fictional-model previews retain approximate inner texture, leg cut and pockets; they are not new dedicated editorials, personal fit or actual-wear evidence. Omnitrix devices, light effects and shoes are styling props, not inventory.',
+    overviewOutfit: { topId: 'black-henley', outerId: 'ben-ten-classic-half-sleeve', bottomId: 'green-cargo-joggers' },
+    overviewArt: { name: 'styles/cosplay-classic-omnitrix', alt: 'Cosplay reusable style preview: fictional adult Indian male in a dynamic forward lunge, presenting a realistic green-dial Omnitrix prop on his left wrist. Cream and black Ben 10 Classic oversized half sleeve untucked over black full sleeves and olive-green cargo joggers. Full face and shoes visible. Omnitrix and shoes are not owned inventory; this is a shared style template, not an exact-outfit editorial or personal likeness.' },
+    variants: cosplayStyle.looks.map(look => ({ id: look.id, name: look.name,
+      outfit: { topId: look.defaultInnerId, outerId: look.outerId, bottomId: look.defaultBottomId } })),
+  },
 ];
 
 export function fashionOutfit(variant: FashionVariant, untucked: boolean, outer: GalleryOuter = 'charcoal', bottomId = variant.outfit.bottomId, shirtId?: string): Outfit {
+  if (cosplayLookFor(variant.outfit.outerId)) {
+    const outfit = { ...variant.outfit, topId: shirtId ?? variant.outfit.topId, bottomId };
+    if (!validOutfit(outfit)) throw new Error('Choose the named cosplay’s allowed full-sleeve inner and cargo bottoms, untucked only.');
+    return outfit;
+  }
   if (trouserKind(bottomId) !== trouserKind(variant.outfit.bottomId)) {
     throw new Error('A trouser colour must stay within the card\'s cargo or denim type, or its scoped cargo-jogger type.');
   }

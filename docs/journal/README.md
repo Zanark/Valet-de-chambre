@@ -5,7 +5,21 @@ It preserves the actual brief, attempts, failures, decisions and limits as a
 readable project story for later video-script research.
 
 Canonical editable input: [manuscript.json](manuscript.json).
-The current source is **v136-eight-greens-not-eightfold**, with156 scenes.
+The current source is **v137-four-costumes-not-every-pair**, with157 scenes.
+Four owner-defined costumes require restricted recipes rather than a generic
+tee cross-product. Later image corrections add Albedo's charcoal-denim
+exception/red device, floating Fantastic4 fireballs and the fitted green
+Omniverse device over brown joggers in an approved dark setting. Preserve
+the rejected patterned edit and real count/discovery/fixture failures.
+Final isolated build135 domains15 scoped browsers and8 existing Henley
+journeys pass. All34 rendered palettes/five products and new poses against84
+photographs were reviewed; the old1545-key/review join passes. Hard sleeve-mask
+islands were corrected after native inspection, not hidden behind the
+outside-mask pixel check. Source publication/deployment remain separate. The
+owner's image-specific “perfect” is not software acceptance. All156 older
+scenes and frozen editions remain unchanged; no renewed PDF is claimed.
+
+The preceding source is **v136-eight-greens-not-eightfold**, with156 scenes.
 The repaired gate actually passes219 exact cases, deploys and survives public
 readback. Its16m36s whole run is slower than the four-job15m36s, despite more
 independent groups; saved timings reveal the broad formatting tail. The

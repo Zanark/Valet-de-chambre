@@ -1,4 +1,5 @@
 import type { Garment } from './wardrobe';
+import { cosplayGarmentIds } from './cosplay-data';
 
 export type CollectionCategory = 'all' | 'top' | 'bottom';
 export const collectionTypes = [
@@ -24,6 +25,7 @@ export const collectionTypes = [
 export type CollectionType = typeof collectionTypes[number]['id'];
 
 export function garmentCollectionType(garment: Garment): CollectionType {
+  if (cosplayGarmentIds.has(garment.id)) return 'cosplay';
   switch (garment.model) {
     case 'hoodie': return 'hoodies';
     case 'sweatshirt': return 'sweatshirts';

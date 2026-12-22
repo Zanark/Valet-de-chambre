@@ -492,6 +492,51 @@
       "method": "Owner-corrected light blush pink, not saturated rose. Colour-only derivative of the existing generated bright-v2 product, not a new generation or actual-owned photograph. Existing alpha and all non-garment opaque pixels unchanged; linear-light luminance shading retained with exponent0.8. Existing smoothed white-outline renderer, not blurred fabric.",
       "replacementReceipt": "sources/pink-clay-sweatshirt-light-v3.json",
       "colour": "#efd0d6"
+    },
+    {
+      "id": "fantastic-four-half-sleeve",
+      "path": "fantastic-four-half-sleeve.webp",
+      "width": 600,
+      "height": 800,
+      "sha256": "4eeab8f9faa787984577998861eb01b3da0e6f42e089a3b203a11d08c5146634",
+      "source": "../transparent/fantastic-four-half-sleeve.webp",
+      "sourceSHA256": "c3b95074b81ae15a6c9751a0e8494e83d7554a074f1a7530ffe13ef23a78e2ab"
+    },
+    {
+      "id": "ben-ten-classic-half-sleeve",
+      "path": "ben-ten-classic-half-sleeve.webp",
+      "width": 600,
+      "height": 800,
+      "sha256": "abba3a1e3d79112af927a01f5b82dcbac04cfd0bb376fa14f817b4803bf93e3f",
+      "source": "../transparent/ben-ten-classic-half-sleeve.webp",
+      "sourceSHA256": "2dd1666c447505dc6f789b5908e84c898af597591d5e649a66a201e562662b0b"
+    },
+    {
+      "id": "ben-ten-omniverse-half-sleeve",
+      "path": "ben-ten-omniverse-half-sleeve.webp",
+      "width": 600,
+      "height": 800,
+      "sha256": "3a55f2ddcdf034ebc288d6c209cc7c7cb575fc6e892ff5d5ed145f0370006c51",
+      "source": "../transparent/ben-ten-omniverse-half-sleeve.webp",
+      "sourceSHA256": "8ac27f2785bbb8cf969f16864a1d9e0d416ea7fb7f468abe8f783e7a3642e01e"
+    },
+    {
+      "id": "albedo-omniverse-half-sleeve",
+      "path": "albedo-omniverse-half-sleeve.webp",
+      "width": 600,
+      "height": 800,
+      "sha256": "89e101a552615d452e00b63a8f2bfedc915d45d1b3929a25a41b50dbc81fb696",
+      "source": "../transparent/albedo-omniverse-half-sleeve.webp",
+      "sourceSHA256": "0f6deb081567ca48255d5ba99b388ef197599c1bf87dfbcf0565af9dff7ba665"
+    },
+    {
+      "id": "green-cargo-joggers",
+      "path": "green-cargo-joggers.webp",
+      "width": 600,
+      "height": 800,
+      "sha256": "d8beb1db969a0a2a9c09e60548bb4b1989100a137ff0f1d8c0675ed1bd64d69c",
+      "source": "../transparent/green-cargo-joggers.webp",
+      "sourceSHA256": "6215f4fbfcbe40ef2f89f8cc9f5deb144d87596e3599f4704797fd1fb945b460"
     }
   ],
   "review": {

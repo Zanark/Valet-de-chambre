@@ -1,4 +1,4 @@
-import { hasOutfitArtwork, outfitCombinations, outfitGarmentIds, outfitImage, outfitKey, outfitTuck, outfitUsesReference, validOutfit, wardrobe, type Garment, type Outfit } from './wardrobe';
+import { hasOutfitArtwork, isCosplayOutfit, outfitCombinations, outfitGarmentIds, outfitImage, outfitKey, outfitTuck, outfitUsesReference, validOutfit, wardrobe, type Garment, type Outfit } from './wardrobe';
 import { editorialPath, editorialRevision } from './editorial-assets';
 import { garmentImageName } from './garment-art';
 import { fashionReview } from './fashion-score';
@@ -64,7 +64,9 @@ export function combinationRequest(ids: readonly string[], sourceSite: string, e
       status: match ? 'catalogued' : 'missing',
       matchedOutfitKey: match ? outfitKey(match) : null,
       ...(styling?.outerId ? { outerId: styling.outerId, requestedOutfitKey: outfitKey(styling),
-        outerStyling: 'Open and untucked; smooth crew-neck inner tucked.' } : {}),
+        outerStyling: isCosplayOutfit(styling)
+          ? 'Full-sleeve inner beneath the named half-sleeve cosplay outer; untucked only.'
+          : 'Open and untucked; smooth crew-neck inner tucked.' } : {}),
       requestedHem: styling ? outfitTuck(styling) : 'unspecified',
       layerOrder: styling ? outfitGarmentIds(styling).filter(id => id !== styling.bottomId) : 'unspecified',
       pieces: pieces.map(garment => {

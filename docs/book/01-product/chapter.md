@@ -220,6 +220,31 @@ garment masks, but a model's palm changes colour. Which claim failed, and
 what evidence is missing?
 [Attempt first, then read the explanation.](#ch01-a02)
 
+## Named costumes require a smaller promise
+
+Cosplay adds four graphic shirts and one explicitly permitted green jogger,
+but not a new unrestricted shirt cross-product. Fantastic4 allows three
+white/grey inners and three neutral joggers; Classic one black inner and two
+green bottoms; Omniverse one black inner and three black/brown bottoms;
+Albedo five inners and four bottoms after the owner's charcoal-denim
+correction. The result is9+2+3+20=34 ordered sets, not every possible outfit
+containing those five garments. [S156]
+
+The four named cards share a family but not selector state. Changing
+Albedo's maroon inner must not silently change Classic to maroon. Each recipe
+therefore owns its legal inner/bottom values and always-untucked identity.
+Its photographic base fixes the multicolour graphic outer, recolouring only
+allowed visible sleeves and trousers. Floating flames and wrist devices
+express the requested character without becoming inventory, fit evidence
+or an assessment bonus. The owner's approval of the dark Omniverse image
+does not qualify its software integration.
+
+For a changed-condition retry, move Albedo's charcoal-denim default to
+Classic. The bottom is owned, yet Classic rejects it; moving its inner to
+charcoal also fails. See [the complete recipe and representation guide](../../COSPLAY.md)
+for the exact stable IDs and why the34 additions preserve all1545 old private
+keys rather than migrating their ratings.
+
 ## Answers and connections
 
 <a id="ch01-a01"></a>

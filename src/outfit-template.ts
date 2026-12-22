@@ -6,6 +6,7 @@ import './outfit-template.css';
 import { checkedColour, checkedPattern } from './checked-pattern';
 import shacketStyle from './shacket-style.json' with { type: 'json' };
 import sweatshirtStyle from './sweatshirt-style.json' with { type: 'json' };
+import { cosplayLookFor } from './cosplay-data';
 
 type PhotoBase = { family: string; photo: string; sha256: string; masks: { top?: string; outer?: string; bottom: string }; smoothHenleyTopMask?: string; limits: string };
 type PreparedBase = { pixels: ImageData; masks: { role: 'top' | 'outer' | 'bottom'; pixels: Uint8ClampedArray; reference: number }[] };
@@ -18,6 +19,15 @@ const srgb = (value: number): number => Math.round(255 * (value <= .0031308 ? 12
 export function photoTemplateFor(recipe: OutfitVariant): PhotoBase {
   const top = getGarment(recipe.garmentIds[0]);
   const bottom = getGarment(recipe.garmentIds[recipe.garmentIds.length - 1]);
+  const cosplay = recipe.garmentIds.length === 3 ? cosplayLookFor(recipe.garmentIds[1]) : undefined;
+  if (cosplay) {
+    if (recipe.hem !== 'untucked' || !cosplay.innerIds.includes(top.id) || !cosplay.bottomIds.includes(bottom.id)) {
+      throw new Error('Named cosplay previews require their allowed full sleeves and cargo bottoms, untucked only.');
+    }
+    const base = templates[`cosplay-${cosplay.id}`];
+    if (!base) throw new Error('No registered photographic base for this named cosplay.');
+    return base;
+  }
   if (top.model === 'sweatshirt') {
     if (!sweatshirtStyle.garmentIds.includes(top.id) || !sweatshirtStyle.bottomIds.includes(bottom.id)
       || recipe.hem !== 'untucked' || recipe.garmentIds.length !== 2) {

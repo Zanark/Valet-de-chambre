@@ -121,7 +121,7 @@ for (const garmentId of ['black-henley', 'maroon-henley', 'green-henley', 'white
     await page.locator('.panel-tabs [data-panel=preview]').click();
     await page.locator('#looks-garment').selectOption(garmentId);
     await expect(page.locator(`#selected-look [data-selected-piece="${garmentId}"]`)).toHaveCount(1);
-    await expect(page.locator('[data-garment-look]')).toHaveCount(wardrobeCounts.existingHenleyLooks);
+    await expect(page.locator('[data-garment-look]')).toHaveCount(wardrobeCounts.existingHenleyLooks + wardrobeCounts.cosplayInnerLooks(garmentId));
     await page.getByRole('button', { name: 'All outfits', exact: true }).click();
     await page.locator('#board-garment').selectOption('brown-waffle');
     await page.locator('#board-mode').selectOption('long');
@@ -130,7 +130,7 @@ for (const garmentId of ['black-henley', 'maroon-henley', 'green-henley', 'white
     await click(page, page.locator('#board-close'));
     await page.locator('#board-mode').selectOption('');
     await page.locator('#board-garment').selectOption(garmentId);
-    await expect(page.locator('#boards-count')).toContainText(`${wardrobeCounts.existingHenleyGroups} of ${wardrobeCounts.groups} combinations`);
+    await expect(page.locator('#boards-count')).toContainText(`${wardrobeCounts.existingHenleyGroups + wardrobeCounts.cosplayInnerLooks(garmentId)} of ${wardrobeCounts.groups} combinations`);
     await page.locator('#board-mode').selectOption('long');
     await expect(page.locator('#board-grid .board-card')).toHaveCount(wardrobeCounts.ordinaryBottoms);
     await expect(page.locator('#board-grid canvas')).toHaveCount(0);

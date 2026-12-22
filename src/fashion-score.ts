@@ -1,4 +1,4 @@
-import { getGarment, historicalGarments, outfitCombinations, outfitImage, outfitKey, outfitMode, outfitTuck, outfitUsesReference, shortSleeveColors, validOutfit, type Outfit, type ShortSleeveColor } from './wardrobe';
+import { getGarment, historicalGarments, isCosplayOutfit, outfitCombinations, outfitImage, outfitKey, outfitMode, outfitTuck, outfitUsesReference, shortSleeveColors, validOutfit, type Outfit, type ShortSleeveColor } from './wardrobe';
 import { currentReviewRows, reviewBottomNotes, reviewBottomOrder, scoreEdition, scoreReviewAdditions, scoreRubric } from './fashion-score-data';
 import { onboardedEntries } from './onboarded-garments.generated';
 import cargoDenim from './cargo-denim-style.json' with { type: 'json' };
@@ -37,6 +37,7 @@ export function fashionReview(outfit: Outfit) {
     : '';
   const denimCorrection = cargoDenim.ownerCorrectedIds.includes(outfit.bottomId)
     && authored?.version !== 'valet-fashion-v27-cargo-denim-correction'
+    && authored?.version !== 'valet-fashion-v30-cosplay'
     ? ' Owner correction, 22 December 2026: these bottoms are cargo jeans, not non-denim cargo trousers. Their existing component points and reasoning are the pre-correction snapshot, not recalibrated denim assessments. Older fabric wording is not the current garment fact; denim texture and drape require reassessment. Colour, utility-pocket identity and private ratings are retained; fibre, weight and personal fit remain unknown.'
     : '';
   return {
@@ -54,7 +55,7 @@ export function fashionReview(outfit: Outfit) {
       ? outer === 'light-olive'
         ? 'Scores the product-reference muted khaki-olive outer with crossed V stitching over white sleeves and the selected trousers. Olive ownership, calibrated cloth colour and actual fit are not confirmed; historical darker olive identities are unchanged.'
         : `Scores the illustrated ${outer} short sleeve${mode === 'layered' ? ' over the selected long sleeve' : ''}, not a confirmed owned garment identity. The separately owned charcoal half sleeve does not convert this historical reference selection into inventory or establish its actual construction.`
-      : `Scores the described owned ${outfit.outerId ? `smooth crew inner tucked beneath the ${outfit.outerId === 'navy-corduroy-shacket' ? 'open untucked corduroy shacket' : 'selected open untucked outer'} and trousers` : mode === 'hoodie' ? 'smooth oversized pullover hoodie and heavy-duty baggy cargo joggers, wide through the ankles with gathered cuffs, two stacked flap cargo pockets on one leg and one cargo pocket on the opposite leg (three total), plus ordinary hip pockets, without layers, denim or straight cargos' : mode === 'layered' ? 'inner, half-sleeve outer and trousers' : 'top and trousers'}${mode === 'short' ? ` with the half sleeve ${outfitTuck(outfit)}` : outfitTuck(outfit) === 'untucked' ? ' with a free untucked hem' : ''}, not personal fit, exact fabric, footwear, set lighting or the model.`) + cutCorrection + denimCorrection,
+      : `Scores the described owned ${isCosplayOutfit(outfit) ? 'named cosplay half-sleeve outer over its allowed full-sleeve inner and cargo bottoms' : outfit.outerId ? `smooth crew inner tucked beneath the ${outfit.outerId === 'navy-corduroy-shacket' ? 'open untucked corduroy shacket' : 'selected open untucked outer'} and trousers` : mode === 'hoodie' ? 'smooth oversized pullover hoodie and heavy-duty baggy cargo joggers, wide through the ankles with gathered cuffs, two stacked flap cargo pockets on one leg and one cargo pocket on the opposite leg (three total), plus ordinary hip pockets, without layers, denim or straight cargos' : mode === 'layered' ? 'inner, half-sleeve outer and trousers' : 'top and trousers'}${mode === 'short' ? ` with the half sleeve ${outfitTuck(outfit)}` : outfitTuck(outfit) === 'untucked' ? ' with a free untucked hem' : ''}, not personal fit, exact fabric, footwear, set lighting or the model.`) + cutCorrection + denimCorrection,
   };
 }
 

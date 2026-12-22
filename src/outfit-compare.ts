@@ -16,9 +16,9 @@ export class OutfitComparison {
       right: this.recipes.find(recipe => recipe.images && recipe.garmentIds.join('--') !== left.garmentIds.join('--'))!,
     };
     const combinations = outfitCatalogue().map(group => group.variants.find(recipe => recipe.images) ?? group.variants[0]);
-    const options = (['long', 'short', 'hoodie', 'sweatshirt', 'layered'] as const).map(mode =>
-      `<optgroup label="${mode === 'long' ? 'Full sleeves' : mode === 'short' ? 'Half sleeves' : mode === 'hoodie' ? 'Hoodies' : mode === 'sweatshirt' ? 'Sweatshirts' : 'Layered'}">${combinations.filter(recipe => recipe.mode === mode).map(recipe =>
-        `<option value="${recipe.key}">${recipe.garments.map(garment => garment.name).join(' + ')} / ${recipe.hem ?? 'layered'}</option>`).join('')}</optgroup>`).join('');
+    const options = (['long', 'short', 'hoodie', 'sweatshirt', 'layered', 'cosplay'] as const).map(mode =>
+      `<optgroup label="${mode === 'long' ? 'Full sleeves' : mode === 'short' ? 'Half sleeves' : mode === 'hoodie' ? 'Hoodies' : mode === 'sweatshirt' ? 'Sweatshirts' : mode === 'cosplay' ? 'Cosplay' : 'Layered'}">${combinations.filter(recipe => mode === 'cosplay' ? Boolean(recipe.cosplayId) : recipe.mode === mode && !recipe.cosplayId).map(recipe =>
+        `<option value="${recipe.key}">${recipe.name ? `${recipe.name} / ` : ''}${recipe.garments.map(garment => garment.name).join(' + ')} / ${recipe.hem ?? 'layered'}</option>`).join('')}</optgroup>`).join('');
     root.innerHTML = `<header class="compare-heading"><div><p class="eyebrow">TWO OUTFITS. ONE VIEW.</p><h2 id="compare-title">Make the <em>comparison.</em></h2></div>
       <div class="compare-toolbar"><label>Display<select id="compare-display"><option value="preview">Model photos and colour previews</option><option value="editorial">Model editorial when available</option><option value="board">Garment boards</option></select></label><button id="compare-swap" class="secondary-button">Swap sides</button></div>
       <details class="compare-notes"><summary>About comparison</summary><div><p>Choose each side independently. All ${combinations.length} garment combinations are available; tucked and untucked are variants, not separate outfits.</p>
@@ -87,7 +87,7 @@ export class OutfitComparison {
       ? outfitQuickLook(recipe)
       : outfitBoard(recipe, this.photoFor)}</div>`;
     this.root.querySelector<HTMLElement>(`#compare-${side}-copy`)!.innerHTML = `<p class="compare-kind">${editorial ? 'Model editorial / approximate fit' : model ? 'Recoloured model preview / approximate fabric and fit' : recipe.images ? 'Photographic garment board' : 'Garment board / model editorial not created'}</p>
-      <h4>${recipe.garments.map(garment => garment.name).join(' + ')}</h4>
+      <h4>${recipe.name ? `${recipe.name} / ` : ''}${recipe.garments.map(garment => garment.name).join(' + ')}</h4>
       <p>${recipe.hem === null ? 'Inner tucked / outer untucked' : recipe.hem === 'tucked' ? 'Tucked styling' : 'Untucked styling'}</p>`;
     renderOutfitTemplates(result);
   }

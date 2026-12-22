@@ -1,0 +1,131 @@
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { expect, test } from '@playwright/test';
+import cosplay from '../../src/cosplay-style.json' with { type: 'json' };
+import templates from '../../src/outfit-photo-templates.json' with { type: 'json' };
+import { bounds, click, enter, openOptions, openStyle } from './viewport-helpers';
+
+const bases: Record<string, { masks: { top?: string; bottom: string } }> = templates;
+
+for (const recipe of cosplay.looks) {
+  test(`${recipe.outerId} onboarding preserves every allowed layer, photographic graphic and exact named export`, async ({ page }) => {
+    test.setTimeout(90000);
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('./'); await enter(page);
+    const family = await openStyle(page, 'cosplay');
+    await expect(family.locator('.cosplay-choice')).toHaveCount(4);
+    await expect(family.locator('[data-gallery-tuck],[data-gallery-outer],[data-gallery-shirt]')).toHaveCount(0);
+    await expect(family.locator('summary img')).toHaveAttribute('src', /cosplay-classic-omnitrix\.webp\?v=/);
+    expect(await family.locator(`[data-cosplay-inner="${recipe.id}"] option`).evaluateAll(options => options.map(option => (option as HTMLOptionElement).value))).toEqual(recipe.innerIds);
+    expect(await family.locator(`[data-cosplay-bottom="${recipe.id}"] option`).evaluateAll(options => options.map(option => (option as HTMLOptionElement).value))).toEqual(recipe.bottomIds);
+    await mkdir('.local/garment-onboarding/cosplay/rendered', { recursive: true });
+    for (const topId of recipe.innerIds) for (const bottomId of recipe.bottomIds) {
+      await page.locator('.panel-tabs [data-panel=combinations]').click();
+      await openStyle(page, 'cosplay');
+      await family.locator(`[data-cosplay-inner="${recipe.id}"]`).selectOption(topId);
+      await family.locator(`[data-cosplay-bottom="${recipe.id}"]`).selectOption(bottomId);
+      const card = family.locator(`[data-style="${recipe.id}"]`);
+      const key = `${topId}--${bottomId}--outer-${recipe.outerId}`;
+      await expect(card).toHaveAttribute('data-outfit-key', key);
+      await click(page, card);
+      await page.locator('.panel-tabs [data-panel=preview]').click();
+      await expect(page.locator('#current-description')).toContainText('Untucked');
+      await expect(page.locator('#selected-look [data-selected-piece]')).toHaveCount(3);
+      const preview = page.locator('#look-photo [data-template-key]');
+      await expect(preview).toHaveAttribute('data-template-family', `cosplay-${recipe.id}`);
+      await expect(preview).toHaveAttribute('data-template-ready', 'true');
+      const audit = await preview.evaluate(async (element, maskPaths) => {
+        const output = element.querySelector('canvas')!;
+        const result = output.getContext('2d')!.getImageData(0, 0, 600, 800).data;
+        const decode = async (path: string) => {
+          const image = new Image(); image.src = new URL(path, location.href).href; await image.decode();
+          const canvas = document.createElement('canvas'); canvas.width = 600; canvas.height = 800;
+          canvas.getContext('2d')!.drawImage(image, 0, 0);
+          return canvas.getContext('2d')!.getImageData(0, 0, 600, 800).data;
+        };
+        const source = await decode(element.getAttribute('data-template-photo')!);
+        const masks = await Promise.all(maskPaths.map(decode));
+        let changed = 0, outsideChanged = 0;
+        for (let offset = 0; offset < result.length; offset += 4) {
+          const different = [0, 1, 2, 3].some(channel => result[offset + channel] !== source[offset + channel]);
+          if (different) { changed++; if (!masks.some(mask => mask[offset] > 0)) outsideChanged++; }
+        }
+        return { changed, outsideChanged, png: output.toDataURL('image/png').split(',')[1] };
+      }, Object.values(bases[`cosplay-${recipe.id}`].masks));
+      expect(audit.outsideChanged).toBe(0);
+      expect(audit.changed).toBeGreaterThan(20000);
+      await writeFile(`.local/garment-onboarding/cosplay/rendered/${key}.png`, Buffer.from(audit.png, 'base64'));
+    }
+    await page.getByRole('button', { name: 'Compare', exact: true }).click();
+    await expect(page.locator('#compare-left optgroup[label=Cosplay] option')).toHaveCount(34);
+    const boardKey = `${recipe.defaultInnerId}--${recipe.outerId}--${recipe.defaultBottomId}--untucked`;
+    await page.locator('#compare-left').selectOption(boardKey);
+    await expect(page.locator('#compare-left-copy h4')).toContainText(recipe.name);
+    await expect(page.locator('#compare-left-result [data-template-key]')).toHaveAttribute('data-template-ready', 'true');
+    await page.getByRole('button', { name: 'All outfits', exact: true }).click();
+    await page.locator('#board-mode').selectOption('cosplay');
+    await page.locator('#board-garment').selectOption(recipe.outerId);
+    await expect(page.locator('#boards-count')).toContainText(`${recipe.innerIds.length * recipe.bottomIds.length} of `);
+    await expect(page.locator('#board-grid canvas')).toHaveCount(0);
+    const board = page.locator(`[data-open-board="${boardKey}"]`);
+    const pages = await page.locator('#boards-page option').evaluateAll(options => options.map(option => (option as HTMLOptionElement).value));
+    for (const value of pages) {
+      await page.locator('#boards-page').selectOption(value);
+      if (await board.count()) break;
+    }
+    await click(page, board);
+    await expect(page.locator('#board-title')).toContainText(recipe.name);
+    await expect(page.locator('#board-detail [data-template-key]')).toHaveAttribute('data-template-ready', 'true');
+    await expect(page.locator('#board-detail .board-hem')).not.toContainText('Inner tucked');
+    const pending = page.waitForEvent('download');
+    await click(page, page.locator('#board-export'));
+    const request = JSON.parse(await readFile((await (await pending).path())!, 'utf8'));
+    expect(request.selection).toMatchObject({
+      garmentIds: [recipe.defaultInnerId, recipe.outerId, recipe.defaultBottomId],
+      requestedHem: 'untucked', layerOrder: [recipe.defaultInnerId, recipe.outerId],
+    });
+    expect(request.assessment.edition).toBe('valet-fashion-v30-cosplay');
+    expect(request.template.style).toBe(`cosplay-${recipe.id}`);
+    expect(request.imageGeneration).toMatchObject({ personalRating: null, eligible: false, automaticGeneration: false });
+    await click(page, page.locator('#board-close'));
+    await bounds(page);
+  });
+}
+
+test('green-cargo-joggers onboarding preserves phone Classic rating, Saved and the private handoff without admitting charcoal', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('./'); await enter(page);
+  const family = await openStyle(page, 'cosplay');
+  await click(page, family.locator('[data-style=ben-ten-classic]'));
+  await page.locator('.panel-tabs [data-panel=preview]').click();
+  await expect(page.locator('[data-selected-piece=green-cargo-joggers] img')).toHaveAttribute('src', /outlined\/green-cargo-joggers\.webp\?v=/);
+  await click(page, page.locator('#look-rating button.personal-rating'));
+  await page.locator('#personal-rating-dialog input[value="4"]').check();
+  await page.locator('#personal-rating-dialog').getByRole('button', { name: 'Save my rating', exact: true }).click();
+  await click(page, page.locator('#save-look'));
+  await page.reload(); await enter(page);
+  await page.locator('.panel-tabs [data-panel=preview]').click();
+  await expect(page.locator('#look-rating button.personal-rating')).toContainText('4/5');
+  await expect(page.locator('#look-photo [data-template-key]')).toHaveAttribute('data-template-ready', 'true');
+  await expect(page.locator('#combine-outer')).toHaveValue('ben-ten-classic-half-sleeve');
+  await page.locator('#combine-outer').selectOption('ben-ten-omniverse-half-sleeve');
+  await expect(page.locator('[data-selected-piece=brown-cargo-joggers]')).toBeVisible();
+  await page.locator('#combine-outer').selectOption('ben-ten-classic-half-sleeve');
+  await expect(page.locator('[data-selected-piece=green-cargo-joggers]')).toBeVisible();
+  await page.locator('#combine-outer').selectOption('');
+  await expect(page.locator('#selected-look [data-selected-piece]')).toHaveCount(2);
+  await expect(page.locator('[data-selected-piece=black-cargos]')).toBeVisible();
+  await page.locator('#combine-outer').selectOption('ben-ten-classic-half-sleeve');
+  await expect(page.locator('#look-rating button.personal-rating')).toContainText('4/5');
+  await openOptions(page); await page.locator('#export-data').click();
+  const pending = page.waitForEvent('download');
+  await page.locator('#download-preferences').click();
+  const handoff = JSON.parse(await readFile((await (await pending).path())!, 'utf8'));
+  expect(handoff.preferences.saved).toContainEqual(expect.objectContaining({
+    topId: 'black-henley', outerId: 'ben-ten-classic-half-sleeve', bottomId: 'green-cargo-joggers',
+  }));
+  expect(handoff.outfitChoices.filter((look: { outfit: { bottomId: string } }) => look.outfit.bottomId === 'green-cargo-joggers')).toHaveLength(1);
+  expect(handoff.imageCoverage.combinations.filter((look: { cosplayId: string | null }) => look.cosplayId)).toHaveLength(34);
+  await page.keyboard.press('Escape');
+  await bounds(page);
+});

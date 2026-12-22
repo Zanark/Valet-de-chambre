@@ -6,6 +6,8 @@ import hoodieStyle from './hoodie-style.json' with { type: 'json' };
 import checkedOvershirts from './checked-overshirts.json' with { type: 'json' };
 import cargoDenim from './cargo-denim-style.json' with { type: 'json' };
 import sweatshirtStyle from './sweatshirt-style.json' with { type: 'json' };
+import cosplayStyle from './cosplay-style.json' with { type: 'json' };
+import { cosplayGarmentIds, cosplayLookFor } from './cosplay-data';
 
 const coverTitles: Record<string, string> = publishedCoverTitles;
 const detailCorrections: Record<string, string> = garmentDetailCorrections;
@@ -20,7 +22,7 @@ export type Garment = {
   detail: string;
   size: string | null;
   model: 'long-sleeve' | 'short-sleeve' | 'hoodie' | 'sweatshirt' | 'jeans' | 'cargo' | 'cargo-jogger' | 'shacket';
-  texture?: 'waffle' | 'vertical-rib' | 'corduroy' | 'checks' | 'denim';
+  texture?: 'waffle' | 'vertical-rib' | 'horizontal-rib' | 'corduroy' | 'checks' | 'denim';
   neckline?: 'crew' | 'henley' | 'hooded' | 'spread';
 };
 
@@ -79,7 +81,7 @@ export const shortSleeveColors = [
   { id: 'cloud-white', name: 'Owned white waffle', color: '#f0efeb' },
   { id: 'warm-sand', name: 'Owned warm sand waffle', color: '#d9b58e' },
   { id: 'navy-blue', name: 'Owned smooth dusky blue', color: '#40536b' },
-  ...onboardedEntries.filter(entry => entry.garment.model === 'short-sleeve').map(({ garment }) => ({
+  ...onboardedEntries.filter(entry => entry.garment.model === 'short-sleeve' && !cosplayGarmentIds.has(entry.garment.id)).map(({ garment }) => ({
     id: `owned-${garment.id}` as const, name: garment.name, color: garment.color,
   })),
 ] as const;
@@ -231,9 +233,26 @@ export function shacketCombinations(): Outfit[] {
   }))));
 }
 
+export function cosplayCombinations(): Outfit[] {
+  return cosplayStyle.looks.flatMap(look => look.innerIds.flatMap(topId =>
+    look.bottomIds.map(bottomId => ({ topId, outerId: look.outerId, bottomId }))));
+}
+
+export function isCosplayOutfit(outfit: Outfit): boolean {
+  return cosplayLookFor(outfit.outerId) !== undefined;
+}
+
 export function validOutfit(value: unknown): value is Outfit {
   if (!value || typeof value !== 'object') return false;
   const outfit = value as Record<string, unknown>;
+  const cosplay = cosplayLookFor(outfit.outerId);
+  if (cosplay) {
+    return cosplay.innerIds.some(id => id === outfit.topId)
+      && cosplay.bottomIds.some(id => id === outfit.bottomId)
+      && outfit.layered === undefined && outfit.shortSleeveColor === undefined
+      && (outfit.tuck === undefined || outfit.tuck === 'untucked');
+  }
+  if (cosplayGarmentIds.has(String(outfit.topId)) || outfit.bottomId === cosplayStyle.greenJoggersId) return false;
   if (wardrobe.some(g => g.id === outfit.topId && g.model === 'sweatshirt')) {
     return sweatshirtTops().some(top => top.id === outfit.topId)
       && sweatshirtBottoms().some(bottom => bottom.id === outfit.bottomId)
@@ -290,6 +309,7 @@ export function outfitUsesReference(outfit: Outfit): boolean {
 }
 
 export function outfitOuter(outfit: Outfit): Garment | undefined {
+  if (isCosplayOutfit(outfit)) return getGarment(outfit.outerId!);
   if (outfit.outerId !== undefined) return shacketOuters().find(outer => outer.id === outfit.outerId);
   if (outfitMode(outfit) !== 'layered') return undefined;
   const color = outfit.shortSleeveColor ?? 'charcoal';
@@ -308,6 +328,7 @@ export function outfitGarmentIds(outfit: Outfit): string[] {
 }
 
 export function outfitTuck(outfit: Outfit): 'tucked' | 'untucked' | null {
+  if (isCosplayOutfit(outfit)) return 'untucked';
   if (outfitUsesReference(outfit) || outfitMode(outfit) === 'layered') return null;
   if (outfitMode(outfit) === 'hoodie' || outfitMode(outfit) === 'sweatshirt') return 'untucked';
   return outfitMode(outfit) === 'short'
@@ -330,7 +351,8 @@ export function outfitLabel(outfit: Outfit): string {
     : 'Short sleeve (historical unowned styling reference)');
   return [outfit.topId === shortSleeveReference.id ? short : getGarment(outfit.topId).name,
     ...(outfitMode(outfit) === 'layered' ? [short] : []), getGarment(outfit.bottomId).name,
-    ...(outfit.outerId ? ['Inner tucked / outer open, untucked'] : outfitTuck(outfit) === 'untucked' ? ['Untucked'] : outfit.tuck === 'tucked' ? ['Tucked'] : [])].join(' + ');
+    ...(isCosplayOutfit(outfit) ? ['Full-sleeve inner / half-sleeve outer, untucked']
+      : outfit.outerId ? ['Inner tucked / outer open, untucked'] : outfitTuck(outfit) === 'untucked' ? ['Untucked'] : outfit.tuck === 'tucked' ? ['Tucked'] : [])].join(' + ');
 }
 
 export function outfitImage(outfit: Outfit): string {
@@ -375,7 +397,7 @@ export function outfitCombinations(): Outfit[] {
     ...wardrobe.filter(g => g.model === 'long-sleeve').map(top => ({
       topId: top.id, bottomId: bottom.id, tuck: 'untucked' as const,
     })),
-    ...wardrobe.filter(g => g.model === 'short-sleeve').flatMap(top => [
+    ...wardrobe.filter(g => g.model === 'short-sleeve' && !cosplayGarmentIds.has(g.id)).flatMap(top => [
       { topId: top.id, bottomId: bottom.id },
       { topId: top.id, bottomId: bottom.id, tuck: 'tucked' as const },
     ]),
@@ -386,14 +408,14 @@ export function outfitCombinations(): Outfit[] {
     ...wardrobe.filter(g => g.model === 'long-sleeve').map(top => ({
       topId: top.id, bottomId: bottom.id, layered: true as const, shortSleeveColor: 'navy-blue' as const,
     })),
-    ...onboardedEntries.filter(entry => entry.garment.model === 'short-sleeve').flatMap(({ garment }) =>
+    ...onboardedEntries.filter(entry => entry.garment.model === 'short-sleeve' && !cosplayGarmentIds.has(entry.garment.id)).flatMap(({ garment }) =>
       wardrobe.filter(g => g.model === 'long-sleeve').map(top => ({
         topId: top.id, bottomId: bottom.id, layered: true as const, shortSleeveColor: `owned-${garment.id}` as const,
       }))),
     { topId: shortSleeveReference.id, bottomId: bottom.id, layered: false },
     { topId: 'white-tee', bottomId: bottom.id, layered: true, shortSleeveColor: 'light-olive' },
     ...(bottom.model === 'jeans' || bottom.id === cargoDenim.id ? [{ topId: 'lilac-tee', bottomId: bottom.id, layered: true as const, shortSleeveColor: 'cloud-white' as const }] : []),
-  ]), ...shacketCombinations(), ...hoodieCombinations(), ...sweatshirtCombinations()].filter(look => look.bottomId !== cargoDenim.id || validOutfit(look));
+  ]), ...shacketCombinations(), ...hoodieCombinations(), ...sweatshirtCombinations(), ...cosplayCombinations()].filter(look => look.bottomId !== cargoDenim.id || validOutfit(look));
 }
 
 export function recommendations(mood: Mood = 'all', locked?: { category: Category; id: string }): Recommendation[] {

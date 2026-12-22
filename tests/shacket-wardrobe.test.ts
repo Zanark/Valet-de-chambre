@@ -73,7 +73,7 @@ describe('owned full-sleeve outerwear domain', () => {
       ...wardrobe.filter(garment => garment.id === 'indigo-cargo-jeans').map(garment => garment.id)]);
     expect(shacketCombinations()).toHaveLength(shacketOuters().length * shacketInners().length * shacketBottoms().length);
     expect(shacketCombinations().every(validOutfit)).toBe(true);
-    expect(outfitCombinations().filter(outfit => outfit.outerId)).toEqual(shacketCombinations());
+    expect(outfitCombinations().filter(outfit => shacketOuters().some(outer => outer.id === outfit.outerId))).toEqual(shacketCombinations());
     for (const topId of ['brown-waffle', 'black-henley', 'grey-ribbed', 'white-half-sleeve', 'unowned-yellow-tee', look.outerId!]) {
       expect(validOutfit({ ...look, topId })).toBe(false);
     }
@@ -129,7 +129,7 @@ describe('owned full-sleeve outerwear domain', () => {
     expect(outfitBoard(recipe, id => id === look.outerId ? 'data:image/jpeg;base64,AAAA' : undefined))
       .toContain('Inner tucked / outer open, untucked');
     const coverage = outfitImageCoverage();
-    expect(coverage.combinations.filter(candidate => candidate.outerId))
+    expect(coverage.combinations.filter(candidate => shacketOuters().some(outer => outer.id === candidate.outerId)))
       .toHaveLength(shacketOuters().length * shacketInners().length * shacketBottoms().length);
     expect(coverage.inventory.garments).toBe(wardrobeCounts.garments);
     expect(coverage.summary).toMatchObject({

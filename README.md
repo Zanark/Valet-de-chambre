@@ -1,5 +1,6 @@
 [![VALET de CHAMBRE: the fresh dark desktop entrance, with its sharp magazine and blurred surround.](docs/assets/readme/01-cover.webp?v=dark-20261222)](https://zanark.github.io/Valet-de-chambre/)
-[![Fresh dark Collection: 42 owned garments, garment-only cards and independent outfit assessments.](docs/assets/readme/02-collection.webp?v=dark-20261222)](https://zanark.github.io/Valet-de-chambre/)
+[![Earlier dark Collection capture with42 garments. Current inventory now has53, retaining garment-only cards and independent outfit assessments.](docs/assets/readme/02-collection.webp?v=dark-20261222)](https://zanark.github.io/Valet-de-chambre/)
 [![Fresh dark Styles gallery: six directions, including Autumn shacket and Hoodie Fever, with exact variants inside.](docs/assets/readme/03-lookbook.webp?v=dark-20261222)](https://zanark.github.io/Valet-de-chambre/)
 [![Fresh dark shirt and hem variants, plus photographic All outfits garment arrangements.](docs/assets/readme/04-rituals.webp?v=dark-20261222)](https://zanark.github.io/Valet-de-chambre/)
 [![Fresh dark automatic-tools workspace and phone preview: open the guide, engineering book and development diary.](docs/assets/readme/05-atelier.webp?v=dark-20261222)](docs/README.md)
+[![Cosplay: Fantastic4, Classic, Omniverse and Albedo. Documentation montage of four reusable style photographs, not a UI capture or34 dedicated outfit editorials. Open the exact34-set rules and image limitations.](docs/assets/readme/06-cosplay.webp)](docs/COSPLAY.md)
