@@ -415,6 +415,17 @@
       "sourceSHA256": "3e3225fc01a868f924cbb66c89f4e1a8c22c2fb8f3f1c3925a2bd8da226fe8ef",
       "method": "New reference-conditioned generated garment-only product using only a garment-detail closeup for twill and stitching; full construction follows supplied listing views. Native transparent master SHA256 d2bd56bec2b53b6112057f23998763430703f73eab28a02ca8a81740d91a7dd5. Contained without stretching on600x800. One chest/opposite-lower patch pocket with a small stitched slit, spread collar, full cuffs and curved hem. No person, private photo, commercial-model crop, brand or accessory. Approximation, not a photograph of the actual owned garment.",
       "onboardingRequest": "onboarding/requests/blue-denim-shacket/manifest.json"
+    },
+    {
+      "id": "indigo-cargo-jeans",
+      "path": "indigo-cargo-jeans.webp",
+      "sha256": "95c23311067a1aa45ff0514325290a8348d43a8a254e88f950e7dc9ba19cd5d3",
+      "width": 600,
+      "height": 800,
+      "source": "../transparent/indigo-cargo-jeans.webp",
+      "sourceSHA256": "69a0256ef307257f075ab2854024de37d808b7a75560cee61b0d9aa988a74775",
+      "method": "New reference-conditioned garment-only generation using a garment-only fabric/seam crop. Native1024x1536 RGBA masterSHA256 99cee1c00a7918d7274dcbbefd174c439f08f92b8db6a5fb466ff8cbf3c39c11. Normalize source alpha endpoint254 to255, contain without stretch on600x800. Front construction approximates supplied views, no commercial-model crop/person/accessories. Actual back pockets remain descriptive metadata, not visible in this front view.",
+      "onboardingRequest": "onboarding/requests/indigo-cargo-jeans/manifest.json"
     }
   ],
   "review": {

@@ -14354,5 +14354,4620 @@ export const onboardedEntries: OnboardedEntry[] = [
         }
       }
     }
+  },
+  {
+    "garment": {
+      "id": "indigo-cargo-jeans",
+      "name": "Dark indigo cargo jeans",
+      "category": "bottom",
+      "model": "cargo",
+      "texture": "denim",
+      "color": "#202c40",
+      "family": "denim",
+      "size": null,
+      "detail": "Dark indigo denim-look cargo jeans. Pictured relaxed wide straight legs with open, uncuffed hems; actual personal fit unknown. Large slant-entry front patch hip pockets, one buttoned envelope-flap cargo pocket on each outer thigh, two back patch pockets, belt loops, buttoned waistband and visible fly seam and contrast gold-brown double stitching. No stacked pockets, elastic jogger cuffs or tactical straps. Size, fibre composition, actual weight, stretch and feel unknown. Generated garment-only reference is approximate, not an actual garment photograph."
+    },
+    "compositions": {
+      "charcoal-tee--indigo-cargo-jeans": {
+        "recommendation": {
+          "title": "Indigo cargo study / charcoal tee / tucked",
+          "mood": "everyday",
+          "score": 0,
+          "status": "held",
+          "reason": "Charcoal and indigo make a subdued dark field; the pale seams are the useful separator, not a bright centre. Tucking reveals the waist and large front patch pockets but may add bulk; a free hem conceals some hip detail and its actual length remains unknown. Held outside the old curated order; personal ratings remain independent.",
+          "principle": "A dark indigo utility base needs a deliberate upper hierarchy",
+          "focalPoint": "The upper colour field against stitched cargo denim"
+        },
+        "assessment": {
+          "points": [
+            22,
+            12,
+            16,
+            10,
+            10
+          ],
+          "note": "Charcoal and indigo make a subdued dark field; the pale seams are the useful separator, not a bright centre. Tucking reveals the waist and large front patch pockets but may add bulk; a free hem conceals some hip detail and its actual length remains unknown. One flap cargo pocket per thigh and the large front patch pockets supply geometry; fibre, weight, stretch and actual personal fit are unknown. Shoes, accessories, model and background earn no points.",
+          "version": "valet-fashion-v24-indigo-cargo-denim",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Individual metadata-led editorial judgments against six supplied commercial views. Dark indigo, gold-brown double stitching, two large hip patch pockets, one flap cargo pocket per thigh and two back patches. Pictured relaxed-wide straight legs/open hems, not measured personal fit; fibre, size and feel unknown. Exact existing owned tops/outers only, both standalone hems and supported layers. Reused photo bases retain original trousers/fabric/pocket geometry with visible warning; separate generated product is an approximation. No new personal stars/dedicated editorials; all held at curation rank0."
+        }
+      },
+      "charcoal-tee--indigo-cargo-jeans--untucked": {
+        "recommendation": {
+          "title": "Indigo cargo study / charcoal tee / untucked",
+          "mood": "everyday",
+          "score": 0,
+          "status": "held",
+          "reason": "Charcoal and indigo make a subdued dark field; the pale seams are the useful separator, not a bright centre. The free hem balances the relaxed-wide leg, but may cover the large hip pockets; actual top length and personal proportions remain unknown. Held outside the old curated order; personal ratings remain independent.",
+          "principle": "A dark indigo utility base needs a deliberate upper hierarchy",
+          "focalPoint": "The upper colour field against stitched cargo denim"
+        },
+        "assessment": {
+          "points": [
+            22,
+            12,
+            17,
+            10,
+            11
+          ],
+          "note": "Charcoal and indigo make a subdued dark field; the pale seams are the useful separator, not a bright centre. The free hem balances the relaxed-wide leg, but may cover the large hip pockets; actual top length and personal proportions remain unknown. One flap cargo pocket per thigh and the large front patch pockets supply geometry; fibre, weight, stretch and actual personal fit are unknown. Shoes, accessories, model and background earn no points.",
+          "version": "valet-fashion-v24-indigo-cargo-denim",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Individual metadata-led editorial judgments against six supplied commercial views. Dark indigo, gold-brown double stitching, two large hip patch pockets, one flap cargo pocket per thigh and two back patches. Pictured relaxed-wide straight legs/open hems, not measured personal fit; fibre, size and feel unknown. Exact existing owned tops/outers only, both standalone hems and supported layers. Reused photo bases retain original trousers/fabric/pocket geometry with visible warning; separate generated product is an approximation. No new personal stars/dedicated editorials; all held at curation rank0."
+        }
+      },
+      "charcoal-tee--indigo-cargo-jeans--reference": {
+        "recommendation": {
+          "title": "Indigo cargo study / charcoal tee / charcoal half sleeve / layered",
+          "mood": "everyday",
+          "score": 0,
+          "status": "held",
+          "reason": "Charcoal and indigo make a subdued dark field; the pale seams are the useful separator, not a bright centre. The charcoal waffle torso partly conceals the inner; exposed sleeves must supply the contrast and actual oversized-layer clearance remains unknown. Held outside the old curated order; personal ratings remain independent.",
+          "principle": "A dark indigo utility base needs a deliberate upper hierarchy",
+          "focalPoint": "The upper colour field against stitched cargo denim"
+        },
+        "assessment": {
+          "points": [
+            22,
+            12,
+            15,
+            10,
+            11
+          ],
+          "note": "Charcoal and indigo make a subdued dark field; the pale seams are the useful separator, not a bright centre. The charcoal waffle torso partly conceals the inner; exposed sleeves must supply the contrast and actual oversized-layer clearance remains unknown. One flap cargo pocket per thigh and the large front patch pockets supply geometry; fibre, weight, stretch and actual personal fit are unknown. Shoes, accessories, model and background earn no points.",
+          "version": "valet-fashion-v24-indigo-cargo-denim",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Individual metadata-led editorial judgments against six supplied commercial views. Dark indigo, gold-brown double stitching, two large hip patch pockets, one flap cargo pocket per thigh and two back patches. Pictured relaxed-wide straight legs/open hems, not measured personal fit; fibre, size and feel unknown. Exact existing owned tops/outers only, both standalone hems and supported layers. Reused photo bases retain original trousers/fabric/pocket geometry with visible warning; separate generated product is an approximation. No new personal stars/dedicated editorials; all held at curation rank0."
+        }
+      },
+      "charcoal-tee--indigo-cargo-jeans--charcoal": {
+        "recommendation": {
+          "title": "Indigo cargo study / charcoal tee / charcoal half sleeve / layered",
+          "mood": "everyday",
+          "score": 0,
+          "status": "held",
+          "reason": "Charcoal and indigo make a subdued dark field; the pale seams are the useful separator, not a bright centre. The charcoal waffle torso partly conceals the inner; exposed sleeves must supply the contrast and actual oversized-layer clearance remains unknown. Held outside the old curated order; personal ratings remain independent.",
+          "principle": "A dark indigo utility base needs a deliberate upper hierarchy",
+          "focalPoint": "The upper colour field against stitched cargo denim"
+        },
+        "assessment": {
+          "points": [
+            22,
+            12,
+            15,
+            10,
+            11
+          ],
+          "note": "Charcoal and indigo make a subdued dark field; the pale seams are the useful separator, not a bright centre. The charcoal waffle torso partly conceals the inner; exposed sleeves must supply the contrast and actual oversized-layer clearance remains unknown. One flap cargo pocket per thigh and the large front patch pockets supply geometry; fibre, weight, stretch and actual personal fit are unknown. Shoes, accessories, model and background earn no points.",
+          "version": "valet-fashion-v24-indigo-cargo-denim",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Individual metadata-led editorial judgments against six supplied commercial views. Dark indigo, gold-brown double stitching, two large hip patch pockets, one flap cargo pocket per thigh and two back patches. Pictured relaxed-wide straight legs/open hems, not measured personal fit; fibre, size and feel unknown. Exact existing owned tops/outers only, both standalone hems and supported layers. Reused photo bases retain original trousers/fabric/pocket geometry with visible warning; separate generated product is an approximation. No new personal stars/dedicated editorials; all held at curation rank0."
+        }
+      },
+      "charcoal-tee--indigo-cargo-jeans--warm-sand": {
+        "recommendation": {
+          "title": "Indigo cargo study / charcoal tee / sand half sleeve / layered",
+          "mood": "everyday",
+          "score": 0,
+          "status": "held",
+          "reason": "Charcoal and indigo make a subdued dark field; the pale seams are the useful separator, not a bright centre. The warm sand waffle torso becomes the main light/warm block; indigo anchors it, but a second warm centre can dilute the sleeve boundary. Held outside the old curated order; personal ratings remain independent.",
+          "principle": "A dark indigo utility base needs a deliberate upper hierarchy",
+          "focalPoint": "The upper colour field against stitched cargo denim"
+        },
+        "assessment": {
+          "points": [
+            26,
+            17,
+            16,
+            12,
+            13
+          ],
+          "note": "Charcoal and indigo make a subdued dark field; the pale seams are the useful separator, not a bright centre. The warm sand waffle torso becomes the main light/warm block; indigo anchors it, but a second warm centre can dilute the sleeve boundary. One flap cargo pocket per thigh and the large front patch pockets supply geometry; fibre, weight, stretch and actual personal fit are unknown. Shoes, accessories, model and background earn no points.",
+          "version": "valet-fashion-v24-indigo-cargo-denim",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Individual metadata-led editorial judgments against six supplied commercial views. Dark indigo, gold-brown double stitching, two large hip patch pockets, one flap cargo pocket per thigh and two back patches. Pictured relaxed-wide straight legs/open hems, not measured personal fit; fibre, size and feel unknown. Exact existing owned tops/outers only, both standalone hems and supported layers. Reused photo bases retain original trousers/fabric/pocket geometry with visible warning; separate generated product is an approximation. No new personal stars/dedicated editorials; all held at curation rank0."
+        }
+      },
+      "charcoal-tee--indigo-cargo-jeans--navy-blue": {
+        "recommendation": {
+          "title": "Indigo cargo study / charcoal tee / navy half sleeve / layered",
+          "mood": "everyday",
+          "score": 0,
+          "status": "held",
+          "reason": "Charcoal and indigo make a subdued dark field; the pale seams are the useful separator, not a bright centre. The smooth dusky-blue torso makes a muted blue-on-indigo study; it needs the exposed sleeves to avoid a single dark blue mass. Held outside the old curated order; personal ratings remain independent.",
+          "principle": "A dark indigo utility base needs a deliberate upper hierarchy",
+          "focalPoint": "The upper colour field against stitched cargo denim"
+        },
+        "assessment": {
+          "points": [
+            22,
+            12,
+            16,
+            11,
+            11
+          ],
+          "note": "Charcoal and indigo make a subdued dark field; the pale seams are the useful separator, not a bright centre. The smooth dusky-blue torso makes a muted blue-on-indigo study; it needs the exposed sleeves to avoid a single dark blue mass. One flap cargo pocket per thigh and the large front patch pockets supply geometry; fibre, weight, stretch and actual personal fit are unknown. Shoes, accessories, model and background earn no points.",
+          "version": "valet-fashion-v24-indigo-cargo-denim",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Individual metadata-led editorial judgments against six supplied commercial views. Dark indigo, gold-brown double stitching, two large hip patch pockets, one flap cargo pocket per thigh and two back patches. Pictured relaxed-wide straight legs/open hems, not measured personal fit; fibre, size and feel unknown. Exact existing owned tops/outers only, both standalone hems and supported layers. Reused photo bases retain original trousers/fabric/pocket geometry with visible warning; separate generated product is an approximation. No new personal stars/dedicated editorials; all held at curation rank0."
+        }
+      },
+      "charcoal-tee--indigo-cargo-jeans--owned-deep-black-oversized-tee": {
+        "recommendation": {
+          "title": "Indigo cargo study / charcoal tee / deep black oversized tee / layered",
+          "mood": "everyday",
+          "score": 0,
+          "status": "held",
+          "reason": "Charcoal and indigo make a subdued dark field; the pale seams are the useful separator, not a bright centre. The black waffle torso grounds the utility direction; the sleeve boundary and waffle grain carry more interest than the close black/indigo values. Held outside the old curated order; personal ratings remain independent.",
+          "principle": "A dark indigo utility base needs a deliberate upper hierarchy",
+          "focalPoint": "The upper colour field against stitched cargo denim"
+        },
+        "assessment": {
+          "points": [
+            23,
+            14,
+            16,
+            11,
+            12
+          ],
+          "note": "Charcoal and indigo make a subdued dark field; the pale seams are the useful separator, not a bright centre. The black waffle torso grounds the utility direction; the sleeve boundary and waffle grain carry more interest than the close black/indigo values. One flap cargo pocket per thigh and the large front patch pockets supply geometry; fibre, weight, stretch and actual personal fit are unknown. Shoes, accessories, model and background earn no points.",
+          "version": "valet-fashion-v24-indigo-cargo-denim",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Individual metadata-led editorial judgments against six supplied commercial views. Dark indigo, gold-brown double stitching, two large hip patch pockets, one flap cargo pocket per thigh and two back patches. Pictured relaxed-wide straight legs/open hems, not measured personal fit; fibre, size and feel unknown. Exact existing owned tops/outers only, both standalone hems and supported layers. Reused photo bases retain original trousers/fabric/pocket geometry with visible warning; separate generated product is an approximation. No new personal stars/dedicated editorials; all held at curation rank0."
+        }
+      },
+      "charcoal-tee--indigo-cargo-jeans--owned-maroon-oversized-tee": {
+        "recommendation": {
+          "title": "Indigo cargo study / charcoal tee / maroon oversized tee / layered",
+          "mood": "everyday",
+          "score": 0,
+          "status": "held",
+          "reason": "Charcoal and indigo make a subdued dark field; the pale seams are the useful separator, not a bright centre. The smooth wine torso is the warm focal block; indigo stays quiet, but another saturated inner can compete at the sleeves. Held outside the old curated order; personal ratings remain independent.",
+          "principle": "A dark indigo utility base needs a deliberate upper hierarchy",
+          "focalPoint": "The upper colour field against stitched cargo denim"
+        },
+        "assessment": {
+          "points": [
+            25,
+            15,
+            16,
+            11,
+            12
+          ],
+          "note": "Charcoal and indigo make a subdued dark field; the pale seams are the useful separator, not a bright centre. The smooth wine torso is the warm focal block; indigo stays quiet, but another saturated inner can compete at the sleeves. One flap cargo pocket per thigh and the large front patch pockets supply geometry; fibre, weight, stretch and actual personal fit are unknown. Shoes, accessories, model and background earn no points.",
+          "version": "valet-fashion-v24-indigo-cargo-denim",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Individual metadata-led editorial judgments against six supplied commercial views. Dark indigo, gold-brown double stitching, two large hip patch pockets, one flap cargo pocket per thigh and two back patches. Pictured relaxed-wide straight legs/open hems, not measured personal fit; fibre, size and feel unknown. Exact existing owned tops/outers only, both standalone hems and supported layers. Reused photo bases retain original trousers/fabric/pocket geometry with visible warning; separate generated product is an approximation. No new personal stars/dedicated editorials; all held at curation rank0."
+        }
+      },
+      "white-tee--indigo-cargo-jeans": {
+        "recommendation": {
+          "title": "Indigo cargo study / white tee / tucked",
+          "mood": "everyday",
+          "score": 0,
+          "status": "held",
+          "reason": "Cloud white gives the deep indigo and stitched pockets a clear pale focal counterweight. Tucking reveals the waist and large front patch pockets but may add bulk; a free hem conceals some hip detail and its actual length remains unknown. Held outside the old curated order; personal ratings remain independent.",
+          "principle": "A dark indigo utility base needs a deliberate upper hierarchy",
+          "focalPoint": "The upper colour field against stitched cargo denim"
+        },
+        "assessment": {
+          "points": [
+            29,
+            19,
+            17,
+            13,
+            14
+          ],
+          "note": "Cloud white gives the deep indigo and stitched pockets a clear pale focal counterweight. Tucking reveals the waist and large front patch pockets but may add bulk; a free hem conceals some hip detail and its actual length remains unknown. One flap cargo pocket per thigh and the large front patch pockets supply geometry; fibre, weight, stretch and actual personal fit are unknown. Shoes, accessories, model and background earn no points.",
+          "version": "valet-fashion-v24-indigo-cargo-denim",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Individual metadata-led editorial judgments against six supplied commercial views. Dark indigo, gold-brown double stitching, two large hip patch pockets, one flap cargo pocket per thigh and two back patches. Pictured relaxed-wide straight legs/open hems, not measured personal fit; fibre, size and feel unknown. Exact existing owned tops/outers only, both standalone hems and supported layers. Reused photo bases retain original trousers/fabric/pocket geometry with visible warning; separate generated product is an approximation. No new personal stars/dedicated editorials; all held at curation rank0."
+        }
+      },
+      "white-tee--indigo-cargo-jeans--untucked": {
+        "recommendation": {
+          "title": "Indigo cargo study / white tee / untucked",
+          "mood": "everyday",
+          "score": 0,
+          "status": "held",
+          "reason": "Cloud white gives the deep indigo and stitched pockets a clear pale focal counterweight. The free hem balances the relaxed-wide leg, but may cover the large hip pockets; actual top length and personal proportions remain unknown. Held outside the old curated order; personal ratings remain independent.",
+          "principle": "A dark indigo utility base needs a deliberate upper hierarchy",
+          "focalPoint": "The upper colour field against stitched cargo denim"
+        },
+        "assessment": {
+          "points": [
+            28,
+            18,
+            18,
+            13,
+            14
+          ],
+          "note": "Cloud white gives the deep indigo and stitched pockets a clear pale focal counterweight. The free hem balances the relaxed-wide leg, but may cover the large hip pockets; actual top length and personal proportions remain unknown. One flap cargo pocket per thigh and the large front patch pockets supply geometry; fibre, weight, stretch and actual personal fit are unknown. Shoes, accessories, model and background earn no points.",
+          "version": "valet-fashion-v24-indigo-cargo-denim",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Individual metadata-led editorial judgments against six supplied commercial views. Dark indigo, gold-brown double stitching, two large hip patch pockets, one flap cargo pocket per thigh and two back patches. Pictured relaxed-wide straight legs/open hems, not measured personal fit; fibre, size and feel unknown. Exact existing owned tops/outers only, both standalone hems and supported layers. Reused photo bases retain original trousers/fabric/pocket geometry with visible warning; separate generated product is an approximation. No new personal stars/dedicated editorials; all held at curation rank0."
+        }
+      },
+      "white-tee--indigo-cargo-jeans--reference": {
+        "recommendation": {
+          "title": "Indigo cargo study / white tee / charcoal half sleeve / layered",
+          "mood": "everyday",
+          "score": 0,
+          "status": "held",
+          "reason": "Cloud white gives the deep indigo and stitched pockets a clear pale focal counterweight. The charcoal waffle torso partly conceals the inner; exposed sleeves must supply the contrast and actual oversized-layer clearance remains unknown. Held outside the old curated order; personal ratings remain independent.",
+          "principle": "A dark indigo utility base needs a deliberate upper hierarchy",
+          "focalPoint": "The upper colour field against stitched cargo denim"
+        },
+        "assessment": {
+          "points": [
+            28,
+            18,
+            16,
+            12,
+            14
+          ],
+          "note": "Cloud white gives the deep indigo and stitched pockets a clear pale focal counterweight. The charcoal waffle torso partly conceals the inner; exposed sleeves must supply the contrast and actual oversized-layer clearance remains unknown. One flap cargo pocket per thigh and the large front patch pockets supply geometry; fibre, weight, stretch and actual personal fit are unknown. Shoes, accessories, model and background earn no points.",
+          "version": "valet-fashion-v24-indigo-cargo-denim",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Individual metadata-led editorial judgments against six supplied commercial views. Dark indigo, gold-brown double stitching, two large hip patch pockets, one flap cargo pocket per thigh and two back patches. Pictured relaxed-wide straight legs/open hems, not measured personal fit; fibre, size and feel unknown. Exact existing owned tops/outers only, both standalone hems and supported layers. Reused photo bases retain original trousers/fabric/pocket geometry with visible warning; separate generated product is an approximation. No new personal stars/dedicated editorials; all held at curation rank0."
+        }
+      },
+      "white-tee--indigo-cargo-jeans--charcoal": {
+        "recommendation": {
+          "title": "Indigo cargo study / white tee / charcoal half sleeve / layered",
+          "mood": "everyday",
+          "score": 0,
+          "status": "held",
+          "reason": "Cloud white gives the deep indigo and stitched pockets a clear pale focal counterweight. The charcoal waffle torso partly conceals the inner; exposed sleeves must supply the contrast and actual oversized-layer clearance remains unknown. Held outside the old curated order; personal ratings remain independent.",
+          "principle": "A dark indigo utility base needs a deliberate upper hierarchy",
+          "focalPoint": "The upper colour field against stitched cargo denim"
+        },
+        "assessment": {
+          "points": [
+            28,
+            18,
+            16,
+            12,
+            14
+          ],
+          "note": "Cloud white gives the deep indigo and stitched pockets a clear pale focal counterweight. The charcoal waffle torso partly conceals the inner; exposed sleeves must supply the contrast and actual oversized-layer clearance remains unknown. One flap cargo pocket per thigh and the large front patch pockets supply geometry; fibre, weight, stretch and actual personal fit are unknown. Shoes, accessories, model and background earn no points.",
+          "version": "valet-fashion-v24-indigo-cargo-denim",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Individual metadata-led editorial judgments against six supplied commercial views. Dark indigo, gold-brown double stitching, two large hip patch pockets, one flap cargo pocket per thigh and two back patches. Pictured relaxed-wide straight legs/open hems, not measured personal fit; fibre, size and feel unknown. Exact existing owned tops/outers only, both standalone hems and supported layers. Reused photo bases retain original trousers/fabric/pocket geometry with visible warning; separate generated product is an approximation. No new personal stars/dedicated editorials; all held at curation rank0."
+        }
+      },
+      "white-tee--indigo-cargo-jeans--light-olive": {
+        "recommendation": {
+          "title": "Indigo cargo study / white tee / olive half sleeve / layered",
+          "mood": "everyday",
+          "score": 0,
+          "status": "held",
+          "reason": "Khaki waffle over white sleeves supplies a clear warm torso/light sleeve/dark indigo sequence. Utility seams reinforce the workwear direction; actual oversized layer clearance remains unknown. Held outside the old curated order; personal ratings remain independent.",
+          "principle": "A dark indigo utility base needs a deliberate upper hierarchy",
+          "focalPoint": "The upper colour field against stitched cargo denim"
+        },
+        "assessment": {
+          "points": [
+            28,
+            18,
+            16,
+            12,
+            14
+          ],
+          "note": "Khaki waffle over white sleeves supplies a clear warm torso/light sleeve/dark indigo sequence. Utility seams reinforce the workwear direction; actual oversized layer clearance remains unknown. One flap cargo pocket per thigh and the large front patch pockets supply geometry; fibre, weight, stretch and actual personal fit are unknown. Shoes, accessories, model and background earn no points.",
+          "version": "valet-fashion-v24-indigo-cargo-denim",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Individual metadata-led editorial judgments against six supplied commercial views. Dark indigo, gold-brown double stitching, two large hip patch pockets, one flap cargo pocket per thigh and two back patches. Pictured relaxed-wide straight legs/open hems, not measured personal fit; fibre, size and feel unknown. Exact existing owned tops/outers only, both standalone hems and supported layers. Reused photo bases retain original trousers/fabric/pocket geometry with visible warning; separate generated product is an approximation. No new personal stars/dedicated editorials; all held at curation rank0."
+        }
+      },
+      "white-tee--indigo-cargo-jeans--warm-sand": {
+        "recommendation": {
+          "title": "Indigo cargo study / white tee / sand half sleeve / layered",
+          "mood": "everyday",
+          "score": 0,
+          "status": "held",
+          "reason": "Cloud white gives the deep indigo and stitched pockets a clear pale focal counterweight. The warm sand waffle torso becomes the main light/warm block; indigo anchors it, but a second warm centre can dilute the sleeve boundary. Held outside the old curated order; personal ratings remain independent.",
+          "principle": "A dark indigo utility base needs a deliberate upper hierarchy",
+          "focalPoint": "The upper colour field against stitched cargo denim"
+        },
+        "assessment": {
+          "points": [
+            27,
+            18,
+            16,
+            13,
+            13
+          ],
+          "note": "Cloud white gives the deep indigo and stitched pockets a clear pale focal counterweight. The warm sand waffle torso becomes the main light/warm block; indigo anchors it, but a second warm centre can dilute the sleeve boundary. One flap cargo pocket per thigh and the large front patch pockets supply geometry; fibre, weight, stretch and actual personal fit are unknown. Shoes, accessories, model and background earn no points.",
+          "version": "valet-fashion-v24-indigo-cargo-denim",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Individual metadata-led editorial judgments against six supplied commercial views. Dark indigo, gold-brown double stitching, two large hip patch pockets, one flap cargo pocket per thigh and two back patches. Pictured relaxed-wide straight legs/open hems, not measured personal fit; fibre, size and feel unknown. Exact existing owned tops/outers only, both standalone hems and supported layers. Reused photo bases retain original trousers/fabric/pocket geometry with visible warning; separate generated product is an approximation. No new personal stars/dedicated editorials; all held at curation rank0."
+        }
+      },
+      "white-tee--indigo-cargo-jeans--navy-blue": {
+        "recommendation": {
+          "title": "Indigo cargo study / white tee / navy half sleeve / layered",
+          "mood": "everyday",
+          "score": 0,
+          "status": "held",
+          "reason": "Cloud white gives the deep indigo and stitched pockets a clear pale focal counterweight. The smooth dusky-blue torso makes a muted blue-on-indigo study; it needs the exposed sleeves to avoid a single dark blue mass. Held outside the old curated order; personal ratings remain independent.",
+          "principle": "A dark indigo utility base needs a deliberate upper hierarchy",
+          "focalPoint": "The upper colour field against stitched cargo denim"
+        },
+        "assessment": {
+          "points": [
+            28,
+            18,
+            16,
+            12,
+            13
+          ],
+          "note": "Cloud white gives the deep indigo and stitched pockets a clear pale focal counterweight. The smooth dusky-blue torso makes a muted blue-on-indigo study; it needs the exposed sleeves to avoid a single dark blue mass. One flap cargo pocket per thigh and the large front patch pockets supply geometry; fibre, weight, stretch and actual personal fit are unknown. Shoes, accessories, model and background earn no points.",
+          "version": "valet-fashion-v24-indigo-cargo-denim",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Individual metadata-led editorial judgments against six supplied commercial views. Dark indigo, gold-brown double stitching, two large hip patch pockets, one flap cargo pocket per thigh and two back patches. Pictured relaxed-wide straight legs/open hems, not measured personal fit; fibre, size and feel unknown. Exact existing owned tops/outers only, both standalone hems and supported layers. Reused photo bases retain original trousers/fabric/pocket geometry with visible warning; separate generated product is an approximation. No new personal stars/dedicated editorials; all held at curation rank0."
+        }
+      },
+      "white-tee--indigo-cargo-jeans--owned-deep-black-oversized-tee": {
+        "recommendation": {
+          "title": "Indigo cargo study / white tee / deep black oversized tee / layered",
+          "mood": "everyday",
+          "score": 0,
+          "status": "held",
+          "reason": "Cloud white gives the deep indigo and stitched pockets a clear pale focal counterweight. The black waffle torso grounds the utility direction; the sleeve boundary and waffle grain carry more interest than the close black/indigo values. Held outside the old curated order; personal ratings remain independent.",
+          "principle": "A dark indigo utility base needs a deliberate upper hierarchy",
+          "focalPoint": "The upper colour field against stitched cargo denim"
+        },
+        "assessment": {
+          "points": [
+            28,
+            18,
+            16,
+            12,
+            14
+          ],
+          "note": "Cloud white gives the deep indigo and stitched pockets a clear pale focal counterweight. The black waffle torso grounds the utility direction; the sleeve boundary and waffle grain carry more interest than the close black/indigo values. One flap cargo pocket per thigh and the large front patch pockets supply geometry; fibre, weight, stretch and actual personal fit are unknown. Shoes, accessories, model and background earn no points.",
+          "version": "valet-fashion-v24-indigo-cargo-denim",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Individual metadata-led editorial judgments against six supplied commercial views. Dark indigo, gold-brown double stitching, two large hip patch pockets, one flap cargo pocket per thigh and two back patches. Pictured relaxed-wide straight legs/open hems, not measured personal fit; fibre, size and feel unknown. Exact existing owned tops/outers only, both standalone hems and supported layers. Reused photo bases retain original trousers/fabric/pocket geometry with visible warning; separate generated product is an approximation. No new personal stars/dedicated editorials; all held at curation rank0."
+        }
+      },
+      "white-tee--indigo-cargo-jeans--owned-maroon-oversized-tee": {
+        "recommendation": {
+          "title": "Indigo cargo study / white tee / maroon oversized tee / layered",
+          "mood": "everyday",
+          "score": 0,
+          "status": "held",
+          "reason": "Cloud white gives the deep indigo and stitched pockets a clear pale focal counterweight. The smooth wine torso is the warm focal block; indigo stays quiet, but another saturated inner can compete at the sleeves. Held outside the old curated order; personal ratings remain independent.",
+          "principle": "A dark indigo utility base needs a deliberate upper hierarchy",
+          "focalPoint": "The upper colour field against stitched cargo denim"
+        },
+        "assessment": {
+          "points": [
+            27,
+            18,
+            16,
+            12,
+            13
+          ],
+          "note": "Cloud white gives the deep indigo and stitched pockets a clear pale focal counterweight. The smooth wine torso is the warm focal block; indigo stays quiet, but another saturated inner can compete at the sleeves. One flap cargo pocket per thigh and the large front patch pockets supply geometry; fibre, weight, stretch and actual personal fit are unknown. Shoes, accessories, model and background earn no points.",
+          "version": "valet-fashion-v24-indigo-cargo-denim",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Individual metadata-led editorial judgments against six supplied commercial views. Dark indigo, gold-brown double stitching, two large hip patch pockets, one flap cargo pocket per thigh and two back patches. Pictured relaxed-wide straight legs/open hems, not measured personal fit; fibre, size and feel unknown. Exact existing owned tops/outers only, both standalone hems and supported layers. Reused photo bases retain original trousers/fabric/pocket geometry with visible warning; separate generated product is an approximation. No new personal stars/dedicated editorials; all held at curation rank0."
+        }
+      },
+      "sand-tee--indigo-cargo-jeans": {
+        "recommendation": {
+          "title": "Indigo cargo study / sand tee / tucked",
+          "mood": "everyday",
+          "score": 0,
+          "status": "held",
+          "reason": "Sand echoes the gold-brown stitching while staying visibly warmer and lighter than the cool indigo. Tucking reveals the waist and large front patch pockets but may add bulk; a free hem conceals some hip detail and its actual length remains unknown. Held outside the old curated order; personal ratings remain independent.",
+          "principle": "A dark indigo utility base needs a deliberate upper hierarchy",
+          "focalPoint": "The upper colour field against stitched cargo denim"
+        },
+        "assessment": {
+          "points": [
+            28,
+            18,
+            17,
+            13,
+            14
+          ],
+          "note": "Sand echoes the gold-brown stitching while staying visibly warmer and lighter than the cool indigo. Tucking reveals the waist and large front patch pockets but may add bulk; a free hem conceals some hip detail and its actual length remains unknown. One flap cargo pocket per thigh and the large front patch pockets supply geometry; fibre, weight, stretch and actual personal fit are unknown. Shoes, accessories, model and background earn no points.",
+          "version": "valet-fashion-v24-indigo-cargo-denim",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Individual metadata-led editorial judgments against six supplied commercial views. Dark indigo, gold-brown double stitching, two large hip patch pockets, one flap cargo pocket per thigh and two back patches. Pictured relaxed-wide straight legs/open hems, not measured personal fit; fibre, size and feel unknown. Exact existing owned tops/outers only, both standalone hems and supported layers. Reused photo bases retain original trousers/fabric/pocket geometry with visible warning; separate generated product is an approximation. No new personal stars/dedicated editorials; all held at curation rank0."
+        }
+      },
+      "sand-tee--indigo-cargo-jeans--untucked": {
+        "recommendation": {
+          "title": "Indigo cargo study / sand tee / untucked",
+          "mood": "everyday",
+          "score": 0,
+          "status": "held",
+          "reason": "Sand echoes the gold-brown stitching while staying visibly warmer and lighter than the cool indigo. The free hem balances the relaxed-wide leg, but may cover the large hip pockets; actual top length and personal proportions remain unknown. Held outside the old curated order; personal ratings remain independent.",
+          "principle": "A dark indigo utility base needs a deliberate upper hierarchy",
+          "focalPoint": "The upper colour field against stitched cargo denim"
+        },
+        "assessment": {
+          "points": [
+            27,
+            17,
+            18,
+            13,
+            14
+          ],
+          "note": "Sand echoes the gold-brown stitching while staying visibly warmer and lighter than the cool indigo. The free hem balances the relaxed-wide leg, but may cover the large hip pockets; actual top length and personal proportions remain unknown. One flap cargo pocket per thigh and the large front patch pockets supply geometry; fibre, weight, stretch and actual personal fit are unknown. Shoes, accessories, model and background earn no points.",
+          "version": "valet-fashion-v24-indigo-cargo-denim",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Individual metadata-led editorial judgments against six supplied commercial views. Dark indigo, gold-brown double stitching, two large hip patch pockets, one flap cargo pocket per thigh and two back patches. Pictured relaxed-wide straight legs/open hems, not measured personal fit; fibre, size and feel unknown. Exact existing owned tops/outers only, both standalone hems and supported layers. Reused photo bases retain original trousers/fabric/pocket geometry with visible warning; separate generated product is an approximation. No new personal stars/dedicated editorials; all held at curation rank0."
+        }
+      },
+      "sand-tee--indigo-cargo-jeans--reference": {
+        "recommendation": {
+          "title": "Indigo cargo study / sand tee / charcoal half sleeve / layered",
+          "mood": "everyday",
+          "score": 0,
+          "status": "held",
+          "reason": "Sand echoes the gold-brown stitching while staying visibly warmer and lighter than the cool indigo. The charcoal waffle torso partly conceals the inner; exposed sleeves must supply the contrast and actual oversized-layer clearance remains unknown. Held outside the old curated order; personal ratings remain independent.",
+          "principle": "A dark indigo utility base needs a deliberate upper hierarchy",
+          "focalPoint": "The upper colour field against stitched cargo denim"
+        },
+        "assessment": {
+          "points": [
+            27,
+            17,
+            16,
+            12,
+            13
+          ],
+          "note": "Sand echoes the gold-brown stitching while staying visibly warmer and lighter than the cool indigo. The charcoal waffle torso partly conceals the inner; exposed sleeves must supply the contrast and actual oversized-layer clearance remains unknown. One flap cargo pocket per thigh and the large front patch pockets supply geometry; fibre, weight, stretch and actual personal fit are unknown. Shoes, accessories, model and background earn no points.",
+          "version": "valet-fashion-v24-indigo-cargo-denim",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Individual metadata-led editorial judgments against six supplied commercial views. Dark indigo, gold-brown double stitching, two large hip patch pockets, one flap cargo pocket per thigh and two back patches. Pictured relaxed-wide straight legs/open hems, not measured personal fit; fibre, size and feel unknown. Exact existing owned tops/outers only, both standalone hems and supported layers. Reused photo bases retain original trousers/fabric/pocket geometry with visible warning; separate generated product is an approximation. No new personal stars/dedicated editorials; all held at curation rank0."
+        }
+      },
+      "sand-tee--indigo-cargo-jeans--charcoal": {
+        "recommendation": {
+          "title": "Indigo cargo study / sand tee / charcoal half sleeve / layered",
+          "mood": "everyday",
+          "score": 0,
+          "status": "held",
+          "reason": "Sand echoes the gold-brown stitching while staying visibly warmer and lighter than the cool indigo. The charcoal waffle torso partly conceals the inner; exposed sleeves must supply the contrast and actual oversized-layer clearance remains unknown. Held outside the old curated order; personal ratings remain independent.",
+          "principle": "A dark indigo utility base needs a deliberate upper hierarchy",
+          "focalPoint": "The upper colour field against stitched cargo denim"
+        },
+        "assessment": {
+          "points": [
+            27,
+            17,
+            16,
+            12,
+            13
+          ],
+          "note": "Sand echoes the gold-brown stitching while staying visibly warmer and lighter than the cool indigo. The charcoal waffle torso partly conceals the inner; exposed sleeves must supply the contrast and actual oversized-layer clearance remains unknown. One flap cargo pocket per thigh and the large front patch pockets supply geometry; fibre, weight, stretch and actual personal fit are unknown. Shoes, accessories, model and background earn no points.",
+          "version": "valet-fashion-v24-indigo-cargo-denim",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Individual metadata-led editorial judgments against six supplied commercial views. Dark indigo, gold-brown double stitching, two large hip patch pockets, one flap cargo pocket per thigh and two back patches. Pictured relaxed-wide straight legs/open hems, not measured personal fit; fibre, size and feel unknown. Exact existing owned tops/outers only, both standalone hems and supported layers. Reused photo bases retain original trousers/fabric/pocket geometry with visible warning; separate generated product is an approximation. No new personal stars/dedicated editorials; all held at curation rank0."
+        }
+      },
+      "sand-tee--indigo-cargo-jeans--warm-sand": {
+        "recommendation": {
+          "title": "Indigo cargo study / sand tee / sand half sleeve / layered",
+          "mood": "everyday",
+          "score": 0,
+          "status": "held",
+          "reason": "Sand echoes the gold-brown stitching while staying visibly warmer and lighter than the cool indigo. The warm sand waffle torso becomes the main light/warm block; indigo anchors it, but a second warm centre can dilute the sleeve boundary. Held outside the old curated order; personal ratings remain independent.",
+          "principle": "A dark indigo utility base needs a deliberate upper hierarchy",
+          "focalPoint": "The upper colour field against stitched cargo denim"
+        },
+        "assessment": {
+          "points": [
+            25,
+            15,
+            16,
+            12,
+            12
+          ],
+          "note": "Sand echoes the gold-brown stitching while staying visibly warmer and lighter than the cool indigo. The warm sand waffle torso becomes the main light/warm block; indigo anchors it, but a second warm centre can dilute the sleeve boundary. One flap cargo pocket per thigh and the large front patch pockets supply geometry; fibre, weight, stretch and actual personal fit are unknown. Shoes, accessories, model and background earn no points.",
+          "version": "valet-fashion-v24-indigo-cargo-denim",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Individual metadata-led editorial judgments against six supplied commercial views. Dark indigo, gold-brown double stitching, two large hip patch pockets, one flap cargo pocket per thigh and two back patches. Pictured relaxed-wide straight legs/open hems, not measured personal fit; fibre, size and feel unknown. Exact existing owned tops/outers only, both standalone hems and supported layers. Reused photo bases retain original trousers/fabric/pocket geometry with visible warning; separate generated product is an approximation. No new personal stars/dedicated editorials; all held at curation rank0."
+        }
+      },
+      "sand-tee--indigo-cargo-jeans--navy-blue": {
+        "recommendation": {
+          "title": "Indigo cargo study / sand tee / navy half sleeve / layered",
+          "mood": "everyday",
+          "score": 0,
+          "status": "held",
+          "reason": "Sand echoes the gold-brown stitching while staying visibly warmer and lighter than the cool indigo. The smooth dusky-blue torso makes a muted blue-on-indigo study; it needs the exposed sleeves to avoid a single dark blue mass. Held outside the old curated order; personal ratings remain independent.",
+          "principle": "A dark indigo utility base needs a deliberate upper hierarchy",
+          "focalPoint": "The upper colour field against stitched cargo denim"
+        },
+        "assessment": {
+          "points": [
+            27,
+            17,
+            16,
+            12,
+            13
+          ],
+          "note": "Sand echoes the gold-brown stitching while staying visibly warmer and lighter than the cool indigo. The smooth dusky-blue torso makes a muted blue-on-indigo study; it needs the exposed sleeves to avoid a single dark blue mass. One flap cargo pocket per thigh and the large front patch pockets supply geometry; fibre, weight, stretch and actual personal fit are unknown. Shoes, accessories, model and background earn no points.",
+          "version": "valet-fashion-v24-indigo-cargo-denim",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Individual metadata-led editorial judgments against six supplied commercial views. Dark indigo, gold-brown double stitching, two large hip patch pockets, one flap cargo pocket per thigh and two back patches. Pictured relaxed-wide straight legs/open hems, not measured personal fit; fibre, size and feel unknown. Exact existing owned tops/outers only, both standalone hems and supported layers. Reused photo bases retain original trousers/fabric/pocket geometry with visible warning; separate generated product is an approximation. No new personal stars/dedicated editorials; all held at curation rank0."
+        }
+      },
+      "sand-tee--indigo-cargo-jeans--owned-deep-black-oversized-tee": {
+        "recommendation": {
+          "title": "Indigo cargo study / sand tee / deep black oversized tee / layered",
+          "mood": "everyday",
+          "score": 0,
+          "status": "held",
+          "reason": "Sand echoes the gold-brown stitching while staying visibly warmer and lighter than the cool indigo. The black waffle torso grounds the utility direction; the sleeve boundary and waffle grain carry more interest than the close black/indigo values. Held outside the old curated order; personal ratings remain independent.",
+          "principle": "A dark indigo utility base needs a deliberate upper hierarchy",
+          "focalPoint": "The upper colour field against stitched cargo denim"
+        },
+        "assessment": {
+          "points": [
+            27,
+            18,
+            16,
+            12,
+            13
+          ],
+          "note": "Sand echoes the gold-brown stitching while staying visibly warmer and lighter than the cool indigo. The black waffle torso grounds the utility direction; the sleeve boundary and waffle grain carry more interest than the close black/indigo values. One flap cargo pocket per thigh and the large front patch pockets supply geometry; fibre, weight, stretch and actual personal fit are unknown. Shoes, accessories, model and background earn no points.",
+          "version": "valet-fashion-v24-indigo-cargo-denim",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Individual metadata-led editorial judgments against six supplied commercial views. Dark indigo, gold-brown double stitching, two large hip patch pockets, one flap cargo pocket per thigh and two back patches. Pictured relaxed-wide straight legs/open hems, not measured personal fit; fibre, size and feel unknown. Exact existing owned tops/outers only, both standalone hems and supported layers. Reused photo bases retain original trousers/fabric/pocket geometry with visible warning; separate generated product is an approximation. No new personal stars/dedicated editorials; all held at curation rank0."
+        }
+      },
+      "sand-tee--indigo-cargo-jeans--owned-maroon-oversized-tee": {
+        "recommendation": {
+          "title": "Indigo cargo study / sand tee / maroon oversized tee / layered",
+          "mood": "everyday",
+          "score": 0,
+          "status": "held",
+          "reason": "Sand echoes the gold-brown stitching while staying visibly warmer and lighter than the cool indigo. The smooth wine torso is the warm focal block; indigo stays quiet, but another saturated inner can compete at the sleeves. Held outside the old curated order; personal ratings remain independent.",
+          "principle": "A dark indigo utility base needs a deliberate upper hierarchy",
+          "focalPoint": "The upper colour field against stitched cargo denim"
+        },
+        "assessment": {
+          "points": [
+            25,
+            16,
+            16,
+            11,
+            12
+          ],
+          "note": "Sand echoes the gold-brown stitching while staying visibly warmer and lighter than the cool indigo. The smooth wine torso is the warm focal block; indigo stays quiet, but another saturated inner can compete at the sleeves. One flap cargo pocket per thigh and the large front patch pockets supply geometry; fibre, weight, stretch and actual personal fit are unknown. Shoes, accessories, model and background earn no points.",
+          "version": "valet-fashion-v24-indigo-cargo-denim",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Individual metadata-led editorial judgments against six supplied commercial views. Dark indigo, gold-brown double stitching, two large hip patch pockets, one flap cargo pocket per thigh and two back patches. Pictured relaxed-wide straight legs/open hems, not measured personal fit; fibre, size and feel unknown. Exact existing owned tops/outers only, both standalone hems and supported layers. Reused photo bases retain original trousers/fabric/pocket geometry with visible warning; separate generated product is an approximation. No new personal stars/dedicated editorials; all held at curation rank0."
+        }
+      },
+      "lilac-tee--indigo-cargo-jeans": {
+        "recommendation": {
+          "title": "Indigo cargo study / lilac tee / tucked",
+          "mood": "everyday",
+          "score": 0,
+          "status": "held",
+          "reason": "Pale lilac supplies one gentle coloured centre above a dark workwear base; its softness is deliberate. Tucking reveals the waist and large front patch pockets but may add bulk; a free hem conceals some hip detail and its actual length remains unknown. Held outside the old curated order; personal ratings remain independent.",
+          "principle": "A dark indigo utility base needs a deliberate upper hierarchy",
+          "focalPoint": "The upper colour field against stitched cargo denim"
+        },
+        "assessment": {
+          "points": [
+            27,
+            18,
+            17,
+            12,
+            13
+          ],
+          "note": "Pale lilac supplies one gentle coloured centre above a dark workwear base; its softness is deliberate. Tucking reveals the waist and large front patch pockets but may add bulk; a free hem conceals some hip detail and its actual length remains unknown. One flap cargo pocket per thigh and the large front patch pockets supply geometry; fibre, weight, stretch and actual personal fit are unknown. Shoes, accessories, model and background earn no points.",
+          "version": "valet-fashion-v24-indigo-cargo-denim",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Individual metadata-led editorial judgments against six supplied commercial views. Dark indigo, gold-brown double stitching, two large hip patch pockets, one flap cargo pocket per thigh and two back patches. Pictured relaxed-wide straight legs/open hems, not measured personal fit; fibre, size and feel unknown. Exact existing owned tops/outers only, both standalone hems and supported layers. Reused photo bases retain original trousers/fabric/pocket geometry with visible warning; separate generated product is an approximation. No new personal stars/dedicated editorials; all held at curation rank0."
+        }
+      },
+      "lilac-tee--indigo-cargo-jeans--untucked": {
+        "recommendation": {
+          "title": "Indigo cargo study / lilac tee / untucked",
+          "mood": "everyday",
+          "score": 0,
+          "status": "held",
+          "reason": "Pale lilac supplies one gentle coloured centre above a dark workwear base; its softness is deliberate. The free hem balances the relaxed-wide leg, but may cover the large hip pockets; actual top length and personal proportions remain unknown. Held outside the old curated order; personal ratings remain independent.",
+          "principle": "A dark indigo utility base needs a deliberate upper hierarchy",
+          "focalPoint": "The upper colour field against stitched cargo denim"
+        },
+        "assessment": {
+          "points": [
+            26,
+            17,
+            18,
+            12,
+            13
+          ],
+          "note": "Pale lilac supplies one gentle coloured centre above a dark workwear base; its softness is deliberate. The free hem balances the relaxed-wide leg, but may cover the large hip pockets; actual top length and personal proportions remain unknown. One flap cargo pocket per thigh and the large front patch pockets supply geometry; fibre, weight, stretch and actual personal fit are unknown. Shoes, accessories, model and background earn no points.",
+          "version": "valet-fashion-v24-indigo-cargo-denim",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Individual metadata-led editorial judgments against six supplied commercial views. Dark indigo, gold-brown double stitching, two large hip patch pockets, one flap cargo pocket per thigh and two back patches. Pictured relaxed-wide straight legs/open hems, not measured personal fit; fibre, size and feel unknown. Exact existing owned tops/outers only, both standalone hems and supported layers. Reused photo bases retain original trousers/fabric/pocket geometry with visible warning; separate generated product is an approximation. No new personal stars/dedicated editorials; all held at curation rank0."
+        }
+      },
+      "lilac-tee--indigo-cargo-jeans--reference": {
+        "recommendation": {
+          "title": "Indigo cargo study / lilac tee / charcoal half sleeve / layered",
+          "mood": "everyday",
+          "score": 0,
+          "status": "held",
+          "reason": "Pale lilac supplies one gentle coloured centre above a dark workwear base; its softness is deliberate. The charcoal waffle torso partly conceals the inner; exposed sleeves must supply the contrast and actual oversized-layer clearance remains unknown. Held outside the old curated order; personal ratings remain independent.",
+          "principle": "A dark indigo utility base needs a deliberate upper hierarchy",
+          "focalPoint": "The upper colour field against stitched cargo denim"
+        },
+        "assessment": {
+          "points": [
+            27,
+            18,
+            16,
+            12,
+            13
+          ],
+          "note": "Pale lilac supplies one gentle coloured centre above a dark workwear base; its softness is deliberate. The charcoal waffle torso partly conceals the inner; exposed sleeves must supply the contrast and actual oversized-layer clearance remains unknown. One flap cargo pocket per thigh and the large front patch pockets supply geometry; fibre, weight, stretch and actual personal fit are unknown. Shoes, accessories, model and background earn no points.",
+          "version": "valet-fashion-v24-indigo-cargo-denim",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Individual metadata-led editorial judgments against six supplied commercial views. Dark indigo, gold-brown double stitching, two large hip patch pockets, one flap cargo pocket per thigh and two back patches. Pictured relaxed-wide straight legs/open hems, not measured personal fit; fibre, size and feel unknown. Exact existing owned tops/outers only, both standalone hems and supported layers. Reused photo bases retain original trousers/fabric/pocket geometry with visible warning; separate generated product is an approximation. No new personal stars/dedicated editorials; all held at curation rank0."
+        }
+      },
+      "lilac-tee--indigo-cargo-jeans--charcoal": {
+        "recommendation": {
+          "title": "Indigo cargo study / lilac tee / charcoal half sleeve / layered",
+          "mood": "everyday",
+          "score": 0,
+          "status": "held",
+          "reason": "Pale lilac supplies one gentle coloured centre above a dark workwear base; its softness is deliberate. The charcoal waffle torso partly conceals the inner; exposed sleeves must supply the contrast and actual oversized-layer clearance remains unknown. Held outside the old curated order; personal ratings remain independent.",
+          "principle": "A dark indigo utility base needs a deliberate upper hierarchy",
+          "focalPoint": "The upper colour field against stitched cargo denim"
+        },
+        "assessment": {
+          "points": [
+            27,
+            18,
+            16,
+            12,
+            13
+          ],
+          "note": "Pale lilac supplies one gentle coloured centre above a dark workwear base; its softness is deliberate. The charcoal waffle torso partly conceals the inner; exposed sleeves must supply the contrast and actual oversized-layer clearance remains unknown. One flap cargo pocket per thigh and the large front patch pockets supply geometry; fibre, weight, stretch and actual personal fit are unknown. Shoes, accessories, model and background earn no points.",
+          "version": "valet-fashion-v24-indigo-cargo-denim",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Individual metadata-led editorial judgments against six supplied commercial views. Dark indigo, gold-brown double stitching, two large hip patch pockets, one flap cargo pocket per thigh and two back patches. Pictured relaxed-wide straight legs/open hems, not measured personal fit; fibre, size and feel unknown. Exact existing owned tops/outers only, both standalone hems and supported layers. Reused photo bases retain original trousers/fabric/pocket geometry with visible warning; separate generated product is an approximation. No new personal stars/dedicated editorials; all held at curation rank0."
+        }
+      },
+      "lilac-tee--indigo-cargo-jeans--cloud-white": {
+        "recommendation": {
+          "title": "Indigo cargo study / lilac tee / white half sleeve / layered",
+          "mood": "everyday",
+          "score": 0,
+          "status": "held",
+          "reason": "White waffle over pale lilac creates a soft but readable light torso/sleeve change above deep indigo. Broad cargo legs add grounding; the pale sleeve boundary remains subtler than black or sand. Held outside the old curated order; personal ratings remain independent.",
+          "principle": "A dark indigo utility base needs a deliberate upper hierarchy",
+          "focalPoint": "The upper colour field against stitched cargo denim"
+        },
+        "assessment": {
+          "points": [
+            28,
+            18,
+            16,
+            12,
+            14
+          ],
+          "note": "White waffle over pale lilac creates a soft but readable light torso/sleeve change above deep indigo. Broad cargo legs add grounding; the pale sleeve boundary remains subtler than black or sand. One flap cargo pocket per thigh and the large front patch pockets supply geometry; fibre, weight, stretch and actual personal fit are unknown. Shoes, accessories, model and background earn no points.",
+          "version": "valet-fashion-v24-indigo-cargo-denim",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Individual metadata-led editorial judgments against six supplied commercial views. Dark indigo, gold-brown double stitching, two large hip patch pockets, one flap cargo pocket per thigh and two back patches. Pictured relaxed-wide straight legs/open hems, not measured personal fit; fibre, size and feel unknown. Exact existing owned tops/outers only, both standalone hems and supported layers. Reused photo bases retain original trousers/fabric/pocket geometry with visible warning; separate generated product is an approximation. No new personal stars/dedicated editorials; all held at curation rank0."
+        }
+      },
+      "lilac-tee--indigo-cargo-jeans--warm-sand": {
+        "recommendation": {
+          "title": "Indigo cargo study / lilac tee / sand half sleeve / layered",
+          "mood": "everyday",
+          "score": 0,
+          "status": "held",
+          "reason": "Pale lilac supplies one gentle coloured centre above a dark workwear base; its softness is deliberate. The warm sand waffle torso becomes the main light/warm block; indigo anchors it, but a second warm centre can dilute the sleeve boundary. Held outside the old curated order; personal ratings remain independent.",
+          "principle": "A dark indigo utility base needs a deliberate upper hierarchy",
+          "focalPoint": "The upper colour field against stitched cargo denim"
+        },
+        "assessment": {
+          "points": [
+            25,
+            16,
+            16,
+            11,
+            12
+          ],
+          "note": "Pale lilac supplies one gentle coloured centre above a dark workwear base; its softness is deliberate. The warm sand waffle torso becomes the main light/warm block; indigo anchors it, but a second warm centre can dilute the sleeve boundary. One flap cargo pocket per thigh and the large front patch pockets supply geometry; fibre, weight, stretch and actual personal fit are unknown. Shoes, accessories, model and background earn no points.",
+          "version": "valet-fashion-v24-indigo-cargo-denim",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Individual metadata-led editorial judgments against six supplied commercial views. Dark indigo, gold-brown double stitching, two large hip patch pockets, one flap cargo pocket per thigh and two back patches. Pictured relaxed-wide straight legs/open hems, not measured personal fit; fibre, size and feel unknown. Exact existing owned tops/outers only, both standalone hems and supported layers. Reused photo bases retain original trousers/fabric/pocket geometry with visible warning; separate generated product is an approximation. No new personal stars/dedicated editorials; all held at curation rank0."
+        }
+      },
+      "lilac-tee--indigo-cargo-jeans--navy-blue": {
+        "recommendation": {
+          "title": "Indigo cargo study / lilac tee / navy half sleeve / layered",
+          "mood": "everyday",
+          "score": 0,
+          "status": "held",
+          "reason": "Pale lilac supplies one gentle coloured centre above a dark workwear base; its softness is deliberate. The smooth dusky-blue torso makes a muted blue-on-indigo study; it needs the exposed sleeves to avoid a single dark blue mass. Held outside the old curated order; personal ratings remain independent.",
+          "principle": "A dark indigo utility base needs a deliberate upper hierarchy",
+          "focalPoint": "The upper colour field against stitched cargo denim"
+        },
+        "assessment": {
+          "points": [
+            25,
+            15,
+            16,
+            11,
+            12
+          ],
+          "note": "Pale lilac supplies one gentle coloured centre above a dark workwear base; its softness is deliberate. The smooth dusky-blue torso makes a muted blue-on-indigo study; it needs the exposed sleeves to avoid a single dark blue mass. One flap cargo pocket per thigh and the large front patch pockets supply geometry; fibre, weight, stretch and actual personal fit are unknown. Shoes, accessories, model and background earn no points.",
+          "version": "valet-fashion-v24-indigo-cargo-denim",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Individual metadata-led editorial judgments against six supplied commercial views. Dark indigo, gold-brown double stitching, two large hip patch pockets, one flap cargo pocket per thigh and two back patches. Pictured relaxed-wide straight legs/open hems, not measured personal fit; fibre, size and feel unknown. Exact existing owned tops/outers only, both standalone hems and supported layers. Reused photo bases retain original trousers/fabric/pocket geometry with visible warning; separate generated product is an approximation. No new personal stars/dedicated editorials; all held at curation rank0."
+        }
+      },
+      "lilac-tee--indigo-cargo-jeans--owned-deep-black-oversized-tee": {
+        "recommendation": {
+          "title": "Indigo cargo study / lilac tee / deep black oversized tee / layered",
+          "mood": "everyday",
+          "score": 0,
+          "status": "held",
+          "reason": "Pale lilac supplies one gentle coloured centre above a dark workwear base; its softness is deliberate. The black waffle torso grounds the utility direction; the sleeve boundary and waffle grain carry more interest than the close black/indigo values. Held outside the old curated order; personal ratings remain independent.",
+          "principle": "A dark indigo utility base needs a deliberate upper hierarchy",
+          "focalPoint": "The upper colour field against stitched cargo denim"
+        },
+        "assessment": {
+          "points": [
+            27,
+            18,
+            16,
+            12,
+            13
+          ],
+          "note": "Pale lilac supplies one gentle coloured centre above a dark workwear base; its softness is deliberate. The black waffle torso grounds the utility direction; the sleeve boundary and waffle grain carry more interest than the close black/indigo values. One flap cargo pocket per thigh and the large front patch pockets supply geometry; fibre, weight, stretch and actual personal fit are unknown. Shoes, accessories, model and background earn no points.",
+          "version": "valet-fashion-v24-indigo-cargo-denim",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Individual metadata-led editorial judgments against six supplied commercial views. Dark indigo, gold-brown double stitching, two large hip patch pockets, one flap cargo pocket per thigh and two back patches. Pictured relaxed-wide straight legs/open hems, not measured personal fit; fibre, size and feel unknown. Exact existing owned tops/outers only, both standalone hems and supported layers. Reused photo bases retain original trousers/fabric/pocket geometry with visible warning; separate generated product is an approximation. No new personal stars/dedicated editorials; all held at curation rank0."
+        }
+      },
+      "lilac-tee--indigo-cargo-jeans--owned-maroon-oversized-tee": {
+        "recommendation": {
+          "title": "Indigo cargo study / lilac tee / maroon oversized tee / layered",
+          "mood": "everyday",
+          "score": 0,
+          "status": "held",
+          "reason": "Pale lilac supplies one gentle coloured centre above a dark workwear base; its softness is deliberate. The smooth wine torso is the warm focal block; indigo stays quiet, but another saturated inner can compete at the sleeves. Held outside the old curated order; personal ratings remain independent.",
+          "principle": "A dark indigo utility base needs a deliberate upper hierarchy",
+          "focalPoint": "The upper colour field against stitched cargo denim"
+        },
+        "assessment": {
+          "points": [
+            23,
+            15,
+            16,
+            10,
+            11
+          ],
+          "note": "Pale lilac supplies one gentle coloured centre above a dark workwear base; its softness is deliberate. The smooth wine torso is the warm focal block; indigo stays quiet, but another saturated inner can compete at the sleeves. One flap cargo pocket per thigh and the large front patch pockets supply geometry; fibre, weight, stretch and actual personal fit are unknown. Shoes, accessories, model and background earn no points.",
+          "version": "valet-fashion-v24-indigo-cargo-denim",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Individual metadata-led editorial judgments against six supplied commercial views. Dark indigo, gold-brown double stitching, two large hip patch pockets, one flap cargo pocket per thigh and two back patches. Pictured relaxed-wide straight legs/open hems, not measured personal fit; fibre, size and feel unknown. Exact existing owned tops/outers only, both standalone hems and supported layers. Reused photo bases retain original trousers/fabric/pocket geometry with visible warning; separate generated product is an approximation. No new personal stars/dedicated editorials; all held at curation rank0."
+        }
+      },
+      "red-tee--indigo-cargo-jeans": {
+        "recommendation": {
+          "title": "Indigo cargo study / red tee / tucked",
+          "mood": "everyday",
+          "score": 0,
+          "status": "held",
+          "reason": "Brick red leads as a warm saturated accent; the dark muted indigo is support rather than an equally bright opponent. Tucking reveals the waist and large front patch pockets but may add bulk; a free hem conceals some hip detail and its actual length remains unknown. Held outside the old curated order; personal ratings remain independent.",
+          "principle": "A dark indigo utility base needs a deliberate upper hierarchy",
+          "focalPoint": "The upper colour field against stitched cargo denim"
+        },
+        "assessment": {
+          "points": [
+            27,
+            18,
+            17,
+            12,
+            14
+          ],
+          "note": "Brick red leads as a warm saturated accent; the dark muted indigo is support rather than an equally bright opponent. Tucking reveals the waist and large front patch pockets but may add bulk; a free hem conceals some hip detail and its actual length remains unknown. One flap cargo pocket per thigh and the large front patch pockets supply geometry; fibre, weight, stretch and actual personal fit are unknown. Shoes, accessories, model and background earn no points.",
+          "version": "valet-fashion-v24-indigo-cargo-denim",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Individual metadata-led editorial judgments against six supplied commercial views. Dark indigo, gold-brown double stitching, two large hip patch pockets, one flap cargo pocket per thigh and two back patches. Pictured relaxed-wide straight legs/open hems, not measured personal fit; fibre, size and feel unknown. Exact existing owned tops/outers only, both standalone hems and supported layers. Reused photo bases retain original trousers/fabric/pocket geometry with visible warning; separate generated product is an approximation. No new personal stars/dedicated editorials; all held at curation rank0."
+        }
+      },
+      "red-tee--indigo-cargo-jeans--untucked": {
+        "recommendation": {
+          "title": "Indigo cargo study / red tee / untucked",
+          "mood": "everyday",
+          "score": 0,
+          "status": "held",
+          "reason": "Brick red leads as a warm saturated accent; the dark muted indigo is support rather than an equally bright opponent. The free hem balances the relaxed-wide leg, but may cover the large hip pockets; actual top length and personal proportions remain unknown. Held outside the old curated order; personal ratings remain independent.",
+          "principle": "A dark indigo utility base needs a deliberate upper hierarchy",
+          "focalPoint": "The upper colour field against stitched cargo denim"
+        },
+        "assessment": {
+          "points": [
+            26,
+            17,
+            18,
+            12,
+            14
+          ],
+          "note": "Brick red leads as a warm saturated accent; the dark muted indigo is support rather than an equally bright opponent. The free hem balances the relaxed-wide leg, but may cover the large hip pockets; actual top length and personal proportions remain unknown. One flap cargo pocket per thigh and the large front patch pockets supply geometry; fibre, weight, stretch and actual personal fit are unknown. Shoes, accessories, model and background earn no points.",
+          "version": "valet-fashion-v24-indigo-cargo-denim",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Individual metadata-led editorial judgments against six supplied commercial views. Dark indigo, gold-brown double stitching, two large hip patch pockets, one flap cargo pocket per thigh and two back patches. Pictured relaxed-wide straight legs/open hems, not measured personal fit; fibre, size and feel unknown. Exact existing owned tops/outers only, both standalone hems and supported layers. Reused photo bases retain original trousers/fabric/pocket geometry with visible warning; separate generated product is an approximation. No new personal stars/dedicated editorials; all held at curation rank0."
+        }
+      },
+      "red-tee--indigo-cargo-jeans--reference": {
+        "recommendation": {
+          "title": "Indigo cargo study / red tee / charcoal half sleeve / layered",
+          "mood": "everyday",
+          "score": 0,
+          "status": "held",
+          "reason": "Brick red leads as a warm saturated accent; the dark muted indigo is support rather than an equally bright opponent. The charcoal waffle torso partly conceals the inner; exposed sleeves must supply the contrast and actual oversized-layer clearance remains unknown. Held outside the old curated order; personal ratings remain independent.",
+          "principle": "A dark indigo utility base needs a deliberate upper hierarchy",
+          "focalPoint": "The upper colour field against stitched cargo denim"
+        },
+        "assessment": {
+          "points": [
+            26,
+            17,
+            16,
+            11,
+            13
+          ],
+          "note": "Brick red leads as a warm saturated accent; the dark muted indigo is support rather than an equally bright opponent. The charcoal waffle torso partly conceals the inner; exposed sleeves must supply the contrast and actual oversized-layer clearance remains unknown. One flap cargo pocket per thigh and the large front patch pockets supply geometry; fibre, weight, stretch and actual personal fit are unknown. Shoes, accessories, model and background earn no points.",
+          "version": "valet-fashion-v24-indigo-cargo-denim",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Individual metadata-led editorial judgments against six supplied commercial views. Dark indigo, gold-brown double stitching, two large hip patch pockets, one flap cargo pocket per thigh and two back patches. Pictured relaxed-wide straight legs/open hems, not measured personal fit; fibre, size and feel unknown. Exact existing owned tops/outers only, both standalone hems and supported layers. Reused photo bases retain original trousers/fabric/pocket geometry with visible warning; separate generated product is an approximation. No new personal stars/dedicated editorials; all held at curation rank0."
+        }
+      },
+      "red-tee--indigo-cargo-jeans--charcoal": {
+        "recommendation": {
+          "title": "Indigo cargo study / red tee / charcoal half sleeve / layered",
+          "mood": "everyday",
+          "score": 0,
+          "status": "held",
+          "reason": "Brick red leads as a warm saturated accent; the dark muted indigo is support rather than an equally bright opponent. The charcoal waffle torso partly conceals the inner; exposed sleeves must supply the contrast and actual oversized-layer clearance remains unknown. Held outside the old curated order; personal ratings remain independent.",
+          "principle": "A dark indigo utility base needs a deliberate upper hierarchy",
+          "focalPoint": "The upper colour field against stitched cargo denim"
+        },
+        "assessment": {
+          "points": [
+            26,
+            17,
+            16,
+            11,
+            13
+          ],
+          "note": "Brick red leads as a warm saturated accent; the dark muted indigo is support rather than an equally bright opponent. The charcoal waffle torso partly conceals the inner; exposed sleeves must supply the contrast and actual oversized-layer clearance remains unknown. One flap cargo pocket per thigh and the large front patch pockets supply geometry; fibre, weight, stretch and actual personal fit are unknown. Shoes, accessories, model and background earn no points.",
+          "version": "valet-fashion-v24-indigo-cargo-denim",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Individual metadata-led editorial judgments against six supplied commercial views. Dark indigo, gold-brown double stitching, two large hip patch pockets, one flap cargo pocket per thigh and two back patches. Pictured relaxed-wide straight legs/open hems, not measured personal fit; fibre, size and feel unknown. Exact existing owned tops/outers only, both standalone hems and supported layers. Reused photo bases retain original trousers/fabric/pocket geometry with visible warning; separate generated product is an approximation. No new personal stars/dedicated editorials; all held at curation rank0."
+        }
+      },
+      "red-tee--indigo-cargo-jeans--warm-sand": {
+        "recommendation": {
+          "title": "Indigo cargo study / red tee / sand half sleeve / layered",
+          "mood": "everyday",
+          "score": 0,
+          "status": "held",
+          "reason": "Brick red leads as a warm saturated accent; the dark muted indigo is support rather than an equally bright opponent. The warm sand waffle torso becomes the main light/warm block; indigo anchors it, but a second warm centre can dilute the sleeve boundary. Held outside the old curated order; personal ratings remain independent.",
+          "principle": "A dark indigo utility base needs a deliberate upper hierarchy",
+          "focalPoint": "The upper colour field against stitched cargo denim"
+        },
+        "assessment": {
+          "points": [
+            24,
+            16,
+            16,
+            11,
+            12
+          ],
+          "note": "Brick red leads as a warm saturated accent; the dark muted indigo is support rather than an equally bright opponent. The warm sand waffle torso becomes the main light/warm block; indigo anchors it, but a second warm centre can dilute the sleeve boundary. One flap cargo pocket per thigh and the large front patch pockets supply geometry; fibre, weight, stretch and actual personal fit are unknown. Shoes, accessories, model and background earn no points.",
+          "version": "valet-fashion-v24-indigo-cargo-denim",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Individual metadata-led editorial judgments against six supplied commercial views. Dark indigo, gold-brown double stitching, two large hip patch pockets, one flap cargo pocket per thigh and two back patches. Pictured relaxed-wide straight legs/open hems, not measured personal fit; fibre, size and feel unknown. Exact existing owned tops/outers only, both standalone hems and supported layers. Reused photo bases retain original trousers/fabric/pocket geometry with visible warning; separate generated product is an approximation. No new personal stars/dedicated editorials; all held at curation rank0."
+        }
+      },
+      "red-tee--indigo-cargo-jeans--navy-blue": {
+        "recommendation": {
+          "title": "Indigo cargo study / red tee / navy half sleeve / layered",
+          "mood": "everyday",
+          "score": 0,
+          "status": "held",
+          "reason": "Brick red leads as a warm saturated accent; the dark muted indigo is support rather than an equally bright opponent. The smooth dusky-blue torso makes a muted blue-on-indigo study; it needs the exposed sleeves to avoid a single dark blue mass. Held outside the old curated order; personal ratings remain independent.",
+          "principle": "A dark indigo utility base needs a deliberate upper hierarchy",
+          "focalPoint": "The upper colour field against stitched cargo denim"
+        },
+        "assessment": {
+          "points": [
+            25,
+            16,
+            16,
+            11,
+            13
+          ],
+          "note": "Brick red leads as a warm saturated accent; the dark muted indigo is support rather than an equally bright opponent. The smooth dusky-blue torso makes a muted blue-on-indigo study; it needs the exposed sleeves to avoid a single dark blue mass. One flap cargo pocket per thigh and the large front patch pockets supply geometry; fibre, weight, stretch and actual personal fit are unknown. Shoes, accessories, model and background earn no points.",
+          "version": "valet-fashion-v24-indigo-cargo-denim",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Individual metadata-led editorial judgments against six supplied commercial views. Dark indigo, gold-brown double stitching, two large hip patch pockets, one flap cargo pocket per thigh and two back patches. Pictured relaxed-wide straight legs/open hems, not measured personal fit; fibre, size and feel unknown. Exact existing owned tops/outers only, both standalone hems and supported layers. Reused photo bases retain original trousers/fabric/pocket geometry with visible warning; separate generated product is an approximation. No new personal stars/dedicated editorials; all held at curation rank0."
+        }
+      },
+      "red-tee--indigo-cargo-jeans--owned-deep-black-oversized-tee": {
+        "recommendation": {
+          "title": "Indigo cargo study / red tee / deep black oversized tee / layered",
+          "mood": "everyday",
+          "score": 0,
+          "status": "held",
+          "reason": "Brick red leads as a warm saturated accent; the dark muted indigo is support rather than an equally bright opponent. The black waffle torso grounds the utility direction; the sleeve boundary and waffle grain carry more interest than the close black/indigo values. Held outside the old curated order; personal ratings remain independent.",
+          "principle": "A dark indigo utility base needs a deliberate upper hierarchy",
+          "focalPoint": "The upper colour field against stitched cargo denim"
+        },
+        "assessment": {
+          "points": [
+            27,
+            18,
+            16,
+            11,
+            14
+          ],
+          "note": "Brick red leads as a warm saturated accent; the dark muted indigo is support rather than an equally bright opponent. The black waffle torso grounds the utility direction; the sleeve boundary and waffle grain carry more interest than the close black/indigo values. One flap cargo pocket per thigh and the large front patch pockets supply geometry; fibre, weight, stretch and actual personal fit are unknown. Shoes, accessories, model and background earn no points.",
+          "version": "valet-fashion-v24-indigo-cargo-denim",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Individual metadata-led editorial judgments against six supplied commercial views. Dark indigo, gold-brown double stitching, two large hip patch pockets, one flap cargo pocket per thigh and two back patches. Pictured relaxed-wide straight legs/open hems, not measured personal fit; fibre, size and feel unknown. Exact existing owned tops/outers only, both standalone hems and supported layers. Reused photo bases retain original trousers/fabric/pocket geometry with visible warning; separate generated product is an approximation. No new personal stars/dedicated editorials; all held at curation rank0."
+        }
+      },
+      "red-tee--indigo-cargo-jeans--owned-maroon-oversized-tee": {
+        "recommendation": {
+          "title": "Indigo cargo study / red tee / maroon oversized tee / layered",
+          "mood": "everyday",
+          "score": 0,
+          "status": "held",
+          "reason": "Brick red leads as a warm saturated accent; the dark muted indigo is support rather than an equally bright opponent. The smooth wine torso is the warm focal block; indigo stays quiet, but another saturated inner can compete at the sleeves. Held outside the old curated order; personal ratings remain independent.",
+          "principle": "A dark indigo utility base needs a deliberate upper hierarchy",
+          "focalPoint": "The upper colour field against stitched cargo denim"
+        },
+        "assessment": {
+          "points": [
+            22,
+            13,
+            16,
+            10,
+            10
+          ],
+          "note": "Brick red leads as a warm saturated accent; the dark muted indigo is support rather than an equally bright opponent. The smooth wine torso is the warm focal block; indigo stays quiet, but another saturated inner can compete at the sleeves. One flap cargo pocket per thigh and the large front patch pockets supply geometry; fibre, weight, stretch and actual personal fit are unknown. Shoes, accessories, model and background earn no points.",
+          "version": "valet-fashion-v24-indigo-cargo-denim",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Individual metadata-led editorial judgments against six supplied commercial views. Dark indigo, gold-brown double stitching, two large hip patch pockets, one flap cargo pocket per thigh and two back patches. Pictured relaxed-wide straight legs/open hems, not measured personal fit; fibre, size and feel unknown. Exact existing owned tops/outers only, both standalone hems and supported layers. Reused photo bases retain original trousers/fabric/pocket geometry with visible warning; separate generated product is an approximation. No new personal stars/dedicated editorials; all held at curation rank0."
+        }
+      },
+      "brown-waffle--indigo-cargo-jeans": {
+        "recommendation": {
+          "title": "Indigo cargo study / brown waffle / tucked",
+          "mood": "everyday",
+          "score": 0,
+          "status": "held",
+          "reason": "Cocoa waffle and indigo can read as earthy workwear, but both are dark and surface-led rather than graphic. Tucking reveals the waist and large front patch pockets but may add bulk; a free hem conceals some hip detail and its actual length remains unknown. Held outside the old curated order; personal ratings remain independent.",
+          "principle": "A dark indigo utility base needs a deliberate upper hierarchy",
+          "focalPoint": "The upper colour field against stitched cargo denim"
+        },
+        "assessment": {
+          "points": [
+            24,
+            14,
+            16,
+            13,
+            12
+          ],
+          "note": "Cocoa waffle and indigo can read as earthy workwear, but both are dark and surface-led rather than graphic. Tucking reveals the waist and large front patch pockets but may add bulk; a free hem conceals some hip detail and its actual length remains unknown. One flap cargo pocket per thigh and the large front patch pockets supply geometry; fibre, weight, stretch and actual personal fit are unknown. Shoes, accessories, model and background earn no points.",
+          "version": "valet-fashion-v24-indigo-cargo-denim",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Individual metadata-led editorial judgments against six supplied commercial views. Dark indigo, gold-brown double stitching, two large hip patch pockets, one flap cargo pocket per thigh and two back patches. Pictured relaxed-wide straight legs/open hems, not measured personal fit; fibre, size and feel unknown. Exact existing owned tops/outers only, both standalone hems and supported layers. Reused photo bases retain original trousers/fabric/pocket geometry with visible warning; separate generated product is an approximation. No new personal stars/dedicated editorials; all held at curation rank0."
+        }
+      },
+      "brown-waffle--indigo-cargo-jeans--untucked": {
+        "recommendation": {
+          "title": "Indigo cargo study / brown waffle / untucked",
+          "mood": "everyday",
+          "score": 0,
+          "status": "held",
+          "reason": "Cocoa waffle and indigo can read as earthy workwear, but both are dark and surface-led rather than graphic. The free hem balances the relaxed-wide leg, but may cover the large hip pockets; actual top length and personal proportions remain unknown. Held outside the old curated order; personal ratings remain independent.",
+          "principle": "A dark indigo utility base needs a deliberate upper hierarchy",
+          "focalPoint": "The upper colour field against stitched cargo denim"
+        },
+        "assessment": {
+          "points": [
+            24,
+            14,
+            17,
+            13,
+            12
+          ],
+          "note": "Cocoa waffle and indigo can read as earthy workwear, but both are dark and surface-led rather than graphic. The free hem balances the relaxed-wide leg, but may cover the large hip pockets; actual top length and personal proportions remain unknown. One flap cargo pocket per thigh and the large front patch pockets supply geometry; fibre, weight, stretch and actual personal fit are unknown. Shoes, accessories, model and background earn no points.",
+          "version": "valet-fashion-v24-indigo-cargo-denim",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Individual metadata-led editorial judgments against six supplied commercial views. Dark indigo, gold-brown double stitching, two large hip patch pockets, one flap cargo pocket per thigh and two back patches. Pictured relaxed-wide straight legs/open hems, not measured personal fit; fibre, size and feel unknown. Exact existing owned tops/outers only, both standalone hems and supported layers. Reused photo bases retain original trousers/fabric/pocket geometry with visible warning; separate generated product is an approximation. No new personal stars/dedicated editorials; all held at curation rank0."
+        }
+      },
+      "brown-waffle--indigo-cargo-jeans--reference": {
+        "recommendation": {
+          "title": "Indigo cargo study / brown waffle / charcoal half sleeve / layered",
+          "mood": "everyday",
+          "score": 0,
+          "status": "held",
+          "reason": "Cocoa waffle and indigo can read as earthy workwear, but both are dark and surface-led rather than graphic. The charcoal waffle torso partly conceals the inner; exposed sleeves must supply the contrast and actual oversized-layer clearance remains unknown. Held outside the old curated order; personal ratings remain independent.",
+          "principle": "A dark indigo utility base needs a deliberate upper hierarchy",
+          "focalPoint": "The upper colour field against stitched cargo denim"
+        },
+        "assessment": {
+          "points": [
+            24,
+            14,
+            15,
+            12,
+            12
+          ],
+          "note": "Cocoa waffle and indigo can read as earthy workwear, but both are dark and surface-led rather than graphic. The charcoal waffle torso partly conceals the inner; exposed sleeves must supply the contrast and actual oversized-layer clearance remains unknown. One flap cargo pocket per thigh and the large front patch pockets supply geometry; fibre, weight, stretch and actual personal fit are unknown. Shoes, accessories, model and background earn no points.",
+          "version": "valet-fashion-v24-indigo-cargo-denim",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Individual metadata-led editorial judgments against six supplied commercial views. Dark indigo, gold-brown double stitching, two large hip patch pockets, one flap cargo pocket per thigh and two back patches. Pictured relaxed-wide straight legs/open hems, not measured personal fit; fibre, size and feel unknown. Exact existing owned tops/outers only, both standalone hems and supported layers. Reused photo bases retain original trousers/fabric/pocket geometry with visible warning; separate generated product is an approximation. No new personal stars/dedicated editorials; all held at curation rank0."
+        }
+      },
+      "brown-waffle--indigo-cargo-jeans--charcoal": {
+        "recommendation": {
+          "title": "Indigo cargo study / brown waffle / charcoal half sleeve / layered",
+          "mood": "everyday",
+          "score": 0,
+          "status": "held",
+          "reason": "Cocoa waffle and indigo can read as earthy workwear, but both are dark and surface-led rather than graphic. The charcoal waffle torso partly conceals the inner; exposed sleeves must supply the contrast and actual oversized-layer clearance remains unknown. Held outside the old curated order; personal ratings remain independent.",
+          "principle": "A dark indigo utility base needs a deliberate upper hierarchy",
+          "focalPoint": "The upper colour field against stitched cargo denim"
+        },
+        "assessment": {
+          "points": [
+            24,
+            14,
+            15,
+            12,
+            12
+          ],
+          "note": "Cocoa waffle and indigo can read as earthy workwear, but both are dark and surface-led rather than graphic. The charcoal waffle torso partly conceals the inner; exposed sleeves must supply the contrast and actual oversized-layer clearance remains unknown. One flap cargo pocket per thigh and the large front patch pockets supply geometry; fibre, weight, stretch and actual personal fit are unknown. Shoes, accessories, model and background earn no points.",
+          "version": "valet-fashion-v24-indigo-cargo-denim",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Individual metadata-led editorial judgments against six supplied commercial views. Dark indigo, gold-brown double stitching, two large hip patch pockets, one flap cargo pocket per thigh and two back patches. Pictured relaxed-wide straight legs/open hems, not measured personal fit; fibre, size and feel unknown. Exact existing owned tops/outers only, both standalone hems and supported layers. Reused photo bases retain original trousers/fabric/pocket geometry with visible warning; separate generated product is an approximation. No new personal stars/dedicated editorials; all held at curation rank0."
+        }
+      },
+      "brown-waffle--indigo-cargo-jeans--warm-sand": {
+        "recommendation": {
+          "title": "Indigo cargo study / brown waffle / sand half sleeve / layered",
+          "mood": "everyday",
+          "score": 0,
+          "status": "held",
+          "reason": "Cocoa waffle and indigo can read as earthy workwear, but both are dark and surface-led rather than graphic. The warm sand waffle torso becomes the main light/warm block; indigo anchors it, but a second warm centre can dilute the sleeve boundary. Held outside the old curated order; personal ratings remain independent.",
+          "principle": "A dark indigo utility base needs a deliberate upper hierarchy",
+          "focalPoint": "The upper colour field against stitched cargo denim"
+        },
+        "assessment": {
+          "points": [
+            25,
+            15,
+            15,
+            12,
+            12
+          ],
+          "note": "Cocoa waffle and indigo can read as earthy workwear, but both are dark and surface-led rather than graphic. The warm sand waffle torso becomes the main light/warm block; indigo anchors it, but a second warm centre can dilute the sleeve boundary. One flap cargo pocket per thigh and the large front patch pockets supply geometry; fibre, weight, stretch and actual personal fit are unknown. Shoes, accessories, model and background earn no points.",
+          "version": "valet-fashion-v24-indigo-cargo-denim",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Individual metadata-led editorial judgments against six supplied commercial views. Dark indigo, gold-brown double stitching, two large hip patch pockets, one flap cargo pocket per thigh and two back patches. Pictured relaxed-wide straight legs/open hems, not measured personal fit; fibre, size and feel unknown. Exact existing owned tops/outers only, both standalone hems and supported layers. Reused photo bases retain original trousers/fabric/pocket geometry with visible warning; separate generated product is an approximation. No new personal stars/dedicated editorials; all held at curation rank0."
+        }
+      },
+      "brown-waffle--indigo-cargo-jeans--navy-blue": {
+        "recommendation": {
+          "title": "Indigo cargo study / brown waffle / navy half sleeve / layered",
+          "mood": "everyday",
+          "score": 0,
+          "status": "held",
+          "reason": "Cocoa waffle and indigo can read as earthy workwear, but both are dark and surface-led rather than graphic. The smooth dusky-blue torso makes a muted blue-on-indigo study; it needs the exposed sleeves to avoid a single dark blue mass. Held outside the old curated order; personal ratings remain independent.",
+          "principle": "A dark indigo utility base needs a deliberate upper hierarchy",
+          "focalPoint": "The upper colour field against stitched cargo denim"
+        },
+        "assessment": {
+          "points": [
+            23,
+            13,
+            15,
+            11,
+            11
+          ],
+          "note": "Cocoa waffle and indigo can read as earthy workwear, but both are dark and surface-led rather than graphic. The smooth dusky-blue torso makes a muted blue-on-indigo study; it needs the exposed sleeves to avoid a single dark blue mass. One flap cargo pocket per thigh and the large front patch pockets supply geometry; fibre, weight, stretch and actual personal fit are unknown. Shoes, accessories, model and background earn no points.",
+          "version": "valet-fashion-v24-indigo-cargo-denim",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Individual metadata-led editorial judgments against six supplied commercial views. Dark indigo, gold-brown double stitching, two large hip patch pockets, one flap cargo pocket per thigh and two back patches. Pictured relaxed-wide straight legs/open hems, not measured personal fit; fibre, size and feel unknown. Exact existing owned tops/outers only, both standalone hems and supported layers. Reused photo bases retain original trousers/fabric/pocket geometry with visible warning; separate generated product is an approximation. No new personal stars/dedicated editorials; all held at curation rank0."
+        }
+      },
+      "brown-waffle--indigo-cargo-jeans--owned-deep-black-oversized-tee": {
+        "recommendation": {
+          "title": "Indigo cargo study / brown waffle / deep black oversized tee / layered",
+          "mood": "everyday",
+          "score": 0,
+          "status": "held",
+          "reason": "Cocoa waffle and indigo can read as earthy workwear, but both are dark and surface-led rather than graphic. The black waffle torso grounds the utility direction; the sleeve boundary and waffle grain carry more interest than the close black/indigo values. Held outside the old curated order; personal ratings remain independent.",
+          "principle": "A dark indigo utility base needs a deliberate upper hierarchy",
+          "focalPoint": "The upper colour field against stitched cargo denim"
+        },
+        "assessment": {
+          "points": [
+            24,
+            15,
+            15,
+            12,
+            12
+          ],
+          "note": "Cocoa waffle and indigo can read as earthy workwear, but both are dark and surface-led rather than graphic. The black waffle torso grounds the utility direction; the sleeve boundary and waffle grain carry more interest than the close black/indigo values. One flap cargo pocket per thigh and the large front patch pockets supply geometry; fibre, weight, stretch and actual personal fit are unknown. Shoes, accessories, model and background earn no points.",
+          "version": "valet-fashion-v24-indigo-cargo-denim",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Individual metadata-led editorial judgments against six supplied commercial views. Dark indigo, gold-brown double stitching, two large hip patch pockets, one flap cargo pocket per thigh and two back patches. Pictured relaxed-wide straight legs/open hems, not measured personal fit; fibre, size and feel unknown. Exact existing owned tops/outers only, both standalone hems and supported layers. Reused photo bases retain original trousers/fabric/pocket geometry with visible warning; separate generated product is an approximation. No new personal stars/dedicated editorials; all held at curation rank0."
+        }
+      },
+      "brown-waffle--indigo-cargo-jeans--owned-maroon-oversized-tee": {
+        "recommendation": {
+          "title": "Indigo cargo study / brown waffle / maroon oversized tee / layered",
+          "mood": "everyday",
+          "score": 0,
+          "status": "held",
+          "reason": "Cocoa waffle and indigo can read as earthy workwear, but both are dark and surface-led rather than graphic. The smooth wine torso is the warm focal block; indigo stays quiet, but another saturated inner can compete at the sleeves. Held outside the old curated order; personal ratings remain independent.",
+          "principle": "A dark indigo utility base needs a deliberate upper hierarchy",
+          "focalPoint": "The upper colour field against stitched cargo denim"
+        },
+        "assessment": {
+          "points": [
+            23,
+            13,
+            15,
+            11,
+            11
+          ],
+          "note": "Cocoa waffle and indigo can read as earthy workwear, but both are dark and surface-led rather than graphic. The smooth wine torso is the warm focal block; indigo stays quiet, but another saturated inner can compete at the sleeves. One flap cargo pocket per thigh and the large front patch pockets supply geometry; fibre, weight, stretch and actual personal fit are unknown. Shoes, accessories, model and background earn no points.",
+          "version": "valet-fashion-v24-indigo-cargo-denim",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Individual metadata-led editorial judgments against six supplied commercial views. Dark indigo, gold-brown double stitching, two large hip patch pockets, one flap cargo pocket per thigh and two back patches. Pictured relaxed-wide straight legs/open hems, not measured personal fit; fibre, size and feel unknown. Exact existing owned tops/outers only, both standalone hems and supported layers. Reused photo bases retain original trousers/fabric/pocket geometry with visible warning; separate generated product is an approximation. No new personal stars/dedicated editorials; all held at curation rank0."
+        }
+      },
+      "black-henley--indigo-cargo-jeans": {
+        "recommendation": {
+          "title": "Indigo cargo study / black henley / tucked",
+          "mood": "everyday",
+          "score": 0,
+          "status": "held",
+          "reason": "Black relies on the small Henley button line and denim seams; the torso can merge into the dark lower block. Tucking reveals the waist and large front patch pockets but may add bulk; a free hem conceals some hip detail and its actual length remains unknown. Held outside the old curated order; personal ratings remain independent.",
+          "principle": "A dark indigo utility base needs a deliberate upper hierarchy",
+          "focalPoint": "The upper colour field against stitched cargo denim"
+        },
+        "assessment": {
+          "points": [
+            25,
+            13,
+            16,
+            12,
+            12
+          ],
+          "note": "Black relies on the small Henley button line and denim seams; the torso can merge into the dark lower block. Tucking reveals the waist and large front patch pockets but may add bulk; a free hem conceals some hip detail and its actual length remains unknown. One flap cargo pocket per thigh and the large front patch pockets supply geometry; fibre, weight, stretch and actual personal fit are unknown. Shoes, accessories, model and background earn no points.",
+          "version": "valet-fashion-v24-indigo-cargo-denim",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Individual metadata-led editorial judgments against six supplied commercial views. Dark indigo, gold-brown double stitching, two large hip patch pockets, one flap cargo pocket per thigh and two back patches. Pictured relaxed-wide straight legs/open hems, not measured personal fit; fibre, size and feel unknown. Exact existing owned tops/outers only, both standalone hems and supported layers. Reused photo bases retain original trousers/fabric/pocket geometry with visible warning; separate generated product is an approximation. No new personal stars/dedicated editorials; all held at curation rank0."
+        }
+      },
+      "black-henley--indigo-cargo-jeans--untucked": {
+        "recommendation": {
+          "title": "Indigo cargo study / black henley / untucked",
+          "mood": "everyday",
+          "score": 0,
+          "status": "held",
+          "reason": "Black relies on the small Henley button line and denim seams; the torso can merge into the dark lower block. The free hem balances the relaxed-wide leg, but may cover the large hip pockets; actual top length and personal proportions remain unknown. Held outside the old curated order; personal ratings remain independent.",
+          "principle": "A dark indigo utility base needs a deliberate upper hierarchy",
+          "focalPoint": "The upper colour field against stitched cargo denim"
+        },
+        "assessment": {
+          "points": [
+            25,
+            13,
+            17,
+            12,
+            12
+          ],
+          "note": "Black relies on the small Henley button line and denim seams; the torso can merge into the dark lower block. The free hem balances the relaxed-wide leg, but may cover the large hip pockets; actual top length and personal proportions remain unknown. One flap cargo pocket per thigh and the large front patch pockets supply geometry; fibre, weight, stretch and actual personal fit are unknown. Shoes, accessories, model and background earn no points.",
+          "version": "valet-fashion-v24-indigo-cargo-denim",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Individual metadata-led editorial judgments against six supplied commercial views. Dark indigo, gold-brown double stitching, two large hip patch pockets, one flap cargo pocket per thigh and two back patches. Pictured relaxed-wide straight legs/open hems, not measured personal fit; fibre, size and feel unknown. Exact existing owned tops/outers only, both standalone hems and supported layers. Reused photo bases retain original trousers/fabric/pocket geometry with visible warning; separate generated product is an approximation. No new personal stars/dedicated editorials; all held at curation rank0."
+        }
+      },
+      "black-henley--indigo-cargo-jeans--reference": {
+        "recommendation": {
+          "title": "Indigo cargo study / black henley / charcoal half sleeve / layered",
+          "mood": "everyday",
+          "score": 0,
+          "status": "held",
+          "reason": "Black relies on the small Henley button line and denim seams; the torso can merge into the dark lower block. The charcoal waffle torso partly conceals the inner; exposed sleeves must supply the contrast and actual oversized-layer clearance remains unknown. Held outside the old curated order; personal ratings remain independent.",
+          "principle": "A dark indigo utility base needs a deliberate upper hierarchy",
+          "focalPoint": "The upper colour field against stitched cargo denim"
+        },
+        "assessment": {
+          "points": [
+            23,
+            12,
+            15,
+            11,
+            11
+          ],
+          "note": "Black relies on the small Henley button line and denim seams; the torso can merge into the dark lower block. The charcoal waffle torso partly conceals the inner; exposed sleeves must supply the contrast and actual oversized-layer clearance remains unknown. One flap cargo pocket per thigh and the large front patch pockets supply geometry; fibre, weight, stretch and actual personal fit are unknown. Shoes, accessories, model and background earn no points.",
+          "version": "valet-fashion-v24-indigo-cargo-denim",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Individual metadata-led editorial judgments against six supplied commercial views. Dark indigo, gold-brown double stitching, two large hip patch pockets, one flap cargo pocket per thigh and two back patches. Pictured relaxed-wide straight legs/open hems, not measured personal fit; fibre, size and feel unknown. Exact existing owned tops/outers only, both standalone hems and supported layers. Reused photo bases retain original trousers/fabric/pocket geometry with visible warning; separate generated product is an approximation. No new personal stars/dedicated editorials; all held at curation rank0."
+        }
+      },
+      "black-henley--indigo-cargo-jeans--charcoal": {
+        "recommendation": {
+          "title": "Indigo cargo study / black henley / charcoal half sleeve / layered",
+          "mood": "everyday",
+          "score": 0,
+          "status": "held",
+          "reason": "Black relies on the small Henley button line and denim seams; the torso can merge into the dark lower block. The charcoal waffle torso partly conceals the inner; exposed sleeves must supply the contrast and actual oversized-layer clearance remains unknown. Held outside the old curated order; personal ratings remain independent.",
+          "principle": "A dark indigo utility base needs a deliberate upper hierarchy",
+          "focalPoint": "The upper colour field against stitched cargo denim"
+        },
+        "assessment": {
+          "points": [
+            23,
+            12,
+            15,
+            11,
+            11
+          ],
+          "note": "Black relies on the small Henley button line and denim seams; the torso can merge into the dark lower block. The charcoal waffle torso partly conceals the inner; exposed sleeves must supply the contrast and actual oversized-layer clearance remains unknown. One flap cargo pocket per thigh and the large front patch pockets supply geometry; fibre, weight, stretch and actual personal fit are unknown. Shoes, accessories, model and background earn no points.",
+          "version": "valet-fashion-v24-indigo-cargo-denim",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Individual metadata-led editorial judgments against six supplied commercial views. Dark indigo, gold-brown double stitching, two large hip patch pockets, one flap cargo pocket per thigh and two back patches. Pictured relaxed-wide straight legs/open hems, not measured personal fit; fibre, size and feel unknown. Exact existing owned tops/outers only, both standalone hems and supported layers. Reused photo bases retain original trousers/fabric/pocket geometry with visible warning; separate generated product is an approximation. No new personal stars/dedicated editorials; all held at curation rank0."
+        }
+      },
+      "black-henley--indigo-cargo-jeans--warm-sand": {
+        "recommendation": {
+          "title": "Indigo cargo study / black henley / sand half sleeve / layered",
+          "mood": "everyday",
+          "score": 0,
+          "status": "held",
+          "reason": "Black relies on the small Henley button line and denim seams; the torso can merge into the dark lower block. The warm sand waffle torso becomes the main light/warm block; indigo anchors it, but a second warm centre can dilute the sleeve boundary. Held outside the old curated order; personal ratings remain independent.",
+          "principle": "A dark indigo utility base needs a deliberate upper hierarchy",
+          "focalPoint": "The upper colour field against stitched cargo denim"
+        },
+        "assessment": {
+          "points": [
+            27,
+            17,
+            15,
+            12,
+            13
+          ],
+          "note": "Black relies on the small Henley button line and denim seams; the torso can merge into the dark lower block. The warm sand waffle torso becomes the main light/warm block; indigo anchors it, but a second warm centre can dilute the sleeve boundary. One flap cargo pocket per thigh and the large front patch pockets supply geometry; fibre, weight, stretch and actual personal fit are unknown. Shoes, accessories, model and background earn no points.",
+          "version": "valet-fashion-v24-indigo-cargo-denim",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Individual metadata-led editorial judgments against six supplied commercial views. Dark indigo, gold-brown double stitching, two large hip patch pockets, one flap cargo pocket per thigh and two back patches. Pictured relaxed-wide straight legs/open hems, not measured personal fit; fibre, size and feel unknown. Exact existing owned tops/outers only, both standalone hems and supported layers. Reused photo bases retain original trousers/fabric/pocket geometry with visible warning; separate generated product is an approximation. No new personal stars/dedicated editorials; all held at curation rank0."
+        }
+      },
+      "black-henley--indigo-cargo-jeans--navy-blue": {
+        "recommendation": {
+          "title": "Indigo cargo study / black henley / navy half sleeve / layered",
+          "mood": "everyday",
+          "score": 0,
+          "status": "held",
+          "reason": "Black relies on the small Henley button line and denim seams; the torso can merge into the dark lower block. The smooth dusky-blue torso makes a muted blue-on-indigo study; it needs the exposed sleeves to avoid a single dark blue mass. Held outside the old curated order; personal ratings remain independent.",
+          "principle": "A dark indigo utility base needs a deliberate upper hierarchy",
+          "focalPoint": "The upper colour field against stitched cargo denim"
+        },
+        "assessment": {
+          "points": [
+            23,
+            12,
+            15,
+            11,
+            11
+          ],
+          "note": "Black relies on the small Henley button line and denim seams; the torso can merge into the dark lower block. The smooth dusky-blue torso makes a muted blue-on-indigo study; it needs the exposed sleeves to avoid a single dark blue mass. One flap cargo pocket per thigh and the large front patch pockets supply geometry; fibre, weight, stretch and actual personal fit are unknown. Shoes, accessories, model and background earn no points.",
+          "version": "valet-fashion-v24-indigo-cargo-denim",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Individual metadata-led editorial judgments against six supplied commercial views. Dark indigo, gold-brown double stitching, two large hip patch pockets, one flap cargo pocket per thigh and two back patches. Pictured relaxed-wide straight legs/open hems, not measured personal fit; fibre, size and feel unknown. Exact existing owned tops/outers only, both standalone hems and supported layers. Reused photo bases retain original trousers/fabric/pocket geometry with visible warning; separate generated product is an approximation. No new personal stars/dedicated editorials; all held at curation rank0."
+        }
+      },
+      "black-henley--indigo-cargo-jeans--owned-deep-black-oversized-tee": {
+        "recommendation": {
+          "title": "Indigo cargo study / black henley / deep black oversized tee / layered",
+          "mood": "everyday",
+          "score": 0,
+          "status": "held",
+          "reason": "Black relies on the small Henley button line and denim seams; the torso can merge into the dark lower block. The black waffle torso grounds the utility direction; the sleeve boundary and waffle grain carry more interest than the close black/indigo values. Held outside the old curated order; personal ratings remain independent.",
+          "principle": "A dark indigo utility base needs a deliberate upper hierarchy",
+          "focalPoint": "The upper colour field against stitched cargo denim"
+        },
+        "assessment": {
+          "points": [
+            24,
+            13,
+            15,
+            11,
+            12
+          ],
+          "note": "Black relies on the small Henley button line and denim seams; the torso can merge into the dark lower block. The black waffle torso grounds the utility direction; the sleeve boundary and waffle grain carry more interest than the close black/indigo values. One flap cargo pocket per thigh and the large front patch pockets supply geometry; fibre, weight, stretch and actual personal fit are unknown. Shoes, accessories, model and background earn no points.",
+          "version": "valet-fashion-v24-indigo-cargo-denim",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Individual metadata-led editorial judgments against six supplied commercial views. Dark indigo, gold-brown double stitching, two large hip patch pockets, one flap cargo pocket per thigh and two back patches. Pictured relaxed-wide straight legs/open hems, not measured personal fit; fibre, size and feel unknown. Exact existing owned tops/outers only, both standalone hems and supported layers. Reused photo bases retain original trousers/fabric/pocket geometry with visible warning; separate generated product is an approximation. No new personal stars/dedicated editorials; all held at curation rank0."
+        }
+      },
+      "black-henley--indigo-cargo-jeans--owned-maroon-oversized-tee": {
+        "recommendation": {
+          "title": "Indigo cargo study / black henley / maroon oversized tee / layered",
+          "mood": "everyday",
+          "score": 0,
+          "status": "held",
+          "reason": "Black relies on the small Henley button line and denim seams; the torso can merge into the dark lower block. The smooth wine torso is the warm focal block; indigo stays quiet, but another saturated inner can compete at the sleeves. Held outside the old curated order; personal ratings remain independent.",
+          "principle": "A dark indigo utility base needs a deliberate upper hierarchy",
+          "focalPoint": "The upper colour field against stitched cargo denim"
+        },
+        "assessment": {
+          "points": [
+            25,
+            15,
+            15,
+            11,
+            12
+          ],
+          "note": "Black relies on the small Henley button line and denim seams; the torso can merge into the dark lower block. The smooth wine torso is the warm focal block; indigo stays quiet, but another saturated inner can compete at the sleeves. One flap cargo pocket per thigh and the large front patch pockets supply geometry; fibre, weight, stretch and actual personal fit are unknown. Shoes, accessories, model and background earn no points.",
+          "version": "valet-fashion-v24-indigo-cargo-denim",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Individual metadata-led editorial judgments against six supplied commercial views. Dark indigo, gold-brown double stitching, two large hip patch pockets, one flap cargo pocket per thigh and two back patches. Pictured relaxed-wide straight legs/open hems, not measured personal fit; fibre, size and feel unknown. Exact existing owned tops/outers only, both standalone hems and supported layers. Reused photo bases retain original trousers/fabric/pocket geometry with visible warning; separate generated product is an approximation. No new personal stars/dedicated editorials; all held at curation rank0."
+        }
+      },
+      "maroon-henley--indigo-cargo-jeans": {
+        "recommendation": {
+          "title": "Indigo cargo study / maroon henley / tucked",
+          "mood": "everyday",
+          "score": 0,
+          "status": "held",
+          "reason": "Muted wine adds restrained warmth against indigo; the short placket gives detail without a second strong colour. Tucking reveals the waist and large front patch pockets but may add bulk; a free hem conceals some hip detail and its actual length remains unknown. Held outside the old curated order; personal ratings remain independent.",
+          "principle": "A dark indigo utility base needs a deliberate upper hierarchy",
+          "focalPoint": "The upper colour field against stitched cargo denim"
+        },
+        "assessment": {
+          "points": [
+            26,
+            15,
+            16,
+            12,
+            13
+          ],
+          "note": "Muted wine adds restrained warmth against indigo; the short placket gives detail without a second strong colour. Tucking reveals the waist and large front patch pockets but may add bulk; a free hem conceals some hip detail and its actual length remains unknown. One flap cargo pocket per thigh and the large front patch pockets supply geometry; fibre, weight, stretch and actual personal fit are unknown. Shoes, accessories, model and background earn no points.",
+          "version": "valet-fashion-v24-indigo-cargo-denim",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Individual metadata-led editorial judgments against six supplied commercial views. Dark indigo, gold-brown double stitching, two large hip patch pockets, one flap cargo pocket per thigh and two back patches. Pictured relaxed-wide straight legs/open hems, not measured personal fit; fibre, size and feel unknown. Exact existing owned tops/outers only, both standalone hems and supported layers. Reused photo bases retain original trousers/fabric/pocket geometry with visible warning; separate generated product is an approximation. No new personal stars/dedicated editorials; all held at curation rank0."
+        }
+      },
+      "maroon-henley--indigo-cargo-jeans--untucked": {
+        "recommendation": {
+          "title": "Indigo cargo study / maroon henley / untucked",
+          "mood": "everyday",
+          "score": 0,
+          "status": "held",
+          "reason": "Muted wine adds restrained warmth against indigo; the short placket gives detail without a second strong colour. The free hem balances the relaxed-wide leg, but may cover the large hip pockets; actual top length and personal proportions remain unknown. Held outside the old curated order; personal ratings remain independent.",
+          "principle": "A dark indigo utility base needs a deliberate upper hierarchy",
+          "focalPoint": "The upper colour field against stitched cargo denim"
+        },
+        "assessment": {
+          "points": [
+            26,
+            15,
+            17,
+            12,
+            13
+          ],
+          "note": "Muted wine adds restrained warmth against indigo; the short placket gives detail without a second strong colour. The free hem balances the relaxed-wide leg, but may cover the large hip pockets; actual top length and personal proportions remain unknown. One flap cargo pocket per thigh and the large front patch pockets supply geometry; fibre, weight, stretch and actual personal fit are unknown. Shoes, accessories, model and background earn no points.",
+          "version": "valet-fashion-v24-indigo-cargo-denim",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Individual metadata-led editorial judgments against six supplied commercial views. Dark indigo, gold-brown double stitching, two large hip patch pockets, one flap cargo pocket per thigh and two back patches. Pictured relaxed-wide straight legs/open hems, not measured personal fit; fibre, size and feel unknown. Exact existing owned tops/outers only, both standalone hems and supported layers. Reused photo bases retain original trousers/fabric/pocket geometry with visible warning; separate generated product is an approximation. No new personal stars/dedicated editorials; all held at curation rank0."
+        }
+      },
+      "maroon-henley--indigo-cargo-jeans--reference": {
+        "recommendation": {
+          "title": "Indigo cargo study / maroon henley / charcoal half sleeve / layered",
+          "mood": "everyday",
+          "score": 0,
+          "status": "held",
+          "reason": "Muted wine adds restrained warmth against indigo; the short placket gives detail without a second strong colour. The charcoal waffle torso partly conceals the inner; exposed sleeves must supply the contrast and actual oversized-layer clearance remains unknown. Held outside the old curated order; personal ratings remain independent.",
+          "principle": "A dark indigo utility base needs a deliberate upper hierarchy",
+          "focalPoint": "The upper colour field against stitched cargo denim"
+        },
+        "assessment": {
+          "points": [
+            25,
+            15,
+            15,
+            11,
+            12
+          ],
+          "note": "Muted wine adds restrained warmth against indigo; the short placket gives detail without a second strong colour. The charcoal waffle torso partly conceals the inner; exposed sleeves must supply the contrast and actual oversized-layer clearance remains unknown. One flap cargo pocket per thigh and the large front patch pockets supply geometry; fibre, weight, stretch and actual personal fit are unknown. Shoes, accessories, model and background earn no points.",
+          "version": "valet-fashion-v24-indigo-cargo-denim",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Individual metadata-led editorial judgments against six supplied commercial views. Dark indigo, gold-brown double stitching, two large hip patch pockets, one flap cargo pocket per thigh and two back patches. Pictured relaxed-wide straight legs/open hems, not measured personal fit; fibre, size and feel unknown. Exact existing owned tops/outers only, both standalone hems and supported layers. Reused photo bases retain original trousers/fabric/pocket geometry with visible warning; separate generated product is an approximation. No new personal stars/dedicated editorials; all held at curation rank0."
+        }
+      },
+      "maroon-henley--indigo-cargo-jeans--charcoal": {
+        "recommendation": {
+          "title": "Indigo cargo study / maroon henley / charcoal half sleeve / layered",
+          "mood": "everyday",
+          "score": 0,
+          "status": "held",
+          "reason": "Muted wine adds restrained warmth against indigo; the short placket gives detail without a second strong colour. The charcoal waffle torso partly conceals the inner; exposed sleeves must supply the contrast and actual oversized-layer clearance remains unknown. Held outside the old curated order; personal ratings remain independent.",
+          "principle": "A dark indigo utility base needs a deliberate upper hierarchy",
+          "focalPoint": "The upper colour field against stitched cargo denim"
+        },
+        "assessment": {
+          "points": [
+            25,
+            15,
+            15,
+            11,
+            12
+          ],
+          "note": "Muted wine adds restrained warmth against indigo; the short placket gives detail without a second strong colour. The charcoal waffle torso partly conceals the inner; exposed sleeves must supply the contrast and actual oversized-layer clearance remains unknown. One flap cargo pocket per thigh and the large front patch pockets supply geometry; fibre, weight, stretch and actual personal fit are unknown. Shoes, accessories, model and background earn no points.",
+          "version": "valet-fashion-v24-indigo-cargo-denim",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Individual metadata-led editorial judgments against six supplied commercial views. Dark indigo, gold-brown double stitching, two large hip patch pockets, one flap cargo pocket per thigh and two back patches. Pictured relaxed-wide straight legs/open hems, not measured personal fit; fibre, size and feel unknown. Exact existing owned tops/outers only, both standalone hems and supported layers. Reused photo bases retain original trousers/fabric/pocket geometry with visible warning; separate generated product is an approximation. No new personal stars/dedicated editorials; all held at curation rank0."
+        }
+      },
+      "maroon-henley--indigo-cargo-jeans--warm-sand": {
+        "recommendation": {
+          "title": "Indigo cargo study / maroon henley / sand half sleeve / layered",
+          "mood": "everyday",
+          "score": 0,
+          "status": "held",
+          "reason": "Muted wine adds restrained warmth against indigo; the short placket gives detail without a second strong colour. The warm sand waffle torso becomes the main light/warm block; indigo anchors it, but a second warm centre can dilute the sleeve boundary. Held outside the old curated order; personal ratings remain independent.",
+          "principle": "A dark indigo utility base needs a deliberate upper hierarchy",
+          "focalPoint": "The upper colour field against stitched cargo denim"
+        },
+        "assessment": {
+          "points": [
+            26,
+            17,
+            15,
+            12,
+            13
+          ],
+          "note": "Muted wine adds restrained warmth against indigo; the short placket gives detail without a second strong colour. The warm sand waffle torso becomes the main light/warm block; indigo anchors it, but a second warm centre can dilute the sleeve boundary. One flap cargo pocket per thigh and the large front patch pockets supply geometry; fibre, weight, stretch and actual personal fit are unknown. Shoes, accessories, model and background earn no points.",
+          "version": "valet-fashion-v24-indigo-cargo-denim",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Individual metadata-led editorial judgments against six supplied commercial views. Dark indigo, gold-brown double stitching, two large hip patch pockets, one flap cargo pocket per thigh and two back patches. Pictured relaxed-wide straight legs/open hems, not measured personal fit; fibre, size and feel unknown. Exact existing owned tops/outers only, both standalone hems and supported layers. Reused photo bases retain original trousers/fabric/pocket geometry with visible warning; separate generated product is an approximation. No new personal stars/dedicated editorials; all held at curation rank0."
+        }
+      },
+      "maroon-henley--indigo-cargo-jeans--navy-blue": {
+        "recommendation": {
+          "title": "Indigo cargo study / maroon henley / navy half sleeve / layered",
+          "mood": "everyday",
+          "score": 0,
+          "status": "held",
+          "reason": "Muted wine adds restrained warmth against indigo; the short placket gives detail without a second strong colour. The smooth dusky-blue torso makes a muted blue-on-indigo study; it needs the exposed sleeves to avoid a single dark blue mass. Held outside the old curated order; personal ratings remain independent.",
+          "principle": "A dark indigo utility base needs a deliberate upper hierarchy",
+          "focalPoint": "The upper colour field against stitched cargo denim"
+        },
+        "assessment": {
+          "points": [
+            24,
+            14,
+            15,
+            11,
+            12
+          ],
+          "note": "Muted wine adds restrained warmth against indigo; the short placket gives detail without a second strong colour. The smooth dusky-blue torso makes a muted blue-on-indigo study; it needs the exposed sleeves to avoid a single dark blue mass. One flap cargo pocket per thigh and the large front patch pockets supply geometry; fibre, weight, stretch and actual personal fit are unknown. Shoes, accessories, model and background earn no points.",
+          "version": "valet-fashion-v24-indigo-cargo-denim",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Individual metadata-led editorial judgments against six supplied commercial views. Dark indigo, gold-brown double stitching, two large hip patch pockets, one flap cargo pocket per thigh and two back patches. Pictured relaxed-wide straight legs/open hems, not measured personal fit; fibre, size and feel unknown. Exact existing owned tops/outers only, both standalone hems and supported layers. Reused photo bases retain original trousers/fabric/pocket geometry with visible warning; separate generated product is an approximation. No new personal stars/dedicated editorials; all held at curation rank0."
+        }
+      },
+      "maroon-henley--indigo-cargo-jeans--owned-deep-black-oversized-tee": {
+        "recommendation": {
+          "title": "Indigo cargo study / maroon henley / deep black oversized tee / layered",
+          "mood": "everyday",
+          "score": 0,
+          "status": "held",
+          "reason": "Muted wine adds restrained warmth against indigo; the short placket gives detail without a second strong colour. The black waffle torso grounds the utility direction; the sleeve boundary and waffle grain carry more interest than the close black/indigo values. Held outside the old curated order; personal ratings remain independent.",
+          "principle": "A dark indigo utility base needs a deliberate upper hierarchy",
+          "focalPoint": "The upper colour field against stitched cargo denim"
+        },
+        "assessment": {
+          "points": [
+            26,
+            16,
+            15,
+            11,
+            13
+          ],
+          "note": "Muted wine adds restrained warmth against indigo; the short placket gives detail without a second strong colour. The black waffle torso grounds the utility direction; the sleeve boundary and waffle grain carry more interest than the close black/indigo values. One flap cargo pocket per thigh and the large front patch pockets supply geometry; fibre, weight, stretch and actual personal fit are unknown. Shoes, accessories, model and background earn no points.",
+          "version": "valet-fashion-v24-indigo-cargo-denim",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Individual metadata-led editorial judgments against six supplied commercial views. Dark indigo, gold-brown double stitching, two large hip patch pockets, one flap cargo pocket per thigh and two back patches. Pictured relaxed-wide straight legs/open hems, not measured personal fit; fibre, size and feel unknown. Exact existing owned tops/outers only, both standalone hems and supported layers. Reused photo bases retain original trousers/fabric/pocket geometry with visible warning; separate generated product is an approximation. No new personal stars/dedicated editorials; all held at curation rank0."
+        }
+      },
+      "maroon-henley--indigo-cargo-jeans--owned-maroon-oversized-tee": {
+        "recommendation": {
+          "title": "Indigo cargo study / maroon henley / maroon oversized tee / layered",
+          "mood": "everyday",
+          "score": 0,
+          "status": "held",
+          "reason": "Muted wine adds restrained warmth against indigo; the short placket gives detail without a second strong colour. The smooth wine torso is the warm focal block; indigo stays quiet, but another saturated inner can compete at the sleeves. Held outside the old curated order; personal ratings remain independent.",
+          "principle": "A dark indigo utility base needs a deliberate upper hierarchy",
+          "focalPoint": "The upper colour field against stitched cargo denim"
+        },
+        "assessment": {
+          "points": [
+            24,
+            13,
+            15,
+            11,
+            11
+          ],
+          "note": "Muted wine adds restrained warmth against indigo; the short placket gives detail without a second strong colour. The smooth wine torso is the warm focal block; indigo stays quiet, but another saturated inner can compete at the sleeves. One flap cargo pocket per thigh and the large front patch pockets supply geometry; fibre, weight, stretch and actual personal fit are unknown. Shoes, accessories, model and background earn no points.",
+          "version": "valet-fashion-v24-indigo-cargo-denim",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Individual metadata-led editorial judgments against six supplied commercial views. Dark indigo, gold-brown double stitching, two large hip patch pockets, one flap cargo pocket per thigh and two back patches. Pictured relaxed-wide straight legs/open hems, not measured personal fit; fibre, size and feel unknown. Exact existing owned tops/outers only, both standalone hems and supported layers. Reused photo bases retain original trousers/fabric/pocket geometry with visible warning; separate generated product is an approximation. No new personal stars/dedicated editorials; all held at curation rank0."
+        }
+      },
+      "green-henley--indigo-cargo-jeans": {
+        "recommendation": {
+          "title": "Indigo cargo study / green henley / tucked",
+          "mood": "everyday",
+          "score": 0,
+          "status": "held",
+          "reason": "Deep green gives indigo a quiet earthy neighbour; the two dark values need seams and the placket for definition. Tucking reveals the waist and large front patch pockets but may add bulk; a free hem conceals some hip detail and its actual length remains unknown. Held outside the old curated order; personal ratings remain independent.",
+          "principle": "A dark indigo utility base needs a deliberate upper hierarchy",
+          "focalPoint": "The upper colour field against stitched cargo denim"
+        },
+        "assessment": {
+          "points": [
+            26,
+            15,
+            16,
+            12,
+            13
+          ],
+          "note": "Deep green gives indigo a quiet earthy neighbour; the two dark values need seams and the placket for definition. Tucking reveals the waist and large front patch pockets but may add bulk; a free hem conceals some hip detail and its actual length remains unknown. One flap cargo pocket per thigh and the large front patch pockets supply geometry; fibre, weight, stretch and actual personal fit are unknown. Shoes, accessories, model and background earn no points.",
+          "version": "valet-fashion-v24-indigo-cargo-denim",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Individual metadata-led editorial judgments against six supplied commercial views. Dark indigo, gold-brown double stitching, two large hip patch pockets, one flap cargo pocket per thigh and two back patches. Pictured relaxed-wide straight legs/open hems, not measured personal fit; fibre, size and feel unknown. Exact existing owned tops/outers only, both standalone hems and supported layers. Reused photo bases retain original trousers/fabric/pocket geometry with visible warning; separate generated product is an approximation. No new personal stars/dedicated editorials; all held at curation rank0."
+        }
+      },
+      "green-henley--indigo-cargo-jeans--untucked": {
+        "recommendation": {
+          "title": "Indigo cargo study / green henley / untucked",
+          "mood": "everyday",
+          "score": 0,
+          "status": "held",
+          "reason": "Deep green gives indigo a quiet earthy neighbour; the two dark values need seams and the placket for definition. The free hem balances the relaxed-wide leg, but may cover the large hip pockets; actual top length and personal proportions remain unknown. Held outside the old curated order; personal ratings remain independent.",
+          "principle": "A dark indigo utility base needs a deliberate upper hierarchy",
+          "focalPoint": "The upper colour field against stitched cargo denim"
+        },
+        "assessment": {
+          "points": [
+            26,
+            15,
+            17,
+            12,
+            13
+          ],
+          "note": "Deep green gives indigo a quiet earthy neighbour; the two dark values need seams and the placket for definition. The free hem balances the relaxed-wide leg, but may cover the large hip pockets; actual top length and personal proportions remain unknown. One flap cargo pocket per thigh and the large front patch pockets supply geometry; fibre, weight, stretch and actual personal fit are unknown. Shoes, accessories, model and background earn no points.",
+          "version": "valet-fashion-v24-indigo-cargo-denim",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Individual metadata-led editorial judgments against six supplied commercial views. Dark indigo, gold-brown double stitching, two large hip patch pockets, one flap cargo pocket per thigh and two back patches. Pictured relaxed-wide straight legs/open hems, not measured personal fit; fibre, size and feel unknown. Exact existing owned tops/outers only, both standalone hems and supported layers. Reused photo bases retain original trousers/fabric/pocket geometry with visible warning; separate generated product is an approximation. No new personal stars/dedicated editorials; all held at curation rank0."
+        }
+      },
+      "green-henley--indigo-cargo-jeans--reference": {
+        "recommendation": {
+          "title": "Indigo cargo study / green henley / charcoal half sleeve / layered",
+          "mood": "everyday",
+          "score": 0,
+          "status": "held",
+          "reason": "Deep green gives indigo a quiet earthy neighbour; the two dark values need seams and the placket for definition. The charcoal waffle torso partly conceals the inner; exposed sleeves must supply the contrast and actual oversized-layer clearance remains unknown. Held outside the old curated order; personal ratings remain independent.",
+          "principle": "A dark indigo utility base needs a deliberate upper hierarchy",
+          "focalPoint": "The upper colour field against stitched cargo denim"
+        },
+        "assessment": {
+          "points": [
+            25,
+            15,
+            15,
+            11,
+            12
+          ],
+          "note": "Deep green gives indigo a quiet earthy neighbour; the two dark values need seams and the placket for definition. The charcoal waffle torso partly conceals the inner; exposed sleeves must supply the contrast and actual oversized-layer clearance remains unknown. One flap cargo pocket per thigh and the large front patch pockets supply geometry; fibre, weight, stretch and actual personal fit are unknown. Shoes, accessories, model and background earn no points.",
+          "version": "valet-fashion-v24-indigo-cargo-denim",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Individual metadata-led editorial judgments against six supplied commercial views. Dark indigo, gold-brown double stitching, two large hip patch pockets, one flap cargo pocket per thigh and two back patches. Pictured relaxed-wide straight legs/open hems, not measured personal fit; fibre, size and feel unknown. Exact existing owned tops/outers only, both standalone hems and supported layers. Reused photo bases retain original trousers/fabric/pocket geometry with visible warning; separate generated product is an approximation. No new personal stars/dedicated editorials; all held at curation rank0."
+        }
+      },
+      "green-henley--indigo-cargo-jeans--charcoal": {
+        "recommendation": {
+          "title": "Indigo cargo study / green henley / charcoal half sleeve / layered",
+          "mood": "everyday",
+          "score": 0,
+          "status": "held",
+          "reason": "Deep green gives indigo a quiet earthy neighbour; the two dark values need seams and the placket for definition. The charcoal waffle torso partly conceals the inner; exposed sleeves must supply the contrast and actual oversized-layer clearance remains unknown. Held outside the old curated order; personal ratings remain independent.",
+          "principle": "A dark indigo utility base needs a deliberate upper hierarchy",
+          "focalPoint": "The upper colour field against stitched cargo denim"
+        },
+        "assessment": {
+          "points": [
+            25,
+            15,
+            15,
+            11,
+            12
+          ],
+          "note": "Deep green gives indigo a quiet earthy neighbour; the two dark values need seams and the placket for definition. The charcoal waffle torso partly conceals the inner; exposed sleeves must supply the contrast and actual oversized-layer clearance remains unknown. One flap cargo pocket per thigh and the large front patch pockets supply geometry; fibre, weight, stretch and actual personal fit are unknown. Shoes, accessories, model and background earn no points.",
+          "version": "valet-fashion-v24-indigo-cargo-denim",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Individual metadata-led editorial judgments against six supplied commercial views. Dark indigo, gold-brown double stitching, two large hip patch pockets, one flap cargo pocket per thigh and two back patches. Pictured relaxed-wide straight legs/open hems, not measured personal fit; fibre, size and feel unknown. Exact existing owned tops/outers only, both standalone hems and supported layers. Reused photo bases retain original trousers/fabric/pocket geometry with visible warning; separate generated product is an approximation. No new personal stars/dedicated editorials; all held at curation rank0."
+        }
+      },
+      "green-henley--indigo-cargo-jeans--warm-sand": {
+        "recommendation": {
+          "title": "Indigo cargo study / green henley / sand half sleeve / layered",
+          "mood": "everyday",
+          "score": 0,
+          "status": "held",
+          "reason": "Deep green gives indigo a quiet earthy neighbour; the two dark values need seams and the placket for definition. The warm sand waffle torso becomes the main light/warm block; indigo anchors it, but a second warm centre can dilute the sleeve boundary. Held outside the old curated order; personal ratings remain independent.",
+          "principle": "A dark indigo utility base needs a deliberate upper hierarchy",
+          "focalPoint": "The upper colour field against stitched cargo denim"
+        },
+        "assessment": {
+          "points": [
+            27,
+            17,
+            15,
+            12,
+            13
+          ],
+          "note": "Deep green gives indigo a quiet earthy neighbour; the two dark values need seams and the placket for definition. The warm sand waffle torso becomes the main light/warm block; indigo anchors it, but a second warm centre can dilute the sleeve boundary. One flap cargo pocket per thigh and the large front patch pockets supply geometry; fibre, weight, stretch and actual personal fit are unknown. Shoes, accessories, model and background earn no points.",
+          "version": "valet-fashion-v24-indigo-cargo-denim",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Individual metadata-led editorial judgments against six supplied commercial views. Dark indigo, gold-brown double stitching, two large hip patch pockets, one flap cargo pocket per thigh and two back patches. Pictured relaxed-wide straight legs/open hems, not measured personal fit; fibre, size and feel unknown. Exact existing owned tops/outers only, both standalone hems and supported layers. Reused photo bases retain original trousers/fabric/pocket geometry with visible warning; separate generated product is an approximation. No new personal stars/dedicated editorials; all held at curation rank0."
+        }
+      },
+      "green-henley--indigo-cargo-jeans--navy-blue": {
+        "recommendation": {
+          "title": "Indigo cargo study / green henley / navy half sleeve / layered",
+          "mood": "everyday",
+          "score": 0,
+          "status": "held",
+          "reason": "Deep green gives indigo a quiet earthy neighbour; the two dark values need seams and the placket for definition. The smooth dusky-blue torso makes a muted blue-on-indigo study; it needs the exposed sleeves to avoid a single dark blue mass. Held outside the old curated order; personal ratings remain independent.",
+          "principle": "A dark indigo utility base needs a deliberate upper hierarchy",
+          "focalPoint": "The upper colour field against stitched cargo denim"
+        },
+        "assessment": {
+          "points": [
+            24,
+            14,
+            15,
+            11,
+            12
+          ],
+          "note": "Deep green gives indigo a quiet earthy neighbour; the two dark values need seams and the placket for definition. The smooth dusky-blue torso makes a muted blue-on-indigo study; it needs the exposed sleeves to avoid a single dark blue mass. One flap cargo pocket per thigh and the large front patch pockets supply geometry; fibre, weight, stretch and actual personal fit are unknown. Shoes, accessories, model and background earn no points.",
+          "version": "valet-fashion-v24-indigo-cargo-denim",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Individual metadata-led editorial judgments against six supplied commercial views. Dark indigo, gold-brown double stitching, two large hip patch pockets, one flap cargo pocket per thigh and two back patches. Pictured relaxed-wide straight legs/open hems, not measured personal fit; fibre, size and feel unknown. Exact existing owned tops/outers only, both standalone hems and supported layers. Reused photo bases retain original trousers/fabric/pocket geometry with visible warning; separate generated product is an approximation. No new personal stars/dedicated editorials; all held at curation rank0."
+        }
+      },
+      "green-henley--indigo-cargo-jeans--owned-deep-black-oversized-tee": {
+        "recommendation": {
+          "title": "Indigo cargo study / green henley / deep black oversized tee / layered",
+          "mood": "everyday",
+          "score": 0,
+          "status": "held",
+          "reason": "Deep green gives indigo a quiet earthy neighbour; the two dark values need seams and the placket for definition. The black waffle torso grounds the utility direction; the sleeve boundary and waffle grain carry more interest than the close black/indigo values. Held outside the old curated order; personal ratings remain independent.",
+          "principle": "A dark indigo utility base needs a deliberate upper hierarchy",
+          "focalPoint": "The upper colour field against stitched cargo denim"
+        },
+        "assessment": {
+          "points": [
+            26,
+            16,
+            15,
+            11,
+            13
+          ],
+          "note": "Deep green gives indigo a quiet earthy neighbour; the two dark values need seams and the placket for definition. The black waffle torso grounds the utility direction; the sleeve boundary and waffle grain carry more interest than the close black/indigo values. One flap cargo pocket per thigh and the large front patch pockets supply geometry; fibre, weight, stretch and actual personal fit are unknown. Shoes, accessories, model and background earn no points.",
+          "version": "valet-fashion-v24-indigo-cargo-denim",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Individual metadata-led editorial judgments against six supplied commercial views. Dark indigo, gold-brown double stitching, two large hip patch pockets, one flap cargo pocket per thigh and two back patches. Pictured relaxed-wide straight legs/open hems, not measured personal fit; fibre, size and feel unknown. Exact existing owned tops/outers only, both standalone hems and supported layers. Reused photo bases retain original trousers/fabric/pocket geometry with visible warning; separate generated product is an approximation. No new personal stars/dedicated editorials; all held at curation rank0."
+        }
+      },
+      "green-henley--indigo-cargo-jeans--owned-maroon-oversized-tee": {
+        "recommendation": {
+          "title": "Indigo cargo study / green henley / maroon oversized tee / layered",
+          "mood": "everyday",
+          "score": 0,
+          "status": "held",
+          "reason": "Deep green gives indigo a quiet earthy neighbour; the two dark values need seams and the placket for definition. The smooth wine torso is the warm focal block; indigo stays quiet, but another saturated inner can compete at the sleeves. Held outside the old curated order; personal ratings remain independent.",
+          "principle": "A dark indigo utility base needs a deliberate upper hierarchy",
+          "focalPoint": "The upper colour field against stitched cargo denim"
+        },
+        "assessment": {
+          "points": [
+            24,
+            14,
+            15,
+            11,
+            12
+          ],
+          "note": "Deep green gives indigo a quiet earthy neighbour; the two dark values need seams and the placket for definition. The smooth wine torso is the warm focal block; indigo stays quiet, but another saturated inner can compete at the sleeves. One flap cargo pocket per thigh and the large front patch pockets supply geometry; fibre, weight, stretch and actual personal fit are unknown. Shoes, accessories, model and background earn no points.",
+          "version": "valet-fashion-v24-indigo-cargo-denim",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Individual metadata-led editorial judgments against six supplied commercial views. Dark indigo, gold-brown double stitching, two large hip patch pockets, one flap cargo pocket per thigh and two back patches. Pictured relaxed-wide straight legs/open hems, not measured personal fit; fibre, size and feel unknown. Exact existing owned tops/outers only, both standalone hems and supported layers. Reused photo bases retain original trousers/fabric/pocket geometry with visible warning; separate generated product is an approximation. No new personal stars/dedicated editorials; all held at curation rank0."
+        }
+      },
+      "white-henley--indigo-cargo-jeans": {
+        "recommendation": {
+          "title": "Indigo cargo study / white henley / tucked",
+          "mood": "everyday",
+          "score": 0,
+          "status": "held",
+          "reason": "Warm white creates a clear light upper field; the four-button line makes the simple utility contrast less anonymous. Tucking reveals the waist and large front patch pockets but may add bulk; a free hem conceals some hip detail and its actual length remains unknown. Held outside the old curated order; personal ratings remain independent.",
+          "principle": "A dark indigo utility base needs a deliberate upper hierarchy",
+          "focalPoint": "The upper colour field against stitched cargo denim"
+        },
+        "assessment": {
+          "points": [
+            29,
+            19,
+            16,
+            13,
+            14
+          ],
+          "note": "Warm white creates a clear light upper field; the four-button line makes the simple utility contrast less anonymous. Tucking reveals the waist and large front patch pockets but may add bulk; a free hem conceals some hip detail and its actual length remains unknown. One flap cargo pocket per thigh and the large front patch pockets supply geometry; fibre, weight, stretch and actual personal fit are unknown. Shoes, accessories, model and background earn no points.",
+          "version": "valet-fashion-v24-indigo-cargo-denim",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Individual metadata-led editorial judgments against six supplied commercial views. Dark indigo, gold-brown double stitching, two large hip patch pockets, one flap cargo pocket per thigh and two back patches. Pictured relaxed-wide straight legs/open hems, not measured personal fit; fibre, size and feel unknown. Exact existing owned tops/outers only, both standalone hems and supported layers. Reused photo bases retain original trousers/fabric/pocket geometry with visible warning; separate generated product is an approximation. No new personal stars/dedicated editorials; all held at curation rank0."
+        }
+      },
+      "white-henley--indigo-cargo-jeans--untucked": {
+        "recommendation": {
+          "title": "Indigo cargo study / white henley / untucked",
+          "mood": "everyday",
+          "score": 0,
+          "status": "held",
+          "reason": "Warm white creates a clear light upper field; the four-button line makes the simple utility contrast less anonymous. The free hem balances the relaxed-wide leg, but may cover the large hip pockets; actual top length and personal proportions remain unknown. Held outside the old curated order; personal ratings remain independent.",
+          "principle": "A dark indigo utility base needs a deliberate upper hierarchy",
+          "focalPoint": "The upper colour field against stitched cargo denim"
+        },
+        "assessment": {
+          "points": [
+            28,
+            18,
+            17,
+            13,
+            14
+          ],
+          "note": "Warm white creates a clear light upper field; the four-button line makes the simple utility contrast less anonymous. The free hem balances the relaxed-wide leg, but may cover the large hip pockets; actual top length and personal proportions remain unknown. One flap cargo pocket per thigh and the large front patch pockets supply geometry; fibre, weight, stretch and actual personal fit are unknown. Shoes, accessories, model and background earn no points.",
+          "version": "valet-fashion-v24-indigo-cargo-denim",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Individual metadata-led editorial judgments against six supplied commercial views. Dark indigo, gold-brown double stitching, two large hip patch pockets, one flap cargo pocket per thigh and two back patches. Pictured relaxed-wide straight legs/open hems, not measured personal fit; fibre, size and feel unknown. Exact existing owned tops/outers only, both standalone hems and supported layers. Reused photo bases retain original trousers/fabric/pocket geometry with visible warning; separate generated product is an approximation. No new personal stars/dedicated editorials; all held at curation rank0."
+        }
+      },
+      "white-henley--indigo-cargo-jeans--reference": {
+        "recommendation": {
+          "title": "Indigo cargo study / white henley / charcoal half sleeve / layered",
+          "mood": "everyday",
+          "score": 0,
+          "status": "held",
+          "reason": "Warm white creates a clear light upper field; the four-button line makes the simple utility contrast less anonymous. The charcoal waffle torso partly conceals the inner; exposed sleeves must supply the contrast and actual oversized-layer clearance remains unknown. Held outside the old curated order; personal ratings remain independent.",
+          "principle": "A dark indigo utility base needs a deliberate upper hierarchy",
+          "focalPoint": "The upper colour field against stitched cargo denim"
+        },
+        "assessment": {
+          "points": [
+            28,
+            18,
+            15,
+            12,
+            13
+          ],
+          "note": "Warm white creates a clear light upper field; the four-button line makes the simple utility contrast less anonymous. The charcoal waffle torso partly conceals the inner; exposed sleeves must supply the contrast and actual oversized-layer clearance remains unknown. One flap cargo pocket per thigh and the large front patch pockets supply geometry; fibre, weight, stretch and actual personal fit are unknown. Shoes, accessories, model and background earn no points.",
+          "version": "valet-fashion-v24-indigo-cargo-denim",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Individual metadata-led editorial judgments against six supplied commercial views. Dark indigo, gold-brown double stitching, two large hip patch pockets, one flap cargo pocket per thigh and two back patches. Pictured relaxed-wide straight legs/open hems, not measured personal fit; fibre, size and feel unknown. Exact existing owned tops/outers only, both standalone hems and supported layers. Reused photo bases retain original trousers/fabric/pocket geometry with visible warning; separate generated product is an approximation. No new personal stars/dedicated editorials; all held at curation rank0."
+        }
+      },
+      "white-henley--indigo-cargo-jeans--charcoal": {
+        "recommendation": {
+          "title": "Indigo cargo study / white henley / charcoal half sleeve / layered",
+          "mood": "everyday",
+          "score": 0,
+          "status": "held",
+          "reason": "Warm white creates a clear light upper field; the four-button line makes the simple utility contrast less anonymous. The charcoal waffle torso partly conceals the inner; exposed sleeves must supply the contrast and actual oversized-layer clearance remains unknown. Held outside the old curated order; personal ratings remain independent.",
+          "principle": "A dark indigo utility base needs a deliberate upper hierarchy",
+          "focalPoint": "The upper colour field against stitched cargo denim"
+        },
+        "assessment": {
+          "points": [
+            28,
+            18,
+            15,
+            12,
+            13
+          ],
+          "note": "Warm white creates a clear light upper field; the four-button line makes the simple utility contrast less anonymous. The charcoal waffle torso partly conceals the inner; exposed sleeves must supply the contrast and actual oversized-layer clearance remains unknown. One flap cargo pocket per thigh and the large front patch pockets supply geometry; fibre, weight, stretch and actual personal fit are unknown. Shoes, accessories, model and background earn no points.",
+          "version": "valet-fashion-v24-indigo-cargo-denim",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Individual metadata-led editorial judgments against six supplied commercial views. Dark indigo, gold-brown double stitching, two large hip patch pockets, one flap cargo pocket per thigh and two back patches. Pictured relaxed-wide straight legs/open hems, not measured personal fit; fibre, size and feel unknown. Exact existing owned tops/outers only, both standalone hems and supported layers. Reused photo bases retain original trousers/fabric/pocket geometry with visible warning; separate generated product is an approximation. No new personal stars/dedicated editorials; all held at curation rank0."
+        }
+      },
+      "white-henley--indigo-cargo-jeans--warm-sand": {
+        "recommendation": {
+          "title": "Indigo cargo study / white henley / sand half sleeve / layered",
+          "mood": "everyday",
+          "score": 0,
+          "status": "held",
+          "reason": "Warm white creates a clear light upper field; the four-button line makes the simple utility contrast less anonymous. The warm sand waffle torso becomes the main light/warm block; indigo anchors it, but a second warm centre can dilute the sleeve boundary. Held outside the old curated order; personal ratings remain independent.",
+          "principle": "A dark indigo utility base needs a deliberate upper hierarchy",
+          "focalPoint": "The upper colour field against stitched cargo denim"
+        },
+        "assessment": {
+          "points": [
+            27,
+            18,
+            15,
+            12,
+            13
+          ],
+          "note": "Warm white creates a clear light upper field; the four-button line makes the simple utility contrast less anonymous. The warm sand waffle torso becomes the main light/warm block; indigo anchors it, but a second warm centre can dilute the sleeve boundary. One flap cargo pocket per thigh and the large front patch pockets supply geometry; fibre, weight, stretch and actual personal fit are unknown. Shoes, accessories, model and background earn no points.",
+          "version": "valet-fashion-v24-indigo-cargo-denim",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Individual metadata-led editorial judgments against six supplied commercial views. Dark indigo, gold-brown double stitching, two large hip patch pockets, one flap cargo pocket per thigh and two back patches. Pictured relaxed-wide straight legs/open hems, not measured personal fit; fibre, size and feel unknown. Exact existing owned tops/outers only, both standalone hems and supported layers. Reused photo bases retain original trousers/fabric/pocket geometry with visible warning; separate generated product is an approximation. No new personal stars/dedicated editorials; all held at curation rank0."
+        }
+      },
+      "white-henley--indigo-cargo-jeans--navy-blue": {
+        "recommendation": {
+          "title": "Indigo cargo study / white henley / navy half sleeve / layered",
+          "mood": "everyday",
+          "score": 0,
+          "status": "held",
+          "reason": "Warm white creates a clear light upper field; the four-button line makes the simple utility contrast less anonymous. The smooth dusky-blue torso makes a muted blue-on-indigo study; it needs the exposed sleeves to avoid a single dark blue mass. Held outside the old curated order; personal ratings remain independent.",
+          "principle": "A dark indigo utility base needs a deliberate upper hierarchy",
+          "focalPoint": "The upper colour field against stitched cargo denim"
+        },
+        "assessment": {
+          "points": [
+            28,
+            18,
+            15,
+            12,
+            13
+          ],
+          "note": "Warm white creates a clear light upper field; the four-button line makes the simple utility contrast less anonymous. The smooth dusky-blue torso makes a muted blue-on-indigo study; it needs the exposed sleeves to avoid a single dark blue mass. One flap cargo pocket per thigh and the large front patch pockets supply geometry; fibre, weight, stretch and actual personal fit are unknown. Shoes, accessories, model and background earn no points.",
+          "version": "valet-fashion-v24-indigo-cargo-denim",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Individual metadata-led editorial judgments against six supplied commercial views. Dark indigo, gold-brown double stitching, two large hip patch pockets, one flap cargo pocket per thigh and two back patches. Pictured relaxed-wide straight legs/open hems, not measured personal fit; fibre, size and feel unknown. Exact existing owned tops/outers only, both standalone hems and supported layers. Reused photo bases retain original trousers/fabric/pocket geometry with visible warning; separate generated product is an approximation. No new personal stars/dedicated editorials; all held at curation rank0."
+        }
+      },
+      "white-henley--indigo-cargo-jeans--owned-deep-black-oversized-tee": {
+        "recommendation": {
+          "title": "Indigo cargo study / white henley / deep black oversized tee / layered",
+          "mood": "everyday",
+          "score": 0,
+          "status": "held",
+          "reason": "Warm white creates a clear light upper field; the four-button line makes the simple utility contrast less anonymous. The black waffle torso grounds the utility direction; the sleeve boundary and waffle grain carry more interest than the close black/indigo values. Held outside the old curated order; personal ratings remain independent.",
+          "principle": "A dark indigo utility base needs a deliberate upper hierarchy",
+          "focalPoint": "The upper colour field against stitched cargo denim"
+        },
+        "assessment": {
+          "points": [
+            28,
+            18,
+            15,
+            12,
+            14
+          ],
+          "note": "Warm white creates a clear light upper field; the four-button line makes the simple utility contrast less anonymous. The black waffle torso grounds the utility direction; the sleeve boundary and waffle grain carry more interest than the close black/indigo values. One flap cargo pocket per thigh and the large front patch pockets supply geometry; fibre, weight, stretch and actual personal fit are unknown. Shoes, accessories, model and background earn no points.",
+          "version": "valet-fashion-v24-indigo-cargo-denim",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Individual metadata-led editorial judgments against six supplied commercial views. Dark indigo, gold-brown double stitching, two large hip patch pockets, one flap cargo pocket per thigh and two back patches. Pictured relaxed-wide straight legs/open hems, not measured personal fit; fibre, size and feel unknown. Exact existing owned tops/outers only, both standalone hems and supported layers. Reused photo bases retain original trousers/fabric/pocket geometry with visible warning; separate generated product is an approximation. No new personal stars/dedicated editorials; all held at curation rank0."
+        }
+      },
+      "white-henley--indigo-cargo-jeans--owned-maroon-oversized-tee": {
+        "recommendation": {
+          "title": "Indigo cargo study / white henley / maroon oversized tee / layered",
+          "mood": "everyday",
+          "score": 0,
+          "status": "held",
+          "reason": "Warm white creates a clear light upper field; the four-button line makes the simple utility contrast less anonymous. The smooth wine torso is the warm focal block; indigo stays quiet, but another saturated inner can compete at the sleeves. Held outside the old curated order; personal ratings remain independent.",
+          "principle": "A dark indigo utility base needs a deliberate upper hierarchy",
+          "focalPoint": "The upper colour field against stitched cargo denim"
+        },
+        "assessment": {
+          "points": [
+            27,
+            18,
+            15,
+            12,
+            13
+          ],
+          "note": "Warm white creates a clear light upper field; the four-button line makes the simple utility contrast less anonymous. The smooth wine torso is the warm focal block; indigo stays quiet, but another saturated inner can compete at the sleeves. One flap cargo pocket per thigh and the large front patch pockets supply geometry; fibre, weight, stretch and actual personal fit are unknown. Shoes, accessories, model and background earn no points.",
+          "version": "valet-fashion-v24-indigo-cargo-denim",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Individual metadata-led editorial judgments against six supplied commercial views. Dark indigo, gold-brown double stitching, two large hip patch pockets, one flap cargo pocket per thigh and two back patches. Pictured relaxed-wide straight legs/open hems, not measured personal fit; fibre, size and feel unknown. Exact existing owned tops/outers only, both standalone hems and supported layers. Reused photo bases retain original trousers/fabric/pocket geometry with visible warning; separate generated product is an approximation. No new personal stars/dedicated editorials; all held at curation rank0."
+        }
+      },
+      "grey-ribbed--indigo-cargo-jeans": {
+        "recommendation": {
+          "title": "Indigo cargo study / grey ribbed / tucked",
+          "mood": "everyday",
+          "score": 0,
+          "status": "held",
+          "reason": "Silver-grey ribs separate strongly from deep indigo; fine vertical texture contrasts with large pocket blocks. Tucking reveals the waist and large front patch pockets but may add bulk; a free hem conceals some hip detail and its actual length remains unknown. Held outside the old curated order; personal ratings remain independent.",
+          "principle": "A dark indigo utility base needs a deliberate upper hierarchy",
+          "focalPoint": "The upper colour field against stitched cargo denim"
+        },
+        "assessment": {
+          "points": [
+            28,
+            18,
+            16,
+            13,
+            13
+          ],
+          "note": "Silver-grey ribs separate strongly from deep indigo; fine vertical texture contrasts with large pocket blocks. Tucking reveals the waist and large front patch pockets but may add bulk; a free hem conceals some hip detail and its actual length remains unknown. One flap cargo pocket per thigh and the large front patch pockets supply geometry; fibre, weight, stretch and actual personal fit are unknown. Shoes, accessories, model and background earn no points.",
+          "version": "valet-fashion-v24-indigo-cargo-denim",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Individual metadata-led editorial judgments against six supplied commercial views. Dark indigo, gold-brown double stitching, two large hip patch pockets, one flap cargo pocket per thigh and two back patches. Pictured relaxed-wide straight legs/open hems, not measured personal fit; fibre, size and feel unknown. Exact existing owned tops/outers only, both standalone hems and supported layers. Reused photo bases retain original trousers/fabric/pocket geometry with visible warning; separate generated product is an approximation. No new personal stars/dedicated editorials; all held at curation rank0."
+        }
+      },
+      "grey-ribbed--indigo-cargo-jeans--untucked": {
+        "recommendation": {
+          "title": "Indigo cargo study / grey ribbed / untucked",
+          "mood": "everyday",
+          "score": 0,
+          "status": "held",
+          "reason": "Silver-grey ribs separate strongly from deep indigo; fine vertical texture contrasts with large pocket blocks. The free hem balances the relaxed-wide leg, but may cover the large hip pockets; actual top length and personal proportions remain unknown. Held outside the old curated order; personal ratings remain independent.",
+          "principle": "A dark indigo utility base needs a deliberate upper hierarchy",
+          "focalPoint": "The upper colour field against stitched cargo denim"
+        },
+        "assessment": {
+          "points": [
+            27,
+            17,
+            17,
+            13,
+            13
+          ],
+          "note": "Silver-grey ribs separate strongly from deep indigo; fine vertical texture contrasts with large pocket blocks. The free hem balances the relaxed-wide leg, but may cover the large hip pockets; actual top length and personal proportions remain unknown. One flap cargo pocket per thigh and the large front patch pockets supply geometry; fibre, weight, stretch and actual personal fit are unknown. Shoes, accessories, model and background earn no points.",
+          "version": "valet-fashion-v24-indigo-cargo-denim",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Individual metadata-led editorial judgments against six supplied commercial views. Dark indigo, gold-brown double stitching, two large hip patch pockets, one flap cargo pocket per thigh and two back patches. Pictured relaxed-wide straight legs/open hems, not measured personal fit; fibre, size and feel unknown. Exact existing owned tops/outers only, both standalone hems and supported layers. Reused photo bases retain original trousers/fabric/pocket geometry with visible warning; separate generated product is an approximation. No new personal stars/dedicated editorials; all held at curation rank0."
+        }
+      },
+      "grey-ribbed--indigo-cargo-jeans--reference": {
+        "recommendation": {
+          "title": "Indigo cargo study / grey ribbed / charcoal half sleeve / layered",
+          "mood": "everyday",
+          "score": 0,
+          "status": "held",
+          "reason": "Silver-grey ribs separate strongly from deep indigo; fine vertical texture contrasts with large pocket blocks. The charcoal waffle torso partly conceals the inner; exposed sleeves must supply the contrast and actual oversized-layer clearance remains unknown. Held outside the old curated order; personal ratings remain independent.",
+          "principle": "A dark indigo utility base needs a deliberate upper hierarchy",
+          "focalPoint": "The upper colour field against stitched cargo denim"
+        },
+        "assessment": {
+          "points": [
+            27,
+            17,
+            15,
+            12,
+            12
+          ],
+          "note": "Silver-grey ribs separate strongly from deep indigo; fine vertical texture contrasts with large pocket blocks. The charcoal waffle torso partly conceals the inner; exposed sleeves must supply the contrast and actual oversized-layer clearance remains unknown. One flap cargo pocket per thigh and the large front patch pockets supply geometry; fibre, weight, stretch and actual personal fit are unknown. Shoes, accessories, model and background earn no points.",
+          "version": "valet-fashion-v24-indigo-cargo-denim",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Individual metadata-led editorial judgments against six supplied commercial views. Dark indigo, gold-brown double stitching, two large hip patch pockets, one flap cargo pocket per thigh and two back patches. Pictured relaxed-wide straight legs/open hems, not measured personal fit; fibre, size and feel unknown. Exact existing owned tops/outers only, both standalone hems and supported layers. Reused photo bases retain original trousers/fabric/pocket geometry with visible warning; separate generated product is an approximation. No new personal stars/dedicated editorials; all held at curation rank0."
+        }
+      },
+      "grey-ribbed--indigo-cargo-jeans--charcoal": {
+        "recommendation": {
+          "title": "Indigo cargo study / grey ribbed / charcoal half sleeve / layered",
+          "mood": "everyday",
+          "score": 0,
+          "status": "held",
+          "reason": "Silver-grey ribs separate strongly from deep indigo; fine vertical texture contrasts with large pocket blocks. The charcoal waffle torso partly conceals the inner; exposed sleeves must supply the contrast and actual oversized-layer clearance remains unknown. Held outside the old curated order; personal ratings remain independent.",
+          "principle": "A dark indigo utility base needs a deliberate upper hierarchy",
+          "focalPoint": "The upper colour field against stitched cargo denim"
+        },
+        "assessment": {
+          "points": [
+            27,
+            17,
+            15,
+            12,
+            12
+          ],
+          "note": "Silver-grey ribs separate strongly from deep indigo; fine vertical texture contrasts with large pocket blocks. The charcoal waffle torso partly conceals the inner; exposed sleeves must supply the contrast and actual oversized-layer clearance remains unknown. One flap cargo pocket per thigh and the large front patch pockets supply geometry; fibre, weight, stretch and actual personal fit are unknown. Shoes, accessories, model and background earn no points.",
+          "version": "valet-fashion-v24-indigo-cargo-denim",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Individual metadata-led editorial judgments against six supplied commercial views. Dark indigo, gold-brown double stitching, two large hip patch pockets, one flap cargo pocket per thigh and two back patches. Pictured relaxed-wide straight legs/open hems, not measured personal fit; fibre, size and feel unknown. Exact existing owned tops/outers only, both standalone hems and supported layers. Reused photo bases retain original trousers/fabric/pocket geometry with visible warning; separate generated product is an approximation. No new personal stars/dedicated editorials; all held at curation rank0."
+        }
+      },
+      "grey-ribbed--indigo-cargo-jeans--warm-sand": {
+        "recommendation": {
+          "title": "Indigo cargo study / grey ribbed / sand half sleeve / layered",
+          "mood": "everyday",
+          "score": 0,
+          "status": "held",
+          "reason": "Silver-grey ribs separate strongly from deep indigo; fine vertical texture contrasts with large pocket blocks. The warm sand waffle torso becomes the main light/warm block; indigo anchors it, but a second warm centre can dilute the sleeve boundary. Held outside the old curated order; personal ratings remain independent.",
+          "principle": "A dark indigo utility base needs a deliberate upper hierarchy",
+          "focalPoint": "The upper colour field against stitched cargo denim"
+        },
+        "assessment": {
+          "points": [
+            26,
+            17,
+            15,
+            12,
+            12
+          ],
+          "note": "Silver-grey ribs separate strongly from deep indigo; fine vertical texture contrasts with large pocket blocks. The warm sand waffle torso becomes the main light/warm block; indigo anchors it, but a second warm centre can dilute the sleeve boundary. One flap cargo pocket per thigh and the large front patch pockets supply geometry; fibre, weight, stretch and actual personal fit are unknown. Shoes, accessories, model and background earn no points.",
+          "version": "valet-fashion-v24-indigo-cargo-denim",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Individual metadata-led editorial judgments against six supplied commercial views. Dark indigo, gold-brown double stitching, two large hip patch pockets, one flap cargo pocket per thigh and two back patches. Pictured relaxed-wide straight legs/open hems, not measured personal fit; fibre, size and feel unknown. Exact existing owned tops/outers only, both standalone hems and supported layers. Reused photo bases retain original trousers/fabric/pocket geometry with visible warning; separate generated product is an approximation. No new personal stars/dedicated editorials; all held at curation rank0."
+        }
+      },
+      "grey-ribbed--indigo-cargo-jeans--navy-blue": {
+        "recommendation": {
+          "title": "Indigo cargo study / grey ribbed / navy half sleeve / layered",
+          "mood": "everyday",
+          "score": 0,
+          "status": "held",
+          "reason": "Silver-grey ribs separate strongly from deep indigo; fine vertical texture contrasts with large pocket blocks. The smooth dusky-blue torso makes a muted blue-on-indigo study; it needs the exposed sleeves to avoid a single dark blue mass. Held outside the old curated order; personal ratings remain independent.",
+          "principle": "A dark indigo utility base needs a deliberate upper hierarchy",
+          "focalPoint": "The upper colour field against stitched cargo denim"
+        },
+        "assessment": {
+          "points": [
+            27,
+            17,
+            15,
+            12,
+            12
+          ],
+          "note": "Silver-grey ribs separate strongly from deep indigo; fine vertical texture contrasts with large pocket blocks. The smooth dusky-blue torso makes a muted blue-on-indigo study; it needs the exposed sleeves to avoid a single dark blue mass. One flap cargo pocket per thigh and the large front patch pockets supply geometry; fibre, weight, stretch and actual personal fit are unknown. Shoes, accessories, model and background earn no points.",
+          "version": "valet-fashion-v24-indigo-cargo-denim",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Individual metadata-led editorial judgments against six supplied commercial views. Dark indigo, gold-brown double stitching, two large hip patch pockets, one flap cargo pocket per thigh and two back patches. Pictured relaxed-wide straight legs/open hems, not measured personal fit; fibre, size and feel unknown. Exact existing owned tops/outers only, both standalone hems and supported layers. Reused photo bases retain original trousers/fabric/pocket geometry with visible warning; separate generated product is an approximation. No new personal stars/dedicated editorials; all held at curation rank0."
+        }
+      },
+      "grey-ribbed--indigo-cargo-jeans--owned-deep-black-oversized-tee": {
+        "recommendation": {
+          "title": "Indigo cargo study / grey ribbed / deep black oversized tee / layered",
+          "mood": "everyday",
+          "score": 0,
+          "status": "held",
+          "reason": "Silver-grey ribs separate strongly from deep indigo; fine vertical texture contrasts with large pocket blocks. The black waffle torso grounds the utility direction; the sleeve boundary and waffle grain carry more interest than the close black/indigo values. Held outside the old curated order; personal ratings remain independent.",
+          "principle": "A dark indigo utility base needs a deliberate upper hierarchy",
+          "focalPoint": "The upper colour field against stitched cargo denim"
+        },
+        "assessment": {
+          "points": [
+            28,
+            18,
+            15,
+            12,
+            13
+          ],
+          "note": "Silver-grey ribs separate strongly from deep indigo; fine vertical texture contrasts with large pocket blocks. The black waffle torso grounds the utility direction; the sleeve boundary and waffle grain carry more interest than the close black/indigo values. One flap cargo pocket per thigh and the large front patch pockets supply geometry; fibre, weight, stretch and actual personal fit are unknown. Shoes, accessories, model and background earn no points.",
+          "version": "valet-fashion-v24-indigo-cargo-denim",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Individual metadata-led editorial judgments against six supplied commercial views. Dark indigo, gold-brown double stitching, two large hip patch pockets, one flap cargo pocket per thigh and two back patches. Pictured relaxed-wide straight legs/open hems, not measured personal fit; fibre, size and feel unknown. Exact existing owned tops/outers only, both standalone hems and supported layers. Reused photo bases retain original trousers/fabric/pocket geometry with visible warning; separate generated product is an approximation. No new personal stars/dedicated editorials; all held at curation rank0."
+        }
+      },
+      "grey-ribbed--indigo-cargo-jeans--owned-maroon-oversized-tee": {
+        "recommendation": {
+          "title": "Indigo cargo study / grey ribbed / maroon oversized tee / layered",
+          "mood": "everyday",
+          "score": 0,
+          "status": "held",
+          "reason": "Silver-grey ribs separate strongly from deep indigo; fine vertical texture contrasts with large pocket blocks. The smooth wine torso is the warm focal block; indigo stays quiet, but another saturated inner can compete at the sleeves. Held outside the old curated order; personal ratings remain independent.",
+          "principle": "A dark indigo utility base needs a deliberate upper hierarchy",
+          "focalPoint": "The upper colour field against stitched cargo denim"
+        },
+        "assessment": {
+          "points": [
+            26,
+            17,
+            15,
+            12,
+            12
+          ],
+          "note": "Silver-grey ribs separate strongly from deep indigo; fine vertical texture contrasts with large pocket blocks. The smooth wine torso is the warm focal block; indigo stays quiet, but another saturated inner can compete at the sleeves. One flap cargo pocket per thigh and the large front patch pockets supply geometry; fibre, weight, stretch and actual personal fit are unknown. Shoes, accessories, model and background earn no points.",
+          "version": "valet-fashion-v24-indigo-cargo-denim",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Individual metadata-led editorial judgments against six supplied commercial views. Dark indigo, gold-brown double stitching, two large hip patch pockets, one flap cargo pocket per thigh and two back patches. Pictured relaxed-wide straight legs/open hems, not measured personal fit; fibre, size and feel unknown. Exact existing owned tops/outers only, both standalone hems and supported layers. Reused photo bases retain original trousers/fabric/pocket geometry with visible warning; separate generated product is an approximation. No new personal stars/dedicated editorials; all held at curation rank0."
+        }
+      },
+      "charcoal-half-sleeve--indigo-cargo-jeans": {
+        "recommendation": {
+          "title": "Indigo cargo study / charcoal half sleeve / untucked",
+          "mood": "everyday",
+          "score": 0,
+          "status": "held",
+          "reason": "Charcoal waffle gives the dark utility palette surface interest; a tucked waist clarifies the large front pocket geometry, while the free hem feels more relaxed. The free hem balances the relaxed-wide leg, but may cover the large hip pockets; actual top length and personal proportions remain unknown. Held outside the old curated order; personal ratings remain independent.",
+          "principle": "A dark indigo utility base needs a deliberate upper hierarchy",
+          "focalPoint": "The upper colour field against stitched cargo denim"
+        },
+        "assessment": {
+          "points": [
+            24,
+            13,
+            18,
+            13,
+            13
+          ],
+          "note": "Charcoal waffle gives the dark utility palette surface interest; a tucked waist clarifies the large front pocket geometry, while the free hem feels more relaxed. The free hem balances the relaxed-wide leg, but may cover the large hip pockets; actual top length and personal proportions remain unknown. One flap cargo pocket per thigh and the large front patch pockets supply geometry; fibre, weight, stretch and actual personal fit are unknown. Shoes, accessories, model and background earn no points.",
+          "version": "valet-fashion-v24-indigo-cargo-denim",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Individual metadata-led editorial judgments against six supplied commercial views. Dark indigo, gold-brown double stitching, two large hip patch pockets, one flap cargo pocket per thigh and two back patches. Pictured relaxed-wide straight legs/open hems, not measured personal fit; fibre, size and feel unknown. Exact existing owned tops/outers only, both standalone hems and supported layers. Reused photo bases retain original trousers/fabric/pocket geometry with visible warning; separate generated product is an approximation. No new personal stars/dedicated editorials; all held at curation rank0."
+        }
+      },
+      "charcoal-half-sleeve--indigo-cargo-jeans--tucked": {
+        "recommendation": {
+          "title": "Indigo cargo study / charcoal half sleeve / tucked",
+          "mood": "everyday",
+          "score": 0,
+          "status": "held",
+          "reason": "Charcoal waffle gives the dark utility palette surface interest; a tucked waist clarifies the large front pocket geometry, while the free hem feels more relaxed. Tucking reveals the waist and large front patch pockets but may add bulk; a free hem conceals some hip detail and its actual length remains unknown. Held outside the old curated order; personal ratings remain independent.",
+          "principle": "A dark indigo utility base needs a deliberate upper hierarchy",
+          "focalPoint": "The upper colour field against stitched cargo denim"
+        },
+        "assessment": {
+          "points": [
+            24,
+            13,
+            16,
+            13,
+            12
+          ],
+          "note": "Charcoal waffle gives the dark utility palette surface interest; a tucked waist clarifies the large front pocket geometry, while the free hem feels more relaxed. Tucking reveals the waist and large front patch pockets but may add bulk; a free hem conceals some hip detail and its actual length remains unknown. One flap cargo pocket per thigh and the large front patch pockets supply geometry; fibre, weight, stretch and actual personal fit are unknown. Shoes, accessories, model and background earn no points.",
+          "version": "valet-fashion-v24-indigo-cargo-denim",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Individual metadata-led editorial judgments against six supplied commercial views. Dark indigo, gold-brown double stitching, two large hip patch pockets, one flap cargo pocket per thigh and two back patches. Pictured relaxed-wide straight legs/open hems, not measured personal fit; fibre, size and feel unknown. Exact existing owned tops/outers only, both standalone hems and supported layers. Reused photo bases retain original trousers/fabric/pocket geometry with visible warning; separate generated product is an approximation. No new personal stars/dedicated editorials; all held at curation rank0."
+        }
+      },
+      "olive-half-sleeve--indigo-cargo-jeans": {
+        "recommendation": {
+          "title": "Indigo cargo study / olive half sleeve / untucked",
+          "mood": "everyday",
+          "score": 0,
+          "status": "held",
+          "reason": "Khaki olive brings muted warmth to deep indigo and echoes the seam colour without matching it; waffle and pocket blocks make a deliberate workwear reading. The free hem balances the relaxed-wide leg, but may cover the large hip pockets; actual top length and personal proportions remain unknown. Held outside the old curated order; personal ratings remain independent.",
+          "principle": "A dark indigo utility base needs a deliberate upper hierarchy",
+          "focalPoint": "The upper colour field against stitched cargo denim"
+        },
+        "assessment": {
+          "points": [
+            26,
+            16,
+            18,
+            13,
+            14
+          ],
+          "note": "Khaki olive brings muted warmth to deep indigo and echoes the seam colour without matching it; waffle and pocket blocks make a deliberate workwear reading. The free hem balances the relaxed-wide leg, but may cover the large hip pockets; actual top length and personal proportions remain unknown. One flap cargo pocket per thigh and the large front patch pockets supply geometry; fibre, weight, stretch and actual personal fit are unknown. Shoes, accessories, model and background earn no points.",
+          "version": "valet-fashion-v24-indigo-cargo-denim",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Individual metadata-led editorial judgments against six supplied commercial views. Dark indigo, gold-brown double stitching, two large hip patch pockets, one flap cargo pocket per thigh and two back patches. Pictured relaxed-wide straight legs/open hems, not measured personal fit; fibre, size and feel unknown. Exact existing owned tops/outers only, both standalone hems and supported layers. Reused photo bases retain original trousers/fabric/pocket geometry with visible warning; separate generated product is an approximation. No new personal stars/dedicated editorials; all held at curation rank0."
+        }
+      },
+      "olive-half-sleeve--indigo-cargo-jeans--tucked": {
+        "recommendation": {
+          "title": "Indigo cargo study / olive half sleeve / tucked",
+          "mood": "everyday",
+          "score": 0,
+          "status": "held",
+          "reason": "Khaki olive brings muted warmth to deep indigo and echoes the seam colour without matching it; waffle and pocket blocks make a deliberate workwear reading. Tucking reveals the waist and large front patch pockets but may add bulk; a free hem conceals some hip detail and its actual length remains unknown. Held outside the old curated order; personal ratings remain independent.",
+          "principle": "A dark indigo utility base needs a deliberate upper hierarchy",
+          "focalPoint": "The upper colour field against stitched cargo denim"
+        },
+        "assessment": {
+          "points": [
+            27,
+            17,
+            16,
+            13,
+            14
+          ],
+          "note": "Khaki olive brings muted warmth to deep indigo and echoes the seam colour without matching it; waffle and pocket blocks make a deliberate workwear reading. Tucking reveals the waist and large front patch pockets but may add bulk; a free hem conceals some hip detail and its actual length remains unknown. One flap cargo pocket per thigh and the large front patch pockets supply geometry; fibre, weight, stretch and actual personal fit are unknown. Shoes, accessories, model and background earn no points.",
+          "version": "valet-fashion-v24-indigo-cargo-denim",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Individual metadata-led editorial judgments against six supplied commercial views. Dark indigo, gold-brown double stitching, two large hip patch pockets, one flap cargo pocket per thigh and two back patches. Pictured relaxed-wide straight legs/open hems, not measured personal fit; fibre, size and feel unknown. Exact existing owned tops/outers only, both standalone hems and supported layers. Reused photo bases retain original trousers/fabric/pocket geometry with visible warning; separate generated product is an approximation. No new personal stars/dedicated editorials; all held at curation rank0."
+        }
+      },
+      "white-half-sleeve--indigo-cargo-jeans": {
+        "recommendation": {
+          "title": "Indigo cargo study / white half sleeve / untucked",
+          "mood": "everyday",
+          "score": 0,
+          "status": "held",
+          "reason": "Cloud-white waffle gives this edit a decisive light top over dark denim; the texture supplies interest without a second competing hue. The free hem balances the relaxed-wide leg, but may cover the large hip pockets; actual top length and personal proportions remain unknown. Held outside the old curated order; personal ratings remain independent.",
+          "principle": "A dark indigo utility base needs a deliberate upper hierarchy",
+          "focalPoint": "The upper colour field against stitched cargo denim"
+        },
+        "assessment": {
+          "points": [
+            28,
+            18,
+            18,
+            13,
+            14
+          ],
+          "note": "Cloud-white waffle gives this edit a decisive light top over dark denim; the texture supplies interest without a second competing hue. The free hem balances the relaxed-wide leg, but may cover the large hip pockets; actual top length and personal proportions remain unknown. One flap cargo pocket per thigh and the large front patch pockets supply geometry; fibre, weight, stretch and actual personal fit are unknown. Shoes, accessories, model and background earn no points.",
+          "version": "valet-fashion-v24-indigo-cargo-denim",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Individual metadata-led editorial judgments against six supplied commercial views. Dark indigo, gold-brown double stitching, two large hip patch pockets, one flap cargo pocket per thigh and two back patches. Pictured relaxed-wide straight legs/open hems, not measured personal fit; fibre, size and feel unknown. Exact existing owned tops/outers only, both standalone hems and supported layers. Reused photo bases retain original trousers/fabric/pocket geometry with visible warning; separate generated product is an approximation. No new personal stars/dedicated editorials; all held at curation rank0."
+        }
+      },
+      "white-half-sleeve--indigo-cargo-jeans--tucked": {
+        "recommendation": {
+          "title": "Indigo cargo study / white half sleeve / tucked",
+          "mood": "everyday",
+          "score": 0,
+          "status": "held",
+          "reason": "Cloud-white waffle gives this edit a decisive light top over dark denim; the texture supplies interest without a second competing hue. Tucking reveals the waist and large front patch pockets but may add bulk; a free hem conceals some hip detail and its actual length remains unknown. Held outside the old curated order; personal ratings remain independent.",
+          "principle": "A dark indigo utility base needs a deliberate upper hierarchy",
+          "focalPoint": "The upper colour field against stitched cargo denim"
+        },
+        "assessment": {
+          "points": [
+            29,
+            19,
+            16,
+            13,
+            14
+          ],
+          "note": "Cloud-white waffle gives this edit a decisive light top over dark denim; the texture supplies interest without a second competing hue. Tucking reveals the waist and large front patch pockets but may add bulk; a free hem conceals some hip detail and its actual length remains unknown. One flap cargo pocket per thigh and the large front patch pockets supply geometry; fibre, weight, stretch and actual personal fit are unknown. Shoes, accessories, model and background earn no points.",
+          "version": "valet-fashion-v24-indigo-cargo-denim",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Individual metadata-led editorial judgments against six supplied commercial views. Dark indigo, gold-brown double stitching, two large hip patch pockets, one flap cargo pocket per thigh and two back patches. Pictured relaxed-wide straight legs/open hems, not measured personal fit; fibre, size and feel unknown. Exact existing owned tops/outers only, both standalone hems and supported layers. Reused photo bases retain original trousers/fabric/pocket geometry with visible warning; separate generated product is an approximation. No new personal stars/dedicated editorials; all held at curation rank0."
+        }
+      },
+      "sand-half-sleeve--indigo-cargo-jeans": {
+        "recommendation": {
+          "title": "Indigo cargo study / sand half sleeve / untucked",
+          "mood": "everyday",
+          "score": 0,
+          "status": "held",
+          "reason": "Warm sand and deep indigo form a restrained warm-cool contrast; waffle and gold-brown seams connect the pieces without implying the same material. The free hem balances the relaxed-wide leg, but may cover the large hip pockets; actual top length and personal proportions remain unknown. Held outside the old curated order; personal ratings remain independent.",
+          "principle": "A dark indigo utility base needs a deliberate upper hierarchy",
+          "focalPoint": "The upper colour field against stitched cargo denim"
+        },
+        "assessment": {
+          "points": [
+            27,
+            17,
+            18,
+            13,
+            14
+          ],
+          "note": "Warm sand and deep indigo form a restrained warm-cool contrast; waffle and gold-brown seams connect the pieces without implying the same material. The free hem balances the relaxed-wide leg, but may cover the large hip pockets; actual top length and personal proportions remain unknown. One flap cargo pocket per thigh and the large front patch pockets supply geometry; fibre, weight, stretch and actual personal fit are unknown. Shoes, accessories, model and background earn no points.",
+          "version": "valet-fashion-v24-indigo-cargo-denim",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Individual metadata-led editorial judgments against six supplied commercial views. Dark indigo, gold-brown double stitching, two large hip patch pockets, one flap cargo pocket per thigh and two back patches. Pictured relaxed-wide straight legs/open hems, not measured personal fit; fibre, size and feel unknown. Exact existing owned tops/outers only, both standalone hems and supported layers. Reused photo bases retain original trousers/fabric/pocket geometry with visible warning; separate generated product is an approximation. No new personal stars/dedicated editorials; all held at curation rank0."
+        }
+      },
+      "sand-half-sleeve--indigo-cargo-jeans--tucked": {
+        "recommendation": {
+          "title": "Indigo cargo study / sand half sleeve / tucked",
+          "mood": "everyday",
+          "score": 0,
+          "status": "held",
+          "reason": "Warm sand and deep indigo form a restrained warm-cool contrast; waffle and gold-brown seams connect the pieces without implying the same material. Tucking reveals the waist and large front patch pockets but may add bulk; a free hem conceals some hip detail and its actual length remains unknown. Held outside the old curated order; personal ratings remain independent.",
+          "principle": "A dark indigo utility base needs a deliberate upper hierarchy",
+          "focalPoint": "The upper colour field against stitched cargo denim"
+        },
+        "assessment": {
+          "points": [
+            28,
+            18,
+            16,
+            13,
+            14
+          ],
+          "note": "Warm sand and deep indigo form a restrained warm-cool contrast; waffle and gold-brown seams connect the pieces without implying the same material. Tucking reveals the waist and large front patch pockets but may add bulk; a free hem conceals some hip detail and its actual length remains unknown. One flap cargo pocket per thigh and the large front patch pockets supply geometry; fibre, weight, stretch and actual personal fit are unknown. Shoes, accessories, model and background earn no points.",
+          "version": "valet-fashion-v24-indigo-cargo-denim",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Individual metadata-led editorial judgments against six supplied commercial views. Dark indigo, gold-brown double stitching, two large hip patch pockets, one flap cargo pocket per thigh and two back patches. Pictured relaxed-wide straight legs/open hems, not measured personal fit; fibre, size and feel unknown. Exact existing owned tops/outers only, both standalone hems and supported layers. Reused photo bases retain original trousers/fabric/pocket geometry with visible warning; separate generated product is an approximation. No new personal stars/dedicated editorials; all held at curation rank0."
+        }
+      },
+      "navy-half-sleeve--indigo-cargo-jeans": {
+        "recommendation": {
+          "title": "Indigo cargo study / navy half sleeve / untucked",
+          "mood": "everyday",
+          "score": 0,
+          "status": "held",
+          "reason": "Dusky blue is lighter and greyer than these indigo jeans, making a quiet tonal study; smooth upper fabric leaves the utility stitching to lead. The free hem balances the relaxed-wide leg, but may cover the large hip pockets; actual top length and personal proportions remain unknown. Held outside the old curated order; personal ratings remain independent.",
+          "principle": "A dark indigo utility base needs a deliberate upper hierarchy",
+          "focalPoint": "The upper colour field against stitched cargo denim"
+        },
+        "assessment": {
+          "points": [
+            24,
+            12,
+            18,
+            12,
+            12
+          ],
+          "note": "Dusky blue is lighter and greyer than these indigo jeans, making a quiet tonal study; smooth upper fabric leaves the utility stitching to lead. The free hem balances the relaxed-wide leg, but may cover the large hip pockets; actual top length and personal proportions remain unknown. One flap cargo pocket per thigh and the large front patch pockets supply geometry; fibre, weight, stretch and actual personal fit are unknown. Shoes, accessories, model and background earn no points.",
+          "version": "valet-fashion-v24-indigo-cargo-denim",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Individual metadata-led editorial judgments against six supplied commercial views. Dark indigo, gold-brown double stitching, two large hip patch pockets, one flap cargo pocket per thigh and two back patches. Pictured relaxed-wide straight legs/open hems, not measured personal fit; fibre, size and feel unknown. Exact existing owned tops/outers only, both standalone hems and supported layers. Reused photo bases retain original trousers/fabric/pocket geometry with visible warning; separate generated product is an approximation. No new personal stars/dedicated editorials; all held at curation rank0."
+        }
+      },
+      "navy-half-sleeve--indigo-cargo-jeans--tucked": {
+        "recommendation": {
+          "title": "Indigo cargo study / navy half sleeve / tucked",
+          "mood": "everyday",
+          "score": 0,
+          "status": "held",
+          "reason": "Dusky blue is lighter and greyer than these indigo jeans, making a quiet tonal study; smooth upper fabric leaves the utility stitching to lead. Tucking reveals the waist and large front patch pockets but may add bulk; a free hem conceals some hip detail and its actual length remains unknown. Held outside the old curated order; personal ratings remain independent.",
+          "principle": "A dark indigo utility base needs a deliberate upper hierarchy",
+          "focalPoint": "The upper colour field against stitched cargo denim"
+        },
+        "assessment": {
+          "points": [
+            24,
+            12,
+            16,
+            12,
+            12
+          ],
+          "note": "Dusky blue is lighter and greyer than these indigo jeans, making a quiet tonal study; smooth upper fabric leaves the utility stitching to lead. Tucking reveals the waist and large front patch pockets but may add bulk; a free hem conceals some hip detail and its actual length remains unknown. One flap cargo pocket per thigh and the large front patch pockets supply geometry; fibre, weight, stretch and actual personal fit are unknown. Shoes, accessories, model and background earn no points.",
+          "version": "valet-fashion-v24-indigo-cargo-denim",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Individual metadata-led editorial judgments against six supplied commercial views. Dark indigo, gold-brown double stitching, two large hip patch pockets, one flap cargo pocket per thigh and two back patches. Pictured relaxed-wide straight legs/open hems, not measured personal fit; fibre, size and feel unknown. Exact existing owned tops/outers only, both standalone hems and supported layers. Reused photo bases retain original trousers/fabric/pocket geometry with visible warning; separate generated product is an approximation. No new personal stars/dedicated editorials; all held at curation rank0."
+        }
+      },
+      "deep-black-oversized-tee--indigo-cargo-jeans": {
+        "recommendation": {
+          "title": "Indigo cargo study / deep black oversized tee / untucked",
+          "mood": "everyday",
+          "score": 0,
+          "status": "held",
+          "reason": "Black waffle relies on texture and the indigo seam network rather than high value contrast; the broad half sleeve balances the broad lower leg. The free hem balances the relaxed-wide leg, but may cover the large hip pockets; actual top length and personal proportions remain unknown. Held outside the old curated order; personal ratings remain independent.",
+          "principle": "A dark indigo utility base needs a deliberate upper hierarchy",
+          "focalPoint": "The upper colour field against stitched cargo denim"
+        },
+        "assessment": {
+          "points": [
+            25,
+            13,
+            18,
+            13,
+            13
+          ],
+          "note": "Black waffle relies on texture and the indigo seam network rather than high value contrast; the broad half sleeve balances the broad lower leg. The free hem balances the relaxed-wide leg, but may cover the large hip pockets; actual top length and personal proportions remain unknown. One flap cargo pocket per thigh and the large front patch pockets supply geometry; fibre, weight, stretch and actual personal fit are unknown. Shoes, accessories, model and background earn no points.",
+          "version": "valet-fashion-v24-indigo-cargo-denim",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Individual metadata-led editorial judgments against six supplied commercial views. Dark indigo, gold-brown double stitching, two large hip patch pockets, one flap cargo pocket per thigh and two back patches. Pictured relaxed-wide straight legs/open hems, not measured personal fit; fibre, size and feel unknown. Exact existing owned tops/outers only, both standalone hems and supported layers. Reused photo bases retain original trousers/fabric/pocket geometry with visible warning; separate generated product is an approximation. No new personal stars/dedicated editorials; all held at curation rank0."
+        }
+      },
+      "deep-black-oversized-tee--indigo-cargo-jeans--tucked": {
+        "recommendation": {
+          "title": "Indigo cargo study / deep black oversized tee / tucked",
+          "mood": "everyday",
+          "score": 0,
+          "status": "held",
+          "reason": "Black waffle relies on texture and the indigo seam network rather than high value contrast; the broad half sleeve balances the broad lower leg. Tucking reveals the waist and large front patch pockets but may add bulk; a free hem conceals some hip detail and its actual length remains unknown. Held outside the old curated order; personal ratings remain independent.",
+          "principle": "A dark indigo utility base needs a deliberate upper hierarchy",
+          "focalPoint": "The upper colour field against stitched cargo denim"
+        },
+        "assessment": {
+          "points": [
+            25,
+            13,
+            16,
+            13,
+            13
+          ],
+          "note": "Black waffle relies on texture and the indigo seam network rather than high value contrast; the broad half sleeve balances the broad lower leg. Tucking reveals the waist and large front patch pockets but may add bulk; a free hem conceals some hip detail and its actual length remains unknown. One flap cargo pocket per thigh and the large front patch pockets supply geometry; fibre, weight, stretch and actual personal fit are unknown. Shoes, accessories, model and background earn no points.",
+          "version": "valet-fashion-v24-indigo-cargo-denim",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Individual metadata-led editorial judgments against six supplied commercial views. Dark indigo, gold-brown double stitching, two large hip patch pockets, one flap cargo pocket per thigh and two back patches. Pictured relaxed-wide straight legs/open hems, not measured personal fit; fibre, size and feel unknown. Exact existing owned tops/outers only, both standalone hems and supported layers. Reused photo bases retain original trousers/fabric/pocket geometry with visible warning; separate generated product is an approximation. No new personal stars/dedicated editorials; all held at curation rank0."
+        }
+      },
+      "light-blue-long-sleeve--indigo-cargo-jeans": {
+        "recommendation": {
+          "title": "Indigo cargo study / light blue long sleeve / tucked",
+          "mood": "everyday",
+          "score": 0,
+          "status": "held",
+          "reason": "Pale blue makes a legible light-to-dark blue sequence rather than pretending the top and jeans share a wash. Tucking reveals the waist and large front patch pockets but may add bulk; a free hem conceals some hip detail and its actual length remains unknown. Held outside the old curated order; personal ratings remain independent.",
+          "principle": "A dark indigo utility base needs a deliberate upper hierarchy",
+          "focalPoint": "The upper colour field against stitched cargo denim"
+        },
+        "assessment": {
+          "points": [
+            27,
+            18,
+            17,
+            13,
+            13
+          ],
+          "note": "Pale blue makes a legible light-to-dark blue sequence rather than pretending the top and jeans share a wash. Tucking reveals the waist and large front patch pockets but may add bulk; a free hem conceals some hip detail and its actual length remains unknown. One flap cargo pocket per thigh and the large front patch pockets supply geometry; fibre, weight, stretch and actual personal fit are unknown. Shoes, accessories, model and background earn no points.",
+          "version": "valet-fashion-v24-indigo-cargo-denim",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Individual metadata-led editorial judgments against six supplied commercial views. Dark indigo, gold-brown double stitching, two large hip patch pockets, one flap cargo pocket per thigh and two back patches. Pictured relaxed-wide straight legs/open hems, not measured personal fit; fibre, size and feel unknown. Exact existing owned tops/outers only, both standalone hems and supported layers. Reused photo bases retain original trousers/fabric/pocket geometry with visible warning; separate generated product is an approximation. No new personal stars/dedicated editorials; all held at curation rank0."
+        }
+      },
+      "light-blue-long-sleeve--indigo-cargo-jeans--untucked": {
+        "recommendation": {
+          "title": "Indigo cargo study / light blue long sleeve / untucked",
+          "mood": "everyday",
+          "score": 0,
+          "status": "held",
+          "reason": "Pale blue makes a legible light-to-dark blue sequence rather than pretending the top and jeans share a wash. The free hem balances the relaxed-wide leg, but may cover the large hip pockets; actual top length and personal proportions remain unknown. Held outside the old curated order; personal ratings remain independent.",
+          "principle": "A dark indigo utility base needs a deliberate upper hierarchy",
+          "focalPoint": "The upper colour field against stitched cargo denim"
+        },
+        "assessment": {
+          "points": [
+            26,
+            17,
+            18,
+            13,
+            13
+          ],
+          "note": "Pale blue makes a legible light-to-dark blue sequence rather than pretending the top and jeans share a wash. The free hem balances the relaxed-wide leg, but may cover the large hip pockets; actual top length and personal proportions remain unknown. One flap cargo pocket per thigh and the large front patch pockets supply geometry; fibre, weight, stretch and actual personal fit are unknown. Shoes, accessories, model and background earn no points.",
+          "version": "valet-fashion-v24-indigo-cargo-denim",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Individual metadata-led editorial judgments against six supplied commercial views. Dark indigo, gold-brown double stitching, two large hip patch pockets, one flap cargo pocket per thigh and two back patches. Pictured relaxed-wide straight legs/open hems, not measured personal fit; fibre, size and feel unknown. Exact existing owned tops/outers only, both standalone hems and supported layers. Reused photo bases retain original trousers/fabric/pocket geometry with visible warning; separate generated product is an approximation. No new personal stars/dedicated editorials; all held at curation rank0."
+        }
+      },
+      "light-blue-long-sleeve--indigo-cargo-jeans--reference": {
+        "recommendation": {
+          "title": "Indigo cargo study / light blue long sleeve / charcoal half sleeve / layered",
+          "mood": "everyday",
+          "score": 0,
+          "status": "held",
+          "reason": "Pale blue makes a legible light-to-dark blue sequence rather than pretending the top and jeans share a wash. The charcoal waffle torso partly conceals the inner; exposed sleeves must supply the contrast and actual oversized-layer clearance remains unknown. Held outside the old curated order; personal ratings remain independent.",
+          "principle": "A dark indigo utility base needs a deliberate upper hierarchy",
+          "focalPoint": "The upper colour field against stitched cargo denim"
+        },
+        "assessment": {
+          "points": [
+            26,
+            17,
+            16,
+            12,
+            12
+          ],
+          "note": "Pale blue makes a legible light-to-dark blue sequence rather than pretending the top and jeans share a wash. The charcoal waffle torso partly conceals the inner; exposed sleeves must supply the contrast and actual oversized-layer clearance remains unknown. One flap cargo pocket per thigh and the large front patch pockets supply geometry; fibre, weight, stretch and actual personal fit are unknown. Shoes, accessories, model and background earn no points.",
+          "version": "valet-fashion-v24-indigo-cargo-denim",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Individual metadata-led editorial judgments against six supplied commercial views. Dark indigo, gold-brown double stitching, two large hip patch pockets, one flap cargo pocket per thigh and two back patches. Pictured relaxed-wide straight legs/open hems, not measured personal fit; fibre, size and feel unknown. Exact existing owned tops/outers only, both standalone hems and supported layers. Reused photo bases retain original trousers/fabric/pocket geometry with visible warning; separate generated product is an approximation. No new personal stars/dedicated editorials; all held at curation rank0."
+        }
+      },
+      "light-blue-long-sleeve--indigo-cargo-jeans--charcoal": {
+        "recommendation": {
+          "title": "Indigo cargo study / light blue long sleeve / charcoal half sleeve / layered",
+          "mood": "everyday",
+          "score": 0,
+          "status": "held",
+          "reason": "Pale blue makes a legible light-to-dark blue sequence rather than pretending the top and jeans share a wash. The charcoal waffle torso partly conceals the inner; exposed sleeves must supply the contrast and actual oversized-layer clearance remains unknown. Held outside the old curated order; personal ratings remain independent.",
+          "principle": "A dark indigo utility base needs a deliberate upper hierarchy",
+          "focalPoint": "The upper colour field against stitched cargo denim"
+        },
+        "assessment": {
+          "points": [
+            26,
+            17,
+            16,
+            12,
+            12
+          ],
+          "note": "Pale blue makes a legible light-to-dark blue sequence rather than pretending the top and jeans share a wash. The charcoal waffle torso partly conceals the inner; exposed sleeves must supply the contrast and actual oversized-layer clearance remains unknown. One flap cargo pocket per thigh and the large front patch pockets supply geometry; fibre, weight, stretch and actual personal fit are unknown. Shoes, accessories, model and background earn no points.",
+          "version": "valet-fashion-v24-indigo-cargo-denim",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Individual metadata-led editorial judgments against six supplied commercial views. Dark indigo, gold-brown double stitching, two large hip patch pockets, one flap cargo pocket per thigh and two back patches. Pictured relaxed-wide straight legs/open hems, not measured personal fit; fibre, size and feel unknown. Exact existing owned tops/outers only, both standalone hems and supported layers. Reused photo bases retain original trousers/fabric/pocket geometry with visible warning; separate generated product is an approximation. No new personal stars/dedicated editorials; all held at curation rank0."
+        }
+      },
+      "light-blue-long-sleeve--indigo-cargo-jeans--warm-sand": {
+        "recommendation": {
+          "title": "Indigo cargo study / light blue long sleeve / sand half sleeve / layered",
+          "mood": "everyday",
+          "score": 0,
+          "status": "held",
+          "reason": "Pale blue makes a legible light-to-dark blue sequence rather than pretending the top and jeans share a wash. The warm sand waffle torso becomes the main light/warm block; indigo anchors it, but a second warm centre can dilute the sleeve boundary. Held outside the old curated order; personal ratings remain independent.",
+          "principle": "A dark indigo utility base needs a deliberate upper hierarchy",
+          "focalPoint": "The upper colour field against stitched cargo denim"
+        },
+        "assessment": {
+          "points": [
+            27,
+            17,
+            16,
+            12,
+            13
+          ],
+          "note": "Pale blue makes a legible light-to-dark blue sequence rather than pretending the top and jeans share a wash. The warm sand waffle torso becomes the main light/warm block; indigo anchors it, but a second warm centre can dilute the sleeve boundary. One flap cargo pocket per thigh and the large front patch pockets supply geometry; fibre, weight, stretch and actual personal fit are unknown. Shoes, accessories, model and background earn no points.",
+          "version": "valet-fashion-v24-indigo-cargo-denim",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Individual metadata-led editorial judgments against six supplied commercial views. Dark indigo, gold-brown double stitching, two large hip patch pockets, one flap cargo pocket per thigh and two back patches. Pictured relaxed-wide straight legs/open hems, not measured personal fit; fibre, size and feel unknown. Exact existing owned tops/outers only, both standalone hems and supported layers. Reused photo bases retain original trousers/fabric/pocket geometry with visible warning; separate generated product is an approximation. No new personal stars/dedicated editorials; all held at curation rank0."
+        }
+      },
+      "light-blue-long-sleeve--indigo-cargo-jeans--navy-blue": {
+        "recommendation": {
+          "title": "Indigo cargo study / light blue long sleeve / navy half sleeve / layered",
+          "mood": "everyday",
+          "score": 0,
+          "status": "held",
+          "reason": "Pale blue makes a legible light-to-dark blue sequence rather than pretending the top and jeans share a wash. The smooth dusky-blue torso makes a muted blue-on-indigo study; it needs the exposed sleeves to avoid a single dark blue mass. Held outside the old curated order; personal ratings remain independent.",
+          "principle": "A dark indigo utility base needs a deliberate upper hierarchy",
+          "focalPoint": "The upper colour field against stitched cargo denim"
+        },
+        "assessment": {
+          "points": [
+            24,
+            14,
+            16,
+            11,
+            11
+          ],
+          "note": "Pale blue makes a legible light-to-dark blue sequence rather than pretending the top and jeans share a wash. The smooth dusky-blue torso makes a muted blue-on-indigo study; it needs the exposed sleeves to avoid a single dark blue mass. One flap cargo pocket per thigh and the large front patch pockets supply geometry; fibre, weight, stretch and actual personal fit are unknown. Shoes, accessories, model and background earn no points.",
+          "version": "valet-fashion-v24-indigo-cargo-denim",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Individual metadata-led editorial judgments against six supplied commercial views. Dark indigo, gold-brown double stitching, two large hip patch pockets, one flap cargo pocket per thigh and two back patches. Pictured relaxed-wide straight legs/open hems, not measured personal fit; fibre, size and feel unknown. Exact existing owned tops/outers only, both standalone hems and supported layers. Reused photo bases retain original trousers/fabric/pocket geometry with visible warning; separate generated product is an approximation. No new personal stars/dedicated editorials; all held at curation rank0."
+        }
+      },
+      "light-blue-long-sleeve--indigo-cargo-jeans--owned-deep-black-oversized-tee": {
+        "recommendation": {
+          "title": "Indigo cargo study / light blue long sleeve / deep black oversized tee / layered",
+          "mood": "everyday",
+          "score": 0,
+          "status": "held",
+          "reason": "Pale blue makes a legible light-to-dark blue sequence rather than pretending the top and jeans share a wash. The black waffle torso grounds the utility direction; the sleeve boundary and waffle grain carry more interest than the close black/indigo values. Held outside the old curated order; personal ratings remain independent.",
+          "principle": "A dark indigo utility base needs a deliberate upper hierarchy",
+          "focalPoint": "The upper colour field against stitched cargo denim"
+        },
+        "assessment": {
+          "points": [
+            27,
+            18,
+            16,
+            12,
+            13
+          ],
+          "note": "Pale blue makes a legible light-to-dark blue sequence rather than pretending the top and jeans share a wash. The black waffle torso grounds the utility direction; the sleeve boundary and waffle grain carry more interest than the close black/indigo values. One flap cargo pocket per thigh and the large front patch pockets supply geometry; fibre, weight, stretch and actual personal fit are unknown. Shoes, accessories, model and background earn no points.",
+          "version": "valet-fashion-v24-indigo-cargo-denim",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Individual metadata-led editorial judgments against six supplied commercial views. Dark indigo, gold-brown double stitching, two large hip patch pockets, one flap cargo pocket per thigh and two back patches. Pictured relaxed-wide straight legs/open hems, not measured personal fit; fibre, size and feel unknown. Exact existing owned tops/outers only, both standalone hems and supported layers. Reused photo bases retain original trousers/fabric/pocket geometry with visible warning; separate generated product is an approximation. No new personal stars/dedicated editorials; all held at curation rank0."
+        }
+      },
+      "light-blue-long-sleeve--indigo-cargo-jeans--owned-maroon-oversized-tee": {
+        "recommendation": {
+          "title": "Indigo cargo study / light blue long sleeve / maroon oversized tee / layered",
+          "mood": "everyday",
+          "score": 0,
+          "status": "held",
+          "reason": "Pale blue makes a legible light-to-dark blue sequence rather than pretending the top and jeans share a wash. The smooth wine torso is the warm focal block; indigo stays quiet, but another saturated inner can compete at the sleeves. Held outside the old curated order; personal ratings remain independent.",
+          "principle": "A dark indigo utility base needs a deliberate upper hierarchy",
+          "focalPoint": "The upper colour field against stitched cargo denim"
+        },
+        "assessment": {
+          "points": [
+            25,
+            16,
+            16,
+            11,
+            12
+          ],
+          "note": "Pale blue makes a legible light-to-dark blue sequence rather than pretending the top and jeans share a wash. The smooth wine torso is the warm focal block; indigo stays quiet, but another saturated inner can compete at the sleeves. One flap cargo pocket per thigh and the large front patch pockets supply geometry; fibre, weight, stretch and actual personal fit are unknown. Shoes, accessories, model and background earn no points.",
+          "version": "valet-fashion-v24-indigo-cargo-denim",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Individual metadata-led editorial judgments against six supplied commercial views. Dark indigo, gold-brown double stitching, two large hip patch pockets, one flap cargo pocket per thigh and two back patches. Pictured relaxed-wide straight legs/open hems, not measured personal fit; fibre, size and feel unknown. Exact existing owned tops/outers only, both standalone hems and supported layers. Reused photo bases retain original trousers/fabric/pocket geometry with visible warning; separate generated product is an approximation. No new personal stars/dedicated editorials; all held at curation rank0."
+        }
+      },
+      "camel-ribbed--indigo-cargo-jeans": {
+        "recommendation": {
+          "title": "Indigo cargo study / camel ribbed / tucked",
+          "mood": "everyday",
+          "score": 0,
+          "status": "held",
+          "reason": "Camel ribs pick up the warm seam colour while lightness keeps the utility pockets from dominating the whole outfit. Tucking reveals the waist and large front patch pockets but may add bulk; a free hem conceals some hip detail and its actual length remains unknown. Held outside the old curated order; personal ratings remain independent.",
+          "principle": "A dark indigo utility base needs a deliberate upper hierarchy",
+          "focalPoint": "The upper colour field against stitched cargo denim"
+        },
+        "assessment": {
+          "points": [
+            28,
+            18,
+            16,
+            13,
+            14
+          ],
+          "note": "Camel ribs pick up the warm seam colour while lightness keeps the utility pockets from dominating the whole outfit. Tucking reveals the waist and large front patch pockets but may add bulk; a free hem conceals some hip detail and its actual length remains unknown. One flap cargo pocket per thigh and the large front patch pockets supply geometry; fibre, weight, stretch and actual personal fit are unknown. Shoes, accessories, model and background earn no points.",
+          "version": "valet-fashion-v24-indigo-cargo-denim",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Individual metadata-led editorial judgments against six supplied commercial views. Dark indigo, gold-brown double stitching, two large hip patch pockets, one flap cargo pocket per thigh and two back patches. Pictured relaxed-wide straight legs/open hems, not measured personal fit; fibre, size and feel unknown. Exact existing owned tops/outers only, both standalone hems and supported layers. Reused photo bases retain original trousers/fabric/pocket geometry with visible warning; separate generated product is an approximation. No new personal stars/dedicated editorials; all held at curation rank0."
+        }
+      },
+      "camel-ribbed--indigo-cargo-jeans--untucked": {
+        "recommendation": {
+          "title": "Indigo cargo study / camel ribbed / untucked",
+          "mood": "everyday",
+          "score": 0,
+          "status": "held",
+          "reason": "Camel ribs pick up the warm seam colour while lightness keeps the utility pockets from dominating the whole outfit. The free hem balances the relaxed-wide leg, but may cover the large hip pockets; actual top length and personal proportions remain unknown. Held outside the old curated order; personal ratings remain independent.",
+          "principle": "A dark indigo utility base needs a deliberate upper hierarchy",
+          "focalPoint": "The upper colour field against stitched cargo denim"
+        },
+        "assessment": {
+          "points": [
+            27,
+            17,
+            17,
+            13,
+            14
+          ],
+          "note": "Camel ribs pick up the warm seam colour while lightness keeps the utility pockets from dominating the whole outfit. The free hem balances the relaxed-wide leg, but may cover the large hip pockets; actual top length and personal proportions remain unknown. One flap cargo pocket per thigh and the large front patch pockets supply geometry; fibre, weight, stretch and actual personal fit are unknown. Shoes, accessories, model and background earn no points.",
+          "version": "valet-fashion-v24-indigo-cargo-denim",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Individual metadata-led editorial judgments against six supplied commercial views. Dark indigo, gold-brown double stitching, two large hip patch pockets, one flap cargo pocket per thigh and two back patches. Pictured relaxed-wide straight legs/open hems, not measured personal fit; fibre, size and feel unknown. Exact existing owned tops/outers only, both standalone hems and supported layers. Reused photo bases retain original trousers/fabric/pocket geometry with visible warning; separate generated product is an approximation. No new personal stars/dedicated editorials; all held at curation rank0."
+        }
+      },
+      "camel-ribbed--indigo-cargo-jeans--reference": {
+        "recommendation": {
+          "title": "Indigo cargo study / camel ribbed / charcoal half sleeve / layered",
+          "mood": "everyday",
+          "score": 0,
+          "status": "held",
+          "reason": "Camel ribs pick up the warm seam colour while lightness keeps the utility pockets from dominating the whole outfit. The charcoal waffle torso partly conceals the inner; exposed sleeves must supply the contrast and actual oversized-layer clearance remains unknown. Held outside the old curated order; personal ratings remain independent.",
+          "principle": "A dark indigo utility base needs a deliberate upper hierarchy",
+          "focalPoint": "The upper colour field against stitched cargo denim"
+        },
+        "assessment": {
+          "points": [
+            27,
+            17,
+            15,
+            12,
+            13
+          ],
+          "note": "Camel ribs pick up the warm seam colour while lightness keeps the utility pockets from dominating the whole outfit. The charcoal waffle torso partly conceals the inner; exposed sleeves must supply the contrast and actual oversized-layer clearance remains unknown. One flap cargo pocket per thigh and the large front patch pockets supply geometry; fibre, weight, stretch and actual personal fit are unknown. Shoes, accessories, model and background earn no points.",
+          "version": "valet-fashion-v24-indigo-cargo-denim",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Individual metadata-led editorial judgments against six supplied commercial views. Dark indigo, gold-brown double stitching, two large hip patch pockets, one flap cargo pocket per thigh and two back patches. Pictured relaxed-wide straight legs/open hems, not measured personal fit; fibre, size and feel unknown. Exact existing owned tops/outers only, both standalone hems and supported layers. Reused photo bases retain original trousers/fabric/pocket geometry with visible warning; separate generated product is an approximation. No new personal stars/dedicated editorials; all held at curation rank0."
+        }
+      },
+      "camel-ribbed--indigo-cargo-jeans--charcoal": {
+        "recommendation": {
+          "title": "Indigo cargo study / camel ribbed / charcoal half sleeve / layered",
+          "mood": "everyday",
+          "score": 0,
+          "status": "held",
+          "reason": "Camel ribs pick up the warm seam colour while lightness keeps the utility pockets from dominating the whole outfit. The charcoal waffle torso partly conceals the inner; exposed sleeves must supply the contrast and actual oversized-layer clearance remains unknown. Held outside the old curated order; personal ratings remain independent.",
+          "principle": "A dark indigo utility base needs a deliberate upper hierarchy",
+          "focalPoint": "The upper colour field against stitched cargo denim"
+        },
+        "assessment": {
+          "points": [
+            27,
+            17,
+            15,
+            12,
+            13
+          ],
+          "note": "Camel ribs pick up the warm seam colour while lightness keeps the utility pockets from dominating the whole outfit. The charcoal waffle torso partly conceals the inner; exposed sleeves must supply the contrast and actual oversized-layer clearance remains unknown. One flap cargo pocket per thigh and the large front patch pockets supply geometry; fibre, weight, stretch and actual personal fit are unknown. Shoes, accessories, model and background earn no points.",
+          "version": "valet-fashion-v24-indigo-cargo-denim",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Individual metadata-led editorial judgments against six supplied commercial views. Dark indigo, gold-brown double stitching, two large hip patch pockets, one flap cargo pocket per thigh and two back patches. Pictured relaxed-wide straight legs/open hems, not measured personal fit; fibre, size and feel unknown. Exact existing owned tops/outers only, both standalone hems and supported layers. Reused photo bases retain original trousers/fabric/pocket geometry with visible warning; separate generated product is an approximation. No new personal stars/dedicated editorials; all held at curation rank0."
+        }
+      },
+      "camel-ribbed--indigo-cargo-jeans--warm-sand": {
+        "recommendation": {
+          "title": "Indigo cargo study / camel ribbed / sand half sleeve / layered",
+          "mood": "everyday",
+          "score": 0,
+          "status": "held",
+          "reason": "Camel ribs pick up the warm seam colour while lightness keeps the utility pockets from dominating the whole outfit. The warm sand waffle torso becomes the main light/warm block; indigo anchors it, but a second warm centre can dilute the sleeve boundary. Held outside the old curated order; personal ratings remain independent.",
+          "principle": "A dark indigo utility base needs a deliberate upper hierarchy",
+          "focalPoint": "The upper colour field against stitched cargo denim"
+        },
+        "assessment": {
+          "points": [
+            25,
+            15,
+            15,
+            12,
+            12
+          ],
+          "note": "Camel ribs pick up the warm seam colour while lightness keeps the utility pockets from dominating the whole outfit. The warm sand waffle torso becomes the main light/warm block; indigo anchors it, but a second warm centre can dilute the sleeve boundary. One flap cargo pocket per thigh and the large front patch pockets supply geometry; fibre, weight, stretch and actual personal fit are unknown. Shoes, accessories, model and background earn no points.",
+          "version": "valet-fashion-v24-indigo-cargo-denim",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Individual metadata-led editorial judgments against six supplied commercial views. Dark indigo, gold-brown double stitching, two large hip patch pockets, one flap cargo pocket per thigh and two back patches. Pictured relaxed-wide straight legs/open hems, not measured personal fit; fibre, size and feel unknown. Exact existing owned tops/outers only, both standalone hems and supported layers. Reused photo bases retain original trousers/fabric/pocket geometry with visible warning; separate generated product is an approximation. No new personal stars/dedicated editorials; all held at curation rank0."
+        }
+      },
+      "camel-ribbed--indigo-cargo-jeans--navy-blue": {
+        "recommendation": {
+          "title": "Indigo cargo study / camel ribbed / navy half sleeve / layered",
+          "mood": "everyday",
+          "score": 0,
+          "status": "held",
+          "reason": "Camel ribs pick up the warm seam colour while lightness keeps the utility pockets from dominating the whole outfit. The smooth dusky-blue torso makes a muted blue-on-indigo study; it needs the exposed sleeves to avoid a single dark blue mass. Held outside the old curated order; personal ratings remain independent.",
+          "principle": "A dark indigo utility base needs a deliberate upper hierarchy",
+          "focalPoint": "The upper colour field against stitched cargo denim"
+        },
+        "assessment": {
+          "points": [
+            27,
+            17,
+            15,
+            12,
+            13
+          ],
+          "note": "Camel ribs pick up the warm seam colour while lightness keeps the utility pockets from dominating the whole outfit. The smooth dusky-blue torso makes a muted blue-on-indigo study; it needs the exposed sleeves to avoid a single dark blue mass. One flap cargo pocket per thigh and the large front patch pockets supply geometry; fibre, weight, stretch and actual personal fit are unknown. Shoes, accessories, model and background earn no points.",
+          "version": "valet-fashion-v24-indigo-cargo-denim",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Individual metadata-led editorial judgments against six supplied commercial views. Dark indigo, gold-brown double stitching, two large hip patch pockets, one flap cargo pocket per thigh and two back patches. Pictured relaxed-wide straight legs/open hems, not measured personal fit; fibre, size and feel unknown. Exact existing owned tops/outers only, both standalone hems and supported layers. Reused photo bases retain original trousers/fabric/pocket geometry with visible warning; separate generated product is an approximation. No new personal stars/dedicated editorials; all held at curation rank0."
+        }
+      },
+      "camel-ribbed--indigo-cargo-jeans--owned-deep-black-oversized-tee": {
+        "recommendation": {
+          "title": "Indigo cargo study / camel ribbed / deep black oversized tee / layered",
+          "mood": "everyday",
+          "score": 0,
+          "status": "held",
+          "reason": "Camel ribs pick up the warm seam colour while lightness keeps the utility pockets from dominating the whole outfit. The black waffle torso grounds the utility direction; the sleeve boundary and waffle grain carry more interest than the close black/indigo values. Held outside the old curated order; personal ratings remain independent.",
+          "principle": "A dark indigo utility base needs a deliberate upper hierarchy",
+          "focalPoint": "The upper colour field against stitched cargo denim"
+        },
+        "assessment": {
+          "points": [
+            27,
+            18,
+            15,
+            12,
+            13
+          ],
+          "note": "Camel ribs pick up the warm seam colour while lightness keeps the utility pockets from dominating the whole outfit. The black waffle torso grounds the utility direction; the sleeve boundary and waffle grain carry more interest than the close black/indigo values. One flap cargo pocket per thigh and the large front patch pockets supply geometry; fibre, weight, stretch and actual personal fit are unknown. Shoes, accessories, model and background earn no points.",
+          "version": "valet-fashion-v24-indigo-cargo-denim",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Individual metadata-led editorial judgments against six supplied commercial views. Dark indigo, gold-brown double stitching, two large hip patch pockets, one flap cargo pocket per thigh and two back patches. Pictured relaxed-wide straight legs/open hems, not measured personal fit; fibre, size and feel unknown. Exact existing owned tops/outers only, both standalone hems and supported layers. Reused photo bases retain original trousers/fabric/pocket geometry with visible warning; separate generated product is an approximation. No new personal stars/dedicated editorials; all held at curation rank0."
+        }
+      },
+      "camel-ribbed--indigo-cargo-jeans--owned-maroon-oversized-tee": {
+        "recommendation": {
+          "title": "Indigo cargo study / camel ribbed / maroon oversized tee / layered",
+          "mood": "everyday",
+          "score": 0,
+          "status": "held",
+          "reason": "Camel ribs pick up the warm seam colour while lightness keeps the utility pockets from dominating the whole outfit. The smooth wine torso is the warm focal block; indigo stays quiet, but another saturated inner can compete at the sleeves. Held outside the old curated order; personal ratings remain independent.",
+          "principle": "A dark indigo utility base needs a deliberate upper hierarchy",
+          "focalPoint": "The upper colour field against stitched cargo denim"
+        },
+        "assessment": {
+          "points": [
+            25,
+            16,
+            15,
+            11,
+            12
+          ],
+          "note": "Camel ribs pick up the warm seam colour while lightness keeps the utility pockets from dominating the whole outfit. The smooth wine torso is the warm focal block; indigo stays quiet, but another saturated inner can compete at the sleeves. One flap cargo pocket per thigh and the large front patch pockets supply geometry; fibre, weight, stretch and actual personal fit are unknown. Shoes, accessories, model and background earn no points.",
+          "version": "valet-fashion-v24-indigo-cargo-denim",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Individual metadata-led editorial judgments against six supplied commercial views. Dark indigo, gold-brown double stitching, two large hip patch pockets, one flap cargo pocket per thigh and two back patches. Pictured relaxed-wide straight legs/open hems, not measured personal fit; fibre, size and feel unknown. Exact existing owned tops/outers only, both standalone hems and supported layers. Reused photo bases retain original trousers/fabric/pocket geometry with visible warning; separate generated product is an approximation. No new personal stars/dedicated editorials; all held at curation rank0."
+        }
+      },
+      "charcoal-ribbed--indigo-cargo-jeans": {
+        "recommendation": {
+          "title": "Indigo cargo study / charcoal ribbed / tucked",
+          "mood": "everyday",
+          "score": 0,
+          "status": "held",
+          "reason": "Charcoal ribs give a quiet dark tonal pairing more surface separation than a flat charcoal crew, not more brightness. Tucking reveals the waist and large front patch pockets but may add bulk; a free hem conceals some hip detail and its actual length remains unknown. Held outside the old curated order; personal ratings remain independent.",
+          "principle": "A dark indigo utility base needs a deliberate upper hierarchy",
+          "focalPoint": "The upper colour field against stitched cargo denim"
+        },
+        "assessment": {
+          "points": [
+            24,
+            13,
+            16,
+            13,
+            12
+          ],
+          "note": "Charcoal ribs give a quiet dark tonal pairing more surface separation than a flat charcoal crew, not more brightness. Tucking reveals the waist and large front patch pockets but may add bulk; a free hem conceals some hip detail and its actual length remains unknown. One flap cargo pocket per thigh and the large front patch pockets supply geometry; fibre, weight, stretch and actual personal fit are unknown. Shoes, accessories, model and background earn no points.",
+          "version": "valet-fashion-v24-indigo-cargo-denim",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Individual metadata-led editorial judgments against six supplied commercial views. Dark indigo, gold-brown double stitching, two large hip patch pockets, one flap cargo pocket per thigh and two back patches. Pictured relaxed-wide straight legs/open hems, not measured personal fit; fibre, size and feel unknown. Exact existing owned tops/outers only, both standalone hems and supported layers. Reused photo bases retain original trousers/fabric/pocket geometry with visible warning; separate generated product is an approximation. No new personal stars/dedicated editorials; all held at curation rank0."
+        }
+      },
+      "charcoal-ribbed--indigo-cargo-jeans--untucked": {
+        "recommendation": {
+          "title": "Indigo cargo study / charcoal ribbed / untucked",
+          "mood": "everyday",
+          "score": 0,
+          "status": "held",
+          "reason": "Charcoal ribs give a quiet dark tonal pairing more surface separation than a flat charcoal crew, not more brightness. The free hem balances the relaxed-wide leg, but may cover the large hip pockets; actual top length and personal proportions remain unknown. Held outside the old curated order; personal ratings remain independent.",
+          "principle": "A dark indigo utility base needs a deliberate upper hierarchy",
+          "focalPoint": "The upper colour field against stitched cargo denim"
+        },
+        "assessment": {
+          "points": [
+            24,
+            13,
+            17,
+            13,
+            12
+          ],
+          "note": "Charcoal ribs give a quiet dark tonal pairing more surface separation than a flat charcoal crew, not more brightness. The free hem balances the relaxed-wide leg, but may cover the large hip pockets; actual top length and personal proportions remain unknown. One flap cargo pocket per thigh and the large front patch pockets supply geometry; fibre, weight, stretch and actual personal fit are unknown. Shoes, accessories, model and background earn no points.",
+          "version": "valet-fashion-v24-indigo-cargo-denim",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Individual metadata-led editorial judgments against six supplied commercial views. Dark indigo, gold-brown double stitching, two large hip patch pockets, one flap cargo pocket per thigh and two back patches. Pictured relaxed-wide straight legs/open hems, not measured personal fit; fibre, size and feel unknown. Exact existing owned tops/outers only, both standalone hems and supported layers. Reused photo bases retain original trousers/fabric/pocket geometry with visible warning; separate generated product is an approximation. No new personal stars/dedicated editorials; all held at curation rank0."
+        }
+      },
+      "charcoal-ribbed--indigo-cargo-jeans--reference": {
+        "recommendation": {
+          "title": "Indigo cargo study / charcoal ribbed / charcoal half sleeve / layered",
+          "mood": "everyday",
+          "score": 0,
+          "status": "held",
+          "reason": "Charcoal ribs give a quiet dark tonal pairing more surface separation than a flat charcoal crew, not more brightness. The charcoal waffle torso partly conceals the inner; exposed sleeves must supply the contrast and actual oversized-layer clearance remains unknown. Held outside the old curated order; personal ratings remain independent.",
+          "principle": "A dark indigo utility base needs a deliberate upper hierarchy",
+          "focalPoint": "The upper colour field against stitched cargo denim"
+        },
+        "assessment": {
+          "points": [
+            23,
+            12,
+            15,
+            12,
+            11
+          ],
+          "note": "Charcoal ribs give a quiet dark tonal pairing more surface separation than a flat charcoal crew, not more brightness. The charcoal waffle torso partly conceals the inner; exposed sleeves must supply the contrast and actual oversized-layer clearance remains unknown. One flap cargo pocket per thigh and the large front patch pockets supply geometry; fibre, weight, stretch and actual personal fit are unknown. Shoes, accessories, model and background earn no points.",
+          "version": "valet-fashion-v24-indigo-cargo-denim",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Individual metadata-led editorial judgments against six supplied commercial views. Dark indigo, gold-brown double stitching, two large hip patch pockets, one flap cargo pocket per thigh and two back patches. Pictured relaxed-wide straight legs/open hems, not measured personal fit; fibre, size and feel unknown. Exact existing owned tops/outers only, both standalone hems and supported layers. Reused photo bases retain original trousers/fabric/pocket geometry with visible warning; separate generated product is an approximation. No new personal stars/dedicated editorials; all held at curation rank0."
+        }
+      },
+      "charcoal-ribbed--indigo-cargo-jeans--charcoal": {
+        "recommendation": {
+          "title": "Indigo cargo study / charcoal ribbed / charcoal half sleeve / layered",
+          "mood": "everyday",
+          "score": 0,
+          "status": "held",
+          "reason": "Charcoal ribs give a quiet dark tonal pairing more surface separation than a flat charcoal crew, not more brightness. The charcoal waffle torso partly conceals the inner; exposed sleeves must supply the contrast and actual oversized-layer clearance remains unknown. Held outside the old curated order; personal ratings remain independent.",
+          "principle": "A dark indigo utility base needs a deliberate upper hierarchy",
+          "focalPoint": "The upper colour field against stitched cargo denim"
+        },
+        "assessment": {
+          "points": [
+            23,
+            12,
+            15,
+            12,
+            11
+          ],
+          "note": "Charcoal ribs give a quiet dark tonal pairing more surface separation than a flat charcoal crew, not more brightness. The charcoal waffle torso partly conceals the inner; exposed sleeves must supply the contrast and actual oversized-layer clearance remains unknown. One flap cargo pocket per thigh and the large front patch pockets supply geometry; fibre, weight, stretch and actual personal fit are unknown. Shoes, accessories, model and background earn no points.",
+          "version": "valet-fashion-v24-indigo-cargo-denim",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Individual metadata-led editorial judgments against six supplied commercial views. Dark indigo, gold-brown double stitching, two large hip patch pockets, one flap cargo pocket per thigh and two back patches. Pictured relaxed-wide straight legs/open hems, not measured personal fit; fibre, size and feel unknown. Exact existing owned tops/outers only, both standalone hems and supported layers. Reused photo bases retain original trousers/fabric/pocket geometry with visible warning; separate generated product is an approximation. No new personal stars/dedicated editorials; all held at curation rank0."
+        }
+      },
+      "charcoal-ribbed--indigo-cargo-jeans--warm-sand": {
+        "recommendation": {
+          "title": "Indigo cargo study / charcoal ribbed / sand half sleeve / layered",
+          "mood": "everyday",
+          "score": 0,
+          "status": "held",
+          "reason": "Charcoal ribs give a quiet dark tonal pairing more surface separation than a flat charcoal crew, not more brightness. The warm sand waffle torso becomes the main light/warm block; indigo anchors it, but a second warm centre can dilute the sleeve boundary. Held outside the old curated order; personal ratings remain independent.",
+          "principle": "A dark indigo utility base needs a deliberate upper hierarchy",
+          "focalPoint": "The upper colour field against stitched cargo denim"
+        },
+        "assessment": {
+          "points": [
+            26,
+            17,
+            15,
+            13,
+            13
+          ],
+          "note": "Charcoal ribs give a quiet dark tonal pairing more surface separation than a flat charcoal crew, not more brightness. The warm sand waffle torso becomes the main light/warm block; indigo anchors it, but a second warm centre can dilute the sleeve boundary. One flap cargo pocket per thigh and the large front patch pockets supply geometry; fibre, weight, stretch and actual personal fit are unknown. Shoes, accessories, model and background earn no points.",
+          "version": "valet-fashion-v24-indigo-cargo-denim",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Individual metadata-led editorial judgments against six supplied commercial views. Dark indigo, gold-brown double stitching, two large hip patch pockets, one flap cargo pocket per thigh and two back patches. Pictured relaxed-wide straight legs/open hems, not measured personal fit; fibre, size and feel unknown. Exact existing owned tops/outers only, both standalone hems and supported layers. Reused photo bases retain original trousers/fabric/pocket geometry with visible warning; separate generated product is an approximation. No new personal stars/dedicated editorials; all held at curation rank0."
+        }
+      },
+      "charcoal-ribbed--indigo-cargo-jeans--navy-blue": {
+        "recommendation": {
+          "title": "Indigo cargo study / charcoal ribbed / navy half sleeve / layered",
+          "mood": "everyday",
+          "score": 0,
+          "status": "held",
+          "reason": "Charcoal ribs give a quiet dark tonal pairing more surface separation than a flat charcoal crew, not more brightness. The smooth dusky-blue torso makes a muted blue-on-indigo study; it needs the exposed sleeves to avoid a single dark blue mass. Held outside the old curated order; personal ratings remain independent.",
+          "principle": "A dark indigo utility base needs a deliberate upper hierarchy",
+          "focalPoint": "The upper colour field against stitched cargo denim"
+        },
+        "assessment": {
+          "points": [
+            23,
+            12,
+            15,
+            12,
+            11
+          ],
+          "note": "Charcoal ribs give a quiet dark tonal pairing more surface separation than a flat charcoal crew, not more brightness. The smooth dusky-blue torso makes a muted blue-on-indigo study; it needs the exposed sleeves to avoid a single dark blue mass. One flap cargo pocket per thigh and the large front patch pockets supply geometry; fibre, weight, stretch and actual personal fit are unknown. Shoes, accessories, model and background earn no points.",
+          "version": "valet-fashion-v24-indigo-cargo-denim",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Individual metadata-led editorial judgments against six supplied commercial views. Dark indigo, gold-brown double stitching, two large hip patch pockets, one flap cargo pocket per thigh and two back patches. Pictured relaxed-wide straight legs/open hems, not measured personal fit; fibre, size and feel unknown. Exact existing owned tops/outers only, both standalone hems and supported layers. Reused photo bases retain original trousers/fabric/pocket geometry with visible warning; separate generated product is an approximation. No new personal stars/dedicated editorials; all held at curation rank0."
+        }
+      },
+      "charcoal-ribbed--indigo-cargo-jeans--owned-deep-black-oversized-tee": {
+        "recommendation": {
+          "title": "Indigo cargo study / charcoal ribbed / deep black oversized tee / layered",
+          "mood": "everyday",
+          "score": 0,
+          "status": "held",
+          "reason": "Charcoal ribs give a quiet dark tonal pairing more surface separation than a flat charcoal crew, not more brightness. The black waffle torso grounds the utility direction; the sleeve boundary and waffle grain carry more interest than the close black/indigo values. Held outside the old curated order; personal ratings remain independent.",
+          "principle": "A dark indigo utility base needs a deliberate upper hierarchy",
+          "focalPoint": "The upper colour field against stitched cargo denim"
+        },
+        "assessment": {
+          "points": [
+            24,
+            14,
+            15,
+            12,
+            12
+          ],
+          "note": "Charcoal ribs give a quiet dark tonal pairing more surface separation than a flat charcoal crew, not more brightness. The black waffle torso grounds the utility direction; the sleeve boundary and waffle grain carry more interest than the close black/indigo values. One flap cargo pocket per thigh and the large front patch pockets supply geometry; fibre, weight, stretch and actual personal fit are unknown. Shoes, accessories, model and background earn no points.",
+          "version": "valet-fashion-v24-indigo-cargo-denim",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Individual metadata-led editorial judgments against six supplied commercial views. Dark indigo, gold-brown double stitching, two large hip patch pockets, one flap cargo pocket per thigh and two back patches. Pictured relaxed-wide straight legs/open hems, not measured personal fit; fibre, size and feel unknown. Exact existing owned tops/outers only, both standalone hems and supported layers. Reused photo bases retain original trousers/fabric/pocket geometry with visible warning; separate generated product is an approximation. No new personal stars/dedicated editorials; all held at curation rank0."
+        }
+      },
+      "charcoal-ribbed--indigo-cargo-jeans--owned-maroon-oversized-tee": {
+        "recommendation": {
+          "title": "Indigo cargo study / charcoal ribbed / maroon oversized tee / layered",
+          "mood": "everyday",
+          "score": 0,
+          "status": "held",
+          "reason": "Charcoal ribs give a quiet dark tonal pairing more surface separation than a flat charcoal crew, not more brightness. The smooth wine torso is the warm focal block; indigo stays quiet, but another saturated inner can compete at the sleeves. Held outside the old curated order; personal ratings remain independent.",
+          "principle": "A dark indigo utility base needs a deliberate upper hierarchy",
+          "focalPoint": "The upper colour field against stitched cargo denim"
+        },
+        "assessment": {
+          "points": [
+            25,
+            15,
+            15,
+            12,
+            12
+          ],
+          "note": "Charcoal ribs give a quiet dark tonal pairing more surface separation than a flat charcoal crew, not more brightness. The smooth wine torso is the warm focal block; indigo stays quiet, but another saturated inner can compete at the sleeves. One flap cargo pocket per thigh and the large front patch pockets supply geometry; fibre, weight, stretch and actual personal fit are unknown. Shoes, accessories, model and background earn no points.",
+          "version": "valet-fashion-v24-indigo-cargo-denim",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Individual metadata-led editorial judgments against six supplied commercial views. Dark indigo, gold-brown double stitching, two large hip patch pockets, one flap cargo pocket per thigh and two back patches. Pictured relaxed-wide straight legs/open hems, not measured personal fit; fibre, size and feel unknown. Exact existing owned tops/outers only, both standalone hems and supported layers. Reused photo bases retain original trousers/fabric/pocket geometry with visible warning; separate generated product is an approximation. No new personal stars/dedicated editorials; all held at curation rank0."
+        }
+      },
+      "olive-green-ribbed--indigo-cargo-jeans": {
+        "recommendation": {
+          "title": "Indigo cargo study / olive green ribbed / tucked",
+          "mood": "everyday",
+          "score": 0,
+          "status": "held",
+          "reason": "Muted olive ribs support a restrained utility palette; their texture must not compete with every cargo seam. Tucking reveals the waist and large front patch pockets but may add bulk; a free hem conceals some hip detail and its actual length remains unknown. Held outside the old curated order; personal ratings remain independent.",
+          "principle": "A dark indigo utility base needs a deliberate upper hierarchy",
+          "focalPoint": "The upper colour field against stitched cargo denim"
+        },
+        "assessment": {
+          "points": [
+            26,
+            15,
+            16,
+            13,
+            13
+          ],
+          "note": "Muted olive ribs support a restrained utility palette; their texture must not compete with every cargo seam. Tucking reveals the waist and large front patch pockets but may add bulk; a free hem conceals some hip detail and its actual length remains unknown. One flap cargo pocket per thigh and the large front patch pockets supply geometry; fibre, weight, stretch and actual personal fit are unknown. Shoes, accessories, model and background earn no points.",
+          "version": "valet-fashion-v24-indigo-cargo-denim",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Individual metadata-led editorial judgments against six supplied commercial views. Dark indigo, gold-brown double stitching, two large hip patch pockets, one flap cargo pocket per thigh and two back patches. Pictured relaxed-wide straight legs/open hems, not measured personal fit; fibre, size and feel unknown. Exact existing owned tops/outers only, both standalone hems and supported layers. Reused photo bases retain original trousers/fabric/pocket geometry with visible warning; separate generated product is an approximation. No new personal stars/dedicated editorials; all held at curation rank0."
+        }
+      },
+      "olive-green-ribbed--indigo-cargo-jeans--untucked": {
+        "recommendation": {
+          "title": "Indigo cargo study / olive green ribbed / untucked",
+          "mood": "everyday",
+          "score": 0,
+          "status": "held",
+          "reason": "Muted olive ribs support a restrained utility palette; their texture must not compete with every cargo seam. The free hem balances the relaxed-wide leg, but may cover the large hip pockets; actual top length and personal proportions remain unknown. Held outside the old curated order; personal ratings remain independent.",
+          "principle": "A dark indigo utility base needs a deliberate upper hierarchy",
+          "focalPoint": "The upper colour field against stitched cargo denim"
+        },
+        "assessment": {
+          "points": [
+            26,
+            15,
+            17,
+            13,
+            13
+          ],
+          "note": "Muted olive ribs support a restrained utility palette; their texture must not compete with every cargo seam. The free hem balances the relaxed-wide leg, but may cover the large hip pockets; actual top length and personal proportions remain unknown. One flap cargo pocket per thigh and the large front patch pockets supply geometry; fibre, weight, stretch and actual personal fit are unknown. Shoes, accessories, model and background earn no points.",
+          "version": "valet-fashion-v24-indigo-cargo-denim",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Individual metadata-led editorial judgments against six supplied commercial views. Dark indigo, gold-brown double stitching, two large hip patch pockets, one flap cargo pocket per thigh and two back patches. Pictured relaxed-wide straight legs/open hems, not measured personal fit; fibre, size and feel unknown. Exact existing owned tops/outers only, both standalone hems and supported layers. Reused photo bases retain original trousers/fabric/pocket geometry with visible warning; separate generated product is an approximation. No new personal stars/dedicated editorials; all held at curation rank0."
+        }
+      },
+      "olive-green-ribbed--indigo-cargo-jeans--reference": {
+        "recommendation": {
+          "title": "Indigo cargo study / olive green ribbed / charcoal half sleeve / layered",
+          "mood": "everyday",
+          "score": 0,
+          "status": "held",
+          "reason": "Muted olive ribs support a restrained utility palette; their texture must not compete with every cargo seam. The charcoal waffle torso partly conceals the inner; exposed sleeves must supply the contrast and actual oversized-layer clearance remains unknown. Held outside the old curated order; personal ratings remain independent.",
+          "principle": "A dark indigo utility base needs a deliberate upper hierarchy",
+          "focalPoint": "The upper colour field against stitched cargo denim"
+        },
+        "assessment": {
+          "points": [
+            25,
+            15,
+            15,
+            12,
+            12
+          ],
+          "note": "Muted olive ribs support a restrained utility palette; their texture must not compete with every cargo seam. The charcoal waffle torso partly conceals the inner; exposed sleeves must supply the contrast and actual oversized-layer clearance remains unknown. One flap cargo pocket per thigh and the large front patch pockets supply geometry; fibre, weight, stretch and actual personal fit are unknown. Shoes, accessories, model and background earn no points.",
+          "version": "valet-fashion-v24-indigo-cargo-denim",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Individual metadata-led editorial judgments against six supplied commercial views. Dark indigo, gold-brown double stitching, two large hip patch pockets, one flap cargo pocket per thigh and two back patches. Pictured relaxed-wide straight legs/open hems, not measured personal fit; fibre, size and feel unknown. Exact existing owned tops/outers only, both standalone hems and supported layers. Reused photo bases retain original trousers/fabric/pocket geometry with visible warning; separate generated product is an approximation. No new personal stars/dedicated editorials; all held at curation rank0."
+        }
+      },
+      "olive-green-ribbed--indigo-cargo-jeans--charcoal": {
+        "recommendation": {
+          "title": "Indigo cargo study / olive green ribbed / charcoal half sleeve / layered",
+          "mood": "everyday",
+          "score": 0,
+          "status": "held",
+          "reason": "Muted olive ribs support a restrained utility palette; their texture must not compete with every cargo seam. The charcoal waffle torso partly conceals the inner; exposed sleeves must supply the contrast and actual oversized-layer clearance remains unknown. Held outside the old curated order; personal ratings remain independent.",
+          "principle": "A dark indigo utility base needs a deliberate upper hierarchy",
+          "focalPoint": "The upper colour field against stitched cargo denim"
+        },
+        "assessment": {
+          "points": [
+            25,
+            15,
+            15,
+            12,
+            12
+          ],
+          "note": "Muted olive ribs support a restrained utility palette; their texture must not compete with every cargo seam. The charcoal waffle torso partly conceals the inner; exposed sleeves must supply the contrast and actual oversized-layer clearance remains unknown. One flap cargo pocket per thigh and the large front patch pockets supply geometry; fibre, weight, stretch and actual personal fit are unknown. Shoes, accessories, model and background earn no points.",
+          "version": "valet-fashion-v24-indigo-cargo-denim",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Individual metadata-led editorial judgments against six supplied commercial views. Dark indigo, gold-brown double stitching, two large hip patch pockets, one flap cargo pocket per thigh and two back patches. Pictured relaxed-wide straight legs/open hems, not measured personal fit; fibre, size and feel unknown. Exact existing owned tops/outers only, both standalone hems and supported layers. Reused photo bases retain original trousers/fabric/pocket geometry with visible warning; separate generated product is an approximation. No new personal stars/dedicated editorials; all held at curation rank0."
+        }
+      },
+      "olive-green-ribbed--indigo-cargo-jeans--warm-sand": {
+        "recommendation": {
+          "title": "Indigo cargo study / olive green ribbed / sand half sleeve / layered",
+          "mood": "everyday",
+          "score": 0,
+          "status": "held",
+          "reason": "Muted olive ribs support a restrained utility palette; their texture must not compete with every cargo seam. The warm sand waffle torso becomes the main light/warm block; indigo anchors it, but a second warm centre can dilute the sleeve boundary. Held outside the old curated order; personal ratings remain independent.",
+          "principle": "A dark indigo utility base needs a deliberate upper hierarchy",
+          "focalPoint": "The upper colour field against stitched cargo denim"
+        },
+        "assessment": {
+          "points": [
+            27,
+            17,
+            15,
+            13,
+            13
+          ],
+          "note": "Muted olive ribs support a restrained utility palette; their texture must not compete with every cargo seam. The warm sand waffle torso becomes the main light/warm block; indigo anchors it, but a second warm centre can dilute the sleeve boundary. One flap cargo pocket per thigh and the large front patch pockets supply geometry; fibre, weight, stretch and actual personal fit are unknown. Shoes, accessories, model and background earn no points.",
+          "version": "valet-fashion-v24-indigo-cargo-denim",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Individual metadata-led editorial judgments against six supplied commercial views. Dark indigo, gold-brown double stitching, two large hip patch pockets, one flap cargo pocket per thigh and two back patches. Pictured relaxed-wide straight legs/open hems, not measured personal fit; fibre, size and feel unknown. Exact existing owned tops/outers only, both standalone hems and supported layers. Reused photo bases retain original trousers/fabric/pocket geometry with visible warning; separate generated product is an approximation. No new personal stars/dedicated editorials; all held at curation rank0."
+        }
+      },
+      "olive-green-ribbed--indigo-cargo-jeans--navy-blue": {
+        "recommendation": {
+          "title": "Indigo cargo study / olive green ribbed / navy half sleeve / layered",
+          "mood": "everyday",
+          "score": 0,
+          "status": "held",
+          "reason": "Muted olive ribs support a restrained utility palette; their texture must not compete with every cargo seam. The smooth dusky-blue torso makes a muted blue-on-indigo study; it needs the exposed sleeves to avoid a single dark blue mass. Held outside the old curated order; personal ratings remain independent.",
+          "principle": "A dark indigo utility base needs a deliberate upper hierarchy",
+          "focalPoint": "The upper colour field against stitched cargo denim"
+        },
+        "assessment": {
+          "points": [
+            24,
+            14,
+            15,
+            12,
+            12
+          ],
+          "note": "Muted olive ribs support a restrained utility palette; their texture must not compete with every cargo seam. The smooth dusky-blue torso makes a muted blue-on-indigo study; it needs the exposed sleeves to avoid a single dark blue mass. One flap cargo pocket per thigh and the large front patch pockets supply geometry; fibre, weight, stretch and actual personal fit are unknown. Shoes, accessories, model and background earn no points.",
+          "version": "valet-fashion-v24-indigo-cargo-denim",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Individual metadata-led editorial judgments against six supplied commercial views. Dark indigo, gold-brown double stitching, two large hip patch pockets, one flap cargo pocket per thigh and two back patches. Pictured relaxed-wide straight legs/open hems, not measured personal fit; fibre, size and feel unknown. Exact existing owned tops/outers only, both standalone hems and supported layers. Reused photo bases retain original trousers/fabric/pocket geometry with visible warning; separate generated product is an approximation. No new personal stars/dedicated editorials; all held at curation rank0."
+        }
+      },
+      "olive-green-ribbed--indigo-cargo-jeans--owned-deep-black-oversized-tee": {
+        "recommendation": {
+          "title": "Indigo cargo study / olive green ribbed / deep black oversized tee / layered",
+          "mood": "everyday",
+          "score": 0,
+          "status": "held",
+          "reason": "Muted olive ribs support a restrained utility palette; their texture must not compete with every cargo seam. The black waffle torso grounds the utility direction; the sleeve boundary and waffle grain carry more interest than the close black/indigo values. Held outside the old curated order; personal ratings remain independent.",
+          "principle": "A dark indigo utility base needs a deliberate upper hierarchy",
+          "focalPoint": "The upper colour field against stitched cargo denim"
+        },
+        "assessment": {
+          "points": [
+            26,
+            16,
+            15,
+            12,
+            13
+          ],
+          "note": "Muted olive ribs support a restrained utility palette; their texture must not compete with every cargo seam. The black waffle torso grounds the utility direction; the sleeve boundary and waffle grain carry more interest than the close black/indigo values. One flap cargo pocket per thigh and the large front patch pockets supply geometry; fibre, weight, stretch and actual personal fit are unknown. Shoes, accessories, model and background earn no points.",
+          "version": "valet-fashion-v24-indigo-cargo-denim",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Individual metadata-led editorial judgments against six supplied commercial views. Dark indigo, gold-brown double stitching, two large hip patch pockets, one flap cargo pocket per thigh and two back patches. Pictured relaxed-wide straight legs/open hems, not measured personal fit; fibre, size and feel unknown. Exact existing owned tops/outers only, both standalone hems and supported layers. Reused photo bases retain original trousers/fabric/pocket geometry with visible warning; separate generated product is an approximation. No new personal stars/dedicated editorials; all held at curation rank0."
+        }
+      },
+      "olive-green-ribbed--indigo-cargo-jeans--owned-maroon-oversized-tee": {
+        "recommendation": {
+          "title": "Indigo cargo study / olive green ribbed / maroon oversized tee / layered",
+          "mood": "everyday",
+          "score": 0,
+          "status": "held",
+          "reason": "Muted olive ribs support a restrained utility palette; their texture must not compete with every cargo seam. The smooth wine torso is the warm focal block; indigo stays quiet, but another saturated inner can compete at the sleeves. Held outside the old curated order; personal ratings remain independent.",
+          "principle": "A dark indigo utility base needs a deliberate upper hierarchy",
+          "focalPoint": "The upper colour field against stitched cargo denim"
+        },
+        "assessment": {
+          "points": [
+            24,
+            14,
+            15,
+            12,
+            12
+          ],
+          "note": "Muted olive ribs support a restrained utility palette; their texture must not compete with every cargo seam. The smooth wine torso is the warm focal block; indigo stays quiet, but another saturated inner can compete at the sleeves. One flap cargo pocket per thigh and the large front patch pockets supply geometry; fibre, weight, stretch and actual personal fit are unknown. Shoes, accessories, model and background earn no points.",
+          "version": "valet-fashion-v24-indigo-cargo-denim",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Individual metadata-led editorial judgments against six supplied commercial views. Dark indigo, gold-brown double stitching, two large hip patch pockets, one flap cargo pocket per thigh and two back patches. Pictured relaxed-wide straight legs/open hems, not measured personal fit; fibre, size and feel unknown. Exact existing owned tops/outers only, both standalone hems and supported layers. Reused photo bases retain original trousers/fabric/pocket geometry with visible warning; separate generated product is an approximation. No new personal stars/dedicated editorials; all held at curation rank0."
+        }
+      },
+      "baby-pink-long-sleeve--indigo-cargo-jeans": {
+        "recommendation": {
+          "title": "Indigo cargo study / baby pink long sleeve / tucked",
+          "mood": "everyday",
+          "score": 0,
+          "status": "held",
+          "reason": "Baby pink makes a soft light upper accent against dark indigo; utility geometry gives the pastel a firmer base. Tucking reveals the waist and large front patch pockets but may add bulk; a free hem conceals some hip detail and its actual length remains unknown. Held outside the old curated order; personal ratings remain independent.",
+          "principle": "A dark indigo utility base needs a deliberate upper hierarchy",
+          "focalPoint": "The upper colour field against stitched cargo denim"
+        },
+        "assessment": {
+          "points": [
+            27,
+            18,
+            17,
+            12,
+            13
+          ],
+          "note": "Baby pink makes a soft light upper accent against dark indigo; utility geometry gives the pastel a firmer base. Tucking reveals the waist and large front patch pockets but may add bulk; a free hem conceals some hip detail and its actual length remains unknown. One flap cargo pocket per thigh and the large front patch pockets supply geometry; fibre, weight, stretch and actual personal fit are unknown. Shoes, accessories, model and background earn no points.",
+          "version": "valet-fashion-v24-indigo-cargo-denim",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Individual metadata-led editorial judgments against six supplied commercial views. Dark indigo, gold-brown double stitching, two large hip patch pockets, one flap cargo pocket per thigh and two back patches. Pictured relaxed-wide straight legs/open hems, not measured personal fit; fibre, size and feel unknown. Exact existing owned tops/outers only, both standalone hems and supported layers. Reused photo bases retain original trousers/fabric/pocket geometry with visible warning; separate generated product is an approximation. No new personal stars/dedicated editorials; all held at curation rank0."
+        }
+      },
+      "baby-pink-long-sleeve--indigo-cargo-jeans--untucked": {
+        "recommendation": {
+          "title": "Indigo cargo study / baby pink long sleeve / untucked",
+          "mood": "everyday",
+          "score": 0,
+          "status": "held",
+          "reason": "Baby pink makes a soft light upper accent against dark indigo; utility geometry gives the pastel a firmer base. The free hem balances the relaxed-wide leg, but may cover the large hip pockets; actual top length and personal proportions remain unknown. Held outside the old curated order; personal ratings remain independent.",
+          "principle": "A dark indigo utility base needs a deliberate upper hierarchy",
+          "focalPoint": "The upper colour field against stitched cargo denim"
+        },
+        "assessment": {
+          "points": [
+            26,
+            17,
+            18,
+            12,
+            13
+          ],
+          "note": "Baby pink makes a soft light upper accent against dark indigo; utility geometry gives the pastel a firmer base. The free hem balances the relaxed-wide leg, but may cover the large hip pockets; actual top length and personal proportions remain unknown. One flap cargo pocket per thigh and the large front patch pockets supply geometry; fibre, weight, stretch and actual personal fit are unknown. Shoes, accessories, model and background earn no points.",
+          "version": "valet-fashion-v24-indigo-cargo-denim",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Individual metadata-led editorial judgments against six supplied commercial views. Dark indigo, gold-brown double stitching, two large hip patch pockets, one flap cargo pocket per thigh and two back patches. Pictured relaxed-wide straight legs/open hems, not measured personal fit; fibre, size and feel unknown. Exact existing owned tops/outers only, both standalone hems and supported layers. Reused photo bases retain original trousers/fabric/pocket geometry with visible warning; separate generated product is an approximation. No new personal stars/dedicated editorials; all held at curation rank0."
+        }
+      },
+      "baby-pink-long-sleeve--indigo-cargo-jeans--reference": {
+        "recommendation": {
+          "title": "Indigo cargo study / baby pink long sleeve / charcoal half sleeve / layered",
+          "mood": "everyday",
+          "score": 0,
+          "status": "held",
+          "reason": "Baby pink makes a soft light upper accent against dark indigo; utility geometry gives the pastel a firmer base. The charcoal waffle torso partly conceals the inner; exposed sleeves must supply the contrast and actual oversized-layer clearance remains unknown. Held outside the old curated order; personal ratings remain independent.",
+          "principle": "A dark indigo utility base needs a deliberate upper hierarchy",
+          "focalPoint": "The upper colour field against stitched cargo denim"
+        },
+        "assessment": {
+          "points": [
+            27,
+            18,
+            16,
+            11,
+            13
+          ],
+          "note": "Baby pink makes a soft light upper accent against dark indigo; utility geometry gives the pastel a firmer base. The charcoal waffle torso partly conceals the inner; exposed sleeves must supply the contrast and actual oversized-layer clearance remains unknown. One flap cargo pocket per thigh and the large front patch pockets supply geometry; fibre, weight, stretch and actual personal fit are unknown. Shoes, accessories, model and background earn no points.",
+          "version": "valet-fashion-v24-indigo-cargo-denim",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Individual metadata-led editorial judgments against six supplied commercial views. Dark indigo, gold-brown double stitching, two large hip patch pockets, one flap cargo pocket per thigh and two back patches. Pictured relaxed-wide straight legs/open hems, not measured personal fit; fibre, size and feel unknown. Exact existing owned tops/outers only, both standalone hems and supported layers. Reused photo bases retain original trousers/fabric/pocket geometry with visible warning; separate generated product is an approximation. No new personal stars/dedicated editorials; all held at curation rank0."
+        }
+      },
+      "baby-pink-long-sleeve--indigo-cargo-jeans--charcoal": {
+        "recommendation": {
+          "title": "Indigo cargo study / baby pink long sleeve / charcoal half sleeve / layered",
+          "mood": "everyday",
+          "score": 0,
+          "status": "held",
+          "reason": "Baby pink makes a soft light upper accent against dark indigo; utility geometry gives the pastel a firmer base. The charcoal waffle torso partly conceals the inner; exposed sleeves must supply the contrast and actual oversized-layer clearance remains unknown. Held outside the old curated order; personal ratings remain independent.",
+          "principle": "A dark indigo utility base needs a deliberate upper hierarchy",
+          "focalPoint": "The upper colour field against stitched cargo denim"
+        },
+        "assessment": {
+          "points": [
+            27,
+            18,
+            16,
+            11,
+            13
+          ],
+          "note": "Baby pink makes a soft light upper accent against dark indigo; utility geometry gives the pastel a firmer base. The charcoal waffle torso partly conceals the inner; exposed sleeves must supply the contrast and actual oversized-layer clearance remains unknown. One flap cargo pocket per thigh and the large front patch pockets supply geometry; fibre, weight, stretch and actual personal fit are unknown. Shoes, accessories, model and background earn no points.",
+          "version": "valet-fashion-v24-indigo-cargo-denim",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Individual metadata-led editorial judgments against six supplied commercial views. Dark indigo, gold-brown double stitching, two large hip patch pockets, one flap cargo pocket per thigh and two back patches. Pictured relaxed-wide straight legs/open hems, not measured personal fit; fibre, size and feel unknown. Exact existing owned tops/outers only, both standalone hems and supported layers. Reused photo bases retain original trousers/fabric/pocket geometry with visible warning; separate generated product is an approximation. No new personal stars/dedicated editorials; all held at curation rank0."
+        }
+      },
+      "baby-pink-long-sleeve--indigo-cargo-jeans--warm-sand": {
+        "recommendation": {
+          "title": "Indigo cargo study / baby pink long sleeve / sand half sleeve / layered",
+          "mood": "everyday",
+          "score": 0,
+          "status": "held",
+          "reason": "Baby pink makes a soft light upper accent against dark indigo; utility geometry gives the pastel a firmer base. The warm sand waffle torso becomes the main light/warm block; indigo anchors it, but a second warm centre can dilute the sleeve boundary. Held outside the old curated order; personal ratings remain independent.",
+          "principle": "A dark indigo utility base needs a deliberate upper hierarchy",
+          "focalPoint": "The upper colour field against stitched cargo denim"
+        },
+        "assessment": {
+          "points": [
+            25,
+            16,
+            16,
+            11,
+            12
+          ],
+          "note": "Baby pink makes a soft light upper accent against dark indigo; utility geometry gives the pastel a firmer base. The warm sand waffle torso becomes the main light/warm block; indigo anchors it, but a second warm centre can dilute the sleeve boundary. One flap cargo pocket per thigh and the large front patch pockets supply geometry; fibre, weight, stretch and actual personal fit are unknown. Shoes, accessories, model and background earn no points.",
+          "version": "valet-fashion-v24-indigo-cargo-denim",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Individual metadata-led editorial judgments against six supplied commercial views. Dark indigo, gold-brown double stitching, two large hip patch pockets, one flap cargo pocket per thigh and two back patches. Pictured relaxed-wide straight legs/open hems, not measured personal fit; fibre, size and feel unknown. Exact existing owned tops/outers only, both standalone hems and supported layers. Reused photo bases retain original trousers/fabric/pocket geometry with visible warning; separate generated product is an approximation. No new personal stars/dedicated editorials; all held at curation rank0."
+        }
+      },
+      "baby-pink-long-sleeve--indigo-cargo-jeans--navy-blue": {
+        "recommendation": {
+          "title": "Indigo cargo study / baby pink long sleeve / navy half sleeve / layered",
+          "mood": "everyday",
+          "score": 0,
+          "status": "held",
+          "reason": "Baby pink makes a soft light upper accent against dark indigo; utility geometry gives the pastel a firmer base. The smooth dusky-blue torso makes a muted blue-on-indigo study; it needs the exposed sleeves to avoid a single dark blue mass. Held outside the old curated order; personal ratings remain independent.",
+          "principle": "A dark indigo utility base needs a deliberate upper hierarchy",
+          "focalPoint": "The upper colour field against stitched cargo denim"
+        },
+        "assessment": {
+          "points": [
+            25,
+            15,
+            16,
+            11,
+            12
+          ],
+          "note": "Baby pink makes a soft light upper accent against dark indigo; utility geometry gives the pastel a firmer base. The smooth dusky-blue torso makes a muted blue-on-indigo study; it needs the exposed sleeves to avoid a single dark blue mass. One flap cargo pocket per thigh and the large front patch pockets supply geometry; fibre, weight, stretch and actual personal fit are unknown. Shoes, accessories, model and background earn no points.",
+          "version": "valet-fashion-v24-indigo-cargo-denim",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Individual metadata-led editorial judgments against six supplied commercial views. Dark indigo, gold-brown double stitching, two large hip patch pockets, one flap cargo pocket per thigh and two back patches. Pictured relaxed-wide straight legs/open hems, not measured personal fit; fibre, size and feel unknown. Exact existing owned tops/outers only, both standalone hems and supported layers. Reused photo bases retain original trousers/fabric/pocket geometry with visible warning; separate generated product is an approximation. No new personal stars/dedicated editorials; all held at curation rank0."
+        }
+      },
+      "baby-pink-long-sleeve--indigo-cargo-jeans--owned-deep-black-oversized-tee": {
+        "recommendation": {
+          "title": "Indigo cargo study / baby pink long sleeve / deep black oversized tee / layered",
+          "mood": "everyday",
+          "score": 0,
+          "status": "held",
+          "reason": "Baby pink makes a soft light upper accent against dark indigo; utility geometry gives the pastel a firmer base. The black waffle torso grounds the utility direction; the sleeve boundary and waffle grain carry more interest than the close black/indigo values. Held outside the old curated order; personal ratings remain independent.",
+          "principle": "A dark indigo utility base needs a deliberate upper hierarchy",
+          "focalPoint": "The upper colour field against stitched cargo denim"
+        },
+        "assessment": {
+          "points": [
+            27,
+            18,
+            16,
+            11,
+            13
+          ],
+          "note": "Baby pink makes a soft light upper accent against dark indigo; utility geometry gives the pastel a firmer base. The black waffle torso grounds the utility direction; the sleeve boundary and waffle grain carry more interest than the close black/indigo values. One flap cargo pocket per thigh and the large front patch pockets supply geometry; fibre, weight, stretch and actual personal fit are unknown. Shoes, accessories, model and background earn no points.",
+          "version": "valet-fashion-v24-indigo-cargo-denim",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Individual metadata-led editorial judgments against six supplied commercial views. Dark indigo, gold-brown double stitching, two large hip patch pockets, one flap cargo pocket per thigh and two back patches. Pictured relaxed-wide straight legs/open hems, not measured personal fit; fibre, size and feel unknown. Exact existing owned tops/outers only, both standalone hems and supported layers. Reused photo bases retain original trousers/fabric/pocket geometry with visible warning; separate generated product is an approximation. No new personal stars/dedicated editorials; all held at curation rank0."
+        }
+      },
+      "baby-pink-long-sleeve--indigo-cargo-jeans--owned-maroon-oversized-tee": {
+        "recommendation": {
+          "title": "Indigo cargo study / baby pink long sleeve / maroon oversized tee / layered",
+          "mood": "everyday",
+          "score": 0,
+          "status": "held",
+          "reason": "Baby pink makes a soft light upper accent against dark indigo; utility geometry gives the pastel a firmer base. The smooth wine torso is the warm focal block; indigo stays quiet, but another saturated inner can compete at the sleeves. Held outside the old curated order; personal ratings remain independent.",
+          "principle": "A dark indigo utility base needs a deliberate upper hierarchy",
+          "focalPoint": "The upper colour field against stitched cargo denim"
+        },
+        "assessment": {
+          "points": [
+            24,
+            15,
+            16,
+            10,
+            11
+          ],
+          "note": "Baby pink makes a soft light upper accent against dark indigo; utility geometry gives the pastel a firmer base. The smooth wine torso is the warm focal block; indigo stays quiet, but another saturated inner can compete at the sleeves. One flap cargo pocket per thigh and the large front patch pockets supply geometry; fibre, weight, stretch and actual personal fit are unknown. Shoes, accessories, model and background earn no points.",
+          "version": "valet-fashion-v24-indigo-cargo-denim",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Individual metadata-led editorial judgments against six supplied commercial views. Dark indigo, gold-brown double stitching, two large hip patch pockets, one flap cargo pocket per thigh and two back patches. Pictured relaxed-wide straight legs/open hems, not measured personal fit; fibre, size and feel unknown. Exact existing owned tops/outers only, both standalone hems and supported layers. Reused photo bases retain original trousers/fabric/pocket geometry with visible warning; separate generated product is an approximation. No new personal stars/dedicated editorials; all held at curation rank0."
+        }
+      },
+      "navy-blue-long-sleeve--indigo-cargo-jeans": {
+        "recommendation": {
+          "title": "Indigo cargo study / navy blue long sleeve / tucked",
+          "mood": "everyday",
+          "score": 0,
+          "status": "held",
+          "reason": "Navy and indigo are deliberately close; brown-gold seams help but do not guarantee separation in shadow. Tucking reveals the waist and large front patch pockets but may add bulk; a free hem conceals some hip detail and its actual length remains unknown. Held outside the old curated order; personal ratings remain independent.",
+          "principle": "A dark indigo utility base needs a deliberate upper hierarchy",
+          "focalPoint": "The upper colour field against stitched cargo denim"
+        },
+        "assessment": {
+          "points": [
+            23,
+            11,
+            17,
+            12,
+            11
+          ],
+          "note": "Navy and indigo are deliberately close; brown-gold seams help but do not guarantee separation in shadow. Tucking reveals the waist and large front patch pockets but may add bulk; a free hem conceals some hip detail and its actual length remains unknown. One flap cargo pocket per thigh and the large front patch pockets supply geometry; fibre, weight, stretch and actual personal fit are unknown. Shoes, accessories, model and background earn no points.",
+          "version": "valet-fashion-v24-indigo-cargo-denim",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Individual metadata-led editorial judgments against six supplied commercial views. Dark indigo, gold-brown double stitching, two large hip patch pockets, one flap cargo pocket per thigh and two back patches. Pictured relaxed-wide straight legs/open hems, not measured personal fit; fibre, size and feel unknown. Exact existing owned tops/outers only, both standalone hems and supported layers. Reused photo bases retain original trousers/fabric/pocket geometry with visible warning; separate generated product is an approximation. No new personal stars/dedicated editorials; all held at curation rank0."
+        }
+      },
+      "navy-blue-long-sleeve--indigo-cargo-jeans--untucked": {
+        "recommendation": {
+          "title": "Indigo cargo study / navy blue long sleeve / untucked",
+          "mood": "everyday",
+          "score": 0,
+          "status": "held",
+          "reason": "Navy and indigo are deliberately close; brown-gold seams help but do not guarantee separation in shadow. The free hem balances the relaxed-wide leg, but may cover the large hip pockets; actual top length and personal proportions remain unknown. Held outside the old curated order; personal ratings remain independent.",
+          "principle": "A dark indigo utility base needs a deliberate upper hierarchy",
+          "focalPoint": "The upper colour field against stitched cargo denim"
+        },
+        "assessment": {
+          "points": [
+            23,
+            11,
+            18,
+            12,
+            11
+          ],
+          "note": "Navy and indigo are deliberately close; brown-gold seams help but do not guarantee separation in shadow. The free hem balances the relaxed-wide leg, but may cover the large hip pockets; actual top length and personal proportions remain unknown. One flap cargo pocket per thigh and the large front patch pockets supply geometry; fibre, weight, stretch and actual personal fit are unknown. Shoes, accessories, model and background earn no points.",
+          "version": "valet-fashion-v24-indigo-cargo-denim",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Individual metadata-led editorial judgments against six supplied commercial views. Dark indigo, gold-brown double stitching, two large hip patch pockets, one flap cargo pocket per thigh and two back patches. Pictured relaxed-wide straight legs/open hems, not measured personal fit; fibre, size and feel unknown. Exact existing owned tops/outers only, both standalone hems and supported layers. Reused photo bases retain original trousers/fabric/pocket geometry with visible warning; separate generated product is an approximation. No new personal stars/dedicated editorials; all held at curation rank0."
+        }
+      },
+      "navy-blue-long-sleeve--indigo-cargo-jeans--reference": {
+        "recommendation": {
+          "title": "Indigo cargo study / navy blue long sleeve / charcoal half sleeve / layered",
+          "mood": "everyday",
+          "score": 0,
+          "status": "held",
+          "reason": "Navy and indigo are deliberately close; brown-gold seams help but do not guarantee separation in shadow. The charcoal waffle torso partly conceals the inner; exposed sleeves must supply the contrast and actual oversized-layer clearance remains unknown. Held outside the old curated order; personal ratings remain independent.",
+          "principle": "A dark indigo utility base needs a deliberate upper hierarchy",
+          "focalPoint": "The upper colour field against stitched cargo denim"
+        },
+        "assessment": {
+          "points": [
+            22,
+            11,
+            16,
+            11,
+            10
+          ],
+          "note": "Navy and indigo are deliberately close; brown-gold seams help but do not guarantee separation in shadow. The charcoal waffle torso partly conceals the inner; exposed sleeves must supply the contrast and actual oversized-layer clearance remains unknown. One flap cargo pocket per thigh and the large front patch pockets supply geometry; fibre, weight, stretch and actual personal fit are unknown. Shoes, accessories, model and background earn no points.",
+          "version": "valet-fashion-v24-indigo-cargo-denim",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Individual metadata-led editorial judgments against six supplied commercial views. Dark indigo, gold-brown double stitching, two large hip patch pockets, one flap cargo pocket per thigh and two back patches. Pictured relaxed-wide straight legs/open hems, not measured personal fit; fibre, size and feel unknown. Exact existing owned tops/outers only, both standalone hems and supported layers. Reused photo bases retain original trousers/fabric/pocket geometry with visible warning; separate generated product is an approximation. No new personal stars/dedicated editorials; all held at curation rank0."
+        }
+      },
+      "navy-blue-long-sleeve--indigo-cargo-jeans--charcoal": {
+        "recommendation": {
+          "title": "Indigo cargo study / navy blue long sleeve / charcoal half sleeve / layered",
+          "mood": "everyday",
+          "score": 0,
+          "status": "held",
+          "reason": "Navy and indigo are deliberately close; brown-gold seams help but do not guarantee separation in shadow. The charcoal waffle torso partly conceals the inner; exposed sleeves must supply the contrast and actual oversized-layer clearance remains unknown. Held outside the old curated order; personal ratings remain independent.",
+          "principle": "A dark indigo utility base needs a deliberate upper hierarchy",
+          "focalPoint": "The upper colour field against stitched cargo denim"
+        },
+        "assessment": {
+          "points": [
+            22,
+            11,
+            16,
+            11,
+            10
+          ],
+          "note": "Navy and indigo are deliberately close; brown-gold seams help but do not guarantee separation in shadow. The charcoal waffle torso partly conceals the inner; exposed sleeves must supply the contrast and actual oversized-layer clearance remains unknown. One flap cargo pocket per thigh and the large front patch pockets supply geometry; fibre, weight, stretch and actual personal fit are unknown. Shoes, accessories, model and background earn no points.",
+          "version": "valet-fashion-v24-indigo-cargo-denim",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Individual metadata-led editorial judgments against six supplied commercial views. Dark indigo, gold-brown double stitching, two large hip patch pockets, one flap cargo pocket per thigh and two back patches. Pictured relaxed-wide straight legs/open hems, not measured personal fit; fibre, size and feel unknown. Exact existing owned tops/outers only, both standalone hems and supported layers. Reused photo bases retain original trousers/fabric/pocket geometry with visible warning; separate generated product is an approximation. No new personal stars/dedicated editorials; all held at curation rank0."
+        }
+      },
+      "navy-blue-long-sleeve--indigo-cargo-jeans--warm-sand": {
+        "recommendation": {
+          "title": "Indigo cargo study / navy blue long sleeve / sand half sleeve / layered",
+          "mood": "everyday",
+          "score": 0,
+          "status": "held",
+          "reason": "Navy and indigo are deliberately close; brown-gold seams help but do not guarantee separation in shadow. The warm sand waffle torso becomes the main light/warm block; indigo anchors it, but a second warm centre can dilute the sleeve boundary. Held outside the old curated order; personal ratings remain independent.",
+          "principle": "A dark indigo utility base needs a deliberate upper hierarchy",
+          "focalPoint": "The upper colour field against stitched cargo denim"
+        },
+        "assessment": {
+          "points": [
+            26,
+            17,
+            16,
+            12,
+            13
+          ],
+          "note": "Navy and indigo are deliberately close; brown-gold seams help but do not guarantee separation in shadow. The warm sand waffle torso becomes the main light/warm block; indigo anchors it, but a second warm centre can dilute the sleeve boundary. One flap cargo pocket per thigh and the large front patch pockets supply geometry; fibre, weight, stretch and actual personal fit are unknown. Shoes, accessories, model and background earn no points.",
+          "version": "valet-fashion-v24-indigo-cargo-denim",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Individual metadata-led editorial judgments against six supplied commercial views. Dark indigo, gold-brown double stitching, two large hip patch pockets, one flap cargo pocket per thigh and two back patches. Pictured relaxed-wide straight legs/open hems, not measured personal fit; fibre, size and feel unknown. Exact existing owned tops/outers only, both standalone hems and supported layers. Reused photo bases retain original trousers/fabric/pocket geometry with visible warning; separate generated product is an approximation. No new personal stars/dedicated editorials; all held at curation rank0."
+        }
+      },
+      "navy-blue-long-sleeve--indigo-cargo-jeans--navy-blue": {
+        "recommendation": {
+          "title": "Indigo cargo study / navy blue long sleeve / navy half sleeve / layered",
+          "mood": "everyday",
+          "score": 0,
+          "status": "held",
+          "reason": "Navy and indigo are deliberately close; brown-gold seams help but do not guarantee separation in shadow. The smooth dusky-blue torso makes a muted blue-on-indigo study; it needs the exposed sleeves to avoid a single dark blue mass. Held outside the old curated order; personal ratings remain independent.",
+          "principle": "A dark indigo utility base needs a deliberate upper hierarchy",
+          "focalPoint": "The upper colour field against stitched cargo denim"
+        },
+        "assessment": {
+          "points": [
+            23,
+            11,
+            16,
+            11,
+            11
+          ],
+          "note": "Navy and indigo are deliberately close; brown-gold seams help but do not guarantee separation in shadow. The smooth dusky-blue torso makes a muted blue-on-indigo study; it needs the exposed sleeves to avoid a single dark blue mass. One flap cargo pocket per thigh and the large front patch pockets supply geometry; fibre, weight, stretch and actual personal fit are unknown. Shoes, accessories, model and background earn no points.",
+          "version": "valet-fashion-v24-indigo-cargo-denim",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Individual metadata-led editorial judgments against six supplied commercial views. Dark indigo, gold-brown double stitching, two large hip patch pockets, one flap cargo pocket per thigh and two back patches. Pictured relaxed-wide straight legs/open hems, not measured personal fit; fibre, size and feel unknown. Exact existing owned tops/outers only, both standalone hems and supported layers. Reused photo bases retain original trousers/fabric/pocket geometry with visible warning; separate generated product is an approximation. No new personal stars/dedicated editorials; all held at curation rank0."
+        }
+      },
+      "navy-blue-long-sleeve--indigo-cargo-jeans--owned-deep-black-oversized-tee": {
+        "recommendation": {
+          "title": "Indigo cargo study / navy blue long sleeve / deep black oversized tee / layered",
+          "mood": "everyday",
+          "score": 0,
+          "status": "held",
+          "reason": "Navy and indigo are deliberately close; brown-gold seams help but do not guarantee separation in shadow. The black waffle torso grounds the utility direction; the sleeve boundary and waffle grain carry more interest than the close black/indigo values. Held outside the old curated order; personal ratings remain independent.",
+          "principle": "A dark indigo utility base needs a deliberate upper hierarchy",
+          "focalPoint": "The upper colour field against stitched cargo denim"
+        },
+        "assessment": {
+          "points": [
+            24,
+            13,
+            16,
+            11,
+            12
+          ],
+          "note": "Navy and indigo are deliberately close; brown-gold seams help but do not guarantee separation in shadow. The black waffle torso grounds the utility direction; the sleeve boundary and waffle grain carry more interest than the close black/indigo values. One flap cargo pocket per thigh and the large front patch pockets supply geometry; fibre, weight, stretch and actual personal fit are unknown. Shoes, accessories, model and background earn no points.",
+          "version": "valet-fashion-v24-indigo-cargo-denim",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Individual metadata-led editorial judgments against six supplied commercial views. Dark indigo, gold-brown double stitching, two large hip patch pockets, one flap cargo pocket per thigh and two back patches. Pictured relaxed-wide straight legs/open hems, not measured personal fit; fibre, size and feel unknown. Exact existing owned tops/outers only, both standalone hems and supported layers. Reused photo bases retain original trousers/fabric/pocket geometry with visible warning; separate generated product is an approximation. No new personal stars/dedicated editorials; all held at curation rank0."
+        }
+      },
+      "navy-blue-long-sleeve--indigo-cargo-jeans--owned-maroon-oversized-tee": {
+        "recommendation": {
+          "title": "Indigo cargo study / navy blue long sleeve / maroon oversized tee / layered",
+          "mood": "everyday",
+          "score": 0,
+          "status": "held",
+          "reason": "Navy and indigo are deliberately close; brown-gold seams help but do not guarantee separation in shadow. The smooth wine torso is the warm focal block; indigo stays quiet, but another saturated inner can compete at the sleeves. Held outside the old curated order; personal ratings remain independent.",
+          "principle": "A dark indigo utility base needs a deliberate upper hierarchy",
+          "focalPoint": "The upper colour field against stitched cargo denim"
+        },
+        "assessment": {
+          "points": [
+            24,
+            13,
+            16,
+            11,
+            12
+          ],
+          "note": "Navy and indigo are deliberately close; brown-gold seams help but do not guarantee separation in shadow. The smooth wine torso is the warm focal block; indigo stays quiet, but another saturated inner can compete at the sleeves. One flap cargo pocket per thigh and the large front patch pockets supply geometry; fibre, weight, stretch and actual personal fit are unknown. Shoes, accessories, model and background earn no points.",
+          "version": "valet-fashion-v24-indigo-cargo-denim",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Individual metadata-led editorial judgments against six supplied commercial views. Dark indigo, gold-brown double stitching, two large hip patch pockets, one flap cargo pocket per thigh and two back patches. Pictured relaxed-wide straight legs/open hems, not measured personal fit; fibre, size and feel unknown. Exact existing owned tops/outers only, both standalone hems and supported layers. Reused photo bases retain original trousers/fabric/pocket geometry with visible warning; separate generated product is an approximation. No new personal stars/dedicated editorials; all held at curation rank0."
+        }
+      },
+      "maroon-oversized-tee--indigo-cargo-jeans": {
+        "recommendation": {
+          "title": "Indigo cargo study / maroon oversized tee / untucked",
+          "mood": "everyday",
+          "score": 0,
+          "status": "held",
+          "reason": "Smooth maroon brings a muted wine accent above the dark indigo; its plain surface gives the many denim seams room to read. The free hem balances the relaxed-wide leg, but may cover the large hip pockets; actual top length and personal proportions remain unknown. Held outside the old curated order; personal ratings remain independent.",
+          "principle": "A dark indigo utility base needs a deliberate upper hierarchy",
+          "focalPoint": "The upper colour field against stitched cargo denim"
+        },
+        "assessment": {
+          "points": [
+            26,
+            15,
+            18,
+            12,
+            14
+          ],
+          "note": "Smooth maroon brings a muted wine accent above the dark indigo; its plain surface gives the many denim seams room to read. The free hem balances the relaxed-wide leg, but may cover the large hip pockets; actual top length and personal proportions remain unknown. One flap cargo pocket per thigh and the large front patch pockets supply geometry; fibre, weight, stretch and actual personal fit are unknown. Shoes, accessories, model and background earn no points.",
+          "version": "valet-fashion-v24-indigo-cargo-denim",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Individual metadata-led editorial judgments against six supplied commercial views. Dark indigo, gold-brown double stitching, two large hip patch pockets, one flap cargo pocket per thigh and two back patches. Pictured relaxed-wide straight legs/open hems, not measured personal fit; fibre, size and feel unknown. Exact existing owned tops/outers only, both standalone hems and supported layers. Reused photo bases retain original trousers/fabric/pocket geometry with visible warning; separate generated product is an approximation. No new personal stars/dedicated editorials; all held at curation rank0."
+        }
+      },
+      "maroon-oversized-tee--indigo-cargo-jeans--tucked": {
+        "recommendation": {
+          "title": "Indigo cargo study / maroon oversized tee / tucked",
+          "mood": "everyday",
+          "score": 0,
+          "status": "held",
+          "reason": "Smooth maroon brings a muted wine accent above the dark indigo; its plain surface gives the many denim seams room to read. Tucking reveals the waist and large front patch pockets but may add bulk; a free hem conceals some hip detail and its actual length remains unknown. Held outside the old curated order; personal ratings remain independent.",
+          "principle": "A dark indigo utility base needs a deliberate upper hierarchy",
+          "focalPoint": "The upper colour field against stitched cargo denim"
+        },
+        "assessment": {
+          "points": [
+            27,
+            16,
+            16,
+            12,
+            14
+          ],
+          "note": "Smooth maroon brings a muted wine accent above the dark indigo; its plain surface gives the many denim seams room to read. Tucking reveals the waist and large front patch pockets but may add bulk; a free hem conceals some hip detail and its actual length remains unknown. One flap cargo pocket per thigh and the large front patch pockets supply geometry; fibre, weight, stretch and actual personal fit are unknown. Shoes, accessories, model and background earn no points.",
+          "version": "valet-fashion-v24-indigo-cargo-denim",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Individual metadata-led editorial judgments against six supplied commercial views. Dark indigo, gold-brown double stitching, two large hip patch pockets, one flap cargo pocket per thigh and two back patches. Pictured relaxed-wide straight legs/open hems, not measured personal fit; fibre, size and feel unknown. Exact existing owned tops/outers only, both standalone hems and supported layers. Reused photo bases retain original trousers/fabric/pocket geometry with visible warning; separate generated product is an approximation. No new personal stars/dedicated editorials; all held at curation rank0."
+        }
+      },
+      "charcoal-tee--indigo-cargo-jeans--outer-navy-corduroy-shacket": {
+        "recommendation": {
+          "title": "Indigo cargo study / charcoal tee / navy corduroy shacket / layered",
+          "mood": "everyday",
+          "score": 0,
+          "status": "held",
+          "reason": "Charcoal and indigo make a subdued dark field; the pale seams are the useful separator, not a bright centre. Dark corduroy and dark cargo denim rely on a pale inner opening and different wales/seams; the large utility pockets can crowd one another. Held outside the old curated order; personal ratings remain independent.",
+          "principle": "A dark indigo utility base needs a deliberate upper hierarchy",
+          "focalPoint": "The upper colour field against stitched cargo denim"
+        },
+        "assessment": {
+          "points": [
+            23,
+            12,
+            16,
+            12,
+            12
+          ],
+          "note": "Charcoal and indigo make a subdued dark field; the pale seams are the useful separator, not a bright centre. Dark corduroy and dark cargo denim rely on a pale inner opening and different wales/seams; the large utility pockets can crowd one another. One flap cargo pocket per thigh and the large front patch pockets supply geometry; fibre, weight, stretch and actual personal fit are unknown. Shoes, accessories, model and background earn no points.",
+          "version": "valet-fashion-v24-indigo-cargo-denim",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Individual metadata-led editorial judgments against six supplied commercial views. Dark indigo, gold-brown double stitching, two large hip patch pockets, one flap cargo pocket per thigh and two back patches. Pictured relaxed-wide straight legs/open hems, not measured personal fit; fibre, size and feel unknown. Exact existing owned tops/outers only, both standalone hems and supported layers. Reused photo bases retain original trousers/fabric/pocket geometry with visible warning; separate generated product is an approximation. No new personal stars/dedicated editorials; all held at curation rank0."
+        }
+      },
+      "white-tee--indigo-cargo-jeans--outer-navy-corduroy-shacket": {
+        "recommendation": {
+          "title": "Indigo cargo study / white tee / navy corduroy shacket / layered",
+          "mood": "everyday",
+          "score": 0,
+          "status": "held",
+          "reason": "Cloud white gives the deep indigo and stitched pockets a clear pale focal counterweight. Dark corduroy and dark cargo denim rely on a pale inner opening and different wales/seams; the large utility pockets can crowd one another. Held outside the old curated order; personal ratings remain independent.",
+          "principle": "A dark indigo utility base needs a deliberate upper hierarchy",
+          "focalPoint": "The upper colour field against stitched cargo denim"
+        },
+        "assessment": {
+          "points": [
+            28,
+            18,
+            16,
+            13,
+            14
+          ],
+          "note": "Cloud white gives the deep indigo and stitched pockets a clear pale focal counterweight. Dark corduroy and dark cargo denim rely on a pale inner opening and different wales/seams; the large utility pockets can crowd one another. One flap cargo pocket per thigh and the large front patch pockets supply geometry; fibre, weight, stretch and actual personal fit are unknown. Shoes, accessories, model and background earn no points.",
+          "version": "valet-fashion-v24-indigo-cargo-denim",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Individual metadata-led editorial judgments against six supplied commercial views. Dark indigo, gold-brown double stitching, two large hip patch pockets, one flap cargo pocket per thigh and two back patches. Pictured relaxed-wide straight legs/open hems, not measured personal fit; fibre, size and feel unknown. Exact existing owned tops/outers only, both standalone hems and supported layers. Reused photo bases retain original trousers/fabric/pocket geometry with visible warning; separate generated product is an approximation. No new personal stars/dedicated editorials; all held at curation rank0."
+        }
+      },
+      "sand-tee--indigo-cargo-jeans--outer-navy-corduroy-shacket": {
+        "recommendation": {
+          "title": "Indigo cargo study / sand tee / navy corduroy shacket / layered",
+          "mood": "everyday",
+          "score": 0,
+          "status": "held",
+          "reason": "Sand echoes the gold-brown stitching while staying visibly warmer and lighter than the cool indigo. Dark corduroy and dark cargo denim rely on a pale inner opening and different wales/seams; the large utility pockets can crowd one another. Held outside the old curated order; personal ratings remain independent.",
+          "principle": "A dark indigo utility base needs a deliberate upper hierarchy",
+          "focalPoint": "The upper colour field against stitched cargo denim"
+        },
+        "assessment": {
+          "points": [
+            27,
+            17,
+            16,
+            13,
+            14
+          ],
+          "note": "Sand echoes the gold-brown stitching while staying visibly warmer and lighter than the cool indigo. Dark corduroy and dark cargo denim rely on a pale inner opening and different wales/seams; the large utility pockets can crowd one another. One flap cargo pocket per thigh and the large front patch pockets supply geometry; fibre, weight, stretch and actual personal fit are unknown. Shoes, accessories, model and background earn no points.",
+          "version": "valet-fashion-v24-indigo-cargo-denim",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Individual metadata-led editorial judgments against six supplied commercial views. Dark indigo, gold-brown double stitching, two large hip patch pockets, one flap cargo pocket per thigh and two back patches. Pictured relaxed-wide straight legs/open hems, not measured personal fit; fibre, size and feel unknown. Exact existing owned tops/outers only, both standalone hems and supported layers. Reused photo bases retain original trousers/fabric/pocket geometry with visible warning; separate generated product is an approximation. No new personal stars/dedicated editorials; all held at curation rank0."
+        }
+      },
+      "lilac-tee--indigo-cargo-jeans--outer-navy-corduroy-shacket": {
+        "recommendation": {
+          "title": "Indigo cargo study / lilac tee / navy corduroy shacket / layered",
+          "mood": "everyday",
+          "score": 0,
+          "status": "held",
+          "reason": "Pale lilac supplies one gentle coloured centre above a dark workwear base; its softness is deliberate. Dark corduroy and dark cargo denim rely on a pale inner opening and different wales/seams; the large utility pockets can crowd one another. Held outside the old curated order; personal ratings remain independent.",
+          "principle": "A dark indigo utility base needs a deliberate upper hierarchy",
+          "focalPoint": "The upper colour field against stitched cargo denim"
+        },
+        "assessment": {
+          "points": [
+            26,
+            17,
+            16,
+            12,
+            13
+          ],
+          "note": "Pale lilac supplies one gentle coloured centre above a dark workwear base; its softness is deliberate. Dark corduroy and dark cargo denim rely on a pale inner opening and different wales/seams; the large utility pockets can crowd one another. One flap cargo pocket per thigh and the large front patch pockets supply geometry; fibre, weight, stretch and actual personal fit are unknown. Shoes, accessories, model and background earn no points.",
+          "version": "valet-fashion-v24-indigo-cargo-denim",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Individual metadata-led editorial judgments against six supplied commercial views. Dark indigo, gold-brown double stitching, two large hip patch pockets, one flap cargo pocket per thigh and two back patches. Pictured relaxed-wide straight legs/open hems, not measured personal fit; fibre, size and feel unknown. Exact existing owned tops/outers only, both standalone hems and supported layers. Reused photo bases retain original trousers/fabric/pocket geometry with visible warning; separate generated product is an approximation. No new personal stars/dedicated editorials; all held at curation rank0."
+        }
+      },
+      "red-tee--indigo-cargo-jeans--outer-navy-corduroy-shacket": {
+        "recommendation": {
+          "title": "Indigo cargo study / red tee / navy corduroy shacket / layered",
+          "mood": "everyday",
+          "score": 0,
+          "status": "held",
+          "reason": "Brick red leads as a warm saturated accent; the dark muted indigo is support rather than an equally bright opponent. Dark corduroy and dark cargo denim rely on a pale inner opening and different wales/seams; the large utility pockets can crowd one another. Held outside the old curated order; personal ratings remain independent.",
+          "principle": "A dark indigo utility base needs a deliberate upper hierarchy",
+          "focalPoint": "The upper colour field against stitched cargo denim"
+        },
+        "assessment": {
+          "points": [
+            26,
+            17,
+            16,
+            12,
+            13
+          ],
+          "note": "Brick red leads as a warm saturated accent; the dark muted indigo is support rather than an equally bright opponent. Dark corduroy and dark cargo denim rely on a pale inner opening and different wales/seams; the large utility pockets can crowd one another. One flap cargo pocket per thigh and the large front patch pockets supply geometry; fibre, weight, stretch and actual personal fit are unknown. Shoes, accessories, model and background earn no points.",
+          "version": "valet-fashion-v24-indigo-cargo-denim",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Individual metadata-led editorial judgments against six supplied commercial views. Dark indigo, gold-brown double stitching, two large hip patch pockets, one flap cargo pocket per thigh and two back patches. Pictured relaxed-wide straight legs/open hems, not measured personal fit; fibre, size and feel unknown. Exact existing owned tops/outers only, both standalone hems and supported layers. Reused photo bases retain original trousers/fabric/pocket geometry with visible warning; separate generated product is an approximation. No new personal stars/dedicated editorials; all held at curation rank0."
+        }
+      },
+      "light-blue-long-sleeve--indigo-cargo-jeans--outer-navy-corduroy-shacket": {
+        "recommendation": {
+          "title": "Indigo cargo study / light blue long sleeve / navy corduroy shacket / layered",
+          "mood": "everyday",
+          "score": 0,
+          "status": "held",
+          "reason": "Pale blue makes a legible light-to-dark blue sequence rather than pretending the top and jeans share a wash. Dark corduroy and dark cargo denim rely on a pale inner opening and different wales/seams; the large utility pockets can crowd one another. Held outside the old curated order; personal ratings remain independent.",
+          "principle": "A dark indigo utility base needs a deliberate upper hierarchy",
+          "focalPoint": "The upper colour field against stitched cargo denim"
+        },
+        "assessment": {
+          "points": [
+            26,
+            17,
+            16,
+            13,
+            13
+          ],
+          "note": "Pale blue makes a legible light-to-dark blue sequence rather than pretending the top and jeans share a wash. Dark corduroy and dark cargo denim rely on a pale inner opening and different wales/seams; the large utility pockets can crowd one another. One flap cargo pocket per thigh and the large front patch pockets supply geometry; fibre, weight, stretch and actual personal fit are unknown. Shoes, accessories, model and background earn no points.",
+          "version": "valet-fashion-v24-indigo-cargo-denim",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Individual metadata-led editorial judgments against six supplied commercial views. Dark indigo, gold-brown double stitching, two large hip patch pockets, one flap cargo pocket per thigh and two back patches. Pictured relaxed-wide straight legs/open hems, not measured personal fit; fibre, size and feel unknown. Exact existing owned tops/outers only, both standalone hems and supported layers. Reused photo bases retain original trousers/fabric/pocket geometry with visible warning; separate generated product is an approximation. No new personal stars/dedicated editorials; all held at curation rank0."
+        }
+      },
+      "baby-pink-long-sleeve--indigo-cargo-jeans--outer-navy-corduroy-shacket": {
+        "recommendation": {
+          "title": "Indigo cargo study / baby pink long sleeve / navy corduroy shacket / layered",
+          "mood": "everyday",
+          "score": 0,
+          "status": "held",
+          "reason": "Baby pink makes a soft light upper accent against dark indigo; utility geometry gives the pastel a firmer base. Dark corduroy and dark cargo denim rely on a pale inner opening and different wales/seams; the large utility pockets can crowd one another. Held outside the old curated order; personal ratings remain independent.",
+          "principle": "A dark indigo utility base needs a deliberate upper hierarchy",
+          "focalPoint": "The upper colour field against stitched cargo denim"
+        },
+        "assessment": {
+          "points": [
+            26,
+            17,
+            16,
+            12,
+            13
+          ],
+          "note": "Baby pink makes a soft light upper accent against dark indigo; utility geometry gives the pastel a firmer base. Dark corduroy and dark cargo denim rely on a pale inner opening and different wales/seams; the large utility pockets can crowd one another. One flap cargo pocket per thigh and the large front patch pockets supply geometry; fibre, weight, stretch and actual personal fit are unknown. Shoes, accessories, model and background earn no points.",
+          "version": "valet-fashion-v24-indigo-cargo-denim",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Individual metadata-led editorial judgments against six supplied commercial views. Dark indigo, gold-brown double stitching, two large hip patch pockets, one flap cargo pocket per thigh and two back patches. Pictured relaxed-wide straight legs/open hems, not measured personal fit; fibre, size and feel unknown. Exact existing owned tops/outers only, both standalone hems and supported layers. Reused photo bases retain original trousers/fabric/pocket geometry with visible warning; separate generated product is an approximation. No new personal stars/dedicated editorials; all held at curation rank0."
+        }
+      },
+      "navy-blue-long-sleeve--indigo-cargo-jeans--outer-navy-corduroy-shacket": {
+        "recommendation": {
+          "title": "Indigo cargo study / navy blue long sleeve / navy corduroy shacket / layered",
+          "mood": "everyday",
+          "score": 0,
+          "status": "held",
+          "reason": "Navy and indigo are deliberately close; brown-gold seams help but do not guarantee separation in shadow. Dark corduroy and dark cargo denim rely on a pale inner opening and different wales/seams; the large utility pockets can crowd one another. Held outside the old curated order; personal ratings remain independent.",
+          "principle": "A dark indigo utility base needs a deliberate upper hierarchy",
+          "focalPoint": "The upper colour field against stitched cargo denim"
+        },
+        "assessment": {
+          "points": [
+            22,
+            10,
+            16,
+            12,
+            11
+          ],
+          "note": "Navy and indigo are deliberately close; brown-gold seams help but do not guarantee separation in shadow. Dark corduroy and dark cargo denim rely on a pale inner opening and different wales/seams; the large utility pockets can crowd one another. One flap cargo pocket per thigh and the large front patch pockets supply geometry; fibre, weight, stretch and actual personal fit are unknown. Shoes, accessories, model and background earn no points.",
+          "version": "valet-fashion-v24-indigo-cargo-denim",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Individual metadata-led editorial judgments against six supplied commercial views. Dark indigo, gold-brown double stitching, two large hip patch pockets, one flap cargo pocket per thigh and two back patches. Pictured relaxed-wide straight legs/open hems, not measured personal fit; fibre, size and feel unknown. Exact existing owned tops/outers only, both standalone hems and supported layers. Reused photo bases retain original trousers/fabric/pocket geometry with visible warning; separate generated product is an approximation. No new personal stars/dedicated editorials; all held at curation rank0."
+        }
+      },
+      "charcoal-tee--indigo-cargo-jeans--outer-grey-red-checked-shirt": {
+        "recommendation": {
+          "title": "Indigo cargo study / charcoal tee / grey red checked shirt / layered",
+          "mood": "everyday",
+          "score": 0,
+          "status": "held",
+          "reason": "Charcoal and indigo make a subdued dark field; the pale seams are the useful separator, not a bright centre. The grey checked frame and fine red accents lighten the dark indigo, but a regular outer over an oversized crew has unverified clearance and does not inherit the navy template's fit. Held outside the old curated order; personal ratings remain independent.",
+          "principle": "A dark indigo utility base needs a deliberate upper hierarchy",
+          "focalPoint": "The upper colour field against stitched cargo denim"
+        },
+        "assessment": {
+          "points": [
+            25,
+            15,
+            15,
+            11,
+            12
+          ],
+          "note": "Charcoal and indigo make a subdued dark field; the pale seams are the useful separator, not a bright centre. The grey checked frame and fine red accents lighten the dark indigo, but a regular outer over an oversized crew has unverified clearance and does not inherit the navy template's fit. One flap cargo pocket per thigh and the large front patch pockets supply geometry; fibre, weight, stretch and actual personal fit are unknown. Shoes, accessories, model and background earn no points.",
+          "version": "valet-fashion-v24-indigo-cargo-denim",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Individual metadata-led editorial judgments against six supplied commercial views. Dark indigo, gold-brown double stitching, two large hip patch pockets, one flap cargo pocket per thigh and two back patches. Pictured relaxed-wide straight legs/open hems, not measured personal fit; fibre, size and feel unknown. Exact existing owned tops/outers only, both standalone hems and supported layers. Reused photo bases retain original trousers/fabric/pocket geometry with visible warning; separate generated product is an approximation. No new personal stars/dedicated editorials; all held at curation rank0."
+        }
+      },
+      "white-tee--indigo-cargo-jeans--outer-grey-red-checked-shirt": {
+        "recommendation": {
+          "title": "Indigo cargo study / white tee / grey red checked shirt / layered",
+          "mood": "everyday",
+          "score": 0,
+          "status": "held",
+          "reason": "Cloud white gives the deep indigo and stitched pockets a clear pale focal counterweight. The grey checked frame and fine red accents lighten the dark indigo, but a regular outer over an oversized crew has unverified clearance and does not inherit the navy template's fit. Held outside the old curated order; personal ratings remain independent.",
+          "principle": "A dark indigo utility base needs a deliberate upper hierarchy",
+          "focalPoint": "The upper colour field against stitched cargo denim"
+        },
+        "assessment": {
+          "points": [
+            27,
+            18,
+            15,
+            12,
+            13
+          ],
+          "note": "Cloud white gives the deep indigo and stitched pockets a clear pale focal counterweight. The grey checked frame and fine red accents lighten the dark indigo, but a regular outer over an oversized crew has unverified clearance and does not inherit the navy template's fit. One flap cargo pocket per thigh and the large front patch pockets supply geometry; fibre, weight, stretch and actual personal fit are unknown. Shoes, accessories, model and background earn no points.",
+          "version": "valet-fashion-v24-indigo-cargo-denim",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Individual metadata-led editorial judgments against six supplied commercial views. Dark indigo, gold-brown double stitching, two large hip patch pockets, one flap cargo pocket per thigh and two back patches. Pictured relaxed-wide straight legs/open hems, not measured personal fit; fibre, size and feel unknown. Exact existing owned tops/outers only, both standalone hems and supported layers. Reused photo bases retain original trousers/fabric/pocket geometry with visible warning; separate generated product is an approximation. No new personal stars/dedicated editorials; all held at curation rank0."
+        }
+      },
+      "sand-tee--indigo-cargo-jeans--outer-grey-red-checked-shirt": {
+        "recommendation": {
+          "title": "Indigo cargo study / sand tee / grey red checked shirt / layered",
+          "mood": "everyday",
+          "score": 0,
+          "status": "held",
+          "reason": "Sand echoes the gold-brown stitching while staying visibly warmer and lighter than the cool indigo. The grey checked frame and fine red accents lighten the dark indigo, but a regular outer over an oversized crew has unverified clearance and does not inherit the navy template's fit. Held outside the old curated order; personal ratings remain independent.",
+          "principle": "A dark indigo utility base needs a deliberate upper hierarchy",
+          "focalPoint": "The upper colour field against stitched cargo denim"
+        },
+        "assessment": {
+          "points": [
+            26,
+            17,
+            15,
+            11,
+            13
+          ],
+          "note": "Sand echoes the gold-brown stitching while staying visibly warmer and lighter than the cool indigo. The grey checked frame and fine red accents lighten the dark indigo, but a regular outer over an oversized crew has unverified clearance and does not inherit the navy template's fit. One flap cargo pocket per thigh and the large front patch pockets supply geometry; fibre, weight, stretch and actual personal fit are unknown. Shoes, accessories, model and background earn no points.",
+          "version": "valet-fashion-v24-indigo-cargo-denim",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Individual metadata-led editorial judgments against six supplied commercial views. Dark indigo, gold-brown double stitching, two large hip patch pockets, one flap cargo pocket per thigh and two back patches. Pictured relaxed-wide straight legs/open hems, not measured personal fit; fibre, size and feel unknown. Exact existing owned tops/outers only, both standalone hems and supported layers. Reused photo bases retain original trousers/fabric/pocket geometry with visible warning; separate generated product is an approximation. No new personal stars/dedicated editorials; all held at curation rank0."
+        }
+      },
+      "lilac-tee--indigo-cargo-jeans--outer-grey-red-checked-shirt": {
+        "recommendation": {
+          "title": "Indigo cargo study / lilac tee / grey red checked shirt / layered",
+          "mood": "everyday",
+          "score": 0,
+          "status": "held",
+          "reason": "Pale lilac supplies one gentle coloured centre above a dark workwear base; its softness is deliberate. The grey checked frame and fine red accents lighten the dark indigo, but a regular outer over an oversized crew has unverified clearance and does not inherit the navy template's fit. Held outside the old curated order; personal ratings remain independent.",
+          "principle": "A dark indigo utility base needs a deliberate upper hierarchy",
+          "focalPoint": "The upper colour field against stitched cargo denim"
+        },
+        "assessment": {
+          "points": [
+            24,
+            15,
+            15,
+            10,
+            11
+          ],
+          "note": "Pale lilac supplies one gentle coloured centre above a dark workwear base; its softness is deliberate. The grey checked frame and fine red accents lighten the dark indigo, but a regular outer over an oversized crew has unverified clearance and does not inherit the navy template's fit. One flap cargo pocket per thigh and the large front patch pockets supply geometry; fibre, weight, stretch and actual personal fit are unknown. Shoes, accessories, model and background earn no points.",
+          "version": "valet-fashion-v24-indigo-cargo-denim",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Individual metadata-led editorial judgments against six supplied commercial views. Dark indigo, gold-brown double stitching, two large hip patch pockets, one flap cargo pocket per thigh and two back patches. Pictured relaxed-wide straight legs/open hems, not measured personal fit; fibre, size and feel unknown. Exact existing owned tops/outers only, both standalone hems and supported layers. Reused photo bases retain original trousers/fabric/pocket geometry with visible warning; separate generated product is an approximation. No new personal stars/dedicated editorials; all held at curation rank0."
+        }
+      },
+      "red-tee--indigo-cargo-jeans--outer-grey-red-checked-shirt": {
+        "recommendation": {
+          "title": "Indigo cargo study / red tee / grey red checked shirt / layered",
+          "mood": "everyday",
+          "score": 0,
+          "status": "held",
+          "reason": "Brick red leads as a warm saturated accent; the dark muted indigo is support rather than an equally bright opponent. The grey checked frame and fine red accents lighten the dark indigo, but a regular outer over an oversized crew has unverified clearance and does not inherit the navy template's fit. Held outside the old curated order; personal ratings remain independent.",
+          "principle": "A dark indigo utility base needs a deliberate upper hierarchy",
+          "focalPoint": "The upper colour field against stitched cargo denim"
+        },
+        "assessment": {
+          "points": [
+            24,
+            14,
+            15,
+            10,
+            12
+          ],
+          "note": "Brick red leads as a warm saturated accent; the dark muted indigo is support rather than an equally bright opponent. The grey checked frame and fine red accents lighten the dark indigo, but a regular outer over an oversized crew has unverified clearance and does not inherit the navy template's fit. One flap cargo pocket per thigh and the large front patch pockets supply geometry; fibre, weight, stretch and actual personal fit are unknown. Shoes, accessories, model and background earn no points.",
+          "version": "valet-fashion-v24-indigo-cargo-denim",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Individual metadata-led editorial judgments against six supplied commercial views. Dark indigo, gold-brown double stitching, two large hip patch pockets, one flap cargo pocket per thigh and two back patches. Pictured relaxed-wide straight legs/open hems, not measured personal fit; fibre, size and feel unknown. Exact existing owned tops/outers only, both standalone hems and supported layers. Reused photo bases retain original trousers/fabric/pocket geometry with visible warning; separate generated product is an approximation. No new personal stars/dedicated editorials; all held at curation rank0."
+        }
+      },
+      "light-blue-long-sleeve--indigo-cargo-jeans--outer-grey-red-checked-shirt": {
+        "recommendation": {
+          "title": "Indigo cargo study / light blue long sleeve / grey red checked shirt / layered",
+          "mood": "everyday",
+          "score": 0,
+          "status": "held",
+          "reason": "Pale blue makes a legible light-to-dark blue sequence rather than pretending the top and jeans share a wash. The grey checked frame and fine red accents lighten the dark indigo, but a regular outer over an oversized crew has unverified clearance and does not inherit the navy template's fit. Held outside the old curated order; personal ratings remain independent.",
+          "principle": "A dark indigo utility base needs a deliberate upper hierarchy",
+          "focalPoint": "The upper colour field against stitched cargo denim"
+        },
+        "assessment": {
+          "points": [
+            26,
+            17,
+            15,
+            11,
+            12
+          ],
+          "note": "Pale blue makes a legible light-to-dark blue sequence rather than pretending the top and jeans share a wash. The grey checked frame and fine red accents lighten the dark indigo, but a regular outer over an oversized crew has unverified clearance and does not inherit the navy template's fit. One flap cargo pocket per thigh and the large front patch pockets supply geometry; fibre, weight, stretch and actual personal fit are unknown. Shoes, accessories, model and background earn no points.",
+          "version": "valet-fashion-v24-indigo-cargo-denim",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Individual metadata-led editorial judgments against six supplied commercial views. Dark indigo, gold-brown double stitching, two large hip patch pockets, one flap cargo pocket per thigh and two back patches. Pictured relaxed-wide straight legs/open hems, not measured personal fit; fibre, size and feel unknown. Exact existing owned tops/outers only, both standalone hems and supported layers. Reused photo bases retain original trousers/fabric/pocket geometry with visible warning; separate generated product is an approximation. No new personal stars/dedicated editorials; all held at curation rank0."
+        }
+      },
+      "baby-pink-long-sleeve--indigo-cargo-jeans--outer-grey-red-checked-shirt": {
+        "recommendation": {
+          "title": "Indigo cargo study / baby pink long sleeve / grey red checked shirt / layered",
+          "mood": "everyday",
+          "score": 0,
+          "status": "held",
+          "reason": "Baby pink makes a soft light upper accent against dark indigo; utility geometry gives the pastel a firmer base. The grey checked frame and fine red accents lighten the dark indigo, but a regular outer over an oversized crew has unverified clearance and does not inherit the navy template's fit. Held outside the old curated order; personal ratings remain independent.",
+          "principle": "A dark indigo utility base needs a deliberate upper hierarchy",
+          "focalPoint": "The upper colour field against stitched cargo denim"
+        },
+        "assessment": {
+          "points": [
+            24,
+            15,
+            15,
+            10,
+            11
+          ],
+          "note": "Baby pink makes a soft light upper accent against dark indigo; utility geometry gives the pastel a firmer base. The grey checked frame and fine red accents lighten the dark indigo, but a regular outer over an oversized crew has unverified clearance and does not inherit the navy template's fit. One flap cargo pocket per thigh and the large front patch pockets supply geometry; fibre, weight, stretch and actual personal fit are unknown. Shoes, accessories, model and background earn no points.",
+          "version": "valet-fashion-v24-indigo-cargo-denim",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Individual metadata-led editorial judgments against six supplied commercial views. Dark indigo, gold-brown double stitching, two large hip patch pockets, one flap cargo pocket per thigh and two back patches. Pictured relaxed-wide straight legs/open hems, not measured personal fit; fibre, size and feel unknown. Exact existing owned tops/outers only, both standalone hems and supported layers. Reused photo bases retain original trousers/fabric/pocket geometry with visible warning; separate generated product is an approximation. No new personal stars/dedicated editorials; all held at curation rank0."
+        }
+      },
+      "navy-blue-long-sleeve--indigo-cargo-jeans--outer-grey-red-checked-shirt": {
+        "recommendation": {
+          "title": "Indigo cargo study / navy blue long sleeve / grey red checked shirt / layered",
+          "mood": "everyday",
+          "score": 0,
+          "status": "held",
+          "reason": "Navy and indigo are deliberately close; brown-gold seams help but do not guarantee separation in shadow. The grey checked frame and fine red accents lighten the dark indigo, but a regular outer over an oversized crew has unverified clearance and does not inherit the navy template's fit. Held outside the old curated order; personal ratings remain independent.",
+          "principle": "A dark indigo utility base needs a deliberate upper hierarchy",
+          "focalPoint": "The upper colour field against stitched cargo denim"
+        },
+        "assessment": {
+          "points": [
+            25,
+            14,
+            15,
+            11,
+            12
+          ],
+          "note": "Navy and indigo are deliberately close; brown-gold seams help but do not guarantee separation in shadow. The grey checked frame and fine red accents lighten the dark indigo, but a regular outer over an oversized crew has unverified clearance and does not inherit the navy template's fit. One flap cargo pocket per thigh and the large front patch pockets supply geometry; fibre, weight, stretch and actual personal fit are unknown. Shoes, accessories, model and background earn no points.",
+          "version": "valet-fashion-v24-indigo-cargo-denim",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Individual metadata-led editorial judgments against six supplied commercial views. Dark indigo, gold-brown double stitching, two large hip patch pockets, one flap cargo pocket per thigh and two back patches. Pictured relaxed-wide straight legs/open hems, not measured personal fit; fibre, size and feel unknown. Exact existing owned tops/outers only, both standalone hems and supported layers. Reused photo bases retain original trousers/fabric/pocket geometry with visible warning; separate generated product is an approximation. No new personal stars/dedicated editorials; all held at curation rank0."
+        }
+      },
+      "charcoal-tee--indigo-cargo-jeans--outer-red-grey-checked-shacket": {
+        "recommendation": {
+          "title": "Indigo cargo study / charcoal tee / red grey checked shacket / layered",
+          "mood": "everyday",
+          "score": 0,
+          "status": "held",
+          "reason": "Charcoal and indigo make a subdued dark field; the pale seams are the useful separator, not a bright centre. Dominant red-grey checks lead above quiet indigo. Several chest/cargo details and any coloured centre can compete; actual oversized clearance is unknown. Held outside the old curated order; personal ratings remain independent.",
+          "principle": "A dark indigo utility base needs a deliberate upper hierarchy",
+          "focalPoint": "The upper colour field against stitched cargo denim"
+        },
+        "assessment": {
+          "points": [
+            25,
+            15,
+            16,
+            10,
+            13
+          ],
+          "note": "Charcoal and indigo make a subdued dark field; the pale seams are the useful separator, not a bright centre. Dominant red-grey checks lead above quiet indigo. Several chest/cargo details and any coloured centre can compete; actual oversized clearance is unknown. One flap cargo pocket per thigh and the large front patch pockets supply geometry; fibre, weight, stretch and actual personal fit are unknown. Shoes, accessories, model and background earn no points.",
+          "version": "valet-fashion-v24-indigo-cargo-denim",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Individual metadata-led editorial judgments against six supplied commercial views. Dark indigo, gold-brown double stitching, two large hip patch pockets, one flap cargo pocket per thigh and two back patches. Pictured relaxed-wide straight legs/open hems, not measured personal fit; fibre, size and feel unknown. Exact existing owned tops/outers only, both standalone hems and supported layers. Reused photo bases retain original trousers/fabric/pocket geometry with visible warning; separate generated product is an approximation. No new personal stars/dedicated editorials; all held at curation rank0."
+        }
+      },
+      "white-tee--indigo-cargo-jeans--outer-red-grey-checked-shacket": {
+        "recommendation": {
+          "title": "Indigo cargo study / white tee / red grey checked shacket / layered",
+          "mood": "everyday",
+          "score": 0,
+          "status": "held",
+          "reason": "Cloud white gives the deep indigo and stitched pockets a clear pale focal counterweight. Dominant red-grey checks lead above quiet indigo. Several chest/cargo details and any coloured centre can compete; actual oversized clearance is unknown. Held outside the old curated order; personal ratings remain independent.",
+          "principle": "A dark indigo utility base needs a deliberate upper hierarchy",
+          "focalPoint": "The upper colour field against stitched cargo denim"
+        },
+        "assessment": {
+          "points": [
+            27,
+            18,
+            16,
+            11,
+            14
+          ],
+          "note": "Cloud white gives the deep indigo and stitched pockets a clear pale focal counterweight. Dominant red-grey checks lead above quiet indigo. Several chest/cargo details and any coloured centre can compete; actual oversized clearance is unknown. One flap cargo pocket per thigh and the large front patch pockets supply geometry; fibre, weight, stretch and actual personal fit are unknown. Shoes, accessories, model and background earn no points.",
+          "version": "valet-fashion-v24-indigo-cargo-denim",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Individual metadata-led editorial judgments against six supplied commercial views. Dark indigo, gold-brown double stitching, two large hip patch pockets, one flap cargo pocket per thigh and two back patches. Pictured relaxed-wide straight legs/open hems, not measured personal fit; fibre, size and feel unknown. Exact existing owned tops/outers only, both standalone hems and supported layers. Reused photo bases retain original trousers/fabric/pocket geometry with visible warning; separate generated product is an approximation. No new personal stars/dedicated editorials; all held at curation rank0."
+        }
+      },
+      "sand-tee--indigo-cargo-jeans--outer-red-grey-checked-shacket": {
+        "recommendation": {
+          "title": "Indigo cargo study / sand tee / red grey checked shacket / layered",
+          "mood": "everyday",
+          "score": 0,
+          "status": "held",
+          "reason": "Sand echoes the gold-brown stitching while staying visibly warmer and lighter than the cool indigo. Dominant red-grey checks lead above quiet indigo. Several chest/cargo details and any coloured centre can compete; actual oversized clearance is unknown. Held outside the old curated order; personal ratings remain independent.",
+          "principle": "A dark indigo utility base needs a deliberate upper hierarchy",
+          "focalPoint": "The upper colour field against stitched cargo denim"
+        },
+        "assessment": {
+          "points": [
+            25,
+            16,
+            16,
+            10,
+            12
+          ],
+          "note": "Sand echoes the gold-brown stitching while staying visibly warmer and lighter than the cool indigo. Dominant red-grey checks lead above quiet indigo. Several chest/cargo details and any coloured centre can compete; actual oversized clearance is unknown. One flap cargo pocket per thigh and the large front patch pockets supply geometry; fibre, weight, stretch and actual personal fit are unknown. Shoes, accessories, model and background earn no points.",
+          "version": "valet-fashion-v24-indigo-cargo-denim",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Individual metadata-led editorial judgments against six supplied commercial views. Dark indigo, gold-brown double stitching, two large hip patch pockets, one flap cargo pocket per thigh and two back patches. Pictured relaxed-wide straight legs/open hems, not measured personal fit; fibre, size and feel unknown. Exact existing owned tops/outers only, both standalone hems and supported layers. Reused photo bases retain original trousers/fabric/pocket geometry with visible warning; separate generated product is an approximation. No new personal stars/dedicated editorials; all held at curation rank0."
+        }
+      },
+      "lilac-tee--indigo-cargo-jeans--outer-red-grey-checked-shacket": {
+        "recommendation": {
+          "title": "Indigo cargo study / lilac tee / red grey checked shacket / layered",
+          "mood": "everyday",
+          "score": 0,
+          "status": "held",
+          "reason": "Pale lilac supplies one gentle coloured centre above a dark workwear base; its softness is deliberate. Dominant red-grey checks lead above quiet indigo. Several chest/cargo details and any coloured centre can compete; actual oversized clearance is unknown. Held outside the old curated order; personal ratings remain independent.",
+          "principle": "A dark indigo utility base needs a deliberate upper hierarchy",
+          "focalPoint": "The upper colour field against stitched cargo denim"
+        },
+        "assessment": {
+          "points": [
+            23,
+            14,
+            16,
+            9,
+            11
+          ],
+          "note": "Pale lilac supplies one gentle coloured centre above a dark workwear base; its softness is deliberate. Dominant red-grey checks lead above quiet indigo. Several chest/cargo details and any coloured centre can compete; actual oversized clearance is unknown. One flap cargo pocket per thigh and the large front patch pockets supply geometry; fibre, weight, stretch and actual personal fit are unknown. Shoes, accessories, model and background earn no points.",
+          "version": "valet-fashion-v24-indigo-cargo-denim",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Individual metadata-led editorial judgments against six supplied commercial views. Dark indigo, gold-brown double stitching, two large hip patch pockets, one flap cargo pocket per thigh and two back patches. Pictured relaxed-wide straight legs/open hems, not measured personal fit; fibre, size and feel unknown. Exact existing owned tops/outers only, both standalone hems and supported layers. Reused photo bases retain original trousers/fabric/pocket geometry with visible warning; separate generated product is an approximation. No new personal stars/dedicated editorials; all held at curation rank0."
+        }
+      },
+      "red-tee--indigo-cargo-jeans--outer-red-grey-checked-shacket": {
+        "recommendation": {
+          "title": "Indigo cargo study / red tee / red grey checked shacket / layered",
+          "mood": "everyday",
+          "score": 0,
+          "status": "held",
+          "reason": "Brick red leads as a warm saturated accent; the dark muted indigo is support rather than an equally bright opponent. Dominant red-grey checks lead above quiet indigo. Several chest/cargo details and any coloured centre can compete; actual oversized clearance is unknown. Held outside the old curated order; personal ratings remain independent.",
+          "principle": "A dark indigo utility base needs a deliberate upper hierarchy",
+          "focalPoint": "The upper colour field against stitched cargo denim"
+        },
+        "assessment": {
+          "points": [
+            22,
+            12,
+            16,
+            9,
+            10
+          ],
+          "note": "Brick red leads as a warm saturated accent; the dark muted indigo is support rather than an equally bright opponent. Dominant red-grey checks lead above quiet indigo. Several chest/cargo details and any coloured centre can compete; actual oversized clearance is unknown. One flap cargo pocket per thigh and the large front patch pockets supply geometry; fibre, weight, stretch and actual personal fit are unknown. Shoes, accessories, model and background earn no points.",
+          "version": "valet-fashion-v24-indigo-cargo-denim",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Individual metadata-led editorial judgments against six supplied commercial views. Dark indigo, gold-brown double stitching, two large hip patch pockets, one flap cargo pocket per thigh and two back patches. Pictured relaxed-wide straight legs/open hems, not measured personal fit; fibre, size and feel unknown. Exact existing owned tops/outers only, both standalone hems and supported layers. Reused photo bases retain original trousers/fabric/pocket geometry with visible warning; separate generated product is an approximation. No new personal stars/dedicated editorials; all held at curation rank0."
+        }
+      },
+      "light-blue-long-sleeve--indigo-cargo-jeans--outer-red-grey-checked-shacket": {
+        "recommendation": {
+          "title": "Indigo cargo study / light blue long sleeve / red grey checked shacket / layered",
+          "mood": "everyday",
+          "score": 0,
+          "status": "held",
+          "reason": "Pale blue makes a legible light-to-dark blue sequence rather than pretending the top and jeans share a wash. Dominant red-grey checks lead above quiet indigo. Several chest/cargo details and any coloured centre can compete; actual oversized clearance is unknown. Held outside the old curated order; personal ratings remain independent.",
+          "principle": "A dark indigo utility base needs a deliberate upper hierarchy",
+          "focalPoint": "The upper colour field against stitched cargo denim"
+        },
+        "assessment": {
+          "points": [
+            25,
+            16,
+            16,
+            10,
+            12
+          ],
+          "note": "Pale blue makes a legible light-to-dark blue sequence rather than pretending the top and jeans share a wash. Dominant red-grey checks lead above quiet indigo. Several chest/cargo details and any coloured centre can compete; actual oversized clearance is unknown. One flap cargo pocket per thigh and the large front patch pockets supply geometry; fibre, weight, stretch and actual personal fit are unknown. Shoes, accessories, model and background earn no points.",
+          "version": "valet-fashion-v24-indigo-cargo-denim",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Individual metadata-led editorial judgments against six supplied commercial views. Dark indigo, gold-brown double stitching, two large hip patch pockets, one flap cargo pocket per thigh and two back patches. Pictured relaxed-wide straight legs/open hems, not measured personal fit; fibre, size and feel unknown. Exact existing owned tops/outers only, both standalone hems and supported layers. Reused photo bases retain original trousers/fabric/pocket geometry with visible warning; separate generated product is an approximation. No new personal stars/dedicated editorials; all held at curation rank0."
+        }
+      },
+      "baby-pink-long-sleeve--indigo-cargo-jeans--outer-red-grey-checked-shacket": {
+        "recommendation": {
+          "title": "Indigo cargo study / baby pink long sleeve / red grey checked shacket / layered",
+          "mood": "everyday",
+          "score": 0,
+          "status": "held",
+          "reason": "Baby pink makes a soft light upper accent against dark indigo; utility geometry gives the pastel a firmer base. Dominant red-grey checks lead above quiet indigo. Several chest/cargo details and any coloured centre can compete; actual oversized clearance is unknown. Held outside the old curated order; personal ratings remain independent.",
+          "principle": "A dark indigo utility base needs a deliberate upper hierarchy",
+          "focalPoint": "The upper colour field against stitched cargo denim"
+        },
+        "assessment": {
+          "points": [
+            23,
+            14,
+            16,
+            9,
+            11
+          ],
+          "note": "Baby pink makes a soft light upper accent against dark indigo; utility geometry gives the pastel a firmer base. Dominant red-grey checks lead above quiet indigo. Several chest/cargo details and any coloured centre can compete; actual oversized clearance is unknown. One flap cargo pocket per thigh and the large front patch pockets supply geometry; fibre, weight, stretch and actual personal fit are unknown. Shoes, accessories, model and background earn no points.",
+          "version": "valet-fashion-v24-indigo-cargo-denim",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Individual metadata-led editorial judgments against six supplied commercial views. Dark indigo, gold-brown double stitching, two large hip patch pockets, one flap cargo pocket per thigh and two back patches. Pictured relaxed-wide straight legs/open hems, not measured personal fit; fibre, size and feel unknown. Exact existing owned tops/outers only, both standalone hems and supported layers. Reused photo bases retain original trousers/fabric/pocket geometry with visible warning; separate generated product is an approximation. No new personal stars/dedicated editorials; all held at curation rank0."
+        }
+      },
+      "navy-blue-long-sleeve--indigo-cargo-jeans--outer-red-grey-checked-shacket": {
+        "recommendation": {
+          "title": "Indigo cargo study / navy blue long sleeve / red grey checked shacket / layered",
+          "mood": "everyday",
+          "score": 0,
+          "status": "held",
+          "reason": "Navy and indigo are deliberately close; brown-gold seams help but do not guarantee separation in shadow. Dominant red-grey checks lead above quiet indigo. Several chest/cargo details and any coloured centre can compete; actual oversized clearance is unknown. Held outside the old curated order; personal ratings remain independent.",
+          "principle": "A dark indigo utility base needs a deliberate upper hierarchy",
+          "focalPoint": "The upper colour field against stitched cargo denim"
+        },
+        "assessment": {
+          "points": [
+            24,
+            13,
+            16,
+            10,
+            12
+          ],
+          "note": "Navy and indigo are deliberately close; brown-gold seams help but do not guarantee separation in shadow. Dominant red-grey checks lead above quiet indigo. Several chest/cargo details and any coloured centre can compete; actual oversized clearance is unknown. One flap cargo pocket per thigh and the large front patch pockets supply geometry; fibre, weight, stretch and actual personal fit are unknown. Shoes, accessories, model and background earn no points.",
+          "version": "valet-fashion-v24-indigo-cargo-denim",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Individual metadata-led editorial judgments against six supplied commercial views. Dark indigo, gold-brown double stitching, two large hip patch pockets, one flap cargo pocket per thigh and two back patches. Pictured relaxed-wide straight legs/open hems, not measured personal fit; fibre, size and feel unknown. Exact existing owned tops/outers only, both standalone hems and supported layers. Reused photo bases retain original trousers/fabric/pocket geometry with visible warning; separate generated product is an approximation. No new personal stars/dedicated editorials; all held at curation rank0."
+        }
+      },
+      "charcoal-tee--indigo-cargo-jeans--outer-blue-denim-shacket": {
+        "recommendation": {
+          "title": "Indigo cargo study / charcoal tee / blue denim shacket / layered",
+          "mood": "everyday",
+          "score": 0,
+          "status": "held",
+          "reason": "Charcoal and indigo make a subdued dark field; the pale seams are the useful separator, not a bright centre. This is deliberate deep-blue double denim, not a matching suit. The outer is lighter than the raw-looking lower; both twill surfaces and several patch pockets can merge or feel busy. Held outside the old curated order; personal ratings remain independent.",
+          "principle": "A dark indigo utility base needs a deliberate upper hierarchy",
+          "focalPoint": "The upper colour field against stitched cargo denim"
+        },
+        "assessment": {
+          "points": [
+            23,
+            12,
+            16,
+            11,
+            12
+          ],
+          "note": "Charcoal and indigo make a subdued dark field; the pale seams are the useful separator, not a bright centre. This is deliberate deep-blue double denim, not a matching suit. The outer is lighter than the raw-looking lower; both twill surfaces and several patch pockets can merge or feel busy. One flap cargo pocket per thigh and the large front patch pockets supply geometry; fibre, weight, stretch and actual personal fit are unknown. Shoes, accessories, model and background earn no points.",
+          "version": "valet-fashion-v24-indigo-cargo-denim",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Individual metadata-led editorial judgments against six supplied commercial views. Dark indigo, gold-brown double stitching, two large hip patch pockets, one flap cargo pocket per thigh and two back patches. Pictured relaxed-wide straight legs/open hems, not measured personal fit; fibre, size and feel unknown. Exact existing owned tops/outers only, both standalone hems and supported layers. Reused photo bases retain original trousers/fabric/pocket geometry with visible warning; separate generated product is an approximation. No new personal stars/dedicated editorials; all held at curation rank0."
+        }
+      },
+      "white-tee--indigo-cargo-jeans--outer-blue-denim-shacket": {
+        "recommendation": {
+          "title": "Indigo cargo study / white tee / blue denim shacket / layered",
+          "mood": "everyday",
+          "score": 0,
+          "status": "held",
+          "reason": "Cloud white gives the deep indigo and stitched pockets a clear pale focal counterweight. This is deliberate deep-blue double denim, not a matching suit. The outer is lighter than the raw-looking lower; both twill surfaces and several patch pockets can merge or feel busy. Held outside the old curated order; personal ratings remain independent.",
+          "principle": "A dark indigo utility base needs a deliberate upper hierarchy",
+          "focalPoint": "The upper colour field against stitched cargo denim"
+        },
+        "assessment": {
+          "points": [
+            27,
+            18,
+            16,
+            12,
+            14
+          ],
+          "note": "Cloud white gives the deep indigo and stitched pockets a clear pale focal counterweight. This is deliberate deep-blue double denim, not a matching suit. The outer is lighter than the raw-looking lower; both twill surfaces and several patch pockets can merge or feel busy. One flap cargo pocket per thigh and the large front patch pockets supply geometry; fibre, weight, stretch and actual personal fit are unknown. Shoes, accessories, model and background earn no points.",
+          "version": "valet-fashion-v24-indigo-cargo-denim",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Individual metadata-led editorial judgments against six supplied commercial views. Dark indigo, gold-brown double stitching, two large hip patch pockets, one flap cargo pocket per thigh and two back patches. Pictured relaxed-wide straight legs/open hems, not measured personal fit; fibre, size and feel unknown. Exact existing owned tops/outers only, both standalone hems and supported layers. Reused photo bases retain original trousers/fabric/pocket geometry with visible warning; separate generated product is an approximation. No new personal stars/dedicated editorials; all held at curation rank0."
+        }
+      },
+      "sand-tee--indigo-cargo-jeans--outer-blue-denim-shacket": {
+        "recommendation": {
+          "title": "Indigo cargo study / sand tee / blue denim shacket / layered",
+          "mood": "everyday",
+          "score": 0,
+          "status": "held",
+          "reason": "Sand echoes the gold-brown stitching while staying visibly warmer and lighter than the cool indigo. This is deliberate deep-blue double denim, not a matching suit. The outer is lighter than the raw-looking lower; both twill surfaces and several patch pockets can merge or feel busy. Held outside the old curated order; personal ratings remain independent.",
+          "principle": "A dark indigo utility base needs a deliberate upper hierarchy",
+          "focalPoint": "The upper colour field against stitched cargo denim"
+        },
+        "assessment": {
+          "points": [
+            26,
+            17,
+            16,
+            12,
+            13
+          ],
+          "note": "Sand echoes the gold-brown stitching while staying visibly warmer and lighter than the cool indigo. This is deliberate deep-blue double denim, not a matching suit. The outer is lighter than the raw-looking lower; both twill surfaces and several patch pockets can merge or feel busy. One flap cargo pocket per thigh and the large front patch pockets supply geometry; fibre, weight, stretch and actual personal fit are unknown. Shoes, accessories, model and background earn no points.",
+          "version": "valet-fashion-v24-indigo-cargo-denim",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Individual metadata-led editorial judgments against six supplied commercial views. Dark indigo, gold-brown double stitching, two large hip patch pockets, one flap cargo pocket per thigh and two back patches. Pictured relaxed-wide straight legs/open hems, not measured personal fit; fibre, size and feel unknown. Exact existing owned tops/outers only, both standalone hems and supported layers. Reused photo bases retain original trousers/fabric/pocket geometry with visible warning; separate generated product is an approximation. No new personal stars/dedicated editorials; all held at curation rank0."
+        }
+      },
+      "lilac-tee--indigo-cargo-jeans--outer-blue-denim-shacket": {
+        "recommendation": {
+          "title": "Indigo cargo study / lilac tee / blue denim shacket / layered",
+          "mood": "everyday",
+          "score": 0,
+          "status": "held",
+          "reason": "Pale lilac supplies one gentle coloured centre above a dark workwear base; its softness is deliberate. This is deliberate deep-blue double denim, not a matching suit. The outer is lighter than the raw-looking lower; both twill surfaces and several patch pockets can merge or feel busy. Held outside the old curated order; personal ratings remain independent.",
+          "principle": "A dark indigo utility base needs a deliberate upper hierarchy",
+          "focalPoint": "The upper colour field against stitched cargo denim"
+        },
+        "assessment": {
+          "points": [
+            25,
+            16,
+            16,
+            11,
+            12
+          ],
+          "note": "Pale lilac supplies one gentle coloured centre above a dark workwear base; its softness is deliberate. This is deliberate deep-blue double denim, not a matching suit. The outer is lighter than the raw-looking lower; both twill surfaces and several patch pockets can merge or feel busy. One flap cargo pocket per thigh and the large front patch pockets supply geometry; fibre, weight, stretch and actual personal fit are unknown. Shoes, accessories, model and background earn no points.",
+          "version": "valet-fashion-v24-indigo-cargo-denim",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Individual metadata-led editorial judgments against six supplied commercial views. Dark indigo, gold-brown double stitching, two large hip patch pockets, one flap cargo pocket per thigh and two back patches. Pictured relaxed-wide straight legs/open hems, not measured personal fit; fibre, size and feel unknown. Exact existing owned tops/outers only, both standalone hems and supported layers. Reused photo bases retain original trousers/fabric/pocket geometry with visible warning; separate generated product is an approximation. No new personal stars/dedicated editorials; all held at curation rank0."
+        }
+      },
+      "red-tee--indigo-cargo-jeans--outer-blue-denim-shacket": {
+        "recommendation": {
+          "title": "Indigo cargo study / red tee / blue denim shacket / layered",
+          "mood": "everyday",
+          "score": 0,
+          "status": "held",
+          "reason": "Brick red leads as a warm saturated accent; the dark muted indigo is support rather than an equally bright opponent. This is deliberate deep-blue double denim, not a matching suit. The outer is lighter than the raw-looking lower; both twill surfaces and several patch pockets can merge or feel busy. Held outside the old curated order; personal ratings remain independent.",
+          "principle": "A dark indigo utility base needs a deliberate upper hierarchy",
+          "focalPoint": "The upper colour field against stitched cargo denim"
+        },
+        "assessment": {
+          "points": [
+            25,
+            16,
+            16,
+            11,
+            13
+          ],
+          "note": "Brick red leads as a warm saturated accent; the dark muted indigo is support rather than an equally bright opponent. This is deliberate deep-blue double denim, not a matching suit. The outer is lighter than the raw-looking lower; both twill surfaces and several patch pockets can merge or feel busy. One flap cargo pocket per thigh and the large front patch pockets supply geometry; fibre, weight, stretch and actual personal fit are unknown. Shoes, accessories, model and background earn no points.",
+          "version": "valet-fashion-v24-indigo-cargo-denim",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Individual metadata-led editorial judgments against six supplied commercial views. Dark indigo, gold-brown double stitching, two large hip patch pockets, one flap cargo pocket per thigh and two back patches. Pictured relaxed-wide straight legs/open hems, not measured personal fit; fibre, size and feel unknown. Exact existing owned tops/outers only, both standalone hems and supported layers. Reused photo bases retain original trousers/fabric/pocket geometry with visible warning; separate generated product is an approximation. No new personal stars/dedicated editorials; all held at curation rank0."
+        }
+      },
+      "light-blue-long-sleeve--indigo-cargo-jeans--outer-blue-denim-shacket": {
+        "recommendation": {
+          "title": "Indigo cargo study / light blue long sleeve / blue denim shacket / layered",
+          "mood": "everyday",
+          "score": 0,
+          "status": "held",
+          "reason": "Pale blue makes a legible light-to-dark blue sequence rather than pretending the top and jeans share a wash. This is deliberate deep-blue double denim, not a matching suit. The outer is lighter than the raw-looking lower; both twill surfaces and several patch pockets can merge or feel busy. Held outside the old curated order; personal ratings remain independent.",
+          "principle": "A dark indigo utility base needs a deliberate upper hierarchy",
+          "focalPoint": "The upper colour field against stitched cargo denim"
+        },
+        "assessment": {
+          "points": [
+            24,
+            15,
+            16,
+            12,
+            12
+          ],
+          "note": "Pale blue makes a legible light-to-dark blue sequence rather than pretending the top and jeans share a wash. This is deliberate deep-blue double denim, not a matching suit. The outer is lighter than the raw-looking lower; both twill surfaces and several patch pockets can merge or feel busy. One flap cargo pocket per thigh and the large front patch pockets supply geometry; fibre, weight, stretch and actual personal fit are unknown. Shoes, accessories, model and background earn no points.",
+          "version": "valet-fashion-v24-indigo-cargo-denim",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Individual metadata-led editorial judgments against six supplied commercial views. Dark indigo, gold-brown double stitching, two large hip patch pockets, one flap cargo pocket per thigh and two back patches. Pictured relaxed-wide straight legs/open hems, not measured personal fit; fibre, size and feel unknown. Exact existing owned tops/outers only, both standalone hems and supported layers. Reused photo bases retain original trousers/fabric/pocket geometry with visible warning; separate generated product is an approximation. No new personal stars/dedicated editorials; all held at curation rank0."
+        }
+      },
+      "baby-pink-long-sleeve--indigo-cargo-jeans--outer-blue-denim-shacket": {
+        "recommendation": {
+          "title": "Indigo cargo study / baby pink long sleeve / blue denim shacket / layered",
+          "mood": "everyday",
+          "score": 0,
+          "status": "held",
+          "reason": "Baby pink makes a soft light upper accent against dark indigo; utility geometry gives the pastel a firmer base. This is deliberate deep-blue double denim, not a matching suit. The outer is lighter than the raw-looking lower; both twill surfaces and several patch pockets can merge or feel busy. Held outside the old curated order; personal ratings remain independent.",
+          "principle": "A dark indigo utility base needs a deliberate upper hierarchy",
+          "focalPoint": "The upper colour field against stitched cargo denim"
+        },
+        "assessment": {
+          "points": [
+            25,
+            16,
+            16,
+            11,
+            12
+          ],
+          "note": "Baby pink makes a soft light upper accent against dark indigo; utility geometry gives the pastel a firmer base. This is deliberate deep-blue double denim, not a matching suit. The outer is lighter than the raw-looking lower; both twill surfaces and several patch pockets can merge or feel busy. One flap cargo pocket per thigh and the large front patch pockets supply geometry; fibre, weight, stretch and actual personal fit are unknown. Shoes, accessories, model and background earn no points.",
+          "version": "valet-fashion-v24-indigo-cargo-denim",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Individual metadata-led editorial judgments against six supplied commercial views. Dark indigo, gold-brown double stitching, two large hip patch pockets, one flap cargo pocket per thigh and two back patches. Pictured relaxed-wide straight legs/open hems, not measured personal fit; fibre, size and feel unknown. Exact existing owned tops/outers only, both standalone hems and supported layers. Reused photo bases retain original trousers/fabric/pocket geometry with visible warning; separate generated product is an approximation. No new personal stars/dedicated editorials; all held at curation rank0."
+        }
+      },
+      "navy-blue-long-sleeve--indigo-cargo-jeans--outer-blue-denim-shacket": {
+        "recommendation": {
+          "title": "Indigo cargo study / navy blue long sleeve / blue denim shacket / layered",
+          "mood": "everyday",
+          "score": 0,
+          "status": "held",
+          "reason": "Navy and indigo are deliberately close; brown-gold seams help but do not guarantee separation in shadow. This is deliberate deep-blue double denim, not a matching suit. The outer is lighter than the raw-looking lower; both twill surfaces and several patch pockets can merge or feel busy. Held outside the old curated order; personal ratings remain independent.",
+          "principle": "A dark indigo utility base needs a deliberate upper hierarchy",
+          "focalPoint": "The upper colour field against stitched cargo denim"
+        },
+        "assessment": {
+          "points": [
+            22,
+            10,
+            16,
+            11,
+            10
+          ],
+          "note": "Navy and indigo are deliberately close; brown-gold seams help but do not guarantee separation in shadow. This is deliberate deep-blue double denim, not a matching suit. The outer is lighter than the raw-looking lower; both twill surfaces and several patch pockets can merge or feel busy. One flap cargo pocket per thigh and the large front patch pockets supply geometry; fibre, weight, stretch and actual personal fit are unknown. Shoes, accessories, model and background earn no points.",
+          "version": "valet-fashion-v24-indigo-cargo-denim",
+          "reviewed": "2026-12-22",
+          "reviewer": "Copilot / gpt-6.1-sol",
+          "evidence": "Individual metadata-led editorial judgments against six supplied commercial views. Dark indigo, gold-brown double stitching, two large hip patch pockets, one flap cargo pocket per thigh and two back patches. Pictured relaxed-wide straight legs/open hems, not measured personal fit; fibre, size and feel unknown. Exact existing owned tops/outers only, both standalone hems and supported layers. Reused photo bases retain original trousers/fabric/pocket geometry with visible warning; separate generated product is an approximation. No new personal stars/dedicated editorials; all held at curation rank0."
+        }
+      }
+    }
   }
 ];
