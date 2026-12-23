@@ -2,6 +2,55 @@
 
 **A small engineering book about a photographic wardrobe on a static foundation.**
 
+Final living S185 records qualifiedf20d363/Website51329101333 complete275-ID/
+deploy/public/1041-image/zero-copy-custody success. Workstream114 DONE; upcoming
+docs-only publication remains uncommitted and is not another qualified app
+source. Frozen186-page book/461-page181-scene journal keep original hashes/
+cutoffs; no rerender. Earlier pending paragraphs below retain their cutoffs.
+
+The later **23 December15:39IST owner correction** is now maintained in living
+chapter5/S174: six existing Pleated Joggers need visibly raised sewn front-leg
+pintucks, with much darker olive/navy. It teaches construction-before-colour
+and stable private identity without claiming the isolated candidate is already
+qualified or published. The earlier180-page PDF remains unchanged. See the
+[bounded correction record](../PLEATED-JOGGERS.md).
+
+That later bounded milestone now arrives in S175-S180: clarified long folds/
+hidden model cords, rejected photographic/projection attempts, white-only
+metrics missing shadow ghosts, and the final13px repair's actual Edge7/7/all54
+audit with parent native visual review. New private edition production is
+authorized; broad local timeout failures remain failed and hosted Node22/
+deployment/public verification remain pending. The delivery issue stays open.
+
+The new private **v5-pintuck-correction-2** edition is now rendered and reviewed:
+186 pages/184 bookmarks,27 frozen source snapshots,126 offline HTML anchors,
+151 native internal annotations and all eight embedded figures. All-page
+contact overview and18 explicitly listed native pages have bounded visual
+review. See the separate [exact-byte review](REVIEW-20261223-PINTUCKS.md),
+including its40 existing nonportable source-file-link limitation and actual
+PDF/reader/manifest paths. Application sourcef65af8d is pushed; these documents
+remain unpublished. No old receipt or owner-acceptance boundary is relabelled.
+
+Later living S181 records the actual firstf65af8d/Website51323299172 deployment
+and275-ID report join, exact public bundles/59 assets, and actual-public registry
+admission of38 new/18 revised rasters. The public seven-case Edge journey and
+second registry/docs-source full gate remain pending. The frozen186-page PDF
+does not acquire this later row or a new cutoff.
+
+Living S182 then records the actual real-public Edge7/7 report and parent
+registry image tests6/6. Public/local54-PNG parity is being checked; registry/
+docs staging is ready while the second full source-bound gate/cleanup remain.
+
+Living S183 resolves that later54-PNG parity and first-source cleanup boundary:
+all1041 canonical root rasters absent,24 nested indexes/948 root-dist hashes
+protected, actual local302/pinned200/hash/CORS proof verified. The second
+registry/docs-source full gate/public follow-up still remains; no PDF rerender.
+
+Living S184 records registry-onlyf20d363/Website51329101333 in progress and
+explicitly confirmed compatibility/1,074-entry authored-review outcomes.
+The16 docs/tracking files remain unstaged until that deployment ends; the
+parent's final docs-only publication follows separately.
+
 Current source checkpoint: **67 owned garments, ten Styles families and ten named
 Cosplay cards**, 23 December 2026. Chapter1/S170 separates the seven-piece origin
 and historical Kakashi56/1593 checkpoint from current totals. Chapter5 follows

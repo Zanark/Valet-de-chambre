@@ -5,7 +5,118 @@ It preserves the actual brief, attempts, failures, decisions and limits as a
 readable project story for later video-script research.
 
 Canonical editable input: [manuscript.json](manuscript.json).
-The latest maintained slice is **v154-the-notebook-kept-its-memory**, with
+The latest **living-only v166-the-second-source-earned-its-own-ending** has186
+scenes through the final supplied18:08:49.171IST handoff. Qualifiedf20d363/
+Website51329101333 passes all10 jobs/275 exact identities/eight shards/deploy
+12:34:18Z/20s, actual public bundles59assets1041images and registry-array
+parity. Admittedf65pin remains/finalf20proof separate avoids self-reference;
+final cleanup0files0bytes and protected custody pass. Workstream114 DONE;
+managed issue113/Project22 closure is verified separately.16 docs/tracking
+files remain uncommitted for upcoming parent docs-only publication, not another
+qualified app source. All185 predecessors/frozen181-scene PDF stay unchanged.
+
+The preceding **living-only v165-the-pictures-can-leave-the-disk** has185 scenes
+through17:43:03.9269457IST. Parent54 public PNGs match reviewed local54 exactly;
+cleanup1097files/269547441bytes is complete,1041 root canonical rasters are
+independently absent and24 nested indexes/948 root-dist hashes remain protected.
+Actual six local302/three pinned200/hash/CORS bodies pass;185 changed-private
+copies retained and temporary5182 listener stopped. Compatibility/1074 authored
+review outcomes are explicitly confirmed. Registry-onlyf20d363/Website51329101333
+is independently in progress;16 docs/tracking files stay unstaged until deploy
+ends/final docs-only publication, issue113 open. All184 predecessors/frozen
+181-scene PDF remain unchanged; no new visual review or rerender.
+
+The preceding **living-only v164-the-public-journey-takes-its-turn** has184 scenes
+through17:38:20.4210106IST. Actual public Edge7/7 passes189.673438seconds,
+without skips/unexpected/flakes/errors; parent records all54 canvases/private/
+Saved/reload/Compare/exports/mobile/injected failures and registry image tests6/6.
+Exact public/local54-PNG parity is still being checked; registry/docs staging
+is ready, second complete Website gate/cleanup remain and issue113 stays open.
+All183 predecessors and frozen181-scene PDF remain unchanged.
+
+The preceding **living-only v163-the-first-gate-is-not-the-last** has183 scenes
+through17:33:43.3378123IST. First exactf65af8d/Website51323299172 deploys at
+11:59:38Z; parent report join275/275 once and actual public JS/CSS/59-asset
+proof pass. Actual-public registry admits38new/18revised rasters,1041 images/
+259588551bytes. The public seven-case Edge journey is still running; second
+registry/docs-source complete gate/final public-custody checks remain and
+issue113 stays open. All182 predecessors are retained without PDF rerender.
+
+The preceding **living-only v162-the-book-stops-before-the-release** has182
+scenes through17:24:12.7728418IST. It records the actual new edition reviews,
+later pushed appf65af8d and parent-reported Website51323299172 build/full
+domain pass/eight browser shards running. First actual deployment,18 revised+
+38 new actual-public raster registry admission and second metadata/docs-source
+full Website gate remain. All181 predecessors stay exact; this new scene is
+not inserted into a rebuilt or relabelled PDF. The shared Mesh blocker remains.
+
+The latest **frozen narrative** is **v161-the-shadow-had-to-go**, with
+**181 scenes**, through the17:07:37.4288645IST final-evidence recording checkpoint.
+It preserves the white-only metric's missed cord-shadow ghosts and the final13px
+repair's actual Edge7/7/all54 audit plus bounded parent visual review. Python2
+and jogger domains11 pass separately; broad local timeout failures stay failed.
+Exact hosted Node22 qualification/deployment/public verification remain pending,
+with issue113 open. All179 earlier scenes/source/coverage rows remain unchanged.
+New private document production is now authorized, not an owner appearance
+acceptance or pose-uniqueness claim.
+
+The new private **v161-pintuck-correction-2** PDF is now rendered and reviewed:
+461 pages/181 scenes/142 provenance sources, complete native audit, all-page
+contact overview and16 explicitly listed native pages including the actual
+figure on page452. The separate [exact-byte review](REVIEW-20261223-PINTUCKS.md)
+gives full PDF/manuscript/manifest paths, actual hash and limits. It freezes the
+17:07 narrative, not the later pushed application sourcef65af8d or an inferred
+deployment. The earlier443-page edition/receipt remain unchanged.
+
+The preceding maintained slice is **v159-a-build-is-not-the-suite**, with
+**179 scenes**, through23December16:44:07.502IST. Final producer/score edits,
+two actual-asset checks and54 offline contrast samples are parent-reported
+milestones, not a complete qualification. Both builds pass but domains finish
+160/163 on changing unchanged5s export-test timeouts; serial111/112 also fails.
+No assertions fail or gates change. Shared competing CPU is observed, not proven
+causal or permission to interrupt peers. Scoped browsers/full hosted Node22
+gate remain; editions wait for actual browser evidence. All178 predecessors
+are unchanged.
+
+The preceding maintained slice is **v158-the-cords-belong-inside**, with
+**178 scenes**, through23December16:21:49.454IST. The owner additionally wants
+hidden waist cords in ALL six-colour Pleated Joggers model previews/style
+thumbnail, including tucked/untucked/layered routes; garment-only product
+references retain drawstring construction. A new original-clean-photo master
+is being made for both long front folds and hidden cords; the current candidate
+is not yet regenerated/qualified. Three prior domain failures are5000ms
+timeouts, not assertions; gates unchanged. All177 preceding scenes remain
+unchanged. No new rendering or qualification claim.
+
+The preceding maintained slice is **v157-the-fold-has-to-follow**, with
+**177 scenes**, through23December16:17:34.658IST. The owner now requires a long
+trouser-like fold/drape from the sewn pintuck, retaining jogger waist/open hems.
+Broader photographic cloth replacement is rejected for floor/crotch contamination;
+bounded seam strips/original-mask intersection reportedly remove those artifacts.
+The earlier build passes, but domains finish160pass/three failures; browsers do
+not run. The failure receipt predates the stop request: not an interruption or
+green qualification. All176 preceding scenes remain unchanged. Revised successful
+assets/tests, exact diagnostics and new rendering remain pending.
+
+The preceding maintained slice is **v156-cloth-instead-of-lines**, with
+**176 scenes**, through23December16:04:31.329IST. The parent's production
+update records a1086x1448 product master/all18 derivative and seam-crop review,
+darker approximate navy/olive, two rejected ridge-projection prototypes and
+an inspected edit of one existing reusable photograph. Nine-mask integration,
+final hashes, assessments and qualification remain pending. This is generic
+template construction repair, not new exact-outfit editorial production.
+All175 preceding scenes remain unchanged; no new PDF is claimed.
+
+The preceding maintained slice is **v155-a-seam-is-not-a-shadow**, with
+**175 scenes**, through23December15:48:09.800IST. The newest scene preserves the
+owner's15:39:46.138IST report of missing sewn front-leg pintucks on six existing
+joggers and much darker olive/navy, plus later reviewed-change main publication
+authority. Correction, explicit scoped assessments, qualification and delivery
+remain in progress; no future success is narrated. All174 earlier scenes and
+their source/coverage rows remain unchanged. A new private edition waits for the
+actual asset/test/evidence milestone; the earlier443-page PDF remains frozen.
+
+The preceding maintained slice is **v154-the-notebook-kept-its-memory**, with
 **174 scenes**. Its closing scene records both successful source-bound
 publications, the strict journal-production recovery, exact final public/image
 custody and the remaining shared-context publication boundary. All173 preceding

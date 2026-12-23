@@ -1,15 +1,38 @@
 # Inside the wardrobe
 
+**Final corrected application:** `f20d363` / Website51329101333 completes all
+275 exact browser identities/eight shards/deployment and actual public bundle/
+59-asset/1041-image verification. Final custody/zero-copy cleanup passes.
+Workstream114 is DONE; final docs-only publication remains separate and
+uncommitted. [Current release](CURRENT-RELEASE.md) gives exact receipts and
+distinguishes frozen PDF cutoffs from later living closeout.
+
 The [engineering book](book/README.md) teaches the product and implementation.
 The [development journal](journal/README.md) tells the separate chronological story.
 The delivered application has **67 owned garments, ten Styles
-families and ten named Cosplay cards**. Final source `f4a3880` /
-Website51248683214 passes build/all275 exact browser identities/eight shards
-and deployment, followed by actual public checks. The
+families and ten named Cosplay cards**. The first corrected Pleated Joggers
+source `f65af8d` / Website51323299172 passes build/all275 exact browser identities/
+eight shards and deploys at11:59:38Z. Both actual public bundles and59 changed
+assets agree with source, with three explicit JSON newline allowances. The
 [release record](CURRENT-RELEASE.md) retains the earlier `ca7f087` rerun and
 each historical count at its own cutoff. Existing
 editorials, photographic recolouring previews and garment boards remain
 separate kinds of coverage.
+
+The later [Pleated Joggers correction](PLEATED-JOGGERS.md) is **in progress**:
+the owner reports missing sewn front-leg pintucks on the six existing pieces
+and asks for much darker olive/navy. Reviewed changes are authorized for main
+publication, but corrected-asset inspection, qualification and actual delivery
+remain separate. Final scoped Edge7/7/all54 audit and parent visual review now
+support new private [186-page book](book/REVIEW-20261223-PINTUCKS.md) and
+[461-page journal](journal/REVIEW-20261223-PINTUCKS.md) editions; broad local
+timeout failures remain explicit. Actual-public registry admission now records
+1,041 images; actual public Edge7/7 and exact54-PNG parity also pass. Cleanup
+is complete with all1,041 canonical rasters absent and protected indexes/dist
+unchanged. Second registry/docs-source complete Website gate/public follow-up
+remain pending: registry-onlyf20d363/Website51329101333 is now in progress,
+with final docs-only publication held until deployment ends. No new inventory or dedicated
+outfit editorials are authorized.
 
 [Published image storage](PUBLISHED-IMAGES.md) explains verified remote-backed
 localhost, reversible working-image eviction, protected runtime/private-source

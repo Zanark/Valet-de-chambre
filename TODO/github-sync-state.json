@@ -777,6 +777,13 @@
       "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhUJbJw",
       "bodyHash": "0e9eec062cb8625188814eb72a238681f55956ebb791ba3a6d3340efebe19a28",
       "status": "Done"
+    },
+    "114_PLEATED_PINTUCK_CORRECTION.todo": {
+      "issue": "https://github.com/Zanark/Valet-de-chambre/issues/113",
+      "number": 113,
+      "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhUQWmg",
+      "bodyHash": "640cc108a92bef9484e65e8c09a40a3070708bd6df947eafcff3914470b90544",
+      "status": "Done"
     }
   },
   "project": {

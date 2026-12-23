@@ -9,6 +9,214 @@ or mistaking a green local build for a public website.
 
 ## One artifact, independent browser runners
 
+### A named construction must survive its photograph
+
+The next owner correction exposes a different limit of a green delivery gate.
+At15:39:46.138IST on23December, the owner reports that all six existing Pleated
+Joggers lack defining sewn vertical front-leg pintucks, and asks for much darker
+olive/navy. Their baseline metadata says "pintuck / crease detailing". That
+ambiguity does not make an ordinary pressed crease an adequate replacement
+for a raised sewn ridge. Source names and successful image decoding can agree
+while the pictured construction is wrong. [S174]
+
+**Worked example:** start with the existing navy identity. Recolouring the same
+smooth product master to a darker navy changes its palette but cannot add the
+missing sewn structure. First obtain and inspect a garment-only photographic
+master with readable raised ridges down both front legs. Only then derive
+the six existing colour products. For existing model previews, keep the
+photographs and correct only masked garment regions; unmasked-pixel equality
+protects the face, hands and setting, but does not prove that the new garment
+ridge looks sewn. The picture still needs bounded clothing/anatomy/framing/shoe
+review, without restarting paused pose-uniqueness checks. [S174]
+
+**Changed-condition retry:** a corrected dark olive preview has the right
+construction, but its palette now has less separation from one top. Keep its
+garment ID and the owner's stored personal rating. Review any affected authored
+fashion judgment explicitly for that exact combination rather than applying a
+hex-distance penalty or copying one score across the family. Neither changing
+an image nor publishing reviewed source authorizes a new outfit editorial.
+The candidate's asset checks, application qualification, new document editions
+and actual main/public delivery remain pending at this source cutoff. [S174]
+
+The later production report tests that distinction in the actual pictures.
+A native1086x1448 product master and all18 derivatives receive bounded review,
+including native seam crops; candidate navy/olive become `#141b2c`/`#2e3425`.
+But projecting a sampled product ridge onto the old model pixels fails twice:
+first it creates over-contrasted black lower-leg lines, then it wanders and
+wiggles unlike sewing. Preserving the photograph is necessary, but drawing a
+convincing fabric feature is not established by that preservation. Both
+prototypes remain rejected. [S175]
+
+The replacement edits one existing reusable grey-jogger photograph, retaining
+its pose and composition. The parent reports that the native edit now looks
+like continuous same-fabric sewn ridges. Compositing its corrected photographic
+cloth through the nine existing bottom masks, restoring every unmasked original
+pixel, remains the integration boundary awaiting hashes and qualification.
+This is generic template construction repair, not thousands of new exact-outfit
+editorials or new personal ratings. The production finding advances the
+explanation without borrowing a successful test or publication outcome. [S175]
+
+The owner then sharpens the appearance requirement: the joggers should crease
+like trousers from that pleat. Keep the jogger waist and open hems, but inspect
+whether the sewn line creates a long front fold/drape rather than remaining
+a flat stitch mark. That later requirement reopens production; earlier seam
+review cannot silently become approval of a newly specified fold. [S176]
+
+The broader cloth composite also teaches a second isolation boundary. The old
+bottom masks are approximate, so source floor/crotch pixels can contaminate
+regions that are technically inside the mask. Equality outside the mask cannot
+detect that mistake. The parent reports removing those artifacts by limiting
+the source to photographic front-seam strips and intersecting their footprint
+with the original bottom masks. Both the replacement material and the target
+region need a meaningful boundary. This bounded artifact correction still
+does not prove the revised drape. [S176]
+
+Preserve the actual test result while production changes: the earlier build
+passes, the domain stage finishes163 tests with160 passes and three failures,
+and browser stages do not run. A stop request arrives after the failure receipt.
+Calling that command interrupted would erase evidence just as calling it
+green would. Failure diagnosis and a successful new revised-asset qualification
+remain pending; document rendering waits for that milestone. [S176]
+
+The next clarification adds a presentation choice without changing the product.
+The owner wants waist cords hidden inside the waistband in every model preview
+and style thumbnail, across six colours and all tucked/untucked/layered routes.
+Garment-only products still show their confirmed drawstring construction.
+Concealment is how the owner intends to wear the existing joggers, not removal
+of a construction detail or evidence that an outfit was actually worn. [S177]
+
+A new master is now being made from the original clean model photograph for
+both the long front fold and hidden cords. The current candidate has not yet
+been regenerated or qualified for those latest requirements; do not reuse
+the narrower seam-strip success as a broader compliance claim. The three
+domain failures are now identified as5000ms timeouts, not failed assertions.
+Keep those gates unchanged while investigating the cause and qualifying the
+revised source. Earlier uncertainty is resolved only to that failure class,
+not into an invented root cause or green release. [S177]
+
+The final producer report supplies stronger, narrower checks: two Python tests
+against actual assets pass, preserving pixels outside the bounded repair,
+concealing former white cords and darkening olive/navy versus rejected swatches.
+Across54 offline samples, minimum seam contrast5.8596 clears the unchanged4.8
+gate. The reported score edits retain1,074 reviews/tuple identities at3,235,888
+bytes,42.49% smaller than the earlier verbose file. Neither file size nor a
+contrast threshold substitutes for complete route behavior or a subjective
+drape review. [S178]
+
+Two full local qualification attempts each build but finish domains160/163.
+Different pre-existing export tests exceed the same five-second gate; a serial
+diagnostic finishes111/112 with a different failing test again. Do not combine
+their passing subsets into one successful suite. No assertions fail and no
+timeouts change. A three-second sample observes competing unowned Node/Copilot
+CPU work, but does not establish a root cause or authorize stopping it. Scoped
+real-browser qualification is next; the complete hosted Node22 suite remains
+the deployment gate. New book/journal editions wait for actual browser evidence,
+not the producer's completion statement alone. [S178]
+
+Actual browser evidence then supplies seven passing six-colour cases and a
+separate two-case environment/tools pass. All54 canvases clear the unchanged
+contrast threshold and the checked outside-repair/white-core predicates. Yet
+native visual review finds faint drawstring shadow ghosts. The white-only
+metric answered whether bright cord cores survived, not whether the darker
+cord shape was still visible. A passing proxy must keep its narrower name
+when a human-visible counterexample appears. [S179]
+
+The repair grows from5px to13px dilation, with nine source crops reported clean
+and a new shadow-neighbourhood regression. Those are new source bytes; the
+earlier seven-case pass cannot qualify them. The updated54-browser rerun and
+final visual review remain pending before document production. Preserve the
+broader inventory attempt's five passes,120-second existing full-board-decode
+timeout and12 unrun tests, plus the missing JSON import attribute corrected
+before the scoped pass. None of these separate receipts means every local
+test is green, and no pose audit is resumed. [S179]
+
+The final13px revision earns its own seven-case Edge pass, all54 actual
+canvases and parent review of the54-view and native-fold contacts. No dangling
+cords or ghost loops remain in that bounded review; long sewn front folds and
+dark olive/navy are visible. Actual audit values are minimum contrast5.8596,
+zero outside-runtime/repair changes and zero white cords. Two Python asset
+tests and eleven jogger domains pass separately. Keep the visual finding
+beside the metric that previously missed it; neither alone should inherit the
+other's authority. [S180]
+
+This is the documentation-production milestone, not an invented complete local
+suite. The broad timeout attempts remain failures. The owner directs deployment
+first, so the parent publishes reviewed source for the complete hosted Node22
+gate rather than weakening a local deadline or interrupting other users'
+processes. New private book/journal editions may freeze this bounded account,
+but issue113 remains open until actual deployment. Their PDF reviews will be
+separate from hosted qualification, public-byte readback, owner appearance
+acceptance and the still-paused pose-uniqueness exercise. [S180]
+
+The later result earns a release statement of its own. Exact sourcef65af8d/
+Website51323299172 completes build, all eight browser shards and source-guarded
+deployment at11:59:38Z. The parent joins all275 executed identities once; actual
+public HTML selects both qualified bundles and all59 changed assets agree,
+with three explicit JSON newline allowances. Actual-public image verification
+then admits38 new and18 revised rasters into a1,041-image local registry.
+That metadata and the new documentation are another source checkpoint, not
+proof that a second source has already passed. Keep issue113 open through its
+unchanged complete Website gate and final public/custody follow-up. At this
+recording checkpoint the seven-case actual-public browser journey is still
+running. The new PDF editions retain their earlier cutoffs; this follow-up is
+living prose, not a retroactive PDF release receipt. [S181]
+
+The real-public browser journey then supplies its own seven-case pass rather
+than borrowing hosted success: no skipped, unexpected or flaky cases and no
+report errors. The parent records54 canvases and private/Saved/reload/Compare/
+export/mobile/visible-failure coverage, with six registry image tests also
+passing. Exact parity against the54 locally reviewed PNGs is still being
+checked. Registry/docs staging can now proceed as a new checkpoint; the
+unchanged second source-bound Website gate and cleanup still precede closing
+issue113. This is another living-only evidence layer, not a new PDF or human
+appearance acceptance. [S182]
+
+The next checkpoint resolves parity and storage independently: the parent
+confirms all54 public PNGs byte-identical to the reviewed local outputs, then
+cleans only the reviewed disposable copies. All1,041 root canonical rasters
+are absent;24 nested indexes and948 protected root-dist hashes remain unchanged.
+Actual localhost redirects are followed through pinned real200/hash/CORS
+responses, rather than treating a localhost URL as proof of remote custody.
+No new visual approval follows from equality, and no permission to delete
+private or nested source follows from successful cleanup. The remaining
+registry/docs checkpoint still needs its own unchanged complete Website gate
+and public follow-up before issue113 closes. [S183]
+
+The parent separates the expensive next gate from document timing by publishing
+only the verified image registry asf20d363. Exact Website51329101333 is now
+running with unchanged app/test/public/workflow/dependency inputs; the16
+documentation/tracking files remain unstaged until that deployment ends.
+First-source success is not a second-source result. The same handoff explicitly
+confirms preserved identity/photo-override/export compatibility and the scoped
+1,074-entry authored review:317 earlier point tuples changed, later cord repair
+and compaction zero. Completing those checks does not grant this documentation
+author new scoring or editorial authority. [S184]
+
+The second gate now earns its own complete result: exactf20d363 executes all
+275 identities once across eight successful shards and deploys at12:34:18Z.
+Actual public bundles/59 assets and all1,041 registered images verify; the
+final registry images array equals committed metadata. Keep the admittedf65
+pin and save finalf20 proof separately rather than creating an endless
+self-referencing metadata commit. A final zero-copy cleanup and preserved
+index/dist/absence checks close custody. The upcoming16-file docs-only
+publication is not a new qualified app source, and the frozen PDFs do not gain
+this later outcome retroactively. Complete the managed tracking closure from
+real evidence, preserving failed local attempts and human-acceptance limits.
+[S185]
+
+<a id="ch05-q-pintuck"></a>
+**CH05-Q-PINTUCK.** A darker product decodes correctly and every unmasked model pixel
+matches. Does that establish the owner's sewn-pintuck correction?
+[Attempt this before reading the explanation.](#ch05-a-pintuck)
+
+<a id="ch05-a-pintuck"></a>
+**CH05-A-PINTUCK.** No. Those checks establish image availability and mask containment,
+not the required raised sewn fabric feature inside the mask. Inspect the
+corrected construction and the actual dark palette, then qualify identity,
+private overrides, exports and runtime separately. Preserve prior frozen
+document bytes until a separately rendered/reviewed edition exists.
+[Return to CH05-Q-PINTUCK.](#ch05-q-pintuck)
+
 ### A delivered application is not the next documentation release
 
 At the 23 December checkpoint, repository HEAD is `4cd9daf`, while the delivered

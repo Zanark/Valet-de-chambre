@@ -1,8 +1,149 @@
 # Current release and historical README qualification
 
+## Final qualified application: second gate and custody complete
+
+The final qualified application source is
+`f20d363ac9f144a0fe35fa3d52b1dc20c60eb999` /
+[Website51329101333](https://github.com/Zanark/Valet-de-chambre/actions/runs/51329101333).
+Independent run readback verifies all ten jobs successful, including eight
+browser shards and deploy158585803559,12:33:58Z–12:34:18Z/20seconds.
+The actual qualification receipt independently verifies275 discovered/executed
+identities exactly once, shards35/35/35/34/34/34/34/34, zero skips, retries,
+unexpected failures or flakes. The parent confirms no report errors.
+
+The independently read final public receipt verifies both exact qualified
+bundles and59 changed assets:56 exact/three JSON newline-only. Final actual
+public verification records1,041 images/259,588,551bytes; its images array is
+exactly equal to the committed registry. The admittedf65af8d pin is deliberately
+retained in committed metadata, with the finalf20d363 verification saved
+privately, avoiding a self-reference commit loop. There is no registry diff.
+
+Final plan/prune removes **zero files/zero bytes**. All1,041 root canonical
+rasters remain physically absent; protected24 nested Git indexes and948
+root-dist hashes remain unchanged. The parent reruns the custody check after
+the second deployment; previous six actual local redirects/three pinned
+200/hash/CORS responses remain valid. Earlier real-public Edge7/7 and54-PNG
+byte parity remain first-source checks on unchanged application inputs, not
+newly rerun tests or a new visual acceptance.
+
+Exact private receipts:
+- `.local/look-preview-refinement/actions-f20d363-browser/qualification.json`,
+  SHA256 `10fedfa7ee93a69b86e95e23666181901e72be36468d871e61ad826f5a29e6d3`.
+- `.local/pleated-pintuck-correction/public-verification-f20d363.json`,
+  SHA256 `6fd4d408b7ad2ab0a8db600098bfa08e3a8acef2e8b45f05b49dd91cc6644feb`.
+- `.local/pleated-pintuck-correction/registry-final-public-f20d363.json`,
+  SHA256 `f2378a48070a6863624ba6ad2ad6d1916b61fa84e0c58b0204b25e4b84b6b2ff`.
+- `.local/published-images/cleanup-1798029508338.json`,
+  SHA256 `2582625affd9321cf62c8eef7206a2f38d4ff33bda84269ac3e43af8e8922f99`.
+
+Workstream114 is complete. Verified Zanark synchronization and independent
+GraphQL readback confirm issue113 **CLOSED at12:58:17Z**, Project22 actual
+Status **Done**, final managed body and local backlink. The interrupted earlier
+closure attempt was inspected before retrying; it had left the issue open.
+These16 documentation/tracking
+files remain uncommitted for the parent's upcoming docs-only publication;
+they are not a new qualified application source. The186-page book and
+461-page/181-scene journal remain frozen at their original hashes/cutoffs.
+Later living sources preserve both successful gates and earlier local failures.
+No owner appearance acceptance, resumed pose audit or shared Mesh publication
+is inferred. The following sections preserve their historical pending states.
+
+## 23 December: registry-only second gate in progress
+
+The parent commits only verified `scripts/published-images.json` and atomically
+pushes `f20d363ac9f144a0fe35fa3d52b1dc20c60eb999` with verified Zanark identity
+and required trailers. Exact
+[Website51329101333](https://github.com/Zanark/Valet-de-chambre/actions/runs/51329101333)
+is independently discovered **in progress** at17:43:03.9269457IST.
+Application, tests, public assets, workflow and dependency inputs are unchanged
+from the first deployedf65af8d source. Successful first-source evidence below
+does not pre-qualify this second complete gate.
+
+The16 documentation/tracking files remain unstaged/uncommitted until this
+deployment ends; the parent will then publish the final docs-only checkpoint.
+Issue113 stays open. The parent explicitly confirms exact identity/photo-
+override/export compatibility and the scoped1,074-entry authored score review:
+317 earlier point tuples changed; later cord repair/compaction changes zero
+point tuples. Those proven workstream tasks are done, not heuristic scoring
+or new personal-rating/editorial authority.
+
+## 23 December: first pintuck-correction deployment and public-byte proof
+
+The first corrected application source is
+`f65af8d4c71bcb1f83f277fb1f3cee1653e74034` /
+[Website51323299172](https://github.com/Zanark/Valet-de-chambre/actions/runs/51323299172).
+Independent run readback verifies all ten jobs successful: build, eight browser
+shards and source-guarded deployment. Deploy job158563275325 runs23 seconds,
+from11:59:15Z to **11:59:38Z**. This is an actual first deployment, not merely
+a successful build or an in-progress trigger.
+
+The parent completes the retained-report identity join: **275/275 once**,
+shards35/35/35/34/34/34/34/34, with zero omissions, duplicates, skips, retries,
+flakes or errors. That report audit is distinct from the successful job states.
+
+Actual public proof recorded12:01:05.308376Z selects the exact hosted/local-build
+`index-DYAMxKXt.js` and `index-CZaXSUHr.css`; both bundle bytes agree. All59
+changed public assets match Git:56 byte-exact and three JSON files under the
+explicit newline-only allowance. The independently read private receipt is
+`.local/pleated-pintuck-correction/public-verification.json`, SHA256
+`cae28b8d3f0ea754fbfe646b9751e8ac83a20b21ac13cf1b08226b7838f77af9`.
+Public HTML SHA256 is
+`005fe0c6c48067220950aa3bbd1fee0b3150c51f7fd6079a07d8aeeecdd05de2`;
+JS SHA256 is
+`2d69af9aed51b964a2d07fc77e13622f27c438591c8a9dc4484e21a39791d8af`;
+CSS SHA256 is
+`9907fff683c69077e60fb8c3f49cecef532d00e3767bd220266470203a891f7b`.
+
+The parent runs `npm run images:verify -- f65af8d4c71bcb1f83f277fb1f3cee1653e74034`
+against actual public images:1,041 rasters/259,588,551 bytes. The local
+`scripts/published-images.json` now records that source and12:02:40.021Z
+verification, admitting38 new and18 revised rasters. This registry/documentation
+checkpoint is not yet a second published source. The final real-public
+seven-case Edge journey is still running at the17:33:43.3378123IST recording
+checkpoint; its outcome must not be inferred from local or hosted passes.
+
+The later17:38:20.4210106IST recording checkpoint independently reads the real
+**public Edge7/7 pass**:189.673438seconds, no skips, unexpected failures,
+flakes or report errors. The parent records all54 canvases/nine routes/six
+colours, private ratings/Saved/reload/Compare/both exports, mobile and injected
+missing-product/storage failures. Receipt
+`.local/pleated-pintuck-correction/browser-public.json` has SHA256
+`7e17d06e16d8d92cb237a0d6c35694935866a4d76744a804b17264fac822f138`.
+The parent also reports all six registry image tests passing. Comparison of
+54 public PNGs with the locally reviewed final remains in progress; it is not
+silently inferred from the successful journey.
+
+At the later17:41:46.0995105IST recording checkpoint, the parent confirms all
+**54 public PNGs byte-identical** to the locally reviewed final54. This is
+parity with an existing bounded review, not another visual review or acceptance.
+The reviewed cleanup removes1,097 files/269,547,441bytes:56 newly admitted root
+copies and1,041 untracked candidate/dist mirrors. All1,041 root canonical
+rasters are physically absent afterward. The parent retains185 changed/private
+copies and leaves nested source/public untouched.
+
+Independent receipt comparison confirms all24 nested Git index hashes and
+948 protected root-dist file hashes unchanged. The actual redirect receipt
+confirms six root/Pages-prefixed localhost routes return302 and three pinned
+remote bodies return real200 with matching hashes and anonymous CORS`*`.
+The parent uses isolated5182 and stops its temporary listener. Receipts:
+`.local/pleated-pintuck-correction/redirect-proof.json`,
+`cleanup-protected-before.json`, `cleanup-protected-after.json`, and producer
+cleanup receipt `cleanup-1798027777816.json`. Cleanup is complete at this
+checkpoint; it is not permission to restore or prune unrelated/private sources.
+
+Workstream114/issue113 remain **In Progress/Open** through the registry-only
+second complete Website gate, its public follow-up and final docs-only
+publication after that deployment.
+First-source public parity and cleanup are complete, not pending substitutes
+for that second source-bound qualification. The new private186-page book and461-page/181-scene
+journal retain their original bytes, reviews and17:07 narrative cutoff.
+Post-freeze release facts stay in living prose/journal, not relabelled PDFs.
+Broad local timeout failures remain history; no all-local integration pass,
+owner appearance acceptance or pose-uniqueness verification is claimed.
+
 ## 23 December: journal follow-up and final public qualification
 
-The final application-qualified source is
+At this earlier historical cutoff, the final application-qualified source is
 `f4a38806edc1ecdbc34a2855be0ced93e03c2503` /
 [Website51248683214](https://github.com/Zanark/Valet-de-chambre/actions/runs/51248683214).
 Build and all275 exact browser identities across eight shards pass without
