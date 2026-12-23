@@ -2,11 +2,12 @@
 
 The [engineering book](book/README.md) teaches the product and implementation.
 The [development journal](journal/README.md) tells the separate chronological story.
-The delivered application checkpoint is **67 owned garments, ten Styles
-families and ten named Cosplay cards**, at application `ca7f087` / successful
-Website51234832342 after one unchanged-source failed-job rerun. Repository HEAD
-at the new request is `4cd9daf`. The [release record](CURRENT-RELEASE.md) and
-its older counts must be read with their own cutoffs. Existing
+The delivered application has **67 owned garments, ten Styles
+families and ten named Cosplay cards**. Final source `f4a3880` /
+Website51248683214 passes build/all275 exact browser identities/eight shards
+and deployment, followed by actual public checks. The
+[release record](CURRENT-RELEASE.md) retains the earlier `ca7f087` rerun and
+each historical count at its own cutoff. Existing
 editorials, photographic recolouring previews and garment boards remain
 separate kinds of coverage.
 
@@ -22,8 +23,8 @@ Build and all275 exact browser identities across eight shards pass without
 skips, retries or flakes; deployment succeeds. Actual public HTML selects the
 qualified bundles and95 changed assets agree with source. Fifteen public
 GitHub-main README/capture/render/review/image files also match committed bytes.
-The [release record](CURRENT-RELEASE.md) separates this result from the next
-journal-tooling publication. The dark image-only
+The [release record](CURRENT-RELEASE.md) separates this first result from the
+subsequently qualified journal-tooling publication. The dark image-only
 README refresh now has five versioned `20261223` pages, using existing exact
 Webline webshooters, Omnitrix, navy shacket, light-blue hoodie and skateboarder
 artwork plus six actual-public Edge captures of67 garments/ten Styles.

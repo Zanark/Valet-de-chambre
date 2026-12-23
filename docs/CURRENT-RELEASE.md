@@ -1,5 +1,31 @@
 # Current release and historical README qualification
 
+## 23 December: journal follow-up and final public qualification
+
+The final application-qualified source is
+`f4a38806edc1ecdbc34a2855be0ced93e03c2503` /
+[Website51248683214](https://github.com/Zanark/Valet-de-chambre/actions/runs/51248683214).
+Build and all275 exact browser identities across eight shards pass without
+skips, retries or flakes; deployment completes at04:58:00Z. Independent report
+discovery/join and actual public bundle/95-asset comparisons pass again.
+Application/browser inputs and the15 previously verified README-related
+files are unchanged from the successful showcase below.
+
+Final10:31IST custody proves all1,003 registered canonical rasters physically
+absent, no tracked public deletion, the original5180 listener unchanged, and
+the charcoal route returning302 to the pinned GitHub source. Its actual
+200 response is144,774bytes with the registered SHA-256. No restoring root
+npm hook or owner-browser restart was used.
+
+The living journal now adds a174th closing scene after the frozen173-scene
+edition. The180-page book and443-page diary retain their exact production
+cutoffs and bytes; later publication records do not rewrite them. The ten
+Python production regressions are local; hosted qualification is the website
+gate above. Final source-only documentation/tracking closeout changes no
+application, browser test, production artwork or deployment configuration.
+Owned context is updated; shared dashboard publication remains blocked by an
+unavailable read-only reference store, not silently reported as refreshed.
+
 ## 23 December: current wardrobe showcase delivered
 
 Source `57a769c7c483c27627a0ffef4f1c9eeedbfff19e` /
@@ -24,7 +50,7 @@ separate [book](book/REVIEW-20261223.md) and
 regressions qualify its strict repo-local production adapter, not a hosted
 Python test job. Its sources, exact seven-fraction timestamps and explicit
 limitations remain intact; shared skills and older editions are unchanged.
-Publication of this tooling follow-up is the next source-bound release gate.
+The later successful source-bound follow-up is recorded above.
 Local PDF review is not public PDF distribution or human acceptance.
 
 The following sections retain their original release cutoffs.

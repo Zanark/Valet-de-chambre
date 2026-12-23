@@ -58,6 +58,16 @@ local regressions; neither that local suite nor the PDF is relabelled as a
 hosted Python job or public document download. Preserve the frozen book's
 earlier cutoff while adding this later receipt to the living source. [S172]
 
+The tooling follow-up `f4a3880` has its own complete Website51248683214 gate:
+275 exact browser identities, eight successful shards and deployment at
+04:58:00Z, followed by actual public comparisons. No application/browser input
+changed, but that is a reason to compare identities, not to label a queued run
+successful. Final custody still finds1,003 canonical rasters absent and the
+original preview serving pinned remote charcoal bytes. Append the actual
+publication to the living journal only after freezing its production input;
+keep the earlier173-scene PDF unchanged when the source reaches174. A later
+receipt is not permission to rewrite an edition's evidence cutoff. [S173]
+
 **Worked retry:** suppose the application workflow is green, but the README
 still shows the old 42-piece Collection. The application receipt proves delivery
 of application bytes; it does not refresh the screenshot. Capture the current

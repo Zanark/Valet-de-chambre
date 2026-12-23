@@ -5,8 +5,14 @@ It preserves the actual brief, attempts, failures, decisions and limits as a
 readable project story for later video-script research.
 
 Canonical editable input: [manuscript.json](manuscript.json).
-The latest maintained slice is **v153-the-showcase-catches-up**, with **173 scenes**.
-It adds the actual five-page `20261223` README render and six fresh public Edge
+The latest maintained slice is **v154-the-notebook-kept-its-memory**, with
+**174 scenes**. Its closing scene records both successful source-bound
+publications, the strict journal-production recovery, exact final public/image
+custody and the remaining shared-context publication boundary. All173 preceding
+scenes and their source/coverage records remain unchanged.
+
+The frozen private edition remains the **173-scene** production input,
+**v153-the-showcase-catches-up**. It adds the actual five-page `20261223` README render and six fresh public Edge
 captures; the parent's reported visual scope is all-five contact/native1/5,
 after a corrected closing overlap. Publication and journal production were
 pending at that scene's original cutoff. The later production result is a

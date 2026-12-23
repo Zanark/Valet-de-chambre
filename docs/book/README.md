@@ -21,6 +21,10 @@ Website51244219407: all275 selected browser identities, successful deployment,
 actual public bundles/95 assets and15 exact public README-related files.
 The living source now includes that outcome; the frozen180-page book retains
 its earlier production cutoff rather than acquiring rewritten artifact bytes.
+S173 then closes the separately published journal tooling at `f4a3880` /
+Website51248683214: another exact275-case/eight-shard/deploy success, actual
+public checks and final1,003-image absence/pinned-redirect custody. The living
+journal adds its174th scene after freezing the173-scene private edition.
 
 A new **private 180-page candidate** now renders successfully without restoring
 the1,003 omitted application rasters. [Its exact-byte review receipt](REVIEW-20261223.md)
