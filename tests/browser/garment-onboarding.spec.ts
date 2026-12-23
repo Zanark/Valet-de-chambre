@@ -93,7 +93,7 @@ test('all owned default garment references have antialiased white contours and t
     images.map(image => (image as HTMLImageElement).src));
   expect(references).toHaveLength(wardrobeCounts.garments);
   for (const src of references) {
-    expect(src).toMatch(/\/editorial\/garments\/(?:outlined\/[a-z0-9-]+|revisions\/(?:(?:(?:beige|grey|brown)-cargo-joggers|(?:black|pink|green|light-blue)-oversized-hoodie)-clean-v2|pink-clay-sweatshirt-light-v3)-outlined)\.webp\?v=[a-f0-9]{12}$/);
+    expect(src).toMatch(/\/editorial\/garments\/(?:outlined\/[a-z0-9-]+|revisions\/(?:(?:(?:beige|grey|brown)-cargo-joggers|(?:black|pink|green|light-blue)-oversized-hoodie)-clean-v2|pink-clay-sweatshirt-light-v3|reddish-brown-carpenter-jeans-relaxed-v2)-outlined)\.webp\?v=[a-f0-9]{12}$/);
     const pixels = await page.evaluate(async path => {
       const image = new Image(); image.src = path; await image.decode();
       const canvas = document.createElement('canvas'); canvas.width = image.naturalWidth; canvas.height = image.naturalHeight;

@@ -19,6 +19,13 @@ All four scoped blue Edge tests now pass:103 reviewed desktop previews plus
 phone samples, exact pieces, private ratings/saves and exports, with unchanged
 pixel thresholds. Four Python cases pass, including the exposure regression.
 The failed run did not publish or deploy. A new request run is required.
+Retry51434058399 then passed build,174 domains, environment and all four
+blue golden journeys. Its later default-product guard rejected the intended
+new relaxed-v2 brown asset URL because the test still allowed only historical
+revisions. Four directly dependent URL expectations are corrected; every
+pixel, alpha, contour and board identity assertion remains. All ten inventory
+Edge guards now pass locally in2.3minutes. The second run also did not publish
+or deploy; the next exact-source Action remains required.
 The redundant queued Website51430088919 was cancelled rather than running a
 second older snapshot behind this publisher. Required onboarding guards and
 its single source-bound qualification are retained.
