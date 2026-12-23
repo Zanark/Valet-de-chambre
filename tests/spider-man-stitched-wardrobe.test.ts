@@ -9,29 +9,31 @@ import { fashionReview } from '../src/fashion-score';
 import { garmentImageName } from '../src/garment-art';
 import { editorialPath, editorialRevision } from '../src/editorial-assets';
 import { initialLife, rateOutfit, validateLife } from '../src/life';
-import { outfitCatalogue } from '../src/outfit-catalogue';
+import { outfitCatalogue, outfitComposition } from '../src/outfit-catalogue';
 import { boardForOutfit } from '../src/outfit-boards';
-import { photoTemplateFor } from '../src/outfit-template';
+import { outfitTemplate, photoTemplateFor, photographicPreviewPending } from '../src/outfit-template';
 import { preferenceExport } from '../src/preferences-export';
 import { initialPreferences, loadPreferences } from '../src/storage';
 import { getGarment, hasOutfitArtwork, outfitCombinations, outfitGarmentIds, outfitKey, outfitMode, outfitTuck, outfitUsesReference, ownedCombinations, validOutfit, wardrobe } from '../src/wardrobe';
 
-describe('Spider-Man integrated stitched-sleeve Cosplay', () => {
+describe('Spider-Man integrated standalone full sleeve', () => {
   const looks = style.bottomIds.map(bottomId => ({ topId: style.garmentId, bottomId }));
-  it('admits exactly three genuine black or charcoal cargo bottoms, untucked, without ordinary layering leakage', () => {
+  const allLooks = looks.flatMap(look => [look, { ...look, tuck: 'tucked' as const }]);
+  it('admits both hems with exactly three genuine black or charcoal cargo bottoms, without ordinary layering leakage', () => {
     expect(style.bottomIds).toEqual(['black-cargos', 'deep-charcoal-cargos', 'black-cargo-joggers']);
     expect(wardrobe.filter(g => g.id === style.garmentId)).toHaveLength(1);
     expect(getGarment(style.garmentId)).toMatchObject({ category: 'top', model: 'stitched-top', size: null, neckline: 'crew' });
     expect(getGarment(style.garmentId).detail).toContain('permanently stitched');
-    expect(garmentCollectionType(getGarment(style.garmentId))).toBe('cosplay');
-    expect(outfitCombinations().filter(look => outfitGarmentIds(look).includes(style.garmentId))).toEqual(looks);
+    expect(garmentCollectionType(getGarment(style.garmentId))).toBe('oversized-full-sleeves');
+    expect(outfitCombinations().filter(look => outfitGarmentIds(look).includes(style.garmentId))).toEqual(allLooks);
     expect(ownedCombinations().filter(look => look.topId === style.garmentId)).toEqual(looks);
-    expect(garmentLooks(style.garmentId)).toEqual(looks);
+    expect(garmentLooks(style.garmentId)).toEqual(allLooks);
     expect(halfSleeveColours().some(g => g.id === style.garmentId)).toBe(false);
     for (const bottom of wardrobe.filter(g => g.category === 'bottom')) {
       const look = { topId: style.garmentId, bottomId: bottom.id };
       expect(validOutfit(look)).toBe(style.bottomIds.includes(bottom.id));
-      for (const invalid of [{ tuck: 'tucked' }, { layered: true }, { layered: false }, { shortSleeveColor: 'charcoal' }, { outerId: 'navy-corduroy-shacket' }]) {
+      expect(validOutfit({ ...look, tuck: 'tucked' })).toBe(style.bottomIds.includes(bottom.id));
+      for (const invalid of [{ layered: true }, { layered: false }, { shortSleeveColor: 'charcoal' }, { outerId: 'navy-corduroy-shacket' }]) {
         expect(validOutfit({ ...look, ...invalid })).toBe(false);
       }
     }
@@ -48,15 +50,17 @@ describe('Spider-Man integrated stitched-sleeve Cosplay', () => {
     }
   });
   it('joins complete exact boards, immutable red-sleeve templates, five-component v36 reviews and both exports', () => {
-    const family = fashionDirections.find(direction => direction.id === 'cosplay')!;
+    const family = fashionDirections.find(direction => direction.id === 'minimal')!;
     const variant = family.variants.find(item => item.id === style.id)!;
+    expect(fashionDirections.find(direction => direction.id === 'cosplay')!.variants.some(item => item.id === style.id)).toBe(false);
     const handoff = preferenceExport({ preferences: initialPreferences(), privateData: initialLife(), session: {}, storageWarnings: [] });
-    expect(handoff.outfitChoices.filter(choice => choice.outfit.topId === style.garmentId)).toHaveLength(3);
+    expect(handoff.outfitChoices.filter(choice => choice.outfit.topId === style.garmentId)).toHaveLength(6);
     const groups = outfitCatalogue().filter(group => group.variants.some(recipe => recipe.garmentIds.includes(style.garmentId)));
     expect(groups.map(group => group.key)).toEqual(looks.map(outfitKey));
+    expect(groups.flatMap(group => group.variants).every(recipe => outfitComposition(recipe) === 'long')).toBe(true);
     for (const look of looks) {
       const ids = [style.garmentId, look.bottomId];
-      expect(fashionOutfit(variant, false, 'charcoal', look.bottomId)).toEqual(look);
+      expect(fashionOutfit(variant, true, 'charcoal', look.bottomId)).toEqual(look);
       expect(matchCollection(ids)).toEqual(look);
       expect(hasOutfitArtwork(look)).toBe(false);
       const review = fashionReview(look);
@@ -84,6 +88,32 @@ describe('Spider-Man integrated stitched-sleeve Cosplay', () => {
     const bytes = readFileSync(new URL(`../public/${path}`, import.meta.url));
     expect(editorialRevision(garmentImageName(style.garmentId))).toBe(createHash('sha256').update(bytes).digest('hex').slice(0, 12));
   });
+  it('keeps new tucked keys, reviews and exports distinct without substituting an untucked or red-torso photograph', () => {
+    const variant = fashionDirections.find(direction => direction.id === 'minimal')!.variants.find(item => item.id === style.id)!;
+    for (const look of looks) {
+      const tucked = { ...look, tuck: 'tucked' as const };
+      expect(fashionOutfit(variant, false, 'charcoal', look.bottomId)).toEqual(tucked);
+      expect(outfitKey(tucked)).toBe(`${outfitKey(look)}--tucked`);
+      expect(outfitTuck(tucked)).toBe('tucked');
+      expect(matchCollection([style.garmentId, look.bottomId], tucked)).toEqual(tucked);
+      const review = fashionReview(tucked);
+      expect(review.edition).toBe('valet-fashion-v38-spider-man-stitched-tucked');
+      expect(review.basis).not.toContain('reassessment pending');
+      expect(review.scope).toContain('tucked assessment is metadata-led');
+      expect(review.scope).toContain('model photograph is unavailable');
+      expect(review.scope).not.toContain('bottom-only masked reusable photograph');
+      const recipe = boardForOutfit(tucked)!;
+      expect(photographicPreviewPending(recipe)).toBe(true);
+      expect(outfitTemplate(recipe)).toContain('Tucked model preview not available');
+      expect(outfitTemplate(recipe)).not.toContain('<canvas');
+      expect(() => photoTemplateFor(recipe)).toThrow();
+      const handoff = preferenceExport({ preferences: initialPreferences(), privateData: initialLife(), session: {}, storageWarnings: [] });
+      expect(handoff.outfitChoices.find(choice => choice.key === outfitKey(tucked))).toMatchObject({
+        artworkAvailable: false, personalRating: null, template: null,
+        fashionAssessment: { edition: 'valet-fashion-v38-spider-man-stitched-tucked' },
+      });
+    }
+  });
   it('round-trips separate exact ratings, Saved, plans and product overrides without inventing a red inner', () => {
     const life = initialLife();
     for (const [index, look] of looks.entries()) rateOutfit(life, look, index + 3);
@@ -96,6 +126,6 @@ describe('Spider-Man integrated stitched-sleeve Cosplay', () => {
     expect(restored.saved).toHaveLength(3);
     const handoff = preferenceExport({ preferences, privateData: life, session: {}, storageWarnings: [] }, true);
     expect(handoff.privateTools.photos[style.garmentId]).toBe(life.photos[style.garmentId]);
-    expect(handoff.outfitChoices.filter(choice => choice.outfit.topId === style.garmentId).map(choice => choice.personalRating)).toEqual([3, 4, 5]);
+    expect(handoff.outfitChoices.filter(choice => choice.outfit.topId === style.garmentId).map(choice => choice.personalRating)).toEqual([3, null, 4, null, 5, null]);
   });
 });

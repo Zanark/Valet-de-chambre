@@ -1,10 +1,10 @@
 import { expect, test, type Locator, type Page } from '@playwright/test';
-import { wardrobeCounts } from '../wardrobe-counts';
 import { readFile } from 'node:fs/promises';
 import { readFileSync } from 'node:fs';
 import { createServer } from 'node:http';
 import photoTemplates from '../../src/outfit-photo-templates.json' with { type: 'json' };
-import { outfitCoverImage } from '../../src/wardrobe';
+import { outfitCoverImage, outfitKey } from '../../src/wardrobe';
+import { garmentLooks } from '../../src/collection-builder';
 import { editorialPath } from '../../src/editorial-assets';
 import { boardCard, bounds, click, enter, select, setTheme } from './viewport-helpers';
 
@@ -69,28 +69,59 @@ test('published photographic editorials, bases and masks stay canvas-readable af
   }
 });
 
-test('garment exploration starts empty, populates The Pieces and cannot survive an empty selection', async ({ page }) => {
+test('garment exploration follows every listed piece, toggles keyboard focus and clears stale focus', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('valet-wardrobe-v1', JSON.stringify({
+    outfit: { topId: 'sand-tee', bottomId: 'black-cargos' }, saved: [], theme: 'dark',
+  })));
   await page.goto('./'); await enter(page);
   await page.locator('.panel-tabs [data-panel=preview]').click();
-  await expect(page.locator('#looks-garment')).toHaveValue('');
-  await expect(page.locator('[data-garment-look]')).toHaveCount(0);
+  const list = page.locator('#garment-looks-list');
+  const matches = async (ids: string[]) => expect.poll(() => list.locator('[data-garment-look]').evaluateAll(nodes =>
+    nodes.map(node => node.getAttribute('data-garment-look')).sort())).toEqual(garmentLooks(ids).map(outfitKey).sort());
+  await expect(page.getByRole('combobox', { name: 'Explore a garment' })).toHaveCount(0);
+  expect(await page.locator('.outfit-desk').evaluate(node => {
+    const css = getComputedStyle(node);
+    return [css.borderTopLeftRadius, css.borderTopRightRadius, css.borderBottomLeftRadius, css.borderBottomRightRadius];
+  })).toEqual(['0px', '0px', '0px', '0px']);
+  await matches(['sand-tee', 'black-cargos']);
+  const focus = page.locator('[data-browse-garment="sand-tee"]');
+  await focus.focus(); await page.keyboard.press('Enter');
+  await expect(focus).toHaveAttribute('aria-pressed', 'true');
+  await expect(focus).toBeFocused();
+  await matches(['sand-tee']);
+  await page.keyboard.press('Space');
+  await expect(focus).toHaveAttribute('aria-pressed', 'false');
+  await matches(['sand-tee', 'black-cargos']);
+  await page.locator('.panel-tabs [data-panel=wardrobe]').click();
+  await click(page, page.locator('[data-garment="charcoal-half-sleeve"]'));
+  await page.locator('.panel-tabs [data-panel=preview]').click();
+  await matches(['sand-tee', 'charcoal-half-sleeve', 'black-cargos']);
+  const layered = list.locator('[data-garment-look="sand-tee--black-cargos--charcoal"]');
+  await click(page, layered);
+  await expect(layered).toHaveAttribute('aria-pressed', 'true');
+  await page.locator('[data-browse-garment="black-cargos"]').click();
+  await matches(['black-cargos']);
+  await click(page, page.locator('[data-remove-piece="black-cargos"]'));
+  await expect(list).toHaveAttribute('data-explored-garment', '');
+  await matches(['sand-tee', 'charcoal-half-sleeve']);
+  await page.locator('.panel-tabs [data-panel=wardrobe]').click();
+  await click(page, page.locator('[data-garment="red-tee"]'));
+  await page.locator('.panel-tabs [data-panel=preview]').click();
+  await matches(['sand-tee', 'charcoal-half-sleeve', 'red-tee']);
+  await expect(list).toContainText('No supported looks contain all these pieces together');
+  await click(page, page.locator('[data-browse-garment="sand-tee"]'));
+  await matches(['sand-tee']);
   await click(page, page.locator('#selection-clear'));
-  await page.locator('#looks-garment').selectOption('charcoal-half-sleeve');
-  await expect(page.locator('#selected-look [data-selected-piece]')).toHaveCount(1);
-  await expect(page.locator('#selected-look [data-selected-piece="charcoal-half-sleeve"]')).toHaveCount(1);
-  await expect(page.locator('[data-garment-look]')).toHaveCount(wardrobeCounts.unrestrictedOuterLooks);
-  await page.locator('#looks-garment').selectOption('');
-  await expect(page.locator('[data-garment-look]')).toHaveCount(0);
-  await expect(page.locator('#selected-look [data-selected-piece]')).toHaveCount(1);
-  await page.locator('#looks-garment').selectOption('charcoal-half-sleeve');
-  await click(page, page.locator('[data-remove-piece="charcoal-half-sleeve"]'));
-  await expect(page.locator('#selected-look [data-selected-piece]')).toHaveCount(0);
-  await expect(page.locator('#looks-garment')).toHaveValue('');
-  await expect(page.locator('[data-garment-look]')).toHaveCount(0);
-  await expect(page.locator('#garment-looks-count')).toBeHidden();
-  await page.reload(); await enter(page);
-  await expect(page.locator('#looks-garment')).toHaveValue('');
-  await expect(page.locator('[data-garment-look]')).toHaveCount(0);
+  await expect(list).toHaveAttribute('data-explored-garment', '');
+  await matches([]);
+  await expect(page.locator('#garment-looks-count')).toContainText('No owned pieces selected');
+  await expect(list).toContainText('Choose owned garments in Collection');
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.locator('.panel-tabs [data-panel=wardrobe]').click();
+  await click(page, page.locator('[data-garment="charcoal-half-sleeve"]'));
+  await page.locator('.panel-tabs [data-panel=preview]').click();
+  await matches(['charcoal-half-sleeve']);
+  await bounds(page);
 });
 
 test('the reusable layer photo recolours masked sleeves, outer and trousers without changing the model or background', async ({ page }) => {

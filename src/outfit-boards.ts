@@ -2,7 +2,7 @@ import { editorialAsset } from './editorial-assets';
 import { garmentImageName } from './garment-art';
 import { outfitImageCoverage } from './outfit-image-coverage';
 import { getGarment, outfitGarmentIds, outfitTuck, type Outfit } from './wardrobe';
-import { outfitCatalogue } from './outfit-catalogue';
+import { outfitCatalogue, outfitComposition } from './outfit-catalogue';
 import { outfitQuickLook, outfitTemplateNote, renderOutfitTemplates } from './outfit-template';
 import { standaloneCosplayFor } from './standalone-cosplay';
 
@@ -91,7 +91,7 @@ export class OutfitBoards {
     const garment = value('board-garment'), mode = value('board-mode');
     const hem = value('board-hem'), editorial = value('board-editorial');
     const variants = this.recipes.filter(recipe => (!garment || recipe.garmentIds.includes(garment))
-      && (!mode || (mode === 'cosplay' ? Boolean(recipe.cosplayId) : recipe.mode === mode))
+      && (!mode || outfitComposition(recipe) === mode)
       && (!hem || (recipe.hem ?? 'layered') === hem)
       && (!editorial || recipe.imageStatus === editorial));
     const grouped = new Map<string, OutfitBoardRecipe>();

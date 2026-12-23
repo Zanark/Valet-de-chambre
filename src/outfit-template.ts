@@ -23,6 +23,10 @@ const bases = new Map<string, Promise<PreparedBase>>();
 const linear = (value: number): number => value <= .04045 ? value / 12.92 : ((value + .055) / 1.055) ** 2.4;
 const srgb = (value: number): number => Math.round(255 * (value <= .0031308 ? 12.92 * value : 1.055 * value ** (1 / 2.4) - .055));
 
+export function photographicPreviewPending(recipe: OutfitVariant): boolean {
+  return getGarment(recipe.garmentIds[0]).model === 'stitched-top' && recipe.hem === 'tucked';
+}
+
 export function photoTemplateFor(recipe: OutfitVariant): PhotoBase {
   const top = getGarment(recipe.garmentIds[0]);
   const bottom = getGarment(recipe.garmentIds[recipe.garmentIds.length - 1]);
@@ -148,6 +152,9 @@ export function outfitQuickLook(recipe: OutfitVariant): string {
 }
 
 export function outfitTemplate(recipe: OutfitVariant): string {
+  if (photographicPreviewPending(recipe)) {
+    return '<span class="style-preview-pending" role="status"><strong>Tucked model preview not available.</strong><small>The selected garment board, tucked styling, assessment and private rating remain available. The untucked photograph is not substituted.</small></span>';
+  }
   const base = photoTemplateFor(recipe);
   const { width, height } = base.crop ?? { width: 600, height: 800 };
   return `<span class="outfit-template" data-template-key="${recipe.key}" data-template-family="${base.family}" data-template-photo="${base.photo}">
@@ -158,6 +165,7 @@ export function outfitTemplate(recipe: OutfitVariant): string {
 
 export function outfitTemplateNote(recipe: OutfitVariant): string {
   if (recipe.images) return '';
+  if (photographicPreviewPending(recipe)) return '<span class="template-construction-note">Tucked styling is supported; a separate tucked model photograph has not been created. Garment boards are arrangements, not worn-fit photographs.</span>';
   const notes = `${recipe.garmentIds[0] === konohaLeafId
       ? '<span class="template-construction-note">Konoha Leaf multicolour panels and emblem retained without top recolouring. Reused photographic cut, texture, seams, pockets and fit approximate; not a worn-fit photograph.</span>' : ''}
     ${getGarment(recipe.garmentIds[0]).model === 'mandarin-shirt'

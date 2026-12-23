@@ -8,7 +8,7 @@ test('spider-man-stitched-top onboarding preserves attached red sleeves across e
   test.setTimeout(90000);
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('./'); await enter(page);
-  const family = await openStyle(page, 'cosplay');
+  const family = await openStyle(page, 'minimal');
   await expect(family.locator(`[data-style="${style.id}"]`)).toHaveCount(1);
   await expect(family.locator(`[data-cosplay-inner="${style.id}"]`)).toHaveCount(0);
   expect(await family.locator(`[data-cosplay-bottom="${style.id}"] option`).evaluateAll(options =>
@@ -16,7 +16,7 @@ test('spider-man-stitched-top onboarding preserves attached red sleeves across e
   await mkdir('.local/garment-onboarding/spider-man-stitched-top/rendered', { recursive: true });
   for (const bottomId of style.bottomIds) {
     await page.locator('.panel-tabs [data-panel=combinations]').click();
-    await openStyle(page, 'cosplay');
+    await openStyle(page, 'minimal');
     await family.locator(`[data-cosplay-bottom="${style.id}"]`).selectOption(bottomId);
     await click(page, family.locator(`[data-style="${style.id}"]`));
     await page.locator('.panel-tabs [data-panel=preview]').click();
@@ -96,10 +96,60 @@ test('spider-man-stitched-top onboarding preserves attached red sleeves across e
   const handoff = JSON.parse(await readFile((await (await pending).path())!, 'utf8'));
   expect(handoff.preferences.saved).toContainEqual(expect.objectContaining({ topId: style.garmentId, bottomId: 'black-cargo-joggers' }));
   const choices = handoff.outfitChoices.filter((look: { outfit: { topId: string } }) => look.outfit.topId === style.garmentId);
-  expect(choices).toHaveLength(3);
-  expect(choices.every((look: { template: { masks: object }; fashionAssessment: { edition: string } }) =>
+  expect(choices).toHaveLength(6);
+  expect(choices.filter((look: { outfit: { tuck?: string } }) => look.outfit.tuck !== 'tucked').every((look: { template: { masks: object }; fashionAssessment: { edition: string } }) =>
     Object.keys(look.template.masks).join() === 'bottom' && look.fashionAssessment.edition === 'valet-fashion-v36-spider-man-stitched')).toBe(true);
   await page.keyboard.press('Escape');
   await page.setViewportSize({ width: 390, height: 844 });
   await bounds(page);
+});
+
+test('spider-man-stitched-top onboarding puts both hems in Full sleeves and keeps tucked private state separate', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('./'); await enter(page);
+  const cosplay = await openStyle(page, 'cosplay');
+  await expect(cosplay.locator(`[data-style="${style.id}"]`)).toHaveCount(0);
+  await page.locator('.panel-tabs [data-panel=combinations]').click();
+  const family = await openStyle(page, 'minimal');
+  await family.locator(`[data-cosplay-hem="${style.id}"]`).selectOption('tucked');
+  const key = `${style.garmentId}--${style.defaultBottomId}--tucked`;
+  await expect(family.locator(`[data-style="${style.id}"]`)).toHaveAttribute('data-outfit-key', key);
+  await click(page, family.locator(`[data-style="${style.id}"]`));
+  await page.locator('.panel-tabs [data-panel=preview]').click();
+  await expect(page.locator('#selected-look [data-selected-piece]')).toHaveCount(2);
+  await expect(page.locator('#look-photo')).toContainText('Tucked model preview not available');
+  await expect(page.locator('#look-photo [data-template-key], #look-photo img')).toHaveCount(0);
+  await click(page, page.locator('#look-rating button.personal-rating'));
+  await page.locator('#personal-rating-dialog input[value="3"]').check();
+  await page.locator('#personal-rating-dialog').getByRole('button', { name: 'Save my rating', exact: true }).click();
+  await click(page, page.locator('#save-look'));
+  await page.reload(); await enter(page);
+  await page.locator('.panel-tabs [data-panel=preview]').click();
+  await expect(page.locator('#look-rating button.personal-rating')).toContainText('3/5');
+  await expect(page.locator('#look-photo')).toContainText('Tucked model preview not available');
+  await page.getByRole('button', { name: 'Compare', exact: true }).click();
+  await expect(page.locator(`#compare-left optgroup[label="Full sleeves"] option[value^="${style.garmentId}--"]`)).toHaveCount(3);
+  await expect(page.locator(`#compare-left optgroup[label="Cosplay"] option[value^="${style.garmentId}--"]`)).toHaveCount(0);
+  await page.getByRole('button', { name: 'All outfits', exact: true }).click();
+  await page.locator('#board-mode').selectOption('long');
+  await page.locator('#board-garment').selectOption(style.garmentId);
+  await expect(page.locator('#board-grid [data-open-board]')).toHaveCount(3);
+  await click(page, page.locator('#board-grid [data-open-board]').first());
+  await page.locator('#board-variant').selectOption(`${style.garmentId}--${style.defaultBottomId}--tucked`);
+  await expect(page.locator('#board-detail')).toContainText('Tucked model preview not available');
+  const pendingRequest = page.waitForEvent('download');
+  await click(page, page.locator('#board-export'));
+  const request = JSON.parse(await readFile((await (await pendingRequest).path())!, 'utf8'));
+  expect(request.selection.requestedHem).toBe('tucked');
+  expect(request.template).toBeNull();
+  expect(request.assessment.edition).toBe('valet-fashion-v38-spider-man-stitched-tucked');
+  await click(page, page.locator('#board-close'));
+  await openOptions(page); await page.locator('#export-data').click();
+  const pending = page.waitForEvent('download');
+  await page.locator('#download-preferences').click();
+  const handoff = JSON.parse(await readFile((await (await pending).path())!, 'utf8'));
+  expect(handoff.preferences.saved).toContainEqual(expect.objectContaining({ topId: style.garmentId, bottomId: style.defaultBottomId, tuck: 'tucked' }));
+  const choices = handoff.outfitChoices.filter((look: { outfit: { topId: string } }) => look.outfit.topId === style.garmentId);
+  expect(choices.find((look: { key: string }) => look.key === key)).toMatchObject({ personalRating: 3, template: null });
+  expect(choices.find((look: { key: string }) => look.key === key.replace('--tucked', ''))).toMatchObject({ personalRating: null });
 });

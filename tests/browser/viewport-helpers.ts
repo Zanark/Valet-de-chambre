@@ -122,6 +122,17 @@ export async function choosePieces(page: Page, topId: string, bottomId: string):
   await click(page, page.locator(`[data-garment="${topId}"]`));
   await click(page, page.locator(`[data-garment="${bottomId}"]`));
 }
+export async function explorePiece(page: Page, id: string): Promise<void> {
+  if (!await page.locator(`[data-selected-piece="${id}"]`).count()) {
+    await openPanel(page, 'wardrobe');
+    await page.locator('#search').fill('');
+    await page.locator('[data-category=all]').click();
+    await click(page, page.locator(`[data-garment="${id}"]`));
+  }
+  await openPanel(page, 'preview');
+  const piece = page.locator(`[data-browse-garment="${id}"]`);
+  if (await piece.getAttribute('aria-pressed') !== 'true') await click(page, piece);
+}
 export async function chooseShacket(page: Page, outerId: string, topId = 'white-tee', bottom: 'cargo' | 'denim' = 'cargo'): Promise<void> {
   const family = await openStyle(page, 'autumn-shacket');
   await family.locator('[data-gallery-outerwear="autumn-shacket"]').selectOption(outerId);

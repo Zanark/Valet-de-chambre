@@ -2,7 +2,7 @@ import { wardrobeCounts } from '../wardrobe-counts';
 import { readFile } from 'node:fs/promises';
 import { expect, test, type Locator } from '@playwright/test';
 import registeredTemplates from '../../src/outfit-photo-templates.json' with { type: 'json' };
-import { boardCard, click, enter, setTheme } from './viewport-helpers';
+import { boardCard, click, enter, explorePiece, setTheme } from './viewport-helpers';
 
 async function expectDuskyBlue(template: Locator): Promise<void> {
   const photo = await template.getAttribute('data-template-photo');
@@ -119,7 +119,7 @@ for (const garmentId of ['black-henley', 'maroon-henley', 'green-henley', 'white
     await page.goto('./'); await enter(page);
     await click(page, page.locator('#selection-clear'));
     await page.locator('.panel-tabs [data-panel=preview]').click();
-    await page.locator('#looks-garment').selectOption(garmentId);
+    await explorePiece(page, garmentId);
     await expect(page.locator(`#selected-look [data-selected-piece="${garmentId}"]`)).toHaveCount(1);
     await expect(page.locator('[data-garment-look]')).toHaveCount(wardrobeCounts.existingHenleyLooks + wardrobeCounts.cosplayInnerLooks(garmentId));
     await page.getByRole('button', { name: 'All outfits', exact: true }).click();
@@ -203,8 +203,8 @@ for (const garmentId of ['sand-half-sleeve', 'navy-half-sleeve']) for (const vie
     await page.goto('./'); await enter(page);
     await click(page, page.locator('#selection-clear'));
     await page.locator('.panel-tabs [data-panel=preview]').click();
-    await expect(page.locator('#looks-garment')).toHaveValue('');
-    await page.locator('#looks-garment').selectOption(garmentId);
+    await expect(page.getByRole('combobox', { name: 'Explore a garment' })).toHaveCount(0);
+    await explorePiece(page, garmentId);
     await expect(page.locator(`#selected-look [data-selected-piece="${garmentId}"]`)).toHaveCount(1);
     await expect(page.locator('[data-garment-look]')).toHaveCount(wardrobeCounts.unrestrictedOuterLooks);
     await page.getByRole('button', { name: 'All outfits', exact: true }).click();

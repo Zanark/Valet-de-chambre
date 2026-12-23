@@ -3,7 +3,8 @@ import mandarinStyle from './mandarin-style.json' with { type: 'json' };
 import hoodieStyle from './hoodie-style.json' with { type: 'json' };
 import cosplayStyle from './cosplay-style.json' with { type: 'json' };
 import { cosplayGarmentIds, cosplayLookFor } from './cosplay-data';
-import { standaloneCosplayFor, standaloneCosplayLooks } from './standalone-cosplay';
+import { standaloneCosplayFor, standaloneCostumeLooks, standaloneHems } from './standalone-cosplay';
+import spiderManStitched from './spider-man-stitched-style.json' with { type: 'json' };
 import { cosplayHems } from './cosplay-hems';
 import { pleatedJoggerIds } from './pleated-jogger-data';
 import { carpenterJeansIds } from './carpenter-jeans-data';
@@ -88,6 +89,8 @@ export const fashionDirections: FashionDirection[] = [
     variants: [
       { id: 'minimal', name: 'Cargo variant', outfit: { topId: 'white-tee', bottomId: 'black-cargos' } },
       { id: 'normcore', name: 'Denim variant', outfit: { topId: 'white-tee', bottomId: 'blue-jeans' } },
+      { id: spiderManStitched.id, name: spiderManStitched.name,
+        outfit: { topId: spiderManStitched.garmentId, bottomId: spiderManStitched.defaultBottomId } },
     ] },
   { id: 'texture', name: 'Henley casual', note: 'The distinct buttoned neckline keeps its existing style. Choose shirt, trousers and hem inside its variants.',
     overviewArt: { name: 'styles/henley-metro-cargo-v2', alt: 'Fictional adult Indian model wearing spectacles and reading an open book in one hand inside a metro, the other hand gripping an overhead hanging handhold. Full body and both shoes visible; brown waffle Henley, black cargos with a single outer-thigh pocket per leg and plain lower legs, and white sneakers. Spectacles and book are styling props, not inventory.' },
@@ -166,12 +169,12 @@ export const fashionDirections: FashionDirection[] = [
     variants: [{ id: 'carpenter-half', name: 'Oversized half-sleeve variant', outfit: { topId: 'deep-black-oversized-tee', bottomId: 'olive-green-carpenter-jeans' } }],
   },
   { id: 'cosplay', name: 'Cosplay',
-    note: `Named costumes, only their specified owned pieces. Existing costumes remain untucked; Spider-Man alone offers an optional tucked hem over black/red/charcoal full sleeves with owned black cargo jeans or black/brown cargo joggers. The original four use full sleeves under oversized half sleeves; no charcoal inner for Classic or Omniverse. Albedo also admits the owner-requested charcoal cargo jeans. ${standaloneCosplayLooks.map(look => look.note).join(' ')} Reusable fictional-model previews are not new dedicated editorials, personal fit or actual-wear evidence. Omnitrix devices are props, not inventory.`,
+    note: `Named costumes, only their specified owned pieces. The separate red webbed Spider-Man half-sleeve costume offers its existing optional tucked hem; the integrated black/red stitched full sleeve belongs in Full-sleeve casual instead. The original four use full sleeves under oversized half sleeves; no charcoal inner for Classic or Omniverse. Albedo also admits the owner-requested charcoal cargo jeans. ${standaloneCostumeLooks.map(look => look.note).join(' ')} Reusable fictional-model previews are not new dedicated editorials, personal fit or actual-wear evidence. Omnitrix devices are props, not inventory.`,
     overviewOutfit: { topId: 'black-henley', outerId: 'ben-ten-classic-half-sleeve', bottomId: 'green-cargo-joggers' },
     overviewArt: { name: 'styles/cosplay-classic-omnitrix', alt: 'Cosplay reusable style preview: fictional adult Indian male in a dynamic forward lunge, presenting a realistic green-dial Omnitrix prop on his left wrist. Cream and black Ben 10 Classic oversized half sleeve untucked over black full sleeves and olive-green cargo joggers. Full face and shoes visible. Omnitrix and shoes are not owned inventory; this is a shared style template, not an exact-outfit editorial or personal likeness.' },
     variants: [...cosplayStyle.looks.map(look => ({ id: look.id, name: look.name,
       outfit: { topId: look.defaultInnerId, outerId: look.outerId, bottomId: look.defaultBottomId } })),
-      ...standaloneCosplayLooks.map(look => ({ id: look.id, name: look.name,
+      ...standaloneCostumeLooks.map(look => ({ id: look.id, name: look.name,
         outfit: { topId: look.garmentId, bottomId: look.defaultBottomId } }))],
   },
 ];
@@ -197,8 +200,9 @@ export function fashionOutfit(variant: FashionVariant, untucked: boolean, outer:
   }
   const standalone = standaloneCosplayFor(variant.outfit.topId);
   if (standalone) {
-    const outfit = { ...variant.outfit, topId: shirtId ?? variant.outfit.topId, bottomId };
-    if (outfit.topId !== standalone.garmentId || !validOutfit(outfit)) throw new Error(`Choose the standalone untucked ${standalone.name} and an allowed owned bottom.`);
+    const outfit = { ...variant.outfit, topId: shirtId ?? variant.outfit.topId, bottomId,
+      ...(!untucked && standaloneHems(standalone).includes('tucked') ? { tuck: 'tucked' as const } : {}) };
+    if (outfit.topId !== standalone.garmentId || !validOutfit(outfit)) throw new Error(`Choose the standalone ${standalone.name} and an allowed owned bottom and hem.`);
     return outfit;
   }
   const cosplay = cosplayLookFor(variant.outfit.outerId);

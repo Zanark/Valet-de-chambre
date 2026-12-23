@@ -9,7 +9,7 @@ import sweatshirtStyle from './sweatshirt-style.json' with { type: 'json' };
 import mandarinStyle from './mandarin-style.json' with { type: 'json' };
 import cosplayStyle from './cosplay-style.json' with { type: 'json' };
 import { cosplayGarmentIds, cosplayLookFor } from './cosplay-data';
-import { standaloneCosplayFor, standaloneCosplayLooks } from './standalone-cosplay';
+import { standaloneCosplayFor, standaloneCosplayLooks, standaloneHems } from './standalone-cosplay';
 import { cosplayHems } from './cosplay-hems';
 import { pleatedJoggerIds } from './pleated-jogger-data';
 import { carpenterJeansIds, carpenterOuterColours } from './carpenter-jeans-data';
@@ -263,7 +263,9 @@ export function cosplayCombinations(): Outfit[] {
     look.bottomIds.flatMap(bottomId => cosplayHems(look).map(hem => ({
       topId, outerId: look.outerId, bottomId, ...(hem === 'tucked' ? { tuck: hem } : {}),
     }))))),
-    ...standaloneCosplayLooks.flatMap(look => look.bottomIds.map(bottomId => ({ topId: look.garmentId, bottomId })))];
+    ...standaloneCosplayLooks.flatMap(look => look.bottomIds.flatMap(bottomId => standaloneHems(look).map(hem => ({
+      topId: look.garmentId, bottomId, ...(hem === 'tucked' ? { tuck: hem } : {}),
+    }))))];
 }
 
 export function isCosplayOutfit(outfit: Outfit): boolean {
@@ -300,7 +302,7 @@ export function validOutfit(value: unknown): value is Outfit {
   if (standalone) {
     return standalone.bottomIds.some(id => id === outfit.bottomId)
       && outfit.outerId === undefined && outfit.layered === undefined && outfit.shortSleeveColor === undefined
-      && (outfit.tuck === undefined || outfit.tuck === 'untucked');
+      && (outfit.tuck === undefined || standaloneHems(standalone).some(hem => hem === outfit.tuck));
   }
   const cosplay = cosplayLookFor(outfit.outerId);
   if (cosplay) {
@@ -391,6 +393,8 @@ export function outfitGarmentIds(outfit: Outfit): string[] {
 }
 
 export function outfitTuck(outfit: Outfit): 'tucked' | 'untucked' | null {
+  const standalone = standaloneCosplayFor(outfit.topId);
+  if (standalone) return outfit.tuck === 'tucked' && standaloneHems(standalone).includes('tucked') ? 'tucked' : 'untucked';
   if (isCosplayOutfit(outfit)) return outfit.tuck === 'tucked' && cosplayLookFor(outfit.outerId)
     && cosplayHems(cosplayLookFor(outfit.outerId)!).includes('tucked') ? 'tucked' : 'untucked';
   if (outfitUsesReference(outfit) || outfitMode(outfit) === 'layered') return null;
@@ -403,7 +407,7 @@ export function outfitTuck(outfit: Outfit): 'tucked' | 'untucked' | null {
 export function outfitKey(outfit: Outfit): string {
   const base = `${outfit.topId}--${outfit.bottomId}`;
   if (outfit.outerId !== undefined) return `${base}--outer-${outfit.outerId}${cosplayLookFor(outfit.outerId) && outfit.tuck === 'tucked' ? '--tucked' : ''}`;
-  if (standaloneCosplayFor(outfit.topId)) return base;
+  if (standaloneCosplayFor(outfit.topId)) return `${base}${outfitTuck(outfit) === 'tucked' ? '--tucked' : ''}`;
   if (['hoodie', 'sweatshirt', 'mandarin'].includes(outfitMode(outfit))) return base;
   if (outfitMode(outfit) === 'short' && !outfitUsesReference(outfit)) return `${base}${outfit.tuck === 'tucked' ? '--tucked' : ''}`;
   return outfitMode(outfit) === 'long' ? `${base}${outfit.tuck === 'untucked' ? '--untucked' : ''}` : `${base}--${outfit.shortSleeveColor ?? (outfit.layered !== undefined ? 'reference' : 'charcoal')}`;
@@ -416,7 +420,7 @@ export function outfitLabel(outfit: Outfit): string {
     : 'Short sleeve (historical unowned styling reference)');
   return [outfit.topId === shortSleeveReference.id ? short : getGarment(outfit.topId).name,
     ...(outfitMode(outfit) === 'layered' ? [short] : []), getGarment(outfit.bottomId).name,
-    ...(standaloneCosplayFor(outfit.topId) ? [standaloneCosplayFor(outfit.topId)!.label]
+    ...(standaloneCosplayFor(outfit.topId) ? [standaloneCosplayFor(outfit.topId)!.label, outfitTuck(outfit)!]
       : isCosplayOutfit(outfit) ? [`Full-sleeve inner / half-sleeve outer, ${outfitTuck(outfit)}`]
       : outfit.outerId ? ['Inner tucked / outer open, untucked'] : outfitTuck(outfit) === 'untucked' ? ['Untucked'] : outfit.tuck === 'tucked' ? ['Tucked'] : [])].join(' + ');
 }

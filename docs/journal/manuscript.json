@@ -3,12 +3,32 @@
   "title": "A wardrobe, not a shopping list",
   "subtitle": "From a fitting room to a single-screen wardrobe",
   "author": "Valet de chambre development notebook",
-  "edition": "v186-two-views-one-picture",
+  "edition": "v189-the-warning-belonged-to-the-review",
   "audience": "private-local",
   "displayOffset": "+05:30",
-  "cutoff": "2026-12-24T01:51:22.5054990+05:30",
-  "scopeNote": "Living December24 integration checkpoint: the screenshot repair is now merged and locally verified, while publication remains pending. Preserve the earlier construction scene's actual uncertainty and mistaken black-popover interpretation; a later direct-reference correction supersedes it. Earlier198-page book and509-page/205-scene frozen journal retain their own source cutoffs/review receipts. New living scenes have not yet been rendered; no current hosted success, public repair or owner appearance acceptance is inferred.",
+  "cutoff": "2026-12-24T03:55:23.4380491+05:30",
+  "scopeNote": "Living December24 recording checkpoint after actual blue deployment, separate failed brown Action, merged Look/Spider/shared-fixture work and locally qualified Collection sorting. New equal-timestamp scenes record this checkpoint, not invented event instants or their order. Preserve earlier failures and black-construction correction. Earlier198-page book and509-page/205-scene frozen journal retain their own cutoffs/review receipts. New living scenes remain unrendered; newest local UI, eight newer garment requests and original Mandarin publication remain distinct unfinished work. No owner appearance acceptance or resumed pose checks.",
   "sources": [
+    {
+      "id": "the-warning-belonged-to-the-review",
+      "path": "TODO/123_STITCHED_FULL_SLEEVE_HEMS.todo",
+      "description": "December24 recording checkpoint: actual combined build184/184domains and15/15 affected disposable Edge PASS after four exact-version review warning exemptions and metadata-led/unavailable-photo tucked stitched scope. Three original Mandarin exact versions covered by regressions plus unknown/historical warning controls; component points/recommendations/private ratings unchanged. Earlier390px real pointer interception and correction retained. Olive/black checked shacket blocked by actual required-image refusal, no retry/substitute/incomplete dispatch. Source push/hosted/public outcomes still separate."
+    },
+    {
+      "id": "newest-online-meant-online",
+      "path": "TODO/132_COLLECTION_SORTING.todo",
+      "description": "Owner's successive Collection requests: understated split method/arrow; online addition method; removed explanatory sentence; explicit screenshot correction to Date added online/descending default.103 actual Pages deployment records resolve70/70 identities with zero skipped sources via historical inventory, onboarding publisher trailers and old reviewed source pins. Five focused cases/build180domains pass. Genuine390px type-summary pointer interception fixed by bounding summary hit area; rebuilt/seven responsive Edge cases pass without force-click or longer deadlines;320light390dark1440dark captures actually inspected. Helper syntax/help and owner5183HTTP200 checked. Local implementation, not publication or appearance acceptance."
+    },
+    {
+      "id": "one-green-run-did-not-install-every-shirt",
+      "path": "TODO/00_INDEX.todo",
+      "description": "Actual blue Action51437738539 succeeds through publish/deploy at e2a16a626662beb19aa5bcf7991374afc222dc73;1079public image hashes verified. Distinct brown request3905572/Action51441745035 fails eleven stale first-Mandarin assertions after plan/preparation/integration, no publish/deploy. Shared fixture-only repair retains assertions/five logical5000ms cases, combined180domains pass. Look dropdown removed/all-piece intersection with click-toggle focus/square Look-only outer corners; stitched Spider-Man full-sleeve regrouping/two hems/original keys preserved/three tucked photos explicitly unavailable;11earlier focused Edge journeys pass. Eight further separate garment workers and actual issue122-130/Project22 tracking, crease-versus-true-texture instruction, no new dedicated editorial/pose authority. Worker packet qualification remains attributed, not root/public success."
+    },
+    {
+      "id": "the-photograph-had-two-settings",
+      "path": "TODO/118_BLUE_GREY_CARPENTER_ACTION.todo",
+      "description": "First blue Action51430089060 passed plan/preparation but failed actual pixel validation with mean2.3915520833333335, exactly reproduced locally. Python now honors base colourScale0.95 rather than hardcoded0.68; default0.68 retained. All products/five sweatshirt previews unchanged;110 metadata preview hashes/98 carpenter images change with other fields/order unchanged. Four indexes/ten native samples plus olive source reviewed anew; official non-draft package reproduced; four scoped blue Edge cases and Python4/4 pass at unchanged thresholds. Corrected sourceaffbbdfe55bd8a63c3a55dae1d30bd942038f4f5 pushed; automatic retry51434058399 running, redundant Website51434058466 cancellation requested. Three separate shirt workers returned non-draft15-recipe packets, not installed garments."
+    },
     {
       "id": "the-picture-was-already-there",
       "path": "TODO/122_LOCAL_MONITOR_AND_PREVIEW_REPAIR.todo",
@@ -856,6 +876,30 @@
     }
   ],
   "coverage": [
+    {
+      "sourceId": "the-warning-belonged-to-the-review",
+      "locator": "Exact review-version boundary; fresh final combined local qualification; blocked checked-shacket receipt",
+      "entryIds": ["vdc-the-warning-belonged-to-the-review"],
+      "note": "Explain why a historical warning must not pretend a fresh assessment is stale, without changing ratings or pretending an absent tucked photograph exists. Preserve the refusal and actual publication boundary."
+    },
+    {
+      "sourceId": "newest-online-meant-online",
+      "locator": "Owner requests/default correction; actual Pages/source ledger; root final qualification and mobile failure",
+      "entryIds": ["vdc-newest-online-meant-online"],
+      "note": "Tell why an online date needed deployment evidence and why a passing build did not establish tappable mobile controls. Preserve owner corrections, failed fixture/mobile attempts, exact qualified scope and remaining public-source boundary."
+    },
+    {
+      "sourceId": "one-green-run-did-not-install-every-shirt",
+      "locator": "Current index; TODO118-131; actual source and separate Actions; merged Look/Spider/shared-fixture qualification",
+      "entryIds": ["vdc-one-green-run-did-not-install-every-shirt"],
+      "note": "Later success supersedes pending blue, never turns failed brown green. Include eight distinct requests/construction restrictions and the owner's creased-reference clarification without claiming all imagery or Actions complete. Record exact checkpoint time rather than fabricate request times."
+    },
+    {
+      "sourceId": "the-photograph-had-two-settings",
+      "locator": "Failed first Action, exact local reproduction, correction/review/reproduction, four blue Edge journeys and actual replacement Action",
+      "entryIds": ["vdc-the-photograph-had-two-settings"],
+      "note": "The failure was a genuine Python/browser disagreement, not a reason to remove checks. Preserve first failure, changed-image review, exact unchanged-byte scope and the difference between local success and hosted/deployed completion."
+    },
     {
       "sourceId": "the-picture-was-already-there",
       "locator": "Root integration and exact Edge evidence; direct black-reference correction",
@@ -2450,6 +2494,86 @@
     }
   ],
   "entries": [
+    {
+      "id": "vdc-the-warning-belonged-to-the-review",
+      "when": "2026-12-24T03:55:23.4380491+05:30",
+      "heading": "The warning belonged to the review",
+      "paragraphs": [
+        "The next correction was quieter than the sort button. A newly authored Mandarin review could still tell the owner it predated the cargo-denim correction. The warning was useful for old assessments, but misleading for these exact new ones. Removing it for every Mandarin shirt would have hidden the opposite mistake. The repair therefore names the actual reviewed versions, leaving unknown and historical reviews visibly pending.",
+        "The tucked stitched Spider-Man assessment exposed the same distinction in its description. Its new hem has an exact identity and a metadata-led assessment, but no model photograph. The text must not claim the geometry of the existing untucked picture. That wording now admits the unavailable photograph; no component points, recommendation or personal rating changed, and no new picture was manufactured to make the explanation convenient.",
+        "A fresh combined build, all184 domain cases and all15 affected disposable Edge journeys passed after those changes. The seven responsive Collection journeys were included again, alongside Look exploration and both stitched private-state/export cases. The earlier180-domain result had not been borrowed for later source. This was now one earned local milestone, still waiting for its own source publication.",
+        "The queued garments did not all cross that milestone together. The separate black Colored Shirts worker returned a successful local package and released the heavy-test lane to blue and pale ivory. The olive-and-black checked shacket remained blocked: generation of its required separate closed, untucked photograph had actually been refused. Its completed products and other previews stayed private. No retry, borrowed hem, blank hash or incomplete Action converted that refusal into a success. The next publication would have to say exactly which garment and source had earned it."
+      ],
+      "evidence": [
+        {"sourceId": "the-warning-belonged-to-the-review", "locator": "TODO123 final completion evidence; TODO124 actual refusal boundary; root build/domain/15 Edge outputs"}
+      ],
+      "capabilities": [
+        {"state": "verified", "text": "Final combined source passes build184domains and15 affected Edge journeys; exact new review versions avoid stale warnings while historical and unknown reviews retain them."},
+        {"state": "limited", "text": "Tucked stitched photography remains unavailable; olive/black checked shacket has no complete reviewed package after the required-image refusal."},
+        {"state": "planned", "text": "Trusted-source push, separate corrected brown Action and actual public deployment remain distinct next steps."}
+      ]
+    },
+    {
+      "id": "vdc-newest-online-meant-online",
+      "when": "2026-12-24T03:37:10.2774164+05:30",
+      "heading": "Newest online meant online",
+      "paragraphs": [
+        "The owner wanted a smaller decision, not a louder toolbar: replace All types with a quiet sorting button and put its direction arrow inside the same card. The arrow had to work by itself. Name, garment type and original collection order were useful choices, but another request supplied the important one: when the garment joined the online collection. A later screenshot made the default unambiguous. Open the page with Date added online selected, newest first. The owner also removed the explanation underneath; the mechanism could stay careful without making the interface recite it.",
+        "The word online ruled out the easy dates. A restored photograph's file timestamp was not its arrival, a request was not a release, and a passing preparation job had not put a garment on the site. The backfill followed103 actual Pages deployment records into the inventory they had published. Some Actions wrote a new publisher commit; an older workflow checked out an explicit reviewed pin rather than its triggering HEAD. Resolving those differences produced dates for all70 installed identities, with no unreadable snapshots skipped. The browser receives a static ledger, not a new network dependency.",
+        "Ordering is a view of the existing clothes, not a new selection. Category, garment type and description search still narrow the list first. Sorting copies that result; equal values retain their relative order, and an unknown date stays unknown and last in either direction. A later garment needs a real publication before its date can be refreshed. The explicit maintenance helper refuses to overwrite the ledger if unreadable history could conceal an earlier appearance.",
+        "The first focused test found a mistake in my expected alphabetical fixture, not in the wardrobe. Explicit Alpha, Beta and Zulu fixture names removed the ambiguity. Then build and all180 combined domain cases passed. The browser found a different, real mistake at390px: the sort card covered the centre of the type summary's clickable box. The fix gave that summary its actual remaining width. No forced click and no extra timeout concealed the overlap. After rebuilding, all seven responsive Collection journeys passed across desktop, small phones and landscape, including both themes, keyboard dismissal, retained pieces and reload defaults.",
+        "Native320px light,390px dark and1440px dark captures were inspected, and the owner's local monitor still returned200. That is a usable local correction, not evidence that Pages has received this source or that the owner has accepted its appearance. The new scene remains part of the living manuscript; the earlier rendered journal and technical book keep their own frozen cutoffs."
+      ],
+      "evidence": [
+        {"sourceId": "newest-online-meant-online", "locator": "Completion evidence/log; collection-added source provenance; actual root build/domain/Edge outputs and captures"}
+      ],
+      "capabilities": [
+        {"state": "verified", "text": "Newest-online-first Collection ordering, independent arrow, filters/search/selection and accessible responsive controls pass build180domains and seven Edge cases."},
+        {"state": "verified", "text": "All70 current dates resolve from successful publication evidence; no browser GitHub requests or invented file/purchase/review dates."},
+        {"state": "limited", "text": "Latest UI publication and owner appearance acceptance remain pending; future additions need a post-publication ledger refresh."}
+      ]
+    },
+    {
+      "id": "vdc-one-green-run-did-not-install-every-shirt",
+      "when": "2026-12-24T03:37:10.2774164+05:30",
+      "heading": "One green run did not install every shirt",
+      "paragraphs": [
+        "The blue carpenter jeans finally crossed the boundary the earlier scenes had left open. After the genuine exposure mismatch and the later stale relaxed-v2 URL expectations, a distinct Action51437738539 passed through publication and deployment. The installed source wase2a16a626662beb19aa5bcf7991374afc222dc73, and1079 public image hashes were verified. The failed runs remained failed. Their corrections mattered precisely because this success belonged to a new run and an exact source.",
+        "Brown then received its own request and real Action51441745035. Planning, preparation and integration passed, but validation exposed eleven assumptions left over from a wardrobe without its first installed Mandarin shirt. Publication and deployment were skipped. The separately owned fixture repair now retains the old exact keys, counts, private/export assertions and historical coverage while accounting for the new family. A single slow Mandarin case became five logical cases with the same5000ms deadline; the sole available shirt selector is checked as disabled rather than clicked. All180 combined domains now pass locally. Brown still needs a distinct corrected-source retry; green blue checks do not install brown, olive or black.",
+        "The owner was also making browsing more direct. The Look explorer no longer asks for a garment in a second dropdown: every listed piece constrains the search until a listed photograph is toggled into single-piece focus, and clicking it again restores the intersection. Only Look's outer panel corners become square. Stitched Spider-Man joins ordinary full sleeves with separate tucked and untucked identities. Its original photographs and private keys survive, while three unphotographed tucked variants honestly say the preview is unavailable. Eleven focused Look/Spider Edge journeys passed before the subsequent Collection milestone.",
+        "Eight more requests are being prepared in separate isolated tasks: an olive-black checked shirt/shacket restricted to black cargo jeans; blue and pale-ivory checks excluding red and green jeans; a dark-maroon Mandarin; a deep-black collared popover introducing Colored Shirts without joggers; a very-short-placket light-brown Mandarin with ivory slub; navy grouped stripes; fine-woven baby pink; and muted mint with a short chest placket. The buttons and fabrics differ, so a colour change alone is not faithful integration. The owner clarified that current reference clothes may simply need ironing. Neat presentation must remove accidental creases without erasing real weave, slub or construction. These packets, their future separate Actions and the remaining original Mandarin releases are not yet a deployed collection. No extra dedicated editorial authority or renewed pose verification was inferred."
+      ],
+      "evidence": [
+        {"sourceId": "one-green-run-did-not-install-every-shirt", "locator": "Current index; exact blue/brown Actions and source; TODO118-131; merged fixture and eleven Look/Spider journeys"}
+      ],
+      "capabilities": [
+        {"state": "verified", "text": "Blue carpenter source is actually deployed and1079 public image hashes verified; shared first-Mandarin fixtures now pass locally."},
+        {"state": "implemented", "text": "Look intersection/toggle focus, square outer Look corners and stitched full-sleeve hem identities are locally qualified."},
+        {"state": "limited", "text": "Brown's failed Action did not publish; original Mandarin retries and eight new independent packets still require their own source-bound qualification/publication. Three tucked stitched photographs remain unavailable."}
+      ]
+    },
+    {
+      "id": "vdc-the-photograph-had-two-settings",
+      "when": "2026-12-24T02:15:13.7261044+05:30",
+      "heading": "The photograph had two settings",
+      "paragraphs": [
+        "The first real blue-jeans Action stopped before publication. Planning and preparation had worked, but its exact picture comparison found a mean difference of2.3915520833333335 where less than0.25 was allowed. Repeating the failed case locally produced the same number. The image was not missing: the browser was displaying the registered carpenter photograph correctly, while Python had prepared a darker review picture.",
+        "The two paths had quietly disagreed about exposure. Carpenter bases specify0.95; preparation still hardcoded the older0.68 default. The narrow repair lets Python read the registered value without changing the browser or making the test more forgiving. It leaves every product edition and all five sweatshirt pictures byte-identical. The other98 carpenter pictures change, including110 metadata rows because aliases can share a photograph.",
+        "That difference required a new review, not a new label on the old receipt. Four complete indexes and ten native samples were inspected again, along with the standalone olive sweatshirt to distinguish source framing from a cut-off contact-sheet row. Non-draft preparation reproduced the revised hashes. Then all four blue Edge journeys passed across103 desktop previews and phone samples, with the old pixel thresholds, exact pieces, private choices and exports intact.",
+        "The corrected request and preparer were pushed asaffbbdf, and a new real Action51434058399 started. The failed run remains failed and never published. Brown, olive and corrected button-through black have meanwhile returned three separate private15-recipe packets. Their parallel preparation is useful, but they still need the blue partner installed and their own serialized publication runs. The owner's local monitor remains available while those release boundaries stay explicit."
+      ],
+      "evidence": [
+        {
+          "sourceId": "the-photograph-had-two-settings",
+          "locator": "Hosted failure, root correction and official non-draft output; actual four-case Edge report; new run and monitor readback"
+        }
+      ],
+      "capabilities": [
+        { "state": "verified", "text": "Registered exposure now reproduces reviewed blue previews across all scoped desktop/phone pixel and identity journeys; Python4/4." },
+        { "state": "implemented", "text": "Corrected blue request/source is pushed and a distinct automatic retry started; three independent Mandarin packages are ready privately." },
+        { "state": "limited", "text": "Replacement hosted result, actual new-garment installation, Pages/public verification and subsequent separate shirt Actions remain pending." }
+      ]
+    },
     {
       "id": "vdc-two-views-one-picture",
       "when": "2026-12-24T01:51:22.5054990+05:30",

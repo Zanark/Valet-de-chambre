@@ -1,5 +1,6 @@
 import { outfitImageCoverage } from './outfit-image-coverage';
 import { outfitGarmentIds, type Outfit } from './wardrobe';
+import { standaloneCosplayFor } from './standalone-cosplay';
 
 export const garmentCombinationKey = (look: Outfit): string => outfitGarmentIds(look).join('--');
 const variants = outfitImageCoverage().combinations;
@@ -13,6 +14,10 @@ for (const variant of variants) {
   groups.set(key, group);
 }
 export const outfitCatalogue = (): OutfitCombination[] => [...groups.values()];
+export function outfitComposition(recipe: OutfitVariant): string {
+  const standalone = standaloneCosplayFor(recipe.garmentIds[0]);
+  return standalone && 'styleId' in standalone ? 'long' : recipe.cosplayId ? 'cosplay' : recipe.mode;
+}
 export const combinationKeys: ReadonlySet<string> = new Set(groups.keys());
 
 export function combinationRating(group: OutfitCombination, ratings: Readonly<Record<string, number>>,

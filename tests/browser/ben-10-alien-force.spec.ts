@@ -1,7 +1,7 @@
 import { readFile } from 'node:fs/promises';
 import { expect, test } from '@playwright/test';
 import style from '../../src/ben-10-alien-force-style.json' with { type: 'json' };
-import { bounds, choosePieces, click, enter, openOptions, openStyle } from './viewport-helpers';
+import { bounds, choosePieces, click, enter, explorePiece, openOptions, openStyle } from './viewport-helpers';
 
 test('ben-10-alien-force-jacket onboarding preserves two exact denim identities, unchanged native pixels, private ratings and both exports', async ({ page }) => {
   test.setTimeout(90000);
@@ -9,9 +9,9 @@ test('ben-10-alien-force-jacket onboarding preserves two exact denim identities,
   await page.goto('./'); await enter(page);
   await click(page, page.locator('#selection-clear'));
   await page.locator('.panel-tabs [data-panel=preview]').click();
-  await expect(page.locator('#looks-garment')).toHaveValue('');
+  await expect(page.getByRole('combobox', { name: 'Explore a garment' })).toHaveCount(0);
   await expect(page.locator('#garment-looks-list [data-garment-look]')).toHaveCount(0);
-  await page.locator('#looks-garment').selectOption(style.garmentId);
+  await explorePiece(page, style.garmentId);
   await expect(page.locator(`#selected-look [data-selected-piece="${style.garmentId}"]`)).toHaveCount(1);
   await expect(page.locator('#garment-looks-list [data-template-key]')).toHaveCount(2);
   await choosePieces(page, style.garmentId, 'indigo-cargo-jeans');

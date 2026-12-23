@@ -14,6 +14,41 @@ mood, recommendation position and top lock—stays separate in `main.ts`.
 This makes reload semantics intentional: your current outfit and saved looks
 return, but a temporary search does not hide most of the inventory forever.
 
+### Collection ordering is a view, not another wardrobe
+
+Collection's sort method and direction are also transient interface state.
+The owner's corrected reload default is **Date added online, newest first**,
+not the order of local files. The quiet split card opens methods on the left
+and reverses their direction with the separate right-hand arrow. Filtering
+still decides which garments belong in the result; `sortCollection` orders
+a copy afterward. This separation matters because sorting the shared
+`wardrobe` array in place would also change unrelated selectors and exports.
+
+**Worked example CH04-COLLECTION-SORT.** The blue-grey carpenter was published
+successfully at2026-12-23T21:15:34Z from the actual publisher commit
+`e2a16a626662beb19aa5bcf7991374afc222dc73`. Its earlier failed preparation
+and qualification attempts did not add it online. The public date ledger
+therefore puts it ahead of the original garments in descending order even
+after image restoration changes local file timestamps. The ledger's initial
+backfill resolves70 identities from103 real deployment records. Onboarding
+publisher commits and the retired qualified route's pinned source must be
+resolved before reading the inventory; the workflow trigger is not always
+the deployed source.
+
+**Changed condition CH04-COLLECTION-SORT-RETRY.** A new garment has been
+integrated privately but its publication has not succeeded. Should a build
+timestamp make it the newest online arrival? No. A missing date stays unknown,
+last in either direction, until a successful publication supplies evidence.
+Name and Garment type sorting still work. Equal dates retain original relative
+order instead of shuffling when the arrow changes. These choices preserve
+honesty without making browsing depend on another account or daily update.
+
+**Check your model.** Does changing this arrow alter a Saved outfit? It must
+not: the comparator changes only gallery order. Does refreshing the date ledger
+deploy the wardrobe? No: it authors static evidence for a later qualified
+source; publication remains a separate operation. SourceS209 records this
+post-freeze change; older rendered editions keep their original cutoff.
+
 The browser's `localStorage` stores a JSON representation under
 `valet-wardrobe-v1`. Local storage is scoped to the website origin and browser
 profile. A different browser, another device, cleared website data or private

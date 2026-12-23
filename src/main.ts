@@ -11,6 +11,7 @@ import { ScreenPager } from './screen-pager';
 import { setupPreferenceExport } from './preferences-export';
 import { combinationRequest, garmentLooks, matchCollection, ownedPieces, selectedGarments } from './collection-builder';
 import { collectionTypes, matchesCollection, type CollectionCategory, type CollectionType } from './collection-filters';
+import { collectionSortMethods, collectionAddedDates, sortCollection, type CollectionSort, type CollectionSortDirection } from './collection-sort';
 import { downloadJson } from './private-store';
 import './viewport.css';
 import { setupEditorialUI } from './editorial-ui';
@@ -20,7 +21,7 @@ import { garmentImageName } from './garment-art';
 import { createPreviewWallpaper } from './preview-wallpaper';
 import { outfitImageCoverage } from './outfit-image-coverage';
 import { OutfitBoards, boardForOutfit, outfitBoard, outfitBoardRecipes, type OutfitBoardRecipe } from './outfit-boards';
-import { outfitQuickLook, outfitTemplateNote, photoTemplateFor, renderOutfitTemplates } from './outfit-template';
+import { outfitQuickLook, outfitTemplateNote, photographicPreviewPending, photoTemplateFor, renderOutfitTemplates } from './outfit-template';
 import { outfitPreviewFor } from './outfit-preview';
 import './outfit-boards.css';
 import { OutfitComparison } from './outfit-compare';
@@ -32,7 +33,7 @@ import './tools-layout.css';
 import cosplayStyle from './cosplay-style.json' with { type: 'json' };
 import { cosplayGarmentIds, cosplayLookFor } from './cosplay-data';
 import { isCosplayOutfit } from './wardrobe';
-import { standaloneCosplayFor, standaloneCosplayLooks } from './standalone-cosplay';
+import { standaloneCosplayFor, standaloneCosplayLooks, standaloneHems } from './standalone-cosplay';
 import { cosplayHems } from './cosplay-hems';
 
 const app = document.querySelector<HTMLDivElement>('#app')!;
@@ -70,6 +71,19 @@ try {
 }
 let category: CollectionCategory = 'all';
 let collectionType: CollectionType | 'all' = 'all';
+let collectionSort: CollectionSort = 'added';
+let collectionSortDirection: CollectionSortDirection = 'desc';
+document.addEventListener('click', event => {
+  const picker = document.querySelector<HTMLDetailsElement>('#collection-sort-picker');
+  if (picker?.open && !(event.target as Element).closest('.collection-sort-control')) picker.open = false;
+});
+app.addEventListener('keydown', event => {
+  const picker = document.querySelector<HTMLDetailsElement>('#collection-sort-picker');
+  if (event.key !== 'Escape' || !picker?.open) return;
+  picker.open = false;
+  document.querySelector<HTMLElement>('#collection-sort-label')!.focus();
+  event.preventDefault();
+});
 let mood: Mood = 'all';
 let search = '';
 let collectionSelection: string[] | undefined;
@@ -101,6 +115,7 @@ for (const style of fashionDirections) {
     shacketOuters().some(outer => outer.id === preferences.outfit.outerId)
       ? preferences.outfit.outerId! : style.variants[0].outfit.outerId;
   galleryShirts[style.id] = styleMatchesOutfit(style, preferences.outfit)
+    && fashionShirts(style).some(garment => garment.id === preferences.outfit.topId)
     ? preferences.outfit.topId : style.variants[0].outfit.topId;
   galleryBottoms[style.id] = {};
   for (const variant of style.variants) {
@@ -119,7 +134,7 @@ for (const style of fashionDirections) {
 }
 
 function galleryLook(styleId: string, variant: FashionVariant): Outfit {
-  if (styleId === 'cosplay') return cosplaySelections[variant.id];
+  if (styleId === 'cosplay' || standaloneCosplayFor(variant.outfit.topId)) return cosplaySelections[variant.id];
   const selected = variant.outfit.outerId ? { ...variant, outfit: { ...variant.outfit, outerId: galleryOuterwear[styleId] } } : variant;
   return fashionOutfit(selected, galleryUntucked[styleId] === true, galleryOuter,
     galleryBottoms[styleId][trouserKind(variant.outfit.bottomId)],
@@ -134,6 +149,8 @@ function galleryShirtChoices(style: FashionDirection) {
 }
 
 function styleMatchesOutfit(style: FashionDirection, outfit: Outfit): boolean {
+  const standalone = standaloneCosplayFor(outfit.topId);
+  if (standalone && 'styleId' in standalone) return style.id === standalone.styleId;
   if (style.id === 'psuedo-pleats') return getGarment(outfit.bottomId).model === 'pleated-jogger'
     && !outfit.outerId && !outfit.layered && !outfit.shortSleeveColor
     && fashionShirts(style).some(garment => garment.id === outfit.topId);
@@ -209,8 +226,9 @@ function fashionFamily(style: FashionDirection): string {
       const card = `<button class="style-card" data-style="${variant.id}" data-outfit-key="${outfitKey(outfit)}" aria-pressed="false" aria-label="${fashionCardLabel(style, variant, outfit)}">${fashionCardContent(style, variant, outfit)}</button>`;
       const recipe = cosplayLookFor(outfit.outerId);
       const standalone = standaloneCosplayFor(outfit.topId);
-      if (standalone) return `<article class="cosplay-choice">${card}<div class="gallery-trouser-options">
+      if (standalone) return `<article class="${style.id === 'cosplay' ? 'cosplay-choice' : 'standalone-choice'}">${card}<div class="gallery-trouser-options">
         <label><span>Owned bottoms / no inner layer</span><select data-cosplay-bottom="${standalone.id}" aria-label="${standalone.name} bottoms">${standalone.bottomIds.map(id => `<option value="${id}"${outfit.bottomId === id ? ' selected' : ''}>${getGarment(id).name}</option>`).join('')}</select></label>
+        ${standaloneHems(standalone).length > 1 ? `<label><span>Shirt hem</span><select data-cosplay-hem="${standalone.id}" aria-label="${standalone.name} hem">${standaloneHems(standalone).map(hem => `<option value="${hem}"${outfitTuck(outfit) === hem ? ' selected' : ''}>${hem === 'tucked' ? 'Tucked' : 'Untucked'}</option>`).join('')}</select></label>` : ''}
         </div></article>`;
       return style.id === 'cosplay' && recipe ? `<article class="cosplay-choice">${card}<div class="gallery-trouser-options">
         <label><span>Allowed full-sleeve inner</span><select data-cosplay-inner="${recipe.id}" aria-label="${recipe.name} inner">${recipe.innerIds.map(id => `<option value="${id}"${outfit.topId === id ? ' selected' : ''}>${getGarment(id).name}</option>`).join('')}</select></label>
@@ -253,10 +271,22 @@ app.innerHTML = `
             <div class="section-heading"><div><h2 id="wardrobe-title">Your <em>wardrobe.</em></h2></div><span class="section-number">${String(wardrobe.length).padStart(2, '0')}</span></div>
             <label class="search"><svg class="search-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 4.5 4.5"/></svg><input id="search" type="search" placeholder="Find a piece..." aria-label="Search wardrobe"></label>
             <div class="filters" role="group" aria-label="Filter garments"><button data-category="all" aria-pressed="true">All pieces <span>${wardrobe.length}</span></button><button data-category="top" aria-pressed="false">Tops <span>${wardrobe.length - bottomCount}</span></button><button data-category="bottom" aria-pressed="false">Bottoms <span>${bottomCount}</span></button></div>
-            <details id="collection-type-picker" class="collection-type-picker">
-              <summary>Garment types <span id="collection-type-label">All types</span></summary>
-              <div id="collection-types" class="collection-types" role="group" aria-label="Filter by garment type">${collectionTypeButtons()}</div>
-            </details>
+            <div class="collection-browse-controls">
+              <details id="collection-type-picker" class="collection-type-picker">
+                <summary>Garment types <span id="collection-type-label" hidden>All types</span></summary>
+                <div id="collection-types" class="collection-types" role="group" aria-label="Filter by garment type">${collectionTypeButtons()}</div>
+              </details>
+              <div class="collection-sort-control" role="group" aria-label="Collection sorting">
+                <details id="collection-sort-picker">
+                  <summary id="collection-sort-label" aria-label="Sort collection: Date added online">Sort: Date added online</summary>
+                  <div class="collection-sort-options" role="group" aria-label="Sort collection by">
+                    ${collectionSortMethods.map(method => `<button type="button" data-collection-sort="${method.id}" aria-pressed="${method.id === collectionSort}">${method.label}</button>`).join('')}
+                    ${wardrobe.some(item => !collectionAddedDates[item.id]) ? '<p>Pieces awaiting a recorded publication date stay last in either direction.</p>' : ''}
+                  </div>
+                </details>
+                <button type="button" id="collection-sort-direction" aria-label="Sort ascending" title="Descending. Switch to ascending." data-direction="desc"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5m-5 5 5-5 5 5"/></svg></button>
+              </div>
+            </div>
             <p class="collection-status" id="collection-status" role="status">Choose pieces together. Select again to remove.</p>
             <div class="garment-grid" id="garments" role="region" aria-label="Scrollable clothing gallery" tabindex="0"></div>
             <p class="inventory-footer">ONLY WHAT YOU OWN. GENERATED PRODUCT IMAGES ARE APPROXIMATE.</p>
@@ -269,11 +299,10 @@ app.innerHTML = `
                 <div class="outfit-caption" role="group" aria-label="Outfit scores and caption"><div id="look-rating"></div><div class="cover-caption"><h2 id="current-title"></h2><p id="current-description"></p><div id="look-preview-context"></div></div><button id="save-look" class="save-heart" type="button" aria-label="Save outfit" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 20.5 3.7 12.4C-1 7.6 5.7 1.1 10.1 5.5L12 7.4l1.9-1.9c4.4-4.4 11.1 2.1 6.4 6.9Z"/></svg><span>Save</span></button><div id="combine-cosplay-hem-control" class="preview-hem-control" hidden><select id="combine-cosplay-hem" aria-label="Outfit hem"><option value="untucked">Untucked</option><option value="tucked">Tucked (optional)</option></select></div></div>
               </div>
               <aside class="garment-looks" aria-labelledby="garment-looks-title">
-                <header><p class="eyebrow">ONE PIECE, EVERY POSSIBILITY</p><h3 id="garment-looks-title">Looks with this piece.</h3>
-                  <label for="looks-garment">Explore a garment</label><select id="looks-garment"><option value="">Choose a garment</option>${wardrobe.map(garment => `<option value="${garment.id}">${garment.name}</option>`).join('')}</select>
+                <header><p class="eyebrow">YOUR PIECES, EVERY POSSIBILITY</p><h3 id="garment-looks-title">Looks with this piece.</h3>
                   <p id="garment-looks-count" role="status"></p></header>
-                <div id="garment-looks-list" role="region" aria-label="All looks containing the chosen garment" tabindex="0"></div>
-                <p class="garment-looks-note">All supported owned combinations, not just recommendations. Select a look to replace the outfit. Missing editorials stay marked.</p>
+                <div id="garment-looks-list" role="region" aria-label="All looks containing every selected owned piece" tabindex="0"></div>
+                <p class="garment-looks-note">Every listed owned piece constrains these looks. Click a piece to focus on it; click it again to return to all pieces. Select a look to replace the outfit. Missing editorials stay marked.</p>
               </aside>
             </section>
             <aside class="combinations" aria-labelledby="combination-title">
@@ -423,8 +452,8 @@ function collectionTypeButtons(): string {
 
 function renderGarments(resetScroll = false): void {
   const gallery = document.querySelector<HTMLElement>('#garments')!;
-  const items = wardrobe.filter((item) => matchesCollection(item, category, collectionType)
-    && `${item.name} ${item.detail}`.toLowerCase().includes(search.toLowerCase()));
+  const items = sortCollection(wardrobe.filter((item) => matchesCollection(item, category, collectionType)
+    && `${item.name} ${item.detail}`.toLowerCase().includes(search.toLowerCase())), collectionSort, collectionSortDirection);
   const next = items.map(item => ({ id: item.id, photo: tools?.photoFor(item.id) }));
   if (next.length && next.length === renderedGarments.length && next.every((item, index) =>
     item.id === renderedGarments[index].id && item.photo === renderedGarments[index].photo)) {
@@ -466,7 +495,7 @@ function renderSelectedPieces(): void {
     const olive = id === shortSleeveReference.id && look.shortSleeveColor === 'light-olive';
     const name = olive ? 'Olive half sleeve' : getGarment(id).name;
     const image = olive ? photograph('light-olive-half-sleeve-reference', '') : garmentPhoto(id);
-    return `<figure data-selected-piece="${id}">${owned ? `<button class="piece-browse" data-browse-garment="${id}" aria-label="See all looks with ${name}" aria-pressed="${exploredGarment === id}">${image}</button>` : image}<figcaption><strong>${name}</strong><span>${owned ? 'Owned piece' : 'Styling reference / not inventory'}</span></figcaption>${owned ? `<button class="remove-button" data-remove-piece="${id}" aria-label="Remove ${name} from selection">Remove<span class="remove-piece-name"> ${name}</span></button>` : ''}</figure>`;
+    return `<figure data-selected-piece="${id}">${owned ? `<button class="piece-browse" data-browse-garment="${id}" aria-label="See all looks with ${name}" aria-pressed="${exploredGarment === id}" aria-controls="garment-looks-list" aria-describedby="garment-looks-count">${image}</button>` : image}<figcaption><strong>${name}</strong><span>${owned ? 'Owned piece' : 'Styling reference / not inventory'}</span></figcaption>${owned ? `<button class="remove-button" data-remove-piece="${id}" aria-label="Remove ${name} from selection">Remove<span class="remove-piece-name"> ${name}</span></button>` : ''}</figure>`;
   }).join('') : '<p class="selection-empty">Your chosen pieces will appear here.</p>';
   gallery.scrollTop = scrollTop;
   document.querySelector('#selection-label')!.textContent = collectionSelection === undefined ? 'ON THE MODEL' : 'YOUR SELECTION';
@@ -476,23 +505,28 @@ function renderSelectedPieces(): void {
   renderGarmentLooks();
 }
 
+function garmentLookConstraints(): string[] {
+  const ids = collectionSelection ?? ownedPieces(preferences.outfit);
+  if (!ids.includes(exploredGarment)) exploredGarment = '';
+  return exploredGarment ? [exploredGarment] : ids;
+}
+
 function renderGarmentLooks(): void {
   const gallery = document.querySelector<HTMLElement>('#garment-looks-list')!;
-  document.querySelector<HTMLSelectElement>('#looks-garment')!.value = exploredGarment;
+  const ids = garmentLookConstraints();
+  const constraintKey = `${exploredGarment}:${[...ids].sort().join('|')}`;
   const count = document.querySelector<HTMLElement>('#garment-looks-count')!;
-  const note = document.querySelector<HTMLElement>('.garment-looks-note')!;
-  count.hidden = !exploredGarment; note.hidden = !exploredGarment;
-  if (!exploredGarment) {
-    gallery.replaceChildren(); gallery.dataset.exploredGarment = '';
-    count.textContent = '';
-    return;
-  }
   document.querySelectorAll<HTMLButtonElement>('[data-browse-garment]').forEach(button =>
     button.setAttribute('aria-pressed', String(button.dataset.browseGarment === exploredGarment)));
-  if (gallery.dataset.exploredGarment !== exploredGarment) {
-    const looks = garmentLooks(exploredGarment);
-    document.querySelector('#garment-looks-count')!.textContent =
-      `${looks.length} looks / ${looks.filter(hasOutfitArtwork).length} with editorials`;
+  gallery.setAttribute('aria-label', exploredGarment
+    ? `All looks containing ${getGarment(exploredGarment).name}`
+    : 'All looks containing every selected owned piece');
+  gallery.dataset.exploredGarment = exploredGarment;
+  if (gallery.dataset.constraintKey !== constraintKey) {
+    const looks = garmentLooks(ids);
+    count.textContent = ids.length
+      ? `${looks.length} looks / ${looks.filter(hasOutfitArtwork).length} with editorials · ${exploredGarment ? `Focused on ${getGarment(exploredGarment).name}` : `All ${ids.length} owned ${ids.length === 1 ? 'piece' : 'pieces'}`}`
+      : 'No owned pieces selected. Add a garment from Collection to see its looks.';
     gallery.innerHTML = looks.length ? looks.map(look => {
       const style = fashionDirections.find(style => styleMatchesOutfit(style, look))!;
       return `<button class="garment-look" data-garment-look="${outfitKey(look)}" data-look-image="${outfitImage(look)}" aria-pressed="false">
@@ -501,8 +535,10 @@ function renderGarmentLooks(): void {
           : outfitQuickLook(boardForOutfit(look)!)}</span>
         <span class="garment-look-copy"><small>${style.name}</small><strong>${outfitEditorialTitle(look)}</strong><span>${outfitLabel(look)}</span>${!hasOutfitArtwork(look) ? outfitTemplateNote(boardForOutfit(look)!) : ''}<em>View look &rarr;</em></span>
       </button>`;
-    }).join('') : '<p class="selection-empty">No supported combinations for this piece yet.</p>';
-    gallery.dataset.exploredGarment = exploredGarment;
+    }).join('') : `<p class="selection-empty">${ids.length
+      ? 'No supported looks contain all these pieces together. Click one listed piece to explore it, or remove a piece to broaden the results.'
+      : 'Choose owned garments in Collection. Their supported looks will appear here automatically.'}</p>`;
+    gallery.dataset.constraintKey = constraintKey;
     gallery.scrollTop = 0;
   }
   const active = requestedLook ?? (collectionSelection === undefined || matchCollection(collectionSelection, preferences.outfit)
@@ -703,6 +739,8 @@ function renderCombinations(): void {
       }
       for (const recipe of standaloneCosplayLooks) {
         document.querySelector<HTMLSelectElement>(`[data-cosplay-bottom="${recipe.id}"]`)!.value = cosplaySelections[recipe.id].bottomId;
+        const hem = document.querySelector<HTMLSelectElement>(`[data-cosplay-hem="${recipe.id}"]`);
+        if (hem) hem.value = outfitTuck(cosplaySelections[recipe.id])!;
       }
       continue;
     }
@@ -851,27 +889,51 @@ app.addEventListener('click', (event) => {
     collectionType = 'all';
     document.querySelectorAll<HTMLButtonElement>('[data-category]').forEach((filter) => filter.setAttribute('aria-pressed', String(filter.dataset.category === category)));
     document.querySelector('#collection-types')!.innerHTML = collectionTypeButtons();
-    document.querySelector('#collection-type-label')!.textContent = 'All types';
+    const typeLabel = document.querySelector<HTMLElement>('#collection-type-label')!;
+    typeLabel.textContent = 'All types';
+    typeLabel.hidden = true;
     renderGarments(true);
   }
   if (button.dataset.collectionType) {
     const type = collectionTypes.find(type => type.id === button.dataset.collectionType);
     if (button.dataset.collectionType !== 'all' && !type) throw new Error('Choose an existing garment type.');
     collectionType = type?.id ?? 'all';
-    document.querySelector('#collection-type-label')!.textContent = type?.label ?? 'All types';
+    const typeLabel = document.querySelector<HTMLElement>('#collection-type-label')!;
+    typeLabel.textContent = type?.label ?? 'All types';
+    typeLabel.hidden = !type;
     document.querySelectorAll<HTMLButtonElement>('[data-collection-type]').forEach(filter =>
       filter.setAttribute('aria-pressed', String(filter.dataset.collectionType === collectionType)));
     renderGarments(true);
   }
+  if (button.dataset.collectionSort) {
+    const method = collectionSortMethods.find(method => method.id === button.dataset.collectionSort);
+    if (!method) throw new Error('Choose an existing Collection sort method.');
+    collectionSort = method.id;
+    const label = document.querySelector<HTMLElement>('#collection-sort-label')!;
+    label.textContent = `Sort: ${method.label}`;
+    label.setAttribute('aria-label', `Sort collection: ${method.label}`);
+    document.querySelectorAll<HTMLButtonElement>('[data-collection-sort]').forEach(option =>
+      option.setAttribute('aria-pressed', String(option.dataset.collectionSort === collectionSort)));
+    document.querySelector<HTMLDetailsElement>('#collection-sort-picker')!.open = false;
+    label.focus();
+    renderGarments(true);
+  }
+  if (button.id === 'collection-sort-direction') {
+    collectionSortDirection = collectionSortDirection === 'asc' ? 'desc' : 'asc';
+    button.dataset.direction = collectionSortDirection;
+    const next = collectionSortDirection === 'asc' ? 'descending' : 'ascending';
+    button.setAttribute('aria-label', `Sort ${next}`);
+    button.title = `${collectionSortDirection === 'asc' ? 'Ascending' : 'Descending'}. Switch to ${next}.`;
+    renderGarments(true);
+  }
   if (button.dataset.garment) {
     const id = button.dataset.garment;
-    exploredGarment = id;
     const selected = collectionSelection ?? ownedPieces(preferences.outfit);
     selectCollection(selected.includes(id) ? selected.filter(piece => piece !== id) : [...selected, id]);
     document.querySelector<HTMLElement>(`[data-selected-piece="${id}"]`)?.scrollIntoView({ block: 'nearest' });
   }
   if (button.dataset.browseGarment) {
-    exploredGarment = button.dataset.browseGarment;
+    exploredGarment = exploredGarment === button.dataset.browseGarment ? '' : button.dataset.browseGarment;
     renderGarmentLooks();
     showPanel('preview');
   }
@@ -885,7 +947,7 @@ app.addEventListener('click', (event) => {
     exportCombinationRequest(recipe, document.querySelector<HTMLElement>('#board-export-status')!);
   }
   if (button.dataset.garmentLook) {
-    const look = garmentLooks(exploredGarment).find(outfit => outfitKey(outfit) === button.dataset.garmentLook);
+    const look = garmentLooks(garmentLookConstraints()).find(outfit => outfitKey(outfit) === button.dataset.garmentLook);
     if (look) {
       if (hasOutfitArtwork(look) || look.outerId) wear(look);
       else selectCollection(ownedPieces(look), look);
@@ -908,6 +970,9 @@ app.addEventListener('click', (event) => {
   }
   if (button.dataset.galleryTuck && button.dataset.styleGroup) {
     galleryUntucked[button.dataset.styleGroup] = button.dataset.galleryTuck === 'untucked';
+    for (const look of standaloneCosplayLooks) if ('styleId' in look && look.styleId === button.dataset.styleGroup) {
+      cosplaySelections[look.id] = { ...cosplaySelections[look.id], tuck: button.dataset.galleryTuck as 'tucked' | 'untucked' };
+    }
     renderCombinations();
   }
   if (isGalleryOuter(button.dataset.galleryOuter)) {
@@ -965,14 +1030,6 @@ app.addEventListener('change', event => {
     document.querySelector<HTMLSelectElement>(`[data-saved-variant="${CSS.escape(select.dataset.savedVariant)}"]`)!.focus({ preventScroll: true });
     return;
   }
-  if (select.id === 'looks-garment') {
-    exploredGarment = select.value;
-    if (exploredGarment) {
-      const selected = collectionSelection ?? ownedPieces(preferences.outfit);
-      selectCollection(selected.includes(exploredGarment) ? [...selected] : [...selected, exploredGarment]);
-    } else renderSelectedPieces();
-    return;
-  }
   if (select.dataset.galleryShirt) {
     const style = fashionDirections.find(item => item.id === select.dataset.galleryShirt);
     if (!style || !galleryShirtChoices(style).some(garment => garment.id === select.value)) {
@@ -986,10 +1043,12 @@ app.addEventListener('change', event => {
     const id = select.dataset.cosplayInner ?? select.dataset.cosplayBottom ?? select.dataset.cosplayHem;
     const standalone = standaloneCosplayLooks.find(look => look.id === id);
     if (standalone) {
-      if (select.dataset.cosplayInner || !standalone.bottomIds.includes(select.value)) {
-        throw new Error(`Choose an allowed owned bottom for ${standalone.name}.`);
+      if (select.dataset.cosplayInner || !(select.dataset.cosplayHem
+        ? standaloneHems(standalone) : standalone.bottomIds).includes(select.value as 'tucked' | 'untucked')) {
+        throw new Error(`Choose an allowed owned bottom or hem for ${standalone.name}.`);
       }
-      cosplaySelections[standalone.id] = { topId: standalone.garmentId, bottomId: select.value };
+      cosplaySelections[standalone.id] = { ...cosplaySelections[standalone.id],
+        ...(select.dataset.cosplayHem ? { tuck: select.value as 'tucked' | 'untucked' } : { bottomId: select.value }) };
       renderCombinations();
       return;
     }
@@ -1147,14 +1206,14 @@ function exportCombinationRequest(recipe: OutfitBoardRecipe | undefined, status:
     const base = combinationRequest(recipe?.garmentIds ?? collectionSelection ?? [],
       new URL(import.meta.env.BASE_URL, location.href).href, undefined, recipe?.outfit ?? requestedLook);
     const policy = imageGenerationPolicy(recipe);
-    const photo = recipe && !recipe.images ? photoTemplateFor(recipe) : undefined;
+    const photo = recipe && !recipe.images && !photographicPreviewPending(recipe) ? photoTemplateFor(recipe) : undefined;
     const request = { ...base, imageGeneration: policy,
       template: photo && recipe ? { kind: photo.fixedPhotograph ? 'shared-photographic-preview' : 'masked-photographic-colour-preview',
         fixedPhotograph: photo.fixedPhotograph ?? false, sourcePhoto: photo.photo,
         sourceSHA256: photo.sha256, masks: photo.masks, limits: photo.limits, ...(photo.crop ? { crop: photo.crop } : {}),
         style: photo.family, garmentIds: recipe.garmentIds,
         hem: recipe.hem, approximate: true, generatedImageFiles: 0 } : null,
-      preview: recipe ? { kind: recipe.images ? 'existing-ai-editorial' : photo?.fixedPhotograph ? 'shared-photographic-preview' : 'masked-photographic-colour-preview',
+      preview: recipe ? { kind: recipe.images ? 'existing-ai-editorial' : !photo ? 'photographic-preview-unavailable' : photo.fixedPhotograph ? 'shared-photographic-preview' : 'masked-photographic-colour-preview',
         garmentIds: recipe.garmentIds, hem: recipe.hem } : null,
       privacy: 'Only selected inventory details, illustrative reference paths and this combination’s personal rating when readable. No private photos, other ratings, saved looks, diary or account data.',
       agentBrief: [

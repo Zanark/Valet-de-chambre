@@ -1,8 +1,33 @@
 import { describe, expect, it } from 'vitest';
 import { collectionTypes, garmentCollectionType, matchesCollection } from '../src/collection-filters';
 import { getGarment, wardrobe } from '../src/wardrobe';
+import { sortCollection } from '../src/collection-sort';
 
 describe('Collection browsing categories', () => {
+  it('sorts recorded online additions in either direction and leaves unknown dates last without changing inventory', () => {
+    const items = ['white-tee', 'blue-jeans', 'brown-waffle'].map(getGarment);
+    const dates = { 'white-tee': { addedAt: '2026-12-15T17:55:48Z' },
+      'blue-jeans': { addedAt: '2026-12-20T11:00:00Z' } };
+    expect(sortCollection(items, 'added', 'asc', dates).map(item => item.id))
+      .toEqual(['white-tee', 'blue-jeans', 'brown-waffle']);
+    expect(sortCollection(items, 'added', 'desc', dates).map(item => item.id))
+      .toEqual(['blue-jeans', 'white-tee', 'brown-waffle']);
+    expect(sortCollection(items, 'added', 'desc', { ...dates, 'blue-jeans': { addedAt: 'unrecorded' } }).map(item => item.id))
+      .toEqual(['white-tee', 'blue-jeans', 'brown-waffle']);
+    expect(items.map(item => item.id)).toEqual(['white-tee', 'blue-jeans', 'brown-waffle']);
+  });
+  it('keeps stable same-date ties and sorts names, types and original collection order independently', () => {
+    const items = [{ ...getGarment('white-tee'), name: 'Zulu' }, { ...getGarment('blue-jeans'), name: 'Beta' },
+      { ...getGarment('brown-waffle'), name: 'Alpha' }];
+    expect(sortCollection(items, 'name', 'asc').map(item => item.id)).toEqual(['brown-waffle', 'blue-jeans', 'white-tee']);
+    expect(sortCollection(items, 'name', 'desc').map(item => item.id)).toEqual(['white-tee', 'blue-jeans', 'brown-waffle']);
+    expect(sortCollection(items, 'type', 'asc').map(item => item.id)).toEqual(['brown-waffle', 'white-tee', 'blue-jeans']);
+    expect(sortCollection(items, 'collection', 'desc')).toEqual([...items].reverse());
+    const tiedDates = Object.fromEntries(items.map(item => [item.id, { addedAt: '2026-12-15T17:55:48Z' }]));
+    expect(sortCollection(items, 'added', 'asc', tiedDates)).toEqual(items);
+    expect(sortCollection(items, 'added', 'desc', tiedDates)).toEqual(items);
+    expect(sortCollection([], 'added', 'desc')).toEqual([]);
+  });
   it('groups actual shackets with Tops without changing their outerwear identity', () => {
     for (const outer of wardrobe.filter(item => item.category === 'outerwear' && item.model === 'shacket')) {
       expect(matchesCollection(outer, 'top', 'shackets')).toBe(true);

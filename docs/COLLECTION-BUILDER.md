@@ -1,5 +1,69 @@
 # Collection: an exact selection, not an invented outfit
 
+## 24 December: a quiet ordering control, not another filter
+
+The right-hand **All types** caption is replaced by a restrained sort card.
+Its method opens independently of the arrow at its right. Methods are
+**Date added online**, **Name**, **Garment type** and the original
+**Collection order**; the arrow switches ascending/descending without opening
+the menu. The owner's later screenshot explicitly makes **Date added online,
+descending/newest first** the fresh-page default. The explanatory online-date
+sentence was removed at the owner's request.
+
+Sorting happens after the existing category, type and description-search
+intersection. It never mutates inventory, selected pieces, the current outfit,
+private photos, ratings or exports. Equal dates/types/names keep their existing
+relative order. An unrecorded publication date remains unknown and sorts last
+in either direction; a newly requested or failed garment is not an online
+addition. The method/direction choice is visit-only, not a new storage schema.
+
+`src/collection-added.json` records the first **successful Pages publication**
+containing each installed identity. The initial backfill reads103 deployment
+records and resolves all70 current garments, with no skipped source snapshots.
+It resolves the actual publisher commit for an onboarding Action and the
+reviewed source pin for the historical qualified deployment route, rather than
+mistaking a workflow's trigger commit for its artifact. File restoration dates,
+request/review dates and purchase information are not inputs.
+
+After an actual new publication, use the scoped Zanark credential runner with
+`node scripts\refresh-collection-added.mjs --write` to refresh this static
+public ledger for the next qualified source. Without `--write` the helper
+reports evidence only; it does not deploy or generate imagery. The browser
+does not call GitHub or guess missing historical dates.
+
+The combined build and180 domain cases pass at unchanged deadlines. Seven
+responsive Edge journeys cover independent targets, keyboard/dismissal,
+filters/search, both themes, retained selection and reload defaults. The first
+390px journey caught the sort card intercepting clicks at the centre of the
+type summary. Giving that summary its actual remaining width fixes the
+overlap without force-clicks or longer timeouts. Native320px light,390px dark
+and1440px dark captures were inspected; this is local qualification, not owner
+appearance acceptance or a new deployed-source claim. The maintenance helper
+refuses source writes if an unreadable historical snapshot could conceal an
+earlier publication.
+
+## 24 December: listed pieces constrain the explorer
+
+The separate **Explore a garment** dropdown is removed. By default, **Looks
+with this piece** lists supported owned looks containing **every owned garment
+currently shown in The pieces**, including the normal existing outfit. Adding
+or removing a Collection piece updates this intersection immediately. Empty
+selections explain how to choose garments; incompatible selections explain how
+to broaden the results rather than silently dropping a garment.
+
+Click a listed garment photograph to focus the explorer on **only that piece**.
+Click it again to return to the intersection. These are native toggle buttons
+with `aria-pressed`, an associated results region and a live scope/count.
+Enter and Space work without moving keyboard focus or changing the outfit.
+Remove remains separate; removing the focused piece or clearing all pieces
+clears the focus. Reference-only styling is never an owned constraint.
+
+Existing layer order, supported hems, alias collapsing, personal records,
+photo overrides and exact exports are unchanged. Only **The look** panel's
+outer corners become rectangular; other tabs, garment cards and photo-frame
+rounding are retained. This private candidate is locally qualified, not
+promoted, published or accepted by the owner.
+
 ## 22 December: reaching a control is not the same as never scrolling
 
 The complete Website gate exposed an older assumption that Clear all must
@@ -70,7 +134,7 @@ count and one5000ms board-test timeout remain recorded in workstream86; no
 timeout or optical gate was weakened. This is scoped local qualification,
 not the complete hosted suite, successful Pages delivery or owner acceptance.
 
-## 20 December: deliberate exploration and a colour study
+## 20 December: deliberate exploration and a colour study (historical selector)
 
 The garment selector now defaults to an empty **Choose a garment** option.
 Choosing a garment adds it to **The Pieces** without duplicating an existing
@@ -122,15 +186,15 @@ it does not reverse the newer Styles / Pairings names.
 
 ### Explore every look containing one piece
 
-**The look** is now available as a full-width panel on desktop too. Its left
+**The look** is available as a full-width panel on desktop too. Its left
 rail keeps the selected pieces, the middle keeps the complete portrait, and
-the right rail lists **Looks with this piece**. Choose any owned garment in
-the selector or activate a selected garment's photograph. Collection choices
-also set the garment being explored. Browsing does not change the outfit.
+the right rail lists **Looks with this piece**. All listed owned pieces
+constrain results unless one selected garment photograph is explicitly
+focused. Browsing and changing focus do not change the outfit.
 
-The list is a membership query over the existing supported catalogue, not an
-intersection of the current selection and not the smaller recommendation
-pool. A half sleeve appears both on its own and as a supported outer; a
+The list is an intersection over the existing supported catalogue, not the
+smaller recommendation pool. Single-piece focus is a membership query over
+that same catalogue. A half sleeve appears both on its own and as a supported outer; a
 trouser includes every supported shirt, hem and layer. Unsupported layer
 colours, historical unowned references and planned joggers are not invented.
 Pending owned colours are included and explicitly say their editorial is

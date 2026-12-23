@@ -52,8 +52,12 @@ export function fashionReview(outfit: Outfit) {
     && authored?.version !== 'valet-fashion-v35-yuji-itadori'
     && authored?.version !== 'valet-fashion-v34-spider-man'
     && authored?.version !== 'valet-fashion-v36-spider-man-stitched'
+    && authored?.version !== 'valet-fashion-v38-spider-man-stitched-tucked'
     && authored?.version !== 'valet-fashion-v37-ben-10-alien-force'
     && authored?.version !== 'valet-fashion-v37-konoha-leaf'
+    && authored?.version !== 'mandarin-brown-private-v1'
+    && authored?.version !== 'valet-fashion-2026-12-24-olive-mandarin-untucked'
+    && authored?.version !== 'valet-fashion-mandarin-black-v2-button-through'
     ? ' Owner correction, 22 December 2026: these bottoms are cargo jeans, not non-denim cargo trousers. Their existing component points and reasoning are the pre-correction snapshot, not recalibrated denim assessments. Older fabric wording is not the current garment fact; denim texture and drape require reassessment. Colour, utility-pocket identity and private ratings are retained; fibre, weight and personal fit remain unknown.'
     : '';
   return {
@@ -70,7 +74,7 @@ export function fashionReview(outfit: Outfit) {
       : outfit.topId === ben10AlienForce.garmentId
       ? 'Scores the metadata-described owned closed green Ben 10: Alien Force jacket with white wearer-left stripe and 10 patch, two white wearer-right forearm bands, black collar and zipper tape, and the actual selected dark indigo or black cargo jeans. Standalone untucked straight hem; no selectable inner or extra outer. One unchanged shared photograph retains pictured black-denim geometry and colour for the dark-indigo selection; actual product boards and separate personal ratings/export identities remain. Listing-attributed fleece is not verified fibre, weight or drape. No photographs inspected for this assessment. Not personal fit, model, Omnitrix, accessories, pose, footwear or lighting.'
       : outfit.topId === spiderManStitched.garmentId
-      ? 'Scores ONE owned integrated black/red stitched-sleeve crew top with permanently attached red full sleeves and selected owned black or charcoal cargo bottoms, untucked. No separate inner, outer, cap or accessories are inferred. Red sleeves remain unchanged in the bottom-only masked reusable photograph. Straight denim geometry is retained for joggers and visibly disclosed; product boards show the actual selected garment. Not personal fit, exact fabric, footwear, pose, lighting or the model.'
+      ? `Scores ONE owned integrated black/red stitched-sleeve crew top with permanently attached red full sleeves and selected owned black or charcoal cargo bottoms, ${outfitTuck(outfit)}. No separate inner, outer, cap or accessories are inferred. ${outfitTuck(outfit) === 'tucked' ? 'This tucked assessment is metadata-led; its model photograph is unavailable and no photographed tuck or hem geometry is claimed.' : 'Red sleeves remain unchanged in the bottom-only masked reusable photograph. Straight denim geometry is retained for joggers and visibly disclosed;'} product boards show the actual selected garment. Not personal fit, exact fabric, footwear, pose, lighting or the model.`
       : outfit.topId === yuji.garmentId
       ? 'Scores the described owned standalone untucked navy Yuji pullover with its actual red hood, high wrap neck, two gold neck buttons, separate gold left-chest button, red cuffs and selected black or dark indigo cargo bottoms. No additional layers, ordinary blue denim or charcoal are authorized. Bottom-only recolouring retains photographed jogger geometry for denim; the selected product references show actual construction. Not personal fit, exact fibre, scars, face, fist energy, pose, footwear, lighting or model.'
       : outfit.topId === kakashi.garmentId

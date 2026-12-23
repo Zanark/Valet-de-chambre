@@ -2,7 +2,7 @@ import { onboardedEntries } from '../src/onboarded-garments.generated';
 import cosplay from '../src/cosplay-style.json' with { type: 'json' };
 import raimon from '../src/raimon-style.json' with { type: 'json' };
 import yuji from '../src/yuji-style.json' with { type: 'json' };
-import { standaloneCosplayLooks } from '../src/standalone-cosplay';
+import { standaloneCosplayLooks, standaloneHems } from '../src/standalone-cosplay';
 import { cosplayHems } from '../src/cosplay-hems';
 import { konohaLeafId } from '../src/konoha-leaf-data';
 import { carpenterCombinations, carpenterInners, carpenterOuters, hoodieCombinations, hoodieTops, mandarinBottoms, mandarinCombinations, mandarinTops, shacketCombinations, shacketInners, shacketOuters, sweatshirtCombinations, sweatshirtTops } from '../src/wardrobe';
@@ -12,9 +12,9 @@ const shacketOnlyLong = onboardedEntries.filter(entry => entry.garment.id === ko
 const restricted = new Set([...cosplay.looks.map(look => look.outerId), raimon.garmentId]);
 const short = onboardedEntries.filter(entry => entry.garment.model === 'short-sleeve' && !restricted.has(entry.garment.id)).length;
 const cosplayGroups = cosplay.looks.reduce((sum, look) => sum + look.innerIds.length * look.bottomIds.length, 0) + standaloneCosplayLooks.reduce((sum, look) => sum + look.bottomIds.length, 0);
-const cosplayLooks = cosplay.looks.reduce((sum, look) => sum + look.innerIds.length * look.bottomIds.length * cosplayHems(look).length, 0) + standaloneCosplayLooks.reduce((sum, look) => sum + look.bottomIds.length, 0);
+const cosplayLooks = cosplay.looks.reduce((sum, look) => sum + look.innerIds.length * look.bottomIds.length * cosplayHems(look).length, 0) + standaloneCosplayLooks.reduce((sum, look) => sum + look.bottomIds.length * standaloneHems(look).length, 0);
 const cosplayLegacy = cosplay.looks.reduce((sum, look) => sum + look.innerIds.length * cosplayHems(look).length * look.bottomIds.filter(id => id === 'black-cargos' || id === 'blue-jeans').length, 0)
-  + standaloneCosplayLooks.reduce((sum, look) => sum + look.bottomIds.filter(id => id === 'black-cargos' || id === 'blue-jeans').length, 0);
+  + standaloneCosplayLooks.reduce((sum, look) => sum + look.bottomIds.filter(id => id === 'black-cargos' || id === 'blue-jeans').length * standaloneHems(look).length, 0);
 const outerwear = shacketOuters().length;
 const hoodies = hoodieTops().length;
 const hoodieLooks = hoodieCombinations().length;
@@ -55,12 +55,12 @@ export const wardrobeCounts = {
   legacyTrouserImages: 265 + 4 * shacketOnlyLong + 2 * (5 * long + 13 * short + long * short) + shacketLegacyTrouserLooks + sweatshirts + cosplayLegacy + mandarinLegacyLooks,
   missingPhotos: variants - 57, missingSupported: supported - 57,
   trouserLooks: 66 + 2 * shacketOnlyLong + 5 * long + 13 * short + long * short + outerwear * shacketInners().length + sweatshirts
-    + cosplay.looks.reduce((sum, look) => sum + (look.bottomIds.includes('deep-charcoal-cargos') ? look.innerIds.length : 0), 0) + standaloneCosplayLooks.filter(look => look.bottomIds.includes('deep-charcoal-cargos')).length + mandarinShirts,
+    + cosplay.looks.reduce((sum, look) => sum + (look.bottomIds.includes('deep-charcoal-cargos') ? look.innerIds.length : 0), 0) + standaloneCosplayLooks.filter(look => look.bottomIds.includes('deep-charcoal-cargos')).reduce((sum, look) => sum + standaloneHems(look).length, 0) + mandarinShirts,
   existingHenleyLooks: (5 + cargoDenim + pleated) * halfCount, existingHenleyGroups: (5 + cargoDenim + pleated) * (halfCount + 1),
   cosplayInnerLooks: (id: string) => cosplay.looks.reduce((sum, look) => sum + (look.innerIds.includes(id) ? look.bottomIds.length * cosplayHems(look).length : 0), 0),
   cosplayInnerGroups: (id: string) => cosplay.looks.reduce((sum, look) => sum + (look.innerIds.includes(id) ? look.bottomIds.length : 0), 0),
   unrestrictedOuterGroups: (5 + cargoDenim + pleated) * (1 + longCount) + carpenters * (1 + carpenterInners().length),
   styleFamilies: 5 + Number(outerwear > 0) + Number(hoodies > 0) + Number(sweatshirts > 0) + Number(pleated > 0) + Number(carpenters > 0) + Number(mandarinShirts > 0),
   styleVariants: 13 + standaloneJackets + standaloneHoodies + stitchedTops + cosplay.looks.length - 4 + (outerwear > 0 ? 2 : 0) + Number(hoodies > 0) + 3 * Number(sweatshirts > 0) + (pleated > 0 ? 4 : 0) + (carpenters > 0 ? 3 : 0) + (mandarinShirts > 0 ? mandarinKinds : 0),
-  styleIdentities: 19 + standaloneJackets + standaloneHoodies + stitchedTops + cosplay.looks.reduce((sum, look) => sum + cosplayHems(look).length, 0) - 4 + (outerwear > 0 ? 2 : 0) + Number(hoodies > 0) + 3 * Number(sweatshirts > 0) + (pleated > 0 ? 5 : 0) + (carpenters > 0 ? 5 : 0) + (mandarinShirts > 0 ? mandarinKinds : 0),
+  styleIdentities: 19 + standaloneJackets + standaloneHoodies + 2 * stitchedTops + cosplay.looks.reduce((sum, look) => sum + cosplayHems(look).length, 0) - 4 + (outerwear > 0 ? 2 : 0) + Number(hoodies > 0) + 3 * Number(sweatshirts > 0) + (pleated > 0 ? 5 : 0) + (carpenters > 0 ? 5 : 0) + (mandarinShirts > 0 ? mandarinKinds : 0),
 };

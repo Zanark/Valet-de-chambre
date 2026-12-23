@@ -34,9 +34,14 @@ export function ownedPieces(outfit: Outfit): string[] {
   return outfitGarmentIds(outfit).filter(id => wardrobe.some(item => item.id === id));
 }
 
-export function garmentLooks(id: string): Outfit[] {
-  selectedGarments([id]);
-  const looks = ownedLooks.filter(outfit => outfitGarmentIds(outfit).includes(id));
+export function garmentLooks(selection: string | readonly string[]): Outfit[] {
+  const ids = typeof selection === 'string' ? [selection] : selection;
+  selectedGarments(ids);
+  if (!ids.length) return [];
+  const looks = ownedLooks.filter(outfit => {
+    const pieces = outfitGarmentIds(outfit);
+    return ids.every(id => pieces.includes(id));
+  });
   return [...new Map(looks.map(outfit => [outfitImage(outfit), outfit])).values()]
     .sort((a, b) => Number(hasOutfitArtwork(b)) - Number(hasOutfitArtwork(a)));
 }

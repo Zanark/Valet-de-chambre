@@ -5,15 +5,15 @@ import templates from '../../src/outfit-photo-templates.json' with { type: 'json
 import raimon from '../../src/raimon-style.json' with { type: 'json' };
 import naruto from '../../src/naruto-style.json' with { type: 'json' };
 import kakashi from '../../src/kakashi-style.json' with { type: 'json' };
-import { standaloneCosplayLooks } from '../../src/standalone-cosplay';
+import { standaloneCostumeLooks } from '../../src/standalone-cosplay';
 import { cosplayHems } from '../../src/cosplay-hems';
 import { bounds, choosePieces, click, enter, openOptions, openStyle, setTheme } from './viewport-helpers';
 
 const bases: Record<string, { masks: { top?: string; bottom?: string } }> = templates;
 const cosplayCombinationCount = cosplay.looks.reduce((sum, recipe) => sum + recipe.innerIds.length * recipe.bottomIds.length, 0)
-  + standaloneCosplayLooks.reduce((sum, look) => sum + look.bottomIds.length, 0);
+  + standaloneCostumeLooks.reduce((sum, look) => sum + look.bottomIds.length, 0);
 const cosplayVariantCount = cosplay.looks.reduce((sum, recipe) => sum + recipe.innerIds.length * recipe.bottomIds.length * cosplayHems(recipe).length, 0)
-  + standaloneCosplayLooks.reduce((sum, look) => sum + look.bottomIds.length, 0);
+  + standaloneCostumeLooks.reduce((sum, look) => sum + look.bottomIds.length, 0);
 
 for (const { config, edition } of [
   { config: naruto, edition: 'valet-fashion-v32-naruto' },
@@ -110,7 +110,7 @@ test('raimon-jersey onboarding preserves all ten standalone Fire Tornado preview
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('./'); await enter(page);
   const family = await openStyle(page, 'cosplay');
-  await expect(family.locator('.cosplay-choice')).toHaveCount(cosplay.looks.length + standaloneCosplayLooks.length);
+  await expect(family.locator('.cosplay-choice')).toHaveCount(cosplay.looks.length + standaloneCostumeLooks.length);
   await expect(family.locator(`[data-cosplay-inner="${raimon.id}"]`)).toHaveCount(0);
   expect(await family.locator(`[data-cosplay-bottom="${raimon.id}"] option`).evaluateAll(options => options.map(option => (option as HTMLOptionElement).value))).toEqual(raimon.bottomIds);
   await mkdir('.local/garment-onboarding/raimon-jersey/rendered', { recursive: true });
@@ -232,7 +232,7 @@ for (const recipe of cosplay.looks.filter(look => !('hems' in look))) {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto('./'); await enter(page);
     const family = await openStyle(page, 'cosplay');
-    await expect(family.locator('.cosplay-choice')).toHaveCount(cosplay.looks.length + standaloneCosplayLooks.length);
+    await expect(family.locator('.cosplay-choice')).toHaveCount(cosplay.looks.length + standaloneCostumeLooks.length);
     await expect(family.locator('[data-gallery-tuck],[data-gallery-outer],[data-gallery-shirt]')).toHaveCount(0);
     await expect(family.locator('summary img')).toHaveAttribute('src', /cosplay-classic-omnitrix\.webp\?v=/);
     expect(await family.locator(`[data-cosplay-inner="${recipe.id}"] option`).evaluateAll(options => options.map(option => (option as HTMLOptionElement).value))).toEqual(recipe.innerIds);
@@ -349,7 +349,8 @@ test('green-cargo-joggers onboarding preserves phone Classic rating, Saved and t
     topId: 'black-henley', outerId: 'ben-ten-classic-half-sleeve', bottomId: 'green-cargo-joggers',
   }));
   expect(handoff.outfitChoices.filter((look: { outfit: { bottomId: string } }) => look.outfit.bottomId === 'green-cargo-joggers')).toHaveLength(1);
-  expect(handoff.imageCoverage.combinations.filter((look: { cosplayId: string | null }) => look.cosplayId)).toHaveLength(cosplayVariantCount);
+  expect(handoff.imageCoverage.combinations.filter((look: { cosplayId: string | null }) =>
+    look.cosplayId && look.cosplayId !== 'spider-man-stitched')).toHaveLength(cosplayVariantCount);
   await page.keyboard.press('Escape');
   await bounds(page);
 });

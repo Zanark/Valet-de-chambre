@@ -3,7 +3,7 @@ import { join } from 'node:path';
 import { expect, test } from '@playwright/test';
 import { onboardedEntries } from '../../src/onboarded-garments.generated';
 import { outfitCatalogue } from '../../src/outfit-catalogue';
-import { outfitKey } from '../../src/wardrobe';
+import { mandarinBottoms, outfitKey } from '../../src/wardrobe';
 import { click, enter, openOptions, openStyle } from './viewport-helpers';
 import cosplay from '../../src/cosplay-style.json' with { type: 'json' };
 import { standaloneCosplayLooks } from '../../src/standalone-cosplay';
@@ -58,7 +58,7 @@ for (const entry of onboardedEntries.filter(entry => requested.has(entry.garment
     const actualKeys = new Set(variants.flatMap(variant => variant.privateOutfitKeys));
     expect([...actualKeys].sort()).toEqual(Object.keys(entry.compositions).sort());
     if (mandarin) {
-      expect(variants).toHaveLength(15);
+      expect(variants.map(variant => variant.outfit!.bottomId).sort()).toEqual(mandarinBottoms().map(bottom => bottom.id).sort());
       for (const variant of variants) {
         expect(variant.hem).toBe('untucked');
         expect(variant.outfit?.topId).toBe(id);
@@ -164,7 +164,10 @@ for (const entry of onboardedEntries.filter(entry => requested.has(entry.garment
       await expect(page.locator('#selected-look')).toHaveAttribute('data-outer', id);
     } else if (mandarin) {
       const family = await openStyle(page, 'mandarin-collar');
-      await family.locator('[data-gallery-shirt="mandarin-collar"]').selectOption(id);
+      const shirts = family.locator('[data-gallery-shirt="mandarin-collar"]');
+      if (await shirts.isEnabled()) await shirts.selectOption(id);
+      else await expect(shirts.locator('option')).toHaveCount(1);
+      await expect(shirts).toHaveValue(id);
       await family.locator('[data-gallery-bottom="mandarin-collar"][data-trouser-kind="cargo"]').selectOption('black-cargos');
       await expect(family.locator('[data-gallery-tuck],[data-gallery-outer],[data-gallery-outerwear]')).toHaveCount(0);
       await expect(family.locator('[data-gallery-bottom][data-trouser-kind="cargo-jogger"]')).toHaveCount(0);

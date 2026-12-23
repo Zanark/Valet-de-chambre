@@ -28,9 +28,9 @@ export const collectionTypes = [
 export type CollectionType = typeof collectionTypes[number]['id'];
 
 export function garmentCollectionType(garment: Garment): CollectionType {
+  if (garment.model === 'stitched-top') return 'oversized-full-sleeves';
   if (cosplayGarmentIds.has(garment.id)) return 'cosplay';
   switch (garment.model) {
-    case 'stitched-top': return 'cosplay';
     case 'hoodie': return 'hoodies';
     case 'sweatshirt': return 'sweatshirts';
     case 'mandarin-shirt': return 'mandarin-collar';

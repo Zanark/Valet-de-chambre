@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { collectionTypes, matchesCollection } from '../../src/collection-filters';
 import { wardrobe } from '../../src/wardrobe';
+import { collectionAddedDates, sortCollection } from '../../src/collection-sort';
 import { enter, openOptions, openPanel, setTheme } from './viewport-helpers';
 
 for (const viewport of [{ width: 1440, height: 1100 }, { width: 390, height: 844 }, { width: 320, height: 568 }, { width: 844, height: 390 }]) {
@@ -43,7 +44,7 @@ for (const viewport of [{ width: 1440, height: 1100 }, { width: 390, height: 844
     const cards = page.locator('#garments [data-garment]');
     expect(await cards.locator('.garment-info').evaluateAll(nodes => nodes.map(node => ({
       text: node.textContent, children: node.children.length, name: node.querySelector('strong')?.textContent,
-    })))).toEqual(wardrobe.map(item => ({ text: item.name, children: 1, name: item.name })));
+    })))).toEqual(sortCollection(wardrobe, 'added', 'desc').map(item => ({ text: item.name, children: 1, name: item.name })));
     await expect(cards.locator('.garment-number,.selected-check')).toHaveCount(0);
     const selection = await page.locator('[data-selected-piece]').evaluateAll(nodes => nodes.map(node => node.getAttribute('data-selected-piece')));
     await expect(buttons).toHaveCount(collectionTypes.length + 1);
@@ -110,7 +111,8 @@ for (const viewport of [{ width: 1440, height: 1100 }, { width: 390, height: 844
     await expect(cards).toHaveCount(wardrobe.filter(item => matchesCollection(item, 'bottom', 'cargo-trousers')).length);
     await page.locator('[data-collection-type=straight-fit-jeans]').click();
     await expect(cards).toHaveCount(2);
-    await expect(cards.locator('.garment-info')).toContainText(['Washed blue jeans', 'Light-grey plain denim']);
+    await expect(cards.locator('.garment-info')).toContainText(sortCollection(wardrobe.filter(item =>
+      matchesCollection(item, 'bottom', 'straight-fit-jeans')), 'added', 'desc').map(item => item.name));
     await expect(page.locator('#garments [data-garment=blue-jeans]')).toHaveCount(1);
     await expect(page.locator('#garments [data-garment=light-grey-jeans]')).toHaveCount(1);
     await page.locator('[data-category=all]').click();
@@ -127,6 +129,69 @@ for (const viewport of [{ width: 1440, height: 1100 }, { width: 390, height: 844
     const gallery = page.locator('#garments');
     await gallery.focus(); await page.keyboard.press('PageDown');
     await expect.poll(() => gallery.evaluate(node => node.scrollTop)).toBeGreaterThan(0);
+  });
+}
+
+for (const width of [1440, 390, 320]) {
+  test(`Collection sorting defaults to newest online and keeps independent accessible controls at ${width}px`, async ({ page }, testInfo) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('./'); await enter(page); await openPanel(page, 'wardrobe');
+    const picker = page.locator('#collection-sort-picker');
+    const label = page.locator('#collection-sort-label');
+    const direction = page.locator('#collection-sort-direction');
+    const cards = page.locator('#garments [data-garment]');
+    const ids = () => cards.evaluateAll(nodes => nodes.map(node => node.getAttribute('data-garment')));
+    const selection = await page.locator('[data-selected-piece]').evaluateAll(nodes => nodes.map(node => node.getAttribute('data-selected-piece')));
+    await expect(label).toHaveText('Sort: Date added online');
+    await expect(direction).toHaveAttribute('data-direction', 'desc');
+    expect(await ids()).toEqual(sortCollection(wardrobe, 'added', 'desc').map(item => item.id));
+    const dateValues = (await ids()).map(id => collectionAddedDates[id!]?.addedAt).filter(Boolean);
+    expect(dateValues.length).toBeGreaterThan(0);
+    expect(dateValues.map(value => Date.parse(value))).toEqual(dateValues.map(value => Date.parse(value)).sort((a, b) => b - a));
+    await direction.focus(); await page.keyboard.press('Enter');
+    await expect(picker).not.toHaveAttribute('open');
+    await expect(direction).toHaveAttribute('aria-label', 'Sort descending');
+    expect(await ids()).toEqual(sortCollection(wardrobe, 'added', 'asc').map(item => item.id));
+    await label.focus(); await page.keyboard.press('Enter');
+    await expect(picker).toHaveAttribute('open');
+    await page.locator('[data-collection-sort=name]').focus(); await page.keyboard.press('Enter');
+    await expect(label).toBeFocused();
+    await expect(picker).not.toHaveAttribute('open');
+    expect(await ids()).toEqual(sortCollection(wardrobe, 'name', 'asc').map(item => item.id));
+    await page.locator('[data-category=top]').click();
+    await page.locator('#search').fill('shirt');
+    const filtered = wardrobe.filter(item => matchesCollection(item, 'top', 'all') && `${item.name} ${item.detail}`.toLowerCase().includes('shirt'));
+    expect(await ids()).toEqual(sortCollection(filtered, 'name', 'asc').map(item => item.id));
+    await direction.click();
+    expect(await ids()).toEqual(sortCollection(filtered, 'name', 'desc').map(item => item.id));
+    await label.click(); await page.keyboard.press('Escape');
+    await expect(picker).not.toHaveAttribute('open');
+    await expect(label).toBeFocused();
+    await label.click(); await page.locator('#search').click();
+    await expect(picker).not.toHaveAttribute('open');
+    for (const theme of ['light', 'dark'] as const) {
+      await setTheme(page, theme);
+      await label.click();
+      await expect(page.getByText('Online dates use successful website publications, not purchase or local file dates.', { exact: true })).toHaveCount(0);
+      const bounds = await page.locator('.collection-sort-control').evaluate(control => {
+        const row = control.parentElement!.getBoundingClientRect();
+        const box = control.getBoundingClientRect();
+        const toggle = control.querySelector('#collection-sort-direction')!.getBoundingClientRect();
+        const method = control.querySelector('summary')!.getBoundingClientRect();
+        const menu = control.querySelector('.collection-sort-options')!.getBoundingClientRect();
+        return { aligned: Math.abs(method.top - toggle.top) < 1 && Math.abs(method.height - toggle.height) < 1,
+          inside: box.left >= row.left && box.right <= row.right + 1 && menu.left >= 0 && menu.right <= innerWidth,
+          targets: toggle.width >= 44 && toggle.height >= 44 };
+      });
+      expect(bounds).toEqual({ aligned: true, inside: true, targets: true });
+      await page.screenshot({ path: testInfo.outputPath(`collection-sort-${theme}.png`) });
+      await label.click();
+    }
+    expect(await page.locator('[data-selected-piece]').evaluateAll(nodes => nodes.map(node => node.getAttribute('data-selected-piece')))).toEqual(selection);
+    await page.reload(); await enter(page); await openPanel(page, 'wardrobe');
+    await expect(label).toHaveText('Sort: Date added online');
+    await expect(direction).toHaveAttribute('data-direction', 'desc');
   });
 }
 

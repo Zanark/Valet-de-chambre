@@ -6,5 +6,9 @@ import spiderManStitched from './spider-man-stitched-style.json' with { type: 'j
 import ben10AlienForce from './ben-10-alien-force-style.json' with { type: 'json' };
 
 export const standaloneCosplayLooks = [raimon, naruto, kakashi, yuji, spiderManStitched, ben10AlienForce];
+export const standaloneCostumeLooks = standaloneCosplayLooks.filter(look => !('styleId' in look));
+export function standaloneHems(look: typeof standaloneCosplayLooks[number]): ('tucked' | 'untucked')[] {
+  return 'hems' in look ? look.hems as ('tucked' | 'untucked')[] : ['untucked'];
+}
 export const standaloneCosplayFor = (garmentId: unknown) =>
   standaloneCosplayLooks.find(look => look.garmentId === garmentId);

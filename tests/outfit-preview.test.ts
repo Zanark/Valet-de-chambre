@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { outfitPreviewFor } from '../src/outfit-preview';
-import { outfitQuickLook, outfitTemplateNote, photoTemplateFor } from '../src/outfit-template';
+import { outfitQuickLook, outfitTemplateNote, photoTemplateFor, photographicPreviewPending } from '../src/outfit-template';
 import { boardForOutfit } from '../src/outfit-boards';
 import { outfitCatalogue } from '../src/outfit-catalogue';
 import { hasOutfitArtwork, outfitCoverImage, type Outfit } from '../src/wardrobe';
@@ -38,6 +38,13 @@ describe('main photographic preview selection', () => {
       expect(preview.kind, recipe.key).toBe('template');
       if (preview.kind !== 'template') throw new Error(recipe.key);
       expect(preview.recipe.key).toBe(recipe.key);
+      if (photographicPreviewPending(recipe)) {
+        expect(recipe.garmentIds[0]).toBe('spider-man-stitched-top');
+        expect(recipe.hem).toBe('tucked');
+        expect(outfitQuickLook(recipe)).toContain('Tucked model preview not available');
+        expect(outfitQuickLook(recipe)).not.toContain('<canvas');
+        continue;
+      }
       const base = photoTemplateFor(preview.recipe);
       expect(photos.has(base.photo), recipe.key).toBe(true);
       families.add(base.family);

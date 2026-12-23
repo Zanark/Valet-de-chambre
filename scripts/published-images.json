@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "sourceCommit": "f65af8d4c71bcb1f83f277fb1f3cee1653e74034",
-  "verifiedAt": "2026-12-23T12:02:40.021Z",
+  "sourceCommit": "e2a16a626662beb19aa5bcf7991374afc222dc73",
+  "verifiedAt": "2026-12-23T21:25:15.097Z",
   "publicSite": "https://zanark.github.io/Valet-de-chambre/",
   "images": [
     {
@@ -3311,6 +3311,12 @@
       "sha256": "41a91cff01bdfcb225e892ecf1425de75e9521cd6f7594c3dc90cc305729109d"
     },
     {
+      "path": "editorial/garments/ben-10-alien-force-jacket.webp",
+      "blob": "c272a8d5ffad4e05cf2aa73c7146c78cebbc03c2",
+      "bytes": 227142,
+      "sha256": "0da21f4d982d622eccb9c24bc5ffd3735c8d6d8e843ff012067a843df3464ddf"
+    },
+    {
       "path": "editorial/garments/ben-ten-classic-half-sleeve.webp",
       "blob": "09e7e35b915a31f9b7659b0051c58926871f12dd",
       "bytes": 14928,
@@ -3369,6 +3375,12 @@
       "blob": "3650ee0c0f78f222fadf04b1e60a8a17f2819f9b",
       "bytes": 370800,
       "sha256": "533053772bdd0d7a39875ac3a20f5f2e061e0ef060e8b54ea622c059ec14badf"
+    },
+    {
+      "path": "editorial/garments/blue-grey-carpenter-jeans.webp",
+      "blob": "bf2f81a05a125d671e1df6ce76ef0e82e70b1c66",
+      "bytes": 215726,
+      "sha256": "0ec0837d88728165c9a63e2cbc61100fac0f45954038280e7f96f45544b8b7df"
     },
     {
       "path": "editorial/garments/blue-jeans.webp",
@@ -3495,6 +3507,12 @@
       "blob": "c7de319063bb99677efdd0e03a351bea772a8aba",
       "bytes": 219120,
       "sha256": "849c63c76dc874b2ab1d0d426cf1c3da20f3383f443656c94a3e5cb275512a84"
+    },
+    {
+      "path": "editorial/garments/konoha-leaf-long-sleeve.webp",
+      "blob": "c446441bced04b280f9e0e77de28f6c1214d8c2c",
+      "bytes": 182834,
+      "sha256": "94fa8797cd8190a2e14611a44cc9784d082fc4cec799f06f03deeaab014cf416"
     },
     {
       "path": "editorial/garments/light-blue-long-sleeve.webp",
@@ -3629,6 +3647,12 @@
       "sha256": "f2252bf9c51c3ae435c7b07f57c4ad8c9776911e0523369ed992ce3c5594bea6"
     },
     {
+      "path": "editorial/garments/outlined/ben-10-alien-force-jacket.webp",
+      "blob": "906475723d150581e03d3873e68c3ca2b4afbcfd",
+      "bytes": 252244,
+      "sha256": "300eb3329f312ff092d783254b459142415cbe30e24b3be165c5c1ae544fde9d"
+    },
+    {
       "path": "editorial/garments/outlined/ben-ten-classic-half-sleeve.webp",
       "blob": "1f1b14e72e6b7fe8acc62a81f252912b37dcaac1",
       "bytes": 141874,
@@ -3687,6 +3711,12 @@
       "blob": "e7201676db9d0636d336ba341a9ea77ac6843c53",
       "bytes": 391462,
       "sha256": "bfa9aff2fbd7985defb5b05fa1b7dfa5971fc7e423c676dc9b760da0f7f80089"
+    },
+    {
+      "path": "editorial/garments/outlined/blue-grey-carpenter-jeans.webp",
+      "blob": "1f0f2e1f6fea7e561c2b28b9d413288282443c19",
+      "bytes": 232972,
+      "sha256": "960a7621a27c730e6088a57f9bfd14aebe9b3add0521ab1543916d7453ce6840"
     },
     {
       "path": "editorial/garments/outlined/blue-jeans.webp",
@@ -3813,6 +3843,12 @@
       "blob": "66e4740306c0fe6396c588f67a43bcd61e52008d",
       "bytes": 237886,
       "sha256": "fb2511b7b96b8788ce1e1cd472cadc863fb3e5a667eef877dff688d615e9dcbf"
+    },
+    {
+      "path": "editorial/garments/outlined/konoha-leaf-long-sleeve.webp",
+      "blob": "cc228441075a2926981d1680c330b6ffb0b4e193",
+      "bytes": 202106,
+      "sha256": "d81953d65f7f3340df80b5eb6324d7c66a04b25c1ab0a7dd284f696f7217b131"
     },
     {
       "path": "editorial/garments/outlined/light-blue-long-sleeve.webp",
@@ -4205,6 +4241,24 @@
       "sha256": "bc768651e87872e32ec539e6f684c413032b530c1ba87a9a6f849329decfc007"
     },
     {
+      "path": "editorial/garments/revisions/reddish-brown-carpenter-jeans-relaxed-v2-outlined.webp",
+      "blob": "2660d68e1e9d44fd26fb31892498bb4050948b5c",
+      "bytes": 231910,
+      "sha256": "ece339341a35fc81c1a710e7bff58faaf7fdd2354f63cb99866b8f881d41bea8"
+    },
+    {
+      "path": "editorial/garments/revisions/reddish-brown-carpenter-jeans-relaxed-v2-transparent.webp",
+      "blob": "2da4345e7a29e07c1f80756de98f5f3e5919f9ee",
+      "bytes": 223430,
+      "sha256": "2af0e37fd1cc1e9f5af11fbecd18186b5443654f9328ad439d0ae3baeaf48c64"
+    },
+    {
+      "path": "editorial/garments/revisions/reddish-brown-carpenter-jeans-relaxed-v2.webp",
+      "blob": "1a9608e39a93daf7637e1865d5be18b92c8fa59e",
+      "bytes": 212780,
+      "sha256": "c83d64d8f2f27d22a45e718ab786b35e4634e741cf8cf65018f4e9cd312a09ec"
+    },
+    {
       "path": "editorial/garments/sand-half-sleeve.webp",
       "blob": "fe1461d27a43b183a0c1e52a25a3f316ac6f7c81",
       "bytes": 36964,
@@ -4233,6 +4287,12 @@
       "blob": "1928ba97da2ca86da7d94e30aa71000fad9d25c9",
       "bytes": 466118,
       "sha256": "b00954ebba1fd56751e1054f949ec7d47e28975b757898443cee53ec08675ee2"
+    },
+    {
+      "path": "editorial/garments/sources/ben-10-alien-force-jacket-product.webp",
+      "blob": "f535866b8a2dd5e531752c7aeea5900e83eb2c09",
+      "bytes": 1345142,
+      "sha256": "e906f3201d02916e62836ff1606e97b8df1a584228abd729b93d5ccd643c4d32"
     },
     {
       "path": "editorial/garments/sources/black-cargo-joggers-product.png",
@@ -4269,6 +4329,12 @@
       "blob": "a9379c2735ac5efc4cfeea3493002d48de175a9a",
       "bytes": 618975,
       "sha256": "1b7a09f15950e25a788460a325dd74dd061c6a66f326120a96527995d6cbcff5"
+    },
+    {
+      "path": "editorial/garments/sources/blue-grey-carpenter-jeans-product.png",
+      "blob": "b4d12cc1feeeb8916be82a6832bd6619b3c05ce2",
+      "bytes": 382189,
+      "sha256": "481c626c1aef4989b865644535b801d81f51dddccea748a2e83e1922461a8282"
     },
     {
       "path": "editorial/garments/sources/bottoms.png",
@@ -4383,6 +4449,12 @@
       "blob": "ba2daf9f240fe0924967d8bcffdcd7f6eca1e758",
       "bytes": 2241053,
       "sha256": "e43c90ae2b46db2e7bce914acd263e7c84c7e692af8ab9b44600c117e154ba10"
+    },
+    {
+      "path": "editorial/garments/sources/konoha-leaf-long-sleeve-product.png",
+      "blob": "bfa58e175374ab7cbb70160428d554cc8bace9ef",
+      "bytes": 1896015,
+      "sha256": "c2152ec1cdd0b6c00c461b072ba9ee704724643d51de9d447d724dec0a1ee91a"
     },
     {
       "path": "editorial/garments/sources/light-blue-long-sleeve-product.png",
@@ -4511,6 +4583,12 @@
       "sha256": "760daf504a987ab721ac37eca15ebf8e66a7a0d1ea523a55101c77e1e83e29e6"
     },
     {
+      "path": "editorial/garments/sources/reddish-brown-carpenter-jeans-relaxed-v2.png",
+      "blob": "21a84269cce3d55ccdb0f8a22a1bfef2237a8155",
+      "bytes": 1803131,
+      "sha256": "a9c0daf521c36b281943a782ec77c203b98c0a5f041cd126fb4f1e4d58e7067b"
+    },
+    {
       "path": "editorial/garments/sources/smooth-tops.png",
       "blob": "15c9072f484c6f15fc52dad5f2126b7ccc6bcb1a",
       "bytes": 1888758,
@@ -4595,6 +4673,12 @@
       "sha256": "eae186086b2b54318cc17815d79b21859f1b19954955a7a383b43430bf121e1c"
     },
     {
+      "path": "editorial/garments/transparent/ben-10-alien-force-jacket.webp",
+      "blob": "f4b2f435eb810c4093e75c67b6f032af79b59651",
+      "bytes": 254572,
+      "sha256": "48e7bbfc4492fe20cabd6d3c2782c3248344caceddbd5f1e21ee30f5cd9ea315"
+    },
+    {
       "path": "editorial/garments/transparent/ben-ten-classic-half-sleeve.webp",
       "blob": "0de148a6b47b7d018d3c54149241e412c3f85e05",
       "bytes": 137148,
@@ -4653,6 +4737,12 @@
       "blob": "a15ba461c295ba9ecb36e768fdc3370423f1c238",
       "bytes": 407438,
       "sha256": "3e3225fc01a868f924cbb66c89f4e1a8c22c2fb8f3f1c3925a2bd8da226fe8ef"
+    },
+    {
+      "path": "editorial/garments/transparent/blue-grey-carpenter-jeans.webp",
+      "blob": "64b39a6219b84ff5fd0d5a82f3126749991b8525",
+      "bytes": 226220,
+      "sha256": "b73a5db70f1984edcffb4cee727df454b000186bc5bee6e0bc6f9e5035a797c0"
     },
     {
       "path": "editorial/garments/transparent/blue-jeans.webp",
@@ -4779,6 +4869,12 @@
       "blob": "3353b55c0cecd2e09d6f04e6d717971c180b6101",
       "bytes": 242612,
       "sha256": "c9f04ba7e21589ee1d8473bc0ae9ec28e24f357b71e856ebc578dd64a94735c5"
+    },
+    {
+      "path": "editorial/garments/transparent/konoha-leaf-long-sleeve.webp",
+      "blob": "d06a81f2db2c0c9947b79b6c2c0f4bfb277546e1",
+      "bytes": 196390,
+      "sha256": "59a012f4c91a6d24ede2e2c3339c4fdaa04547deab74b8efdfb4f629cda52874"
     },
     {
       "path": "editorial/garments/transparent/light-blue-long-sleeve.webp",
@@ -5841,6 +5937,138 @@
       "blob": "f6e2c3e8df3fd08132a478fd8948ac595af2fdd1",
       "bytes": 382348,
       "sha256": "74a2de0e6155dd0759f18cdd30f1150898c8d73fa14895e39622002b59b63db1"
+    },
+    {
+      "path": "editorial/templates/cosplay/ben-10-alien-force-native-big-chill-v4.webp",
+      "blob": "cbfa0b901ba4b8143d0d8f8854981d2bdb855dba",
+      "bytes": 1775474,
+      "sha256": "a4c90f0f7b4cbe8b94700d54f0cbef6860a4d93c020bd1f34edfc6c2d1defcfc"
+    },
+    {
+      "path": "editorial/templates/konoha-leaf/konoha-leaf-shacket-cargo.webp",
+      "blob": "d541b3fcaca189d5c35683d0721f0424ea7726e1",
+      "bytes": 500242,
+      "sha256": "afbc37f7292c2e15d785e3184e72df343d847d39ef66f6671f698a05193e04a7"
+    },
+    {
+      "path": "editorial/templates/konoha-leaf/konoha-leaf-shacket-jeans.webp",
+      "blob": "3f8c490f904a4c567baf2d31a1f5673f189e0ff2",
+      "bytes": 516466,
+      "sha256": "196e8651995bfd56adb6b0a026a147fd53f6d1bcf6dba36ed07f6ae5dadf206a"
+    },
+    {
+      "path": "editorial/templates/konoha-leaf/konoha-leaf-shacket-pleated.webp",
+      "blob": "9a1e09690b1274414ce05aae5d673b89f0d148c6",
+      "bytes": 552094,
+      "sha256": "08ba1fdf658e85b504482b3517d77c44415d6d5b94bd22932e37d4de568872fd"
+    },
+    {
+      "path": "editorial/templates/konoha-leaf/konoha-leaf-tucked-cargo.webp",
+      "blob": "5aa33f521c38bbfff4c9f4967343b1c9159d2037",
+      "bytes": 132306,
+      "sha256": "78ec2c017486008d7528b46c11ffba21d024049987b2abff6e766ec00d32a3c6"
+    },
+    {
+      "path": "editorial/templates/konoha-leaf/konoha-leaf-tucked-jeans.webp",
+      "blob": "6aeb1da3fcfdacfd633ab230264dca5ba47868d6",
+      "bytes": 145640,
+      "sha256": "4a1b72731e2130d2b05c24c60cb9545a4fbf511ac6124d81900ca8182a02ffd6"
+    },
+    {
+      "path": "editorial/templates/konoha-leaf/konoha-leaf-tucked-pleated.webp",
+      "blob": "dcfafb760d501e3f6c743daae3ac29bf0ac6dfa5",
+      "bytes": 550450,
+      "sha256": "f5bb58800b05a58c345cd2075b4c4d502e54dd44b7d03e81919b14ef52f07c0e"
+    },
+    {
+      "path": "editorial/templates/konoha-leaf/konoha-leaf-untucked-cargo.webp",
+      "blob": "31247a7c46adb0e37d41dbc41d3ae4709c9260ab",
+      "bytes": 128488,
+      "sha256": "d3d3969bec5e3731ce1ff651a9d4db283d3e650953bbdcfc0b1732a5c86c155d"
+    },
+    {
+      "path": "editorial/templates/konoha-leaf/konoha-leaf-untucked-jeans.webp",
+      "blob": "109402dc702606b264ccf66743ab982e0a0f3847",
+      "bytes": 134824,
+      "sha256": "c7ab06d94e7eeafa696a2587ff1a5c8aaac82b75312501b8ddfca9e82ebdc874"
+    },
+    {
+      "path": "editorial/templates/konoha-leaf/konoha-leaf-untucked-pleated.webp",
+      "blob": "e08c83d5bc9cc03e21ca2b7e7a9105b6928e600b",
+      "bytes": 549690,
+      "sha256": "386105ab1857b32094dbd7b7654fb268f54d0644fe4f0415f5e6bbbbc89f8259"
+    },
+    {
+      "path": "editorial/templates/mandarin/mandarin-button-through-jeans-bottom.png",
+      "blob": "3182cdfafce414a7723ec33180b3321e3aa4085f",
+      "bytes": 3055,
+      "sha256": "3d03ddeb9178c9e595c24d127f987a8c5e2f539f64a14176d51b62c557283f03"
+    },
+    {
+      "path": "editorial/templates/mandarin/mandarin-button-through-jeans-top.png",
+      "blob": "32683b940da8b09a9264305fbd492fc835dbd757",
+      "bytes": 3256,
+      "sha256": "760ce451f16e1c31986cbdc198377b205593954ee2eea2e10bf5916b7b95e4da"
+    },
+    {
+      "path": "editorial/templates/mandarin/mandarin-button-through-jeans.webp",
+      "blob": "f0b4065381d68b1423f1858e555c769a1e7ac9cf",
+      "bytes": 415026,
+      "sha256": "0329c61ebe3b2dc055de4456179b3cc06db592f704e722439bb2d3556549b9d0"
+    },
+    {
+      "path": "editorial/templates/mandarin/mandarin-button-through-pleated-bottom.png",
+      "blob": "e0f8578e3ae523f19c75e4ab36bf601c688a38fc",
+      "bytes": 3062,
+      "sha256": "acca0273211e4454e16dc3e2a9d387492f52715016028934374c221b769401d3"
+    },
+    {
+      "path": "editorial/templates/mandarin/mandarin-button-through-pleated-top.png",
+      "blob": "2da067f291230504509e726b7644f525c5e23ff0",
+      "bytes": 3225,
+      "sha256": "638e427eb3db301cd21d56f6d587e89e4d916996464ed3b2761f0051024b1334"
+    },
+    {
+      "path": "editorial/templates/mandarin/mandarin-button-through-pleated.webp",
+      "blob": "55f6d4f01bb83a52f785ccd9e8e6f040f15d13f0",
+      "bytes": 384232,
+      "sha256": "9ddf3c944b0fe4b061dc4ba0ca135129afa4f9d92e4634a632c2d9b938fc6760"
+    },
+    {
+      "path": "editorial/templates/mandarin/mandarin-popover-jeans-bottom.png",
+      "blob": "921d2d3218a66b05eac1c747bfc6f94def16a9c1",
+      "bytes": 2129,
+      "sha256": "44adfc425d9235edcb8d2e11d8d1afa2e8735e3a3e8f1b58251c70854b3e9b93"
+    },
+    {
+      "path": "editorial/templates/mandarin/mandarin-popover-jeans-top.png",
+      "blob": "82f8d03fc490b62d9b34aa90fb7d0648d9834a4f",
+      "bytes": 2576,
+      "sha256": "ec69bf7eba1efcfa6a201274a127b11bf0802c6e1d2b2e72a3a9e0d9e7baca31"
+    },
+    {
+      "path": "editorial/templates/mandarin/mandarin-popover-jeans.webp",
+      "blob": "55e8161067d92ccd959ab28bf045623946849d13",
+      "bytes": 474666,
+      "sha256": "292b7f5113ad892b1856935e770c6ee81c101c97b48fa633c4fa920fca6e64fd"
+    },
+    {
+      "path": "editorial/templates/mandarin/mandarin-popover-pleated-bottom.png",
+      "blob": "eb19b6ebe15661210ef8fd3fbb86d4ddc98b813b",
+      "bytes": 2091,
+      "sha256": "f6c5887853c8708b75da848fa5d2e655e10d58b25070852eec4c73d84e63ca32"
+    },
+    {
+      "path": "editorial/templates/mandarin/mandarin-popover-pleated-top.png",
+      "blob": "d0fb2ef6264c0889911c0b4097008a398ad98849",
+      "bytes": 2498,
+      "sha256": "959d00bbb535d25c220e9e3629ababd1b025bbb509f1c9d9231ab645399e49aa"
+    },
+    {
+      "path": "editorial/templates/mandarin/mandarin-popover-pleated.webp",
+      "blob": "01ffd1c6dd66bdbecb03ed0dd328b2de0c6cf20f",
+      "bytes": 551378,
+      "sha256": "6f9ad83ff77e683069ff3b2f840be3f628749b7886464ae16ef3bfb7a9d552c1"
     },
     {
       "path": "editorial/templates/pleated-joggers/full-tucked-bottom-pintuck-v2.png",

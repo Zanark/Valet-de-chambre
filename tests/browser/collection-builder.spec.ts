@@ -3,7 +3,7 @@ import { wardrobe } from '../../src/wardrobe';
 import { fashionDirections } from '../../src/fashion';
 import { readFile } from 'node:fs/promises';
 import { expect, test } from '@playwright/test';
-import { bounds, choosePieces, click, enter, openStyle, screen, setTheme } from './viewport-helpers';
+import { bounds, choosePieces, click, enter, explorePiece, openStyle, screen, setTheme } from './viewport-helpers';
 
 test('selection preserves existing garment images and wallpaper windows while filters still replace the inventory', async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem('valet-wardrobe-v1', JSON.stringify({
@@ -148,7 +148,7 @@ for (const viewport of [{ width: 1440, height: 1100 }, { width: 1920, height: 10
     await page.setViewportSize(viewport);
     await page.goto('./'); await enter(page);
     await page.locator('.panel-tabs [data-panel=preview]').click();
-    await page.locator('#looks-garment').selectOption('sand-tee');
+    await explorePiece(page, 'sand-tee');
     const layout = await page.locator('.outfit-desk').evaluate(node => {
       const box = (selector: string) => {
         const rect = node.querySelector(selector)!.getBoundingClientRect();
@@ -194,10 +194,10 @@ test('garment look rail browses independently and opens an exact layered outfit 
   const image = await page.locator('#look-photo img').getAttribute('src');
   const browse = page.getByRole('button', { name: 'See all looks with Sand long sleeve', exact: true });
   await browse.focus(); await page.keyboard.press('Enter');
-  await expect(page.locator('#looks-garment')).toHaveValue('sand-tee');
+  await expect(browse).toHaveAttribute('aria-pressed', 'true');
   await expect(browse).toBeFocused();
   await expect(page.locator('#look-photo img')).toHaveAttribute('src', image!);
-  await page.locator('#looks-garment').selectOption('charcoal-half-sleeve');
+  await explorePiece(page, 'charcoal-half-sleeve');
   const list = page.locator('#garment-looks-list');
   await expect(list.locator('[data-garment-look]')).toHaveCount(wardrobeCounts.unrestrictedOuterLooks);
   await expect(list.locator('[data-garment-look="charcoal-half-sleeve--olive-cargos--tucked"]')).toHaveCount(1);
@@ -208,7 +208,7 @@ test('garment look rail browses independently and opens an exact layered outfit 
   await expect(layered).toBeFocused();
   await expect(layered).toHaveAttribute('aria-pressed', 'true');
   expect(await list.evaluate(node => node.scrollTop)).toBeCloseTo(scroll, 0);
-  await expect(page.locator('#looks-garment')).toHaveValue('charcoal-half-sleeve');
+  await expect(page.locator('[data-browse-garment="charcoal-half-sleeve"]')).toHaveAttribute('aria-pressed', 'true');
   await expect(page.locator('#selected-look figure')).toHaveCount(3);
   await expect(page.locator('#look-photo img')).toHaveAttribute('src', /brand\/v1\/sand-tee--black-cargos--charcoal\.webp/);
   const layout = await page.locator('.garment-looks').evaluate(node => ({
@@ -222,17 +222,19 @@ test('garment look rail browses independently and opens an exact layered outfit 
 test('the garment rail includes unpictured combinations and keeps the selected exact hem in the agent request', { tag: '@onboarding-inventory' }, async ({ page }) => {
   await page.goto('./'); await enter(page);
   await page.locator('.panel-tabs [data-panel=preview]').click();
-  await page.locator('#looks-garment').selectOption('deep-charcoal-cargos');
+  await explorePiece(page, 'deep-charcoal-cargos');
   const list = page.locator('#garment-looks-list');
   await expect(list.locator('[data-garment-look]')).toHaveCount(wardrobeCounts.trouserLooks);
   for (const top of wardrobe.filter(garment => garment.model === 'sweatshirt')) {
     await expect(list.locator(`[data-garment-look="${top.id}--deep-charcoal-cargos"]`)).toHaveCount(1);
   }
-  await expect(list.locator('[data-template-key]')).toHaveCount(wardrobeCounts.trouserLooks);
+  await expect(list.locator('[data-template-key]')).toHaveCount(wardrobeCounts.trouserLooks - 1);
+  await expect(list.locator('[data-garment-look="spider-man-stitched-top--deep-charcoal-cargos--tucked"] .style-preview-pending'))
+    .toContainText('Tucked model preview not available');
   await expect(list.locator('[data-template-key]').first()).toHaveAttribute('data-template-ready', 'true');
   await expect(list.locator('.outfit-board')).toHaveCount(0);
   await expect(list.locator('img:not([src*="/garments/"])')).toHaveCount(0);
-  await expect(page.locator('#garment-looks-count')).toHaveText(`${wardrobeCounts.trouserLooks} looks / 0 with editorials`);
+  await expect(page.locator('#garment-looks-count')).toContainText(`${wardrobeCounts.trouserLooks} looks / 0 with editorials`);
   const look = list.locator('[data-garment-look="brown-waffle--deep-charcoal-cargos--untucked"]');
   await look.scrollIntoViewIfNeeded(); await look.click();
   await expect(look).toHaveAttribute('aria-pressed', 'true');
@@ -258,7 +260,8 @@ for (const width of [390, 700]) {
     await page.locator('.panel-tabs [data-panel=preview]').click();
     const rail = page.locator('.garment-looks');
     await rail.scrollIntoViewIfNeeded();
-    await page.locator('#looks-garment').selectOption('black-cargos');
+    await explorePiece(page, 'black-cargos');
+    await rail.scrollIntoViewIfNeeded();
     const list = page.locator('#garment-looks-list');
     const templates = list.locator('[data-template-key]');
     expect(await list.locator('[data-template-ready]').count()).toBeLessThan(await templates.count());
@@ -274,8 +277,7 @@ for (const width of [390, 700]) {
     expect(layout.top).toBeGreaterThanOrEqual(layout.captionBottom);
     expect(layout.right).toBeLessThanOrEqual(layout.screenWidth);
     await bounds(page);
-    const selectorWidth = await page.locator('#looks-garment').evaluate(node => node.getBoundingClientRect().width);
-    expect(selectorWidth).toBeGreaterThan(width - 110);
+    await expect(page.getByRole('combobox', { name: 'Explore a garment' })).toHaveCount(0);
     await page.setViewportSize({ width: 1440, height: 1100 });
     await expect(page.locator('.workspace')).toHaveAttribute('data-panel', 'preview');
     await expect(rail).toBeVisible();

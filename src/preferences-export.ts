@@ -5,7 +5,7 @@ import type { Preferences } from './storage';
 import { outfitImageCoverage } from './outfit-image-coverage';
 import { combinationRating, garmentCombinationKey, outfitCatalogue } from './outfit-catalogue';
 import { describeOutfit, hasOutfitArtwork, outfitCombinations, outfitGarmentIds, outfitKey, outfitLabel, outfitMode, wardrobe } from './wardrobe';
-import { photoTemplateFor } from './outfit-template';
+import { photographicPreviewPending, photoTemplateFor } from './outfit-template';
 import { onboardedEntries } from './onboarded-garments.generated';
 
 export type PreferenceExportInput = {
@@ -37,7 +37,7 @@ function exportCatalogue() {
     choices: outfitCombinations().map(outfit => {
       const key = outfitKey(outfit), recommendation = describeOutfit(outfit);
       const recipe = recipes.get(key);
-      const template = recipe && !recipe.images ? photoTemplateFor(recipe) : undefined;
+      const template = recipe && !recipe.images && !photographicPreviewPending(recipe) ? photoTemplateFor(recipe) : undefined;
       return {
         key, outfit, garmentIds: outfitGarmentIds(outfit), label: outfitLabel(outfit), mode: outfitMode(outfit), artworkAvailable: hasOutfitArtwork(outfit),
         combinationKey: garmentCombinationKey(outfit),

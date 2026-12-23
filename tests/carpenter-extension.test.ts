@@ -92,13 +92,16 @@ describe('carpenter sweatshirt extension', () => {
       const { photoTemplateFor } = await import('../src/outfit-template');
       const { fashionReview } = await import('../src/fashion-score');
       const looks = domain.outfitCombinations().filter(look => look.bottomId === contract.pendingGarment.id);
-      expect(looks).toHaveLength(115);
-      expect(new Set(looks.map(domain.outfitKey)).size).toBe(115);
+      const mandarinKeys = domain.mandarinTops().map(top => `${top.id}--${contract.pendingGarment.id}`);
+      expect(looks.filter(look => domain.outfitMode(look) !== 'mandarin')).toHaveLength(115);
+      expect(looks.filter(look => domain.outfitMode(look) === 'mandarin').map(domain.outfitKey)).toEqual(mandarinKeys);
+      expect(new Set(looks.map(domain.outfitKey)).size).toBe(115 + mandarinKeys.length);
       expect(looks.every(domain.validOutfit)).toBe(true);
       expect(domain.sweatshirtCombinations().filter(look => look.bottomId === contract.pendingGarment.id)).toHaveLength(5);
       expect(() => fashionReview(looks[0])).toThrow('exact authored assessment');
       const recipes = outfitImageCoverage().combinations.filter(recipe => recipe.garmentIds.at(-1) === contract.pendingGarment.id);
-      expect(recipes).toHaveLength(103);
+      expect(recipes.filter(recipe => recipe.mode !== 'mandarin')).toHaveLength(103);
+      expect(recipes.filter(recipe => recipe.mode === 'mandarin').map(recipe => recipe.privateOutfitKeys[0])).toEqual(mandarinKeys);
       for (const recipe of recipes) {
         expect(recipe.supportedByApp).toBe(true);
         expect(recipe.images).toBeNull();

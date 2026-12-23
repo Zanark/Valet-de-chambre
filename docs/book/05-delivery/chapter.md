@@ -9,6 +9,31 @@ or mistaking a green local build for a public website.
 
 ## One artifact, independent browser runners
 
+### A golden image can expose disagreement before deployment
+
+The blue carpenter request supplies a small worked failure. The first hosted
+Action passed planning and preparation, then failed the browser pixel gate
+with mean RGB difference2.3915520833333335 against an unchanged0.25 limit.
+Running the same case locally reproduced exactly that value. Both images
+loaded; the disagreement was preparation using exposure0.68 while the
+registered carpenter base and browser used0.95. [S208]
+
+The repair makes Python consume the base's `colourScale`, with0.68 retained
+when the setting is absent. It does not darken the working browser image or
+increase the permitted difference. Five sweatshirt previews and all product
+editions stay byte-identical;98 distinct carpenter previews change, represented
+by110 metadata rows because some private aliases share pictures. Recipe order
+and other per-key metadata stay unchanged. A new review and non-draft
+reproduction bind those changed bytes before all four scoped blue desktop/
+phone journeys pass. The original failed run still did not publish. [S208]
+
+**Prediction:** should a different base without `colourScale` receive0.95?
+No: absence preserves0.68. A shared preparer must honor each registered base
+rather than make every image inherit the latest garment's correction. The
+focused regression also preserves alpha and pixels outside garment masks.
+Passing that test cannot replace full photographic review or source-bound
+hosted qualification.
+
 ### A parallel request does not widen a recipe
 
 Two new requests expose a boundary before the release gate even begins.
@@ -4477,6 +4502,14 @@ short placket. Its private product/review packet is being corrected before its
 separate Action. Installation fixtures must replace same-ID entries and derive
 their counts from the actual installed partners, so publishing blue and then
 each shirt does not turn a correct addition into a stale14-partner test failure.
+
+The later combined checkpoint passes a fresh build,184 domains and15 affected
+Edge journeys. Four new exact review versions no longer inherit the historical
+denim-cut warning, while an unknown or genuinely old review still does. The
+tucked stitched scope names its unavailable photograph rather than borrowing
+claims about the untucked picture. This is a disclosure correction, not new
+points or production permission. A passing combined source remains distinct
+from the next trusted-source push, Action and Pages deployment. [S210]
 
 Source cutoff: December24 working tree, before current Actions publication.
 See [the Actions contract](../../GARMENT-ACTIONS.md),

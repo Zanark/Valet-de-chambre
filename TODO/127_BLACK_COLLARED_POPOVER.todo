@@ -1,0 +1,19 @@
+# Create Colored Shirts with the deep-black short-placket shirt
+
+Status: IN_PROGRESS
+Milestone: Dedicated parallel Agency task active; new style/construction and separate Action pending
+Dependencies: New Colored Shirts family, spread-collar short-placket support and non-jogger denim/trouser admission
+Purpose: Add the owner's deep-black collared popover without replacing its distinctive short button opening with a full-length shirt front.
+Tasks:
+- [x] Start a separate isolated task from the two actual garment references.
+- [ ] Create the exact owner-named Colored Shirts family, separate from Mandarin shirts.
+- [ ] Retain the three-button opening ending slightly below the chest pocket in every product/model image.
+- [ ] Present a clean pressed deep-black garment, preserving real weave and a single pocket.
+- [ ] Complete jeans/trouser-only recipes, assessments, compatibility/exports and scoped qualification.
+- [ ] Publish a separate faithful request through GitHub Actions.
+Acceptance criteria: No joggers of any kind, explicitly including pleated joggers. No buttons down the hem, invented extra layer, background/hand/hanger publication or wrong plain-tee substitute.
+Completion evidence: Independent task launched with actual closure detail and closeup. No faithful finished assets, new style installation or public delivery is claimed.
+Completion log:
+- 2026-12-24 - Owner creates Colored Shirts and emphasizes this garment alone has buttons ending a little below the pocket; dirt/unironed appearance is not the intended presentation.
+
+GitHub issue: https://github.com/Zanark/Valet-de-chambre/issues/126
