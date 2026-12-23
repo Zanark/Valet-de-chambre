@@ -1,8 +1,37 @@
 # Current release and historical README qualification
 
+## 23 December: current wardrobe showcase delivered
+
+Source `57a769c7c483c27627a0ffef4f1c9eeedbfff19e` /
+[Website51244219407](https://github.com/Zanark/Valet-de-chambre/actions/runs/51244219407)
+successfully builds, executes all275 exact selected browser identities across
+eight successful shards and deploys. The retained report audit finds no
+duplicates, omissions, skips, retries or flakes. This is a new complete pass,
+not the earlier unchanged-source failed-job rerun described below.
+
+Actual public HTML selects `index-BR7y3GWO.js` and `index-CZaXSUHr.css` from
+that hosted build. All95 previously changed assets agree with source:
+90 byte-exact and five JSON files differing only by the recorded newline rule.
+Fifteen actual GitHub-main README, receipt, image and capture files match their
+committed bytes independently. The five new dark magazine pages feature
+Webline webshooters, Omnitrix, navy shacket, light-blue hoodie and an existing
+skateboarder, with six fresh disposable-context public screenshots. Inventory
+remains67 garments, ten Styles and ten named Cosplay cards; no new model art.
+
+The new private180-page engineering book and443-page/173-scene journal have
+separate [book](book/REVIEW-20261223.md) and
+[journal](journal/REVIEW-20261223.md) receipts. The journal's ten passing local
+regressions qualify its strict repo-local production adapter, not a hosted
+Python test job. Its sources, exact seven-fraction timestamps and explicit
+limitations remain intact; shared skills and older editions are unchanged.
+Publication of this tooling follow-up is the next source-bound release gate.
+Local PDF review is not public PDF distribution or human acceptance.
+
+The following sections retain their original release cutoffs.
+
 ## 22 December: complete repaired eight-job gate delivered
 
-The current public release source is
+At this historical checkpoint the public release source is
 `f9098292997dacb4b911bc9e702484c6879ae2fb`.
 [Website51093766300](https://github.com/Zanark/Valet-de-chambre/actions/runs/51093766300)
 passes132 domain tests and all219 functional Chromium cases, then completes

@@ -15,22 +15,36 @@ localhost, reversible working-image eviction, protected runtime/private-source
 boundaries and restoration for new garments. GitHub originals and production
 image URLs remain intact; this does not remove Git history or browser caches.
 
-The owner's **new final publication remains pending**. The dark image-only
+The **23 December showcase is published** at source
+`57a769c7c483c27627a0ffef4f1c9eeedbfff19e` /
+[Website51244219407](https://github.com/Zanark/Valet-de-chambre/actions/runs/51244219407).
+Build and all275 exact browser identities across eight shards pass without
+skips, retries or flakes; deployment succeeds. Actual public HTML selects the
+qualified bundles and95 changed assets agree with source. Fifteen public
+GitHub-main README/capture/render/review/image files also match committed bytes.
+The [release record](CURRENT-RELEASE.md) separates this result from the next
+journal-tooling publication. The dark image-only
 README refresh now has five versioned `20261223` pages, using existing exact
 Webline webshooters, Omnitrix, navy shacket, light-blue hoodie and skateboarder
 artwork plus six actual-public Edge captures of67 garments/ten Styles.
 [Capture](readme/captures.json) and [render](readme/manifest.json) receipts bind
 the inputs and outputs. The parent reports correcting a closing-section
 overlap and reviewing the all-five contact sheet plus native pages1/5; no new
-model art was generated and old images remain. Exact-source push and final
-published-byte evidence remain with the parent release task.
+model art was generated and old images remain.
+
+The private180-page engineering book and443-page/173-scene journal now both
+have actual native checks and bounded raster-review receipts:
+[book](book/REVIEW-20261223.md) and [journal](journal/REVIEW-20261223.md).
+The journal uses a strict repo-local compatibility adapter with ten passing
+regressions; no shared validator or historical timestamp/state was weakened.
+These frozen local editions are not public downloads or human acceptance.
 
 The **earlier 22 December README edition** uses only dark page backgrounds and seven fresh
 dark-theme desktop/phone captures from the actual public website, dated
-22 December in [their capture receipt](readme/captures.json).
+22 December in [their historical capture receipt](https://github.com/Zanark/Valet-de-chambre/blob/4cd9daf/docs/readme/captures.json).
 It shows the then-current42-piece Collection, six styles, All outfits garment
 arrangements and automatic clothes-and-ratings tools. The
-[render manifest](readme/manifest.json) binds all five900x1350 pages.
+[historical render manifest](https://github.com/Zanark/Valet-de-chambre/blob/4cd9daf/docs/readme/manifest.json) binds all five900x1350 pages.
 These are real disposable-context screenshots, not generated interface art;
 the original garment photographs and model pixels remain unchanged.
 Bounded contact/native-page inspection is not owner appearance approval,

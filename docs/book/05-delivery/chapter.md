@@ -46,6 +46,18 @@ are not silently added to that review claim. Old artwork remains intact and no
 image generation occurred. The upcoming exact-source push is still pending.
 [S171]
 
+The next boundary is now crossed by exact `57a769c` /
+Website51244219407. All275 selected browser identities execute once across
+eight successful shards and deployment succeeds. Independent public checks
+match the hosted bundles and95 changed assets;15 actual GitHub-main
+README-related files match their committed bytes. Those are different
+comparisons: application delivery does not prove a README raster is current,
+and a current README does not qualify application behavior. The journal's
+separate strict adapter also produces a443-page private edition after ten
+local regressions; neither that local suite nor the PDF is relabelled as a
+hosted Python job or public document download. Preserve the frozen book's
+earlier cutoff while adding this later receipt to the living source. [S172]
+
 **Worked retry:** suppose the application workflow is green, but the README
 still shows the old 42-piece Collection. The application receipt proves delivery
 of application bytes; it does not refresh the screenshot. Capture the current

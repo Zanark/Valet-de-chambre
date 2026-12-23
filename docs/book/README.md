@@ -9,18 +9,27 @@ the delivered `ca7f087` application / exact Website51234832342 rerun and the
 owner's next publication/README request at HEAD `4cd9daf`. The planned dark,
 image-only showcase reuses existing webshooter/Omnitrix/shacket/hoodie/skater
 art and fresh UI captures; no new model art is authorized. New publication
-remains pending parent-supplied evidence. Older edition descriptions below
+was pending at that source cutoff. Older edition descriptions below
 retain their original cutoffs, not current-release claims.
 
 The subsequent S171 handoff records the actual five-page `20261223` README
 render and six public Edge captures. Parent review covers the all-five contact
-and native pages1/5 after an overlap correction; new publication stays pending.
+and native pages1/5 after an overlap correction.
+
+The later S172 delivery receipt qualifies exact `57a769c` /
+Website51244219407: all275 selected browser identities, successful deployment,
+actual public bundles/95 assets and15 exact public README-related files.
+The living source now includes that outcome; the frozen180-page book retains
+its earlier production cutoff rather than acquiring rewritten artifact bytes.
 
 A new **private 180-page candidate** now renders successfully without restoring
 the1,003 omitted application rasters. [Its exact-byte review receipt](REVIEW-20261223.md)
 records native checks, inspected pages and remaining limits. This supersedes
 the earlier butler-allowlist production blocker below, not historical editions
-or the separate journal's unresolved source/renderer contract.
+or later source milestones. The separate journal contract is now resolved
+through its strict repo-local adapter: a private443-page/173-scene edition
+and ten local regressions have their own
+[review receipt](../journal/REVIEW-20261223.md), not a public PDF release.
 
 Chapter4/S162-S164 follows the complete-picture preview correction: the
 caption owns its natural height, the photograph receives remaining space,

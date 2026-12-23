@@ -5,8 +5,28 @@ It preserves the actual brief, attempts, failures, decisions and limits as a
 readable project story for later video-script research.
 
 Canonical editable input: [manuscript.json](manuscript.json).
-The latest maintained feature slice is **v151-the-same-source-through-the-gate**,
-with170 selected scenes. The refreshed registry reaches Pages after one
+The latest maintained slice is **v153-the-showcase-catches-up**, with **173 scenes**.
+It adds the actual five-page `20261223` README render and six fresh public Edge
+captures; the parent's reported visual scope is all-five contact/native1/5,
+after a corrected closing overlap. Publication and journal production were
+pending at that scene's original cutoff. The later production result is a
+**new private443-page journal PDF**, now rendered and
+native-checked, with representative actual raster review. Its
+[exact-byte receipt](REVIEW-20261223.md) identifies the immutable local path,
+hash, checked pages and limits. The [production checkpoint](PRODUCTION-20261223.md)
+preserves the original failures and their bounded strict local-contract
+resolution; shared skills and canonical scene bytes remain unchanged.
+Neither document edition is automatically published or human accepted.
+
+The preceding **v152-publish-the-work-not-a-new-wardrobe** has
+**172 scenes** (including the authorized dirty Kakashi history). It records
+the owner's current publication/README request, current67 garments/ten Styles/
+ten named Cosplay cards, historical Kakashi56/1593 and the existing-art-only dark
+showcase plan. The request timestamp is supplied evidence, not an inferred
+publication instant. New release/render/review evidence remains separate.
+
+The preceding **v151-the-same-source-through-the-gate** has171 scenes including
+that retained Kakashi history. The refreshed registry reaches Pages after one
 unchanged-source failed-job rerun. Preserve the first265-pass/one-timeout/
 nine-unrun attempt, exact local21.7s diagnostic and final275-identity report
 audit rather than calling this uninterrupted success. Actual public bytes and
