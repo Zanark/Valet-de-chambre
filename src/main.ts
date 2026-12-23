@@ -1057,7 +1057,7 @@ document.querySelector('#random-pick')!.addEventListener('click', async () => {
       }).join('')}${hem ? `<div><dt>Shirt hem</dt><dd>${hem === 'tucked' ? 'Tucked in' : 'Untucked'}</dd></div>` : ''}</dl></section>
       <section class="random-section" aria-labelledby="random-why-title"><h4 id="random-why-title">Why this works</h4><p class="random-principle">${look.principle}.</p><p>${look.reason}</p></section>
       ${layered ? '<p class="random-condition">Three owned pieces. The complete layered styling remains an editorial suggestion, not verified fabric or fit.</p>' : ''}`;
-    const recipe = (look.outerId || standaloneCosplayFor(look.topId)) && !hasOutfitArtwork(look) ? boardForOutfit(look) : undefined;
+    const recipe = !hasOutfitArtwork(look) ? boardForOutfit(look) : undefined;
     document.querySelector('#random-photo')!.innerHTML = recipe ? outfitQuickLook(recipe)
       : photograph(outfitImage(look),
         `Fictional owned catalogue composition: ${outfitLabel(look)}. Not exact garments or fit.`, 'width="600" height="800"');
@@ -1065,6 +1065,9 @@ document.querySelector('#random-pick')!.addEventListener('click', async () => {
     updateStudio(document.querySelector<HTMLElement>('#random-image')!, look);
     if (recipe) {
       document.querySelector<HTMLElement>('#random-image')!.style.removeProperty('--studio-subject');
+      for (const note of document.querySelectorAll('#random-photo .template-construction-note')) {
+        document.querySelector('#random-result')!.append(note);
+      }
       renderOutfitTemplates(document.querySelector('#random-photo')!);
     }
     document.querySelector<HTMLElement>('#random-view')!.dataset.outfit = outfitKey(look);

@@ -63,16 +63,27 @@ test("Today's Pick gives the whole photograph and grouped notes room on large sc
   }
 });
 
-test("Today's Pick keeps its full photograph, notes and keyboard actions reachable on phones and short screens", async ({ page }) => {
+for (const fixture of [
+  { name: 'exact editorial', key: 'white-tee--black-cargos--light-olive', template: false },
+  { name: 'masked photographic preview', key: outfitKey({ topId: 'charcoal-half-sleeve', bottomId: 'reddish-brown-carpenter-jeans', tuck: 'tucked' }), template: true },
+]) test(`Today's Pick keeps its full ${fixture.name}, notes and keyboard actions reachable on phones and short screens`, async ({ page }) => {
   test.setTimeout(90000);
-  await page.goto('./'); await enter(page);
+  const state = excludedWardrobe();
+  state.ratings[fixture.key] = 4;
+  await seedPrivateWardrobe(page, state);
   await page.locator('[data-nav=random]').click(); await page.locator('#random-pick').click();
+  await expect(page.locator('#random-view')).toHaveAttribute('data-outfit', fixture.key);
   await expect(page.locator('#random-open')).toBeVisible();
+  if (fixture.template) {
+    await expect(page.locator('#random-photo [data-template-key]')).toHaveAttribute('data-template-ready', 'true');
+    await expect(page.locator('#random-result .template-construction-note')).toContainText('Reused carpenter photograph');
+    await expect(page.locator('#random-photo .template-construction-note')).toHaveCount(0);
+  }
   for (const [width, height] of [[390, 844], [320, 568], [844, 390]]) {
     await page.setViewportSize({ width, height });
     for (const theme of ['light', 'dark'] as const) {
       await setTheme(page, theme);
-      const image = page.locator('#random-photo img');
+      const image = page.locator(fixture.template ? '#random-photo canvas' : '#random-photo img');
       await image.scrollIntoViewIfNeeded();
       const photo = await image.boundingBox();
       expect(photo!.width).toBeGreaterThan(width < 760 ? width * .7 : 160);

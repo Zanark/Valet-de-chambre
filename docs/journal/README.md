@@ -5,13 +5,15 @@ It preserves the actual brief, attempts, failures, decisions and limits as a
 readable project story for later video-script research.
 
 Canonical editable input: [manuscript.json](manuscript.json).
-The latest feature publication slice is **v146-the-last-few-pixels**,
-with165 selected scenes. The new scene follows exacte57451d's failed hosted
-release through natural-board, asynchronous keyboard-readiness and tablet-width
-repairs. Its final combined candidate passes163 domains,14 onboarding and34
-affected Edge cases, then five actual unchanged-listener journeys. Earlier
-failed attempts and the missing historical palette remain in the story.
-Replacement hosted/public delivery is pending, not inferred from local green.
+The latest feature publication slice is **v147-more-than-a-selector**,
+with166 selected scenes. The new scene follows exact218e497's failed hosted
+release through expanded style/private/paginated-board fixtures. Deterministic
+Today choices uncover missing photographic-template routing and a disclaimer
+compressing the photograph. Forty prior affected cases, a fresh build163
+domains and six final Today cases pass in separate scoped runs; two final
+actual5180 photo journeys also pass. This is not a complete hosted/public pass.
+The preceding v146 scene retains the natural-board, keyboard-readiness and
+tablet-width corrections, failed attempts and unrecovered historical palette.
 A fresh private edition attempt rejects the actual seven-fractional-digit
 timestamp under the installed renderer's current contract. No renewed PDF or
 review is claimed; existing frozen editions remain unchanged.

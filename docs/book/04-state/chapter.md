@@ -121,6 +121,18 @@ focus before moving focus and pressing Space or Enter. A visible heart alone
 does not prove keyboard input can reach it. This fixes the test's ordering,
 not an invented runtime persistence defect.
 
+Today's Pick must also choose its picture by availability, not by garment
+family. A deterministic carpenter fixture exposed an older dispatch that
+prepared templates only for outerwear and standalone costumes. The current
+route preserves an exact editorial when one exists; otherwise it asks for
+the supported outfit's existing photographic quick look. Construction
+disclosures remain visible with the recommendation notes, outside the
+photograph frame. Leaving them in the frame's flex column compressed a
+phone photograph to250px. Two explicitly eligible identities now exercise
+both native editorial and masked-photograph geometry, themes and keyboard
+actions, rather than hoping a random choice reaches both renderers.
+Source S165 records these failures and the separately scoped qualification.
+
 Personal badges keep numeric values and accessible labels while adding five
 distinct colour treatments. Their palette is a conservative implementation:
 the owner's recalled earlier mapping could not be recovered. Bounded contrast

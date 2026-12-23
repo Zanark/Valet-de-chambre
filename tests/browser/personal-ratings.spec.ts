@@ -28,8 +28,15 @@ test('Skater olive previews preserve charcoal and keep exact scores, saves and r
   const original = await page.locator('#look-photo img').getAttribute('src');
   await (await screen(page, family.getByRole('button', { name: 'Olive green', exact: true }))).focus();
   await page.keyboard.press('Space');
-  for (const card of await family.locator('.style-card').all()) {
+  const pictured = family.locator('[data-style=grunge],[data-style=skater]');
+  await expect(pictured).toHaveCount(2);
+  for (const card of await pictured.all()) {
     await expect(card.locator('img')).toHaveAttribute('src', /--light-olive.webp/);
+  }
+  for (const id of ['skater-pleated', 'skater-carpenter']) {
+    const preview = family.locator(`[data-style="${id}"] [data-template-key]`);
+    await screen(page, preview);
+    await expect(preview).toHaveAttribute('data-template-ready', 'true');
   }
   await expect(page.locator('#look-photo img')).toHaveAttribute('src', original!);
   await expect(page.locator('.style-overview')).toHaveCount(fashionDirections.length);
@@ -180,7 +187,9 @@ test('untucked Henley keeps its exact image, rating and save while legacy record
   if (!filename) throw new Error('No preference handoff download.');
   const result = JSON.parse(await readFile(filename, 'utf8'));
   expect(result.preferences.outfit.tuck).toBe('untucked');
-  expect(result.session.wardrobe.untuckedByStyle).toEqual({ minimal: false, texture: true, 'oversized-half-sleeve': false });
+  expect(result.session.wardrobe.untuckedByStyle).toEqual({
+    minimal: false, texture: true, 'oversized-half-sleeve': false, 'psuedo-pleats': false, 'carpenter-jeans': false,
+  });
   expect(result.preferences.saved).toHaveLength(2);
   expect(result.privateTools.ratings).toEqual({ [base]: 1, [`${base}--untucked`]: 5 });
   for (const name of ['diary', 'plans', 'boards']) expect(result.privateTools[name][0].tuck).toBe('untucked');
@@ -217,7 +226,9 @@ test('confirmed charcoal half sleeves keep owned scores, ratings and preserved l
   await expect(page.locator('#lock-piece')).toBeEnabled();
   await page.locator('.panel-tabs [data-panel=combinations]').click();
   const family = await openStyle(page, 'oversized-half-sleeve');
-  await expect(family.locator('.style-card')).toHaveCount(2);
+  const variants = fashionDirections.find(style => style.id === 'oversized-half-sleeve')!.variants;
+  await expect(family.locator('.style-card')).toHaveCount(variants.length);
+  for (const variant of variants) await expect(family.locator(`[data-style="${variant.id}"]`)).toHaveCount(1);
   await expect(family.getByRole('group')).toHaveCount(1);
   await click(page, family.getByRole('button', { name: 'Untucked', exact: true }));
   const card = family.locator('[data-style=half-denim]');
@@ -268,12 +279,13 @@ test('confirmed charcoal half sleeves keep owned scores, ratings and preserved l
     wardrobe.filter(item => item.model === 'short-sleeve').map(item =>
       expect.objectContaining({ id: item.id, size: null })));
   const owned = result.outfitChoices.filter((look: { outfit: { topId: string } }) => look.outfit.topId === 'charcoal-half-sleeve');
-  expect(owned).toHaveLength(wardrobeCounts.ordinaryBottoms * 2);
+  const supportedChoices = (wardrobeCounts.ordinaryBottoms + wardrobeCounts.carpenters) * 2;
+  expect(owned).toHaveLength(supportedChoices);
   const reviewed = owned.filter((look: { outfit: { bottomId: string } }) => ['black-cargos', 'blue-jeans'].includes(look.outfit.bottomId));
   expect(reviewed).toHaveLength(4);
   expect(reviewed.every((look: { mode: string; fashionAssessment: { reference: boolean } }) =>
     look.mode === 'short' && !look.fashionAssessment.reference)).toBe(true);
-  expect(owned.filter((look: { artworkAvailable: boolean }) => !look.artworkAvailable)).toHaveLength(wardrobeCounts.ordinaryBottoms * 2 - 4);
+  expect(owned.filter((look: { artworkAvailable: boolean }) => !look.artworkAvailable)).toHaveLength(supportedChoices - 4);
   expect(owned.filter((look: { artworkAvailable: boolean }) => !look.artworkAvailable)
     .every((look: { fashionAssessment: { reference: boolean } }) => look.fashionAssessment?.reference === false)).toBe(true);
   await page.getByRole('button', { name: 'Close export', exact: true }).click();

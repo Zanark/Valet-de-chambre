@@ -2,11 +2,13 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { expect, test } from '@playwright/test';
 import style from '../../src/sweatshirt-style.json' with { type: 'json' };
 import cargoDenim from '../../src/cargo-denim-style.json' with { type: 'json' };
-import { getGarment } from '../../src/wardrobe';
+import { getGarment, sweatshirtBottoms } from '../../src/wardrobe';
+import { fashionDirections } from '../../src/fashion';
+import { wardrobeCounts } from '../wardrobe-counts';
 import { bounds, choosePieces, click, enter, openOptions, openStyle } from './viewport-helpers';
 
 for (const id of style.garmentIds) {
-  test(`${id} onboarding qualifies every scoped bottom, masked photographic construction and exact export`, async ({ page }) => {
+  test(`${id} onboarding qualifies every original cargo bottom, masked photographic construction and exact export`, async ({ page }) => {
     test.setTimeout(90000);
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto('./'); await enter(page);
@@ -31,13 +33,16 @@ for (const id of style.garmentIds) {
     await expect(family.locator('summary img')).toHaveAttribute('src', /styles\/sweatshirts-courtyard\.webp\?v=/);
     await expect.poll(() => family.locator('summary img').evaluate((image: HTMLImageElement) => image.complete && image.naturalWidth >= 1000)).toBe(true);
     await expect(family.locator('[data-gallery-tuck],[data-gallery-outer],[data-gallery-outerwear]')).toHaveCount(0);
-    await expect(family.locator('.style-card')).toHaveCount(2);
+    const variants = fashionDirections.find(direction => direction.id === 'sweatshirts')!.variants;
+    await expect(family.locator('.style-card')).toHaveCount(variants.length);
+    for (const variant of variants) await expect(family.locator(`[data-style="${variant.id}"]`)).toHaveCount(1);
     expect(await family.locator('[data-gallery-shirt] option').evaluateAll(options => options.map(option => (option as HTMLOptionElement).value)))
       .toEqual(style.garmentIds);
     expect(await family.locator('[data-gallery-bottom][data-trouser-kind=cargo] option').evaluateAll(options => options.map(option => (option as HTMLOptionElement).value)))
       .toEqual(['indigo-cargo-jeans', 'black-cargos', 'deep-charcoal-cargos', 'olive-cargos']);
     await family.locator('[data-gallery-shirt]').selectOption(id);
     await mkdir('.local/garment-onboarding/sweatshirts/rendered', { recursive: true });
+    const boardPages = new Map<string, string>();
 
     for (const bottom of style.bottomIds) {
       const kind = bottom.endsWith('-cargo-joggers') ? 'cargo-jogger' : 'cargo';
@@ -85,7 +90,22 @@ for (const id of style.garmentIds) {
 
       await page.getByRole('button', { name: 'All outfits', exact: true }).click();
       await page.locator('#board-garment').selectOption(id);
-      await expect(page.locator('#board-grid [data-open-board]')).toHaveCount(8);
+      if (!boardPages.size) {
+        const pages = await page.locator('#boards-page option').evaluateAll(options => options.map(option => (option as HTMLOptionElement).value));
+        for (const index of pages) {
+          await page.locator('#boards-page').selectOption(index);
+          const keys = await page.locator('#board-grid [data-open-board]').evaluateAll(cards => cards.map(card => card.getAttribute('data-open-board')!));
+          for (const boardKey of keys) {
+            expect(boardPages.has(boardKey)).toBe(false);
+            boardPages.set(boardKey, index);
+          }
+          await expect(page.locator('#board-grid canvas')).toHaveCount(0);
+        }
+        expect([...boardPages.keys()].sort()).toEqual(sweatshirtBottoms().map(bottom => `${id}--${bottom.id}--untucked`).sort());
+      }
+      const boardPage = boardPages.get(`${key}--untucked`);
+      if (boardPage === undefined) throw new Error(`Missing sweatshirt board: ${key}`);
+      await page.locator('#boards-page').selectOption(boardPage);
       await expect(page.locator('#board-grid canvas')).toHaveCount(0);
       await click(page, page.locator(`[data-open-board="${key}--untucked"]`));
       await expect(page.locator('#board-detail [data-template-key]')).toHaveAttribute('data-template-ready', 'true');
@@ -125,7 +145,7 @@ test('grey-oversized-sweatshirt onboarding keeps phone ratings, Saved, Compare a
   await page.locator('.panel-tabs [data-panel=preview]').click();
   await expect(rating).toContainText('4/5');
   await page.getByRole('button', { name: 'Compare', exact: true }).click();
-  await expect(page.locator('#compare-left optgroup[label=Sweatshirts] option')).toHaveCount(40);
+  await expect(page.locator('#compare-left optgroup[label=Sweatshirts] option')).toHaveCount(wardrobeCounts.sweatshirtLooks);
   await page.locator('#compare-left').selectOption(`${key}--untucked`);
   await expect(page.locator('#compare-left-hem-label')).toBeHidden();
   await expect(page.locator('#compare-left-result [data-template-key]')).toHaveAttribute('data-template-ready', 'true');
@@ -135,7 +155,7 @@ test('grey-oversized-sweatshirt onboarding keeps phone ratings, Saved, Compare a
   const handoff = JSON.parse(await readFile((await (await pending).path())!, 'utf8'));
   expect(handoff.preferences.saved).toContainEqual({ topId: style.garmentIds[0], bottomId: style.bottomIds[0], id: key });
   expect(handoff.privateTools.combinationRatings[key] ?? handoff.privateTools.ratings[key]).toBe(4);
-  expect(handoff.outfitChoices.filter((look: { mode: string }) => look.mode === 'sweatshirt')).toHaveLength(40);
+  expect(handoff.outfitChoices.filter((look: { mode: string }) => look.mode === 'sweatshirt')).toHaveLength(wardrobeCounts.sweatshirtLooks);
   expect(handoff.outfitChoices.find((look: { key: string }) => look.key === key).template.style).toBe('sweatshirt-oversized-untucked');
   await page.keyboard.press('Escape');
   await choosePieces(page, style.garmentIds[0], 'blue-jeans');

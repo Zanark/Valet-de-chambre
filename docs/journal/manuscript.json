@@ -3,12 +3,17 @@
   "title": "A wardrobe, not a shopping list",
   "subtitle": "From a fitting room to a single-screen wardrobe",
   "author": "Valet de chambre development notebook",
-  "edition": "v146-the-last-few-pixels",
+  "edition": "v147-more-than-a-selector",
   "audience": "private-local",
   "displayOffset": "+05:30",
-  "cutoff": "2026-12-23T05:57:04.1116478+05:30",
-  "scopeNote": "The newest scene follows the exact failed preview release through board/focus/census repairs, a real tablet-width failure, final combined qualification and protected unchanged-server delivery. Public release remains pending. Preserve predecessor scenes, original failures, palette uncertainty, paused pose audits and historical frozen editions; routine garment documentation stays deferred. Scene timestamps are actual recording checkpoints, not inferred request instants.",
+  "cutoff": "2026-12-23T06:49:33.2152959+05:30",
+  "scopeNote": "The newest scene follows another failed exact-source release through expanded fixture repair and a deterministic test that uncovers missing Today photo-template routing and disclosure-induced image compression. Separate scoped local results are not a complete hosted/public release. Preserve predecessor scenes, failures, palette uncertainty, paused pose audits and historical frozen editions; routine garment documentation stays deferred. Scene timestamps are actual recording checkpoints, not inferred request instants.",
   "sources": [
+    {
+      "id": "more-than-a-selector",
+      "path": "TODO/112_COMPACT_PREVIEW_AND_SAVED_HEART.todo",
+      "description": "Exact failed Website51209457722/source218e497; expanded style/private/paginated-board fixtures; real Today routing and250px disclosure compression;40 affected prior cases and fresh163-domain/six-final-Today passes across separate runs through06:46:13.8108612IST."
+    },
     {
       "id": "the-last-few-pixels",
       "path": "TODO/112_COMPACT_PREVIEW_AND_SAVED_HEART.todo",
@@ -251,6 +256,14 @@
     {"id": "layered", "path": "docs/LAYERED-COLLECTION.md", "description": "Three owned textured tops, layered styling, actual source/mask attempts, capacity fixes, future casting and bounded qualification."}
   ],
   "coverage": [
+    {
+      "sourceId": "more-than-a-selector",
+      "locator": "Failed merged release to deterministic Today photograph repair",
+      "entryIds": [
+        "vdc-more-than-a-selector"
+      ],
+      "note": "Include obsolete fixture assumptions, fourteen boards on twelve-card pages, incorrect temporary modal-close assertion removed, and real missing-template/contracted-photo defects. Do not stitch scoped results into an uninterrupted hosted pass or renew blocked PDFs."
+    },
     {
       "sourceId": "the-last-few-pixels",
       "locator": "Failed hosted release to final merged local qualification",
@@ -572,6 +585,33 @@
     {"sourceId": "layered", "locator": "What changed; images and actual attempts; state and capacity; qualification; publication", "entryIds": ["vdc-layered-live", "vdc-layered-collection"], "note": "Include unknown new sizes, inner/outer ownership distinction, four actual generation calls, lost brown sleeves, dark chroma holes, corrected fixtures, enlarged private capacities, new model preference, local qualification and later exact-source publication. Preserve the earlier entry's uncertainty and distinguish owner acceptance."}
   ],
   "entries": [
+    {
+      "id": "vdc-more-than-a-selector",
+      "when": "2026-12-23T06:46:13.8108612+05:30",
+      "heading": "More than a selector",
+      "paragraphs": [
+        "The next hosted run still stops short of publication. Four shards pass, four fail, and the old public wardrobe remains in place. Several checks are describing yesterday's collection: two half-sleeve cards instead of three, native olive images where newer Skater cards use masked photographs, and forty sweatshirt choices after Pleats has widened the set. Fourteen sweatshirt boards also span two pages now; counting the first twelve cannot establish that the last two are missing. The repaired checks join exact identities across the actual pager and retain the original mask, export and private-history assertions.",
+        "Today's Pick looks like another outdated image selector until the random fixture is replaced with two known eligible outfits. The native editorial works. A new carpenter outfit does not show its available photographic template at all, because that route still recognizes only outerwear and standalone costumes. The repair asks for an existing quick look whenever the exact editorial is absent; it does not generate an image or replace a retained editorial.",
+        "The photograph appears, then the phone check finds it only250 pixels high. Its construction disclaimer is sharing the photograph's flex column and squeezing the model into the remaining space. Moving that same disclosure to the recommendation notes preserves the warning without making the picture smaller. Both explicit renderers now pass the original phone and short-screen dimensions, themes and keyboard actions. Another tempting simplification is rejected too: a blanket wait for every rating dialog to close is wrong when deliberately failed storage writes must keep that dialog open with an error.",
+        "Forty Collection, personal-rating and sweatshirt cases pass in the retained larger run before the Today failure. After the final routing and disclosure correction, the fresh build, all163 domain checks and all six Today cases pass; these are separate scoped results, not one uninterrupted hosted success. Two final journeys on the unchanged live preview also pass. The public release is still the next unearned claim, and the old document-renderer contracts still prevent a new frozen PDF edition."
+      ],
+      "evidence": [
+        {
+          "sourceId": "more-than-a-selector",
+          "locator": "Workstream112 and actual final Today recording checkpoint06:46:13.8108612IST; later unchanged5180 readback recorded separately"
+        }
+      ],
+      "capabilities": [
+        {
+          "state": "verified",
+          "text": "Today preserves existing editorials and displays supported unpictured outfits through existing photo templates, with visible construction disclosures outside the full photograph frame."
+        },
+        {
+          "state": "limited",
+          "text": "Fresh local gates and separate live-preview checks do not establish replacement hosted/public delivery, owner appearance acceptance or a new frozen PDF edition."
+        }
+      ]
+    },
     {
       "id": "vdc-the-last-few-pixels",
       "when": "2026-12-23T05:57:04.1116478+05:30",

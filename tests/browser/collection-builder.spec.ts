@@ -434,13 +434,15 @@ test('trouser colours stay inside each family and type, with honest pending sele
   await expect(cargo).toBeFocused();
 });
 
-test('one half-sleeve gallery changes shirt colour inside two type cards and keeps jogger style support explicit', async ({ page }) => {
+test('one half-sleeve gallery changes shirt colour inside exact type cards and keeps jogger style support explicit', async ({ page }) => {
   await page.goto('./'); await enter(page);
   await page.locator('.panel-tabs [data-panel=combinations]').click();
   const family = await openStyle(page, 'oversized-half-sleeve');
   const shirt = family.getByRole('combobox', { name: 'Oversized Half Sleeve shirt', exact: true });
   const cargo = family.locator('[data-style=half-cargos]'), denim = family.locator('[data-style=half-denim]');
-  await expect(family.locator('.style-card')).toHaveCount(2);
+  const variants = fashionDirections.find(style => style.id === 'oversized-half-sleeve')!.variants;
+  await expect(family.locator('.style-card')).toHaveCount(variants.length);
+  for (const variant of variants) await expect(family.locator(`[data-style="${variant.id}"]`)).toHaveCount(1);
   const planned = family.locator('[data-planned-variant=cargo-joggers]');
   await expect(planned).toContainText('Thick everyday fabric');
   await expect(planned).toContainText(wardrobe.some(garment => garment.model === 'cargo-jogger')
