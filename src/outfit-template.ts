@@ -22,6 +22,17 @@ const srgb = (value: number): number => Math.round(255 * (value <= .0031308 ? 12
 export function photoTemplateFor(recipe: OutfitVariant): PhotoBase {
   const top = getGarment(recipe.garmentIds[0]);
   const bottom = getGarment(recipe.garmentIds[recipe.garmentIds.length - 1]);
+  if (bottom.model === 'carpenter-jeans') {
+    const layered = recipe.garmentIds.length === 3;
+    if (top.neckline === 'henley' || (layered ? top.model !== 'long-sleeve'
+      || getGarment(recipe.garmentIds[1]).model !== 'short-sleeve' : top.model !== 'short-sleeve')) {
+      throw new Error('Carpenter previews require oversized half sleeves or crew-inner skater layering.');
+    }
+    const construction = bottom.id === 'reddish-brown-carpenter-jeans' ? 'regular' : 'wide';
+    const base = templates[`carpenter-${construction}-${layered ? 'skater' : `half-${recipe.hem}`}`];
+    if (!base) throw new Error('No registered photographic carpenter construction base.');
+    return base;
+  }
   if (bottom.model === 'pleated-jogger') {
     const outer = recipe.garmentIds.length === 3 ? getGarment(recipe.garmentIds[1]) : undefined;
     const family = outer ? outer.model === 'shacket' ? 'shacket' : 'layered'
@@ -96,6 +107,8 @@ export function outfitTemplate(recipe: OutfitVariant): string {
   return `<span class="outfit-template" data-template-key="${recipe.key}" data-template-family="${base.family}" data-template-photo="${base.photo}">
     <canvas width="${width}" height="${height}" role="img" aria-label="${base.fixedPhotograph ? 'Unchanged shared photograph' : 'Recoloured photographic template'}: ${recipe.garments.map(garment => garment.name).join(' + ')}. Reused fictional model, approximate colours and base fabric, not exact fit." aria-description="${base.limits.replace(/&/g, '&amp;').replace(/"/g, '&quot;')}">Photographic outfit preview.</canvas>
     <span class="template-error" role="status" hidden>Photographic preview unavailable. The garment photographs and names remain available.</span>
+    ${getGarment(recipe.garmentIds[recipe.garmentIds.length - 1]).model === 'carpenter-jeans'
+      ? '<span class="template-construction-note">Reused carpenter photograph: selected shirt texture, exact pockets, seams and volume remain approximate. Distinct regular brown / wide olive bases; not exact fit.</span>' : ''}
     ${getGarment(recipe.garmentIds[recipe.garmentIds.length - 1]).model === 'pleated-jogger'
       ? `<span class="template-construction-note">Reused photographic construction: selected texture, pockets and volume approximate.${recipe.garmentIds.includes('grey-pleated-joggers') ? ' Grey has no supplied photograph.' : ''}</span>` : ''}
   </span>`;

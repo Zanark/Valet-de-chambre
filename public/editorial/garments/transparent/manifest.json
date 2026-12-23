@@ -1232,6 +1232,24 @@
       "method": "Generated beige garment-only photographic master; local masked linear-light colour derivative and white-background extraction. Not actual-owned photography.",
       "limits": "Grey has no supplied photograph. All six colours and retained base construction are approximate. No fibre, size or actual fit inferred.",
       "opaqueSourceSHA256": "e92d321e810c579c772fc3937e09455be99edde803f8780d595d5c2625adcee6"
+    },
+    {
+      "id": "reddish-brown-carpenter-jeans",
+      "path": "reddish-brown-carpenter-jeans.webp",
+      "sha256": "fcf5965eea27cf4647be3d25151e4989627d47f63187d09dda8fd6534d5cea65",
+      "master": "products\\masters\\reddish-brown-carpenter-jeans.png",
+      "masterSHA256": "760daf504a987ab721ac37eca15ebf8e66a7a0d1ea523a55101c77e1e83e29e6",
+      "method": "Near-white background threshold: foreground min(R,G,B)<225; crop alpha bounds; aspect-preserving Lanczos fit within500x700 on600x800. No fabric recolouring or RGB blur; silhouette antialiasing only.",
+      "opaqueSourceSHA256": "f079be13ac4bd0b332bf993ea15fcce515e7405d32b4daccdd9cfe8bebd0beb9"
+    },
+    {
+      "id": "olive-green-carpenter-jeans",
+      "path": "olive-green-carpenter-jeans.webp",
+      "sha256": "015f680603e467bf7de6d2daa3db15df15f8d66936ada01cd84735308ffcde4a",
+      "master": "products\\masters\\olive-green-carpenter-jeans.png",
+      "masterSHA256": "42717008bd991a3c61396df0218826246b739e8ed7fadd816c01091445c09517",
+      "method": "Near-white background threshold: foreground min(R,G,B)<225; crop alpha bounds; aspect-preserving Lanczos fit within500x700 on600x800. No fabric recolouring or RGB blur; silhouette antialiasing only.",
+      "opaqueSourceSHA256": "e442ae4ac52757b09334cf57db94a908e47ddb62a9e6b323dad8ae1f52a41290"
     }
   ],
   "visualReview": {

@@ -11,9 +11,9 @@ import shacketCrop from '../../src/shacket-photo-crop.json' with { type: 'json' 
 
 const requested = new Set((process.env.VALET_ONBOARDING_IDS ?? '').split(',').filter(Boolean));
 const namedCosplayIds = new Set([...cosplay.looks.map(look => look.outerId), cosplay.greenJoggersId, ...standaloneCosplayLooks.map(look => look.garmentId)]);
-// Named Cosplay and pleated joggers have dedicated construction journeys, not Actions/package fixtures.
+// Named Cosplay, pleated joggers and carpenter jeans use dedicated journeys, not Actions/package fixtures.
 for (const entry of onboardedEntries.filter(entry => requested.has(entry.garment.id)
-  && !namedCosplayIds.has(entry.garment.id) && entry.garment.model !== 'pleated-jogger')) {
+  && !namedCosplayIds.has(entry.garment.id) && !['pleated-jogger', 'carpenter-jeans'].includes(entry.garment.model))) {
   const groups = outfitCatalogue().filter(group => group.variants.some(variant => variant.garmentIds.includes(entry.garment.id)));
   const variants = groups.flatMap(group => group.variants.filter(variant => variant.supportedByApp));
   const cases = [

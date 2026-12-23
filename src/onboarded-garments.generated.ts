@@ -8,8 +8,10 @@ import { yujiEntries } from './yuji-data';
 import { spiderManEntries } from './spider-man-data';
 import { spiderManStitchedEntries } from './spider-man-stitched-data';
 import { pleatedJoggerEntries } from './pleated-jogger-data';
+import { carpenterJeansEntries } from './carpenter-jeans-data';
 
 export const onboardedEntries: OnboardedEntry[] = [
+  ...carpenterJeansEntries,
   ...pleatedJoggerEntries,
   ...sweatshirtEntries,
   ...cosplayEntries,

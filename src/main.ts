@@ -122,7 +122,8 @@ function galleryLook(styleId: string, variant: FashionVariant): Outfit {
   const selected = variant.outfit.outerId ? { ...variant, outfit: { ...variant.outfit, outerId: galleryOuterwear[styleId] } } : variant;
   return fashionOutfit(selected, galleryUntucked[styleId] === true, galleryOuter,
     galleryBottoms[styleId][trouserKind(variant.outfit.bottomId)],
-    galleryShirts[styleId]);
+    variant.id === 'skater-carpenter' && getGarment(galleryShirts[styleId]).neckline === 'henley'
+      ? variant.outfit.topId : galleryShirts[styleId]);
 }
 
 function galleryShirtChoices(style: FashionDirection) {
@@ -148,7 +149,7 @@ function fashionVariantControls(style: FashionDirection): string {
     `<option value="${garment.id}"${galleryShirts[style.id] === garment.id ? ' selected' : ''}>${garment.name}${garment.texture === 'vertical-rib' ? ' (rib texture)' : ''}</option>`).join('')}</select></label>`;
   const outer = style.variants[0].outfit.outerId ? `<label><span>Open outer / fit</span><select data-gallery-outerwear="${style.id}" aria-label="${style.name} outer">${shacketOuters().map(garment => `<option value="${garment.id}"${galleryOuterwear[style.id] === garment.id ? ' selected' : ''}>${garment.name}</option>`).join('')}</select></label>` : '';
   return `<div class="gallery-trouser-options">${shirt}${outer}${kinds.map(kind =>
-    `<label><span>${kind === 'pleated-jogger' ? 'Pleated Joggers' : kind === 'cargo-jogger' ? 'Baggy cargo joggers' : kind === 'cargo' ? 'Cargo jeans' : 'Plain denim'}</span><select data-gallery-bottom="${style.id}" data-trouser-kind="${kind}" aria-label="${style.name} ${kind === 'pleated-jogger' ? 'pleated jogger' : kind === 'cargo-jogger' ? 'cargo jogger' : kind === 'cargo' ? 'cargo' : 'denim'} colour">${fashionTrouserColours(style, kind).map(garment =>
+    `<label><span>${kind === 'carpenter-jeans' ? 'Carpenter jeans / construction' : kind === 'pleated-jogger' ? 'Pleated Joggers' : kind === 'cargo-jogger' ? 'Baggy cargo joggers' : kind === 'cargo' ? 'Cargo jeans' : 'Plain denim'}</span><select data-gallery-bottom="${style.id}" data-trouser-kind="${kind}" aria-label="${style.name} ${kind === 'carpenter-jeans' ? 'carpenter construction' : kind === 'pleated-jogger' ? 'pleated jogger' : kind === 'cargo-jogger' ? 'cargo jogger' : kind === 'cargo' ? 'cargo' : 'denim'} colour">${fashionTrouserColours(style, kind).map(garment =>
       `<option value="${garment.id}"${galleryBottoms[style.id][kind] === garment.id ? ' selected' : ''}>${garment.name}</option>`).join('')}</select></label>`).join('')}</div>`;
 }
 
@@ -602,7 +603,7 @@ function renderRecommendation(): void {
 function renderOutfit(): void {
   if (collectionSelection === undefined && !hasOutfitArtwork(preferences.outfit) && !preferences.outfit.outerId
     && !['hoodie', 'sweatshirt'].includes(outfitMode(preferences.outfit)) && preferences.outfit.bottomId !== cargoDenim.id
-    && getGarment(preferences.outfit.bottomId).model !== 'pleated-jogger') {
+    && !['pleated-jogger', 'carpenter-jeans'].includes(getGarment(preferences.outfit.bottomId).model)) {
     collectionSelection = ownedPieces(preferences.outfit);
     requestedLook = preferences.outfit;
   }
@@ -638,7 +639,7 @@ function renderOutfit(): void {
   document.querySelector<HTMLElement>('.outfit-desk')!.dataset.bottom = look.bottomId;
   document.querySelector<HTMLElement>('.outfit-desk')!.dataset.mode = mode;
   document.querySelector<HTMLElement>('.outfit-desk')!.dataset.stylingStatus = look.status;
-  const recipe = (standaloneCosplayFor(look.topId) || look.outerId || mode === 'hoodie' || mode === 'sweatshirt' || look.bottomId === cargoDenim.id || getGarment(look.bottomId).model === 'pleated-jogger')
+  const recipe = (standaloneCosplayFor(look.topId) || look.outerId || mode === 'hoodie' || mode === 'sweatshirt' || look.bottomId === cargoDenim.id || ['pleated-jogger', 'carpenter-jeans'].includes(getGarment(look.bottomId).model))
     && !hasOutfitArtwork(look) ? boardForOutfit(look) : undefined;
   document.querySelector('#look-photo')!.innerHTML = recipe ? outfitQuickLook(recipe)
     : photograph(outfitCoverImage(look),
@@ -665,7 +666,8 @@ function renderCombinations(): void {
   for (const style of fashionDirections) for (const variant of style.variants) {
     const outfit = galleryLook(style.id, variant);
     const card = document.querySelector<HTMLButtonElement>(`[data-style="${variant.id}"]`)!;
-    card.hidden = style.id === 'grunge' && galleryOuter === 'cloud-white' && trouserKind(variant.outfit.bottomId) !== 'jeans';
+    card.hidden = style.id === 'grunge' && galleryOuter === 'cloud-white' && !['jeans', 'carpenter-jeans'].includes(trouserKind(variant.outfit.bottomId))
+      || variant.id === 'skater-carpenter' && getGarment(galleryShirts[style.id]).neckline === 'henley';
     if (card.dataset.outfitKey !== outfitKey(outfit)) {
       card.innerHTML = fashionCardContent(style, variant, outfit);
       card.dataset.outfitKey = outfitKey(outfit);
@@ -709,7 +711,7 @@ function renderCombinations(): void {
   }
   document.querySelectorAll<HTMLSelectElement>('[data-gallery-bottom]').forEach(select => {
     const kind = select.dataset.trouserKind;
-    if (kind === 'cargo' || kind === 'jeans' || kind === 'cargo-jogger' || kind === 'pleated-jogger') {
+    if (kind === 'cargo' || kind === 'jeans' || kind === 'cargo-jogger' || kind === 'pleated-jogger' || kind === 'carpenter-jeans') {
       select.value = galleryBottoms[select.dataset.galleryBottom!][kind]!;
       select.disabled = select.dataset.galleryBottom === 'grunge' && galleryOuter === 'cloud-white' && kind === 'cargo';
     }
@@ -998,7 +1000,7 @@ app.addEventListener('change', event => {
   if (!select.dataset.galleryBottom) return;
   const style = fashionDirections.find(item => item.id === select.dataset.galleryBottom);
   const kind = select.dataset.trouserKind;
-  if (!style || (kind !== 'cargo' && kind !== 'jeans' && kind !== 'cargo-jogger' && kind !== 'pleated-jogger') || !fashionTrouserColours(style, kind).some(item => item.id === select.value)) {
+  if (!style || (kind !== 'cargo' && kind !== 'jeans' && kind !== 'cargo-jogger' && kind !== 'pleated-jogger' && kind !== 'carpenter-jeans') || !fashionTrouserColours(style, kind).some(item => item.id === select.value)) {
     throw new Error('Choose a registered trouser colour for this style and type.');
   }
   galleryBottoms[style.id][kind] = select.value;

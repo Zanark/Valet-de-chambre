@@ -11,6 +11,7 @@ import { cosplayGarmentIds, cosplayLookFor } from './cosplay-data';
 import { standaloneCosplayFor, standaloneCosplayLooks } from './standalone-cosplay';
 import { cosplayHems } from './cosplay-hems';
 import { pleatedJoggerIds } from './pleated-jogger-data';
+import { carpenterJeansIds, carpenterOuterColours } from './carpenter-jeans-data';
 
 const coverTitles: Record<string, string> = publishedCoverTitles;
 const detailCorrections: Record<string, string> = garmentDetailCorrections;
@@ -24,7 +25,7 @@ export type Garment = {
   family: 'charcoal' | 'white' | 'sand' | 'lilac' | 'red' | 'pink' | 'brown' | 'olive' | 'grey' | 'navy' | 'blue' | 'denim' | 'black' | 'maroon' | 'green' | 'yellow' | 'orange';
   detail: string;
   size: string | null;
-  model: 'long-sleeve' | 'short-sleeve' | 'stitched-top' | 'hoodie' | 'sweatshirt' | 'jeans' | 'cargo' | 'cargo-jogger' | 'pleated-jogger' | 'shacket' | 'jacket';
+  model: 'long-sleeve' | 'short-sleeve' | 'stitched-top' | 'hoodie' | 'sweatshirt' | 'jeans' | 'cargo' | 'cargo-jogger' | 'pleated-jogger' | 'carpenter-jeans' | 'shacket' | 'jacket';
   texture?: 'waffle' | 'vertical-rib' | 'horizontal-rib' | 'corduroy' | 'checks' | 'denim';
   neckline?: 'crew' | 'henley' | 'hooded' | 'spread';
 };
@@ -252,6 +253,17 @@ export function isCosplayOutfit(outfit: Outfit): boolean {
 export function validOutfit(value: unknown): value is Outfit {
   if (!value || typeof value !== 'object') return false;
   const outfit = value as Record<string, unknown>;
+  if (carpenterJeansIds.has(String(outfit.bottomId))) {
+    if (outfit.outerId !== undefined || outfit.layered === false || outfit.tuck !== undefined
+      && !['tucked', 'untucked'].includes(String(outfit.tuck))) return false;
+    if (carpenterOuters().some(top => top.id === outfit.topId)) {
+      return outfit.layered === undefined && outfit.shortSleeveColor === undefined;
+    }
+    if (!carpenterInners().some(inner => inner.id === outfit.topId) || outfit.tuck !== undefined
+      || outfit.layered !== true) return false;
+    return carpenterOuters().some(outer =>
+      (carpenterOuterColours[outer.id] ?? `owned-${outer.id}`) === (outfit.shortSleeveColor ?? 'charcoal'));
+  }
   const standalone = standaloneCosplayFor(outfit.topId);
   if (standalone) {
     return standalone.bottomIds.some(id => id === outfit.bottomId)
@@ -408,7 +420,7 @@ export function outfitEditorialTitle(outfit: Outfit): string {
 }
 
 export function outfitCombinations(): Outfit[] {
-  return [...wardrobe.filter(g => g.category === 'bottom' && g.model !== 'cargo-jogger' && g.model !== 'pleated-jogger').flatMap<Outfit>(bottom => [
+  return [...wardrobe.filter(g => g.category === 'bottom' && g.model !== 'cargo-jogger' && g.model !== 'pleated-jogger' && g.model !== 'carpenter-jeans').flatMap<Outfit>(bottom => [
     ...[...wardrobe, ...historicalGarments].filter(g => g.model === 'long-sleeve').flatMap(top => [
       { topId: top.id, bottomId: bottom.id },
       { topId: top.id, bottomId: bottom.id, layered: true as const },
@@ -437,7 +449,28 @@ export function outfitCombinations(): Outfit[] {
     { topId: shortSleeveReference.id, bottomId: bottom.id, layered: false },
     { topId: 'white-tee', bottomId: bottom.id, layered: true, shortSleeveColor: 'light-olive' },
     ...(bottom.model === 'jeans' || bottom.id === cargoDenim.id ? [{ topId: 'lilac-tee', bottomId: bottom.id, layered: true as const, shortSleeveColor: 'cloud-white' as const }] : []),
-  ]), ...pleatedJoggerCombinations(), ...shacketCombinations(), ...hoodieCombinations(), ...sweatshirtCombinations(), ...cosplayCombinations()].filter(look => look.bottomId !== cargoDenim.id || validOutfit(look));
+  ]), ...carpenterCombinations(), ...pleatedJoggerCombinations(), ...shacketCombinations(), ...hoodieCombinations(), ...sweatshirtCombinations(), ...cosplayCombinations()].filter(look => look.bottomId !== cargoDenim.id || validOutfit(look));
+}
+
+export function carpenterInners(): Garment[] {
+  return wardrobe.filter(top => top.model === 'long-sleeve' && top.neckline !== 'henley');
+}
+
+export function carpenterOuters(): Garment[] {
+  return wardrobe.filter(top => top.model === 'short-sleeve' && !cosplayGarmentIds.has(top.id));
+}
+
+export function carpenterCombinations(): Outfit[] {
+  return [...carpenterJeansIds].flatMap(bottomId => [
+    ...carpenterOuters().flatMap<Outfit>(top => [
+      { topId: top.id, bottomId }, { topId: top.id, bottomId, tuck: 'tucked' },
+    ]),
+    ...carpenterInners().flatMap<Outfit>(top => [
+      { topId: top.id, bottomId, layered: true },
+      ...carpenterOuters().map(outer => ({ topId: top.id, bottomId, layered: true as const,
+        shortSleeveColor: (carpenterOuterColours[outer.id] ?? `owned-${outer.id}`) as ShortSleeveColor })),
+    ]),
+  ]);
 }
 
 export function pleatedJoggerCombinations(): Outfit[] {

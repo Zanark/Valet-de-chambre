@@ -8,7 +8,7 @@ const ownedLooks = outfitCombinations().filter(outfit => !outfitUsesReference(ou
 const matchableSets = new Map<string, Outfit[]>();
 for (const outfit of ownedLooks) {
   if (!(hasOutfitArtwork(outfit) || isCosplayOutfit(outfit) || outfit.outerId || outfit.bottomId === cargoDenim.id
-    || wardrobe.some(g => g.id === outfit.bottomId && g.model === 'pleated-jogger')
+    || wardrobe.some(g => g.id === outfit.bottomId && (g.model === 'pleated-jogger' || g.model === 'carpenter-jeans'))
     || wardrobe.some(g => g.id === outfit.topId && (g.model === 'hoodie' || g.model === 'sweatshirt')))) continue;
   const key = outfitGarmentIds(outfit).sort().join('|');
   const group = matchableSets.get(key) ?? [];

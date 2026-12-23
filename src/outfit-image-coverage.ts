@@ -3,7 +3,7 @@ import brandEdition from './editorial-brand.json' with { type: 'json' };
 import { editorialPath, editorialRevision } from './editorial-assets';
 import { fashionDirections, fashionOutfit } from './fashion';
 import { garmentImageName } from './garment-art';
-import { cosplayCombinations, isCosplayOutfit, outfitEditorialTitle } from './wardrobe';
+import { carpenterCombinations, cosplayCombinations, isCosplayOutfit, outfitEditorialTitle } from './wardrobe';
 import { cosplayGarmentIds, cosplayLookFor } from './cosplay-data';
 import { standaloneCosplayFor } from './standalone-cosplay';
 import { getGarment, hasOutfitArtwork, hoodieCombinations, hoodieTops, outfitCombinations, outfitCoverImage, outfitGarmentIds, outfitImage, outfitKey, outfitTuck, outfitUsesReference, shacketCombinations, sweatshirtCombinations, sweatshirtTops, wardrobe, type Outfit } from './wardrobe';
@@ -70,7 +70,7 @@ export function outfitImageCoverage() {
   };
   const tops = wardrobe.filter(g => g.category === 'top');
   const allBottoms = wardrobe.filter(g => g.category === 'bottom');
-  const bottoms = allBottoms.filter(g => g.model !== 'cargo-jogger');
+  const bottoms = allBottoms.filter(g => g.model !== 'cargo-jogger' && g.model !== 'carpenter-jeans');
   const longSleeves = tops.filter(g => g.model === 'long-sleeve');
   const halfSleeves = tops.filter(g => g.model === 'short-sleeve' && !cosplayGarmentIds.has(g.id));
   const combinations = [
@@ -82,6 +82,9 @@ export function outfitImageCoverage() {
     ...hoodieCombinations().map(outfit => entry(outfitGarmentIds(outfit), 'untucked')),
     ...sweatshirtCombinations().map(outfit => entry(outfitGarmentIds(outfit), 'untucked')),
     ...cosplayCombinations().map(outfit => entry(outfitGarmentIds(outfit), outfitTuck(outfit))),
+    ...[...new Map(carpenterCombinations().map(outfit =>
+      [coverageKey(outfitGarmentIds(outfit), outfitTuck(outfit)), outfit] as const)).values()]
+      .map(outfit => entry(outfitGarmentIds(outfit), outfitTuck(outfit))),
   ];
   const covered = combinations.filter(item => item.images !== null);
   const groupedVariants = new Map<string, string[]>();
@@ -107,6 +110,7 @@ export function outfitImageCoverage() {
       'Supplementary style-overview images are recorded separately and do not increase combination coverage or canonical clean/cover pair totals.',
       'Cosplay includes four owner-defined layered recipes, the standalone Raimon jersey with ten existing bottoms, and the closed Naruto jacket with two black cargo choices, all untucked. Naruto uses one unchanged photograph for both choices, not separate image variants. Restricted garments never enter generic cross-products. Albedo retains charcoal cargo jeans; green joggers stay Classic-only. Props and effects are not inventory.',
       'Pleated Joggers are a separate owned open-hem drawstring construction, not cargo joggers or denim. Ordinary long/half tops retain both legal hems; sweatshirts stay untucked; existing smooth-crew open-shacket and restricted half-over-full rules remain. Hoodie Fever and named cosplay recipes do not gain these bottoms. Grey has no supplied reference photograph.',
+      'Carpenter jeans have two distinct owned constructions: narrower reddish brown with large front patch pockets, and wider olive with long panels and horizontal seams. Six pockets are owner-confirmed; both have a wearer-left hammer loop. Only oversized half sleeves (both hems) and crew-inner skater layering are scoped. No full sleeves alone, Henleys, sweatshirts, shackets, hoodies or cosplay recipes. A black tank and tools in the separate style overview are props, not inventory or a whole-owned recommendation.',
     ],
     inventory: { garments: wardrobe.length, tops: tops.length, longSleeves: longSleeves.length, halfSleeves: tops.filter(g => g.model === 'short-sleeve').length, hoodies: hoodieTops().length, sweatshirts: sweatshirtTops().length, bottoms: allBottoms.length, outerwear: wardrobe.filter(g => g.category === 'outerwear').length },
     summary: {

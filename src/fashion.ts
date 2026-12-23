@@ -5,9 +5,10 @@ import { cosplayGarmentIds, cosplayLookFor } from './cosplay-data';
 import { standaloneCosplayFor, standaloneCosplayLooks } from './standalone-cosplay';
 import { cosplayHems } from './cosplay-hems';
 import { pleatedJoggerIds } from './pleated-jogger-data';
+import { carpenterJeansIds } from './carpenter-jeans-data';
 
 export type GalleryOuter = 'charcoal' | 'light-olive' | 'cloud-white' | 'warm-sand' | 'navy-blue' | `owned-${string}`;
-export type TrouserKind = 'cargo' | 'jeans' | 'cargo-jogger' | 'pleated-jogger';
+export type TrouserKind = 'cargo' | 'jeans' | 'cargo-jogger' | 'pleated-jogger' | 'carpenter-jeans';
 
 export function isGalleryOuter(value: unknown): value is GalleryOuter {
   return typeof value === 'string' && (['charcoal', 'light-olive', 'cloud-white', 'warm-sand', 'navy-blue'].includes(value)
@@ -16,7 +17,7 @@ export function isGalleryOuter(value: unknown): value is GalleryOuter {
 
 export function trouserKind(bottomId: string): TrouserKind {
   const garment = getGarment(bottomId);
-  if (garment.category !== 'bottom' || !['cargo', 'jeans', 'cargo-jogger', 'pleated-jogger'].includes(garment.model)) {
+  if (garment.category !== 'bottom' || !['cargo', 'jeans', 'cargo-jogger', 'pleated-jogger', 'carpenter-jeans'].includes(garment.model)) {
     throw new Error('Choose known cargo jeans, cargo joggers, pleated joggers or plain denim.');
   }
   return garment.model as TrouserKind;
@@ -40,6 +41,7 @@ function shirtsFor(outfit: Outfit) {
   if (top.model === 'sweatshirt') return sweatshirtTops();
   return wardrobe.filter(garment => garment.category === 'top' && garment.model === top.model
     && !cosplayGarmentIds.has(garment.id)
+    && (!carpenterJeansIds.has(outfit.bottomId) || garment.neckline !== 'henley')
     && (outfit.layered || top.model !== 'long-sleeve'
       || (garment.neckline ?? 'crew') === (top.neckline ?? 'crew')));
 }
@@ -53,6 +55,7 @@ export function fashionShirts(style: FashionDirection) {
 export function fashionTrouserColours(style: FashionDirection, kind: TrouserKind) {
   return style.id === hoodieStyle.styleId ? hoodieBottoms().filter(bottom => bottom.model === kind)
     : style.id === 'sweatshirts' ? sweatshirtBottoms().filter(bottom => bottom.model === kind)
+    : kind === 'carpenter-jeans' && !['grunge', 'oversized-half-sleeve', 'carpenter-jeans'].includes(style.id) ? []
     : kind === 'cargo-jogger' ? [] : trouserColours(kind);
 }
 
@@ -72,6 +75,7 @@ export const fashionDirections: FashionDirection[] = [
       { id: 'grunge', name: 'Cargo variant', outfit: { topId: 'white-tee', bottomId: 'black-cargos', layered: true } },
       { id: 'skater', name: 'Denim variant', outfit: { topId: 'white-tee', bottomId: 'blue-jeans', layered: true } },
       { id: 'skater-pleated', name: 'Pleated jogger variant', outfit: { topId: 'white-tee', bottomId: 'grey-pleated-joggers', layered: true, shortSleeveColor: 'charcoal' } },
+      { id: 'skater-carpenter', name: 'Carpenter jeans variant', outfit: { topId: 'white-tee', bottomId: 'olive-green-carpenter-jeans', layered: true, shortSleeveColor: 'charcoal' } },
     ] },
   { id: 'minimal', name: 'Full-sleeve casual', note: 'Crew-neck full sleeves share one style. Colour and smooth or ribbed texture are clothing options, not extra styles.',
     overviewOutfit: { topId: 'lilac-tee', bottomId: 'blue-jeans', tuck: 'tucked' },
@@ -91,6 +95,7 @@ export const fashionDirections: FashionDirection[] = [
     variants: [
       { id: 'half-cargos', name: 'Cargo variant', outfit: { topId: 'charcoal-half-sleeve', bottomId: 'black-cargos' } },
       { id: 'half-denim', name: 'Denim variant', outfit: { topId: 'charcoal-half-sleeve', bottomId: 'blue-jeans' } },
+      { id: 'half-carpenter', name: 'Carpenter jeans variant', outfit: { topId: 'charcoal-half-sleeve', bottomId: 'reddish-brown-carpenter-jeans' } },
     ],
     plannedVariants: [
       { id: 'cargo-joggers', name: 'Cargo jogger variant',
@@ -136,6 +141,12 @@ export const fashionDirections: FashionDirection[] = [
     overviewOutfit: { topId: 'black-henley', bottomId: 'grey-pleated-joggers' },
     overviewArt: { name: 'styles/psuedo-pleats-protein-mart', alt: 'Psuedo Pleats reusable style photograph: fictional adult Indian male in grey relaxed open-hem pleated joggers and a black smooth Henley tucked in, examining the label of a protein-shake bottle inside a shopping mart. Complete face and shoes visible. Grey is approximate because no grey reference photo was supplied. Bottle, mart and shoes are display props, not inventory. Reused style preview, not a dedicated exact-outfit editorial or actual fit.' },
     variants: [{ id: 'psuedo-pleats', name: 'Pleated Joggers', outfit: { topId: 'black-henley', bottomId: 'grey-pleated-joggers' } }],
+  },
+  { id: 'carpenter-jeans', name: 'Carpenter jeans',
+    note: 'Two distinct six-pocket carpenter constructions: narrower reddish brown with large front patch pockets, and wider olive with long panels and horizontal seams. Both have a wearer-left hammer loop. Choose an owned oversized half sleeve below, or the crew-inner carpenter variant in Skater fashion; no Henleys, full sleeves alone, sweatshirts, shackets, hoodies or cosplay recipes. The overview is a fictional style study: its black tank top, hammer, shoes and workbench are styling props, not newly owned inventory or a whole-owned recommendation. Reused colour templates are approximate, not dedicated rated editorials.',
+    overviewOutfit: { topId: 'deep-black-oversized-tee', bottomId: 'olive-green-carpenter-jeans' },
+    overviewArt: { name: 'styles/carpenter-jeans-workbench', alt: 'Fictional adult Indian male in a black tank top and wide olive carpenter jeans marking clamped wood at a workbench. A hammer is supported by its head in the wearer-left thigh loop, handle downward; full face and shoes visible. Tank, tools and shoes are styling props, not inventory or a whole-owned recommendation. Style-only photograph, not a dedicated rated outfit editorial.' },
+    variants: [{ id: 'carpenter-half', name: 'Oversized half-sleeve variant', outfit: { topId: 'deep-black-oversized-tee', bottomId: 'olive-green-carpenter-jeans' } }],
   },
   { id: 'cosplay', name: 'Cosplay',
     note: `Named costumes, only their specified owned pieces. Existing costumes remain untucked; Spider-Man alone offers an optional tucked hem over black/red/charcoal full sleeves with owned black cargo jeans or black/brown cargo joggers. The original four use full sleeves under oversized half sleeves; no charcoal inner for Classic or Omniverse. Albedo also admits the owner-requested charcoal cargo jeans. ${standaloneCosplayLooks.map(look => look.note).join(' ')} Reusable fictional-model previews are not new dedicated editorials, personal fit or actual-wear evidence. Omnitrix devices are props, not inventory.`,

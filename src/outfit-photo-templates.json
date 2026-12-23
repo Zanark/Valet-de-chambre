@@ -564,5 +564,73 @@
     },
     "colourScale": 0.95,
     "limits": "Reused fictional adult Indian male style photograph; approximate garment colour and retained photographic geometry, not exact owned fit, calibrated dye or fibre. Open-hem joggers have no cargo pockets or ankle cuffs. The base retains a heather-like photographic surface and approximate pintuck, waist and pocket construction; selected smooth/ribbed/waffle fabric and oversized volume are not reproduced exactly. All unmasked pixels remain unchanged; bottle, shop and shoes are display props, not inventory. Pose uniqueness review is owner-deferred, not passed."
+  },
+  "carpenter-regular-half-tucked": {
+    "family": "carpenter-regular-half-tucked",
+    "photo": "editorial/templates/carpenter-jeans/regular-half-tucked.webp",
+    "sha256": "5032bb1894fac5ae86e6873a3aff9c3d22cc544f4def859471d5f36531652b07",
+    "masks": {
+      "top": "editorial/templates/carpenter-jeans/regular-half-tucked-top.png",
+      "bottom": "editorial/templates/carpenter-jeans/regular-half-tucked-bottom.png"
+    },
+    "colourScale": 0.95,
+    "limits": "Reused fictional adult Indian male photograph with garment-only masked recolouring, not a dedicated exact-outfit editorial, actual wear or personal fit. Regular reddish-brown construction retains narrower straight legs and large front patch pockets. Six pockets are owner-confirmed; front views cannot certify every opening. Wearer-left hammer loop remains part of the photographic construction. Smooth crew working bases do not reproduce selected waffle, crossed-collar stitching or ribbed sleeves exactly; pocket dimensions, seam positions, drape and colours are approximate. All unmasked pixels remain unchanged; model, shoes and set are not inventory. Pose uniqueness review is owner-paused, not passed."
+  },
+  "carpenter-regular-half-untucked": {
+    "family": "carpenter-regular-half-untucked",
+    "photo": "editorial/templates/carpenter-jeans/regular-half-untucked.webp",
+    "sha256": "c3d737b21c92be2d59afc7cf5aa9b3a94b5b530db817522346c060f0b6910a4e",
+    "masks": {
+      "top": "editorial/templates/carpenter-jeans/regular-half-untucked-top.png",
+      "bottom": "editorial/templates/carpenter-jeans/regular-half-untucked-bottom.png"
+    },
+    "colourScale": 0.95,
+    "limits": "Reused fictional adult Indian male photograph with garment-only masked recolouring, not a dedicated exact-outfit editorial, actual wear or personal fit. Regular reddish-brown construction retains narrower straight legs and large front patch pockets. Six pockets are owner-confirmed; front views cannot certify every opening. Wearer-left hammer loop remains part of the photographic construction. Smooth crew working bases do not reproduce selected waffle, crossed-collar stitching or ribbed sleeves exactly; pocket dimensions, seam positions, drape and colours are approximate. All unmasked pixels remain unchanged; model, shoes and set are not inventory. Pose uniqueness review is owner-paused, not passed."
+  },
+  "carpenter-wide-half-tucked": {
+    "family": "carpenter-wide-half-tucked",
+    "photo": "editorial/templates/carpenter-jeans/wide-half-tucked.webp",
+    "sha256": "3fc10b8f1e72f3a71c45855efa3e84464ca521be14e00a66e18aa84ab6b61caa",
+    "masks": {
+      "top": "editorial/templates/carpenter-jeans/wide-half-tucked-top.png",
+      "bottom": "editorial/templates/carpenter-jeans/wide-half-tucked-bottom.png"
+    },
+    "colourScale": 0.95,
+    "limits": "Reused fictional adult Indian male photograph with garment-only masked recolouring, not a dedicated exact-outfit editorial, actual wear or personal fit. Wide olive construction retains broad hems, long front panels and horizontal seams. Six pockets are owner-confirmed; front views cannot certify every opening. Wearer-left hammer loop remains part of the photographic construction. Smooth crew working bases do not reproduce selected waffle, crossed-collar stitching or ribbed sleeves exactly; pocket dimensions, seam positions, drape and colours are approximate. All unmasked pixels remain unchanged; model, shoes and set are not inventory. Pose uniqueness review is owner-paused, not passed."
+  },
+  "carpenter-wide-half-untucked": {
+    "family": "carpenter-wide-half-untucked",
+    "photo": "editorial/templates/carpenter-jeans/wide-half-untucked.webp",
+    "sha256": "384d702e5a64c8b7925c139aff46a31a9aff4851297b82c299f0a39fb6aa8f68",
+    "masks": {
+      "top": "editorial/templates/carpenter-jeans/wide-half-untucked-top.png",
+      "bottom": "editorial/templates/carpenter-jeans/wide-half-untucked-bottom.png"
+    },
+    "colourScale": 0.95,
+    "limits": "Reused fictional adult Indian male photograph with garment-only masked recolouring, not a dedicated exact-outfit editorial, actual wear or personal fit. Wide olive construction retains broad hems, long front panels and horizontal seams. Six pockets are owner-confirmed; front views cannot certify every opening. Wearer-left hammer loop remains part of the photographic construction. Smooth crew working bases do not reproduce selected waffle, crossed-collar stitching or ribbed sleeves exactly; pocket dimensions, seam positions, drape and colours are approximate. All unmasked pixels remain unchanged; model, shoes and set are not inventory. Pose uniqueness review is owner-paused, not passed."
+  },
+  "carpenter-regular-skater": {
+    "family": "carpenter-regular-skater",
+    "photo": "editorial/templates/carpenter-jeans/regular-skater.webp",
+    "sha256": "63bf29e707a58db0e3f0960c7f01bde20c341148fbaafdf2434132078fc1151b",
+    "masks": {
+      "outer": "editorial/templates/carpenter-jeans/regular-skater-outer.png",
+      "bottom": "editorial/templates/carpenter-jeans/regular-skater-bottom.png",
+      "top": "editorial/templates/carpenter-jeans/regular-skater-top.png"
+    },
+    "colourScale": 0.95,
+    "limits": "Reused fictional adult Indian male photograph with garment-only masked recolouring, not a dedicated exact-outfit editorial, actual wear or personal fit. Regular reddish-brown construction retains narrower straight legs and large front patch pockets. Six pockets are owner-confirmed; front views cannot certify every opening. Wearer-left hammer loop remains part of the photographic construction. Smooth crew working bases do not reproduce selected waffle, crossed-collar stitching or ribbed sleeves exactly; pocket dimensions, seam positions, drape and colours are approximate. All unmasked pixels remain unchanged; model, shoes and set are not inventory. Pose uniqueness review is owner-paused, not passed."
+  },
+  "carpenter-wide-skater": {
+    "family": "carpenter-wide-skater",
+    "photo": "editorial/templates/carpenter-jeans/wide-skater.webp",
+    "sha256": "74a2de0e6155dd0759f18cdd30f1150898c8d73fa14895e39622002b59b63db1",
+    "masks": {
+      "outer": "editorial/templates/carpenter-jeans/wide-skater-outer.png",
+      "bottom": "editorial/templates/carpenter-jeans/wide-skater-bottom.png",
+      "top": "editorial/templates/carpenter-jeans/wide-skater-top.png"
+    },
+    "colourScale": 0.95,
+    "limits": "Reused fictional adult Indian male photograph with garment-only masked recolouring, not a dedicated exact-outfit editorial, actual wear or personal fit. Wide olive construction retains broad hems, long front panels and horizontal seams. Six pockets are owner-confirmed; front views cannot certify every opening. Wearer-left hammer loop remains part of the photographic construction. Smooth crew working bases do not reproduce selected waffle, crossed-collar stitching or ribbed sleeves exactly; pocket dimensions, seam positions, drape and colours are approximate. All unmasked pixels remain unchanged; model, shoes and set are not inventory. Pose uniqueness review is owner-paused, not passed."
   }
 }

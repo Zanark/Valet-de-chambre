@@ -1,0 +1,104 @@
+{
+  "status": "reusable-masked-photographic-construction-bases-not-rated-editorials",
+  "source": "Existing half/skater fictional family cast references and two separately reviewed generated carpenter products",
+  "templates": [
+    {
+      "family": "carpenter-regular-half-tucked",
+      "masterSHA256": "3fc9ec681ff5c4baa339297ffbc807819ad6f362227656f48e8d9459dfc96b7a",
+      "publicSHA256": "5032bb1894fac5ae86e6873a3aff9c3d22cc544f4def859471d5f36531652b07",
+      "masks": {
+        "top": {
+          "path": "editorial/templates/carpenter-jeans/regular-half-tucked-top.png",
+          "sha256": "b87171c90cfc4dcd2f23a490e2958284449e6a0261ad63671fae2f02b08aff7f"
+        },
+        "bottom": {
+          "path": "editorial/templates/carpenter-jeans/regular-half-tucked-bottom.png",
+          "sha256": "0b47f3f93f7df4c70bf82282b82da57e5fdc4cda7db88f8fcd736f750f460349"
+        }
+      }
+    },
+    {
+      "family": "carpenter-regular-half-untucked",
+      "masterSHA256": "c89fbd280df3d3a491010e6a44007199931aa64728d3ee3639ca7b3f6deca5f4",
+      "publicSHA256": "c3d737b21c92be2d59afc7cf5aa9b3a94b5b530db817522346c060f0b6910a4e",
+      "masks": {
+        "top": {
+          "path": "editorial/templates/carpenter-jeans/regular-half-untucked-top.png",
+          "sha256": "845d3907047dabaec7959e65a0623a626385ad18d6136e41246525d6852dfd57"
+        },
+        "bottom": {
+          "path": "editorial/templates/carpenter-jeans/regular-half-untucked-bottom.png",
+          "sha256": "077dc587cca9863e4bd4e768d4e7724f869db4fdeceeb12390dcfeb21c34ef4d"
+        }
+      }
+    },
+    {
+      "family": "carpenter-wide-half-tucked",
+      "masterSHA256": "2ceb7307bd7758aa8bf1139d83f7ce28edcd3f12d2e6f95877cc03ae0fbcc1a0",
+      "publicSHA256": "3fc10b8f1e72f3a71c45855efa3e84464ca521be14e00a66e18aa84ab6b61caa",
+      "masks": {
+        "top": {
+          "path": "editorial/templates/carpenter-jeans/wide-half-tucked-top.png",
+          "sha256": "d1b1f31d49c46cba84b1ec21d5e23fbabf246a1002cf451bfac23823eb3454ce"
+        },
+        "bottom": {
+          "path": "editorial/templates/carpenter-jeans/wide-half-tucked-bottom.png",
+          "sha256": "fa9465eb375837ae782ae1ca99d415f99e2f9b39f4ba2a643b5b35b239fa694e"
+        }
+      }
+    },
+    {
+      "family": "carpenter-wide-half-untucked",
+      "masterSHA256": "c61fd7edbeef292555365c2fca42b0e19d2689fc96d17d37cd38baaa607166fb",
+      "publicSHA256": "384d702e5a64c8b7925c139aff46a31a9aff4851297b82c299f0a39fb6aa8f68",
+      "masks": {
+        "top": {
+          "path": "editorial/templates/carpenter-jeans/wide-half-untucked-top.png",
+          "sha256": "3052a71412d71ffc38fdba0127ef1e72725e8df0855334f3119cbc99f66e2582"
+        },
+        "bottom": {
+          "path": "editorial/templates/carpenter-jeans/wide-half-untucked-bottom.png",
+          "sha256": "cc12f3a8387c3fc2006382d4dec4cb0ed857821b1c5950cd9f825636a73dd00f"
+        }
+      }
+    },
+    {
+      "family": "carpenter-regular-skater",
+      "masterSHA256": "8bb29217c4d45fd33dcf8d24b9e871884ab0ec3944ea5c89f8e549783b373f52",
+      "publicSHA256": "63bf29e707a58db0e3f0960c7f01bde20c341148fbaafdf2434132078fc1151b",
+      "masks": {
+        "outer": {
+          "path": "editorial/templates/carpenter-jeans/regular-skater-outer.png",
+          "sha256": "41c8f02024c87ee2402b1ce49722cd35d7ad04a81e497c35c14bf07d772bf67a"
+        },
+        "bottom": {
+          "path": "editorial/templates/carpenter-jeans/regular-skater-bottom.png",
+          "sha256": "543a557fc384d2481039857715f8d1fe11bd4e84b3c09eb3535266308163e395"
+        },
+        "top": {
+          "path": "editorial/templates/carpenter-jeans/regular-skater-top.png",
+          "sha256": "700f9c6fc06d6be7e3f2d3cc8ce86f2c9d01cfc37f462c08114e3134918a7e75"
+        }
+      }
+    },
+    {
+      "family": "carpenter-wide-skater",
+      "masterSHA256": "ac5b3bdc2af69f3ed82170b804d1b57b009ba7bcfef086d719e0a90d7078d5cd",
+      "publicSHA256": "74a2de0e6155dd0759f18cdd30f1150898c8d73fa14895e39622002b59b63db1",
+      "masks": {
+        "outer": {
+          "path": "editorial/templates/carpenter-jeans/wide-skater-outer.png",
+          "sha256": "39e8b0181ee77caa22a0553ead070f6632ef8c467f4e7b3ae05b1bad953e8f09"
+        },
+        "bottom": {
+          "path": "editorial/templates/carpenter-jeans/wide-skater-bottom.png",
+          "sha256": "af085d475e0bd4b525e027759f124a4d5bff80dbd46ea6e5cedf6efa9d8a8da7"
+        },
+        "top": {
+          "path": "editorial/templates/carpenter-jeans/wide-skater-top.png",
+          "sha256": "5b4f50544e70e03c0c0e234efc891b78c8c30ca01ce20aca3261aed0d7f2c835"
+        }
+      }
+    }
+  ]
+}

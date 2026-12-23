@@ -179,6 +179,30 @@
     "garments/outlined/grey-pleated-joggers": {
       "path": "editorial/garments/outlined/grey-pleated-joggers.webp",
       "sha256": "1c2ac1170f33ce0f9f09f3826bdbe7eb7d3740f112808f54b8d009897b160386"
+    },
+    "garments/reddish-brown-carpenter-jeans": {
+      "path": "editorial/garments/reddish-brown-carpenter-jeans.webp",
+      "sha256": "f079be13ac4bd0b332bf993ea15fcce515e7405d32b4daccdd9cfe8bebd0beb9"
+    },
+    "garments/transparent/reddish-brown-carpenter-jeans": {
+      "path": "editorial/garments/transparent/reddish-brown-carpenter-jeans.webp",
+      "sha256": "fcf5965eea27cf4647be3d25151e4989627d47f63187d09dda8fd6534d5cea65"
+    },
+    "garments/outlined/reddish-brown-carpenter-jeans": {
+      "path": "editorial/garments/outlined/reddish-brown-carpenter-jeans.webp",
+      "sha256": "06f03c802f20d0dc72c404871170b9a06853094f60240523c3de770c050178d5"
+    },
+    "garments/olive-green-carpenter-jeans": {
+      "path": "editorial/garments/olive-green-carpenter-jeans.webp",
+      "sha256": "e442ae4ac52757b09334cf57db94a908e47ddb62a9e6b323dad8ae1f52a41290"
+    },
+    "garments/transparent/olive-green-carpenter-jeans": {
+      "path": "editorial/garments/transparent/olive-green-carpenter-jeans.webp",
+      "sha256": "015f680603e467bf7de6d2daa3db15df15f8d66936ada01cd84735308ffcde4a"
+    },
+    "garments/outlined/olive-green-carpenter-jeans": {
+      "path": "editorial/garments/outlined/olive-green-carpenter-jeans.webp",
+      "sha256": "abf4a6937f91d7e079c6b1e31b86a3bda42d8544369d6d20348d24a049ccd65e"
     }
   },
   "receipts": [

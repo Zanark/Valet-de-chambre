@@ -663,6 +663,24 @@
       "generatedMasterPNG_SHA256": "75862f0866b6b61921cfbd36062d4bae25bde38cb650ecaae8ee2d724ba6928a",
       "method": "Generated beige garment-only photographic master; local masked linear-light colour derivative and white-background extraction. Not actual-owned photography.",
       "limits": "Grey has no supplied photograph. All six colours and retained base construction are approximate. No fibre, size or actual fit inferred."
+    },
+    {
+      "id": "reddish-brown-carpenter-jeans",
+      "path": "reddish-brown-carpenter-jeans.webp",
+      "width": 600,
+      "height": 800,
+      "sha256": "06f03c802f20d0dc72c404871170b9a06853094f60240523c3de770c050178d5",
+      "source": "../transparent/reddish-brown-carpenter-jeans.webp",
+      "sourceSHA256": "fcf5965eea27cf4647be3d25151e4989627d47f63187d09dda8fd6534d5cea65"
+    },
+    {
+      "id": "olive-green-carpenter-jeans",
+      "path": "olive-green-carpenter-jeans.webp",
+      "width": 600,
+      "height": 800,
+      "sha256": "abf4a6937f91d7e079c6b1e31b86a3bda42d8544369d6d20348d24a049ccd65e",
+      "source": "../transparent/olive-green-carpenter-jeans.webp",
+      "sourceSHA256": "015f680603e467bf7de6d2daa3db15df15f8d66936ada01cd84735308ffcde4a"
     }
   ],
   "review": {

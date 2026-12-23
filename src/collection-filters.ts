@@ -14,6 +14,7 @@ export const collectionTypes = [
   { id: 'cosplay', label: 'Cosplay', category: 'top' },
   { id: 'cargo-joggers', label: 'Cargo joggers', category: 'bottom' },
   { id: 'pleated-joggers', label: 'Pleated Joggers', category: 'bottom' },
+  { id: 'carpenter-jeans', label: 'Carpenter jeans', category: 'bottom' },
   { id: 'cargo-jeans', label: 'Cargo jeans', category: 'bottom' },
   { id: 'cargo-trousers', label: 'Cargo trousers', category: 'bottom' },
   { id: 'straight-joggers', label: 'Straight joggers', category: 'bottom' },
@@ -39,6 +40,7 @@ export function garmentCollectionType(garment: Garment): CollectionType {
     case 'cargo': return garment.texture === 'denim' ? 'cargo-jeans' : 'cargo-trousers';
     case 'cargo-jogger': return 'cargo-joggers';
     case 'pleated-jogger': return 'pleated-joggers';
+    case 'carpenter-jeans': return 'carpenter-jeans';
     case 'jeans': return ['blue-jeans', 'light-grey-jeans'].includes(garment.id) ? 'straight-fit-jeans' : 'other-jeans';
   }
 }
