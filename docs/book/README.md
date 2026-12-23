@@ -2,6 +2,26 @@
 
 **A small engineering book about a photographic wardrobe on a static foundation.**
 
+Current source checkpoint: **67 owned garments, ten Styles families and ten named
+Cosplay cards**, 23 December 2026. Chapter1/S170 separates the seven-piece origin
+and historical Kakashi56/1593 checkpoint from current totals. Chapter5 follows
+the delivered `ca7f087` application / exact Website51234832342 rerun and the
+owner's next publication/README request at HEAD `4cd9daf`. The planned dark,
+image-only showcase reuses existing webshooter/Omnitrix/shacket/hoodie/skater
+art and fresh UI captures; no new model art is authorized. New publication
+remains pending parent-supplied evidence. Older edition descriptions below
+retain their original cutoffs, not current-release claims.
+
+The subsequent S171 handoff records the actual five-page `20261223` README
+render and six public Edge captures. Parent review covers the all-five contact
+and native pages1/5 after an overlap correction; new publication stays pending.
+
+A new **private 180-page candidate** now renders successfully without restoring
+the1,003 omitted application rasters. [Its exact-byte review receipt](REVIEW-20261223.md)
+records native checks, inspected pages and remaining limits. This supersedes
+the earlier butler-allowlist production blocker below, not historical editions
+or the separate journal's unresolved source/renderer contract.
+
 Chapter4/S162-S164 follows the complete-picture preview correction: the
 caption owns its natural height, the photograph receives remaining space,
 and an exact-key Saved heart replaces the old bottom action. It separates
@@ -12,7 +32,7 @@ tablet-width repairs after exacte57451d failed its hosted gate. Final merged
 qualification passes163 domains,14 onboarding and34 affected Edge cases,
 including all seven formatting sizes; five actual5180 journeys pass.
 Replacement source publication and hosted/public delivery remain separate.
-A new frozen-edition attempt stops on the existing butler-cover figure
+An earlier frozen-edition attempt stopped on the existing butler-cover figure
 allowlist mismatch. The canonical chapter/source update is maintained;
 older frozen editions are not relabelled as current.
 

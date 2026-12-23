@@ -1,40 +1,40 @@
 {
-  "renderedAt": "2026-12-22T02:20:09.787Z",
+  "renderedAt": "2026-12-23T03:57:23.167Z",
   "browser": "Installed Microsoft Edge 159.0.4402.78; disposable context",
   "method": "Local HTML/CSS editorial pages containing fresh production UI captures; Pillow WebP encoding; no image-generation calls",
   "source": "docs/readme/magazine.html",
   "inputs": {
-    "docs/assets/readme/screens/boards.webp": {
-      "bytes": 106950,
-      "sha256": "09980d8afd87f4d5f25b75ecb81a50ac75ddb90fba2842ee6ad0fdc8e4b56a04"
+    "docs/assets/readme/screens/20261223/boards.webp": {
+      "bytes": 121792,
+      "sha256": "3a0d5f4d1351bba8bc30af4644950beee9c6b01b923c89e62530587e7d896120"
     },
-    "docs/assets/readme/screens/collection.webp": {
-      "bytes": 161726,
-      "sha256": "8380890b2fc2eb36a509e16e3e6ede28e487e253f52500114dd3b012836e5d9d"
+    "docs/assets/readme/screens/20261223/hoodies.webp": {
+      "bytes": 133608,
+      "sha256": "cef4c2497307d6923fe96bb850feeadba32028a3058bff137aa059685687fbe4"
     },
-    "docs/assets/readme/screens/entrance.webp": {
-      "bytes": 96066,
-      "sha256": "3d43c18c9efda857250ed82b533ed22ff7b88b2bb54be6696791f1c66c9065a4"
+    "docs/assets/readme/screens/20261223/mobile.webp": {
+      "bytes": 39064,
+      "sha256": "855613c14971d4e83749401029e5e5f0dbf88ba70dd6696bf18f6f1f72159dfb"
     },
-    "docs/assets/readme/screens/mobile.webp": {
-      "bytes": 31870,
-      "sha256": "a70b889741119bd1a268ec08e314c922b44a0bd3d871d10e6b8545785877a104"
+    "docs/assets/readme/screens/20261223/omnitrix.webp": {
+      "bytes": 133826,
+      "sha256": "52d5a5b1910ce2c2db2064b35b83145b5d36bc483ac8f167e633d29bb008de5b"
     },
-    "docs/assets/readme/screens/styles.webp": {
-      "bytes": 185664,
-      "sha256": "38cd2f66bec865b452143dba2f12f929e4ba526b84b7e43515131936a752af4d"
+    "docs/assets/readme/screens/20261223/shackets.webp": {
+      "bytes": 191138,
+      "sha256": "39803621c64862fff00ebe6a42ec26218d9d6df5c58bc008dc5c962c02c3842a"
     },
-    "docs/assets/readme/screens/tools.webp": {
-      "bytes": 121336,
-      "sha256": "1f47c0c9f115242ee914fa1359e122315dd2b26da2b5a262574b740db1454656"
-    },
-    "docs/assets/readme/screens/variants.webp": {
-      "bytes": 147462,
-      "sha256": "eff4f137dc8104a5f93380e87b851c0588b9b88e1644d0de1d6c01ad78080498"
+    "docs/assets/readme/screens/20261223/webline.webp": {
+      "bytes": 120414,
+      "sha256": "ce547ac397f9c3ce95058308e2a50f974a7e932a4f0af2986560969ff8c2cd34"
     },
     "docs/readme/magazine.html": {
-      "bytes": 8672,
-      "sha256": "d3a73ea572795be50123c653173fd14d3210919ea1fcbb53c2472e044f152cbf"
+      "bytes": 9115,
+      "sha256": "fa32df917c868140fc66340d4673e69a471262af16216f673d7944def2f408c8"
+    },
+    "public/editorial/styles/skater-flip-cargo-v2.webp": {
+      "bytes": 281394,
+      "sha256": "19b2773436e3456a976876a99b02a455124550099673fff8d60f183352b14270"
     },
     "public/fonts/bodoni-moda-italic.woff2": {
       "bytes": 16376,
@@ -47,44 +47,44 @@
   },
   "outputs": [
     {
-      "path": "docs/assets/readme/01-cover.webp",
+      "path": "docs/assets/readme/20261223-01-webline.webp",
       "width": 900,
       "height": 1350,
       "background": "rgb(24, 32, 30)",
-      "bytes": 79982,
-      "sha256": "3f0a08d71d81f796792fc904527032df4456b858151534a60638366bdd7c85d5"
+      "bytes": 97968,
+      "sha256": "020f48f90e21de86a6b79ed2c3a1b1410f6be8a6cecb589b5daaed2e2ea7341f"
     },
     {
-      "path": "docs/assets/readme/02-collection.webp",
+      "path": "docs/assets/readme/20261223-02-omnitrix.webp",
       "width": 900,
       "height": 1350,
       "background": "rgb(27, 34, 33)",
-      "bytes": 122974,
-      "sha256": "8d19256cf5e2513f47ba2e1ed48b6ca86bd90d2e8ec2491333aeea61a7e552da"
+      "bytes": 119104,
+      "sha256": "8dedce9e73b0267492585314b73a6b9d589e598c4c17c64558e59477ae1446cd"
     },
     {
-      "path": "docs/assets/readme/03-lookbook.webp",
+      "path": "docs/assets/readme/20261223-03-shackets.webp",
       "width": 900,
       "height": 1350,
       "background": "rgb(32, 43, 44)",
-      "bytes": 132348,
-      "sha256": "612e61a0b1c432ad8d1ee54b88a1ccf981a9c3379193ce3dd3a157adfa4e51ae"
+      "bytes": 141648,
+      "sha256": "0919b944442ece8923000b9797e11ee678ad09e69ea3ca0d998fbac5f64e28db"
     },
     {
-      "path": "docs/assets/readme/04-rituals.webp",
+      "path": "docs/assets/readme/20261223-04-hoodies.webp",
       "width": 900,
       "height": 1350,
       "background": "rgb(27, 34, 33)",
-      "bytes": 106658,
-      "sha256": "d6616242576ebd737e02609f94570adcc6ff8deecc8be9b93c53154acfa13622"
+      "bytes": 107740,
+      "sha256": "8611c9328b01a0499cd1e9d31455fe03575a0f525ff88d7fc477a4315e689e2f"
     },
     {
-      "path": "docs/assets/readme/05-atelier.webp",
+      "path": "docs/assets/readme/20261223-05-skater.webp",
       "width": 900,
       "height": 1350,
       "background": "rgb(27, 34, 33)",
-      "bytes": 111972,
-      "sha256": "45f0f0156fb4a007912f67b8c567e43ab4daec806a3e507a03d2010d625428ec"
+      "bytes": 135928,
+      "sha256": "0d06658ac8c2b0bde38de8da1e87e91afa0d0e00df0754a780e5de865086595f"
     }
   ]
 }

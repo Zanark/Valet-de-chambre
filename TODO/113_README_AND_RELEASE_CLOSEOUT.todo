@@ -1,0 +1,21 @@
+# Current wardrobe showcase and complete publication
+
+Status: IN_PROGRESS
+Milestone: Fresh dark README issue and reviewed documentation/publication closeout in progress
+Dependencies: Deliveredca7f087/Website51234832342; existing owned wardrobe and approved photographic artwork; protected5180 and served output
+Purpose: Publish all reviewed work so far, replace stale README imagery with the owner's requested outfit selection, and bring documentation, journal and owned continuity up to date without recreating local image duplicates.
+Tasks:
+- [x] Review remaining dirty public-safe changes and reconcile their historical versus current delivery state.
+- [x] Capture fresh public desktop/phone views and feature Spider-Man/webshooters, Omnitrix, shackets, hoodies and a skateboarder using existing artwork.
+- [x] Render and inspect the dark image-only README issue with exact current wardrobe/style counts, honest photographic-preview labels and preserved historical assets.
+- [ ] Update affected documentation, technical book and newest-first journal; attempt actual new editions without hiding production blockers.
+- [ ] Synchronize actual TODO issues/Project fields and publish intended reviewed source as Zanark.
+- [ ] Qualify the exact Actions deployment and actual public README/images; keep verified canonical image copies absent after final validation.
+- [ ] Update the designated context handoff and report any genuine remaining production/publication blockers.
+Acceptance criteria: All five requested outfit subjects visibly occur in the README. Fresh UI captures use only disposable browser state, no personal photos/ratings/backups. Existing artwork is reused without new outfit production or pose-uniqueness claims. Current inventory and style counts come from the actual application. Existing image URLs, private originals, rootdist, served output and owner browser remain intact. Public source/actual deployed bytes, rendered sources and human acceptance remain distinct.
+Completion evidence: Request2026-12-23T09:18:01.745+05:30 explicitly authorizes all-change push/deployment and refreshed README/documentation/journal/context. Prior registry release is already qualified and deployed; this workstream records the new showcase and remaining reviewed documentation rather than inventing an outstanding application release.
+Completion log:
+- 2026-12-23 - Six fresh actual-public disposable Edge captures verify67 garments/ten style directions. Rendered five new900x1350 dark magazine pages,602388bytes total, featuring all five requested subjects; historical assets remain unchanged. Actual all-five contact sheet and native pages1/5 reviewed for imagery, readable captions, complete featured models/shoes and framing; mechanical text/image/font/link/section-spacing guards pass. Corrected an initial closing/invitation overlap before the successful render. Public UI/source-bundle hashes live in docs/readme/captures.json; exact final page hashes in docs/readme/manifest.json. Reused existing photography only; no personal ratings, new outfit generation or pose-uniqueness claim.
+- 2026-12-23T09:18:01.745+05:30 - Begin current-state review. Existing README still advertises53 garments while its source images show42/six styles; current source includes67 garments and later style/cosplay families. New artwork is not required: choose existing Webline webshooter preview, Omnitrix, autumn shacket, Hoodie Fever and skateboarding style photograph. Preserve previous README image assets; new issue receives versioned URLs.
+
+GitHub issue: https://github.com/Zanark/Valet-de-chambre/issues/112

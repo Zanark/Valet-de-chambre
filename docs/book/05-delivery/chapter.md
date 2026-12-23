@@ -9,6 +9,62 @@ or mistaking a green local build for a public website.
 
 ## One artifact, independent browser runners
 
+### A delivered application is not the next documentation release
+
+At the 23 December checkpoint, repository HEAD is `4cd9daf`, while the delivered
+application is `ca7f087`. Website run `51234832342` succeeds only after one
+unchanged-source failed-job rerun. Its first attempt has 265 passes, one timeout
+and nine unrun cases; the final selected reports cover all 275 exact identities.
+Keep both observations. Ninety-five public assets are checked against source:
+90 byte-exact and five JSON files differing only by the recorded newline rule.
+Neither the rerun nor newline normalization permits forgiving arbitrary
+differences. [S169]
+
+The thin working checkout deliberately lacks 1,003 registered canonical rasters.
+A copied localhost image URL can still recover pinned public bytes through its
+redirect. That distinction matters when producing documentation: running a root
+npm hook can restore the images and undo the verified local-space result.
+Documentation production should use its direct renderer and the separately
+allowlisted `docs/assets` figures, not restore or prune application images.
+No new garment or photograph is needed to tell this release story. [S168-S170]
+
+The owner's next request is to publish all work and refresh the root showcase.
+The planned dark, image-only sequence reuses the exact webshooter photograph,
+Omnitrix, shackets, hoodies and skateboarder, alongside fresh interface captures.
+It authorizes no new model art. This is a new documentation/publication task,
+not evidence that its README pages have already rendered or reached GitHub.
+Preserve the deployed 67-garment application and leave the new release pending
+until its own source, render and delivery receipts arrive. [S170]
+
+The later parent handoff supplies those local render receipts, not final
+publication: six actual-public Edge captures show 67 garments and ten families,
+and five versioned `20261223` pages assemble Webline webshooters, Omnitrix, navy
+shacket, light-blue hoodie and the existing skateboarder. The closing-section
+overlap is corrected before the final render. The parent's actual visual scope
+is the all-five contact sheet and native pages1/5; the remaining native pages
+are not silently added to that review claim. Old artwork remains intact and no
+image generation occurred. The upcoming exact-source push is still pending.
+[S171]
+
+**Worked retry:** suppose the application workflow is green, but the README
+still shows the old 42-piece Collection. The application receipt proves delivery
+of application bytes; it does not refresh the screenshot. Capture the current
+interface in a disposable context, bind the selected existing art and resulting
+showcase pages to their sources, inspect the actual pages, then verify the
+published README and image bytes separately. If a render fails, retain the
+previous edition and describe the failure rather than relabelling it current.
+
+<a id="ch05-q06"></a>
+**CH05-Q06.** Does a successful unchanged-source failed-job rerun erase the first
+timeout, or authorize calling newly edited documentation published?
+[Attempt this before reading the explanation.](#ch05-a06)
+
+<a id="ch05-a06"></a>
+**CH05-A06.** Neither. It completes the selected application gate while preserving
+the failed attempt. Documentation sources, rendered bytes, review and publication
+are separate evidence boundaries; each new artifact needs its own receipt.
+[Return to CH05-Q06.](#ch05-q06)
+
 ### A named costume still has to fit a narrow card
 
 The first Cosplay release passes221 browser cases but correctly stops at the
@@ -1626,10 +1682,10 @@ have different bytes; successful link checks establish neither canonical byte
 identity nor frontmatter parsing. Catalogue discovery also does not reload an
 already-running host. [S107]
 
-<a id="ch05-q04"></a>
-**CH05-Q04.** The file hash matches and the CLI returns zero, but the new skill
+<a id="ch05-q05"></a>
+**CH05-Q05.** The file hash matches and the CLI returns zero, but the new skill
 is absent from its JSON. Is onboarding instruction delivery verified?
-[Try before reading the explanation.](#ch05-a04)
+[Try before reading the explanation.](#ch05-a05)
 
 ### Close each delivery boundary with its own evidence
 
@@ -1648,12 +1704,12 @@ older actual-public wallpaper failures remain separate. This evidence proves
 the named delivery scope, not owner appearance approval or a new frozen book.
 [S107]
 
-<a id="ch05-a04"></a>
-**CH05-A04.** No. A hash identifies bytes, and zero may mean that listing the
+<a id="ch05-a05"></a>
+**CH05-A05.** No. A hash identifies bytes, and zero may mean that listing the
 other skills succeeded. Inspect the parser diagnostic and require the exact
 enabled project entry. On retry, change the YAML encoding rather than removing
 the discovery assertion or fixing unrelated personal skills.
-[Return to CH05-Q04.](#ch05-q04)
+[Return to CH05-Q05.](#ch05-q05)
 
 ## Historical: an explicit release can reuse a complete local qualification
 
@@ -3751,20 +3807,20 @@ not painted-image evidence, and a screenshot alone is not a successful
 deployment. Source S108 and `docs/INTERFACE-FORMATTING.md` retain the failed
 attempts and the independent publication/appearance limits.
 
-<a id="ch05-q03"></a>
-**CH05-Q03.** Two Compare cards have equal widths and fit the viewport, but
+<a id="ch05-q07"></a>
+**CH05-Q07.** Two Compare cards have equal widths and fit the viewport, but
 their images start on different lines. What should the next assertion measure,
 and why might a declared subgrid still be insufficient?
-[Check the explanation after attempting it.](#ch05-a03)
+[Check the explanation after attempting it.](#ch05-a07)
 
-<a id="ch05-a03"></a>
-**CH05-A03.** Measure both result/art tops while one side has a visible hem
+<a id="ch05-a07"></a>
+**CH05-A07.** Measure both result/art tops while one side has a visible hem
 control and the other legitimately hides it; repeat after swapping sides.
 Inspect the computed grid relationship as well. In this implementation,
 side-level size containment prevented subgrid participation even though the
 stylesheet and browser syntax supported it. Move that containment to the
 descendant that actually owns the container query, then verify native output.
-[Return to CH05-Q03.](#ch05-q03)
+[Return to CH05-Q07.](#ch05-q07)
 
 The follow-up adds a paint boundary to the same debugging route. Equal
 viewport coordinates still produced different random-grain pixels between

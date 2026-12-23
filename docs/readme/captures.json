@@ -1,90 +1,81 @@
 {
-  "capturedAt": "2026-12-22T02:15:08.231Z",
+  "capturedAt": "2026-12-23T03:56:42.226Z",
   "browser": "Installed Microsoft Edge 159.0.4402.78",
-  "sourceCommit": "b26503b11ec8465363e276ea7fe41ed6e09fd653",
+  "sourceCommit": "4cd9daf618a387d542e89c84a5d816caefcebe1e",
   "dirtySource": true,
-  "method": "Actual production website; disposable empty browser storage; persisted dark theme in all seven captures; visible images decoded and colour templates ready; PNG to WebP, no retouching or generated UI.",
+  "method": "Actual production website; disposable empty browser storage; dark theme in six fresh desktop/phone captures; visible images decoded and colour templates ready; PNG to WebP, no retouching or generated UI. Separate skateboarder artwork is reused, not a UI capture.",
   "inventory": {
-    "garments": 42,
-    "styleFamilies": 6
+    "garments": 67,
+    "styleFamilies": 10
   },
   "build": {
     "url": "https://zanark.github.io/Valet-de-chambre/",
-    "indexSHA256": "ff93f41787e1eb5c404b890ec04d89ef241fc80f6e9fccfdff53796587bef765",
+    "indexSHA256": "615bc6fc77565d99688844efbc019a10179c066a880485e08baac28b29b72426",
     "assets": [
       {
-        "path": "assets/index-DhNbvcN5.js",
-        "sha256": "abe9f4e66e461610dca9972e5023980844e67b3e82df3a420883b4e5e0756190"
+        "path": "assets/index-BR7y3GWO.js",
+        "sha256": "90ba966f0cc27a23d44771e5605ba338cc74dd210ea8974c29052b5c4dd2ca8a"
       },
       {
-        "path": "assets/index-8iVeDOps.css",
-        "sha256": "afb8d11c67feeb5fb7ceed20d43f94068058fc3d719b799293a1c727b97fb278"
+        "path": "assets/index-CZaXSUHr.css",
+        "sha256": "9907fff683c69077e60fb8c3f49cecef532d00e3767bd220266470203a891f7b"
       }
     ]
   },
   "captures": [
     {
-      "path": "docs/assets/readme/screens/entrance.webp",
-      "state": "Dark desktop entrance; original sharp cover and blurred surround; persisted dark theme.",
+      "path": "docs/assets/readme/screens/20261223/webline.webp",
+      "state": "Fresh public The look; existing untucked Webline webshooter photographic colour preview; black Henley and black cargo joggers; no personal rating.",
       "theme": "dark",
       "width": 1440,
       "height": 1100,
-      "bytes": 96066,
-      "sha256": "3d43c18c9efda857250ed82b533ed22ff7b88b2bb54be6696791f1c66c9065a4"
+      "bytes": 120414,
+      "sha256": "ce547ac397f9c3ce95058308e2a50f974a7e932a4f0af2986560969ff8c2cd34"
     },
     {
-      "path": "docs/assets/readme/screens/collection.webp",
-      "state": "Dark 42-garment Collection; garment-only cards; Carbon and cargo, untucked; no personal rating.",
+      "path": "docs/assets/readme/screens/20261223/omnitrix.webp",
+      "state": "Fresh dark Collection and Ben 10 Omniverse preview; black Henley/brown cargo joggers; Omnitrix prop is not inventory.",
       "theme": "dark",
       "width": 1440,
       "height": 1100,
-      "bytes": 161726,
-      "sha256": "8380890b2fc2eb36a509e16e3e6ede28e487e253f52500114dd3b012836e5d9d"
+      "bytes": 133826,
+      "sha256": "52d5a5b1910ce2c2db2064b35b83145b5d36bc483ac8f167e633d29bb008de5b"
     },
     {
-      "path": "docs/assets/readme/screens/styles.webp",
-      "state": "Dark Styles; six native style families, including Autumn shacket and Hoodie Fever; disclosures closed.",
+      "path": "docs/assets/readme/screens/20261223/shackets.webp",
+      "state": "Fresh dark Autumn shacket disclosure; navy corduroy/white crew/blue denim; exact clothing controls, approximate retained photographic construction.",
       "theme": "dark",
       "width": 1440,
       "height": 1100,
-      "bytes": 185664,
-      "sha256": "38cd2f66bec865b452143dba2f12f929e4ba526b84b7e43515131936a752af4d"
+      "bytes": 191138,
+      "sha256": "39803621c64862fff00ebe6a42ec26218d9d6df5c58bc008dc5c962c02c3842a"
     },
     {
-      "path": "docs/assets/readme/screens/variants.webp",
-      "state": "Dark oversized-half-sleeve disclosure; owned white waffle, denim and shirt/hem/colour controls.",
+      "path": "docs/assets/readme/screens/20261223/hoodies.webp",
+      "state": "Fresh dark Hoodie Fever; light-blue oversized hoodie and black baggy cargo joggers; existing reusable photographic preview.",
       "theme": "dark",
       "width": 1440,
       "height": 1100,
-      "bytes": 147462,
-      "sha256": "eff4f137dc8104a5f93380e87b851c0588b9b88e1644d0de1d6c01ad78080498"
+      "bytes": 133608,
+      "sha256": "cef4c2497307d6923fe96bb850feeadba32028a3058bff137aa059685687fbe4"
     },
     {
-      "path": "docs/assets/readme/screens/boards.webp",
-      "state": "Dark All outfits catalogue; exact garment-only arrangements, not worn-fit photographs.",
+      "path": "docs/assets/readme/screens/20261223/boards.webp",
+      "state": "Fresh dark All outfits light-blue hoodie filter; owned garment arrangements, not worn-fit photographs.",
       "theme": "dark",
       "width": 1440,
       "height": 1100,
-      "bytes": 106950,
-      "sha256": "09980d8afd87f4d5f25b75ecb81a50ac75ddb90fba2842ee6ad0fdc8e4b56a04"
+      "bytes": 121792,
+      "sha256": "3a0d5f4d1351bba8bc30af4644950beee9c6b01b923c89e62530587e7d896120"
     },
     {
-      "path": "docs/assets/readme/screens/tools.webp",
-      "state": "Dark automatic private-tools workspace; empty disposable data, no user photographs or ratings.",
-      "theme": "dark",
-      "width": 1440,
-      "height": 1100,
-      "bytes": 121336,
-      "sha256": "1f47c0c9f115242ee914fa1359e122315dd2b26da2b5a262574b740db1454656"
-    },
-    {
-      "path": "docs/assets/readme/screens/mobile.webp",
-      "state": "Dark phone-layout photographic colour preview; white waffle and owned indigo cargo jeans; no personal rating.",
+      "path": "docs/assets/readme/screens/20261223/mobile.webp",
+      "state": "Fresh dark phone Skater layered preview; sand full sleeves/charcoal half sleeves/black cargos; empty disposable personal data.",
       "theme": "dark",
       "width": 390,
       "height": 844,
-      "bytes": 31870,
-      "sha256": "a70b889741119bd1a268ec08e314c922b44a0bd3d871d10e6b8545785877a104"
+      "bytes": 39064,
+      "sha256": "855613c14971d4e83749401029e5e5f0dbf88ba70dd6696bf18f6f1f72159dfb"
     }
   ]
 }

@@ -47,8 +47,8 @@ Use the exact existing AI editorial instead wherever it is available, even
 below the prospective rating threshold. Templates fill unpictured quick-look
 gaps only; report failed editorials visibly, without a silent template fallback.
 
-Naruto has an explicit owner-directed exception: one unchanged photograph for
-the owned black cargo jeans and black cargo joggers. Keep their real selection,
+Naruto and Kakashi each have an explicit owner-directed exception: their own
+unchanged photograph for the owned black cargo jeans and black cargo joggers. Keep their real selection,
 rating, board and export identities separate, but do not recolour or generate
 image variants. Disclose retained photographed jogger geometry for denim.
 

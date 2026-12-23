@@ -7,7 +7,7 @@ Each style has its own photographic base; standalone tucked and untucked
 looks use separate bases. Dedicated outfit editorials replace these previews
 wherever available.
 
-**Naruto-only owner exception:** both allowed black cargo choices reuse one
+**Owner exceptions for Naruto and Kakashi:** each costume's two allowed black cargo choices reuse its own
 unchanged photograph. `fixedPhotograph: true` requires empty masks and copies
 every source pixel; ordinary recolourable bases still require a bottom mask.
 This does not merge garment identities, boards, private ratings or exports.

@@ -12,6 +12,8 @@ const inputs = new Map();
 const failures = [];
 const mime = { '.html': 'text/html', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.png': 'image/png', '.woff2': 'font/woff2' };
 const hash = (bytes) => createHash('sha256').update(bytes).digest('hex');
+const published = new Map(JSON.parse(await readFile(path.join(root, 'scripts', 'published-images.json'), 'utf8'))
+  .images.map(image => [`public/${image.path}`, image]));
 await mkdir(output, { recursive: true });
 const staging = await mkdtemp(path.join(root, '.local', 'readme-render-'));
 
@@ -65,29 +67,26 @@ async function captureApplication(browser) {
       const encoded = path.join(staging, `app-${name}.webp`);
       await app.screenshot({ path: capture, animations: 'disabled' });
       const bytes = await encode(capture, encoded);
-      await mkdir(path.join(output, 'screens'), { recursive: true });
-      await writeFile(path.join(output, 'screens', `${name}.webp`), bytes);
-      captures.push({ path: `docs/assets/readme/screens/${name}.webp`, state, theme: 'dark',
+      await mkdir(path.join(output, 'screens', '20261223'), { recursive: true });
+      await writeFile(path.join(output, 'screens', '20261223', `${name}.webp`), bytes);
+      captures.push({ path: `docs/assets/readme/screens/20261223/${name}.webp`, state, theme: 'dark',
         ...app.viewportSize(), bytes: bytes.length, sha256: hash(bytes) });
     };
     const theme = async dark => {
       if (await app.locator('#theme').getAttribute('aria-pressed') !== String(dark)) await app.locator('#theme').click();
       await expect(app.locator('.palette-veil')).toHaveCount(0);
     };
-    const choose = async (top, bottom) => {
-      await app.locator('.panel-tabs [data-panel=wardrobe]').click();
-      await app.locator('#selection-clear').click();
-      await app.locator('[data-category=all]').click();
-      await app.locator('#search').fill('');
-      for (const id of [top, bottom]) {
-        const garment = app.locator(`[data-garment="${id}"]`);
-        const screen = await garment.evaluate(node => node.closest('[data-screen]')?.getAttribute('data-screen'));
-        if (screen) await app.locator('#inventory-pages select').selectOption(screen);
-        await garment.scrollIntoViewIfNeeded();
-        await garment.click();
-      }
+    const look = async (outfit, panel = 'preview') => {
+      await app.evaluate(outfit => {
+        const preferences = JSON.parse(localStorage.getItem('valet-wardrobe-v1') ?? '{}');
+        localStorage.setItem('valet-wardrobe-v1', JSON.stringify({ ...preferences, outfit, theme: 'dark', saved: [] }));
+      }, outfit);
+      await app.reload({ waitUntil: 'domcontentloaded' });
+      await app.getByRole('link', { name: 'OPEN THE ISSUE' }).click();
+      await theme(true);
+      await app.locator(`.panel-tabs [data-panel="${panel}"]`).click();
     };
-    const entry = await app.goto(url.href);
+    const entry = await app.goto(url.href, { waitUntil: 'domcontentloaded' });
     if (!entry?.ok()) throw new Error('The production entry could not be loaded.');
     const index = await entry.body();
     const assets = [...index.toString().matchAll(/(?:src|href)="\/Valet-de-chambre\/(assets\/[^"]+)"/g)].map(match => match[1]);
@@ -96,40 +95,37 @@ async function captureApplication(browser) {
       if (!response.ok()) throw new Error(`Production asset failed: ${asset}`);
       return { path: asset, sha256: hash(await response.body()) };
     })) };
-    await app.getByRole('link', { name: 'OPEN THE ISSUE' }).click();
-    await expect(app.locator('#cover')).toBeHidden();
-    await theme(true);
-    await app.reload();
-    await shoot('entrance', 'Dark desktop entrance; original sharp cover and blurred surround; persisted dark theme.');
-    await app.getByRole('link', { name: 'OPEN THE ISSUE' }).click();
-    await expect(app.locator('#cover')).toBeHidden();
-    await choose('charcoal-half-sleeve', 'black-cargos');
-    await app.locator('#garments').evaluate(gallery => { gallery.scrollTop = 0; });
-    await shoot('collection', 'Dark 42-garment Collection; garment-only cards; Carbon and cargo, untucked; no personal rating.');
-    await app.locator('.panel-tabs [data-panel=combinations]').click();
-    await app.locator('[data-style-family=hoodie-fever]').scrollIntoViewIfNeeded();
-    await shoot('styles', 'Dark Styles; six native style families, including Autumn shacket and Hoodie Fever; disclosures closed.');
-    const family = app.locator('[data-style-family=oversized-half-sleeve]');
-    await family.locator(':scope>summary').click();
-    await family.getByRole('combobox', { name: 'Oversized Half Sleeve shirt', exact: true }).selectOption('white-half-sleeve');
-    await family.locator('[data-style=half-denim]').click();
-    await family.locator('.style-variant-panel>header').scrollIntoViewIfNeeded();
-    await shoot('variants', 'Dark oversized-half-sleeve disclosure; owned white waffle, denim and shirt/hem/colour controls.');
+    await look({ topId: 'black-henley', outerId: 'spider-man-half-sleeve', bottomId: 'black-cargo-joggers', tuck: 'untucked' });
+    await expect(app.locator('#current-title')).toHaveText('Webline / Midnight Gather / Freefall');
+    await shoot('webline', 'Fresh public The look; existing untucked Webline webshooter photographic colour preview; black Henley and black cargo joggers; no personal rating.');
+    const inventory = { garments: await app.locator('#garments [data-garment]').count(),
+      styleFamilies: await app.locator('[data-style-family]').count() };
+    if (inventory.garments !== 67 || inventory.styleFamilies !== 10) throw new Error(`Update the issue copy for the actual inventory: ${JSON.stringify(inventory)}`);
+    await look({ topId: 'black-henley', outerId: 'ben-ten-omniverse-half-sleeve', bottomId: 'brown-cargo-joggers' }, 'wardrobe');
+    await app.locator('#search').fill('Ben 10');
+    await shoot('omnitrix', 'Fresh dark Collection and Ben 10 Omniverse preview; black Henley/brown cargo joggers; Omnitrix prop is not inventory.');
+    await look({ topId: 'white-tee', outerId: 'navy-corduroy-shacket', bottomId: 'blue-jeans' }, 'combinations');
+    const shacket = app.locator('[data-style-family=autumn-shacket]');
+    await shacket.locator(':scope>summary').click();
+    await shacket.locator('.style-variant-panel>header').scrollIntoViewIfNeeded();
+    await shoot('shackets', 'Fresh dark Autumn shacket disclosure; navy corduroy/white crew/blue denim; exact clothing controls, approximate retained photographic construction.');
+    await look({ topId: 'light-blue-oversized-hoodie', bottomId: 'black-cargo-joggers' }, 'combinations');
+    const hoodie = app.locator('[data-style-family=hoodie-fever]');
+    await hoodie.locator(':scope>summary').click();
+    await hoodie.locator('.style-variant-panel>header').scrollIntoViewIfNeeded();
+    await shoot('hoodies', 'Fresh dark Hoodie Fever; light-blue oversized hoodie and black baggy cargo joggers; existing reusable photographic preview.');
     await app.locator('.panel-tabs [data-panel=boards]').click();
-    await shoot('boards', 'Dark All outfits catalogue; exact garment-only arrangements, not worn-fit photographs.');
-    await app.locator('.topbar [data-nav=tools]').click();
-    await shoot('tools', 'Dark automatic private-tools workspace; empty disposable data, no user photographs or ratings.');
-    await app.locator('.topbar [data-nav=studio]').click();
-    await choose('white-half-sleeve', 'indigo-cargo-jeans');
+    await app.locator('#board-garment').selectOption('light-blue-oversized-hoodie');
+    await shoot('boards', 'Fresh dark All outfits light-blue hoodie filter; owned garment arrangements, not worn-fit photographs.');
+    await look({ topId: 'sand-tee', bottomId: 'black-cargos', layered: true, shortSleeveColor: 'charcoal' });
     await app.setViewportSize({ width: 390, height: 844 });
-    await app.locator('.panel-tabs [data-panel=preview]').click();
-    await shoot('mobile', 'Dark phone-layout photographic colour preview; white waffle and owned indigo cargo jeans; no personal rating.');
+    await shoot('mobile', 'Fresh dark phone Skater layered preview; sand full sleeves/charcoal half sleeves/black cargos; empty disposable personal data.');
     await writeFile(path.join(root, 'docs', 'readme', 'captures.json'), JSON.stringify({
       capturedAt: new Date().toISOString(), browser: `Installed Microsoft Edge ${browser.version()}`,
       sourceCommit: execFileSync('git', ['rev-parse', 'HEAD'], { cwd: root, encoding: 'utf8' }).trim(),
       dirtySource: execFileSync('git', ['status', '--porcelain'], { cwd: root, encoding: 'utf8' }).trim().length > 0,
-      method: 'Actual production website; disposable empty browser storage; persisted dark theme in all seven captures; visible images decoded and colour templates ready; PNG to WebP, no retouching or generated UI.',
-      inventory: { garments: await app.locator('#garments [data-garment]').count(), styleFamilies: await app.locator('[data-style-family]').count() },
+      method: 'Actual production website; disposable empty browser storage; dark theme in six fresh desktop/phone captures; visible images decoded and colour templates ready; PNG to WebP, no retouching or generated UI. Separate skateboarder artwork is reused, not a UI capture.',
+      inventory,
       build, captures,
     }, null, 2) + '\n');
   } finally {
@@ -144,13 +140,17 @@ try {
   await context.route('**/*', async (route) => {
     const url = new URL(route.request().url());
     const relative = decodeURIComponent(url.pathname).slice(1);
-    if (url.origin !== origin || !/^(docs\/readme\/magazine\.html|docs\/assets\/readme\/screens\/(entrance|collection|styles|variants|boards|tools|mobile)\.webp|public\/fonts\/bodoni-moda-(normal|italic)\.woff2)$/.test(relative)) {
+    if (url.origin !== origin || !/^(docs\/readme\/magazine\.html|docs\/assets\/readme\/screens\/20261223\/(webline|omnitrix|shackets|hoodies|boards|mobile)\.webp|public\/fonts\/bodoni-moda-(normal|italic)\.woff2|public\/editorial\/styles\/skater-flip-cargo-v2\.webp)$/.test(relative)) {
       failures.push(`Unapproved request: ${url.href}`);
       await route.abort();
       return;
     }
     try {
-      const bytes = await readFile(path.join(root, ...relative.split('/')));
+      const registered = published.get(relative);
+      const bytes = registered
+        ? execFileSync('git', ['cat-file', 'blob', registered.blob], { cwd: root, maxBuffer: 16 * 1024 * 1024 })
+        : await readFile(path.join(root, ...relative.split('/')));
+      if (registered && hash(bytes) !== registered.sha256) throw new Error(`Published artwork hash mismatch: ${relative}`);
       inputs.set(relative, { bytes: bytes.length, sha256: hash(bytes) });
       await route.fulfill({ contentType: mime[path.extname(relative)], body: bytes });
     } catch (error) {

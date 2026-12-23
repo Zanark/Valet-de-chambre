@@ -1,11 +1,13 @@
-# Six costumes, explicit recipes
+# Ten costumes, explicit recipes
 
-Cosplay is one Styles family with six separately controlled named looks.
-It is not a new unrestricted half-sleeve colour. Its source of truth is
-`src/cosplay-style.json` for the four layered costumes and
-`src/raimon-style.json` for the standalone Raimon jersey and
-`src/naruto-style.json` for the closed Naruto jacket. Each card owns
-its legal selectors; the two standalone looks have bottom selectors, not invented inners.
+The current67-garment wardrobe has ten named looks inside its Cosplay Styles
+family: five layered recipes and five standalone garments. These admit66
+ordered garment sets and78 hem variants, not an unrestricted cross-product.
+`src/cosplay-style.json` owns the layered recipes;
+`src/standalone-cosplay.ts` collects the five standalone JSON contracts.
+Each card owns its legal selectors. Standalone looks have bottom selectors,
+not invented inners. The dated construction history below retains the
+inventory counts at each introduction; those are not today's totals.
 
 ![Four reusable photographic bases: floating Fantastic4, lunging Classic, raised-hand Omniverse and wrist-activation Albedo.](assets/readme/06-cosplay.webp)
 
@@ -19,8 +21,29 @@ the selectable palettes recolour garment masks, not the fixed graphics.
 | Ben 10 Classic | Black Henley only, never charcoal | Green cargo joggers or olive-green cargo jeans | 2 |
 | Ben 10 Omniverse | Black Henley only | Black cargo jeans, black or brown cargo joggers | 3 |
 | Albedo from Ben 10 Omniverse | Black Henley, charcoal smooth/ribbed crew, red smooth crew or maroon Henley | Black cargo jeans, black/brown cargo joggers or the later explicitly requested charcoal cargo jeans | 20 |
+| Spider-Man / Leap of Faith | Black Henley, red smooth crew or charcoal smooth/ribbed crew | Black cargo jeans, black or brown cargo joggers | 12 |
 | Goenji Shuuya / Raimon Jersey | None; standalone jersey | Washed blue/plain light-grey denim, black/charcoal/olive/indigo cargo denim, beige/black/brown/grey cargo joggers | 10 |
 | Naruto | None visible; closed zip jacket | Black cargo jeans or black cargo joggers | 2 |
+| Kakashi | None visible; closed hooded zip jacket | Black cargo jeans or black cargo joggers | 2 |
+| Yuji Itadori | None; standalone navy/red hoodie | Black cargo jeans, black cargo joggers or dark indigo cargo jeans | 3 |
+| Spider-Man stitched sleeves | None; red sleeves are permanently attached to the black top | Black or deep-charcoal cargo jeans, or black cargo joggers | 3 |
+
+Only the layered Spider-Man recipe admits both tucked and untucked variants;
+every other named look is untucked. Its existing untucked Webline preview
+includes wrist webshooters directed toward the camera. This is a reusable
+masked photograph, not a new dedicated editorial for every selection.
+Yuji recolours bottoms only, preserving the hoodie, healed non-gory scars and
+blue/black-ink effects. The stitched-sleeve top is one owned garment, not a
+removable red inner. Its straight photographed denim geometry stays
+approximate when joggers are selected. Devices, effects and shoes are props,
+not additional inventory or clothing-score evidence.
+
+The current dark README issue uses fresh public captures of Webline and
+Omniverse alongside shackets, Hoodie Fever and the existing airborne
+skateboarder photograph. Its capture manifest records the served application
+hashes separately from the documentation controller's Git revision.
+
+## Construction history: the original four and later standalone looks
 
 The original34 sets keep the graphic half sleeve over the full sleeve and the outer
 untucked. Missing green trousers or brown cargo jeans are not invented.
@@ -28,7 +51,7 @@ Only the five original smooth full sleeves have confirmed L sizing.
 The new green joggers have illustrative construction; their exact pockets,
 fibre, weight, dimensions and size are unknown.
 
-The fifth look adds ten pairs, making44 Cosplay recipes and54 owned garments.
+Historically, the fifth look added ten pairs, making44 Cosplay recipes and54 owned garments.
 Its yellow/blue collared half-sleeve football jersey has no confirmed size or
 fibre. A rear10 is not a front graphic. The assistant selects standalone,
 untucked styling and black cargo joggers as the default after the owner
@@ -50,11 +73,11 @@ uniqueness checks until further instruction. Do not reopen the full contact
 sheet or implement the proposed JSON registry now. New-image clothing,
 anatomy and framing checks continue, but no unique-pose claim is made.
 The four-photo montage above remains a historical construction reference,
-not evidence of complete six-look coverage.
+not evidence of complete current ten-look coverage.
 
 ## Naruto: two garment identities, one unchanged photograph
 
-The sixth look makes46 Cosplay sets and55 owned garments. The owner calls
+At its introduction, the sixth look made46 Cosplay sets and55 owned garments. The owner calls
 this orange/black piece a jacket, so inventory records `model: jacket` and
 `category: outerwear`, while the named-Cosplay rule admits it as a closed
 primary upper. It is not a half sleeve or open shacket. Only the two existing
@@ -82,6 +105,36 @@ Two independent v32 clothing assessments exclude the pose, smoke, lighting
 and fictional model. They do not infer personal stars or authorize dedicated
 editorials. The unchanged preview and garment-only product are not counted
 as two new exact-outfit photographs.
+
+## Kakashi: a hooded jacket, not an armoured vest
+
+At its introduction, the seventh look made48 Cosplay sets,56 owned garments
+and1593 exact private outfit keys. Sage/olive green belongs to the torso; full sleeves
+and the actual hood are navy. The chest pouches and shoulder buttons are
+flat printed graphics, while the diagonal zip hip pockets are construction.
+Unknown fibre, weight, size and fit stay unknown. Closed zip, hood-down and
+untucked styling are assistant choices, not additional owner requirements.
+
+The owner supplies an airborne forward-action reference, lower-face mask,
+blue sparks from the anatomical right hand and one open, scarred red eye.
+The photograph uses the left eye for the vertical scar and red Sharingan
+iris, with the right eye shut. A first generated image clipped the trailing
+left fingertips; the wider replacement keeps both complete hands and shoes
+inside the frame. The requested mask intentionally covers the lower face,
+not the eyes. No headband, wig, weapons or footwear becomes inventory.
+
+The later explicit instruction extends the unchanged-picture exception to
+Kakashi: black cargo jeans and black cargo joggers share `cosplay-kakashi`,
+`fixedPhotograph: true`, with empty masks. Naruto still uses its own separate
+photograph; Raimon and the original four costumes still use their masks.
+Selecting denim does not turn the photographed gathered cuffs into straight
+denim hems. Boards and revisioned product references show the real selected
+garment, while each private key/rating remains independent.
+
+Two v33 assessments score the clothes only, including the actual cargo-denim
+construction. Mask, red eye, scar, pose, blue electricity, lighting, model and
+shoes earn no points. No personal stars, dedicated exact-outfit editorial,
+owner appearance approval or pose-uniqueness result is inferred.
 
 ## A fixed graphic is not a recolouring mask
 
@@ -165,5 +218,9 @@ Qualification/publication evidence belongs in
 `TODO/107_COSPLAY_STYLE.todo`. Product/base hashes and the exact device
 correction method are in `public/editorial/garments/cosplay-provenance.json`.
 Raimon integration has its own `TODO/108_RAIMON_COSPLAY.todo` and
-`public/editorial/garments/raimon-provenance.json`; the earlier successful
-release is not evidence that the new jersey is already public.
+`public/editorial/garments/raimon-provenance.json`. These construction
+milestones, including Kakashi's fixed photograph, are now part of the delivered
+67-garment application. Website51234832342 qualified all275 current browser
+identities and deployed sourceca7f087; one failed native job was rerun after
+the first attempt's existing charcoal-rating timeout. Preserve that distinction
+from an uninterrupted first-attempt success and from owner visual acceptance.

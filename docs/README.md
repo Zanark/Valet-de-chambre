@@ -2,8 +2,11 @@
 
 The [engineering book](book/README.md) teaches the product and implementation.
 The [development journal](journal/README.md) tells the separate chronological story.
-The [current release](CURRENT-RELEASE.md) records the delivered application:
-42 owned garments and six style families. Existing
+The delivered application checkpoint is **67 owned garments, ten Styles
+families and ten named Cosplay cards**, at application `ca7f087` / successful
+Website51234832342 after one unchanged-source failed-job rerun. Repository HEAD
+at the new request is `4cd9daf`. The [release record](CURRENT-RELEASE.md) and
+its older counts must be read with their own cutoffs. Existing
 editorials, photographic recolouring previews and garment boards remain
 separate kinds of coverage.
 
@@ -12,10 +15,20 @@ localhost, reversible working-image eviction, protected runtime/private-source
 boundaries and restoration for new garments. GitHub originals and production
 image URLs remain intact; this does not remove Git history or browser caches.
 
-The README magazine now uses only dark page backgrounds and seven fresh
+The owner's **new final publication remains pending**. The dark image-only
+README refresh now has five versioned `20261223` pages, using existing exact
+Webline webshooters, Omnitrix, navy shacket, light-blue hoodie and skateboarder
+artwork plus six actual-public Edge captures of67 garments/ten Styles.
+[Capture](readme/captures.json) and [render](readme/manifest.json) receipts bind
+the inputs and outputs. The parent reports correcting a closing-section
+overlap and reviewing the all-five contact sheet plus native pages1/5; no new
+model art was generated and old images remain. Exact-source push and final
+published-byte evidence remain with the parent release task.
+
+The **earlier 22 December README edition** uses only dark page backgrounds and seven fresh
 dark-theme desktop/phone captures from the actual public website, dated
 22 December in [their capture receipt](readme/captures.json).
-It shows the current42-piece Collection, six styles, All outfits garment
+It shows the then-current42-piece Collection, six styles, All outfits garment
 arrangements and automatic clothes-and-ratings tools. The
 [render manifest](readme/manifest.json) binds all five900x1350 pages.
 These are real disposable-context screenshots, not generated interface art;

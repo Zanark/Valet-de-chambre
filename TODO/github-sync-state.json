@@ -586,8 +586,8 @@
       "issue": "https://github.com/Zanark/Valet-de-chambre/issues/85",
       "number": 85,
       "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhTm18g",
-      "bodyHash": "61068c5ea1cb05cafc48e296f0058e6372dc85ad2ff5433b28bd85333c783698",
-      "status": "In Progress"
+      "bodyHash": "b151840281bf9d1a89b6d7f384db5f615d9dba30ee07f717e4785a8fec390aff",
+      "status": "Done"
     },
     "87_HOODIE_FEVER_ACTIONS.todo": {
       "issue": "https://github.com/Zanark/Valet-de-chambre/issues/86",
@@ -750,6 +750,13 @@
       "bodyHash": "4e37c0285e0ae702b65145d71a6c41394e9a893def18df9eb4ad9502abea4e16",
       "status": "Done"
     },
+    "110_KAKASHI_COSPLAY.todo": {
+      "issue": "https://github.com/Zanark/Valet-de-chambre/issues/109",
+      "number": 109,
+      "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhUA6Zk",
+      "bodyHash": "5a1b58f40f5328c88d3f12c67bab0f7bc0d51262f5fa63972cf70d662dc8f23d",
+      "status": "Done"
+    },
     "111_NAVIGATION_TRANSPARENCY_AND_CROP.todo": {
       "issue": "https://github.com/Zanark/Valet-de-chambre/issues/110",
       "number": 110,
@@ -763,6 +770,13 @@
       "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhUD7ng",
       "bodyHash": "b34779a5af6bde28fcf9bf58fb963bece1f28ac1f998bf82ea0c9881eb8cd38e",
       "status": "Done"
+    },
+    "113_README_AND_RELEASE_CLOSEOUT.todo": {
+      "issue": "https://github.com/Zanark/Valet-de-chambre/issues/112",
+      "number": 112,
+      "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhUJbJw",
+      "bodyHash": "95391e3e98d6c78604c4201f7dea947b02fb3fecec7ad7dec1aea2e8009d7c1b",
+      "status": "In Progress"
     }
   },
   "project": {

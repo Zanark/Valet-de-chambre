@@ -1,0 +1,36 @@
+{
+  "issue": "20261223",
+  "manifest": "docs/readme/manifest.json",
+  "manifestRenderedAt": "2026-12-23T03:57:23.167Z",
+  "reviewer": "Copilot",
+  "humanAcceptance": "Not inferred",
+  "visualScope": {
+    "contactSheet": "All five final pages",
+    "nativePages": ["20261223-01-webline.webp", "20261223-05-skater.webp"],
+    "observations": [
+      "All five requested subjects are visible: Webline wrist webshooters, Omnitrix, navy shacket, light-blue hoodie and airborne skateboarder.",
+      "Dark magazine backgrounds, deterministic VALET de CHAMBRE wordmarks, outfit captions and current 67-garment/10-style counts remain legible.",
+      "Featured models and their shoes remain framed; the skateboarder image uses the existing complete photograph, not a cropped sheet panel.",
+      "The phone inset is an actual fresh disposable public capture. Props, retained photographic geometry and non-likeness limits are labelled."
+    ],
+    "limits": [
+      "Pages 2, 3 and 4 were reviewed on the all-five contact sheet, not independently at native size.",
+      "This README review does not reinstate the paused catalogue-wide pose-uniqueness review or establish owner appearance approval."
+    ]
+  },
+  "mechanicalScope": [
+    "Six production UI captures with decoded visible images, ready photographic templates and loaded fonts.",
+    "Actual DOM counts: 67 garments and 10 style directions.",
+    "All five 900x1350 outputs: text bounds, image decoding, font readiness, dark backgrounds and section spacing.",
+    "Five image-only README links and permitted destinations.",
+    "Existing registered skateboarder source read and SHA-256 checked directly from Git without restoring its canonical local raster."
+  ],
+  "correction": "Initial closing/invitation overlap was corrected before the successful final render.",
+  "outputSHA256": {
+    "20261223-01-webline.webp": "020f48f90e21de86a6b79ed2c3a1b1410f6be8a6cecb589b5daaed2e2ea7341f",
+    "20261223-02-omnitrix.webp": "8dedce9e73b0267492585314b73a6b9d589e598c4c17c64558e59477ae1446cd",
+    "20261223-03-shackets.webp": "0919b944442ece8923000b9797e11ee678ad09e69ea3ca0d998fbac5f64e28db",
+    "20261223-04-hoodies.webp": "8611c9328b01a0499cd1e9d31455fe03575a0f525ff88d7fc477a4315e689e2f",
+    "20261223-05-skater.webp": "0d06658ac8c2b0bde38de8da1e87e91afa0d0e00df0754a780e5de865086595f"
+  }
+}

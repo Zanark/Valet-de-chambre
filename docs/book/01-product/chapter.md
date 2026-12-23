@@ -10,6 +10,14 @@ attractive catalogue of things its owner never bought.
 
 ## Start with possession, not possibility
 
+**Current reading checkpoint, 23 December 2026:** the delivered application has
+67 owned garments, ten Styles families (including Psuedo Pleats and Carpenter)
+and ten named Cosplay cards. Five cards come from `cosplay-style.json`, including
+Spider-Man; Raimon, Naruto, Kakashi, Yuji and stitched Spider-Man use the standalone
+Cosplay route. These are presentation families and named cards, not additional
+inventory records. The seven-piece origin below and Kakashi's later 56-garment /
+1,593-review checkpoint are historical states, not today's totals. [S170]
+
 The initial brief asks for a static website that knows the owner's clothes,
 recommends combinations and shows those combinations on a central 3D human.
 The owner supplies seven marketplace reference images. The first five identify
@@ -315,6 +323,21 @@ changed-condition retry, select charcoal cargo denim. Ownership alone is
 insufficient: the owner's later Naruto-only black restriction rejects it.
 See [the explicit recipe guide](../../COSPLAY.md) and source S159. The first
 hand-sign/smoke attempt remains superseded history, not approved art.
+
+At its historical 56-garment / 1,593-review checkpoint, Kakashi exercises the same boundary under a new explicit owner
+instruction: its two black cargo choices share a second unchanged photograph,
+not Naruto's source. The jacket has a real hood and flat printed vest graphics;
+calling it an armoured vest would change the garment despite a convincing
+character pose. Its requested lower-face mask and right-hand blue electricity
+are presentation, not owned pieces or score inputs. The scarred left eye is
+open and red; the right eye is shut. None of those effects earns clothing
+points. See source S160 and [the recipe guide](../../COSPLAY.md).
+
+**Changed-condition retry:** add a third costume without a reuse instruction.
+Does this exception permit omitting its garment masks? No. A local exception
+belongs to the named costume and owner instruction, not every future jacket.
+Likewise, a new cargo-denim assessment must not inherit an older
+pre-correction reassessment warning merely because its bottom ID is familiar.
 
 The identity join must also survive the next automatic package update.
 That writer previously rebuilt `onboardedEntries` from its package ledger

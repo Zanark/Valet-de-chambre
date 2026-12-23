@@ -1,6 +1,6 @@
 # Collection subcategories and integrated scrollbar presentation
 
-Status: IN_PROGRESS
+Status: DONE
 Milestone: Contextual wrapping type buttons and site-wide hidden scrollbar chrome
 Dependencies: Current29-garment source9988461; existing native scrolling and private selection
 Purpose: Let the owner browse garment types beneath All pieces, Tops and Bottoms using square-cornered rectangular buttons without a scrolling tab strip or visible scrollbar tracks anywhere in application content.
@@ -11,11 +11,14 @@ Tasks:
 - [x] Hide native scrollbar chrome globally without disabling wheel, touch or keyboard scrolling.
 - [x] Qualify desktop, narrow phone and landscape filtering, search, reset, selection and native scrolling.
 - [x] Maintain bookS127/journalv107, preserving all123 preceding scenes and frozen editions.
-- [ ] Maintain technical book/journal, synchronize issue/Project and publish the verified change.
+- [x] Synchronize issue85/Project22 and publish the verified source change.
+- [x] Review hosted/deployment outcomes with the later batch rather than waiting on this run.
 Acceptance criteria: All type buttons wrap in normal flow without horizontal or internal vertical scrolling. Tops contains only upper-garment types; Bottoms only lower-garment types; All pieces contains both. Search intersects both filters. Empty groups show no garments, not inferred inventory. Selection, photos, ratings and outfit identities remain intact. Existing content remains accessible without visible scrollbar chrome.
 Completion evidence: Existing navy shacket source9988461 observed and incorporated without checking hosted/deployment outcomes. Owner subsequently confirms both washed-blue and light-grey denims are straight fit; current details and browsing classification are corrected without changing their IDs, photos or private history. Cargo denim/jogger construction is not inferred.
 Completion log:
+- 2026-12-23 - Reconcile the deferred hosted follow-up against the delivered67-garment application: Website51234832342 qualified all275 exact browser identities and deployedca7f087. Current public README captures exercise actual Collection and Styles without changing the owner browser. Final qualification required one native failed-job rerun after an existing charcoal-rating timeout; not an uninterrupted first-attempt pass or human acceptance. Original source-trigger observations below remain historical.
 - 2026-12-22T02:06:03.503261+05:30 - Final local build111 domains/nine affected production Edge journeys pass. Both themes,1440x1100/390x844/320x568/844x390, square corners, confirmed straight denims, parent/search reset, empty groups, keyboard scrolling, image retention and shacket private/export flows covered. Preserve initial ambiguous-selector failure, intrinsic-height gallery correction, intentionally changed browsing Tops count and stale ribbed search count. One prior board enumeration takes5203ms and exceeds its unchanged5000ms limit; subsequent unmodified gate passes. No full-browser/public/owner acceptance or frozen-edition renewal inferred.
+- 2026-12-22T02:11:01.436945+05:30 - Qualified sourcef3f7305c333652e37d2576c24d3fa702addb609f pushed/readback verified as Zanark. Ordinary website run50894212677 created02:10:39IST and observed in progress: https://github.com/Zanark/Valet-de-chambre/actions/runs/50894212677 . No outcome watcher, rollback dispatch, public-success claim or user-browser restart. This post-trigger tracking note stays local/issue-persisted until a safe next source boundary so a docs-only follow-up cannot invalidate the active deployment's exact-main guard.
 - 2026-12-22T01:42:23.479+05:30 - Owner requests contextual sub-tabs as wrapping buttons, all types beneath All pieces, and no visible scrollbars anywhere on the website. Native content scrolling remains usable; no new garments or image generation requested.
 
 GitHub issue: https://github.com/Zanark/Valet-de-chambre/issues/85
