@@ -701,6 +701,17 @@
       "sha256": "300eb3329f312ff092d783254b459142415cbe30e24b3be165c5c1ae544fde9d",
       "source": "../transparent/ben-10-alien-force-jacket.webp",
       "sourceSHA256": "48e7bbfc4492fe20cabd6d3c2782c3248344caceddbd5f1e21ee30f5cd9ea315"
+    },
+    {
+      "id": "blue-grey-carpenter-jeans",
+      "path": "blue-grey-carpenter-jeans.webp",
+      "sha256": "960a7621a27c730e6088a57f9bfd14aebe9b3add0521ab1543916d7453ce6840",
+      "width": 600,
+      "height": 800,
+      "source": "../transparent/blue-grey-carpenter-jeans.webp",
+      "sourceSHA256": "b73a5db70f1984edcffb4cee727df454b000186bc5bee6e0bc6f9e5035a797c0",
+      "method": "New reference-conditioned native AI garment-only photographic approximation, not an actual-owned photograph. Muted dark slate blue-grey with relaxed straight legs, carpenter patch/tool pockets and wearer-left hammer loop. Background alpha extracted and proportionally normalized to600x800 without garment recolouring, geometry stretching or upscaling.",
+      "onboardingRequest": "onboarding/requests/blue-grey-carpenter-jeans/manifest.json"
     }
   ],
   "review": {

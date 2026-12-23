@@ -527,6 +527,13 @@
       "tool": "image_generation / lossless WebP encoding",
       "generatedMasterPNG_SHA256": "fc5d9e3ce3a0f8c4775739e38af7a769b0630b6005383ca4473b9733a98cd90a",
       "provenance": "Reference-conditioned garment-only product generation for the owner-supplied Ben10 Alien Force green zip jacket. No human, retail-photo crop or vector clothing. Local seeded GrabCut and aspect-preserving600x800 editions; generated construction/colour approximation, not an actual-owned photograph."
+    },
+    {
+      "path": "sources/blue-grey-carpenter-jeans-product.png",
+      "sha256": "481c626c1aef4989b865644535b801d81f51dddccea748a2e83e1922461a8282",
+      "width": 600,
+      "height": 800,
+      "method": "New reference-conditioned native AI garment-only photographic approximation, not an actual-owned photograph. Muted dark slate blue-grey with relaxed straight legs, carpenter patch/tool pockets and wearer-left hammer loop. Background alpha extracted and proportionally normalized to600x800 without garment recolouring, geometry stretching or upscaling."
     }
   ],
   "garments": [
@@ -1515,6 +1522,17 @@
       "sha256": "0da21f4d982d622eccb9c24bc5ffd3735c8d6d8e843ff012067a843df3464ddf",
       "source": "sources/ben-10-alien-force-jacket-product.webp",
       "sourceSHA256": "e906f3201d02916e62836ff1606e97b8df1a584228abd729b93d5ccd643c4d32"
+    },
+    {
+      "id": "blue-grey-carpenter-jeans",
+      "path": "blue-grey-carpenter-jeans.webp",
+      "sha256": "0ec0837d88728165c9a63e2cbc61100fac0f45954038280e7f96f45544b8b7df",
+      "width": 600,
+      "height": 800,
+      "source": "sources/blue-grey-carpenter-jeans-product.png",
+      "sourceSHA256": "481c626c1aef4989b865644535b801d81f51dddccea748a2e83e1922461a8282",
+      "method": "New reference-conditioned native AI garment-only photographic approximation, not an actual-owned photograph. Muted dark slate blue-grey with relaxed straight legs, carpenter patch/tool pockets and wearer-left hammer loop. Background alpha extracted and proportionally normalized to600x800 without garment recolouring, geometry stretching or upscaling.",
+      "onboardingRequest": "onboarding/requests/blue-grey-carpenter-jeans/manifest.json"
     }
   ],
   "visualReview": {
