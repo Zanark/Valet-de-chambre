@@ -3,7 +3,7 @@ import { readFile } from 'node:fs/promises';
 import { wardrobe } from '../../src/wardrobe';
 import { fashionDirections } from '../../src/fashion';
 import { expect, test } from '@playwright/test';
-import { bounds, choosePieces, click, enter, openOptions, openPanel, openStyle, screen, setTheme } from './viewport-helpers';
+import { bounds, choosePieces, click, enter, excludedWardrobe, openOptions, openPanel, openStyle, screen, seedPrivateWardrobe, setTheme } from './viewport-helpers';
 
 test('fashion scores explain the current owned or reference look without changing selection or saved history', async ({ page }) => {
   await page.goto('./'); await enter(page);
@@ -545,7 +545,10 @@ test('historical cutout lighting stays interactive while owned room photographs 
     theme: 'light', saved: [],
   })));
   await page.emulateMedia({ reducedMotion: 'no-preference' });
-  await page.goto('./'); await enter(page);
+  const state = excludedWardrobe();
+  const randomKey = 'white-tee--black-cargos--light-olive';
+  state.ratings[randomKey] = 4;
+  await seedPrivateWardrobe(page, state);
   const scene = page.locator('#look-scene'), photo = page.locator('#look-photo img');
   await screen(page, photo);
   await expect(scene.locator('.studio-backdrop')).toBeVisible();
@@ -590,6 +593,7 @@ test('historical cutout lighting stays interactive while owned room photographs 
   await page.locator('[data-nav=random]').click();
   await page.locator('#random-pick').click();
   await expect(page.locator('#random-pick')).toBeEnabled();
+  await expect(page.locator('#random-view')).toHaveAttribute('data-outfit', randomKey);
   await expect(page.locator('#random-image .studio-shadow')).toBeHidden();
   await expect(page.locator('#random-image')).toHaveAttribute('data-photograph', 'true');
   await expect(page.locator('#random-photo img')).toHaveAttribute('src', /(?:combinations\/editorial|editorial\/(?:quality|brand)\/v1)\//);

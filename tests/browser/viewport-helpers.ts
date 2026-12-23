@@ -1,10 +1,35 @@
 import { expect, type Locator, type Page } from '@playwright/test';
+import { initialLife, type LifeState } from '../../src/life';
+import { outfitCombinations, outfitKey } from '../../src/wardrobe';
 
 export async function enter(page: Page): Promise<void> {
   await page.getByRole('link', { name: 'OPEN THE ISSUE' }).click();
   await expect(page.locator('#cover')).toBeHidden();
   await expect(page.locator('#issue')).toBeVisible();
   await page.evaluate(() => document.fonts.ready);
+}
+
+export async function seedPrivateWardrobe(page: Page, state: LifeState): Promise<void> {
+  await page.goto('./'); await enter(page);
+  await expect(page.locator('#random-pick')).toBeEnabled();
+  await page.evaluate(data => new Promise<void>((resolve, reject) => {
+    const request = indexedDB.open('valet-private-wardrobe', 1);
+    request.onerror = () => reject(request.error);
+    request.onsuccess = () => {
+      const db = request.result, tx = db.transaction('private', 'readwrite');
+      tx.objectStore('private').put(data, 'wardrobe');
+      tx.oncomplete = () => { db.close(); resolve(); };
+      tx.onabort = () => { db.close(); reject(tx.error); };
+    };
+  }), state);
+  await page.reload(); await enter(page);
+  await expect(page.locator('#random-pick')).toBeEnabled();
+}
+
+export function excludedWardrobe(): LifeState {
+  const state = initialLife();
+  state.ratings = Object.fromEntries(outfitCombinations().map(look => [outfitKey(look), 1]));
+  return state;
 }
 
 export async function setTheme(page: Page, theme: 'light' | 'dark'): Promise<void> {

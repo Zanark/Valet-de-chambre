@@ -1,30 +1,6 @@
-import { expect, test, type Page } from '@playwright/test';
-import { initialLife, type LifeState } from '../../src/life';
-import { outfitCombinations, outfitKey } from '../../src/wardrobe';
-import { bounds, enter, setTheme } from './viewport-helpers';
-
-async function seedPrivateWardrobe(page: Page, state: LifeState): Promise<void> {
-  await page.goto('./'); await enter(page);
-  await expect(page.locator('#random-pick')).toBeEnabled();
-  await page.evaluate(data => new Promise<void>((resolve, reject) => {
-    const request = indexedDB.open('valet-private-wardrobe', 1);
-    request.onerror = () => reject(request.error);
-    request.onsuccess = () => {
-      const db = request.result, tx = db.transaction('private', 'readwrite');
-      tx.objectStore('private').put(data, 'wardrobe');
-      tx.oncomplete = () => { db.close(); resolve(); };
-      tx.onabort = () => { db.close(); reject(tx.error); };
-    };
-  }), state);
-  await page.reload(); await enter(page);
-  await expect(page.locator('#random-pick')).toBeEnabled();
-}
-
-function excludedWardrobe(): LifeState {
-  const state = initialLife();
-  state.ratings = Object.fromEntries(outfitCombinations().map(look => [outfitKey(look), 1]));
-  return state;
-}
+import { expect, test } from '@playwright/test';
+import { outfitKey } from '../../src/wardrobe';
+import { bounds, enter, excludedWardrobe, seedPrivateWardrobe, setTheme } from './viewport-helpers';
 
 test("Today's Pick gives the whole photograph and grouped notes room on large screens", async ({ page }) => {
   test.setTimeout(90000);
