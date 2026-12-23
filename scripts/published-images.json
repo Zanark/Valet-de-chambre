@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "sourceCommit": "856f3fb927d6ae1598c6fdd32656dac5eddbdc67",
-  "verifiedAt": "2026-12-23T02:47:24.072Z",
+  "sourceCommit": "f65af8d4c71bcb1f83f277fb1f3cee1653e74034",
+  "verifiedAt": "2026-12-23T12:02:40.021Z",
   "publicSite": "https://zanark.github.io/Valet-de-chambre/",
   "images": [
     {
@@ -3306,9 +3306,9 @@
     },
     {
       "path": "editorial/garments/beige-pleated-joggers.webp",
-      "blob": "fa00ea2268a8142513a91f59887e0325f0e4768b",
-      "bytes": 78454,
-      "sha256": "cee780609f98039712a3c731d0ff98b0b19b7fe329ea3940bdf8bb4470ab6f0f"
+      "blob": "7f0dfd71b15304c973ca5d7fab3c35cc2d09ab02",
+      "bytes": 85742,
+      "sha256": "41a91cff01bdfcb225e892ecf1425de75e9521cd6f7594c3dc90cc305729109d"
     },
     {
       "path": "editorial/garments/ben-ten-classic-half-sleeve.webp",
@@ -3360,9 +3360,9 @@
     },
     {
       "path": "editorial/garments/black-pleated-joggers.webp",
-      "blob": "07aea81b82dd18bc194a678f7e15d39a0ffa1c36",
-      "bytes": 49924,
-      "sha256": "cbe88f4c7a197115145e2c7a6b52d8079a279d757ce7fb079820aa45a1c69580"
+      "blob": "b20049dfd6bbf958c8b283ac2cfedfa1bdb28a58",
+      "bytes": 60504,
+      "sha256": "42f04781a508e74e7307154978dbfe9cb6c57a012be31e347d8e6879b2aa8dcf"
     },
     {
       "path": "editorial/garments/blue-denim-shacket.webp",
@@ -3384,9 +3384,9 @@
     },
     {
       "path": "editorial/garments/brown-pleated-joggers.webp",
-      "blob": "3a563c33965ff249b1fb41dada4756a0607044b2",
-      "bytes": 78852,
-      "sha256": "3c198a74cbe845f412fd01a6e8d2c1bd7f298c102e719ecdb8f4f2558ba8c0f2"
+      "blob": "0ac93f788d38fa36ad2fc09c45ae1d0473aa02a3",
+      "bytes": 86846,
+      "sha256": "05565f51a42970113d9c7bc1a8ce266105239b6df0f398596c7c63eeccf2d12e"
     },
     {
       "path": "editorial/garments/brown-waffle.webp",
@@ -3468,9 +3468,9 @@
     },
     {
       "path": "editorial/garments/grey-pleated-joggers.webp",
-      "blob": "2a9741a29d68861303c8e104245d1190e8033e6d",
-      "bytes": 60474,
-      "sha256": "e92d321e810c579c772fc3937e09455be99edde803f8780d595d5c2625adcee6"
+      "blob": "a113f74ce3a0e952263451f939e1504ad3c6d447",
+      "bytes": 68184,
+      "sha256": "f35cb348df1764958635591881bb8388937f24ecdeeb5e615dfbfc95d758ca3b"
     },
     {
       "path": "editorial/garments/grey-red-checked-shirt.webp",
@@ -3552,9 +3552,9 @@
     },
     {
       "path": "editorial/garments/navy-blue-pleated-joggers.webp",
-      "blob": "cf8d67f234d78395ef4ee50c27b998658f0046b5",
-      "bytes": 68338,
-      "sha256": "c5775babab185ed190093206b0d968ef106d76e51d5e46dc1478070d2d6b728f"
+      "blob": "b7637f0f12d5d644b8e5a452b7e932556d51a689",
+      "bytes": 71336,
+      "sha256": "48028d2a2c77342588529f92a24f373faf25362aeee748811decf44a67312d92"
     },
     {
       "path": "editorial/garments/navy-corduroy-shacket.webp",
@@ -3582,9 +3582,9 @@
     },
     {
       "path": "editorial/garments/olive-green-pleated-joggers.webp",
-      "blob": "fe4cc190ba22b98390c26000f6d2c2546d2b8325",
-      "bytes": 67730,
-      "sha256": "4cf6aba89e1dcc088410f853e1a0a95d56f0157fe277d227163052a2423984bd"
+      "blob": "75976e391d7181691f407e3db6592b3268df859f",
+      "bytes": 76636,
+      "sha256": "f8a2129f6dcee329240cbe2a7c673ab224f455818ebc813772b4ab0241d6fae5"
     },
     {
       "path": "editorial/garments/olive-green-ribbed.webp",
@@ -3624,9 +3624,9 @@
     },
     {
       "path": "editorial/garments/outlined/beige-pleated-joggers.webp",
-      "blob": "0459160ab33e4ca8f5b7069288459913b5682c3f",
-      "bytes": 91078,
-      "sha256": "ef87af14a7d8f4bde000bfd6c3d12f1ee7c387814de5686a3fb9783df81f9a81"
+      "blob": "81219fec1ecbd26ee8eeafd606721c068d583172",
+      "bytes": 103814,
+      "sha256": "f2252bf9c51c3ae435c7b07f57c4ad8c9776911e0523369ed992ce3c5594bea6"
     },
     {
       "path": "editorial/garments/outlined/ben-ten-classic-half-sleeve.webp",
@@ -3678,9 +3678,9 @@
     },
     {
       "path": "editorial/garments/outlined/black-pleated-joggers.webp",
-      "blob": "7d3f1aa46fd4e5152afbc7ac41278af658648b1a",
-      "bytes": 67032,
-      "sha256": "b16f4ffb8f3fdbe75ed05f6d25ff828aa91dfef5ff673bedbf4c91c3978dff7d"
+      "blob": "45dbceff8a1e06f8c8280ea1177431b114a223e7",
+      "bytes": 81072,
+      "sha256": "4931103e77dd38b61814c7938afe2f513f44f0329b57f28920381340779b3b84"
     },
     {
       "path": "editorial/garments/outlined/blue-denim-shacket.webp",
@@ -3702,9 +3702,9 @@
     },
     {
       "path": "editorial/garments/outlined/brown-pleated-joggers.webp",
-      "blob": "c3f66811e936d92093a3f15b5c55876ca31e29cc",
-      "bytes": 94178,
-      "sha256": "c8e5594a02446a90ead7e8f118a5330a478f61ad8f9653831d5d20bbf8f79e8f"
+      "blob": "dbecc298320d27eefbd12c9b37275eec8fb6ed7b",
+      "bytes": 105712,
+      "sha256": "676ba50ba334d09c315f058bac80bb30cb5eb1d0856856a2f6b7a7d0fdf38d53"
     },
     {
       "path": "editorial/garments/outlined/brown-waffle.webp",
@@ -3786,9 +3786,9 @@
     },
     {
       "path": "editorial/garments/outlined/grey-pleated-joggers.webp",
-      "blob": "894caf89092cec44a61ff42a790f3dd014c4cffd",
-      "bytes": 76274,
-      "sha256": "1c2ac1170f33ce0f9f09f3826bdbe7eb7d3740f112808f54b8d009897b160386"
+      "blob": "56c841f5e809cb87451ed4d806b41a4cccc38d54",
+      "bytes": 86060,
+      "sha256": "7cc9292dd7b2012fa46a97448e9ee44160bfb9b978e53fd72d6984e6e9dc6ff4"
     },
     {
       "path": "editorial/garments/outlined/grey-red-checked-shirt.webp",
@@ -3870,9 +3870,9 @@
     },
     {
       "path": "editorial/garments/outlined/navy-blue-pleated-joggers.webp",
-      "blob": "4c262a0181c2c8970936dafb0f9a02cb6bc969bb",
-      "bytes": 82120,
-      "sha256": "adb1e0cb479ae48cbb86f4256d2e0d1306412f338e4386d04cc9f5582e1ebe65"
+      "blob": "e671435c0994e99da70108da280e811a5cbc97d3",
+      "bytes": 90452,
+      "sha256": "02d06a0e4867ed4a699b526d026613e1e9e830885b84b1fb4e69e4ecdf7bc894"
     },
     {
       "path": "editorial/garments/outlined/navy-corduroy-shacket.webp",
@@ -3900,9 +3900,9 @@
     },
     {
       "path": "editorial/garments/outlined/olive-green-pleated-joggers.webp",
-      "blob": "d3c8f9b3c6530c93e5c987f3d572ec75993f1393",
-      "bytes": 83750,
-      "sha256": "eb26c436cbc96e7d9d591860c9f1d3695fac6ad98dbdcbaa859189ca85630690"
+      "blob": "c4c85d21f47d278bff78816df435beb4d853e2c9",
+      "bytes": 94908,
+      "sha256": "5e6a6cfecbce186a096af9bf2afa16af1542339dfbe8799333d6302eb050e936"
     },
     {
       "path": "editorial/garments/outlined/olive-green-ribbed.webp",
@@ -4487,6 +4487,12 @@
       "sha256": "b5f96d53681e24adc13700dad2c6d2982821c91100b36ac41c9a1acef23c2cd7"
     },
     {
+      "path": "editorial/garments/sources/pleated-joggers-stitched-v2.webp",
+      "blob": "25df0cebdbc380f692b916f2457c1fe5f69a8418",
+      "bytes": 1138624,
+      "sha256": "7ccf942f7db705c0bbfd0c26deffdced0ca980cb766295313659c2f485ffe50e"
+    },
+    {
       "path": "editorial/garments/sources/raimon-product.png",
       "blob": "4a4050154100e480a39e599923d9965b71bcba20",
       "bytes": 1812814,
@@ -4584,9 +4590,9 @@
     },
     {
       "path": "editorial/garments/transparent/beige-pleated-joggers.webp",
-      "blob": "748ecd62315b6da225e2e7bd723ced520beaeb60",
-      "bytes": 199180,
-      "sha256": "3652bb13095b06cda41d160e7f5a788edff8855a97c985f5363e98436857bc8c"
+      "blob": "f770f1b4d0aaeff701e5dbeff771f8f3382bea78",
+      "bytes": 255252,
+      "sha256": "eae186086b2b54318cc17815d79b21859f1b19954955a7a383b43430bf121e1c"
     },
     {
       "path": "editorial/garments/transparent/ben-ten-classic-half-sleeve.webp",
@@ -4638,9 +4644,9 @@
     },
     {
       "path": "editorial/garments/transparent/black-pleated-joggers.webp",
-      "blob": "7330303fe1a66837ae10de0eb395aa4d697d5382",
-      "bytes": 168480,
-      "sha256": "861bce7c0931a74043d8441a18f2b751a4998692a331e6f705d35e849fe30704"
+      "blob": "be654a2fab953d97aa85ef3feb30ce12cf50917a",
+      "bytes": 226714,
+      "sha256": "02ca660d5316d03e66863cf87baac72f6b2ab6712f41ac3c61db20a8cbc011d1"
     },
     {
       "path": "editorial/garments/transparent/blue-denim-shacket.webp",
@@ -4662,9 +4668,9 @@
     },
     {
       "path": "editorial/garments/transparent/brown-pleated-joggers.webp",
-      "blob": "a2635d44bf4cef0eb6d90e8b7a3f29f8baff3f6f",
-      "bytes": 198374,
-      "sha256": "803d3d2c6581ffe37c146e5635a7a7e4ed62dd36314c1fd0e68d729f3bbd2cca"
+      "blob": "865e20563aed4233e36f929caccd5cdbe27351cf",
+      "bytes": 255524,
+      "sha256": "697167f1accf8914d1060e46e82b84ee002b45b875cf78437e00ef49ff5108e7"
     },
     {
       "path": "editorial/garments/transparent/brown-waffle.webp",
@@ -4746,9 +4752,9 @@
     },
     {
       "path": "editorial/garments/transparent/grey-pleated-joggers.webp",
-      "blob": "6de3dbafed7bade50264da2033ac572a56ae77a0",
-      "bytes": 180376,
-      "sha256": "742cabb6bb871880bc9c0617dcd01bc00901ee6c76b69e1d81680d71f3b76859"
+      "blob": "dc54a7eefabe96e5a47d977263ebc2be9b136163",
+      "bytes": 237000,
+      "sha256": "d9a27621856c9edf62c67f9403ee8feb6811126dfa9c8a40497a6201b19a8072"
     },
     {
       "path": "editorial/garments/transparent/grey-red-checked-shirt.webp",
@@ -4830,9 +4836,9 @@
     },
     {
       "path": "editorial/garments/transparent/navy-blue-pleated-joggers.webp",
-      "blob": "47f050a251727236195d97a034d12dcb5313db20",
-      "bytes": 185502,
-      "sha256": "00a56402ef23db72792781b0bd9a8acee15ae7aa0256df96a1386e53b5310342"
+      "blob": "73e35a038c6eb3182864ad979f99d935e75296c4",
+      "bytes": 237574,
+      "sha256": "70b47c81b15a5c853185baadfbe597ffb3d25998e7a291b922a5607f6a48eabc"
     },
     {
       "path": "editorial/garments/transparent/navy-corduroy-shacket.webp",
@@ -4860,9 +4866,9 @@
     },
     {
       "path": "editorial/garments/transparent/olive-green-pleated-joggers.webp",
-      "blob": "35dc80049bf51c21dfc8133768fd462a77c135d1",
-      "bytes": 187058,
-      "sha256": "699cabfc657354244c26a123e44226d47b3ec63fc3ac52bf30a953b44c964c4a"
+      "blob": "65879df71a784d777ea16968d0883ff28bcb607b",
+      "bytes": 244092,
+      "sha256": "520eb7574823c1a7f83b6ba47b0ef24932c98108869234c986b0037d6a962c08"
     },
     {
       "path": "editorial/garments/transparent/olive-green-ribbed.webp",
@@ -5357,6 +5363,12 @@
       "sha256": "278f4b1b9f23dbca834a587c4a57d801d904f13125c6c7a3772f811b82c00b1c"
     },
     {
+      "path": "editorial/styles/psuedo-pleats-stitched-v2.webp",
+      "blob": "f14ca418fc48fbabf626390273976718bc1b2991",
+      "bytes": 1318140,
+      "sha256": "0cdcba3bac65c65a23ddd2ecdc073343db20f8da00c5f0fe11c7a4fe87abec56"
+    },
+    {
       "path": "editorial/styles/shacket-autumn-cargo-native.webp",
       "blob": "8dc041258e7996bc284e36cb3e6f61601adfdd7b",
       "bytes": 421212,
@@ -5831,10 +5843,34 @@
       "sha256": "74a2de0e6155dd0759f18cdd30f1150898c8d73fa14895e39622002b59b63db1"
     },
     {
+      "path": "editorial/templates/pleated-joggers/full-tucked-bottom-pintuck-v2.png",
+      "blob": "95dca686ac4b5b00df9c4f27e3f66ebd3ec50d27",
+      "bytes": 4924,
+      "sha256": "57d031ccb7237f4c2c50f2f5514db981611dd2556e93be1ef79677795d8a2404"
+    },
+    {
       "path": "editorial/templates/pleated-joggers/full-tucked-bottom.png",
       "blob": "9bfdb1ce9239d7abfd8e7025088a372b10a50c8b",
       "bytes": 6263,
       "sha256": "00070e1e570d7926044cd4bd7b6d409c1a3211dd27243618436e3aba5300f69d"
+    },
+    {
+      "path": "editorial/templates/pleated-joggers/full-tucked-hidden-cord-v2.png",
+      "blob": "0c27501dc2e94d91b390132a2c9245df94b98d6f",
+      "bytes": 1116,
+      "sha256": "12633e9db2e7291fd92bc2a1a469caaf79ae6c423e5f8feecf18bb78264927cb"
+    },
+    {
+      "path": "editorial/templates/pleated-joggers/full-tucked-pintuck-detail-v2.png",
+      "blob": "d356c97b902d99fba88642910948e7f1eb8c7a8f",
+      "bytes": 5256,
+      "sha256": "72170a1b6aa6fed1f7d20c2043f7900347e2f355ac0c94fe9321ac46444d658d"
+    },
+    {
+      "path": "editorial/templates/pleated-joggers/full-tucked-pintuck-v2.webp",
+      "blob": "f23f61546e4eb6c6f5c4ace06fa854e4a9eacc89",
+      "bytes": 546246,
+      "sha256": "08ddf6d6c213a1dfbbb59cecb7a00eccaf54009d83f6a5c436520017aedc7306"
     },
     {
       "path": "editorial/templates/pleated-joggers/full-tucked-top.png",
@@ -5849,10 +5885,34 @@
       "sha256": "60bcc6c56173ad03b16464ad397ebebc3dbfa7327ff1448b78bf300a3fe4c742"
     },
     {
+      "path": "editorial/templates/pleated-joggers/full-untucked-bottom-pintuck-v2.png",
+      "blob": "24355b51d213553829cbbb954b098985c84f7b6a",
+      "bytes": 4319,
+      "sha256": "f0b41fd26bb9cf9a579d71e91ac00ab05edea6c9b1f0780eb5b9f1933cd4357f"
+    },
+    {
       "path": "editorial/templates/pleated-joggers/full-untucked-bottom.png",
       "blob": "9280921743d4d8dae2c26c1bf91cc532587acd29",
       "bytes": 4765,
       "sha256": "80c34cd8880756291399b8d8ddb51ce98c0fdd4de26ca3719a80f3660704a0b9"
+    },
+    {
+      "path": "editorial/templates/pleated-joggers/full-untucked-hidden-cord-v2.png",
+      "blob": "d70e985a5a3f77a451b232413343dbd67eb3f531",
+      "bytes": 909,
+      "sha256": "12e9bbfdc84bff0738e4d06e546e0b32e3903b95b7560f028fdedc3fbc26d063"
+    },
+    {
+      "path": "editorial/templates/pleated-joggers/full-untucked-pintuck-detail-v2.png",
+      "blob": "2d3e4ffb73b6ea315cb4e22fb6bccad2d142e36e",
+      "bytes": 4188,
+      "sha256": "e8efc3bb6e4fc810ba900a73651ec30e8bb4594622f09b560deaad7b378b0b3c"
+    },
+    {
+      "path": "editorial/templates/pleated-joggers/full-untucked-pintuck-v2.webp",
+      "blob": "ec4241c201da8a28a28a2c4d527d53012ac70b84",
+      "bytes": 543520,
+      "sha256": "dbdf299dd1e39ccaa213ac18eaf99afd408d39296494fbcc5dc9c896f7307199"
     },
     {
       "path": "editorial/templates/pleated-joggers/full-untucked-top.png",
@@ -5867,10 +5927,34 @@
       "sha256": "ee5adb699d8b21947e73aa288fa1ded105f9fb7bded817177b12832cd5de0100"
     },
     {
+      "path": "editorial/templates/pleated-joggers/half-tucked-bottom-pintuck-v2.png",
+      "blob": "cefe2ff5c2138d79308994794ffa9c64052bea1e",
+      "bytes": 5142,
+      "sha256": "70df7bbed918b94ae5fa2e9e8b7a968d254bf66b42b34e1a1420693f5823f825"
+    },
+    {
       "path": "editorial/templates/pleated-joggers/half-tucked-bottom.png",
       "blob": "37bbaa59469baf8bebf1b2bb82d75fb4164166b8",
       "bytes": 6456,
       "sha256": "5d91c83cdfd9201b1e75f8c302be0df4cd0fe8ff6cdec57ec24ef317dcaec26a"
+    },
+    {
+      "path": "editorial/templates/pleated-joggers/half-tucked-hidden-cord-v2.png",
+      "blob": "0eb63305dc7e41ea997a34213162110c76badd09",
+      "bytes": 1034,
+      "sha256": "e348d9b8f7aa3d1f653a8948fab16655e6c2465e7ae5d58175b7d73558dc4caa"
+    },
+    {
+      "path": "editorial/templates/pleated-joggers/half-tucked-pintuck-detail-v2.png",
+      "blob": "0dcfaec41e4e81d6849f87e9503b316c5aa48956",
+      "bytes": 5190,
+      "sha256": "7cc7fd7a718c3db445b8dc650df79ef55bd9ad785a7051cee1d669ab066d4f84"
+    },
+    {
+      "path": "editorial/templates/pleated-joggers/half-tucked-pintuck-v2.webp",
+      "blob": "83f1d510e7eaeb71cf97e81b2057c238165cfa42",
+      "bytes": 548224,
+      "sha256": "cde9f29d58caa653c2336e37c6b3316d0f5d06ab11e301c2bfb21cda7b804158"
     },
     {
       "path": "editorial/templates/pleated-joggers/half-tucked-top.png",
@@ -5885,10 +5969,34 @@
       "sha256": "7710f200af342127cb9a902f88198e1def1cc4ef5306cbf50925aae64f90797a"
     },
     {
+      "path": "editorial/templates/pleated-joggers/half-untucked-bottom-pintuck-v2.png",
+      "blob": "a3d51b01538318bb705810ef3b316302f5b77109",
+      "bytes": 5057,
+      "sha256": "094116ed359d1c6f59b6340dbe316c7ecbecbbee1bd6012d8cdc65aec3a5413b"
+    },
+    {
       "path": "editorial/templates/pleated-joggers/half-untucked-bottom.png",
       "blob": "aaa4e563c5f482df70dc900b57c6a341bcafc76b",
       "bytes": 5577,
       "sha256": "b59dea4829f664b13e4d8e3addca87fc729457034276731a4f3cc4e283a10f8b"
+    },
+    {
+      "path": "editorial/templates/pleated-joggers/half-untucked-hidden-cord-v2.png",
+      "blob": "5fa547c36aad805d4f5bb42f643b9b1994b38b99",
+      "bytes": 829,
+      "sha256": "e3971879e9becde0ee0f9c29d3eeaa6d94d6846240c66b0d09b51f40f03106c0"
+    },
+    {
+      "path": "editorial/templates/pleated-joggers/half-untucked-pintuck-detail-v2.png",
+      "blob": "8fd1158816e717eeb15434e6b8cfe81d6aca0641",
+      "bytes": 4117,
+      "sha256": "ff4c11db6a6d3ea6319d7ed6972dbc4ad66f3b2fcfbe7fa2377ba29613139ea7"
+    },
+    {
+      "path": "editorial/templates/pleated-joggers/half-untucked-pintuck-v2.webp",
+      "blob": "85bddd660ef95227e6cec86750a5111e8bf2f4e3",
+      "bytes": 548088,
+      "sha256": "ac82a10f4a9245bda17f02de8420fa2c742aed9fcacdc5d68055a40189ebd601"
     },
     {
       "path": "editorial/templates/pleated-joggers/half-untucked-top.png",
@@ -5903,10 +6011,34 @@
       "sha256": "8a878f0ab0baa09ec87a18d1c80e07c3758f6679b296057960220de06887d23b"
     },
     {
+      "path": "editorial/templates/pleated-joggers/henley-tucked-bottom-pintuck-v2.png",
+      "blob": "65515d8ed366cba37af1752f69d080e9cfa1fb51",
+      "bytes": 4839,
+      "sha256": "894a185838d19b908d580cef1f0529c7a029ebbd24931f6bbdd60964facf8356"
+    },
+    {
       "path": "editorial/templates/pleated-joggers/henley-tucked-bottom.png",
       "blob": "7fdb46619c05ce6b4788d597e4cccb841228cc87",
       "bytes": 6206,
       "sha256": "1079881709dc6174c07a4f21a27fa4c184a351ebc7126cc32343a5c9e5766406"
+    },
+    {
+      "path": "editorial/templates/pleated-joggers/henley-tucked-hidden-cord-v2.png",
+      "blob": "20ad86215376b4c313c114970a495e535b7b333d",
+      "bytes": 1075,
+      "sha256": "05cadbab0bbf10f1b08f75a83fdf63730903e4255d19eb6c8be10f355393954c"
+    },
+    {
+      "path": "editorial/templates/pleated-joggers/henley-tucked-pintuck-detail-v2.png",
+      "blob": "9c29a372ee01b7c4b281b33c1ac20b36528e41eb",
+      "bytes": 5203,
+      "sha256": "499f619d8a72367a345795693f735ba0e17a7569b57c0b2ff59968ff816b04fb"
+    },
+    {
+      "path": "editorial/templates/pleated-joggers/henley-tucked-pintuck-v2.webp",
+      "blob": "4cef809f3b7b03af6e1ae041e8e7a8d87585dcf5",
+      "bytes": 537766,
+      "sha256": "e0f554831c84fa41b78f810f967a65e678440ef4ccd31caf058e4b7f663030f1"
     },
     {
       "path": "editorial/templates/pleated-joggers/henley-tucked-top.png",
@@ -5921,10 +6053,34 @@
       "sha256": "e5cbdb46625c48d385c0e627b2198aeff14da88909261b6f849aeef88b1345f7"
     },
     {
+      "path": "editorial/templates/pleated-joggers/henley-untucked-bottom-pintuck-v2.png",
+      "blob": "dba6e2f6206326bc7479f6a2d5d9f86f11d57845",
+      "bytes": 4666,
+      "sha256": "748dbeedc08c3207353fce92f324b4c3ccc03496b65f00d6cbae3bb17556c5bf"
+    },
+    {
       "path": "editorial/templates/pleated-joggers/henley-untucked-bottom.png",
       "blob": "f7da57a34b3e597718f5439cc4ec984d804b7346",
       "bytes": 5288,
       "sha256": "1039958b64312289fbf9f1da1940092a1fc907c3ee1cd548c89db3323b46472f"
+    },
+    {
+      "path": "editorial/templates/pleated-joggers/henley-untucked-hidden-cord-v2.png",
+      "blob": "533a3603c632c0cf71a9842ee83fdea8fd9d12cd",
+      "bytes": 799,
+      "sha256": "4a2c3c10fbd6ce908b818d6480e4b0e9639e9a845f47a1c85d6b8e12a2e4c388"
+    },
+    {
+      "path": "editorial/templates/pleated-joggers/henley-untucked-pintuck-detail-v2.png",
+      "blob": "9e206f2db173e2107d5e365e3a592bb8fd9d25c2",
+      "bytes": 4148,
+      "sha256": "2fff255ca8e3e6347c40ad70c8afea0f23b2d214a66fc3f2fc1843ab17237787"
+    },
+    {
+      "path": "editorial/templates/pleated-joggers/henley-untucked-pintuck-v2.webp",
+      "blob": "adee0070570af9cc83aec208ce26ff3f19d440e2",
+      "bytes": 550484,
+      "sha256": "3ad2418d0d42d27f59e8f8f48bcaf3bc4aeb764bb550772b0811a3693d363138"
     },
     {
       "path": "editorial/templates/pleated-joggers/henley-untucked-top.png",
@@ -5939,16 +6095,40 @@
       "sha256": "89632c59eb8b269e4d646bd669bc4a2ca0518e4a062b35e4cb455ff24ca71a5d"
     },
     {
+      "path": "editorial/templates/pleated-joggers/layered-bottom-pintuck-v2.png",
+      "blob": "33ecec3ca9a6913d5ef516545ffe0b4269886965",
+      "bytes": 4758,
+      "sha256": "013e5de07c1849da4e1f3d898e4362269909805fe2109f5b41c898f99cd50716"
+    },
+    {
       "path": "editorial/templates/pleated-joggers/layered-bottom.png",
       "blob": "21d27f418e1bd6ac06da1e73ca8132ab39414a46",
       "bytes": 5567,
       "sha256": "13160b771aca1edebdd5c8ee1f56580dbc43beccaea15769de1d4a57a1fe7319"
     },
     {
+      "path": "editorial/templates/pleated-joggers/layered-hidden-cord-v2.png",
+      "blob": "8ac1ada3443ed8d213aa5e6242032e6760014855",
+      "bytes": 546,
+      "sha256": "b7cd8b8f8262b8abf344bb5ce94dc0178af480933ea8e5da98ee67ab5fae1a10"
+    },
+    {
       "path": "editorial/templates/pleated-joggers/layered-outer.png",
       "blob": "05c262b31986d216eb019d3f2a7117379d2ceb1a",
       "bytes": 5630,
       "sha256": "052ee7ac322471078e1e5c40979d9203337cd5381bc7c1d539d8167a27fec4d5"
+    },
+    {
+      "path": "editorial/templates/pleated-joggers/layered-pintuck-detail-v2.png",
+      "blob": "b070b8bcdc619737bfeb2dcb2b5a72e270dabbbd",
+      "bytes": 3856,
+      "sha256": "8f43765156d568969e7c63a4efb4f93dca2b0bb47438370e0c99cc41e95d24d0"
+    },
+    {
+      "path": "editorial/templates/pleated-joggers/layered-pintuck-v2.webp",
+      "blob": "61d3524ff1c9ae81532f2732d5010f77ecb35707",
+      "bytes": 556020,
+      "sha256": "3de49143ce6b95ba41e5e7810c11f6fb33d6f30e31dab06f72eb79d9342f6e22"
     },
     {
       "path": "editorial/templates/pleated-joggers/layered-top.png",
@@ -5963,16 +6143,40 @@
       "sha256": "18757d3c2cf5b33aa7ea5f7e2682ecbccfeb98066e5e321bf1ad6bae30e99d95"
     },
     {
+      "path": "editorial/templates/pleated-joggers/shacket-bottom-pintuck-v2.png",
+      "blob": "e4744c1247ae851552762cc8fa291d91ddccb82c",
+      "bytes": 6358,
+      "sha256": "e5c854b31e15d450d02321695fc930ec8909281575d334ff5900ce40e7cb4d54"
+    },
+    {
       "path": "editorial/templates/pleated-joggers/shacket-bottom.png",
       "blob": "7ec9fbf230bcff363374fa23db977a49c94fd466",
       "bytes": 6930,
       "sha256": "caf090c5ca2183893487bb1e3796f783d798e4e8718922cd504fd669d1410fd7"
     },
     {
+      "path": "editorial/templates/pleated-joggers/shacket-hidden-cord-v2.png",
+      "blob": "b9c1660d8040f70ea59995c7148a66a4fcca4271",
+      "bytes": 985,
+      "sha256": "507bdae480f1ddf097817dbd55b9f0dc735a846db586d6d04e39e03daaf54909"
+    },
+    {
       "path": "editorial/templates/pleated-joggers/shacket-outer.png",
       "blob": "340b800f0edea58c90c9ee9d6950d93dbd6bbdc0",
       "bytes": 7860,
       "sha256": "6621c64b1b7383e7fa5160b990d4601e1d5160abf65687ea05399b16ee55b2c4"
+    },
+    {
+      "path": "editorial/templates/pleated-joggers/shacket-pintuck-detail-v2.png",
+      "blob": "ea1a86ba2b9f32361a9db52550246ea0107dade4",
+      "bytes": 4361,
+      "sha256": "254dc0cac95ca76f1b4386a971deeada7434206be4af7f975f97c8df50245276"
+    },
+    {
+      "path": "editorial/templates/pleated-joggers/shacket-pintuck-v2.webp",
+      "blob": "aa9d8045a63db5373907796f213221c68b627d25",
+      "bytes": 552770,
+      "sha256": "4c7a2cfc9448c87b0da2f8e8a309be7209767b4c9595e2d0ad9a62cdfd7c68f3"
     },
     {
       "path": "editorial/templates/pleated-joggers/shacket-top.png",
@@ -5987,10 +6191,34 @@
       "sha256": "00c42a86a2b47c265b2448c44422af82edde93709620d6f12eacf3961e03e988"
     },
     {
+      "path": "editorial/templates/pleated-joggers/sweatshirt-bottom-pintuck-v2.png",
+      "blob": "4fde05630361ade224b858a158eb12fbc929568f",
+      "bytes": 5359,
+      "sha256": "2c1d602ede8220e15cb685405178304e74238145a8b7bdc7ada6e3848f6bba4a"
+    },
+    {
       "path": "editorial/templates/pleated-joggers/sweatshirt-bottom.png",
       "blob": "7bc9c2465151f2cf2dbdd03086672aca18376297",
       "bytes": 6152,
       "sha256": "eadcfb866f81849afccba93b4ab7b0264e2743fb3c7f50467f02d9679db6acd1"
+    },
+    {
+      "path": "editorial/templates/pleated-joggers/sweatshirt-hidden-cord-v2.png",
+      "blob": "8ac1ada3443ed8d213aa5e6242032e6760014855",
+      "bytes": 546,
+      "sha256": "b7cd8b8f8262b8abf344bb5ce94dc0178af480933ea8e5da98ee67ab5fae1a10"
+    },
+    {
+      "path": "editorial/templates/pleated-joggers/sweatshirt-pintuck-detail-v2.png",
+      "blob": "6692d92f533cce55bc9581533312301c89788282",
+      "bytes": 3928,
+      "sha256": "11154fa963d73614bb117b72950f26388845e52562adf5e8d1d74f93cb8af1da"
+    },
+    {
+      "path": "editorial/templates/pleated-joggers/sweatshirt-pintuck-v2.webp",
+      "blob": "c5ecbda40d1007b63dedb45f2707330566dfd992",
+      "bytes": 558078,
+      "sha256": "30d27fabef6cebff9e5039b510d87ad7f820680e6aa5a08ae844716ca06d43b3"
     },
     {
       "path": "editorial/templates/pleated-joggers/sweatshirt-top.png",
