@@ -12,7 +12,7 @@ import { konohaLeafId } from '../../src/konoha-leaf-data';
 
 const requested = new Set((process.env.VALET_ONBOARDING_IDS ?? '').split(',').filter(Boolean));
 const namedCosplayIds = new Set([...cosplay.looks.map(look => look.outerId), cosplay.greenJoggersId, ...standaloneCosplayLooks.map(look => look.garmentId)]);
-// Named Cosplay, Konoha Leaf, pleated joggers and carpenter jeans use dedicated journeys, not Actions/package fixtures.
+// Named cosplay, Konoha Leaf and special trouser constructions are outside Actions/package fixtures.
 for (const entry of onboardedEntries.filter(entry => requested.has(entry.garment.id)
   && entry.garment.id !== konohaLeafId && !namedCosplayIds.has(entry.garment.id)
   && !['pleated-jogger', 'carpenter-jeans'].includes(entry.garment.model))) {
