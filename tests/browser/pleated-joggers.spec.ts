@@ -127,7 +127,7 @@ for (const garment of pleatedJoggerProducts) {
 
     await page.getByRole('button', { name: 'All outfits', exact: true }).click();
     await page.locator('#board-garment').selectOption(garment.id);
-    await expect(page.locator('#boards-count')).toContainText('188 of');
+    await expect(page.locator('#boards-count')).toContainText('194 of');
     await expect(page.locator('#board-grid canvas')).toHaveCount(0);
     const key = `black-henley--${garment.id}`;
     await click(page, await boardCard(page, `${key}--tucked`));
