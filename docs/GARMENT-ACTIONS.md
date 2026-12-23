@@ -12,9 +12,14 @@ recorded separately in the [repository delivery evidence](releases/actions-deep-
 
 Read the current implementation before execution:
 
-- `scripts\onboard-garment.mjs`: literal inventory plus onboarding registry,
+- `scripts\onboard-garment.mjs`: complete installed inventory,
   exact recipes, strict manifest/request/batch validation, integration,
   npm-environment qualification and frozen-source publisher.
+- `scripts\read-owned-inventory.mjs`: evaluate the trusted local TypeScript/JSON
+  wardrobe data graph, including authored imported spreads. Request files are
+  never evaluated. Dependencies must stay under `src`; external imports are
+  rejected. Cached records are cloned and refreshed when any loaded dependency
+  changes.
 - `scripts\prepare-garment-package.py`: three product derivatives, registered
   photographic masked recolouring, complete review material and hash binding.
 - `scripts\check-garment-onboarding.mjs`: one build/domain pass, scoped
@@ -28,6 +33,13 @@ Explicitly owned, known `category: top` constructions are supported:
 palette. Matching enum values do not make arbitrary new geometry or cut
 faithfully represented. New bottoms, jackets or other unsupported construction
 need separate implementation authority, not relabelling.
+
+Inventory completeness does not expand construction admission. In particular,
+the closed cosplay tops and restricted Konoha top are not ordinary Actions
+shirt-layer partners. Historical request manifests and their qualified recipes
+remain unchanged. The complete reader fixes previously omitted authored garments
+(including carpenter jeans and sweatshirts); a new construction still needs
+deliberate recipes, photographic support and validation before publication.
 
 The separately implemented navy shacket is a narrow outerwear exception:
 `navy-corduroy-shacket`, `#161827`, `model: shacket`, `texture: corduroy`,

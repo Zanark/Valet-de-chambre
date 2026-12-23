@@ -5,6 +5,7 @@ import { spawnSync } from 'node:child_process';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { parseArgs } from 'node:util';
 import ts from 'typescript';
+import { readOwnedInventory } from './read-owned-inventory.mjs';
 
 export const root = dirname(dirname(fileURLToPath(import.meta.url)));
 const read = path => JSON.parse(readFileSync(path, 'utf8'));
@@ -81,7 +82,7 @@ function literal(node) {
   if (node.kind === ts.SyntaxKind.NullKeyword) return null;
   fail('Inventory reader accepts literal strings/null only; extend it deliberately for a new construction.');
 }
-export function inventory(base = root) {
+function legacyInventory(base = root) {
   const source = ts.createSourceFile('wardrobe.ts', readFileSync(join(base, 'src/wardrobe.ts'), 'utf8'), ts.ScriptTarget.Latest, true);
   let garments;
   function visit(node) {
@@ -100,8 +101,17 @@ export function inventory(base = root) {
     ...garment, detail: detailCorrections[garment.id] ?? garment.detail,
   }))];
 }
+export function inventory(base = root) {
+  return readOwnedInventory(base);
+}
 export function recipes(garment, owned) {
-  const all = [...owned.filter(item => item.id !== garment.id), garment];
+  // Authored closed costumes and the restricted Konoha top were never ordinary
+  // shirt-layer partners in the qualified legacy Actions construction.
+  const legacyIds = new Set(legacyInventory().map(item => item.id));
+  if (['long-sleeve', 'short-sleeve'].includes(garment.model)
+    && !legacyIds.has(garment.id) && inventory().some(item => item.id === garment.id)) return [];
+  const all = [...owned.filter(item => item.id !== garment.id
+    && (!['long-sleeve', 'short-sleeve'].includes(item.model) || legacyIds.has(item.id))), garment];
   if (garment.id === cargoDenim.id) {
     if (!qualifiedCargoDenim(garment)) fail('Unsupported cargo denim construction.');
     const looks = [];
@@ -248,6 +258,7 @@ export function validateManifest(manifest, owned) {
   if (hoodie && expected.length !== (garment.model === 'hoodie' ? hoodieStyle.bottomIds : hoodieStyle.garmentIds).length) {
     fail('Hoodie Fever requires every explicitly owned partner in the same reviewed batch or registered inventory.');
   }
+  if (!expected.length) fail('Unsupported construction: no qualified Actions recipes.');
   fields(manifest.compositions, expected.map(recipe => recipe.key), 'exact composition');
   if (Object.keys(manifest.compositions).length !== expected.length) fail('Missing exact hem/inner/outer/bottom assessments.');
   for (const recipe of expected) {

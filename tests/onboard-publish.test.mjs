@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { execFileSync, spawnSync } from 'node:child_process';
-import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { copyFileSync, cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import test from 'node:test';
 import { digest, root } from '../scripts/onboard-garment.mjs';
@@ -15,8 +15,9 @@ function fixture() {
     writeFileSync(join(work, path), contents);
   };
   mkdirSync(work);
-  for (const path of ['scripts/onboard-garment.mjs', 'src/wardrobe.ts', 'src/garment-detail-corrections.json', 'src/shacket-style.json', 'src/hoodie-style.json', 'src/checked-overshirts.json',
-    'src/cargo-denim-style.json', 'onboarding/requests/deep-black-oversized-tee/manifest.json']) put(path, readFileSync(join(root, path)));
+  cpSync(join(root, 'src'), join(work, 'src'), { recursive: true });
+  for (const path of ['scripts/onboard-garment.mjs', 'scripts/read-owned-inventory.mjs',
+    'onboarding/requests/deep-black-oversized-tee/manifest.json']) put(path, readFileSync(join(root, path)));
   const ledger = JSON.parse(readFileSync(join(root, 'onboarding/registry.json'), 'utf8'));
   put('onboarding/registry.json', JSON.stringify({ schemaVersion: 1,
     entries: ledger.entries.filter(entry => entry.garment.id === 'deep-black-oversized-tee') }));

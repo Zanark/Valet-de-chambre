@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { readFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { readOwnedInventory } from '../scripts/read-owned-inventory.mjs';
 import { generatedEntriesSource, inventory, recipes, request, validateBatch, validateManifest } from '../scripts/onboard-garment.mjs';
 
 const manifest = JSON.parse(readFileSync(new URL('../onboarding/requests/deep-black-oversized-tee/manifest.json', import.meta.url), 'utf8'));
@@ -17,6 +19,31 @@ const hoodieRequests = [...hoodieStyle.garmentIds, ...hoodieStyle.bottomIds].map
   JSON.parse(readFileSync(new URL(`../onboarding/requests/${id}/manifest.json`, import.meta.url), 'utf8')));
 const preHoodieInventory = inventory().filter(item =>
   ![...hoodieStyle.garmentIds, ...hoodieStyle.bottomIds].includes(item.id));
+
+test('owned inventory follows authored spreads and refreshes changed dependencies without exposing mutable cached records', () => {
+  const temporary = mkdtempSync(new URL('../.local/inventory-regression-', import.meta.url));
+  try {
+    mkdirSync(join(temporary, 'src'));
+    const source = join(temporary, 'src', 'wardrobe.ts');
+    const data = join(temporary, 'src', 'authored.json');
+    writeFileSync(source, "import authored from './authored.json'; export const wardrobe = [{ id: 'literal' }, ...authored];");
+    writeFileSync(data, '[{"id":"authored"}]');
+    const first = readOwnedInventory(temporary);
+    assert.deepEqual(first.map(item => item.id), ['literal', 'authored']);
+    first[0].id = 'caller-mutated';
+    assert.equal(readOwnedInventory(temporary)[0].id, 'literal');
+    writeFileSync(data, '[{"id":"new-authored-record"}]');
+    assert.deepEqual(readOwnedInventory(temporary).map(item => item.id), ['literal', 'new-authored-record']);
+    writeFileSync(data, '[{"id":"literal"}]');
+    assert.throws(() => readOwnedInventory(temporary), /unique installed garment/);
+    writeFileSync(join(temporary, 'outside.json'), '[]');
+    writeFileSync(source, "import outside from '../outside.json'; export const wardrobe = outside;");
+    assert.throws(() => readOwnedInventory(temporary), /escaped the trusted source/);
+  } finally { rmSync(temporary, { recursive: true, force: true }); }
+  const current = inventory();
+  assert(current.some(item => item.model === 'carpenter-jeans'));
+  assert(current.some(item => item.model === 'sweatshirt'));
+});
 
 test('regenerating package inventory preserves authored imports and spreads without retaining stale package rows', () => {
   const previous = `import type { OnboardedEntry } from './garment-onboarding';
@@ -202,9 +229,10 @@ test('mixed new sleeve constructions fail before integration instead of omitting
   assert.doesNotThrow(() => validateBatch([short, short]));
 });
 
-test('new oversized outer has exact both-hem and every owned long-inner/trouser identity', () => {
+test('new oversized outer retains both hems and its qualified long-inner/trouser identities, not restricted Konoha layers', () => {
   const expected = validateManifest(manifest, owned);
-  assert.equal(expected.length, 2 * 5 + owned.filter(item => item.model === 'long-sleeve').length * 5);
+  assert.equal(expected.length, 65);
+  assert(!expected.some(recipe => recipe.garmentIds.includes('konoha-leaf-long-sleeve')));
   assert.equal(new Set(expected.map(recipe => recipe.key)).size, expected.length);
   assert.equal(expected.filter(recipe => recipe.hem === 'untucked').length, 5);
   assert.equal(expected.filter(recipe => recipe.hem === 'tucked').length, 5);
