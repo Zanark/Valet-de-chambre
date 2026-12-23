@@ -206,6 +206,12 @@
   }
 }
 
+@media (min-width: 701px) and (max-width: 1050px) and (min-height: 501px) {
+  .editorial-ui .workspace[data-panel=preview] .outfit-desk {
+    grid-template-columns: minmax(112px, .65fr) minmax(300px, 1.35fr) minmax(180px, .8fr);
+  }
+}
+
 @media (max-width: 1050px) and (min-height: 501px) {
   .editorial-ui .topbar {
     flex-basis: 86px;

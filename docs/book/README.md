@@ -2,6 +2,20 @@
 
 **A small engineering book about a photographic wardrobe on a static foundation.**
 
+Chapter4/S162-S164 follows the complete-picture preview correction: the
+caption owns its natural height, the photograph receives remaining space,
+and an exact-key Saved heart replaces the old bottom action. It separates
+accessible rating colours from an unrecovered historical palette, and a
+scale-aware contour sample from a relaxed pixel tolerance. The merged local
+source now includes natural-board, asynchronous keyboard-readiness and
+tablet-width repairs after exacte57451d failed its hosted gate. Final merged
+qualification passes163 domains,14 onboarding and34 affected Edge cases,
+including all seven formatting sizes; five actual5180 journeys pass.
+Replacement source publication and hosted/public delivery remain separate.
+A new frozen-edition attempt stops on the existing butler-cover figure
+allowlist mismatch. The canonical chapter/source update is maintained;
+older frozen editions are not relabelled as current.
+
 Chapter5/S157 follows two long costume names through a real320px overflow,
 an initially hidden-panel reproduction and a wrapping-only repair. All14
 affected local journeys pass without smaller text, clipped identities or weaker

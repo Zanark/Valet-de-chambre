@@ -104,6 +104,23 @@ Collection remain the composition routes. At1440x900,1366x768 and1280x720,
 regressions check actual rectangles, clipping and attempted scrolling in
 Collection and Look for both hems. Narrow reading remains natively scrollable.
 
+Containment also needs a width budget. At768px the three-column Look layout
+left score buttons only44px wide after adding the heart. The tablet rule now
+reserves300px for the middle photo/caption column while allowing the side
+columns to shrink. The701/768/1050px regression measures actual button text,
+targets, edges and alignment; it does not hide labels or reduce type to pass.
+Selection boards remain a different layout: their scene has natural height
+and max-content rows rather than inheriting the photograph's remaining-height
+rule. Otherwise a long board can cross its caption despite a contained image.
+Source S164 records the actual failed census and subsequent qualification.
+
+Keyboard readiness has its own boundary. A rating save can still own an open
+modal while IndexedDB completes; the rest of the page remains inert then.
+The heart regression waits for dialog closure, the new rating and returned
+focus before moving focus and pressing Space or Enter. A visible heart alone
+does not prove keyboard input can reach it. This fixes the test's ordering,
+not an invented runtime persistence defect.
+
 Personal badges keep numeric values and accessible labels while adding five
 distinct colour treatments. Their palette is a conservative implementation:
 the owner's recalled earlier mapping could not be recovered. Bounded contrast

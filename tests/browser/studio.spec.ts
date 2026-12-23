@@ -246,7 +246,11 @@ test(`Styles offers reviewed colour directions and preserves unendorsed historic
     const layeredFamily = await openStyle(page, 'grunge');
     await click(page, layeredFamily.getByRole('button', { name: 'Charcoal', exact: true }));
     await expect(layeredFamily).toHaveCount(1);
-    await expect(layeredFamily.locator('.style-card')).toHaveCount(2);
+    const layeredVariants = fashionDirections.find(style => style.id === 'grunge')!.variants;
+    await expect(layeredFamily.locator('.style-card')).toHaveCount(layeredVariants.length);
+    for (const variant of layeredVariants) {
+      await expect(layeredFamily.locator(`[data-style="${variant.id}"]`)).toHaveCount(1);
+    }
     await expect(layeredFamily.getByRole('heading', { name: 'Clothing options', exact: true })).toHaveCount(1);
     await expect(page.getByRole('heading', { name: 'Relaxed layered denim', exact: true })).toHaveCount(0);
     await expect(page.locator('[data-style=grunge],[data-style=skater]')).toHaveCount(2);
@@ -776,12 +780,16 @@ test('cover foreground protects the head and bow tie while revealing the L besid
   }
 });
 
+const collectionBatches = Array.from({ length: Math.ceil(wardrobe.length / 24) }, (_, index) =>
+  wardrobe.slice(index * 24, (index + 1) * 24).map(garment => garment.id));
+
 for (const [index, viewport] of [
     { width: 1440, height: 1100 }, { width: 2560, height: 1350 },
     { width: 1024, height: 768 }, { width: 390, height: 844 },
     { width: 320, height: 640 }, { width: 844, height: 390 },
   ].entries()) {
-  test(`collection scrolls through every garment with complete aligned labels and uniform 3:4 showcases at ${viewport.width}x${viewport.height}`, async ({ page }) => {
+  for (const [batch, garmentIds] of collectionBatches.entries()) {
+  test(`collection scrolls through every garment with complete aligned labels and uniform 3:4 showcases at ${viewport.width}x${viewport.height} batch ${batch + 1}/${collectionBatches.length}`, async ({ page }) => {
     await page.setViewportSize(viewport);
     await page.goto('./'); await enter(page);
     await page.locator('button[data-panel=wardrobe]').click();
@@ -792,8 +800,12 @@ for (const [index, viewport] of [
     const seen = new Set<string>();
     await expect(page.locator('#inventory-pages')).toHaveCount(0);
     await expect(page.locator('.garment-card')).toHaveCount(wardrobeCounts.garments);
-    let dimensions: { width: number; height: number } | undefined;
-    for (const garment of await page.locator('.garment-card').all()) {
+    const dimensions = await page.locator('.garment-card .garment-art').first().evaluate(art => {
+      const { width, height } = art.getBoundingClientRect();
+      return { width, height };
+    });
+    for (const id of garmentIds) {
+      const garment = page.locator(`.garment-card[data-garment="${id}"]`);
       await garment.scrollIntoViewIfNeeded();
       const cards = await garment.evaluate(card => {
         const art = card.querySelector('.garment-art')!, label = card.querySelector('strong')!;
@@ -807,7 +819,6 @@ for (const [index, viewport] of [
             && text.bottom <= card.getBoundingClientRect().bottom + 1 };
       });
       for (const card of [cards]) {
-        dimensions ??= card;
         seen.add(card.id);
         expect(card.width).toBeGreaterThan(45);
         expect(card.width / card.height).toBeCloseTo(3 / 4, 2);
@@ -819,7 +830,7 @@ for (const [index, viewport] of [
       }
       await bounds(page);
     }
-    expect(seen.size).toBe(wardrobeCounts.garments);
+    expect([...seen]).toEqual(garmentIds);
     expect(await page.locator('#garments').evaluate(node => node.scrollTop)).toBeGreaterThan(0);
     expect(await page.locator('.filters button').first().evaluate(node =>
       Number.parseFloat(getComputedStyle(node).fontSize))).toBe(12);
@@ -828,6 +839,7 @@ for (const [index, viewport] of [
     expect((await page.locator('.filters button').first().boundingBox())!.height).toBeGreaterThanOrEqual(44);
     expect((await page.locator('.wardrobe .search').boundingBox())!.height).toBeGreaterThanOrEqual(48);
   });
+  }
 
   test(`collection preserves native wheel, keyboard selection and focus without moving the page at ${viewport.width}x${viewport.height}`, async ({ page }) => {
     await page.setViewportSize(viewport);

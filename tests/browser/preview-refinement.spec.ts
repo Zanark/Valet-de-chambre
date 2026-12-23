@@ -5,6 +5,28 @@ import { bounds, click, enter, openStyle, setTheme } from './viewport-helpers';
 
 const reviewDirectory = join('.local', 'preview-review');
 
+test('tablet preview keeps both readable scores beside the Saved heart', async ({ page }) => {
+  for (const width of [701, 768, 1050]) {
+    await page.setViewportSize({ width, height: 1024 });
+    await page.goto('./'); await enter(page);
+    await page.locator('.panel-tabs [data-panel=preview]').click();
+    const buttons = await page.locator('.outfit-caption :is(.fashion-score,.personal-rating,#save-look)').evaluateAll(elements =>
+      elements.map(element => {
+        const box = element.getBoundingClientRect();
+        return { width: box.width, left: box.left, right: box.right, top: box.top,
+          scrollWidth: element.scrollWidth, clientWidth: element.clientWidth };
+      }));
+    expect(buttons).toHaveLength(3);
+    for (const button of buttons) {
+      expect(button.width).toBeGreaterThanOrEqual(44);
+      expect(button.left).toBeGreaterThanOrEqual(0);
+      expect(button.right).toBeLessThanOrEqual(width);
+      expect(button.scrollWidth).toBeLessThanOrEqual(button.clientWidth + 2);
+      expect(Math.abs(button.top - buttons[0].top)).toBeLessThan(1);
+    }
+  }
+});
+
 async function spiderMan(page: Page): Promise<void> {
   const family = await openStyle(page, 'cosplay');
   await click(page, family.locator('[data-style=spider-man]'));
@@ -86,8 +108,11 @@ test('outline heart toggles exact Saved variants with keyboard and reload withou
   await click(page, rating);
   await page.locator('#personal-rating-dialog input[value="4"]').check();
   await page.getByRole('button', { name: 'Save my rating', exact: true }).click();
+  await expect(page.locator('#personal-rating-dialog')).not.toBeVisible();
+  await expect(rating).toContainText('4/5');
+  await expect(rating).toBeFocused();
   await expect(heart).toHaveAccessibleName('Save outfit');
-  await heart.focus(); await page.keyboard.press('Space');
+  await heart.focus(); await expect(heart).toBeFocused(); await page.keyboard.press('Space');
   await expect(heart).toHaveAttribute('aria-pressed', 'true');
   await expect(heart).toHaveText('Saved');
   expect(await heart.locator('svg').evaluate(node => getComputedStyle(node).fill)).not.toBe('none');
@@ -102,7 +127,7 @@ test('outline heart toggles exact Saved variants with keyboard and reload withou
   await page.locator('#combine-cosplay-hem').selectOption('untucked');
   await expect(rating).toContainText('4/5');
   await expect(heart).toHaveAccessibleName('Remove outfit from Saved');
-  await heart.focus(); await page.keyboard.press('Enter');
+  await heart.focus(); await expect(heart).toBeFocused(); await page.keyboard.press('Enter');
   await expect(heart).toHaveAttribute('aria-pressed', 'false');
   expect(await heart.locator('svg').evaluate(node => getComputedStyle(node).fill)).toBe('none');
   await page.reload(); await enter(page);

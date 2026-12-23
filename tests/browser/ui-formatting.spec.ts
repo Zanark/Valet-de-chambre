@@ -71,7 +71,10 @@ async function inspect(page: Page, surface: string): Promise<Census> {
           const top = Math.round(child.getBoundingClientRect().top);
           rows.set(top, (rows.get(top) ?? 0) + 1);
         });
-        if (new Set(rows.values()).size > 1) issues.add('Uneven wardrobe navigation rows');
+        const counts = [...rows.values()];
+        const full = counts.length === 1 && counts[0] === 5;
+        const compact = counts.length === 2 && counts[0] === 3 && counts[1] === 2;
+        if (!full && !compact) issues.add('Unexpected five-tab navigation rows');
       }
       for (let i = 0; i < children.length; i++) for (let j = i + 1; j < children.length; j++) {
         const a = children[i].getBoundingClientRect(), b = children[j].getBoundingClientRect();

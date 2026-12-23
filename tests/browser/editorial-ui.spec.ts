@@ -613,16 +613,18 @@ test('clean galleries open lettered covers with an independent, keyboard-interac
         return { left: rect.left, right: rect.right, top: rect.top, bottom: rect.bottom, width: rect.width, height: rect.height };
       };
       return { photo: box('#look-scene'), bar: box('.outfit-caption'), score: box('.fashion-score'),
-        caption: box('.cover-caption'), rating: box('.personal-rating') };
+        caption: box('.cover-caption'), rating: box('.personal-rating'), heart: box('#save-look') };
     });
     expect(geometry.photo.width / geometry.photo.height).toBeCloseTo(3 / 4, 2);
     expect(geometry.bar.top).toBeGreaterThanOrEqual(geometry.photo.bottom);
     expect(geometry.caption.bottom).toBeLessThanOrEqual(geometry.score.top);
     expect(geometry.caption.bottom).toBeLessThanOrEqual(geometry.rating.top);
     expect(geometry.score.right).toBeLessThan(geometry.rating.left);
+    expect(geometry.rating.right).toBeLessThan(geometry.heart.left);
     expect(geometry.score.width).toBeCloseTo(geometry.rating.width, 0);
     expect(geometry.caption.left).toBeCloseTo(geometry.score.left, 0);
-    expect(geometry.caption.right).toBeCloseTo(geometry.rating.right, 0);
+    expect(geometry.caption.right).toBeCloseTo(geometry.heart.right, 0);
+    expect(geometry.heart.top).toBeCloseTo(geometry.rating.top, 0);
     for (const [selector, dialog] of [['.fashion-score', '#fashion-dialog'], ['.personal-rating', '#personal-rating-dialog']]) {
       const button = page.locator(`#look-rating ${selector}`);
       await button.scrollIntoViewIfNeeded(); await button.focus(); await page.keyboard.press('Enter');

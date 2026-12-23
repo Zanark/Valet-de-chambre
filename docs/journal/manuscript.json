@@ -3,12 +3,17 @@
   "title": "A wardrobe, not a shopping list",
   "subtitle": "From a fitting room to a single-screen wardrobe",
   "author": "Valet de chambre development notebook",
-  "edition": "v145-a-heart-with-room-to-breathe",
+  "edition": "v146-the-last-few-pixels",
   "audience": "private-local",
   "displayOffset": "+05:30",
-  "cutoff": "2026-12-23T04:51:57.9586085+05:30",
-  "scopeNote": "The newest scene completes local compact-preview/Saved-heart integration, including actual sizing causes, failed pagination/ignored-directory attempts, merged qualification and unchanged-server readback. The prior scene preserves the actual hosted failure. Local results are not public delivery or recovered palette approval. Preserve predecessor scenes without reopening routine garment documentation or renewing frozen editions. Scene timestamps are actual recording checkpoints, not inferred request instants.",
+  "cutoff": "2026-12-23T05:57:04.1116478+05:30",
+  "scopeNote": "The newest scene follows the exact failed preview release through board/focus/census repairs, a real tablet-width failure, final combined qualification and protected unchanged-server delivery. Public release remains pending. Preserve predecessor scenes, original failures, palette uncertainty, paused pose audits and historical frozen editions; routine garment documentation stays deferred. Scene timestamps are actual recording checkpoints, not inferred request instants.",
   "sources": [
+    {
+      "id": "the-last-few-pixels",
+      "path": "TODO/112_COMPACT_PREVIEW_AND_SAVED_HEART.todo",
+      "description": "Exact failed Website51197709779; natural-board/focus/census repairs; retained29-pass/one-tablet-failure/three-unrun invocation; final merged build163 domains,14 official onboarding/34 affected Edge passes, protected59-file promotion and five unchanged5180 journeys through05:57:04.1116478IST."
+    },
     {
       "id": "a-heart-with-room-to-breathe",
       "path": "TODO/112_COMPACT_PREVIEW_AND_SAVED_HEART.todo",
@@ -246,6 +251,14 @@
     {"id": "layered", "path": "docs/LAYERED-COLLECTION.md", "description": "Three owned textured tops, layered styling, actual source/mask attempts, capacity fixes, future casting and bounded qualification."}
   ],
   "coverage": [
+    {
+      "sourceId": "the-last-few-pixels",
+      "locator": "Failed hosted release to final merged local qualification",
+      "entryIds": [
+        "vdc-the-last-few-pixels"
+      ],
+      "note": "Include real board and tablet defects, obsolete navigation/count fixtures, exhaustive batching and delayed-IDB modal readiness. Distinguish34-case local green and actual5180 delivery from still-pending hosted/public results. Do not renew frozen PDFs or routine garment documentation."
+    },
     {
       "sourceId": "a-heart-with-room-to-breathe",
       "locator": "Local qualification and promotion milestone",
@@ -559,6 +572,33 @@
     {"sourceId": "layered", "locator": "What changed; images and actual attempts; state and capacity; qualification; publication", "entryIds": ["vdc-layered-live", "vdc-layered-collection"], "note": "Include unknown new sizes, inner/outer ownership distinction, four actual generation calls, lost brown sleeves, dark chroma holes, corrected fixtures, enlarged private capacities, new model preference, local qualification and later exact-source publication. Preserve the earlier entry's uncertainty and distinguish owner acceptance."}
   ],
   "entries": [
+    {
+      "id": "vdc-the-last-few-pixels",
+      "when": "2026-12-23T05:57:04.1116478+05:30",
+      "heading": "The last few pixels",
+      "paragraphs": [
+        "The first preview release did not make it through the night unchanged. Six hosted browser shards failed and deployment stopped, leaving the earlier public wardrobe intact. Some failures were old descriptions of a changed interface: a score-row measurement stopped before the new heart, a style count forgot Pleats, and navigation still expected equally populated rows even though the owner had asked for five tabs. Those checks now follow the complete controls and exact advertised choices. The growing wardrobe also outgrew one thirty-second all-garment tour; smaller exhaustive groups keep every garment, every viewport and the same per-case deadline.",
+        "There were real layout defects too. The new photograph-height rule had reached garment boards, which need their natural height instead of a photograph's remaining space. Restoring that separation clears the board spill. The next formatting run reaches29 passes before a tablet exposes two labels squeezed into44-pixel buttons. The repaired tablet layout reserves enough middle-column width for the picture and scores, rather than hiding words or making them smaller. A new check covers both tablet boundaries and the failing768-pixel width.",
+        "The keyboard heart was a different sort of waiting. A deliberately delayed IndexedDB save reproduces the failure while the rating dialog still owns focus and makes the page behind it inert. The regression now waits for the real dialog closure, completed rating and returned focus before using Space or Enter on the heart. That is a test-ordering correction, not a claim that the application had been losing saved outfits.",
+        "Both carpenter constructions join the same isolated candidate without replacing its repairs. The final official garment lane passes build,163 domain checks and fourteen Edge cases. Thirty-four affected browser cases then pass together, including all seven full-formatting sizes. Guarded promotion moves fifty-nine intended paths and preserves1,492 others. Five journeys on the unchanged live preview cover the new garments, exports, tablet labels, short-laptop picture and keyboard heart; actual Collection and Look captures retain the full model and controls. The next promise is still the hosted release. A local green result, even this broad one, has not yet changed the public site, and the old document renderers have not produced new PDFs."
+      ],
+      "evidence": [
+        {
+          "sourceId": "the-last-few-pixels",
+          "locator": "Workstream112; actual final merged qualification/promotion recording checkpoint05:57:04.1116478IST"
+        }
+      ],
+      "capabilities": [
+        {
+          "state": "verified",
+          "text": "Merged garment integration and natural-board/tablet/keyboard preview repairs pass their recorded local gates and five actual unchanged-server browser journeys."
+        },
+        {
+          "state": "limited",
+          "text": "Replacement hosted/public delivery, owner palette/appearance acceptance and refreshed frozen document editions remain separate; pose uniqueness remains paused."
+        }
+      ]
+    },
     {
       "id": "vdc-a-heart-with-room-to-breathe",
       "when": "2026-12-23T04:51:57.9586085+05:30",

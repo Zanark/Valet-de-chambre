@@ -46,11 +46,11 @@
 .selection-board .outfit-board{background:transparent;color:var(--ink);padding:0;gap:16px}
 .selection-board .board-piece>strong{font-size:12px;line-height:1.5}
 .selection-board-note{font:400 11px/1.6 var(--font-body)}
-.outfit-desk[data-mode=selection] .cover-sheet{justify-content:flex-start}
+.outfit-desk[data-mode=selection] .cover-sheet{justify-content:flex-start;grid-template-rows:max-content max-content;align-content:start}
 .outfit-desk[data-mode=selection] .cover-sheet>.studio-scene,
 .outfit-desk[data-mode=selection] .cover-sheet>.outfit-caption,
 .outfit-desk[data-mode=selection] .cover-sheet>.look-bottom{width:min(100%,760px)}
-.outfit-desk[data-mode=selection] .cover-sheet>.studio-scene{aspect-ratio:auto;align-self:start;background:transparent;box-shadow:none}
+.outfit-desk[data-mode=selection] .cover-sheet>.studio-scene{height:auto;max-height:none;aspect-ratio:auto;align-self:start;background:transparent;box-shadow:none}
 .outfit-desk[data-mode=selection] .studio-backdrop,
 .outfit-desk[data-mode=selection] .studio-shadow{display:none}
 .outfit-desk[data-mode=selection] .combination-empty{position:static;overflow:visible;padding:20px;background:var(--glass-card);border:1px solid var(--glass-edge);border-radius:8px}

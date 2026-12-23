@@ -5,7 +5,18 @@ It preserves the actual brief, attempts, failures, decisions and limits as a
 readable project story for later video-script research.
 
 Canonical editable input: [manuscript.json](manuscript.json).
-The current source is **v138-a-name-was-wider-than-its-card**, with158 scenes.
+The latest feature publication slice is **v146-the-last-few-pixels**,
+with165 selected scenes. The new scene follows exacte57451d's failed hosted
+release through natural-board, asynchronous keyboard-readiness and tablet-width
+repairs. Its final combined candidate passes163 domains,14 onboarding and34
+affected Edge cases, then five actual unchanged-listener journeys. Earlier
+failed attempts and the missing historical palette remain in the story.
+Replacement hosted/public delivery is pending, not inferred from local green.
+A fresh private edition attempt rejects the actual seven-fractional-digit
+timestamp under the installed renderer's current contract. No renewed PDF or
+review is claimed; existing frozen editions remain unchanged.
+
+The preceding source is **v138-a-name-was-wider-than-its-card**, with158 scenes.
 The first Cosplay release stops after221 browser passes when two long garment
 names overflow the narrowest Collection cards. The first focused check measures
 a hidden panel; the corrected original-artifact reproduction finds84px of text
