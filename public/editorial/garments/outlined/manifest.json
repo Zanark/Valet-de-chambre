@@ -681,10 +681,35 @@
       "sha256": "abf4a6937f91d7e079c6b1e31b86a3bda42d8544369d6d20348d24a049ccd65e",
       "source": "../transparent/olive-green-carpenter-jeans.webp",
       "sourceSHA256": "015f680603e467bf7de6d2daa3db15df15f8d66936ada01cd84735308ffcde4a"
+    },
+    {
+      "id": "konoha-leaf-long-sleeve",
+      "path": "konoha-leaf-long-sleeve.webp",
+      "width": 600,
+      "height": 800,
+      "sha256": "d81953d65f7f3340df80b5eb6324d7c66a04b25c1ab0a7dd284f696f7217b131",
+      "source": "../transparent/konoha-leaf-long-sleeve.webp",
+      "sourceSHA256": "59a012f4c91a6d24ede2e2c3339c4fdaa04547deab74b8efdfb4f629cda52874"
+    },
+    {
+      "id": "ben-10-alien-force-jacket",
+      "path": "ben-10-alien-force-jacket.webp",
+      "width": 600,
+      "height": 800,
+      "sha256": "300eb3329f312ff092d783254b459142415cbe30e24b3be165c5c1ae544fde9d",
+      "source": "../transparent/ben-10-alien-force-jacket.webp",
+      "sourceSHA256": "48e7bbfc4492fe20cabd6d3c2782c3248344caceddbd5f1e21ee30f5cd9ea315"
     }
   ],
   "review": {
     "date": "2026-12-20",
     "scope": "All16 complete output garments inspected against dark background; full sand output reviewed on light and dark backgrounds after owner rejected first white-contour candidate. Round-contour regularisation removes stepped extraction bumps; soft whole-object shadow adds separation. All6 supplied sand references inspected. Agent review, not owner acceptance."
-  }
+  },
+  "additions": [
+    {
+      "id": "ben-10-alien-force-jacket",
+      "reviewed": "2026-12-23",
+      "scope": "Agent inspection of actual generated master and three raster editions: green jacket, black stand collar/zipper, wearer-left white stripe/10 applique, two wearer-right forearm bands, full cuffs/hem, no person. Unknown sizing/fibre/fit; not human acceptance."
+    }
+  ]
 }

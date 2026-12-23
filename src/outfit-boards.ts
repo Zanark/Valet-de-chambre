@@ -88,10 +88,12 @@ export class OutfitBoards {
 
   refresh(): void {
     const value = (id: string) => this.root.querySelector<HTMLSelectElement>(`#${id}`)!.value;
-    const variants = this.recipes.filter(recipe => (!value('board-garment') || recipe.garmentIds.includes(value('board-garment')))
-      && (!value('board-mode') || (value('board-mode') === 'cosplay' ? Boolean(recipe.cosplayId) : recipe.mode === value('board-mode')))
-      && (!value('board-hem') || (recipe.hem ?? 'layered') === value('board-hem'))
-      && (!value('board-editorial') || recipe.imageStatus === value('board-editorial')));
+    const garment = value('board-garment'), mode = value('board-mode');
+    const hem = value('board-hem'), editorial = value('board-editorial');
+    const variants = this.recipes.filter(recipe => (!garment || recipe.garmentIds.includes(garment))
+      && (!mode || (mode === 'cosplay' ? Boolean(recipe.cosplayId) : recipe.mode === mode))
+      && (!hem || (recipe.hem ?? 'layered') === hem)
+      && (!editorial || recipe.imageStatus === editorial));
     const grouped = new Map<string, OutfitBoardRecipe>();
     for (const recipe of variants) {
       const key = recipe.garmentIds.join('--');

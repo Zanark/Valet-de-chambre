@@ -12,11 +12,15 @@ const toolsGrep = `(?:^|\\s)${toolsTitle}(?:\\s@|$)`;
 export function options(args) {
   const { values } = parseArgs({
     args,
-    options: { garment: { type: 'string', multiple: true }, full: { type: 'boolean', default: false } },
+    options: { garment: { type: 'string', multiple: true }, full: { type: 'boolean', default: false },
+      'domain-workers': { type: 'string' } },
   });
   if (!values.garment?.length || values.garment.some(id => !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id)) ||
       new Set(values.garment).size !== values.garment.length) {
     throw new Error('Use npm run onboarding:check -- --garment <stable-id> [--garment <stable-id> ...] [--full]; IDs must be unique.');
+  }
+  if (values['domain-workers'] !== undefined && !['1', '2'].includes(values['domain-workers'])) {
+    throw new Error('--domain-workers must be 1 or 2; only domain-test concurrency changes.');
   }
   return values;
 }
@@ -72,6 +76,7 @@ export function createReceipt(settings, inputSha256, startedAt = new Date().toIS
     localIntegrationPassed: false, fullSuitePassed: false,
     deliveryVerified: false, sourcePublished: false, deploymentTriggered: false, publicSiteVerified: false,
     node: process.version, browser: process.env.CI ? 'chromium' : 'msedge',
+    domainWorkers: settings['domain-workers'] ? Number(settings['domain-workers']) : null,
     inputSha256, stages: plan(settings).map(stage => ({ ...stage, status: 'not-run' })),
   };
 }
@@ -149,7 +154,8 @@ function main(args) {
       const args = [process.env.npm_execpath, ...(stage.npm ?? browserArgs(stage, run))];
       const result = spawnSync(process.execPath, args, {
         cwd: root, stdio: 'inherit',
-        env: { ...env, PLAYWRIGHT_JSON_OUTPUT_FILE: report },
+        env: { ...env, PLAYWRIGHT_JSON_OUTPUT_FILE: report,
+          ...(stage.name === 'domain' ? { VALET_DOMAIN_WORKERS: settings['domain-workers'] ?? '2' } : {}) },
       });
       stage.exitCode = result.status;
       if (result.error) throw result.error;

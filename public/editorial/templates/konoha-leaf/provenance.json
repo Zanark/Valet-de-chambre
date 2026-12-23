@@ -1,0 +1,426 @@
+{
+  "schemaVersion": 1,
+  "scope": "Nine reusable style/hem templates, zero new exact-outfit editorials.",
+  "templates": [
+    {
+      "key": "konoha-leaf-tucked-jeans",
+      "sourceKey": "full-tucked-jeans",
+      "sourcePhoto": "editorial/combinations/sources/long--smooth--blue-jeans.webp",
+      "sourceSHA256": "3b329f05f6aa809faa4b88ea7118140f83e39d7d12710a3fc0fdfee566b085bb",
+      "generatedOriginalSHA256": "ecfdd2cf85e2a05ee715f8935f50e3c4ab1817fc8c47f4f5912c5f14067732d5",
+      "generatedNativeSize": [
+        1086,
+        1448
+      ],
+      "publicPhoto": "editorial/templates/konoha-leaf/konoha-leaf-tucked-jeans.webp",
+      "publicSHA256": "4a1b72731e2130d2b05c24c60cb9545a4fbf511ac6124d81900ca8182a02ffd6",
+      "dimensions": [
+        600,
+        800
+      ],
+      "topCompositeMask": "editorial/combinations/sources/long--smooth--blue-jeans-cloth.png",
+      "topCompositeMaskSHA256": "c5a85b601b9e5759a0a67c9266a0ebb53820cf1b08351825bd99836e2c6bc51b",
+      "retainedMasks": {
+        "bottom": {
+          "path": "editorial/template-masks/full-tucked-jeans-bottom.png",
+          "sha256": "a622633478288130cc390cf2d18982cc87f69a0c0396e60bc4aa518bca2b6458"
+        }
+      },
+      "topMaskPixels": 37972,
+      "outsideMaskPixels": 442028,
+      "changedPixelsOutsideTopMask": 0,
+      "sourceOutsideRGBSHA256": "90706791b6e1302e3b2a75b7dfd53fd752c23b301f9c6775ed25ee273f3a4f0e",
+      "outputOutsideRGBSHA256": "90706791b6e1302e3b2a75b7dfd53fd752c23b301f9c6775ed25ee273f3a4f0e",
+      "method": "Reference-conditioned native image-tool top edit; full-frame aspect-compatible Lanczos downsample to existing source dimensions; exact existing top-mask alpha composite onto original decoded RGB; lossless WebP. Generated face/background/trousers are discarded, not used.",
+      "limits": "Reused existing fictional adult Indian male style/hem photograph, not a new dedicated outfit editorial. Reference-conditioned Konoha Leaf top edit composited only through the existing top mask; all pixels outside that mask are byte-identical to the decoded historical source. Fixed forest-green sleeves/collar/cuffs, taupe yoke/sides, rounded cream front insert, curved contrast stitching and small dark leaf embroidery are not runtime recolourable. Garment colour/panel placement/emblem are photographic approximations; retained original base cut, sleeve length, texture, pose and fit do not reproduce the owned dropped-shoulder top's exact geometry, fibre or sizing. Bottom masks remain active; no fixedPhotograph exception. No new pose or pose-uniqueness verification; that review remains owner-paused.",
+      "strongTopMaskOverlapWithOriginalRuntimeMaskPixels": {
+        "bottom": 0
+      },
+      "sourceOutsideRGBASHA256": "6afdd22bda34f1d3cee77c99bcf187bf615665088272275366e090739c33b08f",
+      "outputOutsideRGBASHA256": "6afdd22bda34f1d3cee77c99bcf187bf615665088272275366e090739c33b08f",
+      "changedPixelsOutsideTopMaskRGBA": 0,
+      "sourceAlphaSHA256": "fd3df91fd84ccf152312658b574cb0215e3bca334105a24ecc48f7f4f0a92261",
+      "outputAlphaSHA256": "fd3df91fd84ccf152312658b574cb0215e3bca334105a24ecc48f7f4f0a92261",
+      "allSourceAlphaValuesUnchanged": true
+    },
+    {
+      "key": "konoha-leaf-untucked-jeans",
+      "sourceKey": "full-untucked-jeans",
+      "sourcePhoto": "editorial/combinations/sources/untucked--smooth--blue-jeans.webp",
+      "sourceSHA256": "ae51de4c04fadb91cde7003f57339136ff6e84f8318aad05f3a91516c41fcf19",
+      "generatedOriginalSHA256": "2b66a77c15edb9d2d95801c48bc75588b668d179f1fb3b55335c41f3c728f260",
+      "generatedNativeSize": [
+        1086,
+        1448
+      ],
+      "publicPhoto": "editorial/templates/konoha-leaf/konoha-leaf-untucked-jeans.webp",
+      "publicSHA256": "c7ab06d94e7eeafa696a2587ff1a5c8aaac82b75312501b8ddfca9e82ebdc874",
+      "dimensions": [
+        600,
+        800
+      ],
+      "topCompositeMask": "editorial/combinations/sources/untucked--smooth--blue-jeans-cloth.png",
+      "topCompositeMaskSHA256": "38d416bca54d336a43a4476bf3de989ef194422692b9cb8c6dbba85778cc93a2",
+      "retainedMasks": {
+        "bottom": {
+          "path": "editorial/template-masks/full-untucked-jeans-bottom.png",
+          "sha256": "84909f04ce38d20910b6b777318ba0b544895d250071c2093e4e3d025fba3e60"
+        }
+      },
+      "topMaskPixels": 47998,
+      "outsideMaskPixels": 432002,
+      "changedPixelsOutsideTopMask": 0,
+      "sourceOutsideRGBSHA256": "66201b036cd1f76d6d045957df742588f34e877e7a170878326f06fef01ca402",
+      "outputOutsideRGBSHA256": "66201b036cd1f76d6d045957df742588f34e877e7a170878326f06fef01ca402",
+      "method": "Reference-conditioned native image-tool top edit; full-frame aspect-compatible Lanczos downsample to existing source dimensions; exact existing top-mask composite, retaining original same-frame RGBA alpha unchanged. Lossless exact WebP. Generated face/background/trousers discarded. Initial RGB-only derivative superseded because it incorrectly discarded original alpha.",
+      "limits": "Reused existing fictional adult Indian male style/hem photograph, not a new dedicated outfit editorial. Reference-conditioned Konoha Leaf top edit composited only through the existing top mask; all pixels outside that mask are byte-identical to the decoded historical source. Fixed forest-green sleeves/collar/cuffs, taupe yoke/sides, rounded cream front insert, curved contrast stitching and small dark leaf embroidery are not runtime recolourable. Garment colour/panel placement/emblem are photographic approximations; retained original base cut, sleeve length, texture, pose and fit do not reproduce the owned dropped-shoulder top's exact geometry, fibre or sizing. Bottom masks remain active; no fixedPhotograph exception. No new pose or pose-uniqueness verification; that review remains owner-paused. The original same-frame transparent photographic cutout and its exact alpha channel are retained. Invisible RGB values under fully transparent pixels are not scene content; no new background was generated.",
+      "strongTopMaskOverlapWithOriginalRuntimeMaskPixels": {
+        "bottom": 0
+      },
+      "sourceOutsideRGBASHA256": "64aa257e3f990c7011868d3a1392fa9e953e0cfb6e44a51d59ba0d604f4ea1d3",
+      "outputOutsideRGBASHA256": "64aa257e3f990c7011868d3a1392fa9e953e0cfb6e44a51d59ba0d604f4ea1d3",
+      "changedPixelsOutsideTopMaskRGBA": 0,
+      "sourceAlphaSHA256": "0f1260d9756b8c77543690d4df54d29d24dff03c4e07f26878c7e9f2fb3ef71f",
+      "outputAlphaSHA256": "0f1260d9756b8c77543690d4df54d29d24dff03c4e07f26878c7e9f2fb3ef71f",
+      "allSourceAlphaValuesUnchanged": true
+    },
+    {
+      "key": "konoha-leaf-tucked-cargo",
+      "sourceKey": "full-tucked-cargo",
+      "sourcePhoto": "editorial/combinations/sources/long--smooth--black-cargos.webp",
+      "sourceSHA256": "822830eb5376f5632a49ceeeacfaa137d4e7c127417981c88534a9333d8d9c98",
+      "generatedOriginalSHA256": "97684a6640ca9beb030e711051eca8bc1dcea42243bec6648f786c2d09ff6aff",
+      "generatedNativeSize": [
+        1086,
+        1448
+      ],
+      "publicPhoto": "editorial/templates/konoha-leaf/konoha-leaf-tucked-cargo.webp",
+      "publicSHA256": "78ec2c017486008d7528b46c11ffba21d024049987b2abff6e766ec00d32a3c6",
+      "dimensions": [
+        600,
+        800
+      ],
+      "topCompositeMask": "editorial/combinations/sources/long--smooth--black-cargos-cloth.png",
+      "topCompositeMaskSHA256": "7e424b71d8010a5e5ca8c835e51f7c9fd6835afa2679473815d202f8ffd98f03",
+      "retainedMasks": {
+        "bottom": {
+          "path": "editorial/template-masks/full-tucked-cargo-bottom.png",
+          "sha256": "4e32b7f106de68713d24eeaff4b04cbadcaf206cddabb2b6149fcc2aaf4b3fe9"
+        }
+      },
+      "topMaskPixels": 34420,
+      "outsideMaskPixels": 445580,
+      "changedPixelsOutsideTopMask": 0,
+      "sourceOutsideRGBSHA256": "b7e517e7f0e97147adf9ce544edf752a8b099ef5a86a050e197b2292964faf03",
+      "outputOutsideRGBSHA256": "b7e517e7f0e97147adf9ce544edf752a8b099ef5a86a050e197b2292964faf03",
+      "method": "Reference-conditioned native image-tool top edit; full-frame aspect-compatible Lanczos downsample to existing source dimensions; exact existing top-mask alpha composite onto original decoded RGB; lossless WebP. Generated face/background/trousers are discarded, not used.",
+      "limits": "Reused existing fictional adult Indian male style/hem photograph, not a new dedicated outfit editorial. Reference-conditioned Konoha Leaf top edit composited only through the existing top mask; all pixels outside that mask are byte-identical to the decoded historical source. Fixed forest-green sleeves/collar/cuffs, taupe yoke/sides, rounded cream front insert, curved contrast stitching and small dark leaf embroidery are not runtime recolourable. Garment colour/panel placement/emblem are photographic approximations; retained original base cut, sleeve length, texture, pose and fit do not reproduce the owned dropped-shoulder top's exact geometry, fibre or sizing. Bottom masks remain active; no fixedPhotograph exception. No new pose or pose-uniqueness verification; that review remains owner-paused.",
+      "strongTopMaskOverlapWithOriginalRuntimeMaskPixels": {
+        "bottom": 0
+      },
+      "sourceOutsideRGBASHA256": "7142566241ba2c922a1a73575e05ea8821b27f70a88799ea29b9908600b36529",
+      "outputOutsideRGBASHA256": "7142566241ba2c922a1a73575e05ea8821b27f70a88799ea29b9908600b36529",
+      "changedPixelsOutsideTopMaskRGBA": 0,
+      "sourceAlphaSHA256": "fd3df91fd84ccf152312658b574cb0215e3bca334105a24ecc48f7f4f0a92261",
+      "outputAlphaSHA256": "fd3df91fd84ccf152312658b574cb0215e3bca334105a24ecc48f7f4f0a92261",
+      "allSourceAlphaValuesUnchanged": true
+    },
+    {
+      "key": "konoha-leaf-untucked-cargo",
+      "sourceKey": "full-untucked-cargo",
+      "sourcePhoto": "editorial/combinations/sources/untucked--smooth--black-cargos.webp",
+      "sourceSHA256": "474546a61a201e328143d58efdcf425a01076befea8b4711ee2284e2e22f0845",
+      "generatedOriginalSHA256": "cf386f8ce57ea134981c38df82ab0951c1e73f5f60b70f44c4f50816184cd992",
+      "generatedNativeSize": [
+        1086,
+        1448
+      ],
+      "publicPhoto": "editorial/templates/konoha-leaf/konoha-leaf-untucked-cargo.webp",
+      "publicSHA256": "d3d3969bec5e3731ce1ff651a9d4db283d3e650953bbdcfc0b1732a5c86c155d",
+      "dimensions": [
+        600,
+        800
+      ],
+      "topCompositeMask": "editorial/combinations/sources/untucked--smooth--black-cargos-cloth.png",
+      "topCompositeMaskSHA256": "72cf74f0b460afc13b3306bb2ec4b962888b1e6bd6ace040aab77d88755c3393",
+      "retainedMasks": {
+        "bottom": {
+          "path": "editorial/template-masks/full-untucked-cargo-bottom.png",
+          "sha256": "2cba9692995c6908c08c30cfdc24e4ce49e6bcf4c946cb446293c6f0faebfbca"
+        }
+      },
+      "topMaskPixels": 50063,
+      "outsideMaskPixels": 429937,
+      "changedPixelsOutsideTopMask": 0,
+      "sourceOutsideRGBSHA256": "80c6757b7cd0a95b97e08436806abb0139f1b256c0c0b4349ae786e6a3e1f4f4",
+      "outputOutsideRGBSHA256": "80c6757b7cd0a95b97e08436806abb0139f1b256c0c0b4349ae786e6a3e1f4f4",
+      "method": "Reference-conditioned native image-tool top edit; full-frame aspect-compatible Lanczos downsample to existing source dimensions; exact existing top-mask composite, retaining original same-frame RGBA alpha unchanged. Lossless exact WebP. Generated face/background/trousers discarded. Initial RGB-only derivative superseded because it incorrectly discarded original alpha.",
+      "limits": "Reused existing fictional adult Indian male style/hem photograph, not a new dedicated outfit editorial. Reference-conditioned Konoha Leaf top edit composited only through the existing top mask; all pixels outside that mask are byte-identical to the decoded historical source. Fixed forest-green sleeves/collar/cuffs, taupe yoke/sides, rounded cream front insert, curved contrast stitching and small dark leaf embroidery are not runtime recolourable. Garment colour/panel placement/emblem are photographic approximations; retained original base cut, sleeve length, texture, pose and fit do not reproduce the owned dropped-shoulder top's exact geometry, fibre or sizing. Bottom masks remain active; no fixedPhotograph exception. No new pose or pose-uniqueness verification; that review remains owner-paused. The original same-frame transparent photographic cutout and its exact alpha channel are retained. Invisible RGB values under fully transparent pixels are not scene content; no new background was generated.",
+      "strongTopMaskOverlapWithOriginalRuntimeMaskPixels": {
+        "bottom": 0
+      },
+      "sourceOutsideRGBASHA256": "25f1f14e027d26dce3c07bd4b8a6cbaaddd8943d62d5aa0d630949f2a616e64b",
+      "outputOutsideRGBASHA256": "25f1f14e027d26dce3c07bd4b8a6cbaaddd8943d62d5aa0d630949f2a616e64b",
+      "changedPixelsOutsideTopMaskRGBA": 0,
+      "sourceAlphaSHA256": "5167948ca6da28e8851754048360977e7b55680cc04d1ff4bdd28123165c3281",
+      "outputAlphaSHA256": "5167948ca6da28e8851754048360977e7b55680cc04d1ff4bdd28123165c3281",
+      "allSourceAlphaValuesUnchanged": true
+    },
+    {
+      "key": "konoha-leaf-tucked-pleated",
+      "sourceKey": "pleated-full-tucked",
+      "sourcePhoto": "editorial/templates/pleated-joggers/full-tucked-pintuck-v2.webp",
+      "sourceSHA256": "08ddf6d6c213a1dfbbb59cecb7a00eccaf54009d83f6a5c436520017aedc7306",
+      "generatedOriginalSHA256": "7f6ab756f1f17a3fb9bbd4b5557ccc76acb6dc815c35be64af68e725fca4e9a5",
+      "generatedNativeSize": [
+        1086,
+        1448
+      ],
+      "publicPhoto": "editorial/templates/konoha-leaf/konoha-leaf-tucked-pleated.webp",
+      "publicSHA256": "f5bb58800b05a58c345cd2075b4c4d502e54dd44b7d03e81919b14ef52f07c0e",
+      "dimensions": [
+        600,
+        800
+      ],
+      "topCompositeMask": "editorial/templates/pleated-joggers/full-tucked-top.png",
+      "topCompositeMaskSHA256": "352a96a9d59e8dc6c9c78d4b7fba1c57fa5b0bc5fb3085e14649f96e3ed11ecc",
+      "retainedMasks": {
+        "bottom": {
+          "path": "editorial/templates/pleated-joggers/full-tucked-bottom-pintuck-v2.png",
+          "sha256": "57d031ccb7237f4c2c50f2f5514db981611dd2556e93be1ef79677795d8a2404"
+        }
+      },
+      "topMaskPixels": 34590,
+      "outsideMaskPixels": 445410,
+      "changedPixelsOutsideTopMask": 0,
+      "sourceOutsideRGBSHA256": "218120dc700801c13ea288dfe07f8fcce4ff47703be8dd78df5909bf0cdd4956",
+      "outputOutsideRGBSHA256": "218120dc700801c13ea288dfe07f8fcce4ff47703be8dd78df5909bf0cdd4956",
+      "method": "Reference-conditioned native image-tool top edit; full-frame aspect-compatible Lanczos downsample to existing source dimensions; exact existing top-mask alpha composite onto original decoded RGB; lossless WebP. Generated face/background/trousers are discarded, not used.",
+      "limits": "Reused existing fictional adult Indian male style/hem photograph, not a new dedicated outfit editorial. Reference-conditioned Konoha Leaf top edit composited only through the existing top mask; all pixels outside that mask are byte-identical to the decoded historical source. Fixed forest-green sleeves/collar/cuffs, taupe yoke/sides, rounded cream front insert, curved contrast stitching and small dark leaf embroidery are not runtime recolourable. Garment colour/panel placement/emblem are photographic approximations; retained original base cut, sleeve length, texture, pose and fit do not reproduce the owned dropped-shoulder top's exact geometry, fibre or sizing. Bottom masks remain active; no fixedPhotograph exception. No new pose or pose-uniqueness verification; that review remains owner-paused. Existing repaired raised front pintucks and concealed drawcord remain pixel-identical; heather-like cloth and approximate jogger waist/pocket construction are retained. Original-mask edge limitations remain: thin historical dark garment pixels at some shoulder/hand contours and pale historical crew-neck rim pixels cannot be replaced without editing outside the approved top mask.",
+      "strongTopMaskOverlapWithOriginalRuntimeMaskPixels": {
+        "bottom": 79
+      },
+      "sourceOutsideRGBASHA256": "9c9b5d5d5a4637f4d513b58df2bff0b5a3883dccf959c78403a225ae44cf4967",
+      "outputOutsideRGBASHA256": "9c9b5d5d5a4637f4d513b58df2bff0b5a3883dccf959c78403a225ae44cf4967",
+      "changedPixelsOutsideTopMaskRGBA": 0,
+      "sourceAlphaSHA256": "fd3df91fd84ccf152312658b574cb0215e3bca334105a24ecc48f7f4f0a92261",
+      "outputAlphaSHA256": "fd3df91fd84ccf152312658b574cb0215e3bca334105a24ecc48f7f4f0a92261",
+      "allSourceAlphaValuesUnchanged": true
+    },
+    {
+      "key": "konoha-leaf-untucked-pleated",
+      "sourceKey": "pleated-full-untucked",
+      "sourcePhoto": "editorial/templates/pleated-joggers/full-untucked-pintuck-v2.webp",
+      "sourceSHA256": "dbdf299dd1e39ccaa213ac18eaf99afd408d39296494fbcc5dc9c896f7307199",
+      "generatedOriginalSHA256": "bf338f8fcec2fb3a74d8e74c57b4aac4fafb20b768e58902c5af0c5d2c7c0993",
+      "generatedNativeSize": [
+        1086,
+        1448
+      ],
+      "publicPhoto": "editorial/templates/konoha-leaf/konoha-leaf-untucked-pleated.webp",
+      "publicSHA256": "386105ab1857b32094dbd7b7654fb268f54d0644fe4f0415f5e6bbbbc89f8259",
+      "dimensions": [
+        600,
+        800
+      ],
+      "topCompositeMask": "editorial/templates/pleated-joggers/full-untucked-top.png",
+      "topCompositeMaskSHA256": "d3383dc6666338c2a1c5351ea32a5b8a8b9bb207a73aa242593257d8cea83f5c",
+      "retainedMasks": {
+        "bottom": {
+          "path": "editorial/templates/pleated-joggers/full-untucked-bottom-pintuck-v2.png",
+          "sha256": "f0b41fd26bb9cf9a579d71e91ac00ab05edea6c9b1f0780eb5b9f1933cd4357f"
+        }
+      },
+      "topMaskPixels": 43974,
+      "outsideMaskPixels": 436026,
+      "changedPixelsOutsideTopMask": 0,
+      "sourceOutsideRGBSHA256": "30c31f48cb6e88666201cb478b67031a411c9b4354f512d1a0e0ca9474e6b97e",
+      "outputOutsideRGBSHA256": "30c31f48cb6e88666201cb478b67031a411c9b4354f512d1a0e0ca9474e6b97e",
+      "method": "Reference-conditioned native image-tool top edit; full-frame aspect-compatible Lanczos downsample to existing source dimensions; exact existing top-mask alpha composite onto original decoded RGB; lossless WebP. Generated face/background/trousers are discarded, not used.",
+      "limits": "Reused existing fictional adult Indian male style/hem photograph, not a new dedicated outfit editorial. Reference-conditioned Konoha Leaf top edit composited only through the existing top mask; all pixels outside that mask are byte-identical to the decoded historical source. Fixed forest-green sleeves/collar/cuffs, taupe yoke/sides, rounded cream front insert, curved contrast stitching and small dark leaf embroidery are not runtime recolourable. Garment colour/panel placement/emblem are photographic approximations; retained original base cut, sleeve length, texture, pose and fit do not reproduce the owned dropped-shoulder top's exact geometry, fibre or sizing. Bottom masks remain active; no fixedPhotograph exception. No new pose or pose-uniqueness verification; that review remains owner-paused. Existing repaired raised front pintucks and concealed drawcord remain pixel-identical; heather-like cloth and approximate jogger waist/pocket construction are retained. Original-mask edge limitations remain: thin historical dark garment pixels at some shoulder/hand contours and pale historical crew-neck rim pixels cannot be replaced without editing outside the approved top mask.",
+      "strongTopMaskOverlapWithOriginalRuntimeMaskPixels": {
+        "bottom": 51
+      },
+      "sourceOutsideRGBASHA256": "9ac8796bbaa17b709d3c824fbd68a02cf74752829b6ce0740d131dac89b67828",
+      "outputOutsideRGBASHA256": "9ac8796bbaa17b709d3c824fbd68a02cf74752829b6ce0740d131dac89b67828",
+      "changedPixelsOutsideTopMaskRGBA": 0,
+      "sourceAlphaSHA256": "fd3df91fd84ccf152312658b574cb0215e3bca334105a24ecc48f7f4f0a92261",
+      "outputAlphaSHA256": "fd3df91fd84ccf152312658b574cb0215e3bca334105a24ecc48f7f4f0a92261",
+      "allSourceAlphaValuesUnchanged": true
+    },
+    {
+      "key": "konoha-leaf-shacket-jeans",
+      "sourceKey": "shacket-corduroy-jeans",
+      "sourcePhoto": "editorial/template-photos/shacket-jeans-central-v1.webp",
+      "sourceSHA256": "87a72a1bd02f82c7b70c26170f2c3f490a29dc6008a3e9c562aa43d7c996ae6c",
+      "generatedOriginalSHA256": "bc2283f6e82362a6467ca865ec66c1a823ad6a1698af74abdcc2797eb03c3abf",
+      "generatedNativeSize": [
+        1024,
+        1535
+      ],
+      "publicPhoto": "editorial/templates/konoha-leaf/konoha-leaf-shacket-jeans.webp",
+      "publicSHA256": "196e8651995bfd56adb6b0a026a147fd53f6d1bcf6dba36ed07f6ae5dadf206a",
+      "dimensions": [
+        534,
+        800
+      ],
+      "topCompositeMask": "editorial/template-masks/shacket-jeans-top-central-v1.png",
+      "topCompositeMaskSHA256": "2c1ce452e4167c01ecf21ca4dd1e25c14ca79b73a3f47ff84d8cecd6b1cd0cfb",
+      "retainedMasks": {
+        "outer": {
+          "path": "editorial/template-masks/shacket-checks-jeans-outer-central-v1.png",
+          "sha256": "a6ff5e71d1bc3e984dacc66f730bb3e2ea913148584a99d724801a98ac6ec8ba"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/shacket-jeans-bottom-central-v1.png",
+          "sha256": "7ed2ae96e5ecc2f446ed1711fa2dc95811c370b50c51514ea92c69189673310a"
+        }
+      },
+      "topMaskPixels": 4683,
+      "outsideMaskPixels": 422517,
+      "changedPixelsOutsideTopMask": 0,
+      "sourceOutsideRGBSHA256": "6812406d865b6bac7a5579a5522814c08bd94a760b094604ae103688c23aeae2",
+      "outputOutsideRGBSHA256": "6812406d865b6bac7a5579a5522814c08bd94a760b094604ae103688c23aeae2",
+      "method": "Reference-conditioned native image-tool top edit; full-frame aspect-compatible Lanczos downsample to existing source dimensions; exact existing top-mask alpha composite onto original decoded RGB; lossless WebP. Generated face/background/trousers are discarded, not used.",
+      "limits": "Reused existing fictional adult Indian male style/hem photograph, not a new dedicated outfit editorial. Reference-conditioned Konoha Leaf top edit composited only through the existing top mask; all pixels outside that mask are byte-identical to the decoded historical source. Fixed forest-green sleeves/collar/cuffs, taupe yoke/sides, rounded cream front insert, curved contrast stitching and small dark leaf embroidery are not runtime recolourable. Garment colour/panel placement/emblem are photographic approximations; retained original base cut, sleeve length, texture, pose and fit do not reproduce the owned dropped-shoulder top's exact geometry, fibre or sizing. Bottom masks remain active; no fixedPhotograph exception. No new pose or pose-uniqueness verification; that review remains owner-paused. Existing outer mask retained for allowed shacket recolouring/patterns. Photographed corduroy collar, flap-pocket and sleeve geometry remains for denim or checked shackets; no exact denim/check construction is claimed. The jacket, hands or cup may naturally obscure part of the top and emblem. Original-mask edge limitations remain: thin historical dark garment pixels at some shoulder/hand contours and pale historical crew-neck rim pixels cannot be replaced without editing outside the approved top mask.",
+      "strongTopMaskOverlapWithOriginalRuntimeMaskPixels": {
+        "outer": 0,
+        "bottom": 1
+      },
+      "sourceOutsideRGBASHA256": "f8020e17ae24dfbfc9829cb3b5ae658f9537c94090aeca176104cddf44087aa8",
+      "outputOutsideRGBASHA256": "f8020e17ae24dfbfc9829cb3b5ae658f9537c94090aeca176104cddf44087aa8",
+      "changedPixelsOutsideTopMaskRGBA": 0,
+      "sourceAlphaSHA256": "cb5cdbcf63fd2959cdedbdb27213d6b0edafd6d59f2728088d62a37d2e337ac2",
+      "outputAlphaSHA256": "cb5cdbcf63fd2959cdedbdb27213d6b0edafd6d59f2728088d62a37d2e337ac2",
+      "allSourceAlphaValuesUnchanged": true
+    },
+    {
+      "key": "konoha-leaf-shacket-cargo",
+      "sourceKey": "shacket-corduroy-cargo",
+      "sourcePhoto": "editorial/template-photos/shacket-cargo-central-v1.webp",
+      "sourceSHA256": "92b675d0f9c98d810ed5e66c1d2a7b11b5fabe63b955b8be557e9a19bfe4cb57",
+      "generatedOriginalSHA256": "ceb9ce621e882629f84656a5903bedf586295945571d431a4a7d915d9c7ef7f5",
+      "generatedNativeSize": [
+        1024,
+        1535
+      ],
+      "publicPhoto": "editorial/templates/konoha-leaf/konoha-leaf-shacket-cargo.webp",
+      "publicSHA256": "afbc37f7292c2e15d785e3184e72df343d847d39ef66f6671f698a05193e04a7",
+      "dimensions": [
+        534,
+        800
+      ],
+      "topCompositeMask": "editorial/template-masks/shacket-cargo-top-central-v1.png",
+      "topCompositeMaskSHA256": "df26753273c009f07dd5a8e0c71e089e3ca614a69dfda87b1f004a7c28d2522f",
+      "retainedMasks": {
+        "outer": {
+          "path": "editorial/template-masks/shacket-checks-cargo-outer-central-v1.png",
+          "sha256": "608ddda2168fef85bc35461414e75348a0fb1020bc415ebd1bd589beceed0d30"
+        },
+        "bottom": {
+          "path": "editorial/template-masks/shacket-cargo-bottom-central-v1.png",
+          "sha256": "56145c1c356517989ba8ce90afcd0363bebccb5e28c83554293a91da33c88135"
+        }
+      },
+      "topMaskPixels": 4698,
+      "outsideMaskPixels": 422502,
+      "changedPixelsOutsideTopMask": 0,
+      "sourceOutsideRGBSHA256": "0fd2666ecf0456b5d0a50a6f98c714b7f680333060c193868cdd711ea2bbafae",
+      "outputOutsideRGBSHA256": "0fd2666ecf0456b5d0a50a6f98c714b7f680333060c193868cdd711ea2bbafae",
+      "method": "Reference-conditioned native image-tool top edit; full-frame aspect-compatible Lanczos downsample to existing source dimensions; exact existing top-mask alpha composite onto original decoded RGB; lossless WebP. Generated face/background/trousers are discarded, not used.",
+      "limits": "Reused existing fictional adult Indian male style/hem photograph, not a new dedicated outfit editorial. Reference-conditioned Konoha Leaf top edit composited only through the existing top mask; all pixels outside that mask are byte-identical to the decoded historical source. Fixed forest-green sleeves/collar/cuffs, taupe yoke/sides, rounded cream front insert, curved contrast stitching and small dark leaf embroidery are not runtime recolourable. Garment colour/panel placement/emblem are photographic approximations; retained original base cut, sleeve length, texture, pose and fit do not reproduce the owned dropped-shoulder top's exact geometry, fibre or sizing. Bottom masks remain active; no fixedPhotograph exception. No new pose or pose-uniqueness verification; that review remains owner-paused. Existing outer mask retained for allowed shacket recolouring/patterns. Photographed corduroy collar, flap-pocket and sleeve geometry remains for denim or checked shackets; no exact denim/check construction is claimed. The jacket, hands or cup may naturally obscure part of the top and emblem. Original-mask edge limitations remain: thin historical dark garment pixels at some shoulder/hand contours and pale historical crew-neck rim pixels cannot be replaced without editing outside the approved top mask.",
+      "strongTopMaskOverlapWithOriginalRuntimeMaskPixels": {
+        "outer": 0,
+        "bottom": 0
+      },
+      "sourceOutsideRGBASHA256": "9a740f52b4f417ee4a01419e03f8eb01aec9fe3155aa2b59ee0d50b1d6eff311",
+      "outputOutsideRGBASHA256": "9a740f52b4f417ee4a01419e03f8eb01aec9fe3155aa2b59ee0d50b1d6eff311",
+      "changedPixelsOutsideTopMaskRGBA": 0,
+      "sourceAlphaSHA256": "cb5cdbcf63fd2959cdedbdb27213d6b0edafd6d59f2728088d62a37d2e337ac2",
+      "outputAlphaSHA256": "cb5cdbcf63fd2959cdedbdb27213d6b0edafd6d59f2728088d62a37d2e337ac2",
+      "allSourceAlphaValuesUnchanged": true
+    },
+    {
+      "key": "konoha-leaf-shacket-pleated",
+      "sourceKey": "pleated-shacket",
+      "sourcePhoto": "editorial/templates/pleated-joggers/shacket-pintuck-v2.webp",
+      "sourceSHA256": "4c7a2cfc9448c87b0da2f8e8a309be7209767b4c9595e2d0ad9a62cdfd7c68f3",
+      "generatedOriginalSHA256": "29e01e52f3edd8feb24184ac18577e3cd3bdfd6cb00d389149edc3f47813b7d2",
+      "generatedNativeSize": [
+        1086,
+        1448
+      ],
+      "publicPhoto": "editorial/templates/konoha-leaf/konoha-leaf-shacket-pleated.webp",
+      "publicSHA256": "08ba1fdf658e85b504482b3517d77c44415d6d5b94bd22932e37d4de568872fd",
+      "dimensions": [
+        600,
+        800
+      ],
+      "topCompositeMask": "editorial/templates/pleated-joggers/shacket-top.png",
+      "topCompositeMaskSHA256": "d4a3b74c1e1995178806bc979d76ed6dad5529b5f456475da6c7e4458596da89",
+      "retainedMasks": {
+        "outer": {
+          "path": "editorial/templates/pleated-joggers/shacket-outer.png",
+          "sha256": "6621c64b1b7383e7fa5160b990d4601e1d5160abf65687ea05399b16ee55b2c4"
+        },
+        "bottom": {
+          "path": "editorial/templates/pleated-joggers/shacket-bottom-pintuck-v2.png",
+          "sha256": "e5c854b31e15d450d02321695fc930ec8909281575d334ff5900ce40e7cb4d54"
+        }
+      },
+      "topMaskPixels": 5279,
+      "outsideMaskPixels": 474721,
+      "changedPixelsOutsideTopMask": 0,
+      "sourceOutsideRGBSHA256": "0a56040c912c94a2a900ee985d11d3ee478aa157e3edf0c416faca00acd6b42a",
+      "outputOutsideRGBSHA256": "0a56040c912c94a2a900ee985d11d3ee478aa157e3edf0c416faca00acd6b42a",
+      "method": "Reference-conditioned native image-tool top edit; full-frame aspect-compatible Lanczos downsample to existing source dimensions; exact existing top-mask alpha composite onto original decoded RGB; lossless WebP. Generated face/background/trousers are discarded, not used.",
+      "limits": "Reused existing fictional adult Indian male style/hem photograph, not a new dedicated outfit editorial. Reference-conditioned Konoha Leaf top edit composited only through the existing top mask; all pixels outside that mask are byte-identical to the decoded historical source. Fixed forest-green sleeves/collar/cuffs, taupe yoke/sides, rounded cream front insert, curved contrast stitching and small dark leaf embroidery are not runtime recolourable. Garment colour/panel placement/emblem are photographic approximations; retained original base cut, sleeve length, texture, pose and fit do not reproduce the owned dropped-shoulder top's exact geometry, fibre or sizing. Bottom masks remain active; no fixedPhotograph exception. No new pose or pose-uniqueness verification; that review remains owner-paused. Existing outer mask retained for allowed shacket recolouring/patterns. Photographed corduroy collar, flap-pocket and sleeve geometry remains for denim or checked shackets; no exact denim/check construction is claimed. The jacket, hands or cup may naturally obscure part of the top and emblem. Existing repaired raised front pintucks and concealed drawcord remain pixel-identical; heather-like cloth and approximate jogger waist/pocket construction are retained. Original-mask edge limitations remain: thin historical dark garment pixels at some shoulder/hand contours and pale historical crew-neck rim pixels cannot be replaced without editing outside the approved top mask.",
+      "strongTopMaskOverlapWithOriginalRuntimeMaskPixels": {
+        "outer": 0,
+        "bottom": 0
+      },
+      "sourceOutsideRGBASHA256": "edabf999a549ea688488ff11f794127782f668f3952e3b452bf6219c7a41b272",
+      "outputOutsideRGBASHA256": "edabf999a549ea688488ff11f794127782f668f3952e3b452bf6219c7a41b272",
+      "changedPixelsOutsideTopMaskRGBA": 0,
+      "sourceAlphaSHA256": "fd3df91fd84ccf152312658b574cb0215e3bca334105a24ecc48f7f4f0a92261",
+      "outputAlphaSHA256": "fd3df91fd84ccf152312658b574cb0215e3bca334105a24ecc48f7f4f0a92261",
+      "allSourceAlphaValuesUnchanged": true
+    }
+  ],
+  "alphaCorrection": {
+    "scope": [
+      "konoha-leaf-untucked-cargo",
+      "konoha-leaf-untucked-jeans"
+    ],
+    "cause": "Initial worker RGB conversion discarded original historical alpha; sources were not corrupted.",
+    "resolution": "Retain the original same-frame source RGBA and exact alpha; unchanged source/mask coordinates, scene and pixels outside top mask. Zero new generation calls.",
+    "evidence": [
+      {
+        "key": "konoha-leaf-untucked-jeans",
+        "replacedOpaqueOutputSHA256": "11c360f0217bbfb3f04dfb1d29bbd359bdaaff4f2902d800ac49a81aa882d855",
+        "correctedRGBAOutputSHA256": "c7ab06d94e7eeafa696a2587ff1a5c8aaac82b75312501b8ddfca9e82ebdc874",
+        "sourceMode": "RGBA",
+        "sourceDimensions": [
+          600,
+          800
+        ],
+        "originalTransparentPixels": 379853,
+        "allSourceAlphaValuesUnchanged": true,
+        "outsideMaskRGBAUnchanged": true
+      },
+      {
+        "key": "konoha-leaf-untucked-cargo",
+        "replacedOpaqueOutputSHA256": "9b0fd547a7a9ee28bb1bd44daf27f9283187b39250f8f9b5aa6f0e00d0205225",
+        "correctedRGBAOutputSHA256": "d3d3969bec5e3731ce1ff651a9d4db283d3e650953bbdcfc0b1732a5c86c155d",
+        "sourceMode": "RGBA",
+        "sourceDimensions": [
+          600,
+          800
+        ],
+        "originalTransparentPixels": 373904,
+        "allSourceAlphaValuesUnchanged": true,
+        "outsideMaskRGBAUnchanged": true
+      }
+    ]
+  }
+}

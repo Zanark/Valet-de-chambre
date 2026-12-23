@@ -713,5 +713,151 @@
     },
     "colourScale": 0.95,
     "limits": "Reused fictional adult Indian male photograph with garment-only masked recolouring, not a dedicated exact-outfit editorial, actual wear or personal fit. Wide olive construction retains broad hems, long front panels and horizontal seams. Six pockets are owner-confirmed; front views cannot certify every opening. Wearer-left hammer loop remains part of the photographic construction. Smooth crew working bases do not reproduce selected waffle, crossed-collar stitching or ribbed sleeves exactly; pocket dimensions, seam positions, drape and colours are approximate. All unmasked pixels remain unchanged; model, shoes and set are not inventory. Pose uniqueness review is owner-paused, not passed."
+  },
+  "konoha-leaf-tucked-jeans": {
+    "family": "konoha-leaf-tucked-jeans",
+    "photo": "editorial/templates/konoha-leaf/konoha-leaf-tucked-jeans.webp",
+    "sha256": "4a1b72731e2130d2b05c24c60cb9545a4fbf511ac6124d81900ca8182a02ffd6",
+    "masks": {
+      "bottom": "editorial/template-masks/full-tucked-jeans-bottom.png"
+    },
+    "limits": "Reused existing fictional adult Indian male style/hem photograph, not a new dedicated outfit editorial. Reference-conditioned Konoha Leaf top edit composited only through the existing top mask; all pixels outside that mask are byte-identical to the decoded historical source. Fixed forest-green sleeves/collar/cuffs, taupe yoke/sides, rounded cream front insert, curved contrast stitching and small dark leaf embroidery are not runtime recolourable. Garment colour/panel placement/emblem are photographic approximations; retained original base cut, sleeve length, texture, pose and fit do not reproduce the owned dropped-shoulder top's exact geometry, fibre or sizing. Bottom masks remain active; no fixedPhotograph exception. No new pose or pose-uniqueness verification; that review remains owner-paused."
+  },
+  "konoha-leaf-untucked-jeans": {
+    "family": "konoha-leaf-untucked-jeans",
+    "photo": "editorial/templates/konoha-leaf/konoha-leaf-untucked-jeans.webp",
+    "sha256": "c7ab06d94e7eeafa696a2587ff1a5c8aaac82b75312501b8ddfca9e82ebdc874",
+    "masks": {
+      "bottom": "editorial/template-masks/full-untucked-jeans-bottom.png"
+    },
+    "limits": "Reused existing fictional adult Indian male style/hem photograph, not a new dedicated outfit editorial. Reference-conditioned Konoha Leaf top edit composited only through the existing top mask; all pixels outside that mask are byte-identical to the decoded historical source. Fixed forest-green sleeves/collar/cuffs, taupe yoke/sides, rounded cream front insert, curved contrast stitching and small dark leaf embroidery are not runtime recolourable. Garment colour/panel placement/emblem are photographic approximations; retained original base cut, sleeve length, texture, pose and fit do not reproduce the owned dropped-shoulder top's exact geometry, fibre or sizing. Bottom masks remain active; no fixedPhotograph exception. No new pose or pose-uniqueness verification; that review remains owner-paused. The original same-frame transparent photographic cutout and its exact alpha channel are retained. Invisible RGB values under fully transparent pixels are not scene content; no new background was generated."
+  },
+  "konoha-leaf-tucked-cargo": {
+    "family": "konoha-leaf-tucked-cargo",
+    "photo": "editorial/templates/konoha-leaf/konoha-leaf-tucked-cargo.webp",
+    "sha256": "78ec2c017486008d7528b46c11ffba21d024049987b2abff6e766ec00d32a3c6",
+    "masks": {
+      "bottom": "editorial/template-masks/full-tucked-cargo-bottom.png"
+    },
+    "limits": "Reused existing fictional adult Indian male style/hem photograph, not a new dedicated outfit editorial. Reference-conditioned Konoha Leaf top edit composited only through the existing top mask; all pixels outside that mask are byte-identical to the decoded historical source. Fixed forest-green sleeves/collar/cuffs, taupe yoke/sides, rounded cream front insert, curved contrast stitching and small dark leaf embroidery are not runtime recolourable. Garment colour/panel placement/emblem are photographic approximations; retained original base cut, sleeve length, texture, pose and fit do not reproduce the owned dropped-shoulder top's exact geometry, fibre or sizing. Bottom masks remain active; no fixedPhotograph exception. No new pose or pose-uniqueness verification; that review remains owner-paused."
+  },
+  "konoha-leaf-untucked-cargo": {
+    "family": "konoha-leaf-untucked-cargo",
+    "photo": "editorial/templates/konoha-leaf/konoha-leaf-untucked-cargo.webp",
+    "sha256": "d3d3969bec5e3731ce1ff651a9d4db283d3e650953bbdcfc0b1732a5c86c155d",
+    "masks": {
+      "bottom": "editorial/template-masks/full-untucked-cargo-bottom.png"
+    },
+    "limits": "Reused existing fictional adult Indian male style/hem photograph, not a new dedicated outfit editorial. Reference-conditioned Konoha Leaf top edit composited only through the existing top mask; all pixels outside that mask are byte-identical to the decoded historical source. Fixed forest-green sleeves/collar/cuffs, taupe yoke/sides, rounded cream front insert, curved contrast stitching and small dark leaf embroidery are not runtime recolourable. Garment colour/panel placement/emblem are photographic approximations; retained original base cut, sleeve length, texture, pose and fit do not reproduce the owned dropped-shoulder top's exact geometry, fibre or sizing. Bottom masks remain active; no fixedPhotograph exception. No new pose or pose-uniqueness verification; that review remains owner-paused. The original same-frame transparent photographic cutout and its exact alpha channel are retained. Invisible RGB values under fully transparent pixels are not scene content; no new background was generated."
+  },
+  "konoha-leaf-tucked-pleated": {
+    "family": "konoha-leaf-tucked-pleated",
+    "photo": "editorial/templates/konoha-leaf/konoha-leaf-tucked-pleated.webp",
+    "sha256": "f5bb58800b05a58c345cd2075b4c4d502e54dd44b7d03e81919b14ef52f07c0e",
+    "masks": {
+      "bottom": "editorial/templates/pleated-joggers/full-tucked-bottom-pintuck-v2.png"
+    },
+    "limits": "Reused existing fictional adult Indian male style/hem photograph, not a new dedicated outfit editorial. Reference-conditioned Konoha Leaf top edit composited only through the existing top mask; all pixels outside that mask are byte-identical to the decoded historical source. Fixed forest-green sleeves/collar/cuffs, taupe yoke/sides, rounded cream front insert, curved contrast stitching and small dark leaf embroidery are not runtime recolourable. Garment colour/panel placement/emblem are photographic approximations; retained original base cut, sleeve length, texture, pose and fit do not reproduce the owned dropped-shoulder top's exact geometry, fibre or sizing. Bottom masks remain active; no fixedPhotograph exception. No new pose or pose-uniqueness verification; that review remains owner-paused. Existing repaired raised front pintucks and concealed drawcord remain pixel-identical; heather-like cloth and approximate jogger waist/pocket construction are retained. Original-mask edge limitations remain: thin historical dark garment pixels at some shoulder/hand contours and pale historical crew-neck rim pixels cannot be replaced without editing outside the approved top mask.",
+    "colourScale": 0.95,
+    "constructionRepair": {
+      "historicalPhoto": "editorial/templates/pleated-joggers/full-tucked.webp",
+      "mask": "editorial/templates/pleated-joggers/full-tucked-pintuck-detail-v2.png",
+      "maskSHA256": "72170a1b6aa6fed1f7d20c2043f7900347e2f355ac0c94fe9321ac46444d658d",
+      "historicalBottomMask": "editorial/templates/pleated-joggers/full-tucked-bottom.png",
+      "hiddenDrawcordMask": "editorial/templates/pleated-joggers/full-tucked-hidden-cord-v2.png",
+      "hiddenDrawcordMaskSHA256": "12633e9db2e7291fd92bc2a1a469caaf79ae6c423e5f8feecf18bb78264927cb",
+      "generatedMasterPNG_SHA256": "f6dc78e4161f022aa47aab35992cd530c52f61744a1fe2e437667a40e8afcd26"
+    }
+  },
+  "konoha-leaf-untucked-pleated": {
+    "family": "konoha-leaf-untucked-pleated",
+    "photo": "editorial/templates/konoha-leaf/konoha-leaf-untucked-pleated.webp",
+    "sha256": "386105ab1857b32094dbd7b7654fb268f54d0644fe4f0415f5e6bbbbc89f8259",
+    "masks": {
+      "bottom": "editorial/templates/pleated-joggers/full-untucked-bottom-pintuck-v2.png"
+    },
+    "limits": "Reused existing fictional adult Indian male style/hem photograph, not a new dedicated outfit editorial. Reference-conditioned Konoha Leaf top edit composited only through the existing top mask; all pixels outside that mask are byte-identical to the decoded historical source. Fixed forest-green sleeves/collar/cuffs, taupe yoke/sides, rounded cream front insert, curved contrast stitching and small dark leaf embroidery are not runtime recolourable. Garment colour/panel placement/emblem are photographic approximations; retained original base cut, sleeve length, texture, pose and fit do not reproduce the owned dropped-shoulder top's exact geometry, fibre or sizing. Bottom masks remain active; no fixedPhotograph exception. No new pose or pose-uniqueness verification; that review remains owner-paused. Existing repaired raised front pintucks and concealed drawcord remain pixel-identical; heather-like cloth and approximate jogger waist/pocket construction are retained. Original-mask edge limitations remain: thin historical dark garment pixels at some shoulder/hand contours and pale historical crew-neck rim pixels cannot be replaced without editing outside the approved top mask.",
+    "colourScale": 0.95,
+    "constructionRepair": {
+      "historicalPhoto": "editorial/templates/pleated-joggers/full-untucked.webp",
+      "mask": "editorial/templates/pleated-joggers/full-untucked-pintuck-detail-v2.png",
+      "maskSHA256": "e8efc3bb6e4fc810ba900a73651ec30e8bb4594622f09b560deaad7b378b0b3c",
+      "historicalBottomMask": "editorial/templates/pleated-joggers/full-untucked-bottom.png",
+      "hiddenDrawcordMask": "editorial/templates/pleated-joggers/full-untucked-hidden-cord-v2.png",
+      "hiddenDrawcordMaskSHA256": "12e9bbfdc84bff0738e4d06e546e0b32e3903b95b7560f028fdedc3fbc26d063",
+      "generatedMasterPNG_SHA256": "f6dc78e4161f022aa47aab35992cd530c52f61744a1fe2e437667a40e8afcd26"
+    }
+  },
+  "konoha-leaf-shacket-jeans": {
+    "family": "konoha-leaf-shacket-jeans",
+    "photo": "editorial/templates/konoha-leaf/konoha-leaf-shacket-jeans.webp",
+    "sha256": "196e8651995bfd56adb6b0a026a147fd53f6d1bcf6dba36ed07f6ae5dadf206a",
+    "masks": {
+      "outer": "editorial/template-masks/shacket-checks-jeans-outer-central-v1.png",
+      "bottom": "editorial/template-masks/shacket-jeans-bottom-central-v1.png"
+    },
+    "limits": "Reused existing fictional adult Indian male style/hem photograph, not a new dedicated outfit editorial. Reference-conditioned Konoha Leaf top edit composited only through the existing top mask; all pixels outside that mask are byte-identical to the decoded historical source. Fixed forest-green sleeves/collar/cuffs, taupe yoke/sides, rounded cream front insert, curved contrast stitching and small dark leaf embroidery are not runtime recolourable. Garment colour/panel placement/emblem are photographic approximations; retained original base cut, sleeve length, texture, pose and fit do not reproduce the owned dropped-shoulder top's exact geometry, fibre or sizing. Bottom masks remain active; no fixedPhotograph exception. No new pose or pose-uniqueness verification; that review remains owner-paused. Existing outer mask retained for allowed shacket recolouring/patterns. Photographed corduroy collar, flap-pocket and sleeve geometry remains for denim or checked shackets; no exact denim/check construction is claimed. The jacket, hands or cup may naturally obscure part of the top and emblem. Original-mask edge limitations remain: thin historical dark garment pixels at some shoulder/hand contours and pale historical crew-neck rim pixels cannot be replaced without editing outside the approved top mask.",
+    "crop": {
+      "x": 33,
+      "y": 0,
+      "width": 534,
+      "height": 800,
+      "sourceWidth": 600,
+      "sourceHeight": 800
+    }
+  },
+  "konoha-leaf-shacket-cargo": {
+    "family": "konoha-leaf-shacket-cargo",
+    "photo": "editorial/templates/konoha-leaf/konoha-leaf-shacket-cargo.webp",
+    "sha256": "afbc37f7292c2e15d785e3184e72df343d847d39ef66f6671f698a05193e04a7",
+    "masks": {
+      "outer": "editorial/template-masks/shacket-checks-cargo-outer-central-v1.png",
+      "bottom": "editorial/template-masks/shacket-cargo-bottom-central-v1.png"
+    },
+    "limits": "Reused existing fictional adult Indian male style/hem photograph, not a new dedicated outfit editorial. Reference-conditioned Konoha Leaf top edit composited only through the existing top mask; all pixels outside that mask are byte-identical to the decoded historical source. Fixed forest-green sleeves/collar/cuffs, taupe yoke/sides, rounded cream front insert, curved contrast stitching and small dark leaf embroidery are not runtime recolourable. Garment colour/panel placement/emblem are photographic approximations; retained original base cut, sleeve length, texture, pose and fit do not reproduce the owned dropped-shoulder top's exact geometry, fibre or sizing. Bottom masks remain active; no fixedPhotograph exception. No new pose or pose-uniqueness verification; that review remains owner-paused. Existing outer mask retained for allowed shacket recolouring/patterns. Photographed corduroy collar, flap-pocket and sleeve geometry remains for denim or checked shackets; no exact denim/check construction is claimed. The jacket, hands or cup may naturally obscure part of the top and emblem. Original-mask edge limitations remain: thin historical dark garment pixels at some shoulder/hand contours and pale historical crew-neck rim pixels cannot be replaced without editing outside the approved top mask.",
+    "crop": {
+      "x": 33,
+      "y": 0,
+      "width": 534,
+      "height": 800,
+      "sourceWidth": 600,
+      "sourceHeight": 800
+    }
+  },
+  "konoha-leaf-shacket-pleated": {
+    "family": "konoha-leaf-shacket-pleated",
+    "photo": "editorial/templates/konoha-leaf/konoha-leaf-shacket-pleated.webp",
+    "sha256": "08ba1fdf658e85b504482b3517d77c44415d6d5b94bd22932e37d4de568872fd",
+    "masks": {
+      "outer": "editorial/templates/pleated-joggers/shacket-outer.png",
+      "bottom": "editorial/templates/pleated-joggers/shacket-bottom-pintuck-v2.png"
+    },
+    "limits": "Reused existing fictional adult Indian male style/hem photograph, not a new dedicated outfit editorial. Reference-conditioned Konoha Leaf top edit composited only through the existing top mask; all pixels outside that mask are byte-identical to the decoded historical source. Fixed forest-green sleeves/collar/cuffs, taupe yoke/sides, rounded cream front insert, curved contrast stitching and small dark leaf embroidery are not runtime recolourable. Garment colour/panel placement/emblem are photographic approximations; retained original base cut, sleeve length, texture, pose and fit do not reproduce the owned dropped-shoulder top's exact geometry, fibre or sizing. Bottom masks remain active; no fixedPhotograph exception. No new pose or pose-uniqueness verification; that review remains owner-paused. Existing outer mask retained for allowed shacket recolouring/patterns. Photographed corduroy collar, flap-pocket and sleeve geometry remains for denim or checked shackets; no exact denim/check construction is claimed. The jacket, hands or cup may naturally obscure part of the top and emblem. Existing repaired raised front pintucks and concealed drawcord remain pixel-identical; heather-like cloth and approximate jogger waist/pocket construction are retained. Original-mask edge limitations remain: thin historical dark garment pixels at some shoulder/hand contours and pale historical crew-neck rim pixels cannot be replaced without editing outside the approved top mask.",
+    "colourScale": 0.95,
+    "constructionRepair": {
+      "historicalPhoto": "editorial/templates/pleated-joggers/shacket.webp",
+      "mask": "editorial/templates/pleated-joggers/shacket-pintuck-detail-v2.png",
+      "maskSHA256": "254dc0cac95ca76f1b4386a971deeada7434206be4af7f975f97c8df50245276",
+      "historicalBottomMask": "editorial/templates/pleated-joggers/shacket-bottom.png",
+      "hiddenDrawcordMask": "editorial/templates/pleated-joggers/shacket-hidden-cord-v2.png",
+      "hiddenDrawcordMaskSHA256": "507bdae480f1ddf097817dbd55b9f0dc735a846db586d6d04e39e03daaf54909",
+      "generatedMasterPNG_SHA256": "f6dc78e4161f022aa47aab35992cd530c52f61744a1fe2e437667a40e8afcd26"
+    }
+  },
+  "cosplay-ben-10-alien-force": {
+    "family": "cosplay-ben-10-alien-force",
+    "photo": "editorial/templates/cosplay/ben-10-alien-force-native-big-chill-v4.webp",
+    "sha256": "a4c90f0f7b4cbe8b94700d54f0cbef6860a4d93c020bd1f34edfc6c2d1defcfc",
+    "masks": {},
+    "fixedPhotograph": true,
+    "crop": {
+      "x": 0,
+      "y": 0,
+      "width": 1086,
+      "height": 1448,
+      "sourceWidth": 1086,
+      "sourceHeight": 1448
+    },
+    "limits": "One owner-selected native photograph reused unchanged for the owned black cargo jeans and dark indigo cargo jeans only; photographed black-denim colour and geometry remain visible for the dark-indigo selection. Actual garment-board, selection, personal-rating and export identities stay separate. No runtime recolouring or additional image variants. The owner explicitly selected the all-green translucent Big Chill projection with defined skeletal structure above the Alien Force Omnitrix. Watch, hologram and shoes are display props, not inventory. Generated colours, fabric, geometry and fit remain approximations; not an actual owned-garment photograph or personal likeness. Full native source retained without a later local composite. Pose-uniqueness verification remains paused, not passed."
   }
 }

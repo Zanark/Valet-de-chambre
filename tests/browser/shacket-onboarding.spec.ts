@@ -44,7 +44,7 @@ for (const width of [1440, 390]) {
     const options = await inner.locator('option').evaluateAll(elements => elements.map(element => (element as HTMLOptionElement).value));
     expect(options).toContain('white-tee');
     expect(options.every(id => ['charcoal-tee', 'white-tee', 'sand-tee', 'lilac-tee', 'red-tee',
-      'light-blue-long-sleeve', 'baby-pink-long-sleeve', 'navy-blue-long-sleeve'].includes(id))).toBe(true);
+      'light-blue-long-sleeve', 'baby-pink-long-sleeve', 'navy-blue-long-sleeve', 'konoha-leaf-long-sleeve'].includes(id))).toBe(true);
     await inner.selectOption('white-tee');
     await expect(family.locator('[data-style=shacket-cargo]')).toHaveAttribute('data-outfit-key', key);
     await expect(family.locator('[data-style=shacket-denim]')).toHaveAttribute('data-outfit-key', `white-tee--blue-jeans--outer-${outer}`);

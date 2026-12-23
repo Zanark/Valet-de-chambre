@@ -6,6 +6,7 @@ import { standaloneCosplayFor, standaloneCosplayLooks } from './standalone-cospl
 import { cosplayHems } from './cosplay-hems';
 import { pleatedJoggerIds } from './pleated-jogger-data';
 import { carpenterJeansIds } from './carpenter-jeans-data';
+import { konohaLeafId } from './konoha-leaf-data';
 
 export type GalleryOuter = 'charcoal' | 'light-olive' | 'cloud-white' | 'warm-sand' | 'navy-blue' | `owned-${string}`;
 export type TrouserKind = 'cargo' | 'jeans' | 'cargo-jogger' | 'pleated-jogger' | 'carpenter-jeans';
@@ -41,6 +42,7 @@ function shirtsFor(outfit: Outfit) {
   if (top.model === 'sweatshirt') return sweatshirtTops();
   return wardrobe.filter(garment => garment.category === 'top' && garment.model === top.model
     && !cosplayGarmentIds.has(garment.id)
+    && (garment.id !== konohaLeafId || !outfit.layered && !carpenterJeansIds.has(outfit.bottomId))
     && (!carpenterJeansIds.has(outfit.bottomId) || garment.neckline !== 'henley')
     && (outfit.layered || top.model !== 'long-sleeve'
       || (garment.neckline ?? 'crew') === (top.neckline ?? 'crew')));
@@ -106,7 +108,7 @@ export const fashionDirections: FashionDirection[] = [
     ] },
   ...shacketOuters().slice(0, 1).map(outer => ({
     id: 'autumn-shacket', name: 'Autumn shacket',
-    note: 'A smooth crew inner tucked beneath an open untucked shacket or overshirt. Choose navy or deep-black oversized corduroy, checked cotton or the denim-look outer. Black corduroy uses an approximate colour-variant construction; its pockets, collar and fibre are unconfirmed. This open-layer edit excludes other inner constructions and closed-shirt styling, not universally incompatible outfits. Cotton and feel are owner descriptions; fit clearance remains approximate.',
+    note: 'An eligible crew inner tucked beneath an open untucked shacket or overshirt: the existing smooth crews or the multicolour Konoha Leaf oversized full sleeve. Choose navy or deep-black oversized corduroy, checked cotton or the denim-look outer. Black corduroy uses an approximate colour-variant construction; its pockets, collar and fibre are unconfirmed. This open-layer edit excludes other inner constructions and closed-shirt styling, not universally incompatible outfits. Cotton and feel are owner descriptions; fit clearance remains approximate.',
     overviewOutfit: { topId: 'white-tee', bottomId: 'blue-jeans', outerId: outer.id },
     overviewArt: { name: 'styles/shacket-autumn-coffee', alt: 'Style preview: a fictional adult Indian male walking and drinking coffee in a cold autumn park, wearing an open navy corduroy shacket over a tucked white smooth full-sleeve crew and wide washed-blue jeans. Coffee and accessories are styling props, not owned inventory. Reused style preview, not a dedicated outfit editorial.' },
     variants: [

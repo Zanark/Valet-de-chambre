@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { join } from 'node:path';
 import { test } from 'node:test';
 import { browserArgs, createReceipt, options, plan, runDirectory, runStages, toolsTitle, verifyReport } from '../scripts/check-garment-onboarding.mjs';
+import { domainArgs } from '../scripts/test-domain.mjs';
 
 function report(title = 'navy-half-sleeve onboarding exact export at 390px') {
   return { errors: [], suites: [{ specs: [{
@@ -21,6 +22,22 @@ test('bad IDs and unknown options cannot silently qualify the wrong scope', () =
     ['--garment', 'black-henley', '--garment', '../bad'],
     ['--garment', 'black-henley', '--garment', 'black-henley']]) {
     assert.throws(() => options(args));
+  }
+});
+
+test('bounded domain concurrency preserves every stage, assertion selection and receipt scope', () => {
+  const normal = options(['--garment', 'konoha-leaf-long-sleeve']);
+  const serial = options(['--garment', 'konoha-leaf-long-sleeve', '--domain-workers', '1']);
+  assert.deepEqual(plan(serial), plan(normal));
+  assert.equal(createReceipt(serial, 'hash').domainWorkers, 1);
+  assert.deepEqual(plan(normal)[1].npm, ['test']);
+  const normalArgs = domainArgs();
+  normalArgs[1] = '--maxWorkers=1';
+  assert.deepEqual(domainArgs('1'), normalArgs);
+  assert.deepEqual(domainArgs().slice(2), ['--dir', 'tests', 'wardrobe.test.ts', 'life.test.ts', 'wardrobe-insights.test.ts', 'spending.test.ts']);
+  assert.throws(() => domainArgs('3'));
+  for (const workers of ['0', '3', '1.5', 'many']) {
+    assert.throws(() => options(['--garment', 'konoha-leaf-long-sleeve', '--domain-workers', workers]));
   }
 });
 

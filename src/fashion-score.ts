@@ -7,6 +7,8 @@ import naruto from './naruto-style.json' with { type: 'json' };
 import kakashi from './kakashi-style.json' with { type: 'json' };
 import yuji from './yuji-style.json' with { type: 'json' };
 import spiderManStitched from './spider-man-stitched-style.json' with { type: 'json' };
+import { konohaLeafId } from './konoha-leaf-data';
+import ben10AlienForce from './ben-10-alien-force-style.json' with { type: 'json' };
 
 export { scoreEdition, scoreRubric };
 
@@ -50,6 +52,8 @@ export function fashionReview(outfit: Outfit) {
     && authored?.version !== 'valet-fashion-v35-yuji-itadori'
     && authored?.version !== 'valet-fashion-v34-spider-man'
     && authored?.version !== 'valet-fashion-v36-spider-man-stitched'
+    && authored?.version !== 'valet-fashion-v37-ben-10-alien-force'
+    && authored?.version !== 'valet-fashion-v37-konoha-leaf'
     ? ' Owner correction, 22 December 2026: these bottoms are cargo jeans, not non-denim cargo trousers. Their existing component points and reasoning are the pre-correction snapshot, not recalibrated denim assessments. Older fabric wording is not the current garment fact; denim texture and drape require reassessment. Colour, utility-pocket identity and private ratings are retained; fibre, weight and personal fit remain unknown.'
     : '';
   return {
@@ -61,7 +65,11 @@ export function fashionReview(outfit: Outfit) {
       : cutCorrection ? 'Owned pairing / cut reassessment pending'
       : denimCorrection ? 'Owned pairing / denim reassessment pending'
       : outfit.outerId ? 'Owned layering / authored assessment' : 'Owned pairing / AI editorial',
-    scope: (outfit.topId === spiderManStitched.garmentId
+    scope: (outfit.topId === konohaLeafId
+      ? 'Scores the owned oversized Konoha Leaf full-sleeve crew tee with cream/off-white curved front, beige/taupe panels and back, forest-green sleeves, collar and cuffs, dark contrast seams and embroidered chest emblem, with the exact selected bottom and optional compatible open shacket. Both standalone hems; shacket inner tucked and outer open. No ordinary half-over-full or closed costume layers. Size, fibre, weight, dimensions and personal fit unknown. Retained photographic cut, texture, seams and pockets remain approximate; top panels and emblem are not recoloured. Not footwear, model, pose, skin, lighting or a worn-fit photograph.'
+      : outfit.topId === ben10AlienForce.garmentId
+      ? 'Scores the metadata-described owned closed green Ben 10: Alien Force jacket with white wearer-left stripe and 10 patch, two white wearer-right forearm bands, black collar and zipper tape, and the actual selected dark indigo or black cargo jeans. Standalone untucked straight hem; no selectable inner or extra outer. One unchanged shared photograph retains pictured black-denim geometry and colour for the dark-indigo selection; actual product boards and separate personal ratings/export identities remain. Listing-attributed fleece is not verified fibre, weight or drape. No photographs inspected for this assessment. Not personal fit, model, Omnitrix, accessories, pose, footwear or lighting.'
+      : outfit.topId === spiderManStitched.garmentId
       ? 'Scores ONE owned integrated black/red stitched-sleeve crew top with permanently attached red full sleeves and selected owned black or charcoal cargo bottoms, untucked. No separate inner, outer, cap or accessories are inferred. Red sleeves remain unchanged in the bottom-only masked reusable photograph. Straight denim geometry is retained for joggers and visibly disclosed; product boards show the actual selected garment. Not personal fit, exact fabric, footwear, pose, lighting or the model.'
       : outfit.topId === yuji.garmentId
       ? 'Scores the described owned standalone untucked navy Yuji pullover with its actual red hood, high wrap neck, two gold neck buttons, separate gold left-chest button, red cuffs and selected black or dark indigo cargo bottoms. No additional layers, ordinary blue denim or charcoal are authorized. Bottom-only recolouring retains photographed jogger geometry for denim; the selected product references show actual construction. Not personal fit, exact fibre, scars, face, fist energy, pose, footwear, lighting or model.'

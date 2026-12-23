@@ -6,6 +6,7 @@ import { garmentImageName } from './garment-art';
 import { carpenterCombinations, cosplayCombinations, isCosplayOutfit, outfitEditorialTitle } from './wardrobe';
 import { cosplayGarmentIds, cosplayLookFor } from './cosplay-data';
 import { standaloneCosplayFor } from './standalone-cosplay';
+import { konohaLeafId } from './konoha-leaf-data';
 import { getGarment, hasOutfitArtwork, hoodieCombinations, hoodieTops, outfitCombinations, outfitCoverImage, outfitGarmentIds, outfitImage, outfitKey, outfitTuck, outfitUsesReference, shacketCombinations, sweatshirtCombinations, sweatshirtTops, wardrobe, type Outfit } from './wardrobe';
 
 type Hem = 'tucked' | 'untucked' | null;
@@ -76,7 +77,7 @@ export function outfitImageCoverage() {
   const combinations = [
     ...tops.filter(top => top.model !== 'hoodie' && top.model !== 'sweatshirt' && !cosplayGarmentIds.has(top.id)).flatMap(top => bottoms.flatMap(bottom =>
       (['tucked', 'untucked'] as const).map(hem => entry([top.id, bottom.id], hem)))),
-    ...longSleeves.flatMap(inner => halfSleeves.flatMap(outer => bottoms.map(bottom =>
+    ...longSleeves.filter(inner => inner.id !== konohaLeafId).flatMap(inner => halfSleeves.flatMap(outer => bottoms.map(bottom =>
       entry([inner.id, outer.id, bottom.id], null)))),
     ...shacketCombinations().map(outfit => entry(outfitGarmentIds(outfit), null)),
     ...hoodieCombinations().map(outfit => entry(outfitGarmentIds(outfit), 'untucked')),
@@ -104,6 +105,7 @@ export function outfitImageCoverage() {
       'Owned garments only: one crew, Henley or half-sleeve top with legacy trousers, tucked and untucked; one long-sleeve inner plus one owned half-sleeve outer with legacy trousers; the scoped smooth-crew-led open shacket style; one oversized hoodie untucked with scoped baggy cargo joggers; or one crew sweatshirt untucked with scoped cargo joggers or cargo jeans, without layers, plain straight-fit jeans or straight cargo trousers. Other tops with the cargo joggers remain unsupported.',
       'Layered styling uses the existing tucked-inner/untucked-outer convention; other layer orders, multiple bottoms, accessories and arbitrary garment subsets are not counted.',
       'Prospective owned layerings are included even when the current app cannot select them; this ledger does not add runtime support or recommend those combinations.',
+      'The Konoha Leaf graphic full sleeve has both standalone hems and compatible owned open shackets only. No ordinary half-over-full or historical outer studies, cargo joggers, carpenter jeans or closed costume jackets are in its scope.',
       'Private-key aliases and retained or held older image versions are not additional covered outfit photographs.',
       'Available means mapped current catalogue art, not exact garment reproduction, physical fit, human acceptance, corrected masthead spelling or globally unique poses.',
       'Paths and revision identifiers are included, not image bytes. Counts are photographs and deliverable files, not billable AI generation calls or credit prices.',

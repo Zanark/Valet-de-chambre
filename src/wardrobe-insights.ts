@@ -16,12 +16,14 @@ export const compositionIdentity = (look: Outfit): string =>
   `${outfitGarmentIds(look).join('--')}--${outfitTuck(look) ?? 'layered'}`;
 
 const compositions = new Map<string, Outfit[]>();
+const editorialRanks = new Map<string, number>();
 for (const look of outfitCombinations()) {
   if (outfitUsesReference(look) || !outfitGarmentIds(look).every(id => ownedIds.has(id))) continue;
   const identity = compositionIdentity(look);
   const group = compositions.get(identity) ?? [];
   group.push(look);
   compositions.set(identity, group);
+  editorialRanks.set(outfitKey(look), describeOutfit(look).score);
 }
 
 export function wardrobeInsights(ratings: Readonly<Record<string, number>>): WardrobeInsight[] {
@@ -31,7 +33,7 @@ export function wardrobeInsights(ratings: Readonly<Record<string, number>>): War
     const look = rated[0] ?? aliases[0];
     const rating = rated.length ? ratings[outfitKey(look)] : undefined;
     return { look, key, garmentIds: outfitGarmentIds(look), rating, excluded: rating !== undefined && rating <= 2,
-      relatedRatings: 0, affinity: 0, editorialRank: describeOutfit(look).score };
+      relatedRatings: 0, affinity: 0, editorialRank: editorialRanks.get(outfitKey(look))! };
   });
   const samples = entries.filter(entry => entry.rating !== undefined);
   for (const entry of entries) {

@@ -1,0 +1,2102 @@
+{
+  "konoha-leaf-long-sleeve--blue-jeans": {
+    "recommendation": {
+      "title": "Leaf curve / washed blue / tucked",
+      "mood": "everyday",
+      "score": 6,
+      "status": "recommended",
+      "principle": "Muted warm-cool balance",
+      "focalPoint": "Cream curved panel above washed denim",
+      "reason": "Recommend as an easy colour-blocked casual pairing, below the clearer black-denim anchor; the rank is editorial order, not personal stars."
+    },
+    "assessment": {
+      "points": [
+        25,
+        16,
+        15,
+        12,
+        12
+      ],
+      "note": "Konoha Leaf oversized full-sleeve T-shirt / washed blue jeans. Tucking the oversized cream/taupe/forest tee defines a boundary above the straight washed-blue jeans. Blue cools the taupe without displacing the cream front, while green sleeves keep the light torso framed. Curved contrast seams and denim provide enough detail for a relaxed composition. The medium-light jeans weaken the lower anchor, and the tucked oversized body may collect at the waist; actual clearance is unknown.",
+      "version": "valet-fashion-v37-konoha-leaf",
+      "reviewed": "2026-12-23",
+      "reviewer": "Copilot / model identity unavailable in this delegated session",
+      "evidence": "Metadata-led exact owned-composition review from .local/konoha/review-inputs.json, integration-result.json, current konoha-leaf-data.ts, wardrobe facts and style/rubric contracts. No photographs inspected. Fixed cream/off-white curved front, beige/taupe yoke/sides/back, forest-green sleeves/collar/cuffs, dark seamwork and embroidered emblem; no franchise bonus. Colours and geometry approximate; size, fibre, weight, dimensions, drape and personal fit unknown. No points for image, background, pose, watch, footwear or model. No personal stars or new editorial-production authority."
+    }
+  },
+  "konoha-leaf-long-sleeve--blue-jeans--untucked": {
+    "recommendation": {
+      "title": "Leaf curve / washed blue / free hem",
+      "mood": "everyday",
+      "score": 5,
+      "status": "recommended",
+      "principle": "Continuous relaxed volume",
+      "focalPoint": "Cream front framed by forest sleeves",
+      "reason": "Recommend the deliberately loose alternative, not a better fit claim; it trades the tucked waist break for an uninterrupted panelled top."
+    },
+    "assessment": {
+      "points": [
+        25,
+        16,
+        16,
+        12,
+        12
+      ],
+      "note": "Konoha Leaf oversized full-sleeve T-shirt / washed blue jeans. The free cream/taupe hem lets the oversized dropped-shoulder tee retain its described shape over straight washed-blue denim. Muted blue and forest green balance the warmer taupe; the cream curved front remains the brightest garment area. Denim supports the seam-led detail without adding pockets. The long light body and washed lower half can make a diffuse vertical column; actual hem length and drape are unverified.",
+      "version": "valet-fashion-v37-konoha-leaf",
+      "reviewed": "2026-12-23",
+      "reviewer": "Copilot / model identity unavailable in this delegated session",
+      "evidence": "Metadata-led exact owned-composition review from .local/konoha/review-inputs.json, integration-result.json, current konoha-leaf-data.ts, wardrobe facts and style/rubric contracts. No photographs inspected. Fixed cream/off-white curved front, beige/taupe yoke/sides/back, forest-green sleeves/collar/cuffs, dark seamwork and embroidered emblem; no franchise bonus. Colours and geometry approximate; size, fibre, weight, dimensions, drape and personal fit unknown. No points for image, background, pose, watch, footwear or model. No personal stars or new editorial-production authority."
+    }
+  },
+  "konoha-leaf-long-sleeve--black-cargos": {
+    "recommendation": {
+      "title": "Leaf curve / black denim / tucked",
+      "mood": "statement",
+      "score": 12,
+      "status": "recommended",
+      "principle": "Graphic cream on a dark utility base",
+      "focalPoint": "Cream panel and dark curved seam",
+      "reason": "Recommend as a leading new Konoha composition: decisive value structure and restrained utility character, without changing any older recommendation."
+    },
+    "assessment": {
+      "points": [
+        27,
+        18,
+        16,
+        12,
+        13
+      ],
+      "note": "Konoha Leaf oversized full-sleeve T-shirt / black cargo jeans. The fixed cream/taupe front and forest sleeves read clearly above black straight-leg cargo jeans. A tucked waist stops the pale front before the utility-pocket field, giving the tee one dominant graphic area and denim a supporting role. The green is muted rather than an extra vivid accent. Seamwork and cargo pockets both carry detail, so this is not minimal tailoring; oversized tuck bulk and real denim weight remain unknown.",
+      "version": "valet-fashion-v37-konoha-leaf",
+      "reviewed": "2026-12-23",
+      "reviewer": "Copilot / model identity unavailable in this delegated session",
+      "evidence": "Metadata-led exact owned-composition review from .local/konoha/review-inputs.json, integration-result.json, current konoha-leaf-data.ts, wardrobe facts and style/rubric contracts. No photographs inspected. Fixed cream/off-white curved front, beige/taupe yoke/sides/back, forest-green sleeves/collar/cuffs, dark seamwork and embroidered emblem; no franchise bonus. Colours and geometry approximate; size, fibre, weight, dimensions, drape and personal fit unknown. No points for image, background, pose, watch, footwear or model. No personal stars or new editorial-production authority."
+    }
+  },
+  "konoha-leaf-long-sleeve--black-cargos--untucked": {
+    "recommendation": {
+      "title": "Leaf curve / black denim / free hem",
+      "mood": "statement",
+      "score": 11,
+      "status": "recommended",
+      "principle": "Loose graphic top with grounded utility",
+      "focalPoint": "Unbroken cream curve above black cargos",
+      "reason": "Recommend for relaxed graphic character; the tucked counterpart has cleaner separation between the tee seamwork and cargo detail."
+    },
+    "assessment": {
+      "points": [
+        27,
+        18,
+        16,
+        11,
+        13
+      ],
+      "note": "Konoha Leaf oversized full-sleeve T-shirt / black cargo jeans. An untucked oversized cream/taupe/forest tee makes a clear light torso over black denim cargo legs. The forest sleeves and black lower half frame rather than compete with the curved front and small emblem. A free hem preserves the top as a single garment statement. It also brings the broad pale body closer to the thigh-pocket zone, concentrating volume and detail there; hem length and pocket visibility are not verified.",
+      "version": "valet-fashion-v37-konoha-leaf",
+      "reviewed": "2026-12-23",
+      "reviewer": "Copilot / model identity unavailable in this delegated session",
+      "evidence": "Metadata-led exact owned-composition review from .local/konoha/review-inputs.json, integration-result.json, current konoha-leaf-data.ts, wardrobe facts and style/rubric contracts. No photographs inspected. Fixed cream/off-white curved front, beige/taupe yoke/sides/back, forest-green sleeves/collar/cuffs, dark seamwork and embroidered emblem; no franchise bonus. Colours and geometry approximate; size, fibre, weight, dimensions, drape and personal fit unknown. No points for image, background, pose, watch, footwear or model. No personal stars or new editorial-production authority."
+    }
+  },
+  "konoha-leaf-long-sleeve--deep-charcoal-cargos": {
+    "recommendation": {
+      "title": "Leaf curve / charcoal denim / tucked",
+      "mood": "everyday",
+      "score": 9,
+      "status": "recommended",
+      "principle": "Softened graphic utility",
+      "focalPoint": "Cream front over very dark grey denim",
+      "reason": "Recommend as the quieter utility option; charcoal is not rejected automatically because this tee supplies its own light focal field."
+    },
+    "assessment": {
+      "points": [
+        26,
+        17,
+        16,
+        12,
+        12
+      ],
+      "note": "Konoha Leaf oversized full-sleeve T-shirt / deep charcoal cargo jeans. Very dark grey cargo denim anchors the cream/taupe/forest tee without the hard black boundary. Tucking clarifies the top-to-trouser transition, and straight legs continue the relaxed sleeves without assuming body fit. Green sleeves remain a distinct hue against charcoal, while pockets answer the curved stitching with practical detail. The softer lower contrast gives the emblem less graphic emphasis than black, and oversized waist bulk remains unmeasured.",
+      "version": "valet-fashion-v37-konoha-leaf",
+      "reviewed": "2026-12-23",
+      "reviewer": "Copilot / model identity unavailable in this delegated session",
+      "evidence": "Metadata-led exact owned-composition review from .local/konoha/review-inputs.json, integration-result.json, current konoha-leaf-data.ts, wardrobe facts and style/rubric contracts. No photographs inspected. Fixed cream/off-white curved front, beige/taupe yoke/sides/back, forest-green sleeves/collar/cuffs, dark seamwork and embroidered emblem; no franchise bonus. Colours and geometry approximate; size, fibre, weight, dimensions, drape and personal fit unknown. No points for image, background, pose, watch, footwear or model. No personal stars or new editorial-production authority."
+    }
+  },
+  "konoha-leaf-long-sleeve--deep-charcoal-cargos--untucked": {
+    "recommendation": {
+      "title": "Leaf curve / charcoal denim / free hem",
+      "mood": "everyday",
+      "score": 7,
+      "status": "recommended",
+      "principle": "Muted graphic relaxation",
+      "focalPoint": "Cream and forest colour blocking",
+      "reason": "Recommend a softer dark-denim alternative, behind the tucked charcoal recipe because the waist and pocket fields have less separation."
+    },
+    "assessment": {
+      "points": [
+        26,
+        17,
+        15,
+        11,
+        12
+      ],
+      "note": "Konoha Leaf oversized full-sleeve T-shirt / deep charcoal cargo jeans. The loose taupe-sided cream body and forest sleeves remain readable against deep-charcoal straight cargo jeans. Muted charcoal supplies a dark base without adding another coloured field, and the tee seams provide character that a flat charcoal-led top would lack. An untucked oversized hem approaches the cargo-pocket area, so the lower silhouette is less distinctly divided. Exact hem coverage, fabric thickness and actual drape are unknown.",
+      "version": "valet-fashion-v37-konoha-leaf",
+      "reviewed": "2026-12-23",
+      "reviewer": "Copilot / model identity unavailable in this delegated session",
+      "evidence": "Metadata-led exact owned-composition review from .local/konoha/review-inputs.json, integration-result.json, current konoha-leaf-data.ts, wardrobe facts and style/rubric contracts. No photographs inspected. Fixed cream/off-white curved front, beige/taupe yoke/sides/back, forest-green sleeves/collar/cuffs, dark seamwork and embroidered emblem; no franchise bonus. Colours and geometry approximate; size, fibre, weight, dimensions, drape and personal fit unknown. No points for image, background, pose, watch, footwear or model. No personal stars or new editorial-production authority."
+    }
+  },
+  "konoha-leaf-long-sleeve--olive-cargos": {
+    "recommendation": {
+      "title": "Leaf curve / olive denim / tucked",
+      "mood": "everyday",
+      "score": 0,
+      "status": "held",
+      "principle": "Related greens with a cream interruption",
+      "focalPoint": "Light curved front between muted greens",
+      "reason": "Hold for manual earthy styling: coherent, but the green-on-green utility emphasis is less focused than the black or charcoal alternatives in this contrast-first edit."
+    },
+    "assessment": {
+      "points": [
+        24,
+        15,
+        15,
+        11,
+        11
+      ],
+      "note": "Konoha Leaf oversized full-sleeve T-shirt / olive-green cargo jeans. Olive-green straight cargo denim relates to the fixed forest sleeves while cream and taupe interrupt a potentially heavy green column. Tucking makes the utility waistband a deliberate break, and denim pockets can support the top stitching. The olive denim is lighter and yellower than the forest, not an exact match; several earthy areas compete without a single dark lower anchor. Tuck bulk and calibrated cloth colours are unknown.",
+      "version": "valet-fashion-v37-konoha-leaf",
+      "reviewed": "2026-12-23",
+      "reviewer": "Copilot / model identity unavailable in this delegated session",
+      "evidence": "Metadata-led exact owned-composition review from .local/konoha/review-inputs.json, integration-result.json, current konoha-leaf-data.ts, wardrobe facts and style/rubric contracts. No photographs inspected. Fixed cream/off-white curved front, beige/taupe yoke/sides/back, forest-green sleeves/collar/cuffs, dark seamwork and embroidered emblem; no franchise bonus. Colours and geometry approximate; size, fibre, weight, dimensions, drape and personal fit unknown. No points for image, background, pose, watch, footwear or model. No personal stars or new editorial-production authority."
+    }
+  },
+  "konoha-leaf-long-sleeve--olive-cargos--untucked": {
+    "recommendation": {
+      "title": "Leaf curve / olive denim / free hem",
+      "mood": "everyday",
+      "score": 0,
+      "status": "held",
+      "principle": "Earth-tonal blocks with limited separation",
+      "focalPoint": "Cream panel amid taupe and olive",
+      "reason": "Hold this loose earthy variant separately from the tucked one; its more continuous volume makes the existing colour and detail competition harder to resolve."
+    },
+    "assessment": {
+      "points": [
+        23,
+        15,
+        14,
+        10,
+        11
+      ],
+      "note": "Konoha Leaf oversized full-sleeve T-shirt / olive-green cargo jeans. With a free oversized hem, the taupe-sided cream tee extends towards olive cargo pockets, while its forest sleeves create a second, deeper green. Cream remains a useful focal field, and straight denim legs keep the lower construction legible. The related greens and broad earthy torso crowd the transition rather than providing a distinct frame; seam and pocket detail also converge. No actual hem length or garment weight is established.",
+      "version": "valet-fashion-v37-konoha-leaf",
+      "reviewed": "2026-12-23",
+      "reviewer": "Copilot / model identity unavailable in this delegated session",
+      "evidence": "Metadata-led exact owned-composition review from .local/konoha/review-inputs.json, integration-result.json, current konoha-leaf-data.ts, wardrobe facts and style/rubric contracts. No photographs inspected. Fixed cream/off-white curved front, beige/taupe yoke/sides/back, forest-green sleeves/collar/cuffs, dark seamwork and embroidered emblem; no franchise bonus. Colours and geometry approximate; size, fibre, weight, dimensions, drape and personal fit unknown. No points for image, background, pose, watch, footwear or model. No personal stars or new editorial-production authority."
+    }
+  },
+  "konoha-leaf-long-sleeve--light-grey-jeans": {
+    "recommendation": {
+      "title": "Leaf curve / pale grey denim / tucked",
+      "mood": "minimal",
+      "score": 0,
+      "status": "held",
+      "principle": "Cool pale base with dark sleeve brackets",
+      "focalPoint": "Forest sleeves around the cream front",
+      "reason": "Hold as a valid softer palette rather than an automatic neutral recommendation; the light-on-light body is less decisive for this owner-directed edit."
+    },
+    "assessment": {
+      "points": [
+        24,
+        14,
+        16,
+        11,
+        11
+      ],
+      "note": "Konoha Leaf oversized full-sleeve T-shirt / light-grey plain denim. Light-grey plain straight denim avoids cargo-pocket competition and gives the forest sleeves clear chromatic priority around cream and taupe. Tucking supplies a waist boundary that the similarly light torso and trousers would otherwise lack. The pale lower field still competes in value with the curved cream panel, reducing the desired focal hierarchy; contrast stitching must do more of the organising. Real tucked volume and the grey dye are approximate.",
+      "version": "valet-fashion-v37-konoha-leaf",
+      "reviewed": "2026-12-23",
+      "reviewer": "Copilot / model identity unavailable in this delegated session",
+      "evidence": "Metadata-led exact owned-composition review from .local/konoha/review-inputs.json, integration-result.json, current konoha-leaf-data.ts, wardrobe facts and style/rubric contracts. No photographs inspected. Fixed cream/off-white curved front, beige/taupe yoke/sides/back, forest-green sleeves/collar/cuffs, dark seamwork and embroidered emblem; no franchise bonus. Colours and geometry approximate; size, fibre, weight, dimensions, drape and personal fit unknown. No points for image, background, pose, watch, footwear or model. No personal stars or new editorial-production authority."
+    }
+  },
+  "konoha-leaf-long-sleeve--light-grey-jeans--untucked": {
+    "recommendation": {
+      "title": "Leaf curve / pale grey denim / free hem",
+      "mood": "minimal",
+      "score": 0,
+      "status": "held",
+      "principle": "Light column with green sleeve punctuation",
+      "focalPoint": "Dark forest sleeves against pale fields",
+      "reason": "Hold the free-hem pale study: legitimate quiet colour blocking, but less structured than its tucked counterpart and not the strongest character edit."
+    },
+    "assessment": {
+      "points": [
+        24,
+        13,
+        15,
+        11,
+        10
+      ],
+      "note": "Konoha Leaf oversized full-sleeve T-shirt / light-grey plain denim. The untucked cream/taupe tee over light-grey straight denim forms a largely pale central column, punctuated by forest sleeves and collar. Plain jeans leave the curved seam and emblem unobstructed by extra pocket detail. The relaxed hem suits the oversized top in principle, but it removes the waist interruption between two light fields, weakening the front-panel focus. Actual hem length, surface and drape remain unknown.",
+      "version": "valet-fashion-v37-konoha-leaf",
+      "reviewed": "2026-12-23",
+      "reviewer": "Copilot / model identity unavailable in this delegated session",
+      "evidence": "Metadata-led exact owned-composition review from .local/konoha/review-inputs.json, integration-result.json, current konoha-leaf-data.ts, wardrobe facts and style/rubric contracts. No photographs inspected. Fixed cream/off-white curved front, beige/taupe yoke/sides/back, forest-green sleeves/collar/cuffs, dark seamwork and embroidered emblem; no franchise bonus. Colours and geometry approximate; size, fibre, weight, dimensions, drape and personal fit unknown. No points for image, background, pose, watch, footwear or model. No personal stars or new editorial-production authority."
+    }
+  },
+  "konoha-leaf-long-sleeve--indigo-cargo-jeans": {
+    "recommendation": {
+      "title": "Leaf curve / indigo cargo denim / tucked",
+      "mood": "statement",
+      "score": 10,
+      "status": "recommended",
+      "principle": "Light graphic torso above deep blue utility",
+      "focalPoint": "Cream panel over dark indigo denim",
+      "reason": "Recommend the richly detailed dark-blue alternative; its deliberate utility construction carries more visual activity than the simpler black-denim pairing."
+    },
+    "assessment": {
+      "points": [
+        26,
+        18,
+        15,
+        12,
+        13
+      ],
+      "note": "Konoha Leaf oversized full-sleeve T-shirt / dark indigo cargo jeans. Deep indigo wide straight cargo jeans give the fixed cream/taupe/forest tee a cool dark base. Tucking distinguishes the rounded front seam from the large slanted hip patches and flap thigh pockets; gold-brown stitching quietly relates to taupe. The wide open hems balance the oversized sleeves without proving fit. Cargo stitching and the emblem make two detail registers, and tucked body bulk is unverified.",
+      "version": "valet-fashion-v37-konoha-leaf",
+      "reviewed": "2026-12-23",
+      "reviewer": "Copilot / model identity unavailable in this delegated session",
+      "evidence": "Metadata-led exact owned-composition review from .local/konoha/review-inputs.json, integration-result.json, current konoha-leaf-data.ts, wardrobe facts and style/rubric contracts. No photographs inspected. Fixed cream/off-white curved front, beige/taupe yoke/sides/back, forest-green sleeves/collar/cuffs, dark seamwork and embroidered emblem; no franchise bonus. Colours and geometry approximate; size, fibre, weight, dimensions, drape and personal fit unknown. No points for image, background, pose, watch, footwear or model. No personal stars or new editorial-production authority."
+    }
+  },
+  "konoha-leaf-long-sleeve--indigo-cargo-jeans--untucked": {
+    "recommendation": {
+      "title": "Leaf curve / indigo cargo denim / free hem",
+      "mood": "statement",
+      "score": 8,
+      "status": "recommended",
+      "principle": "Broad light top over a dark wide leg",
+      "focalPoint": "Cream curve against indigo utility denim",
+      "reason": "Recommend a relaxed utility statement, below the tucked indigo version because its large patch pockets and free tee body have less defined visual territory."
+    },
+    "assessment": {
+      "points": [
+        26,
+        18,
+        15,
+        11,
+        12
+      ],
+      "note": "Konoha Leaf oversized full-sleeve T-shirt / dark indigo cargo jeans. The loose cream/taupe/forest tee maintains a strong light-dark relationship with wide straight indigo cargos. Forest and blue remain muted supporting colours, while the light front and curved seam lead. Open lower hems answer the oversized upper shape rather than introducing gathered ankles. The free top hem can overlap the large slanted hip patches, compressing several details near the hips; its actual reach and cloth thickness are unknown.",
+      "version": "valet-fashion-v37-konoha-leaf",
+      "reviewed": "2026-12-23",
+      "reviewer": "Copilot / model identity unavailable in this delegated session",
+      "evidence": "Metadata-led exact owned-composition review from .local/konoha/review-inputs.json, integration-result.json, current konoha-leaf-data.ts, wardrobe facts and style/rubric contracts. No photographs inspected. Fixed cream/off-white curved front, beige/taupe yoke/sides/back, forest-green sleeves/collar/cuffs, dark seamwork and embroidered emblem; no franchise bonus. Colours and geometry approximate; size, fibre, weight, dimensions, drape and personal fit unknown. No points for image, background, pose, watch, footwear or model. No personal stars or new editorial-production authority."
+    }
+  },
+  "konoha-leaf-long-sleeve--beige-pleated-joggers": {
+    "recommendation": {
+      "title": "Leaf curve / beige sewn pleats / tucked",
+      "mood": "minimal",
+      "score": 0,
+      "status": "held",
+      "principle": "Warm tonal continuity with a waist break",
+      "focalPoint": "Forest sleeves enclosing cream and beige",
+      "reason": "Hold the carefully tonal tucked option: stronger colour continuity than pale grey, but insufficient focal separation for a leading contrast-first recommendation."
+    },
+    "assessment": {
+      "points": [
+        26,
+        14,
+        16,
+        12,
+        11
+      ],
+      "note": "Konoha Leaf oversized full-sleeve T-shirt / beige pleated joggers. Beige drawstring joggers extend the tee taupe into a pale earth-tonal lower half; forest sleeves provide the main dark structure around the cream curved front. Tucking exposes a definite waist division, and permanently sewn raised front folds carry a vertical line towards wide open hems. These are relaxed joggers, not tailored trousers. Similar pale values dilute the front-panel hierarchy, and oversized tuck bulk is not known.",
+      "version": "valet-fashion-v37-konoha-leaf",
+      "reviewed": "2026-12-23",
+      "reviewer": "Copilot / model identity unavailable in this delegated session",
+      "evidence": "Metadata-led exact owned-composition review from .local/konoha/review-inputs.json, integration-result.json, current konoha-leaf-data.ts, wardrobe facts and style/rubric contracts. No photographs inspected. Fixed cream/off-white curved front, beige/taupe yoke/sides/back, forest-green sleeves/collar/cuffs, dark seamwork and embroidered emblem; no franchise bonus. Colours and geometry approximate; size, fibre, weight, dimensions, drape and personal fit unknown. No points for image, background, pose, watch, footwear or model. No personal stars or new editorial-production authority."
+    }
+  },
+  "konoha-leaf-long-sleeve--beige-pleated-joggers--untucked": {
+    "recommendation": {
+      "title": "Leaf curve / beige sewn pleats / free hem",
+      "mood": "everyday",
+      "score": 0,
+      "status": "held",
+      "principle": "Pale earth column with retained front folds",
+      "focalPoint": "Forest sleeves and dark curved seam",
+      "reason": "Hold for loose tonal dressing; preserving the full tee shape does not compensate for the weaker pale-body separation in this edit."
+    },
+    "assessment": {
+      "points": [
+        25,
+        13,
+        15,
+        12,
+        11
+      ],
+      "note": "Konoha Leaf oversized full-sleeve T-shirt / beige pleated joggers. The untucked cream/taupe/forest tee and beige wide open-hem joggers share a warm pale centre. Sewn raised front pintucks still supply long lower-leg structure, so the bottom is not a blank sweatpant; the small emblem and curved seam remain upper detail. Without a waist break the beige can merge with the taupe side body, and the oversized hem may conceal the fold origins. Actual coverage and drape remain unverified.",
+      "version": "valet-fashion-v37-konoha-leaf",
+      "reviewed": "2026-12-23",
+      "reviewer": "Copilot / model identity unavailable in this delegated session",
+      "evidence": "Metadata-led exact owned-composition review from .local/konoha/review-inputs.json, integration-result.json, current konoha-leaf-data.ts, wardrobe facts and style/rubric contracts. No photographs inspected. Fixed cream/off-white curved front, beige/taupe yoke/sides/back, forest-green sleeves/collar/cuffs, dark seamwork and embroidered emblem; no franchise bonus. Colours and geometry approximate; size, fibre, weight, dimensions, drape and personal fit unknown. No points for image, background, pose, watch, footwear or model. No personal stars or new editorial-production authority."
+    }
+  },
+  "konoha-leaf-long-sleeve--black-pleated-joggers": {
+    "recommendation": {
+      "title": "Leaf curve / black sewn pleats / tucked",
+      "mood": "minimal",
+      "score": 12,
+      "status": "recommended",
+      "principle": "Graphic top over uninterrupted folded legs",
+      "focalPoint": "Cream curve above a black vertical base",
+      "reason": "Recommend as a leading cleaner alternative to black cargos: less pocket competition, with sewn front-fold structure rather than an invented tailored finish."
+    },
+    "assessment": {
+      "points": [
+        27,
+        18,
+        17,
+        12,
+        12
+      ],
+      "note": "Konoha Leaf oversized full-sleeve T-shirt / black pleated joggers. Black wide open-hem joggers make a quiet dark ground for the cream/taupe/forest tee. Tucking provides a readable waist boundary, while permanently sewn raised front folds extend clean verticals below the curved upper seam. No cargo pockets compete with the emblem, and the relaxed legs suit an oversized top without implying personal fit. The drawstring waist remains casual, and actual fabric weight and tucked bulk are unknown.",
+      "version": "valet-fashion-v37-konoha-leaf",
+      "reviewed": "2026-12-23",
+      "reviewer": "Copilot / model identity unavailable in this delegated session",
+      "evidence": "Metadata-led exact owned-composition review from .local/konoha/review-inputs.json, integration-result.json, current konoha-leaf-data.ts, wardrobe facts and style/rubric contracts. No photographs inspected. Fixed cream/off-white curved front, beige/taupe yoke/sides/back, forest-green sleeves/collar/cuffs, dark seamwork and embroidered emblem; no franchise bonus. Colours and geometry approximate; size, fibre, weight, dimensions, drape and personal fit unknown. No points for image, background, pose, watch, footwear or model. No personal stars or new editorial-production authority."
+    }
+  },
+  "konoha-leaf-long-sleeve--black-pleated-joggers--untucked": {
+    "recommendation": {
+      "title": "Leaf curve / black sewn pleats / free hem",
+      "mood": "minimal",
+      "score": 10,
+      "status": "recommended",
+      "principle": "Loose cream body against dark verticals",
+      "focalPoint": "Cream panel and lower sewn fold lines",
+      "reason": "Recommend the easy open-hem alternative; the tucked recipe displays the jogger construction more clearly without claiming it is tailored."
+    },
+    "assessment": {
+      "points": [
+        27,
+        18,
+        16,
+        12,
+        12
+      ],
+      "note": "Konoha Leaf oversized full-sleeve T-shirt / black pleated joggers. The free cream/taupe body is distinct over black relaxed wide joggers, with forest sleeves retaining a muted colour frame. Permanently sewn raised front folds and open hems give the dark legs direction without cargo pockets; the top emblem remains a small clothing detail. The free hem preserves the rounded front composition but can hide the upper folds and soften the waist. No actual garment lengths, weight or fit were inspected.",
+      "version": "valet-fashion-v37-konoha-leaf",
+      "reviewed": "2026-12-23",
+      "reviewer": "Copilot / model identity unavailable in this delegated session",
+      "evidence": "Metadata-led exact owned-composition review from .local/konoha/review-inputs.json, integration-result.json, current konoha-leaf-data.ts, wardrobe facts and style/rubric contracts. No photographs inspected. Fixed cream/off-white curved front, beige/taupe yoke/sides/back, forest-green sleeves/collar/cuffs, dark seamwork and embroidered emblem; no franchise bonus. Colours and geometry approximate; size, fibre, weight, dimensions, drape and personal fit unknown. No points for image, background, pose, watch, footwear or model. No personal stars or new editorial-production authority."
+    }
+  },
+  "konoha-leaf-long-sleeve--navy-blue-pleated-joggers": {
+    "recommendation": {
+      "title": "Leaf curve / deep navy sewn pleats / tucked",
+      "mood": "everyday",
+      "score": 11,
+      "status": "recommended",
+      "principle": "Deep cool base under warm light panels",
+      "focalPoint": "Cream front above very dark navy folds",
+      "reason": "Recommend the deep-blue folded-leg pairing: a controlled warm-light/cool-dark composition, not a recolouring of the washed-blue denim score."
+    },
+    "assessment": {
+      "points": [
+        26,
+        18,
+        17,
+        12,
+        12
+      ],
+      "note": "Konoha Leaf oversized full-sleeve T-shirt / navy blue pleated joggers. The owner-corrected very dark navy joggers, not bright blue trousers, anchor the cream/taupe/forest tee. Tucking separates its light front from the dark drawstring waist; sewn raised front folds continue into wide open hems without cargo-pocket distraction. Forest sleeves and navy are close in depth but different in hue, giving quiet colour rather than flat neutrality. Unknown tuck bulk and uncalibrated near-dark dyes limit precision.",
+      "version": "valet-fashion-v37-konoha-leaf",
+      "reviewed": "2026-12-23",
+      "reviewer": "Copilot / model identity unavailable in this delegated session",
+      "evidence": "Metadata-led exact owned-composition review from .local/konoha/review-inputs.json, integration-result.json, current konoha-leaf-data.ts, wardrobe facts and style/rubric contracts. No photographs inspected. Fixed cream/off-white curved front, beige/taupe yoke/sides/back, forest-green sleeves/collar/cuffs, dark seamwork and embroidered emblem; no franchise bonus. Colours and geometry approximate; size, fibre, weight, dimensions, drape and personal fit unknown. No points for image, background, pose, watch, footwear or model. No personal stars or new editorial-production authority."
+    }
+  },
+  "konoha-leaf-long-sleeve--navy-blue-pleated-joggers--untucked": {
+    "recommendation": {
+      "title": "Leaf curve / deep navy sewn pleats / free hem",
+      "mood": "everyday",
+      "score": 9,
+      "status": "recommended",
+      "principle": "Relaxed light torso on a deep navy column",
+      "focalPoint": "Cream curve against dark navy legs",
+      "reason": "Recommend for soft dark-blue grounding, with a less explicit waist and front-fold presentation than the independently reviewed tucked version."
+    },
+    "assessment": {
+      "points": [
+        26,
+        17,
+        16,
+        12,
+        12
+      ],
+      "note": "Konoha Leaf oversized full-sleeve T-shirt / navy blue pleated joggers. An untucked oversized cream/taupe tee remains prominent over the corrected near-dark navy joggers. Forest sleeves supply related depth, while navy stays cooler and subordinate; sewn raised front folds add lower structure without extra pockets. Open hems keep the lower outline relaxed rather than cuffed. The longer light body may obscure the fold tops and compress the visible leg field, so exact proportions cannot be asserted without lengths.",
+      "version": "valet-fashion-v37-konoha-leaf",
+      "reviewed": "2026-12-23",
+      "reviewer": "Copilot / model identity unavailable in this delegated session",
+      "evidence": "Metadata-led exact owned-composition review from .local/konoha/review-inputs.json, integration-result.json, current konoha-leaf-data.ts, wardrobe facts and style/rubric contracts. No photographs inspected. Fixed cream/off-white curved front, beige/taupe yoke/sides/back, forest-green sleeves/collar/cuffs, dark seamwork and embroidered emblem; no franchise bonus. Colours and geometry approximate; size, fibre, weight, dimensions, drape and personal fit unknown. No points for image, background, pose, watch, footwear or model. No personal stars or new editorial-production authority."
+    }
+  },
+  "konoha-leaf-long-sleeve--olive-green-pleated-joggers": {
+    "recommendation": {
+      "title": "Leaf curve / deep olive sewn pleats / tucked",
+      "mood": "everyday",
+      "score": 8,
+      "status": "recommended",
+      "principle": "Deep related greens separated by cream",
+      "focalPoint": "Cream curved front over dark olive folds",
+      "reason": "Recommend this dark olive variant on its own merits; its deep value and pocket-free folded legs resolve more clearly than the lighter olive cargo-denim pair."
+    },
+    "assessment": {
+      "points": [
+        26,
+        17,
+        16,
+        12,
+        12
+      ],
+      "note": "Konoha Leaf oversized full-sleeve T-shirt / olive green pleated joggers. The corrected deep olive joggers are much darker than khaki, allowing the cream/taupe torso to remain the light focus. Forest sleeves echo, but do not exactly match, the muted olive legs. A tucked waist and permanently sewn raised front folds organise the relaxed wide open hems without cargo-pocket activity. The earthy hue grouping has less crisp chromatic separation than navy or black, and actual tuck bulk and drape are unknown.",
+      "version": "valet-fashion-v37-konoha-leaf",
+      "reviewed": "2026-12-23",
+      "reviewer": "Copilot / model identity unavailable in this delegated session",
+      "evidence": "Metadata-led exact owned-composition review from .local/konoha/review-inputs.json, integration-result.json, current konoha-leaf-data.ts, wardrobe facts and style/rubric contracts. No photographs inspected. Fixed cream/off-white curved front, beige/taupe yoke/sides/back, forest-green sleeves/collar/cuffs, dark seamwork and embroidered emblem; no franchise bonus. Colours and geometry approximate; size, fibre, weight, dimensions, drape and personal fit unknown. No points for image, background, pose, watch, footwear or model. No personal stars or new editorial-production authority."
+    }
+  },
+  "konoha-leaf-long-sleeve--olive-green-pleated-joggers--untucked": {
+    "recommendation": {
+      "title": "Leaf curve / deep olive sewn pleats / free hem",
+      "mood": "everyday",
+      "score": 6,
+      "status": "recommended",
+      "principle": "Loose pale front on deep earth verticals",
+      "focalPoint": "Cream front between forest and deep olive",
+      "reason": "Recommend as a restrained earthy loose look, behind the tucked deep-olive version because its waist and fold transitions are less articulated."
+    },
+    "assessment": {
+      "points": [
+        25,
+        17,
+        16,
+        11,
+        12
+      ],
+      "note": "Konoha Leaf oversized full-sleeve T-shirt / olive green pleated joggers. The free cream/taupe/forest tee has enough value contrast against the owner-corrected dark olive joggers to avoid a flat green column. Raised sewn front folds and wide open hems give the lower half direction, rather than tactical or cuffed geometry. The top body preserves its panelled identity untucked, but can hide the fold origins; forest and olive provide only restrained hue separation. Real lengths, fibre and drape are unknown.",
+      "version": "valet-fashion-v37-konoha-leaf",
+      "reviewed": "2026-12-23",
+      "reviewer": "Copilot / model identity unavailable in this delegated session",
+      "evidence": "Metadata-led exact owned-composition review from .local/konoha/review-inputs.json, integration-result.json, current konoha-leaf-data.ts, wardrobe facts and style/rubric contracts. No photographs inspected. Fixed cream/off-white curved front, beige/taupe yoke/sides/back, forest-green sleeves/collar/cuffs, dark seamwork and embroidered emblem; no franchise bonus. Colours and geometry approximate; size, fibre, weight, dimensions, drape and personal fit unknown. No points for image, background, pose, watch, footwear or model. No personal stars or new editorial-production authority."
+    }
+  },
+  "konoha-leaf-long-sleeve--brown-pleated-joggers": {
+    "recommendation": {
+      "title": "Leaf curve / brown sewn pleats / tucked",
+      "mood": "everyday",
+      "score": 7,
+      "status": "recommended",
+      "principle": "Warm earth support with a forest frame",
+      "focalPoint": "Cream seamwork above brown vertical folds",
+      "reason": "Recommend a considered earth palette with real front-fold structure; its softer value hierarchy puts it below the deep navy and black versions."
+    },
+    "assessment": {
+      "points": [
+        26,
+        16,
+        16,
+        12,
+        12
+      ],
+      "note": "Konoha Leaf oversized full-sleeve T-shirt / brown pleated joggers. Brown open-hem joggers pick up the warmth of the taupe panels while forest sleeves keep the cream front framed. Tucking interrupts the warm body-to-leg sequence; raised sewn pintucks introduce vertical discipline beneath the rounded upper seam. This is not the separately reserved brown-top/washed-blue pairing and contains no blue denim. Brown provides a mid-dark rather than black anchor, and actual oversized tuck volume remains unknown.",
+      "version": "valet-fashion-v37-konoha-leaf",
+      "reviewed": "2026-12-23",
+      "reviewer": "Copilot / model identity unavailable in this delegated session",
+      "evidence": "Metadata-led exact owned-composition review from .local/konoha/review-inputs.json, integration-result.json, current konoha-leaf-data.ts, wardrobe facts and style/rubric contracts. No photographs inspected. Fixed cream/off-white curved front, beige/taupe yoke/sides/back, forest-green sleeves/collar/cuffs, dark seamwork and embroidered emblem; no franchise bonus. Colours and geometry approximate; size, fibre, weight, dimensions, drape and personal fit unknown. No points for image, background, pose, watch, footwear or model. No personal stars or new editorial-production authority."
+    }
+  },
+  "konoha-leaf-long-sleeve--brown-pleated-joggers--untucked": {
+    "recommendation": {
+      "title": "Leaf curve / brown sewn pleats / free hem",
+      "mood": "everyday",
+      "score": 0,
+      "status": "held",
+      "principle": "Continuous earth palette with folded legs",
+      "focalPoint": "Cream curve over taupe and brown",
+      "reason": "Hold this free-hem earth study rather than transferring the tucked recommendation: the weaker waist break reduces the clarity that makes the tucked brown composition persuasive."
+    },
+    "assessment": {
+      "points": [
+        25,
+        15,
+        15,
+        12,
+        11
+      ],
+      "note": "Konoha Leaf oversized full-sleeve T-shirt / brown pleated joggers. The loose taupe-sided cream tee extends into brown relaxed joggers, with forest sleeves supplying a darker cool-green counterweight. Sewn raised front folds give the wide open legs structure, and the curved top seam retains an upper focal shape. The untucked hem makes the taupe/brown warmth more continuous and may cover the fold starts, so the lower transition loses definition. Exact coverage and actual cloth behaviour are unknown.",
+      "version": "valet-fashion-v37-konoha-leaf",
+      "reviewed": "2026-12-23",
+      "reviewer": "Copilot / model identity unavailable in this delegated session",
+      "evidence": "Metadata-led exact owned-composition review from .local/konoha/review-inputs.json, integration-result.json, current konoha-leaf-data.ts, wardrobe facts and style/rubric contracts. No photographs inspected. Fixed cream/off-white curved front, beige/taupe yoke/sides/back, forest-green sleeves/collar/cuffs, dark seamwork and embroidered emblem; no franchise bonus. Colours and geometry approximate; size, fibre, weight, dimensions, drape and personal fit unknown. No points for image, background, pose, watch, footwear or model. No personal stars or new editorial-production authority."
+    }
+  },
+  "konoha-leaf-long-sleeve--grey-pleated-joggers": {
+    "recommendation": {
+      "title": "Leaf curve / grey sewn pleats / tucked",
+      "mood": "minimal",
+      "score": 5,
+      "status": "recommended",
+      "principle": "Cool grey verticals with a defined light waist",
+      "focalPoint": "Forest-bracketed cream front",
+      "reason": "Recommend as the restrained folded-leg option, at a modest rank because the grey approximation and softer value structure warrant caution."
+    },
+    "assessment": {
+      "points": [
+        24,
+        16,
+        17,
+        12,
+        11
+      ],
+      "note": "Konoha Leaf oversized full-sleeve T-shirt / grey pleated joggers. Mid-grey wide open-hem joggers sit below the cream front in value without introducing a competing hue, letting taupe and forest retain the colour story. Tucking marks the waist, and sewn raised front folds add ordered lower detail rather than cargo bulk. The palette is quieter than the black version and less distinctive at the waist. No grey garment photo was supplied; its colour and construction are extrapolated metadata, not visual inspection.",
+      "version": "valet-fashion-v37-konoha-leaf",
+      "reviewed": "2026-12-23",
+      "reviewer": "Copilot / model identity unavailable in this delegated session",
+      "evidence": "Metadata-led exact owned-composition review from .local/konoha/review-inputs.json, integration-result.json, current konoha-leaf-data.ts, wardrobe facts and style/rubric contracts. No photographs inspected. Fixed cream/off-white curved front, beige/taupe yoke/sides/back, forest-green sleeves/collar/cuffs, dark seamwork and embroidered emblem; no franchise bonus. Colours and geometry approximate; size, fibre, weight, dimensions, drape and personal fit unknown. No points for image, background, pose, watch, footwear or model. No personal stars or new editorial-production authority."
+    }
+  },
+  "konoha-leaf-long-sleeve--grey-pleated-joggers--untucked": {
+    "recommendation": {
+      "title": "Leaf curve / grey sewn pleats / free hem",
+      "mood": "minimal",
+      "score": 0,
+      "status": "held",
+      "principle": "Soft neutral lower field beneath a loose panelled tee",
+      "focalPoint": "Cream front with forest sleeve edges",
+      "reason": "Hold this softer free-hem variant: the tucked grey look earns its recommendation through a clearer waist and fold presentation, not through neutral-colour privilege."
+    },
+    "assessment": {
+      "points": [
+        24,
+        15,
+        15,
+        12,
+        11
+      ],
+      "note": "Konoha Leaf oversized full-sleeve T-shirt / grey pleated joggers. A free cream/taupe/forest tee over mid-grey wide joggers keeps the upper colour blocking dominant without adding another coloured leg field. Permanently sewn raised front folds still structure the open-hem legs. The broad untucked body softens their starting point and the light-to-mid value transition, leaving less intentional lower organisation than the tucked recipe. Grey has no supplied garment photograph; actual lengths, surface and fit remain unknown.",
+      "version": "valet-fashion-v37-konoha-leaf",
+      "reviewed": "2026-12-23",
+      "reviewer": "Copilot / model identity unavailable in this delegated session",
+      "evidence": "Metadata-led exact owned-composition review from .local/konoha/review-inputs.json, integration-result.json, current konoha-leaf-data.ts, wardrobe facts and style/rubric contracts. No photographs inspected. Fixed cream/off-white curved front, beige/taupe yoke/sides/back, forest-green sleeves/collar/cuffs, dark seamwork and embroidered emblem; no franchise bonus. Colours and geometry approximate; size, fibre, weight, dimensions, drape and personal fit unknown. No points for image, background, pose, watch, footwear or model. No personal stars or new editorial-production authority."
+    }
+  },
+  "konoha-leaf-long-sleeve--blue-jeans--outer-navy-corduroy-shacket": {
+    "recommendation": {
+      "title": "Leaf aperture / navy cord / washed denim",
+      "mood": "everyday",
+      "score": 6,
+      "status": "recommended",
+      "principle": "Dark open frame with a washed-blue release",
+      "focalPoint": "Cream aperture inside navy corduroy",
+      "reason": "Recommend a considered framed-denim look, below the strongest standalone dark pairings because the extra layer hides distinctive sleeve colour and adds unresolved volume."
+    },
+    "assessment": {
+      "points": [
+        25,
+        17,
+        14,
+        12,
+        12
+      ],
+      "note": "Konoha Leaf oversized full-sleeve T-shirt / Navy corduroy oversized shacket / washed blue jeans. The open untucked navy corduroy shacket surrounds a tucked cream/taupe/forest tee; forest sleeves are largely concealed rather than a second visible sleeve layer. Washed-blue straight jeans lighten the lower half and distinguish it from the dark outer. Vertical wales support the central light opening, but flap chest pockets share detail with the tee seam and emblem. The oversized inner beneath an oversized outer has unknown sleeve clearance and bulk.",
+      "version": "valet-fashion-v37-konoha-leaf",
+      "reviewed": "2026-12-23",
+      "reviewer": "Copilot / model identity unavailable in this delegated session",
+      "evidence": "Metadata-led exact owned-composition review from .local/konoha/review-inputs.json, integration-result.json, current konoha-leaf-data.ts, wardrobe facts and style/rubric contracts. No photographs inspected. Fixed cream/off-white curved front, beige/taupe yoke/sides/back, forest-green sleeves/collar/cuffs, dark seamwork and embroidered emblem; no franchise bonus. Colours and geometry approximate; size, fibre, weight, dimensions, drape and personal fit unknown. No points for image, background, pose, watch, footwear or model. No personal stars or new editorial-production authority."
+    }
+  },
+  "konoha-leaf-long-sleeve--black-cargos--outer-navy-corduroy-shacket": {
+    "recommendation": {
+      "title": "Leaf aperture / navy cord / black cargo denim",
+      "mood": "statement",
+      "score": 8,
+      "status": "recommended",
+      "principle": "Light central aperture within dark utility fields",
+      "focalPoint": "Cream front between open navy edges",
+      "reason": "Recommend the controlled dark-framed utility composition; it gains enclosure, not an automatic layering bonus, and remains less spare than the standalone black pair."
+    },
+    "assessment": {
+      "points": [
+        26,
+        18,
+        14,
+        11,
+        12
+      ],
+      "note": "Konoha Leaf oversized full-sleeve T-shirt / Navy corduroy oversized shacket / black cargo jeans. Open navy corduroy and black straight cargo denim build a dark frame around the tucked tee cream front, taupe fragments and forest collar. Black legs keep the cool navy outer distinct without adding another hue. Cord wales, flap chest pockets and denim thigh pockets create a coherent but fairly busy utility register around curved seamwork. Most forest sleeves are covered; actual doubled-sleeve room and oversized tuck bulk remain unknown.",
+      "version": "valet-fashion-v37-konoha-leaf",
+      "reviewed": "2026-12-23",
+      "reviewer": "Copilot / model identity unavailable in this delegated session",
+      "evidence": "Metadata-led exact owned-composition review from .local/konoha/review-inputs.json, integration-result.json, current konoha-leaf-data.ts, wardrobe facts and style/rubric contracts. No photographs inspected. Fixed cream/off-white curved front, beige/taupe yoke/sides/back, forest-green sleeves/collar/cuffs, dark seamwork and embroidered emblem; no franchise bonus. Colours and geometry approximate; size, fibre, weight, dimensions, drape and personal fit unknown. No points for image, background, pose, watch, footwear or model. No personal stars or new editorial-production authority."
+    }
+  },
+  "konoha-leaf-long-sleeve--deep-charcoal-cargos--outer-navy-corduroy-shacket": {
+    "recommendation": {
+      "title": "Leaf aperture / navy cord / charcoal cargo denim",
+      "mood": "everyday",
+      "score": 5,
+      "status": "recommended",
+      "principle": "Separated dark materials around a pale centre",
+      "focalPoint": "Tucked cream curve inside a navy opening",
+      "reason": "Recommend as a quiet material-led layer, at a lower rank than navy over black cargos because its dark-field hierarchy is softer."
+    },
+    "assessment": {
+      "points": [
+        25,
+        17,
+        14,
+        11,
+        12
+      ],
+      "note": "Konoha Leaf oversized full-sleeve T-shirt / Navy corduroy oversized shacket / deep charcoal cargo jeans. Deep-charcoal cargo denim gives the navy open corduroy outer a slightly lighter dark base; the tucked cream/taupe tee and forest collar interrupt both. Wale direction and denim pockets distinguish the dark fields without claiming exact fabric weight. The outer conceals the tee forest sleeves and some curved side seamwork, while cargo and chest pockets compete at different heights. Oversized inner/outer clearance is unverified.",
+      "version": "valet-fashion-v37-konoha-leaf",
+      "reviewed": "2026-12-23",
+      "reviewer": "Copilot / model identity unavailable in this delegated session",
+      "evidence": "Metadata-led exact owned-composition review from .local/konoha/review-inputs.json, integration-result.json, current konoha-leaf-data.ts, wardrobe facts and style/rubric contracts. No photographs inspected. Fixed cream/off-white curved front, beige/taupe yoke/sides/back, forest-green sleeves/collar/cuffs, dark seamwork and embroidered emblem; no franchise bonus. Colours and geometry approximate; size, fibre, weight, dimensions, drape and personal fit unknown. No points for image, background, pose, watch, footwear or model. No personal stars or new editorial-production authority."
+    }
+  },
+  "konoha-leaf-long-sleeve--olive-cargos--outer-navy-corduroy-shacket": {
+    "recommendation": {
+      "title": "Leaf aperture / navy cord / olive cargo denim",
+      "mood": "everyday",
+      "score": 0,
+      "status": "held",
+      "principle": "Cool outer against an earthy utility base",
+      "focalPoint": "Cream centre framed by navy",
+      "reason": "Hold the multi-earth/cool utility layer: plausible but less focused than the standalone olive study or the navy frame with a neutral dark bottom."
+    },
+    "assessment": {
+      "points": [
+        23,
+        16,
+        14,
+        11,
+        11
+      ],
+      "note": "Konoha Leaf oversized full-sleeve T-shirt / Navy corduroy oversized shacket / olive-green cargo jeans. The tucked cream/taupe/forest tee links a navy open corduroy shacket to olive-green straight cargo denim through warm and muted green details. Cream remains the light opening, but the visible navy, olive, taupe and forest collar create several competing colour areas. Wale texture and both outer and cargo pockets add another layer of activity; concealed forest sleeves no longer organise the palette. Actual sleeve clearance and precise dyes are unknown.",
+      "version": "valet-fashion-v37-konoha-leaf",
+      "reviewed": "2026-12-23",
+      "reviewer": "Copilot / model identity unavailable in this delegated session",
+      "evidence": "Metadata-led exact owned-composition review from .local/konoha/review-inputs.json, integration-result.json, current konoha-leaf-data.ts, wardrobe facts and style/rubric contracts. No photographs inspected. Fixed cream/off-white curved front, beige/taupe yoke/sides/back, forest-green sleeves/collar/cuffs, dark seamwork and embroidered emblem; no franchise bonus. Colours and geometry approximate; size, fibre, weight, dimensions, drape and personal fit unknown. No points for image, background, pose, watch, footwear or model. No personal stars or new editorial-production authority."
+    }
+  },
+  "konoha-leaf-long-sleeve--light-grey-jeans--outer-navy-corduroy-shacket": {
+    "recommendation": {
+      "title": "Leaf aperture / navy cord / pale grey denim",
+      "mood": "minimal",
+      "score": 7,
+      "status": "recommended",
+      "principle": "Dark frame dividing two pale fields",
+      "focalPoint": "Cream inner aperture against navy cord",
+      "reason": "Recommend this framed pale variation even though the standalone pale-grey pairing is held: the dark outer supplies a specific missing structure."
+    },
+    "assessment": {
+      "points": [
+        25,
+        17,
+        14,
+        12,
+        12
+      ],
+      "note": "Konoha Leaf oversized full-sleeve T-shirt / Navy corduroy oversized shacket / light-grey plain denim. An open navy corduroy shacket places a dark border between the tucked cream/taupe tee and light-grey straight denim. The forest collar is a small muted accent; long green sleeves sit under the outer. Plain jeans avoid extra pocket competition and the wales provide texture, so the two pale fields feel intentionally separated rather than undifferentiated. Pale trousers still draw attention away from the front seam, and actual layer bulk is unknown.",
+      "version": "valet-fashion-v37-konoha-leaf",
+      "reviewed": "2026-12-23",
+      "reviewer": "Copilot / model identity unavailable in this delegated session",
+      "evidence": "Metadata-led exact owned-composition review from .local/konoha/review-inputs.json, integration-result.json, current konoha-leaf-data.ts, wardrobe facts and style/rubric contracts. No photographs inspected. Fixed cream/off-white curved front, beige/taupe yoke/sides/back, forest-green sleeves/collar/cuffs, dark seamwork and embroidered emblem; no franchise bonus. Colours and geometry approximate; size, fibre, weight, dimensions, drape and personal fit unknown. No points for image, background, pose, watch, footwear or model. No personal stars or new editorial-production authority."
+    }
+  },
+  "konoha-leaf-long-sleeve--indigo-cargo-jeans--outer-navy-corduroy-shacket": {
+    "recommendation": {
+      "title": "Leaf aperture / navy cord / indigo utility",
+      "mood": "statement",
+      "score": 0,
+      "status": "held",
+      "principle": "Near-dark blue frame with concentrated utility detail",
+      "focalPoint": "Cream opening above dark indigo denim",
+      "reason": "Hold the corduroy/indigo utility stack despite good value contrast; the simpler standalone indigo composition shows more of the top with less construction competition."
+    },
+    "assessment": {
+      "points": [
+        24,
+        17,
+        13,
+        11,
+        11
+      ],
+      "note": "Konoha Leaf oversized full-sleeve T-shirt / Navy corduroy oversized shacket / dark indigo cargo jeans. Navy corduroy over the tucked cream/taupe/forest tee relates closely to deep indigo wide cargo jeans, giving a narrow light front aperture. Wale texture can separate the two blues, while gold-brown denim stitching links taupe. Yet flap chest pockets, large hip patches and thigh cargo pockets create a dense detail stack, and the roomy outer and wide legs concentrate volume. Forest sleeves are hidden; real layered clearance and dark dye distinction are unknown.",
+      "version": "valet-fashion-v37-konoha-leaf",
+      "reviewed": "2026-12-23",
+      "reviewer": "Copilot / model identity unavailable in this delegated session",
+      "evidence": "Metadata-led exact owned-composition review from .local/konoha/review-inputs.json, integration-result.json, current konoha-leaf-data.ts, wardrobe facts and style/rubric contracts. No photographs inspected. Fixed cream/off-white curved front, beige/taupe yoke/sides/back, forest-green sleeves/collar/cuffs, dark seamwork and embroidered emblem; no franchise bonus. Colours and geometry approximate; size, fibre, weight, dimensions, drape and personal fit unknown. No points for image, background, pose, watch, footwear or model. No personal stars or new editorial-production authority."
+    }
+  },
+  "konoha-leaf-long-sleeve--beige-pleated-joggers--outer-navy-corduroy-shacket": {
+    "recommendation": {
+      "title": "Leaf aperture / navy cord / beige sewn pleats",
+      "mood": "everyday",
+      "score": 6,
+      "status": "recommended",
+      "principle": "Navy brackets around warm pale verticals",
+      "focalPoint": "Cream centre inside navy with beige below",
+      "reason": "Recommend the navy-framed beige composition, unlike the held standalone tonal version: the added layer earns its place through a specific value boundary."
+    },
+    "assessment": {
+      "points": [
+        26,
+        17,
+        14,
+        12,
+        12
+      ],
+      "note": "Konoha Leaf oversized full-sleeve T-shirt / Navy corduroy oversized shacket / beige pleated joggers. The open navy corduroy outer brackets the tucked cream/taupe tee, with a small forest collar above beige wide joggers. Warm pale inner and legs relate, while navy provides the absent dark frame. Permanently sewn raised front folds and open hems keep the lower shape ordered without cargo-pocket competition. The pale centre can still run into the beige lower field, and two oversized upper garments may bulk around the drawstring waist; actual dimensions are unknown.",
+      "version": "valet-fashion-v37-konoha-leaf",
+      "reviewed": "2026-12-23",
+      "reviewer": "Copilot / model identity unavailable in this delegated session",
+      "evidence": "Metadata-led exact owned-composition review from .local/konoha/review-inputs.json, integration-result.json, current konoha-leaf-data.ts, wardrobe facts and style/rubric contracts. No photographs inspected. Fixed cream/off-white curved front, beige/taupe yoke/sides/back, forest-green sleeves/collar/cuffs, dark seamwork and embroidered emblem; no franchise bonus. Colours and geometry approximate; size, fibre, weight, dimensions, drape and personal fit unknown. No points for image, background, pose, watch, footwear or model. No personal stars or new editorial-production authority."
+    }
+  },
+  "konoha-leaf-long-sleeve--black-pleated-joggers--outer-navy-corduroy-shacket": {
+    "recommendation": {
+      "title": "Leaf aperture / navy cord / black sewn pleats",
+      "mood": "minimal",
+      "score": 9,
+      "status": "recommended",
+      "principle": "Dark enclosure with uninterrupted folded legs",
+      "focalPoint": "Cream panel within a navy-and-black frame",
+      "reason": "Recommend as the clearest navy-layered dark-bottom option; the standalone black folded-leg look still communicates more of the distinctive tee without added bulk."
+    },
+    "assessment": {
+      "points": [
+        26,
+        18,
+        15,
+        12,
+        12
+      ],
+      "note": "Konoha Leaf oversized full-sleeve T-shirt / Navy corduroy oversized shacket / black pleated joggers. Open navy corduroy encloses the tucked cream/taupe/forest tee above black wide open-hem joggers. Navy wales and permanently sewn raised black front folds give distinct vertical structures, while the cream aperture and small forest collar remain the focus. Pocket-free jogger fronts reduce competition with the shacket chest pockets. The layer hides forest sleeves and part of the curved front, and actual oversized sleeve clearance is unmeasured.",
+      "version": "valet-fashion-v37-konoha-leaf",
+      "reviewed": "2026-12-23",
+      "reviewer": "Copilot / model identity unavailable in this delegated session",
+      "evidence": "Metadata-led exact owned-composition review from .local/konoha/review-inputs.json, integration-result.json, current konoha-leaf-data.ts, wardrobe facts and style/rubric contracts. No photographs inspected. Fixed cream/off-white curved front, beige/taupe yoke/sides/back, forest-green sleeves/collar/cuffs, dark seamwork and embroidered emblem; no franchise bonus. Colours and geometry approximate; size, fibre, weight, dimensions, drape and personal fit unknown. No points for image, background, pose, watch, footwear or model. No personal stars or new editorial-production authority."
+    }
+  },
+  "konoha-leaf-long-sleeve--navy-blue-pleated-joggers--outer-navy-corduroy-shacket": {
+    "recommendation": {
+      "title": "Leaf aperture / navy cord / deep navy sewn pleats",
+      "mood": "minimal",
+      "score": 7,
+      "status": "recommended",
+      "principle": "Near-tonal navy envelope with a cream break",
+      "focalPoint": "Light central tee inside deep navy fields",
+      "reason": "Recommend a restrained tonal frame, below navy over black folded joggers because its upper/lower hue distinction is more dependent on approximate surface contrast."
+    },
+    "assessment": {
+      "points": [
+        25,
+        18,
+        15,
+        12,
+        11
+      ],
+      "note": "Konoha Leaf oversized full-sleeve T-shirt / Navy corduroy oversized shacket / navy blue pleated joggers. The corrected very dark navy joggers and open navy corduroy shacket form a near-tonal envelope around the tucked cream/taupe tee and forest collar. Cord wales and permanently sewn raised front folds distinguish upper and lower structures without assuming identical dyes. Open hems keep the relaxed lower silhouette continuous. The cream opening is clear, but most green sleeves and side panels are concealed, reducing the original tee character; real layered volume is unknown.",
+      "version": "valet-fashion-v37-konoha-leaf",
+      "reviewed": "2026-12-23",
+      "reviewer": "Copilot / model identity unavailable in this delegated session",
+      "evidence": "Metadata-led exact owned-composition review from .local/konoha/review-inputs.json, integration-result.json, current konoha-leaf-data.ts, wardrobe facts and style/rubric contracts. No photographs inspected. Fixed cream/off-white curved front, beige/taupe yoke/sides/back, forest-green sleeves/collar/cuffs, dark seamwork and embroidered emblem; no franchise bonus. Colours and geometry approximate; size, fibre, weight, dimensions, drape and personal fit unknown. No points for image, background, pose, watch, footwear or model. No personal stars or new editorial-production authority."
+    }
+  },
+  "konoha-leaf-long-sleeve--olive-green-pleated-joggers--outer-navy-corduroy-shacket": {
+    "recommendation": {
+      "title": "Leaf aperture / navy cord / deep olive sewn pleats",
+      "mood": "everyday",
+      "score": 4,
+      "status": "recommended",
+      "principle": "Two muted dark hues beneath a pale opening",
+      "focalPoint": "Cream aperture between navy and deep olive",
+      "reason": "Recommend cautiously for quiet earth/cool layering; the cleaner folded lower half resolves the multi-hue construction more convincingly than olive cargo pockets do."
+    },
+    "assessment": {
+      "points": [
+        24,
+        17,
+        15,
+        12,
+        11
+      ],
+      "note": "Konoha Leaf oversized full-sleeve T-shirt / Navy corduroy oversized shacket / olive green pleated joggers. Open navy corduroy and owner-corrected deep olive joggers make two subdued dark fields around the tucked cream/taupe tee and forest collar. Raised sewn front folds reduce lower visual noise compared with olive cargo denim, and wide open hems relate to the oversized outer. Navy and deep olive are close enough in value that the light centre does most of the organising. Forest sleeves are hidden, and actual dye separation and doubled-sleeve room are unknown.",
+      "version": "valet-fashion-v37-konoha-leaf",
+      "reviewed": "2026-12-23",
+      "reviewer": "Copilot / model identity unavailable in this delegated session",
+      "evidence": "Metadata-led exact owned-composition review from .local/konoha/review-inputs.json, integration-result.json, current konoha-leaf-data.ts, wardrobe facts and style/rubric contracts. No photographs inspected. Fixed cream/off-white curved front, beige/taupe yoke/sides/back, forest-green sleeves/collar/cuffs, dark seamwork and embroidered emblem; no franchise bonus. Colours and geometry approximate; size, fibre, weight, dimensions, drape and personal fit unknown. No points for image, background, pose, watch, footwear or model. No personal stars or new editorial-production authority."
+    }
+  },
+  "konoha-leaf-long-sleeve--brown-pleated-joggers--outer-navy-corduroy-shacket": {
+    "recommendation": {
+      "title": "Leaf aperture / navy cord / brown sewn pleats",
+      "mood": "everyday",
+      "score": 0,
+      "status": "held",
+      "principle": "Warm lower fold against a cool dark frame",
+      "focalPoint": "Cream and taupe opening inside navy",
+      "reason": "Hold this specific warm/cool stack for manual comparison: neither brown nor navy is inherently wrong, but the partial tee palette lacks a sufficiently clear supporting hierarchy here."
+    },
+    "assessment": {
+      "points": [
+        23,
+        16,
+        14,
+        12,
+        11
+      ],
+      "note": "Konoha Leaf oversized full-sleeve T-shirt / Navy corduroy oversized shacket / brown pleated joggers. Brown wide joggers pick up taupe beneath an open navy corduroy shacket framing the tucked cream/forest tee. Sewn raised front folds and wales give two useful vertical textures without cargo pockets. The warm brown lower field, cool navy frame and remaining green collar make the palette more divided than a simple brown/navy slogan suggests, while much of the tee colour blocking is concealed. Real fabric weights and layered proportions are unknown.",
+      "version": "valet-fashion-v37-konoha-leaf",
+      "reviewed": "2026-12-23",
+      "reviewer": "Copilot / model identity unavailable in this delegated session",
+      "evidence": "Metadata-led exact owned-composition review from .local/konoha/review-inputs.json, integration-result.json, current konoha-leaf-data.ts, wardrobe facts and style/rubric contracts. No photographs inspected. Fixed cream/off-white curved front, beige/taupe yoke/sides/back, forest-green sleeves/collar/cuffs, dark seamwork and embroidered emblem; no franchise bonus. Colours and geometry approximate; size, fibre, weight, dimensions, drape and personal fit unknown. No points for image, background, pose, watch, footwear or model. No personal stars or new editorial-production authority."
+    }
+  },
+  "konoha-leaf-long-sleeve--grey-pleated-joggers--outer-navy-corduroy-shacket": {
+    "recommendation": {
+      "title": "Leaf aperture / navy cord / grey sewn pleats",
+      "mood": "minimal",
+      "score": 5,
+      "status": "recommended",
+      "principle": "Cool neutral folds beneath a dark open frame",
+      "focalPoint": "Cream centre bordered by navy wales",
+      "reason": "Recommend the understated navy/grey frame at a modest rank; its clear centre justifies selection, while approximate grey evidence and reduced tee visibility limit confidence."
+    },
+    "assessment": {
+      "points": [
+        24,
+        17,
+        15,
+        12,
+        11
+      ],
+      "note": "Konoha Leaf oversized full-sleeve T-shirt / Navy corduroy oversized shacket / grey pleated joggers. A navy open corduroy shacket defines the tucked cream/taupe tee above mid-grey wide joggers, with only the forest collar reliably available as green detail. Sewn raised front folds and open hems supply ordered lower lines without matching the shacket pockets. Grey stays subordinate to the light centre but softens the bottom anchor. No grey reference photograph was supplied, and actual layer clearance, drape and fabric thickness are unknown.",
+      "version": "valet-fashion-v37-konoha-leaf",
+      "reviewed": "2026-12-23",
+      "reviewer": "Copilot / model identity unavailable in this delegated session",
+      "evidence": "Metadata-led exact owned-composition review from .local/konoha/review-inputs.json, integration-result.json, current konoha-leaf-data.ts, wardrobe facts and style/rubric contracts. No photographs inspected. Fixed cream/off-white curved front, beige/taupe yoke/sides/back, forest-green sleeves/collar/cuffs, dark seamwork and embroidered emblem; no franchise bonus. Colours and geometry approximate; size, fibre, weight, dimensions, drape and personal fit unknown. No points for image, background, pose, watch, footwear or model. No personal stars or new editorial-production authority."
+    }
+  },
+  "konoha-leaf-long-sleeve--blue-jeans--outer-grey-red-checked-shirt": {
+    "recommendation": {
+      "title": "Leaf window / grey checks / washed denim",
+      "mood": "everyday",
+      "score": 0,
+      "status": "held",
+      "principle": "Muted checks around an already graphic centre",
+      "focalPoint": "Cream tee opening within grey checks",
+      "reason": "Hold the washed-denim checked layer: its subdued colours are workable, but pattern competition and unresolved regular-over-oversized room weaken this exact composition."
+    },
+    "assessment": {
+      "points": [
+        23,
+        15,
+        11,
+        10,
+        10
+      ],
+      "note": "Konoha Leaf oversized full-sleeve T-shirt / Grey/red checked regular-fit shirt / washed blue jeans. The explicitly legal open grey-primary checked shirt surrounds a tucked cream/taupe/forest tee over washed-blue straight jeans. Fine red highlights add a small warm accent, but black/off-white checks and the curved tee seam create competing graphic systems. The medium-light denim leaves several similarly weighted fields. This outer is regular-fit, not an oversized jacket; clearance over the oversized inner is unverified, and the reported pocket layout conflicts with commercial references.",
+      "version": "valet-fashion-v37-konoha-leaf",
+      "reviewed": "2026-12-23",
+      "reviewer": "Copilot / model identity unavailable in this delegated session",
+      "evidence": "Metadata-led exact owned-composition review from .local/konoha/review-inputs.json, integration-result.json, current konoha-leaf-data.ts, wardrobe facts and style/rubric contracts. No photographs inspected. Fixed cream/off-white curved front, beige/taupe yoke/sides/back, forest-green sleeves/collar/cuffs, dark seamwork and embroidered emblem; no franchise bonus. Colours and geometry approximate; size, fibre, weight, dimensions, drape and personal fit unknown. No points for image, background, pose, watch, footwear or model. No personal stars or new editorial-production authority."
+    }
+  },
+  "konoha-leaf-long-sleeve--black-cargos--outer-grey-red-checked-shirt": {
+    "recommendation": {
+      "title": "Leaf window / grey checks / black cargo denim",
+      "mood": "statement",
+      "score": 0,
+      "status": "held",
+      "principle": "Neutral dark anchor under a double-graphic torso",
+      "focalPoint": "Cream panel inside grey and red-accent checks",
+      "reason": "Hold despite a sound black anchor: dark trousers cannot by themselves resolve the doubled graphic torso or establish sleeve room beneath this specific regular-fit outer."
+    },
+    "assessment": {
+      "points": [
+        24,
+        17,
+        11,
+        10,
+        11
+      ],
+      "note": "Konoha Leaf oversized full-sleeve T-shirt / Grey/red checked regular-fit shirt / black cargo jeans. Black straight cargo denim grounds the legal open grey-primary checked shirt and tucked cream/taupe/forest tee. The cream opening remains lighter than the lower half, while red check accents keep the grey from feeling flat. Checks, curved contrast stitching and cargo pockets nevertheless ask for attention simultaneously. The regular-fit cotton shirt may constrain the oversized inner, and owner/reference pocket disagreement remains unresolved; no actual fit was checked.",
+      "version": "valet-fashion-v37-konoha-leaf",
+      "reviewed": "2026-12-23",
+      "reviewer": "Copilot / model identity unavailable in this delegated session",
+      "evidence": "Metadata-led exact owned-composition review from .local/konoha/review-inputs.json, integration-result.json, current konoha-leaf-data.ts, wardrobe facts and style/rubric contracts. No photographs inspected. Fixed cream/off-white curved front, beige/taupe yoke/sides/back, forest-green sleeves/collar/cuffs, dark seamwork and embroidered emblem; no franchise bonus. Colours and geometry approximate; size, fibre, weight, dimensions, drape and personal fit unknown. No points for image, background, pose, watch, footwear or model. No personal stars or new editorial-production authority."
+    }
+  },
+  "konoha-leaf-long-sleeve--deep-charcoal-cargos--outer-grey-red-checked-shirt": {
+    "recommendation": {
+      "title": "Leaf window / grey checks / charcoal cargo denim",
+      "mood": "everyday",
+      "score": 0,
+      "status": "held",
+      "principle": "Grey depth gradation with a light inner break",
+      "focalPoint": "Cream seam inside a grey checked frame",
+      "reason": "Hold the softened grey utility stack: the tee rescues some focus, but pattern density and uncertain layered room keep it outside the curated recommendations."
+    },
+    "assessment": {
+      "points": [
+        23,
+        16,
+        11,
+        10,
+        10
+      ],
+      "note": "Konoha Leaf oversized full-sleeve T-shirt / Grey/red checked regular-fit shirt / deep charcoal cargo jeans. Deep-charcoal straight cargo denim makes a grey-depth sequence with the open grey/red-accent checked outer. The tucked cream/taupe tee and forest collar interrupt that sequence, so this is not a flat all-charcoal outfit. Checks and cargo pockets still compete with the curved tee seam, while the softer dark base lacks black sharpness. Regular-fit outer clearance over oversized sleeves and the physical shirt pocket layout are unverified.",
+      "version": "valet-fashion-v37-konoha-leaf",
+      "reviewed": "2026-12-23",
+      "reviewer": "Copilot / model identity unavailable in this delegated session",
+      "evidence": "Metadata-led exact owned-composition review from .local/konoha/review-inputs.json, integration-result.json, current konoha-leaf-data.ts, wardrobe facts and style/rubric contracts. No photographs inspected. Fixed cream/off-white curved front, beige/taupe yoke/sides/back, forest-green sleeves/collar/cuffs, dark seamwork and embroidered emblem; no franchise bonus. Colours and geometry approximate; size, fibre, weight, dimensions, drape and personal fit unknown. No points for image, background, pose, watch, footwear or model. No personal stars or new editorial-production authority."
+    }
+  },
+  "konoha-leaf-long-sleeve--olive-cargos--outer-grey-red-checked-shirt": {
+    "recommendation": {
+      "title": "Leaf window / grey checks / olive cargo denim",
+      "mood": "statement",
+      "score": 0,
+      "status": "held",
+      "principle": "Earth utility beneath red-accent neutral checks",
+      "focalPoint": "Cream opening amid grey, olive and forest",
+      "reason": "Hold this multi-accent utility composition: it asks both check pattern and several earth colours to lead, with no sufficiently quiet large field beyond the cream aperture."
+    },
+    "assessment": {
+      "points": [
+        21,
+        15,
+        10,
+        9,
+        10
+      ],
+      "note": "Konoha Leaf oversized full-sleeve T-shirt / Grey/red checked regular-fit shirt / olive-green cargo jeans. An open grey-primary shirt with black/off-white checks and fine red highlights adds a busy frame to the tucked cream/taupe/forest tee and olive cargo denim. Cream provides an upper light area, but olive legs, forest collar and red check accents divide the colour focus. Cargo pockets and curved seamwork intensify the graphic competition. Regular-fit shirt room over the oversized tee and actual pocket layout remain unverified, not proven defects.",
+      "version": "valet-fashion-v37-konoha-leaf",
+      "reviewed": "2026-12-23",
+      "reviewer": "Copilot / model identity unavailable in this delegated session",
+      "evidence": "Metadata-led exact owned-composition review from .local/konoha/review-inputs.json, integration-result.json, current konoha-leaf-data.ts, wardrobe facts and style/rubric contracts. No photographs inspected. Fixed cream/off-white curved front, beige/taupe yoke/sides/back, forest-green sleeves/collar/cuffs, dark seamwork and embroidered emblem; no franchise bonus. Colours and geometry approximate; size, fibre, weight, dimensions, drape and personal fit unknown. No points for image, background, pose, watch, footwear or model. No personal stars or new editorial-production authority."
+    }
+  },
+  "konoha-leaf-long-sleeve--light-grey-jeans--outer-grey-red-checked-shirt": {
+    "recommendation": {
+      "title": "Leaf window / grey checks / pale grey denim",
+      "mood": "minimal",
+      "score": 0,
+      "status": "held",
+      "principle": "Pale grey continuation with a patterned boundary",
+      "focalPoint": "Forest collar and cream panel within grey checks",
+      "reason": "Hold this softer grey column: plain jeans simplify the lower half but do not sufficiently separate the tee focal shape from the pale checked frame and legs."
+    },
+    "assessment": {
+      "points": [
+        23,
+        14,
+        12,
+        10,
+        10
+      ],
+      "note": "Konoha Leaf oversized full-sleeve T-shirt / Grey/red checked regular-fit shirt / light-grey plain denim. Light-grey plain denim removes cargo-pocket noise beneath the legal open grey/red checked shirt and tucked cream/taupe/forest tee. Grey-to-grey continuity is deliberate, but cream and off-white checks share the lightest register with the trousers, weakening the curved front as the single focus. The tucked waist gives some order. A regular-fit outer over an oversized tee has unknown clearance, and the shirt physical pocket layout is unresolved.",
+      "version": "valet-fashion-v37-konoha-leaf",
+      "reviewed": "2026-12-23",
+      "reviewer": "Copilot / model identity unavailable in this delegated session",
+      "evidence": "Metadata-led exact owned-composition review from .local/konoha/review-inputs.json, integration-result.json, current konoha-leaf-data.ts, wardrobe facts and style/rubric contracts. No photographs inspected. Fixed cream/off-white curved front, beige/taupe yoke/sides/back, forest-green sleeves/collar/cuffs, dark seamwork and embroidered emblem; no franchise bonus. Colours and geometry approximate; size, fibre, weight, dimensions, drape and personal fit unknown. No points for image, background, pose, watch, footwear or model. No personal stars or new editorial-production authority."
+    }
+  },
+  "konoha-leaf-long-sleeve--indigo-cargo-jeans--outer-grey-red-checked-shirt": {
+    "recommendation": {
+      "title": "Leaf window / grey checks / indigo utility",
+      "mood": "statement",
+      "score": 0,
+      "status": "held",
+      "principle": "Light patterned upper over dense dark denim detail",
+      "focalPoint": "Cream centre above deep indigo cargo patches",
+      "reason": "Hold this layered indigo utility study: a strong dark base cannot compensate for concentrated construction detail and uncertain regular-over-oversized layering."
+    },
+    "assessment": {
+      "points": [
+        23,
+        17,
+        10,
+        9,
+        10
+      ],
+      "note": "Konoha Leaf oversized full-sleeve T-shirt / Grey/red checked regular-fit shirt / dark indigo cargo jeans. Deep indigo wide straight cargos support a grey-primary open checked shirt framing the tucked cream/taupe/forest tee. Their dark value lets the cream show, and warm denim stitching faintly relates to taupe. However, slanted hip patches, flap thigh pockets, checks and curved tee seams make a densely detailed composition. The regular-fit shirt has unverified room over oversized sleeves, and its own pocket evidence conflicts; actual dimensions and weight are unknown.",
+      "version": "valet-fashion-v37-konoha-leaf",
+      "reviewed": "2026-12-23",
+      "reviewer": "Copilot / model identity unavailable in this delegated session",
+      "evidence": "Metadata-led exact owned-composition review from .local/konoha/review-inputs.json, integration-result.json, current konoha-leaf-data.ts, wardrobe facts and style/rubric contracts. No photographs inspected. Fixed cream/off-white curved front, beige/taupe yoke/sides/back, forest-green sleeves/collar/cuffs, dark seamwork and embroidered emblem; no franchise bonus. Colours and geometry approximate; size, fibre, weight, dimensions, drape and personal fit unknown. No points for image, background, pose, watch, footwear or model. No personal stars or new editorial-production authority."
+    }
+  },
+  "konoha-leaf-long-sleeve--beige-pleated-joggers--outer-grey-red-checked-shirt": {
+    "recommendation": {
+      "title": "Leaf window / grey checks / beige sewn pleats",
+      "mood": "everyday",
+      "score": 0,
+      "status": "held",
+      "principle": "Warm pale folds under cool fine checks",
+      "focalPoint": "Forest collar above cream and beige",
+      "reason": "Hold the pale checked/folded composition: lower construction is quieter than cargos, but the diffuse light fields and uncertain upper layering remain unresolved."
+    },
+    "assessment": {
+      "points": [
+        24,
+        14,
+        12,
+        11,
+        10
+      ],
+      "note": "Konoha Leaf oversized full-sleeve T-shirt / Grey/red checked regular-fit shirt / beige pleated joggers. Beige wide joggers connect with taupe beneath the tucked cream/forest tee and legal open grey/red checked shirt. Their sewn raised front folds provide directional lower detail without cargo pockets. The warm pale lower half and cream/off-white check areas nevertheless spread attention away from the inner curved seam, while red highlights form another small accent. Regular-fit outer clearance and the disputed shirt pocket layout are not verified.",
+      "version": "valet-fashion-v37-konoha-leaf",
+      "reviewed": "2026-12-23",
+      "reviewer": "Copilot / model identity unavailable in this delegated session",
+      "evidence": "Metadata-led exact owned-composition review from .local/konoha/review-inputs.json, integration-result.json, current konoha-leaf-data.ts, wardrobe facts and style/rubric contracts. No photographs inspected. Fixed cream/off-white curved front, beige/taupe yoke/sides/back, forest-green sleeves/collar/cuffs, dark seamwork and embroidered emblem; no franchise bonus. Colours and geometry approximate; size, fibre, weight, dimensions, drape and personal fit unknown. No points for image, background, pose, watch, footwear or model. No personal stars or new editorial-production authority."
+    }
+  },
+  "konoha-leaf-long-sleeve--black-pleated-joggers--outer-grey-red-checked-shirt": {
+    "recommendation": {
+      "title": "Leaf window / grey checks / black sewn pleats",
+      "mood": "everyday",
+      "score": 0,
+      "status": "held",
+      "principle": "Quiet dark folds beneath competing upper graphics",
+      "focalPoint": "Cream front in the grey checked opening",
+      "reason": "Hold even this strongest neutral checked option: a better lower half improves the assessment without erasing the specific layering and graphic reservations."
+    },
+    "assessment": {
+      "points": [
+        24,
+        17,
+        12,
+        11,
+        11
+      ],
+      "note": "Konoha Leaf oversized full-sleeve T-shirt / Grey/red checked regular-fit shirt / black pleated joggers. Black wide open-hem joggers give the grey/red checked open shirt and tucked cream/taupe/forest tee a quiet, structured base. Raised sewn front folds replace cargo-pocket activity, improving the lower detail hierarchy; the cream opening still reads clearly. Checks and curved seamwork remain two upper graphics rather than one dominant language. More importantly, this regular-fit outer has unverified clearance over oversized sleeves; its pocket evidence also conflicts.",
+      "version": "valet-fashion-v37-konoha-leaf",
+      "reviewed": "2026-12-23",
+      "reviewer": "Copilot / model identity unavailable in this delegated session",
+      "evidence": "Metadata-led exact owned-composition review from .local/konoha/review-inputs.json, integration-result.json, current konoha-leaf-data.ts, wardrobe facts and style/rubric contracts. No photographs inspected. Fixed cream/off-white curved front, beige/taupe yoke/sides/back, forest-green sleeves/collar/cuffs, dark seamwork and embroidered emblem; no franchise bonus. Colours and geometry approximate; size, fibre, weight, dimensions, drape and personal fit unknown. No points for image, background, pose, watch, footwear or model. No personal stars or new editorial-production authority."
+    }
+  },
+  "konoha-leaf-long-sleeve--navy-blue-pleated-joggers--outer-grey-red-checked-shirt": {
+    "recommendation": {
+      "title": "Leaf window / grey checks / deep navy sewn pleats",
+      "mood": "everyday",
+      "score": 0,
+      "status": "held",
+      "principle": "Deep cool folded base beneath a grey patterned frame",
+      "focalPoint": "Cream aperture with a forest collar accent",
+      "reason": "Hold this cool checked layer: deep navy gives useful grounding, but does not restore the concealed forest sleeves or settle the competing upper pattern systems."
+    },
+    "assessment": {
+      "points": [
+        23,
+        17,
+        12,
+        11,
+        10
+      ],
+      "note": "Konoha Leaf oversized full-sleeve T-shirt / Grey/red checked regular-fit shirt / navy blue pleated joggers. Corrected very dark navy joggers ground the open grey-primary checked shirt over the tucked cream/taupe/forest tee. Sewn raised front folds and wide open hems keep the lower field organised, and navy stays quiet rather than bright blue. Red highlights, off-white checks and the tee curve still compete above. Unknown regular-fit outer clearance, contested shirt pockets and uncalibrated near-dark navy limit the exact construction claim.",
+      "version": "valet-fashion-v37-konoha-leaf",
+      "reviewed": "2026-12-23",
+      "reviewer": "Copilot / model identity unavailable in this delegated session",
+      "evidence": "Metadata-led exact owned-composition review from .local/konoha/review-inputs.json, integration-result.json, current konoha-leaf-data.ts, wardrobe facts and style/rubric contracts. No photographs inspected. Fixed cream/off-white curved front, beige/taupe yoke/sides/back, forest-green sleeves/collar/cuffs, dark seamwork and embroidered emblem; no franchise bonus. Colours and geometry approximate; size, fibre, weight, dimensions, drape and personal fit unknown. No points for image, background, pose, watch, footwear or model. No personal stars or new editorial-production authority."
+    }
+  },
+  "konoha-leaf-long-sleeve--olive-green-pleated-joggers--outer-grey-red-checked-shirt": {
+    "recommendation": {
+      "title": "Leaf window / grey checks / deep olive sewn pleats",
+      "mood": "everyday",
+      "score": 0,
+      "status": "held",
+      "principle": "Deep earth folds under a red-accent grey frame",
+      "focalPoint": "Cream centre separating grey and dark olive",
+      "reason": "Hold the deep-olive checked recipe: sewn lower structure reduces pocket noise but leaves the upper graphic and multi-hue hierarchy less resolved than the plain corduroy alternatives."
+    },
+    "assessment": {
+      "points": [
+        22,
+        16,
+        12,
+        10,
+        10
+      ],
+      "note": "Konoha Leaf oversized full-sleeve T-shirt / Grey/red checked regular-fit shirt / olive green pleated joggers. The corrected dark olive joggers echo the tucked tee forest collar beneath a legal open grey/red checked shirt, with cream and taupe as the light centre. Sewn raised front folds and open hems provide quieter legs than olive cargos. Yet red accents and black/off-white checks create another colour/detail axis, while the outer hides most forest sleeves. Shirt clearance over the oversized inner and its actual pocket arrangement remain unknown.",
+      "version": "valet-fashion-v37-konoha-leaf",
+      "reviewed": "2026-12-23",
+      "reviewer": "Copilot / model identity unavailable in this delegated session",
+      "evidence": "Metadata-led exact owned-composition review from .local/konoha/review-inputs.json, integration-result.json, current konoha-leaf-data.ts, wardrobe facts and style/rubric contracts. No photographs inspected. Fixed cream/off-white curved front, beige/taupe yoke/sides/back, forest-green sleeves/collar/cuffs, dark seamwork and embroidered emblem; no franchise bonus. Colours and geometry approximate; size, fibre, weight, dimensions, drape and personal fit unknown. No points for image, background, pose, watch, footwear or model. No personal stars or new editorial-production authority."
+    }
+  },
+  "konoha-leaf-long-sleeve--brown-pleated-joggers--outer-grey-red-checked-shirt": {
+    "recommendation": {
+      "title": "Leaf window / grey checks / brown sewn pleats",
+      "mood": "everyday",
+      "score": 0,
+      "status": "held",
+      "principle": "Warm folded legs against a cool checked boundary",
+      "focalPoint": "Cream and taupe centre inside grey checks",
+      "reason": "Hold this warm checked stack on its own evidence, not a universal brown prohibition: too many small colour/detail directions dilute the original panelled tee."
+    },
+    "assessment": {
+      "points": [
+        22,
+        15,
+        12,
+        11,
+        10
+      ],
+      "note": "Konoha Leaf oversized full-sleeve T-shirt / Grey/red checked regular-fit shirt / brown pleated joggers. Brown wide joggers extend the tucked tee taupe into a warmer lower half; the forest collar appears within the open grey-primary shirt red-accent checks. Raised sewn front folds lend structure and avoid cargo pockets. Brown, forest and red accents split the colour story, while the check grid competes with the rounded cream seam. Regular-fit outer room, the shirt pocket discrepancy and actual combined drape are unverified.",
+      "version": "valet-fashion-v37-konoha-leaf",
+      "reviewed": "2026-12-23",
+      "reviewer": "Copilot / model identity unavailable in this delegated session",
+      "evidence": "Metadata-led exact owned-composition review from .local/konoha/review-inputs.json, integration-result.json, current konoha-leaf-data.ts, wardrobe facts and style/rubric contracts. No photographs inspected. Fixed cream/off-white curved front, beige/taupe yoke/sides/back, forest-green sleeves/collar/cuffs, dark seamwork and embroidered emblem; no franchise bonus. Colours and geometry approximate; size, fibre, weight, dimensions, drape and personal fit unknown. No points for image, background, pose, watch, footwear or model. No personal stars or new editorial-production authority."
+    }
+  },
+  "konoha-leaf-long-sleeve--grey-pleated-joggers--outer-grey-red-checked-shirt": {
+    "recommendation": {
+      "title": "Leaf window / grey checks / grey sewn pleats",
+      "mood": "minimal",
+      "score": 0,
+      "status": "held",
+      "principle": "Grey continuity interrupted by a cream window",
+      "focalPoint": "Cream front and small forest collar",
+      "reason": "Hold the grey folded-leg check study: neutrality does not itself earn curation, and the layered construction and focal competition remain substantive limitations."
+    },
+    "assessment": {
+      "points": [
+        23,
+        15,
+        12,
+        11,
+        10
+      ],
+      "note": "Konoha Leaf oversized full-sleeve T-shirt / Grey/red checked regular-fit shirt / grey pleated joggers. Mid-grey wide joggers and the open grey-primary checked shirt form a neutral surround for the tucked cream/taupe/forest tee. Permanently sewn raised front folds give the lower grey field order, while red fine checks add a small accent above. Similar mid-values and two upper graphics leave the cream curve less distinct. Grey joggers lack a supplied photograph; regular-fit outer clearance and the shirt physical pocket layout also remain unverified.",
+      "version": "valet-fashion-v37-konoha-leaf",
+      "reviewed": "2026-12-23",
+      "reviewer": "Copilot / model identity unavailable in this delegated session",
+      "evidence": "Metadata-led exact owned-composition review from .local/konoha/review-inputs.json, integration-result.json, current konoha-leaf-data.ts, wardrobe facts and style/rubric contracts. No photographs inspected. Fixed cream/off-white curved front, beige/taupe yoke/sides/back, forest-green sleeves/collar/cuffs, dark seamwork and embroidered emblem; no franchise bonus. Colours and geometry approximate; size, fibre, weight, dimensions, drape and personal fit unknown. No points for image, background, pose, watch, footwear or model. No personal stars or new editorial-production authority."
+    }
+  },
+  "konoha-leaf-long-sleeve--blue-jeans--outer-red-grey-checked-shacket": {
+    "recommendation": {
+      "title": "Leaf window / red checks / washed denim",
+      "mood": "statement",
+      "score": 0,
+      "status": "held",
+      "principle": "Warm checked frame against cool washed denim",
+      "focalPoint": "Red outer competing with the cream opening",
+      "reason": "Hold this colour-and-pattern statement: the red frame is readable, but does not clearly subordinate itself to the distinctive Konoha front."
+    },
+    "assessment": {
+      "points": [
+        22,
+        16,
+        14,
+        10,
+        11
+      ],
+      "note": "Konoha Leaf oversized full-sleeve T-shirt / Red/grey checked oversized shacket / washed blue jeans. The oversized red-primary checked shacket supplies a strong frame around the tucked cream/taupe/forest tee over washed-blue straight jeans. Muted denim supports a casual palette and the open outer gives more plausible layering room than the regular grey shirt, without proving fit. Red checks and the curved cream seam compete to lead; forest sleeves are mostly concealed, leaving a small green collar accent. Actual layer bulk and the disputed outer pocket layout are unknown.",
+      "version": "valet-fashion-v37-konoha-leaf",
+      "reviewed": "2026-12-23",
+      "reviewer": "Copilot / model identity unavailable in this delegated session",
+      "evidence": "Metadata-led exact owned-composition review from .local/konoha/review-inputs.json, integration-result.json, current konoha-leaf-data.ts, wardrobe facts and style/rubric contracts. No photographs inspected. Fixed cream/off-white curved front, beige/taupe yoke/sides/back, forest-green sleeves/collar/cuffs, dark seamwork and embroidered emblem; no franchise bonus. Colours and geometry approximate; size, fibre, weight, dimensions, drape and personal fit unknown. No points for image, background, pose, watch, footwear or model. No personal stars or new editorial-production authority."
+    }
+  },
+  "konoha-leaf-long-sleeve--black-cargos--outer-red-grey-checked-shacket": {
+    "recommendation": {
+      "title": "Leaf window / red checks / black cargo denim",
+      "mood": "statement",
+      "score": 0,
+      "status": "held",
+      "principle": "Dark utility base beneath a red-and-cream focal split",
+      "focalPoint": "Red check frame and cream inner panel",
+      "reason": "Hold despite strong colour grounding: the added red pattern and cargo detail compete with the tee rather than strengthening its existing focal design."
+    },
+    "assessment": {
+      "points": [
+        24,
+        18,
+        14,
+        10,
+        12
+      ],
+      "note": "Konoha Leaf oversized full-sleeve T-shirt / Red/grey checked oversized shacket / black cargo jeans. Black straight cargo denim grounds the oversized open red/grey checked shacket and tucked cream/taupe/forest tee. Red is the dominant chromatic area, with cream the light opening and green limited largely to the collar. This gives strong value structure, but checks, cargo pockets and curved seamwork make a busy casual statement rather than one clean focus. Actual oversized sleeve clearance and the shacket conflicting pocket references remain unresolved.",
+      "version": "valet-fashion-v37-konoha-leaf",
+      "reviewed": "2026-12-23",
+      "reviewer": "Copilot / model identity unavailable in this delegated session",
+      "evidence": "Metadata-led exact owned-composition review from .local/konoha/review-inputs.json, integration-result.json, current konoha-leaf-data.ts, wardrobe facts and style/rubric contracts. No photographs inspected. Fixed cream/off-white curved front, beige/taupe yoke/sides/back, forest-green sleeves/collar/cuffs, dark seamwork and embroidered emblem; no franchise bonus. Colours and geometry approximate; size, fibre, weight, dimensions, drape and personal fit unknown. No points for image, background, pose, watch, footwear or model. No personal stars or new editorial-production authority."
+    }
+  },
+  "konoha-leaf-long-sleeve--deep-charcoal-cargos--outer-red-grey-checked-shacket": {
+    "recommendation": {
+      "title": "Leaf window / red checks / charcoal cargo denim",
+      "mood": "statement",
+      "score": 0,
+      "status": "held",
+      "principle": "Soft dark utility under a forceful checked frame",
+      "focalPoint": "Cream aperture within red-primary checks",
+      "reason": "Hold this softer dark checked option: charcoal is not the problem by itself; the upper graphic competition survives the change from black."
+    },
+    "assessment": {
+      "points": [
+        23,
+        17,
+        14,
+        10,
+        11
+      ],
+      "note": "Konoha Leaf oversized full-sleeve T-shirt / Red/grey checked oversized shacket / deep charcoal cargo jeans. Deep-charcoal cargo denim softens the base under an open red-primary checked oversized shacket and tucked cream/taupe/forest tee. Cream still creates a light centre; the muted forest collar does not become an invented sleeve accent. Charcoal is a valid dark support, but red/grey checks, curved contrast stitching and utility pockets remain three detail systems. Layer bulk and the owner/reference disagreement about shacket chest pockets are unverified.",
+      "version": "valet-fashion-v37-konoha-leaf",
+      "reviewed": "2026-12-23",
+      "reviewer": "Copilot / model identity unavailable in this delegated session",
+      "evidence": "Metadata-led exact owned-composition review from .local/konoha/review-inputs.json, integration-result.json, current konoha-leaf-data.ts, wardrobe facts and style/rubric contracts. No photographs inspected. Fixed cream/off-white curved front, beige/taupe yoke/sides/back, forest-green sleeves/collar/cuffs, dark seamwork and embroidered emblem; no franchise bonus. Colours and geometry approximate; size, fibre, weight, dimensions, drape and personal fit unknown. No points for image, background, pose, watch, footwear or model. No personal stars or new editorial-production authority."
+    }
+  },
+  "konoha-leaf-long-sleeve--olive-cargos--outer-red-grey-checked-shacket": {
+    "recommendation": {
+      "title": "Leaf window / red checks / olive cargo denim",
+      "mood": "statement",
+      "score": 0,
+      "status": "held",
+      "principle": "Red-dominant checks against a separate olive field",
+      "focalPoint": "Red checked frame around a light tee centre",
+      "reason": "Hold this exact multi-colour utility stack: each garment is legal, but legality does not resolve competing red, green and graphic focal claims."
+    },
+    "assessment": {
+      "points": [
+        20,
+        15,
+        14,
+        9,
+        10
+      ],
+      "note": "Konoha Leaf oversized full-sleeve T-shirt / Red/grey checked oversized shacket / olive-green cargo jeans. The red-primary oversized open shacket, tucked cream/taupe/forest tee and olive cargo denim create several substantial colour areas. Cream separates red from the small visible forest collar, but olive legs form another green direction rather than a quiet neutral anchor. Grey/off-white checks, curved seamwork and cargo pockets compound the activity. Oversized layering clearance and disputed outer pockets remain unknown; no costume or complementary-colour authenticity bonus is applied.",
+      "version": "valet-fashion-v37-konoha-leaf",
+      "reviewed": "2026-12-23",
+      "reviewer": "Copilot / model identity unavailable in this delegated session",
+      "evidence": "Metadata-led exact owned-composition review from .local/konoha/review-inputs.json, integration-result.json, current konoha-leaf-data.ts, wardrobe facts and style/rubric contracts. No photographs inspected. Fixed cream/off-white curved front, beige/taupe yoke/sides/back, forest-green sleeves/collar/cuffs, dark seamwork and embroidered emblem; no franchise bonus. Colours and geometry approximate; size, fibre, weight, dimensions, drape and personal fit unknown. No points for image, background, pose, watch, footwear or model. No personal stars or new editorial-production authority."
+    }
+  },
+  "konoha-leaf-long-sleeve--light-grey-jeans--outer-red-grey-checked-shacket": {
+    "recommendation": {
+      "title": "Leaf window / red checks / pale grey denim",
+      "mood": "statement",
+      "score": 0,
+      "status": "held",
+      "principle": "Pale plain legs supporting a red checked outline",
+      "focalPoint": "Red frame beside a cream inner window",
+      "reason": "Hold the pale-leg red-check statement: quieter trousers improve detail integration but leave the original tee competing with an emphatic outer and several light fields."
+    },
+    "assessment": {
+      "points": [
+        23,
+        16,
+        14,
+        11,
+        11
+      ],
+      "note": "Konoha Leaf oversized full-sleeve T-shirt / Red/grey checked oversized shacket / light-grey plain denim. Light-grey straight plain denim answers the grey/off-white checks in the open oversized red shacket, while the tucked cream/taupe/forest tee adds a light central opening. Plain legs reduce pocket competition and make the red outer the primary hue. The cream panel, pale trousers and check highlights still distribute brightness widely, reducing the tee curved seam focus. Layered sleeve room and the actual shacket pocket layout remain unverified.",
+      "version": "valet-fashion-v37-konoha-leaf",
+      "reviewed": "2026-12-23",
+      "reviewer": "Copilot / model identity unavailable in this delegated session",
+      "evidence": "Metadata-led exact owned-composition review from .local/konoha/review-inputs.json, integration-result.json, current konoha-leaf-data.ts, wardrobe facts and style/rubric contracts. No photographs inspected. Fixed cream/off-white curved front, beige/taupe yoke/sides/back, forest-green sleeves/collar/cuffs, dark seamwork and embroidered emblem; no franchise bonus. Colours and geometry approximate; size, fibre, weight, dimensions, drape and personal fit unknown. No points for image, background, pose, watch, footwear or model. No personal stars or new editorial-production authority."
+    }
+  },
+  "konoha-leaf-long-sleeve--indigo-cargo-jeans--outer-red-grey-checked-shacket": {
+    "recommendation": {
+      "title": "Leaf window / red checks / indigo utility",
+      "mood": "statement",
+      "score": 0,
+      "status": "held",
+      "principle": "Dark blue utility beneath high-activity checks",
+      "focalPoint": "Red checked edges and cream front",
+      "reason": "Hold this broad utility/check composition: dark indigo grounds the palette but the concentration of pockets, stitching and pattern outweighs that strength."
+    },
+    "assessment": {
+      "points": [
+        23,
+        17,
+        13,
+        9,
+        11
+      ],
+      "note": "Konoha Leaf oversized full-sleeve T-shirt / Red/grey checked oversized shacket / dark indigo cargo jeans. Deep indigo wide cargo jeans provide a dark cool foundation for the open red/grey oversized shacket and tucked cream/taupe/forest tee. Cream remains the light opening and denim gold-brown stitching relates loosely to taupe. Large slanted hip patches, flap thigh pockets, checks and curved tee stitching nevertheless create a dense head-to-leg detail chain. The outer covers the green sleeves; actual double-sleeve bulk and pocket evidence are unresolved.",
+      "version": "valet-fashion-v37-konoha-leaf",
+      "reviewed": "2026-12-23",
+      "reviewer": "Copilot / model identity unavailable in this delegated session",
+      "evidence": "Metadata-led exact owned-composition review from .local/konoha/review-inputs.json, integration-result.json, current konoha-leaf-data.ts, wardrobe facts and style/rubric contracts. No photographs inspected. Fixed cream/off-white curved front, beige/taupe yoke/sides/back, forest-green sleeves/collar/cuffs, dark seamwork and embroidered emblem; no franchise bonus. Colours and geometry approximate; size, fibre, weight, dimensions, drape and personal fit unknown. No points for image, background, pose, watch, footwear or model. No personal stars or new editorial-production authority."
+    }
+  },
+  "konoha-leaf-long-sleeve--beige-pleated-joggers--outer-red-grey-checked-shacket": {
+    "recommendation": {
+      "title": "Leaf window / red checks / beige sewn pleats",
+      "mood": "statement",
+      "score": 0,
+      "status": "held",
+      "principle": "Warm pale folded base under a red patterned frame",
+      "focalPoint": "Red outer around cream and taupe",
+      "reason": "Hold this warm red-framed folded look: the lower structure is useful, but the cream tee design is not sufficiently singular within the several pale and patterned fields."
+    },
+    "assessment": {
+      "points": [
+        24,
+        15,
+        15,
+        11,
+        11
+      ],
+      "note": "Konoha Leaf oversized full-sleeve T-shirt / Red/grey checked oversized shacket / beige pleated joggers. Beige wide joggers continue the tucked tee taupe under an open red-primary oversized checked shacket; cream and a small forest collar remain in the centre. Permanently sewn raised front folds and open hems give the lower half a purposeful line without cargo-pocket noise. The warm pale body and legs compete in brightness with the outer off-white checks, while red commands the hue focus. Actual layered bulk and shacket pocket layout are unknown.",
+      "version": "valet-fashion-v37-konoha-leaf",
+      "reviewed": "2026-12-23",
+      "reviewer": "Copilot / model identity unavailable in this delegated session",
+      "evidence": "Metadata-led exact owned-composition review from .local/konoha/review-inputs.json, integration-result.json, current konoha-leaf-data.ts, wardrobe facts and style/rubric contracts. No photographs inspected. Fixed cream/off-white curved front, beige/taupe yoke/sides/back, forest-green sleeves/collar/cuffs, dark seamwork and embroidered emblem; no franchise bonus. Colours and geometry approximate; size, fibre, weight, dimensions, drape and personal fit unknown. No points for image, background, pose, watch, footwear or model. No personal stars or new editorial-production authority."
+    }
+  },
+  "konoha-leaf-long-sleeve--black-pleated-joggers--outer-red-grey-checked-shacket": {
+    "recommendation": {
+      "title": "Leaf window / red checks / black sewn pleats",
+      "mood": "statement",
+      "score": 3,
+      "status": "recommended",
+      "principle": "Quiet folded legs support a deliberate checked statement",
+      "focalPoint": "Red check frame with a contained cream centre",
+      "reason": "Recommend only as a low-rank pattern-led statement: the quiet black folded base makes the busy upper deliberate, not a top-ranked endorsement or a copied black-cargo decision."
+    },
+    "assessment": {
+      "points": [
+        24,
+        18,
+        15,
+        11,
+        12
+      ],
+      "note": "Konoha Leaf oversized full-sleeve T-shirt / Red/grey checked oversized shacket / black pleated joggers. Black wide open-hem joggers make an uninterrupted dark base beneath the open oversized red/grey checked shacket and tucked cream/taupe/forest tee. Sewn raised front folds replace cargo pockets, allowing the red checked frame to lead and cream to act as a contained light window. Green sleeves stay mostly hidden; the collar is only a small accent. The tee curve still competes with checks, and actual layered room and outer pockets are unverified.",
+      "version": "valet-fashion-v37-konoha-leaf",
+      "reviewed": "2026-12-23",
+      "reviewer": "Copilot / model identity unavailable in this delegated session",
+      "evidence": "Metadata-led exact owned-composition review from .local/konoha/review-inputs.json, integration-result.json, current konoha-leaf-data.ts, wardrobe facts and style/rubric contracts. No photographs inspected. Fixed cream/off-white curved front, beige/taupe yoke/sides/back, forest-green sleeves/collar/cuffs, dark seamwork and embroidered emblem; no franchise bonus. Colours and geometry approximate; size, fibre, weight, dimensions, drape and personal fit unknown. No points for image, background, pose, watch, footwear or model. No personal stars or new editorial-production authority."
+    }
+  },
+  "konoha-leaf-long-sleeve--navy-blue-pleated-joggers--outer-red-grey-checked-shacket": {
+    "recommendation": {
+      "title": "Leaf window / red checks / deep navy sewn pleats",
+      "mood": "statement",
+      "score": 0,
+      "status": "held",
+      "principle": "Deep cool folds beneath a warm patterned surround",
+      "focalPoint": "Red checks beside the cream aperture",
+      "reason": "Hold this navy folded variation: compared with black, the extra cool hue adds another relationship to an already divided upper palette rather than clarifying the dominant statement."
+    },
+    "assessment": {
+      "points": [
+        23,
+        17,
+        15,
+        11,
+        11
+      ],
+      "note": "Konoha Leaf oversized full-sleeve T-shirt / Red/grey checked oversized shacket / navy blue pleated joggers. Owner-corrected very dark navy wide joggers ground the red-primary open oversized checked shacket and tucked cream/taupe/forest tee. Raised sewn front folds and open hems keep the lower construction quiet, while navy adds a cool dark hue rather than bright blue. Red, a forest collar and taupe still divide colour attention around the cream seam. Actual dark dyes, layered bulk and disputed shacket pockets remain unverified.",
+      "version": "valet-fashion-v37-konoha-leaf",
+      "reviewed": "2026-12-23",
+      "reviewer": "Copilot / model identity unavailable in this delegated session",
+      "evidence": "Metadata-led exact owned-composition review from .local/konoha/review-inputs.json, integration-result.json, current konoha-leaf-data.ts, wardrobe facts and style/rubric contracts. No photographs inspected. Fixed cream/off-white curved front, beige/taupe yoke/sides/back, forest-green sleeves/collar/cuffs, dark seamwork and embroidered emblem; no franchise bonus. Colours and geometry approximate; size, fibre, weight, dimensions, drape and personal fit unknown. No points for image, background, pose, watch, footwear or model. No personal stars or new editorial-production authority."
+    }
+  },
+  "konoha-leaf-long-sleeve--olive-green-pleated-joggers--outer-red-grey-checked-shacket": {
+    "recommendation": {
+      "title": "Leaf window / red checks / deep olive sewn pleats",
+      "mood": "statement",
+      "score": 0,
+      "status": "held",
+      "principle": "Dark earth folds beneath red-primary checks",
+      "focalPoint": "Cream centre separating red from muted green",
+      "reason": "Hold the dark-olive folded stack separately from olive cargos: less lower detail helps, but does not settle the competing red/green and pattern/panel priorities."
+    },
+    "assessment": {
+      "points": [
+        21,
+        16,
+        15,
+        10,
+        10
+      ],
+      "note": "Konoha Leaf oversized full-sleeve T-shirt / Red/grey checked oversized shacket / olive green pleated joggers. Deep olive wide joggers echo the forest collar of the tucked cream/taupe tee inside an open red/grey oversized shacket. The corrected dark lower value and sewn raised front folds are quieter than lighter olive cargo denim. Yet red checks and two greens still share the chromatic story, while the curved tee seam introduces another graphic. Most forest sleeves are covered; real layer clearance and shacket pockets are unverified.",
+      "version": "valet-fashion-v37-konoha-leaf",
+      "reviewed": "2026-12-23",
+      "reviewer": "Copilot / model identity unavailable in this delegated session",
+      "evidence": "Metadata-led exact owned-composition review from .local/konoha/review-inputs.json, integration-result.json, current konoha-leaf-data.ts, wardrobe facts and style/rubric contracts. No photographs inspected. Fixed cream/off-white curved front, beige/taupe yoke/sides/back, forest-green sleeves/collar/cuffs, dark seamwork and embroidered emblem; no franchise bonus. Colours and geometry approximate; size, fibre, weight, dimensions, drape and personal fit unknown. No points for image, background, pose, watch, footwear or model. No personal stars or new editorial-production authority."
+    }
+  },
+  "konoha-leaf-long-sleeve--brown-pleated-joggers--outer-red-grey-checked-shacket": {
+    "recommendation": {
+      "title": "Leaf window / red checks / brown sewn pleats",
+      "mood": "statement",
+      "score": 0,
+      "status": "held",
+      "principle": "Warm lower continuation under a warm checked frame",
+      "focalPoint": "Cream window between red and brown",
+      "reason": "Hold the warm patterned earth stack: plausible colour links are present, but not a sufficiently simple focal hierarchy for this specific contrast-and-character edit."
+    },
+    "assessment": {
+      "points": [
+        22,
+        15,
+        15,
+        11,
+        10
+      ],
+      "note": "Konoha Leaf oversized full-sleeve T-shirt / Red/grey checked oversized shacket / brown pleated joggers. Brown wide joggers and taupe tee panels create a warm lower-centre link beneath an oversized open red-primary checked shacket. Sewn raised front folds and open hems prevent the bottom from becoming a blank casual field, while forest collar detail offers a small cooler counterpoint. Brown and red sit as two weighty warm fields beside cream and checks, so the upper curve loses authority. Actual layered volume and outer pocket layout are unknown.",
+      "version": "valet-fashion-v37-konoha-leaf",
+      "reviewed": "2026-12-23",
+      "reviewer": "Copilot / model identity unavailable in this delegated session",
+      "evidence": "Metadata-led exact owned-composition review from .local/konoha/review-inputs.json, integration-result.json, current konoha-leaf-data.ts, wardrobe facts and style/rubric contracts. No photographs inspected. Fixed cream/off-white curved front, beige/taupe yoke/sides/back, forest-green sleeves/collar/cuffs, dark seamwork and embroidered emblem; no franchise bonus. Colours and geometry approximate; size, fibre, weight, dimensions, drape and personal fit unknown. No points for image, background, pose, watch, footwear or model. No personal stars or new editorial-production authority."
+    }
+  },
+  "konoha-leaf-long-sleeve--grey-pleated-joggers--outer-red-grey-checked-shacket": {
+    "recommendation": {
+      "title": "Leaf window / red checks / grey sewn pleats",
+      "mood": "statement",
+      "score": 0,
+      "status": "held",
+      "principle": "Grey folded echo beneath a red-dominant frame",
+      "focalPoint": "Red checks surrounding the cream tee window",
+      "reason": "Hold this softer grey echo: fewer cargo details improve it, but the lower contrast and approximate grey evidence make the red-and-cream focal split less convincing than black folded legs."
+    },
+    "assessment": {
+      "points": [
+        23,
+        16,
+        15,
+        11,
+        11
+      ],
+      "note": "Konoha Leaf oversized full-sleeve T-shirt / Red/grey checked oversized shacket / grey pleated joggers. Mid-grey wide joggers repeat the grey in the open red-primary oversized checked shacket around the tucked cream/taupe/forest tee. Sewn raised front folds give quiet lower rhythm, and the red outer is the strongest hue. Grey legs and check highlights distribute mid/light values, leaving the curved cream panel less isolated than with black. No grey garment photo exists in the supplied set; layered room and actual outer pockets are also unverified.",
+      "version": "valet-fashion-v37-konoha-leaf",
+      "reviewed": "2026-12-23",
+      "reviewer": "Copilot / model identity unavailable in this delegated session",
+      "evidence": "Metadata-led exact owned-composition review from .local/konoha/review-inputs.json, integration-result.json, current konoha-leaf-data.ts, wardrobe facts and style/rubric contracts. No photographs inspected. Fixed cream/off-white curved front, beige/taupe yoke/sides/back, forest-green sleeves/collar/cuffs, dark seamwork and embroidered emblem; no franchise bonus. Colours and geometry approximate; size, fibre, weight, dimensions, drape and personal fit unknown. No points for image, background, pose, watch, footwear or model. No personal stars or new editorial-production authority."
+    }
+  },
+  "konoha-leaf-long-sleeve--blue-jeans--outer-blue-denim-shacket": {
+    "recommendation": {
+      "title": "Leaf aperture / blue shacket / washed denim",
+      "mood": "everyday",
+      "score": 0,
+      "status": "held",
+      "principle": "Related blue surfaces around a cream opening",
+      "focalPoint": "Cream tee aperture within a deep washed-blue frame",
+      "reason": "Hold this two-blue study rather than awarding an automatic denim-set bonus: the frame is useful, but its colour and stitching compete with the original top design."
+    },
+    "assessment": {
+      "points": [
+        24,
+        16,
+        14,
+        11,
+        11
+      ],
+      "note": "Konoha Leaf oversized full-sleeve T-shirt / Blue denim oversized shacket / washed blue jeans. The open deep washed-blue denim-look oversized shacket frames the tucked cream/taupe/forest tee above lighter washed-blue straight jeans. The blues are related, not established matching denim; cream separates the torso opening and muted green remains mainly at the collar. Light stitching, beige-brown buttons and asymmetric outer pockets add detail alongside the curved tee seam. The doubled blue field reduces hierarchy, and actual fabric weight and layered clearance are unknown.",
+      "version": "valet-fashion-v37-konoha-leaf",
+      "reviewed": "2026-12-23",
+      "reviewer": "Copilot / model identity unavailable in this delegated session",
+      "evidence": "Metadata-led exact owned-composition review from .local/konoha/review-inputs.json, integration-result.json, current konoha-leaf-data.ts, wardrobe facts and style/rubric contracts. No photographs inspected. Fixed cream/off-white curved front, beige/taupe yoke/sides/back, forest-green sleeves/collar/cuffs, dark seamwork and embroidered emblem; no franchise bonus. Colours and geometry approximate; size, fibre, weight, dimensions, drape and personal fit unknown. No points for image, background, pose, watch, footwear or model. No personal stars or new editorial-production authority."
+    }
+  },
+  "konoha-leaf-long-sleeve--black-cargos--outer-blue-denim-shacket": {
+    "recommendation": {
+      "title": "Leaf aperture / blue shacket / black cargo denim",
+      "mood": "statement",
+      "score": 5,
+      "status": "recommended",
+      "principle": "Blue open frame above a quiet dark utility base",
+      "focalPoint": "Cream centre within washed-blue edges",
+      "reason": "Recommend the black-grounded blue layer at a moderate rank: separating the blue outer from the lower half earns its place, without outscoring the clearer standalone top."
+    },
+    "assessment": {
+      "points": [
+        25,
+        18,
+        14,
+        11,
+        12
+      ],
+      "note": "Konoha Leaf oversized full-sleeve T-shirt / Blue denim oversized shacket / black cargo jeans. A deep washed-blue open oversized shacket encloses the tucked cream/taupe/forest tee, while black straight cargo denim supplies a separate dark lower anchor. Warm outer buttons and light stitching relate to taupe; cream remains the brightest field, with green mainly at the collar. Asymmetric outer pockets, tee seams and cargo pockets create a busy but readable casual construction. Actual layered sleeve room and outer fabric behaviour are unknown.",
+      "version": "valet-fashion-v37-konoha-leaf",
+      "reviewed": "2026-12-23",
+      "reviewer": "Copilot / model identity unavailable in this delegated session",
+      "evidence": "Metadata-led exact owned-composition review from .local/konoha/review-inputs.json, integration-result.json, current konoha-leaf-data.ts, wardrobe facts and style/rubric contracts. No photographs inspected. Fixed cream/off-white curved front, beige/taupe yoke/sides/back, forest-green sleeves/collar/cuffs, dark seamwork and embroidered emblem; no franchise bonus. Colours and geometry approximate; size, fibre, weight, dimensions, drape and personal fit unknown. No points for image, background, pose, watch, footwear or model. No personal stars or new editorial-production authority."
+    }
+  },
+  "konoha-leaf-long-sleeve--deep-charcoal-cargos--outer-blue-denim-shacket": {
+    "recommendation": {
+      "title": "Leaf aperture / blue shacket / charcoal cargo denim",
+      "mood": "everyday",
+      "score": 4,
+      "status": "recommended",
+      "principle": "Muted blue frame with softened dark denim support",
+      "focalPoint": "Cream curved panel within an open blue border",
+      "reason": "Recommend as the quieter blue/utility layer, below its black-bottom counterpart because the dark boundary is less decisive and the same detail competition remains."
+    },
+    "assessment": {
+      "points": [
+        24,
+        17,
+        14,
+        11,
+        12
+      ],
+      "note": "Konoha Leaf oversized full-sleeve T-shirt / Blue denim oversized shacket / deep charcoal cargo jeans. Deep-charcoal straight cargo denim gives the washed-blue oversized open shacket a muted dark support around the tucked cream/taupe/forest tee. Cream separates the central aperture; forest sleeves remain mostly concealed. Outer light stitching and warm buttons echo the top panel detailing, but asymmetric outer pockets and utility thighs make the lower-to-upper detail path busy. The softer charcoal anchor and unknown sleeve clearance limit the composition, not charcoal compatibility in general.",
+      "version": "valet-fashion-v37-konoha-leaf",
+      "reviewed": "2026-12-23",
+      "reviewer": "Copilot / model identity unavailable in this delegated session",
+      "evidence": "Metadata-led exact owned-composition review from .local/konoha/review-inputs.json, integration-result.json, current konoha-leaf-data.ts, wardrobe facts and style/rubric contracts. No photographs inspected. Fixed cream/off-white curved front, beige/taupe yoke/sides/back, forest-green sleeves/collar/cuffs, dark seamwork and embroidered emblem; no franchise bonus. Colours and geometry approximate; size, fibre, weight, dimensions, drape and personal fit unknown. No points for image, background, pose, watch, footwear or model. No personal stars or new editorial-production authority."
+    }
+  },
+  "konoha-leaf-long-sleeve--olive-cargos--outer-blue-denim-shacket": {
+    "recommendation": {
+      "title": "Leaf aperture / blue shacket / olive cargo denim",
+      "mood": "everyday",
+      "score": 0,
+      "status": "held",
+      "principle": "Muted blue and olive around a pale warm centre",
+      "focalPoint": "Cream front among blue, taupe and olive",
+      "reason": "Hold the multi-hue blue/olive utility stack: useful warm/cool links are outweighed by distributed colour and pocket activity rather than a universal blue/green rule."
+    },
+    "assessment": {
+      "points": [
+        22,
+        16,
+        14,
+        10,
+        11
+      ],
+      "note": "Konoha Leaf oversized full-sleeve T-shirt / Blue denim oversized shacket / olive-green cargo jeans. An open deep washed-blue oversized shacket over the tucked cream/taupe/forest tee adds a cool field above olive straight cargo denim. Cream is the light centre and taupe relates loosely to warm outer buttons, but olive legs and the forest collar introduce separate greens. Outer asymmetric pockets, light stitching, tee seams and utility pockets all remain active. Exact cloth weights, blue/olive dyes and doubled-sleeve clearance are unverified.",
+      "version": "valet-fashion-v37-konoha-leaf",
+      "reviewed": "2026-12-23",
+      "reviewer": "Copilot / model identity unavailable in this delegated session",
+      "evidence": "Metadata-led exact owned-composition review from .local/konoha/review-inputs.json, integration-result.json, current konoha-leaf-data.ts, wardrobe facts and style/rubric contracts. No photographs inspected. Fixed cream/off-white curved front, beige/taupe yoke/sides/back, forest-green sleeves/collar/cuffs, dark seamwork and embroidered emblem; no franchise bonus. Colours and geometry approximate; size, fibre, weight, dimensions, drape and personal fit unknown. No points for image, background, pose, watch, footwear or model. No personal stars or new editorial-production authority."
+    }
+  },
+  "konoha-leaf-long-sleeve--light-grey-jeans--outer-blue-denim-shacket": {
+    "recommendation": {
+      "title": "Leaf aperture / blue shacket / pale grey denim",
+      "mood": "everyday",
+      "score": 4,
+      "status": "recommended",
+      "principle": "Blue boundary between light inner and pale plain legs",
+      "focalPoint": "Cream opening bordered by deep washed blue",
+      "reason": "Recommend at a restrained rank because the blue border solves a specific pale-on-pale weakness, not because another layer or neutral bottom automatically deserves points."
+    },
+    "assessment": {
+      "points": [
+        25,
+        17,
+        14,
+        11,
+        11
+      ],
+      "note": "Konoha Leaf oversized full-sleeve T-shirt / Blue denim oversized shacket / light-grey plain denim. The deep washed-blue open oversized shacket draws a darker border around the tucked cream/taupe/forest tee, separating its light centre from light-grey straight plain denim. Warm buttons give taupe a small echo and green is mainly a collar accent. Plain trousers avoid cargo-pocket competition, although outer stitching and asymmetric pockets still contest the tee curve. Pale legs remain a secondary light field; actual layer bulk and fabrics are unknown.",
+      "version": "valet-fashion-v37-konoha-leaf",
+      "reviewed": "2026-12-23",
+      "reviewer": "Copilot / model identity unavailable in this delegated session",
+      "evidence": "Metadata-led exact owned-composition review from .local/konoha/review-inputs.json, integration-result.json, current konoha-leaf-data.ts, wardrobe facts and style/rubric contracts. No photographs inspected. Fixed cream/off-white curved front, beige/taupe yoke/sides/back, forest-green sleeves/collar/cuffs, dark seamwork and embroidered emblem; no franchise bonus. Colours and geometry approximate; size, fibre, weight, dimensions, drape and personal fit unknown. No points for image, background, pose, watch, footwear or model. No personal stars or new editorial-production authority."
+    }
+  },
+  "konoha-leaf-long-sleeve--indigo-cargo-jeans--outer-blue-denim-shacket": {
+    "recommendation": {
+      "title": "Leaf aperture / blue shacket / indigo utility",
+      "mood": "statement",
+      "score": 0,
+      "status": "held",
+      "principle": "Related blue volumes with concentrated stitching and pockets",
+      "focalPoint": "Cream centre within two deep-blue fields",
+      "reason": "Hold this heavily detailed two-blue construction: its dark centre framing is sound, but it obscures more of the tee while concentrating pockets and seam lines."
+    },
+    "assessment": {
+      "points": [
+        23,
+        17,
+        13,
+        9,
+        11
+      ],
+      "note": "Konoha Leaf oversized full-sleeve T-shirt / Blue denim oversized shacket / dark indigo cargo jeans. The washed-blue oversized open shacket and deep indigo wide cargo jeans build related but unverified blue surfaces around the tucked cream/taupe/forest tee. Cream gives a strong central break, and gold-brown lower stitching links taupe and outer warm buttons. Large hip patches, cargo flaps, asymmetric outer pockets and light stitching nevertheless make a dense detail column. Forest sleeves are hidden; real fabric compatibility and layered room are unknown.",
+      "version": "valet-fashion-v37-konoha-leaf",
+      "reviewed": "2026-12-23",
+      "reviewer": "Copilot / model identity unavailable in this delegated session",
+      "evidence": "Metadata-led exact owned-composition review from .local/konoha/review-inputs.json, integration-result.json, current konoha-leaf-data.ts, wardrobe facts and style/rubric contracts. No photographs inspected. Fixed cream/off-white curved front, beige/taupe yoke/sides/back, forest-green sleeves/collar/cuffs, dark seamwork and embroidered emblem; no franchise bonus. Colours and geometry approximate; size, fibre, weight, dimensions, drape and personal fit unknown. No points for image, background, pose, watch, footwear or model. No personal stars or new editorial-production authority."
+    }
+  },
+  "konoha-leaf-long-sleeve--beige-pleated-joggers--outer-blue-denim-shacket": {
+    "recommendation": {
+      "title": "Leaf aperture / blue shacket / beige sewn pleats",
+      "mood": "everyday",
+      "score": 3,
+      "status": "recommended",
+      "principle": "Cool blue outline around warm pale folds",
+      "focalPoint": "Cream opening inside blue with beige below",
+      "reason": "Recommend a low-rank warm/cool folded look: the blue outline adds needed structure, while the less concentrated focal field keeps it below the navy-framed beige version."
+    },
+    "assessment": {
+      "points": [
+        25,
+        16,
+        15,
+        11,
+        11
+      ],
+      "note": "Konoha Leaf oversized full-sleeve T-shirt / Blue denim oversized shacket / beige pleated joggers. Beige wide joggers extend the taupe/cream warmth beneath the tucked forest-sleeved tee, while an open deep washed-blue oversized shacket provides a cooler dark outline. Raised sewn front folds and open hems supply lower order without cargo pockets. Outer light stitching and warm buttons relate to the pale palette, but beige legs and cream front still share lightness and the outer partially conceals the tee seams. Actual layered proportions and cloth weights are unknown.",
+      "version": "valet-fashion-v37-konoha-leaf",
+      "reviewed": "2026-12-23",
+      "reviewer": "Copilot / model identity unavailable in this delegated session",
+      "evidence": "Metadata-led exact owned-composition review from .local/konoha/review-inputs.json, integration-result.json, current konoha-leaf-data.ts, wardrobe facts and style/rubric contracts. No photographs inspected. Fixed cream/off-white curved front, beige/taupe yoke/sides/back, forest-green sleeves/collar/cuffs, dark seamwork and embroidered emblem; no franchise bonus. Colours and geometry approximate; size, fibre, weight, dimensions, drape and personal fit unknown. No points for image, background, pose, watch, footwear or model. No personal stars or new editorial-production authority."
+    }
+  },
+  "konoha-leaf-long-sleeve--black-pleated-joggers--outer-blue-denim-shacket": {
+    "recommendation": {
+      "title": "Leaf aperture / blue shacket / black sewn pleats",
+      "mood": "minimal",
+      "score": 7,
+      "status": "recommended",
+      "principle": "Dark folded legs keep a blue-framed centre clear",
+      "focalPoint": "Cream panel between open washed-blue edges",
+      "reason": "Recommend the cleanest blue-shacket dark-bottom composition: removing lower cargo pockets materially improves the hierarchy, but added outer construction still costs some tee visibility."
+    },
+    "assessment": {
+      "points": [
+        25,
+        18,
+        15,
+        12,
+        12
+      ],
+      "note": "Konoha Leaf oversized full-sleeve T-shirt / Blue denim oversized shacket / black pleated joggers. Black wide open-hem joggers give the deep washed-blue oversized open shacket and tucked cream/taupe/forest tee an uninterrupted dark base. Sewn raised front folds carry lower verticals without cargo flaps, letting cream lead inside the blue outline. Warm outer buttons and stitching complement taupe without proving matching materials. The shacket asymmetric pockets and tee curve still compete, and the green sleeves are largely hidden; actual clearance is unknown.",
+      "version": "valet-fashion-v37-konoha-leaf",
+      "reviewed": "2026-12-23",
+      "reviewer": "Copilot / model identity unavailable in this delegated session",
+      "evidence": "Metadata-led exact owned-composition review from .local/konoha/review-inputs.json, integration-result.json, current konoha-leaf-data.ts, wardrobe facts and style/rubric contracts. No photographs inspected. Fixed cream/off-white curved front, beige/taupe yoke/sides/back, forest-green sleeves/collar/cuffs, dark seamwork and embroidered emblem; no franchise bonus. Colours and geometry approximate; size, fibre, weight, dimensions, drape and personal fit unknown. No points for image, background, pose, watch, footwear or model. No personal stars or new editorial-production authority."
+    }
+  },
+  "konoha-leaf-long-sleeve--navy-blue-pleated-joggers--outer-blue-denim-shacket": {
+    "recommendation": {
+      "title": "Leaf aperture / blue shacket / deep navy sewn pleats",
+      "mood": "everyday",
+      "score": 5,
+      "status": "recommended",
+      "principle": "Blue depth sequence with a warm light centre",
+      "focalPoint": "Cream opening above deep navy sewn folds",
+      "reason": "Recommend a considered blue-depth composition, below black folded legs because the dark navy adds less decisive separation from the outer than a neutral black base."
+    },
+    "assessment": {
+      "points": [
+        24,
+        17,
+        15,
+        12,
+        11
+      ],
+      "note": "Konoha Leaf oversized full-sleeve T-shirt / Blue denim oversized shacket / navy blue pleated joggers. Corrected very dark navy wide joggers deepen the blue of the open washed-blue oversized shacket around the tucked cream/taupe/forest tee. Sewn raised front folds and open hems give a quiet lower structure, distinct from the outer light stitching and asymmetric pockets. Cream remains the light centre; forest collar detail is subordinate, not a second visible sleeve layer. The blue depth difference and oversized layered room are approximate, not visually verified.",
+      "version": "valet-fashion-v37-konoha-leaf",
+      "reviewed": "2026-12-23",
+      "reviewer": "Copilot / model identity unavailable in this delegated session",
+      "evidence": "Metadata-led exact owned-composition review from .local/konoha/review-inputs.json, integration-result.json, current konoha-leaf-data.ts, wardrobe facts and style/rubric contracts. No photographs inspected. Fixed cream/off-white curved front, beige/taupe yoke/sides/back, forest-green sleeves/collar/cuffs, dark seamwork and embroidered emblem; no franchise bonus. Colours and geometry approximate; size, fibre, weight, dimensions, drape and personal fit unknown. No points for image, background, pose, watch, footwear or model. No personal stars or new editorial-production authority."
+    }
+  },
+  "konoha-leaf-long-sleeve--olive-green-pleated-joggers--outer-blue-denim-shacket": {
+    "recommendation": {
+      "title": "Leaf aperture / blue shacket / deep olive sewn pleats",
+      "mood": "everyday",
+      "score": 0,
+      "status": "held",
+      "principle": "Deep earth folds below a cool stitched outline",
+      "focalPoint": "Cream centre between washed blue and dark olive",
+      "reason": "Hold this precise folded-leg blue/olive recipe: fewer pockets improve it over olive cargos, but not enough to give the several muted colour fields one clear supporting order."
+    },
+    "assessment": {
+      "points": [
+        23,
+        16,
+        15,
+        11,
+        11
+      ],
+      "note": "Konoha Leaf oversized full-sleeve T-shirt / Blue denim oversized shacket / olive green pleated joggers. The owner-corrected deep olive joggers bring a darker, quieter green field beneath the blue open oversized shacket and tucked cream/taupe/forest tee. Raised sewn front folds and wide open hems remove cargo-pocket competition, and cream gives a usable central opening. Blue, dark olive, taupe and the small forest collar still divide the palette, while outer stitching and pockets partially obscure the tee design. Actual dye separation and layered clearance remain unknown.",
+      "version": "valet-fashion-v37-konoha-leaf",
+      "reviewed": "2026-12-23",
+      "reviewer": "Copilot / model identity unavailable in this delegated session",
+      "evidence": "Metadata-led exact owned-composition review from .local/konoha/review-inputs.json, integration-result.json, current konoha-leaf-data.ts, wardrobe facts and style/rubric contracts. No photographs inspected. Fixed cream/off-white curved front, beige/taupe yoke/sides/back, forest-green sleeves/collar/cuffs, dark seamwork and embroidered emblem; no franchise bonus. Colours and geometry approximate; size, fibre, weight, dimensions, drape and personal fit unknown. No points for image, background, pose, watch, footwear or model. No personal stars or new editorial-production authority."
+    }
+  },
+  "konoha-leaf-long-sleeve--brown-pleated-joggers--outer-blue-denim-shacket": {
+    "recommendation": {
+      "title": "Leaf aperture / blue shacket / brown sewn pleats",
+      "mood": "everyday",
+      "score": 0,
+      "status": "held",
+      "principle": "Brown fold warmth against a washed-blue outline",
+      "focalPoint": "Cream and taupe within the blue outer",
+      "reason": "Hold this specific blue-outer/brown-bottom stack in the owner-directed cautious brown/washed-blue casual edit; that contextual reservation is not a universal ban or a borrowed score."
+    },
+    "assessment": {
+      "points": [
+        22,
+        16,
+        15,
+        11,
+        10
+      ],
+      "note": "Konoha Leaf oversized full-sleeve T-shirt / Blue denim oversized shacket / brown pleated joggers. Brown wide joggers relate to the tucked tee taupe and the open washed-blue oversized shacket beige-brown buttons. Sewn raised front folds keep the lower half ordered, and cream remains the bright centre with a small forest collar accent. The blue outer and broad brown lower field create a warm/cool casual combination requiring a clearer hierarchy than the small echoes provide. Actual fabric weights and layered dimensions are unknown.",
+      "version": "valet-fashion-v37-konoha-leaf",
+      "reviewed": "2026-12-23",
+      "reviewer": "Copilot / model identity unavailable in this delegated session",
+      "evidence": "Metadata-led exact owned-composition review from .local/konoha/review-inputs.json, integration-result.json, current konoha-leaf-data.ts, wardrobe facts and style/rubric contracts. No photographs inspected. Fixed cream/off-white curved front, beige/taupe yoke/sides/back, forest-green sleeves/collar/cuffs, dark seamwork and embroidered emblem; no franchise bonus. Colours and geometry approximate; size, fibre, weight, dimensions, drape and personal fit unknown. No points for image, background, pose, watch, footwear or model. No personal stars or new editorial-production authority."
+    }
+  },
+  "konoha-leaf-long-sleeve--grey-pleated-joggers--outer-blue-denim-shacket": {
+    "recommendation": {
+      "title": "Leaf aperture / blue shacket / grey sewn pleats",
+      "mood": "everyday",
+      "score": 0,
+      "status": "held",
+      "principle": "Soft grey folded field under a stitched blue frame",
+      "focalPoint": "Cream centre with blue edges and forest collar",
+      "reason": "Hold the softer blue/grey folded variant: the navy corduroy frame gives the same grey base a clearer dark boundary with less contrast-stitch activity."
+    },
+    "assessment": {
+      "points": [
+        24,
+        16,
+        15,
+        11,
+        11
+      ],
+      "note": "Konoha Leaf oversized full-sleeve T-shirt / Blue denim oversized shacket / grey pleated joggers. Mid-grey wide joggers offer sewn raised front-fold lines beneath the tucked cream/taupe/forest tee and open washed-blue oversized shacket. Plain folded legs reduce detail relative to cargos, and the darker outer outlines the cream centre. Grey and washed blue nevertheless make a soft lower/outer relationship while the shacket stitching and asymmetric pockets contest the curved tee seam. Grey has no supplied photo; actual layered room and fabric behaviour are unverified.",
+      "version": "valet-fashion-v37-konoha-leaf",
+      "reviewed": "2026-12-23",
+      "reviewer": "Copilot / model identity unavailable in this delegated session",
+      "evidence": "Metadata-led exact owned-composition review from .local/konoha/review-inputs.json, integration-result.json, current konoha-leaf-data.ts, wardrobe facts and style/rubric contracts. No photographs inspected. Fixed cream/off-white curved front, beige/taupe yoke/sides/back, forest-green sleeves/collar/cuffs, dark seamwork and embroidered emblem; no franchise bonus. Colours and geometry approximate; size, fibre, weight, dimensions, drape and personal fit unknown. No points for image, background, pose, watch, footwear or model. No personal stars or new editorial-production authority."
+    }
+  },
+  "konoha-leaf-long-sleeve--blue-jeans--outer-black-corduroy-shacket": {
+    "recommendation": {
+      "title": "Leaf aperture / black cord / washed denim",
+      "mood": "everyday",
+      "score": 7,
+      "status": "recommended",
+      "principle": "Black open brackets over a lighter blue release",
+      "focalPoint": "Cream inner window inside black corduroy",
+      "reason": "Recommend this clear black-framed denim composition while retaining the black shacket construction caveat; the outer earns selection through value framing, not automatic neutral approval."
+    },
+    "assessment": {
+      "points": [
+        26,
+        18,
+        14,
+        12,
+        12
+      ],
+      "note": "Konoha Leaf oversized full-sleeve T-shirt / Deep-black corduroy oversized shacket / washed blue jeans. The open deep-black oversized corduroy shacket frames the tucked cream/taupe/forest tee above washed-blue straight jeans. Black separates the light inner from the muted blue legs; forest is mainly a collar accent because long green sleeves sit underneath. Wale texture supplies upper structure without another hue, but the outer hides some distinctive panels. Its flapped-pocket construction is only a navy-reference approximation, and actual sleeve clearance is unknown.",
+      "version": "valet-fashion-v37-konoha-leaf",
+      "reviewed": "2026-12-23",
+      "reviewer": "Copilot / model identity unavailable in this delegated session",
+      "evidence": "Metadata-led exact owned-composition review from .local/konoha/review-inputs.json, integration-result.json, current konoha-leaf-data.ts, wardrobe facts and style/rubric contracts. No photographs inspected. Fixed cream/off-white curved front, beige/taupe yoke/sides/back, forest-green sleeves/collar/cuffs, dark seamwork and embroidered emblem; no franchise bonus. Colours and geometry approximate; size, fibre, weight, dimensions, drape and personal fit unknown. No points for image, background, pose, watch, footwear or model. No personal stars or new editorial-production authority."
+    }
+  },
+  "konoha-leaf-long-sleeve--black-cargos--outer-black-corduroy-shacket": {
+    "recommendation": {
+      "title": "Leaf aperture / black cord / black cargo denim",
+      "mood": "statement",
+      "score": 8,
+      "status": "recommended",
+      "principle": "Dark material envelope around a pale graphic window",
+      "focalPoint": "Cream curve within black outer and cargo legs",
+      "reason": "Recommend as a deliberate dark-framed utility statement, below the simpler standalone black pair because this layer conceals colour blocking and adds pocket activity."
+    },
+    "assessment": {
+      "points": [
+        26,
+        18,
+        14,
+        11,
+        12
+      ],
+      "note": "Konoha Leaf oversized full-sleeve T-shirt / Deep-black corduroy oversized shacket / black cargo jeans. Open black corduroy and black straight cargo denim form a dark envelope around the tucked cream/taupe/forest tee. Cream stays the single light opening and taupe adds warmth; green sleeves are covered apart from collar detail. Wale texture versus denim can separate the black fields, but outer pocket previews and cargo utility compete with the tee seam. Exact black dyes, layered room and the shacket borrowed pocket construction remain unverified.",
+      "version": "valet-fashion-v37-konoha-leaf",
+      "reviewed": "2026-12-23",
+      "reviewer": "Copilot / model identity unavailable in this delegated session",
+      "evidence": "Metadata-led exact owned-composition review from .local/konoha/review-inputs.json, integration-result.json, current konoha-leaf-data.ts, wardrobe facts and style/rubric contracts. No photographs inspected. Fixed cream/off-white curved front, beige/taupe yoke/sides/back, forest-green sleeves/collar/cuffs, dark seamwork and embroidered emblem; no franchise bonus. Colours and geometry approximate; size, fibre, weight, dimensions, drape and personal fit unknown. No points for image, background, pose, watch, footwear or model. No personal stars or new editorial-production authority."
+    }
+  },
+  "konoha-leaf-long-sleeve--deep-charcoal-cargos--outer-black-corduroy-shacket": {
+    "recommendation": {
+      "title": "Leaf aperture / black cord / charcoal cargo denim",
+      "mood": "everyday",
+      "score": 7,
+      "status": "recommended",
+      "principle": "Black-to-charcoal depth around a cream centre",
+      "focalPoint": "Light tee aperture inside black wales",
+      "reason": "Recommend the graduated dark utility alternative; its black/charcoal distinction is intentional, while the tee light panel prevents the flat charcoal-led result previously rejected."
+    },
+    "assessment": {
+      "points": [
+        25,
+        18,
+        14,
+        11,
+        12
+      ],
+      "note": "Konoha Leaf oversized full-sleeve T-shirt / Deep-black corduroy oversized shacket / deep charcoal cargo jeans. Deep-charcoal straight cargo denim is lighter than the open black corduroy shacket, giving the tucked cream/taupe/forest tee a layered dark frame rather than one undifferentiated black field. Cream leads and the small forest collar adds muted colour. Cargo denim and cord wales provide distinct described surfaces, though pockets and curved tee seams still share attention. Actual sleeve room, fabric weights and black outer pocket construction remain unverified.",
+      "version": "valet-fashion-v37-konoha-leaf",
+      "reviewed": "2026-12-23",
+      "reviewer": "Copilot / model identity unavailable in this delegated session",
+      "evidence": "Metadata-led exact owned-composition review from .local/konoha/review-inputs.json, integration-result.json, current konoha-leaf-data.ts, wardrobe facts and style/rubric contracts. No photographs inspected. Fixed cream/off-white curved front, beige/taupe yoke/sides/back, forest-green sleeves/collar/cuffs, dark seamwork and embroidered emblem; no franchise bonus. Colours and geometry approximate; size, fibre, weight, dimensions, drape and personal fit unknown. No points for image, background, pose, watch, footwear or model. No personal stars or new editorial-production authority."
+    }
+  },
+  "konoha-leaf-long-sleeve--olive-cargos--outer-black-corduroy-shacket": {
+    "recommendation": {
+      "title": "Leaf aperture / black cord / olive cargo denim",
+      "mood": "everyday",
+      "score": 3,
+      "status": "recommended",
+      "principle": "Neutral outer restrains an earthy utility lower half",
+      "focalPoint": "Cream centre inside black over olive denim",
+      "reason": "Recommend only at a low rank: black supplies a useful neutral boundary to the olive base, but does not remove its earthy hue division or utility-detail density."
+    },
+    "assessment": {
+      "points": [
+        24,
+        17,
+        14,
+        11,
+        11
+      ],
+      "note": "Konoha Leaf oversized full-sleeve T-shirt / Deep-black corduroy oversized shacket / olive-green cargo jeans. The open black oversized corduroy shacket limits colour activity around the tucked cream/taupe/forest tee and olive straight cargo denim. Cream leads inside a dark neutral frame, while olive relates to the small forest collar without an additional blue outer field. Cargo pockets and approximate outer flap pockets still compete with curved seamwork. Green sleeves are hidden; actual layering clearance and the black shacket pocket construction are unverified.",
+      "version": "valet-fashion-v37-konoha-leaf",
+      "reviewed": "2026-12-23",
+      "reviewer": "Copilot / model identity unavailable in this delegated session",
+      "evidence": "Metadata-led exact owned-composition review from .local/konoha/review-inputs.json, integration-result.json, current konoha-leaf-data.ts, wardrobe facts and style/rubric contracts. No photographs inspected. Fixed cream/off-white curved front, beige/taupe yoke/sides/back, forest-green sleeves/collar/cuffs, dark seamwork and embroidered emblem; no franchise bonus. Colours and geometry approximate; size, fibre, weight, dimensions, drape and personal fit unknown. No points for image, background, pose, watch, footwear or model. No personal stars or new editorial-production authority."
+    }
+  },
+  "konoha-leaf-long-sleeve--light-grey-jeans--outer-black-corduroy-shacket": {
+    "recommendation": {
+      "title": "Leaf aperture / black cord / pale grey denim",
+      "mood": "minimal",
+      "score": 8,
+      "status": "recommended",
+      "principle": "Black frame dividing cream and pale grey",
+      "focalPoint": "Cream window bordered by black cord",
+      "reason": "Recommend this graphic pale-leg layer: the black frame specifically resolves the held standalone pale-grey composition, though it hides much of the tee sleeve identity."
+    },
+    "assessment": {
+      "points": [
+        25,
+        18,
+        14,
+        12,
+        12
+      ],
+      "note": "Konoha Leaf oversized full-sleeve T-shirt / Deep-black corduroy oversized shacket / light-grey plain denim. An open black corduroy oversized shacket draws a decisive boundary between the tucked cream/taupe/forest tee and light-grey straight plain denim. Forest remains a small collar accent, while wales add structure and plain legs reduce pocket competition. The pale trousers create a second light field but no longer merge directly with the cream centre. Unknown sleeve clearance and the black outer construction borrowed from navy-reference imagery remain real limits.",
+      "version": "valet-fashion-v37-konoha-leaf",
+      "reviewed": "2026-12-23",
+      "reviewer": "Copilot / model identity unavailable in this delegated session",
+      "evidence": "Metadata-led exact owned-composition review from .local/konoha/review-inputs.json, integration-result.json, current konoha-leaf-data.ts, wardrobe facts and style/rubric contracts. No photographs inspected. Fixed cream/off-white curved front, beige/taupe yoke/sides/back, forest-green sleeves/collar/cuffs, dark seamwork and embroidered emblem; no franchise bonus. Colours and geometry approximate; size, fibre, weight, dimensions, drape and personal fit unknown. No points for image, background, pose, watch, footwear or model. No personal stars or new editorial-production authority."
+    }
+  },
+  "konoha-leaf-long-sleeve--indigo-cargo-jeans--outer-black-corduroy-shacket": {
+    "recommendation": {
+      "title": "Leaf aperture / black cord / indigo utility",
+      "mood": "statement",
+      "score": 0,
+      "status": "held",
+      "principle": "Neutral upper enclosure above detailed deep-blue volume",
+      "focalPoint": "Cream centre inside black over indigo denim",
+      "reason": "Hold the black-framed indigo stack: removing blue-on-blue competition helps, but wide utility volume and several pocket/stitch systems still outweigh the added frame."
+    },
+    "assessment": {
+      "points": [
+        24,
+        17,
+        13,
+        10,
+        11
+      ],
+      "note": "Konoha Leaf oversized full-sleeve T-shirt / Deep-black corduroy oversized shacket / dark indigo cargo jeans. Open black corduroy frames the tucked cream/taupe/forest tee over deep indigo wide cargo jeans. Cream provides a strong aperture and gold-brown denim stitching relates to taupe, with black keeping the outer hue quiet. Large slanted hip patches, thigh flaps and the outer approximate chest pockets still crowd the rounded seam and emblem. Forest sleeves are hidden; actual double-sleeve room and the black shacket exact pocket layout are unknown.",
+      "version": "valet-fashion-v37-konoha-leaf",
+      "reviewed": "2026-12-23",
+      "reviewer": "Copilot / model identity unavailable in this delegated session",
+      "evidence": "Metadata-led exact owned-composition review from .local/konoha/review-inputs.json, integration-result.json, current konoha-leaf-data.ts, wardrobe facts and style/rubric contracts. No photographs inspected. Fixed cream/off-white curved front, beige/taupe yoke/sides/back, forest-green sleeves/collar/cuffs, dark seamwork and embroidered emblem; no franchise bonus. Colours and geometry approximate; size, fibre, weight, dimensions, drape and personal fit unknown. No points for image, background, pose, watch, footwear or model. No personal stars or new editorial-production authority."
+    }
+  },
+  "konoha-leaf-long-sleeve--beige-pleated-joggers--outer-black-corduroy-shacket": {
+    "recommendation": {
+      "title": "Leaf aperture / black cord / beige sewn pleats",
+      "mood": "minimal",
+      "score": 6,
+      "status": "recommended",
+      "principle": "Dark brackets around a warm pale column",
+      "focalPoint": "Cream and beige centre enclosed by black",
+      "reason": "Recommend the framed warm-pale folded composition; its useful black boundary earns curation without pretending the joggers are tailored trousers or their drawstring waist is formal."
+    },
+    "assessment": {
+      "points": [
+        26,
+        18,
+        15,
+        12,
+        11
+      ],
+      "note": "Konoha Leaf oversized full-sleeve T-shirt / Deep-black corduroy oversized shacket / beige pleated joggers. Black open oversized corduroy brackets the tucked cream/taupe/forest tee above beige wide open-hem joggers. The warm pale centre and legs are intentionally related, while sewn raised front folds and wales provide distinct vertical structures without cargo detail. Black supplies the frame missing from the held standalone beige look, but the cream and beige still share attention. Actual layer room and the black shacket navy-derived pocket construction are unverified.",
+      "version": "valet-fashion-v37-konoha-leaf",
+      "reviewed": "2026-12-23",
+      "reviewer": "Copilot / model identity unavailable in this delegated session",
+      "evidence": "Metadata-led exact owned-composition review from .local/konoha/review-inputs.json, integration-result.json, current konoha-leaf-data.ts, wardrobe facts and style/rubric contracts. No photographs inspected. Fixed cream/off-white curved front, beige/taupe yoke/sides/back, forest-green sleeves/collar/cuffs, dark seamwork and embroidered emblem; no franchise bonus. Colours and geometry approximate; size, fibre, weight, dimensions, drape and personal fit unknown. No points for image, background, pose, watch, footwear or model. No personal stars or new editorial-production authority."
+    }
+  },
+  "konoha-leaf-long-sleeve--black-pleated-joggers--outer-black-corduroy-shacket": {
+    "recommendation": {
+      "title": "Leaf aperture / black cord / black sewn pleats",
+      "mood": "minimal",
+      "score": 9,
+      "status": "recommended",
+      "principle": "Continuous dark enclosure around one light window",
+      "focalPoint": "Cream curved front inside the black envelope",
+      "reason": "Recommend a strong aperture-led minimal layer, not a fit claim; the more visible panelled tee in the standalone black folded look retains broader garment character."
+    },
+    "assessment": {
+      "points": [
+        26,
+        19,
+        15,
+        12,
+        12
+      ],
+      "note": "Konoha Leaf oversized full-sleeve T-shirt / Deep-black corduroy oversized shacket / black pleated joggers. The open black oversized corduroy shacket and black wide joggers surround a tucked cream/taupe/forest tee with a single pale opening. Cord wales above and permanently sewn raised front folds below give the dark fields distinct structures; open hems avoid cuffed-sport geometry. Pocket-free jogger legs reduce competition with the upper preview pockets. Most forest sleeves and side panels are concealed, and actual black dyes, layered room and shacket pockets are unverified.",
+      "version": "valet-fashion-v37-konoha-leaf",
+      "reviewed": "2026-12-23",
+      "reviewer": "Copilot / model identity unavailable in this delegated session",
+      "evidence": "Metadata-led exact owned-composition review from .local/konoha/review-inputs.json, integration-result.json, current konoha-leaf-data.ts, wardrobe facts and style/rubric contracts. No photographs inspected. Fixed cream/off-white curved front, beige/taupe yoke/sides/back, forest-green sleeves/collar/cuffs, dark seamwork and embroidered emblem; no franchise bonus. Colours and geometry approximate; size, fibre, weight, dimensions, drape and personal fit unknown. No points for image, background, pose, watch, footwear or model. No personal stars or new editorial-production authority."
+    }
+  },
+  "konoha-leaf-long-sleeve--navy-blue-pleated-joggers--outer-black-corduroy-shacket": {
+    "recommendation": {
+      "title": "Leaf aperture / black cord / deep navy sewn pleats",
+      "mood": "minimal",
+      "score": 6,
+      "status": "recommended",
+      "principle": "Black frame over a deep cool folded base",
+      "focalPoint": "Cream window above very dark navy legs",
+      "reason": "Recommend quiet near-dark colour depth at a modest rank; it is not the same composition as black-on-black, even when approximate previews make their values close."
+    },
+    "assessment": {
+      "points": [
+        25,
+        18,
+        15,
+        12,
+        11
+      ],
+      "note": "Konoha Leaf oversized full-sleeve T-shirt / Deep-black corduroy oversized shacket / navy blue pleated joggers. Corrected near-dark navy wide joggers sit below the open black oversized corduroy shacket framing the tucked cream/taupe/forest tee. Cream is the brightest field; navy adds restrained cool hue beneath the black outline, and sewn raised front folds organise the open-hem legs. The near-dark upper/lower separation relies partly on described texture and approximate dyes. Forest sleeves are concealed, and actual layer clearance and the black outer pocket construction are unknown.",
+      "version": "valet-fashion-v37-konoha-leaf",
+      "reviewed": "2026-12-23",
+      "reviewer": "Copilot / model identity unavailable in this delegated session",
+      "evidence": "Metadata-led exact owned-composition review from .local/konoha/review-inputs.json, integration-result.json, current konoha-leaf-data.ts, wardrobe facts and style/rubric contracts. No photographs inspected. Fixed cream/off-white curved front, beige/taupe yoke/sides/back, forest-green sleeves/collar/cuffs, dark seamwork and embroidered emblem; no franchise bonus. Colours and geometry approximate; size, fibre, weight, dimensions, drape and personal fit unknown. No points for image, background, pose, watch, footwear or model. No personal stars or new editorial-production authority."
+    }
+  },
+  "konoha-leaf-long-sleeve--olive-green-pleated-joggers--outer-black-corduroy-shacket": {
+    "recommendation": {
+      "title": "Leaf aperture / black cord / deep olive sewn pleats",
+      "mood": "everyday",
+      "score": 5,
+      "status": "recommended",
+      "principle": "Neutral black frame with subdued earth verticals",
+      "focalPoint": "Cream centre above deep olive folds",
+      "reason": "Recommend a considered earth-accented dark frame: the quiet sewn-fold lower construction integrates more readily than olive cargo pockets without needing a new garment or personal rating."
+    },
+    "assessment": {
+      "points": [
+        25,
+        18,
+        15,
+        12,
+        11
+      ],
+      "note": "Konoha Leaf oversized full-sleeve T-shirt / Deep-black corduroy oversized shacket / olive green pleated joggers. The owner-corrected dark olive wide joggers echo the small forest collar inside an open black corduroy shacket framing the tucked cream/taupe tee. Black suppresses the extra blue hue present in other outer options; raised sewn front folds and open hems keep the lower detail quiet. The green relationship is muted, not an exact dye match, and much of the original sleeve colour is hidden. Layer clearance and black shacket pocket details remain unverified.",
+      "version": "valet-fashion-v37-konoha-leaf",
+      "reviewed": "2026-12-23",
+      "reviewer": "Copilot / model identity unavailable in this delegated session",
+      "evidence": "Metadata-led exact owned-composition review from .local/konoha/review-inputs.json, integration-result.json, current konoha-leaf-data.ts, wardrobe facts and style/rubric contracts. No photographs inspected. Fixed cream/off-white curved front, beige/taupe yoke/sides/back, forest-green sleeves/collar/cuffs, dark seamwork and embroidered emblem; no franchise bonus. Colours and geometry approximate; size, fibre, weight, dimensions, drape and personal fit unknown. No points for image, background, pose, watch, footwear or model. No personal stars or new editorial-production authority."
+    }
+  },
+  "konoha-leaf-long-sleeve--brown-pleated-joggers--outer-black-corduroy-shacket": {
+    "recommendation": {
+      "title": "Leaf aperture / black cord / brown sewn pleats",
+      "mood": "everyday",
+      "score": 4,
+      "status": "recommended",
+      "principle": "Black border clarifies warm brown and taupe",
+      "focalPoint": "Cream aperture with a warm folded lower echo",
+      "reason": "Recommend this restrained warm/black frame at a low rank: unlike the held navy/brown or blue/brown stacks, the neutral border leaves the warm lower echo with fewer colour competitors."
+    },
+    "assessment": {
+      "points": [
+        25,
+        17,
+        15,
+        12,
+        11
+      ],
+      "note": "Konoha Leaf oversized full-sleeve T-shirt / Deep-black corduroy oversized shacket / brown pleated joggers. Brown wide joggers relate to taupe beneath the tucked cream/forest tee, while the open black oversized corduroy shacket provides a neutral dark border. Sewn raised front folds and open hems keep the warm lower field structured; wales add upper texture without another competing hue. Brown remains lighter and warmer than the black outer, softening the anchor. Forest sleeves are hidden, and actual layered room and navy-derived black pocket geometry are unverified.",
+      "version": "valet-fashion-v37-konoha-leaf",
+      "reviewed": "2026-12-23",
+      "reviewer": "Copilot / model identity unavailable in this delegated session",
+      "evidence": "Metadata-led exact owned-composition review from .local/konoha/review-inputs.json, integration-result.json, current konoha-leaf-data.ts, wardrobe facts and style/rubric contracts. No photographs inspected. Fixed cream/off-white curved front, beige/taupe yoke/sides/back, forest-green sleeves/collar/cuffs, dark seamwork and embroidered emblem; no franchise bonus. Colours and geometry approximate; size, fibre, weight, dimensions, drape and personal fit unknown. No points for image, background, pose, watch, footwear or model. No personal stars or new editorial-production authority."
+    }
+  },
+  "konoha-leaf-long-sleeve--grey-pleated-joggers--outer-black-corduroy-shacket": {
+    "recommendation": {
+      "title": "Leaf aperture / black cord / grey sewn pleats",
+      "mood": "minimal",
+      "score": 4,
+      "status": "recommended",
+      "principle": "Black-to-grey surround with a clear cream centre",
+      "focalPoint": "Cream window framed by black above grey folds",
+      "reason": "Recommend the quiet value-stepped folded option at a modest rank, retaining grey-reference and outer-construction limits rather than treating neutral colours as automatically exceptional."
+    },
+    "assessment": {
+      "points": [
+        24,
+        18,
+        15,
+        12,
+        11
+      ],
+      "note": "Konoha Leaf oversized full-sleeve T-shirt / Deep-black corduroy oversized shacket / grey pleated joggers. Mid-grey wide joggers create a measured value step below the open black oversized corduroy shacket and tucked cream/taupe/forest tee. The cream aperture is distinct, and sewn raised front folds plus open hems supply lower direction without cargo pockets; green is mainly a collar accent. Grey softens the lower anchor and has no supplied garment photograph. Actual layer dimensions, fabric behaviour and the black shacket physical pocket layout remain unverified.",
+      "version": "valet-fashion-v37-konoha-leaf",
+      "reviewed": "2026-12-23",
+      "reviewer": "Copilot / model identity unavailable in this delegated session",
+      "evidence": "Metadata-led exact owned-composition review from .local/konoha/review-inputs.json, integration-result.json, current konoha-leaf-data.ts, wardrobe facts and style/rubric contracts. No photographs inspected. Fixed cream/off-white curved front, beige/taupe yoke/sides/back, forest-green sleeves/collar/cuffs, dark seamwork and embroidered emblem; no franchise bonus. Colours and geometry approximate; size, fibre, weight, dimensions, drape and personal fit unknown. No points for image, background, pose, watch, footwear or model. No personal stars or new editorial-production authority."
+    }
+  }
+}

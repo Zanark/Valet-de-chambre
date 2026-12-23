@@ -52,6 +52,18 @@ unchanged photograph for the owned black cargo jeans and black cargo joggers. Ke
 rating, board and export identities separate, but do not recolour or generate
 image variants. Disclose retained photographed jogger geometry for denim.
 
+Ben10 Alien Force has a separate, later explicit owner-directed exception:
+ONLY Black Cargo Jeans (`black-cargos`) and Dark Blue Cargo Jeans
+(`indigo-cargo-jeans`, currently named Dark indigo cargo jeans) use one
+unchanged owner-authorized fixed photograph. Keep their real selection,
+rating, garment-board and export keys separate; do not recolour or generate
+bottom-colour variants. Disclose retained photographed black denim for the
+dark-blue choice. The closed standalone jacket has no inner or extra hem
+variants. Its Omnitrix and green translucent skeletal Big Chill projection
+are display props, not owned inventory. This item-specific exception does
+not repeal the generic durably saved3/5 personal-rating plus separate
+production-authority gate for other new outfit editorials below.
+
 New AI outfit editorials require this exact ordered combination's readable,
 durably saved personal rating of3/5 or higher and separate production
 authority. Unrated, low-rated, unavailable and visit-only ratings are

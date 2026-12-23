@@ -330,6 +330,15 @@
       "width": 600,
       "height": 800,
       "origin": "Owner-requested smooth-fabric and clean-lighting replacement: one new reference-conditioned smooth pink garment-only photographic master, then local linear-light colour derivatives matching the unchanged inventory swatches. Photographic shading, seams, hood, strings, kangaroo pocket and ribs retained; no fabric blur. Seeded GrabCut/largest silhouette, existing smoothed white-contour renderer. Generated approximation, not an actual-owned photograph or calibrated dye."
+    },
+    {
+      "path": "../sources/ben-10-alien-force-jacket-product.webp",
+      "sha256": "e906f3201d02916e62836ff1606e97b8df1a584228abd729b93d5ccd643c4d32",
+      "width": 1086,
+      "height": 1448,
+      "tool": "image_generation / lossless WebP encoding",
+      "generatedMasterPNG_SHA256": "fc5d9e3ce3a0f8c4775739e38af7a769b0630b6005383ca4473b9733a98cd90a",
+      "provenance": "Reference-conditioned garment-only product generation for the owner-supplied Ben10 Alien Force green zip jacket. No human, retail-photo crop or vector clothing. Local seeded GrabCut and aspect-preserving600x800 editions; generated construction/colour approximation, not an actual-owned photograph."
     }
   ],
   "garments": [
@@ -1250,6 +1259,33 @@
       "masterSHA256": "42717008bd991a3c61396df0218826246b739e8ed7fadd816c01091445c09517",
       "method": "Near-white background threshold: foreground min(R,G,B)<225; crop alpha bounds; aspect-preserving Lanczos fit within500x700 on600x800. No fabric recolouring or RGB blur; silhouette antialiasing only.",
       "opaqueSourceSHA256": "e442ae4ac52757b09334cf57db94a908e47ddb62a9e6b323dad8ae1f52a41290"
+    },
+    {
+      "id": "konoha-leaf-long-sleeve",
+      "path": "konoha-leaf-long-sleeve.webp",
+      "width": 600,
+      "height": 800,
+      "sha256": "59a012f4c91a6d24ede2e2c3339c4fdaa04547deab74b8efdfb4f629cda52874",
+      "master": "../sources/konoha-leaf-long-sleeve-product.png",
+      "masterSHA256": "c2152ec1cdd0b6c00c461b072ba9ee704724643d51de9d447d724dec0a1ee91a",
+      "opaqueSourceSHA256": "94fa8797cd8190a2e14611a44cc9784d082fc4cec799f06f03deeaab014cf416",
+      "method": "Existing eight-iteration OpenCV GrabCut extraction with explicit native placement bounds; largest connected garment, one-pixel distance alpha. Aspect-preserving Lanczos fit within500x700 on600x800. No fabric recolouring or RGB blur; local photo overrides bypass derivative.",
+      "sourceCrop": [
+        31,
+        204,
+        1055,
+        1197
+      ]
+    },
+    {
+      "id": "ben-10-alien-force-jacket",
+      "path": "ben-10-alien-force-jacket.webp",
+      "width": 600,
+      "height": 800,
+      "sha256": "48e7bbfc4492fe20cabd6d3c2782c3248344caceddbd5f1e21ee30f5cd9ea315",
+      "source": "../sources/ben-10-alien-force-jacket-product.webp",
+      "sourceSHA256": "e906f3201d02916e62836ff1606e97b8df1a584228abd729b93d5ccd643c4d32",
+      "opaqueSourceSHA256": "0da21f4d982d622eccb9c24bc5ffd3735c8d6d8e843ff012067a843df3464ddf"
     }
   ],
   "visualReview": {
@@ -1290,6 +1326,11 @@
       "garmentId": "sand-half-sleeve",
       "reviewedAt": "2026-12-20",
       "scope": "Six supplied references and both complete product outputs inspected. Crew neckline, oversized half sleeves, warm-sand palette and waffle construction reviewed as approximate. Crossed/V stitching and tiny side tag are not exact reproductions; no fit or calibrated colour claim."
+    },
+    {
+      "id": "ben-10-alien-force-jacket",
+      "reviewed": "2026-12-23",
+      "scope": "Agent inspection of actual generated master and three raster editions: green jacket, black stand collar/zipper, wearer-left white stripe/10 applique, two wearer-right forearm bands, full cuffs/hem, no person. Unknown sizing/fibre/fit; not human acceptance."
     }
   ]
 }

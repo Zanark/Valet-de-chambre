@@ -506,6 +506,20 @@
       "height": 1448,
       "tool": "image_generation",
       "provenance": "Owner-requested garment-only photographic construction correction. Historical master retained."
+    },
+    {
+      "path": "sources/konoha-leaf-long-sleeve-product.png",
+      "sha256": "c2152ec1cdd0b6c00c461b072ba9ee704724643d51de9d447d724dec0a1ee91a",
+      "description": "Reference-conditioned generated garment-only photographic approximation of the owned Konoha Leaf tee; private supplier references are not published. Source of the opaque, transparent and outlined product editions."
+    },
+    {
+      "path": "sources/ben-10-alien-force-jacket-product.webp",
+      "sha256": "e906f3201d02916e62836ff1606e97b8df1a584228abd729b93d5ccd643c4d32",
+      "width": 1086,
+      "height": 1448,
+      "tool": "image_generation / lossless WebP encoding",
+      "generatedMasterPNG_SHA256": "fc5d9e3ce3a0f8c4775739e38af7a769b0630b6005383ca4473b9733a98cd90a",
+      "provenance": "Reference-conditioned garment-only product generation for the owner-supplied Ben10 Alien Force green zip jacket. No human, retail-photo crop or vector clothing. Local seeded GrabCut and aspect-preserving600x800 editions; generated construction/colour approximation, not an actual-owned photograph."
     }
   ],
   "garments": [
@@ -1467,6 +1481,31 @@
       "sha256": "e442ae4ac52757b09334cf57db94a908e47ddb62a9e6b323dad8ae1f52a41290",
       "source": "sources/olive-green-carpenter-jeans-product.png",
       "sourceSHA256": "42717008bd991a3c61396df0218826246b739e8ed7fadd816c01091445c09517"
+    },
+    {
+      "id": "konoha-leaf-long-sleeve",
+      "path": "konoha-leaf-long-sleeve.webp",
+      "width": 600,
+      "height": 800,
+      "sha256": "94fa8797cd8190a2e14611a44cc9784d082fc4cec799f06f03deeaab014cf416",
+      "source": "sources/konoha-leaf-long-sleeve-product.png",
+      "sourceSHA256": "c2152ec1cdd0b6c00c461b072ba9ee704724643d51de9d447d724dec0a1ee91a",
+      "outputPlacement": {
+        "left": 50,
+        "top": 157,
+        "width": 500,
+        "height": 485
+      },
+      "limits": "Generated garment-only approximation, not an actual owned-garment photograph. Size, fibre and fit unknown."
+    },
+    {
+      "id": "ben-10-alien-force-jacket",
+      "path": "ben-10-alien-force-jacket.webp",
+      "width": 600,
+      "height": 800,
+      "sha256": "0da21f4d982d622eccb9c24bc5ffd3735c8d6d8e843ff012067a843df3464ddf",
+      "source": "sources/ben-10-alien-force-jacket-product.webp",
+      "sourceSHA256": "e906f3201d02916e62836ff1606e97b8df1a584228abd729b93d5ccd643c4d32"
     }
   ],
   "visualReview": {
@@ -1502,6 +1541,11 @@
       "garmentId": "sand-half-sleeve",
       "reviewedAt": "2026-12-20",
       "scope": "Six supplied references and both complete product outputs inspected. Crew neckline, oversized half sleeves, warm-sand palette and waffle construction reviewed as approximate. Crossed/V stitching and tiny side tag are not exact reproductions; no fit or calibrated colour claim."
+    },
+    {
+      "id": "ben-10-alien-force-jacket",
+      "reviewed": "2026-12-23",
+      "scope": "Agent inspection of actual generated master and three raster editions: green jacket, black stand collar/zipper, wearer-left white stripe/10 applique, two wearer-right forearm bands, full cuffs/hem, no person. Unknown sizing/fibre/fit; not human acceptance."
     }
   ]
 }

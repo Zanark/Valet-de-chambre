@@ -30,7 +30,7 @@ for (const garment of pleatedJoggerProducts) {
     expect(await family.locator('[data-gallery-bottom] option').evaluateAll(options => options.map(option => (option as HTMLOptionElement).value)))
       .toEqual(pleatedJoggerProducts.map(product => product.id));
     const shirtIds = await family.locator('[data-gallery-shirt] option').evaluateAll(options => options.map(option => (option as HTMLOptionElement).value));
-    expect(shirtIds).toHaveLength(29);
+    expect(shirtIds).toHaveLength(30);
     expect(shirtIds.every(id => ['long-sleeve', 'short-sleeve', 'sweatshirt'].includes(wardrobe.find(garment => garment.id === id)!.model))).toBe(true);
     const directory = `.local/pleated-joggers/browser/${garment.id}`;
     await mkdir(directory, { recursive: true });
@@ -162,12 +162,13 @@ for (const garment of pleatedJoggerProducts) {
     await page.locator('#download-preferences').click();
     const handoff = JSON.parse(await readFile((await (await handoffPending).path())!, 'utf8'));
     const choices = handoff.outfitChoices.filter((look: { outfit: { bottomId: string } }) => look.outfit.bottomId === garment.id);
-    expect(choices).toHaveLength(179);
-    expect(choices.every((look: { fashionAssessment: { edition: string }; template: { approximate: boolean } }) =>
+    expect(choices).toHaveLength(186);
+    expect(choices.filter((look: { outfit: { topId: string } }) => look.outfit.topId !== 'konoha-leaf-long-sleeve')
+      .every((look: { fashionAssessment: { edition: string }; template: { approximate: boolean } }) =>
       look.fashionAssessment.edition === 'valet-fashion-v35-stitched-pintucks' && look.template.approximate)).toBe(true);
     expect(handoff.privateTools.combinationRatings[`black-henley--${garment.id}`] ?? handoff.privateTools.ratings[`${key}--untucked`]).toBe(4);
     expect(handoff.preferences.saved.some((look: { id: string }) => look.id === `${key}--untucked`)).toBe(true);
-    expect(handoff.imageCoverage.combinations.filter((row: { garmentIds: string[] }) => row.garmentIds.includes(garment.id))).toHaveLength(212);
+    expect(handoff.imageCoverage.combinations.filter((row: { garmentIds: string[] }) => row.garmentIds.includes(garment.id))).toHaveLength(219);
     await page.keyboard.press('Escape');
     await page.setViewportSize({ width: 390, height: 844 });
     await bounds(page);

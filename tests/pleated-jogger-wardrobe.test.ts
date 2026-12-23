@@ -17,6 +17,7 @@ import { preferenceExport } from '../src/preferences-export';
 import { editorialPath, editorialRevision } from '../src/editorial-assets';
 import { garmentImageName } from '../src/garment-art';
 import { cosplayGarmentIds } from '../src/cosplay-data';
+import { konohaLeafEntries, konohaLeafId } from '../src/konoha-leaf-data';
 
 const ids = [...pleatedJoggerIds];
 const looks = outfitCombinations().filter(look => pleatedJoggerIds.has(look.bottomId));
@@ -47,29 +48,34 @@ describe('Pleated Joggers bounded owned integration', () => {
     for (const id of ids) {
       const current = looks.filter(look => look.bottomId === id);
       const entry = pleatedJoggerEntries.find(entry => entry.garment.id === id)!;
-      expect(current).toHaveLength(179);
-      expect(pairs(current.map(outfitKey))).toEqual(pairs(Object.keys(entry.compositions)));
+      const konohaKeys = Object.keys(konohaLeafEntries[0].compositions).filter(key => key.startsWith(`${konohaLeafId}--${id}`));
+      expect(konohaKeys).toHaveLength(7);
+      expect(current).toHaveLength(186);
+      expect(pairs(current.map(outfitKey))).toEqual(pairs([...Object.keys(entry.compositions), ...konohaKeys]));
       expect(current.every(validOutfit)).toBe(true);
       expect(current.every(look => !outfitUsesReference(look))).toBe(true);
-      expect(current.filter(look => !look.outerId && !look.layered && !look.shortSleeveColor)).toHaveLength(53);
+      expect(current.filter(look => !look.outerId && !look.layered && !look.shortSleeveColor)).toHaveLength(55);
       for (const top of ordinary) {
         expect(current.filter(look => look.topId === top.id && !look.outerId && !look.layered)).toHaveLength(2);
       }
       expect(current.filter(look => look.layered)).toHaveLength(86);
       expect(current.filter(look => look.outerId)).toHaveLength(shacketOuters().length * shacketInners().length);
       expect(current.filter(look => getGarment(look.topId).model === 'sweatshirt')).toHaveLength(sweatshirtTops().length);
-      expect(garmentLooks(id)).toHaveLength(179);
+      expect(garmentLooks(id)).toHaveLength(186);
       for (const look of current) {
         const key = outfitKey(look);
         const recipe = boardForOutfit(look)!;
         const review = fashionReview(look);
         expect(recipe).toMatchObject({ supportedByApp: true, imageStatus: 'missing', images: null });
         expect(recipe.garmentIds).toEqual(outfitGarmentIds(look));
-        expect(photoTemplateFor(recipe).family).toMatch(/^pleated-/);
+        expect(photoTemplateFor(recipe).family).toMatch(look.topId === konohaLeafId
+          ? /^konoha-leaf-(tucked|untucked|shacket)-pleated$/ : /^pleated-/);
         expect(matchCollection(outfitGarmentIds(look), look)).toEqual(look);
         expect(hasOutfitArtwork(look)).toBe(false);
-        expect(describeOutfit(look)).toMatchObject({ status: 'held', score: 0 });
-        expect(review).toMatchObject({ edition: 'valet-fashion-v35-stitched-pintucks', reference: false });
+        if (look.topId !== konohaLeafId) {
+          expect(describeOutfit(look)).toMatchObject({ status: 'held', score: 0 });
+          expect(review).toMatchObject({ edition: 'valet-fashion-v35-stitched-pintucks', reference: false });
+        } else expect(review.reference).toBe(false);
         review.points.forEach((point, index) => expect(Number.isInteger(point) && point >= 0 && point <= scoreRubric[index].maximum).toBe(true));
         expect(review.total).toBe(review.points.reduce((sum, point) => sum + point, 0));
         expect(review.note).toContain(getGarment(look.topId).name);
@@ -78,9 +84,9 @@ describe('Pleated Joggers bounded owned integration', () => {
         expect(key).not.toContain('reference');
       }
     }
-    expect(new Set(looks.map(outfitKey)).size).toBe(1074);
-    expect(new Set(looks.map(look => describeOutfit(look).title)).size).toBe(1074);
-    expect(recipes).toHaveLength(1272);
+    expect(new Set(looks.map(outfitKey)).size).toBe(1116);
+    expect(new Set(looks.map(look => describeOutfit(look).title)).size).toBe(1116);
+    expect(recipes).toHaveLength(1314);
     expect(recipes.filter(recipe => !recipe.supportedByApp)).toHaveLength(198);
     expect(recipes.every(recipe => photoTemplateFor(recipe).masks.bottom)).toBe(true);
     for (const look of [...hoodieCombinations(), ...cosplayCombinations()]) expect(pleatedJoggerIds.has(look.bottomId)).toBe(false);
@@ -100,7 +106,7 @@ describe('Pleated Joggers bounded owned integration', () => {
     expect(fashionDirections.filter(style => style.id === 'psuedo-pleats')).toHaveLength(1);
     expect(style.overviewOutfit).toEqual({ topId: 'black-henley', bottomId: 'grey-pleated-joggers' });
     expect(fashionTrouserColours(style, 'pleated-jogger').map(g => g.id)).toEqual(ids);
-    expect(fashionShirts(style)).toHaveLength(29);
+    expect(fashionShirts(style)).toHaveLength(30);
     for (const top of fashionShirts(style)) for (const bottom of ids) for (const untucked of [false, true]) {
       const look = fashionOutfit(style.variants[0], untucked, 'charcoal', bottom, top.id);
       expect(validOutfit(look)).toBe(true);
@@ -108,7 +114,7 @@ describe('Pleated Joggers bounded owned integration', () => {
       expect(boardForOutfit(look)).toBeTruthy();
     }
     expect(() => fashionOutfit(style.variants[0], false, 'charcoal', ids[0], 'naruto-orange-jacket')).toThrow();
-    expect(shacketCombinations().filter(look => pleatedJoggerIds.has(look.bottomId))).toHaveLength(240);
+    expect(shacketCombinations().filter(look => pleatedJoggerIds.has(look.bottomId))).toHaveLength(270);
     expect(sweatshirtCombinations().filter(look => pleatedJoggerIds.has(look.bottomId))).toHaveLength(30);
   });
 
@@ -122,7 +128,7 @@ describe('Pleated Joggers bounded owned integration', () => {
       expect(sha256(`public/editorial/garments/transparent/${id}.webp`)).toBe(entry.sourceSHA256);
       expect(readFileSync(`public/editorial/garments/${id}.webp`).subarray(0, 4).toString()).toBe('RIFF');
     }
-    const bases = new Map(recipes.map(recipe => {
+    const bases = new Map(recipes.filter(recipe => recipe.garmentIds[0] !== konohaLeafId).map(recipe => {
       const base = photoTemplateFor(recipe);
       return [base.photo, base];
     }));
@@ -179,7 +185,8 @@ describe('Pleated Joggers bounded owned integration', () => {
     for (const candidate of looks.filter(look => look.bottomId === bottom)) {
       const request = combinationRequest(outfitGarmentIds(candidate), 'https://zanark.github.io/Valet-de-chambre/', '2026-12-23T00:00:00Z', candidate);
       expect(request.selection.requestedHem).toBe(outfitTuck(candidate));
-      expect(request.assessment!.edition).toBe('valet-fashion-v35-stitched-pintucks');
+      expect(request.assessment!.edition).toBe(candidate.topId === konohaLeafId
+        ? konohaLeafEntries[0].compositions[outfitKey(candidate)].assessment.version : 'valet-fashion-v35-stitched-pintucks');
       const piece = request.selection.pieces.find(piece => piece.id === candidate.bottomId)!;
       expect(piece.reference.url).toMatch(/outlined\/[\w-]+\.webp\?v=[a-f0-9]{12}$/);
       expect(sha256(piece.reference.repositoryPath)).toBe(sha256(`public/editorial/garments/outlined/${candidate.bottomId}.webp`));

@@ -8,12 +8,14 @@ import { click, enter, openOptions, openStyle } from './viewport-helpers';
 import cosplay from '../../src/cosplay-style.json' with { type: 'json' };
 import { standaloneCosplayLooks } from '../../src/standalone-cosplay';
 import shacketCrop from '../../src/shacket-photo-crop.json' with { type: 'json' };
+import { konohaLeafId } from '../../src/konoha-leaf-data';
 
 const requested = new Set((process.env.VALET_ONBOARDING_IDS ?? '').split(',').filter(Boolean));
 const namedCosplayIds = new Set([...cosplay.looks.map(look => look.outerId), cosplay.greenJoggersId, ...standaloneCosplayLooks.map(look => look.garmentId)]);
-// Named Cosplay, pleated joggers and carpenter jeans use dedicated journeys, not Actions/package fixtures.
+// Named Cosplay, Konoha Leaf, pleated joggers and carpenter jeans use dedicated journeys, not Actions/package fixtures.
 for (const entry of onboardedEntries.filter(entry => requested.has(entry.garment.id)
-  && !namedCosplayIds.has(entry.garment.id) && !['pleated-jogger', 'carpenter-jeans'].includes(entry.garment.model))) {
+  && entry.garment.id !== konohaLeafId && !namedCosplayIds.has(entry.garment.id)
+  && !['pleated-jogger', 'carpenter-jeans'].includes(entry.garment.model))) {
   const groups = outfitCatalogue().filter(group => group.variants.some(variant => variant.garmentIds.includes(entry.garment.id)));
   const variants = groups.flatMap(group => group.variants.filter(variant => variant.supportedByApp));
   const cases = [

@@ -203,6 +203,30 @@
     "garments/outlined/olive-green-carpenter-jeans": {
       "path": "editorial/garments/outlined/olive-green-carpenter-jeans.webp",
       "sha256": "abf4a6937f91d7e079c6b1e31b86a3bda42d8544369d6d20348d24a049ccd65e"
+    },
+    "garments/konoha-leaf-long-sleeve": {
+      "path": "editorial/garments/konoha-leaf-long-sleeve.webp",
+      "sha256": "94fa8797cd8190a2e14611a44cc9784d082fc4cec799f06f03deeaab014cf416"
+    },
+    "garments/transparent/konoha-leaf-long-sleeve": {
+      "path": "editorial/garments/transparent/konoha-leaf-long-sleeve.webp",
+      "sha256": "59a012f4c91a6d24ede2e2c3339c4fdaa04547deab74b8efdfb4f629cda52874"
+    },
+    "garments/outlined/konoha-leaf-long-sleeve": {
+      "path": "editorial/garments/outlined/konoha-leaf-long-sleeve.webp",
+      "sha256": "d81953d65f7f3340df80b5eb6324d7c66a04b25c1ab0a7dd284f696f7217b131"
+    },
+    "garments/ben-10-alien-force-jacket": {
+      "path": "editorial/garments/ben-10-alien-force-jacket.webp",
+      "sha256": "0da21f4d982d622eccb9c24bc5ffd3735c8d6d8e843ff012067a843df3464ddf"
+    },
+    "garments/transparent/ben-10-alien-force-jacket": {
+      "path": "editorial/garments/transparent/ben-10-alien-force-jacket.webp",
+      "sha256": "48e7bbfc4492fe20cabd6d3c2782c3248344caceddbd5f1e21ee30f5cd9ea315"
+    },
+    "garments/outlined/ben-10-alien-force-jacket": {
+      "path": "editorial/garments/outlined/ben-10-alien-force-jacket.webp",
+      "sha256": "300eb3329f312ff092d783254b459142415cbe30e24b3be165c5c1ae544fde9d"
     }
   },
   "receipts": [
@@ -214,6 +238,7 @@
     "public/editorial/garments/sources/black-oversized-hoodie-clean-v2.json",
     "public/editorial/garments/sources/pink-oversized-hoodie-clean-v2.json",
     "public/editorial/garments/sources/green-oversized-hoodie-clean-v2.json",
-    "public/editorial/garments/sources/light-blue-oversized-hoodie-clean-v2.json"
+    "public/editorial/garments/sources/light-blue-oversized-hoodie-clean-v2.json",
+    "public/editorial/garments/sources/konoha-leaf-long-sleeve-product.json"
   ]
 }

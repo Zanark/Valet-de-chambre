@@ -1,0 +1,24 @@
+{
+  "garment": "konoha-leaf-long-sleeve",
+  "masterSHA256": "c2152ec1cdd0b6c00c461b072ba9ee704724643d51de9d447d724dec0a1ee91a",
+  "masterImageId": "c2152ec1cdd0b6c00c461b072ba9ee704724643d51de9d447d724dec0a1ee91a",
+  "production": "Parent-generated reference-conditioned garment-only master reused; no additional product generation.",
+  "review": "Cream rounded front panel, dark curved contrast stitching, taupe yoke/sides, deep forest sleeves/collar/cuffs and upper-centre dark leaf embroidery; dropped shoulder product silhouette retained. Size, fibre and fit unknown.",
+  "extraction": "Existing GrabCut eight-iteration/largest-component/distance-alpha pipeline with garment-specific native bounds.",
+  "outlinePipeline": "scripts/render-garment-outlines.py outlined_product; unchanged existing implementation.",
+  "outputs": {
+    "opaque": {
+      "path": "public/editorial/garments/konoha-leaf-long-sleeve.webp",
+      "sha256": "94fa8797cd8190a2e14611a44cc9784d082fc4cec799f06f03deeaab014cf416"
+    },
+    "transparent": {
+      "path": "public/editorial/garments/transparent/konoha-leaf-long-sleeve.webp",
+      "sha256": "59a012f4c91a6d24ede2e2c3339c4fdaa04547deab74b8efdfb4f629cda52874"
+    },
+    "outlined": {
+      "path": "public/editorial/garments/outlined/konoha-leaf-long-sleeve.webp",
+      "sha256": "d81953d65f7f3340df80b5eb6324d7c66a04b25c1ab0a7dd284f696f7217b131"
+    }
+  },
+  "reviewScope": "Product native master and labelled opaque/transparent/outlined contact sheet; agent review, not human acceptance."
+}

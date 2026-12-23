@@ -6,6 +6,7 @@ import { outfitImageCoverage } from './outfit-image-coverage';
 import { combinationRating, garmentCombinationKey, outfitCatalogue } from './outfit-catalogue';
 import { describeOutfit, hasOutfitArtwork, outfitCombinations, outfitGarmentIds, outfitKey, outfitLabel, outfitMode, wardrobe } from './wardrobe';
 import { photoTemplateFor } from './outfit-template';
+import { onboardedEntries } from './onboarded-garments.generated';
 
 export type PreferenceExportInput = {
   preferences: Preferences;
@@ -28,14 +29,52 @@ export function captureFormDrafts(root: HTMLElement) {
   ]));
 }
 
+function exportCatalogue() {
+  const recipes = new Map(outfitCatalogue().flatMap(group => group.variants.flatMap(variant =>
+    variant.privateOutfitKeys.map(key => [key, variant] as const))));
+  return {
+    imageCoverage: outfitImageCoverage(),
+    choices: outfitCombinations().map(outfit => {
+      const key = outfitKey(outfit), recommendation = describeOutfit(outfit);
+      const recipe = recipes.get(key);
+      const template = recipe && !recipe.images ? photoTemplateFor(recipe) : undefined;
+      return {
+        key, outfit, garmentIds: outfitGarmentIds(outfit), label: outfitLabel(outfit), mode: outfitMode(outfit), artworkAvailable: hasOutfitArtwork(outfit),
+        combinationKey: garmentCombinationKey(outfit),
+        template: template ? {
+          kind: template.fixedPhotograph ? 'shared-photographic-preview' : 'masked-photographic-colour-preview',
+          fixedPhotograph: template.fixedPhotograph ?? false, sourcePhoto: template.photo, sourceSHA256: template.sha256,
+          style: template.family, masks: template.masks, garmentIds: recipe!.garmentIds, hem: recipe!.hem,
+          ...(template.crop ? { crop: template.crop } : {}),
+          approximate: true, limits: template.limits, generatedImageFiles: 0,
+        } : null,
+        fashionAssessment: fashionReview(outfit),
+        recommendation: {
+          title: recommendation.title, status: recommendation.status, rank: recommendation.score,
+          mood: recommendation.mood, reason: recommendation.reason,
+          principle: recommendation.principle, focalPoint: recommendation.focalPoint,
+        },
+      };
+    }),
+  };
+}
+
+let cachedCatalogue: ReturnType<typeof exportCatalogue> | undefined;
+let cachedAuthoredSource: string | undefined;
+
 export function preferenceExport(input: PreferenceExportInput, includePhotos = false, exportedAt = new Date().toISOString()) {
   const preferences = structuredClone(input.preferences);
   const privateData = structuredClone(validateLife(input.privateData));
   const storedPhotoKeys = Object.keys(privateData.photos);
   if (!includePhotos) privateData.photos = {};
   const saved = new Set(preferences.saved.map(outfitKey));
-  const recipes = new Map(outfitCatalogue().flatMap(group => group.variants.flatMap(variant =>
-    variant.privateOutfitKeys.map(key => [key, variant] as const))));
+  // Only immutable published metadata is cached; each download owns its copies.
+  const authoredSource = JSON.stringify(onboardedEntries);
+  if (!cachedCatalogue || authoredSource !== cachedAuthoredSource) {
+    cachedCatalogue = exportCatalogue();
+    cachedAuthoredSource = authoredSource;
+  }
+  const catalogue = structuredClone(cachedCatalogue);
   return {
     format: 'valet-preference-handoff',
     version: 1,
@@ -64,39 +103,20 @@ export function preferenceExport(input: PreferenceExportInput, includePhotos = f
     inventory: structuredClone(wardrobe),
     assessmentEdition: structuredClone(scoreEdition),
     assessmentRubric: structuredClone(scoreRubric),
-    imageCoverage: outfitImageCoverage(),
+    imageCoverage: catalogue.imageCoverage,
     combinationChoices: outfitCatalogue().map(group => ({
       key: group.key, variants: group.variants.map(variant => variant.key),
       personalRating: combinationRating(group, privateData.ratings, privateData.combinationRatings) ?? null,
       explicitCombinationRating: privateData.combinationRatings[group.key] ?? null,
     })),
-    outfitChoices: outfitCombinations().map(outfit => {
-      const key = outfitKey(outfit), recommendation = describeOutfit(outfit);
-      const recipe = recipes.get(key);
-      const template = recipe && !recipe.images ? photoTemplateFor(recipe) : undefined;
-      return {
-        key, outfit, garmentIds: outfitGarmentIds(outfit), label: outfitLabel(outfit), mode: outfitMode(outfit), artworkAvailable: hasOutfitArtwork(outfit),
-        saved: saved.has(key),
-        personalRating: privateData.ratings[key] ?? null,
-        combinationKey: garmentCombinationKey(outfit),
-        effectivePersonalRating: privateData.combinationRatings[garmentCombinationKey(outfit)] ?? privateData.ratings[key] ?? null,
-        template: template ? {
-          kind: template.fixedPhotograph ? 'shared-photographic-preview' : 'masked-photographic-colour-preview',
-          fixedPhotograph: template.fixedPhotograph ?? false, sourcePhoto: template.photo, sourceSHA256: template.sha256,
-          style: template.family, masks: template.masks, garmentIds: recipe!.garmentIds, hem: recipe!.hem,
-          ...(template.crop ? { crop: template.crop } : {}),
-          approximate: true, limits: template.limits, generatedImageFiles: 0,
-        } : null,
-        favoriteWearEntryIds: privateData.diary.filter(entry => entry.favorite && outfitKey(entry) === key).map(entry => entry.id),
-        blocked: privateData.blocked.includes(key),
-        fashionAssessment: fashionReview(outfit),
-        recommendation: {
-          title: recommendation.title, status: recommendation.status, rank: recommendation.score,
-          mood: recommendation.mood, reason: recommendation.reason,
-          principle: recommendation.principle, focalPoint: recommendation.focalPoint,
-        },
-      };
-    }),
+    outfitChoices: catalogue.choices.map(choice => ({
+      ...choice,
+      saved: saved.has(choice.key),
+      personalRating: privateData.ratings[choice.key] ?? null,
+      effectivePersonalRating: privateData.combinationRatings[choice.combinationKey] ?? privateData.ratings[choice.key] ?? null,
+      favoriteWearEntryIds: privateData.diary.filter(entry => entry.favorite && outfitKey(entry) === choice.key).map(entry => entry.id),
+      blocked: privateData.blocked.includes(choice.key),
+    })),
   };
 }
 

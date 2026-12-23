@@ -1,4 +1,4 @@
-import { getGarment, isSmoothHenley, outfitImage } from './wardrobe';
+import { getGarment, isSmoothHenley, outfitGarmentIds, outfitImage, validOutfit } from './wardrobe';
 import { outfitCatalogue, type OutfitVariant } from './outfit-catalogue';
 import { editorialAsset } from './editorial-assets';
 import registeredTemplates from './outfit-photo-templates.json' with { type: 'json' };
@@ -9,6 +9,7 @@ import sweatshirtStyle from './sweatshirt-style.json' with { type: 'json' };
 import { cosplayLookFor } from './cosplay-data';
 import { standaloneCosplayFor } from './standalone-cosplay';
 import { cosplayHems } from './cosplay-hems';
+import { konohaLeafId } from './konoha-leaf-data';
 
 type PhotoBase = { family: string; photo: string; sha256: string; masks: { top?: string; outer?: string; bottom?: string }; colourScale?: number; fixedPhotograph?: boolean; smoothHenleyTopMask?: string; limits: string;
   constructionRepair?: { historicalPhoto: string; mask: string; maskSHA256: string; hiddenDrawcordMask: string; hiddenDrawcordMaskSHA256: string; generatedMasterPNG_SHA256: string };
@@ -23,6 +24,24 @@ const srgb = (value: number): number => Math.round(255 * (value <= .0031308 ? 12
 export function photoTemplateFor(recipe: OutfitVariant): PhotoBase {
   const top = getGarment(recipe.garmentIds[0]);
   const bottom = getGarment(recipe.garmentIds[recipe.garmentIds.length - 1]);
+  if (top.id === konohaLeafId) {
+    if (!recipe.outfit || !validOutfit(recipe.outfit)
+      || outfitGarmentIds(recipe.outfit).join('--') !== recipe.garmentIds.join('--')
+      || recipe.garmentIds.length !== (recipe.outfit.outerId ? 3 : 2)
+      || (recipe.outfit.outerId ? recipe.hem !== null : !['tucked', 'untucked'].includes(recipe.hem ?? ''))) {
+      throw new Error('Konoha Leaf previews require a legal standalone hem or compatible open shacket.');
+    }
+    const family = recipe.outfit.outerId ? 'shacket' : recipe.hem;
+    const construction = bottom.model === 'jeans' ? 'jeans' : bottom.model === 'pleated-jogger' ? 'pleated' : 'cargo';
+    const key = `konoha-leaf-${family}-${construction}`;
+    const base = templates[key];
+    if (!base) throw new Error(`No registered Konoha Leaf photographic base: ${key}.`);
+    if (base.fixedPhotograph || base.masks.top || !base.masks.bottom
+      || (recipe.outfit.outerId ? !base.masks.outer : !!base.masks.outer)) {
+      throw new Error('Konoha Leaf templates must retain the multicolour tee unchanged, with a bottom mask and shacket-only outer mask.');
+    }
+    return { ...base, limits: `${base.limits} Konoha Leaf cream/off-white front, beige/taupe panels, forest-green sleeves and embroidered emblem are retained without top recolouring. Reused photographic cut, texture, curved seams, pockets, volume and personal fit remain approximate; not a worn-fit photograph.` };
+  }
   if (bottom.model === 'carpenter-jeans') {
     const layered = recipe.garmentIds.length === 3;
     if (top.neckline === 'henley' || (layered ? top.model !== 'long-sleeve'
@@ -52,6 +71,9 @@ export function photoTemplateFor(recipe: OutfitVariant): PhotoBase {
     }
     const base = templates[`cosplay-${standalone.id}`];
     if (!base) throw new Error(`No registered photographic base for ${standalone.name}.`);
+    if (standalone.id === 'ben-10-alien-force' && (!base.fixedPhotograph || Object.keys(base.masks).length)) {
+      throw new Error('Ben 10: Alien Force requires its unchanged shared photograph without recolouring masks.');
+    }
     return base;
   }
   const cosplay = recipe.garmentIds.length === 3 ? cosplayLookFor(recipe.garmentIds[1]) : undefined;
@@ -108,6 +130,8 @@ export function outfitTemplate(recipe: OutfitVariant): string {
   return `<span class="outfit-template" data-template-key="${recipe.key}" data-template-family="${base.family}" data-template-photo="${base.photo}">
     <canvas width="${width}" height="${height}" role="img" aria-label="${base.fixedPhotograph ? 'Unchanged shared photograph' : 'Recoloured photographic template'}: ${recipe.garments.map(garment => garment.name).join(' + ')}. Reused fictional model, approximate colours and base fabric, not exact fit." aria-description="${base.limits.replace(/&/g, '&amp;').replace(/"/g, '&quot;')}">Photographic outfit preview.</canvas>
     <span class="template-error" role="status" hidden>Photographic preview unavailable. The garment photographs and names remain available.</span>
+    ${recipe.garmentIds[0] === konohaLeafId
+      ? '<span class="template-construction-note">Konoha Leaf multicolour panels and emblem retained without top recolouring. Reused photographic cut, texture, seams, pockets and fit approximate; not a worn-fit photograph.</span>' : ''}
     ${getGarment(recipe.garmentIds[recipe.garmentIds.length - 1]).model === 'carpenter-jeans'
       ? '<span class="template-construction-note">Reused carpenter photograph: selected shirt texture, exact pockets, seams and volume remain approximate. Distinct regular brown / wide olive bases; not exact fit.</span>' : ''}
     ${getGarment(recipe.garmentIds[recipe.garmentIds.length - 1]).model === 'pleated-jogger'

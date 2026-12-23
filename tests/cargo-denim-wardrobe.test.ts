@@ -11,6 +11,7 @@ import { initialLife, rateCombination } from '../src/life';
 import { preferenceExport } from '../src/preferences-export';
 import { combinationRequest, matchCollection } from '../src/collection-builder';
 import { cosplayCombinations } from '../src/wardrobe';
+import { konohaLeafEntries, konohaLeafId } from '../src/konoha-leaf-data';
 
 const entry = onboardedEntries.find(entry => entry.garment.id === 'indigo-cargo-jeans');
 describe.skipIf(!entry)('owned dark indigo cargo denim', () => {
@@ -19,26 +20,28 @@ describe.skipIf(!entry)('owned dark indigo cargo denim', () => {
   const addedKeys = Object.keys(blackOuter?.compositions ?? {}).filter(key => key.includes(`--${bottomId}--`));
   const sweatshirtKeys = sweatshirtCombinations().filter(look => look.bottomId === bottomId).map(outfitKey);
   const cosplayKeys = cosplayCombinations().filter(look => look.bottomId === bottomId).map(outfitKey);
+  const konohaKeys = Object.keys(konohaLeafEntries[0].compositions).filter(key => key.startsWith(`${konohaLeafId}--${bottomId}`));
   it('covers exactly every supported owned recipe without promoting historical references, joggers or old scores', () => {
     expect(entry!.garment).toMatchObject({ category: 'bottom', model: 'cargo', texture: 'denim', family: 'denim', size: null });
     expect(garmentCollectionType(entry!.garment)).toBe('cargo-jeans');
     const looks = outfitCombinations().filter(look => look.bottomId === bottomId);
     expect(addedKeys).toHaveLength(blackOuter ? 8 : 0);
     expect(Object.keys(entry!.compositions)).toHaveLength(184);
-    expect(new Set(looks.map(outfitKey))).toEqual(new Set([...Object.keys(entry!.compositions), ...addedKeys, ...sweatshirtKeys, ...cosplayKeys]));
-    expect(new Set(looks.map(outfitKey)).size).toBe(184 + addedKeys.length + sweatshirtKeys.length + cosplayKeys.length);
-    for (const look of looks) {
+    expect(konohaKeys).toHaveLength(7);
+    expect(new Set(looks.map(outfitKey))).toEqual(new Set([...Object.keys(entry!.compositions), ...addedKeys, ...sweatshirtKeys, ...cosplayKeys, ...konohaKeys]));
+    expect(new Set(looks.map(outfitKey)).size).toBe(191 + addedKeys.length + sweatshirtKeys.length + cosplayKeys.length);
+    for (const look of looks.filter(look => look.topId !== konohaLeafId)) {
       expect(validOutfit(look)).toBe(true);
       expect(outfitUsesReference(look)).toBe(false);
       expect(hasOutfitArtwork(look)).toBe(false);
       expect(describeOutfit(look)).toMatchObject({ status: 'held', score: 0 });
       expect(fashionReview(look)).toMatchObject({
-        edition: look.topId === 'yuji-itadori-hoodie' ? 'valet-fashion-v35-yuji-itadori' : look.topId === 'raimon-jersey' ? 'valet-fashion-v31-raimon' : look.topId === 'pink-clay-sweatshirt' ? 'valet-fashion-v29-light-pink' : getGarment(look.topId).model === 'sweatshirt' ? 'valet-fashion-v26-sweatshirts'
+        edition: look.topId === 'ben-10-alien-force-jacket' ? 'valet-fashion-v37-ben-10-alien-force' : look.topId === 'yuji-itadori-hoodie' ? 'valet-fashion-v35-yuji-itadori' : look.topId === 'raimon-jersey' ? 'valet-fashion-v31-raimon' : look.topId === 'pink-clay-sweatshirt' ? 'valet-fashion-v29-light-pink' : getGarment(look.topId).model === 'sweatshirt' ? 'valet-fashion-v26-sweatshirts'
           : look.outerId === 'black-corduroy-shacket' ? 'valet-fashion-v25-black-corduroy' : 'valet-fashion-v24-indigo-cargo-denim', reference: false,
       });
     }
     for (const outer of shacketOuters()) {
-      expect(looks.filter(look => look.outerId === outer.id)).toHaveLength(8);
+      expect(looks.filter(look => look.outerId === outer.id)).toHaveLength(9);
     }
     expect(validOutfit({ topId: 'reference-short-tee', bottomId })).toBe(false);
     expect(validOutfit({ topId: 'olive-ribbed', bottomId })).toBe(false);
@@ -48,13 +51,19 @@ describe.skipIf(!entry)('owned dark indigo cargo denim', () => {
   });
   it('retains prospective board limits and routes every supported palette to the cargo photo, not invented denim geometry', () => {
     const groups = outfitCatalogue().filter(group => group.variants[0].garmentIds.at(-1) === bottomId);
-    expect(groups).toHaveLength(175 + addedKeys.length + sweatshirtKeys.length + cosplayKeys.length);
+    expect(groups).toHaveLength(181 + addedKeys.length + sweatshirtKeys.length + cosplayKeys.length);
     const variants = groups.flatMap(group => group.variants);
-    expect(variants).toHaveLength(199 + addedKeys.length + sweatshirtKeys.length + cosplayKeys.length);
-    expect(variants.filter(variant => variant.supportedByApp)).toHaveLength(167 + addedKeys.length + sweatshirtKeys.length + cosplayKeys.length);
+    expect(variants).toHaveLength(206 + addedKeys.length + sweatshirtKeys.length + cosplayKeys.length);
+    expect(variants.filter(variant => variant.supportedByApp)).toHaveLength(174 + addedKeys.length + sweatshirtKeys.length + cosplayKeys.length);
     expect(variants.filter(variant => !variant.supportedByApp)).toHaveLength(32);
     for (const variant of variants) {
-      expect(photoTemplateFor(variant).photo).toMatch(variant.cosplayId === 'yuji-itadori'
+      if (variant.garmentIds[0] === konohaLeafId) {
+        expect(photoTemplateFor(variant).family).toMatch(/^konoha-leaf-(tucked|untucked|shacket)-cargo$/);
+        expect(variant.images).toBeNull();
+        continue;
+      }
+      expect(photoTemplateFor(variant).photo).toMatch(variant.cosplayId === 'ben-10-alien-force'
+        ? /templates\/cosplay\/ben-10-alien-force-native-big-chill-v\d+\.webp$/ : variant.cosplayId === 'yuji-itadori'
         ? /cosplay-templates\/yuji-itadori\.webp$/ : variant.cosplayId === 'goenji-shuuya'
         ? /cosplay-templates\/goenji-shuuya\.webp$/ : variant.mode === 'sweatshirt'
         ? /sweatshirt-templates\/(?:oversized|relaxed)-cargo-denim\.webp$/

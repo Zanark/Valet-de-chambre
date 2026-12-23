@@ -49,6 +49,7 @@ import { wardrobeInsights } from '../src/wardrobe-insights';
 import { onboardedEntries } from '../src/onboarded-garments.generated';
 import { wardrobeCounts } from './wardrobe-counts';
 import { pleatedJoggerIds } from '../src/pleated-jogger-data';
+import { konohaLeafId } from '../src/konoha-leaf-data';
 
 const look: Outfit = { topId: 'white-tee', bottomId: 'black-cargos', outerId: 'navy-corduroy-shacket' };
 
@@ -69,7 +70,7 @@ describe('owned full-sleeve outerwear domain', () => {
   });
 
   it('limits the first style to its currently owned smooth crews and five actual trousers', () => {
-    expect(shacketInners().map(inner => inner.id)).toEqual(style.innerIds.filter(id => wardrobe.some(g => g.id === id)));
+    expect(shacketInners().map(inner => inner.id)).toEqual([...style.innerIds, konohaLeafId].filter(id => wardrobe.some(g => g.id === id)));
     expect(shacketBottoms().map(bottom => bottom.id)).toEqual([...style.bottomIds,
       ...wardrobe.filter(garment => garment.id === 'indigo-cargo-jeans').map(garment => garment.id), ...pleatedJoggerIds]);
     expect(shacketCombinations()).toHaveLength(shacketOuters().length * shacketInners().length * shacketBottoms().length);
@@ -89,7 +90,8 @@ describe('owned full-sleeve outerwear domain', () => {
   it('dispatches only exact generated assessments, without the old-cut warning or a fallback score', () => {
     const entry = onboardedEntries.find(candidate => candidate.garment.id === look.outerId)!;
     expect(Object.keys(entry.compositions)).toHaveLength(40);
-    for (const outfit of shacketCombinations().filter(outfit => outfit.outerId === look.outerId && style.bottomIds.includes(outfit.bottomId))) {
+    for (const outfit of shacketCombinations().filter(outfit => outfit.outerId === look.outerId
+      && style.innerIds.includes(outfit.topId) && style.bottomIds.includes(outfit.bottomId))) {
       expect(describeOutfit(outfit)).toMatchObject({ status: 'held', score: 0 });
       expect(fashionReview(outfit)).toMatchObject({ edition: 'valet-fashion-v19-shacket-fixture', reference: false });
       expect(fashionReview(outfit).scope).toContain('open untucked corduroy shacket');

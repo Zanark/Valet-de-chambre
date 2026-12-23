@@ -9,8 +9,12 @@ import { spiderManEntries } from './spider-man-data';
 import { spiderManStitchedEntries } from './spider-man-stitched-data';
 import { pleatedJoggerEntries } from './pleated-jogger-data';
 import { carpenterJeansEntries } from './carpenter-jeans-data';
+import { konohaLeafEntries } from './konoha-leaf-data';
+import { ben10AlienForceEntries } from './ben-10-alien-force-data';
 
 export const onboardedEntries: OnboardedEntry[] = [
+  ...konohaLeafEntries,
+  ...ben10AlienForceEntries,
   ...carpenterJeansEntries,
   ...pleatedJoggerEntries,
   ...sweatshirtEntries,

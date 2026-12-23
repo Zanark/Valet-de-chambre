@@ -3,11 +3,12 @@ import { editorialPath, editorialRevision } from './editorial-assets';
 import { garmentImageName } from './garment-art';
 import { fashionReview } from './fashion-score';
 import cargoDenim from './cargo-denim-style.json' with { type: 'json' };
+import { konohaLeafId } from './konoha-leaf-data';
 
 const ownedLooks = outfitCombinations().filter(outfit => !outfitUsesReference(outfit));
 const matchableSets = new Map<string, Outfit[]>();
 for (const outfit of ownedLooks) {
-  if (!(hasOutfitArtwork(outfit) || isCosplayOutfit(outfit) || outfit.outerId || outfit.bottomId === cargoDenim.id
+  if (!(hasOutfitArtwork(outfit) || isCosplayOutfit(outfit) || outfit.outerId || outfit.topId === konohaLeafId || outfit.bottomId === cargoDenim.id
     || wardrobe.some(g => g.id === outfit.bottomId && (g.model === 'pleated-jogger' || g.model === 'carpenter-jeans'))
     || wardrobe.some(g => g.id === outfit.topId && (g.model === 'hoodie' || g.model === 'sweatshirt')))) continue;
   const key = outfitGarmentIds(outfit).sort().join('|');
@@ -74,7 +75,7 @@ export function combinationRequest(ids: readonly string[], sourceSite: string, e
       ...(styling?.outerId ? { outerId: styling.outerId, requestedOutfitKey: outfitKey(styling),
         outerStyling: isCosplayOutfit(styling)
           ? `Full-sleeve inner beneath the named half-sleeve cosplay outer; ${outfitTuck(styling)}.`
-          : 'Open and untucked; smooth crew-neck inner tucked.' } : {}),
+          : 'Open and untucked; selected crew-neck inner tucked.' } : {}),
       requestedHem: styling ? outfitTuck(styling) : 'unspecified',
       layerOrder: styling ? outfitGarmentIds(styling).filter(id => id !== styling.bottomId) : 'unspecified',
       pieces: pieces.map(garment => {

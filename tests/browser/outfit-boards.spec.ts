@@ -9,19 +9,36 @@ test('all355 combination boards decode every exact garment using only21 reusable
   await page.getByRole('button', { name: 'All outfits', exact: true }).click();
   await expect(page.locator('#boards-count')).toContainText(`${wardrobeCounts.groups} of ${wardrobeCounts.groups}`);
   const keys = new Set<string>(), resources = new Set<string>();
-  const pages = await page.locator('#boards-page option').count();
-  for (let index = 0; index < pages; index++) {
-    await page.locator('#boards-page').selectOption(String(index));
-    const result = await page.locator('#board-grid .outfit-board').evaluateAll(async nodes => {
+  const boards = await page.locator('#board-grid').evaluate(async grid => {
+    const select = document.querySelector<HTMLSelectElement>('#boards-page')!;
+    const pages = select.options.length, results = [], decoded = new Set<string>();
+    for (let index = 0; index < pages; index++) {
+      select.value = String(index);
+      select.dispatchEvent(new Event('input', { bubbles: true }));
+      select.dispatchEvent(new Event('change', { bubbles: true }));
+      const nodes = [...grid.querySelectorAll<HTMLElement>('.outfit-board')];
       const images = nodes.flatMap(node => [...node.querySelectorAll('img')]);
-      await Promise.all(images.map(async image => { image.loading = 'eager'; await image.decode(); }));
-      return nodes.map(node => ({
-        key: (node as HTMLElement).dataset.boardRecipe!,
+      await Promise.all(images.map(async image => {
+        image.loading = 'eager';
+        if (!image.complete) await new Promise<void>((resolve, reject) => {
+          image.addEventListener('load', () => resolve(), { once: true });
+          image.addEventListener('error', () => reject(new Error(`Board image failed: ${image.src}`)), { once: true });
+        });
+      }));
+      // Check every card's load, but decode each shared raster resource only once.
+      for (const image of images) if (!decoded.has(image.src)) {
+        await image.decode();
+        decoded.add(image.src);
+      }
+      results.push(...nodes.map(node => ({
+        key: node.dataset.boardRecipe!,
         pieces: [...node.querySelectorAll<HTMLElement>('[data-board-piece]')].map(piece => piece.dataset.boardPiece!),
         images: [...node.querySelectorAll('img')].map(image => ({ src: image.src, width: image.naturalWidth, height: image.naturalHeight })),
-      }));
-    });
-    for (const board of result) {
+      })));
+    }
+    return results;
+  });
+  for (const board of boards) {
       expect(keys.has(board.key)).toBe(false); keys.add(board.key);
       expect(board.pieces.join('--')).toBe(board.key.replace(/--(?:tucked|untucked|layered)$/, ''));
       expect(board.images).toHaveLength(board.pieces.length);
@@ -34,7 +51,6 @@ test('all355 combination boards decode every exact garment using only21 reusable
             : `/editorial/garments/outlined/${id}.webp`);
         expect([image.width, image.height]).toEqual([600, 800]);
         resources.add(image.src);
-      }
     }
   }
   expect(keys.size).toBe(wardrobeCounts.groups); expect(resources.size).toBe(wardrobeCounts.garments);
