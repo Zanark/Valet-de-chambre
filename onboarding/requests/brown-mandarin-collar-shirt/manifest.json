@@ -1,0 +1,414 @@
+{
+  "schemaVersion": 1,
+  "mode": "add",
+  "garment": {
+    "id": "brown-mandarin-collar-shirt",
+    "name": "Brown Mandarin Collar Full Sleeve Shirt",
+    "category": "top",
+    "color": "#352a26",
+    "family": "brown",
+    "model": "mandarin-shirt",
+    "neckline": "mandarin",
+    "size": null,
+    "detail": "Owner-confirmed dark chocolate brown woven shirt with fine visible slub texture, low band / mandarin collar, full-length button-through front, one wearer-left chest patch pocket, full sleeves and buttoned cuffs, curved shirttail hem. Untucked standalone only. Size, fibre, weight, dimensions and personal fit unknown. Generated product reference is approximate, not an actual garment photograph."
+  },
+  "ownership": {
+    "confirmed": true,
+    "evidence": "Owner explicitly identified this dark chocolate brown full-button mandarin shirt as owned."
+  },
+  "publicSafe": true,
+  "sessionId": "35878f05-4b2c-4ea9-9b25-2670919ad3b3",
+  "product": {
+    "path": "onboarding/requests/brown-mandarin-collar-shirt/product.png",
+    "sha256": "1174882ff8e0a9fb0156c261509feedf26bf4ee72b449dd8ae276fef1db74adc",
+    "provenance": "Owner-authorized generated garment-only photographic approximation; private references not uploaded. Native RGBA master resized and existing outlined_product renderer used. Not an actual garment photograph."
+  },
+  "review": {
+    "reviewer": "GitHub Copilot (model identity unavailable in this agent context)",
+    "reviewed": "2026-12-24",
+    "notes": "Actual generated brown garment master and three product editions reviewed. Two new native1086x1448 full-body reusable shirt-style bases, proportional600x800 photos, source-specific top/bottom masks, diagnostic role recolours and all15 bottom-colour previews visually reviewed. Native mandarin collar, full buttons, wearer-left pocket, cuffs and curved untucked hem; complete face/shoes; no visible drawstring or repeated margins. Mask refinements remove shoulder omissions, cloth-shadow holes, pleated-edge strips and centre fly contamination. Unmasked RGBA and alpha unchanged for diagnostics and all15 final previews. Denim keeps plain five-pocket straight-leg geometry for carpenter/cargo variants; pocket/width differences expressly disclosed. No dedicated editorials, personal stars or pose verification. This private15-composition hash assumes the pending blue-grey carpenter is installed; parent must validate actual recipes/inventory and reproduce through the real supported Action before publication. Official f278 controller with the separately controller-integrated blue-grey carpenter was rehearsed privately. All15 keyed template metadata entries, photo/mask bytes, palettes and encoded/decoded previews exactly match the independent review. Real recipe ordering was reconciled before binding the metadata hash. This is not a blue publication claim. Two explicitly versioned source-bound assessment amendments correct the reddish-brown carpenter's regular-fit wording to the owner's relaxed/baggy straight construction and replace resolved blue pending-cut caveats with its actual rehearsal record. All15 sets of rubric points and all recommendation bodies remain unchanged;13 assessment bodies are byte-for-byte unchanged. Original assessments and amendment evidence are retained privately.",
+    "outputs": {
+      "opaque": "eec8d7a5d6cc6d5b456a3ba3ddd6d3b71ebef989d5ec732087f87aa3baa37b32",
+      "transparent": "5ef6dd12f60067f39e9a500772873e7f8682ea8e26ed155e14bb5d9b54344733",
+      "outlined": "a06bfe1de38442de0cc4fd076dff153fb77608ceda786d01d79e061e440f142c",
+      "templates": "2dddde3622865947d8c3a9d6bc4c2c9e218e277900fc16dc72e91cc9f3a09af3"
+    }
+  },
+  "compositions": {
+    "brown-mandarin-collar-shirt--blue-jeans": {
+      "recommendation": {
+        "title": "Chocolate with a faded-blue interval",
+        "mood": "everyday",
+        "reason": "Supported for manual selection in the owner-directed untucked mandarin edit; no existing curation explicitly promotes this new exact shirt combination. Authored fashion points are independent of recommendation rank and personal stars.",
+        "score": 0,
+        "status": "held",
+        "principle": "Warm dark chocolate against desaturated washed blue is a readable warm/cool pairing, but blue denim is secondary to the owner's requested earth and neutral edit.",
+        "focalPoint": "The dark chocolate band collar, full-length button line and fine woven shirt surface."
+      },
+      "assessment": {
+        "points": [
+          21,
+          15,
+          16,
+          12,
+          11
+        ],
+        "note": "Colour relationship: Warm dark chocolate against desaturated washed blue is a readable warm/cool pairing, but blue denim is secondary to the owner's requested earth and neutral edit. Value and focal hierarchy: The lighter washed legs separate clearly from the dark shirt; the value emphasis sits below rather than making the upper garment the brightest focal area. Silhouette and layering: A single untucked curved shirt over straight jeans is legible; unknown shirt length and actual ease prevent a precise proportion claim. Texture and detail integration: Fine slub and washed denim offer restrained surface contrast; the single patch pocket is quieter than utility trousers. Style coherence and character: This is relaxed everyday shirt-and-denim rather than a strong distinctive earth-tone statement; no accessory or model earns points.",
+        "version": "mandarin-brown-private-v1",
+        "reviewed": "2026-12-24",
+        "reviewer": "GitHub Copilot (model identity unavailable in this agent context)",
+        "evidence": "Metadata-led owned-pairing editorial assessment. Brown supplied reference contact sheet and actual generated garment product inspected; no exact worn-fit or personal-rating evidence. Pending blue-grey remains explicitly uninstalled."
+      }
+    },
+    "brown-mandarin-collar-shirt--black-cargos": {
+      "recommendation": {
+        "title": "Chocolate, black and a clean band",
+        "mood": "everyday",
+        "reason": "Supported for manual selection in the owner-directed untucked mandarin edit; no existing curation explicitly promotes this new exact shirt combination. Authored fashion points are independent of recommendation rank and personal stars.",
+        "score": 0,
+        "status": "held",
+        "principle": "Warm chocolate remains the coloured lead against black denim; the restrained dark combination is intentional, not automatically good because both are neutral.",
+        "focalPoint": "The dark chocolate band collar, full-length button line and fine woven shirt surface."
+      },
+      "assessment": {
+        "points": [
+          25,
+          15,
+          16,
+          12,
+          12
+        ],
+        "note": "Colour relationship: Warm chocolate remains the coloured lead against black denim; the restrained dark combination is intentional, not automatically good because both are neutral. Value and focal hierarchy: Brown and black are close in depth, so the placket, cuffs and woven shading must carry separation; this is not a high-contrast arrangement. Silhouette and layering: The untucked shirt and straight utility jeans form one coherent casual silhouette; cargo volume competes mildly with the shirt's simple curved edge. Texture and detail integration: The fine woven shirt and denim utility pockets provide different detail scales without assuming exact fibre or fabric weight. Style coherence and character: The band collar gives a dark utility pairing quiet character while the single shirt pocket prevents complete minimalism.",
+        "version": "mandarin-brown-private-v1",
+        "reviewed": "2026-12-24",
+        "reviewer": "GitHub Copilot (model identity unavailable in this agent context)",
+        "evidence": "Metadata-led owned-pairing editorial assessment. Brown supplied reference contact sheet and actual generated garment product inspected; no exact worn-fit or personal-rating evidence. Pending blue-grey remains explicitly uninstalled."
+      }
+    },
+    "brown-mandarin-collar-shirt--deep-charcoal-cargos": {
+      "recommendation": {
+        "title": "Chocolate against charcoal utility",
+        "mood": "everyday",
+        "reason": "Supported for manual selection in the owner-directed untucked mandarin edit; no existing curation explicitly promotes this new exact shirt combination. Authored fashion points are independent of recommendation rank and personal stars.",
+        "score": 0,
+        "status": "held",
+        "principle": "Dark chocolate's warmth contrasts subtly with the neutral charcoal; the muted palette stays deliberate without requiring a vivid accent.",
+        "focalPoint": "The dark chocolate band collar, full-length button line and fine woven shirt surface."
+      },
+      "assessment": {
+        "points": [
+          25,
+          16,
+          16,
+          12,
+          12
+        ],
+        "note": "Colour relationship: Dark chocolate's warmth contrasts subtly with the neutral charcoal; the muted palette stays deliberate without requiring a vivid accent. Value and focal hierarchy: The lighter charcoal denim provides a small but useful lower-body step up from chocolate, clearer than the black cargo version but still low-key. Silhouette and layering: Straight cargo legs and the standalone untucked shirt share a relaxed register; personal fit and actual shirt-to-rise balance remain unknown. Texture and detail integration: Denim pocket blocks counter the shirt's fine slub and narrow button line; extra pockets are not treated as an automatic benefit. Style coherence and character: A restrained warm/neutral utility look reads clearly, although its close values keep it quieter than the beige or light-grey partners.",
+        "version": "mandarin-brown-private-v1",
+        "reviewed": "2026-12-24",
+        "reviewer": "GitHub Copilot (model identity unavailable in this agent context)",
+        "evidence": "Metadata-led owned-pairing editorial assessment. Brown supplied reference contact sheet and actual generated garment product inspected; no exact worn-fit or personal-rating evidence. Pending blue-grey remains explicitly uninstalled."
+      }
+    },
+    "brown-mandarin-collar-shirt--olive-cargos": {
+      "recommendation": {
+        "title": "Chocolate on olive denim",
+        "mood": "everyday",
+        "reason": "Supported for manual selection in the owner-directed untucked mandarin edit; no existing curation explicitly promotes this new exact shirt combination. Authored fashion points are independent of recommendation rank and personal stars.",
+        "score": 0,
+        "status": "held",
+        "principle": "Muted olive and chocolate make a convincing warm earth palette; neither is highly saturated, so the shirt's brown remains distinct without clashing.",
+        "focalPoint": "The dark chocolate band collar, full-length button line and fine woven shirt surface."
+      },
+      "assessment": {
+        "points": [
+          26,
+          16,
+          16,
+          12,
+          13
+        ],
+        "note": "Colour relationship: Muted olive and chocolate make a convincing warm earth palette; neither is highly saturated, so the shirt's brown remains distinct without clashing. Value and focal hierarchy: The lighter olive legs separate from the dark upper half and keep the shirt collar and placket readable. Silhouette and layering: The curved untucked shirt and straight cargo denim balance relaxed length with utility structure; exact drape cannot be inferred. Texture and detail integration: Fine woven slub and coarse pocketed denim support an earthy workwear language, with a reservation for competing chest and thigh pockets. Style coherence and character: The band-collar shirt adds a quieter direction to olive utility denim, matching the owner's primary colour edit without inventing layers.",
+        "version": "mandarin-brown-private-v1",
+        "reviewed": "2026-12-24",
+        "reviewer": "GitHub Copilot (model identity unavailable in this agent context)",
+        "evidence": "Metadata-led owned-pairing editorial assessment. Brown supplied reference contact sheet and actual generated garment product inspected; no exact worn-fit or personal-rating evidence. Pending blue-grey remains explicitly uninstalled."
+      }
+    },
+    "brown-mandarin-collar-shirt--light-grey-jeans": {
+      "recommendation": {
+        "title": "Chocolate over pale grey denim",
+        "mood": "everyday",
+        "reason": "Supported for manual selection in the owner-directed untucked mandarin edit; no existing curation explicitly promotes this new exact shirt combination. Authored fashion points are independent of recommendation rank and personal stars.",
+        "score": 0,
+        "status": "held",
+        "principle": "Pale neutral grey lets warm chocolate lead as the only pronounced hue and avoids a second saturated colour area.",
+        "focalPoint": "The dark chocolate band collar, full-length button line and fine woven shirt surface."
+      },
+      "assessment": {
+        "points": [
+          26,
+          18,
+          16,
+          12,
+          12
+        ],
+        "note": "Colour relationship: Pale neutral grey lets warm chocolate lead as the only pronounced hue and avoids a second saturated colour area. Value and focal hierarchy: A decisive dark-top/light-bottom split makes the garment edges clear, although the legs will attract brightness before the shirt. Silhouette and layering: Plain straight denim supplies a simpler lower silhouette than cargo or carpenter trousers; the untucked shirt length remains an approximation. Texture and detail integration: Quiet denim and subtle woven slub keep collar, placket and single pocket readable rather than overloading the composition. Style coherence and character: The restrained shirt-and-denim arrangement is clear and useful, with less distinctive utility character than the olive carpenter version.",
+        "version": "mandarin-brown-private-v1",
+        "reviewed": "2026-12-24",
+        "reviewer": "GitHub Copilot (model identity unavailable in this agent context)",
+        "evidence": "Metadata-led owned-pairing editorial assessment. Brown supplied reference contact sheet and actual generated garment product inspected; no exact worn-fit or personal-rating evidence. Pending blue-grey remains explicitly uninstalled."
+      }
+    },
+    "brown-mandarin-collar-shirt--reddish-brown-carpenter-jeans": {
+      "recommendation": {
+        "title": "Two browns, one button line",
+        "mood": "everyday",
+        "reason": "Supported for manual selection in the owner-directed untucked mandarin edit; no existing curation explicitly promotes this new exact shirt combination. Authored fashion points are independent of recommendation rank and personal stars.",
+        "score": 0,
+        "status": "held",
+        "principle": "Deep chocolate and muted reddish brown form an intentional warm tonal palette; their red-brown difference is subtle rather than a complementary contrast.",
+        "focalPoint": "The dark chocolate band collar, full-length button line and fine woven shirt surface."
+      },
+      "assessment": {
+        "points": [
+          24,
+          14,
+          16,
+          12,
+          12
+        ],
+        "note": "Colour relationship: Deep chocolate and muted reddish brown form an intentional warm tonal palette; their red-brown difference is subtle rather than a complementary contrast. Value and focal hierarchy: The lighter reddish lower half helps, but close warm hues can still merge at the untucked hem; actual lighting is not a score component. Silhouette and layering: Owner-corrected relaxed / baggy straight carpenter legs, narrower than the wide olive pair, make an intentionally loose base beneath the standalone curved shirt; unknown shirt width and length limit volume-balance certainty. Patch pockets add visual width without assuming the owner's body proportions. Texture and detail integration: Fine shirt slub and larger denim patch/tool pockets give distinct detail scales; the hammer loop remains subordinate rather than earning a bonus. Style coherence and character: The tonal workwear direction has character, but its closely related hues need more careful separation than beige or grey.",
+        "version": "mandarin-brown-private-v2-source-bound",
+        "reviewed": "2026-12-24",
+        "reviewer": "GitHub Copilot (model identity unavailable in this agent context)",
+        "evidence": "Metadata-led owned-pairing editorial assessment. Brown supplied reference contact sheet and actual generated garment product inspected. Re-reviewed against the real f278 controller inventory with owner-corrected relaxed / baggy straight reddish-brown carpenter construction. The silhouette remains coherent but volume balance depends on unknown shirt dimensions; the original16/20 silhouette points and all other component points are retained after this explicit editorial re-review. No exact worn fit, personal-rating or remote-publication evidence."
+      }
+    },
+    "brown-mandarin-collar-shirt--olive-green-carpenter-jeans": {
+      "recommendation": {
+        "title": "Chocolate over wide olive panels",
+        "mood": "everyday",
+        "reason": "Supported for manual selection in the owner-directed untucked mandarin edit; no existing curation explicitly promotes this new exact shirt combination. Authored fashion points are independent of recommendation rank and personal stars.",
+        "score": 0,
+        "status": "held",
+        "principle": "Dark muted olive and chocolate create a coherent earthy palette with a restrained warm/green distinction.",
+        "focalPoint": "The dark chocolate band collar, full-length button line and fine woven shirt surface."
+      },
+      "assessment": {
+        "points": [
+          26,
+          15,
+          16,
+          12,
+          13
+        ],
+        "note": "Colour relationship: Dark muted olive and chocolate create a coherent earthy palette with a restrained warm/green distinction. Value and focal hierarchy: Both pieces are dark, so the colour shift, shirt placket and trouser panel structure matter more than a strong value break. Silhouette and layering: The wider straight carpenter legs and untucked shirt can read intentionally relaxed; unknown shirt width and length limit certainty about volume balance. Texture and detail integration: Long denim panels, horizontal seams and tool details are busier than the shirt's fine slub and single pocket; the upper half stays comparatively calm. Style coherence and character: Band-collar simplicity with olive workwear panels produces a distinct grounded direction within the owner's primary palette.",
+        "version": "mandarin-brown-private-v1",
+        "reviewed": "2026-12-24",
+        "reviewer": "GitHub Copilot (model identity unavailable in this agent context)",
+        "evidence": "Metadata-led owned-pairing editorial assessment. Brown supplied reference contact sheet and actual generated garment product inspected; no exact worn-fit or personal-rating evidence. Pending blue-grey remains explicitly uninstalled."
+      }
+    },
+    "brown-mandarin-collar-shirt--beige-pleated-joggers": {
+      "recommendation": {
+        "title": "Chocolate and an open beige line",
+        "mood": "everyday",
+        "reason": "Supported for manual selection in the owner-directed untucked mandarin edit; no existing curation explicitly promotes this new exact shirt combination. Authored fashion points are independent of recommendation rank and personal stars.",
+        "score": 0,
+        "status": "held",
+        "principle": "Dark chocolate and pale beige give a particularly coherent warm neutral palette, with the brown shirt as the main chromatic area.",
+        "focalPoint": "The dark chocolate band collar, full-length button line and fine woven shirt surface."
+      },
+      "assessment": {
+        "points": [
+          27,
+          18,
+          17,
+          12,
+          13
+        ],
+        "note": "Colour relationship: Dark chocolate and pale beige give a particularly coherent warm neutral palette, with the brown shirt as the main chromatic area. Value and focal hierarchy: Strong light/dark separation makes the untucked hem legible; the bright lower half is balanced by the shirt's dark button line rather than a fabricated accessory. Silhouette and layering: Open straight/wide jogger hems and permanent front pintucks support the vertical full placket while preserving a relaxed untucked silhouette. Texture and detail integration: Fine shirt slub pairs with long sewn trouser folds without claiming tailored waist pleats or exact fabric weight. Style coherence and character: The clean band collar and relaxed crease-like leg lines give a convincing polished-casual direction; these remain joggers, not tailored trousers.",
+        "version": "mandarin-brown-private-v1",
+        "reviewed": "2026-12-24",
+        "reviewer": "GitHub Copilot (model identity unavailable in this agent context)",
+        "evidence": "Metadata-led owned-pairing editorial assessment. Brown supplied reference contact sheet and actual generated garment product inspected; no exact worn-fit or personal-rating evidence. Pending blue-grey remains explicitly uninstalled."
+      }
+    },
+    "brown-mandarin-collar-shirt--black-pleated-joggers": {
+      "recommendation": {
+        "title": "A chocolate line after dark",
+        "mood": "everyday",
+        "reason": "Supported for manual selection in the owner-directed untucked mandarin edit; no existing curation explicitly promotes this new exact shirt combination. Authored fashion points are independent of recommendation rank and personal stars.",
+        "score": 0,
+        "status": "held",
+        "principle": "Warm chocolate above neutral black is restrained and coherent, but a close dark pairing needs visible material and construction to avoid flattening.",
+        "focalPoint": "The dark chocolate band collar, full-length button line and fine woven shirt surface."
+      },
+      "assessment": {
+        "points": [
+          25,
+          15,
+          17,
+          12,
+          12
+        ],
+        "note": "Colour relationship: Warm chocolate above neutral black is restrained and coherent, but a close dark pairing needs visible material and construction to avoid flattening. Value and focal hierarchy: Small value separation leaves collar, full placket and pintucks carrying hierarchy; black is not assumed to produce contrast by itself. Silhouette and layering: The button line and long front folds echo vertically over open hems; unknown actual length prevents an exact untucked proportion judgment. Texture and detail integration: Fine woven texture is quieter than the jogger folds, and the concealed or exposed drawcord is a styling approximation, not an assessed invented detail. Style coherence and character: This reads as quiet relaxed evening casual, less immediately distinctive than the light neutral options.",
+        "version": "mandarin-brown-private-v1",
+        "reviewed": "2026-12-24",
+        "reviewer": "GitHub Copilot (model identity unavailable in this agent context)",
+        "evidence": "Metadata-led owned-pairing editorial assessment. Brown supplied reference contact sheet and actual generated garment product inspected; no exact worn-fit or personal-rating evidence. Pending blue-grey remains explicitly uninstalled."
+      }
+    },
+    "brown-mandarin-collar-shirt--navy-blue-pleated-joggers": {
+      "recommendation": {
+        "title": "Chocolate over ink-blue folds",
+        "mood": "everyday",
+        "reason": "Supported for manual selection in the owner-directed untucked mandarin edit; no existing curation explicitly promotes this new exact shirt combination. Authored fashion points are independent of recommendation rank and personal stars.",
+        "score": 0,
+        "status": "held",
+        "principle": "Dark brown and ink navy can make a controlled warm/cool pair, but both hues are deep and navy is secondary to the owner's preferred bottom colours.",
+        "focalPoint": "The dark chocolate band collar, full-length button line and fine woven shirt surface."
+      },
+      "assessment": {
+        "points": [
+          22,
+          13,
+          17,
+          12,
+          11
+        ],
+        "note": "Colour relationship: Dark brown and ink navy can make a controlled warm/cool pair, but both hues are deep and navy is secondary to the owner's preferred bottom colours. Value and focal hierarchy: The two very dark fields supply limited value distinction; the brown upper's weave and the trouser folds must prevent a merged silhouette. Silhouette and layering: Standalone shirt length and open straight/wide jogger hems form an easy casual outline with a useful full-placket/front-fold relationship. Texture and detail integration: Subtle slub against long sewn pintucks is coherent, though neither low-value surface is guaranteed to remain obvious in ordinary light. Style coherence and character: The pairing is considered rather than a first-line earth-tone pick; no dark-blue dislike is treated as an absolute prohibition.",
+        "version": "mandarin-brown-private-v1",
+        "reviewed": "2026-12-24",
+        "reviewer": "GitHub Copilot (model identity unavailable in this agent context)",
+        "evidence": "Metadata-led owned-pairing editorial assessment. Brown supplied reference contact sheet and actual generated garment product inspected; no exact worn-fit or personal-rating evidence. Pending blue-grey remains explicitly uninstalled."
+      }
+    },
+    "brown-mandarin-collar-shirt--olive-green-pleated-joggers": {
+      "recommendation": {
+        "title": "Deep chocolate, dark olive folds",
+        "mood": "everyday",
+        "reason": "Supported for manual selection in the owner-directed untucked mandarin edit; no existing curation explicitly promotes this new exact shirt combination. Authored fashion points are independent of recommendation rank and personal stars.",
+        "score": 0,
+        "status": "held",
+        "principle": "Chocolate and dark olive share a muted earthy register while retaining a warm/green distinction.",
+        "focalPoint": "The dark chocolate band collar, full-length button line and fine woven shirt surface."
+      },
+      "assessment": {
+        "points": [
+          26,
+          14,
+          17,
+          12,
+          13
+        ],
+        "note": "Colour relationship: Chocolate and dark olive share a muted earthy register while retaining a warm/green distinction. Value and focal hierarchy: Their approximate dark values sit close, reducing hem separation compared with the lighter olive cargo denim. Silhouette and layering: The long shirt placket and permanent leg folds create a coherent vertical rhythm with relaxed open hems, not a tucked tailored look. Texture and detail integration: The woven shirt and raised front pintucks contribute different detail scales; actual fibres, thickness and drape remain unknown. Style coherence and character: A quiet earth-led polished-casual outfit has character within the owner's edit, with dark-on-dark legibility its main tradeoff.",
+        "version": "mandarin-brown-private-v1",
+        "reviewed": "2026-12-24",
+        "reviewer": "GitHub Copilot (model identity unavailable in this agent context)",
+        "evidence": "Metadata-led owned-pairing editorial assessment. Brown supplied reference contact sheet and actual generated garment product inspected; no exact worn-fit or personal-rating evidence. Pending blue-grey remains explicitly uninstalled."
+      }
+    },
+    "brown-mandarin-collar-shirt--brown-pleated-joggers": {
+      "recommendation": {
+        "title": "Chocolate over softer brown folds",
+        "mood": "everyday",
+        "reason": "Supported for manual selection in the owner-directed untucked mandarin edit; no existing curation explicitly promotes this new exact shirt combination. Authored fashion points are independent of recommendation rank and personal stars.",
+        "score": 0,
+        "status": "held",
+        "principle": "The deep chocolate shirt and lighter muted brown joggers create a warm tonal hierarchy without pretending to match their dyes exactly.",
+        "focalPoint": "The dark chocolate band collar, full-length button line and fine woven shirt surface."
+      },
+      "assessment": {
+        "points": [
+          25,
+          15,
+          17,
+          12,
+          13
+        ],
+        "note": "Colour relationship: The deep chocolate shirt and lighter muted brown joggers create a warm tonal hierarchy without pretending to match their dyes exactly. Value and focal hierarchy: The medium-brown lower area separates moderately from the darker shirt, but the boundary is softer than with beige or grey. Silhouette and layering: Full front placket and long front folds reinforce one vertical direction while the untucked curved shirt retains a relaxed top edge. Texture and detail integration: Fine shirt slub and raised sewn pintucks keep the tonal pairing from becoming two flat brown fields; weight and handfeel are unverified. Style coherence and character: The deliberate two-brown direction is distinctive and owner-aligned, though less immediately crisp than the light neutral alternatives.",
+        "version": "mandarin-brown-private-v1",
+        "reviewed": "2026-12-24",
+        "reviewer": "GitHub Copilot (model identity unavailable in this agent context)",
+        "evidence": "Metadata-led owned-pairing editorial assessment. Brown supplied reference contact sheet and actual generated garment product inspected; no exact worn-fit or personal-rating evidence. Pending blue-grey remains explicitly uninstalled."
+      }
+    },
+    "brown-mandarin-collar-shirt--grey-pleated-joggers": {
+      "recommendation": {
+        "title": "Chocolate with a silver-grey stride",
+        "mood": "everyday",
+        "reason": "Supported for manual selection in the owner-directed untucked mandarin edit; no existing curation explicitly promotes this new exact shirt combination. Authored fashion points are independent of recommendation rank and personal stars.",
+        "score": 0,
+        "status": "held",
+        "principle": "Neutral medium grey supports the warm chocolate shirt without introducing another competing hue.",
+        "focalPoint": "The dark chocolate band collar, full-length button line and fine woven shirt surface."
+      },
+      "assessment": {
+        "points": [
+          26,
+          18,
+          17,
+          12,
+          13
+        ],
+        "note": "Colour relationship: Neutral medium grey supports the warm chocolate shirt without introducing another competing hue. Value and focal hierarchy: The lighter grey legs give strong enough separation to read the curved dark hem and full front button line clearly. Silhouette and layering: The vertical placket and permanent front folds align coherently over relaxed open hems; actual shirt length and personal fit remain unknown. Texture and detail integration: Subtle woven slub and long raised pintucks balance quiet upper texture with structured lower detail, without calling joggers tailored trousers. Style coherence and character: The band collar and grey open-hem lines make a clear polished-casual direction; grey garment colour itself is an approximate inventory reference.",
+        "version": "mandarin-brown-private-v1",
+        "reviewed": "2026-12-24",
+        "reviewer": "GitHub Copilot (model identity unavailable in this agent context)",
+        "evidence": "Metadata-led owned-pairing editorial assessment. Brown supplied reference contact sheet and actual generated garment product inspected; no exact worn-fit or personal-rating evidence. Pending blue-grey remains explicitly uninstalled."
+      }
+    },
+    "brown-mandarin-collar-shirt--indigo-cargo-jeans": {
+      "recommendation": {
+        "title": "Chocolate with deep indigo utility",
+        "mood": "everyday",
+        "reason": "Supported for manual selection in the owner-directed untucked mandarin edit; no existing curation explicitly promotes this new exact shirt combination. Authored fashion points are independent of recommendation rank and personal stars.",
+        "score": 0,
+        "status": "held",
+        "principle": "Warm chocolate and muted deep indigo create a controlled warm/cool pairing; the dark-blue denim option is secondary, not forbidden, in the owner's earth and neutral edit.",
+        "focalPoint": "The dark chocolate band collar, full-length button line and fine woven shirt surface."
+      },
+      "assessment": {
+        "points": [
+          22,
+          13,
+          16,
+          12,
+          11
+        ],
+        "note": "Colour relationship: Warm chocolate and muted deep indigo create a controlled warm/cool pairing; the dark-blue denim option is secondary, not forbidden, in the owner's earth and neutral edit. Value and focal hierarchy: The two dark garments offer limited value separation; the shirt button line and denim contrast stitching must keep their boundary readable. Silhouette and layering: An untucked single shirt over relaxed wide straight cargo jeans gives a coherent casual silhouette, although the actual shirt length and trouser volume balance are unverified. Texture and detail integration: Fine woven slub contrasts with denim, gold-brown stitching and large thigh pockets; several utility details can compete with the chest pocket. Style coherence and character: The band collar provides a quieter upper half against practical denim, but this close dark palette is less direct than beige or grey alternatives.",
+        "version": "mandarin-brown-private-v1",
+        "reviewed": "2026-12-24",
+        "reviewer": "GitHub Copilot (model identity unavailable in this agent context)",
+        "evidence": "Metadata-led owned-pairing editorial assessment. Brown supplied reference contact sheet and actual generated garment product inspected; no exact worn-fit or personal-rating evidence. Pending blue-grey remains explicitly uninstalled."
+      }
+    },
+    "brown-mandarin-collar-shirt--blue-grey-carpenter-jeans": {
+      "recommendation": {
+        "title": "Chocolate on blue-grey workshop denim",
+        "mood": "everyday",
+        "reason": "Supported for manual selection in the owner-directed untucked mandarin edit; no existing curation explicitly promotes this new exact shirt combination. Authored fashion points are independent of recommendation rank and personal stars.",
+        "score": 0,
+        "status": "held",
+        "principle": "Muted cool blue-grey provides a restrained temperature counterpoint to dark chocolate while remaining in the owner's grey-family primary edit.",
+        "focalPoint": "The dark chocolate band collar, full-length button line and fine woven shirt surface."
+      },
+      "assessment": {
+        "points": [
+          25,
+          16,
+          16,
+          12,
+          12
+        ],
+        "note": "Colour relationship: Muted cool blue-grey provides a restrained temperature counterpoint to dark chocolate while remaining in the owner's grey-family primary edit. Value and focal hierarchy: The actual installed rehearsal record is medium-dark blue-grey #515b62, lighter than the chocolate shirt, providing moderate rather than graphic separation. Silhouette and layering: An untucked single shirt over owner-described relaxed / baggy straight carpenter denim is a coherent relaxed direction; the legs match the corrected reddish-brown pair and are narrower than wide olive. Unknown actual shirt dimensions limit volume-balance certainty. Texture and detail integration: Fine woven shirt slub contrasts with actual denim texture, carpenter utility pockets and the wearer-left hammer loop; exact seams and actual worn drape remain approximate, and the plain-denim template does not reconstruct these details. Style coherence and character: Band-collar restraint and workshop denim give a readable everyday direction. This assessment binds the real private future-inventory record, not an assumption that the remote blue Action has published.",
+        "version": "mandarin-brown-private-v2-source-bound",
+        "reviewed": "2026-12-24",
+        "reviewer": "GitHub Copilot (model identity unavailable in this agent context)",
+        "evidence": "Metadata-led owned-pairing editorial assessment. Brown supplied reference contact sheet and actual generated garment product inspected. Explicitly re-reviewed the f278 future-inventory candidate's controller-integrated blue-grey carpenter record: actual #515b62 grey family, denim texture, relaxed / baggy straight legs and utility construction. The original five component points remain justified after this scoped editorial re-review. Private rehearsal integration is not proof of actual blue publication, worn fit or personal stars."
+      }
+    }
+  }
+}
