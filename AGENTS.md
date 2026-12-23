@@ -108,6 +108,9 @@ routes as well as the Pages-prefixed routes.
 Run `npm run images:restore` before direct Python/onboarding commands or
 copying a local rehearsal. Build/test/npm onboarding hooks restore required
 Git originals automatically; isolated rehearsals restore into their own tree.
+After the last local validation, re-prune verified restored copies before
+closing delivery. Confirm actual file absence and the remote response chain;
+a copied localhost image URL alone does not establish where its bytes live.
 After actual deployment, run `npm run images:verify -- <published-full-sha>`,
 review `npm run images:plan`, then use `npm run images:prune`. Never `git rm`
 these images: checkout-only skip-worktree flags keep GitHub/deployment assets

@@ -3,12 +3,13 @@
   "title": "A wardrobe, not a shopping list",
   "subtitle": "From a fitting room to a single-screen wardrobe",
   "author": "Valet de chambre development notebook",
-  "edition": "v149-the-public-wardrobe",
+  "edition": "v150-the-pictures-came-back",
   "audience": "private-local",
   "displayOffset": "+05:30",
-  "cutoff": "2026-12-23T08:06:04.4655737+05:30",
-  "scopeNote": "The newest scene records earned public delivery: exact824cca9/Website51225297755 passes163 domains/all275 hosted browser identities/eight jobs and deploys; actual public bundles/95 changed assets and seven disposable public journeys verify delivery, followed by two issue/Project readbacks. Preserve predecessor failures, palette uncertainty, paused pose audits and historical frozen editions; routine garment documentation stays deferred and new PDF rendering remains blocked. Scene timestamps are actual recording checkpoints, not inferred request instants.",
+  "cutoff": "2026-12-23T08:35:12.3549632+05:30",
+  "scopeNote": "The newest scene records the owner's local-image recurrence: validation restored all772 pruned rasters and final cleanup was missed. Fresh1003-image public admission, isolated qualification, net7.372GB pre-existing duplicate removal, protected custody and actual desktop/phone remote-backed behavior are verified locally; refreshed-registry hosted qualification remains separate. Preserve previous public delivery, failures, palette uncertainty, paused pose audits and frozen editions; new PDF rendering remains blocked. Scene timestamps are actual recording checkpoints, not inferred request instants.",
   "sources": [
+    {"id": "the-pictures-came-back", "path": "TODO/94_PUBLISHED_IMAGE_STORAGE.todo", "description": "Owner's copied-charcoal/local-space correction; actual772-file restoration recurrence;1003 Pages/Git rasters/251646835bytes admitted from856f3fb; failed non-Git/stale-index attempts, fresh qualification and net29654 original copies/7372062603bytes removed. Protected hash/index equality,1003 absent/S/live302 routes and desktop/phone product/editorial/canvas receipts through08:35:12.3549632IST; replacement hosted qualification remains separate."},
     {"id": "the-public-wardrobe", "path": "TODO/112_COMPACT_PREVIEW_AND_SAVED_HEART.todo", "description": "Exact824cca9/Website51225297755 complete success and02:29:46Z deployment;275-ID disjoint/exhaustive execution audit; actual public bundles/95 source-bound assets with five JSON newline-only differences; seven public Edge cases92.677s. Issues110/111 managed bodies/backlinks/closed and actual Project22 Done read back through08:06:04.4655737IST."},
     {"id": "choose-the-picture", "path": "TODO/112_COMPACT_PREVIEW_AND_SAVED_HEART.todo", "description": "Exact4630fd6 seven-shard/history-timeout failure, bounded fresh/restored lifecycle qualification, exact9b31db0 seven-shard/random-native-assertion failure and shared exact-editorial fixture. All54 Studio/seven Today pass6.0m; separate29-case Tools/formatting/Yuji tail passes9.0m through07:37:57.7227794IST."},
     {
@@ -258,6 +259,7 @@
     {"id": "layered", "path": "docs/LAYERED-COLLECTION.md", "description": "Three owned textured tops, layered styling, actual source/mask attempts, capacity fixes, future casting and bounded qualification."}
   ],
   "coverage": [
+    {"sourceId": "the-pictures-came-back", "locator": "Restoration lifecycle recurrence and actual thin-checkout readback", "entryIds": ["vdc-the-pictures-came-back"], "note": "Include the missed cleanup, misleading copied-address distinction, failed verification lanes, exact net original-byte accounting, protected custody and live pixel/canvas proof. Preserve previous deployed release and distinguish replacement-registry publication/PDF gates."},
     {"sourceId": "the-public-wardrobe", "locator": "Exact complete release and actual public follow-through", "entryIds": ["vdc-the-public-wardrobe"], "note": "Include actual delivery rather than inferred push success, initial ANSI-only verifier parse failure and corrected source comparison, independent browser journeys, real issue/Project readbacks, preserved owner state and remaining PDF/appearance limits. Earlier failed releases remain unchanged."},
     {"sourceId": "choose-the-picture", "locator": "Two nearly complete releases and bounded fixture corrections", "entryIds": ["vdc-choose-the-picture"], "note": "Retain actual deadlines, rejected insufficient motion/wait tweak, every date/reload/repeat check, random template-versus-native distinction and separately scoped local results. No public release, owner approval or renewed PDF is inferred."},
     {
@@ -589,6 +591,21 @@
     {"sourceId": "layered", "locator": "What changed; images and actual attempts; state and capacity; qualification; publication", "entryIds": ["vdc-layered-live", "vdc-layered-collection"], "note": "Include unknown new sizes, inner/outer ownership distinction, four actual generation calls, lost brown sleeves, dark chroma holes, corrected fixtures, enlarged private capacities, new model preference, local qualification and later exact-source publication. Preserve the earlier entry's uncertainty and distinguish owner acceptance."}
   ],
   "entries": [
+    {
+      "id": "vdc-the-pictures-came-back",
+      "when": "2026-12-23T08:35:12.3549632+05:30",
+      "heading": "The pictures came back",
+      "paragraphs": [
+        "The wardrobe is finally online, but the next correction concerns the computer underneath it. The owner right-clicks the charcoal garment and finds a localhost address. Had the agreement to stop keeping published pictures on disk been forgotten? A copied address is not enough to decide: an image can keep that original address while a redirect obtains its bytes elsewhere. This time, though, checking the files and the actual response confirms the complaint. Every one of the772 previously removed images has returned. Build and test hooks restored them, and the final cleanup was missed.",
+        "The repair keeps the part that was deliberate. Builds still need reliable originals, unpublished edits still belong locally, and a new garment must not disappear merely because it looks like an old picture. Instead, the current thousand and three published rasters are compared with actual Pages bytes and their Git originals. A verification copy outside its own Git tree fails; an older rehearsal has a stale index and refuses the expanded restoration. A fresh exact-source clone finally supplies the right boundary. Its build keeps the deployed bundles, and the domain, image-safety and cross-origin checks pass.",
+        "The cleanup receipt is large, but its size needs explaining. Some copies were made by the repair itself. Excluding those leaves29654 pre-existing duplicates and about7.37GB of file bytes removed, not a claim about measured physical free space. Protected builds, nested source trees and indexes, and changed pictures compare unchanged before and after. On the existing preview, every registered image now redirects to its pinned GitHub original. Fresh desktop and phone contexts decode charcoal, read editorial pixels and export the recoloured canvas. Copy image address still says localhost; the file no longer lives there. The missing lifecycle step is now explicit: restore to validate, then re-prune and check both the disk and the response chain. Publishing the refreshed registry and the still-blocked PDFs remain separate work."
+      ],
+      "evidence": [{"sourceId": "the-pictures-came-back", "locator": "Actual cleanup, protected before/after equality and live5180 desktop/phone checkpoint08:35:12.3549632IST"}],
+      "capabilities": [
+        {"state": "verified", "text": "All1003 canonical published rasters are absent locally and redirect to immutable GitHub originals; current product, editorial pixels and masked-canvas export work in disposable desktop/phone contexts."},
+        {"state": "limited", "text": "The copied DOM address remains localhost and thin mode requires internet. Refreshed-registry hosted qualification, human acceptance and renewed frozen PDFs are not inferred."}
+      ]
+    },
     {
       "id": "vdc-the-public-wardrobe",
       "when": "2026-12-23T08:06:04.4655737+05:30",

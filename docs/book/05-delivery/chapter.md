@@ -3318,6 +3318,30 @@ still finds all772 canonical rasters absent and every protected/nested digest
 unchanged. This completes transport and custody qualification, not owner
 appearance approval, offline availability or renewed frozen-edition review.
 
+The next morning supplies a changed-condition retry: the owner copies a
+localhost charcoal-image address after later validations. Do not decide from
+that string alone. An image element retains its original `src` through a302;
+the browser's response chain identifies the byte supplier. Here disk inspection
+and local200 reveal a real regression: all772 previously pruned images have
+been restored, and the final re-prune was missed.
+
+Keep restoration for build correctness, but make its lifecycle explicit:
+restore -> validate -> re-prune verified copies -> check absence and responses.
+Refresh admission for the now1003 published rasters before cleanup. A non-Git
+copy and an older rehearsal's stale index fail; a fresh exact-source clone
+retains the deployed JS/CSS and passes163 domains, six guards and the explicit
+cross-origin case. After pruning, every1003 live route redirects to its pinned
+GitHub URL. Disposable desktop/phone browsers decode charcoal, read editorial
+pixels and export a masked canvas. The copied URL still looks local, but its
+image no longer exists there.
+
+Count the retry honestly. The parent receipt removes30657 copies, but1003 are
+created by this validation. Net pre-existing removal is29654 copies and
+7372062603file bytes, not summed receipts or measured physical free space.
+Before/after equality protects rootdist, served-dist,23 nested indexes/public
+trees,185 changed copies and root index entries. This closes local custody and
+transport; publishing the refreshed registry remains a separate gate. [S168]
+
 The same release supplies a useful geometry retry. Suppose a paginated tool
 has four pixels left and the next heading's bounding box fits exactly. Its
 glyphs can still paint four pixels below that box. Checking only the box

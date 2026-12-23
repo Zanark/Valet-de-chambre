@@ -8,7 +8,7 @@ GitHub bytes instead. Internet access is required in that mode.
 
 ## What identifies a published image?
 
-`scripts/published-images.json` records772 raster paths, their byte counts,
+`scripts/published-images.json` records1003 raster paths, their byte counts,
 SHA256 values, Git blob identities and one full published source commit. The
 first admission downloaded every actual Pages image and compared it with the
 published Git blob. A commit-pinned `raw.githubusercontent.com` URL recovers
@@ -52,6 +52,13 @@ public tree from the enclosing repository, without changing the parent index.
 Ordinary CI checkouts already contain all images, so restoration is a no-op;
 production artifacts retain historical URLs and do not rely on this middleware.
 
+Restoration is temporary, not the desired final thin-checkout state. After the
+last local validation, re-prune verified restored copies before closing delivery.
+Re-admit newly deployed images first; never remove unpublished or unequal files.
+Then require physical absence and inspect the actual response chain. Copy image
+address reports the original localhost `src` even when its302 supplies pinned
+GitHub bytes; it does not identify which disk supplied the response.
+
 ## Admit, review, then remove
 
 After the new source is pushed **and actually deployed**, use its full commit:
@@ -76,8 +83,8 @@ unpublished images and differing bytes. It rechecks each file immediately
 before removal. Only canonical tracked working-image paths receive local
 skip-worktree flags; no image deletion is staged or pushed.
 
-An ignored parent does not make a nested Git checkout disposable. All17
-nested source trees and their indexes are preserved. Only an untracked
+An ignored parent does not make a nested Git checkout disposable. Nested source
+trees and their indexes are preserved. Only an untracked
 `dist` beneath a checkout whose origin is this exact public repository can
 contribute build-cache images; tracked output, another repository and unknown
 origins stay untouched. Apply rechecks that output is still untracked.
@@ -189,3 +196,32 @@ renewed frozen book/journal edition.
 Workstream94 is complete; scoped remote readback verifies its issue93 Closed
 and Project22 item Done. Completion documentation does not trigger a new
 application deployment.
+
+## 23 December: restored copies are not permanent
+
+The owner's charcoal image still returns local200 because all772 formerly
+pruned rasters have physically returned through the build/test hooks. This is
+a missed post-validation cleanup, not merely a confusing copied URL. Refresh
+admission against actual published856f3fb:1003 images/251646835bytes agree with
+Pages and Git. A non-Git verification copy and an older rehearsal with a stale
+index fail before a fresh exact-source clone qualifies the expanded registry.
+That clone builds the same deployed JS/CSS and passes163 domains, six image
+guards and the explicit cross-origin browser regression.
+
+The final guarded receipt removes30657 copies/7623709438bytes. One thousand
+and three of those are validation-created build copies, not pre-existing
+savings: the net original removal is29654 copies/**7372062603file bytes**,
+about7.37GB or6.87GiB. Separately pruning the validation clone's recreated
+public inputs does not increase that number. This is file-byte accounting,
+not measured physical free-space change.
+
+Before/after hash equality preserves948 rootdist files,743 protected served-dist
+files,23 nested indexes/14570 public files,185 changed copies and root index
+entries. All1003 registered canonical rasters are physically absent with1003
+checkout-only skip flags. Every registered route on actual5180 returns the
+exact immutable GitHub302; the existing listener remains PID176048. Two fresh
+desktop/phone contexts decode charcoal, read editorial pixels and export a
+ready masked canvas without visible image/template failures. The DOM source
+remains localhost; its actual successful responses come from GitHub. No explicit
+owner-browser/server restart or rootdist replacement is performed. Publishing
+and qualifying the refreshed registry is a separate remaining boundary.
