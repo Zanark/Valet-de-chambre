@@ -1,9 +1,9 @@
 import { expect, test } from '@playwright/test';
 import { bounds, openTools, screen, setTheme, tool } from './viewport-helpers';
 
-test('Tools give bounded controls and visual results distinct space rather than flattening every panel', async ({ page }) => {
+for (const width of [2457, 1440]) {
+test(`Tools give bounded controls and visual results distinct space rather than flattening every panel at ${width}px`, async ({ page }) => {
   await openTools(page);
-  for (const width of [2457, 1440]) {
     await page.setViewportSize({ width, height: 1100 });
     for (const theme of ['dark', 'light'] as const) {
       await setTheme(page, theme);
@@ -50,8 +50,8 @@ test('Tools give bounded controls and visual results distinct space rather than 
       }));
       expect(buttons.every(button => button.width < 230 && button.height >= 44)).toBe(true);
     }
-  }
 });
+}
 
 test('automatic Tools preserve complete imagery, disclosure navigation and uncramped visual cards on small screens', async ({ page }) => {
   await openTools(page);

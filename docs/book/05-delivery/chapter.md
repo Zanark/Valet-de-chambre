@@ -9,6 +9,74 @@ or mistaking a green local build for a public website.
 
 ## One artifact, independent browser runners
 
+### A source push and a collected test are different boundaries
+
+The Collection/Look changes reached source `3670d9c` after a successful local
+build,184 domain checks and fifteen affected Edge journeys. They did not reach
+Pages. The separate Website run failed four browser checks; brown's own retry
+passed its exact garment journeys, then stopped at a shared export fixture.
+That fixture counted style families as overview photographs even though a
+metadata-only family intentionally had no `overviewArt`. The replacement
+checks the exact IDs which actually declare an overview, not fewer arbitrary
+images. A green garment test cannot supply that missing shared result. [S211]
+
+The private integration exercise crossed a different boundary. Ten packages
+reproduced their four existing reviewed hashes, representing198 recipes.
+They were integrated one request at a time into a separate80-garment checkout;
+the mixed-construction validator stayed closed. Its first domain attempt
+found one obsolete template-family expectation. Correcting that expectation
+produced195 passing domain cases, but browser execution still did not start:
+the combination-request exporter now imported photograph metadata from a
+module which also imported CSS. Playwright's Node-side test collector could
+not parse the stylesheet. The browser build had hidden that distinction
+because Vite understands CSS imports. [S211]
+
+The stylesheet now belongs to the browser entry, while the metadata module
+remains importable by Node-side callers. The actual built CSS and JavaScript
+hashes stay unchanged, and all291 browser cases can be collected. That last
+number proves only discovery, not execution. A fresh complete qualification
+must still run. Likewise, a private80-item composite cannot be published using
+a receipt from its last single integration: each actual request still needs
+its own trusted-source Action and unchanged-main check. [S211]
+
+**Prediction:** if collection succeeds but an exact garment journey fails,
+may the old successful build be deployed? No. Discovery, assertions, the
+frozen artifact and the source publisher form separate gates. Retain the
+failure and change the responsible condition before a new qualification;
+neither an extra retry nor a renamed receipt establishes the missing result.
+
+### Check the object which actually leaves the browser
+
+The next complete ten-ID gate did pass: build,195 domain cases, one
+environment journey, thirty garment/shared-inventory journeys and one isolated
+Tools journey. Before that success, an actual navy download had caught a
+different defect. `combinationRequest()` returned the correct pattern flag,
+but the UI export function replaced its entire `template` object while adding
+other policy fields. The final request lost `preserveTopPattern`. Preserve that
+flag and the independent `retainTopPhotograph` flag at the replacement boundary,
+then inspect the real downloaded JSON rather than only the earlier helper's
+return value. [S212]
+
+The separate70-item release exercise then exposed the opposite case: an honest
+absence. Stitched Spider-Man's tucked recipe has a board and assessment, but no
+qualified tucked model photograph. The new helper attempted to resolve a
+photographic base before the UI could export its intended `template: null`.
+The resolver correctly refused; consequently no download began. The helper now
+checks the existing unavailable-preview contract before requesting a base.
+It does not catch arbitrary image failures or substitute the untucked picture.
+All three tucked identities gain a direct helper regression, and the actual
+rating/save/download browser journey joins the shared onboarding smoke tests.
+[S213]
+
+That70-item source rebuild and all eighteen affected browser journeys pass,
+including the requested sort default, Look focus, both stitched hems, both
+carpenter export journeys and all four actual hosted-failure responsibilities.
+The carpenter checks follow exact registered immutable product paths/revisions
+and complete current outfit keys rather than obsolete filenames/counts.
+A fresh80-item canonical run is still required after this last runtime change;
+the earlier32-case success is retained with its own source fingerprint, not
+silently assigned to the changed source. [S213]
+
 ### A golden image can expose disagreement before deployment
 
 The blue carpenter request supplies a small worked failure. The first hosted

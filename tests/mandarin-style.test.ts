@@ -20,6 +20,7 @@ async function installMockEntries(versions: Record<string, string> = {}) {
     const entries: OnboardedEntry[] = style.garments.map(descriptor => {
       const garment: Garment = { id: descriptor.id, name: descriptor.id, category: 'top', color: descriptor.color,
         family: descriptor.family as Garment['family'], model: 'mandarin-shirt', neckline: 'mandarin',
+        ...(descriptor.texture ? { texture: descriptor.texture as Garment['texture'] } : {}),
         detail: `${descriptor.construction} band-collar shirt; test install only`, size: null };
       return { garment, compositions: Object.fromEntries(bottoms.map(bottom => [`${garment.id}--${bottom.id}`, {
         recommendation: { title: `${garment.name} / ${bottom.name}`, mood: 'minimal', reason: 'Held test fixture; no curated promotion.',
@@ -33,24 +34,35 @@ async function installMockEntries(versions: Record<string, string> = {}) {
       ...entries,
     ] };
   });
-  vi.doMock('../src/outfit-photo-templates.json', async () => {
-    const actual = await vi.importActual<{ default: typeof import('../src/outfit-photo-templates.json') }>('../src/outfit-photo-templates.json');
-    return { default: { ...actual.default, ...Object.fromEntries(['button-through', 'popover'].flatMap(construction =>
-      ['jeans', 'pleated'].map(kind => {
-        const key = `mandarin-${construction}-${kind}`;
-        return [key, { family: key, photo: `test/${key}.webp`, sha256: 'a'.repeat(64),
-          masks: { top: `test/${key}-top.png`, bottom: `test/${key}-bottom.png` }, limits: 'Test registered actual-construction base.' }];
-      }))) } };
-  });
 }
 
 afterEach(() => {
   vi.doUnmock('../src/onboarded-garments.generated');
-  vi.doUnmock('../src/outfit-photo-templates.json');
   vi.resetModules();
 });
 
 describe('Action-installed mandarin construction', () => {
+  it('keeps ivory-slub short-popover photographs distinct and rejects losing its actual texture identity', async () => {
+    await installMockEntries();
+    const domain = await import('../src/wardrobe');
+    const id = 'light-brown-slub-mandarin-shirt';
+    const top = domain.getGarment(id);
+    const look = { topId: id, bottomId: 'black-cargos' };
+    expect(domain.validOutfit(look)).toBe(true);
+    expect(top.texture).toBe('slub');
+    delete top.texture;
+    expect(domain.validOutfit(look)).toBe(false);
+    top.texture = 'slub';
+    const registry = await vi.importActual<{ default: Record<string, { masks: { top?: string; bottom?: string }; limits: string }> }>('../src/outfit-photo-templates.json');
+    for (const kind of ['jeans', 'pleated']) {
+      const base = registry.default[`mandarin-short-slub-popover-${kind}`];
+      expect(base.masks.top).toBeUndefined();
+      expect(base.masks.bottom).toBeTruthy();
+      expect(base.limits).toContain('ivory streaks');
+      expect(base.limits).toContain('UNMASKED');
+    }
+  });
+
   it('does not install registry descriptors or pending bottoms before an Action', async () => {
     const domain = await import('../src/wardrobe');
     const { onboardedEntries } = await import('../src/onboarded-garments.generated');
@@ -96,7 +108,7 @@ describe('Action-installed mandarin construction', () => {
     await installMockEntries();
     const domain = await import('../src/wardrobe');
     const { outfitCatalogue } = await import('../src/outfit-catalogue');
-    const { photoTemplateFor } = await import('../src/outfit-template');
+    const { photoTemplateFor, outfitTemplateNote } = await import('../src/outfit-template');
     const { fashionDirections, fashionShirts, fashionTrouserColours } = await import('../src/fashion');
     const { wardrobeCounts } = await import('./wardrobe-counts');
     const selected = fashionDirections.find(direction => direction.id === style.styleId)!;
@@ -113,7 +125,12 @@ describe('Action-installed mandarin construction', () => {
       expect(recipe.privateOutfitKeys).toEqual([recipe.garmentIds.join('--')]);
       const construction = style.garments.find(garment => garment.id === recipe.garmentIds[0])!.construction;
       const kind = domain.getGarment(recipe.garmentIds[1]).model === 'pleated-jogger' ? 'pleated' : 'jeans';
-      expect(photoTemplateFor(recipe).family).toBe(`mandarin-${construction}-${kind}`);
+      const descriptor = style.garments.find(garment => garment.id === recipe.garmentIds[0])!;
+      expect(photoTemplateFor(recipe).family).toBe(`mandarin-${construction}${descriptor.fixedTop ? `-${kind}` : ''}`);
+      if (descriptor.previewLimits) {
+        expect(photoTemplateFor(recipe).limits).toContain(descriptor.previewLimits);
+        expect(outfitTemplateNote(recipe)).toContain(descriptor.previewLimits);
+      }
     }
     expect(wardrobeCounts.mandarinLooks).toBe(recipes.length);
     expect(wardrobeCounts.garments).toBe(domain.wardrobe.length);
@@ -124,6 +141,11 @@ describe('Action-installed mandarin construction', () => {
     ['brown-mandarin-collar-shirt', 'mandarin-brown-private-v1'],
     ['olive-green-mandarin-collar-shirt', 'valet-fashion-2026-12-24-olive-mandarin-untucked'],
     ['black-mandarin-collar-shirt', 'valet-fashion-mandarin-black-v2-button-through'],
+    ['dark-maroon-mandarin-collar-shirt', 'valet-fashion-dark-maroon-mandarin-v1'],
+    ['light-brown-slub-mandarin-shirt', 'light-brown-ivory-slub-v1'],
+    ['navy-striped-mandarin-shirt', 'navy-grouped-stripe-mandarin-v1'],
+    ['baby-pink-textured-mandarin-shirt', 'valet-fashion-baby-pink-basketweave-v1'],
+    ['mint-mandarin-popover-shirt', 'valet-fashion-v48-mint-mandarin-popover'],
   ])('does not mislabel the new exact %s review as predating cargo denim', async (topId, version) => {
     await installMockEntries({ [topId]: version });
     const { fashionReview } = await import('../src/fashion-score');
@@ -186,7 +208,7 @@ describe('Action-installed mandarin construction', () => {
     const preferences = { ...initialPreferences(), outfit: { ...look, tuck: 'untucked' as const }, saved: [{ ...look, id: key }] };
     const exported = preferenceExport({ preferences, privateData: state, session: {}, storageWarnings: [] });
     const choice = exported.outfitChoices.find(choice => choice.key === key)!;
-    expect(choice.template?.style).toBe('mandarin-button-through-jeans');
+    expect(choice.template?.style).toBe('mandarin-button-through');
     expect(choice.fashionAssessment.edition).toBe('test-mandarin-only');
     expect(choice.personalRating).toBe(4);
     expect(choice.recommendation.rank).toBe(0);

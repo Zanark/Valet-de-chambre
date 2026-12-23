@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { carpenterJeansProducts } from '../src/carpenter-jeans-data';
-import { carpenterCombinations, carpenterInners, carpenterOuters, getGarment, hasOutfitArtwork, mandarinTops, outfitGarmentIds, outfitKey, outfitMode, outfitTuck, outfitUsesReference, sweatshirtTops, validOutfit, wardrobe } from '../src/wardrobe';
+import { carpenterCombinations, carpenterInners, carpenterOuters, getGarment, hasOutfitArtwork, outfitGarmentIds, outfitKey, outfitMode, outfitTuck, outfitUsesReference, sweatshirtTops, validOutfit, wardrobe } from '../src/wardrobe';
 import { outfitCatalogue } from '../src/outfit-catalogue';
 import { combinationRequest, garmentLooks, matchCollection } from '../src/collection-builder';
 import { fashionReview } from '../src/fashion-score';
@@ -24,7 +24,7 @@ describe('owned carpenter jeans bounded construction integration', () => {
       for (const top of wardrobe.filter(garment => garment.category === 'top')) {
         expect(validOutfit({ topId: top.id, bottomId: product.id }))
           .toBe(carpenterOuters().some(outer => outer.id === top.id) || top.model === 'sweatshirt'
-            || mandarinTops().some(shirt => shirt.id === top.id));
+            || top.model === 'collared-popover-shirt' || top.model === 'mandarin-shirt');
         expect(validOutfit({ topId: top.id, bottomId: product.id, layered: true }))
           .toBe(carpenterInners().some(inner => inner.id === top.id));
       }
@@ -33,7 +33,9 @@ describe('owned carpenter jeans bounded construction integration', () => {
       }
       expect(validOutfit({ topId: 'white-tee', bottomId: product.id, layered: true, tuck: 'tucked' })).toBe(false);
       expect(validOutfit({ topId: 'reference-short-tee', bottomId: product.id })).toBe(false);
-      expect(garmentLooks(product.id)).toHaveLength(98 + sweatshirtTops().length + mandarinTops().length);
+      expect(garmentLooks(product.id)).toHaveLength(98 + sweatshirtTops().length
+        + wardrobe.filter(top => top.model === 'collared-popover-shirt').length * 2
+        + wardrobe.filter(top => top.model === 'mandarin-shirt').length);
     }
     expect(looks.every(look => validOutfit(look) && !outfitUsesReference(look) && !hasOutfitArtwork(look))).toBe(true);
     expect(looks.every(look => outfitMode(look) === 'short' || outfitMode(look) === 'layered')).toBe(true);

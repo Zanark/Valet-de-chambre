@@ -35,14 +35,26 @@ const hashPattern = /^[a-f0-9]{64}$/;
 const hoodieStyle = read(join(root, 'src/hoodie-style.json'));
 const checkedOvershirts = read(join(root, 'src/checked-overshirts.json'));
 const shacketStyle = read(join(root, 'src/shacket-style.json'));
+const blueIvoryStyle = read(join(root, 'src/blue-ivory-check-style.json'));
+const blueIvoryBottom = garment => blueIvoryStyle.bottomIds.includes(garment.id)
+  && (garment.model === 'jeans' || garment.model === 'cargo' && garment.texture === 'denim'
+    || garment.model === 'carpenter-jeans')
+  && !['red', 'maroon', 'green', 'olive', 'brown'].includes(garment.family);
+const blueIvoryInner = garment => blueIvoryStyle.innerIds.includes(garment.id)
+  && garment.model === 'long-sleeve' && !garment.texture && (garment.neckline ?? 'crew') === 'crew';
+const blueIvoryConstruction = bottom => bottom.model === 'jeans' ? 'jeans' : bottom.model === 'carpenter-jeans' ? 'carpenter' : 'cargo';
 const cargoDenim = read(join(root, 'src/cargo-denim-style.json'));
 const carpenterContract = read(join(root, 'src/carpenter-jeans-contract.json'));
 const mandarinStyle = read(join(root, 'src/mandarin-style.json'));
+const coloredShirtsStyle = read(join(root, 'src/colored-shirts-style.json'));
+const qualifiedColoredShirt = garment => garment.category === 'top'
+  && Object.entries(coloredShirtsStyle.garment).every(([key, value]) => garment[key] === value)
+  && garment.texture === undefined && garment.size === null;
 const qualifiedMandarin = garment => {
   const descriptor = mandarinStyle.garments.find(item => item.id === garment.id);
   return descriptor && garment.category === 'top' && garment.model === mandarinStyle.model
     && garment.neckline === mandarinStyle.neckline && garment.color === descriptor.color
-    && garment.family === descriptor.family && garment.texture === undefined && garment.size === null;
+    && garment.family === descriptor.family && garment.texture === descriptor.texture && garment.size === null;
 };
 const qualifiedCarpenter = garment => Object.entries(carpenterContract.pendingGarment)
   .filter(([key]) => !['name', 'detail'].includes(key)).every(([key, value]) => garment[key] === value)
@@ -54,6 +66,9 @@ const shacketFamily = id => id === shacketStyle.denimOuter.id ? 'shacket-denim'
   : id === shacketStyle.blackOuter.id ? 'shacket-corduroy'
   : checkedOvershirts[id] ? 'shacket-checks' : 'shacket';
 function qualifiedShacket(garment) {
+  if (garment.id === blueIvoryStyle.id) return garment.category === 'outerwear'
+    && garment.model === 'shacket' && garment.neckline === 'spread' && garment.texture === 'checks'
+    && garment.color === blueIvoryStyle.color && garment.family === blueIvoryStyle.family && garment.size === null;
   const checked = checkedOvershirts[garment.id];
   return garment.category === 'outerwear' && garment.model === 'shacket' && garment.neckline === 'spread'
     && (checked ? garment.texture === 'checks' && garment.color === checked.color && garment.family === checked.family
@@ -123,6 +138,30 @@ export function recipes(garment, owned) {
     && !legacyIds.has(garment.id) && inventory().some(item => item.id === garment.id)) return [];
   const all = [...owned.filter(item => item.id !== garment.id
     && (!['long-sleeve', 'short-sleeve'].includes(item.model) || legacyIds.has(item.id))), garment];
+  if (garment.model === coloredShirtsStyle.garment.model) {
+    if (!qualifiedColoredShirt(garment)) fail('Unsupported Colored Shirts construction.');
+    return all.filter(bottom => bottom.category === 'bottom'
+      && (coloredShirtsStyle.bottomModels.includes(bottom.model)
+        || bottom.model === coloredShirtsStyle.denimCargo.model && bottom.texture === coloredShirtsStyle.denimCargo.texture))
+      .flatMap(bottom => coloredShirtsStyle.hems.map(hem => ({
+        key: `${garment.id}--${bottom.id}${hem === 'untucked' ? '--untucked' : ''}`,
+        outfit: { topId: garment.id, bottomId: bottom.id, ...(hem === 'untucked' ? { tuck: hem } : {}) },
+        hem, template: `colored-shirts-popover-${hem}-jeans`, garmentIds: [garment.id, bottom.id], smoothHenley: false,
+      })));
+  }
+  if (garment.id === blueIvoryStyle.id) {
+    if (!qualifiedShacket(garment)) fail('Unsupported blue/ivory checked construction.');
+    return all.filter(blueIvoryBottom).flatMap(bottom => [
+      { key: `${garment.id}--${bottom.id}`, outfit: { topId: garment.id, bottomId: bottom.id }, hem: 'untucked',
+        template: `blue-ivory-check-closed-${blueIvoryConstruction(bottom)}`, garmentIds: [garment.id, bottom.id], smoothHenley: false },
+      ...owned.filter(blueIvoryInner).map(inner => ({
+        key: `${inner.id}--${bottom.id}--outer-${garment.id}`,
+        outfit: { topId: inner.id, bottomId: bottom.id, outerId: garment.id }, hem: null,
+        template: `blue-ivory-check-open-${inner.id === 'konoha-leaf-long-sleeve' ? 'konoha-' : ''}${blueIvoryConstruction(bottom)}`,
+        garmentIds: [inner.id, garment.id, bottom.id], smoothHenley: false,
+      })),
+    ]);
+  }
   if (garment.model === mandarinStyle.model) {
     if (!qualifiedMandarin(garment)) fail('Unsupported mandarin construction.');
     const descriptor = mandarinStyle.garments.find(item => item.id === garment.id);
@@ -131,7 +170,7 @@ export function recipes(garment, owned) {
         || bottom.model === mandarinStyle.denimCargo.model && bottom.texture === mandarinStyle.denimCargo.texture))
       .map(bottom => ({
         key: `${garment.id}--${bottom.id}`, outfit: { topId: garment.id, bottomId: bottom.id }, hem: 'untucked',
-        template: `mandarin-${descriptor.construction}-${bottom.model === 'pleated-jogger' ? 'pleated' : 'jeans'}`,
+        template: `${descriptor.templatePrefix ?? `mandarin-${descriptor.construction}`}-${bottom.model === 'pleated-jogger' ? 'pleated' : 'jeans'}`,
         garmentIds: [garment.id, bottom.id], smoothHenley: false,
       }));
   }
@@ -182,7 +221,7 @@ export function recipes(garment, owned) {
         looks.push({ topId: top.id, bottomId: garment.id, layered: true, shortSleeveColor: colour });
       }
     }
-    for (const outer of all.filter(qualifiedShacket)) for (const inner of all.filter(item => shacketStyle.innerIds.includes(item.id)
+    for (const outer of all.filter(item => qualifiedShacket(item) && item.id !== blueIvoryStyle.id)) for (const inner of all.filter(item => shacketStyle.innerIds.includes(item.id)
       && item.model === 'long-sleeve' && !item.texture && (item.neckline ?? 'crew') === 'crew')) {
       looks.push({ topId: inner.id, bottomId: garment.id, outerId: outer.id });
     }
@@ -251,7 +290,7 @@ export function recipes(garment, owned) {
   }
   if (garment.model === 'long-sleeve' && shacketStyle.innerIds.includes(garment.id)
     && !garment.texture && (garment.neckline ?? 'crew') === 'crew') {
-    for (const outer of all.filter(item => item.category === 'outerwear' && item.model === 'shacket')) {
+    for (const outer of all.filter(item => item.category === 'outerwear' && item.model === 'shacket' && item.id !== blueIvoryStyle.id)) {
       for (const bottom of shacketBottoms) {
         looks.push({ topId: garment.id, bottomId: bottom.id, outerId: outer.id });
       }
@@ -283,14 +322,15 @@ export function validateManifest(manifest, owned) {
   const cargo = garment.category === 'bottom' && qualifiedCargoDenim(garment);
   const carpenter = garment.model === 'carpenter-jeans';
   const mandarin = garment.model === mandarinStyle.model;
+  const coloredShirt = garment.model === coloredShirtsStyle.garment.model;
   if (!idPattern.test(garment.id) || (shacket
     ? !qualifiedShacket(garment)
     : hoodie ? !qualifiedHoodieConstruction(garment) : carpenter ? !qualifiedCarpenter(garment)
-      : mandarin ? !qualifiedMandarin(garment) : cargo ? false
+      : mandarin ? !qualifiedMandarin(garment) : coloredShirt ? !qualifiedColoredShirt(garment) : cargo ? false
       : garment.category !== 'top' || !['long-sleeve', 'short-sleeve'].includes(garment.model))
     || !/^#[a-f0-9]{6}$/i.test(garment.color) || !['charcoal', 'white', 'sand', 'lilac', 'red', 'pink', 'brown', 'olive', 'grey', 'navy', 'blue', 'denim', 'black', 'maroon', 'green'].includes(garment.family)
-    || (!shacket && !hoodie && !cargo && !carpenter && !mandarin && garment.texture !== undefined && !['waffle', 'vertical-rib'].includes(garment.texture))
-    || (!shacket && !hoodie && !carpenter && !mandarin && garment.neckline !== undefined && !['crew', 'henley'].includes(garment.neckline))
+    || (!shacket && !hoodie && !cargo && !carpenter && !mandarin && !coloredShirt && garment.texture !== undefined && !['waffle', 'vertical-rib'].includes(garment.texture))
+    || (!shacket && !hoodie && !carpenter && !mandarin && !coloredShirt && garment.neckline !== undefined && !['crew', 'henley'].includes(garment.neckline))
     || (garment.model === 'short-sleeve' && garment.neckline === 'henley')) fail('Unsupported garment construction/palette. Never disguise a new garment type as an existing one.');
   for (const key of ['name', 'detail']) text(garment[key], key);
   if (garment.size !== null) text(garment.size, 'explicitly confirmed size');
@@ -460,9 +500,15 @@ export function integrate(directory) {
     rehearsal: packages.every(entry => entry.manifest.mode === 'verify-existing') });
   return packages;
 }
+export function qualificationArgs(ids, domainWorkers) {
+  if (domainWorkers !== undefined && !['1', '2'].includes(domainWorkers)) fail('--domain-workers must be 1 or 2; only domain-test concurrency changes.');
+  return [join(root, 'scripts/check-garment-onboarding.mjs'), ...ids.flatMap(id => ['--garment', id]),
+    ...(domainWorkers ? ['--domain-workers', domainWorkers] : [])];
+}
 function main(args) {
   const [command, ...rest] = args;
-  const { values } = parseArgs({ args: rest, options: { request: { type: 'string' }, prepared: { type: 'string' } } });
+  const { values } = parseArgs({ args: rest, options: { request: { type: 'string' }, prepared: { type: 'string' }, 'domain-workers': { type: 'string' } } });
+  if (values['domain-workers'] !== undefined && command !== 'check') fail('--domain-workers is supported only by check.');
   if (command === 'describe') {
     console.log(JSON.stringify(request(values.request))); return;
   }
@@ -486,7 +532,7 @@ function main(args) {
   if (command === 'check') {
     if (!process.env.npm_execpath) fail('Invoke qualification through npm run onboarding:action -- check --prepared <directory>.');
     const ids = packages.map(entry => entry.manifest.garment.id);
-    const child = spawnSync(process.execPath, [join(root, 'scripts/check-garment-onboarding.mjs'), ...ids.flatMap(id => ['--garment', id])], { cwd: root, stdio: 'inherit' });
+    const child = spawnSync(process.execPath, qualificationArgs(ids, values['domain-workers']), { cwd: root, stdio: 'inherit' });
     if (child.status !== 0) fail('Scoped garment qualification failed.');
     const integration = read(join(root, '.local/onboarding-integration.json'));
     integration.qualified = true;

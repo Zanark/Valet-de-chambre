@@ -3,10 +3,11 @@ import brandEdition from './editorial-brand.json' with { type: 'json' };
 import { editorialPath, editorialRevision } from './editorial-assets';
 import { fashionDirections, fashionOutfit } from './fashion';
 import { garmentImageName } from './garment-art';
-import { carpenterCombinations, cosplayCombinations, isCosplayOutfit, mandarinCombinations, mandarinTops, outfitEditorialTitle } from './wardrobe';
+import { carpenterCombinations, coloredShirtCombinations, coloredShirtTops, cosplayCombinations, isCosplayOutfit, mandarinCombinations, mandarinTops, outfitEditorialTitle } from './wardrobe';
 import { cosplayGarmentIds, cosplayLookFor } from './cosplay-data';
 import { standaloneCosplayFor } from './standalone-cosplay';
 import { konohaLeafId } from './konoha-leaf-data';
+import { blueIvoryCheckId, blueIvoryBottom } from './blue-ivory-check';
 import { getGarment, hasOutfitArtwork, hoodieCombinations, hoodieTops, outfitCombinations, outfitCoverImage, outfitGarmentIds, outfitImage, outfitKey, outfitTuck, outfitUsesReference, shacketCombinations, sweatshirtCombinations, sweatshirtTops, wardrobe, type Outfit } from './wardrobe';
 
 type Hem = 'tucked' | 'untucked' | null;
@@ -48,7 +49,7 @@ export function outfitImageCoverage() {
       name: cosplay?.id === 'spider-man' && match ? outfitEditorialTitle(match.outfit) : cosplay?.name ?? null,
       garmentIds,
       garments: garmentIds.map(id => ({ id, name: getGarment(id).name })),
-      mode: garmentIds.length === 3 ? 'layered' : getGarment(garmentIds[0]!).model === 'mandarin-shirt' ? 'mandarin' : getGarment(garmentIds[0]!).model === 'stitched-top' ? 'stitched-top' : getGarment(garmentIds[0]!).model === 'jacket' ? 'jacket' : getGarment(garmentIds[0]!).model === 'sweatshirt' ? 'sweatshirt' : getGarment(garmentIds[0]!).model === 'hoodie' ? 'hoodie'
+      mode: garmentIds.length === 3 ? 'layered' : garmentIds[0] === blueIvoryCheckId ? 'shacket-shirt' : getGarment(garmentIds[0]!).model === 'collared-popover-shirt' ? 'colored-shirts' : getGarment(garmentIds[0]!).model === 'mandarin-shirt' ? 'mandarin' : getGarment(garmentIds[0]!).model === 'stitched-top' ? 'stitched-top' : getGarment(garmentIds[0]!).model === 'jacket' ? 'jacket' : getGarment(garmentIds[0]!).model === 'sweatshirt' ? 'sweatshirt' : getGarment(garmentIds[0]!).model === 'hoodie' ? 'hoodie'
         : getGarment(garmentIds[0]!).model === 'short-sleeve' ? 'short' : 'long',
       hem,
       layerOrder: garmentIds.slice(0, -1),
@@ -75,7 +76,9 @@ export function outfitImageCoverage() {
   const longSleeves = tops.filter(g => g.model === 'long-sleeve');
   const halfSleeves = tops.filter(g => g.model === 'short-sleeve' && !cosplayGarmentIds.has(g.id));
   const combinations = [
-    ...tops.filter(top => top.model !== 'hoodie' && top.model !== 'sweatshirt' && top.model !== 'mandarin-shirt' && !cosplayGarmentIds.has(top.id)).flatMap(top => bottoms.flatMap(bottom =>
+    ...wardrobe.filter(top => top.id === blueIvoryCheckId).flatMap(top =>
+      wardrobe.filter(blueIvoryBottom).map(bottom => entry([top.id, bottom.id], 'untucked'))),
+    ...tops.filter(top => top.model !== 'hoodie' && top.model !== 'sweatshirt' && top.model !== 'mandarin-shirt' && top.model !== 'collared-popover-shirt' && !cosplayGarmentIds.has(top.id)).flatMap(top => bottoms.flatMap(bottom =>
       (['tucked', 'untucked'] as const).map(hem => entry([top.id, bottom.id], hem)))),
     ...longSleeves.filter(inner => inner.id !== konohaLeafId).flatMap(inner => halfSleeves.flatMap(outer => bottoms.map(bottom =>
       entry([inner.id, outer.id, bottom.id], null)))),
@@ -83,6 +86,7 @@ export function outfitImageCoverage() {
     ...hoodieCombinations().map(outfit => entry(outfitGarmentIds(outfit), 'untucked')),
     ...sweatshirtCombinations().map(outfit => entry(outfitGarmentIds(outfit), 'untucked')),
     ...mandarinCombinations().map(outfit => entry(outfitGarmentIds(outfit), 'untucked')),
+    ...coloredShirtCombinations().map(outfit => entry(outfitGarmentIds(outfit), outfitTuck(outfit))),
     ...cosplayCombinations().map(outfit => entry(outfitGarmentIds(outfit), outfitTuck(outfit))),
     ...[...new Map(carpenterCombinations().map(outfit =>
       [coverageKey(outfitGarmentIds(outfit), outfitTuck(outfit)), outfit] as const)).values()]
@@ -102,10 +106,11 @@ export function outfitImageCoverage() {
     format: 'valet-outfit-image-coverage',
     version: 1,
     scope: [
+      'The light-blue/pale-ivory checked shacket is one physical owned garment with a closed untucked shirt identity or an open untucked outer over a qualified tucked crew. Its own six-denim scope includes carpenter and cargo DENIM, excludes joggers and reddish/green/olive bottoms, and retains the Konoha Leaf colour-block inner through separate photographic bases.',
       'A combination is one ordered garment set. Tucked and untucked are variants of that combination, not additional outfits. Styled photo/file targets below count variant artwork, not combinations.',
       'Owned garments only: one crew, Henley or half-sleeve top with legacy trousers, tucked and untucked; one long-sleeve inner plus one owned half-sleeve outer with legacy trousers; the scoped smooth-crew-led open shacket style; one oversized hoodie untucked with scoped baggy cargo joggers; or one crew sweatshirt untucked with scoped cargo joggers or cargo jeans, without layers, plain straight-fit jeans or straight cargo trousers. Other tops with the cargo joggers remain unsupported.',
       'Layered styling uses the existing tucked-inner/untucked-outer convention; other layer orders, multiple bottoms, accessories and arbitrary garment subsets are not counted.',
-      'Installed mandarin-collar shirts have one standalone untucked variant per owned plain-denim, true cargo-denim, carpenter-jeans or pleated-jogger bottom; no cargo joggers, tucked versions or layers. Brown button-through and olive/black popover photographs use distinct honest construction bases. Registry descriptors alone do not install garments.',
+      'Installed mandarin-collar shirts have one standalone untucked variant per owned plain-denim, true cargo-denim, carpenter-jeans or pleated-jogger bottom; no cargo joggers, tucked versions or layers. Brown, black and dark-maroon button-through shirts and the olive popover use distinct honest construction bases. Registry descriptors alone do not install garments.',
       'Prospective owned layerings are included even when the current app cannot select them; this ledger does not add runtime support or recommend those combinations.',
       'The Konoha Leaf graphic full sleeve has both standalone hems and compatible owned open shackets only. No ordinary half-over-full or historical outer studies, cargo joggers, carpenter jeans or closed costume jackets are in its scope.',
       'Private-key aliases and retained or held older image versions are not additional covered outfit photographs.',
@@ -116,7 +121,7 @@ export function outfitImageCoverage() {
       'Pleated Joggers are a separate owned open-hem drawstring construction, not cargo joggers or denim. Ordinary long/half tops retain both legal hems; sweatshirts stay untucked; existing smooth-crew open-shacket and restricted half-over-full rules remain. Hoodie Fever and named cosplay recipes do not gain these bottoms. Grey has no supplied reference photograph.',
       'Carpenter jeans retain distinct constructions: reddish brown has owner-corrected relaxed / baggy straight legs and large front patch pockets; olive is wider with long panels and horizontal seams. When installed by Add clothing, muted blue-grey joins the relaxed straight family, not wide olive. Oversized half sleeves (both hems), crew-inner skater layers and every owned standalone untucked sweatshirt are scoped. No full sleeves alone, Henleys, shackets, hoodies, tucked sweatshirts or cosplay. Carpenter sweatshirt previews retain cargo-denim pockets, seams and leg geometry, not exact carpenter details. A black tank and tools in the style overview remain props.',
     ],
-    inventory: { garments: wardrobe.length, tops: tops.length, longSleeves: longSleeves.length, halfSleeves: tops.filter(g => g.model === 'short-sleeve').length, hoodies: hoodieTops().length, sweatshirts: sweatshirtTops().length, mandarinShirts: mandarinTops().length, bottoms: allBottoms.length, outerwear: wardrobe.filter(g => g.category === 'outerwear').length },
+    inventory: { garments: wardrobe.length, tops: tops.length, longSleeves: longSleeves.length, halfSleeves: tops.filter(g => g.model === 'short-sleeve').length, hoodies: hoodieTops().length, sweatshirts: sweatshirtTops().length, mandarinShirts: mandarinTops().length, coloredShirts: coloredShirtTops().length, bottoms: allBottoms.length, outerwear: wardrobe.filter(g => g.category === 'outerwear').length },
     summary: {
       garmentCombinations: groupedVariants.size,
       styledPhotoTarget: combinations.length,

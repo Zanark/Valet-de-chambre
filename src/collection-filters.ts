@@ -7,6 +7,7 @@ export const collectionTypes = [
   { id: 'ribbed-full-sleeves', label: 'Ribbed full sleeves', category: 'top' },
   { id: 'henley', label: 'Henley', category: 'top' },
   { id: 'mandarin-collar', label: 'Mandarin Collar Full Sleeve Shirts', category: 'top' },
+  { id: 'colored-shirts', label: 'Colored Shirts', category: 'top' },
   { id: 'oversized-half-sleeves', label: 'Oversized half sleeves', category: 'top' },
   { id: 'hoodies', label: 'Hoodies', category: 'top' },
   { id: 'sweatshirts', label: 'Sweatshirts', category: 'top' },
@@ -34,6 +35,7 @@ export function garmentCollectionType(garment: Garment): CollectionType {
     case 'hoodie': return 'hoodies';
     case 'sweatshirt': return 'sweatshirts';
     case 'mandarin-shirt': return 'mandarin-collar';
+    case 'collared-popover-shirt': return 'colored-shirts';
     case 'shacket': return 'shackets';
     case 'jacket': return 'jackets';
     case 'short-sleeve': return 'oversized-half-sleeves';

@@ -1,0 +1,414 @@
+{
+  "schemaVersion": 1,
+  "mode": "add",
+  "garment": {
+    "id": "olive-green-mandarin-collar-shirt",
+    "name": "Olive Green Mandarin Collar Full Sleeve Shirt",
+    "category": "top",
+    "color": "#292d25",
+    "family": "olive",
+    "model": "mandarin-shirt",
+    "neckline": "mandarin",
+    "size": null,
+    "detail": "Very dark muted olive woven popover shirt · Upright band / mandarin collar · Short four-button chest placket, not a full button-through front · Wearer-left patch chest pocket · Full sleeves with buttoned cuffs and sleeve roll-tab/button detail · Curved hip-length hem · Fine visible woven texture · Size, fibre, weight, dimensions and personal fit unknown"
+  },
+  "ownership": {
+    "confirmed": true,
+    "evidence": "Owner explicitly identified this dark olive mandarin popover as owned on 24 December 2026."
+  },
+  "publicSafe": true,
+  "sessionId": "35878f05-4b2c-4ea9-9b25-2670919ad3b3",
+  "product": {
+    "path": "onboarding/requests/olive-green-mandarin-collar-shirt/product.png",
+    "sha256": "9af3cbd442d34374b7b92b1167d8008eaa418666e80aee7c179180c2e301c8f7",
+    "provenance": "Authorized generated garment-only photographic approximation, based on the owner's flat garment reference; local photographic collar-button correction, white-exterior alpha extraction and uniform whole-garment downsample. No person, private reference or original label is in this source."
+  },
+  "review": {
+    "reviewer": "GitHub Copilot (model identity not exposed to this worker)",
+    "reviewed": "2026-12-24",
+    "notes": "Actual product triple and native construction detail reviewed. All 15 exact olive colour previews reviewed against two NEW native popover photographs and their own top/bottom masks, including actual upright collar, short four-button placket, wearer-left pocket, cuffs and curved untucked hem. Every unmasked RGBA pixel and alpha are unchanged in each recolour. Plain straight denim geometry intentionally also represents cargo denim and carpenter jeans with explicit missing pocket/hammer-loop/panel/width limitations; exact garment boards remain authoritative. Pleated route retains open-hem jogger geometry and approximate long raised front folds. The rejected old-Henley composites are excluded. This request was rebound against an isolated f27881b83b4f9d6d91a78863b4b5a5aec881af3f checkout with the reviewed blue-grey carpenter package actually controller-integrated: 70 private-baseline inventory records and 15 eligible bottom partners. All 15 native preview PNGs, six photo/mask files, three product editions and fourteen previous bottom palettes/models/sizes match the independently reviewed packet exactly. Reddish-brown carpenter construction is now correctly relaxed/baggy, not narrow/regular; that silhouette explanation was explicitly re-reviewed at the retained considered 15/20. Blue-grey carpenter is genuinely integrated privately, with denim texture and relaxed/baggy straight legs: its stale pending language and cut description were explicitly re-reviewed. All rubric points and held/rank0 curation remain unchanged; new assessment versions/evidence record both corrections. Olive-carpenter detail only expands unrelated sweatshirt eligibility. Historical packet and rejected attempts remain preserved. Official recipe order, complete template metadata and all four output hashes already match the reviewed packet exactly; no hash rebinding was necessary. Explicit untucked and omitted tuck remain the same singleton identity. This is a private future-inventory rehearsal, not proof the separate blue Action or website has published. No personal stars, new dedicated editorials, unique-pose verification, human acceptance or application qualification are claimed.",
+    "outputs": {
+      "opaque": "4b5190dd6b82d27fbdc5837d0f97fa31fb6eacbf1dec5e4df28f913912026fe8",
+      "transparent": "8f7d54fb362053ee8f9b8b7df09272d785f9084b632ffeca3608cc29b8642ac1",
+      "outlined": "ab5309a083b4afa4a4e2d2b3bd9e3efa7ff091e751bfdb4059105c5b6082a2a8",
+      "templates": "e17dfe0c7d1b8bfa2af1f794ba23f6a52fde754e6768ec7d3cedc70a725dbb0f"
+    }
+  },
+  "compositions": {
+    "olive-green-mandarin-collar-shirt--blue-jeans": {
+      "recommendation": {
+        "title": "Dark olive, washed blue",
+        "mood": "everyday",
+        "reason": "Supported exact owner-authorized untucked pairing, held from automatic curated recommendation promotion: this new mandarin construction has no existing independent curated rank. A quiet everyday denim direction is credible, but the owner prefers black/earth/grey bottoms and the shirt's dark value gives less immediate upper emphasis than a light top would.",
+        "score": 0,
+        "status": "held",
+        "principle": "The almost-black muted olive and washed cool blue make a restrained warm-cool contrast; the actual blue is secondary in the owner's preferred palette, not forbidden.",
+        "focalPoint": "The very dark olive band collar and short four-button chest placket; no accessory or body is scored."
+      },
+      "assessment": {
+        "points": [
+          24,
+          17,
+          15,
+          11,
+          11
+        ],
+        "note": "Colour relationship (24/30): The almost-black muted olive and washed cool blue make a restrained warm-cool contrast; the actual blue is secondary in the owner's preferred palette, not forbidden. Value and focal hierarchy (17/20): The lighter washed legs separate clearly from the dark shirt; the short placket and band collar remain the upper detail, although the pale denim can pull attention downward. Silhouette and layering (15/20): An untucked curved hip hem over described straight jeans is relaxed and legible without adding a tuck or fictitious layer; exact hem-to-rise balance is unknown. Texture and detail integration (11/15): Fine woven top texture and washed denim offer different surfaces, while the single chest pocket avoids competing with invented lower pockets. Style coherence and character (11/15): A quiet everyday denim direction is credible, but the owner prefers black/earth/grey bottoms and the shirt's dark value gives less immediate upper emphasis than a light top would. Scores this exact owned single-top pairing from construction and approximate colour metadata, with bounded inspection of the supplied olive shirt references and generated product; not a worn outfit photograph. Untucked curved hip-length hem only, no extra layer. Size, fibre, weight, dimensions, personal fit and actual drape are unknown. No points for model, skin, shoes, backdrop, lighting, accessories or pose. Rubric points are not personal stars or recommendation rank.",
+        "version": "valet-fashion-2026-12-24-olive-mandarin-untucked",
+        "reviewed": "2026-12-24",
+        "reviewer": "GitHub Copilot (model identity not exposed to this worker)",
+        "evidence": "Scores this exact owned single-top pairing from construction and approximate colour metadata, with bounded inspection of the supplied olive shirt references and generated product; not a worn outfit photograph. Untucked curved hip-length hem only, no extra layer. Size, fibre, weight, dimensions, personal fit and actual drape are unknown. No points for model, skin, shoes, backdrop, lighting, accessories or pose. Rubric points are not personal stars or recommendation rank."
+      }
+    },
+    "olive-green-mandarin-collar-shirt--black-cargos": {
+      "recommendation": {
+        "title": "Olive after dusk",
+        "mood": "minimal",
+        "reason": "Supported exact owner-authorized untucked pairing, held from automatic curated recommendation promotion: this new mandarin construction has no existing independent curated rank. Restrained utility character fits the requested black-bottom direction; the reservation is dark-on-dark legibility, not a claim that neutral colours automatically work.",
+        "score": 0,
+        "status": "held",
+        "principle": "Black denim anchors the very dark desaturated olive without adding another chromatic accent; the green cast supplies the distinction rather than a strong hue contrast.",
+        "focalPoint": "The very dark olive band collar and short four-button chest placket; no accessory or body is scored."
+      },
+      "assessment": {
+        "points": [
+          26,
+          14,
+          16,
+          12,
+          13
+        ],
+        "note": "Colour relationship (26/30): Black denim anchors the very dark desaturated olive without adding another chromatic accent; the green cast supplies the distinction rather than a strong hue contrast. Value and focal hierarchy (14/20): Both garments are dark, so the collar, placket and denim creases must articulate the upper/lower boundary; this is intentionally quieter, not high-contrast. Silhouette and layering (16/20): The hip-length untucked shirt and straight cargo-denim legs create a coherent casual column; the hem should not be assumed to clear the actual thigh pockets. Texture and detail integration (12/15): A fine woven chest panel against denim utility pockets gives controlled texture/detail contrast, with possible competition between the shirt pocket and thigh patches. Style coherence and character (13/15): Restrained utility character fits the requested black-bottom direction; the reservation is dark-on-dark legibility, not a claim that neutral colours automatically work. Scores this exact owned single-top pairing from construction and approximate colour metadata, with bounded inspection of the supplied olive shirt references and generated product; not a worn outfit photograph. Untucked curved hip-length hem only, no extra layer. Size, fibre, weight, dimensions, personal fit and actual drape are unknown. No points for model, skin, shoes, backdrop, lighting, accessories or pose. Rubric points are not personal stars or recommendation rank.",
+        "version": "valet-fashion-2026-12-24-olive-mandarin-untucked",
+        "reviewed": "2026-12-24",
+        "reviewer": "GitHub Copilot (model identity not exposed to this worker)",
+        "evidence": "Scores this exact owned single-top pairing from construction and approximate colour metadata, with bounded inspection of the supplied olive shirt references and generated product; not a worn outfit photograph. Untucked curved hip-length hem only, no extra layer. Size, fibre, weight, dimensions, personal fit and actual drape are unknown. No points for model, skin, shoes, backdrop, lighting, accessories or pose. Rubric points are not personal stars or recommendation rank."
+      }
+    },
+    "olive-green-mandarin-collar-shirt--deep-charcoal-cargos": {
+      "recommendation": {
+        "title": "Smoked olive utility",
+        "mood": "everyday",
+        "reason": "Supported exact owner-authorized untucked pairing, held from automatic curated recommendation promotion: this new mandarin construction has no existing independent curated rank. The smoky low-key utility direction is readable, yet less decisive than a lighter grey or beige lower half in this contrast-and-character edit.",
+        "score": 0,
+        "status": "held",
+        "principle": "Very dark olive and slightly lighter charcoal denim form a muted grey-green relationship without a competing bright colour.",
+        "focalPoint": "The very dark olive band collar and short four-button chest placket; no accessory or body is scored."
+      },
+      "assessment": {
+        "points": [
+          25,
+          15,
+          16,
+          12,
+          12
+        ],
+        "note": "Colour relationship (25/30): Very dark olive and slightly lighter charcoal denim form a muted grey-green relationship without a competing bright colour. Value and focal hierarchy (15/20): The charcoal legs give a modest value step below the nearly black olive chest, but the two fields remain close enough that construction must carry the focus. Silhouette and layering (16/20): A curved untucked shirt hem above straight cargo-denim legs supports an easy utility silhouette; unknown lengths prevent a fit claim. Texture and detail integration (12/15): Fine shirt weave, a short placket and one chest pocket relate to the real denim thigh pockets without requiring extra invented accessories. Style coherence and character (12/15): The smoky low-key utility direction is readable, yet less decisive than a lighter grey or beige lower half in this contrast-and-character edit. Scores this exact owned single-top pairing from construction and approximate colour metadata, with bounded inspection of the supplied olive shirt references and generated product; not a worn outfit photograph. Untucked curved hip-length hem only, no extra layer. Size, fibre, weight, dimensions, personal fit and actual drape are unknown. No points for model, skin, shoes, backdrop, lighting, accessories or pose. Rubric points are not personal stars or recommendation rank.",
+        "version": "valet-fashion-2026-12-24-olive-mandarin-untucked",
+        "reviewed": "2026-12-24",
+        "reviewer": "GitHub Copilot (model identity not exposed to this worker)",
+        "evidence": "Scores this exact owned single-top pairing from construction and approximate colour metadata, with bounded inspection of the supplied olive shirt references and generated product; not a worn outfit photograph. Untucked curved hip-length hem only, no extra layer. Size, fibre, weight, dimensions, personal fit and actual drape are unknown. No points for model, skin, shoes, backdrop, lighting, accessories or pose. Rubric points are not personal stars or recommendation rank."
+      }
+    },
+    "olive-green-mandarin-collar-shirt--olive-cargos": {
+      "recommendation": {
+        "title": "Two depths of olive",
+        "mood": "everyday",
+        "reason": "Supported exact owner-authorized untucked pairing, held from automatic curated recommendation promotion: this new mandarin construction has no existing independent curated rank. Tonal utility has character within the owner's preferred olive direction; avoiding an exact uniform-like colour match is a reservation, not a mandate to buy anything.",
+        "score": 0,
+        "status": "held",
+        "principle": "The very dark shirt and lighter muted olive-green denim form an intentional tonal olive composition, with approximate dyes rather than an asserted exact match.",
+        "focalPoint": "The very dark olive band collar and short four-button chest placket; no accessory or body is scored."
+      },
+      "assessment": {
+        "points": [
+          26,
+          16,
+          16,
+          12,
+          12
+        ],
+        "note": "Colour relationship (26/30): The very dark shirt and lighter muted olive-green denim form an intentional tonal olive composition, with approximate dyes rather than an asserted exact match. Value and focal hierarchy (16/20): The lighter trouser value separates the legs from the dark chest; the tonal hue keeps the upright collar and short placket as quiet focal details. Silhouette and layering (16/20): The untucked curved hem and straight cargo-denim volume make a coherent workwear-adjacent outline; thigh pocket clearance remains unmeasured. Texture and detail integration (12/15): The dense fine weave and denim cargo pockets provide different surface scales, though matching olive fields can make their utility details feel repetitive. Style coherence and character (12/15): Tonal utility has character within the owner's preferred olive direction; avoiding an exact uniform-like colour match is a reservation, not a mandate to buy anything. Scores this exact owned single-top pairing from construction and approximate colour metadata, with bounded inspection of the supplied olive shirt references and generated product; not a worn outfit photograph. Untucked curved hip-length hem only, no extra layer. Size, fibre, weight, dimensions, personal fit and actual drape are unknown. No points for model, skin, shoes, backdrop, lighting, accessories or pose. Rubric points are not personal stars or recommendation rank.",
+        "version": "valet-fashion-2026-12-24-olive-mandarin-untucked",
+        "reviewed": "2026-12-24",
+        "reviewer": "GitHub Copilot (model identity not exposed to this worker)",
+        "evidence": "Scores this exact owned single-top pairing from construction and approximate colour metadata, with bounded inspection of the supplied olive shirt references and generated product; not a worn outfit photograph. Untucked curved hip-length hem only, no extra layer. Size, fibre, weight, dimensions, personal fit and actual drape are unknown. No points for model, skin, shoes, backdrop, lighting, accessories or pose. Rubric points are not personal stars or recommendation rank."
+      }
+    },
+    "olive-green-mandarin-collar-shirt--light-grey-jeans": {
+      "recommendation": {
+        "title": "Olive above silver denim",
+        "mood": "minimal",
+        "reason": "Supported exact owner-authorized untucked pairing, held from automatic curated recommendation promotion: this new mandarin construction has no existing independent curated rank. A sharp restrained casual direction feels intentional with the owner's grey preference; it remains a denim outfit, not an asserted tailored or formal fit.",
+        "score": 0,
+        "status": "held",
+        "principle": "Pale neutral-grey denim lets the near-black muted olive register as the sole chromatic area without introducing another warm hue.",
+        "focalPoint": "The very dark olive band collar and short four-button chest placket; no accessory or body is scored."
+      },
+      "assessment": {
+        "points": [
+          27,
+          18,
+          16,
+          12,
+          13
+        ],
+        "note": "Colour relationship (27/30): Pale neutral-grey denim lets the near-black muted olive register as the sole chromatic area without introducing another warm hue. Value and focal hierarchy (18/20): The light legs give a clear boundary under the dark curved hem; the top remains visually grounded, although the lower half carries the brighter field. Silhouette and layering (16/20): A hip-length standalone shirt over plain straight denim is clean and unlayered; exact garment lengths and personal proportions are not known. Texture and detail integration (12/15): Fine woven shirt texture, short button placket and chest pocket have room beside plain denim, rather than a second set of utility patches. Style coherence and character (13/15): A sharp restrained casual direction feels intentional with the owner's grey preference; it remains a denim outfit, not an asserted tailored or formal fit. Scores this exact owned single-top pairing from construction and approximate colour metadata, with bounded inspection of the supplied olive shirt references and generated product; not a worn outfit photograph. Untucked curved hip-length hem only, no extra layer. Size, fibre, weight, dimensions, personal fit and actual drape are unknown. No points for model, skin, shoes, backdrop, lighting, accessories or pose. Rubric points are not personal stars or recommendation rank.",
+        "version": "valet-fashion-2026-12-24-olive-mandarin-untucked",
+        "reviewed": "2026-12-24",
+        "reviewer": "GitHub Copilot (model identity not exposed to this worker)",
+        "evidence": "Scores this exact owned single-top pairing from construction and approximate colour metadata, with bounded inspection of the supplied olive shirt references and generated product; not a worn outfit photograph. Untucked curved hip-length hem only, no extra layer. Size, fibre, weight, dimensions, personal fit and actual drape are unknown. No points for model, skin, shoes, backdrop, lighting, accessories or pose. Rubric points are not personal stars or recommendation rank."
+      }
+    },
+    "olive-green-mandarin-collar-shirt--reddish-brown-carpenter-jeans": {
+      "recommendation": {
+        "title": "Olive and red-earth workwear",
+        "mood": "statement",
+        "reason": "Supported exact owner-authorized untucked pairing, held from automatic curated recommendation promotion: this new mandarin construction has no existing independent curated rank. Earthy workwear character is strong and matches the owner's brown-reddish preference; unknown drape and the lower utility cluster temper the judgment.",
+        "score": 0,
+        "status": "held",
+        "principle": "Muted reddish-brown washed denim supplies a warm earthy counterpoint to very dark olive; their low saturation keeps the red-green tension controlled, not a complementary-colour slogan.",
+        "focalPoint": "The very dark olive band collar and short four-button chest placket; no accessory or body is scored."
+      },
+      "assessment": {
+        "points": [
+          27,
+          17,
+          15,
+          12,
+          13
+        ],
+        "note": "Colour relationship (27/30): Muted reddish-brown washed denim supplies a warm earthy counterpoint to very dark olive; their low saturation keeps the red-green tension controlled, not a complementary-colour slogan. Value and focal hierarchy (17/20): The lighter reddish lower field distinguishes itself below the dark chest, while collar and placket concentrate the upper detail. Silhouette and layering (15/20): Owner-corrected relaxed/baggy straight carpenter legs, narrower than wide olive but not narrow or regular, give the curved untucked hip hem a relaxed lower counterweight; the absent waist break can become a broad column, and actual hem-to-rise balance and hammer-loop clearance remain unknown. Texture and detail integration (12/15): Fine shirt weave and one patch pocket relate to real large front patch pockets, tool pockets and wearer-left hammer loop; those several details can compete across the hem. Style coherence and character (13/15): Earthy workwear character is strong and matches the owner's brown-reddish preference; unknown drape and the lower utility cluster temper the judgment. Scores this exact owned single-top pairing from construction and approximate colour metadata, with bounded inspection of the supplied olive shirt references and generated product; not a worn outfit photograph. Untucked curved hip-length hem only, no extra layer. Size, fibre, weight, dimensions, personal fit and actual drape are unknown. No points for model, skin, shoes, backdrop, lighting, accessories or pose. Rubric points are not personal stars or recommendation rank.",
+        "version": "valet-fashion-2026-12-24-olive-mandarin-carpenter-fact-rebind",
+        "reviewed": "2026-12-24",
+        "reviewer": "GitHub Copilot (model identity not exposed to this worker)",
+        "evidence": "Scores this exact owned single-top pairing from construction and approximate colour metadata, with bounded inspection of the supplied olive shirt references and generated product; not a worn outfit photograph. Untucked curved hip-length hem only, no extra layer. Size, fibre, weight, dimensions, personal fit and actual drape are unknown. No points for model, skin, shoes, backdrop, lighting, accessories or pose. Rubric points are not personal stars or recommendation rank. Final-source re-review uses the owner-corrected relaxed/baggy reddish-brown carpenter descriptor from the f278 private future-inventory source. The plain-denim template does not reproduce those actual pockets or volume; no personal fit is inferred."
+      }
+    },
+    "olive-green-mandarin-collar-shirt--olive-green-carpenter-jeans": {
+      "recommendation": {
+        "title": "Deep olive workshop",
+        "mood": "minimal",
+        "reason": "Supported exact owner-authorized untucked pairing, held from automatic curated recommendation promotion: this new mandarin construction has no existing independent curated rank. A deliberate dark workshop direction is available, but this exact near-tonal pairing is less resolved than black/grey separation and is not promoted by its rubric score.",
+        "score": 0,
+        "status": "held",
+        "principle": "The dark muted olive shirt and dark olive carpenter denim create a plausible tonal palette, but their close hues give little independent colour hierarchy.",
+        "focalPoint": "The very dark olive band collar and short four-button chest placket; no accessory or body is scored."
+      },
+      "assessment": {
+        "points": [
+          24,
+          13,
+          15,
+          12,
+          12
+        ],
+        "note": "Colour relationship (24/30): The dark muted olive shirt and dark olive carpenter denim create a plausible tonal palette, but their close hues give little independent colour hierarchy. Value and focal hierarchy (13/20): Both fields sit low in value, so the collar, short placket and trouser panel seams must provide definition; the result risks merging into one dark column. Silhouette and layering (15/20): The wider straight legs and broad hems have enough relaxed structure for the untucked shirt, while the unknown hip length could obscure some upper construction. Texture and detail integration (12/15): Fine shirt weave contrasts with actual long front panels, horizontal thigh/knee seams, tool pockets and hammer loop; detail accumulation needs restraint. Style coherence and character (12/15): A deliberate dark workshop direction is available, but this exact near-tonal pairing is less resolved than black/grey separation and is not promoted by its rubric score. Scores this exact owned single-top pairing from construction and approximate colour metadata, with bounded inspection of the supplied olive shirt references and generated product; not a worn outfit photograph. Untucked curved hip-length hem only, no extra layer. Size, fibre, weight, dimensions, personal fit and actual drape are unknown. No points for model, skin, shoes, backdrop, lighting, accessories or pose. Rubric points are not personal stars or recommendation rank.",
+        "version": "valet-fashion-2026-12-24-olive-mandarin-untucked",
+        "reviewed": "2026-12-24",
+        "reviewer": "GitHub Copilot (model identity not exposed to this worker)",
+        "evidence": "Scores this exact owned single-top pairing from construction and approximate colour metadata, with bounded inspection of the supplied olive shirt references and generated product; not a worn outfit photograph. Untucked curved hip-length hem only, no extra layer. Size, fibre, weight, dimensions, personal fit and actual drape are unknown. No points for model, skin, shoes, backdrop, lighting, accessories or pose. Rubric points are not personal stars or recommendation rank."
+      }
+    },
+    "olive-green-mandarin-collar-shirt--beige-pleated-joggers": {
+      "recommendation": {
+        "title": "Olive above warm stone",
+        "mood": "everyday",
+        "reason": "Supported exact owner-authorized untucked pairing, held from automatic curated recommendation promotion: this new mandarin construction has no existing independent curated rank. The restrained earthy casual character is particularly convincing here; the tradeoff is that substantial lower volume may require actual proportion review.",
+        "score": 0,
+        "status": "held",
+        "principle": "Warm pale beige supports very dark muted olive in a restrained earth palette; beige is a preferred direction without being awarded points merely for neutrality.",
+        "focalPoint": "The very dark olive band collar and short four-button chest placket; no accessory or body is scored."
+      },
+      "assessment": {
+        "points": [
+          28,
+          18,
+          17,
+          12,
+          14
+        ],
+        "note": "Colour relationship (28/30): Warm pale beige supports very dark muted olive in a restrained earth palette; beige is a preferred direction without being awarded points merely for neutrality. Value and focal hierarchy (18/20): A strong but soft dark-to-light boundary defines the curved hem, and the short placket gives the upper field a focal detail despite brighter lower legs. Silhouette and layering (17/20): The untucked hip hem and relaxed straight/wide open-hem joggers share a casual ease; these are drawstring joggers, not tailored pleated trousers. Texture and detail integration (12/15): Fine woven top detail sits comfortably beside the permanently sewn raised front folds; unknown fibre and weight prevent an assumed crisp formal drape. Style coherence and character (14/15): The restrained earthy casual character is particularly convincing here; the tradeoff is that substantial lower volume may require actual proportion review. Scores this exact owned single-top pairing from construction and approximate colour metadata, with bounded inspection of the supplied olive shirt references and generated product; not a worn outfit photograph. Untucked curved hip-length hem only, no extra layer. Size, fibre, weight, dimensions, personal fit and actual drape are unknown. No points for model, skin, shoes, backdrop, lighting, accessories or pose. Rubric points are not personal stars or recommendation rank.",
+        "version": "valet-fashion-2026-12-24-olive-mandarin-untucked",
+        "reviewed": "2026-12-24",
+        "reviewer": "GitHub Copilot (model identity not exposed to this worker)",
+        "evidence": "Scores this exact owned single-top pairing from construction and approximate colour metadata, with bounded inspection of the supplied olive shirt references and generated product; not a worn outfit photograph. Untucked curved hip-length hem only, no extra layer. Size, fibre, weight, dimensions, personal fit and actual drape are unknown. No points for model, skin, shoes, backdrop, lighting, accessories or pose. Rubric points are not personal stars or recommendation rank."
+      }
+    },
+    "olive-green-mandarin-collar-shirt--black-pleated-joggers": {
+      "recommendation": {
+        "title": "Dark olive, quiet folds",
+        "mood": "minimal",
+        "reason": "Supported exact owner-authorized untucked pairing, held from automatic curated recommendation promotion: this new mandarin construction has no existing independent curated rank. A composed dark casual direction follows the owner's black preference; its strength depends on visible construction rather than dramatic value contrast.",
+        "score": 0,
+        "status": "held",
+        "principle": "Black provides a quiet supporting field for the shirt's subtle olive cast; no imaginary accent colour is needed.",
+        "focalPoint": "The very dark olive band collar and short four-button chest placket; no accessory or body is scored."
+      },
+      "assessment": {
+        "points": [
+          27,
+          14,
+          17,
+          12,
+          13
+        ],
+        "note": "Colour relationship (27/30): Black provides a quiet supporting field for the shirt's subtle olive cast; no imaginary accent colour is needed. Value and focal hierarchy (14/20): Near-black values reduce separation, so the upright collar, short placket, curved hem and long raised leg folds must articulate the composition. Silhouette and layering (17/20): A relaxed untucked shirt with wide/straight open-hem joggers is coherent as casual clothing; no ankle gathers, formal tailoring or assured personal fit are inferred. Texture and detail integration (12/15): Fine top weave and a chest pocket contrast with the joggers' long sewn raised pintucks without competing cargo pockets. Style coherence and character (13/15): A composed dark casual direction follows the owner's black preference; its strength depends on visible construction rather than dramatic value contrast. Scores this exact owned single-top pairing from construction and approximate colour metadata, with bounded inspection of the supplied olive shirt references and generated product; not a worn outfit photograph. Untucked curved hip-length hem only, no extra layer. Size, fibre, weight, dimensions, personal fit and actual drape are unknown. No points for model, skin, shoes, backdrop, lighting, accessories or pose. Rubric points are not personal stars or recommendation rank.",
+        "version": "valet-fashion-2026-12-24-olive-mandarin-untucked",
+        "reviewed": "2026-12-24",
+        "reviewer": "GitHub Copilot (model identity not exposed to this worker)",
+        "evidence": "Scores this exact owned single-top pairing from construction and approximate colour metadata, with bounded inspection of the supplied olive shirt references and generated product; not a worn outfit photograph. Untucked curved hip-length hem only, no extra layer. Size, fibre, weight, dimensions, personal fit and actual drape are unknown. No points for model, skin, shoes, backdrop, lighting, accessories or pose. Rubric points are not personal stars or recommendation rank."
+      }
+    },
+    "olive-green-mandarin-collar-shirt--navy-blue-pleated-joggers": {
+      "recommendation": {
+        "title": "Midnight olive and navy",
+        "mood": "minimal",
+        "reason": "Supported exact owner-authorized untucked pairing, held from automatic curated recommendation promotion: this new mandarin construction has no existing independent curated rank. A quiet evening-casual direction is workable, but navy is secondary to the owner's black/earth/grey preference and has less hierarchy than the clearer lighter choices.",
+        "score": 0,
+        "status": "held",
+        "principle": "Very dark olive and ink navy are a muted near-neighbour dark palette; their warm-green/cool-blue distinction is subtle rather than an accent relationship.",
+        "focalPoint": "The very dark olive band collar and short four-button chest placket; no accessory or body is scored."
+      },
+      "assessment": {
+        "points": [
+          24,
+          13,
+          17,
+          11,
+          11
+        ],
+        "note": "Colour relationship (24/30): Very dark olive and ink navy are a muted near-neighbour dark palette; their warm-green/cool-blue distinction is subtle rather than an accent relationship. Value and focal hierarchy (13/20): The similarly deep values can erase the top-to-bottom break, leaving collar, hem and long folds to prevent a flat dark mass. Silhouette and layering (17/20): The relaxed open-hem jogger volume suits a standalone untucked shirt, although actual shirt length and trouser rise remain unmeasured. Texture and detail integration (11/15): The fine weave and long raised pintucks offer some surface distinction; dark exposure may hide both, and their fibre/weight is not known. Style coherence and character (11/15): A quiet evening-casual direction is workable, but navy is secondary to the owner's black/earth/grey preference and has less hierarchy than the clearer lighter choices. Scores this exact owned single-top pairing from construction and approximate colour metadata, with bounded inspection of the supplied olive shirt references and generated product; not a worn outfit photograph. Untucked curved hip-length hem only, no extra layer. Size, fibre, weight, dimensions, personal fit and actual drape are unknown. No points for model, skin, shoes, backdrop, lighting, accessories or pose. Rubric points are not personal stars or recommendation rank.",
+        "version": "valet-fashion-2026-12-24-olive-mandarin-untucked",
+        "reviewed": "2026-12-24",
+        "reviewer": "GitHub Copilot (model identity not exposed to this worker)",
+        "evidence": "Scores this exact owned single-top pairing from construction and approximate colour metadata, with bounded inspection of the supplied olive shirt references and generated product; not a worn outfit photograph. Untucked curved hip-length hem only, no extra layer. Size, fibre, weight, dimensions, personal fit and actual drape are unknown. No points for model, skin, shoes, backdrop, lighting, accessories or pose. Rubric points are not personal stars or recommendation rank."
+      }
+    },
+    "olive-green-mandarin-collar-shirt--olive-green-pleated-joggers": {
+      "recommendation": {
+        "title": "Olive fold study",
+        "mood": "minimal",
+        "reason": "Supported exact owner-authorized untucked pairing, held from automatic curated recommendation promotion: this new mandarin construction has no existing independent curated rank. Tonal green has restrained character within a preferred family, but the near-uniform depth is a real reservation rather than automatic approval of monochrome.",
+        "score": 0,
+        "status": "held",
+        "principle": "Very dark muted olive above dark olive-green joggers is intentionally tonal; approximate swatches do not establish matching dyes.",
+        "focalPoint": "The very dark olive band collar and short four-button chest placket; no accessory or body is scored."
+      },
+      "assessment": {
+        "points": [
+          24,
+          12,
+          17,
+          12,
+          12
+        ],
+        "note": "Colour relationship (24/30): Very dark muted olive above dark olive-green joggers is intentionally tonal; approximate swatches do not establish matching dyes. Value and focal hierarchy (12/20): The closest dark green values in this set give a weak upper/lower boundary, so the curved hem and long raised folds must supply most of the structure. Silhouette and layering (17/20): Relaxed straight/wide open hems and the standalone untucked shirt share casual volume; no tucked waistband or extra layer is introduced. Texture and detail integration (12/15): Fine shirt weave, a short placket and chest pocket offset the joggers' sewn front folds, though tonal fabric may conceal the separation. Style coherence and character (12/15): Tonal green has restrained character within a preferred family, but the near-uniform depth is a real reservation rather than automatic approval of monochrome. Scores this exact owned single-top pairing from construction and approximate colour metadata, with bounded inspection of the supplied olive shirt references and generated product; not a worn outfit photograph. Untucked curved hip-length hem only, no extra layer. Size, fibre, weight, dimensions, personal fit and actual drape are unknown. No points for model, skin, shoes, backdrop, lighting, accessories or pose. Rubric points are not personal stars or recommendation rank.",
+        "version": "valet-fashion-2026-12-24-olive-mandarin-untucked",
+        "reviewed": "2026-12-24",
+        "reviewer": "GitHub Copilot (model identity not exposed to this worker)",
+        "evidence": "Scores this exact owned single-top pairing from construction and approximate colour metadata, with bounded inspection of the supplied olive shirt references and generated product; not a worn outfit photograph. Untucked curved hip-length hem only, no extra layer. Size, fibre, weight, dimensions, personal fit and actual drape are unknown. No points for model, skin, shoes, backdrop, lighting, accessories or pose. Rubric points are not personal stars or recommendation rank."
+      }
+    },
+    "olive-green-mandarin-collar-shirt--brown-pleated-joggers": {
+      "recommendation": {
+        "title": "Olive with tobacco folds",
+        "mood": "everyday",
+        "reason": "Supported exact owner-authorized untucked pairing, held from automatic curated recommendation promotion: this new mandarin construction has no existing independent curated rank. Earth-toned casual character is strong and respects the owner's brown preference; it is not evidence that these joggers behave like tailored trousers.",
+        "score": 0,
+        "status": "held",
+        "principle": "Muted warm brown provides an earthy counterpoint to the almost-black olive; neither garment needs to become a saturated accent.",
+        "focalPoint": "The very dark olive band collar and short four-button chest placket; no accessory or body is scored."
+      },
+      "assessment": {
+        "points": [
+          28,
+          17,
+          17,
+          12,
+          13
+        ],
+        "note": "Colour relationship (28/30): Muted warm brown provides an earthy counterpoint to the almost-black olive; neither garment needs to become a saturated accent. Value and focal hierarchy (17/20): The lighter brown legs distinguish the curved dark shirt hem and keep the short placket as an upper detail instead of merging both garments. Silhouette and layering (17/20): The hip-length untucked shirt and relaxed open-hem joggers support a coherent easy silhouette; the waistband remains casual drawstring construction. Texture and detail integration (12/15): Fine top weave and a single pocket work with the long sewn raised folds; exact cloth weight and actual fold depth remain unknown. Style coherence and character (13/15): Earth-toned casual character is strong and respects the owner's brown preference; it is not evidence that these joggers behave like tailored trousers. Scores this exact owned single-top pairing from construction and approximate colour metadata, with bounded inspection of the supplied olive shirt references and generated product; not a worn outfit photograph. Untucked curved hip-length hem only, no extra layer. Size, fibre, weight, dimensions, personal fit and actual drape are unknown. No points for model, skin, shoes, backdrop, lighting, accessories or pose. Rubric points are not personal stars or recommendation rank.",
+        "version": "valet-fashion-2026-12-24-olive-mandarin-untucked",
+        "reviewed": "2026-12-24",
+        "reviewer": "GitHub Copilot (model identity not exposed to this worker)",
+        "evidence": "Scores this exact owned single-top pairing from construction and approximate colour metadata, with bounded inspection of the supplied olive shirt references and generated product; not a worn outfit photograph. Untucked curved hip-length hem only, no extra layer. Size, fibre, weight, dimensions, personal fit and actual drape are unknown. No points for model, skin, shoes, backdrop, lighting, accessories or pose. Rubric points are not personal stars or recommendation rank."
+      }
+    },
+    "olive-green-mandarin-collar-shirt--grey-pleated-joggers": {
+      "recommendation": {
+        "title": "Olive and grey fold",
+        "mood": "minimal",
+        "reason": "Supported exact owner-authorized untucked pairing, held from automatic curated recommendation promotion: this new mandarin construction has no existing independent curated rank. The clean grey-and-olive casual direction is convincing; uncertain grey reference colour and actual drape limit the precision of the judgment.",
+        "score": 0,
+        "status": "held",
+        "principle": "Mid-light neutral grey frames the muted olive without adding an unrelated hue, leaving a controlled grey-green palette.",
+        "focalPoint": "The very dark olive band collar and short four-button chest placket; no accessory or body is scored."
+      },
+      "assessment": {
+        "points": [
+          27,
+          18,
+          17,
+          12,
+          13
+        ],
+        "note": "Colour relationship (27/30): Mid-light neutral grey frames the muted olive without adding an unrelated hue, leaving a controlled grey-green palette. Value and focal hierarchy (18/20): The lighter grey lower field clearly separates from the dark chest and curved hem; brighter legs can share attention with the collar/placket. Silhouette and layering (17/20): A relaxed untucked top with straight/wide open-hem joggers has a readable casual balance without an invented tuck. Texture and detail integration (12/15): Fine weave contrasts with the long raised front folds, but this grey garment's colour is already documented as approximate without its own supplied reference photograph. Style coherence and character (13/15): The clean grey-and-olive casual direction is convincing; uncertain grey reference colour and actual drape limit the precision of the judgment. Scores this exact owned single-top pairing from construction and approximate colour metadata, with bounded inspection of the supplied olive shirt references and generated product; not a worn outfit photograph. Untucked curved hip-length hem only, no extra layer. Size, fibre, weight, dimensions, personal fit and actual drape are unknown. No points for model, skin, shoes, backdrop, lighting, accessories or pose. Rubric points are not personal stars or recommendation rank.",
+        "version": "valet-fashion-2026-12-24-olive-mandarin-untucked",
+        "reviewed": "2026-12-24",
+        "reviewer": "GitHub Copilot (model identity not exposed to this worker)",
+        "evidence": "Scores this exact owned single-top pairing from construction and approximate colour metadata, with bounded inspection of the supplied olive shirt references and generated product; not a worn outfit photograph. Untucked curved hip-length hem only, no extra layer. Size, fibre, weight, dimensions, personal fit and actual drape are unknown. No points for model, skin, shoes, backdrop, lighting, accessories or pose. Rubric points are not personal stars or recommendation rank."
+      }
+    },
+    "olive-green-mandarin-collar-shirt--indigo-cargo-jeans": {
+      "recommendation": {
+        "title": "Olive over indigo utility",
+        "mood": "everyday",
+        "reason": "Supported exact owner-authorized untucked pairing, held from automatic curated recommendation promotion: this new mandarin construction has no existing independent curated rank. A sober utility direction is coherent, but dense lower pocket/stitch detail and the dark palette make it less immediately focused than beige or plain grey.",
+        "score": 0,
+        "status": "held",
+        "principle": "Near-black muted olive and dark indigo denim form a restrained cool-earth palette; dark blue is an allowed secondary choice, not a rejected category.",
+        "focalPoint": "The very dark olive band collar and short four-button chest placket; no accessory or body is scored."
+      },
+      "assessment": {
+        "points": [
+          24,
+          13,
+          16,
+          12,
+          12
+        ],
+        "note": "Colour relationship (24/30): Near-black muted olive and dark indigo denim form a restrained cool-earth palette; dark blue is an allowed secondary choice, not a rejected category. Value and focal hierarchy (13/20): Close dark values limit separation, while gold-brown contrast stitching can articulate the jeans and compete with the top's quieter placket. Silhouette and layering (16/20): The relaxed wide straight cargo-denim legs can carry a curved untucked hip hem; open uncuffed hems must not be mistaken for gathered joggers. Texture and detail integration (12/15): Fine shirt weave and one chest pocket relate to the actual front patch hip pockets and one buttoned envelope-flap pocket per outer thigh; no stacked cargo pockets are invented. Style coherence and character (12/15): A sober utility direction is coherent, but dense lower pocket/stitch detail and the dark palette make it less immediately focused than beige or plain grey. Scores this exact owned single-top pairing from construction and approximate colour metadata, with bounded inspection of the supplied olive shirt references and generated product; not a worn outfit photograph. Untucked curved hip-length hem only, no extra layer. Size, fibre, weight, dimensions, personal fit and actual drape are unknown. No points for model, skin, shoes, backdrop, lighting, accessories or pose. Rubric points are not personal stars or recommendation rank.",
+        "version": "valet-fashion-2026-12-24-olive-mandarin-untucked",
+        "reviewed": "2026-12-24",
+        "reviewer": "GitHub Copilot (model identity not exposed to this worker)",
+        "evidence": "Scores this exact owned single-top pairing from construction and approximate colour metadata, with bounded inspection of the supplied olive shirt references and generated product; not a worn outfit photograph. Untucked curved hip-length hem only, no extra layer. Size, fibre, weight, dimensions, personal fit and actual drape are unknown. No points for model, skin, shoes, backdrop, lighting, accessories or pose. Rubric points are not personal stars or recommendation rank."
+      }
+    },
+    "olive-green-mandarin-collar-shirt--blue-grey-carpenter-jeans": {
+      "recommendation": {
+        "title": "Olive over blue-grey tools",
+        "mood": "everyday",
+        "reason": "Supported exact owner-authorized untucked pairing, held from automatic curated recommendation promotion: this new mandarin construction has no existing independent curated rank. A restrained workshop direction fits the owner's grey preference; tool-pocket detail can compete across the shirt hem, and the actual proportions remain unverified.",
+        "score": 0,
+        "status": "held",
+        "principle": "The owner's muted blue-grey denim, family grey at approximate #515b62, gives a cool restrained counterpoint to very dark olive without becoming vivid blue.",
+        "focalPoint": "The very dark olive band collar and short four-button chest placket; no accessory or body is scored."
+      },
+      "assessment": {
+        "points": [
+          26,
+          16,
+          16,
+          12,
+          13
+        ],
+        "note": "Colour relationship (26/30): The owner's muted blue-grey denim, family grey at approximate #515b62, gives a cool restrained counterpoint to very dark olive without becoming vivid blue. Value and focal hierarchy (16/20): Its mid-dark blue-grey value provides some lower separation, though it remains a quieter boundary than pale grey or beige. Silhouette and layering (16/20): The source-confirmed relaxed/baggy straight carpenter construction is compatible with a hip-length untucked shirt; it is narrower than wide olive, not a narrow or regular cut, and exact leg volume and rise remain unmeasured. Texture and detail integration (12/15): Fine shirt weave and chest pocket relate to documented tool-pocket and hammer-loop denim details without assuming identical geometry to another carpenter colour. Style coherence and character (13/15): A restrained workshop direction fits the owner's grey preference; tool-pocket detail can compete across the shirt hem, and the actual proportions remain unverified. Scores this exact owned single-top pairing from construction and approximate colour metadata, with bounded inspection of the supplied olive shirt references and generated product; not a worn outfit photograph. Untucked curved hip-length hem only, no extra layer. Size, fibre, weight, dimensions, personal fit and actual drape are unknown. No points for model, skin, shoes, backdrop, lighting, accessories or pose. Rubric points are not personal stars or recommendation rank.",
+        "version": "valet-fashion-2026-12-24-olive-mandarin-carpenter-fact-rebind",
+        "reviewed": "2026-12-24",
+        "reviewer": "GitHub Copilot (model identity not exposed to this worker)",
+        "evidence": "Scores this exact owned single-top pairing from construction and approximate colour metadata, with bounded inspection of the supplied olive shirt references and generated product; not a worn outfit photograph. Untucked curved hip-length hem only, no extra layer. Size, fibre, weight, dimensions, personal fit and actual drape are unknown. No points for model, skin, shoes, backdrop, lighting, accessories or pose. Rubric points are not personal stars or recommendation rank. Final-source re-review uses the actual private f278 plus controller-integrated blue-grey carpenter record, including denim texture and relaxed/baggy straight construction. This establishes private future-inventory availability, not public Action publication. Plain-denim preview geometry remains approximate."
+      }
+    }
+  }
+}

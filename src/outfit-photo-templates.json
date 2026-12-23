@@ -899,5 +899,220 @@
       "bottom": "editorial/templates/mandarin/mandarin-popover-pleated-bottom.png"
     },
     "limits": "New reusable fictional adult Indian male mandarin-popover style photograph, not a dedicated exact-outfit editorial, actual owned-garment photo, personal likeness or fit prediction. Upright band collar, chest-only four-button placket, wearer-left chest patch pocket, buttoned cuffs and curved untucked hem are photographed construction; colour/weave/cut remain approximate. Garment-only masked recolouring preserves every unmasked RGBA pixel. Reused style pose is intentional; pose-uniqueness checks are owner-paused. Relaxed straight/wide open-hem jogger geometry and approximate long raised front pintuck folds are retained; waistband/drawstring, exact fold depth, cloth weight and drape remain approximate. Bottle/store are illustrative props, not inventory."
+  },
+  "colored-shirts-popover-untucked-jeans": {
+    "family": "colored-shirts-popover-untucked-jeans",
+    "photo": "editorial/templates/colored-shirts/popover-untucked.webp",
+    "sha256": "583cd92db102a9a18c5c3682a9473ffbf19f1cac088484056e55fe9c4cbd526c",
+    "masks": {
+      "bottom": "editorial/templates/colored-shirts/popover-untucked-bottom.png"
+    },
+    "limits": "Construction-specific spread-collar three-button short-placket popover base; pointed reinforcement below single wearer-left pocket, uninterrupted lower front. Separate actual tucked and untucked photographs. Deep-black shirt retained unchanged. Bottom-only mask retains original neutral straight-denim pockets, seams and volume, not exact selected cargo/carpenter geometry. Generated fictional adult Indian male style template, not actual owner or dedicated exact-outfit editorial; no pose-uniqueness checks."
+  },
+  "colored-shirts-popover-tucked-jeans": {
+    "family": "colored-shirts-popover-tucked-jeans",
+    "photo": "editorial/templates/colored-shirts/popover-tucked.webp",
+    "sha256": "d3b7c4f9832f8b60ed53128bf5a0175f87ce68456a0448a5d213af9e20c48cd9",
+    "masks": {
+      "bottom": "editorial/templates/colored-shirts/popover-tucked-bottom.png"
+    },
+    "limits": "Construction-specific spread-collar three-button short-placket popover base; pointed reinforcement below single wearer-left pocket, uninterrupted lower front. Separate actual tucked and untucked photographs. Deep-black shirt retained unchanged. Bottom-only mask retains original neutral straight-denim pockets, seams and volume, not exact selected cargo/carpenter geometry. Generated fictional adult Indian male style template, not actual owner or dedicated exact-outfit editorial; no pose-uniqueness checks."
+  },
+  "mandarin-short-slub-popover-jeans": {
+    "family": "mandarin-short-slub-popover-jeans",
+    "photo": "editorial/templates/mandarin/mandarin-short-slub-popover-jeans.webp",
+    "sha256": "5754e9bb4746487619f77489be2a09c5b907712a911286b7f556422dfb902c81",
+    "masks": {
+      "bottom": "editorial/templates/mandarin/mandarin-short-slub-popover-jeans-bottom.png"
+    },
+    "colourScale": 0.95,
+    "limits": "New reusable fictional adult Indian male style photograph for the light-brown ivory-slub very-short-placket band-collar popover. The top is intentionally UNMASKED: its ivory streaks, upper-chest closure, wearer-left pocket, cuffs and curved high-low hem retain their photographic pixels. Only selected trousers are masked/recoloured; all other RGBA pixels remain unchanged. Colour, thread scale, dimensions, fit and drape are approximate. Not a dedicated exact-outfit editorial, actual garment photograph, actual wear or personal likeness. No pose uniqueness check. Plain straight denim retains its original pockets, wash and leg width for selected cargo/carpenter jeans."
+  },
+  "mandarin-short-slub-popover-pleated": {
+    "family": "mandarin-short-slub-popover-pleated",
+    "photo": "editorial/templates/mandarin/mandarin-short-slub-popover-pleated.webp",
+    "sha256": "8c470eb25513fa496351b15dc6831b21c81d3d0268e04087c133da4a68e71095",
+    "masks": {
+      "bottom": "editorial/templates/mandarin/mandarin-short-slub-popover-pleated-bottom.png"
+    },
+    "colourScale": 0.95,
+    "limits": "New reusable fictional adult Indian male style photograph for the light-brown ivory-slub very-short-placket band-collar popover. The top is intentionally UNMASKED: its ivory streaks, upper-chest closure, wearer-left pocket, cuffs and curved high-low hem retain their photographic pixels. Only selected trousers are masked/recoloured; all other RGBA pixels remain unchanged. Colour, thread scale, dimensions, fit and drape are approximate. Not a dedicated exact-outfit editorial, actual garment photograph, actual wear or personal likeness. No pose uniqueness check. Pleat depth, jogger construction and taper remain the photographed approximation; no visible drawstring."
+  },
+  "mandarin-grouped-stripe-button-through-jeans": {
+    "family": "mandarin-grouped-stripe-button-through",
+    "photo": "editorial/templates/mandarin/mandarin-grouped-stripe-button-through-jeans.webp",
+    "sha256": "4360d12fbeaac8fbc9289cdef27e1cd2793bf99c8633765d0af32f5511b77722",
+    "masks": {
+      "top": "editorial/templates/mandarin/mandarin-button-through-jeans-top.png",
+      "bottom": "editorial/templates/mandarin/mandarin-button-through-jeans-bottom.png"
+    },
+    "preserveTopPattern": true,
+    "limits": "Reviewed public-safe navy product raster fabric transferred only within the native button-through shirt mask. Grouped narrow blue stripes and woven shading are retained unchanged by runtime and Actions preparation, not flattened into a solid recolour. Native band collar, full shirt-length buttons, single patch chest pocket, cuff and untucked hem remain photographic construction. Stripe spacing, direction at seams, embroidery, weave, dimensions and personal fit are approximations, not an actual owned-garment photograph. Only trousers are recoloured. New reusable fictional adult Indian male style photograph; actual band collar, full button front, one wearer-left patch pocket, buttoned cuffs and untucked curved hem are native photographic construction, not a crew-mask donor. Photographic cloth, colour, body and fit remain approximate; not an actual garment photograph, actual wear or a dedicated exact-outfit editorial. Simple straight five-pocket denim geometry is retained for all denim, cargo-denim and carpenter choices. It does not reconstruct cargo/tool/patch pockets, hammer loops, panel seams, exact width or the owner's actual trouser cut. Only actual shirt and trouser masks are recoloured; face, skin, hands, shoes and background remain unchanged. Reused style pose is intentional; pose-uniqueness verification remains owner-paused."
+  },
+  "mandarin-grouped-stripe-button-through-pleated": {
+    "family": "mandarin-grouped-stripe-button-through",
+    "photo": "editorial/templates/mandarin/mandarin-grouped-stripe-button-through-pleated.webp",
+    "sha256": "bdde70a9213f7f125c8c94c0f3c8560ed70fb98a9fe184015e4d859042704aad",
+    "masks": {
+      "top": "editorial/templates/mandarin/mandarin-button-through-pleated-top.png",
+      "bottom": "editorial/templates/mandarin/mandarin-button-through-pleated-bottom.png"
+    },
+    "preserveTopPattern": true,
+    "limits": "Reviewed public-safe navy product raster fabric transferred only within the native button-through shirt mask. Grouped narrow blue stripes and woven shading are retained unchanged by runtime and Actions preparation, not flattened into a solid recolour. Native band collar, full shirt-length buttons, single patch chest pocket, cuff and untucked hem remain photographic construction. Stripe spacing, direction at seams, embroidery, weave, dimensions and personal fit are approximations, not an actual owned-garment photograph. Only trousers are recoloured. New reusable fictional adult Indian male style photograph; actual band collar, full button front, one wearer-left patch pocket, buttoned cuffs and untucked curved hem are native photographic construction, not a crew-mask donor. Photographic cloth, colour, body and fit remain approximate; not an actual garment photograph, actual wear or a dedicated exact-outfit editorial. Open-hem relaxed joggers retain the photographed raised front fold/pintuck, pocket, volume and fabric approximation. Concealed waistband; no visible drawstring, not tailored waist pleats. Only actual shirt and trouser masks are recoloured; face, skin, hands, shoes and background remain unchanged. Reused style pose is intentional; pose-uniqueness verification remains owner-paused."
+  },
+  "mandarin-basketweave-button-through-jeans": {
+    "family": "mandarin-basketweave-button-through",
+    "photo": "editorial/templates/mandarin-basketweave/mandarin-basketweave-button-through-jeans.webp",
+    "sha256": "8923b4ee440f3e07ebbb003cdd49b66e0a169d7d0251fd174cda37b18ebedb85",
+    "masks": {
+      "top": "editorial/templates/mandarin-basketweave/mandarin-basketweave-button-through-jeans-top.png",
+      "bottom": "editorial/templates/mandarin/mandarin-button-through-jeans-bottom.png"
+    },
+    "retainTopPhotograph": true,
+    "limits": "Reusable fictional adult Indian male construction-specific photographic template, not a dedicated exact-outfit editorial or actual owned-garment photo. Reference-conditioned shirt edit uses only the existing actual shirt mask; all decoded pixels outside it are unchanged from the original band-collar template. Native fine small basket/crosswoven texture, full button-through placket to hem, one wearer-left patch pocket with approximate tonal embroidery, band collar, full cuffs and rounded untucked hem. Clean pressed presentation removes accidental creases without treating genuine crossweave as wrinkles. Weave scale, embroidery, dye, pocket shape, high-low depth, shirt dimensions and fit remain approximate; not waffle/rib/corduroy or a smooth crew recolour. The photographed pale baby-pink top is retained unchanged at runtime to preserve its fine weave, buttons and pocket; only the trouser mask is recoloured. This shirt-specific base does not supply other shirt colours. Runtime preserves unmasked RGBA; reused pose is intentional and pose-uniqueness review remains paused. Straight five-pocket denim geometry remains for cargo and carpenter selections; their utility pockets, hammer loops, seams and exact widths are not reconstructed.",
+    "constructionEdit": {
+      "historicalPhoto": "editorial/templates/mandarin/mandarin-button-through-jeans.webp",
+      "historicalSHA256": "0329c61ebe3b2dc055de4456179b3cc06db592f704e722439bb2d3556549b9d0",
+      "mask": "editorial/templates/mandarin/mandarin-button-through-jeans-top.png",
+      "maskSHA256": "760ce451f16e1c31986cbdc198377b205593954ee2eea2e10bf5916b7b95e4da",
+      "qualifiedMaskSHA256": "2cadf750677de93a8ee55b7ee472694fe0d104396e1aa59131f047cdfdbbef84",
+      "maskRefinement": "Fill enclosed historical shirt-mask speck holes, then one-pixel dilation restricted to original dark low-chroma shirt-edge pixels. Original photo and masks remain immutable.",
+      "generatedMasterSHA256": "288afa21c91f57647299d1b8cb5488924224313cdd8a26d4bf09a2fd8435a2e1",
+      "unmaskedRGBAUnchanged": true
+    }
+  },
+  "mandarin-basketweave-button-through-pleated": {
+    "family": "mandarin-basketweave-button-through",
+    "photo": "editorial/templates/mandarin-basketweave/mandarin-basketweave-button-through-pleated.webp",
+    "sha256": "04bd52b61ad3781ab05f320eaf6d41d042d88d0dddffe1ee1241165b19b25127",
+    "masks": {
+      "top": "editorial/templates/mandarin-basketweave/mandarin-basketweave-button-through-pleated-top.png",
+      "bottom": "editorial/templates/mandarin/mandarin-button-through-pleated-bottom.png"
+    },
+    "retainTopPhotograph": true,
+    "limits": "Reusable fictional adult Indian male construction-specific photographic template, not a dedicated exact-outfit editorial or actual owned-garment photo. Reference-conditioned shirt edit uses only the existing actual shirt mask; all decoded pixels outside it are unchanged from the original band-collar template. Native fine small basket/crosswoven texture, full button-through placket to hem, one wearer-left patch pocket with approximate tonal embroidery, band collar, full cuffs and rounded untucked hem. Clean pressed presentation removes accidental creases without treating genuine crossweave as wrinkles. Weave scale, embroidery, dye, pocket shape, high-low depth, shirt dimensions and fit remain approximate; not waffle/rib/corduroy or a smooth crew recolour. The photographed pale baby-pink top is retained unchanged at runtime to preserve its fine weave, buttons and pocket; only the trouser mask is recoloured. This shirt-specific base does not supply other shirt colours. Runtime preserves unmasked RGBA; reused pose is intentional and pose-uniqueness review remains paused. Retains the existing approximate relaxed open-hem pintuck-jogger geometry, raised front folds and concealed drawcord; no new pleated-construction qualification or exact drape claim.",
+    "constructionEdit": {
+      "historicalPhoto": "editorial/templates/mandarin/mandarin-button-through-pleated.webp",
+      "historicalSHA256": "9ddf3c944b0fe4b061dc4ba0ca135129afa4f9d92e4634a632c2d9b938fc6760",
+      "mask": "editorial/templates/mandarin/mandarin-button-through-pleated-top.png",
+      "maskSHA256": "638e427eb3db301cd21d56f6d587e89e4d916996464ed3b2761f0051024b1334",
+      "qualifiedMaskSHA256": "a44d929c12e48801397fcc555955f55f1a57a265a9f4c2fe63cf6e60f88ab0db",
+      "maskRefinement": "Fill enclosed historical shirt-mask speck holes, then one-pixel dilation restricted to original dark low-chroma shirt-edge pixels. Original photo and masks remain immutable.",
+      "generatedMasterSHA256": "19c7013291b12fa95d7db957ea315ea75e9df48821ef117eeba62e14f084d871",
+      "unmaskedRGBAUnchanged": true
+    }
+  },
+  "mandarin-mint-popover-jeans": {
+    "family": "mandarin-popover",
+    "photo": "editorial/templates/mandarin/mandarin-popover-jeans.webp",
+    "sha256": "292b7f5113ad892b1856935e770c6ee81c101c97b48fa633c4fa920fca6e64fd",
+    "masks": {
+      "top": "editorial/templates/mandarin/mint-popover-jeans-top-v2.png",
+      "bottom": "editorial/templates/mandarin/mandarin-popover-jeans-bottom.png"
+    },
+    "limits": "New reusable fictional adult Indian male mandarin-popover style photograph, not a dedicated exact-outfit editorial, actual owned-garment photo, personal likeness or fit prediction. Upright band collar, chest-only four-button placket, wearer-left chest patch pocket, buttoned cuffs and curved untucked hem are photographed construction; colour/weave/cut remain approximate. Garment-only masked recolouring preserves every unmasked RGBA pixel. Reused style pose is intentional; pose-uniqueness checks are owner-paused. Plain straight denim geometry is retained for cargo denim and carpenter jeans: their real cargo/tool pockets, hammer loops, panel seams, leg width and broad hems are not reproduced; garment boards retain exact pieces. Pale mint/sage colour approximation over a native short chest-placket band-collar photograph. The product reference shows the owned shirt's light buttons, angled pocket corners, tonal emblem and rolled full sleeves; the reused model retains its photographed pocket, button detail and unrolled cuffs. Fine weave, curved high-low hem depth, dimensions and drape remain approximate, not a reconstruction of actual worn fit."
+  },
+  "mandarin-mint-popover-pleated": {
+    "family": "mandarin-popover",
+    "photo": "editorial/templates/mandarin/mandarin-popover-pleated.webp",
+    "sha256": "6f9ad83ff77e683069ff3b2f840be3f628749b7886464ae16ef3bfb7a9d552c1",
+    "masks": {
+      "top": "editorial/templates/mandarin/mint-popover-pleated-top-v2.png",
+      "bottom": "editorial/templates/mandarin/mandarin-popover-pleated-bottom.png"
+    },
+    "limits": "New reusable fictional adult Indian male mandarin-popover style photograph, not a dedicated exact-outfit editorial, actual owned-garment photo, personal likeness or fit prediction. Upright band collar, chest-only four-button placket, wearer-left chest patch pocket, buttoned cuffs and curved untucked hem are photographed construction; colour/weave/cut remain approximate. Garment-only masked recolouring preserves every unmasked RGBA pixel. Reused style pose is intentional; pose-uniqueness checks are owner-paused. Relaxed straight/wide open-hem jogger geometry and approximate long raised front pintuck folds are retained; waistband/drawstring, exact fold depth, cloth weight and drape remain approximate. Bottle/store are illustrative props, not inventory. Pale mint/sage colour approximation over a native short chest-placket band-collar photograph. The product reference shows the owned shirt's light buttons, angled pocket corners, tonal emblem and rolled full sleeves; the reused model retains its photographed pocket, button detail and unrolled cuffs. Fine weave, curved high-low hem depth, dimensions and drape remain approximate, not a reconstruction of actual worn fit."
+  },
+  "blue-ivory-check-closed-jeans": {
+    "family": "blue-ivory-check-closed-untucked-jeans",
+    "photo": "editorial/templates/blue-ivory-check/closed-jeans.webp",
+    "sha256": "d0b636e2894217c26bcd28cb95dac3331c721d069dbbe7b8dabfec8f62579333",
+    "masks": {
+      "bottom": "editorial/templates/blue-ivory-check/closed-jeans-bottom.png"
+    },
+    "colourScale": 0.68,
+    "limits": "Independent generated reusable photographic construction base. Native large light-blue and faint-yellow ivory checks, spread collar, silver snaps, two buttoned flap chest pockets, rolled full sleeves and untucked outer/closed-shirt hem are retained unmasked. Closed shirt, untucked only. Plain denim geometry."
+  },
+  "blue-ivory-check-open-jeans": {
+    "family": "blue-ivory-check-open-jeans",
+    "photo": "editorial/templates/blue-ivory-check/open-jeans.webp",
+    "sha256": "1d10337f75e7de8b2a17f54bcb5d260b724bdb043b7caf1c193315a7776f31e5",
+    "masks": {
+      "bottom": "editorial/templates/blue-ivory-check/open-jeans-bottom.png",
+      "top": "editorial/templates/blue-ivory-check/open-jeans-top.png"
+    },
+    "colourScale": 0.68,
+    "limits": "Independent generated reusable photographic construction base. Native large light-blue and faint-yellow ivory checks, spread collar, silver snaps, two buttoned flap chest pockets, rolled full sleeves and untucked outer/closed-shirt hem are retained unmasked. Inner tucked; open outer stays untucked. Plain denim geometry."
+  },
+  "blue-ivory-check-closed-cargo": {
+    "family": "blue-ivory-check-closed-untucked-cargo",
+    "photo": "editorial/templates/blue-ivory-check/closed-cargo.webp",
+    "sha256": "d1c29ba7ade34b691a37ff890b4a13ab629ee73b3df9018b1caf418b5c594844",
+    "masks": {
+      "bottom": "editorial/templates/blue-ivory-check/closed-cargo-bottom.png"
+    },
+    "colourScale": 0.68,
+    "limits": "Independent generated reusable photographic construction base. Native large light-blue and faint-yellow ivory checks, spread collar, silver snaps, two buttoned flap chest pockets, rolled full sleeves and untucked outer/closed-shirt hem are retained unmasked. Closed shirt, untucked only. Cargo DENIM geometry, not joggers."
+  },
+  "blue-ivory-check-open-cargo": {
+    "family": "blue-ivory-check-open-cargo",
+    "photo": "editorial/templates/blue-ivory-check/open-cargo.webp",
+    "sha256": "56e6322b0c628aaa7c2a6b74f7b22e26a87ec25e64cdac4593fca970a00cb3c4",
+    "masks": {
+      "bottom": "editorial/templates/blue-ivory-check/open-cargo-bottom.png",
+      "top": "editorial/templates/blue-ivory-check/open-cargo-top.png"
+    },
+    "colourScale": 0.68,
+    "limits": "Independent generated reusable photographic construction base. Native large light-blue and faint-yellow ivory checks, spread collar, silver snaps, two buttoned flap chest pockets, rolled full sleeves and untucked outer/closed-shirt hem are retained unmasked. Inner tucked; open outer stays untucked. Cargo DENIM geometry, not joggers."
+  },
+  "blue-ivory-check-closed-carpenter": {
+    "family": "blue-ivory-check-closed-untucked-carpenter",
+    "photo": "editorial/templates/blue-ivory-check/closed-carpenter.webp",
+    "sha256": "1af66dd80b48ea0e16b65c37c2a5c8b880fee1681aceba09258e47ed30b5bd93",
+    "masks": {
+      "bottom": "editorial/templates/blue-ivory-check/closed-carpenter-bottom.png"
+    },
+    "colourScale": 0.68,
+    "limits": "Independent generated reusable photographic construction base. Native large light-blue and faint-yellow ivory checks, spread collar, silver snaps, two buttoned flap chest pockets, rolled full sleeves and untucked outer/closed-shirt hem are retained unmasked. Closed shirt, untucked only. Relaxed straight carpenter denim with front patch hip pockets, side tool pockets and hammer loop; exact dimensions approximate."
+  },
+  "blue-ivory-check-open-carpenter": {
+    "family": "blue-ivory-check-open-carpenter",
+    "photo": "editorial/templates/blue-ivory-check/open-carpenter.webp",
+    "sha256": "7c733369577906065de206e2407fdeb0c52348fc576cc49edd6f7f265fb5b23a",
+    "masks": {
+      "bottom": "editorial/templates/blue-ivory-check/open-carpenter-bottom.png",
+      "top": "editorial/templates/blue-ivory-check/open-carpenter-top.png"
+    },
+    "colourScale": 0.68,
+    "limits": "Independent generated reusable photographic construction base. Native large light-blue and faint-yellow ivory checks, spread collar, silver snaps, two buttoned flap chest pockets, rolled full sleeves and untucked outer/closed-shirt hem are retained unmasked. Inner tucked; open outer stays untucked. Relaxed straight carpenter denim with front patch hip pockets, side tool pockets and hammer loop; exact dimensions approximate."
+  },
+  "blue-ivory-check-open-konoha-jeans": {
+    "family": "blue-ivory-check-open-konoha-jeans",
+    "photo": "editorial/templates/blue-ivory-check/open-konoha-jeans.webp",
+    "sha256": "83bf74c91660f15b921b88563da736449138f19b4988fe7b1f91cb9103c8df92",
+    "masks": {
+      "bottom": "editorial/templates/blue-ivory-check/open-jeans-bottom.png"
+    },
+    "colourScale": 0.68,
+    "limits": "Independent generated reusable photographic construction base. Native large light-blue and faint-yellow ivory checks, spread collar, silver snaps, two buttoned flap chest pockets, rolled full sleeves and untucked outer/closed-shirt hem are retained unmasked. Inner tucked; open outer stays untucked. Plain denim geometry. Konoha Leaf uses a separately generated photographic inner edit retaining green rib crew collar, taupe yoke, rounded cream front, dark seam and leaf emblem. Only the original inner mask was composited; all outer, skin, shoes, trousers and backdrop pixels remain identical. No top recolouring. Covered sleeves and exact personal drape remain unknown."
+  },
+  "blue-ivory-check-open-konoha-cargo": {
+    "family": "blue-ivory-check-open-konoha-cargo",
+    "photo": "editorial/templates/blue-ivory-check/open-konoha-cargo.webp",
+    "sha256": "99263cab47055dc39793abb5f3ee8630445853ea3b0b0900f526beab29f57cb5",
+    "masks": {
+      "bottom": "editorial/templates/blue-ivory-check/open-cargo-bottom.png"
+    },
+    "colourScale": 0.68,
+    "limits": "Independent generated reusable photographic construction base. Native large light-blue and faint-yellow ivory checks, spread collar, silver snaps, two buttoned flap chest pockets, rolled full sleeves and untucked outer/closed-shirt hem are retained unmasked. Inner tucked; open outer stays untucked. Cargo DENIM geometry, not joggers. Konoha Leaf uses a separately generated photographic inner edit retaining green rib crew collar, taupe yoke, rounded cream front, dark seam and leaf emblem. Only the original inner mask was composited; all outer, skin, shoes, trousers and backdrop pixels remain identical. No top recolouring. Covered sleeves and exact personal drape remain unknown."
+  },
+  "blue-ivory-check-open-konoha-carpenter": {
+    "family": "blue-ivory-check-open-konoha-carpenter",
+    "photo": "editorial/templates/blue-ivory-check/open-konoha-carpenter.webp",
+    "sha256": "aaaad33cca7f2c529de33592a7dba2bf5dac3265aefe99a3511b9ceecdba95dc",
+    "masks": {
+      "bottom": "editorial/templates/blue-ivory-check/open-carpenter-bottom.png"
+    },
+    "colourScale": 0.68,
+    "limits": "Independent generated reusable photographic construction base. Native large light-blue and faint-yellow ivory checks, spread collar, silver snaps, two buttoned flap chest pockets, rolled full sleeves and untucked outer/closed-shirt hem are retained unmasked. Inner tucked; open outer stays untucked. Relaxed straight carpenter denim with front patch hip pockets, side tool pockets and hammer loop; exact dimensions approximate. Konoha Leaf uses a separately generated photographic inner edit retaining green rib crew collar, taupe yoke, rounded cream front, dark seam and leaf emblem. Only the original inner mask was composited; all outer, skin, shoes, trousers and backdrop pixels remain identical. No top recolouring. Covered sleeves and exact personal drape remain unknown."
   }
 }

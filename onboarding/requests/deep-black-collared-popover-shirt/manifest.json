@@ -1,0 +1,489 @@
+{
+  "schemaVersion": 1,
+  "mode": "add",
+  "garment": {
+    "id": "deep-black-collared-popover-shirt",
+    "name": "Deep-black collared popover shirt",
+    "category": "top",
+    "color": "#141516",
+    "family": "black",
+    "model": "collared-popover-shirt",
+    "neckline": "spread",
+    "size": null,
+    "detail": "Deep black woven full-sleeve standalone shirt · Folded pointed spread collar, not Mandarin · Exactly three chest buttons on a short placket ending slightly below the single wearer-left chest pocket in pointed reinforcement; uninterrupted lower front, never button-through · Label visibly reads 100% cotton · Clean neatly pressed presentation preserves real weave, seams and natural drape; accidental creases and lint are not permanent design · Size, weight, dimensions and personal fit unknown · Jeans/trousers only, no joggers including Pleated Joggers · Both hems, no layers · Generated product and fictional-model templates are approximations, not actual-owned photographs"
+  },
+  "ownership": {
+    "confirmed": true,
+    "evidence": "Owner explicitly requests this new owned deep-black full-sleeve spread-collared popover as the first separate Colored Shirts family garment; it is not the separately onboarded black Mandarin shirt."
+  },
+  "publicSafe": true,
+  "sessionId": "35878f05-4b2c-4ea9-9b25-2670919ad3b3",
+  "product": {
+    "path": "onboarding/requests/deep-black-collared-popover-shirt/product.png",
+    "sha256": "eb6c2668b9eddef2bfdc7cb988a87d086b34aff5cef5edc9a7028512a38b96b8",
+    "provenance": "New text-conditioned native AI garment-only photographic approximation authored from observed garment construction; no private photograph, hand, hanger, room or EXIF was sent to the image service. Public-safe generated-only source was corrected to put the pointed three-button placket below the single pocket, then white background removed and proportionally normalized to600x800 RGBA. Rich black cotton weave, seams and gentle drape retained; lint and accidental creases not copied. Not an actual-owned garment photograph."
+  },
+  "review": {
+    "reviewer": "GitHub Copilot preparing isolated worker82c6ce1f-b5be-4bd3-a07b-9d2959572753",
+    "reviewed": "2026-12-24",
+    "notes": "Native garment-only master and separate actual tucked/untucked photographic bases inspected. Opaque, transparent and smoothed white-outline editions reviewed on the complete product/18-preview sheet, outlined edition also at600x800. All18 actual rendered-colour previews reviewed on the complete index, with native600x800 black-cargo tucked and slate-carpenter untucked samples. Initial product attempts put the placket too high and were rejected; accepted product has three chest buttons and pointed reinforcement below the single wearer-left pocket, spread collar and uninterrupted lower front. Initial masks had background speckling and were rejected; refined neutral-denim-only masks remove visible floor contamination in reviewed samples. The deep-black shirt is unchanged in every recoloured preview; clean pressed cloth retains plausible weave, seams and gentle drape, not reference lint/accidental creases. Complete faces/shoes and plausible anatomy remain visible. Cargo/carpenter selections retain straight-denim base pockets, seams, wash and leg volume, visibly disclosed beside previews and in exports; no exact selected-bottom geometry or actual personal fit claimed. Reused style photographs, not dedicated exact-outfit editorials, owner acceptance or pose-uniqueness verification; pose checks remain paused.",
+    "outputs": {
+      "opaque": "6ee4ebecd386ca9dabcc5111384af76856f25d8c84d4711f526b299492ed4f19",
+      "transparent": "349cbacc4f316e37363e22669ba6d018acd37be3701cc5caf470b11de570ac3e",
+      "outlined": "b58933f6a1807d3c9c734dbfd5ecac50b66c1b243f450553ee9ab9a410153690",
+      "templates": "57399ae5044cf0ab28ffbd67075a72dc16b17e430015da2308aa606185ca46b7"
+    }
+  },
+  "compositions": {
+    "deep-black-collared-popover-shirt--blue-jeans": {
+      "assessment": {
+        "points": [
+          24,
+          16,
+          17,
+          12,
+          12
+        ],
+        "note": "Deep black above washed blue makes the short placket readable through a clear value boundary; a tucked waist organizes straight denim but the owner prefers lighter tops over blue denim. Cotton weave and washed denim supply only modest textural separation.",
+        "version": "valet-fashion-v40-deep-black-collared-popover",
+        "reviewed": "2026-12-24",
+        "reviewer": "GitHub Copilot (runtime model identity not exposed to this agent)",
+        "evidence": "Metadata-led independently authored 30/20/20/15/15 judgments for each exact owned bottom and hem, informed by two inspected private garment references and public-safe generated product and separate hem construction photographs. Three-button short placket and folded spread collar, single wearer-left pocket; visible label reads 100% cotton. Real owner size, dimensions, weight and personal fit unknown. Straight-denim templates do not reconstruct cargo/carpenter pocket geometry or leg volume. No model appearance, shoes, background, photographic polish or pose points. AI scores are not personal ratings or editorial authority."
+      },
+      "recommendation": {
+        "title": "Black popover / Washed blue jeans / tucked",
+        "reason": "Deep black above washed blue makes the short placket readable through a clear value boundary; a tucked waist organizes straight denim but the owner prefers lighter tops over blue denim. Cotton weave and washed denim supply only modest textural separation.",
+        "score": 0,
+        "status": "held",
+        "mood": "everyday",
+        "principle": "Standalone collared popover with owned denim trousers and no joggers; no change to curated automatic ranks",
+        "focalPoint": "Folded spread collar and three-button pointed short placket against the selected denim"
+      }
+    },
+    "deep-black-collared-popover-shirt--blue-jeans--untucked": {
+      "assessment": {
+        "points": [
+          24,
+          15,
+          16,
+          12,
+          12
+        ],
+        "note": "Washed blue separates the uninterrupted black popover front from the legs; the free curved hem emphasizes its casual shirt construction but hides the waistband and adds a broad dark block. This remains supported, not a reversal of the owner preference for lighter tops over blue denim.",
+        "version": "valet-fashion-v40-deep-black-collared-popover",
+        "reviewed": "2026-12-24",
+        "reviewer": "GitHub Copilot (runtime model identity not exposed to this agent)",
+        "evidence": "Metadata-led independently authored 30/20/20/15/15 judgments for each exact owned bottom and hem, informed by two inspected private garment references and public-safe generated product and separate hem construction photographs. Three-button short placket and folded spread collar, single wearer-left pocket; visible label reads 100% cotton. Real owner size, dimensions, weight and personal fit unknown. Straight-denim templates do not reconstruct cargo/carpenter pocket geometry or leg volume. No model appearance, shoes, background, photographic polish or pose points. AI scores are not personal ratings or editorial authority."
+      },
+      "recommendation": {
+        "title": "Black popover / Washed blue jeans / untucked",
+        "reason": "Washed blue separates the uninterrupted black popover front from the legs; the free curved hem emphasizes its casual shirt construction but hides the waistband and adds a broad dark block. This remains supported, not a reversal of the owner preference for lighter tops over blue denim.",
+        "score": 0,
+        "status": "held",
+        "mood": "everyday",
+        "principle": "Standalone collared popover with owned denim trousers and no joggers; no change to curated automatic ranks",
+        "focalPoint": "Folded spread collar and three-button pointed short placket against the selected denim"
+      }
+    },
+    "deep-black-collared-popover-shirt--black-cargos": {
+      "assessment": {
+        "points": [
+          26,
+          15,
+          17,
+          12,
+          13
+        ],
+        "note": "The deep-black shirt and black cargo denim form an intentional close dark column; the tucked waist and folded collar give structure while utility pockets add the secondary detail. Small value separation can obscure the placket and trouser boundary.",
+        "version": "valet-fashion-v40-deep-black-collared-popover",
+        "reviewed": "2026-12-24",
+        "reviewer": "GitHub Copilot (runtime model identity not exposed to this agent)",
+        "evidence": "Metadata-led independently authored 30/20/20/15/15 judgments for each exact owned bottom and hem, informed by two inspected private garment references and public-safe generated product and separate hem construction photographs. Three-button short placket and folded spread collar, single wearer-left pocket; visible label reads 100% cotton. Real owner size, dimensions, weight and personal fit unknown. Straight-denim templates do not reconstruct cargo/carpenter pocket geometry or leg volume. No model appearance, shoes, background, photographic polish or pose points. AI scores are not personal ratings or editorial authority."
+      },
+      "recommendation": {
+        "title": "Black popover / Black cargo jeans / tucked",
+        "reason": "The deep-black shirt and black cargo denim form an intentional close dark column; the tucked waist and folded collar give structure while utility pockets add the secondary detail. Small value separation can obscure the placket and trouser boundary.",
+        "score": 0,
+        "status": "held",
+        "mood": "everyday",
+        "principle": "Standalone collared popover with owned denim trousers and no joggers; no change to curated automatic ranks",
+        "focalPoint": "Folded spread collar and three-button pointed short placket against the selected denim"
+      }
+    },
+    "deep-black-collared-popover-shirt--black-cargos--untucked": {
+      "assessment": {
+        "points": [
+          26,
+          14,
+          16,
+          12,
+          13
+        ],
+        "note": "Deep black over black cargo denim is quiet and coherent; the spread collar and short pointed placket supply the upper interest without layering. The free curved hem and similar values hide the waist and some pocket structure.",
+        "version": "valet-fashion-v40-deep-black-collared-popover",
+        "reviewed": "2026-12-24",
+        "reviewer": "GitHub Copilot (runtime model identity not exposed to this agent)",
+        "evidence": "Metadata-led independently authored 30/20/20/15/15 judgments for each exact owned bottom and hem, informed by two inspected private garment references and public-safe generated product and separate hem construction photographs. Three-button short placket and folded spread collar, single wearer-left pocket; visible label reads 100% cotton. Real owner size, dimensions, weight and personal fit unknown. Straight-denim templates do not reconstruct cargo/carpenter pocket geometry or leg volume. No model appearance, shoes, background, photographic polish or pose points. AI scores are not personal ratings or editorial authority."
+      },
+      "recommendation": {
+        "title": "Black popover / Black cargo jeans / untucked",
+        "reason": "Deep black over black cargo denim is quiet and coherent; the spread collar and short pointed placket supply the upper interest without layering. The free curved hem and similar values hide the waist and some pocket structure.",
+        "score": 0,
+        "status": "held",
+        "mood": "everyday",
+        "principle": "Standalone collared popover with owned denim trousers and no joggers; no change to curated automatic ranks",
+        "focalPoint": "Folded spread collar and three-button pointed short placket against the selected denim"
+      }
+    },
+    "deep-black-collared-popover-shirt--deep-charcoal-cargos": {
+      "assessment": {
+        "points": [
+          27,
+          17,
+          17,
+          12,
+          14
+        ],
+        "note": "Charcoal denim is lighter than the deep-black shirt, giving a restrained stepped value hierarchy; a tucked waist organizes cargo volume while the single shirt pocket keeps chest detail contained. Dark-on-dark still depends on lighting to distinguish construction.",
+        "version": "valet-fashion-v40-deep-black-collared-popover",
+        "reviewed": "2026-12-24",
+        "reviewer": "GitHub Copilot (runtime model identity not exposed to this agent)",
+        "evidence": "Metadata-led independently authored 30/20/20/15/15 judgments for each exact owned bottom and hem, informed by two inspected private garment references and public-safe generated product and separate hem construction photographs. Three-button short placket and folded spread collar, single wearer-left pocket; visible label reads 100% cotton. Real owner size, dimensions, weight and personal fit unknown. Straight-denim templates do not reconstruct cargo/carpenter pocket geometry or leg volume. No model appearance, shoes, background, photographic polish or pose points. AI scores are not personal ratings or editorial authority."
+      },
+      "recommendation": {
+        "title": "Black popover / Deep charcoal cargo jeans / tucked",
+        "reason": "Charcoal denim is lighter than the deep-black shirt, giving a restrained stepped value hierarchy; a tucked waist organizes cargo volume while the single shirt pocket keeps chest detail contained. Dark-on-dark still depends on lighting to distinguish construction.",
+        "score": 0,
+        "status": "held",
+        "mood": "everyday",
+        "principle": "Standalone collared popover with owned denim trousers and no joggers; no change to curated automatic ranks",
+        "focalPoint": "Folded spread collar and three-button pointed short placket against the selected denim"
+      }
+    },
+    "deep-black-collared-popover-shirt--deep-charcoal-cargos--untucked": {
+      "assessment": {
+        "points": [
+          27,
+          16,
+          17,
+          12,
+          13
+        ],
+        "note": "Charcoal cargo denim gives the free deep-black popover a subtle lower-value step rather than stark contrast. The curved hem reads casually against utility pockets, although it conceals the waistband and reduces the pointed placket as a focal feature.",
+        "version": "valet-fashion-v40-deep-black-collared-popover",
+        "reviewed": "2026-12-24",
+        "reviewer": "GitHub Copilot (runtime model identity not exposed to this agent)",
+        "evidence": "Metadata-led independently authored 30/20/20/15/15 judgments for each exact owned bottom and hem, informed by two inspected private garment references and public-safe generated product and separate hem construction photographs. Three-button short placket and folded spread collar, single wearer-left pocket; visible label reads 100% cotton. Real owner size, dimensions, weight and personal fit unknown. Straight-denim templates do not reconstruct cargo/carpenter pocket geometry or leg volume. No model appearance, shoes, background, photographic polish or pose points. AI scores are not personal ratings or editorial authority."
+      },
+      "recommendation": {
+        "title": "Black popover / Deep charcoal cargo jeans / untucked",
+        "reason": "Charcoal cargo denim gives the free deep-black popover a subtle lower-value step rather than stark contrast. The curved hem reads casually against utility pockets, although it conceals the waistband and reduces the pointed placket as a focal feature.",
+        "score": 0,
+        "status": "held",
+        "mood": "everyday",
+        "principle": "Standalone collared popover with owned denim trousers and no joggers; no change to curated automatic ranks",
+        "focalPoint": "Folded spread collar and three-button pointed short placket against the selected denim"
+      }
+    },
+    "deep-black-collared-popover-shirt--olive-cargos": {
+      "assessment": {
+        "points": [
+          27,
+          18,
+          17,
+          12,
+          14
+        ],
+        "note": "Muted olive cargo denim gives the black popover an earthy supporting colour; the tucked waist clearly divides the clean upper shape from utilitarian pockets. The chest pocket and cargo pockets remain restrained but still compete for detail.",
+        "version": "valet-fashion-v40-deep-black-collared-popover",
+        "reviewed": "2026-12-24",
+        "reviewer": "GitHub Copilot (runtime model identity not exposed to this agent)",
+        "evidence": "Metadata-led independently authored 30/20/20/15/15 judgments for each exact owned bottom and hem, informed by two inspected private garment references and public-safe generated product and separate hem construction photographs. Three-button short placket and folded spread collar, single wearer-left pocket; visible label reads 100% cotton. Real owner size, dimensions, weight and personal fit unknown. Straight-denim templates do not reconstruct cargo/carpenter pocket geometry or leg volume. No model appearance, shoes, background, photographic polish or pose points. AI scores are not personal ratings or editorial authority."
+      },
+      "recommendation": {
+        "title": "Black popover / Olive-green cargo jeans / tucked",
+        "reason": "Muted olive cargo denim gives the black popover an earthy supporting colour; the tucked waist clearly divides the clean upper shape from utilitarian pockets. The chest pocket and cargo pockets remain restrained but still compete for detail.",
+        "score": 0,
+        "status": "held",
+        "mood": "everyday",
+        "principle": "Standalone collared popover with owned denim trousers and no joggers; no change to curated automatic ranks",
+        "focalPoint": "Folded spread collar and three-button pointed short placket against the selected denim"
+      }
+    },
+    "deep-black-collared-popover-shirt--olive-cargos--untucked": {
+      "assessment": {
+        "points": [
+          27,
+          17,
+          16,
+          12,
+          14
+        ],
+        "note": "The black free hem frames muted olive cargo denim in an intentional casual palette; collar and short placket provide order above the practical pockets. Untucked length can conceal upper pocket work and actual clearance is unknown.",
+        "version": "valet-fashion-v40-deep-black-collared-popover",
+        "reviewed": "2026-12-24",
+        "reviewer": "GitHub Copilot (runtime model identity not exposed to this agent)",
+        "evidence": "Metadata-led independently authored 30/20/20/15/15 judgments for each exact owned bottom and hem, informed by two inspected private garment references and public-safe generated product and separate hem construction photographs. Three-button short placket and folded spread collar, single wearer-left pocket; visible label reads 100% cotton. Real owner size, dimensions, weight and personal fit unknown. Straight-denim templates do not reconstruct cargo/carpenter pocket geometry or leg volume. No model appearance, shoes, background, photographic polish or pose points. AI scores are not personal ratings or editorial authority."
+      },
+      "recommendation": {
+        "title": "Black popover / Olive-green cargo jeans / untucked",
+        "reason": "The black free hem frames muted olive cargo denim in an intentional casual palette; collar and short placket provide order above the practical pockets. Untucked length can conceal upper pocket work and actual clearance is unknown.",
+        "score": 0,
+        "status": "held",
+        "mood": "everyday",
+        "principle": "Standalone collared popover with owned denim trousers and no joggers; no change to curated automatic ranks",
+        "focalPoint": "Folded spread collar and three-button pointed short placket against the selected denim"
+      }
+    },
+    "deep-black-collared-popover-shirt--light-grey-jeans": {
+      "assessment": {
+        "points": [
+          28,
+          19,
+          18,
+          12,
+          14
+        ],
+        "note": "Light-grey plain denim gives deep black a clear graphic hierarchy; the tucked waist and simple straight legs let the spread collar and short pointed placket lead without competing cargo pockets. The minimal palette has limited novelty and measured tuck bulk is unknown.",
+        "version": "valet-fashion-v40-deep-black-collared-popover",
+        "reviewed": "2026-12-24",
+        "reviewer": "GitHub Copilot (runtime model identity not exposed to this agent)",
+        "evidence": "Metadata-led independently authored 30/20/20/15/15 judgments for each exact owned bottom and hem, informed by two inspected private garment references and public-safe generated product and separate hem construction photographs. Three-button short placket and folded spread collar, single wearer-left pocket; visible label reads 100% cotton. Real owner size, dimensions, weight and personal fit unknown. Straight-denim templates do not reconstruct cargo/carpenter pocket geometry or leg volume. No model appearance, shoes, background, photographic polish or pose points. AI scores are not personal ratings or editorial authority."
+      },
+      "recommendation": {
+        "title": "Black popover / Light-grey plain denim / tucked",
+        "reason": "Light-grey plain denim gives deep black a clear graphic hierarchy; the tucked waist and simple straight legs let the spread collar and short pointed placket lead without competing cargo pockets. The minimal palette has limited novelty and measured tuck bulk is unknown.",
+        "score": 0,
+        "status": "held",
+        "mood": "everyday",
+        "principle": "Standalone collared popover with owned denim trousers and no joggers; no change to curated automatic ranks",
+        "focalPoint": "Folded spread collar and three-button pointed short placket against the selected denim"
+      }
+    },
+    "deep-black-collared-popover-shirt--light-grey-jeans--untucked": {
+      "assessment": {
+        "points": [
+          28,
+          18,
+          17,
+          12,
+          14
+        ],
+        "note": "Light grey keeps the free deep-black curved hem legible and gives the three-button shirt a simple graphic setting. The uninterrupted lower front reads clearly, but the loose hem hides the waist and gives less silhouette structure than the tucked version.",
+        "version": "valet-fashion-v40-deep-black-collared-popover",
+        "reviewed": "2026-12-24",
+        "reviewer": "GitHub Copilot (runtime model identity not exposed to this agent)",
+        "evidence": "Metadata-led independently authored 30/20/20/15/15 judgments for each exact owned bottom and hem, informed by two inspected private garment references and public-safe generated product and separate hem construction photographs. Three-button short placket and folded spread collar, single wearer-left pocket; visible label reads 100% cotton. Real owner size, dimensions, weight and personal fit unknown. Straight-denim templates do not reconstruct cargo/carpenter pocket geometry or leg volume. No model appearance, shoes, background, photographic polish or pose points. AI scores are not personal ratings or editorial authority."
+      },
+      "recommendation": {
+        "title": "Black popover / Light-grey plain denim / untucked",
+        "reason": "Light grey keeps the free deep-black curved hem legible and gives the three-button shirt a simple graphic setting. The uninterrupted lower front reads clearly, but the loose hem hides the waist and gives less silhouette structure than the tucked version.",
+        "score": 0,
+        "status": "held",
+        "mood": "everyday",
+        "principle": "Standalone collared popover with owned denim trousers and no joggers; no change to curated automatic ranks",
+        "focalPoint": "Folded spread collar and three-button pointed short placket against the selected denim"
+      }
+    },
+    "deep-black-collared-popover-shirt--reddish-brown-carpenter-jeans": {
+      "assessment": {
+        "points": [
+          27,
+          17,
+          17,
+          13,
+          14
+        ],
+        "note": "Muted reddish-brown washed carpenter denim warms the clean deep-black cotton shirt; the tucked waist exposes large patch pockets and hammer-loop utility detail beneath a restrained upper. Relaxed straight legs suit the clean division, though shirt and carpenter pockets can compete.",
+        "version": "valet-fashion-v40-deep-black-collared-popover",
+        "reviewed": "2026-12-24",
+        "reviewer": "GitHub Copilot (runtime model identity not exposed to this agent)",
+        "evidence": "Metadata-led independently authored 30/20/20/15/15 judgments for each exact owned bottom and hem, informed by two inspected private garment references and public-safe generated product and separate hem construction photographs. Three-button short placket and folded spread collar, single wearer-left pocket; visible label reads 100% cotton. Real owner size, dimensions, weight and personal fit unknown. Straight-denim templates do not reconstruct cargo/carpenter pocket geometry or leg volume. No model appearance, shoes, background, photographic polish or pose points. AI scores are not personal ratings or editorial authority."
+      },
+      "recommendation": {
+        "title": "Black popover / Reddish brown carpenter jeans / tucked",
+        "reason": "Muted reddish-brown washed carpenter denim warms the clean deep-black cotton shirt; the tucked waist exposes large patch pockets and hammer-loop utility detail beneath a restrained upper. Relaxed straight legs suit the clean division, though shirt and carpenter pockets can compete.",
+        "score": 0,
+        "status": "held",
+        "mood": "everyday",
+        "principle": "Standalone collared popover with owned denim trousers and no joggers; no change to curated automatic ranks",
+        "focalPoint": "Folded spread collar and three-button pointed short placket against the selected denim"
+      }
+    },
+    "deep-black-collared-popover-shirt--reddish-brown-carpenter-jeans--untucked": {
+      "assessment": {
+        "points": [
+          27,
+          16,
+          16,
+          13,
+          13
+        ],
+        "note": "Reddish-brown washed denim separates a free black popover from relaxed straight carpenter legs, with woven shirt against utilitarian seams. The curved hem hides some large upper pockets and adds length above already roomy trousers; personal proportions are unknown.",
+        "version": "valet-fashion-v40-deep-black-collared-popover",
+        "reviewed": "2026-12-24",
+        "reviewer": "GitHub Copilot (runtime model identity not exposed to this agent)",
+        "evidence": "Metadata-led independently authored 30/20/20/15/15 judgments for each exact owned bottom and hem, informed by two inspected private garment references and public-safe generated product and separate hem construction photographs. Three-button short placket and folded spread collar, single wearer-left pocket; visible label reads 100% cotton. Real owner size, dimensions, weight and personal fit unknown. Straight-denim templates do not reconstruct cargo/carpenter pocket geometry or leg volume. No model appearance, shoes, background, photographic polish or pose points. AI scores are not personal ratings or editorial authority."
+      },
+      "recommendation": {
+        "title": "Black popover / Reddish brown carpenter jeans / untucked",
+        "reason": "Reddish-brown washed denim separates a free black popover from relaxed straight carpenter legs, with woven shirt against utilitarian seams. The curved hem hides some large upper pockets and adds length above already roomy trousers; personal proportions are unknown.",
+        "score": 0,
+        "status": "held",
+        "mood": "everyday",
+        "principle": "Standalone collared popover with owned denim trousers and no joggers; no change to curated automatic ranks",
+        "focalPoint": "Folded spread collar and three-button pointed short placket against the selected denim"
+      }
+    },
+    "deep-black-collared-popover-shirt--olive-green-carpenter-jeans": {
+      "assessment": {
+        "points": [
+          26,
+          16,
+          17,
+          13,
+          14
+        ],
+        "note": "Dark olive wide carpenter denim and deep black form a muted utility palette; the tucked waist makes the wider lower silhouette intentional and reveals long panels and seams. Close values and multiple utility details can weaken the quiet three-button focal area.",
+        "version": "valet-fashion-v40-deep-black-collared-popover",
+        "reviewed": "2026-12-24",
+        "reviewer": "GitHub Copilot (runtime model identity not exposed to this agent)",
+        "evidence": "Metadata-led independently authored 30/20/20/15/15 judgments for each exact owned bottom and hem, informed by two inspected private garment references and public-safe generated product and separate hem construction photographs. Three-button short placket and folded spread collar, single wearer-left pocket; visible label reads 100% cotton. Real owner size, dimensions, weight and personal fit unknown. Straight-denim templates do not reconstruct cargo/carpenter pocket geometry or leg volume. No model appearance, shoes, background, photographic polish or pose points. AI scores are not personal ratings or editorial authority."
+      },
+      "recommendation": {
+        "title": "Black popover / Olive green carpenter jeans / tucked",
+        "reason": "Dark olive wide carpenter denim and deep black form a muted utility palette; the tucked waist makes the wider lower silhouette intentional and reveals long panels and seams. Close values and multiple utility details can weaken the quiet three-button focal area.",
+        "score": 0,
+        "status": "held",
+        "mood": "everyday",
+        "principle": "Standalone collared popover with owned denim trousers and no joggers; no change to curated automatic ranks",
+        "focalPoint": "Folded spread collar and three-button pointed short placket against the selected denim"
+      }
+    },
+    "deep-black-collared-popover-shirt--olive-green-carpenter-jeans--untucked": {
+      "assessment": {
+        "points": [
+          26,
+          15,
+          15,
+          13,
+          13
+        ],
+        "note": "The free black popover and wider dark-olive carpenter legs share a coherent utility character, with the collar giving some structure. Similar depth, extra hem length and broad lower volume reduce hierarchy; the pocket and panel geometry in the preview is not exact.",
+        "version": "valet-fashion-v40-deep-black-collared-popover",
+        "reviewed": "2026-12-24",
+        "reviewer": "GitHub Copilot (runtime model identity not exposed to this agent)",
+        "evidence": "Metadata-led independently authored 30/20/20/15/15 judgments for each exact owned bottom and hem, informed by two inspected private garment references and public-safe generated product and separate hem construction photographs. Three-button short placket and folded spread collar, single wearer-left pocket; visible label reads 100% cotton. Real owner size, dimensions, weight and personal fit unknown. Straight-denim templates do not reconstruct cargo/carpenter pocket geometry or leg volume. No model appearance, shoes, background, photographic polish or pose points. AI scores are not personal ratings or editorial authority."
+      },
+      "recommendation": {
+        "title": "Black popover / Olive green carpenter jeans / untucked",
+        "reason": "The free black popover and wider dark-olive carpenter legs share a coherent utility character, with the collar giving some structure. Similar depth, extra hem length and broad lower volume reduce hierarchy; the pocket and panel geometry in the preview is not exact.",
+        "score": 0,
+        "status": "held",
+        "mood": "everyday",
+        "principle": "Standalone collared popover with owned denim trousers and no joggers; no change to curated automatic ranks",
+        "focalPoint": "Folded spread collar and three-button pointed short placket against the selected denim"
+      }
+    },
+    "deep-black-collared-popover-shirt--indigo-cargo-jeans": {
+      "assessment": {
+        "points": [
+          25,
+          15,
+          17,
+          13,
+          13
+        ],
+        "note": "Deep indigo cargo denim under black creates a restrained blue-black column; a tucked waist separates the relaxed legs and leaves contrast stitching and envelope pockets visible. Close depths and busy lower stitching can distract from the subtle shirt construction.",
+        "version": "valet-fashion-v40-deep-black-collared-popover",
+        "reviewed": "2026-12-24",
+        "reviewer": "GitHub Copilot (runtime model identity not exposed to this agent)",
+        "evidence": "Metadata-led independently authored 30/20/20/15/15 judgments for each exact owned bottom and hem, informed by two inspected private garment references and public-safe generated product and separate hem construction photographs. Three-button short placket and folded spread collar, single wearer-left pocket; visible label reads 100% cotton. Real owner size, dimensions, weight and personal fit unknown. Straight-denim templates do not reconstruct cargo/carpenter pocket geometry or leg volume. No model appearance, shoes, background, photographic polish or pose points. AI scores are not personal ratings or editorial authority."
+      },
+      "recommendation": {
+        "title": "Black popover / Dark indigo cargo jeans / tucked",
+        "reason": "Deep indigo cargo denim under black creates a restrained blue-black column; a tucked waist separates the relaxed legs and leaves contrast stitching and envelope pockets visible. Close depths and busy lower stitching can distract from the subtle shirt construction.",
+        "score": 0,
+        "status": "held",
+        "mood": "everyday",
+        "principle": "Standalone collared popover with owned denim trousers and no joggers; no change to curated automatic ranks",
+        "focalPoint": "Folded spread collar and three-button pointed short placket against the selected denim"
+      }
+    },
+    "deep-black-collared-popover-shirt--indigo-cargo-jeans--untucked": {
+      "assessment": {
+        "points": [
+          25,
+          14,
+          16,
+          13,
+          12
+        ],
+        "note": "Black and dark indigo keep a coherent low-key casual column; a free popover hem softens the transition into relaxed cargo denim. Similar depths conceal the waist and some pocket work, while gold-brown stitching may become the unplanned main detail.",
+        "version": "valet-fashion-v40-deep-black-collared-popover",
+        "reviewed": "2026-12-24",
+        "reviewer": "GitHub Copilot (runtime model identity not exposed to this agent)",
+        "evidence": "Metadata-led independently authored 30/20/20/15/15 judgments for each exact owned bottom and hem, informed by two inspected private garment references and public-safe generated product and separate hem construction photographs. Three-button short placket and folded spread collar, single wearer-left pocket; visible label reads 100% cotton. Real owner size, dimensions, weight and personal fit unknown. Straight-denim templates do not reconstruct cargo/carpenter pocket geometry or leg volume. No model appearance, shoes, background, photographic polish or pose points. AI scores are not personal ratings or editorial authority."
+      },
+      "recommendation": {
+        "title": "Black popover / Dark indigo cargo jeans / untucked",
+        "reason": "Black and dark indigo keep a coherent low-key casual column; a free popover hem softens the transition into relaxed cargo denim. Similar depths conceal the waist and some pocket work, while gold-brown stitching may become the unplanned main detail.",
+        "score": 0,
+        "status": "held",
+        "mood": "everyday",
+        "principle": "Standalone collared popover with owned denim trousers and no joggers; no change to curated automatic ranks",
+        "focalPoint": "Folded spread collar and three-button pointed short placket against the selected denim"
+      }
+    },
+    "deep-black-collared-popover-shirt--blue-grey-carpenter-jeans": {
+      "assessment": {
+        "points": [
+          27,
+          17,
+          17,
+          13,
+          14
+        ],
+        "note": "Muted slate blue-grey carpenter denim gives deep black a controlled cool supporting field; the tucked waist reveals relaxed straight utility pockets and keeps the spread collar distinct. Limited value contrast and multiple pocket details prevent a completely crisp hierarchy.",
+        "version": "valet-fashion-v40-deep-black-collared-popover",
+        "reviewed": "2026-12-24",
+        "reviewer": "GitHub Copilot (runtime model identity not exposed to this agent)",
+        "evidence": "Metadata-led independently authored 30/20/20/15/15 judgments for each exact owned bottom and hem, informed by two inspected private garment references and public-safe generated product and separate hem construction photographs. Three-button short placket and folded spread collar, single wearer-left pocket; visible label reads 100% cotton. Real owner size, dimensions, weight and personal fit unknown. Straight-denim templates do not reconstruct cargo/carpenter pocket geometry or leg volume. No model appearance, shoes, background, photographic polish or pose points. AI scores are not personal ratings or editorial authority."
+      },
+      "recommendation": {
+        "title": "Black popover / Blue-grey carpenter jeans / tucked",
+        "reason": "Muted slate blue-grey carpenter denim gives deep black a controlled cool supporting field; the tucked waist reveals relaxed straight utility pockets and keeps the spread collar distinct. Limited value contrast and multiple pocket details prevent a completely crisp hierarchy.",
+        "score": 0,
+        "status": "held",
+        "mood": "everyday",
+        "principle": "Standalone collared popover with owned denim trousers and no joggers; no change to curated automatic ranks",
+        "focalPoint": "Folded spread collar and three-button pointed short placket against the selected denim"
+      }
+    },
+    "deep-black-collared-popover-shirt--blue-grey-carpenter-jeans--untucked": {
+      "assessment": {
+        "points": [
+          27,
+          16,
+          16,
+          13,
+          13
+        ],
+        "note": "A free deep-black popover over muted slate carpenter denim reads as restrained casual utility; the short chest placket supplies a small construction accent. The hem conceals upper pockets and adds length above relaxed legs, with exact drape and dimensions unknown.",
+        "version": "valet-fashion-v40-deep-black-collared-popover",
+        "reviewed": "2026-12-24",
+        "reviewer": "GitHub Copilot (runtime model identity not exposed to this agent)",
+        "evidence": "Metadata-led independently authored 30/20/20/15/15 judgments for each exact owned bottom and hem, informed by two inspected private garment references and public-safe generated product and separate hem construction photographs. Three-button short placket and folded spread collar, single wearer-left pocket; visible label reads 100% cotton. Real owner size, dimensions, weight and personal fit unknown. Straight-denim templates do not reconstruct cargo/carpenter pocket geometry or leg volume. No model appearance, shoes, background, photographic polish or pose points. AI scores are not personal ratings or editorial authority."
+      },
+      "recommendation": {
+        "title": "Black popover / Blue-grey carpenter jeans / untucked",
+        "reason": "A free deep-black popover over muted slate carpenter denim reads as restrained casual utility; the short chest placket supplies a small construction accent. The hem conceals upper pockets and adds length above relaxed legs, with exact drape and dimensions unknown.",
+        "score": 0,
+        "status": "held",
+        "mood": "everyday",
+        "principle": "Standalone collared popover with owned denim trousers and no joggers; no change to curated automatic ranks",
+        "focalPoint": "Folded spread collar and three-button pointed short placket against the selected denim"
+      }
+    }
+  }
+}

@@ -4,13 +4,16 @@ import { garmentImageName } from './garment-art';
 import { fashionReview } from './fashion-score';
 import cargoDenim from './cargo-denim-style.json' with { type: 'json' };
 import { konohaLeafId } from './konoha-leaf-data';
+import { outfitCatalogue } from './outfit-catalogue';
+import { photoTemplateFor, photographicPreviewPending } from './outfit-template';
+import { blueIvoryCheckId } from './blue-ivory-check';
 
 const ownedLooks = outfitCombinations().filter(outfit => !outfitUsesReference(outfit));
 const matchableSets = new Map<string, Outfit[]>();
 for (const outfit of ownedLooks) {
-  if (!(hasOutfitArtwork(outfit) || isCosplayOutfit(outfit) || outfit.outerId || outfit.topId === konohaLeafId || outfit.bottomId === cargoDenim.id
+  if (!(hasOutfitArtwork(outfit) || isCosplayOutfit(outfit) || outfit.outerId || outfit.topId === blueIvoryCheckId || outfit.topId === konohaLeafId || outfit.bottomId === cargoDenim.id
     || wardrobe.some(g => g.id === outfit.bottomId && (g.model === 'pleated-jogger' || g.model === 'carpenter-jeans'))
-    || wardrobe.some(g => g.id === outfit.topId && (g.model === 'hoodie' || g.model === 'sweatshirt' || g.model === 'mandarin-shirt')))) continue;
+    || wardrobe.some(g => g.id === outfit.topId && (g.model === 'hoodie' || g.model === 'sweatshirt' || g.model === 'mandarin-shirt' || g.model === 'collared-popover-shirt')))) continue;
   const key = outfitGarmentIds(outfit).sort().join('|');
   const group = matchableSets.get(key) ?? [];
   group.push(outfit);
@@ -67,6 +70,10 @@ export function combinationRequest(ids: readonly string[], sourceSite: string, e
     throw new Error('Requested styling must use exactly the selected owned pieces.');
   }
   const match = matchCollection(ids, styling);
+  const exact = styling ?? match;
+  const recipe = exact ? outfitCatalogue().flatMap(group => group.variants)
+    .find(variant => variant.privateOutfitKeys.includes(outfitKey(exact))) : undefined;
+  const template = recipe && !recipe.images && !photographicPreviewPending(recipe) ? photoTemplateFor(recipe) : undefined;
   return {
     format: 'valet-combination-request',
     version: 1,
@@ -100,6 +107,13 @@ export function combinationRequest(ids: readonly string[], sourceSite: string, e
       }),
     },
     assessment: styling ? fashionReview(styling) : null,
+    template: template ? {
+      style: template.family, sourcePhoto: template.photo, sourceSHA256: template.sha256,
+      masks: template.masks, garmentIds: recipe!.garmentIds, hem: recipe!.hem,
+      ...(template.preserveTopPattern ? { preserveTopPattern: true } : {}),
+      ...(template.retainTopPhotograph ? { retainTopPhotograph: true } : {}),
+      approximate: true, limits: template.limits, generatedImageFiles: 0,
+    } : null,
     privacy: 'Only these selected inventory details and illustrative reference paths are included. No personal photos, ratings, saved looks, diary or account data.',
     agentBrief: [
       'Use every selected garment ID; do not silently drop, replace or add owned pieces. If the selection cannot be worn together, explain that before proposing alternatives.',

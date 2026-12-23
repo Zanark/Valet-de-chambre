@@ -17,8 +17,8 @@ export class OutfitComparison {
       right: this.recipes.find(recipe => recipe.images && recipe.garmentIds.join('--') !== left.garmentIds.join('--'))!,
     };
     const combinations = outfitCatalogue().map(group => group.variants.find(recipe => recipe.images) ?? group.variants[0]);
-    const options = (['long', 'short', 'hoodie', 'sweatshirt', 'mandarin', 'layered', 'cosplay'] as const).map(mode =>
-      `<optgroup label="${mode === 'long' ? 'Full sleeves' : mode === 'short' ? 'Half sleeves' : mode === 'hoodie' ? 'Hoodies' : mode === 'sweatshirt' ? 'Sweatshirts' : mode === 'mandarin' ? 'Mandarin Collar Full Sleeve Shirts' : mode === 'cosplay' ? 'Cosplay' : 'Layered'}">${combinations.filter(recipe => outfitComposition(recipe) === mode).map(recipe =>
+    const options = (['long', 'short', 'hoodie', 'sweatshirt', 'mandarin', 'colored-shirts', 'shacket-shirt', 'layered', 'cosplay'] as const).map(mode =>
+      `<optgroup label="${mode === 'long' ? 'Full sleeves' : mode === 'short' ? 'Half sleeves' : mode === 'hoodie' ? 'Hoodies' : mode === 'sweatshirt' ? 'Sweatshirts' : mode === 'mandarin' ? 'Mandarin Collar Full Sleeve Shirts' : mode === 'colored-shirts' ? 'Colored Shirts' : mode === 'shacket-shirt' ? 'Shacket shirts' : mode === 'cosplay' ? 'Cosplay' : 'Layered'}">${combinations.filter(recipe => outfitComposition(recipe) === mode).map(recipe =>
         `<option value="${recipe.key}">${recipe.name ? `${recipe.name} / ` : ''}${recipe.garments.map(garment => garment.name).join(' + ')} / ${recipe.hem ?? 'layered'}</option>`).join('')}</optgroup>`).join('');
     root.innerHTML = `<header class="compare-heading"><div><p class="eyebrow">TWO OUTFITS. ONE VIEW.</p><h2 id="compare-title">Make the <em>comparison.</em></h2></div>
       <div class="compare-toolbar"><label>Display<select id="compare-display"><option value="preview">Model photos and colour previews</option><option value="editorial">Model editorial when available</option><option value="board">Garment boards</option></select></label><button id="compare-swap" class="secondary-button">Swap sides</button></div>

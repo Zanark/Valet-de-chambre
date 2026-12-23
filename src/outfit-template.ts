@@ -2,7 +2,6 @@ import { getGarment, isSmoothHenley, outfitGarmentIds, outfitImage, validOutfit 
 import { outfitCatalogue, type OutfitVariant } from './outfit-catalogue';
 import { editorialAsset } from './editorial-assets';
 import registeredTemplates from './outfit-photo-templates.json' with { type: 'json' };
-import './outfit-template.css';
 import { checkedColour, checkedPattern } from './checked-pattern';
 import shacketStyle from './shacket-style.json' with { type: 'json' };
 import sweatshirtStyle from './sweatshirt-style.json' with { type: 'json' };
@@ -12,8 +11,11 @@ import { cosplayHems } from './cosplay-hems';
 import { konohaLeafId } from './konoha-leaf-data';
 import carpenterContract from './carpenter-jeans-contract.json' with { type: 'json' };
 import mandarinStyle from './mandarin-style.json' with { type: 'json' };
+import coloredShirtsStyle from './colored-shirts-style.json' with { type: 'json' };
+import blueIvoryStyle from './blue-ivory-check-style.json' with { type: 'json' };
+import { blueIvoryCheckId, blueIvoryConstruction } from './blue-ivory-check';
 
-type PhotoBase = { family: string; photo: string; sha256: string; masks: { top?: string; outer?: string; bottom?: string }; colourScale?: number; fixedPhotograph?: boolean; smoothHenleyTopMask?: string; limits: string;
+type PhotoBase = { family: string; photo: string; sha256: string; masks: { top?: string; outer?: string; bottom?: string }; colourScale?: number; preserveTopPattern?: boolean; retainTopPhotograph?: boolean; fixedPhotograph?: boolean; smoothHenleyTopMask?: string; limits: string;
   constructionRepair?: { historicalPhoto: string; mask: string; maskSHA256: string; hiddenDrawcordMask: string; hiddenDrawcordMaskSHA256: string; generatedMasterPNG_SHA256: string };
   crop?: { x: number; y: number; width: number; height: number; sourceWidth: number; sourceHeight: number } };
 type PreparedBase = { pixels: ImageData; masks: { role: 'top' | 'outer' | 'bottom'; pixels: Uint8ClampedArray; reference: number }[] };
@@ -30,18 +32,49 @@ export function photographicPreviewPending(recipe: OutfitVariant): boolean {
 export function photoTemplateFor(recipe: OutfitVariant): PhotoBase {
   const top = getGarment(recipe.garmentIds[0]);
   const bottom = getGarment(recipe.garmentIds[recipe.garmentIds.length - 1]);
+  if (top.model === 'collared-popover-shirt') {
+    if (!recipe.outfit || !validOutfit(recipe.outfit) || recipe.garmentIds.length !== 2
+      || !coloredShirtsStyle.hems.includes(recipe.hem ?? '')
+      || outfitGarmentIds(recipe.outfit).join('--') !== recipe.garmentIds.join('--')) {
+      throw new Error('Colored Shirts previews require the installed standalone popover, legal hem and owned denim trousers; no joggers or layers.');
+    }
+    const key = `colored-shirts-popover-${recipe.hem}-jeans`;
+    const base = templates[key];
+    if (!base || base.fixedPhotograph || base.masks.top || base.masks.outer || !base.masks.bottom) {
+      throw new Error(`No qualified unchanged collared-popover photograph and bottom-only mask: ${key}.`);
+    }
+    return { ...base, limits: `${base.limits} ${coloredShirtsStyle.limits} ${coloredShirtsStyle.templateLimits}` };
+  }
+  if (recipe.garmentIds.includes(blueIvoryCheckId)) {
+    if (!recipe.outfit || !validOutfit(recipe.outfit)
+      || outfitGarmentIds(recipe.outfit).join('--') !== recipe.garmentIds.join('--')
+      || (recipe.outfit.outerId ? recipe.hem !== null : recipe.hem !== 'untucked')) {
+      throw new Error('Blue/ivory checked previews require their exact closed untucked or open crew/denim composition.');
+    }
+    const key = `blue-ivory-check-${recipe.outfit.outerId ? top.id === konohaLeafId ? 'open-konoha' : 'open' : 'closed'}-${blueIvoryConstruction(bottom)}`;
+    const base = templates[key];
+    if (!base || base.fixedPhotograph || !base.masks.bottom || base.masks.outer
+      || Boolean(base.masks.top) !== Boolean(recipe.outfit.outerId && top.id !== konohaLeafId)) {
+      throw new Error(`Missing construction-specific blue/ivory checked photographic base: ${key}.`);
+    }
+    return { ...base, limits: `${base.limits} ${blueIvoryStyle.limits}` };
+  }
   if (top.model === 'mandarin-shirt') {
     const descriptor = mandarinStyle.garments.find(garment => garment.id === top.id);
     if (!descriptor || !recipe.outfit || !validOutfit(recipe.outfit) || recipe.hem !== 'untucked'
       || recipe.garmentIds.length !== 2 || outfitGarmentIds(recipe.outfit).join('--') !== recipe.garmentIds.join('--')) {
       throw new Error('Mandarin previews require an installed standalone untucked shirt and supported owned trousers.');
     }
-    const key = `mandarin-${descriptor.construction}-${bottom.model === 'pleated-jogger' ? 'pleated' : 'jeans'}`;
+    const key = `${descriptor.templatePrefix ?? `mandarin-${descriptor.construction}`}-${bottom.model === 'pleated-jogger' ? 'pleated' : 'jeans'}`;
     const base = templates[key];
-    if (!base || base.fixedPhotograph || !base.masks.top || !base.masks.bottom || base.masks.outer) {
+    if (!base || base.fixedPhotograph || (descriptor.fixedTop ? base.masks.top !== undefined : !base.masks.top)
+      || !base.masks.bottom || base.masks.outer) {
       throw new Error(`No qualified band-collar photographic base and actual garment masks: ${key}.`);
     }
-    return { ...base, limits: `${base.limits} ${mandarinStyle.limits}${bottom.model !== 'pleated-jogger' ? ` ${mandarinStyle.denimTemplateLimits}` : ''}` };
+    if (top.texture === 'grouped-stripes' && !base.preserveTopPattern) {
+      throw new Error('Grouped-stripe shirts require the registered pattern-preserving photographic base.');
+    }
+    return { ...base, limits: `${base.limits} ${descriptor.previewLimits ?? ''} ${mandarinStyle.limits}${bottom.model !== 'pleated-jogger' ? ` ${mandarinStyle.denimTemplateLimits}` : ''}` };
   }
   if (top.id === konohaLeafId) {
     if (!recipe.outfit || !validOutfit(recipe.outfit)
@@ -166,11 +199,13 @@ export function outfitTemplate(recipe: OutfitVariant): string {
 export function outfitTemplateNote(recipe: OutfitVariant): string {
   if (recipe.images) return '';
   if (photographicPreviewPending(recipe)) return '<span class="template-construction-note">Tucked styling is supported; a separate tucked model photograph has not been created. Garment boards are arrangements, not worn-fit photographs.</span>';
-  const notes = `${recipe.garmentIds[0] === konohaLeafId
+  const notes = `${getGarment(recipe.garmentIds[0]).model === 'collared-popover-shirt'
+      ? `<span class="template-construction-note">${coloredShirtsStyle.limits} ${coloredShirtsStyle.templateLimits}</span>` : ''}
+    ${recipe.garmentIds[0] === konohaLeafId
       ? '<span class="template-construction-note">Konoha Leaf multicolour panels and emblem retained without top recolouring. Reused photographic cut, texture, seams, pockets and fit approximate; not a worn-fit photograph.</span>' : ''}
     ${getGarment(recipe.garmentIds[0]).model === 'mandarin-shirt'
-      ? `<span class="template-construction-note">${mandarinStyle.limits} ${getGarment(recipe.garmentIds[recipe.garmentIds.length - 1]).model === 'pleated-jogger' ? '' : mandarinStyle.denimTemplateLimits}</span>` : ''}
-    ${getGarment(recipe.garmentIds[0]).model !== 'mandarin-shirt' && getGarment(recipe.garmentIds[recipe.garmentIds.length - 1]).model === 'carpenter-jeans'
+      ? `<span class="template-construction-note">${mandarinStyle.garments.find(garment => garment.id === recipe.garmentIds[0])?.previewLimits ?? ''} ${mandarinStyle.limits} ${getGarment(recipe.garmentIds[recipe.garmentIds.length - 1]).model === 'pleated-jogger' ? '' : mandarinStyle.denimTemplateLimits}</span>` : ''}
+    ${!['mandarin-shirt', 'collared-popover-shirt'].includes(getGarment(recipe.garmentIds[0]).model) && getGarment(recipe.garmentIds[recipe.garmentIds.length - 1]).model === 'carpenter-jeans'
       ? `<span class="template-construction-note">${getGarment(recipe.garmentIds[0]).model === 'sweatshirt'
         ? carpenterContract.sweatshirtTemplateLimits
         : 'Reused carpenter photograph: historical regular base retains photographed brown geometry for relaxed brown / blue-grey; wide base retains olive geometry. Selected shirt texture, exact pockets, seams and volume remain approximate; not exact fit.'}</span>` : ''}
@@ -230,6 +265,7 @@ async function draw(canvas: HTMLCanvasElement, recipe: OutfitVariant): Promise<v
   const { width, height } = source.pixels;
   const output = new ImageData(new Uint8ClampedArray(source.pixels.data), width, height);
   for (const mask of source.masks) {
+    if (mask.role === 'top' && (base.preserveTopPattern || base.retainTopPhotograph)) continue;
     const id = recipe.garmentIds[mask.role === 'bottom' ? recipe.garmentIds.length - 1 : mask.role === 'outer' ? 1 : 0];
     const colour = getGarment(id).color;
     const colourScale = base.colourScale ?? .68;

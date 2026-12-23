@@ -27,7 +27,7 @@ export function fashionReview(outfit: Outfit) {
   const onboarded = onboardedEntries.find(entry => entry.compositions[key])
     ?? onboardedEntries.find(entry => entry.garment.id === outfit.bottomId || entry.garment.id === outfit.outerId || entry.garment.id === outfit.topId || `owned-${entry.garment.id}` === outfit.shortSleeveColor);
   const authored = onboarded?.compositions[key]?.assessment;
-  if ((onboarded || outfit.outerId !== undefined || mode === 'hoodie' || mode === 'mandarin') && !authored) throw new Error('The onboarded garment needs an exact authored assessment.');
+  if ((onboarded || outfit.outerId !== undefined || mode === 'hoodie' || mode === 'mandarin' || mode === 'colored-shirts') && !authored) throw new Error('The onboarded garment needs an exact authored assessment.');
   const bottomIndex = reviewBottomOrder.findIndex(id => id === outfit.bottomId);
   const bottomId = reviewBottomOrder[bottomIndex];
   const points = authored?.points ?? row?.[0][bottomIndex];
@@ -58,6 +58,12 @@ export function fashionReview(outfit: Outfit) {
     && authored?.version !== 'mandarin-brown-private-v1'
     && authored?.version !== 'valet-fashion-2026-12-24-olive-mandarin-untucked'
     && authored?.version !== 'valet-fashion-mandarin-black-v2-button-through'
+    && authored?.version !== 'valet-fashion-dark-maroon-mandarin-v1'
+    && authored?.version !== 'valet-fashion-baby-pink-basketweave-v1'
+    && authored?.version !== 'valet-fashion-v48-mint-mandarin-popover'
+    && authored?.version !== 'light-brown-ivory-slub-v1'
+    && authored?.version !== 'navy-grouped-stripe-mandarin-v1'
+    && authored?.version !== 'valet-fashion-blue-ivory-check-v1'
     ? ' Owner correction, 22 December 2026: these bottoms are cargo jeans, not non-denim cargo trousers. Their existing component points and reasoning are the pre-correction snapshot, not recalibrated denim assessments. Older fabric wording is not the current garment fact; denim texture and drape require reassessment. Colour, utility-pocket identity and private ratings are retained; fibre, weight and personal fit remain unknown.'
     : '';
   return {

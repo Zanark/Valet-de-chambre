@@ -1,5 +1,17 @@
 # Fashion directions for this wardrobe
 
+## Colored Shirts
+
+The new independently requested **Colored Shirts** family begins with the
+deep-black collared popover, not Mandarin or outerwear. A folded spread collar,
+three-button short placket ending below a single chest pocket and uninterrupted
+lower front determine its two separate hem photographs. Nine actual owned
+plain/cargo/carpenter denim partners give18 reviewed hem identities; all joggers,
+including Pleated Joggers, are excluded. Both normal hems remain available.
+Clean pressed presentation preserves real weave and natural drape, not reference
+lint or accidental creases. The [construction and delivery guide](COLORED-SHIRTS.md)
+records retained straight-denim template geometry and separate Actions status.
+
 ## A second Henley, with a different fabric claim
 
 The explicitly owned **Black smooth Henley** has ordinary long sleeves and a

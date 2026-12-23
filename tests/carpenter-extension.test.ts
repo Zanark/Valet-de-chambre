@@ -92,21 +92,29 @@ describe('carpenter sweatshirt extension', () => {
       const { photoTemplateFor } = await import('../src/outfit-template');
       const { fashionReview } = await import('../src/fashion-score');
       const looks = domain.outfitCombinations().filter(look => look.bottomId === contract.pendingGarment.id);
-      const mandarinKeys = domain.mandarinTops().map(top => `${top.id}--${contract.pendingGarment.id}`);
-      expect(looks.filter(look => domain.outfitMode(look) !== 'mandarin')).toHaveLength(115);
-      expect(looks.filter(look => domain.outfitMode(look) === 'mandarin').map(domain.outfitKey)).toEqual(mandarinKeys);
-      expect(new Set(looks.map(domain.outfitKey)).size).toBe(115 + mandarinKeys.length);
+      const shirtKeys = [...domain.mandarinCombinations(), ...domain.coloredShirtCombinations()]
+        .filter(look => look.bottomId === contract.pendingGarment.id).map(domain.outfitKey);
+      const checkedKeys = looks.filter(look => look.topId === 'blue-ivory-checked-shacket' || look.outerId === 'blue-ivory-checked-shacket')
+        .map(domain.outfitKey);
+      expect(looks.filter(look => !['colored-shirts', 'mandarin'].includes(domain.outfitMode(look)) && !checkedKeys.includes(domain.outfitKey(look)))).toHaveLength(115);
+      expect(looks.filter(look => ['colored-shirts', 'mandarin'].includes(domain.outfitMode(look))).map(domain.outfitKey)).toEqual(shirtKeys);
+      expect(new Set(looks.map(domain.outfitKey)).size).toBe(115 + shirtKeys.length + checkedKeys.length);
       expect(looks.every(domain.validOutfit)).toBe(true);
       expect(domain.sweatshirtCombinations().filter(look => look.bottomId === contract.pendingGarment.id)).toHaveLength(5);
-      expect(() => fashionReview(looks[0])).toThrow('exact authored assessment');
+      expect(() => fashionReview(looks.find(look => look.topId === 'white-half-sleeve')!)).toThrow('exact authored assessment');
       const recipes = outfitImageCoverage().combinations.filter(recipe => recipe.garmentIds.at(-1) === contract.pendingGarment.id);
-      expect(recipes.filter(recipe => recipe.mode !== 'mandarin')).toHaveLength(103);
-      expect(recipes.filter(recipe => recipe.mode === 'mandarin').map(recipe => recipe.privateOutfitKeys[0])).toEqual(mandarinKeys);
+      expect(recipes.filter(recipe => !['colored-shirts', 'mandarin'].includes(recipe.mode) && !recipe.garmentIds.includes('blue-ivory-checked-shacket'))).toHaveLength(103);
+      expect(recipes.filter(recipe => recipe.garmentIds.includes('blue-ivory-checked-shacket'))
+        .map(recipe => recipe.privateOutfitKeys[0])).toEqual(checkedKeys);
+      expect(recipes.filter(recipe => ['colored-shirts', 'mandarin'].includes(recipe.mode))
+        .map(recipe => recipe.privateOutfitKeys[0])).toEqual(shirtKeys);
       for (const recipe of recipes) {
         expect(recipe.supportedByApp).toBe(true);
         expect(recipe.images).toBeNull();
         const base = photoTemplateFor(recipe);
-        expect(base.limits).toMatch(/retains|retained/);
+        if (domain.getGarment(recipe.garmentIds[0]).model === 'mandarin-shirt') {
+          expect(base.family).toMatch(/^mandarin-/);
+        } else expect(base.limits).toMatch(/retains|retained/);
         expect(base.photo).not.toContain('carpenter-wide');
       }
       for (const topId of ['black-henley', 'white-tee', 'konoha-leaf-long-sleeve', 'black-oversized-hoodie']) {

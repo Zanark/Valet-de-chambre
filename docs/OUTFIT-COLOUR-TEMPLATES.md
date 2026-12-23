@@ -1,5 +1,24 @@
 # Photographic previews without an AI image for every outfit
 
+## Light-blue / pale ivory checks: closed and open are not the same base
+
+The dual-role checked garment has separate closed-untucked and open-outer
+photographs for plain, cargo and carpenter denim. Its pale-ivory squares retain
+their very faint yellow warmth; the spread collar, snaps, two flap chest
+pockets, rolled sleeves and outer checks are not recoloured. Closed wear never
+borrows a tucked hem. Open wear uses an actually owned qualified tucked crew.
+
+The already-owned Konoha Leaf inner must not disappear merely because pattern
+mixing is held. Three separate photographic interior routes retain its green
+collar, taupe yoke, rounded cream front, contrast seam and leaf emblem without
+top recolouring. A public-safe generated product conditioned an independent
+inner edit; local compositing changed only the existing inner mask. All outside
+pixels match the original open construction photograph. The six actual denim
+partners produce60 reviewed exact previews, not60 stored model rasters or
+dedicated editorials. Pocket shapes, fabric and personal fit remain approximate.
+The source-bound request and `TODO/138_BLUE_IVORY_CHECKED_SHACKET.todo` distinguish
+reviewed preparation from actual local qualification and public delivery.
+
 The owner explicitly rejected the drawn mannequin. “Code generated” means
 recolouring garments inside a realistic AI-generated model photograph, as in
 the earlier sleeve-colour implementation, not drawing a new human silhouette.

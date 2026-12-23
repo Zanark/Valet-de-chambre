@@ -11,6 +11,34 @@ spec.loader.exec_module(module)
 
 
 class PhotographicRecolouring(unittest.TestCase):
+    def test_grouped_stripe_base_keeps_every_shirt_pixel_while_trousers_change(self):
+        source = np.full((100, 100, 4), [40, 61, 96, 255], dtype=np.uint8)
+        source[:48, ::4, :3] = [86, 123, 165]
+        top = np.zeros((100, 100), dtype=np.uint8)
+        bottom = top.copy()
+        top[4:48, 4:96] = 255
+        bottom[52:96, 4:96] = 255
+        masks = {"top": Image.fromarray(top), "bottom": Image.fromarray(bottom)}
+        colours = {"top": "#ffffff", "bottom": "#eeeeee"}
+        result = np.asarray(module.recolour(Image.fromarray(source), masks, colours, preserve_top_pattern=True))
+        self.assertTrue(np.array_equal(result[top > 0], source[top > 0]))
+        self.assertTrue(np.array_equal(result[(top == 0) & (bottom == 0)], source[(top == 0) & (bottom == 0)]))
+        self.assertGreater(int(result[70, 30, :3].min()), 180)
+
+    def test_retained_pale_top_keeps_its_weave_buttons_and_pocket_while_bottom_changes(self):
+        source = np.full((80, 80, 4), [230, 202, 215, 255], dtype=np.uint8)
+        source[4:38:2, 4:76:2, :3] -= 18
+        top = np.zeros((80, 80, 3), dtype=np.uint8)
+        bottom = top.copy()
+        top[4:38, 4:76] = 255
+        bottom[42:76, 4:76] = 255
+        result = np.asarray(module.recolour(Image.fromarray(source),
+                            {"top": Image.fromarray(top), "bottom": Image.fromarray(bottom)},
+                            {"top": "#eed4df", "bottom": "#202124"}, retain_top=True))
+        self.assertTrue(np.array_equal(result[:40], source[:40]))
+        self.assertFalse(np.array_equal(result[50:70, 10:70], source[50:70, 10:70]))
+        self.assertTrue(np.array_equal(result[:, :, 3], source[:, :, 3]))
+
     def test_registered_exposure_override_is_applied_only_inside_garment_masks(self):
         source = np.full((80, 80, 4), [120, 130, 140, 255], dtype=np.uint8)
         mask = np.zeros((80, 80, 3), dtype=np.uint8)

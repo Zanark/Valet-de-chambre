@@ -1,5 +1,14 @@
 # Reviewed garment onboarding through GitHub Actions
 
+The later isolated light-brown ivory-slub Mandarin request deliberately extends
+the closed construction registry with `short-slub-popover` and `texture: slub`;
+this is not generic permission for arbitrary shirts. Its fixed photographic
+top preserves white yarns, the very short upper-chest closure and chest pocket.
+Only selected trousers are recoloured. See the [construction contract](MANDARIN-CONTRACT.md).
+The fifteen installed partners include blue-grey carpenter jeans. The parent
+must promote reviewed support and run this one request separately; a private
+prepared package is not an Action dispatch or a successful publication.
+
 This is the owner's **separate onboarding experiment**, routed by
 `.github\skills\onboard-garment-action\SKILL.md`. It does not replace or alter
 `add-wardrobe-garment`. Instructions/library publication is not website
@@ -9,6 +18,17 @@ That is first-attempt history; current delivery and subsequent recovery are
 recorded separately in the [repository delivery evidence](releases/actions-deep-black-oversized-tee.json).
 
 ## Implemented contract
+
+The separate owner-authorized **Colored Shirts** construction is documented in
+[its closed contract](COLORED-SHIRTS.md): only
+`deep-black-collared-popover-shirt`, folded spread collar, three-button short
+placket with pointed reinforcement below its single wearer-left pocket.
+Two actual hem photographs retain that black shirt unchanged, using only
+bottom masks. Actual e2 source includes the blue-grey carpenter pair: nine
+owned denim/carpenter partners yield18 exact hem keys. No joggers, including
+Pleated Joggers, no full-button/Mandarin substitute, layers or invented trousers.
+Its public-safe request is separate from pending Mandarin/shacket requests.
+Local packaging is not an executed Action or deployment.
 
 Read the current implementation before execution:
 
@@ -281,6 +301,39 @@ for subsequent recovery/deployment and independent public readback; none is
 inferred merely from the successful original validation.
 
 ## Preserve product and editorial policy
+
+### Blue / pale ivory checks: a deliberate dual-role exception
+
+The isolated `blue-ivory-checked-shacket` request implements its actual spread
+collar, full buttons/snaps and **two** flap chest pockets. Its light squares
+are pale ivory with an extremely faint yellow tint, not clean white. One
+physical `outerwear/shacket` inventory record supports a closed **untucked**
+normal shirt and an open untucked outer over a qualified tucked crew. It is
+not relabelled as a legacy long sleeve or generic one-pocket shacket.
+
+At source `e2a16a6`, six actual owned jeans yield60 exact keys: six closed
+plus54 open across eight smooth crews and the already-owned Konoha Leaf
+colour-block crew. The bottoms are blue/light-grey plain jeans,
+black/deep-charcoal/indigo cargo **denim**, and blue-grey carpenter jeans.
+Reddish/green/olive bottoms, trousers and all joggers remain excluded. The
+supplied model's inner, cap, watch and other accessories do not become owned.
+Three closed, three smooth-inner open and three retained-Konoha open photo
+bases preserve their distinct denim construction. The Konoha front/collar
+are retained photographic pixels, never a flat green recolour.
+
+All60 point tuples are authored judgments, separately held at recommendation
+rank zero; none is a personal rating or dedicated-editorial authority.
+The reviewed public-safe product is independently text-generated: the private
+retail person was not uploaded. Clean presentation removes accidental crease
+interpretation without erasing weave, seams or natural drape.
+`TODO/138_BLUE_IVORY_CHECKED_SHACKET.todo` records the actual local gate state;
+reviewed preparation does not establish qualification, publication or delivery.
+
+Independent local rehearsals can set `VALET_TEST_PORT` to a free integer port
+(1024–65535). Playwright still starts its own strict-port server with reuse
+disabled; the qualification runner still discards external `LIVE_URL`.
+The receipt records the chosen port. This does not authorize driving an
+existing owner browser or reusing another worker's server.
 
 Collection/private cards remain realistic garment-only products with local
 photo overrides. Grid cards remain garment arrangements, not per-combination

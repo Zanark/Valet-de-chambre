@@ -5,8 +5,12 @@ import yuji from '../src/yuji-style.json' with { type: 'json' };
 import { standaloneCosplayLooks, standaloneHems } from '../src/standalone-cosplay';
 import { cosplayHems } from '../src/cosplay-hems';
 import { konohaLeafId } from '../src/konoha-leaf-data';
-import { carpenterCombinations, carpenterInners, carpenterOuters, hoodieCombinations, hoodieTops, mandarinBottoms, mandarinCombinations, mandarinTops, shacketCombinations, shacketInners, shacketOuters, sweatshirtCombinations, sweatshirtTops } from '../src/wardrobe';
+import { blueIvoryCheckId, blueIvoryBottom } from '../src/blue-ivory-check';
+import { carpenterCombinations, carpenterInners, carpenterOuters, coloredShirtBottoms, coloredShirtCombinations, coloredShirtTops, hoodieCombinations, hoodieTops, mandarinBottoms, mandarinCombinations, mandarinTops, shacketCombinations, shacketOuters, sweatshirtCombinations, sweatshirtTops, wardrobe } from '../src/wardrobe';
 
+const blueBottoms = wardrobe.some(garment => garment.id === blueIvoryCheckId) ? wardrobe.filter(blueIvoryBottom) : [];
+const blueClosed = blueBottoms.length;
+const blueClosedLegacy = blueBottoms.filter(bottom => ['black-cargos', 'blue-jeans'].includes(bottom.id)).length;
 const long = onboardedEntries.filter(entry => entry.garment.model === 'long-sleeve' && entry.garment.id !== konohaLeafId).length;
 const shacketOnlyLong = onboardedEntries.filter(entry => entry.garment.id === konohaLeafId).length;
 const restricted = new Set([...cosplay.looks.map(look => look.outerId), raimon.garmentId]);
@@ -24,9 +28,14 @@ const mandarinShirts = mandarinTops().length;
 const mandarinLooks = mandarinCombinations().length;
 const mandarinLegacyLooks = mandarinCombinations().filter(look => ['blue-jeans', 'black-cargos'].includes(look.bottomId)).length;
 const mandarinKinds = new Set(mandarinBottoms().map(bottom => bottom.model)).size;
+const coloredShirts = coloredShirtTops().length;
+const coloredShirtGroups = coloredShirts * coloredShirtBottoms().length;
+const coloredShirtLooks = coloredShirtCombinations().length;
+const coloredLegacy = coloredShirtCombinations().filter(look => ['blue-jeans', 'black-cargos'].includes(look.bottomId)).length;
+const coloredKinds = new Set(coloredShirtBottoms().map(bottom => bottom.model)).size;
 const joggers = onboardedEntries.filter(entry => entry.garment.model === 'cargo-jogger').length;
 const shacketLooks = shacketCombinations().length;
-const shacketLegacyTrouserLooks = outerwear * shacketInners().length * 2;
+const shacketLegacyTrouserLooks = shacketCombinations().filter(outfit => ['black-cargos', 'blue-jeans'].includes(outfit.bottomId)).length;
 const cargoDenim = onboardedEntries.filter(entry => entry.garment.id === 'indigo-cargo-jeans').length;
 const standaloneJackets = onboardedEntries.filter(entry => entry.garment.model === 'jacket').length;
 const standaloneHoodies = onboardedEntries.filter(entry => entry.garment.id === yuji.garmentId).length;
@@ -37,30 +46,30 @@ const carpenterGroups = carpenters * carpenterOuters().length * (1 + carpenterIn
 const carpenterVariants = carpenters * carpenterOuters().length * (2 + carpenterInners().length);
 const longCount = 11 + long, halfCount = 5 + short, topCount = longCount + halfCount;
 const cargoLayers = longCount * (halfCount - 2) + 2;
-const groups = 355 + shacketOnlyLong * (5 + cargoDenim + pleated) + 5 * (6 * long + 12 * short + long * short) + shacketLooks + hoodieLooks + sweatshirtLooks + cosplayGroups
-  + cargoDenim * (topCount + longCount * halfCount) + pleated * (topCount + longCount * halfCount) + carpenterGroups + mandarinLooks;
-const variants = 435 + 2 * shacketOnlyLong * (5 + cargoDenim + pleated) + 5 * (7 * long + 13 * short + long * short) + shacketLooks + hoodieLooks + sweatshirtLooks + cosplayLooks
-  + cargoDenim * (2 * topCount + longCount * halfCount) + pleated * (2 * topCount + longCount * halfCount) + carpenterVariants + mandarinLooks;
-const supported = 332 + 2 * shacketOnlyLong * (5 + cargoDenim + pleated) + 5 * (5 * long + 13 * short + long * short) + shacketLooks + hoodieLooks + sweatshirtLooks + cosplayLooks
-  + cargoDenim * (2 * topCount + cargoLayers) + pleated * (2 * topCount + cargoLayers - 1) + carpenterVariants + mandarinLooks;
+const groups = 355 + blueClosed + shacketOnlyLong * (5 + cargoDenim + pleated) + 5 * (6 * long + 12 * short + long * short) + shacketLooks + hoodieLooks + sweatshirtLooks + cosplayGroups
+  + cargoDenim * (topCount + longCount * halfCount) + pleated * (topCount + longCount * halfCount) + carpenterGroups + mandarinLooks + coloredShirtGroups;
+const variants = 435 + blueClosed + 2 * shacketOnlyLong * (5 + cargoDenim + pleated) + 5 * (7 * long + 13 * short + long * short) + shacketLooks + hoodieLooks + sweatshirtLooks + cosplayLooks
+  + cargoDenim * (2 * topCount + longCount * halfCount) + pleated * (2 * topCount + longCount * halfCount) + carpenterVariants + mandarinLooks + coloredShirtLooks;
+const supported = 332 + blueClosed + 2 * shacketOnlyLong * (5 + cargoDenim + pleated) + 5 * (5 * long + 13 * short + long * short) + shacketLooks + hoodieLooks + sweatshirtLooks + cosplayLooks
+  + cargoDenim * (2 * topCount + cargoLayers) + pleated * (2 * topCount + cargoLayers - 1) + carpenterVariants + mandarinLooks + coloredShirtLooks;
 export const wardrobeCounts = {
-  garments: 21 + standaloneJackets + standaloneHoodies + stitchedTops + long + shacketOnlyLong + short + restricted.size + outerwear + hoodies + sweatshirts + joggers + cargoDenim + pleated + carpenters + mandarinShirts, tops: 16 + long + shacketOnlyLong + short + restricted.size + hoodies + sweatshirts + standaloneHoodies + stitchedTops + mandarinShirts, longSleeves: 11 + long + shacketOnlyLong,
+  garments: 21 + standaloneJackets + standaloneHoodies + stitchedTops + long + shacketOnlyLong + short + restricted.size + outerwear + hoodies + sweatshirts + joggers + cargoDenim + pleated + carpenters + mandarinShirts + coloredShirts, tops: 16 + long + shacketOnlyLong + short + restricted.size + hoodies + sweatshirts + standaloneHoodies + stitchedTops + mandarinShirts + coloredShirts, longSleeves: 11 + long + shacketOnlyLong,
   bottoms: 5 + joggers + cargoDenim + pleated + carpenters, ordinaryBottoms: 5 + cargoDenim + pleated, carpenters, carpenterGroups, carpenterVariants, cargoDenim, standaloneHoodies, stitchedTops,
-  halfSleeves: 5 + short + restricted.size, unrestrictedHalfSleeves: halfCount, restrictedTops: restricted.size, hoodies, hoodieLooks, sweatshirts, sweatshirtLooks, mandarinShirts, mandarinLooks, groups, variants, supported, prospective: 103 + 10 * long + cargoDenim * (longCount * halfCount - cargoLayers) + pleated * (longCount * halfCount - cargoLayers + 1),
+  halfSleeves: 5 + short + restricted.size, unrestrictedHalfSleeves: halfCount, restrictedTops: restricted.size, hoodies, hoodieLooks, sweatshirts, sweatshirtLooks, mandarinShirts, mandarinLooks, coloredShirts, coloredShirtGroups, coloredShirtLooks, groups, variants, supported, prospective: 103 + 10 * long + cargoDenim * (longCount * halfCount - cargoLayers) + pleated * (longCount * halfCount - cargoLayers + 1),
   cosplayGreyJoggerLooks: cosplay.looks.reduce((sum, look) => sum + (look.bottomIds.includes('grey-cargo-joggers') ? look.innerIds.length : 0), 0) + standaloneCosplayLooks.filter(look => look.bottomIds.includes('grey-cargo-joggers')).length,
   unrestrictedOuterLooks: (5 + cargoDenim + pleated) * (longCount + 2) + carpenters * (carpenterInners().length + 2),
-  privateKeys: 727 + 2 * shacketOnlyLong * (5 + cargoDenim + pleated) + 5 * (6 * long + 13 * short + long * short) + shacketLooks + hoodieLooks + sweatshirtLooks + cosplayLooks
-    + cargoDenim * (2 * topCount + cargoLayers + longCount) + pleated * (2 * topCount + cargoLayers - 1) + carpenterCombinations().length + mandarinLooks,
-  legacyTrouserKeys: 291 + 4 * shacketOnlyLong + 2 * (6 * long + 13 * short + long * short) + shacketLegacyTrouserLooks + sweatshirts + cosplayLegacy + mandarinLegacyLooks,
-  legacyTrouserImages: 265 + 4 * shacketOnlyLong + 2 * (5 * long + 13 * short + long * short) + shacketLegacyTrouserLooks + sweatshirts + cosplayLegacy + mandarinLegacyLooks,
+  privateKeys: 727 + blueClosed + 2 * shacketOnlyLong * (5 + cargoDenim + pleated) + 5 * (6 * long + 13 * short + long * short) + shacketLooks + hoodieLooks + sweatshirtLooks + cosplayLooks
+    + cargoDenim * (2 * topCount + cargoLayers + longCount) + pleated * (2 * topCount + cargoLayers - 1) + carpenterCombinations().length + mandarinLooks + coloredShirtLooks,
+  legacyTrouserKeys: 291 + blueClosedLegacy + 4 * shacketOnlyLong + 2 * (6 * long + 13 * short + long * short) + shacketLegacyTrouserLooks + sweatshirts + cosplayLegacy + mandarinLegacyLooks + coloredLegacy,
+  legacyTrouserImages: 265 + blueClosedLegacy + 4 * shacketOnlyLong + 2 * (5 * long + 13 * short + long * short) + shacketLegacyTrouserLooks + sweatshirts + cosplayLegacy + mandarinLegacyLooks + coloredLegacy,
   missingPhotos: variants - 57, missingSupported: supported - 57,
-  trouserLooks: 66 + 2 * shacketOnlyLong + 5 * long + 13 * short + long * short + outerwear * shacketInners().length + sweatshirts
-    + cosplay.looks.reduce((sum, look) => sum + (look.bottomIds.includes('deep-charcoal-cargos') ? look.innerIds.length : 0), 0) + standaloneCosplayLooks.filter(look => look.bottomIds.includes('deep-charcoal-cargos')).reduce((sum, look) => sum + standaloneHems(look).length, 0) + mandarinShirts,
+  trouserLooks: 66 + Number(blueClosed > 0) + 2 * shacketOnlyLong + 5 * long + 13 * short + long * short + shacketCombinations().filter(outfit => outfit.bottomId === 'deep-charcoal-cargos').length + sweatshirts
+    + cosplay.looks.reduce((sum, look) => sum + (look.bottomIds.includes('deep-charcoal-cargos') ? look.innerIds.length : 0), 0) + standaloneCosplayLooks.filter(look => look.bottomIds.includes('deep-charcoal-cargos')).reduce((sum, look) => sum + standaloneHems(look).length, 0) + mandarinShirts + 2 * coloredShirts,
   existingHenleyLooks: (5 + cargoDenim + pleated) * halfCount, existingHenleyGroups: (5 + cargoDenim + pleated) * (halfCount + 1),
   cosplayInnerLooks: (id: string) => cosplay.looks.reduce((sum, look) => sum + (look.innerIds.includes(id) ? look.bottomIds.length * cosplayHems(look).length : 0), 0),
   cosplayInnerGroups: (id: string) => cosplay.looks.reduce((sum, look) => sum + (look.innerIds.includes(id) ? look.bottomIds.length : 0), 0),
   unrestrictedOuterGroups: (5 + cargoDenim + pleated) * (1 + longCount) + carpenters * (1 + carpenterInners().length),
-  styleFamilies: 5 + Number(outerwear > 0) + Number(hoodies > 0) + Number(sweatshirts > 0) + Number(pleated > 0) + Number(carpenters > 0) + Number(mandarinShirts > 0),
-  styleVariants: 13 + standaloneJackets + standaloneHoodies + stitchedTops + cosplay.looks.length - 4 + (outerwear > 0 ? 2 : 0) + Number(hoodies > 0) + 3 * Number(sweatshirts > 0) + (pleated > 0 ? 4 : 0) + (carpenters > 0 ? 3 : 0) + (mandarinShirts > 0 ? mandarinKinds : 0),
-  styleIdentities: 19 + standaloneJackets + standaloneHoodies + 2 * stitchedTops + cosplay.looks.reduce((sum, look) => sum + cosplayHems(look).length, 0) - 4 + (outerwear > 0 ? 2 : 0) + Number(hoodies > 0) + 3 * Number(sweatshirts > 0) + (pleated > 0 ? 5 : 0) + (carpenters > 0 ? 5 : 0) + (mandarinShirts > 0 ? mandarinKinds : 0),
+  styleFamilies: 5 + Number(blueClosed > 0) + Number(outerwear > 0) + Number(hoodies > 0) + Number(sweatshirts > 0) + Number(pleated > 0) + Number(carpenters > 0) + Number(mandarinShirts > 0) + Number(coloredShirts > 0),
+  styleVariants: 13 + (blueClosed ? 3 : 0) + standaloneJackets + standaloneHoodies + stitchedTops + cosplay.looks.length - 4 + (outerwear > 0 ? 2 : 0) + Number(hoodies > 0) + 3 * Number(sweatshirts > 0) + (pleated > 0 ? 4 : 0) + (carpenters > 0 ? 3 : 0) + (mandarinShirts > 0 ? mandarinKinds : 0) + Number(coloredShirts > 0) * coloredKinds,
+  styleIdentities: 19 + (blueClosed ? 3 : 0) + standaloneJackets + standaloneHoodies + 2 * stitchedTops + cosplay.looks.reduce((sum, look) => sum + cosplayHems(look).length, 0) - 4 + (outerwear > 0 ? 2 : 0) + Number(hoodies > 0) + 3 * Number(sweatshirts > 0) + (pleated > 0 ? 5 : 0) + (carpenters > 0 ? 5 : 0) + (mandarinShirts > 0 ? mandarinKinds : 0) + Number(coloredShirts > 0) * coloredKinds * 2,
 };

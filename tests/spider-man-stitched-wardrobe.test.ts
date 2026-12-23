@@ -107,6 +107,11 @@ describe('Spider-Man integrated standalone full sleeve', () => {
       expect(outfitTemplate(recipe)).toContain('Tucked model preview not available');
       expect(outfitTemplate(recipe)).not.toContain('<canvas');
       expect(() => photoTemplateFor(recipe)).toThrow();
+      const request = combinationRequest([style.garmentId, look.bottomId],
+        'https://zanark.github.io/Valet-de-chambre/', '2026-12-24T00:00:00Z', tucked);
+      expect(request.template).toBeNull();
+      expect(request.selection.requestedHem).toBe('tucked');
+      expect(request.assessment!.edition).toBe('valet-fashion-v38-spider-man-stitched-tucked');
       const handoff = preferenceExport({ preferences: initialPreferences(), privateData: initialLife(), session: {}, storageWarnings: [] });
       expect(handoff.outfitChoices.find(choice => choice.key === outfitKey(tucked))).toMatchObject({
         artworkAvailable: false, personalRating: null, template: null,

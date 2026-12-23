@@ -268,7 +268,11 @@ test(`Styles offers reviewed colour directions and preserves unendorsed historic
       await expect(page.locator('#selected-look [data-selected-piece=charcoal-half-sleeve]')).toContainText('Owned piece');
     }
     const full = await openStyle(page, 'minimal');
-    await expect(full.locator('.style-card')).toHaveCount(2);
+    const fullVariants = fashionDirections.find(style => style.id === 'minimal')!.variants;
+    await expect(full.locator('.style-card')).toHaveCount(fullVariants.length);
+    for (const variant of fullVariants) {
+      await expect(full.locator(`[data-style="${variant.id}"]`)).toHaveCount(1);
+    }
     const henley = await openStyle(page, 'texture');
     await expect(henley.locator('.style-card')).toHaveCount(2);
     await expect(page.locator('[data-style=utility]')).toHaveCount(0);
@@ -835,6 +839,7 @@ for (const [index, viewport] of [
       await bounds(page);
     }
     expect([...seen]).toEqual(garmentIds);
+    await page.locator('#garments .garment-card').last().scrollIntoViewIfNeeded();
     expect(await page.locator('#garments').evaluate(node => node.scrollTop)).toBeGreaterThan(0);
     expect(await page.locator('.filters button').first().evaluate(node =>
       Number.parseFloat(getComputedStyle(node).fontSize))).toBe(12);

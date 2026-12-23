@@ -76,13 +76,16 @@ export function createReceipt(settings, inputSha256, startedAt = new Date().toIS
     localIntegrationPassed: false, fullSuitePassed: false,
     deliveryVerified: false, sourcePublished: false, deploymentTriggered: false, publicSiteVerified: false,
     node: process.version, browser: process.env.CI ? 'chromium' : 'msedge',
+    browserPort: Number(process.env.VALET_TEST_PORT ?? 4178),
     domainWorkers: settings['domain-workers'] ? Number(settings['domain-workers']) : null,
     inputSha256, stages: plan(settings).map(stage => ({ ...stage, status: 'not-run' })),
   };
 }
 
 export function runDirectory(garments) {
-  const scope = garments.length === 1 ? garments[0] : `batch-${garments.join('-')}`;
+  const label = garments.length === 1 ? garments[0] : `batch-${garments.join('-')}`;
+  const scope = label.length <= 100 ? label
+    : `batch-${garments.length}-${createHash('sha256').update(JSON.stringify(garments)).digest('hex').slice(0, 16)}`;
   return join(root, '.local', 'garment-onboarding', scope, 'checks',
     `${new Date().toISOString().replace(/[:.]/g, '-')}-${process.pid}-${randomUUID()}`);
 }

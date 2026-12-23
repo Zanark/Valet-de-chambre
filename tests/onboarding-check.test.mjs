@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { join } from 'node:path';
+import { basename, dirname, join } from 'node:path';
 import { test } from 'node:test';
 import { browserArgs, createReceipt, options, plan, runDirectory, runStages, toolsTitle, verifyReport } from '../scripts/check-garment-onboarding.mjs';
 import { domainArgs } from '../scripts/test-domain.mjs';
@@ -35,7 +35,7 @@ test('bounded domain concurrency preserves every stage, assertion selection and 
   normalArgs[1] = '--maxWorkers=1';
   assert.deepEqual(domainArgs('1'), normalArgs);
   assert.deepEqual(domainArgs().slice(2), ['--dir', 'tests', 'wardrobe.test.ts', 'life.test.ts', 'wardrobe-insights.test.ts', 'spending.test.ts',
-    'carpenter-extension.test.ts', 'mandarin-style.test.ts', 'outfit-preview.test.ts']);
+    'carpenter-extension.test.ts', 'mandarin-style.test.ts', 'colored-shirts.test.ts', 'outfit-preview.test.ts']);
   assert.throws(() => domainArgs('3'));
   for (const workers of ['0', '3', '1.5', 'many']) {
     assert.throws(() => options(['--garment', 'konoha-leaf-long-sleeve', '--domain-workers', workers]));
@@ -139,6 +139,15 @@ test('the garment selector distinguishes exact stable IDs', () => {
   assert.ok(grep.test('other.spec.ts export @onboarding-inventory'));
   assert.ok(!grep.test('garment-onboarding.spec.ts dark-navy-half-sleeve onboarding at 390px'));
   assert.ok(!grep.test('garment-onboarding.spec.ts navy-half-sleeve-other onboarding at 390px'));
+});
+
+test('large exact-ID batches use bounded private path components without losing receipt scope', () => {
+  const ids = Array.from({ length: 10 }, (_, index) => `owned-garment-with-a-long-descriptive-stable-name-${index}`);
+  const scope = (values) => basename(dirname(dirname(runDirectory(values))));
+  assert.match(scope(ids), /^batch-10-[a-f0-9]{16}$/);
+  assert.equal(scope(ids), scope([...ids]));
+  assert.notEqual(scope(ids), scope([...ids.slice(0, -1), 'another-owned-garment']));
+  assert.deepEqual(createReceipt(options(ids.flatMap(id => ['--garment', id])), 'hash').garments, ids);
 });
 
 test('missing target, skips, expected failures, retries and runner errors never count as a pass', () => {

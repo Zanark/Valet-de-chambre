@@ -104,7 +104,7 @@ test('spider-man-stitched-top onboarding preserves attached red sleeves across e
   await bounds(page);
 });
 
-test('spider-man-stitched-top onboarding puts both hems in Full sleeves and keeps tucked private state separate', async ({ page }) => {
+test('spider-man-stitched-top onboarding puts both hems in Full sleeves and keeps tucked private state separate', { tag: '@onboarding-inventory' }, async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('./'); await enter(page);
   const cosplay = await openStyle(page, 'cosplay');

@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "styleId": "colored-shirts",
+  "name": "Colored Shirts",
+  "garment": {
+    "id": "deep-black-collared-popover-shirt",
+    "color": "#141516",
+    "family": "black",
+    "model": "collared-popover-shirt",
+    "neckline": "spread"
+  },
+  "hems": ["tucked", "untucked"],
+  "bottomModels": ["jeans", "carpenter-jeans"],
+  "denimCargo": { "model": "cargo", "texture": "denim" },
+  "layers": false,
+  "limits": "Standalone spread-collar popover shirt, not a Mandarin shirt or shacket. This garment alone has three chest buttons and a short placket ending slightly below its single wearer-left pocket in pointed reinforcement, never a button-through front. Both normal hems use separate photographic bases. Jeans and trousers only: owned plain denim, cargo denim and carpenter jeans; no joggers, including Pleated Joggers, and no layers. The visible label reads 100% cotton; size, dimensions, weight and personal fit remain unknown.",
+  "templateLimits": "Reused fictional adult Indian male style photographs retain the deep-black shirt unchanged; only the trouser cloth is recoloured. Straight-denim base pockets, seams, wash and leg volume do not reconstruct selected cargo or carpenter construction. Colour, weave, dimensions and fit are approximate, not a photograph of the actual owned garment, new dedicated exact-outfit editorial or wear evidence."
+}

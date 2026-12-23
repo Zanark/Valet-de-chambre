@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import type { OnboardedEntry } from '../src/garment-onboarding';
 import type { Outfit } from '../src/wardrobe';
+import blueIvory from '../src/blue-ivory-check-style.json' with { type: 'json' };
 
 vi.mock('../src/onboarded-garments.generated', async importOriginal => {
   const original = await importOriginal<typeof import('../src/onboarded-garments.generated')>();
@@ -73,7 +74,9 @@ describe('owned full-sleeve outerwear domain', () => {
     expect(shacketInners().map(inner => inner.id)).toEqual([...style.innerIds, konohaLeafId].filter(id => wardrobe.some(g => g.id === id)));
     expect(shacketBottoms().map(bottom => bottom.id)).toEqual([...style.bottomIds,
       ...wardrobe.filter(garment => garment.id === 'indigo-cargo-jeans').map(garment => garment.id), ...pleatedJoggerIds]);
-    expect(shacketCombinations()).toHaveLength(shacketOuters().length * shacketInners().length * shacketBottoms().length);
+    const restricted = shacketOuters().some(outer => outer.id === blueIvory.id);
+    expect(shacketCombinations()).toHaveLength((shacketOuters().length - Number(restricted)) * shacketInners().length * shacketBottoms().length
+      + (restricted ? blueIvory.innerIds.length * blueIvory.bottomIds.length : 0));
     expect(shacketCombinations().every(validOutfit)).toBe(true);
     expect(outfitCombinations().filter(outfit => shacketOuters().some(outer => outer.id === outfit.outerId))).toEqual(shacketCombinations());
     for (const topId of ['brown-waffle', 'black-henley', 'grey-ribbed', 'white-half-sleeve', 'unowned-yellow-tee', look.outerId!]) {
@@ -133,7 +136,7 @@ describe('owned full-sleeve outerwear domain', () => {
       .toContain('Inner tucked / outer open, untucked');
     const coverage = outfitImageCoverage();
     expect(coverage.combinations.filter(candidate => shacketOuters().some(outer => outer.id === candidate.outerId)))
-      .toHaveLength(shacketOuters().length * shacketInners().length * shacketBottoms().length);
+      .toHaveLength(shacketCombinations().length);
     expect(coverage.inventory.garments).toBe(wardrobeCounts.garments);
     expect(coverage.summary).toMatchObject({
       garmentCombinations: wardrobeCounts.groups, styledPhotoTarget: wardrobeCounts.variants,

@@ -27,13 +27,17 @@ def linear(value):
     return np.where(value <= .04045, value / 12.92, ((value + .055) / 1.055) ** 2.4)
 
 
-def recolour(photo, masks, colours, checked=None, colour_scale=.68):
+def recolour(photo, masks, colours, checked=None, colour_scale=.68, preserve_top_pattern=False, retain_top=False):
     original = np.asarray(photo.convert("RGBA"))
     output = original.copy()
     luminance = linear(original[:, :, :3].astype(float) / 255) @ np.array([.2126, .7152, .0722])
     union = np.zeros(original.shape[:2], dtype=bool)
     for role in ("top", "outer", "bottom"):
+        if role == "top" and retain_top:
+            continue
         if role not in masks:
+            continue
+        if role == "top" and preserve_top_pattern:
             continue
         mask = masks[role]
         weight = np.asarray(mask.convert("RGB"))[:, :, 0].astype(float) / 255
@@ -111,11 +115,15 @@ def prepare(request, output, draft=False):
                         raise ValueError("Photographic masks must match their base.")
                     masks[role] = image.copy()
             ids = recipe["garmentIds"]
+            if owned[ids[0]].get("texture") == "grouped-stripes" and not base.get("preserveTopPattern"):
+                raise ValueError("Grouped-stripe shirts require a pattern-preserving photographic base.")
             colours = {role: owned[ids[-1 if role == "bottom" else 1 if role == "outer" else 0]]["color"] for role in masks}
             outer_id = ids[1] if len(ids) == 3 else None
             result = recolour(photo, masks, colours,
                               (outer_id, checks[outer_id]["palette"]) if outer_id in checks else None,
-                              colour_scale=base.get("colourScale", .68))
+                              colour_scale=base.get("colourScale", .68),
+                              preserve_top_pattern=base.get("preserveTopPattern", False),
+                              retain_top=base.get("retainTopPhotograph", False))
             path = preview_root / f"{composition}.png"
             result.save(path, "PNG")
             rendered[composition] = (result, path)
@@ -125,6 +133,8 @@ def prepare(request, output, draft=False):
             "masks": {role: {"path": path, "sha256": hashed(ROOT / "public" / path)} for role, path in paths.items()},
             "previewSHA256": hashed(rendered[composition][1]),
             "limits": base["limits"],
+            **({"preserveTopPattern": True} if base.get("preserveTopPattern") else {}),
+            **({"retainTopPhotograph": True} if base.get("retainTopPhotograph") else {}),
         })
     template_receipt = {
         "schemaVersion": 1, "garmentId": manifest["garment"]["id"],

@@ -1,5 +1,42 @@
 # A wardrobe, not a shopping list
 
+## 24 December 2026 - The request did not need a photograph
+
+Living **v191-the-request-did-not-need-a-photograph** has214 scenes/175 sources
+through05:19:18.365729IST. Actual final-download testing repaired independent
+stripe/fabric retention flags, earning an earlier complete80-item local gate.
+The separate70-item release exercise then found stale immutable carpenter
+URLs and a genuine new helper regression: deliberately unavailable tucked
+photography prevented its otherwise valid request from downloading. The
+explicit pending/null contract now survives; no photograph is substituted.
+Four focused cases/rebuild/all18 affected actual Edge journeys pass.
+
+A fresh complete ten-ID run is running after that last runtime change.
+Earlier local receipts, actual failed hosted runs, source push, separate
+garment Actions and public delivery remain distinct. The frozen198-page book
+and509-page/205-scene journal are unchanged; these living additions have not
+yet been rendered or visually reviewed.
+
+## 24 December 2026 - The push was not the website
+
+Living **v190-the-push-was-not-the-website** contains213 scenes and174 sources
+through the actual04:47:08.159383IST recording checkpoint. The locally
+qualified Collection/Look source3670d9c is pushed, but actual Website
+51453489998 attempt2 fails four checks and does not deploy. Brown retry
+51453489876 passes both exact garment journeys before a shared overview-image
+fixture fails; it also publishes nothing. These later facts supersede the
+pending run descriptions below, not their historical failures.
+
+Ten available reviewed packages reproduce198 recipes non-draft. Their private,
+sequential80-garment composite passes build195domains, then exposes a real
+stylesheet import across the new export/Node-test boundary. Browser-entry
+stylesheet ownership preserves identical built CSS/JS and restores291-case
+collection; a fresh complete browser gate is still pending. Dedicated blue/
+pale-ivory worker success remains attributed separately. No composite publisher
+receipt, extra editorial, fresh pose audit or owner appearance acceptance is
+inferred. The earlier198-page book and509-page/205-scene journal remain frozen;
+these new living scenes have not been rendered or visually reviewed.
+
 ## 24 December 2026 - The photograph had two exposure settings
 
 The first real blue-jeans Action did not reach publication. Its pixel gate

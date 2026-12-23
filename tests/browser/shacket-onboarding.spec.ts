@@ -1,11 +1,12 @@
 import { readFile } from 'node:fs/promises';
 import { expect, test } from '@playwright/test';
 import { wardrobe, shacketOuters } from '../../src/wardrobe';
+import { blueIvoryCheckId } from '../../src/blue-ivory-check';
 import { outfitCatalogue } from '../../src/outfit-catalogue';
 import shacketCrop from '../../src/shacket-photo-crop.json' with { type: 'json' };
 import { boardCard, bounds, choosePieces, chooseShacket, click, enter, openOptions, openStyle, tool } from './viewport-helpers';
 
-for (const outer of shacketOuters().map(garment => garment.id)) {
+for (const outer of shacketOuters().filter(garment => garment.id !== blueIvoryCheckId).map(garment => garment.id)) {
 const key = `white-tee--black-cargos--outer-${outer}`;
 const ordered = ['white-tee', outer, 'black-cargos'];
 const combination = ordered.join('--');

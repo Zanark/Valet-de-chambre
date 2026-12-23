@@ -3,16 +3,76 @@
   "styleId": "mandarin-collar",
   "name": "Mandarin Collar Full Sleeve Shirts",
   "garments": [
-    { "id": "brown-mandarin-collar-shirt", "color": "#352a26", "family": "brown", "construction": "button-through" },
-    { "id": "olive-green-mandarin-collar-shirt", "color": "#292d25", "family": "olive", "construction": "popover" },
-    { "id": "black-mandarin-collar-shirt", "color": "#18191a", "family": "black", "construction": "button-through" }
+    {
+      "id": "brown-mandarin-collar-shirt",
+      "color": "#352a26",
+      "family": "brown",
+      "construction": "button-through"
+    },
+    {
+      "id": "olive-green-mandarin-collar-shirt",
+      "color": "#292d25",
+      "family": "olive",
+      "construction": "popover"
+    },
+    {
+      "id": "black-mandarin-collar-shirt",
+      "color": "#18191a",
+      "family": "black",
+      "construction": "button-through"
+    },
+    {
+      "id": "dark-maroon-mandarin-collar-shirt",
+      "color": "#4b2028",
+      "family": "maroon",
+      "construction": "button-through"
+    },
+    {
+      "id": "light-brown-slub-mandarin-shirt",
+      "color": "#ac9577",
+      "family": "brown",
+      "construction": "short-slub-popover",
+      "texture": "slub",
+      "fixedTop": true,
+      "placket": "very-short-upper-chest",
+      "pocket": "one-wearer-left-patch"
+    },
+    {
+      "id": "navy-striped-mandarin-shirt",
+      "color": "#283d60",
+      "family": "navy",
+      "construction": "grouped-stripe-button-through",
+      "texture": "grouped-stripes"
+    },
+    {
+      "id": "baby-pink-textured-mandarin-shirt",
+      "color": "#eed4df",
+      "family": "pink",
+      "construction": "basketweave-button-through",
+      "texture": "basketweave"
+    },
+    {
+      "id": "mint-mandarin-popover-shirt",
+      "color": "#adb7a2",
+      "family": "green",
+      "construction": "popover",
+      "templatePrefix": "mandarin-mint-popover",
+      "previewLimits": "Pale mint/sage colour approximation over a native short chest-placket band-collar photograph. The product reference shows the owned shirt's light buttons, angled pocket corners, tonal emblem and rolled full sleeves; the reused model retains its photographed pocket, button detail and unrolled cuffs. Fine weave, curved high-low hem depth, dimensions and drape remain approximate, not a reconstruction of actual worn fit."
+    }
   ],
   "model": "mandarin-shirt",
   "neckline": "mandarin",
   "hem": "untucked",
   "layers": false,
-  "bottomModels": ["jeans", "carpenter-jeans", "pleated-jogger"],
-  "denimCargo": { "model": "cargo", "texture": "denim" },
+  "bottomModels": [
+    "jeans",
+    "carpenter-jeans",
+    "pleated-jogger"
+  ],
+  "denimCargo": {
+    "model": "cargo",
+    "texture": "denim"
+  },
   "templatePrefix": "mandarin",
   "denimTemplateLimits": "Reused straight-denim photograph: selected cargo/carpenter pockets, seams, wash and relaxed or wide leg volume are not reconstructed. Shirt and trouser colour, cloth, dimensions and personal fit remain approximate.",
   "limits": "Construction support is not inventory. Only explicitly owned Action-generated entries install these shirts. Standalone untucked only, no cargo joggers, tucked variants or extra layers. Honest band-collar photographs retain their actual button-through or short popover front, full cuffs, chest pocket and curved hem. Reused style photographs are not new dedicated exact-outfit editorials, wear evidence or personal likeness."

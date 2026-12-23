@@ -14,7 +14,7 @@ const requested = new Set((process.env.VALET_ONBOARDING_IDS ?? '').split(',').fi
 const namedCosplayIds = new Set([...cosplay.looks.map(look => look.outerId), cosplay.greenJoggersId, ...standaloneCosplayLooks.map(look => look.garmentId)]);
 // Named cosplay, Konoha Leaf and pleated-only requests remain outside the qualified Actions fixtures.
 for (const entry of onboardedEntries.filter(entry => requested.has(entry.garment.id)
-  && entry.garment.id !== konohaLeafId && !namedCosplayIds.has(entry.garment.id)
+  && entry.garment.id !== konohaLeafId && entry.garment.id !== 'blue-ivory-checked-shacket' && !namedCosplayIds.has(entry.garment.id)
   && entry.garment.model !== 'pleated-jogger')) {
   const groups = outfitCatalogue().filter(group => group.variants.some(variant => variant.garmentIds.includes(entry.garment.id)));
   const variants = groups.flatMap(group => group.variants.filter(variant => variant.supportedByApp));
@@ -28,6 +28,7 @@ for (const entry of onboardedEntries.filter(entry => requested.has(entry.garment
   const shacket = entry.garment.category === 'outerwear' && entry.garment.model === 'shacket';
   const carpenter = entry.garment.model === 'carpenter-jeans';
   const mandarin = entry.garment.model === 'mandarin-shirt';
+  const coloredShirt = entry.garment.model === 'collared-popover-shirt';
   const cargoDenim = entry.garment.category === 'bottom' && entry.garment.texture === 'denim' && !carpenter;
   const hoodieFever = entry.garment.model === 'hoodie' || entry.garment.model === 'cargo-jogger';
   test(`${id} onboarding reproduces every reviewed template and exports its exact owned pieces at ${width}px part ${part + 1}`, async ({ page }, testInfo) => {
@@ -40,9 +41,9 @@ for (const entry of onboardedEntries.filter(entry => requested.has(entry.garment
       await click(page, page.locator('[data-category="top"]'));
       await click(page, page.locator('[data-collection-type="shackets"]'));
       await expect(page.locator(`#garments [data-garment="${id}"]`)).toBeVisible();
-    } else if (mandarin) {
+    } else if (mandarin || coloredShirt) {
       await click(page, page.locator('[data-category="top"]'));
-      await click(page, page.locator('[data-collection-type="mandarin-collar"]'));
+      await click(page, page.locator(`[data-collection-type="${coloredShirt ? 'colored-shirts' : 'mandarin-collar'}"]`));
       await expect(page.locator(`#garments [data-garment="${id}"]`)).toBeVisible();
     } else if (carpenter || cargoDenim) {
       await click(page, page.locator('[data-category="bottom"]'));
@@ -57,6 +58,13 @@ for (const entry of onboardedEntries.filter(entry => requested.has(entry.garment
     await page.locator('#board-garment').selectOption(id);
     const actualKeys = new Set(variants.flatMap(variant => variant.privateOutfitKeys));
     expect([...actualKeys].sort()).toEqual(Object.keys(entry.compositions).sort());
+    if (coloredShirt) {
+      expect(groups).toHaveLength(9);
+      expect(variants).toHaveLength(18);
+      expect(new Set(variants.map(variant => variant.hem))).toEqual(new Set(['tucked', 'untucked']));
+      expect(variants.every(variant => !variant.garmentIds.some(piece => piece.includes('jogger')))).toBe(true);
+      await page.locator('#board-mode').selectOption('colored-shirts');
+    }
     if (mandarin) {
       expect(variants.map(variant => variant.outfit!.bottomId).sort()).toEqual(mandarinBottoms().map(bottom => bottom.id).sort());
       for (const variant of variants) {
@@ -119,6 +127,25 @@ for (const entry of onboardedEntries.filter(entry => requested.has(entry.garment
       expect(difference.changedAlpha).toBe(0);
       expect(difference.mean, variant.key).toBeLessThan(.25);
       expect(difference.largeErrors, variant.key).toBe(0);
+      if (entry.garment.texture === 'grouped-stripes') {
+        const preserved = await template.locator('canvas').evaluate(async (canvas: HTMLCanvasElement, photo) => {
+          const image = new Image(); image.crossOrigin = 'anonymous'; image.src = new URL(photo, location.href).href;
+          await image.decode();
+          const base = document.createElement('canvas'); base.width = 600; base.height = 800;
+          const context = base.getContext('2d')!; context.drawImage(image, 0, 0);
+          const expected = context.getImageData(0, 0, 600, 800).data;
+          const actual = canvas.getContext('2d')!.getImageData(0, 0, 600, 800).data;
+          let changed = 0;
+          // A native upper-torso rectangle contains both navy ground and stripe
+          // groups; plain recolouring must not flatten or recolour either.
+          for (let y = 175; y < 320; y++) for (let x = 250; x < 355; x++) {
+            const offset = (y * 600 + x) * 4;
+            if ([0, 1, 2, 3].some(channel => actual[offset + channel] !== expected[offset + channel])) changed++;
+          }
+          return changed;
+        }, (await template.getAttribute('data-template-photo'))!);
+        expect(preserved, `${variant.key}: native grouped stripe fabric must survive unchanged`).toBe(0);
+      }
       await expect(template.locator('canvas')).toHaveAccessibleName(/Reused fictional model, approximate colours and base fabric/);
       await expect(template.locator('.template-label')).toHaveCount(0);
       if (shacket || variant.hem !== null || variant.garmentIds[0] === 'black-henley') {
@@ -133,6 +160,14 @@ for (const entry of onboardedEntries.filter(entry => requested.has(entry.garment
         expect(request.selection.requestedHem).toBe('untucked');
         expect(request.selection.layerOrder).toEqual([id]);
         expect(request.selection.outerId).toBeUndefined();
+        if (entry.garment.texture === 'grouped-stripes') expect(request.template).toMatchObject({
+          preserveTopPattern: true, style: 'mandarin-grouped-stripe-button-through',
+          garmentIds: variant.garmentIds, hem: 'untucked', generatedImageFiles: 0,
+        });
+        if (entry.garment.texture === 'basketweave') expect(request.template).toMatchObject({
+          retainTopPhotograph: true, style: 'mandarin-basketweave-button-through',
+          garmentIds: variant.garmentIds, hem: 'untucked', generatedImageFiles: 0,
+        });
       }
       if (shacket) {
         expect(request.selection.outerId).toBe(id);
@@ -162,16 +197,25 @@ for (const entry of onboardedEntries.filter(entry => requested.has(entry.garment
       await page.reload(); await enter(page);
       await page.locator('.panel-tabs [data-panel=preview]').click();
       await expect(page.locator('#selected-look')).toHaveAttribute('data-outer', id);
-    } else if (mandarin) {
-      const family = await openStyle(page, 'mandarin-collar');
-      const shirts = family.locator('[data-gallery-shirt="mandarin-collar"]');
-      if (await shirts.isEnabled()) await shirts.selectOption(id);
-      else await expect(shirts.locator('option')).toHaveCount(1);
-      await expect(shirts).toHaveValue(id);
-      await family.locator('[data-gallery-bottom="mandarin-collar"][data-trouser-kind="cargo"]').selectOption('black-cargos');
-      await expect(family.locator('[data-gallery-tuck],[data-gallery-outer],[data-gallery-outerwear]')).toHaveCount(0);
+    } else if (mandarin || coloredShirt) {
+      const style = coloredShirt ? 'colored-shirts' : 'mandarin-collar';
+      const family = await openStyle(page, style);
+      const shirts = family.locator(`[data-gallery-shirt="${style}"]`);
+      if (await shirts.locator('option').count() === 1) {
+        await expect(shirts).toBeDisabled();
+        await expect(shirts).toHaveValue(id);
+      } else {
+        await shirts.selectOption(id);
+      }
+      await family.locator(`[data-gallery-bottom="${style}"][data-trouser-kind="cargo"]`).selectOption('black-cargos');
+      await expect(family.locator('[data-gallery-outer],[data-gallery-outerwear]')).toHaveCount(0);
+      if (coloredShirt) {
+        await expect(family.locator('[data-gallery-tuck]')).toHaveCount(2);
+        await click(page, family.locator('[data-gallery-tuck="tucked"]'));
+        await expect(family.locator('[data-gallery-bottom][data-trouser-kind="pleated-jogger"]')).toHaveCount(0);
+      } else await expect(family.locator('[data-gallery-tuck]')).toHaveCount(0);
       await expect(family.locator('[data-gallery-bottom][data-trouser-kind="cargo-jogger"]')).toHaveCount(0);
-      const button = family.locator('[data-style="mandarin-cargo"]');
+      const button = family.locator(`[data-style="${coloredShirt ? 'colored-shirts-cargo' : 'mandarin-cargo'}"]`);
       const key = `${id}--black-cargos`;
       await expect(button).toHaveAttribute('data-outfit-key', key);
       await click(page, button);
@@ -202,6 +246,10 @@ for (const entry of onboardedEntries.filter(entry => requested.has(entry.garment
       expect(handoff.privateTools.ratings[key]).toBe(4);
       expect(handoff.outfitChoices.find((look: { key: string }) => look.key === key).fashionAssessment.edition)
         .toBe(entry.compositions[key].assessment.version);
+      if (entry.garment.texture === 'grouped-stripes') {
+        expect(handoff.outfitChoices.find((look: { key: string }) => look.key === key).template)
+          .toMatchObject({ preserveTopPattern: true, style: 'mandarin-grouped-stripe-button-through' });
+      }
     } else if (carpenter) {
       const family = await openStyle(page, 'carpenter-jeans');
       await family.locator('[data-gallery-shirt="carpenter-jeans"]').selectOption('deep-black-oversized-tee');

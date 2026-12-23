@@ -1,0 +1,414 @@
+{
+  "schemaVersion": 1,
+  "mode": "add",
+  "garment": {
+    "id": "black-mandarin-collar-shirt",
+    "name": "Black Mandarin Collar Full Sleeve Shirt",
+    "category": "top",
+    "color": "#18191a",
+    "family": "black",
+    "detail": "Owner-confirmed black shirt with low band / mandarin collar, full button-through front down to the curved untucked hem, subtle wearer-left chest pocket, full sleeves and buttoned cuffs. Same fit as the other supplied shirts is the owner's comparison, not a measured personal-fit claim. Size, fibre, weight and exact dimensions unknown. Untucked standalone only; no layers. Generated product imagery is an approximation, not an actual garment photograph.",
+    "size": null,
+    "model": "mandarin-shirt",
+    "neckline": "mandarin"
+  },
+  "ownership": {
+    "confirmed": true,
+    "evidence": "Owner explicitly confirmed ownership of the black mandarin-collar full-sleeve shirt; size, fibre and weight remain unknown."
+  },
+  "publicSafe": true,
+  "sessionId": "35878f05-4b2c-4ea9-9b25-2670919ad3b3",
+  "product": {
+    "path": "onboarding/requests/black-mandarin-collar-shirt/product.png",
+    "sha256": "f4671526ed81adf576514fd41950186c66341813fd3a5651986373e38ba52fb1",
+    "provenance": "Local black colour derivative of the reviewed brown AI-generated garment-only full button-through photograph. Linear-light luminance modulation preserves photographic shading. Generated near-opaque fabric interiors with source alpha above200 are normalized to255; transparent margins and lower-alpha silhouette edges are retained. No drawn shirt, added button clone or new AI generation is represented. Source1199x1312 generated brown button-through master; cloth-sampled luminance maps to approximate #18191a. Whole-garment proportional Lanczos downsample/placement gives600x800 RGBA; unchanged repository outlined_product helper and lossless WebP settings produce the triple."
+  },
+  "review": {
+    "reviewer": "GitHub Copilot; underlying worker model identity unavailable",
+    "reviewed": "2026-12-24",
+    "notes": "Actual supplied black references independently rechecked: full button-through front, never an owner-directed popover. All15 exact untucked recolours and native black/dark/light boundaries reviewed using existing brown button-through photographs and unchanged actual garment masks. Garment-only full-button native master and all three product editions reviewed; source cloth interiors normalized opaque with transparent feathered boundaries retained. Source-bound non-draft reproduction uses the explicitly controller-integrated local future inventory containing the owned blue-grey carpenter, not evidence of hosted success or public installation. Plain denim retains photographed geometry rather than reconstructing cargo/carpenter pockets, loops or width. No new generation, pose audit, personal stars or dedicated editorial. No human acceptance, full qualification or publication claimed.",
+    "outputs": {
+      "opaque": "56d32c0ba0ef66a135042704c46a13488a48dbac7c52b70f2d3fcc80cab13bbd",
+      "transparent": "3b5aa29b83162255f750bacf541fd9ad0e1b4274e818258054eba041c6a475c3",
+      "outlined": "76d928460977089c39bb9891e36b0da65273d696a552af9875a0b225603f711d",
+      "templates": "308d9316591d31cb9f724484d800e8711d56b8c6112b3809a56fc6b4626c492b"
+    }
+  },
+  "compositions": {
+    "black-mandarin-collar-shirt--blue-jeans": {
+      "recommendation": {
+        "title": "Ink Above Washed Blue",
+        "mood": "minimal",
+        "reason": "Held independently of the 74/100 authored fashion assessment; no curation promotion was authorized. Blue denim is permitted but secondary; no invented footwear, tuck or extra layer is used to strengthen it.",
+        "score": 0,
+        "status": "held",
+        "principle": "Neutral black leaves the washed, cool blue legible, but this dark-top/blue-denim pairing remains secondary in the owner's edit rather than a lead colour recommendation.",
+        "focalPoint": "The lighter washed trousers separate clearly from the black torso; attention moves downward, so the subtle band collar needs close viewing."
+      },
+      "assessment": {
+        "points": [
+          22,
+          16,
+          15,
+          11,
+          10
+        ],
+        "note": "Colour relationship (22/30): Neutral black leaves the washed, cool blue legible, but this dark-top/blue-denim pairing remains secondary in the owner's edit rather than a lead colour recommendation. Value and focal hierarchy (16/20): The lighter washed trousers separate clearly from the black torso; attention moves downward, so the subtle band collar needs close viewing. Silhouette and layering (15/20): An untucked curved shirt hem over the described straight jeans is a coherent casual arrangement; neither shirt dimensions nor the actual overlap is known. Texture and detail integration (11/15): The continuous full-length button line and small chest pocket give an ordered vertical shirt detail against washed denim without a second utility-pocket system; exact weave remains unknown. Style coherence and character (10/15): A relaxed band-collar-shirt-and-denim direction is readable, though less distinctive for this edit than the muted warm or grey alternatives. Limitation: Blue denim is permitted but secondary; no invented footwear, tuck or extra layer is used to strengthen it.",
+        "version": "valet-fashion-mandarin-black-v2-button-through",
+        "reviewed": "2026-12-24",
+        "reviewer": "GitHub Copilot; underlying worker model identity unavailable",
+        "evidence": "Metadata-led exact untucked owned-pairing assessments, corrected after both actual supplied black references were independently reopened and confirmed full button-through construction. All five dimensions of all fifteen pairs reconsidered: black palette, described untucked silhouette and bottom choices are unchanged, so component points remain justified; every texture/detail explanation is newly authored for the continuous button front. Reviewed reusable brown-derived black photographic previews are colour/construction approximations, not exact worn pocket geometry, personal fit or fibre evidence. No personal stars, model appearance, accessories or photographic polish contribute."
+      }
+    },
+    "black-mandarin-collar-shirt--black-cargos": {
+      "recommendation": {
+        "title": "Ink Utility, Quiet Collar",
+        "mood": "minimal",
+        "reason": "Held independently of the 72/100 authored fashion assessment; no curation promotion was authorized. Low value contrast depends on real fabric and light; no fibre or precise drape is established.",
+        "score": 0,
+        "status": "held",
+        "principle": "Black shirt and near-black cargo denim make a deliberate achromatic palette rather than competing hues.",
+        "focalPoint": "Both large areas are dark; the slightly lighter cargo denim and seam/pocket structure give limited separation, not a guaranteed dramatic tonal effect."
+      },
+      "assessment": {
+        "points": [
+          23,
+          12,
+          15,
+          11,
+          11
+        ],
+        "note": "Colour relationship (23/30): Black shirt and near-black cargo denim make a deliberate achromatic palette rather than competing hues. Value and focal hierarchy (12/20): Both large areas are dark; the slightly lighter cargo denim and seam/pocket structure give limited separation, not a guaranteed dramatic tonal effect. Silhouette and layering (15/20): The curved untucked shirt softens the described straight utility leg without adding a waist layer; actual hem-to-pocket overlap is unknown. Texture and detail integration (11/15): A full-length button line introduces a vertical axis above the denim cargo pockets, but low-contrast black buttons and chest pocket do not remove the risk of utility detail collecting near the hip. Style coherence and character (11/15): The band collar lends the all-black casual utility combination a quiet identity; it remains a held study, not an automatically elevated minimalist pick. Limitation: Low value contrast depends on real fabric and light; no fibre or precise drape is established.",
+        "version": "valet-fashion-mandarin-black-v2-button-through",
+        "reviewed": "2026-12-24",
+        "reviewer": "GitHub Copilot; underlying worker model identity unavailable",
+        "evidence": "Metadata-led exact untucked owned-pairing assessments, corrected after both actual supplied black references were independently reopened and confirmed full button-through construction. All five dimensions of all fifteen pairs reconsidered: black palette, described untucked silhouette and bottom choices are unchanged, so component points remain justified; every texture/detail explanation is newly authored for the continuous button front. Reviewed reusable brown-derived black photographic previews are colour/construction approximations, not exact worn pocket geometry, personal fit or fibre evidence. No personal stars, model appearance, accessories or photographic polish contribute."
+      }
+    },
+    "black-mandarin-collar-shirt--deep-charcoal-cargos": {
+      "recommendation": {
+        "title": "Charcoal Below Ink",
+        "mood": "minimal",
+        "reason": "Held independently of the 77/100 authored fashion assessment; no curation promotion was authorized. The assessment is based on approximate colours and described construction, not a photograph of this exact worn pairing.",
+        "score": 0,
+        "status": "held",
+        "principle": "Black with the owner's distinctly lighter charcoal denim builds an intentional neutral progression without adding an accent hue.",
+        "focalPoint": "Charcoal separates more clearly from the black upper than black cargo jeans, but both remain dark and the collar is a quiet focal detail."
+      },
+      "assessment": {
+        "points": [
+          24,
+          15,
+          15,
+          11,
+          12
+        ],
+        "note": "Colour relationship (24/30): Black with the owner's distinctly lighter charcoal denim builds an intentional neutral progression without adding an accent hue. Value and focal hierarchy (15/20): Charcoal separates more clearly from the black upper than black cargo jeans, but both remain dark and the collar is a quiet focal detail. Silhouette and layering (15/20): The untucked curved hem and straight cargo leg have a relaxed shared formality; precise shirt length and its relation to the pockets remain unknown. Texture and detail integration (11/15): The full button-through shirt front supplies an ordered narrow vertical axis against charcoal denim seams and cargo pockets; no heavy weave or waffle is inferred from this contrast. Style coherence and character (12/15): This is a coherent restrained utility edit with more depth ordering than the black-black version, not a claim that charcoal is universally superior. Limitation: The assessment is based on approximate colours and described construction, not a photograph of this exact worn pairing.",
+        "version": "valet-fashion-mandarin-black-v2-button-through",
+        "reviewed": "2026-12-24",
+        "reviewer": "GitHub Copilot; underlying worker model identity unavailable",
+        "evidence": "Metadata-led exact untucked owned-pairing assessments, corrected after both actual supplied black references were independently reopened and confirmed full button-through construction. All five dimensions of all fifteen pairs reconsidered: black palette, described untucked silhouette and bottom choices are unchanged, so component points remain justified; every texture/detail explanation is newly authored for the continuous button front. Reviewed reusable brown-derived black photographic previews are colour/construction approximations, not exact worn pocket geometry, personal fit or fibre evidence. No personal stars, model appearance, accessories or photographic polish contribute."
+      }
+    },
+    "black-mandarin-collar-shirt--olive-cargos": {
+      "recommendation": {
+        "title": "Olive Utility Under Ink",
+        "mood": "minimal",
+        "reason": "Held independently of the 81/100 authored fashion assessment; no curation promotion was authorized. Cargo denim remains denim, not cargo joggers; no ankle cuff or technical fabric is inferred.",
+        "score": 0,
+        "status": "held",
+        "principle": "Muted olive denim supplies one earthy coloured area under the neutral black shirt, keeping saturation controlled.",
+        "focalPoint": "The olive trousers are appreciably lighter than the ink torso, making the garment boundary readable while the small collar/placket remains restrained."
+      },
+      "assessment": {
+        "points": [
+          26,
+          17,
+          15,
+          11,
+          12
+        ],
+        "note": "Colour relationship (26/30): Muted olive denim supplies one earthy coloured area under the neutral black shirt, keeping saturation controlled. Value and focal hierarchy (17/20): The olive trousers are appreciably lighter than the ink torso, making the garment boundary readable while the small collar/placket remains restrained. Silhouette and layering (15/20): A curved untucked shirt and straight utility trousers form a relaxed standalone silhouette; the shirt has no invented tucked waist or underlayer. Texture and detail integration (11/15): The continuous shirt button line and small chest pocket sit above larger olive cargo pockets, giving different detail scales rather than matching utility fields; actual pocket overlap under the hem remains unknown. Style coherence and character (12/15): An earthy utility direction fits the owner's preferred olive bottom palette while the band collar provides a clean counterpoint. Limitation: Cargo denim remains denim, not cargo joggers; no ankle cuff or technical fabric is inferred.",
+        "version": "valet-fashion-mandarin-black-v2-button-through",
+        "reviewed": "2026-12-24",
+        "reviewer": "GitHub Copilot; underlying worker model identity unavailable",
+        "evidence": "Metadata-led exact untucked owned-pairing assessments, corrected after both actual supplied black references were independently reopened and confirmed full button-through construction. All five dimensions of all fifteen pairs reconsidered: black palette, described untucked silhouette and bottom choices are unchanged, so component points remain justified; every texture/detail explanation is newly authored for the continuous button front. Reviewed reusable brown-derived black photographic previews are colour/construction approximations, not exact worn pocket geometry, personal fit or fibre evidence. No personal stars, model appearance, accessories or photographic polish contribute."
+      }
+    },
+    "black-mandarin-collar-shirt--light-grey-jeans": {
+      "recommendation": {
+        "title": "Pale Denim, Ink Collar",
+        "mood": "minimal",
+        "reason": "Held independently of the 84/100 authored fashion assessment; no curation promotion was authorized. Strong value separation does not prove actual fit or make the outfit a curated recommendation.",
+        "score": 0,
+        "status": "held",
+        "principle": "Black and light grey make a clean achromatic palette with one dark upper mass and no competing coloured accent.",
+        "focalPoint": "The decisive dark-light boundary makes the curved hem legible; the bright lower half can lead attention away from the understated collar."
+      },
+      "assessment": {
+        "points": [
+          27,
+          18,
+          15,
+          12,
+          12
+        ],
+        "note": "Colour relationship (27/30): Black and light grey make a clean achromatic palette with one dark upper mass and no competing coloured accent. Value and focal hierarchy (18/20): The decisive dark-light boundary makes the curved hem legible; the bright lower half can lead attention away from the understated collar. Silhouette and layering (15/20): The plain straight denim supports a loose untucked shirt without competing trouser volume; actual shirt width and length are unmeasured. Texture and detail integration (12/15): Plain light denim gives the full button-through front, cuffs and subtle chest pocket room to read as the main small-scale details, without adding a second utility-pocket cluster. Style coherence and character (12/15): A graphic but relaxed band-collar-shirt direction is convincing within the described pieces, without needing accessories or a tucked alteration. Limitation: Strong value separation does not prove actual fit or make the outfit a curated recommendation.",
+        "version": "valet-fashion-mandarin-black-v2-button-through",
+        "reviewed": "2026-12-24",
+        "reviewer": "GitHub Copilot; underlying worker model identity unavailable",
+        "evidence": "Metadata-led exact untucked owned-pairing assessments, corrected after both actual supplied black references were independently reopened and confirmed full button-through construction. All five dimensions of all fifteen pairs reconsidered: black palette, described untucked silhouette and bottom choices are unchanged, so component points remain justified; every texture/detail explanation is newly authored for the continuous button front. Reviewed reusable brown-derived black photographic previews are colour/construction approximations, not exact worn pocket geometry, personal fit or fibre evidence. No personal stars, model appearance, accessories or photographic polish contribute."
+      }
+    },
+    "black-mandarin-collar-shirt--reddish-brown-carpenter-jeans": {
+      "recommendation": {
+        "title": "Iron Ink, Red Earth",
+        "mood": "minimal",
+        "reason": "Held independently of the 83/100 authored fashion assessment; no curation promotion was authorized. The roomy carpenter shape is retained, not recast as slim trousers; no fabric weight or on-body proportion is claimed.",
+        "score": 0,
+        "status": "held",
+        "principle": "Black contains the muted reddish-brown carpenter denim so the warm leg becomes the single chromatic note.",
+        "focalPoint": "The brown is lighter than the shirt yet sufficiently deep to avoid a stark split; the warm lower area provides the main colour focus."
+      },
+      "assessment": {
+        "points": [
+          27,
+          17,
+          15,
+          11,
+          13
+        ],
+        "note": "Colour relationship (27/30): Black contains the muted reddish-brown carpenter denim so the warm leg becomes the single chromatic note. Value and focal hierarchy (17/20): The brown is lighter than the shirt yet sufficiently deep to avoid a stark split; the warm lower area provides the main colour focus. Silhouette and layering (15/20): The roomy carpenter description and curved untucked shirt give a relaxed workwear balance, with a potential volume overlap at the waist. Texture and detail integration (11/15): The full shirt button line offers a quieter central order against the reddish carpenter's front patch pockets and seams; exact pocket exposure beneath the untucked hem is not established by a reused denim preview. Style coherence and character (13/15): The warm workwear leg and minimal band collar create a specific character suited to the owner's brown-reddish preference. Limitation: The roomy carpenter shape is retained, not recast as slim trousers; no fabric weight or on-body proportion is claimed.",
+        "version": "valet-fashion-mandarin-black-v2-button-through",
+        "reviewed": "2026-12-24",
+        "reviewer": "GitHub Copilot; underlying worker model identity unavailable",
+        "evidence": "Metadata-led exact untucked owned-pairing assessments, corrected after both actual supplied black references were independently reopened and confirmed full button-through construction. All five dimensions of all fifteen pairs reconsidered: black palette, described untucked silhouette and bottom choices are unchanged, so component points remain justified; every texture/detail explanation is newly authored for the continuous button front. Reviewed reusable brown-derived black photographic previews are colour/construction approximations, not exact worn pocket geometry, personal fit or fibre evidence. No personal stars, model appearance, accessories or photographic polish contribute."
+      }
+    },
+    "black-mandarin-collar-shirt--olive-green-carpenter-jeans": {
+      "recommendation": {
+        "title": "Ink and Workshop Olive",
+        "mood": "minimal",
+        "reason": "Held independently of the 78/100 authored fashion assessment; no curation promotion was authorized. Do not reuse the lighter olive-cargo assessment or pretend that all olive dyes have the same value.",
+        "score": 0,
+        "status": "held",
+        "principle": "Dark muted olive adds a restrained earthy hue to the black shirt without introducing another saturated area.",
+        "focalPoint": "This carpenter olive is much darker than the lighter olive cargo denim, so separation from black is modest and relies partly on visible construction."
+      },
+      "assessment": {
+        "points": [
+          26,
+          14,
+          15,
+          11,
+          12
+        ],
+        "note": "Colour relationship (26/30): Dark muted olive adds a restrained earthy hue to the black shirt without introducing another saturated area. Value and focal hierarchy (14/20): This carpenter olive is much darker than the lighter olive cargo denim, so separation from black is modest and relies partly on visible construction. Silhouette and layering (15/20): Roomy carpenter trousers suit an untucked casual shirt, but two relaxed volumes can collect around the curved hem. Texture and detail integration (11/15): Long olive workwear panels, horizontal seams and pockets are countered by the shirt's single full-length button column and smaller chest pocket; this detail balance is metadata-led, not an exact worn photograph. Style coherence and character (12/15): The result has a coherent subdued workwear character, with less immediate graphic definition than the lighter olive cargo pairing. Limitation: Do not reuse the lighter olive-cargo assessment or pretend that all olive dyes have the same value.",
+        "version": "valet-fashion-mandarin-black-v2-button-through",
+        "reviewed": "2026-12-24",
+        "reviewer": "GitHub Copilot; underlying worker model identity unavailable",
+        "evidence": "Metadata-led exact untucked owned-pairing assessments, corrected after both actual supplied black references were independently reopened and confirmed full button-through construction. All five dimensions of all fifteen pairs reconsidered: black palette, described untucked silhouette and bottom choices are unchanged, so component points remain justified; every texture/detail explanation is newly authored for the continuous button front. Reviewed reusable brown-derived black photographic previews are colour/construction approximations, not exact worn pocket geometry, personal fit or fibre evidence. No personal stars, model appearance, accessories or photographic polish contribute."
+      }
+    },
+    "black-mandarin-collar-shirt--beige-pleated-joggers": {
+      "recommendation": {
+        "title": "Sand Pleats, Ink Shirt",
+        "mood": "minimal",
+        "reason": "Held independently of the 85/100 authored fashion assessment; no curation promotion was authorized. Pleated joggers remain their actual model and ankle construction; no crisp tailored fit is inferred.",
+        "score": 0,
+        "status": "held",
+        "principle": "Warm beige supports a neutral black top with a restrained warm-cool contrast and no competing bright hue.",
+        "focalPoint": "The pale trousers define the dark curved hem clearly, although their large light area competes with the subtle neckline as a focal point."
+      },
+      "assessment": {
+        "points": [
+          27,
+          18,
+          16,
+          12,
+          12
+        ],
+        "note": "Colour relationship (27/30): Warm beige supports a neutral black top with a restrained warm-cool contrast and no competing bright hue. Value and focal hierarchy (18/20): The pale trousers define the dark curved hem clearly, although their large light area competes with the subtle neckline as a focal point. Silhouette and layering (16/20): The untucked shirt and pleated joggers create a relaxed, softly structured pairing; the hem conceals some waist/pleat origin and that tradeoff is accepted. Texture and detail integration (12/15): The full-length shirt buttons echo the direction of the beige joggers' raised front folds while the small chest pocket limits a second focal cluster; these remain jogger pintucks, not tailored trouser pleats. Style coherence and character (12/15): A clean relaxed shirt-and-pleats direction fits the owner's preferred beige options without pretending joggers are tailored dress trousers. Limitation: Pleated joggers remain their actual model and ankle construction; no crisp tailored fit is inferred.",
+        "version": "valet-fashion-mandarin-black-v2-button-through",
+        "reviewed": "2026-12-24",
+        "reviewer": "GitHub Copilot; underlying worker model identity unavailable",
+        "evidence": "Metadata-led exact untucked owned-pairing assessments, corrected after both actual supplied black references were independently reopened and confirmed full button-through construction. All five dimensions of all fifteen pairs reconsidered: black palette, described untucked silhouette and bottom choices are unchanged, so component points remain justified; every texture/detail explanation is newly authored for the continuous button front. Reviewed reusable brown-derived black photographic previews are colour/construction approximations, not exact worn pocket geometry, personal fit or fibre evidence. No personal stars, model appearance, accessories or photographic polish contribute."
+      }
+    },
+    "black-mandarin-collar-shirt--black-pleated-joggers": {
+      "recommendation": {
+        "title": "Ink in Soft Structure",
+        "mood": "minimal",
+        "reason": "Held independently of the 74/100 authored fashion assessment; no curation promotion was authorized. No texture, lighting effect or on-body drape is invented to rescue the low-value separation.",
+        "score": 0,
+        "status": "held",
+        "principle": "The black shirt and black pleated joggers form a deliberate near-monochrome composition with no hue conflict.",
+        "focalPoint": "Values are very close, leaving the hem boundary and pleats dependent on real surface light rather than a strong colour break."
+      },
+      "assessment": {
+        "points": [
+          24,
+          11,
+          16,
+          12,
+          11
+        ],
+        "note": "Colour relationship (24/30): The black shirt and black pleated joggers form a deliberate near-monochrome composition with no hue conflict. Value and focal hierarchy (11/20): Values are very close, leaving the hem boundary and pleats dependent on real surface light rather than a strong colour break. Silhouette and layering (16/20): A curved untucked shirt over pleated joggers gives a relaxed continuous silhouette; some front pleat origin is covered by design. Texture and detail integration (12/15): The long button-through line and lower raised folds repeat a restrained vertical structure, but close black values can suppress the buttons, chest pocket and pintucks together. Style coherence and character (11/15): A quiet dark leisure-shirt edit is coherent but risks flatness and is not promoted solely because black is an owner-preferred bottom. Limitation: No texture, lighting effect or on-body drape is invented to rescue the low-value separation.",
+        "version": "valet-fashion-mandarin-black-v2-button-through",
+        "reviewed": "2026-12-24",
+        "reviewer": "GitHub Copilot; underlying worker model identity unavailable",
+        "evidence": "Metadata-led exact untucked owned-pairing assessments, corrected after both actual supplied black references were independently reopened and confirmed full button-through construction. All five dimensions of all fifteen pairs reconsidered: black palette, described untucked silhouette and bottom choices are unchanged, so component points remain justified; every texture/detail explanation is newly authored for the continuous button front. Reviewed reusable brown-derived black photographic previews are colour/construction approximations, not exact worn pocket geometry, personal fit or fibre evidence. No personal stars, model appearance, accessories or photographic polish contribute."
+      }
+    },
+    "black-mandarin-collar-shirt--navy-blue-pleated-joggers": {
+      "recommendation": {
+        "title": "Ink Against Midnight Pleats",
+        "mood": "minimal",
+        "reason": "Held independently of the 70/100 authored fashion assessment; no curation promotion was authorized. Actual blue is secondary, not forbidden; this dark navy jogger assessment is distinct from washed blue denim.",
+        "score": 0,
+        "status": "held",
+        "principle": "Deep navy is a muted cool partner to neutral black, but the tiny hue distinction is less resolved than the preferred warmer or grey bottoms.",
+        "focalPoint": "Near-black navy and black are extremely close in value, so the upper-lower boundary is weak rather than magically sharpened by navy."
+      },
+      "assessment": {
+        "points": [
+          22,
+          10,
+          16,
+          12,
+          10
+        ],
+        "note": "Colour relationship (22/30): Deep navy is a muted cool partner to neutral black, but the tiny hue distinction is less resolved than the preferred warmer or grey bottoms. Value and focal hierarchy (10/20): Near-black navy and black are extremely close in value, so the upper-lower boundary is weak rather than magically sharpened by navy. Silhouette and layering (16/20): The untucked curved hem and pleated jogger volume are consistent with relaxed standalone wear; the hidden waist remains a real tradeoff. Texture and detail integration (12/15): The full shirt button column, cuffs and navy raised folds provide structural detail in the close dark palette; their subtle value separation is limited and no special cloth quality is inferred. Style coherence and character (10/15): The combination reads as a subdued dark leisure study with limited character in this edit, not an excluded or invalid blue option. Limitation: Actual blue is secondary, not forbidden; this dark navy jogger assessment is distinct from washed blue denim.",
+        "version": "valet-fashion-mandarin-black-v2-button-through",
+        "reviewed": "2026-12-24",
+        "reviewer": "GitHub Copilot; underlying worker model identity unavailable",
+        "evidence": "Metadata-led exact untucked owned-pairing assessments, corrected after both actual supplied black references were independently reopened and confirmed full button-through construction. All five dimensions of all fifteen pairs reconsidered: black palette, described untucked silhouette and bottom choices are unchanged, so component points remain justified; every texture/detail explanation is newly authored for the continuous button front. Reviewed reusable brown-derived black photographic previews are colour/construction approximations, not exact worn pocket geometry, personal fit or fibre evidence. No personal stars, model appearance, accessories or photographic polish contribute."
+      }
+    },
+    "black-mandarin-collar-shirt--olive-green-pleated-joggers": {
+      "recommendation": {
+        "title": "Forest Pleats Below Ink",
+        "mood": "minimal",
+        "reason": "Held independently of the 78/100 authored fashion assessment; no curation promotion was authorized. This specific dark olive is not scored as the lighter olive cargo denim; actual fit and fibre remain unknown.",
+        "score": 0,
+        "status": "held",
+        "principle": "Dark olive gives the black button-through band-collar shirt an earthy supporting hue within the owner's preferred bottom colours.",
+        "focalPoint": "The olive is subdued and close to black, so the silhouette depends more on seams and pleats than on a large light-dark break."
+      },
+      "assessment": {
+        "points": [
+          25,
+          13,
+          16,
+          12,
+          12
+        ],
+        "note": "Colour relationship (25/30): Dark olive gives the black button-through band-collar shirt an earthy supporting hue within the owner's preferred bottom colours. Value and focal hierarchy (13/20): The olive is subdued and close to black, so the silhouette depends more on seams and pleats than on a large light-dark break. Silhouette and layering (16/20): An untucked curved shirt over relaxed pleated joggers is coherent, accepting reduced visibility of the pleat origins. Texture and detail integration (12/15): A continuous button-through axis and compact chest pocket contrast with the olive joggers' long raised folds without introducing cargo pockets; actual waistband overlap and cloth weight remain unknown. Style coherence and character (12/15): The restrained earthy leisure direction is intentional, but it is less visibly separated than the beige or grey pleated versions. Limitation: This specific dark olive is not scored as the lighter olive cargo denim; actual fit and fibre remain unknown.",
+        "version": "valet-fashion-mandarin-black-v2-button-through",
+        "reviewed": "2026-12-24",
+        "reviewer": "GitHub Copilot; underlying worker model identity unavailable",
+        "evidence": "Metadata-led exact untucked owned-pairing assessments, corrected after both actual supplied black references were independently reopened and confirmed full button-through construction. All five dimensions of all fifteen pairs reconsidered: black palette, described untucked silhouette and bottom choices are unchanged, so component points remain justified; every texture/detail explanation is newly authored for the continuous button front. Reviewed reusable brown-derived black photographic previews are colour/construction approximations, not exact worn pocket geometry, personal fit or fibre evidence. No personal stars, model appearance, accessories or photographic polish contribute."
+      }
+    },
+    "black-mandarin-collar-shirt--brown-pleated-joggers": {
+      "recommendation": {
+        "title": "Cocoa Pleats, Ink Collar",
+        "mood": "minimal",
+        "reason": "Held independently of the 82/100 authored fashion assessment; no curation promotion was authorized. No tailored-trouser finish, precise drape or extra layer is inferred from the brown swatch.",
+        "score": 0,
+        "status": "held",
+        "principle": "Muted warm brown supplies one earthy lower field against neutral black, keeping the colour hierarchy simple.",
+        "focalPoint": "The medium brown separates from the dark shirt without the stark split of beige, leaving a balanced depth progression."
+      },
+      "assessment": {
+        "points": [
+          26,
+          16,
+          16,
+          12,
+          12
+        ],
+        "note": "Colour relationship (26/30): Muted warm brown supplies one earthy lower field against neutral black, keeping the colour hierarchy simple. Value and focal hierarchy (16/20): The medium brown separates from the dark shirt without the stark split of beige, leaving a balanced depth progression. Silhouette and layering (16/20): The relaxed curved untucked shirt and pleated joggers have compatible casual volume; the hem obscures part of the structured waistband area. Texture and detail integration (12/15): The full shirt button column and brown jogger folds give related vertical directions, while the discreet chest pocket stays smaller than the lower fold field; no extra texture is invented to raise the score. Style coherence and character (12/15): A warm restrained shirt-and-pleats direction fits the owner's brown preference while remaining distinct from reddish carpenter workwear. Limitation: No tailored-trouser finish, precise drape or extra layer is inferred from the brown swatch.",
+        "version": "valet-fashion-mandarin-black-v2-button-through",
+        "reviewed": "2026-12-24",
+        "reviewer": "GitHub Copilot; underlying worker model identity unavailable",
+        "evidence": "Metadata-led exact untucked owned-pairing assessments, corrected after both actual supplied black references were independently reopened and confirmed full button-through construction. All five dimensions of all fifteen pairs reconsidered: black palette, described untucked silhouette and bottom choices are unchanged, so component points remain justified; every texture/detail explanation is newly authored for the continuous button front. Reviewed reusable brown-derived black photographic previews are colour/construction approximations, not exact worn pocket geometry, personal fit or fibre evidence. No personal stars, model appearance, accessories or photographic polish contribute."
+      }
+    },
+    "black-mandarin-collar-shirt--grey-pleated-joggers": {
+      "recommendation": {
+        "title": "Graphite Collar, Silver Pleats",
+        "mood": "minimal",
+        "reason": "Held independently of the 85/100 authored fashion assessment; no curation promotion was authorized. Pleated joggers are not interchangeable with plain light-grey jeans; their shape and concealed waist are assessed separately.",
+        "score": 0,
+        "status": "held",
+        "principle": "Mid-light grey with black gives a controlled neutral composition, allowing the shirt's neckline to remain the main construction accent.",
+        "focalPoint": "Grey is clearly lighter than the shirt and makes the curved hem readable; the lower pleats retain a clear value role."
+      },
+      "assessment": {
+        "points": [
+          27,
+          18,
+          16,
+          12,
+          12
+        ],
+        "note": "Colour relationship (27/30): Mid-light grey with black gives a controlled neutral composition, allowing the shirt's neckline to remain the main construction accent. Value and focal hierarchy (18/20): Grey is clearly lighter than the shirt and makes the curved hem readable; the lower pleats retain a clear value role. Silhouette and layering (16/20): The relaxed untucked shirt and pleated jogger cut are compatible, with the deliberate cost of covering the pleat origin at the waist. Texture and detail integration (12/15): The full button-through front and shirt cuffs contrast with the lighter grey joggers' raised folds, giving distinct upper and lower structures without assuming an exact fabric or tailored construction. Style coherence and character (12/15): This is a graphic but understated leisure-shirt pairing aligned with the owner's grey options, not a claim of formal tailoring. Limitation: Pleated joggers are not interchangeable with plain light-grey jeans; their shape and concealed waist are assessed separately.",
+        "version": "valet-fashion-mandarin-black-v2-button-through",
+        "reviewed": "2026-12-24",
+        "reviewer": "GitHub Copilot; underlying worker model identity unavailable",
+        "evidence": "Metadata-led exact untucked owned-pairing assessments, corrected after both actual supplied black references were independently reopened and confirmed full button-through construction. All five dimensions of all fifteen pairs reconsidered: black palette, described untucked silhouette and bottom choices are unchanged, so component points remain justified; every texture/detail explanation is newly authored for the continuous button front. Reviewed reusable brown-derived black photographic previews are colour/construction approximations, not exact worn pocket geometry, personal fit or fibre evidence. No personal stars, model appearance, accessories or photographic polish contribute."
+      }
+    },
+    "black-mandarin-collar-shirt--indigo-cargo-jeans": {
+      "recommendation": {
+        "title": "Midnight Utility and Ink",
+        "mood": "minimal",
+        "reason": "Held independently of the 70/100 authored fashion assessment; no curation promotion was authorized. No black-cargo artwork or points are borrowed, and no new exact editorial is eligible from this authored score.",
+        "score": 0,
+        "status": "held",
+        "principle": "Very dark indigo denim adds a small cool hue distinction beneath neutral black, rather than a bright blue accent.",
+        "focalPoint": "The near-black lower value offers little separation from the black shirt; cargo seams are not a substitute for an established light-dark boundary."
+      },
+      "assessment": {
+        "points": [
+          22,
+          11,
+          15,
+          11,
+          11
+        ],
+        "note": "Colour relationship (22/30): Very dark indigo denim adds a small cool hue distinction beneath neutral black, rather than a bright blue accent. Value and focal hierarchy (11/20): The near-black lower value offers little separation from the black shirt; cargo seams are not a substitute for an established light-dark boundary. Silhouette and layering (15/20): The straight cargo-denim silhouette supports an untucked curved shirt, but the hem-to-utility-pocket relationship is not measured. Texture and detail integration (11/15): The full shirt button line adds an ordered upper axis above indigo denim cargo-pocket detail; both detail systems remain subtle at these dark values, and the actual bottom is denim rather than a cargo jogger. Style coherence and character (11/15): A dark utility direction is readable yet reserved in the owner's dark-top/blue-bottom edit; it remains available rather than forbidden. Limitation: No black-cargo artwork or points are borrowed, and no new exact editorial is eligible from this authored score.",
+        "version": "valet-fashion-mandarin-black-v2-button-through",
+        "reviewed": "2026-12-24",
+        "reviewer": "GitHub Copilot; underlying worker model identity unavailable",
+        "evidence": "Metadata-led exact untucked owned-pairing assessments, corrected after both actual supplied black references were independently reopened and confirmed full button-through construction. All five dimensions of all fifteen pairs reconsidered: black palette, described untucked silhouette and bottom choices are unchanged, so component points remain justified; every texture/detail explanation is newly authored for the continuous button front. Reviewed reusable brown-derived black photographic previews are colour/construction approximations, not exact worn pocket geometry, personal fit or fibre evidence. No personal stars, model appearance, accessories or photographic polish contribute."
+      }
+    },
+    "black-mandarin-collar-shirt--blue-grey-carpenter-jeans": {
+      "recommendation": {
+        "title": "Slate Workshop, Ink Button Front",
+        "mood": "minimal",
+        "reason": "Held independently of the 78/100 authored fashion assessment; no curation promotion was authorized. The reused plain-denim preview does not reconstruct the carpenter utility pockets or hammer loop; actual dimensions, cloth weight and on-body proportions remain unknown.",
+        "score": 0,
+        "status": "held",
+        "principle": "The explicitly supplied muted blue-grey #515b62 is classified with grey and supports neutral black as a low-saturation cool field.",
+        "focalPoint": "Slate is lighter than the black shirt but remains mid-dark, providing moderate rather than bright separation."
+      },
+      "assessment": {
+        "points": [
+          25,
+          15,
+          15,
+          11,
+          12
+        ],
+        "note": "Colour relationship (25/30): The explicitly supplied muted blue-grey #515b62 is classified with grey and supports neutral black as a low-saturation cool field. Value and focal hierarchy (15/20): Slate is lighter than the black shirt but remains mid-dark, providing moderate rather than bright separation. Silhouette and layering (15/20): The reviewed relaxed / baggy straight carpenter construction works as relaxed workwear under a curved untucked hem; actual shirt/leg dimensions remain unknown. Texture and detail integration (11/15): The blue-grey carpenter's utility pockets and seams give the lower half character while the shirt's full button column and smaller chest pocket provide a more restrained upper detail scale; the reused denim base does not reconstruct those pockets. Style coherence and character (12/15): A muted slate workwear direction is considered within the owner's grey family preference; it is not mislabelled as bright blue jeans. Limitation: The reused plain-denim preview does not reconstruct the carpenter utility pockets or hammer loop; actual dimensions, cloth weight and on-body proportions remain unknown.",
+        "version": "valet-fashion-mandarin-black-v2-button-through",
+        "reviewed": "2026-12-24",
+        "reviewer": "GitHub Copilot; underlying worker model identity unavailable",
+        "evidence": "Metadata-led exact untucked owned-pairing assessments, corrected after both actual supplied black references were independently reopened and confirmed full button-through construction. All five dimensions of all fifteen pairs reconsidered: black palette, described untucked silhouette and bottom choices are unchanged, so component points remain justified; every texture/detail explanation is newly authored for the continuous button front. Reviewed reusable brown-derived black photographic previews are colour/construction approximations, not exact worn pocket geometry, personal fit or fibre evidence. No personal stars, model appearance, accessories or photographic polish contribute."
+      }
+    }
+  }
+}

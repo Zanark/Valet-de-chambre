@@ -99,7 +99,8 @@ test('one private handoff preserves exact ratings, saves, legacy collections, se
     supportedStyledCombinations: wardrobeCounts.supported, missingWithinApp: wardrobeCounts.missingSupported, requiresAppSupport: wardrobeCounts.prospective,
   });
   expect(result.imageCoverage.combinations).toHaveLength(wardrobeCounts.variants);
-  expect(result.imageCoverage.styleOverviewImages).toHaveLength(fashionDirections.length);
+  expect(result.imageCoverage.styleOverviewImages.map((overview: { styleId: string }) => overview.styleId))
+    .toEqual(fashionDirections.filter(style => style.overviewArt).map(style => style.id));
   expect(result.imageCoverage.styleOverviewImages).toEqual(expect.arrayContaining([
     expect.objectContaining({
       styleId: 'grunge',

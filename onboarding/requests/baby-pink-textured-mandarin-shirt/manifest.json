@@ -1,0 +1,415 @@
+{
+  "schemaVersion": 1,
+  "mode": "add",
+  "garment": {
+    "id": "baby-pink-textured-mandarin-shirt",
+    "name": "Baby Pink Textured Mandarin Full Button Shirt",
+    "category": "top",
+    "color": "#eed4df",
+    "family": "pink",
+    "model": "mandarin-shirt",
+    "neckline": "mandarin",
+    "texture": "basketweave",
+    "size": null,
+    "detail": "Owner-confirmed soft pale baby pink full-sleeve Mandarin band-collar shirt. Fine small basket / crosswoven texture, not waffle, ribs, corduroy or flat smooth fabric. Full button-through placket with buttons all the way down; single wearer-left chest patch pocket with small tonal embroidered detail; buttoned cuffs; softly rounded subtle high-low hem. Clean neatly pressed presentation retains genuine weave, seams and natural drape, not temporary creases. Standalone untucked only; no extra layers or cargo joggers. Fibre, size, weight, dimensions and personal fit unknown. Generated garment-only reference is an approximation, not an actual garment photograph; separate from the smooth baby-pink crew."
+  },
+  "ownership": {
+    "confirmed": true,
+    "evidence": "Owner explicitly identified this separate baby-pink textured full-button band-collar shirt as owned on 24 December 2026."
+  },
+  "publicSafe": true,
+  "sessionId": "35878f05-4b2c-4ea9-9b25-2670919ad3b3",
+  "product": {
+    "path": "onboarding/requests/baby-pink-textured-mandarin-shirt/product.png",
+    "sha256": "3750230681df6e066d24d4f0c288b2af2c1efcba5c0fd89b730c6aeaab9fb640",
+    "provenance": "Owner-authorized generated garment-only photographic approximation, authored from locally inspected garment facts. No private source photograph or surroundings uploaded. Pure-white generated background locally segmented; proportional 600x800 RGBA product retains genuine generated fine weave and natural drape. Existing smoothed white-contour renderer supplies the public contour edition. Not a photograph of the actual owned garment."
+  },
+  "review": {
+    "reviewer": "GitHub Copilot (model identity unavailable in this agent context)",
+    "reviewed": "2026-12-24",
+    "notes": "Actual visual review 24 December 2026: all three private references inspected locally only; genuine fine small basket/crosswoven texture distinguished from temporary creases and warm close-up lighting. Native generated product, its transparent cutout, opaque and smoothed-white-contour editions reviewed; front band collar, full buttons all the way down, single wearer-left pocket with approximate tonal detail, full cuffs and subtle high-low curved hem retained. Two native1086x1448 public-safe reference-conditioned shirt edits and their proportional600x800 masked bases inspected. Initial ordinary pale recolour was rejected because it flattened buttons, pocket and fine weave; retained-top photographic support now preserves the actual pink shirt pixels while recolouring only the bottom. Enclosed mask specks filled and garment-edge mask refined in new separate files; original public photographs and masks unchanged. Final18-tile product/15-exact-preview sheet reviewed, plus native600x800 black-cargo and navy-pintuck previews: soft pale baby pink, readable buttons/pocket/weave, plausible anatomy, complete face and shoes. Natural sleeve drape remains; not a claim of literal weave-thread, embroidery, hem-depth or personal-fit reproduction. Fine antialiased edge/retained donor geometry limitations remain approximate. All15 exact previews verified pixel-identical to their registered base outside the recoloured bottom mask, including all shirt detail and image alpha. Denim photographs retain plain five-pocket straight-leg geometry for cargo/carpenter identities; original product boards retain the actual selected pockets and dimensions remain unknown. Existing sewn pintuck base retained with concealed drawcord; no new pleated-specific qualification or pose-uniqueness checks. No new dedicated outfit editorials or personal ratings. Fifteen supported exact assessments authored75-90/100; independent recommendations held at rank0 without altering existing curation. Agent visual review is not human appearance acceptance, local qualification, actual Actions publication or deployment.",
+    "outputs": {
+      "opaque": "4100f62c4c6a4d62f4dc0350b38a4829a893dadfaebdeb3e25144c93cbb5a3ba",
+      "transparent": "9fd7ce36accaebeb66eb5ac13b2a871b9008b749d4f275ecf4bd770e64874d0a",
+      "outlined": "0cbb82cd1095eda3b08a08d00928b6a1d89c8e7d63d91eabe19e4ea0fbe92086",
+      "templates": "06cb1daf1781ce7da055a1f3979f8350a1e77cd85ce0f9eb9f976a035e998524"
+    }
+  },
+  "compositions": {
+    "baby-pink-textured-mandarin-shirt--blue-jeans": {
+      "recommendation": {
+        "title": "Pale pink, washed blue",
+        "mood": "everyday",
+        "reason": "Supported for the owner's standalone untucked Mandarin edit. Held at independent curation rank zero until separately curated; fashion rubric points do not supply a personal rating or editorial production authority.",
+        "score": 0,
+        "status": "held",
+        "principle": "Delicate pink and desaturated washed blue make an intentional soft cool palette, rather than a dark top dominating blue denim.",
+        "focalPoint": "The pale baby-pink fine crosswoven shirt, band collar, full-length button line and small tonal chest-pocket embroidery."
+      },
+      "assessment": {
+        "points": [
+          27,
+          18,
+          17,
+          13,
+          13
+        ],
+        "note": "Colour relationship: Delicate pink and desaturated washed blue make an intentional soft cool palette, rather than a dark top dominating blue denim. Value and focal hierarchy: The pale shirt remains the brightest broad area while the mid-value legs ground it; neither area needs a saturated accent. Silhouette and layering: The standalone curved untucked shirt and straight denim are coherent casual proportions; shirt length and actual ease remain unknown. Texture and detail integration: Tiny crosswoven cloth and coarser washed denim differ in surface scale; the chest pocket and full placket stay readable without extra layers. Style coherence and character: A band collar gives an otherwise familiar pink-and-blue casual pairing character; the result is gentle rather than dramatic.",
+        "version": "valet-fashion-baby-pink-basketweave-v1",
+        "reviewed": "2026-12-24",
+        "reviewer": "GitHub Copilot (model identity unavailable in this agent context)",
+        "evidence": "Owned-pairing editorial assessment led by current installed garment metadata. All three private supplied shirt photographs actually inspected locally; no private photos uploaded. Generated public-safe product and native construction-specific template edits inspected. Colour/geometry/weave remain approximate; not actual worn fit. Unknown fibre, size and dimensions; no owner's personal stars inferred."
+      }
+    },
+    "baby-pink-textured-mandarin-shirt--black-cargos": {
+      "recommendation": {
+        "title": "Baby pink, black utility",
+        "mood": "everyday",
+        "reason": "Supported for the owner's standalone untucked Mandarin edit. Held at independent curation rank zero until separately curated; fashion rubric points do not supply a personal rating or editorial production authority.",
+        "score": 0,
+        "status": "held",
+        "principle": "Pale pink is the only coloured lead against black cargo denim, making its softness deliberate rather than leaving two competing hues.",
+        "focalPoint": "The pale baby-pink fine crosswoven shirt, band collar, full-length button line and small tonal chest-pocket embroidery."
+      },
+      "assessment": {
+        "points": [
+          27,
+          19,
+          16,
+          12,
+          12
+        ],
+        "note": "Colour relationship: Pale pink is the only coloured lead against black cargo denim, making its softness deliberate rather than leaving two competing hues. Value and focal hierarchy: The light top over very dark legs gives a strong upper focal hierarchy, though the value jump is severe rather than subtle. Silhouette and layering: An untucked full-button shirt above straight utility jeans is legible; the pocketed lower half makes it less clean than plain straight denim. Texture and detail integration: Fine basket crossweave contrasts with substantial denim, but thigh utility pockets compete mildly with the small chest pocket and long button line. Style coherence and character: Soft shirt and utility denim create controlled casual contrast, not a dressy or exact-fit claim; the mixture is slightly less resolved than plain denim.",
+        "version": "valet-fashion-baby-pink-basketweave-v1",
+        "reviewed": "2026-12-24",
+        "reviewer": "GitHub Copilot (model identity unavailable in this agent context)",
+        "evidence": "Owned-pairing editorial assessment led by current installed garment metadata. All three private supplied shirt photographs actually inspected locally; no private photos uploaded. Generated public-safe product and native construction-specific template edits inspected. Colour/geometry/weave remain approximate; not actual worn fit. Unknown fibre, size and dimensions; no owner's personal stars inferred."
+      }
+    },
+    "baby-pink-textured-mandarin-shirt--deep-charcoal-cargos": {
+      "recommendation": {
+        "title": "Rosewater on charcoal denim",
+        "mood": "everyday",
+        "reason": "Supported for the owner's standalone untucked Mandarin edit. Held at independent curation rank zero until separately curated; fashion rubric points do not supply a personal rating or editorial production authority.",
+        "score": 0,
+        "status": "held",
+        "principle": "Pale pink and softened charcoal keep a restrained low-chroma palette with pink clearly leading.",
+        "focalPoint": "The pale baby-pink fine crosswoven shirt, band collar, full-length button line and small tonal chest-pocket embroidery."
+      },
+      "assessment": {
+        "points": [
+          27,
+          18,
+          16,
+          12,
+          12
+        ],
+        "note": "Colour relationship: Pale pink and softened charcoal keep a restrained low-chroma palette with pink clearly leading. Value and focal hierarchy: Dark grey anchors the light shirt without black's strongest break; shirt details remain the intended point of attention. Silhouette and layering: Straight cargo legs and one untucked curved shirt are compatible, with utility volume remaining a proportion uncertainty. Texture and detail integration: Small crosswoven texture, tonal embroidery and buttons are quieter than the cargo-pocket detail below; multiple detail scales still compete a little. Style coherence and character: This is a gentle-colour utility look with a readable band-collar identity, not automatic elegance merely because charcoal is neutral.",
+        "version": "valet-fashion-baby-pink-basketweave-v1",
+        "reviewed": "2026-12-24",
+        "reviewer": "GitHub Copilot (model identity unavailable in this agent context)",
+        "evidence": "Owned-pairing editorial assessment led by current installed garment metadata. All three private supplied shirt photographs actually inspected locally; no private photos uploaded. Generated public-safe product and native construction-specific template edits inspected. Colour/geometry/weave remain approximate; not actual worn fit. Unknown fibre, size and dimensions; no owner's personal stars inferred."
+      }
+    },
+    "baby-pink-textured-mandarin-shirt--olive-cargos": {
+      "recommendation": {
+        "title": "Pale blossom, olive utility",
+        "mood": "everyday",
+        "reason": "Supported for the owner's standalone untucked Mandarin edit. Held at independent curation rank zero until separately curated; fashion rubric points do not supply a personal rating or editorial production authority.",
+        "score": 0,
+        "status": "held",
+        "principle": "Soft pink and muted olive make a purposeful warm-cool contrast, but olive introduces a second visible colour area rather than behaving like grey.",
+        "focalPoint": "The pale baby-pink fine crosswoven shirt, band collar, full-length button line and small tonal chest-pocket embroidery."
+      },
+      "assessment": {
+        "points": [
+          24,
+          17,
+          16,
+          12,
+          12
+        ],
+        "note": "Colour relationship: Soft pink and muted olive make a purposeful warm-cool contrast, but olive introduces a second visible colour area rather than behaving like grey. Value and focal hierarchy: The light shirt is the upper focal area, with medium olive providing enough depth without the sharp black divide. Silhouette and layering: The curved untucked shirt and straight cargo denim remain a plausible casual silhouette; pocket volume can make the lower half visually busy. Texture and detail integration: Fine crossweave works against denim, although utility pockets plus chest embroidery need restraint rather than a claim that more detail is better. Style coherence and character: The soft-and-utilitarian mix has character but is less quiet than the blue-grey and charcoal alternatives; actual dimensions are unverified.",
+        "version": "valet-fashion-baby-pink-basketweave-v1",
+        "reviewed": "2026-12-24",
+        "reviewer": "GitHub Copilot (model identity unavailable in this agent context)",
+        "evidence": "Owned-pairing editorial assessment led by current installed garment metadata. All three private supplied shirt photographs actually inspected locally; no private photos uploaded. Generated public-safe product and native construction-specific template edits inspected. Colour/geometry/weave remain approximate; not actual worn fit. Unknown fibre, size and dimensions; no owner's personal stars inferred."
+      }
+    },
+    "baby-pink-textured-mandarin-shirt--light-grey-jeans": {
+      "recommendation": {
+        "title": "Pink mist, pale denim",
+        "mood": "everyday",
+        "reason": "Supported for the owner's standalone untucked Mandarin edit. Held at independent curation rank zero until separately curated; fashion rubric points do not supply a personal rating or editorial production authority.",
+        "score": 0,
+        "status": "held",
+        "principle": "Pale pink against neutral light grey is a controlled low-saturation pairing, with the shirt supplying the only clear hue.",
+        "focalPoint": "The pale baby-pink fine crosswoven shirt, band collar, full-length button line and small tonal chest-pocket embroidery."
+      },
+      "assessment": {
+        "points": [
+          27,
+          16,
+          17,
+          13,
+          13
+        ],
+        "note": "Colour relationship: Pale pink against neutral light grey is a controlled low-saturation pairing, with the shirt supplying the only clear hue. Value and focal hierarchy: Close light values create a calm composition but weaken the top-bottom boundary; seams and the curved hem must provide separation. Silhouette and layering: Simple straight denim complements a single untucked full-button shirt without competing lower volume; actual shirt length remains unknown. Texture and detail integration: Fine crosswoven cloth and plain denim provide a modest useful difference in surface scale, keeping the small pocket and band collar readable. Style coherence and character: A relaxed minimal shirt outfit is coherent here; its reservation is reduced depth rather than insufficient invented accessories.",
+        "version": "valet-fashion-baby-pink-basketweave-v1",
+        "reviewed": "2026-12-24",
+        "reviewer": "GitHub Copilot (model identity unavailable in this agent context)",
+        "evidence": "Owned-pairing editorial assessment led by current installed garment metadata. All three private supplied shirt photographs actually inspected locally; no private photos uploaded. Generated public-safe product and native construction-specific template edits inspected. Colour/geometry/weave remain approximate; not actual worn fit. Unknown fibre, size and dimensions; no owner's personal stars inferred."
+      }
+    },
+    "baby-pink-textured-mandarin-shirt--reddish-brown-carpenter-jeans": {
+      "recommendation": {
+        "title": "Blush above russet workwear",
+        "mood": "everyday",
+        "reason": "Supported for the owner's standalone untucked Mandarin edit. Held at independent curation rank zero until separately curated; fashion rubric points do not supply a personal rating or editorial production authority.",
+        "score": 0,
+        "status": "held",
+        "principle": "Pale cool pink and reddish-brown washed denim share a red bias but differ in temperature and saturation, so the relationship can look muddy rather than tonally effortless.",
+        "focalPoint": "The pale baby-pink fine crosswoven shirt, band collar, full-length button line and small tonal chest-pocket embroidery."
+      },
+      "assessment": {
+        "points": [
+          22,
+          16,
+          15,
+          11,
+          11
+        ],
+        "note": "Colour relationship: Pale cool pink and reddish-brown washed denim share a red bias but differ in temperature and saturation, so the relationship can look muddy rather than tonally effortless. Value and focal hierarchy: The pale shirt is still clearly lighter than russet legs; there is adequate value separation despite the related colour family. Silhouette and layering: The relaxed baggy-straight carpenter cut is narrower than the wide olive pair, but its volume below an untucked shirt can read blocky; it is not regular or slim fit. Texture and detail integration: Basket crossweave, chest pocket and tonal embroidery meet large patch/tool pockets and a hammer loop, producing the busiest detail conversation in this edit. Style coherence and character: Soft band-collar casualwear and russet workwear are selectable but conditional; this is not promoted merely because the owner owns both pieces.",
+        "version": "valet-fashion-baby-pink-basketweave-v1",
+        "reviewed": "2026-12-24",
+        "reviewer": "GitHub Copilot (model identity unavailable in this agent context)",
+        "evidence": "Owned-pairing editorial assessment led by current installed garment metadata. All three private supplied shirt photographs actually inspected locally; no private photos uploaded. Generated public-safe product and native construction-specific template edits inspected. Colour/geometry/weave remain approximate; not actual worn fit. Unknown fibre, size and dimensions; no owner's personal stars inferred."
+      }
+    },
+    "baby-pink-textured-mandarin-shirt--olive-green-carpenter-jeans": {
+      "recommendation": {
+        "title": "Pink above deep olive panels",
+        "mood": "everyday",
+        "reason": "Supported for the owner's standalone untucked Mandarin edit. Held at independent curation rank zero until separately curated; fashion rubric points do not supply a personal rating or editorial production authority.",
+        "score": 0,
+        "status": "held",
+        "principle": "Muted dark olive gives pale pink an intentional earthy counterweight, though the hue contrast is more assertive than neutral denim.",
+        "focalPoint": "The pale baby-pink fine crosswoven shirt, band collar, full-length button line and small tonal chest-pocket embroidery."
+      },
+      "assessment": {
+        "points": [
+          24,
+          18,
+          14,
+          11,
+          12
+        ],
+        "note": "Colour relationship: Muted dark olive gives pale pink an intentional earthy counterweight, though the hue contrast is more assertive than neutral denim. Value and focal hierarchy: The pale upper area leads strongly over dark legs, keeping the shirt visible despite the broad lower silhouette. Silhouette and layering: Wide straight legs and broad hems can balance a relaxed shirt, but the unknown shirt length and long front panels make the untucked proportions less certain. Texture and detail integration: Fine crossweave is restrained beside carpenter tool pockets, hammer loop and horizontal panel seams; those lower details compete with the chest pocket. Style coherence and character: A soft utilitarian direction is readable, but it is a more experimental combination than plain washed denim rather than an assumed universal recommendation.",
+        "version": "valet-fashion-baby-pink-basketweave-v1",
+        "reviewed": "2026-12-24",
+        "reviewer": "GitHub Copilot (model identity unavailable in this agent context)",
+        "evidence": "Owned-pairing editorial assessment led by current installed garment metadata. All three private supplied shirt photographs actually inspected locally; no private photos uploaded. Generated public-safe product and native construction-specific template edits inspected. Colour/geometry/weave remain approximate; not actual worn fit. Unknown fibre, size and dimensions; no owner's personal stars inferred."
+      }
+    },
+    "baby-pink-textured-mandarin-shirt--beige-pleated-joggers": {
+      "recommendation": {
+        "title": "Baby pink, light oat folds",
+        "mood": "everyday",
+        "reason": "Supported for the owner's standalone untucked Mandarin edit. Held at independent curation rank zero until separately curated; fashion rubric points do not supply a personal rating or editorial production authority.",
+        "score": 0,
+        "status": "held",
+        "principle": "Soft pink and light beige form a restrained warm-pastel relationship, though warm beige can reduce the pink's cool clarity.",
+        "focalPoint": "The pale baby-pink fine crosswoven shirt, band collar, full-length button line and small tonal chest-pocket embroidery."
+      },
+      "assessment": {
+        "points": [
+          25,
+          14,
+          16,
+          12,
+          12
+        ],
+        "note": "Colour relationship: Soft pink and light beige form a restrained warm-pastel relationship, though warm beige can reduce the pink's cool clarity. Value and focal hierarchy: Both broad areas are pale, so the shirt's button line and the trousers' sewn front folds must establish structure instead of strong value contrast. Silhouette and layering: Relaxed straight-wide open-hem joggers and one untucked shirt are coherent casual clothing; they are not tailored waist-pleated trousers. Texture and detail integration: Fine crossweave contrasts subtly with long sewn raised pintucks, but similar pale values can make both kinds of detail less distinct. Style coherence and character: The result is a soft relaxed shirt outfit with limited depth; it is conditional rather than a fabricated dressy or personal-fit endorsement.",
+        "version": "valet-fashion-baby-pink-basketweave-v1",
+        "reviewed": "2026-12-24",
+        "reviewer": "GitHub Copilot (model identity unavailable in this agent context)",
+        "evidence": "Owned-pairing editorial assessment led by current installed garment metadata. All three private supplied shirt photographs actually inspected locally; no private photos uploaded. Generated public-safe product and native construction-specific template edits inspected. Colour/geometry/weave remain approximate; not actual worn fit. Unknown fibre, size and dimensions; no owner's personal stars inferred."
+      }
+    },
+    "baby-pink-textured-mandarin-shirt--black-pleated-joggers": {
+      "recommendation": {
+        "title": "Blush and black front folds",
+        "mood": "everyday",
+        "reason": "Supported for the owner's standalone untucked Mandarin edit. Held at independent curation rank zero until separately curated; fashion rubric points do not supply a personal rating or editorial production authority.",
+        "score": 0,
+        "status": "held",
+        "principle": "Pale pink is an intentional lone colour over neutral black, avoiding a competing lower hue.",
+        "focalPoint": "The pale baby-pink fine crosswoven shirt, band collar, full-length button line and small tonal chest-pocket embroidery."
+      },
+      "assessment": {
+        "points": [
+          27,
+          19,
+          17,
+          13,
+          13
+        ],
+        "note": "Colour relationship: Pale pink is an intentional lone colour over neutral black, avoiding a competing lower hue. Value and focal hierarchy: The light shirt clearly leads above black legs; the strong value break is crisp but less gentle than the grey version. Silhouette and layering: Relaxed open-hem straight-wide legs suit the single untucked shirt's casual role; the concealed drawcord is not evidence of a tailored waistband. Texture and detail integration: Tiny crosswoven shirt detail and long sewn front folds occupy different scales, giving structure without cargo-pocket competition. Style coherence and character: Band collar and clean full-button line provide restrained character in an easy casual composition; personal fit and fabric weight remain unknown.",
+        "version": "valet-fashion-baby-pink-basketweave-v1",
+        "reviewed": "2026-12-24",
+        "reviewer": "GitHub Copilot (model identity unavailable in this agent context)",
+        "evidence": "Owned-pairing editorial assessment led by current installed garment metadata. All three private supplied shirt photographs actually inspected locally; no private photos uploaded. Generated public-safe product and native construction-specific template edits inspected. Colour/geometry/weave remain approximate; not actual worn fit. Unknown fibre, size and dimensions; no owner's personal stars inferred."
+      }
+    },
+    "baby-pink-textured-mandarin-shirt--navy-blue-pleated-joggers": {
+      "recommendation": {
+        "title": "Pale pink, midnight folds",
+        "mood": "everyday",
+        "reason": "Supported for the owner's standalone untucked Mandarin edit. Held at independent curation rank zero until separately curated; fashion rubric points do not supply a personal rating or editorial production authority.",
+        "score": 0,
+        "status": "held",
+        "principle": "Very dark muted navy grounds cool pale pink without introducing bright blue; the relationship is unusually convincing within this narrow shirt edit.",
+        "focalPoint": "The pale baby-pink fine crosswoven shirt, band collar, full-length button line and small tonal chest-pocket embroidery."
+      },
+      "assessment": {
+        "points": [
+          28,
+          19,
+          17,
+          13,
+          13
+        ],
+        "note": "Colour relationship: Very dark muted navy grounds cool pale pink without introducing bright blue; the relationship is unusually convincing within this narrow shirt edit. Value and focal hierarchy: A light upper focal area over near-dark legs is clear, with the navy undertone softer than pure black while retaining strong separation. Silhouette and layering: The untucked curved shirt and relaxed open hems form a coherent shirt-casual outline; actual shirt-to-trouser dimensions remain unverified. Texture and detail integration: Small crossweave and tonal chest embroidery sit above long sewn raised front folds rather than a second patch-pocket system. Style coherence and character: The full button line and band collar give this familiar pink-navy idea a distinct quiet character, not a score for model, setting or footwear.",
+        "version": "valet-fashion-baby-pink-basketweave-v1",
+        "reviewed": "2026-12-24",
+        "reviewer": "GitHub Copilot (model identity unavailable in this agent context)",
+        "evidence": "Owned-pairing editorial assessment led by current installed garment metadata. All three private supplied shirt photographs actually inspected locally; no private photos uploaded. Generated public-safe product and native construction-specific template edits inspected. Colour/geometry/weave remain approximate; not actual worn fit. Unknown fibre, size and dimensions; no owner's personal stars inferred."
+      }
+    },
+    "baby-pink-textured-mandarin-shirt--olive-green-pleated-joggers": {
+      "recommendation": {
+        "title": "Pink light, forest folds",
+        "mood": "everyday",
+        "reason": "Supported for the owner's standalone untucked Mandarin edit. Held at independent curation rank zero until separately curated; fashion rubric points do not supply a personal rating or editorial production authority.",
+        "score": 0,
+        "status": "held",
+        "principle": "Deep muted olive and soft pale pink make a deliberate earthy contrast; olive is a visible partner hue rather than a magically neutral background.",
+        "focalPoint": "The pale baby-pink fine crosswoven shirt, band collar, full-length button line and small tonal chest-pocket embroidery."
+      },
+      "assessment": {
+        "points": [
+          25,
+          18,
+          17,
+          12,
+          12
+        ],
+        "note": "Colour relationship: Deep muted olive and soft pale pink make a deliberate earthy contrast; olive is a visible partner hue rather than a magically neutral background. Value and focal hierarchy: Dark legs support a bright shirt focal area and keep the pink readable despite the green undertone below. Silhouette and layering: Open relaxed straight-wide jogger hems and one untucked shirt are compatible; unknown drape prevents a precise balance claim. Texture and detail integration: Fine crossweave and sewn raised folds are complementary detail scales, though the green surface and tonal embroidery add mild complexity. Style coherence and character: This is coherent soft utilitarian casualwear without cargo pockets, slightly less quiet than navy because of the hue contrast.",
+        "version": "valet-fashion-baby-pink-basketweave-v1",
+        "reviewed": "2026-12-24",
+        "reviewer": "GitHub Copilot (model identity unavailable in this agent context)",
+        "evidence": "Owned-pairing editorial assessment led by current installed garment metadata. All three private supplied shirt photographs actually inspected locally; no private photos uploaded. Generated public-safe product and native construction-specific template edits inspected. Colour/geometry/weave remain approximate; not actual worn fit. Unknown fibre, size and dimensions; no owner's personal stars inferred."
+      }
+    },
+    "baby-pink-textured-mandarin-shirt--brown-pleated-joggers": {
+      "recommendation": {
+        "title": "Baby pink, cocoa folds",
+        "mood": "everyday",
+        "reason": "Supported for the owner's standalone untucked Mandarin edit. Held at independent curation rank zero until separately curated; fashion rubric points do not supply a personal rating or editorial production authority.",
+        "score": 0,
+        "status": "held",
+        "principle": "Warm medium brown grounds pale pink but can muddy its cool delicacy; this is a qualified warm-cool relationship, not an automatic earth-tone success.",
+        "focalPoint": "The pale baby-pink fine crosswoven shirt, band collar, full-length button line and small tonal chest-pocket embroidery."
+      },
+      "assessment": {
+        "points": [
+          23,
+          16,
+          17,
+          12,
+          11
+        ],
+        "note": "Colour relationship: Warm medium brown grounds pale pink but can muddy its cool delicacy; this is a qualified warm-cool relationship, not an automatic earth-tone success. Value and focal hierarchy: The shirt is distinctly lighter than the cocoa legs, providing useful separation without the near-black drama. Silhouette and layering: Relaxed straight-wide open hems work with the curved untucked shirt; proportions remain approximate rather than exact fit. Texture and detail integration: Tiny crossweave and long sewn raised folds do not crowd each other, but the warm brown cloth can dominate fine pink tonal details. Style coherence and character: A mellow casual palette is possible, with less crisp identity than navy or grey; no private preference or curation rank is inferred.",
+        "version": "valet-fashion-baby-pink-basketweave-v1",
+        "reviewed": "2026-12-24",
+        "reviewer": "GitHub Copilot (model identity unavailable in this agent context)",
+        "evidence": "Owned-pairing editorial assessment led by current installed garment metadata. All three private supplied shirt photographs actually inspected locally; no private photos uploaded. Generated public-safe product and native construction-specific template edits inspected. Colour/geometry/weave remain approximate; not actual worn fit. Unknown fibre, size and dimensions; no owner's personal stars inferred."
+      }
+    },
+    "baby-pink-textured-mandarin-shirt--grey-pleated-joggers": {
+      "recommendation": {
+        "title": "Pink above silver folds",
+        "mood": "everyday",
+        "reason": "Supported for the owner's standalone untucked Mandarin edit. Held at independent curation rank zero until separately curated; fashion rubric points do not supply a personal rating or editorial production authority.",
+        "score": 0,
+        "status": "held",
+        "principle": "Pale pink over medium neutral grey gives the shirt clear colour leadership without a second hue competing.",
+        "focalPoint": "The pale baby-pink fine crosswoven shirt, band collar, full-length button line and small tonal chest-pocket embroidery."
+      },
+      "assessment": {
+        "points": [
+          27,
+          17,
+          17,
+          13,
+          13
+        ],
+        "note": "Colour relationship: Pale pink over medium neutral grey gives the shirt clear colour leadership without a second hue competing. Value and focal hierarchy: Medium-value legs provide calmer depth than black while keeping the pale upper area distinct; the hierarchy is clear but not theatrical. Silhouette and layering: Relaxed open-hem straight-wide joggers and the single untucked shirt form a coherent casual silhouette; the grey cut is extrapolated from other supplied colours. Texture and detail integration: Fine crossweave and the long sewn raised front pintucks support different detail scales; no grey garment photograph was supplied. Style coherence and character: This is a considered quiet shirt outfit, with visual certainty limited by the absent grey reference and unknown dimensions rather than an invented defect.",
+        "version": "valet-fashion-baby-pink-basketweave-v1",
+        "reviewed": "2026-12-24",
+        "reviewer": "GitHub Copilot (model identity unavailable in this agent context)",
+        "evidence": "Owned-pairing editorial assessment led by current installed garment metadata. All three private supplied shirt photographs actually inspected locally; no private photos uploaded. Generated public-safe product and native construction-specific template edits inspected. Colour/geometry/weave remain approximate; not actual worn fit. Unknown fibre, size and dimensions; no owner's personal stars inferred."
+      }
+    },
+    "baby-pink-textured-mandarin-shirt--indigo-cargo-jeans": {
+      "recommendation": {
+        "title": "Pale pink, indigo utility",
+        "mood": "everyday",
+        "reason": "Supported for the owner's standalone untucked Mandarin edit. Held at independent curation rank zero until separately curated; fashion rubric points do not supply a personal rating or editorial production authority.",
+        "score": 0,
+        "status": "held",
+        "principle": "Deep indigo anchors delicate cool pink without a saturated rival, giving a strong familiar colour relationship.",
+        "focalPoint": "The pale baby-pink fine crosswoven shirt, band collar, full-length button line and small tonal chest-pocket embroidery."
+      },
+      "assessment": {
+        "points": [
+          28,
+          19,
+          15,
+          11,
+          13
+        ],
+        "note": "Colour relationship: Deep indigo anchors delicate cool pink without a saturated rival, giving a strong familiar colour relationship. Value and focal hierarchy: The pale upper garment leads clearly over dark legs, while gold-brown contrast seams make the bottom less visually silent than black. Silhouette and layering: Relaxed wide straight cargo denim and an untucked curved shirt are compatible but volume-heavy; actual ease and shirt length remain unknown. Texture and detail integration: Fine basket crossweave and a small chest pocket compete mildly with large slant-entry patches, flap cargo pockets and contrasting double stitching. Style coherence and character: The soft-shirt and dark workwear combination has convincing character, with its point reservation arising from utility detail and volume rather than colour.",
+        "version": "valet-fashion-baby-pink-basketweave-v1",
+        "reviewed": "2026-12-24",
+        "reviewer": "GitHub Copilot (model identity unavailable in this agent context)",
+        "evidence": "Owned-pairing editorial assessment led by current installed garment metadata. All three private supplied shirt photographs actually inspected locally; no private photos uploaded. Generated public-safe product and native construction-specific template edits inspected. Colour/geometry/weave remain approximate; not actual worn fit. Unknown fibre, size and dimensions; no owner's personal stars inferred."
+      }
+    },
+    "baby-pink-textured-mandarin-shirt--blue-grey-carpenter-jeans": {
+      "recommendation": {
+        "title": "Pink above slate carpenter",
+        "mood": "everyday",
+        "reason": "Supported for the owner's standalone untucked Mandarin edit. Held at independent curation rank zero until separately curated; fashion rubric points do not supply a personal rating or editorial production authority.",
+        "score": 0,
+        "status": "held",
+        "principle": "Muted slate blue-grey and pale pink make an intentional cool restrained palette, not a bright-blue or navy substitution.",
+        "focalPoint": "The pale baby-pink fine crosswoven shirt, band collar, full-length button line and small tonal chest-pocket embroidery."
+      },
+      "assessment": {
+        "points": [
+          27,
+          18,
+          16,
+          12,
+          13
+        ],
+        "note": "Colour relationship: Muted slate blue-grey and pale pink make an intentional cool restrained palette, not a bright-blue or navy substitution. Value and focal hierarchy: The moderately dark slate legs ground the much lighter shirt and preserve its upper focal role without the hardest black break. Silhouette and layering: Relaxed baggy-straight carpenter legs are narrower than wide olive; one untucked shirt can work, but exact length and ease are unknown. Texture and detail integration: Fine crossweave sits against denim tool pockets and a wearer-left hammer loop; those details are busier than plain jeans but quieter in a muted colour. Style coherence and character: The palette and band-collar construction give utilitarian casualwear a clear soft edit; retained template pocket differences are not evidence of actual fit.",
+        "version": "valet-fashion-baby-pink-basketweave-v1",
+        "reviewed": "2026-12-24",
+        "reviewer": "GitHub Copilot (model identity unavailable in this agent context)",
+        "evidence": "Owned-pairing editorial assessment led by current installed garment metadata. All three private supplied shirt photographs actually inspected locally; no private photos uploaded. Generated public-safe product and native construction-specific template edits inspected. Colour/geometry/weave remain approximate; not actual worn fit. Unknown fibre, size and dimensions; no owner's personal stars inferred."
+      }
+    }
+  }
+}

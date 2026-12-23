@@ -1,6 +1,11 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { expect, test } from '@playwright/test';
 import { carpenterJeansProducts } from '../../src/carpenter-jeans-data';
+import { outfitCombinations, outfitKey, wardrobe } from '../../src/wardrobe';
+import { outfitCatalogue } from '../../src/outfit-catalogue';
+import { editorialPath, editorialRevision } from '../../src/editorial-assets';
+import { garmentImageName } from '../../src/garment-art';
+import { fashionReview } from '../../src/fashion-score';
 import { boardCard, bounds, click, enter, openOptions, openStyle, screen } from './viewport-helpers';
 
 for (const garment of carpenterJeansProducts) {
@@ -10,13 +15,15 @@ for (const garment of carpenterJeansProducts) {
     await page.goto('./'); await enter(page);
     await click(page, page.locator('[data-category="bottom"]'));
     await click(page, page.locator('[data-collection-type="carpenter-jeans"]'));
-    expect(await page.locator('#garments [data-garment]').evaluateAll(cards => cards.map(card => (card as HTMLElement).dataset.garment)))
-      .toEqual(carpenterJeansProducts.map(product => product.id));
+    expect(await page.locator('#garments [data-garment]').evaluateAll(cards => cards.map(card => (card as HTMLElement).dataset.garment!).sort()))
+      .toEqual(wardrobe.filter(item => item.model === 'carpenter-jeans').map(item => item.id).sort());
     const product = page.locator(`[data-garment="${garment.id}"]`);
     await screen(page, product);
     await expect(product.locator('.garment-info')).toHaveText(garment.name);
     await expect(product.locator('.garment-info > :not(strong)')).toHaveCount(0);
-    await expect(product.locator('img')).toHaveAttribute('src', new RegExp(`outlined/${garment.id}\\.webp\\?v=[a-f0-9]{12}`));
+    const imageName = garmentImageName(garment.id);
+    await expect(product.locator('img')).toHaveAttribute('src',
+      `/Valet-de-chambre/${editorialPath(imageName)}?v=${editorialRevision(imageName)}`);
     await expect.poll(() => product.locator('img').evaluate((image: HTMLImageElement) => image.complete && image.naturalWidth === 600)).toBe(true);
     await click(page, product);
     await expect(page.locator(`[data-selected-piece="${garment.id}"]`)).toHaveCount(1);
@@ -75,7 +82,8 @@ for (const garment of carpenterJeansProducts) {
     }
     await page.getByRole('button', { name: 'All outfits', exact: true }).click();
     await page.locator('#board-garment').selectOption(garment.id);
-    await expect(page.locator('#boards-count')).toContainText('91 of');
+    const groups = outfitCatalogue().filter(group => group.variants[0].garmentIds.at(-1) === garment.id);
+    await expect(page.locator('#boards-count')).toContainText(`${groups.length} of`);
     await expect(page.locator('#board-grid canvas')).toHaveCount(0);
     const key = `white-half-sleeve--${garment.id}`;
     await click(page, await boardCard(page, `${key}--untucked`));
@@ -89,7 +97,11 @@ for (const garment of carpenterJeansProducts) {
     expect(request.assessment.edition).toBe('valet-fashion-v38-carpenter-jeans');
     expect(request.template).toMatchObject({ style: `carpenter-${garment.construction}-half-untucked`, approximate: true, generatedImageFiles: 0 });
     expect(request.imageGeneration).toMatchObject({ personalRating: null, eligible: false, automaticGeneration: false, status: 'rate-first' });
-    for (const piece of request.selection.pieces) expect(piece.reference.url).toMatch(/outlined\/[\w-]+\.webp\?v=[a-f0-9]{12}$/);
+    for (const piece of request.selection.pieces) {
+      const name = garmentImageName(piece.id), url = new URL(piece.reference.url);
+      expect(url.pathname).toBe(`/Valet-de-chambre/${editorialPath(name)}`);
+      expect(url.searchParams.get('v')).toBe(editorialRevision(name));
+    }
     await click(page, page.locator('#board-use'));
     await page.locator('.panel-tabs [data-panel=preview]').click();
     const rating = page.locator('#look-rating button.personal-rating');
@@ -112,9 +124,12 @@ for (const garment of carpenterJeansProducts) {
     await page.locator('#download-preferences').click();
     const handoff = JSON.parse(await readFile((await (await handoffPending).path())!, 'utf8'));
     const choices = handoff.outfitChoices.filter((look: { outfit: { bottomId: string } }) => look.outfit.bottomId === garment.id);
-    expect(choices).toHaveLength(110);
-    expect(choices.every((look: { fashionAssessment: { edition: string }; template: { approximate: boolean } }) =>
-      look.fashionAssessment.edition === 'valet-fashion-v38-carpenter-jeans' && look.template.approximate)).toBe(true);
+    expect(choices.map((look: { key: string }) => look.key).sort()).toEqual(
+      outfitCombinations().filter(outfit => outfit.bottomId === garment.id).map(outfitKey).sort());
+    for (const look of choices) {
+      expect(look.fashionAssessment).toEqual(fashionReview(look.outfit));
+      expect(look.template.approximate).toBe(true);
+    }
     expect(handoff.preferences.saved.some((look: { id: string }) => look.id === key)).toBe(true);
     expect(handoff.privateTools.combinationRatings[`white-half-sleeve--${garment.id}`] ?? handoff.privateTools.ratings[key]).toBe(4);
     await page.keyboard.press('Escape');

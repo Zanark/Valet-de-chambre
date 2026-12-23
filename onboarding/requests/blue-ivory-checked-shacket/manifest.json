@@ -1,0 +1,1540 @@
+{
+  "schemaVersion": 1,
+  "mode": "add",
+  "garment": {
+    "id": "blue-ivory-checked-shacket",
+    "name": "Light-blue / pale ivory checked shacket",
+    "category": "outerwear",
+    "color": "#a7bfd1",
+    "family": "blue",
+    "model": "shacket",
+    "texture": "checks",
+    "neckline": "spread",
+    "size": null,
+    "detail": "Owner-confirmed light-blue and pale ivory large checks; light squares have a very very light yellow tint, not clean white. Spread collar, full buttons/snaps, TWO buttoned flap chest pockets, full sleeves shown rolled. Closed untucked normal-shirt mode or open untucked shacket over a qualified tucked crew, including the already-owned Konoha Leaf colour-block construction through its retained-panel photo route. Owned denim only, excluding reddish and green/olive colours. No model inner, cap, watch or accessory becomes inventory. Clean neatly pressed presentation retains genuine weave, seams and natural drape, not temporary reference creases. Fibre, size, weight, dimensions and personal fit unknown. Product and model templates are independent generated approximations, not actual garment photographs."
+  },
+  "ownership": {
+    "confirmed": true,
+    "evidence": "Owner explicitly confirms this owned light-blue/pale-ivory checked shacket, also wearable closed as a normal shirt; no reference accessories inferred."
+  },
+  "publicSafe": true,
+  "sessionId": "35878f05-4b2c-4ea9-9b25-2670919ad3b3",
+  "product": {
+    "path": "onboarding/requests/blue-ivory-checked-shacket/product.png",
+    "sha256": "9e4b0c967147bc933e6e608b73f08a3c3892f388cfc81b69c1dac1378f790568",
+    "provenance": "Independent owner-authorized image generation from a text construction brief only. No identifying retail photograph was uploaded. Generated magenta-background garment-only master, local chroma extraction, proportional 600x800 RGBA framing. Approximation, not a photograph of the actual owned garment."
+  },
+  "review": {
+    "reviewer": "GitHub Copilot",
+    "reviewed": "2026-12-24",
+    "notes": "GitHub Copilot reviewed all 60 exact derivatives: the prior54 across three 18-image sheets and native white/light-grey plus red/carpenter detail; all54 are byte-identical in the expanded draft. Six added Konoha Leaf previews inspected together with 2x neckline/chest detail: forest-green round collar, taupe yoke, rounded cream front, contrast seam and leaf emblem retained without top recolouring. A public-safe generated product and three product editions, six original closed/open photo bases and three inner-only photographic composites were inspected. All outside-inner pixels in each Konoha composite equal its original photograph. Pale ivory has faint yellow warmth, not clean white. Spread collar, full snaps, two flap chest pockets, rolled full sleeves, closed untucked hem and open untucked outer/tucked crew remain legible. Plain, cargo-DENIM and carpenter-DENIM have separate geometry. Initial incomplete leg masks, magenta fringe, shoe-lace recolouring and retained grey crew-band issues were corrected; superseded drafts remain private. Complete faces/shoes and plausible anatomy inspected; pose-uniqueness verification remains paused, not passed. Clean neatly pressed presentation retains weave, seams and natural drape, not temporary reference creases. Product/templates are independently generated approximations, not actual garment photos, fit or likeness. All60 authored rows remain held rank zero and personally unrated; no new dedicated editorial. Human acceptance and publication are separate.",
+    "outputs": {
+      "opaque": "5f2813551d8404f04880296e71c16ac7c0405693ee1d31bb8ea16594a72f6b6c",
+      "transparent": "4d178f98bce63d74587c0ea040bc2f8bd8e1fd73d0fd9abbf1de0014c1443536",
+      "outlined": "145c766c17d53488db705ec0efa3bfdaa54be080beccb304c5b14e1fe80a5f84",
+      "templates": "3dfcb45b35739e9edab3699ad95589dc1cfe9c8081203d735e127890259b2629"
+    }
+  },
+  "compositions": {
+    "blue-ivory-checked-shacket--blue-jeans": {
+      "assessment": {
+        "points": [
+          25,
+          15,
+          17,
+          12,
+          13
+        ],
+        "note": "Closed and untucked, the full blue/ivory check field is the focal area; a continuous curved hem keeps normal-shirt wear casual, though it hides the waistband and some upper pockets. Washed blue plain denim continues the cool palette; similarly light values need the ivory checks to separate shirt and legs. The unadorned denim limits detail competition. Spread collar and two buttoned flap chest pockets define this construction. Size, fibre, actual drape and personal fit are unknown.",
+        "version": "valet-fashion-blue-ivory-check-v1",
+        "reviewed": "2026-12-24",
+        "reviewer": "GitHub Copilot (runtime model identity not exposed to this agent)",
+        "evidence": "Owner construction and pale-yellow ivory correction plus bounded visual review of independently generated garment-only product and nine closed/open denim-specific photographic bases. Exact 30/20/20/15/15 component tuples authored in Copilot; no RGB-distance inference. Six actual installed denim partners at e2a16a6; eight qualified smooth crew inners plus the already-owned Konoha Leaf crew with green collar, taupe yoke, rounded cream/off-white panel, seam and leaf emblem retained. The supplied white model inner is not newly owned. Not clothing-fit evidence; no skin, pose, anatomy, background, accessories or photographic-polish points. No personal rating or new dedicated-editorial authority."
+      },
+      "recommendation": {
+        "title": "Pale ivory checks / closed shirt / Washed blue jeans",
+        "mood": "everyday",
+        "score": 0,
+        "status": "held",
+        "reason": "Closed and untucked, the full blue/ivory check field is the focal area; a continuous curved hem keeps normal-shirt wear casual, though it hides the waistband and some upper pockets. Washed blue plain denim continues the cool palette; similarly light values need the ivory checks to separate shirt and legs. The unadorned denim limits detail competition. Spread collar and two buttoned flap chest pockets define this construction. Size, fibre, actual drape and personal fit are unknown.",
+        "principle": "Keep pale ivory and powder-blue checks primary with an explicit denim value anchor.",
+        "focalPoint": "The uninterrupted twin-flap-pocket check shirt."
+      }
+    },
+    "charcoal-tee--blue-jeans--outer-blue-ivory-checked-shacket": {
+      "assessment": {
+        "points": [
+          25,
+          17,
+          17,
+          12,
+          13
+        ],
+        "note": "Charcoal supplies a quiet dark centre between the powder-blue checks; its narrow exposed strip lets the warm ivory remain the light focal area. The tucked crew provides a waist anchor inside the open untucked shacket; most inner sleeves and fabric remain concealed. Washed blue plain denim continues the cool palette; similarly light values need the ivory checks to separate shirt and legs. The unadorned denim limits detail competition. Spread collar and two buttoned flap chest pockets define this construction. Size, fibre, actual drape and personal fit are unknown.",
+        "version": "valet-fashion-blue-ivory-check-v1",
+        "reviewed": "2026-12-24",
+        "reviewer": "GitHub Copilot (runtime model identity not exposed to this agent)",
+        "evidence": "Owner construction and pale-yellow ivory correction plus bounded visual review of independently generated garment-only product and nine closed/open denim-specific photographic bases. Exact 30/20/20/15/15 component tuples authored in Copilot; no RGB-distance inference. Six actual installed denim partners at e2a16a6; eight qualified smooth crew inners plus the already-owned Konoha Leaf crew with green collar, taupe yoke, rounded cream/off-white panel, seam and leaf emblem retained. The supplied white model inner is not newly owned. Not clothing-fit evidence; no skin, pose, anatomy, background, accessories or photographic-polish points. No personal rating or new dedicated-editorial authority."
+      },
+      "recommendation": {
+        "title": "Pale ivory checks / Charcoal long sleeve / Washed blue jeans",
+        "mood": "everyday",
+        "score": 0,
+        "status": "held",
+        "reason": "Charcoal supplies a quiet dark centre between the powder-blue checks; its narrow exposed strip lets the warm ivory remain the light focal area. The tucked crew provides a waist anchor inside the open untucked shacket; most inner sleeves and fabric remain concealed. Washed blue plain denim continues the cool palette; similarly light values need the ivory checks to separate shirt and legs. The unadorned denim limits detail competition. Spread collar and two buttoned flap chest pockets define this construction. Size, fibre, actual drape and personal fit are unknown.",
+        "principle": "Keep pale ivory and powder-blue checks primary with an explicit denim value anchor.",
+        "focalPoint": "The warm-ivory checks framing the selected crew centre."
+      }
+    },
+    "white-tee--blue-jeans--outer-blue-ivory-checked-shacket": {
+      "assessment": {
+        "points": [
+          24,
+          14,
+          17,
+          12,
+          12
+        ],
+        "note": "The white centre makes the pale check panels read crisp, although clean white is cooler than the owner-corrected faint-yellow ivory and can compete with it. The tucked crew provides a waist anchor inside the open untucked shacket; most inner sleeves and fabric remain concealed. Washed blue plain denim continues the cool palette; similarly light values need the ivory checks to separate shirt and legs. The unadorned denim limits detail competition. Spread collar and two buttoned flap chest pockets define this construction. Size, fibre, actual drape and personal fit are unknown.",
+        "version": "valet-fashion-blue-ivory-check-v1",
+        "reviewed": "2026-12-24",
+        "reviewer": "GitHub Copilot (runtime model identity not exposed to this agent)",
+        "evidence": "Owner construction and pale-yellow ivory correction plus bounded visual review of independently generated garment-only product and nine closed/open denim-specific photographic bases. Exact 30/20/20/15/15 component tuples authored in Copilot; no RGB-distance inference. Six actual installed denim partners at e2a16a6; eight qualified smooth crew inners plus the already-owned Konoha Leaf crew with green collar, taupe yoke, rounded cream/off-white panel, seam and leaf emblem retained. The supplied white model inner is not newly owned. Not clothing-fit evidence; no skin, pose, anatomy, background, accessories or photographic-polish points. No personal rating or new dedicated-editorial authority."
+      },
+      "recommendation": {
+        "title": "Pale ivory checks / Cloud white long sleeve / Washed blue jeans",
+        "mood": "everyday",
+        "score": 0,
+        "status": "held",
+        "reason": "The white centre makes the pale check panels read crisp, although clean white is cooler than the owner-corrected faint-yellow ivory and can compete with it. The tucked crew provides a waist anchor inside the open untucked shacket; most inner sleeves and fabric remain concealed. Washed blue plain denim continues the cool palette; similarly light values need the ivory checks to separate shirt and legs. The unadorned denim limits detail competition. Spread collar and two buttoned flap chest pockets define this construction. Size, fibre, actual drape and personal fit are unknown.",
+        "principle": "Keep pale ivory and powder-blue checks primary with an explicit denim value anchor.",
+        "focalPoint": "The warm-ivory checks framing the selected crew centre."
+      }
+    },
+    "sand-tee--blue-jeans--outer-blue-ivory-checked-shacket": {
+      "assessment": {
+        "points": [
+          25,
+          15,
+          17,
+          12,
+          13
+        ],
+        "note": "The sand centre echoes the warm ivory without pretending both cloth colours match; too much pale warmth can soften the check contrast. The tucked crew provides a waist anchor inside the open untucked shacket; most inner sleeves and fabric remain concealed. Washed blue plain denim continues the cool palette; similarly light values need the ivory checks to separate shirt and legs. The unadorned denim limits detail competition. Spread collar and two buttoned flap chest pockets define this construction. Size, fibre, actual drape and personal fit are unknown.",
+        "version": "valet-fashion-blue-ivory-check-v1",
+        "reviewed": "2026-12-24",
+        "reviewer": "GitHub Copilot (runtime model identity not exposed to this agent)",
+        "evidence": "Owner construction and pale-yellow ivory correction plus bounded visual review of independently generated garment-only product and nine closed/open denim-specific photographic bases. Exact 30/20/20/15/15 component tuples authored in Copilot; no RGB-distance inference. Six actual installed denim partners at e2a16a6; eight qualified smooth crew inners plus the already-owned Konoha Leaf crew with green collar, taupe yoke, rounded cream/off-white panel, seam and leaf emblem retained. The supplied white model inner is not newly owned. Not clothing-fit evidence; no skin, pose, anatomy, background, accessories or photographic-polish points. No personal rating or new dedicated-editorial authority."
+      },
+      "recommendation": {
+        "title": "Pale ivory checks / Sand long sleeve / Washed blue jeans",
+        "mood": "everyday",
+        "score": 0,
+        "status": "held",
+        "reason": "The sand centre echoes the warm ivory without pretending both cloth colours match; too much pale warmth can soften the check contrast. The tucked crew provides a waist anchor inside the open untucked shacket; most inner sleeves and fabric remain concealed. Washed blue plain denim continues the cool palette; similarly light values need the ivory checks to separate shirt and legs. The unadorned denim limits detail competition. Spread collar and two buttoned flap chest pockets define this construction. Size, fibre, actual drape and personal fit are unknown.",
+        "principle": "Keep pale ivory and powder-blue checks primary with an explicit denim value anchor.",
+        "focalPoint": "The warm-ivory checks framing the selected crew centre."
+      }
+    },
+    "lilac-tee--blue-jeans--outer-blue-ivory-checked-shacket": {
+      "assessment": {
+        "points": [
+          24,
+          15,
+          17,
+          12,
+          13
+        ],
+        "note": "A muted lilac centre adds a restrained second cool hue beneath the blue checks; the ivory interval prevents the two pastel colours running together. The tucked crew provides a waist anchor inside the open untucked shacket; most inner sleeves and fabric remain concealed. Washed blue plain denim continues the cool palette; similarly light values need the ivory checks to separate shirt and legs. The unadorned denim limits detail competition. Spread collar and two buttoned flap chest pockets define this construction. Size, fibre, actual drape and personal fit are unknown.",
+        "version": "valet-fashion-blue-ivory-check-v1",
+        "reviewed": "2026-12-24",
+        "reviewer": "GitHub Copilot (runtime model identity not exposed to this agent)",
+        "evidence": "Owner construction and pale-yellow ivory correction plus bounded visual review of independently generated garment-only product and nine closed/open denim-specific photographic bases. Exact 30/20/20/15/15 component tuples authored in Copilot; no RGB-distance inference. Six actual installed denim partners at e2a16a6; eight qualified smooth crew inners plus the already-owned Konoha Leaf crew with green collar, taupe yoke, rounded cream/off-white panel, seam and leaf emblem retained. The supplied white model inner is not newly owned. Not clothing-fit evidence; no skin, pose, anatomy, background, accessories or photographic-polish points. No personal rating or new dedicated-editorial authority."
+      },
+      "recommendation": {
+        "title": "Pale ivory checks / Lilac long sleeve / Washed blue jeans",
+        "mood": "everyday",
+        "score": 0,
+        "status": "held",
+        "reason": "A muted lilac centre adds a restrained second cool hue beneath the blue checks; the ivory interval prevents the two pastel colours running together. The tucked crew provides a waist anchor inside the open untucked shacket; most inner sleeves and fabric remain concealed. Washed blue plain denim continues the cool palette; similarly light values need the ivory checks to separate shirt and legs. The unadorned denim limits detail competition. Spread collar and two buttoned flap chest pockets define this construction. Size, fibre, actual drape and personal fit are unknown.",
+        "principle": "Keep pale ivory and powder-blue checks primary with an explicit denim value anchor.",
+        "focalPoint": "The warm-ivory checks framing the selected crew centre."
+      }
+    },
+    "red-tee--blue-jeans--outer-blue-ivory-checked-shacket": {
+      "assessment": {
+        "points": [
+          21,
+          14,
+          17,
+          11,
+          12
+        ],
+        "note": "The red centre is an intentional warm accent against pale blue and ivory, but its saturation can pull attention from the checks and twin chest flaps. The tucked crew provides a waist anchor inside the open untucked shacket; most inner sleeves and fabric remain concealed. Washed blue plain denim continues the cool palette; similarly light values need the ivory checks to separate shirt and legs. The unadorned denim limits detail competition. Spread collar and two buttoned flap chest pockets define this construction. Size, fibre, actual drape and personal fit are unknown.",
+        "version": "valet-fashion-blue-ivory-check-v1",
+        "reviewed": "2026-12-24",
+        "reviewer": "GitHub Copilot (runtime model identity not exposed to this agent)",
+        "evidence": "Owner construction and pale-yellow ivory correction plus bounded visual review of independently generated garment-only product and nine closed/open denim-specific photographic bases. Exact 30/20/20/15/15 component tuples authored in Copilot; no RGB-distance inference. Six actual installed denim partners at e2a16a6; eight qualified smooth crew inners plus the already-owned Konoha Leaf crew with green collar, taupe yoke, rounded cream/off-white panel, seam and leaf emblem retained. The supplied white model inner is not newly owned. Not clothing-fit evidence; no skin, pose, anatomy, background, accessories or photographic-polish points. No personal rating or new dedicated-editorial authority."
+      },
+      "recommendation": {
+        "title": "Pale ivory checks / Brick red long sleeve / Washed blue jeans",
+        "mood": "everyday",
+        "score": 0,
+        "status": "held",
+        "reason": "The red centre is an intentional warm accent against pale blue and ivory, but its saturation can pull attention from the checks and twin chest flaps. The tucked crew provides a waist anchor inside the open untucked shacket; most inner sleeves and fabric remain concealed. Washed blue plain denim continues the cool palette; similarly light values need the ivory checks to separate shirt and legs. The unadorned denim limits detail competition. Spread collar and two buttoned flap chest pockets define this construction. Size, fibre, actual drape and personal fit are unknown.",
+        "principle": "Keep pale ivory and powder-blue checks primary with an explicit denim value anchor.",
+        "focalPoint": "The warm-ivory checks framing the selected crew centre."
+      }
+    },
+    "konoha-leaf-long-sleeve--blue-jeans--outer-blue-ivory-checked-shacket": {
+      "assessment": {
+        "points": [
+          22,
+          14,
+          17,
+          10,
+          12
+        ],
+        "note": "The Konoha Leaf inner retains its muted forest-green round collar, taupe yoke, rounded cream chest panel, contrast seam and small leaf emblem. Cream relates to the warm ivory checks while the dark collar supplies a small anchor; the visible emblem/seam competes with the check grid and twin flap pockets, so this is held for an intentional pattern-on-pattern choice, not silently excluded. The tucked crew provides a waist anchor inside the open untucked shacket; most inner sleeves and fabric remain concealed. Washed blue plain denim continues the cool palette; similarly light values need the ivory checks to separate shirt and legs. The unadorned denim limits detail competition. Spread collar and two buttoned flap chest pockets define this construction. Size, fibre, actual drape and personal fit are unknown.",
+        "version": "valet-fashion-blue-ivory-check-v1",
+        "reviewed": "2026-12-24",
+        "reviewer": "GitHub Copilot (runtime model identity not exposed to this agent)",
+        "evidence": "Owner construction and pale-yellow ivory correction plus bounded visual review of independently generated garment-only product and nine closed/open denim-specific photographic bases. Exact 30/20/20/15/15 component tuples authored in Copilot; no RGB-distance inference. Six actual installed denim partners at e2a16a6; eight qualified smooth crew inners plus the already-owned Konoha Leaf crew with green collar, taupe yoke, rounded cream/off-white panel, seam and leaf emblem retained. The supplied white model inner is not newly owned. Not clothing-fit evidence; no skin, pose, anatomy, background, accessories or photographic-polish points. No personal rating or new dedicated-editorial authority."
+      },
+      "recommendation": {
+        "title": "Pale ivory checks / Konoha Leaf oversized full-sleeve T-shirt / Washed blue jeans",
+        "mood": "everyday",
+        "score": 0,
+        "status": "held",
+        "reason": "The Konoha Leaf inner retains its muted forest-green round collar, taupe yoke, rounded cream chest panel, contrast seam and small leaf emblem. Cream relates to the warm ivory checks while the dark collar supplies a small anchor; the visible emblem/seam competes with the check grid and twin flap pockets, so this is held for an intentional pattern-on-pattern choice, not silently excluded. The tucked crew provides a waist anchor inside the open untucked shacket; most inner sleeves and fabric remain concealed. Washed blue plain denim continues the cool palette; similarly light values need the ivory checks to separate shirt and legs. The unadorned denim limits detail competition. Spread collar and two buttoned flap chest pockets define this construction. Size, fibre, actual drape and personal fit are unknown.",
+        "principle": "Keep pale ivory and powder-blue checks primary with an explicit denim value anchor.",
+        "focalPoint": "The warm-ivory checks framing the selected crew centre."
+      }
+    },
+    "light-blue-long-sleeve--blue-jeans--outer-blue-ivory-checked-shacket": {
+      "assessment": {
+        "points": [
+          23,
+          13,
+          17,
+          12,
+          12
+        ],
+        "note": "The light-blue centre repeats the check hue for a quiet tonal layer, at the cost of making the open front less distinct. The tucked crew provides a waist anchor inside the open untucked shacket; most inner sleeves and fabric remain concealed. Washed blue plain denim continues the cool palette; similarly light values need the ivory checks to separate shirt and legs. The unadorned denim limits detail competition. Spread collar and two buttoned flap chest pockets define this construction. Size, fibre, actual drape and personal fit are unknown.",
+        "version": "valet-fashion-blue-ivory-check-v1",
+        "reviewed": "2026-12-24",
+        "reviewer": "GitHub Copilot (runtime model identity not exposed to this agent)",
+        "evidence": "Owner construction and pale-yellow ivory correction plus bounded visual review of independently generated garment-only product and nine closed/open denim-specific photographic bases. Exact 30/20/20/15/15 component tuples authored in Copilot; no RGB-distance inference. Six actual installed denim partners at e2a16a6; eight qualified smooth crew inners plus the already-owned Konoha Leaf crew with green collar, taupe yoke, rounded cream/off-white panel, seam and leaf emblem retained. The supplied white model inner is not newly owned. Not clothing-fit evidence; no skin, pose, anatomy, background, accessories or photographic-polish points. No personal rating or new dedicated-editorial authority."
+      },
+      "recommendation": {
+        "title": "Pale ivory checks / Light blue smooth long sleeve / Washed blue jeans",
+        "mood": "everyday",
+        "score": 0,
+        "status": "held",
+        "reason": "The light-blue centre repeats the check hue for a quiet tonal layer, at the cost of making the open front less distinct. The tucked crew provides a waist anchor inside the open untucked shacket; most inner sleeves and fabric remain concealed. Washed blue plain denim continues the cool palette; similarly light values need the ivory checks to separate shirt and legs. The unadorned denim limits detail competition. Spread collar and two buttoned flap chest pockets define this construction. Size, fibre, actual drape and personal fit are unknown.",
+        "principle": "Keep pale ivory and powder-blue checks primary with an explicit denim value anchor.",
+        "focalPoint": "The warm-ivory checks framing the selected crew centre."
+      }
+    },
+    "baby-pink-long-sleeve--blue-jeans--outer-blue-ivory-checked-shacket": {
+      "assessment": {
+        "points": [
+          24,
+          15,
+          17,
+          12,
+          13
+        ],
+        "note": "The soft pink centre warms the light-blue checks while the ivory bridge keeps the pastel contrast gentle rather than primary-colour loud. The tucked crew provides a waist anchor inside the open untucked shacket; most inner sleeves and fabric remain concealed. Washed blue plain denim continues the cool palette; similarly light values need the ivory checks to separate shirt and legs. The unadorned denim limits detail competition. Spread collar and two buttoned flap chest pockets define this construction. Size, fibre, actual drape and personal fit are unknown.",
+        "version": "valet-fashion-blue-ivory-check-v1",
+        "reviewed": "2026-12-24",
+        "reviewer": "GitHub Copilot (runtime model identity not exposed to this agent)",
+        "evidence": "Owner construction and pale-yellow ivory correction plus bounded visual review of independently generated garment-only product and nine closed/open denim-specific photographic bases. Exact 30/20/20/15/15 component tuples authored in Copilot; no RGB-distance inference. Six actual installed denim partners at e2a16a6; eight qualified smooth crew inners plus the already-owned Konoha Leaf crew with green collar, taupe yoke, rounded cream/off-white panel, seam and leaf emblem retained. The supplied white model inner is not newly owned. Not clothing-fit evidence; no skin, pose, anatomy, background, accessories or photographic-polish points. No personal rating or new dedicated-editorial authority."
+      },
+      "recommendation": {
+        "title": "Pale ivory checks / Baby pink oversized full sleeve / Washed blue jeans",
+        "mood": "everyday",
+        "score": 0,
+        "status": "held",
+        "reason": "The soft pink centre warms the light-blue checks while the ivory bridge keeps the pastel contrast gentle rather than primary-colour loud. The tucked crew provides a waist anchor inside the open untucked shacket; most inner sleeves and fabric remain concealed. Washed blue plain denim continues the cool palette; similarly light values need the ivory checks to separate shirt and legs. The unadorned denim limits detail competition. Spread collar and two buttoned flap chest pockets define this construction. Size, fibre, actual drape and personal fit are unknown.",
+        "principle": "Keep pale ivory and powder-blue checks primary with an explicit denim value anchor.",
+        "focalPoint": "The warm-ivory checks framing the selected crew centre."
+      }
+    },
+    "navy-blue-long-sleeve--blue-jeans--outer-blue-ivory-checked-shacket": {
+      "assessment": {
+        "points": [
+          25,
+          16,
+          17,
+          12,
+          13
+        ],
+        "note": "The deep blue centre gives the light-blue checks a darker same-hue anchor; dark denim can compress the centre-to-leg separation. The tucked crew provides a waist anchor inside the open untucked shacket; most inner sleeves and fabric remain concealed. Washed blue plain denim continues the cool palette; similarly light values need the ivory checks to separate shirt and legs. The unadorned denim limits detail competition. Spread collar and two buttoned flap chest pockets define this construction. Size, fibre, actual drape and personal fit are unknown.",
+        "version": "valet-fashion-blue-ivory-check-v1",
+        "reviewed": "2026-12-24",
+        "reviewer": "GitHub Copilot (runtime model identity not exposed to this agent)",
+        "evidence": "Owner construction and pale-yellow ivory correction plus bounded visual review of independently generated garment-only product and nine closed/open denim-specific photographic bases. Exact 30/20/20/15/15 component tuples authored in Copilot; no RGB-distance inference. Six actual installed denim partners at e2a16a6; eight qualified smooth crew inners plus the already-owned Konoha Leaf crew with green collar, taupe yoke, rounded cream/off-white panel, seam and leaf emblem retained. The supplied white model inner is not newly owned. Not clothing-fit evidence; no skin, pose, anatomy, background, accessories or photographic-polish points. No personal rating or new dedicated-editorial authority."
+      },
+      "recommendation": {
+        "title": "Pale ivory checks / Navy blue oversized full sleeve / Washed blue jeans",
+        "mood": "everyday",
+        "score": 0,
+        "status": "held",
+        "reason": "The deep blue centre gives the light-blue checks a darker same-hue anchor; dark denim can compress the centre-to-leg separation. The tucked crew provides a waist anchor inside the open untucked shacket; most inner sleeves and fabric remain concealed. Washed blue plain denim continues the cool palette; similarly light values need the ivory checks to separate shirt and legs. The unadorned denim limits detail competition. Spread collar and two buttoned flap chest pockets define this construction. Size, fibre, actual drape and personal fit are unknown.",
+        "principle": "Keep pale ivory and powder-blue checks primary with an explicit denim value anchor.",
+        "focalPoint": "The warm-ivory checks framing the selected crew centre."
+      }
+    },
+    "blue-ivory-checked-shacket--black-cargos": {
+      "assessment": {
+        "points": [
+          27,
+          18,
+          17,
+          12,
+          14
+        ],
+        "note": "Closed and untucked, the full blue/ivory check field is the focal area; a continuous curved hem keeps normal-shirt wear casual, though it hides the waistband and some upper pockets. Black cargo denim anchors the pale upper clearly. Cargo pockets echo the two chest flaps, adding utility coherence but also competing hardware/detail. Spread collar and two buttoned flap chest pockets define this construction. Size, fibre, actual drape and personal fit are unknown.",
+        "version": "valet-fashion-blue-ivory-check-v1",
+        "reviewed": "2026-12-24",
+        "reviewer": "GitHub Copilot (runtime model identity not exposed to this agent)",
+        "evidence": "Owner construction and pale-yellow ivory correction plus bounded visual review of independently generated garment-only product and nine closed/open denim-specific photographic bases. Exact 30/20/20/15/15 component tuples authored in Copilot; no RGB-distance inference. Six actual installed denim partners at e2a16a6; eight qualified smooth crew inners plus the already-owned Konoha Leaf crew with green collar, taupe yoke, rounded cream/off-white panel, seam and leaf emblem retained. The supplied white model inner is not newly owned. Not clothing-fit evidence; no skin, pose, anatomy, background, accessories or photographic-polish points. No personal rating or new dedicated-editorial authority."
+      },
+      "recommendation": {
+        "title": "Pale ivory checks / closed shirt / Black cargo jeans",
+        "mood": "everyday",
+        "score": 0,
+        "status": "held",
+        "reason": "Closed and untucked, the full blue/ivory check field is the focal area; a continuous curved hem keeps normal-shirt wear casual, though it hides the waistband and some upper pockets. Black cargo denim anchors the pale upper clearly. Cargo pockets echo the two chest flaps, adding utility coherence but also competing hardware/detail. Spread collar and two buttoned flap chest pockets define this construction. Size, fibre, actual drape and personal fit are unknown.",
+        "principle": "Keep pale ivory and powder-blue checks primary with an explicit denim value anchor.",
+        "focalPoint": "The uninterrupted twin-flap-pocket check shirt."
+      }
+    },
+    "charcoal-tee--black-cargos--outer-blue-ivory-checked-shacket": {
+      "assessment": {
+        "points": [
+          27,
+          18,
+          17,
+          12,
+          14
+        ],
+        "note": "Charcoal supplies a quiet dark centre between the powder-blue checks; its narrow exposed strip lets the warm ivory remain the light focal area. The tucked crew provides a waist anchor inside the open untucked shacket; most inner sleeves and fabric remain concealed. Black cargo denim anchors the pale upper clearly. Cargo pockets echo the two chest flaps, adding utility coherence but also competing hardware/detail. Spread collar and two buttoned flap chest pockets define this construction. Size, fibre, actual drape and personal fit are unknown.",
+        "version": "valet-fashion-blue-ivory-check-v1",
+        "reviewed": "2026-12-24",
+        "reviewer": "GitHub Copilot (runtime model identity not exposed to this agent)",
+        "evidence": "Owner construction and pale-yellow ivory correction plus bounded visual review of independently generated garment-only product and nine closed/open denim-specific photographic bases. Exact 30/20/20/15/15 component tuples authored in Copilot; no RGB-distance inference. Six actual installed denim partners at e2a16a6; eight qualified smooth crew inners plus the already-owned Konoha Leaf crew with green collar, taupe yoke, rounded cream/off-white panel, seam and leaf emblem retained. The supplied white model inner is not newly owned. Not clothing-fit evidence; no skin, pose, anatomy, background, accessories or photographic-polish points. No personal rating or new dedicated-editorial authority."
+      },
+      "recommendation": {
+        "title": "Pale ivory checks / Charcoal long sleeve / Black cargo jeans",
+        "mood": "everyday",
+        "score": 0,
+        "status": "held",
+        "reason": "Charcoal supplies a quiet dark centre between the powder-blue checks; its narrow exposed strip lets the warm ivory remain the light focal area. The tucked crew provides a waist anchor inside the open untucked shacket; most inner sleeves and fabric remain concealed. Black cargo denim anchors the pale upper clearly. Cargo pockets echo the two chest flaps, adding utility coherence but also competing hardware/detail. Spread collar and two buttoned flap chest pockets define this construction. Size, fibre, actual drape and personal fit are unknown.",
+        "principle": "Keep pale ivory and powder-blue checks primary with an explicit denim value anchor.",
+        "focalPoint": "The warm-ivory checks framing the selected crew centre."
+      }
+    },
+    "white-tee--black-cargos--outer-blue-ivory-checked-shacket": {
+      "assessment": {
+        "points": [
+          27,
+          18,
+          17,
+          12,
+          13
+        ],
+        "note": "The white centre makes the pale check panels read crisp, although clean white is cooler than the owner-corrected faint-yellow ivory and can compete with it. The tucked crew provides a waist anchor inside the open untucked shacket; most inner sleeves and fabric remain concealed. Black cargo denim anchors the pale upper clearly. Cargo pockets echo the two chest flaps, adding utility coherence but also competing hardware/detail. Spread collar and two buttoned flap chest pockets define this construction. Size, fibre, actual drape and personal fit are unknown.",
+        "version": "valet-fashion-blue-ivory-check-v1",
+        "reviewed": "2026-12-24",
+        "reviewer": "GitHub Copilot (runtime model identity not exposed to this agent)",
+        "evidence": "Owner construction and pale-yellow ivory correction plus bounded visual review of independently generated garment-only product and nine closed/open denim-specific photographic bases. Exact 30/20/20/15/15 component tuples authored in Copilot; no RGB-distance inference. Six actual installed denim partners at e2a16a6; eight qualified smooth crew inners plus the already-owned Konoha Leaf crew with green collar, taupe yoke, rounded cream/off-white panel, seam and leaf emblem retained. The supplied white model inner is not newly owned. Not clothing-fit evidence; no skin, pose, anatomy, background, accessories or photographic-polish points. No personal rating or new dedicated-editorial authority."
+      },
+      "recommendation": {
+        "title": "Pale ivory checks / Cloud white long sleeve / Black cargo jeans",
+        "mood": "everyday",
+        "score": 0,
+        "status": "held",
+        "reason": "The white centre makes the pale check panels read crisp, although clean white is cooler than the owner-corrected faint-yellow ivory and can compete with it. The tucked crew provides a waist anchor inside the open untucked shacket; most inner sleeves and fabric remain concealed. Black cargo denim anchors the pale upper clearly. Cargo pockets echo the two chest flaps, adding utility coherence but also competing hardware/detail. Spread collar and two buttoned flap chest pockets define this construction. Size, fibre, actual drape and personal fit are unknown.",
+        "principle": "Keep pale ivory and powder-blue checks primary with an explicit denim value anchor.",
+        "focalPoint": "The warm-ivory checks framing the selected crew centre."
+      }
+    },
+    "sand-tee--black-cargos--outer-blue-ivory-checked-shacket": {
+      "assessment": {
+        "points": [
+          27,
+          18,
+          17,
+          12,
+          14
+        ],
+        "note": "The sand centre echoes the warm ivory without pretending both cloth colours match; too much pale warmth can soften the check contrast. The tucked crew provides a waist anchor inside the open untucked shacket; most inner sleeves and fabric remain concealed. Black cargo denim anchors the pale upper clearly. Cargo pockets echo the two chest flaps, adding utility coherence but also competing hardware/detail. Spread collar and two buttoned flap chest pockets define this construction. Size, fibre, actual drape and personal fit are unknown.",
+        "version": "valet-fashion-blue-ivory-check-v1",
+        "reviewed": "2026-12-24",
+        "reviewer": "GitHub Copilot (runtime model identity not exposed to this agent)",
+        "evidence": "Owner construction and pale-yellow ivory correction plus bounded visual review of independently generated garment-only product and nine closed/open denim-specific photographic bases. Exact 30/20/20/15/15 component tuples authored in Copilot; no RGB-distance inference. Six actual installed denim partners at e2a16a6; eight qualified smooth crew inners plus the already-owned Konoha Leaf crew with green collar, taupe yoke, rounded cream/off-white panel, seam and leaf emblem retained. The supplied white model inner is not newly owned. Not clothing-fit evidence; no skin, pose, anatomy, background, accessories or photographic-polish points. No personal rating or new dedicated-editorial authority."
+      },
+      "recommendation": {
+        "title": "Pale ivory checks / Sand long sleeve / Black cargo jeans",
+        "mood": "everyday",
+        "score": 0,
+        "status": "held",
+        "reason": "The sand centre echoes the warm ivory without pretending both cloth colours match; too much pale warmth can soften the check contrast. The tucked crew provides a waist anchor inside the open untucked shacket; most inner sleeves and fabric remain concealed. Black cargo denim anchors the pale upper clearly. Cargo pockets echo the two chest flaps, adding utility coherence but also competing hardware/detail. Spread collar and two buttoned flap chest pockets define this construction. Size, fibre, actual drape and personal fit are unknown.",
+        "principle": "Keep pale ivory and powder-blue checks primary with an explicit denim value anchor.",
+        "focalPoint": "The warm-ivory checks framing the selected crew centre."
+      }
+    },
+    "lilac-tee--black-cargos--outer-blue-ivory-checked-shacket": {
+      "assessment": {
+        "points": [
+          26,
+          18,
+          17,
+          12,
+          14
+        ],
+        "note": "A muted lilac centre adds a restrained second cool hue beneath the blue checks; the ivory interval prevents the two pastel colours running together. The tucked crew provides a waist anchor inside the open untucked shacket; most inner sleeves and fabric remain concealed. Black cargo denim anchors the pale upper clearly. Cargo pockets echo the two chest flaps, adding utility coherence but also competing hardware/detail. Spread collar and two buttoned flap chest pockets define this construction. Size, fibre, actual drape and personal fit are unknown.",
+        "version": "valet-fashion-blue-ivory-check-v1",
+        "reviewed": "2026-12-24",
+        "reviewer": "GitHub Copilot (runtime model identity not exposed to this agent)",
+        "evidence": "Owner construction and pale-yellow ivory correction plus bounded visual review of independently generated garment-only product and nine closed/open denim-specific photographic bases. Exact 30/20/20/15/15 component tuples authored in Copilot; no RGB-distance inference. Six actual installed denim partners at e2a16a6; eight qualified smooth crew inners plus the already-owned Konoha Leaf crew with green collar, taupe yoke, rounded cream/off-white panel, seam and leaf emblem retained. The supplied white model inner is not newly owned. Not clothing-fit evidence; no skin, pose, anatomy, background, accessories or photographic-polish points. No personal rating or new dedicated-editorial authority."
+      },
+      "recommendation": {
+        "title": "Pale ivory checks / Lilac long sleeve / Black cargo jeans",
+        "mood": "everyday",
+        "score": 0,
+        "status": "held",
+        "reason": "A muted lilac centre adds a restrained second cool hue beneath the blue checks; the ivory interval prevents the two pastel colours running together. The tucked crew provides a waist anchor inside the open untucked shacket; most inner sleeves and fabric remain concealed. Black cargo denim anchors the pale upper clearly. Cargo pockets echo the two chest flaps, adding utility coherence but also competing hardware/detail. Spread collar and two buttoned flap chest pockets define this construction. Size, fibre, actual drape and personal fit are unknown.",
+        "principle": "Keep pale ivory and powder-blue checks primary with an explicit denim value anchor.",
+        "focalPoint": "The warm-ivory checks framing the selected crew centre."
+      }
+    },
+    "red-tee--black-cargos--outer-blue-ivory-checked-shacket": {
+      "assessment": {
+        "points": [
+          24,
+          17,
+          17,
+          11,
+          13
+        ],
+        "note": "The red centre is an intentional warm accent against pale blue and ivory, but its saturation can pull attention from the checks and twin chest flaps. The tucked crew provides a waist anchor inside the open untucked shacket; most inner sleeves and fabric remain concealed. Black cargo denim anchors the pale upper clearly. Cargo pockets echo the two chest flaps, adding utility coherence but also competing hardware/detail. Spread collar and two buttoned flap chest pockets define this construction. Size, fibre, actual drape and personal fit are unknown.",
+        "version": "valet-fashion-blue-ivory-check-v1",
+        "reviewed": "2026-12-24",
+        "reviewer": "GitHub Copilot (runtime model identity not exposed to this agent)",
+        "evidence": "Owner construction and pale-yellow ivory correction plus bounded visual review of independently generated garment-only product and nine closed/open denim-specific photographic bases. Exact 30/20/20/15/15 component tuples authored in Copilot; no RGB-distance inference. Six actual installed denim partners at e2a16a6; eight qualified smooth crew inners plus the already-owned Konoha Leaf crew with green collar, taupe yoke, rounded cream/off-white panel, seam and leaf emblem retained. The supplied white model inner is not newly owned. Not clothing-fit evidence; no skin, pose, anatomy, background, accessories or photographic-polish points. No personal rating or new dedicated-editorial authority."
+      },
+      "recommendation": {
+        "title": "Pale ivory checks / Brick red long sleeve / Black cargo jeans",
+        "mood": "everyday",
+        "score": 0,
+        "status": "held",
+        "reason": "The red centre is an intentional warm accent against pale blue and ivory, but its saturation can pull attention from the checks and twin chest flaps. The tucked crew provides a waist anchor inside the open untucked shacket; most inner sleeves and fabric remain concealed. Black cargo denim anchors the pale upper clearly. Cargo pockets echo the two chest flaps, adding utility coherence but also competing hardware/detail. Spread collar and two buttoned flap chest pockets define this construction. Size, fibre, actual drape and personal fit are unknown.",
+        "principle": "Keep pale ivory and powder-blue checks primary with an explicit denim value anchor.",
+        "focalPoint": "The warm-ivory checks framing the selected crew centre."
+      }
+    },
+    "konoha-leaf-long-sleeve--black-cargos--outer-blue-ivory-checked-shacket": {
+      "assessment": {
+        "points": [
+          24,
+          17,
+          17,
+          10,
+          13
+        ],
+        "note": "The Konoha Leaf inner retains its muted forest-green round collar, taupe yoke, rounded cream chest panel, contrast seam and small leaf emblem. Cream relates to the warm ivory checks while the dark collar supplies a small anchor; the visible emblem/seam competes with the check grid and twin flap pockets, so this is held for an intentional pattern-on-pattern choice, not silently excluded. The tucked crew provides a waist anchor inside the open untucked shacket; most inner sleeves and fabric remain concealed. Black cargo denim anchors the pale upper clearly. Cargo pockets echo the two chest flaps, adding utility coherence but also competing hardware/detail. Spread collar and two buttoned flap chest pockets define this construction. Size, fibre, actual drape and personal fit are unknown.",
+        "version": "valet-fashion-blue-ivory-check-v1",
+        "reviewed": "2026-12-24",
+        "reviewer": "GitHub Copilot (runtime model identity not exposed to this agent)",
+        "evidence": "Owner construction and pale-yellow ivory correction plus bounded visual review of independently generated garment-only product and nine closed/open denim-specific photographic bases. Exact 30/20/20/15/15 component tuples authored in Copilot; no RGB-distance inference. Six actual installed denim partners at e2a16a6; eight qualified smooth crew inners plus the already-owned Konoha Leaf crew with green collar, taupe yoke, rounded cream/off-white panel, seam and leaf emblem retained. The supplied white model inner is not newly owned. Not clothing-fit evidence; no skin, pose, anatomy, background, accessories or photographic-polish points. No personal rating or new dedicated-editorial authority."
+      },
+      "recommendation": {
+        "title": "Pale ivory checks / Konoha Leaf oversized full-sleeve T-shirt / Black cargo jeans",
+        "mood": "everyday",
+        "score": 0,
+        "status": "held",
+        "reason": "The Konoha Leaf inner retains its muted forest-green round collar, taupe yoke, rounded cream chest panel, contrast seam and small leaf emblem. Cream relates to the warm ivory checks while the dark collar supplies a small anchor; the visible emblem/seam competes with the check grid and twin flap pockets, so this is held for an intentional pattern-on-pattern choice, not silently excluded. The tucked crew provides a waist anchor inside the open untucked shacket; most inner sleeves and fabric remain concealed. Black cargo denim anchors the pale upper clearly. Cargo pockets echo the two chest flaps, adding utility coherence but also competing hardware/detail. Spread collar and two buttoned flap chest pockets define this construction. Size, fibre, actual drape and personal fit are unknown.",
+        "principle": "Keep pale ivory and powder-blue checks primary with an explicit denim value anchor.",
+        "focalPoint": "The warm-ivory checks framing the selected crew centre."
+      }
+    },
+    "light-blue-long-sleeve--black-cargos--outer-blue-ivory-checked-shacket": {
+      "assessment": {
+        "points": [
+          26,
+          17,
+          17,
+          12,
+          13
+        ],
+        "note": "The light-blue centre repeats the check hue for a quiet tonal layer, at the cost of making the open front less distinct. The tucked crew provides a waist anchor inside the open untucked shacket; most inner sleeves and fabric remain concealed. Black cargo denim anchors the pale upper clearly. Cargo pockets echo the two chest flaps, adding utility coherence but also competing hardware/detail. Spread collar and two buttoned flap chest pockets define this construction. Size, fibre, actual drape and personal fit are unknown.",
+        "version": "valet-fashion-blue-ivory-check-v1",
+        "reviewed": "2026-12-24",
+        "reviewer": "GitHub Copilot (runtime model identity not exposed to this agent)",
+        "evidence": "Owner construction and pale-yellow ivory correction plus bounded visual review of independently generated garment-only product and nine closed/open denim-specific photographic bases. Exact 30/20/20/15/15 component tuples authored in Copilot; no RGB-distance inference. Six actual installed denim partners at e2a16a6; eight qualified smooth crew inners plus the already-owned Konoha Leaf crew with green collar, taupe yoke, rounded cream/off-white panel, seam and leaf emblem retained. The supplied white model inner is not newly owned. Not clothing-fit evidence; no skin, pose, anatomy, background, accessories or photographic-polish points. No personal rating or new dedicated-editorial authority."
+      },
+      "recommendation": {
+        "title": "Pale ivory checks / Light blue smooth long sleeve / Black cargo jeans",
+        "mood": "everyday",
+        "score": 0,
+        "status": "held",
+        "reason": "The light-blue centre repeats the check hue for a quiet tonal layer, at the cost of making the open front less distinct. The tucked crew provides a waist anchor inside the open untucked shacket; most inner sleeves and fabric remain concealed. Black cargo denim anchors the pale upper clearly. Cargo pockets echo the two chest flaps, adding utility coherence but also competing hardware/detail. Spread collar and two buttoned flap chest pockets define this construction. Size, fibre, actual drape and personal fit are unknown.",
+        "principle": "Keep pale ivory and powder-blue checks primary with an explicit denim value anchor.",
+        "focalPoint": "The warm-ivory checks framing the selected crew centre."
+      }
+    },
+    "baby-pink-long-sleeve--black-cargos--outer-blue-ivory-checked-shacket": {
+      "assessment": {
+        "points": [
+          26,
+          18,
+          17,
+          12,
+          14
+        ],
+        "note": "The soft pink centre warms the light-blue checks while the ivory bridge keeps the pastel contrast gentle rather than primary-colour loud. The tucked crew provides a waist anchor inside the open untucked shacket; most inner sleeves and fabric remain concealed. Black cargo denim anchors the pale upper clearly. Cargo pockets echo the two chest flaps, adding utility coherence but also competing hardware/detail. Spread collar and two buttoned flap chest pockets define this construction. Size, fibre, actual drape and personal fit are unknown.",
+        "version": "valet-fashion-blue-ivory-check-v1",
+        "reviewed": "2026-12-24",
+        "reviewer": "GitHub Copilot (runtime model identity not exposed to this agent)",
+        "evidence": "Owner construction and pale-yellow ivory correction plus bounded visual review of independently generated garment-only product and nine closed/open denim-specific photographic bases. Exact 30/20/20/15/15 component tuples authored in Copilot; no RGB-distance inference. Six actual installed denim partners at e2a16a6; eight qualified smooth crew inners plus the already-owned Konoha Leaf crew with green collar, taupe yoke, rounded cream/off-white panel, seam and leaf emblem retained. The supplied white model inner is not newly owned. Not clothing-fit evidence; no skin, pose, anatomy, background, accessories or photographic-polish points. No personal rating or new dedicated-editorial authority."
+      },
+      "recommendation": {
+        "title": "Pale ivory checks / Baby pink oversized full sleeve / Black cargo jeans",
+        "mood": "everyday",
+        "score": 0,
+        "status": "held",
+        "reason": "The soft pink centre warms the light-blue checks while the ivory bridge keeps the pastel contrast gentle rather than primary-colour loud. The tucked crew provides a waist anchor inside the open untucked shacket; most inner sleeves and fabric remain concealed. Black cargo denim anchors the pale upper clearly. Cargo pockets echo the two chest flaps, adding utility coherence but also competing hardware/detail. Spread collar and two buttoned flap chest pockets define this construction. Size, fibre, actual drape and personal fit are unknown.",
+        "principle": "Keep pale ivory and powder-blue checks primary with an explicit denim value anchor.",
+        "focalPoint": "The warm-ivory checks framing the selected crew centre."
+      }
+    },
+    "navy-blue-long-sleeve--black-cargos--outer-blue-ivory-checked-shacket": {
+      "assessment": {
+        "points": [
+          26,
+          17,
+          17,
+          12,
+          13
+        ],
+        "note": "The deep blue centre gives the light-blue checks a darker same-hue anchor; dark denim can compress the centre-to-leg separation. The tucked crew provides a waist anchor inside the open untucked shacket; most inner sleeves and fabric remain concealed. Black cargo denim anchors the pale upper clearly. Cargo pockets echo the two chest flaps, adding utility coherence but also competing hardware/detail. Spread collar and two buttoned flap chest pockets define this construction. Size, fibre, actual drape and personal fit are unknown.",
+        "version": "valet-fashion-blue-ivory-check-v1",
+        "reviewed": "2026-12-24",
+        "reviewer": "GitHub Copilot (runtime model identity not exposed to this agent)",
+        "evidence": "Owner construction and pale-yellow ivory correction plus bounded visual review of independently generated garment-only product and nine closed/open denim-specific photographic bases. Exact 30/20/20/15/15 component tuples authored in Copilot; no RGB-distance inference. Six actual installed denim partners at e2a16a6; eight qualified smooth crew inners plus the already-owned Konoha Leaf crew with green collar, taupe yoke, rounded cream/off-white panel, seam and leaf emblem retained. The supplied white model inner is not newly owned. Not clothing-fit evidence; no skin, pose, anatomy, background, accessories or photographic-polish points. No personal rating or new dedicated-editorial authority."
+      },
+      "recommendation": {
+        "title": "Pale ivory checks / Navy blue oversized full sleeve / Black cargo jeans",
+        "mood": "everyday",
+        "score": 0,
+        "status": "held",
+        "reason": "The deep blue centre gives the light-blue checks a darker same-hue anchor; dark denim can compress the centre-to-leg separation. The tucked crew provides a waist anchor inside the open untucked shacket; most inner sleeves and fabric remain concealed. Black cargo denim anchors the pale upper clearly. Cargo pockets echo the two chest flaps, adding utility coherence but also competing hardware/detail. Spread collar and two buttoned flap chest pockets define this construction. Size, fibre, actual drape and personal fit are unknown.",
+        "principle": "Keep pale ivory and powder-blue checks primary with an explicit denim value anchor.",
+        "focalPoint": "The warm-ivory checks framing the selected crew centre."
+      }
+    },
+    "blue-ivory-checked-shacket--deep-charcoal-cargos": {
+      "assessment": {
+        "points": [
+          27,
+          17,
+          17,
+          12,
+          14
+        ],
+        "note": "Closed and untucked, the full blue/ivory check field is the focal area; a continuous curved hem keeps normal-shirt wear casual, though it hides the waistband and some upper pockets. Deep-charcoal cargo denim gives softer grounding than black while keeping the blue checks legible. Repeated flap pockets make the look busier than plain denim. Spread collar and two buttoned flap chest pockets define this construction. Size, fibre, actual drape and personal fit are unknown.",
+        "version": "valet-fashion-blue-ivory-check-v1",
+        "reviewed": "2026-12-24",
+        "reviewer": "GitHub Copilot (runtime model identity not exposed to this agent)",
+        "evidence": "Owner construction and pale-yellow ivory correction plus bounded visual review of independently generated garment-only product and nine closed/open denim-specific photographic bases. Exact 30/20/20/15/15 component tuples authored in Copilot; no RGB-distance inference. Six actual installed denim partners at e2a16a6; eight qualified smooth crew inners plus the already-owned Konoha Leaf crew with green collar, taupe yoke, rounded cream/off-white panel, seam and leaf emblem retained. The supplied white model inner is not newly owned. Not clothing-fit evidence; no skin, pose, anatomy, background, accessories or photographic-polish points. No personal rating or new dedicated-editorial authority."
+      },
+      "recommendation": {
+        "title": "Pale ivory checks / closed shirt / Deep charcoal cargo jeans",
+        "mood": "everyday",
+        "score": 0,
+        "status": "held",
+        "reason": "Closed and untucked, the full blue/ivory check field is the focal area; a continuous curved hem keeps normal-shirt wear casual, though it hides the waistband and some upper pockets. Deep-charcoal cargo denim gives softer grounding than black while keeping the blue checks legible. Repeated flap pockets make the look busier than plain denim. Spread collar and two buttoned flap chest pockets define this construction. Size, fibre, actual drape and personal fit are unknown.",
+        "principle": "Keep pale ivory and powder-blue checks primary with an explicit denim value anchor.",
+        "focalPoint": "The uninterrupted twin-flap-pocket check shirt."
+      }
+    },
+    "charcoal-tee--deep-charcoal-cargos--outer-blue-ivory-checked-shacket": {
+      "assessment": {
+        "points": [
+          26,
+          17,
+          17,
+          12,
+          13
+        ],
+        "note": "Charcoal supplies a quiet dark centre between the powder-blue checks; its narrow exposed strip lets the warm ivory remain the light focal area. The tucked crew provides a waist anchor inside the open untucked shacket; most inner sleeves and fabric remain concealed. Deep-charcoal cargo denim gives softer grounding than black while keeping the blue checks legible. Repeated flap pockets make the look busier than plain denim. Spread collar and two buttoned flap chest pockets define this construction. Size, fibre, actual drape and personal fit are unknown.",
+        "version": "valet-fashion-blue-ivory-check-v1",
+        "reviewed": "2026-12-24",
+        "reviewer": "GitHub Copilot (runtime model identity not exposed to this agent)",
+        "evidence": "Owner construction and pale-yellow ivory correction plus bounded visual review of independently generated garment-only product and nine closed/open denim-specific photographic bases. Exact 30/20/20/15/15 component tuples authored in Copilot; no RGB-distance inference. Six actual installed denim partners at e2a16a6; eight qualified smooth crew inners plus the already-owned Konoha Leaf crew with green collar, taupe yoke, rounded cream/off-white panel, seam and leaf emblem retained. The supplied white model inner is not newly owned. Not clothing-fit evidence; no skin, pose, anatomy, background, accessories or photographic-polish points. No personal rating or new dedicated-editorial authority."
+      },
+      "recommendation": {
+        "title": "Pale ivory checks / Charcoal long sleeve / Deep charcoal cargo jeans",
+        "mood": "everyday",
+        "score": 0,
+        "status": "held",
+        "reason": "Charcoal supplies a quiet dark centre between the powder-blue checks; its narrow exposed strip lets the warm ivory remain the light focal area. The tucked crew provides a waist anchor inside the open untucked shacket; most inner sleeves and fabric remain concealed. Deep-charcoal cargo denim gives softer grounding than black while keeping the blue checks legible. Repeated flap pockets make the look busier than plain denim. Spread collar and two buttoned flap chest pockets define this construction. Size, fibre, actual drape and personal fit are unknown.",
+        "principle": "Keep pale ivory and powder-blue checks primary with an explicit denim value anchor.",
+        "focalPoint": "The warm-ivory checks framing the selected crew centre."
+      }
+    },
+    "white-tee--deep-charcoal-cargos--outer-blue-ivory-checked-shacket": {
+      "assessment": {
+        "points": [
+          26,
+          17,
+          17,
+          12,
+          13
+        ],
+        "note": "The white centre makes the pale check panels read crisp, although clean white is cooler than the owner-corrected faint-yellow ivory and can compete with it. The tucked crew provides a waist anchor inside the open untucked shacket; most inner sleeves and fabric remain concealed. Deep-charcoal cargo denim gives softer grounding than black while keeping the blue checks legible. Repeated flap pockets make the look busier than plain denim. Spread collar and two buttoned flap chest pockets define this construction. Size, fibre, actual drape and personal fit are unknown.",
+        "version": "valet-fashion-blue-ivory-check-v1",
+        "reviewed": "2026-12-24",
+        "reviewer": "GitHub Copilot (runtime model identity not exposed to this agent)",
+        "evidence": "Owner construction and pale-yellow ivory correction plus bounded visual review of independently generated garment-only product and nine closed/open denim-specific photographic bases. Exact 30/20/20/15/15 component tuples authored in Copilot; no RGB-distance inference. Six actual installed denim partners at e2a16a6; eight qualified smooth crew inners plus the already-owned Konoha Leaf crew with green collar, taupe yoke, rounded cream/off-white panel, seam and leaf emblem retained. The supplied white model inner is not newly owned. Not clothing-fit evidence; no skin, pose, anatomy, background, accessories or photographic-polish points. No personal rating or new dedicated-editorial authority."
+      },
+      "recommendation": {
+        "title": "Pale ivory checks / Cloud white long sleeve / Deep charcoal cargo jeans",
+        "mood": "everyday",
+        "score": 0,
+        "status": "held",
+        "reason": "The white centre makes the pale check panels read crisp, although clean white is cooler than the owner-corrected faint-yellow ivory and can compete with it. The tucked crew provides a waist anchor inside the open untucked shacket; most inner sleeves and fabric remain concealed. Deep-charcoal cargo denim gives softer grounding than black while keeping the blue checks legible. Repeated flap pockets make the look busier than plain denim. Spread collar and two buttoned flap chest pockets define this construction. Size, fibre, actual drape and personal fit are unknown.",
+        "principle": "Keep pale ivory and powder-blue checks primary with an explicit denim value anchor.",
+        "focalPoint": "The warm-ivory checks framing the selected crew centre."
+      }
+    },
+    "sand-tee--deep-charcoal-cargos--outer-blue-ivory-checked-shacket": {
+      "assessment": {
+        "points": [
+          26,
+          17,
+          17,
+          12,
+          13
+        ],
+        "note": "The sand centre echoes the warm ivory without pretending both cloth colours match; too much pale warmth can soften the check contrast. The tucked crew provides a waist anchor inside the open untucked shacket; most inner sleeves and fabric remain concealed. Deep-charcoal cargo denim gives softer grounding than black while keeping the blue checks legible. Repeated flap pockets make the look busier than plain denim. Spread collar and two buttoned flap chest pockets define this construction. Size, fibre, actual drape and personal fit are unknown.",
+        "version": "valet-fashion-blue-ivory-check-v1",
+        "reviewed": "2026-12-24",
+        "reviewer": "GitHub Copilot (runtime model identity not exposed to this agent)",
+        "evidence": "Owner construction and pale-yellow ivory correction plus bounded visual review of independently generated garment-only product and nine closed/open denim-specific photographic bases. Exact 30/20/20/15/15 component tuples authored in Copilot; no RGB-distance inference. Six actual installed denim partners at e2a16a6; eight qualified smooth crew inners plus the already-owned Konoha Leaf crew with green collar, taupe yoke, rounded cream/off-white panel, seam and leaf emblem retained. The supplied white model inner is not newly owned. Not clothing-fit evidence; no skin, pose, anatomy, background, accessories or photographic-polish points. No personal rating or new dedicated-editorial authority."
+      },
+      "recommendation": {
+        "title": "Pale ivory checks / Sand long sleeve / Deep charcoal cargo jeans",
+        "mood": "everyday",
+        "score": 0,
+        "status": "held",
+        "reason": "The sand centre echoes the warm ivory without pretending both cloth colours match; too much pale warmth can soften the check contrast. The tucked crew provides a waist anchor inside the open untucked shacket; most inner sleeves and fabric remain concealed. Deep-charcoal cargo denim gives softer grounding than black while keeping the blue checks legible. Repeated flap pockets make the look busier than plain denim. Spread collar and two buttoned flap chest pockets define this construction. Size, fibre, actual drape and personal fit are unknown.",
+        "principle": "Keep pale ivory and powder-blue checks primary with an explicit denim value anchor.",
+        "focalPoint": "The warm-ivory checks framing the selected crew centre."
+      }
+    },
+    "lilac-tee--deep-charcoal-cargos--outer-blue-ivory-checked-shacket": {
+      "assessment": {
+        "points": [
+          25,
+          17,
+          17,
+          12,
+          13
+        ],
+        "note": "A muted lilac centre adds a restrained second cool hue beneath the blue checks; the ivory interval prevents the two pastel colours running together. The tucked crew provides a waist anchor inside the open untucked shacket; most inner sleeves and fabric remain concealed. Deep-charcoal cargo denim gives softer grounding than black while keeping the blue checks legible. Repeated flap pockets make the look busier than plain denim. Spread collar and two buttoned flap chest pockets define this construction. Size, fibre, actual drape and personal fit are unknown.",
+        "version": "valet-fashion-blue-ivory-check-v1",
+        "reviewed": "2026-12-24",
+        "reviewer": "GitHub Copilot (runtime model identity not exposed to this agent)",
+        "evidence": "Owner construction and pale-yellow ivory correction plus bounded visual review of independently generated garment-only product and nine closed/open denim-specific photographic bases. Exact 30/20/20/15/15 component tuples authored in Copilot; no RGB-distance inference. Six actual installed denim partners at e2a16a6; eight qualified smooth crew inners plus the already-owned Konoha Leaf crew with green collar, taupe yoke, rounded cream/off-white panel, seam and leaf emblem retained. The supplied white model inner is not newly owned. Not clothing-fit evidence; no skin, pose, anatomy, background, accessories or photographic-polish points. No personal rating or new dedicated-editorial authority."
+      },
+      "recommendation": {
+        "title": "Pale ivory checks / Lilac long sleeve / Deep charcoal cargo jeans",
+        "mood": "everyday",
+        "score": 0,
+        "status": "held",
+        "reason": "A muted lilac centre adds a restrained second cool hue beneath the blue checks; the ivory interval prevents the two pastel colours running together. The tucked crew provides a waist anchor inside the open untucked shacket; most inner sleeves and fabric remain concealed. Deep-charcoal cargo denim gives softer grounding than black while keeping the blue checks legible. Repeated flap pockets make the look busier than plain denim. Spread collar and two buttoned flap chest pockets define this construction. Size, fibre, actual drape and personal fit are unknown.",
+        "principle": "Keep pale ivory and powder-blue checks primary with an explicit denim value anchor.",
+        "focalPoint": "The warm-ivory checks framing the selected crew centre."
+      }
+    },
+    "red-tee--deep-charcoal-cargos--outer-blue-ivory-checked-shacket": {
+      "assessment": {
+        "points": [
+          23,
+          16,
+          17,
+          11,
+          12
+        ],
+        "note": "The red centre is an intentional warm accent against pale blue and ivory, but its saturation can pull attention from the checks and twin chest flaps. The tucked crew provides a waist anchor inside the open untucked shacket; most inner sleeves and fabric remain concealed. Deep-charcoal cargo denim gives softer grounding than black while keeping the blue checks legible. Repeated flap pockets make the look busier than plain denim. Spread collar and two buttoned flap chest pockets define this construction. Size, fibre, actual drape and personal fit are unknown.",
+        "version": "valet-fashion-blue-ivory-check-v1",
+        "reviewed": "2026-12-24",
+        "reviewer": "GitHub Copilot (runtime model identity not exposed to this agent)",
+        "evidence": "Owner construction and pale-yellow ivory correction plus bounded visual review of independently generated garment-only product and nine closed/open denim-specific photographic bases. Exact 30/20/20/15/15 component tuples authored in Copilot; no RGB-distance inference. Six actual installed denim partners at e2a16a6; eight qualified smooth crew inners plus the already-owned Konoha Leaf crew with green collar, taupe yoke, rounded cream/off-white panel, seam and leaf emblem retained. The supplied white model inner is not newly owned. Not clothing-fit evidence; no skin, pose, anatomy, background, accessories or photographic-polish points. No personal rating or new dedicated-editorial authority."
+      },
+      "recommendation": {
+        "title": "Pale ivory checks / Brick red long sleeve / Deep charcoal cargo jeans",
+        "mood": "everyday",
+        "score": 0,
+        "status": "held",
+        "reason": "The red centre is an intentional warm accent against pale blue and ivory, but its saturation can pull attention from the checks and twin chest flaps. The tucked crew provides a waist anchor inside the open untucked shacket; most inner sleeves and fabric remain concealed. Deep-charcoal cargo denim gives softer grounding than black while keeping the blue checks legible. Repeated flap pockets make the look busier than plain denim. Spread collar and two buttoned flap chest pockets define this construction. Size, fibre, actual drape and personal fit are unknown.",
+        "principle": "Keep pale ivory and powder-blue checks primary with an explicit denim value anchor.",
+        "focalPoint": "The warm-ivory checks framing the selected crew centre."
+      }
+    },
+    "konoha-leaf-long-sleeve--deep-charcoal-cargos--outer-blue-ivory-checked-shacket": {
+      "assessment": {
+        "points": [
+          23,
+          16,
+          17,
+          10,
+          12
+        ],
+        "note": "The Konoha Leaf inner retains its muted forest-green round collar, taupe yoke, rounded cream chest panel, contrast seam and small leaf emblem. Cream relates to the warm ivory checks while the dark collar supplies a small anchor; the visible emblem/seam competes with the check grid and twin flap pockets, so this is held for an intentional pattern-on-pattern choice, not silently excluded. The tucked crew provides a waist anchor inside the open untucked shacket; most inner sleeves and fabric remain concealed. Deep-charcoal cargo denim gives softer grounding than black while keeping the blue checks legible. Repeated flap pockets make the look busier than plain denim. Spread collar and two buttoned flap chest pockets define this construction. Size, fibre, actual drape and personal fit are unknown.",
+        "version": "valet-fashion-blue-ivory-check-v1",
+        "reviewed": "2026-12-24",
+        "reviewer": "GitHub Copilot (runtime model identity not exposed to this agent)",
+        "evidence": "Owner construction and pale-yellow ivory correction plus bounded visual review of independently generated garment-only product and nine closed/open denim-specific photographic bases. Exact 30/20/20/15/15 component tuples authored in Copilot; no RGB-distance inference. Six actual installed denim partners at e2a16a6; eight qualified smooth crew inners plus the already-owned Konoha Leaf crew with green collar, taupe yoke, rounded cream/off-white panel, seam and leaf emblem retained. The supplied white model inner is not newly owned. Not clothing-fit evidence; no skin, pose, anatomy, background, accessories or photographic-polish points. No personal rating or new dedicated-editorial authority."
+      },
+      "recommendation": {
+        "title": "Pale ivory checks / Konoha Leaf oversized full-sleeve T-shirt / Deep charcoal cargo jeans",
+        "mood": "everyday",
+        "score": 0,
+        "status": "held",
+        "reason": "The Konoha Leaf inner retains its muted forest-green round collar, taupe yoke, rounded cream chest panel, contrast seam and small leaf emblem. Cream relates to the warm ivory checks while the dark collar supplies a small anchor; the visible emblem/seam competes with the check grid and twin flap pockets, so this is held for an intentional pattern-on-pattern choice, not silently excluded. The tucked crew provides a waist anchor inside the open untucked shacket; most inner sleeves and fabric remain concealed. Deep-charcoal cargo denim gives softer grounding than black while keeping the blue checks legible. Repeated flap pockets make the look busier than plain denim. Spread collar and two buttoned flap chest pockets define this construction. Size, fibre, actual drape and personal fit are unknown.",
+        "principle": "Keep pale ivory and powder-blue checks primary with an explicit denim value anchor.",
+        "focalPoint": "The warm-ivory checks framing the selected crew centre."
+      }
+    },
+    "light-blue-long-sleeve--deep-charcoal-cargos--outer-blue-ivory-checked-shacket": {
+      "assessment": {
+        "points": [
+          25,
+          16,
+          17,
+          12,
+          13
+        ],
+        "note": "The light-blue centre repeats the check hue for a quiet tonal layer, at the cost of making the open front less distinct. The tucked crew provides a waist anchor inside the open untucked shacket; most inner sleeves and fabric remain concealed. Deep-charcoal cargo denim gives softer grounding than black while keeping the blue checks legible. Repeated flap pockets make the look busier than plain denim. Spread collar and two buttoned flap chest pockets define this construction. Size, fibre, actual drape and personal fit are unknown.",
+        "version": "valet-fashion-blue-ivory-check-v1",
+        "reviewed": "2026-12-24",
+        "reviewer": "GitHub Copilot (runtime model identity not exposed to this agent)",
+        "evidence": "Owner construction and pale-yellow ivory correction plus bounded visual review of independently generated garment-only product and nine closed/open denim-specific photographic bases. Exact 30/20/20/15/15 component tuples authored in Copilot; no RGB-distance inference. Six actual installed denim partners at e2a16a6; eight qualified smooth crew inners plus the already-owned Konoha Leaf crew with green collar, taupe yoke, rounded cream/off-white panel, seam and leaf emblem retained. The supplied white model inner is not newly owned. Not clothing-fit evidence; no skin, pose, anatomy, background, accessories or photographic-polish points. No personal rating or new dedicated-editorial authority."
+      },
+      "recommendation": {
+        "title": "Pale ivory checks / Light blue smooth long sleeve / Deep charcoal cargo jeans",
+        "mood": "everyday",
+        "score": 0,
+        "status": "held",
+        "reason": "The light-blue centre repeats the check hue for a quiet tonal layer, at the cost of making the open front less distinct. The tucked crew provides a waist anchor inside the open untucked shacket; most inner sleeves and fabric remain concealed. Deep-charcoal cargo denim gives softer grounding than black while keeping the blue checks legible. Repeated flap pockets make the look busier than plain denim. Spread collar and two buttoned flap chest pockets define this construction. Size, fibre, actual drape and personal fit are unknown.",
+        "principle": "Keep pale ivory and powder-blue checks primary with an explicit denim value anchor.",
+        "focalPoint": "The warm-ivory checks framing the selected crew centre."
+      }
+    },
+    "baby-pink-long-sleeve--deep-charcoal-cargos--outer-blue-ivory-checked-shacket": {
+      "assessment": {
+        "points": [
+          25,
+          17,
+          17,
+          12,
+          13
+        ],
+        "note": "The soft pink centre warms the light-blue checks while the ivory bridge keeps the pastel contrast gentle rather than primary-colour loud. The tucked crew provides a waist anchor inside the open untucked shacket; most inner sleeves and fabric remain concealed. Deep-charcoal cargo denim gives softer grounding than black while keeping the blue checks legible. Repeated flap pockets make the look busier than plain denim. Spread collar and two buttoned flap chest pockets define this construction. Size, fibre, actual drape and personal fit are unknown.",
+        "version": "valet-fashion-blue-ivory-check-v1",
+        "reviewed": "2026-12-24",
+        "reviewer": "GitHub Copilot (runtime model identity not exposed to this agent)",
+        "evidence": "Owner construction and pale-yellow ivory correction plus bounded visual review of independently generated garment-only product and nine closed/open denim-specific photographic bases. Exact 30/20/20/15/15 component tuples authored in Copilot; no RGB-distance inference. Six actual installed denim partners at e2a16a6; eight qualified smooth crew inners plus the already-owned Konoha Leaf crew with green collar, taupe yoke, rounded cream/off-white panel, seam and leaf emblem retained. The supplied white model inner is not newly owned. Not clothing-fit evidence; no skin, pose, anatomy, background, accessories or photographic-polish points. No personal rating or new dedicated-editorial authority."
+      },
+      "recommendation": {
+        "title": "Pale ivory checks / Baby pink oversized full sleeve / Deep charcoal cargo jeans",
+        "mood": "everyday",
+        "score": 0,
+        "status": "held",
+        "reason": "The soft pink centre warms the light-blue checks while the ivory bridge keeps the pastel contrast gentle rather than primary-colour loud. The tucked crew provides a waist anchor inside the open untucked shacket; most inner sleeves and fabric remain concealed. Deep-charcoal cargo denim gives softer grounding than black while keeping the blue checks legible. Repeated flap pockets make the look busier than plain denim. Spread collar and two buttoned flap chest pockets define this construction. Size, fibre, actual drape and personal fit are unknown.",
+        "principle": "Keep pale ivory and powder-blue checks primary with an explicit denim value anchor.",
+        "focalPoint": "The warm-ivory checks framing the selected crew centre."
+      }
+    },
+    "navy-blue-long-sleeve--deep-charcoal-cargos--outer-blue-ivory-checked-shacket": {
+      "assessment": {
+        "points": [
+          25,
+          16,
+          17,
+          12,
+          13
+        ],
+        "note": "The deep blue centre gives the light-blue checks a darker same-hue anchor; dark denim can compress the centre-to-leg separation. The tucked crew provides a waist anchor inside the open untucked shacket; most inner sleeves and fabric remain concealed. Deep-charcoal cargo denim gives softer grounding than black while keeping the blue checks legible. Repeated flap pockets make the look busier than plain denim. Spread collar and two buttoned flap chest pockets define this construction. Size, fibre, actual drape and personal fit are unknown.",
+        "version": "valet-fashion-blue-ivory-check-v1",
+        "reviewed": "2026-12-24",
+        "reviewer": "GitHub Copilot (runtime model identity not exposed to this agent)",
+        "evidence": "Owner construction and pale-yellow ivory correction plus bounded visual review of independently generated garment-only product and nine closed/open denim-specific photographic bases. Exact 30/20/20/15/15 component tuples authored in Copilot; no RGB-distance inference. Six actual installed denim partners at e2a16a6; eight qualified smooth crew inners plus the already-owned Konoha Leaf crew with green collar, taupe yoke, rounded cream/off-white panel, seam and leaf emblem retained. The supplied white model inner is not newly owned. Not clothing-fit evidence; no skin, pose, anatomy, background, accessories or photographic-polish points. No personal rating or new dedicated-editorial authority."
+      },
+      "recommendation": {
+        "title": "Pale ivory checks / Navy blue oversized full sleeve / Deep charcoal cargo jeans",
+        "mood": "everyday",
+        "score": 0,
+        "status": "held",
+        "reason": "The deep blue centre gives the light-blue checks a darker same-hue anchor; dark denim can compress the centre-to-leg separation. The tucked crew provides a waist anchor inside the open untucked shacket; most inner sleeves and fabric remain concealed. Deep-charcoal cargo denim gives softer grounding than black while keeping the blue checks legible. Repeated flap pockets make the look busier than plain denim. Spread collar and two buttoned flap chest pockets define this construction. Size, fibre, actual drape and personal fit are unknown.",
+        "principle": "Keep pale ivory and powder-blue checks primary with an explicit denim value anchor.",
+        "focalPoint": "The warm-ivory checks framing the selected crew centre."
+      }
+    },
+    "blue-ivory-checked-shacket--light-grey-jeans": {
+      "assessment": {
+        "points": [
+          25,
+          14,
+          17,
+          12,
+          12
+        ],
+        "note": "Closed and untucked, the full blue/ivory check field is the focal area; a continuous curved hem keeps normal-shirt wear casual, though it hides the waistband and some upper pockets. Light-grey plain denim is quiet and clean but lowers top-to-bottom contrast; the pale overall value is deliberate, not proof of fit. Spread collar and two buttoned flap chest pockets define this construction. Size, fibre, actual drape and personal fit are unknown.",
+        "version": "valet-fashion-blue-ivory-check-v1",
+        "reviewed": "2026-12-24",
+        "reviewer": "GitHub Copilot (runtime model identity not exposed to this agent)",
+        "evidence": "Owner construction and pale-yellow ivory correction plus bounded visual review of independently generated garment-only product and nine closed/open denim-specific photographic bases. Exact 30/20/20/15/15 component tuples authored in Copilot; no RGB-distance inference. Six actual installed denim partners at e2a16a6; eight qualified smooth crew inners plus the already-owned Konoha Leaf crew with green collar, taupe yoke, rounded cream/off-white panel, seam and leaf emblem retained. The supplied white model inner is not newly owned. Not clothing-fit evidence; no skin, pose, anatomy, background, accessories or photographic-polish points. No personal rating or new dedicated-editorial authority."
+      },
+      "recommendation": {
+        "title": "Pale ivory checks / closed shirt / Light-grey plain denim",
+        "mood": "everyday",
+        "score": 0,
+        "status": "held",
+        "reason": "Closed and untucked, the full blue/ivory check field is the focal area; a continuous curved hem keeps normal-shirt wear casual, though it hides the waistband and some upper pockets. Light-grey plain denim is quiet and clean but lowers top-to-bottom contrast; the pale overall value is deliberate, not proof of fit. Spread collar and two buttoned flap chest pockets define this construction. Size, fibre, actual drape and personal fit are unknown.",
+        "principle": "Keep pale ivory and powder-blue checks primary with an explicit denim value anchor.",
+        "focalPoint": "The uninterrupted twin-flap-pocket check shirt."
+      }
+    },
+    "charcoal-tee--light-grey-jeans--outer-blue-ivory-checked-shacket": {
+      "assessment": {
+        "points": [
+          26,
+          18,
+          17,
+          12,
+          13
+        ],
+        "note": "Charcoal supplies a quiet dark centre between the powder-blue checks; its narrow exposed strip lets the warm ivory remain the light focal area. The tucked crew provides a waist anchor inside the open untucked shacket; most inner sleeves and fabric remain concealed. Light-grey plain denim is quiet and clean but lowers top-to-bottom contrast; the pale overall value is deliberate, not proof of fit. Spread collar and two buttoned flap chest pockets define this construction. Size, fibre, actual drape and personal fit are unknown.",
+        "version": "valet-fashion-blue-ivory-check-v1",
+        "reviewed": "2026-12-24",
+        "reviewer": "GitHub Copilot (runtime model identity not exposed to this agent)",
+        "evidence": "Owner construction and pale-yellow ivory correction plus bounded visual review of independently generated garment-only product and nine closed/open denim-specific photographic bases. Exact 30/20/20/15/15 component tuples authored in Copilot; no RGB-distance inference. Six actual installed denim partners at e2a16a6; eight qualified smooth crew inners plus the already-owned Konoha Leaf crew with green collar, taupe yoke, rounded cream/off-white panel, seam and leaf emblem retained. The supplied white model inner is not newly owned. Not clothing-fit evidence; no skin, pose, anatomy, background, accessories or photographic-polish points. No personal rating or new dedicated-editorial authority."
+      },
+      "recommendation": {
+        "title": "Pale ivory checks / Charcoal long sleeve / Light-grey plain denim",
+        "mood": "everyday",
+        "score": 0,
+        "status": "held",
+        "reason": "Charcoal supplies a quiet dark centre between the powder-blue checks; its narrow exposed strip lets the warm ivory remain the light focal area. The tucked crew provides a waist anchor inside the open untucked shacket; most inner sleeves and fabric remain concealed. Light-grey plain denim is quiet and clean but lowers top-to-bottom contrast; the pale overall value is deliberate, not proof of fit. Spread collar and two buttoned flap chest pockets define this construction. Size, fibre, actual drape and personal fit are unknown.",
+        "principle": "Keep pale ivory and powder-blue checks primary with an explicit denim value anchor.",
+        "focalPoint": "The warm-ivory checks framing the selected crew centre."
+      }
+    },
+    "white-tee--light-grey-jeans--outer-blue-ivory-checked-shacket": {
+      "assessment": {
+        "points": [
+          24,
+          13,
+          17,
+          12,
+          12
+        ],
+        "note": "The white centre makes the pale check panels read crisp, although clean white is cooler than the owner-corrected faint-yellow ivory and can compete with it. The tucked crew provides a waist anchor inside the open untucked shacket; most inner sleeves and fabric remain concealed. Light-grey plain denim is quiet and clean but lowers top-to-bottom contrast; the pale overall value is deliberate, not proof of fit. Spread collar and two buttoned flap chest pockets define this construction. Size, fibre, actual drape and personal fit are unknown.",
+        "version": "valet-fashion-blue-ivory-check-v1",
+        "reviewed": "2026-12-24",
+        "reviewer": "GitHub Copilot (runtime model identity not exposed to this agent)",
+        "evidence": "Owner construction and pale-yellow ivory correction plus bounded visual review of independently generated garment-only product and nine closed/open denim-specific photographic bases. Exact 30/20/20/15/15 component tuples authored in Copilot; no RGB-distance inference. Six actual installed denim partners at e2a16a6; eight qualified smooth crew inners plus the already-owned Konoha Leaf crew with green collar, taupe yoke, rounded cream/off-white panel, seam and leaf emblem retained. The supplied white model inner is not newly owned. Not clothing-fit evidence; no skin, pose, anatomy, background, accessories or photographic-polish points. No personal rating or new dedicated-editorial authority."
+      },
+      "recommendation": {
+        "title": "Pale ivory checks / Cloud white long sleeve / Light-grey plain denim",
+        "mood": "everyday",
+        "score": 0,
+        "status": "held",
+        "reason": "The white centre makes the pale check panels read crisp, although clean white is cooler than the owner-corrected faint-yellow ivory and can compete with it. The tucked crew provides a waist anchor inside the open untucked shacket; most inner sleeves and fabric remain concealed. Light-grey plain denim is quiet and clean but lowers top-to-bottom contrast; the pale overall value is deliberate, not proof of fit. Spread collar and two buttoned flap chest pockets define this construction. Size, fibre, actual drape and personal fit are unknown.",
+        "principle": "Keep pale ivory and powder-blue checks primary with an explicit denim value anchor.",
+        "focalPoint": "The warm-ivory checks framing the selected crew centre."
+      }
+    },
+    "sand-tee--light-grey-jeans--outer-blue-ivory-checked-shacket": {
+      "assessment": {
+        "points": [
+          24,
+          14,
+          17,
+          12,
+          12
+        ],
+        "note": "The sand centre echoes the warm ivory without pretending both cloth colours match; too much pale warmth can soften the check contrast. The tucked crew provides a waist anchor inside the open untucked shacket; most inner sleeves and fabric remain concealed. Light-grey plain denim is quiet and clean but lowers top-to-bottom contrast; the pale overall value is deliberate, not proof of fit. Spread collar and two buttoned flap chest pockets define this construction. Size, fibre, actual drape and personal fit are unknown.",
+        "version": "valet-fashion-blue-ivory-check-v1",
+        "reviewed": "2026-12-24",
+        "reviewer": "GitHub Copilot (runtime model identity not exposed to this agent)",
+        "evidence": "Owner construction and pale-yellow ivory correction plus bounded visual review of independently generated garment-only product and nine closed/open denim-specific photographic bases. Exact 30/20/20/15/15 component tuples authored in Copilot; no RGB-distance inference. Six actual installed denim partners at e2a16a6; eight qualified smooth crew inners plus the already-owned Konoha Leaf crew with green collar, taupe yoke, rounded cream/off-white panel, seam and leaf emblem retained. The supplied white model inner is not newly owned. Not clothing-fit evidence; no skin, pose, anatomy, background, accessories or photographic-polish points. No personal rating or new dedicated-editorial authority."
+      },
+      "recommendation": {
+        "title": "Pale ivory checks / Sand long sleeve / Light-grey plain denim",
+        "mood": "everyday",
+        "score": 0,
+        "status": "held",
+        "reason": "The sand centre echoes the warm ivory without pretending both cloth colours match; too much pale warmth can soften the check contrast. The tucked crew provides a waist anchor inside the open untucked shacket; most inner sleeves and fabric remain concealed. Light-grey plain denim is quiet and clean but lowers top-to-bottom contrast; the pale overall value is deliberate, not proof of fit. Spread collar and two buttoned flap chest pockets define this construction. Size, fibre, actual drape and personal fit are unknown.",
+        "principle": "Keep pale ivory and powder-blue checks primary with an explicit denim value anchor.",
+        "focalPoint": "The warm-ivory checks framing the selected crew centre."
+      }
+    },
+    "lilac-tee--light-grey-jeans--outer-blue-ivory-checked-shacket": {
+      "assessment": {
+        "points": [
+          24,
+          14,
+          17,
+          12,
+          12
+        ],
+        "note": "A muted lilac centre adds a restrained second cool hue beneath the blue checks; the ivory interval prevents the two pastel colours running together. The tucked crew provides a waist anchor inside the open untucked shacket; most inner sleeves and fabric remain concealed. Light-grey plain denim is quiet and clean but lowers top-to-bottom contrast; the pale overall value is deliberate, not proof of fit. Spread collar and two buttoned flap chest pockets define this construction. Size, fibre, actual drape and personal fit are unknown.",
+        "version": "valet-fashion-blue-ivory-check-v1",
+        "reviewed": "2026-12-24",
+        "reviewer": "GitHub Copilot (runtime model identity not exposed to this agent)",
+        "evidence": "Owner construction and pale-yellow ivory correction plus bounded visual review of independently generated garment-only product and nine closed/open denim-specific photographic bases. Exact 30/20/20/15/15 component tuples authored in Copilot; no RGB-distance inference. Six actual installed denim partners at e2a16a6; eight qualified smooth crew inners plus the already-owned Konoha Leaf crew with green collar, taupe yoke, rounded cream/off-white panel, seam and leaf emblem retained. The supplied white model inner is not newly owned. Not clothing-fit evidence; no skin, pose, anatomy, background, accessories or photographic-polish points. No personal rating or new dedicated-editorial authority."
+      },
+      "recommendation": {
+        "title": "Pale ivory checks / Lilac long sleeve / Light-grey plain denim",
+        "mood": "everyday",
+        "score": 0,
+        "status": "held",
+        "reason": "A muted lilac centre adds a restrained second cool hue beneath the blue checks; the ivory interval prevents the two pastel colours running together. The tucked crew provides a waist anchor inside the open untucked shacket; most inner sleeves and fabric remain concealed. Light-grey plain denim is quiet and clean but lowers top-to-bottom contrast; the pale overall value is deliberate, not proof of fit. Spread collar and two buttoned flap chest pockets define this construction. Size, fibre, actual drape and personal fit are unknown.",
+        "principle": "Keep pale ivory and powder-blue checks primary with an explicit denim value anchor.",
+        "focalPoint": "The warm-ivory checks framing the selected crew centre."
+      }
+    },
+    "red-tee--light-grey-jeans--outer-blue-ivory-checked-shacket": {
+      "assessment": {
+        "points": [
+          22,
+          15,
+          17,
+          11,
+          12
+        ],
+        "note": "The red centre is an intentional warm accent against pale blue and ivory, but its saturation can pull attention from the checks and twin chest flaps. The tucked crew provides a waist anchor inside the open untucked shacket; most inner sleeves and fabric remain concealed. Light-grey plain denim is quiet and clean but lowers top-to-bottom contrast; the pale overall value is deliberate, not proof of fit. Spread collar and two buttoned flap chest pockets define this construction. Size, fibre, actual drape and personal fit are unknown.",
+        "version": "valet-fashion-blue-ivory-check-v1",
+        "reviewed": "2026-12-24",
+        "reviewer": "GitHub Copilot (runtime model identity not exposed to this agent)",
+        "evidence": "Owner construction and pale-yellow ivory correction plus bounded visual review of independently generated garment-only product and nine closed/open denim-specific photographic bases. Exact 30/20/20/15/15 component tuples authored in Copilot; no RGB-distance inference. Six actual installed denim partners at e2a16a6; eight qualified smooth crew inners plus the already-owned Konoha Leaf crew with green collar, taupe yoke, rounded cream/off-white panel, seam and leaf emblem retained. The supplied white model inner is not newly owned. Not clothing-fit evidence; no skin, pose, anatomy, background, accessories or photographic-polish points. No personal rating or new dedicated-editorial authority."
+      },
+      "recommendation": {
+        "title": "Pale ivory checks / Brick red long sleeve / Light-grey plain denim",
+        "mood": "everyday",
+        "score": 0,
+        "status": "held",
+        "reason": "The red centre is an intentional warm accent against pale blue and ivory, but its saturation can pull attention from the checks and twin chest flaps. The tucked crew provides a waist anchor inside the open untucked shacket; most inner sleeves and fabric remain concealed. Light-grey plain denim is quiet and clean but lowers top-to-bottom contrast; the pale overall value is deliberate, not proof of fit. Spread collar and two buttoned flap chest pockets define this construction. Size, fibre, actual drape and personal fit are unknown.",
+        "principle": "Keep pale ivory and powder-blue checks primary with an explicit denim value anchor.",
+        "focalPoint": "The warm-ivory checks framing the selected crew centre."
+      }
+    },
+    "konoha-leaf-long-sleeve--light-grey-jeans--outer-blue-ivory-checked-shacket": {
+      "assessment": {
+        "points": [
+          22,
+          14,
+          17,
+          10,
+          12
+        ],
+        "note": "The Konoha Leaf inner retains its muted forest-green round collar, taupe yoke, rounded cream chest panel, contrast seam and small leaf emblem. Cream relates to the warm ivory checks while the dark collar supplies a small anchor; the visible emblem/seam competes with the check grid and twin flap pockets, so this is held for an intentional pattern-on-pattern choice, not silently excluded. The tucked crew provides a waist anchor inside the open untucked shacket; most inner sleeves and fabric remain concealed. Light-grey plain denim is quiet and clean but lowers top-to-bottom contrast; the pale overall value is deliberate, not proof of fit. Spread collar and two buttoned flap chest pockets define this construction. Size, fibre, actual drape and personal fit are unknown.",
+        "version": "valet-fashion-blue-ivory-check-v1",
+        "reviewed": "2026-12-24",
+        "reviewer": "GitHub Copilot (runtime model identity not exposed to this agent)",
+        "evidence": "Owner construction and pale-yellow ivory correction plus bounded visual review of independently generated garment-only product and nine closed/open denim-specific photographic bases. Exact 30/20/20/15/15 component tuples authored in Copilot; no RGB-distance inference. Six actual installed denim partners at e2a16a6; eight qualified smooth crew inners plus the already-owned Konoha Leaf crew with green collar, taupe yoke, rounded cream/off-white panel, seam and leaf emblem retained. The supplied white model inner is not newly owned. Not clothing-fit evidence; no skin, pose, anatomy, background, accessories or photographic-polish points. No personal rating or new dedicated-editorial authority."
+      },
+      "recommendation": {
+        "title": "Pale ivory checks / Konoha Leaf oversized full-sleeve T-shirt / Light-grey plain denim",
+        "mood": "everyday",
+        "score": 0,
+        "status": "held",
+        "reason": "The Konoha Leaf inner retains its muted forest-green round collar, taupe yoke, rounded cream chest panel, contrast seam and small leaf emblem. Cream relates to the warm ivory checks while the dark collar supplies a small anchor; the visible emblem/seam competes with the check grid and twin flap pockets, so this is held for an intentional pattern-on-pattern choice, not silently excluded. The tucked crew provides a waist anchor inside the open untucked shacket; most inner sleeves and fabric remain concealed. Light-grey plain denim is quiet and clean but lowers top-to-bottom contrast; the pale overall value is deliberate, not proof of fit. Spread collar and two buttoned flap chest pockets define this construction. Size, fibre, actual drape and personal fit are unknown.",
+        "principle": "Keep pale ivory and powder-blue checks primary with an explicit denim value anchor.",
+        "focalPoint": "The warm-ivory checks framing the selected crew centre."
+      }
+    },
+    "light-blue-long-sleeve--light-grey-jeans--outer-blue-ivory-checked-shacket": {
+      "assessment": {
+        "points": [
+          24,
+          14,
+          17,
+          12,
+          12
+        ],
+        "note": "The light-blue centre repeats the check hue for a quiet tonal layer, at the cost of making the open front less distinct. The tucked crew provides a waist anchor inside the open untucked shacket; most inner sleeves and fabric remain concealed. Light-grey plain denim is quiet and clean but lowers top-to-bottom contrast; the pale overall value is deliberate, not proof of fit. Spread collar and two buttoned flap chest pockets define this construction. Size, fibre, actual drape and personal fit are unknown.",
+        "version": "valet-fashion-blue-ivory-check-v1",
+        "reviewed": "2026-12-24",
+        "reviewer": "GitHub Copilot (runtime model identity not exposed to this agent)",
+        "evidence": "Owner construction and pale-yellow ivory correction plus bounded visual review of independently generated garment-only product and nine closed/open denim-specific photographic bases. Exact 30/20/20/15/15 component tuples authored in Copilot; no RGB-distance inference. Six actual installed denim partners at e2a16a6; eight qualified smooth crew inners plus the already-owned Konoha Leaf crew with green collar, taupe yoke, rounded cream/off-white panel, seam and leaf emblem retained. The supplied white model inner is not newly owned. Not clothing-fit evidence; no skin, pose, anatomy, background, accessories or photographic-polish points. No personal rating or new dedicated-editorial authority."
+      },
+      "recommendation": {
+        "title": "Pale ivory checks / Light blue smooth long sleeve / Light-grey plain denim",
+        "mood": "everyday",
+        "score": 0,
+        "status": "held",
+        "reason": "The light-blue centre repeats the check hue for a quiet tonal layer, at the cost of making the open front less distinct. The tucked crew provides a waist anchor inside the open untucked shacket; most inner sleeves and fabric remain concealed. Light-grey plain denim is quiet and clean but lowers top-to-bottom contrast; the pale overall value is deliberate, not proof of fit. Spread collar and two buttoned flap chest pockets define this construction. Size, fibre, actual drape and personal fit are unknown.",
+        "principle": "Keep pale ivory and powder-blue checks primary with an explicit denim value anchor.",
+        "focalPoint": "The warm-ivory checks framing the selected crew centre."
+      }
+    },
+    "baby-pink-long-sleeve--light-grey-jeans--outer-blue-ivory-checked-shacket": {
+      "assessment": {
+        "points": [
+          24,
+          14,
+          17,
+          12,
+          12
+        ],
+        "note": "The soft pink centre warms the light-blue checks while the ivory bridge keeps the pastel contrast gentle rather than primary-colour loud. The tucked crew provides a waist anchor inside the open untucked shacket; most inner sleeves and fabric remain concealed. Light-grey plain denim is quiet and clean but lowers top-to-bottom contrast; the pale overall value is deliberate, not proof of fit. Spread collar and two buttoned flap chest pockets define this construction. Size, fibre, actual drape and personal fit are unknown.",
+        "version": "valet-fashion-blue-ivory-check-v1",
+        "reviewed": "2026-12-24",
+        "reviewer": "GitHub Copilot (runtime model identity not exposed to this agent)",
+        "evidence": "Owner construction and pale-yellow ivory correction plus bounded visual review of independently generated garment-only product and nine closed/open denim-specific photographic bases. Exact 30/20/20/15/15 component tuples authored in Copilot; no RGB-distance inference. Six actual installed denim partners at e2a16a6; eight qualified smooth crew inners plus the already-owned Konoha Leaf crew with green collar, taupe yoke, rounded cream/off-white panel, seam and leaf emblem retained. The supplied white model inner is not newly owned. Not clothing-fit evidence; no skin, pose, anatomy, background, accessories or photographic-polish points. No personal rating or new dedicated-editorial authority."
+      },
+      "recommendation": {
+        "title": "Pale ivory checks / Baby pink oversized full sleeve / Light-grey plain denim",
+        "mood": "everyday",
+        "score": 0,
+        "status": "held",
+        "reason": "The soft pink centre warms the light-blue checks while the ivory bridge keeps the pastel contrast gentle rather than primary-colour loud. The tucked crew provides a waist anchor inside the open untucked shacket; most inner sleeves and fabric remain concealed. Light-grey plain denim is quiet and clean but lowers top-to-bottom contrast; the pale overall value is deliberate, not proof of fit. Spread collar and two buttoned flap chest pockets define this construction. Size, fibre, actual drape and personal fit are unknown.",
+        "principle": "Keep pale ivory and powder-blue checks primary with an explicit denim value anchor.",
+        "focalPoint": "The warm-ivory checks framing the selected crew centre."
+      }
+    },
+    "navy-blue-long-sleeve--light-grey-jeans--outer-blue-ivory-checked-shacket": {
+      "assessment": {
+        "points": [
+          26,
+          17,
+          17,
+          12,
+          13
+        ],
+        "note": "The deep blue centre gives the light-blue checks a darker same-hue anchor; dark denim can compress the centre-to-leg separation. The tucked crew provides a waist anchor inside the open untucked shacket; most inner sleeves and fabric remain concealed. Light-grey plain denim is quiet and clean but lowers top-to-bottom contrast; the pale overall value is deliberate, not proof of fit. Spread collar and two buttoned flap chest pockets define this construction. Size, fibre, actual drape and personal fit are unknown.",
+        "version": "valet-fashion-blue-ivory-check-v1",
+        "reviewed": "2026-12-24",
+        "reviewer": "GitHub Copilot (runtime model identity not exposed to this agent)",
+        "evidence": "Owner construction and pale-yellow ivory correction plus bounded visual review of independently generated garment-only product and nine closed/open denim-specific photographic bases. Exact 30/20/20/15/15 component tuples authored in Copilot; no RGB-distance inference. Six actual installed denim partners at e2a16a6; eight qualified smooth crew inners plus the already-owned Konoha Leaf crew with green collar, taupe yoke, rounded cream/off-white panel, seam and leaf emblem retained. The supplied white model inner is not newly owned. Not clothing-fit evidence; no skin, pose, anatomy, background, accessories or photographic-polish points. No personal rating or new dedicated-editorial authority."
+      },
+      "recommendation": {
+        "title": "Pale ivory checks / Navy blue oversized full sleeve / Light-grey plain denim",
+        "mood": "everyday",
+        "score": 0,
+        "status": "held",
+        "reason": "The deep blue centre gives the light-blue checks a darker same-hue anchor; dark denim can compress the centre-to-leg separation. The tucked crew provides a waist anchor inside the open untucked shacket; most inner sleeves and fabric remain concealed. Light-grey plain denim is quiet and clean but lowers top-to-bottom contrast; the pale overall value is deliberate, not proof of fit. Spread collar and two buttoned flap chest pockets define this construction. Size, fibre, actual drape and personal fit are unknown.",
+        "principle": "Keep pale ivory and powder-blue checks primary with an explicit denim value anchor.",
+        "focalPoint": "The warm-ivory checks framing the selected crew centre."
+      }
+    },
+    "blue-ivory-checked-shacket--indigo-cargo-jeans": {
+      "assessment": {
+        "points": [
+          26,
+          18,
+          17,
+          12,
+          14
+        ],
+        "note": "Closed and untucked, the full blue/ivory check field is the focal area; a continuous curved hem keeps normal-shirt wear casual, though it hides the waistband and some upper pockets. Dark-indigo cargo denim strengthens the blue hierarchy and bright ivory contrast; chest flaps plus thigh pockets add competing detail and the dark blue can narrow tonal separation. Spread collar and two buttoned flap chest pockets define this construction. Size, fibre, actual drape and personal fit are unknown.",
+        "version": "valet-fashion-blue-ivory-check-v1",
+        "reviewed": "2026-12-24",
+        "reviewer": "GitHub Copilot (runtime model identity not exposed to this agent)",
+        "evidence": "Owner construction and pale-yellow ivory correction plus bounded visual review of independently generated garment-only product and nine closed/open denim-specific photographic bases. Exact 30/20/20/15/15 component tuples authored in Copilot; no RGB-distance inference. Six actual installed denim partners at e2a16a6; eight qualified smooth crew inners plus the already-owned Konoha Leaf crew with green collar, taupe yoke, rounded cream/off-white panel, seam and leaf emblem retained. The supplied white model inner is not newly owned. Not clothing-fit evidence; no skin, pose, anatomy, background, accessories or photographic-polish points. No personal rating or new dedicated-editorial authority."
+      },
+      "recommendation": {
+        "title": "Pale ivory checks / closed shirt / Dark indigo cargo jeans",
+        "mood": "everyday",
+        "score": 0,
+        "status": "held",
+        "reason": "Closed and untucked, the full blue/ivory check field is the focal area; a continuous curved hem keeps normal-shirt wear casual, though it hides the waistband and some upper pockets. Dark-indigo cargo denim strengthens the blue hierarchy and bright ivory contrast; chest flaps plus thigh pockets add competing detail and the dark blue can narrow tonal separation. Spread collar and two buttoned flap chest pockets define this construction. Size, fibre, actual drape and personal fit are unknown.",
+        "principle": "Keep pale ivory and powder-blue checks primary with an explicit denim value anchor.",
+        "focalPoint": "The uninterrupted twin-flap-pocket check shirt."
+      }
+    },
+    "charcoal-tee--indigo-cargo-jeans--outer-blue-ivory-checked-shacket": {
+      "assessment": {
+        "points": [
+          25,
+          17,
+          17,
+          12,
+          13
+        ],
+        "note": "Charcoal supplies a quiet dark centre between the powder-blue checks; its narrow exposed strip lets the warm ivory remain the light focal area. The tucked crew provides a waist anchor inside the open untucked shacket; most inner sleeves and fabric remain concealed. Dark-indigo cargo denim strengthens the blue hierarchy and bright ivory contrast; chest flaps plus thigh pockets add competing detail and the dark blue can narrow tonal separation. Spread collar and two buttoned flap chest pockets define this construction. Size, fibre, actual drape and personal fit are unknown.",
+        "version": "valet-fashion-blue-ivory-check-v1",
+        "reviewed": "2026-12-24",
+        "reviewer": "GitHub Copilot (runtime model identity not exposed to this agent)",
+        "evidence": "Owner construction and pale-yellow ivory correction plus bounded visual review of independently generated garment-only product and nine closed/open denim-specific photographic bases. Exact 30/20/20/15/15 component tuples authored in Copilot; no RGB-distance inference. Six actual installed denim partners at e2a16a6; eight qualified smooth crew inners plus the already-owned Konoha Leaf crew with green collar, taupe yoke, rounded cream/off-white panel, seam and leaf emblem retained. The supplied white model inner is not newly owned. Not clothing-fit evidence; no skin, pose, anatomy, background, accessories or photographic-polish points. No personal rating or new dedicated-editorial authority."
+      },
+      "recommendation": {
+        "title": "Pale ivory checks / Charcoal long sleeve / Dark indigo cargo jeans",
+        "mood": "everyday",
+        "score": 0,
+        "status": "held",
+        "reason": "Charcoal supplies a quiet dark centre between the powder-blue checks; its narrow exposed strip lets the warm ivory remain the light focal area. The tucked crew provides a waist anchor inside the open untucked shacket; most inner sleeves and fabric remain concealed. Dark-indigo cargo denim strengthens the blue hierarchy and bright ivory contrast; chest flaps plus thigh pockets add competing detail and the dark blue can narrow tonal separation. Spread collar and two buttoned flap chest pockets define this construction. Size, fibre, actual drape and personal fit are unknown.",
+        "principle": "Keep pale ivory and powder-blue checks primary with an explicit denim value anchor.",
+        "focalPoint": "The warm-ivory checks framing the selected crew centre."
+      }
+    },
+    "white-tee--indigo-cargo-jeans--outer-blue-ivory-checked-shacket": {
+      "assessment": {
+        "points": [
+          26,
+          17,
+          17,
+          12,
+          13
+        ],
+        "note": "The white centre makes the pale check panels read crisp, although clean white is cooler than the owner-corrected faint-yellow ivory and can compete with it. The tucked crew provides a waist anchor inside the open untucked shacket; most inner sleeves and fabric remain concealed. Dark-indigo cargo denim strengthens the blue hierarchy and bright ivory contrast; chest flaps plus thigh pockets add competing detail and the dark blue can narrow tonal separation. Spread collar and two buttoned flap chest pockets define this construction. Size, fibre, actual drape and personal fit are unknown.",
+        "version": "valet-fashion-blue-ivory-check-v1",
+        "reviewed": "2026-12-24",
+        "reviewer": "GitHub Copilot (runtime model identity not exposed to this agent)",
+        "evidence": "Owner construction and pale-yellow ivory correction plus bounded visual review of independently generated garment-only product and nine closed/open denim-specific photographic bases. Exact 30/20/20/15/15 component tuples authored in Copilot; no RGB-distance inference. Six actual installed denim partners at e2a16a6; eight qualified smooth crew inners plus the already-owned Konoha Leaf crew with green collar, taupe yoke, rounded cream/off-white panel, seam and leaf emblem retained. The supplied white model inner is not newly owned. Not clothing-fit evidence; no skin, pose, anatomy, background, accessories or photographic-polish points. No personal rating or new dedicated-editorial authority."
+      },
+      "recommendation": {
+        "title": "Pale ivory checks / Cloud white long sleeve / Dark indigo cargo jeans",
+        "mood": "everyday",
+        "score": 0,
+        "status": "held",
+        "reason": "The white centre makes the pale check panels read crisp, although clean white is cooler than the owner-corrected faint-yellow ivory and can compete with it. The tucked crew provides a waist anchor inside the open untucked shacket; most inner sleeves and fabric remain concealed. Dark-indigo cargo denim strengthens the blue hierarchy and bright ivory contrast; chest flaps plus thigh pockets add competing detail and the dark blue can narrow tonal separation. Spread collar and two buttoned flap chest pockets define this construction. Size, fibre, actual drape and personal fit are unknown.",
+        "principle": "Keep pale ivory and powder-blue checks primary with an explicit denim value anchor.",
+        "focalPoint": "The warm-ivory checks framing the selected crew centre."
+      }
+    },
+    "sand-tee--indigo-cargo-jeans--outer-blue-ivory-checked-shacket": {
+      "assessment": {
+        "points": [
+          26,
+          17,
+          17,
+          12,
+          14
+        ],
+        "note": "The sand centre echoes the warm ivory without pretending both cloth colours match; too much pale warmth can soften the check contrast. The tucked crew provides a waist anchor inside the open untucked shacket; most inner sleeves and fabric remain concealed. Dark-indigo cargo denim strengthens the blue hierarchy and bright ivory contrast; chest flaps plus thigh pockets add competing detail and the dark blue can narrow tonal separation. Spread collar and two buttoned flap chest pockets define this construction. Size, fibre, actual drape and personal fit are unknown.",
+        "version": "valet-fashion-blue-ivory-check-v1",
+        "reviewed": "2026-12-24",
+        "reviewer": "GitHub Copilot (runtime model identity not exposed to this agent)",
+        "evidence": "Owner construction and pale-yellow ivory correction plus bounded visual review of independently generated garment-only product and nine closed/open denim-specific photographic bases. Exact 30/20/20/15/15 component tuples authored in Copilot; no RGB-distance inference. Six actual installed denim partners at e2a16a6; eight qualified smooth crew inners plus the already-owned Konoha Leaf crew with green collar, taupe yoke, rounded cream/off-white panel, seam and leaf emblem retained. The supplied white model inner is not newly owned. Not clothing-fit evidence; no skin, pose, anatomy, background, accessories or photographic-polish points. No personal rating or new dedicated-editorial authority."
+      },
+      "recommendation": {
+        "title": "Pale ivory checks / Sand long sleeve / Dark indigo cargo jeans",
+        "mood": "everyday",
+        "score": 0,
+        "status": "held",
+        "reason": "The sand centre echoes the warm ivory without pretending both cloth colours match; too much pale warmth can soften the check contrast. The tucked crew provides a waist anchor inside the open untucked shacket; most inner sleeves and fabric remain concealed. Dark-indigo cargo denim strengthens the blue hierarchy and bright ivory contrast; chest flaps plus thigh pockets add competing detail and the dark blue can narrow tonal separation. Spread collar and two buttoned flap chest pockets define this construction. Size, fibre, actual drape and personal fit are unknown.",
+        "principle": "Keep pale ivory and powder-blue checks primary with an explicit denim value anchor.",
+        "focalPoint": "The warm-ivory checks framing the selected crew centre."
+      }
+    },
+    "lilac-tee--indigo-cargo-jeans--outer-blue-ivory-checked-shacket": {
+      "assessment": {
+        "points": [
+          25,
+          17,
+          17,
+          12,
+          13
+        ],
+        "note": "A muted lilac centre adds a restrained second cool hue beneath the blue checks; the ivory interval prevents the two pastel colours running together. The tucked crew provides a waist anchor inside the open untucked shacket; most inner sleeves and fabric remain concealed. Dark-indigo cargo denim strengthens the blue hierarchy and bright ivory contrast; chest flaps plus thigh pockets add competing detail and the dark blue can narrow tonal separation. Spread collar and two buttoned flap chest pockets define this construction. Size, fibre, actual drape and personal fit are unknown.",
+        "version": "valet-fashion-blue-ivory-check-v1",
+        "reviewed": "2026-12-24",
+        "reviewer": "GitHub Copilot (runtime model identity not exposed to this agent)",
+        "evidence": "Owner construction and pale-yellow ivory correction plus bounded visual review of independently generated garment-only product and nine closed/open denim-specific photographic bases. Exact 30/20/20/15/15 component tuples authored in Copilot; no RGB-distance inference. Six actual installed denim partners at e2a16a6; eight qualified smooth crew inners plus the already-owned Konoha Leaf crew with green collar, taupe yoke, rounded cream/off-white panel, seam and leaf emblem retained. The supplied white model inner is not newly owned. Not clothing-fit evidence; no skin, pose, anatomy, background, accessories or photographic-polish points. No personal rating or new dedicated-editorial authority."
+      },
+      "recommendation": {
+        "title": "Pale ivory checks / Lilac long sleeve / Dark indigo cargo jeans",
+        "mood": "everyday",
+        "score": 0,
+        "status": "held",
+        "reason": "A muted lilac centre adds a restrained second cool hue beneath the blue checks; the ivory interval prevents the two pastel colours running together. The tucked crew provides a waist anchor inside the open untucked shacket; most inner sleeves and fabric remain concealed. Dark-indigo cargo denim strengthens the blue hierarchy and bright ivory contrast; chest flaps plus thigh pockets add competing detail and the dark blue can narrow tonal separation. Spread collar and two buttoned flap chest pockets define this construction. Size, fibre, actual drape and personal fit are unknown.",
+        "principle": "Keep pale ivory and powder-blue checks primary with an explicit denim value anchor.",
+        "focalPoint": "The warm-ivory checks framing the selected crew centre."
+      }
+    },
+    "red-tee--indigo-cargo-jeans--outer-blue-ivory-checked-shacket": {
+      "assessment": {
+        "points": [
+          22,
+          16,
+          17,
+          11,
+          12
+        ],
+        "note": "The red centre is an intentional warm accent against pale blue and ivory, but its saturation can pull attention from the checks and twin chest flaps. The tucked crew provides a waist anchor inside the open untucked shacket; most inner sleeves and fabric remain concealed. Dark-indigo cargo denim strengthens the blue hierarchy and bright ivory contrast; chest flaps plus thigh pockets add competing detail and the dark blue can narrow tonal separation. Spread collar and two buttoned flap chest pockets define this construction. Size, fibre, actual drape and personal fit are unknown.",
+        "version": "valet-fashion-blue-ivory-check-v1",
+        "reviewed": "2026-12-24",
+        "reviewer": "GitHub Copilot (runtime model identity not exposed to this agent)",
+        "evidence": "Owner construction and pale-yellow ivory correction plus bounded visual review of independently generated garment-only product and nine closed/open denim-specific photographic bases. Exact 30/20/20/15/15 component tuples authored in Copilot; no RGB-distance inference. Six actual installed denim partners at e2a16a6; eight qualified smooth crew inners plus the already-owned Konoha Leaf crew with green collar, taupe yoke, rounded cream/off-white panel, seam and leaf emblem retained. The supplied white model inner is not newly owned. Not clothing-fit evidence; no skin, pose, anatomy, background, accessories or photographic-polish points. No personal rating or new dedicated-editorial authority."
+      },
+      "recommendation": {
+        "title": "Pale ivory checks / Brick red long sleeve / Dark indigo cargo jeans",
+        "mood": "everyday",
+        "score": 0,
+        "status": "held",
+        "reason": "The red centre is an intentional warm accent against pale blue and ivory, but its saturation can pull attention from the checks and twin chest flaps. The tucked crew provides a waist anchor inside the open untucked shacket; most inner sleeves and fabric remain concealed. Dark-indigo cargo denim strengthens the blue hierarchy and bright ivory contrast; chest flaps plus thigh pockets add competing detail and the dark blue can narrow tonal separation. Spread collar and two buttoned flap chest pockets define this construction. Size, fibre, actual drape and personal fit are unknown.",
+        "principle": "Keep pale ivory and powder-blue checks primary with an explicit denim value anchor.",
+        "focalPoint": "The warm-ivory checks framing the selected crew centre."
+      }
+    },
+    "konoha-leaf-long-sleeve--indigo-cargo-jeans--outer-blue-ivory-checked-shacket": {
+      "assessment": {
+        "points": [
+          23,
+          16,
+          17,
+          10,
+          12
+        ],
+        "note": "The Konoha Leaf inner retains its muted forest-green round collar, taupe yoke, rounded cream chest panel, contrast seam and small leaf emblem. Cream relates to the warm ivory checks while the dark collar supplies a small anchor; the visible emblem/seam competes with the check grid and twin flap pockets, so this is held for an intentional pattern-on-pattern choice, not silently excluded. The tucked crew provides a waist anchor inside the open untucked shacket; most inner sleeves and fabric remain concealed. Dark-indigo cargo denim strengthens the blue hierarchy and bright ivory contrast; chest flaps plus thigh pockets add competing detail and the dark blue can narrow tonal separation. Spread collar and two buttoned flap chest pockets define this construction. Size, fibre, actual drape and personal fit are unknown.",
+        "version": "valet-fashion-blue-ivory-check-v1",
+        "reviewed": "2026-12-24",
+        "reviewer": "GitHub Copilot (runtime model identity not exposed to this agent)",
+        "evidence": "Owner construction and pale-yellow ivory correction plus bounded visual review of independently generated garment-only product and nine closed/open denim-specific photographic bases. Exact 30/20/20/15/15 component tuples authored in Copilot; no RGB-distance inference. Six actual installed denim partners at e2a16a6; eight qualified smooth crew inners plus the already-owned Konoha Leaf crew with green collar, taupe yoke, rounded cream/off-white panel, seam and leaf emblem retained. The supplied white model inner is not newly owned. Not clothing-fit evidence; no skin, pose, anatomy, background, accessories or photographic-polish points. No personal rating or new dedicated-editorial authority."
+      },
+      "recommendation": {
+        "title": "Pale ivory checks / Konoha Leaf oversized full-sleeve T-shirt / Dark indigo cargo jeans",
+        "mood": "everyday",
+        "score": 0,
+        "status": "held",
+        "reason": "The Konoha Leaf inner retains its muted forest-green round collar, taupe yoke, rounded cream chest panel, contrast seam and small leaf emblem. Cream relates to the warm ivory checks while the dark collar supplies a small anchor; the visible emblem/seam competes with the check grid and twin flap pockets, so this is held for an intentional pattern-on-pattern choice, not silently excluded. The tucked crew provides a waist anchor inside the open untucked shacket; most inner sleeves and fabric remain concealed. Dark-indigo cargo denim strengthens the blue hierarchy and bright ivory contrast; chest flaps plus thigh pockets add competing detail and the dark blue can narrow tonal separation. Spread collar and two buttoned flap chest pockets define this construction. Size, fibre, actual drape and personal fit are unknown.",
+        "principle": "Keep pale ivory and powder-blue checks primary with an explicit denim value anchor.",
+        "focalPoint": "The warm-ivory checks framing the selected crew centre."
+      }
+    },
+    "light-blue-long-sleeve--indigo-cargo-jeans--outer-blue-ivory-checked-shacket": {
+      "assessment": {
+        "points": [
+          25,
+          16,
+          17,
+          12,
+          13
+        ],
+        "note": "The light-blue centre repeats the check hue for a quiet tonal layer, at the cost of making the open front less distinct. The tucked crew provides a waist anchor inside the open untucked shacket; most inner sleeves and fabric remain concealed. Dark-indigo cargo denim strengthens the blue hierarchy and bright ivory contrast; chest flaps plus thigh pockets add competing detail and the dark blue can narrow tonal separation. Spread collar and two buttoned flap chest pockets define this construction. Size, fibre, actual drape and personal fit are unknown.",
+        "version": "valet-fashion-blue-ivory-check-v1",
+        "reviewed": "2026-12-24",
+        "reviewer": "GitHub Copilot (runtime model identity not exposed to this agent)",
+        "evidence": "Owner construction and pale-yellow ivory correction plus bounded visual review of independently generated garment-only product and nine closed/open denim-specific photographic bases. Exact 30/20/20/15/15 component tuples authored in Copilot; no RGB-distance inference. Six actual installed denim partners at e2a16a6; eight qualified smooth crew inners plus the already-owned Konoha Leaf crew with green collar, taupe yoke, rounded cream/off-white panel, seam and leaf emblem retained. The supplied white model inner is not newly owned. Not clothing-fit evidence; no skin, pose, anatomy, background, accessories or photographic-polish points. No personal rating or new dedicated-editorial authority."
+      },
+      "recommendation": {
+        "title": "Pale ivory checks / Light blue smooth long sleeve / Dark indigo cargo jeans",
+        "mood": "everyday",
+        "score": 0,
+        "status": "held",
+        "reason": "The light-blue centre repeats the check hue for a quiet tonal layer, at the cost of making the open front less distinct. The tucked crew provides a waist anchor inside the open untucked shacket; most inner sleeves and fabric remain concealed. Dark-indigo cargo denim strengthens the blue hierarchy and bright ivory contrast; chest flaps plus thigh pockets add competing detail and the dark blue can narrow tonal separation. Spread collar and two buttoned flap chest pockets define this construction. Size, fibre, actual drape and personal fit are unknown.",
+        "principle": "Keep pale ivory and powder-blue checks primary with an explicit denim value anchor.",
+        "focalPoint": "The warm-ivory checks framing the selected crew centre."
+      }
+    },
+    "baby-pink-long-sleeve--indigo-cargo-jeans--outer-blue-ivory-checked-shacket": {
+      "assessment": {
+        "points": [
+          25,
+          17,
+          17,
+          12,
+          13
+        ],
+        "note": "The soft pink centre warms the light-blue checks while the ivory bridge keeps the pastel contrast gentle rather than primary-colour loud. The tucked crew provides a waist anchor inside the open untucked shacket; most inner sleeves and fabric remain concealed. Dark-indigo cargo denim strengthens the blue hierarchy and bright ivory contrast; chest flaps plus thigh pockets add competing detail and the dark blue can narrow tonal separation. Spread collar and two buttoned flap chest pockets define this construction. Size, fibre, actual drape and personal fit are unknown.",
+        "version": "valet-fashion-blue-ivory-check-v1",
+        "reviewed": "2026-12-24",
+        "reviewer": "GitHub Copilot (runtime model identity not exposed to this agent)",
+        "evidence": "Owner construction and pale-yellow ivory correction plus bounded visual review of independently generated garment-only product and nine closed/open denim-specific photographic bases. Exact 30/20/20/15/15 component tuples authored in Copilot; no RGB-distance inference. Six actual installed denim partners at e2a16a6; eight qualified smooth crew inners plus the already-owned Konoha Leaf crew with green collar, taupe yoke, rounded cream/off-white panel, seam and leaf emblem retained. The supplied white model inner is not newly owned. Not clothing-fit evidence; no skin, pose, anatomy, background, accessories or photographic-polish points. No personal rating or new dedicated-editorial authority."
+      },
+      "recommendation": {
+        "title": "Pale ivory checks / Baby pink oversized full sleeve / Dark indigo cargo jeans",
+        "mood": "everyday",
+        "score": 0,
+        "status": "held",
+        "reason": "The soft pink centre warms the light-blue checks while the ivory bridge keeps the pastel contrast gentle rather than primary-colour loud. The tucked crew provides a waist anchor inside the open untucked shacket; most inner sleeves and fabric remain concealed. Dark-indigo cargo denim strengthens the blue hierarchy and bright ivory contrast; chest flaps plus thigh pockets add competing detail and the dark blue can narrow tonal separation. Spread collar and two buttoned flap chest pockets define this construction. Size, fibre, actual drape and personal fit are unknown.",
+        "principle": "Keep pale ivory and powder-blue checks primary with an explicit denim value anchor.",
+        "focalPoint": "The warm-ivory checks framing the selected crew centre."
+      }
+    },
+    "navy-blue-long-sleeve--indigo-cargo-jeans--outer-blue-ivory-checked-shacket": {
+      "assessment": {
+        "points": [
+          24,
+          15,
+          17,
+          12,
+          12
+        ],
+        "note": "The deep blue centre gives the light-blue checks a darker same-hue anchor; dark denim can compress the centre-to-leg separation. The tucked crew provides a waist anchor inside the open untucked shacket; most inner sleeves and fabric remain concealed. Dark-indigo cargo denim strengthens the blue hierarchy and bright ivory contrast; chest flaps plus thigh pockets add competing detail and the dark blue can narrow tonal separation. Spread collar and two buttoned flap chest pockets define this construction. Size, fibre, actual drape and personal fit are unknown.",
+        "version": "valet-fashion-blue-ivory-check-v1",
+        "reviewed": "2026-12-24",
+        "reviewer": "GitHub Copilot (runtime model identity not exposed to this agent)",
+        "evidence": "Owner construction and pale-yellow ivory correction plus bounded visual review of independently generated garment-only product and nine closed/open denim-specific photographic bases. Exact 30/20/20/15/15 component tuples authored in Copilot; no RGB-distance inference. Six actual installed denim partners at e2a16a6; eight qualified smooth crew inners plus the already-owned Konoha Leaf crew with green collar, taupe yoke, rounded cream/off-white panel, seam and leaf emblem retained. The supplied white model inner is not newly owned. Not clothing-fit evidence; no skin, pose, anatomy, background, accessories or photographic-polish points. No personal rating or new dedicated-editorial authority."
+      },
+      "recommendation": {
+        "title": "Pale ivory checks / Navy blue oversized full sleeve / Dark indigo cargo jeans",
+        "mood": "everyday",
+        "score": 0,
+        "status": "held",
+        "reason": "The deep blue centre gives the light-blue checks a darker same-hue anchor; dark denim can compress the centre-to-leg separation. The tucked crew provides a waist anchor inside the open untucked shacket; most inner sleeves and fabric remain concealed. Dark-indigo cargo denim strengthens the blue hierarchy and bright ivory contrast; chest flaps plus thigh pockets add competing detail and the dark blue can narrow tonal separation. Spread collar and two buttoned flap chest pockets define this construction. Size, fibre, actual drape and personal fit are unknown.",
+        "principle": "Keep pale ivory and powder-blue checks primary with an explicit denim value anchor.",
+        "focalPoint": "The warm-ivory checks framing the selected crew centre."
+      }
+    },
+    "blue-ivory-checked-shacket--blue-grey-carpenter-jeans": {
+      "assessment": {
+        "points": [
+          26,
+          16,
+          17,
+          12,
+          13
+        ],
+        "note": "Closed and untucked, the full blue/ivory check field is the focal area; a continuous curved hem keeps normal-shirt wear casual, though it hides the waistband and some upper pockets. Muted slate blue-grey carpenter denim bridges the cool checks and pale ivory. Its relaxed straight legs balance the substantial shirt, but front patch/tool pockets and a hammer loop compete with twin chest flaps. Spread collar and two buttoned flap chest pockets define this construction. Size, fibre, actual drape and personal fit are unknown.",
+        "version": "valet-fashion-blue-ivory-check-v1",
+        "reviewed": "2026-12-24",
+        "reviewer": "GitHub Copilot (runtime model identity not exposed to this agent)",
+        "evidence": "Owner construction and pale-yellow ivory correction plus bounded visual review of independently generated garment-only product and nine closed/open denim-specific photographic bases. Exact 30/20/20/15/15 component tuples authored in Copilot; no RGB-distance inference. Six actual installed denim partners at e2a16a6; eight qualified smooth crew inners plus the already-owned Konoha Leaf crew with green collar, taupe yoke, rounded cream/off-white panel, seam and leaf emblem retained. The supplied white model inner is not newly owned. Not clothing-fit evidence; no skin, pose, anatomy, background, accessories or photographic-polish points. No personal rating or new dedicated-editorial authority."
+      },
+      "recommendation": {
+        "title": "Pale ivory checks / closed shirt / Blue-grey carpenter jeans",
+        "mood": "everyday",
+        "score": 0,
+        "status": "held",
+        "reason": "Closed and untucked, the full blue/ivory check field is the focal area; a continuous curved hem keeps normal-shirt wear casual, though it hides the waistband and some upper pockets. Muted slate blue-grey carpenter denim bridges the cool checks and pale ivory. Its relaxed straight legs balance the substantial shirt, but front patch/tool pockets and a hammer loop compete with twin chest flaps. Spread collar and two buttoned flap chest pockets define this construction. Size, fibre, actual drape and personal fit are unknown.",
+        "principle": "Keep pale ivory and powder-blue checks primary with an explicit denim value anchor.",
+        "focalPoint": "The uninterrupted twin-flap-pocket check shirt."
+      }
+    },
+    "charcoal-tee--blue-grey-carpenter-jeans--outer-blue-ivory-checked-shacket": {
+      "assessment": {
+        "points": [
+          26,
+          17,
+          17,
+          12,
+          13
+        ],
+        "note": "Charcoal supplies a quiet dark centre between the powder-blue checks; its narrow exposed strip lets the warm ivory remain the light focal area. The tucked crew provides a waist anchor inside the open untucked shacket; most inner sleeves and fabric remain concealed. Muted slate blue-grey carpenter denim bridges the cool checks and pale ivory. Its relaxed straight legs balance the substantial shirt, but front patch/tool pockets and a hammer loop compete with twin chest flaps. Spread collar and two buttoned flap chest pockets define this construction. Size, fibre, actual drape and personal fit are unknown.",
+        "version": "valet-fashion-blue-ivory-check-v1",
+        "reviewed": "2026-12-24",
+        "reviewer": "GitHub Copilot (runtime model identity not exposed to this agent)",
+        "evidence": "Owner construction and pale-yellow ivory correction plus bounded visual review of independently generated garment-only product and nine closed/open denim-specific photographic bases. Exact 30/20/20/15/15 component tuples authored in Copilot; no RGB-distance inference. Six actual installed denim partners at e2a16a6; eight qualified smooth crew inners plus the already-owned Konoha Leaf crew with green collar, taupe yoke, rounded cream/off-white panel, seam and leaf emblem retained. The supplied white model inner is not newly owned. Not clothing-fit evidence; no skin, pose, anatomy, background, accessories or photographic-polish points. No personal rating or new dedicated-editorial authority."
+      },
+      "recommendation": {
+        "title": "Pale ivory checks / Charcoal long sleeve / Blue-grey carpenter jeans",
+        "mood": "everyday",
+        "score": 0,
+        "status": "held",
+        "reason": "Charcoal supplies a quiet dark centre between the powder-blue checks; its narrow exposed strip lets the warm ivory remain the light focal area. The tucked crew provides a waist anchor inside the open untucked shacket; most inner sleeves and fabric remain concealed. Muted slate blue-grey carpenter denim bridges the cool checks and pale ivory. Its relaxed straight legs balance the substantial shirt, but front patch/tool pockets and a hammer loop compete with twin chest flaps. Spread collar and two buttoned flap chest pockets define this construction. Size, fibre, actual drape and personal fit are unknown.",
+        "principle": "Keep pale ivory and powder-blue checks primary with an explicit denim value anchor.",
+        "focalPoint": "The warm-ivory checks framing the selected crew centre."
+      }
+    },
+    "white-tee--blue-grey-carpenter-jeans--outer-blue-ivory-checked-shacket": {
+      "assessment": {
+        "points": [
+          25,
+          15,
+          17,
+          12,
+          13
+        ],
+        "note": "The white centre makes the pale check panels read crisp, although clean white is cooler than the owner-corrected faint-yellow ivory and can compete with it. The tucked crew provides a waist anchor inside the open untucked shacket; most inner sleeves and fabric remain concealed. Muted slate blue-grey carpenter denim bridges the cool checks and pale ivory. Its relaxed straight legs balance the substantial shirt, but front patch/tool pockets and a hammer loop compete with twin chest flaps. Spread collar and two buttoned flap chest pockets define this construction. Size, fibre, actual drape and personal fit are unknown.",
+        "version": "valet-fashion-blue-ivory-check-v1",
+        "reviewed": "2026-12-24",
+        "reviewer": "GitHub Copilot (runtime model identity not exposed to this agent)",
+        "evidence": "Owner construction and pale-yellow ivory correction plus bounded visual review of independently generated garment-only product and nine closed/open denim-specific photographic bases. Exact 30/20/20/15/15 component tuples authored in Copilot; no RGB-distance inference. Six actual installed denim partners at e2a16a6; eight qualified smooth crew inners plus the already-owned Konoha Leaf crew with green collar, taupe yoke, rounded cream/off-white panel, seam and leaf emblem retained. The supplied white model inner is not newly owned. Not clothing-fit evidence; no skin, pose, anatomy, background, accessories or photographic-polish points. No personal rating or new dedicated-editorial authority."
+      },
+      "recommendation": {
+        "title": "Pale ivory checks / Cloud white long sleeve / Blue-grey carpenter jeans",
+        "mood": "everyday",
+        "score": 0,
+        "status": "held",
+        "reason": "The white centre makes the pale check panels read crisp, although clean white is cooler than the owner-corrected faint-yellow ivory and can compete with it. The tucked crew provides a waist anchor inside the open untucked shacket; most inner sleeves and fabric remain concealed. Muted slate blue-grey carpenter denim bridges the cool checks and pale ivory. Its relaxed straight legs balance the substantial shirt, but front patch/tool pockets and a hammer loop compete with twin chest flaps. Spread collar and two buttoned flap chest pockets define this construction. Size, fibre, actual drape and personal fit are unknown.",
+        "principle": "Keep pale ivory and powder-blue checks primary with an explicit denim value anchor.",
+        "focalPoint": "The warm-ivory checks framing the selected crew centre."
+      }
+    },
+    "sand-tee--blue-grey-carpenter-jeans--outer-blue-ivory-checked-shacket": {
+      "assessment": {
+        "points": [
+          25,
+          15,
+          17,
+          12,
+          13
+        ],
+        "note": "The sand centre echoes the warm ivory without pretending both cloth colours match; too much pale warmth can soften the check contrast. The tucked crew provides a waist anchor inside the open untucked shacket; most inner sleeves and fabric remain concealed. Muted slate blue-grey carpenter denim bridges the cool checks and pale ivory. Its relaxed straight legs balance the substantial shirt, but front patch/tool pockets and a hammer loop compete with twin chest flaps. Spread collar and two buttoned flap chest pockets define this construction. Size, fibre, actual drape and personal fit are unknown.",
+        "version": "valet-fashion-blue-ivory-check-v1",
+        "reviewed": "2026-12-24",
+        "reviewer": "GitHub Copilot (runtime model identity not exposed to this agent)",
+        "evidence": "Owner construction and pale-yellow ivory correction plus bounded visual review of independently generated garment-only product and nine closed/open denim-specific photographic bases. Exact 30/20/20/15/15 component tuples authored in Copilot; no RGB-distance inference. Six actual installed denim partners at e2a16a6; eight qualified smooth crew inners plus the already-owned Konoha Leaf crew with green collar, taupe yoke, rounded cream/off-white panel, seam and leaf emblem retained. The supplied white model inner is not newly owned. Not clothing-fit evidence; no skin, pose, anatomy, background, accessories or photographic-polish points. No personal rating or new dedicated-editorial authority."
+      },
+      "recommendation": {
+        "title": "Pale ivory checks / Sand long sleeve / Blue-grey carpenter jeans",
+        "mood": "everyday",
+        "score": 0,
+        "status": "held",
+        "reason": "The sand centre echoes the warm ivory without pretending both cloth colours match; too much pale warmth can soften the check contrast. The tucked crew provides a waist anchor inside the open untucked shacket; most inner sleeves and fabric remain concealed. Muted slate blue-grey carpenter denim bridges the cool checks and pale ivory. Its relaxed straight legs balance the substantial shirt, but front patch/tool pockets and a hammer loop compete with twin chest flaps. Spread collar and two buttoned flap chest pockets define this construction. Size, fibre, actual drape and personal fit are unknown.",
+        "principle": "Keep pale ivory and powder-blue checks primary with an explicit denim value anchor.",
+        "focalPoint": "The warm-ivory checks framing the selected crew centre."
+      }
+    },
+    "lilac-tee--blue-grey-carpenter-jeans--outer-blue-ivory-checked-shacket": {
+      "assessment": {
+        "points": [
+          25,
+          16,
+          17,
+          12,
+          13
+        ],
+        "note": "A muted lilac centre adds a restrained second cool hue beneath the blue checks; the ivory interval prevents the two pastel colours running together. The tucked crew provides a waist anchor inside the open untucked shacket; most inner sleeves and fabric remain concealed. Muted slate blue-grey carpenter denim bridges the cool checks and pale ivory. Its relaxed straight legs balance the substantial shirt, but front patch/tool pockets and a hammer loop compete with twin chest flaps. Spread collar and two buttoned flap chest pockets define this construction. Size, fibre, actual drape and personal fit are unknown.",
+        "version": "valet-fashion-blue-ivory-check-v1",
+        "reviewed": "2026-12-24",
+        "reviewer": "GitHub Copilot (runtime model identity not exposed to this agent)",
+        "evidence": "Owner construction and pale-yellow ivory correction plus bounded visual review of independently generated garment-only product and nine closed/open denim-specific photographic bases. Exact 30/20/20/15/15 component tuples authored in Copilot; no RGB-distance inference. Six actual installed denim partners at e2a16a6; eight qualified smooth crew inners plus the already-owned Konoha Leaf crew with green collar, taupe yoke, rounded cream/off-white panel, seam and leaf emblem retained. The supplied white model inner is not newly owned. Not clothing-fit evidence; no skin, pose, anatomy, background, accessories or photographic-polish points. No personal rating or new dedicated-editorial authority."
+      },
+      "recommendation": {
+        "title": "Pale ivory checks / Lilac long sleeve / Blue-grey carpenter jeans",
+        "mood": "everyday",
+        "score": 0,
+        "status": "held",
+        "reason": "A muted lilac centre adds a restrained second cool hue beneath the blue checks; the ivory interval prevents the two pastel colours running together. The tucked crew provides a waist anchor inside the open untucked shacket; most inner sleeves and fabric remain concealed. Muted slate blue-grey carpenter denim bridges the cool checks and pale ivory. Its relaxed straight legs balance the substantial shirt, but front patch/tool pockets and a hammer loop compete with twin chest flaps. Spread collar and two buttoned flap chest pockets define this construction. Size, fibre, actual drape and personal fit are unknown.",
+        "principle": "Keep pale ivory and powder-blue checks primary with an explicit denim value anchor.",
+        "focalPoint": "The warm-ivory checks framing the selected crew centre."
+      }
+    },
+    "red-tee--blue-grey-carpenter-jeans--outer-blue-ivory-checked-shacket": {
+      "assessment": {
+        "points": [
+          22,
+          15,
+          17,
+          11,
+          12
+        ],
+        "note": "The red centre is an intentional warm accent against pale blue and ivory, but its saturation can pull attention from the checks and twin chest flaps. The tucked crew provides a waist anchor inside the open untucked shacket; most inner sleeves and fabric remain concealed. Muted slate blue-grey carpenter denim bridges the cool checks and pale ivory. Its relaxed straight legs balance the substantial shirt, but front patch/tool pockets and a hammer loop compete with twin chest flaps. Spread collar and two buttoned flap chest pockets define this construction. Size, fibre, actual drape and personal fit are unknown.",
+        "version": "valet-fashion-blue-ivory-check-v1",
+        "reviewed": "2026-12-24",
+        "reviewer": "GitHub Copilot (runtime model identity not exposed to this agent)",
+        "evidence": "Owner construction and pale-yellow ivory correction plus bounded visual review of independently generated garment-only product and nine closed/open denim-specific photographic bases. Exact 30/20/20/15/15 component tuples authored in Copilot; no RGB-distance inference. Six actual installed denim partners at e2a16a6; eight qualified smooth crew inners plus the already-owned Konoha Leaf crew with green collar, taupe yoke, rounded cream/off-white panel, seam and leaf emblem retained. The supplied white model inner is not newly owned. Not clothing-fit evidence; no skin, pose, anatomy, background, accessories or photographic-polish points. No personal rating or new dedicated-editorial authority."
+      },
+      "recommendation": {
+        "title": "Pale ivory checks / Brick red long sleeve / Blue-grey carpenter jeans",
+        "mood": "everyday",
+        "score": 0,
+        "status": "held",
+        "reason": "The red centre is an intentional warm accent against pale blue and ivory, but its saturation can pull attention from the checks and twin chest flaps. The tucked crew provides a waist anchor inside the open untucked shacket; most inner sleeves and fabric remain concealed. Muted slate blue-grey carpenter denim bridges the cool checks and pale ivory. Its relaxed straight legs balance the substantial shirt, but front patch/tool pockets and a hammer loop compete with twin chest flaps. Spread collar and two buttoned flap chest pockets define this construction. Size, fibre, actual drape and personal fit are unknown.",
+        "principle": "Keep pale ivory and powder-blue checks primary with an explicit denim value anchor.",
+        "focalPoint": "The warm-ivory checks framing the selected crew centre."
+      }
+    },
+    "konoha-leaf-long-sleeve--blue-grey-carpenter-jeans--outer-blue-ivory-checked-shacket": {
+      "assessment": {
+        "points": [
+          22,
+          15,
+          17,
+          9,
+          12
+        ],
+        "note": "The Konoha Leaf inner retains its muted forest-green round collar, taupe yoke, rounded cream chest panel, contrast seam and small leaf emblem. Cream relates to the warm ivory checks while the dark collar supplies a small anchor; the visible emblem/seam competes with the check grid and twin flap pockets, so this is held for an intentional pattern-on-pattern choice, not silently excluded. The tucked crew provides a waist anchor inside the open untucked shacket; most inner sleeves and fabric remain concealed. Muted slate blue-grey carpenter denim bridges the cool checks and pale ivory. Its relaxed straight legs balance the substantial shirt, but front patch/tool pockets and a hammer loop compete with twin chest flaps. Spread collar and two buttoned flap chest pockets define this construction. Size, fibre, actual drape and personal fit are unknown.",
+        "version": "valet-fashion-blue-ivory-check-v1",
+        "reviewed": "2026-12-24",
+        "reviewer": "GitHub Copilot (runtime model identity not exposed to this agent)",
+        "evidence": "Owner construction and pale-yellow ivory correction plus bounded visual review of independently generated garment-only product and nine closed/open denim-specific photographic bases. Exact 30/20/20/15/15 component tuples authored in Copilot; no RGB-distance inference. Six actual installed denim partners at e2a16a6; eight qualified smooth crew inners plus the already-owned Konoha Leaf crew with green collar, taupe yoke, rounded cream/off-white panel, seam and leaf emblem retained. The supplied white model inner is not newly owned. Not clothing-fit evidence; no skin, pose, anatomy, background, accessories or photographic-polish points. No personal rating or new dedicated-editorial authority."
+      },
+      "recommendation": {
+        "title": "Pale ivory checks / Konoha Leaf oversized full-sleeve T-shirt / Blue-grey carpenter jeans",
+        "mood": "everyday",
+        "score": 0,
+        "status": "held",
+        "reason": "The Konoha Leaf inner retains its muted forest-green round collar, taupe yoke, rounded cream chest panel, contrast seam and small leaf emblem. Cream relates to the warm ivory checks while the dark collar supplies a small anchor; the visible emblem/seam competes with the check grid and twin flap pockets, so this is held for an intentional pattern-on-pattern choice, not silently excluded. The tucked crew provides a waist anchor inside the open untucked shacket; most inner sleeves and fabric remain concealed. Muted slate blue-grey carpenter denim bridges the cool checks and pale ivory. Its relaxed straight legs balance the substantial shirt, but front patch/tool pockets and a hammer loop compete with twin chest flaps. Spread collar and two buttoned flap chest pockets define this construction. Size, fibre, actual drape and personal fit are unknown.",
+        "principle": "Keep pale ivory and powder-blue checks primary with an explicit denim value anchor.",
+        "focalPoint": "The warm-ivory checks framing the selected crew centre."
+      }
+    },
+    "light-blue-long-sleeve--blue-grey-carpenter-jeans--outer-blue-ivory-checked-shacket": {
+      "assessment": {
+        "points": [
+          24,
+          14,
+          17,
+          12,
+          12
+        ],
+        "note": "The light-blue centre repeats the check hue for a quiet tonal layer, at the cost of making the open front less distinct. The tucked crew provides a waist anchor inside the open untucked shacket; most inner sleeves and fabric remain concealed. Muted slate blue-grey carpenter denim bridges the cool checks and pale ivory. Its relaxed straight legs balance the substantial shirt, but front patch/tool pockets and a hammer loop compete with twin chest flaps. Spread collar and two buttoned flap chest pockets define this construction. Size, fibre, actual drape and personal fit are unknown.",
+        "version": "valet-fashion-blue-ivory-check-v1",
+        "reviewed": "2026-12-24",
+        "reviewer": "GitHub Copilot (runtime model identity not exposed to this agent)",
+        "evidence": "Owner construction and pale-yellow ivory correction plus bounded visual review of independently generated garment-only product and nine closed/open denim-specific photographic bases. Exact 30/20/20/15/15 component tuples authored in Copilot; no RGB-distance inference. Six actual installed denim partners at e2a16a6; eight qualified smooth crew inners plus the already-owned Konoha Leaf crew with green collar, taupe yoke, rounded cream/off-white panel, seam and leaf emblem retained. The supplied white model inner is not newly owned. Not clothing-fit evidence; no skin, pose, anatomy, background, accessories or photographic-polish points. No personal rating or new dedicated-editorial authority."
+      },
+      "recommendation": {
+        "title": "Pale ivory checks / Light blue smooth long sleeve / Blue-grey carpenter jeans",
+        "mood": "everyday",
+        "score": 0,
+        "status": "held",
+        "reason": "The light-blue centre repeats the check hue for a quiet tonal layer, at the cost of making the open front less distinct. The tucked crew provides a waist anchor inside the open untucked shacket; most inner sleeves and fabric remain concealed. Muted slate blue-grey carpenter denim bridges the cool checks and pale ivory. Its relaxed straight legs balance the substantial shirt, but front patch/tool pockets and a hammer loop compete with twin chest flaps. Spread collar and two buttoned flap chest pockets define this construction. Size, fibre, actual drape and personal fit are unknown.",
+        "principle": "Keep pale ivory and powder-blue checks primary with an explicit denim value anchor.",
+        "focalPoint": "The warm-ivory checks framing the selected crew centre."
+      }
+    },
+    "baby-pink-long-sleeve--blue-grey-carpenter-jeans--outer-blue-ivory-checked-shacket": {
+      "assessment": {
+        "points": [
+          24,
+          15,
+          17,
+          12,
+          13
+        ],
+        "note": "The soft pink centre warms the light-blue checks while the ivory bridge keeps the pastel contrast gentle rather than primary-colour loud. The tucked crew provides a waist anchor inside the open untucked shacket; most inner sleeves and fabric remain concealed. Muted slate blue-grey carpenter denim bridges the cool checks and pale ivory. Its relaxed straight legs balance the substantial shirt, but front patch/tool pockets and a hammer loop compete with twin chest flaps. Spread collar and two buttoned flap chest pockets define this construction. Size, fibre, actual drape and personal fit are unknown.",
+        "version": "valet-fashion-blue-ivory-check-v1",
+        "reviewed": "2026-12-24",
+        "reviewer": "GitHub Copilot (runtime model identity not exposed to this agent)",
+        "evidence": "Owner construction and pale-yellow ivory correction plus bounded visual review of independently generated garment-only product and nine closed/open denim-specific photographic bases. Exact 30/20/20/15/15 component tuples authored in Copilot; no RGB-distance inference. Six actual installed denim partners at e2a16a6; eight qualified smooth crew inners plus the already-owned Konoha Leaf crew with green collar, taupe yoke, rounded cream/off-white panel, seam and leaf emblem retained. The supplied white model inner is not newly owned. Not clothing-fit evidence; no skin, pose, anatomy, background, accessories or photographic-polish points. No personal rating or new dedicated-editorial authority."
+      },
+      "recommendation": {
+        "title": "Pale ivory checks / Baby pink oversized full sleeve / Blue-grey carpenter jeans",
+        "mood": "everyday",
+        "score": 0,
+        "status": "held",
+        "reason": "The soft pink centre warms the light-blue checks while the ivory bridge keeps the pastel contrast gentle rather than primary-colour loud. The tucked crew provides a waist anchor inside the open untucked shacket; most inner sleeves and fabric remain concealed. Muted slate blue-grey carpenter denim bridges the cool checks and pale ivory. Its relaxed straight legs balance the substantial shirt, but front patch/tool pockets and a hammer loop compete with twin chest flaps. Spread collar and two buttoned flap chest pockets define this construction. Size, fibre, actual drape and personal fit are unknown.",
+        "principle": "Keep pale ivory and powder-blue checks primary with an explicit denim value anchor.",
+        "focalPoint": "The warm-ivory checks framing the selected crew centre."
+      }
+    },
+    "navy-blue-long-sleeve--blue-grey-carpenter-jeans--outer-blue-ivory-checked-shacket": {
+      "assessment": {
+        "points": [
+          25,
+          16,
+          17,
+          12,
+          13
+        ],
+        "note": "The deep blue centre gives the light-blue checks a darker same-hue anchor; dark denim can compress the centre-to-leg separation. The tucked crew provides a waist anchor inside the open untucked shacket; most inner sleeves and fabric remain concealed. Muted slate blue-grey carpenter denim bridges the cool checks and pale ivory. Its relaxed straight legs balance the substantial shirt, but front patch/tool pockets and a hammer loop compete with twin chest flaps. Spread collar and two buttoned flap chest pockets define this construction. Size, fibre, actual drape and personal fit are unknown.",
+        "version": "valet-fashion-blue-ivory-check-v1",
+        "reviewed": "2026-12-24",
+        "reviewer": "GitHub Copilot (runtime model identity not exposed to this agent)",
+        "evidence": "Owner construction and pale-yellow ivory correction plus bounded visual review of independently generated garment-only product and nine closed/open denim-specific photographic bases. Exact 30/20/20/15/15 component tuples authored in Copilot; no RGB-distance inference. Six actual installed denim partners at e2a16a6; eight qualified smooth crew inners plus the already-owned Konoha Leaf crew with green collar, taupe yoke, rounded cream/off-white panel, seam and leaf emblem retained. The supplied white model inner is not newly owned. Not clothing-fit evidence; no skin, pose, anatomy, background, accessories or photographic-polish points. No personal rating or new dedicated-editorial authority."
+      },
+      "recommendation": {
+        "title": "Pale ivory checks / Navy blue oversized full sleeve / Blue-grey carpenter jeans",
+        "mood": "everyday",
+        "score": 0,
+        "status": "held",
+        "reason": "The deep blue centre gives the light-blue checks a darker same-hue anchor; dark denim can compress the centre-to-leg separation. The tucked crew provides a waist anchor inside the open untucked shacket; most inner sleeves and fabric remain concealed. Muted slate blue-grey carpenter denim bridges the cool checks and pale ivory. Its relaxed straight legs balance the substantial shirt, but front patch/tool pockets and a hammer loop compete with twin chest flaps. Spread collar and two buttoned flap chest pockets define this construction. Size, fibre, actual drape and personal fit are unknown.",
+        "principle": "Keep pale ivory and powder-blue checks primary with an explicit denim value anchor.",
+        "focalPoint": "The warm-ivory checks framing the selected crew centre."
+      }
+    }
+  }
+}
