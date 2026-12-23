@@ -133,6 +133,27 @@ both native editorial and masked-photograph geometry, themes and keyboard
 actions, rather than hoping a random choice reaches both renderers.
 Source S165 records these failures and the separately scoped qualification.
 
+The historical-lighting regression needs that same explicit image choice.
+Leaving its Today selection random sometimes returns a masked photograph
+while the final assertion requires a native image. The test now shares the
+private-state seeder, permits one known editorial, and checks its exact
+identity before retaining the original no-relighting assertions. This does
+not make the product's suggestions deterministic. History coverage also
+separates a fresh two-day lifecycle from restoration of those two recorded
+days before two more selections. All four daily reloads and the unavoidable
+repeat remain checked without putting four full page journeys inside one
+30-second case. Source S166 distinguishes those local qualifications from
+the replacement release.
+
+That release now has its own evidence. Exact source824cca9 passes all275
+discovered browser identities once across eight hosted jobs, then deploys.
+The actual public HTML selects that build's bundles;95 changed public assets
+match committed source, with five JSON newline-only differences recorded.
+Seven disposable public-browser journeys separately cover the new carpenter
+routes, complete short-laptop preview, tablet labels, exact Saved heart and
+both Today picture types. Source S167 records delivery. None of these checks
+establishes owner appearance approval, calibrated fit or a renewed PDF edition.
+
 Personal badges keep numeric values and accessible labels while adding five
 distinct colour treatments. Their palette is a conservative implementation:
 the owner's recalled earlier mapping could not be recovered. Bounded contrast

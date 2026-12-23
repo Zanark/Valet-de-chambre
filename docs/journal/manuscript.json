@@ -3,12 +3,14 @@
   "title": "A wardrobe, not a shopping list",
   "subtitle": "From a fitting room to a single-screen wardrobe",
   "author": "Valet de chambre development notebook",
-  "edition": "v147-more-than-a-selector",
+  "edition": "v149-the-public-wardrobe",
   "audience": "private-local",
   "displayOffset": "+05:30",
-  "cutoff": "2026-12-23T06:49:33.2152959+05:30",
-  "scopeNote": "The newest scene follows another failed exact-source release through expanded fixture repair and a deterministic test that uncovers missing Today photo-template routing and disclosure-induced image compression. Separate scoped local results are not a complete hosted/public release. Preserve predecessor scenes, failures, palette uncertainty, paused pose audits and historical frozen editions; routine garment documentation stays deferred. Scene timestamps are actual recording checkpoints, not inferred request instants.",
+  "cutoff": "2026-12-23T08:06:04.4655737+05:30",
+  "scopeNote": "The newest scene records earned public delivery: exact824cca9/Website51225297755 passes163 domains/all275 hosted browser identities/eight jobs and deploys; actual public bundles/95 changed assets and seven disposable public journeys verify delivery, followed by two issue/Project readbacks. Preserve predecessor failures, palette uncertainty, paused pose audits and historical frozen editions; routine garment documentation stays deferred and new PDF rendering remains blocked. Scene timestamps are actual recording checkpoints, not inferred request instants.",
   "sources": [
+    {"id": "the-public-wardrobe", "path": "TODO/112_COMPACT_PREVIEW_AND_SAVED_HEART.todo", "description": "Exact824cca9/Website51225297755 complete success and02:29:46Z deployment;275-ID disjoint/exhaustive execution audit; actual public bundles/95 source-bound assets with five JSON newline-only differences; seven public Edge cases92.677s. Issues110/111 managed bodies/backlinks/closed and actual Project22 Done read back through08:06:04.4655737IST."},
+    {"id": "choose-the-picture", "path": "TODO/112_COMPACT_PREVIEW_AND_SAVED_HEART.todo", "description": "Exact4630fd6 seven-shard/history-timeout failure, bounded fresh/restored lifecycle qualification, exact9b31db0 seven-shard/random-native-assertion failure and shared exact-editorial fixture. All54 Studio/seven Today pass6.0m; separate29-case Tools/formatting/Yuji tail passes9.0m through07:37:57.7227794IST."},
     {
       "id": "more-than-a-selector",
       "path": "TODO/112_COMPACT_PREVIEW_AND_SAVED_HEART.todo",
@@ -256,6 +258,8 @@
     {"id": "layered", "path": "docs/LAYERED-COLLECTION.md", "description": "Three owned textured tops, layered styling, actual source/mask attempts, capacity fixes, future casting and bounded qualification."}
   ],
   "coverage": [
+    {"sourceId": "the-public-wardrobe", "locator": "Exact complete release and actual public follow-through", "entryIds": ["vdc-the-public-wardrobe"], "note": "Include actual delivery rather than inferred push success, initial ANSI-only verifier parse failure and corrected source comparison, independent browser journeys, real issue/Project readbacks, preserved owner state and remaining PDF/appearance limits. Earlier failed releases remain unchanged."},
+    {"sourceId": "choose-the-picture", "locator": "Two nearly complete releases and bounded fixture corrections", "entryIds": ["vdc-choose-the-picture"], "note": "Retain actual deadlines, rejected insufficient motion/wait tweak, every date/reload/repeat check, random template-versus-native distinction and separately scoped local results. No public release, owner approval or renewed PDF is inferred."},
     {
       "sourceId": "more-than-a-selector",
       "locator": "Failed merged release to deterministic Today photograph repair",
@@ -585,6 +589,36 @@
     {"sourceId": "layered", "locator": "What changed; images and actual attempts; state and capacity; qualification; publication", "entryIds": ["vdc-layered-live", "vdc-layered-collection"], "note": "Include unknown new sizes, inner/outer ownership distinction, four actual generation calls, lost brown sleeves, dark chroma holes, corrected fixtures, enlarged private capacities, new model preference, local qualification and later exact-source publication. Preserve the earlier entry's uncertainty and distinguish owner acceptance."}
   ],
   "entries": [
+    {
+      "id": "vdc-the-public-wardrobe",
+      "when": "2026-12-23T08:06:04.4655737+05:30",
+      "heading": "The public wardrobe",
+      "paragraphs": [
+        "The overnight brief was not to leave another promising local preview. It was to put the updated wardrobe online. This time the exact replacement source finishes the build and every browser group, then Pages deploys it. The saved reports account for all275 discovered browser cases exactly once, with no skipped cases, retries or flaky passes. The earlier red releases remain red; the successful one has its own source and evidence.",
+        "A deployment badge is not the final check. The first public verifier stops because colour codes split the build log's filenames, not because the website serves old files. Removing those log decorations reveals the exact hosted bundle names. The public HTML loads those bundles, and all ninety-five changed assets match their committed source: ninety byte for byte, five JSON files with only explicitly recorded line-ending differences. Seven fresh public-browser journeys then exercise both carpenter colours and exports, readable tablet scores, the complete short-laptop preview, the keyboard Saved heart and both native and masked Today photographs. All seven pass.",
+        "The public site now carries the combined sixty-seven-garment wardrobe, including the six Pleated Joggers and distinct carpenter constructions, alongside the navigation, transparent boards, authentic shacket crop, webshooters and compact preview work. The two interface issues are closed and their actual Project fields read back as Done, with matching descriptions and backlinks. None of that requires operating the owner's browser or restarting the protected local preview. Nor does it settle appearance approval, recover the unavailable historical rating palette or pretend the blocked book and diary renderers produced new PDFs. The site has reached the public rail; those boundaries remain honestly visible."
+      ],
+      "evidence": [{"sourceId": "the-public-wardrobe", "locator": "Exact complete Website51225297755 and actual public/issue/Project qualification checkpoint08:06:04.4655737IST"}],
+      "capabilities": [
+        {"state": "verified", "text": "The combined67-garment application and outstanding interface/image changes are Actions-qualified, publicly deployed and independently checked against public bytes and seven browser journeys."},
+        {"state": "limited", "text": "Human appearance/palette acceptance and fit are not implied. Pose audits stay paused; current manuscripts are maintained while new frozen PDF production remains blocked."}
+      ]
+    },
+    {
+      "id": "vdc-choose-the-picture",
+      "when": "2026-12-23T07:37:57.7227794+05:30",
+      "heading": "Choose the picture before testing the photograph",
+      "paragraphs": [
+        "Two more releases reach seven green browser groups without changing the public wardrobe. The first stops in a four-day recommendation-history journey. Its final screenshot has already reached the expected repeat, but the case has used its thirty seconds. The same journey takes about twenty-two seconds locally. Removing motion and changing page-load waiting do not save enough, so neither shortcut stays. The replacement checks two fresh days, then independently restores those recorded choices before checking the next two. Every date, reload, eligible rating and unavoidable repeat remains; the work is divided at the real persistence boundary rather than given a longer deadline.",
+        "That history now passes online. A different group then exposes another assumption: the historical lighting test asks Today for a random outfit and insists that the result must be a native photograph. The enlarged wardrobe can legitimately return a masked photographic preview instead. It is not evidence that the photograph has disappeared or that the new renderer needs replacing. The test's subject is preserved native photography, so its fixture should actually select one.",
+        "The existing private-state setup becomes a shared helper. Only the known white, black and olive editorial is eligible in that test, and its exact identity is checked before all the original lighting, motion, shadow and image assertions. The application's own recommendations remain unchanged. All fifty-four Studio and seven Today cases pass together in six minutes. Separately, the twenty-nine Tools, formatting and Yuji cases left beyond an earlier failed run pass in nine minutes. These are earned local checks, not a way to rewrite either failed release as green. The next complete hosted run still has to deliver the wardrobe."
+      ],
+      "evidence": [{"sourceId": "choose-the-picture", "locator": "Workstream112 and actual local qualification checkpoint07:37:57.7227794IST; exact failed run receipts retained separately"}],
+      "capabilities": [
+        {"state": "verified", "text": "Fresh/restored recommendation persistence and exact native-image lighting coverage pass all61 Studio/Today cases on the unchanged qualified application;29 separate tail cases also pass."},
+        {"state": "limited", "text": "Replacement hosted/public delivery and refreshed frozen document editions remain unearned; historical failures and owner-appearance uncertainty are retained."}
+      ]
+    },
     {
       "id": "vdc-more-than-a-selector",
       "when": "2026-12-23T06:46:13.8108612+05:30",

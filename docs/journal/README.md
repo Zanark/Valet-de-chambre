@@ -5,8 +5,24 @@ It preserves the actual brief, attempts, failures, decisions and limits as a
 readable project story for later video-script research.
 
 Canonical editable input: [manuscript.json](manuscript.json).
-The latest feature publication slice is **v147-more-than-a-selector**,
-with166 selected scenes. The new scene follows exact218e497's failed hosted
+The latest maintained feature slice is **v149-the-public-wardrobe**,
+with168 selected scenes. Exact824cca9/Website51225297755 passes163 domains
+and all275 exact browser identities/eight jobs, then deploys. Actual public
+bundles/95 changed assets and seven disposable public Edge journeys verify
+delivery; both UI issues and actual Project22 Done fields are read back.
+The private verifier's initial ANSI-path parse failure is retained, not
+misreported as an application failure. Owner appearance approval and new
+frozen PDFs remain separate; old editions are unchanged.
+
+The preceding **v148-choose-the-picture** has167 selected scenes.
+It retains two seven-shard releases that still skipped deployment, the bounded
+fresh/restored history correction and a historical-lighting test that must
+select its native photograph rather than assume every random preview is one.
+All61 Studio/Today cases and a separate29-case tail pass locally; replacement
+hosted/public delivery remains separate.
+
+The preceding **v147-more-than-a-selector** has166 selected scenes.
+That scene follows exact218e497's failed hosted
 release through expanded style/private/paginated-board fixtures. Deterministic
 Today choices uncover missing photographic-template routing and a disclaimer
 compressing the photograph. Forty prior affected cases, a fresh build163

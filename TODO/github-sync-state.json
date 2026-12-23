@@ -754,15 +754,15 @@
       "issue": "https://github.com/Zanark/Valet-de-chambre/issues/110",
       "number": 110,
       "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhUDjkU",
-      "bodyHash": "43730269ce7306cd326fb33c4b58c6b53d95e632d38fe6a3df5746a6340a8dbb",
-      "status": "In Progress"
+      "bodyHash": "c4b409bd455f44d5fbdb085b48015dfd3f1bc71b3da2879e68735f0ccfc756dd",
+      "status": "Done"
     },
     "112_COMPACT_PREVIEW_AND_SAVED_HEART.todo": {
       "issue": "https://github.com/Zanark/Valet-de-chambre/issues/111",
       "number": 111,
       "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhUD7ng",
-      "bodyHash": "2b729c7906f748e26a3bde9e3e55f014d1295899d7c5d12c8d0211faf72b41cb",
-      "status": "In Progress"
+      "bodyHash": "b34779a5af6bde28fcf9bf58fb963bece1f28ac1f998bf82ea0c9881eb8cd38e",
+      "status": "Done"
     }
   },
   "project": {
