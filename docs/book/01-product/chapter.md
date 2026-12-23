@@ -10,6 +10,18 @@ attractive catalogue of things its owner never bought.
 
 ## Start with possession, not possibility
 
+### A missing picture is not a failed picture
+
+The main preview now distinguishes registered artwork from an unpictured
+supported recipe. Existing editorials keep their real routes and visible
+failure state; an unpictured recipe uses its registered photographic quick
+look, including the Konoha Leaf tee with olive cargo jeans. No missing
+editorial filename is invented. Construction explanations sit in caption
+content outside the photograph; accessible descriptions and exported template
+limits remain intact. See `src/outfit-preview.ts` and
+`tests/outfit-preview.test.ts`. This isolated correction does not authorize
+new imagery, pose checks or deployment.
+
 **Current reading checkpoint, 23 December 2026:** the delivered application has
 67 owned garments, ten Styles families (including Psuedo Pleats and Carpenter)
 and ten named Cosplay cards. Five cards come from `cosplay-style.json`, including

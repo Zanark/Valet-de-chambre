@@ -181,16 +181,16 @@
       "sha256": "7cc9292dd7b2012fa46a97448e9ee44160bfb9b978e53fd72d6984e6e9dc6ff4"
     },
     "garments/reddish-brown-carpenter-jeans": {
-      "path": "editorial/garments/reddish-brown-carpenter-jeans.webp",
-      "sha256": "f079be13ac4bd0b332bf993ea15fcce515e7405d32b4daccdd9cfe8bebd0beb9"
+      "path": "editorial/garments/revisions/reddish-brown-carpenter-jeans-relaxed-v2.webp",
+      "sha256": "c83d64d8f2f27d22a45e718ab786b35e4634e741cf8cf65018f4e9cd312a09ec"
     },
     "garments/transparent/reddish-brown-carpenter-jeans": {
-      "path": "editorial/garments/transparent/reddish-brown-carpenter-jeans.webp",
-      "sha256": "fcf5965eea27cf4647be3d25151e4989627d47f63187d09dda8fd6534d5cea65"
+      "path": "editorial/garments/revisions/reddish-brown-carpenter-jeans-relaxed-v2-transparent.webp",
+      "sha256": "2af0e37fd1cc1e9f5af11fbecd18186b5443654f9328ad439d0ae3baeaf48c64"
     },
     "garments/outlined/reddish-brown-carpenter-jeans": {
-      "path": "editorial/garments/outlined/reddish-brown-carpenter-jeans.webp",
-      "sha256": "06f03c802f20d0dc72c404871170b9a06853094f60240523c3de770c050178d5"
+      "path": "editorial/garments/revisions/reddish-brown-carpenter-jeans-relaxed-v2-outlined.webp",
+      "sha256": "ece339341a35fc81c1a710e7bff58faaf7fdd2354f63cb99866b8f881d41bea8"
     },
     "garments/olive-green-carpenter-jeans": {
       "path": "editorial/garments/olive-green-carpenter-jeans.webp",
@@ -239,6 +239,7 @@
     "public/editorial/garments/sources/pink-oversized-hoodie-clean-v2.json",
     "public/editorial/garments/sources/green-oversized-hoodie-clean-v2.json",
     "public/editorial/garments/sources/light-blue-oversized-hoodie-clean-v2.json",
-    "public/editorial/garments/sources/konoha-leaf-long-sleeve-product.json"
+    "public/editorial/garments/sources/konoha-leaf-long-sleeve-product.json",
+    "public/editorial/garments/sources/reddish-brown-carpenter-jeans-relaxed-v2.json"
   ]
 }

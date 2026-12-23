@@ -27,7 +27,7 @@ export function fashionReview(outfit: Outfit) {
   const onboarded = onboardedEntries.find(entry => entry.compositions[key])
     ?? onboardedEntries.find(entry => entry.garment.id === outfit.bottomId || entry.garment.id === outfit.outerId || entry.garment.id === outfit.topId || `owned-${entry.garment.id}` === outfit.shortSleeveColor);
   const authored = onboarded?.compositions[key]?.assessment;
-  if ((onboarded || outfit.outerId !== undefined || mode === 'hoodie') && !authored) throw new Error('The onboarded garment needs an exact authored assessment.');
+  if ((onboarded || outfit.outerId !== undefined || mode === 'hoodie' || mode === 'mandarin') && !authored) throw new Error('The onboarded garment needs an exact authored assessment.');
   const bottomIndex = reviewBottomOrder.findIndex(id => id === outfit.bottomId);
   const bottomId = reviewBottomOrder[bottomIndex];
   const points = authored?.points ?? row?.[0][bottomIndex];

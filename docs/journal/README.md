@@ -1,11 +1,173 @@
 # A wardrobe, not a shopping list
 
+## 24 December 2026 — One outfit, two preview decisions
+
+The owner's screenshot showed a working Konoha Leaf/olive-cargo photograph in
+Styles but “Image unavailable” in The look, plus a construction footer over the
+style photo. The main preview's narrower item/trouser condition was the cause:
+it constructed an editorial route for an unpictured supported outfit.
+The isolated repair uses actual artwork coverage and moves notes into separate
+caption content. Four focused preview cases, seven Konoha cases, four carpenter
+extension cases and three Mandarin cases pass; the Mandarin fixture required a
+bounded rerun after one five-second timeout. Typecheck and two exact-title Edge
+regressions pass. A filename browser filter accidentally selected the candidate
+directory; that broader run was stopped and is not qualification evidence.
+No new imagery, pose audit, root source edit, publication or deployment occurred.
+This living note does not change any frozen diary PDF or claim owner acceptance.
+
 The development diary is deliberately separate from the engineering book.
 It preserves the actual brief, attempts, failures, decisions and limits as a
 readable project story for later video-script research.
 
 Canonical editable input: [manuscript.json](manuscript.json).
-The latest **living-only v166-the-second-source-earned-its-own-ending** has186
+Living **v184-the-first-hosted-gate-kept-its-failure** adds scene206 at the
+actual21:21:28.905844IST recording checkpoint. It preserves first hosted
+51368400856's188-versus194 failure, exactly two successful parent local
+retests and test-only924c3c7 publication/application unchangeda3cdb02.
+Follow-up hosted/Pages/public completion is pending. This later living
+scene is not inserted into the205-scene frozen PDF below.
+
+New private reviewed PDF: **509 pages/205 scenes**, directory
+`C:\devdesk\homedesk\Valet-de-chambre\.local\journal-editions\v183-konoha-alien-force-1`.
+The [separate review](REVIEW-20261223-KONOHA-ALIEN.md) records exact frozen
+cutoff/hash, native timeline/text checks and actual visual scope. Later
+living hosted/deployment events do not rewrite these frozen pages.
+
+The latest **v183-the-green-had-a-scope** records20:55:58.394IST:
+actual canonical local garment-integration green/build174units/environment1/
+garment12/tools1 and sourcea3cdb02 publication, not hosted/deployed/public
+success. The204-scene predecessor is privately preserved before scene205;
+new private render/native/visual review is authorized now. Original selected
+Ben v4/five README subjects remain, without invented fresh captures.
+
+The preceding **living-only v182-read-the-filters-once** records20:39:32.468IST:
+four DOM values once/refresh solves2604-board decode90s under unchanged120s.
+Immutable authored rank per alias/25life-insights passes/no private cache.
+Last full gate late export5s timeouts remain; eight-export diagnostic and
+process-local768MiB/domain1 next gate do not establish cause or success.
+Heavy renders held; defaults/coverage/timeouts unchanged.
+
+The preceding **living-only v181-the-board-still-had-to-finish** records
+20:22:23.515IST build174units/environment/eight browser passes including both
+real garment journeys; only unrelated fixture scope/identifier regexes
+change. Full-board decode still fails unchanged120s/investigation underway.
+No complete gate/promotion/publication/render; selected originalv4 stays active.
+
+The preceding **living-only v180-the-flag-was-twice** records20:04:04.867IST:
+first serial launch rejects duplicate worker flags before tests; portable
+wrapper preserves four selectors/default2/domain-only environment,12guards
+pass/new complete gate running. Owner preserves five showcase subjects and
+permits accepted latest Ben for Omnitrix/no generation. Advertisements and
+heavy rendering wait success; no README bytes changed.
+
+The preceding **living-only v179-less-contention-not-less-proof** records
+19:58:49.665IST:174-unit invocation has two unchanged-deadline timeouts,
+same assertions pass singly, bounded canonical worker1/default2/all stages
+and coverage retained. Public export caching keeps authored invalidation/
+defensive clones/private freshness; seven focused passes and readonly-test
+build failure/correction remain separate. Four-call timing is a shared-host
+diagnostic, not general performance. Full gate next/heavy renders held.
+
+The preceding **living-only v178-the-owner-chose-the-original** records the
+19:40:34.461IST owner-selected original Ben PNG/v4 lossless conversion,
+not the local composite; previous mask0 proof is superseded and approval
+is variant-only. Canonical first14 failures/second172of173 and bounded
+repairs remain failed attempts, rerun next. All84 authored point tuples/
+statuses unchanged/final ledger and original-author provenance separate.
+No heavy renders before successful gate; registration bytes stay frozen.
+
+The preceding **living-only v177-the-ledger-arrived-before-the-result** records
+the19:30:42.9801599IST checkpoint: all84 metadata-only Konoha judgments
+received43 recommended/41 held/v37-konoha-leaf, dispatcher-label fix and
+regression reported, registration bytes frozen, canonical batched gate
+starting for both IDs. No gate result yet; heavy renders wait actual local
+result. Personal stars/editorial authority are unchanged.
+
+The preceding **living-only v176-one-candidate-not-yet-one-release** records the
+19:27:03.629IST joined exact-set/assets audit:69 garments/2604 catalogue
+groups/2930 variants/2537 supported/3003 source keys, exact84+2 joins/no
+missing-unexpected and preserved historical assets. Parent reports three
+union-resolved conflicts/combined tsc pass/Ben source-hash fix.84 authored
+rows/canonical qualification remain next, not passed. Heavy new renders
+wait parent local gate to avoid contention; published README untouched.
+
+The preceding **living-only v175-the-original-was-not-broken** corrects the
+earlier assumption at19:20:38.9195998IST: historical Konoha originals are
+NOT corrupt. Worker RGB conversion lost valid alpha/exposed hidden RGB;
+only two new outputs/registry/provenance retain RGBA now. Parent all9
+outside-mask RGBA/unchanged-alpha and actual light/dark review pass, with
+minor contour/rim limits. No historical repair/new generation; prior
+false attribution remains dated history. Final authoring/combined
+qualification/publication and fresh editions remain pending.
+
+The preceding **living-only v174-two-journeys-were-not-the-whole-gate** records
+the actual13:48:20.040Z Ben handoff: build/eight selected domains/two exact
+browsers pass, but97 unselected domains and earlier159pass8fail/four export
+timeouts/unresolved opaque-source binding remain. Candidate-only68 counts
+do not become a merged/public census; README waits final qualification.
+The receipt also recovers the original18:48:28.560IST request time without
+rewriting earlier uncertainty. No worker release/new frozen edition claimed.
+
+The preceding **living-only v173-the-exception-needed-its-own-paragraph**
+records the explicit19:16:13.9310370IST contributor-contract request:
+Ben gets its own two-jeans/one-fixed-photo/no-recolour paragraph with
+independent keys/retained-denim/prop limits. Existing Naruto/Kakashi,
+generic3/5-plus-authority and pose-pause wording remain unchanged.
+This source-contract update is not app qualification or publication.
+
+The preceding **living-only v172-unchanged-pixels-can-preserve-damage** records
+the19:14:16.0382233IST parent checkpoint: Konoha three products/nine bases
+arrive with outside-top-mask0, but two inherited untucked backgrounds are
+corrupt. Clean same-frame originals are under investigation, not recovered;
+84-row authoring is active. Ben lossless pixels equal the reviewed PNG,
+with bounded private-equality cleanup; neither asset result is an app release.
+No new frozen editions or completed qualification are claimed.
+
+The preceding **living-only v171-fourteen-passes-did-not-fill-the-ledger**
+records the actual Konoha implementation handoff13:41:31.417Z:
+84 variants/72 groups, typecheck/14 selected guards pass, but completeness
+fails the empty84-row ledger; earlier68pass/63fail stays visible. Selected
+reports retain6/92 filtered-pending and the browser is discovered/not run.
+Nine template registrations are not worker visual review or qualification.
+Final parent evidence/publication/new editions remain pending.
+
+The preceding **living-only v170-the-hologram-had-to-be-see-through** captures the
+concrete owner correction at the19:08:03.161882IST recording checkpoint:
+green spread-wing references, then all-green defined-skeleton/see-through
+instruction; opaque blue-black figure rejected. Parent reviews full native
+v3/translucent skeletal projection, with protected skin/watch/recorded
+zero outside-mask changes; actual8beb1790 hash/dimensions match. One shared
+photo/no recolour remains. App qualification/provenance-fix/publication and
+new document editions are still pending; pose checks stay paused.
+
+The preceding **living-only v169-the-picture-still-needed-its-provenance**
+records the19:05:59.507IST Ben worker handoff: two keys/two metadata-led
+judgments implemented, but actual domains catch missing opaque-source hash
+provenance. Active effect-v2 image supersedes earlier pixels and has pending
+effect review; five physical raster hashes/dimensions match and the old
+extraction-review discrepancy is reconciled. No app/publication success is
+borrowed from these partial results; frozen PDFs remain unchanged.
+
+The preceding **living-only v168-a-photo-is-not-yet-a-feature** adds the parent's
+18:59:55.4405053IST asset checkpoint: Ben's clipped-hair first picture is
+rejected/refined, one1086×1448 full-head/body/shoes activation photo and three
+600×800 products are agent-reviewed, without app qualification/publication.
+Konoha's product master exists while reusable-template work continues; no new
+exact-outfit editorials. A stale nested pending-review field remains explicit.
+No frozen edition is replaced or pose audit resumed.
+
+The preceding **living-only v167-two-requests-not-one-permission** records the
+Konoha request2026-12-23T18:33:42.404+05:30 and the separate Alien Force
+handoff at the actual18:52:15.7393738IST recording checkpoint. It also
+corrects the prior uncommitted closeout with actual Git `8b59eed` evidence.
+The owner's switch to Agency is an expectation of faster work, not measured
+speedup; Conductor production never started. Both application candidates,
+assets/assessments/qualification/publication remain unfinished. Prior scenes
+retain their original cutoffs/objects. Frozen book `v5-pintuck-correction-2`
+and journal `v161-pintuck-correction-2` are unchanged; new production waits
+for final parent receipts and separate native/visual review.
+
+The preceding **living-only v166-the-second-source-earned-its-own-ending** has186
 scenes through the final supplied18:08:49.171IST handoff. Qualifiedf20d363/
 Website51329101333 passes all10 jobs/275 exact identities/eight shards/deploy
 12:34:18Z/20s, actual public bundles59assets1041images and registry-array

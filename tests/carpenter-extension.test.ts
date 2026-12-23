@@ -1,0 +1,117 @@
+import { describe, expect, it, vi } from 'vitest';
+import contract from '../src/carpenter-jeans-contract.json' with { type: 'json' };
+import { carpenterCombinations, carpenterInners, carpenterOuters, getGarment, outfitCombinations, outfitKey, recommendations, sweatshirtCombinations, validOutfit, wardrobe } from '../src/wardrobe';
+import { onboardedEntries } from '../src/onboarded-garments.generated';
+import { fashionReview } from '../src/fashion-score';
+import { fashionDirections, fashionOutfit, fashionTrouserColours } from '../src/fashion';
+import { outfitCatalogue } from '../src/outfit-catalogue';
+import { photoTemplateFor } from '../src/outfit-template';
+import { initialLife, todayPickCandidates, validateLife } from '../src/life';
+import { boardForOutfit } from '../src/outfit-boards';
+import { wardrobeInsights } from '../src/wardrobe-insights';
+
+describe('carpenter sweatshirt extension', () => {
+  it('keeps bounded controller facts identical to runtime without installing the pending descriptor', () => {
+    for (const descriptor of contract.authoredPartners) expect(getGarment(descriptor.id)).toEqual(descriptor);
+    expect(carpenterInners().map(g => g.id)).toEqual(contract.innerIds);
+    expect(carpenterOuters().map(g => g.id)).toEqual(contract.outerIds);
+    if (!onboardedEntries.some(entry => entry.garment.id === contract.pendingGarment.id)) {
+      expect(wardrobe.some(g => g.id === contract.pendingGarment.id)).toBe(false);
+      expect(outfitCombinations().some(look => look.bottomId === contract.pendingGarment.id)).toBe(false);
+      expect(validOutfit({ topId: contract.outerIds[0], bottomId: contract.pendingGarment.id })).toBe(false);
+    }
+  });
+
+  it('joins every installed carpenter to every sweatshirt without losing legacy exact keys', () => {
+    const bottoms = wardrobe.filter(g => g.model === 'carpenter-jeans');
+    for (const { id: bottomId } of bottoms) {
+      const old = carpenterCombinations().filter(look => look.bottomId === bottomId);
+      expect(old).toHaveLength(2 * contract.outerIds.length + contract.innerIds.length * (contract.outerIds.length + 1));
+      for (const inner of contract.innerIds) {
+        expect(old.map(outfitKey)).toContain(`${inner}--${bottomId}--reference`);
+        expect(old.map(outfitKey)).toContain(`${inner}--${bottomId}--charcoal`);
+      }
+      const added = sweatshirtCombinations().filter(look => look.bottomId === bottomId);
+      expect(added.map(look => look.topId)).toEqual(contract.recipes.sweatshirt.topIds);
+      for (const look of added) {
+        expect(validOutfit(look)).toBe(true);
+        for (const invalid of [{ tuck: 'tucked' }, { layered: false }, { layered: true }, { shortSleeveColor: 'charcoal' }, { outerId: 'navy-corduroy-shacket' }]) {
+          expect(validOutfit({ ...look, ...invalid })).toBe(false);
+        }
+        const review = fashionReview(look);
+        expect(review.edition).toBe('valet-fashion-v39-blue-grey-carpenter-sweatshirts');
+        expect(review.points).toHaveLength(5);
+        expect(review.total).toBe(review.points.reduce((sum, n) => sum + n, 0));
+        expect(recommendations().map(outfitKey)).not.toContain(outfitKey(look));
+      }
+      for (const topId of ['white-tee', 'black-henley', 'konoha-leaf-long-sleeve']) {
+        expect(validOutfit({ topId, bottomId })).toBe(false);
+      }
+    }
+  });
+
+  it('routes actual catalogue boards, styles, automatic picks and private ratings through the same sweatshirt keys', () => {
+    const style = fashionDirections.find(style => style.id === 'sweatshirts')!;
+    const variant = style.variants.find(variant => variant.id === 'sweatshirt-carpenter')!;
+    const bottoms = fashionTrouserColours(style, 'carpenter-jeans');
+    const keys = sweatshirtCombinations().filter(look => getGarment(look.bottomId).model === 'carpenter-jeans').map(outfitKey);
+    const picks = todayPickCandidates(initialLife()).map(outfitKey);
+    const insights = wardrobeInsights(Object.fromEntries(keys.map(key => [key, 5]))).map(entry => outfitKey(entry.look));
+    expect(bottoms.map(g => g.id)).toEqual(wardrobe.filter(g => g.model === 'carpenter-jeans').map(g => g.id));
+    for (const bottom of bottoms) for (const topId of contract.recipes.sweatshirt.topIds) {
+      const look = fashionOutfit(variant, false, 'charcoal', bottom.id, topId);
+      const key = outfitKey(look);
+      const recipe = outfitCatalogue().flatMap(group => group.variants).find(recipe => recipe.privateOutfitKeys.includes(key))!;
+      expect(recipe.supportedByApp).toBe(true);
+      expect(recipe.garmentIds).toEqual([topId, bottom.id]);
+      expect(boardForOutfit(look)).toBeTruthy();
+      const photo = photoTemplateFor(recipe);
+      expect(photo.photo).toMatch(/sweatshirt/);
+      expect(photo.limits).toContain('retained cargo pockets');
+      expect(photo.limits).toContain('not a carpenter-construction photograph');
+      expect(picks).toContain(key);
+      expect(insights).toContain(key);
+      const state = initialLife();
+      state.ratings[key] = 4;
+      expect(validateLife(state).ratings[key]).toBe(4);
+    }
+  });
+
+  it('supports an Action-installed blue-grey descriptor without static registration or accidental extra recipes', async () => {
+    vi.resetModules();
+    vi.doMock('../src/onboarded-garments.generated', async () => {
+      const actual = await vi.importActual<typeof import('../src/onboarded-garments.generated')>('../src/onboarded-garments.generated');
+      return { ...actual, onboardedEntries: [
+        ...actual.onboardedEntries.filter(entry => entry.garment.id !== contract.pendingGarment.id),
+        { garment: contract.pendingGarment, compositions: {} },
+      ] };
+    });
+    try {
+      const domain = await import('../src/wardrobe');
+      const { outfitImageCoverage } = await import('../src/outfit-image-coverage');
+      const { photoTemplateFor } = await import('../src/outfit-template');
+      const { fashionReview } = await import('../src/fashion-score');
+      const looks = domain.outfitCombinations().filter(look => look.bottomId === contract.pendingGarment.id);
+      expect(looks).toHaveLength(115);
+      expect(new Set(looks.map(domain.outfitKey)).size).toBe(115);
+      expect(looks.every(domain.validOutfit)).toBe(true);
+      expect(domain.sweatshirtCombinations().filter(look => look.bottomId === contract.pendingGarment.id)).toHaveLength(5);
+      expect(() => fashionReview(looks[0])).toThrow('exact authored assessment');
+      const recipes = outfitImageCoverage().combinations.filter(recipe => recipe.garmentIds.at(-1) === contract.pendingGarment.id);
+      expect(recipes).toHaveLength(103);
+      for (const recipe of recipes) {
+        expect(recipe.supportedByApp).toBe(true);
+        expect(recipe.images).toBeNull();
+        const base = photoTemplateFor(recipe);
+        expect(base.limits).toMatch(/retains|retained/);
+        expect(base.photo).not.toContain('carpenter-wide');
+      }
+      for (const topId of ['black-henley', 'white-tee', 'konoha-leaf-long-sleeve', 'black-oversized-hoodie']) {
+        expect(domain.validOutfit({ topId, bottomId: contract.pendingGarment.id })).toBe(false);
+      }
+    } finally {
+      vi.doUnmock('../src/onboarded-garments.generated');
+      vi.resetModules();
+    }
+  });
+});

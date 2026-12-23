@@ -19,6 +19,59 @@ const hoodieRequests = [...hoodieStyle.garmentIds, ...hoodieStyle.bottomIds].map
   JSON.parse(readFileSync(new URL(`../onboarding/requests/${id}/manifest.json`, import.meta.url), 'utf8')));
 const preHoodieInventory = inventory().filter(item =>
   ![...hoodieStyle.garmentIds, ...hoodieStyle.bottomIds].includes(item.id));
+const carpenter = JSON.parse(readFileSync(new URL('../src/carpenter-jeans-contract.json', import.meta.url), 'utf8'));
+const mandarin = JSON.parse(readFileSync(new URL('../src/mandarin-style.json', import.meta.url), 'utf8'));
+
+test('three independent mandarin requests bind their real construction and only installed untucked denim or pleated partners', () => {
+  for (const descriptor of mandarin.garments) {
+    const garment = { id: descriptor.id, name: 'Owned band-collar shirt', detail: 'Owned woven construction; measurements unknown.',
+      category: 'top', model: mandarin.model, neckline: mandarin.neckline, size: null,
+      color: descriptor.color, family: descriptor.family };
+    const current = inventory().filter(item => item.id !== garment.id && item.id !== carpenter.pendingGarment.id);
+    const expected = recipes(garment, current);
+    assert.equal(expected.length, 14);
+    assert(expected.every(recipe => recipe.key === recipe.garmentIds.join('--') && recipe.hem === 'untucked'
+      && recipe.garmentIds.length === 2 && recipe.template.startsWith(`mandarin-${descriptor.construction}-`)));
+    assert(!expected.some(recipe => recipe.garmentIds.at(-1).endsWith('-cargo-joggers')));
+    const expanded = recipes(garment, [...current, carpenter.pendingGarment]);
+    assert.equal(expanded.length, 15);
+    assert(expanded.some(recipe => recipe.key === `${garment.id}--${carpenter.pendingGarment.id}`));
+    const value = copy();
+    value.garment = garment;
+    value.product.path = `onboarding/requests/${garment.id}/product.png`;
+    value.compositions = Object.fromEntries(expected.map(recipe => [recipe.key, structuredClone(Object.values(manifest.compositions)[0])]));
+    assert.equal(validateManifest(value, current).length, 14);
+    for (const change of [{ id: 'invented-mandarin-shirt' }, { color: '#ffffff' }, { family: 'white' },
+      { texture: 'waffle' }, { neckline: 'crew' }, { category: 'outerwear' }, { size: 'L' }]) {
+      assert.throws(() => validateManifest({ ...value, garment: { ...garment, ...change } }, current), /Unsupported/);
+    }
+    value.compositions[`${garment.id}--black-cargos--tucked`] = Object.values(value.compositions)[0];
+    assert.throws(() => validateManifest(value, current), /Invalid exact composition/);
+  }
+});
+
+test('blue-grey carpenter admission closes the exact half-sleeve, crew-layer and sweatshirt scope', () => {
+  const current = inventory().filter(item => item.id !== carpenter.pendingGarment.id);
+  const expected = recipes(carpenter.pendingGarment, current);
+  assert.equal(expected.length, 115);
+  assert.equal(new Set(expected.map(recipe => recipe.key)).size, 115);
+  assert.equal(expected.filter(recipe => recipe.garmentIds.length === 3).length, 96);
+  assert.equal(expected.filter(recipe => recipe.template.startsWith('sweatshirt-')).length, 5);
+  assert(expected.every(recipe => !recipe.template.includes('carpenter-wide') && recipe.garmentIds.at(-1) === carpenter.pendingGarment.id));
+  assert(!expected.some(recipe => recipe.garmentIds.some(id => /henley|konoha|jacket|shacket/.test(id))));
+  for (const inner of carpenter.innerIds) for (const suffix of ['reference', 'charcoal']) {
+    assert(expected.some(recipe => recipe.key === `${inner}--${carpenter.pendingGarment.id}--${suffix}`));
+  }
+  const value = copy();
+  value.garment = carpenter.pendingGarment;
+  value.product.path = `onboarding/requests/${value.garment.id}/product.png`;
+  value.compositions = Object.fromEntries(expected.map(recipe => [recipe.key, structuredClone(Object.values(manifest.compositions)[0])]));
+  assert.equal(validateManifest(value, current).length, 115);
+  for (const change of [{ id: 'invented-carpenter-jeans' }, { color: '#0000ff' }, { family: 'blue' },
+    { texture: undefined }, { neckline: 'crew' }, { size: 'L' }, { category: 'top' }]) {
+    assert.throws(() => validateManifest({ ...value, garment: { ...value.garment, ...change } }, current), /Unsupported/);
+  }
+});
 
 test('owned inventory follows authored spreads and refreshes changed dependencies without exposing mutable cached records', () => {
   const temporary = mkdtempSync(new URL('../.local/inventory-regression-', import.meta.url));

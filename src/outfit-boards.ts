@@ -3,7 +3,7 @@ import { garmentImageName } from './garment-art';
 import { outfitImageCoverage } from './outfit-image-coverage';
 import { getGarment, outfitGarmentIds, outfitTuck, type Outfit } from './wardrobe';
 import { outfitCatalogue } from './outfit-catalogue';
-import { outfitQuickLook, renderOutfitTemplates } from './outfit-template';
+import { outfitQuickLook, outfitTemplateNote, renderOutfitTemplates } from './outfit-template';
 import { standaloneCosplayFor } from './standalone-cosplay';
 
 export type OutfitBoardRecipe = ReturnType<typeof outfitImageCoverage>['combinations'][number];
@@ -42,7 +42,7 @@ export class OutfitBoards {
       <p>${outfitCatalogue().length} combinations / ${this.recipes.length} styling variants / ${garments.garments} reusable garment images. Existing model editorials remain separate.</p>
       <p class="boards-limit">One garment board per combination. Open a card to see its existing AI editorial, or a reused style photograph recoloured inside garment masks. Each style has its own base; standalone hems use separate photographs. Colours, fabric and fit remain approximations. New AI images require a saved personal rating of 3/5 or higher; nothing generates automatically.</p></header>
       <div class="boards-filters"><label>Include a piece<select id="board-garment"><option value="">All owned pieces</option>${[...new Set(this.recipes.flatMap(recipe => recipe.garmentIds))].map(id => `<option value="${id}">${getGarment(id).name}</option>`).join('')}</select></label>
-      <label>Composition<select id="board-mode"><option value="">All compositions</option><option value="long">Full sleeves</option><option value="short">Half sleeves</option><option value="hoodie">Hoodies</option><option value="sweatshirt">Sweatshirts</option><option value="layered">Layered</option><option value="cosplay">Cosplay</option></select></label>
+      <label>Composition<select id="board-mode"><option value="">All compositions</option><option value="long">Full sleeves</option><option value="short">Half sleeves</option><option value="hoodie">Hoodies</option><option value="sweatshirt">Sweatshirts</option><option value="mandarin">Mandarin Collar Full Sleeve Shirts</option><option value="layered">Layered</option><option value="cosplay">Cosplay</option></select></label>
       <label>Hem<select id="board-hem"><option value="">All styling</option><option value="tucked">Tucked</option><option value="untucked">Untucked</option><option value="layered">Layered convention</option></select></label>
       <label>Model editorial<select id="board-editorial"><option value="">All boards</option><option value="available">With a model editorial</option><option value="missing">Board only</option></select></label></div>
       <p id="boards-count" role="status"></p><div id="board-grid" role="region" aria-label="Complete outfit board gallery" tabindex="0"></div>
@@ -123,7 +123,7 @@ export class OutfitBoards {
     select.innerHTML = variants.map(recipe => `<option value="${recipe.key}">${recipe.hem ?? 'Layered convention'}</option>`).join('');
     select.value = this.selected.key;
     this.root.querySelector('#board-title')!.textContent = `${this.selected.name ? `${this.selected.name} / ` : ''}${this.selected.garments.map(garment => garment.name).join(' + ')}`;
-    this.root.querySelector('#board-detail')!.innerHTML = `<div class="combination-visuals">${outfitQuickLook(this.selected)}<div>${outfitBoard(this.selected, this.photoFor)}</div></div>`;
+    this.root.querySelector('#board-detail')!.innerHTML = `<div class="combination-visuals">${outfitQuickLook(this.selected)}<div>${outfitBoard(this.selected, this.photoFor)}</div></div>${outfitTemplateNote(this.selected)}`;
     this.root.querySelector('#board-preview-label')!.textContent = this.selected.images
       ? 'MODEL EDITORIAL + GARMENT REFERENCES / NOT A TRY-ON'
       : 'RECOLOURED STYLE PHOTO + GARMENT REFERENCES / NOT A TRY-ON';

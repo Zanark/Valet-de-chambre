@@ -1,7 +1,7 @@
 {
-  "renderedAt": "2026-12-23T03:57:23.167Z",
+  "renderedAt": "2026-12-23T15:30:37.047Z",
   "browser": "Installed Microsoft Edge 159.0.4402.78; disposable context",
-  "method": "Local HTML/CSS editorial pages containing fresh production UI captures; Pillow WebP encoding; no image-generation calls",
+  "method": "Local HTML/CSS pages reusing dated earlier UI captures and four existing showcase subjects; exact owner-selected original Ben v4 replaces Omnitrix subject, no composite/recolour or image generation. Current qualified source census is text, not a claim that historical captures show69 garments. Pillow WebP encoding.",
   "source": "docs/readme/magazine.html",
   "inputs": {
     "docs/assets/readme/screens/20261223/boards.webp": {
@@ -16,10 +16,6 @@
       "bytes": 39064,
       "sha256": "855613c14971d4e83749401029e5e5f0dbf88ba70dd6696bf18f6f1f72159dfb"
     },
-    "docs/assets/readme/screens/20261223/omnitrix.webp": {
-      "bytes": 133826,
-      "sha256": "52d5a5b1910ce2c2db2064b35b83145b5d36bc483ac8f167e633d29bb008de5b"
-    },
     "docs/assets/readme/screens/20261223/shackets.webp": {
       "bytes": 191138,
       "sha256": "39803621c64862fff00ebe6a42ec26218d9d6df5c58bc008dc5c962c02c3842a"
@@ -29,12 +25,16 @@
       "sha256": "ce547ac397f9c3ce95058308e2a50f974a7e932a4f0af2986560969ff8c2cd34"
     },
     "docs/readme/magazine.html": {
-      "bytes": 9115,
-      "sha256": "fa32df917c868140fc66340d4673e69a471262af16216f673d7944def2f408c8"
+      "bytes": 9181,
+      "sha256": "998b7982100a15b15fd2540145542d55cd6521281eb0028f889857ea061929d7"
     },
     "public/editorial/styles/skater-flip-cargo-v2.webp": {
       "bytes": 281394,
       "sha256": "19b2773436e3456a976876a99b02a455124550099673fff8d60f183352b14270"
+    },
+    "public/editorial/templates/cosplay/ben-10-alien-force-native-big-chill-v4.webp": {
+      "bytes": 1775474,
+      "sha256": "a4c90f0f7b4cbe8b94700d54f0cbef6860a4d93c020bd1f34edfc6c2d1defcfc"
     },
     "public/fonts/bodoni-moda-italic.woff2": {
       "bytes": 16376,
@@ -47,44 +47,44 @@
   },
   "outputs": [
     {
-      "path": "docs/assets/readme/20261223-01-webline.webp",
+      "path": "docs/assets/readme/20261223-konoha-01-webline.webp",
       "width": 900,
       "height": 1350,
       "background": "rgb(24, 32, 30)",
-      "bytes": 97968,
-      "sha256": "020f48f90e21de86a6b79ed2c3a1b1410f6be8a6cecb589b5daaed2e2ea7341f"
+      "bytes": 100602,
+      "sha256": "cfb27d0cf73d619230a077805781e835a442ed95d66d637db17bffecca403628"
     },
     {
-      "path": "docs/assets/readme/20261223-02-omnitrix.webp",
+      "path": "docs/assets/readme/20261223-konoha-02-omnitrix.webp",
       "width": 900,
       "height": 1350,
       "background": "rgb(27, 34, 33)",
-      "bytes": 119104,
-      "sha256": "8dedce9e73b0267492585314b73a6b9d589e598c4c17c64558e59477ae1446cd"
+      "bytes": 153526,
+      "sha256": "3b5cc0b4479eb0fad8e3efad4af9a7a57902bc4eee332de0afd87668b2e87e46"
     },
     {
-      "path": "docs/assets/readme/20261223-03-shackets.webp",
+      "path": "docs/assets/readme/20261223-konoha-03-shackets.webp",
       "width": 900,
       "height": 1350,
       "background": "rgb(32, 43, 44)",
-      "bytes": 141648,
-      "sha256": "0919b944442ece8923000b9797e11ee678ad09e69ea3ca0d998fbac5f64e28db"
+      "bytes": 141378,
+      "sha256": "bec517045a4a7a6263cfdbbb4d2787083fffc5dfc72a703e08a4820c68b5f7ee"
     },
     {
-      "path": "docs/assets/readme/20261223-04-hoodies.webp",
+      "path": "docs/assets/readme/20261223-konoha-04-hoodies.webp",
       "width": 900,
       "height": 1350,
       "background": "rgb(27, 34, 33)",
-      "bytes": 107740,
-      "sha256": "8611c9328b01a0499cd1e9d31455fe03575a0f525ff88d7fc477a4315e689e2f"
+      "bytes": 108464,
+      "sha256": "5b2532663b229b7a7bac6087f82a792b84698ac756e1eff88dccc2dc7125fd92"
     },
     {
-      "path": "docs/assets/readme/20261223-05-skater.webp",
+      "path": "docs/assets/readme/20261223-konoha-05-skater.webp",
       "width": 900,
       "height": 1350,
       "background": "rgb(27, 34, 33)",
-      "bytes": 135928,
-      "sha256": "0d06658ac8c2b0bde38de8da1e87e91afa0d0e00df0754a780e5de865086595f"
+      "bytes": 136806,
+      "sha256": "9bced74efa46993ce16c847d5639589fd276385c05bba485356aee839204cc6f"
     }
   ]
 }

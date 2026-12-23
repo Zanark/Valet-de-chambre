@@ -111,7 +111,8 @@ export function rateOutfit(state: LifeState, outfit: Outfit, rating?: number): v
 
 const pickIdentity = (look: Outfit): string => [...outfitGarmentIds(look), outfitTuck(look) ?? 'layered'].join('--');
 const ownedPickSupported = (look: Outfit) => !outfitUsesReference(look)
-  && (hasOutfitArtwork(look) || (getGarment(look.bottomId).model === 'carpenter-jeans' && validOutfit(look)));
+  && (hasOutfitArtwork(look) || ((getGarment(look.bottomId).model === 'carpenter-jeans'
+    || getGarment(look.topId).model === 'mandarin-shirt') && validOutfit(look)));
 const ownedPickAliases = new Map(outfitCombinations().filter(ownedPickSupported)
   .map(look => [outfitKey(look), pickIdentity(look)]));
 const ownedPicks = [...new Map(outfitCombinations().filter(ownedPickSupported)
@@ -269,8 +270,11 @@ export function assessPurchase(category: 'top' | 'bottom', color: string, model:
     duplicates,
     partners: wardrobe.filter(g => {
       if (!((category === 'top' && g.category === 'bottom') || (category === 'bottom' && g.category === 'top'))) return false;
-      if (category === 'bottom' && model === 'carpenter-jeans') return g.model === 'short-sleeve';
-      if (category === 'top' && g.model === 'carpenter-jeans') return model === 'short-sleeve';
+      if (category === 'top' && model === 'mandarin-shirt') return ['jeans', 'carpenter-jeans', 'pleated-jogger'].includes(g.model)
+        || g.model === 'cargo' && g.texture === 'denim';
+      if (category === 'bottom' && g.model === 'mandarin-shirt') return ['jeans', 'carpenter-jeans', 'pleated-jogger'].includes(model);
+      if (category === 'bottom' && model === 'carpenter-jeans') return g.model === 'short-sleeve' || g.model === 'sweatshirt';
+      if (category === 'top' && g.model === 'carpenter-jeans') return model === 'short-sleeve' || model === 'sweatshirt';
       if (category === 'top' && model === 'sweatshirt') return g.model === 'cargo-jogger' || g.model === 'pleated-jogger' || g.model === 'cargo' && g.texture === 'denim';
       if (category === 'bottom' && g.model === 'sweatshirt') return model === 'cargo-jogger' || model === 'pleated-jogger';
       const hoodie = category === 'top' ? model === 'hoodie' : g.model === 'hoodie';

@@ -1,6 +1,6 @@
 import { outfitBoard, outfitBoardRecipes, type OutfitBoardRecipe } from './outfit-boards';
 import { outfitCatalogue } from './outfit-catalogue';
-import { outfitQuickLook, renderOutfitTemplates } from './outfit-template';
+import { outfitQuickLook, outfitTemplateNote, renderOutfitTemplates } from './outfit-template';
 import { standaloneCosplayFor } from './standalone-cosplay';
 
 type Side = 'left' | 'right';
@@ -17,8 +17,8 @@ export class OutfitComparison {
       right: this.recipes.find(recipe => recipe.images && recipe.garmentIds.join('--') !== left.garmentIds.join('--'))!,
     };
     const combinations = outfitCatalogue().map(group => group.variants.find(recipe => recipe.images) ?? group.variants[0]);
-    const options = (['long', 'short', 'hoodie', 'sweatshirt', 'layered', 'cosplay'] as const).map(mode =>
-      `<optgroup label="${mode === 'long' ? 'Full sleeves' : mode === 'short' ? 'Half sleeves' : mode === 'hoodie' ? 'Hoodies' : mode === 'sweatshirt' ? 'Sweatshirts' : mode === 'cosplay' ? 'Cosplay' : 'Layered'}">${combinations.filter(recipe => mode === 'cosplay' ? Boolean(recipe.cosplayId) : recipe.mode === mode && !recipe.cosplayId).map(recipe =>
+    const options = (['long', 'short', 'hoodie', 'sweatshirt', 'mandarin', 'layered', 'cosplay'] as const).map(mode =>
+      `<optgroup label="${mode === 'long' ? 'Full sleeves' : mode === 'short' ? 'Half sleeves' : mode === 'hoodie' ? 'Hoodies' : mode === 'sweatshirt' ? 'Sweatshirts' : mode === 'mandarin' ? 'Mandarin Collar Full Sleeve Shirts' : mode === 'cosplay' ? 'Cosplay' : 'Layered'}">${combinations.filter(recipe => mode === 'cosplay' ? Boolean(recipe.cosplayId) : recipe.mode === mode && !recipe.cosplayId).map(recipe =>
         `<option value="${recipe.key}">${recipe.name ? `${recipe.name} / ` : ''}${recipe.garments.map(garment => garment.name).join(' + ')} / ${recipe.hem ?? 'layered'}</option>`).join('')}</optgroup>`).join('');
     root.innerHTML = `<header class="compare-heading"><div><p class="eyebrow">TWO OUTFITS. ONE VIEW.</p><h2 id="compare-title">Make the <em>comparison.</em></h2></div>
       <div class="compare-toolbar"><label>Display<select id="compare-display"><option value="preview">Model photos and colour previews</option><option value="editorial">Model editorial when available</option><option value="board">Garment boards</option></select></label><button id="compare-swap" class="secondary-button">Swap sides</button></div>
@@ -90,7 +90,7 @@ export class OutfitComparison {
     const standalone = standaloneCosplayFor(recipe.garmentIds[0]);
     this.root.querySelector<HTMLElement>(`#compare-${side}-copy`)!.innerHTML = `<p class="compare-kind">${editorial ? 'Model editorial / approximate fit' : model ? recipe.cosplayId === 'naruto' || recipe.cosplayId === 'ben-10-alien-force' ? 'Unchanged shared photograph / approximate construction and fit' : 'Recoloured model preview / approximate fabric and fit' : recipe.images ? 'Photographic garment board' : 'Garment board / model editorial not created'}</p>
       <h4>${recipe.name ? `${recipe.name} / ` : ''}${recipe.garments.map(garment => garment.name).join(' + ')}</h4>
-      <p>${recipe.hem === null ? 'Inner tucked / outer untucked' : recipe.hem === 'tucked' ? 'Tucked styling' : 'Untucked styling'}</p>${standalone ? `<p>${standalone.note}</p>` : ''}`;
+      <p>${recipe.hem === null ? 'Inner tucked / outer untucked' : recipe.hem === 'tucked' ? 'Tucked styling' : 'Untucked styling'}</p>${model ? outfitTemplateNote(recipe) : ''}${standalone ? `<p>${standalone.note}</p>` : ''}`;
     renderOutfitTemplates(result);
   }
 }

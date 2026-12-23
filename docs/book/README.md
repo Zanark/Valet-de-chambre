@@ -2,9 +2,79 @@
 
 **A small engineering book about a photographic wardrobe on a static foundation.**
 
+New private reviewed edition: **198 pages/185 bookmarks**, directory
+`C:\devdesk\homedesk\Valet-de-chambre\.local\book-editions\v6-konoha-alien-force-2`.
+Its PDF/offline reader, exact hashes, native/actual visual scope and remaining
+source-download/accessibility limits are in the
+[Konoha / Alien Force review](REVIEW-20261223-KONOHA-ALIEN.md).
+The frozen narrative ends at S205; later hosted failures/test corrections
+remain living history rather than causing repeated huge renders.
+
+Current S205 records actual canonical garment-integration GREEN
+(build174units/environment1/garment12/tools1), exact frozen input and
+published source `a3cdb02`. Hosted full-suite/deployment/public verification
+are separate; new private book/journal and five-subject README production
+are now authorized. Qualified source census69garments/2604groups/2930variants/
+2537supported/3003keys preserves distinct identities. Previous cutoffs below
+remain dated history, not current gate blockers.
+
+Latest S204 supersedes the board blocker with90s/2604-board success under
+unchanged120s after once-per-refresh DOM reads.25 life/insights cases pass
+without private caching. Late export deadlines still block the complete
+gate; warm diagnostics are not causation. Process-local768MiB/domain1
+complete rerun has no result yet; defaults/coverage/timeouts unchanged,
+heavy renders held.
+
+Latest S203 records build174units/environment/eight browser passes including
+both garment journeys, narrow fixture/identifier corrections and the
+remaining unchanged120s full-board decode failure. Canonical gate incomplete,
+root unpromoted/unpublished, renders held and original owner-selected v4 active.
+
+Latest S202 preserves the duplicate-worker-flag launch rejection before
+tests, portable wrapper/four selectors/default2/domain-only environment/
+12 guards and fresh serial gate running. README preserves five subjects;
+latest accepted Ben may update Omnitrix without generation, only after
+successful gate. Earlier per-source cutoffs below remain historical.
+
+Latest S201 records the174-unit attempt's two unchanged-deadline timeouts,
+bounded optional one-worker canonical run with default2/all stages and
+coverage retained, public-export cache invalidation/defensive clones/fresh
+private state, seven focused passes and retained build failure. Four-call
+timings are shared-host observations, not general throughput. Full canonical
+one-worker gate is next; no heavy renders or release claim.
+
+Living source now includes **115 Konoha Leaf tee** and **116 Ben10 Alien Force
+jacket** through S200: owner chooses original generated Ben v4, not local
+composite; earlier mask0 proof superseded, approval image-variant-only.
+Canonical first14 failures then172/173 are not success; repairs retain all84
+point tuples/statuses and old ten curated entries, final rerun next.
+Script frozen/heavy renders wait gate success. Earlier cutoffs follow.
+
+Living source previously tracked **115 Konoha Leaf tee** and **116 Ben10 Alien Force
+jacket** as joined, audited source under implementation, not released inventory.
+S198 separates69 garments/2604 groups/2930 variants/2537 supported/3003
+source keys and exact84+2 joins from canonical qualification still next.
+Historical product/template/revision identities remain unchanged; parent
+combined tsc passes/Ben source-hash blocker fixed.84 judgments remain with
+the fashion worker at that audit cutoff. S199 then records all84 rows
+received43 recommended/41 held/metadata-only and canonical gate starting,
+not passed. Registration bytes are frozen; heavy new renders wait for the
+actual parent local result.
+The earlier implementation cutoffs below retain their limits. Chapter5
+and S186-S193 distinguish the published `8b59eed` documentation baseline,
+closed legal recipes and the jacket's item-specific one-photo authority.
+Product/model assets, exact assessments, qualification and publication await
+final same-task receipts. Konoha's implementation handoff has84 variants and
+fourteen selected passing guards, but its explicit completeness test still
+fails the empty84-row authored ledger; the browser is discovered/not run.
+Ben's all-green skeletal v3 is asset-reviewed, not app-qualified. Frozen book
+`v5-pintuck-correction-2` and journal `v161-pintuck-correction-2` are unchanged;
+new editions wait for that final milestone and fresh native/visual review.
+
 Final living S185 records qualifiedf20d363/Website51329101333 complete275-ID/
-deploy/public/1041-image/zero-copy-custody success. Workstream114 DONE; upcoming
-docs-only publication remains uncommitted and is not another qualified app
+deploy/public/1041-image/zero-copy-custody success. Workstream114 DONE; its
+sixteen-file docs-only closeout is now committed in `8b59eed`, contained by
+local `origin/main`, and is not another qualified app
 source. Frozen186-page book/461-page181-scene journal keep original hashes/
 cutoffs; no rerender. Earlier pending paragraphs below retain their cutoffs.
 

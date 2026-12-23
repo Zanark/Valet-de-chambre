@@ -43,7 +43,8 @@ for (const garment of carpenterJeansProducts) {
       const preview = page.locator('#look-photo [data-template-key]');
       await expect(preview).toHaveAttribute('data-template-family', `carpenter-${garment.construction}-${route.base}`);
       await expect(preview).toHaveAttribute('data-template-ready', 'true');
-      await expect(preview.locator('.template-construction-note')).toBeVisible();
+      await expect(preview.locator('.template-construction-note')).toHaveCount(0);
+      await expect(page.locator('#look-preview-context .template-construction-note')).toBeVisible();
       await expect(page.locator('#selected-look [data-selected-piece]')).toHaveCount(route.hem === 'layered' ? 3 : 2);
       const audit = await preview.evaluate(async element => {
         const canvas = element.querySelector('canvas')!;

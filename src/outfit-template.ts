@@ -10,6 +10,8 @@ import { cosplayLookFor } from './cosplay-data';
 import { standaloneCosplayFor } from './standalone-cosplay';
 import { cosplayHems } from './cosplay-hems';
 import { konohaLeafId } from './konoha-leaf-data';
+import carpenterContract from './carpenter-jeans-contract.json' with { type: 'json' };
+import mandarinStyle from './mandarin-style.json' with { type: 'json' };
 
 type PhotoBase = { family: string; photo: string; sha256: string; masks: { top?: string; outer?: string; bottom?: string }; colourScale?: number; fixedPhotograph?: boolean; smoothHenleyTopMask?: string; limits: string;
   constructionRepair?: { historicalPhoto: string; mask: string; maskSHA256: string; hiddenDrawcordMask: string; hiddenDrawcordMaskSHA256: string; generatedMasterPNG_SHA256: string };
@@ -24,6 +26,19 @@ const srgb = (value: number): number => Math.round(255 * (value <= .0031308 ? 12
 export function photoTemplateFor(recipe: OutfitVariant): PhotoBase {
   const top = getGarment(recipe.garmentIds[0]);
   const bottom = getGarment(recipe.garmentIds[recipe.garmentIds.length - 1]);
+  if (top.model === 'mandarin-shirt') {
+    const descriptor = mandarinStyle.garments.find(garment => garment.id === top.id);
+    if (!descriptor || !recipe.outfit || !validOutfit(recipe.outfit) || recipe.hem !== 'untucked'
+      || recipe.garmentIds.length !== 2 || outfitGarmentIds(recipe.outfit).join('--') !== recipe.garmentIds.join('--')) {
+      throw new Error('Mandarin previews require an installed standalone untucked shirt and supported owned trousers.');
+    }
+    const key = `mandarin-${descriptor.construction}-${bottom.model === 'pleated-jogger' ? 'pleated' : 'jeans'}`;
+    const base = templates[key];
+    if (!base || base.fixedPhotograph || !base.masks.top || !base.masks.bottom || base.masks.outer) {
+      throw new Error(`No qualified band-collar photographic base and actual garment masks: ${key}.`);
+    }
+    return { ...base, limits: `${base.limits} ${mandarinStyle.limits}${bottom.model !== 'pleated-jogger' ? ` ${mandarinStyle.denimTemplateLimits}` : ''}` };
+  }
   if (top.id === konohaLeafId) {
     if (!recipe.outfit || !validOutfit(recipe.outfit)
       || outfitGarmentIds(recipe.outfit).join('--') !== recipe.garmentIds.join('--')
@@ -43,15 +58,23 @@ export function photoTemplateFor(recipe: OutfitVariant): PhotoBase {
     return { ...base, limits: `${base.limits} Konoha Leaf cream/off-white front, beige/taupe panels, forest-green sleeves and embroidered emblem are retained without top recolouring. Reused photographic cut, texture, curved seams, pockets, volume and personal fit remain approximate; not a worn-fit photograph.` };
   }
   if (bottom.model === 'carpenter-jeans') {
+    if (!recipe.outfit || !validOutfit(recipe.outfit)) throw new Error('Carpenter previews require a legal installed composition.');
+    if (top.model === 'sweatshirt') {
+      const routes: Record<string, string> = carpenterContract.sweatshirtTemplateRoutes;
+      const base = recipe.hem === 'untucked' && recipe.garmentIds.length === 2 ? templates[routes[top.id]] : undefined;
+      if (!base) throw new Error('No registered photographic sweatshirt/carpenter route.');
+      return { ...base, limits: `${base.limits} ${carpenterContract.sweatshirtTemplateLimits}` };
+    }
     const layered = recipe.garmentIds.length === 3;
     if (top.neckline === 'henley' || (layered ? top.model !== 'long-sleeve'
       || getGarment(recipe.garmentIds[1]).model !== 'short-sleeve' : top.model !== 'short-sleeve')) {
       throw new Error('Carpenter previews require oversized half sleeves or crew-inner skater layering.');
     }
-    const construction = bottom.id === 'reddish-brown-carpenter-jeans' ? 'regular' : 'wide';
+    const constructions: Record<string, keyof typeof carpenterContract.constructionLimits> = carpenterContract.bottomConstructions as Record<string, keyof typeof carpenterContract.constructionLimits>;
+    const construction = constructions[bottom.id];
     const base = templates[`carpenter-${construction}-${layered ? 'skater' : `half-${recipe.hem}`}`];
     if (!base) throw new Error('No registered photographic carpenter construction base.');
-    return base;
+    return { ...base, limits: `${base.limits} ${carpenterContract.constructionLimits[construction]}` };
   }
   if (bottom.model === 'pleated-jogger') {
     const outer = recipe.garmentIds.length === 3 ? getGarment(recipe.garmentIds[1]) : undefined;
@@ -130,13 +153,23 @@ export function outfitTemplate(recipe: OutfitVariant): string {
   return `<span class="outfit-template" data-template-key="${recipe.key}" data-template-family="${base.family}" data-template-photo="${base.photo}">
     <canvas width="${width}" height="${height}" role="img" aria-label="${base.fixedPhotograph ? 'Unchanged shared photograph' : 'Recoloured photographic template'}: ${recipe.garments.map(garment => garment.name).join(' + ')}. Reused fictional model, approximate colours and base fabric, not exact fit." aria-description="${base.limits.replace(/&/g, '&amp;').replace(/"/g, '&quot;')}">Photographic outfit preview.</canvas>
     <span class="template-error" role="status" hidden>Photographic preview unavailable. The garment photographs and names remain available.</span>
-    ${recipe.garmentIds[0] === konohaLeafId
+  </span>`;
+}
+
+export function outfitTemplateNote(recipe: OutfitVariant): string {
+  if (recipe.images) return '';
+  const notes = `${recipe.garmentIds[0] === konohaLeafId
       ? '<span class="template-construction-note">Konoha Leaf multicolour panels and emblem retained without top recolouring. Reused photographic cut, texture, seams, pockets and fit approximate; not a worn-fit photograph.</span>' : ''}
-    ${getGarment(recipe.garmentIds[recipe.garmentIds.length - 1]).model === 'carpenter-jeans'
-      ? '<span class="template-construction-note">Reused carpenter photograph: selected shirt texture, exact pockets, seams and volume remain approximate. Distinct regular brown / wide olive bases; not exact fit.</span>' : ''}
+    ${getGarment(recipe.garmentIds[0]).model === 'mandarin-shirt'
+      ? `<span class="template-construction-note">${mandarinStyle.limits} ${getGarment(recipe.garmentIds[recipe.garmentIds.length - 1]).model === 'pleated-jogger' ? '' : mandarinStyle.denimTemplateLimits}</span>` : ''}
+    ${getGarment(recipe.garmentIds[0]).model !== 'mandarin-shirt' && getGarment(recipe.garmentIds[recipe.garmentIds.length - 1]).model === 'carpenter-jeans'
+      ? `<span class="template-construction-note">${getGarment(recipe.garmentIds[0]).model === 'sweatshirt'
+        ? carpenterContract.sweatshirtTemplateLimits
+        : 'Reused carpenter photograph: historical regular base retains photographed brown geometry for relaxed brown / blue-grey; wide base retains olive geometry. Selected shirt texture, exact pockets, seams and volume remain approximate; not exact fit.'}</span>` : ''}
     ${getGarment(recipe.garmentIds[recipe.garmentIds.length - 1]).model === 'pleated-jogger'
       ? `<span class="template-construction-note">Sewn pintucks form trouser-like front folds; waist cord tucked inside. Reused photographic construction: fold depth, selected texture, pockets, volume and dyes approximate.${recipe.garmentIds.includes('grey-pleated-joggers') ? ' Grey has no supplied photograph.' : ''}</span>` : ''}
-  </span>`;
+  `;
+  return notes.trim() || '<span class="template-construction-note">Shared fictional model photograph; colours, base fabric, construction and fit remain approximate. Not a worn-fit photograph or your likeness.</span>';
 }
 
 async function pixels(path: string, width: number, height: number): Promise<ImageData> {

@@ -1,0 +1,19 @@
+# Host the local monitor and repair public outfit previews
+
+Status: IN_PROGRESS
+Milestone: Live local monitor responds; merged screenshot repair passes build, domain and two exact Edge regressions
+Dependencies: Existing registered photographic quick looks, exact-editorial priority, visible image failures
+Purpose: Let the owner monitor ongoing additions and fix the public screenshot's missing main image and intrusive construction-note footer.
+Tasks:
+- [x] Start a separate loopback Vite live-preview process without replacing protected dist or restarting another process.
+- [x] Verify HTTP200, application title/module and listening ownership; open the local monitor.
+- [x] Launch one new independent Agency implementation task for both circled screenshot symptoms.
+- [x] Integrate and verify the repair against working Styles templates and truly existing failed editorials.
+- [ ] Publish and independently verify the public fix.
+Acceptance criteria: Unpictured supported outfits use real registered quick looks; existing exact editorials remain first and their actual failures remain visible. No intrusive text across photographs; honest approximation context remains outside the image and in accessible/export metadata. Full faces/shoes and private records are preserved.
+Completion evidence: http://127.0.0.1:5183/Valet-de-chambre/ returns200; agent-owned detached monitor remains running and serves the merged fix. Isolated production build and typecheck pass; all174 domain cases pass at unchanged timeouts, including four new preview regressions. Exactly two root Edge cases pass in20.2s: Konoha Styles/main consistency with notes outside images, and a real editorial failure staying visible without substitution. Hosted/public delivery remains pending.
+Completion log:
+- 2026-12-24 - Promoted15 hash-bound repair files, integrated the independent Mandarin Actions browser fixture, and included all new construction/preview tests in npm test. Root focused18/18 and complete174/174 domain passes are separate from the worker's earlier timeout/rerun. No historical failure or human acceptance is relabelled.
+- 2026-12-24 - Owner supplied public Konoha Leaf/olive-cargo screenshot and explicitly requested a new parallel task. Local development is live preview, not a claim that pending Action garments are already installed or publicly deployed.
+
+GitHub issue: https://github.com/Zanark/Valet-de-chambre/issues/121

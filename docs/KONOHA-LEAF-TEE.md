@@ -1,5 +1,57 @@
 # Konoha Leaf: one owned tee, not a costume-wide permission
 
+## Later hosted boundary and reviewed documentation
+
+The parent reports first hosted run51368400856 has the same missed
+pleated-board expectation on shards4/5:188 expected versus194 actual,
+because Konoha adds six groups per bottom. Build/five other completed shards
+pass at that checkpoint; shard8 is still active, not inferred green.
+Both exact beige/navy failures then pass locally27.3s/25.1s. Only the
+one-line test correction is published as924c3c7eb17965516d7f725ad91161627efa8cf6;
+application code remainsa3cdb02. Follow-up hosted/public outcome is pending.
+
+New private editions have separate actual reviews:
+[198-page book](book/REVIEW-20261223-KONOHA-ALIEN.md),
+[509-page/205-scene journal](journal/REVIEW-20261223-KONOHA-ALIEN.md),
+and [five-subject README](readme/REVIEW-20261223-KONOHA.md).
+Frozen narrative cutoffs remain before this hosted failure; living history
+preserves it. No issue closure or owner appearance acceptance is inferred.
+
+## Qualified local integration and published source; deployment separate
+
+The **2026-12-23T20:55:58.394+05:30 parent handoff** supplies the actual
+canonical receipt, independently read. It finishes at
+`2026-12-23T15:23:10.139Z`, status `local-integration-passed`, input SHA256
+`d9a00f45d1f24ceef63b268dce873446fe6565de1549fc128f257b663bbc3939`.
+Build,174 units, environment1, garment12 and tools1 pass. Actual three
+browser reports contain14 expected passes in total, zero skipped/
+unexpected/flaky cases and no errors. Domain workers1/Edge/Node26.15.1
+are recorded; this is the canonical **garment-integration** scope, not a
+claim that the hosted full suite or deployed site already passed.
+The receipt explicitly keeps `fullSuitePassed` and delivery/public-site
+fields false at its local cutoff.
+
+The final board check verifies all2604 cards and each DOM image load,
+exact piece, dimension and URL, decoding each shared raster once rather
+than thousands of duplicate decodes. The120s deadline and assertions stay
+intact per parent. The earlier90s targeted pass was host-sensitive in the
+combined lane; preserve that distinction and all failed attempts above.
+
+The parent reports promotion of62 intended files/12,763,373bytes with no
+active5173/5180/4173 runtime and root `dist` untouched. Git HEAD independently
+identifies source `a3cdb02059cefb3f71116f366e3dd98efbd53c7f` (70 files);
+the parent reports atomic main/approved-branch push. Pages/deployment/public
+verification remain separate. The qualified census is69 garments,
+2604 groups,2930 variants,2537 supported variants and3003 source keys;
+these sets are not synonyms.
+
+New private documentation editions and five versioned README subjects are
+now authorized. README reuses the earlier dated UI captures honestly and
+the exact selected Ben v4 for Omnitrix; no new generation/capture is claimed.
+The204-scene predecessor is privately preserved before the new green scene.
+Issues remain open pending actual delivery; render/QA receipts and hosted
+verification are distinct from source publication or image-variant approval.
+
 ## Board decode passes; export deadlines still block complete success
 
 The **2026-12-23T20:39:32.468+05:30 parent handoff** identifies the board

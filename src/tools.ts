@@ -3,7 +3,7 @@ import { scoreBadge } from './fashion-score';
 import { personalRatingBadge } from './personal-ratings';
 import { initialLife, outfitKey, pickForToday, rateCombination, rateOutfit, recordTodayPick, today, todayPickCandidates, validateLife, type LifeState } from './life';
 import { combinationRating, effectiveRatings, garmentCombinationKey, outfitCatalogue } from './outfit-catalogue';
-import { outfitQuickLook, renderOutfitTemplates } from './outfit-template';
+import { outfitQuickLook, outfitTemplateNote, renderOutfitTemplates } from './outfit-template';
 import { downloadJson, preparePhoto, readLife, verifyBackupPhotos, writeLife } from './private-store';
 import { captureFormDrafts } from './preferences-export';
 import { colourContexts, colourGuideView, type ColourContext } from './colour-guide';
@@ -249,7 +249,7 @@ export class WardrobeTools {
         const legacy = group.variants.flatMap(variant => variant.privateOutfitKeys).filter(key => this.state.ratings[key] !== undefined);
         return `<article class="tool-card combination-card" data-combination="${group.key}">
           <p class="eyebrow">${unread ? 'RATING UNAVAILABLE' : value === undefined ? 'NOT YET RATED' : `YOUR RATING / ${value} OF 5`}</p>
-          ${outfitQuickLook(recipe)}
+          ${outfitQuickLook(recipe)}${outfitTemplateNote(recipe)}
           ${outfitBoard(recipe, id => this.photoFor(id))}
           <h4>${recipe.garments.map(g => escape(g.name)).join(' + ')}</h4>
           ${group.variants.length > 1 ? `<label>Styling variant<select id="combination-hem-${group.key}" data-combination-hem="${group.key}" aria-label="Styling variant for ${escape(group.key)}">${group.variants.map(variant => `<option value="${variant.key}"${variant.key === recipe.key ? ' selected' : ''}>${variant.hem}</option>`).join('')}</select></label>` : ''}
@@ -264,7 +264,7 @@ export class WardrobeTools {
   }
   private look(look: Outfit): string {
     const recipe = boardForOutfit(look);
-    return `${recipe ? `${outfitQuickLook(recipe)}${outfitBoard(recipe, id => this.photoFor(id))}` : '<p class="tool-callout">This historical reference has no owned-garment board. Choose an owned look from For you.</p>'}
+    return `${recipe ? `${outfitQuickLook(recipe)}${outfitTemplateNote(recipe)}${outfitBoard(recipe, id => this.photoFor(id))}` : '<p class="tool-callout">This historical reference has no owned-garment board. Choose an owned look from For you.</p>'}
       <div class="score-pair">${scoreBadge(look)}${personalRatingBadge(look, this.ratingFor(look))}</div>`;
   }
   private cards(entries: readonly WardrobeInsight[], captions: ReadonlyMap<string, string> = new Map()): string {

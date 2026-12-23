@@ -9,6 +9,346 @@ or mistaking a green local build for a public website.
 
 ## One artifact, independent browser runners
 
+### A parallel request does not widen a recipe
+
+Two new requests expose a boundary before the release gate even begins.
+The Konoha Leaf tee has a cream/beige body, forest sleeves/collar/cuffs and
+fixed embroidered leaf. The Alien Force jacket has its own asymmetric white
+markings and a closed standalone costume contract. They can be prepared
+in parallel, but their legal recipes and production authority must not be
+merged into one permissive garment cross-product. At this checkpoint both
+are requests under isolated implementation, not qualified inventory. [S187, S188]
+
+**Worked example:** consider the new tee beneath the new jacket. Ordinary
+real-world layering is insufficient evidence of an allowed application recipe.
+Konoha may sit beneath compatible genuine owned shackets/jackets, but that
+general permission does not override the Alien Force owner's explicit
+standalone/no-inner restriction. Reject this proposed pair before counting
+coverage or authoring a score. A board renderer can display an arrangement
+without making the arrangement a legal selection.
+
+The Alien Force request independently fixes ONLY Dark Blue Cargo jeans and
+Black Cargo Jeans; the worker must resolve those names to existing owned IDs.
+Its explicit one-photograph authority allows both selections to share unchanged
+model pixels, not private identities. Selecting the second bottom must still
+change the actual ordered garment identity, rating/board/export keys and
+retained-geometry disclosure. A recolour, extra hem or inner would enlarge
+the owner's exception rather than complete it. [S188]
+
+The later worker reports resolve those two IDs as `indigo-cargo-jeans` and
+`black-cargos`, with new garment `ben-10-alien-force-jacket`. Separately, the
+Konoha worker derives twelve bottoms times two standalone hems plus five open
+shackets:84 exact variants within72 ordered garment groups. This arithmetic
+is a useful coverage plan, not proof that84 judgments, products or routes
+already pass. Keep the candidate plan attributed until the actual final
+source/assessment/asset/test receipt joins it. [S189]
+
+**Changed-condition retry:** a newly supplied personal rating reaches3/5 for a
+Konoha recipe. That does not inherit the jacket's one-photo exception or start
+automatic image generation. The ordinary durable exact-rating plus separate
+production-authority gate still applies. Conversely, an unrated Alien Force
+pair is governed by its explicit item-specific production exception, not an
+invented personal rating. Keep both authorities attributable and narrow.
+
+The requested Alien Force frame also has testable content beyond image load:
+full body from a high camera nearer the face, crossed-wrist activation, correct
+Omnitrix and green emitted light, with complete shoes and readable markings.
+The prop is not owned inventory. Neither the requested pose nor an eventual
+clothing/anatomy/framing review reopens the paused pose-uniqueness audit.
+No actual new photograph or visual-review success is claimed here. [S188]
+
+The later asset milestone supplies a concrete correction to that initial
+state. The first Alien Force photo clips the hair and is rejected; the parent
+then reports a reviewed1086×1448 refinement with full head/body/shoes, wrist
+activation, the correct watch and green emitted light. The three600×800
+garment-only products are separately reviewed. Reuse that one black-denim
+photograph unchanged for both legal bottoms; do not turn a refinement into
+a second selectable picture. The receipt's nested extraction-review field
+still says pending despite the parent's later/top-level review: record and
+reconcile that inconsistency rather than claiming the receipt was uniformly
+green. None of this is application qualification or human acceptance. [S190]
+
+Konoha has only the parent's generated-product-master milestone so far;
+its reusable-template worker is not producing new exact-outfit editorials.
+A parallel image's success cannot qualify the tee's unfinished templates,
+authored assessment ledger or integrated application routes. [S190]
+
+The first Ben implementation handoff reinforces the same boundary. Both
+legal keys and their two v37 authored judgments are reported implemented,
+yet the full domain invocation catches missing `opaqueSourceSHA256` in the
+new transparent-manifest row. An image that decodes is still not a complete
+provenance join. Preserve the existing assertion and repair the actual new
+row before fresh qualification; no full-run totals are supplied. A later
+effect-v2 photograph also supersedes the initially reviewed pixels, while
+its effect review remains pending. Hash identity and earlier asset review
+cannot transfer visual acceptance to a changed picture. [S191]
+
+The later owner correction makes the image acceptance criterion explicit:
+green spread-wing references, then an all-green, defined skeletal and
+see-through hologram. Reject the first opaque blue/black figure rather than
+calling its silhouette sufficient. The parent reports reviewing the refined
+full1086×1448 v3: translucent skeletal moth wings, protected original skin/watch,
+readable face/clothing/device and complete shoes. Its receipt records zero
+changed pixels outside the effect mask, and independent hash/dimension
+readback identifies the new active image. That NEW review closes the effect
+gap without pretending v1/v2 had passed it. The one-photo/no-recolour recipe
+and pending application/provenance/publication gates remain unchanged. [S192]
+
+The Konoha handoff then illustrates why a useful implementation checkpoint
+must retain failing evidence. Its actual receipt joins84 variants, the
+expected72 groups, and unchanged old-key membership. Typecheck and fourteen
+selected guards pass across two reports, but those reports also have six
+and92 filtered/pending tests. The explicit completeness gate fails because
+the84-row authored ledger is still empty; an earlier broad diagnostic has
+68 passes and63 failures. Calling the selected guards qualification would
+erase the condition that still prevents ordinary recommendation/export
+paths from working. A discovered browser case is not an executed case, and
+nine registered templates are not nine visually reviewed images. [S193]
+
+The next asset handoff supplies a particularly useful failed assumption.
+Konoha's three products and nine photographic bases arrive with zero changed
+pixels outside the top mask, yet two untucked backgrounds look corrupt.
+They are initially attributed to inherited damage while the parent
+investigates same-frame historical originals without touching old files.
+That attribution is not established by RGB equality and is later disproved;
+keep this initial report dated rather than teaching it as current source
+corruption. [S194, S197]
+
+The originals are valid RGBA images. Converting them to RGB discards source
+transparency and exposes stretched hidden colour data. An outside-mask RGB
+comparison can still pass while the lost alpha changes what is visible.
+Fix only the two new outputs and their registry/provenance to retain RGBA,
+then compare all four channels and verify unchanged alpha. The parent reports
+all nine passing those checks and actual corrected light/dark review; minor
+base-contour/rim limits stay disclosed. No historical image repair or new
+generation is needed. This is a more useful resolution than silently
+renaming a false inherited-corruption story as a successful restoration.
+Final authored-ledger/combined qualification/publication gates remain. [S197]
+
+For Ben, the parent independently verifies that the final lossless WebP has
+the reviewed PNG's decoded pixels and removes older untracked public attempts
+only after private byte equality. This preserves the connection between
+review and the active encoding. It does not repair application provenance,
+run browser/export checks or create a release. The84 Konoha judgments are
+being authored in parallel, not inferred from any of these image metrics.
+Both garments still need final integrated qualification and separately
+authorized publication. [S194]
+
+The owner then asks for the Ben exception in the root contributor contract,
+so a future maintainer need not infer authority from an image's existence.
+Add a separate Ben-only paragraph with the two real IDs, one unchanged
+fixed photo, independent private/board/export identities and display-prop
+limits. Preserve the existing Naruto/Kakashi exception, general readable
+durable3/5-plus-separate-authority gate and pose-check pause verbatim.
+This explicit source-contract update records scope; it is not evidence that
+the application has shipped or a repeal of the ordinary gate. [S195]
+
+Ben's actual implementation handoff later has a successful build, eight
+selected domain cases and two exact browser journeys, with zero browser
+skips, unexpected results, flakes or errors. The journeys exercise separate
+test ratings, source-equal canvases and both exports; their stars are
+disposable test data, not the owner's ratings. Preserve97 unselected domain
+cases and the earlier159-pass/eight-failure complete invocation, including
+four unchanged-deadline export timeouts and the unresolved parent manifest
+binding. The canonical gate is still open. [S196]
+
+Its isolated68-garment census also cannot be copied into the public README:
+the separate Konoha candidate reports its own68-garment world from the same
+67-garment baseline. A merged release needs an actual joined identity
+audit and qualified census, not the arithmetic appearance of two successful
+workers. Keep the requested showcase image bytes/paths and wait for that
+final evidence before changing advertised counts or new-item claims.
+
+The later joined audit supplies the missing relationship, not the final
+release. At19:27:03.629IST the parent reports three explicit union-resolved
+text conflicts and passing combined TypeScript checking. The inspected
+runtime audit separates69 garments,2604 catalogue groups,2930 variants,
+2537 supported variants and3003 source keys. Naming each set matters:
+substituting any one as "all outfits" would change the claim. Exact-set joins
+contain Konoha84 variants/72 groups/nine template families and Ben two/two/
+one, with zero missing or unexpected keys. [S198]
+
+The companion asset audit proves a different invariant: all67 historical
+products in each of three editions,55 templates and51 revision entries
+remain unchanged. The result has69 products per edition, ten new templates
+and six new revisions. Ben's missing source hash is fixed per parent;
+neither that repair nor these set/identity checks executes the canonical
+suite. The84 Konoha judgments are still being authored. Prepare the new
+document editions, but wait for the parent local gate before heavy rendering:
+parallelism should not make document production contend with the
+qualification it is meant to describe. Published counts still wait. [S198]
+
+At the next recording checkpoint the parent receives all84 metadata-led
+judgments,43 recommended and41 held, under edition
+`valet-fashion-v37-konoha-leaf`. Receipt is not owner rating: none of those
+labels creates saved personal stars or new editorial authority. The parent
+reports a dispatcher correction/regression preventing false
+denim-precorrection/pending labels, freezes the registration script for
+the candidate fingerprint and starts canonical batched onboarding for both
+IDs. There is still no supplied gate result. This is the point to stop
+changing runtime inputs, not to infer the outcome from the prepared ledger
+or start contending heavy renders. [S199]
+
+The first canonical attempt then fails14 cases; the second passes172 of173.
+The parent reports repairs to artwork eligibility while retaining the old
+ten curated entries, exact authored-note prefixes and a missing product
+source. All84 point tuples and statuses stay unchanged; the final ledger
+gets its own hash while the original author's hash is retained. The final
+failure exposes a mistaken equation: an aesthetic recommendation need not
+be an artwork-backed member of the old curated edit. Require artwork in
+that predicate and keep the unchanged-old-ten assertion; a rerun must still
+prove the corrected boundary. Do not silently call172/173 success. [S200]
+
+An independent owner decision changes the active image at this same
+checkpoint: use the exact original generated `image-7cffc7b383fc0a2e.png`,
+not the later local composite. Its v4 lossless WebP has a new verified byte
+identity. The parent's pixel-equality claim belongs to that conversion;
+the previous composite's outside-mask-zero proof does not transfer to it.
+Approval is image-variant-only. This is the same evidence discipline as the
+alpha diagnosis: tie a claim to the representation actually checked, not to
+a visually related predecessor or an approved-but-different operation.
+The script stays frozen and heavy renders wait for successful qualification.
+[S200]
+
+The following174-unit attempt has no logical assertion failures, yet two
+unchanged5000ms deadlines still fail: Today candidate17.7s and historical
+raster hashing6.94s. The same assertions pass in3382/1124ms when selected
+with one worker. CPU84–91% describes the shared-host observation; it does
+not isolate a cause or justify touching unrelated processes. The parent
+adds a canonical `--domain-workers` choice restricted to1/2, defaulting to
+the existing npm two-worker behavior. Keep all five stages, case coverage
+and thresholds; record the choice in the receipt. A slower concurrency
+setting is an operational input, not a smaller proof obligation. [S201]
+
+The export repair addresses repeated public metadata construction rather
+than hiding the timeouts. Cache the public snapshot only with complete
+authored-source invalidation, return defensive clones and derive private
+choices, ratings and photos freshly. Otherwise a cached recommendation
+could survive withdrawn authority, a caller could mutate another export,
+or a private update could disappear. Seven focused regressions include
+those mutation/authority boundaries and prior export-timeout cases. A
+four-call diagnostic keeps3003 rows while observed timings change from
+1848/1087/6125/10418ms to1066/200/138/157ms. This is a shared-host sample,
+not a transferable throughput benchmark. Preserve the readonly-test-mutation
+build failure and its `Reflect.set` correction separately: focused tests
+are not a new successful full build. The next complete canonical run
+selects one worker, and heavy rendering still waits for its result. [S201]
+
+The first one-worker launch exposes a configuration mistake before any
+assertion runs: appending a flag gives Vitest duplicate `--maxWorkers [2,1]`.
+Record a launch rejection, not a failing serial suite. The parent introduces
+portable `scripts\test-domain.mjs`, keeps the four npm selectors/default2
+and lets the canonical runner set `VALET_DOMAIN_WORKERS` only for the domain
+stage with CLI1/2 validation. All12 runner guards pass; candidate package and
+wrapper now belong to the changed source identity. The fresh complete
+serial gate is running, not passed. A worker-count design is not qualified
+merely because its command line was intended to select one. [S202]
+
+The eventual README contract also becomes more precise. Preserve five
+requested subjects—Spider-Man, Omnitrix, shackets, hoodies and skateboarder—
+rather than treating every old image path as immutable. The owner permits
+the accepted latest Ben photo for the Omnitrix subject, without new
+generation. This later explicit direction narrows the earlier path-preserving
+assumption; changing the picture must still wait for successful qualification,
+keep the other subjects and avoid inventing captures or public counts. [S202]
+
+The20:22 parent receipt finally reports the build, all174 units, environment
+and eight browser cases green, including both real garment journeys.
+Keep fixture scope precise: Konoha is excluded only from the unrelated
+Actions/private-PNG specification, not from its own browser proof. Two
+existing product-URL regexes now admit digits for `ben-10`. These narrow
+fixture corrections do not erase the remaining full-board pagination/
+decode failure at the unchanged120-second limit. The parent investigates
+that bottleneck; no deadline is relaxed. A green build and real new-item
+journeys are progress, not the missing whole-board result. Root remains
+unpromoted/unpublished, owner-selected original Ben v4 stays active and
+document renders remain held. [S203]
+
+The board diagnosis then locates an avoidable repeated boundary: reading
+four DOM filter values for every one of2930 recipes. Read those values
+once per refresh instead. The parent reports all2604 boards decoding in90s
+under the unchanged120s deadline. A different ratings hotspot precomputes
+immutable authored rank per existing alias, with25 life/insights tests
+passing5.66s and no private-state cache. These are bounded public-input
+optimizations, not permission to freeze personal choices or change aliases.
+[S204]
+
+The next obstacle is less conclusive: late export cases cross5s in the
+last full attempt despite prior passes. Eight diagnostic full19.6MB exports
+take95–138ms warm while heap grows122→290MiB. Those measurements alone
+do not establish a memory or garbage-collection cause. Record the current
+complete run's process-local `NODE_OPTIONS=--max-old-space-size=768` and
+domain1 choice without implying shared/default changes, relaxed assertions
+or a successful outcome. Defaults, coverage and deadlines remain unchanged;
+heavy rendering stays held until the gate supplies its own result. [S204]
+
+The final canonical receipt supplies that result: all five scoped stages
+pass—build,174 units, environment1, garment12 and tools1—finishing at
+15:23:10.139Z with frozen input `d9a00f45…c3939`. The three actual browser
+reports have14 expected passes and no skipped, unexpected or flaky results
+or errors. Its status is `local-integration-passed`; `fullSuitePassed`
+and delivery/public-site fields remain false at the local cutoff. Preserve
+that scope instead of relabelling a garment-integration gate as hosted
+full-suite success. [S205]
+
+The last board correction keeps every one of2604 cards and every DOM
+image load, exact piece, dimension and URL, but decodes a shared raster
+once rather than thousands of times. This separates identity coverage from
+repeated work without relaxing the120s deadline. The parent then promotes
+62 intended files/12,763,373bytes with existing runtimes/root dist protected
+and publishes70-file source `a3cdb02`; local Git HEAD agrees. Source push is
+still not Pages deployment. [S205]
+
+New documentation can now be frozen and rendered while hosted qualification
+has its own timeline. Preserve the204-scene predecessor, then record the
+actual green/publication scene, not a retrospective success injected into
+earlier failed attempts. Refresh the five README subjects with exact selected
+Ben v4 and honest earlier-capture captions; do not generate new photographs,
+invent69-garment screenshots or collapse69 garments/2604 groups/2930 variants/
+2537 supported variants/3003 source keys into one ambiguous total. New
+artifact hashes and native/offline/visual receipts remain independent of
+application and owner-acceptance evidence. [S205]
+
+The later hosted run51368400856 demonstrates why that separation matters:
+two shards expose the same stale pleated-board assertion,188 expected versus
+194 actual after six Konoha groups per bottom. The parent reports both exact
+beige/navy local retests pass27.3s/25.1s, then publishes only the one-line test
+correction as924c3c7, leaving application codea3cdb02. That is two executed
+retests, not the six journeys initially proposed or a hosted all-green result.
+Frozen book/journal editions keep their earlier cutoffs; living evidence
+records the failure/correction while Pages/public verification stays pending.
+[S206]
+
+The owner chose Agency subagents expecting faster work after Conductor's
+readiness preview, connection check and ignored draft YAML. Production never
+started in Conductor. Without comparable executed receipts, calling this a
+failed production run or a measured speedup would invent evidence. Parallel
+preparation still needs one joined exact-source qualification and honest
+incomplete asset/assessment/test/publication gates. New PDF editions wait
+for final implementation receipts, rather than freezing a success-shaped
+account while production is still underway. [S187]
+
+One earlier administrative correction is already evidenced: Git `8b59eed`
+contains the preceding sixteen-file documentation closeout and local
+`origin/main` contains that commit. The current index must no longer call
+those files uncommitted. Preserve the older scene's contemporary uncertainty
+and the frozen PDFs instead of rewriting their past; the docs-only commit
+does not inherit or replace application `f20d363` qualification. [S186]
+
+<a id="ch05-konoha-alien-q01"></a>
+**CH05-KONOHA-ALIEN-Q01.** Why is the Konoha-under-Alien-Force pair illegal,
+and why may two permitted Alien Force bottoms share pixels but not rating keys?
+[Attempt it before reading the explanation.](#ch05-konoha-alien-a01)
+
+<a id="ch05-konoha-alien-a01"></a>
+**CH05-KONOHA-ALIEN-A01.** The jacket's narrower explicit no-inner rule wins
+over general outer compatibility. Its one-photo exception changes presentation
+only: the two actual owned selections remain different compositions, so sharing
+their private rating/export keys would corrupt the owner's choices. Verify the
+actual resolved IDs and both independent selection paths; image equality alone
+cannot establish this behavior.
+[Return to the question.](#ch05-konoha-alien-q01)
+
 ### A named construction must survive its photograph
 
 The next owner correction exposes a different limit of a green delivery gate.
@@ -4075,3 +4415,72 @@ viewport prompts a native-scroll pixel check, not an invented image failure.
 The original hosted sampler nevertheless has zero close pairs in 269/218
 frames. These are distinct evidence layers; public delivery does not renew
 hosted cadence, full-public 173, physical-device or owner acceptance. [S110]
+
+## A complete inventory is not construction authority
+
+How can an onboarding pipeline read every owned garment without treating every
+shirt as a legal layer? The December24 extension makes those two decisions
+explicit. The old Actions reader saw43 literal/registry entries while the
+running wardrobe had69: imported authored spreads were missing from its view.
+`readOwnedInventory` now evaluates the trusted local TypeScript/JSON data graph,
+confines imports to `src`, refreshes changed dependencies and returns defensive
+clones. Request manifests remain data, never executable input.
+
+That broader view must not broaden clothing rules accidentally. Closed cosplay
+tops and the restricted Konoha top do not become ordinary skater inners merely
+because the planner can finally see them. Admission is a separate, deliberately
+bounded contract. The pending blue-grey carpenter descriptor has115 reviewed
+keys but is not installed inventory; the three Mandarin descriptors similarly
+describe supported construction without adding three garments.
+
+Consider the brown Mandarin shirt. Its photograph needs a full button-through
+front, as does black, whereas olive needs a short-placket popover. Calling all three
+ordinary long sleeves would make the existing validator happy for the wrong
+reason. Instead, the shared Mandarin contract chooses honest construction
+bases and admits only actual denim/carpenter/pleated partners, untucked. Its
+private key remains `topId--bottomId`. The independently prepared15-partner
+packets still depend on the separate blue-grey Action installing that last
+partner. Metadata readiness is not an excuse to pretend the dependency exists.
+
+```mermaid
+flowchart TD
+  A[Trusted installed wardrobe graph] --> B[Construction-specific admission]
+  P[Reviewed pending garment request] --> B
+  B --> C[Exact ordered recipes and private keys]
+  C --> D[Real photo bases and actual garment masks]
+  D --> E[Draft review then reproduced output hashes]
+  E --> F[One source-bound Actions qualification]
+  F --> G[Serialized source publication and Pages artifact]
+```
+
+The retry condition is useful: remove the pending blue-grey bottom from the
+installed graph. Each Mandarin request must now require14 partners, not silently
+retain15. Install that bottom through its own Action and derive again. The
+controller guards exercise both states; unchanged masked pixels, independent
+colour review and actual hosted publication remain separate evidence.
+
+The same boundary applies to pictures already on screen. An unpictured outfit
+may use its registered photographic quick look, but a genuinely existing
+editorial that fails to load must remain a visible failure. The owner's new
+Konoha screenshot reported a working Styles preview beside a missing main image.
+The merged repair now selects an actual exact editorial first, then a registered
+quick look for a supported unpictured recipe, instead of guessing an editorial
+address from a narrow clothing allowlist. Construction notes stay outside the
+photo. The root isolated build,174 domain cases and exactly two Edge regressions
+pass; an intentionally failed real editorial remains visibly failed. Neither
+those local checks nor the live-preview process establish public deployment.
+
+The final reference check also corrected the parent's earlier black-popover
+interpretation: the two supplied black photographs show buttons to the hem.
+Black therefore shares button-through construction with brown, not olive's
+short placket. Its private product/review packet is being corrected before its
+separate Action. Installation fixtures must replace same-ID entries and derive
+their counts from the actual installed partners, so publishing blue and then
+each shirt does not turn a correct addition into a stale14-partner test failure.
+
+Source cutoff: December24 working tree, before current Actions publication.
+See [the Actions contract](../../GARMENT-ACTIONS.md),
+[carpenter boundaries](../../CARPENTER-CONTRACT.md) and
+[Mandarin boundaries](../../MANDARIN-CONTRACT.md). Frozen earlier PDFs retain
+their original cutoff; this living addition has not yet been rendered into a
+new reviewed edition.

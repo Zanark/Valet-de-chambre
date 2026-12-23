@@ -666,12 +666,14 @@
     },
     {
       "id": "reddish-brown-carpenter-jeans",
-      "path": "reddish-brown-carpenter-jeans.webp",
+      "path": "../revisions/reddish-brown-carpenter-jeans-relaxed-v2-outlined.webp",
       "width": 600,
       "height": 800,
-      "sha256": "06f03c802f20d0dc72c404871170b9a06853094f60240523c3de770c050178d5",
-      "source": "../transparent/reddish-brown-carpenter-jeans.webp",
-      "sourceSHA256": "fcf5965eea27cf4647be3d25151e4989627d47f63187d09dda8fd6534d5cea65"
+      "sha256": "ece339341a35fc81c1a710e7bff58faaf7fdd2354f63cb99866b8f881d41bea8",
+      "source": "../revisions/reddish-brown-carpenter-jeans-relaxed-v2-transparent.webp",
+      "sourceSHA256": "2af0e37fd1cc1e9f5af11fbecd18186b5443654f9328ad439d0ae3baeaf48c64",
+      "method": "White-background extraction at min(R,G,B)<225; crop alpha bounds; proportional Lanczos reduction within 500x700 on 600x800; lossless WebP editions. Existing white contour/shadow pipeline regularizes alpha only. No drawing, geometry warping, fabric blur, local recolouring, pixel stretching or upscaling.",
+      "replacementReceipt": "sources/reddish-brown-carpenter-jeans-relaxed-v2.json"
     },
     {
       "id": "olive-green-carpenter-jeans",

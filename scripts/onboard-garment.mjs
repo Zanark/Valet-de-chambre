@@ -36,6 +36,17 @@ const hoodieStyle = read(join(root, 'src/hoodie-style.json'));
 const checkedOvershirts = read(join(root, 'src/checked-overshirts.json'));
 const shacketStyle = read(join(root, 'src/shacket-style.json'));
 const cargoDenim = read(join(root, 'src/cargo-denim-style.json'));
+const carpenterContract = read(join(root, 'src/carpenter-jeans-contract.json'));
+const mandarinStyle = read(join(root, 'src/mandarin-style.json'));
+const qualifiedMandarin = garment => {
+  const descriptor = mandarinStyle.garments.find(item => item.id === garment.id);
+  return descriptor && garment.category === 'top' && garment.model === mandarinStyle.model
+    && garment.neckline === mandarinStyle.neckline && garment.color === descriptor.color
+    && garment.family === descriptor.family && garment.texture === undefined && garment.size === null;
+};
+const qualifiedCarpenter = garment => Object.entries(carpenterContract.pendingGarment)
+  .filter(([key]) => !['name', 'detail'].includes(key)).every(([key, value]) => garment[key] === value)
+  && garment.neckline === undefined;
 const qualifiedCargoDenim = garment => garment.id === cargoDenim.id && garment.category === 'bottom'
   && garment.model === cargoDenim.model && garment.texture === cargoDenim.texture
   && garment.family === cargoDenim.family && garment.color === cargoDenim.color && garment.neckline === undefined;
@@ -112,6 +123,49 @@ export function recipes(garment, owned) {
     && !legacyIds.has(garment.id) && inventory().some(item => item.id === garment.id)) return [];
   const all = [...owned.filter(item => item.id !== garment.id
     && (!['long-sleeve', 'short-sleeve'].includes(item.model) || legacyIds.has(item.id))), garment];
+  if (garment.model === mandarinStyle.model) {
+    if (!qualifiedMandarin(garment)) fail('Unsupported mandarin construction.');
+    const descriptor = mandarinStyle.garments.find(item => item.id === garment.id);
+    return all.filter(bottom => bottom.category === 'bottom'
+      && (mandarinStyle.bottomModels.includes(bottom.model)
+        || bottom.model === mandarinStyle.denimCargo.model && bottom.texture === mandarinStyle.denimCargo.texture))
+      .map(bottom => ({
+        key: `${garment.id}--${bottom.id}`, outfit: { topId: garment.id, bottomId: bottom.id }, hem: 'untucked',
+        template: `mandarin-${descriptor.construction}-${bottom.model === 'pleated-jogger' ? 'pleated' : 'jeans'}`,
+        garmentIds: [garment.id, bottom.id], smoothHenley: false,
+      }));
+  }
+  if (garment.model === 'carpenter-jeans') {
+    if (!qualifiedCarpenter(garment)) fail('Unsupported carpenter construction.');
+    const construction = carpenterContract.bottomConstructions[garment.id];
+    const outers = carpenterContract.outerIds.flatMap(id => all.filter(item => item.id === id && item.model === 'short-sleeve'));
+    const inners = carpenterContract.innerIds.flatMap(id => all.filter(item => item.id === id && item.model === 'long-sleeve'
+      && item.neckline !== 'henley'));
+    const looks = outers.flatMap(top => [
+      { topId: top.id, bottomId: garment.id }, { topId: top.id, bottomId: garment.id, tuck: 'tucked' },
+    ]);
+    for (const inner of inners) {
+      looks.push({ topId: inner.id, bottomId: garment.id, layered: true });
+      for (const outer of outers) looks.push({ topId: inner.id, bottomId: garment.id, layered: true,
+        shortSleeveColor: carpenterContract.outerColours[outer.id] });
+    }
+    for (const topId of carpenterContract.recipes.sweatshirt.topIds) {
+      if (all.some(item => item.id === topId && item.model === 'sweatshirt')) looks.push({ topId, bottomId: garment.id });
+    }
+    return looks.map(outfit => {
+      const top = all.find(item => item.id === outfit.topId);
+      const layered = outfit.layered === true;
+      const hem = layered ? null : top.model === 'sweatshirt' ? 'untucked' : outfit.tuck ?? 'untucked';
+      const suffix = layered ? outfit.shortSleeveColor ?? 'reference' : outfit.tuck;
+      const outerId = layered ? outers.find(item => carpenterContract.outerColours[item.id] === (outfit.shortSleeveColor ?? 'charcoal'))?.id : null;
+      return {
+        key: `${top.id}--${garment.id}${suffix ? `--${suffix}` : ''}`, outfit, hem,
+        template: top.model === 'sweatshirt' ? carpenterContract.sweatshirtTemplateRoutes[top.id]
+          : `carpenter-${construction}-${layered ? 'skater' : `half-${hem}`}`,
+        garmentIds: [top.id, ...(outerId ? [outerId] : []), garment.id], smoothHenley: false,
+      };
+    });
+  }
   if (garment.id === cargoDenim.id) {
     if (!qualifiedCargoDenim(garment)) fail('Unsupported cargo denim construction.');
     const looks = [];
@@ -227,13 +281,16 @@ export function validateManifest(manifest, owned) {
   const shacket = garment.model === 'shacket';
   const hoodie = garment.model === 'hoodie' || garment.model === 'cargo-jogger';
   const cargo = garment.category === 'bottom' && qualifiedCargoDenim(garment);
+  const carpenter = garment.model === 'carpenter-jeans';
+  const mandarin = garment.model === mandarinStyle.model;
   if (!idPattern.test(garment.id) || (shacket
     ? !qualifiedShacket(garment)
-    : hoodie ? !qualifiedHoodieConstruction(garment) : cargo ? false
+    : hoodie ? !qualifiedHoodieConstruction(garment) : carpenter ? !qualifiedCarpenter(garment)
+      : mandarin ? !qualifiedMandarin(garment) : cargo ? false
       : garment.category !== 'top' || !['long-sleeve', 'short-sleeve'].includes(garment.model))
     || !/^#[a-f0-9]{6}$/i.test(garment.color) || !['charcoal', 'white', 'sand', 'lilac', 'red', 'pink', 'brown', 'olive', 'grey', 'navy', 'blue', 'denim', 'black', 'maroon', 'green'].includes(garment.family)
-    || (!shacket && !hoodie && !cargo && garment.texture !== undefined && !['waffle', 'vertical-rib'].includes(garment.texture))
-    || (!shacket && !hoodie && garment.neckline !== undefined && !['crew', 'henley'].includes(garment.neckline))
+    || (!shacket && !hoodie && !cargo && !carpenter && !mandarin && garment.texture !== undefined && !['waffle', 'vertical-rib'].includes(garment.texture))
+    || (!shacket && !hoodie && !carpenter && !mandarin && garment.neckline !== undefined && !['crew', 'henley'].includes(garment.neckline))
     || (garment.model === 'short-sleeve' && garment.neckline === 'henley')) fail('Unsupported garment construction/palette. Never disguise a new garment type as an existing one.');
   for (const key of ['name', 'detail']) text(garment[key], key);
   if (garment.size !== null) text(garment.size, 'explicitly confirmed size');

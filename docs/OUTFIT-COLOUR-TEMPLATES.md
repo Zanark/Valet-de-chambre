@@ -31,6 +31,14 @@ fabric/geometry information remains in accessible image descriptions,
 outside-image guidance and exported template metadata. Real image failures
 remain visible; no failed exact editorial silently changes to a template.
 
+The main **The look** preview uses the same coverage decision as the galleries:
+`outfitPreviewFor` selects an existing exact editorial first, otherwise the
+supported recipe's registered quick look. It never treats a constructed
+editorial filename as evidence that an unpictured outfit has artwork.
+Construction notes are separate caption content (`outfitTemplateNote`), outside
+the canvas and photo frame in Styles, The look, boards, Saved and private tools.
+The canvas retains its full accessible limits; export provenance is unchanged.
+
 ## Garments on the card, preview in the detail
 
 **All outfits** shows155 garment-board cards with outfit names. Neither

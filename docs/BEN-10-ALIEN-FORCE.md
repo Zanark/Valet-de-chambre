@@ -1,5 +1,45 @@
 # Ben 10 Alien Force: a closed jacket and one shared photograph
 
+## Later hosted boundary and reviewed documentation
+
+First hosted51368400856 exposes a coupled pleated-board expectation,
+188 versus194 after six new Konoha groups per bottom, on shards4/5.
+The parent reports both exact beige/navy local retests pass27.3s/25.1s
+and publishes only the one-line test correction as924c3c7eb17965516d7f725ad91161627efa8cf6.
+Application code remainsa3cdb02. Hosted completion/Pages/public delivery
+remain unverified, so this issue stays open.
+
+New private [198-page book](book/REVIEW-20261223-KONOHA-ALIEN.md) and
+[509-page/205-scene journal](journal/REVIEW-20261223-KONOHA-ALIEN.md)
+are rendered, natively checked and actually visually sampled.
+The [README review](readme/REVIEW-20261223-KONOHA.md) preserves the five
+subjects/exact owner-selected v4. Frozen narrative cutoffs are not rewritten
+with later hosted events.
+
+## Local gate green, selected original v4 retained
+
+At **2026-12-23T20:55:58.394+05:30**, the parent supplies the canonical
+receipt, independently read: `local-integration-passed`, finished
+15:23:10.139Z, frozen input
+`d9a00f45d1f24ceef63b268dce873446fe6565de1549fc128f257b663bbc3939`.
+Build174units/environment1/garment12/tools1 all pass. Actual browser reports
+have14 expected passes, zero skips/unexpected/flaky and errors[].
+This is the canonical garment-integration scope, **not** hosted full-suite/
+deployment/public verification; the receipt marks those boundaries false.
+
+The final board check retains all2604 cards/DOM image loads/exact pieces/
+dimensions/URLs and unchanged120s, decoding each shared raster once.
+The parent promotes62 intended files/12,763,373bytes with protected root
+dist/runtimes, then commits/pushes70 as
+`a3cdb02059cefb3f71116f366e3dd98efbd53c7f`; actual local HEAD agrees.
+Source publication is not Pages deployment or owner application acceptance.
+
+The new Omnitrix README subject uses the exact selected original v4, never
+the later local composite. Five subjects remain; earlier screenshots are
+labelled retained earlier captures, not invented new69-garment captures.
+New private book/journal editions are authorized now. No issue closure is
+claimed before actual delivery evidence; older failed attempts remain below.
+
 At **2026-12-23T20:39:32.468+05:30**, the parent removes repeated board
 filter reads (four DOM values once per refresh, not per2930 recipes).
 All2604-board decode passes90s under unchanged120s. Immutable authored rank

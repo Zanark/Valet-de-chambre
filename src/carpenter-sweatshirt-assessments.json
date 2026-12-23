@@ -1,0 +1,256 @@
+{
+  "reddish-brown-carpenter-jeans": {
+    "grey-oversized-sweatshirt--reddish-brown-carpenter-jeans": {
+      "assessment": {
+        "points": [
+          27,
+          18,
+          17,
+          12,
+          14
+        ],
+        "note": "Medium grey oversized crew over reddish-brown relaxed carpenter legs gives a clear neutral/warm hierarchy; a long bulky rib hem may obscure the upper patch pockets. One untucked crew only, without an inner, outer or tuck. Reused preview retains cargo-denim pockets, seams and volume, not exact carpenter construction; product boards remain separate. Size, fibre, exact dimensions and personal fit unknown.",
+        "version": "valet-fashion-v39-blue-grey-carpenter-sweatshirts",
+        "reviewed": "2026-12-24",
+        "reviewer": "GitHub Copilot (runtime model identity not exposed to this agent)",
+        "evidence": "Metadata-led 30/20/20/15/15 review; no photographs inspected by this assessment author. Exact whole-palette literal tuples and reservations authored individually, not RGB-distance, random or copied scores. Approximate owner-directed slate #515b62, relaxed/baggy straight brown and blue-grey narrower than wide olive. Same-physical-outfit implicit/explicit charcoal aliases deliberately share an assessment without merging private identities. Unknown size, fibre, weight, dimensions and personal fit; grey/black sweatshirt heavy fleece is only a listing claim. No model, pose, footwear, backdrop or image-quality points, personal rating or editorial-production authority."
+      },
+      "recommendation": {
+        "title": "grey-oversized-sweatshirt / reddish-brown-carpenter-jeans / untucked",
+        "reason": "Medium grey oversized crew over reddish-brown relaxed carpenter legs gives a clear neutral/warm hierarchy; a long bulky rib hem may obscure the upper patch pockets. One untucked crew only, without an inner, outer or tuck. Reused preview retains cargo-denim pockets, seams and volume, not exact carpenter construction; product boards remain separate. Size, fibre, exact dimensions and personal fit unknown.",
+        "score": 0,
+        "status": "held",
+        "mood": "everyday",
+        "principle": "Readable owned utility composition without changing existing curation",
+        "focalPoint": "The selected upper colour hierarchy against the carpenter construction"
+      }
+    },
+    "black-oversized-sweatshirt--reddish-brown-carpenter-jeans": {
+      "assessment": {
+        "points": [
+          27,
+          18,
+          17,
+          12,
+          14
+        ],
+        "note": "Black oversized crew frames warmer reddish-brown denim as the coloured lower field; broad upper and relaxed legs cohere, but the hem conceals utility waist detail. One untucked crew only, without an inner, outer or tuck. Reused preview retains cargo-denim pockets, seams and volume, not exact carpenter construction; product boards remain separate. Size, fibre, exact dimensions and personal fit unknown.",
+        "version": "valet-fashion-v39-blue-grey-carpenter-sweatshirts",
+        "reviewed": "2026-12-24",
+        "reviewer": "GitHub Copilot (runtime model identity not exposed to this agent)",
+        "evidence": "Metadata-led 30/20/20/15/15 review; no photographs inspected by this assessment author. Exact whole-palette literal tuples and reservations authored individually, not RGB-distance, random or copied scores. Approximate owner-directed slate #515b62, relaxed/baggy straight brown and blue-grey narrower than wide olive. Same-physical-outfit implicit/explicit charcoal aliases deliberately share an assessment without merging private identities. Unknown size, fibre, weight, dimensions and personal fit; grey/black sweatshirt heavy fleece is only a listing claim. No model, pose, footwear, backdrop or image-quality points, personal rating or editorial-production authority."
+      },
+      "recommendation": {
+        "title": "black-oversized-sweatshirt / reddish-brown-carpenter-jeans / untucked",
+        "reason": "Black oversized crew frames warmer reddish-brown denim as the coloured lower field; broad upper and relaxed legs cohere, but the hem conceals utility waist detail. One untucked crew only, without an inner, outer or tuck. Reused preview retains cargo-denim pockets, seams and volume, not exact carpenter construction; product boards remain separate. Size, fibre, exact dimensions and personal fit unknown.",
+        "score": 0,
+        "status": "held",
+        "mood": "everyday",
+        "principle": "Readable owned utility composition without changing existing curation",
+        "focalPoint": "The selected upper colour hierarchy against the carpenter construction"
+      }
+    },
+    "olive-sweatshirt--reddish-brown-carpenter-jeans": {
+      "assessment": {
+        "points": [
+          25,
+          16,
+          17,
+          12,
+          13
+        ],
+        "note": "Olive crew over reddish-brown relaxed denim has muted earth character; nearby depth and competing earthy hues weaken the focal hierarchy. One untucked crew only, without an inner, outer or tuck. Reused preview retains cargo-denim pockets, seams and volume, not exact carpenter construction; product boards remain separate. Size, fibre, exact dimensions and personal fit unknown.",
+        "version": "valet-fashion-v39-blue-grey-carpenter-sweatshirts",
+        "reviewed": "2026-12-24",
+        "reviewer": "GitHub Copilot (runtime model identity not exposed to this agent)",
+        "evidence": "Metadata-led 30/20/20/15/15 review; no photographs inspected by this assessment author. Exact whole-palette literal tuples and reservations authored individually, not RGB-distance, random or copied scores. Approximate owner-directed slate #515b62, relaxed/baggy straight brown and blue-grey narrower than wide olive. Same-physical-outfit implicit/explicit charcoal aliases deliberately share an assessment without merging private identities. Unknown size, fibre, weight, dimensions and personal fit; grey/black sweatshirt heavy fleece is only a listing claim. No model, pose, footwear, backdrop or image-quality points, personal rating or editorial-production authority."
+      },
+      "recommendation": {
+        "title": "olive-sweatshirt / reddish-brown-carpenter-jeans / untucked",
+        "reason": "Olive crew over reddish-brown relaxed denim has muted earth character; nearby depth and competing earthy hues weaken the focal hierarchy. One untucked crew only, without an inner, outer or tuck. Reused preview retains cargo-denim pockets, seams and volume, not exact carpenter construction; product boards remain separate. Size, fibre, exact dimensions and personal fit unknown.",
+        "score": 0,
+        "status": "held",
+        "mood": "everyday",
+        "principle": "Readable owned utility composition without changing existing curation",
+        "focalPoint": "The selected upper colour hierarchy against the carpenter construction"
+      }
+    },
+    "mocha-bisque-sweatshirt--reddish-brown-carpenter-jeans": {
+      "assessment": {
+        "points": [
+          23,
+          14,
+          17,
+          11,
+          12
+        ],
+        "note": "Mocha crew and reddish-brown denim make a coherent close warm tonal study; the weak torso/leg boundary leaves construction to supply interest. One untucked crew only, without an inner, outer or tuck. Reused preview retains cargo-denim pockets, seams and volume, not exact carpenter construction; product boards remain separate. Size, fibre, exact dimensions and personal fit unknown.",
+        "version": "valet-fashion-v39-blue-grey-carpenter-sweatshirts",
+        "reviewed": "2026-12-24",
+        "reviewer": "GitHub Copilot (runtime model identity not exposed to this agent)",
+        "evidence": "Metadata-led 30/20/20/15/15 review; no photographs inspected by this assessment author. Exact whole-palette literal tuples and reservations authored individually, not RGB-distance, random or copied scores. Approximate owner-directed slate #515b62, relaxed/baggy straight brown and blue-grey narrower than wide olive. Same-physical-outfit implicit/explicit charcoal aliases deliberately share an assessment without merging private identities. Unknown size, fibre, weight, dimensions and personal fit; grey/black sweatshirt heavy fleece is only a listing claim. No model, pose, footwear, backdrop or image-quality points, personal rating or editorial-production authority."
+      },
+      "recommendation": {
+        "title": "mocha-bisque-sweatshirt / reddish-brown-carpenter-jeans / untucked",
+        "reason": "Mocha crew and reddish-brown denim make a coherent close warm tonal study; the weak torso/leg boundary leaves construction to supply interest. One untucked crew only, without an inner, outer or tuck. Reused preview retains cargo-denim pockets, seams and volume, not exact carpenter construction; product boards remain separate. Size, fibre, exact dimensions and personal fit unknown.",
+        "score": 0,
+        "status": "held",
+        "mood": "everyday",
+        "principle": "Readable owned utility composition without changing existing curation",
+        "focalPoint": "The selected upper colour hierarchy against the carpenter construction"
+      }
+    },
+    "pink-clay-sweatshirt--reddish-brown-carpenter-jeans": {
+      "assessment": {
+        "points": [
+          27,
+          18,
+          17,
+          12,
+          14
+        ],
+        "note": "Light blush crew provides a clear high-value field above reddish-brown relaxed denim; related rosy warmth can feel overly sweet without the utility-pocket structure. One untucked crew only, without an inner, outer or tuck. Reused preview retains cargo-denim pockets, seams and volume, not exact carpenter construction; product boards remain separate. Size, fibre, exact dimensions and personal fit unknown.",
+        "version": "valet-fashion-v39-blue-grey-carpenter-sweatshirts",
+        "reviewed": "2026-12-24",
+        "reviewer": "GitHub Copilot (runtime model identity not exposed to this agent)",
+        "evidence": "Metadata-led 30/20/20/15/15 review; no photographs inspected by this assessment author. Exact whole-palette literal tuples and reservations authored individually, not RGB-distance, random or copied scores. Approximate owner-directed slate #515b62, relaxed/baggy straight brown and blue-grey narrower than wide olive. Same-physical-outfit implicit/explicit charcoal aliases deliberately share an assessment without merging private identities. Unknown size, fibre, weight, dimensions and personal fit; grey/black sweatshirt heavy fleece is only a listing claim. No model, pose, footwear, backdrop or image-quality points, personal rating or editorial-production authority."
+      },
+      "recommendation": {
+        "title": "pink-clay-sweatshirt / reddish-brown-carpenter-jeans / untucked",
+        "reason": "Light blush crew provides a clear high-value field above reddish-brown relaxed denim; related rosy warmth can feel overly sweet without the utility-pocket structure. One untucked crew only, without an inner, outer or tuck. Reused preview retains cargo-denim pockets, seams and volume, not exact carpenter construction; product boards remain separate. Size, fibre, exact dimensions and personal fit unknown.",
+        "score": 0,
+        "status": "held",
+        "mood": "everyday",
+        "principle": "Readable owned utility composition without changing existing curation",
+        "focalPoint": "The selected upper colour hierarchy against the carpenter construction"
+      }
+    }
+  },
+  "olive-green-carpenter-jeans": {
+    "grey-oversized-sweatshirt--olive-green-carpenter-jeans": {
+      "assessment": {
+        "points": [
+          27,
+          18,
+          18,
+          12,
+          14
+        ],
+        "note": "Medium grey oversized crew is clearly lighter than wide dark olive legs; broad shoulders balance broad hems, while panel lines and rib hem are competing construction cues. One untucked crew only, without an inner, outer or tuck. Reused preview retains cargo-denim pockets, seams and volume, not exact carpenter construction; product boards remain separate. Size, fibre, exact dimensions and personal fit unknown.",
+        "version": "valet-fashion-v39-blue-grey-carpenter-sweatshirts",
+        "reviewed": "2026-12-24",
+        "reviewer": "GitHub Copilot (runtime model identity not exposed to this agent)",
+        "evidence": "Metadata-led 30/20/20/15/15 review; no photographs inspected by this assessment author. Exact whole-palette literal tuples and reservations authored individually, not RGB-distance, random or copied scores. Approximate owner-directed slate #515b62, relaxed/baggy straight brown and blue-grey narrower than wide olive. Same-physical-outfit implicit/explicit charcoal aliases deliberately share an assessment without merging private identities. Unknown size, fibre, weight, dimensions and personal fit; grey/black sweatshirt heavy fleece is only a listing claim. No model, pose, footwear, backdrop or image-quality points, personal rating or editorial-production authority."
+      },
+      "recommendation": {
+        "title": "grey-oversized-sweatshirt / olive-green-carpenter-jeans / untucked",
+        "reason": "Medium grey oversized crew is clearly lighter than wide dark olive legs; broad shoulders balance broad hems, while panel lines and rib hem are competing construction cues. One untucked crew only, without an inner, outer or tuck. Reused preview retains cargo-denim pockets, seams and volume, not exact carpenter construction; product boards remain separate. Size, fibre, exact dimensions and personal fit unknown.",
+        "score": 0,
+        "status": "held",
+        "mood": "everyday",
+        "principle": "Readable owned utility composition without changing existing curation",
+        "focalPoint": "The selected upper colour hierarchy against the carpenter construction"
+      }
+    },
+    "black-oversized-sweatshirt--olive-green-carpenter-jeans": {
+      "assessment": {
+        "points": [
+          25,
+          15,
+          18,
+          12,
+          13
+        ],
+        "note": "Black oversized crew and wide dark olive legs make a coherent dense utility silhouette; close dark values reduce the torso/leg break. One untucked crew only, without an inner, outer or tuck. Reused preview retains cargo-denim pockets, seams and volume, not exact carpenter construction; product boards remain separate. Size, fibre, exact dimensions and personal fit unknown.",
+        "version": "valet-fashion-v39-blue-grey-carpenter-sweatshirts",
+        "reviewed": "2026-12-24",
+        "reviewer": "GitHub Copilot (runtime model identity not exposed to this agent)",
+        "evidence": "Metadata-led 30/20/20/15/15 review; no photographs inspected by this assessment author. Exact whole-palette literal tuples and reservations authored individually, not RGB-distance, random or copied scores. Approximate owner-directed slate #515b62, relaxed/baggy straight brown and blue-grey narrower than wide olive. Same-physical-outfit implicit/explicit charcoal aliases deliberately share an assessment without merging private identities. Unknown size, fibre, weight, dimensions and personal fit; grey/black sweatshirt heavy fleece is only a listing claim. No model, pose, footwear, backdrop or image-quality points, personal rating or editorial-production authority."
+      },
+      "recommendation": {
+        "title": "black-oversized-sweatshirt / olive-green-carpenter-jeans / untucked",
+        "reason": "Black oversized crew and wide dark olive legs make a coherent dense utility silhouette; close dark values reduce the torso/leg break. One untucked crew only, without an inner, outer or tuck. Reused preview retains cargo-denim pockets, seams and volume, not exact carpenter construction; product boards remain separate. Size, fibre, exact dimensions and personal fit unknown.",
+        "score": 0,
+        "status": "held",
+        "mood": "everyday",
+        "principle": "Readable owned utility composition without changing existing curation",
+        "focalPoint": "The selected upper colour hierarchy against the carpenter construction"
+      }
+    },
+    "olive-sweatshirt--olive-green-carpenter-jeans": {
+      "assessment": {
+        "points": [
+          23,
+          14,
+          17,
+          12,
+          12
+        ],
+        "note": "Olive crew above darker wide olive legs is an intentional tonal study; similar hue and the smaller upper shape let the broad lower field dominate. One untucked crew only, without an inner, outer or tuck. Reused preview retains cargo-denim pockets, seams and volume, not exact carpenter construction; product boards remain separate. Size, fibre, exact dimensions and personal fit unknown.",
+        "version": "valet-fashion-v39-blue-grey-carpenter-sweatshirts",
+        "reviewed": "2026-12-24",
+        "reviewer": "GitHub Copilot (runtime model identity not exposed to this agent)",
+        "evidence": "Metadata-led 30/20/20/15/15 review; no photographs inspected by this assessment author. Exact whole-palette literal tuples and reservations authored individually, not RGB-distance, random or copied scores. Approximate owner-directed slate #515b62, relaxed/baggy straight brown and blue-grey narrower than wide olive. Same-physical-outfit implicit/explicit charcoal aliases deliberately share an assessment without merging private identities. Unknown size, fibre, weight, dimensions and personal fit; grey/black sweatshirt heavy fleece is only a listing claim. No model, pose, footwear, backdrop or image-quality points, personal rating or editorial-production authority."
+      },
+      "recommendation": {
+        "title": "olive-sweatshirt / olive-green-carpenter-jeans / untucked",
+        "reason": "Olive crew above darker wide olive legs is an intentional tonal study; similar hue and the smaller upper shape let the broad lower field dominate. One untucked crew only, without an inner, outer or tuck. Reused preview retains cargo-denim pockets, seams and volume, not exact carpenter construction; product boards remain separate. Size, fibre, exact dimensions and personal fit unknown.",
+        "score": 0,
+        "status": "held",
+        "mood": "everyday",
+        "principle": "Readable owned utility composition without changing existing curation",
+        "focalPoint": "The selected upper colour hierarchy against the carpenter construction"
+      }
+    },
+    "mocha-bisque-sweatshirt--olive-green-carpenter-jeans": {
+      "assessment": {
+        "points": [
+          25,
+          16,
+          17,
+          12,
+          13
+        ],
+        "note": "Mocha crew supplies muted warmth against wide dark olive denim; both middle-dark fields compete quietly and the wide legs outweigh the smaller upper. One untucked crew only, without an inner, outer or tuck. Reused preview retains cargo-denim pockets, seams and volume, not exact carpenter construction; product boards remain separate. Size, fibre, exact dimensions and personal fit unknown.",
+        "version": "valet-fashion-v39-blue-grey-carpenter-sweatshirts",
+        "reviewed": "2026-12-24",
+        "reviewer": "GitHub Copilot (runtime model identity not exposed to this agent)",
+        "evidence": "Metadata-led 30/20/20/15/15 review; no photographs inspected by this assessment author. Exact whole-palette literal tuples and reservations authored individually, not RGB-distance, random or copied scores. Approximate owner-directed slate #515b62, relaxed/baggy straight brown and blue-grey narrower than wide olive. Same-physical-outfit implicit/explicit charcoal aliases deliberately share an assessment without merging private identities. Unknown size, fibre, weight, dimensions and personal fit; grey/black sweatshirt heavy fleece is only a listing claim. No model, pose, footwear, backdrop or image-quality points, personal rating or editorial-production authority."
+      },
+      "recommendation": {
+        "title": "mocha-bisque-sweatshirt / olive-green-carpenter-jeans / untucked",
+        "reason": "Mocha crew supplies muted warmth against wide dark olive denim; both middle-dark fields compete quietly and the wide legs outweigh the smaller upper. One untucked crew only, without an inner, outer or tuck. Reused preview retains cargo-denim pockets, seams and volume, not exact carpenter construction; product boards remain separate. Size, fibre, exact dimensions and personal fit unknown.",
+        "score": 0,
+        "status": "held",
+        "mood": "everyday",
+        "principle": "Readable owned utility composition without changing existing curation",
+        "focalPoint": "The selected upper colour hierarchy against the carpenter construction"
+      }
+    },
+    "pink-clay-sweatshirt--olive-green-carpenter-jeans": {
+      "assessment": {
+        "points": [
+          28,
+          19,
+          17,
+          12,
+          14
+        ],
+        "note": "Light blush crew stands clearly above wide dark olive denim; pale pink and muted olive have character, but broad lower panels can dominate the lighter upper shape. One untucked crew only, without an inner, outer or tuck. Reused preview retains cargo-denim pockets, seams and volume, not exact carpenter construction; product boards remain separate. Size, fibre, exact dimensions and personal fit unknown.",
+        "version": "valet-fashion-v39-blue-grey-carpenter-sweatshirts",
+        "reviewed": "2026-12-24",
+        "reviewer": "GitHub Copilot (runtime model identity not exposed to this agent)",
+        "evidence": "Metadata-led 30/20/20/15/15 review; no photographs inspected by this assessment author. Exact whole-palette literal tuples and reservations authored individually, not RGB-distance, random or copied scores. Approximate owner-directed slate #515b62, relaxed/baggy straight brown and blue-grey narrower than wide olive. Same-physical-outfit implicit/explicit charcoal aliases deliberately share an assessment without merging private identities. Unknown size, fibre, weight, dimensions and personal fit; grey/black sweatshirt heavy fleece is only a listing claim. No model, pose, footwear, backdrop or image-quality points, personal rating or editorial-production authority."
+      },
+      "recommendation": {
+        "title": "pink-clay-sweatshirt / olive-green-carpenter-jeans / untucked",
+        "reason": "Light blush crew stands clearly above wide dark olive denim; pale pink and muted olive have character, but broad lower panels can dominate the lighter upper shape. One untucked crew only, without an inner, outer or tuck. Reused preview retains cargo-denim pockets, seams and volume, not exact carpenter construction; product boards remain separate. Size, fibre, exact dimensions and personal fit unknown.",
+        "score": 0,
+        "status": "held",
+        "mood": "everyday",
+        "principle": "Readable owned utility composition without changing existing curation",
+        "focalPoint": "The selected upper colour hierarchy against the carpenter construction"
+      }
+    }
+  }
+}

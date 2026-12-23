@@ -1,4 +1,5 @@
-import { getGarment, hoodieBottoms, hoodieTops, outfitMode, outfitUsesReference, shacketInners, shacketOuters, sweatshirtBottoms, sweatshirtTops, validOutfit, wardrobe, type Outfit } from './wardrobe';
+import { getGarment, hoodieBottoms, hoodieTops, mandarinBottoms, mandarinTops, outfitMode, outfitUsesReference, shacketInners, shacketOuters, sweatshirtBottoms, sweatshirtTops, validOutfit, wardrobe, type Outfit } from './wardrobe';
+import mandarinStyle from './mandarin-style.json' with { type: 'json' };
 import hoodieStyle from './hoodie-style.json' with { type: 'json' };
 import cosplayStyle from './cosplay-style.json' with { type: 'json' };
 import { cosplayGarmentIds, cosplayLookFor } from './cosplay-data';
@@ -40,6 +41,7 @@ function shirtsFor(outfit: Outfit) {
   const top = getGarment(outfit.topId);
   if (top.model === 'hoodie') return hoodieTops();
   if (top.model === 'sweatshirt') return sweatshirtTops();
+  if (top.model === 'mandarin-shirt') return mandarinTops();
   return wardrobe.filter(garment => garment.category === 'top' && garment.model === top.model
     && !cosplayGarmentIds.has(garment.id)
     && (garment.id !== konohaLeafId || !outfit.layered && !carpenterJeansIds.has(outfit.bottomId))
@@ -56,6 +58,7 @@ export function fashionShirts(style: FashionDirection) {
 
 export function fashionTrouserColours(style: FashionDirection, kind: TrouserKind) {
   return style.id === hoodieStyle.styleId ? hoodieBottoms().filter(bottom => bottom.model === kind)
+    : style.id === mandarinStyle.styleId ? mandarinBottoms().filter(bottom => bottom.model === kind)
     : style.id === 'sweatshirts' ? sweatshirtBottoms().filter(bottom => bottom.model === kind)
     : kind === 'carpenter-jeans' && !['grunge', 'oversized-half-sleeve', 'carpenter-jeans'].includes(style.id) ? []
     : kind === 'cargo-jogger' ? [] : trouserColours(kind);
@@ -129,14 +132,26 @@ export const fashionDirections: FashionDirection[] = [
   })),
   ...sweatshirtTops().slice(0, 1).map(top => ({
     id: 'sweatshirts', name: 'Sweatshirts',
-    note: 'One crew-neck sweatshirt, untucked over owned cargo joggers, cargo jeans or open-hem Pleated Joggers. Grey and black share an oversized drop-shoulder construction with rib cuffs and hem; “heavy fleece” is a listing description, not verified fibre or weight. Olive, mocha bisque and pink clay use the separate supplied crew construction. No plain straight-fit jeans, straight cargo trousers, tucked hems or added layers in this edit. Size, fibre, dimensions and personal fit remain unknown. Reused photographs are labelled construction and colour approximations, not new dedicated outfit editorials.',
+    note: 'One crew-neck sweatshirt, untucked over owned cargo joggers, cargo jeans, open-hem Pleated Joggers or any owned carpenter jeans. Grey and black share an oversized drop-shoulder construction with rib cuffs and hem; “heavy fleece” is a listing description, not verified fibre or weight. Olive, mocha bisque and pink clay use the separate supplied crew construction. No plain straight-fit jeans, straight cargo trousers, tucked hems or added layers in this edit. Size, fibre, dimensions and personal fit remain unknown. Carpenter previews retain the cargo-denim photograph’s pockets, seams and volume, not exact carpenter construction. Reused photographs are approximations, not new dedicated outfit editorials.',
     overviewOutfit: { topId: top.id, bottomId: 'black-cargo-joggers' },
     overviewArt: { name: 'styles/sweatshirts-courtyard', alt: 'Sweatshirts reusable family preview: a fictional adult Indian male in a terracotta courtyard playfully tossing an orange above one hand, wearing an oversized grey crew-neck sweatshirt and black cargo joggers. Full face and shoes visible. Generated style approximation; orange and shoes are props, not inventory or a dedicated exact-outfit editorial.' },
     variants: [
       { id: 'sweatshirt-joggers', name: 'Cargo jogger variant', outfit: { topId: top.id, bottomId: 'black-cargo-joggers' } },
       { id: 'sweatshirt-cargo-denim', name: 'Cargo jeans variant', outfit: { topId: top.id, bottomId: 'indigo-cargo-jeans' } },
       { id: 'sweatshirt-pleated', name: 'Pleated jogger variant', outfit: { topId: top.id, bottomId: 'grey-pleated-joggers' } },
+      { id: 'sweatshirt-carpenter', name: 'Carpenter jeans variant', outfit: { topId: top.id, bottomId: 'reddish-brown-carpenter-jeans' } },
     ],
+  })),
+  ...mandarinTops().filter(() => mandarinBottoms().length > 0).slice(0, 1).map(top => ({
+    id: mandarinStyle.styleId, name: mandarinStyle.name,
+    note: mandarinStyle.limits,
+    overviewOutfit: { topId: top.id, bottomId: mandarinBottoms().find(bottom => bottom.id === 'black-cargos')?.id ?? mandarinBottoms()[0].id },
+    variants: (['jeans', 'cargo', 'carpenter-jeans', 'pleated-jogger'] as const).flatMap(kind => {
+      const bottom = mandarinBottoms().find(bottom => bottom.model === kind);
+      return bottom ? [{ id: `mandarin-${kind}`, name: kind === 'pleated-jogger' ? 'Pleated Joggers'
+        : kind === 'carpenter-jeans' ? 'Carpenter jeans' : kind === 'cargo' ? 'Cargo denim' : 'Plain denim',
+        outfit: { topId: top.id, bottomId: bottom.id } }] : [];
+    }),
   })),
   { id: 'psuedo-pleats', name: 'Psuedo Pleats',
     note: 'Owner-confirmed Pleated Joggers: drawstring waist, front vertical pintuck / crease detailing and relaxed straight / wide open hems, not tailored pleats, cargo pockets or gathered cuffs. Tucked Henleys and oversized tops lead; legal untucked variants remain available. Sweatshirts stay untucked; open shackets and half-over-full layers have their own variants. Grey has no supplied photograph and is an approximation. Size, fibre, dimensions and actual fit are unknown. Reused style photographs are not dedicated exact-outfit editorials.',
@@ -145,7 +160,7 @@ export const fashionDirections: FashionDirection[] = [
     variants: [{ id: 'psuedo-pleats', name: 'Pleated Joggers', outfit: { topId: 'black-henley', bottomId: 'grey-pleated-joggers' } }],
   },
   { id: 'carpenter-jeans', name: 'Carpenter jeans',
-    note: 'Two distinct six-pocket carpenter constructions: narrower reddish brown with large front patch pockets, and wider olive with long panels and horizontal seams. Both have a wearer-left hammer loop. Choose an owned oversized half sleeve below, or the crew-inner carpenter variant in Skater fashion; no Henleys, full sleeves alone, sweatshirts, shackets, hoodies or cosplay recipes. The overview is a fictional style study: its black tank top, hammer, shoes and workbench are styling props, not newly owned inventory or a whole-owned recommendation. Reused colour templates are approximate, not dedicated rated editorials.',
+    note: 'Distinct carpenter constructions: reddish brown has owner-corrected relaxed / baggy straight legs and large front patch pockets; olive is wider with long panels and horizontal seams. The registered blue-grey construction, when installed, follows the relaxed straight family, not wide olive. Choose an owned oversized half sleeve below, the crew-inner carpenter variant in Skater fashion, or any owned standalone untucked sweatshirt in Sweatshirts. No Henleys, full sleeves alone, shackets, hoodies or cosplay recipes. The overview is a fictional style study: its black tank top, hammer, shoes and workbench are styling props, not newly owned inventory or a whole-owned recommendation. Reused colour templates retain photographed pockets and volume; sweatshirt previews retain cargo-denim geometry, not exact carpenter construction or fit. They are not dedicated rated editorials.',
     overviewOutfit: { topId: 'deep-black-oversized-tee', bottomId: 'olive-green-carpenter-jeans' },
     overviewArt: { name: 'styles/carpenter-jeans-workbench', alt: 'Fictional adult Indian male in a black tank top and wide olive carpenter jeans marking clamped wood at a workbench. A hammer is supported by its head in the wearer-left thigh loop, handle downward; full face and shoes visible. Tank, tools and shoes are styling props, not inventory or a whole-owned recommendation. Style-only photograph, not a dedicated rated outfit editorial.' },
     variants: [{ id: 'carpenter-half', name: 'Oversized half-sleeve variant', outfit: { topId: 'deep-black-oversized-tee', bottomId: 'olive-green-carpenter-jeans' } }],
@@ -162,6 +177,14 @@ export const fashionDirections: FashionDirection[] = [
 ];
 
 export function fashionOutfit(variant: FashionVariant, untucked: boolean, outer: GalleryOuter = 'charcoal', bottomId = variant.outfit.bottomId, shirtId?: string): Outfit {
+  if (getGarment(variant.outfit.topId).model === 'mandarin-shirt') {
+    const outfit = { topId: shirtId ?? variant.outfit.topId, bottomId };
+    if (trouserKind(bottomId) !== trouserKind(variant.outfit.bottomId)
+      || !mandarinTops().some(top => top.id === outfit.topId) || !validOutfit(outfit)) {
+      throw new Error('Choose an installed mandarin shirt and its allowed owned trouser type, standalone untucked only.');
+    }
+    return outfit;
+  }
   if (variant.id === 'psuedo-pleats') {
     const top = getGarment(shirtId ?? variant.outfit.topId);
     if (!pleatedJoggerIds.has(bottomId) || !['long-sleeve', 'short-sleeve', 'sweatshirt'].includes(top.model)
@@ -193,7 +216,7 @@ export function fashionOutfit(variant: FashionVariant, untucked: boolean, outer:
   }
   const outfit = { ...variant.outfit, topId: shirtId ?? variant.outfit.topId, bottomId };
   if (getGarment(outfit.topId).model === 'sweatshirt') {
-    if (!validOutfit(outfit)) throw new Error('Choose an owned sweatshirt with scoped cargo joggers or cargo jeans, untucked without layers.');
+    if (!validOutfit(outfit)) throw new Error('Choose an owned sweatshirt with scoped utility bottoms, untucked without layers.');
     return outfit;
   }
   if (getGarment(outfit.topId).model === 'hoodie') {

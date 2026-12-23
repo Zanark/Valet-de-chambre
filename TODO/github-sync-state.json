@@ -789,14 +789,56 @@
       "issue": "https://github.com/Zanark/Valet-de-chambre/issues/114",
       "number": 114,
       "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhUT4WA",
-      "bodyHash": "b33d05263587b1126c02abfb3ed14f1f0340a697c0ed8cd1df4f95f4eeb3d9cd",
+      "bodyHash": "6e8332a38ab938ba626d1036d92c2698aed549e029e21a342db0dc154e6d6e8c",
       "status": "In Progress"
     },
     "116_BEN_10_ALIEN_FORCE_JACKET.todo": {
       "issue": "https://github.com/Zanark/Valet-de-chambre/issues/115",
       "number": 115,
       "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhUT4dA",
-      "bodyHash": "63be80a0d5fe6b2e5750fd3ed14aadfdd12054220b43865a8be05197cbabe3e0",
+      "bodyHash": "067b07d2438e5118a3eb73f12b9d34642d43c21d420f87f5765886744dbd8dd1",
+      "status": "In Progress"
+    },
+    "117_RELAXED_BROWN_CARPENTER_PRODUCT.todo": {
+      "issue": "https://github.com/Zanark/Valet-de-chambre/issues/116",
+      "number": 116,
+      "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhUcRf0",
+      "bodyHash": "80c4bdfd80c684f3297c1e4dc8ba391595ffc1c73ae05a35bef02d3517c12aa8",
+      "status": "In Progress"
+    },
+    "118_BLUE_GREY_CARPENTER_ACTION.todo": {
+      "issue": "https://github.com/Zanark/Valet-de-chambre/issues/117",
+      "number": 117,
+      "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhUcRmY",
+      "bodyHash": "5be0dd2fbf7e44b8a67bc557ef33466869f20e7610de0b883b5b51df83e6b0b5",
+      "status": "In Progress"
+    },
+    "119_BROWN_MANDARIN_ACTION.todo": {
+      "issue": "https://github.com/Zanark/Valet-de-chambre/issues/118",
+      "number": 118,
+      "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhUcRrM",
+      "bodyHash": "fcf7b132f6323e11af7223b4a8cf1e04f36b8fe80935c40153c00650e015eadd",
+      "status": "In Progress"
+    },
+    "120_OLIVE_MANDARIN_ACTION.todo": {
+      "issue": "https://github.com/Zanark/Valet-de-chambre/issues/119",
+      "number": 119,
+      "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhUcRxg",
+      "bodyHash": "6d2a0cdef895ecae70212907610129815082517857b0b6690ef67bc08fe8bede",
+      "status": "In Progress"
+    },
+    "121_BLACK_MANDARIN_ACTION.todo": {
+      "issue": "https://github.com/Zanark/Valet-de-chambre/issues/120",
+      "number": 120,
+      "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhUcR5A",
+      "bodyHash": "1e1741ecc5bc38ca8cab27d90dc654b87afcec7beba549a6e018000340a007b1",
+      "status": "In Progress"
+    },
+    "122_LOCAL_MONITOR_AND_PREVIEW_REPAIR.todo": {
+      "issue": "https://github.com/Zanark/Valet-de-chambre/issues/121",
+      "number": 121,
+      "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhUcUVA",
+      "bodyHash": "180d1f1893a4b0ac1f8b1b46804c402a91162144b622d38d7082f442c47efd39",
       "status": "In Progress"
     }
   },

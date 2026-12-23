@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "styleId": "mandarin-collar",
+  "name": "Mandarin Collar Full Sleeve Shirts",
+  "garments": [
+    { "id": "brown-mandarin-collar-shirt", "color": "#352a26", "family": "brown", "construction": "button-through" },
+    { "id": "olive-green-mandarin-collar-shirt", "color": "#292d25", "family": "olive", "construction": "popover" },
+    { "id": "black-mandarin-collar-shirt", "color": "#18191a", "family": "black", "construction": "button-through" }
+  ],
+  "model": "mandarin-shirt",
+  "neckline": "mandarin",
+  "hem": "untucked",
+  "layers": false,
+  "bottomModels": ["jeans", "carpenter-jeans", "pleated-jogger"],
+  "denimCargo": { "model": "cargo", "texture": "denim" },
+  "templatePrefix": "mandarin",
+  "denimTemplateLimits": "Reused straight-denim photograph: selected cargo/carpenter pockets, seams, wash and relaxed or wide leg volume are not reconstructed. Shirt and trouser colour, cloth, dimensions and personal fit remain approximate.",
+  "limits": "Construction support is not inventory. Only explicitly owned Action-generated entries install these shirts. Standalone untucked only, no cargo joggers, tucked variants or extra layers. Honest band-collar photographs retain their actual button-through or short popover front, full cuffs, chest pocket and curved hem. Reused style photographs are not new dedicated exact-outfit editorials, wear evidence or personal likeness."
+}

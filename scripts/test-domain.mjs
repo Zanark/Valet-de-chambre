@@ -6,13 +6,14 @@ import { fileURLToPath } from 'node:url';
 export function domainArgs(workers = '2') {
   if (!['1', '2'].includes(workers)) throw new Error('VALET_DOMAIN_WORKERS must be 1 or 2.');
   return ['run', `--maxWorkers=${workers}`, '--dir', 'tests',
-    'wardrobe.test.ts', 'life.test.ts', 'wardrobe-insights.test.ts', 'spending.test.ts'];
+    'wardrobe.test.ts', 'life.test.ts', 'wardrobe-insights.test.ts', 'spending.test.ts',
+    'carpenter-extension.test.ts', 'mandarin-style.test.ts', 'outfit-preview.test.ts'];
 }
 
 if (resolve(process.argv[1] ?? '') === fileURLToPath(import.meta.url)) {
   const vitest = join(dirname(createRequire(import.meta.url).resolve('vitest/package.json')), 'vitest.mjs');
   const args = [...domainArgs(process.env.VALET_DOMAIN_WORKERS), ...process.argv.slice(2)];
-  console.log(`Domain test concurrency: ${args[1]}. Selection and time limits unchanged.`);
+  console.log(`Domain test concurrency: ${args[1]}. Test time limits unchanged.`);
   const result = spawnSync(process.execPath, [vitest, ...args], { stdio: 'inherit' });
   if (result.error) throw result.error;
   process.exitCode = result.status ?? 1;

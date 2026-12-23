@@ -41,6 +41,28 @@ remain unchanged. The complete reader fixes previously omitted authored garments
 (including carpenter jeans and sweatshirts); a new construction still needs
 deliberate recipes, photographic support and validation before publication.
 
+Two later owner-authorized constructions now have deliberate shared support.
+The exact pending `blue-grey-carpenter-jeans` descriptor is governed by
+`src/carpenter-jeans-contract.json`:115 keys cover both half-sleeve hems,
+ordered crew/skater aliases and five untucked sweatshirts. Existing carpenter
+jeans also gain those sweatshirts without changing their original220 keys.
+The reviewed product is muted slate with relaxed/baggy straight legs; reused
+photographs retain their explicitly disclosed pocket/volume limitations.
+
+`src/mandarin-style.json` closes three prescribed shirt descriptors: brown
+and black full button-through shirts, olive a short-placket popover. These are construction
+facts, not premature inventory. Each shirt uses only installed plain jeans,
+true cargo denim, carpenter jeans or pleated joggers, always standalone
+untucked with canonical `topId--bottomId` keys. No cargo joggers, tucks or
+layers are admitted. Separate actual button-through/popover photographs and
+source-specific masks are required; crew/Henley aliases are not substitutes.
+The owner requires **three separate requests and runs**, despite shared runtime
+and popover bases. Their private15-partner packets are prospective until the
+separate blue-grey carpenter Action actually installs that partner. See
+[the carpenter contract](CARPENTER-CONTRACT.md) and
+[the Mandarin contract](MANDARIN-CONTRACT.md). Local support/review is not a
+claim that any of these Actions has run or deployed.
+
 The separately implemented navy shacket is a narrow outerwear exception:
 `navy-corduroy-shacket`, `#161827`, `model: shacket`, `texture: corduroy`,
 `neckline: spread`. Shared `src/shacket-style.json` fixes eight smooth crew

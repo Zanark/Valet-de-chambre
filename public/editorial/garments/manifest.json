@@ -495,6 +495,13 @@
       "description": "Separately generated garment-only photographic approximation, not an actual owned-garment photograph. Private supplier references are not published."
     },
     {
+      "path": "sources/reddish-brown-carpenter-jeans-relaxed-v2.png",
+      "sha256": "a9c0daf521c36b281943a782ec77c203b98c0a5f041cd126fb4f1e4d58e7067b",
+      "width": 1075,
+      "height": 1463,
+      "description": "New immutable garment-only photographic approximation correcting the owner's relaxed/baggy straight-leg direction; narrower than wide olive. Not an actual owned-garment photograph. Historical source and editions are retained."
+    },
+    {
       "path": "sources/olive-green-carpenter-jeans-product.png",
       "sha256": "42717008bd991a3c61396df0218826246b739e8ed7fadd816c01091445c09517",
       "description": "Separately generated garment-only photographic approximation, not an actual owned-garment photograph. Private supplier references are not published."
@@ -1466,12 +1473,14 @@
     },
     {
       "id": "reddish-brown-carpenter-jeans",
-      "path": "reddish-brown-carpenter-jeans.webp",
+      "path": "revisions/reddish-brown-carpenter-jeans-relaxed-v2.webp",
       "width": 600,
       "height": 800,
-      "sha256": "f079be13ac4bd0b332bf993ea15fcce515e7405d32b4daccdd9cfe8bebd0beb9",
-      "source": "sources/reddish-brown-carpenter-jeans-product.png",
-      "sourceSHA256": "760daf504a987ab721ac37eca15ebf8e66a7a0d1ea523a55101c77e1e83e29e6"
+      "sha256": "c83d64d8f2f27d22a45e718ab786b35e4634e741cf8cf65018f4e9cd312a09ec",
+      "source": "sources/reddish-brown-carpenter-jeans-relaxed-v2.png",
+      "sourceSHA256": "a9c0daf521c36b281943a782ec77c203b98c0a5f041cd126fb4f1e4d58e7067b",
+      "method": "White-background extraction at min(R,G,B)<225; crop alpha bounds; proportional Lanczos reduction within 500x700 on 600x800; lossless WebP editions. Existing white contour/shadow pipeline regularizes alpha only. No drawing, geometry warping, fabric blur, local recolouring, pixel stretching or upscaling.",
+      "replacementReceipt": "sources/reddish-brown-carpenter-jeans-relaxed-v2.json"
     },
     {
       "id": "olive-green-carpenter-jeans",

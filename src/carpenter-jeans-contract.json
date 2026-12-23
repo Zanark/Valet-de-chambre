@@ -1,0 +1,126 @@
+{
+  "schemaVersion": 1,
+  "construction": "carpenter-jeans",
+  "pendingGarment": {
+    "id": "blue-grey-carpenter-jeans",
+    "name": "Blue-grey carpenter jeans",
+    "category": "bottom",
+    "model": "carpenter-jeans",
+    "texture": "denim",
+    "color": "#515b62",
+    "family": "grey",
+    "size": null,
+    "detail": "Owner-directed muted blue-grey / slate, moderately darker than supplied references, not navy or strong blue · Relaxed / baggy straight legs, matching corrected reddish brown and narrower than wide olive · Carpenter utility pockets and wearer-left hammer loop approximate from supplied references · Size, fibre, weight, dimensions and personal fit unknown · Colour and geometry approximate, not a photograph of the actual owned garment · Oversized half sleeves in both hems, crew-inner skater layers, and standalone untucked owned sweatshirts only"
+  },
+  "authoredPartners": [
+    {
+      "id": "reddish-brown-carpenter-jeans",
+      "name": "Reddish brown carpenter jeans",
+      "color": "#704344",
+      "family": "brown",
+      "category": "bottom",
+      "model": "carpenter-jeans",
+      "size": null,
+      "detail": "Owner-confirmed six pockets · Wearer's left thigh hammer loop · Side tool pockets · Reddish brown washed colour · Owner-corrected relaxed / baggy straight legs, narrower than wide olive, not narrow or regular fit · Large front patch pockets · Separate constructions, not recolours · Colour and geometry approximate from listing references · Size, fibre, weight, dimensions and personal fit unknown · Oversized half sleeves, crew-inner skater layering and standalone untucked owned sweatshirts; no Henleys"
+    },
+    {
+      "id": "olive-green-carpenter-jeans",
+      "name": "Olive green carpenter jeans",
+      "color": "#414638",
+      "family": "olive",
+      "category": "bottom",
+      "model": "carpenter-jeans",
+      "size": null,
+      "detail": "Owner-confirmed six pockets · Wearer's left thigh hammer loop · Side tool pockets · Dark muted olive green · Wider straight legs and broad hems · Distinct long front panels and horizontal thigh / knee seams · Separate constructions, not recolours · Colour and geometry approximate from listing references · Size, fibre, weight, dimensions and personal fit unknown · Oversized half sleeves, crew-inner skater layering and standalone untucked owned sweatshirts; no Henleys"
+    },
+    {
+      "id": "grey-oversized-sweatshirt",
+      "name": "Grey oversized sweatshirt",
+      "color": "#999796",
+      "family": "grey",
+      "category": "top",
+      "model": "sweatshirt",
+      "neckline": "crew",
+      "size": null,
+      "detail": "Owner-confirmed same grey/black construction · Oversized drop shoulders · Round rib crew neck · Rib cuffs and hem · “Heavy fleece” per listing, not independently verified · Size, fibre, weight and personal fit unknown"
+    },
+    {
+      "id": "black-oversized-sweatshirt",
+      "name": "Black oversized sweatshirt",
+      "color": "#202022",
+      "family": "black",
+      "category": "top",
+      "model": "sweatshirt",
+      "neckline": "crew",
+      "size": null,
+      "detail": "Owner-confirmed same grey/black construction · Oversized drop shoulders · Round rib crew neck · Rib cuffs and hem · “Heavy fleece” per listing, not independently verified · Size, fibre, weight and personal fit unknown"
+    },
+    {
+      "id": "olive-sweatshirt",
+      "name": "Olive sweatshirt",
+      "color": "#535945",
+      "family": "olive",
+      "category": "top",
+      "model": "sweatshirt",
+      "neckline": "crew",
+      "size": null,
+      "detail": "Separate supplied crew-sweatshirt construction · Slightly dropped shoulder seams · Smooth-looking fine-knit face · Ribbed round neckline, cuffs and straight hem · No assumed fibre, weight, size or personal fit"
+    },
+    {
+      "id": "mocha-bisque-sweatshirt",
+      "name": "Mocha bisque sweatshirt",
+      "color": "#79503d",
+      "family": "brown",
+      "category": "top",
+      "model": "sweatshirt",
+      "neckline": "crew",
+      "size": null,
+      "detail": "Separate supplied crew-sweatshirt construction · Slightly dropped shoulder seams · Smooth-looking fine-knit face · Ribbed round neckline, cuffs and straight hem · No assumed fibre, weight, size or personal fit"
+    },
+    {
+      "id": "pink-clay-sweatshirt",
+      "name": "Pink clay sweatshirt",
+      "color": "#efd0d6",
+      "family": "pink",
+      "category": "top",
+      "model": "sweatshirt",
+      "neckline": "crew",
+      "size": null,
+      "detail": "Owner-corrected light blush pink, not saturated rose; approximate colour, not calibrated dye · Separate supplied crew-sweatshirt construction · Slightly dropped shoulder seams · Smooth-looking fine-knit face · Ribbed round neckline, cuffs and straight hem · No assumed fibre, weight, size or personal fit"
+    }
+  ],
+  "bottomConstructions": {
+    "reddish-brown-carpenter-jeans": "regular",
+    "olive-green-carpenter-jeans": "wide",
+    "blue-grey-carpenter-jeans": "regular"
+  },
+  "constructionLimits": {
+    "regular": "Historical template token only, not a regular-fit claim. Reused brown photograph retains its photographed leg width, patch pockets and seams. Actual reddish-brown and blue-grey are relaxed / baggy straight, narrower than wide olive; blue-grey pocket layout and exact volume are not reconstructed.",
+    "wide": "Reused wide olive photograph retains long panels, horizontal seams and broad hems. Selected construction, pocket placement, dye and exact volume remain approximate."
+  },
+  "outerIds": ["charcoal-half-sleeve", "olive-half-sleeve", "white-half-sleeve", "sand-half-sleeve", "navy-half-sleeve", "deep-black-oversized-tee", "maroon-oversized-tee"],
+  "innerIds": ["charcoal-tee", "white-tee", "sand-tee", "lilac-tee", "red-tee", "grey-ribbed", "light-blue-long-sleeve", "camel-ribbed", "charcoal-ribbed", "olive-green-ribbed", "baby-pink-long-sleeve", "navy-blue-long-sleeve"],
+  "outerColours": {
+    "charcoal-half-sleeve": "charcoal",
+    "olive-half-sleeve": "light-olive",
+    "white-half-sleeve": "cloud-white",
+    "sand-half-sleeve": "warm-sand",
+    "navy-half-sleeve": "navy-blue",
+    "deep-black-oversized-tee": "owned-deep-black-oversized-tee",
+    "maroon-oversized-tee": "owned-maroon-oversized-tee"
+  },
+  "recipes": {
+    "half": { "topIds": "outerIds", "hems": ["untucked", "tucked"], "layers": 1 },
+    "skater": { "innerIds": "innerIds", "outerIds": "outerIds", "innerHem": "tucked", "outerHem": "untucked", "layers": 2, "implicitCharcoalAlias": true },
+    "sweatshirt": { "topIds": ["grey-oversized-sweatshirt", "black-oversized-sweatshirt", "olive-sweatshirt", "mocha-bisque-sweatshirt", "pink-clay-sweatshirt"], "hems": ["untucked"], "layers": 1 }
+  },
+  "sweatshirtTemplateRoutes": {
+    "grey-oversized-sweatshirt": "sweatshirt-oversized-cargo-denim",
+    "black-oversized-sweatshirt": "sweatshirt-oversized-cargo-denim",
+    "olive-sweatshirt": "sweatshirt-relaxed-cargo-denim",
+    "mocha-bisque-sweatshirt": "sweatshirt-relaxed-cargo-denim",
+    "pink-clay-sweatshirt": "sweatshirt-relaxed-cargo-denim"
+  },
+  "sweatshirtTemplateLimits": "Reused sweatshirt / cargo-denim photograph, not a carpenter-construction photograph: retained cargo pockets, seams, leg width and photographed hem do not reconstruct carpenter patch pockets, tool pockets, hammer loop or wide olive geometry. Only garment masks recolour; all unmasked pixels and photographic shading remain. Product boards identify actual selected garments; not exact fit or a dedicated editorial.",
+  "excluded": ["Henleys", "full sleeves alone", "hoodies", "shackets", "cosplay", "tucked sweatshirts", "additional layers"]
+}

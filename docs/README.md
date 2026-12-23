@@ -1,15 +1,45 @@
 # Inside the wardrobe
 
+New private [198-page engineering-book review](book/REVIEW-20261223-KONOHA-ALIEN.md)
+and [509-page/205-scene diary review](journal/REVIEW-20261223-KONOHA-ALIEN.md)
+record native/offline and actual visual checks, exact hashes and frozen
+cutoffs. The [five-subject README review](readme/REVIEW-20261223-KONOHA.md)
+separates retained earlier captures from current source counts.
+Later hosted51368400856 exposes a stale pleated-board expectation188
+instead of194 (six new Konoha groups per bottom). The parent reports both
+exact beige/navy local retests pass27.3s/25.1s, then publishes only that
+one-line test correction as924c3c7eb17965516d7f725ad91161627efa8cf6.
+Application code remainsa3cdb02; follow-up hosted completion, actual Pages
+and public verification are not yet established. Issues stay open.
+
+**New locally qualified source:** [Konoha Leaf tee](KONOHA-LEAF-TEE.md)
+(workstream115) and [Ben10 Alien Force jacket](BEN-10-ALIEN-FORCE.md)
+(116) pass the exact canonical garment-integration gate:
+build174units/environment1/garment12/tools1,14 expected browser passes/
+zero skipped-unexpected-flaky/errors. Source
+`a3cdb02059cefb3f71116f366e3dd98efbd53c7f` is committed/pushed; Pages/
+hosted full-suite/public verification remain separate at this cutoff.
+The source has **69 garments,2604 catalogue groups,2930 variants,
+2537 supported variants and3003 source keys**—different sets, not competing
+outfit totals. The jacket's two-bottom/one-photo exception opens no other
+recipes. The refreshed image-only README preserves five subjects and uses
+the exact owner-selected original Ben v4, with reused earlier UI captures
+explicitly labelled. New private book/journal production is authorized;
+the204-scene predecessor and earlier frozen PDFs are preserved.
+The preceding sixteen-file docs closeout is already in `8b59eed` (contained
+by local `origin/main`), superseding the earlier uncommitted wording below;
+that documentation commit is not a new qualified application release.
+
 **Final corrected application:** `f20d363` / Website51329101333 completes all
 275 exact browser identities/eight shards/deployment and actual public bundle/
 59-asset/1041-image verification. Final custody/zero-copy cleanup passes.
-Workstream114 is DONE; final docs-only publication remains separate and
-uncommitted. [Current release](CURRENT-RELEASE.md) gives exact receipts and
+Workstream114 is DONE; its docs-only closeout is recorded in `8b59eed`,
+separate from application qualification. [Current release](CURRENT-RELEASE.md) gives exact receipts and
 distinguishes frozen PDF cutoffs from later living closeout.
 
 The [engineering book](book/README.md) teaches the product and implementation.
 The [development journal](journal/README.md) tells the separate chronological story.
-The delivered application has **67 owned garments, ten Styles
+At the earlier delivered application's cutoff it had **67 owned garments, ten Styles
 families and ten named Cosplay cards**. The first corrected Pleated Joggers
 source `f65af8d` / Website51323299172 passes build/all275 exact browser identities/
 eight shards and deploys at11:59:38Z. Both actual public bundles and59 changed

@@ -37,7 +37,8 @@ test('konoha-leaf-long-sleeve onboarding retains multicolour panels across all n
       const preview = page.locator('#board-detail [data-template-key]');
       await expect(preview).toHaveAttribute('data-template-family', `konoha-leaf-${hem}-${suffix}`);
       await expect(preview).toHaveAttribute('data-template-ready', 'true');
-      await expect(preview.locator('.template-construction-note').first()).toContainText('without top recolouring');
+      await expect(preview.locator('.template-construction-note')).toHaveCount(0);
+      await expect(page.locator('#board-detail > .template-construction-note').first()).toContainText('without top recolouring');
       const template = (registry as Record<string, { photo: string; masks: { top?: string; bottom?: string; outer?: string } }>)[`konoha-leaf-${hem}-${suffix}`];
       expect(template.masks.top).toBeUndefined();
       const untouched = await preview.evaluate(async (element, registered) => {
