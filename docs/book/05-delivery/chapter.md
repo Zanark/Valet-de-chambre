@@ -3342,6 +3342,18 @@ Before/after equality protects rootdist, served-dist,23 nested indexes/public
 trees,185 changed copies and root index entries. This closes local custody and
 transport; publishing the refreshed registry remains a separate gate. [S168]
 
+Close that gate without rewriting the failed attempt. Registryca7f087 passes
+build/seven hosted shards, but an existing charcoal-rating journey exceeds its
+original30s budget:265 pass, one fails, nine are unrun. The exact case passes
+locally in21.7s; that neither explains nor erases the hosted failure. Rerun only
+the failed native job on identical source and gates. Its34 cases pass and
+deployment succeeds. Final selected reports account for all275 identities;
+retain the job-rerun provenance alongside their zero automatic test retries.
+Public bundles match the isolated build and preceding release,95 actual public
+assets match source and all1003 canonical images remain absent. A restored-file
+lifecycle correction needed no application change. It did need proof at the
+disk, redirect, canvas, hosted-job and actual-public boundaries. [S169]
+
 The same release supplies a useful geometry retry. Suppose a paginated tool
 has four pixels left and the next heading's bounding box fits exactly. Its
 glyphs can still paint four pixels below that box. Checking only the box

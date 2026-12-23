@@ -225,3 +225,21 @@ ready masked canvas without visible image/template failures. The DOM source
 remains localhost; its actual successful responses come from GitHub. No explicit
 owner-browser/server restart or rootdist replacement is performed. Publishing
 and qualifying the refreshed registry is a separate remaining boundary.
+
+That boundary closes withca7f087 and
+[Website51234832342](https://github.com/Zanark/Valet-de-chambre/actions/runs/51234832342).
+The first attempt passes build/seven shards but times out in the existing
+charcoal personal-ratings case:265 passed, one failed, nine unrun; no deployment.
+The exact original-deadline case passes locally in21.7s. Rerun only the failed
+native job on unchanged source, assertions and deadline: its34 cases pass,
+then deployment succeeds03:40:13Z. The final selected eight reports cover all275
+exact identities without skips or automatic test retries. This is a successful
+job rerun, not an uninterrupted first-attempt pass or an explained timeout.
+
+Actual public bundles match the isolated candidate and prior delivered release.
+All95 source-bound public assets agree,90 byte-exact/five JSON newline-only.
+At09:13IST all1003 canonical images remain absent/skip-flagged with no tracked
+deletion. The reported charcoal's final pinned GitHub response is200,
+144774bytes and its original exact SHA256. The5180 listener remains PID176048.
+No application/test/public-tree change was needed; retain the final re-prune
+rule for the next legitimate restoration cycle.

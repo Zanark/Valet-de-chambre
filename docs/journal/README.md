@@ -5,8 +5,16 @@ It preserves the actual brief, attempts, failures, decisions and limits as a
 readable project story for later video-script research.
 
 Canonical editable input: [manuscript.json](manuscript.json).
-The latest maintained feature slice is **v150-the-pictures-came-back**,
-with169 selected scenes. A copied localhost charcoal-image URL reveals actual
+The latest maintained feature slice is **v151-the-same-source-through-the-gate**,
+with170 selected scenes. The refreshed registry reaches Pages after one
+unchanged-source failed-job rerun. Preserve the first265-pass/one-timeout/
+nine-unrun attempt, exact local21.7s diagnostic and final275-identity report
+audit rather than calling this uninterrupted success. Actual public bytes and
+final1003-image absence/pinned recovery agree. No application change or renewed
+PDF is claimed.
+
+The preceding **v150-the-pictures-came-back**
+has169 selected scenes. A copied localhost charcoal-image URL reveals actual
 restoration regrowth, not just misleading address text. The missed cleanup is
 corrected:1003 current published rasters are admitted,7.372GB of pre-existing
 duplicate file bytes removed, protected custody unchanged and actual5180
@@ -14,7 +22,7 @@ redirect/product/editorial/canvas behavior verified on desktop/phone.
 The copied DOM source stays localhost; the bytes now come from pinned GitHub.
 Refreshed-registry hosted qualification and new PDFs remain separate.
 
-The preceding **v149-the-public-wardrobe**,
+The preceding **v149-the-public-wardrobe**
 has168 selected scenes. Exact824cca9/Website51225297755 passes163 domains
 and all275 exact browser identities/eight jobs, then deploys. Actual public
 bundles/95 changed assets and seven disposable public Edge journeys verify
