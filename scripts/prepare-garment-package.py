@@ -27,7 +27,7 @@ def linear(value):
     return np.where(value <= .04045, value / 12.92, ((value + .055) / 1.055) ** 2.4)
 
 
-def recolour(photo, masks, colours, checked=None):
+def recolour(photo, masks, colours, checked=None, colour_scale=.68):
     original = np.asarray(photo.convert("RGBA"))
     output = original.copy()
     luminance = linear(original[:, :, :3].astype(float) / 255) @ np.array([.2126, .7152, .0722])
@@ -44,7 +44,7 @@ def recolour(photo, masks, colours, checked=None):
         if reference <= 0:
             raise ValueError(f"Unusable photographic exposure: {role}")
         colour = colours[role]
-        target = linear(np.array([int(colour[index:index + 2], 16) for index in (1, 3, 5)]) / 255) * .68
+        target = linear(np.array([int(colour[index:index + 2], 16) for index in (1, 3, 5)]) / 255) * colour_scale
         if role == "outer" and checked:
             identity, palette = checked
             y, x = np.indices(luminance.shape)
@@ -55,7 +55,7 @@ def recolour(photo, masks, colours, checked=None):
             else:
                 index = np.where(column == row, 0, np.where((column + row) % 3 == 0, 2,
                                  np.where(column % 2 == row % 2, 3, 1)))
-            target = linear(np.array([[int(value[i:i + 2], 16) for i in (1, 3, 5)] for value in palette]) / 255)[index] * .68
+            target = linear(np.array([[int(value[i:i + 2], 16) for i in (1, 3, 5)] for value in palette]) / 255)[index] * colour_scale
         shading = (luminance / reference) ** .7
         replacement = np.clip(target * shading[:, :, None] / (1 + target * (shading[:, :, None] - 1)), 0, 1)
         srgb = np.floor(255 * np.where(replacement <= .0031308, replacement * 12.92, 1.055 * replacement ** (1 / 2.4) - .055) + .5)
@@ -114,7 +114,8 @@ def prepare(request, output, draft=False):
             colours = {role: owned[ids[-1 if role == "bottom" else 1 if role == "outer" else 0]]["color"] for role in masks}
             outer_id = ids[1] if len(ids) == 3 else None
             result = recolour(photo, masks, colours,
-                              (outer_id, checks[outer_id]["palette"]) if outer_id in checks else None)
+                              (outer_id, checks[outer_id]["palette"]) if outer_id in checks else None,
+                              colour_scale=base.get("colourScale", .68))
             path = preview_root / f"{composition}.png"
             result.save(path, "PNG")
             rendered[composition] = (result, path)

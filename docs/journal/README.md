@@ -1,5 +1,39 @@
 # A wardrobe, not a shopping list
 
+## 24 December 2026 - The photograph had two exposure settings
+
+The first real blue-jeans Action did not reach publication. Its pixel gate
+caught a genuine mismatch: the browser honored the carpenter photograph's0.95
+exposure while Python prepared review images using a hardcoded0.68. Repeating
+the failed case locally produced exactly the same2.3915520833333335 difference.
+Rather than dulling the live image or weakening the check, preparation now
+reads the same registered setting. The five sweatshirt previews and all
+product images remain byte-identical.
+
+Four full preview indexes, ten native samples and the native olive sweatshirt
+were reviewed again before rebinding the changed preview hashes. Official
+non-draft preparation reproduced the new package, then all four blue Edge
+cases passed across103 desktop previews and phone samples at the old thresholds.
+The three separate shirt workers have also returned their own non-draft packets.
+Those are earned local results, not a successful hosted rerun or deployment.
+Earlier frozen PDFs remain unchanged.
+
+## 24 December 2026 - Parent integration and first real Action
+
+The repair below is now promoted and verified in the root: isolated build and
+typecheck,174 complete domain cases,12 runner guards and exactly two disposable
+Edge screenshot regressions pass. The live monitor at5183 serves it locally.
+Reviewed bootstrapf27881b is pushed and actual blue-only Action51430089060
+has started, with planning and Windows preparation successful at readback.
+Deployment/public verification remain pending; no duplicate dispatch was made.
+
+Living **v186-two-views-one-picture** now has208 scenes and169 sources, with
+unique IDs and evidence links checked. Its later scene preserves and corrects
+the parent's mistaken black-popover scope: the supplied black photographs show
+full buttons to the hem. The same separate black task revises its assets while
+brown and olive reproduce their own packages. This is a living-source update,
+not a new rendered or reviewed PDF. Earlier frozen editions below are unchanged.
+
 ## 24 December 2026 — One outfit, two preview decisions
 
 The owner's screenshot showed a working Konoha Leaf/olive-cargo photograph in

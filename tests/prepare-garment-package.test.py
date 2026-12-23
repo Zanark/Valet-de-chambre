@@ -11,6 +11,17 @@ spec.loader.exec_module(module)
 
 
 class PhotographicRecolouring(unittest.TestCase):
+    def test_registered_exposure_override_is_applied_only_inside_garment_masks(self):
+        source = np.full((80, 80, 4), [120, 130, 140, 255], dtype=np.uint8)
+        mask = np.zeros((80, 80, 3), dtype=np.uint8)
+        mask[4:76, 4:76] = 255
+        arguments = (Image.fromarray(source), {"top": Image.fromarray(mask)}, {"top": "#808080"})
+        default = np.asarray(module.recolour(*arguments))
+        brighter = np.asarray(module.recolour(*arguments, colour_scale=.95))
+        self.assertTrue(np.all(brighter[20, 20, :3] > default[20, 20, :3]))
+        self.assertTrue(np.array_equal(brighter[:, :, 3], source[:, :, 3]))
+        self.assertTrue(np.array_equal(brighter[:, :4], source[:, :4]))
+
     def test_multiple_roles_are_recoloured_without_resetting_previous_roles(self):
         source = np.full((80, 80, 4), [120, 130, 140, 255], dtype=np.uint8)
         masks = {}

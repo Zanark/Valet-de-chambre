@@ -1,5 +1,51 @@
 # Current release and historical README qualification
 
+## 24 December: blue carpenter Action and preview repair in progress
+
+Reviewed construction/preview source
+`f27881b83b4f9d6d91a78863b4b5a5aec881af3f` is published to main, including
+the immutable relaxed reddish-brown product, carpenter/sweatshirt support,
+three narrowly scoped Mandarin descriptors and the Konoha screenshot repair.
+Descriptors alone install no garments. The blue request's real
+[Add clothing51430089060](https://github.com/Zanark/Valet-de-chambre/actions/runs/51430089060)
+passed planning and Windows preparation but failed validation: Python's
+hardcoded0.68 exposure did not match the carpenter photograph's registered0.95.
+The exact mean pixel difference2.3915520833333335 was reproduced locally.
+The preparer now honors each base's registered exposure, retaining0.68 as the
+default; browser appearance and all product bytes are unchanged. A new complete
+visual review and non-draft preparation bind the corrected template hash
+`bd82335368438ab0d02b6231c51f7ac086f057e66aa586b8dfea20730550f943`.
+All four scoped blue Edge tests now pass:103 reviewed desktop previews plus
+phone samples, exact pieces, private ratings/saves and exports, with unchanged
+pixel thresholds. Four Python cases pass, including the exposure regression.
+The failed run did not publish or deploy. A new request run is required.
+The redundant queued Website51430088919 was cancelled rather than running a
+second older snapshot behind this publisher. Required onboarding guards and
+its single source-bound qualification are retained.
+
+Root isolated build/typecheck,174 domain cases,12 qualification-runner guards
+and exactly two disposable Edge screenshot regressions pass;33 Actions guards
+pass separately. A private exact-source clone with the reviewed blue package
+actually integrated by the controller also passes174 domains. This is local
+evidence, not a hosted success or public readback. The owner's live monitor
+at `http://127.0.0.1:5183/Valet-de-chambre/` is responsive and serves the fix.
+
+Brown, olive and black shirts retain three independent Agency tasks and
+separate future Actions. Direct final reference inspection corrected the
+parent's mistaken black-popover interpretation: black and brown have full
+button-through fronts, olive has a short placket. The same black worker is
+finished its corrected private product/preview packet. All three independent
+workers returned official non-draft15-recipe packages, not public installations.
+
+The last independently verified earlier deployment is
+`e960a4ed16b301604047d41a09c4093606c36621` /
+[Website51376997840](https://github.com/Zanark/Valet-de-chambre/actions/runs/51376997840):
+build, all eight remaining browser shards and deployment succeeded after the
+owner-directed removal of the three dedicated pleated-jogger suites. Those
+suites remain deleted. Its fresh image-registry/public-byte closeout was not
+performed at that follow-up. The sections below preserve earlier dated release
+receipts; they are not the current source identity or claims about this run.
+
 ## Final qualified application: second gate and custody complete
 
 The final qualified application source is

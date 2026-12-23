@@ -117,8 +117,8 @@ for (const entry of onboardedEntries.filter(entry => requested.has(entry.garment
         return { mean: error / (600 * 800 * 3), changedAlpha, largeErrors };
       }, expected.toString('base64'));
       expect(difference.changedAlpha).toBe(0);
-      expect(difference.mean).toBeLessThan(.25);
-      expect(difference.largeErrors).toBe(0);
+      expect(difference.mean, variant.key).toBeLessThan(.25);
+      expect(difference.largeErrors, variant.key).toBe(0);
       await expect(template.locator('canvas')).toHaveAccessibleName(/Reused fictional model, approximate colours and base fabric/);
       await expect(template.locator('.template-label')).toHaveCount(0);
       if (shacket || variant.hem !== null || variant.garmentIds[0] === 'black-henley') {
