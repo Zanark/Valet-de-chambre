@@ -103,28 +103,34 @@ for (const fixture of [
   }
 });
 
-test('unrated and 3-5-star looks survive reload, avoid recent days and label unavoidable repeats', async ({ page }) => {
-  await page.clock.setFixedTime(new Date('2026-12-18T12:00:00Z'));
+for (const phase of ['fresh', 'restored'] as const) test(`unrated and 3-5-star looks survive reload, avoid recent days and label unavoidable repeats with ${phase} history`, async ({ page }) => {
+  const firstDay = phase === 'fresh' ? 18 : 20;
+  await page.clock.setFixedTime(new Date(`2026-12-${firstDay}T12:00:00Z`));
   await page.addInitScript(() => { Math.random = () => 0; });
   const state = excludedWardrobe();
   const keys = ['white-tee--black-cargos', 'brown-waffle--blue-jeans--untucked',
     'olive-half-sleeve--black-cargos', 'white-tee--black-cargos--light-olive'];
-  keys.slice(0, 3).forEach((key, index) => { state.ratings[key] = index + 3; });
-  delete state.ratings[keys[3]];
-  await seedPrivateWardrobe(page, state);
-  const seen = new Set<string>();
-  for (let day = 18; day <= 21; day++) {
-    await page.clock.setFixedTime(new Date(`2026-12-${day}T12:00:00Z`));
-    await page.locator('[data-nav=random]').click();
-    await page.locator('#random-pick').click();
-    await expect(page.locator('#random-pick')).toBeEnabled();
-    const key = await page.locator('#random-view').getAttribute('data-outfit');
-    expect(keys).toContain(key); expect(seen.has(key!)).toBe(false); seen.add(key!);
-    await expect(page.locator('#random-status')).not.toContainText('This is a repeat');
-    await expect(page.locator('#random-result .personal-rating')).not.toContainText(/1\/5|2\/5/);
-    await page.reload(); await enter(page);
+  keys.slice(0, phase === 'fresh' ? 2 : 3).forEach((key, index) => { state.ratings[key] = index + 3; });
+  if (phase === 'restored') {
+    delete state.ratings[keys[3]];
+    state.recommendationHistory = keys.slice(0, 2).map((key, index) => ({ date: `2026-12-${18 + index}`, key }));
   }
-  expect([...seen].sort()).toEqual(keys.sort());
+  await test.step('Seed the complete rating-only eligibility fixture', async () => seedPrivateWardrobe(page, state));
+  const seen = new Set(phase === 'fresh' ? [] : keys.slice(0, 2));
+  for (let day = firstDay; day <= firstDay + 1; day++) {
+    await test.step(`Pick and reload day ${day}`, async () => {
+      await page.clock.setFixedTime(new Date(`2026-12-${day}T12:00:00Z`));
+      await page.locator('[data-nav=random]').click();
+      await page.locator('#random-pick').click();
+      await expect(page.locator('#random-pick')).toBeEnabled();
+      const key = await page.locator('#random-view').getAttribute('data-outfit');
+      expect(keys).toContain(key); expect(seen.has(key!)).toBe(false); seen.add(key!);
+      await expect(page.locator('#random-status')).not.toContainText('This is a repeat');
+      await expect(page.locator('#random-result .personal-rating')).not.toContainText(/1\/5|2\/5/);
+      await page.reload(); await enter(page);
+    });
+  }
+  expect([...seen].sort()).toEqual((phase === 'fresh' ? keys.slice(0, 2) : keys).sort());
   await page.locator('[data-nav=random]').click();
   await page.locator('#random-pick').click();
   await expect(page.locator('#random-status')).toContainText('This is a repeat');
