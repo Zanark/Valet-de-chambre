@@ -110,75 +110,75 @@
     },
     "garments/beige-pleated-joggers": {
       "path": "editorial/garments/beige-pleated-joggers.webp",
-      "sha256": "cee780609f98039712a3c731d0ff98b0b19b7fe329ea3940bdf8bb4470ab6f0f"
+      "sha256": "41a91cff01bdfcb225e892ecf1425de75e9521cd6f7594c3dc90cc305729109d"
     },
     "garments/transparent/beige-pleated-joggers": {
       "path": "editorial/garments/transparent/beige-pleated-joggers.webp",
-      "sha256": "3652bb13095b06cda41d160e7f5a788edff8855a97c985f5363e98436857bc8c"
+      "sha256": "eae186086b2b54318cc17815d79b21859f1b19954955a7a383b43430bf121e1c"
     },
     "garments/outlined/beige-pleated-joggers": {
       "path": "editorial/garments/outlined/beige-pleated-joggers.webp",
-      "sha256": "ef87af14a7d8f4bde000bfd6c3d12f1ee7c387814de5686a3fb9783df81f9a81"
+      "sha256": "f2252bf9c51c3ae435c7b07f57c4ad8c9776911e0523369ed992ce3c5594bea6"
     },
     "garments/black-pleated-joggers": {
       "path": "editorial/garments/black-pleated-joggers.webp",
-      "sha256": "cbe88f4c7a197115145e2c7a6b52d8079a279d757ce7fb079820aa45a1c69580"
+      "sha256": "42f04781a508e74e7307154978dbfe9cb6c57a012be31e347d8e6879b2aa8dcf"
     },
     "garments/transparent/black-pleated-joggers": {
       "path": "editorial/garments/transparent/black-pleated-joggers.webp",
-      "sha256": "861bce7c0931a74043d8441a18f2b751a4998692a331e6f705d35e849fe30704"
+      "sha256": "02ca660d5316d03e66863cf87baac72f6b2ab6712f41ac3c61db20a8cbc011d1"
     },
     "garments/outlined/black-pleated-joggers": {
       "path": "editorial/garments/outlined/black-pleated-joggers.webp",
-      "sha256": "b16f4ffb8f3fdbe75ed05f6d25ff828aa91dfef5ff673bedbf4c91c3978dff7d"
+      "sha256": "4931103e77dd38b61814c7938afe2f513f44f0329b57f28920381340779b3b84"
     },
     "garments/navy-blue-pleated-joggers": {
       "path": "editorial/garments/navy-blue-pleated-joggers.webp",
-      "sha256": "c5775babab185ed190093206b0d968ef106d76e51d5e46dc1478070d2d6b728f"
+      "sha256": "48028d2a2c77342588529f92a24f373faf25362aeee748811decf44a67312d92"
     },
     "garments/transparent/navy-blue-pleated-joggers": {
       "path": "editorial/garments/transparent/navy-blue-pleated-joggers.webp",
-      "sha256": "00a56402ef23db72792781b0bd9a8acee15ae7aa0256df96a1386e53b5310342"
+      "sha256": "70b47c81b15a5c853185baadfbe597ffb3d25998e7a291b922a5607f6a48eabc"
     },
     "garments/outlined/navy-blue-pleated-joggers": {
       "path": "editorial/garments/outlined/navy-blue-pleated-joggers.webp",
-      "sha256": "adb1e0cb479ae48cbb86f4256d2e0d1306412f338e4386d04cc9f5582e1ebe65"
+      "sha256": "02d06a0e4867ed4a699b526d026613e1e9e830885b84b1fb4e69e4ecdf7bc894"
     },
     "garments/olive-green-pleated-joggers": {
       "path": "editorial/garments/olive-green-pleated-joggers.webp",
-      "sha256": "4cf6aba89e1dcc088410f853e1a0a95d56f0157fe277d227163052a2423984bd"
+      "sha256": "f8a2129f6dcee329240cbe2a7c673ab224f455818ebc813772b4ab0241d6fae5"
     },
     "garments/transparent/olive-green-pleated-joggers": {
       "path": "editorial/garments/transparent/olive-green-pleated-joggers.webp",
-      "sha256": "699cabfc657354244c26a123e44226d47b3ec63fc3ac52bf30a953b44c964c4a"
+      "sha256": "520eb7574823c1a7f83b6ba47b0ef24932c98108869234c986b0037d6a962c08"
     },
     "garments/outlined/olive-green-pleated-joggers": {
       "path": "editorial/garments/outlined/olive-green-pleated-joggers.webp",
-      "sha256": "eb26c436cbc96e7d9d591860c9f1d3695fac6ad98dbdcbaa859189ca85630690"
+      "sha256": "5e6a6cfecbce186a096af9bf2afa16af1542339dfbe8799333d6302eb050e936"
     },
     "garments/brown-pleated-joggers": {
       "path": "editorial/garments/brown-pleated-joggers.webp",
-      "sha256": "3c198a74cbe845f412fd01a6e8d2c1bd7f298c102e719ecdb8f4f2558ba8c0f2"
+      "sha256": "05565f51a42970113d9c7bc1a8ce266105239b6df0f398596c7c63eeccf2d12e"
     },
     "garments/transparent/brown-pleated-joggers": {
       "path": "editorial/garments/transparent/brown-pleated-joggers.webp",
-      "sha256": "803d3d2c6581ffe37c146e5635a7a7e4ed62dd36314c1fd0e68d729f3bbd2cca"
+      "sha256": "697167f1accf8914d1060e46e82b84ee002b45b875cf78437e00ef49ff5108e7"
     },
     "garments/outlined/brown-pleated-joggers": {
       "path": "editorial/garments/outlined/brown-pleated-joggers.webp",
-      "sha256": "c8e5594a02446a90ead7e8f118a5330a478f61ad8f9653831d5d20bbf8f79e8f"
+      "sha256": "676ba50ba334d09c315f058bac80bb30cb5eb1d0856856a2f6b7a7d0fdf38d53"
     },
     "garments/grey-pleated-joggers": {
       "path": "editorial/garments/grey-pleated-joggers.webp",
-      "sha256": "e92d321e810c579c772fc3937e09455be99edde803f8780d595d5c2625adcee6"
+      "sha256": "f35cb348df1764958635591881bb8388937f24ecdeeb5e615dfbfc95d758ca3b"
     },
     "garments/transparent/grey-pleated-joggers": {
       "path": "editorial/garments/transparent/grey-pleated-joggers.webp",
-      "sha256": "742cabb6bb871880bc9c0617dcd01bc00901ee6c76b69e1d81680d71f3b76859"
+      "sha256": "d9a27621856c9edf62c67f9403ee8feb6811126dfa9c8a40497a6201b19a8072"
     },
     "garments/outlined/grey-pleated-joggers": {
       "path": "editorial/garments/outlined/grey-pleated-joggers.webp",
-      "sha256": "1c2ac1170f33ce0f9f09f3826bdbe7eb7d3740f112808f54b8d009897b160386"
+      "sha256": "7cc9292dd7b2012fa46a97448e9ee44160bfb9b978e53fd72d6984e6e9dc6ff4"
     },
     "garments/reddish-brown-carpenter-jeans": {
       "path": "editorial/garments/reddish-brown-carpenter-jeans.webp",

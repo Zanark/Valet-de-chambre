@@ -498,6 +498,14 @@
       "path": "sources/olive-green-carpenter-jeans-product.png",
       "sha256": "42717008bd991a3c61396df0218826246b739e8ed7fadd816c01091445c09517",
       "description": "Separately generated garment-only photographic approximation, not an actual owned-garment photograph. Private supplier references are not published."
+    },
+    {
+      "path": "sources/pleated-joggers-stitched-v2.webp",
+      "sha256": "7ccf942f7db705c0bbfd0c26deffdced0ca980cb766295313659c2f485ffe50e",
+      "width": 1086,
+      "height": 1448,
+      "tool": "image_generation",
+      "provenance": "Owner-requested garment-only photographic construction correction. Historical master retained."
     }
   ],
   "garments": [
@@ -1373,74 +1381,74 @@
     {
       "id": "beige-pleated-joggers",
       "path": "beige-pleated-joggers.webp",
-      "sha256": "cee780609f98039712a3c731d0ff98b0b19b7fe329ea3940bdf8bb4470ab6f0f",
+      "sha256": "41a91cff01bdfcb225e892ecf1425de75e9521cd6f7594c3dc90cc305729109d",
       "width": 600,
       "height": 800,
-      "source": "sources/pleated-joggers-beige-master.webp",
-      "sourceSHA256": "b5f96d53681e24adc13700dad2c6d2982821c91100b36ac41c9a1acef23c2cd7",
-      "generatedMasterPNG_SHA256": "75862f0866b6b61921cfbd36062d4bae25bde38cb650ecaae8ee2d724ba6928a",
-      "method": "Generated beige garment-only photographic master; local masked linear-light colour derivative and white-background extraction. Not actual-owned photography.",
-      "limits": "Grey has no supplied photograph. All six colours and retained base construction are approximate. No fibre, size or actual fit inferred."
+      "source": "sources/pleated-joggers-stitched-v2.webp",
+      "sourceSHA256": "7ccf942f7db705c0bbfd0c26deffdced0ca980cb766295313659c2f485ffe50e",
+      "generatedMasterPNG_SHA256": "1c94f589c1e54a8862ac7dfe2780d6973b47600a1335786724e0048703630992",
+      "method": "Corrected garment-only photographic master: continuous sewn raised front pintucks form long trouser-like front folds on both jogger legs; local linear-light colour derivative. Not actual-owned photography.",
+      "limits": "All dyes and geometry approximate; navy and olive darkened by owner direction, not calibrated samples. Grey has no supplied photograph. No fibre, size or actual fit inferred."
     },
     {
       "id": "black-pleated-joggers",
       "path": "black-pleated-joggers.webp",
-      "sha256": "cbe88f4c7a197115145e2c7a6b52d8079a279d757ce7fb079820aa45a1c69580",
+      "sha256": "42f04781a508e74e7307154978dbfe9cb6c57a012be31e347d8e6879b2aa8dcf",
       "width": 600,
       "height": 800,
-      "source": "sources/pleated-joggers-beige-master.webp",
-      "sourceSHA256": "b5f96d53681e24adc13700dad2c6d2982821c91100b36ac41c9a1acef23c2cd7",
-      "generatedMasterPNG_SHA256": "75862f0866b6b61921cfbd36062d4bae25bde38cb650ecaae8ee2d724ba6928a",
-      "method": "Generated beige garment-only photographic master; local masked linear-light colour derivative and white-background extraction. Not actual-owned photography.",
-      "limits": "Grey has no supplied photograph. All six colours and retained base construction are approximate. No fibre, size or actual fit inferred."
+      "source": "sources/pleated-joggers-stitched-v2.webp",
+      "sourceSHA256": "7ccf942f7db705c0bbfd0c26deffdced0ca980cb766295313659c2f485ffe50e",
+      "generatedMasterPNG_SHA256": "1c94f589c1e54a8862ac7dfe2780d6973b47600a1335786724e0048703630992",
+      "method": "Corrected garment-only photographic master: continuous sewn raised front pintucks form long trouser-like front folds on both jogger legs; local linear-light colour derivative. Not actual-owned photography.",
+      "limits": "All dyes and geometry approximate; navy and olive darkened by owner direction, not calibrated samples. Grey has no supplied photograph. No fibre, size or actual fit inferred."
     },
     {
       "id": "navy-blue-pleated-joggers",
       "path": "navy-blue-pleated-joggers.webp",
-      "sha256": "c5775babab185ed190093206b0d968ef106d76e51d5e46dc1478070d2d6b728f",
+      "sha256": "48028d2a2c77342588529f92a24f373faf25362aeee748811decf44a67312d92",
       "width": 600,
       "height": 800,
-      "source": "sources/pleated-joggers-beige-master.webp",
-      "sourceSHA256": "b5f96d53681e24adc13700dad2c6d2982821c91100b36ac41c9a1acef23c2cd7",
-      "generatedMasterPNG_SHA256": "75862f0866b6b61921cfbd36062d4bae25bde38cb650ecaae8ee2d724ba6928a",
-      "method": "Generated beige garment-only photographic master; local masked linear-light colour derivative and white-background extraction. Not actual-owned photography.",
-      "limits": "Grey has no supplied photograph. All six colours and retained base construction are approximate. No fibre, size or actual fit inferred."
+      "source": "sources/pleated-joggers-stitched-v2.webp",
+      "sourceSHA256": "7ccf942f7db705c0bbfd0c26deffdced0ca980cb766295313659c2f485ffe50e",
+      "generatedMasterPNG_SHA256": "1c94f589c1e54a8862ac7dfe2780d6973b47600a1335786724e0048703630992",
+      "method": "Corrected garment-only photographic master: continuous sewn raised front pintucks form long trouser-like front folds on both jogger legs; local linear-light colour derivative. Not actual-owned photography.",
+      "limits": "All dyes and geometry approximate; navy and olive darkened by owner direction, not calibrated samples. Grey has no supplied photograph. No fibre, size or actual fit inferred."
     },
     {
       "id": "olive-green-pleated-joggers",
       "path": "olive-green-pleated-joggers.webp",
-      "sha256": "4cf6aba89e1dcc088410f853e1a0a95d56f0157fe277d227163052a2423984bd",
+      "sha256": "f8a2129f6dcee329240cbe2a7c673ab224f455818ebc813772b4ab0241d6fae5",
       "width": 600,
       "height": 800,
-      "source": "sources/pleated-joggers-beige-master.webp",
-      "sourceSHA256": "b5f96d53681e24adc13700dad2c6d2982821c91100b36ac41c9a1acef23c2cd7",
-      "generatedMasterPNG_SHA256": "75862f0866b6b61921cfbd36062d4bae25bde38cb650ecaae8ee2d724ba6928a",
-      "method": "Generated beige garment-only photographic master; local masked linear-light colour derivative and white-background extraction. Not actual-owned photography.",
-      "limits": "Grey has no supplied photograph. All six colours and retained base construction are approximate. No fibre, size or actual fit inferred."
+      "source": "sources/pleated-joggers-stitched-v2.webp",
+      "sourceSHA256": "7ccf942f7db705c0bbfd0c26deffdced0ca980cb766295313659c2f485ffe50e",
+      "generatedMasterPNG_SHA256": "1c94f589c1e54a8862ac7dfe2780d6973b47600a1335786724e0048703630992",
+      "method": "Corrected garment-only photographic master: continuous sewn raised front pintucks form long trouser-like front folds on both jogger legs; local linear-light colour derivative. Not actual-owned photography.",
+      "limits": "All dyes and geometry approximate; navy and olive darkened by owner direction, not calibrated samples. Grey has no supplied photograph. No fibre, size or actual fit inferred."
     },
     {
       "id": "brown-pleated-joggers",
       "path": "brown-pleated-joggers.webp",
-      "sha256": "3c198a74cbe845f412fd01a6e8d2c1bd7f298c102e719ecdb8f4f2558ba8c0f2",
+      "sha256": "05565f51a42970113d9c7bc1a8ce266105239b6df0f398596c7c63eeccf2d12e",
       "width": 600,
       "height": 800,
-      "source": "sources/pleated-joggers-beige-master.webp",
-      "sourceSHA256": "b5f96d53681e24adc13700dad2c6d2982821c91100b36ac41c9a1acef23c2cd7",
-      "generatedMasterPNG_SHA256": "75862f0866b6b61921cfbd36062d4bae25bde38cb650ecaae8ee2d724ba6928a",
-      "method": "Generated beige garment-only photographic master; local masked linear-light colour derivative and white-background extraction. Not actual-owned photography.",
-      "limits": "Grey has no supplied photograph. All six colours and retained base construction are approximate. No fibre, size or actual fit inferred."
+      "source": "sources/pleated-joggers-stitched-v2.webp",
+      "sourceSHA256": "7ccf942f7db705c0bbfd0c26deffdced0ca980cb766295313659c2f485ffe50e",
+      "generatedMasterPNG_SHA256": "1c94f589c1e54a8862ac7dfe2780d6973b47600a1335786724e0048703630992",
+      "method": "Corrected garment-only photographic master: continuous sewn raised front pintucks form long trouser-like front folds on both jogger legs; local linear-light colour derivative. Not actual-owned photography.",
+      "limits": "All dyes and geometry approximate; navy and olive darkened by owner direction, not calibrated samples. Grey has no supplied photograph. No fibre, size or actual fit inferred."
     },
     {
       "id": "grey-pleated-joggers",
       "path": "grey-pleated-joggers.webp",
-      "sha256": "e92d321e810c579c772fc3937e09455be99edde803f8780d595d5c2625adcee6",
+      "sha256": "f35cb348df1764958635591881bb8388937f24ecdeeb5e615dfbfc95d758ca3b",
       "width": 600,
       "height": 800,
-      "source": "sources/pleated-joggers-beige-master.webp",
-      "sourceSHA256": "b5f96d53681e24adc13700dad2c6d2982821c91100b36ac41c9a1acef23c2cd7",
-      "generatedMasterPNG_SHA256": "75862f0866b6b61921cfbd36062d4bae25bde38cb650ecaae8ee2d724ba6928a",
-      "method": "Generated beige garment-only photographic master; local masked linear-light colour derivative and white-background extraction. Not actual-owned photography.",
-      "limits": "Grey has no supplied photograph. All six colours and retained base construction are approximate. No fibre, size or actual fit inferred."
+      "source": "sources/pleated-joggers-stitched-v2.webp",
+      "sourceSHA256": "7ccf942f7db705c0bbfd0c26deffdced0ca980cb766295313659c2f485ffe50e",
+      "generatedMasterPNG_SHA256": "1c94f589c1e54a8862ac7dfe2780d6973b47600a1335786724e0048703630992",
+      "method": "Corrected garment-only photographic master: continuous sewn raised front pintucks form long trouser-like front folds on both jogger legs; local linear-light colour derivative. Not actual-owned photography.",
+      "limits": "All dyes and geometry approximate; navy and olive darkened by owner direction, not calibrated samples. Grey has no supplied photograph. No fibre, size or actual fit inferred."
     },
     {
       "id": "reddish-brown-carpenter-jeans",

@@ -69,7 +69,7 @@ describe('Pleated Joggers bounded owned integration', () => {
         expect(matchCollection(outfitGarmentIds(look), look)).toEqual(look);
         expect(hasOutfitArtwork(look)).toBe(false);
         expect(describeOutfit(look)).toMatchObject({ status: 'held', score: 0 });
-        expect(review).toMatchObject({ edition: 'valet-fashion-v34-pleated-joggers', reference: false });
+        expect(review).toMatchObject({ edition: 'valet-fashion-v35-stitched-pintucks', reference: false });
         review.points.forEach((point, index) => expect(Number.isInteger(point) && point >= 0 && point <= scoreRubric[index].maximum).toBe(true));
         expect(review.total).toBe(review.points.reduce((sum, point) => sum + point, 0));
         expect(review.note).toContain(getGarment(look.topId).name);
@@ -130,6 +130,11 @@ describe('Pleated Joggers bounded owned integration', () => {
     for (const base of bases.values()) {
       expect(sha256(`public/${base.photo}`)).toBe(base.sha256);
       for (const mask of Object.values(base.masks)) expect(readFileSync(`public/${mask!}`).subarray(1, 4).toString()).toBe('PNG');
+      expect(base.constructionRepair).toBeDefined();
+      const repair = base.constructionRepair!;
+      expect(sha256(`public/${repair.mask}`)).toBe(repair.maskSHA256);
+      expect(sha256(`public/${repair.hiddenDrawcordMask}`)).toBe(repair.hiddenDrawcordMaskSHA256);
+      expect(sha256(`public/${repair.historicalPhoto}`)).not.toBe(base.sha256);
     }
     expect(photoTemplateFor(boardForOutfit({ topId: 'black-henley', bottomId: ids[0] })!).photo)
       .not.toBe(photoTemplateFor(boardForOutfit({ topId: 'black-henley', bottomId: ids[0], tuck: 'untucked' })!).photo);
@@ -174,7 +179,7 @@ describe('Pleated Joggers bounded owned integration', () => {
     for (const candidate of looks.filter(look => look.bottomId === bottom)) {
       const request = combinationRequest(outfitGarmentIds(candidate), 'https://zanark.github.io/Valet-de-chambre/', '2026-12-23T00:00:00Z', candidate);
       expect(request.selection.requestedHem).toBe(outfitTuck(candidate));
-      expect(request.assessment!.edition).toBe('valet-fashion-v34-pleated-joggers');
+      expect(request.assessment!.edition).toBe('valet-fashion-v35-stitched-pintucks');
       const piece = request.selection.pieces.find(piece => piece.id === candidate.bottomId)!;
       expect(piece.reference.url).toMatch(/outlined\/[\w-]+\.webp\?v=[a-f0-9]{12}$/);
       expect(sha256(piece.reference.repositoryPath)).toBe(sha256(`public/editorial/garments/outlined/${candidate.bottomId}.webp`));

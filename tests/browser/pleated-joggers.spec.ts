@@ -2,6 +2,7 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { expect, test } from '@playwright/test';
 import { pleatedJoggerProducts } from '../../src/pleated-jogger-data';
 import { wardrobe } from '../../src/wardrobe';
+import templates from '../../src/outfit-photo-templates.json' with { type: 'json' };
 import { boardCard, bounds, click, enter, openOptions, openStyle, screen } from './viewport-helpers';
 
 for (const garment of pleatedJoggerProducts) {
@@ -24,7 +25,7 @@ for (const garment of pleatedJoggerProducts) {
     await page.locator('.panel-tabs [data-panel=combinations]').click();
     const family = await openStyle(page, 'psuedo-pleats');
     await expect(family.locator('summary strong')).toHaveText('Psuedo Pleats');
-    await expect(family.locator('summary img')).toHaveAttribute('src', /styles\/psuedo-pleats-protein-mart\.webp\?v=/);
+    await expect(family.locator('summary img')).toHaveAttribute('src', /styles\/psuedo-pleats-stitched-v2\.webp\?v=/);
     await expect.poll(() => family.locator('summary img').evaluate((image: HTMLImageElement) => image.complete && image.naturalWidth >= 1000)).toBe(true);
     expect(await family.locator('[data-gallery-bottom] option').evaluateAll(options => options.map(option => (option as HTMLOptionElement).value)))
       .toEqual(pleatedJoggerProducts.map(product => product.id));
@@ -61,7 +62,10 @@ for (const garment of pleatedJoggerProducts) {
       await expect(preview.locator('.template-construction-note')).toBeVisible();
       if (garment.id === 'grey-pleated-joggers') await expect(preview.locator('.template-construction-note')).toContainText('Grey has no supplied photograph');
       await expect(page.locator('#selected-look [data-selected-piece]')).toHaveCount(route.hem === 'layered' ? 3 : 2);
-      const audit = await preview.evaluate(async element => {
+      await expect(preview.locator('.template-construction-note')).toContainText('waist cord tucked inside');
+      const base = (templates as Record<string, { masks: Record<string, string>; constructionRepair?: { historicalPhoto: string; mask: string; hiddenDrawcordMask: string } }>)[`pleated-${route.base}${route.base === 'sweatshirt' ? '-untucked' : ''}`];
+      expect(base.constructionRepair).toBeDefined();
+      const audit = await preview.evaluate(async (element, configuration) => {
         const canvas = element.querySelector('canvas')!;
         const rendered = canvas.getContext('2d')!.getImageData(0, 0, 600, 800).data;
         const photo = (element as HTMLElement).dataset.templatePhoto!;
@@ -72,21 +76,53 @@ for (const garment of pleatedJoggerProducts) {
           return context.getImageData(0, 0, 600, 800).data;
         };
         const source = await decode(photo);
-        const roles = /\/(?:layered|shacket)\.webp$/.test(photo) ? ['top', 'outer', 'bottom'] : ['top', 'bottom'];
-        const masks = await Promise.all(roles.map(role => decode(photo.replace('.webp', `-${role}.png`))));
-        let changed = 0, outsideChanged = 0, unmasked = 0;
+        const masks = await Promise.all(configuration.masks.map(decode));
+        const historical = await decode(configuration.repair.historicalPhoto);
+        const repair = await decode(configuration.repair.mask);
+        const hiddenCord = await decode(configuration.repair.hiddenDrawcordMask);
+        let changed = 0, outsideChanged = 0, unmasked = 0, outsideRepairChanged = 0, repaired = 0;
+        let formerlyWhiteCordPixels = 0, remainingWhiteCordPixels = 0;
         for (let offset = 0; offset < rendered.length; offset += 4) {
           const inside = masks.some(mask => mask[offset] > 0);
           const different = [0, 1, 2, 3].some(channel => rendered[offset + channel] !== source[offset + channel]);
           if (!inside) { unmasked++; if (different) outsideChanged++; }
           if (different) changed++;
+          const constructionChanged = [0, 1, 2, 3].some(channel => source[offset + channel] !== historical[offset + channel]);
+          if (constructionChanged) { repaired++; if (!repair[offset]) outsideRepairChanged++; }
+          if (hiddenCord[offset] > 250 && Math.min(historical[offset], historical[offset + 1], historical[offset + 2]) > 185) {
+            formerlyWhiteCordPixels++;
+            if (Math.min(source[offset], source[offset + 1], source[offset + 2]) > 185) remainingWhiteCordPixels++;
+          }
         }
-        return { changed, outsideChanged, unmasked, png: canvas.toDataURL('image/png').split(',')[1] };
-      });
+        const luminance = (x: number, y: number) => {
+          const offset = (y * 600 + x) * 4;
+          return rendered[offset] * .2126 + rendered[offset + 1] * .7152 + rendered[offset + 2] * .0722;
+        };
+        const detailContrast = [[234, 235, 240], [339, 354, 368]].map(xs => {
+          const contrasts = [];
+          for (let y = 430; y < 610; y += 4) {
+            const fraction = y <= 525 ? (y - 428) / 97 : (y - 525) / 88;
+            const start = y <= 525 ? 0 : 1;
+            const x = Math.round(xs[start] + (xs[start + 1] - xs[start]) * fraction);
+            const values = Array.from({ length: 11 }, (_, i) => luminance(x - 5 + i, y));
+            contrasts.push(Math.max(...values) - Math.min(...values));
+          }
+          return contrasts.sort((a, b) => a - b)[Math.floor(contrasts.length / 2)];
+        });
+        return { changed, outsideChanged, unmasked, outsideRepairChanged, repaired, detailContrast,
+          formerlyWhiteCordPixels, remainingWhiteCordPixels,
+          png: canvas.toDataURL('image/png').split(',')[1] };
+      }, { masks: Object.values(base.masks), repair: base.constructionRepair! });
       expect(audit.changed).toBeGreaterThan(10000);
       expect(audit.outsideChanged).toBe(0);
       expect(audit.unmasked).toBeGreaterThan(200000);
+      expect(audit.outsideRepairChanged).toBe(0);
+      expect(audit.repaired).toBeGreaterThan(1000);
+      expect(audit.remainingWhiteCordPixels).toBe(0);
+      expect(audit.detailContrast.every(contrast => contrast >= 4.8), JSON.stringify(audit.detailContrast)).toBe(true);
       await writeFile(`${directory}/${route.base}.png`, Buffer.from(audit.png, 'base64'));
+      const { png, ...metrics } = audit;
+      await writeFile(`${directory}/${route.base}-audit.json`, JSON.stringify(metrics, null, 2));
     }
 
     await page.getByRole('button', { name: 'All outfits', exact: true }).click();
@@ -101,7 +137,7 @@ for (const garment of pleatedJoggerProducts) {
     await click(page, page.locator('#board-export'));
     const request = JSON.parse(await readFile((await (await pending).path())!, 'utf8'));
     expect(request.selection).toMatchObject({ garmentIds: ['black-henley', garment.id], requestedHem: 'untucked', layerOrder: ['black-henley'], status: 'catalogued' });
-    expect(request.assessment.edition).toBe('valet-fashion-v34-pleated-joggers');
+    expect(request.assessment.edition).toBe('valet-fashion-v35-stitched-pintucks');
     expect(request.template).toMatchObject({ style: 'pleated-henley-untucked', approximate: true, generatedImageFiles: 0 });
     expect(request.imageGeneration).toMatchObject({ personalRating: null, eligible: false, automaticGeneration: false, status: 'rate-first' });
     for (const piece of request.selection.pieces) expect(piece.reference.url).toMatch(/outlined\/[\w-]+\.webp\?v=[a-f0-9]{12}$/);
@@ -128,7 +164,7 @@ for (const garment of pleatedJoggerProducts) {
     const choices = handoff.outfitChoices.filter((look: { outfit: { bottomId: string } }) => look.outfit.bottomId === garment.id);
     expect(choices).toHaveLength(179);
     expect(choices.every((look: { fashionAssessment: { edition: string }; template: { approximate: boolean } }) =>
-      look.fashionAssessment.edition === 'valet-fashion-v34-pleated-joggers' && look.template.approximate)).toBe(true);
+      look.fashionAssessment.edition === 'valet-fashion-v35-stitched-pintucks' && look.template.approximate)).toBe(true);
     expect(handoff.privateTools.combinationRatings[`black-henley--${garment.id}`] ?? handoff.privateTools.ratings[`${key}--untucked`]).toBe(4);
     expect(handoff.preferences.saved.some((look: { id: string }) => look.id === `${key}--untucked`)).toBe(true);
     expect(handoff.imageCoverage.combinations.filter((row: { garmentIds: string[] }) => row.garmentIds.includes(garment.id))).toHaveLength(212);

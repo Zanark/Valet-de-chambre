@@ -11,6 +11,7 @@ import { standaloneCosplayFor } from './standalone-cosplay';
 import { cosplayHems } from './cosplay-hems';
 
 type PhotoBase = { family: string; photo: string; sha256: string; masks: { top?: string; outer?: string; bottom?: string }; colourScale?: number; fixedPhotograph?: boolean; smoothHenleyTopMask?: string; limits: string;
+  constructionRepair?: { historicalPhoto: string; mask: string; maskSHA256: string; hiddenDrawcordMask: string; hiddenDrawcordMaskSHA256: string; generatedMasterPNG_SHA256: string };
   crop?: { x: number; y: number; width: number; height: number; sourceWidth: number; sourceHeight: number } };
 type PreparedBase = { pixels: ImageData; masks: { role: 'top' | 'outer' | 'bottom'; pixels: Uint8ClampedArray; reference: number }[] };
 const templates: Record<string, PhotoBase> = registeredTemplates;
@@ -110,7 +111,7 @@ export function outfitTemplate(recipe: OutfitVariant): string {
     ${getGarment(recipe.garmentIds[recipe.garmentIds.length - 1]).model === 'carpenter-jeans'
       ? '<span class="template-construction-note">Reused carpenter photograph: selected shirt texture, exact pockets, seams and volume remain approximate. Distinct regular brown / wide olive bases; not exact fit.</span>' : ''}
     ${getGarment(recipe.garmentIds[recipe.garmentIds.length - 1]).model === 'pleated-jogger'
-      ? `<span class="template-construction-note">Reused photographic construction: selected texture, pockets and volume approximate.${recipe.garmentIds.includes('grey-pleated-joggers') ? ' Grey has no supplied photograph.' : ''}</span>` : ''}
+      ? `<span class="template-construction-note">Sewn pintucks form trouser-like front folds; waist cord tucked inside. Reused photographic construction: fold depth, selected texture, pockets, volume and dyes approximate.${recipe.garmentIds.includes('grey-pleated-joggers') ? ' Grey has no supplied photograph.' : ''}</span>` : ''}
   </span>`;
 }
 

@@ -466,104 +466,185 @@
   },
   "pleated-henley-tucked": {
     "family": "pleated-henley-tucked",
-    "photo": "editorial/templates/pleated-joggers/henley-tucked.webp",
-    "sha256": "e5cbdb46625c48d385c0e627b2198aeff14da88909261b6f849aeef88b1345f7",
+    "photo": "editorial/templates/pleated-joggers/henley-tucked-pintuck-v2.webp",
+    "sha256": "e0f554831c84fa41b78f810f967a65e678440ef4ccd31caf058e4b7f663030f1",
     "masks": {
       "top": "editorial/templates/pleated-joggers/henley-tucked-top.png",
-      "bottom": "editorial/templates/pleated-joggers/henley-tucked-bottom.png"
+      "bottom": "editorial/templates/pleated-joggers/henley-tucked-bottom-pintuck-v2.png"
     },
     "colourScale": 0.95,
-    "limits": "Reused fictional adult Indian male style photograph; approximate garment colour and retained photographic geometry, not exact owned fit, calibrated dye or fibre. Open-hem joggers have no cargo pockets or ankle cuffs. The base retains a heather-like photographic surface and approximate pintuck, waist and pocket construction; selected smooth/ribbed/waffle fabric and oversized volume are not reproduced exactly. All unmasked pixels remain unchanged; bottle, shop and shoes are display props, not inventory. Pose uniqueness review is owner-deferred, not passed."
+    "limits": "Reused fictional adult Indian male style photograph; approximate garment colour and retained photographic geometry, not exact owned fit, calibrated dye or fibre. Open-hem joggers have no cargo pockets or ankle cuffs. The base retains a heather-like photographic surface and approximate pintuck, waist and pocket construction; selected smooth/ribbed/waffle fabric and oversized volume are not reproduced exactly. All unmasked pixels remain unchanged; bottle, shop and shoes are display props, not inventory. Pose uniqueness review is owner-deferred, not passed. Corrected sewn raised front pintucks form long trouser-like folds in these jogger legs. Photographic front-fold strips intersect the eroded original bottom mask; the owner-directed concealed drawcord is a separately bounded waist repair added to the cloth mask. Silhouettes and all pixels outside these repairs are unchanged. Fold depth, seam alignment and cloth remain approximate, not exact owned construction. Product references retain the real drawstring-waist construction; the model preview styles the cord tucked inside.",
+    "constructionRepair": {
+      "historicalPhoto": "editorial/templates/pleated-joggers/henley-tucked.webp",
+      "mask": "editorial/templates/pleated-joggers/henley-tucked-pintuck-detail-v2.png",
+      "maskSHA256": "499f619d8a72367a345795693f735ba0e17a7569b57c0b2ff59968ff816b04fb",
+      "historicalBottomMask": "editorial/templates/pleated-joggers/henley-tucked-bottom.png",
+      "hiddenDrawcordMask": "editorial/templates/pleated-joggers/henley-tucked-hidden-cord-v2.png",
+      "hiddenDrawcordMaskSHA256": "05cadbab0bbf10f1b08f75a83fdf63730903e4255d19eb6c8be10f355393954c",
+      "generatedMasterPNG_SHA256": "f6dc78e4161f022aa47aab35992cd530c52f61744a1fe2e437667a40e8afcd26"
+    }
   },
   "pleated-henley-untucked": {
     "family": "pleated-henley-untucked",
-    "photo": "editorial/templates/pleated-joggers/henley-untucked.webp",
-    "sha256": "89632c59eb8b269e4d646bd669bc4a2ca0518e4a062b35e4cb455ff24ca71a5d",
+    "photo": "editorial/templates/pleated-joggers/henley-untucked-pintuck-v2.webp",
+    "sha256": "3ad2418d0d42d27f59e8f8f48bcaf3bc4aeb764bb550772b0811a3693d363138",
     "masks": {
       "top": "editorial/templates/pleated-joggers/henley-untucked-top.png",
-      "bottom": "editorial/templates/pleated-joggers/henley-untucked-bottom.png"
+      "bottom": "editorial/templates/pleated-joggers/henley-untucked-bottom-pintuck-v2.png"
     },
     "colourScale": 0.95,
-    "limits": "Reused fictional adult Indian male style photograph; approximate garment colour and retained photographic geometry, not exact owned fit, calibrated dye or fibre. Open-hem joggers have no cargo pockets or ankle cuffs. The base retains a heather-like photographic surface and approximate pintuck, waist and pocket construction; selected smooth/ribbed/waffle fabric and oversized volume are not reproduced exactly. All unmasked pixels remain unchanged; bottle, shop and shoes are display props, not inventory. Pose uniqueness review is owner-deferred, not passed."
+    "limits": "Reused fictional adult Indian male style photograph; approximate garment colour and retained photographic geometry, not exact owned fit, calibrated dye or fibre. Open-hem joggers have no cargo pockets or ankle cuffs. The base retains a heather-like photographic surface and approximate pintuck, waist and pocket construction; selected smooth/ribbed/waffle fabric and oversized volume are not reproduced exactly. All unmasked pixels remain unchanged; bottle, shop and shoes are display props, not inventory. Pose uniqueness review is owner-deferred, not passed. Corrected sewn raised front pintucks form long trouser-like folds in these jogger legs. Photographic front-fold strips intersect the eroded original bottom mask; the owner-directed concealed drawcord is a separately bounded waist repair added to the cloth mask. Silhouettes and all pixels outside these repairs are unchanged. Fold depth, seam alignment and cloth remain approximate, not exact owned construction. Product references retain the real drawstring-waist construction; the model preview styles the cord tucked inside.",
+    "constructionRepair": {
+      "historicalPhoto": "editorial/templates/pleated-joggers/henley-untucked.webp",
+      "mask": "editorial/templates/pleated-joggers/henley-untucked-pintuck-detail-v2.png",
+      "maskSHA256": "2fff255ca8e3e6347c40ad70c8afea0f23b2d214a66fc3f2fc1843ab17237787",
+      "historicalBottomMask": "editorial/templates/pleated-joggers/henley-untucked-bottom.png",
+      "hiddenDrawcordMask": "editorial/templates/pleated-joggers/henley-untucked-hidden-cord-v2.png",
+      "hiddenDrawcordMaskSHA256": "4a2c3c10fbd6ce908b818d6480e4b0e9639e9a845f47a1c85d6b8e12a2e4c388",
+      "generatedMasterPNG_SHA256": "f6dc78e4161f022aa47aab35992cd530c52f61744a1fe2e437667a40e8afcd26"
+    }
   },
   "pleated-full-tucked": {
     "family": "pleated-full-tucked",
-    "photo": "editorial/templates/pleated-joggers/full-tucked.webp",
-    "sha256": "60bcc6c56173ad03b16464ad397ebebc3dbfa7327ff1448b78bf300a3fe4c742",
+    "photo": "editorial/templates/pleated-joggers/full-tucked-pintuck-v2.webp",
+    "sha256": "08ddf6d6c213a1dfbbb59cecb7a00eccaf54009d83f6a5c436520017aedc7306",
     "masks": {
       "top": "editorial/templates/pleated-joggers/full-tucked-top.png",
-      "bottom": "editorial/templates/pleated-joggers/full-tucked-bottom.png"
+      "bottom": "editorial/templates/pleated-joggers/full-tucked-bottom-pintuck-v2.png"
     },
     "colourScale": 0.95,
-    "limits": "Reused fictional adult Indian male style photograph; approximate garment colour and retained photographic geometry, not exact owned fit, calibrated dye or fibre. Open-hem joggers have no cargo pockets or ankle cuffs. The base retains a heather-like photographic surface and approximate pintuck, waist and pocket construction; selected smooth/ribbed/waffle fabric and oversized volume are not reproduced exactly. All unmasked pixels remain unchanged; bottle, shop and shoes are display props, not inventory. Pose uniqueness review is owner-deferred, not passed."
+    "limits": "Reused fictional adult Indian male style photograph; approximate garment colour and retained photographic geometry, not exact owned fit, calibrated dye or fibre. Open-hem joggers have no cargo pockets or ankle cuffs. The base retains a heather-like photographic surface and approximate pintuck, waist and pocket construction; selected smooth/ribbed/waffle fabric and oversized volume are not reproduced exactly. All unmasked pixels remain unchanged; bottle, shop and shoes are display props, not inventory. Pose uniqueness review is owner-deferred, not passed. Corrected sewn raised front pintucks form long trouser-like folds in these jogger legs. Photographic front-fold strips intersect the eroded original bottom mask; the owner-directed concealed drawcord is a separately bounded waist repair added to the cloth mask. Silhouettes and all pixels outside these repairs are unchanged. Fold depth, seam alignment and cloth remain approximate, not exact owned construction. Product references retain the real drawstring-waist construction; the model preview styles the cord tucked inside.",
+    "constructionRepair": {
+      "historicalPhoto": "editorial/templates/pleated-joggers/full-tucked.webp",
+      "mask": "editorial/templates/pleated-joggers/full-tucked-pintuck-detail-v2.png",
+      "maskSHA256": "72170a1b6aa6fed1f7d20c2043f7900347e2f355ac0c94fe9321ac46444d658d",
+      "historicalBottomMask": "editorial/templates/pleated-joggers/full-tucked-bottom.png",
+      "hiddenDrawcordMask": "editorial/templates/pleated-joggers/full-tucked-hidden-cord-v2.png",
+      "hiddenDrawcordMaskSHA256": "12633e9db2e7291fd92bc2a1a469caaf79ae6c423e5f8feecf18bb78264927cb",
+      "generatedMasterPNG_SHA256": "f6dc78e4161f022aa47aab35992cd530c52f61744a1fe2e437667a40e8afcd26"
+    }
   },
   "pleated-full-untucked": {
     "family": "pleated-full-untucked",
-    "photo": "editorial/templates/pleated-joggers/full-untucked.webp",
-    "sha256": "ee5adb699d8b21947e73aa288fa1ded105f9fb7bded817177b12832cd5de0100",
+    "photo": "editorial/templates/pleated-joggers/full-untucked-pintuck-v2.webp",
+    "sha256": "dbdf299dd1e39ccaa213ac18eaf99afd408d39296494fbcc5dc9c896f7307199",
     "masks": {
       "top": "editorial/templates/pleated-joggers/full-untucked-top.png",
-      "bottom": "editorial/templates/pleated-joggers/full-untucked-bottom.png"
+      "bottom": "editorial/templates/pleated-joggers/full-untucked-bottom-pintuck-v2.png"
     },
     "colourScale": 0.95,
-    "limits": "Reused fictional adult Indian male style photograph; approximate garment colour and retained photographic geometry, not exact owned fit, calibrated dye or fibre. Open-hem joggers have no cargo pockets or ankle cuffs. The base retains a heather-like photographic surface and approximate pintuck, waist and pocket construction; selected smooth/ribbed/waffle fabric and oversized volume are not reproduced exactly. All unmasked pixels remain unchanged; bottle, shop and shoes are display props, not inventory. Pose uniqueness review is owner-deferred, not passed."
+    "limits": "Reused fictional adult Indian male style photograph; approximate garment colour and retained photographic geometry, not exact owned fit, calibrated dye or fibre. Open-hem joggers have no cargo pockets or ankle cuffs. The base retains a heather-like photographic surface and approximate pintuck, waist and pocket construction; selected smooth/ribbed/waffle fabric and oversized volume are not reproduced exactly. All unmasked pixels remain unchanged; bottle, shop and shoes are display props, not inventory. Pose uniqueness review is owner-deferred, not passed. Corrected sewn raised front pintucks form long trouser-like folds in these jogger legs. Photographic front-fold strips intersect the eroded original bottom mask; the owner-directed concealed drawcord is a separately bounded waist repair added to the cloth mask. Silhouettes and all pixels outside these repairs are unchanged. Fold depth, seam alignment and cloth remain approximate, not exact owned construction. Product references retain the real drawstring-waist construction; the model preview styles the cord tucked inside.",
+    "constructionRepair": {
+      "historicalPhoto": "editorial/templates/pleated-joggers/full-untucked.webp",
+      "mask": "editorial/templates/pleated-joggers/full-untucked-pintuck-detail-v2.png",
+      "maskSHA256": "e8efc3bb6e4fc810ba900a73651ec30e8bb4594622f09b560deaad7b378b0b3c",
+      "historicalBottomMask": "editorial/templates/pleated-joggers/full-untucked-bottom.png",
+      "hiddenDrawcordMask": "editorial/templates/pleated-joggers/full-untucked-hidden-cord-v2.png",
+      "hiddenDrawcordMaskSHA256": "12e9bbfdc84bff0738e4d06e546e0b32e3903b95b7560f028fdedc3fbc26d063",
+      "generatedMasterPNG_SHA256": "f6dc78e4161f022aa47aab35992cd530c52f61744a1fe2e437667a40e8afcd26"
+    }
   },
   "pleated-half-tucked": {
     "family": "pleated-half-tucked",
-    "photo": "editorial/templates/pleated-joggers/half-tucked.webp",
-    "sha256": "7710f200af342127cb9a902f88198e1def1cc4ef5306cbf50925aae64f90797a",
+    "photo": "editorial/templates/pleated-joggers/half-tucked-pintuck-v2.webp",
+    "sha256": "cde9f29d58caa653c2336e37c6b3316d0f5d06ab11e301c2bfb21cda7b804158",
     "masks": {
       "top": "editorial/templates/pleated-joggers/half-tucked-top.png",
-      "bottom": "editorial/templates/pleated-joggers/half-tucked-bottom.png"
+      "bottom": "editorial/templates/pleated-joggers/half-tucked-bottom-pintuck-v2.png"
     },
     "colourScale": 0.95,
-    "limits": "Reused fictional adult Indian male style photograph; approximate garment colour and retained photographic geometry, not exact owned fit, calibrated dye or fibre. Open-hem joggers have no cargo pockets or ankle cuffs. The base retains a heather-like photographic surface and approximate pintuck, waist and pocket construction; selected smooth/ribbed/waffle fabric and oversized volume are not reproduced exactly. All unmasked pixels remain unchanged; bottle, shop and shoes are display props, not inventory. Pose uniqueness review is owner-deferred, not passed."
+    "limits": "Reused fictional adult Indian male style photograph; approximate garment colour and retained photographic geometry, not exact owned fit, calibrated dye or fibre. Open-hem joggers have no cargo pockets or ankle cuffs. The base retains a heather-like photographic surface and approximate pintuck, waist and pocket construction; selected smooth/ribbed/waffle fabric and oversized volume are not reproduced exactly. All unmasked pixels remain unchanged; bottle, shop and shoes are display props, not inventory. Pose uniqueness review is owner-deferred, not passed. Corrected sewn raised front pintucks form long trouser-like folds in these jogger legs. Photographic front-fold strips intersect the eroded original bottom mask; the owner-directed concealed drawcord is a separately bounded waist repair added to the cloth mask. Silhouettes and all pixels outside these repairs are unchanged. Fold depth, seam alignment and cloth remain approximate, not exact owned construction. Product references retain the real drawstring-waist construction; the model preview styles the cord tucked inside.",
+    "constructionRepair": {
+      "historicalPhoto": "editorial/templates/pleated-joggers/half-tucked.webp",
+      "mask": "editorial/templates/pleated-joggers/half-tucked-pintuck-detail-v2.png",
+      "maskSHA256": "7cc7fd7a718c3db445b8dc650df79ef55bd9ad785a7051cee1d669ab066d4f84",
+      "historicalBottomMask": "editorial/templates/pleated-joggers/half-tucked-bottom.png",
+      "hiddenDrawcordMask": "editorial/templates/pleated-joggers/half-tucked-hidden-cord-v2.png",
+      "hiddenDrawcordMaskSHA256": "e348d9b8f7aa3d1f653a8948fab16655e6c2465e7ae5d58175b7d73558dc4caa",
+      "generatedMasterPNG_SHA256": "f6dc78e4161f022aa47aab35992cd530c52f61744a1fe2e437667a40e8afcd26"
+    }
   },
   "pleated-half-untucked": {
     "family": "pleated-half-untucked",
-    "photo": "editorial/templates/pleated-joggers/half-untucked.webp",
-    "sha256": "8a878f0ab0baa09ec87a18d1c80e07c3758f6679b296057960220de06887d23b",
+    "photo": "editorial/templates/pleated-joggers/half-untucked-pintuck-v2.webp",
+    "sha256": "ac82a10f4a9245bda17f02de8420fa2c742aed9fcacdc5d68055a40189ebd601",
     "masks": {
       "top": "editorial/templates/pleated-joggers/half-untucked-top.png",
-      "bottom": "editorial/templates/pleated-joggers/half-untucked-bottom.png"
+      "bottom": "editorial/templates/pleated-joggers/half-untucked-bottom-pintuck-v2.png"
     },
     "colourScale": 0.95,
-    "limits": "Reused fictional adult Indian male style photograph; approximate garment colour and retained photographic geometry, not exact owned fit, calibrated dye or fibre. Open-hem joggers have no cargo pockets or ankle cuffs. The base retains a heather-like photographic surface and approximate pintuck, waist and pocket construction; selected smooth/ribbed/waffle fabric and oversized volume are not reproduced exactly. All unmasked pixels remain unchanged; bottle, shop and shoes are display props, not inventory. Pose uniqueness review is owner-deferred, not passed."
+    "limits": "Reused fictional adult Indian male style photograph; approximate garment colour and retained photographic geometry, not exact owned fit, calibrated dye or fibre. Open-hem joggers have no cargo pockets or ankle cuffs. The base retains a heather-like photographic surface and approximate pintuck, waist and pocket construction; selected smooth/ribbed/waffle fabric and oversized volume are not reproduced exactly. All unmasked pixels remain unchanged; bottle, shop and shoes are display props, not inventory. Pose uniqueness review is owner-deferred, not passed. Corrected sewn raised front pintucks form long trouser-like folds in these jogger legs. Photographic front-fold strips intersect the eroded original bottom mask; the owner-directed concealed drawcord is a separately bounded waist repair added to the cloth mask. Silhouettes and all pixels outside these repairs are unchanged. Fold depth, seam alignment and cloth remain approximate, not exact owned construction. Product references retain the real drawstring-waist construction; the model preview styles the cord tucked inside.",
+    "constructionRepair": {
+      "historicalPhoto": "editorial/templates/pleated-joggers/half-untucked.webp",
+      "mask": "editorial/templates/pleated-joggers/half-untucked-pintuck-detail-v2.png",
+      "maskSHA256": "ff4c11db6a6d3ea6319d7ed6972dbc4ad66f3b2fcfbe7fa2377ba29613139ea7",
+      "historicalBottomMask": "editorial/templates/pleated-joggers/half-untucked-bottom.png",
+      "hiddenDrawcordMask": "editorial/templates/pleated-joggers/half-untucked-hidden-cord-v2.png",
+      "hiddenDrawcordMaskSHA256": "e3971879e9becde0ee0f9c29d3eeaa6d94d6846240c66b0d09b51f40f03106c0",
+      "generatedMasterPNG_SHA256": "f6dc78e4161f022aa47aab35992cd530c52f61744a1fe2e437667a40e8afcd26"
+    }
   },
   "pleated-layered": {
     "family": "pleated-layered",
-    "photo": "editorial/templates/pleated-joggers/layered.webp",
-    "sha256": "18757d3c2cf5b33aa7ea5f7e2682ecbccfeb98066e5e321bf1ad6bae30e99d95",
+    "photo": "editorial/templates/pleated-joggers/layered-pintuck-v2.webp",
+    "sha256": "3de49143ce6b95ba41e5e7810c11f6fb33d6f30e31dab06f72eb79d9342f6e22",
     "masks": {
       "top": "editorial/templates/pleated-joggers/layered-top.png",
       "outer": "editorial/templates/pleated-joggers/layered-outer.png",
-      "bottom": "editorial/templates/pleated-joggers/layered-bottom.png"
+      "bottom": "editorial/templates/pleated-joggers/layered-bottom-pintuck-v2.png"
     },
     "colourScale": 0.95,
-    "limits": "Reused fictional adult Indian male style photograph; approximate garment colour and retained photographic geometry, not exact owned fit, calibrated dye or fibre. Open-hem joggers have no cargo pockets or ankle cuffs. The base retains a heather-like photographic surface and approximate pintuck, waist and pocket construction; selected smooth/ribbed/waffle fabric and oversized volume are not reproduced exactly. All unmasked pixels remain unchanged; bottle, shop and shoes are display props, not inventory. Pose uniqueness review is owner-deferred, not passed."
+    "limits": "Reused fictional adult Indian male style photograph; approximate garment colour and retained photographic geometry, not exact owned fit, calibrated dye or fibre. Open-hem joggers have no cargo pockets or ankle cuffs. The base retains a heather-like photographic surface and approximate pintuck, waist and pocket construction; selected smooth/ribbed/waffle fabric and oversized volume are not reproduced exactly. All unmasked pixels remain unchanged; bottle, shop and shoes are display props, not inventory. Pose uniqueness review is owner-deferred, not passed. Corrected sewn raised front pintucks form long trouser-like folds in these jogger legs. Photographic front-fold strips intersect the eroded original bottom mask; the owner-directed concealed drawcord is a separately bounded waist repair added to the cloth mask. Silhouettes and all pixels outside these repairs are unchanged. Fold depth, seam alignment and cloth remain approximate, not exact owned construction. Product references retain the real drawstring-waist construction; the model preview styles the cord tucked inside.",
+    "constructionRepair": {
+      "historicalPhoto": "editorial/templates/pleated-joggers/layered.webp",
+      "mask": "editorial/templates/pleated-joggers/layered-pintuck-detail-v2.png",
+      "maskSHA256": "8f43765156d568969e7c63a4efb4f93dca2b0bb47438370e0c99cc41e95d24d0",
+      "historicalBottomMask": "editorial/templates/pleated-joggers/layered-bottom.png",
+      "hiddenDrawcordMask": "editorial/templates/pleated-joggers/layered-hidden-cord-v2.png",
+      "hiddenDrawcordMaskSHA256": "b7cd8b8f8262b8abf344bb5ce94dc0178af480933ea8e5da98ee67ab5fae1a10",
+      "generatedMasterPNG_SHA256": "f6dc78e4161f022aa47aab35992cd530c52f61744a1fe2e437667a40e8afcd26"
+    }
   },
   "pleated-shacket": {
     "family": "pleated-shacket",
-    "photo": "editorial/templates/pleated-joggers/shacket.webp",
-    "sha256": "00c42a86a2b47c265b2448c44422af82edde93709620d6f12eacf3961e03e988",
+    "photo": "editorial/templates/pleated-joggers/shacket-pintuck-v2.webp",
+    "sha256": "4c7a2cfc9448c87b0da2f8e8a309be7209767b4c9595e2d0ad9a62cdfd7c68f3",
     "masks": {
       "top": "editorial/templates/pleated-joggers/shacket-top.png",
       "outer": "editorial/templates/pleated-joggers/shacket-outer.png",
-      "bottom": "editorial/templates/pleated-joggers/shacket-bottom.png"
+      "bottom": "editorial/templates/pleated-joggers/shacket-bottom-pintuck-v2.png"
     },
     "colourScale": 0.95,
-    "limits": "Reused fictional adult Indian male style photograph; approximate garment colour and retained photographic geometry, not exact owned fit, calibrated dye or fibre. Open-hem joggers have no cargo pockets or ankle cuffs. The base retains a heather-like photographic surface and approximate pintuck, waist and pocket construction; selected smooth/ribbed/waffle fabric and oversized volume are not reproduced exactly. All unmasked pixels remain unchanged; bottle, shop and shoes are display props, not inventory. Pose uniqueness review is owner-deferred, not passed. Corduroy collar and flap-pocket geometry remain even for checked and denim-look outers; local checks only approximate the selected pattern."
+    "limits": "Reused fictional adult Indian male style photograph; approximate garment colour and retained photographic geometry, not exact owned fit, calibrated dye or fibre. Open-hem joggers have no cargo pockets or ankle cuffs. The base retains a heather-like photographic surface and approximate pintuck, waist and pocket construction; selected smooth/ribbed/waffle fabric and oversized volume are not reproduced exactly. All unmasked pixels remain unchanged; bottle, shop and shoes are display props, not inventory. Pose uniqueness review is owner-deferred, not passed. Corduroy collar and flap-pocket geometry remain even for checked and denim-look outers; local checks only approximate the selected pattern. Corrected sewn raised front pintucks form long trouser-like folds in these jogger legs. Photographic front-fold strips intersect the eroded original bottom mask; the owner-directed concealed drawcord is a separately bounded waist repair added to the cloth mask. Silhouettes and all pixels outside these repairs are unchanged. Fold depth, seam alignment and cloth remain approximate, not exact owned construction. Product references retain the real drawstring-waist construction; the model preview styles the cord tucked inside.",
+    "constructionRepair": {
+      "historicalPhoto": "editorial/templates/pleated-joggers/shacket.webp",
+      "mask": "editorial/templates/pleated-joggers/shacket-pintuck-detail-v2.png",
+      "maskSHA256": "254dc0cac95ca76f1b4386a971deeada7434206be4af7f975f97c8df50245276",
+      "historicalBottomMask": "editorial/templates/pleated-joggers/shacket-bottom.png",
+      "hiddenDrawcordMask": "editorial/templates/pleated-joggers/shacket-hidden-cord-v2.png",
+      "hiddenDrawcordMaskSHA256": "507bdae480f1ddf097817dbd55b9f0dc735a846db586d6d04e39e03daaf54909",
+      "generatedMasterPNG_SHA256": "f6dc78e4161f022aa47aab35992cd530c52f61744a1fe2e437667a40e8afcd26"
+    }
   },
   "pleated-sweatshirt-untucked": {
     "family": "pleated-sweatshirt-untucked",
-    "photo": "editorial/templates/pleated-joggers/sweatshirt.webp",
-    "sha256": "bec6ad2182c538db8e32e1c032694b5d99670b1a9158b3188eab9782b3de3fa6",
+    "photo": "editorial/templates/pleated-joggers/sweatshirt-pintuck-v2.webp",
+    "sha256": "30d27fabef6cebff9e5039b510d87ad7f820680e6aa5a08ae844716ca06d43b3",
     "masks": {
       "top": "editorial/templates/pleated-joggers/sweatshirt-top.png",
-      "bottom": "editorial/templates/pleated-joggers/sweatshirt-bottom.png"
+      "bottom": "editorial/templates/pleated-joggers/sweatshirt-bottom-pintuck-v2.png"
     },
     "colourScale": 0.95,
-    "limits": "Reused fictional adult Indian male style photograph; approximate garment colour and retained photographic geometry, not exact owned fit, calibrated dye or fibre. Open-hem joggers have no cargo pockets or ankle cuffs. The base retains a heather-like photographic surface and approximate pintuck, waist and pocket construction; selected smooth/ribbed/waffle fabric and oversized volume are not reproduced exactly. All unmasked pixels remain unchanged; bottle, shop and shoes are display props, not inventory. Pose uniqueness review is owner-deferred, not passed."
+    "limits": "Reused fictional adult Indian male style photograph; approximate garment colour and retained photographic geometry, not exact owned fit, calibrated dye or fibre. Open-hem joggers have no cargo pockets or ankle cuffs. The base retains a heather-like photographic surface and approximate pintuck, waist and pocket construction; selected smooth/ribbed/waffle fabric and oversized volume are not reproduced exactly. All unmasked pixels remain unchanged; bottle, shop and shoes are display props, not inventory. Pose uniqueness review is owner-deferred, not passed. Corrected sewn raised front pintucks form long trouser-like folds in these jogger legs. Photographic front-fold strips intersect the eroded original bottom mask; the owner-directed concealed drawcord is a separately bounded waist repair added to the cloth mask. Silhouettes and all pixels outside these repairs are unchanged. Fold depth, seam alignment and cloth remain approximate, not exact owned construction. Product references retain the real drawstring-waist construction; the model preview styles the cord tucked inside.",
+    "constructionRepair": {
+      "historicalPhoto": "editorial/templates/pleated-joggers/sweatshirt.webp",
+      "mask": "editorial/templates/pleated-joggers/sweatshirt-pintuck-detail-v2.png",
+      "maskSHA256": "11154fa963d73614bb117b72950f26388845e52562adf5e8d1d74f93cb8af1da",
+      "historicalBottomMask": "editorial/templates/pleated-joggers/sweatshirt-bottom.png",
+      "hiddenDrawcordMask": "editorial/templates/pleated-joggers/sweatshirt-hidden-cord-v2.png",
+      "hiddenDrawcordMaskSHA256": "b7cd8b8f8262b8abf344bb5ce94dc0178af480933ea8e5da98ee67ab5fae1a10",
+      "generatedMasterPNG_SHA256": "f6dc78e4161f022aa47aab35992cd530c52f61744a1fe2e437667a40e8afcd26"
+    }
   },
   "carpenter-regular-half-tucked": {
     "family": "carpenter-regular-half-tucked",
